@@ -1,0 +1,4 @@
+sound: "/assets/processed/ui/menu-pulse.wav"
+looping: 0
+group: "music"
+gain: 0.6

@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "encoding": {
+    "codec": "libvorbis",
+    "quality": 6,
+    "sample_rate": 44100,
+    "channels": 2,
+    "true_peak_ceiling_db": -2
+  },
+  "masters": {
+    "cathedral_of_ash": {
+      "title": "Cathedral of Ash",
+      "world": "metal",
+      "track": "cathedral_of_ash",
+      "subgenre": "Doom Metal",
+      "source": "assets/audio/source/mureka/cathedral_of_ash/cathedral_of_ash.wav",
+      "sha256": "1fc250643d9d14ccccf996e8754fe61d56488ccf39a5e1c7c103f6d3180f63ba",
+      "duration": 228.31,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -5.8
+      }
+    },
+    "frostfire_run": {
+      "title": "Frostfire Run",
+      "world": "metal",
+      "track": "frostfire_run",
+      "subgenre": "Viking / Folk Metal",
+      "source": "assets/audio/source/mureka/frostfire_run/frostfire_run.wav",
+      "sha256": "f90db451b1bed476cf66942bd912a6178bccc0b5aa5100a3441d8b0c3e8c0106",
+      "duration": 154.31,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -6.0
+      }
+    },
+    "iron_chorus": {
+      "title": "Iron Chorus",
+      "world": "metal",
+      "track": "iron_chorus",
+      "subgenre": "Heavy Metal / Hard Rock",
+      "source": "assets/audio/source/mureka/iron_chorus/iron_chorus.wav",
+      "sha256": "c04a28b39953db274c5b7969090a245511164bead392a2df189d2d28baade746",
+      "duration": 173.27,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -7.2
+      }
+    },
+    "machine_reign": {
+      "title": "Machine Reign",
+      "world": "metal",
+      "track": "machine_reign",
+      "subgenre": "Industrial Metal",
+      "source": "assets/audio/source/mureka/machine_reign/machine_reign.wav",
+      "sha256": "5e5eeb97681c429f6efbd082bafc062b3964869f3b657f04ed63d26f3c1fa92a",
+      "duration": 172.47,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -7.4
+      }
+    },
+    "menu": {
+      "title": "Forged on the Starting Line",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Metal World Menu",
+      "source": "assets/audio/source/mureka/metal_world_menu/forged_on_the_starting_line.wav",
+      "sha256": "92b291906c3c3e64eb9cd8381252295803c1d0e99d20ee41883c4642bb531f80",
+      "duration": 188.79,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -6.8
+      }
+    },
+    "razorline_riot": {
+      "title": "Razorline Riot",
+      "world": "metal",
+      "track": "razorline_riot",
+      "subgenre": "Thrash Metal",
+      "source": "assets/audio/source/mureka/razorline_riot/razorline_riot.wav",
+      "sha256": "1ccf546f199507b13989f979e650dbcf52c874587baf905fbdbe4277c90780e9",
+      "duration": 199.47,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -6.9
+      }
+    },
+    "results": {
+      "title": "After the Last Riff",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Metal World Results",
+      "source": "assets/audio/source/mureka/results/after_the_last_riff.wav",
+      "sha256": "67251b164784d61556ad88237cfeef5d0de6d02555e90a27dd2fd8d935611afa",
+      "duration": 176.47,
+      "review_status": "awaiting_listening",
+      "inspection": {
+        "intro": null,
+        "strongest_riff": null,
+        "secondary": null,
+        "break": null,
+        "solo": null,
+        "highest_energy": null,
+        "outro": null,
+        "loop_boundaries": null
+      },
+      "processing": {
+        "gain_db": -6.7
+      }
+    }
+  },
+  "worlds": {
+    "metal": {
+      "menu_music": "menu_main",
+      "results_music": "results_main"
+    }
+  },
+  "tracks": {
+    "cathedral_of_ash": {
+      "music_id": "cathedral_of_ash",
+      "continuous": "cathedral_of_ash_continuous",
+      "main": "cathedral_of_ash_main",
+      "final_lap": null,
+      "preview": "cathedral_of_ash_preview",
+      "preview_seconds": 20,
+      "transition_markers": [],
+      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+    },
+    "frostfire_run": {
+      "music_id": "frostfire_run",
+      "continuous": "frostfire_run_continuous",
+      "main": "frostfire_run_main",
+      "final_lap": null,
+      "preview": "frostfire_run_preview",
+      "preview_seconds": 20,
+      "transition_markers": [],
+      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+    },
+    "iron_chorus": {
+      "music_id": "iron_chorus",
+      "continuous": "iron_chorus_continuous",
+      "main": "iron_chorus_main",
+      "final_lap": null,
+      "preview": "iron_chorus_preview",
+      "preview_seconds": 20,
+      "transition_markers": [],
+      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+    },
+    "machine_reign": {
+      "music_id": "machine_reign",
+      "continuous": "machine_reign_continuous",
+      "main": "machine_reign_main",
+      "final_lap": null,
+      "preview": "machine_reign_preview",
+      "preview_seconds": 20,
+      "transition_markers": [],
+      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+    },
+    "razorline_riot": {
+      "music_id": "razorline_riot",
+      "continuous": "razorline_riot_continuous",
+      "main": "razorline_riot_main",
+      "final_lap": null,
+      "preview": "razorline_riot_preview",
+      "preview_seconds": 20,
+      "transition_markers": [],
+      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+    }
+  },
+  "cues": {
+    "cathedral_of_ash_continuous": {
+      "master": "cathedral_of_ash",
+      "bank": "music_cathedral_of_ash",
+      "asset": "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
+      "region": [
+        0,
+        228.31
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "cathedral_of_ash_main": {
+      "master": "cathedral_of_ash",
+      "bank": "music_cathedral_of_ash",
+      "asset": "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
+      "region": [
+        0,
+        228.31
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "cathedral_of_ash_continuous"
+    },
+    "cathedral_of_ash_preview": {
+      "master": "cathedral_of_ash",
+      "bank": "music_cathedral_of_ash_preview",
+      "asset": "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
+      "region": [
+        0,
+        228.31
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "cathedral_of_ash_continuous"
+    },
+    "frostfire_run_continuous": {
+      "master": "frostfire_run",
+      "bank": "music_frostfire_run",
+      "asset": "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
+      "region": [
+        0,
+        154.31
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "frostfire_run_main": {
+      "master": "frostfire_run",
+      "bank": "music_frostfire_run",
+      "asset": "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
+      "region": [
+        0,
+        154.31
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "frostfire_run_continuous"
+    },
+    "frostfire_run_preview": {
+      "master": "frostfire_run",
+      "bank": "music_frostfire_run_preview",
+      "asset": "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
+      "region": [
+        0,
+        154.31
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "frostfire_run_continuous"
+    },
+    "iron_chorus_continuous": {
+      "master": "iron_chorus",
+      "bank": "music_iron_chorus",
+      "asset": "/assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
+      "region": [
+        0,
+        173.27
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "iron_chorus_main": {
+      "master": "iron_chorus",
+      "bank": "music_iron_chorus",
+      "asset": "/assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
+      "region": [
+        0,
+        173.27
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "iron_chorus_continuous"
+    },
+    "iron_chorus_preview": {
+      "master": "iron_chorus",
+      "bank": "music_iron_chorus_preview",
+      "asset": "/assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
+      "region": [
+        0,
+        173.27
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "iron_chorus_continuous"
+    },
+    "machine_reign_continuous": {
+      "master": "machine_reign",
+      "bank": "music_machine_reign",
+      "asset": "/assets/audio/processed/music/metal/machine_reign/continuous.ogg",
+      "region": [
+        0,
+        172.47
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "machine_reign_main": {
+      "master": "machine_reign",
+      "bank": "music_machine_reign",
+      "asset": "/assets/audio/processed/music/metal/machine_reign/continuous.ogg",
+      "region": [
+        0,
+        172.47
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "machine_reign_continuous"
+    },
+    "machine_reign_preview": {
+      "master": "machine_reign",
+      "bank": "music_machine_reign_preview",
+      "asset": "/assets/audio/processed/music/metal/machine_reign/continuous.ogg",
+      "region": [
+        0,
+        172.47
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "machine_reign_continuous"
+    },
+    "menu_continuous": {
+      "master": "menu",
+      "bank": "music_menu",
+      "asset": "/assets/audio/processed/music/metal/menu/continuous.ogg",
+      "region": [
+        0,
+        188.79
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "menu_main": {
+      "master": "menu",
+      "bank": "music_menu",
+      "asset": "/assets/audio/processed/music/metal/menu/continuous.ogg",
+      "region": [
+        0,
+        188.79
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "menu_continuous"
+    },
+    "razorline_riot_continuous": {
+      "master": "razorline_riot",
+      "bank": "music_razorline_riot",
+      "asset": "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
+      "region": [
+        0,
+        199.47
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "razorline_riot_main": {
+      "master": "razorline_riot",
+      "bank": "music_razorline_riot",
+      "asset": "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
+      "region": [
+        0,
+        199.47
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "razorline_riot_continuous"
+    },
+    "razorline_riot_preview": {
+      "master": "razorline_riot",
+      "bank": "music_razorline_riot_preview",
+      "asset": "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
+      "region": [
+        0,
+        199.47
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "razorline_riot_continuous"
+    },
+    "results_continuous": {
+      "master": "results",
+      "bank": "music_results",
+      "asset": "/assets/audio/processed/music/metal/results/continuous.ogg",
+      "region": [
+        0,
+        176.47
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending."
+    },
+    "results_main": {
+      "master": "results",
+      "bank": "music_results",
+      "asset": "/assets/audio/processed/music/metal/results/continuous.ogg",
+      "region": [
+        0,
+        176.47
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "alias": "results_continuous"
+    }
+  }
+}

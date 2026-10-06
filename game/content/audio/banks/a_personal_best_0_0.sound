@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/ui/personal_best.wav"
+looping: 0
+group: "ui"
+gain: 1
+speed: 1

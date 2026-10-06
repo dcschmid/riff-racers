@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Pinned, dependency-free Linux Defold setup/build/run/bundle/smoke wrapper."""
+import json, os, subprocess, sys
+from pathlib import Path
+import defold_build
+ROOT=Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+CACHE=Path(os.environ.get('DEFOLD_CACHE',str(ROOT/'.cache/defold'))).resolve()
+PIN=json.loads((ROOT/'tools/defold-version.json').read_text())
+VARIANT='debug'
+
+def setup():
+    defold_build.setup(CACHE)
+
+def build(*commands):
+    binary_output=None
+    if '--output' in sys.argv:
+        output=Path(sys.argv[sys.argv.index('--output')+1]).resolve()
+        if not output.is_relative_to(ROOT/'build'): raise ValueError('probe output must be beneath build/')
+        commands=('--output',output.relative_to(ROOT).as_posix(),*(commands or ('resolve','build')))
+        binary_output=output/'engine'
+    defold_build.build(CACHE,VARIANT,commands,binary_output=binary_output)
+
+def engine():
+    if '--engine' in sys.argv: return str(Path(sys.argv[sys.argv.index('--engine')+1]).resolve())
+    if '--output' in sys.argv:
+        return str(Path(sys.argv[sys.argv.index('--output')+1]).resolve()/'engine/x86_64-linux/dmengine')
+    return str(defold_build.engine(VARIANT))
+
+def main():
+    global CACHE,VARIANT
+    action=sys.argv[1] if len(sys.argv)>1 else 'help'
+    if '--cache' in sys.argv:
+        CACHE=Path(sys.argv[sys.argv.index('--cache')+1]).resolve()
+    if '--variant' in sys.argv: VARIANT=sys.argv[sys.argv.index('--variant')+1]
+    if VARIANT not in ('debug','release'): raise ValueError('variant must be debug or release')
+    backend=sys.argv[sys.argv.index('--backend')+1] if '--backend' in sys.argv else 'auto'
+    if backend not in ('auto','vulkan','opengl'): raise ValueError('backend must be auto, vulkan or opengl')
+    os.environ['RIFF_BACKEND']=backend
+    if '--project-file' in sys.argv: os.environ['RIFF_PROJECT_FILE']=str(Path(sys.argv[sys.argv.index('--project-file')+1]).resolve())
+    elif '--output' in sys.argv: os.environ['RIFF_PROJECT_FILE']=str(Path(sys.argv[sys.argv.index('--output')+1]).resolve()/'game.projectc')
+    real_display='--display' in sys.argv and sys.argv[sys.argv.index('--display')+1]=='real'
+    display=[] if real_display else ['xvfb-run','-a','-s','-screen 0 1280x720x24']
+    if '--probe-timeout' in sys.argv:
+        timeout=int(sys.argv[sys.argv.index('--probe-timeout')+1])
+        if not 30<=timeout<=900: raise ValueError('probe timeout must be 30..900 seconds')
+        os.environ['DEFOLD_PROBE_TIMEOUT']=str(timeout)
+    if '--track' in sys.argv:       # probes read RIFF_TRACK and pass racing.track to the engine
+        os.environ['RIFF_TRACK']=sys.argv[sys.argv.index('--track')+1]
+    if action=='setup': setup()
+    elif action=='build': build()
+    elif action=='run':
+        build()
+        extra=['--config=display.display_device_info=1']
+        for flag,key in [('--boot','boot_mode'),('--track','track'),('--difficulty','difficulty'),('--test-music','test_music'),('--audio-debug','audio_debug'),('--music-debug','music_debug'),('--unlock-all','unlock_all')]:
+            if flag in sys.argv: extra+=['--config=racing.'+key+'='+sys.argv[sys.argv.index(flag)+1]]
+        if backend!='auto': extra.insert(0,'--graphics-adapter='+backend)
+        subprocess.run([engine(),*extra,os.environ.get('RIFF_PROJECT_FILE','build/default/game.projectc')],check=True)
+    elif action=='audio-smoke':
+        build()
+        mode=sys.argv[sys.argv.index('--mode')+1] if '--mode' in sys.argv else 'race'
+        music=sys.argv[sys.argv.index('--test-music')+1] if '--test-music' in sys.argv else '2' if mode.startswith('music') else '0'
+        assert mode in ('race','fixture','music','music-menu') and music in ('0','1','2')
+        if '--pace' in sys.argv: os.environ['RIFF_MUSIC_PACE']=sys.argv[sys.argv.index('--pace')+1]
+        tier=sys.argv[sys.argv.index('--difficulty')+1] if '--difficulty' in sys.argv else 'headliner'
+        subprocess.run([*display,'python3','tools/validation/audio_probe.py',engine(),mode,music,tier],check=True)
+    elif action=='title-shots':
+        # Intro/title/menu screenshots per window size (own Xvfb screen size); see title_shots_probe.py.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1080']
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/title_shots_probe.py',engine(),size],check=True)
+    elif action=='select-shots':
+        # World/track select screenshots per window size and progress state; see select_shots_probe.py.
+        # ./tools/defold select-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases fresh,mixed,perfect]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1440']
+        cases=[sys.argv[sys.argv.index('--cases')+1]] if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/select_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='setup-shots':
+        # Race Difficulty / Driving Assists screenshots and interaction checks per window size; see setup_shots_probe.py.
+        # ./tools/defold setup-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases difficulty,assists,settings]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1440']
+        cases=[sys.argv[sys.argv.index('--cases')+1]] if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/setup_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='shell-shots':
+        # Pause / Controls / Settings / Credits screenshots and interaction checks per window size; see shell_shots_probe.py.
+        # ./tools/defold shell-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases pause,settings,credits] [--track <id>]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1440']
+        cases=[sys.argv[sys.argv.index('--cases')+1]] if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/shell_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='coop-shots':
+        # Local co-op lobby and Co-op Mode Select screenshots and input checks per window size; see coop_shots_probe.py.
+        # ./tools/defold coop-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases lobby,select]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1440']
+        cases=[sys.argv[sys.argv.index('--cases')+1]] if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/coop_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='garage-shots':
+        # Garage screenshots and interaction checks per window size and profile; see garage_shots_probe.py.
+        # ./tools/defold garage-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases fresh,mid,full,input,persist]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1440']
+        cases=[sys.argv[sys.argv.index('--cases')+1]] if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/garage_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='results-shots':
+        # Results reveal screenshots and interaction checks per window size; see results_shots_probe.py.
+        # ./tools/defold results-shots [--sizes 1280x720,2560x1080] [--cases gold,fail12,world,perfect,skip,pad,persist]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=[sys.argv[sys.argv.index('--cases')+1]] if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/results_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='hud-shots':
+        # In-race HUD screenshots and checks per window size; see hud_shots_probe.py.
+        # ./tools/defold hud-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases live,preview,finish]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','2560x1440']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/hud_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='bundle': defold_build.bundle(CACHE,VARIANT)
+    elif action in ('smoke','input-smoke','polish-smoke','lap-probe','menu-smoke','menu-gamepad-smoke','menu-finish-smoke','assists-smoke','foundation-smoke','coop-smoke'):
+        build()
+        probe={'smoke':'runtime_probe.py','input-smoke':'input_probe.py','polish-smoke':'polish_probe.py','lap-probe':'lap_probe.py','menu-smoke':'menu_probe.py','menu-gamepad-smoke':'menu_gamepad_probe.py','menu-finish-smoke':'menu_finish_probe.py','assists-smoke':'assists_probe.py','foundation-smoke':'foundation_probe.py','coop-smoke':'coop_probe.py'}[action]
+        extra=[]
+        if action=='foundation-smoke' and '--difficulties' in sys.argv: extra+=sys.argv[sys.argv.index('--difficulties')+1].split(',')
+        if action=='lap-probe':
+            # ./tools/defold lap-probe [--profiles normal,expert] [--laps 3]
+            if '--profiles' in sys.argv: extra+=sys.argv[sys.argv.index('--profiles')+1].split(',')
+            if '--laps' in sys.argv: extra+=['--laps',sys.argv[sys.argv.index('--laps')+1]]
+        if not real_display: print('QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.',flush=True)
+        subprocess.run([*display,'python3','tools/validation/'+probe,engine(),*extra],check=True)
+    else:
+        print('Usage: ./tools/defold setup|build|run|bundle|select-shots|setup-shots|garage-shots|results-shots|hud-shots|shell-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|coop-smoke|title-shots [--sizes WxH,...]  [--track <id>]')
+        print('Requires Java 25+, curl. smoke also requires Xvfb and ImageMagick.')
+        print('Options: --backend auto|vulkan|opengl --variant debug|release --display real|xvfb')
+        print('Isolated QA archive: --output build/<directory>')
+        return 2
+    return 0
+if __name__=='__main__':
+    try: sys.exit(main())
+    except (subprocess.CalledProcessError,OSError,ValueError,RuntimeError) as error:
+        print('DEFOLD FAILED:',error,file=sys.stderr); sys.exit(1)

@@ -1,0 +1,49 @@
+import { Button, CheckBox, ScrollView, AboutSlint } from "std-widgets.slint";
+export component Launcher inherits Window {
+    title: "Riff Racers Launcher"; width: 620px; height: 620px;
+    background: #13151c;
+    in property <string> status: "Ready to play";
+    in property <string> version;
+    in property <string> launcher-version;
+    in property <string> notes;
+    in property <string> progress-text;
+    in property <float> progress;
+    in property <bool> busy;
+    in property <bool> update-ready;
+    in property <bool> recoverable;
+    in-out property <bool> auto-check: true;
+    in-out property <bool> auto-launch: true;
+    in-out property <bool> beta;
+    in-out property <bool> consent;
+    in-out property <bool> about;
+    callback play(); callback check(); callback update(); callback restore(); callback settings();
+    VerticalLayout {
+        padding: 28px; spacing: 16px;
+        Rectangle { height: 4px; background: #74e6c7; }
+        Text { text: "RIFF RACERS"; color: #f7f8fc; font-size: 32px; font-weight: 800; }
+        Text { text: root.version; color: #c1c5d0; font-size: 15px; }
+        Text { text: root.status; color: #f7f8fc; wrap: word-wrap; font-size: 17px; }
+        ScrollView { vertical-stretch: 1; VerticalLayout {
+            alignment: start; spacing: 8px;
+            if !root.about: Text { text: root.notes; color: #d4d8e3; wrap: word-wrap; }
+            if root.about: Text { text: "Launcher " + root.launcher-version + " · Rust / Slint · No telemetry"; color: #d4d8e3; }
+            if root.about: AboutSlint { }
+        } }
+        if root.busy: Rectangle { height: 8px; background: #303542; Rectangle { x: 0px; y: 0px; height: parent.height; width: parent.width * root.progress; background: #74e6c7; } }
+        if !root.about: Text { text: root.progress-text; color: #c1c5d0; }
+        HorizontalLayout {
+            Button { text: "Play current version"; clicked => { root.play(); } }
+            Button { text: "Check / Retry"; enabled: !root.busy; clicked => { root.check(); } }
+            if root.update-ready: Button { text: "Update now"; enabled: !root.busy; clicked => { root.update(); } }
+        }
+        if root.recoverable: Button { text: "Restore previous application"; enabled: !root.busy; clicked => { root.restore(); } }
+        CheckBox { text: "Beta channel (may upgrade saves)"; enabled: !root.busy; checked <=> root.beta; toggled => { root.settings(); } }
+        CheckBox { text: "Confirm channel change, downgrade or restore"; checked <=> root.consent; }
+        Text { text: "Beta may upgrade saves. Older builds may open them read-only."; color: #c1c5d0; wrap: word-wrap; font-size: 13px; }
+        HorizontalLayout {
+            CheckBox { text: "Check on startup"; enabled: !root.busy; checked <=> root.auto-check; toggled => { root.settings(); } }
+            CheckBox { text: "Play after update"; enabled: !root.busy; checked <=> root.auto-launch; toggled => { root.settings(); } }
+        }
+        Button { text: root.about ? "Back to launcher" : "About launcher"; clicked => { root.about = !root.about; } }
+    }
+}

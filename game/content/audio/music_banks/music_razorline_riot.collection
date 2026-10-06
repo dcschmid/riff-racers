@@ -1,0 +1,2 @@
+name: "music_razorline_riot"
+embedded_instances { id: "music" data: "components { id: \"m_razorline_riot_continuous\" component: \"/game/content/audio/banks/m_razorline_riot_continuous.sound\" }\ncomponents { id: \"m_razorline_riot_main\" component: \"/game/content/audio/banks/m_razorline_riot_main.sound\" }\n" }

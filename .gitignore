@@ -1,0 +1,47 @@
+# Generated Defold builds, bundles and local editor/cache state
+/build/
+/dist/
+/.internal/
+/.cache/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Blender backup files; source .blend and exported .glb files remain versioned
+*.blend[0-9]*
+
+# Local environment and per-user tool settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.claude/settings.local.json
+/.codex/
+/.mcp.json
+/.aws/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Native launcher build products
+/launcher/target/
+/target/
+
+/.venv-updater/
+
+# Project music masters (large WAVs, ~218 MB). Kept locally; the processed OGGs and the license registry are tracked.
+/assets/audio/source/mureka/
+
+# Disposable asset reviews belong under build/evidence, never beside masters
+/assets/blender/**/kit-review/
+/assets/blender/**/wall-of-sound-review/
+*.blend@
+
+# Root-local engine diagnostics and tool download intermediates
+/*.log
+/_crash
+/*.crash
+/.local-worker-cache/

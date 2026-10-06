@@ -1,0 +1,2 @@
+name: "music_frostfire_run_preview"
+embedded_instances { id: "music" data: "components { id: \"m_frostfire_run_preview\" component: \"/game/content/audio/banks/m_frostfire_run_preview.sound\" }\n" }

@@ -1,0 +1,66 @@
+{
+  "c01_wall": {
+    "objects": 90,
+    "triangles": 32536
+  },
+  "c02_furnace": {
+    "objects": 73,
+    "triangles": 19092
+  },
+  "c03_jump": {
+    "objects": 85,
+    "triangles": 19852
+  },
+  "c04_backstage": {
+    "objects": 103,
+    "triangles": 25000
+  },
+  "c05_solo": {
+    "objects": 282,
+    "triangles": 20344
+  },
+  "c06_stage": {
+    "objects": 115,
+    "triangles": 51872
+  },
+  "c07_stage": {
+    "objects": 94,
+    "triangles": 24536
+  },
+  "c08_mosh": {
+    "objects": 161,
+    "triangles": 40060
+  },
+  "c09_tunnel": {
+    "objects": 190,
+    "triangles": 52676
+  },
+  "c10_maintenance": {
+    "objects": 188,
+    "triangles": 42488
+  },
+  "c11_final_riff": {
+    "objects": 230,
+    "triangles": 51056
+  },
+  "ground": {
+    "objects": 1,
+    "triangles": 12
+  },
+  "far_ne": {
+    "objects": 169,
+    "triangles": 9916
+  },
+  "far_nw": {
+    "objects": 101,
+    "triangles": 5188
+  },
+  "far_se": {
+    "objects": 219,
+    "triangles": 10852
+  },
+  "far_sw": {
+    "objects": 188,
+    "triangles": 10168
+  }
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "first_fans_badge",
+    "type": "badge",
+    "unlock_id": "rising_fan",
+    "name": "Rising Fan",
+    "blurb": "A profile badge showing you've started building a following.",
+    "condition": {
+      "fans": 500
+    },
+    "description": "Earn 500 Fans."
+  },
+  {
+    "id": "iron_chorus_title",
+    "type": "title",
+    "unlock_id": "iron_chorus_headliner",
+    "name": "Iron Chorus Headliner",
+    "blurb": "A profile title for finishing on the Iron Chorus podium.",
+    "condition": {
+      "track": "iron_chorus",
+      "challenge": "first_headliner"
+    },
+    "description": "Finish Iron Chorus in the Top 3."
+  },
+  {
+    "id": "iron_chorus_paint",
+    "type": "kart_color",
+    "unlock_id": "iron_chorus_orange",
+    "name": "Chorus Orange",
+    "blurb": "A warm orange paint scheme for your kart's body.",
+    "condition": {
+      "track": "iron_chorus",
+      "min_difficulty": "encore"
+    },
+    "color": [
+      1,
+      0.42,
+      0.12
+    ],
+    "description": "Finish Iron Chorus on Encore or higher."
+  },
+  {
+    "id": "legendary_title",
+    "type": "title",
+    "unlock_id": "legendary_chorus",
+    "name": "Legendary Chorus",
+    "blurb": "A prestige title for conquering Iron Chorus at the top difficulty.",
+    "condition": {
+      "track": "iron_chorus",
+      "min_difficulty": "legendary_set",
+      "position": 1
+    },
+    "description": "Win Iron Chorus on Legendary Set."
+  },
+  {
+    "id": "headliner_trail",
+    "type": "cosmetic_trail",
+    "unlock_id": "chorus_cyan",
+    "name": "Chorus Cyan",
+    "blurb": "Turns your boost sparks cyan.",
+    "condition": {
+      "track": "iron_chorus",
+      "min_difficulty": "headliner",
+      "all_challenges": true
+    },
+    "color": [
+      0.2,
+      0.85,
+      1
+    ],
+    "description": "Complete every Iron Chorus challenge on Headliner or higher."
+  }
+]

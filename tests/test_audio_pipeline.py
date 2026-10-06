@@ -1,0 +1,43 @@
+import copy,json,sys,tempfile,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
+from audio_pipeline.content import check
+class AudioValidation(unittest.TestCase):
+    def setUp(self):
+        self.sounds=json.loads((ROOT/'game/content/audio/sounds.json').read_text())
+        self.recipes=json.loads((ROOT/'assets/audio/recipes.json').read_text())
+    def test_current_pipeline(self):self.assertEqual(check(),[])
+    def test_processed_ogg_is_reproducible(self):
+        from audio_pipeline.dsp import render
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);recipe=dict(duration=.3,notes=[220,330],noise=.02,seed=17,loop=True,output='processed/test.ogg')
+            render(recipe,root);first=(root/recipe['output']).read_bytes()
+            render(recipe,root);self.assertEqual(first,(root/recipe['output']).read_bytes())
+    def test_unsafe_output_and_unregistered_source(self):
+        self.recipes[0]['output']='assets/audio/source/overwrite.wav'
+        self.recipes[0]['layers'][0]['source']='unknown.wav'
+        errors=check(sounds=self.sounds,recipes=self.recipes)
+        self.assertIn('unsafe audio output',errors);self.assertIn('unregistered recipe source',errors)
+    def test_invalid_sound_category_limit_and_asset(self):
+        self.sounds['engine_low'].update(category='unknown',max_voices=12,asset='/missing.wav')
+        errors=check(sounds=self.sounds)
+        for text in ('invalid audio category: engine_low','invalid voice limit: engine_low','missing processed audio: engine_low'):self.assertIn(text,errors)
+    def test_source_checksum_and_non_cc0(self):
+        # Negative fixture copies metadata and one tiny source; production originals remain untouched.
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for name in ('assets/licenses/registry.json','game/content/audio/engines.json','game/content/racers.json','game/content/audio/worlds/iron_chorus.json','game/worlds/metal/track.json'):
+                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/name).read_bytes())
+            registry=json.loads((root/'assets/licenses/registry.json').read_text())
+            p=next(p for p in registry['packs'] if p['id']=='audio-engine');p['license']='CC-BY-4.0'
+            (root/'assets/licenses/registry.json').write_text(json.dumps(registry))
+            dest=root/p['source'];dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b'changed')
+            profiles=root/'game/content/audio/engines.json';data=json.loads(profiles.read_text())
+            data['riff_runner']['throttle_response']=0;profiles.write_text(json.dumps(data))
+            world=root/'game/content/audio/worlds/iron_chorus.json';data=json.loads(world.read_text())
+            data['emitters'][0]['radius']=0;world.write_text(json.dumps(data))
+            errors=check(root,sounds={},recipes=[])
+            self.assertIn('non-CC0 audio: audio-engine',errors)
+            self.assertIn('audio SOURCE ASSET MODIFIED: '+p['source'],errors)
+            self.assertIn('invalid engine profile: riff_runner throttle_response',errors)
+            self.assertIn('invalid ambience emitter',errors)

@@ -1,0 +1,2 @@
+mesh: "/assets/processed/drivers/jax-riot.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

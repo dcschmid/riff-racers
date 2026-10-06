@@ -1,0 +1,97 @@
+"""Bounded validation of the editable foundation JSON and its cross references."""
+import json,math,re
+from pathlib import Path
+def validate(root):
+    directory=root/'game/content/foundation'
+    data={p.stem:json.loads(p.read_text()) for p in directory.glob('*.json')}
+    errors=[]
+    def need(ok,message):
+        if not ok:errors.append('foundation: '+message)
+    def number(value,low=0,high=1e12):
+        return type(value) in (int,float) and math.isfinite(value) and low<=value<=high
+    def ids(rows,label):
+        seen=set()
+        for row in rows:
+            id=row.get('id');need(isinstance(id,str) and bool(re.fullmatch('[a-z][a-z0-9_]*',id)) and id not in seen,'invalid/duplicate '+label+' ID')
+            if isinstance(id,str):seen.add(id)
+        return seen
+    modes=data['difficulties'];mode_ids=ids(modes,'difficulty')
+    need('headliner' in mode_ids,'missing default Headliner')
+    for mode in modes:
+        need(type(mode.get('grid_size')) is int and 2<=mode['grid_size']<=32,'grid_size must be 2..32')
+        need(type(mode.get('solo_ai_count')) is int and mode['solo_ai_count']==mode['grid_size']-1,'Solo AI count must preserve the grid')
+        need(type(mode.get('coop_ai_count')) is int and 0<=mode['coop_ai_count']<=30,'invalid co-op AI count')
+        need(bool(mode.get('name')) and bool(mode.get('description')),'difficulty needs display text')
+        for key in ('ai_skill','ai_consistency'):need(number(mode.get(key),0,1),'invalid '+key)
+        for key in ('ai_aggression_modifier','mistake_modifier','reward_multiplier'):need(number(mode.get(key),0,3),'invalid '+key)
+        need(number(mode.get('rubber_band'),0,.03),'rubber band must be at most 3%')
+    for key,value in data['ai'].items():need(number(value,0,30),'invalid AI parameter '+key)
+    scoring=data['scoring'];style=scoring['style']
+    need(len(style['levels'])==len(style['actions']) and style['levels'][0]==1 and style['levels'][-1]<=3,'invalid style tiers')
+    need(style['actions']==sorted(set(style['actions'])),'style action thresholds must increase')
+    for key,event in scoring['events'].items():
+        need(event['id']==key and number(event.get('base_points')) and number(event.get('cooldown')) and number(event.get('min_speed')),'invalid score event '+key)
+    for route,event in scoring['route_events'].items():need(event in scoring['events'],'unknown route score event')
+    result=data['results'];ids(result['bonuses'],'bonus');ids(result['ratings'],'rating')
+    need([r['threshold'] for r in result['ratings']]==sorted(set(r['threshold'] for r in result['ratings'])),'rating thresholds must increase')
+    for key in ('position_rewards','championship_points'):need(bool(result[key]) and all(number(n) for n in result[key]),'invalid '+key)
+    for b in result['bonuses']:need(b['condition'] in ('fastest_lap','personal_best','clean_race','no_respawn','route','discovery','challenge') and number(b['points']),'invalid bonus')
+    tracks=json.loads((root/'game/content/tracks.json').read_text());track_ids={t['id'] for t in tracks}
+    for id,track in data['tracks'].items():
+        need(id in track_ids,'unknown challenge track '+id);ids(track['challenges'],'challenge')
+        for c in track['challenges']:
+            need(c['condition'] in ('position','route','riff_score','respawns','best_lap'),'unknown challenge condition')
+            need(bool(c.get('display_name')) and bool(c.get('description')),'missing challenge text')
+            need(type(c['repeatable']) is bool and type(c['completed']) is bool,'challenge flags must be boolean')
+            need(c.get('min_difficulty', 'headliner') in mode_ids,'unknown challenge difficulty')
+            need(number(c['reward'].get('fans',0)),'invalid challenge Fans')
+    reward_ids=ids(data['rewards'],'reward');seen=set()
+    types={'driver','kart','kart_color','driver_outfit','boost_effect','cosmetic_trail','title','badge','track','world','special_effect'}
+    for r in data['rewards']:
+        need(r['type'] in types and bool(r.get('unlock_id')) and bool(r.get('name')),'invalid reward')
+        key=(r['type'],r['unlock_id']);need(key not in seen,'duplicate reward unlock');seen.add(key)
+        c=r['condition'];need(set(c)<= {'fans','track','position','min_difficulty','challenge','all_challenges'},'unknown reward condition')
+        need(c.get('min_difficulty','headliner') in mode_ids,'unknown reward difficulty')
+        if c.get('track'):need(c['track'] in track_ids,'unknown reward track')
+        if c.get('challenge'):need(c['challenge'] in {ch['id'] for ch in data['tracks'].get(c.get('track'),{}).get('challenges',[])},'unknown reward challenge')
+        if 'color' in r:need(len(r['color'])==3 and all(number(v,0,1) for v in r['color']),'invalid cosmetic color')
+        # The Garage answers WHAT IS IT for every reward it can show; the requirement text is generated from the condition.
+        if r['type'] in ('kart_color','cosmetic_trail','title','badge'):need(isinstance(r.get('blurb'),str) and 0<len(r['blurb'])<=80,'reward '+r['id']+' needs a blurb of at most 80 characters')
+        if r['type'] in ('kart_color','cosmetic_trail'):need('color' in r,'reward '+r['id']+' needs a color')
+    roster=json.loads((root/'game/content/racers.json').read_text())
+    for id,p in data['personalities'].items():
+        need(id in roster['drivers'],'unknown AI personality driver')
+        for key in ('aggression','shortcut_usage','drift_skill','consistency','mistake_rate'):need(number(p.get(key),0,1),'invalid personality '+key)
+    need(set(roster['drivers'])<=set(data['personalities']),'missing driver AI personality')
+    worlds={w['id'] for w in json.loads((root/'game/content/worlds.json').read_text())}
+    by_id={t['id']:t for t in tracks}
+    for id,cup in data.get('championships',{}).items():
+        need(bool(re.fullmatch('[a-z][a-z0-9_]*',id)) and bool(cup.get('name')),'invalid championship '+id)
+        need(cup.get('world_id') in worlds,'championship '+id+' references an unknown world')
+        races=cup.get('races',[])
+        need(len(races)>=1 and len(set(races))==len(races),'championship '+id+' needs unique races')
+        for race in races:
+            need(race in by_id and by_id[race]['world_id']==cup.get('world_id'),'championship '+id+' references an unknown track '+str(race))
+        need(cup.get('points') in data['results'],'championship '+id+' references unknown points table')
+    coop=data.get('coop',{});ids(coop.get('bonuses',[]),'co-op bonus')
+    for bonus in coop.get('bonuses',[]):
+        need(bonus.get('condition') in ('finished','top','perfect') and number(bonus.get('points')),'invalid co-op bonus')
+        if bonus.get('condition')=='top':need(type(bonus.get('threshold')) is int and bonus['threshold']>=2,'invalid team placement threshold')
+    need(number(coop.get('vehicle_mix_gain'),0,1),'invalid co-op vehicle mix')
+    for id,tour in coop.get('tours',{}).items():
+        need(tour.get('championship') in data['championships'],'unknown co-op championship')
+        thresholds=tour.get('thresholds',[])
+        need(bool(thresholds) and all(number(t.get('points')) and bool(t.get('name')) for t in thresholds),'invalid tour thresholds')
+        values=[t.get('points',0) for t in thresholds]
+        need(values==sorted(set(values)),'tour thresholds must increase')
+    for track in tracks:
+        path=root/(track['runtime_module'].replace('.','/')+'.json')
+        if path.exists():
+            geometry=json.loads(path.read_text());capacity=geometry.get('max_grid_size',len(geometry['spawns']))
+            need(type(capacity) is int and 2<=capacity<=len(geometry['spawns']),'invalid track grid capacity')
+    campaign=data['progression'].get('campaign',{});trophies=campaign.get('trophies',[]);ids(trophies,'trophy')
+    positions=[t.get('position') for t in trophies]
+    need(bool(trophies) and all(type(n) is int and n>=1 for n in positions) and positions==sorted(set(positions)),'trophy positions must be unique ascending integers')
+    need(all(bool(t.get('name')) for t in trophies),'trophy needs a name')
+    need(type(campaign.get('unlock_position')) is int and campaign['unlock_position']>=1,'invalid campaign unlock position')
+    return errors

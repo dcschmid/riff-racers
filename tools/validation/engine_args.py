@@ -1,0 +1,27 @@
+"""Shared engine-probe arguments: `./tools/defold <probe> --track <id>` exports RIFF_TRACK."""
+import os
+
+def project_file():
+    return os.environ.get('RIFF_PROJECT_FILE', 'build/default/game.projectc')
+
+
+def track_id():
+    return os.environ.get('RIFF_TRACK') or 'iron_chorus'
+
+
+def track_config():
+    """Extra dmengine config selecting the registry track (empty for the default Iron Chorus)."""
+    args = ['--config=display.display_device_info=1']
+    if os.environ.get('RIFF_TRACK'): args.append('--config=racing.track=' + os.environ['RIFF_TRACK'])
+    backend = os.environ.get('RIFF_BACKEND', 'auto')
+    if backend != 'auto': args.append('--graphics-adapter=' + backend)
+    return args
+
+
+def evidence_dir(root):
+    """build/evidence for Iron Chorus (unchanged), build/evidence/<track> for every other track."""
+    out = root / 'build/evidence'
+    if os.environ.get('RIFF_TRACK') and os.environ['RIFF_TRACK'] != 'iron_chorus':
+        out = out / os.environ['RIFF_TRACK']
+    out.mkdir(parents=True, exist_ok=True)
+    return out

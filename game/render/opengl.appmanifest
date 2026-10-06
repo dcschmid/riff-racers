@@ -1,0 +1,7 @@
+# A separate Linux executable must start even without libvulkan.so.1.
+platforms:
+  x86_64-linux:
+    context:
+      excludeLibs: [graphics_vulkan, platform_vulkan]
+      excludeDynamicLibs: [vulkan]
+      excludeSymbols: [GraphicsAdapterVulkan]

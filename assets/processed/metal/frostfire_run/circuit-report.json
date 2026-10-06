@@ -1,0 +1,66 @@
+{
+  "c01_fire": {
+    "objects": 151,
+    "triangles": 21924
+  },
+  "c02_ridge": {
+    "objects": 138,
+    "triangles": 25328
+  },
+  "c03_ridge": {
+    "objects": 101,
+    "triangles": 14316
+  },
+  "c04_summit": {
+    "objects": 254,
+    "triangles": 26052
+  },
+  "c05_summit": {
+    "objects": 245,
+    "triangles": 24904
+  },
+  "c06_switchback": {
+    "objects": 179,
+    "triangles": 22784
+  },
+  "c07_switchback": {
+    "objects": 161,
+    "triangles": 23088
+  },
+  "c08_frost": {
+    "objects": 323,
+    "triangles": 29104
+  },
+  "c09_frost": {
+    "objects": 97,
+    "triangles": 18068
+  },
+  "c10_cliff": {
+    "objects": 84,
+    "triangles": 12400
+  },
+  "c11_hall": {
+    "objects": 45,
+    "triangles": 10732
+  },
+  "ground": {
+    "objects": 1,
+    "triangles": 12
+  },
+  "far_ne": {
+    "objects": 2,
+    "triangles": 1072
+  },
+  "far_nw": {
+    "objects": 2,
+    "triangles": 1072
+  },
+  "far_se": {
+    "objects": 2,
+    "triangles": 1072
+  },
+  "far_sw": {
+    "objects": 2,
+    "triangles": 1072
+  }
+}

@@ -1,0 +1,233 @@
+"""Schema and fairness checks for the expanded circuit (respawns, gimmicks, jump, chunks, budgets)."""
+import math, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/asset_import'))
+
+
+HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press')
+ROUTE_KINDS = ('bridge', 'corridor', 'drop')
+PAD_KINDS = (None, 'boost', 'fire')
+MAX_GRADE = .12
+
+
+def smooth(f):
+    return f * f * (3 - 2 * f)
+
+
+def hazard_phase(h, t):
+    """Python twin of gimmicks.piston (extension 0..1 of the reach) for fairness sampling."""
+    creep = h.get('creep', 0) / h['reach']
+    idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
+    u = (t - h.get('offset', 0)) % h['period']
+    if u < idle:
+        return 0.0
+    u -= idle
+    if u < h['telegraph']:
+        return creep * (u / h['telegraph'])
+    u -= h['telegraph']
+    if u < h['strike']:
+        return creep + (1 - creep) * smooth(u / h['strike'])
+    u -= h['strike']
+    if u < h['extended']:
+        return 1.0
+    u -= h['extended']
+    return smooth(1 - u / h['retract'])
+
+
+def hazard_extent(h, t):
+    e = hazard_phase(h, t)
+    if h.get('kind') == 'press':
+        return h['reach'] if e >= h.get('solid', .7) else 0.0
+    return e * h['reach'] if e > h.get('creep', 0) / h['reach'] + .02 else 0.0
+
+
+def lap_length(points):
+    return sum(math.hypot(points[(i + 1) % len(points)]['x'] - p['x'], points[(i + 1) % len(points)]['z'] - p['z'])
+               for i, p in enumerate(points))
+
+
+def check(track, collider_count=None):
+    errors = []
+    def need(ok, message):
+        if not ok: errors.append(message)
+    points, gates = track.get('points', []), track.get('checkpoints', [])
+    count = len(points)
+    if not count:
+        return ['no racing line']
+    need(900 <= lap_length(points) <= 1500 if points else False, 'lap length outside the 900-1500 m design range')
+    # Respawns: ascending nodes, one at every gate, always inside their validated gate interval.
+    spawns = track.get('respawns', [])
+    nodes = [r.get('node', 0) for r in spawns]
+    need(bool(spawns) and nodes == sorted(set(nodes)), 'respawns must be unique and ascending')
+    need(all(isinstance(n, int) and 1 <= n <= count for n in nodes), 'invalid respawn node')
+    need(all(g['node'] in nodes for g in gates), 'every gate needs a respawn point at its node')
+    for i, g in enumerate(gates):
+        nxt = gates[(i + 1) % len(gates)]['node']
+        span = (nxt - g['node']) % count
+        need(any(0 <= (n - g['node']) % count < span or n == g['node'] for n in nodes), f'no respawn in gate interval {g.get("id")}')
+        inside = [n for n in nodes if 0 < (n - g['node']) % count < span]
+        if span > 14:
+            need(bool(inside), f'gate interval {g.get("id")} is long with no mid respawn')
+    # Pistons: periodic, telegraphed, a free lane remains.
+    ids = set()
+    for h in track.get('timed_hazards', []):
+        name = h.get('id'); need(bool(name) and name not in ids, 'duplicate/missing hazard id'); ids.add(name)
+        need(isinstance(h.get('node'), int) and 1 <= h.get('node', 0) <= count and h.get('side') in (-1, 1), f'{name}: invalid hazard node/side')
+        parts = ('telegraph', 'strike', 'extended', 'retract')
+        need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts + ('period', 'reach', 'length')), f'{name}: invalid hazard timing')
+        if all(isinstance(h.get(k), (int, float)) for k in parts + ('period',)):
+            need(sum(h[k] for k in parts) < h['period'] - .5, f'{name}: hazard needs >= 0.5 s idle time per cycle')
+            need(h['telegraph'] >= .6, f'{name}: hazard needs a telegraph of at least 0.6 s')
+        need(h.get('kind') in HAZARD_KINDS, f'{name}: unknown hazard kind')
+        need(isinstance(h.get('solid', .7), (int, float)) and .5 <= h.get('solid', .7) <= .98, f'{name}: invalid press solid threshold')
+        if 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
+            p = points[h['node'] - 1]
+            width = p.get('width', track['width'])
+            wall = width / 2 + p.get('shoulder', track['shoulder']) - .25
+            free = width - max(0, h['reach'] - (wall - width / 2))
+            need(free >= 4.4, f'{name}: extended piston leaves only {free:.1f} m free (need >= 4.4 m)')
+    # Opposite hazards in the same row may close together only while a free corridor remains.
+    hazards = [h for h in track.get('timed_hazards', []) if all(isinstance(h.get(k), (int, float)) for k in ('period', 'reach', 'telegraph', 'strike', 'extended', 'retract')) and h['period'] > 0 and h['retract'] > 0 and h['telegraph'] > 0 and h['strike'] > 0]
+    for i, a in enumerate(hazards):
+        for b in hazards[i + 1:]:
+            if abs(a['node'] - b['node']) > 1 or a.get('side') == b.get('side') or not 1 <= a['node'] <= count:
+                continue
+            p = points[a['node'] - 1]
+            width = p.get('width', track['width'])
+            gap = p.get('shoulder', track['shoulder']) - .25
+            worst = min(width - max(0, hazard_extent(a, t / 20) - gap) - max(0, hazard_extent(b, t / 20) - gap) for t in range(0, 1200))
+            need(worst >= 4.4, f'{a["id"]}/{b["id"]}: closing together leaves only {worst:.1f} m free (need >= 4.4 m)')
+    for lane in track.get('pulse_lanes', []):
+        name = lane.get('id'); need(bool(name) and name not in ids, 'duplicate/missing lane id'); ids.add(name)
+        need(all(isinstance(lane.get(k), (int, float)) for k in ('period', 'phase', 'duty', 'strength', 'duration', 'width', 'length', 'offset')) and
+             .2 <= lane.get('duty', 0) <= .8 and lane.get('period', 0) > 0, f'{name}: invalid pulse lane timing (duty must be .2-.8)')
+    # Ramps and landing zones.
+    ramp_ids = {r['id'] for r in track.get('ramps', [])}
+    for r in track.get('ramps', []):
+        need(all(isinstance(r.get(k), (int, float)) for k in ('length', 'width', 'height', 'impulse')), f'{r.get("id")}: invalid ramp')
+        if 1 <= r.get('node', 0) <= count:
+            half = points[r['node'] - 1].get('width', track['width']) / 2
+            need(abs(r.get('offset', 0)) + r['width'] / 2 <= half + .01, f'{r["id"]}: ramp leaves the road')
+    for z in track.get('landing_zones', []):
+        need(z.get('ramp') in ramp_ids and z.get('start', 0) < z.get('finish', 0), f'{z.get("id")}: invalid landing zone')
+        need(z.get('quality') in ('perfect', 'clean'), f'{z.get("id")}: unknown landing quality')
+    check_elevation(track, need)
+    for pad in track.get('boost_pads', []):
+        name = pad.get('id')
+        need(pad.get('kind') in PAD_KINDS, f'{name}: unknown boost pad kind')
+        if 'length' in pad:
+            need(all(isinstance(pad.get(k), (int, float)) and pad[k] > 0 for k in ('length', 'width')), f'{name}: invalid rectangular pad')
+            need('yaw' in pad or 'node' in pad, f'{name}: pad needs a node or an explicit frame')
+        need(0 < pad.get('strength', 0) <= 14 and 0 < pad.get('duration', 0) <= 3, f'{name}: invalid pad strength/duration')
+    for zone in track.get('grip_zones', []):
+        name = zone.get('id'); need(bool(name) and name not in ids, 'duplicate/missing zone id'); ids.add(name)
+        need(zone.get('kind') == 'frost', f'{name}: unknown grip zone kind')
+        ok = all(isinstance(zone.get(k), int) for k in ('from', 'to')) and 1 <= zone.get('from', 0) <= zone.get('to', 0) <= count
+        need(ok, f'{name}: invalid grip zone node span')
+        need(isinstance(zone.get('width'), (int, float)) and 1 <= zone.get('width', 0), f'{name}: invalid grip zone width')
+        need(.25 <= zone.get('grip', 0) <= 1 and .8 <= zone.get('steer', 0) <= 1.5 and 1 <= zone.get('charge', 1) <= 2, f'{name}: grip zone multipliers out of range')
+        if ok:
+            half = min(points[n - 1].get('width', track['width']) for n in range(zone['from'], zone['to'] + 1)) / 2
+            need(abs(zone.get('offset', 0)) + zone['width'] / 2 <= half + .01, f'{name}: grip zone leaves the road')
+    for belt in track.get('conveyors', []):
+        name = belt.get('id'); need(bool(name) and name not in ids, 'duplicate/missing conveyor id'); ids.add(name)
+        need(all(isinstance(belt.get(k), (int, float)) and belt[k] > 0 for k in ('length', 'width')) and 1 <= belt.get('push', 0) <= 20, f'{name}: invalid conveyor')
+        need('yaw' in belt or 'node' in belt, f'{name}: conveyor needs a node or an explicit frame')
+        if 'yaw' in belt and all(isinstance(belt.get(k), (int, float)) for k in ('x', 'z', 'length')):
+            from track_geometry import main_distance
+            near_route = any(point_to_segment_min(belt, r) <= r['width'] / 2 + .6 for r in track.get('shortcuts', []))
+            need(near_route or main_distance(track, belt['x'], belt['z']) <= .5, f'{name}: conveyor is not on a road or route')
+    # Routes: kind, reward key, openings, AI speeds.
+    for route in track.get('shortcuts', []):
+        name = route.get('id')
+        need(route.get('kind') in ROUTE_KINDS, f'{name}: route kind must be bridge, corridor or drop')
+        need(route.get('kind') == 'drop' or not any(p.get('air') for p in route.get('points', [])), f'{name}: only a drop route may have airborne legs')
+        if route.get('kind') == 'drop':
+            need(any(p.get('air') for p in route['points']), f'{name}: drop route needs an airborne leg')
+        penalty = route.get('wall_penalty')
+        if penalty is not None:
+            need(isinstance(penalty, dict) and 0 < penalty.get('min_severity', 0) <= 20 and .2 <= penalty.get('speed_factor', 0) < 1, f'{name}: invalid wall penalty')
+        need(isinstance(route.get('label', ''), str), f'{name}: invalid route label')
+        entry_width = route.get('entry_width', route.get('width', 0))
+        need(isinstance(entry_width, (int, float)) and route.get('width', 0) <= entry_width <= 14, f'{name}: invalid route entry width')
+        need(isinstance(route.get('entry_u', .22), (int, float)) and .1 <= route.get('entry_u', .22) <= .95, f'{name}: invalid route entry position')
+        need(all(isinstance(p.get('speed'), (int, float)) for p in route.get('points', [])), f'{name}: route points need AI speeds')
+        if route.get('kind') == 'corridor':
+            flat = [track['points'][route['node'] - 1].get('y', 0), track['points'][route['exit_node'] - 1].get('y', 0)]
+            need(all(abs(p.get('y', 0) - flat[0]) < .01 for p in route['points']) and abs(flat[0] - flat[1]) < .01, f'{name}: corridor must stay at ground level')
+            need(len(route.get('openings', [])) >= 2, f'{name}: corridor needs an entry and an exit opening')
+        for o in route.get('openings', []):
+            need(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1), f'{name}: invalid wall opening')
+    # Chunks cover every node exactly once.
+    covered = []
+    for c in track.get('chunks', []):
+        if c.get('nodes'): covered.extend(range(c['nodes'][0], c['nodes'][1] + 1))
+    if track.get('chunks'):
+        need(sorted(covered) == list(range(1, count + 1)), 'visual chunks must cover the lap exactly once')
+        need(len({c['id'] for c in track['chunks']}) == len(track['chunks']), 'duplicate chunk id')
+    if collider_count is not None:
+        need(collider_count <= 1400, f'{collider_count} colliders exceed the 1400 budget (engine cap 1536)')
+    for zone in track.get('art_zones', []):
+        need(bool(zone.get('name')), f'{zone.get("id")}: section needs a display name')
+    return errors
+
+
+def point_to_segment_min(belt, route):
+    best = math.inf
+    for a, b in zip(route['points'], route['points'][1:]):
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        u = max(0, min(1, ((belt['x'] - a['x']) * dx + (belt['z'] - a['z']) * dz) / (dx * dx + dz * dz)))
+        best = min(best, math.hypot(belt['x'] - a['x'] - dx * u, belt['z'] - a['z'] - dz * u))
+    return best
+
+
+def check_elevation(track, need):
+    """Main-road height rules: gentle grade, flat ramp/pad nodes, and no overlapping levels in plan view."""
+    points = track['points']
+    if not any('y' in p for p in points):
+        return
+    count = len(points)
+    need(all(isinstance(p.get('y', 0), (int, float)) and math.isfinite(p.get('y', 0)) for p in points), 'invalid node height')
+    grades = []
+    for i, p in enumerate(points):
+        q = points[(i + 1) % count]
+        run = math.hypot(q['x'] - p['x'], q['z'] - p['z'])
+        grades.append((q.get('y', 0) - p.get('y', 0)) / run if run else 0)
+    need(max(abs(g) for g in grades) <= MAX_GRADE, f'road grade {max(abs(g) for g in grades) * 100:.1f}% exceeds {MAX_GRADE * 100:.0f}%')
+    need(abs(points[0].get('y', 0)) < .01, 'finish line must sit at height 0')
+    for r in track.get('ramps', []):
+        if 1 <= r.get('node', 0) <= count and not r.get('route'):
+            need(abs(grades[r['node'] - 1]) <= .03, f'{r["id"]}: ramps need a flat approach')
+    for pad in track.get('boost_pads', []):
+        if 1 <= pad.get('node', 0) <= count and 'yaw' not in pad:
+            need(abs(grades[pad['node'] - 1]) <= .05, f'{pad["id"]}: boost pads need a near-flat road')
+    # Plan-view separation: far-apart road stretches may not overlap (nearest/progress are 2D).
+    cumulative, run = [], 0.0
+    for i in range(count):
+        cumulative.append(run)
+        run += math.hypot(points[(i + 1) % count]['x'] - points[i]['x'], points[(i + 1) % count]['z'] - points[i]['z'])
+    lap = run
+    worst = None
+    for i in range(count):
+        for j in range(i + 1, count):
+            along = min(cumulative[j] - cumulative[i], lap - (cumulative[j] - cumulative[i]))
+            if along < 60:
+                continue
+            gap = math.hypot(points[i]['x'] - points[j]['x'], points[i]['z'] - points[j]['z'])
+            need_gap = sum(points[k].get('width', track['width']) / 2 + points[k].get('shoulder', track['shoulder']) for k in (i, j)) + 1
+            if gap < need_gap and (worst is None or gap - need_gap < worst[0]):
+                worst = (gap - need_gap, i + 1, j + 1)
+    need(worst is None, f'road levels overlap in plan view near nodes {worst[1] if worst else 0} and {worst[2] if worst else 0}')
+
+
+def layout_sync(track, paths=None):
+    """The checked-in track must equal what its layout tool generates (Iron Chorus: layout.py;
+    every other track: tools/asset_import/tracks/<id>.py through tracklayout.py)."""
+    import json
+    if paths is None or paths.legacy:
+        import layout
+        return [] if json.loads(json.dumps(layout.assemble())) == track else ['track.json is stale: run python3 tools/asset_import/layout.py --write, then ./tools/assets build']
+    import tracklayout
+    built, _ = tracklayout.assemble(paths.id)
+    return [] if json.loads(json.dumps(built)) == track else [f'track.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets build --track {paths.id}']

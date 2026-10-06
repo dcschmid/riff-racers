@@ -1,0 +1,27 @@
+go.property("driver_id",1)
+local bridge=require "game.core.session"
+local controller=require "game.core.kart.controller"
+local tuning=require "game.core.kart.tuning"
+function on_message(self,id,message,sender)
+    if id == hash("contact_point_response") and message.other_group == hash("wall") then
+        local session=bridge.current
+        if not session or session.race.paused or session.race.phase ~= "racing" then return end
+        local kart=session.karts[self.driver_id]
+        -- Defold sends several contacts per frame. Resolve only residual penetration.
+        local projection=vmath.dot(self.correction or vmath.vector3(),message.normal)
+        local depth=math.max(0,message.distance-projection)
+        local impact=math.max(0,-kart.vx*message.normal.x-kart.vz*message.normal.z)
+        require("game.core.audio.events").emit(session.bus,"wall_contact",{
+            driver_id=self.driver_id,kind="barrier",contact_id=tostring(message.other_id),impact_speed=impact,
+            tangent_speed=math.abs(kart.vx*message.normal.z-kart.vz*message.normal.x)})
+        local correction=message.normal*depth
+          self.correction=(self.correction or vmath.vector3())+correction
+          if depth>0 then
+              require("game.core.audio.events").emit(session.bus,"significant_collision",{
+                  driver_id=self.driver_id,kind="barrier",severity=math.max(0,-kart.vx*message.normal.x-kart.vz*message.normal.z)})
+          end
+        controller.contact(kart,message.normal.x,message.normal.z,depth,tuning)
+        go.set_position(vmath.vector3(kart.x,kart.y,kart.z))
+    end
+end
+function update(self,dt) self.correction=vmath.vector3() end

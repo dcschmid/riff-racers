@@ -1,0 +1,90 @@
+"""Pinned Bob/custom-engine handling; refresh data archives on every invocation."""
+import json
+import shutil
+import subprocess
+import hashlib
+import fcntl
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PIN = json.loads((ROOT / 'tools/defold-version.json').read_text())
+
+
+def setup(cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    target = cache / 'bob.jar'
+    expected = PIN.get('bob_sha256')
+    if not target.is_file() or (expected and hashlib.sha256(target.read_bytes()).hexdigest() != expected):
+        partial = target.with_suffix('.download')
+        url = 'https://d.defold.com/archive/' + PIN['sha1'] + '/bob/bob.jar'
+        subprocess.run(['curl', '-L', '--fail', '--retry', '2', '--max-time', '180', url, '-o', str(partial)], check=True)
+        if expected and hashlib.sha256(partial.read_bytes()).hexdigest() != expected:
+            partial.unlink(missing_ok=True)
+            raise RuntimeError('Downloaded Bob SHA-256 does not match tools/defold-version.json')
+        partial.replace(target)
+
+
+def binary_dir(variant, compatibility=False):
+    return ROOT / 'build/engines' / variant / ('opengl' if compatibility else 'combined')
+
+
+def engine(variant, compatibility=False):
+    # Bob appends the platform even with an explicit --binary-output.
+    path = binary_dir(variant, compatibility) / 'x86_64-linux/dmengine'
+    if not path.is_file():
+        raise RuntimeError('Custom engine missing: ' + str(path))
+    path.chmod(0o755)
+    return path
+
+
+def build(cache, variant='debug', commands=(), compatibility=False, binary_output=None,
+          platform='x86_64-linux', data_output=None, settings_paths=(), report=None, log=None):
+    setup(cache)
+    from release.versioning import settings as version_settings
+    (ROOT / 'build').mkdir(exist_ok=True)
+    with (ROOT / 'build/.defold.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        generated = ROOT / 'build/version.settings'
+        version_settings(generated, platform='html5' if platform == 'wasm-web' else 'windows' if platform == 'x86_64-win32' else 'linux')
+        settings = ['--settings', str(generated)]
+        if compatibility: settings += ['--settings', str(ROOT / 'tools/graphics-opengl.settings')]
+        for path in settings_paths: settings += ['--settings', str(path)]
+        args = ['java', '-jar', str(cache / 'bob.jar'), '--platform', platform,
+                '--variant', variant, '--archive', '--binary-output', str(binary_output or binary_dir(variant, compatibility)), *settings]
+        if platform == 'wasm-web': args += ['--architectures', 'wasm-web', '--with-sha1']
+        if data_output:
+            output_path = Path(data_output)
+            if output_path.is_absolute(): output_path = output_path.relative_to(ROOT)
+            args += ['--output', output_path.as_posix()]
+        if report: args += ['--build-report-json', str(report) + '.json', '--build-report-html', str(report) + '.html']
+        args += [str(value) for value in (commands or ('resolve', 'build'))]
+        if log:
+            with Path(log).open('w') as output:
+                output.write('COMMAND: ' + json.dumps(args) + '\n');output.flush()
+                result = subprocess.run(args, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT)
+            if result.returncode:
+                raise RuntimeError('Bob failed; see ' + str(log) + '\n' + '\n'.join(Path(log).read_text().splitlines()[-18:]))
+        else: subprocess.run(args, cwd=ROOT, check=True)
+    if platform != 'x86_64-linux': return
+    if binary_output:
+        executable=Path(binary_output)/'x86_64-linux/dmengine'
+        if not executable.is_file(): raise RuntimeError('Custom engine missing: '+str(executable))
+        executable.chmod(0o755)
+    else: engine(variant, compatibility)
+
+
+def bundle(cache, variant):
+    output = ROOT / 'dist/bundle' / variant
+    build(cache, variant, ('--bundle-output', str(output), 'resolve', 'build', 'bundle'))
+    build(cache, variant, compatibility=True)
+    executables = [p for p in output.glob('*/*.x86_64') if '.opengl.' not in p.name]
+    if len(executables) != 1:
+        raise RuntimeError('Expected one Linux bundle executable: ' + str(executables))
+    executable = executables[0]
+    rescue = executable.with_name(executable.stem + '.opengl.x86_64')
+    shutil.copy2(engine(variant, True), rescue)
+    rescue.chmod(0o755)
+    launcher = executable.parent / 'riff-racers'
+    shutil.copy2(ROOT / 'tools/linux/riff-racers', launcher)
+    launcher.chmod(0o755)
+    print('Linux bundle launcher: ' + str(launcher))

@@ -1,0 +1,2 @@
+prototype: "/game/main/camera.go"
+load_dynamically: false

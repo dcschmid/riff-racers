@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg"
+looping: 0
+group: "music"
+gain: 1
+speed: 1

@@ -1,0 +1,84 @@
+-- game/core/racers/view.lua against stub engine APIs: the glue between the race session and the driver clips
+-- (driver_motion.lua is covered separately). Globals are replaced only for the duration of the test.
+local names={"vmath","msg","factory","go","model"}
+local saved={}
+for _,n in ipairs(names) do saved[n]=rawget(_G,n) end
+local calls={play={},rate={}}
+local ids=0
+local function quat() return setmetatable({},{__mul=function() return {} end}) end
+vmath={vector3=function(x,y,z) return {x=x,y=y,z=z} end,vector4=function(x,y,z,w) return {x,y,z,w} end,
+    quat_rotation_x=quat,quat_rotation_y=quat,quat_rotation_z=quat}
+msg={url=function(_,id,component) return tostring(id).."#"..component end}
+factory={create=function(proto) ids=ids+1;return "go"..ids end}
+go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function() end,set_rotation=function() end,
+    set=function(url,property,value) if property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value} end end}
+model={play_anim=function(url,clip,mode,props) calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props and props.blend_duration} end}
+
+local ok,err=pcall(function()
+    package.loaded["game.core.racers.view"]=nil
+    local definitions=require "game.core.racers.definitions"
+    local events=require "game.core.audio.events"
+    local view=require "game.core.racers.view"
+    local entry=definitions.data.entries[1]
+    local driver=definitions.resolve(entry)
+    assert(driver.animated,"the first Golden Sample driver is animated")
+    local state=view.new({1,1,1,1},{entry},nil,1)
+    local visual=state.entries[1]
+    assert(visual.motion,"an animated driver gets a motion state")
+    local session={race={paused=false,drivers={{finished=false,position=1}}},
+        karts={{speed=20,visual_steer=0,roll=0,boost_time=0}},bus=events.new()}
+    local function step(n) for _=1,n do view.step(state,session,1/60) end end
+    local function played() local out={};for _,c in ipairs(calls.play) do out[#out+1]=c.clip end;return table.concat(out,",") end
+
+    step(10)
+    assert(#calls.play==0,"steady driving restarts nothing: "..played())
+
+    session.karts[1].visual_steer=.8;step(40)
+    assert(played()=="drive_left","steering plays its clip once: "..played())
+    assert(calls.play[1].mode=="loop" and calls.play[1].blend==.18,"steering clip loops and cross-fades")
+    assert(calls.play[1].url==visual.driver.."#model","the clip is played on the driver's model component")
+
+    session.karts[1].visual_steer=0;step(60)
+    assert(played()=="drive_left,drive_idle")
+
+    -- a hit comes from the race's own bus; a different driver id and a scrape do nothing
+    events.emit(session.bus,"wall_contact",{driver_id=2,impact_speed=9})
+    events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=1.0})
+    step(2)
+    assert(played()=="drive_left,drive_idle","other drivers and scrapes are ignored: "..played())
+    events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=6})
+    step(1)
+    local last=calls.play[#calls.play]
+    assert(last.clip=="drive_hit" and last.mode=="once" and last.blend==.06,"a wall impact plays the hit once")
+    step(5);assert(calls.play[#calls.play].clip=="drive_hit" and #calls.play==3,"hit is not restarted every frame")
+    events.emit(session.bus,"significant_collision",{driver_id=1,severity=5})
+    step(1);assert(#calls.play==4 and calls.play[4].clip=="drive_hit","a kart collision restarts the hit clip")
+    step(60)
+
+    -- pause freezes the clip, resume restores the rate, and nothing is restarted meanwhile
+    local before=#calls.play
+    session.race.paused=true;step(30)
+    assert(calls.rate[#calls.rate].value==0 and #calls.play==before,"pause freezes playback")
+    session.race.paused=false;step(1)
+    assert(calls.rate[#calls.rate].value==1 and #calls.play==before,"resume restores playback")
+
+    -- crossing the line: the podium celebrates, the rest are disappointed, once
+    session.race.drivers[1].finished=true;session.race.drivers[1].position=2;step(1)
+    assert(calls.play[#calls.play].clip=="victory" and calls.play[#calls.play].mode=="once","podium finish celebrates")
+    local count=#calls.play;step(30);assert(#calls.play==count,"the result clip is requested once")
+    local lower=view.new({1,1,1,1},{entry},nil,1)
+    session.race.drivers[1].position=7
+    view.step(lower,session,1/60)
+    assert(calls.play[#calls.play].clip=="defeat","a back-of-field finish is disappointed")
+
+    -- a new race has a new bus: listeners follow it and reset returns to idle
+    view.reset(state)
+    assert(calls.play[#calls.play].clip=="drive_idle" and calls.play[#calls.play].mode=="loop")
+    session.race.drivers[1].finished=false;session.bus=events.new()
+    step(2);events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=7});step(1)
+    assert(calls.play[#calls.play].clip=="drive_hit","a restarted race listens on its new bus")
+end)
+for _,n in ipairs(names) do _G[n]=saved[n] end
+package.loaded["game.core.racers.view"]=nil
+assert(ok,err)
+print("RACERS VIEW PASS: steering, hit from the race bus, pause, result clips, restart")

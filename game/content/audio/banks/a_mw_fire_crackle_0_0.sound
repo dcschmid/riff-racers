@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg"
+looping: 1
+group: "ambience"
+gain: 1
+speed: 1

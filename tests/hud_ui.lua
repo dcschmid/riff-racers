@@ -1,0 +1,260 @@
+-- In-race HUD foundation: tokens, layout, callout queue and the pure derivations. Pure Lua.
+-- This does not prove the GUI renders; the engine probes (hud-shots, menu-smoke, menu-finish-smoke) do.
+math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
+local tokens=require "game.ui.hud.tokens"
+local derive=require "game.ui.hud.derive"
+local callouts=require "game.ui.hud.callouts"
+local layout=require "game.ui.hud.layout"
+local frame=require "game.ui.common.frame"
+local query=require "game.core.track.query"
+local count=0
+local function check(ok,message) count=count+1;assert(ok,message) end
+local function near(a,b,e) return math.abs(a-b)<=(e or 1e-6) end
+
+-- tokens ---------------------------------------------------------------------------------------------
+local accents={razorline={.95,.07,.12},cathedral={.92,.32,.06},machine={.95,.52,.08},frostfire={.28,.62,1},metal={1,.22,.045}}
+for name,a in pairs(accents) do
+    local c=tokens.accent({accent=a})
+    local luma=.2126*c[1]+.7152*c[2]+.0722*c[3]
+    check(near(math.max(c[1],c[2],c[3]),1,1e-9),name.." accent brightest channel is 1")
+    check(luma>=.2999,name.." accent is bright enough to read ("..luma..")")
+    check((a[1]>=a[2])==(c[1]>=c[2]) and (a[2]>=a[3])==(c[2]>=c[3]),name.." accent keeps its hue order")
+    check(c[4]==1,name.." accent is opaque")
+end
+check(tokens.accent(nil)==tokens.fallback_accent and tokens.accent({})==tokens.fallback_accent,"missing accent falls back")
+local lit=tokens.accent_text({1,.5,.15,1})
+check(lit[2]>.5 and lit[3]>.15 and lit[1]==1,"accent text is lifted toward white")
+check(tokens.alpha(tokens.white,.4)[4]==.4,"alpha helper")
+
+-- derive: formatting ---------------------------------------------------------------------------------
+local expected={[1]="ST",[2]="ND",[3]="RD",[4]="TH",[10]="TH",[11]="TH",[12]="TH",[13]="TH",[21]="ST",[22]="ND",[23]="RD",[111]="TH"}
+for n,s in pairs(expected) do check(derive.ordinal(n)==s,"ordinal "..n) end
+local whole,frac=derive.clock_parts(59.999)
+check(whole=="0:59" and frac==".99","59.999 floors to 0:59.99, never 0:60.00")
+whole,frac=derive.clock_parts(134.328)
+check(whole=="2:14" and frac==".32","clock_parts 134.328")
+check(derive.clock(0)=="0:00.00" and derive.clock(nil)=="0:00.00" and derive.clock(-3)=="0:00.00","clock clamps empty values")
+check(derive.clock(600.5)=="10:00.50","clock minutes beyond 9")
+check(derive.delta(41.0,41.52)=="-0.52" and derive.delta(42.1,41.0)=="+1.10" and derive.delta(1,nil)==nil,"lap delta text")
+check(derive.round_distance(47)==45 and derive.round_distance(101)==100 and derive.round_distance(156)==160,"distance rounding")
+
+-- synthetic square lap: 8 nodes, 4 gates (nodes 1,3,5,7), length 800
+local function new_track()
+    local pts={{x=0,z=0},{x=100,z=0},{x=200,z=0},{x=200,z=100},{x=200,z=200},{x=100,z=200},{x=0,z=200},{x=0,z=100}}
+    local track={points=pts,checkpoints={{node=1},{node=3},{node=5},{node=7}},width=20,shoulder=2,laps=3}
+    return query.prepare(track)
+end
+local track=new_track()
+check(near(track.length,800),"square track length")
+local g=derive.gate_distances(track)
+check(g[1]==0 and near(g[2],200) and near(g[3],400) and near(g[4],600),"gate distances start at the finish gate")
+check(derive.gate_distances(track)==g,"gate distances are cached")
+local function driver(over) local d={laps=0,last_gate=1,next_gate=2,passed=0,progress=0,position=1,finished=false}; for k,v in pairs(over or {}) do d[k]=v end; return d end
+check(near(derive.meters(track,driver()),0),"meters at the line")
+check(near(derive.meters(track,driver{last_gate=2,next_gate=3,passed=1,progress=1.5}),300),"meters interpolates inside a gate interval")
+check(near(derive.meters(track,driver{last_gate=2,next_gate=3,passed=1,progress=1}),200),"invalid progress adds nothing")
+local before=derive.meters(track,driver{last_gate=4,next_gate=1,passed=3,progress=3.9})
+local after=derive.meters(track,driver{laps=1,last_gate=1,next_gate=2,passed=4,progress=4})
+check(near(before,780) and near(after,800) and after>before,"meters stay continuous across the lap line")
+local ahead_d,behind_d=driver{last_gate=2,next_gate=3,passed=1,progress=1.5,position=1},driver{position=2}
+local dm,secs=derive.gap(track,behind_d,ahead_d,{speed=20},{speed=10})
+check(near(dm,300) and near(secs,15),"gap to a rival ahead uses the chaser's speed")
+dm,secs=derive.gap(track,ahead_d,behind_d,{speed=10},{speed=2})
+check(near(dm,-300) and near(secs,300/8),"gap behind floors the chaser speed at 8 m/s")
+
+-- derive: neighbours, laps -------------------------------------------------------------------------
+local race={drivers={driver{position=3},driver{position=1},driver{position=2},driver{position=4}}}
+local a,b=derive.neighbors(race,1)
+check(a==3 and b==4,"neighbours around P3")
+a,b=derive.neighbors(race,2)
+check(a==nil and b==3,"P1 has nobody ahead")
+a,b=derive.neighbors(race,4)
+check(a==1 and b==nil,"last place has nobody behind")
+check(derive.neighbors(race,9)==nil,"unknown driver")
+local lap,laps,final=derive.lap_state(driver{laps=0},track)
+check(lap==1 and laps==3 and not final,"lap 1 of 3")
+lap,laps,final=derive.lap_state(driver{laps=2},track)
+check(lap==3 and final,"last lap is flagged")
+lap,laps,final=derive.lap_state(driver{laps=3,finished=true},track)
+check(lap==3 and not final,"finished driver is no longer on the final lap")
+
+-- derive: guidance and wrong way ---------------------------------------------------------------------
+local function session(k,d,over)
+    local s={track=track,race={phase="racing",paused=false,drivers={d}},karts={k},routes={{}}}
+    for key,v in pairs(over or {}) do s[key]=v end
+    return s
+end
+local gate_session=session({x=0,z=0,yaw=0,speed=0},driver{node=1})
+local rel,meters=derive.guidance(gate_session,1)
+check(rel>1.5 and rel<1.6,"a checkpoint to +x while facing +z is to the left (positive)")
+check(near(meters,200,1e-6),"guidance straight distance")
+gate_session.karts[1].yaw=math.pi
+rel=derive.guidance(gate_session,1)
+check(rel<-1.5 and rel>-1.6,"facing -z puts +x on the right (negative)")
+local valid=session({x=100,z=0,yaw=math.pi/2,speed=0},driver{node=2,valid_progress=true,last_gate=1,next_gate=2})
+rel,meters=derive.guidance(valid,1)
+check(near(rel,0,1e-6) and near(meters,100,1e-6),"driving at the gate reads dead ahead")
+local k={grounded=true,speed=10,vx=-10,vz=0}
+check(derive.wrong_way_raw(session(k,driver{node=1}),1),"driving against the track direction is wrong way")
+k={grounded=true,speed=10,vx=10,vz=0}
+check(not derive.wrong_way_raw(session(k,driver{node=1}),1),"with the track is fine")
+k={grounded=false,speed=10,vx=-10,vz=0}
+check(not derive.wrong_way_raw(session(k,driver{node=1}),1),"airborne never flags")
+k={grounded=true,speed=3,vx=-3,vz=0}
+check(not derive.wrong_way_raw(session(k,driver{node=1}),1),"crawling never flags")
+k={grounded=true,speed=10,vx=-10,vz=0}
+check(not derive.wrong_way_raw(session(k,driver{node=1,finished=true}),1),"finished never flags")
+check(not derive.wrong_way_raw(session(k,driver{node=1},{race={phase="countdown",drivers={driver{node=1}}}}),1),"only while racing")
+check(not derive.wrong_way_raw(session(k,driver{node=1},{routes={{active={id="solo"}}}}),1),"special routes never flag")
+local paused=session(k,driver{node=1});paused.race.paused=true
+check(not derive.wrong_way_raw(paused,1),"paused never flags")
+
+-- layout -------------------------------------------------------------------------------------------
+local sizes={{1280,720},{1920,1080},{2560,1440},{2560,1080},{1024,768},{1280,800},{980,650}}
+for _,s in ipairs(sizes) do
+    local f=frame.compute(s[1],s[2])
+    local rects=layout.rects(f)
+    local names={}
+    for name in pairs(rects) do names[#names+1]=name end
+    table.sort(names)
+    for _,name in ipairs(names) do check(layout.inside(rects[name],f),string.format("%s inside the %dx%d window",name,s[1],s[2])) end
+    for i=1,#names do for j=i+1,#names do
+        check(layout.exclusive_pair(names[i],names[j]) or not layout.overlap(rects[names[i]],rects[names[j]]),string.format("%s and %s are disjoint at %dx%d",names[i],names[j],s[1],s[2]))
+    end end
+end
+local base=layout.anchors(frame.compute(1280,720))
+for _,s in ipairs({{1920,1080},{2560,1440}}) do
+    local at=layout.anchors(frame.compute(s[1],s[2]))
+    for _,name in ipairs(layout.GROUPS) do
+        check(near(at[name][1],base[name][1]) and near(at[name][2],base[name][2]),name.." keeps canvas coordinates at "..s[1])
+    end
+end
+local wide=layout.edges(frame.compute(2560,1080))
+check(wide.l<0 and wide.r>1280,"ultrawide pins to the real window edges")
+local tall=layout.edges(frame.compute(1024,768))
+check(tall.t>720 and tall.b<0,"4:3 pins to the taller window")
+local e=layout.edges(frame.compute(1280,720))
+check(e.l==60 and e.r==1220 and e.t==682 and e.b==38,"reference edges")
+check(layout.exclusive_pair("BC","C") and layout.exclusive_pair("C","BC") and not layout.exclusive_pair("TL","TR"),"only the declared clusters may share space")
+local sx,sy,sw,sh=layout.scrim("TL")
+check(sw==238 and sh==200 and sx==105 and sy==-86,"scrim covers the padded cluster")
+for name,box in pairs(layout.scrim_box) do
+    local ext=layout.extent[name]
+    check(box[1]>=ext[1] and box[2]>=ext[2] and box[3]<=ext[3] and box[4]<=ext[4],name.." scrim content box fits its extent")
+end
+
+-- callouts -----------------------------------------------------------------------------------------
+local function lane(q) return callouts.view(q) end
+local q=callouts.new()
+check(lane(q).main==nil and lane(q).info==nil,"empty queue shows nothing")
+check(callouts.push(q,{kind="lap",priority=60,ttl=1.8,title="LAP 2 / 3"}),"push accepted")
+callouts.step(q,0)
+local v=lane(q)
+check(v.main and v.main.kind=="lap" and v.main.title=="LAP 2 / 3","callout is showing")
+callouts.step(q,.05)
+check(lane(q).main.alpha>0 and lane(q).main.alpha<1,"fades in")
+callouts.step(q,.5)
+check(near(lane(q).main.alpha,1) and near(lane(q).main.scale,1,1e-6),"fully in at rest")
+callouts.push(q,{kind="gained",priority=50,ttl=1.5,title="2ND"})
+check(lane(q).main.kind=="lap","lower priority waits")
+callouts.push(q,{kind="final",priority=80,ttl=2,title="FINAL LAP"})
+check(lane(q).main.kind=="final","higher priority preempts immediately")
+callouts.step(q,2.0+callouts.OUT+.01)
+check(lane(q).main==nil,"a queued callout that waited past the stale window is dropped")
+callouts.step(q,5)
+check(lane(q).main==nil,"everything times out")
+-- a short callout hands over to the waiting one without waiting for its fade-out
+q=callouts.new()
+callouts.push(q,{kind="a",priority=60,ttl=.5,title="A"})
+callouts.push(q,{kind="b",priority=40,ttl=1,title="B"})
+callouts.step(q,.4)
+check(lane(q).main.kind=="a","first callout holds")
+callouts.step(q,.15)
+check(lane(q).main.kind=="b" and lane(q).main.age<.01,"queued callout takes over when the hold ends")
+-- stale news dropped
+q=callouts.new()
+callouts.push(q,{kind="a",priority=60,ttl=3,title="A"})
+callouts.push(q,{kind="b",priority=40,ttl=1,title="B"})
+callouts.step(q,2)                                  -- B waited longer than STALE
+callouts.step(q,1.5)
+callouts.step(q,.5)
+check(lane(q).main==nil,"stale queued callout is dropped instead of shown late")
+-- priority >= 70 survives a longer wait
+q=callouts.new()
+callouts.push(q,{kind="a",priority=60,ttl=1.5,title="A"})
+callouts.push(q,{kind="b",priority=70,ttl=1,title="B"}) -- preempts
+check(lane(q).main.kind=="b","priority 70 preempts 60")
+-- queue cap
+q=callouts.new()
+callouts.push(q,{kind="top",priority=90,ttl=9,title="T"})
+for i=1,6 do callouts.push(q,{kind="k"..i,priority=10+i,ttl=1,title="K"..i}) end
+check(#q.lanes.main.queue==callouts.QUEUE,"queue is capped")
+local lowest=1e9
+for _,e in ipairs(q.lanes.main.queue) do lowest=math.min(lowest,e.priority) end
+check(lowest>=14,"the cap drops the lowest priorities first")
+-- cooldown
+q=callouts.new()
+check(callouts.push(q,{kind="cp",lane="info",priority=10,ttl=.8,cooldown=2.5,title="CP 1"}),"first checkpoint")
+callouts.step(q,1)
+check(not callouts.push(q,{kind="cp",lane="info",priority=10,ttl=.8,cooldown=2.5,title="CP 2"}),"cooldown rejects a repeat")
+callouts.step(q,2)
+check(callouts.push(q,{kind="cp",lane="info",priority=10,ttl=.8,cooldown=2.5,title="CP 3"}),"cooldown expires")
+check(lane(q).info and lane(q).main==nil,"info lane is independent of the main lane")
+-- sticky: refresh, clear, min_show
+q=callouts.new()
+callouts.push(q,{kind="wrong",priority=65,sticky=true,min_show=1,pulse=2.5,title="WRONG WAY"})
+callouts.step(q,10)
+check(lane(q).main and lane(q).main.kind=="wrong","sticky never times out")
+check(callouts.active(q,"wrong"),"active reports a sticky")
+callouts.push(q,{kind="stuck",priority=40,sticky=true,title="STUCK",progress=0})
+check(callouts.refresh(q,"stuck",{progress=.5}),"refresh updates a queued sticky")
+callouts.step(q,.1)
+callouts.clear(q,"wrong")
+callouts.step(q,callouts.OUT+.1)
+check(lane(q).main and lane(q).main.kind=="stuck" and lane(q).main.progress==.5,"queued sticky shows after the first is cleared")
+q=callouts.new()
+callouts.push(q,{kind="wrong",priority=65,sticky=true,min_show=1,title="WRONG WAY"})
+callouts.step(q,.2)
+callouts.clear(q,"wrong")
+callouts.step(q,.5)
+check(lane(q).main and lane(q).main.alpha>0,"min_show keeps a very short sticky on screen")
+callouts.step(q,2)
+check(lane(q).main==nil,"cleared sticky leaves after its minimum")
+q=callouts.new()
+callouts.push(q,{kind="wrong",priority=65,sticky=true,title="W"})
+callouts.step(q,1)
+local pulse_a=lane(q).main.alpha
+callouts.step(q,.1)
+check(lane(q).main.alpha>0 and lane(q).main.alpha<=1 and pulse_a>0,"pulse keeps alpha in range")
+-- displaced sticky returns
+q=callouts.new()
+callouts.push(q,{kind="wrong",priority=65,sticky=true,title="W"})
+callouts.step(q,.5)
+callouts.push(q,{kind="final",priority=80,ttl=1,title="F"})
+check(lane(q).main.kind=="final","interrupter shows")
+callouts.step(q,3)
+check(lane(q).main and lane(q).main.kind=="wrong","a displaced sticky comes back")
+-- lock
+callouts.lock(q)
+callouts.step(q,.1)
+check(lane(q).main==nil and lane(q).info==nil,"lock clears both lanes")
+check(not callouts.push(q,{kind="lap",priority=99,ttl=1,title="L"}),"locked queue refuses callouts")
+check(callouts.push(q,{kind="finish",priority=99,ttl=1,title="FINISH"}),"locked queue still accepts the finish")
+-- same kind refreshes in place
+q=callouts.new()
+callouts.push(q,{kind="lap",priority=60,ttl=1,title="LAP 2"})
+callouts.step(q,.5)
+callouts.push(q,{kind="lap",priority=60,ttl=1,title="LAP 3"})
+check(lane(q).main.title=="LAP 3" and #q.lanes.main.queue==0,"same kind replaces in place")
+-- determinism and reused tables
+local q1,q2=callouts.new(),callouts.new()
+for _,qq in ipairs({q1,q2}) do
+    callouts.push(qq,{kind="x",priority=50,ttl=1,title="X"});callouts.step(qq,.1);callouts.push(qq,{kind="y",priority=40,ttl=1,title="Y"})
+    for _=1,20 do callouts.step(qq,.1) end
+end
+local m1,m2=lane(q1).main,lane(q2).main
+check(m1.kind==m2.kind and m1.alpha==m2.alpha and m1.scale==m2.scale and m1.dy==m2.dy,"identical inputs give identical views")
+q=callouts.new()
+callouts.push(q,{kind="x",priority=50,ttl=1,title="X"});callouts.step(q,.3)
+check(callouts.view(q)==callouts.view(q) and callouts.view(q).main==callouts.view(q).main,"view reuses its tables")
+print("HUD UI PASS: "..count.." token, layout, callout and derivation assertions")

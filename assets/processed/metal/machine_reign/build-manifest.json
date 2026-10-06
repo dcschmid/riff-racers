@@ -1,0 +1,53 @@
+{
+  "track_geometry_sha256": "f51bcee73a2acd3647878e279a56c9dfbdca6b834ff3a91884e027b91321e061",
+  "landmark_sources_sha256": {
+    "assets/processed/metal/brake-board-a.glb": "991a36d76cb53942ff09710be7db20cf2ec1111d1b6163794ffbcfdb69e9b1b0",
+    "assets/processed/metal/brake-board-b.glb": "4b24833efff9bbf26913ac21ae04bc5f159d495d53e0e6d732cb4ee4f21177b0",
+    "assets/processed/metal/brake-board-c.glb": "936deba16954f0f2dcc911388e7591b0c8e9b783843d85f08bd0f69ce4dc6ee6",
+    "assets/processed/metal/distant-rig.glb": "45cd11fe7049c5a42cce7affcc2f3d168719955ae37de5dbaedd8d47101bced2",
+    "assets/processed/metal/equipment-case-stack.glb": "0ca6b87bf687fa0b0069771044991a2b85dd1db1fbbb19c394963176c7d92154",
+    "assets/processed/metal/factory-smokestack.glb": "ff066e7a9f2f45d9d4cc9f6ac3c361cfff3e2388a20c3441e1ce572ef631a83e",
+    "assets/processed/metal/fan-rotor.glb": "c911ae2e6e9a01acc8d47298e25aba0c0d8f028987f914f62e74fc3672af2fc8",
+    "assets/processed/metal/furnace-gantry.glb": "a2763702ddc48d4cc0738dd8b41e877c1718ded2ed75202d2a1ea3a22260db18",
+    "assets/processed/metal/gate-gantry.glb": "89a5b3dd68a208934a8e7a14dc6cddb92cbab10869490beca3286e154d464d35",
+    "assets/processed/metal/gate-housing.glb": "14efe3b7a2d7addd201aa56d38a51e820bc94a82f543b49c522b6e3d5025f3b1",
+    "assets/processed/metal/machine-arch.glb": "2bc95d3e7dd5916629a7cb48b02588a703db28cc75a0f88ea79bed1e3fbe8ab5",
+    "assets/processed/metal/machine-barrier-a.glb": "e8b516bb1bcf25543f824268c4d0cf73aeaf5bd009a0d8bd14295ec8b34e5320",
+    "assets/processed/metal/machine-barrier-b.glb": "fac368f6566ebff40aab8a728b24d887825c4c442caff96002ed5936876bcf13",
+    "assets/processed/metal/maintenance-block.glb": "52e7bf1a2008490576c2a414ff118cd61a4857ae55a69d080fb79152d5aeee88",
+    "assets/processed/metal/maintenance-door.glb": "abfea3b165832c592621182b012e3deab20519840bf356bbd4f4489327778617",
+    "assets/processed/metal/pipe-module.glb": "025e7e3e709c85b467be460e4e93c2fca1f40278f04a42fa3101772ec1cac79b",
+    "assets/processed/metal/piston-head.glb": "38c547a9b39faf16b02fe984a8b8953f84014c0e49f23a7d1549889850242fb2",
+    "assets/processed/metal/piston-housing.glb": "386a76d312aa6a60daf92ec967c6c89a20004ff95ea25e4a7fb5c8d07275b48f",
+    "assets/processed/metal/press-frame.glb": "fed797fe098287c5b4f0077f4bc9c49833d1b0681af5d9d818632a443dc7c84c",
+    "assets/processed/metal/speaker-tower.glb": "9e7d543bb44e15c245650089a2646a6f983763f5eb41e206c8aa415eca968054",
+    "assets/processed/metal/steam-vent-stack.glb": "c1e5805c990d639ca28a56f91f2e0681809744669b1dd27dfd5da412febfb5f2",
+    "assets/processed/metal/track-light.glb": "4baf8246731299ab24d5c33ddaa07801176f4d332641368e548659efac4a9ed3"
+  },
+  "builder_sha256": "13121694fb981113c4d0eafbf65a229f25f5556c47263f01f742816c8a883fcd",
+  "props_sha256": "2b45190f2176aaca48716216886dee87f98bd5066c3d940872e6c8ee78d78482",
+  "generator_sha256": "b152c5ddbec8b738554c08e6aac5ac018c2333587378e40ff8d45a5bbd58f865",
+  "modules_sha256": {
+    "circuit_features": "6d3b9682eb21b55139755b7d407a2078196a72d76872e185fc280432bf50e221",
+    "circuit_chunks": "a8377ca8bbc51a74aa11021012313c506eba0feb9ee6489fa801ec9408186613",
+    "track_geometry": "8253ded304aff0763c211125b45de5ac5fe9d0af11f3cf07322ab3808b995b30"
+  },
+  "chunk_triangles": {
+    "c01_line_zero": 20500,
+    "c02_hydraulic": 20092,
+    "c03_assembly": 24772,
+    "c04_conveyor": 28336,
+    "c05_fan_hall": 22728,
+    "c06_press_floor": 30404,
+    "c07_robot": 28348,
+    "c08_robot": 22428,
+    "c09_smelter": 16360,
+    "c10_final": 27656,
+    "ground": 12,
+    "far_ne": 7964,
+    "far_nw": 6620,
+    "far_se": 5892,
+    "far_sw": 7976
+  },
+  "blender_version": "5.2.0 LTS"
+}

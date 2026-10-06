@@ -1,0 +1,12 @@
+{
+  "mika-blaze": {
+    "path": "assets/blender/references/mika-blaze.png",
+    "sha256": "d2a951b2f19d0bdb82d29b1f26d1fcfa9964bcee7bf687cf95f289223fe55652",
+    "provenance": "User-provided visual reference; no license assertion; not embedded in runtime assets"
+  },
+  "pulsefire-gt-1": {
+    "path": "assets/blender/references/pulsefire-gt-1.png",
+    "sha256": "08cf8214791f3a7dd68581d841604f3b32df7cdccd77d5e0257c8008258a9662",
+    "provenance": "User-provided visual reference; no license assertion; not embedded in runtime assets"
+  }
+}

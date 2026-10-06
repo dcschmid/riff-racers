@@ -1,0 +1,2 @@
+name: "music_menu"
+embedded_instances { id: "music" data: "components { id: \"m_menu_continuous\" component: \"/game/content/audio/banks/m_menu_continuous.sound\" }\ncomponents { id: \"m_menu_main\" component: \"/game/content/audio/banks/m_menu_main.sound\" }\n" }

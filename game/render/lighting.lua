@@ -1,0 +1,136 @@
+-- Per-frame shader light data for the stylized world: key/fill/haze palette, the 6
+-- nearest practical light pools and twelve oriented kart contact shadows.
+-- Reads the shared session bridge; no gameplay state is modified.
+local bridge=require "game.core.session"
+local presentation=require "game.core.audio.presentation"
+local M={}
+local POOLS,KARTS=6,12
+local far=vmath.vector4(0,-1000,0,1)
+local dark=vmath.vector4(0,0,0,0)
+local function v4(t,w) return vmath.vector4(t[1],t[2],t[3],w or t[4] or 1) end
+
+local function build(session)
+    local rig=session.world.environment.lighting
+    local anchors={}
+    for _,item in ipairs(session.track.landmarks or {}) do
+        local rule=item.asset and rig.rules[item.asset]
+        if rule and item.position then
+            local yaw=item.yaw or 0; local c,s=math.cos(yaw),math.sin(yaw)
+            local o=rule.offset; local p=item.position
+            anchors[#anchors+1]={x=p.x+o[1]*c+o[3]*s,y=(p.y or 0)+o[2],z=p.z-o[1]*s+o[3]*c,rule=rule}
+        end
+    end
+    for _,pool in ipairs(rig.pools or {}) do
+        anchors[#anchors+1]={x=pool.position[1],y=pool.position[2],z=pool.position[3],rule=pool}
+    end
+    -- Track-authored pools (generated beside the scenery, so they move with the layout).
+    for _,pool in ipairs(session.track.light_pools or {}) do
+        anchors[#anchors+1]={x=pool.position[1],y=pool.position[2],z=pool.position[3],rule=pool}
+    end
+    if rig.boost_pad then
+        local points=session.track.points
+        for _,pad in ipairs(session.track.boost_pads or {}) do
+            local p=points[pad.node]
+            anchors[#anchors+1]={x=pad.x or p.x,y=(pad.y or p.y or 0)+rig.boost_pad.height,z=pad.z or p.z,rule=rig.boost_pad}
+        end
+    end
+    for i,a in ipairs(anchors) do
+        a.pos=vmath.vector4(a.x,a.y,a.z,a.rule.radius)
+        a.color=v4(a.rule.color,a.rule.intensity)
+        a.priority=a.rule.priority or 1
+        a.phase=i*1.618
+    end
+    local state={session=session,rig=rig,anchors=anchors,order={},
+        pool_pos={},pool_col={},kart_pos={},kart_dir={}}
+    for i=1,POOLS do state.pool_pos[i]=far; state.pool_col[i]=dark end
+    for i=1,KARTS do state.kart_pos[i]=far; state.kart_dir[i]=vmath.vector4(0,1,1,1) end
+    return state
+end
+
+function M.init(constants)
+    -- Static palette defaults remain valid before a session exists.
+    constants.pool_pos={far,far,far,far,far,far}
+    constants.pool_col={dark,dark,dark,dark,dark,dark}
+    constants.grid=vmath.vector4(0,0,0,0)
+    constants.kart_pos={}
+    for i=1,KARTS do constants.kart_pos[i]=far end
+    local direction=vmath.vector4(0,1,1,1)
+    constants.kart_dir={}
+    for i=1,KARTS do constants.kart_dir[i]=direction end
+end
+
+function M.apply(self,constants,inverse_view,player_slot)
+    local camera=vmath.vector3(inverse_view.m03,inverse_view.m13,inverse_view.m23)
+    constants.cam_world=vmath.vector4(camera.x,camera.y,camera.z,1)
+    local session=bridge.current
+    if not session then
+        local stage=bridge.showcase
+        if not stage then return end
+        local rig=stage.rig
+        constants.key_dir=v4(rig.key_dir,0);constants.key_color=v4(rig.key_color)
+        constants.shade_color=v4(rig.shade_color);constants.fill_color=v4(rig.fill_color)
+        constants.haze_warm=v4(rig.haze_warm)
+        constants.haze=vmath.vector4(rig.haze.start,rig.haze.finish,rig.haze.max,0)
+        local positions,colors={},{ }
+        for i=1,POOLS do
+            local p=stage.pools[i]
+            positions[i]=p and v4(p.position,p.radius) or far
+            colors[i]=p and v4(p.color,p.intensity*(1+.04*math.sin(stage.time*2))) or dark
+        end
+        constants.pool_pos=positions;constants.pool_col=colors
+        return
+    end
+    if not session.world.environment.lighting then return end
+    local state=self.lighting
+    if not state or state.session~=session then state=build(session); self.lighting=state
+        local rig=state.rig
+        local k=vmath.normalize(vmath.vector3(rig.key_dir[1],rig.key_dir[2],rig.key_dir[3]))
+        constants.key_dir=vmath.vector4(k.x,k.y,k.z,0)
+        constants.key_color=v4(rig.key_color,1)
+        constants.shade_color=v4(rig.shade_color,1)
+        constants.fill_color=v4(rig.fill_color,1)
+        constants.haze_warm=v4(rig.haze_warm)
+        constants.haze=vmath.vector4(rig.haze.start,rig.haze.finish,rig.haze.max,0)
+    end
+    -- Rank pools around a point ahead of the player so upcoming lamps fade in early.
+    -- Landmark priority divides distance: focal sources are chosen from farther away.
+    local energy,_,pulse=presentation.values(session)
+    local time=session.clock.time or 0
+    local participant=player_slot and session.humans[player_slot]
+    local player=session.karts[participant and participant.entrant_id or 1]
+    local ahead=state.rig.focus_ahead or 0
+    local fx=player.x+math.sin(player.yaw)*ahead
+    local fz=player.z+math.cos(player.yaw)*ahead
+    local order=state.order
+    for i,a in ipairs(state.anchors) do
+        local dx,dz=a.x-fx,a.z-fz
+        a.distance=math.sqrt(dx*dx+dz*dz)/a.priority; order[i]=a
+    end
+    table.sort(order,function(a,b) return a.distance<b.distance end)
+    -- The next-ranked pool fades the last one in: switching never pops on screen.
+    local cutoff=order[POOLS+1] and order[POOLS+1].distance or 1e6
+    for i=1,POOLS do
+        local a=order[i]
+        if a then
+            local fade=math.min(1,math.max(0,(cutoff-a.distance)/8))
+            -- Restrained life: stage pools breathe with section energy/beat, furnaces flicker.
+            local music=a.rule.music
+            local level=music and (1-music.energy+music.energy*math.min(1.4,energy)+music.pulse*pulse) or 1
+            if a.rule.flicker then level=level*(1+a.rule.flicker*math.sin(time*11+a.phase)*math.sin(time*4.3+a.phase*2)) end
+            state.pool_pos[i]=a.pos
+            state.pool_col[i]=vmath.vector4(a.color.x,a.color.y,a.color.z,a.color.w*fade*level)
+        end
+    end
+    constants.pool_pos=state.pool_pos; constants.pool_col=state.pool_col
+    local shadow=state.rig.shadow
+    for i=1,KARTS do
+        local k=session.karts[i]
+        if k then
+            state.kart_pos[i]=vmath.vector4(k.x,k.y+shadow.ground_offset,k.z,1)
+            state.kart_dir[i]=vmath.vector4(math.sin(k.yaw),math.cos(k.yaw),shadow.half_length,shadow.half_width)
+        end
+    end
+    constants.grid=vmath.vector4(#session.karts,0,0,0)
+    constants.kart_pos=state.kart_pos; constants.kart_dir=state.kart_dir
+end
+return M

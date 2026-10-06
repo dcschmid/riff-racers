@@ -1,0 +1,42 @@
+{
+  "track_geometry_sha256": "c04b3e8238211bd969086290b97dde7ed89dba8018a8b6febf42c66d21598de8",
+  "landmark_sources_sha256": {
+    "assets/processed/metal/cliff-face.glb": "050e9149db12977561f2cb36f274ca5c09673241e46de6afd47d65f8f9c56337",
+    "assets/processed/metal/fire-brazier.glb": "f18ef26faec40118000fd69dc7a2799ea02f4b631dcead2c824e4eee8279f846",
+    "assets/processed/metal/frost-barrier-a.glb": "6d4b3812819fd6e16ddd36d46322faab7c78d764d7538d2ad12eb6ec16862fdc",
+    "assets/processed/metal/frost-barrier-b.glb": "3fc07c7acbb47e897dddccb4e61e12df73f0cd02cf3df24e872e867dc020265f",
+    "assets/processed/metal/frost-crystal-cluster.glb": "ff62e3b8f4372a143552915a229fc6d24c96f420c652670253dc266cfb64cbed",
+    "assets/processed/metal/frostfire-arch.glb": "414c4d3e935680b5899187cbf78fea16a8753a7302e08323274e1f320be8cf9e",
+    "assets/processed/metal/pine-cluster.glb": "aba24a905177068cdefd0ce017c1837d2c77929e4ce1d4230680d193fab39019",
+    "assets/processed/metal/timber-bridge-span.glb": "fe26b57c75f7e211c7141c5bdf473849307b4e70fd6dbdda5c42b68b0393140b",
+    "assets/processed/metal/track-light.glb": "4baf8246731299ab24d5c33ddaa07801176f4d332641368e548659efac4a9ed3",
+    "assets/processed/metal/watchfire-hall.glb": "574e5ec599532c0840946fe482697066af1d912a822cb72b8e590cd8fc732508"
+  },
+  "builder_sha256": "13121694fb981113c4d0eafbf65a229f25f5556c47263f01f742816c8a883fcd",
+  "props_sha256": "2b45190f2176aaca48716216886dee87f98bd5066c3d940872e6c8ee78d78482",
+  "generator_sha256": "b152c5ddbec8b738554c08e6aac5ac018c2333587378e40ff8d45a5bbd58f865",
+  "modules_sha256": {
+    "circuit_features": "6d3b9682eb21b55139755b7d407a2078196a72d76872e185fc280432bf50e221",
+    "circuit_chunks": "a8377ca8bbc51a74aa11021012313c506eba0feb9ee6489fa801ec9408186613",
+    "track_geometry": "8253ded304aff0763c211125b45de5ac5fe9d0af11f3cf07322ab3808b995b30"
+  },
+  "chunk_triangles": {
+    "c01_fire": 21924,
+    "c02_ridge": 25328,
+    "c03_ridge": 14316,
+    "c04_summit": 26052,
+    "c05_summit": 24904,
+    "c06_switchback": 22784,
+    "c07_switchback": 23088,
+    "c08_frost": 29104,
+    "c09_frost": 18068,
+    "c10_cliff": 12400,
+    "c11_hall": 10732,
+    "ground": 12,
+    "far_ne": 1072,
+    "far_nw": 1072,
+    "far_se": 1072,
+    "far_sw": 1072
+  },
+  "blender_version": "5.2.0 LTS"
+}

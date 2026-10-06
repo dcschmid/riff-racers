@@ -1,0 +1,5 @@
+aspect_ratio: 1.7777778
+fov: 1.0471976
+near_z: 0.1
+far_z: 300.0
+auto_aspect_ratio: 1

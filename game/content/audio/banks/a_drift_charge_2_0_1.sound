@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/kart/drift/drift_charge_2.wav"
+looping: 0
+group: "sfx"
+gain: 1
+speed: 1

@@ -1,0 +1,685 @@
+[
+ {
+  "id": "night_sky",
+  "asset": "night-sky",
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0
+ },
+ {
+  "id": "furnace_bank_0_rotor",
+  "asset": "fan-rotor",
+  "position": [
+   43.528,
+   2.5,
+   10.461
+  ],
+  "yaw": 1.0976,
+  "environment_animation": {
+   "type": "rotate",
+   "axis": "z",
+   "speed": 0.7,
+   "music_gain": 0.25
+  }
+ },
+ {
+  "id": "furnace_bank_0_smoke",
+  "asset": "smoke-plume",
+  "position": [
+   41.837,
+   7.6,
+   9.595
+  ],
+  "yaw": 1.0976,
+  "scale": 1.4,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.09,
+   "distance": 4,
+   "phase": 0.54,
+   "min": 0.65
+  }
+ },
+ {
+  "id": "furnace_bank_0_spark",
+  "asset": "ambient-sparks",
+  "position": [
+   43.404,
+   3.5,
+   10.397
+  ],
+  "yaw": 1.0976,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.2,
+   "distance": 1.5,
+   "minimum_energy": 0.65
+  }
+ },
+ {
+  "id": "furnace_bank_1_rotor",
+  "asset": "fan-rotor",
+  "position": [
+   74.126,
+   2.5,
+   -6.615
+  ],
+  "yaw": -1.2586,
+  "environment_animation": {
+   "type": "rotate",
+   "axis": "z",
+   "speed": 0.7,
+   "music_gain": 0.25
+  }
+ },
+ {
+  "id": "furnace_bank_1_smoke",
+  "asset": "smoke-plume",
+  "position": [
+   75.934,
+   7.6,
+   -7.199
+  ],
+  "yaw": -1.2586,
+  "scale": 1.4,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.09,
+   "distance": 4,
+   "phase": 0.94,
+   "min": 0.65
+  }
+ },
+ {
+  "id": "furnace_bank_1_spark",
+  "asset": "ambient-sparks",
+  "position": [
+   74.259,
+   3.5,
+   -6.658
+  ],
+  "yaw": -1.2586,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.2,
+   "distance": 1.5,
+   "minimum_energy": 0.65
+  }
+ },
+ {
+  "id": "furnace_bank_2_rotor",
+  "asset": "fan-rotor",
+  "position": [
+   43.304,
+   2.5,
+   -22.397
+  ],
+  "yaw": 1.3594,
+  "environment_animation": {
+   "type": "rotate",
+   "axis": "z",
+   "speed": 0.7,
+   "music_gain": 0.25
+  }
+ },
+ {
+  "id": "furnace_bank_2_smoke",
+  "asset": "smoke-plume",
+  "position": [
+   41.446,
+   7.6,
+   -22.796
+  ],
+  "yaw": 1.3594,
+  "scale": 1.4,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.09,
+   "distance": 4,
+   "phase": 1.34,
+   "min": 0.65
+  }
+ },
+ {
+  "id": "furnace_bank_2_spark",
+  "asset": "ambient-sparks",
+  "position": [
+   43.167,
+   3.5,
+   -22.427
+  ],
+  "yaw": 1.3594,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.2,
+   "distance": 1.5,
+   "minimum_energy": 0.65
+  }
+ },
+ {
+  "id": "furnace_bank_3_rotor",
+  "asset": "fan-rotor",
+  "position": [
+   77.107,
+   2.5,
+   -37.953
+  ],
+  "yaw": 4.6319,
+  "environment_animation": {
+   "type": "rotate",
+   "axis": "z",
+   "speed": 0.7,
+   "music_gain": 0.25
+  }
+ },
+ {
+  "id": "furnace_bank_4_rotor",
+  "asset": "fan-rotor",
+  "position": [
+   86.389,
+   2.5,
+   -90.806
+  ],
+  "yaw": 4.6319,
+  "environment_animation": {
+   "type": "rotate",
+   "axis": "z",
+   "speed": 0.7,
+   "music_gain": 0.25
+  }
+ },
+ {
+  "id": "furnace_piston_a_head",
+  "asset": "piston-head",
+  "position": [
+   51.837,
+   0,
+   5.529
+  ],
+  "yaw": 1.3594,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "furnace_piston_a",
+   "axis": "z"
+  }
+ },
+ {
+  "id": "furnace_piston_b_head",
+  "asset": "piston-head",
+  "position": [
+   65.589,
+   0,
+   -15.03
+  ],
+  "yaw": -1.5204,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "furnace_piston_b",
+   "axis": "z"
+  }
+ },
+ {
+  "id": "amp_lane_1_lamp",
+  "asset": "lane-lamp",
+  "position": [
+   -92.014,
+   0.07,
+   42.8
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "timed",
+   "lane": "amp_lane_1"
+  }
+ },
+ {
+  "id": "amp_lane_2_lamp",
+  "asset": "lane-lamp",
+  "position": [
+   -92.528,
+   0.07,
+   49.18
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "timed",
+   "lane": "amp_lane_2"
+  }
+ },
+ {
+  "id": "amp_lane_3_lamp",
+  "asset": "lane-lamp",
+  "position": [
+   -123.024,
+   0.07,
+   40.298
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "timed",
+   "lane": "amp_lane_3"
+  }
+ },
+ {
+  "id": "amp_lane_4_lamp",
+  "asset": "lane-lamp",
+  "position": [
+   -123.539,
+   0.07,
+   46.677
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "timed",
+   "lane": "amp_lane_4"
+  }
+ },
+ {
+  "id": "stage_crowd_0",
+  "asset": "crowd-row-a",
+  "position": [
+   -147.84,
+   0,
+   -146.688
+  ],
+  "yaw": 1.4903,
+  "scale": 1,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.8,
+   "bpm_sync": true,
+   "amplitude": 0.025,
+   "music_gain": 2,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "stage_crowd_1",
+  "asset": "crowd-row-b",
+  "position": [
+   -149.806,
+   0,
+   -122.335
+  ],
+  "yaw": 1.4903,
+  "scale": 1,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.8,
+   "bpm_sync": true,
+   "amplitude": 0.025,
+   "music_gain": 2,
+   "phase": 0.22
+  }
+ },
+ {
+  "id": "stage_crowd_2",
+  "asset": "crowd-row-a",
+  "position": [
+   -153.736,
+   0,
+   -73.628
+  ],
+  "yaw": 1.4903,
+  "scale": 1,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.8,
+   "bpm_sync": true,
+   "amplitude": 0.025,
+   "music_gain": 2,
+   "phase": 0.44
+  }
+ },
+ {
+  "id": "stage_crowd_3",
+  "asset": "crowd-row-b",
+  "position": [
+   -154.888,
+   0,
+   -47.861
+  ],
+  "yaw": 1.7259,
+  "scale": 1,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.8,
+   "bpm_sync": true,
+   "amplitude": 0.025,
+   "music_gain": 2,
+   "phase": 0.66
+  }
+ },
+ {
+  "id": "stage_sweep_0",
+  "asset": "light-sweep",
+  "position": [
+   -115.061,
+   10.8,
+   -127.701
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.1,
+   "amplitude": 0.5,
+   "music_gain": 0.3,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "stage_sweep_1",
+  "asset": "light-sweep",
+  "position": [
+   -116.372,
+   10.8,
+   -111.466
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.1,
+   "amplitude": 0.5,
+   "music_gain": 0.3,
+   "phase": 0.25
+  }
+ },
+ {
+  "id": "stage_sweep_2",
+  "asset": "light-sweep",
+  "position": [
+   -118.992,
+   10.8,
+   -78.995
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.1,
+   "amplitude": 0.5,
+   "music_gain": 0.3,
+   "phase": 0.5
+  }
+ },
+ {
+  "id": "stage_sweep_3",
+  "asset": "light-sweep",
+  "position": [
+   -120.302,
+   10.8,
+   -62.759
+  ],
+  "yaw": -1.6513,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.1,
+   "amplitude": 0.5,
+   "music_gain": 0.3,
+   "phase": 0.75
+  }
+ },
+ {
+  "id": "mosh_sweep_0",
+  "asset": "light-sweep",
+  "position": [
+   -37.945,
+   8.0,
+   27.901
+  ],
+  "yaw": 3.6416,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.12,
+   "amplitude": 0.7,
+   "music_gain": 0.35,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "mosh_sweep_1",
+  "asset": "light-sweep",
+  "position": [
+   -32.968,
+   8.0,
+   10.939
+  ],
+  "yaw": 5.2124,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.12,
+   "amplitude": 0.7,
+   "music_gain": 0.35,
+   "phase": 0.25
+  }
+ },
+ {
+  "id": "mosh_sweep_2",
+  "asset": "light-sweep",
+  "position": [
+   -49.93,
+   8.0,
+   5.962
+  ],
+  "yaw": 6.7832,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.12,
+   "amplitude": 0.7,
+   "music_gain": 0.35,
+   "phase": 0.5
+  }
+ },
+ {
+  "id": "mosh_sweep_3",
+  "asset": "light-sweep",
+  "position": [
+   -54.907,
+   8.0,
+   22.924
+  ],
+  "yaw": 8.354,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "z",
+   "speed": 0.12,
+   "amplitude": 0.7,
+   "music_gain": 0.35,
+   "phase": 0.75
+  }
+ },
+ {
+  "id": "mosh_crowd_0",
+  "asset": "crowd-row-b",
+  "position": [
+   -38.59,
+   0,
+   19.653
+  ],
+  "yaw": 4.2416,
+  "scale": 0.9,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.8,
+   "bpm_sync": true,
+   "amplitude": 0.025,
+   "music_gain": 2,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "mosh_crowd_1",
+  "asset": "crowd-row-a",
+  "position": [
+   -49.285,
+   0,
+   14.21
+  ],
+  "yaw": 7.3832,
+  "scale": 0.9,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.8,
+   "bpm_sync": true,
+   "amplitude": 0.025,
+   "music_gain": 2,
+   "phase": 0.3
+  }
+ },
+ {
+  "id": "crew_0",
+  "asset": "ambient-worker",
+  "position": [
+   51.667,
+   0,
+   0.633
+  ],
+  "yaw": -4.4002,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.22,
+   "amplitude": 0.035,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "crew_1",
+  "asset": "ambient-worker",
+  "position": [
+   35.724,
+   0,
+   -151.418
+  ],
+  "yaw": -3.6148,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.22,
+   "amplitude": 0.035,
+   "phase": 0.13
+  }
+ },
+ {
+  "id": "crew_2",
+  "asset": "ambient-worker",
+  "position": [
+   -60.808,
+   0,
+   82.315
+  ],
+  "yaw": 0.1694,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.22,
+   "amplitude": 0.035,
+   "phase": 0.26
+  }
+ },
+ {
+  "id": "crew_3",
+  "asset": "ambient-worker",
+  "position": [
+   -198.337,
+   0,
+   67.248
+  ],
+  "yaw": -0.9641,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.22,
+   "amplitude": 0.035,
+   "phase": 0.39
+  }
+ },
+ {
+  "id": "crew_4",
+  "asset": "ambient-worker",
+  "position": [
+   54.736,
+   0,
+   -116.292
+  ],
+  "yaw": 1.4903,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.22,
+   "amplitude": 0.035,
+   "phase": 0.52
+  }
+ },
+ {
+  "id": "crew_5",
+  "asset": "ambient-worker",
+  "position": [
+   -34.896,
+   0,
+   -175.134
+  ],
+  "yaw": -4.342,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.22,
+   "amplitude": 0.035,
+   "phase": 0.65
+  }
+ }
+]

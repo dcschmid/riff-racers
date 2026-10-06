@@ -1,0 +1,13 @@
+#!/bin/sh
+# Development/QA only. Never called by the shipped game.
+set -u
+printf 'Linux graphics environment\n'
+uname -sr
+printf 'DISPLAY=%s WAYLAND_DISPLAY=%s XDG_SESSION_TYPE=%s\n' "${DISPLAY:-unset}" "${WAYLAND_DISPLAY:-unset}" "${XDG_SESSION_TYPE:-unset}"
+for key in LIBGL_ALWAYS_SOFTWARE LIBGL_ALWAYS_INDIRECT GALLIUM_DRIVER MESA_LOADER_DRIVER_OVERRIDE VK_ICD_FILENAMES VK_DRIVER_FILES VK_LOADER_DRIVERS_SELECT DRI_PRIME __NV_PRIME_RENDER_OFFLOAD __GLX_VENDOR_LIBRARY_NAME MESA_VK_DEVICE_SELECT; do
+    value=$(printenv "$key" 2>/dev/null || printf 'unset')
+    printf '%s=%s\n' "$key" "$value"
+done
+if command -v lspci >/dev/null 2>&1;then lspci -nnk | grep -A3 -E 'VGA|3D controller|Display controller';fi
+if command -v glxinfo >/dev/null 2>&1;then glxinfo -B;else printf 'glxinfo unavailable (optional QA tool)\n';fi
+if command -v vulkaninfo >/dev/null 2>&1;then vulkaninfo --summary;else printf 'vulkaninfo unavailable (optional QA tool)\n';fi

@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/cathedral_of_ash/metal-circuit-c03_procession.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

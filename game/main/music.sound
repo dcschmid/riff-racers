@@ -1,0 +1,4 @@
+sound: "/assets/processed/iron-chorus.wav"
+looping: 1
+gain: 0.85
+group: "music"

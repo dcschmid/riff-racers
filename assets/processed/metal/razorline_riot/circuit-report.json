@@ -1,0 +1,62 @@
+{
+  "c01_blade": {
+    "objects": 120,
+    "triangles": 28072
+  },
+  "c02_brake": {
+    "objects": 73,
+    "triangles": 19576
+  },
+  "c03_breakneck": {
+    "objects": 159,
+    "triangles": 23608
+  },
+  "c04_saw": {
+    "objects": 98,
+    "triangles": 22780
+  },
+  "c05_pit_dive": {
+    "objects": 194,
+    "triangles": 24268
+  },
+  "c06_stage_dive": {
+    "objects": 176,
+    "triangles": 21716
+  },
+  "c07_slash": {
+    "objects": 69,
+    "triangles": 22032
+  },
+  "c08_mosh": {
+    "objects": 139,
+    "triangles": 33072
+  },
+  "c09_mosh": {
+    "objects": 122,
+    "triangles": 18652
+  },
+  "c10_final": {
+    "objects": 111,
+    "triangles": 28492
+  },
+  "ground": {
+    "objects": 1,
+    "triangles": 12
+  },
+  "far_ne": {
+    "objects": 159,
+    "triangles": 9660
+  },
+  "far_nw": {
+    "objects": 243,
+    "triangles": 7948
+  },
+  "far_se": {
+    "objects": 4,
+    "triangles": 6688
+  },
+  "far_sw": {
+    "objects": 90,
+    "triangles": 4984
+  }
+}

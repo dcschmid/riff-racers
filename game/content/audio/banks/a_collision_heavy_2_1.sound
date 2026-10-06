@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/kart/collision/collision_heavy_3.wav"
+looping: 0
+group: "sfx"
+gain: 1
+speed: 1

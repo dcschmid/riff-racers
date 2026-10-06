@@ -1,0 +1,66 @@
+{
+  "c01_nave": {
+    "objects": 187,
+    "triangles": 26980
+  },
+  "c02_nave": {
+    "objects": 102,
+    "triangles": 16472
+  },
+  "c03_procession": {
+    "objects": 169,
+    "triangles": 31248
+  },
+  "c04_procession": {
+    "objects": 142,
+    "triangles": 25956
+  },
+  "c05_doom": {
+    "objects": 156,
+    "triangles": 26448
+  },
+  "c06_altar": {
+    "objects": 148,
+    "triangles": 23084
+  },
+  "c07_crypt": {
+    "objects": 212,
+    "triangles": 23488
+  },
+  "c08_bell": {
+    "objects": 130,
+    "triangles": 35488
+  },
+  "c09_chain": {
+    "objects": 127,
+    "triangles": 34912
+  },
+  "c10_organ": {
+    "objects": 147,
+    "triangles": 28536
+  },
+  "c11_pit": {
+    "objects": 38,
+    "triangles": 8432
+  },
+  "ground": {
+    "objects": 1,
+    "triangles": 12
+  },
+  "far_ne": {
+    "objects": 3,
+    "triangles": 7224
+  },
+  "far_nw": {
+    "objects": 1,
+    "triangles": 3316
+  },
+  "far_se": {
+    "objects": 1,
+    "triangles": 3316
+  },
+  "far_sw": {
+    "objects": 1,
+    "triangles": 3316
+  }
+}

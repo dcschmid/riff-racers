@@ -1,0 +1,27 @@
+#version 140
+// Mika-only skinned variant of riff_stylized.vp: identical outputs, with Defold's GPU skinning applied first.
+// Local vertex space is required for GPU skinning (bone matrices come from the engine's pose matrix cache).
+in highp vec4 position;
+in mediump vec3 normal;
+in mediump vec4 color;
+in mediump vec4 bone_weights;
+in mediump vec4 bone_indices;
+out mediump vec4 var_color;
+out highp vec3 var_world;
+out mediump vec3 var_world_normal;
+uniform vs_uniforms {
+    highp mat4 mtx_worldview;
+    highp mat4 mtx_proj;
+    highp mat4 mtx_world;
+    mediump vec4 animation_data;
+};
+#include "/builtins/materials/skinning.glsl"
+void main() {
+    vec4 skinned_position = get_skinned_position(position);
+    vec3 skinned_normal = get_skinned_normal(normal);
+    // World-space data keeps practical light pools, contact shadows and haze stable.
+    var_world = (mtx_world * vec4(skinned_position.xyz, 1.0)).xyz;
+    var_world_normal = normalize(mat3(mtx_world) * skinned_normal);
+    var_color = color;
+    gl_Position = mtx_proj * (mtx_worldview * vec4(skinned_position.xyz, 1.0));
+}

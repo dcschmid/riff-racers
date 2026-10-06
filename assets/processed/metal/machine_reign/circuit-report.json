@@ -1,0 +1,62 @@
+{
+  "c01_line_zero": {
+    "objects": 106,
+    "triangles": 20500
+  },
+  "c02_hydraulic": {
+    "objects": 146,
+    "triangles": 20092
+  },
+  "c03_assembly": {
+    "objects": 155,
+    "triangles": 24772
+  },
+  "c04_conveyor": {
+    "objects": 187,
+    "triangles": 28336
+  },
+  "c05_fan_hall": {
+    "objects": 107,
+    "triangles": 22728
+  },
+  "c06_press_floor": {
+    "objects": 157,
+    "triangles": 30404
+  },
+  "c07_robot": {
+    "objects": 204,
+    "triangles": 28348
+  },
+  "c08_robot": {
+    "objects": 83,
+    "triangles": 22428
+  },
+  "c09_smelter": {
+    "objects": 72,
+    "triangles": 16360
+  },
+  "c10_final": {
+    "objects": 118,
+    "triangles": 27656
+  },
+  "ground": {
+    "objects": 1,
+    "triangles": 12
+  },
+  "far_ne": {
+    "objects": 249,
+    "triangles": 7964
+  },
+  "far_nw": {
+    "objects": 169,
+    "triangles": 6620
+  },
+  "far_se": {
+    "objects": 104,
+    "triangles": 5892
+  },
+  "far_sw": {
+    "objects": 4,
+    "triangles": 7976
+  }
+}

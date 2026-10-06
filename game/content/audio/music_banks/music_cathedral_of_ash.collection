@@ -1,0 +1,2 @@
+name: "music_cathedral_of_ash"
+embedded_instances { id: "music" data: "components { id: \"m_cathedral_of_ash_continuous\" component: \"/game/content/audio/banks/m_cathedral_of_ash_continuous.sound\" }\ncomponents { id: \"m_cathedral_of_ash_main\" component: \"/game/content/audio/banks/m_cathedral_of_ash_main.sound\" }\n" }

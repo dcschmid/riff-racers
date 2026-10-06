@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/ui/screen_transition.wav"
+looping: 0
+group: "ui"
+gain: 1
+speed: 1

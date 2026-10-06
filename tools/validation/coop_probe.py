@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Native local co-op journey: real Linux input, Bullet world, cameras, UI and save.
+Finishes are opt-in checkpoint fixtures, not claims of human-driven timed laps.
+"""
+import os,re,time
+from pathlib import Path
+import menu_probe as fixture
+from virtual_gamepad import Gamepad
+run=None
+pads=[]
+profiles=[]
+def button(pad,code=304,binding='pad_confirm'):
+    start=run.log.stat().st_size
+    pad.event(1,code,1)
+    deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+        if any('SHELL_INPUT' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
+        time.sleep(.02)
+    else:raise RuntimeError('No controller acknowledgement '+binding)
+    pad.event(1,code,0)
+    deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+        if any('SHELL_RELEASE' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
+        time.sleep(.02)
+    else:raise RuntimeError('No controller release acknowledgement '+binding)
+    time.sleep(.25)
+def tap(name):fixture.run=run;fixture.tap(name)
+def key(name):
+    binding={'F7':'probe_resize','F8':'probe_finish','F9':'probe_first_finish'}[name]
+    start=run.log.stat().st_size;fixture.key(name,1);deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+        if any('SHELL_INPUT' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
+        time.sleep(.02)
+    else:raise RuntimeError('No fixture key acknowledgement '+name)
+    fixture.key(name,0);time.sleep(.3)
+def trace():
+    start=run.log.stat().st_size;deadline=time.monotonic()+20
+    while time.monotonic()<deadline:
+        text=run.log.read_text()
+        assert 'ERROR:SCRIPT:' not in text,text[-2200:]
+        lines=[line for line in text[start:].splitlines() if 'COOP_TRACE' in line]
+        if lines:return dict(re.findall(r'(\w+)=([^ ]+)',lines[-1]))
+        time.sleep(.05)
+    raise RuntimeError('No fresh telemetry')
+def boot(label,profile,extra=()):
+    global run
+    run=fixture.Run(label,profile,('--config=racing.coop_probe=1','--config=racing.input_debug=1',*extra));fixture.run=run
+    run.wait('SHELL_STATE INTRO' if not extra else 'SHELL_PROFILE fans=')
+    if 'SHELL_STATE INTRO' in run.log.read_text():tap('Return');run.wait('SHELL_STATE TITLE')
+    else:run.wait('SHELL_STATE TITLE')
+    tap('Return');run.wait('SHELL_STATE MAIN_MENU')
+def lobby():
+    tap('Down');tap('Return');run.wait('SHELL_STATE COOP_LOBBY')
+def select(tour=False):
+    run.wait('SHELL_STATE COOP_SELECT')
+    if tour:tap('Down')
+    tap('Return')
+    if not tour:
+        run.wait('SHELL_STATE TRACK_SELECT');tap('Return');tap('Return')
+    run.wait('SHELL_STATE DIFFICULTY')
+    for _ in range(3):tap('Down')
+    tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE racing',30)
+def finish():
+    key('F8');run.wait('COOP_FIXTURE_ALL_FINISHED');run.wait('SHELL_RESULTS_FINAL',30)
+    run.wait('SHELL_RESULT_PAGE standings')
+    fixture.shot('coop-standings')
+    fixture.continue_result('performance');fixture.shot('coop-performance')
+    fixture.continue_result('rewards');time.sleep(2);fixture.shot('coop-rewards')
+    fixture.continue_result('actions')
+def close():
+    if run and run.process.poll() is None:run.close()
+try:
+    profile='coop-keyboard-'+str(os.getpid());profiles.append(profile)
+    boot('coop-keyboard',profile);lobby();tap('Return');tap('Return')
+    pad=Gamepad();pads.append(pad);time.sleep(1);button(pad)
+    fixture.shot('coop-lobby')
+    pad.close();run.wait('SHELL_DISCONNECTED COOP_LOBBY')
+    pad=Gamepad();pads.append(pad);time.sleep(1);button(pad);tap('Return')
+    select(tour=True)
+    first=trace();assert first['mode']=='coop' and first['p1']=='keyboard'
+    fixture.key('w',1);a=trace();fixture.key('w',0)
+    assert float(a['throttle1'])==1 and float(a['throttle2'])==0 and float(a['speed1'])>2,a
+    pad.event(3,5,0);a=trace();pad.event(3,5,-32768)
+    assert float(a['throttle1'])==0 and .2<float(a['throttle2'])<.8 and float(a['speed2'])>2,a
+    pad.event(3,0,16384);a=trace();pad.event(3,0,0)
+    assert -.8<float(a['steer2'])<-.2 and float(a['steer1'])==0,a
+    pad.event(3,0,1000);a=trace();pad.event(3,0,0);assert float(a['steer2'])==0,'native deadzone failed'
+    fixture.shot('coop-split-hud')
+    button(pad,315,'pad_start');run.wait('SHELL_STATE PAUSE')
+    before=trace();tap('Down');after=trace()
+    assert before['time']==after['time'],'Global race timer continued paused'
+    assert 'SHELL_FOCUS PAUSE 2' not in run.log.read_text(),'Other player navigated owned pause menu'
+    # The owner opens Settings from Pause (D-pad down x4, A); the non-owner keyboard cannot move inside it either.
+    for n in range(2,6):
+        pad.event(3,17,1);run.wait('SHELL_FOCUS PAUSE %d'%n);pad.event(3,17,0);time.sleep(.3)
+    button(pad);run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE')
+    tap('Down');time.sleep(.3)
+    assert 'SHELL_FOCUS SETTINGS 2' not in run.log.read_text(),'Other player navigated the owned settings screen'
+    button(pad,305,'pad_back');run.wait('SHELL_PAUSE PAUSE paused=true')
+    button(pad,315,'pad_start');run.wait('SHELL_STATE RACE')
+    old=trace();pad.close();run.wait('SHELL_STATE RECONNECT');before=trace();after=trace()
+    assert before['time']==after['time'] and before['p1']==old['p1'],'disconnect changed progress or other ownership'
+    fixture.shot('coop-reconnect')
+    pad=Gamepad();pads.append(pad);time.sleep(1);button(pad);button(pad);run.wait('SHELL_STATE RACE')
+    resumed=trace();assert resumed['p1']==old['p1'] and float(resumed['time'])>float(after['time'])
+    key('F7');run.wait('viewport=0,325,980,325');fixture.shot('coop-resized')
+    key('F7');run.wait('viewport=0,360,1280,360')
+    key('F9');run.wait('COOP_FIXTURE_FIRST_FINISHED');time.sleep(21)
+    assert 'SHELL_RESULTS_FINAL' not in run.log.read_text(),'First finisher forced co-op completion'
+    finish();fixture.shot('coop-tour-actions');tap('Down');tap('Return');run.wait('SHELL_STATE MAIN_MENU');close()
+    # Restart keeps progression and leg boundary; physical assignments must be rejoined.
+    boot('coop-resume',profile,('--config=display.fullscreen=1',));lobby()
+    tap('Return');tap('Return');button(pad);button(pad);tap('Return');run.wait('SHELL_STATE COOP_SELECT')
+    tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_RACE_PHASE racing',30)
+    for leg in range(2,6):
+        finish();fixture.shot('coop-tour-'+str(leg))
+        if leg<5:
+            tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_RACE_PHASE racing',30)
+    tap('Return');run.wait('SHELL_STATE MAIN_MENU');close();pad.close()
+    # Two controllers connected before startup; join in reverse physical order.
+    a=Gamepad();b=Gamepad();pads.extend([a,b])
+    profile2='coop-pads-'+str(os.getpid());profiles.append(profile2)
+    boot('coop-two-pads',profile2);lobby();button(b);button(b);button(a);button(a);button(b)
+    select()
+    baseline=trace();assert baseline['p1']!=baseline['p2'] and baseline['p1']!='keyboard'
+    b.event(3,5,0);a.event(3,0,-16384);t=trace();b.event(3,5,-32768);a.event(3,0,0)
+    assert .2<float(t['throttle1'])<.8 and float(t['throttle2'])==0 and .2<float(t['steer2'])<.8,t
+    button(a,315,'pad_start');run.wait('SHELL_STATE PAUSE');button(a,315,'pad_start');run.wait('SHELL_STATE RACE')
+    finish();tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
+    # Solo after co-op uses one assigned controller and one world pass.
+    button(b);run.wait('SHELL_STATE TRACK_SELECT');button(b);button(b);run.wait('SHELL_STATE DIFFICULTY')
+    for _ in range(3):tap('Down')
+    solo_start=run.log.stat().st_size
+    button(b);run.wait('SHELL_STATE RACE_INTRO');button(b);run.wait('SHELL_RACE_PHASE racing',30)
+    t=trace();assert t['mode']=='solo' and t['p2']=='nil',t
+    b.event(3,5,0);t=trace();b.event(3,5,-32768);assert float(t['throttle1'])>.2 and float(t['speed1'])>2,t
+    solo_render=run.log.read_text()[solo_start:]
+    assert 'RIFF_RENDER mode=SOLO camera=1' in solo_render and 'camera=2' not in solo_render,'Solo rendered two views'
+    print('CO-OP NATIVE PASS: keyboard+pad, two pads, reverse joins, analog/deadzone, hot-plug, pause ownership, reconnect, resize, fullscreen startup, five-track tour, restart/progression, results and Solo controller regression')
+finally:
+    close()
+    for pad in pads:pad.close()
+    for profile in profiles:
+        # Only isolated fixture save paths created by this probe.
+        for log in fixture.OUT.glob('coop-*.log'):
+            for line in log.read_text().splitlines():
+                if 'SHELL_SAVE_PATH ' in line:
+                    p=Path(line.split('SHELL_SAVE_PATH ',1)[1])
+                    if p.name==profile:p.unlink(missing_ok=True);Path(str(p)+'.backup').unlink(missing_ok=True)

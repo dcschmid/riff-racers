@@ -1,0 +1,313 @@
+[
+ {
+  "id": "night_sky",
+  "asset": "night-sky-cathedral",
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0
+ },
+ {
+  "id": "doom_1_l_leaf",
+  "asset": "doom-gate-leaf",
+  "position": [
+   302.083,
+   10.376,
+   177.424
+  ],
+  "yaw": 4.7124,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "doom_1_l",
+   "axis": "z"
+  }
+ },
+ {
+  "id": "doom_1_r_leaf",
+  "asset": "doom-gate-leaf",
+  "position": [
+   274.583,
+   10.376,
+   177.424
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "doom_1_r",
+   "axis": "z"
+  }
+ },
+ {
+  "id": "doom_2_l_leaf",
+  "asset": "doom-gate-leaf",
+  "position": [
+   302.083,
+   10.847,
+   130.365
+  ],
+  "yaw": 4.7124,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "doom_2_l",
+   "axis": "z"
+  }
+ },
+ {
+  "id": "doom_2_r_leaf",
+  "asset": "doom-gate-leaf",
+  "position": [
+   274.583,
+   10.847,
+   130.365
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "doom_2_r",
+   "axis": "z"
+  }
+ },
+ {
+  "id": "ash_0",
+  "asset": "smoke-plume",
+  "position": [
+   15.955,
+   7.234,
+   12.058
+  ],
+  "yaw": -1.5708,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 0.4,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "ash_1",
+  "asset": "smoke-plume",
+  "position": [
+   16.17,
+   7.919,
+   60.289
+  ],
+  "yaw": -1.5708,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 0.71,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "ash_2",
+  "asset": "smoke-plume",
+  "position": [
+   16.385,
+   9.119,
+   108.521
+  ],
+  "yaw": -1.5708,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 1.02,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "ash_3",
+  "asset": "smoke-plume",
+  "position": [
+   16.605,
+   10.35,
+   156.753
+  ],
+  "yaw": -1.5708,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 1.33,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "ash_4",
+  "asset": "smoke-plume",
+  "position": [
+   16.82,
+   11.125,
+   204.984
+  ],
+  "yaw": -1.5708,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 1.64,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "ash_5",
+  "asset": "smoke-plume",
+  "position": [
+   23.981,
+   12.1,
+   269.55
+  ],
+  "yaw": 3.0631,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 1.95,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "ash_6",
+  "asset": "smoke-plume",
+  "position": [
+   83.201,
+   12.867,
+   268.953
+  ],
+  "yaw": 3.3234,
+  "scale": 1.6,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.07,
+   "distance": 5,
+   "phase": 2.26,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "embers_0",
+  "asset": "ambient-sparks",
+  "position": [
+   308.233,
+   15.496,
+   77.071
+  ],
+  "yaw": 4.7124,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.0,
+   "distance": 2.2,
+   "minimum_energy": 0.5
+  }
+ },
+ {
+  "id": "embers_1",
+  "asset": "ambient-sparks",
+  "position": [
+   268.433,
+   15.496,
+   77.071
+  ],
+  "yaw": 1.5708,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.0,
+   "distance": 2.2,
+   "minimum_energy": 0.5
+  }
+ },
+ {
+  "id": "embers_2",
+  "asset": "ambient-sparks",
+  "position": [
+   307.833,
+   16.2,
+   50.071
+  ],
+  "yaw": 4.7124,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.0,
+   "distance": 2.2,
+   "minimum_energy": 0.5
+  }
+ },
+ {
+  "id": "embers_3",
+  "asset": "ambient-sparks",
+  "position": [
+   268.833,
+   16.2,
+   50.071
+  ],
+  "yaw": 1.5708,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.0,
+   "distance": 2.2,
+   "minimum_energy": 0.5
+  }
+ },
+ {
+  "id": "embers_4",
+  "asset": "ambient-sparks",
+  "position": [
+   307.833,
+   16.2,
+   22.071
+  ],
+  "yaw": 4.7124,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.0,
+   "distance": 2.2,
+   "minimum_energy": 0.5
+  }
+ },
+ {
+  "id": "embers_5",
+  "asset": "ambient-sparks",
+  "position": [
+   268.833,
+   16.2,
+   22.071
+  ],
+  "yaw": 1.5708,
+  "unlit": true,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 1.0,
+   "distance": 2.2,
+   "minimum_energy": 0.5
+  }
+ }
+]

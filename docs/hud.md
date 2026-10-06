@@ -1,0 +1,187 @@
+# In-race HUD
+
+Solo race HUD for Riff Racers. Co-op keeps `game/ui/coop/hud.lua` (see "Co-op" below).
+
+Look: dark navy backing, white/cyan readability, the world accent as decoration only
+(underlines, flank bars, the equalizer stub, kickers), Lato Black Italic numerals, small
+music motifs. State colours are fixed across worlds so a state always reads the same
+(warm = Groove building, cyan = Amplify ready, magenta = Amplify active, red-orange = lost
+place / wrong way / final lap, gold = first place / new best).
+
+## Architecture
+
+```
+session (game.core.session.current)      read-only polling, shared_state=1
+   └─ game/ui/hud/model.lua   step(m,session,ctx) -> v     pure Lua, headless-tested
+        ├─ triggers.lua       edge detectors diff the session against m.prev, push callouts
+        ├─ callouts.lua       two-lane priority queue (main + info), clock driven
+        ├─ derive.lua         ordinal, clock text, lap state, rival gaps, guidance, wrong-way
+        └─ present.lua        builds the per-frame view table v (allocated once, reused)
+   └─ game/ui/hud/hud.lua     scene controller: anchor groups, scrims, intro slide, widget loop
+        ├─ ui.lua             item wrappers: set text/colour/position/scale only when changed
+        └─ w_*.lua            widgets (draw only): position, rivals, debug, times, groove,
+                              speed, callouts, guidance, start, finish
+```
+
+`game/ui/hud.gui` is only a skeleton (fonts, material, `max_nodes: 256`); every node is
+built at runtime. The race collections still reference `/game/ui/hud.gui`, so the generator
+(`tools/asset_import/presentation_assets.py`) is unchanged. `game/ui/hud.gui_script`
+decides visibility and feeds the live session; it is about 50 lines.
+
+Rules the design relies on:
+
+* **No gameplay logic is duplicated and none is written.** The model only reads
+  `race.drivers[i]`, `karts[i]`, `track`, `world`, `assists`, `routes`, `scoring`, `entries`
+  and the session bus. `game/core/**` is untouched.
+* **Everything is derived from the session and one clock.** Widgets keep no animation
+  state; there are no `gui.animate` calls or timers, so a reset leaves nothing running.
+* **The clock is wall time**, not the race `dt`: the race proxy time step is 0 while
+  results are classified, and the finish card must still animate. Frame `dt` is clamped to
+  0.1 s, so under very low frame rates the HUD clock runs slower than real time.
+* **Session identity.** A new session table (retry, R restart, next track) or a race clock
+  that ran backwards resets the model: callouts, the finish card, the intro clock and the
+  personal-best baseline are all re-initialised, and nothing fires on the first frame.
+* **Entrant id.** `model.step` takes `ctx.entrant` (default: the first human) so a future
+  co-op HUD can reuse the model per player.
+
+## Visibility
+
+`hud.gui_script` hides the HUD while `session.shell_reveal` is set and on the screens
+PAUSE, HELP, RECONNECT, RESULTS, RACE_LOADING and RACE_INTRO, and whenever `state.pause_ui` is set (Settings and
+Driving Assists opened from Pause). **Solo stays visible in
+RACE_FINISH**: the HUD owns the finish card and `game/ui/race/screen.lua` draws nothing for
+solo there. Co-op still hides the HUD in RACE_FINISH and keeps the old shell overlay.
+Returning to the same session after a pause only re-fades for 0.15 s; a new session plays
+the full staggered intro. `racing.showcase` / `racing.preview_capture` still disable the HUD.
+
+## Layout
+
+All nodes live under one `ADJUST_FIT` root in the 1280×720 canvas. Seven size-0 anchor
+groups are re-placed from `game/ui/hud/layout.lua` when the window changes, so corner
+clusters pin to the real window edges (ultrawide and 4:3 included) and centre clusters stay
+on the canvas centre. Safe margins are 60 (x) and 38 (y).
+
+| Group | Contents |
+|---|---|
+| TL top-left | Position numeral (scale spring + colour pulse on a change), ordinal, "/ N", accent underline with a small equalizer stub, **LAP n / N** (FINAL in warn on the last lap), rival strip (name + approximate gap ahead/behind) |
+| TR top-right | **TIME / LAP / BEST**: whole part right-aligned, ".cc" pinned so the decimal point never moves; NEW tag on a new best |
+| BL bottom-left | Groove meter (ten ascending equalizer segments, Amplify cost marker at `cost/max`, time bar for Amplify or boost), RIFF / STYLE, drift pips + label, Groove feed |
+| BR bottom-right | Speed numeral (cyan while boosting), unit, accent underline, OFF TRACK |
+| TC top-centre | Main callout lane (tag, title, sub, optional progress bar, flank bars with equalizer ticks), info lane (sections, checkpoints), the start card |
+| BC | Guidance arrow + distance (only with the track-guidance assist), route captions; sits just above the player's kart |
+| C centre | Countdown digit, GO!, three start lights, ready/paused prompt, finish card |
+
+Contrast: outline alpha 1 on all text, shadow duplicates on hero text, and a soft navy
+scrim (three stacked low-alpha boxes, `tokens.scrim_alpha`, can be 0) behind the four corner
+clusters. No large opaque boxes.
+
+## Data sources
+
+| Shown | Source |
+|---|---|
+| Position, N | `race.drivers[id].position`, `#race.drivers` (debounced 0.12 s) |
+| Lap / laps, FINAL | `d.laps`, `track.laps` (same predicate as the audio final-lap cue) |
+| TIME | `race.elapsed`, frozen at `d.finish_time` |
+| LAP | `race.elapsed - d.lap_start`; holds the completed lap time for 2 s |
+| BEST | `min(stored best lap, d.best_lap)` |
+| Stored best | `state.settings.records[track_id].overall.{best_lap,best_total}`, **snapshotted when the session first appears** (results can commit in the same frame as the finish) |
+| Rivals | `race.drivers` at position ±1, `session.entries[i].display_name`, gap from gate distances (`derive.meters`) divided by the chaser's speed |
+| Groove / Amplify / boost | `kart.groove`, `kart.remix_time`, `kart.boost_time`, `world.groove.maximum`, `world.remix.{cost,duration,name,enabled}` |
+| Drift pips | `kart.drifting`, `kart.charge`, `tuning.drift_tiers` |
+| Guidance | next gate position vs `kart.yaw`; positive bearing = target to the left (steer left increases yaw); arrow rotates counter-clockwise for a positive bearing |
+| Wrong way | forward velocity against `track.points[d.node].yaw`, the same test as `score.valid` |
+| Recovery | `recovery` event on the session bus (counter per entrant), `kart.stuck` for the auto-recovery countdown |
+| Accent | `session.world.environment.accent` (per-track overlay), hue-preserving brightness clamp in `tokens.accent` |
+
+## Callouts
+
+Two lanes, one visible per lane, queue of three. Higher priority preempts; queued news
+older than 1.2 s (2.5 s at priority ≥ 70) is dropped; a cleared callout yields to anything;
+a displaced sticky returns when the interrupter leaves; the finish locks both lanes.
+
+| Callout | Lane | Priority | Shown |
+|---|---|---|---|
+| FINAL LAP (+ NEW BEST LAP tag, lap time and delta) | main | 80 | 2.0 s |
+| LAP n / N (+ NEW BEST LAP) | main | 60 / 70 | 1.8 / 2.2 s |
+| WRONG WAY / TURN AROUND | main | 65 | sticky, at least 1 s |
+| BACK ON TRACK | main | 55 | 1.3 s |
+| POSITION GAINED / LOST (+ rival name) | main | 50 | 1.5 s, after a 0.35 s stable change, never in the first 3 s, never after the finish |
+| AMPLIFY READY | main | 45 | 1.4 s, 3 s cooldown |
+| STUCK / AUTO RECOVERY (progress bar) | main | 40 | sticky, only with the auto-recovery assist |
+| Section name | info | 20 | up to 2.2 s |
+| CHECKPOINT n / N | info | 10 | 0.8 s, 2.5 s cooldown, only with the guidance assist |
+
+Wrong way needs 0.8 s of sustained wrong-direction travel to show and 0.35 s of correct
+travel to clear (hysteresis), and is ignored when paused, airborne, finished or on a
+special route.
+
+## Start and finish
+
+* **Start:** groups slide in and fade (staggered 0.08 s); the start card (world, track,
+  "STARTING 1ST / 8, 3 LAPS") sits at the top centre and yields to any callout; the
+  countdown digit punches in and settles; start lights fill amber and turn cyan on GO!.
+  Direct-boot mode (`racing.boot_mode=race`) keeps "PRESS ENTER / START TO RACE".
+* **Finish:** the one authoritative finish reveal for solo (the shell draws nothing over it; co-op keeps its
+  "FINISH / n PLACE" overlay). Other widgets dim, FINISH punches in with accent flanks, then the place at hero size (`2ND`,
+  display font, impact scale-in, tinted gold / silver / bronze on the podium), its trophy line (`SILVER TROPHY`, 1st to 3rd only),
+  a chip when the stored best changes (`NEW BEST`, or `TROPHY UPGRADED` when an owned trophy is replaced; never for a worse
+  podium and never for 4th or lower), a crowd line (`THE CROWD GOES WILD` / `IS ROARING` / `IS WITH YOU`, `KEEP THE RIFF GOING` below the
+  podium), the time, and the NEW BEST TIME / NEW BEST LAP chips. Rows stack under the place and only the rows that apply take space; each lands
+  one beat after the one above, so a podium finish is complete after ~1.4 s (4th place ~1.0 s). The app spends `coast_seconds` = 1.9 in
+  RACE_FINISH before RESULTS, which hides the HUD; the RESULTS page then only settles the place instead of repeating the slam.
+  The trophy and chips come from `campaign.judge(best_position, position)`, the same pure verdict `campaign.apply` stores, against the best
+  finish snapshotted at race start (`ctx.profile`, the commit can land in the same frame as the finish). NEW BEST TIME / LAP mirror
+  `results_flow.lua` (`record_broken`): no chip without a stored record. The centre cluster extent is 420 x 330 (`layout.extent.C`).
+
+## Limitations (data the game does not track)
+
+* Rival gaps are approximate (nearest-node resolution) and shown as `~1.8s`; core exposes
+  no exact gap.
+* No sector/split times, no lap-complete / overtake / checkpoint events on the bus (the
+  HUD diffs state instead), and no accurate boost fraction (only the remaining
+  `boost_time`; the bar normalises against the largest value seen since it last rose).
+* The recovery event carries no reason, so its copy is neutral.
+* There is no minimap; guidance is the arrow and distance.
+* `game/ui/coop/hud.lua` still prints its old text hint, whose direction is mirrored
+  (a positive bearing prints "RIGHT >" although the target is on the left).
+
+## Co-op
+
+Unchanged: `hud.gui_script` disables the solo HUD in co-op and drives `coop/hud.lua`
+(`visible`/`step`). The model and widgets are entrant-aware, so co-op can adopt them
+later with per-half layouts.
+
+## Tuning
+
+* Positions and sizes: `layout.lua` (clusters, extents, scrim boxes) and the constants at
+  the top of each `w_*.lua`.
+* Colours and copy: `tokens.lua`. Timings and thresholds: `triggers.cfg` (`model.cfg`).
+* The F1 debug overlay (`w_debug.lua`) must stay available.
+
+## Tests and verification
+
+Headless (in `./tools/validate`): `tests/hud_ui.lua` (tokens, layout at seven window sizes,
+callout queue, derivations) and `tests/hud_model.lua` (every trigger, debounce, restart
+and pause safety, the preview scenarios, and real AI races on every registered track: no
+false WRONG WAY, FINAL LAP exactly once, finish card shown, no callout survives the
+finish). These do not prove rendering.
+
+Engine (`./tools/defold hud-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases live,preview,drive,finish]`,
+screenshots in `build/evidence/hud/<size>/`):
+
+* `live`: real shell route into a race: covered intro, countdown, GO, racing, pause/resume,
+  retry (asserts `HUD_RESET` twice and the node budget).
+* `preview`: scripted sessions (`racing.hud_preview=<race|start|callouts|wrongway|stuck|groove|finish>`,
+  `game/ui/hud/preview.lua`) so every callout, the start sequence and the finish card can be
+  captured, including the bright frostfire track and the red razorline accent.
+* `drive`: autoplay laps with a shot every ~3 HUD seconds (guidance arrow vs the corner).
+* `finish`: a full autoplay race; asserts one RACE_FINISH, the HUD finish card before
+  RESULTS and no script error.
+
+Probe markers (printed when `racing.menu_probe=1`): `HUD_NODES n`, `HUD_RESET`, `HUD_CLOCK s`,
+`HUD_START`, `HUD_DIGIT n`, `HUD_GO`, `HUD_CALLOUT kind`, `HUD_HOLD kind`, `HUD_FINISH`,
+`HUD_FINISH_HOLD` (the card is complete, age 1.6 s). Probes wait on these in HUD time: under Xvfb the engine slows down once
+screenshots start, so wall-clock sleeps capture the wrong animation state.
+
+Also run `./tools/validate`, `./tools/defold build`, `smoke`, `input-smoke`, `coop-smoke`,
+`menu-smoke` and `menu-finish-smoke` after HUD changes (AGENTS.md).

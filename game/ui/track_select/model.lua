@@ -1,0 +1,61 @@
+-- Pure view-model for the world/track select screens: lock state, best finish, trophies, hints and
+-- summaries come from core/progression/campaign.lua; no gui calls, so it is unit-tested (tests/select_model.lua).
+local campaign=require "game.core.progression.campaign"
+local M={}
+-- Developer/QA switch (racing.unlock_all=1): every track is selectable, progress is still recorded.
+function M.unlock_all() return require("game.core.build_info").dev_config("racing.unlock_all","0")=="1" end
+function M.ordinal(n)
+    local last,teen=n%10,n%100>=11 and n%100<=13
+    return n..((teen and "TH") or (last==1 and "ST") or (last==2 and "ND") or (last==3 and "RD") or "TH")
+end
+local function title(name) return (name or ""):upper() end
+local function row_text(row,threshold)
+    local next_name=row.next and row.next.name
+    if row.status=="locked" then
+        row.label="LOCKED"
+        row.detail=row.previous and ("Finish "..row.previous.name.." in the top "..threshold.." to unlock") or "Not available yet"
+    elseif row.status=="completed" then
+        row.label="COMPLETED"
+        row.detail="BEST FINISH "..M.ordinal(row.best).."  -  "..title(row.trophy)
+        row.next_step=row.trophy=="gold" and "Perfect run. Gold trophy earned." or "Win for the Gold trophy."
+    else
+        row.label="UNLOCKED"
+        row.detail=row.best and ("BEST FINISH "..M.ordinal(row.best)) or "NOT RACED YET"
+        row.next_step=next_name and ("Top "..threshold.." earns a trophy and unlocks "..next_name..".") or ("Top "..threshold.." earns a trophy.")
+    end
+end
+-- state: {world_index,track_index}; catalog: content/catalog.lua; profile: the canonical profile.
+function M.build(state,profile,catalog,unlock_all)
+    local world=catalog.worlds[state.world_index]
+    local tracks=catalog.for_world(world.id)
+    local ids={};for i,t in ipairs(tracks) do ids[i]=t.id end
+    local threshold=campaign.config.unlock_position
+    local rows={}
+    for i,t in ipairs(tracks) do
+        local best,trophy=campaign.best(profile,t.id)
+        local status=campaign.status(profile,ids,i)
+        if unlock_all and status=="locked" then status="unlocked" end
+        rows[i]={index=i,track=t,status=status,locked=status=="locked",best=best,trophy=trophy,
+            previous=tracks[i-1],next=tracks[i+1]}
+        row_text(rows[i],threshold)
+    end
+    local summary=campaign.summary(profile,ids,world.id)
+    if unlock_all then summary.unlocked=summary.total end
+    local index=math.max(1,math.min(state.track_index or 1,#tracks))
+    return {world=world,world_index=state.world_index,world_count=#catalog.worlds,tracks=tracks,ids=ids,rows=rows,index=index,row=rows[index],
+        summary=summary,suggested=campaign.suggested(profile,ids),threshold=threshold}
+end
+function M.threshold() return campaign.config.unlock_position end
+-- Where Back from the world stage leads: a co-op Single Race returns to Co-op Select so the joined devices survive.
+function M.back_command(state) return state.mode=="coop" and "coop_select" or "main_menu" end
+-- World progress line items shown on the world card.
+function M.world_marker(summary)
+    if summary.perfect then return "ALL GOLD  -  PERFECT WORLD","perfect" end
+    if summary.complete then return "WORLD COMPLETE","complete" end
+end
+-- Whether the track currently highlighted in `state` may be raced (used by flow as a second guard).
+function M.selected_locked(state,profile,catalog)
+    if M.unlock_all() then return false end
+    return M.build(state,profile,catalog).row.locked
+end
+return M

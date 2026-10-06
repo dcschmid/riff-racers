@@ -1,0 +1,23 @@
+# Project instructions
+
+Read `docs/qwen-rules.md` and the relevant architecture section before changing systems.
+Defold 1.13.2, Lua, custom arcade handling, built-in Bullet 3D. No additional game engine.
+Never modify `assets/source`. Register legal assets and preserve license/source checksums.
+Edit track JSON; rebuild assets before claiming geometry/collision consistency.
+Preserve working APIs. Extend existing modules instead of duplicating systems.
+Run `./tools/validate` and `./tools/defold build` after code/content changes.
+Run `./tools/defold smoke` after rendering/physics/gameplay changes.
+Run `./tools/defold input-smoke` after input/controller changes.
+See `docs/handoff.md` for safe Qwen tasks and tasks requiring stronger-model judgment.
+Recall TinyContext before rediscovering prior project decisions. Prefer srcwalk for
+structural navigation. Codex is the explicit stronger worker/planner; Claude review
+is optional. Do not delegate automatically.
+Plans intended for YOLO execution begin with `[EXECUTION CONTRACT]` and contain a
+concrete goal, constraints, ordered files/steps and validation. Execute authorized
+implementation work after planning; do not stop at a plan.
+
+Art authority: `docs/art-style.md` — Premium Stylized Low-Poly Anime Racing.
+Low-poly is a visual style, never a polygon quota. Geometry guidance is advisory;
+no automatic LOD0 decimation, source-saving validators or implicit roster rebuild.
+Preserve masters, create separate requested LODs, and optimize after visual review
+and scene profiling. Mika Blaze, Riff Runner and Metal samples establish the bar.

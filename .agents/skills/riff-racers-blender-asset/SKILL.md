@@ -1,0 +1,251 @@
+---
+name: riff-racers-blender-asset
+description: Create, adapt, validate, and export Premium Stylized Low-Poly Anime Racing Blender assets for the Riff Racers Defold kart-racing project. Use for props, track modules, karts, landmarks, collision meshes, materials, CC0 asset adaptation, and GLB delivery.
+---
+
+# Riff Racers Blender Asset Creator
+
+Use this skill whenever work touches Blender assets for Riff Racers.
+
+The goal is not merely to produce a model. The goal is to deliver a **game-ready, stylistically coherent, legally traceable, performance-conscious GLB asset** that fits the existing Defold project.
+
+
+## Blender installation used by this project
+
+The primary Linux setup may use Blender from Flathub (`org.blender.Blender`).
+
+Before invoking Blender from a shell, read:
+`references/blender-flatpak.md`
+
+Prefer the bundled launcher:
+
+```bash
+.agents/skills/riff-racers-blender-asset/scripts/blender-run.sh --version
+```
+
+It detects a native Blender executable first and falls back to the Flatpak installation. Set `RIFF_BLENDER_MODE=flatpak` to force Flatpak.
+
+Do not rewrite the asset pipeline to depend on host-installed Blender Python packages. The scripts in this skill are deliberately self-contained and use `bpy`.
+
+
+## Mandatory operating rules
+
+1. Inspect the repository and existing art/asset conventions before creating anything.
+2. Reuse or adapt approved CC0 assets when that gives a better result than rebuilding from scratch.
+3. Never edit files in `assets/source/`.
+4. Preserve masters in `assets/blender/`. Build candidates under `build/scratch`;
+   publish to master/runtime paths only for an explicitly requested replacement.
+5. Never introduce an asset whose license is unknown or incompatible.
+6. Avoid real band logos, product logos, trademarks, and recognizable commercial game IP.
+7. Follow the Premium Stylized Low-Poly Anime Racing visual language in `docs/art-style.md`.
+   Low-poly is a deliberate style, not aggressive polygon reduction. Use enough
+   geometry for silhouette, anime faces, round wheels and deformation. Soft ranges
+   never reject assets; report metrics and optimize after visual review.
+8. Use Blender automation and the Blender MCP when available, but keep the resulting `.blend` scene understandable to a human.
+9. Prefer a small number of reusable materials.
+10. Geometry should communicate shape; do not hide weak forms behind complex materials.
+11. Keep collision geometry simpler than visual geometry.
+12. Validate before export and validate again after export.
+13. Do not declare success merely because Blender exported a file. Confirm dimensions, orientation, transforms, materials, naming, and final GLB presence.
+14. If a Blender operation is uncertain, test it on a duplicate or temporary scene first.
+15. Do not overwrite an existing approved asset unless the task explicitly requests replacement.
+
+## Workflow
+
+### 1. Read project context
+
+Before editing, inspect:
+- `docs/art-style.md`
+- `docs/asset-rules.md`
+- `docs/worlds/iron-chorus.md` when present
+- existing processed assets near the requested asset category
+- existing naming conventions and material palette
+
+Also read the supporting references in this skill:
+- `references/art-direction.md`
+- `references/defold-glb-rules.md`
+- `references/track-modules.md`
+- `references/kart-rules.md`
+- `references/validation-checklist.md`
+
+### 2. Define the asset brief
+
+State briefly:
+- asset purpose
+- world/genre
+- approximate gameplay dimensions
+- visual silhouette
+- material palette
+- expected collision approach
+- whether the asset is static, animated, or interactive
+- source provenance if adapting an external asset
+
+Do not spend a long response on planning. Move into implementation.
+
+### 3. Build or adapt in Blender
+
+Use Blender 5.1+ compatible operations.
+
+For new models:
+- establish scale first
+- block out the silhouette
+- confirm the asset reads from gameplay camera distance
+- refine only geometry that will remain visible in-game
+- use bevels selectively for readable highlights
+- avoid decorative micro-geometry
+
+For adapted CC0 assets:
+- import into a working `.blend`
+- keep the source untouched
+- normalize scale/orientation
+- remove irrelevant parts
+- optimize only after silhouette, proportions, style, deformation, materials and
+  in-game appearance pass review; use separate LOD copies for reductions
+- replace inconsistent materials with the Riff Racers palette
+- make the result visually belong to Riff Racers rather than looking like an untouched asset-pack object
+
+### 4. Scene hygiene
+
+Before export:
+- apply export transforms on independent copies
+- place origin according to the asset type
+- exclude hidden duplicates and helpers from export copies; retain source contents
+- use clear object names
+- avoid Blender-only procedural setups that do not survive GLB unless baked or converted
+- keep material slots intentional
+- ensure normals are sane
+- remove accidental non-manifold geometry when relevant
+- keep collision objects separately named if used
+
+### 5. Validate visually
+
+Whenever Blender MCP or local Blender rendering is available, create quick validation views:
+- front
+- side
+- rear when relevant
+- 3/4 perspective
+- gameplay-distance view if useful
+
+Review gameplay readability and hero/garage presentation; both are quality requirements.
+
+### 6. Export
+
+Export to GLB using the project conventions.
+
+Default destination:
+`assets/processed/<world-or-category>/<asset-name>.glb`
+
+Keep the source `.blend` under:
+`assets/blender/<world-or-category>/<asset-name>.blend`
+
+### 7. Validate exported result
+
+After export, verify:
+- GLB exists
+- scale is plausible
+- orientation is correct
+- material count is expected
+- no accidental source-path dependency remains
+- animation is included only when intended
+- exported asset can be referenced by the game
+- no duplicate/unwanted objects were exported
+
+Use the bundled validation scripts when practical.
+
+### 8. Record provenance
+
+If any external asset was used, update the project's asset registry, normally:
+`assets/licenses/ASSETS.md`
+
+Record:
+- asset name
+- creator/source
+- source URL
+- license
+- modifications made
+
+Do not claim a license you have not verified.
+
+## Asset categories
+
+### Props
+Examples: speaker towers, amplifiers, trusses, barriers, equipment cases, pipes, fans, stage lights.
+
+Priorities:
+1. silhouette
+2. modular reuse
+3. cohesive materials
+4. measured scene performance and appropriate LODs
+
+### Track modules
+Track pieces must obey the geometry and snapping conventions in `references/track-modules.md`.
+
+The road surface and collision alignment are more important than decoration.
+
+### Karts
+Follow `references/kart-rules.md`.
+
+Do not build realistic cars. Preserve compact exaggerated arcade proportions and clear wheel/body separation.
+
+### Landmarks
+Landmarks may use more geometry than ordinary props, with readable silhouettes and measured scene performance.
+
+Examples for Iron Chorus:
+- Wall of Sound
+- Furnace
+- Main Stage
+- Solo Bridge
+- Final Riff gate
+
+## Blender MCP behavior
+
+When a Blender MCP server is available:
+- inspect the current scene before modifying it
+- use the MCP to query objects, dimensions, transforms, materials, and collections
+- prefer deliberate scripted operations over hundreds of fragile UI-like actions
+- save the `.blend` after meaningful milestones
+- produce validation renders/screenshots when possible
+- do not execute unrelated shell/network operations through Blender
+- do not access sensitive files outside the project
+
+The official Blender MCP can execute LLM-generated Python in Blender. Treat this as trusted-code execution: keep work inside the repository and avoid destructive filesystem operations.
+
+## AI handoff rules
+
+The skill must work with Codex, Claude Code, and a future YOLO-auto/Qwen worker.
+
+Therefore:
+- use explicit file paths
+- keep scripts understandable
+- avoid hidden state
+- avoid magic naming
+- document unusual choices
+- prefer configuration over hard-coded per-world behavior
+- leave the project in a state where another agent can continue without reverse engineering
+
+## Completion report
+
+At the end of an asset task report only the useful facts:
+- asset created/adapted
+- source/provenance
+- `.blend` path
+- `.glb` path
+- dimensions
+- triangle count if available
+- material count
+- collision approach
+- validation performed
+- remaining limitations
+
+Do not claim completion if the GLB has not been generated or verified.
+
+## Protected pipeline
+
+Use `tools/blender/anime_polish.py` for approved-source export and
+`tools/blender/validate_anime_assets.py` for read-only review. The generic export
+helper writes candidates and refuses unconfigured material/texture conversions.
+Do not save sources from validators or strip UVs/materials from masters.
+`tools/blender/lods.py` creates separate requested variants; reduction is opt-in
+and forbidden on LOD0. See `docs/3d-asset-standard.md` for rig, clip and material
+bindings. Mika Blaze, Riff Runner and Metal environment samples are the new
+benchmarks; legacy recipes are reconstruction history, not an artistic standard.

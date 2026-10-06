@@ -1,0 +1,13 @@
+[
+  {
+    "id": "metal",
+    "module": "game.worlds.metal.world",
+    "preview": "/assets/processed/ui/iron-chorus.png",
+    "showcase": "/game/ui/showcase/metal.collection",
+    "showcase_camera": "showcase_metal:/camera#camera",
+    "motif": "stage",
+    "tagline": "A NEW SOUND. A NEW CIRCUIT.",
+    "description": "Amp-stacked circuits, burning cathedrals and furnace tunnels. Find your stage. Own the rhythm.",
+    "soundtrack": "metal"
+  }
+]

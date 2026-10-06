@@ -1,0 +1,11 @@
+#version 140
+in highp vec4 position;
+out mediump vec2 sky_uv;
+out highp vec3 sky_ray;
+uniform sky_vs { highp mat4 sky_inverse_view; highp mat4 sky_inverse_projection; };
+void main() {
+    vec4 ray=sky_inverse_projection*vec4(position.xy,1.0,1.0);
+    sky_ray=mat3(sky_inverse_view)*ray.xyz;
+    sky_uv=position.xy*.5+.5;
+    gl_Position=vec4(position.xy,0.999,1.0);
+}

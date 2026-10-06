@@ -1,0 +1,175 @@
+{
+ "ambient-worker": {
+  "category": "environment",
+  "model": "assets/processed/metal/ambient-worker.glb",
+  "factory": "env_ambient_worker"
+ },
+ "crowd-row-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-row-a.glb",
+  "factory": "env_crowd_row_a"
+ },
+ "crowd-row-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-row-b.glb",
+  "factory": "env_crowd_row_b"
+ },
+ "fan-rotor": {
+  "category": "environment",
+  "model": "assets/processed/metal/fan-rotor.glb",
+  "factory": "env_fan_rotor"
+ },
+ "stage-panel": {
+  "category": "environment",
+  "model": "assets/processed/metal/stage-panel.glb",
+  "factory": "env_stage_panel"
+ },
+ "light-sweep": {
+  "category": "environment",
+  "model": "assets/processed/metal/light-sweep.glb",
+  "factory": "env_light_sweep"
+ },
+ "smoke-plume": {
+  "category": "environment",
+  "model": "assets/processed/metal/smoke-plume.glb",
+  "factory": "env_smoke_plume"
+ },
+ "ambient-sparks": {
+  "category": "environment",
+  "model": "assets/processed/metal/ambient-sparks.glb",
+  "factory": "env_ambient_sparks"
+ },
+ "night-sky": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_night_sky",
+  "sky": true
+ },
+ "kira-volt": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/kira-volt.glb",
+  "factory": "drivers_kira_volt"
+ },
+ "jax-riot": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/jax-riot.glb",
+  "factory": "drivers_jax_riot"
+ },
+ "nova-pulse": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/nova-pulse.glb",
+  "factory": "drivers_nova_pulse"
+ },
+ "miles-groove": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/miles-groove.glb",
+  "factory": "drivers_miles_groove"
+ },
+ "ella-rune": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/ella-rune.glb",
+  "factory": "drivers_ella_rune"
+ },
+ "riff-runner": {
+  "category": "karts",
+  "model": "assets/processed/karts/riff-runner.glb",
+  "factory": "karts_riff_runner"
+ },
+ "ironclad": {
+  "category": "karts",
+  "model": "assets/processed/karts/ironclad.glb",
+  "factory": "karts_ironclad"
+ },
+ "static-spark": {
+  "category": "karts",
+  "model": "assets/processed/karts/static-spark.glb",
+  "factory": "karts_static_spark"
+ },
+ "groove-machine": {
+  "category": "karts",
+  "model": "assets/processed/karts/groove-machine.glb",
+  "factory": "karts_groove_machine"
+ },
+ "road-howler": {
+  "category": "karts",
+  "model": "assets/processed/karts/road-howler.glb",
+  "factory": "karts_road_howler"
+ },
+ "kart-wheel": {
+  "category": "wheels",
+  "model": "assets/processed/karts/kart-wheel.glb",
+  "factory": "wheels_kart_wheel"
+ },
+ "piston-head": {
+  "category": "environment",
+  "model": "assets/processed/metal/piston-head.glb",
+  "factory": "env_piston_head"
+ },
+ "lane-lamp": {
+  "category": "environment",
+  "model": "assets/processed/metal/lane-lamp.glb",
+  "factory": "env_lane_lamp"
+ },
+ "night-sky-razorline": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_sky_razorline",
+  "sky": true,
+  "track": "razorline_riot",
+  "cubemap": "/game/render/razorline-dusk.cubemap"
+ },
+ "gate-leaf": {
+  "category": "environment",
+  "model": "assets/processed/metal/gate-leaf.glb",
+  "factory": "env_gate_leaf"
+ },
+ "gate-lamp": {
+  "category": "environment",
+  "model": "assets/processed/metal/gate-lamp.glb",
+  "factory": "env_gate_lamp"
+ },
+ "night-sky-machine": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_sky_machine",
+  "sky": true,
+  "track": "machine_reign",
+  "cubemap": "/game/render/machine-smog.cubemap"
+ },
+ "press-head": {
+  "category": "environment",
+  "model": "assets/processed/metal/press-head.glb",
+  "factory": "env_press_head"
+ },
+ "gear-wheel": {
+  "category": "environment",
+  "model": "assets/processed/metal/gear-wheel.glb",
+  "factory": "env_gear_wheel"
+ },
+ "robot-arm": {
+  "category": "environment",
+  "model": "assets/processed/metal/robot-arm.glb",
+  "factory": "env_robot_arm"
+ },
+ "night-sky-cathedral": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_sky_cathedral",
+  "sky": true,
+  "track": "cathedral_of_ash",
+  "cubemap": "/game/render/cathedral-vault.cubemap"
+ },
+ "doom-gate-leaf": {
+  "category": "environment",
+  "model": "assets/processed/metal/doom-gate-leaf.glb",
+  "factory": "env_doom_gate_leaf"
+ },
+ "night-sky-frostfire": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_sky_frostfire",
+  "sky": true,
+  "track": "frostfire_run",
+  "cubemap": "/game/render/frostfire-night.cubemap"
+ }
+}

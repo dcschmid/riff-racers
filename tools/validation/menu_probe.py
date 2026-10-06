@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Actual-engine first-player shell journey under Xvfb; isolated save profile."""
+import ctypes,ctypes.util,os,re,socket,subprocess,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];os.chdir(ROOT)
+OUT=Path(os.environ.get('RIFF_SHELL_EVIDENCE',str(ROOT/'build/evidence/shell')));OUT.mkdir(parents=True,exist_ok=True)
+x=ctypes.CDLL(ctypes.util.find_library('X11'));xt=ctypes.CDLL(ctypes.util.find_library('Xtst'))
+x.XOpenDisplay.argtypes=[ctypes.c_char_p];x.XOpenDisplay.restype=ctypes.c_void_p
+x.XStringToKeysym.argtypes=[ctypes.c_char_p];x.XStringToKeysym.restype=ctypes.c_ulong
+x.XKeysymToKeycode.argtypes=[ctypes.c_void_p,ctypes.c_ulong];x.XKeysymToKeycode.restype=ctypes.c_uint
+x.XFlush.argtypes=[ctypes.c_void_p];xt.XTestFakeKeyEvent.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int,ctypes.c_ulong]
+display=x.XOpenDisplay(None)
+if not display: raise RuntimeError('Use xvfb-run')
+def key(name,down):
+    xt.XTestFakeKeyEvent(display,x.XKeysymToKeycode(display,x.XStringToKeysym(name.encode())),down,0);x.XFlush(display)
+def tap(name):
+    if os.environ.get('RIFF_FOCUS_INPUT')=='1':run.focus()
+    binding={'Down':'brake','Up':'throttle','Left':'left','Right':'right','Return':'start','Escape':'back','space':'drift','Page_Down':'page_down'}[name]
+    def acknowledged(prefix,start):
+        deadline=time.monotonic()+5
+        while time.monotonic()<deadline:
+            lines=run.log.read_text()[start:].splitlines()
+            if any(prefix in line and '[%s]'%binding in line for line in lines):return
+            if prefix=='SHELL_RELEASE' and run.process.poll() is not None:return
+            time.sleep(.01)
+        raise RuntimeError('No engine acknowledgement: '+prefix+' '+binding)
+    start=run.log.stat().st_size;key(name,1)
+    try:acknowledged('SHELL_INPUT',start)
+    finally:key(name,0)
+    if run.process.poll() is None:acknowledged('SHELL_RELEASE',start)
+    time.sleep(.25)
+def shot(name): subprocess.run(['import','-window','root',str(OUT/(name+'.png'))],check=True,timeout=15)
+def continue_result(page):
+    tap('Return')
+    marker='SHELL_RESULT_PAGE '+page
+    try:run.wait(marker,4)
+    except RuntimeError as error:
+        if not str(error).startswith('Timeout '+marker):raise
+        # A first confirm may fast-forward the existing reward/performance reveal.
+        tap('Return');run.wait(marker)
+class Run:
+    def __init__(self,label,profile,extra=()):
+        self.log=OUT/(label+'.log');self.stream=self.log.open('w');self.cursor=0
+        with socket.socket() as free_port:
+            free_port.bind(("127.0.0.1",0));port=free_port.getsockname()[1]
+        self.process=subprocess.Popen([sys.argv[1],'--config=racing.menu_probe=1','--config=racing.preferences='+profile,
+            '--config=sound.device=null','--config=engine.max_time_step=0.2','--config=physics.max_fixed_timesteps=8','--config=engine.webserver_port='+str(port),*__import__('engine_args').track_config(),*extra,__import__('engine_args').project_file()],
+            stdout=self.stream,stderr=subprocess.STDOUT,env={**os.environ,'LP_NUM_THREADS':'2'})
+    def focus(self):
+        # Explicit opt-in for real-desktop QA: XTest sends keys to the focused window.
+        from graphics_window import find_window
+        window=find_window(os.getpgid(self.process.pid))
+        if not window:raise RuntimeError('Owned game window unavailable for input')
+        x.XGetInputFocus.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_ulong),ctypes.POINTER(ctypes.c_int)]
+        previous=ctypes.c_ulong();revert=ctypes.c_int()
+        x.XGetInputFocus(display,ctypes.byref(previous),ctypes.byref(revert))
+        subprocess.run(['wmctrl','-ia',window],check=True,timeout=3)
+        x.XSetInputFocus.argtypes=[ctypes.c_void_p,ctypes.c_ulong,ctypes.c_int,ctypes.c_ulong]
+        x.XSetInputFocus(display,int(window,16),1,0);x.XFlush(display)
+        if previous.value!=int(window,16):
+            print('QA input focus restored:',hex(previous.value),'->',window,flush=True)
+    def wait(self,marker,timeout=50):
+        deadline=time.monotonic()+timeout
+        while True:
+            text=self.log.read_text()
+            if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text or self.process.poll() is not None: raise RuntimeError('Engine failure: '+text[-2200:])
+            index=text.find(marker,self.cursor)
+            if index>=0:self.cursor=index+len(marker);return
+            if time.monotonic()>deadline:raise RuntimeError('Timeout '+marker+' in '+str(self.log)+'\n'+text[-1800:])
+            time.sleep(.05)
+    def close(self):
+        self.process.terminate()
+        try:self.process.wait(timeout=5)
+        except subprocess.TimeoutExpired:self.process.kill();self.process.wait()
+        self.stream.close()
+def main():
+    global run
+    profile='shell-probe-'+str(os.getpid());runs=[];save=None
+    try:
+        # Let the complete ~8 s intro finish (wall-clock timeline), checking its length, then skip with a fresh profile.
+        run=Run('full-intro',profile+'full');runs.append(run)
+        run.wait('SHELL_STATE INTRO');started=time.monotonic()
+        time.sleep(1.5);shot('intro-metal');time.sleep(1.9);shot('intro-worlds');time.sleep(3.2);shot('intro-logo')
+        run.wait('SHELL_STATE TITLE',25);intro_seconds=time.monotonic()-started
+        assert 7<=intro_seconds<=11,'Intro should last about 8 s, took %.1f s'%intro_seconds
+        time.sleep(2.2);shot('title');run.close()
+        # ESC skips the intro; the title leaves into the menu with a short transition, exactly once.
+        run=Run('esc-skip',profile+'esc');runs.append(run)
+        run.wait('SHELL_STATE INTRO');time.sleep(.5);tap('Escape');run.wait('SHELL_STATE TITLE');time.sleep(2.2)
+        before=time.monotonic();tap('Return');run.wait('SHELL_STATE MAIN_MENU');leave=time.monotonic()-before
+        assert .3<=leave<=4,'Title leave took %.2f s'%leave
+        time.sleep(.5);text=run.log.read_text()
+        assert text.count('SHELL_STATE INTRO')==1 and text.count('SHELL_STATE TITLE')==1 and text.count('SHELL_STATE MAIN_MENU')==1,'Duplicate state transitions'
+        assert all(int(line.split()[-1])<400 for line in text.splitlines() if line.startswith('SHELL_NODES')),'Node budget exceeded'
+        # MAIN_MENU -> ESC -> TITLE must show the title again (leave flag reset) and leave again.
+        tap('Escape');run.wait('SHELL_STATE TITLE');time.sleep(1.8);tap('Return');run.wait('SHELL_STATE MAIN_MENU');run.close()
+        run=Run('journey',profile);runs.append(run)
+        run.wait('SHELL_STATE INTRO');time.sleep(.5);tap('space');run.wait('SHELL_STATE TITLE')
+        save=Path(next(line.split('SHELL_SAVE_PATH ',1)[1] for line in run.log.read_text().splitlines() if 'SHELL_SAVE_PATH ' in line))
+        tap('Return');run.wait('SHELL_STATE MAIN_MENU');time.sleep(.3);shot('main-menu')
+        tap('Return');run.wait('SHELL_STATE TRACK_SELECT');time.sleep(.3);shot('world-select')
+        tap('Return');run.wait('SHELL_VIEW TRACK_SELECT track');time.sleep(.3);shot('track-select')
+        tap('Return');run.wait('SHELL_STATE DIFFICULTY');shot('difficulty');tap('Down');tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE RACE_LOADING');shot('loading')
+        run.wait('SHELL_STATE RACE_INTRO');time.sleep(.35);shot('race-intro')
+        run.wait('SHELL_RACE_PHASE countdown');shot('countdown')
+        run.wait('SHELL_RACE_PHASE racing',30);time.sleep(.8);shot('race-hud')
+        key('w',1);time.sleep(1);tap('Escape');key('w',0);run.wait('SHELL_STATE PAUSE');time.sleep(.5);shot('pause')
+        # Pause order: RESUME RETRY TRACK SELECT CONTROLS SETTINGS MAIN MENU. Controls -> back keeps the Pause row; Esc resumes.
+        for _ in range(3):tap('Down')
+        tap('Return');run.wait('SHELL_STATE HELP');time.sleep(.5);shot('help');tap('Escape');run.wait('SHELL_STATE PAUSE')
+        tap('Escape');run.wait('SHELL_STATE RACE');tap('Escape');run.wait('SHELL_STATE PAUSE')
+        # Pause -> Settings -> Assists -> back -> back stays paused: no resume, no menu music, Replay Intro unavailable.
+        start=run.log.stat().st_size
+        for _ in range(4):tap('Down')
+        tap('Return');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');time.sleep(.4);shot('settings-paused')
+        tap('Left');run.wait('SHELL_VOLUME master 0.9');tap('Right');run.wait('SHELL_VOLUME master 1.0')
+        for _ in range(5):tap('Down')
+        tap('Return');run.wait('SHELL_PAUSE ASSISTS paused=true');time.sleep(.4);shot('assists-paused');tap('Escape');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE')
+        for _ in range(6):tap('Down')
+        tap('Return');time.sleep(.5)
+        tap('Escape');run.wait('SHELL_PAUSE PAUSE paused=true');time.sleep(.3)
+        since=run.log.read_bytes()[start:].decode(errors='ignore')
+        assert 'SHELL_STATE RACE' not in since and 'SHELL_STATE INTRO' not in since and 'SHELL_MUSIC_HOOK' not in since,'Pause stack leaked: '+since
+        tap('Escape');run.wait('SHELL_STATE RACE');tap('Escape');run.wait('SHELL_STATE PAUSE')
+        # Retry asks first: NO (the default) returns to the list, YES restarts.
+        tap('Down');tap('Return');run.wait('SHELL_CONFIRM retry');shot('pause-confirm')
+        tap('Return');run.wait('SHELL_CONFIRM none');tap('Return');run.wait('SHELL_CONFIRM retry')
+        tap('Right');tap('Return');run.wait('SHELL_STATE RACE');time.sleep(4)
+        tap('Escape');run.wait('SHELL_STATE PAUSE');tap('Down');tap('Down');tap('Return');run.wait('SHELL_CONFIRM track_select')
+        tap('Right');tap('Return');run.wait('SHELL_STATE TRACK_SELECT')
+        run.wait('SHELL_SCENE showcase');tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
+        # Settings save, replay intro returns to Settings, credits are navigable.
+        tap('Down');tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE SETTINGS');tap('Left');shot('settings')
+        for _ in range(6):tap('Down')
+        tap('Return');run.wait('SHELL_STATE INTRO');tap('Return');run.wait('SHELL_STATE SETTINGS')
+        time.sleep(.5);assert 'SHELL_STATE TITLE' not in run.log.read_text()[run.cursor:],'Replay skip fired intro_done twice'
+        tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
+        for _ in range(4):tap('Down')
+        tap('Return');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/');shot('credits')
+        total=int(re.search(r'SHELL_CREDITS 1/(\d+)',run.log.read_text()).group(1))
+        tap('Right');shot('asset-licenses')
+        for _ in range(total-2):tap('Right')
+        run.wait('SHELL_CREDITS %d/%d'%(total,total));shot('credits-final');tap('Right');tap('Left')
+        pages=re.findall(r'SHELL_CREDITS (\d+)/%d \w+ nodes=(\d+) overflow=(\d+)'%total,run.log.read_text())
+        assert sorted({int(p[0]) for p in pages})==list(range(1,total+1)),'Every credits page must be shown once: %s'%pages
+        assert all(int(p[2])==0 for p in pages),'Credits text overflowed its column: %s'%[p for p in pages if int(p[2])]
+        assert all(int(p[1])<=60 for p in pages),'Credits page node budget'
+        tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
+        # Second race load and return: detect stale callbacks/resources/input.
+        tap('Return');run.wait('SHELL_STATE TRACK_SELECT');tap('Return');tap('Return');run.wait('SHELL_STATE DIFFICULTY')
+        for _ in range(3):tap('Down')
+        tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_STATE RACE')
+        time.sleep(.4);tap('Escape');run.wait('SHELL_STATE PAUSE');start=run.log.stat().st_size
+        for _ in range(5):tap('Down')
+        tap('Return');run.wait('SHELL_CONFIRM main_menu');tap('Right');tap('Return');run.wait('SHELL_STATE MAIN_MENU');run.wait('SHELL_SCENE showcase')
+        time.sleep(.4);assert run.log.read_bytes()[start:].decode(errors='ignore').count('SHELL_MUSIC_HOOK menu MAIN_MENU')==1,'Leaving Pause for the main menu starts menu music exactly once';run.close()
+        run=Run('persistent-settings',profile);runs.append(run)
+        run.wait('SHELL_SETTINGS 0.9 true');run.wait('SHELL_STATE TITLE');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
+        for _ in range(5):tap('Down')
+        tap('Return');run.process.wait(timeout=15)
+        assert run.process.returncode==0;run.stream.close()
+        run=Run('direct-track-select',profile,('--config=racing.boot_mode=track_select',));runs.append(run)
+        run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');run.close()
+        run=Run('direct-race',profile,('--config=racing.boot_mode=race',));runs.append(run)
+        run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE ready');tap('Return');run.wait('SHELL_RACE_PHASE countdown');run.close()
+        print('MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits page, quit and both dev boot modes')
+    finally:
+        for run in runs:
+            if run.process.poll() is None:run.close()
+            for line in run.log.read_text().splitlines():
+                if 'SHELL_SAVE_PATH ' in line:
+                    save=Path(line.split('SHELL_SAVE_PATH ',1)[1]);save.unlink(missing_ok=True);Path(str(save)+'.backup').unlink(missing_ok=True)
+
+if __name__=="__main__":main()

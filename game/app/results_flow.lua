@@ -1,0 +1,52 @@
+local state=require "game.app.state"
+local bridge=require "game.core.session"
+local config=require "game.content.foundation.results"
+local complete=require "game.core.results.complete"
+local preferences=require "game.app.preferences"
+local participants=require "game.core.race.participants"
+local M={}
+function M.update(self,enter)
+    local session=bridge.current;if not session then return end
+    local d=session.race.drivers[1]
+    if state.current=="RACE" and participants.finished(session) then
+        state.result=nil;state.result_page="standings";state.results_final=false
+        msg.post(self.race_url,"shell_control",{command="clear_input"});enter(self,"RACE_FINISH")
+    elseif state.current=="RACE_FINISH" and self.state_time>=config.coast_seconds then enter(self,"RESULTS") end
+    if (state.current=="RACE_FINISH" or state.current=="RESULTS") and not state.results_final then
+          if session.race.phase=="finished" or session.race.elapsed-participants.last_finish(session)>=config.classification_timeout then
+            state.result=require("game.app.result").snapshot(session,state.launch,state.settings)
+            local r=state.result
+            local source=r.mode=="coop" and state.settings.coop_records.teams or state.settings.records
+            local old=(source[r.track_id] or {}).overall or {}
+            local pb=old.best_total and r.total_time<old.best_total or old.best_lap and r.best_lap and r.best_lap<old.best_lap
+            r.record_broken=pb and true or false
+            if complete.commit(r,state.settings,preferences.save) then
+                local audio=require "game.core.audio.service"
+                -- Solo plays its sounds from the staged reveal; co-op keeps its original pages and scheduled cues.
+                if r.mode=="coop" then require("game.ui.results.cues").classified(r) end
+                if r.player_position==1 then audio.music_hook("victory") end
+                local cp=r.campaign
+                if cp then
+                    state.new_unlock=cp.unlocked_id
+                    if self.probe then
+                        print(string.format("SHELL_CAMPAIGN track=%s position=%d trophy=%s improved=%s unlocked=%s world_complete=%s world_perfect=%s",cp.track_id,cp.position,
+                            tostring(cp.trophy),tostring(cp.improved),tostring(cp.unlocked_id),tostring(cp.world_complete),tostring(cp.world_perfect)))
+                    end
+                end
+            end
+            if session.debug_scoring then
+                print("RIFF_PROGRESSION awarded="..state.result.progression_earned)
+                for _,c in ipairs(state.result.challenges_completed) do print("RIFF_CHALLENGE completed="..c.id) end
+                for _,r in ipairs(state.result.rewards_unlocked) do print("RIFF_UNLOCK reward="..r.id) end
+            end
+            -- Solo opens on the RESULTS page; the live table above was only the waiting room for the field.
+            if r.mode~="coop" and state.result_page=="standings" then state.result_page="results" end
+            state.results_final=true;state.revision=state.revision+1
+              msg.post(self.race_url,"shell_control",{command="pause"})
+              if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=0,mode=0}) end
+              require("game.core.audio.session").pause(true)
+            if self.probe then print("SHELL_RESULTS_FINAL fans="..state.result.progression_earned.." rows="..#state.result.standings) end
+        end
+    end
+end
+return M

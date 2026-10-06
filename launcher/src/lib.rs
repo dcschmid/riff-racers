@@ -1,0 +1,12 @@
+pub mod archive;
+pub mod config;
+pub mod crypto;
+pub mod install;
+pub mod inventory;
+pub mod json;
+pub mod manifest;
+pub mod network;
+pub mod process;
+pub mod storage;
+pub mod updater;
+pub const LAUNCHER_VERSION: &str = env!("CARGO_PKG_VERSION");

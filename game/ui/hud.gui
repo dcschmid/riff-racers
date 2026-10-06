@@ -1,0 +1,6 @@
+script: "/game/ui/hud.gui_script"
+fonts { name: "display" font: "/game/ui/fonts/hud_display.font" }
+fonts { name: "label" font: "/game/ui/fonts/hud_label.font" }
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
+max_nodes: 256

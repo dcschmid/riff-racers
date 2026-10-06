@@ -1,0 +1,132 @@
+import json
+import hashlib
+import io
+import re
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from release import packaging, versioning, validation
+from release.runtime import fetch, sha256
+
+
+class Releases(unittest.TestCase):
+    def test_version_request_and_channels(self):
+        data = versioning.read_version()
+        for channel in versioning.CHANNELS:
+            self.assertEqual(versioning.validate_request(data['GAME_VERSION'], channel), data)
+        with self.assertRaises(ValueError): versioning.validate_request('99.0.0', 'stable')
+        with self.assertRaises(ValueError): versioning.validate_request(data['GAME_VERSION'], 'invalid')
+
+    def test_deterministic_packages_modes_and_layout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory);bundle = root / 'bundle';bundle.mkdir()
+            (bundle / 'riff-racers').write_text('#!/bin/sh\n');(bundle / 'riff-racers').chmod(0o755)
+            (bundle / 'index.html').write_text('demo')
+            first = root / 'a.zip';second = root / 'b.zip'
+            packaging.package(bundle, first, 1700000001, 'linux')
+            os.utime(bundle / 'index.html', (1800000000, 1800000000))
+            packaging.package(bundle, second, 1700000001, 'linux')
+            self.assertEqual(sha256(first), sha256(second))
+            with zipfile.ZipFile(first) as archive:
+                self.assertEqual(archive.namelist(), sorted(archive.namelist()))
+                self.assertEqual(archive.getinfo('RiffRacers/riff-racers').external_attr >> 16 & 0o777, 0o755)
+            packaging.package(bundle, second, 1700000001, 'html5')
+            with zipfile.ZipFile(second) as archive: self.assertIn('index.html', archive.namelist())
+            (bundle / 'unsafe').symlink_to('/etc/passwd')
+            with self.assertRaises(ValueError): packaging.package(bundle, second, 1700000001, 'linux')
+
+    def test_names_and_manifest_contract(self):
+        self.assertEqual(packaging.filename('0.1.0', 'beta', 'windows'), 'RiffRacers-Demo-v0.1.0-beta-Windows-x86_64.zip')
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            data = dict(version='0.1.0', save_version=4, channel='stable')
+            artifact = dict(filename='demo.zip', sha256='a'*64, size=123)
+            result = packaging.manifests(output, data, {'linux': artifact})
+            self.assertFalse(result['mandatory']);self.assertEqual(result['platforms']['linux-x86_64'], artifact)
+            self.assertNotIn('url', artifact)
+            self.assertIn('packages/demo.zip', (output / 'checksums/SHA256SUMS.txt').read_text())
+
+    def test_schema_accepts_all_generated_package_names(self):
+        schema = json.loads((versioning.ROOT / 'tools/release/release-manifest.schema.json').read_text())
+        pattern = schema['$defs']['artifact']['properties']['filename']['pattern']
+        for channel in versioning.CHANNELS:
+            for platform in versioning.PLATFORMS:
+                self.assertIsNotNone(re.fullmatch(pattern, packaging.filename('0.1.0', channel, platform)))
+        for invalid in ('../demo.zip', '/demo.zip', 'game.zip'):
+            self.assertIsNone(re.fullmatch(pattern, invalid))
+
+    def test_desktop_bundle_requires_resource_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory)
+            for name in ('game.projectc', 'game.arci', 'game.arcd'): (bundle / name).write_bytes(b'data')
+            with self.assertRaisesRegex(ValueError, 'game.dmanifest'): validation.inspect_bundle(bundle, 'linux')
+
+    def test_runtime_insecure_download_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError): fetch(dict(url='http://example.invalid/runtime.zip', sha256='a'*64), Path(directory))
+
+    def test_runtime_client_identifies_itself_and_checks_download(self):
+        with tempfile.TemporaryDirectory() as directory:
+            item = dict(url='https://example.invalid/runtime.zip', sha256=hashlib.sha256(b'checked').hexdigest())
+            with patch('release.runtime.urllib.request.urlopen', return_value=io.BytesIO(b'checked')) as download:
+                path = fetch(item, Path(directory))
+                self.assertEqual(download.call_args.args[0].get_header('User-agent'), 'RiffRacers-Release/1.0')
+                self.assertEqual(path.read_bytes(), b'checked')
+            path.unlink()
+            with patch('release.runtime.urllib.request.urlopen', return_value=io.BytesIO(b'corrupt')):
+                with self.assertRaises(ValueError): fetch(item, Path(directory))
+            self.assertFalse(path.exists())
+
+    def test_bob_build_output_is_relative(self):
+        import defold_build
+        with patch('defold_build.setup'), patch('release.versioning.settings'), patch('defold_build.subprocess.run') as run:
+            defold_build.build(Path('/tmp/cache'), platform='wasm-web', data_output=versioning.ROOT / 'build/releases/test/data')
+            command = run.call_args.args[0]
+            self.assertEqual(command[command.index('--output')+1], 'build/releases/test/data')
+
+    def test_music_size_uses_processed_music(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);music=root/'assets/audio/processed/music';music.mkdir(parents=True)
+            (music/'song.ogg').write_bytes(b'audio');(music/'manifest.json').write_text('{}')
+            with patch('release.packaging.ROOT', root): packaging.size_report(root, {}, {})
+            report=json.loads((root/'reports/sizes.json').read_text())
+            self.assertEqual(report['source_asset_bytes']['music'], 5)
+
+    def test_package_inventory_binds_files_and_modes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);bundle=root/'game';bundle.mkdir()
+            (bundle/'riff-racers').write_bytes(b'entry');(bundle/'riff-racers').chmod(0o755)
+            (bundle/'game.arcd').write_bytes(b'assets')
+            artifact=packaging.package(bundle,root/'game.zip',1700000000,'linux')
+            inventory=json.loads((bundle/'package-files.json').read_text())
+            self.assertEqual(artifact['inventory_sha256'],sha256(bundle/'package-files.json'))
+            self.assertEqual(artifact['file_count'],len(inventory['files'])+1)
+            self.assertEqual(artifact['unpacked_size'],sum(p.stat().st_size for p in bundle.iterdir()))
+            self.assertTrue(next(e for e in inventory['files'] if e['path']=='riff-racers')['executable'])
+            with zipfile.ZipFile(root/'game.zip') as archive:
+                self.assertIn('RiffRacers/package-files.json',archive.namelist())
+
+    def test_distribution_settings_disable_platform_managed_updater(self):
+        provenance=dict(commit='fixture',dirty=False,source_fingerprint='a'*64,distribution='standalone')
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'release.settings'
+            for distribution in ('standalone','steam','itch','web'):
+                versioning.settings(path,'stable','windows',provenance,distribution)
+                self.assertIn('distribution = '+distribution,path.read_text())
+            versioning.settings(path,'stable','html5',provenance,'standalone')
+            self.assertIn('distribution = web',path.read_text())
+
+    def test_semver_source_prerelease_rules(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)
+            for version in ('0.10.0','1.0.0-beta.10','1.0.0+demo'):
+                path.write_text('return {GAME_VERSION="'+version+'",SAVE_VERSION=4,BUILD_CHANNEL="beta"}')
+                self.assertEqual(versioning.read_version(root)['GAME_VERSION'],version)
+            path.write_text('return {GAME_VERSION="1.0.0-beta.01",SAVE_VERSION=4,BUILD_CHANNEL="beta"}')
+            with self.assertRaises(ValueError): versioning.read_version(root)

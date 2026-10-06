@@ -1,0 +1,13 @@
+/launcher
+/target
+/build
+/dist
+/.cache
+/.internal
+/.venv-updater
+/.pytest_cache
+/.local-worker-cache
+/.codex
+/.claude
+/.aws
+/.mcp.json

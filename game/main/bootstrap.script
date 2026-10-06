@@ -1,0 +1,197 @@
+local bridge=require "game.core.session"
+local runtime=require "game.main.runtime"
+local catalog=require "game.worlds.catalog"
+local world,track
+local shell=require "game.main.shell"
+local content=require "game.content.catalog"
+local bullet=require "game.core.track.bullet"
+local input=require "game.core.kart.input"
+local chase=require "game.core.camera.chase"
+local debug_draw=require "game.core.track.debug"
+local race_manager=require "game.core.race.manager"
+local remix=require "game.core.remix.interface"
+local events=require "game.core.audio.events"
+local input_probe=require "game.main.input_probe"
+local effects=require "game.core.feedback.effects"
+local presentation=require "game.core.audio.presentation"
+local polish_probe=require "game.main.polish_probe"
+local racer_view=require "game.core.racers.view"
+local render_benchmark=require "game.main.render_benchmark"
+local life=require "game.core.environment.life"
+local showcase=require "game.main.showcase"
+local scene=require "game.core.environment.scene"
+local lap_probe=require "game.main.lap_probe"
+local review=require "game.main.review"
+local race_audio=require "game.core.audio.session"
+local devices=require "game.core.input.devices"
+local cameras=require "game.main.cameras"
+local function restart(self)
+    local debug=bridge.current and bridge.current.debug
+    race_audio.stop()
+    bridge.current=runtime.new(world,track,bullet.environment(track),self.race_options)
+    bridge.current.mureka=shell.selected() and shell.selected().mureka
+    bridge.current.debug=debug or false
+    self.audio=race_audio.new(bridge.current)
+    local selected=shell.selected();bridge.current.track_name=selected and selected.name or track.id
+    local sky=world.environment.sky
+    local fog=vmath.vector4(sky[1],sky[2],sky[3],1)
+    msg.post("@render:","clear_color",{color=fog})
+    for _,url in ipairs(scene.urls(world,track)) do go.set(url,"fog_color",fog) end
+    for _,object in ipairs(self.objects) do go.set(msg.url(nil,object,"model"),"fog_color",fog) end
+    self.input=input.new()
+    self.music_started=false
+    self.smoke_counts={boosts=0,jumps=0,lands=0}
+    self.smoke_mark,self.finish_shot,self.smoke_gate=0,false,1
+    self.motion_checked,self.motion_initial=false,nil
+    bridge.current.appearance=require("game.core.progression.rewards").equipped(require("game.app.state").settings,"cosmetic_trail")
+    effects.bind(self.effects,bridge.current)
+    self.polish=self.polish_test and polish_probe.new(bridge.current) or nil
+    self.lap=self.lap_profile~="" and lap_probe.new(bridge.current,self.lap_profile) or nil
+    review.apply(bridge.current)
+    if self.life then life.reset(self.life) end
+    if self.racer_view then racer_view.reset(self.racer_view) end
+    presentation.step(bridge.current)
+    if self.input_test then
+        events.on(bridge.current.bus,"drift_boost",function() print("INPUT_PROBE_DRIFT_BOOST") end)
+    end
+    events.on(bridge.current.bus,"boost_pad",function() self.smoke_counts.boosts=self.smoke_counts.boosts+1 end)
+    events.on(bridge.current.bus,"jump",function() self.smoke_counts.jumps=self.smoke_counts.jumps+1 end)
+    events.on(bridge.current.bus,"land",function() self.smoke_counts.lands=self.smoke_counts.lands+1 end)
+    sound.stop("#music")
+    for i,k in ipairs(bridge.current.karts) do
+        go.set_position(vmath.vector3(k.x,k.y,k.z),self.objects[i])
+        go.set_rotation(vmath.quat_rotation_y(k.yaw),self.objects[i])
+    end
+    cameras.reset(self,bridge.current)
+    cameras.publish(self,bridge.current)
+    if self.autoplay then race_manager.start(bridge.current.race) end
+end
+function init(self)
+    self.direct_input=require("game.core.build_info").dev_config("racing.boot_mode","shell")=="race"
+    if self.direct_input then msg.post(".","acquire_input_focus") end
+    local selected=shell.selected()
+    -- Per-track overlay (environment, music, audio, camera, AI route data) over the shared world config.
+    local entry=selected and {world=require("game.core.overlay").apply(content.world(selected.world_id).config,selected.overlay),track=selected.runtime}
+        or catalog[require("game.core.build_info").dev_config("racing.world","metal")]
+    assert(entry,"Unregistered racing.world")
+    world,track=entry.world,entry.track
+    local sky=world.environment.sky
+    self.autoplay=require("game.core.build_info").dev_config("racing.autoplay","0")=="1"
+    self.smoke=require("game.core.build_info").dev_config("racing.smoke","0")=="1"
+    self.test_time=0
+    self.render_benchmark=render_benchmark.new()
+    self.showcase=showcase.new()
+    self.input_test=require("game.core.build_info").dev_config("racing.input_probe","0")=="1"
+    self.polish_test=require("game.core.build_info").dev_config("racing.polish_probe","0")=="1"
+    self.lap_profile=require("game.core.build_info").dev_config("racing.lap_probe","")
+    self.probe=input_probe.new()
+    self.race_options=require("game.app.race_options").runtime(self.smoke or self.input_test or self.polish_test or self.lap_profile~="")
+    require("game.main.roster_review").apply(self.race_options)
+    local count=self.race_options.difficulty and require("game.core.race.difficulty").grid(track,self.race_options.difficulty,self.race_options.mode) or #require("game.content.racers").entries
+    local appearance=require("game.core.progression.rewards").equipped(require("game.app.state").settings,"kart_color")
+    self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans),appearance,self.race_options.mode=="coop" and 2 or 1)
+    self.objects=self.racer_view.objects
+    self.effects=effects.new()
+    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1))
+    restart(self)
+    self.audio_probe=require("game.core.build_info").dev_config("racing.audio_probe","")=="fixture" and require("game.main.audio_probe").new() or nil
+    self.foundation=require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1" and require("game.main.foundation_probe").new(bridge.current) or nil
+    self.notify_ready=true
+    if self.input_test then print("INPUT_PROBE_READY") end
+    if self.smoke then
+        assert(#self.objects==5)
+        local models=#scene.urls(world,track)+#self.life.objects+#self.effects.pool+#self.objects
+        for _,entry in ipairs(self.racer_view.entries) do models=models+1+#entry.wheels end
+        assert(models<=sys.get_config_int("model.max_count",192),"Race exceeds configured model capacity")
+        print("RUNTIME_SMOKE_READY")
+        print("WORLD_LIFE_READY "..#self.life.objects.." visuals; 30 separate racer models")
+    end
+end
+function fixed_update(self,dt)
+    local session=bridge.current
+    local controls=self.polish and polish_probe.controls(self.polish,session,dt)
+        or self.lap and lap_probe.controls(self.lap,session,dt) or input.read(self.input,true)
+    if not self.reveal then runtime.step(session,controls,dt,self.autoplay,not self.direct_input and devices.read() or nil) end
+    if self.polish then polish_probe.check(self.polish,session) end
+    if self.lap then lap_probe.check(self.lap,session) end
+    if self.foundation then require("game.main.foundation_probe").check(self.foundation,session,dt) end
+    race_audio.step(self.audio,session,dt)
+    if self.audio_probe then require("game.main.audio_probe").step(self.audio_probe,session,dt,self.audio) end
+    if session.race.phase=="racing" and not self.music_started and require("game.core.build_info").dev_config("racing.test_music","0")=="1" then
+        sound.play("#music"); self.music_started=true
+    end
+    for i,k in ipairs(session.karts) do
+        go.set_position(vmath.vector3(k.x,k.y,k.z),self.objects[i])
+        go.set_rotation(vmath.quat_rotation_y(k.yaw)*vmath.quat_rotation_x(k.pitch)*vmath.quat_rotation_z(k.roll),self.objects[i])
+    end
+    require("game.main.smoke_feedback").step(self,session,dt)
+end
+function update(self,dt)
+    if self.notify_ready then cameras.publish(self,bridge.current);msg.post("app:/app#controller","race_ready");self.notify_ready=false end
+    render_benchmark.step(self.render_benchmark)
+    local session=bridge.current
+    life.step(self.life,session,dt)
+    if not session.race.paused then
+          cameras.step(self,session,dt)
+        if self.reveal then shell.camera(self) else showcase.step(self.showcase,session.karts[1]) end
+        presentation.step(session)
+        effects.step(self.effects,session,dt)
+        if self.smoke and not self.motion_checked then
+            for _,item in ipairs(self.life.objects) do
+                if item.config.environment_animation and item.config.environment_animation.type=="rotate" then
+                    if self.life.time<.5 then self.motion_initial=go.get_rotation(item.id) end
+                    if self.life.time>1 and self.motion_initial then
+                        local q=go.get_rotation(item.id)
+                        assert(math.abs(q.z-self.motion_initial.z)+math.abs(q.w-self.motion_initial.w)>.01,"Fan did not move")
+                        self.motion_checked=true; print("WORLD_MOTION_PASS mounted fan rotation changed in engine")
+                    end
+                    break
+                end
+            end
+        end
+        racer_view.step(self.racer_view,session,dt)
+    end
+    debug_draw.draw(session)
+    if self.input_test then input_probe.step(self.probe,session,input.read(self.input),dt,self.life) end
+end
+function on_input(self,id,action)
+    if self.lap and self.lap.music_probe then return true end
+    if not input.accept(action) then return end
+    if self.input_test and id==hash("drift") and action.released then
+        local k=bridge.current.karts[1]
+        print("INPUT_DRIFT_RELEASE",k.surface,k.charge,k.drifting,k.x,k.z)
+    end
+    input.event(self.input,id,action)
+    if not action.pressed then return end
+    local session=bridge.current
+    if id==hash("start") or id==hash("pad_start") then
+        if session.race.phase=="ready" then
+            race_manager.start(session.race)
+            if self.input_test then print("INPUT_PROBE_STARTED") end
+        else
+            session.race.paused=not session.race.paused
+            sound.pause("#music",session.race.paused)
+            if self.input_test then print(session.race.paused and "INPUT_PROBE_PAUSED" or "INPUT_PROBE_RESUMED") end
+        end
+    elseif id==hash("restart") or id==hash("pad_restart") then
+        restart(self)
+        if self.input_test then
+            assert(bridge.current.race.phase=="ready" and bridge.current.race.drivers[1].laps==0)
+            print("INPUT_PROBE_RESTARTED")
+        end
+    elseif id==hash("recover") or id==hash("pad_recover") then
+        local next_gate=session.race.drivers[1].next_gate
+        runtime.respawn(session,1);self.input.recover=false
+        if self.input_test then
+            assert(session.karts[1].speed==0 and session.race.drivers[1].next_gate==next_gate)
+            print("INPUT_PROBE_RECOVERED")
+        end
+      elseif id==hash("debug") and require("game.core.build_info").is_development() then session.debug=not session.debug
+    elseif id==hash("remix") or id==hash("pad_remix") or id==hash("pad_confirm") then
+        remix.request(session.bus,session.karts[1],1,session.world.id);self.input.boost=false
+    end
+end
+function on_message(self,id,message) shell.message(self,id,message,restart) end
+function final(self)
+    race_audio.stop();sound.stop("#music");bridge.current=nil;msg.post(".","release_input_focus")
+end

@@ -1,0 +1,2 @@
+embedded_components { id: "ambient" type: "ambient_light" data: "data { struct { fields { key: \"color\" value { list { values { number: 0.94 } values { number: 0.97 } values { number: 1 } } } } fields { key: \"intensity\" value { number: 0.5 } } } }" }
+embedded_components { id: "key" type: "directional_light" data: "data { struct { fields { key: \"color\" value { list { values { number: 1 } values { number: 0.97 } values { number: 0.92 } } } } fields { key: \"intensity\" value { number: 0.54 } } } }" }

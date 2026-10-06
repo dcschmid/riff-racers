@@ -1,0 +1,2 @@
+name: "music_iron_chorus_preview"
+embedded_instances { id: "music" data: "components { id: \"m_iron_chorus_preview\" component: \"/game/content/audio/banks/m_iron_chorus_preview.sound\" }\n" }

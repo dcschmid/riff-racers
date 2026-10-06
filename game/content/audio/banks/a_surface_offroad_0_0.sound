@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/kart/drift/surface_offroad.wav"
+looping: 1
+group: "sfx"
+gain: 1
+speed: 1

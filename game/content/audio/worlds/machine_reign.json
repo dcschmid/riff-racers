@@ -1,0 +1,87 @@
+{
+  "fade_seconds": 0.7,
+  "bank": "metal_world_1",
+  "global_layers": {
+    "mw_factory_hum": 0.5,
+    "mw_machinery": 0.3
+  },
+  "zones": {
+    "pit": {
+      "mw_machinery": 0.35
+    },
+    "line_zero": {
+      "mw_machinery": 0.4
+    },
+    "hydraulic": {
+      "mw_machinery_hard": 0.6,
+      "mw_industrial_hum": 0.3
+    },
+    "assembly": {
+      "mw_machinery": 0.55
+    },
+    "conveyor": {
+      "mw_machinery_hard": 0.5,
+      "mw_tunnel_rumble": 0.5
+    },
+    "fan_hall": {
+      "mw_factory_hum": 0.8,
+      "mw_wind_gust": 0.25
+    },
+    "press_floor": {
+      "mw_machinery_hard": 0.7
+    },
+    "robot": {
+      "mw_machinery": 0.5,
+      "mw_chain_rattle": 0.2
+    },
+    "smelter": {
+      "mw_furnace_steam": 0.8,
+      "mw_fire_crackle": 0.3
+    },
+    "final": {
+      "mw_machinery_hard": 0.5
+    }
+  },
+  "emitters": [
+    {
+      "prefix": "hyd_steam",
+      "sound": "mw_furnace_steam",
+      "radius": 26,
+      "gain": 0.7
+    },
+    {
+      "prefix": "press_frame",
+      "sound": "mw_machinery_hard",
+      "radius": 30,
+      "gain": 0.65
+    },
+    {
+      "prefix": "smelter_stack",
+      "sound": "mw_furnace_steam",
+      "radius": 30,
+      "gain": 0.7
+    }
+  ],
+  "accents": {
+    "hydraulic": [
+      "mw_press_thud",
+      "mw_steam_vent"
+    ],
+    "assembly": [
+      "mw_metal_clank"
+    ],
+    "conveyor": [
+      "mw_metal_clank",
+      "mw_steam_vent"
+    ],
+    "press_floor": [
+      "mw_press_thud"
+    ],
+    "smelter": [
+      "mw_steam_vent"
+    ]
+  },
+  "metal_routes": [
+    "conveyor_cut"
+  ]
+}

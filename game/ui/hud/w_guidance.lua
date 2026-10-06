@@ -1,0 +1,42 @@
+-- Bottom-centre cluster: the next-checkpoint arrow with distance (only with the track-guidance assist), the route
+-- caption, and the "hold the line" hint while a special route is active. The arrow is drawn from boxes (the HUD
+-- fonts have no arrow glyphs) on a pivot group that rotates counter-clockwise when the target is to the left.
+-- Local coordinates: origin at the bottom-centre safe edge, y positive upward; it sits above the player's kart.
+local ui=require "game.ui.hud.ui"
+local tokens=require "game.ui.hud.tokens"
+local M={}
+local ARROW_Y=282
+local tmp={0,0,0,1}
+function M.build(scene,g)
+    local w={last={}}
+    w.pivot=ui.group(scene,g,0,ARROW_Y)
+    w.shaft=ui.box(scene,w.pivot,0,13,7,26,{pivot=gui.PIVOT_N})
+    w.arm_l=ui.box(scene,w.pivot,0,16,6,19,{pivot=gui.PIVOT_N})
+    w.arm_r=ui.box(scene,w.pivot,0,16,6,19,{pivot=gui.PIVOT_N})
+    ui.rotate(w.arm_l,-45);ui.rotate(w.arm_r,45)     -- from the tip: down-left and down-right
+    w.dist=ui.text(scene,g,34,ARROW_Y,{scale=.82,shadow=true})
+    w.caption=ui.text(scene,g,0,ARROW_Y+32,{scale=.72,pivot=gui.PIVOT_CENTER})
+    w.hold=ui.text(scene,g,0,ARROW_Y+54,{scale=.78,pivot=gui.PIVOT_CENTER})
+    ui.tint(w.hold,tokens.amplify)
+    return w
+end
+function M.apply(w,v)
+    local gd,last=v.guidance,w.last
+    local on=gd.on
+    ui.show(w.pivot,on);ui.show(w.dist,on)
+    ui.show(w.caption,on and gd.route~=nil)
+    if on then
+        ui.rotate(w.pivot,math.deg(gd.angle))
+        local c=gd.bright and tokens.cyan or ui.mix(tmp,tokens.white,tokens.cyan,.25)
+        ui.tint(w.shaft,c);ui.tint(w.arm_l,c);ui.tint(w.arm_r,c)
+        if last.meters~=gd.meters then last.meters=gd.meters;ui.put(w.dist,gd.meters.." M") end
+        ui.tint(w.dist,tokens.white)
+        if gd.route then
+            if last.route~=gd.route then last.route=gd.route;ui.put(w.caption,gd.route) end
+            ui.tint(w.caption,tokens.amplify)
+        end
+    end
+    ui.show(w.hold,gd.hold~=nil)
+    if gd.hold and last.hold~=gd.hold then last.hold=gd.hold;ui.put(w.hold,gd.hold) end
+end
+return M

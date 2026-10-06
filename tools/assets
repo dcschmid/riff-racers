@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+  build) shift
+    "${BLENDER:-blender}" --background --factory-startup --python-exit-code 1 --python tools/blender/build.py -- "$@"
+    # Combined music loop belongs to the full build; a single-track rebuild leaves it alone.
+    case " $* " in *" --track "*) ;; *) python3 tools/asset_import/music.py ;; esac ;;
+  data) python3 tools/asset_import/generate.py ;;
+  layout) shift; python3 tools/asset_import/layout.py "$@" ;;
+  *) echo 'Usage: ./tools/assets build [--track <id>] [--kit] | data | layout [--track <id>] [--write] [--plot out.svg]  (BLENDER=/path/to/blender)'; exit 2 ;;
+esac

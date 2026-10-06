@@ -1,0 +1,66 @@
+# Race results
+
+Solo: finish -> **finish card** (HUD, 1.9-second coast) -> live standings (waiting room) -> three staged pages: **RESULTS** (position, trophy, best finish, race time, best lap, standings) -> **PERFORMANCE & REWARDS** (difficulty, score breakdown, performance rating, Fans, challenges, new rewards, new track) -> **WHAT'S NEXT** (total Fans, next track, NEXT TRACK / RETRY / TRACK SELECT / MAIN MENU). Co-op keeps the original pages: standings -> performance -> challenges/rewards -> actions. The field can finish for 20 simulation seconds after the player. All finishers keep actual immutable finish times. Remaining entrants receive DNF and are ordered by validated race progress; no estimated finish time is invented. Countdown/coast and results use the existing scene and shell.
+
+`core/results/standings.lua` snapshots any grid size. Rows contain unique entrant_id, driver_id, kart_id, driver/kart display names, position, is_player, status (racing/finished/dnf), total_time, best_lap, laps, progress and championship_points. Repeated roster pairs have numbered names. GUI displays seven rows at once and scrolls with Up/Down, starting near the player. Times use milliseconds. The field is classified before Continue becomes active.
+
+`core/results/complete.lua` returns race_id, world_id, track_id, driver_id, kart_id, difficulty, assists, grid_size, player_position, total_time, best_lap, riff_score, telemetry, position_reward, bonuses, bonus_score, race_score, rating, rating_name, rating_score, progression_earned, challenges_completed, challenge_qualifying, rewards_unlocked, standings and, after `commit`, `campaign` (see progression.md). Result modules never draw UI. `app/results_flow.lua` finalizes and saves once before revealing performance.
+
+Race score = position reward + Riff Score + selected bonuses. Rating score additionally includes a capped track pace component. Rating tiers/display names and thresholds are configurable (`content/foundation/results.json`). **Race Difficulty and Performance Rating are separate vocabularies.** Difficulty is Warm-Up / Opening Act / Headliner / Encore / Legendary Set; the rating is **Rough Mix / Solid / Electric / Showstopper / Chart Topper**, and `tests/foundation.lua` fails if a rating id or name ever equals a difficulty's. ("Perfect Set" is not a rating: it is the all-gold world banner.) Each rating keeps a `legacy_id` (the old difficulty-named id) so a `best_rating` stored by an older save keeps its order. The PERFORMANCE & REWARDS page shows `DIFFICULTY` and `PERFORMANCE RATING` as two labelled values. Position rewards extend through a configurable tail for future fields.
+
+The native GUI follows the shell's navy/cyan stage graphics with gold podium accents, a highlighted player row and brief staged reveals. Confirm completes the current reveal; another confirm advances. Rewards are already committed, so speeding up reveals cannot lose them. Saving failures remain in memory and retry on leaving results. Solo results offer NEXT TRACK (to race setup, behind the same lock guard as Race Setup); co-op still has no next-race button.
+
+Championship preparation lives in `core/race/championship.lua`. `new(id)` and `add(championship,result)` maintain races and entrant-indexed standings (driver_id, points, wins, podiums). Adding one race twice is rejected. Finished rows earn configured championship points; DNF rows earn none. Riff Score and Fans do not affect championship points. No tournament mode or UI exists yet.
+
+Co-op's final page still shows the compact Track Result card from `result.campaign` (`ui/results/campaign.lua`): the trophy earned
+in this race, `TROPHY UPGRADED` or `NEW BEST FINISH`, and either the newly unlocked track, the next ready track, or the top-3 hint.
+
+## Solo results flow
+
+One authoritative path: `app/results_flow.lua` waits for classification, snapshots the result, calls `complete.commit` once
+(race-id ledger, Fans, records, challenges, campaign, rewards, save) and only then sets `state.result_page` to `results`.
+The screens never score, unlock or save; they read `state.result` and `result.campaign`. A rebuild of the view (controller
+connect, resize) or a second finish callback cannot repeat an unlock or a trophy, because presentation state is disposable
+and the commit is keyed by `race_id`. The race session is already paused and its input cleared before the first frame.
+
+Pages (`state.result_page`): `standings` (live waiting room, unchanged) -> `results` -> `performance` -> `next`. `app/flow.lua` `PAGES` holds the
+chain; `next` is last because it holds every way out. Confirm advances one page, so a settled run needs two Confirms to reach WHAT'S NEXT;
+Back always leaves to Track Select (the result is already saved, so leaving early loses nothing).
+
+Modules (`game/ui/results/`): `model.lua` (pure view-model: page titles, buttons, timelines, input gate; `tests/results_model.lua`),
+`pages.lua` (pure data of pages 2 and 3: score rows, rewards, next-track card), `reveal.lua` (page runner: clock, skip, guard, cues, buttons),
+`hero.lua` / `panels.lua` / `field.lua` (page 1), `performance.lua` (page 2), `upnext.lua` (page 3), `banner.lua` (unlock / world banners),
+`layout.lua` (geometry), `cues.lua` (audio map). `model.build(result,ctx,page)` always returns every page's data; `page` selects the buttons,
+timeline and cues. Each page has its own clock, input guard and cue ledger (`carry.page` resets them when the page changes; a resize keeps
+them); the gameplay dim-in (`carry.t`) plays once for the whole flow.
+
+Timelines are 0.8 - 3 s per page (asserted); stages that do not apply are skipped, so a 4th place is the shortest page 1.
+
+- **Finish card first.** The big place, the trophy line and the NEW BEST / TROPHY UPGRADED chip are announced once, by the HUD finish card (hud.md),
+  judged by `campaign.judge` against the best finish snapshotted at race start. Page 1 only settles the place (112% to 100%, no slam).
+- **Page 1, RESULTS:** the place, its Gold / Silver / Bronze trophy (`progression.json` `campaign.trophies`; none below 3rd), the chips, a **persistent
+  `BEST FINISH  2ND - SILVER`** line (the stored best, shown whatever the chips say; just the place below the podium), race time, best lap, laps and the
+  standings (5 to 12 racers fit without scrolling; a larger grid shows a window around the player; DNF rows read `DNF`). One CONTINUE button.
+- **Page 2, PERFORMANCE & REWARDS:** left card: `DIFFICULTY` (with the Fans multiplier), the score rows (place, Riff Score, each bonus; more than seven rows fold
+  the tail into one `N MORE BONUSES` row that still adds up), `TOTAL` and `PERFORMANCE RATING`. Right column, only the sections that apply, stacked:
+  FANS EARNED (counting up, plus `NEW TIME RECORD`), COMPLETED CHALLENGES (up to 3, `+N MORE`), NEW REWARDS (up to 2 cards, `+N MORE IN GARAGE`) and the banner.
+  Reward cards lead with the kind: `NEW BADGE / RISING FAN / Available in Garage`, `NEW TITLE`, `NEW TRAIL`, `NEW KART COLOR`, with a medal, a swatch or a trail
+  streak in the reward's color (`ui/garage/copy.lua` `KIND.short` holds the words). Fans remain the only currency; Driving Assists are not read. An
+  already-awarded result shows no Fans, trophy or banner.
+- **Banner** (first that applies, each reported once by the campaign core): `PERFECT SET` (all gold; `WORLD COMPLETE` as its kicker if both happen together),
+  `WORLD COMPLETE` with the world name, or `NEW TRACK UNLOCKED / RAZORLINE RIOT / Heavy Metal - Track 02` with the preview, genre and laps. A replay shows none.
+- **Page 3, WHAT'S NEXT:** total Fans (and this race's earnings), the next-track card (preview, name, `Heavy Metal - Track 02`), or the encouraging hint
+  (`FINISH TOP 3 TO UNLOCK THE NEXT TRACK`, `... TO CLEAR THE FINAL TRACK`, `FINAL TRACK CLEARED`) and the buttons: `NEXT TRACK` (the next track is reachable;
+  selects it and opens race setup, never starting the race) or `CONTINUE` (finale cleared, no next track; opens the World Select stage) leads, then `RETRY`,
+  `TRACK SELECT` (track stage on the raced track) and `MAIN MENU`. After a 4th place or worse NEXT TRACK is absent.
+- **Input:** Confirm or Back skip a page's reveal; every other input is ignored until it ends plus a 0.3 s guard, so a mashed Confirm
+  cannot trigger an action (`model.gate`). Afterwards Up/Left and Down/Right move focus, Confirm activates, click works. All input
+  comes through the shared navigation abstraction (keyboard, gamepad D-pad/stick, A/B) and the help bar follows the active device.
+- **Audio:** `cues.lua` maps reveal steps to registered UI sounds (`screen_transition`, `reward_unlock`, `personal_best`,
+  `challenge_complete`); replace an id there when a dedicated sound exists. Page 1 plays position / trophy / best, page 2 record / challenge / reward /
+  unlock, page 3 only the transition. Skipping or revisiting a page never replays sounds. Co-op keeps its original scheduled cues (`cues.classified`).
+
+Probe-only fixture: `racing.boot_mode=results` with `racing.menu_probe=1` commits a synthetic race through the real rules
+(`racing.menu_results="track=iron_chorus,pos=1,grid=8,difficulty=headliner,fans=1250,record=1,challenges=2,rewards=4,bonuses=9"`; `rewards=N` cycles badge / trail / title / kart color, `bonuses=N` earns N bonuses, earlier progress
+from `racing.menu_campaign`). `./tools/defold results-shots` drives it (see game-shell-verification.md).
+

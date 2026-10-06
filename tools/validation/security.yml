@@ -1,0 +1,26 @@
+rules:
+  - id: tools-no-shell-interpolation
+    languages: [python]
+    severity: ERROR
+    message: Pass an argument list to subprocess; do not invoke a shell with content paths.
+    pattern-either:
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: subprocess.Popen(..., shell=True, ...)
+      - pattern: os.system(...)
+  - id: tools-no-unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    message: Content metadata must use JSON, never eval or pickle from content.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+  - id: lua-no-shell-execution
+    languages: [generic]
+    severity: ERROR
+    message: Gameplay must not execute system shell commands.
+    paths:
+      exclude: ["**/security.yml"]
+    pattern-either:
+      - pattern: os.execute(...)
+      - pattern: io.popen(...)

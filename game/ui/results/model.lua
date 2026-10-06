@@ -1,0 +1,152 @@
+-- Pure view-model of the solo results flow: three pages (RESULTS, PERFORMANCE & REWARDS, WHAT'S NEXT), their copy, buttons,
+-- timelines and input gate. No gui calls, so tests/results_model.lua exercises every outcome. Progress comes only from
+-- result.campaign (core/progression/campaign.lua report); this module never recomputes unlocks or trophies.
+-- build() always returns the data of every page; `page` only selects the buttons, timeline and cues of the page on screen.
+local standings=require "game.core.results.standings"
+local select_model=require "game.ui.track_select.model"
+local pages=require "game.ui.results.pages"
+local M={MAX_ROWS=12,GUARD=.3,PAGES={"results","performance","next"},thousands=pages.thousands}
+M.copy={reveal="RACE RESULTS",best="NEW BEST",upgraded="TROPHY UPGRADED",unlocked="NEW TRACK UNLOCKED",
+    world="WORLD COMPLETE",world_sub="EVERY TRACK CLEARED",perfect="PERFECT SET",perfect_sub="ALL GOLD",
+    hint_next=pages.copy.hint_next,hint_final=pages.copy.hint_final}
+M.TITLE={results="RACE RESULTS",performance="PERFORMANCE & REWARDS",next="WHAT'S NEXT"}
+local upper=pages.upper
+-- Rows [first,last] of the field that fit on screen, keeping the player visible for grids larger than `max`.
+function M.window(list,max)
+    max=max or M.MAX_ROWS
+    local n=#list
+    if n<=max then return 1,n end
+    local player=1
+    for i,row in ipairs(list) do if row.is_player then player=i end end
+    local first=math.max(1,math.min(n-max+1,player-math.floor(max/2)))
+    return first,first+max-1
+end
+local function field(list)
+    local rows={}
+    local first,last=M.window(list)
+    for i=first,last do
+        local r=list[i]
+        rows[#rows+1]={position=r.position,label=string.format("%02d",r.position),name=r.driver_name or "",player=r.is_player==true,
+            time=r.status=="finished" and standings.time(r.total_time) or r.status=="dnf" and "DNF" or "RACING"}
+    end
+    return rows,#list
+end
+local function badges(cp)
+    local list={}
+    if not cp then return list end
+    if cp.new_best then list[#list+1]={text=M.copy.best,kind="best"} end
+    -- A first trophy is a new best, not an upgrade; only replacing an owned trophy is an upgrade.
+    if cp.improved and cp.previous_trophy then list[#list+1]={text=M.copy.upgraded,kind="upgraded"} end
+    return list
+end
+-- Banner priority: perfect set > world complete > new track. Each is reported once by the campaign core. The hint that
+-- the next track is still locked is not a banner: it lives on the WHAT'S NEXT page (m.next.hint).
+local function banner(cp,ctx,world_name)
+    if not cp then return {kind="none"} end
+    if cp.world_perfect then
+        return {kind="perfect",kicker=cp.world_complete and M.copy.world or M.copy.perfect_sub,title=M.copy.perfect,sub=M.copy.perfect_sub.."  •  "..world_name}
+    elseif cp.world_complete then
+        return {kind="world",kicker=M.copy.world_sub,title=M.copy.world,sub=world_name}
+    elseif cp.unlocked_id then
+        local card=pages.track_card(ctx.catalog,cp.unlocked_id,true)
+        return {kind="track",kicker=M.copy.unlocked,title=card and card.name or upper(cp.unlocked_id),texture=card and card.texture,
+            sub=card and card.line or "",detail=card and card.detail or ""}
+    end
+    return {kind="none"}
+end
+-- Page buttons. RESULTS and PERFORMANCE & REWARDS only continue; WHAT'S NEXT holds every way out. NEXT TRACK / CONTINUE lead
+-- (the label depends only on the stored progress); MAIN MENU is last.
+function M.buttons(cp,page)
+    if page~="next" then return {{label="CONTINUE",command="results_next"}} end
+    local list={}
+    if cp and cp.next_id and cp.next_open then list[1]={label="NEXT TRACK",command="next_track"}
+    elseif cp and not cp.next_id and cp.completed then list[1]={label="CONTINUE",command="results_world"} end
+    list[#list+1]={label="RETRY",command="retry"}
+    list[#list+1]={label="TRACK SELECT",command="results_tracks"}
+    list[#list+1]={label="MAIN MENU",command="main_menu"}
+    return list
+end
+-- What an input does while a page reveal blocks the menu. Before it ends only Confirm / Back act, and only to skip it;
+-- after it ends the buttons stay deaf for GUARD seconds so a mashed Confirm cannot trigger an action.
+function M.gate(name,done,guard)
+    if not done then return (name=="confirm" or name=="back") and "skip" or "block" end
+    return (guard or 0)>=M.GUARD and "pass" or "block"
+end
+-- Seconds of one page's staged reveal. Stages overlap a little and are skipped when absent, so every page stays 0.8 - 3 s.
+function M.timeline(m,page)
+    local t={dim={0,.28}}
+    local c
+    if page=="performance" then
+        c=.12
+        t.score={c,c+.55};c=c+.5
+        t.rating={c-.1,c+.35};c=c+.3
+        t.fans={c-.2,c+.4};c=c+.25
+        if #m.challenges>0 then t.challenges={c,c+.35};c=c+.25 end
+        if #m.rewards>0 then t.rewards={c,c+.4};c=c+.3 end
+        if m.banner.kind~="none" then t.banner={c,c+.5};c=c+.35 end
+    elseif page=="next" then
+        t.fans={.1,.5};t.track={.3,.8};c=.6
+    else
+        t.position={.12,.6};c=.5
+        if m.trophy then t.trophy={c,c+.45};c=c+.4 end
+        if #m.badges>0 then t.badges={c,c+.3};c=c+.2 end
+        t.stats={c,c+.35};c=c+.2
+        t.field={c,c+.4};c=c+.3
+    end
+    t.buttons={c,c+.25};t.total=c+.25
+    return t
+end
+local function cue_list(m,t,page)
+    local cues={}
+    if page=="performance" then
+        cues[1]={t=.05,name="reveal"}
+        if m.record then cues[#cues+1]={t=t.fans[1]+.2,name="record"} end
+        if t.challenges then cues[#cues+1]={t=t.challenges[1],name="challenge"} end
+        if t.rewards then cues[#cues+1]={t=t.rewards[1],name="reward"} end
+        local kind=m.banner.kind
+        if t.banner then cues[#cues+1]={t=t.banner[1],name=kind=="track" and "unlock" or kind} end
+    elseif page=="next" then
+        cues[1]={t=.05,name="reveal"}
+    else
+        cues[1]={t=t.position[1],name="reveal"}
+        if t.trophy then cues[#cues+1]={t=t.trophy[1],name="trophy"} end
+        if t.badges then cues[#cues+1]={t=t.badges[1],name="best"} end
+    end
+    return cues
+end
+-- BEST FINISH is the stored best (never this race's own result): "2ND — SILVER", or just the place below the podium.
+local function best(cp)
+    if not cp or not cp.best_position then return end
+    local tier=cp.trophy
+    return {label="BEST FINISH",value=select_model.ordinal(cp.best_position)..(tier and (" — "..upper(tier)) or ""),tier=tier}
+end
+-- ctx: {catalog,difficulty,profile}. r: a committed solo result (campaign report optional). page: "results" (default),
+-- "performance" or "next".
+function M.build(r,ctx,page)
+    page=page or "results"
+    local cp=r.campaign
+    local track=ctx.catalog.track(r.track_id)
+    local world=ctx.catalog.world(r.world_id or (track and track.world_id))
+    local diff=ctx.difficulty.get(r.difficulty)
+    local world_name=upper(world and world.config.name)
+    local m={page=page,title=M.TITLE[page],position=r.player_position,ordinal=select_model.ordinal(r.player_position),world_name=world_name,
+        track_name=upper(track and track.name or r.track_id),campaign=cp,badges=badges(cp),banner=banner(cp,ctx,world_name),
+        buttons=M.buttons(cp,page),difficulty=upper(diff.name),record=r.record_broken==true,best=best(cp),
+        challenges=pages.challenges(r),rewards=pages.rewards(r),perf=pages.performance(r,diff),
+        next=pages.next_up(cp,r,ctx,select_model.threshold())}
+    m.kicker=world_name.."  •  "..m.track_name
+    local tier=cp and cp.race_trophy
+    if tier then m.trophy={tier=tier,label=upper(tier).." TROPHY"} end
+    -- Page 1 shows only what the finish card did not: the clock, laps and standings. Score and difficulty are page 2.
+    m.stats={{"RACE TIME",standings.time(r.total_time)},{"BEST LAP",standings.time(r.best_lap)},
+        {"LAPS",tostring(track and track.laps or "-")}}
+    if not r.already_awarded then
+        m.fans={amount=r.progression_earned or 0,text="+"..M.thousands(r.progression_earned),
+            total=ctx.profile and ctx.profile.fans and M.thousands(ctx.profile.fans) or nil}
+    end
+    m.field,m.field_size=field(r.standings or {})
+    m.timeline=M.timeline(m,page)
+    m.cues=cue_list(m,m.timeline,page)
+    return m
+end
+return M

@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""CC0 source verification, repeatable processing and native content generation."""
+import hashlib,json,sys,urllib.request
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
+from audio_pipeline import content
+
+def main():
+    action=sys.argv[1] if len(sys.argv)>1 else 'check'
+    if action=='acquire':
+        for p in json.loads((ROOT/'assets/licenses/registry.json').read_text())['packs']:
+            if not p['id'].startswith('audio-'):continue
+            if p['license']!='CC0-1.0':raise ValueError('Only verified CC0 sources allowed')
+            dest=ROOT/p['source']
+            data=dest.read_bytes() if dest.exists() else urllib.request.urlopen(p['download'],timeout=60).read()
+            if hashlib.sha256(data).hexdigest()!=p['sha256']:raise ValueError('Source changed; review provenance: '+p['id'])
+            if not dest.exists():dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+        print('AUDIO ACQUIRE PASS: pinned source bytes; no originals overwritten')
+    elif action=='process':
+        from audio_pipeline.dsp import render
+        recipes=json.loads((ROOT/'assets/audio/recipes.json').read_text());manifest={}
+        # Source/license checks happen before any processing write.
+        errors=[e for e in content.check() if 'missing processed' not in e and 'stale' not in e]
+        if errors:raise ValueError('; '.join(errors))
+        for recipe in recipes:
+            info=render(recipe,ROOT);info['recipe_sha256']=hashlib.sha256(json.dumps(recipe,sort_keys=True).encode()).hexdigest();info['processor_sha256']=content.processor_hash();info['sha256']=hashlib.sha256((ROOT/recipe['output']).read_bytes()).hexdigest();manifest[recipe['output']]=info
+        (ROOT/'assets/audio/processed/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+        print('AUDIO PROCESS PASS:',len(manifest),'outputs')
+    elif action=='music-process':
+        from audio_pipeline import music
+        print('MUSIC PROCESS PASS:',len(music.process(ROOT)),'stereo Vorbis outputs; masters unchanged')
+    elif action=='music-inspect':
+        from audio_pipeline import music, music_review
+        errors=music.check(ROOT,runtime=False)
+        if errors:raise ValueError('; '.join(errors))
+        music_review.inspect(ROOT,music.load(ROOT))
+        print('MUSIC INSPECTION: build/music-review/index.html (listening review remains separate)')
+    elif action=='generate':
+        for rel,text in content.artifacts().items():
+            p=ROOT/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
+        print('AUDIO GENERATE PASS')
+    elif action=='check':
+        errors=content.check()
+        for rel,text in content.artifacts().items():
+            if not (ROOT/rel).exists() or (ROOT/rel).read_text()!=text:errors.append('audio content stale: '+rel)
+        if errors:raise ValueError('; '.join(errors))
+        print('AUDIO CHECK PASS')
+    else:raise ValueError('Usage: ./tools/audio acquire|process|music-process|music-inspect|generate|check')
+if __name__=='__main__':main()

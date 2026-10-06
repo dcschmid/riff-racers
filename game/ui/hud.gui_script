@@ -1,0 +1,56 @@
+-- In-race HUD. The nodes are built at runtime by game.ui.hud.hud from the pure view-model (game.ui.hud.model);
+-- this script only decides when the HUD is visible and feeds it the live session. Solo uses the new HUD;
+-- co-op keeps game.ui.coop.hud unchanged.
+local bridge=require "game.core.session"
+local state=require "game.app.state"
+local hud=require "game.ui.hud.hud"
+-- Screens that cover or replace the race view. Solo stays visible in RACE_FINISH: the HUD owns the finish card
+-- (game.ui.race.screen draws nothing there for solo); co-op still hides it.
+local HIDDEN={PAUSE=true,HELP=true,RECONNECT=true,RESULTS=true,RACE_LOADING=true,RACE_INTRO=true}
+local ctx={dt=0}
+function init(self)
+    -- Opt-in art review captures (racing.showcase) frame the characters without HUD.
+    if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post(".","disable") end
+    self.hud=hud.new()
+    -- racing.hud_preview=<scenario>: draw the HUD from a scripted synthetic session (probes, art review).
+    local scenario=require("game.core.build_info").dev_config("racing.hud_preview","")
+    if scenario~="" then self.preview_mod=require "game.ui.hud.preview";self.preview=self.preview_mod.new(scenario) end
+    -- Animation runs on the wall clock: the race proxy time step is 0 while the finish hands over to results.
+    self.last=socket.gettime()
+end
+function update(self,dt)
+    local now=socket.gettime()
+    local wall=math.min(.1,math.max(0,now-self.last))
+    self.last=now
+    if self.preview then
+        -- the scenario clock starts when the race screen is up, not while the shell still shows loading/intro
+        if state.current~="RACE" then hud.visible(self.hud,false);return end
+        local mod=self.preview_mod
+        ctx.dt,ctx.screen,ctx.records,ctx.profile,ctx.track_id=wall,"RACE",mod.records,mod.profile,"sample_ring"
+        hud.visible(self.hud,true)
+        hud.step(self.hud,mod.step(self.preview,wall),ctx)
+        return
+    end
+    local session=bridge.current
+    if not session then hud.visible(self.hud,false);return end
+    local screen=state.current
+    local coop=session.mode=="coop"
+    -- state.pause_ui covers Settings / Driving Assists opened from Pause, which are not in HIDDEN.
+    local hidden=session.shell_reveal or HIDDEN[screen] or state.pause_ui or (coop and screen=="RACE_FINISH")
+    if coop then
+        hud.visible(self.hud,false)
+        local coop_hud=require "game.ui.coop.hud"
+        self.coop=self.coop or coop_hud.new()
+        coop_hud.visible(self.coop,not hidden)
+        if not hidden then coop_hud.step(self.coop,session) end
+        return
+    end
+    if self.coop then require("game.ui.coop.hud").visible(self.coop,false) end
+    hud.visible(self.hud,not hidden)
+    if hidden then return end
+    ctx.dt,ctx.screen=wall,screen
+    ctx.records=state.settings and state.settings.records
+    ctx.profile=state.settings
+    ctx.track_id=state.launch and state.launch.track_id
+    hud.step(self.hud,session,ctx)
+end

@@ -1,0 +1,67 @@
+[project]
+title = RIFF RACERS
+
+[native_extension]
+app_manifest = /game/render/desktop.appmanifest
+
+[bootstrap]
+main_collection = /game/app/app.collectionc
+render = /game/render/racing.renderc
+
+[display]
+width = 1280
+height = 720
+vsync = 1
+swap_interval = 1
+samples = 4
+
+[input]
+game_binding = /game/main/controls.input_bindingc
+gamepads = /builtins/input/default.gamepadsc
+gamepad_database = /builtins/input/gamecontrollerdb.txt
+gamepad_deadzone = 0.2
+
+[physics]
+type = 3D
+scale = 1.0
+use_fixed_timestep = 1
+max_fixed_timesteps = 2
+max_collision_object_count = 1536
+
+[collection]
+max_instances = 2048
+
+[resource]
+max_resources = 2048
+
+[model]
+max_count = 192
+
+[engine]
+fixed_update_frequency = 60
+
+[script]
+shared_state = 1
+
+[light]
+max_count = 8
+
+[sound]
+use_linear_gain = 1
+max_component_count = 192
+max_sound_instances = 48
+
+[racing]
+boot_mode = shell
+track = iron_chorus
+native_lights = 0
+skybox = 1
+native_animation = 1
+color_grade = 1
+post_processing = 0
+bloom = 0
+toon = 1
+surface_detail = 1
+test_music = 0
+audio_debug = 0
+graphics_quality = HIGH

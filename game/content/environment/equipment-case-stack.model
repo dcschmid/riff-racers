@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/equipment-case-stack.glb"
+materials { name: "Surface" material: "/game/render/riff_stylized.material" }

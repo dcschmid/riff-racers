@@ -1,0 +1,99 @@
+{
+  "events": {
+    "drift": {
+      "id": "drift",
+      "base_points": 100,
+      "cooldown": 1,
+      "min_speed": 8
+    },
+    "perfect_drift": {
+      "id": "perfect_drift",
+      "base_points": 180,
+      "cooldown": 1,
+      "min_speed": 8
+    },
+    "jump": {
+      "id": "jump",
+      "base_points": 80,
+      "cooldown": 1,
+      "min_speed": 5
+    },
+    "airtime": {
+      "id": "airtime",
+      "base_points": 60,
+      "cooldown": 1,
+      "min_speed": 5
+    },
+    "clean_landing": {
+      "id": "clean_landing",
+      "base_points": 120,
+      "cooldown": 1,
+      "min_speed": 5
+    },
+    "overtake": {
+      "id": "overtake",
+      "base_points": 100,
+      "cooldown": 2,
+      "min_speed": 8
+    },
+    "near_miss": {
+      "id": "near_miss",
+      "base_points": 60,
+      "cooldown": 2,
+      "min_speed": 10
+    },
+    "boost_chain": {
+      "id": "boost_chain",
+      "base_points": 120,
+      "cooldown": 2,
+      "min_speed": 8
+    },
+    "solo_route": {
+      "id": "solo_route",
+      "base_points": 250,
+      "cooldown": 2,
+      "min_speed": 5
+    },
+    "shortcut": {
+      "id": "shortcut",
+      "base_points": 150,
+      "cooldown": 2,
+      "min_speed": 5
+    },
+    "amplify_action": {
+      "id": "amplify_action",
+      "base_points": 180,
+      "cooldown": 3,
+      "min_speed": 8
+    }
+  },
+  "style": {
+    "levels": [
+      1,
+      1.2,
+      1.5,
+      2,
+      3
+    ],
+    "actions": [
+      0,
+      2,
+      5,
+      9,
+      15
+    ],
+    "inactivity": 15,
+    "decay_interval": 6,
+    "collision_loss": 1,
+    "recovery_loss": 2
+  },
+  "progress_step": 0.025,
+  "collision_severity": 5,
+  "debug": false,
+  "route_events": {
+    "solo_bridge": "solo_route",
+    "maintenance_corridor": "shortcut"
+  },
+  "airtime_minimum": 0.45,
+  "boost_chain_window": 3
+}

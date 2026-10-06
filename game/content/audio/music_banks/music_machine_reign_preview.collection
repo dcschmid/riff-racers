@@ -1,0 +1,2 @@
+name: "music_machine_reign_preview"
+embedded_instances { id: "music" data: "components { id: \"m_machine_reign_preview\" component: \"/game/content/audio/banks/m_machine_reign_preview.sound\" }\n" }

@@ -1,0 +1,188 @@
+# Native Defold shell UI
+
+Persistent `game/app/app.collection` hosts the controller, one native GUI and the
+native UI audio bank. Generated static proxies reference registered scenes.
+The existing generated `game/main/main.collection` remains the race collection;
+its core systems and existing factory/HUD/sound interfaces are preserved.
+
+- `game/ui/shell.gui_script`: thin screen dispatcher/lifecycle.
+- `game/ui/common/view.lua`: native nodes, buttons, focus, aspect-fit canvas,
+  preview images and 0.2-second scale transition; no input/state machine here.
+- `common/navigation.lua`: one binding map, repeat state per physical device, .55 analog
+   navigation threshold and .32s initial / .10s repeat. Held inputs must return to
+    neutral across screen changes. `core/input/devices.lua` assigns devices to slots
+    and uses the existing `kart/input.lua` API for normalized vehicle controls.
+- `common/audio.lua`: registry-backed UI cues plus compatible highlight/stop-preview hooks.
+- `intro`, `title`, `main_menu`, `track_select`, `pause`, `controls`, `settings`, `credits`: screen
+  modules exposing `enter(view, state)`, optional `update(view, dt)`, `action`.
+- `track_select/`: `screen.lua` (dispatch, entrance motion, input), `world.lua` / `track.lua` (stage layouts), `rail.lua`
+  (one chip per track: number plus lock/trophy/open marker), `layout.lua` (geometry), `model.lua` (pure view-model: lock state,
+  best finish, copy, summaries; unit-tested in `tests/select_model.lua`). `common/icons.lua` draws trophy/lock/diamond from boxes
+  (the fonts have no such glyphs) and `common/widgets.lua` holds the framed preview card, bars, chips, equalizer meter, chevrons and
+  the device-aware keycap help bar. The select view stays near 120-145 nodes; keep it under about 240 because `shell.gui` frees
+  a deleted view's nodes only after the new one is built.
+  `view.lua` additions are opt-in: `button(...,{disabled=true})`, `animate_buttons(dt)` with `self.animated` (eased highlight and
+  nudge), `self.on_device`, `self.custom_footer`, `self.no_pop` and `background(...,bleed)` / `layout_background` (full-bleed dim layer from
+  `frame.get()`). A disabled button returns `nil,"disabled"` from `view.command` / `view.hit`.
+  Each rebuild restarts a 0.34 s slide and fade of the content groups (direction from `view.carry.dir`); `keep_clock` keeps the ambient
+  glow and chevron motion continuous. No `gui.animate` and no timers.
+- `difficulty/` and `assists/` (Race Setup): `screen.lua` (dispatch, entrance, input), `model.lua` (pure view-model, unit-tested in
+  `tests/setup_model.lua`: tiers with racers/Fans/tone, preview vs committed rules, assist rows and state-specific effect copy),
+  `difficulty/layout.lua` (geometry, tier tones, world accent), `cards.lua` / `detail.lua` (tier cards and the detail panel) and
+  `assists/panel.lua`. Five tier cards are ordinary `view.button`s, so the linear focus order (tiers 1-5, START RACE, DRIVING ASSISTS,
+  BACK; assists 1-2, BACK) and the probes are unchanged; Enter commits a tier, moving focus only previews it in the detail panel.
+  `common/controls.lua` holds the sliding ON/OFF toggle, stat tile, context block, the soft focus cursor, `fit`/`text_right` and `eq_update` (animates the waveform bars that `view.background` records in `self.eq`). `view.button` takes
+  opt-in `{h,size,pad,dy,marker,nudge,palette}` and `view.extra` nodes that nudge with the button; `view.target` makes a mouse
+  click count only on a button; `view.move_row` moves left/right inside a button run. Assists are shown from Settings (cyan) and from Race Setup (`state.assists_return`,
+  world accent, step-numbered kicker); a co-op tour says difficulty and assists lock when it starts.
+- Pause, Controls, Settings and Credits (shared look with Race Setup): `common/chrome.lua` is the scaffold
+  (bleed-aware background or the Pause `scrim.lua`, soft cursor, an entrance-animated header layer, any number of further
+  animated `layer`s, the device-aware keycap help bar, `update` housekeeping). `common/transition.lua` holds every duration
+  (entrance .24 s + .05 s panel delay, leave .15, swap .16, page .2, shake .35: all inside the 150-300 ms window) as pure
+  functions of `view.time`, so a rebuilt view leaves nothing running. `common/commands.lua` maps shell commands to click
+  sounds (keeps `view.lua` under its 200-line cap), `slider.lua` is the ten-bar equalizer slider, `glyphs.lua` the keycaps
+  and the position-drawn face-button cluster, `dialog.lua` the confirmation card.
+  - `pause/` (`model.lua` item order, confirmation copy and the pure reducer `act(carry,name,command)`; `screen.lua`; `info.lua`
+    paused-race card). Order RESUME, RETRY, TRACK SELECT, CONTROLS, SETTINGS, MAIN MENU. RETRY / TRACK SELECT / MAIN MENU open a
+    YES/NO dialog that replaces the list inside the same screen (`carry.confirm` + a same-screen rebuild; NO is the default; Esc,
+    B or Start mean NO). RESUME, Esc, B and Start start a `carry.leave_at` fade (.15 s) and send `resume` once it ends; input is
+    ignored meanwhile and the race stays frozen until then. The in-race **R** key remains an instant restart by decision.
+  - `controls/` (`model.lua` rows with the engine bindings they document, cross-checked against `controls.input_binding` by
+    `tests/controls_model.lua`; `table.lua`; `screen.lua`). Keyboard and controller columns live in their own layers; the column
+    for the device last used (`view.input_kind`) leads at full strength and the other is dimmed, crossfading when the device
+    changes. Face buttons are drawn by position (no controller-family detection exists), triggers and bumpers use generic words.
+  - `settings/` (`model.lua`, `sections.lua`, `screen.lua`): AUDIO as five equalizer sliders (10 % steps rounded to the grid, so no
+    float drift), DRIVING (assists link, the built-in 20 % controller deadzone as read-only information, since it is engine
+    configuration and not adjustable), GAME (Replay Intro, an action). Focus order is unchanged (sliders 1-5, assists 6, replay 7,
+    back 8). Values save immediately through the existing profile path; after each change the screen posts `save_settings` and
+    then `audio_preview:<category>:<up|down>` so `game.app.pause_flow` plays an existing sound at the new gain (navigate click for
+    Master/UI/Ambience, `#cue` for SFX after `service.apply_group`, `#pulse` for Music while paused; Ambience has no menu sound of its own).
+  - `credits/`: see the credits note below.
+- Pause stack: `game/app/pause_flow.lua`. `state.pause_ui` is set by `flow.pause` and cleared by `flow.enter` for any screen outside
+  PAUSE / HELP / SETTINGS / ASSISTS / RECONNECT, which also clears `state.settings_return`, `state.pause_focus` and the pause owner.
+  While it is set the race audio stays paused, the HUD stays hidden (`hud.gui_script`), menu music is not restarted and only the pause
+  owner's device navigates. Settings opened from Pause returns through `settings_back`; Replay Intro is disabled there; assists only
+  apply from the next race (they are snapshotted into `state.launch` when a race starts, and a co-op tour keeps its own).
+- `common/motion.lua` (pure easing/`seg`/`damp`/`hash`), `common/frame.lua` (visible canvas
+  bounds for the real window, from `window.get_size()`) and `common/glow.lua` (soft
+  premultiplied textures generated once with `gui.new_texture`, drawn with `BLEND_ADD`)
+  support the presentation screens. Intro and title derive every animated value from
+  `view.time`; they use no timers or `gui.animate`, so a skipped or rebuilt view leaves
+  nothing running. A screen that must survive a same-screen rebuild (controller connect,
+  F1) sets `view.carry.keep_clock=true`; `view.carry` (plain data only) and the clock
+  are then preserved by `shell.gui_script`. `view.group` creates an alpha-inheriting
+  container (`view.into`) so a whole column can slide/fade. `shell.gui` allows 512 nodes
+  because a deleted view's nodes are freed after the new view is built.
+- Intro/title layout uses the visible bounds (`x0..x1`, `y0..y1` in canvas units) so
+  full-bleed layers cover ultrawide/4:3 bars and left-aligned text keeps a 70 unit
+  margin from the real screen edge. Other screens still use the centred 1280×720 canvas.
+- `race/screen.lua`: loading, landmark title, reconnect and finish action overlay (Pause and Controls moved to `pause/` and `controls/`).
+- `coop`: device lobby, independent top/bottom HUD regions and shared team results. The lobby ("BUILD YOUR BAND") and Co-op
+  Select ("YOUR NEXT SET") are drawn by `coop/lobby.lua` and `coop/select.lua` behind the thin `coop/screen.lua` dispatcher, on
+  the `chrome` scaffold. Copy, card states and numbers are the pure `coop/model.lua` (`tests/lobby_model.lua`); `card.lua`
+  builds one player card (kart silhouette from `common/icons.lua`, one state word, READY lock-in with border pulse and check pop);
+  `identity.lua` holds the P1 cyan / P2 ember colours; `layout.lua` derives card rects from the slot count; `cues.lua` maps
+  lobby events to registry sounds. Every lobby input rebuilds the view, so a ledger in `carry` records each slot's status and
+  change time: animations are pure functions of that, sounds fire only on a real change, and the first build is a silent
+  baseline. The lobby takes no nav messages (`app/input_router.lua` owns it); Co-op Select keeps the focus order SINGLE RACE,
+  TOUR, RESUME (saved tour only), BACK TO LOBBY. `./tools/defold coop-shots` captures both screens at 1280x720, 1920x1080 and
+  2560x1440 (`racing.menu_coop_tour=2:47` seeds a saved tour for the RESUME card).
+- `showcase`: bounded model-only stage composition with a slow camera, two light
+  sweeps, restrained opaque smoke motion and pool breathing. Replace the registry
+  showcase collection/camera to change the title environment. `stage.script` eases a
+  blend between the menu orbit and the title pose (`pose.lua`: 45° lens ≈62 u back,
+  slid sideways so the stage centre sits at 66 % of the window width; vertical fov is
+  widened below 16:9 to keep the canvas-relative framing). The title blend also adds
+  two light pools and wider sweeps; menus keep the original look.
+- `game/main/shell.lua`: additive race lifecycle, clear-input, camera-reveal and
+  start/pause/retry message hooks. Uses existing countdown and restart code.
+
+Canvas: 1280×720, centered parent with native FIT adjustment. A selection has a
+high-contrast panel, left bar and `>` marker, so color is never its only cue. Fonts
+reuse licensed Lato. Title and menus use neutral navy/cyan; the accent on track selection and
+Race Setup (Difficulty, and Assists when opened from setup) comes from the selected world's environment config, with cyan kept
+as the secondary colour. Background motif/preview and
+optional preview-music fields are registry content, not track-specific branches.
+
+Keyboard: WASD/arrows navigate, Enter/Space confirm, Escape back. Gamepad: stick or
+D-pad navigates, south face button (A) confirms, east (B) backs out, Start pauses.
+The root proxy-host GO owns input focus and routes both gameplay and menus; the
+race script receives logical player controls through the central registry. The
+direct-race development entry still accepts its legacy probe input. Mouse buttons
+support primary button picking; touch is prepared through the same binding.
+Full touch/mobile UX and physical controller hardware review remain separate.
+The gamepad probe uses a temporary Linux uinput device with the pinned Xbox 360
+mapping; it exercises the actual engine driver rather than mocked Lua events.
+
+Highlight callbacks are `on_world_highlighted(world)` and
+`on_track_highlighted(track)`. Optional `preview_music` is a short cue resource,
+not the full looping race music. Install `audio.listeners.world`, `.track`, and
+`.stop` for a future player. Missing hooks/cues are silent; no middleware is added.
+
+Credits are generated from the license sources by `tools/asset_import/credits_parse.py` (run `./tools/assets data`; never edit
+`game/content/credits.lua`). Four chapters (people and tools, asset provenance, audio provenance, licenses) hold structured blocks:
+headings, paragraphs, lists, entry cards (the Markdown tables and `Key: value` blocks become Creator / Source / License /
+Processed use fields) and verbatim license bodies. `credits_audit.audit` proves no word of ASSETS.md / AUDIO_ASSETS.md or any
+license file is lost and that no Markdown syntax leaks through; `./tools/validate` runs it next to the freshness check. At runtime
+`credits/paginate.lua` fills fixed pages (pixel-accurate wrapping from the real label font, long URLs/paths/hashes broken instead of
+shrunk, cards kept whole unless taller than 75 % of a page, continuation panels repeat the title). Left/right, LB/RB (opt-in
+`nav.paging` for the CREDITS state only), PageUp/PageDown, PREVIOUS/NEXT or a click on the contents list turn pages; the ends clamp.
+Edit the source license database, never the generated file.
+
+## Validation
+
+`./tools/validate` (adds `tests/pause_model.lua`, `settings_model.lua`, `controls_model.lua`, `credits_ui.lua` and `test_credits_parse.py`),
+`./tools/defold build`, `smoke`, `input-smoke`, `polish-smoke`, `menu-smoke` (Pause confirmations, the pause stack, every credits page with
+`SHELL_CREDITS` overflow and node checks) and `menu-finish-smoke`; `shell-shots` captures Pause, Controls, Settings and Credits. `./tools/defold menu-gamepad-smoke` requires writable
+`/dev/uinput`; the fixture destroys its device and isolated save on exit.
+`tests/shell.lua` verifies content lookup with multiple worlds,
+preference sanitation, navigation ownership/threshold/repeat/disconnect and
+asynchronous load cancellation. The menu probe sends actual keyboard input under
+Xvfb, captures screens, tests repeated load/unload and persistent settings using
+isolated save profiles. Negative content tests reject missing resources/IDs,
+unknown worlds, invalid cameras and colliding preview names.
+Evidence lives in `build/evidence/shell`; see
+[game-shell-verification.md](game-shell-verification.md).
+`./tools/defold coop-smoke` exercises two native virtual gamepads, joining, analog
+driving, hot-plugging, pause ownership, reconnects, resize and a saved five-track
+tour. Run virtual-gamepad probes sequentially because devices are globally visible.
+
+The shell now dispatches DIFFICULTY, ASSISTS, GARAGE and RESULTS modules. RESULTS consumes data from core/results without scoring in GUI code. Its standings viewport renders seven reusable rows, scrolls any supported field and highlights the player. RACE_FINISH is only the brief coast presentation; for solo the in-race HUD owns its finish card (the shell draws nothing there, co-op keeps its overlay; see hud.md). Results reveal state is disposable; progression commit state belongs to the app/profile.
+Solo RESULTS plays three staged pages, `results` -> `performance` -> `next` (`ui/results/reveal.lua` is the page runner; `hero`, `panels`, `field` build page 1, `performance.lua` page 2, `upnext.lua` page 3, plus `banner`, `layout`, the pure `model.lua` / `pages.lua` and the audio map `cues.lua`; details in results.md). Each page keeps its own clock in the view carry (`carry.rt`, `carry.done`, `carry.guard`, reset when `carry.page` changes), so a same-screen rebuild resumes where it was without replaying sounds or motion, while the gameplay dim-in (`carry.t`) plays once. Each page uses about 130 to 150 nodes (shell.gui allows 512). `widgets.help` gained `mode(widgets.SKIP)` for a single "confirm = skip" cap while input is blocked. Leaving results goes through `app/results_nav.lua` (`next_track`, `results_tracks`, `results_world` commands in `flow.lua`).
+
+## Garage
+
+`ui/garage/`: `model.lua` (pure view-model, unit-tested by `tests/garage_model.lua`: tabs, rows with state / NEW / preview / requirement lines,
+Fans milestone, Player Card, `equip`), `copy.lua` (wording; requirement text is generated from the structured requirements of
+`core/progression/reward_progress.lua`), `layout.lua` (geometry, row palettes, text helpers), `tabs.lua`, `cards.lua` (reward list), `detail.lua`
+(detail card, rewritten in place on every highlight; a swatch for kart colors and trails), `fans.lua` (header strip, `FANS` over its value and `REWARDS` over `owned / total`, and the Fans card), `stage.lua` (caption with swatch, a soft light pool under the kart, Player Card and
+`state.garage_preview`), `screen.lua` (build, focus graph, input, save). The chrome scaffold (`common/chrome.lua`, left scrim) is shared with Settings.
+
+Layout (1280x720 canvas): tabs, a five-row reward list and the Fans card on the left; the live kart with its caption and the standing
+"Garage rewards do not change kart performance" note in the middle; the detail card, EQUIP and BACK on the right. Focus order: tabs 1-3,
+rewards, EQUIP, BACK. Up/Down walk tabs, rewards, EQUIP, BACK; Left/Right move along the tab row and between a reward and EQUIP; LB/RB and
+PageUp/PageDown switch tabs (`input_router.lua` enables `nav.paging` for GARAGE; no new bindings). Enter equips the highlighted reward; a first mouse
+click only highlights it. A locked reward plays the disabled cue and never equips. Equip and tab switches bump `state.revision`, so the screen
+rebuilds from the profile; `view.carry` keeps the tab, scroll offset, NEW set and clock. The footer shows four device-aware keycaps
+(`widgets.help` allocates as many cells as the word list has). State is shown by shape and word, never colour alone: lock icon + LOCKED, diamond +
+UNLOCKED, check + EQUIPPED, NEW chip. The view stays near 180-195 nodes (shell.gui allows 512; the probe asserts at most 240).
+
+3D preview: `ui/showcase/metal.collection` holds model-only `garage_kart` objects (kart, driver and four wheels reuse the existing
+`.model` resources; the race prototypes carry `body.script` and a collision object, so they are not spawned in a menu) and a `spark_factory`.
+`ui/showcase/pose.lua` adds `garage` / `garage_blend` / `garage_target` (the menu and title poses are untouched); the camera slides so the kart sits in the
+middle column for every window shape (canvas relative, pinned by `tests/ui_motion.lua`). `ui/showcase/garage_kart.lua` idles the kart on the stage floor
+(a gentle sway, wheel spin), eases the satin `paint` constant toward the previewed colour and emits a small spark pool in the previewed trail colour.
+The stage reads `state.garage_preview` only while `state.current=="GARAGE"`. The preview kart is the first roster entry (`racers.entries[1]`, which
+`flow.lua` always launches); there is no kart/driver select yet.
+
+Probes: `./tools/defold garage-shots [--sizes ...] [--cases fresh,mid,new,full,input]` (`tools/validation/garage_shots_probe.py`; profiles are seeded through the real progression rules by
+`app/garage_probe.lua` via `racing.menu_garage`, probe builds only).
+
+## In-race HUD
+
+The race HUD is not a shell screen: `game/ui/hud.gui_script` runs inside the race collection and
+builds its nodes at runtime (`game/ui/hud/`), driven by a pure view-model (`model.lua`) that
+only reads the live session. It follows the shell conventions (one `ADJUST_FIT` root, clock-driven
+animation with no timers or `gui.animate`, `frame.lua` bounds for edge pinning) and shares
+`motion.lua` and the view colours. Architecture, layout, callouts, data sources and
+verification are in [hud.md](hud.md).

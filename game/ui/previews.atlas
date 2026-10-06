@@ -1,0 +1,7 @@
+images { image: "/assets/processed/ui/cathedral-of-ash.png" }
+images { image: "/assets/processed/ui/frostfire-run.png" }
+images { image: "/assets/processed/ui/iron-chorus.png" }
+images { image: "/assets/processed/ui/machine-reign.png" }
+images { image: "/assets/processed/ui/razorline-riot.png" }
+margin: 2
+extrude_borders: 2

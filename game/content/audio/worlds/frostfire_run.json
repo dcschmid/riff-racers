@@ -1,0 +1,83 @@
+{
+  "fade_seconds": 1.2,
+  "bank": "metal_world_1",
+  "global_layers": {
+    "mw_wind_high": 0.5,
+    "mw_wind_gust": 0.2
+  },
+  "zones": {
+    "pit": {
+      "mw_crowd_distant": 0.4,
+      "mw_fire_crackle": 0.3
+    },
+    "fire": {
+      "mw_fire_crackle": 0.6,
+      "mw_crowd_distant": 0.25
+    },
+    "ridge": {
+      "mw_wind_gust": 0.55,
+      "mw_fire_crackle": 0.3
+    },
+    "summit": {
+      "mw_wind_high": 0.7,
+      "mw_wind_gust": 0.4
+    },
+    "switchback": {
+      "mw_wind_gust": 0.4,
+      "mw_fire_crackle": 0.3
+    },
+    "frost": {
+      "mw_wind_high": 0.8,
+      "mw_wind_gust": 0.3
+    },
+    "cliff": {
+      "mw_wind_gust": 0.6,
+      "mw_fire_crackle": 0.4
+    },
+    "hall": {
+      "mw_crowd_distant": 0.5,
+      "mw_fire_crackle": 0.45
+    }
+  },
+  "emitters": [
+    {
+      "prefix": "fire_brazier",
+      "sound": "mw_fire_crackle",
+      "radius": 22,
+      "gain": 0.7
+    },
+    {
+      "prefix": "hall_brazier",
+      "sound": "mw_fire_crackle",
+      "radius": 22,
+      "gain": 0.7
+    },
+    {
+      "prefix": "great_hall",
+      "sound": "mw_crowd_distant",
+      "radius": 90,
+      "gain": 0.5
+    },
+    {
+      "prefix": "high_portal",
+      "sound": "mw_wind_high",
+      "radius": 26,
+      "gain": 0.6
+    }
+  ],
+  "accents": {
+    "summit": [
+      "mw_structure_creak"
+    ],
+    "switchback": [
+      "mw_structure_creak"
+    ],
+    "cliff": [
+      "mw_structure_creak"
+    ],
+    "frost": [
+      "mw_spark_zap"
+    ]
+  },
+  "metal_routes": []
+}

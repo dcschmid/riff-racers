@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/gameplay/shortcut_discovery.wav"
+looping: 0
+group: "sfx"
+gain: 1
+speed: 1

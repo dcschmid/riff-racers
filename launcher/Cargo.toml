@@ -1,0 +1,47 @@
+[package]
+name = "riff-racers-launcher"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license-file = "LICENSE"
+build = "build.rs"
+
+[features]
+default = ["ui"]
+ui = ["dep:slint", "dep:slint-build"]
+local-test = []
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+ed25519-dalek = "2.2"
+fs4 = "0.8"
+getrandom = "0.2"
+hex = "0.4"
+semver = "1.0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "2.12.1", default-features = false, features = ["tls"] }
+url = "2"
+zip = { version = "7.2", default-features = false, features = ["deflate"] }
+slint = { version = "=1.18.1", optional = true, default-features = false, features = ["std", "backend-winit", "renderer-software", "accessibility", "compat-1-2"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Storage_FileSystem", "Win32_Foundation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading"] }
+
+[build-dependencies]
+slint-build = { version = "=1.18.1", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+panic = "abort"

@@ -1,0 +1,126 @@
+local state=require "game.app.state"
+local preferences=require "game.app.preferences"
+local content=require "game.content.catalog"
+local loader=require "game.app.loader"
+local navigation=require "game.ui.common.navigation"
+local flow=require "game.app.flow"
+local bridge=require "game.core.session"
+local audio=require "game.core.audio.service"
+local devices=require "game.core.input.devices"
+local input_router=require "game.app.input_router"
+local music=require "game.core.audio.music"
+local audio_startup=require "game.app.audio_startup"
+local function dispatch(self,name,action)
+    if name then msg.post("#shell","nav",{name=name,x=action and action.x,y=action and action.y,device=self.nav.device}) end
+end
+function init(self)
+    require("game.core.build_info").log()
+    msg.post(".","acquire_input_focus")
+    audio.attach("ui","app:/app#")
+    state.settings=preferences.load();preferences.apply(state.settings)
+    require("game.core.launcher").profile_ready=true
+    local test_music=require("game.core.build_info").dev_config("racing.test_music","0")
+    audio_startup.init(self,test_music~="1" and require("game.core.build_info").dev_config("racing.music_enabled","1")~="0")
+    if require("game.core.build_info").dev_config("racing.audio_probe","")~="" then
+        require("game.core.progression.profile").read_only=true
+        audio.set_category_volume("music",test_music=="2" and 1 or test_music=="1" and .8 or 0)
+    end
+    self.coop_fixture=require("game.core.build_info").dev_config("racing.coop_probe","0")=="1"
+    self.music_fixture=require("game.core.build_info").dev_config("racing.music_probe","0")=="1"
+    self.input_debug=require("game.core.build_info").dev_config("racing.input_debug","0")=="1"
+    self.probe=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1"
+    if self.probe then print("SHELL_SAVE_PATH "..preferences.path());print("SHELL_SETTINGS "..state.settings.master.." "..tostring(state.settings.intro_seen)) end
+    if self.probe then print("SHELL_PROFILE fans="..state.settings.fans.." difficulty="..state.settings.difficulty.." version="..state.settings.version) end
+    if self.probe then
+        local seeds=require "game.app.campaign_probe"
+        seeds.seed(state.settings,require("game.core.build_info").dev_config("racing.menu_campaign",""))
+        print("SHELL_CAMPAIGN_PROFILE "..seeds.describe(state.settings))
+    end
+    if self.probe then require("game.app.garage_probe").seed(state.settings,require("game.core.build_info").dev_config("racing.menu_garage","")) end
+    if self.probe then require("game.app.campaign_probe").seed_tour(state.settings,require("game.core.build_info").dev_config("racing.menu_coop_tour","")) end
+    if self.probe then print("SHELL_ASSISTS auto_recovery="..tostring(state.settings.assists.auto_recovery).." track_guidance="..tostring(state.settings.assists.track_guidance)) end
+    -- Developer/probe only: size the window to check shell layouts at other resolutions.
+    local menu_w,menu_h=require("game.core.build_info").dev_config("racing.menu_window",""):match("^(%d+)x(%d+)$")
+    if menu_w then window.set_size(tonumber(menu_w),tonumber(menu_h)) end
+    self.nav=navigation.new();self.loader=loader.new();self.state_time=0
+    self.race_url="main:/main#bootstrap"
+    self.boot=require("game.core.build_info").dev_config("racing.boot_mode","shell")
+    local selected=content.track(require("game.core.build_info").dev_config("racing.track",content.tracks[1].id))
+    if selected then
+        for i,w in ipairs(content.worlds) do if w.id==selected.world_id then state.world_index=i end end
+        for i,t in ipairs(content.for_world(selected.world_id)) do if t.id==selected.id then state.track_index=i end end
+    end
+    if self.boot=="race" then flow.launch(self,true)
+    elseif self.boot=="track_select" then flow.showcase(self,"TRACK_SELECT")
+    elseif self.boot=="results" and self.probe then require("game.app.results_probe").boot(self,flow)
+    else
+        if state.settings.intro_seen then flow.showcase(self,"TITLE")
+        else flow.enter(self,"INTRO");audio_startup.pulse(self) end
+    end
+    window.set_listener(function(_,event)
+        if event==window.WINDOW_EVENT_FOCUS_LOST then
+            navigation.clear(self.nav)
+              devices.clear()
+              if state.current=="RACE" and self.boot~="race" then flow.pause(self) end
+            if bridge.current then msg.post(self.race_url,"shell_control",{command="clear_input"}) end
+        end
+    end)
+end
+function update(self,dt)
+    require("game.core.launcher").update(state)
+    audio.update(dt)
+    local music_started=socket.gettime();music.update(dt)
+    self.music_update_ms=(socket.gettime()-music_started)*1000
+    if self.input_debug then require("game.app.coop_debug").step(self,dt) end
+    self.state_time=math.max(0,socket.gettime()-(self.state_started or socket.gettime()))
+    if self.probe and state.current=="RACE" and bridge.current then
+        local phase=bridge.current.race.phase
+        if phase~=self.probe_phase then print("SHELL_RACE_PHASE "..phase);self.probe_phase=phase end
+    end
+    if state.current~="RACE" then dispatch(self,navigation.update(self.nav,dt)) end
+    if state.current=="RACE_INTRO" and self.state_time>=1.2 then flow.command(self,"skip_reveal") end
+    local fixture=false
+    for _,key in ipairs({"smoke","input_probe","polish_probe","lap_probe","foundation_probe"}) do
+        local v=require("game.core.build_info").dev_config("racing."..key,"");if v~="" and v~="0" then fixture=true end
+    end
+    if not fixture or require("game.core.build_info").dev_config("racing.music_probe","0")=="1" then require("game.app.results_flow").update(self,flow.enter) end
+    if require("game.core.build_info").dev_config("racing.music_probe","0")=="1" then require("game.app.music_probe").update(self,music.elapsed_dt or dt) end
+    if state.current=="RACE_LOADING" and self.state_time>20 and not state.error then
+        state.error="Loading is taking longer than expected. Back returns to Track Select.";state.revision=state.revision+1
+    end
+end
+function on_message(self,id,message,sender)
+    local loaded=loader.message(self.loader,id,sender)
+    if loaded=="race" then self.waiting_race=true end
+    if loaded=="showcase" then state.scene_ready=true end
+    if loaded and self.probe then
+        print("SHELL_SCENE "..loaded)
+        if loaded=="showcase" then assert(not bridge.current,"Race session behind menu") end
+    end
+    if id==hash("race_ready") then
+        self.waiting_race=false
+          if state.current=="RACE_LOADING" then
+            if self.direct then flow.enter(self,"RACE")
+            else
+                msg.post(self.race_url,"shell_control",{command="present"});flow.enter(self,"RACE_INTRO")
+          end
+          input_router.ready(self,flow)
+        end
+    elseif id==hash("ui_command") then flow.command(self,message.command) end
+end
+function on_input(self,id,action)
+    if self.music_fixture then return true end -- Deterministic captures ignore external virtual/physical input.
+    if require("game.core.audio.music_debug").input(id,action) then return true end
+    if self.probe and action.pressed then print("SHELL_INPUT "..state.current.." "..tostring(id)) end
+    if self.probe and action.released then print("SHELL_RELEASE "..state.current.." "..tostring(id)) end
+    if self.probe and id==hash("pad_disconnected") then print("SHELL_DISCONNECTED "..state.current) end
+    if self.coop_fixture and require("game.app.coop_probe").input(id,action) then return true end
+    return input_router.handle(self,id,action,flow,dispatch)
+end
+function final(self)
+    audio_startup.final()
+    if music.state then music.finalize() end
+    audio.detach("ui")
+    window.set_listener(nil);bridge.current=nil;bridge.showcase=nil
+    msg.post(".","release_input_focus")
+end

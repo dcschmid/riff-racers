@@ -1,0 +1,96 @@
+local query = require "game.core.track.query"
+local M = {}
+function M.new(track, count)
+    local race = {track=track, phase="ready", countdown=3, elapsed=0, paused=false,
+        drivers={}, finish_order={}}
+    for i=1,count do
+        race.drivers[i] = {id=i, laps=0, next_gate=2, last_gate=1,
+            passed=0, position=i, finished=false, finish_time=nil,lap_start=0,best_lap=nil}
+    end
+    return race
+end
+function M.start(race)
+    if race.phase == "ready" then race.phase = "countdown" end
+end
+function M.step(race, dt)
+    if race.paused then return end
+    if race.phase == "countdown" then
+        race.countdown = race.countdown-dt
+        if race.countdown <= 0 then race.phase = "racing" end
+    elseif race.phase == "racing" then race.elapsed = race.elapsed+dt end
+end
+function M.progress(race, id, ax, az, bx, bz)
+    local d = race.drivers[id]
+    if race.phase ~= "racing" or d.finished then return end
+    local gates = race.track.checkpoints
+    local gate = gates[d.next_gate]
+    if not query.crossed(gate,ax,az,bx,bz) then return end
+    d.last_gate, d.passed = d.next_gate, d.passed+1
+    if d.next_gate == 1 then
+        local lap_time=race.elapsed-d.lap_start
+        d.best_lap=math.min(d.best_lap or math.huge,lap_time)
+        d.lap_start=race.elapsed
+        d.laps = d.laps+1
+        if d.laps >= race.track.laps then
+            d.finished, d.finish_time = true, race.elapsed
+            race.finish_order[#race.finish_order+1] = id
+            d.position = #race.finish_order
+        end
+    end
+    d.next_gate = d.next_gate % #gates+1
+    local all_finished = true
+    for _, driver in ipairs(race.drivers) do if not driver.finished then all_finished = false end end
+    if all_finished then race.phase = "finished" end
+end
+function M.rank(race, karts)
+    local order, scores = {}, {}
+    for i,d in ipairs(race.drivers) do
+        order[i] = i
+        local last = race.track.points[race.track.checkpoints[d.last_gate].node]
+        local nextp = race.track.points[race.track.checkpoints[d.next_gate].node]
+        local node, along = query.nearest(race.track,karts[i].x,karts[i].z)
+        d.node = node
+        local distance = race.track.points[node].distance+race.track.points[node].length*along
+        local span = (nextp.distance-last.distance) % race.track.length
+        local traveled = (distance-last.distance) % race.track.length
+        -- Only interpolate inside the validated interval; shortcuts cannot add gates.
+        d.valid_progress=span>0 and traveled<=span
+        scores[i] = d.passed + (d.valid_progress and traveled/span or 0)
+        d.progress=scores[i]
+    end
+    table.sort(order,function(a,b)
+        local da, db = race.drivers[a],race.drivers[b]
+        if da.finished ~= db.finished then return da.finished end
+        if da.finished then return da.position < db.position end
+        if scores[a] == scores[b] then return a < b end
+        return scores[a] > scores[b]
+    end)
+    for place,id in ipairs(order) do race.drivers[id].position=place end
+end
+-- Recovery picks the latest authored respawn point at or behind the kart inside the
+-- validated gate interval, so long laps never send a driver far backwards. Gate state is
+-- untouched: recovery never grants checkpoint credit.
+function M.recovery_spawn(race, id, kart)
+    local d = race.drivers[id]
+    local track = race.track
+    local count = #track.points
+    local gate_node = track.checkpoints[d.last_gate].node
+    local node = gate_node
+    if kart and track.respawns then
+        local limit = track.checkpoints[d.next_gate].node
+        local function offset(n) return (n-gate_node) % count end
+        local span = offset(limit)
+        local here = offset((query.nearest(track,kart.x,kart.z)))
+        if here > span then
+            -- Outside the interval: behind the last gate resets to it, ahead snaps to the last point.
+            here = (count-here) < (here-span) and 0 or span-1
+        end
+        local best = -1
+        for _, point in ipairs(track.respawns) do
+            local o = offset(point.node)
+            if o <= here and o < span and o > best then best, node = o, point.node end
+        end
+    end
+    return query.spawn(track,node,math.max(-2.4,math.min(2.4,(id-3)*0.6)))
+end
+return M

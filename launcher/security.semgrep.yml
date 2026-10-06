@@ -1,0 +1,16 @@
+rules:
+  - id: updater-no-invalid-tls
+    languages: [rust]
+    severity: ERROR
+    message: Production transport must verify certificates.
+    pattern-regex: 'danger_accept_invalid|accept_invalid_cert|with_custom_certificate_verifier'
+  - id: updater-no-shell-commands
+    languages: [rust]
+    severity: ERROR
+    message: Do not execute shell commands in the updater.
+    pattern-regex: 'Command::new\("(sh|bash|cmd|powershell)"\)'
+  - id: updater-no-unbounded-zip-extract
+    languages: [rust]
+    severity: ERROR
+    message: Use bounded path-checked extraction instead of bulk ZIP extraction.
+    pattern-regex: '\.extract\s*\('

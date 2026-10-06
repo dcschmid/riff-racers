@@ -1,0 +1,104 @@
+#!/bin/sh
+# Linux bundle entry point. POSIX shell only; OS diagnostic tools are optional QA.
+set -u
+umask 077
+classify() {
+    # Inspect the selected device, never the API family or all enumerated GPUs.
+    if grep -Ei 'Renderer:|Vulkan device selected:|Device: Vulkan|Device ID:.*Type:' "$1" |
+        grep -Eiq 'llvmpipe|lavapipe|softpipe|swiftshader|software rasterizer|swrast|Type:[[:space:]]*cpu'; then
+        printf 'software\n'
+    elif grep -Eiq 'libvulkan[^ :]*:.*(cannot open|not found|file too short)|Could not (initialize|create|open) (graphics|window)|Failed to (initialize|create|open) (Vulkan|OpenGL|graphics|window)|No (supported )?graphics adapter|Could not install.*graphics adapter' "$1"; then
+        printf 'graphics-failure\n'
+    else
+        printf 'unknown\n'
+    fi
+}
+if [ "${1:-}" = '--classify-log' ]; then classify "$2"; exit 0; fi
+backend=auto
+case "${1:-}" in
+    --backend=auto|--backend=vulkan|--backend=opengl) backend=${1#*=};shift ;;
+    --backend=*) printf 'Use --backend=auto, vulkan or opengl\n' >&2;exit 2 ;;
+esac
+for arg in "$@"; do
+    case "$arg" in --graphics-adapter=*) printf 'Use --backend=<API> as the first argument\n' >&2;exit 2 ;; esac
+done
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -d "$base/lib" ]; then
+    LD_LIBRARY_PATH="$base/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export LD_LIBRARY_PATH
+fi
+engine=
+for candidate in "$base"/*.x86_64; do
+    case "$candidate" in *.opengl.x86_64) ;; *)
+        if [ -x "$candidate" ]; then
+            [ -z "$engine" ] || { printf 'Ambiguous game executable\n' >&2;exit 2; }
+            engine=$candidate
+        fi ;;
+    esac
+done
+[ -n "$engine" ] || { printf 'Game executable is missing\n' >&2;exit 2; }
+rescue=${engine%.x86_64}.opengl.x86_64
+state_root=${XDG_STATE_HOME:-${HOME:-/tmp}/.local/state}/riff_racers
+mkdir -p "$state_root" || exit 1
+session=$(mktemp -d "$state_root/startup.XXXXXXXX") || exit 1
+status=$session/status
+printf 'unknown\n' > "$status"
+printf 'Riff Racers startup log: %s\n' "$session"
+pid=
+trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null; exit 130' INT TERM HUP
+run_engine() {
+    chosen=$1;api=$2;log=$3;shift 3
+    log_dir=${log%.log}.native
+    mkdir -p "$log_dir"
+    rm -f "$status.ready"
+    if [ "$api" = auto ]; then
+        "$chosen" --config=project.write_log_file=2 "--config=project.log_dir=$log_dir" --config=display.display_device_info=1 "--config=racing.graphics_status_file=$status" "$@" > "$log" 2>&1 &
+    else
+        "$chosen" "--graphics-adapter=$api" --config=project.write_log_file=2 "--config=project.log_dir=$log_dir" --config=display.display_device_info=1 "--config=racing.graphics_status_file=$status" "$@" > "$log" 2>&1 &
+    fi
+    pid=$!;startup_reason=unknown;retry=0;tick=0
+    while kill -0 "$pid" 2>/dev/null && [ "$tick" -lt 300 ]; do
+        evidence=$log
+        [ ! -f "$log_dir/log.txt" ] || evidence=$log_dir/log.txt
+        startup_reason=$(classify "$evidence")
+        if [ "$startup_reason" = software ]; then
+            printf 'software\n' > "$status"
+            # Only the first automatic/Vulkan attempt can be rescued.
+            if [ "$api" != opengl ] && [ "${RIFF_ALLOW_SOFTWARE:-0}" != 1 ]; then
+                kill "$pid" 2>/dev/null || :
+                wait "$pid" 2>/dev/null || :
+                pid=;retry=1;return 90
+            fi
+        fi
+        [ ! -f "$status.ready" ] || break
+        tick=$((tick+1));sleep 0.1
+    done
+    wait "$pid";code=$?;pid=
+    # Never retry a failure after application startup or an ordinary clean exit.
+    if [ ! -f "$status.ready" ]; then
+        evidence=$log
+        [ ! -f "$log_dir/log.txt" ] || evidence=$log_dir/log.txt
+        startup_reason=$(classify "$evidence")
+        if [ "$startup_reason" = graphics-failure ]; then retry=1;return 90;fi
+    fi
+    return "$code"
+}
+cd "$base" || exit 1
+if [ "$backend" = opengl ]; then chosen=$rescue;else chosen=$engine;fi
+[ -x "$chosen" ] || { printf 'Requested game executable is missing\n' >&2;exit 1; }
+run_engine "$chosen" "$backend" "$session/primary.log" "$@"
+code=$?
+if [ "$retry" = 1 ] && [ "$backend" != opengl ] && [ -x "$rescue" ]; then
+    printf 'Graphics startup requires an OpenGL rescue (%s).\n' "$startup_reason" | tee "$session/rescue.txt"
+    printf 'unknown\n' > "$status"
+    run_engine "$rescue" opengl "$session/opengl.log" "$@"
+    code=$?
+fi
+if [ "$retry" = 1 ]; then
+    printf 'Riff Racers could not access a hardware-accelerated graphics driver. Please update or install your GPU drivers.\n' >&2
+    if [ "${RIFF_NO_DIALOG:-0}" != 1 ] && command -v zenity >/dev/null 2>&1; then
+        zenity --warning --text='Riff Racers could not access a hardware-accelerated graphics driver. Please update or install your GPU drivers.' 2>/dev/null || :
+    fi
+    code=1
+fi
+exit "$code"

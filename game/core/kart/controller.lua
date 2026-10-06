@@ -1,0 +1,127 @@
+local util = require "game.core.math"
+local M = {}
+function M.new(spawn)
+    return {x=spawn.x, y=spawn.y or 0.28, z=spawn.z, yaw=spawn.yaw,
+        vx=0, vz=0, vy=0, speed=0, grounded=true, surface="road",
+        drifting=false, charge=0, boost_time=0, boost_strength=0,
+        pad=nil, ramp=nil, groove=0, stuck=0, pitch=0, roll=0,
+        drift_tier=0, drift_exit=0, airtime=0, remix_time=0}
+end
+function M.boost(k, strength, duration)
+    k.boost_strength = math.max(strength, k.boost_strength)
+    k.boost_time = math.max(duration, k.boost_time)
+end
+function M.reset(k, spawn)
+    k.x, k.y, k.z, k.yaw = spawn.x, spawn.y or 0.28, spawn.z, spawn.yaw
+    k.vx, k.vz, k.vy, k.speed = 0, 0, 0, 0
+    k.boost_time, k.boost_strength, k.charge, k.stuck = 0, 0, 0, 0
+    k.drifting, k.grounded, k.pad, k.ramp = false, true, nil, nil
+    k.drift_tier, k.drift_exit, k.airtime, k.pitch, k.roll = 0,0,0,0,0
+end
+-- env.ground(x,y,z) returns height, slope pitch; nil means no ground.
+-- env.surface(x,z) returns road/offroad. All velocity is gameplay-owned.
+-- Optional per-tick multipliers set by track zones (default 1): k.grip_scale, k.yaw_scale, k.charge_scale.
+function M.step(k, input, t, world, env, dt, emit)
+    k.throttle=input.throttle
+    local fx, fz = math.sin(k.yaw), math.cos(k.yaw)
+    local forward = k.vx*fx + k.vz*fz
+    local lateral = k.vx*fz - k.vz*fx
+    k.surface = env.surface(k.x, k.z, k.y)
+    local drift = input.drift and k.grounded and k.surface=="road"
+        and forward > t.drift_min_speed
+        and (k.drifting or math.abs(input.steer) > 0.18)
+    if k.drifting and not input.drift and k.grounded and k.surface=="road" then
+        local tier = 0
+        for i, threshold in ipairs(t.drift_tiers) do
+            if k.charge >= threshold then tier = i end
+        end
+        if tier > 0 then
+            M.boost(k, t.drift_boost_strength + tier*1.5, t.drift_boost_duration*tier)
+            emit("drift_boost", {tier=tier})
+        end
+        k.drift_exit = t.drift_exit_duration
+    end
+    if drift then
+        k.charge = k.charge + dt*t.drift_charge_rate*(k.charge_scale or 1)
+        local tier=0
+        for i,threshold in ipairs(t.drift_tiers) do if k.charge>=threshold then tier=i end end
+        if not k.drifting then emit("drift_start",{}) end
+        if tier>k.drift_tier then emit("drift_charge",{tier=tier}) end
+        k.drift_tier=tier
+    else k.charge, k.drift_tier = 0,0 end
+    k.drifting = drift
+    local grip = (drift and t.drift_grip or t.lateral_grip)*world.grip_multiplier*(k.grip_scale or 1)
+    if k.drift_exit>0 and not drift then grip=t.drift_exit_grip end
+    k.drift_exit=math.max(0,k.drift_exit-dt)
+    if not k.grounded then grip=grip*t.air_steering end
+    lateral = lateral*math.exp(-grip*dt)
+    if input.throttle > 0 then
+        local curve=1-t.acceleration_falloff*util.clamp(forward/t.maximum_speed,0,1)
+        forward = forward + t.acceleration*curve*input.throttle*dt
+    end
+    if input.brake > 0 then
+        forward = math.max(-t.reverse_speed, forward - t.braking_force*input.brake*dt)
+    elseif input.throttle == 0 then
+        local drag = t.coast_drag*dt
+        forward = forward > 0 and math.max(0, forward-drag) or math.min(0, forward+drag)
+    end
+    local maximum = t.maximum_speed*world.speed_multiplier
+    if k.surface == "offroad" then maximum = maximum*t.off_road_multiplier end
+    if k.boost_time > 0 then
+        k.boost_time = math.max(0, k.boost_time-dt)
+        maximum = maximum + k.boost_strength
+        forward = forward + t.acceleration*1.5*dt
+    else k.boost_strength = 0 end
+    maximum = math.min(maximum, t.maximum_boost_speed)
+    -- Ease down from a boost or onto offroad, without abrupt speed snaps.
+    if forward > maximum then forward = math.max(maximum, forward - t.braking_force*dt) end
+    forward = math.max(-t.reverse_speed, forward)
+    local ratio = util.clamp(math.abs(forward)/t.maximum_speed, 0, 1)
+    local curve = t.steering_low_speed + (t.steering_high_speed-t.steering_low_speed)*ratio
+    local yaw_rate = input.steer*t.steering_strength*curve*math.min(1, math.abs(forward)/3)
+    if forward < 0 then yaw_rate = -yaw_rate end
+    if drift then yaw_rate = yaw_rate*t.drift_steering end
+    yaw_rate = yaw_rate*(k.yaw_scale or 1)
+    if not k.grounded then yaw_rate = yaw_rate*t.air_steering end
+    k.yaw = util.angle(k.yaw + yaw_rate*dt)
+    -- Preserve momentum while yaw changes: drift leaves the velocity behind the nose.
+    local new_fx, new_fz = math.sin(k.yaw), math.cos(k.yaw)
+    local old_vx, old_vz = fx*forward+fz*lateral, fz*forward-fx*lateral
+    local align = 1-math.exp(-grip*dt)
+    k.vx = old_vx + (new_fx*forward-old_vx)*align
+    k.vz = old_vz + (new_fz*forward-old_vz)*align
+    k.speed = math.sqrt(k.vx*k.vx + k.vz*k.vz)
+    k.x, k.z = k.x+k.vx*dt, k.z+k.vz*dt
+    if input.jump and k.grounded then
+        k.vy, k.grounded = t.jump_impulse, false
+        emit("jump", {})
+    end
+    k.vy = k.vy - 9.81*t.gravity_multiplier*dt
+    k.y = k.y + k.vy*dt
+    if not k.grounded then k.airtime=k.airtime+dt end
+    local height, pitch = env.ground(k.x, k.y, k.z, k.yaw)
+    local was_grounded = k.grounded
+    if height and k.vy <= 0 and k.y <= height+t.ride_height+t.ground_snap
+        and k.y >= height-1 then
+        local impact_speed=math.max(0,-k.vy)
+        k.y, k.vy, k.grounded = height+t.ride_height, 0, true
+        if not was_grounded then
+            emit("land", {airtime=k.airtime,impact_speed=impact_speed})
+            k.airtime=0
+        end
+    else k.grounded = false end
+    local target_pitch = k.grounded and (pitch or 0) or util.clamp(-k.vy*0.02,-0.2,0.2)
+    local smooth = 1-math.exp(-t.rotation_stabilization*dt)
+    k.pitch = k.pitch+(target_pitch-k.pitch)*smooth
+    k.roll = k.roll+(-input.steer*(drift and 0.13 or 0.06)-k.roll)*smooth
+    if input.throttle > 0 and k.speed < 2 then k.stuck = k.stuck+dt else k.stuck = 0 end
+end
+function M.contact(k, nx, nz, depth, t)
+    k.x, k.z = k.x+nx*depth, k.z+nz*depth
+    local approach = k.vx*nx+k.vz*nz
+    if approach < 0 then
+        k.vx = (k.vx-nx*approach)*t.collision_recovery
+        k.vz = (k.vz-nz*approach)*t.collision_recovery
+    end
+end
+return M

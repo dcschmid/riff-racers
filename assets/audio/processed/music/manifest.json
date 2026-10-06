@@ -1,0 +1,170 @@
+{
+  "assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg": {
+    "sha256": "c3b964587a5ce80b3b30db29b458f24f6b7ecb203273ff313e1126d48411fc03",
+    "duration": 228.31,
+    "bytes": 5419282,
+    "source": "assets/audio/source/mureka/cathedral_of_ash/cathedral_of_ash.wav",
+    "source_sha256": "1fc250643d9d14ccccf996e8754fe61d56488ccf39a5e1c7c103f6d3180f63ba",
+    "region": [
+      0,
+      228.31
+    ],
+    "overlap": 0,
+    "gain_db": -5.8,
+    "true_peak_db": -5.255924260147484,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "30f688620439364ff84f6cc042a75a6cf917052a21d0f4dad3ad858ed21ca42e"
+  },
+  "assets/audio/processed/music/metal/frostfire_run/continuous.ogg": {
+    "sha256": "e2db69b4f4b1159f8b6f8edd4e1800c8e79d6cf304edecf644ea8147b0b57bf5",
+    "duration": 154.31,
+    "bytes": 3586399,
+    "source": "assets/audio/source/mureka/frostfire_run/frostfire_run.wav",
+    "source_sha256": "f90db451b1bed476cf66942bd912a6178bccc0b5aa5100a3441d8b0c3e8c0106",
+    "region": [
+      0,
+      154.31
+    ],
+    "overlap": 0,
+    "gain_db": -6.0,
+    "true_peak_db": -5.70870551251955,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "631b1ceecc17dc49cf698271bffa62d1aee9983c581e76c1ed8f0fef5cf877c5"
+  },
+  "assets/audio/processed/music/metal/iron_chorus/continuous.ogg": {
+    "sha256": "21a77a1d0d4d1344a21c651d3c2888b65d4e5f6dbbfc58634c82cbbcf5f8c509",
+    "duration": 173.27,
+    "bytes": 4367968,
+    "source": "assets/audio/source/mureka/iron_chorus/iron_chorus.wav",
+    "source_sha256": "c04a28b39953db274c5b7969090a245511164bead392a2df189d2d28baade746",
+    "region": [
+      0,
+      173.27
+    ],
+    "overlap": 0,
+    "gain_db": -7.2,
+    "true_peak_db": -6.457040429856179,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "563129730dcd34103102029aea1efc7a1b9ad254134f56c748d367097dad7d16"
+  },
+  "assets/audio/processed/music/metal/machine_reign/continuous.ogg": {
+    "sha256": "86b3806eec2fc6f14a329106e52d369a5481b089e5bd0b34cb93a7133da87dc9",
+    "duration": 172.47,
+    "bytes": 4390238,
+    "source": "assets/audio/source/mureka/machine_reign/machine_reign.wav",
+    "source_sha256": "5e5eeb97681c429f6efbd082bafc062b3964869f3b657f04ed63d26f3c1fa92a",
+    "region": [
+      0,
+      172.47
+    ],
+    "overlap": 0,
+    "gain_db": -7.4,
+    "true_peak_db": -6.799112943164996,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "2de5968f6b124068673913e973146f33d5c06df1944ab372e2f983514f77c9f5"
+  },
+  "assets/audio/processed/music/metal/menu/continuous.ogg": {
+    "sha256": "2d61f82ee2c4fed016c8474c08576bbff8ec4b5793075b9b46dfcda1f8878182",
+    "duration": 188.79,
+    "bytes": 4533496,
+    "source": "assets/audio/source/mureka/metal_world_menu/forged_on_the_starting_line.wav",
+    "source_sha256": "92b291906c3c3e64eb9cd8381252295803c1d0e99d20ee41883c4642bb531f80",
+    "region": [
+      0,
+      188.79
+    ],
+    "overlap": 0,
+    "gain_db": -6.8,
+    "true_peak_db": -6.036290100820936,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "f633be5b337aabc0c769a8a1e199a8cd08a6113acf9623f79f905b9c0a679c0d"
+  },
+  "assets/audio/processed/music/metal/razorline_riot/continuous.ogg": {
+    "sha256": "bf895e6637b98ea1274b05ac4ee68c6532d15126dddc6cc63bf862a85b692d0b",
+    "duration": 199.47,
+    "bytes": 4704616,
+    "source": "assets/audio/source/mureka/razorline_riot/razorline_riot.wav",
+    "source_sha256": "1ccf546f199507b13989f979e650dbcf52c874587baf905fbdbe4277c90780e9",
+    "region": [
+      0,
+      199.47
+    ],
+    "overlap": 0,
+    "gain_db": -6.9,
+    "true_peak_db": -5.950710164878128,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "503d19a39a3b355ac2d80d138c2e4be80871300862a7576ddb10cd057c04f237"
+  },
+  "assets/audio/processed/music/metal/results/continuous.ogg": {
+    "sha256": "fff9d100d84355cd3e06f96da0e273f8bf57d8ef062f124eff568f71ed47702f",
+    "duration": 176.47,
+    "bytes": 4420461,
+    "source": "assets/audio/source/mureka/results/after_the_last_riff.wav",
+    "source_sha256": "67251b164784d61556ad88237cfeef5d0de6d02555e90a27dd2fd8d935611afa",
+    "region": [
+      0,
+      176.47
+    ],
+    "overlap": 0,
+    "gain_db": -6.7,
+    "true_peak_db": -5.905273471816379,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "cd9cd3d0cc26c4d9e6d09f6b83f114de15f0e21db026abcb17cb1d3e4e5c813c"
+  }
+}

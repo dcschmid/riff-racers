@@ -1,0 +1,2 @@
+-- Generated from ai.json.
+return {["nominal_target_speed"]=1.12,["look_ahead_base"]=4.5,["look_ahead_skill"]=4,["speed_look_base"]=0.28,["speed_look_skill"]=0.12,["steering_base"]=1.45,["steering_skill"]=0.8,["corner_caution_base"]=0.5,["corner_caution_skill"]=0.2,["brake_margin_base"]=1.4,["brake_margin_error"]=2,["avoidance_base"]=0.6,["avoidance_aggression"]=0.8,["boost_min_speed"]=12,["boost_max_steer"]=0.3}

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "iron_chorus",
+    "name": "Iron Chorus",
+    "world_id": "metal",
+    "description": "Thread the Wall of Sound, ride the Solo bridge and race into the amber glow of the main stage.",
+    "difficulty": 2,
+    "preview": "/assets/processed/ui/iron-chorus.png",
+    "runtime_module": "game.worlds.metal.track",
+    "scene": "/game/main/main.collection",
+    "music": "/assets/processed/iron-chorus.wav",
+    "camera": "main:/camera#camera",
+    "intro": {
+      "position": [
+        -73.734,
+        11.0,
+        -53.943
+      ],
+      "target": [
+        -101.734,
+        7.0,
+        -93.943
+      ]
+    },
+    "mureka": {
+      "music_id": "mureka.metal.iron_chorus",
+      "bpm": 148,
+      "hooks": {
+        "race": "mureka.metal.iron_chorus.race",
+        "results": "mureka.metal.results"
+      },
+      "status": "assigned",
+      "genre": "Heavy Metal / Hard Rock",
+      "mood": "Original instrumental Riff Racers composition"
+    },
+    "music_id": "iron_chorus"
+  },
+  {
+    "id": "razorline_riot",
+    "name": "Razorline Riot",
+    "world_id": "metal",
+    "description": "Thrash at full speed: brake late, weave the Breakneck Gates and dive through the pit lane corridor.",
+    "difficulty": 4,
+    "preview": "/assets/processed/ui/razorline-riot.png",
+    "runtime_module": "game.worlds.metal.razorline_riot.track",
+    "scene": "/game/main/race_razorline_riot.collection",
+    "overlay": "game.worlds.metal.razorline_riot.overlay",
+    "camera": "main:/camera#camera",
+    "mureka": {
+      "music_id": "mureka.metal.razorline_riot",
+      "status": "assigned",
+      "genre": "Thrash Metal",
+      "bpm": 176,
+      "mood": "Original instrumental Riff Racers composition",
+      "hooks": {
+        "menu": "mureka.metal.razorline_riot.menu",
+        "preview": "mureka.metal.razorline_riot.preview",
+        "race": "mureka.metal.razorline_riot.race",
+        "final_lap": "mureka.metal.razorline_riot.final_lap",
+        "results": "mureka.metal.razorline_riot.results",
+        "victory": "mureka.metal.razorline_riot.victory"
+      }
+    },
+    "music_id": "razorline_riot"
+  },
+  {
+    "id": "cathedral_of_ash",
+    "name": "Cathedral of Ash",
+    "world_id": "metal",
+    "description": "Climb the burning nave, time the colossal Doom Gates and leap the crypt ledge to the road below.",
+    "difficulty": 3,
+    "preview": "/assets/processed/ui/cathedral-of-ash.png",
+    "runtime_module": "game.worlds.metal.cathedral_of_ash.track",
+    "scene": "/game/main/race_cathedral_of_ash.collection",
+    "overlay": "game.worlds.metal.cathedral_of_ash.overlay",
+    "camera": "main:/camera#camera",
+    "mureka": {
+      "music_id": "mureka.metal.cathedral_of_ash",
+      "status": "assigned",
+      "genre": "Doom Metal",
+      "bpm": 74,
+      "mood": "Original instrumental Riff Racers composition",
+      "hooks": {
+        "menu": "mureka.metal.cathedral_of_ash.menu",
+        "preview": "mureka.metal.cathedral_of_ash.preview",
+        "race": "mureka.metal.cathedral_of_ash.race",
+        "final_lap": "mureka.metal.cathedral_of_ash.final_lap",
+        "results": "mureka.metal.cathedral_of_ash.results",
+        "victory": "mureka.metal.cathedral_of_ash.victory"
+      }
+    },
+    "music_id": "cathedral_of_ash"
+  },
+  {
+    "id": "machine_reign",
+    "name": "Machine Reign",
+    "world_id": "metal",
+    "description": "Learn the beat of the machines: pistons, gates and presses in time, and a conveyor cut for the precise.",
+    "difficulty": 3,
+    "preview": "/assets/processed/ui/machine-reign.png",
+    "runtime_module": "game.worlds.metal.machine_reign.track",
+    "scene": "/game/main/race_machine_reign.collection",
+    "overlay": "game.worlds.metal.machine_reign.overlay",
+    "camera": "main:/camera#camera",
+    "mureka": {
+      "music_id": "mureka.metal.machine_reign",
+      "status": "assigned",
+      "genre": "Industrial Metal",
+      "bpm": 120,
+      "mood": "Original instrumental Riff Racers composition",
+      "hooks": {
+        "menu": "mureka.metal.machine_reign.menu",
+        "preview": "mureka.metal.machine_reign.preview",
+        "race": "mureka.metal.machine_reign.race",
+        "final_lap": "mureka.metal.machine_reign.final_lap",
+        "results": "mureka.metal.machine_reign.results",
+        "victory": "mureka.metal.machine_reign.victory"
+      }
+    },
+    "music_id": "machine_reign"
+  },
+  {
+    "id": "frostfire_run",
+    "name": "Frostfire Run",
+    "world_id": "metal",
+    "description": "Race a night mountain of timber and ice: the High Road over the gorge, frozen drift bends, fire lanes and the cliff bridge jump.",
+    "difficulty": 3,
+    "preview": "/assets/processed/ui/frostfire-run.png",
+    "runtime_module": "game.worlds.metal.frostfire_run.track",
+    "scene": "/game/main/race_frostfire_run.collection",
+    "overlay": "game.worlds.metal.frostfire_run.overlay",
+    "camera": "main:/camera#camera",
+    "mureka": {
+      "music_id": "mureka.metal.frostfire_run",
+      "status": "assigned",
+      "genre": "Viking / Folk Metal",
+      "bpm": 140,
+      "mood": "Original instrumental Riff Racers composition",
+      "hooks": {
+        "menu": "mureka.metal.frostfire_run.menu",
+        "preview": "mureka.metal.frostfire_run.preview",
+        "race": "mureka.metal.frostfire_run.race",
+        "final_lap": "mureka.metal.frostfire_run.final_lap",
+        "results": "mureka.metal.frostfire_run.results",
+        "victory": "mureka.metal.frostfire_run.victory"
+      }
+    },
+    "music_id": "frostfire_run"
+  }
+]

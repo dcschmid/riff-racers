@@ -1,0 +1,51 @@
+local bridge=require "game.core.session"
+local catalog=require "game.content.catalog"
+local state=require "game.app.state"
+local pose=require "game.ui.showcase.pose"
+local motion=require "game.ui.common.motion"
+local garage=require "game.ui.showcase.garage_kart"
+function init(self)
+    self.time=0
+    -- Snap to the pose of the screen that loaded us; later screen changes ease.
+    self.blend=pose.target(state)
+    self.garage=garage.new(pose.garage_target(state))
+    local world=catalog.world("metal").config
+    bridge.showcase={rig=world.environment.lighting,time=0,
+        pools={{position={-11,7,7},radius=20,color={1,.46,.18},intensity=.65},
+            {position={12,8,6},radius=22,color={.38,.34,1},intensity=.55},
+            -- Title-only accents, faded in with the title pose (intensity 0 elsewhere).
+            {position={0,13,9},radius=26,color={.3,.8,1},intensity=0},
+            {position={10,3,11},radius=18,color={1,.3,.6},intensity=0},
+            -- Garage key light beside the kart (intensity 0 outside the Garage).
+            {position={4,6,6},radius=15,color={1,.93,.82},intensity=0}}}
+    msg.post("@render:","clear_color",{color=vmath.vector4(.105,.115,.215,1)})
+end
+function update(self,dt)
+    self.time=self.time+dt;bridge.showcase.time=self.time
+    local t=self.time
+    local want=pose.target(state)
+    self.blend=math.abs(want-self.blend)<.002 and want or motion.damp(self.blend,want,dt,.28)
+    local w=self.blend
+    local width,height=window.get_size()
+    local aspect=height>0 and width/height or 16/9
+    local pos,target,fov=pose.camera(t,w,aspect)
+    garage.update(self.garage,dt,t,state,pose.garage_target(state))
+    pos,target,fov=pose.garage_blend(pos,target,fov,t,self.garage.blend,aspect)
+    local p=vmath.vector3(pos[1],pos[2],pos[3])
+    local view=vmath.matrix4_look_at(p,vmath.vector3(target[1],target[2],target[3]),vmath.vector3(0,1,0))
+    go.set_position(p,"/camera");go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),"/camera")
+    go.set("/camera#camera","fov",fov)
+    -- Slow light motion; the extra swing and glow scale with the title blend so menus look as before.
+    go.set_rotation(vmath.quat_rotation_z(math.sin(t*.3)*.24*(1+.8*w)),"/sweep_left")
+    go.set_rotation(vmath.quat_rotation_z(math.sin(t*.27+2)*.26*(1+.8*w)),"/sweep_right")
+    go.set_scale(vmath.vector3(1+math.sin(t*.5)*.08,1+math.sin(t*.4)*.12,1),"/smoke")
+    local pools=bridge.showcase.pools
+    pools[1].position={-11+math.sin(t*.21)*5*w,7+math.sin(t*.33)*1.2*w,7}
+    pools[2].position={12+math.sin(t*.17+1)*5*w,8+math.sin(t*.29)*1.2*w,6}
+    pools[3].position={math.sin(t*.13)*12,13,9};pools[3].intensity=.38*w
+    pools[4].position={10+math.sin(t*.19+2)*6,3,11};pools[4].intensity=.3*w
+    pools[5].intensity=.7*self.garage.blend
+    local c=vmath.vector4(.55,.1+.08*math.sin(t*2)+.05*w*math.sin(t*.9),0,.55)
+    for _,id in ipairs({"stage","portal","screen","sweep_left","sweep_right"}) do go.set("/"..id.."#model","concert",c) end
+end
+function final(self) bridge.showcase=nil end

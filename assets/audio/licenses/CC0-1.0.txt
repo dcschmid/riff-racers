@@ -1,0 +1,6 @@
+Creative Commons CC0 1.0 Universal
+Public domain dedication: https://creativecommons.org/publicdomain/zero/1.0/
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Each recording is verified at its individual creator page; see AUDIO_ASSETS.md.
+Kenney package license texts are preserved alongside this notice.

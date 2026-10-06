@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg"
+looping: 1
+group: "ambience"
+gain: 1
+speed: 1

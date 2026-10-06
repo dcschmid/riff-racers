@@ -1,0 +1,100 @@
+-- Flat, stylized icons built from box nodes (the UI fonts have no trophy, lock or arrow glyphs).
+-- Every builder places the icon centred on x,y inside a box of about s x s canvas units and returns
+-- {nodes=..., shine=...}; callers fade or slide an icon by building it inside a view.group.
+local view=require "game.ui.common.view"
+local glow=require "game.ui.common.glow"
+local M={colors={gold={1,.79,.38},silver={.8,.86,.95},bronze={.84,.52,.29},slate={.55,.6,.72},empty={.34,.4,.54}}}
+local function part(self,icon,x,y,w,h,c,rotation)
+    local node=view.box(self,x,y,w,h,c)
+    if rotation then gui.set_rotation(node,vmath.vector3(0,0,rotation)) end
+    icon.nodes[#icon.nodes+1]=node
+    return node
+end
+local function shade(c,k,a) return {c[1]*k,c[2]*k,c[3]*k,a or c[4] or 1} end
+-- tier: "gold" | "silver" | "bronze"; nil draws a dim outline-style cup ("not earned yet").
+function M.trophy(self,x,y,s,tier)
+    local c=M.colors[tier] or M.colors.empty
+    local a=tier and 1 or .45
+    local icon={nodes={},earned=tier~=nil}
+    local fill,dark={c[1],c[2],c[3],a},shade(c,.6,a)
+    part(self,icon,x-s*.34,y+s*.14,s*.12,s*.3,dark)           -- handles
+    part(self,icon,x+s*.34,y+s*.14,s*.12,s*.3,dark)
+    part(self,icon,x,y+s*.12,s*.52,s*.46,fill)                -- bowl
+    part(self,icon,x,y+s*.37,s*.62,s*.08,dark)               -- rim
+    part(self,icon,x,y-s*.17,s*.12,s*.2,dark)                -- stem
+    part(self,icon,x,y-s*.33,s*.42,s*.1,fill)                -- base
+    if tier then icon.shine=part(self,icon,x-s*.13,y+s*.14,s*.07,s*.3,{1,1,1,.5}) end
+    return icon
+end
+function M.lock(self,x,y,s,c)
+    c=c or M.colors.slate
+    local icon={nodes={}}
+    part(self,icon,x-s*.2,y+s*.2,s*.09,s*.36,c)               -- shackle
+    part(self,icon,x+s*.2,y+s*.2,s*.09,s*.36,c)
+    part(self,icon,x,y+s*.38,s*.49,s*.09,c)
+    part(self,icon,x,y-s*.08,s*.66,s*.46,c)                   -- body
+    part(self,icon,x,y-s*.04,s*.1,s*.2,{.035,.045,.09,1})     -- keyhole
+    return icon
+end
+-- Check mark from two rotated bars (the fonts have no check glyph): short arm down-right, long arm up-right.
+function M.check(self,x,y,s,c)
+    c=c or M.colors.slate
+    local icon={nodes={}}
+    part(self,icon,x-s*.18,y-s*.06,s*.14,s*.36,c,45)
+    part(self,icon,x+s*.12,y+s*.06,s*.14,s*.66,c,-45)
+    return icon
+end
+-- Small rotated square: "unlocked, not completed yet".
+function M.diamond(self,x,y,s,c)
+    local icon={nodes={}}
+    part(self,icon,x,y,s*.5,s*.5,c or M.colors.empty,45)
+    return icon
+end
+-- Profile badge: a medal (diamond with a dark inner diamond and a bright core). c is the medal colour.
+function M.badge(self,x,y,s,c)
+    c=c or M.colors.gold
+    local icon={nodes={}}
+    part(self,icon,x,y,s*.78,s*.78,c,45)
+    part(self,icon,x,y,s*.5,s*.5,{.035,.045,.09,1},45)
+    part(self,icon,x,y,s*.24,s*.24,c,45)
+    return icon
+end
+-- Generic controller (no vendor shapes, no letters): body, two grips, a cross and two buttons.
+function M.gamepad(self,x,y,s,c)
+    c=c or M.colors.slate
+    local icon,ink={nodes={}},{.035,.045,.09,1}
+    part(self,icon,x-s*.3,y-s*.2,s*.26,s*.46,c,14);part(self,icon,x+s*.3,y-s*.2,s*.26,s*.46,c,-14)
+    part(self,icon,x,y,s*.9,s*.46,c)
+    part(self,icon,x-s*.26,y,s*.22,s*.06,ink);part(self,icon,x-s*.26,y,s*.06,s*.22,ink)
+    part(self,icon,x+s*.2,y+s*.06,s*.08,s*.08,ink,45);part(self,icon,x+s*.3,y-s*.04,s*.08,s*.08,ink,45)
+    return icon
+end
+function M.keyboard(self,x,y,s,c)
+    c=c or M.colors.slate
+    local icon,ink={nodes={}},{.035,.045,.09,1}
+    part(self,icon,x,y,s,s*.56,c)
+    for row=0,1 do for col=-1,1 do part(self,icon,x+col*s*.28,y+s*.1-row*s*.15,s*.2,s*.09,ink) end end
+    part(self,icon,x,y-s*.2,s*.5,s*.08,ink)
+    return icon
+end
+-- Round shapes come from a generated disc texture; without it a box stands in, so the icon still reads.
+local function disc(self,icon,x,y,d,c)
+    glow.ensure()
+    if not glow.ok.disc then return part(self,icon,x,y,d*.85,d*.85,c) end
+    local node=glow.node(self,"disc",x,y,d,d,c);icon.nodes[#icon.nodes+1]=node;return node
+end
+-- Side-view kart silhouette facing right, s units long: paint tints the body, trim the stripe, wings and helmet.
+function M.kart(self,x,y,s,paint,trim)
+    paint=paint or M.colors.slate;trim=trim or M.colors.silver
+    local icon,ink,tyre={nodes={}},{.035,.045,.09,1},{.1,.12,.17,1}
+    part(self,icon,x,y-s*.215,s*.86,s*.035,{0,0,0,.35})                    -- ground shadow
+    part(self,icon,x-s*.3,y+s*.055,s*.03,s*.13,{trim[1],trim[2],trim[3],(trim[4] or 1)*.55});part(self,icon,x-s*.3,y+s*.13,s*.2,s*.035,trim)   -- rear wing
+    part(self,icon,x,y-s*.04,s*.74,s*.13,paint);part(self,icon,x+s*.31,y-s*.07,s*.26,s*.08,paint,10)    -- body, nose
+    part(self,icon,x,y-s*.045,s*.58,s*.025,trim)                           -- stripe
+    part(self,icon,x-s*.04,y+s*.065,s*.16,s*.11,ink)                       -- seat
+    disc(self,icon,x-s*.02,y+s*.17,s*.12,trim);part(self,icon,x+s*.035,y+s*.17,s*.05,s*.03,ink)         -- helmet, visor
+    part(self,icon,x+s*.43,y-s*.115,s*.1,s*.03,trim)                       -- front wing
+    for _,wx in ipairs({-.25,.27}) do disc(self,icon,x+s*wx,y-s*.125,s*.17,tyre);disc(self,icon,x+s*wx,y-s*.125,s*.07,trim) end
+    return icon
+end
+return M
