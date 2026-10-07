@@ -49,9 +49,10 @@ explicit reviewed bake. Triangulation is topology conversion, not reduction.
 No Draco, meshopt, quantization or post-export simplification pass is enabled.
 
 Animated production drivers require a rig and valid normalized weights. Retain
-shoulders/elbows/knees/head/hand topology. The current Mika exporter delivers one
-skinned mesh without animation and nine separate action GLBs, with baked frame
-sampling and animation-size optimization disabled. Verify clip duration, hierarchy
+shoulders/elbows/knees/head/hand topology. Mika's runtime delivery is one skinned
+mesh without animation plus ten separate action GLBs (one animation id per file,
+including `stand_idle`), with baked frame sampling and animation-size optimization
+disabled; see [mika-blaze-premium-rebuild.md](mika-blaze-premium-rebuild.md). Verify clip duration, hierarchy
 and deformation; preserve the original rig/action state on every export, including
 failure. Legacy static drivers remain usable pending rebuilding but do not pass a
 new driver's rig requirement. Four influences in the supplied GPU shader are an
@@ -98,7 +99,7 @@ Do not infer game performance from one driver's polygon count.
 
 - `./tools/validate`: content/license/freshness checks, objective GLB/LOD checks and tests.
 - `python3 tools/validation/art_quality.py`: all export metrics; optional explicit GLB paths.
-- `blender-run.sh --background --factory-startup --python-exit-code 1 --python tools/blender/validate_anime_assets.py -- drivers/mika-blaze karts/riff-runner karts/kart-wheel metal/speaker-tower`: read-only source/export review and scratch round trip.
+- `blender-run.sh --background --factory-startup --python-exit-code 1 --python tools/blender/validate_anime_assets.py -- drivers/mika-blaze karts/riff-runner karts/riff-runner-wheel karts/kart-wheel metal/speaker-tower`: read-only source/export review and scratch round trip.
 - `./tools/defold build` and `./tools/defold smoke`: engine delivery and startup/race correctness.
 
 Use the bundled launcher under `.agents/skills/riff-racers-blender-asset/scripts`.

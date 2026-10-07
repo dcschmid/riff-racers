@@ -219,7 +219,8 @@ Metal modules** (speaker/amplifier, barrier/arch, rock/vegetation and landmark).
 Existing Mika is 114,584 triangles with 52 bones and nine clips: technically valid
 above the guideline, still subject to the new visual brief. Existing Riff Runner
 is 6,620 triangles and its shared wheel 1,072: they are legacy models, not new
-approved standards. The speaker tower reviewed here is 1,024 triangles.
+approved standards (Riff Runner was rebuilt on 2026-10-07: see
+[riff-runner-premium-rebuild.md](riff-runner-premium-rebuild.md)). The speaker tower reviewed here is 1,024 triangles.
 
 Then review/rebuild the remaining roster, category-specific track art across all
 five identities, terrain/vegetation/gameplay objects, garage/lobby presentation,

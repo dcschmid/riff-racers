@@ -26,7 +26,7 @@ local low=runtime.new(world,track,harness.environment(track),{difficulty="warm_u
 check(low.profiles[1].tuning.acceleration==s.profiles[1].tuning.acceleration and low.profiles[1].tuning.max_speed==s.profiles[1].tuning.max_speed,"same entrant physics across difficulty")
 check(low.ai_config.personalities[2].aggression<s.ai_config.personalities[2].aggression and low.ai_config.personalities[3].precision<s.ai_config.personalities[3].precision,"difficulty changes racecraft parameters")
 check(s.ai_config.personalities[2].aggression>s.ai_config.personalities[4].aggression and s.ai_config.personalities[3].consistency>s.ai_config.personalities[2].consistency,"distinct driver personalities")
-check(s.entries[6].display_name=="Kira Volt #2","duplicate display")
+check(s.entries[6].display_name==s.entries[1].driver_name.." #2","duplicate display")
 local restricted={spawns=track.spawns,max_grid_size=6}
 check(difficulty.grid(restricted,"legendary_set")==6,"safe grid cap")
 low.race.phase="racing"

@@ -70,6 +70,27 @@
   "model": "assets/processed/drivers/ella-rune.glb",
   "factory": "drivers_ella_rune"
  },
+ "mika-blaze": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/mika-blaze.glb",
+  "factory": "drivers_mika_blaze",
+  "material": "/game/render/mika_skinned.material",
+  "skeleton": "assets/processed/drivers/mika-blaze.glb",
+  "animation_dir": "assets/processed/drivers/mika-blaze-animations",
+  "clips": [
+   "drive_idle",
+   "drive_left",
+   "drive_right",
+   "drive_accel",
+   "drive_brake",
+   "drive_hit",
+   "garage_idle",
+   "victory",
+   "defeat",
+   "stand_idle"
+  ],
+  "default_animation": "drive_idle"
+ },
  "riff-runner": {
   "category": "karts",
   "model": "assets/processed/karts/riff-runner.glb",
@@ -99,6 +120,11 @@
   "category": "wheels",
   "model": "assets/processed/karts/kart-wheel.glb",
   "factory": "wheels_kart_wheel"
+ },
+ "riff-runner-wheel": {
+  "category": "wheels",
+  "model": "assets/processed/karts/riff-runner-wheel.glb",
+  "factory": "wheels_riff_runner_wheel"
  },
  "piston-head": {
   "category": "environment",

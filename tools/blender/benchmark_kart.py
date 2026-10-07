@@ -1,5 +1,9 @@
 """Riff Runner + shared wheel — historical kart/wheel reconstruction (2026-10-03).
 
+SUPERSEDED for Riff Runner (2026-10-07): its master is hand-authored through Blender MCP (see
+docs/riff-runner-premium-rebuild.md). Do not run this recipe against assets/blender/karts/riff-runner.blend.
+
+
 Background Blender only:
   blender --background --factory-startup --python-exit-code 1 \
       --python tools/blender/benchmark_kart.py [-- --preview build/art-pass/kart]

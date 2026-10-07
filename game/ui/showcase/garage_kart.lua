@@ -7,7 +7,16 @@ local motion=require "game.ui.common.motion"
 local effects=require "game.core.feedback.effects"
 local M={}
 local MODEL="/garage_kart#model"
+local DRIVER="/garage_driver#model"
 local WHEELS={"/garage_wheel_1","/garage_wheel_2","/garage_wheel_3","/garage_wheel_4"}
+-- An animated player driver relaxes in the Garage (garage_idle); static drivers have no clips to play.
+local function driver_idle(self)
+    if self.driver_idle then return end
+    self.driver_idle=true
+    local roster=require "game.content.racers"
+    local entry=roster.entries[1];local driver=entry and roster.drivers[entry.driver]
+    if driver and driver.animated then model.play_anim(DRIVER,"garage_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3}) end
+end
 local STANDARD_SPARK={1,.8,.3}
 local SPEED=70 -- fake forward speed so the sparks stream backwards like a boost
 local SIDE,LIFT=1.0,.35 -- sparks start outside the wheels and above the floor so the body never hides them
@@ -34,6 +43,7 @@ function M.update(self,dt,t,state,want)
         if self.sparks then effects.advance(self.sparks,dt) end
         return
     end
+    driver_idle(self)
     local scale=.001+motion.outback(motion.clamp((b-.15)/.85))
     local k=pose.KART
     go.set_position(vmath.vector3(k[1],k[2],k[3]),"/garage_kart")

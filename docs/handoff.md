@@ -151,7 +151,8 @@ Read `docs/3d-asset-standard.md` and the quality-gate inventory in
 implicitly rebuild a roster, or decimate LOD0 to a counter. Prior pass reports
 are historical evidence, not active art instructions.
 
-Mika Blaze, Riff Runner and Metal environment samples establish the new bar.
+Mika Blaze, Riff Runner and Metal environment samples establish the new bar
+([Mika](mika-blaze-premium-rebuild.md), [Riff Runner](riff-runner-premium-rebuild.md)).
 Review anime eyes/simple nose, hair clumps, clothing, chunky body/wheels and track
 readability in Blender and Defold. Do not rebuild the full roster or tracks yet.
 Safe bounded tasks include metric collection and existing-system content tuning;

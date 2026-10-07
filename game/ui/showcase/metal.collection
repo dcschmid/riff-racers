@@ -22,26 +22,26 @@ embedded_instances {
 }
 embedded_instances {
   id: "garage_driver"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/drivers/kira-volt.model\"\n}\n"
+  data: "components {\n  id: \"model\"\n  component: \"/game/content/drivers/mika-blaze.model\"\n}\n"
   position { x: 0.0 y: 0.38 z: -0.12 }
 }
 embedded_instances {
   id: "garage_wheel_1"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/kart-wheel.model\"\n}\n"
-  position { x: -0.68 y: 0.05 z: 0.61 }
+  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
+  position { x: -0.77 y: 0.075 z: 0.78 }
 }
 embedded_instances {
   id: "garage_wheel_2"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/kart-wheel.model\"\n}\n"
-  position { x: 0.68 y: 0.05 z: 0.61 }
+  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
+  position { x: 0.77 y: 0.075 z: 0.78 }
 }
 embedded_instances {
   id: "garage_wheel_3"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/kart-wheel.model\"\n}\n"
-  position { x: -0.68 y: 0.05 z: -0.61 }
+  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
+  position { x: -0.77 y: 0.075 z: -0.78 }
 }
 embedded_instances {
   id: "garage_wheel_4"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/kart-wheel.model\"\n}\n"
-  position { x: 0.68 y: 0.05 z: -0.61 }
+  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
+  position { x: 0.77 y: 0.075 z: -0.78 }
 }

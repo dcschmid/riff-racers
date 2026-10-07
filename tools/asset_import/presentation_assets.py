@@ -87,6 +87,9 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=192):
                 need(set(h)=={'speed','acceleration','grip','drift','steering','weight','boost_retention'} and all(isinstance(x,(float,int)) and math.isfinite(x) and .9<=x<=1.1 for x in h.values()),'kart profile outside starter bounds')
                 need(vector(item.get('seat')),'invalid driver seat')
                 need(len(item.get('wheels',[]))==4 and all(vector(v) for v in item['wheels']),'invalid wheel anchors')
+                # Optional hero wheel: its own factory and tyre radius (visual spin rate); other karts share the roster wheel.
+                need(item.get('wheel_factory',roster.get('wheel_factory')) in refs,'missing kart wheel factory')
+                need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .2<=item['wheel_radius']<=.6),'invalid wheel radius')
     for e in roster.get('entries',[]):
         need(e.get('driver') in roster.get('drivers',{}) and e.get('kart') in roster.get('karts',{}),'unknown race combination')
     need(roster.get('wheel_factory') in refs,'missing wheel factory')

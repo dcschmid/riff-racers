@@ -1,27 +1,10 @@
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/drive_idle.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/drive_left.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/drive_right.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/drive_accel.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/drive_brake.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/drive_hit.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/garage_idle.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/victory.glb"
-}
-animations {
-  animation: "/assets/processed/drivers/mika-blaze-animations/defeat.glb"
-}
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/drive_idle.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/drive_left.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/drive_right.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/drive_accel.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/drive_brake.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/drive_hit.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/garage_idle.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/victory.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/defeat.glb" }
+animations { animation: "/assets/processed/drivers/mika-blaze-animations/stand_idle.glb" }

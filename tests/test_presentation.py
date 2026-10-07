@@ -20,6 +20,15 @@ class PresentationTests(unittest.TestCase):
         self.assertIn('kart profile outside starter bounds',self.errors())
     def test_missing_wheel_rejected(self):
         self.roster['karts']['riff_runner']['wheels'].pop(); self.assertIn('invalid wheel anchors',self.errors())
+    def test_hero_kart_wheel_is_registered_and_validated(self):
+        kart=self.roster['karts']['riff_runner']
+        self.assertEqual(kart['wheel_factory'],'#wheels_riff_runner_wheel')
+        self.assertEqual(self.catalog['riff-runner-wheel']['category'],'wheels')
+        self.roster['karts']['riff_runner']['wheel_factory']='#wheels_missing'
+        self.assertIn('missing kart wheel factory',self.errors())
+    def test_hero_kart_wheel_radius_bounds(self):
+        self.roster['karts']['riff_runner']['wheel_radius']=2
+        self.assertIn('invalid wheel radius',self.errors())
     def test_duplicate_prop_rejected(self):
         self.life.append(copy.deepcopy(self.life[0])); self.assertIn('duplicate environment id',self.errors())
     def test_nonfinite_motion_rejected(self):

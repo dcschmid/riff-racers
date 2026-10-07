@@ -33,5 +33,12 @@
     "drift_skill": 0.6,
     "consistency": 0.9,
     "mistake_rate": 0.04
+  },
+  "mika_blaze": {
+    "aggression": 0.7,
+    "shortcut_usage": 0.65,
+    "drift_skill": 0.8,
+    "consistency": 0.78,
+    "mistake_rate": 0.07
   }
 }

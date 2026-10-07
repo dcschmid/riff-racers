@@ -29,9 +29,13 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- Riff Runner rebuilt as the first premium stylized kart: red/white/black/orange hero design with the `01` hood
+  panel, equalizer side graphic, speaker pods, gold dampers, glowing twin exhausts, a crowned bucket seat and an
+  octagonal steering wheel, plus its own wider hero wheel (per-kart wheel model and radius). Mika Blaze's seat fit
+  was verified across all driving clips. See `docs/riff-runner-premium-rebuild.md`.
 - Refined all five kart bodies and seated drivers, shared wheels and trackside figures with
   distinct anime street silhouettes, open cockpits, lower rear wings and music-tech trim.
-  Riff Runner Factory Paint is electric violet; Garage paint preserves seats, trim and stripes.
+  Garage paint preserves seats, trim and stripes.
 
 - Co-op lobby: Back from an unassigned device releases a lost slot instead of exiting; Continue is held 0.2 s after the last racer
   readies; an unjoined controller can no longer drive Co-op Select (it may still reclaim a lost slot there); BACK TO LOBBY plays the back
