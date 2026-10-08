@@ -47,6 +47,16 @@ function M.sanitize(data)
         end
         if type(value.best_rating)=="string" then r.best_rating=value.best_rating end
         if type(value.best_position)=="number" and value.best_position>=1 and value.best_position<1e3 then r.best_position=math.floor(value.best_position) end
+        -- Layout revision the times were set on, and the one parked slot of times from an earlier revision (see records.lua).
+        local function revision(v) return type(v)=="number" and v>=0 and v<1e6 and math.floor(v) or nil end
+        r.layout=revision(value.layout)
+        local old=map(value.legacy_times)
+        if type(old.best_total)=="number" and old.best_total>0 and old.best_total<1e12 or type(old.best_lap)=="number" and old.best_lap>0 and old.best_lap<1e12 then
+            r.legacy_times={layout=revision(old.layout) or 0}
+            for _,key in ipairs({"best_total","best_lap"}) do
+                if type(old[key])=="number" and old[key]>0 and old[key]<1e12 then r.legacy_times[key]=old[key] end
+            end
+        end
         return r
     end
     for id,value in pairs(p.records) do

@@ -2,6 +2,7 @@ script: "/game/ui/shell.gui_script"
 fonts { name: "display" font: "/game/ui/fonts/hud_display.font" }
 fonts { name: "label" font: "/game/ui/fonts/hud_label.font" }
 textures { name: "previews" texture: "/game/ui/previews.atlas" }
+textures { name: "title_logo" texture: "/game/ui/title/logo.atlas" }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
 max_nodes: 512

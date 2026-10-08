@@ -132,10 +132,10 @@ check(overlay.apply(base,nil)==base,'no overlay returns the world itself')
 
 -- Route AI traits: explicit ai_trait, legacy ids keep theirs, no track keeps the old table.
 local entries_list={{driver='kira_volt'},{driver='jax_riot'}}
-local cfg=quality.config(world.ai,difficulty.get('headliner'),entries_list,1,{shortcuts={{id='pit_dive',ai_trait='aggression'},{id='solo_bridge'},{id='unknown'}}})
+local cfg=quality.config(world.ai,difficulty.get('headliner'),entries_list,1,{shortcuts={{id='pit_dive',ai_trait='aggression'},{id='backstage_cut'},{id='unknown'}}})
 local p=cfg.personalities[2]
-check(p.routes.pit_dive and p.routes.solo_bridge and p.routes.unknown==nil,'routes without a trait are not offered to the AI')
+check(p.routes.pit_dive and p.routes.backstage_cut and p.routes.unknown==nil,'routes without a trait are not offered to the AI')
 local legacy=quality.config(world.ai,difficulty.get('headliner'),entries_list,1)
-check(legacy.personalities[1].routes.solo_bridge and legacy.personalities[1].routes.maintenance_corridor,'legacy call keeps both Iron Chorus routes')
+check(legacy.personalities[1].routes.amp_cut and legacy.personalities[1].routes.backstage_cut,'legacy call keeps both Iron Chorus routes')
 print(string.format('ZONES PASS: %d frost, pad, belt, wall-penalty, drop, overlay and AI-trait assertions',checks))
 return checks

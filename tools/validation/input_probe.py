@@ -38,7 +38,7 @@ with log.open('w') as stream:
         while 'INPUT_PROBE_READY' not in log.read_text():
             if process.poll() is not None or time.monotonic()>deadline: raise RuntimeError('Engine startup timeout')
             time.sleep(.1)
-        time.sleep(.4); tap('Return'); key('w',True)
+        time.sleep(.4); tap('Return','INPUT_PROBE_STARTED'); key('w',True)
         deadline=time.monotonic()+90
         while 'INPUT_PROBE_ACCELERATED' not in log.read_text():
             if time.monotonic()>deadline: raise RuntimeError('Acceleration marker timeout')

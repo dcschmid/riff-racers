@@ -35,7 +35,7 @@ for _,entry in ipairs(content.tracks) do
     check(track.checkpoints[1].node==1 and #track.checkpoints>=10,id..': a ten-gate course starting at the line')
     for i=2,#track.checkpoints do check(track.checkpoints[i].node>track.checkpoints[i-1].node,id..': gates ascend') end
     check(#track.spawns>=12 and track.max_grid_size==12,id..': twelve-slot grid')
-    check(track.length>=900 and track.length<=1500,id..': lap length in the design range')
+    check(track.length>=900 and track.length<=2600,id..': lap length in the design range')
     -- Configurable grids: every difficulty grid size spawns on the road and apart from each other.
     for _,mode in ipairs({'warm_up','opening_act','headliner','encore','legendary_set'}) do
         local s=runtime.new(world,track,harness.environment(track),{difficulty=mode})

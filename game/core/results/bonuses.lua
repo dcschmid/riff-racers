@@ -1,13 +1,13 @@
 local config=require "game.content.foundation.results"
 local M={}
 function M.evaluate(r,profile)
-    local previous=(profile.records[r.track_id] or {}).overall or {}
+    local previous_total=require("game.core.progression.records").times((profile.records[r.track_id] or {}).overall,r.track_id)
     local fastest=math.huge
     for _,d in ipairs(r.standings) do fastest=math.min(fastest,d.best_lap or math.huge) end
     local discovery=false
     for id in pairs(r.telemetry.routes) do if not (profile.discoveries[r.track_id] or {})[id] then discovery=true end end
     local checks={fastest_lap=r.best_lap and r.best_lap<=fastest,
-        personal_best=previous.best_total and r.total_time<previous.best_total,
+        personal_best=previous_total and r.total_time<previous_total,
         clean_race=r.telemetry.collisions==0 and r.telemetry.respawns==0,
         no_respawn=r.telemetry.respawns==0,
         discovery=discovery,challenge=#r.challenges_completed>0}

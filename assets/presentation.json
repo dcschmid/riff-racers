@@ -43,7 +43,16 @@
   "category": "environment",
   "model": "assets/processed/metal/night-sky.glb",
   "factory": "env_night_sky",
-  "sky": true
+  "sky": true,
+  "track": "showcase"
+ },
+ "sky-iron-chorus": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_sky_iron_chorus",
+  "sky": true,
+  "track": "iron_chorus",
+  "cubemap": "/game/render/iron-day.cubemap"
  },
  "kira-volt": {
   "category": "drivers",
@@ -197,5 +206,50 @@
   "sky": true,
   "track": "frostfire_run",
   "cubemap": "/game/render/frostfire-night.cubemap"
+ },
+ "forge-press-head": {
+  "category": "environment",
+  "model": "assets/processed/metal/forge-press-head.glb",
+  "factory": "env_forge_press_head"
+ },
+ "flame-big": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-big.glb",
+  "factory": "env_flame_big"
+ },
+ "blimp": {
+  "category": "environment",
+  "model": "assets/processed/metal/blimp.glb",
+  "factory": "env_blimp"
+ },
+ "vent-rotor": {
+  "category": "environment",
+  "model": "assets/processed/metal/vent-rotor.glb",
+  "factory": "env_vent_rotor"
+ },
+ "crowd-block-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-block-a.glb",
+  "factory": "env_crowd_block_a"
+ },
+ "crowd-block-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-block-b.glb",
+  "factory": "env_crowd_block_b"
+ },
+ "ferris-wheel": {
+  "category": "environment",
+  "model": "assets/processed/metal/ferris-wheel.glb",
+  "factory": "env_ferris_wheel"
+ },
+ "forge-gear": {
+  "category": "environment",
+  "model": "assets/processed/metal/forge-gear.glb",
+  "factory": "env_forge_gear"
+ },
+ "flame-core": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-core.glb",
+  "factory": "env_flame_core"
  }
 }

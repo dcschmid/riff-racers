@@ -1,0 +1,12 @@
+-- Main-menu geometry in the existing FIT canvas. Extra width belongs to the stage.
+local frame=require "game.ui.common.frame"
+local M={LOGO_RATIO=2048/682,PANEL_H=48,STEP=58}
+function M.get(f)
+    local s=frame.safe(f)
+    local left=s.left-2
+    local width=math.min(500,f.vw*.40)
+    return {left=left,width=width,logo_h=width/M.LOGO_RATIO,logo_y=563,
+        kicker_y=662,tagline_y=461,panel_w=418,first_y=405,
+        bottom=s.bottom+2,right=s.right,theme_x=s.right-248,theme_y=135}
+end
+return M

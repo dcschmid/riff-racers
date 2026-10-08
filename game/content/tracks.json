@@ -3,23 +3,24 @@
     "id": "iron_chorus",
     "name": "Iron Chorus",
     "world_id": "metal",
-    "description": "Thread the Wall of Sound, ride the Solo bridge and race into the amber glow of the main stage.",
+    "description": "Carve the Amp Canyon, climb the giant guitar, dodge the presses and jump to the Main Stage.",
     "difficulty": 2,
     "preview": "/assets/processed/ui/iron-chorus.png",
     "runtime_module": "game.worlds.metal.track",
     "scene": "/game/main/main.collection",
     "music": "/assets/processed/iron-chorus.wav",
     "camera": "main:/camera#camera",
+    "overlay": "game.worlds.metal.iron_chorus_overlay",
     "intro": {
       "position": [
-        -73.734,
-        11.0,
-        -53.943
+        -10.0,
+        6.5,
+        -50.0
       ],
       "target": [
-        -101.734,
-        7.0,
-        -93.943
+        3.0,
+        15.0,
+        150.0
       ]
     },
     "mureka": {

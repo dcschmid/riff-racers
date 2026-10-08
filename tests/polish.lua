@@ -23,9 +23,9 @@ events.emit(s.bus,'land',{driver_id=1,airtime=.1})
 check(k.groove==15,'tiny ground hops cannot farm Groove')
 events.emit(s.bus,'land',{driver_id=1,airtime=.8})
 check(k.groove==15,'airtime without a launch ramp (falls, hops) cannot farm Groove')
-events.emit(s.bus,'land',{driver_id=1,airtime=.8,ramp_id='blast_normal'})
+events.emit(s.bus,'land',{driver_id=1,airtime=.8,ramp_id='speaker_normal'})
 check(k.groove==23 and s.feedback.time>0,'ramp airtime earns visible Groove')
-events.emit(s.bus,'land',{driver_id=1,airtime=.8,ramp_id='blast_normal'})
+events.emit(s.bus,'land',{driver_id=1,airtime=.8,ramp_id='speaker_normal'})
 check(k.groove==23,'repeating the same jump in one lap cannot farm Groove')
 remix.request(s.bus,k,1,world.id)
 check(k.remix_time==0 and k.groove==23,'insufficient Groove rejects Remix')
@@ -48,7 +48,7 @@ s.race.paused=false
 local ended=0; events.on(s.bus,'remix_ended',function() ended=ended+1 end)
 remix.step(s,1,10); remix.step(s,1,10)
 check(k.remix_time==0 and ended==1,'Remix ends once')
-k.groove=98; events.emit(s.bus,'land',{driver_id=1,airtime=.8,ramp_id='blast_risk'})
+k.groove=98; events.emit(s.bus,'land',{driver_id=1,airtime=.8,ramp_id='speaker_risk'})
 check(k.groove==100,'Groove caps at configured maximum')
 s.race.drivers[1].finished=true
 remix.request(s.bus,k,1,world.id)
@@ -56,7 +56,7 @@ check(k.remix_time==0,'finished drivers cannot Remix')
 s=runtime.new(world,track,env); s.karts[1].groove=90
 remix.request(s.bus,s.karts[1],1,world.id)
 check(s.karts[1].groove==90,'ready phase cannot Remix')
-s=session(); k=s.karts[1]; local r=track.shortcuts[1]; local completed=0
+s=session(); k=s.karts[1]; local r; for _,q in ipairs(track.shortcuts) do if q.id=='backstage_cut' then r=q end end; local completed=0
 s.race.drivers[1].next_gate=r.entry_gate
 local passed=s.race.drivers[1].passed
  events.on(s.bus,'special_route_complete',function() completed=completed+1 end)
@@ -67,27 +67,30 @@ local function crossing(index,reverse)
     routes.step(s,1,g.x-g.nx*.2*sign,g.z-g.nz*.2*sign,.1)
 end
 crossing(1,true)
-check(not s.routes[1].active,'reverse Solo entry rejected')
+check(not s.routes[1].active,'reverse Backstage Cut entry rejected')
 crossing(1)
-check(s.routes[1].active and s.routes[1].next==2,'forward Solo entry starts traversal')
+check(s.routes[1].active and s.routes[1].next==2,'forward Backstage Cut entry starts traversal')
 crossing(#r.gates)
-check(completed==0,'skipping route gates cannot complete Solo')
+check(completed==0,'skipping route gates cannot complete the Backstage Cut')
 s.routes[1].active=nil
 crossing(1)
 for i=2,#r.gates do crossing(i) end
-check(completed==1 and k.groove==world.groove.route and k.boost_time>0,'ordered on-deck Solo rewards Groove and exit boost')
-check(s.race.drivers[1].passed==passed and s.race.drivers[1].next_gate==r.entry_gate,'Solo never grants race checkpoint credit')
+check(completed==1 and k.groove==world.groove.routes.backstage and k.boost_time>0,'ordered on-route Backstage Cut rewards Groove and exit boost')
+check(s.race.drivers[1].passed==passed and s.race.drivers[1].next_gate==r.entry_gate,'the Backstage Cut never grants race checkpoint credit')
 crossing(1)
-check(not s.routes[1].active,'same lap Solo reward cannot be farmed')
-s.routes[1].done.solo_bridge=nil
+check(not s.routes[1].active,'same lap Backstage Cut reward cannot be farmed')
+s.routes[1].done.backstage_cut=nil
 crossing(1); k.y=-1
 routes.step(s,1,k.x,k.z,.1)
-check(not s.routes[1].active and completed==1,'falling off the deck fails Solo')
+check(not s.routes[1].active and completed==1,'leaving the corridor floor fails the Backstage Cut')
 crossing(1); routes.step(s,1,k.x,k.z,r.timeout+1)
-check(not s.routes[1].active,'Solo timeout fails without reward')
+check(not s.routes[1].active,'Backstage Cut timeout fails without reward')
 local midpoint=r.points[3]
-check(query.surface(track,midpoint.x,midpoint.z,midpoint.y+.28)=='road','elevated Solo deck is driveable')
-check(query.surface(track,midpoint.x,midpoint.z,0)=='offroad','terrain under Solo penalizes falls')
+check(query.surface(track,midpoint.x,midpoint.z,midpoint.y+.28)=='road','corridor floor is driveable')
+-- The elevated Guitar Bridge deck is road; the terrain under its neck is not.
+local neck=track.points[track.marks.headstock]
+check(query.surface(track,neck.x,neck.z,neck.y+.28)=='road','elevated guitar deck is driveable')
+check(query.surface(track,neck.x,neck.z,0)=='offroad','terrain under the guitar neck penalizes falls')
 local fresh=runtime.new(world,track,env)
 check(fresh.karts[1].groove==0 and fresh.karts[1].remix_time==0 and not fresh.routes[1].active,'restart clears resource and route state')
 -- A cancelled drift cannot pay out when Space is released off-road or airborne.
@@ -102,5 +105,5 @@ check(cancelled.boost_time==0 and cancelled.charge==0,'off-road cancellation can
 cancelled.drifting=true; cancelled.charge=2; cancelled.grounded=false; cancelled.y=3
 controller.step(cancelled,released,tuning,world.handling,env,1/60,function() end)
 check(cancelled.boost_time==0,'airborne cancellation cannot release drift boost')
-print('POLISH PASS: '..checks..' Groove, Remix and Solo assertions')
+print('POLISH PASS: '..checks..' Groove, Remix and shortcut assertions')
 return checks

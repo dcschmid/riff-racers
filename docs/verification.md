@@ -120,6 +120,93 @@ Blender MCP, revalidated, re-exported and baked into the circuit. The targeted
 Semgrep lane passed three rules on 12 changed authoring/validation/bootstrap files
 with zero findings.
 
+## Iron Chorus rebuild — 2026-10-07
+
+Iron Chorus was rebuilt from scratch twice in one day (layout, kit, lighting, routes, tests) and then reworked into a ring around
+the Main Stage with dense stands, an LED-wall stage and a crate-slalom shortcut; see [worlds/iron-chorus.md](worlds/iron-chorus.md)
+for the design, the measured lap table and the performance counters. Evidence below was produced on this Linux host under
+Xvfb/llvmpipe (software rendering, not a GPU test) with bots, not humans.
+
+- `./tools/validate`: PASS (134 Python tests, 266 Lua files, registry-wide `tests/tracks.lua` with 1175 assertions over five
+  tracks, `tests/iron_chorus.lua` with 448 press/shortcut/guitar/jump/recovery assertions, `tests/lap_budget.lua`: novice 79.6 /
+  normal 73.3 / expert 59.1 s, Amp Cut -1.92 s, Backstage Cut -2.23 s). Old limits were adapted, not removed: lap length
+  900-2600 m (was 900-1500), model capacity 256 (was 192), collider budget 1400 retained (the circuit uses 901 static boxes plus
+  five karts), smoke timeout 600 s (was 180 s) because a three-lap race is about 220 s of race clock.
+- `./tools/defold build`, `smoke` (five drivers, three valid laps, first-lap screenshot per section), `input-smoke` (keyboard
+  drive, charged drift, pause/resume, recovery, restart), `polish-smoke` (real-Bullet Amp Cut traversal and paid Amplify),
+  `coop-smoke`, `menu-smoke`, `menu-gamepad-smoke` and `foundation-smoke` (5/6/8/10/12 racers, zero recoveries) and
+  `hud-shots --cases live` (intro, countdown, race HUD) all PASS. A `smoke --track razorline_riot` confirms the other tracks.
+- Real-engine lap probe (3 laps, parked field): novice 79.70 s, normal 73.23 s, expert 59.01 s (Riff Score 29834), Amp Cut
+  71.38 s, Backstage Cut 70.98 s, sloppy Backstage Cut 75.46 s (hits a crate, route fails), sloppy Amp Cut 75.35 s, all with
+  zero press hits and zero recoveries. Evidence in `build/evidence/lap-probe.json`.
+  The probe found two real defects the pure-Lua harness cannot see: a crate placed relative to the weaving route line instead of
+  the corridor centre (the bot drove into it) and a Backstage Cut mouth so wide that ordinary main-road traffic started and
+  failed the route every lap. Both are fixed (`tests/test_validation.py` now pins the crate geometry against the corridor centre).
+- Profiler (`racing.profile_dump=1`): see the performance section of the track doc. Not verified: human lap times, controller
+  feel on physical hardware, GPU frame time.
+
+## Iron Chorus V4 (2026-10-08)
+
+Quality, art, layout and gameplay pass on Iron Chorus only (the four other tracks are unchanged; their data and build manifests are
+byte-identical apart from the shared component registration of the new `flame-core` model). Evidence was produced on this Linux
+host under Xvfb/llvmpipe (software rendering) with bots and a virtual gamepad, never with a human, and was repeated after the clean-up
+with identical results.
+
+- `./tools/validate`: PASS (137 Python tests including `tests/test_containment.py`; 274 Lua files; `tests/iron_chorus.lua` 484
+  assertions with the overpass; `tests/offtrack.lua` 14; registry-wide `tests/tracks.lua` 1175; `tests/lap_budget.lua`: novice 85.2 /
+  normal 78.0 / expert 63.7 s). The V4 challenge calibration moved two test fixtures (`tests/foundation.lua`,
+  `tests/garage_model.lua`: Riff 23000 -> 24000, above the new 23300 threshold).
+- `./tools/defold build`, `smoke` (five drivers, three valid laps, 0 script/resource errors in the engine log), `input-smoke`,
+  `polish-smoke`, `menu-gamepad-smoke` (real Linux driver through uinput) all PASS.
+- Real-engine lap probe (3 laps, parked field): normal 77.99 s, expert 63.75 s, Amp Cut only 76.18 s, Backstage Cut only 75.70 s,
+  novice 85.23 s, sloppy Amp Cut 79.51 s, sloppy Backstage Cut 92.48 s. No press hits and no recoveries except the sloppy Backstage
+  bot, which has no reverse logic and sits against the face of crate 2 until the stuck rule resets it (4 recoveries; `stuck=3.0`,
+  `off=0.0`, `outside=0.0` in `LAP_PROBE_RECOVERY`, so it is the stuck rule, not the off-track watchdog). Table: `worlds/iron-chorus.md`.
+- Containment: `tests/test_containment.py` (flood fill from the start line, walls inflated by the kart radius, zero reachable cells
+  outside the road band, and a negative case that finds the leaks when the corridor-mouth seals are left out) and `tests/offtrack.lua`
+  for the runtime fail-safe.
+- Visual review from the chase camera (`tools/render_audit/capture.py`, 15 final shots in `build/evidence/art-benchmark/v4-final`;
+  shortcut interiors in `build/evidence/route-shots` via `./tools/defold lap-probe --profiles route:backstage_cut --shots`). Found
+  and fixed: z-fighting speaker membranes, a pocket beside the corridor mouths, a featureless black Main Stage rear, hall equipment
+  intersecting the corridor wall. Master check: `validate_anime_assets.py` re-exports all 27 changed or new masters, 27/27 match
+  their runtime GLB, no warnings.
+- Probe additions (opt-in, not used in normal play): `lap-probe --shots` takes screenshots inside every route the bot enters, and the
+  lap probe prints `LAP_PROBE_ROUTE_ENTER` and `LAP_PROBE_RECOVERY` (position, stuck time and off-track timers of the previous frame).
+- Not verified: human lap times and handling, physical gamepad feel, GPU frame time (the draw-call and triangle counters in
+  `worlds/iron-chorus.md` are V3 numbers; the V4 chunks are heavier, see below), and audio.
+
+Heavier scene, not yet profiled: the V4 stands carry about 33k triangles each in the near field, the Main Stage 31k and the chunks
+more props than V3; the old rule applies (measure with `racing.profile_dump=1` on a GPU before reducing anything).
+
+## Iron Chorus V5 final polish and freeze (2026-10-08)
+
+Release polish on the V4 layout, then frozen (see `worlds/iron-chorus.md`, "V5 final polish" and "Benchmark for the other tracks"). Evidence on this
+Linux host under Xvfb/llvmpipe (software rendering) with bots and a virtual gamepad, never a human; the final chain ran once after the last code change.
+
+- `./tools/validate`: PASS (137 Python tests; `tests/iron_chorus.lua` 552 assertions including the new gate-integrity set for all 17 gates;
+  `tests/foundation.lua` 94 including the record layout revision; registry-wide `tests/tracks.lua` 1175). The presentation validator's default model
+  limit (192) was stale against `game.project` (256) and failed two Python tests once the circuit grew past 192; it follows the project now.
+- `./tools/defold build`, `smoke` (five drivers, three valid laps, 255.2 s race clock, 0 script/resource errors), `polish-smoke`, `input-smoke`,
+  `menu-gamepad-smoke`, `coop-smoke` and `foundation-smoke` (grids of 5, 6, 8, 10 and 12, every racer finishes, 0 recoveries) all PASS.
+- Real-engine lap probe, parked field, 3 laps: normal 77.99 s, novice 85.23 s, expert 63.75 s, Amp Cut 76.18 s, Backstage Cut 75.70 s, sloppy Amp Cut
+  not rerun, sloppy Backstage Cut 95.7 s (5 stuck-rule resets). Identical to V4 to the hundredth for every clean profile.
+- **Real defect found by the 8-kart field and fixed:** one kart finished 72 s behind the field because it was bumped across the Speaker Jump gate plane
+  between two steps and the gate check never saw the crossing, so it drove a full extra lap. After the fix the grid-of-8 spread is 11.2 s, like the other
+  grids (10.7-16.1 s). The earlier probe numbers were not affected (parked field). See the V5 section of the track page.
+- Profiler (`racing.profile_dump=1`, chase view, software GL): 111 draw calls at the grid, 153 at node 110, 140 at node 335 (HUD included; the V4 numbers
+  in the same run were 105 / 138 / 140, within what the four dumped frames vary by); 180 model components, 1287 game objects, 875-894 MB process
+  memory, Lua heap 6-9 MB, `Sim` 9.5-11.5 ms per frame. Circuit 1.392 M triangles (V4 1.382 M, +0.78 %), 1015 static colliders (unchanged).
+  Frame time and FPS on a real GPU are **not measured**; nothing was reduced because nothing was measured to be too slow.
+- Visual review: 12 chase-camera captures from grid to finale at fixed review nodes (`tools/render_audit/capture.py --node`), before and after. Checked:
+  stage, arena, canyon, overpass, deck, forge, backstage, ramp, flight, landing, finale; flames, chevrons, floating props, supports, repetition, light.
+  Crowd, stands, Main Stage, amp canyon, forge and backstage needed nothing and were not touched.
+- Jump: pure-Lua kart model sweep over 14-30 m/s, three lanes, +-0.06 rad entry error, pad, drift and Amplify boosts. Both ramps launch from every
+  speed and lane; a 0.06 rad error on the 5 m wide risk ramp misses it (the intended risk); no run recovers or hits a wall unless boosted past the
+  plateau. Not a substitute for a human run.
+- Not verified: a human lap, camera comfort over the overpass and the jump from a human hand, physical gamepad feel, GPU frame time, audio, Windows.
+  Crowd animation, controller and co-op were exercised by the suites above only; the crowd is a measured design (every fan a person), not a measured
+  readability test with players.
+
 ## World life and starter roster (2026-10-02)
 
 See `docs/iron-chorus-world-life.md` for the implemented sky/background, ambient motion,

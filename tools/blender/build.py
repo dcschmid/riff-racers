@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT/'tools/asset_import'))
 from generate import geometry, route_geometry, route_walls, ground_box, build, signature, landmark_source_hashes, deck_geometry
 import track_paths
 sys.path.insert(0,str(ROOT/'tools/blender'))
-from metal_props import concert_props, modular_barriers
+from metal_props import modular_barriers
 import circuit_features, circuit_chunks, circuit_w1
 from anime_style import polish_surface
 OUT=ROOT/'assets/processed'
@@ -219,17 +219,17 @@ def circuit(paths):
                 beam('solo-light-post',(x,p['y'],z),(x,p['y']+4.2,z),.13,col('bridge_post',steel))
                 for h in [1,2,3,4]: cube('solo-light',x,p['y']+h,z,.24,.38,.24,col('bridge_edge',(1,.12,.65)))
     for piece in ramps:
-        cube('launch-deck',*piece[:6],(.17,.075,.05),*piece[6:])
+        cube('launch-deck',*piece[:6],col('ramp_deck',(.17,.075,.05)),*piece[6:])
         x,y,z,w,h,d,yaw,pitch=piece
         rotation=Euler((pitch,0,yaw)).to_matrix()
         for side in [-1,1]:
             offset=rotation@Vector((side*(w/2-.18),0,h/2+.035))
-            cube('ramp-edge',x+offset.x,y+offset.z,z-offset.y,.12,.04,d*.94,(1,.38,.055),yaw,pitch)
+            cube('ramp-edge',x+offset.x,y+offset.z,z-offset.y,.12,.04,d*.94,col('ramp_edge',(1,.38,.055)),yaw,pitch)
         # Broad white chevrons lie on the ramp plane and communicate its launch direction.
         for forward in [-d*.24,0,d*.24]:
             for side in [-1,1]:
                 offset=rotation@Vector((side*min(.72,w*.16),-forward,h/2+.04))
-                mark=cube('launch-chevron',x+offset.x,y+offset.z,z-offset.y,min(1.9,w*.4),.035,.18,cream)
+                mark=cube('launch-chevron',x+offset.x,y+offset.z,z-offset.y,min(1.9,w*.4),.035,.18,col('ramp_mark',cream))
                 mark.rotation_euler=(rotation@Matrix.Rotation(side*.45,3,'Z')).to_euler()
     for pad in track['boost_pads']:
         p=track['points'][pad['node']-1]; q=track['points'][pad['node']%len(track['points'])]
@@ -247,10 +247,7 @@ def circuit(paths):
     circuit_features.corridors(track,cube)
     circuit_features.mosh_arena(track,cube,cylinder)
     circuit_features.tunnel_floor(track,cube)
-    if paths.legacy:
-        concert_props(track,cube,cylinder,beam)
-    else:
-        circuit_w1.track_extras(track,cube,cylinder,beam,col)
+    circuit_w1.track_extras(track,cube,cylinder,beam,col)
     report=circuit_chunks.export_chunks(track,ROOT/paths.glb_dir)
     print('CIRCUIT CHUNKS',paths.id,json.dumps(report))
     (ROOT/paths.report).write_text(json.dumps(report,indent=2)+'\n')

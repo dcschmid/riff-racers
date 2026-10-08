@@ -1,0 +1,188 @@
+-- Iron Chorus V4: forge presses, shortcut corridors, the guitar deck, the speaker jump, recoveries and section data.
+-- Registry-wide invariants live in tests/tracks.lua; these assertions pin what is specific to this circuit.
+math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
+local runtime=require 'game.main.runtime'
+local manager=require 'game.core.race.manager'
+local events=require 'game.core.audio.events'
+local gimmicks=require 'game.core.track.gimmicks'
+local query=require 'game.core.track.query'
+local world=require 'game.worlds.metal.world'
+local track=require 'game.worlds.metal.track'
+local checks=0
+local function check(v,m) assert(v,m); checks=checks+1 end
+local environment=require('tests.lap_harness').environment(track)
+local s=runtime.new(world,track,environment)
+manager.start(s.race); manager.step(s.race,3.1)
+local k=s.karts[1]
+local function route(id) for _,r in ipairs(track.shortcuts) do if r.id==id then return r end end end
+
+-- Section list: the seven named stretches plus the grid, in lap order, covering every node once.
+local expected={'arena','canyon','guitar','forge','backstage','jump','finale','pit'}
+check(#track.art_zones==#expected,'eight art zones (seven stretches and the grid)')
+for i,id in ipairs(expected) do check(track.art_zones[i].id==id and track.art_zones[i].name~='','section '..id..' is named and ordered') end
+check(track.length>=1750 and track.length<=2000,'the lap is about 1.9 km long')
+
+-- Forge presses: every press leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
+local presses=0
+for _,h in ipairs(track.timed_hazards) do
+    check(h.kind=='press','forge hazards are presses')
+    presses=presses+1
+    local p=track.points[h.node]
+    local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
+    check((p.width or track.width)-math.max(0,h.reach-(wall-(p.width or track.width)/2))>=4.4,h.id..': a free lane of at least 4.4 m remains')
+    check(h.telegraph>=.6 and math.abs(h.period*world.music.bpm/60-8)<.03,h.id..': the cycle is eight beats with a telegraph of at least 0.6 s')
+    local peak,lit=0,false
+    for i=0,400 do local e,warn=gimmicks.piston(h,h.offset+i*h.period/400); peak=math.max(peak,e); lit=lit or warn end
+    check(peak==1 and lit,h.id..': lamp lit during the telegraph, full stroke afterwards')
+    -- Footprint: harmless while telegraphing, solid only once the head is nearly down, centre lane always open.
+    local node=h.node
+    local function stand(lateral) k.x,k.z=p.x+math.cos(p.yaw)*lateral,p.z-math.sin(p.yaw)*lateral; k.y=(p.y or 0)+.28; k.vx,k.vz=0,0 end
+    local t_idle,t_hold
+    for t=0,h.period,.02 do
+        local e=gimmicks.piston(h,t+h.offset)
+        if not t_idle and e==0 then t_idle=t end
+        if not t_hold and e>=1 then t_hold=t end
+    end
+    check(gimmicks.extent(h,t_idle+h.offset)==0,h.id..': an idle press is harmless')
+    s.clock.time=t_hold; stand(0); local x,z=k.x,k.z; gimmicks.collide(s,1)
+    check(math.abs(k.x-x)+math.abs(k.z-z)<1e-9,h.id..': the centre lane stays open while the press is down')
+    stand(h.side*(wall-h.reach/2)); x,z=k.x,k.z; gimmicks.collide(s,1)
+    check(math.sqrt((k.x-x)^2+(k.z-z)^2)<=.351,h.id..': a pressed footprint pushes at most a soft 0.35 m per step')
+end
+check(presses>=5,'the Steelworks has at least five presses')
+
+-- Shortcuts: both ground corridors sit between mandatory gates, never skip one and save time on the map.
+local backstage,amp=route('backstage_cut'),route('amp_cut')
+check(backstage and amp,'Amp Cut and Backstage Cut exist')
+for _,r in ipairs({backstage,amp}) do
+    check(r.kind=='corridor' and r.wall_penalty~=nil,r.id..': a walled ground corridor with a wall penalty')
+    for _,g in ipairs(track.checkpoints) do check(not (g.node>r.node and g.node<r.exit_node),r.id..': no mandatory gate inside the route') end
+    local main=0
+    for n=r.node,r.exit_node-1 do main=main+track.points[n].length end
+    local cut=0
+    for i=1,#r.points-1 do cut=cut+math.sqrt((r.points[i+1].x-r.points[i].x)^2+(r.points[i+1].z-r.points[i].z)^2) end
+    check(cut<main*.9,r.id..': the corridor is a real shortcut ('..string.format('%.0f',cut)..' m against '..string.format('%.0f',main)..' m)')
+end
+check(backstage.width<=amp.width and backstage.exit_strength>=amp.exit_strength,'the Backstage Cut is the harder, bigger shortcut')
+
+-- The elevated Guitar Bridge: climbs gently, never exceeds the grade rule and is a deck, not terrain.
+local guitar_lo,guitar_hi
+for i,z in ipairs(track.art_zones) do if z.id=='guitar' then guitar_lo,guitar_hi=z.nodes[1],z.nodes[2] end end
+local top=0
+for n=guitar_lo,guitar_hi do top=math.max(top,track.points[n].y or 0) end
+check(top>=12.5 and top<=13.5,'the guitar deck crests about 13 m above the arena')
+check(math.abs(track.points[1].y or 0)<.01 and math.abs(track.points[#track.points].y or 0)<.01,'the lap starts and ends at ground level')
+local neck=track.points[track.marks.headstock]
+check(query.surface(track,neck.x,neck.z,neck.y+.28)=='road' and query.surface(track,neck.x,neck.z,0)=='offroad','neck is road, terrain below it is not')
+-- A kart that fell off the neck is recovered onto the deck above, without gate credit.
+local d=s.race.drivers[1]
+local gate=1
+for i,g in ipairs(track.checkpoints) do if g.node<=track.marks.headstock then gate=i end end
+d.last_gate,d.next_gate,d.passed=gate,gate%#track.checkpoints+1,gate-1
+k.x,k.z,k.y=neck.x+10,neck.z,.28
+local passed=d.passed
+runtime.respawn(s,1)
+local node,along=query.nearest(track,k.x,k.z,k.y)
+check(d.passed==passed and k.y>=query.height(track,node,along),'recovery from the ground below the neck lands on the deck, no credit')
+
+-- Overpass: the loading spiral crosses over the canyon exit. A kart is matched to the deck it is on, never recovered or
+-- ranked from the other level, and no gate sits inside the crossing.
+check(track.layered and #track.crossings==1,'one overpass: the guitar spiral over the canyon exit')
+local cross=track.crossings[1]
+local deck,low,lowd=nil,nil,math.huge
+for u=cross.upper[1],cross.upper[2] do
+    for n=cross.lower[1],cross.lower[2] do
+        local a,p=track.points[u],track.points[n]; local dd=math.sqrt((p.x-a.x)^2+(p.z-a.z)^2)
+        if dd<lowd then deck,low,lowd=a,n,dd end
+    end
+end
+local lowp=track.points[low]
+check(lowd<5 and deck.y-(lowp.y or 0)>=cross.clearance,'the overpass deck lies directly above the canyon exit road')
+check(cross.clearance>=7,'at least 7 m of free height under the deck')
+check(deck.y-(lowp.y or 0)<=14,'the deck is not absurdly high above the road below')
+local function within(n,range) return n>=range[1] and n<=range[2] end
+local up_node=query.nearest(track,deck.x,deck.z,deck.y+.28)
+local low_node=query.nearest(track,deck.x,deck.z,(lowp.y or 0)+.28)
+check(within(up_node,cross.upper) and within(low_node,cross.lower),'a kart is matched to the deck it is on')
+check(query.surface(track,deck.x,deck.z,deck.y+.28)=='road' and query.surface(track,deck.x,deck.z,(lowp.y or 0)+.28)=='road','both levels are road')
+for _,g in ipairs(track.checkpoints) do
+    check(not (within(g.node,{cross.upper[1]+10,cross.upper[2]-10}) or within(g.node,{cross.lower[1]+10,cross.lower[2]-10})),'no gate inside the overpass footprint')
+end
+local gate={x=lowp.x,z=lowp.z,y=lowp.y or 0,nx=math.sin(lowp.yaw),nz=math.cos(lowp.yaw),width=30,layered=true}
+local bx,bz=lowp.x+gate.nx*2,lowp.z+gate.nz*2
+check(query.crossed(gate,lowp.x-gate.nx*2,lowp.z-gate.nz*2,bx,bz,(lowp.y or 0)+.28),'a gate on the lower road is crossed by a kart on the lower road')
+check(not query.crossed(gate,lowp.x-gate.nx*2,lowp.z-gate.nz*2,bx,bz,deck.y+.28),'the same line crossed on the deck above does not count')
+-- Grounded on the lower road under the deck is not a fall, and it stays on the lower road.
+local recovered=0
+events.on(s.bus,'recovery',function(e) if e.driver_id==1 then recovered=recovered+1 end end)
+local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
+k.x,k.z,k.y,k.vx,k.vz=lowp.x,lowp.z,(lowp.y or 0)+.28,0,0
+for _=1,180 do runtime.step(s,idle,1/60,false) end
+check(recovered==0 and k.y<2.5,'a kart under the overpass is not recovered and stays on the lower road')
+-- Progress under the deck follows the lower road, progress on the deck follows the deck.
+local function progress_at(x,z,y)
+    k.x,k.z,k.y=x,z,y; manager.rank(s.race,s.karts)
+    return s.race.drivers[1].node
+end
+check(within(progress_at(deck.x,deck.z,deck.y+.28),cross.upper),'ranking on the deck reads deck nodes')
+check(within(progress_at(deck.x,deck.z,(lowp.y or 0)+.28),cross.lower),'ranking under the deck reads road nodes')
+
+-- Speaker Jump: two ramps on one flat approach, the risk ramp pays only with a perfect landing.
+local normal,risk
+for _,r in ipairs(track.ramps) do if r.variant=='normal' then normal=r else risk=r end end
+check(normal and risk and risk.height>normal.height and risk.width<normal.width,'a wide safe ramp and a narrow high risk ramp')
+check(#track.landing_zones==2,'one landing strip per ramp')
+for _,z in ipairs(track.landing_zones) do
+    check(z.finish-z.start>=18,z.id..': the landing strip is generous')
+    local pad=track.points[z.node]
+    check(math.abs((pad.y or 0)-(track.points[track.marks.landing_end].y or 0))<.01,z.id..': the landing deck lies on the plateau')
+end
+
+-- Every authored recovery stays inside its validated interval, on a road, above its deck, clear of the presses.
+for _,r in ipairs(track.respawns) do
+    local gate_index=1
+    for i,g in ipairs(track.checkpoints) do if g.node<=r.node then gate_index=i end end
+    d.last_gate,d.next_gate,d.passed=gate_index,gate_index%#track.checkpoints+1,gate_index-1
+    local n=track.points[r.node]
+    k.x,k.z,k.y=n.x,n.z,(n.y or 0)+.28
+    local before_passed,before_next=d.passed,d.next_gate
+    runtime.respawn(s,1)
+    check(d.passed==before_passed and d.next_gate==before_next,'recovery never validates a gate')
+    check(query.surface(track,k.x,k.z,k.y)=='road','recovery returns to a valid road surface')
+    local rn,ra=query.nearest(track,k.x,k.z,k.y)
+    check(k.y>=query.height(track,rn,ra),'recovery is above its selected deck')
+    for _,h in ipairs(track.timed_hazards) do
+        check((rn-(h.node-4))%#track.points>5,'recovery node '..r.node..' is not in or right before the footprint of '..h.id)
+    end
+end
+-- Gate integrity under contact: a kart bumped across a gate plane between two steps (kart against kart, wall response) must still
+-- be credited, a teleport must not. Found by an 8-kart field in which one bump on the Speaker Jump gate cost a whole extra lap.
+do
+    local gates=track.checkpoints
+    for i,g in ipairs(gates) do
+        local y=(track.points[g.node].y or 0)+.28
+        local function stage(distance)
+            d.laps,d.next_gate,d.last_gate=0,i,(i-2)%#gates+1
+            d.passed=i-1
+            k.x,k.z,k.y=g.x+g.nx*distance,g.z+g.nz*distance,y
+            k.vx,k.vz,k.vy,k.speed,k.grounded=0,0,0,0,true
+            k.end_x,k.end_z=nil,nil
+        end
+        local expected=i%#gates+1
+        stage(-.1); runtime.step(s,idle,1/60,false)
+        check(d.next_gate==i,'gate '..i..': a kart parked just before the plane has not crossed it')
+        k.x,k.z=g.x+g.nx*.12,g.z+g.nz*.12                 -- a 0.22 m contact push over the plane between two steps
+        runtime.step(s,idle,1/60,false)
+        check(d.next_gate==expected,'gate '..i..': a push across the plane between two steps is credited')
+        stage(-.1); runtime.step(s,idle,1/60,false)
+        k.x,k.z=g.x+g.nx*6,g.z+g.nz*6                     -- a 6 m move is a teleport
+        runtime.step(s,idle,1/60,false)
+        check(d.next_gate==i,'gate '..i..': a teleport over the plane is not credited')
+        stage(-.1); runtime.step(s,idle,1/60,false)
+        runtime.respawn(s,1)
+        runtime.step(s,idle,1/60,false)
+        check(d.next_gate==i and d.passed==i-1,'gate '..i..': a respawn never validates the gate')
+    end
+end
+print('IRON CHORUS PASS: '..checks..' press, shortcut, guitar deck, overpass, jump and recovery assertions')
+return checks

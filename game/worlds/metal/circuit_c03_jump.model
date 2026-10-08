@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/circuit/metal-circuit-c03_jump.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

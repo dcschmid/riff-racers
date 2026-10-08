@@ -1,10 +1,11 @@
--- Intro/title presentation invariants. Pure Lua: easing, frame bounds, intro timeline, showcase pose.
+-- Presentation invariants. Pure Lua: easing, safe layouts, texture alpha, intro timeline and showcase poses.
 local motion=require "game.ui.common.motion"
 local frame=require "game.ui.common.frame"
 local glow=require "game.ui.common.glow"
 local timeline=require "game.ui.intro.timeline"
 local genres=require "game.ui.intro.genres"
 local pose=require "game.ui.showcase.pose"
+local title_layout=require "game.ui.title.layout"
 local function near(a,b,e) return math.abs(a-b)<=(e or 1e-6) end
 
 -- Easing endpoints; monotonic except the intended outback overshoot.
@@ -30,9 +31,48 @@ f=bounds(1024,768);assert(near(f.u,.8) and near(f.x0,0) and near(f.y0,-120) and 
 f=bounds(1280,800);assert(near(f.u,1) and near(f.y0,-40))
 f=bounds(0,0);assert(f.w==1280 and f.h==720,"bad size falls back to the reference size")
 local safe=frame.safe(bounds(2560,1080));assert(near(safe.left,bounds(2560,1080).x0+70))
+-- Logo bounds, hierarchy and edge-pinned footer survive laptop, tall and wide windows.
+for _,size in ipairs({{1280,720},{1366,768},{1920,1080},{2560,1440},{1920,1200},{2560,1080},{1024,768}}) do
+    local f=bounds(size[1],size[2]);local l=title_layout.get(f)
+    assert(l.left>=f.x0+40 and l.left+l.width<=f.x1-40,"hero stays in safe bounds")
+    assert(near(l.width/l.logo_h,2048/682),"logo retains supplied aspect ratio")
+    assert(l.headline_y>l.logo_y+l.logo_h/2+5,"headline clears logo")
+    assert(l.subtitle_y+24<l.logo_y-l.logo_h/2,"subtitle clears logo")
+    assert(l.prompt_y-30>l.bottom+40 and l.right<f.x1-30,"prompt/footer clear safe edges")
+end
+
+-- Main-menu safe layout, full logo ratio, panel spacing, upper-stage framing and surface alpha.
+local menu_layout=require "game.ui.main_menu.layout"
+local menu_surface=require "game.ui.main_menu.surface"
+for _,size in ipairs({{1280,720},{1366,768},{1920,1080},{2560,1440},{1920,1200},{2560,1080},{1024,768}}) do
+    local f=frame.compute(size[1],size[2]);local l=menu_layout.get(f)
+    assert(l.left>=f.x0+40 and l.left+l.width<=f.x1-40,"menu brand safe")
+    assert(near(l.width/l.logo_h,2048/682),"menu logo ratio")
+    assert(l.kicker_y>l.logo_y+l.logo_h/2+10 and l.logo_y-l.logo_h/2>l.tagline_y+12,"menu brand separation")
+    assert(l.tagline_y>l.first_y+menu_layout.PANEL_H/2+18,"tagline clears panels")
+    assert(l.first_y-5*menu_layout.STEP-menu_layout.PANEL_H/2>l.bottom+32,"panels clear footer")
+    assert(l.theme_x+248<=f.x1-40 and l.theme_y-69>l.bottom+20,"theme safe")
+    local aspect=size[1]/size[2]
+    for _,t in ipairs({0,20,90}) do
+        local p,target,fov=pose.menu(t,aspect)
+        local x,y,depth=pose.project(p,target,fov,aspect,pose.TARGET)
+        assert(depth>1 and near(x,pose.MENU_K) and near(y,pose.MENU_KY),"menu stage right/up placement")
+    end
+end
+assert(pose.menu_target({current="MAIN_MENU"})==1 and pose.menu_target({current="TITLE"})==0)
+for _,active in ipairs({false,true}) do
+    local w,h,bytes=menu_surface.build(active)
+    assert(w==512 and h==64 and #bytes==w*h*4,"menu surface size")
+    for i=0,w*h-1 do
+        local r,g,b,a=bytes:byte(i*4+1,i*4+4)
+        assert(r<=a and g<=a and b<=a,"menu surface premultiplied")
+    end
+    for x=0,w-1 do assert(bytes:byte(x*4+4)==0 and bytes:byte(((h-1)*w+x)*4+4)==0,"menu zero edge") end
+    assert(bytes:byte(((h-4)*w+4)*4+4)==0,"clipped menu corner")
+end
 
 -- Generated light textures: exact size, premultiplied, zero on every guarded edge.
-for kind,size in pairs({glow={64,64},beam={32,64},ramp={128,2}}) do
+for kind,size in pairs({glow={64,64},beam={32,64},ramp={128,2},arc={256,96}}) do
     local w,h,bytes=glow.build(kind);assert(w==size[1] and h==size[2] and #bytes==w*h*4,kind.." buffer size")
     for i=0,w*h-1 do local r,_,_,a=bytes:byte(i*4+1,i*4+4);assert(r==a,kind.." premultiplied") end
 end

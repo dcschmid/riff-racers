@@ -33,7 +33,8 @@ def main():
             # Large windows rasterize slowly under Xvfb; skip frames whose moment has already passed.
             if late>.8:print('SKIPPED late frame',name,'%.1f s late'%late);continue
             time.sleep(max(0,-late));capture(out,name)
-        run.wait('SHELL_STATE TITLE',25);time.sleep(2.6);capture(out,'title')
+        run.wait('SHELL_STATE TITLE',25);run.wait('SHELL_SCENE showcase',40)
+        time.sleep(2.6);capture(out,'title')
         press(run,'Return');time.sleep(.1);capture(out,'title-leaving')
         run.wait('SHELL_STATE MAIN_MENU');time.sleep(.7);capture(out,'main-menu')
         print('TITLE SHOTS',size,'->',out)

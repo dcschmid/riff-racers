@@ -19,12 +19,12 @@ function M.step(race, dt)
         if race.countdown <= 0 then race.phase = "racing" end
     elseif race.phase == "racing" then race.elapsed = race.elapsed+dt end
 end
-function M.progress(race, id, ax, az, bx, bz)
+function M.progress(race, id, ax, az, bx, bz, y)
     local d = race.drivers[id]
     if race.phase ~= "racing" or d.finished then return end
     local gates = race.track.checkpoints
     local gate = gates[d.next_gate]
-    if not query.crossed(gate,ax,az,bx,bz) then return end
+    if not query.crossed(gate,ax,az,bx,bz,y) then return end
     d.last_gate, d.passed = d.next_gate, d.passed+1
     if d.next_gate == 1 then
         local lap_time=race.elapsed-d.lap_start
@@ -48,7 +48,7 @@ function M.rank(race, karts)
         order[i] = i
         local last = race.track.points[race.track.checkpoints[d.last_gate].node]
         local nextp = race.track.points[race.track.checkpoints[d.next_gate].node]
-        local node, along = query.nearest(race.track,karts[i].x,karts[i].z)
+        local node, along = query.nearest(race.track,karts[i].x,karts[i].z,karts[i].y)
         d.node = node
         local distance = race.track.points[node].distance+race.track.points[node].length*along
         local span = (nextp.distance-last.distance) % race.track.length
@@ -80,7 +80,7 @@ function M.recovery_spawn(race, id, kart)
         local limit = track.checkpoints[d.next_gate].node
         local function offset(n) return (n-gate_node) % count end
         local span = offset(limit)
-        local here = offset((query.nearest(track,kart.x,kart.z)))
+        local here = offset((query.nearest(track,kart.x,kart.z,kart.y)))
         if here > span then
             -- Outside the interval: behind the last gate resets to it, ahead snaps to the last point.
             here = (count-here) < (here-span) and 0 or span-1

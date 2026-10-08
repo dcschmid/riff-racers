@@ -13,9 +13,19 @@ function M.prepare(track)
     for _, gate in ipairs(track.checkpoints) do
         local p = track.points[gate.node]
         gate.x, gate.z = p.x, p.z
+        gate.y = p.y or 0
         gate.nx, gate.nz = math.sin(p.yaw), math.cos(p.yaw)
         gate.width = (p.width or track.width)+(p.shoulder or track.shoulder)*2
     end
+    -- Overpass: nodes of both roads of a crossing carry `layered`, so a kart is matched to the deck it is on.
+    track.layered = false
+    for _, crossing in ipairs(track.crossings or {}) do
+        for _, range in ipairs({crossing.upper, crossing.lower}) do
+            for node = range[1], range[2] do track.points[node].layered = true end
+        end
+        track.layered = true
+    end
+    for _, gate in ipairs(track.checkpoints) do gate.layered = track.points[gate.node].layered end
     -- node -> art-zone index; sections (art zones) name every stretch of the lap once.
     track.zone_of = {}
     for index, zone in ipairs(track.art_zones or {}) do
@@ -47,14 +57,27 @@ function M.height(track, node, along)
     local q = track.points[node % #track.points + 1]
     return (p.y or 0) + ((q.y or 0)-(p.y or 0))*along
 end
-function M.nearest(track, x, z)
-    local best, index, along = math.huge, 1, 0
-    for i, p in ipairs(track.points) do
+-- A kart further than this from a deck is unlikely to be on it; beyond it plan distance is penalised.
+M.LAYER_TOLERANCE, M.LAYER_WEIGHT = 3.5, 4
+-- Nearest racing-line segment in plan view. With `y` and a track that has crossing roads (track.crossings), segments of a
+-- layered node are ranked by plan distance plus a penalty for the height gap, so a kart under an overpass is matched to
+-- the lower road and a kart on the deck to the upper one. The returned distance is always the plain plan distance.
+function M.nearest(track, x, z, y)
+    local best, index, along, plan = math.huge, 1, 0, 0
+    local points = track.points
+    local layered = y and track.layered
+    for i, p in ipairs(points) do
         local u = util.clamp(((x-p.x)*p.dx+(z-p.z)*p.dz)/(p.length*p.length),0,1)
         local d = (x-p.x-p.dx*u)^2+(z-p.z-p.dz*u)^2
-        if d < best then best, index, along = d, i, u end
+        local score = d
+        if layered and p.layered then
+            local q = points[i % #points + 1]
+            local off = math.abs(y-((p.y or 0)+((q.y or 0)-(p.y or 0))*u))-M.LAYER_TOLERANCE
+            if off > 0 then score = d+(off*M.LAYER_WEIGHT)^2 end
+        end
+        if score < best then best, index, along, plan = score, i, u, d end
     end
-    return index, along, math.sqrt(best)
+    return index, along, math.sqrt(plan)
 end
 function M.spawn(track, node, lane)
     local p = track.points[node]
@@ -62,7 +85,7 @@ function M.spawn(track, node, lane)
         z=p.z-math.sin(p.yaw)*(lane or 0), yaw=p.yaw}
 end
 function M.surface(track, x, z, y)
-    local node, along, distance = M.nearest(track,x,z)
+    local node, along, distance = M.nearest(track,x,z,y)
     -- A kart far below an elevated road (terrain under the deck) is not on the road.
     if distance <= (track.points[node].width or track.width)/2
         and not (track.elevated and y and y < M.height(track,node,along)-3) then return "road" end
@@ -77,7 +100,9 @@ function M.surface(track, x, z, y)
     end
     return "offroad"
 end
-function M.crossed(gate, ax, az, bx, bz)
+-- `y` (optional kart height) rejects a crossing made on the other level of an overpass.
+function M.crossed(gate, ax, az, bx, bz, y)
+    if y and gate.layered and math.abs(y-gate.y) > 6 then return false end
     local before = (ax-gate.x)*gate.nx+(az-gate.z)*gate.nz
     local after = (bx-gate.x)*gate.nx+(bz-gate.z)*gate.nz
     if before >= 0 or after < 0 then return false end

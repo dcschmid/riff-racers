@@ -27,10 +27,10 @@ The current scoring/results/difficulty/progression foundation is documented in
 five-racer, main-route-only AI, thin finish overlay and Coming Soon Garage notes below.
 
 The existing Defold 1.13.2 architecture is retained. The slice now has a varied
-417 m circuit, variable-width road, stage jump, functional raised Solo Route,
-event-based Groove and paid timed Amplify. The kart has stronger arcade response,
+1.96 km Iron Chorus circuit (V4, a ring around the Main Stage: seven sections, a guitar bridge that crosses over the canyon exit,
+forge presses, speaker jump, two walled shortcut corridors, an off-track watchdog), variable-width road, event-based Groove and paid timed Amplify. The kart has stronger arcade response,
 latched drift/exit grip and three readable charge tiers; chase framing/FOV is eased.
-Speaker walls, furnaces, stage portal, waveform gates and Final Riff arches
+Giant amps, speaker towers, the Main Stage skull, flame towers, forge presses and the jump arch
 establish an original Metal festival setting. Concert accents react to sections/beats
 and Amplify without dynamic lights. Normal HUD hides developer controls; F1 retains
 telemetry/geometry, and finish shows position/time/best lap.
@@ -49,7 +49,8 @@ BLENDER=/path/to/blender ./tools/assets build
 ./tools/defold polish-smoke --cache /path/to/cache
 ```
 
-Use `--probe-timeout 600` with smoke on CPU-contended software-rendering hosts.
+Use `--probe-timeout 600` with smoke on CPU-contended software-rendering hosts (it is also the default
+since Iron Chorus V2, whose three-lap race is about 225 s of race clock).
 Headless probes permit additional fixed-step catch-up and a larger frame time clamp;
 normal play keeps the project defaults. No gameplay/race assertions are weakened.
 The build wrapper refreshes the archive so an old bundle cannot mask new resources.
@@ -81,7 +82,7 @@ The build wrapper refreshes the archive so an old bundle cannot mask new resourc
 2. Adjust HUD spacing, text and colors in `game/ui/hud/layout.lua`, `tokens.lua` and the `w_*.lua` constants (see `docs/hud.md`); preserve debug availability.
 3. Adjust section intensities or add a session listener using explicit event payloads.
 4. Reposition a few existing modular props through `track.json.landmarks`, off the
-   racing line; preserve Solo support clearance and the Wall of Sound placement.
+   racing line; preserve the corridor walls, the guitar deck clearance and the Main Stage placement.
    Rebuild full assets, validate source hashes and inspect chase-camera screenshots.
 5. Refine node speeds/widths and pad strength/duration without moving mandatory gates.
 6. Add negative schema/resource tests using established fixtures.
@@ -99,12 +100,13 @@ branches inside controller/race/route modules. Preserve source/license separatio
 
 ## Production art continuation
 
-Ten validated reusable modules live under `assets/blender/metal` and
-`assets/processed/metal`; see the kit README for historical measurements and workflow. The circuit
-now has eight art zones, paneled barriers, concert rigs, industrial machinery,
-waveform Solo gates and distant service compounds. The existing Wall of Sound is
-unchanged. New art uses one vertex-color material and no dynamic lights. Four
-simple Solo support boxes are the only added physics bodies.
+57 new reusable Iron Chorus modules live under `assets/blender/metal` and
+`assets/processed/metal` (kit table in `assets/blender/metal/README.md`). Iron Chorus has eight
+art zones (seven sections and the grid): giant amps and speaker towers, the LED-wall Main Stage with its horned skull,
+the guitar bridge, forge presses and industrial walls, the backstage hall and crate slalom, the jump arch, banners, packed
+stands, light masts, flame towers, a Ferris wheel and rock mesas. It is the quality benchmark for the other four
+tracks. New art uses one vertex-color material and no dynamic lights; track collision is simple
+boxes only (901 static boxes).
 
 Safe content work: small placement/spacing adjustments to this kit, neutral reflector
 colors, documented section/solo energy tuning, and evidence/documentation updates.
@@ -118,6 +120,28 @@ camera architecture and profiling-driven batching require stronger-model judgmen
 See [the world-life handoff](iron-chorus-world-life.md) for authoritative JSON,
 historical asset measurements, original driver/kart defaults, animation modes, validation evidence and
 safe content tasks. It supersedes the earlier static-world/identical-kart limitations.
+
+### Iron Chorus V4 handoff (2026-10-08)
+
+Layout, art and fail-safes are described in `worlds/iron-chorus.md`; evidence in `verification.md`. Things a future change must know:
+`track.crossings` makes `query.nearest(track,x,z,y)`, `query.crossed(...,y)` and recovery height-aware (new overpasses are declared
+by the generator, never by hand, and flat overlaps stay invalid); `game/core/track/offtrack.lua` resets a lost racer without checkpoint
+credit; challenge thresholds (Sound Barrier 70 s, Keep the Groove 23300) and two test fixtures follow the measured laps, so a layout change
+means re-running `./tools/defold lap-probe` and updating `game/content/foundation/tracks.json`. `./tools/validate` stops at the first
+failing Lua test, so a green rerun is needed after every fix. Safe Qwen tasks: spacing and variety of canyon modules, backstage and forge
+dressing through `iron_chorus_dress.py`, crowd pose weights, flame tuning (`flicker` amplitude/speed). Codex / Claude: anything that adds a
+second crossing, changes gate order near the overpass, retunes the watchdog timers, or reduces geometry after GPU profiling.
+
+### Iron Chorus V5 freeze handoff (2026-10-08)
+
+Iron Chorus is **FINAL / FROZEN BENCHMARK TRACK**: the banner in `worlds/iron-chorus.md` lists what may still change (a bug, collision, AI, gameplay,
+balance or performance problem, a regression, a technical incompatibility) and what the other tracks should take from it. Rerun
+`./tools/validate`, `./tools/defold smoke` and `lap-probe` after any such fix. What a change must know: chevrons, flames, piers and tower variation
+are generator rules in `iron_chorus_dress.py` (`chevron()`, `fire_tower()`, `vary()`, `ground=True`), never hand placements; a rebuilt layout raises
+`record_layout` in `foundation/tracks.json` (old times are parked, see progression.md); `runtime.step` bridges contact pushes for the gate check
+(`kart.end_x/z`, `PUSH_LIMIT` 1.5 m, cleared by `controller.reset`), and the 8-kart field of `foundation-smoke` is the check for gate integrity in traffic
+(finish spread about 16 s; a lost gate shows as a +70 s straggler). Open for the owner of kart handling: `maximum_boost_speed` is not enforced
+(numbers in iron-chorus.md). Codex / Claude: all of the above; Qwen: evidence and docs only.
 
 ### Rendering audit handoff (2026-10-02)
 

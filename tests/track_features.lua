@@ -130,10 +130,12 @@ check(#entered>=1,'the player enters a named section')
 -- AI route choice is deterministic per driver and lap.
 local a=ai_driver.new(4); local b=ai_driver.new(4)
 local cfg={look_ahead=6,speed_look=.34,steering=2,corner_caution=.65,avoidance=1.1,
-    personalities={nil,nil,nil,{speed=1,routes={solo_bridge=.5}}}}
-local solo=track.shortcuts[1]
-local near=track.points[solo.node-1]   -- one node (~5 m) before the fork: close enough to commit
-local fake={x=near.x,z=near.z,yaw=near.yaw,speed=20,grounded=true}
+    personalities={nil,nil,nil,{speed=1,routes={amp_cut=.5}}}}
+local solo=nil
+for _,r in ipairs(track.shortcuts) do if r.id=='amp_cut' then solo=r end end
+local near=track.points[solo.node-1]   -- 3 m before the fork: close enough to commit
+local back=1-3/near.length
+local fake={x=near.x+near.dx*back,z=near.z+near.dz*back,yaw=near.yaw,speed=20,grounded=true}
 local karts={}
 local picks={}
 for lap=0,11 do

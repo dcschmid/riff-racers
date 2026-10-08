@@ -53,11 +53,18 @@
       "condition": "no_respawn"
     },
     {
-      "id": "solo_route_completion",
-      "name": "Solo Route",
+      "id": "backstage_cut_completion",
+      "name": "Backstage Cut",
       "points": 200,
       "condition": "route",
-      "target": "solo_bridge"
+      "target": "backstage_cut"
+    },
+    {
+      "id": "amp_cut_completion",
+      "name": "Amp Cut",
+      "points": 150,
+      "condition": "route",
+      "target": "amp_cut"
     },
     {
       "id": "pit_dive_completion",

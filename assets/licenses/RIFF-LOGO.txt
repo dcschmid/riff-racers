@@ -1,0 +1,11 @@
+Official Riff Racers logo — user-supplied project artwork
+
+The project owner supplied this transparent PNG on 2026-10-08 and explicitly
+instructed that it be used as the official title-screen logo in Riff Racers.
+That instruction authorizes its inclusion in this project. No third-party or
+public redistribution license is asserted. Copyright remains with its owners.
+
+Immutable supplied reference: docs/reference/riff-racers-logo.png
+Runtime derivative: assets/processed/ui/riff-racers-logo.png
+Derivative changes: lossless PNG encoding only; identical RGBA pixels.
+The source SHA-256 is recorded in assets/licenses/registry.json.

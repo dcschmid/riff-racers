@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/circuit/metal-circuit-c01_wall.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

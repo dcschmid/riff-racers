@@ -3,12 +3,28 @@ local M={}
 local diagnostics=require "game.render.diagnostics"
 local quality=require "game.render.quality"
 function M.new()
-    if require("game.core.build_info").dev_config('racing.benchmark','0')~='1' then return nil end
+    local config=require("game.core.build_info").dev_config
+    -- Opt-in engine profile: dumps Defold's own scope timings and counters (draw calls, components, memory) for a few frames.
+    if config('racing.profile_dump','0')=='1' then return {profile=true,started=socket.gettime(),dumps=0} end
+    if config('racing.benchmark','0')~='1' then return nil end
     return {started=socket.gettime(),last=nil,samples={},
         static=require("game.core.build_info").dev_config('racing.benchmark_static','0')=='1'}
 end
+local function profile_step(state)
+    local elapsed=socket.gettime()-state.started
+    if elapsed>6 and not state.enabled then profiler.enable(true);state.enabled=true end
+    if state.enabled and elapsed>8+state.dumps*1.5 and state.dumps<4 then
+        state.dumps=state.dumps+1
+        print("PROFILE_FRAME "..state.dumps)
+        profiler.dump_frame()
+        local memory=profiler.get_memory_usage()
+        print("PROFILE_STATS "..json.encode({cpu=profiler.get_cpu_usage(),memory=memory,lua_kb=collectgarbage("count")}))
+    end
+    if state.dumps>=4 and elapsed>16 then sys.exit(0) end
+end
 function M.step(state)
     if not state then return end
+    if state.profile then return profile_step(state) end
     local now=socket.gettime()
     local session=require("game.core.session").current or {}
     if state.static and not state.frozen then

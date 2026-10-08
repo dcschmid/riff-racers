@@ -29,6 +29,32 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- Iron Chorus V5 (final polish, validation and freeze; Iron Chorus is the frozen benchmark track for the other four). Chevron boards point into the
+  bend (the glyphs were mirrored), every flame stands on a visible burner tower with the layered animated flame (12 baked torch flames and two
+  ground jets replaced), the jump monoliths and landing stands stand on the terrain instead of floating, the Speaker Jump plateau has piers, speaker
+  towers vary in size and heading, and the blue light at the finale no longer whites out the road. Race code: a kart bumped across a gate plane
+  between two steps is now credited (in traffic it used to cost a whole lap; all tracks), and personal-best times are tied to a track layout
+  revision (`record_layout`), so the 40 s lap of an old save no longer blocks NEW BEST on the 78 s circuit; additive save fields, no schema change.
+  Bot laps are unchanged (normal 78.0 s, expert 63.8 s); 1.39 M triangles, 1015 colliders, 229 of 256 model components.
+- Iron Chorus V4 (quality, art, layout and gameplay pass; other tracks untouched). Layout: 1.96 km with a loading spiral that carries the
+  guitar bridge 13 m up and over the Amp Canyon exit, the first overpass in the game (`track.crossings`, height-aware `query.nearest`
+  and gate crossing; the validator still rejects flat overlaps). Art: fan stands where every fan is a person with head, hair, torso, arms and
+  legs in nine poses, a much larger Main Stage with roof truss, burners, skull pedestal and detailed rear, a varied Amp Canyon (guitar amp
+  stacks, subwoofer walls with line arrays, PA towers, leaning stacks, gateway gantries), a guitar bridge you can read as a guitar, a forge with
+  silos, pipe bridges, ladle crane and conveyor, a backstage with racks, cases, wagons and truss lights, a finish gantry, and layered flames
+  (new `flicker` motion) on braced burner towers. Safety: shortcut corridor mouths are sealed, `tests/test_containment.py` proves the road is
+  closed, and an off-track watchdog (`game/core/track/offtrack.lua`) puts a lost racer back on the road with no checkpoint credit.
+  Bot laps (real Bullet): novice 85.2 s, normal 78.0 s, expert 63.8 s. Challenge calibration (Sound Barrier 70 s, Keep the Groove 23300) follows.
+- Iron Chorus rebuilt from scratch as the quality benchmark for the other tracks: a 1.84 km, 344-node ring around the Main
+  Stage in seven sections (Festival Arena, Amp Canyon, Guitar Bridge, Steelworks, Backstage, Speaker Jump, Main Stage Finale)
+  in bright stylized daylight. New layout with elevation (guitar bridge 9 m, jump plateau 4 m), five deterministic forge presses,
+  a slag belt, two walled shortcut corridors (Amp Cut, Backstage Cut with a real crate slalom), a twin-ramp Speaker Jump and 17
+  checkpoints; 57 new original Blender kit assets (LED-wall Main Stage, packed stands, light masts, banners, giant guitar, forge
+  walls, containers, crates and more), a daylight sky and overlay lighting. Routes `solo_bridge` and `maintenance_corridor`
+  became `backstage_cut` and `amp_cut`; Iron Chorus challenges are recalibrated from real-engine bot laps. The legacy Iron Chorus
+  layout generator was removed in favour of the generic track spec; the circuit model capacity is 256 and the smoke timeout 600 s.
+  Bot laps (not human playtests): see `docs/worlds/iron-chorus.md`.
+
 - Riff Runner rebuilt as the first premium stylized kart: red/white/black/orange hero design with the `01` hood
   panel, equalizer side graphic, speaker pods, gold dampers, glowing twin exhausts, a crowned bucket seat and an
   octagonal steering wheel, plus its own wider hero wheel (per-kart wheel model and radius). Mika Blaze's seat fit

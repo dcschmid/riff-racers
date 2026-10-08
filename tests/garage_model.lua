@@ -37,7 +37,7 @@ local function derived_unlocks(script)
 end
 
 -- Parity: the profile-only rules unlock exactly what the commit-time rules unlock, for every authored reward.
-local best={position=1,routes={solo_bridge=true},riff=7000,respawns=0,best_lap=50}
+local best={position=1,routes={backstage_cut=true},riff=24000,respawns=0,best_lap=50}
 local function with(base,o) local r={};for k,v in pairs(base) do r[k]=v end;for k,v in pairs(o) do r[k]=v end;return r end
 local scenarios={
     {name="nothing",script={{difficulty="warm_up",position=5}}},

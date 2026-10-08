@@ -1,28 +1,52 @@
 local view=require "game.ui.common.view"
+local frame=require "game.ui.common.frame"
+local glow=require "game.ui.common.glow"
+local motion=require "game.ui.common.motion"
+local audio=require "game.ui.common.audio"
+local layout=require "game.ui.main_menu.layout"
+local panels=require "game.ui.main_menu.panels"
+local hud=require "game.ui.main_menu.hud"
+local ambience=require "game.ui.main_menu.ambience"
+local title_hud=require "game.ui.title.hud"
 local M={}
+local LEAVE=.23
+function M.layout(self,f)
+    self.f=f;self.layout=layout.get(f)
+    gui.set_size(self.back,vmath.vector3(f.vw+80,f.vh+80,0))
+    gui.set_size(self.scrim,vmath.vector3(640, f.vh+80,0));title_hud.place(self.scrim,f.x0,360)
+    gui.set_size(self.floor,vmath.vector3(f.vw+80,68,0));title_hud.place(self.floor,640,f.y0+20)
+    hud.layout(self)
+end
 function M.enter(self,state)
-    view.background(self,.7)
-    view.header(self,"ON THE GRID",sys.get_config_string("project.title",""),"Every world has a rhythm. Find your racing line.")
-    for i,item in ipairs({{"SOLO","play"},{"CO-OP","coop_lobby"},{"GARAGE","garage"},{"SETTINGS","settings"},{"CREDITS","credits"},{"QUIT","quit"}}) do
-        view.button(self,70,460-(i-1)*65,390,item[1],item[2])
+    self.carry.keep_clock=true;self.custom_footer=true;self.no_pop=true;glow.ensure()
+    self.f=frame.get();self.layout=layout.get(self.f)
+    self.back=view.box(self,640,360,1,1,{.012,.017,.05,.16})
+    ambience.build(self)
+    self.scrim=glow.node(self,"ramp",0,360,640,720,{.012,.018,.048,.7})
+    gui.set_pivot(self.scrim,gui.PIVOT_W)
+    self.floor=view.box(self,640,20,1,68,{.008,.014,.04,.73})
+    panels.build(self,state);hud.build(self,state)
+    M.layout(self,self.f);view.finish(self,self.device);M.update(self,0)
+end
+function M.update(self,dt)
+    local f=frame.get()
+    if f.rev~=self.f.rev then M.layout(self,f) end
+    local c=self.carry
+    local leave=c.leave_at and motion.seg(self.time-c.leave_at,0,LEAVE,motion.inquad) or 0
+    panels.update(self,dt,leave);hud.update(self,leave)
+    ambience.update(self,self.time,1-.45*leave)
+    if c.leave_at and self.time-c.leave_at>=LEAVE and not c.sent then
+        c.sent=true;view.send(c.command,true)
     end
-    view.text(self,740,180,"RACE THE RHYTHM",38)
-    view.text(self,742,135,"DRIFT  /  GROOVE  /  AMPLIFY",20,view.muted)
-    view.text(self,790,110,state.settings.fans.." FANS",24,view.accent)
-    view.text(self,790,76,require("game.ui.garage.model").profile_line(state.settings),18,view.muted)
-    -- Rewards earned but not yet seen in the Garage: a NEW chip beside the GARAGE entry (shape and word, not colour alone).
-    local unseen=#require("game.core.progression.rewards").unseen(state.settings)
-    if unseen>0 then
-        local x,y=70+390-90,460-2*65
-        gui.set_pivot(view.box(self,x,y,54,22,view.accent),gui.PIVOT_W)
-        local text=view.text(self,x+27,y,"NEW",15,view.ink,true);gui.set_outline(text,vmath.vector4(0,0,0,0))
-    end
-    view.finish(self,self.device)
 end
 function M.action(self,name,action)
+    local c=self.carry
+    if c.leave_at then return end
     if view.move(self,name) then return end
-    if name=="confirm" then
-        view.send(action.x and view.hit(self,action.x,action.y) or view.command(self))
-    elseif name=="back" then view.send("title") end
+    local command=name=="back" and "title" or name=="confirm" and view.target(self,action)
+    if command then
+        c.command=command;c.leave_at=self.time
+        audio.play(require("game.ui.common.commands").sound(command))
+    end
 end
 return M

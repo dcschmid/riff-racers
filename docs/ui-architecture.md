@@ -15,6 +15,12 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
 - `common/audio.lua`: registry-backed UI cues plus compatible highlight/stop-preview hooks.
 - `intro`, `title`, `main_menu`, `track_select`, `pause`, `controls`, `settings`, `credits`: screen
   modules exposing `enter(view, state)`, optional `update(view, dt)`, `action`.
+- `main_menu/`: `screen.lua` retains the six shared commands and navigation; `layout.lua`
+  pins the brand/help and theme to visible FIT bounds, `surface.lua` creates two small
+  clipped HUD textures, `panels.lua` eases focus, `hud.lua` reuses the official logo and
+  device-aware keycaps, and `ambience.lua` animates restrained beams/haze/floor curves.
+  The main menu uses 115 nodes (116 with a NEW reward badge), no timers, an immediate
+  input path and a guarded 230 ms leave. See [main-menu.md](main-menu.md).
 - `track_select/`: `screen.lua` (dispatch, entrance motion, input), `world.lua` / `track.lua` (stage layouts), `rail.lua`
   (one chip per track: number plus lock/trophy/open marker), `layout.lua` (geometry), `model.lua` (pure view-model: lock state,
   best finish, copy, summaries; unit-tested in `tests/select_model.lua`). `common/icons.lua` draws trophy/lock/diamond from boxes
@@ -74,8 +80,11 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   container (`view.into`) so a whole column can slide/fade. `shell.gui` allows 512 nodes
   because a deleted view's nodes are freed after the new view is built.
 - Intro/title layout uses the visible bounds (`x0..x1`, `y0..y1` in canvas units) so
-  full-bleed layers cover ultrawide/4:3 bars and left-aligned text keeps a 70 unit
-  margin from the real screen edge. Other screens still use the centred 1280×720 canvas.
+  full-bleed layers cover ultrawide/4:3 bars. Intro keeps a 70-unit left margin;
+  title keeps 52 units, limits its official logo to `min(730, visible_width * .51)`
+  and preserves the artwork's 2048:682 ratio. Its footer follows the real bottom/right
+  edges. The main menu also pins its outer columns/help to visible bounds; other
+  screens still use the centred 1280×720 canvas.
 - `race/screen.lua`: loading, landmark title, reconnect and finish action overlay (Pause and Controls moved to `pause/` and `controls/`).
 - `coop`: device lobby, independent top/bottom HUD regions and shared team results. The lobby ("BUILD YOUR BAND") and Co-op
   Select ("YOUR NEXT SET") are drawn by `coop/lobby.lua` and `coop/select.lua` behind the thin `coop/screen.lua` dispatcher, on
@@ -91,15 +100,27 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   sweeps, restrained opaque smoke motion and pool breathing. Replace the registry
   showcase collection/camera to change the title environment. `stage.script` eases a
   blend between the menu orbit and the title pose (`pose.lua`: 45° lens ≈62 u back,
-  slid sideways so the stage centre sits at 66 % of the window width; vertical fov is
+  slid sideways so the stage centre sits at 70 % of the window width; vertical fov is
   widened below 16:9 to keep the canvas-relative framing). The title blend also adds
-  two light pools and wider sweeps; menus keep the original look.
+  cyan/magenta/drum key light pools and wider sweeps. A default-zero `title_stage`
+  material constant enables selective rim light, LED dot matrix and a continuous
+  waveform on the existing physical screen during Title/Main Menu. The main-menu
+  pose lifts the stage above its theme block, adds a venue skyline in the existing
+  sky pass and enables multicolour LED tiles with `title_stage.w`. Soft GUI haze
+  replaces opaque smoke clusters on these two screens; other menus retain their look.
+- `title/`: `screen.lua` owns the clock-derived entrance and 280 ms leave;
+  `layout.lua` is pure geometry, `hud.lua` builds angled native GUI framing and
+  device-aware copy, `ambience.lua` animates soft light, sparse dust, venue lamps,
+  floor curves and the small build equalizer. The official PNG has its own atlas.
+  The screen uses 111 nodes; same-screen rebuilds preserve the entrance clock and
+  fresh title entries restart it. See [title-screen.md](title-screen.md) for assets,
+  validation and retained visual evidence.
 - `game/main/shell.lua`: additive race lifecycle, clear-input, camera-reveal and
   start/pause/retry message hooks. Uses existing countdown and restart code.
 
 Canvas: 1280×720, centered parent with native FIT adjustment. A selection has a
 high-contrast panel, left bar and `>` marker, so color is never its only cue. Fonts
-reuse licensed Lato. Title and menus use neutral navy/cyan; the accent on track selection and
+reuse licensed Lato. Title/Main Menu share navy/cyan/magenta/orange; other menus use neutral navy/cyan. The accent on track selection and
 Race Setup (Difficulty, and Assists when opened from setup) comes from the selected world's environment config, with cyan kept
 as the secondary colour. Background motif/preview and
 optional preview-music fields are registry content, not track-specific branches.

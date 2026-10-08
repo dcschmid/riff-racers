@@ -26,7 +26,7 @@ class Paths(unittest.TestCase):
         legacy = track_paths.TrackPaths(dict(id='iron_chorus', world_id='metal', runtime_module='game.worlds.metal.track'))
         self.assertTrue(legacy.legacy)
         self.assertEqual(str(legacy.track_json), 'game/worlds/metal/track.json')
-        self.assertEqual(str(legacy.glb('c01_wall')), 'assets/processed/metal/circuit/metal-circuit-c01_wall.glb')
+        self.assertEqual(str(legacy.glb('c01_arena')), 'assets/processed/metal/circuit/metal-circuit-c01_arena.glb')
         self.assertEqual(str(legacy.race_collection), 'game/main/main.collection')
         new = track_paths.TrackPaths(dict(id='razorline_riot', world_id='metal', runtime_module='game.worlds.metal.razorline_riot.track'))
         self.assertFalse(new.legacy)
@@ -84,7 +84,11 @@ class ElevatedGeometry(unittest.TestCase):
         return track
 
     def test_flat_track_is_unchanged(self):
+        # Every registry track is elevated now, so flatten a copy: no `y` anywhere must take the legacy flat path.
         track = load()
+        for p in track['points']: p.pop('y', None)
+        for r in track['shortcuts']:
+            for p in r['points']: p.pop('y', None)
         road, walls, _ = geometry(track)
         self.assertFalse(has_elevation(track))
         self.assertEqual(deck_geometry(track), [])
@@ -131,8 +135,9 @@ class Schema(unittest.TestCase):
         def kind(t): t['timed_hazards'][0]['kind'] = 'laser'
         self.check(kind, 'unknown hazard kind')
         def pair(t):
-            a = copy.deepcopy(t['timed_hazards'][0]); a.update(id='mirror', side=-a['side'], reach=7.5, kind='doom')
-            t['timed_hazards'][0]['reach'] = 7.5
+            # The 16 m road with 4 m shoulders needs rams longer than the road's free lane to close it.
+            a = copy.deepcopy(t['timed_hazards'][0]); a.update(id='mirror', side=-a['side'], reach=10, kind='doom')
+            t['timed_hazards'][0]['reach'] = 10
             t['timed_hazards'].append(a)
         self.check(pair, 'closing together leaves only')
         self.assertEqual(h['side'] in (-1, 1), True)

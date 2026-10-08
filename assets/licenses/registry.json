@@ -357,6 +357,20 @@
       "source": "assets/audio/source/mureka/results/after_the_last_riff.wav",
       "sha256": "67251b164784d61556ad88237cfeef5d0de6d02555e90a27dd2fd8d935611afa",
       "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+    },
+    {
+      "id": "riff-racers-official-logo",
+      "creator": "Riff Racers project / user-supplied artwork",
+      "url": "docs/reference/riff-racers-logo.png",
+      "license": "LicenseRef-User-Supplied-Riff-Logo",
+      "license_file": "assets/licenses/RIFF-LOGO.txt",
+      "origin": "user_supplied",
+      "source": "docs/reference/riff-racers-logo.png",
+      "sha256": "47ba83328d0e8853d68f8d686f3adf3a230cae290ef2239b2df2fa2d4352195b",
+      "modifications": "Lossless PNG optimization only. Original RGBA pixels, full bounds and aspect ratio retained.",
+      "runtime_outputs": [
+        "assets/processed/ui/riff-racers-logo.png"
+      ]
     }
   ],
   "local_assets": [
@@ -409,6 +423,14 @@
       "license": "CC0-1.0",
       "source": "tools/audio_pipeline/dsp.py",
       "output": "assets/audio/processed/ (tonal/noise layers defined in recipes.json)"
+    },
+    {
+      "id": "iron-chorus-v2-kit",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "assets/blender/metal/{amp-gantry,amp-rack-tower,amp-wall-a,amp-wall-b,amp-wall-c,backstage-cases,backstage-hall,backstage-rack-wall,backstage-truss-lights,backstage-wagon,blimp,bridge-pier,chevron-board-l,chevron-board-r,container-stack-a,container-stack-b,crowd-block-a,crowd-block-b,ferris-base,ferris-wheel,festival-tent-a,festival-tent-b,festival-tent-c,finish-gantry,flame-big,flame-core,flame-brazier-tower,flame-torch-tower,flight-case-stack-a,flight-case-stack-b,forge-conveyor,forge-ladle,forge-pipe-bridge,forge-silo,forge-crane,forge-furnace,forge-gantry,forge-gear,forge-press-frame,forge-press-head,forge-wall-a,forge-wall-b,giant-guitar,grandstand-lite-a,grandstand-lite-b,grandstand-tall-a,grandstand-tall-b,ground-dirt,ground-yard,iron-barrier-a,iron-barrier-b,jump-arch,lava-pool,light-mast,main-stage-led,metal-banner-c,metal-banner-d,rock-butte,rock-mesa-a,rock-spire-cluster,shortcut-board,speaker-tower-giant-a,speaker-tower-giant-b,speaker-tower-giant-c,stage-crate,start-grid,tour-bus,vent-rotor}.blend and assets/blender/metal/sky-iron-day.blend (modelled interactively through the Blender MCP; no generator scripts)",
+      "output": "assets/processed/metal/{amp-gantry,amp-rack-tower,amp-wall-a,amp-wall-b,amp-wall-c,backstage-cases,backstage-hall,backstage-rack-wall,backstage-truss-lights,backstage-wagon,blimp,bridge-pier,chevron-board-l,chevron-board-r,container-stack-a,container-stack-b,crowd-block-a,crowd-block-b,ferris-base,ferris-wheel,festival-tent-a,festival-tent-b,festival-tent-c,finish-gantry,flame-big,flame-core,flame-brazier-tower,flame-torch-tower,flight-case-stack-a,flight-case-stack-b,forge-conveyor,forge-ladle,forge-pipe-bridge,forge-silo,forge-crane,forge-furnace,forge-gantry,forge-gear,forge-press-frame,forge-press-head,forge-wall-a,forge-wall-b,giant-guitar,grandstand-lite-a,grandstand-lite-b,grandstand-tall-a,grandstand-tall-b,ground-dirt,ground-yard,iron-barrier-a,iron-barrier-b,jump-arch,lava-pool,light-mast,main-stage-led,metal-banner-c,metal-banner-d,rock-butte,rock-mesa-a,rock-spire-cluster,shortcut-board,speaker-tower-giant-a,speaker-tower-giant-b,speaker-tower-giant-c,stage-crate,start-grid,tour-bus,vent-rotor}.glb; assets/processed/metal/skybox/iron-day/*.png",
+      "modifications": "Original Iron Chorus V2 kit and daylight sky cubemap; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
     }
   ]
 }

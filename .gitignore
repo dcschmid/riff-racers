@@ -19,6 +19,7 @@ __pycache__/
 !.env.*.example
 /.claude/settings.local.json
 /.codex/
+/.omp/
 /.mcp.json
 /.aws/
 

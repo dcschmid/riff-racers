@@ -91,8 +91,8 @@
   "collision_severity": 5,
   "debug": false,
   "route_events": {
-    "solo_bridge": "solo_route",
-    "maintenance_corridor": "shortcut"
+    "backstage_cut": "shortcut",
+    "amp_cut": "shortcut"
   },
   "airtime_minimum": 0.45,
   "boost_chain_window": 3

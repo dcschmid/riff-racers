@@ -21,8 +21,10 @@ function M.new(session)
     end)
     events.on(session.bus,"special_route_complete",function(data)
         if data.driver_id~=1 then return end
-        assert(k.groove==session.world.groove.route,"Solo reward mismatch")
-        assert(d.next_gate==r.entry_gate,"Solo granted checkpoint credit")
+        -- The first shortcut of the track pays its own configured reward (per-route Groove, base `route` as fallback).
+        local groove=session.world.groove
+        assert(k.groove==(groove.routes[r.reward] or groove.route),"Route reward mismatch")
+        assert(d.next_gate==r.entry_gate,"Route granted checkpoint credit")
         p.completed=true; p.complete_time=p.time
         print("POLISH_PROBE_SOLO_PASS",p.time,k.groove)
         -- Fixture supply exercises the real paid request; earnings are tested separately.

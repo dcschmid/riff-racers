@@ -61,7 +61,7 @@ def build(root=ROOT):
     for relative,text in artifacts(root).items():
         path=root/relative; path.parent.mkdir(parents=True,exist_ok=True); path.write_text(text)
 
-def validate_content(catalog,roster,life,chunk_count=0,model_limit=192):
+def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # default = game.project [model] max_count (validate.py passes the real value)
     """Guard combinable roster definitions and bounded visual-only content."""
     import math,re
     errors=[]
@@ -102,7 +102,7 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=192):
         need(entry.get('asset') in catalog and vector(entry.get('position')),'invalid environment asset/position')
         c=entry.get('environment_animation')
         if c:
-            need(c.get('type') in ('rotate','oscillate','pulse','blink','scroll','sweep','timed'),'unknown motion type')
+            need(c.get('type') in ('rotate','oscillate','pulse','blink','scroll','sweep','timed','flicker'),'unknown motion type')
             need(c.get('axis','y') in ('x','y','z'),'invalid animation axis')
             need(all(isinstance(v,(int,float)) and math.isfinite(v) for k,v in c.items() if k not in ('type','axis','bpm_sync','hazard','lane','lamp','fixed')),'invalid motion numeric parameter')
     return errors

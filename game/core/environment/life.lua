@@ -80,7 +80,7 @@ function M.step(state,session,dt)
             end
         elseif c and not paused then
             local e=entry.group=="solo" and solo or energy
-            local angle,offset,intensity,scale=motion.sample(c,state.time,beat,e)
+            local angle,offset,intensity,scale,squash=motion.sample(c,state.time,beat,e)
             if c.type=="rotate" then
                 local rate=(c.speed or 1)*(1+(c.music_gain or 0)*e)
                 if c.bpm_sync then rate=rate*session.world.music.bpm/60 end
@@ -93,7 +93,7 @@ function M.step(state,session,dt)
                 p[2]+(axis=="y" and offset or 0),p[3]+(axis=="z" and offset or 0)),item.id)
             local size=(entry.scale or 1)*scale
             if intensity<=0 then size=.001 end
-            go.set_scale(size,item.id)
+            if c.type=="flicker" then go.set_scale(vmath.vector3(size*squash,size,size*squash),item.id) else go.set_scale(size,item.id) end
             local color=entry.tint or {1,1,1}
             go.set(item.model,"tint",vmath.vector4(color[1]*intensity,color[2]*intensity,color[3]*intensity,1))
             go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo))

@@ -8,16 +8,16 @@ return {
     -- Opponent personalities: speed factor, optional tactical drifting, per-route usage chance.
     ai={look_ahead=6,speed_look=.34,steering=2,corner_caution=.65,avoidance=1.1,
         personalities={
-            {speed=1.12,drift=true,routes={solo_bridge=.25}},                                 -- balanced
-            {speed=1.0,routes={solo_bridge=.05}},                                             -- safe
-            {speed=1.08,drift=true,routes={solo_bridge=.2,maintenance_corridor=.8}},          -- technical
-            {speed=1.18,drift=true,routes={solo_bridge=.85,maintenance_corridor=.3}},         -- aggressive
-            {speed=1.04,routes={solo_bridge=.1}},
+            {speed=1.12,drift=true,routes={backstage_cut=.25}},                               -- balanced
+            {speed=1.0,routes={backstage_cut=.05}},                                           -- safe
+            {speed=1.08,drift=true,routes={amp_cut=.8,backstage_cut=.2}},                     -- technical
+            {speed=1.18,drift=true,routes={backstage_cut=.85,amp_cut=.3}},                    -- aggressive
+            {speed=1.04,routes={backstage_cut=.1}},
         }},
     -- Rewards are claimed per lap and per source: landing/route/zone once, drift per section.
     groove={maximum=100,drift_charge={3,5,7},drift_release={4,7,10},
         minimum_airtime=.45,landing=8,landing_perfect=14,route=22,
-        routes={solo=22,maintenance=10},drift_section_cap=30,
+        routes={backstage=16,amp=8},drift_section_cap=30,
         chain={window=1.8,bonus={3,5,8},cap=16}},
     music={bpm=148,beats_per_section=16,
         sections={"intro","verse","chorus","solo","final_chorus","outro"}},

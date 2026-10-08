@@ -5,6 +5,9 @@
 > [art-style.md](art-style.md), [3d-asset-standard.md](3d-asset-standard.md) and
 > [art-direction-migration.md](art-direction-migration.md); old ambient/geometry
 > quotas and source-mutating export behavior are superseded.
+> Iron Chorus was rebuilt from scratch as V2 on 2026-10-07 (new layout, sections, routes and kit);
+> track names, route ids, lap lengths and file lists below describe that earlier pass. See
+> [worlds/iron-chorus.md](worlds/iron-chorus.md) for the current track.
 
 The existing circuit, checkpoints, Solo topology, AI and kart controller are preserved.
 The Wall of Sound geometry is unchanged. This pass adds the night festival background,

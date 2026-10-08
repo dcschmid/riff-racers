@@ -11,8 +11,8 @@ end
 local cases={}
 for _,f in ipairs(ARGS and (function() local t={} for i,v in ipairs(ARGS) do t[i]=tonumber(v) end return t end)() or {1.0}) do
     cases[#cases+1]={string.format('main  x%.2f ',f),{speed=f}}
-    cases[#cases+1]={string.format('solo  x%.2f ',f),{speed=f,routes={solo_bridge=1}}}
-    cases[#cases+1]={string.format('maint x%.2f ',f),{speed=f,routes={maintenance_corridor=1}}}
+    cases[#cases+1]={string.format('amp   x%.2f ',f),{speed=f,routes={amp_cut=1}}}
+    cases[#cases+1]={string.format('backs x%.2f ',f),{speed=f,routes={backstage_cut=1}}}
 end
 for _,case in ipairs(cases) do
     local r=harness.run{world=world,track=track,ai=profile(case[2]),laps=3}

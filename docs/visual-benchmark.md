@@ -3,6 +3,9 @@
 > Historical pass/proposal record. Its art rules, quotas and integration claims
 > are superseded by [art-style.md](art-style.md) and [3d-asset-standard.md](3d-asset-standard.md).
 > Preserve measured evidence; use current code and the migration audit for pipeline behavior.
+> Iron Chorus was rebuilt from scratch as V2 on 2026-10-07 (new layout, sections, routes and kit);
+> track names, route ids, lap lengths and file lists below describe that earlier pass. See
+> [worlds/iron-chorus.md](worlds/iron-chorus.md) for the current track.
 
 The [2026-10-05 roster pass](roster-art-pass.md) supersedes the actor models and
 the earlier unfinished-roster status below. It brings all five drivers/karts and

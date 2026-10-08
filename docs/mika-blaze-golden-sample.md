@@ -140,3 +140,5 @@ installed add-on (Siddharth Ahuja's `mcp-for-blender`, on the same port), so eve
 used the now-retired legacy socket adapter against the add-on; authoring, iteration and rendering ran
 through the documented background Blender runner with rendered views. The project-scope configuration already names the
 right client; the local-scope entry overrides it and should be removed (`claude mcp remove blender -s local`).
+Superseded on 2026-10-08: server and add-on are now the matched pair from `ahujasid/mcp-for-blender` 2.1.9 (project-scope server `blender`);
+see `docs/blender-mcp.md`.

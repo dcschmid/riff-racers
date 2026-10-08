@@ -5,7 +5,7 @@ route decks, corridors) and from previously placed props, so retuning the lap mo
 with it instead of leaving props on the road. Lateral offsets are right-positive.
 """
 import math
-from layout_features import at, frame, sections
+from layout_features import at, frame
 from track_geometry import main_distance
 
 KIT = 'assets/processed/metal/'
@@ -84,6 +84,13 @@ class Placer:
         if claim and not spans:
             self.occupied.append((x, z, radius))
         return item
+
+    def clear_below(self, x, z, y, reach=1.5):
+        """True when no road surface lies more than 5 m under height `y` at (x, z): a pier may stand here (overpass-safe)."""
+        for n in self.nodes:
+            if n.get('y', 0) < y - 5 and math.hypot(n['x'] - x, n['z'] - z) < n.get('width', 12) / 2 + n.get('shoulder', self.track['shoulder']) + reach:
+                return False
+        return True
 
     def node_y(self, node, along=0.0):
         """Road height at `along` metres past a node (0 on flat tracks)."""

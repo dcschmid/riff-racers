@@ -17,6 +17,7 @@ function M.reset(k, spawn)
     k.boost_time, k.boost_strength, k.charge, k.stuck = 0, 0, 0, 0
     k.drifting, k.grounded, k.pad, k.ramp = false, true, nil, nil
     k.drift_tier, k.drift_exit, k.airtime, k.pitch, k.roll = 0,0,0,0,0
+    k.end_x, k.end_z = nil, nil     -- a respawn is a teleport: the next gate segment must not bridge it
 end
 -- env.ground(x,y,z) returns height, slope pitch; nil means no ground.
 -- env.surface(x,z) returns road/offroad. All velocity is gameplay-owned.

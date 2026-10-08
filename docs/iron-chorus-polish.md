@@ -3,6 +3,9 @@
 > Historical pass/proposal record. Its art rules, quotas and integration claims
 > are superseded by [art-style.md](art-style.md) and [3d-asset-standard.md](3d-asset-standard.md).
 > Preserve measured evidence; use current code and the migration audit for pipeline behavior.
+> Iron Chorus was rebuilt from scratch as V2 on 2026-10-07 (new layout, sections, routes and kit);
+> track names, route ids, lap lengths and file lists below describe that earlier pass. See
+> [worlds/iron-chorus.md](worlds/iron-chorus.md) for the current track.
 
 This implementation changes Track 01 only. The previous 1,246 m flat festival lap
 had ten small sections, a separate furnace jump and piston hazards. The new

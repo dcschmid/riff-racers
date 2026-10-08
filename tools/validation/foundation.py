@@ -39,6 +39,7 @@ def validate(root):
     tracks=json.loads((root/'game/content/tracks.json').read_text());track_ids={t['id'] for t in tracks}
     for id,track in data['tracks'].items():
         need(id in track_ids,'unknown challenge track '+id);ids(track['challenges'],'challenge')
+        need('record_layout' not in track or (type(track['record_layout']) is int and 0<track['record_layout']<1000000),'record_layout must be a positive integer layout revision')
         for c in track['challenges']:
             need(c['condition'] in ('position','route','riff_score','respawns','best_lap'),'unknown challenge condition')
             need(bool(c.get('display_name')) and bool(c.get('description')),'missing challenge text')

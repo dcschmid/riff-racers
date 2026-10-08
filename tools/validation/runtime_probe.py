@@ -6,8 +6,13 @@ ROOT=Path(__file__).resolve().parents[2]
 os.chdir(ROOT)
 sys.path.insert(0,str(ROOT/'tools/validation')); sys.path.insert(0,str(ROOT/'tools/asset_import'))
 import engine_args, track_paths
-OUTPUT=engine_args.evidence_dir(ROOT)
-TIMEOUT=int(os.environ.get('DEFOLD_PROBE_TIMEOUT','180'))
+OUTPUT=Path(os.environ.get('RIFF_SMOKE_EVIDENCE',str(engine_args.evidence_dir(ROOT))))
+OUTPUT.mkdir(parents=True,exist_ok=True)
+def capture(name):
+    # Fast PNG encoding keeps high-resolution desktop capture out of the race timeout.
+    subprocess.run(['import','-window','root','-define','png:compression-level=1',str(OUTPUT/(name+'.png'))],check=True,timeout=30)
+# A three-lap race on the 1.9 km Iron Chorus needs about 225 s of race clock; software rendering runs it at roughly half real time.
+TIMEOUT=int(os.environ.get('DEFOLD_PROBE_TIMEOUT','600'))
 # First-lap evidence: one screenshot per named section, taken as the player crosses its first gate.
 TRACK=json.loads((ROOT/track_paths.for_id(engine_args.track_id()).track_json).read_text())
 SECTION_SHOTS=[]
@@ -32,17 +37,17 @@ with log.open('w') as stream:
             if ready is None and 'RUNTIME_SMOKE_READY' in output: ready=time.monotonic()
             for seconds,name in [(2,'grid'),(9,'racing'),(12,'concert')]:
                 if ready is not None and time.monotonic()-ready>=seconds and name not in shots:
-                    subprocess.run(['import','-window','root',str(OUTPUT/(name+'.png'))],check=True,timeout=10)
+                    capture(name)
                     shots.add(name)
             # First-lap evidence follows validated course progress, even on slow hosts.
             for gate,name in SECTION_SHOTS:
                 if 'RUNTIME_SMOKE_GATE_'+str(gate)+'\n' in output and name not in shots:
                     time.sleep(.1)
-                    subprocess.run(['import','-window','root',str(OUTPUT/(name+'.png'))],check=True,timeout=10)
+                    capture(name)
                     shots.add(name)
             if 'RUNTIME_SMOKE_PLAYER_FINISH' in output and 'finish' not in shots:
                 time.sleep(.2)
-                subprocess.run(['import','-window','root',str(OUTPUT/'finish.png')],check=True,timeout=10)
+                capture('finish')
                 shots.add('finish')
             output=log.read_text()
             if 'ERROR:SCRIPT:' in output or 'ERROR:RESOURCE:' in output: raise RuntimeError('Engine resource/script error; inspect '+str(log))
@@ -56,4 +61,4 @@ with log.open('w') as stream:
         try: process.wait(timeout=5)
         except subprocess.TimeoutExpired: process.kill(); process.wait()
         sys.exit(1)
-print('RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in build/evidence')
+print('RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in '+str(OUTPUT))

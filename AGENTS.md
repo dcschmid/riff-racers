@@ -8,6 +8,7 @@ Preserve working APIs. Extend existing modules instead of duplicating systems.
 Run `./tools/validate` and `./tools/defold build` after code/content changes.
 Run `./tools/defold smoke` after rendering/physics/gameplay changes.
 Run `./tools/defold input-smoke` after input/controller changes.
+Blender work: read `docs/blender-mcp.md` first. The only Blender surface is MCP for Blender (`ahujasid/mcp-for-blender` 2.1.9, MCP server `blender`, Flatpak add-on); bpy code goes through `execute_blender_code` into the live session, never into script files or headless probes.
 See `docs/handoff.md` for safe Qwen tasks and tasks requiring stronger-model judgment.
 Recall TinyContext before rediscovering prior project decisions. Prefer srcwalk for
 structural navigation. Codex is the explicit stronger worker/planner; Claude review

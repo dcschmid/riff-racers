@@ -92,6 +92,33 @@ check(not complete.commit(result,p) and p.fans==fans,"idempotent rewards")
 check(p.campaign.tracks.iron_chorus.best_position==1,"idempotent campaign")
 check(p.records.iron_chorus.overall.best_total==160,"persistent record data")
 check(p.records.iron_chorus.difficulties.legendary_set.best_lap==51,"difficulty records")
+-- Times belong to the layout they were driven on: a rebuilt track declares a revision, older times are parked, not compared.
+do
+    local rec=require "game.core.progression.records"
+    local layout=rec.layout("iron_chorus")
+    check(layout and layout>=4,"Iron Chorus declares its layout revision")
+    check(rec.layout("razorline_riot")==nil,"tracks without a declared revision are untouched")
+    check(p.records.iron_chorus.overall.layout==layout and select(1,rec.times(p.records.iron_chorus.overall,"iron_chorus"))==160,"a fresh record carries the revision and its times count")
+    local old=profile.sanitize({records={iron_chorus={overall={best_total=125.4,best_lap=39.8,best_riff=9000,best_rating="electric",best_position=1},
+        difficulties={headliner={best_total=125.4,best_lap=39.8,best_riff=9000,best_position=2}}},razorline_riot={overall={best_total=140,best_lap=45}}}})
+    local t,l=rec.times(old.records.iron_chorus.overall,"iron_chorus")
+    check(t==nil and l==nil,"times from before the layout revision do not count on the rebuilt track")
+    check(select(1,rec.times(old.records.razorline_riot.overall,"razorline_riot"))==140,"other tracks keep their stored times")
+    local slow={track_id="iron_chorus",difficulty="headliner",total_time=250,best_lap=80,riff_score=1000,rating="solid",player_position=3}
+    rec.apply(old,slow)
+    local o=old.records.iron_chorus.overall
+    check(o.best_total==250 and o.best_lap==80 and o.layout==layout,"the first race on the new layout sets the new times, however slow")
+    check(o.legacy_times and o.legacy_times.best_total==125.4 and o.legacy_times.best_lap==39.8 and o.legacy_times.layout==0,"old times are parked, not deleted")
+    check(o.best_riff==9000 and o.best_rating=="electric" and o.best_position==1,"score, rating and finishing place survive the revision")
+    check(old.records.iron_chorus.difficulties.headliner.best_position==2,"per-difficulty progress survives the revision")
+    local back=profile.sanitize(old)
+    check(back.records.iron_chorus.overall.layout==layout and back.records.iron_chorus.overall.legacy_times.best_lap==39.8,"layout and parked times round-trip through the save sanitizer")
+    check(select(1,rec.times(back.records.iron_chorus.overall,"iron_chorus"))==250,"after a save round trip the new times count")
+    local quicker={track_id="iron_chorus",difficulty="headliner",total_time=240,best_lap=76,riff_score=500,rating="solid",player_position=4}
+    rec.apply(old,quicker)
+    check(old.records.iron_chorus.overall.best_total==240 and old.records.iron_chorus.overall.legacy_times.best_total==125.4,"later races improve the new times and leave the parked slot alone")
+    check(profile.sanitize({records={iron_chorus={overall={best_total=100,layout=-3,legacy_times="x"}}}}).records.iron_chorus.overall.legacy_times==nil,"malformed layout data is sanitized")
+end
 check(p.unlocks.kart_color.iron_chorus_orange and p.unlocks.title.legendary_chorus,"prestige cosmetics")
 launch.race_id="fixture_2";local next_result=complete.result(s,launch,p)
 check(#next_result.challenges_completed==0,"one-time challenge reward")
@@ -106,7 +133,7 @@ for _,c in ipairs(require("game.content.foundation.tracks").iron_chorus.challeng
     prestige.challenges.iron_chorus[c.id]=true;prestige.challenge_difficulties.iron_chorus[c.id]=1
 end
 local challenge_result={track_id="iron_chorus",difficulty="headliner",assists={auto_recovery=true},player_position=1,
-    best_lap=51,riff_score=7000,telemetry={routes={solo_bridge=true},respawns=0}}
+    best_lap=51,riff_score=24000,telemetry={routes={backstage_cut=true},respawns=0}}
 local newly,qualifying=require("game.core.progression.challenges").evaluate(challenge_result,prestige)
 check(#newly==0 and qualifying.sound_barrier==3,"higher qualification without duplicate challenge payout")
 challenge_result.challenges_completed=newly;challenge_result.challenge_qualifying=qualifying

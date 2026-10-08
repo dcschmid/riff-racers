@@ -7,6 +7,16 @@ a,o,i=motion.sample({type="blink",speed=1,min=.1,max=.9},.7,0,0); close(i,.1)
 a,o,i,s=motion.sample({type="scroll",speed=.5,distance=4},1,0,0); close(o,2); close(i,1)
 a=motion.sample({type="sweep",speed=1,amplitude=.4},.25,0,0); close(a,.4)
 a,o,i=motion.sample({type="scroll",minimum_energy=.7},.5,0,.3); close(i,0)
+-- Flicker: bounded stretch with an opposite squash, deterministic, and scaled by the music gain.
+local lo,hi=1,1
+for step=0,200 do
+    a,o,i,s,q=motion.sample({type="flicker",speed=1,amplitude=.2,squash=.5},step*.037,0,0)
+    lo=math.min(lo,s); hi=math.max(hi,s); close(i,1); close(q,1-.5*(s-1)); assert(s>=.8-1e-9 and s<=1.2+1e-9)
+end
+assert(hi>1.05 and lo<.95,'flicker actually moves')
+a,o,i,s=motion.sample({type="flicker",speed=1,amplitude=.1},.13,0,0); local s2=select(4,motion.sample({type="flicker",speed=1,amplitude=.1},.13,0,0)); close(s,s2)
+local calm=select(4,motion.sample({type="flicker",speed=1,amplitude=.1,music_gain=1},.13,0,0)); local loud=select(4,motion.sample({type="flicker",speed=1,amplitude=.1,music_gain=1},.13,0,1))
+assert(math.abs(loud-1)>math.abs(calm-1),'music energy deepens the flicker')
 assert(not pcall(motion.sample,{type="unknown"},0,0,0))
 local config=require "game.worlds.metal.life"
 assert(#config>0) -- Allocation safety is checked against game.project by the content validator.
@@ -17,4 +27,4 @@ for _,entry in ipairs(config) do
     if entry.environment_animation then assert(motion.types[entry.environment_animation.type]) end
 end
 a,o,i=motion.sample({type="timed",hazard="x"},3,0,0); close(i,1)
-print("WORLD LIFE PASS: seven motion modes, music gating and valid content")
+print("WORLD LIFE PASS: eight motion modes, music gating and valid content")

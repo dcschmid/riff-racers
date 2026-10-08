@@ -62,7 +62,8 @@ class Parse(unittest.TestCase):
     def test_real_licenses_keep_their_shape(self):
         chs=cp.chapters(ROOT)
         legal=[b for c in chs if c['id']=='licenses' for b in c['blocks']]
-        self.assertEqual(['CC0-1.0','OFL-1.1','CC0-1.0','LicenseRef-Project-Original'],[b['t'] for b in legal])
+        self.assertEqual(['CC0-1.0','OFL-1.1','CC0-1.0','LicenseRef-Project-Original',
+            'LicenseRef-User-Supplied-Riff-Logo'],[b['t'] for b in legal])
         self.assertIn('Lukasz Dziedzic (tyPoland)',legal[1]['f'][0]['v'])
         self.assertEqual(['h']*5,[i['k'] for i in legal[1]['body'] if i['k']=='h'])
 

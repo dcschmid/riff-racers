@@ -79,7 +79,7 @@ compatible model vertex space/material are necessary for engine skinning; see
 [official model documentation](https://defold.com/manuals/model/).
 
 Current configured pools remain: 1,536 collision objects (validator reserves
-headroom at 1,400), 2,048 collection instances, 2,048 resources, 192 model components,
+headroom at 1,400), 2,048 collection instances, 2,048 resources, 256 model components,
 8 engine lights, 192 sound components and 48 playing sounds. The shader has six
 practical light pools and twelve kart contact shadows, and the feedback system
 has eighteen reusable shards. These bound engine allocation or fixed shader work;

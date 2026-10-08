@@ -192,10 +192,10 @@ The wrapper always refreshes the resource archive. Defold prefers an existing
 probes bound Mesa software-renderer threads and capture evidence after startup/events.
 No probe is enabled by normal `run` or editor play.
 
-`resource.max_resources=2048` in `game.project` gives the circuit and roster enough
-resource slots to load. The current build graph has 1081 nodes; the default 1024
-slots exhaust during driver-factory loading. This budget is separate from collection
-instances, model components and collision bodies.
+`resource.max_resources=8192` in `game.project` gives the circuit and roster enough
+resource slots to load. The October 8 build graph has 5347 unique nodes; the old
+2048-slot budget exhausted during menu-to-race loading and direct-race smoke.
+This capacity is separate from collection instances, model components and collision bodies.
 
 ## World life and starter roster (2026-10-02)
 

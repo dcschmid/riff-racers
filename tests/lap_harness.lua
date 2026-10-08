@@ -31,7 +31,7 @@ function M.environment(track)
         local height,pitch=0,0
         if track.elevated then
             -- Elevated road: the collider spans road + shoulders (generator deck), like the engine scene.
-            local node,along,distance=query.nearest(track,x,z)
+            local node,along,distance=query.nearest(track,x,z,y)
             local p=track.points[node]
             if distance<=(p.width or track.width)/2+(p.shoulder or track.shoulder)+.25 then
                 local top=query.height(track,node,along)
@@ -80,9 +80,9 @@ end
 -- Barrier clamp: kart centre may not pass the inner face of the shoulder wall.
 function M.clamp_walls(track,kart,session)
     local base=0
-    if track.elevated then local n,a=query.nearest(track,kart.x,kart.z); base=query.height(track,n,a) end
+    if track.elevated then local n,a=query.nearest(track,kart.x,kart.z,kart.y); base=query.height(track,n,a) end
     if kart.y>base+.9 then return end
-    local node,_,distance=query.nearest(track,kart.x,kart.z)
+    local node,_,distance=query.nearest(track,kart.x,kart.z,kart.y)
     local p=track.points[node]
     if distance>(p.width or track.width)/2+track.shoulder+4 then return end
     local lat=(kart.x-p.x)*math.cos(p.yaw)-(kart.z-p.z)*math.sin(p.yaw)
@@ -172,7 +172,7 @@ function M.run(o)
             M.clamp_walls(track,k,session)
             M.clamp_corridor(session,k)
             result.top_speed=math.max(result.top_speed,k.speed)
-            local node=query.nearest(track,k.x,k.z)
+            local node=query.nearest(track,k.x,k.z,k.y)
             local zone=zone_of(node)
             local base=0
             if track.elevated then base=query.height(track,node,0) end

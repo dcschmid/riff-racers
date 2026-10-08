@@ -97,7 +97,8 @@ def validate(track, registry, root=ROOT, collider_count=None):
         for key in ('creator','url','license','license_file','source','sha256','modifications'):
             need(bool(pack.get(key)),f'{id}: missing license metadata {key}')
         from audio_pipeline.music import project_original
-        need(pack.get('license') in ('CC0-1.0','MIT','BSD-2-Clause','BSD-3-Clause','CC-BY-4.0','OFL-1.1') or project_original(pack),f'{id}: license requires review')
+        from title_assets import supplied_logo
+        need(pack.get('license') in ('CC0-1.0','MIT','BSD-2-Clause','BSD-3-Clause','CC-BY-4.0','OFL-1.1') or project_original(pack) or supplied_logo(pack),f'{id}: license requires review')
         for key in ('license_file','source'):
             # A project original (git-ignored music master) may be absent; if it is present its checksum is verified below.
             if pack.get(key) and not (key=='source' and project_original(pack)): need((root/pack[key]).is_file(),f'{id}: missing {key}')
@@ -190,7 +191,7 @@ def main():
     sources=[p for p in (ROOT/'game').rglob('*') if p.suffix in ('.lua','.script','.gui_script','.render_script')]
     syntax='\n'.join('assert(loadfile('+json.dumps(str(p.relative_to(ROOT)))+'))' for p in sources)
     world_check='''local w=require 'game.worlds.metal.world'; assert(w.id and w.name and w.handling and w.music and w.environment and w.remix,'missing required world config'); assert(w.handling.speed_multiplier>0 and w.handling.grip_multiplier>0); assert(w.music.bpm>0 and #w.music.sections>0 and w.music.beats_per_section>0)'''
-    if run(syntax+'\n'+world_check+'\n'+(ROOT/'tests/gameplay.lua').read_text()+"\nrequire 'tests.polish'\nrequire 'tests.world_life'\nrequire 'tests.racers'\nrequire 'tests.track_features'\nrequire 'tests.lap_budget'\nrequire 'tests.foundation'\nrequire 'tests.audio'\nrequire 'tests.elevation'\nrequire 'tests.hazards'\nrequire 'tests.zones'\nrequire 'tests.tracks'\nrequire 'tests.coop'\nrequire 'tests.campaign'\nrequire 'tests.releases'\nrequire 'tests.driver_motion'\nrequire 'tests.racers_view'"): return 1
+    if run(syntax+'\n'+world_check+'\n'+(ROOT/'tests/gameplay.lua').read_text()+"\nrequire 'tests.polish'\nrequire 'tests.world_life'\nrequire 'tests.racers'\nrequire 'tests.track_features'\nrequire 'tests.lap_budget'\nrequire 'tests.foundation'\nrequire 'tests.audio'\nrequire 'tests.elevation'\nrequire 'tests.hazards'\nrequire 'tests.zones'\nrequire 'tests.tracks'\nrequire 'tests.iron_chorus'\nrequire 'tests.offtrack'\nrequire 'tests.coop'\nrequire 'tests.campaign'\nrequire 'tests.releases'\nrequire 'tests.driver_motion'\nrequire 'tests.racers_view'"): return 1
     if run((ROOT/"tests/shell.lua").read_text()+"\n"+(ROOT/"tests/input_devices.lua").read_text()+"\nrequire 'tests.ui_motion'\nrequire 'tests.select_model'\nrequire 'tests.setup_model'\nrequire 'tests.results_model'\nrequire 'tests.hud_ui'\nrequire 'tests.hud_model'\nrequire 'tests.pause_model'\nrequire 'tests.settings_model'\nrequire 'tests.garage_model'\nrequire 'tests.controls_model'\nrequire 'tests.credits_ui'\nrequire 'tests.lobby_model'\nrequire 'tests.lobby_router'"): return 1
     print(f'VALIDATION PASS: track, licenses, source hashes, {len(sources)} Lua files, world config and gameplay')
     return 0

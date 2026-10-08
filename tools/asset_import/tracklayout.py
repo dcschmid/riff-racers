@@ -45,6 +45,7 @@ class Ctx:
         self.spec, self.nodes, self.marks = spec, nodes, marks
         self.meta = spec.META
         self.gate_list = []
+        self.crossings = []
 
     def zone(self, section):
         """(first, last) node numbers of a section."""
@@ -161,8 +162,10 @@ def auto_gates(ctx, spacing=75.0, keep=(), avoid=()):
     return result
 
 
-def respawn_list(nodes, gate_list, extras, spacing=40.0):
-    """Every gate plus a recovery point about every 40 m inside its interval; `extras` {kind: node} are added."""
+def respawn_list(nodes, gate_list, extras, spacing=40.0, avoid=()):
+    """Every gate plus a recovery point about every 40 m inside its interval; `extras` {kind: node} are added.
+
+    `avoid` lists inclusive (first, last) node windows (hazard footprints) that never receive an interval recovery point."""
     picked = {}
     count = len(gate_list)
     for k, g in enumerate(gate_list):
@@ -174,7 +177,8 @@ def respawn_list(nodes, gate_list, extras, spacing=40.0):
             span = length_between(nodes, g['node'], node)
             if span >= length_between(nodes, g['node'], nxt) - spacing * .5 or node == nxt:
                 break
-            picked[node] = 'interval'
+            if not any(lo <= node <= hi for lo, hi in avoid):
+                picked[node] = 'interval'
     for name, node in extras.items():
         picked[node] = name
     return [dict(id=f'respawn_{node}', node=node, kind=kind) for node, kind in sorted(picked.items())]
@@ -209,6 +213,58 @@ def closed_path(spec):
     return path, free
 
 
+DECK_THICKNESS = .6       # deck slab under an elevated road (track_geometry.deck_geometry)
+OVERPASS_CLEARANCE = 7.0  # free height between the lower road and the underside of the deck above it
+CROSSING_MARGIN = 10      # nodes added on each side of a crossing so level matching has context
+
+
+def find_crossings(nodes, shoulder):
+    """Overpasses: node pairs far apart along the lap whose roads (surface plus barrier line) overlap in plan.
+
+    Returns [dict(id, upper=[first, last], lower=[first, last], clearance)] (1-based node ranges, padded by CROSSING_MARGIN).
+    Raises when two overlapping roads are not separated by OVERPASS_CLEARANCE: a flat crossing is never allowed.
+    """
+    n = len(nodes)
+    cumulative, run = [], 0.0
+    for i in range(n):
+        cumulative.append(run)
+        run += distance(nodes[i], nodes[(i + 1) % n])
+    pairs = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            along = min(cumulative[j] - cumulative[i], run - (cumulative[j] - cumulative[i]))
+            if along < 60:
+                continue
+            reach = (nodes[i].get('width', 12) + nodes[j].get('width', 12)) / 2 + 2 * shoulder + 3.0
+            if distance(nodes[i], nodes[j]) < reach:
+                pairs.append((i, j))
+    if not pairs:
+        return []
+    parent = list(range(n))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for i, j in pairs:
+        parent[find(i)] = find(j)
+    clusters = {}
+    for i, j in pairs:
+        group = clusters.setdefault(find(i), dict(upper=set(), lower=set(), gap=1e9))
+        hi, lo = (i, j) if nodes[i].get('y', 0) >= nodes[j].get('y', 0) else (j, i)
+        group['upper'].add(hi)
+        group['lower'].add(lo)
+        group['gap'] = min(group['gap'], nodes[hi].get('y', 0) - nodes[lo].get('y', 0) - DECK_THICKNESS)
+    out = []
+    for k, group in enumerate(sorted(clusters.values(), key=lambda g: min(g['upper'])), 1):
+        if group['gap'] < OVERPASS_CLEARANCE or group['upper'] & group['lower']:
+            raise ValueError(f"roads overlap with only {group['gap']:.1f} m clearance (need {OVERPASS_CLEARANCE} m) near node {min(group['upper']) + 1}")
+        pad = lambda ids: [max(1, min(ids) + 1 - CROSSING_MARGIN), min(n, max(ids) + 1 + CROSSING_MARGIN)]
+        out.append(dict(id=f'overpass_{k}', upper=pad(group['upper']), lower=pad(group['lower']), clearance=round(group['gap'], 2)))
+    return out
+
+
 track_skipped = {}
 track_skips = {}
 
@@ -232,18 +288,22 @@ def assemble(track_id):
         if 'shoulder' in node:
             point['shoulder'] = node['shoulder']
         points.append(point)
+    ctx.crossings = find_crossings(nodes, meta['shoulder'])
     gate_nodes = spec.gate_nodes(ctx)
     if gate_nodes[0] != 1 or gate_nodes != sorted(set(gate_nodes)):
         raise ValueError('gate nodes must be unique, ascending and start at node 1')
     ctx.gate_list = [dict(id=f'gate_{k}', order=k, node=node) for k, node in enumerate(gate_nodes, 1)]
     features = dict(spec.features(ctx))
     extras = features.pop('extra_respawns', {})
+    avoid = features.pop('respawn_avoid', [])
     track = dict(id=meta['id'], world_id=meta['world_id'], laps=meta['laps'], max_grid_size=meta['max_grid_size'],
                  width=meta['width'], shoulder=meta['shoulder'], points=points,
                  checkpoints=ctx.gate_list, finish='gate_1', spawns=spawn_list(n))
     for key in ('boost_pads', 'ramps', 'landing_zones', 'timed_hazards', 'pulse_lanes', 'shortcuts'):
         track[key] = features.pop(key, [])
-    track['respawns'] = respawn_list(nodes, ctx.gate_list, extras)
+    track['respawns'] = respawn_list(nodes, ctx.gate_list, extras, avoid=avoid)
+    if ctx.crossings:                             # only overpass tracks carry the key, so other tracks stay byte-identical
+        track['crossings'] = ctx.crossings
     track['music_triggers'] = features.pop('music_triggers', [])
     track['remix_triggers'] = []
     track['art_zones'] = section_list(nodes, spec.SECTIONS)

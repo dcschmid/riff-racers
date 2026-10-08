@@ -1,12 +1,12 @@
 -- Pure, bounded animation samples. Speed is radians/sec for rotation, cycles/sec otherwise.
 local M={}
 -- timed: driven by the race clock in environment/life.lua (pistons, pulse-lane lamps); neutral here.
-M.types={rotate=true,oscillate=true,pulse=true,blink=true,scroll=true,sweep=true,timed=true}
+M.types={rotate=true,oscillate=true,pulse=true,blink=true,scroll=true,sweep=true,timed=true,flicker=true}
 function M.sample(config,time,beat,energy)
     local phase=(config.bpm_sync and beat or time)*(config.speed or 1)+(config.phase or 0)
     local wave=.5+.5*math.sin(phase*math.pi*2)
     local strength=1+(config.music_gain or 0)*energy
-    local angle,offset,intensity,scale=0,0,1,1
+    local angle,offset,intensity,scale,squash=0,0,1,1,1
     local kind=config.type
     if kind=="rotate" then angle=phase*strength
     elseif kind=="oscillate" then offset=math.sin(phase*math.pi*2)*(config.amplitude or .1)*strength
@@ -22,8 +22,13 @@ function M.sample(config,time,beat,energy)
         intensity=(config.min or 0)+(1-(config.min or 0))*math.min(1,progress*6,(1-progress)*6)
         scale=.7+progress*.6
     elseif kind=="timed" then -- neutral sample; life.lua applies the race-clock state
+    elseif kind=="flicker" then
+        -- Flame sway: three incommensurate waves stretch the visual (scale) and thin it by the same amount (squash).
+        local f=.5*math.sin(phase*math.pi*2)+.3*math.sin((phase*2.37+.31)*math.pi*2)+.2*math.sin((phase*5.13+.77)*math.pi*2)
+        local a=(config.amplitude or .16)*strength
+        scale=1+a*f; squash=1-(config.squash or .5)*a*f
     else error("Unknown environment motion: "..tostring(kind)) end
     if config.minimum_energy and energy<config.minimum_energy then intensity=0 end
-    return angle,offset,intensity,scale
+    return angle,offset,intensity,scale,squash
 end
 return M

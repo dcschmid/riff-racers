@@ -1,16 +1,16 @@
 -- Showcase camera poses. Pure math (no vmath/go) so tests can project the stage for any aspect.
 -- Pose 0 is the original slow orbit used by the menus. Pose 1 is the title framing: a longer lens
 -- sits back so the stage and portal fit (the right tower may crop at the screen edge), then slides sideways so the stage centre lands at
--- +K NDC (66 % of the window width) and leaves the left third free for the logo. Sliding the
+-- +K NDC (70 % of the window width) and leaves room for the logo. Sliding the
 -- camera along its right axis keeps the view direction, so there is no edge stretch.
 local M={}
 local sin,cos,tan,atan,sqrt,rad=math.sin,math.cos,math.tan,math.atan,math.sqrt,math.rad
 M.TARGET={-1,7,0}
-M.K=.32
+M.K=.40
 M.WIDE=16/9
 M.BASE_FOV=rad(60)
 M.TITLE_FOV=rad(45)
-local TITLE_DISTANCE,TITLE_AZIMUTH,TITLE_HEIGHT=55,rad(22),9.5
+local TITLE_DISTANCE,TITLE_AZIMUTH,TITLE_HEIGHT=62,rad(18),9.5
 local function lerp(a,b,t) return a+(b-a)*t end
 local function sub(a,b) return {a[1]-b[1],a[2]-b[2],a[3]-b[3]} end
 local function len(a) return sqrt(a[1]*a[1]+a[2]*a[2]+a[3]*a[3]) end
@@ -47,6 +47,26 @@ function M.camera(t,blend,aspect)
         for i=1,3 do pos[i]=pos[i]+right[i]*shift;target[i]=target[i]+right[i]*shift end
     end
     return pos,target,fov
+end
+-- Main Menu keeps the title's long lens, lifting the concert above the theme block.
+M.MENU_K,M.MENU_KY=.43,.19
+function M.menu_target(state) return state.current=="MAIN_MENU" and 1 or 0 end
+function M.menu(t,aspect)
+    local pos,target,fov=M.camera(t,1,aspect)
+    local forward=unit(sub(target,pos));local right=unit(cross(forward,{0,1,0}));local up=cross(right,forward)
+    local scale=tan(fov/2)*len(sub(M.TARGET,M.title(t)))
+    for i=1,3 do
+        local shift=-(M.MENU_K-M.K)*aspect*scale*right[i]-M.MENU_KY*scale*up[i]
+        pos[i]=pos[i]+shift;target[i]=target[i]+shift
+    end
+    return pos,target,fov
+end
+function M.menu_blend(pos,target,fov,t,blend,aspect)
+    if blend<=0 then return pos,target,fov end
+    local e=blend*blend*(3-2*blend)
+    local mp,mt,mf=M.menu(t,aspect)
+    local function mix(a,b) return {lerp(a[1],b[1],e),lerp(a[2],b[2],e),lerp(a[3],b[3],e)} end
+    return mix(pos,mp),mix(target,mt),lerp(fov,mf,e)
 end
 -- Garage framing: the player's kart stands on the stage floor (top at y 1.7, wheels reach 0.28 below the kart root) and a
 -- tighter lens looks at it from front-right. The camera then slides along its right/up axes so the kart centre lands at

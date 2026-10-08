@@ -86,7 +86,7 @@ end
 function M.step(ai, kart, track, karts, config, lap, time, driver)
     local c,wobble=quality.adjust(config or defaults,ai,time)
     local factor,drifts,routes=personality(c,ai.id)
-    local node, along = query.nearest(track,kart.x,kart.z)
+    local node, along = query.nearest(track,kart.x,kart.z,kart.y)
     local current=node
     ai.plan=ai.plan or {}
     plan_route(ai,kart,track,current,lap or 0,routes,driver)
@@ -115,7 +115,7 @@ function M.step(ai, kart, track, karts, config, lap, time, driver)
             if i ~= ai.id then
                 local dx,dz = other.x-kart.x,other.z-kart.z
                 local forward = dx*math.sin(kart.yaw)+dz*math.cos(kart.yaw)
-                if forward > 0 and forward < 9 and dx*dx+dz*dz < 81 then
+                if forward > 0 and forward < 9 and dx*dx+dz*dz < 81 and math.abs(other.y-kart.y) < 3 then
                     lane = lane+(ai.id%2 == 0 and c.avoidance or -c.avoidance)
                 end
             end

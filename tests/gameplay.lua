@@ -65,12 +65,12 @@ local timer=clock.new(world.music); local sections=0
  events.on(bus,'remix_requested',function(data) requested=data.groove==k.groove end)
 clock.step(timer,0.1,bus); clock.step(timer,7,bus); remix.request(bus,k,1,'test-world')
 check(sections==2 and requested,'section and remix hooks dispatch')
-local session=runtime.new(world,track,flat); manager.start(session.race)
+local session=runtime.new(world,track,require('tests.lap_harness').environment(track)); manager.start(session.race)
 local boost_events,jump_events=0,0
  events.on(session.bus,'boost_pad',function() boost_events=boost_events+1 end)
  events.on(session.bus,'jump',function() jump_events=jump_events+1 end)
 -- Pure simulation deliberately uses simple analytic test ground; engine smoke covers Bullet.
-for tick=1,24000 do
+for tick=1,30000 do
     runtime.step(session,input,1/60,true)
     if session.race.phase=='finished' then break end
 end

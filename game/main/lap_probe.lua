@@ -7,10 +7,10 @@ local M={}
 local PROFILES={
     novice={speed=1.0},
     normal={speed=1.2},
-    solo={speed=1.2,routes={solo_bridge=1}},
-    maintenance={speed=1.2,routes={maintenance_corridor=1}},
+    amp={speed=1.2,routes={amp_cut=1}},
+    backstage={speed=1.2,routes={backstage_cut=1}},
     main_fast={speed=1.7},
-    sloppy_solo={speed=1.7,routes={solo_bridge=1},steering=.9,look_ahead=3},
+    sloppy_backstage={speed=1.7,routes={backstage_cut=1},steering=.9,look_ahead=3},
 }
 -- Track-independent profiles: `expert` takes every route of the track, `route:<id>` / `sloppy:<id>` one route.
 local function resolve(name,track)
@@ -53,6 +53,14 @@ function M.new(session,name)
             print(string.format("LAP_PROBE_WALL route=%s impact=%.1f x=%.1f z=%.1f speed=%.1f contact=%s",tostring(session.routes[1].active and session.routes[1].active.id),data.impact_speed,k.x,k.z,k.speed,tostring(data.contact_id)))
         end
     end)
+    -- Why was the racer recovered? The previous frame's position, stuck time and off-track timers tell the stuck rule from the watchdog.
+    events.on(session.bus,"recovery",function(data)
+        if data.driver_id==1 and p.prev then
+            print(string.format("LAP_PROBE_RECOVERY t=%.1f x=%.1f z=%.1f speed=%.1f stuck=%.1f off=%.1f outside=%.1f surface=%s route=%s",
+                session.race.elapsed,p.prev.x,p.prev.z,p.prev.speed,p.prev.stuck,p.prev.off,p.prev.outside,tostring(p.prev.surface),tostring(p.prev.route)))
+        end
+    end)
+    events.on(session.bus,"special_route_enter",function(data) if data.driver_id==1 then print(string.format("LAP_PROBE_ROUTE_ENTER %s t=%.1f",data.route_id,session.race.elapsed)) end end)
     for _,name in ipairs({"special_route_complete","special_route_failed"}) do
         events.on(session.bus,name,function(data)
             if data.driver_id==1 then
@@ -76,6 +84,8 @@ function M.controls(p,session,dt)
 end
 function M.check(p,session)
     if p.done then return end
+    local k,off=session.karts[1],session.offtrack and session.offtrack[1] or {off=0,outside=0}
+    p.prev={x=k.x,z=k.z,speed=k.speed,stuck=k.stuck,off=off.off,outside=off.outside,surface=k.surface,route=session.routes[1].active and session.routes[1].active.id}
     local d=session.race.drivers[1]
     if d.laps~=p.last then
         p.laps[#p.laps+1]=session.race.elapsed-(p.laps_total or 0)

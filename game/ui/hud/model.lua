@@ -28,7 +28,8 @@ function M.reset(m,s,ctx)
     local record=ctx.records and ctx.records[ctx.track_id or s.track.id]
     local overall=record and record.overall or {}
     -- best_position is the stored best finish, so the finish card can announce NEW BEST / TROPHY UPGRADED before the commit.
-    m.baseline={best_lap=overall.best_lap,best_total=overall.best_total,best_position=(campaign.best(ctx.profile,ctx.track_id or s.track.id))}
+    local best_total,best_lap=require("game.core.progression.records").times(overall,ctx.track_id or s.track.id)   -- times of an older layout do not count
+    m.baseline={best_lap=best_lap,best_total=best_total,best_position=(campaign.best(ctx.profile,ctx.track_id or s.track.id))}
     m.finish,m.last_lap,m.lap_hold,m.bump=nil,nil,nil,nil
     m.shown,m.pos_raw,m.pos_ref,m.pos_since=d.position,d.position,d.position,0
     m.gain_t0,m.ready_t0,m.use_t0,m.full_t0=nil,nil,nil,nil

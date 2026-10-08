@@ -49,6 +49,8 @@ closing, and test reload on the actual browser/origin.
 
 Additive profile fields do not need a version. The Garage added `seen_rewards` and per-difficulty `best_position` without a bump: both are defaulted in `sanitize` (a save without `seen_rewards` counts the rewards it already owns as seen; a missing `best_position` only leaves requirement progress at "raced, placement unknown"), and an older build simply ignores them. Bump the version when old data must be rewritten, not when a field is added.
 
+Record layout revisions (`layout`, `legacy_times` inside a record) are such additive fields: see progression.md, "Record layout revision". They are sanitized with the record, survive a save round trip, and an older build simply ignores them (and would show the old times again).
+
 When adding v5: bump only `SAVE_VERSION`, add `steps[4]` returning version 5, retain
 all existing steps, and add populated old-save, failure and downgrade tests.
 Run `./tools/validate`; inspect saves before/after a real restart. No imaginary

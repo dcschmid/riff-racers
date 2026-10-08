@@ -17,8 +17,8 @@ function M.update(self,enter)
             state.result=require("game.app.result").snapshot(session,state.launch,state.settings)
             local r=state.result
             local source=r.mode=="coop" and state.settings.coop_records.teams or state.settings.records
-            local old=(source[r.track_id] or {}).overall or {}
-            local pb=old.best_total and r.total_time<old.best_total or old.best_lap and r.best_lap and r.best_lap<old.best_lap
+            local old_total,old_lap=require("game.core.progression.records").times((source[r.track_id] or {}).overall,r.track_id)
+            local pb=old_total and r.total_time<old_total or old_lap and r.best_lap and r.best_lap<old_lap
             r.record_broken=pb and true or false
             if complete.commit(r,state.settings,preferences.save) then
                 local audio=require "game.core.audio.service"

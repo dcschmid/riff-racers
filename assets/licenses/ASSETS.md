@@ -111,6 +111,17 @@ tiny emissive `lane-lamp` (`metal_kit_circuit_c.py`). They use the shared
 `metal_kit_geometry.py` primitives and the `anime_style.py` surface contract. No external
 art, fonts, samples or libraries were added and `assets/source` is unchanged.
 
+### Iron Chorus V2 rebuild (2026-10-07)
+
+The rebuilt Iron Chorus uses 57 new original CC0 modules (Main Stage with LED wall and horned skull, tall and lite grandstands,
+light masts, skull and bolt banners, speaker towers, amp walls, the giant guitar and its piers, forge presses, furnace, gantry,
+crane and industrial walls, backstage hall, containers and crates, jump arch, flame towers, chevron and shortcut boards, barriers,
+tents, Ferris wheel, tour bus, blimp, rocks and ground decals). They are project-authored Blender geometry with editable sources in
+`assets/blender/metal/<asset>.blend` and verified exports in `assets/processed/metal/<asset>.glb`, modelled interactively through the
+Blender MCP. The daylight sky cubemap (`assets/processed/metal/skybox/iron-day/`, master `assets/blender/metal/sky-iron-day.blend`) is
+rendered from original geometry and gradients. Lettering on the Main Stage LED wall and on banners and signs is modelled geometry
+created in Blender. No external art, fonts, samples or libraries were added and `assets/source` is unchanged.
+
 ### First game shell
 
 Native GUI waveform, racing-line graphics and intro motion are original project
@@ -121,3 +132,11 @@ without samples (CC0-1.0). `assets/processed/ui/iron-chorus.png` is an unmodifie
 HUD-free Defold screenshot of existing original circuit art, captured by
 `tools/validation/menu_preview.py` (CC0-1.0). Lato's existing OFL license remains
 a separate attribution above. Source-pack hashes are unchanged.
+
+## Official title logo (2026-10-08)
+
+- Creator: Riff Racers project / user-supplied artwork.
+- Source: `docs/reference/riff-racers-logo.png`, supplied by the project owner for use as the official game logo.
+- License: `LicenseRef-User-Supplied-Riff-Logo`; project-specific permission, no public redistribution license asserted. See `assets/licenses/RIFF-LOGO.txt`.
+- Source SHA-256: `47ba83328d0e8853d68f8d686f3adf3a230cae290ef2239b2df2fa2d4352195b`.
+- Runtime: `assets/processed/ui/riff-racers-logo.png`, losslessly optimized RGBA PNG, 2048 x 682; no cropping, resizing or artwork changes.

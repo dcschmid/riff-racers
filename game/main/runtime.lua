@@ -19,6 +19,7 @@ local scoring=require "game.core.scoring.events"
 local score=require "game.core.scoring.score"
 local racecraft=require "game.core.scoring.racecraft"
 local participants=require "game.core.race.participants"
+local offtrack=require "game.core.track.offtrack"
 local M={}
 local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
 function M.new(world,track,environment,options)
@@ -31,7 +32,7 @@ function M.new(world,track,environment,options)
     local session={world=world,track=track,env=environment,race=race_manager.new(track,count),
         karts={},ai={},profiles={},bus=events.new(),clock=clock.new(world.music),section="intro",
         debug=false,pad_cooldowns={},trigger_cooldowns={},routes={},
-        lane_cooldowns={},hazard_hits={},claims={},zone={},chain={},zone_state={},fall={},
+        lane_cooldowns={},hazard_hits={},claims={},zone={},chain={},zone_state={},fall={},offtrack={},
         feedback={text="",time=0}}
     session.entries=entries;session.difficulty=difficulty.get(options.difficulty);session.mode=options.mode or "solo"
     session.feedbacks={};session.banners={}
@@ -57,6 +58,7 @@ function M.new(world,track,environment,options)
         session.hazard_hits[i]={}
         session.zone_state[i]={}
         session.fall[i]=0
+        session.offtrack[i]=offtrack.new()
           session.chain[i]={count=0,time=-100}
           session.feedbacks[i]=i==1 and session.feedback or {text="",time=0}
     end
@@ -71,10 +73,12 @@ function M.new(world,track,environment,options)
 end
 function M.respawn(session,id)
     controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id]))
+    offtrack.reset(session.offtrack[id])
     session.routes[id].active=nil
     session.ai[id].route=nil
     events.emit(session.bus,"recovery",{driver_id=id})
 end
+local PUSH_LIMIT=1.5    -- metres a contact may move a kart between two steps and still count as the same movement
 local function separate_karts(session)
     for i=1,#session.karts-1 do
         for j=i+1,#session.karts do
@@ -121,6 +125,10 @@ function M.step(session,input,dt,autoplay,player_inputs)
             remix.step(session,i,dt)
         end
         local ax,az=kart.x,kart.z
+        -- A contact push (kart against kart, wall response, press) moves a kart between two steps, where no step looks. The segment of
+        -- a step therefore starts where the previous one ended, so a gate plane inside the push is still crossed and a bump on the
+        -- gate line cannot cost a whole lap. Moves beyond PUSH_LIMIT (respawn, placement) are never bridged: controller.reset clears the mark.
+        if kart.end_x and (kart.end_x-ax)^2+(kart.end_z-az)^2<=PUSH_LIMIT*PUSH_LIMIT then ax,az=kart.end_x,kart.end_z end
         kart.visual_steer=controls.steer
         local profile=session.profiles[i]
         zones.grip(session,i)
@@ -163,15 +171,17 @@ function M.step(session,input,dt,autoplay,player_inputs)
             gimmicks.collide(session,i)
             routes.step(session,i,ax,az,dt)
         end
-        race_manager.progress(race,i,ax,az,kart.x,kart.z)
+        race_manager.progress(race,i,ax,az,kart.x,kart.z,kart.y)
+        kart.end_x,kart.end_z=kart.x,kart.z
         if session.track.elevated and not race.drivers[i].finished then
             -- Grounded far below the road (terrain under an elevated run): recover after a short grace.
-            local node,along=query.nearest(session.track,kart.x,kart.z)
+            local node,along=query.nearest(session.track,kart.x,kart.z,kart.y)
             local below=kart.grounded and kart.y<query.height(session.track,node,along)-4
             session.fall[i]=below and session.fall[i]+dt or 0
             if session.fall[i]>1.2 then session.fall[i]=0; M.respawn(session,i) end
         end
         if not race.drivers[i].finished and (kart.y < -8 or (kart.stuck>tuning.recovery_timeout and (session.participants[i].type=="ai" or session.assists.auto_recovery))) then M.respawn(session,i) end
+        if not race.drivers[i].finished and offtrack.step(session.offtrack[i],session,i,dt) then offtrack.recover(session,i,M.respawn) end
     end
     separate_karts(session)
     race_manager.rank(race,session.karts)
@@ -184,7 +194,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
             session.zone[i]=zone
             local z=session.track.art_zones[zone]
             events.emit(session.bus,"section_enter",{driver_id=i,zone_id=z.id,name=z.name})
-            if session.participants[i].type=="human" and z.id~="pit" then
+            if session.participants[i].type=="human" and z.id~="pit" and not offtrack.notice(session,i) then
                 session.banners[i]={text=z.name,time=2.4};if i==1 then session.banner=session.banners[i] end
             end
         end

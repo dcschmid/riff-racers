@@ -10,8 +10,8 @@ local cues={
     {13,'significant_collision',{kind='kart',contact_id='fixture1',impact_speed=3}},
     {14,'significant_collision',{kind='kart',contact_id='fixture2',impact_speed=6}},
     {15,'significant_collision',{kind='kart',contact_id='fixture3',impact_speed=11}},
-    {18,'remix_activated'}, {20,'remix_ended'}, {22,'special_route_enter',{route_id='solo_bridge'}},
-    {24,'special_route_complete',{route_id='solo_bridge'}}}
+    {18,'remix_activated'}, {20,'remix_ended'}, {22,'special_route_enter',{route_id='backstage_cut'}},
+    {24,'special_route_complete',{route_id='backstage_cut'}}}
 function M.new() return {time=0,next=1} end
 function M.step(self,session,dt,state)
     self.time=self.time+dt

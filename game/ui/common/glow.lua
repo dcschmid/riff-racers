@@ -1,7 +1,7 @@
 -- Soft light textures generated once at runtime (no assets, no atlas/registry changes).
 -- Texels are premultiplied (rgb == alpha == falloff) so BLEND_ADD (ONE, ONE) gives soft halos, and
 -- texels on every texture edge are 0 because dynamic textures default to repeat wrapping.
-local M={ok={},names={glow="riff_glow",beam="riff_beam",ramp="riff_ramp",disc="riff_disc"}}
+local M={ok={},names={glow="riff_glow",beam="riff_beam",ramp="riff_ramp",disc="riff_disc",arc="riff_arc"}}
 local function smooth(x) x=math.max(0,math.min(1,x));return x*x*(3-2*x) end
 local shapes={
     -- radial falloff, bright centre
@@ -22,8 +22,14 @@ local shapes={
         local dx,dy=(x+.5)/w*2-1,(y+.5)/h*2-1
         return smooth((1-math.sqrt(dx*dx+dy*dy))*w/2)
     end,
+    -- Perspective racing curve: thin core plus a restrained halo; reused for floor accents.
+    arc=function(x,y,w,h)
+        local u,v=(x+.5)/w,(y+.5)/h
+        local d=math.abs(v-(.18+.65*(u-.35)^2))
+        return math.exp(-d*d*22000)*.8+math.exp(-d*d*550)*.16
+    end,
 }
-local sizes={glow={64,64},beam={32,64},ramp={128,2},disc={32,32}}
+local sizes={glow={64,64},beam={32,64},ramp={128,2},disc={32,32},arc={256,96}}
 local function guarded(kind) return kind~="ramp" end
 -- Returns width, height and the raw RGBA string for a texture kind.
 function M.build(kind)

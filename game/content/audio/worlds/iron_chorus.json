@@ -2,60 +2,63 @@
   "fade_seconds": 0.75,
   "global_layers": {
     "crowd_distant": 0.55,
-    "industrial_hum": 0.55
+    "industrial_hum": 0.5
   },
   "zones": {
-    "furnace": {
-      "furnace_steam": 0.8,
-      "machinery": 0.65
-    },
-    "jump": {
-      "furnace_steam": 0.3
-    },
-    "stage": {
+    "arena": {
       "crowd_stage": 1
     },
-    "mosh": {
-      "crowd_stage": 0.65
+    "canyon": {
+      "tunnel_rumble": 0.8,
+      "machinery": 0.15
     },
-    "tunnel": {
-      "tunnel_rumble": 1
+    "guitar": {
+      "crowd_stage": 0.4
     },
-    "maintenance": {
-      "machinery": 0.35
+    "forge": {
+      "furnace_steam": 0.8,
+      "machinery": 0.75
     },
-    "final_riff": {
-      "crowd_stage": 0.85
+    "backstage": {
+      "machinery": 0.35,
+      "crowd_stage": 0.3
+    },
+    "jump": {
+      "crowd_stage": 0.7
+    },
+    "finale": {
+      "crowd_stage": 0.9
+    },
+    "pit": {
+      "crowd_stage": 1
     }
   },
   "emitters": [
     {
-      "prefix": "furnace_bank",
+      "prefix": "forge_furnace",
       "sound": "machinery",
       "radius": 35,
       "gain": 0.65
     },
     {
-      "prefix": "stage_speaker",
-      "sound": "machinery",
-      "radius": 24,
-      "gain": 0.25
+      "prefix": "main_stage",
+      "sound": "crowd_stage",
+      "radius": 100,
+      "gain": 0.7
     }
   ],
   "accents": {
-    "furnace": [
+    "forge": [
       "steam_vent",
       "metal_clank"
     ],
-    "tunnel": [
+    "canyon": [
       "metal_clank"
     ],
-    "maintenance": [
+    "backstage": [
       "metal_clank"
     ]
   },
-  "metal_routes": [
-    "solo_bridge"
-  ],
+  "metal_routes": [],
   "bank": "iron_chorus"
 }

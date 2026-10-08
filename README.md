@@ -55,8 +55,8 @@ Face buttons are named by position (bottom = A / Cross). The Pause menu lists Co
 same table, and Settings (audio, Driving Assists) is reachable from both the main menu and Pause.
 Solo uses one gamepad and Co-op takes two. Defold's built-in mapping handles recognized controllers; real
 controller hardware still needs platform testing. Jumping occurs on the orange ramp;
-there is no manual hop binding. The magenta elevated Solo Route is optional and
-rewards clean traversal with Groove and an exit boost. Cyan chevrons are boost pads. Shoulder surfaces slow you.
+there is no manual hop binding. The Amp Cut and Backstage Cut corridors on Iron Chorus are optional shortcuts that
+reward a clean line with Groove and an exit boost. Cyan chevrons are boost pads. Shoulder surfaces slow you.
 
 ## Validation and smoke tests
 

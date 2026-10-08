@@ -12,7 +12,7 @@ end
 function M.valid(session,id)
     local d,k=session.race.drivers[id],session.karts[id]
     if not d or d.finished or session.race.phase~="racing" or session.race.paused then return false end
-    local node=query.nearest(session.track,k.x,k.z);local p=session.track.points[node]
+    local node=query.nearest(session.track,k.x,k.z,k.y);local p=session.track.points[node]
     local forward=k.vx*math.sin(p.yaw)+k.vz*math.cos(p.yaw)
     return d.valid_progress and forward>math.max(2,k.speed*.35)
 end

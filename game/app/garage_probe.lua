@@ -8,7 +8,7 @@ local rewards=require "game.core.progression.rewards"
 local records=require "game.core.progression.records"
 local challenges=require "game.core.progression.challenges"
 local M={}
-local BEST={difficulty="legendary_set",position=1,routes={solo_bridge=true},riff=7000,respawns=0,best_lap=50}
+local BEST={difficulty="legendary_set",position=1,routes={backstage_cut=true},riff=23000,respawns=0,best_lap=50}
 local function race(p,o)
     local r={track_id=o.track or "iron_chorus",difficulty=o.difficulty,player_position=o.position,total_time=100,best_lap=o.best_lap or 70,
         riff_score=o.riff or 1000,rating="x",assists={auto_recovery=true,track_guidance=true},telemetry={routes=o.routes or {},respawns=o.respawns or 9}}

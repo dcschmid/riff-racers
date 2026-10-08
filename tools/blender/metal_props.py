@@ -1,4 +1,4 @@
-"""Original Iron Chorus landmarks; static meshes, no prop physics."""
+"""Static landmark baking and modular barrier placement for the combined circuit; no prop physics."""
 import bpy, math
 from pathlib import Path
 from mathutils import Matrix
@@ -64,28 +64,6 @@ def modular_barriers(track,walls):
             pieces.append(piece)
     place_landmarks({},pieces)
     return True
-
-def concert_props(track,cube,cylinder,beam):
-    dark=(.08,.09,.13); steel=(.33,.38,.45); light=(.54,.59,.66)
-    orange=(1,.22,.035); amber=(1,.38,.055); cream=(.8,.83,.88)
-    warm_white=(1,.84,.62); violet=(.46,.24,1.0); led_off=(.055,.06,.10)
-    # The Main Stage is the authored main-stage.glb module placed from track.json landmarks.
-    # Gate pedestals ground the elevated Solo structures without decorating its deck.
-    for item in track.get('landmarks',[]):
-        if item.get('asset','').endswith('/solo-route-gate.glb'):
-            p=item['position']; yaw=item['yaw']
-            for sign in [-1,1]:
-                x=p['x']+math.cos(yaw)*sign*3.15; z=p['z']-math.sin(yaw)*sign*3.15
-                cube('solo-gate-pedestal',x,(p['y']-.1)/2,z,.88,p['y']+.1,1.28,steel,yaw)
-    # Service halls: readable large masses broken by a setback, sawtooth roof with lit
-    # clerestories, framed bays, a loading door, pipes, rooftop plant and stacks.
-    for n,hall in enumerate(track.get('skyline_compounds',[])):
-        service_hall(n,hall,cube,cylinder,beam,steel,light,amber)
-    # Finish marking remains authoritative at gate 1; no developer labels in normal play.
-    p=track['points'][0]
-    for i in range(12):
-        cube('finish-check',0,.03,p['z']-5.5+i,.8,.04,1,cream if i%2 else dark)
-    place_landmarks(track)
 
 def service_hall(n,hall,cube,cylinder,beam,steel,light,amber):
     """Service compound; local frame u along the facade, v toward the track (hall['yaw'] faces it)."""

@@ -71,6 +71,12 @@ before changing sandbox permissions.
 
 Do not grant broader Flatpak permissions unless a concrete failure shows they are required.
 
+The MCP is MCP for Blender (add-on `blender_mcp.py` on `localhost:9876`, server `uvx mcp-for-blender@2.1.9` started by the client); the add-on must be
+enabled in Blender and listen on loopback only (`ss -ltnp | grep 9876`). The server also accepts `BLENDER_HOST=127.0.0.1`. Nothing else may listen on
+9876 (the retired Blender Lab extension used the same port and is deleted; do not reinstall it). A connection error is not a Flatpak networking problem. The sandbox's `/tmp` is private:
+files exchanged with the MCP (`look` image paths, renders, exports) belong under `build/scratch/`, and the server's own capture files need `TMPDIR` set to a
+host folder in the client config (otherwise `look` fails on `/tmp/blender_look_*.png`). See `docs/blender-mcp.md` before changing anything.
+
 ## Diagnose permissions
 
 ```bash

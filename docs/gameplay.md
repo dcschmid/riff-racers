@@ -31,12 +31,12 @@ Gamepad uses triggers, stick, right shoulder, Start and D-pad controls. Keyboard
 verified through the input adapter and Linux runtime; physical gamepad testing remains.
 Tune `game/core/kart/tuning.lua`; keep track/world differences in their content files.
 
-The authored circuit is a 1.25 km, ten-section lap (Wall of Sound, Furnace Run, Blast Furnace
-Jump, Backstage Chicane, Solo Route, Main Stage, Mosh Pit Spiral, Amp Tunnel, Maintenance
-Shortcut, Final Riff) with sixteen checkpoints. Furnace pistons run on a readable 4-second
-cycle, the Amp Tunnel's boost lanes alternate on the beat, the Blast Furnace Jump offers a safe
-ramp and a risk ramp with a perfect-landing strip, and two shortcuts (the elevated Solo Route
-and the hidden Maintenance corridor) save time only when driven cleanly. The HUD names each
+The authored circuit is a 1.96 km, seven-section lap (a ring around the Main Stage, with the guitar bridge crossing over the canyon exit) (Festival Arena, Amp Canyon, Guitar Bridge,
+Steelworks, Backstage, Speaker Jump, Main Stage Finale) with seventeen checkpoints. The five
+Steelworks presses run on a readable eight-beat cycle with a lit telegraph, the Amp Canyon's boost
+lanes alternate on the beat, the Speaker Jump offers a safe ramp and a risk ramp with a
+perfect-landing strip, and two walled corridors (the small Amp Cut and the faster Backstage Cut)
+save time only when driven cleanly. The HUD names each
 section as you enter it. Groove rewards drifts, ramp landings, shortcuts and boost chains with
 per-lap, per-source budgets. Recovery (Backspace) returns to the latest respawn point behind
 you inside the current gate interval. See `worlds/iron-chorus.md` for exact numbers.

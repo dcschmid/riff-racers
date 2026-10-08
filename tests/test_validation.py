@@ -75,7 +75,8 @@ class ContentValidation(unittest.TestCase):
             with self.subTest(key=key):
                 track=copy.deepcopy(self.track); track['landmarks'][0][key]=value
                 self.assertTrue(any(message in e for e in validator.validate(track,self.registry)))
-        self.track['landmarks'][0]['collision_boxes'][0]['size']=[4.9,0,3]
+        # Iron Chorus V2 places no decorative physics, so attach a box to a landmark first.
+        self.track['landmarks'][0]['collision_boxes']=[{'id':'foot','position':{'x':0,'y':1,'z':0},'size':[4.9,0,3]}]
         self.assertTrue(any('collision box size' in e for e in validator.validate(self.track,self.registry)))
 
     def test_landmark_collision_rotation(self):
@@ -86,9 +87,29 @@ class ContentValidation(unittest.TestCase):
         self.assertEqual(id,'wall_foot')
         for actual,expected in zip((x,y,z,w,h,d),(11,6,17,5,6,7)):
             self.assertAlmostEqual(actual,expected)
+        # The generated collection carries one static body per landmark box, named landmark_<landmark>_<box>.
+        self.track['landmarks'][0]['collision_boxes']=[{'id':'stack','position':{'x':0,'y':1,'z':0},'size':[4,2,3]}]
         scene=validator.artifacts(self.track)[1]
-        for side in ('left','right'):
-            self.assertIn('landmark_wall_of_sound_'+side+'_stack',scene)
+        self.assertIn('landmark_'+self.track['landmarks'][0]['id']+'_stack',scene)
+
+    def test_backstage_cut_crates_are_real_obstacles_with_a_free_lane(self):
+        # The crates inside the Backstage Cut carry collision boxes, hug the corridor walls, leave a lane a kart can weave through
+        # and stay clear of the route line the AI follows.
+        route=next(r for r in self.track['shortcuts'] if r['id']=='backstage_cut')
+        crates=[l for l in self.track['landmarks'] if l['id'].startswith('cut_crate')]
+        self.assertGreaterEqual(len(crates),4)
+        pts=route['points']; a,b=pts[0],pts[-1]; dx,dz=b['x']-a['x'],b['z']-a['z']; length=math.hypot(dx,dz)
+        def lateral(x,z): return ((x-a['x'])*dz-(z-a['z'])*dx)/length          # signed distance from the corridor centre line
+        for crate in crates:
+            self.assertTrue(crate['collision_boxes'],crate['id'])
+            box=crate['collision_boxes'][0]; half=box['size'][2]/2
+            lat=abs(lateral(crate['position']['x'],crate['position']['z']))
+            self.assertLessEqual(lat+half,route['width']/2+.15,crate['id']+': inside the corridor')
+            self.assertGreaterEqual(route['width']/2+(lat-half),3.2,crate['id']+': a kart-wide lane stays free')
+            # The AI line passes the crate with at least a kart half width (1 m) plus margin between line and crate edge.
+            nearest=min(pts,key=lambda q:math.hypot(q['x']-crate['position']['x'],q['z']-crate['position']['z']))
+            gap=abs(lateral(nearest['x'],nearest['z'])-lateral(crate['position']['x'],crate['position']['z']))-half
+            self.assertGreaterEqual(gap,1.2,crate['id']+': the route line clears the crate')
 
     def test_landmark_source_fingerprint(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -100,13 +121,14 @@ class ContentValidation(unittest.TestCase):
 
     def test_production_art_content(self):
         self.track['art_zones'][0]['nodes']=[1,96]
-        self.track['skyline_compounds'][0]['height']=-1
+        # Iron Chorus V2 has no skyline ring; give the validator one compound to reject.
+        self.track['skyline_compounds']=[{'x':-85.0,'z':0.0,'width':18,'height':-1,'depth':12,'yaw':1.571}]
         self.track['visual_kit']['stage-truss']='assets/source/truss.glb'
         errors=validator.validate(self.track,self.registry)
         for message in ('cover the lap','skyline compound','visual kit asset'):
             self.assertTrue(any(message in e for e in errors))
 
-    def test_solo_gate_collision_clears_driving_surfaces(self):
+    def test_landmark_collision_clears_driving_surfaces(self):
         def axes(yaw): return [(math.cos(yaw),-math.sin(yaw)),(math.sin(yaw),math.cos(yaw))]
         def overlaps(a,b):
             ax,az,aw,ad,ay=a; bx,bz,bw,bd,by=b
@@ -116,10 +138,10 @@ class ContentValidation(unittest.TestCase):
                 br=sum(abs(vx*ux+vz*uz)*r for (vx,vz),r in zip(axes(by),(bw/2,bd/2)))
                 if gap>=ar+br: return False
             return True
-        surfaces=geometry(self.track)[0]+route_geometry(self.track)
+        main=geometry(self.track)[0]; surfaces=main+route_geometry(self.track)
         for name,x,y,z,w,h,d,yaw,pitch in landmark_geometry(self.track):
-            if not name.startswith('solo_production_gate_'): continue
-            for rx,ry,rz,rw,rh,rd,ra,rp in surfaces:
+            # The Backstage Cut crates stand in the corridor on purpose (see the obstacle test): they only keep off the main road.
+            for rx,ry,rz,rw,rh,rd,ra,rp in (main if name.startswith('cut_crate') else surfaces):
                 self.assertFalse(overlaps((x,z,w,d,yaw),(rx,rz,rw,rd,ra)),name)
 
     def test_music_palette_controls_use_section_and_remix(self):

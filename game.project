@@ -32,10 +32,10 @@ max_collision_object_count = 1536
 max_instances = 2048
 
 [resource]
-max_resources = 2048
+max_resources = 8192
 
 [model]
-max_count = 192
+max_count = 256
 
 [engine]
 fixed_update_frequency = 60

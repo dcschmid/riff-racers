@@ -133,6 +133,9 @@ def total_length(nodes):
     return sum(distance(nodes[i], nodes[(i + 1) % len(nodes)]) for i in range(len(nodes)))
 
 
+LEVEL_SEPARATION = 6.0       # road surfaces this far apart vertically do not count as overlapping
+
+
 def clearance_report(nodes, minimum, skip=20):
     """Smallest centre-line gap between nodes that are far apart along the lap."""
     n = len(nodes)
@@ -147,6 +150,8 @@ def clearance_report(nodes, minimum, skip=20):
             along = min(cumulative[j] - cumulative[i], lap - (cumulative[j] - cumulative[i]))
             if along < 60:
                 continue
+            if abs(nodes[i].get('y', 0) - nodes[j].get('y', 0)) >= LEVEL_SEPARATION:
+                continue                                # an overpass: the two roads are on different levels
             gap = distance(nodes[i], nodes[j]) - (nodes[i].get('width', 12) + nodes[j].get('width', 12)) / 2
             if gap < minimum:
                 worst.append((gap, i + 1, j + 1))

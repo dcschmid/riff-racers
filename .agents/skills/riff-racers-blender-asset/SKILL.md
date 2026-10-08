@@ -41,7 +41,7 @@ Do not rewrite the asset pipeline to depend on host-installed Blender Python pac
    Low-poly is a deliberate style, not aggressive polygon reduction. Use enough
    geometry for silhouette, anime faces, round wheels and deformation. Soft ranges
    never reject assets; report metrics and optimize after visual review.
-8. Use Blender automation and the Blender MCP when available, but keep the resulting `.blend` scene understandable to a human.
+8. Use MCP for Blender (server `blender`, read `docs/blender-mcp.md` first) when it is available, but keep the resulting `.blend` scene understandable to a human.
 9. Prefer a small number of reusable materials.
 10. Geometry should communicate shape; do not hide weak forms behind complex materials.
 11. Keep collision geometry simpler than visual geometry.
@@ -119,7 +119,7 @@ Before export:
 
 ### 5. Validate visually
 
-Whenever Blender MCP or local Blender rendering is available, create quick validation views:
+Whenever MCP for Blender or local Blender rendering is available, create quick validation views (`look` with `angles` gives an auto-framed multi-view sheet; `wireframe`/`xray` shading shows topology):
 - front
 - side
 - rear when relevant
@@ -199,16 +199,23 @@ Examples for Iron Chorus:
 
 ## Blender MCP behavior
 
-When a Blender MCP server is available:
-- inspect the current scene before modifying it
-- use the MCP to query objects, dimensions, transforms, materials, and collections
-- prefer deliberate scripted operations over hundreds of fragile UI-like actions
+The one Blender surface is MCP for Blender (`ahujasid/mcp-for-blender`, pinned 2.1.9; MCP server `blender`; add-on on `localhost:9876` in the
+Flatpak Blender). Setup, safe mode and traps: `docs/blender-mcp.md`. When the server is available:
+- start with `get_addon_status`, then `get_scene_info`; inspect the current scene before modifying it
+- query objects, dimensions, bounding boxes, transforms, triangle counts, materials and collections with small `execute_blender_code` calls
+- build and fix through `execute_blender_code`: deliberate bpy operations in the live session, not hundreds of fragile UI-like actions, and never
+  as script files in the repository, in `/tmp` or through headless `--python` probes (the asset rebuild pipeline is the only headless run)
+- check the result with `look` (multi-angle, camera, wireframe, rendered) and with measurements, not by eye alone
 - save the `.blend` after meaningful milestones
-- produce validation renders/screenshots when possible
-- do not execute unrelated shell/network operations through Blender
-- do not access sensitive files outside the project
+- do not execute unrelated shell/network operations through Blender and do not access sensitive files outside the project
+- `search_assets`, `import_asset` and `generate_3d` are listed but stay unused unless the owner asks for an external asset; such an asset is
+  registered with license and source checksum like any other third-party asset (rule 5). Leave the add-on's library/generator toggles off.
 
-The official Blender MCP can execute LLM-generated Python in Blender. Treat this as trusted-code execution: keep work inside the repository and avoid destructive filesystem operations.
+`execute_blender_code` runs LLM-generated Python in the live Blender. Treat this as trusted-code execution. The client configs set
+`BLENDER_MCP_SAFE_MODE=1`, which rejects `os`/`sys`/`subprocess`, `open`/`eval`/`exec`, handlers/timers and `wm.append`/`wm.link` while still
+allowing bpy/bmesh/mathutils, rendering, saving and glTF export; rewrite a rejected script with bpy/bmesh instead of switching safe mode off.
+Telemetry is off (`DISABLE_TELEMETRY=true`) and the add-on's telemetry consent stays off. Flatpak Blender cannot see `/tmp`: put renders and
+reference images under `build/scratch/`.
 
 ## AI handoff rules
 

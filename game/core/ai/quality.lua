@@ -4,10 +4,10 @@ local util=require "game.core.math"
 local config=require "game.content.foundation.ai"
 local M={parameters=config}
 -- Route-choice chance per route id. A route names the personality trait that drives it (`ai_trait`);
--- the two original Iron Chorus routes keep their implicit traits so existing track data is unchanged.
-local LEGACY_TRAITS={solo_bridge="shortcut_usage",maintenance_corridor="drift_skill"}
+-- the two Iron Chorus routes keep their implicit traits for callers that pass no track.
+local LEGACY_TRAITS={backstage_cut="shortcut_usage",amp_cut="drift_skill"}
 local function route_chances(track,p,skill)
-    if not track then return {solo_bridge=p.shortcut_usage*skill,maintenance_corridor=p.drift_skill*skill} end
+    if not track then return {backstage_cut=p.shortcut_usage*skill,amp_cut=p.drift_skill*skill} end
     local routes={}
     for _,r in ipairs(track.shortcuts or {}) do
         local trait=r.ai_trait or LEGACY_TRAITS[r.id]

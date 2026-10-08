@@ -55,7 +55,7 @@ def check(track, collider_count=None):
     count = len(points)
     if not count:
         return ['no racing line']
-    need(900 <= lap_length(points) <= 1500 if points else False, 'lap length outside the 900-1500 m design range')
+    need(900 <= lap_length(points) <= 2600 if points else False, 'lap length outside the 900-2600 m design range')
     # Respawns: ascending nodes, one at every gate, always inside their validated gate interval.
     spawns = track.get('respawns', [])
     nodes = [r.get('node', 0) for r in spawns]
@@ -202,7 +202,21 @@ def check_elevation(track, need):
     for pad in track.get('boost_pads', []):
         if 1 <= pad.get('node', 0) <= count and 'yaw' not in pad:
             need(abs(grades[pad['node'] - 1]) <= .05, f'{pad["id"]}: boost pads need a near-flat road')
-    # Plan-view separation: far-apart road stretches may not overlap (nearest/progress are 2D).
+    # Plan-view separation: far-apart road stretches may not overlap unless a declared overpass (track.crossings) separates the
+    # two levels by the deck clearance; the runtime matches karts to a level only inside those node ranges.
+    from tracklayout import DECK_THICKNESS, OVERPASS_CLEARANCE
+    crossings = track.get('crossings', [])
+    for c in crossings:
+        need(c.get('clearance', 0) >= OVERPASS_CLEARANCE, f'{c.get("id")}: overpass clearance below {OVERPASS_CLEARANCE} m')
+        for key in ('upper', 'lower'):
+            r = c.get(key, [])
+            need(len(r) == 2 and 1 <= r[0] <= r[1] <= count, f'{c.get("id")}: invalid {key} node range')
+
+    def separated(i, j):
+        hi, lo = (i, j) if points[i].get('y', 0) >= points[j].get('y', 0) else (j, i)
+        if points[hi].get('y', 0) - points[lo].get('y', 0) < OVERPASS_CLEARANCE + DECK_THICKNESS:
+            return False
+        return any(c['upper'][0] <= hi + 1 <= c['upper'][1] and c['lower'][0] <= lo + 1 <= c['lower'][1] for c in crossings)
     cumulative, run = [], 0.0
     for i in range(count):
         cumulative.append(run)
@@ -216,18 +230,14 @@ def check_elevation(track, need):
                 continue
             gap = math.hypot(points[i]['x'] - points[j]['x'], points[i]['z'] - points[j]['z'])
             need_gap = sum(points[k].get('width', track['width']) / 2 + points[k].get('shoulder', track['shoulder']) for k in (i, j)) + 1
-            if gap < need_gap and (worst is None or gap - need_gap < worst[0]):
+            if gap < need_gap and not separated(i, j) and (worst is None or gap - need_gap < worst[0]):
                 worst = (gap - need_gap, i + 1, j + 1)
-    need(worst is None, f'road levels overlap in plan view near nodes {worst[1] if worst else 0} and {worst[2] if worst else 0}')
+    need(worst is None, f'road levels overlap in plan view without a declared overpass near nodes {worst[1] if worst else 0} and {worst[2] if worst else 0}')
 
 
-def layout_sync(track, paths=None):
-    """The checked-in track must equal what its layout tool generates (Iron Chorus: layout.py;
-    every other track: tools/asset_import/tracks/<id>.py through tracklayout.py)."""
+def layout_sync(track, paths):
+    """The checked-in track must equal what its layout spec generates (tools/asset_import/tracks/<id>.py through tracklayout.py)."""
     import json
-    if paths is None or paths.legacy:
-        import layout
-        return [] if json.loads(json.dumps(layout.assemble())) == track else ['track.json is stale: run python3 tools/asset_import/layout.py --write, then ./tools/assets build']
     import tracklayout
     built, _ = tracklayout.assemble(paths.id)
     return [] if json.loads(json.dumps(built)) == track else [f'track.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets build --track {paths.id}']

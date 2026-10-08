@@ -16,7 +16,7 @@ Foundation JSON is editable; matching Lua is generated with `./tools/assets data
 | AI scaling | Prediction, braking, precision, consistency, mistakes, drift, earned boost and route decisions; identical physical limits and nominal target pace across modes | [ai-difficulty.md](ai-difficulty.md) |
 | AI personalities | Jax aggressive, Nova precise, Miles smooth/drift focused, Kira balanced, Ella conservative; one shared driver implementation | [ai-difficulty.md](ai-difficulty.md) |
 | Driving assists | Auto Recovery and Track Guidance independently saved; no progression penalty | [difficulty.md](difficulty.md) |
-| Iron Chorus challenges | Top 3, Solo Route, 6900 Riff Score, zero respawns, lap below 52 seconds; higher difficulty qualification retained | [challenges.md](challenges.md) |
+| Iron Chorus challenges | Top 3, Backstage Cut, 23300 Riff Score, zero respawns (an automatic off-track reset counts as a respawn), lap below 70 seconds; higher difficulty qualification retained | [challenges.md](challenges.md) |
 | Progression | Fans from completion, placement, style, bonuses and challenges; difficulty increases race earnings | [progression.md](progression.md) |
 | Rewards | Badge, titles, Encore paint and Headliner+ challenge trail; ownership schema supports future content types | [rewards.md](rewards.md) |
 | Save data | Canonical version-2 profile, version-1 migration, backup, pending writes, future-version protection, overall/difficulty records | [progression.md](progression.md) |
@@ -27,8 +27,11 @@ Foundation JSON is editable; matching Lua is generated with `./tools/assets data
 `./tools/validate` passes: 72 foundation assertions, existing gameplay/route/lap/
 roster/shell checks and 39 Python tests. Source/license hashes and generated content
 remain valid. `./tools/defold build` and archived builds in every engine wrapper pass.
-Actual-engine smoke passes with `--probe-timeout 420`; input-smoke and polish-smoke
-pass. The longer smoke timeout accommodates CPU software rendering.
+Iron Chorus V2 (2026-10-07): `./tools/validate` passes (134 Python tests, 266 Lua files,
+the registry-wide track test with 1175 assertions, 448 Iron Chorus assertions). Actual-engine
+smoke, input-smoke, polish-smoke, coop-smoke, menu-smoke and foundation-smoke pass; the smoke
+default timeout is now 600 s because a three-lap race on the 1.84 km track takes about 220 s of
+race clock, which software rendering runs at roughly half real time.
 
 The actual-engine matrix uses fixed seeds and real Bullet. Every entrant finished
 three ordered, validated laps; no recoveries were needed. `build/evidence/foundation/
@@ -37,22 +40,23 @@ not statistical difficulty guarantees. Compare fields with care because grids di
 
 | Difficulty | Entrants | Total time range (s) | Mean best lap (s) | Recoveries |
 | --- | ---: | ---: | ---: | ---: |
-| Warm-Up | 5 | 151.000–156.833 | 50.147 | 0 |
-| Opening Act | 6 | 145.250–152.833 | 47.719 | 0 |
-| Headliner | 8 | 137.400–152.000 | 46.386 | 0 |
-| Encore | 10 | 136.300–150.600 | 46.558 | 0 |
-| Legendary Set | 12 | 134.300–151.200 | 46.712 | 0 |
+| Warm-Up | 5 | 213.900–225.450 | 72.467 | 0 |
+| Opening Act | 6 | 197.400–214.283 | 67.211 | 0 |
+| Headliner | 8 | 193.083–203.800 | 65.029 | 0 |
+| Encore | 10 | 192.150–203.400 | 63.887 | 0 |
+| Legendary Set | 12 | 189.100–204.300 | 64.090 | 0 |
 
-Warm-Up used Maintenance; the other fields also completed Solo. Spawn pairs are at
+(Iron Chorus, 1836 m, 2026-10-07.) The AI fields used both shortcuts (Warm-Up: the Backstage Cut for all five drivers, Encore:
+the Amp Cut for all ten) and no driver needed a recovery. Spawn pairs are at
 least 2.8 m apart, exceed kart contact diameters, and pass static-road clearance checks.
 The 12-entrant runtime also fits the existing scene/effect budgets and extended shadow
 array. No additional physics engine or unearned boost was introduced.
 
-Fresh isolated player-kart bot laps measured the current 1246.483 m Iron Chorus:
-normal 50.77 / 49.73 / 50.95 s (1212 Riff Score), technical 45.27 / 43.80 / 45.73 s
-(9252 Riff Score), both with zero respawns. The technical bot completed Solo and
-Maintenance on all three laps. These measurements set Sound Barrier at 52 s and
-Keep the Groove at 6900 points. Rating thresholds are 0/1800/4000/7000/10500 and
+Fresh isolated player-kart bot laps measured the 1955 m Iron Chorus V4 (real Bullet, 2026-10-08):
+normal 79.02 / 77.98 / 78.00 s (852 Riff Score), expert 66.28 / 63.78 / 63.72 s
+(31138 Riff Score), both with zero respawns. The expert bot completed the Amp Cut on all three laps and the Backstage Cut
+on two. These measurements set Sound Barrier at 70 s (between the normal and the expert bot) and
+Keep the Groove at 23300 points (75 % of the expert score, rounded down to 100). The V3 values (1836 m, 66 s, 22300) are superseded. Rating thresholds are 0/1800/4000/7000/10500 and
 include position, style, selected bonuses and a capped track-pace component.
 See `build/evidence/lap-probe.json`; these were bots driving the player kart.
 

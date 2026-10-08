@@ -10,6 +10,7 @@ out vec4 out_fragColor;
 uniform fs_uniforms {
     mediump vec4 grid; mediump vec4 paint; mediump vec4 tint; mediump vec4 fog_color; mediump vec4 concert; mediump vec4 native_lighting;
     mediump vec4 color_grade; mediump vec4 toon; mediump vec4 toon_light;
+    mediump vec4 title_stage; // x: title blend, y: time, z: central LED display
     highp vec4 cam_world; mediump vec4 key_dir; mediump vec4 key_color; mediump vec4 shade_color;
     mediump vec4 fill_color; mediump vec4 haze_warm; mediump vec4 haze;
     highp vec4 pool_pos[6]; mediump vec4 pool_col[6];
@@ -21,6 +22,7 @@ uniform fs_uniforms {
 float code_band(float code, float center, float width) {
     return step(abs(code - center), width * .5);
 }
+#include "/game/ui/showcase/title_stage.glsl"
 void main() {
     vec3 albedo = var_color.rgb * tint.rgb;
     float code = var_color.a;
@@ -125,6 +127,7 @@ void main() {
     glow *= mix(1.0, 0.55 + 0.45 * smoothstep(0.45, 0.85, energy), amber);
     emissive = max(emissive, concert.z);
     color = mix(color, albedo * glow, emissive);
+    if (title_stage.x > .001) color = mix(color, title_lighting(color, albedo, n, v, emissive), title_stage.x);
 
     // Layered haze: denser near the ground, warm toward the painted festival glows.
     if (dist > haze.x) {
