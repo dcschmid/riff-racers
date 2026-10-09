@@ -3,7 +3,8 @@ fonts { name: "display" font: "/game/ui/fonts/hud_display.font" }
 fonts { name: "label" font: "/game/ui/fonts/hud_label.font" }
 textures { name: "previews" texture: "/game/ui/previews.atlas" }
 textures { name: "title_logo" texture: "/game/ui/title/logo.atlas" }
+textures { name: "coop_previews" texture: "/game/ui/coop/previews.atlas" }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
-max_nodes: 512
+max_nodes: 1024
 layers { name: "graphics" }

@@ -50,7 +50,7 @@ try:
     for _ in range(3):down()
     button(304,'pad_confirm');run.wait('SHELL_STATE HELP');time.sleep(1.3);shot('gamepad-controls');button(305,'pad_back');run.wait('SHELL_FOCUS PAUSE 4')
     down();button(304,'pad_confirm');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');time.sleep(.4);shot('gamepad-settings-paused')
-    press(3,16,-1,'menu_left');run.wait('SHELL_VOLUME master 0.9');press(3,16,1,'menu_right');run.wait('SHELL_VOLUME master 1.0')
+    press(3,16,-1,'menu_left');run.wait('SHELL_VOLUME master 0.95');press(3,16,1,'menu_right');run.wait('SHELL_VOLUME master 1.00')
     button(305,'pad_back');run.wait('SHELL_PAUSE PAUSE paused=true');run.wait('SHELL_FOCUS PAUSE 5')
     # RETRY asks first: B cancels. MAIN MENU is confirmed with D-pad right then A (NO is the default).
     for _ in range(3):press(3,17,-1,'menu_up')
@@ -64,18 +64,22 @@ try:
     button(304,'pad_confirm');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/')
     button(311,'pad_drift');run.wait('SHELL_CREDITS 2/');button(310,'pad_remix');run.wait('SHELL_CREDITS 1/')
     button(305,'pad_back');run.wait('SHELL_STATE MAIN_MENU')
-    # Garage: bumpers switch tabs (RB forward, LB back, wrapping through the three tabs), the D-pad reaches a locked reward and
-    # EQUIP, A on a locked reward is refused, B returns to the main menu.
+    # Garage uses the actual Linux joystick driver: bumpers, stick, Y, A/B.
     for _ in range(2):down()
     button(304,'pad_confirm');run.wait('SHELL_STATE GARAGE');run.wait('SHELL_GARAGE tab=kart')
-    button(311,'pad_drift');run.wait('SHELL_GARAGE tab=profile');button(311,'pad_drift');run.wait('SHELL_GARAGE tab=collection')
-    button(311,'pad_drift');run.wait('SHELL_GARAGE tab=kart');button(310,'pad_remix');run.wait('SHELL_GARAGE tab=collection')
+    for category in ('driver','accessories','effects','kart'):
+        button(311,'pad_drift');run.wait('SHELL_GARAGE tab='+category)
+    button(310,'pad_remix');run.wait('SHELL_GARAGE tab=effects')
     button(311,'pad_drift');run.wait('SHELL_GARAGE tab=kart')
+    button(308,'pad_recover');run.wait('SHELL_GARAGE_KART groove_machine')
     down();run.wait('SHELL_GARAGE tab=kart row=kart_color:iron_chorus_orange state=locked')
-    press(3,16,1,'menu_right');run.wait('SHELL_FOCUS GARAGE 8');time.sleep(1.4);shot('gamepad-garage-equip-focus')
-    press(3,16,-1,'menu_left');run.wait('SHELL_FOCUS GARAGE 5')
+    press(3,16,1,'menu_right');run.wait('SHELL_FOCUS GARAGE 11');time.sleep(1.4);shot('gamepad-garage-equip-focus')
+    press(3,16,-1,'menu_left');run.wait('SHELL_FOCUS GARAGE 6')
     button(304,'pad_confirm');time.sleep(.4)
     assert 'SHELL_GARAGE_EQUIP' not in run.log.read_text(),'a locked reward must not equip from the controller'
+    button(311,'pad_drift');run.wait('SHELL_GARAGE tab=driver')
+    press(3,1,32767,'pad_down');run.wait('SHELL_GARAGE tab=driver row=driver:ella_rune state=unlocked')
+    button(304,'pad_confirm');run.wait('SHELL_GARAGE_EQUIP driver:ella_rune')
     button(305,'pad_back');run.wait('SHELL_STATE MAIN_MENU')
     # Disconnect during a held stick: focus must stop repeating.
     pad.event(3,1,32767);run.wait('SHELL_FOCUS MAIN_MENU 2');pad.close()

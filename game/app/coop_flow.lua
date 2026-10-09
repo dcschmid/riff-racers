@@ -16,7 +16,7 @@ end
 function M.command(self,command,flow)
     -- coop_back is the same trip as coop_lobby, named separately only so it makes the Back sound (ui/common/commands.lua).
     if command=="coop_lobby" or command=="coop_back" then
-        if state.mode~="coop" or state.current=="MAIN_MENU" then devices.lobby() end
+        if state.mode~="coop" or state.current=="MAIN_MENU" then devices.lobby();state.lobby_input_kind=nil end
         state.mode="coop";state.tour_pending=nil;state.tour_run=nil;state.lobby_notice=nil;flow.showcase(self,"COOP_LOBBY")
     elseif command=="coop_select" then
         -- Back from a co-op Single Race setup: the joined devices stay as they are.

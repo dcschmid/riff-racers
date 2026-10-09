@@ -1,7 +1,7 @@
 name: "showcase_metal"
 instances { id: "camera" prototype: "/game/main/camera.go" }
 instances { id: "sky" prototype: "/game/content/environment/night-sky.go" }
-embedded_instances { id: "stage_controller" data: "components { id: \"stage\" component: \"/game/ui/showcase/stage.script\" }\ncomponents { id: \"spark_factory\" component: \"/game/core/feedback/spark.factory\" }" }
+instances { id: "stage_controller" prototype: "/game/ui/showcase/roster/garage_factories.go" }
 embedded_instances { id: "stage" data: "components { id: \"model\" component: \"/game/ui/showcase/stage.model\" }" position { x: 0 y: 0 z: 0 } }
 embedded_instances { id: "portal" data: "components { id: \"model\" component: \"/game/ui/showcase/portal.model\" }" position { x: 0 y: 0 z: 10 } }
 embedded_instances { id: "tower_left" data: "components { id: \"model\" component: \"/game/ui/showcase/tower_left.model\" }" position { x: -20 y: 0 z: 6 } }
@@ -10,38 +10,4 @@ embedded_instances { id: "screen" data: "components { id: \"model\" component: \
 embedded_instances { id: "sweep_left" data: "components { id: \"model\" component: \"/game/ui/showcase/sweep_left.model\" }" position { x: -12 y: 9 z: 5 } }
 embedded_instances { id: "sweep_right" data: "components { id: \"model\" component: \"/game/ui/showcase/sweep_right.model\" }" position { x: 12 y: 9 z: 5 } }
 embedded_instances { id: "smoke" data: "components { id: \"model\" component: \"/game/ui/showcase/smoke.model\" }" position { x: 8 y: 1 z: 14 } }
-embedded_instances {
-  id: "garage_kart"
-  children: "garage_driver"
-  children: "garage_wheel_1"
-  children: "garage_wheel_2"
-  children: "garage_wheel_3"
-  children: "garage_wheel_4"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/karts/riff-runner.model\"\n  position {\n    x: 0.0\n    y: -0.28\n    z: 0.0\n  }\n}\n"
-  position { x: 0.0 y: -200.0 z: 0.0 }
-}
-embedded_instances {
-  id: "garage_driver"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/drivers/mika-blaze.model\"\n}\n"
-  position { x: 0.0 y: 0.38 z: -0.12 }
-}
-embedded_instances {
-  id: "garage_wheel_1"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
-  position { x: -0.77 y: 0.075 z: 0.78 }
-}
-embedded_instances {
-  id: "garage_wheel_2"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
-  position { x: 0.77 y: 0.075 z: 0.78 }
-}
-embedded_instances {
-  id: "garage_wheel_3"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
-  position { x: -0.77 y: 0.075 z: -0.78 }
-}
-embedded_instances {
-  id: "garage_wheel_4"
-  data: "components {\n  id: \"model\"\n  component: \"/game/content/wheels/riff-runner-wheel.model\"\n}\n"
-  position { x: 0.77 y: 0.075 z: -0.78 }
-}
+embedded_instances { id: "garage_room" data: "components { id: \"model\" component: \"/game/ui/showcase/garage_room.model\" }" position { y: -200 } }

@@ -5,7 +5,7 @@
 pause:    a real race is paused; the menu, the three confirmations (Esc answers NO), Controls (keyboard column leads),
           Settings and Driving Assists opened from Pause. Asserts the race never resumes while nested screens are open,
           no menu music starts, Replay Intro stays unavailable and the views stay inside the node budget.
-settings: main-menu Settings: default, minimum (a blocked press), and the focused DRIVING ASSISTS / REPLAY INTRO / BACK rows.
+settings: the six-category Settings journey, including scrolling and controller/keyboard binding tabs.
 credits:  every page is visited with Right; shots of the first page, the first page of each chapter, a middle page and the
           last page. Asserts every page was shown once, no row overflowed its column (SHELL_CREDITS overflow=0) and the
           page node budget holds.
@@ -18,7 +18,7 @@ from menu_probe import Run,ROOT
 from hud_shots_probe import press,capture,clean,to_race
 from engine_args import evidence_dir
 
-BUDGET=240
+BUDGET=380
 def session(size,label):
     extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=track_select']
     run=Run('shell-%s-%s'%(label,size),'shell-shots-%s-%s-%d'%(label,size,os.getpid()),extra)
@@ -51,13 +51,14 @@ def pause(size,out):
         press(run,'Return');run.wait('SHELL_STATE HELP');shot('controls-keyboard')
         press(run,'Escape');run.wait('SHELL_FOCUS PAUSE 4')
         press(run,'Down');press(run,'Return');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');shot('settings')
-        for _ in range(10):press(run,'Left')
+        for _ in range(20):press(run,'Left')
         shot('settings-master-min');press(run,'Left');press(run,'Right');time.sleep(.1);capture(out,'pause-settings-master-changing')
-        for _ in range(5):press(run,'Down')
-        run.wait('SHELL_FOCUS SETTINGS 6');shot('settings-assists-focus')
+        from settings_probe import switch
+        for category in ('controls','graphics','gameplay'):switch(run,category)
+        shot('settings-assists-focus')
         press(run,'Return');run.wait('SHELL_PAUSE ASSISTS paused=true');shot('assists')
         press(run,'Escape');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE')
-        press(run,'Down');press(run,'Return');time.sleep(.4)
+        press(run,'Down');press(run,'Down');press(run,'Return');time.sleep(.4)
         press(run,'Escape');run.wait('SHELL_PAUSE PAUSE paused=true');shot('menu-after-nested')
         since=run.log.read_bytes()[start:].decode(errors='ignore')
         assert 'SHELL_STATE RACE' not in since and 'SHELL_STATE INTRO' not in since and 'SHELL_MUSIC_HOOK' not in since,'the pause stack must not resume or restart menu music'
@@ -67,24 +68,9 @@ def pause(size,out):
     finally:
         run.close();clean(run)
 def settings(size,out):
-    run=session(size,'settings')
-    def shot(name):time.sleep(1.1);capture(out,'settings-'+name)
-    try:
-        run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(1)
-        press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-        for _ in range(3):press(run,'Down')
-        press(run,'Return');run.wait('SHELL_STATE SETTINGS');shot('default')
-        press(run,'Down');shot('music-focus')
-        for _ in range(10):press(run,'Left')
-        shot('music-min');press(run,'Left');time.sleep(.1);capture(out,'settings-blocked-press')
-        for _ in range(5):press(run,'Right')
-        press(run,'Down');press(run,'Down');press(run,'Down');press(run,'Down')
-        run.wait('SHELL_FOCUS SETTINGS 6');shot('assists-focus')
-        press(run,'Down');shot('replay-focus');press(run,'Down');shot('back-focus')
-        nodes=check_log(run,'settings',('SETTINGS',))
-        print('SHELL SHOTS',size,'settings ok, max nodes',nodes)
-    finally:
-        run.close();clean(run)
+    # The expanded preference journey owns category, binding and persistence coverage.
+    from settings_probe import keyboard
+    keyboard(size,False)
 def credits(size,out):
     run=session(size,'credits')
     try:

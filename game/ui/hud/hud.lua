@@ -59,6 +59,8 @@ end
 function M.step(h,session,ctx)
     local f=frame.get()
     if f.rev~=h.rev then relayout(h,f) end
+    local scale=require("game.core.preferences.runtime").get("accessibility.hud_scale")/100
+    for _,group in pairs(h.groups) do ui.gscale(group,scale) end
     ctx.resumed=h.resume
     local before=h.model.session
     local v=model.step(h.model,session,ctx)

@@ -30,6 +30,18 @@ function M.sanitize(data)
         records=nested(data.records),discoveries=nested(data.discoveries),awarded=nested(data.awarded,"boolean"),
         seen_rewards=nested(data.seen_rewards,"boolean")}
     for id,value in pairs(map(data.equipped)) do if type(id)=="string" and type(value)=="string" then p.equipped[id]=value end end
+    p.preferences=require("game.core.preferences.schema").sanitize(data)
+    p.garage_loadouts={}
+    for id,look in pairs(nested(data.garage_loadouts)) do
+        local clean={};for kind,value in pairs(look) do if type(kind)=="string" and type(value)=="string" then clean[kind]=value end end
+        p.garage_loadouts[id]=clean
+    end
+    -- Additive migration: old equipped IDs are retained and become the selected kart's loadout.
+    if type(data.garage_loadouts)~="table" then
+        local look={};for _,kind in ipairs({"kart_color","cosmetic_trail","wheel_style","boost_effect"}) do look[kind]=p.equipped[kind] end
+        local roster=require "game.content.racers";local id=p.equipped.kart
+        p.garage_loadouts[id and roster.karts[id] and id or roster.entries[1].kart]=look
+    end
     for id,value in pairs(p.unlocks) do p.unlocks[id]=nested(value,"boolean") end
     -- A save from before the Garage tracked what was seen counts everything it already owns as seen (no NEW flood).
     if type(data.seen_rewards)~="table" then

@@ -52,6 +52,13 @@ end
 function M.requirements(profile,reward)
     local c,list=reward.condition or {},{}
     local track,min=c.track,difficulty.index(c.min_difficulty or "")
+    if c.world then
+        local catalog=require "game.content.catalog"
+        local campaign=require "game.core.progression.campaign"
+        local summary=campaign.summary(profile,catalog.track_ids(c.world),c.world)
+        local earned=c.world_perfect and summary.perfect or (not c.world_perfect and summary.complete)
+        list[#list+1]={kind="world",world=c.world,perfect=c.world_perfect,met=earned==true}
+    end
     if c.fans then list[#list+1]={kind="fans",current=profile.fans or 0,target=c.fans,met=(profile.fans or 0)>=c.fans} end
     if c.challenge and track then
         local items=M.challenges(profile,track,0)

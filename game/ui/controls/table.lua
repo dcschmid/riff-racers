@@ -26,7 +26,7 @@ function M.column(self,device)
     view.box(self,x+M.w/2,M.top-1.5,M.w,3,self.accent)
     local title=view.text(self,x+20,M.head_y,model.COLUMN_TITLE[device],16,self.accent)
     local chip=widgets.chip(self,x+32+view.text_width(title),M.head_y,"IN USE",self.accent)
-    for i,row in ipairs(model.ROWS) do glyphs.row(self,x+20,M.row_y-(i-1)*M.row_pitch,row[device]) end
+    for i,row in ipairs(model.rows(require("game.app.state").settings)) do glyphs.row(self,x+20,M.row_y-(i-1)*M.row_pitch,row[device]) end
     if device=="gamepad" then view.text(self,x+20,M.bottom+14,model.LEGEND,13,view.muted) end
     self.into=nil
     layer.chip=chip

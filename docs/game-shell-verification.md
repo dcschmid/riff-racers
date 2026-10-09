@@ -4,6 +4,11 @@ See [foundation-verification.md](foundation-verification.md) for the current dif
 setup, full results flow, Garage, persistent progression and additional engine checks.
 The earlier thin finish overlay and Coming Soon Garage notes below are superseded.
 
+The six-category Settings redesign and expansion (2026-10-09), its native input,
+persistence and graphics checks, and platform limitations are recorded in
+[settings.md](settings.md). That report supersedes the historical Settings scope,
+10% stepping and fixed controller deadzone notes below.
+
 Verified on 2026-10-03 with Defold 1.13.2, Linux x86_64, Bullet and native OpenGL
 under private Xvfb displays. Screenshots are actual engine output. Build/evidence
 files are ignored artifacts; regenerate them with the commands below.

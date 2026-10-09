@@ -1,78 +1,61 @@
--- Track stage: the selected track's identity, intensity meter, status panel (locked / unlocked /
--- completed with best finish and trophy), a framed preview and the rail of all tracks in the world.
+-- Track identity, intensity and campaign status share the same setup surfaces.
 local view=require "game.ui.common.view"
 local widgets=require "game.ui.common.widgets"
 local icons=require "game.ui.common.icons"
-local motion=require "game.ui.common.motion"
 local rail=require "game.ui.track_select.rail"
+local skin=require "game.ui.common.setup.skin"
+local T=require "game.ui.common.setup.tokens"
 local L=require "game.ui.track_select.layout"
 local soundtrack=require "game.content.audio.music"
 local M={}
-local INK={.035,.045,.09,1}
-local function tone(self,row)
-    if row.locked then return L.slate end
-    return row.status=="completed" and view.accent or self.accent
-end
--- Left column (built inside the sliding content group).
 function M.build(self,m)
-    local row=m.row;local track=row.track
-    view.header(self,string.format("02 / SELECT TRACK    -    TRACK %02d OF %02d",m.index,#m.tracks),string.upper(track.name))
+    local row,track=m.row,m.row.track
+    skin.header(self,string.format("02 / SELECT TRACK   -   TRACK %02d OF %02d",m.index,#m.tracks),string.upper(track.name))
     local master=soundtrack.masters[track.music_id]
-    view.text(self,L.col,534,string.upper(master and master.subgenre or m.world.config.name),22,self.accent)
-    view.text(self,L.col,508,track.laps.." LAPS",22,row.locked and L.dim or view.white)
-    view.text(self,L.col,474,"TRACK INTENSITY",16,view.muted)
-    self.meter=widgets.meter(self,L.col,428,track.difficulty,5,row.locked and L.slate or self.accent)
-    view.text(self,L.col+5*34+8,447,track.difficulty.." / 5",20,row.locked and L.dim or view.white)
-    for i,line in ipairs(widgets.wrap(track.description,34)) do
-        view.text(self,L.col,400-(i-1)*24,line,20,row.locked and L.dim or L.bright)
+    skin.display(self,L.col,541,string.upper(master and master.subgenre or m.world.config.name),23,T.orange,445)
+    skin.text(self,L.col,513,track.laps.." LAPS",20,T.white)
+    skin.panel(self,L.col,382,L.panel_w,212)
+    local x=L.col+22
+    skin.display(self,x,465,"TRACK INTENSITY",18,T.cyan)
+    self.meter=widgets.meter(self,x,408,track.difficulty,5,row.locked and T.muted or T.orange)
+    skin.display(self,x+184,425,track.difficulty.." / 5",29,T.white)
+    view.box(self,L.col+L.panel_w/2,394,L.panel_w-44,1,{.14,.24,.45,.65})
+    for i,line in ipairs(widgets.wrap(track.description,38)) do
+        skin.text(self,x,372-(i-1)*22,line,18,T.pale)
     end
-    -- Status panel: one glance answers "can I race it, what did I earn, what do I do next".
-    local c=tone(self,row)
-    widgets.panel(self,L.col,256,L.panel_w,100)
-    view.box(self,L.col+3,256,6,100,c)
-    self.shines={}
-    local icon
-    if row.locked then icon=icons.lock(self,L.col+48,256,50,L.slate)
-    else icon=icons.trophy(self,L.col+48,256,56,row.trophy) end
-    if icon.shine then self.shines[1]=icon.shine end
-    view.text(self,L.col+90,286,row.label,22,c)
-    local lines=row.locked and widgets.wrap(row.detail,32) or {row.detail}
-    for _,l in ipairs(row.locked and {} or widgets.wrap(row.next_step,32)) do lines[#lines+1]=l end
-    for i,l in ipairs(lines) do
-        view.text(self,L.col+90,262-(i-1)*21,l,16,(row.locked or i>1) and (row.locked and L.bright or L.dim) or view.white)
-    end
-    self.panel_icon=icon
-    if row.locked then view.button(self,L.col,158,335,"LOCKED","start_race",{disabled=true})
-    else view.button(self,L.col,158,335,"RACE SETUP","start_race") end
-    view.button(self,L.col,92,335,"CHANGE WORLD","change_world")
+    skin.panel(self,L.col,238,L.panel_w,82)
+    if row.locked then icons.lock(self,L.col+44,238,42,T.muted)
+    else icons.trophy(self,L.col+44,238,50,row.trophy) end
+    local c=row.locked and T.muted or row.status=="completed" and T.cyan or T.orange
+    skin.display(self,L.col+84,259,row.label,23,c)
+    local lines=row.locked and widgets.wrap(row.detail,36) or {row.detail,row.next_step}
+    for i,line in ipairs(lines) do if i<=2 then
+        skin.text(self,L.col+84,236-(i-1)*20,line,15,i==1 and T.white or T.muted,L.panel_w-103)
+    end end
+    skin.button(self,L.col,167,L.panel_w,row.locked and "LOCKED" or "RACE SETUP","start_race",{primary=not row.locked,disabled=row.locked})
+    skin.button(self,L.col,105,L.panel_w,"CHANGE WORLD","change_world")
 end
--- Right column (built inside the card group).
 function M.build_card(self,m)
     local c,row=L.card,m.row
-    local card=widgets.card(self,c.x,c.y,c.w,c.h,row.track.texture,self.accent);self.card=card
+    self.card=skin.card(self,c,row.track.texture)
     if row.locked then
-        widgets.dim_card(self,card,{.4,.45,.58},.6)
-        icons.lock(self,c.x,c.y+16,110,L.slate)
-        view.text(self,c.x,c.y-62,"LOCKED",30,view.white,true)
-        view.text(self,c.x,c.y-92,row.detail,18,L.bright,true)
+        widgets.dim_card(self,self.card,{.55,.60,.72},.58)
+        icons.lock(self,c.x,c.y+25,85,T.pale)
+        skin.display(self,c.x-60,c.y-44,"LOCKED",30,T.white)
+        local label=skin.text(self,c.x,c.y-77,row.detail,17,T.pale,c.w-52)
+        gui.set_pivot(label,gui.PIVOT_CENTER)
     end
-    local t=tone(self,row)
-    widgets.chip(self,c.x-c.w/2+18,c.y+c.h/2-24,row.label,row.locked and {.16,.2,.3,1} or {t[1],t[2],t[3],1},row.locked and view.white or INK)
+    widgets.chip(self,c.x-c.w/2+20,c.y+c.h/2-27,row.label,row.locked and {.15,.20,.30,1} or row.status=="completed" and T.cyan or T.orange,row.locked and T.pale or T.ink)
     if row.trophy then
-        view.box(self,c.x+c.w/2-62,c.y-c.h/2+62,92,92,{.02,.03,.07,.68})
-        local icon=icons.trophy(self,c.x+c.w/2-62,c.y-c.h/2+62,70,row.trophy)
-        if icon.shine then self.shines[#self.shines+1]=icon.shine end
+        skin.panel(self,c.x+c.w/2-100,c.y-c.h/2+55,84,84)
+        icons.trophy(self,c.x+c.w/2-58,c.y-c.h/2+55,66,row.trophy)
     end
-    if self.carry.new_id==row.track.id then widgets.chip(self,c.x+c.w/2-76,c.y+c.h/2-24,"NEW",{self.accent[1],self.accent[2],self.accent[3],1}) end
-    self.chevrons=widgets.chevrons(self,c.x,c.y,c.w/2+46,#m.tracks>1,self.accent)
+    if self.carry.new_id==row.track.id then widgets.chip(self,c.x+c.w/2-75,c.y+c.h/2-27,"NEW",T.orange) end
+    self.chevrons=skin.chevrons(self,c,#m.tracks>1)
     self.rail=rail.build(self,m,c.x,L.rail_y,L.rail_w,m.index,self.carry.new_id)
 end
-function M.update(self,e,T)
+function M.update(self,e,Tm)
     widgets.meter_set(self.meter,e)
-    local a=self.accent
-    gui.set_color(self.card.glow,vmath.vector4(a[1],a[2],a[3],.1+.07*motion.pulse(T,.35)))
-    rail.update(self.rail,e,T,self.prev_index)
-    widgets.chevrons_update(self.chevrons,T)
-    for i,node in ipairs(self.shines) do gui.set_color(node,vmath.vector4(1,1,1,.2+.4*motion.pulse(T,.45,i*1.3))) end
+    rail.update(self.rail,e,Tm,self.prev_index)
 end
 return M

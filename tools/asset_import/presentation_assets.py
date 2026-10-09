@@ -30,7 +30,7 @@ def artifacts(root=ROOT):
         result[stem+'.go']=go
         result[stem+'.factory']='prototype: '+json.dumps('/'+stem+'.go')+'\n'
         # Sky models belong to one track (default: the legacy circuit) so a race collection loads only its own cubemap.
-        components.append((item.get('sky') and item.get('track','iron_chorus'),'components { id: '+json.dumps(item['factory'])+' component: '+json.dumps('/'+stem+'.factory')+' }\n'))
+        components.append((item.get('track') or (item.get('sky') and 'iron_chorus'),'components { id: '+json.dumps(item['factory'])+' component: '+json.dumps('/'+stem+'.factory')+' }\n'))
     import track_paths
     race_tracks=track_paths.tracks(root)
     for paths in race_tracks:

@@ -34,6 +34,7 @@ end
 function M.handle(self,id,action,flow,dispatch)
     local device,event=devices.handle(id,action)
     if event then
+        if event=="disconnected" and state.settings_binding then state.settings_binding=nil;if state.settings_ui then state.settings_ui.dialog=nil end end
         navigation.event(self.nav,id,action)
         state.revision=state.revision+1
         state.controller_error=nil
@@ -49,9 +50,13 @@ function M.handle(self,id,action,flow,dispatch)
         return true
     end
     if action.pressed then self.last_device=device end
+    local fresh=navigation.press(self.nav,id,action,confirm[id] and "confirm" or back[id] and "back")
     local slot=devices.slot_for(device)
     if state.current=="COOP_LOBBY" then
-        if action.pressed then lobby(self,flow,device,slot,id);state.revision=state.revision+1 end
+        if fresh then
+            state.lobby_input_kind=device.index~=nil and "gamepad" or "keyboard"
+            lobby(self,flow,device,slot,id);state.revision=state.revision+1
+        end
         return true
     end
     -- Co-op Select is a shared menu, but a controller that never joined cannot drive it; it can only reclaim a lost slot.
@@ -76,6 +81,19 @@ function M.handle(self,id,action,flow,dispatch)
     end
     -- The pause owner's device alone drives Pause, Controls, Settings and Driving Assists while the race is paused.
     if state.pause_ui and self.pause_owner and device.id~=self.pause_owner then return true end
+    if state.current=="SETTINGS" and state.settings_binding then
+        navigation.clear(self.nav)
+        if action.pressed then
+            if id==hash("back") or id==hash("pad_start") then dispatch(self,"back",action)
+            elseif id==hash("click") then dispatch(self,"confirm",action)
+            else
+                local sources=require "game.core.kart.input_preferences"
+                local source=sources.physical[id] or sources.buttons[id]
+                if source then dispatch(self,"binding:"..source,action) end
+            end
+        end
+        return true
+    end
     -- Start resumes through the Pause screen so its short fade plays (a dialog treats it as NO).
     if state.current=="PAUSE" and action.pressed and id==hash("pad_start") then
         navigation.event(self.nav,id,action);dispatch(self,"resume",action);return true
@@ -92,7 +110,9 @@ function M.handle(self,id,action,flow,dispatch)
         return true
     end
       if action.pressed and id==hash("debug") and require("game.core.build_info").is_development() then state.debug=not state.debug;state.revision=state.revision+1;return true end
-    self.nav.paging=state.current=="CREDITS" or state.current=="GARAGE"
+    self.nav.paging=state.current=="CREDITS" or state.current=="SETTINGS"
+    self.nav.settings=state.current=="SETTINGS"
+    self.nav.garage=state.current=="GARAGE"
     local name=navigation.event(self.nav,id,action)
     dispatch(self,name,action)
     return true

@@ -17,9 +17,9 @@ samples = 4
 
 [input]
 game_binding = /game/main/controls.input_bindingc
-gamepads = /builtins/input/default.gamepadsc
+gamepads = /game/main/gamepads.gamepadsc
 gamepad_database = /builtins/input/gamecontrollerdb.txt
-gamepad_deadzone = 0.2
+gamepad_deadzone = 0.0
 
 [physics]
 type = 3D

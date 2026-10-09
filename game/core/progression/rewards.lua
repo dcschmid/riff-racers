@@ -20,6 +20,7 @@ function M.unlock(result,profile)
                 if ((profile.challenge_difficulties[result.track_id] or {})[ch.id] or 0)<tier then valid=false end
             end
         end
+        if c.world and not progress.met(profile,r) then valid=false end
         profile.unlocks[r.type]=profile.unlocks[r.type] or {}
         if valid and not profile.unlocks[r.type][r.unlock_id] then
             profile.unlocks[r.type][r.unlock_id]=true;unlocked[#unlocked+1]=r

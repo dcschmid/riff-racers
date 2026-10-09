@@ -10,6 +10,9 @@ local difficulty=require "game.core.race.difficulty"
 local tracks=require "game.content.foundation.tracks"
 local model=require "game.ui.garage.model"
 local copy=require "game.ui.garage.copy"
+local garage=require "game.core.progression.garage"
+local campaign=require "game.core.progression.campaign"
+local catalog=require "game.content.catalog"
 local count=0
 local function check(ok,message) count=count+1;assert(ok,message) end
 local function ids(list) local out={};for _,r in ipairs(list) do out[#out+1]=r.id end;table.sort(out);return table.concat(out,",") end
@@ -23,6 +26,7 @@ local function race(p,o)
         telemetry={routes=o.routes or {},respawns=o.respawns or 9}}
     r.challenges_completed,r.challenge_qualifying=challenges.evaluate(r,p)
     challenges.apply(r,p);records.apply(p,r);p.fans=p.fans+(o.fans or 0)
+    campaign.apply(p,r,catalog.track_ids("metal"),"metal")
     return r
 end
 local function commit_unlocks(script)
@@ -86,86 +90,83 @@ check(rewards.mark_seen(explicit,rewards.data[1]) and not rewards.mark_seen(expl
 local round=profile.sanitize(explicit);check(round.seen_rewards.first_fans_badge and profile.sanitize(round).seen_rewards.first_fans_badge,"seen_rewards round trip")
 local migrated=profile.sanitize(profile.sanitize({fans=3}));check(next(migrated.seen_rewards)==nil,"a fresh profile has an empty seen list")
 
--- Fresh profile: defaults are equipped, everything else shows what to do, and the Fans goal is visible.
+-- Real collections: defaults and existing roster access are counted, locked cosmetics are previewable.
 local m=model.build(fresh)
-check(m.fresh and m.owned==0 and m.total==5 and m.fans==0 and #m.tabs==3 and m.tab=="kart","fresh header numbers")
-check(#m.rows==4 and m.rows[1].default and m.rows[1].equipped and m.rows[1].name=="Factory Paint" and m.rows[1].state=="equipped","default paint is equipped")
-check(m.rows[3].default and m.rows[3].equipped and m.rows[3].name=="Standard Sparks","default trail is equipped")
+local n,owned=0,0
+for _,t in ipairs(m.tiles) do n=n+t.total;owned=owned+t.owned end
+check(#m.tabs==4 and #m.tiles==#garage.slots and m.total==n and m.owned==owned,"catalog drives all totals")
+check(m.rows[1].default and m.rows[1].equipped and m.rows[1].name=="Factory Paint","factory default")
 local orange=row_of(m,ORANGE)
-check(orange.state=="locked" and not orange.can_equip and orange.kind_label=="KART COLOR" and orange.blurb:find("orange"),"orange is a locked kart color with a description")
-check(orange.requirements[1].text=="Finish Iron Chorus on Encore or higher" and orange.progress.text=="Not finished yet","orange requirement and progress")
-check(orange.effect:find("kart body") and orange.effect:find("every race") and m.helper:find("do not change kart performance"),"where it is used and the no-performance promise")
-local head=model.header(m)
-check(head.fans=="0" and head.rewards=="0 / 5","fresh header: Fans and rewards owned / total")
-check(model.header({fans=1503,owned=3,total=5}).fans=="1,503" and model.header({fans=1503,owned=3,total=5}).rewards=="3 / 5","the header formats Fans with a thousands separator and rewards as owned / total")
-check(model.header({fans=1234567,owned=5,total=5}).fans=="1,234,567","millions get separators too")
-local where={};for _,kind in ipairs({"kart_color","cosmetic_trail","title","badge"}) do where[kind]=copy.KIND[kind].effect end
-check(where.kart_color:find("Garage") and where.cosmetic_trail:find("boost sparks") and where.title:find("main menu") and where.badge:find("Player Card"),"every reward kind says where it is used")
-local trail=row_of(m,CYAN);local tr=trail.requirements[1]
-check(trail.kind_label=="COSMETIC TRAIL" and tr.text=="Complete every Iron Chorus challenge on Headliner or higher" and #tr.items==#tracks.iron_chorus.challenges
-    and tr.progress.text=="0 / 5 challenges" and trail.effect:find("boost sparks"),"trail requirement lists the real challenges")
-check(m.milestone and m.milestone.target==500 and m.milestone.current==0 and m.milestone.fraction==0 and m.milestone.name=="Rising Fan" and m.milestone.kind_label=="BADGE","next Fan milestone")
-check(m.fans_info:find("Higher difficulty") and copy.FRESH:find("Race to earn Fans"),"Fans explanation and fresh-profile line")
-local pm=model.build(fresh,{tab="profile"})
-check(#pm.rows==5 and pm.rows[1].name=="No Title" and pm.rows[1].equipped and pm.rows[4].name=="No Badge","profile defaults")
-check(row_of(pm,HEADLINER).requirements[1].text=="Complete the Iron Chorus challenge: First Headliner" and row_of(pm,HEADLINER).requirements[1].detail,"title requirement uses the real challenge")
-check(row_of(pm,LEGEND).requirements[1].text=="Win Iron Chorus on Legendary Set" and row_of(pm,LEGEND).progress.text=="Not raced on Legendary Set yet","legendary requirement")
-check(row_of(pm,BADGE).progress.text=="0 / 500 Fans" and row_of(pm,BADGE).progress.fraction==0,"badge Fans progress")
+check(orange.state=="locked" and not orange.can_equip and orange.preview.paint,"locked paint still previews")
+check(orange.requirements[1].text=="Finish Iron Chorus on Encore or higher","legacy Orange requirement unchanged")
+check(model.equip(fresh,orange)=="locked" and not fresh.equipped.kart_color,"locked preview never persists")
+check(m.milestone.target==500 and m.milestone.name=="Rising Fan","original first Fans reward preserved")
+local md=model.build(fresh,{tab="driver"})
+check(#md.rows==#garage.roster("driver") and md.rows[1].equipped,"all existing drivers retained")
+for _,r in ipairs(md.rows) do check(r.owned and r.roster_id,"starter drivers were not retroactively locked") end
+local mk=model.build(fresh,{tab="kart",slot="kart"})
+for _,r in ipairs(mk.rows) do check(r.owned and r.preview.kart==r.roster_id,"all real karts have preview IDs") end
+local trail=row_of(model.build(fresh,{tab="effects"}),CYAN)
+check(trail.requirements[1].text=="Complete every Iron Chorus challenge on Headliner or higher" and #trail.requirements[1].items==#tracks.iron_chorus.challenges,"legacy trail challenge rule stays exact")
+check(trail.preview.effect and not m.rows[1].preview.effect,"effect previews run only for effect slots")
 
--- Mid progress: Fans progress, a derived unlock (no stored entry yet) and equip/preview/NEW.
-local mid=profile.sanitize({fans=340});race(mid,{difficulty="encore",position=8})
+-- Fans now offer a visible goal above the supplied 9,515 profile.
+local mid=profile.sanitize({fans=9515});rewards.sync(mid)
 local mm=model.build(mid)
-check(mm.milestone.fraction==.68 and mm.milestone.current==340 and mm.fans==340,"Fan milestone progress")
-orange=row_of(mm,ORANGE)
-check(orange.owned and orange.state=="unlocked" and orange.can_equip and orange.requirements[1].met and mm.owned==1 and not mm.fresh,"a profile that already qualifies shows unlocked")
-check(row_of(mm,ORANGE).preview.paint and orange.preview.paint[1]==1 and orange.preview.trail==nil,"selecting the color previews it on the kart")
-check(model.equip(mid,orange)=="equipped" and mid.equipped.kart_color=="iron_chorus_orange" and rewards.stored(mid,rewards.data[3]),"equip stores the derived unlock and the choice")
-mm=model.build(mid);check(row_of(mm,ORANGE).state=="equipped" and row_of(mm,ORANGE).equipped and not row_of(mm,ORANGE).can_equip and not mm.rows[1].equipped,"orange is marked equipped")
-check(model.equip(mid,row_of(mm,ORANGE))=="already","equipping twice is a no-op")
-check(model.equip(mid,row_of(mm,CYAN))=="locked" and mid.equipped.cosmetic_trail==nil,"a locked reward cannot be equipped")
-check(model.equip(mid,mm.rows[1])=="equipped" and mid.equipped.kart_color==nil and model.build(mid).rows[1].equipped,"the default entry restores factory paint")
-check(row_of(model.build(mid),ORANGE).preview.paint~=nil and model.build(mid).rows[1].preview.paint==nil,"previews follow the highlighted row")
+check(mm.milestone.name=="Neon Pulse" and mm.milestone.target==10000 and mm.milestone.fraction==.9515,"motivating next milestone")
+local neon=row_of(mm,"kart_color:neon_pulse")
+check(neon.state=="locked" and model.equip(mid,neon)=="locked","milestone below threshold refuses equip")
+mid.fans=10000;check(#rewards.sync(mid)>0,"threshold grants reward once")
+neon=row_of(model.build(mid),"kart_color:neon_pulse")
+check(model.equip(mid,neon)=="equipped" and mid.equipped.kart_color=="neon_pulse","earned paint persists")
+local before=garage.stats(mid)
+local wheel=row_of(model.build(mid,{tab="accessories"}),"wheel_style:neon_ring")
+check(model.equip(mid,wheel)=="equipped" and garage.look(mid).wheel_style,"real wheel finish equip")
+for i,v in ipairs(garage.stats(mid).values) do check(v[2]==before.values[i][2],"cosmetics never change base handling") end
+local rebuilt=profile.sanitize(mid)
+check(rebuilt.equipped.kart_color=="neon_pulse" and rebuilt.equipped.wheel_style=="neon_ring","save round trip preserves equips")
 
--- Previews combine the highlighted choice with what is already equipped.
-local full=profile.sanitize({fans=900});race(full,with(best,{difficulty="legendary_set"}));rewards.sync(full)
-model.equip(full,row_of(model.build(full),ORANGE))
-model.equip(full,row_of(model.build(full,{tab="profile"}),LEGEND));model.equip(full,row_of(model.build(full,{tab="profile"}),BADGE))
-local fm=model.build(full)
-local cyan=row_of(fm,CYAN)
-check(cyan.preview.paint[1]==1 and cyan.preview.trail[3]==1 and fm.milestone==nil and fm.owned==5,"a trail preview keeps the equipped paint; all milestones reached")
-check(model.player(full).title=="Legendary Chorus" and model.player(full).badge=="Rising Fan" and model.profile_line(full)=="Legendary Chorus  /  Rising Fan","player card and profile line")
-check(model.player(full,{title="Iron Chorus Headliner"}).title=="Iron Chorus Headliner","player card previews a highlighted title")
-local badge_only=profile.sanitize({fans=900});rewards.sync(badge_only);model.equip(badge_only,row_of(model.build(badge_only,{tab="profile"}),BADGE))
-check(model.profile_line(badge_only)=="Rising Fan" and model.profile_line(fresh)=="","no stray separator when only a badge is equipped")
-local stale=profile.sanitize({equipped={title="legendary_chorus",kart_color="no_such"}})
-check(model.build(stale,{tab="profile"}).rows[1].equipped and model.build(stale).rows[1].equipped and model.profile_line(stale)=="","equipped rewards that are not owned are ignored")
+-- Additive loadouts adopt legacy choices, stay independent per kart, and preserve unknown future IDs.
+local legacy_look=profile.sanitize({version=4,unlocks={kart_color={iron_chorus_orange=true}},equipped={kart_color="iron_chorus_orange"}})
+check(legacy_look.garage_loadouts.riff_runner.kart_color=="iron_chorus_orange","legacy equipped paint adopted")
+check(garage.choose_kart(legacy_look,"ironclad") and legacy_look.equipped.kart_color==nil,"new kart uses factory default")
+check(garage.choose_kart(legacy_look,"riff_runner") and legacy_look.equipped.kart_color=="iron_chorus_orange","return restores legacy paint")
+local loaded=profile.sanitize(legacy_look)
+check(garage.selected(loaded).kart=="riff_runner" and loaded.equipped.kart_color=="iron_chorus_orange","loadout survives restart")
+check(not garage.choose_kart(loaded,"missing") and garage.selected(loaded).kart=="riff_runner","unknown kart never replaces valid selection")
+local unknown=profile.sanitize({garage_loadouts={future_kart={livery="future_item"}},equipped={title="future_title"}})
+check(unknown.garage_loadouts.future_kart.livery=="future_item" and unknown.equipped.title=="future_title","future IDs round trip without loss")
+check(garage.compatible({compatible_with={"riff_runner"}},"riff_runner") and not garage.compatible({compatible_with={"riff_runner"}},"ironclad"),"compatibility rules")
 
--- NEW: unseen rewards are flagged per row and per tab until marked seen; the screen can pass its own set.
-local fresh_unlock=profile.sanitize({});local res=race(fresh_unlock,{difficulty="encore",position=2});rewards.unlock(res,fresh_unlock)
-local nm=model.build(fresh_unlock)
-check(row_of(nm,ORANGE).new and nm.tabs[1].new>=1 and nm.tabs[2].new==1 and nm.tabs[3].new==0 and not row_of(nm,CYAN).new,"new rewards are flagged per row and tab")
-check(not row_of(model.build(fresh_unlock,{new={}}),ORANGE).new,"the screen can hold a NEW flag set of its own")
-rewards.mark_seen(fresh_unlock,rewards.data[3]);rewards.mark_seen(fresh_unlock,rewards.data[2])
-check(not row_of(model.build(fresh_unlock),ORANGE).new and model.build(fresh_unlock).tabs[1].new==0,"viewing clears NEW")
+local selected_legacy=profile.sanitize({equipped={kart="ironclad",kart_color="iron_chorus_orange"},unlocks={kart_color={iron_chorus_orange=true}}})
+check(selected_legacy.garage_loadouts.ironclad.kart_color=="iron_chorus_orange","legacy nonstarter kart keeps its own look")
+loaded.garage_loadouts.riff_runner.future_slot="future_item";garage.save_loadout(loaded)
+check(loaded.garage_loadouts.riff_runner.future_slot=="future_item","editing a known slot keeps future slots")
+local boost_preview=model.build(mid,{tab="effects",slot="boost_effect"}).rows[1].preview
+check(boost_preview.effect_kind=="boost_effect" and trail.preview.effect_kind=="cosmetic_trail","effect preview distinguishes boost and trail")
+-- Profile default previews must explicitly clear a title/badge, with no save write.
+local titled=profile.sanitize({fans=15000});rewards.sync(titled)
+local title_rows=model.build(titled,{tab="driver",slot="title"})
+model.equip(titled,row_of(title_rows,"title:encore"))
+local default_preview=model.build(titled,{tab="driver",slot="title"}).rows[1].preview
+check(default_preview.title==false and titled.equipped.title=="encore","No Title previews correctly without equipping")
+check(model.profile_line(titled)=="Encore","main-menu profile copy follows equipped title")
 
--- Collection: one row per track with real challenges, completion from the profile, and which rewards each one feeds.
-local cm=model.build(full,{tab="collection"})
-check(#cm.rows==5 and cm.rows[1].name=="Iron Chorus" and cm.rows[1].state=="complete" and cm.rows[1].count==5,"collection lists every track's challenges")
-check(cm.rows[1].effect:find("Iron Chorus Headliner") and cm.rows[1].effect:find("Chorus Cyan"),"Iron Chorus challenges name the rewards they feed")
-check(cm.rows[2].effect:find("Pays Fans only") and cm.rows[2].state=="progress" and cm.rows[2].count==0,"tracks without a Garage reward say so")
-local lines=cm.rows[1].requirements[1].items
-check(#lines==5 and lines[1].met and lines[1].text=="First Headliner" and lines[1].tier=="Legendary Set","challenge lines show the best tier")
-check(cm.rows[1].blurb:find("100 Fans") and not cm.rows[1].can_equip and model.equip(full,cm.rows[1])=="none","collection rows are information only")
-
--- Copy and helpers.
-check(copy.ordinal(1)=="1st" and copy.ordinal(2)=="2nd" and copy.ordinal(3)=="3rd" and copy.ordinal(4)=="4th" and copy.ordinal(11)=="11th" and copy.ordinal(22)=="22nd","ordinals")
-local top=difficulty.index("legendary_set")
-check(copy.describe({kind="difficulty",track="iron_chorus",min=top,best=0,met=false}).text=="Finish Iron Chorus on Legendary Set","no 'or higher' on the top difficulty")
-check(copy.describe({kind="position",track="iron_chorus",min=3,position=3,raced=false,met=false}).text=="Finish Iron Chorus in the top 3 on Headliner or higher","podium wording")
-check(model.step_tab("kart",1)=="profile" and model.step_tab("kart",-1)=="collection" and model.step_tab("collection",1)=="kart" and model.tab_index("nope")==1,"tab stepping wraps")
-for _,kind in ipairs({"keyboard","gamepad","both"}) do check(#model.HELP[kind]==4,"four footer words for "..kind) end
+-- All track wins and world trophies are authoritative, including sticky world flags.
+local gold=profile.sanitize({fans=15000})
+for _,id in ipairs(catalog.track_ids("metal")) do rewards.unlock(race(gold,with(best,{track=id,difficulty="legendary_set"})),gold) end
+local all=rewards.sync(gold)
+check(model.build(gold).owned==model.build(gold).total and model.build(gold).milestone==nil,"full real catalog can be earned")
+check(gold.unlocks.kart_color.stage_gold and gold.unlocks.wheel_style.championship_rims,"world perfect and complete rewards")
+local sticky=profile.sanitize({campaign={worlds={metal={perfect=true}}}});rewards.sync(sticky)
+check(sticky.unlocks.kart_color.stage_gold,"world reward stays earned when tracks are later appended")
+local earned=rewards.unseen(gold);check(#earned>0,"unlock flow has unread rewards")
+for _,r in ipairs(earned) do rewards.mark_seen(gold,r) end
+check(#rewards.unseen(profile.sanitize(gold))==0,"seen flags persist")
 for _,r in ipairs(rewards.data) do
-    check(r.blurb and #r.blurb<=80 and copy.KIND[r.type],"reward "..r.id.." answers what it is")
-    check(#progress.requirements(fresh,r)>0,"reward "..r.id.." has a derivable requirement")
+ check(r.blurb and #r.blurb<=80 and copy.KIND[r.type],"reward describes its real use")
+ check(#progress.requirements(fresh,r)>0,"every reward has an exact deterministic rule")
 end
-print("GARAGE MODEL PASS: "..count.." derived progress, parity, saves, NEW, requirements, equip, previews and collection assertions")
+check(model.step_tab("kart",1)=="driver" and model.step_tab("kart",-1)=="effects","four-category wrap")
+for _,kind in ipairs({"keyboard","gamepad","both"}) do check(#model.HELP[kind]==5,"device-aware footer") end
+print("GARAGE MODEL PASS: "..count.." reward parity, legacy saves, loadouts, previews, roster, NEW and stats assertions")

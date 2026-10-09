@@ -42,6 +42,39 @@ class Graphics(unittest.TestCase):
         '''
         self.assertEqual(run(source),0)
 
+    def test_runtime_preferences_and_native_gui_resolution(self):
+        source='''
+        hash=function(v) return v end
+        local osname="Linux";local swap,frequency,posted
+        sys={get_sys_info=function() return {system_name=osname} end,
+            set_vsync_swap_interval=function(v) swap=v end,
+            set_update_frequency=function(v) frequency=v end}
+        msg={post=function(url,id,p) assert(url=="@render:" and id=="preferences");posted=p end}
+        package.loaded["game.core.audio.service"]={focus_gain=function() end}
+        local profile=require("game.core.progression.profile").sanitize({})
+        local runtime=require "game.core.preferences.runtime"
+        runtime.apply(profile);assert(swap==1 and frequency==0)
+        profile.preferences.graphics.vsync=false;profile.preferences.graphics.frame_limit=144
+        runtime.apply(profile);assert(swap==0 and frequency==144)
+        osname="HTML5";swap=nil;frequency=nil;runtime.apply(profile)
+        assert(swap==nil and frequency==nil and not runtime.available({desktop=true}))
+        vmath={vector4=function(x,y,z,w) return {x=x,y=y,z=z,w=w} end}
+        local renderprefs=require "game.render.preferences"
+        local scene={views={{constants={toon={y=1}}},{constants={toon={y=1}}}}}
+        posted.render_scale=.67;posted.bloom=true;posted.reduced_flashing=true;posted.reduced_brightness=true
+        posted.surface_detail=false;posted.color_grade=true;renderprefs.apply(scene,posted)
+        local w,h=renderprefs.dimensions(scene,1920,1080)
+        assert(w==1286 and h==724 and scene.post_enabled and scene.bloom==.06)
+        for _,pass in ipairs(scene.views) do
+            assert(pass.constants.toon.y==0 and pass.constants.comfort.x==0 and pass.constants.comfort.y==.35)
+            assert(pass.constants.color_grade.x==0,"grade is applied only once in the post pass")
+        end
+        posted.render_scale=1;posted.bloom=false;renderprefs.apply(scene,posted)
+        w,h=renderprefs.dimensions(scene,1920,1080)
+        assert(w==1920 and h==1080 and not scene.post_enabled and scene.views[1].constants.color_grade.x==1)
+        '''
+        self.assertEqual(run(source),0)
+
     def fixture(self,primary,rescue='touch "$status.ready"; sleep 0.3; exit 0'):
         with tempfile.TemporaryDirectory(prefix='riff graphics ') as directory:
             root=Path(directory)

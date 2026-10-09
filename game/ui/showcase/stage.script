@@ -10,6 +10,10 @@ function init(self)
     self.blend=pose.target(state)
     self.menu=pose.menu_target(state)
     self.garage=garage.new(pose.garage_target(state))
+    self.stage_positions={}
+    for _,id in ipairs({"stage","portal","screen","tower_left","tower_right","sweep_left","sweep_right"}) do
+        self.stage_positions[id]=go.get_position("/"..id)
+    end
     local world=catalog.world("metal").config
     self.base_rig=world.environment.lighting
     local rig={};for k,v in pairs(self.base_rig) do rig[k]=v end
@@ -30,7 +34,8 @@ function update(self,dt)
     local want=pose.target(state)
     self.blend=math.abs(want-self.blend)<.002 and want or motion.damp(self.blend,want,dt,.28)
     self.menu=motion.damp(self.menu,pose.menu_target(state),dt,.20)
-    local w=math.max(self.blend,self.menu)
+    local g=self.garage.blend
+    local w=math.max(self.blend,self.menu,g)
     local rig,base=bridge.showcase.rig,self.base_rig
     local function palette(key,c)
         local a=base[key];rig[key]={motion.lerp(a[1],c[1],w),motion.lerp(a[2],c[2],w),motion.lerp(a[3],c[3],w)}
@@ -43,6 +48,10 @@ function update(self,dt)
     local pos,target,fov=pose.camera(t,self.blend,aspect)
     pos,target,fov=pose.menu_blend(pos,target,fov,t,self.menu,aspect)
     garage.update(self.garage,dt,t,state,pose.garage_target(state))
+    g=self.garage.blend
+    go.set_position(vmath.vector3(0,g>.01 and 0 or -200,0),"/garage_room")
+    for id,p0 in pairs(self.stage_positions) do go.set_position(vmath.vector3(p0.x,p0.y-200*g,p0.z),"/"..id) end
+    go.set("/garage_room#model","title_stage",vmath.vector4(g,t,0,0))
     pos,target,fov=pose.garage_blend(pos,target,fov,t,self.garage.blend,aspect)
     local p=vmath.vector3(pos[1],pos[2],pos[3])
     local view=vmath.matrix4_look_at(p,vmath.vector3(target[1],target[2],target[3]),vmath.vector3(0,1,0))
@@ -62,6 +71,19 @@ function update(self,dt)
     pools[4].position={12+math.sin(t*.19+2)*3,6,5};pools[4].intensity=.75*w
     pools[5].intensity=.7*self.garage.blend
     pools[6].intensity=.95*w
+    if g>.01 then
+        pools[1].position={-4,3,-3};pools[2].position={4,3,-4}
+        pools[1].radius=5;pools[2].radius=5;pools[3].radius=5;pools[4].radius=5;pools[5].radius=10;pools[6].radius=4
+        pools[1].color={.05,.64,1};pools[2].color={1,.08,.44}
+        pools[1].intensity=.8*g;pools[2].intensity=.7*g
+        pools[3].position={-2,5,2};pools[3].intensity=.55*g
+        pools[4].position={1,3,-2};pools[4].intensity=.7*g
+        pools[5].position={4,5,5};pools[5].intensity=1.4*g
+        pools[6].position={-1,3,-2};pools[6].color={.08,.76,1};pools[6].intensity=.85*g
+    else
+        pools[1].radius=20;pools[2].radius=22;pools[3].radius=26;pools[4].radius=18;pools[5].radius=15;pools[6].radius=11
+        pools[1].color={1,.46,.18};pools[2].color={.38,.34,1};pools[6].color={1,.88,.7}
+    end
     local c=vmath.vector4(.55,.1+.08*math.sin(t*2)+.05*w*math.sin(t*.9),0,.55)
     for _,id in ipairs({"stage","portal","screen","sweep_left","sweep_right"}) do go.set("/"..id.."#model","concert",c) end
     for _,id in ipairs({"stage","portal","screen","tower_left","tower_right","sweep_left","sweep_right"}) do

@@ -50,7 +50,10 @@ function M.camera(t,blend,aspect)
 end
 -- Main Menu keeps the title's long lens, lifting the concert above the theme block.
 M.MENU_K,M.MENU_KY=.43,.19
-function M.menu_target(state) return state.current=="MAIN_MENU" and 1 or 0 end
+function M.menu_target(state)
+    local setup=(state.current=="TRACK_SELECT" or state.current=="DIFFICULTY" or state.current=="ASSISTS" or state.current=="COOP_LOBBY" or state.current=="SETTINGS") and not state.pause_ui
+    return (state.current=="MAIN_MENU" or setup) and 1 or 0
+end
 function M.menu(t,aspect)
     local pos,target,fov=M.camera(t,1,aspect)
     local forward=unit(sub(target,pos));local right=unit(cross(forward,{0,1,0}));local up=cross(right,forward)
@@ -68,16 +71,16 @@ function M.menu_blend(pos,target,fov,t,blend,aspect)
     local function mix(a,b) return {lerp(a[1],b[1],e),lerp(a[2],b[2],e),lerp(a[3],b[3],e)} end
     return mix(pos,mp),mix(target,mt),lerp(fov,mf,e)
 end
--- Garage framing: the player's kart stands on the stage floor (top at y 1.7, wheels reach 0.28 below the kart root) and a
+-- Garage framing: the player's kart stands on the workshop platform (top at y .205, the Riff Runner wheels reach .28 below the kart root) and a
 -- tighter lens looks at it from front-right. The camera then slides along its right/up axes so the kart centre lands at
 -- (GARAGE_K, GARAGE_KY) of the 1280x720 GUI canvas, in the column between the reward list and the detail card. K is canvas
 -- relative: wider than 16:9 the GUI pillarboxes, so it is scaled to keep the kart in that column. Menu poses are untouched.
-M.KART={0,1.98,0}
-M.KART_YAW,M.KART_SWAY=-.4,.3
+M.KART={0,.485,0}
+M.KART_YAW,M.KART_SWAY=-.4,.12
 M.KART_AIM=.4
 M.GARAGE_FOV=rad(32)
-M.GARAGE_K,M.GARAGE_KY=-.02,.1
-local GARAGE_OFFSET={4.8,1.4,7}
+M.GARAGE_K,M.GARAGE_KY=.075,.12
+local GARAGE_OFFSET={4.4,1.9,6.6}
 function M.garage_target(state) return state.current=="GARAGE" and 1 or 0 end
 function M.kart_centre() return {M.KART[1],M.KART[2]+M.KART_AIM,M.KART[3]} end
 function M.garage(t,aspect)

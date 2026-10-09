@@ -2,6 +2,7 @@ local lighting=require "game.render.lighting"
 local layout=require "game.render.layout"
 local world_pass=require "game.render.world_pass"
 local diagnostics=require "game.render.diagnostics"
+local preferences=require "game.render.preferences"
 function init(self)
     diagnostics.init()
     self.active_camera=nil
@@ -19,6 +20,7 @@ function init(self)
     self.constants.native_lighting=vmath.vector4(sys.get_config_string("racing.native_lights","0")=="1" and 1 or 0,0,0,0)
     self.constants.cubemap_enabled=vmath.vector4(sys.get_config_string("racing.skybox","1")=="1" and 1 or 0,0,0,0)
     self.constants.color_grade=vmath.vector4(self.post_enabled and 0 or self.grade,0,0,0)
+    self.constants.comfort=vmath.vector4(1,1,0,0)
     self.post_constants=render.constant_buffer()
     self.text=render.predicate({"text"})
     lighting.init(self.constants)
@@ -33,11 +35,13 @@ function update(self,dt)
     local split=self.mode=="COOP_SPLITSCREEN"
     layout.update(self.views,width,height,split)
     diagnostics.dimensions(width,height,self.views,split and 2 or 1)
-    if self.post_enabled and not diagnostics.target_fits(width,height) then
+    local scene_w,scene_h=preferences.dimensions(self,width,height)
+    if self.post_enabled and not diagnostics.target_fits(scene_w,scene_h) then
         print("RIFF_GRAPHICS_WARNING post-processing target exceeds adapter limits; using direct world rendering")
         self.post_enabled=false;self.constants.color_grade=vmath.vector4(self.grade,0,0,0)
         if self.views[2] then self.views[2].constants.color_grade=self.constants.color_grade end
         if self.scene_target then render.delete_render_target(self.scene_target);self.scene_target=nil end
+        scene_w,scene_h=width,height
     end
     if self.aspect_dirty or self.window_width~=width or self.window_height~=height then
     self.window_width,self.window_height=width,height;self.aspect_dirty=false
@@ -50,19 +54,22 @@ function update(self,dt)
         end
     end
     end
+    layout.update(self.views,scene_w,scene_h,split)
     if self.post_enabled then
-        if not self.scene_target or self.target_width~=width or self.target_height~=height then
+        if not self.scene_target or self.target_width~=scene_w or self.target_height~=scene_h then
             if self.scene_target then render.delete_render_target(self.scene_target) end
             self.scene_target=render.render_target("iron_scene",{
-                [graphics.BUFFER_TYPE_COLOR0_BIT]={format=graphics.TEXTURE_FORMAT_RGBA,width=width,height=height,
+                [graphics.BUFFER_TYPE_COLOR0_BIT]={format=graphics.TEXTURE_FORMAT_RGBA,width=scene_w,height=scene_h,
                     min_filter=graphics.TEXTURE_FILTER_LINEAR,mag_filter=graphics.TEXTURE_FILTER_LINEAR,
                     u_wrap=graphics.TEXTURE_WRAP_CLAMP_TO_EDGE,v_wrap=graphics.TEXTURE_WRAP_CLAMP_TO_EDGE},
-                [graphics.BUFFER_TYPE_DEPTH_BIT]={format=graphics.TEXTURE_FORMAT_DEPTH,width=width,height=height}})
-            self.target_width=width;self.target_height=height
+                [graphics.BUFFER_TYPE_DEPTH_BIT]={format=graphics.TEXTURE_FORMAT_DEPTH,width=scene_w,height=scene_h}})
+            self.target_width=scene_w;self.target_height=scene_h
         end
         render.set_render_target(self.scene_target)
+    elseif self.scene_target then
+        render.delete_render_target(self.scene_target);self.scene_target=nil
     end
-    render.set_viewport(0,0,width,height)
+    render.set_viewport(0,0,scene_w,scene_h)
     render.set_depth_mask(true)
     render.clear({[graphics.BUFFER_TYPE_COLOR0_BIT]=self.clear_color,
         [graphics.BUFFER_TYPE_DEPTH_BIT]=1,[graphics.BUFFER_TYPE_STENCIL_BIT]=0})
@@ -77,7 +84,7 @@ function update(self,dt)
         render.disable_state(graphics.STATE_CULL_FACE)
         render.set_depth_mask(false)
         render.enable_texture("scene_texture",self.scene_target,graphics.BUFFER_TYPE_COLOR0_BIT)
-        self.post_constants.post_settings=vmath.vector4(1/width,1/height,self.bloom,self.grade)
+        self.post_constants.post_settings=vmath.vector4(1/scene_w,1/scene_h,self.bloom,self.grade)
         render.draw(self.post,{constants=self.post_constants})
         render.disable_texture("scene_texture")
     end
@@ -95,6 +102,7 @@ function update(self,dt)
 end
 
 function on_message(self,id,message)
+    if id==hash("preferences") then preferences.apply(self,message) end
     if id==hash("active_camera") then
         self.active_camera=not message.clear and message.url or nil
         self.aspect_dirty=true;self.mode="SOLO";self.views[1].camera=self.active_camera;self.views[1].lighting=nil
@@ -108,6 +116,7 @@ function on_message(self,id,message)
                 local constants=render.constant_buffer()
                 constants.toon=self.constants.toon;constants.native_lighting=self.constants.native_lighting
                 constants.cubemap_enabled=self.constants.cubemap_enabled;constants.color_grade=self.constants.color_grade
+                constants.comfort=self.constants.comfort
                 lighting.init(constants);self.views[2]={constants=constants,draw_options={constants=constants},player_slot=2}
             end
             self.views[2].camera=message.camera2;self.views[2].lighting=nil

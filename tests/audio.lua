@@ -1,7 +1,7 @@
 -- Meaningful pure contracts; native playback is covered by audio-smoke recordings.
 hash=function(s) return s end
-local controls,stops,played={},0,0
-sound={set_group_gain=function() end,play=function(url,options,callback)
+local controls,stops,played,groups={},0,0,{}
+sound={set_group_gain=function(id,gain) groups[id]=gain end,play=function(url,options,callback)
     played=played+1;controls[url]={options=options,callback=callback};return played
 end,stop=function() stops=stops+1 end,pause=function() end}
 go={set=function(url,key,value) controls[url]=controls[url] or {};controls[url][key]=value end}
@@ -11,6 +11,19 @@ local engine=require "game.core.audio.engine"
 local contact=require "game.core.audio.contact"
 local ambience=require "game.core.audio.ambience"
 audio.attach("race","main:/main#");audio.attach("ui","app:/app#")
+-- World banks load only during a race; exercise a real registered ambience bank.
+local ambience_bank
+for _,def in pairs(require('game.content.audio.sounds')) do if def.category=='ambience' then ambience_bank=def.bank;break end end
+audio.attach(ambience_bank,'main:/ambience#')
+for _,category in ipairs({'master','music','sfx','ambience','ui'}) do
+    audio.set_category_volume(category,0);assert(groups[category]==0,'zero must silence '..category)
+    audio.set_category_volume(category,1);assert(groups[category]==1,'maximum must restore '..category)
+end
+audio.focus_gain(false);audio.set_category_volume('master',.4)
+assert(groups.master==0 and audio.volumes.master==.4,'unfocused master changes must stay muted')
+audio.focus_gain(true);assert(groups.master==.4,'focus restores the remembered mix')
+audio.set_category_volume('master',1)
+audio.detach(ambience_bank)
 local a=audio.start_loop("engine_low","player")
 assert(a and audio.start_loop("engine_low","player")==a and voices.count()==1)
 audio.set_loop_gain(a,.3);audio.set_loop_pitch(a,1.5)

@@ -1,6 +1,6 @@
 -- Geometry of the co-op shell screens in 1280 x 720 canvas units (y up). The lobby cards for N racers come from one
 -- function, so a third or fourth slot would only need a wider table of colours, not new constants.
-local M={col=70,right=1210,gap=36,card_y=360,card_h=290,panel_y=140,panel_h=104}
+local M={col=52,right=1228,gap=34,card_y=355,card_h=288,panel_y=133,panel_h=106}
 -- Equal-width player cards across the content column.
 function M.cards(n)
     n=math.max(1,n or 2)

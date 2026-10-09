@@ -51,7 +51,7 @@ function M.selected()
 end
 function M.launch(self,direct)
     local world,track=M.selected()
-    local entry=require("game.content.racers").entries[1]
+    local entry=require("game.core.progression.garage").selected(state.settings)
     if state.mode=="coop" and not devices.ready() then M.enter(self,"COOP_LOBBY");return end
     if state.mode~="coop" then devices.solo(self.last_device) end
     state.launch={world_id=world.id,track_id=track.id,driver_id=entry.driver,kart_id=entry.kart,mode=state.mode or "solo",
@@ -101,7 +101,8 @@ function M.command(self,command)
         state.track_stage="world";state.track_index=1;M.showcase(self,"TRACK_SELECT")
     elseif command=="garage" then M.enter(self,"GARAGE")
     elseif command=="settings" then M.enter(self,"SETTINGS")
-    elseif command=="credits" then M.enter(self,"CREDITS")
+    elseif command=="credits" or command=="settings_credits" then self.credits_return=current;M.enter(self,"CREDITS")
+    elseif command=="credits_back" then M.enter(self,self.credits_return or "MAIN_MENU")
     elseif command=="main_menu" or command=="back" then state.error=nil;state.tour_run=nil;state.tour_pending=nil;M.showcase(self,"MAIN_MENU")
     elseif command=="quit" then sys.exit(0)
     elseif command=="start_race" then
@@ -136,9 +137,11 @@ function M.command(self,command)
     elseif command=="replay_intro" then
         self.replay=true;M.enter(self,"INTRO");msg.post("@render:","active_camera",{clear=true});sound.play("#pulse")
     elseif command=="save_settings" then
+        if state.settings_controls_changed then devices.clear();state.settings_controls_changed=nil end
         preferences.apply(state.settings)
         local old_error=state.error
         state.error=not preferences.save(state.settings) and "Settings apply now; saving is unavailable." or nil
+        require("game.app.settings_probe").report(state.settings)
         if old_error~=state.error then state.revision=state.revision+1 end
     end
 end

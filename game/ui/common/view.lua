@@ -111,7 +111,7 @@ local function style(self)
         local box=off and STYLE.off_box or pal and pal.box or STYLE.box
         local label=off and STYLE.off_label or pal and pal.label or STYLE.label
         gui.set_color(b.box,lerp_color(box[1],box[2],b.k))
-        gui.set_color(b.label,lerp_color(label[1],label[2],b.k))
+        gui.set_color(b.label,not off and require("game.core.preferences.runtime").get("accessibility.high_contrast") and color(M.white) or lerp_color(label[1],label[2],b.k))
         gui.set_enabled(b.bar,b.k>.02)
         if off then gui.set_color(b.bar,color(STYLE.off_bar)) end
         if self.animated then
@@ -135,8 +135,8 @@ function M.focus(self,index)
     style(self)
 end
 -- Eases the focus highlight and a small nudge; call from a screen's update (self.animated = true).
-function M.animate_buttons(self,dt)
-    for i,b in ipairs(self.buttons) do b.k=motion.damp(b.k,i==self.focus and 1 or 0,dt,.07) end
+function M.animate_buttons(self,dt,tau)
+    for i,b in ipairs(self.buttons) do b.k=motion.damp(b.k,i==self.focus and 1 or 0,dt,tau or .07) end
     style(self)
 end
 -- custom_footer: the screen draws its own help bar. no_pop: skip the 0.2 s entrance scale.

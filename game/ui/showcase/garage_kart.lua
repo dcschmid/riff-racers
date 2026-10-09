@@ -1,70 +1,79 @@
--- Garage preview kart on the showcase stage: model-only game objects declared in metal.collection (the race prototypes carry
--- race scripts and physics, so they are not spawned in a menu). Everything here is presentation: the kart idles on the stage
--- floor, its satin paint eases toward the previewed colour, and a small spark pool shows the previewed boost-spark colour.
--- Reads state.garage_preview, written by the Garage screen; it never touches the profile or a race session.
+-- Model-only preview hierarchy. No physics/scripts, no save writes; replaced only when roster IDs change.
 local pose=require "game.ui.showcase.pose"
 local motion=require "game.ui.common.motion"
 local effects=require "game.core.feedback.effects"
+local roster=require "game.content.racers"
+local garage=require "game.core.progression.garage"
+local bridge=require "game.core.session"
 local M={}
-local MODEL="/garage_kart#model"
-local DRIVER="/garage_driver#model"
-local WHEELS={"/garage_wheel_1","/garage_wheel_2","/garage_wheel_3","/garage_wheel_4"}
--- An animated player driver relaxes in the Garage (garage_idle); static drivers have no clips to play.
-local function driver_idle(self)
-    if self.driver_idle then return end
-    self.driver_idle=true
-    local roster=require "game.content.racers"
-    local entry=roster.entries[1];local driver=entry and roster.drivers[entry.driver]
-    if driver and driver.animated then model.play_anim(DRIVER,"garage_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3}) end
-end
-local STANDARD_SPARK={1,.8,.3}
-local SPEED=70 -- fake forward speed so the sparks stream backwards like a boost
-local SIDE,LIFT=1.0,.35 -- sparks start outside the wheels and above the floor so the body never hides them
-function M.new(blend)
-    return {blend=blend,paint={1,1,1,0},sparks=nil,clock=0}
-end
-local function ease_paint(self,dt,want)
-    local k=self.paint
-    if want then
-        if k[4]<.02 then k[1],k[2],k[3]=want[1],want[2],want[3]
-        else for i=1,3 do k[i]=motion.damp(k[i],want[i],dt,.12) end end
+local function url(id) return msg.url(nil,id,"model") end
+local function spawn(kind,id) return factory.create("/stage_controller#garage_"..kind.."_"..id) end
+function M.new(blend) return {blend=blend,paint={1,1,1,0},wheel={1,1,1,0},rotation=0,clock=0} end
+local function replace(self,pv)
+    if self.root then go.delete(self.root,true) end
+    local kart,driver=roster.karts[pv.kart],roster.drivers[pv.driver]
+    self.root=spawn("kart",pv.kart);self.driver=spawn("driver",pv.driver)
+    go.set_parent(self.driver,self.root,false)
+    go.set_position(vmath.vector3(kart.seat[1],kart.seat[2]-.28,kart.seat[3]),self.driver)
+    if driver.animated then model.play_anim(url(self.driver),"garage_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3}) end
+    self.wheels={}
+    for i,p in ipairs(kart.wheels) do
+        local wheel=factory.create("/stage_controller#garage_wheel_"..(kart.wheel_factory and pv.kart or "factory"))
+        go.set_parent(wheel,self.root,false);go.set_position(vmath.vector3(p[1],p[2]-.28,p[3]),wheel)
+        self.wheels[i]=wheel
     end
-    k[4]=motion.damp(k[4],want and 1 or 0,dt,.12)
-    go.set(MODEL,"paint",vmath.vector4(k[1],k[2],k[3],k[4]<.01 and 0 or k[4]))
+    self.kart,self.driver_id=pv.kart,pv.driver
 end
--- dt: frame time, t: stage clock, want: 1 inside the Garage. Returns nothing; self.blend is the eased camera/visibility blend.
+local function color(self,key,want,dt)
+    local c=self[key]
+    if want then
+        if c[4]<.02 then c[1],c[2],c[3]=want[1],want[2],want[3]
+        else for i=1,3 do c[i]=motion.damp(c[i],want[i],dt,.12) end end
+    end
+    c[4]=motion.damp(c[4],want and 1 or 0,dt,.12)
+    return vmath.vector4(c[1],c[2],c[3],c[4]<.01 and 0 or c[4])
+end
 function M.update(self,dt,t,state,want)
     self.blend=math.abs(want-self.blend)<.002 and want or motion.damp(self.blend,want,dt,.22)
     local b=self.blend
-    local preview=want==1 and state.garage_preview or nil
-    if preview then self.last=preview end
+    local pv=want==1 and (state.garage_preview or garage.look(state.settings)) or nil
+    if pv then self.last=pv end
     if b<=0 then
-        go.set_position(vmath.vector3(0,-200,0),"/garage_kart")
+        if self.root then go.set_position(vmath.vector3(0,-200,0),self.root) end
         if self.sparks then effects.advance(self.sparks,dt) end
+        if bridge.showcase then bridge.showcase.shadow=nil end
         return
     end
-    driver_idle(self)
-    local scale=.001+motion.outback(motion.clamp((b-.15)/.85))
+    local shown=pv or self.last or garage.look(state.settings)
+    if self.kart~=shown.kart or self.driver_id~=shown.driver then replace(self,shown) end
     local k=pose.KART
-    go.set_position(vmath.vector3(k[1],k[2],k[3]),"/garage_kart")
-    go.set_scale(vmath.vector3(scale,scale,scale),"/garage_kart")
-    local yaw=pose.KART_YAW+math.sin(t*.45)*pose.KART_SWAY
-    go.set_rotation(vmath.quat_rotation_y(yaw),"/garage_kart")
-    local spin=(t*1.4)%(2*math.pi)
-    for _,id in ipairs(WHEELS) do go.set_rotation(vmath.quat_rotation_x(spin),id) end
-    local shown=preview or self.last
-    ease_paint(self,dt,shown and shown.paint)
-    if not self.sparks then self.sparks=effects.new(18);self.sparks.scale=2.4 end
-    if preview and preview.show~=false and b>.9 then
-        self.clock=self.clock+dt
-        if self.clock>=.04 then
-            self.clock=0
-            local c=preview.trail or STANDARD_SPARK
-            local color=vmath.vector4(c[1],c[2],c[3],1)
-            local kart={x=k[1],y=k[2]+LIFT,z=k[3],yaw=yaw,vx=math.sin(yaw)*SPEED,vz=math.cos(yaw)*SPEED}
-            effects.spawn(self.sparks,kart,color,-SIDE);effects.spawn(self.sparks,kart,color,SIDE)
-        end
+    go.set_position(vmath.vector3(k[1],k[2],k[3]),self.root)
+    local scale=.001+motion.outback(motion.clamp((b-.15)/.85))
+    go.set_scale(vmath.vector3(scale,scale,scale),self.root)
+    self.rotation=motion.damp(self.rotation,state.garage_rotation or 0,dt,.22)
+    local yaw=pose.KART_YAW+self.rotation+math.sin(t*.18)*pose.KART_SWAY
+    go.set_rotation(vmath.quat_rotation_y(yaw),self.root)
+    go.set(url(self.root),"paint",color(self,"paint",shown.paint or shown.kart_color,dt))
+    local finish=color(self,"wheel",shown.wheel_style,dt)
+    for _,id in ipairs(self.wheels) do
+        go.set(url(id),"wheel_finish",finish)
+        go.set_rotation(vmath.quat_rotation_x(shown.effect and math.sin(t*4)*.18 or 0),id)
     end
-    effects.advance(self.sparks,dt)
+    bridge.showcase.shadow={position={k[1],.23,k[3]},yaw=yaw}
+    if pv and pv.effect and b>.9 then
+        if not self.sparks then self.sparks=effects.new(18);self.sparks.scale=2;self.sparks.life=.5 end
+        local c=pv.effect_kind=="boost_effect" and (pv.boost_effect or pv.trail or {.35,.8,1}) or (pv.trail or {1,.8,.3})
+        local signature=pv.effect_kind..table.concat(c,",")
+        if self.effect_signature~=signature then self.effect_signature=signature;self.effect_time=0 end
+        self.effect_time=self.effect_time+dt
+        self.clock=self.clock+dt
+        if self.clock>.09 and self.effect_time%2.8<1.8 then
+            self.clock=0
+            local spark={x=k[1],y=k[2]+.2,z=k[3],yaw=yaw,vx=math.sin(yaw)*28,vz=math.cos(yaw)*28}
+            effects.spawn(self.sparks,spark,vmath.vector4(c[1],c[2],c[3],1),-.9)
+            effects.spawn(self.sparks,spark,vmath.vector4(c[1],c[2],c[3],1),.9)
+        end
+    else self.effect_signature=nil end
+    if self.sparks then effects.advance(self.sparks,dt) end
 end
 return M

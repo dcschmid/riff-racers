@@ -29,6 +29,14 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- Razorline Riot V2 (full rebuild of the second Metal track; Iron Chorus untouched). A new 1.9 km, 371-node clockwise lap in seven sections: Riot
+  Arena (RIFF RACERS gantry, scaffold stands with a packed crowd, burner pylons), Knife Alley (six rapid direction changes between riot walls), Razor Bridge
+  (an 8 m raised steel deck with W-piers and A-frame arches), Core Pit (a roofed tunnel with six telegraphed hanging presses), Catwalk Cut (a narrow raised
+  shortcut over the infield, Groove reward `catwalk`), a twin-ramp Riot Kicker on the start straight, Driftwall Ring (three big sweepers along a painted wall) and Riot Finale. 29 new original kit
+  modules, a layered flame and a dusk sky with a moon and a gothic skyline. Bot laps (engine): normal 77.95 s, expert 69.47 s, 0 recoveries; pace
+  bands, challenges (`dive_deep` now asks for the Catwalk, `breakneck_pace` under 72 s) and `record_layout` 2 follow the new lap, so the old 45 s
+  personal bests no longer block NEW BEST. Test tooling: the lap harness notes the reason of a failed route; `presentation.json` items may now
+  name a `track` to be loaded by that race collection only.
 - Iron Chorus V5 (final polish, validation and freeze; Iron Chorus is the frozen benchmark track for the other four). Chevron boards point into the
   bend (the glyphs were mirrored), every flame stands on a visible burner tower with the layered animated flame (12 baked torch flames and two
   ground jets replaced), the jump monoliths and landing stands stand on the terrain instead of floating, the Speaker Jump plateau has piers, speaker

@@ -29,7 +29,7 @@ local shapes={
         return math.exp(-d*d*22000)*.8+math.exp(-d*d*550)*.16
     end,
 }
-local sizes={glow={64,64},beam={32,64},ramp={128,2},disc={32,32},arc={256,96}}
+local sizes={glow={64,64},beam={32,64},ramp={128,2},disc={128,128},arc={256,96}}
 local function guarded(kind) return kind~="ramp" end
 -- Returns width, height and the raw RGBA string for a texture kind.
 function M.build(kind)

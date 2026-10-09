@@ -30,7 +30,9 @@ function M.step(state,kart,dt,config)
     local view=vmath.matrix4_look_at(state.position,target,vmath.vector3(0,1,0))
     go.set_position(state.position,state.object)
     go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),state.object)
-    local fov=c.base_fov+math.min(kart.speed,38)*c.speed_fov+(kart.boost_time>0 and c.boost_fov or 0)
+    local mode=require("game.core.preferences.runtime").get("gameplay.speed_effects")
+    local strength=mode=="OFF" and 0 or mode=="LOW" and .5 or 1
+    local fov=c.base_fov+strength*(math.min(kart.speed,38)*c.speed_fov+(kart.boost_time>0 and c.boost_fov or 0))
     state.fov=state.fov or fov
     state.fov=state.fov+(fov-state.fov)*(1-math.exp(-c.fov_follow*dt))
     go.set(state.component,"fov",math.rad(state.fov))

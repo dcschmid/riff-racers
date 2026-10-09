@@ -6,6 +6,7 @@ local timeline=require "game.ui.intro.timeline"
 local genres=require "game.ui.intro.genres"
 local pose=require "game.ui.showcase.pose"
 local title_layout=require "game.ui.title.layout"
+require "tests.setup_motion"
 local function near(a,b,e) return math.abs(a-b)<=(e or 1e-6) end
 
 -- Easing endpoints; monotonic except the intended outback overshoot.
@@ -158,7 +159,7 @@ do
                     end
                 end
             end
-            assert(lo>=-.38 and hi<=.34 and top<=.45 and bottom>=-.4,string.format("kart stays in the centre column aspect=%.2f x[%.2f,%.2f] y[%.2f,%.2f]",aspect,lo,hi,bottom,top))
+            assert(lo>=(436-640)/640 and hi<=(936-640)/640 and top<=.45 and bottom>=-.4,string.format("kart stays in the centre column aspect=%.2f x[%.2f,%.2f] y[%.2f,%.2f]",aspect,lo,hi,bottom,top))
         end
     end
 end

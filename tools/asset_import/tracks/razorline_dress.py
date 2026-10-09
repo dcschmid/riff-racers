@@ -1,0 +1,246 @@
+"""RAZORLINE RIOT dressing: node-relative scenery rules, animated life and practical light pools.
+
+Every placement is derived from the lap (nodes, marks, route polylines); nothing is hand-positioned. The Razorline kit
+(`riot-*`, `razor-*`, `flame-riot*`, `ember-riot`) is authored in Blender (assets/blender/metal); helpers shared with the
+other generated tracks come from layout_props and the pure placement helpers of the Iron Chorus dressing.
+"""
+import math
+import random
+from layout_features import at
+from layout_props import SIZE, face_yaw
+from layout_life import entry
+from track_geometry import main_distance
+from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
+from tracks.razorline_dress_bridge import bridge, piers
+from tracks.razorline_dress_core import machine_walls, roof_rigging, wall_at, WALLS
+from tracks.razorline_dress_outer import midground, trackside, overhead, breakneck, lamp_posts, ground_patches, skyline
+
+SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
+             'riot-speaker-tower': (6.4, 4.4), 'riot-banner-a': (3.8, 1.4), 'riot-banner-b': (3.8, 1.4), 'riot-chevron-l': (4.0, .6),
+             'riot-chevron-r': (4.0, .6), 'riot-alley-wall': (16.4, 6.0), 'razor-bridge-pier': (24.3, 3.7), 'razor-bridge-arch': (18.2, 3.4),
+             'riot-core-wall': (16.2, 3.5), 'riot-core-portal': (25.4, 5.7), 'razor-press-frame': (9.6, 9.7), 'razor-press-head': (4.7, 6.3),
+             'riot-driftwall-l': (16.5, 3.3), 'riot-driftwall-r': (16.5, 3.3), 'riot-chevron-post-l': (4.7, 1.3), 'riot-chevron-post-r': (4.7, 1.3), 'riot-shortcut-board': (9.3, 1.2), 'riot-tower-a': (16.0, 13.0),
+             'riot-crane': (14.0, 6.0), 'riot-core-roof': (26.0, 18.4), 'riot-plaza': (56.0, 42.0),
+             'riot-stand-c': (14.0, 5.5), 'riot-stand-d': (14.0, 5.0)})       # clearance footprints (the pylons stand in front of the terraces)
+STANDS = [('riot-stand-c', 16.4, 8.6), ('riot-stand-d', 16.4, 7.9)]        # bright-crowd terraces (V2.1; they replace the V2 stands)
+GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
+PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
+BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m
+
+
+def riot_chevron(side, post=False):
+    """Outside-of-bend board: the board on the negative side is on the driver's right and shows the arrow pointing left."""
+    return ('riot-chevron-post-l' if side < 0 else 'riot-chevron-post-r') if post else ('riot-chevron-l' if side < 0 else 'riot-chevron-r')
+
+
+def chevron(P, base, node, side, gap, k):
+    """Every third bend board is the compact post-mounted one, so a bend is not always one giant plate behind the barrier."""
+    post = k % 3 == 1
+    return P.at_node(base, riot_chevron(side, post), node, side * (P.edge(node) + (gap - 0.8 if post else gap)), face='road', spans=True)
+
+
+def driftwall(side):
+    return 'riot-driftwall-l' if side < 0 else 'riot-driftwall-r'
+
+
+def pylon(P, base, node, lateral, k=1.0, **kw):
+    """Burner pylon with its animated flame: every flame on the circuit stands on a visible emitter."""
+    item = P.at_node(base, 'riot-flame-pylon', node, lateral, face='road', scale=[k, k, k] if k != 1.0 else None, **kw)
+    if item:
+        pos = item['position']
+        P.flames.append((pos['x'], pos['y'] + PYLON_TOP * k, pos['z'], .62 * k, True))
+    return item
+
+
+def press_hardware(P, track, nodes):
+    """Cantilever frame, animated ram and telegraph lamp for every Core Pit press (visuals share the hazard clock)."""
+    out = []
+    for h in track['timed_hazards']:
+        wall = P.edge(h['node']) - .25
+        y = round(P.node_y(h['node']), 3) if P.elev else 0
+        lateral = h['side'] * (wall - h['reach'] / 2.0)
+        P.at_node('press_frame', 'razor-press-frame', h['node'], lateral, face='road', spans=True)
+        x, z, heading = at(nodes, h['node'], 0, lateral)
+        out.append(entry(h['id'] + '_ram', 'razor-press-head', x, round(y + 6.4, 3), z, face_yaw(heading, h['side'], 'road'),
+                         scale=round(h['reach'] / 6.2, 3),
+                         environment_animation=dict(type='timed', hazard=h['id'], axis='y', sign=-1, travel=5.9)))
+        lx, lz, lheading = at(nodes, h['node'], -7.0, lateral)
+        out.append(entry(h['id'] + '_lamp', 'gate-lamp', lx, round(y + 4.3, 3), lz, lheading + math.pi,
+                         environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
+    return out
+
+
+def plazas(P, track, rng):
+    """Painted asphalt plazas (skull, kerb blocks, hazard marks, barrels) on the infield floor, well clear of the road."""
+    g = track['ground']
+    taken = []
+    for _ in range(800):
+        x = rng.uniform(g['x'] - g['width'] * .30, g['x'] + g['width'] * .30)
+        z = rng.uniform(g['z'] - g['depth'] * .30, g['z'] + g['depth'] * .30)
+        d = main_distance(track, x, z)
+        if d < 50 or d > 150 or any(math.hypot(x - tx, z - tz) < 80 for tx, tz in taken):
+            continue
+        if any(math.hypot(x - ox, z - oz) < orad + 40 for ox, oz, orad in P.occupied):
+            continue
+        nearest = min(track['points'], key=lambda p: math.hypot(p['x'] - x, p['z'] - z))
+        yaw = round(math.atan2(nearest['x'] - x, nearest['z'] - z) / (math.pi / 2)) * (math.pi / 2)         # square to the nearest road
+        P.put('plaza', 'riot-plaza', x, z, yaw, spans=True)
+        P.occupied.append((x, z, 36))
+        taken.append((x, z))
+        if len(taken) >= 4:
+            break
+
+
+def dress(P, ctx):
+    m, track, nodes = ctx.marks, P.track, ctx.nodes
+    rng = random.Random(2026)
+    P.hardware = press_hardware(P, track, nodes)
+    P.machines = []                                 # animated machine parts (fan rotors, hoist loads), filled by razorline_dress_core
+    P.flames = []                                   # (x, y, z, scale, inner core)
+    P.embers = []                                   # (x, y, z, scale)
+    P.crowds = []
+    P.pit_crowd = []
+    # --- RIOT ARENA: scaffold stands on both sides of the straight, burner pylons, banners, speaker towers, the RIFF RACERS gantry
+    pit_lo, pit_hi = ctx.zone('pit')
+    lo, hi = ctx.zone('arena')
+    wall_seq(P, ctx, 'grid_stand', STANDS, pit_lo - 7, pit_hi, 6.0)
+    wall_seq(P, ctx, 'arena_stand', STANDS, lo, m['arena_end'], 6.0)
+    gantry = P.at_node('finish_gantry', 'riot-gantry', 2, 0, face='back', spans=True)
+    if gantry:
+        for side in (-1, 1):
+            gx, gz, _ = at(nodes, 2, 0, side * GANTRY_TOWER)
+            P.flames.append((gx, P.node_y(2) + 15.5, gz, 1.5, True))
+            P.embers.append((gx, P.node_y(2) + 15.5, gz, 1.5))
+    for node in along(ctx, lo + 6, m['arena_end'] - 4, 28):
+        for side in (-1, 1):
+            pylon(P, 'arena_pylon', node, side * (P.edge(node) + 3.4))
+    kicker = track['ramps'][0]['node']
+    for side in (-1, 1):                                                  # burner pylons flank the Riot Kicker's flight path
+        pylon(P, 'kicker_pylon', kicker + 3, side * (P.edge(kicker + 3) + 3.4), 1.3, spans=True)
+    for k, node in enumerate(along(ctx, lo + 12, m['arena_end'] - 2, 28)):
+        for side in (-1, 1):
+            P.at_node('arena_banner', ['riot-banner-a', 'riot-banner-b'][(k + (side > 0)) % 2], node, side * (P.edge(node) + 2.4), face='road')
+    for node in straight_nodes(ctx, 46.0, back=0, forward=hi - lo):        # the start straight wraps over the finish line (pit nodes, then arena nodes)
+        for side in (-1, 1):
+            P.at_node('arena_tower', 'riot-speaker-tower', node, side * (P.edge(node) + 6.0 + 8.6 + 5.0), face='road')
+    # --- KNIFE ALLEY: riot walls with crowd platforms on both sides, chevrons on the outside of every flick, burner pylons at the exits
+    lo, hi = ctx.zone('alley')
+    wall_seq(P, ctx, 'alley_wall', [('riot-alley-wall', 16.4, 6.0)], lo + 1, hi - 1, 5.0)
+    for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 15)):
+        side = P.outside(node)
+        chevron(P, 'alley_chevron', node, side, 2.4, k)
+    # --- RAZOR BRIDGE: steel piers under the raised deck, the A-frame arches, chevrons on the kinks, banners
+    piers(P, ctx, m['bridge_start'] + 2, m['bridge_end'])
+    for node in (m['bridge_top'] + 3, m['razor_neck'] + 2, m['bridge_descent'] - 2):
+        P.at_node('bridge_arch', 'razor-bridge-arch', node, 0, face='back', spans=True)
+    bridge(P, ctx)
+    for k, node in enumerate(along(ctx, m['bridge_start'] + 3, m['bridge_descent'], 22)):        # flags along the deck edges give the raised road its silhouette
+        for side in (-1, 1):
+            P.at_node('bridge_flag', ['riot-banner-b', 'riot-banner-a'][(k + (side > 0)) % 2], node, side * (P.edge(node) + 1.6), face='road', spans=True)
+    for k, node in enumerate(along(ctx, m['bridge_start'] + 8, m['bridge_descent'] - 6, 66)):   # small burners on the deck
+        pylon(P, 'bridge_pylon', node, (1 if k % 2 else -1) * (P.edge(node) + .5), .7, spans=True)
+    for k, node in enumerate(along(ctx, m['bridge_start'] - 8, m['bridge_end'], 54)):             # the city rises on the ground beside the bridge
+        P.at_node('bridge_city', ['riot-tower-c', 'riot-crane', 'riot-stack', 'riot-stage-tower', 'riot-mast', 'riot-silos'][k % 6], node, (1 if k % 2 else -1) * (P.edge(node) + 40.0),
+                  ground=True, face='road', scale=[round(1.0 + .08 * (k % 4), 3)] * 3)
+    for k, node in enumerate(bends(ctx, m['bridge_start'], m['bridge_end'], 16, minimum=.02)):
+        side = P.outside(node)
+        chevron(P, 'bridge_chevron', node, side, 2.4, k)
+    # --- CORE PIT: the portal, machine walls with pipes and chains, burner pylons at the exit
+    lo, hi = ctx.zone('core')
+    lo = m['core_start']                                           # the descent into the pit is part of the zone; the complex starts below it
+    P.at_node('core_portal', 'riot-core-portal', lo + 1, 0, face='back', spans=True)
+    press_nodes = [h['node'] for h in track['timed_hazards']]
+    machine_walls(P, ctx, lo, hi, press_nodes)
+    for si, side in enumerate((-1, 1)):                            # the descent into the pit runs between machine walls standing on the terrain
+        node, k = m['bridge_descent'] + 8, si * 2
+        while node < m['core_start']:
+            wall_at(P, 'descent_wall', WALLS[k % len(WALLS)], node, side * (P.edge(node) + 5.0), ground=True)
+            nxt = ctx.node_after(node, 16.6)
+            if nxt <= node:
+                break
+            node, k = nxt, k + 1
+    roof_rigging(P, ctx, lo, hi, press_nodes)
+    for k, node in enumerate(bends(ctx, lo + 3, hi, 15, minimum=.02)):
+        side = P.outside(node)
+        chevron(P, 'core_chevron', node, side, 2.4, k)
+    for side in (-1, 1):
+        pylon(P, 'core_pylon', hi - 2, side * (P.edge(hi - 2) + 4.4), 1.1)
+    # --- CATWALK CUT: SHORTCUT boards on the outside of the fork, chevrons on the loop, hanging fire on the loop
+    cut = next(r for r in track['shortcuts'] if r['id'] == 'catwalk_cut')
+    for back in (3, 7):
+        node = ctx.node_before(cut['node'], back * 4.8)
+        P.at_node('shortcut_board', 'riot-shortcut-board', node, -(P.edge(node) + 3.2), face='road', spans=True)
+    for u in (.36, .48, .60, .72, .84):                             # steel W-piers carry the raised catwalk deck; burners flank its weaving middle
+        x, z, y, heading = route_frame(cut, u)
+        top = y - .7
+        if top > 1.4:
+            P.put('catwalk_pier', 'razor-bridge-pier', x, z, heading, scale=[round((cut['width'] + 1.2) / 24.2, 3), round(top / 10.05, 3), 1.0], spans=True)
+    lo, hi = ctx.zone('detour')
+    for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 14, minimum=.02)):
+        side = P.outside(node)
+        chevron(P, 'detour_chevron', node, side, 2.4, k)
+    for node in along(ctx, lo + 2, hi - 2, 26):
+        pylon(P, 'detour_pylon', node, P.outside(node) * (P.edge(node) + 4.6), 1.0)
+    # --- DRIFTWALL RING: the painted driftwall on the outside of the sweepers, stands behind it, pylons
+    lo, hi = ctx.zone('ring')
+    for node in along(ctx, lo + 1, hi - 1, 17.0):
+        side = P.outside(node)
+        P.at_node('ring_wall', driftwall(side), node, side * (P.edge(node) + 1.6 + 1.7), face='road')
+    wall_seq(P, ctx, 'ring_stand', STANDS, lo + 10, lo + 70, 6.0, sides=(1,))
+    for node in along(ctx, lo + 4, hi - 4, 22):
+        pylon(P, 'ring_pylon', node, -P.outside(node) * (P.edge(node) + 4.6), 1.15)
+    # --- RIOT FINALE: stands, banners and flames lead back into the arena
+    lo, hi = ctx.zone('finale')
+    wall_seq(P, ctx, 'finale_stand', STANDS, lo + 6, hi - 4, 6.0)
+    for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 13, minimum=.02)):
+        side = P.outside(node)
+        chevron(P, 'finale_chevron', node, side, 2.4, k)
+    for k, node in enumerate(along(ctx, lo + 4, hi - 2, 18)):
+        pylon(P, 'finale_pylon', node, P.outside(node) * (P.edge(node) + 3.4), 1.1)
+        P.at_node('finale_banner', ['riot-banner-a', 'riot-banner-b'][k % 2], node, -P.outside(node) * (P.edge(node) + 2.4), face='road')
+    seal_mouths(P, track)
+    plazas(P, track, rng)
+    ground_patches(P, track, rng)
+    midground(P, ctx, rng)
+    trackside(P, ctx, rng)
+    overhead(P, ctx)
+    lamp_posts(P, ctx)
+    breakneck(P, ctx)
+    skyline(P, track, rng)
+    return P
+
+
+def light_pools(P, ctx):
+    m, nodes = ctx.marks, ctx.nodes
+
+    def pool(node, along_, lateral, y, color, radius, intensity, priority, energy=.35, pulse=.25):
+        x, z, _ = at(nodes, node, along_, lateral)
+        base = P.node_y(node) if P.elev else 0
+        return dict(position=[round(x, 2), round(base + y, 2), round(z, 2)], color=color, radius=radius, intensity=intensity,
+                    priority=priority, music=dict(energy=energy, pulse=pulse))
+    pools = [pool(1, 14, 0, 7.0, [1, .62, .46], 22, 2.2, 3.4, .35, .2),
+             pool(m['alley_start'] + 8, 0, 0, 5.0, [1, .40, .30], 14, 1.9, 2.2, .35, .25),
+             pool(m['razor_neck'] + 2, 0, 0, 9.0, [1, .35, .30], 18, 2.2, 2.8, .4, .3),
+             pool(m['bridge_top'] + 3, 0, 0, 9.0, [1, .40, .32], 16, 2.0, 2.4, .4, .3),
+             pool(m['press_a'], 0, 0, 5.0, [1, .55, .22], 14, 2.2, 2.2, .4, .3),
+             pool(m['press_b'], 0, 0, 5.0, [1, .55, .22], 14, 2.2, 2.2, .4, .3),
+             pool(m['cut_entry'], -10, 0, 5.0, [1, .42, .36], 14, 2.0, 2.3, .3, .2),
+             pool(m['ring_end'] - 30, 0, 0, 5.0, [1, .45, .42], 16, 1.8, 2.0, .3, .25),
+             pool(m['finale_chicane'], 0, 0, 5.0, [1, .5, .4], 14, 1.9, 2.0, .35, .25)]
+    return pools
+
+
+def life(P, ctx):
+    out = list(P.hardware) + list(P.machines)
+    for k, (x, y, z, s, *rest) in enumerate(P.flames):
+        # Layered flame: eight outer tongues flicker (stretch/thin, music-deepened), the bright core inside swirls on its own clock.
+        out.append(entry(f'flame_{k}', 'flame-riot', x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3),
+                         environment_animation=dict(type='flicker', speed=round(1.05 + (k % 5) * .08, 3), amplitude=.17, squash=.55,
+                                                    music_gain=.6, phase=round((k % 7) * .137, 3)), unlit=True))
+        if not rest or rest[0]:
+            out.append(entry(f'flame_core_{k}', 'flame-riot-core', x, round(y, 3), z, 0, scale=round(s * 1.05, 3),
+                             environment_animation=dict(type='rotate', axis='y', speed=round(.8 + (k % 4) * .12, 3), phase=round((k % 5) * .2, 3)), unlit=True))
+    for k, (x, y, z, s) in enumerate(P.embers):
+        out.append(entry(f'embers_{k}', 'ember-riot', x, round(y + .5, 3), z, round(k * 1.3, 3), scale=round(s * .8, 3), unlit=True,
+                         environment_animation=dict(type='scroll', axis='y', speed=.7, distance=5.0, phase=round(.31 * k, 2), minimum_energy=.2)))
+    return out

@@ -37,12 +37,18 @@ function M.lobby(i)
     local n=i.slots or #i.cards
     local cards,ready,joined,lost={},0,0,nil
     local available=false
-    for _,d in ipairs(i.devices or {}) do if not d.slot and not d.unknown then available=true end end
+    for _,d in ipairs(i.devices or {}) do if not d.slot and not d.unknown and d.connected~=false then available=true end end
     for number=1,n do
         local c=i.cards[number]
         cards[number]={number=number,status=c.status,kind=c.kind,label=c.kind and M.label(c),name=M.name(c),
             word=M.WORD[c.status],prompt=M.PROMPT[c.status],accepts=M.accepts(number),
             help=c.status=="lost" and (available and M.LOST_AVAILABLE or M.LOST_HELP) or nil}
+        local eligible=false
+        for _,d in ipairs(i.devices or {}) do
+            if d.connected~=false and not d.unknown and not d.slot and (d.kind=="gamepad" or number==1) then eligible=true end
+        end
+        cards[number].available=eligible
+        cards[number].eligibility=eligible and "DEVICE AVAILABLE" or "CONNECT CONTROLLER"
         if c.status~="empty" then joined=joined+1 end
         if c.status=="ready" then ready=ready+1 end
         if c.status=="lost" and not lost then lost=number end
@@ -57,7 +63,12 @@ function M.lobby(i)
     status.can_continue=status.level=="band"
     local list={}
     for _,d in ipairs(i.devices or {}) do
-        list[#list+1]={kind=d.kind,label=M.label(d),name=M.name(d),unknown=d.unknown,slot=d.slot,owner=d.slot and ("PLAYER "..d.slot) or "AVAILABLE"}
+        local status=d.connected==false and "DISCONNECTED" or d.unknown and "UNMAPPED" or d.slot and "IN USE - P"..d.slot or "AVAILABLE"
+        list[#list+1]={kind=d.kind,label=M.label(d),name=M.name(d),unknown=d.unknown,slot=d.slot,status=status,
+            owner=d.slot and ("PLAYER "..d.slot) or "AVAILABLE",connected=d.connected~=false}
+    end
+    if #list==1 and list[1].kind=="keyboard" then
+        list[2]={kind="gamepad",label="CONTROLLER",status="NOT CONNECTED",connected=false}
     end
     local notice=i.notice and i.now and i.now-i.notice.at<M.NOTICE_SECONDS and M.NOTICE[i.notice.reason] or nil
     return {cards=cards,status=status,devices=list,notice=notice,ready=ready,joined=joined,lost=lost,slots=n}
@@ -67,10 +78,14 @@ function M.snapshot()
     local devices=require "game.core.input.devices"
     local cards,list,order={},{},{}
     for number=1,devices.SLOTS do cards[number]=devices.card(number) end
-    for _,d in pairs(devices.devices) do if d.connected then order[#order+1]=d end end
-    table.sort(order,function(a,b) return (a.index or -1)<(b.index or -1) end)
+    for _,d in pairs(devices.devices) do if d.connected or devices.slot_for(d) then order[#order+1]=d end end
+    table.sort(order,function(a,b)
+        if a.index==b.index then return (a.generation or 0)<(b.generation or 0) end
+        return (a.index or -1)<(b.index or -1)
+    end)
     for _,d in ipairs(order) do
-        list[#list+1]={kind=d.id=="keyboard" and "keyboard" or "gamepad",label=d.label,name=d.name,unknown=d.unknown,slot=devices.slot_for(d)}
+        list[#list+1]={kind=d.id=="keyboard" and "keyboard" or "gamepad",label=d.label,name=d.name,
+            unknown=d.unknown,slot=devices.slot_for(d),connected=d.connected}
     end
     return {cards=cards,devices=list,slots=devices.SLOTS,now=devices.clock(),notice=require("game.app.state").lobby_notice}
 end
@@ -79,15 +94,6 @@ function M.racer(number,racers)
     local e=racers.entries[number]
     local driver,kart=e and racers.drivers[e.driver],e and racers.karts[e.kart]
     if driver and kart then return {driver=driver.display_name:upper(),kart=kart.display_name:upper()} end
-end
--- Equipped Garage paint and trail (one shared profile; both co-op karts wear them).
-function M.appearance(profile)
-    local rewards=require "game.core.progression.rewards"
-    local function pick(kind)
-        local r=rewards.equipped(profile,kind)
-        return {name=r and r.name:upper() or "STANDARD",color=r and r.color}
-    end
-    return {paint=pick("kart_color"),trail=pick("cosmetic_trail")}
 end
 -- Static rules, with the numbers read from content. Each line is true of the shipped co-op code.
 function M.rules(unlock_position)

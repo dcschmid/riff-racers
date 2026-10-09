@@ -40,6 +40,29 @@ M.ROWS={
 M.TIPS={"Build Groove with drifts, jumps and special routes.","Spend Groove on Amplify for a burst of speed."}
 M.LEGEND="FACE BUTTONS SHOWN BY POSITION  -  BOTTOM = A / CROSS"
 M.COLUMN_TITLE={keyboard="KEYBOARD",gamepad="CONTROLLER"}
+-- Keep the help table truthful after a driving binding changes.
+function M.rows(profile)
+    local bindings=require "game.core.preferences.bindings"
+    local map=profile and profile.preferences and profile.preferences.controls.bindings or bindings.defaults
+    local out={};local action={accelerate="throttle",brake="brake",drift="drift",amplify="remix",recover="recover"}
+    local faces={pad_confirm="south",pad_back="east",pad_recover="north",pad_west="west"}
+    local function cell(kind,ids)
+        local tokens={}
+        for _,id in ipairs(ids) do for _,key in ipairs(map[kind][id]) do
+            if #tokens>0 then tokens[#tokens+1]=SEP end
+            tokens[#tokens+1]=kind=="keyboard" and cap(bindings.keys[key]) or faces[key] and face(faces[key],bindings.buttons[key]:gsub(" FACE","")) or word(bindings.buttons[key])
+        end end
+        return tokens
+    end
+    for _,row in ipairs(M.ROWS) do
+        local copy={};for k,v in pairs(row) do copy[k]=v end
+        if row.id=="steer" then copy.keyboard=cell("keyboard",{"left","right"})
+        elseif action[row.id] then copy.keyboard=cell("keyboard",{action[row.id]}) end
+        if row.id=="drift" or row.id=="amplify" or row.id=="recover" then copy.gamepad=cell("gamepad",{action[row.id]}) end
+        out[#out+1]=copy
+    end
+    return out
+end
 M.HELP={keyboard={{"ESC / ENTER","BACK"}},gamepad={{"B / A","BACK"}},both={{"ESC / ENTER / B / A","BACK"}}}
 -- Which device column leads and how strongly each is shown. `both` (no input seen yet, a pad is connected) keeps
 -- the keyboard first and neither dimmed.

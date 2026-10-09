@@ -140,3 +140,20 @@ a separate attribution above. Source-pack hashes are unchanged.
 - License: `LicenseRef-User-Supplied-Riff-Logo`; project-specific permission, no public redistribution license asserted. See `assets/licenses/RIFF-LOGO.txt`.
 - Source SHA-256: `47ba83328d0e8853d68f8d686f3adf3a230cae290ef2239b2df2fa2d4352195b`.
 - Runtime: `assets/processed/ui/riff-racers-logo.png`, losslessly optimized RGBA PNG, 2048 x 682; no cropping, resizing or artwork changes.
+
+## Local Co-op roster previews (2026-10-08)
+
+- Creator: Project contributors.
+- Source: Existing original CC0 Mika Blaze / Riff Runner and Jax Riot / Road Howler roster models, rendered through the live Blender MCP session.
+- License: CC0-1.0; inherited roster dedication above. Riff Runner's baked lettering retains the registered Lato OFL-1.1 attribution.
+- Runtime: `assets/processed/ui/coop-player-1.png` and `coop-player-2.png`, transparent 768 x 432 sprites; no runtime cameras or model rendering added.
+- Provenance: `assets/processed/ui/coop-previews.json` records input/output SHA-256 hashes, camera, lights, material settings and assembly offsets. Existing GLBs, Blender masters and immutable source packs are unchanged.
+
+### Garage backstage workshop — original CC0 project geometry (2026-10-09)
+
+Authored in the live Blender session through MCP for Blender. Separate retained master and runtime GLB; no external models, samples or textures. Workshop cabinets, speakers, truss, monitors, cases, floor and turntable use the existing Surface/color material contract. Original RIFF RACERS lettering uses Blender's bundled Bfont and is converted to mesh. Immutable source assets are unchanged. Runtime is one mesh/material with no textures.
+
+| File | SHA-256 |
+| --- | --- |
+| `assets/blender/garage/backstage-workshop.blend` | `4007d15b7c73e3b00e7f348acf93dd942c0fe5629302640531aba7be88d7d82f` |
+| `assets/processed/garage/backstage-workshop.glb` | `cf68bcd00c225ce5f5600a091679de5bd96cf6d56580e42eb431293f6459ec3e` |

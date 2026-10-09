@@ -15,7 +15,7 @@ def key(name,down):
     xt.XTestFakeKeyEvent(display,x.XKeysymToKeycode(display,x.XStringToKeysym(name.encode())),down,0);x.XFlush(display)
 def tap(name):
     if os.environ.get('RIFF_FOCUS_INPUT')=='1':run.focus()
-    binding={'Down':'brake','Up':'throttle','Left':'left','Right':'right','Return':'start','Escape':'back','space':'drift','Page_Down':'page_down'}[name]
+    binding={'Down':'brake','Up':'throttle','Left':'left','Right':'right','Return':'start','Escape':'back','space':'drift','Page_Down':'page_down','Tab':'garage_category'}[name]
     def acknowledged(prefix,start):
         deadline=time.monotonic()+5
         while time.monotonic()<deadline:
@@ -30,6 +30,9 @@ def tap(name):
     if run.process.poll() is None:acknowledged('SHELL_RELEASE',start)
     time.sleep(.25)
 def shot(name): subprocess.run(['import','-window','root',str(OUT/(name+'.png'))],check=True,timeout=15)
+def settings_categories(*names):
+    for name in names:
+        tap('Tab');run.wait('SHELL_SETTINGS '+name);time.sleep(.3)
 def continue_result(page):
     tap('Return')
     marker='SHELL_RESULT_PAGE '+page
@@ -113,10 +116,10 @@ def main():
         start=run.log.stat().st_size
         for _ in range(4):tap('Down')
         tap('Return');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');time.sleep(.4);shot('settings-paused')
-        tap('Left');run.wait('SHELL_VOLUME master 0.9');tap('Right');run.wait('SHELL_VOLUME master 1.0')
-        for _ in range(5):tap('Down')
+        tap('Left');run.wait('SHELL_VOLUME master 0.95');tap('Right');run.wait('SHELL_VOLUME master 1.00')
+        settings_categories('controls','graphics','gameplay')
         tap('Return');run.wait('SHELL_PAUSE ASSISTS paused=true');time.sleep(.4);shot('assists-paused');tap('Escape');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE')
-        for _ in range(6):tap('Down')
+        tap('Down');tap('Down')
         tap('Return');time.sleep(.5)
         tap('Escape');run.wait('SHELL_PAUSE PAUSE paused=true');time.sleep(.3)
         since=run.log.read_bytes()[start:].decode(errors='ignore')
@@ -130,8 +133,9 @@ def main():
         tap('Right');tap('Return');run.wait('SHELL_STATE TRACK_SELECT')
         run.wait('SHELL_SCENE showcase');tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
         # Settings save, replay intro returns to Settings, credits are navigable.
-        tap('Down');tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE SETTINGS');tap('Left');shot('settings')
-        for _ in range(6):tap('Down')
+        tap('Down');tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE SETTINGS')
+        settings_categories('accessibility','credits','audio');tap('Left');shot('settings')
+        settings_categories('controls','graphics','gameplay');tap('Down');tap('Down')
         tap('Return');run.wait('SHELL_STATE INTRO');tap('Return');run.wait('SHELL_STATE SETTINGS')
         time.sleep(.5);assert 'SHELL_STATE TITLE' not in run.log.read_text()[run.cursor:],'Replay skip fired intro_done twice'
         tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
@@ -155,7 +159,7 @@ def main():
         tap('Return');run.wait('SHELL_CONFIRM main_menu');tap('Right');tap('Return');run.wait('SHELL_STATE MAIN_MENU');run.wait('SHELL_SCENE showcase')
         time.sleep(.4);assert run.log.read_bytes()[start:].decode(errors='ignore').count('SHELL_MUSIC_HOOK menu MAIN_MENU')==1,'Leaving Pause for the main menu starts menu music exactly once';run.close()
         run=Run('persistent-settings',profile);runs.append(run)
-        run.wait('SHELL_SETTINGS 0.9 true');run.wait('SHELL_STATE TITLE');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
+        run.wait('SHELL_SETTINGS 0.95 true');run.wait('SHELL_STATE TITLE');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
         for _ in range(5):tap('Down')
         tap('Return');run.process.wait(timeout=15)
         assert run.process.returncode==0;run.stream.close()

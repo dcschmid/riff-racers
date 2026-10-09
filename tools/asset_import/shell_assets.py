@@ -41,6 +41,23 @@ def artifacts(root=ROOT):
     if foundation.is_dir():
         for path in sorted(foundation.glob('*.json')):
             out['game/content/foundation/'+path.stem+'.lua']='-- Generated from '+path.name+'.\nreturn '+lua(json.loads(path.read_text()))+'\n'
+    # Model-only Garage roster: generated from the same IDs and model paths as the race roster.
+    roster=json.loads((root/'game/content/racers.json').read_text())
+    garage='components { id: "stage" component: "/game/ui/showcase/stage.script" }\ncomponents { id: "spark_factory" component: "/game/core/feedback/spark.factory" }\n'
+    variants=[]
+    for kind in ('kart','driver'):
+        for id,d in roster[kind+'s'].items():variants.append((kind+'_'+id,'/game/content/'+kind+'s/'+Path(d['model']).stem+'.model'))
+    variants.append(('wheel_factory','/game/content/wheels/kart-wheel.model'))
+    for id,k in roster['karts'].items():
+        if k.get('wheel_factory'):
+            factory_id=k['wheel_factory'].split('#')[-1].removeprefix('wheels_')
+            variants.append(('wheel_'+id,'/game/content/wheels/'+factory_id.replace('_','-')+'.model'))
+    for id,model in variants:
+        base='game/ui/showcase/roster/'+id
+        out[base+'.go']='components { id: "model" component: '+json.dumps(model)+' }\n'
+        out[base+'.factory']='prototype: "/'+base+'.go"\n'
+        garage+='components { id: "garage_'+id+'" component: "/'+base+'.factory" }\n'
+    out['game/ui/showcase/roster/garage_factories.go']=garage
     return out
 
 MUREKA_HOOKS=('menu','preview','race','final_lap','results','victory','amplify')

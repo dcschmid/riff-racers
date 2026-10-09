@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Actual-engine Settings review: real input, every category, presets, capture, persistence.
+Run under Xvfb: python3 tools/validation/settings_probe.py <engine> <WxH> [full|shots|pad].
+Uses an isolated save, removed after verification. No settings are injected into the game.
+"""
+import json,os,re,sys,time
+from pathlib import Path
+from menu_probe import Run,key,ROOT
+from hud_shots_probe import press,capture,clean
+OUT=ROOT/'build/evidence/settings'/sys.argv[2];OUT.mkdir(parents=True,exist_ok=True)
+def prefs(run):
+    lines=re.findall(r'SHELL_PREFERENCES (.+)',run.log.read_text())
+    assert lines,'Missing actual preference evidence'
+    return json.loads(lines[-1])
+def change(run,name):
+    before=len(re.findall('SHELL_PREFERENCES ',run.log.read_text()))
+    press(run,name)
+    deadline=time.monotonic()+5
+    while len(re.findall('SHELL_PREFERENCES ',run.log.read_text()))<=before:
+        assert run.process.poll() is None
+        if time.monotonic()>deadline:raise RuntimeError('Preference did not apply: '+name)
+        time.sleep(.02)
+def switch(run,name):
+    press(run,'Tab');run.wait('SHELL_SETTINGS '+name);time.sleep(.3)
+def enter(run):
+    run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(.7)
+    press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
+    for _ in range(3):press(run,'Down')
+    press(run,'Return');run.wait('SHELL_STATE SETTINGS');time.sleep(.5)
+def shot(name):time.sleep(.35);capture(OUT,name)
+def check(run):
+    text=run.log.read_text()
+    # Xvfb lacks DRI3: a physical-device rejection followed by llvmpipe selection is expected.
+    errors=[l for l in text.splitlines() if re.search('ERROR:(SCRIPT|RESOURCE|GRAPHICS)',l)]
+    errors=[l for l in errors if not ('Device selection failed for device' in l and 'Vulkan device selected:' in text)]
+    assert not errors,'Engine errors: '+repr(errors)
+    nodes=[int(n) for n in re.findall(r'SHELL_NODES SETTINGS (\d+)',text)]
+    assert nodes and max(nodes)<=380,('Settings node budget',nodes)
+    return max(nodes)
+def keyboard(size,full):
+    profile='settings-qa-'+size+'-'+str(os.getpid());runs=[]
+    extra=('--config=racing.boot_mode=track_select','--config=racing.menu_window='+size,'--config=racing.settings_probe=1')
+    run=Run('settings-'+size,profile,extra);runs.append(run)
+    try:
+        enter(run);shot('audio')
+        change(run,'Left');assert prefs(run)['master']==.95
+        for _ in range(7):press(run,'Down')
+        shot('audio-scrolled');change(run,'Return');assert prefs(run)['preferences']['audio']['mute_unfocused']
+        switch(run,'controls');shot('controls-general');change(run,'Right')
+        assert prefs(run)['preferences']['controls']['steering_deadzone']==.25
+        press(run,'Up');press(run,'Right');press(run,'Return');run.wait('SHELL_SETTINGS controls tab=2');shot('controller-bindings')
+        press(run,'Up');press(run,'Right');press(run,'Return');run.wait('SHELL_SETTINGS controls tab=3');shot('keyboard-bindings')
+        if full:
+            press(run,'Return');time.sleep(.2);shot('binding-capture');press(run,'s');time.sleep(.3);shot('binding-conflict')
+            assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle'][0]=='key_w'
+            press(run,'Left');change(run,'Return');assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle']==['key_s']
+            shot('binding-swapped')
+            # Capture can be cancelled without a mutation.
+            press(run,'Return');press(run,'Escape');time.sleep(.25)
+            assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle']==['key_s']
+            for _ in range(7):press(run,'Down')
+            shot('keyboard-scrolled');press(run,'Return');press(run,'Left');change(run,'Return')
+            assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle'][0]=='key_w'
+        switch(run,'graphics');shot('graphics-high')
+        if full:
+            change(run,'Return');assert not prefs(run)['preferences']['graphics']['vsync']
+            press(run,'Down');change(run,'Right');assert prefs(run)['preferences']['graphics']['frame_limit']==90
+            press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['graphics']['render_scale']==90
+            shot('graphics-scaled')
+            press(run,'Down');change(run,'Return');assert not prefs(run)['preferences']['graphics']['surface_detail']
+            press(run,'Down');change(run,'Return');assert not prefs(run)['preferences']['graphics']['color_grade']
+            press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['graphics']['bloom'];shot('graphics-glow')
+            press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['graphics']['particles']=='MEDIUM'
+            # Reset category asks, defaults to KEEP, then deliberate confirmation restores actual quality.
+            press(run,'Down');press(run,'Return');shot('reset-confirm');press(run,'Left');change(run,'Return')
+            assert prefs(run)['preferences']['graphics']['render_scale']==100 and not prefs(run)['preferences']['graphics']['bloom']
+            # Run is on Reset category. Next = LOW quick preset.
+            press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['graphics']['render_scale']==67;shot('graphics-low-preset')
+        switch(run,'gameplay');shot('gameplay')
+        press(run,'Return');run.wait('SHELL_STATE ASSISTS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
+        press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['gameplay']['speed_effects']=='LOW'
+        switch(run,'accessibility');shot('accessibility')
+        if full:
+            change(run,'Right');assert prefs(run)['preferences']['accessibility']['hud_scale']==110
+            press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return')
+            shot('accessibility-reduced')
+        switch(run,'credits');shot('credits-action')
+        press(run,'Return');run.wait('SHELL_STATE CREDITS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
+        saved=prefs(run);press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU');run.close()
+        if full:
+            # Restart the actual process with its actual profile, and compare all preferences.
+            run=Run('settings-persistence-'+size,profile,extra);runs.append(run);enter(run)
+            assert prefs(run)==saved,'Restart changed saved preferences'
+            shot('after-restart')
+            # Fresh focus is audio; all-settings reset is reached without a mouse.
+            for _ in range(5):switch(run,['controls','graphics','gameplay','accessibility','credits'][_])
+            press(run,'Down');press(run,'Return');shot('reset-all-default-keep');press(run,'Return');time.sleep(.2)
+            assert prefs(run)==saved,'Default confirmation must keep settings'
+            press(run,'Return');press(run,'Left');change(run,'Return')
+            final=prefs(run)
+            assert final['master']==1 and final['preferences']['controls']['steering_deadzone']==.2
+            assert final['preferences']['graphics']['render_scale']==100 and final['preferences']['accessibility']['hud_scale']==100
+            assert final['fans']==saved['fans'] and final['equipped']==saved['equipped'] and final['intro_seen']==saved['intro_seen']
+        print('SETTINGS PASS',size,'full' if full else 'shots','nodes',max(check(r) for r in runs),flush=True)
+    finally:
+        for r in runs:
+            if r.process.poll() is None:r.close()
+            clean(r)
+if __name__=='__main__':keyboard(sys.argv[2],len(sys.argv)<4 or sys.argv[3]=='full')

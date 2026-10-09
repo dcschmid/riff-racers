@@ -9,7 +9,7 @@ function M.values(session)
         if session.karts[id].remix_time>0 then energy=env.remix_energy or 1;solo=energy;break end
     end
     local beat=session.clock.time*session.world.music.bpm/60
-    local pulse=math.exp(-(beat%1)*7)
+    local pulse=require("game.core.preferences.runtime").get("accessibility.reduced_flashing") and 0 or math.exp(-(beat%1)*7)
     return energy,solo,pulse,beat
 end
 function M.step(session)

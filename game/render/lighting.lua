@@ -78,6 +78,12 @@ function M.apply(self,constants,inverse_view,player_slot)
             colors[i]=p and v4(p.color,p.intensity*(1+.04*math.sin(stage.time*2))) or dark
         end
         constants.pool_pos=positions;constants.pool_col=colors
+        constants.grid=vmath.vector4(stage.shadow and 1 or 0,0,0,0)
+        if stage.shadow then
+            local s=stage.shadow
+            constants.kart_pos[1]=v4(s.position)
+            constants.kart_dir[1]=vmath.vector4(math.sin(s.yaw),math.cos(s.yaw),1.48,.88)
+        end
         return
     end
     if not session.world.environment.lighting then return end
@@ -116,7 +122,7 @@ function M.apply(self,constants,inverse_view,player_slot)
             -- Restrained life: stage pools breathe with section energy/beat, furnaces flicker.
             local music=a.rule.music
             local level=music and (1-music.energy+music.energy*math.min(1.4,energy)+music.pulse*pulse) or 1
-            if a.rule.flicker then level=level*(1+a.rule.flicker*math.sin(time*11+a.phase)*math.sin(time*4.3+a.phase*2)) end
+            if a.rule.flicker and not require("game.core.preferences.runtime").get("accessibility.reduced_flashing") then level=level*(1+a.rule.flicker*math.sin(time*11+a.phase)*math.sin(time*4.3+a.phase*2)) end
             state.pool_pos[i]=a.pos
             state.pool_col[i]=vmath.vector4(a.color.x,a.color.y,a.color.z,a.color.w*fade*level)
         end

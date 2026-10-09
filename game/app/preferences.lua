@@ -10,5 +10,6 @@ function M.apply(data)
     for _,category in ipairs({"master","music","sfx","ambience","ui"}) do
         audio.set_category_volume(category,data[category] or 1)
     end
+    require("game.core.preferences.runtime").apply(data)
 end
 return M

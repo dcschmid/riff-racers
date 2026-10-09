@@ -145,10 +145,10 @@ function M.run(o)
         events.on(session.bus,name,function(data)
             if data.driver_id==1 then
                 result.events[name]=result.events[name]+1
-                if name=="recovery" or name=="hazard_hit" then
+                if name=="recovery" or name=="hazard_hit" or name=="special_route_failed" then
                     local k=session.karts[1]
                     result.notes=result.notes or {}
-                    result.notes[#result.notes+1]=string.format('%s t=%.1f node=%d x=%.0f z=%.0f',name,session.race.elapsed,session.race.drivers[1].node or 0,k.x,k.z)
+                    result.notes[#result.notes+1]=string.format('%s%s t=%.1f node=%d x=%.0f z=%.0f y=%.1f',name,data.reason and (' '..data.reason) or '',session.race.elapsed,session.race.drivers[1].node or 0,k.x,k.z,k.y or 0)
                 end
             end
             if name:find("special_route") and data.driver_id==1 then

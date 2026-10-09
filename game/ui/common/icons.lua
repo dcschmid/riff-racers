@@ -83,6 +83,22 @@ local function disc(self,icon,x,y,d,c)
     if not glow.ok.disc then return part(self,icon,x,y,d*.85,d*.85,c) end
     local node=glow.node(self,"disc",x,y,d,d,c);icon.nodes[#icon.nodes+1]=node;return node
 end
+-- Wheel rim and six spokes use five primitives, shared by Garage rows and tiles.
+function M.wheel(self,x,y,s,c)
+    local icon={nodes={}};c=c or M.colors.silver
+    disc(self,icon,x,y,s,c);disc(self,icon,x,y,s*.72,{.035,.045,.09,1})
+    for _,a in ipairs({0,60,120}) do part(self,icon,x,y,s*.65,s*.075,c,a) end
+    return icon
+end
+-- Two racer silhouettes for shared lobby readiness, using the existing disc and box primitives.
+function M.players(self,x,y,s,c)
+    local icon={nodes={}};c=c or M.colors.slate
+    disc(self,icon,x+s*.25,y+s*.12,s*.29,shade(c,.78))
+    part(self,icon,x+s*.25,y-s*.25,s*.34,s*.34,shade(c,.78))
+    disc(self,icon,x-s*.16,y+s*.22,s*.38,c)
+    part(self,icon,x-s*.16,y-s*.24,s*.53,s*.43,c)
+    return icon
+end
 -- Side-view kart silhouette facing right, s units long: paint tints the body, trim the stripe, wings and helmet.
 function M.kart(self,x,y,s,paint,trim)
     paint=paint or M.colors.slate;trim=trim or M.colors.silver
@@ -95,6 +111,30 @@ function M.kart(self,x,y,s,paint,trim)
     disc(self,icon,x-s*.02,y+s*.17,s*.12,trim);part(self,icon,x+s*.035,y+s*.17,s*.05,s*.03,ink)         -- helmet, visor
     part(self,icon,x+s*.43,y-s*.115,s*.1,s*.03,trim)                       -- front wing
     for _,wx in ipairs({-.25,.27}) do disc(self,icon,x+s*wx,y-s*.125,s*.17,tyre);disc(self,icon,x+s*wx,y-s*.125,s*.07,trim) end
+    return icon
+end
+function M.speaker(self,x,y,s,c)
+    local icon={nodes={}};c=c or M.colors.slate
+    part(self,icon,x-s*.28,y,s*.22,s*.3,c);part(self,icon,x-s*.08,y,s*.23,s*.52,c)
+    for _,a in ipairs({-1,1}) do part(self,icon,x+s*.28,y+a*s*.17,s*.08,s*.32,c,a*25) end
+    return icon
+end
+function M.monitor(self,x,y,s,c)
+    local icon={nodes={}};c=c or M.colors.slate
+    part(self,icon,x,y+s*.08,s*.92,s*.6,c);part(self,icon,x,y+s*.08,s*.74,s*.42,{.035,.045,.09,1})
+    part(self,icon,x,y-s*.3,s*.09,s*.2,c);part(self,icon,x,y-s*.4,s*.47,s*.07,c)
+    return icon
+end
+function M.accessibility(self,x,y,s,c)
+    local icon={nodes={}};c=c or M.colors.slate
+    disc(self,icon,x,y+s*.32,s*.22,c);part(self,icon,x,y-s*.03,s*.12,s*.4,c)
+    part(self,icon,x,y+s*.09,s*.76,s*.09,c)
+    for _,a in ipairs({-1,1}) do part(self,icon,x+a*s*.14,y-s*.32,s*.09,s*.4,c,a*24) end
+    return icon
+end
+function M.list(self,x,y,s,c)
+    local icon={nodes={}};c=c or M.colors.slate
+    for i=-1,1 do part(self,icon,x-s*.32,y+i*s*.25,s*.15,s*.14,c);part(self,icon,x+s*.1,y+i*s*.25,s*.5,s*.1,c) end
     return icon
 end
 return M

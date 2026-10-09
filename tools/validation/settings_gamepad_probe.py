@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Real Linux gamepad hot-plug, remapping, live controls, mixed input and mouse Settings QA.
+Run under Xvfb at 1280x720. No preference injection; isolated saves are removed.
+"""
+import ctypes,os,re,sys,time
+from virtual_gamepad import Gamepad
+from menu_probe import Run,x,xt,display
+from hud_shots_probe import press,clean,capture
+from settings_probe import enter,prefs,check,OUT
+
+def main():
+    pad=Gamepad();run=Run('settings-gamepad','settings-pad-'+str(os.getpid()),
+        ('--config=racing.boot_mode=track_select','--config=racing.menu_window=1280x720','--config=racing.settings_probe=1'))
+    def event(kind,code,value,binding):
+        start=run.log.stat().st_size;pad.event(kind,code,value)
+        def ack(prefix):
+            deadline=time.monotonic()+8
+            while time.monotonic()<deadline:
+                if any(prefix in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):return
+                assert run.process.poll() is None;time.sleep(.01)
+            raise RuntimeError('Controller acknowledgement missing: '+prefix+' '+binding)
+        try:ack('SHELL_INPUT')
+        finally:pad.event(kind,code,0)
+        ack('SHELL_RELEASE');time.sleep(.25)
+    def button(code,binding):event(1,code,1,binding)
+    def down():event(3,17,1,'menu_down')
+    def right():event(3,16,1,'menu_right')
+    def left():event(3,16,-1,'menu_left')
+    def shot(name):time.sleep(.4);capture(OUT,'pad-'+name)
+    def click(px,py):
+        xt.XTestFakeMotionEvent.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_ulong]
+        xt.XTestFakeButtonEvent.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int,ctypes.c_ulong]
+        xt.XTestFakeMotionEvent(display,-1,px,py,0);x.XFlush(display);time.sleep(.1)
+        xt.XTestFakeButtonEvent(display,1,1,0);x.XFlush(display);time.sleep(.12)
+        xt.XTestFakeButtonEvent(display,1,0,0);x.XFlush(display);time.sleep(.4)
+    try:
+        enter(run);left();assert prefs(run)['master']==.95
+        button(311,'pad_drift');run.wait('SHELL_SETTINGS controls');right()
+        assert prefs(run)['preferences']['controls']['steering_deadzone']==.25
+        # Small raw motion stays below menu threshold; trigger travel uses the real driver.
+        pad.event(3,0,3500);pad.event(3,5,0);pad.event(3,2,-16000);shot('live-axes')
+        pad.event(3,0,0);pad.event(3,5,-32768);pad.event(3,2,-32768)
+        event(3,17,-1,'menu_up');right();button(304,'pad_confirm');run.wait('SHELL_SETTINGS controls tab=2')
+        button(304,'pad_confirm');shot('binding-capture');button(304,'pad_confirm');shot('binding-conflict')
+        assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift'][0]=='pad_drift'
+        button(305,'pad_back');button(304,'pad_confirm');button(307,'pad_west')
+        assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift']==['pad_west'];shot('binding-remapped')
+        # Disconnect while capturing clears the modal and input repeat state.
+        button(304,'pad_confirm');pad.close();run.wait('SHELL_DISCONNECTED SETTINGS');shot('disconnected')
+        snapshot=run.log.stat().st_size;time.sleep(.8)
+        assert 'SHELL_FOCUS SETTINGS' not in run.log.read_text()[snapshot:],'Disconnected menu input repeated'
+        pad=Gamepad();time.sleep(.8);shot('reconnected')
+        # The reset-bindings row is reachable using only D-pad and A.
+        for _ in range(3):down()
+        button(304,'pad_confirm');left();button(304,'pad_confirm')
+        assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift'][0]=='pad_drift'
+        press(run,'Up');shot('keyboard-footer')
+        # Mouse category, slider arrows and modal must share the same focus model.
+        click(160,205);run.wait('SHELL_SETTINGS audio');click(575,256)
+        assert prefs(run)['master']==.9,'Mouse left arrow did not decrease the slider'
+        click(1120,113);shot('mouse-reset-dialog');click(160,205)
+        assert prefs(run)['master']==.9,'Click through a modal changed settings'
+        click(571,460);assert prefs(run)['master']==1,'Mouse confirmed reset did not apply'
+        shot('mouse-reset');print('SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse; nodes',check(run),flush=True)
+    finally:
+        pad.close();run.close();clean(run)
+if __name__=='__main__':main()

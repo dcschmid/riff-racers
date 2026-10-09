@@ -1,0 +1,4 @@
+images { image: "/assets/processed/ui/coop-player-1.png" }
+images { image: "/assets/processed/ui/coop-player-2.png" }
+margin: 2
+extrude_borders: 2

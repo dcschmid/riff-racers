@@ -39,7 +39,7 @@ function M.begin(self,o)
     self.cursor=controls.cursor(self,self.accent)
     self.ui=M.layer(self,"ui",{dx=transition.OFFSET.x,dy=transition.OFFSET.y})
     self.into=self.ui.node
-    view.header(self,o.kicker,o.title,o.subtitle)
+    if o.header then o.header(self,o.kicker,o.title,o.context) else view.header(self,o.kicker,o.title,o.subtitle) end
     if o.context then self.context=controls.context(self,1236,590,o.context) end
     self.into=nil
 end

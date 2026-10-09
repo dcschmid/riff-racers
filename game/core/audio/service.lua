@@ -1,14 +1,17 @@
 -- Shared native voices and category settings; soundtrack transitions live in music.lua.
 local registry=require "game.content.audio.sounds"
 local voices=require "game.core.audio.voices"
-local M={volumes={master=1,sfx=1,ambience=1,ui=1,music=1},hooks={},queue={},voices=voices}
+local M={volumes={master=1,sfx=1,ambience=1,ui=1,music=1},hooks={},queue={},voices=voices,focused=true}
+function M.focus_gain(on)
+    M.focused=on;sound.set_group_gain(hash("master"),on and M.volumes.master or 0)
+end
 local function clamp(v,a,b) return math.max(a,math.min(b,v)) end
 local function valid(h) return h and voices.active[h.serial]==h end
 function M.set_category_volume(category,value)
     assert(M.volumes[category]~=nil,"Unknown audio category")
     M.volumes[category]=clamp(value,0,1)
     if category=="master" or category=="music" or category=="ui" then
-        sound.set_group_gain(hash(category),M.volumes[category])
+        sound.set_group_gain(hash(category),category=="master" and not M.focused and 0 or M.volumes[category])
     else
         for _,bank in pairs(voices.banks) do
             if bank.categories[category] then sound.set_group_gain(hash(category),M.volumes[category]);break end

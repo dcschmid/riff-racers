@@ -1,113 +1,99 @@
--- One local co-op player card. build() creates the nodes of the card's CURRENT status inside its own group, centred on
--- the card so a scale reaction pivots on it (every status change rebuilds the view anyway); update() derives all motion
--- from view time and the time the status changed, so a rebuild leaves no timer behind. Coordinates inside build are
--- card-local: (0,0) is the card centre, y up.
+-- Shared setup surfaces and roster renders. Clock-derived motion survives same-screen rebuilds.
 local view=require "game.ui.common.view"
 local glow=require "game.ui.common.glow"
 local icons=require "game.ui.common.icons"
 local motion=require "game.ui.common.motion"
-local controls=require "game.ui.common.controls"
-local widgets=require "game.ui.common.widgets"
+local skin=require "game.ui.common.setup.skin"
+local surface=require "game.ui.common.setup.surface"
+local T=require "game.ui.common.setup.tokens"
+local hud=require "game.ui.title.hud"
 local identity=require "game.ui.coop.identity"
-local M={WARN={1,.38,.3,1}}
-local INK,SLATE={.035,.045,.09,1},{.38,.45,.62,1}
-local PANEL={empty={.055,.07,.12,.9},joined={.085,.115,.19,.97},ready={.07,.14,.2,.98},lost={.14,.07,.07,.97}}
-local function box(self,x,y,w,h,c) return view.box(self,640+x,360+y,w,h,c) end
-local function text(self,x,y,s,size,c,center) return view.text(self,640+x,360+y,s,size,c,center) end
+local M={WARN={1,.38,.3}}
+local strength={empty=.38,joined=.72,ready=1,lost=.45}
+local brightness={empty=.72,joined=.91,ready=1,lost=.46}
+local strip={empty=.48,joined=.75,ready=1,lost=.48}
+local function blend(values,status,previous,k)
+    local from=values[previous] or values[status];return from+(values[status]-from)*k
+end
 local function alpha(c,a) return {c[1],c[2],c[3],a} end
-local function sub(self,parent,x,y)
-    local g=view.group(self);gui.set_parent(g,parent,false);gui.set_position(g,vmath.vector3(x,y,0));return g
-end
-local function device_block(self,m,x,tone)
-    local pc=tone
+local function box(self,x,y,w,h,c) return view.box(self,640+x,360+y,w,h,c) end
+local function text(self,x,y,s,size,c,w) return skin.text(self,640+x,360+y,s,size,c,w) end
+local function display(self,x,y,s,size,c,w) return skin.display(self,640+x,360+y,s,size,c,w) end
+local function device(self,m,x,pc)
+    local tone=m.status=="lost" and M.WARN or T.pale
     if m.status=="empty" then
-        local gx=x+16
-        if m.accepts.keyboard then icons.keyboard(self,640+gx,360+62,30,alpha(SLATE,.5));gx=gx+44 end
-        icons.gamepad(self,640+gx,360+62,30,alpha(SLATE,.5))
-        text(self,x,28,m.accepts.keyboard and "KEYBOARD OR CONTROLLER" or "CONTROLLER",16,view.muted)
-        return
+        if m.accepts.keyboard then
+            icons.keyboard(self,640+x+21,392,34,T.pale)
+            text(self,x+49,32,"/",22,T.muted)
+            icons.gamepad(self,640+x+84,392,38,T.pale)
+        else icons.gamepad(self,640+x+55,392,44,T.pale) end
+        text(self,x,3,m.accepts.keyboard and "KEYBOARD OR" or "CONTROLLER",18,T.pale,160)
+        if m.accepts.keyboard then text(self,x,-19,"CONTROLLER",18,T.pale) end
+        text(self,x,-43,m.eligibility,14,m.available and pc or T.muted,160)
+    else
+        if m.kind=="keyboard" then icons.keyboard(self,640+x+23,392,40,pc)
+        else icons.gamepad(self,640+x+23,392,44,tone) end
+        text(self,x,-6,m.label or "",19,T.white,174)
+        text(self,x,-30,m.status=="lost" and "DISCONNECTED" or "ASSIGNED TO P"..m.number,15,tone,174)
+        if m.name and m.status~="lost" then text(self,x,-47,m.name,14,T.muted,174) end
     end
-    local dim=m.status=="lost"
-    local c=dim and alpha(SLATE,.7) or pc
-    if m.kind=="keyboard" then icons.keyboard(self,640+x+18,360+62,30,c) else icons.gamepad(self,640+x+18,360+62,30,c) end
-    local label=text(self,x+46,62,m.label or "",24,dim and view.muted or view.white);controls.fit(label,170)
-    if m.name and not dim then controls.fit(text(self,x,34,m.name,16,view.muted),216) end
 end
--- m: lobby model card; rect: {cx,cy,w,h}; ctx: {parent,racer,appearance,is_next}
 function M.build(self,m,rect,ctx)
     local w,h,status=rect.w,rect.h,m.status
-    local pc=identity.color(m.number)
-    local warn=status=="lost"
-    local tone=status=="empty" and identity.dim(m.number,.55) or pc
-    local g=view.group(self);gui.set_parent(g,ctx.parent,false);gui.set_position(g,vmath.vector3(rect.cx-640,rect.cy-360,0))
-    self.into=g
-    glow.ensure()
-    local card={group=g,status=status,number=m.number,color=warn and M.WARN or pc,w=w,h=h,is_next=ctx.is_next}
-    card.glow=glow.node(self,"glow",640,360,w*1.35,h*1.7,alpha(card.color,0),true)
-    card.ring=box(self,0,0,w+6,h+6,alpha(card.color,0))
-    card.frame=box(self,0,0,w+6,h+6,alpha(card.color,.3))
-    box(self,0,0,w,h,PANEL[status])
-    box(self,-w/2+3,0,6,h,alpha(card.color,status=="empty" and .45 or 1))
-    text(self,-w/2+30,h/2-38,"PLAYER "..m.number,38,tone)
-    if m.word then
-        local word=controls.text_right(self,640+w/2-26,360+h/2-36,m.word,20,view.muted)
-        card.word=word
+    local pc=identity.color(m.number);local tone=status=="lost" and M.WARN or pc
+    local warm=m.number%2==0
+    local g=view.group(self);gui.set_parent(g,ctx.parent,false)
+    gui.set_position(g,vmath.vector3(rect.cx-640,rect.cy-360,0));self.into=g
+    local c={group=g,status=status,number=m.number,color=tone,w=w,h=h}
+    c.glow=glow.node(self,"glow",640,360,w+70,h+80,alpha(tone,.07),true)
+    local base=box(self,0,0,w,h,{1,1,1,1});surface.apply(base,warm and "player_warm" or "player_cool")
+    c.frame=box(self,0,0,w,h,{1,1,1,.5});surface.apply(c.frame,warm and "frame_warm" or "frame_cool")
+    box(self,-w/2+42,h/2-2,65,5,pc)
+    display(self,-w/2+30,h/2-38,"PLAYER "..m.number,44,pc,w-134)
+    local badge=box(self,w/2-52,h/2-38,66,38,{1,1,1,1});surface.apply(badge,warm and "primary" or "focus")
+    display(self,w/2-72,h/2-38,"P"..m.number,27,T.white)
+    text(self,w/2-190,h/2-75,status=="empty" and "OPEN SLOT" or status=="ready" and "LOCKED IN" or status=="lost" and "DEVICE LOST" or "NOT READY",16,status=="lost" and M.WARN or T.pale,165)
+    -- One sprite per actual roster assembly; no extra cameras, models or render targets.
+    local px=-w/2+178
+    glow.node(self,"glow",640+px,264,275,36,alpha(pc,.16),true)
+    c.preview=box(self,px,-17,420,236,{1,1,1,1})
+    gui.set_texture(c.preview,"coop_previews");gui.play_flipbook(c.preview,"coop-player-"..m.number)
+    c.preview_light=glow.node(self,"glow",640+px,375,290,175,alpha(pc,0),true)
+    local dx=w/2-184
+    device(self,m,dx,pc)
+    if status=="lost" then
+        text(self,dx,-67,"RECONNECT / TAKE OVER",14,T.pale,170)
+        text(self,dx,-87,"CONFIRM TO REJOIN",15,T.pale,170)
+    elseif ctx.racer then
+        text(self,dx,-67,ctx.racer.driver,18,T.white,170)
+        text(self,dx,-87,ctx.racer.kart,15,T.muted,170)
     end
-    -- Kart silhouette in the player's colour; the Garage paint (shared by both karts) tints the body.
-    local kx,ky,ks=-w/2+150,22,230
-    local paint=ctx.appearance and ctx.appearance.paint.color
-    glow.node(self,"glow",640+kx,360+ky-ks*.2,ks*.95,ks*.3,alpha(pc,status=="empty" and .06 or .2),true)
-    local fade=status=="empty" and .3 or 1
-    icons.kart(self,640+kx,360+ky,ks,paint and alpha(paint,fade) or alpha(SLATE,fade),alpha(card.color,fade))
-    local x=-w/2+300
-    device_block(self,m,x,pc)
-    if status=="joined" or status=="ready" then
-        if ctx.racer then
-            text(self,x,4,ctx.racer.driver,22,view.white);text(self,x,-18,ctx.racer.kart,16,view.muted)
-        end
-        if ctx.appearance then
-            for row,key in ipairs({"paint","trail"}) do
-                local item=ctx.appearance[key];local y=-46-(row-1)*20
-                box(self,x+6,y,12,12,item.color and alpha(item.color,1) or alpha(SLATE,.8))
-                controls.fit(text(self,x+20,y,key:upper().."  "..item.name,15,view.muted),196)
-            end
-        end
-    elseif status=="lost" then
-        for i,line in ipairs(widgets.wrap(m.help,27)) do text(self,x,30-(i-1)*21,line,16,view.muted) end
-    end
-    -- Prompt strip: the one state line of the card. READY is a filled, locked-in bar with a check mark.
-    local sy=-h/2+34
-    local fill=status=="ready" and pc or warn and {.3,.1,.08,1} or {.04,.055,.1,.95}
-    box(self,0,sy,w-24,46,fill)
+    local sy=-h/2+24
+    c.cta=box(self,0,sy,w-38,44,{1,1,1,1});surface.apply(c.cta,warm and "primary" or "focus")
+    c.cta_edge=box(self,-w/2+22,sy,4,31,pc)
     if status=="ready" then
-        card.check=sub(self,g,-62,sy);self.into=card.check;icons.check(self,640,360,30,INK);self.into=g
-        gui.set_outline(text(self,18,sy,m.prompt,34,INK,true),vmath.vector4(0,0,0,0))   -- dark text on a bright bar needs no outline
+        c.check=view.group(self);gui.set_parent(c.check,g,false);gui.set_position(c.check,vmath.vector3(-57,sy,0))
+        self.into=c.check;icons.check(self,640,360,27,T.white);self.into=g
+        c.prompt=display(self,-25,sy,"READY",32,T.white)
     else
-        card.prompt=text(self,0,sy,m.prompt,24,warn and M.WARN or status=="joined" and view.white or view.muted,true)
+        display(self,-w/2+37,sy,">",32,tone)
+        c.prompt=display(self,-w/2+74,sy,m.prompt,24,status=="lost" and M.WARN or T.white,w-110)
     end
     self.into=nil
-    return card
+    return c
 end
--- led.at: view time of the last status change (very negative when nothing changed since the screen opened).
-function M.update(card,T,led)
-    local age,s=T-led.at,card.status
-    local flash=age<1 and math.exp(-age*5) or 0
-    local fa,ga
-    if s=="empty" then fa=.16+.1*motion.pulse(T,.4,card.number);ga=card.is_next and .05+.05*motion.pulse(T,.8) or 0
-    elseif s=="joined" then fa=.55+.1*motion.pulse(T,.9);ga=.1+.45*flash
-    elseif s=="ready" then fa=.85+.15*motion.pulse(T,.55);ga=.2+.05*motion.pulse(T,.55)+.4*flash
-    else fa=.4+.6*motion.pulse(T,1.4);ga=.12 end
-    local c=card.color
-    gui.set_color(card.frame,vmath.vector4(c[1],c[2],c[3],fa));gui.set_color(card.glow,vmath.vector4(c[1],c[2],c[3],ga))
-    local bump=age<.34 and math.sin(math.pi*age/.34) or 0
-    local scale=1+(s=="ready" and .05 or s=="joined" and .03 or 0)*bump
-    gui.set_scale(card.group,vmath.vector3(scale,scale,1))
-    local g=motion.seg(age,0,.55,motion.outcubic)
-    local ring=s=="ready" and age<.6 and .6*(1-g) or 0
-    gui.set_size(card.ring,vmath.vector3(card.w+6+g*54,card.h+6+g*38,0));gui.set_color(card.ring,vmath.vector4(c[1],c[2],c[3],ring))
-    if card.check then local k=motion.seg(age,.05,.4,motion.outback);gui.set_scale(card.check,vmath.vector3(k,k,1)) end
-    if card.prompt and s=="empty" and card.is_next then
-        gui.set_color(card.prompt,vmath.vector4(.7+.25*motion.pulse(T,.8),.74+.22*motion.pulse(T,.8),.85+.1*motion.pulse(T,.8),1))
-    end
+function M.update(c,tm,led)
+    local age=math.max(0,tm-led.at);local s=c.status
+    local eased=motion.seg(age,0,T.motion.enter,motion.outcubic)
+    local change=1-eased;local flash=(s=="empty" or s=="lost") and 0 or change
+    local active,light=blend(strength,s,led.from,eased),blend(brightness,s,led.from,eased)
+    hud.tint(c.frame,s=="lost" and M.WARN or {1,1,1},active+.18*flash)
+    hud.tint(c.glow,c.color,.035+active*.075+flash*.13)
+    hud.tint(c.cta,{1,1,1},blend(strip,s,led.from,eased))
+    hud.tint(c.preview,{light,light,light},1)
+    hud.tint(c.preview_light,c.color,s=="ready" and .07+.08*change or .05*flash)
+    if c.check then local k=motion.seg(age,0,.18,motion.outcubic);gui.set_scale(c.check,vmath.vector3(k,k,1)) end
+    local k=motion.seg(age,0,.30,motion.outcubic)
+    hud.place(c.cta_edge,640-c.w/2+22+(s=="ready" and k*(c.w-44) or 0),360-c.h/2+24)
 end
 return M

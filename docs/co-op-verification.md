@@ -45,8 +45,10 @@ drive Co-op Select but may reclaim a lost slot there. `devices.SLOTS`, `next_slo
 holding P2 vanishes has no unassigned device that could release the lost slot: Back leaves
 P1 first, then releases P2.
 
-Defold's configured 0.2 deadzone filters stick noise. Lua preserves filtered analog
-strength and clamps normalized ranges without applying another deadzone/smoother.
+The pinned Defold gamepad mapping has a zero native gate; the shared preference input layer
+applies one radial steering deadzone (20 % by default) and preserves analog strength outside it.
+Sensitivity and response are bounded, trigger filtering rescales remaining travel to full strength,
+and these general preferences apply to both local players. Menu navigation retains its independent threshold.
 Debug assignments/cameras/viewports use `racing.input_debug=1` in development builds.
 
 ## 4. Controller mappings

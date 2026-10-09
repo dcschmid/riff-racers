@@ -1,0 +1,15 @@
+components { id: "stage" component: "/game/ui/showcase/stage.script" }
+components { id: "spark_factory" component: "/game/core/feedback/spark.factory" }
+components { id: "garage_kart_riff_runner" component: "/game/ui/showcase/roster/kart_riff_runner.factory" }
+components { id: "garage_kart_ironclad" component: "/game/ui/showcase/roster/kart_ironclad.factory" }
+components { id: "garage_kart_static_spark" component: "/game/ui/showcase/roster/kart_static_spark.factory" }
+components { id: "garage_kart_groove_machine" component: "/game/ui/showcase/roster/kart_groove_machine.factory" }
+components { id: "garage_kart_road_howler" component: "/game/ui/showcase/roster/kart_road_howler.factory" }
+components { id: "garage_driver_kira_volt" component: "/game/ui/showcase/roster/driver_kira_volt.factory" }
+components { id: "garage_driver_jax_riot" component: "/game/ui/showcase/roster/driver_jax_riot.factory" }
+components { id: "garage_driver_nova_pulse" component: "/game/ui/showcase/roster/driver_nova_pulse.factory" }
+components { id: "garage_driver_miles_groove" component: "/game/ui/showcase/roster/driver_miles_groove.factory" }
+components { id: "garage_driver_ella_rune" component: "/game/ui/showcase/roster/driver_ella_rune.factory" }
+components { id: "garage_driver_mika_blaze" component: "/game/ui/showcase/roster/driver_mika_blaze.factory" }
+components { id: "garage_wheel_factory" component: "/game/ui/showcase/roster/wheel_factory.factory" }
+components { id: "garage_wheel_riff_runner" component: "/game/ui/showcase/roster/wheel_riff_runner.factory" }

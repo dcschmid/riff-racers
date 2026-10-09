@@ -143,6 +143,37 @@ are generator rules in `iron_chorus_dress.py` (`chevron()`, `fire_tower()`, `var
 (finish spread about 16 s; a lost gate shows as a +70 s straggler). Open for the owner of kart handling: `maximum_boost_speed` is not enforced
 (numbers in iron-chorus.md). Codex / Claude: all of the above; Qwen: evidence and docs only.
 
+### Razorline Riot V2 handoff (2026-10-08)
+
+Razorline Riot was rebuilt from scratch (layout, kit, VFX, sky); read `worlds/razorline-riot.md` first. Things a future change must know:
+the lap is `tools/asset_import/tracks/razorline_riot.py` (three free closure parameters: `core_run`, `bottom_run`, `closing`; `ARENA_RUN` and
+`BRIDGE_RUNS` are the retune knobs; a change must re-close the loop with `bottom_run` >= 10 m and no overlapping roads, which `layout.py` reports) plus `razorline_dress.py`; after a layout
+change run `layout.py --track razorline_riot --write`, `./tools/assets data`, the single-track asset build, `./tools/validate` and
+`./tools/defold lap-probe --track razorline_riot` and refresh the pace bands in `foundation/tracks.json` (`record_layout` 2 must then be raised).
+The Catwalk Cut is a `bridge` route; its entry flare (`entry_width` 10 m) and the flat 25 m approach are what lets bots hold the line, and a
+slope per route leg above 0.3 fails validation. `presentation.json` items may carry a `track` so only that race collection loads them (flame, embers,
+press ram). The kit masters (`assets/blender/metal/riot-*.blend`, `razor-*.blend`, `flame-riot*.blend`, `ember-riot.blend`) were built in the live Blender
+session; the README of that folder lists them. `tools/validation/input_probe.py` takes `RIFF_INPUT_NODE` (the default 154 is tuned for Iron Chorus; 12 is
+the Razorline start straight). Safe Qwen tasks: pylon/banner/chevron spacing and offsets in `dress()`, press beat offsets, pad strengths and node speeds
+inside the documented bands, ambience gains. Codex / Claude: new route geometry, a second crossing, press timing changes, anything that changes gate
+order near the catwalk window or reduces geometry after GPU profiling.
+
+### Razorline Riot V2.1 polish handoff (2026-10-09)
+
+Art-only pass over the V2 lap (layout, gates, pads, hazards, routes, collision and pace are unchanged); read the "Polish pass V2.1" section of
+`worlds/razorline-riot.md` first. Things a future change must know: the dressing is split into `razorline_dress.py` (orchestration),
+`razorline_dress_bridge.py`, `razorline_dress_core.py` and `razorline_dress_outer.py`; animated machine parts (fan rotors, the hoist load)
+are life entries created next to the landmark they belong to (`machines()`, registered in `assets/presentation.json`); spanning props in the
+outer ring must go through `route_clear` so they never narrow the Catwalk Cut; the 36 new modules plus the rebuilt presses, portal,
+driftwall, flame and Core Pit walls were modelled in the live Blender session (masters in `assets/blender/metal`, table in its README), the
+V2 grandstands `riot-stand-a/-b` were removed (replaced by `-c/-d`); the dusk cubemap has three mixed skyline layers
+(`tools/render_audit/skyboxes.py`, `mixed_layer`); `racing.showcase=5/6/7` are opt-in track-review cameras. After a dressing change run
+`layout.py --track razorline_riot --write`, `./tools/assets data`, `./tools/assets build --track razorline_riot`, `./tools/validate` and a
+chase-camera capture (`tools/render_audit/capture.py --track razorline_riot --node name=NODE:SPEED`). Safe Qwen tasks: spacing, gaps and
+scale ranges in `PLANS`, `SKYLINE` weights and the trackside counts in `razorline_dress_outer.py`, wall order in `WALLS`, crowd wardrobe is
+a Blender task. Codex / Claude: anything that adds collision to the new modules, a second crossing, or changes the light rules/shader
+constants.
+
 ### Rendering audit handoff (2026-10-02)
 
 Read `docs/rendering-audit-1.13.2.md` before changing lighting/materials. The native

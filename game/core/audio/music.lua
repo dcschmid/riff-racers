@@ -95,9 +95,10 @@ function M.update(dt)
     M.duck_time=math.max(0,(M.duck_time or 0)-dt)
     local target=M.duck_time>0 and 10^(-3/20) or 1
     M.state.duck=M.state.duck+(target-M.state.duck)*(1-math.exp(-dt/.12))
-    local db=math.max(M.final_energy or 0,M.amplify and 1 or next(M.groove or {}) and .5 or 0)
+    local prefs=require "game.core.preferences.runtime"
+    local db=prefs.get("audio.dynamic_music") and math.max(M.final_energy or 0,M.amplify and 1 or next(M.groove or {}) and .5 or 0) or 0
     M.state.energy=M.state.energy+(10^(db/20)-M.state.energy)*(1-math.exp(-dt/.4))
-    M.state.mix=M.muted and 0 or 1
+    M.state.mix=(M.muted or ((M.mode=="menu" or M.mode=="preview") and not prefs.get("audio.menu_music"))) and 0 or 1
     local current=M.state.current
     if M.preview then
         M.preview.wait=M.preview.wait-dt

@@ -34,7 +34,7 @@ vec3 title_lighting(vec3 color, vec3 albedo, vec3 n, vec3 v, float emissive) {
         vec3 ink=vec3(.016,.025,.07)+vec3(.025,.03,.07)*grid;
         vec3 hue=mix(cyan,warm,smoothstep(-2.6,2.6,x));
         hue=mix(hue,mix(vec3(1.0,.22,.12),vec3(1.0,.68,.10),smoothstep(-2.6,2.6,x)),title_stage.w*.8);
-        color=ink+hue*(core*(.9+.15*title_stage.w)+halo*.18);
+        color=ink+hue*(core*(.9+.15*title_stage.w*comfort.y)+halo*.18*comfort.y);
     }
     if (title_stage.w > .001 && emissive > .5 && var_world.y < 2.2) {
         color=mix(color,mix(cyan,pink,smoothstep(-12.0,12.0,var_world.x))*.85,title_stage.w*.72);

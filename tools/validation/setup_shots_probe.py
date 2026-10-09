@@ -73,8 +73,9 @@ def settings(run,wait,shot,key):
     key('Escape');wait('SHELL_STATE MAIN_MENU')      # the boot stage is the world card: Escape leaves for the main menu
     for _ in range(3):key('Down')
     key('Return');wait('SHELL_STATE SETTINGS')
-    for _ in range(5):key('Down')
-    wait('SHELL_FOCUS SETTINGS 6');key('Return');wait('SHELL_STATE ASSISTS');shot('from-settings')
+    for category in ('controls','graphics','gameplay'):
+        key('Tab');wait('SHELL_SETTINGS '+category);time.sleep(.3)
+    key('Return');wait('SHELL_STATE ASSISTS');shot('from-settings')
     key('Escape');wait('SHELL_STATE SETTINGS')
 
 def rebuild(run,wait,shot,key):

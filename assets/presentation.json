@@ -251,5 +251,41 @@
   "category": "environment",
   "model": "assets/processed/metal/flame-core.glb",
   "factory": "env_flame_core"
+ },
+ "flame-riot": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-riot.glb",
+  "factory": "env_flame_riot",
+  "track": "razorline_riot"
+ },
+ "flame-riot-core": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-riot-core.glb",
+  "factory": "env_flame_riot_core",
+  "track": "razorline_riot"
+ },
+ "ember-riot": {
+  "category": "environment",
+  "model": "assets/processed/metal/ember-riot.glb",
+  "factory": "env_ember_riot",
+  "track": "razorline_riot"
+ },
+ "razor-press-head": {
+  "category": "environment",
+  "model": "assets/processed/metal/razor-press-head.glb",
+  "factory": "env_razor_press_head",
+  "track": "razorline_riot"
+ },
+ "riot-fan-rotor": {
+  "category": "environment",
+  "model": "assets/processed/metal/riot-fan-rotor.glb",
+  "factory": "env_riot_fan_rotor",
+  "track": "razorline_riot"
+ },
+ "riot-core-ingot": {
+  "category": "environment",
+  "model": "assets/processed/metal/riot-core-ingot.glb",
+  "factory": "env_riot_core_ingot",
+  "track": "razorline_riot"
  }
 }

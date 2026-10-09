@@ -1,62 +1,78 @@
 {
-  "c01_blade": {
-    "objects": 120,
-    "triangles": 28072
+  "c01_arena": {
+    "objects": 198,
+    "triangles": 216280
   },
-  "c02_brake": {
-    "objects": 73,
-    "triangles": 19576
+  "c02_alley": {
+    "objects": 172,
+    "triangles": 159768
   },
-  "c03_breakneck": {
-    "objects": 159,
-    "triangles": 23608
+  "c03_alley": {
+    "objects": 105,
+    "triangles": 69980
   },
-  "c04_saw": {
-    "objects": 98,
-    "triangles": 22780
+  "c04_bridge": {
+    "objects": 199,
+    "triangles": 85480
   },
-  "c05_pit_dive": {
-    "objects": 194,
-    "triangles": 24268
+  "c05_bridge": {
+    "objects": 210,
+    "triangles": 70180
   },
-  "c06_stage_dive": {
-    "objects": 176,
-    "triangles": 21716
+  "c06_bridge": {
+    "objects": 164,
+    "triangles": 54932
   },
-  "c07_slash": {
-    "objects": 69,
-    "triangles": 22032
+  "c07_core": {
+    "objects": 184,
+    "triangles": 59464
   },
-  "c08_mosh": {
-    "objects": 139,
-    "triangles": 33072
+  "c08_core": {
+    "objects": 136,
+    "triangles": 53648
   },
-  "c09_mosh": {
-    "objects": 122,
-    "triangles": 18652
+  "c09_core": {
+    "objects": 130,
+    "triangles": 52964
   },
-  "c10_final": {
-    "objects": 111,
-    "triangles": 28492
+  "c10_detour": {
+    "objects": 259,
+    "triangles": 51312
+  },
+  "c11_ring": {
+    "objects": 163,
+    "triangles": 91544
+  },
+  "c12_ring": {
+    "objects": 163,
+    "triangles": 90408
+  },
+  "c13_finale": {
+    "objects": 153,
+    "triangles": 162900
+  },
+  "c14_finale": {
+    "objects": 158,
+    "triangles": 195612
   },
   "ground": {
     "objects": 1,
     "triangles": 12
   },
   "far_ne": {
-    "objects": 159,
-    "triangles": 9660
+    "objects": 17,
+    "triangles": 27128
   },
   "far_nw": {
-    "objects": 243,
-    "triangles": 7948
+    "objects": 15,
+    "triangles": 24248
   },
   "far_se": {
-    "objects": 4,
-    "triangles": 6688
+    "objects": 22,
+    "triangles": 33072
   },
   "far_sw": {
-    "objects": 90,
-    "triangles": 4984
+    "objects": 24,
+    "triangles": 42388
   }
 }

@@ -1,80 +1,138 @@
--- Settings ("YOUR MIX"): AUDIO on the left as five equalizer-bar sliders, DRIVING (assists link, built-in deadzone) and GAME
--- (Replay Intro, an action) on the right. Left/right (or confirm) steps the focused slider by 10 %; every change is applied
--- and saved at once through the normal profile path (save_settings -> preferences.apply + save). Reached from the main menu
--- and from Pause; from Pause BACK returns to Pause (state.settings_return) and Replay Intro is unavailable.
+-- Category rail / scrolling options / live context on the shared concert setup skin.
 local view=require "game.ui.common.view"
-local chrome=require "game.ui.common.chrome"
+local flow=require "game.ui.common.setup.flow"
+local skin=require "game.ui.common.setup.skin"
 local audio=require "game.ui.common.audio"
-local slider=require "game.ui.common.slider"
-local transition=require "game.ui.common.transition"
 local state=require "game.app.state"
-local content=require "game.content.catalog"
+local schema=require "game.core.preferences.schema"
+local runtime=require "game.core.preferences.runtime"
 local model=require "game.ui.settings.model"
 local sections=require "game.ui.settings.sections"
+local widgets=require "game.ui.settings.widgets"
+local detail=require "game.ui.settings.detail"
+local dialogs=require "game.ui.settings.dialogs"
+local T=require "game.ui.common.setup.tokens"
 local M={}
-local BACK={x=1116,w=120}
-local function probe() return require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" end
-local function back_command() return state.settings_return=="PAUSE" and "settings_back" or "main_menu" end
+local HELP={keyboard={{"ARROWS","MOVE / ADJUST"},{"ENTER","SELECT"},{"ESC","BACK"},{"TAB","CATEGORY"}},
+ gamepad={{"D-PAD / STICK","MOVE / ADJUST"},{"A","SELECT"},{"B","BACK"},{"LB / RB","CATEGORY"}},
+ both={{"ARROWS / D-PAD","MOVE / ADJUST"},{"ENTER / A","SELECT"},{"ESC / B","BACK"},{"TAB / LB / RB","CATEGORY"}}}
+local function category(self) return model.categories[self.carry.category].id end
+local function rebuild(self) state.revision=state.revision+1 end
 function M.enter(self)
-    local paused=state.pause_ui
-    local launch=state.launch or {}
-    local world=paused and launch.world_id and content.world(launch.world_id) or nil
-    local track=paused and launch.track_id and content.track(launch.track_id) or nil
-    chrome.begin(self,{accent=paused and chrome.world_accent(world) or view.accent,opacity=paused and .8 or .94,
-        tint=world and (world.menu_background or world.config.environment.sky),kicker="YOUR MIX",title="SETTINGS",
-        context=model.context(paused,track and track.name)})
-    local body=chrome.layer(self,"body",{dx=transition.OFFSET.x,dy=transition.OFFSET.y})
-    local panel=chrome.layer(self,"panel",{delay=transition.PANEL_DELAY,dx=transition.PANEL_DX})
-    self.into=body.node
-    self.sliders=sections.audio(self)
-    self.into=panel.node
-    sections.right(self,paused,launch.locked)
-    self.into=body.node
-    view.button(self,BACK.x,chrome.bar_y,BACK.w,"BACK",back_command(),{size=24,pad=22,nudge=false})
-    if require("game.core.launcher").available() then
-        view.button(self,644,202,568,"CHECK FOR UPDATES","check_updates",{h=44,size=20,pad=24,marker=false})
-        view.text(self,644,166,require("game.core.build_info").label().." / "..require("game.core.build_info").channel(),14,view.muted)
-    end
-    if state.error then view.text(self,70,160,state.error,16,self.accent) end
-    self.into=nil
-    chrome.finish(self,nil,function(v) M.help_words(v) end)
-    M.help_words(self)
-end
--- Slider rows say ADJUST; the other buttons keep the widget's default MOVE / CONFIRM / BACK words.
-function M.help_words(self)
-    local on_slider=self.focus<=model.COUNT
-    if on_slider~=self.words_slider then self.words_slider=on_slider;self.help.mode(on_slider and model.SLIDER_HELP or nil) end
+ local old=state.settings_ui
+ if old and self.carry~=old then self.carry={category=old.category,tab=old.tab,row=old.row,first=old.first} end
+ local c=self.carry;c.category=c.category or 1;c.tab=c.tab or 1;c.first=c.first or 1;c.row=c.row or 1
+ state.settings_ui=c
+ flow.begin(self,{identity="settings",paused=state.pause_ui})
+ self.settings_skin=true
+ gui.set_color(self.atmosphere.base,vmath.vector4(.012,.017,.045,state.pause_ui and .84 or .62))
+ skin.header(self,"YOUR MIX","SETTINGS")
+ self.status=skin.text(self,1006,671,"SAVED AUTOMATICALLY",14,T.cyan,220)
+ skin.text(self,1006,648,"Changes apply instantly",14,T.pale,220)
+ sections.rail(self)
+ self.definitions=model.rows(category(self),c.tab,runtime.available,state.pause_ui,state.launch and state.launch.locked)
+ c.row=math.min(c.row,#self.definitions);c.first=model.window(c.first,c.row,#self.definitions)
+ sections.options(self)
+ for _,w in ipairs(self.rows) do w.button.definition=w.definition end
+ self.into=self.ui;detail.build(self)
+ skin.button(self,1043,607,185,"RESET ALL SETTINGS","reset_all",{h=30,size=14,pad=16,row=true,nudge=false})
+ skin.button(self,52,99,224,"BACK","settings_exit",{h=48,size=25,pad=44,nudge=false})
+ self.focus=c.zone=="categories" and c.category or c.zone=="tabs" and self.tabs[c.tab] or self.row_start+c.row-c.first
+ if c.zone=="command" then for i,b in ipairs(self.buttons) do if b.command==c.command_focus then self.focus=i end end end
+ dialogs.build(self)
+ flow.finish(self,HELP,nil,4);detail.update(self)
+ if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_SETTINGS "..category(self).." tab="..c.tab.." rows="..#self.definitions) end
 end
 function M.update(self,dt)
-    chrome.update(self,dt)
-    for i,s in ipairs(self.sliders) do slider.update(s,self.time,self.buttons[i].k,self.accent) end
-    M.help_words(self)
+ local command=flow.update(self,dt);if command then view.send(command,true) end
+ for _,w in ipairs(self.rows) do widgets.update(w,dt) end
+ detail.update(self)
+ local pending=self.carry.switch
+ if pending and self.time-pending.at>=.08 then
+  self.carry.category=pending.to;self.carry.tab=1;self.carry.row=1;self.carry.first=1;self.carry.zone=pending.zone
+  self.carry.switch=nil;self.carry.panel_at=self.time;rebuild(self)
+ end
+ local k=pending and math.max(0,1-(self.time-pending.at)/.08) or math.min(1,(self.time-(self.carry.panel_at or self.enter_at))/.12)
+ gui.set_color(self.panel,vmath.vector4(1,1,1,k));gui.set_position(self.panel,vmath.vector3((1-k)*12,0,0))
+ local saved=self.carry.saved_at and self.time-self.carry.saved_at<1
+ gui.set_text(self.status,state.error and "SAVING UNAVAILABLE" or saved and "SAVED" or "SAVED AUTOMATICALLY")
 end
-local function step(self,index,dir)
-    local row=model.SLIDERS[index]
-    local value,changed=model.step(state.settings[row.id],dir)
-    local s=self.sliders[index]
-    if not changed then audio.play("disabled");slider.blocked(s,self.time);return end
-    state.settings[row.id]=value
-    -- The click is played by the preview command AFTER the new gain is applied, so Master / UI previews are heard at the new level.
-    view.send("save_settings",true)
-    view.send("audio_preview:"..row.id..":"..(dir>0 and "up" or "down"),true)
-    slider.set(s,value,self.time,dir)
-    if probe() then print(string.format("SHELL_VOLUME %s %.1f",row.id,value)) end
+local function switch(self,to,zone)
+  if to==self.carry.category then self.carry.zone=zone or "options";self.carry.row=self.carry.first;view.focus(self,self.row_start);return end
+ self.carry.switch={to=(to-1)%#model.categories+1,at=self.time,zone=zone or "options"};audio.cue()
+end
+local function remember(self)
+ local c=self.carry
+ if self.focus<=6 then c.zone="categories"
+ elseif self.tabs and self.focus<self.row_start then c.zone="tabs"
+ elseif self.focus<=self.row_end then c.zone="options";c.row=self.rows[self.focus-self.row_start+1].index
+ else c.zone="command";c.command_focus=self.buttons[self.focus].command end
+end
+local function move(self,dir)
+ local c=self.carry
+ if self.focus>=self.row_start and self.focus<=self.row_end then
+  local index=self.rows[self.focus-self.row_start+1].index;local to=index+dir
+  if to>=1 and to<=#self.definitions then
+   c.row=to;c.zone="options";local first=model.window(c.first,to,#self.definitions)
+   if first~=c.first then c.first=first;rebuild(self) else view.focus(self,self.focus+dir) end
+   return
+  elseif to<1 then view.focus(self,self.tabs and self.tabs[c.tab] or c.category);remember(self);return end
+ elseif self.focus<=6 then
+  local to=self.focus+dir
+  if to>=1 and to<=6 then view.focus(self,to);c.zone="categories";return end
+  view.focus(self,dir>0 and #self.buttons or self.row_start);remember(self);return
+ end
+ view.focus(self,self.focus+dir);remember(self)
+end
+local function change(self,d,dir)
+ if d.disabled then audio.play("disabled");return end
+ if d.type=="button" then
+  local kind=d.id:match("^reset_bindings:(.+)")
+  if kind then dialogs.open(self,"bindings",{kind=kind}) else flow.leave(self,d.id,false) end
+ elseif d.type=="binding" then
+  state.settings_binding={kind=d.kind,action=d.action};dialogs.open(self,"capture")
+ else
+  local old=schema.get(state.settings,d.id);local value=model.adjust(d,old,dir)
+  if value==old then audio.play("disabled");return end
+  schema.set(state.settings,d.id,value);self.carry.saved_at=self.time
+  state.settings_controls_changed=d.category=="controls";view.send("save_settings",true)
+  if d.category=="audio" and d.type=="slider" then
+   view.send("audio_preview:"..d.key..":"..(dir>0 and "up" or "down"),true)
+   if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_VOLUME %s %.2f",d.key,value)) end
+  else audio.cue() end
+ end
 end
 function M.action(self,name,action)
-    if view.move(self,name) then return end
-    local on_slider=self.focus<=model.COUNT
-    if name=="confirm" and action.x then
-        local command=view.hit(self,action.x,action.y)
-        if not command then return end
-        if self.focus>model.COUNT then view.send(command);return end
-    end
-    if name=="left" or name=="right" or (name=="confirm" and on_slider) then
-        if on_slider then step(self,self.focus,name=="left" and -1 or 1) end
-    elseif name=="confirm" then
-        local command,why=view.target(self,action)
-        if why=="disabled" then audio.play("disabled") else view.send(command) end
-    elseif name=="back" then view.send(back_command()) end
+ if flow.blocked(self) or self.carry.switch then return end
+ if name:match("^binding:") then dialogs.capture(self,name:sub(9));return end
+ if self.carry.dialog then
+  if name=="back" then dialogs.close(self)
+  elseif name=="up" or name=="down" or name=="left" or name=="right" then
+   local count=#self.buttons-self.modal_start+1;view.focus(self,self.modal_start+(self.focus-self.modal_start+1)%count)
+  elseif name=="confirm" then local cmd=dialogs.target(self,action);if cmd=="dialog_yes" then dialogs.accept(self) elseif cmd=="dialog_no" then dialogs.close(self) end end
+  return
+ end
+ if name=="page_next" or name=="page_prev" then switch(self,self.carry.category+(name=="page_next" and 1 or -1));return end
+ if name=="up" or name=="down" then move(self,name=="up" and -1 or 1);return end
+ if name=="back" then flow.leave(self,state.settings_return=="PAUSE" and "settings_back" or "main_menu",true);return end
+ local command,why
+ if name=="confirm" then command,why=view.target(self,action);remember(self)
+ elseif name=="left" or name=="right" then command=view.command(self) else return end
+ if why=="disabled" then audio.play("disabled");return end
+ local cat=command and command:match("^category:(%d+)")
+ if cat then if name=="confirm" or name=="right" then switch(self,tonumber(cat)) end;return end
+ local tab=command and command:match("^tab:(%d+)")
+ if tab then
+  self.carry.tab=name=="confirm" and tonumber(tab) or (tonumber(tab)-1+(name=="left" and -1 or 1))%3+1
+  self.carry.zone=name=="confirm" and "options" or "tabs";self.carry.row=1;self.carry.first=1;rebuild(self);return
+ end
+ local b=self.buttons[self.focus];local d=b and b.definition
+ if d then change(self,d,name=="left" and -1 or widgets.direction(self.rows[self.focus-self.row_start+1],action));return end
+ if name=="left" then view.focus(self,self.carry.category);self.carry.zone="categories";return end
+ if name~="confirm" then return end
+ if command=="settings_exit" then M.action(self,"back",{})
+ elseif command=="reset_category" then dialogs.open(self,"category",{category=category(self)})
+ elseif command=="reset_all" then dialogs.open(self,"all")
+ elseif command and command:match("^preset:") then model.apply_preset(state.settings,category(self),tonumber(command:sub(8)));self.carry.saved_at=self.time;view.send("save_settings",true);audio.cue() end
 end
 return M

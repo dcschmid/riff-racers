@@ -1,76 +1,38 @@
--- Middle column: what the 3D kart is showing, plus the standing "rewards do not change performance" promise.
--- show(row) sets state.garage_preview (read by ui/showcase/garage_kart.lua while GARAGE is current), the caption under the kart
--- and, on the PROFILE tab, the Player Card: the title and badge as they will appear on the main menu.
 local view=require "game.ui.common.view"
-local icons=require "game.ui.common.icons"
+local skin=require "game.ui.common.setup.skin"
 local controls=require "game.ui.common.controls"
-local glow=require "game.ui.common.glow"
+local widgets=require "game.ui.common.widgets"
 local state=require "game.app.state"
-local model=require "game.ui.garage.model"
+local roster=require "game.content.racers"
+local garage=require "game.core.progression.garage"
 local L=require "game.ui.garage.layout"
+local T=require "game.ui.common.setup.tokens"
 local M={}
-local S=L.stage
-local function centered(self,x,top,text,size,c,width)
-    local node=view.text(self,x,top,text,size,c)
-    gui.set_pivot(node,gui.PIVOT_N);gui.set_line_break(node,true);gui.set_size(node,vmath.vector3(width/(size/22),size*3,0))
-    return node
-end
-function M.build(self,m)
-    local x=S.cx
-    -- A soft pool of light under the kart makes it the anchor of the screen (additive, so it only adds light to the stage).
-    glow.ensure()
-    local a=self.accent
-    glow.node(self,"glow",x,S.name_y+16,460,110,{a[1],a[2],a[3],.16},true)
-    self.cap={name=view.text(self,x,S.name_y,"",24,view.white,true),sub=view.text(self,x,S.sub_y,"",15,view.muted,true),
-        swatch={border=view.box(self,x,S.name_y,26,26,{.9,.93,1,.9}),fill=view.box(self,x,S.name_y,20,20,{1,1,1,1})}}
-    centered(self,x,S.note_y,m.helper,15,{.82,.85,.93,1},420)
-    if m.fresh then centered(self,x,S.note_y-46,require("game.ui.garage.copy").FRESH,16,self.accent,420) end
-    -- Player Card (PROFILE tab only): PLAYER / title / badge.
-    local pc={nodes={}}
-    local function add(node) pc.nodes[#pc.nodes+1]=node;return node end
-    add(view.box(self,x,S.card_y,372,64,{.05,.065,.11,.92}));add(view.box(self,x-184,S.card_y,4,64,self.accent))
-    add(view.text(self,x-166,S.card_y+18,"PLAYER",13,self.accent))
-    pc.title=add(view.text(self,x-166,S.card_y-6,"",24,view.white))
-    pc.badge_name=add(controls.text_right(self,x+172,S.card_y-20,"",15,view.muted))
-    local g=view.group(self);gui.set_parent(g,self.into,false)
-    local previous=self.into;self.into=g;icons.badge(self,x+151,S.card_y+8,26);self.into=previous
-    pc.badge_icon=g
-    self.card=pc;self.player_tab=m.tab=="profile"
-    M.player(self,nil)
-end
--- Player Card contents; pv = previewed look (nil = what is equipped).
-function M.player(self,pv)
-    local pc=self.card
-    local p=model.player(state.settings,pv)
-    gui.set_text(pc.title,p.title or "No title");gui.set_text(pc.badge_name,p.badge or "No badge")
-    gui.set_color(pc.title,p.title and vmath.vector4(.95,.96,1,1) or vmath.vector4(.55,.6,.72,1))
-    gui.set_enabled(pc.badge_icon,p.badge~=nil)
-    for _,node in ipairs(pc.nodes) do gui.set_enabled(node,self.player_tab) end
-    if not self.player_tab then gui.set_enabled(pc.badge_icon,false) end
-end
-function M.show(self,row)
-    local pv=row.preview
-    state.garage_preview={paint=pv.paint,trail=pv.trail,show=true}
-    local profile=self.player_tab
-    gui.set_enabled(self.cap.name,not profile);gui.set_enabled(self.cap.sub,not profile)
-    local sw=self.cap.swatch
-    gui.set_enabled(sw.border,false);gui.set_enabled(sw.fill,false)
-    if profile then M.player(self,pv);return end
-    if row.kind=="challenges" then
-        gui.set_text(self.cap.name,"YOUR KART");gui.set_text(self.cap.sub,"AS EQUIPPED")
-    else
-        gui.set_text(self.cap.name,string.upper(row.name))
-        local word=row.state=="locked" and "LOCKED PREVIEW" or row.state=="equipped" and "EQUIPPED" or "PREVIEW"
-        gui.set_text(self.cap.sub,row.kind_label.."  -  "..word)
+function M.build(self)
+    local S=L.stage
+    self.cap={name=view.text(self,S.cx,S.name_y,"",23,T.white,true),sub=view.text(self,S.cx,S.sub_y,"",13,T.cyan,true),
+        roster=view.text(self,S.cx,601,"",14,T.pale,true),player=view.text(self,S.cx,190,"",12,T.pale,true)}
+    self.rotate=view.text(self,S.cx,581,"Q / E  ROTATE",11,T.muted,true)
+    skin.panel(self,936,232,304,100)
+    skin.text(self,951,271,"KART BASE / COSMETICS KEEP THESE VALUES",10,T.pale,276)
+    self.stats={}
+    for i=1,4 do local y=251-(i-1)*20
+        self.stats[i]={name=skin.text(self,951,y,"",11,T.pale),value=controls.text_right(self,1224,y,"",11,T.pale),
+            bar=widgets.bar(self,1061,y,120,7,{.12,.17,.28,1},({T.cyan,T.magenta,T.orange,{.55,.24,1}})[i] or T.cyan)}
     end
-    controls.fit(self.cap.name,380)
-    -- Kart colors and trails show their color beside the name, so "what does it look like" is answered by the kart and the swatch.
-    if row.color and row.kind~="challenges" then
-        local c=row.color
-        local sx=S.cx-view.text_width(self.cap.name)/2-24
-        gui.set_enabled(sw.border,true);gui.set_enabled(sw.fill,true)
-        gui.set_position(sw.border,vmath.vector3(sx-640,S.name_y-360,0));gui.set_position(sw.fill,vmath.vector3(sx-640,S.name_y-360,0))
-        gui.set_color(sw.fill,vmath.vector4(c[1],c[2],c[3],1))
+end
+function M.update(self) gui.set_text(self.rotate,self.device=="gamepad" and "" or "Q / E  ROTATE") end
+function M.show(self,row)
+    local pv=row.preview;state.garage_preview=pv
+    gui.set_text(self.cap.name,string.upper(row.name));controls.fit(self.cap.name,446)
+    gui.set_text(self.cap.sub,row.equipped and "EQUIPPED" or row.state=="locked" and "LOCKED / PREVIEW" or "PREVIEW")
+    gui.set_text(self.cap.roster,roster.karts[pv.kart].display_name.."  /  "..roster.drivers[pv.driver].display_name)
+    controls.fit(self.cap.roster,330)
+    local line={};if pv.title then line[#line+1]=pv.title end;if pv.badge then line[#line+1]=pv.badge end
+    gui.set_text(self.cap.player,table.concat(line," / "));controls.fit(self.cap.player,446)
+    for i,v in ipairs(garage.stats(state.settings,pv.kart).values) do
+        local s=self.stats[i];gui.set_text(s.name,v[1]);gui.set_text(s.value,string.format("%.2fx",v[2]))
+        widgets.bar_set(s.bar,math.min(1,v[2]/1.5),math.min(1,v[2]/1.5))
     end
 end
 return M

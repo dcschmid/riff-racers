@@ -103,34 +103,176 @@ def save(name, parts, size):
 
 
 # --------------------------------------------------------------------------------------------- RAZORLINE
+MOON = (-.30, .42)                 # azimuth (atan2(x, z); 0 = the start straight heading north), elevation in sine of the angle
+FIRE_AZ = (-2.7, -1.1, .55, 2.0)     # burning spires on the horizon
+
+
+def gothic_layer(y, az, rng, base, spacing, tallest, windows, fires):
+    """Dark gothic skyline: towers with pointed caps, buttress pinnacles, a roof band and lit windows.
+
+    Returns (mask, window mask, fire dots); everything is a function of the ray direction so it stays seamless."""
+    mask = np.zeros_like(y, dtype=bool)
+    lit = np.zeros_like(y, dtype=bool)
+    fire = np.zeros_like(y)
+    a = -np.pi
+    while a < np.pi:
+        w = rng.uniform(.010, .026)
+        hb = rng.uniform(.035, tallest)
+        hs = hb * rng.uniform(.55, 1.1)
+        dx = wrap(az - (a + w))
+        body = (np.abs(dx) < w) & (y < hb)
+        cap = (np.abs(dx) < w * np.clip(1 - (y - hb) / hs, 0, 1) * 1.15) & (y >= hb) & (y < hb + hs)
+        m = body | cap
+        # flanking pinnacles and a roof band joining the neighbouring tower
+        for side in (-1, 1):
+            pw = w * .38
+            ph = hb * rng.uniform(.45, .7)
+            pdx = wrap(az - (a + w + side * w * 1.7))
+            m |= (np.abs(pdx) < pw) & (y < ph) | ((np.abs(pdx) < pw * np.clip(1 - (y - ph) / (ph * .6), 0, 1)) & (y >= ph) & (y < ph * 1.6))
+        m |= (np.abs(dx) < w * 3.4) & (y < hb * .42)
+        win = body & (np.modf((dx + w) * 1500)[0] < .30) & (np.modf(y * 900)[0] < .26) & (y < hb - .006) & (y > .006)
+        hv = np.modf(np.sin(np.floor((dx + w) * 1500) * 9.1 + np.floor(y * 900) * 4.3 + rng.random() * 71) * 4375.85)[0] % 1
+        lit |= win & (hv > 1 - windows)
+        if rng.random() < fires:
+            fx, fy = hb + hs, np.hypot(dx / .022, (y - (hb + hs + .004)) / .016)
+            fire = np.maximum(fire, np.exp(-fy ** 2))
+        mask |= m
+        a += w * 2 + rng.uniform(.006, .04) * spacing
+    return mask, lit, fire
+
+
+def mixed_layer(y, az, rng, tallest, windows, weights):
+    """Mixed industrial skyline: sawtooth halls, silo clusters, stacks, cranes, lattice masts, stepped blocks and a few gothic towers.
+
+    Shapes alternate by a weighted draw (never twice in a row), so the horizon reads as a varied city instead of one repeated spike.
+    Returns (mask, window mask, red beacons, fire dots)."""
+    mask = np.zeros_like(y, dtype=bool)
+    lit = np.zeros_like(y, dtype=bool)
+    red = np.zeros_like(y, dtype=bool)
+    fire = np.zeros_like(y)
+    kinds, probs = zip(*weights)
+    probs = np.array(probs, dtype=float) / sum(probs)
+    a, last = -np.pi, None
+    while a < np.pi:
+        kind = rng.choice(kinds, p=probs)
+        if kind == last and kind != 'gap':
+            kind = rng.choice(kinds, p=probs)
+        last = kind
+        if kind == 'gap':
+            a += rng.uniform(.02, .07)
+            continue
+        if kind == 'hall':
+            w, h = rng.uniform(.035, .075), rng.uniform(.024, min(.05, tallest * .6))
+            dx = wrap(az - (a + w))
+            saw = np.modf((dx + w) / (w * .5))[0] * h * .22                       # sawtooth roof teeth
+            m = (np.abs(dx) < w) & (y < h + saw)
+            band = m & (y > h * .35) & (y < h * .55) & (np.modf((dx + w) * 520)[0] < .5)
+            lit |= band & (rng.random() > .25)
+        elif kind == 'silos':
+            n = int(rng.integers(2, 5)); w = rng.uniform(.007, .012); h = rng.uniform(.03, tallest * .55)
+            m = np.zeros_like(y, dtype=bool)
+            for i in range(n):
+                dx = wrap(az - (a + w + i * w * 2.15))
+                hi = h * rng.uniform(.8, 1.15)
+                cap = np.clip(1 - np.maximum(y - hi, 0) / (w * 1.6), 0, 1)
+                m |= (np.abs(dx) < w * np.maximum(cap, 0)) & (y < hi + w * 1.6) | ((np.abs(dx) < w) & (y < hi))
+            w = w * n * 2.15
+        elif kind == 'stack':
+            w = rng.uniform(.004, .007); h = rng.uniform(.08, tallest)
+            dx = wrap(az - (a + w))
+            m = (np.abs(dx) < w * (1 + .7 * np.clip((h - y) / h, 0, 1))) & (y < h)
+            red |= (np.abs(dx) < w * 1.2) & (np.abs(y - h - .003) < .0022)
+            if rng.random() < .35:
+                fire = np.maximum(fire, np.exp(-np.hypot(dx / .012, (y - h - .004) / .014) ** 2))
+        elif kind == 'crane':
+            w = rng.uniform(.004, .007); h = rng.uniform(.07, tallest * .95)
+            dx = wrap(az - (a + w))
+            m = ((np.abs(dx) < w * .5) & (y < h)) | ((dx > -w * 3) & (dx < w * 12) & (np.abs(y - h + .004) < .0016))
+            m |= (np.abs(dx - w * 9) < .0012) & (y > h - .03) & (y < h)           # hanging cable
+            m |= (np.abs(dx - w * 9) < w * .9) & (y > h - .034) & (y < h - .028)    # hook load
+            w = w * 6
+        elif kind == 'mast':
+            w = rng.uniform(.003, .005); h = rng.uniform(.09, tallest * 1.1)
+            dx = wrap(az - (a + w))
+            m = (np.abs(dx) < w * (.4 + 1.6 * np.clip((h - y) / h, 0, 1) ** 1.4)) & (y < h)
+            m &= ~((np.abs(dx) < w * .5 * np.clip((h - y) / h, 0, 1) ** 1.4) & (np.modf(y * 380)[0] > .45))      # lattice gaps
+            red |= (np.abs(dx) < w * 1.5) & (np.abs(y - h - .002) < .002)
+        elif kind == 'block':
+            w = rng.uniform(.012, .026); h = rng.uniform(.04, tallest * .9)
+            dx = wrap(az - (a + w))
+            m = (np.abs(dx) < w) & (y < h) | (np.abs(dx) < w * .62) & (y < h * 1.28) | (np.abs(dx) < w * .3) & (y < h * 1.5)
+            win = m & (np.modf((dx + w) * 1100)[0] < .34) & (np.modf(y * 800)[0] < .30) & (y > .004)
+            hv = np.modf(np.sin(np.floor((dx + w) * 1100) * 9.1 + np.floor(y * 800) * 4.3 + rng.random() * 71) * 4375.85)[0] % 1
+            lit |= win & (hv > 1 - windows)
+        else:       # a gothic tower, but only now and then
+            w = rng.uniform(.010, .018); hb = rng.uniform(.05, tallest); hs = hb * rng.uniform(.5, .9)
+            dx = wrap(az - (a + w))
+            m = ((np.abs(dx) < w) & (y < hb)) | ((np.abs(dx) < w * np.clip(1 - (y - hb) / hs, 0, 1) * 1.15) & (y >= hb) & (y < hb + hs))
+            win = (np.abs(dx) < w) & (np.modf((dx + w) * 1500)[0] < .3) & (np.modf(y * 900)[0] < .26) & (y < hb - .006) & (y > .006)
+            hv = np.modf(np.sin(np.floor((dx + w) * 1500) * 9.1 + np.floor(y * 900) * 4.3 + rng.random() * 71) * 4375.85)[0] % 1
+            lit |= win & (hv > 1 - windows)
+        mask |= m
+        a += w * 2 + rng.uniform(.004, .03)
+    return mask, lit, red, fire
+
+
+MIX = (('hall', 5), ('silos', 3), ('stack', 3), ('crane', 3), ('mast', 2), ('block', 5), ('gothic', 1), ('gap', 2))
+
+
 def razorline_dusk(d):
     y = d[:, :, 1]; az = np.arctan2(d[:, :, 0], d[:, :, 2]); h = np.clip(y, 0, 1)
-    glows = (-2.6, -.5, 1.2, 2.5)
+    glows = FIRE_AZ
     warm = np.zeros_like(y)
     for c in glows:
-        warm = np.maximum(warm, np.exp(-wrap(az - c) ** 2 / .22))
-    cool = vec(.17, .035, .075); hot = vec(.62, .12, .09)
-    horizon = cool + (hot - cool) * (warm * .75)[..., None]
-    rgb = gradient(h, horizon, vec(.11, .028, .085), vec(.014, .012, .045), .2, .55)
-    rgb += (warm ** 2 * np.exp(-h / .08))[..., None] * vec(.22, .06, .03)
-    rgb = noise_bank(rgb, az, h, .08, .06, 22, 3, .7, vec(.40, .10, .10) * (.5 + warm[..., None] * .6))
-    rgb = noise_bank(rgb, az, h, .22, .08, 14, 9, .45, vec(.16, .06, .14))
-    # Searchlight fans: red and white, narrow, rising from the stage glows.
+        warm = np.maximum(warm, np.exp(-wrap(az - c) ** 2 / .30))
+    # rose-orange horizon, magenta middle, violet upper sky, indigo zenith
+    hz, lo, mid, up, zen = vec(.97, .46, .33), vec(.72, .24, .40), vec(.36, .15, .45), vec(.20, .10, .36), vec(.075, .055, .20)
+    t = h[..., None]
+    rgb = np.where(t < .10, hz + (lo - hz) * np.clip(t / .10, 0, 1),
+          np.where(t < .30, lo + (mid - lo) * np.clip((t - .10) / .20, 0, 1),
+          np.where(t < .62, mid + (up - mid) * np.clip((t - .30) / .32, 0, 1), up + (zen - up) * np.clip((t - .62) / .38, 0, 1))))
+    rgb = rgb + (warm ** 2 * np.exp(-h / .10))[..., None] * vec(.30, .10, .04)
+    # moon: bright disc, soft halo, a few darker maria
+    mx, mz = np.cos(np.arcsin(MOON[1])) * np.sin(MOON[0]), np.cos(np.arcsin(MOON[1])) * np.cos(MOON[0])
+    moon = vec(mx, MOON[1], mz)
+    ang = np.arccos(np.clip(d @ moon, -1, 1))
+    halo = np.exp(-(ang / .26) ** 2)
+    rgb += halo[..., None] * vec(.30, .16, .30) * .9
+    disc = ang < .080
+    maria = value_noise((az + np.pi) / (2 * np.pi) * 60, h * 60, 60, 5) > .62
+    rgb[disc] = vec(.99, .93, .84)
+    rgb[disc & maria] = vec(.90, .80, .76)
+    rim = (ang < .084) & ~disc
+    rgb[rim] = vec(1.0, .78, .62)
+    # cloud and smoke banks lit from below by the fires and from above by the moon
+    rgb = noise_bank(rgb, az, h, .10, .07, 22, 3, .75, vec(.50, .16, .22) * (.55 + warm[..., None] * .7))
+    rgb = noise_bank(rgb, az, h, .26, .10, 14, 9, .55, vec(.46, .22, .48))
+    rgb = noise_bank(rgb, az, h, .46, .12, 10, 17, .38, vec(.32, .18, .44))
+    # searchlight fans rising behind the arena
     for gi, c in enumerate(glows):
         for k, tilt in enumerate((-.7, -.25, .2, .65)):
             delta = wrap(az - (c + (k - 1.5) * .06) - tilt * h)
-            beam = np.exp(-(delta / (.003 + .016 * h)) ** 2) * np.clip((h - .04) / .05, 0, 1) * np.exp(-h / .38)
-            rgb += beam[..., None] * [vec(.34, .08, .09), vec(.22, .20, .21), vec(.30, .05, .15)][(gi + k) % 3]
-    stars(rgb, az, h, .9972, .42, (.10, .08, .12))
-    rng = np.random.default_rng(11)
-    far, lit_far, red_far = silhouette_layer(y, az, rng, vec(.05, .025, .06), ['block', 'block', 'block', 'tank', 'crane', 'tower', 'spire'], .8, .1)
-    base = vec(.045, .022, .06)
-    edge = vec(.30, .08, .07) * warm[..., None] ** 2
-    rgb[far] = (base + edge * np.clip(1 - y / .06, 0, 1)[..., None] * .4)[far]
-    rgb[lit_far & far] = vec(.95, .45, .20)
-    rgb[red_far & ~far] = vec(.95, .12, .10)
+            beam = np.exp(-(delta / (.003 + .016 * h)) ** 2) * np.clip((h - .04) / .05, 0, 1) * np.exp(-h / .34)
+            rgb += beam[..., None] * [vec(.34, .08, .12), vec(.30, .24, .30), vec(.34, .08, .24)][(gi + k) % 3] * .8
+    stars(rgb, az, h, .9972, .46, (.16, .13, .20))
+    # three skyline depths, painted back to front: haze-lit far layer, a middle layer and the dark near layer, each a mixed industrial city
+    rng = np.random.default_rng(23)
+    far, lit_far, red_far, fire_far = mixed_layer(y, az, rng, .085, .10, MIX)
+    rgb[far] = (vec(.36, .17, .40) + vec(.40, .12, .10) * (warm[..., None] ** 2) * np.clip(1 - y / .08, 0, 1)[..., None] * .8)[far]
+    rgb[lit_far & far] = vec(.98, .58, .28)
+    rng = np.random.default_rng(47)
+    mid_l, lit_mid, red_mid, fire_mid = mixed_layer(y, az, rng, .115, .13, MIX)
+    rgb[mid_l] = (vec(.18, .085, .24) + vec(.36, .11, .09) * (warm[..., None] ** 2) * np.clip(1 - y / .075, 0, 1)[..., None] * .75)[mid_l]
+    rgb[lit_mid & mid_l] = vec(1.0, .60, .27)
+    rgb[red_mid & ~mid_l] = vec(.95, .12, .10)
+    rng = np.random.default_rng(31)
+    near, lit_near, red_near, fire_near = mixed_layer(y, az, rng, .15, .15, MIX)
+    rgb[near] = (vec(.085, .05, .14) + vec(.34, .10, .08) * (warm[..., None] ** 2) * np.clip(1 - y / .07, 0, 1)[..., None] * .7)[near]
+    rgb[lit_near & near] = vec(1.0, .62, .30)
+    rgb[red_near] = vec(1.0, .14, .10)
+    rgb += (fire_near + fire_mid * .8 + fire_far * .6)[..., None] * vec(1.0, .52, .16) * .85
     below = y < -.004
-    rgb[below & ~far] = (vec(.04, .02, .035) + horizon * .35 * np.exp(y / .035)[..., None])[below & ~far]
+    rgb[below] = (vec(.10, .045, .085) + hz * .30 * np.exp(y / .035)[..., None])[below]
     return rgb
 
 

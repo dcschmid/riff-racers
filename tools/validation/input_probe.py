@@ -31,7 +31,7 @@ def tap(name,marker=None):
     finally:key(name,False)
     time.sleep(.4)
 with log.open('w') as stream:
-    process=subprocess.Popen([sys.argv[1],'--config=racing.boot_mode=race','--config=racing.input_probe=1','--config=racing.input_probe_node=154','--config=physics.max_fixed_timesteps=8','--config=engine.max_time_step=0.2','--config=engine.webserver_port=8098',*__import__('engine_args').track_config(),__import__('engine_args').project_file()],stdout=stream,stderr=subprocess.STDOUT,
+    process=subprocess.Popen([sys.argv[1],'--config=racing.boot_mode=race','--config=racing.input_probe=1','--config=racing.input_probe_node='+os.environ.get('RIFF_INPUT_NODE','154'),'--config=physics.max_fixed_timesteps=8','--config=engine.max_time_step=0.2','--config=engine.webserver_port=8098',*__import__('engine_args').track_config(),__import__('engine_args').project_file()],stdout=stream,stderr=subprocess.STDOUT,
         env={**os.environ,'LP_NUM_THREADS':os.environ.get('LP_NUM_THREADS','2')})
     try:
         deadline=time.monotonic()+45

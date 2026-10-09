@@ -8,8 +8,8 @@ uniform light_view { highp mat4 mtx_view; };
 #include "/builtins/materials/lighting.glsl"
 out vec4 out_fragColor;
 uniform fs_uniforms {
-    mediump vec4 grid; mediump vec4 paint; mediump vec4 tint; mediump vec4 fog_color; mediump vec4 concert; mediump vec4 native_lighting;
-    mediump vec4 color_grade; mediump vec4 toon; mediump vec4 toon_light;
+    mediump vec4 grid; mediump vec4 paint; mediump vec4 wheel_finish; mediump vec4 tint; mediump vec4 fog_color; mediump vec4 concert; mediump vec4 native_lighting;
+    mediump vec4 color_grade; mediump vec4 toon; mediump vec4 toon_light; mediump vec4 comfort;
     mediump vec4 title_stage; // x: title blend, y: time, z: central LED display
     highp vec4 cam_world; mediump vec4 key_dir; mediump vec4 key_color; mediump vec4 shade_color;
     mediump vec4 fill_color; mediump vec4 haze_warm; mediump vec4 haze;
@@ -27,6 +27,8 @@ void main() {
     vec3 albedo = var_color.rgb * tint.rgb;
     float code = var_color.a;
     albedo=mix(albedo,paint.rgb,paint.w*code_band(code,.75,.06));
+    float rim_surface=max(code_band(code,.5,.08),code_band(code,.75,.06));
+    albedo=mix(albedo,wheel_finish.rgb,wheel_finish.w*rim_surface);
     float emissive = 1.0 - step(.1, code);
     if (toon.x < 0.5) {
         // Legacy comparison path: simple fixed light, original fog, no response codes.
@@ -123,7 +125,7 @@ void main() {
     float solo = step(0.75, var_color.r) * step(0.4, var_color.b) * step(var_color.g, 0.3);
     float amber = step(0.75, var_color.r) * step(0.28, var_color.g) * step(var_color.b, 0.15);
     float energy = mix(concert.x, concert.w, solo);
-    float glow = 1.0 + energy * (0.3 + concert.y * 0.35);
+    float glow = 1.0 + energy * (0.3 + concert.y * comfort.x * 0.35) * comfort.y;
     glow *= mix(1.0, 0.55 + 0.45 * smoothstep(0.45, 0.85, energy), amber);
     emissive = max(emissive, concert.z);
     color = mix(color, albedo * glow, emissive);

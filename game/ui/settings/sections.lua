@@ -1,47 +1,53 @@
--- Settings layout builders (1280 x 720 canvas): the AUDIO slider list on the left, the DRIVING and GAME cards on the
--- right. Buttons are created in the contract order (sliders 1-5, DRIVING ASSISTS 6, REPLAY INTRO 7); the screen adds BACK 8.
+-- Stable navigation rail and reusable option list on the shared setup skin.
 local view=require "game.ui.common.view"
-local controls=require "game.ui.common.controls"
-local slider=require "game.ui.common.slider"
-local state=require "game.app.state"
+local skin=require "game.ui.common.setup.skin"
+local icons=require "game.ui.common.icons"
+local T=require "game.ui.common.setup.tokens"
 local model=require "game.ui.settings.model"
-local dmodel=require "game.ui.difficulty.model"
+local widgets=require "game.ui.settings.widgets"
+local state=require "game.app.state"
 local M={}
-local G={left={x=70,w=500,y=476,pitch=64,h=60},right={x=620,w=616}}
-local function section(self,x,y,text,w)
-    view.text(self,x,y,text,16,self.accent)
-    view.box(self,x+w/2,y-14,w,2,{self.accent[1],self.accent[2],self.accent[3],.4})
+function M.rail(self)
+ self.categories={}
+ for i,c in ipairs(model.categories) do
+  local y=515-(i-1)*70
+  local b=skin.button(self,52,y,224,c.label,"category:"..i,{h=62,size=19,pad=62,dy=8,row=true,nudge=false})
+  skin.text(self,114,y-15,c.sub,14,T.pale,155)
+  local icon=icons[c.icon](self,83,y,28,i==self.carry.category and T.cyan or T.pale)
+  self.categories[i]={button=b,icon=icon}
+  if i==self.carry.category then
+   view.box(self,55,y,4,62,T.cyan);skin.text(self,263,y,">",18,T.cyan)
+   b.category_selected=true
+  end
+ end
 end
--- The five audio rows; returns the slider widgets.
-function M.audio(self)
-    local L=G.left
-    section(self,L.x,530,"AUDIO",L.w)
-    local out={}
-    for i,s in ipairs(model.SLIDERS) do
-        local y=L.y-(i-1)*L.pitch
-        view.button(self,L.x,y,L.w,s.label,s.id,{h=L.h,size=24,pad=24,dy=10,marker=false,nudge=false})
-        view.text(self,L.x+24,y-14,s.sub,14,view.muted)
-        out[i]=slider.new(self,{y=y,lx=262,bx=288,pitch=17,rx=466,px=556})
-        slider.set(out[i],state.settings[s.id],0)
-    end
-    return out
-end
--- DRIVING ASSISTS card + the read-only deadzone row, then the GAME section with REPLAY INTRO.
-function M.right(self,paused,locked)
-    local R=G.right
-    section(self,R.x,530,"DRIVING",R.w)
-    view.button(self,R.x,476,R.w,"DRIVING ASSISTS","assists",{h=60,size=24,pad=24,dy=8,marker=false,nudge=false})
-    local summary=controls.text_right(self,R.x+R.w-24,484,dmodel.assists_line(state.settings.assists),16,view.muted)
-    controls.fit(summary,300)
-    view.text(self,R.x+24,456,model.assists_caption(paused,locked),14,self.accent)
-    -- The deadzone is built into the engine configuration, so it is shown as information, not as a control.
-    view.box(self,R.x+R.w/2,414,R.w,56,{.06,.075,.12,.7})
-    view.text(self,R.x+24,424,"CONTROLLER DEADZONE",16,view.muted)
-    controls.text_right(self,R.x+R.w-24,424,model.deadzone_text(sys.get_config_number("input.gamepad_deadzone",.2)),20,view.white)
-    view.text(self,R.x+24,402,model.DEADZONE_NOTE,14,view.muted)
-    section(self,R.x,346,"GAME",R.w)
-    local enabled=model.replay_enabled(paused)
-    view.button(self,R.x,292,R.w,"REPLAY INTRO","replay_intro",{h=60,size=24,pad=24,dy=8,marker=false,nudge=false,disabled=not enabled})
-    view.text(self,R.x+24,272,enabled and "Watch the opening again." or model.REPLAY_NOTE,14,enabled and view.muted or self.accent)
+function M.options(self)
+ self.panel=view.group(self);gui.set_parent(self.panel,self.ui,false);self.into=self.panel
+ skin.panel(self,296,318,532,480)
+ local category=model.categories[self.carry.category]
+ skin.display(self,316,534,category.label,25,T.white)
+ if category.id=="controls" then
+  self.tabs={}
+  for i,label in ipairs(model.tabs) do
+   local b=skin.button(self,316+(i-1)*165,502,158,label,"tab:"..i,{h=27,size=14,pad=14,row=true,nudge=false})
+   b.category_selected=i==self.carry.tab;self.tabs[i]=#self.buttons
+  end
+ else skin.text(self,316,507,category.sub,16,T.pale) end
+ self.row_start=#self.buttons+1;self.rows={}
+ for index=self.carry.first,math.min(#self.definitions,self.carry.first+model.VISIBLE-1) do
+  local w=widgets.row(self,self.definitions[index],464-(index-self.carry.first)*52)
+  w.index=index;self.rows[#self.rows+1]=w
+ end
+ self.row_end=#self.buttons
+ if #self.definitions>model.VISIBLE then
+  local n=#self.definitions;local track=312;local h=track*model.VISIBLE/n
+  view.box(self,824,308,2,track,{.2,.3,.43,.7})
+  view.box(self,824,464-h/2-(self.carry.first-1)*track/n,3,h,T.cyan)
+  skin.text(self,316,124,string.format("%d–%d / %d",self.carry.first,math.min(n,self.carry.first+model.VISIBLE-1),n),13,T.muted)
+ end
+ if category.id~="credits" then
+  skin.button(self,316,99,492,"RESET THIS CATEGORY","reset_category",{h=30,size=15,pad=20,row=true,nudge=false})
+ end
+ self.into=self.ui
 end
 return M

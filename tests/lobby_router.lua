@@ -19,9 +19,10 @@ local function dispatch() dispatched=dispatched+1 end
 local function send(id,gamepad,pressed) return router.handle(self,id,{gamepad=gamepad,pressed=pressed~=false},flow,dispatch) end
 local function plug(index) router.handle(self,"pad_connected",{gamepad=index},flow,dispatch) end
 local function unplug(index) router.handle(self,"pad_disconnected",{gamepad=index},flow,dispatch) end
-local function press(name,gamepad) clock=clock+.3;send(name,gamepad) end
+local function release(name,gamepad) router.handle(self,name,{gamepad=gamepad,released=true},flow,dispatch) end
+local function press(name,gamepad) clock=clock+.3;send(name,gamepad);release(name,gamepad) end
 local function reset(current)
-    devices.reset();devices.lobby();calls={};dispatched=0;state.current=current or "COOP_LOBBY";state.lobby_notice=nil
+    devices.reset();devices.lobby();self.nav=navigation.new();calls={};dispatched=0;state.current=current or "COOP_LOBBY";state.lobby_notice=nil
 end
 local function last() return calls[#calls] end
 
@@ -38,7 +39,7 @@ press("start");press("pad_confirm",0)
 check(devices.slots[1].device=="keyboard" and devices.slots[2].device:find("gamepad:0"),"keyboard P1, controller P2")
 press("pad_confirm",0);check(devices.slots[2].ready and not devices.slots[1].ready,"the P2 controller readies only P2")
 press("start");check(devices.ready() and #calls==0,"band ready waits for another Confirm")
-clock=devices.ready_at+.05;send("pad_confirm",0);check(#calls==0,"a quick double-tap is held")
+clock=devices.ready_at+.05;send("pad_confirm",0);check(#calls==0,"a quick double-tap is held");release("pad_confirm",0)
 clock=devices.ready_at+.3;send("pad_confirm",0);check(last()=="enter:COOP_SELECT","Confirm continues once ready")
 
 -- Back: ready -> not ready -> left; with no slot it exits the lobby.
@@ -85,5 +86,24 @@ check(last()=="showcase:COOP_SELECT" and state.mode=="coop" and devices.slots[1]
 -- Back sounds and Track Select's co-op Back target.
 check(commands.sound("coop_back")=="back" and commands.sound("coop_select")=="back" and commands.sound("coop_lobby")=="confirm","back sounds")
 check(select_model.back_command({mode="coop"})=="coop_select" and select_model.back_command({mode="solo"})=="main_menu" and select_model.back_command({})=="main_menu","Back target by mode")
+
+-- Duplicate pressed/repeat events and confirm aliases cannot turn one hold into Join + Ready.
+reset();plug(0);send("start");send("start")
+check(devices.slots[1] and not devices.slots[1].ready,"duplicate keyboard press joins once")
+release("pad_confirm",0);send("start")
+check(not devices.slots[1].ready,"another device cannot release keyboard Confirm")
+release("start");send("start");check(devices.slots[1].ready,"release makes the next keyboard press immediate")
+send("pad_confirm",0);send("pad_start",0);send("pad_confirm",0)
+check(not devices.slots[2].ready,"controller aliases share one release gate")
+release("pad_confirm",0);send("pad_confirm",0);check(not devices.slots[2].ready,"all held confirm aliases must release")
+release("pad_confirm",0);release("pad_start",0);send("pad_confirm",0)
+check(devices.slots[2].ready,"controller second physical press readies")
+send("pad_back",0);send("pad_back",0)
+check(devices.slots[2] and not devices.slots[2].ready,"one held Back only unreadies")
+unplug(0);plug(0);send("pad_confirm",0)
+check(devices.slots[2].ready and not devices.missing(),"disconnect clears the old device release gates")
+reset("MAIN_MENU");send("start");state.current="COOP_LOBBY";send("start")
+check(not devices.slots[1],"opening press cannot also join the lobby")
+release("start");send("start");check(devices.slots[1] and not devices.slots[1].ready,"new press joins reopened lobby")
 devices.clock=function() return socket and socket.gettime and socket.gettime() or os.clock() end
 print("LOBBY ROUTER PASS: "..count.." lobby input assertions")

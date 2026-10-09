@@ -24,7 +24,7 @@ end
 function M.spawn(state,k,color,side)
     state.cursor=state.cursor%#state.pool+1
     local p=state.pool[state.cursor]
-    p.time,p.life=.32,.32
+    p.time,p.life=state.life or .32,state.life or .32
     p.x=k.x-math.sin(k.yaw)*.8+math.cos(k.yaw)*side
     p.z=k.z-math.cos(k.yaw)*.8-math.sin(k.yaw)*side
     p.y=k.y+.3
@@ -37,6 +37,8 @@ function M.spawn(state,k,color,side)
 end
 function M.step(state,session,dt)
     if session.race.paused then return end
+    local quality=require("game.core.preferences.runtime").get("graphics.particles")
+    local interval=quality=="LOW" and .16 or quality=="MEDIUM" and .09 or .055
     for id,p in ipairs(state.players) do
         local k=session.karts[id]
         local active=session.race.phase=="racing" and not session.race.drivers[id].finished
@@ -48,7 +50,11 @@ function M.step(state,session,dt)
         if session.appearance and session.appearance.color and k.boost_time>0 then
             local c=session.appearance.color;color=vmath.vector4(c[1],c[2],c[3],1)
         end
-        if active and p.interval>=.055 and ((k.drifting and k.grounded) or k.boost_time>0) then
+        if session.garage_look then
+            local c=k.boost_time>0 and (session.garage_look.boost_effect or session.garage_look.cosmetic_trail) or session.garage_look.cosmetic_trail
+            if c then color=vmath.vector4(c[1],c[2],c[3],1) end
+        end
+        if active and p.interval>=interval and ((k.drifting and k.grounded) or k.boost_time>0) then
             p.interval=0
             M.spawn(state,k,color,-.65); M.spawn(state,k,color,.65)
         end

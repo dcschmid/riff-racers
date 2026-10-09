@@ -9,14 +9,14 @@ local function read(path) local f=assert(io.open(path,"rb"));local s=f:read("*a"
 -- Parse the engine binding file into {INPUT=action,...} per device family.
 local bound={keyboard={},gamepad={}}
 for kind,input,action in read("game/main/controls.input_binding"):gmatch('(%a+)_trigger%s*{%s*input:%s*(%S+)%s+action:%s*"([^"]+)"') do
-    bound[kind=="key" and "keyboard" or "gamepad"][input]=action
+    local list=bound[kind=="key" and "keyboard" or "gamepad"];list[input]=list[input] or {};list[input][action]=true
 end
 local ids={}
 for i,row in ipairs(model.ROWS) do
     ids[i]=row.id
     for device,list in pairs(row.bind) do
         for input,action in pairs(list) do
-            check(bound[device][input]==action,string.format("%s %s -> %s is bound in controls.input_binding",row.id,input,action))
+            check(bound[device][input] and bound[device][input][action],string.format("%s %s -> %s is bound in controls.input_binding",row.id,input,action))
         end
     end
     check(#row.label<=11,"row label fits the label column: "..row.label)

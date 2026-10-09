@@ -10,12 +10,30 @@ local name_ids={};for key,value in pairs(names) do name_ids[hash(key)]=value end
 -- Credits); everywhere else they stay "any", so skipping an intro or a title prompt behaves as before.
 local paging={pad_remix="page_prev",pad_drift="page_next",page_up="page_prev",page_down="page_next"}
 local paging_ids={};for key,value in pairs(paging) do paging_ids[hash(key)]=value end
+local garage={garage_category="page_next",pad_remix="page_prev",pad_drift="page_next",page_up="kart_prev",page_down="kart_next",
+    pad_recover="kart_next",remix="rotate_left",garage_rotate="rotate_right"}
+local garage_ids={};for key,value in pairs(garage) do garage_ids[hash(key)]=value end
 local function source(action) return action.gamepad~=nil and "gamepad:"..action.gamepad or "keyboard" end
 local function key(id,action) return source(action)..":"..tostring(id) end
-function M.new() return {held={},down={},blocked={},device="keyboard",source="keyboard"} end
+function M.new() return {held={},down={},blocked={},presses={},device="keyboard",source="keyboard"} end
 function M.clear(self,reset)
     self.held={};self.blocked={}
-    if reset then self.down={} else for id in pairs(self.down) do self.blocked[id]=true end end
+    if reset then self.down={};self.presses={} else for id in pairs(self.down) do self.blocked[id]=true end end
+end
+-- Confirm aliases share a release gate per device. Track across screen changes so the
+-- press that opens a lobby cannot also join, and keep other devices independent.
+function M.press(self,id,action,group)
+    if not group then return false end
+    local k=source(action)..":"..group
+    local held=self.presses[k]
+    if action.released then
+        if held then held[id]=nil;if not next(held) then self.presses[k]=nil end end
+        return false
+    end
+    if not action.pressed then return false end
+    local fresh=not held
+    held=held or {};held[id]=true;self.presses[k]=held
+    return fresh
 end
 function M.observe(self,id,action)
     if direction_ids[id] then
@@ -31,6 +49,7 @@ function M.event(self,id,action)
     if id==hash("pad_disconnected") then
         local prefix=source(action)..":"
         for k in pairs(self.held) do if k:sub(1,#prefix)==prefix then self.held[k]=nil;self.down[k]=nil;self.blocked[k]=nil end end
+        for k in pairs(self.presses) do if k:sub(1,#prefix)==prefix then self.presses[k]=nil end end
         return
     end
     M.observe(self,id,action)
@@ -51,6 +70,8 @@ function M.event(self,id,action)
     if action.pressed then
           self.source=source(action);self.device=action.gamepad~=nil and "gamepad" or "keyboard"
           if name_ids[id] then return name_ids[id] end
+        if self.settings and id==hash("garage_category") then return "page_next" end
+        if self.garage and garage_ids[id] then return garage_ids[id] end
         if self.paging and paging_ids[id] then return paging_ids[id] end
         return "any"
     end

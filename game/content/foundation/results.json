@@ -67,11 +67,11 @@
       "target": "amp_cut"
     },
     {
-      "id": "pit_dive_completion",
-      "name": "Pit Dive",
+      "id": "catwalk_cut_completion",
+      "name": "Catwalk Cut",
       "points": 200,
       "condition": "route",
-      "target": "pit_dive"
+      "target": "catwalk_cut"
     },
     {
       "id": "conveyor_cut_completion",

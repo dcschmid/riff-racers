@@ -24,6 +24,13 @@ end
 music.init('app:/app#','metal')
 music.play_menu_music('metal');assert(created==0,'synchronous create/load stall')
 ready();local menu=music.state.current;local first=menu.handle.serial
+local prefs=require 'game.core.preferences.runtime'
+local profile=require('game.core.progression.profile').sanitize({})
+local schema=require 'game.core.preferences.schema'
+prefs.use(profile);schema.set(profile,'audio.menu_music',false)
+step(.1);step(.1);assert(controls[menu.handle.url].gain==0,'menu preference must silence the native voice')
+schema.set(profile,'audio.menu_music',true);step(.1);step(.1)
+assert(controls[menu.handle.url].gain>0 and music.state.current==menu,'menu re-enable must restore playback without restarting')
 music.play_menu_music('metal');assert(music.state.current.handle.serial==first,'menu restarts on UI navigation')
 assert(controls[menu.handle.url].options.gain==1,'native gain applied twice')
 music.play_track_preview('iron_chorus');step(.4);assert(#callbacks==0,'preview skipped dwell')
@@ -53,6 +60,10 @@ music.pause(true);local before=current.time;step(10);assert(current.time==before
 music.pause(false);step(.1);assert(current.time>before)
 music.enter_final_lap();step(1)
 assert(music.state.current==current and music.state.energy>1,'missing final cue disrupted continuous playback')
+schema.set(profile,'audio.dynamic_music',false);step(2);step(.1)
+assert(music.state.energy<1.001,'dynamic music OFF must remove the final-lap gain lift')
+schema.set(profile,'audio.dynamic_music',true);step(.5)
+assert(music.state.energy>1.04,'dynamic music ON must restore the real gain response')
 step(current.duration-current.time-1.9);step(.1)
 assert(music.state.current.id=='iron_chorus_main','slow race reached master EOF without fallback')
 step(800);assert(music.state.current.id=='iron_chorus_main' and audio.voices.count('music')>=1)

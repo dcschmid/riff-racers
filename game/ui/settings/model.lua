@@ -1,51 +1,75 @@
--- Settings view-model: the five audio sliders, the 10 % stepping rule, edge detection and the captions that depend
--- on whether Settings was opened from the main menu or from Pause. Pure Lua; persistence stays in
--- game.core.progression.profile / game.app.preferences (state.settings keys master/music/sfx/ambience/ui).
-local M={}
-M.SLIDERS={
-    {id="master",label="MASTER",sub="Everything"},
-    {id="music",label="MUSIC",sub="Soundtrack"},
-    {id="sfx",label="SFX",sub="Kart and race effects"},
-    {id="ambience",label="AMBIENCE",sub="Heard during races"},
-    {id="ui",label="UI",sub="Menu sounds"},
+-- Pure presentation rules; defaults and validation live in the preference schema.
+local schema=require "game.core.preferences.schema"
+local bindings=require "game.core.preferences.bindings"
+local M={VISIBLE=7}
+M.categories={
+ {id="audio",label="AUDIO",sub="Sound and music",icon="speaker"},
+ {id="controls",label="CONTROLS",sub="Controller and keyboard",icon="gamepad"},
+ {id="graphics",label="GRAPHICS",sub="Visual quality",icon="monitor"},
+ {id="gameplay",label="GAMEPLAY",sub="Your race experience",icon="wheel"},
+ {id="accessibility",label="ACCESSIBILITY",sub="Comfort and clarity",icon="accessibility"},
+ {id="credits",label="CREDITS",sub="People and attributions",icon="list"},
 }
-M.COUNT=#M.SLIDERS
--- Focus order is part of the contract (probes and muscle memory): sliders 1-5, then these.
-M.FOCUS={assists=M.COUNT+1,replay=M.COUNT+2,back=M.COUNT+3}
-M.STEPS=10
-local EPS=1e-9
-local function clamp(v) return math.max(0,math.min(1,v)) end
--- Moves `value` one step towards dir (-1 / +1) on the 0.1 grid. Returns new value, changed, edge ("min"/"max" when the
--- press was blocked by a limit). Rounding to the grid removes the float drift of repeated +/-0.1.
-function M.step(value,dir)
-    value=clamp(value or 0)
-    if dir>0 and value>=1-EPS then return 1,false,"max" end
-    if dir<0 and value<=EPS then return 0,false,"min" end
-    -- Next grid point strictly above / below, so an off-grid saved value snaps instead of drifting.
-    local scaled=value*M.STEPS
-    local to=dir>0 and math.floor(scaled+EPS)+1 or math.ceil(scaled-EPS)-1
-    return math.max(0,math.min(M.STEPS,to))/M.STEPS,true,nil
+M.tabs={"GENERAL","CONTROLLER","KEYBOARD"}
+M.presets={audio={
+ {label="QUIET",values={master=.35,music=.65,sfx=.65,ambience=.45,ui=.65}},
+ {label="BALANCED",values={master=.8,music=.8,sfx=.9,ambience=.7,ui=.8}},
+ {label="LOUD",values={master=1,music=1,sfx=1,ambience=1,ui=1}}},graphics=require("game.render.quality").presets}
+function M.rows(category,tab,available,paused,locked)
+ local out={}
+ if category~="controls" or tab==1 then
+  for _,d in ipairs(schema.definitions) do if d.category==category and available(d) then out[#out+1]=d end end
+ else
+  local kind=tab==2 and "gamepad" or "keyboard"
+  for _,id in ipairs(kind=="keyboard" and bindings.actions or bindings.pad_actions) do
+   out[#out+1]={id="binding:"..kind..":"..id,type="binding",label=bindings.labels[id],sub="Select to change binding",kind=kind,action=id,
+    description="Choose a new physical input. A conflict requires an explicit swap. Menu navigation, pause and quick restart keep their fixed bindings."}
+  end
+  out[#out+1]={id="reset_bindings:"..kind,type="button",label="RESET BINDINGS",sub="Restore this input device",description="Restores the original driving bindings for this input device."}
+ end
+ if category=="gameplay" then
+  table.insert(out,1,{id="assists",type="button",label="DRIVING ASSISTS",sub=locked and "Tour keeps its own assists" or paused and "Applies from your next race" or "Recovery and track guidance",
+   description="Open Driving Assists to change auto recovery and track guidance. An active race keeps its starting assists."})
+  out[#out+1]={id="replay_intro",type="button",label="REPLAY INTRO",sub=paused and "Available after this race" or "Watch the opening again",disabled=paused,description="Replays the opening sequence and returns here. Available outside a race."}
+ elseif category=="credits" then
+  out[#out+1]={id="settings_credits",type="button",label="VIEW CREDITS",sub="People, tools and asset licences",disabled=paused,description="Read the project credits and registered third-party asset notices. Available outside a race."}
+  if require("game.core.launcher").available() then out[#out+1]={id="check_updates",type="button",label="CHECK FOR UPDATES",sub="Open the update launcher",description="Opens the installed launcher. Close the game before installing an update."} end
+ end
+ return out
 end
-function M.level(value) return math.floor(clamp(value or 0)*M.STEPS+.5) end
-function M.percent(value) return math.floor(clamp(value or 0)*100+.5) end
--- The native controller deadzone is fixed engine configuration, so it is information, not a setting.
-function M.deadzone_text(fraction) return string.format("%d%%",math.floor((fraction or 0)*100+.5)) end
-M.DEADZONE_NOTE="Built in. Tiny stick drift is ignored."
-function M.replay_enabled(paused) return not paused end
-M.REPLAY_NOTE="NOT AVAILABLE DURING A RACE"
--- Assists are snapshotted when a race starts (and a co-op tour keeps its own), so say when a change applies.
-function M.assists_caption(paused,locked)
-    if paused and locked then return "THIS TOUR KEEPS ITS OWN ASSISTS" end
-    if paused then return "APPLIES FROM YOUR NEXT RACE" end
-    return "APPLIES TO EVERY RACE"
+function M.adjust(d,value,dir)
+ if d.type=="toggle" then return not value end
+ if d.type=="slider" then
+  local grid=(value-d.min)/d.step
+  local n=dir>0 and math.floor(grid+1e-7)+1 or math.ceil(grid-1e-7)-1
+  return math.floor(math.max(d.min,math.min(d.max,d.min+n*d.step))*10000+.5)/10000
+ end
+ if d.values then for i,v in ipairs(d.values) do if v==value then return d.values[(i-1+dir)%#d.values+1] end end end
+ return value
 end
-M.SLIDER_HELP={
-    keyboard={{"ARROWS / WASD","MOVE"},{"LEFT / RIGHT","ADJUST"},{"ESC","BACK"}},
-    gamepad={{"D-PAD / STICK","MOVE"},{"D-PAD L / R","ADJUST"},{"B","BACK"}},
-    both={{"ARROWS / WASD / D-PAD","MOVE"},{"LEFT / RIGHT","ADJUST"},{"ESC / B","BACK"}},
-}
-function M.context(paused,track_name)
-    if paused then return {"PAUSED RACE",string.upper(track_name or "")} end
-    return {"SAVED AUTOMATICALLY","CHANGES APPLY INSTANTLY"}
+function M.preset(profile,category)
+ if category=="graphics" then return require("game.render.quality").preset(profile) end
+ for _,p in ipairs(M.presets[category] or {}) do
+  local match=true;for key,v in pairs(p.values) do if schema.get(profile,category.."."..key)~=v then match=false end end
+  if match then return p.label end
+ end
+ return "CUSTOM"
+end
+function M.apply_preset(profile,category,index)
+ for key,v in pairs(M.presets[category][index].values) do schema.set(profile,category.."."..key,v) end
+end
+function M.value(profile,d)
+ if d.type=="binding" then return bindings.caption(profile.preferences.controls.bindings,d.kind,d.action) end
+ if d.type=="button" then return "OPEN  >" end
+ local v=schema.get(profile,d.id)
+ if d.type=="toggle" then return v and "ON" or "OFF" end
+ if d.type=="slider" then return string.format("%d%%",math.floor(v*100+.5)) end
+ if d.id=="graphics.frame_limit" then return schema.get(profile,"graphics.vsync") and "DISPLAY" or v.." FPS" end
+ if d.id=="graphics.render_scale" or d.id=="accessibility.hud_scale" then return v.."%" end
+ return tostring(v)
+end
+function M.window(first,index,count)
+ if index<first then first=index elseif index>=first+M.VISIBLE then first=index-M.VISIBLE+1 end
+ return math.max(1,math.min(first,math.max(1,count-M.VISIBLE+1)))
 end
 return M

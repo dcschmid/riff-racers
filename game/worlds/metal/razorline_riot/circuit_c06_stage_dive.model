@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/razorline_riot/metal-circuit-c06_stage_dive.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

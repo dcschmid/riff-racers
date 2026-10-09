@@ -91,13 +91,16 @@ ready/Enter and optional `racing.autoplay=1`; normal shell launches automaticall
 Every legacy engine probe and art-capture command explicitly selects race mode.
 F1 toggles normal race debug or a hidden shell state/content-count inspector.
 
-Settings persist Master, Music, SFX, Ambience and UI gains and intro-seen alongside
-the existing progression profile. Existing Music values are preserved; new
-categories default to 1. Defold's native steering deadzone is 0.2 (fixed engine configuration, so Settings
-shows it as read-only information); the old saved deadzone field remains compatible but is no longer applied by Lua.
-Slider changes step by 10 % on a 0.1 grid, apply at once and save through `save_settings`. Missing/corrupt
-values use bounded defaults; saving failure leaves current settings usable. Profiles use
-`sys.get_save_file("riff_racers", "preferences")`. Test probes use separate files.
+Settings has Audio, Controls, Graphics, Gameplay, Accessibility and Credits categories.
+The original five mixer gains and assists retain their saved values; new typed preferences
+use an independent version-1 schema nested inside the existing progression profile.
+Audio sliders step by 5 % without quantizing valid old values during migration.
+Controls use a configurable 20 % default radial gate, analog response and validated physical bindings.
+Changes apply immediately and save through `save_settings`; a failure leaves the current session usable
+and reports that saving is unavailable. Confirmed resets only restore preferences and assists.
+Progress, equipment, records, unlocks and intro-seen survive. Profiles still use
+`sys.get_save_file("riff_racers", "preferences")`; probes use isolated files.
+See [Settings](settings.md) for supported graphics options and verification.
 
 ## Future integration
 

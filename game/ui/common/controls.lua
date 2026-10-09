@@ -42,11 +42,18 @@ end
 -- knob side together, so it never depends on colour alone. `on_color` defaults to the screen accent.
 function M.toggle(self,cx,cy,w,h,on,opts)
     opts=opts or {}
-    local t={cx=cx,cy=cy,w=w,h=h,k=on and 1 or 0,on=on and true or false,on_color=opts.on_color or self.accent}
-    t.track=view.box(self,cx,cy,w,h,M.OFF.track)
-    t.knob=view.box(self,cx,cy,h-8,h-8,{.95,.96,1,1})
+    local t={cx=cx,cy=cy,w=w,h=h,k=on and 1 or 0,on=on and true or false,on_color=opts.on_color or self.accent,
+        round=opts.round,tau=opts.tau or .06}
+    if opts.round then
+        glow.ensure()
+        t.halo=glow.node(self,"glow",cx,cy,w+36,h+32,{t.on_color[1],t.on_color[2],t.on_color[3],.12},true)
+        t.ends={glow.node(self,"disc",cx-(w-h)/2,cy,h,h,M.OFF.track),glow.node(self,"disc",cx+(w-h)/2,cy,h,h,M.OFF.track)}
+    end
+    t.track=view.box(self,cx,cy,opts.round and w-h+2 or w,h,M.OFF.track)
+    t.knob=opts.round and glow.node(self,"disc",cx,cy,h-8,h-8,{.95,.96,1,1}) or view.box(self,cx,cy,h-8,h-8,{.95,.96,1,1})
     t.label=view.text(self,cx,cy,"OFF",opts.size or 20,view.white,true)
     gui.set_outline(t.label,vmath.vector4(0,0,0,0))
+    if opts.round then gui.set_font(t.label,"display");gui.set_scale(t.label,vmath.vector3((opts.size or 20)/56,(opts.size or 20)/56,1)) end
     M.toggle_set(t,t.on)
     return t
 end
@@ -54,14 +61,23 @@ end
 function M.toggle_set(t,on,dt)
     t.on=on and true or false
     local target=t.on and 1 or 0
-    t.k=dt and motion.damp(t.k,target,dt,.06) or target
+    t.k=dt and motion.damp(t.k,target,dt,t.tau) or target
     local k=t.k
     gui.set_color(t.track,mix(M.OFF.track,{t.on_color[1],t.on_color[2],t.on_color[3],.95},k))
+    if t.ends then
+        for _,n in ipairs(t.ends) do gui.set_color(n,gui.get_color(t.track)) end
+        gui.set_color(t.halo,vmath.vector4(t.on_color[1],t.on_color[2],t.on_color[3],.08+.10*k))
+    end
     gui.set_position(t.knob,vec(t.cx+(k-.5)*(t.w-t.h),t.cy))
     gui.set_color(t.knob,mix(M.OFF.knob,M.OFF.knob_on,k))
     gui.set_text(t.label,t.on and "ON" or "OFF")
     gui.set_position(t.label,vec(t.cx+(1-2*k)*t.h/2,t.cy))
-    gui.set_color(t.label,mix(M.OFF.label,M.OFF.ink,k))
+    gui.set_color(t.label,t.round and mix(view.white,view.white,k) or mix(M.OFF.label,M.OFF.ink,k))
+end
+function M.toggle_hit(t,x,y)
+    if gui.pick_node(t.track,x,y) or gui.pick_node(t.knob,x,y) then return true end
+    for _,n in ipairs(t.ends or {}) do if gui.pick_node(n,x,y) then return true end end
+    return false
 end
 
 -- Stat tile: big value, small caption and a thin proportional bar. (x,y) is the tile centre.

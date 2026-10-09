@@ -2,6 +2,7 @@
 -- so the copy cannot drift from the rule that actually unlocks a reward. Pure Lua (reads the catalog and difficulty data only).
 local catalog=require "game.content.catalog"
 local difficulty=require "game.core.race.difficulty"
+local format=require "game.ui.common.format"
 local M={}
 M.DISCLAIMER="Customize your ride and show what you've earned. Garage rewards do not change kart performance."
 M.FANS_INFO="Earn Fans by racing. Higher difficulty can increase Fan rewards."
@@ -9,19 +10,11 @@ M.FRESH="Race to earn Fans and unlock customization."
 M.ALL_MILESTONES="All Fan milestones reached"
 -- What each reward type is and what equipping it does (one place, so every item answers the same three questions).
 -- short is the one-word name used in "NEW TRAIL" style announcements (the results screen).
-M.KIND={
-    kart_color={label="KART COLOR",short="KART COLOR",effect="Your kart body, in the Garage and in every race."},
-    cosmetic_trail={label="COSMETIC TRAIL",short="TRAIL",effect="Your boost sparks glow in this color behind your kart in every race."},
-    title={label="TITLE",short="TITLE",effect="Under your Fans on the main menu and on your Player Card."},
-    badge={label="BADGE",short="BADGE",effect="Beside your title on the main menu and on your Player Card."},
-}
--- The always-available entry of each type: choosing it clears the equipped reward.
-M.DEFAULT={
-    kart_color={name="Factory Paint",blurb="The standard paint your kart ships with.",effect="Keeps the original kart colors."},
-    cosmetic_trail={name="Standard Sparks",blurb="The usual amber and blue drift and boost sparks.",effect="Boost sparks keep their standard colors."},
-    title={name="No Title",blurb="Show no title on your profile.",effect="Your Player Card shows no title."},
-    badge={name="No Badge",blurb="Show no badge on your profile.",effect="Your Player Card shows no badge."},
-}
+M.KIND={};M.DEFAULT={}
+for _,slot in ipairs(require("game.content.foundation.garage").slots) do
+    M.KIND[slot.id]={label=slot.kind_label,short=slot.result_label or slot.label,effect=slot.effect}
+    M.DEFAULT[slot.id]=slot.default
+end
 function M.track_name(id) local t=catalog.track(id);return t and t.name or id end
 function M.difficulty_name(index) local d=difficulty.data[index];return d and d.name or "" end
 function M.ordinal(n)
@@ -37,9 +30,13 @@ end
 function M.describe(req)
     local out={met=req.met}
     local track=req.track and M.track_name(req.track)
-    if req.kind=="fans" then
-        out.text="Earn "..req.target.." Fans"
-        out.progress={text=math.min(req.current,req.target).." / "..req.target.." Fans",fraction=math.min(1,req.current/req.target)}
+    if req.kind=="world" then
+        local w=catalog.world(req.world)
+        out.text=(req.perfect and "Earn Gold on every track in " or "Earn a podium on every track in ")..(w and w.name or req.world)
+        out.progress={text=req.met and "World milestone earned" or "Solo or local co-op; any difficulty"}
+    elseif req.kind=="fans" then
+        out.text="Reach "..format.thousands(req.target).." Fans"
+        out.progress={text=format.thousands(math.min(req.current,req.target)).." / "..format.thousands(req.target).." Fans",fraction=math.min(1,req.current/req.target)}
     elseif req.kind=="challenge" then
         out.text="Complete the "..track.." challenge: "..(req.name or req.id);out.detail=req.description
     elseif req.kind=="challenges" then

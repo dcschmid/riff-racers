@@ -19,7 +19,7 @@ local function changed()
     M.was_ready=ok
 end
 local function keyboard()
-    M.devices.keyboard={id="keyboard",label="Keyboard",connected=true,input=input.new()}
+    M.devices.keyboard={id="keyboard",label="Keyboard",connected=true,input=input.new(true)}
 end
 function M.reset()
     M.devices={};M.pads={};M.slots={};M.inputs={};keyboard();changed()
@@ -33,7 +33,7 @@ function M.handle(id,action)
             if not device or not device.connected then
                 local generation=device and device.generation+1 or 1
                 device={id="gamepad:"..action.gamepad..":"..generation,index=action.gamepad,generation=generation,
-                    label="Controller "..(action.gamepad+1),connected=true,input=input.new()}
+                    label="Controller "..(action.gamepad+1),connected=true,input=input.new(true)}
                 M.pads[action.gamepad]=device;M.devices[device.id]=device
             end
             device.name=action.gamepad_name or device.name

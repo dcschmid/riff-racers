@@ -22,7 +22,8 @@ check(#m.cards==2 and m.cards[1].status=="empty" and m.cards[2].status=="empty",
 check(m.cards[1].prompt=="PRESS CONFIRM TO JOIN" and m.cards[1].word==nil,"one state line per empty card")
 check(m.cards[1].accepts.keyboard and not m.cards[2].accepts.keyboard and m.cards[2].accepts.gamepad,"keyboard joins slot 1 only")
 check(m.status.level=="waiting" and m.status.headline=="WAITING FOR PLAYERS" and m.status.sub=="0 / 2 RACERS READY","waiting status")
-check(#m.devices==1 and m.devices[1].kind=="keyboard" and m.devices[1].owner=="AVAILABLE","keyboard is a connected device")
+check(#m.devices==2 and m.devices[1].kind=="keyboard" and m.devices[1].status=="AVAILABLE" and m.devices[2].status=="NOT CONNECTED","real keyboard plus absent-controller status")
+check(m.cards[1].available and not m.cards[2].available,"only P1 can join the available keyboard")
 
 -- Joined and ready flow with a controller whose OS name is shown beside its label.
 devices.join(devices.devices.keyboard)
@@ -42,13 +43,18 @@ check(m.status.can_continue and m.status.hint=="CONFIRM TO CONTINUE","continue i
 devices.handle("pad_disconnected",{gamepad=0});m=lobby()
 check(m.cards[2].status=="lost" and m.cards[2].prompt=="CONTROLLER DISCONNECTED" and m.cards[2].label=="CONTROLLER 1","lost card keeps its label")
 check(m.status.level=="lost" and m.lost==2 and not m.status.can_continue and m.status.sub:find("PLAYER 2"),"lost status blocks continue")
-check(#m.devices==1,"a disconnected pad leaves the connected list")
+check(#m.devices==2 and m.devices[2].status=="DISCONNECTED" and m.devices[2].slot==2,"lost owner remains visibly disconnected")
 check(m.cards[2].help==model.LOST_HELP and m.status.sub:find("RECONNECT"),"with nothing available the only way out is to reconnect")
 local b=pad(0,"Xbox 360 Controller");m=lobby()
-check(m.devices[2].owner=="AVAILABLE" and m.cards[2].status=="lost","reconnected pad is available, the slot is still lost")
+check(m.devices[2].status=="DISCONNECTED" and m.devices[3].status=="AVAILABLE" and m.cards[2].status=="lost","old owner and available reconnected pad remain distinct")
 check(m.cards[2].help==model.LOST_AVAILABLE and m.status.sub:find("AVAILABLE DEVICE"),"an available device can take over the lost slot")
 check(devices.claim(2,b) and lobby().cards[2].status=="ready","claim restores the slot")
 devices.handle("pad_disconnected",{gamepad=0});check(devices.release(2) and lobby().cards[2].status=="empty" and not devices.release(2),"a lost slot can be released once")
+
+devices.reset();devices.lobby()
+devices.handle("pad_connected",{gamepad=2,gamepad_name="Unknown USB pad",gamepad_unknown=true});m=lobby()
+check(m.devices[2].status=="UNMAPPED" and m.devices[2].label=="CONTROLLER 3","unmapped controller is identified honestly")
+check(not m.cards[2].available and not devices.join(devices.pads[2]),"unmapped input cannot be offered as joinable")
 
 -- Copy hygiene: ASCII only (the fonts have no more), capped, deduplicated.
 check(model.clean("Contr\195\180leur \226\156\147  X",28)=="CONTRLEUR X","non-ASCII is dropped")

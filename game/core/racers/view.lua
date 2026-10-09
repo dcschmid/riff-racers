@@ -50,6 +50,7 @@ function M.new(fog,entries,appearance,human_count)
             go.set_parent(wheel,root,false)
             go.set_position(vmath.vector3(p[1],p[2]-.28,p[3]),wheel)
             go.set(model(wheel),"fog_color",fog)
+            if i<=(human_count or 1) and appearance and appearance.wheel_style then local c=appearance.wheel_style;go.set(model(wheel),"wheel_finish",vmath.vector4(c[1],c[2],c[3],1)) end
             wheels[j]=wheel
         end
         state.objects[i]=root; state.entries[i]={driver=body,wheels=wheels,radius=kart.wheel_radius or .33,motion=driver.animated and driver_motion.new() or nil}; state.spin[i]=0

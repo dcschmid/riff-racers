@@ -8,7 +8,7 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 | Track (registry order) | Genre / BPM | Length | Height | Signature | Shortcut |
 | --- | --- | --- | --- | --- | --- |
 | Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1955 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Backstage Cut (crate slalom), Amp Cut (corridors) |
-| Razorline Riot `razorline_riot` | Thrash / 176 | 1119 m | 3 m | Breakneck Gates (alternating gate rows) | Pit Dive (corridor, wall penalty) |
+| Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
 | Cathedral of Ash `cathedral_of_ash` | Doom / 74 | 1324 m | 13 m | Doom Gates (slow monumental leaves) | Crypt Drop (ledge jump to the lower road) |
 | Machine Reign `machine_reign` | Industrial / 120 | 1102 m | 2.6 m | Machine Rhythm (beat-locked pistons, gates, presses) | Conveyor Cut (belt corridor) |
 | Frostfire Run `frostfire_run` | Folk Metal / 140 | 1328 m | 14 m | High Road / Low Road, Frost grip and Fire pads | High Road (timber hump deck) |
@@ -63,7 +63,7 @@ Real Bullet engine, AI-controlled player kart, parked field, 3 laps, flying lap 
 
 | Track | Target (normal) | normal | expert | route bot | sloppy route bot |
 | --- | --- | --- | --- | --- | --- |
-| Razorline Riot | 40-50 s | 47.80 s | 42.11 s | 46.72 s (Pit Dive 3/3, best lap 45.88 s) | 47.45 s (3/3, 2 gate hits) |
+| Razorline Riot (V2, 1906 m) | 72-84 s | 77.95 s | 69.47 s | 75.77 s harness (Catwalk Cut 2/2 on the expert bot) | not measured |
 | Machine Reign | 45-55 s | 46.13 s | 39.01 s | 43.96 s (Conveyor Cut 3/3) | 44.43 s (3/3) |
 | Cathedral of Ash | 50-60 s | 53.85 s | 47.88 s | 51.68 s (Crypt Drop 3/3) | 52.79 s (0/3, 3 recoveries, 1 hit) |
 | Frostfire Run | 50-60 s | 55.33 s | 45.38 s | 52.83 s (High Road 3/3) | 52.76 s (3/3) |
@@ -75,8 +75,8 @@ The sloppy route bots (steering x0.9, short look-ahead, full speed) only fail th
 straighter Frostfire/Machine/Razorline routes they complete and save little. The shortcuts therefore reward a clean line
 and pads rather than punishing a good attempt.
 
-Historical scene measurements (circuit chunks, generated collision scene, life entries): Razorline 270k triangles / 486 colliders / 31
-life, Machine Reign 270k / 508 / 39, Cathedral 298k / 726 / 18, Frostfire 233k / 761 / 16 (Iron Chorus 1.06M / 901 / 92;
+Historical scene measurements (circuit chunks, generated collision scene, life entries): Razorline V1 270k triangles / 486 colliders / 31
+life (V2: about 1.41M triangles, 278 landmarks, 71 life entries; see razorline-riot.md), Machine Reign 270k / 508 / 39, Cathedral 298k / 726 / 18, Frostfire 233k / 761 / 16 (Iron Chorus 1.06M / 901 / 92;
 the technical checks retain 1400 collider headroom and 256 configured models).
 The former 72-life-entry quota has been replaced by actual model capacity including
 chunks, racers and effects; these triangle counts are measurements, not artistic
@@ -98,6 +98,6 @@ racers across the difficulty tiers) and the lap probes above. HUD-free engine sc
   (`.001` suffix counters). Iron Chorus's circuit, track, life and collision outputs are byte-identical.
 * The AI route bots complete the straighter shortcuts (Machine, Frostfire, Razorline) even with degraded steering; only
   the Crypt Drop punishes them. Risk there is mostly speed, narrow decks and pads for human drivers.
-* Razorline's Pit Dive saves 1.9 s on its best engine lap but 1.1 s on the 2-lap mean because the route bot takes gate hits.
+* Razorline V2's Catwalk Cut saves 2.2 s on the normal bot (harness); the normal and novice bots enter its narrow mouth but cannot hold the deck, the expert bot completes it.
 * Mureka entries are placeholders (`status: pending`); no soundtrack playback exists. The championship list is data only.
 * Preview images are HUD-free engine captures at fixed nodes (no paintover); they should be re-shot if the art changes.

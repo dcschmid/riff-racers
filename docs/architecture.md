@@ -28,6 +28,11 @@ loaded only when a player starts a race. Intro has no 3D dependency; Title uses 
 bounded model-only stage showcase. Renderer scene selection is an additive
 `active_camera` message for the showcase and `race_views` for Solo/co-op; shaders remain intact.
 
+The [Backstage Garage](garage.md) extends that showcase with a separate workshop,
+model-only roster factories, transient previews and per-kart cosmetic loadouts.
+Its centralized catalog reuses progression and campaign rules. Selected Solo
+driver/kart IDs feed the existing race participants; cosmetics never change handling.
+
 `game/main/main.collection` hosts the bootstrap, factory, GUI, looping sound,
 chase camera and static circuit. `bootstrap.script` chooses the world/track from
 `game/worlds/catalog.lua`, creates the configured race grid and owns fixed updates,
@@ -184,7 +189,10 @@ and publishes actual viewport dimensions through the existing shared Lua state.
 The persistent shell owns the F1 graphics panel independently of its changing menu
 view. Lua adapter family is never used to claim physical GPU detection. Linux
 launcher warnings require native selected-device evidence. `render/quality.lua`
-reserves LOW/MEDIUM/HIGH visual tiers; all retain current visuals and the same simulation.
+owns the real LOW/MEDIUM/HIGH preference presets used by Settings and the graphics panel.
+They adjust scene resolution, surface accents and decorative trail rates without changing simulation.
+`core/preferences/schema.lua` versions preferences independently of progression; `runtime.lua` applies
+audio focus/pacing and posts renderer preferences. See [Settings](settings.md) for migration and capability limits.
 
 The wrapper always refreshes the resource archive. Defold prefers an existing
 `game.dmanifest` over loose resources; otherwise an old bundle can hide new code/art.
@@ -292,7 +300,10 @@ from physical devices. `app/input_router.lua` owns joins, global pause navigatio
 and explicit reconnect claims. Keyboard is one device, and native gamepad indices
 are interpreted only in the input/navigation layer. A reused native index gets a
 new device generation; reconnecting never silently takes another player's slot.
-The native 0.2 deadzone is the only gameplay deadzone.
+The pinned gamepad database has a zero native gate. `core/kart/input_preferences.lua` applies one
+configurable radial gameplay gate (20 % by default, preserving the previous engine behaviour),
+bounded analog response/sensitivity and trigger filtering. Keyboard and digital gamepad actions
+read the validated preference bindings; fixed menu actions retain their existing bindings.
 
 `core/coop/results.lua` combines the two existing Riff Scores and configured team
 bonuses. Shared Fans apply one completion and one difficulty multiplier; challenge

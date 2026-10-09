@@ -24,6 +24,13 @@ function M.new()
 end
 function M.visible(h,value) for _,n in ipairs(h.nodes) do gui.set_enabled(n,value) end end
 function M.step(h,session)
+    local scale=require("game.core.preferences.runtime").get("accessibility.hud_scale")/100
+    if h.scale~=scale then
+        for _,n in ipairs(h.nodes) do
+            local s=gui.get_scale(n);local ratio=scale/(h.scale or 1);gui.set_scale(n,vmath.vector3(s.x*ratio,s.y*ratio,1))
+        end
+        h.scale=scale
+    end
     for slot,p in ipairs(h.players) do
         local id=session.humans[slot].entrant_id;local d=session.race.drivers[id];local k=session.karts[id];local s=session.scoring[id]
         gui.set_text(p.stats,string.format("P%d   %d / %d   LAP %d / %d",slot,d.position,#session.karts,math.min(d.laps+1,session.track.laps),session.track.laps))

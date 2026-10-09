@@ -3,7 +3,7 @@
 local names={"vmath","msg","factory","go","model"}
 local saved={}
 for _,n in ipairs(names) do saved[n]=rawget(_G,n) end
-local calls={play={},rate={}}
+local calls={play={},rate={},finish={}}
 local ids=0
 local made={}
 local function quat() return setmetatable({},{__mul=function() return {} end}) end
@@ -12,7 +12,10 @@ vmath={vector3=function(x,y,z) return {x=x,y=y,z=z} end,vector4=function(x,y,z,w
 msg={url=function(_,id,component) return tostring(id).."#"..component end}
 factory={create=function(proto) ids=ids+1;made[#made+1]=proto;return "go"..ids end}
 go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function() end,set_rotation=function() end,
-    set=function(url,property,value) if property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value} end end}
+    set=function(url,property,value)
+        if property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value}
+        elseif property=="wheel_finish" then calls.finish[#calls.finish+1]={url=url,value=value} end
+    end}
 model={play_anim=function(url,clip,mode,props) calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props and props.blend_duration} end}
 
 local ok,err=pcall(function()
@@ -33,6 +36,10 @@ local ok,err=pcall(function()
     assert(hero==4,"four hero wheels are spawned, got "..hero)
     local other=view.new({1,1,1,1},{definitions.data.entries[2]},nil,1)
     assert(other.entries[1].radius==.33 and made[#made]==definitions.data.wheel_factory,"other karts keep the shared wheel and radius")
+    local painted=view.new({1,1,1,1},{entry,definitions.data.entries[2]},{wheel_style={.2,.6,1}},1)
+    assert(#calls.finish==4,"only the human's four rims receive the finish")
+    for i,c in ipairs(calls.finish) do assert(c.url==painted.entries[1].wheels[i].."#model" and c.value[4]==1,"finish binds to wheel models") end
+    assert(painted.entries[1].radius==kart.wheel_radius,"cosmetic rim finish preserves the wheel radius")
     local session={race={paused=false,drivers={{finished=false,position=1}}},
         karts={{speed=20,visual_steer=0,roll=0,boost_time=0}},bus=events.new()}
     local function step(n) for _=1,n do view.step(state,session,1/60) end end

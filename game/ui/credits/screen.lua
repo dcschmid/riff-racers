@@ -85,7 +85,7 @@ function M.action(self,name,action)
     if view.move(self,name) then return end
     if name=="left" or name=="page_prev" then turn(self,-1);return end
     if name=="right" or name=="page_next" then turn(self,1);return end
-    if name=="back" then view.send("main_menu");return end
+    if name=="back" then view.send("credits_back");return end
     if name~="confirm" then return end
     if action.x then
         local chapter=rail.hit(self.rail,action.x,action.y)
@@ -99,6 +99,6 @@ function M.action(self,name,action)
     if why=="disabled" then audio.play("disabled")
     elseif command=="previous" then turn(self,-1)
     elseif command=="next" then turn(self,1)
-    else view.send(command) end
+    else view.send(command=="main_menu" and "credits_back" or command) end
 end
 return M

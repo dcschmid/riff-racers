@@ -3,6 +3,8 @@
 The later first-game-shell pass and its complete player-flow/controller evidence
 are recorded in [game-shell-verification.md](game-shell-verification.md). The in-race HUD
 tests, probes (`./tools/defold hud-shots`) and markers are described in [hud.md](hud.md).
+The expanded Settings system, current options, migration and native layout/input
+evidence are described in [settings.md](settings.md).
 
 Verified on 2026-10-02: Linux x86_64, Defold 1.13.2
 (`20692b3a510a29dde4df99401f0881bfcec1d9fb`), Java 25, Blender 4.5.3 LTS,
@@ -206,6 +208,36 @@ Linux host under Xvfb/llvmpipe (software rendering) with bots and a virtual game
 - Not verified: a human lap, camera comfort over the overpass and the jump from a human hand, physical gamepad feel, GPU frame time, audio, Windows.
   Crowd animation, controller and co-op were exercised by the suites above only; the crowd is a measured design (every fan a person), not a measured
   readability test with players.
+
+## Razorline Riot V2.1 polish (2026-10-09)
+
+Art-only pass over the V2 lap (see `worlds/razorline-riot.md`, "Polish pass V2.1"). Evidence on this Linux host under Xvfb/llvmpipe (software rendering) with
+bots and a virtual keyboard, never a human. The chain below ran once on the final state, in a clean `git worktree` of `HEAD` plus only the Razorline files, so
+the unrelated working-tree changes of another session (Garage UI) could not influence it.
+
+- `./tools/validate`: PASS (137 Python tests; registry-wide `tests/tracks.lua` 1186 assertions, Razorline pace bands unchanged: novice 85.0, normal 78.0, expert 69.5).
+  The presentation validator's model budget holds: 114 life entries + 19 chunks + 98 = 231 of 256 model components (V2: 200).
+- `./tools/assets build --track razorline_riot` (headless Flatpak Blender, rebuild only, no modelling), `./tools/defold build`: PASS.
+- `smoke --track razorline_riot` (five drivers, three valid laps, 0 script/resource errors, `WORLD_LIFE_READY 114 visuals`, `WORLD_MOTION_PASS mounted fan rotation
+  changed in engine`), `input-smoke` (keyboard, start node 12) and `polish-smoke` (Solo traversal and paid Amplify on the Catwalk) PASS;
+  `foundation-smoke --difficulties headliner,legendary_set` (8 and 12 AI karts, three laps) PASS.
+- Real-engine lap probe, parked field, flying lap 2 of 2: normal 77.95 s, expert 69.47 s; **identical to the V2 numbers to the hundredth**, 0 hazard hits, 0 recoveries,
+  Catwalk 2/0 for the expert and 0/2 (entry missed, no penalty) for the normal bot, as in V2. The pit presses, the shortcut and the gates were not touched.
+- Visual review: 20 chase-camera captures per round (`tools/render_audit/capture.py --track razorline_riot --node name=NODE:SPEED`) over six rounds: grid, arena, three in
+  the alley, breakneck, three on the bridge, the descent, four in the pit, catwalk, two on the ring, two in the finale, finish. Rounds fixed: the bridge parapet blocked the
+  sightline (lowered 3.4 -> 2.7 m), a black gothic factory dominated the bridge exit (module removed), crowd colours read as confetti (calmer wardrobe), flat red panels on the
+  light span (slim pennants), the speaker towers never got placed because the start straight wraps over the finish line, the portal was a black mass (rebuilt) and
+  spanning props near the Catwalk mouth were routed through `route_clear`.
+- Geometry: 1.541 M triangles in 14 node chunks plus ground and four far quadrants (V2: 1.484 M, +3.8 %); the arena chunk went down 24 %, the bridge chunks up 95-237 %
+  (the point of the pass), the far quadrants up 36-209 % (skyline variety). 630 landmarks (V2: 342), 114 life entries (V2: 83). 0 new colliders (decorations carry none).
+- **Software-render frame time, measured, not explained:** with `racing.benchmark=1` at fixed review nodes (1280x720, llvmpipe, host load average 8-14 from other
+  processes, so absolute numbers are inflated and noisy) V2 vs V2.1 median frame time: arena nodes 6 / 22 / 62 +29 % / +38 % / +25 %, node 110 +14 %, node 186 +6 %,
+  Catwalk 232 -3 %, ring 295 -11 %. The arena result reproduced three times in repeated and interleaved runs, although that chunk has 24 % *fewer* triangles; reverting
+  the far quadrants or the arena chunk to V2 did not change it. The cause is not identified (not vertex count; estimated, not profiled: the per-frame light-pool sort over about 90 anchors is far too small to account for it).
+  This is a CPU-rasterizer number, not a GPU result: frame time on a real GPU is **not measured**, and nothing was reduced because nothing was measured to be too slow there.
+  First thing to check on a GPU: the arena start straight.
+- Not verified: a human lap, camera comfort at the new bridge portals, a physical gamepad (the keyboard and the virtual-gamepad menu probes ran; no gamepad drove a lap),
+  GPU frame time, audio (`audio-smoke` was not rerun: no sound ids or ambience zones changed), Windows. Crowd readability is judged from captures, not tested with players.
 
 ## World life and starter roster (2026-10-02)
 

@@ -89,7 +89,7 @@
     }
   },
   "razorline_riot": {
-    "pace_target": 46,
+    "pace_target": 76,
     "pace_points": 500,
     "challenges": [
       {
@@ -106,10 +106,10 @@
       },
       {
         "id": "dive_deep",
-        "display_name": "Dive Deep",
-        "description": "Complete the Pit Dive.",
+        "display_name": "Cut the Catwalk",
+        "description": "Complete the Catwalk Cut.",
         "condition": "route",
-        "target": "pit_dive",
+        "target": "catwalk_cut",
         "reward": {
           "fans": 100
         },
@@ -143,9 +143,9 @@
       {
         "id": "breakneck_pace",
         "display_name": "Breakneck Pace",
-        "description": "Complete a lap under 46 seconds.",
+        "description": "Complete a lap under 72 seconds.",
         "condition": "best_lap",
-        "target": 46,
+        "target": 72,
         "reward": {
           "fans": 100
         },
@@ -154,26 +154,27 @@
       }
     ],
     "calibration": {
-      "track_length_m": 1119,
-      "normal_flying_lap": 47.8,
-      "technical_flying_lap": 42.2,
+      "track_length_m": 1906,
+      "normal_flying_lap": 78.0,
+      "technical_flying_lap": 69.5,
       "lap_bands": {
         "novice": [
-          49.5,
-          56.0
+          80.0,
+          92.0
         ],
         "normal": [
-          44.5,
-          50.5
+          72.0,
+          84.0
         ],
         "expert": [
-          39.0,
-          45.5
+          62.0,
+          74.0
         ]
       },
       "evidence": "build/evidence/razorline_riot/lap-probe.json",
       "method": "Real Bullet, AI-controlled player kart, parked field; human comfort unverified"
-    }
+    },
+    "record_layout": 2
   },
   "machine_reign": {
     "pace_target": 47,

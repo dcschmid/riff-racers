@@ -18,6 +18,7 @@ function init(self)
     msg.post(".","acquire_input_focus")
     audio.attach("ui","app:/app#")
     state.settings=preferences.load();preferences.apply(state.settings)
+    if #require("game.core.progression.rewards").sync(state.settings)>0 then preferences.save(state.settings) end
     require("game.core.launcher").profile_ready=true
     local test_music=require("game.core.build_info").dev_config("racing.test_music","0")
     audio_startup.init(self,test_music~="1" and require("game.core.build_info").dev_config("racing.music_enabled","1")~="0")
@@ -30,6 +31,7 @@ function init(self)
     self.input_debug=require("game.core.build_info").dev_config("racing.input_debug","0")=="1"
     self.probe=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1"
     if self.probe then print("SHELL_SAVE_PATH "..preferences.path());print("SHELL_SETTINGS "..state.settings.master.." "..tostring(state.settings.intro_seen)) end
+    require("game.app.settings_probe").report(state.settings)
     if self.probe then print("SHELL_PROFILE fans="..state.settings.fans.." difficulty="..state.settings.difficulty.." version="..state.settings.version) end
     if self.probe then
         local seeds=require "game.app.campaign_probe"
@@ -58,6 +60,8 @@ function init(self)
         else flow.enter(self,"INTRO");audio_startup.pulse(self) end
     end
     window.set_listener(function(_,event)
+        if event==window.WINDOW_EVENT_FOCUS_LOST then require("game.core.preferences.runtime").focus(false)
+        elseif event==window.WINDOW_EVENT_FOCUS_GAINED then require("game.core.preferences.runtime").focus(true) end
         if event==window.WINDOW_EVENT_FOCUS_LOST then
             navigation.clear(self.nav)
               devices.clear()

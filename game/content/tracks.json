@@ -40,7 +40,7 @@
     "id": "razorline_riot",
     "name": "Razorline Riot",
     "world_id": "metal",
-    "description": "Thrash at full speed: brake late, weave the Breakneck Gates and dive through the pit lane corridor.",
+    "description": "Drift the Knife Alley, cross the Razor Bridge, survive the press pit and cut over the Catwalk.",
     "difficulty": 4,
     "preview": "/assets/processed/ui/razorline-riot.png",
     "runtime_module": "game.worlds.metal.razorline_riot.track",
