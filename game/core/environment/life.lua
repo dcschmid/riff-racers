@@ -2,21 +2,29 @@ local native=require "game.core.environment.native_animation"
 local motion=require "game.core.environment.motion"
 local presentation=require "game.core.audio.presentation"
 local gimmicks=require "game.core.track.gimmicks"
+local fx=require "game.core.environment.fx"
+local quality=require "game.render.quality"
 local M={}
 local function rotation(axis,angle)
     if axis=="x" then return vmath.quat_rotation_x(angle) end
     if axis=="z" then return vmath.quat_rotation_z(angle) end
     return vmath.quat_rotation_y(angle)
 end
+-- Entries the quality settings may thin out or slow down; gameplay machines (presses, gates, lamps) are never touched.
+local FIRE={["flame-big"]=true,["flame-core"]=true,["flame-riot"]=true,["flame-riot-core"]=true,["ember-riot"]=true}
+function M.class(asset)
+    if FIRE[asset] then return "fire" end
+    if asset and asset:find("^crowd%-") then return "crowd" end
+end
 function M.new(config,fog)
-    local state={objects={},time=0}
+    local state={objects={},time=0,fx=fx.new(config)}
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
         local id=factory.create(entry.factory,vmath.vector3(p[1],p[2],p[3]),base)
         local model=msg.url(nil,id,"model")
         if not entry.sky then go.set(model,"fog_color",fog) end
-        local item={id=id,model=model,config=entry,base=base}
+        local item={id=id,model=model,config=entry,base=base,class=M.class(entry.asset),rank=((p[1]*7.13+p[3]*3.71)%1)}
         local c=entry.environment_animation
         if c and native.types[c.type] and sys.get_config_string("racing.native_animation","1")=="1" then
             item.native={running=false}
@@ -32,15 +40,39 @@ function M.new(config,fog)
 end
 function M.reset(state)
     state.time=0
+    fx.reset(state.fx)
     for _,item in ipairs(state.objects) do item.angle=nil;native.reset(item) end
 end
 function M.step(state,session,dt)
     local paused=session.race.paused
     if not paused then state.time=state.time+dt end
+    fx.step(state.fx,session,dt)
     local energy,solo,pulse,beat=presentation.values(session)
+    local q=quality.current()
+    local focus=session.karts[1]
+    -- Crowd animation runs at the quality's update rate (a beat of the crowd needs no more than 30 Hz).
+    state.crowd_clock=(state.crowd_clock or 0)+dt
+    local crowd_due=state.crowd_clock>=1/q.crowd_rate
+    if crowd_due then state.crowd_clock=0 end
+    local reach=(280*q.prop_distance)^2
     for _,item in ipairs(state.objects) do
         local entry=item.config; local p=entry.position; local c=entry.environment_animation
-        if item.native then
+        local skip=false
+        if item.class then
+            local dx,dz=p[1]-focus.x,p[3]-focus.z
+            local density=item.class=="crowd" and q.crowd or q.fire
+            local shown=dx*dx+dz*dz<reach and item.rank<=density
+            if not shown then
+                skip=true
+                if not item.hidden then item.hidden=true;go.set_scale(.001,item.id) end
+            else
+                item.hidden=false
+                skip=item.class=="crowd" and not crowd_due
+            end
+        end
+        -- A paused race must still reach native animations (they are cancelled by native.step), so only running frames may skip them.
+        if skip and not (item.native and paused) then
+        elseif item.native then
             local e=entry.group=="solo" and solo or energy
             native.step(item,paused,e,session.world.music.bpm)
             if not paused then go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo)) end

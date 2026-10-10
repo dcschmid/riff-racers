@@ -234,6 +234,21 @@ positions / normals / colours / indices are identical and restore their committe
 must keep the lane at least 110 % of the line it replaces. Open and not measurable here: GPU frame time (the desktop session returned 1 fps for every scene, an idle / vsync-throttled session, not a result), a physical gamepad, human laps and jumps, audio. Safe Qwen tasks: evidence and docs only.
 Codex / Claude: everything above.
 
+### Rendering 2.0 handoff (2026-10-10)
+
+Read [RENDERING_2_0.md](RENDERING_2_0.md) first. The renderer is no longer the 2026-10-02 audit state: the world draws into a scene render target (HDR, MSAA per
+tier), emissives bloom, one sun shadow map, AUTO / Performance ... Ultra quality, fullscreen first start, per-track `environment.look` tables. Things a future change
+must know: every quality number lives in `game/render/quality_presets.lua` (nothing else may define one); `quality.current()` is the only reader; AUTO is pure Lua in
+`auto_quality.lua` with unit tests (`tests/graphics_quality.lua`), a change to its timing constants must re-run them and a soak on a real GPU
+(`tools/render_audit/benchmark.py --quality AUTO --config racing.benchmark_seconds=150 --config racing.vsync=1`); a depth-only render target crashes RADV, always attach a
+colour buffer; `reboot` forwards only six engine arguments (`display.lua`, `arguments()`); automated runs must use their own `racing.preferences` profile
+(`capture.py` and `benchmark.py` do) and never write `graphics.auto_level`; `racing.display_sync=0` and `engine_args.track_config()` keep probes windowed. A track
+gets its look through `environment.look` only (see "Migrating a track"). Safe Qwen tasks: look numbers, `zones`, quality tier numbers after a measured run, particle
+sprites. Codex / Claude: the pipeline, shadow pass, shaders, `display.lua`, the AUTO controller, anything touching the pause / native animation contract in `life.lua`
+(thinned or distant entries must still reach `native.step` while paused: `input-smoke` checks it).
+Tracks 3-5 have no look and are untouched art-wise. Open: no human playtest, no non-iGPU measurement, Windows / macOS fullscreen untested, the master `.blend`
+of `main-stage-titan` was not written (safe mode blocks library writes).
+
 ### Rendering audit handoff (2026-10-02)
 
 Read `docs/rendering-audit-1.13.2.md` before changing lighting/materials. The native

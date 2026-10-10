@@ -61,21 +61,23 @@ def keyboard(size,full):
             for _ in range(7):press(run,'Down')
             shot('keyboard-scrolled');press(run,'Return');press(run,'Left');change(run,'Return')
             assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle'][0]=='key_w'
-        switch(run,'graphics');shot('graphics-high')
+        switch(run,'graphics');shot('graphics-auto')
         if full:
-            change(run,'Return');assert not prefs(run)['preferences']['graphics']['vsync']
-            press(run,'Down');change(run,'Right');assert prefs(run)['preferences']['graphics']['frame_limit']==90
-            press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['graphics']['render_scale']==90
+            g=lambda:prefs(run)['preferences']['graphics']
+            assert g()['quality']=='AUTO' and g()['dynamic_resolution']=='AUTO' and g()['display_mode']=='FULLSCREEN'
+            change(run,'Right');assert g()['quality']=='PERFORMANCE';shot('graphics-performance')
+            change(run,'Right');change(run,'Right');change(run,'Right');change(run,'Right');assert g()['quality']=='ULTRA';shot('graphics-ultra')
+            change(run,'Right');assert g()['quality']=='AUTO'
+            # The probe engine runs windowed: choosing WINDOWED matches it (no restart prompt) and is remembered.
+            press(run,'Down');change(run,'Right');assert g()['display_mode']=='WINDOWED'
+            press(run,'Down');change(run,'Right');assert g()['dynamic_resolution']=='OFF'
+            press(run,'Down');change(run,'Return');assert not g()['vsync']
+            press(run,'Down');change(run,'Right');assert g()['frame_limit']==90
+            press(run,'Down');change(run,'Left');change(run,'Left');assert g()['render_scale']==90
             shot('graphics-scaled')
-            press(run,'Down');change(run,'Return');assert not prefs(run)['preferences']['graphics']['surface_detail']
-            press(run,'Down');change(run,'Return');assert not prefs(run)['preferences']['graphics']['color_grade']
-            press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['graphics']['bloom'];shot('graphics-glow')
-            press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['graphics']['particles']=='MEDIUM'
-            # Reset category asks, defaults to KEEP, then deliberate confirmation restores actual quality.
+            # Reset category asks, defaults to KEEP, then deliberate confirmation restores the defaults.
             press(run,'Down');press(run,'Return');shot('reset-confirm');press(run,'Left');change(run,'Return')
-            assert prefs(run)['preferences']['graphics']['render_scale']==100 and not prefs(run)['preferences']['graphics']['bloom']
-            # Run is on Reset category. Next = LOW quick preset.
-            press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['graphics']['render_scale']==67;shot('graphics-low-preset')
+            assert g()['render_scale']==0 and g()['quality']=='AUTO' and g()['display_mode']=='FULLSCREEN' and g()['dynamic_resolution']=='AUTO'
         switch(run,'gameplay');shot('gameplay')
         press(run,'Return');run.wait('SHELL_STATE ASSISTS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
         press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['gameplay']['speed_effects']=='LOW'
@@ -99,7 +101,7 @@ def keyboard(size,full):
             press(run,'Return');press(run,'Left');change(run,'Return')
             final=prefs(run)
             assert final['master']==1 and final['preferences']['controls']['steering_deadzone']==.2
-            assert final['preferences']['graphics']['render_scale']==100 and final['preferences']['accessibility']['hud_scale']==100
+            assert final['preferences']['graphics']['render_scale']==0 and final['preferences']['accessibility']['hud_scale']==100
             assert final['fans']==saved['fans'] and final['equipped']==saved['equipped'] and final['intro_seen']==saved['intro_seen']
         print('SETTINGS PASS',size,'full' if full else 'shots','nodes',max(check(r) for r in runs),flush=True)
     finally:

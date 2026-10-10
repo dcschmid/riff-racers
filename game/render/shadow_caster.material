@@ -1,0 +1,7 @@
+name: "shadow_caster"
+tags: "shadow_pass"
+vertex_program: "/game/render/shadow_caster.vp"
+fragment_program: "/game/render/shadow_caster.fp"
+vertex_space: VERTEX_SPACE_LOCAL
+vertex_constants { name: "mtx_worldview" type: CONSTANT_TYPE_WORLDVIEW }
+vertex_constants { name: "mtx_proj" type: CONSTANT_TYPE_PROJECTION }

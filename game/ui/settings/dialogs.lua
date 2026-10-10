@@ -18,17 +18,19 @@ function M.build(self)
  self.into=nil;view.box(self,640,360,self.f.vw+4,self.f.vh+4,{.005,.008,.025,.85})
  skin.panel(self,340,361,600,242)
  local capture=d.kind=="capture"
- local title=capture and "CHOOSE A NEW INPUT" or d.kind=="swap" and "SWAP THESE BINDINGS?" or "RESTORE DEFAULTS?"
+ local display=d.kind=="display"
+ local title=capture and "CHOOSE A NEW INPUT" or d.kind=="swap" and "SWAP THESE BINDINGS?" or display and "RESTART TO SWITCH?" or "RESTORE DEFAULTS?"
  skin.display(self,370,435,title,27,T.white,540)
- local text=capture and "Press a key or controller button. Escape or controller Start cancels. Menu, pause and restart inputs stay reserved." or d.kind=="swap" and (d.options.label.." is already assigned to "..bindings.labels[d.options.conflict]..". Swap it with the previous binding?") or "Only these preferences will be reset. Fans, records, unlocks, cosmetics and race progress stay unchanged."
+ local text=capture and "Press a key or controller button. Escape or controller Start cancels. Menu, pause and restart inputs stay reserved." or d.kind=="swap" and (d.options.label.." is already assigned to "..bindings.labels[d.options.conflict]..". Swap it with the previous binding?") or display and ("Riff Racers restarts once to switch to "..d.options.mode..". Your settings and progress are saved. Choose LATER to keep playing; the choice applies on the next launch.") or "Only these preferences will be reset. Fans, records, unlocks, cosmetics and race progress stay unchanged."
  for i,line in ipairs(words.wrap(text,63)) do skin.text(self,370,393-(i-1)*23,line,18,T.pale,540) end
  self.modal_start=#self.buttons+1
- if not capture then skin.button(self,370,279,260,"RESTORE / CONFIRM","dialog_yes",{h=42,size=19,row=true,nudge=false}) end
- skin.button(self,capture and 510 or 650,279,260,capture and "CANCEL" or "KEEP MY SETTINGS","dialog_no",{h=42,size=19,row=true,nudge=false})
+ if not capture then skin.button(self,370,279,260,display and "RESTART NOW" or "RESTORE / CONFIRM","dialog_yes",{h=42,size=19,row=true,nudge=false}) end
+ skin.button(self,capture and 510 or 650,279,260,capture and "CANCEL" or display and "LATER" or "KEEP MY SETTINGS","dialog_no",{h=42,size=19,row=true,nudge=false})
  self.focus=#self.buttons
 end
 function M.accept(self)
  local d=self.carry.dialog;local o=d.options
+ if d.kind=="display" then M.close(self);require("game.core.preferences.display").restart(state.settings);return end
  if d.kind=="swap" then bindings.assign(state.settings.preferences.controls.bindings,o.kind,o.action,o.source,true)
  elseif d.kind=="all" then schema.reset(state.settings)
  elseif d.kind=="category" then schema.reset(state.settings,o.category)

@@ -28,6 +28,10 @@ hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, 
 > (no more art passes, no re-laid curves for a second of lap time). What Round 5 found and fixed, the final numbers and what could not be measured are in "Round 5" below; the evidence is in `docs/verification.md`. After any such fix run
 > `./tools/validate`, `./tools/defold cut-probe` / `pit-probe` / `smoke` (and `lap-probe` and `foundation-smoke` if a route, the AI or a gate was touched).
 
+> **RENDERING 2.0 LOOK (2026-10-10).** Art direction only, no geometry: `environment.look` in `razorline_riot/overlay.lua` gives the night its finish (exposure .95,
+> contrast 1.20, red-orange bloom of the emissive neon, violet shadow tint, vignette .22, red rim light, neon sheen on the asphalt). Embers and smoke rise above
+> the 47 flame pylons. See [../RENDERING_2_0.md](../RENDERING_2_0.md).
+
 A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD shows the section names briefly when a racer enters them):
 
 | # | Section (HUD name) | Nodes | Length | Peak height | Normal bot | Character |

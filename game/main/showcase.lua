@@ -1,4 +1,4 @@
--- Opt-in art review camera (racing.showcase=1..8); normal play never loads a view.
+-- Opt-in art review camera (racing.showcase=1..11); normal play never loads a view.
 -- Frames the player's driver/kart in the real engine renderer with real lighting.
 local M={}
 local VIEWS={
@@ -10,6 +10,9 @@ local VIEWS={
     {offset={-17,-7,-24},target={0,2,12},fov=62},       -- 6 track review: from below and beside raised decks (bridge undersides)
     {offset={0,34,-62},target={0,2,24},fov=52},         -- 7 track review: high overview from behind
     {fit=true,fov=50},                                  -- 8 track review: straight down over the whole circuit (top-down readability)
+    {offset={0,2.6,-9},target={0,16,70},fov=64},         -- 9 hero review: low behind the kart, looking up at what stands ahead (stage, skull, gantries)
+    {offset={-5,3.5,-14},target={0,8,40},fov=70},        -- 10 hero review: wide low three-quarter from behind
+    {offset={0,75,-30},target={0,0,30},fov=55},          -- 11 landmark review: high and close above the road ahead (large structures from above)
 }
 function M.new()
     local index=tonumber(require("game.core.build_info").dev_config("racing.showcase","0")) or 0

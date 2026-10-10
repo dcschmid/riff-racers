@@ -37,8 +37,8 @@ function M.spawn(state,k,color,side)
 end
 function M.step(state,session,dt)
     if session.race.paused then return end
-    local quality=require("game.core.preferences.runtime").get("graphics.particles")
-    local interval=quality=="LOW" and .16 or quality=="MEDIUM" and .09 or .055
+    -- Decorative spark spawn interval follows the quality spark density (1 = .055 s); drift tiers, boost and cues are unchanged.
+    local interval=.055/math.max(.25,require("game.render.quality").current().sparks)
     for id,p in ipairs(state.players) do
         local k=session.karts[id]
         local active=session.race.phase=="racing" and not session.race.drivers[id].finished

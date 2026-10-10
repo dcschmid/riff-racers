@@ -10,6 +10,18 @@ return {
     environment={
         sky={.30,.12,.28},
         accent={.95,.07,.12},
+        -- Rendering 2.0 look: thrash / punk industrial night. Same technology as Iron Chorus, different numbers.
+        look={
+            exposure=.95,saturation=1.04,contrast=1.20,shoulder=.78,vignette=.22,
+            bloom_intensity=.78,bloom_threshold=.08,bloom_knee=.12,bloom_gain=1.35,bloom_tint={1,.62,.50},
+            emissive_gain=2.3,hdr_white=.30,
+            shadow_tint={.05,0,.09,1},highlight_tint={1.0,.80,.70,.40},
+            hemi=.14,sky_light={.30,.13,.34},ground_light={.45,.14,.10},sky_reflect=.45,
+            ground_noise=.30,road_color={.27,.27,.32},road_tolerance=.05,road_detail=.16,road_sheen=.55,road_tone={.95,.92,1.0},
+            sun_scatter=.5,sun_tint={1,.35,.25},sun_exponent=4,
+            rim_color={1,.25,.20},rim_strength=.32,
+            shadow_strength=.55,
+        },
         life=require "game.worlds.metal.razorline_riot.life",
         section_energy={intro=.2,verse=.45,chorus=.9,solo=1,final_chorus=1,outro=.35},
         solo_energy={intro=.65,verse=.6,chorus=.8,solo=1.2,final_chorus=1,outro=.6},

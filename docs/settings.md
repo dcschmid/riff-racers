@@ -39,7 +39,7 @@ does not erase progression or force a replay of the intro.
 | Controls / General | Radial steering deadzone 0–40%, analog throttle/brake deadzones 0–40%, steering sensitivity 50–150%, Linear/Smooth/Quick response. Digital steering and fixed menu navigation thresholds remain independent. |
 | Controls / Controller | Actual connected device name or generic indexed label, connection/mapping status, live stick, processed trigger bars and button names. Remap Drift, Remix and Recover, or reset controller bindings. |
 | Controls / Keyboard | Remap Accelerate, Brake/Reverse, Steer Left, Steer Right, Drift, Remix and Recover, or reset keyboard bindings. Current bindings also appear in Controls help. |
-| Graphics | Desktop V-Sync and frame limit; 3D render scale; existing material surface detail, colour grading, optional emissive Glow and decorative Trail Density. |
+| Graphics | Quality (AUTO / Performance ... Ultra), display mode, dynamic resolution, desktop V-Sync and frame limit, 3D render scale. |
 | Gameplay | Opens the existing Driving Assists screen with its current recovery/guidance summary; Speed Camera controls speed/boost FOV expansion; Replay Intro preserves its existing action. Replay is unavailable during a paused race. |
 | Accessibility | Race HUD scale 90/100/110/120%, Strong UI Focus, Reduced Stage Flashes, Reduced Bright Effects. Both solo and local co-op HUDs scale around their anchors. Settings layout stays fixed and readable. |
 | Credits | View Credits opens the existing paginated people/tools/legal credits and returns to Settings. Credits are unavailable during a paused race. Existing registered notices remain authoritative. |
@@ -57,56 +57,31 @@ radial gate. Held-input protection uses that neutral range, including tiny nativ
 quantization values, so joining, pausing and reconnecting do not block steering
 until the stick crosses the opposite direction.
 
-## Graphics capabilities and presets
+## Graphics (Rendering 2.0)
 
-The pinned Defold runtime exposes
-[V-Sync swap interval and update frequency](https://defold.com/ref/stable/sys-lua/).
-V-Sync uses swap interval 1 and display pacing; the saved frame cap takes effect
-with V-Sync off. OFF uses interval 0 and a 30/60/90/120/144 target. Fixed physics
-remains at 60 Hz. Drivers can override presentation behavior. These two settings
-are hidden outside Linux, Windows and macOS; those desktop platforms still require
-their own hardware validation.
+The Graphics category (see [RENDERING_2_0.md](RENDERING_2_0.md)) has six rows: **Graphics Quality** (AUTO, Performance, Low, Medium, High,
+Ultra), **Display Mode** (Fullscreen / Windowed, desktop only), **Dynamic Resolution** (AUTO / OFF), **V-Sync** and **Frame Limit** (desktop
+only) and **Render Scale** (PRESET or 50-100 %). The detail panel shows the active level and the live 3D resolution. Only the 3D viewport
+is scaled; the HUD and all menus render afterwards at native resolution. Quality never changes physics, AI, race timing or handling.
 
-Render scale offers 50/67/75/80/90/100%. Only the 3D viewport/target is scaled;
-camera aspect uses the native viewport, and GUI/HUD draw afterward at full size.
-At 100% with Glow off, the existing direct rendering path remains active. Lower
-scale or Glow uses the existing scene target and post material. Colour grading
-is applied once, either directly or in post. Both split-screen passes receive
-detail and accessibility constants. A target outside supported texture dimensions
-falls back to direct rendering with a meaningful diagnostic.
+AUTO measures real frame times during races and adapts resolution and distant effects slowly (details and hysteresis in the Rendering 2.0
+document); the last stable level is stored in the hidden `graphics.auto_level` preference. Changing Display Mode asks once to restart
+(RESTART NOW / LATER): Defold 1.13.2 has no run-time fullscreen call, so the choice is applied by one `reboot` of the engine with
+`display.fullscreen=0|1`. The first launch is always fullscreen because `game.project` starts fullscreen; a saved WINDOWED choice is
+re-applied by one restart at start-up, never more than once (loop guard `racing.display_applied`). HTML5 ignores the option.
 
-The optional offscreen target is single-sampled; direct rendering retains the
-project's startup multisampling. Reduced scale/Glow can therefore soften scene
-edges. There is no runtime anti-aliasing selector. Glow adds a real halo through
-the existing post shader and is off by default. Trail Density changes decorative
-spark intervals (Low 0.16 s, Medium 0.09 s, High 0.055 s); it retains critical drift,
-boost and race cues and the existing fixed particle pool.
-
-| Quality preset | Render scale | Surface detail | Trail density |
-| --- | --- | --- | --- |
-| Low | 67% | Off | Low |
-| Medium | 80% | On | Medium |
-| High | 100% | On | High |
-
-All three enable colour grading and disable Glow. CUSTOM is derived from actual
-quality values, so individual quality changes cannot leave a stale preset label.
-Display pacing is independent of quality presets. There is no Ultra label without
-a corresponding extra quality level. The former quality API remains available;
-its live diagnostics now reflect these actual profile values.
+Old profiles keep working: `render_scale` and `vsync` / `frame_limit` carry over, the retired `bloom`, `particles`, `surface_detail` and
+`color_grade` values are dropped, and every new value gets its default (quality AUTO, fullscreen, dynamic resolution AUTO, render scale PRESET).
+The old Low / Medium / High quick presets and the derived CUSTOM label are replaced by the quality selector.
+Display pacing is independent of quality. There is still no resolution selector or anti-aliasing row: anti-aliasing is part of the tier.
 
 Audio presets likewise change the five actual mixers: Quiet
 35/65/65/45/65%, Balanced 80/80/90/70/80%, Loud 100% throughout (Master/Music/SFX/
 Ambience/UI). CUSTOM is derived from those five values. No preset is forced on
 migrated profiles.
 
-The pinned [window API](https://defold.com/ref/stable/window/) does not provide the
-runtime fullscreen/borderless switching and display-mode enumeration needed for
-the requested safe mode selector. Display mode, resolution and refresh-rate
-selectors are therefore omitted. Settings never initiates a disruptive display
-change, so there is no display-confirmation countdown or rollback state to persist.
-Existing startup/window configuration and graphics recovery remain in place.
-Do not add hardcoded modes in a future extension; first establish a supported
-backend, enumerate capabilities and add known-good confirmation/timeout recovery.
+The pinned [window API](https://defold.com/ref/stable/window/) offers no run-time mode switch or display-mode enumeration, so Settings offers
+no resolution or refresh-rate selector; the window mode uses the restart described above.
 
 ## Navigation and presentation
 
@@ -244,11 +219,11 @@ Preserve the shared schema and existing application APIs for these extensions.
 | 7. Audio additions | Menu Music, existing dynamic intensity enable/disable, desktop focus mute. |
 | 8. Controller additions | Steering/trigger deadzones, sensitivity, response and live connection/input diagnostics. |
 | 9. Remapping | Seven keyboard driving actions and three real pad actions; deliberate conflict swap, cancellation and reset. |
-| 10. Graphics additions | Pacing, scene scale/detail/grade/Glow and trail density. |
+| 10. Graphics additions | Quality (AUTO ... Ultra), display mode, dynamic resolution, pacing and scene scale. |
 | 11. Runtime graphics | Every exposed graphics option applies at runtime; V-Sync/frame target are desktop-only and driver-dependent. |
 | 12. Gameplay additions | Speed Camera, existing assists link/state and Replay Intro. |
 | 13. Accessibility additions | Solo/co-op HUD scale, Strong UI Focus, reduced stage flashes and bright effects. |
-| 14. Graphics presets | Low/Medium/High and derived Custom; pacing independent. |
+| 14. Graphics presets | AUTO, Performance, Low, Medium, High, Ultra; pacing independent. |
 | 15. Audio presets | Quiet/Balanced/Loud and derived Custom. |
 | 16. Persistence | Existing save path/protection retained; autosave and restart verified. |
 | 17. Display rollback | No disruptive mode control is exposed; no unsupported mode change or countdown. |

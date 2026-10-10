@@ -144,6 +144,26 @@ Avoid muddy darkness and uncontrolled emissive color. The existing opaque
 palette shader, toon transitions, practical light pools and 4× MSAA are usable
 foundations. No complex Blender-only shader graph is required.
 
+## Rendering 2.0 look (Iron Chorus, Razorline Riot)
+
+Technology and numbers: [RENDERING_2_0.md](RENDERING_2_0.md). The art rule behind it: **the improvement comes from lighting,
+materials, atmosphere, depth, landmarks and controlled effects, not from polygon count.** Dark is never invisible; readability beats
+effects. Every track keeps the shared Riff Racers identity (chunky karts, bold colour blocks, vertex-colour materials, no textures,
+no photorealism) and differs only in its **look table** (`environment.look`), so the same renderer gives two clearly different worlds.
+
+| | Iron Chorus: metal festival | Razorline Riot: thrash / punk industrial night |
+|---|---|---|
+| light | bright outdoor sun, blue sky, bright clouds, strong warm key, cool violet shadows | setting dusk, rose-magenta key, plum fill, hard violet shadows |
+| palette | blue sky, orange fire, red, black, steel grey, controlled cyan accents, stage colours | red, black, deep violet, steel, orange fire |
+| finish | exposure 1.03, saturation 1.16, contrast 1.07, soft warm bloom, vignette .09 | exposure .95, saturation 1.04, contrast 1.20, red-orange bloom, vignette .22 |
+| surfaces | warm sheen on grey asphalt, gold fretboard on the Guitar Bridge, steel/amp metal reflecting the sky | dark asphalt with red neon sheen, steel reflecting violet sky, red rim light |
+| landmarks | Main Stage with the 85 m horned **Skull Titan**, Guitar Bridge (fretboard), Speaker Jump, Amp Canyon | Riot Arena gantry, Razor Bridge, Core Pit presses, driftwall ring, skyline and cranes |
+| mood | energetic, spectacular, celebratory | aggressive, dangerous, dirty, intense |
+
+Rules: emissive means a surface with code 0 (logos, arrows, warning strips, stage LED, neon, windows, flames); only those bloom. Real
+shadows come from the sun only. Fire is a model + embers + smoke + a flickering light pool, never a lone sprite. Karts and drivers are
+not redesigned; they receive only the new rim and hemisphere light. A landmark must read at race speed from at least 150 m.
+
 ## VFX and presentation
 
 Dust, sparks, flames, smoke, speed streaks, impacts, debris and pickups use graphic,

@@ -16,6 +16,18 @@ fragment_constants { name: "native_lighting" type: CONSTANT_TYPE_USER value { x:
 fragment_constants { name: "color_grade" type: CONSTANT_TYPE_USER value { x: 1 } }
 fragment_constants { name: "hero_surface" type: CONSTANT_TYPE_USER value { x: 1 y: 0.28 z: 0.68 w: 0.70 } }
 fragment_constants { name: "toon" type: CONSTANT_TYPE_USER value { x: 1 y: 1 } }
+fragment_constants { name: "hdr" type: CONSTANT_TYPE_USER value { x: 1 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_a" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_sky" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_ground" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_road" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_sun" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 4 } }
+fragment_constants { name: "r2_rim" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_fx" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "r2_tone" type: CONSTANT_TYPE_USER value { x: 1 y: 1 z: 1 w: 1 } }
+fragment_constants { name: "shadow_vp" type: CONSTANT_TYPE_USER_MATRIX4 }
+fragment_constants { name: "shadow_params" type: CONSTANT_TYPE_USER value { x: 0 y: 0.002 z: 0.05 w: 1 } }
+samplers { name: "shadow_map" wrap_u: WRAP_MODE_CLAMP_TO_EDGE wrap_v: WRAP_MODE_CLAMP_TO_EDGE filter_min: FILTER_MODE_MIN_NEAREST filter_mag: FILTER_MODE_MAG_NEAREST }
 fragment_constants { name: "cam_world" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 1 } }
 fragment_constants { name: "key_dir" type: CONSTANT_TYPE_USER value { x: -0.2615 y: 0.8578 z: 0.4440 w: 0 } }
 fragment_constants { name: "key_color" type: CONSTANT_TYPE_USER value { x: 0.66 y: 0.72 z: 0.92 w: 1 } }

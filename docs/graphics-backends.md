@@ -95,7 +95,7 @@ before shipping that configuration. See the [official Metal status](https://defo
 and pinned manifest choices above. No macOS success is inferred from Linux tests.
 
 Defold 1.13.2 has no Lua fullscreen query/switch API. Fullscreen is selected at
-launch; the panel labels it **configured**. Actual fullscreen is verified with
+launch (`game.project` starts fullscreen; a saved Windowed choice is applied by one engine `reboot`, see Rendering 2.0); the panel labels it **running**. Actual fullscreen is verified with
 X11 QA against the active monitor mode. Defold 1.13.1+ uses
 [borderless fullscreen](https://defold.com/2026/08/17/Defold-1-13-1/), which need not
 set the EWMH fullscreen property. RandR scaling can make the logical desktop larger
@@ -103,12 +103,11 @@ than that mode; this is recorded as a separate display QA limitation. Existing
 application focus handling retains its sole window listener.
 Viewports and camera aspect ratios continue to follow actual window dimensions.
 
-Optional post-processing checks adapter texture/framebuffer limits before creating
-its target and falls back to direct world rendering when too large. Current
-post-processing/bloom defaults stay disabled and normal 4x MSAA is preserved.
-LOW/MEDIUM/HIGH are reserved visual tiers (`racing.graphics_quality`, default HIGH);
-they currently preserve the same visuals. Future settings may tune visual costs,
-never fixed physics, AI, race accuracy or save version.
+> **Superseded by Rendering 2.0 (2026-10-10):** the renderer now always draws the world into a scene render target (RGBA16F or RGBA8, 1/2/4 samples
+> per quality tier, adapter limits checked, direct fallback if it cannot be created), blooms emissive surfaces and composites to the window before the
+> HUD. Backbuffer multisampling is therefore off (`display.samples = 0`). The visual tiers PERFORMANCE / LOW / MEDIUM / HIGH / ULTRA and AUTO are real now
+> (`game/render/quality_presets.lua`, [RENDERING_2_0.md](RENDERING_2_0.md)); `racing.graphics_quality` is only a development override of the saved
+> choice, and `racing.post_processing=0` selects the legacy direct path. Fixed physics, AI, race accuracy and the save version never depend on quality.
 
 The existing renderer already supports Solo and two-camera local co-op: one/two
 world passes, one physics/AI/race/audio update. This work preserves that architecture.

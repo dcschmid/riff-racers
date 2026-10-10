@@ -47,7 +47,7 @@ class Run:
         with socket.socket() as free_port:
             free_port.bind(("127.0.0.1",0));port=free_port.getsockname()[1]
         self.process=subprocess.Popen([sys.argv[1],'--config=racing.menu_probe=1','--config=racing.preferences='+profile,
-            '--config=sound.device=null','--config=engine.max_time_step=0.2','--config=physics.max_fixed_timesteps=8','--config=engine.webserver_port='+str(port),*__import__('engine_args').track_config(),*extra,__import__('engine_args').project_file()],
+            '--config=sound.device=null','--config=engine.max_time_step=0.2','--config=physics.max_fixed_timesteps=8','--config=engine.webserver_port='+str(port),*extra,*__import__('engine_args').track_config(),__import__('engine_args').project_file()],
             stdout=self.stream,stderr=subprocess.STDOUT,env={**os.environ,'LP_NUM_THREADS':'2'})
     def focus(self):
         # Explicit opt-in for real-desktop QA: XTest sends keys to the focused window.

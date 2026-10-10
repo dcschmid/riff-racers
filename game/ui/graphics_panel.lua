@@ -7,13 +7,17 @@ local bridge=require "game.core.session"
 local M={}
 local function text_lines(self)
     local d=diagnostics;local info=d.info or {}
-    local lines={"Graphics Backend: "..(info.family or "unknown"),
-        "API: "..(info.version_major or "?").."."..(info.version_minor or "?"),
-        string.format("Window: %dx%d | Render: %dx%d",d.window_width,d.window_height,d.render_width,d.render_height),
-        "Fullscreen (configured): "..(d.fullscreen and "yes" or "no"),
+    local q=d.quality or {}
+    local snapshot=d.auto and require("game.render.auto_quality").snapshot(d.auto) or {}
+    local lines={"Graphics Backend: "..(info.family or "unknown").." | API "..(info.version_major or "?").."."..(info.version_minor or "?"),
+        string.format("Window: %dx%d | 3D: %dx%d (%d%%)",d.window_width,d.window_height,d.render_width,d.render_height,math.floor((q.render_scale or 1)*100+.5)),
+        "Fullscreen (running): "..(d.fullscreen and "yes" or "no"),
         string.format("FPS: %.1f | Frame: %.2f ms",self.fps or 0,self.ms or 0),
-        "Registered: "..table.concat(d.adapters or {},", "),"Quality: "..quality.get(),
-        "Physical GPU: "..d.hardware,"Max texture 2D: "..((info.limits or {}).max_texture_size_2d or "?")}
+        string.format("Quality: %s -> %s | pressure %d/%d",quality.get(),q.tier or "?",q.pressure or 0,require("game.render.quality").max_pressure()),
+        string.format("AUTO frame: avg %.1f | p95 %.1f ms | slow %d%% | hitches %d | changes %d",snapshot.average_ms or 0,snapshot.p95_ms or 0,math.floor((snapshot.slow_ratio or 0)*100+.5),snapshot.outliers or 0,snapshot.changes or 0),
+        string.format("Shadow %d (%d @ %d m) | Bloom %d | MSAA %d | FXAA %d | HDR %s",q.shadow or 0,q.shadow_size or 0,q.shadow_distance or 0,q.bloom or 0,q.msaa or 1,q.aa or 0,tostring(q.hdr)),
+        string.format("Lights %d | Crowd %d%% | Fire %d%% | Smoke %d%%",q.lights or 0,math.floor((q.crowd or 0)*100),math.floor((q.fire or 0)*100),math.floor((q.smoke or 0)*100)),
+        "Physical GPU: "..d.hardware}
     for _,name in ipairs(d.feature_names) do
         local value=d.supports(name)
         lines[#lines+1]=name..": "..(value==nil and "unknown" or value and "yes" or "no")

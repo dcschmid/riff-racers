@@ -3,5 +3,13 @@ tags: "post"
 vertex_program: "/game/render/post.vp"
 fragment_program: "/game/render/post.fp"
 vertex_space: VERTEX_SPACE_LOCAL
-fragment_constants { name: "post_settings" type: CONSTANT_TYPE_USER value { x: .00078125 y: .001388889 z: 0 w: 1 } }
+fragment_constants { name: "region" type: CONSTANT_TYPE_USER value { x: 1 y: 1 z: .00078125 w: .001388889 } }
+fragment_constants { name: "bloom_region" type: CONSTANT_TYPE_USER value { x: 1 y: 1 z: .003 w: .005 } }
+fragment_constants { name: "tone" type: CONSTANT_TYPE_USER value { x: 1 y: 1 z: 1 w: .78 } }
+fragment_constants { name: "effects" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "shadow_tint" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "highlight_tint" type: CONSTANT_TYPE_USER value { x: 1 y: 1 z: 1 w: 0 } }
+fragment_constants { name: "bloom_tint" type: CONSTANT_TYPE_USER value { x: 1 y: 1 z: 1 w: 1 } }
+fragment_constants { name: "misc" type: CONSTANT_TYPE_USER value { x: .004 y: .35 z: 0 w: 0 } }
 samplers { name: "scene_texture" wrap_u: WRAP_MODE_CLAMP_TO_EDGE wrap_v: WRAP_MODE_CLAMP_TO_EDGE filter_min: FILTER_MODE_MIN_LINEAR filter_mag: FILTER_MODE_MAG_LINEAR }
+samplers { name: "bloom_texture" wrap_u: WRAP_MODE_CLAMP_TO_EDGE wrap_v: WRAP_MODE_CLAMP_TO_EDGE filter_min: FILTER_MODE_MIN_LINEAR filter_mag: FILTER_MODE_MAG_LINEAR }

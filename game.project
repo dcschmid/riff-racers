@@ -12,9 +12,10 @@ render = /game/render/racing.renderc
 [display]
 width = 1280
 height = 720
+fullscreen = 1
 vsync = 1
 swap_interval = 1
-samples = 4
+samples = 0
 
 [input]
 game_binding = /game/main/controls.input_bindingc
@@ -34,6 +35,10 @@ max_instances = 2048
 
 [resource]
 max_resources = 8192
+
+[particle_fx]
+max_count = 256
+max_particle_count = 4096
 
 [model]
 max_count = 256
@@ -58,11 +63,8 @@ track = iron_chorus
 native_lights = 0
 skybox = 1
 native_animation = 1
-color_grade = 1
-post_processing = 0
-bloom = 0
+post_processing = 1
 toon = 1
 surface_detail = 1
 test_music = 0
 audio_debug = 0
-graphics_quality = HIGH

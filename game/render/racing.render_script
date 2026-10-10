@@ -3,72 +3,112 @@ local layout=require "game.render.layout"
 local world_pass=require "game.render.world_pass"
 local diagnostics=require "game.render.diagnostics"
 local preferences=require "game.render.preferences"
+local quality=require "game.render.quality"
+local auto_quality=require "game.render.auto_quality"
+local pipeline=require "game.render.pipeline"
+local look=require "game.render.look"
+local shadow=require "game.render.shadow"
+local bridge=require "game.core.session"
+-- Rendering 2.0 (see docs/RENDERING_2_0.md): world -> scene render target (internal resolution, dynamic) ->
+-- bloom chain -> final composite (upscale, FXAA, grade, tone) -> HUD at native resolution.
+-- racing.post_processing=0 (development) forces the legacy direct path with backbuffer MSAA.
 function init(self)
     diagnostics.init()
     self.active_camera=nil
-    self.clear_color=vmath.vector4(.035,.045,.08,1)
+    self.clear_color=vmath.vector4(.035,.045,.08,0)
     self.model=render.predicate({"model"})
     self.sky=render.predicate({"sky"})
     self.post=render.predicate({"post"})
-    self.post_enabled=sys.get_config_string("racing.post_processing","0")=="1"
-    self.grade=sys.get_config_string("racing.color_grade","1")=="1" and 1 or 0
-    self.bloom=sys.get_config_string("racing.bloom","0")=="1" and .2 or 0
     self.gui=render.predicate({"gui"})
+    self.fx_add=render.predicate({"fx_add"})
+    self.fx_alpha=render.predicate({"fx_alpha"})
+    self.fx_constants=render.constant_buffer()
+    self.fx_smoke_constants=render.constant_buffer()
+    self.fx_constants.fx_gain=vmath.vector4(1,1,0,0)
+    self.fx_smoke_constants.fx_gain=vmath.vector4(1,0,0,0)
     self.constants=render.constant_buffer()
-    self.constants.toon=vmath.vector4(sys.get_config_string("racing.toon","1")=="1" and 1 or 0,
-        sys.get_config_string("racing.surface_detail","1")=="1" and 1 or 0,0,0)
+    self.toon_enabled=sys.get_config_string("racing.toon","1")=="1" and 1 or 0
+    self.constants.toon=vmath.vector4(self.toon_enabled,sys.get_config_string("racing.surface_detail","1")=="1" and 1 or 0,0,0)
     self.constants.native_lighting=vmath.vector4(sys.get_config_string("racing.native_lights","0")=="1" and 1 or 0,0,0,0)
     self.constants.cubemap_enabled=vmath.vector4(sys.get_config_string("racing.skybox","1")=="1" and 1 or 0,0,0,0)
-    self.constants.color_grade=vmath.vector4(self.post_enabled and 0 or self.grade,0,0,0)
+    self.constants.color_grade=vmath.vector4(1,0,0,0)
     self.constants.comfort=vmath.vector4(1,1,0,0)
-    self.post_constants=render.constant_buffer()
+    self.constants.hdr=vmath.vector4(1,0,0,0)
     self.text=render.predicate({"text"})
     lighting.init(self.constants)
     self.input_debug=require("game.core.build_info").dev_config("racing.input_debug","0")=="1"
+    self.verbose=require("game.core.build_info").is_development()
     self.mode="SOLO"
     self.views={{constants=self.constants,player_slot=1}}
     self.views[1].draw_options={constants=self.constants}
+    self.pipe=pipeline.new()
+    self.no_shadow=sys.get_config_string("racing.r2_disable","")=="shadow"
+    self.shadow=shadow.new()
+    self.shadow_pred=render.predicate({"shadow"})
+    self.pipe.enabled=sys.get_config_string("racing.post_processing","1")=="1"
+    self.auto=auto_quality.new(quality)
+    self.quality_version=-1
+end
+local function auto_step(self,dt)
+    local session=bridge.current
+    local race=session and session.race
+    local racing=race~=nil and race.phase=="racing" and not race.paused
+    if quality.version~=self.quality_version then
+        self.quality_version=quality.version;auto_quality.begin(self.auto)
+    end
+    if quality.max_pressure()==0 then self.was_racing=false;return end
+    if not racing then self.was_racing=false;return end
+    if not self.was_racing then auto_quality.begin(self.auto);self.was_racing=true end
+    local event=auto_quality.sample(self.auto,dt)
+    if event then
+        if event.kind~="stable" then self.quality_version=quality.version end
+        if self.verbose and event.kind~="stable" then print(string.format("RIFF_AUTO_QUALITY %s %s->%s tier=%s scale=%.2f",event.kind,tostring(event.from),tostring(event.to),quality.base_tier(),quality.current().render_scale)) end
+        if event.kind=="stable" then msg.post("app:/app#controller","auto_quality_stable",{tier=event.tier}) end
+    end
+end
+local function world_constants(self,q,hdr_active,bloom_active,source,shadows)
+    local gain=hdr_active and source.emissive_gain or 1
+    local detail=q.surface_detail and 1 or 0
+    for _,pass in ipairs(self.views) do
+        local c=pass.constants
+        c.hdr=vmath.vector4(gain,bloom_active>0 and 1 or 0,0,0)
+        c.toon=vmath.vector4(self.toon_enabled,detail,0,0)
+        c.color_grade=vmath.vector4(self.pipe.active and 0 or 1,0,0,0)
+        -- Rendering 2.0 world shading (neutral until the track's look sets values; see look.lua)
+        c.r2_a=vmath.vector4(source.hemi,source.ground_noise,source.road_sheen,q.atmosphere>=2 and source.sun_scatter*(q.atmosphere>=3 and 1.6 or 1) or 0)
+        c.r2_sky=source.sky;c.r2_ground=source.ground;c.r2_road=source.road;c.r2_sun=source.sun;c.r2_rim=source.rim;c.r2_tone=source.tone;c.r2_cut=source.cut;c.r2_cut2=source.cut2;c.r2_zone_a=source.zone_a;c.r2_zone_b=source.zone_b;c.r2_zone_c=source.zone_c
+        c.r2_fx=vmath.vector4(q.reflections,q.atmosphere,shadows and source.shadow_strength or 0,0)
+    end
 end
 function update(self,dt)
     local width,height=render.get_window_width(),render.get_window_height()
     if width<1 or height<2 then return end
     local split=self.mode=="COOP_SPLITSCREEN"
+    auto_step(self,dt)
+    local q=quality.current()
+    local session=bridge.current
+    local source=look.resolve(session and session.world.environment.look)
     layout.update(self.views,width,height,split)
     diagnostics.dimensions(width,height,self.views,split and 2 or 1)
-    local scene_w,scene_h=preferences.dimensions(self,width,height)
-    if self.post_enabled and not diagnostics.target_fits(scene_w,scene_h) then
-        print("RIFF_GRAPHICS_WARNING post-processing target exceeds adapter limits; using direct world rendering")
-        self.post_enabled=false;self.constants.color_grade=vmath.vector4(self.grade,0,0,0)
-        if self.views[2] then self.views[2].constants.color_grade=self.constants.color_grade end
-        if self.scene_target then render.delete_render_target(self.scene_target);self.scene_target=nil end
-        scene_w,scene_h=width,height
-    end
     if self.aspect_dirty or self.window_width~=width or self.window_height~=height then
-    self.window_width,self.window_height=width,height;self.aspect_dirty=false
-    for i=1,split and 2 or 1 do
-        local pass=self.views[i]
-        if pass.camera then
-            camera.set_auto_aspect_ratio(pass.camera,false)
-            camera.set_aspect_ratio(pass.camera,pass.width/pass.height)
-            if self.input_debug then print(string.format("RIFF_RENDER mode=%s camera=%d viewport=%d,%d,%d,%d aspect=%.6f",self.mode,i,pass.x,pass.y,pass.width,pass.height,camera.get_aspect_ratio(pass.camera))) end
+        self.window_width,self.window_height=width,height;self.aspect_dirty=false
+        for i=1,split and 2 or 1 do
+            local pass=self.views[i]
+            if pass.camera then
+                camera.set_auto_aspect_ratio(pass.camera,false)
+                camera.set_aspect_ratio(pass.camera,pass.width/pass.height)
+                if self.input_debug then print(string.format("RIFF_RENDER mode=%s camera=%d viewport=%d,%d,%d,%d aspect=%.6f",self.mode,i,pass.x,pass.y,pass.width,pass.height,camera.get_aspect_ratio(pass.camera))) end
+            end
         end
     end
-    end
+    local scene_w,scene_h,staged=pipeline.prepare(self.pipe,width,height,q)
+    diagnostics.scene(scene_w,scene_h,q,self.auto)
     layout.update(self.views,scene_w,scene_h,split)
-    if self.post_enabled then
-        if not self.scene_target or self.target_width~=scene_w or self.target_height~=scene_h then
-            if self.scene_target then render.delete_render_target(self.scene_target) end
-            self.scene_target=render.render_target("iron_scene",{
-                [graphics.BUFFER_TYPE_COLOR0_BIT]={format=graphics.TEXTURE_FORMAT_RGBA,width=scene_w,height=scene_h,
-                    min_filter=graphics.TEXTURE_FILTER_LINEAR,mag_filter=graphics.TEXTURE_FILTER_LINEAR,
-                    u_wrap=graphics.TEXTURE_WRAP_CLAMP_TO_EDGE,v_wrap=graphics.TEXTURE_WRAP_CLAMP_TO_EDGE},
-                [graphics.BUFFER_TYPE_DEPTH_BIT]={format=graphics.TEXTURE_FORMAT_DEPTH,width=scene_w,height=scene_h}})
-            self.target_width=scene_w;self.target_height=scene_h
-        end
-        render.set_render_target(self.scene_target)
-    elseif self.scene_target then
-        render.delete_render_target(self.scene_target);self.scene_target=nil
-    end
+    self.fx_constants.fx_gain=vmath.vector4(self.pipe.hdr_active and source.emissive_gain or 1,(self.pipe.bloom_active or 0)>0 and .9 or 0,0,0)
+    local shadows=false
+    if not self.no_shadow then shadows=shadow.draw(self,q,session,split) end
+    world_constants(self,q,self.pipe.hdr_active,self.pipe.bloom_active or 0,source,shadows)
+    if staged then pipeline.begin_scene(self.pipe) end
     render.set_viewport(0,0,scene_w,scene_h)
     render.set_depth_mask(true)
     render.clear({[graphics.BUFFER_TYPE_COLOR0_BIT]=self.clear_color,
@@ -76,17 +116,11 @@ function update(self,dt)
     for i=1,split and 2 or 1 do world_pass.draw(self,self.views[i]) end
     render.set_viewport(0,0,width,height)
     render.set_camera()
-    if self.post_enabled then
+    if staged then
+        pipeline.finish(self,width,height,q,source)
         render.set_render_target(render.RENDER_TARGET_DEFAULT)
         render.clear({[graphics.BUFFER_TYPE_STENCIL_BIT]=0})
         render.set_viewport(0,0,width,height)
-        render.disable_state(graphics.STATE_DEPTH_TEST)
-        render.disable_state(graphics.STATE_CULL_FACE)
-        render.set_depth_mask(false)
-        render.enable_texture("scene_texture",self.scene_target,graphics.BUFFER_TYPE_COLOR0_BIT)
-        self.post_constants.post_settings=vmath.vector4(1/scene_w,1/scene_h,self.bloom,self.grade)
-        render.draw(self.post,{constants=self.post_constants})
-        render.disable_texture("scene_texture")
     end
     render.disable_state(graphics.STATE_DEPTH_TEST)
     render.disable_state(graphics.STATE_CULL_FACE)
@@ -116,11 +150,13 @@ function on_message(self,id,message)
                 local constants=render.constant_buffer()
                 constants.toon=self.constants.toon;constants.native_lighting=self.constants.native_lighting
                 constants.cubemap_enabled=self.constants.cubemap_enabled;constants.color_grade=self.constants.color_grade
-                constants.comfort=self.constants.comfort
+                constants.comfort=self.constants.comfort;constants.hdr=self.constants.hdr
                 lighting.init(constants);self.views[2]={constants=constants,draw_options={constants=constants},player_slot=2}
             end
             self.views[2].camera=message.camera2;self.views[2].lighting=nil
         end
     end
-    if id==hash("clear_color") then self.clear_color=message.color end
+    if id==hash("clear_color") then
+        local c=message.color;self.clear_color=vmath.vector4(c.x,c.y,c.z,0)
+    end
 end

@@ -7,7 +7,7 @@ function M.new()
     -- Opt-in engine profile: dumps Defold's own scope timings and counters (draw calls, components, memory) for a few frames.
     if config('racing.profile_dump','0')=='1' then return {profile=true,started=socket.gettime(),dumps=0} end
     if config('racing.benchmark','0')~='1' then return nil end
-    return {started=socket.gettime(),last=nil,samples={},
+    return {started=socket.gettime(),last=nil,samples={},seconds=tonumber(require("game.core.build_info").dev_config('racing.benchmark_seconds','15')) or 15,
         static=require("game.core.build_info").dev_config('racing.benchmark_static','0')=='1'}
 end
 local function profile_step(state)
@@ -44,14 +44,17 @@ function M.step(state)
     local elapsed=now-state.started
     if elapsed>3 and state.last then state.samples[#state.samples+1]=(now-state.last)*1000 end
     state.last=now
-    if elapsed>15 then
+    if elapsed>state.seconds then
         local s=state.samples; local sum=0
         for _,v in ipairs(s) do sum=sum+v end
         table.sort(s)
         assert(#s>10,'Too few benchmark frames')
         print('RENDER_BENCHMARK '..json.encode({frames=#s,seconds=sum/1000,fps=#s*1000/sum,
             median_ms=s[math.ceil(#s*.5)],p95_ms=s[math.ceil(#s*.95)],max_ms=s[#s],
-            backend=(diagnostics.info or {}).family,width=diagnostics.render_width,height=diagnostics.render_height,
+            backend=(diagnostics.info or {}).family,width=diagnostics.window_width,height=diagnostics.window_height,
+            render_width=diagnostics.render_width,render_height=diagnostics.render_height,
+            auto_changes=require("game.render.diagnostics").auto and require("game.render.auto_quality").snapshot(require("game.render.diagnostics").auto).changes or 0,
+            tier=quality.current().tier,render_scale=quality.current().render_scale,pressure=quality.pressure(),
             quality=quality.get(),engine=(diagnostics.engine or {}).version,debug=(diagnostics.engine or {}).is_debug,
             hardware=diagnostics.hardware,mode=session.mode or "solo",racers=#(session.karts or {}),
             views=session.mode=="coop" and 2 or 1,static=state.static}))

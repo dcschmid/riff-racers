@@ -13,5 +13,5 @@ void main() {
     color+=vec3(.055,.022,.006)*haze*warm;
     if (cubemap_enabled.x>0.5) color=texture(iron_night,sky_ray).rgb;
     if (menu_sky.x > .001) color=menu_background(color);
-    out_fragColor=vec4(color,1.0);
+    out_fragColor=vec4(color,0.0);
 }

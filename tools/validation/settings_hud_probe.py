@@ -28,8 +28,8 @@ def main(size):
     try:
         enter(run)
         for cat in ('controls','graphics'):switch(run,cat)
-        for _ in range(8):press(run,'Down')
-        change(run,'Return');assert prefs(run)['preferences']['graphics']['render_scale']==67
+        for _ in range(5):press(run,'Down')            # quality, display mode, dynamic resolution, V-Sync, frame limit, then RENDER SCALE
+        change(run,'Right');change(run,'Right');assert prefs(run)['preferences']['graphics']['render_scale']==67
         for cat in ('gameplay','accessibility'):switch(run,cat)
         change(run,'Right');change(run,'Right');assert prefs(run)['preferences']['accessibility']['hud_scale']==120
         press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['accessibility']['high_contrast']

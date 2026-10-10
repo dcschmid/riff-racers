@@ -31,6 +31,20 @@ seven-lap fields and real-Bullet evidence are recorded in
 [competitive-ai-worklog.md](../competitive-ai-worklog.md). These bots do not replace
 Daniel's personal Legendary balancing review. Earlier tables remain historical.
 
+## Rendering 2.0 look (2026-10-10)
+
+The track was art-directed again on the new renderer (details: [../RENDERING_2_0.md](../RENDERING_2_0.md)); layout, gates, pads, hazards, routes, AI,
+collision and pace are untouched. `environment.look` in `iron_chorus_overlay.lua` sets the festival finish (warm sun, blue sky light, strong sun
+shadows, soft warm bloom, violet shadow tint), the stylized asphalt (recognised by `road_color`) and one **painted zone**: the Guitar Bridge neck
+(`x -7, z 387.4, 100 x 18 m, y 9.4-14.5 m`) is drawn as a rosewood fretboard with gold frets at true twelve-tone spacing, pearl inlays and six strings.
+The Main Stage carries the 85 m tall horned **Skull Titan** (`main-stage-titan.glb`, see the kit README); embers and smoke rise above the 40 flame
+towers, the forge smoke plumes and the forge spark emitters. Retune the zone if the guitar moves.
+
+**Gateway gantry under the overpass (2026-10-10).** After V6 the Guitar Bridge deck crosses the Amp Canyon exit, and the canyon's exit gateway (`amp-gantry`,
+22.7 m tall, 38.6 m wide, at ground level) stood through the deck, so its upper part appeared as a scaffold on the bridge road. The overlap was invisible to the
+generator because clearance checks work in plan view. `gateway_node()` in `iron_chorus_dress.py` now walks the gantry back along the lap until no road surface
+more than 3 m above it lies within its beam reach; today that is node 122 (was 125). Any new tall spanning prop should use the same check.
+
 ## Lap structure
 
 The lap runs FAST ARENA -> RHYTHMIC CANYON -> ELEVATION AND VIEW -> TELEGRAPHED MACHINES -> ROUTE CHOICE -> SPECTACLE JUMP ->

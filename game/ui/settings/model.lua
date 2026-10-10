@@ -14,11 +14,11 @@ M.tabs={"GENERAL","CONTROLLER","KEYBOARD"}
 M.presets={audio={
  {label="QUIET",values={master=.35,music=.65,sfx=.65,ambience=.45,ui=.65}},
  {label="BALANCED",values={master=.8,music=.8,sfx=.9,ambience=.7,ui=.8}},
- {label="LOUD",values={master=1,music=1,sfx=1,ambience=1,ui=1}}},graphics=require("game.render.quality").presets}
+ {label="LOUD",values={master=1,music=1,sfx=1,ambience=1,ui=1}}}}
 function M.rows(category,tab,available,paused,locked)
  local out={}
  if category~="controls" or tab==1 then
-  for _,d in ipairs(schema.definitions) do if d.category==category and available(d) then out[#out+1]=d end end
+  for _,d in ipairs(schema.definitions) do if d.category==category and not d.hidden and available(d) then out[#out+1]=d end end
  else
   local kind=tab==2 and "gamepad" or "keyboard"
   for _,id in ipairs(kind=="keyboard" and bindings.actions or bindings.pad_actions) do
@@ -65,7 +65,8 @@ function M.value(profile,d)
  if d.type=="toggle" then return v and "ON" or "OFF" end
  if d.type=="slider" then return string.format("%d%%",math.floor(v*100+.5)) end
  if d.id=="graphics.frame_limit" then return schema.get(profile,"graphics.vsync") and "DISPLAY" or v.." FPS" end
- if d.id=="graphics.render_scale" or d.id=="accessibility.hud_scale" then return v.."%" end
+ if d.id=="graphics.render_scale" then return v==0 and "PRESET" or v.."%" end
+ if d.id=="accessibility.hud_scale" then return v.."%" end
  return tostring(v)
 end
 function M.window(first,index,count)

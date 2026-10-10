@@ -413,3 +413,33 @@ This pass adds no decorative collision or dynamic lights.
   Track geometry and generated assets were not changed by this configuration fix.
 - The engine web-server error still occurs during successful startup and smoke;
   it is separate from the resource exhaustion.
+
+
+## Rendering 2.0 (2026-10-10)
+
+| Check | Result |
+|---|---|
+| `./tools/validate` | PASS: 312 Lua files, 149 Python tests; new `tests/graphics_quality.lua` (232 assertions), `tests/display_mode.lua` (21), `tests/look.lua` (37), `tests/settings_model.lua` (44), `tests/test_graphics.py`; re-run after the last generator and shader changes: PASS |
+| `./tools/defold smoke --probe-timeout 600` | PASS (five drivers, three valid laps, software rendering) |
+| `input-smoke`, `polish-smoke`, `menu-smoke`, `settings-smoke`, `settings-hud-smoke`, `coop-smoke` | PASS (the first `input-smoke` failed on a real defect, native scenery moving while paused, fixed in `life.lua`) |
+| first launch fullscreen, windowed choice persists, no second restart | PASS end-to-end in the real engine (Xvfb with real key input); real X11 desktop: window 3072x1920 at 0,0 on a RandR-scaled panel |
+| AUTO on a real GPU | PASS: 147 s soak, 3 changes, no oscillation; overloaded ULTRA run settles at the tier minimum |
+| Tracks 3-5 | load, race, render (real GPU captures and the co-op five-track tour); no art changes |
+| Not verified | Windows, macOS, HTML5 fullscreen; physical gamepads; human laps; GPUs other than the Radeon 780M |
+
+Screenshots: `docs/rendering-2-0/` (`iron-before-*` / `iron-after-*`, `riot-before-*` / `riot-after-*`).
+
+### Shortcut / glitch pass (2026-10-10, after the first owner review)
+
+Both tracks were driven node by node (every 15th racing-line node, all three shortcuts in five to six positions) on the real GPU and compared with
+the original renderer built from `00479aa`. Findings: the Iron Chorus shortcut corridors were flat black wedges and the Backstage hall a pale pink
+box (already so in the original, not improved by the first Rendering 2.0 pass) -> corridor asphalt is now diamond plate and the hall an interior
+(darker, warmer); the Core Pit road showed a bright reflection blob of the light pool (new in Rendering 2.0) -> reflection reduced and clamped; the
+big cyan landing fields are identical to the original (intended Groove landing zones). The dark band at the top of the Razorline bridge entry is the
+underside of the bridge arch cross beam passing the chase camera (also in the original). A first grating style also matched the dark infield floor and
+was removed again for Razorline (`tests/look.lua` guards the look tables; a broken look once disabled both upgraded tracks at runtime).
+Screenshots: `docs/rendering-2-0/iron-*-08/09/10-*-cut.jpg`.
+
+Second owner review: a scaffold stood on the Guitar Bridge approach. Cause: the Amp Canyon exit gateway gantry (ground level, 22.7 m tall) was left under the
+overpass deck by the V6 layout. A plan-view audit of all props of both tracks against elevated road (`tools/` ad-hoc script, not kept) found only this one
+case (Razorline's `descent_wall_*` stand beside the descending bridge by design). Fixed by `gateway_node()` (node 125 -> 122) and an asset rebuild.

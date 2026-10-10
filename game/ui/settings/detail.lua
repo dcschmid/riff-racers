@@ -15,9 +15,9 @@ function M.build(self)
  if category=="controls" then
   skin.text(self,870,533,"CONTROLLER TEST",16,T.cyan);controller.build(self)
  else
-  skin.text(self,870,529,model.presets[category] and "CURRENT PRESET" or "YOUR PREFERENCES",16,T.cyan)
+  skin.text(self,870,529,(model.presets[category] and "CURRENT PRESET") or (category=="graphics" and "GRAPHICS LEVEL") or "YOUR PREFERENCES",16,T.cyan)
   self.preset_title=skin.display(self,870,489,"",32,T.white,333)
-  local text=category=="graphics" and "Real scene quality controls. UI stays at native resolution." or category=="audio" and "Your mix applies immediately. Presets change the five volume levels." or category=="gameplay" and "Race assists keep their own screen. Camera comfort applies immediately." or category=="accessibility" and "Clear feedback, steadier lights and comfortable race information." or "People, tools and registered licences."
+  local text=category=="graphics" and "AUTO keeps about 60 FPS by adapting the 3D resolution and distant effects. Menus and HUD always stay sharp." or category=="audio" and "Your mix applies immediately. Presets change the five volume levels." or category=="gameplay" and "Race assists keep their own screen. Camera comfort applies immediately." or category=="accessibility" and "Clear feedback, steadier lights and comfortable race information." or "People, tools and registered licences."
   for i,line in ipairs(words.wrap(text,39)) do skin.text(self,870,445-(i-1)*21,line,16,T.pale,338) end
   if category=="graphics" then self.dimensions=skin.text(self,870,367,"",13,T.muted,338) end
  end
@@ -52,9 +52,15 @@ function M.update(self)
   local lines=words.wrap(text,40);for i,n in ipairs(self.detail_lines) do gui.set_text(n,lines[i] or "") end
   gui.set_text(self.detail_value,"")
  end
- if self.preset_title then gui.set_text(self.preset_title,model.presets[category] and model.preset(state.settings,category) or category=="credits" and "RIFF RACERS" or "MAKE IT YOURS") end
+ if self.preset_title then
+  local label=model.presets[category] and model.preset(state.settings,category) or category=="graphics" and schema.get(state.settings,"graphics.quality") or category=="credits" and "RIFF RACERS" or "MAKE IT YOURS"
+  gui.set_text(self.preset_title,label)
+ end
  for _,button in ipairs(self.buttons) do if button.preset_label then button.selected=button.preset_label==model.preset(state.settings,category) end end
- if self.dimensions then local w,h=window.get_size();gui.set_text(self.dimensions,string.format("Window: %d × %d · native HUD",w,h)) end
+ if self.dimensions then
+  local w,h=window.get_size();local q=require("game.render.quality").current()
+  gui.set_text(self.dimensions,string.format("Window %d × %d · 3D %d%% · level %s",w,h,math.floor(q.render_scale*100+.5),q.tier))
+ end
  controller.update(self)
 end
 return M

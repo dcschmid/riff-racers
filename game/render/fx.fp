@@ -1,0 +1,14 @@
+#version 140
+// Particles write into the HDR scene target: rgb is boosted by the emissive gain (so embers and sparks exceed 1.0
+// and feed the bloom) and alpha carries the bloom mask, accumulated by the additive blend.
+in mediump vec2 var_texcoord0;
+in lowp vec4 var_color;
+uniform sampler2D texture_sampler;
+uniform fs_uniforms {
+    mediump vec4 fx_gain; // x colour gain, y bloom mask strength
+};
+out vec4 out_fragColor;
+void main() {
+    vec4 c = texture(texture_sampler, var_texcoord0.xy) * var_color;
+    out_fragColor = vec4(c.rgb * fx_gain.x, c.a * fx_gain.y);
+}

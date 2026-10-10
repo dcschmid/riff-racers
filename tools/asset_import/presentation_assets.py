@@ -44,6 +44,8 @@ def artifacts(root=ROOT):
     roster=root/'game/content/racers.json'
     if roster.exists(): result['game/content/racers.lua']='-- Generated from racers.json.\nreturn '+lua(json.loads(roster.read_text()))+'\n'
     base='components { id: "camera_factory" component: "/game/main/camera.factory" }\ncomponents { id: "animation_pivot_factory" component: "/game/core/environment/pivot.factory" }\ncomponents { id: "bootstrap" component: "/game/main/bootstrap.script" }\ncomponents { id: "kart_factory" component: "/game/main/kart.factory" }\ncomponents { id: "hud" component: "/game/ui/hud.gui" }\ncomponents { id: "music" component: "/game/main/music.sound" }\ncomponents { id: "spark_factory" component: "/game/core/feedback/spark.factory" }\n'
+    # Rendering 2.0 particle effects (embers, smoke, sparks): hand-authored particlefx, spawned by game/core/environment/fx.lua.
+    base+=''.join('components { id: "fx_'+name+'" component: "/game/content/fx/'+name+'.factory" }\n' for name in ('embers','smoke','sparks'))
     import sys
     sys.path.insert(0,str(ROOT/'tools'))
     from audio_pipeline import content as audio_content

@@ -17,6 +17,17 @@ function M.draw(self,pass)
     render.set_depth_func(graphics.COMPARE_FUNC_LEQUAL);render.enable_state(graphics.STATE_CULL_FACE)
     render.set_cull_face(graphics.FACE_TYPE_BACK);render.disable_state(graphics.STATE_BLEND)
     render.set_camera(pass.camera,world_options)
-    render.draw(self.model,pass.draw_options);render.draw_debug3d()
+    local map=(not self.no_shadow) and self.shadow and self.shadow.maps[pass.player_slot or 1]
+    if map then render.enable_texture("shadow_map",map,graphics.BUFFER_TYPE_DEPTH_BIT) end
+    render.draw(self.model,pass.draw_options)
+    if map then render.disable_texture("shadow_map") end
+    -- Particles (embers, smoke, sparks): after the opaque world, depth-tested, no depth writes; additive ones feed the bloom.
+    render.set_depth_mask(false);render.disable_state(graphics.STATE_CULL_FACE);render.enable_state(graphics.STATE_BLEND)
+    render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE)
+    render.draw(self.fx_add,{constants=self.fx_constants})
+    render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
+    render.draw(self.fx_alpha,{constants=self.fx_smoke_constants})
+    render.disable_state(graphics.STATE_BLEND);render.set_depth_mask(true);render.enable_state(graphics.STATE_CULL_FACE)
+    render.draw_debug3d()
 end
 return M

@@ -31,7 +31,9 @@ function M.init()
     M.debug=require("game.core.build_info").is_development()
     M.fullscreen=sys.get_config_string("display.fullscreen","0")=="1"
     M.status_file=sys.get_config_string("racing.graphics_status_file","")
-    quality.set(sys.get_config_string("racing.graphics_quality","HIGH"))
+    -- Development override only; the player's choice arrives with the loaded preferences (core/preferences/runtime.lua).
+    local override=require("game.core.build_info").dev_config("racing.graphics_quality","")
+    if override~="" then quality.set(override) end
     if require("game.core.build_info").dev_config("racing.graphics_probe","0")=="1" then
         print("RIFF_GRAPHICS_QA "..json.encode({backend=M.info.family,debug=M.debug}))
     end
@@ -65,6 +67,11 @@ function M.dimensions(width,height,views,count)
     if M.debug and require("game.core.build_info").dev_config("racing.graphics_probe","0")=="1" then
         print("RIFF_GRAPHICS_VIEW "..json.encode({backend=M.info.family,width=width,height=height,views=M.views,fullscreen_configured=M.fullscreen}))
     end
+end
+-- Internal world resolution and the live quality state, recorded every frame by the render script.
+function M.scene(width,height,q,auto)
+    M.render_width,M.render_height=width,height
+    M.quality,M.auto=q,auto
 end
 function M.poll_status()
     if not M.status_file or M.status_file=="" then return end

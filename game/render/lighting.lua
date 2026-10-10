@@ -3,6 +3,7 @@
 -- Reads the shared session bridge; no gameplay state is modified.
 local bridge=require "game.core.session"
 local presentation=require "game.core.audio.presentation"
+local quality=require "game.render.quality"
 local M={}
 local POOLS,KARTS=6,12
 local far=vmath.vector4(0,-1000,0,1)
@@ -114,10 +115,13 @@ function M.apply(self,constants,inverse_view,player_slot)
     end
     table.sort(order,function(a,b) return a.distance<b.distance end)
     -- The next-ranked pool fades the last one in: switching never pops on screen.
-    local cutoff=order[POOLS+1] and order[POOLS+1].distance or 1e6
+    -- Quality light budget: only the nearest `lights` pools are evaluated per pixel (fewer on lower tiers).
+    local budget=math.max(1,math.min(POOLS,quality.current().lights))
+    local cutoff=order[budget+1] and order[budget+1].distance or 1e6
     for i=1,POOLS do
         local a=order[i]
-        if a then
+        if i>budget then state.pool_pos[i]=far;state.pool_col[i]=dark
+        elseif a then
             local fade=math.min(1,math.max(0,(cutoff-a.distance)/8))
             -- Restrained life: stage pools breathe with section energy/beat, furnaces flicker.
             local music=a.rule.music

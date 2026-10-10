@@ -51,7 +51,8 @@ def main():
     elif action=='build': build()
     elif action=='run':
         build()
-        extra=['--config=display.display_device_info=1']
+        # racing.project_arg lets the in-game display-mode restart re-launch this project file (see core/preferences/display.lua).
+        extra=['--config=display.display_device_info=1','--config=racing.project_arg='+os.environ.get('RIFF_PROJECT_FILE','build/default/game.projectc')]
         for flag,key in [('--boot','boot_mode'),('--track','track'),('--difficulty','difficulty'),('--test-music','test_music'),('--audio-debug','audio_debug'),('--music-debug','music_debug'),('--unlock-all','unlock_all')]:
             if flag in sys.argv: extra+=['--config=racing.'+key+'='+sys.argv[sys.argv.index(flag)+1]]
         if backend!='auto': extra.insert(0,'--graphics-adapter='+backend)

@@ -96,6 +96,10 @@ local function change(self,d,dir)
   if value==old then audio.play("disabled");return end
   schema.set(state.settings,d.id,value);self.carry.saved_at=self.time
   state.settings_controls_changed=d.category=="controls";view.send("save_settings",true)
+  -- The window mode needs one engine restart (see core/preferences/display.lua); a paused race keeps running and applies it next launch.
+  if d.id=="graphics.display_mode" and not state.pause_ui and require("game.core.preferences.display").mismatch(state.settings) then
+   dialogs.open(self,"display",{mode=value});return
+  end
   if d.category=="audio" and d.type=="slider" then
    view.send("audio_preview:"..d.key..":"..(dir>0 and "up" or "down"),true)
    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_VOLUME %s %.2f",d.key,value)) end

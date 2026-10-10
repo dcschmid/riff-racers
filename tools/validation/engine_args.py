@@ -11,7 +11,8 @@ def track_id():
 
 def track_config():
     """Extra dmengine config selecting the registry track (empty for the default Iron Chorus)."""
-    args = ['--config=display.display_device_info=1']
+    # Probes and captures run windowed (game.project starts fullscreen) and never restart for a saved display mode.
+    args = ['--config=display.display_device_info=1', '--config=display.fullscreen=0', '--config=racing.display_sync=0']
     if os.environ.get('RIFF_TRACK'): args.append('--config=racing.track=' + os.environ['RIFF_TRACK'])
     backend = os.environ.get('RIFF_BACKEND', 'auto')
     if backend != 'auto': args.append('--graphics-adapter=' + backend)

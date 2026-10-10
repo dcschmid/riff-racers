@@ -1,0 +1,11 @@
+#version 140
+// Depth-only vertex program of the sun shadow pass: position only, no skinning (characters and karts use
+// the analytic contact shadows instead and are not tagged as casters).
+in highp vec4 position;
+uniform vs_uniforms {
+    highp mat4 mtx_worldview;
+    highp mat4 mtx_proj;
+};
+void main() {
+    gl_Position = mtx_proj * (mtx_worldview * vec4(position.xyz, 1.0));
+}

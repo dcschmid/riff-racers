@@ -22,6 +22,7 @@ p.add_argument('--node',action='append',default=[],help='NAME=NODE[:SPEED[:LANE[
 p.add_argument('--route',action='append',default=[],help='NAME=ROUTE:METRES[:SPEED[:DELAY]] opt-in review start on a shortcut deck (racing.review_route) captured after DELAY s')
 p.add_argument('--showcase',default='',help='comma list of opt-in close views: 1 front, 2 rear, 3 side, 4 portrait')
 p.add_argument('--timeout',type=int,default=420)
+p.add_argument('--real',action='store_true',help='run on the real desktop (GPU) and capture only the game window instead of the Xvfb root')
 p.add_argument('--track',default='iron_chorus',help='registry track id (racing.track)')
 a=p.parse_args()
 if a.driver:a.config.append('racing.review_driver='+a.driver)
@@ -37,20 +38,34 @@ for zone in TRACK['art_zones']:
     if gate and zone['id'] not in ('pit','wall'): GATES[zone['id']]=gate['order']
 TIMED={'grid':2.5,'racing':9,'showcase':1.2}
 
+CURRENT={'proc':None}
 def shot(name):
-    subprocess.run(['import','-window','root',str(out/(name+'.png'))],check=True,timeout=15)
+    target='root'
+    if a.real:
+        sys.path.insert(0,str(ROOT/'tools/validation'))
+        from graphics_window import find_window
+        target=find_window(os.getpgid(CURRENT['proc'].pid))
+        if not target: raise RuntimeError('game window not found')
+    for attempt in range(4):            # a busy compositor can stall one grab; the window itself is fine
+        try:
+            subprocess.run(['import','-window',target,str(out/(name+'.png'))],check=True,timeout=25)
+            break
+        except subprocess.TimeoutExpired:
+            if attempt==3: raise
+            time.sleep(1)
     print('CAPTURED',out/(name+'.png'),flush=True)
 
 def run(extra,names):
     log=out/('engine-'+('-'.join(extra).replace('racing.','').replace('=','') if extra else 'race')+'.log')
     # Defold takes the first repeated CLI key; merge overrides before constructing argv.
-    configs=dict(c.split('=',1) for c in ['racing.boot_mode=race','racing.autoplay=1','racing.smoke=1',
+    configs=dict(c.split('=',1) for c in ['display.fullscreen=0','racing.display_sync=0','racing.preferences=render_capture','racing.boot_mode=race','racing.autoplay=1','racing.smoke=1',
         'physics.max_fixed_timesteps=8','engine.max_time_step=0.2',
         'engine.run_while_iconified=1','sound.device=null','racing.track='+a.track,*a.config,*extra])
     command=[a.engine,*['--config='+key+'='+value for key,value in configs.items()],a.project_file]
     with log.open('w') as stream:
-        proc=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,
+        proc=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,start_new_session=a.real,
             env={**os.environ,'LP_NUM_THREADS':os.environ.get('LP_NUM_THREADS','4')})
+        CURRENT['proc']=proc
         started=time.monotonic(); ready=None; racing=None; done=set()
         try:
             while proc.poll() is None and len(done)<len(names):

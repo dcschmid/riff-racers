@@ -13,13 +13,23 @@ local p=profile.sanitize({master=.37,music=.82,sfx=0,ui=.1,ambience=.9,fans=123,
  records={iron_chorus={overall={best_total=93}}},seen_rewards={example=true}})
 check(p.master==.37 and p.music==.82 and p.sfx==0,"migration retains existing non-grid mixer levels and silence")
 check(p.preferences.version==schema.VERSION and schema.get(p,"controls.steering_deadzone")==.2,"new preference defaults preserve the old native steering gate")
-check(schema.get(p,"audio.dynamic_music") and schema.get(p,"graphics.vsync") and not schema.get(p,"graphics.bloom"),"defaults preserve the original presentation")
+check(schema.get(p,"audio.dynamic_music") and schema.get(p,"graphics.vsync") and schema.get(p,"graphics.quality")=="AUTO"
+    and schema.get(p,"graphics.display_mode")=="FULLSCREEN" and schema.get(p,"graphics.dynamic_resolution")=="AUTO","defaults: AUTO quality, fullscreen, dynamic resolution")
 for _,bad in ipairs({false,7,"corrupt"}) do check(schema.sanitize({preferences=bad}).controls.sensitivity==1,"malformed preference container is safe") end
-local false_values=profile.sanitize({preferences={audio={dynamic_music=false,menu_music=false},graphics={vsync=false,color_grade=false}}})
+local false_values=profile.sanitize({preferences={audio={dynamic_music=false,menu_music=false},graphics={vsync=false,display_mode="WINDOWED"}}})
 check(not schema.get(false_values,"audio.menu_music") and not schema.get(false_values,"graphics.vsync"),"false values survive sanitize")
+check(schema.get(false_values,"graphics.display_mode")=="WINDOWED","a saved WINDOWED display mode survives sanitize")
+local legacy=profile.sanitize({preferences={graphics={render_scale=67,bloom=true,particles="LOW",surface_detail=false,color_grade=false}}})
+check(schema.get(legacy,"graphics.render_scale")==67 and schema.get(legacy,"graphics.quality")=="AUTO" and legacy.preferences.graphics.bloom==nil,"old graphics settings load: scale kept, quality AUTO, retired options dropped")
 check(schema.clean(schema.by_id['controls.sensitivity'],0/0)==1,"NaN is rejected")
 check(schema.clean(schema.by_id['controls.steering_deadzone'],9)==.4,"deadzone cannot make steering unusable")
-check(schema.clean(schema.by_id['graphics.render_scale'],99)==100,"unsupported selector values fall back")
+check(schema.clean(schema.by_id['graphics.render_scale'],99)==0,"unsupported selector values fall back (render scale: PRESET)")
+check(model.adjust(schema.by_id['graphics.quality'],"AUTO",1)=="PERFORMANCE" and model.adjust(schema.by_id['graphics.quality'],"ULTRA",1)=="AUTO","quality cycles AUTO, Performance ... Ultra")
+local graphics_rows=model.rows('graphics',1,function() return true end)
+local ids={};for _,d in ipairs(graphics_rows) do ids[#ids+1]=d.id end
+check(ids[1]=="graphics.quality" and ids[2]=="graphics.display_mode" and ids[3]=="graphics.dynamic_resolution" and #ids==6,"graphics rows: quality, display mode, dynamic resolution, V-Sync, frame limit, render scale")
+check(model.value(p,schema.by_id['graphics.render_scale'])=="PRESET","render scale 0 reads PRESET")
+check(not schema.by_id['graphics.auto_level'] or schema.by_id['graphics.auto_level'].hidden,"the learned AUTO level is not a visible setting")
 local audio=schema.by_id['audio.master'];local v=1
 for _=1,20 do v=model.adjust(audio,v,-1) end
 check(v==0 and model.adjust(audio,0,-1)==0,"twenty 5 percent steps silence audio with bounded edges")
@@ -28,9 +38,8 @@ check(v==1 and model.adjust(audio,.37,1)==.4,"steps do not drift and off-grid le
 check(model.window(1,8,8)==2 and model.window(2,1,8)==1,"focused options stay in the scroll window")
 model.apply_preset(p,'audio',1);check(model.preset(p,'audio')=='QUIET' and p.master==.35,"audio preset changes actual saved buses")
 schema.set(p,'audio.master',.4);check(model.preset(p,'audio')=='CUSTOM',"individual mixer edits are custom")
-model.apply_preset(p,'graphics',1);check(model.preset(p,'graphics')=='LOW' and schema.get(p,'graphics.render_scale')==67,"quality presets alter scene resolution")
-check(require('game.render.quality').preset(p)=='LOW',"existing graphics diagnostics and Settings share the same real preset definition")
-schema.set(p,'graphics.surface_detail',true);check(model.preset(p,'graphics')=='CUSTOM',"individual quality edits are custom")
+schema.set(p,'graphics.quality','HIGH');check(require('game.render.quality').preset(p)=='HIGH',"diagnostics and Settings share the one quality selector")
+check(model.preset(p,'graphics')=='HIGH',"the graphics category reports its quality level")
 schema.set(p,'graphics.vsync',false);schema.set(p,'graphics.frame_limit',144)
 local before={fans=p.fans,records=p.records,equipped=p.equipped,seen=p.seen_rewards}
 schema.reset(p,'audio');check(p.master==1 and schema.get(p,'graphics.frame_limit')==144,"category reset affects only that category")

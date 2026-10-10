@@ -18,6 +18,9 @@ function init(self)
     msg.post(".","acquire_input_focus")
     audio.attach("ui","app:/app#")
     state.settings=preferences.load();preferences.apply(state.settings)
+    -- A saved WINDOWED choice (game.project starts fullscreen) is applied by one early engine restart.
+    if require("game.core.preferences.display").sync(state.settings) then return end
+    if require("game.core.preferences.display").fit_fullscreen() then require("game.render.quality").set_render_cap(require("game.core.preferences.display").render_cap) end
     if #require("game.core.progression.rewards").sync(state.settings)>0 then preferences.save(state.settings) end
     require("game.core.launcher").profile_ready=true
     local test_music=require("game.core.build_info").dev_config("racing.test_music","0")
@@ -111,7 +114,17 @@ function on_message(self,id,message,sender)
           end
           input_router.ready(self,flow)
         end
-    elseif id==hash("ui_command") then flow.command(self,message.command) end
+    elseif id==hash("ui_command") then flow.command(self,message.command)
+    elseif id==hash("auto_quality_stable") then
+        -- AUTO kept one level for a while during a real race: remember it as the next start level (hidden preference, not a user
+        -- choice). Automated runs (captures, smoke, benchmarks) never write it: a short run under load must not change a profile.
+        local dev=require("game.core.build_info").dev_config
+        if dev("racing.autoplay","0")=="1" or dev("racing.smoke","0")=="1" or dev("racing.benchmark","0")=="1" then return end
+        local schema=require "game.core.preferences.schema"
+        if state.settings and schema.get(state.settings,"graphics.auto_level")~=message.tier then
+            schema.set(state.settings,"graphics.auto_level",message.tier);preferences.save(state.settings)
+        end
+    end
 end
 function on_input(self,id,action)
     if self.music_fixture or self.field_fixture then return true end -- Automated captures/races ignore external virtual/physical input.

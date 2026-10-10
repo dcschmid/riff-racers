@@ -148,7 +148,7 @@ function update(self,dt)
         effects.step(self.effects,session,dt)
         if self.smoke and not self.motion_checked then
             for _,item in ipairs(self.life.objects) do
-                if item.config.environment_animation and item.config.environment_animation.type=="rotate" then
+                if not item.class and item.config.environment_animation and item.config.environment_animation.type=="rotate" then -- quality-thinned entries (flames, crowd) may be culled by distance
                     if self.life.time<.5 then self.motion_initial=go.get_rotation(item.id) end
                     if self.life.time>1 and self.motion_initial then
                         local q=go.get_rotation(item.id)

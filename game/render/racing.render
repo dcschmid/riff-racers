@@ -1,1 +1,5 @@
 script: "/game/render/racing.render_script"
+materials { name: "post_bright" material: "/game/render/post_bright.material" }
+materials { name: "post_blur" material: "/game/render/post_blur.material" }
+materials { name: "post_final" material: "/game/render/post.material" }
+materials { name: "shadow_caster" material: "/game/render/shadow_caster.material" }
