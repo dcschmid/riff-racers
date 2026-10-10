@@ -3,6 +3,48 @@
 
 # Metal world reusable production kits
 
+## Rendering 2.0: Main Stage with the Skull Titan (2026-10-10)
+
+`main-stage-titan.glb` replaces `main-stage-led.glb` as the Iron Chorus Main Stage (placement, scale 1.3 and every collision/clearance rule are unchanged;
+the old GLB stays as the approved baseline). It is the old stage GLB re-imported into the live Blender session through the MCP: the island of
+2,202 faces of the old small skull was cut out (the stage itself, truss, speaker walls, LED wall and burners are untouched), then a **horned
+skull** (cranium 31 m wide, horns 63 m across, 65 m tall from the roof pedestal; 41 m / 82 m / 85 m at the stage scale 1.3) was modelled on the roof pedestal: throne with a fire-lit step, spiked pylons, a cranium of three spheres with plates and cheek blocks, black
+eye sockets with glowing amber eyes, steel brows with fire strips, 15 bone teeth, a steel jaw, two banded horns lofted along 120 degree arcs and a five-spike crown. 32,542 triangles in total (stage 31,532 -> +1,010), one `Surface`
+material, COLOR_0 only. Colours: steel greys (alpha .5), bone and red paint (alpha .75), emissive amber and fire (alpha 0, deliberately away from
+the shader's amber accent code r > .75, g > .28, b < .15: the eyes are (1.0, .62, .24), the fire strips (1.0, .24, .10)). Origin and orientation are the stage's.
+The master `.blend` was not written: the project's safe mode forbids Blender library writes and the live session also holds unrelated
+work; the GLB re-imports losslessly (`bpy.ops.import_scene.gltf`) and is the source of truth until a clean master export is made.
+
+## Iron Chorus pit lane kit (2026-10-10)
+
+32 original CC0 modules for the **Festival Service Lane**, the pit lane beside the start straight of Iron Chorus, modelled in the live Blender session through the MCP like the Razorline kits
+(one scene per asset in a fresh scene of the session, boxes, cylinders, beams, extruded polygons and extruded text; no generator scripts in the repository; master `.blend` plus runtime GLB; the same
+`Surface` / COLOR_0 contract, colours written straight to the `Color` attribute so the colour pitfall below does not apply). Origin on the ground (hanging signs: on their plate), glTF +Z is the face that
+looks at the lane / the driver; the pit wall modules show the lane side to +Z and the hazard band with the sponsor plate to the track. Everything is placed from the lane data by
+`tools/asset_import/tracks/iron_chorus_dress_pit.py`, nothing by hand; the shared helpers are `tools/asset_import/pit_dress.py`. The kit shares the module sizes and origins of the Razorline pit kit so
+both dressings read the same lane data, but it is its own art: flight-case walls, amp-cabinet back walls, truss roofs with PA clusters, skull crests and electric blue / violet screens on anthracite and crimson.
+Emissive parts use cold white, electric blue, violet, red and green, never the shader's amber accent code.
+
+| Asset | Size W x H x D (m) | Triangles | Use |
+| --- | --- | ---: | --- |
+| iron-pit-wall-a | 6.0 x 1.7 x 1.0 | 492 | pit wall, 6 m module: concrete plinth, flight-case body with steel ribs and latches, a lane-side LED strip and cable tray, a red / off-white hazard band and a sponsor plate with chevrons on the track side |
+| iron-pit-wall-b | 6.0 x 3.7 x 1.3 | 724 | the same wall with a catch fence (posts, five wires, braces) and a work lamp on an arm over the lane; every third piece of the road-side wall |
+| iron-pit-wall-c | 6.0 x 1.1 x 0.9 | 180 | low plain wall for the outer side of the lane |
+| iron-pit-wall-nose | 4.0 x 2.1 x 1.0 | 184 | stepped, tapered end piece with hazard blocks and a red beacon where a pit wall meets the racing barrier (tall end at the wall, low end at the barrier) |
+| iron-pit-bay-a / -b / -c | 10.5 x 7.6-9.1 x 8.2 | 7,252 / 6,488 / 6,092 | service bay, 10 m wide, 7 m deep, open front behind a flight-case counter that is also the collision line: an amp-cabinet back wall (twelve cones), a truss roof with corrugated sheets, a red fascia, work lights, PA clusters, corner columns and a lit IRON CHORUS plate. a: tool cabinets, a monitor desk, a tyre rack, a jack, a drum, vent stack and AC units. b: a workbench with a vise and crates, parts shelves, a compressor, a cable reel, a battery cart, an antenna mast with a beacon. c: an engine hoist, a flight-case speaker stack, a loft with a ladder, roof horns and a flag |
+| iron-pit-bay-end | 0.9 x 6.0 x 8.2 | 184 | closing post, divider and roof end of the bay row (used at both ends) |
+| iron-pit-bay-sign-1 ... -10 | 2.9 x 1.6 x 0.2 | 576 ... 1,336 | hanging BAY n plates with extruded, emissive numerals |
+| iron-pit-gantry-entry / -exit | 12.7 x 9.7 x 1.3 | 2,544 / 2,156 | truss gantries over the lane: lattice pylons (the two collision boxes per gantry come from the track data), a lit PIT ENTRY / PIT EXIT sign with red / green triangles and a lamp row, a spot rig and a skull crest with horns |
+| iron-pit-truss-light | 16.2 x 8.7 x 1.0 | 1,480 | overhead service truss from the post of a bay across the lane to a pylon in the pit wall zone (clear height 7.2 m), three work lamps, two PA cabinets and a beacon |
+| iron-pit-crew-platform | 6.6 x 3.5 x 4.5 | 1,116 | the pit wall deck in the pocket between the racing barrier and the lane: canopy, a strategy desk with three monitors, stools, rails, steps, a lit PIT WALL plate on the track side |
+| iron-pit-light-mast | 3.6 x 12.7 x 1.1 | 400 | 12 m floodlight mast with six lamps, a PA cabinet and a beacon |
+| iron-pit-tire-rack, iron-pit-kart-stand, iron-pit-tool-cart, iron-pit-service-rack, iron-pit-screen | see GLBs | 1,188 / 664 / 412 / 704 / 1,604 | apron and yard props: a three-shelf tyre rack, a kart on a service stand, a red tool cart, a flight rack with status LEDs and cables, a two-screen service display |
+| iron-pit-marker-post | 0.3 x 1.2 x 0.3 | 180 | striped delineator with a red lamp |
+| iron-pit-sign-entry / -lane / -merge | 5.6 x 5.9 x 0.5 / 3.4 x 3.0 x 0.5 / 3.4 x 3.0 x 0.5 | 1,932 / 552 / 1,016 | roadside PIT arrow board for the approach, PIT LANE board at the mouth, MERGE board before the tail (arrows point to +x for a lane on the right of the face, to -x for the merge) |
+
+The 32 modules add 46,704 triangles to the repository. The crew are the shared static mechanics of the Razorline kit (`pit-crew-a / -b / -c`), flight cases, banners and speaker towers come from the
+Iron Chorus kit. The lane floor (asphalt, apron, edge lines, centre dashes, bay boxes and numerals up to 10, the timing line) is painted by `circuit_features.pit_lane` from the track data and is not a kit module.
+
 ## Razorline Riot Round 4 pit lane kit (2026-10-09)
 
 29 more original CC0 modules for the **Underground Riot Service Area**, the pit lane beside the start straight, modelled in the live Blender session through the MCP like the earlier Razorline kits

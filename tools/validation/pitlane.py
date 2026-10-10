@@ -115,7 +115,7 @@ def check(track, need):
     need(all(spawns[i + 1]['s'] - spawns[i]['s'] <= 60 for i in range(len(spawns) - 1)), 'pit lane: respawns are more than 60 m apart')
     for r in spawns:
         passed = [c[0] for c in crossings if c[1] <= r['s']]
-        want = passed[-1] if passed else (expected[0] - 2) % len(gates) + 1
+        want = passed[-1] if passed else ((expected[0] - 2) % len(gates) + 1 if expected else 0)
         need(r.get('gate') == want, f'pit lane: respawn {r.get("id")} belongs to gate {r.get("gate")}, the lane has passed gate {want} there')
     need(all(len(w.get('points', [])) >= 2 for w in pit.get('walls', [])) and bool(pit.get('walls')), 'pit lane: walls missing')
     need(all(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1) for o in pit.get('openings', [])), 'pit lane: invalid barrier opening')

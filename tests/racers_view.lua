@@ -92,6 +92,46 @@ local ok,err=pcall(function()
     session.race.drivers[1].finished=false;session.bus=events.new()
     step(2);events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=7});step(1)
     assert(calls.play[#calls.play].clip=="drive_hit","a restarted race listens on its new bus")
+
+    local kira=view.new({1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1)
+    session.race.phase="countdown";session.karts[1].grounded=true;session.karts[1].boost_time=0
+    view.step(kira,session,1/60)
+    assert(calls.play[#calls.play].clip=="start_anticipation" and calls.play[#calls.play].mode=="loop")
+    session.race.phase="racing";session.karts[1].boost_time=1
+    view.step(kira,session,1/60)
+    assert(calls.play[#calls.play].clip=="drive_boost" and calls.play[#calls.play].mode=="once")
+    session.karts[1].grounded=false;view.step(kira,session,1/60)
+    assert(calls.play[#calls.play].clip=="drive_airborne" and calls.play[#calls.play].mode=="loop")
+    session.karts[1].grounded=true;view.step(kira,session,1/60)
+    assert(calls.play[#calls.play].clip=="drive_land" and calls.play[#calls.play].mode=="once")
+    view.reset(kira)
+    session.race.phase="countdown";view.step(kira,session,1/60)
+    assert(calls.play[#calls.play].clip=="start_anticipation","restart preserves the driver's optional clips")
+
+    -- The opt-in development review holds one clip; race events cannot replace it.
+    local build=require "game.core.build_info"
+    local config=build.dev_config
+    local review_ok,review_error=pcall(function()
+        build.dev_config=function(key,default) return key=="racing.review_clip" and "victory" or default end
+        local review=view.new({1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1)
+        local before_review=#calls.play
+        view.step(review,session,1/60);view.step(review,session,1/60)
+        assert(#calls.play==before_review+1 and calls.play[#calls.play].clip=="victory","review clip plays once")
+        assert(calls.play[#calls.play].mode=="once","review preserves normal playback by default")
+        build.dev_config=function(key,default)
+            if key=="racing.review_clip" then return "drive_land" end
+            if key=="racing.review_loop" then return "1" end
+            return default
+        end
+        local loop_review=view.new({1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1)
+        view.step(loop_review,session,1/60)
+        assert(calls.play[#calls.play].clip=="drive_land" and calls.play[#calls.play].mode=="loop","opt-in review repeats short reactions")
+        assert(kira.entries[1].review_clip==nil,"ordinary races have no review override")
+        build.dev_config=function(key,default) return key=="racing.review_clip" and "missing_clip" or default end
+        assert(not pcall(view.new,{1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1),"unknown review clips fail before playback")
+    end)
+    build.dev_config=config
+    assert(review_ok,review_error)
 end)
 for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil

@@ -13,6 +13,7 @@ apron in front of the bays widens `left`). The same polyline is the future AI pi
 """
 import math
 from layout_path import Path
+from pit_data import merge
 
 PIT = dict(id='riot_pit', entry_before=90.0, lane=8.0, offset=26.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=40.0, loop=36.0, south=-103.0, diversion=24.0,
@@ -87,26 +88,6 @@ def centreline(ctx):
     p.arc(-angle, c['merge_radius'], w, (SPEEDS['merge'], SPEEDS['exit']), step=STEP)
     p.mark('exit')
     return p
-
-
-def merge(extent, shift, radius):
-    """Right arc a, straight s, left arc a: lateral shift `shift` (m, positive) over `extent` m of the straight; returns (a, s) by bisection on a."""
-    shift = abs(shift)
-
-    def lateral(a):
-        r = math.radians(a)
-        return 2 * radius * (1 - math.cos(r)), 2 * radius * math.sin(r), math.sin(r), math.cos(r)
-
-    def forward(a):
-        side, along, sin, cos = lateral(a)
-        s = (shift - side) / sin
-        return along + s * cos, s
-    lo, hi = 1.0, 60.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if forward(mid)[0] > extent else (lo, mid)
-    a = (lo + hi) / 2
-    return a, forward(a)[1]
 
 
 def extents(ctx, path):

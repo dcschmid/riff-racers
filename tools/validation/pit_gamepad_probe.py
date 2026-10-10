@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Controller trial of the Razorline Riot PIT LANE: the real Linux joystick path, no scripted controls.
+"""Controller trial of a track's PIT LANE (`./tools/defold pit-gamepad-probe --track <id>`): the real Linux joystick path, no scripted controls.
 
   python3 tools/validation/pit_gamepad_probe.py <dmengine> [--timeout S]
 
 A uinput virtual Xbox pad (tools/validation/virtual_gamepad.py, Defold's real joystick driver and the game's own input preferences: deadzone and curve) is the only input.
 The engine runs game/main/pit_probe.lua in `pad=1` mode (it only places the kart and prints PIT_PAD state lines); this script is the pilot: pure pursuit along the racing line
 to the pit entry, the whole lane and the racing line after the exit, converted into left-stick X and the two triggers at about 25 Hz. It checks what the keyboard-free scripted
-probe checks (the gates 22-23-24-1-2 credited once, one lap, no recovery) plus a bound on wall contacts. A virtual pad is not a human hand and not a physical controller.
+probe checks (the gates the lane crosses credited once, one lap, no recovery) plus a bound on wall contacts. A virtual pad is not a human hand and not a physical controller.
 """
 import json, math, os, re, subprocess, sys, time
 from pathlib import Path
@@ -64,12 +64,18 @@ def main():
     args = sys.argv[1:]
     engine = args.pop(0)
     timeout = int(args.pop(args.index('--timeout') + 1)) if '--timeout' in args else 400
-    track = json.loads((ROOT / 'game/worlds/metal/razorline_riot/track.json').read_text())
+    track_id = engine_args.track_id()
+    track = json.loads((ROOT / ('game/worlds/metal/track.json' if track_id == 'iron_chorus' else f'game/worlds/metal/{track_id}/track.json')).read_text())
     line = line_of_lane(track)
+    sys.path.insert(0, str(ROOT / 'tools/validation'))
+    import pitlane as rules
+    gates = [c[0] for c in rules.lane_crossings(track, track['pitlane'])]
+    expected = '-'.join(str(g) for g in gates)
+    before = str((gates[0] - 2) % len(track['checkpoints']) + 1)
     log = OUTPUT / 'pit-gamepad.log'
     pad = Gamepad()
     try:
-        spec = 'mode=lane,speed=22,pad=1,start=8,timeout=90'
+        spec = f'mode=lane,speed=22,pad=1,start=8,timeout=90,first={gates[0]},last={gates[-1]}'
         command = [engine, '--config=racing.boot_mode=race', f'--config=racing.pit_probe={spec}', '--config=racing.input_debug=1', '--config=physics.max_fixed_timesteps=8',
                    '--config=engine.max_time_step=0.2', '--config=sound.device=null', '--config=engine.webserver_port=8290',
                    '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]
@@ -100,8 +106,8 @@ def main():
         r = dict(item.split('=', 1) for item in line_.split('PIT_PROBE_RESULT ', 1)[1].split() if '=' in item)
     finally:
         pad.close()
-    credited = r['credited'][3:] if r['credited'].startswith('21-') else r['credited']
-    ok = credited.startswith('22-23-24-1-2') and int(r['laps']) == 1 and int(r['recov']) == 0 and int(r['walls']) <= 6
+    credited = r['credited'][len(before) + 1:] if r['credited'].startswith(before + '-') else r['credited']
+    ok = credited.startswith(expected) and int(r['laps']) == 1 and int(r['recov']) == 0 and int(r['walls']) <= 6
     r['pass'] = ok
     (OUTPUT / 'pit-gamepad.json').write_text(json.dumps(r, indent=2) + '\n')
     print(f"PAD {'PASS' if ok else 'FAIL'} credited={r['credited']} laps={r['laps']} recov={r['recov']} walls={r['walls']} maxwall={r['maxwall']} lane_time={r['lane_time']} min_speed={r['min_speed']} time={r['time']}", flush=True)

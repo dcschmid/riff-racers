@@ -7,16 +7,23 @@
       "factory": "#drivers_kira_volt",
       "colors": {
         "accent": [
-          1,
-          0.22,
-          0.035
+          0.015,
+          0.69,
+          0.93
         ]
       },
       "personality": "aggressive",
       "affinity": [
         "rock",
         "metal"
-      ]
+      ],
+      "animated": true,
+      "motion_clips": {
+        "start": "start_anticipation",
+        "boost": "drive_boost",
+        "airborne": "drive_airborne",
+        "land": "drive_land"
+      }
     },
     "jax_riot": {
       "id": "jax_riot",

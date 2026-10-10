@@ -16,7 +16,7 @@ Foundation JSON is editable; matching Lua is generated with `./tools/assets data
 | AI scaling | Prediction, braking, precision, consistency, mistakes, drift, earned boost and route decisions; identical physical limits and nominal target pace across modes | [ai-difficulty.md](ai-difficulty.md) |
 | AI personalities | Jax aggressive, Nova precise, Miles smooth/drift focused, Kira balanced, Ella conservative; one shared driver implementation | [ai-difficulty.md](ai-difficulty.md) |
 | Driving assists | Auto Recovery and Track Guidance independently saved; no progression penalty | [difficulty.md](difficulty.md) |
-| Iron Chorus challenges | Top 3, Backstage Cut, 23300 Riff Score, zero respawns (an automatic off-track reset counts as a respawn), lap below 70 seconds; higher difficulty qualification retained | [challenges.md](challenges.md) |
+| Iron Chorus challenges | Top 3, Backstage Cut, 24200 Riff Score, zero respawns (an automatic off-track reset counts as a respawn), lap below 70 seconds; higher difficulty qualification retained | [challenges.md](challenges.md) |
 | Progression | Fans from completion, placement, style, bonuses and challenges; difficulty increases race earnings | [progression.md](progression.md) |
 | Rewards | Badge, titles, Encore paint and Headliner+ challenge trail; ownership schema supports future content types | [rewards.md](rewards.md) |
 | Save data | Canonical version-2 profile, version-1 migration, backup, pending writes, future-version protection, overall/difficulty records | [progression.md](progression.md) |
@@ -52,11 +52,11 @@ least 2.8 m apart, exceed kart contact diameters, and pass static-road clearance
 The 12-entrant runtime also fits the existing scene/effect budgets and extended shadow
 array. No additional physics engine or unearned boost was introduced.
 
-Fresh isolated player-kart bot laps measured the 1955 m Iron Chorus V4 (real Bullet, 2026-10-08):
-normal 79.02 / 77.98 / 78.00 s (852 Riff Score), expert 66.28 / 63.78 / 63.72 s
-(31138 Riff Score), both with zero respawns. The expert bot completed the Amp Cut on all three laps and the Backstage Cut
-on two. These measurements set Sound Barrier at 70 s (between the normal and the expert bot) and
-Keep the Groove at 23300 points (75 % of the expert score, rounded down to 100). The V3 values (1836 m, 66 s, 22300) are superseded. Rating thresholds are 0/1800/4000/7000/10500 and
+Fresh isolated player-kart bot laps measured the 1949 m Iron Chorus V6 (real Bullet, 2026-10-10, boost cap of 2026-10-09 in force):
+normal 79.13 / 78.13 / 78.25 s (852 Riff Score), expert 69.63 / 68.73 / 68.22 s
+(32331 Riff Score), both with zero respawns. The expert bot completed the Amp Cut on all three laps and the Backstage Cut
+on two. These measurements keep Sound Barrier at 70 s (just above the expert bot) and set
+Keep the Groove at 24200 points (75 % of the expert score, rounded down to 100). The V4 values (1955 m, 63.75 s expert, 23300 points) and the V3 values (1836 m, 66 s, 22300) are superseded. Rating thresholds are 0/1800/4000/7000/10500 and
 include position, style, selected bonuses and a capped track-pace component.
 See `build/evidence/lap-probe.json`; these were bots driving the player kart.
 

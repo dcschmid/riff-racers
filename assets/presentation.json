@@ -57,7 +57,12 @@
  "kira-volt": {
   "category": "drivers",
   "model": "assets/processed/drivers/kira-volt.glb",
-  "factory": "drivers_kira_volt"
+  "factory": "drivers_kira_volt",
+  "material": "/game/render/mika_skinned.material",
+  "skeleton": "assets/processed/drivers/kira-volt.glb",
+  "animation_dir": "assets/processed/drivers/kira-volt-animations",
+  "clips": ["drive_idle", "drive_left", "drive_right", "drive_accel", "drive_brake", "drive_hit", "garage_idle", "victory", "defeat", "stand_idle", "start_anticipation", "drive_boost", "drive_airborne", "drive_land"],
+  "default_animation": "drive_idle"
  },
  "jax-riot": {
   "category": "drivers",

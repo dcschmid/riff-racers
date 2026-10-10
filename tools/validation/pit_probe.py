@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Actual-engine trials of the Razorline Riot PIT LANE (real Bullet ground and walls, gates, laps, recovery).
+"""Actual-engine trials of a track's PIT LANE (real Bullet ground and walls, gates, laps, recovery); `./tools/defold pit-probe --track <id>`.
 
   python3 tools/validation/pit_probe.py <dmengine> [scenario ...] [--timeout S]
 
 Each scenario is one run of the opt-in game/main/pit_probe.lua fixture (racing.pit_probe=<spec>): a scripted pilot drives the lane, the racing line, a
 reversed lane or straight into a wall, and the run reports the gates it was credited, the laps, wall contacts, recovery and where it ended. The
 expectation per scenario is part of this file (the anti-exploit contract: no skipped gate, no double finish, no way through the walls, the lane is
-slower than the racing line). Results are appended to build/evidence/razorline_riot/pit-probe.json. These are scripted bots, not human playtests.
+slower than the racing line). Results are appended to build/evidence/<track>/pit-probe.json (build/evidence for Iron Chorus). These are scripted bots, not human playtests.
+The gates the lane crosses and the lane positions of the wall scenarios are worked out from the track data (`lane_setup`), so one table serves every track.
 """
 import json, os, subprocess, sys, time
 from pathlib import Path
@@ -16,33 +17,60 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 import engine_args
 
 OUTPUT = engine_args.evidence_dir(ROOT)
-CHECKPOINTS = '22-23-24-1-2'           # the gates between the pit entry and the pit exit, in lap order
+TRACK = json.loads((ROOT / ('game/worlds/metal/track.json' if engine_args.track_id() == 'iron_chorus' else f"game/worlds/metal/{engine_args.track_id()}/track.json")).read_text())
+import pitlane as rules
+
+
+def lane_setup(track):
+    """Gates the lane crosses (in lane order) and the lane positions the wall scenarios start from, all derived from the data."""
+    pit = track['pitlane']
+    crossings = rules.lane_crossings(track, pit)
+    gates = [c[0] for c in crossings]
+
+    def gate_at(s):                       # the last gate the lane has passed at arclength s (the gate before the first one when none)
+        passed = [c[0] for c in crossings if c[1] <= s]
+        return passed[-1] if passed else (gates[0] - 2) % len(track['checkpoints']) + 1
+    bays = pit['bays']
+    pocket_s = bays[0]['s'] - 12.0 if engine_args.track_id() == 'iron_chorus' else 130.0
+    recover_s = bays[0]['s'] - 25.0 if engine_args.track_id() == 'iron_chorus' else 150.0
+    bay = 3
+    corner = pit['entry_node'] + 7 if engine_args.track_id() == 'iron_chorus' else 354
+    return dict(gates='-'.join(str(g) for g in gates), first=gates[0], last=gates[-1], pocket_s=pocket_s, pocket_gate=gate_at(pocket_s), garage_bay=bay,
+                garage_gate=gate_at(bays[bay - 1]['s']), corner_node=corner, corner_gate=gate_at(0.0) if engine_args.track_id() != 'iron_chorus' else (gates[0] - 2) % len(track['checkpoints']) + 1,
+                recover_s=recover_s, recover_gate=gate_at(recover_s))
+
+
+SETUP = lane_setup(TRACK)
+CHECKPOINTS = SETUP['gates']           # the gates between the pit entry and the pit exit, in lap order
+FIXTURE = ','.join(f'{k}={SETUP[k]}' for k in ('first', 'last', 'pocket_s', 'pocket_gate', 'garage_bay', 'garage_gate', 'corner_node', 'corner_gate', 'recover_s', 'recover_gate'))
 
 
 def through(r):
-    credited = r['credited'][3:] if r['credited'].startswith('21-') else r['credited']      # a run that starts before gate 21 is credited that gate first
+    before = (SETUP['first'] - 2) % len(TRACK['checkpoints']) + 1
+    credited = r['credited'][len(str(before)) + 1:] if r['credited'].startswith(f'{before}-') else r['credited']      # a run that starts before the first lane gate is credited the gate before it first
     return credited.startswith(CHECKPOINTS) and int(r['laps']) == 1 and int(r['recov']) == 0
 
 
 # name -> (spec, check(result) -> error text or None)
 SCENARIOS = {
-    'lane':      ('mode=lane,speed=22',           lambda r: None if through(r) and int(r['end_lane']) == 0 else 'the lane lap must credit ' + CHECKPOINTS + ' exactly once, without recovery'),
-    'lane_slow': ('mode=lane,speed=14',           lambda r: None if through(r) else 'a slow pass through the lane must credit the same gates'),
-    'noisy':     ('mode=lane,speed=22,noise=.35',  lambda r: None if through(r) and int(r['walls']) <= 8 else 'an imprecise analog driver (steering weave) must still get through the lane'),
-    'main':      ('mode=main,speed=22',           lambda r: None if through(r) else 'the racing line must credit ' + CHECKPOINTS),
-    'late':      ('mode=late,speed=26,start=14',  lambda r: None if through(r) and int(r['walls']) == 0 else 'a late-braking driver on the racing line must not snag the pit entry nose'),
-    'reverse':   ('mode=reverse,speed=12',        lambda r: None if r['credited'] == 'none' and int(r['laps']) == 0 and int(r['passed']) == 0 else 'driving the lane backwards must grant nothing'),
-    'pocket':    ('mode=pocket,speed=20',         lambda r: None if int(r['walls']) >= 1 and int(r['end_lane']) == 1 and int(r['end_road']) == 0 and r['credited'] == 'none' else 'the road-side pit wall must stop a kart that tries to cross into the pocket'),
-    'garage':    ('mode=garage,speed=20',         lambda r: None if int(r['walls']) >= 1 and int(r['end_lane']) == 1 and r['credited'] == 'none' else 'the counter wall of the bay row must stop a kart on the apron'),
-    'corner':    ('mode=corner,speed=22',         lambda r: None if int(r['walls']) >= 1 and int(r['end_road']) == 1 else 'the racing barrier must hold a kart that runs straight on out of the last corner'),
-    'recover':   ('mode=recover,speed=14',        lambda r: None if int(r['recov']) == 1 and int(r['end_lane']) == 1 and int(r['passed']) == 0 else 'a recovery in the lane must return to the lane without credit'),
+    'lane':      (f'mode=lane,speed=22,{FIXTURE}',           lambda r: None if through(r) and int(r['end_lane']) == 0 else 'the lane lap must credit ' + CHECKPOINTS + ' exactly once, without recovery'),
+    'lane_slow': (f'mode=lane,speed=14,{FIXTURE}',           lambda r: None if through(r) else 'a slow pass through the lane must credit the same gates'),
+    'noisy':     (f'mode=lane,speed=22,noise=.35,{FIXTURE}',  lambda r: None if through(r) and int(r['walls']) <= 8 else 'an imprecise analog driver (steering weave) must still get through the lane'),
+    'main':      (f'mode=main,speed=22,{FIXTURE}',           lambda r: None if through(r) else 'the racing line must credit ' + CHECKPOINTS),
+    'late':      (f'mode=late,speed=26,start=14,{FIXTURE}',  lambda r: None if through(r) and int(r['walls']) == 0 else 'a late-braking driver on the racing line must not snag the pit entry nose'),
+    'reverse':   (f'mode=reverse,speed=12,{FIXTURE}',        lambda r: None if r['credited'] == 'none' and int(r['laps']) == 0 and int(r['passed']) == 0 else 'driving the lane backwards must grant nothing'),
+    'pocket':    (f'mode=pocket,speed=20,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_lane']) == 1 and int(r['end_road']) == 0 and r['credited'] == 'none' else 'the road-side pit wall must stop a kart that tries to cross into the pocket'),
+    'garage':    (f'mode=garage,speed=20,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_lane']) == 1 and r['credited'] == 'none' else 'the counter wall of the bay row must stop a kart on the apron'),
+    'corner':    (f'mode=corner,speed=22,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_road']) == 1 else 'the racing barrier must hold a kart that runs straight on out of the last corner'),
+    'convoy':     (f'mode=convoy,karts=4,speed=16,{FIXTURE}', lambda r: None if r.get('arrived') == r.get('karts') and int(r['recov_all']) == 0 and float(r['in_lane']) >= 8.0 and int(r['contacts']) <= 6 and through(r) else 'four AI karts must drive the whole lane one behind the other (AI pit line), every one inside the lane for >= 8 s, none recovered, at most 6 kart contacts, kart 1 credits the lane gates once'),
+    'recover':   (f'mode=recover,speed=14,{FIXTURE}',        lambda r: None if int(r['recov']) == 1 and int(r['end_lane']) == 1 and int(r['passed']) == 0 else 'a recovery in the lane must return to the lane without credit'),
 }
 
 
 def run(engine, name, spec, timeout, port):
     log = OUTPUT / f'pit-{name}.log'
     command = [engine, '--config=racing.boot_mode=race', f'--config=racing.pit_probe={spec}', '--config=physics.max_fixed_timesteps=8',
-               '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
+               '--config=engine.max_time_step=0.2', *(['--config=racing.autoplay=1'] if 'mode=convoy' in spec else []), '--config=sound.device=null', f'--config=engine.webserver_port={port}',
                '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]
     with log.open('w') as stream:
         process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, env={**os.environ, 'LP_NUM_THREADS': os.environ.get('LP_NUM_THREADS', '2')})
@@ -74,7 +102,8 @@ def main():
         r['pass'] = error is None
         results[name] = r
         print(f"PIT {'PASS' if error is None else 'FAIL'} {name:10s} credited={r['credited']} laps={r['laps']} recov={r['recov']} walls={r['walls']} maxwall={r['maxwall']} "
-              f"lane_time={r['lane_time']} end_lane={r['end_lane']} end_road={r['end_road']} min_speed={r['min_speed']} time={r['time']} {error or ''}", flush=True)
+              f"lane_time={r['lane_time']} end_lane={r['end_lane']} end_road={r['end_road']} min_speed={r['min_speed']} time={r['time']}"
+              f"{' arrived=' + r['arrived'] + '/' + r['karts'] + ' contacts=' + r['contacts'] + ' recov_all=' + r['recov_all'] + ' in_lane=' + r['in_lane'] if 'arrived' in r else ''} {error or ''}", flush=True)
         if error: failures.append(name)
     # The lane must be clearly slower than the racing line over the same gates (same pilot, same speed cap).
     if 'lane' in results and 'main' in results:
@@ -82,7 +111,7 @@ def main():
         loss = lane - main
         ok = lane > 0 and main > 0 and 3.0 <= loss <= 14.0
         results['lane_vs_main'] = dict(lane=lane, main=main, loss=round(loss, 2), passed=ok)
-        print(f"PIT {'PASS' if ok else 'FAIL'} lane_vs_main lane {lane:.2f} s, racing line {main:.2f} s over gates 22 -> 2: the lane loses {loss:.2f} s (expected 3-14 s)", flush=True)
+        print(f"PIT {'PASS' if ok else 'FAIL'} lane_vs_main lane {lane:.2f} s, racing line {main:.2f} s over gates {SETUP['first']} -> {SETUP['last']}: the lane loses {loss:.2f} s (expected 3-14 s)", flush=True)
         if not ok: failures.append('lane_vs_main')
     path = OUTPUT / 'pit-probe.json'
     merged = json.loads(path.read_text()) if path.is_file() else {}

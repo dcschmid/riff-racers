@@ -1,17 +1,19 @@
 # Iron Chorus / Metal Circuit
 
-A 1.96 km heavy-metal festival circuit, with 3–7 laps and 5–12 racers selected by difficulty, laid out as a ring around one central landmark: the
-**Main Stage** at the end of the start straight. Racers compete over 370 racing-line nodes and 17 ordered
+A 1.95 km heavy-metal festival circuit, with 3–7 laps and 5–12 racers selected by difficulty, laid out as a ring around one central landmark: the
+**Main Stage** at the end of the start straight. Racers compete over 368 racing-line nodes and 18 ordered
 checkpoints through seven named sections that all circle the stage, so the LED wall, the horned skull and the flame towers
 stay in view from almost everywhere. The look is *Premium Stylized Low-Poly Anime Racing* in bright daylight: red, orange
 and anthracite with electric blue and violet accents, a bright sky, large readable shapes and a road that always separates
 from its background.
 
 The lap geometry is authored in `tools/asset_import/tracks/iron_chorus.py` (layout, gates, pads, ramps, hazards, shortcuts)
-and `tools/asset_import/tracks/iron_chorus_dress.py` (scenery and ambient life). `track.json` / `life.json` are their
+and `tools/asset_import/tracks/iron_chorus_dress.py` (scenery and ambient life). The Festival Service Lane (pit lane) is data in
+`tools/asset_import/tracks/iron_chorus_pit.py` and dressing in `iron_chorus_dress_pit.py`. `track.json` / `life.json` are their
 checked-in output; never hand-edit generated arrays (see "Authoring").
 
-> **FINAL / FROZEN BENCHMARK TRACK (V5, 2026-10-08).** Iron Chorus is the quality bar for the other four tracks. The layout, sections, Main
+> **FINAL / FROZEN BENCHMARK TRACK (V6, 2026-10-10).** Iron Chorus is the quality bar for the other four tracks. V6 re-aligned the racing line with
+> the concept card and added the pit lane (see "Layout V6" and "Festival Service Lane"); the layout, sections, Main
 > Stage, amp canyon, forge, backstage, elevations, crowd and art direction are final. Change it only for a real bug, collision fault, AI or
 > gameplay problem, regression, balance or performance problem or technical incompatibility, never for another look pass. After such a fix
 > run `./tools/validate`, `./tools/defold smoke` and `lap-probe`; a layout change also raises `record_layout` (see below). What the other
@@ -36,19 +38,76 @@ FINAL SPRINT. Section names appear briefly in the HUD when the player enters the
 
 | # | Section | Nodes | Length | Peak height | Character |
 | --- | --- | --- | ---: | ---: | --- |
-| 1 | FESTIVAL ARENA | 1-49 | 273 m | 0 m | 160 m start straight between tall packed stands, banners, light masts and flame towers, straight at the Main Stage, then a wide left sweep (R44) in front of its LED wall; fan pit, boost pad |
-| 2 | AMP CANYON | 50-111 | 309 m | 0 m | West bank: amp hairpin (R28), a big rhythmic S (R34, drift) between walls of giant amplifiers, **Amp Cut** corridor through the S, alternating pulse lanes; the canyon exit runs north **under** the guitar deck |
-| 3 | GUITAR BRIDGE | 112-230 | 639 m | 13 m | NW corner: 40 m run-up, then the **loading spiral** (R30, 280 degrees, +9 m) winds around the guitar body and crosses **over** the canyon exit; flat body (40 m), 100 m neck that rises 2.5 m (strings and frets on the road), flat headstock with fire pads, a long high run east, then a curving descent on piers |
-| 4 | STEELWORKS | 231-267 | 198 m | 0 m | East edge: two presses, the slag belt, a forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava |
-| 5 | BACKSTAGE | 268-306 | 185 m | 0 m | A loop around the crew compound (containers, flight cases, banners); **Backstage Cut** corridor with a crate slalom through the backstage hall |
-| 6 | SPEAKER JUMP | 307-348 | 235 m | 4 m | South edge: corner, climb to a plateau, jump arch, two ramps between speaker monoliths with fire jets, long landing deck between stands |
-| 7 | MAIN STAGE FINALE | 349-364 | 80 m | 0 m | The closing sweep (R50) back onto the start straight, stands on both sides |
-| 0 | START GRID | 365-370 | 36 m | 0 m | Grid in front of the stands, the Main Stage ahead |
+| 1 | FESTIVAL ARENA | 1-53 | 292 m | 0 m | 164 m start straight between tall packed stands, banners, light masts and flame towers, straight at the Main Stage, then a wide left sweep (R42, 165 degrees) in front of its LED wall; fan pit, boost pad |
+| 2 | AMP CANYON | 54-124 | 363 m | 0 m | West bank: the amp hairpin (R32, 174 degrees) out of the sweep, a 70 m run north, a big rhythmic S (R31, drift) between walls of giant amplifiers, **Amp Cut** corridor through the S, alternating pulse lanes; the canyon exit runs north **under** the guitar deck |
+| 3 | GUITAR BRIDGE | 125-223 | 524 m | 13 m | NW corner: 32 m run-up, then the **loading spiral** (R27, 280 degrees, +9 m) winds around the guitar body and crosses **over** the canyon exit; flat body (40 m), 100 m neck that rises 2.5 m (strings and frets on the road), flat headstock with fire pads, then a descent on piers (two bends and the north-east corner) |
+| 4 | STEELWORKS | 224-259 | 194 m | 0 m | The long diagonal south-west across the infield: two press rows, the slag belt, the forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava |
+| 5 | BACKSTAGE | 260-304 | 225 m | 0 m | A left turn at the centre of the map (R26), then a loop around the crew compound (containers, flight cases, banners); **Backstage Cut** corridor with a crate slalom through the backstage hall |
+| 6 | SPEAKER JUMP | 305-345 | 232 m | 4 m | The outer sweep (R30), the long diagonal back south-west, a climb to a plateau, jump arch, two ramps between speaker monoliths with fire jets, long landing deck between stands; the pit lane leaves the road here |
+| 7 | MAIN STAGE FINALE | 346-362 | 83 m | 0 m | The U-turn at the bottom of the map (R35) and the closing sweep (R50) back onto the start straight, stands on both sides |
+| 0 | START GRID | 363-368 | 36 m | 0 m | Grid in front of the stands, the Main Stage ahead |
 
 The lap closes at ground level (finish at y = 0, steepest grade 11.5 %). Exactly one place has overlapping roads in plan view: the
 Guitar Bridge overpass (see below), declared in `track.crossings`; everywhere else the validator rejects overlaps. The road is 16-18 m
-wide with 4 m shoulders and walls; the corridors are 6.0-6.4 m. The ring spans about 490 x 520 m. The placed landmarks, animated life entries, respawns and chunks are generated from the spec
+wide with 4 m shoulders and walls; the corridors are 6.0-6.4 m. The ring spans about 390 x 520 m. The placed landmarks, animated life entries, respawns and chunks are generated from the spec
 (`python3 tools/asset_import/layout.py` prints the counts).
+
+## Layout V6 (2026-10-10)
+
+The racing line is aligned with the track map of the Iron Chorus concept card (reference: the minimap, top right of the card, markers 1 Start / Arena,
+2 Amp Canyon, 3 Guitar Bridge, 4 Steelworks / presses, 5 Backstage (shortcut), 6 Speaker Jump, 7 Finale / Main Stage; target lap 1:00-1:30).
+
+**Audit of V5.** Section order and direction were right (arena, canyon, guitar, steelworks, backstage, jump, finale, clockwise on the plan), the shape was
+not: V5 was a rounded rectangle of 492 x 520 m. The map is an angular figure with a long diagonal across the infield on both sides of the stage, a
+hairpin at the west bank and a return leg back onto the start straight. Digitised reference vertices (51 + 13, scale 0.527 m/px, 0 = finish line) lie
+on average 55 m from the V5 centre line (median 53 m).
+
+**What V6 does.** Only the *connecting* geometry between the feature kernels changed: `LAYOUT` in `iron_chorus.py` (straight, sweep, hairpin, run,
+descent, corner, left, outer, finale) was fitted against the digitised map (Powell fits with penalties for lap length, road clearance, the stage footprint,
+stand clearance and grade), and the closure solver closes the ring with three free values (east run, south run, closing angle). The kernels are untouched: the
+loading spiral and overpass, the neck and headstock, the Amp Cut S, the forge twist and presses, the Backstage loop and crates, the Speaker Jump ramps. The
+lap is 1949 m (V5: 1955), ring about 390 x 520 m, steepest grade 11.5 %, one declared crossing. The digitised reference vertices now lie on average 31 m
+(median 27 m, worst single vertex 94 m) from the centre line; order, direction, the diagonals and the return leg follow the map. The minimap is a schematic, so this is an
+approximation measure, not a survey.
+
+**Deviations that stay, and why.**
+- *Hero kernels keep their size.* The guitar model is 182 m long (body 40, neck 100, headstock 24 m), the jump needs its 54 m climb, 20 m flat, 12 m ramp, 30 m landing
+  strip and 52 m descent (grade limit 12 %), the overpass needs 8 m of clearance, and the twist and the Backstage loop keep their radii. The map shows these only
+  schematically; the gameplay-bearing metres win over the picture.
+- *Scale.* The minimap has no scale. 0.527 m/px gives the 1.95 km that the kart (maximum speed 25 m/s) needs for the 1:10-1:20 normal lap; the bands 1:00-1:30 are 1500-2250 m.
+- *Clearances.* Roads stay apart by the same clearance rules as before (the validator rejects overlaps except the declared overpass), and the Main Stage and the
+  stands keep their footprint; where the schematic map puts roads nearer than that they are pushed apart (the worst single vertex is 94 m off).
+- *Marker 5* (the Backstage shortcut) stays a real corridor through the crew compound with the crate slalom; it is not a second road beside the main one.
+
+Everything else that is frozen stays: Main Stage, crowd and stands, the overpass, the Speaker Jump hero moment, the Backstage shortcut (narrower, harder, a little faster),
+the art direction and all other tracks.
+
+## Festival Service Lane (pit lane, 2026-10-10)
+
+Infrastructure for later pit stops; **no pit-stop mechanics, speed limit or AI use yet.** Data: `iron_chorus_pit.py` (`PIT`, `SPEEDS`), shared builder
+`tools/asset_import/pit_data.py`, runtime `game/core/track/pitlane.lua` (generic, shared with Razorline Riot), dressing `iron_chorus_dress_pit.py`.
+
+- **Entry.** The lane leaves the racing line on the ground, 2 nodes after the Speaker Jump landing deck has come down (node 347, x 47.6 z -81.2), before the finale U-turn.
+  The mouth is flared; an entry board stands in the pocket behind the fork facing the oncoming road, a `PIT LANE` board at the mouth, the `PIT ENTRY` gantry on
+  `pit_speed_start` and marker posts along the flare.
+- **Route.** It runs around the *outside* of the finale U-turn and up the west side of the start straight and never crosses the racing line. It is 276 m long and 8 m wide
+  (the straight is 18 m); the racing line it replaces is 219 m, so the lane is 1.26 times as long and can never be the shortcut (`PIT['min_ratio']` 1.1, validator rule).
+  A 0.9 m pit wall with a barrier separates it from the road.
+- **Bays.** Ten service bays (`pit_bay_01` ... `pit_bay_10`, pitch 10 m, 6 x 3.8 m stop zones, a 5.2 m apron, garages 10 x 5.2 m) on the outer (west) side, numbered on the
+  asphalt and on signs. Bay 1 sits at z -61, bay 10 at z 29, on the lane axis x -27.2. Modular kit: `iron-pit-*` assets (32 GLBs, see `assets/blender/metal/README.md`).
+- **Merge.** After the bay row and an 8 m merge gap a 62 m merge eases the lane into the left edge of the start straight before the arena sweep (`pit_merge`, `pit_exit`, node 18);
+  the `PIT EXIT` gantry stands on `pit_speed_end` and a `MERGE` board before the tail.
+- **Hooks (`track.pitlane.markers`, `track.pitlane.bays`, `track.pitlane.ai_route`; nothing reads them yet).** Brief name -> data: `PIT_ENTRY` = `pit_entry` (s 0), `PIT_SPEED_LIMIT_START` = `pit_speed_start`
+  (under the entry gantry), `PIT_LANE_BEGIN` = `pit_lane_begin`, `PIT_STALL_01..10` = `pit_bay_01..10` (ten stalls built; the bay count is `PIT['bays']` and the generator
+  raises if the loop no longer fits before the bay row, a count of 12 was not tried), `SERVICE_POINT` = per bay the `lane` point beside the stop and its `zone` (6 x 3.8 m) and `garage` box, `PIT_LANE_END` = `pit_lane_end`,
+  `PIT_SPEED_LIMIT_END` = `pit_speed_end` (under the exit gantry), `PIT_MERGE` = `pit_merge`, `PIT_EXIT` = `pit_exit`; `pit_timing` is the finish line seen from the lane.
+  The AI pit line is `pitlane.ai_route` (authored speeds 19 / 15 / 12.5 / 16 / 21 m/s); the race AI does not use it (only the `lap-probe` profile `pit:<laps>` and the `convoy` pit probe do); 8 pit respawns.
+- **Checkpoints.** The lane is a second way through the same gates (`18 -> 1 -> 2`): the gates it crosses carry a lateral `span` (`gate_1` and `gate_18` are wider than their road), there is
+  no second finish line and no way to count a lap twice. Respawns inside the lane belong to the gate before them and grant nothing.
+- **Collision.** Closed walls on both sides, with the entry and the merge as the only openings (`track_mouths` seals the barrier on both sides of the openings); lane
+  respawns and the barrier flood-fill in `tests/test_containment.py` prove no way in or out.
+- **Dressing.** The main grandstand stays on the east side; the stand behind the pit wall is staggered (`pit_back_stand`) where the lane intrudes; crew, tool carts, tyre racks, screens, masts and gantries
+  are kit instances (platforms at bays 1, 3, 5 and 9). Emissive parts keep the Surface alpha codes.
 
 ## Gameplay features
 
@@ -164,8 +223,24 @@ Measured with calibrated bots built from the same AI module (pure-Lua harness fo
 probe). They are proxies for skill, **not human playtests**; no human handling or comfort test was possible in the authoring
 environment. See `docs/verification.md` for the recorded numbers and evidence.
 
-Real-engine lap probe on **V4 (1955 m, overpass layout)**, `./tools/defold lap-probe` (Bullet ground, ramps, walls, crates, presses;
-three laps each, the other karts parked), 2026-10-08. "Flying lap" is the mean of laps 2 and 3 (lap 1 includes the standing start).
+Real-engine lap probe on **V6 (1949 m, re-aligned layout, with the pit lane)**, `./tools/defold lap-probe --track iron_chorus` (Bullet ground, ramps, walls, crates, presses;
+three laps each, the other karts parked), 2026-10-10. "Flying lap" is the mean of laps 2 and 3 (lap 1 includes the standing start). Same bots as V4/V5; the expert bot
+runs with the boost cap of 2026-10-09 (see the calibration update above), which is why its time is not comparable with the V4 table below.
+
+| Profile (bot) | Flying lap | Laps | Target band | Notes |
+| --- | ---: | --- | --- | --- |
+| **Novice** (slow, no shortcuts, no drift) | 85.83 s | 86.72 / 85.82 / 85.83 | beginner 1:20-1:30 | main line only, no accidental Backstage entry, no recovery |
+| **Normal** (no shortcuts, no drift) | 78.19 s | 79.13 / 78.13 / 78.25 | normal 1:10-1:20 | Riff 852, no accidental Backstage entry |
+| **Amp Cut** only | 76.34 s | 77.42 / 76.37 / 76.32 | -1.85 s against Normal | 3/3 clean runs |
+| **Backstage Cut** only | 75.74 s | 76.78 / 75.75 / 75.73 | -2.45 s against Normal | 3/3 clean runs through the crate slalom; the larger saving of the two |
+| **Sloppy Backstage** (steering .9, look-ahead 3, speed 1.7) | 84.40 s | 85.55 / 84.42 / 84.38 | +6.2 s against Normal | never lines up with the corridor mouth, drives the main line too fast, no crate hit, no recovery (V5 entered the corridor and was reset five times) |
+| **Expert** (both shortcuts, drifts every flagged sweeper, Groove 100) | 68.48 s | 69.63 / 68.73 / 68.22 | proxy band 65-72 s (the boost-capped expert); the older "very good" 0:58-1:08 is 0.5 s away | 24 drifts, 15 boosts, 3 landings, Riff Score 32331; Amp Cut 3/3, Backstage Cut 2/3 clean (one hit on crate 2) |
+| **Pit lap** (`pit:010`: the normal bot takes the pit lane on lap 2) | laps 79.13 / 83.37 / 80.23 | | lane costs about 7 s in total | lap 2 is +5.2 s and lap 3 +2.0 s against Normal, because the finish line is crossed inside the lane; 0 recoveries, 0 wall hits, 3 laps counted |
+
+No profile needed a recovery and none hit a press. The sloppy Backstage run in V6 does not reproduce the V5 failure (it never enters the corridor), so the
+crates are only evidenced by the expert's one hit on crate 2 and by the geometry tests; the clean corridor stays the harder, riskier line.
+
+Historical: real-engine lap probe on **V4 (1955 m, overpass layout)**, 2026-10-08.
 
 | Profile (bot) | Flying lap | Laps | Target band | Notes |
 | --- | ---: | --- | --- | --- |
@@ -189,9 +264,9 @@ expensive for a bot that cannot steer out of it. A human steers 1.3 m into the f
 red, stand 14 m apart and leave a 4 m lane. The Amp Cut is the smaller, wider second risk/reward line. The V3 table (1836 m, normal 73.2 s,
 expert 59.0 s, sloppy Backstage 75.5 s) is superseded by the V4 numbers above.
 
-Calibration derived from the V4 runs (`game/content/foundation/tracks.json`): Sound Barrier (best lap below 70 s), Keep the
-Groove 23300 Riff Score (75 % of the 31138 measured by the expert bot over three laps, rounded down to 100), pace target
-76 s. These are bot measurements; **no human playtest was possible**, so human comfort, the learnability of the presses and
+Calibration derived from the V6 runs (`game/content/foundation/tracks.json`, `record_layout` 5): Sound Barrier (best lap below 70 s; the expert bot is at 68.5 s, so it needs clean
+shortcuts and drifting), Keep the Groove 24200 Riff Score (75 % of the 32331 measured by the expert bot over three laps, rounded down to 100), pace target
+76 s, lap bands novice 78-92, normal 70-80, expert 65-72 s (unchanged). These are bot measurements; **no human playtest was possible**, so human comfort, the learnability of the presses and
 the crate slalom and the real beginner time remain to be confirmed by playtesting.
 
 ## Authoring
@@ -243,6 +318,27 @@ representative of a GPU, so the table lists structural counters rather than mill
   vertices at several nodes and made the software-rendered probes noticeably slower; the lite stand variant cut the circuit to
   1.06 M triangles. Material changes: one `Surface` material for every chunk and kit asset, so there is no material switching
   beyond the sky and HUD.
+
+**V6 (2026-10-10, 1949 m layout with the pit lane).** Same method (`racing.profile_dump=1`, software GL, autoplay field of 12 racers, so the HUD and twelve karts are in
+every number; the camera has driven on 100-150 m by the time the four frames are dumped, so a value describes the stretch around its node, not one frame):
+
+| Review node | Area | Draw calls (min-max of 4 frames) | Sim |
+| ---: | --- | ---: | ---: |
+| 1 | Grid and start straight | 116-180 | 5.1 ms |
+| 25 | Arena, stands | 50-73 | 4.3 ms |
+| 90 | Amp Canyon S | 50-161 | 4.9 ms |
+| 160 | Overpass | 119-127 | 5.4 ms |
+| 200 | Guitar neck | 140-155 | 4.6 ms |
+| 240 | Forge | 90-99 | 5.9 ms |
+| 285 | Backstage | 73-77 | 4.9 ms |
+| 322 | Speaker Jump | 47-70 | 4.0 ms |
+| 352 | Finale | 130-155 | 4.2 ms |
+| pit lane 20 / 100 / 180 m | Entry / lane / bays | 123-200 / 124-133 / 168-174 | 4.1 / 4.0 / 4.9 ms |
+
+- Peak 200 draw calls (pit entry with the finale chunk, the arena stands and twelve karts in view), median 56-172; 1572 game objects; 866-898 MB process memory in the debug engine, Lua heap 9-11 MB.
+- Triangles 1.494 M (V5 1.392 M, +7 %): 15 node chunks (largest 316k, the arena chunk with the pit-side stands and bays; the finale chunk 247k), ground and four far quadrants 10.9k.
+- Collision: 1108 static colliders (V5 1015) plus 12 karts = 1120 live objects (`rmtp_CollisionObjectBullet3D` reads 2240 = two fixed steps), budget 1400, engine cap 1536. The lane adds the pit walls, the bay counters and the mouth seals.
+- Model components 229 of 256 (111 animated entries + 20 chunks + 98 reserved), unchanged. Not measured: a GPU frame time (software rasteriser only).
 
 ## V5 final polish (2026-10-08)
 

@@ -1,0 +1,14 @@
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_idle.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_left.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_right.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_accel.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_brake.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_hit.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/garage_idle.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/victory.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/defeat.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/stand_idle.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/start_anticipation.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_boost.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_airborne.glb" }
+animations { animation: "/assets/processed/drivers/kira-volt-animations/drive_land.glb" }

@@ -1,18 +1,21 @@
-"""IRON CHORUS: Heavy-Metal festival x steelworks x arcade arena, a ring around the Main Stage (about 1.8 km, ~74 s).
+"""IRON CHORUS: Heavy-Metal festival x steelworks x arcade arena, a ring around the Main Stage (about 1.96 km, ~78 s).
 
-The Main Stage stands at the end of the start straight and every section circles it: ARENA (start straight, left sweep under
-the LED wall) -> AMP CANYON (west bank: hairpin, big S, Amp Cut) -> GUITAR BRIDGE (behind the stage: loading ramp, body, rising
-neck, headstock, curving descent) -> STEELWORKS (east edge: presses, slag belt, forge twist) -> BACKSTAGE (loop around the crew
-compound, Backstage Cut with crate obstacles) -> SPEAKER JUMP (south edge: twin ramps on a plateau) -> MAIN STAGE FINALE (sweep
-back onto the start straight in front of the stands).
+The lap follows the track map of the Iron Chorus concept card (docs/worlds/iron-chorus.md, "Layout V6"): the Main Stage stands at the end of the start
+straight and every section circles it. ARENA (start straight, left sweep under the LED wall) -> AMP CANYON (west bank: amp hairpin, a long run north,
+the big S with the Amp Cut) -> GUITAR BRIDGE (north-west: loading spiral over the canyon exit, then body, neck and headstock run east along the top, a
+curving descent on piers around the north-east corner) -> STEELWORKS (a long diagonal south-west across the infield: presses, slag belt, forge twist) ->
+BACKSTAGE (left turn at the centre, loop around the crew compound with the Backstage Cut) -> SPEAKER JUMP (an outer sweep and the long diagonal
+back to the south-west, twin ramps on a plateau) -> MAIN STAGE FINALE (the U-turn at the bottom onto the start straight in front of the stands).
 """
 import math
 from layout_path import Path as Line
+import pit_data
+from tracks import iron_chorus_pit
 
 META = dict(id='iron_chorus', world_id='metal', laps=3, max_grid_size=12, width=16, shoulder=4)
 SECTIONS = {
     'arena': ('FESTIVAL ARENA', 'Packed stands, flame towers and the LED wall of the Main Stage'),
-    'canyon': ('AMP CANYON', 'A hairpin and a big S between towering amplifier walls'),
+    'canyon': ('AMP CANYON', 'A hairpin, a fast run and a big S between towering amplifier walls'),
     'guitar': ('GUITAR BRIDGE', 'Climb over the giant guitar and race along its neck'),
     'forge': ('STEELWORKS', 'Forge presses, conveyor lanes and a technical twist'),
     'backstage': ('BACKSTAGE', 'A loop around the crew compound and a crate-slalom shortcut through it'),
@@ -20,43 +23,63 @@ SECTIONS = {
     'finale': ('MAIN STAGE FINALE', 'The closing sweep back onto the Main Stage straight'),
     'pit': ('START GRID', 'Grid in front of the Main Stage'),
 }
-LOOP_R = 30.0                                   # radius of the loading spiral around the guitar body
-ARENA_RUN = 104.0                                # second half of the start straight (the first 56 m lead from the grid)
+LOOP_R = 27.0                                   # radius of the loading spiral around the guitar body
 PIT_RUN = 42.0                                  # run from the finale sweep to the finish line
-RUN_UP = 40.0                                   # north run-up before the loading spiral (the canyon exit it later crosses)
+RUN_UP = 32.0                                   # run-up before the loading spiral (the canyon exit it later crosses)
+# Connecting geometry between the feature kernels, fitted to the track map of the concept card (angles in degrees, + right; lengths and radii in m).
+# The kernels themselves (spiral, S, twist, bulge, ramps) are written out in build(); a retune of this table moves the whole ring and the closure
+# solver re-closes it with the three free lengths/angle in GUESS.
+LAYOUT = dict(straight=108.0, sweep=165.0, lead=20.0, hairpin=174.3, run=70.2, descent=37.3, bend=21.0, corner=118.1, corner_r=30.0, left=75.9,
+              left_r=26.0, outer=104.2, outer_r=30.0, finale=100.0, finale_r=34.9, finale_run=0.0)
 START = (0.0, 0.0, 0.0)
-GUESS = (60.0, 40.0, 0.0)
-BOUNDS = [(0, 400), (0, 300), (-60, 60)]
+GUESS = (10.0, 10.0, -65.7)
+BOUNDS = [(0, 300), (0, 300), (-90, 90)]
+
+
+def descent(p, total=13.0):
+    """The guitar leaves the headstock (13 m) in a straight, an S on piers and the north-east corner; one constant grade (about 7 %)."""
+    pieces = [('straight', LAYOUT['descent'] * .22), ('arc', -LAYOUT['bend'], 90, 'bend'), ('straight', LAYOUT['descent'] * .12), ('arc', LAYOUT['bend'], 90, 'bend'), ('straight', LAYOUT['descent'] * .46),
+              ('arc', LAYOUT['corner'], LAYOUT['corner_r'], 'corner')]
+    lengths = [piece[1] if piece[0] == 'straight' else math.radians(abs(piece[1])) * piece[2] for piece in pieces]
+    fall, run = 0.0, sum(lengths)
+    for k, (piece, length) in enumerate(zip(pieces, lengths)):
+        drop = -(total - fall) if k == len(pieces) - 1 else -round(total * length / run, 3)
+        fall -= drop
+        if piece[0] == 'straight':
+            p.straight(length, 16, 24, rise=drop)
+        elif piece[3] == 'bend':
+            p.arc(piece[1], piece[2], 16, 23, rise=drop, drift=True)
+        else:
+            p.arc(piece[1], piece[2], 16, 22, rise=drop, drift=True)
 
 
 def build(free):
-    east_run, forge_run, closing = free
-    run_up = RUN_UP
+    east_run, south_run, closing = free
     p = Line(0, 0, 0, 'arena', elevation=True)
     p.start(width=18, speed=24)                                    # node 1: the finish line, heading north at the Main Stage
     # FESTIVAL ARENA: the long straight toward the Main Stage, then a wide left sweep in front of its LED wall.
     p.straight(56, 18, 24)
     p.mark('arena_mid')
-    p.straight(ARENA_RUN, (18, 16), 24)
-    p.arc(-140, 44, 16, 19, drift=True)                                        # sweep under the stage, heading south-west
+    p.straight(LAYOUT['straight'], (18, 16), 24)                                   # second half of the start straight (the first 56 m lead from the grid)
+    p.arc(-LAYOUT['sweep'], 42, 16, 19, drift=True)                                        # sweep under the stage, heading south-west
     p.mark('arena_end')
-    # AMP CANYON (west of the start straight): hairpin out of the sweep, then a big rhythmic S north between the amp walls
-    # (the Amp Cut corridor cuts straight through the S).
-    p.straight(30, (16, 14), (21, 24), section='canyon')
+    # AMP CANYON (west bank): the amp hairpin out of the sweep, a fast run north between the amp walls, then the big rhythmic S
+    # (the Amp Cut corridor cuts straight through it).
+    p.straight(LAYOUT['lead'], (16, 14), (21, 24), section='canyon')
     p.mark('canyon_start')
-    p.arc(150, 28, 14, 19, drift=True)                                         # amp hairpin, heading north-north-east
-    p.straight(10, 14, 22)
+    p.arc(LAYOUT['hairpin'], 32, 14, 19, drift=True)                                         # amp hairpin, heading north
+    p.straight(LAYOUT['run'], 14, 24)
     p.mark('cut_a_entry')
-    p.arc(-70, 34, 14, 20, drift=True)
-    p.arc(140, 34, 14, 20, drift=True)
-    p.arc(-70, 34, 14, 20, drift=True)
+    p.arc(-70, 31, 14, 20, drift=True)
+    p.arc(140, 31, 14, 20, drift=True)
+    p.arc(-70, 31, 14, 20, drift=True)
     p.mark('cut_a_exit')
-    p.straight(30, 14, 24)
+    p.straight(24, 14, 24)
     p.mark('canyon_end')
-    # GUITAR BRIDGE: the canyon exit runs north on the ground, then the road winds up the loading spiral around the guitar body
-    # and comes back east over its own canyon exit (the overpass), runs the flat body, the rising neck and the headstock, then
-    # curves down on piers into the steelworks.
-    p.straight(run_up, 16, 24, section='guitar')                               # fast run-up north, later passed over
+    # GUITAR BRIDGE: the canyon exit runs north on the ground, then the road winds up the loading spiral around the guitar body and comes back
+    # over its own canyon exit (the overpass), runs east along the flat body, the rising neck and the headstock, then curves down on piers
+    # around the north-east corner into the steelworks.
+    p.straight(RUN_UP, 16, 24, section='guitar')                               # fast run-up north, later passed over
     p.mark('guitar_start')
     p.arc(-280, LOOP_R, 16, 22, rise=9.0, ease='smooth', drift=True)               # loading spiral, climbing around the guitar body
     p.mark('spiral_end')
@@ -69,45 +92,49 @@ def build(free):
     p.straight(100, 16, 24, rise=2.5, ease='smooth')                           # the neck rises, strings and frets on the road
     p.mark('headstock')
     p.straight(24, 16, 24)                                                     # flat headstock crest with the fire pads
-    p.straight(east_run, 16, 24, rise=-3.2)
-    p.arc(45, 60, 16, 24, rise=-3.0, ease='smooth', drift=True)
-    p.straight(60, 16, 24, rise=-3.6, ease='smooth')
-    p.arc(45, 60, 16, 24, rise=-3.2, ease='smooth', drift=True)
+    descent(p)
     p.mark('guitar_end')
-    # STEELWORKS (south-bound along the east edge): press row, conveyor lane, the forge twist, second press row.
+    # STEELWORKS (south-west along the diagonal): press row, conveyor lane, the forge twist, second press row.
     p.straight(16, (16, 14), (24, 25), section='forge')
     p.mark('press_a')
     p.straight(44, 14, 25)
     p.mark('twist_start')
-    p.arc(-40, 34, 13, 18, drift=True)
-    p.arc(80, 24, 13, 16, drift=True)
-    p.arc(-40, 34, 13, 18, drift=True)
+    p.arc(-35, 32, 13, 18, drift=True)
+    p.arc(70, 22, 13, 16, drift=True)
+    p.arc(-35, 32, 13, 18, drift=True)
     p.mark('twist_end')
     p.straight(16, 13, (18, 25))
     p.mark('press_b')
-    p.straight(forge_run, 14, 25)
+    p.straight(52, 14, 25)
     p.mark('forge_end')
-    # BACKSTAGE: the wide road loops out around the crew compound; the Backstage Cut corridor goes straight through.
-    p.straight(14, 15, 21, section='backstage')
+    # BACKSTAGE: a left turn at the centre of the map, then the wide road loops out around the crew compound (south of the road);
+    # the Backstage Cut corridor goes straight through.
+    p.arc(-LAYOUT['left'], LAYOUT['left_r'], 15, 21, section='backstage', drift=True)
+    p.straight(14, 15, 21)
     p.mark('cut_entry')
-    p.arc(-90, 26, 15, 21, drift=True)
-    p.arc(180, 26, 15, 21, drift=True)
-    p.arc(-90, 26, 15, 21, drift=True)
+    p.arc(90, 25, 15, 21, drift=True)
+    p.arc(-180, 25, 15, 21, drift=True)
+    p.arc(90, 25, 15, 21, drift=True)
     p.mark('cut_exit')
     p.straight(10, 15, (22, 25))
-    # SPEAKER JUMP (west-bound along the south edge): corner, climb to a plateau, twin ramps between the speaker towers.
-    p.arc(90, 40, 16, 21, section='jump', drift=True)
+    p.straight(east_run, 15, 24)
+    # SPEAKER JUMP: the outer sweep, a climb to a plateau on the long diagonal, twin ramps between the speaker towers.
+    p.arc(LAYOUT['outer'], LAYOUT['outer_r'], 16, 21, section='jump', drift=True)
+    p.straight(south_run, 16, 24)
     p.straight(54, (16, 20), (21, 24), rise=4.0, ease='smooth')
     p.mark('jump_start')
     p.straight(20, 20, 24)
     p.mark('ramp')
     p.straight(12, 20, 24)
-    p.straight(34, 24, 24)
+    p.straight(30, 24, 24)
     p.mark('landing_end')
     p.straight(52, (24, 18), (24, 22), rise=-4.0, ease='smooth')
     p.mark('jump_end')
-    # MAIN STAGE FINALE: the closing sweep climbs back onto the start straight in front of the stands.
-    p.arc(90 + closing, 50, 18, 22, section='finale', drift=True)
+    # MAIN STAGE FINALE: the U-turn at the bottom of the map climbs back onto the start straight in front of the stands.
+    p.arc(LAYOUT['finale'], LAYOUT['finale_r'], 18, 22, section='finale', drift=True)
+    if LAYOUT['finale_run'] > .5:                                              # a zero-length straight would add a duplicate node
+        p.straight(LAYOUT['finale_run'], 18, 24)
+    p.arc(90 + closing, 50, 18, 22, drift=True)
     p.mark('finale_end')
     p.straight(PIT_RUN, 18, 24, section='pit')
     return p
@@ -170,10 +197,10 @@ def features(ctx):
                dict(id='speaker_normal_landing', ramp='speaker_normal', node=ramp, offset=-5.0, width=10.0, start=26.0, finish=50.0,
                     quality='clean', boost_strength=0, boost_duration=0)]
     backstage = ctx.route('backstage_cut', 'BACKSTAGE CUT', 'cut_entry', 'cut_exit',
-                          [(0, 0, 0, 21), (.12, 0, 0, 21), (.24, 0, 0, 20), (.32, .6, 0, 19), (.39, 0, 0, 19.5), (.46, -.6, 0, 19), (.53, 0, 0, 19.5),
+                          [(0, 0, 0, 21), (.16, 0, 0, 21), (.26, 0, 0, 20), (.32, .6, 0, 19), (.39, 0, 0, 19.5), (.46, -.6, 0, 19), (.53, 0, 0, 19.5),
                            (.60, .6, 0, 19), (.67, 0, 0, 19.5), (.74, -.6, 0, 19.5), (.82, 0, 0, 20.5), (.92, 0, 0, 21), (1, 0, 0, 22)],
                           6.0, kind='corridor', timeout=9, exit_strength=6, exit_duration=.6, reward='backstage', label='BACKSTAGE CUT',
-                          ai_trait='shortcut_usage', entry_width=7.0, entry_u=.8,
+                          ai_trait='shortcut_usage', entry_width=7.0, entry_u=.94,
                           wall_penalty=dict(min_severity=6.5, speed_factor=.5, cooldown=1.0))
     amp = ctx.route('amp_cut', 'AMP CUT', 'cut_a_entry', 'cut_a_exit',
                     [(0, 0, 0, 21), (.25, 0, 0, 22), (.5, 0, 0, 22), (.75, 0, 0, 22), (1, 0, 0, 22)],
@@ -186,8 +213,10 @@ def features(ctx):
              for k, (meters, off, ph) in enumerate(((0, -3.4, 0.0), (0, 3.4, .5), (22, -3.4, .5), (22, 3.4, 0.0)), 1)]
     belt_node = ctx.node_after(m['press_a'], 28)
     belts = [dict(id='slag_belt', node=belt_node, offset=-4.2, length=26, width=4.4, push=7, rail='steel')]
+    pit = pit_data.build(ctx, iron_chorus_pit)                       # the service lane beside the start straight (data only) and the spans of the gates it crosses
     return dict(
         timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[amp, backstage], conveyors=belts, pulse_lanes=lanes,
+        pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='stage_marker', node=m['jump_end'] + 20, event='stage_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
         extra_respawns={'jump_landing': ramp + 9, 'backstage_mid': (m['cut_entry'] + m['cut_exit']) // 2,
@@ -196,7 +225,9 @@ def features(ctx):
         palette=dict(asphalt=[.48, .46, .49], curb_a=[.93, .17, .10], curb_b=[.94, .91, .86], ground=[.50, .34, .27],
                      ramp_deck=[.62, .17, .10], ramp_edge=[1.0, .80, .10], ramp_mark=[.96, .93, .86],
                      deck=[.36, .20, .14], dash=[.92, .88, .74], pier=[.46, .40, .40], fascia=[.66, .12, .09],
-                     bridge_deck=[.40, .22, .15], bridge_edge=[1.0, .55, .10], bridge_center=[.94, .90, .80], bridge_post=[.46, .40, .40]))
+                     bridge_deck=[.40, .22, .15], bridge_edge=[1.0, .55, .10], bridge_center=[.94, .90, .80], bridge_post=[.46, .40, .40],
+                     # the pit lane floor (circuit_features.pit_lane): darker service asphalt, warm concrete apron, hazard orange edges, painted white / yellow lines
+                     pit_asphalt=[.30, .29, .33], pit_apron=[.52, .43, .36], pit_edge=[1.0, .50, .08], pit_line=[.94, .91, .86], pit_box=[.97, .80, .22]))
 
 
 from tracks.iron_chorus_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

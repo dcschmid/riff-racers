@@ -137,7 +137,7 @@ for _,c in ipairs(require("game.content.foundation.tracks").iron_chorus.challeng
     prestige.challenges.iron_chorus[c.id]=true;prestige.challenge_difficulties.iron_chorus[c.id]=1
 end
 local challenge_result={track_id="iron_chorus",difficulty="headliner",assists={auto_recovery=true},player_position=1,
-    best_lap=51,riff_score=24000,telemetry={routes={backstage_cut=true},respawns=0}}
+    best_lap=51,riff_score=25000,telemetry={routes={backstage_cut=true},respawns=0}}
 local newly,qualifying=require("game.core.progression.challenges").evaluate(challenge_result,prestige)
 check(#newly==0 and qualifying.sound_barrier==3,"higher qualification without duplicate challenge payout")
 challenge_result.challenges_completed=newly;challenge_result.challenge_qualifying=qualifying

@@ -209,6 +209,33 @@ Linux host under Xvfb/llvmpipe (software rendering) with bots and a virtual game
   Crowd animation, controller and co-op were exercised by the suites above only; the crowd is a measured design (every fan a person), not a measured
   readability test with players.
 
+## Iron Chorus V6: layout alignment and pit lane (2026-10-10)
+
+Evidence on this Linux host under Xvfb/llvmpipe (software rendering) with bots and a virtual gamepad, never a human. `validate`, `build`, the pit probes, `smoke`, `input-smoke` and the lap probe ran before and again after the final cleanup (obsolete chunk files,
+test exports) with identical results; `polish-smoke`, `foundation-smoke` and `coop-smoke` ran once, before it, on the same generated data.
+
+- `./tools/validate`: PASS (149 Python tests; `tests/iron_chorus.lua`, the new `tests/iron_chorus_pit.lua` and `tests/iron_chorus_exploit.lua`, `tests/foundation.lua`, `tests/tracks.lua`; the pace check reads novice 85.8 / normal 78.1 / expert 68.2 s).
+  `./tools/defold build`, `smoke` (five drivers, three valid laps), `input-smoke`, `polish-smoke`, `coop-smoke` and `foundation-smoke` (headliner field of 8, three laps) PASS.
+- Real-engine lap probe, parked field, 3 laps (`./tools/defold lap-probe --track iron_chorus`): normal 78.19 s, novice 85.83 s, expert 68.48 s, Amp Cut 76.34 s, Backstage Cut 75.74 s,
+  sloppy Backstage 84.40 s (never enters the corridor), pit lap (`pit:010`) 79.13 / 83.37 / 80.23 s; 0 recoveries and 0 wall hits in every profile; 0 accidental Backstage entries by the normal and the novice bot.
+- Pit lane, `./tools/defold pit-probe --track iron_chorus`: 11 of 11 scenarios (full lane at 22 and at 14 m/s, an imprecise analog stick, the racing line past the entry, a late-braking driver, reverse driving, a cut into
+  the pocket, a cut into the bay counter, straight on out of the last corner, a recovery in the lane, and a **four-kart convoy** on the AI pit line: all four inside the lane for 16.3 s, 0 recoveries, 2 kart contacts);
+  lane 15.98 s against 7.87 s on the racing line over the same gates (+8.1 s). `pit-gamepad-probe` (virtual pad through the real input path): 15.5 s through the lane, 0 walls, 0 recoveries.
+- Checkpoints: the lane credits gates 18, 1 and 2 exactly once, a reverse lane run credits nothing, a skipped gate or a wall cut earns nothing; the pit respawns return to the lane without credit.
+  `tests/test_containment.py` flood-fills the plan view and proves the pit walls and mouth seals close the lane (without them it leaks).
+- Profiler (software GL, field of 12, `racing.profile_dump=1`): peak 200 draw calls at the pit entry, median 56-172, `Sim` 4.0-5.9 ms, 866-898 MB, 1.494 M triangles (V5 1.392 M), 1108 static colliders (V5 1015) + 12 karts,
+  229 of 256 model components (details in `worlds/iron-chorus.md`, "Performance").
+- In-engine screenshots (`build/evidence/art-benchmark/ic-final`, not tracked): top-down (`showcase-8.png`), start grid, entry, lane, bays (two), speed-limit end, merge, exit straight, arena, finale, Amp Canyon, Guitar Bridge overpass and neck, forge, backstage, Speaker Jump.
+
+**Defects found by this work and fixed:** the normal bot drifted into the Backstage Cut on every lap because the fork gate stood 10 m behind the corridor mouth (a latent V5 issue; gate now 15 m ahead); the jump ramps shortened to fit the first layout
+broke the 12 % grade limit (restored 54 / 52 m); the lane tail leaked into the infield (barrier sealing now covers pit openings); the pit-probe start stood under a raised deck (it starts at road height now);
+a first convoy run passed although no kart used the lane (the competitive race AI ignores a hand-assigned route; the probe now uses the legacy route-following AI and requires every kart to be inside the lane); and the shared
+`seal_mouths` change leaked into Razorline Riot's generated data (found by `./tools/validate` as a stale `track.json`; the pit sealing is opt-in now and Razorline's data is byte-identical again).
+
+**Not verified:** human play (lap feel, pit entry from a human hand), a physical gamepad, GPU frame time, audio; the layout match is a measure against a schematic minimap, not a survey; the expert bot is 0.5 s above the old 1:08 "very good" mark
+(its band since the boost cap of 2026-10-09 is 65-72 s); the pit lane has no speed limit, stops, service or AI use, a bay count of 12 was not tried, and the other four tracks were not re-driven (their generated data is unchanged except for the
+hash of the shared builder file `circuit_features.py` in their build manifests).
+
 ## Razorline Riot V2.1 polish (2026-10-09)
 
 Art-only pass over the V2 lap (see `worlds/razorline-riot.md`, "Polish pass V2.1"). Evidence on this Linux host under Xvfb/llvmpipe (software rendering) with

@@ -143,7 +143,7 @@ function update(self,dt)
     life.step(self.life,session,dt)
     if not session.race.paused then
           cameras.step(self,session,dt)
-        if self.reveal then shell.camera(self) else showcase.step(self.showcase,session.karts[1]) end
+        if self.reveal then shell.camera(self) else showcase.step(self.showcase,session.karts[1],session.track) end
         presentation.step(session)
         effects.step(self.effects,session,dt)
         if self.smoke and not self.motion_checked then

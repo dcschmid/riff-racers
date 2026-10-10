@@ -29,6 +29,18 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- Iron Chorus V6 (layout aligned with the concept-card track map, plus the **Festival Service Lane**; other tracks untouched). The connecting geometry between the feature kernels was refitted to the
+  card's minimap (a long diagonal across the infield on both sides of the Main Stage, the amp hairpin on the west bank and the U-turn into the start straight; mean distance of the digitised map from the
+  racing line 31 m, V5 55 m); the guitar spiral and overpass, the Amp Cut S, the forge twist, the Backstage loop and crates and the Speaker Jump keep their size. 1949 m, 368 nodes, 18 gates, steepest grade 11.5 %.
+  Bot laps (real Bullet): novice 85.8 s, normal 78.2 s, expert 68.5 s (boost-capped), Amp Cut 76.3 s, Backstage Cut 75.7 s, 0 recoveries; the Backstage Cut fork gate moved 15 m ahead of the corridor
+  mouth, so a normal driver no longer drifts into the corridor by accident. The pit lane is infrastructure only (no speed limit, stops, service or AI use): it leaves the road after the Speaker Jump landing,
+  loops outside the finale U-turn and runs up the west side of the start straight past ten numbered service bays (276 m, 8 m wide, 1.26 times the racing line it replaces), then merges before the arena
+  sweep; the gates it crosses (18, finish, 2) carry a lateral span so a lap through it counts once and a reverse run, a skipped gate or a wall cut earns nothing; closed pit walls and sealed barrier
+  mouths; named hooks (entry, speed zone start / end, lane begin / end, ten bay positions with service zones, timing line, merge, exit), AI pit line shaped like a route, 8 pit respawns. 32 new original `iron-pit-*`
+  kit modules (Blender masters and GLBs), a painted floor with bay numbers (the shared floor painter now draws multi-digit numbers), a restaggered stand behind the pit. Shared code: the pit-lane data
+  builder moved to `tools/asset_import/pit_data.py` (Razorline Riot's generated data is byte-identical), barrier sealing for pit openings is opt-in. Tooling: `./tools/defold pit-probe --track iron_chorus`
+  (11 real-engine scenarios incl. a four-kart convoy), `pit-gamepad-probe`, `tests/iron_chorus_pit.lua`, `tests/iron_chorus_exploit.lua`, `capture.py --showcase 8` (top-down). Keep the Groove is now 24200 Riff Score,
+  `record_layout` 5 parks the old Iron Chorus times.
 - Razorline Riot Round 5 (final polish, validation and freeze; no new content): the Catwalk Cut is only announced once a kart is on its narrow deck (`confirm_gate`), so bots and humans that drive the safe loop no longer trigger a shortcut attempt, its cue and a `deck` failure at the shared mouth (16 failures per AI race before, 0 now); the painted pit-lane floor no longer z-fights with the racing road; the jump probe measures the risk / reward in seconds (a clean jump saves 2.2 s, a deliberate fall costs at least 2.3 s), a gate-level anti-exploit test covers the finish line in the lane, and controller trials drive Knife Alley and the jump through a virtual gamepad. Razorline Riot is marked final / frozen (docs/worlds/razorline-riot.md).
 - Razorline Riot Round 4, the **pit lane** ("Underground Riot Service Area"): a service lane that leaves the Riot Finale before the last chicane, loops outside the last corner, runs beside the start
   straight past six service bays and merges back before the Riot Kicker. Infrastructure only: no speed limit, stops, service or AI use yet, but a complete foundation for them: a clear PIT ENTRY gantry and

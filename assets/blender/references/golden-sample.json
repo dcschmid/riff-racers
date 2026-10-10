@@ -4,6 +4,11 @@
     "sha256": "602e4c4d0793122f1296619086f4014f1a340ae986263155bd3b3e7bb18eecec",
     "provenance": "User-provided Mika Blaze reference sheet (2026-10-06, red/black/white redesign); visual source of truth for the premium stylized rebuild; no license assertion; not embedded in runtime assets"
   },
+  "kira-volt": {
+    "path": "assets/blender/references/kira-volt.png",
+    "sha256": "4c765675e36352a12b077fa5681208dc59df6dc0c8df2f058e7bde20ebc32ce8",
+    "provenance": "User-provided Kira Volt Driver 02 reference sheet (2026-10-10); primary visual source of truth; no license assertion; not embedded in runtime assets"
+  },
   "pulsefire-gt-1": {
     "path": "assets/blender/references/pulsefire-gt-1.png",
     "sha256": "08cf8214791f3a7dd68581d841604f3b32df7cdccd77d5e0257c8008258a9662",

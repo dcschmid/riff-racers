@@ -1,12 +1,16 @@
 -- Opt-in engine trial of the pit lane (racing.pit_probe="mode=lane,speed=22"), run on the real Bullet ground and walls. Never enabled in normal play.
+-- The numbers that belong to one track's lane (the gates it crosses, the lane positions of the wall scenarios) are spec parameters: tools/validation/pit_probe.py
+-- works them out from the track data. The defaults are the Razorline Riot values.
 -- A scripted pilot (pure pursuit along a polyline, like the cut probe) drives one scenario and the run reports what the gates, laps, walls and recovery did:
 --   lane     the racing line to the pit entry, the whole lane, the racing line after the exit          main    the same stretch on the racing line only
 --   late     the racing line at full speed past the entry (a driver who brakes too late for the lane)   reverse the lane driven backwards from its tail
 --   pocket   across the road-side pit wall into the pocket   garage  into the counter wall of the bay row   corner  straight on out of the last corner
 --   recover  a crash in the south run followed by the recover key
 --   pad      1 = no scripted controls: a Python pilot drives through a virtual gamepad and reads PIT_PAD lines (pit_gamepad_probe.py)
+--   convoy   n karts (karts=4) as a 2 x 2 group before the entry, every one driven by the shared AI along the AI pit line through the lane (traffic in the lane; needs --config=racing.autoplay=1)
 --   noise    amplitude (0..1) of a steering weave that imitates an imprecise analog stick (lane runs only)
 --   speed    cruise speed cap (m/s, default 22)    pace  fraction of the authored node speeds (default 1)    start  nodes before the entry (default 8)
+--   first / last  the first and the last gate the lane crosses (lane time = last - first)   pocket_s, pocket_gate, garage_bay, garage_gate, corner_node, corner_gate, recover_s, recover_gate
 local events=require "game.core.audio.events"
 local util=require "game.core.math"
 local query=require "game.core.track.query"
@@ -21,7 +25,7 @@ local function main_nodes(track,first,last)
     local line,n,i={},#track.points,first
     while true do
         local p=track.points[i]
-        line[#line+1]={x=p.x,z=p.z,speed=p.speed}
+        line[#line+1]={x=p.x,z=p.z,y=p.y,speed=p.speed}
         if i==last then break end
         i=i%n+1
     end
@@ -58,7 +62,31 @@ function M.new(session,spec)
     local start_node=(pit.entry_node-(o.start or 8)-1)%n+1
     local last_node=(pit.exit_node+22-1)%n+1
     local line,x,z,yaw,gate=nil,nil,nil,nil,nil
-    if mode=="lane" then
+    local convoy
+    if mode=="convoy" then
+        convoy={n=math.min(o.karts or 4,#session.karts),arrived={},lane_time={},recov=0,contacts=0}
+        -- the legacy (route-following) AI like the lap probe: the competitive race AI never drives the pit lane
+        local cfg={};for key,value in pairs(session.world.ai) do cfg[key]=value end
+        cfg.personalities={}
+        for i=1,#session.karts do cfg.personalities[i]={speed=1.0,drift=false,routes={}} end
+        session.ai_config=cfg
+        local base=(pit.ai_route.node-8-1)%n+1                  -- the AI pit line begins before the entry: the group is handed over there
+        for i=1,convoy.n do
+            local node=(base-2*math.floor((i-1)/2)-1)%n+1
+            gate=gates_before(track,node)
+            local q=track.points[node]
+            local lat=(i%2==1) and -2.2 or 2.2
+            local kx,kz=q.x+math.cos(q.yaw)*lat,q.z-math.sin(q.yaw)*lat
+            local kart,drv=session.karts[i],session.race.drivers[i]
+            kart.x,kart.z,kart.y,kart.yaw=kx,kz,(q.y or 0)+.28,q.yaw
+            local v=o.speed or 16
+            kart.vx,kart.vz,kart.speed=math.sin(q.yaw)*v,math.cos(q.yaw)*v,v
+            drv.finished=false; drv.last_gate=gate; drv.next_gate=gate%#track.checkpoints+1; drv.passed=gate-2
+            drv.laps=0
+        end
+        for i=convoy.n+1,#session.karts do session.race.drivers[i].finished=true; session.karts[i].x,session.karts[i].z=3000+i*20,3000 end
+        x,z,yaw=session.karts[1].x,session.karts[1].z,session.karts[1].yaw
+    elseif mode=="lane" then
         line=main_nodes(track,start_node,pit.entry_node)
         for _,p in ipairs(lane_points(track)) do line[#line+1]=p end
         for _,p in ipairs(main_nodes(track,pit.exit_node%n+1,last_node)) do line[#line+1]=p end
@@ -68,40 +96,64 @@ function M.new(session,spec)
     elseif mode=="reverse" then
         line=reversed(lane_points(track)); gate=2
     end
-    if line then
+    if convoy then
+        -- positions are set above
+    elseif line then
         x,z=line[1].x,line[1].z
         yaw=util.atan2(line[2].x-x,line[2].z-z)
     elseif mode=="pocket" then
-        local lx,lz,h=lane_frame(track,130); x,z,yaw=lx,lz,h+math.pi/2; gate=23
+        local lx,lz,h=lane_frame(track,o.pocket_s or 130); x,z,yaw=lx,lz,h+math.pi/2; gate=o.pocket_gate or 23
     elseif mode=="garage" then
-        local lx,lz,h=lane_frame(track,pit.bays[3].s); x,z,yaw=lx+math.cos(h)*-1.5,lz-math.sin(h)*-1.5,h-math.pi/2; gate=24
+        local lx,lz,h=lane_frame(track,pit.bays[o.garage_bay or 3].s); x,z,yaw=lx+math.cos(h)*-1.5,lz-math.sin(h)*-1.5,h-math.pi/2; gate=o.garage_gate or 24
     elseif mode=="corner" then
-        local p=track.points[354]; x,z,yaw=p.x,p.z,p.yaw; gate=23
+        local p=track.points[o.corner_node or 354]; x,z,yaw=p.x,p.z,p.yaw; gate=o.corner_gate or 23
     elseif mode=="recover" then
-        local lx,lz,h=lane_frame(track,150); x,z,yaw=lx,lz,h; gate=23
+        local lx,lz,h=lane_frame(track,o.recover_s or 150); x,z,yaw=lx,lz,h; gate=o.recover_gate or 23
     else error("pit_probe: unknown mode "..tostring(mode)) end
-    k.x,k.z,k.y,k.yaw=x,z,.28,yaw
-    local speed=o.speed or 22
-    if mode=="pocket" or mode=="garage" or mode=="corner" then speed=o.speed or 20 end
-    k.vx,k.vz,k.speed=math.sin(yaw)*speed,math.cos(yaw)*speed,speed
-    d.last_gate=gate; d.next_gate=gate%#track.checkpoints+1; d.passed=gate-2
-    for i=2,#session.karts do
-        session.race.drivers[i].finished=true
-        session.karts[i].x,session.karts[i].z=3000+i*20,3000
+    if not convoy then
+        k.x,k.z,k.y,k.yaw=x,z,(line and line[1].y or 0)+.28,yaw       -- on the road surface of the start node (raised on a track whose approach is on a deck)
+        local speed=o.speed or 22
+        if mode=="pocket" or mode=="garage" or mode=="corner" then speed=o.speed or 20 end
+        k.vx,k.vz,k.speed=math.sin(yaw)*speed,math.cos(yaw)*speed,speed
+        d.last_gate=gate; d.next_gate=gate%#track.checkpoints+1; d.passed=gate-2
+        for i=2,#session.karts do
+            session.race.drivers[i].finished=true
+            session.karts[i].x,session.karts[i].z=3000+i*20,3000
+        end
     end
     track.laps=3
     session.race.phase="racing"
-    local p={spec=spec,o=o,mode=mode,line=line,speed=o.speed or 22,pace=o.pace or 1,time=0,credited={},gate_time={},walls=0,maxwall=0,recovery=0,
+    local p={convoy=convoy,spec=spec,o=o,mode=mode,line=line,speed=o.speed or 22,pace=o.pace or 1,time=0,credited={},gate_time={},walls=0,maxwall=0,recovery=0,
         laps0=d.laps,passed0=d.passed,next0=d.next_gate,min_speed=99}
+    events.on(session.bus,"significant_collision",function(data) if convoy and data.kind=="kart" and data.driver_id==1 then convoy.contacts=convoy.contacts+1 end end)
     events.on(session.bus,"wall_contact",function(data)
-        if data.driver_id==1 and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1; p.maxwall=math.max(p.maxwall,data.impact_speed or 0) end
+        if (data.driver_id==1 or convoy) and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1; p.maxwall=math.max(p.maxwall,data.impact_speed or 0) end
     end)
-    events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1 end end)
+    events.on(session.bus,"recovery",function(data)
+        if convoy and data.driver_id then convoy.recov=convoy.recov+1 end
+        if data.driver_id==1 then
+            p.recovery=p.recovery+1
+            local q=p.prev or {}                                        -- the state of the previous check, before the respawn moved the kart
+            print(string.format("PIT_PROBE_RECOVERY t=%.1f x=%s z=%s speed=%s s=%s",p.time,tostring(q.x and string.format("%.1f",q.x)),tostring(q.z and string.format("%.1f",q.z)),tostring(q.speed and string.format("%.1f",q.speed)),tostring(q.s and string.format("%.1f",q.s))))
+        end
+    end)
     print("PIT_PROBE_START "..spec)
+    if convoy then print(string.format("PIT_PROBE_CONVOY route_node=%s exit_node=%s entry=%d start=%d nodes=%d",tostring(pit.ai_route and pit.ai_route.node),tostring(pit.ai_route and pit.ai_route.exit_node),pit.entry_node,start_node,n)) end
     return p
 end
 function M.controls(p,session,dt)
     local k=session.karts[1]
+    if p.convoy then
+        local pit,c=session.track.pitlane,p.convoy
+        for i=1,c.n do
+            local ai,d=session.ai[i],session.race.drivers[i]
+            if not ai.route and pit.ai_route and (pit.ai_route.node-(d.node or 1))%#session.track.points<=1 then
+                ai.route,ai.route_entered,ai.route_validated,ai.route_since=pit.ai_route,true,true,session.clock.time
+                print(string.format("PIT_PROBE_HANDOFF kart=%d node=%s route_node=%s t=%.1f",i,tostring(d.node),tostring(pit.ai_route.node),p.time))
+            end
+        end
+        return nil                        -- racing.autoplay=1: runtime.step drives every kart with the shared AI, this only hands the lane line over
+    end
     if p.o.pad then return nil end        -- the controller probe (tools/validation/pit_gamepad_probe.py) drives the kart through the real input path
     if p.mode=="recover" and p.time>1.5 and not p.pressed then p.pressed=true; return {throttle=0,brake=1,steer=0,drift=false,jump=false,recover=true} end
     if not p.line then
@@ -138,6 +190,12 @@ function M.check(p,session,dt)
     if p.done then return end
     local k,d,track=session.karts[1],session.race.drivers[1],session.track
     p.time=p.time+dt; p.min_speed=math.min(p.min_speed,k.speed)
+    p.prev={x=k.x,z=k.z,speed=k.speed,s=pitlane.progress(track,k.x,k.z)}
+    if k.speed<.8 and p.time>3 and not p.stuck_printed then         -- where does a pilot come to a stop? (position and arclength along the lane)
+        p.stuck_printed=true
+        local s=pitlane.progress(track,k.x,k.z)
+        print(string.format("PIT_PROBE_STUCK t=%.1f x=%.2f z=%.2f yaw=%.2f s=%s",p.time,k.x,k.z,k.yaw,s and string.format("%.1f",s) or "off"))
+    end
     if p.o.pad then
         p.tick=(p.tick or 0)+1
         if p.tick%4==0 then print(string.format("PIT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f",k.x,k.z,k.yaw,k.speed,p.time)) end
@@ -147,7 +205,19 @@ function M.check(p,session,dt)
         p.passed_last=d.passed
     end
     local finish
-    if p.line then
+    if p.convoy then
+        local pit,c=track.pitlane,p.convoy
+        local last=pit.points[#pit.points]
+        local all=true
+        for i=1,c.n do
+            local ki=session.karts[i]
+            local nd,_,dd=query.nearest(track,ki.x,ki.z,ki.y)
+            if pitlane.contains(track,ki.x,ki.z,.5) and dd>(track.points[nd].width or track.width)/2 then c.lane_time[i]=(c.lane_time[i] or 0)+dt end
+            if not c.arrived[i] and (ki.x-last.x)^2+(ki.z-last.z)^2<64 then c.arrived[i]=p.time end
+            if not c.arrived[i] then all=false end
+        end
+        finish=all or p.time>(p.o.timeout or 80)
+    elseif p.line then
         local last=p.line[#p.line]
         finish=(k.x-last.x)^2+(k.z-last.z)^2<36 or p.time>(p.o.timeout or 70)
     else
@@ -158,9 +228,19 @@ function M.check(p,session,dt)
     local node,_,dist=query.nearest(track,k.x,k.z,k.y)
     local on_road=dist<=(track.points[node].width or track.width)/2
     local lane=pitlane.contains(track,k.x,k.z,.5) and not on_road
-    local lane_time=(p.gate_time[2] and p.gate_time[22]) and p.gate_time[2]-p.gate_time[22] or -1
+    local convoy_text=""
+    if p.convoy then
+        local c,arrived,least=p.convoy,0,math.huge
+        for i=1,c.n do
+            if c.arrived[i] then arrived=arrived+1 end
+            least=math.min(least,c.lane_time[i] or 0)
+        end
+        convoy_text=string.format(" karts=%d arrived=%d contacts=%d recov_all=%d in_lane=%.1f",c.n,arrived,c.contacts,c.recov,least)
+    end
+    local first,last=p.o.first or 22,p.o.last or 2
+    local lane_time=(p.gate_time[last] and p.gate_time[first]) and p.gate_time[last]-p.gate_time[first] or -1
     print(string.format("PIT_PROBE_RESULT mode=%s credited=%s laps=%d passed=%d next=%d recov=%d walls=%d maxwall=%.1f lane_time=%.2f end_lane=%d end_road=%d end_x=%.1f end_z=%.1f min_speed=%.1f time=%.1f spec=%s",
-        p.mode,#p.credited>0 and table.concat(p.credited,"-") or "none",d.laps-p.laps0,d.passed-p.passed0,d.next_gate,p.recovery,p.walls,p.maxwall,lane_time,lane and 1 or 0,on_road and 1 or 0,k.x,k.z,p.min_speed,p.time,p.spec))
+        p.mode,#p.credited>0 and table.concat(p.credited,"-") or "none",d.laps-p.laps0,d.passed-p.passed0,d.next_gate,p.recovery,p.walls,p.maxwall,lane_time,lane and 1 or 0,on_road and 1 or 0,k.x,k.z,p.min_speed,p.time,p.spec)..convoy_text)
     sys.exit(0)
 end
 return M

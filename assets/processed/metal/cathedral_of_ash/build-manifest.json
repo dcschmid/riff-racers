@@ -20,7 +20,7 @@
   "props_sha256": "354c4c8fca4b78499824c3f79bff061a93d5be145d3802f36c9b2a637a5d62de",
   "generator_sha256": "7651a1301d57cebd4cbf753f77e4ab9727c6d4b62779766507ae723460c4df45",
   "modules_sha256": {
-    "circuit_features": "d3f2df8abec7d4529fba0f4f8009e110a9972357c698b2b8d4b57abb6c1e8037",
+    "circuit_features": "93a73b4c8a434502bdc46cf2d2fd614b0389d9cfb4523750e82ad9ec4a49fcce",
     "circuit_chunks": "a8377ca8bbc51a74aa11021012313c506eba0feb9ee6489fa801ec9408186613",
     "track_geometry": "dd2bd2f5604b6f992891ab447e70e5ea595d22730c9861ac874b4f4915e936f6"
   },

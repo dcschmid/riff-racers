@@ -2,7 +2,7 @@
   "iron_chorus": {
     "pace_target": 76,
     "pace_points": 500,
-    "record_layout": 4,
+    "record_layout": 5,
     "challenges": [
       {
         "id": "first_headliner",
@@ -31,9 +31,9 @@
       {
         "id": "keep_the_groove",
         "display_name": "Keep the Groove",
-        "description": "Earn 23300 Riff Score.",
+        "description": "Earn 24200 Riff Score.",
         "condition": "riff_score",
-        "target": 23300,
+        "target": 24200,
         "reward": {
           "fans": 100
         },
@@ -66,10 +66,10 @@
       }
     ],
     "calibration": {
-      "track_length_m": 1955.0,
-      "normal_flying_lap": 77.99,
-      "technical_flying_lap": 63.75,
-      "technical_three_lap_riff": 31138,
+      "track_length_m": 1949.0,
+      "normal_flying_lap": 78.19,
+      "technical_flying_lap": 68.48,
+      "technical_three_lap_riff": 32331,
       "evidence": "build/evidence/lap-probe.json",
       "method": "Real Bullet, AI-controlled player kart, parked field; human comfort unverified",
       "lap_bands": {

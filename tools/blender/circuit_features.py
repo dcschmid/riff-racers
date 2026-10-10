@@ -100,7 +100,8 @@ def tunnel_floor(track, cube):
                  .22, .04, length * .62, (1.0, .80, .48), yaw)
 
 
-SEGMENTS = {'1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc'}
+SEGMENTS = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'}
+DIGIT_PITCH = 1.25      # metres between the centres of two painted digits (bay numbers above 9)
 
 
 def lane_frame(pit, s):
@@ -128,13 +129,16 @@ def pit_markings(track, pit, cube, white, edge, yellow):
         x, z, yaw = lane_frame(pit, s)
         return x + math.cos(yaw) * lateral + math.sin(yaw) * forward, z - math.sin(yaw) * lateral + math.cos(yaw) * forward, yaw
     for k, bay in enumerate(pit.get('bays', []), 1):
-        for seg in SEGMENTS.get(str(k), ''):
-            h, w, t = 1.5, .8, .15
-            u, v, su, sv = {'a': (0, h / 2 - t / 2, w, t), 'd': (0, -h / 2 + t / 2, w, t), 'g': (0, 0, w, t),
-                            'b': (w / 2 - t / 2, h / 4, t, h / 2), 'c': (w / 2 - t / 2, -h / 4, t, h / 2),
-                            'e': (-w / 2 + t / 2, -h / 4, t, h / 2), 'f': (-w / 2 + t / 2, h / 4, t, h / 2)}[seg]
-            x, z, yaw = at(bay['s'], -2.9 - u, v)          # the engine shows data-right on screen-left: mirror the glyph so the number reads correctly
-            cube('pit-bay-number', x, .045, z, su, .03, sv, yellow, yaw)
+        digits = str(k)
+        for place, digit in enumerate(digits):
+            shift = (place - (len(digits) - 1) / 2) * DIGIT_PITCH          # the first digit stands on the screen-left side of the number
+            for seg in SEGMENTS.get(digit, ''):
+                h, w, t = 1.5, .8, .15
+                u, v, su, sv = {'a': (0, h / 2 - t / 2, w, t), 'd': (0, -h / 2 + t / 2, w, t), 'g': (0, 0, w, t),
+                                'b': (w / 2 - t / 2, h / 4, t, h / 2), 'c': (w / 2 - t / 2, -h / 4, t, h / 2),
+                                'e': (-w / 2 + t / 2, -h / 4, t, h / 2), 'f': (-w / 2 + t / 2, h / 4, t, h / 2)}[seg]
+                x, z, yaw = at(bay['s'], -2.9 - u - shift, v)          # the engine shows data-right on screen-left: mirror the glyph so the number reads correctly
+                cube('pit-bay-number', x, .045, z, su, .03, sv, yellow, yaw)
     for s0 in (28.0, 34.0, 40.0, total - 66.0, total - 60.0, total - 54.0):
         for sign in (-1, 1):
             x, z, yaw = at(s0, sign * .75, 0)

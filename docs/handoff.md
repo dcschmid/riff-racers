@@ -143,6 +143,22 @@ are generator rules in `iron_chorus_dress.py` (`chevron()`, `fire_tower()`, `var
 (finish spread about 16 s; a lost gate shows as a +70 s straggler). Open for the owner of kart handling: `maximum_boost_speed` is not enforced
 (numbers in iron-chorus.md). Codex / Claude: all of the above; Qwen: evidence and docs only.
 
+### Iron Chorus V6 handoff: layout alignment and the Festival Service Lane (2026-10-10)
+
+Read "Layout V6" and "Festival Service Lane" in `worlds/iron-chorus.md` first. **Layout:** only the connecting geometry changed: `LAYOUT` in `tracks/iron_chorus.py` (fitted to the
+concept-card minimap; the feature kernels, marks and gates are untouched); a change must keep the closure solver feasible (`GUESS`, `BOUNDS`; zero-length straights are skipped, an
+integer-rounded table does not close, use the one-decimal values), keep the grade <= 12 % (the jump ramps 54 / 52 m) and keep `lap-probe` normal inside 1:10-1:20. The Backstage Cut
+fork has its gate 15 m behind it on purpose (`backstage_cut` route profile and `entry_u`): at 10 m a normal bot drifted into the corridor mouth on every lap. **Pit lane:** one
+description (`tracks/iron_chorus_pit.py`: `PIT`, `SPEEDS`), derived from the lap (`pit_data.build`, the shared generic builder that Razorline's wrapper also uses; Razorline's
+`track.json`/`life.json` stayed byte-identical through the refactor), dressed by `iron_chorus_dress_pit.py` (32 `iron-pit-*` kit GLBs, README section "Iron Chorus pit lane kit"),
+walls and openings sealed by `track_mouths` (so the barrier is closed around the mouth and the merge), gates 18 / 1 carry a `span`. `circuit_features.py` (hashed into every
+track's build manifest) got multi-digit bay numbers; single digits render as before. Verify with `./tools/defold pit-probe --track iron_chorus` (eleven scenarios incl. `convoy`: four
+legacy-AI karts through the lane, every one inside it for >= 8 s, none recovered), `pit-gamepad-probe`, `tests/iron_chorus_pit.lua`, `tests/iron_chorus_exploit.lua`, `tests/test_pitlane.py`,
+`tests/test_containment.py` (all in `./tools/validate`), and `racing.review_route=iron_pit:<metres>` / `capture.py --showcase 8` (top-down) for screenshots. Same rules as Razorline: no
+speed limit, stop, service or AI use of the lane yet; the race AI never offers it (`ai_route` is only used by the `pit:<laps>` lap-probe profile and the convoy probe, with the
+*legacy* AI config; the competitive race AI ignores a hand-assigned route). The pit-stop task may extend `pitlane.markers`, `bays[].zone` and `respawns`. Codex / Claude: any change to
+`PIT`, `LAYOUT`, the gate spans, `pitlane.lua`, `track_mouths.py`, the recovery rule or the wall / opening geometry; Qwen: crew, props and sign spacing in `iron_chorus_dress_pit.py`.
+
 ### Razorline Riot V2 handoff (2026-10-08)
 
 Razorline Riot was rebuilt from scratch (layout, kit, VFX, sky); read `worlds/razorline-riot.md` first. Things a future change must know:

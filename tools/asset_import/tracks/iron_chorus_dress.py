@@ -10,6 +10,7 @@ from layout_props import SIZE, face_yaw, turn_at
 from layout_life import entry
 from track_geometry import main_distance
 from track_mouths import mouth_walls
+from tracks.iron_chorus_dress_pit import dress_pit, pit_light_pools
 
 SIZE.update({
     'amp-wall-a': (16.0, 7.0), 'amp-wall-b': (16.0, 7.0), 'amp-wall-c': (8.0, 6.0), 'amp-rack-tower': (3.4, 2.8),
@@ -22,7 +23,7 @@ SIZE.update({
     'rock-mesa-a': (60.0, 30.0), 'rock-spire-cluster': (30.0, 30.0), 'rock-butte': (36.0, 28.0), 'start-grid': (12.0, 14.0), 'vent-rotor': (3.2, 3.2), 'ferris-base': (36.0, 20.0), 'festival-tent-a': (17.0, 17.0),
     'festival-tent-b': (17.0, 17.0), 'festival-tent-c': (17.0, 17.0), 'tour-bus': (3.4, 12.0), 'ground-yard': (70.0, 46.0), 'ground-dirt': (64.0, 50.0),
     'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
-    'main-stage-led': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
+    'main-stage-titan': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
     'bridge-pier': (24.0, 5.2), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
 })
 STAGE_SCALE = 1.3           # the stage is scaled up so the LED wall and the skull dominate the start straight
@@ -30,7 +31,7 @@ STAGE = (0.0, 252.0)        # Main Stage front-centre origin; the LED wall faces
 # Flame burners on the Main Stage model (model x, depth y, height z, flame scale, inner core): tower tops, outer stacks, deck-front jets.
 STAGE_BURNERS = [(-45, 14, 46.34, 2.1, True), (45, 14, 46.34, 2.1, True), (-58, 12, 34.08, 1.5, True), (58, 12, 34.08, 1.5, True),
                  (-26, -4.5, 6.52, .9, False), (-9, -4.5, 6.52, .9, False), (9, -4.5, 6.52, .9, False), (26, -4.5, 6.52, .9, False)]
-FERRIS = (150.0, 120.0)       # Ferris wheel in the infield: visible from the start straight, the bridge and the jump
+FERRIS = (86.0, 60.0)         # Ferris wheel in the infield pocket east of the start straight: visible from the grid, the bridge and the jump
 
 
 def along(ctx, lo, hi, spacing):
@@ -128,11 +129,15 @@ def canyon_walls(P, ctx, lo, hi, rng, gap=2.2):
             node = nxt
 
 
-def seal_mouths(P, track):
-    """Close the pocket beside every shortcut corridor mouth: barrier landmarks with collision where the opening is wider than the corridor."""
-    for x, _y, z, _w, _h, length, yaw, _pitch in mouth_walls(track):
-        P.put('mouth_wall', 'iron-barrier-a', x, z, yaw, scale=[1.0, 1.0, round(length/4.5, 3)], spans=True,
-              boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+def seal_mouths(P, track, pit=False):
+    """Close the pocket beside every shortcut corridor mouth and, with `pit`, at the mouth and tail of the pit lane: barrier landmarks with collision where the opening is wider than the corridor or the lane."""
+    P.pit = pit                        # the seals at the pit lane mouth and tail stand right beside its reserved footprint on purpose
+    try:
+        for x, _y, z, _w, _h, length, yaw, _pitch in mouth_walls(track, pit):
+            P.put('mouth_wall', 'iron-barrier-a', x, z, yaw, scale=[1.0, 1.0, round(length/4.5, 3)], spans=True,
+                  boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+    finally:
+        P.pit = False
 
 
 def route_frame(route, u):
@@ -247,6 +252,31 @@ def infield(P, track, rng):
             break
 
 
+GANTRY_REACH = 19.3 + 3.0       # half the width of amp-gantry.glb plus a margin: the beam, legs and hanging arrays must clear any elevated road
+
+
+def gateway_node(P, nodes, node, lowest):
+    """First node at or before `node` where a ground-level gateway gantry (22.7 m tall, 38.6 m wide) stands clear of every road surface
+    that lies more than 3 m above it. V6 moved the Guitar Bridge overpass across the Amp Canyon exit, and the gantry placed there
+    stood through the deck (a scaffold on the bridge road); walking back along the lap finds the last free node before the underpass."""
+    while node > lowest:
+        x0, z0, _ = at(nodes, node, 0, 0.0)
+        base = P.node_y(node)
+        clear = True
+        for lateral in range(-int(GANTRY_REACH), int(GANTRY_REACH) + 1, 3):
+            x, z, _ = at(nodes, node, 0, float(lateral))
+            for n in nodes:
+                if n.get('y', 0) > base + 3 and math.hypot(n['x'] - x, n['z'] - z) < n.get('width', 12) / 2 + n.get('shoulder', P.track['shoulder']) + 1.5:
+                    clear = False
+                    break
+            if not clear:
+                break
+        if clear:
+            return node
+        node -= 1
+    return lowest
+
+
 def dress(P, ctx):
     m, track, nodes = ctx.marks, P.track, ctx.nodes
     rng = random.Random(1977)
@@ -255,7 +285,7 @@ def dress(P, ctx):
     P.flames = []                                        # (x, y, z, scale) animated flame emitters
     # --- landmarks first so every filler rule respects them
     k = STAGE_SCALE
-    P.put('main_stage', 'main-stage-led', STAGE[0], STAGE[1], math.pi, scale=[k, k, k], spans=True)
+    P.put('main_stage', 'main-stage-titan', STAGE[0], STAGE[1], math.pi, scale=[k, k, k], spans=True)
     P.occupied.append((STAGE[0], STAGE[1] + 14.0*k, 90))
     for xm, ym, zm, fs, core in STAGE_BURNERS:           # burners: model x mirrors under the yaw-pi placement, depth y maps to +z
         P.flames.append((STAGE[0] - xm*k, zm*k, STAGE[1] + ym*k, fs*k, core))
@@ -297,7 +327,7 @@ def dress(P, ctx):
             P.at_node('arena_banner', ['metal-banner-c', 'metal-banner-d'][(k + (side > 0)) % 2], node, side*(P.edge(node) + 2.6), face='road')
     # --- AMP CANYON: continuous amp walls, chevrons on the outside of every bend, the Amp Cut corridor lined with amps
     lo, hi = ctx.zone('canyon')
-    for node in (lo + 2, m['cut_a_exit'] + 5):              # gateway gantries span the road: truss, hanging line arrays and a skull banner
+    for node in (lo + 2, gateway_node(P, nodes, m['cut_a_exit'] + 5, lo + 3)):   # gateway gantries span the road: truss, hanging line arrays and a skull banner
         P.at_node('amp_gantry', 'amp-gantry', node, 0, face='back', spans=True)
         for sx in (-1, 1):
             gx, gz, _ = at(nodes, node, 0, sx*17.0)
@@ -478,7 +508,11 @@ def dress(P, ctx):
         item = P.at_node('forge_gear', 'forge-gear', node, (-1 if k % 2 else 1)*(P.edge(node) + 9.0), y=5.8, face='road')
         if item:
             P.gears.append(item)
-    seal_mouths(P, track)
+    dress_pit(P, ctx)                                          # the Festival Service Lane: walls, bays, gantries, platforms, crew and props
+    a_lo, _ = ctx.zone('arena')
+    p_lo, _ = ctx.zone('pit')
+    wall_seq(P, ctx, 'pit_back_stand', lite, p_lo + 2, a_lo + 12, 46.0, sides=(-1,))      # a second tier of stands behind the service yard keeps the west side of the arena full
+    seal_mouths(P, track, pit=True)
     infield(P, track, rng)
     far_field(P, track, rng)
     return P
@@ -499,7 +533,7 @@ def light_pools(P, ctx):
     for h in P.track['timed_hazards'][::2]:
         pools.append(pool(h['node'], -4, 0, 5.0, [1, .45, .12], 13, 2.3, 2.3, .4, .3))
     pools.append(pool(ctx.node_after(m['cut_entry'], 40), 0, 0, 5.0, [1, .62, .22], 14, 2.2, 2.0, .3, .2))
-    return pools
+    return pools + pit_light_pools(P, ctx)
 
 
 def life(P, ctx):
