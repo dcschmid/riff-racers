@@ -24,13 +24,13 @@
     "assets/processed/metal/steam-vent-stack.glb": "c1e5805c990d639ca28a56f91f2e0681809744669b1dd27dfd5da412febfb5f2",
     "assets/processed/metal/track-light.glb": "4baf8246731299ab24d5c33ddaa07801176f4d332641368e548659efac4a9ed3"
   },
-  "builder_sha256": "6f7275d9b132c452c6bffadc56f2f8ee49cd687565444380855357804c6fef64",
+  "builder_sha256": "4b0b7353eb4bf22c47ee24d855b55e5b6d43fdaf447d2a92971c09604bf7d447",
   "props_sha256": "354c4c8fca4b78499824c3f79bff061a93d5be145d3802f36c9b2a637a5d62de",
-  "generator_sha256": "b152c5ddbec8b738554c08e6aac5ac018c2333587378e40ff8d45a5bbd58f865",
+  "generator_sha256": "7651a1301d57cebd4cbf753f77e4ab9727c6d4b62779766507ae723460c4df45",
   "modules_sha256": {
-    "circuit_features": "6d3b9682eb21b55139755b7d407a2078196a72d76872e185fc280432bf50e221",
+    "circuit_features": "d3f2df8abec7d4529fba0f4f8009e110a9972357c698b2b8d4b57abb6c1e8037",
     "circuit_chunks": "a8377ca8bbc51a74aa11021012313c506eba0feb9ee6489fa801ec9408186613",
-    "track_geometry": "8253ded304aff0763c211125b45de5ac5fe9d0af11f3cf07322ab3808b995b30"
+    "track_geometry": "dd2bd2f5604b6f992891ab447e70e5ea595d22730c9861ac874b4f4915e936f6"
   },
   "chunk_triangles": {
     "c01_line_zero": 20500,

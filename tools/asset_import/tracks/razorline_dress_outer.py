@@ -14,7 +14,7 @@ from tracks.iron_chorus_dress import along
 
 SIZE.update({'riot-hall-a': (39.6, 16.6), 'riot-silos': (34.7, 14.4), 'riot-container-stack': (13.2, 5.9), 'riot-scaffold-tower': (7.0, 6.9),
              'riot-light-span': (22.2, 1.4), 'riot-lamp-post': (5.2, 1.8), 'riot-stage-tower': (12.8, 9.6), 'riot-tower-c': (18.6, 15.6),
-             'riot-mast': (7.2, 7.2), 'riot-stack': (19.2, 12.5), 'riot-stand-small': (14.2, 7.0), 'riot-fence-run': (18.3, 2.8),
+             'riot-mast': (7.2, 7.2), 'riot-stack': (19.2, 12.5), 'riot-stand-g': (12.4, 7.0), 'riot-fence-run': (18.3, 2.8),
              'riot-adboards': (18.0, 1.2), 'riot-tyres': (5.5, 2.0), 'riot-barrier-lamp': (1.0, 1.0), 'riot-yard-a': (40.6, 28.6),
              'riot-rails': (30.2, 6.4), 'riot-props-a': (7.4, 3.2), 'riot-props-b': (8.1, 2.9)})
 
@@ -26,7 +26,7 @@ PLANS = {
     'bridge': [('riot-container-stack', 15.0, 34.0, 'both', (.9, 1.15)), ('riot-silos', 30.0, 78.0, 'both', (.9, 1.1)),
                ('riot-hall-a', 44.0, 64.0, 'both', (.95, 1.15)), ('riot-scaffold-tower', 24.0, 44.0, 'both', (1.0, 1.2))],
     'detour': [('riot-scaffold-tower', 15.0, 28.0, 'both', (.95, 1.1)), ('riot-container-stack', 17.0, 36.0, 'both', (.9, 1.1)),
-               ('riot-stand-small', 9.0, 44.0, 'out', (1.0, 1.1))],
+               ('riot-stand-g', 9.0, 44.0, 'out', (1.0, 1.1))],
     'ring': [('riot-hall-a', 18.0, 52.0, 'out', (.95, 1.15)), ('riot-silos', 26.0, 90.0, 'out', (.9, 1.1)),
              ('riot-scaffold-tower', 14.0, 34.0, 'out', (.95, 1.15)), ('riot-container-stack', 15.0, 40.0, 'in', (.9, 1.1))],
     'finale': [('riot-hall-a', 34.0, 70.0, 'both', (.95, 1.1)), ('riot-silos', 46.0, 100.0, 'both', (.9, 1.1)),

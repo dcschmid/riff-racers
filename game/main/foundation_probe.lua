@@ -1,29 +1,78 @@
 -- Opt-in real-Bullet field validation. Does not write the player's profile.
 local M={}
 function M.new(session)
+    local laps=tonumber(require("game.core.build_info").dev_config("racing.foundation_laps","0"))
+    if laps and laps>=1 and laps<session.track.laps then session.track.laps=math.floor(laps) end
     for i,a in ipairs(session.karts) do
         for j=1,i-1 do
             local b=session.karts[j]
             assert((a.x-b.x)^2+(a.z-b.z)^2>2.6^2,"unsafe grid spacing")
         end
     end
-    print("FOUNDATION_READY difficulty="..session.difficulty.id.." grid="..#session.karts)
-    return {done=false,time=0}
+    print("FOUNDATION_READY difficulty="..session.difficulty.id.." grid="..#session.karts.." laps="..session.track.laps)
+    local trace=tonumber(require("game.core.build_info").dev_config("racing.foundation_trace","0"))
+    local probe={done=false,time=0,incidents=0,trace=trace and trace>=1 and trace<=#session.karts and math.floor(trace) or nil}
+    require("game.core.audio.events").on(session.bus,"recovery",function(d)
+        if probe.incidents>=16 then return end
+        probe.incidents=probe.incidents+1
+        print(string.format("FOUNDATION_RECOVERY id=%d time=%.2f reason=%s node=%s state=%s route=%s ramp=%s x=%.2f y=%.2f z=%.2f speed=%.2f airtime=%.2f surface=%s",
+            d.driver_id,session.race.elapsed,d.reason,tostring(d.node),d.ai_state or "none",d.route_id or "none",d.ramp_id or "none",
+            d.x,d.y,d.z,d.speed,d.airtime or 0,d.surface or "none"))
+    end)
+    require("game.core.audio.events").on(session.bus,"special_route_failed",function(d)
+        if (probe.route_incidents or 0)>=16 then return end
+        probe.route_incidents=(probe.route_incidents or 0)+1
+        local k,ai,state=session.karts[d.driver_id],session.ai[d.driver_id],session.routes[d.driver_id]
+        print(string.format("FOUNDATION_ROUTE_FAILED id=%d time=%.2f route=%s reason=%s next=%s x=%.2f y=%.2f z=%.2f speed=%.2f yaw=%.2f target_x=%.2f target_z=%.2f steer=%.2f target_speed=%.2f",
+            d.driver_id,session.race.elapsed,d.route_id,d.reason,tostring(state.next),k.x,k.y,k.z,k.speed,k.yaw,
+            ai.target_x or k.x,ai.target_z or k.z,ai.steer,ai.speed_target or 0))
+    end)
+    return probe
+end
+local function trace(probe,session)
+    if not probe.trace or (probe.trace_count or 0)>=120 or session.race.elapsed<(probe.trace_next or 0) then return end
+    probe.trace_next=session.race.elapsed+.25
+    local id=probe.trace;local k,a=session.karts[id],session.ai[id]
+    if not (a.route_candidate or a.jump_approach or k.ramp or session.routes[id].active) then return end
+    probe.trace_count=(probe.trace_count or 0)+1
+    print(string.format("FOUNDATION_TRACE id=%d time=%.2f node=%s x=%.2f y=%.2f z=%.2f yaw=%.2f speed=%.2f grounded=%s ramp=%s state=%s lane=%.2f target_lane=%.2f target_x=%.2f target_z=%.2f target_speed=%.2f blocked=%s reason=%s",
+        id,session.race.elapsed,tostring(k.track_node),k.x,k.y,k.z,k.yaw,k.speed,tostring(k.grounded),k.ramp or "none",a.state,a.lane,a.target_lane or 0,
+        a.target_x or 0,a.target_z or 0,a.speed_target or 0,tostring(a.safe_entry_blocked),a.reason))
+end
+-- Pit lane (Razorline Riot): the race AI must never drive onto lane-only ground. Counts the ticks any AI kart spends there (0 expected).
+local function pit_intrusions(probe,session)
+    local track=session.track
+    if not track.pitlane then return end
+    local query,pitlane=require "game.core.track.query",require "game.core.track.pitlane"
+    probe.pit_ticks,probe.pit_karts=probe.pit_ticks or 0,probe.pit_karts or {}
+    for i,k in ipairs(session.karts) do
+        if session.participants[i].type=="ai" then
+            local node,_,distance=query.nearest(track,k.x,k.z,k.y)
+            local p=track.points[node]
+            if distance>(p.width or track.width)/2+(p.shoulder or track.shoulder)+.5 and pitlane.contains(track,k.x,k.z,0) then
+                probe.pit_ticks=probe.pit_ticks+1;probe.pit_karts[i]=true
+            end
+        end
+    end
 end
 function M.check(probe,session,dt)
     if probe.done then return end
     probe.time=probe.time+dt
+    if session.race.phase=="racing" then pit_intrusions(probe,session);trace(probe,session) end
     if session.race.phase=="finished" then
         probe.done=true
+        require("game.core.race.telemetry").report(session)
         for i,d in ipairs(session.race.drivers) do
             local s=session.scoring[i]
             assert(d.finished and d.laps==session.track.laps and d.finish_time and d.best_lap,"missing valid finish")
             print(string.format("FOUNDATION_DRIVER entrant=%d driver=%s time=%.3f lap=%.3f riff=%d recoveries=%d routes=%s",
                 i,session.entries[i].driver,d.finish_time,d.best_lap,s.total,s.respawns,next(s.routes) or "none"))
         end
+        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d karts=%d",probe.pit_ticks or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
+        assert(not session.track.pitlane or (probe.pit_ticks or 0)==0,"an AI kart drove onto the pit lane")
         print("FOUNDATION_PASS difficulty="..session.difficulty.id.." grid="..#session.karts.." time="..session.race.elapsed)
         sys.exit(0)
-    elseif probe.time>420 then
+    elseif probe.time>session.track.laps*130 then
         probe.done=true
         for i,d in ipairs(session.race.drivers) do print("FOUNDATION_STUCK",i,d.laps,d.next_gate,session.karts[i].x,session.karts[i].z) end
         print("FOUNDATION_FAIL timeout");sys.exit(1)

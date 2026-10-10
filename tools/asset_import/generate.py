@@ -4,7 +4,7 @@ import json, math, hashlib, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from track_geometry import geometry, route_geometry, route_walls, ground_box, landmark_geometry, shoulder_at, deck_geometry
+from track_geometry import geometry, route_geometry, route_walls, ground_box, landmark_geometry, shoulder_at, deck_geometry, pit_road, pit_walls
 import track_paths
 
 def lua(value):
@@ -37,6 +37,7 @@ def collider(id,group,x,y,z,w,h,length,yaw=0,pitch=0):
 
 def signature(track):
     geometry_data={key:track.get(key) for key in ('width','shoulder','ramps','boost_pads','shortcuts','ground','chunks','timed_hazards','pulse_lanes','landing_zones')}
+    if 'pitlane' in track: geometry_data['pitlane']=track['pitlane']       # tracks without a pit lane keep their old signature
     # Newer feature keys join the hash only when present, so tracks without them keep their old signature.
     geometry_data.update({key:track[key] for key in ('grip_zones','conveyors','landmark_style') if key in track})
     geometry_data['landmarks']=track.get('landmarks',[])
@@ -67,8 +68,8 @@ def artifacts(track,paths=None):
     gx,gz,gw,gd=ground_box(track)
     scene+=collider('terrain','ground',gx,-.6,gz,gw,1,gd)
     road,walls,ramps=geometry(track)
-    walls=walls+route_walls(track)
-    for group,items in [('road',road),('wall',walls),('ramp',ramps),('route',route_geometry(track)),('deck',deck_geometry(track))]:
+    walls=walls+route_walls(track)+pit_walls(track)
+    for group,items in [('road',road),('wall',walls),('ramp',ramps),('route',route_geometry(track)),('deck',deck_geometry(track)),('pitroad',pit_road(track))]:
         for i,item in enumerate(items):
             scene+=collider(group+str(i),'wall' if group=='wall' else 'ground',*item)
     for id,*piece in landmark_geometry(track):

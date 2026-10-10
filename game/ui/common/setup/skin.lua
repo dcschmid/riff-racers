@@ -79,6 +79,7 @@ function M.header(self,kicker,title,context)
     if context then
         local block=controls.context(self,1228,620,context)
         for _,node in ipairs(block) do controls.fit(node,280);gui.set_outline(node,vmath.vector4(0,0,0,.18)) end
+        return block
     end
 end
 function M.chevrons(self,c,active)

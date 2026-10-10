@@ -19,6 +19,7 @@ p.add_argument('--driver',help='Development-only player driver id, e.g. nova_pul
 p.add_argument('--kart',help='Development-only player kart id, e.g. static_spark')
 p.add_argument('--views',default='grid,racing,furnace,jump,stage,final_riff')
 p.add_argument('--node',action='append',default=[],help='NAME=NODE[:SPEED[:LANE[:DELAY]]] opt-in review start (racing.review_node) captured after DELAY s')
+p.add_argument('--route',action='append',default=[],help='NAME=ROUTE:METRES[:SPEED[:DELAY]] opt-in review start on a shortcut deck (racing.review_route) captured after DELAY s')
 p.add_argument('--showcase',default='',help='comma list of opt-in close views: 1 front, 2 rear, 3 side, 4 portrait')
 p.add_argument('--timeout',type=int,default=420)
 p.add_argument('--track',default='iron_chorus',help='registry track id (racing.track)')
@@ -83,6 +84,11 @@ try:
         node,speed,lane,delay=(parts+['','','',''])[:4]
         TIMED[name]=float(delay or 1.6)
         run(['racing.review_node='+node,'racing.review_speed='+(speed or '20'),'racing.review_lane='+(lane or '0')],[name])
+    for spec in a.route:
+        name,rest=spec.split('=',1); parts=rest.split(':')
+        route,metres,speed,delay=(parts+['','','',''])[:4]
+        TIMED[name]=float(delay or 1.6)
+        run(['racing.review_route='+route+':'+metres,'racing.review_speed='+(speed or '20')],[name])
     if wanted: run([],wanted)
 except Exception as error:
     print('CAPTURE FAIL:',error); sys.exit(1)

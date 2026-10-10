@@ -20,7 +20,8 @@ function M.enter(self)
         view.background(self,.12)
         view.box(self,410,155,820,180,{.024,.032,.07,.88})
         view.text(self,70,196,string.upper(track.name),54)
-        view.text(self,70,128,content.world(track.world_id).config.name.."   /   "..track.laps.." LAPS",24,view.accent)
+        local laps=require("game.core.race.difficulty").get(state.launch.difficulty).lap_count
+        view.text(self,70,128,content.world(track.world_id).config.name.."   /   "..laps.." LAPS",24,view.accent)
         view.button(self,965,110,245,"SKIP / START","skip_reveal")
     elseif current=="RECONNECT" then
         view.background(self,.9);view.header(self,"YOUR BAND IS ON HOLD","RECONNECT CONTROLLER")

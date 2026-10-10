@@ -57,6 +57,24 @@ for _=1,60 do runtime.step(s,idle,1/60,false) end
 check(recovered>=1 and s.race.drivers[1].next_gate==gate,'terrain under the deck recovers without checkpoint credit')
 check(s.karts[1].y>1,'recovery puts the kart back on the elevated road')
 
+-- A validated shortcut can legitimately run below the nearest main-road deck.
+local lower=fixtures.loop{rise=9};query.prepare(lower)
+local lp=lower.points[top]
+lower.shortcuts={{id='lower',node=top,exit_node=top+3,width=6,entry_gate=1,timeout=8,
+    points={{x=lp.x-15,z=lp.z,y=2,speed=20},{x=lp.x+15,z=lp.z,y=2,speed=20}}}}
+s=runtime.new(world,lower,fixtures.flat(2));manager.start(s.race);manager.step(s.race,3.1)
+local route=s.track.shortcuts[1];route.entry_gate=s.race.drivers[1].next_gate
+s.routes[1].active,s.routes[1].next,s.routes[1].time=route,2,0
+k=s.karts[1];k.x,k.z,k.y=lp.x,lp.z,2.28
+recovered=0;events.on(s.bus,'recovery',function(d) if d.driver_id==1 then recovered=recovered+1 end end)
+for _=1,120 do runtime.step(s,idle,1/60,false) end
+check(recovered==0 and s.routes[1].active==route,'a lower validated deck never triggers the elevated-road fall watchdog')
+local routes=require 'game.core.track.routes'
+k.y=0
+check(not routes.grounded_on_deck(k,s.routes[1]),'terrain underneath the lower deck is not protected')
+k.y=2.28;route.points[1].air=true
+check(not routes.grounded_on_deck(k,s.routes[1]),'ground contact during an air leg is not protected')
+
 -- Ramps can sit on a route deck: the frame comes from the route points and carries their height.
 local routed=fixtures.loop{rise=9,shortcuts={{id="hi",name="HIGH",node=5,exit_node=12,width=6,kind="bridge",entry_gate=1,timeout=8,
     points={{x=0,z=24,y=0,speed=20},{x=2,z=40,y=3,speed=20},{x=4,z=60,y=3,speed=20},{x=0,z=72,y=0,speed=20}}}},

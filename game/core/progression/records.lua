@@ -14,10 +14,12 @@ end
 function M.layout(track_id) return (tracks[track_id] or {}).record_layout end
 local function current(record,layout) return layout==nil or record.layout==layout end
 -- The personal-best times that still count on this track: best_total, best_lap.
-function M.times(record,track_id)
+function M.times(record,track_id,laps)
     record=record or {}
     if not current(record,M.layout(track_id)) then return nil,nil end
-    return record.best_total,record.best_lap
+    local total=record.best_total
+    if laps then total=(record.totals or {})[tostring(laps)] or ((record.total_laps or 3)==laps and record.best_total or nil) end
+    return total,record.best_lap
 end
 -- Stale times are parked in `legacy_times` (one slot, newest revision wins) instead of being deleted.
 local function retire(record,layout)
@@ -25,11 +27,19 @@ local function retire(record,layout)
     if record.best_total or record.best_lap then
         record.legacy_times={best_total=record.best_total,best_lap=record.best_lap,layout=record.layout or 0}
     end
-    record.best_total,record.best_lap=nil,nil
+    record.best_total,record.best_lap,record.totals=nil,nil,nil
 end
 local function update(record,r,layout)
     retire(record,layout);record.layout=layout or record.layout
-    record.best_total=math.min(record.best_total or math.huge,r.total_time)
+    local laps=r.lap_count or 3
+    record.totals=record.totals or {}
+    if record.best_total then
+        local key=tostring(record.total_laps or 3)
+        record.totals[key]=math.min(record.totals[key] or math.huge,record.best_total)
+    end
+    local key=tostring(laps)
+    record.totals[key]=math.min(record.totals[key] or math.huge,r.total_time)
+    record.best_total,record.total_laps=record.totals[key],laps
     if r.best_lap then record.best_lap=math.min(record.best_lap or math.huge,r.best_lap) end
     record.best_riff=math.max(record.best_riff or 0,r.riff_score)
     if rating_index(r.rating)>rating_index(record.best_rating) then record.best_rating=r.rating end

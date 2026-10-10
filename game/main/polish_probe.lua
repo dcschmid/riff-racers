@@ -21,9 +21,12 @@ function M.new(session)
     end)
     events.on(session.bus,"special_route_complete",function(data)
         if data.driver_id~=1 then return end
-        -- The first shortcut of the track pays its own configured reward (per-route Groove, base `route` as fallback).
+        -- The first shortcut of the track pays its own configured reward (per-route Groove, base `route` as fallback); a route with a jump
+        -- also pays the once-per-lap AIRTIME reward of its ramp, earned on the way.
         local groove=session.world.groove
-        assert(k.groove==(groove.routes[r.reward] or groove.route),"Route reward mismatch")
+        local jump=0
+        for _,ramp in ipairs(session.track.ramps or {}) do if ramp.route==r.id then jump=groove.landing end end
+        assert(k.groove==(groove.routes[r.reward] or groove.route)+jump,"Route reward mismatch")
         assert(d.next_gate==r.entry_gate,"Route granted checkpoint credit")
         p.completed=true; p.complete_time=p.time
         print("POLISH_PROBE_SOLO_PASS",p.time,k.groove)

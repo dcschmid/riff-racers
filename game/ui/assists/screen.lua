@@ -37,7 +37,7 @@ local function build_context(self,world,track)
     local row=self.dm.rows[self.dm.committed]
     skin.display(self,L.col,177,"RACE DIFFICULTY",15,T.orange)
     skin.display(self,L.col,148,row.name,31,(L.TONES[row.tone] or L.TONES.standard).label[2],512)
-    skin.text(self,L.col,121,(self.m.from_setup and row.racers.." RACERS  -  " or "").."FANS "..row.fans,17,T.pale)
+    skin.text(self,L.col,121,(self.m.from_setup and row.racers.." RACERS / "..row.laps.." LAPS / " or "").."FANS "..row.fans,17,T.pale)
     if self.m.tour then skin.text(self,L.col,96,"CO-OP TOUR",16,T.muted)
     elseif self.m.from_setup then skin.text(self,L.col,96,string.upper(track.name).."  -  "..string.upper(world.config.name),16,T.muted,512) end
 end
@@ -66,7 +66,7 @@ function M.enter(self)
     self.changed=-10;self.shown=math.max(1,math.min(self.focus,self.m.count))
     setup.begin(self,{identity="assists",paused=paused})
     skin.header(self,model.kicker(self.m.from_setup and "DIFFICULTY" or nil),"DRIVING ASSISTS",self.m.from_setup and
-        dmodel.context{track_name=track.name,world_name=world.config.name,laps=track.laps,tour=self.m.tour} or model.context(self.m))
+        dmodel.context{track_name=track.name,world_name=world.config.name,laps=self.dm.rows[self.dm.committed].laps,tour=self.m.tour} or model.context(self.m))
     build_cards(self);build_promise(self);build_context(self,world,track)
     skin.button(self,L.buttons.back.x,L.bar_y,L.buttons.back.w,"BACK","assists_back",{size=24,nudge=false,pad=30})
     if state.error then skin.text(self,L.panel.x,151,state.error,15,T.orange,L.panel.w) end

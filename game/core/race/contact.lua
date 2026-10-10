@@ -1,0 +1,27 @@
+-- Existing symmetric kart contact resolution; Bullet walls remain in kart/body.script.
+local tuning=require "game.core.kart.tuning"
+local controller=require "game.core.kart.controller"
+local events=require "game.core.audio.events"
+local M={}
+function M.step(session)
+    for i=1,#session.karts-1 do
+        for j=i+1,#session.karts do
+            local a,b=session.karts[i],session.karts[j]
+            local dx,dz=a.x-b.x,a.z-b.z
+            local distance=math.sqrt(dx*dx+dz*dz)
+            if distance<tuning.radius*2 and math.abs(a.y-b.y)<1.2 then
+                local nx,nz=1,0
+                if distance>0.001 then nx,nz=dx/distance,dz/distance end
+                local depth=tuning.radius*2-distance
+                local closing=math.max(0,-(a.vx-b.vx)*nx-(a.vz-b.vz)*nz)
+                local contact_id="kart:"..i..":"..j
+                local wa,wb=session.profiles[i].weight,session.profiles[j].weight
+                events.emit(session.bus,"significant_collision",{driver_id=i,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,-a.vx*nx-a.vz*nz)})
+                events.emit(session.bus,"significant_collision",{driver_id=j,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,b.vx*nx+b.vz*nz)})
+                controller.contact(a,nx,nz,depth*wb/(wa+wb),tuning)
+                controller.contact(b,-nx,-nz,depth*wa/(wa+wb),tuning)
+            end
+        end
+    end
+end
+return M

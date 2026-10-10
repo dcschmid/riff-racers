@@ -52,8 +52,11 @@ def license_index(root):
         used=[r for r in recipes if any(l['source']==p['source'] for l in r.get('layers',[]))]
         lines+=['## '+p['name'],'',f"Creator: {p['creator']} — {p['website']}",f"Source: {p['url']}",f"Acquired: {p['download']}",f"License: {p['license']}",f"Original name: {p['original_filename']}",f"Obtained file: {p['source']}",f"SHA256: `{p['sha256']}`",'Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.','ZIP members used: '+', '.join(sorted({l['member'] for r in used for l in r.get('layers',[]) if l['source']==p['source'] and l.get('member')})) if p['source'].endswith('.zip') else 'No archive members.', 'Runtime outputs:']
         lines+=['- '+r['output'] for r in used];lines+=['']
+    original=[p for p in packs if music.project_original(p)]
+    creators=', '.join(dict.fromkeys(p['creator'] for p in original))
+    tools=', '.join(dict.fromkeys(p['creation_tool'] for p in original))
     lines+=['The engine source currently carries CC0; the creator explicitly replaced an earlier incompatible sample with public-domain material. Only current loop_0.wav is used.','',
-        '## Original project soundtrack','', 'Supplied by the project owner as original Riff Racers music. LicenseRef-Project-Original; no CC0 dedication. No master changes. Stereo Vorbis derivatives use static attenuation; reviewed edits are recorded in music.json.','']
+        '## Original project soundtrack','', f'Original soundtrack created by {creators} using {tools}. LicenseRef-Project-Original; no CC0 dedication. No master changes. Stereo Vorbis derivatives use static attenuation; reviewed edits are recorded in music.json.','']
     for p in packs:
         if music.project_original(p):lines += [p['name']+' — '+p['source'], 'SHA256: `'+p['sha256']+'`','']
     return '\n'.join(lines)

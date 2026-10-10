@@ -245,6 +245,7 @@ def circuit(paths):
     circuit_features.landing_strips(track,cube)
     circuit_features.pulse_lanes(track,cube)
     circuit_features.corridors(track,cube)
+    circuit_features.pit_lane(track,cube)
     circuit_features.mosh_arena(track,cube,cylinder)
     circuit_features.tunnel_floor(track,cube)
     circuit_w1.track_extras(track,cube,cylinder,beam,col)

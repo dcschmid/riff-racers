@@ -22,7 +22,10 @@ local function adv(m,s,seconds,over)
     return v
 end
 local function fresh(opts,over)
-    local s=sample.session(opts)
+    -- Explicit three-lap fixture exercises generic HUD triggers independently of race presets.
+    local fixture={laps=3,drivers=8}
+    for k,v in pairs(opts or {}) do fixture[k]=v end
+    local s=sample.session(fixture)
     local m=model.new()
     local v=model.step(m,s,ctx(over))
     return s,m,v
@@ -366,6 +369,12 @@ check(v.feed.text=="+12 GROOVE / DRIFT" and v.feed.alpha==1,"feedback toast pass
 
 -- preview scenarios (racing.hud_preview) ------------------------------------------------------------------------
 local preview=require "game.ui.hud.preview"
+for _,row in ipairs(require("game.core.race.difficulty").data) do
+    local p=preview.new("finish",row.id)
+    preview.step(p,2)
+    check(p.s.track.laps==row.lap_count and #p.s.race.drivers==row.racer_count and p.s.race.drivers[1].laps==row.lap_count,
+        "HUD preview uses the selected race format: "..row.id)
+end
 local function play(name,seconds)
     local p=preview.new(name)
     local m=model.new()

@@ -1,8 +1,7 @@
--- Defold adapter for the paginator's measure(text,size): widths come from the real label font (the same metrics
--- view.text_width uses), memoised per string because the book is measured once and a word repeats often.
+-- Real label-font metrics; the cache lives only as long as the active reading pane.
 local M={}
-local widths={}
 function M.new()
+    local widths={}
     local font=gui.get_font_resource(hash("label"))
     return function(text,size)
         local w=widths[text]

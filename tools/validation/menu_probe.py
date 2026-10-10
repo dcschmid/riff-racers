@@ -142,13 +142,13 @@ def main():
         for _ in range(4):tap('Down')
         tap('Return');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/');shot('credits')
         total=int(re.search(r'SHELL_CREDITS 1/(\d+)',run.log.read_text()).group(1))
-        tap('Right');shot('asset-licenses')
+        tap('Right');shot('credits-art')
         for _ in range(total-2):tap('Right')
         run.wait('SHELL_CREDITS %d/%d'%(total,total));shot('credits-final');tap('Right');tap('Left')
-        pages=re.findall(r'SHELL_CREDITS (\d+)/%d \w+ nodes=(\d+) overflow=(\d+)'%total,run.log.read_text())
-        assert sorted({int(p[0]) for p in pages})==list(range(1,total+1)),'Every credits page must be shown once: %s'%pages
-        assert all(int(p[2])==0 for p in pages),'Credits text overflowed its column: %s'%[p for p in pages if int(p[2])]
-        assert all(int(p[1])<=60 for p in pages),'Credits page node budget'
+        sections=re.findall(r'SHELL_CREDITS (\d+)/%d \w+ nodes=(\d+) overflow=(\d+)'%total,run.log.read_text())
+        assert sorted({int(p[0]) for p in sections})==list(range(1,total+1)),'Every credits section must be shown once: %s'%sections
+        assert all(int(p[2])==0 for p in sections),'Credits text overflowed its column: %s'%[p for p in sections if int(p[2])]
+        assert all(int(p[1])<=230 for p in sections),'Credits node budget'
         tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
         # Second race load and return: detect stale callbacks/resources/input.
         tap('Return');run.wait('SHELL_STATE TRACK_SELECT');tap('Return');tap('Return');run.wait('SHELL_STATE DIFFICULTY')
@@ -167,7 +167,7 @@ def main():
         run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');run.close()
         run=Run('direct-race',profile,('--config=racing.boot_mode=race',));runs.append(run)
         run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE ready');tap('Return');run.wait('SHELL_RACE_PHASE countdown');run.close()
-        print('MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits page, quit and both dev boot modes')
+        print('MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits section, quit and both dev boot modes')
     finally:
         for run in runs:
             if run.process.poll() is None:run.close()

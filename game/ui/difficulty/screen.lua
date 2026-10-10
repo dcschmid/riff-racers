@@ -20,7 +20,7 @@ local function refresh(self)
     gui.set_text(s.name,row.name)
     local c=(L.TONES[row.tone] or L.TONES.standard).label[2]
     gui.set_color(s.name,vmath.vector4(c[1],c[2],c[3],1))
-    gui.set_text(s.stats,row.racers.." RACERS  -  FANS "..row.fans..(row.note and ("  -  "..row.note) or ""))
+    gui.set_text(s.stats,row.racers.." RACERS / "..row.laps.." LAPS / FANS "..row.fans)
     gui.set_text(s.assists,"ASSISTS  "..model.assists_line(state.settings.assists))
     cards.mark(self,self.m.committed);detail.label(self)
 end
@@ -42,7 +42,8 @@ function M.enter(self)
     if not c.entered then self.focus=self.m.committed;c.entered=true end
     self.changed=-10
     setup.begin(self,{identity="difficulty"})
-    skin.header(self,"03 / SET YOUR STAGE","RACE DIFFICULTY",model.context{track_name=track.name,world_name=world.config.name,laps=track.laps,tour=self.m.tour})
+    self.world_name=world.config.name
+    self.context=skin.header(self,"03 / SET YOUR STAGE","RACE DIFFICULTY",model.context{track_name=track.name,world_name=world.config.name,laps=self.m.rows[model.preview(self.m,self.focus)].laps,tour=self.m.tour})
     skin.text(self,L.col+14,L.pill.y,"Opponent strength and rewards. Driving Assists are independent.",18,T.pale)
     view.box(self,L.col+2,L.pill.y,3,L.pill.h,T.magenta)
     cards.build(self,self.m);build_summary(self)
@@ -60,6 +61,9 @@ function M.update(self,dt)
     local command=setup.update(self,dt)
     local preview=model.preview(self.m,self.focus)
     if preview~=self.shown then self.shown=preview;detail.show(self,preview);self.changed=self.time end
+    if self.context and not self.m.tour then
+        gui.set_text(self.context[2],string.upper(self.world_name).."  -  "..self.m.rows[preview].laps.." LAPS")
+    end
     local kp=motion.seg(self.time-self.changed,0,T.motion.swap,motion.outcubic)
     local pos=gui.get_position(self.detailg);pos.x=pos.x+(1-kp)*12;gui.set_position(self.detailg,pos)
     local col=gui.get_color(self.detailg);col.w=col.w*kp;gui.set_color(self.detailg,col)

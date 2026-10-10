@@ -6,10 +6,13 @@ travelling hoists, and the press rows stay readable because nothing stands insid
 import math
 from layout_life import entry
 from layout_props import SIZE
+from layout_features import at
 from tracks.iron_chorus_dress import along
+from tracks.razorline_cut import keep_out
 
 SIZE.update({'riot-core-wall-furnace': (16.0, 3.0), 'riot-core-wall-fans': (16.0, 3.0), 'riot-core-wall-pipes': (16.0, 3.0),
-             'riot-core-hoist': (18.0, 2.5), 'riot-core-rig': (17.6, 18.0), 'riot-fan-rotor': (3.5, .4), 'riot-core-ingot': (2.0, 1.2)})
+             'riot-core-hoist': (18.0, 2.5), 'riot-core-rig': (17.6, 18.0), 'riot-fan-rotor': (3.5, .4), 'riot-core-ingot': (2.0, 1.2),
+             'razor-core-chains': (16.8, 2.1)})
 WALLS = ('riot-core-wall', 'riot-core-wall-furnace', 'riot-core-wall-pipes', 'riot-core-wall', 'riot-core-wall-fans', 'riot-core-wall-pipes')
 FANS = (-5.2, 0.0, 5.2)           # fan hub positions on riot-core-wall-fans (model x); hub height 5.0 m, blade plane 2.12 m in front of the wall
 TROLLEY = 2.8                     # trolley position on riot-core-hoist (model x); the load pivots 5.7 m above the road
@@ -54,7 +57,8 @@ def machine_walls(P, ctx, lo, hi, press_nodes):
             nxt = ctx.node_after(node, 16.6)
             if nxt <= node:
                 break
-            if not any(abs(node - pn) <= 2 for pn in press_nodes):
+            x, z, _ = at(P.nodes, node, 0, side * (P.edge(node) + 5.0))
+            if not any(abs(node - pn) <= 2 for pn in press_nodes) and not keep_out(P.track, x, z):      # the mouth of the Catwalk Cut stays open
                 wall_at(P, 'core_wall', WALLS[k % len(WALLS)], node, side * (P.edge(node) + 5.0))
             node, k = nxt, k + 1
 
@@ -68,6 +72,7 @@ def roof_rigging(P, ctx, lo, hi, press_nodes):
             P.at_node('core_rig', 'riot-core-rig', node, 0, face='forward', spans=True)
             if k % 2 == 1:
                 machines(P, P.at_node('core_hoist', 'riot-core-hoist', node, 0, along=5.0, face='forward', spans=True), 'hoist')
+            P.at_node('core_chains', 'razor-core-chains', node, 0, along=-4.0, face='back', spans=True)      # ballast blocks on chains: the hazard faces turn to the driver
         nxt = ctx.node_after(node, 18.4)
         if nxt <= node:
             break

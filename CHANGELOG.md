@@ -29,6 +29,21 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- Razorline Riot Round 5 (final polish, validation and freeze; no new content): the Catwalk Cut is only announced once a kart is on its narrow deck (`confirm_gate`), so bots and humans that drive the safe loop no longer trigger a shortcut attempt, its cue and a `deck` failure at the shared mouth (16 failures per AI race before, 0 now); the painted pit-lane floor no longer z-fights with the racing road; the jump probe measures the risk / reward in seconds (a clean jump saves 2.2 s, a deliberate fall costs at least 2.3 s), a gate-level anti-exploit test covers the finish line in the lane, and controller trials drive Knife Alley and the jump through a virtual gamepad. Razorline Riot is marked final / frozen (docs/worlds/razorline-riot.md).
+- Razorline Riot Round 4, the **pit lane** ("Underground Riot Service Area"): a service lane that leaves the Riot Finale before the last chicane, loops outside the last corner, runs beside the start
+  straight past six service bays and merges back before the Riot Kicker. Infrastructure only: no speed limit, stops, service or AI use yet, but a complete foundation for them: a clear PIT ENTRY gantry and
+  orange-edged mouth, a PIT EXIT gantry and merge, named hooks (entry, speed zone start / end, six bay positions, timing line, exit), service zones, AI-pit-line-shaped centre line, respawns inside the lane.
+  The lane shares the race checkpoints (gates 22, 23, 24, finish, 2 carry a lateral span), so a lap through it counts exactly once and a reverse run, a skipped gate or a wall cut earns nothing; it is 18 % longer
+  than the racing line and costs about 9 s over the same stretch by geometry alone. 29 new original kit modules (steel pit wall with a hazard band, LED strip and catch fence; three equipment variants of an open
+  workshop bay with fascia, trusses, tool cabinets, tyre racks, hoist and loft; numbered bay signs; entry / exit gantries; overhead service trusses; a crew platform with a strategy desk; masts, carts, cases, tyre
+  stacks, signs and three static crew figures), a painted floor (centre dashes, numbered service boxes, chevrons, the finish line across the lane) and scaffold crowd towers outside. The crowd and stands of the track side
+  stay; the pit side of the arena is the service area. Tooling: `./tools/defold pit-probe` (10 real-engine scenarios), `tests/razorline_pit.lua`, `tests/test_pitlane.py`, `tools/validation/pitlane.py`, the lap probe
+  profile `pit:<laps>`, `racing.review_route=riot_pit:<metres>`. The racing line, every gate, hazard, route and pace band are unchanged.
+- Razorline Riot Polish 3: the Catwalk Cut is now a real risk / reward shortcut with a **risk jump** over a machinery pit (SHORTCUT gate, climb, ramp, a 22 m gap with
+  fire, wrecked conveyors and a crane with hanging loads, a landing platform and a descent; 5.8 m wide deck, about 17 m/s needed at the lip; it grants no checkpoint credit
+  and pays once per lap). The grandstands and the Knife Alley platform have a new crowd of individual fans (14 poses, 8 hair / headwear styles, flags, phones, flares),
+  the Core Pit roof carries chain and ballast rigs, and the near-black share of the kit fell from 26 % to 4 % (an early colour-space bug that made the new modules too dark was found and fixed). 12 new kit modules; the safe loop around the infield is wider.
+  Tooling: `./tools/defold cut-probe`, `tests/razorline_cut.lua`, `racing.review_route`, a route may declare `ai_min_speed`; a bridge route with a route ramp may have an airborne leg.
 - Razorline Riot V2 (full rebuild of the second Metal track; Iron Chorus untouched). A new 1.9 km, 371-node clockwise lap in seven sections: Riot
   Arena (RIFF RACERS gantry, scaffold stands with a packed crowd, burner pylons), Knife Alley (six rapid direction changes between riot walls), Razor Bridge
   (an 8 m raised steel deck with W-piers and A-frame arches), Core Pit (a roofed tunnel with six telegraphed hanging presses), Catwalk Cut (a narrow raised

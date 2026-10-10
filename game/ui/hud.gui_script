@@ -26,6 +26,8 @@ function update(self,dt)
         -- the scenario clock starts when the race screen is up, not while the shell still shows loading/intro
         if state.current~="RACE" then hud.visible(self.hud,false);return end
         local mod=self.preview_mod
+        local difficulty_id=bridge.current and bridge.current.difficulty.id
+        if difficulty_id and self.preview.difficulty_id~=difficulty_id then self.preview=mod.new(self.preview.name,difficulty_id) end
         ctx.dt,ctx.screen,ctx.records,ctx.profile,ctx.track_id=wall,"RACE",mod.records,mod.profile,"sample_ring"
         hud.visible(self.hud,true)
         hud.step(self.hud,mod.step(self.preview,wall),ctx)

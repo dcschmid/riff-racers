@@ -73,7 +73,7 @@ scripted collision response, not physically simulated vehicle impacts.
 
 `race/manager.lua`: ready → countdown → racing → finished. Pause freezes gameplay
 and music. Individual drivers can finish while the remaining drivers continue;
-finished karts coast. Three laps finish each racer; the global phase ends when the
+finished karts coast. The selected difficulty's 3–7 laps finish each racer; the global phase ends when the
 field finishes. Co-op waits for both humans, then applies the existing 20-second AI
 classification timeout from the last human finish. Restart returns to the grid.
 
@@ -87,11 +87,15 @@ checkpoint interval. Best-lap times are recorded at validated finish crossings. 
 
 ## AI and camera
 
-`ai/driver.lua` finds a nearest racing segment, looks ahead by speed, computes a
-signed heading error, then produces ordinary kart controls. Node speed targets,
-deterministic lane offsets and a simple traffic avoidance offset provide basic
-passing. Stuck drivers recover through the common controller path. No learning,
-randomness, pathfinding dependency or rubber banding is used.
+`ai/driver.lua` produces ordinary shared kart controls at 60 Hz. Derived smoothed
+targets, curvature and available width guide approach/apex/exit positions and a
+backward braking envelope. Staggered 8–12 Hz decisions use cached track-space
+traffic for committed passes, aborts, one-choice defense and occupied-lane safety.
+Difficulty and driver traits resolve once per session; seeded contextual mistakes,
+route risk, jump landing guidance and staged recovery retain distinct drivers.
+There is no player targeting or rubber banding. Shared boosts obey their existing
+speed ceiling and braking overrides their acceleration for every kart.
+See [ai-difficulty.md](ai-difficulty.md) and [competitive-ai-worklog.md](competitive-ai-worklog.md).
 
 `camera/chase.lua` provides exponential follow smoothing, speed-based distance/FOV,
 forward look-ahead, wall raycast avoidance and stable height over jumps. Camera heading is smoothed independently of kart yaw, with subtle drift framing,
@@ -154,6 +158,13 @@ race checkpoint state. One route reward per lap is retained through recovery.
 JSON route geometry is shared by Blender and Bullet; height-aware surface queries
 penalize falling under the bridge. Main road width may vary per racing node.
 
+`track/pitlane.lua` (Round 4) is the runtime side of an optional `track.pitlane` block (Razorline Riot): a second drivable surface beside the racing road, built from data
+(`tools/asset_import/tracks/razorline_pit*.py`). It is not a route: a pit lane crosses mandatory gates, so checkpoints carry an optional lateral `span` (`query.prepare` turns it into
+`gate.lo/hi`, `query.crossed` tests the plane against them) and the lane shares the checkpoints with the racing line. `query.surface` reports the lane polygon as road,
+`race_manager.recovery_spawn` returns a racer that is in the lane and off the racing asphalt to a pit respawn tagged with its gate interval, and the collision generator adds slabs and
+walls from the same data (`track_geometry.pit_road/pit_walls`, barrier openings through `wall_gap`). Tracks without the block are untouched (the track signature only includes it when present).
+The lane exposes marker hooks, bays and an AI-route-shaped polyline for a later pit gameplay task; nothing in a race reads them yet. Rules and evidence: `worlds/razorline-riot.md`, "Pit lane".
+
 `feedback/effects.lua` creates a fixed pool of 18 opaque model shards once and
 reuses it across restarts. Player drift tiers, boost and landing/Remix bursts drive
 this pool. No effect physics or unbounded particle allocations are introduced.
@@ -170,7 +181,9 @@ no texture samplers, PBR middleware or shader dependencies are needed for this s
 
 The environment is one static model; five karts are separate small models. Static
 road/wall boxes support raycasts and collision; props have no dynamic physics.
-Nearest-segment scans are linear over 96 nodes, appropriate for five drivers.
+AI tracking searches nearby segments during coherent motion, with full searches
+for recovery and layered crossings. Twelve-racer traffic uses cached scalar proximity
+at staggered 8–12 Hz and adds no physics queries.
 Do not build a spatial index before measuring a larger track. A few small input/event
 allocations remain; profile before complicating the interfaces. Scene-level batching
 trades away fine-grained culling; split static zones only when measured necessary.
@@ -291,7 +304,7 @@ The race runtime accepts optional difficulty/assists/seed options and resolves a
 
 Scoring subscribes to the existing event bus and validates the race manager's progress interval. `core/scoring` owns score/style/claims; `core/results` builds standings, bonuses and rating data; `core/progression` owns profile/challenges/rewards/records. Player telemetry freezes in the finish step. `app/results_flow` waits for field classification, commits once, then the persistent shell GUI presents standings/performance/rewards/actions. `app/result.snapshot` preserves its legacy API and accepts a profile for the complete result.
 
-Editable JSON is under `game/content/foundation`; generated Lua is included in the existing shell data generator. `./tools/assets data` refreshes it and `./tools/validate` validates cross references. One version-3 profile backs preferences, Solo and co-op progression. See scoring.md, results.md, difficulty.md, ai-difficulty.md, progression.md, rewards.md and challenges.md for module contracts. The pure championship adapter supplies the co-op tour points.
+Editable JSON is under `game/content/foundation`; generated Lua is included in the existing shell data generator. `./tools/assets data` refreshes it and `./tools/validate` validates cross references. One version-4 profile backs preferences, Solo and co-op progression, with total-time records separated by race lap count. See scoring.md, results.md, difficulty.md, ai-difficulty.md, progression.md, rewards.md and challenges.md for module contracts. The pure championship adapter supplies the co-op tour points.
 
 ### Local co-op
 
@@ -322,7 +335,7 @@ handling, scoring or race invariants. Restart/finalization explicitly stop bank
 voices; pause freezes race sound while UI stays active. Audio-only metal contact
 does not replace gameplay road/offroad detection.
 
-Master, SFX, Ambience, UI and Music settings share the existing version-3 profile.
+Master, SFX, Ambience, UI and Music settings share the existing version-4 profile.
 Mureka integration uses a generic shell-owned player and data-driven native banks.
 External SFX originals under assets/audio/source are CC0 only, pinned in the canonical
 license registry, and processed by deterministic tools/audio recipes. New runtime

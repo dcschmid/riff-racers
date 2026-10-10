@@ -33,10 +33,10 @@ def artifacts(root=ROOT):
     out['game/app/app.collection']='name: "app"\nembedded_instances { id: "app" data: '+json.dumps(base+''.join(proxies))+' }\n'
     previews=sorted({w['preview'] for w in worlds}|{t['preview'] for t in tracks})
     out['game/ui/previews.atlas']=''.join('images { image: '+json.dumps(p)+' }\n' for p in previews)+'margin: 2\nextrude_borders: 2\n'
-    # Structured credits come straight from the license sources (ASSETS.md, AUDIO_ASSETS.md, registry license files);
-    # credits_audit proves every word survives, so there is never a second hand-maintained database.
+    # Player credits reference the verified registry and exact license resources.
     import credits_parse
     out['game/content/credits.lua']=credits_parse.build(root)
+    out['THIRD_PARTY_NOTICES.txt']=credits_parse.notices(root)
     foundation=root/'game/content/foundation'
     if foundation.is_dir():
         for path in sorted(foundation.glob('*.json')):

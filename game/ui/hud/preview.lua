@@ -5,8 +5,10 @@
 local sample=require "game.ui.hud.sample"
 local derive=require "game.ui.hud.derive"
 local events=require "game.core.audio.events"
+local difficulty=require "game.core.race.difficulty"
 local M={}
-M.records={sample_ring={overall={best_lap=41,best_total=125}}}
+M.records={sample_ring={overall={best_lap=41,totals={}}}}
+for _,row in ipairs(difficulty.data) do M.records.sample_ring.overall.totals[tostring(row.lap_count)]=row.lap_count*41+2 end
 M.profile={campaign={tracks={sample_ring={best_position=3}}}}   -- a stored Bronze: 1st or 2nd upgrades it, 5th earns no chip
 -- Put driver i `meters` along the lap: gate state, nearest node and the kart pose, as the race manager would.
 local function place(s,i,meters)
@@ -38,8 +40,8 @@ local function field(s,player_meters)
         s.race.drivers[i].position=PLACES[i] or i
     end
 end
-local function fresh(phase,elapsed,countdown)
-    local s=sample.session({phase=phase,elapsed=elapsed,countdown=countdown})
+local function fresh(phase,elapsed,countdown,difficulty_id)
+    local s=sample.session({phase=phase,elapsed=elapsed,countdown=countdown,difficulty=difficulty_id})
     s.karts[1].speed=19
     field(s,1500)
     s.scoring[1].total,s.scoring[1].multiplier=1250,1.5
@@ -88,7 +90,7 @@ local function finishing(position)
         drive(p,dt)
         local s,d=p.s,p.s.race.drivers[1]
         if p.t>1.5 and not d.finished then
-            d.laps,d.finished,d.finish_time,d.lap_start,d.best_lap,d.position=3,true,s.race.elapsed,s.race.elapsed,39.4,position
+            d.laps,d.finished,d.finish_time,d.lap_start,d.best_lap,d.position=s.track.laps,true,s.race.elapsed,s.race.elapsed,39.4,position
             s.race.finish_order[1]=1
             local rank=0
             for i=2,#s.race.drivers do
@@ -124,7 +126,7 @@ local EVENTS={
     function(s) s.race.drivers[1].position,s.race.drivers[2].position=3,2 end,                                           -- POSITION LOST
     function(s) s.karts[1].groove=61 end,                                                                                -- AMPLIFY READY
     function(s) s.banners[1]={text="Smelter Gate",time=2.4};s.banner=s.banners[1] end,                                   -- section
-    function(s) local d=s.race.drivers[1];d.laps,d.lap_start,d.best_lap,d.passed=2,76,37.5,#s.track.checkpoints*2 end,   -- FINAL LAP
+    function(s) local d=s.race.drivers[1];d.laps,d.lap_start,d.best_lap,d.passed=s.track.laps-1,76,37.5,#s.track.checkpoints*(s.track.laps-1) end, -- FINAL LAP
     function(s) s.feedback.text,s.feedback.time="+14 GROOVE / DRIFT",1.5 end,                                            -- feed
 }
 function SCRIPTS.callouts(p,dt)
@@ -136,11 +138,11 @@ function SCRIPTS.callouts(p,dt)
     end
     if p.t>.8+3.2*(#EVENTS+1) then p.restart=true end
 end
-function M.new(name)
-    local p={name=SCRIPTS[name] and name or "race",t=0,index=0}
+function M.new(name,difficulty_id)
+    local p={name=SCRIPTS[name] and name or "race",difficulty_id=difficulty_id,t=0,index=0}
     p.script=SCRIPTS[p.name]
     local function build()
-        p.s=p.name=="start" and fresh("countdown",0,3) or fresh("racing",52)
+        p.s=p.name=="start" and fresh("countdown",0,3,difficulty_id) or fresh("racing",52,nil,difficulty_id)
         p.t,p.index,p.restart,p.flipped=0,0,false,false
         if p.name=="start" then p.s.race.drivers[1].position=1 end
     end

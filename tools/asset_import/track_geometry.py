@@ -44,7 +44,10 @@ def grade(s):
 
 
 def wall_gap(track, node, sign):
-    """True where a route opening removes the barrier on this side (node = 1-based segment start)."""
+    """True where a route opening (or a pit lane mouth / tail) removes the barrier on this side (node = 1-based segment start)."""
+    pit = track.get('pitlane')
+    if pit and any(g.get('side', 1) == sign and g['from'] <= node <= g['to'] for g in pit.get('openings', [])):
+        return True
     for r in track.get('shortcuts', []):
         gaps = r.get('openings')
         if gaps is None:
@@ -174,6 +177,52 @@ def route_geometry(track):
             pieces.append(((a['x'] + b['x']) / 2, (a.get('y', 0) + b.get('y', 0)) / 2 - .12,
                            (a['z'] + b['z']) / 2, route['width'], .24, math.hypot(length, dy) + .4,
                            math.atan2(dx, dz), -math.atan2(dy, length)))
+    return pieces
+
+
+def pit_segments(track):
+    """Lane centre-line segments as merge()-able items: lane extents `left` / `right` per segment, heading and length."""
+    pit = track.get('pitlane')
+    out = []
+    for i, (p, q) in enumerate(zip(pit['points'], pit['points'][1:])) if pit else []:
+        dx, dz = q['x'] - p['x'], q['z'] - p['z']
+        out.append(dict(node=i + 1, p=p, q=q, length=math.hypot(dx, dz), yaw=math.atan2(dx, dz), left=p['left'], right=p['right'], dy=0))
+    return out
+
+
+def pit_clearance(track, x, z):
+    """Metres from (x, z) to the pit lane footprint (lane plus the apron in front of the bays); 0 inside it, infinity without a pit lane."""
+    best = math.inf
+    for seg in pit_segments(track):
+        p = seg['p']
+        lateral = (x - p['x']) * math.cos(seg['yaw']) - (z - p['z']) * math.sin(seg['yaw'])
+        along = (x - p['x']) * math.sin(seg['yaw']) + (z - p['z']) * math.cos(seg['yaw'])
+        best = min(best, math.hypot(max(-seg['left'] - lateral, lateral - seg['right'], 0), max(-along, along - seg['length'], 0)))
+    return best
+
+
+def pit_road(track):
+    """Collision slabs under the pit lane (same top as the racing road, y = 0): straights merge, arcs keep one slab per segment."""
+    pieces = []
+    for g in merge(pit_segments(track), lambda s: (s['left'], s['right'])):
+        x, z, length, yaw = chord(g)
+        shift = (g[0]['right'] - g[0]['left']) / 2
+        pieces.append((x + math.cos(yaw) * shift, -.16, z - math.sin(yaw) * shift, g[0]['left'] + g[0]['right'], .32, length + .45, yaw, 0))
+    return pieces
+
+
+def pit_walls(track):
+    """Collision walls along the authored pit wall polylines (the road-side pit wall, the outer wall, the garage back wall)."""
+    pieces = []
+    for run in (track.get('pitlane') or {}).get('walls', []):
+        segs = []
+        for i, (a, b) in enumerate(zip(run['points'], run['points'][1:])):
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            if dx or dz:
+                segs.append(dict(node=i + 1, p=dict(x=a[0], z=a[1]), q=dict(x=b[0], z=b[1]), length=math.hypot(dx, dz), yaw=math.atan2(dx, dz), dy=0))
+        for g in merge(segs, lambda s: 0):
+            x, z, length, yaw = chord(g)
+            pieces.append((x, .65, z, track['pitlane'].get('wall', .9), 1.5, length + .5, yaw, 0))
     return pieces
 
 

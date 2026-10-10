@@ -27,7 +27,7 @@ end
 function M.notice(session,id) local b=session.banners[id]; return b~=nil and b.text=="BACK ON TRACK" and b.time>0 end
 -- Recover through `respawn(session,id)` (runtime.respawn) and tell a human driver.
 function M.recover(session,id,respawn)
-    respawn(session,id)
+    respawn(session,id,"offtrack")
     if session.participants[id].type=="human" then
         session.banners[id]={text="BACK ON TRACK",time=2.0}
         if id==1 then session.banner=session.banners[id] end

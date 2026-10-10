@@ -17,6 +17,7 @@ end
 function M.result(o,profile)
     local track=catalog.track(o.track or catalog.tracks[1].id)
     local position,grid=tonumber(o.pos) or 1,tonumber(o.grid) or 8
+    local laps=require("game.core.race.difficulty").get(o.difficulty).lap_count
     local entries=roster.resolve(grid)
     local field={};local order={}
     for i=1,grid do order[i]=i end
@@ -27,14 +28,14 @@ function M.result(o,profile)
         local e=entries[entry]
         field[place]={entrant_id=e.entrant_id,driver_id=e.driver,kart_id=e.kart,driver_name=e.display_name,kart_name=e.kart_name,position=place,
             is_player=place==position,participant_type=place==position and "human" or "ai",riff_score=1000+place*37,status="finished",
-            total_time=222.8+place*1.7,best_lap=69.4+place*.3,laps=track.laps,progress=track.laps,championship_points=0}
+            total_time=222.8+place*1.7,best_lap=69.4+place*.3,laps=laps,progress=laps,championship_points=0}
     end
     local challenges,bonuses,bonus_score={},{},0
     for i=1,tonumber(o.challenges) or 0 do challenges[i]={id="probe_challenge_"..i,name="Probe challenge "..i,reward={fans=150}} end
     -- bonuses=N earns N bonuses (default 2); more than the score card has rows exercises the folded row.
     for i=1,tonumber(o.bonuses) or 2 do bonuses[i]={name="Probe bonus "..i,points=100};bonus_score=bonus_score+100 end
     local r={race_id=string.format("probe_%d_%d",os.time(),math.floor(socket.gettime()*1000)%100000),track_id=track.id,world_id=track.world_id,mode="solo",
-        driver_id=entries[1].driver,kart_id=entries[1].kart,difficulty=o.difficulty or "headliner",assists={},grid_size=grid,player_position=position,
+        driver_id=entries[1].driver,kart_id=entries[1].kart,difficulty=o.difficulty or "headliner",assists={},grid_size=grid,lap_count=laps,player_position=position,
         total_time=222.816,best_lap=69.442,riff_score=4200,telemetry={respawns=0,collisions=0,routes={}},standings=field,
         challenges_completed=challenges,challenge_qualifying={},bonuses=bonuses,bonus_score=bonus_score,position_reward=750,race_score=4950+bonus_score,
         rating="electric",rating_name="Electric",rating_score=4200,progression_earned=tonumber(o.fans) or 1250,rewards_unlocked={},

@@ -1,4 +1,5 @@
 local util = require "game.core.math"
+local pitlane = require "game.core.track.pitlane"
 local M = {}
 function M.prepare(track)
     track.length = 0
@@ -16,7 +17,11 @@ function M.prepare(track)
         gate.y = p.y or 0
         gate.nx, gate.nz = math.sin(p.yaw), math.cos(p.yaw)
         gate.width = (p.width or track.width)+(p.shoulder or track.shoulder)*2
+        -- Lateral extent of the gate plane around the node (right +). A gate may reach beyond its road: the pit lane widens gates 23, 24 and 1 (gates 22 and 2 are crossed inside the road).
+        gate.lo, gate.hi = -gate.width/2, gate.width/2
+        if gate.span then gate.lo, gate.hi = gate.span[1], gate.span[2] end
     end
+    pitlane.prepare(track)
     -- Overpass: nodes of both roads of a crossing carry `layered`, so a kart is matched to the deck it is on.
     track.layered = false
     for _, crossing in ipairs(track.crossings or {}) do
@@ -79,6 +84,19 @@ function M.nearest(track, x, z, y)
     end
     return index, along, math.sqrt(plan)
 end
+-- Coherent on-road motion: bounded neighbouring segments, full search on reset/excursion or layered crossings.
+function M.nearest_local(track,x,z,y,previous)
+    if not previous or track.layered then return M.nearest(track,x,z,y) end
+    local best,index,along=math.huge,previous,0
+    for offset=-5,10 do
+        local i=(previous+offset-1)%#track.points+1;local p=track.points[i]
+        local u=util.clamp(((x-p.x)*p.dx+(z-p.z)*p.dz)/(p.length*p.length),0,1)
+        local d=(x-p.x-p.dx*u)^2+(z-p.z-p.dz*u)^2
+        if d<best then best,index,along=d,i,u end
+    end
+    if best>225 then return M.nearest(track,x,z,y) end
+    return index,along,math.sqrt(best)
+end
 function M.spawn(track, node, lane)
     local p = track.points[node]
     return {x=p.x+math.cos(p.yaw)*(lane or 0), y=(p.y or 0)+0.28,
@@ -98,6 +116,7 @@ function M.surface(track, x, z, y)
             if (not y or y>=deck-.35) and (x-a.x-dx*u)^2+(z-a.z-dz*u)^2 <= (route.width/2)^2 then return "road" end
         end
     end
+    if pitlane.contains(track,x,z) then return "road" end
     return "offroad"
 end
 -- `y` (optional kart height) rejects a crossing made on the other level of an overpass.
@@ -108,6 +127,7 @@ function M.crossed(gate, ax, az, bx, bz, y)
     if before >= 0 or after < 0 then return false end
     local u = -before/(after-before)
     local x, z = ax+(bx-ax)*u, az+(bz-az)*u
-    return math.abs((x-gate.x)*gate.nz-(z-gate.z)*gate.nx) <= gate.width/2
+    local lateral = (x-gate.x)*gate.nz-(z-gate.z)*gate.nx
+    return lateral >= (gate.lo or -gate.width/2) and lateral <= (gate.hi or gate.width/2)
 end
 return M

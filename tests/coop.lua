@@ -16,8 +16,18 @@ end
 local function finish(s,id,place)
     local d=s.race.drivers[id];d.finished=true;d.position=place;d.finish_time=150+place;d.best_lap=50
     d.laps=s.track.laps;s.scoring[id].total=1000*id
+    -- Synthetic finishes must give the rest of the field unique places too.
+    -- Seeded starting slots can otherwise duplicate the fixture's P1/P2 finish.
+    local occupied={};for _,other in ipairs(s.race.drivers) do if other.finished then occupied[other.position]=true end end
+    local next_place=1
+    for _,other in ipairs(s.race.drivers) do
+        if not other.finished then
+            while occupied[next_place] do next_place=next_place+1 end
+            other.position=next_place;occupied[next_place]=true
+        end
+    end
 end
-local expected={6,8,10,12,12}
+local expected={5,6,8,10,12}
 for _,track in ipairs(catalog.tracks) do
     for i,tier in ipairs(difficulty.data) do
         local s=session(track,tier.id);s.race.phase='racing'
@@ -52,7 +62,7 @@ local p=profile.sanitize{version=2,fans=25,records={iron_chorus={overall={best_t
 local launch={race_id='coop_1',track_id='iron_chorus',world_id='metal'}
 local r=complete.result(s,launch,p)
 check(r.team_riff_score==4750 and #r.team_bonuses==4 and r.team_result=='PERFECT DUO','stacking team bonuses use existing scores')
-check(#r.standings==10 and r.standings[1].player_slot==1 and r.standings[2].player_slot==2,'all humans and AI in one order')
+check(#r.standings==8 and r.standings[1].player_slot==1 and r.standings[2].player_slot==2,'all humans and AI in one order')
 local seen={};local challenge_fans=0
 for _,c in ipairs(r.challenges_completed) do check(not seen[c.id],'shared challenge paid once');seen[c.id]=true;challenge_fans=challenge_fans+(c.reward.fans or 0) end
 local config=require 'game.content.foundation.progression'

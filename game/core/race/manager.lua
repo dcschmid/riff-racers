@@ -1,11 +1,12 @@
 local query = require "game.core.track.query"
+local pitlane = require "game.core.track.pitlane"
 local M = {}
 function M.new(track, count)
     local race = {track=track, phase="ready", countdown=3, elapsed=0, paused=false,
         drivers={}, finish_order={}}
     for i=1,count do
         race.drivers[i] = {id=i, laps=0, next_gate=2, last_gate=1,
-            passed=0, position=i, finished=false, finish_time=nil,lap_start=0,best_lap=nil}
+            passed=0, position=i, finished=false, finish_time=nil,lap_start=0,best_lap=nil,lap_times={},sector_times={},gate_times={[0]=0},sector_start=0}
     end
     return race
 end
@@ -26,9 +27,12 @@ function M.progress(race, id, ax, az, bx, bz, y)
     local gate = gates[d.next_gate]
     if not query.crossed(gate,ax,az,bx,bz,y) then return end
     d.last_gate, d.passed = d.next_gate, d.passed+1
+    d.gate_times[d.passed]=race.elapsed
+    d.sector_times[d.passed]=race.elapsed-d.sector_start;d.sector_start=race.elapsed
     if d.next_gate == 1 then
         local lap_time=race.elapsed-d.lap_start
         d.best_lap=math.min(d.best_lap or math.huge,lap_time)
+        d.lap_times[#d.lap_times+1]=lap_time
         d.lap_start=race.elapsed
         d.laps = d.laps+1
         if d.laps >= race.track.laps then
@@ -42,15 +46,21 @@ function M.progress(race, id, ax, az, bx, bz, y)
     for _, driver in ipairs(race.drivers) do if not driver.finished then all_finished = false end end
     if all_finished then race.phase = "finished" end
 end
-function M.rank(race, karts)
-    local order, scores = {}, {}
+function M.rank(race, karts,route_states)
+    local order, scores = race.order or {}, race.scores or {}
+    race.order,race.scores=order,scores
     for i,d in ipairs(race.drivers) do
         order[i] = i
         local last = race.track.points[race.track.checkpoints[d.last_gate].node]
         local nextp = race.track.points[race.track.checkpoints[d.next_gate].node]
-        local node, along = query.nearest(race.track,karts[i].x,karts[i].z,karts[i].y)
+        local kart=karts[i]
+        local node, along = query.nearest_local(race.track,kart.x,kart.z,kart.y,kart.track_node)
         d.node = node
         local distance = race.track.points[node].distance+race.track.points[node].length*along
+        distance=require("game.core.track.routes").distance(race.track,karts[i],route_states and route_states[i]) or distance
+        local point=race.track.points[node]
+        kart.track_node,kart.track_distance,kart.track_yaw=node,distance,point.yaw
+        kart.track_lateral=(kart.x-point.x-point.dx*along)*math.cos(point.yaw)-(kart.z-point.z-point.dz*along)*math.sin(point.yaw)
         local span = (nextp.distance-last.distance) % race.track.length
         local traveled = (distance-last.distance) % race.track.length
         -- Only interpolate inside the validated interval; shortcuts cannot add gates.
@@ -62,7 +72,10 @@ function M.rank(race, karts)
         local da, db = race.drivers[a],race.drivers[b]
         if da.finished ~= db.finished then return da.finished end
         if da.finished then return da.position < db.position end
-        if scores[a] == scores[b] then return a < b end
+        if scores[a] == scores[b] then
+            if da.passed==0 and db.passed==0 then return (da.grid_slot or a)<(db.grid_slot or b) end
+            return a < b
+        end
         return scores[a] > scores[b]
     end)
     for place,id in ipairs(order) do race.drivers[id].position=place end
@@ -73,6 +86,15 @@ end
 function M.recovery_spawn(race, id, kart)
     local d = race.drivers[id]
     local track = race.track
+    -- A racer in the pit lane returns to a pit respawn of its gate interval, never to the racing line. Where the lane shares its footprint with the
+    -- racing road (the mouth and the merge) a racer on the racing asphalt is still a racing-line racer.
+    if kart and track.pitlane then
+        local node, _, distance = query.nearest(track, kart.x, kart.z, kart.y)
+        if distance > (track.points[node].width or track.width) / 2 then
+            local pit = pitlane.recovery(track, d, kart, id)
+            if pit then return pit end
+        end
+    end
     local count = #track.points
     local gate_node = track.checkpoints[d.last_gate].node
     local node = gate_node

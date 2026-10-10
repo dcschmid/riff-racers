@@ -16,8 +16,8 @@ function M.build(self,m)
         local ring=view.extra(b,glow.node(self,"disc",c.x+30,y,16,16,T.muted),c.x+30,y)
         view.extra(b,glow.node(self,"disc",c.x+30,y,10,10,T.navy),c.x+30,y)
         local dot=view.extra(b,glow.node(self,"disc",c.x+30,y,8,8,T.orange),c.x+30,y)
-        local caption=row.racers.." RACERS  -  "..(row.recommended and "RECOMMENDED" or row.feel)
-        view.extra(b,skin.text(self,c.x+62,y-15,caption,15,row.recommended and T.orange or tone.caption,c.w-157),c.x+62,y-15)
+        local caption=row.racers.." RACERS / "..row.laps.." LAPS / "..row.feel
+        view.extra(b,skin.text(self,c.x+62,y-15,caption,14,row.recommended and T.orange or tone.caption,c.w-157),c.x+62,y-15)
         local fans=skin.display(self,c.x+c.w-25,y,row.fans,25,tone.fans)
         gui.set_pivot(fans,gui.PIVOT_E);view.extra(b,fans,c.x+c.w-25,y)
         self.cards[i]={button=b,dot=dot,ring=ring}

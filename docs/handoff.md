@@ -174,6 +174,50 @@ scale ranges in `PLANS`, `SKYLINE` weights and the trackside counts in `razorlin
 a Blender task. Codex / Claude: anything that adds collision to the new modules, a second crossing, or changes the light rules/shader
 constants.
 
+### Razorline Riot pit lane handoff (Round 4, 2026-10-09)
+
+The pit lane is infrastructure only (read "Pit lane" in `worlds/razorline-riot.md` first). It is described once, in `tools/asset_import/tracks/razorline_pit.py` (`PIT`: entry, offset, widths, bay count and pitch,
+the loop and merge radii; the centre line is built with the usual `layout_path` primitives) and derived from the lap: `razorline_pit_data.py` makes the `pitlane` block of `track.json` (centre line with drivable
+extents and AI speeds, wall polylines, barrier openings, bays, markers, respawns) and the checkpoint `span`s, `razorline_dress_pit.py` places the 29-module `pit-*` kit from that block, `circuit_features.pit_lane`
+paints the floor. Things a future change must know: the lane crosses gates 22, 23, 24, 1 and 2 (gates 23, 24 and 1 carry a span) and the validator (`tools/validation/pitlane.py`) requires exactly that set, once each, inside the gate spans,
+and a lane length of at least 110 % of the racing line it replaces (this is what keeps it from becoming a shortcut); do not shorten the lane or move its entry/exit without re-running `./tools/defold pit-probe`.
+The Placer reserves the lane footprint (`layout_props.Placer.free`), which removed the arena's pit-side stands and pylons on purpose. The collision budget is 1155 of 1400 (the lane adds about 145 slabs and walls;
+merge or thin them before adding more). The race AI never offers the lane (`track.pitlane.ai_route` is prepared like a route but `ai.special` only looks at `track.shortcuts`); the future AI pit line uses that route.
+Hooks for the pit gameplay task: `pitlane.markers` (`pit_entry`, `pit_speed_start`, `pit_bay_01..06`, `pit_timing`, `pit_speed_end`, `pit_exit`), `pitlane.bays[].zone`, `pitlane.respawns`, `pitlane.locate/contains/progress` in `game/core/track/pitlane.lua`.
+Not done on purpose: a speed limit, stops, service, crew animation, tyre / damage state, mandatory stops, AI pit stops, network or co-op rules. Verify with `./tools/defold pit-probe --track razorline_riot` (10 engine scenarios: lane lap, slow, noisy stick,
+racing line, late braking, reverse, three wall cuts, recovery; expectations in `tools/validation/pit_probe.py`), `tests/razorline_pit.lua` and `tests/test_pitlane.py` (in `./tools/validate`), the lap probe profile `pit:<laps>`
+and `racing.review_route=riot_pit:<metres>`. Safe Qwen tasks: the apron props and crew per bay and the scaffold / banner / mast spacing in `razorline_dress_pit.py`, the painted floor in `circuit_features.pit_markings`.
+Codex / Claude: any change to `PIT`, the gate spans, `pitlane.lua`, the recovery rule in `race_manager.recovery_spawn`, or the wall / opening geometry.
+
+### Razorline Riot Polish 3 handoff (2026-10-09)
+
+The Catwalk Cut became a risk / reward shortcut with a jump; read "Shortcut: CATWALK CUT" and "Polish pass 3" in `worlds/razorline-riot.md` first. Things a future
+change must know: the shortcut is described once, in `tools/asset_import/tracks/razorline_cut.py` (`CUT`: stretch positions along the chord from the fork to the merge, deck
+height, ramp, gap, platform, `ai_min_speed`); `razorline_dress_cut.py` places the seven `razor-cut-*` kit modules from the same numbers, so a retune of `CUT` moves deck, ramp and
+dressing together. The safe loop (`DETOUR`, three arcs in `razorline_riot.py`) bulges outward on purpose: the elevated part of the chord must stay 5.7 m clear of the road, and the
+loop's chord and length equal the V2.1 loop so no later node, gate or pace value moves. The jump is a *route ramp* (`ramp.route` + `ramp.point`) on a `bridge` route with an
+airborne leg; `expanded.py` accepts that combination (and rejects an airborne leg without a route ramp). `routes.on_deck` lets a kart that is still in the air over the landing deck
+stay on the route. A route may declare `ai_min_speed`; a bot slower than that at the fork stays on the safe loop. Re-verify with `./tools/defold cut-probe --track razorline_riot`
+(13 jump scenarios in the real engine; the expectations are in `tools/validation/cut_probe.py`), `tests/razorline_cut.lua` (in `./tools/validate`), `./tools/defold polish-smoke`
+(its Groove expectation includes the AIRTIME reward of a route ramp) and `lap-probe` (`--profiles novice,normal,expert,route:catwalk_cut`; it prints `LAP_PROBE_GATE` lines).
+`racing.review_route=<route>:<metres>` (and `capture.py --route name=route:metres[:speed[:delay]]`) starts a review run on any shortcut deck. The model budget has 5 components left (251
+of 256: 134 life entries + 19 chunks + 98), mostly the flames in the pit; a new animated life entry needs one removed. The new crowd is built by one function in the live Blender
+session (14 poses, 8 headwear styles, a weighted wardrobe); the masters in `assets/blender/metal` are the source. Safe Qwen tasks: the apron and light-pool spacing in
+`razorline_dress_cut.py`, the chain-rig placement in `razorline_dress_core.py`, crowd wardrobe weights as a Blender task. Codex / Claude: any change to `CUT` numbers that moves the
+take-off speed, the pit walls (collision boxes on `razor-cut-pit`), the loop shape, or the AI route rule.
+
+### Razorline Riot Round 5 freeze handoff (2026-10-10)
+
+Razorline Riot is **FINAL / FROZEN** (banner and "Round 5" section in `worlds/razorline-riot.md`): it changes only for a bug, collision, AI, performance or gameplay problem, the real pit-stop task, or an engine compatibility issue; no more art passes. Things a
+future change must know: a route may declare `confirm_gate` (`CUT['confirm_gate']`, route gate number): the entry is then *pending* and silent in `routes.step` until the kart crosses that gate on the narrow deck, which is what keeps the flared shared mouth of the Catwalk Cut from
+announcing the route to every kart on the safe loop; a retune that moves the second kink or the safe loop's offset needs `tests/razorline_cut.lua` (it sweeps lanes -5..4.5 m and requires zero entries) and a `foundation-smoke` check for `FOUNDATION_ROUTE_FAILED`. The painted pit floor stands
+`PIT_LIFT` (25 mm) above the road in `circuit_features.pit_lane` because the collision slabs share the road's top; `circuit_features.py` is a hashed shared module, so changing it makes the manifest of every track stale (rebuild the other tracks, check with the GLB reader that
+positions / normals / colours / indices are identical and restore their committed GLB bytes, as Round 4 and Round 5 did; headless Blender writes `roughnessFactor` 0.65 where the committed files have 0.5; whether the game's material reads it was not checked, so the committed bytes were kept). New probes: `cut-probe` has timed scenarios (`safe_loop`, `timed_jump`,
+`timed_fall_10/14`: the jump must gain 1-6 s and a recovered fall must lose at least 1 s) and a `deck_offroad` counter (the deck must be `road` for a completed run); `tools/validation/cut_gamepad_probe.py` (`alley`, `alley_drift`, `alley_noisy`, `cut`, `cut_noisy`; needs `/dev/uinput`);
+`tests/razorline_exploit.lua` (gate-level pit-lane contract, in `./tools/validate`). The real pit-stop task may extend `pitlane.markers`, `bays[].zone` and `respawns` (read "Pit lane" in the world doc) without touching the lane geometry; a speed limit between `pit_speed_start` and `pit_speed_end`
+must keep the lane at least 110 % of the line it replaces. Open and not measurable here: GPU frame time (the desktop session returned 1 fps for every scene, an idle / vsync-throttled session, not a result), a physical gamepad, human laps and jumps, audio. Safe Qwen tasks: evidence and docs only.
+Codex / Claude: everything above.
+
 ### Rendering audit handoff (2026-10-02)
 
 Read `docs/rendering-audit-1.13.2.md` before changing lighting/materials. The native

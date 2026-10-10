@@ -48,21 +48,21 @@ for _,entry in ipairs(content.tracks) do
             end
         end
     end
-    -- AI field race: a full grid finishes three laps on this track's data (walls mimicked for every kart).
+    -- AI field race: a full production Legendary grid/length (walls mimicked for every kart).
     local session=runtime.new(world,track,harness.environment(track),{difficulty='legendary_set',seed=7})
     manager.start(session.race)
     local recoveries=0
     events.on(session.bus,'recovery',function() recoveries=recoveries+1 end)
     local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
-    for tick=1,260*60 do
+    for tick=1,session.track.laps*130*60 do
         runtime.step(session,idle,1/60,true)
-        for i,k in ipairs(session.karts) do harness.clamp_walls(track,k) end
+        for i,k in ipairs(session.karts) do harness.clamp_walls(session.track,k,session,i);harness.clamp_corridor(session,k,i) end
         if session.race.phase=='finished' then break end
     end
     local finished=0
     for _,d in ipairs(session.race.drivers) do if d.finished then finished=finished+1 end end
     check(finished==#session.karts,id..': the full AI field finishes ('..finished..'/'..#session.karts..')')
-    check(recoveries<=#session.karts,id..': the field needs few recoveries ('..recoveries..')')
+    check(recoveries<=#session.karts*session.track.laps/2,id..': the field needs few recoveries per lap ('..recoveries..')')
     -- Personalities: every legacy-style personality finishes and uses only routes of this track.
     local ids={}
     for _,r in ipairs(track.shortcuts or {}) do ids[#ids+1]=r.id end

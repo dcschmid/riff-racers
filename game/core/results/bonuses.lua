@@ -1,7 +1,7 @@
 local config=require "game.content.foundation.results"
 local M={}
 function M.evaluate(r,profile)
-    local previous_total=require("game.core.progression.records").times((profile.records[r.track_id] or {}).overall,r.track_id)
+    local previous_total=require("game.core.progression.records").times((profile.records[r.track_id] or {}).overall,r.track_id,r.lap_count)
     local fastest=math.huge
     for _,d in ipairs(r.standings) do fastest=math.min(fastest,d.best_lap or math.huge) end
     local discovery=false

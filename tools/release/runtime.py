@@ -80,8 +80,8 @@ def common_files(bundle, metadata, platform):
     for name, folder in (('assets', 'assets/licenses'), ('audio', 'assets/audio/licenses')):
         source = ROOT / folder
         if source.is_dir(): shutil.copytree(source, notices / name, dirs_exist_ok=True)
-    (notices / 'Defold-LICENSE.txt').write_text(
-        (ROOT / 'tools/release/Defold-LICENSE.txt').read_text())
+    shutil.copy2(ROOT / 'tools/release/Defold-LICENSE.txt', notices / 'Defold-LICENSE.txt')
+    shutil.copy2(ROOT / 'THIRD_PARTY_NOTICES.txt', bundle / 'THIRD_PARTY_NOTICES.txt')
     text = '\n'.join((
         'Riff Racers Demo', 'GAME_VERSION=' + metadata['version'], 'SAVE_VERSION=' + str(metadata['save_version']),
         'BUILD_CHANNEL=' + metadata['channel'], 'PLATFORM=' + platform,

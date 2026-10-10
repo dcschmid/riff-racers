@@ -18,14 +18,20 @@ def validate(root):
     modes=data['difficulties'];mode_ids=ids(modes,'difficulty')
     need('headliner' in mode_ids,'missing default Headliner')
     for mode in modes:
-        need(type(mode.get('grid_size')) is int and 2<=mode['grid_size']<=32,'grid_size must be 2..32')
-        need(type(mode.get('solo_ai_count')) is int and mode['solo_ai_count']==mode['grid_size']-1,'Solo AI count must preserve the grid')
-        need(type(mode.get('coop_ai_count')) is int and 0<=mode['coop_ai_count']<=30,'invalid co-op AI count')
+        need(type(mode.get('racer_count')) is int and 2<=mode['racer_count']<=32,'racer_count must be 2..32')
+        need(type(mode.get('lap_count')) is int and 1<=mode['lap_count']<=12,'lap_count must be 1..12')
+        if 'solo_ai_count' in mode:need(mode['solo_ai_count']==mode.get('racer_count',0)-1,'Solo AI count must preserve the grid')
+        if 'coop_ai_count' in mode:need(type(mode['coop_ai_count']) is int and mode['coop_ai_count']==mode.get('racer_count',0)-2,'invalid co-op AI count')
+        need(mode.get('character') in ('FORGIVING','CASUAL','RECOMMENDED','SHARP','RELENTLESS'),'difficulty needs character')
+        capabilities=mode.get('ai',{})
+        normalized=('corner_execution','braking_execution','throttle_execution','overtaking','defending','shortcut_competence','jump_competence','line_accuracy','risk_tolerance','recovery_skill','boost_timing')
+        for key in normalized:need(number(capabilities.get(key),0,1),'invalid difficulty AI capability '+key)
+        for key,bounds in {'following_distance':(1.7,12),'decision_hz':(4,15),'mistakes_per_minute':(.01,5),'reaction_delay':(.05,1)}.items():need(number(capabilities.get(key),*bounds),'invalid difficulty AI parameter '+key)
         need(bool(mode.get('name')) and bool(mode.get('description')),'difficulty needs display text')
         for key in ('ai_skill','ai_consistency'):need(number(mode.get(key),0,1),'invalid '+key)
         for key in ('ai_aggression_modifier','mistake_modifier','reward_multiplier'):need(number(mode.get(key),0,3),'invalid '+key)
         need(number(mode.get('rubber_band'),0,.03),'rubber band must be at most 3%')
-    for key,value in data['ai'].items():need(number(value,0,30),'invalid AI parameter '+key)
+    for key,value in data['ai'].items():need(number(value,0,120),'invalid AI parameter '+key)
     scoring=data['scoring'];style=scoring['style']
     need(len(style['levels'])==len(style['actions']) and style['levels'][0]==1 and style['levels'][-1]<=3,'invalid style tiers')
     need(style['actions']==sorted(set(style['actions'])),'style action thresholds must increase')
@@ -80,7 +86,7 @@ def validate(root):
     roster=json.loads((root/'game/content/racers.json').read_text())
     for id,p in data['personalities'].items():
         need(id in roster['drivers'],'unknown AI personality driver')
-        for key in ('aggression','shortcut_usage','drift_skill','consistency','mistake_rate'):need(number(p.get(key),0,1),'invalid personality '+key)
+        for key in ('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time'):need(number(p.get(key),0,1),'invalid personality '+key)
     need(set(roster['drivers'])<=set(data['personalities']),'missing driver AI personality')
     worlds={w['id'] for w in json.loads((root/'game/content/worlds.json').read_text())}
     by_id={t['id']:t for t in tracks}

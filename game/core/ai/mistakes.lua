@@ -1,0 +1,37 @@
+local util=require "game.core.math"
+local C=require "game.content.foundation.ai"
+local random=require "game.core.ai.random"
+local M={}
+function M.think(ai,kart,p,time,interval,curve)
+    if ai.mistake and time>=ai.mistake_until then ai.mistake=nil;ai.mistake_lane=0 end
+    if ai.mistake or time<(ai.mistake_cooldown or 0) then return end
+    local corner=util.clamp(math.abs(curve)*kart.speed,0,1)
+    local traffic=math.min(1,(ai.near_count or 0)/5)
+    local pressure=ai.pressure or 0
+    local risk=ai.route and .8 or ai.jump_approach and .65 or 0
+    local contact=time-(ai.contact_time or -10)<2 and .8 or 0
+    local demand=corner+traffic*.5+pressure*.7+risk+contact
+    if demand<.2 then return end
+    local probability=1-math.exp(-p.mistake_rate/60*interval*(.45+demand))
+    if random.next(ai)>=probability then return end
+    local choice=random.next(ai)
+    ai.mistake=choice<.32 and "hesitation" or choice<.64 and "miss_apex" or choice<.90 and "early_brake" or "late_brake"
+    ai.mistake_strength=.03+random.next(ai)*(.07+.05*(1-p.consistency))
+    ai.mistake_lane=(random.next(ai)*2-1)*C.mistake_lane_max
+    ai.mistake_until=time+C.mistake_duration_min+random.next(ai)*(C.mistake_duration_max-C.mistake_duration_min)
+    ai.mistake_cooldown=ai.mistake_until+C.mistake_cooldown
+    ai.stats.mistakes=(ai.stats.mistakes or 0)+1
+end
+function M.speed(ai,target)
+    if ai.mistake=="hesitation" or ai.mistake=="early_brake" then target=target*(1-ai.mistake_strength)
+    elseif ai.mistake=="late_brake" then target=target*(1+ai.mistake_strength*.4)
+    end
+    return target
+end
+function M.line(ai,lane)
+    return ai.mistake=="miss_apex" and lane+(ai.mistake_lane or 0) or lane
+end
+function M.apply(ai,target,lane)
+    return M.speed(ai,target),M.line(ai,lane)
+end
+return M

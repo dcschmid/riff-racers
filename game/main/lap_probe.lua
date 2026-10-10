@@ -18,6 +18,9 @@ local function resolve(name,track)
     local routes={}
     for _,r in ipairs(track.shortcuts or {}) do routes[r.id]=1 end
     if name=="expert" then return {speed=1.7,drift=true,routes=routes} end
+    -- `pit:<laps>` (for example pit:010): the AI takes the pit lane as its pit line on every lap marked 1 (nothing else changes), see the Razorline pit lane docs.
+    local pit_laps=name:match("^pit:([01]+)$")
+    if pit_laps and track.pitlane then return {speed=1.2,pit=pit_laps} end
     local kind,id=name:match("^(%a+):(.+)$")
     if kind=="route" then return {speed=1.2,routes={[id]=1}} end
     if kind=="sloppy" then return {speed=1.7,routes={[id]=1},steering=.9,look_ahead=3} end
@@ -36,7 +39,7 @@ function M.new(session,name)
     for k,v in pairs(session.world.ai) do config[k]=v end
     for _,key in ipairs({"steering","look_ahead"}) do if profile[key] then config[key]=profile[key] end end
     config.personalities={profile,profile,profile,profile,profile}
-    local p={name=name,config=config,laps={},last=0,counts={},routes={},time=0,music_probe=music_probe}
+    local p={name=name,config=config,laps={},last=0,counts={},routes={},time=0,music_probe=music_probe,pit=profile.pit,pit_used=0}
     for i=2,#session.karts do
         session.race.drivers[i].finished=true
         session.karts[i].x,session.karts[i].z=3000+i*20,3000
@@ -75,6 +78,15 @@ end
 function M.controls(p,session,dt)
     local k,d=session.karts[1],session.race.drivers[1]
     if session.race.phase=="racing" then p.time=p.time+dt end
+    if p.pit and session.track.pitlane then
+        local pit,ai=session.track.pitlane,session.ai[1]
+        local ahead=(pit.ai_route.node-(d.node or 1))%#session.track.points
+        if not ai.route and p.pit:sub(d.laps+1,d.laps+1)=="1" and ahead<=1 and p.pit_lap~=d.laps then
+            ai.route,ai.route_entered,ai.route_validated,ai.route_since=pit.ai_route,true,true,session.clock.time
+            p.pit_used,p.pit_lap=p.pit_used+1,d.laps
+            print(string.format("LAP_PROBE_PIT_ENTER lap=%d t=%.1f",d.laps+1,session.race.elapsed))
+        end
+    end
     local controls=ai_driver.step(session.ai[1],k,session.track,session.karts,p.config,d.laps,session.clock.time)
     if p.music_probe then
         controls.boost=k.groove>=session.world.remix.cost and k.speed>12
@@ -87,6 +99,10 @@ function M.check(p,session)
     local k,off=session.karts[1],session.offtrack and session.offtrack[1] or {off=0,outside=0}
     p.prev={x=k.x,z=k.z,speed=k.speed,stuck=k.stuck,off=off.off,outside=off.outside,surface=k.surface,route=session.routes[1].active and session.routes[1].active.id}
     local d=session.race.drivers[1]
+    if d.passed~=p.last_passed then           -- gate telemetry: where and how fast every checkpoint of the lap was credited
+        p.last_passed=d.passed
+        print(string.format("LAP_PROBE_GATE passed=%d t=%.1f node=%s x=%.0f z=%.0f y=%.1f speed=%.1f surface=%s",d.passed or -1,session.race.elapsed,tostring(d.node),k.x,k.z,k.y,k.speed,tostring(k.surface)))
+    end
     if d.laps~=p.last then
         p.laps[#p.laps+1]=session.race.elapsed-(p.laps_total or 0)
         p.laps_total=session.race.elapsed; p.last=d.laps
@@ -101,6 +117,7 @@ function M.check(p,session)
         print(string.format("LAP_PROBE_PASS profile=%s flying=%.2f laps=%d groove=%d boosts=%d jumps=%d drifts=%d lanes=%d hits=%d recov=%d landings=%d riff=%d routes:%s",
             p.name,n>0 and flying/n or p.laps[1],#p.laps,session.karts[1].groove,p.counts.boost_pad,p.counts.jump,p.counts.drift_boost,
              p.counts.boost_lane,p.counts.hazard_hit,p.counts.recovery,p.counts.jump_landing,session.scoring[1].total,route))
+        if p.pit then print(string.format("LAP_PROBE_PIT profile=%s used=%d laps=%d recov=%d",p.name,p.pit_used,#p.laps,p.counts.recovery)) end
         if p.music_probe then print(string.format("MUSIC_GAMEPLAY amplify_start=%d amplify_end=%d",p.counts.remix_activated,p.counts.remix_ended)) end
         if require("game.core.build_info").dev_config("racing.music_probe","0")~="1" then sys.exit(0) end
     elseif p.time>(p.music_probe and 840 or 360) then

@@ -1,5 +1,6 @@
 [project]
 title = RIFF RACERS
+custom_resources = /assets/licenses/lato-ofl-1.1.txt,/assets/licenses/kenney-car-kit.txt,/assets/audio/licenses/CC0-1.0.txt,/assets/audio/licenses/kenney-impact.txt,/assets/audio/licenses/kenney-ui.txt,/tools/release/Defold-LICENSE.txt,/assets/licenses/defold/NOTICE.txt,/assets/licenses/defold/NOTICE-mbedtls.txt,/assets/licenses/defold/NOTICE-basisuniversal.txt,/assets/licenses/defold/NOTICE-remotery.txt,/assets/licenses/defold/NOTICE-lua.txt,/assets/licenses/defold/NOTICE-luacjson.txt,/assets/licenses/defold/NOTICE-luajit.txt,/assets/licenses/defold/NOTICE-luasocket.txt,/assets/licenses/defold/NOTICE-xhr2.txt,/assets/licenses/defold/NOTICE-xxtea.txt,/assets/licenses/defold/NOTICE-cgltf.txt,/assets/licenses/defold/NOTICE-lz4.txt,/assets/licenses/defold/NOTICE-vpx-vp8.txt,/assets/licenses/defold/NOTICE-tremolo.txt,/assets/licenses/defold/NOTICE-vecmath.txt,/assets/licenses/defold/NOTICE-openal.txt,/assets/licenses/defold/Apache-2.0.txt,/assets/licenses/defold/LGPL-2.0.txt,/assets/licenses/defold/NOTICE-miniz.txt,/assets/licenses/defold/NOTICE-samplerateconverter.txt,/assets/licenses/defold/NOTICE-zip.txt
 
 [native_extension]
 app_manifest = /game/render/desktop.appmanifest

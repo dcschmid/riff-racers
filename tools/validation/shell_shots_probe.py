@@ -6,9 +6,7 @@ pause:    a real race is paused; the menu, the three confirmations (Esc answers 
           Settings and Driving Assists opened from Pause. Asserts the race never resumes while nested screens are open,
           no menu music starts, Replay Intro stays unavailable and the views stay inside the node budget.
 settings: the six-category Settings journey, including scrolling and controller/keyboard binding tabs.
-credits:  every page is visited with Right; shots of the first page, the first page of each chapter, a middle page and the
-          last page. Asserts every page was shown once, no row overflowed its column (SHELL_CREDITS overflow=0) and the
-          page node budget holds.
+credits:  six sections, all third-party entries and legal resources, scrolling, mouse and hierarchical Back.
 The controller column of Controls is captured by menu-gamepad-smoke (gamepad-controls.png). Shots go to
 build/evidence/[<track>/]shell/<size>/ and are inspected by eye; there is no pixel diff."""
 import os,re,sys,time
@@ -20,7 +18,7 @@ from engine_args import evidence_dir
 
 BUDGET=380
 def session(size,label):
-    extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=track_select']
+    extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=track_select','--config=racing.settings_probe=1']
     run=Run('shell-%s-%s'%(label,size),'shell-shots-%s-%s-%d'%(label,size,os.getpid()),extra)
     menu_probe.run=run
     return run
@@ -74,26 +72,8 @@ def settings(size,out):
 def credits(size,out):
     run=session(size,'credits')
     try:
-        run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(1)
-        press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-        for _ in range(4):press(run,'Down')
-        press(run,'Return');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/')
-        total=int(re.search(r'SHELL_CREDITS 1/(\d+)',run.log.read_text()).group(1))
-        seen,chapters=set(),{}
-        for page in range(1,total+1):
-            if page>1:press(run,'Right');run.wait('SHELL_CREDITS %d/%d'%(page,total))
-            chapter=re.findall(r'SHELL_CREDITS %d/%d (\w+)'%(page,total),run.log.read_text())[-1]
-            first=chapter not in seen;seen.add(chapter);chapters.setdefault(chapter,page)
-            if page in (1,2,total//2,total) or first:
-                time.sleep(.5);capture(out,'credits-%02d-%s'%(page,chapter))
-        text=run.log.read_text()
-        rows=re.findall(r'SHELL_CREDITS (\d+)/%d (\w+) nodes=(\d+) overflow=(\d+)'%total,text)
-        assert sorted({int(r[0]) for r in rows})==list(range(1,total+1)),'every page must be shown'
-        assert all(int(r[3])==0 for r in rows),'text overflowed its column: %s'%[r for r in rows if int(r[3])]
-        assert all(int(r[2])<=60 for r in rows),'page node budget'
-        press(run,'Right');time.sleep(.3);capture(out,'credits-last-clamped')
-        nodes=check_log(run,'credits',('CREDITS',))
-        print('SHELL SHOTS',size,'credits ok:',total,'pages, chapters',chapters,'view nodes',nodes,'widest page',max(int(r[2]) for r in rows))
+        from credits_probe import journey
+        journey(run,size,out)
     finally:
         run.close();clean(run)
 CASES={'pause':pause,'settings':settings,'credits':credits}

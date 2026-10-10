@@ -10,6 +10,8 @@ Everything is positioned by node marks, so retuning a section moves its gates, p
 """
 import math
 from layout_path import Path as Line
+from tracks import razorline_cut as cut
+from tracks import razorline_pit_data as pit_data
 
 META = dict(id='razorline_riot', world_id='metal', laps=3, max_grid_size=12, width=14, shoulder=3)
 SECTIONS = {
@@ -34,6 +36,7 @@ GROUND_MARGIN = 220.0
 ARENA_RUN = 130.0                                 # second half of the start straight (the first 48 m lead from the grid)
 BRIDGE_RUNS = (90.0, 48.0, 90.0)                 # straights between the bridge bends
 BPM = 176
+DETOUR = ((-65, 16), (130, 52), (-65, 16))        # the safe loop around the infield: (angle deg, radius m) x 3; same chord and length as the V2.1 loop, so nothing after it moves
 
 SHOULDER = {'arena': 3.0, 'alley': 2.4, 'bridge': 1.4, 'core': 2.2, 'detour': 2.6, 'ring': 3.0, 'finale': 2.8, 'pit': 3.0}
 
@@ -102,9 +105,10 @@ def build(free):
     # CATWALK CUT: the safe main loop swings out and back over the infield edge in three drifting arcs; the shortcut
     # crosses it on a narrow raised deck
     p.mark('cut_entry')
-    p.arc(-65, 34, 14, 20, drift=True, section='detour')
-    p.arc(130, 34, 14, 17, drift=True)
-    p.arc(-65, 34, 14, 20, drift=True)
+    (a1, r1), (a2, r2), (a3, r3) = DETOUR
+    p.arc(a1, r1, 14, 20, drift=True, section='detour')
+    p.arc(a2, r2, 14, 17, drift=True)
+    p.arc(a3, r3, 14, 20, drift=True)
     p.mark('cut_exit')
     # DRIFTWALL RING: three big sweepers (south-east), the flow section
     p.arc(62, 110, 15, 27, drift=True, section='ring')
@@ -162,21 +166,22 @@ def features(ctx):
                     quality='perfect', boost_strength=9, boost_duration=1.0),
                dict(id='kicker_normal_landing', ramp='kicker_normal', node=ramp, offset=-4.2, width=8.0, start=18.0, finish=38.0,
                     quality='clean', boost_strength=0, boost_duration=0)]
-    catwalk = ctx.route('catwalk_cut', 'CATWALK CUT', 'cut_entry', 'cut_exit',
-                        [(0, 0, 0, 21), (.2, 0, 0, 21), (.33, 0, 3.0, 20), (.46, 1.3, 3.0, 18), (.56, -1.3, 3.0, 17), (.66, 1.3, 3.0, 18),
-                         (.78, 0, 3.0, 20), (.91, 0, 0, 21), (1, 0, 0, 22)],
-                        6.6, kind='bridge', timeout=9, exit_strength=7, exit_duration=.7, reward='catwalk', label='CATWALK CUT',
-                        ai_trait='shortcut_usage', entry_u=.5, entry_width=10.0)
-    catwalk['openings'] = ctx.corridor_walls(catwalk, 1.4)
+    catwalk = cut.route(ctx)
+    pit = pit_data.build(ctx)                          # Round 4: the pit lane (data only) and the lateral spans of the four gates it crosses
+    ramps += cut.ramps(catwalk)                      # the risk jump on the Catwalk Cut: a route ramp over the gap
     return dict(
-        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[catwalk],
+        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[catwalk], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='bridge_marker', node=m['bridge_start'] - 4, event='bridge_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
         extra_respawns={'jump_landing': ramp + 9, 'bridge_top': m['bridge_top'] + 2, 'core_mid': (m['core_start'] + m['core_end']) // 2,
                         'catwalk_mid': (m['cut_entry'] + m['cut_exit']) // 2},
         palette=dict(asphalt=[.27, .27, .32], curb_a=[.90, .06, .10], curb_b=[.94, .92, .92], ground=[.15, .09, .12],
                      deck=[.16, .16, .20], dash=[.92, .92, .94],
-                     bridge_deck=[.20, .12, .12], bridge_edge=[1.0, .20, .10], bridge_center=[.95, .90, .85], bridge_post=[.22, .20, .22]))
+                     # generic route deck / ramp surfaces under the Catwalk Cut kit: dark steel, hot orange hazard edges, yellow centre mark
+                     bridge_deck=[.13, .14, .18], bridge_edge=[1.0, .34, .06], bridge_center=[.55, .42, .10], bridge_post=[.20, .20, .25],
+                     ramp_deck=[.10, .11, .14], ramp_edge=[1.0, .45, .08], ramp_mark=[.95, .78, .30],
+                     # the pit lane floor (circuit_features.pit_lane): darker service asphalt, warm concrete apron, hazard orange edges, painted white / yellow lines
+                     pit_asphalt=[.15, .16, .20], pit_apron=[.30, .27, .24], pit_edge=[1.0, .46, .08], pit_line=[.90, .90, .92], pit_box=[.95, .78, .30]))
 
 
 from tracks.razorline_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

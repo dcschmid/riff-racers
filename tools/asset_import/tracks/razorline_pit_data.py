@@ -1,0 +1,247 @@
+"""Derived pit lane data: walls, main-barrier openings, gate spans, bays, markers and respawns (see razorline_pit.py).
+
+All of it comes from the lane centre line and the racing line, so retuning either one moves walls, openings, spans and bays with it.
+Lateral offsets are right-positive; headings are radians clockwise from +Z, like the rest of track.json.
+"""
+import math
+from layout_path import distance
+from tracks.razorline_pit import PIT, centreline, entry_node, extents
+
+CORRIDOR = 0.3                 # a lane wall vertex closer than this to the main barrier line (or inside it) belongs to the road, not to a pit wall
+
+
+def tidy(path):
+    """Lane nodes as plain track data: rounded x / z, authored AI speed and the drivable extents."""
+    nodes = extents(None, path)
+    return [dict(x=round(n['x'], 3), z=round(n['z'], 3), speed=n['speed'], left=round(n['left'], 2), right=round(n['right'], 2)) for n in nodes]
+
+
+def headings(pts):
+    out = []
+    for i, p in enumerate(pts):
+        a = pts[max(0, i - 1)]
+        b = pts[min(len(pts) - 1, i + 1)]
+        out.append(math.atan2(b['x'] - a['x'], b['z'] - a['z']))
+    return out
+
+
+def offset(pts, h, i, lateral):
+    return (pts[i]['x'] + math.cos(h[i]) * lateral, pts[i]['z'] - math.sin(h[i]) * lateral)
+
+
+def arclength(pts):
+    s, out = 0.0, [0.0]
+    for a, b in zip(pts, pts[1:]):
+        s += distance(a, b)
+        out.append(s)
+    return out
+
+
+def at_s(pts, h, s_list, s):
+    """(x, z, heading) at arclength s along the centre line."""
+    s = max(0.0, min(s_list[-1], s))
+    for i in range(len(pts) - 1):
+        if s_list[i] <= s <= s_list[i + 1]:
+            u = (s - s_list[i]) / max(1e-9, s_list[i + 1] - s_list[i])
+            a, b = pts[i], pts[i + 1]
+            return a['x'] + (b['x'] - a['x']) * u, a['z'] + (b['z'] - a['z']) * u, math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+    return pts[-1]['x'], pts[-1]['z'], h[-1]
+
+
+def nearest_node(ctx, x, z):
+    return min(range(1, len(ctx.nodes) + 1), key=lambda i: math.hypot(ctx.nodes[i - 1]['x'] - x, ctx.nodes[i - 1]['z'] - z))
+
+
+def barrier_distance(ctx, x, z):
+    """Distance from (x, z) to the main barrier line (negative inside it): the road is |lateral| < width / 2 + shoulder there."""
+    best = math.inf
+    for i, p in enumerate(ctx.nodes):
+        q = ctx.nodes[(i + 1) % len(ctx.nodes)]
+        dx, dz = q['x'] - p['x'], q['z'] - p['z']
+        u = max(0.0, min(1.0, ((x - p['x']) * dx + (z - p['z']) * dz) / (dx * dx + dz * dz)))
+        d = math.hypot(x - p['x'] - dx * u, z - p['z'] - dz * u) - p['width'] / 2 - p.get('shoulder', ctx.meta['shoulder'])
+        best = min(best, d)
+    return best
+
+
+def barrier_point(ctx, x, z):
+    """Nearest point on the left main barrier line, so a pit wall can start / end exactly on it."""
+    best = (math.inf, x, z)
+    for i, p in enumerate(ctx.nodes):
+        q = ctx.nodes[(i + 1) % len(ctx.nodes)]
+        pe, qe = [(n['x'] + math.cos(math.atan2(q['x'] - p['x'], q['z'] - p['z'])) * -(n['width'] / 2 + n.get('shoulder', ctx.meta['shoulder'])),
+                   n['z'] - math.sin(math.atan2(q['x'] - p['x'], q['z'] - p['z'])) * -(n['width'] / 2 + n.get('shoulder', ctx.meta['shoulder']))) for n in (p, q)]
+        dx, dz = qe[0] - pe[0], qe[1] - pe[1]
+        u = max(0.0, min(1.0, ((x - pe[0]) * dx + (z - pe[1]) * dz) / (dx * dx + dz * dz)))
+        bx, bz = pe[0] + dx * u, pe[1] + dz * u
+        d = math.hypot(x - bx, z - bz)
+        if d < best[0]:
+            best = (d, bx, bz)
+    return best[1], best[2]
+
+
+def wall_runs(ctx, pts, h):
+    """Pit wall polylines: the road-side wall (+1) and the outer wall (-1, the garage back wall in the bay zone). Vertices on the racing
+    road belong to the main barrier and are skipped; a run that begins or ends beside the main barrier is joined to it with a short nose piece."""
+    half = PIT['wall'] / 2
+    runs = []
+    for side in (1, -1):
+        run, flush = [], []
+        for i in range(len(pts)):
+            lateral = (pts[i]['right'] if side > 0 else -pts[i]['left'])
+            lateral += half * side
+            prev = pts[i - 1] if i else pts[i]
+            want = [lateral]
+            if side < 0 and abs(prev['left'] - pts[i]['left']) > 1e-6:          # the apron steps: the end wall of the bay row
+                want = [-(prev['left'] + half), lateral]
+            for lat in want:
+                v = offset(pts, h, i, lat)
+                if barrier_distance(ctx, *v) >= CORRIDOR:
+                    run.append(v)
+                elif run:
+                    flush.append(run)
+                    run = []
+        if run:
+            flush.append(run)
+        for r in flush:
+            if len(r) < 2:
+                continue
+            if barrier_distance(ctx, *r[0]) < PIT['wall'] * 4:
+                r.insert(0, barrier_point(ctx, *r[0]))
+            if barrier_distance(ctx, *r[-1]) < PIT['wall'] * 4:
+                r.append(barrier_point(ctx, *r[-1]))
+            runs.append(dict(id=f"pit_wall_{'road' if side > 0 else 'outer'}_{len(runs) + 1}", side=side, points=[[round(x, 3), round(z, 3)] for x, z in r]))
+    return runs
+
+
+def lane_contains(pts, h, x, z, margin=0.0):
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        u = ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)
+        if -0.02 <= u <= 1.02:
+            lat = (x - a['x']) * math.cos(h[i]) - (z - a['z']) * math.sin(h[i])
+            along = (x - a['x']) * math.sin(h[i]) + (z - a['z']) * math.cos(h[i])
+            if -a['left'] - margin <= lat <= a['right'] + margin and -margin <= along <= math.hypot(dx, dz) + margin:
+                return True
+    return False
+
+
+def openings(ctx, pts, h):
+    """Left main-barrier segments that lie inside the lane (mouth and tail): {side, from, to} like the route openings."""
+    n = len(ctx.nodes)
+    hit = []
+    for i in range(1, n + 1):
+        p, q = ctx.nodes[i - 1], ctx.nodes[i % n]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        edge = lambda node: (node['x'] - math.cos(yaw) * (node['width'] / 2 + node.get('shoulder', ctx.meta['shoulder'])),
+                             node['z'] + math.sin(yaw) * (node['width'] / 2 + node.get('shoulder', ctx.meta['shoulder'])))
+        (ax, az), (bx, bz) = edge(p), edge(q)
+        if any(lane_contains(pts, h, ax + (bx - ax) * t / 6, az + (bz - az) * t / 6, 0.6) for t in range(7)):
+            hit.append(i)
+    runs = []
+    for i in hit:
+        if runs and i - runs[-1][1] <= 1:
+            runs[-1][1] = i
+        else:
+            runs.append([i, i])
+    return [dict(side=-1, **{'from': a, 'to': b}) for a, b in runs]
+
+
+def crossings(ctx, pts, gates):
+    """Per gate order: (arclength s, lateral of the lane centre on the gate plane, half extents along the plane) where the lane crosses it."""
+    s_list = arclength(pts)
+    h = headings(pts)
+    out = {}
+    for g in gates:
+        node = ctx.nodes[g['node'] - 1]
+        nxt = ctx.nodes[g['node'] % len(ctx.nodes)]
+        yaw = math.atan2(nxt['x'] - node['x'], nxt['z'] - node['z'])
+        nx, nz = math.sin(yaw), math.cos(yaw)
+        for i in range(len(pts) - 1):
+            a = (pts[i]['x'] - node['x']) * nx + (pts[i]['z'] - node['z']) * nz
+            b = (pts[i + 1]['x'] - node['x']) * nx + (pts[i + 1]['z'] - node['z']) * nz
+            if a < 0 <= b:
+                u = -a / (b - a)
+                x = pts[i]['x'] + (pts[i + 1]['x'] - pts[i]['x']) * u
+                z = pts[i]['z'] + (pts[i + 1]['z'] - pts[i]['z']) * u
+                lateral = (x - node['x']) * math.cos(yaw) - (z - node['z']) * math.sin(yaw)
+                cos = max(0.35, abs(math.cos(h[i] - yaw)))
+                out.setdefault(g['order'], []).append((s_list[i] + (s_list[i + 1] - s_list[i]) * u, lateral, pts[i]['left'] / cos, pts[i]['right'] / cos))
+    return out
+
+
+def gate_spans(ctx, pts, gates):
+    """{gate order: [lo, hi]}: lateral metres from the gate node, left negative, covering the racing road and the lane crossing."""
+    spans = {}
+    for order, hits in crossings(ctx, pts, gates).items():
+        node = ctx.nodes[gates[order - 1]['node'] - 1]
+        half = node['width'] / 2 + node.get('shoulder', ctx.meta['shoulder'])
+        lo, hi = -half, half
+        for _, lateral, left, right in hits:
+            lo, hi = min(lo, lateral - left - .5), max(hi, lateral + right + .5)
+        if lo < -half - .01 or hi > half + .01:                # only gates the lane reaches beyond the racing road get a span
+            spans[order] = [round(lo, 2), round(hi, 2)]
+    return spans
+
+
+def gantry_s(ctx, pts, h, s_list, lo, hi, half=5.7):
+    """First arclength in [lo, hi] whose gantry pylons (half m either side of the centre line) stand clear of the racing barrier: where a gantry can span the lane."""
+    for s in range(int(lo), int(hi)):
+        x, z, yaw = at_s(pts, h, s_list, float(s))
+        if all(barrier_distance(ctx, x + math.cos(yaw) * side * half, z - math.sin(yaw) * side * half) > 1.6 for side in (-1, 1)):
+            return float(s)
+    return float(lo)
+
+
+def build(ctx):
+    """The `pitlane` feature (track.json) and the checkpoint `gate_spans`."""
+    path = centreline(ctx)
+    pts = tidy(path)
+    h = headings(pts)
+    s_list = arclength(pts)
+    marks = {k: v - 1 for k, v in path.marks.items()}                         # node index (0-based) of each named point
+    gates = ctx.gate_list
+    spans = gate_spans(ctx, pts, gates)
+    cross = crossings(ctx, pts, gates)
+    # Bays: service positions on the outer side of the lane, one per pitch along the bay zone
+    s0 = s_list[marks['bays_start']]
+    bays = []
+    for k in range(PIT['bays']):
+        s = s0 + PIT['pitch'] * (k + .5)
+        x, z, yaw = at_s(pts, h, s_list, s)
+        lane_edge = PIT['lane'] / 2
+        stop = (x - math.cos(yaw) * PIT['stop'], z + math.sin(yaw) * PIT['stop'])
+        garage = (x - math.cos(yaw) * (lane_edge + PIT['apron'] / 2), z + math.sin(yaw) * (lane_edge + PIT['apron'] / 2))
+        bays.append(dict(id=f'pit_bay_{k + 1:02d}', s=round(s, 2), x=round(stop[0], 3), z=round(stop[1], 3), yaw=round(yaw, 4),
+                         lane=dict(x=round(x, 3), z=round(z, 3)), zone=dict(width=6.0, depth=PIT['stop_depth']),
+                         garage=dict(x=round(garage[0], 3), z=round(garage[1], 3), width=PIT['pitch'], depth=PIT['apron'])))
+    # Named hooks for the future pit logic (speed zone, timing line, service points); no gameplay reads them yet
+    def marker(name, s, kind):
+        x, z, yaw = at_s(pts, h, s_list, s)
+        return dict(id=name, kind=kind, s=round(s, 2), x=round(x, 3), z=round(z, 3), yaw=round(yaw, 4))
+    # The speed zone starts under the PIT ENTRY gantry and ends under the PIT EXIT gantry: the hooks sit where the driver reads the lane begin and end.
+    entry_s = gantry_s(ctx, pts, h, s_list, 24, 90)
+    exit_s = gantry_s(ctx, pts, h, s_list, s_list[marks['merge_start']] + 12, s_list[-1] - 20)
+    markers = [marker('pit_entry', 0.0, 'entry'), marker('pit_speed_start', entry_s, 'speed_start')]
+    markers += [dict(id=b['id'], kind='bay', s=b['s'], x=b['x'], z=b['z'], yaw=b['yaw']) for b in bays]
+    markers += [marker('pit_speed_end', exit_s, 'speed_end'), marker('pit_exit', s_list[-1], 'exit')]
+    if 1 in cross:
+        markers.append(marker('pit_timing', cross[1][0][0], 'timing'))
+    # Respawns: every ~36 m along the lane, tagged with the gate the driver has passed at that point (recovery never grants credit)
+    order_s = sorted((hits[0][0], order) for order, hits in cross.items())
+    first = order_s[0][1] if order_s else 1
+    respawns, s = [], 10.0
+    while s < s_list[-1] - 12:
+        near = [abs(s - c) for c, _ in order_s]
+        if near and min(near) < 3.5:
+            s -= 4.5
+        passed = [order for c, order in order_s if c <= s]
+        gate = passed[-1] if passed else (first - 2) % len(gates) + 1
+        x, z, yaw = at_s(pts, h, s_list, s)
+        respawns.append(dict(id=f'pit_respawn_{len(respawns) + 1:02d}', s=round(s, 2), x=round(x, 3), z=round(z, 3), yaw=round(yaw, 4), gate=gate))
+        s += 36.0
+    pit = dict(id=PIT['id'], entry_node=entry_node(ctx), exit_node=nearest_node(ctx, pts[-1]['x'], pts[-1]['z']), width=PIT['lane'], wall=PIT['wall'], points=pts,
+               walls=wall_runs(ctx, pts, h), openings=openings(ctx, pts, h), bays=bays, markers=markers, respawns=respawns,
+               length=round(s_list[-1], 2))
+    return dict(pitlane=pit, gate_spans=spans)

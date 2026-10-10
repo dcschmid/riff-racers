@@ -142,7 +142,10 @@ def check(track, collider_count=None):
     for route in track.get('shortcuts', []):
         name = route.get('id')
         need(route.get('kind') in ROUTE_KINDS, f'{name}: route kind must be bridge, corridor or drop')
-        need(route.get('kind') == 'drop' or not any(p.get('air') for p in route.get('points', [])), f'{name}: only a drop route may have airborne legs')
+        launched = any(r.get('route') == name for r in track.get('ramps', []))          # a bridge with a route ramp is a jump (Razorline's Catwalk Cut)
+        need(route.get('kind') == 'drop' or launched or not any(p.get('air') for p in route.get('points', [])), f'{name}: only a drop route may have airborne legs (or a bridge with a route ramp)')
+        if launched:
+            need(any(p.get('air') for p in route.get('points', [])), f'{name}: a route ramp needs an airborne leg to fly over')
         if route.get('kind') == 'drop':
             need(any(p.get('air') for p in route['points']), f'{name}: drop route needs an airborne leg')
         penalty = route.get('wall_penalty')
@@ -153,12 +156,16 @@ def check(track, collider_count=None):
         need(isinstance(entry_width, (int, float)) and route.get('width', 0) <= entry_width <= 14, f'{name}: invalid route entry width')
         need(isinstance(route.get('entry_u', .22), (int, float)) and .1 <= route.get('entry_u', .22) <= .95, f'{name}: invalid route entry position')
         need(all(isinstance(p.get('speed'), (int, float)) for p in route.get('points', [])), f'{name}: route points need AI speeds')
+        confirm = route.get('confirm_gate')
+        need(confirm is None or (isinstance(confirm, int) and not isinstance(confirm, bool) and 3 <= confirm < len(route.get('points', []))), f'{name}: invalid route entry confirmation gate')
         if route.get('kind') == 'corridor':
             flat = [track['points'][route['node'] - 1].get('y', 0), track['points'][route['exit_node'] - 1].get('y', 0)]
             need(all(abs(p.get('y', 0) - flat[0]) < .01 for p in route['points']) and abs(flat[0] - flat[1]) < .01, f'{name}: corridor must stay at ground level')
             need(len(route.get('openings', [])) >= 2, f'{name}: corridor needs an entry and an exit opening')
         for o in route.get('openings', []):
             need(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1), f'{name}: invalid wall opening')
+    import pitlane
+    pitlane.check(track, need)
     # Chunks cover every node exactly once.
     covered = []
     for c in track.get('chunks', []):

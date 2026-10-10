@@ -37,7 +37,7 @@ function M.info(launch,track,world)
         tour=launch.tour and ("TOUR LEG "..tostring(launch.tour.leg)) or nil,
         track=string.upper(track and track.name or ""),
         world=string.upper(world and world.config and world.config.name or ""),
-        laps=track and track.laps or 0,
+        laps=difficulty.get(launch.difficulty).lap_count,
         difficulty=string.upper(difficulty.get(launch.difficulty).name),
         assists=dmodel.assists_line(launch.assists),
     }

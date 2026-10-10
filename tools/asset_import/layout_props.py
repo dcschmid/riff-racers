@@ -6,7 +6,7 @@ with it instead of leaving props on the road. Lateral offsets are right-positive
 """
 import math
 from layout_features import at, frame
-from track_geometry import main_distance
+from track_geometry import main_distance, pit_clearance
 
 KIT = 'assets/processed/metal/'
 # (width across the facing, depth) footprints in metres, from the kit README / module reports.
@@ -33,8 +33,11 @@ def face_yaw(heading, lateral, face):
 
 
 class Placer:
+    PIT_MARGIN = 2.5
+
     def __init__(self, track, nodes, marks):
         self.track, self.nodes, self.marks = track, nodes, marks
+        self.pit = False             # True while the pit dressing itself places props
         self.items, self.skipped = [], 0
         self.skips = {}          # prop base name -> placements rejected for lack of clearance
         self.occupied = []   # (x, z, radius)
@@ -51,6 +54,9 @@ class Placer:
         return f'{base}_{self.ids[base]}'
 
     def free(self, x, z, radius, spans=False, half=1.5):
+        # The pit lane footprint (lane plus bay apron) is reserved for the pit dressing: nothing else stands in or right beside it.
+        if not self.pit and pit_clearance(self.track, x, z) < min(half, 4.0) + self.PIT_MARGIN:
+            return False
         if not spans:
             # Clear of the barrier line by half the prop's smaller side plus a margin.
             if main_distance(self.track, x, z) < half + 1.3 + self.track['shoulder']:

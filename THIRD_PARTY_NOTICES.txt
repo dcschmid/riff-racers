@@ -1,0 +1,99 @@
+RIFF RACERS - THIRD-PARTY NOTICES
+
+Exact licenses and notices accompany this distribution in licenses/.
+Platform runtime notices and corresponding sources, where applicable, are in third_party/.
+Their supplemental GNU license texts are in licenses/assets/runtime/.
+
+Lato
+Creator: Lukasz Dziedzic (tyPoland)
+License: OFL-1.1
+Use: Interface typography
+Source: https://www.latofonts.com
+License file: licenses/assets/lato-ofl-1.1.txt
+
+Car Kit
+Creator: Kenney
+License: CC0-1.0
+Use: Imported kart model and fallback assets
+Source: https://kenney.nl/assets/car-kit
+License file: licenses/assets/kenney-car-kit.txt
+
+Racing car engine sound loops
+Creator: domasx2
+License: CC0-1.0
+Use: Kart engine loops
+Source: https://opengameart.org/content/racing-car-engine-sound-loops
+License file: licenses/audio/CC0-1.0.txt
+
+Mechanical Sounds
+Creator: BMacZero (Brian MacIntosh)
+License: CC0-1.0
+Use: Mechanical, kart and world effects
+Source: https://opengameart.org/content/mechanical-sounds
+License file: licenses/audio/CC0-1.0.txt
+
+Impact Sounds
+Creator: Kenney
+License: CC0-1.0
+Use: Kart and impact effects
+Source: https://kenney.nl/assets/impact-sounds
+License file: licenses/audio/CC0-1.0.txt
+License file: licenses/audio/kenney-impact.txt
+
+UI Audio
+Creator: Kenney
+License: CC0-1.0
+Use: Interface sounds
+Source: https://kenney.nl/assets/ui-audio
+License file: licenses/audio/CC0-1.0.txt
+License file: licenses/audio/kenney-ui.txt
+
+Karting.flac
+Creator: qubodup
+License: CC0-1.0
+Use: Kart movement effects
+Source: https://freesound.org/people/qubodup/sounds/189628/
+License file: licenses/audio/CC0-1.0.txt
+
+AF Crowd Cheer Clapping LOOP.wav
+Creator: mglennsound
+License: CC0-1.0
+Use: Crowd ambience
+Source: https://freesound.org/people/mglennsound/sounds/678542/
+License file: licenses/audio/CC0-1.0.txt
+
+industrial steam pipes hiss hum.flac
+Creator: kyles
+License: CC0-1.0
+Use: World ambience
+Source: https://freesound.org/people/kyles/sounds/453462/
+License file: licenses/audio/CC0-1.0.txt
+
+Defold
+Creator: Defold Foundation and runtime contributors
+License: Defold License and runtime notices
+Use: Game runtime
+Source: https://github.com/defold/defold/blob/1.13.2/COMPLYING_WITH_LICENSES.md
+License file: licenses/Defold-LICENSE.txt
+License file: licenses/assets/defold/NOTICE.txt
+License file: licenses/assets/defold/NOTICE-mbedtls.txt
+License file: licenses/assets/defold/NOTICE-basisuniversal.txt
+License file: licenses/assets/defold/NOTICE-remotery.txt
+License file: licenses/assets/defold/NOTICE-lua.txt
+License file: licenses/assets/defold/NOTICE-luacjson.txt
+License file: licenses/assets/defold/NOTICE-luajit.txt
+License file: licenses/assets/defold/NOTICE-luasocket.txt
+License file: licenses/assets/defold/NOTICE-xhr2.txt
+License file: licenses/assets/defold/NOTICE-xxtea.txt
+License file: licenses/assets/defold/NOTICE-cgltf.txt
+License file: licenses/assets/defold/NOTICE-lz4.txt
+License file: licenses/assets/defold/NOTICE-vpx-vp8.txt
+License file: licenses/assets/defold/NOTICE-tremolo.txt
+License file: licenses/assets/defold/NOTICE-vecmath.txt
+License file: licenses/assets/defold/NOTICE-openal.txt
+License file: licenses/assets/defold/Apache-2.0.txt
+License file: licenses/assets/defold/LGPL-2.0.txt
+License file: licenses/assets/defold/NOTICE-miniz.txt
+License file: licenses/assets/defold/NOTICE-samplerateconverter.txt
+License file: licenses/assets/defold/NOTICE-zip.txt
+

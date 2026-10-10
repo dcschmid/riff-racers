@@ -55,7 +55,7 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   binding capture, explicit conflict swaps and preference-only resets. `core/preferences/schema.lua` owns defaults,
   validation and descriptions; `runtime.lua` applies real engine capabilities. Audio steps are 5 %. Category swaps fade
   out for 80 ms and in for 120 ms without restarting the environment. See [Settings](settings.md) for the feature and test contract.
-- Pause, Controls and Credits: `common/chrome.lua` is the scaffold
+- Pause and Controls: `common/chrome.lua` is the scaffold
   (bleed-aware background or the Pause `scrim.lua`, soft cursor, an entrance-animated header layer, any number of further
   animated `layer`s, the device-aware keycap help bar, `update` housekeeping). `common/transition.lua` holds every duration
   (entrance .24 s + .05 s panel delay, leave .15, swap .16, page .2, shake .35: all inside the 150-300 ms window) as pure
@@ -71,7 +71,6 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
     `tests/controls_model.lua`; `table.lua`; `screen.lua`). Keyboard and controller columns live in their own layers; the column
     for the device last used (`view.input_kind`) leads at full strength and the other is dimmed, crossfading when the device
     changes. Face buttons are drawn by position (no controller-family detection exists), triggers and bumpers use generic words.
-  - `credits/`: see the credits note below.
 - Pause stack: `game/app/pause_flow.lua`. `state.pause_ui` is set by `flow.pause` and cleared by `flow.enter` for any screen outside
   PAUSE / HELP / SETTINGS / ASSISTS / RECONNECT, which also clears `state.settings_return`, `state.pause_focus` and the pause owner.
   While it is set the race audio stays paused, the HUD stays hidden (`hud.gui_script`), menu music is not restarted and only the pause
@@ -151,20 +150,23 @@ Highlight callbacks are `on_world_highlighted(world)` and
 not the full looping race music. Install `audio.listeners.world`, `.track`, and
 `.stop` for a future player. Missing hooks/cues are silent; no middleware is added.
 
-Credits are generated from the license sources by `tools/asset_import/credits_parse.py` (run `./tools/assets data`; never edit
-`game/content/credits.lua`). Four chapters (people and tools, asset provenance, audio provenance, licenses) hold structured blocks:
-headings, paragraphs, lists, entry cards (the Markdown tables and `Key: value` blocks become Creator / Source / License /
-Processed use fields) and verbatim license bodies. `credits_audit.audit` proves no word of ASSETS.md / AUDIO_ASSETS.md or any
-license file is lost and that no Markdown syntax leaks through; `./tools/validate` runs it next to the freshness check. At runtime
-`credits/paginate.lua` fills fixed pages (pixel-accurate wrapping from the real label font, long URLs/paths/hashes broken instead of
-shrunk, cards kept whole unless taller than 75 % of a page, continuation panels repeat the title). Left/right, LB/RB (opt-in
-`nav.paging` for the CREDITS state only), PageUp/PageDown, PREVIOUS/NEXT or a click on the contents list turn pages; the ends clamp.
-Edit the source license database, never the generated file.
+Credits use `common/setup/flow`, `skin`, `scene`, `surface`, native icons and the shared device footer.
+Six sections replace the old provenance page book. Editorial content is in `game/content/credits.json`;
+external entries reference `assets/licenses/registry.json` pack IDs, so creator, URL and license values are generated.
+`tools/asset_import/credits_parse.py` produces `game/content/credits.lua` and `THIRD_PARTY_NOTICES.txt` through the existing
+shell asset pipeline. Never edit generated output. Internal art and original AceMusic soundtrack records stay out of the
+external list. Development provenance documents and all real legal files remain intact.
+`credits_audit` checks external registry coverage, exact file hashes, bundled custom resources, font glyphs and the engine pin.
+The reader loads one selected legal file using `sys.load_resource`, wraps with real label-font metrics, and reuses twelve
+visible text nodes. No license bodies or fifty-page GUI book are instantiated at startup. Up/down or WASD browse the rail,
+external list or reader. Left/right change sections or the selected notice; LB/RB change sections. PageUp/PageDown scroll
+by twelve lines; mouse clicks and wheel work without hover focus. Back returns through license -> item -> list -> section
+-> the actual parent menu. Entry and section motion use the shared clock, with no timers. See [Credits audit](credits-audit.md).
 
 ## Validation
 
 `./tools/validate` (adds `tests/pause_model.lua`, `settings_model.lua`, `controls_model.lua`, `credits_ui.lua` and `test_credits_parse.py`),
-`./tools/defold build`, `smoke`, `input-smoke`, `polish-smoke`, `menu-smoke` (Pause confirmations, the pause stack, every credits page with
+`./tools/defold build`, `smoke`, `input-smoke`, `polish-smoke`, `menu-smoke` (Pause confirmations, the pause stack, every credits section with
 `SHELL_CREDITS` overflow and node checks) and `menu-finish-smoke`; `shell-shots` captures Pause, Controls, Settings and Credits. `./tools/defold menu-gamepad-smoke` requires writable
 `/dev/uinput`; the fixture destroys its device and isolated save on exit.
 `tests/shell.lua` verifies content lookup with multiple worlds,

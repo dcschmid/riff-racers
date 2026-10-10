@@ -14,6 +14,10 @@ local M={}
 
 -- Walls skipped on the +1 side near routes (mirrors generate.py geometry()).
 local function wall_gap(track,node,sign)
+    -- The pit lane's mouth and tail are openings of the left barrier (mirrors track_geometry.wall_gap).
+    for _,g in ipairs(track.pitlane and track.pitlane.openings or {}) do
+        if (g.side or 1)==sign and node>=g.from and node<=g.to then return true end
+    end
     for _,r in ipairs(track.shortcuts or {}) do
         local gaps=r.openings
         if gaps then
@@ -71,14 +75,14 @@ function M.environment(track)
 end
 
 -- A wall hit as body.script reports it: contact response plus the wall_contact event (impact speed).
-local function wall_hit(session,kart,nx,nz,depth)
+local function wall_hit(session,kart,nx,nz,depth,id)
     local impact=math.max(0,-(kart.vx*nx+kart.vz*nz))
     controller.contact(kart,nx,nz,depth,tuning)
-    if session then events.emit(session.bus,"wall_contact",{driver_id=1,kind="barrier",contact_id="wall",impact_speed=impact}) end
+    if session then events.emit(session.bus,"wall_contact",{driver_id=id or 1,kind="barrier",contact_id="wall",impact_speed=impact}) end
 end
 
 -- Barrier clamp: kart centre may not pass the inner face of the shoulder wall.
-function M.clamp_walls(track,kart,session)
+function M.clamp_walls(track,kart,session,id)
     local base=0
     if track.elevated then local n,a=query.nearest(track,kart.x,kart.z,kart.y); base=query.height(track,n,a) end
     if kart.y>base+.9 then return end
@@ -90,14 +94,14 @@ function M.clamp_walls(track,kart,session)
     for _,sign in ipairs({-1,1}) do
         if sign*lat>limit and not wall_gap(track,node,sign) and not wall_gap(track,node%#track.points+1,sign) then
             local depth=sign*lat-limit
-            wall_hit(session,kart,-sign*math.cos(p.yaw),sign*math.sin(p.yaw),depth)
+            wall_hit(session,kart,-sign*math.cos(p.yaw),sign*math.sin(p.yaw),depth,id)
         end
     end
 end
 
 -- Corridor side walls (generator route_walls): kart centre stays inside the corridor while it is on the route.
-function M.clamp_corridor(session,kart)
-    local r=session.routes[1].active
+function M.clamp_corridor(session,kart,id)
+    local r=session.routes[id or 1].active
     if not r or r.kind~="corridor" then return end
     local best,seg=math.huge,1
     for i=1,#r.points-1 do
@@ -114,7 +118,7 @@ function M.clamp_corridor(session,kart)
     local limit=r.width/2+.1-tuning.radius
     if math.abs(lat)>limit then
         local sign=lat>0 and 1 or -1
-        wall_hit(session,kart,-sign*rx,-sign*rz,math.abs(lat)-limit)
+        wall_hit(session,kart,-sign*rx,-sign*rz,math.abs(lat)-limit,id)
     end
 end
 

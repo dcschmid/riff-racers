@@ -1,4 +1,4 @@
--- Difficulty changes driving decisions. Physical kart tuning is shared with the player.
+-- Session-resolved decision capabilities. No physical performance modifiers.
 local personalities=require "game.content.foundation.personalities"
 local util=require "game.core.math"
 local config=require "game.content.foundation.ai"
@@ -6,44 +6,49 @@ local M={parameters=config}
 -- Route-choice chance per route id. A route names the personality trait that drives it (`ai_trait`);
 -- the two Iron Chorus routes keep their implicit traits for callers that pass no track.
 local LEGACY_TRAITS={backstage_cut="shortcut_usage",amp_cut="drift_skill"}
-local function route_chances(track,p,skill)
-    if not track then return {backstage_cut=p.shortcut_usage*skill,amp_cut=p.drift_skill*skill} end
-    local routes={}
-    for _,r in ipairs(track.shortcuts or {}) do
-        local trait=r.ai_trait or LEGACY_TRAITS[r.id]
-        if trait then routes[r.id]=p[trait]*skill end
-    end
-    return routes
-end
+local function capability(skill,trait) return util.clamp(skill*(.88+.12*(trait or .85)),0,1) end
 function M.config(base,difficulty,entries,seed,track)
     local c={};for k,v in pairs(base) do c[k]=v end
-    c.personalities={};c.quality=true;c.seed=seed or 1;c.rubber_band=difficulty.rubber_band
+    c.personalities={};c.quality=true;c.seed=seed or 1;c.rubber_band=0
     for i,e in ipairs(entries) do
         local p=personalities[e.driver] or personalities.kira_volt
-        local skill=difficulty.ai_skill
-        c.personalities[i]={speed=config.nominal_target_speed,drift=skill*p.drift_skill>.35,
-            precision=.45+.55*skill,consistency=(p.consistency+difficulty.ai_consistency)/2,
+        local d=difficulty.ai;local skill=difficulty.ai_skill
+        local r={driver=e.driver,archetype=p.archetype,speed=config.nominal_target_speed,
+            precision=d.line_accuracy,consistency=(p.consistency+difficulty.ai_consistency*3)/4,
             aggression=util.clamp(p.aggression*difficulty.ai_aggression_modifier,0,1),
-            mistake_rate=p.mistake_rate*difficulty.mistake_modifier,
-            drift_skill=p.drift_skill*skill,boost_skill=skill,
-            routes=route_chances(track,p,skill)}
+            mistake_rate=d.mistakes_per_minute*(1.25-.45*p.mistake_resistance)*(1.3-.3*p.consistency),
+            raw_skill=capability(skill,p.raw_skill),cornering=capability(d.corner_execution,p.cornering_skill),
+            braking=capability(d.braking_execution,p.braking_skill),throttle=d.throttle_execution,
+            overtaking=capability(d.overtaking,p.overtaking_skill),defending=capability(d.defending,p.defensive_skill),
+            risk=capability(d.risk_tolerance,p.risk_tolerance),shortcut_skill=d.shortcut_competence,
+            jump_skill=capability(d.jump_competence,p.jump_confidence),recovery=capability(d.recovery_skill,p.recovery_skill),
+            reaction=d.reaction_delay*(1.1-.2*p.reaction_time),decision_interval=1/d.decision_hz,
+            following_distance=d.following_distance,boost_skill=d.boost_timing,
+            drift_skill=p.drift_skill*skill,drift=skill*p.drift_skill>.35,routes={}}
+        for _,route in ipairs(track and track.shortcuts or {}) do
+            local trait=route.ai_trait or LEGACY_TRAITS[route.id]
+            if trait then r.routes[route.id]=(p[trait] or p.shortcut_affinity or .5)*d.shortcut_competence end
+        end
+        if not track then r.routes={backstage_cut=p.shortcut_usage*d.shortcut_competence,amp_cut=p.drift_skill*d.shortcut_competence} end
+        r.look_ahead=config.look_ahead_base+config.look_ahead_skill*r.precision
+        r.speed_look=config.speed_look_base+config.speed_look_skill*r.precision
+        r.steering=config.steering_base+config.steering_skill*r.precision
+        r.corner_caution=config.corner_caution_base+config.corner_caution_skill*r.precision
+        r.brake_margin=config.brake_margin_base+config.brake_margin_error*(1-r.precision)
+        r.avoidance=config.avoidance_base+config.avoidance_aggression*r.aggression
+        c.personalities[i]=r
     end
     return c
 end
 function M.adjust(c,ai,time)
     if not c.quality then return c,0 end
+    ai.resolved=ai.resolved or {}
+    if ai.resolved_source~=c then
+        for k,v in pairs(c) do ai.resolved[k]=v end
+        for k,v in pairs(c.personalities[ai.id]) do ai.resolved[k]=v end
+        ai.resolved_source=c
+    end
     local p=c.personalities[ai.id]
-    local r={};for k,v in pairs(c) do r[k]=v end
-    r.look_ahead=config.look_ahead_base+config.look_ahead_skill*p.precision
-    r.speed_look=config.speed_look_base+config.speed_look_skill*p.precision
-    r.steering=config.steering_base+config.steering_skill*p.precision
-    r.corner_caution=config.corner_caution_base+config.corner_caution_skill*p.precision
-    r.brake_margin=config.brake_margin_base+config.brake_margin_error*(1-p.precision)
-    r.avoidance=config.avoidance_base+config.avoidance_aggression*p.aggression
-    local bucket=math.floor((time or 0)/2)
-    local random=((ai.id*7919+bucket*104729+(c.seed or 1)*31337)%1000)/1000
-    local wobble=math.sin((time or 0)*.7+ai.id)*(1-p.consistency)*1.5
-    if random<p.mistake_rate then wobble=wobble+math.sin((time or 0)*3+ai.id)*1.8 end
-    return r,wobble
+    return ai.resolved,math.sin((time or 0)*.7+ai.id)*(1-p.consistency)*.5
 end
 return M

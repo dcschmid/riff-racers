@@ -20,13 +20,17 @@ check(#s.karts==12 and #s.race.drivers==12,"dynamic field")
 local seen={}
 for i,e in ipairs(s.entries) do
     check(not seen[e.entrant_id],"unique entrant IDs");seen[e.entrant_id]=true
-    check(s.profiles[i].tuning.max_speed==s.profiles[1].tuning.max_speed,"difficulty shares physical speed limits")
+    check(s.profiles[i].tuning.maximum_speed==s.profiles[1].tuning.maximum_speed,"difficulty shares physical speed limits")
 end
 local low=runtime.new(world,track,harness.environment(track),{difficulty="warm_up",seed=123})
-check(low.profiles[1].tuning.acceleration==s.profiles[1].tuning.acceleration and low.profiles[1].tuning.max_speed==s.profiles[1].tuning.max_speed,"same entrant physics across difficulty")
+check(low.profiles[1].tuning.acceleration==s.profiles[1].tuning.acceleration and low.profiles[1].tuning.maximum_speed==s.profiles[1].tuning.maximum_speed,"same entrant physics across difficulty")
 check(low.ai_config.personalities[2].aggression<s.ai_config.personalities[2].aggression and low.ai_config.personalities[3].precision<s.ai_config.personalities[3].precision,"difficulty changes racecraft parameters")
-check(s.ai_config.personalities[2].aggression>s.ai_config.personalities[4].aggression and s.ai_config.personalities[3].consistency>s.ai_config.personalities[2].consistency,"distinct driver personalities")
-check(s.entries[6].display_name==s.entries[1].driver_name.." #2","duplicate display")
+local traits={}
+for _,v in ipairs(s.ai_config.personalities) do traits[v.driver]=v end
+check(traits.jax_riot.aggression>traits.miles_groove.aggression and traits.nova_pulse.consistency>traits.jax_riot.consistency,"distinct driver personalities survive seeded grid")
+local duplicate=false
+for _,e in ipairs(s.entries) do if e.driver==s.entries[1].driver and e.duplicate==2 then duplicate=e.display_name==e.driver_name.." #2" end end
+check(duplicate,"duplicate display")
 local restricted={spawns=track.spawns,max_grid_size=6}
 check(difficulty.grid(restricted,"legendary_set")==6,"safe grid cap")
 low.race.phase="racing"

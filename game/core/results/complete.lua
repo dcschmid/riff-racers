@@ -11,7 +11,7 @@ function M.individual(session,launch,profile,id)
     local entry=session.entries[id]
     local s=session.scoring[id];local r={race_id=launch.race_id,track_id=launch.track_id or session.track.id,mode=session.mode or "solo",
         world_id=launch.world_id,driver_id=entry.driver or launch.driver_id,kart_id=entry.kart or launch.kart_id,
-        difficulty=session.difficulty.id,assists=session.assists,grid_size=#session.karts,
+        difficulty=session.difficulty.id,assists=session.assists,grid_size=#session.karts,lap_count=session.track.laps,
         player_position=d.position,total_time=d.finish_time,best_lap=d.best_lap,riff_score=s.total,
         telemetry={respawns=s.respawns,collisions=s.collisions,routes=s.routes,events=s.events},
         standings=standings.snapshot(session,true)}

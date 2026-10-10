@@ -1,149 +1,138 @@
-local util = require "game.core.math"
-local query = require "game.core.track.query"
-local gimmicks = require "game.core.track.gimmicks"
+local util=require "game.core.math"
+local query=require "game.core.track.query"
 local quality=require "game.core.ai.quality"
-local M = {}
-function M.new(id) return {id=id, lane=(((id-1)%5)-2)*0.65, throttle=0, brake=0, steer=0, drift=false, plan={}} end
+local path=require "game.core.ai.path"
+local speed=require "game.core.ai.speed"
+local nav=require "game.core.ai.navigation"
+local traffic=require "game.core.ai.traffic"
+local mistakes=require "game.core.ai.mistakes"
+local recovery=require "game.core.ai.recovery"
+local special=require "game.core.ai.special"
+local random=require "game.core.ai.random"
+local C=require "game.content.foundation.ai"
+local tuning=require "game.core.kart.tuning"
+local M={}
 local defaults={look_ahead=6,speed_look=.34,steering=2,corner_caution=.65,avoidance=1.1}
--- A personality is either a speed factor or {speed=,drift=,routes={route_id=chance}}.
-local function personality(c,id)
-    local p=c.personalities and c.personalities[id]
-    if type(p)=="table" then return p.speed or 1,p.drift,p.routes or {} end
-    return p or (0.91+id*0.015),false,{}
+local default_profile={tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}}
+function M.new(id)
+    return {id=id,lane=(((id-1)%5)-2)*.65,throttle=0,brake=0,steer=0,drift=false,
+        plan={},near={},stats={},state="RACE_LINE",reason="grid",pass_side="NONE"}
 end
--- Deterministic per-lap choice: same driver, route and lap always decide the same way.
-local function chance(id,lap,index)
-    return ((id*7919+lap*104729+index*1299709)%1000)/1000
-end
-local function nearest_on_route(r,x,z)
-    local best,index,u0=math.huge,1,0
-    for i=1,#r.points-1 do
-        local a,b=r.points[i],r.points[i+1]
-        local dx,dz=b.x-a.x,b.z-a.z
-        local u=util.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz),0,1)
-        local d=(x-a.x-dx*u)^2+(z-a.z-dz*u)^2
-        if d<best then best,index,u0=d,i,u end
-    end
-    return index,u0,math.sqrt(best)
-end
--- Point `look` metres along a route polyline from (index,u); also interpolated point speed.
-local function route_point(r,index,u,look)
-    local i,remaining=index,look
-    while true do
-        local a,b=r.points[i],r.points[i+1]
-        local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
-        local left=len*(1-u)
-        if left>=remaining or i>=#r.points-1 then
-            local t=math.min(1,u+remaining/len)
-            local speed=(a.speed or 18)+((b.speed or a.speed or 18)-(a.speed or 18))*t
-            return a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t,speed
+function M.bind(session)
+    if not session.ai_config.quality then return end
+    local events=require "game.core.audio.events"
+    events.on(session.bus,"significant_collision",function(data) session.ai[data.driver_id].contact_time=session.clock.time end)
+    events.on(session.bus,"special_route_enter",function(data)
+        local ai=session.ai[data.driver_id]
+        local route=session.routes[data.driver_id].active
+        -- Flared mouths can overlap the main road. An incidental crossing must
+        -- not force an unprepared kart into a narrow alternative corridor.
+        if ai.route or ai.route_candidate then
+            ai.route=route;ai.route_state=session.routes[data.driver_id]
+            ai.route_entered=true;ai.route_validated=true;ai.route_since=session.clock.time
         end
-        remaining=remaining-left; i=i+1; u=0
-    end
+    end)
 end
--- Choose routes ahead of each fork. Safe drivers rarely commit; aggressive ones usually do.
-local function plan_route(ai,kart,track,node,lap,routes,driver)
-    if ai.route then return end
-    for index,r in ipairs(track.shortcuts or {}) do
-        local before=(r.node-node)%#track.points
-        local p=routes[r.id]
-        if p and before>=1 and before<=7 and (not driver or driver.next_gate==r.entry_gate) then
-            local key=r.id..":"..lap
-            if ai.plan[key]==nil then ai.plan[key]=chance(ai.id,lap,index)<p end
-            if ai.plan[key] then ai.route=r end
-        end
-    end
-end
--- Hazards run on a deterministic clock, so a driver can predict whether one will be extended on
--- arrival and move to the free lane only then. Without a clock it always keeps clear. When both
--- sides of one row are closing (doom gates) only the centre stays open. Legacy pistons keep their
--- node-count ETA; newer hazard kinds use the real distance along the lap.
-local function hazard_lane(track,node,lane,speed,time)
-    local function ahead(h) return (h.node-node)%#track.points end
-    local function blocked(h,before)
-        if time==nil then return true end
-        local meters=before*4.8
-        if h.kind then meters=(track.points[h.node].distance-track.points[node].distance)%track.length end
-        local eta=meters/math.max(speed,12)
-        for dt=-.35,.35,.175 do
-            if gimmicks.extent(h,time+eta+dt)>0 then return true end
-        end
-        return false
-    end
-    local best,nearest,side=nil,99,nil
-    for _,h in ipairs(track.timed_hazards or {}) do
-        local before=ahead(h)
-        if before<=11 and before<nearest and blocked(h,before) then best,nearest,side=-h.side*2.2,before,h.side end
-    end
-    if best then
-        for _,h in ipairs(track.timed_hazards or {}) do
-            local before=ahead(h)
-            if h.side==-side and before<=11 and math.abs(before-nearest)<=1 and blocked(h,before) then return 0 end
-        end
-    end
-    return best or lane
-end
-function M.step(ai, kart, track, karts, config, lap, time, driver)
-    local c,wobble=quality.adjust(config or defaults,ai,time)
-    local factor,drifts,routes=personality(c,ai.id)
-    local node, along = query.nearest(track,kart.x,kart.z,kart.y)
-    local current=node
-    ai.plan=ai.plan or {}
-    plan_route(ai,kart,track,current,lap or 0,routes,driver)
-    local look = c.look_ahead+kart.speed*c.speed_look
-    local x,z,target,p
+-- Authored numeric pace configs remain available to the existing track calibration probes.
+local function legacy(ai,kart,track,karts,c,lap,time,driver)
+    local personality=c.personalities and c.personalities[ai.id]
+    local factor=type(personality)=="table" and (personality.speed or 1) or personality or (.91+ai.id*.015)
+    local drifts=type(personality)=="table" and personality.drift or false
+    local routes=type(personality)=="table" and personality.routes or {}
+    local node,u=query.nearest(track,kart.x,kart.z,kart.y);local current=node
+    nav.legacy_route(ai,kart,track,node,lap or 0,routes,driver)
+    local x,z,target
     if ai.route then
-        local r=ai.route
-        local index,u,distance=nearest_on_route(r,kart.x,kart.z)
-        local rx,rz,speed=route_point(r,index,u,math.max(3.5,2.5+kart.speed*.16))
-        local past_exit=(current-r.exit_node)%#track.points
-        if (index>=#r.points-1 and u>=.9) or distance>r.width/2+3
-            or (past_exit>=1 and past_exit<#track.points/2) then ai.route=nil
-        else x,z,target=rx,rz,speed*factor end
+        local r=ai.route;local index,along,distance=nav.nearest_on_route(r,kart.x,kart.z)
+        local past=(current-r.exit_node)%#track.points
+        if (index>=#r.points-1 and along>=.9) or distance>r.width/2+3 or (past>=1 and past<#track.points/2) then ai.route=nil
+        else x,z,target=nav.route_point(r,index,along,math.max(3.5,2.5+kart.speed*.16));target=target*factor end
     end
     if not x then
-        p = track.points[node]
-        local remaining = p.length*(1-along)
-        while remaining < look do
-            node = node % #track.points+1
-            p = track.points[node]
-            remaining = remaining+p.length
+        local look=c.look_ahead+kart.speed*c.speed_look
+        local lane=nav.hazard_lane(track,current,ai.lane,kart.speed,time)
+        for id,k in ipairs(karts) do
+            local dx,dz=k.x-kart.x,k.z-kart.z;local f=dx*math.sin(kart.yaw)+dz*math.cos(kart.yaw)
+            if id~=ai.id and f>0 and f<9 and dx*dx+dz*dz<81 and math.abs(k.y-kart.y)<3 then lane=lane+(ai.id%2==0 and c.avoidance or -c.avoidance) end
         end
-        local u = 1-(remaining-look)/p.length
-        local lane = hazard_lane(track,current,ai.lane+wobble,kart.speed,time)
-        for i, other in ipairs(karts) do
-            if i ~= ai.id then
-                local dx,dz = other.x-kart.x,other.z-kart.z
-                local forward = dx*math.sin(kart.yaw)+dz*math.cos(kart.yaw)
-                if forward > 0 and forward < 9 and dx*dx+dz*dz < 81 and math.abs(other.y-kart.y) < 3 then
-                    lane = lane+(ai.id%2 == 0 and c.avoidance or -c.avoidance)
-                end
-            end
+        local p=track.points[node];local left=p.length*(1-u)
+        while left<look do node=node%#track.points+1;p=track.points[node];left=left+p.length end
+        u=1-(left-look)/p.length;lane=util.clamp(lane,-(p.width or track.width)*.25,(p.width or track.width)*.25)
+        x,z,target=p.x+p.dx*u+math.cos(p.yaw)*lane,p.z+p.dz*u-math.sin(p.yaw)*lane,p.speed*factor
+    end
+    local error=util.angle(util.atan2(x-kart.x,z-kart.z)-kart.yaw)
+    ai.steer=util.clamp(error*c.steering,-1,1)
+    if math.abs(error)>.8 then target=target*c.corner_caution end
+    ai.throttle=kart.speed<target and 1 or 0;ai.brake=kart.speed>target+(c.brake_margin or 3) and .35 or 0
+    ai.drift=(drifts and not ai.route and track.points[current].drift and kart.speed>11 and kart.grounded and (ai.drift or math.abs(ai.steer)>.25)) or false
+    ai.jump=false;return ai
+end
+function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
+    local c,wobble=quality.adjust(config or defaults,ai,time)
+    if not c.quality then return legacy(ai,kart,track,karts,c,lap,time,driver) end
+    dt=dt or 1/60;time=time or (ai.time or 0)+dt;profile=profile or default_profile;ai.time=time
+    if not track.ai_path then path.prepare(track);special.prepare(track) end
+    if not ai.random then
+        ai.seed=c.seed;ai.random=random.seed(c.seed,ai.id);ai.next_decision=time
+        local n,u=query.nearest(track,kart.x,kart.z,kart.y);ai.lane=path.lateral(track,n,u,kart)
+    end
+    local node,u,distance=path.locate(ai,kart,track);ai.node=node;ai.along=u
+    local curve=path.corner(track,node,u,math.max(12,kart.speed*.75))
+    if time>=ai.next_decision then
+        traffic.scan(ai,kart,karts,track,node,u)
+        ai.following_distance=c.following_distance
+        special.think(ai,kart,track,node,c,lap or 0,driver,time)
+        local ideal=track.ai_path[node].lane*c.precision+wobble
+        if track.points[node].speed<18 then ideal=0 end
+        if ai.route_candidate then ideal=0 end
+        traffic.think(ai,kart,track,node,c,time,ideal,curve)
+        if ai.jump_approach and not ai.route then
+            ai.target_lane=ai.jump_lane;ai.state=ai.safe_entry_blocked and "YIELD" or "JUMP_APPROACH"
+            if ai.safe_entry_blocked then ai.reason="wait for safe jump bypass" end
         end
-        lane = util.clamp(lane,-(p.width or track.width)*0.25,(p.width or track.width)*0.25)
-        x = p.x+p.dx*u+math.cos(p.yaw)*lane
-        z = p.z+p.dz*u-math.sin(p.yaw)*lane
-        target = p.speed*factor
+        mistakes.think(ai,kart,c,time,c.decision_interval,curve)
+        ai.planned_speed=speed.plan(ai,kart,track,node,u,c,profile)
+        ai.stats.decisions=(ai.stats.decisions or 0)+1
+        ai.next_decision=time+c.decision_interval
+        if not ai.staggered then ai.next_decision=ai.next_decision+c.decision_interval*ai.id/#karts;ai.staggered=true end
     end
-    local error = util.angle(util.atan2(x-kart.x,z-kart.z)-kart.yaw)
-    ai.steer = util.clamp(error*c.steering,-1,1)
-    if math.abs(error)>0.8 then target=target*c.corner_caution end
-    if c.quality and driver then
-        local gap=(karts[1] and karts[1].race_progress or 0)-(driver.progress or 0)
-        target=target*(1+util.clamp(gap,-2,2)*(c.rubber_band or 0)/2)
+    local target=ai.planned_speed or 12;local lane=ai.target_lane or ai.lane
+    if ai.safe_entry_blocked then target=0 end
+    if ai.route_candidate and not ai.route then
+        local r=ai.route_candidate
+        if r.ai_info.min_speed>(r.points[1].speed or target) then target=math.min(ai.cruise_speed or target,r.ai_info.min_speed+1)
+        else target=math.min(target,r.points[1].speed or target) end
     end
-    kart.race_progress=driver and driver.progress or 0
-    ai.throttle = kart.speed < target and 1 or 0
-    ai.brake = kart.speed > target+(c.brake_margin or 3) and 0.35 or 0
-    -- Optional tactical drift on authored sweepers; released at the end of the flagged zone.
-    local here=track.points[current]
-    if c.quality and drifts then
-        local p=c.personalities[ai.id]
-        drifts=ai.drift or chance(ai.id,lap or 0,math.floor(current/10))<p.drift_skill
-    end
-    ai.drift = (drifts and not ai.route and here.drift and kart.speed>11 and kart.grounded
-        and (ai.drift or math.abs(ai.steer)>.25)) or false
-    ai.jump = false
+    lane=mistakes.line(ai,lane)
+    local edge=math.max(0,track.ai_path[node].width/2-.85-.45)
+    lane=util.clamp(nav.hazard_lane(track,node,lane,kart.speed,time),-edge,edge)
+    if not traffic.clear(ai,lane,C.side_window,C.side_window,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane end
+    local rate=(ai.state=="RACE_LINE" and C.lane_return_rate or C.lane_rate)*dt
+    ai.lane=ai.lane+util.clamp(lane-ai.lane,-rate,rate)
+    local look=util.clamp((c.look_ahead+kart.speed*c.speed_look)/(1+math.abs(curve)*C.look_curvature_reduction),C.look_min,C.look_max)
+    if track.points[node].speed<18 then look=math.min(look,8) end
+    local x,z=path.sample(track,node,u,look,ai.lane)
+    local rx,rz,rt=special.route(ai,kart,track,node,c,ai.cruise_speed or profile.tuning.maximum_speed,profile)
+    if rx then x,z,target=rx,rz,rt end
+    if not ai.route then local jx,jz=special.flight(kart,track);if jx then x,z=jx,jz end end
+    -- Route planning must not erase timing errors; immediate traffic safety still wins.
+    target=mistakes.speed(ai,target)
+    target=traffic.actuate(ai,kart,karts,target)
+    local error=util.angle(util.atan2(x-kart.x,z-kart.z)-kart.yaw)
+    local steer=util.clamp(error*c.steering/(kart.drifting and profile.tuning.drift_steering or 1),-1,1)
+    if not kart.grounded then steer=util.clamp(steer,-.3,.3) end
+    ai.steer=ai.steer+(steer-ai.steer)*(1-math.exp(-C.steer_smoothing*dt))
+    ai.speed_target=math.min(target,ai.cruise_speed or target);ai.target_x,ai.target_z=x,z
+    speed.controls(ai,kart,ai.speed_target,c,profile,error)
+    ai.drift=(c.drift and not ai.route and not ai.jump_approach and ai.state=="RACE_LINE" and track.points[node].drift and track.points[node].speed>=18
+        and kart.speed>14 and kart.grounded and kart.boost_time<=0 and math.abs(curve)>.008 and math.abs(curve)<.045
+        and math.abs(error)<(ai.drift and .45 or .35) and (ai.near_count or 0)<4 and (ai.drift or math.abs(ai.steer)>.22)) or false
+    ai.jump=false
+    local launch=ai.route_candidate or ai.route
+    local jump_boost=launch and launch.ai_info.jump_speed>0 and kart.grounded and kart.boost_ready and kart.speed<launch.ai_info.min_speed+1
+    ai.boost=kart.speed>12 and math.abs(error)<.2 and (not ai.front or ai.state=="OVERTAKE") and c.boost_skill>.4 and not ai.mistake
+        and (jump_boost or (math.abs(curve)<.018 and ai.speed_target>kart.speed-.5 and not ai.jump_approach and not launch and not ai.boost_reserve))
+    recovery.step(ai,kart,error,distance,dt,c)
     return ai
 end
 return M

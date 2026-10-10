@@ -139,7 +139,7 @@ function M.build(r,ctx,page)
     if tier then m.trophy={tier=tier,label=upper(tier).." TROPHY"} end
     -- Page 1 shows only what the finish card did not: the clock, laps and standings. Score and difficulty are page 2.
     m.stats={{"RACE TIME",standings.time(r.total_time)},{"BEST LAP",standings.time(r.best_lap)},
-        {"LAPS",tostring(track and track.laps or "-")}}
+        {"LAPS",tostring(r.lap_count or require("game.core.race.difficulty").get(r.difficulty).lap_count)}}
     if not r.already_awarded then
         m.fans={amount=r.progression_earned or 0,text="+"..M.thousands(r.progression_earned),
             total=ctx.profile and ctx.profile.fans and M.thousands(ctx.profile.fans) or nil}

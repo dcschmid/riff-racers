@@ -161,6 +161,14 @@ class Schema(unittest.TestCase):
         self.check(drop, 'drop route needs an airborne leg')
         def air(t): t['shortcuts'][0]['points'][2]['air'] = True
         self.check(air, 'only a drop route may have airborne legs')
+        def ramp(t): t['ramps'].append(dict(id='r', variant='risk', route=t['shortcuts'][0]['id'], point=1, offset=0, length=8, width=5, height=1.7, impulse=9))
+        self.check(ramp, 'a route ramp needs an airborne leg')
+        def jump(t):
+            t['shortcuts'][0]['points'][2]['air'] = True
+            t['ramps'].append(dict(id='r', variant='risk', route=t['shortcuts'][0]['id'], point=1, offset=0, length=8, width=5, height=1.7, impulse=9))
+        track = copy.deepcopy(self.track); jump(track)
+        found = errors(track)
+        self.assertFalse(any('airborne' in e for e in found), found)
         def penalty(t): t['shortcuts'][1]['wall_penalty'] = dict(min_severity=0, speed_factor=2)
         self.check(penalty, 'invalid wall penalty')
         def endpoint(t): t['points'][t['shortcuts'][0]['node'] - 1]['y'] = 2.0

@@ -60,12 +60,12 @@ function M.track_line(catalog,track)
     for i,t in ipairs(catalog.for_world(track.world_id)) do if t.id==track.id then index=i end end
     return (world and world.config.name or "").." — Track "..string.format("%02d",index or 1)
 end
-function M.track_card(catalog,id,open)
+function M.track_card(catalog,id,open,difficulty)
     local t=catalog.track(id)
     if not t then return end
     local genre=t.mureka and t.mureka.genre
     return {id=id,name=upper(t.name),line=M.track_line(catalog,t),texture=t.texture,open=open,
-        detail=(genre and upper(genre).."  •  " or "")..(t.laps and (t.laps.." LAPS") or "")}
+        detail=(genre and upper(genre).."  •  " or "")..require("game.core.race.difficulty").get(difficulty).lap_count.." LAPS"}
 end
 -- What's next: the Fans total, the next track (or why it is still locked / that the finale is cleared).
 function M.next_up(cp,r,ctx,threshold)
@@ -73,7 +73,7 @@ function M.next_up(cp,r,ctx,threshold)
         total=ctx.profile and ctx.profile.fans and M.thousands(ctx.profile.fans) or nil}
     if not cp then return n end
     if cp.next_id then
-        n.track=M.track_card(ctx.catalog,cp.next_id,cp.next_open)
+        n.track=M.track_card(ctx.catalog,cp.next_id,cp.next_open,r.difficulty)
         if not cp.next_open then n.hint=string.format(M.copy.hint_next,threshold) end
     else
         n.hint=cp.completed and M.copy.cleared or string.format(M.copy.hint_final,threshold)

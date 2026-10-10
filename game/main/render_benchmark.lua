@@ -11,11 +11,19 @@ function M.new()
         static=require("game.core.build_info").dev_config('racing.benchmark_static','0')=='1'}
 end
 local function profile_step(state)
+    local session=require("game.core.session").current
+    local race=session and session.race
+    -- Software rendering can stretch the countdown beyond the old wall-clock
+    -- capture window. Measure twelve driving karts rather than an idle grid.
+    if not state.racing_started then
+        if not race or race.phase~="racing" or race.elapsed<2 then return end
+        state.started=socket.gettime();state.racing_started=true
+    end
     local elapsed=socket.gettime()-state.started
     if elapsed>6 and not state.enabled then profiler.enable(true);state.enabled=true end
     if state.enabled and elapsed>8+state.dumps*1.5 and state.dumps<4 then
         state.dumps=state.dumps+1
-        print("PROFILE_FRAME "..state.dumps)
+        print(string.format("PROFILE_FRAME %d phase=%s racers=%d race_time=%.3f",state.dumps,race.phase,#session.karts,race.elapsed))
         profiler.dump_frame()
         local memory=profiler.get_memory_usage()
         print("PROFILE_STATS "..json.encode({cpu=profiler.get_cpu_usage(),memory=memory,lua_kb=collectgarbage("count")}))

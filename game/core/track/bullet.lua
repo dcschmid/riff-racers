@@ -1,6 +1,7 @@
 local query=require "game.core.track.query"
 local M={}
 function M.environment(track)
+    query.prepare(track) -- Environment closures retain the catalog track, not its race-local lap view.
     return {
         surface=function(x,z,y) return query.surface(track,x,z,y) end,
         ground=function(x,y,z,yaw)

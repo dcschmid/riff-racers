@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Validate the staged results and persistent rewards through an existing autoplay race."""
-import os,time,re
+import os,time,re,json
 from pathlib import Path
 import menu_probe as fixture
 profile='finish-probe-'+str(os.getpid())
 run=fixture.Run('finish-actions',profile,
-    ('--config=racing.boot_mode=track_select','--config=racing.autoplay=1'))
+    ('--config=racing.boot_mode=track_select','--config=racing.autoplay=1',
+     '--config=display.width=640','--config=display.height=360'))
 fixture.run=run
 try:
     run.wait('SHELL_STATE TRACK_SELECT')
     fixture.tap('Return');fixture.tap('Return');run.wait('SHELL_STATE DIFFICULTY')
     for _ in range(3):fixture.tap('Down')
     fixture.tap('Return');run.wait('SHELL_STATE RACE')
-    run.wait('SHELL_STATE RACE_FINISH',420);run.wait('SHELL_RESULTS_FINAL',60)
+    # Difficulty now owns 3–7 laps; allow a full race under software rendering.
+    run.wait('SHELL_STATE RACE_FINISH',1200);run.wait('SHELL_RESULTS_FINAL',60)
     # Solo opens on the RESULTS page once the field is classified; Confirm skips its reveal, the button arrives after a short guard.
     run.wait('SHELL_RESULT_PAGE results');time.sleep(.5);fixture.shot('results-staged')
     fixture.tap('Return');run.wait('SHELL_REVEAL ready',30);time.sleep(.4);fixture.shot('results-final')
@@ -31,6 +33,13 @@ try:
     fixture.tap('Return');run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE countdown')
     fixture.tap('Escape');run.wait('SHELL_STATE PAUSE')
     for _ in range(2):fixture.tap('Down')
+    # A software-rendered frame may hold an acknowledged key long enough to repeat.
+    # Select the intended row from the engine's actual focus before confirming it.
+    for _ in range(6):
+        focus=int(re.findall(r'SHELL_FOCUS PAUSE (\d+)',run.log.read_text())[-1])
+        if focus==3:break
+        fixture.tap('Up' if focus>3 else 'Down')
+    assert focus==3,'pause track-select row was not reached'
     fixture.tap('Return');run.wait('SHELL_CONFIRM track_select');fixture.tap('Right');fixture.tap('Return')
     run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase')
     awarded=int(re.search(r'SHELL_RESULTS_FINAL fans=(\d+)',run.log.read_text()).group(1))
@@ -58,8 +67,13 @@ try:
     # A podium finish completed First Headliner, so the Iron Chorus Headliner title is unlocked and still NEW after the restart;
     # anything lower leaves it locked and Enter must not equip it.
     podium=position<=3
-    fixture.tap('Page_Down');run.wait('SHELL_GARAGE tab=profile');fixture.tap('Down')
-    run.wait('SHELL_GARAGE tab=profile row=title:iron_chorus_headliner state=%s new=%s'%(('unlocked','true') if podium else ('locked','false')))
+    fixture.tap('Tab');run.wait('SHELL_GARAGE tab=driver')
+    fixture.tap('Up');fixture.tap('Up') # item -> category -> collection slots
+    slots=json.loads((fixture.ROOT/'game/content/foundation/garage.json').read_text())['slots']
+    for _ in range(next(i for i,slot in enumerate(slots) if slot['id']=='title')):fixture.tap('Right')
+    fixture.tap('Return');run.wait('SHELL_GARAGE tab=driver row=default:title')
+    fixture.tap('Down')
+    run.wait('SHELL_GARAGE tab=driver row=title:iron_chorus_headliner state=%s new=%s'%(('unlocked','true') if podium else ('locked','false')))
     fixture.tap('Return');time.sleep(.3)
     if podium:run.wait('SHELL_GARAGE_EQUIP title:iron_chorus_headliner')
     else:assert 'SHELL_GARAGE_EQUIP' not in run.log.read_text(),'a locked reward must not equip'

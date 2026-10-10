@@ -270,7 +270,7 @@
     {
       "id": "project-music-metal-cathedral_of_ash",
       "name": "Cathedral of Ash",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -278,12 +278,13 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/cathedral_of_ash/cathedral_of_ash.wav",
       "sha256": "1fc250643d9d14ccccf996e8754fe61d56488ccf39a5e1c7c103f6d3180f63ba",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "project-music-metal-frostfire_run",
       "name": "Frostfire Run",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -291,12 +292,13 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/frostfire_run/frostfire_run.wav",
       "sha256": "f90db451b1bed476cf66942bd912a6178bccc0b5aa5100a3441d8b0c3e8c0106",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "project-music-metal-iron_chorus",
       "name": "Iron Chorus",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -304,12 +306,13 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/iron_chorus/iron_chorus.wav",
       "sha256": "c04a28b39953db274c5b7969090a245511164bead392a2df189d2d28baade746",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "project-music-metal-machine_reign",
       "name": "Machine Reign",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -317,12 +320,13 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/machine_reign/machine_reign.wav",
       "sha256": "5e5eeb97681c429f6efbd082bafc062b3964869f3b657f04ed63d26f3c1fa92a",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "project-music-metal-menu",
       "name": "Forged on the Starting Line",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -330,12 +334,13 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/metal_world_menu/forged_on_the_starting_line.wav",
       "sha256": "92b291906c3c3e64eb9cd8381252295803c1d0e99d20ee41883c4642bb531f80",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "project-music-metal-razorline_riot",
       "name": "Razorline Riot",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -343,12 +348,13 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/razorline_riot/razorline_riot.wav",
       "sha256": "1ccf546f199507b13989f979e650dbcf52c874587baf905fbdbe4277c90780e9",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "project-music-metal-results",
       "name": "After the Last Riff",
-      "creator": "Riff Racers project",
+      "creator": "Daniel Schmid",
       "url": "https://www.mureka.ai/",
       "download": "User-supplied original project WAV",
       "license": "LicenseRef-Project-Original",
@@ -356,7 +362,8 @@
       "origin": "project_original",
       "source": "assets/audio/source/mureka/results/after_the_last_riff.wav",
       "sha256": "67251b164784d61556ad88237cfeef5d0de6d02555e90a27dd2fd8d935611afa",
-      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits."
+      "modifications": "Source immutable. Runtime-only stereo Vorbis derivatives; static attenuation and reviewed musical edits.",
+      "creation_tool": "AceMusic"
     },
     {
       "id": "riff-racers-official-logo",
@@ -436,17 +443,33 @@
       "id": "razorline-riot-v2-kit",
       "creator": "Project contributors",
       "license": "CC0-1.0",
-      "source": "assets/blender/metal/{ember-riot,flame-riot,flame-riot-core,razor-bridge-arch,razor-bridge-pier,razor-press-frame,razor-press-head,riot-alley-wall,riot-banner-a,riot-banner-b,riot-barrier-a,riot-barrier-b,riot-chevron-l,riot-chevron-r,riot-core-portal,riot-core-roof,riot-core-wall,riot-crane,riot-driftwall-l,riot-driftwall-r,riot-flame-pylon,riot-gantry,riot-plaza,riot-shortcut-board,riot-speaker-tower,riot-tower-a}.blend (modelled interactively through the Blender MCP; no generator scripts) and tools/render_audit/skyboxes.py razorline_dusk",
-      "output": "assets/processed/metal/{ember-riot,flame-riot,flame-riot-core,razor-bridge-arch,razor-bridge-pier,razor-press-frame,razor-press-head,riot-alley-wall,riot-banner-a,riot-banner-b,riot-barrier-a,riot-barrier-b,riot-chevron-l,riot-chevron-r,riot-core-portal,riot-core-roof,riot-core-wall,riot-crane,riot-driftwall-l,riot-driftwall-r,riot-flame-pylon,riot-gantry,riot-plaza,riot-shortcut-board,riot-speaker-tower,riot-tower-a}.glb; assets/processed/metal/skybox/razorline-dusk/*.png",
-      "modifications": "Original Razorline Riot V2 kit (gantry, crowd, flames, steel bridge, press pit, driftwall, gothic skyline) and dusk sky cubemap; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
+      "source": "assets/blender/metal/{ember-riot,flame-riot,flame-riot-core,razor-bridge-arch,razor-bridge-pier,razor-press-frame,razor-press-head,riot-banner-a,riot-banner-b,riot-barrier-a,riot-barrier-b,riot-chevron-l,riot-chevron-r,riot-core-portal,riot-core-roof,riot-core-wall,riot-crane,riot-driftwall-l,riot-driftwall-r,riot-flame-pylon,riot-gantry,riot-plaza,riot-shortcut-board,riot-speaker-tower,riot-tower-a}.blend (modelled interactively through the Blender MCP; no generator scripts) and tools/render_audit/skyboxes.py razorline_dusk",
+      "output": "assets/processed/metal/{ember-riot,flame-riot,flame-riot-core,razor-bridge-arch,razor-bridge-pier,razor-press-frame,razor-press-head,riot-banner-a,riot-banner-b,riot-barrier-a,riot-barrier-b,riot-chevron-l,riot-chevron-r,riot-core-portal,riot-core-roof,riot-core-wall,riot-crane,riot-driftwall-l,riot-driftwall-r,riot-flame-pylon,riot-gantry,riot-plaza,riot-shortcut-board,riot-speaker-tower,riot-tower-a}.glb; assets/processed/metal/skybox/razorline-dusk/*.png",
+      "modifications": "Original Razorline Riot V2 kit (gantry, crowd, flames, steel bridge, press pit, driftwall, gothic skyline) and dusk sky cubemap; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged. (riot-alley-wall was superseded by riot-alley-stand in Polish 3 and removed.)"
     },
     {
       "id": "razorline-riot-v2-1-kit",
       "creator": "Project contributors",
       "license": "CC0-1.0",
-      "source": "assets/blender/metal/{razor-bridge-bent,razor-bridge-catwalk,razor-bridge-gate,razor-bridge-gate-exit,razor-bridge-stays,razor-bridge-truss,riot-adboards,riot-barrier-lamp,riot-chevron-post-l,riot-chevron-post-r,riot-container-stack,riot-core-hoist,riot-core-ingot,riot-core-rig,riot-core-wall-fans,riot-core-wall-furnace,riot-core-wall-pipes,riot-fan-rotor,riot-fence-run,riot-hall-a,riot-lamp-post,riot-light-span,riot-mast,riot-props-a,riot-props-b,riot-rails,riot-scaffold-tower,riot-silos,riot-stack,riot-stage-tower,riot-stand-c,riot-stand-d,riot-stand-small,riot-tower-c,riot-tyres,riot-yard-a}.blend (modelled interactively through the Blender MCP; no generator scripts) and tools/render_audit/skyboxes.py razorline_dusk (mixed skyline layers)",
-      "output": "assets/processed/metal/{razor-bridge-bent,razor-bridge-catwalk,razor-bridge-gate,razor-bridge-gate-exit,razor-bridge-stays,razor-bridge-truss,riot-adboards,riot-barrier-lamp,riot-chevron-post-l,riot-chevron-post-r,riot-container-stack,riot-core-hoist,riot-core-ingot,riot-core-rig,riot-core-wall-fans,riot-core-wall-furnace,riot-core-wall-pipes,riot-fan-rotor,riot-fence-run,riot-hall-a,riot-lamp-post,riot-light-span,riot-mast,riot-props-a,riot-props-b,riot-rails,riot-scaffold-tower,riot-silos,riot-stack,riot-stage-tower,riot-stand-c,riot-stand-d,riot-stand-small,riot-tower-c,riot-tyres,riot-yard-a}.glb; assets/processed/metal/skybox/razorline-dusk/*.png",
-      "modifications": "Original Razorline Riot V2.1 polish kit (bridge hero structure, Core Pit machine variety with animated fans and a swinging load, grandstands and crowd, scaffold towers, industrial midground and skyline, trackside layer) and a regenerated dusk cubemap; rebuilt razor-press-frame, razor-press-head, riot-core-portal, riot-driftwall-l/-r, flame-riot and the Core Pit walls; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
+      "source": "assets/blender/metal/{razor-bridge-bent,razor-bridge-catwalk,razor-bridge-gate,razor-bridge-gate-exit,razor-bridge-stays,razor-bridge-truss,riot-adboards,riot-barrier-lamp,riot-chevron-post-l,riot-chevron-post-r,riot-container-stack,riot-core-hoist,riot-core-ingot,riot-core-rig,riot-core-wall-fans,riot-core-wall-furnace,riot-core-wall-pipes,riot-fan-rotor,riot-fence-run,riot-hall-a,riot-lamp-post,riot-light-span,riot-mast,riot-props-a,riot-props-b,riot-rails,riot-scaffold-tower,riot-silos,riot-stack,riot-stage-tower,riot-tower-c,riot-tyres,riot-yard-a}.blend (modelled interactively through the Blender MCP; no generator scripts) and tools/render_audit/skyboxes.py razorline_dusk (mixed skyline layers)",
+      "output": "assets/processed/metal/{razor-bridge-bent,razor-bridge-catwalk,razor-bridge-gate,razor-bridge-gate-exit,razor-bridge-stays,razor-bridge-truss,riot-adboards,riot-barrier-lamp,riot-chevron-post-l,riot-chevron-post-r,riot-container-stack,riot-core-hoist,riot-core-ingot,riot-core-rig,riot-core-wall-fans,riot-core-wall-furnace,riot-core-wall-pipes,riot-fan-rotor,riot-fence-run,riot-hall-a,riot-lamp-post,riot-light-span,riot-mast,riot-props-a,riot-props-b,riot-rails,riot-scaffold-tower,riot-silos,riot-stack,riot-stage-tower,riot-tower-c,riot-tyres,riot-yard-a}.glb; assets/processed/metal/skybox/razorline-dusk/*.png",
+      "modifications": "Original Razorline Riot V2.1 polish kit (bridge hero structure, Core Pit machine variety with animated fans and a swinging load, grandstands and crowd, scaffold towers, industrial midground and skyline, trackside layer) and a regenerated dusk cubemap; rebuilt razor-press-frame, razor-press-head, riot-core-portal, riot-driftwall-l/-r, flame-riot and the Core Pit walls; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged. (riot-stand-c/-d/-small were superseded by the Polish 3 grandstands and removed.)"
+    },
+    {
+      "id": "razorline-riot-polish-3-kit",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "assets/blender/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-cut-apron,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.blend (modelled interactively through the Blender MCP in one scene per asset; no generator scripts)",
+      "output": "assets/processed/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-cut-apron,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.glb",
+      "modifications": "Original Razorline Riot Polish 3 kit for the Catwalk Cut risk jump: SHORTCUT gate gantry, kicker ramp with hydraulic trestles, climb/descent module, landing platform with torn rim, walled machinery pit with a slag channel, a crane gantry with hanging loads a steel apron over the road at the mouth and the merge, and three new grandstands (open, roofed, small) whose crowd is built from individual fans: 14 poses, 8 hair/headwear styles, band-tee prints, flags, signs, flares and phones, with a braced rear, a two-row alley grandstand with scaffold, floodlights and a skull billboard, and a Core Pit chain-and-ballast rig; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
+    },
+    {
+      "id": "razorline-riot-pit-lane-kit",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "assets/blender/metal/{pit-wall-a,pit-wall-b,pit-wall-c,pit-wall-nose,pit-bay-a,pit-bay-b,pit-bay-c,pit-bay-end,pit-bay-sign-1,pit-bay-sign-2,pit-bay-sign-3,pit-bay-sign-4,pit-bay-sign-5,pit-bay-sign-6,pit-gantry-entry,pit-gantry-exit,pit-truss-light,pit-crew-platform,pit-light-mast,pit-tire-stack,pit-equipment-cases,pit-crew-cart,pit-power-box,pit-marker-post,pit-sign-entry,pit-sign-lane,pit-crew-a,pit-crew-b,pit-crew-c}.blend (modelled interactively through the Blender MCP in one scene per asset: boxes, cylinders, beams, extruded text; no generator scripts, no third-party geometry)",
+      "output": "assets/processed/metal/{pit-wall-a,pit-wall-b,pit-wall-c,pit-wall-nose,pit-bay-a,pit-bay-b,pit-bay-c,pit-bay-end,pit-bay-sign-1,pit-bay-sign-2,pit-bay-sign-3,pit-bay-sign-4,pit-bay-sign-5,pit-bay-sign-6,pit-gantry-entry,pit-gantry-exit,pit-truss-light,pit-crew-platform,pit-light-mast,pit-tire-stack,pit-equipment-cases,pit-crew-cart,pit-power-box,pit-marker-post,pit-sign-entry,pit-sign-lane,pit-crew-a,pit-crew-b,pit-crew-c}.glb",
+      "modifications": "Original Razorline Riot Round 4 pit lane kit (the Underground Riot Service Area): steel pit wall modules with a hazard band, LED strip, cable tray and sponsor plates (plain, catch fence with lamp, low plain, tapered nose), six-bay open workshop garages in three equipment variants plus an end cap (counter wall, fascia, trusses, work lights, back wall, tool cabinets, tyre racks, workbench, compressor, hoist, loft), numbered bay signs, PIT ENTRY / PIT EXIT gantries, an overhead service truss, a crew platform with a strategy desk, a light mast, tyre stack, equipment cases, crew cart, power box, marker post, a roadside PIT board, a PIT LANE board and three static crew figures; one Surface material with COLOR_0 vertex colours, no textures. assets/source unchanged."
     },
     {
       "id": "riff-coop-roster-previews",

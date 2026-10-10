@@ -1,0 +1,176 @@
+-- Opt-in engine trial of one shortcut route with a jump (racing.cut_probe="speed=22,lateral=0,yaw=0,blind=0"), run on the real Bullet ground:
+-- the kart starts `back` metres before the route mouth with the given speed, lateral offset (m, right+) and heading error (rad), is steered
+-- along the route polyline like the AI does, and the trial reports how the jump ended. Never enabled in normal play (tools/validation/cut_probe.py).
+--   speed    approach speed held by the pilot (m/s)       lateral  start offset from the route line (m, right+)
+--   yaw      heading error at the start (rad)             blind    stop steering from this chord distance on (m); the heading error then stays
+--   boost    1 = a boost (drift tier or pad) of 9 m/s for 1.2 s is applied at the start
+--   route    route id (default: the first route of the track)            back  metres between the start and the route mouth (default 36)
+--   after    1 = time the next mandatory gate: a fall into the pit is recovered at once (the best case of a deliberate fall) and, after the verdict,
+--            the race AI drives the safe loop; the result carries `gate_t`, the seconds from the start until that gate is credited
+--   mode     safe = no route at all: the race AI drives the safe loop from the same start (the reference time for `after`)
+--   pad      1 = no scripted controls: a Python pilot drives through a virtual gamepad and reads CUT_PAD lines (tools/validation/cut_gamepad_probe.py)
+--   start_node, end_node   racing-line run for the pad pilot (no route): the kart starts on that node at `speed`, the run ends at `end_node` (CUT_LINE_RESULT)
+local events=require "game.core.audio.events"
+local util=require "game.core.math"
+local controller=require "game.core.kart.controller"
+local ai_driver=require "game.core.ai.driver"
+local M={}
+local function parse(spec)
+    local out={}
+    for key,value in string.gmatch(spec,"([%w_]+)=([^,]+)") do out[key]=tonumber(value) or value end
+    return out
+end
+local function find(track,id)
+    for _,r in ipairs(track.shortcuts or {}) do if id==nil or r.id==id then return r end end
+    error("cut_probe: no such route "..tostring(id))
+end
+-- Racing-line run: where the pad pilot starts and which gates it must credit on the way (Knife Alley, the finale ...).
+local function line_run(session,o,spec)
+    local track,k,d=session.track,session.karts[1],session.race.drivers[1]
+    local a=track.points[o.start_node]
+    k.x,k.z,k.y,k.yaw=a.x,a.z,(a.y or 0)+.28,a.yaw
+    local speed=o.speed or 20
+    k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
+    local gate=1
+    for i,g in ipairs(track.checkpoints) do if g.node<=o.start_node then gate=i end end
+    d.last_gate=gate; d.next_gate=gate%#track.checkpoints+1; d.passed=gate-2
+    for i=2,#session.karts do
+        session.race.drivers[i].finished=true
+        session.karts[i].x,session.karts[i].z=3000+i*20,3000
+    end
+    track.laps=3
+    session.race.phase="racing"
+    local p={spec=spec,o=o,line=true,time=0,tick=0,credited={},walls=0,recovery=0,last=d.passed,goal=track.points[o.end_node]}
+    events.on(session.bus,"wall_contact",function(data) if data.driver_id==1 and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1 end end)
+    events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1 end end)
+    print("CUT_PROBE_START "..spec)
+    return p
+end
+function M.new(session,spec)
+    local o=parse(spec)
+    local track=session.track
+    if o.start_node then return line_run(session,o,spec) end
+    local route=find(track,o.route)
+    local a,b=route.points[1],route.points[2]
+    local yaw0=util.atan2(b.x-a.x,b.z-a.z)
+    local k,d=session.karts[1],session.race.drivers[1]
+    local back,lateral=o.back or 36,o.lateral or 0
+    k.x=a.x-math.sin(yaw0)*back+math.cos(yaw0)*lateral
+    k.z=a.z-math.cos(yaw0)*back-math.sin(yaw0)*lateral
+    k.y=(a.y or 0)+.28
+    k.yaw=yaw0+(o.yaw or 0)
+    local speed=o.speed or 22
+    k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
+    if o.boost==1 then controller.boost(k,9,1.2) end
+    for i=2,#session.karts do
+        session.race.drivers[i].finished=true
+        session.karts[i].x,session.karts[i].z=3000+i*20,3000
+    end
+    d.last_gate=route.entry_gate-1; d.next_gate=route.entry_gate; d.passed=route.entry_gate-2
+    session.race.phase="racing"
+    local p={spec=spec,o=o,route=route,yaw0=yaw0,ux=math.sin(yaw0),uz=math.cos(yaw0),a=a,time=0,tick=0,
+        after=o.after==1 or o.mode=="safe",safe=o.mode=="safe",gate=route.entry_gate,
+        result={jumps=0,lands=0,complete=0,failed=0,recovery=0,walls=0,min_y=99,max_y=-99}}
+    for i=1,#route.points-1 do                      -- where the landing platform starts (chord distance from the mouth)
+        local q,r=route.points[i],route.points[i+1]
+        if q.air and not r.air then p.platform_s=(r.x-a.x)*p.ux+(r.z-a.z)*p.uz end
+    end
+    if p.safe then                                  -- the reference run: the same start, no route for the AI
+        local persona=session.ai_config and session.ai_config.personalities and session.ai_config.personalities[1]
+        if type(persona)=="table" then persona.routes={} end
+    end
+    local function on(name,f) events.on(session.bus,name,function(data) if data.driver_id==1 then f(data) end end) end
+    on("jump",function() p.result.jumps=p.result.jumps+1; p.takeoff={s=p.s,v=session.karts[1].speed,t=p.time,y=session.karts[1].y} end)
+    on("land",function(data) p.result.lands=p.result.lands+1; if p.takeoff and not p.landing then p.landing={s=p.s,v=session.karts[1].speed,t=p.time,airtime=data.airtime,impact=data.impact_speed} end end)
+    on("special_route_complete",function() p.result.complete=p.result.complete+1; p.ended=p.ended or p.time end)
+    on("special_route_failed",function(data) p.result.failed=p.result.failed+1; p.result.reason=data.reason; p.ended=p.ended or p.time end)
+    on("recovery",function() p.result.recovery=p.result.recovery+1; p.ended=p.ended or p.time end)
+    on("wall_contact",function(data)
+        -- Only contacts before the verdict count: after a completed route the scripted pilot drives on into the far barrier of the main road.
+        if not p.ended and (data.impact_speed or 0)>2 then
+            p.result.walls=p.result.walls+1
+            if p.result.walls<=3 then print(string.format("CUT_PROBE_WALL s=%.1f impact=%.1f contact=%s",p.s or -1,data.impact_speed,tostring(data.contact_id))) end
+        end
+    end)
+    print("CUT_PROBE_START "..spec)
+    return p
+end
+local function race_ai(session,dt)
+    local d=session.race.drivers[1]
+    return ai_driver.step(session.ai[1],session.karts[1],session.track,session.karts,session.ai_config,d.laps,session.clock.time,d,dt,session.profiles[1])
+end
+function M.controls(p,session,dt)
+    local k=session.karts[1]
+    if p.line then return nil end                   -- a racing-line run has no route: the gamepad pilot drives it
+    local route=p.route
+    p.s=(k.x-p.a.x)*p.ux+(k.z-p.a.z)*p.uz
+    if p.o.pad then return nil end                  -- the gamepad pilot drives through the real input path
+    if p.after then
+        if p.safe or p.ended then return race_ai(session,dt) end
+        -- A kart whose first landing lies short of the landing platform fell into the pit. The driver recovers it at once: the quickest possible way
+        -- out, shorter than any human reaction.
+        if p.landing and p.platform_s and p.landing.s<p.platform_s-1 and p.result.complete==0 then
+            return {throttle=0,brake=0,steer=0,drift=false,jump=false,recover=true}
+        end
+    end
+    local best,seg,u0=math.huge,1,0
+    for i=1,#route.points-1 do
+        local q,r=route.points[i],route.points[i+1]
+        local dx,dz=r.x-q.x,r.z-q.z
+        local u=util.clamp(((k.x-q.x)*dx+(k.z-q.z)*dz)/(dx*dx+dz*dz),0,1)
+        local dd=(k.x-q.x-dx*u)^2+(k.z-q.z-dz*u)^2
+        if dd<best then best,seg,u0=dd,i,u end
+    end
+    local i,u,remaining=seg,u0,5+k.speed*.12
+    local tx,tz
+    while true do
+        local q,r=route.points[i],route.points[i+1]
+        local len=math.sqrt((r.x-q.x)^2+(r.z-q.z)^2)
+        if len*(1-u)>=remaining or i>=#route.points-1 then
+            local t=math.min(1,u+remaining/len); tx,tz=q.x+(r.x-q.x)*t,q.z+(r.z-q.z)*t; break
+        end
+        remaining=remaining-len*(1-u); i=i+1; u=0
+    end
+    local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
+    if p.o.blind and p.s>=p.o.blind then steer=0 end
+    local target=p.o.target or p.o.speed or 22
+    return {throttle=k.speed<target and 1 or 0,brake=k.speed>target+2 and .35 or 0,steer=steer,drift=false,jump=false}
+end
+function M.check(p,session,dt)
+    if p.done then return end
+    local k=session.karts[1]
+    p.time=p.time+dt; p.tick=p.tick+1
+    if p.o.pad and p.tick%4==0 then print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f",k.x,k.z,k.yaw,k.speed,p.time)) end
+    if p.line then
+        local d=session.race.drivers[1]
+        if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end
+        if (k.x-p.goal.x)^2+(k.z-p.goal.z)^2>=36 and p.time<(p.o.timeout or 60) then return end
+        p.done=true
+        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
+            p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec))
+        sys.exit(0)
+        return                                  -- sys.exit is asynchronous: nothing of the route trial below applies to a racing-line run
+    end
+    p.result.min_y=math.min(p.result.min_y,k.y); p.result.max_y=math.max(p.result.max_y,k.y)
+    -- On the active route (deck, ramp, landing platform) the kart must never be told it is off the road: that would start the 3 s watchdog.
+    if k.grounded and session.routes[1].active and k.surface=="offroad" then p.result.deck_offroad=(p.result.deck_offroad or 0)+1 end
+    local settle=p.result.complete>0 and 1.2 or 2.8          -- watch a failure fall for a moment before the verdict
+    local d=session.race.drivers[1]
+    if p.after and not p.gate_t and d.next_gate~=p.gate then p.gate_t=p.time end
+    local finished
+    if p.after then finished=p.gate_t or p.time>45          -- the timed gate, or give up
+    else finished=(p.ended and p.time-p.ended>=settle) or p.time>16 end
+    if finished then
+        p.done=true
+        local r=p.result
+        local outcome=r.complete>0 and "complete" or (r.failed>0 and ("failed:"..tostring(r.reason)) or (r.recovery>0 and "recovery" or "open"))
+        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s",
+            outcome,p.gate_t and string.format("%.2f",p.gate_t) or "-",r.deck_offroad or 0,r.jumps,r.lands,r.recovery,r.walls,
+            p.takeoff and string.format("%.1f",p.takeoff.s) or "-",p.takeoff and string.format("%.1f",p.takeoff.v) or "-",
+            p.landing and string.format("%.1f",p.landing.s) or "-",p.landing and string.format("%.1f",p.landing.v) or "-",
+            p.landing and string.format("%.2f",p.landing.airtime or 0) or "-",p.landing and string.format("%.1f",p.landing.impact or 0) or "-",
+            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec))
+        sys.exit(0)
+    end
+end
+return M

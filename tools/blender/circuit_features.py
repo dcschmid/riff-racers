@@ -1,11 +1,13 @@
 """Procedural circuit features driven by track.json: jump landing strips, pulse lanes, corridor
-surface, mosh arena and tunnel floor lights. Uses build.py's cube/cylinder helpers."""
+surface, mosh arena, tunnel floor lights and the pit lane floor. Uses build.py's cube/cylinder helpers."""
 import math
+from track_geometry import pit_road, pit_segments
 
 CYAN = (.1, .7, .88)
 CREAM = (.82, .82, .84)
 ORANGE = (.95, .30, .06)
 DARK = (.08, .09, .13)
+PIT_LIFT = .025          # metres the painted pit lane floor stands above the racing road it overlaps (visual only, see pit_lane)
 
 
 def node_frame(track, node, along=0.0, lateral=0.0):
@@ -96,3 +98,92 @@ def tunnel_floor(track, cube):
         for sign in (-1, 1):
             cube('tunnel-light-floor', x + math.cos(yaw) * sign * half, .03, z - math.sin(yaw) * sign * half,
                  .22, .04, length * .62, (1.0, .80, .48), yaw)
+
+
+SEGMENTS = {'1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc'}
+
+
+def lane_frame(pit, s):
+    """(x, z, yaw) at arclength s of the lane centre line."""
+    pts = pit['points']
+    for a, b in zip(pts, pts[1:]):
+        length = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if s <= length or b is pts[-1]:
+            u = max(0.0, min(1.0, s / length))
+            return a['x'] + (b['x'] - a['x']) * u, a['z'] + (b['z'] - a['z']) * u, math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+        s -= length
+    return pts[-1]['x'], pts[-1]['z'], 0.0
+
+
+def pit_markings(track, pit, cube, white, edge, yellow):
+    """Painted guidance on the lane floor: white centre dashes, a yellow bay number beside every service box (readable from behind, along the lane),
+    and orange chevrons at the mouth and before the merge."""
+    pts = pit['points']
+    total = sum(math.hypot(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(pts, pts[1:]))
+    for i in range(6, len(pts) - 10, 2):
+        a, b = pts[i], pts[i + 1]
+        cube('pit-dash', (a['x'] + b['x']) / 2, .03, (a['z'] + b['z']) / 2, .14, .03, 2.0, white, math.atan2(b['x'] - a['x'], b['z'] - a['z']))
+
+    def at(s, lateral, forward):
+        x, z, yaw = lane_frame(pit, s)
+        return x + math.cos(yaw) * lateral + math.sin(yaw) * forward, z - math.sin(yaw) * lateral + math.cos(yaw) * forward, yaw
+    for k, bay in enumerate(pit.get('bays', []), 1):
+        for seg in SEGMENTS.get(str(k), ''):
+            h, w, t = 1.5, .8, .15
+            u, v, su, sv = {'a': (0, h / 2 - t / 2, w, t), 'd': (0, -h / 2 + t / 2, w, t), 'g': (0, 0, w, t),
+                            'b': (w / 2 - t / 2, h / 4, t, h / 2), 'c': (w / 2 - t / 2, -h / 4, t, h / 2),
+                            'e': (-w / 2 + t / 2, -h / 4, t, h / 2), 'f': (-w / 2 + t / 2, h / 4, t, h / 2)}[seg]
+            x, z, yaw = at(bay['s'], -2.9 - u, v)          # the engine shows data-right on screen-left: mirror the glyph so the number reads correctly
+            cube('pit-bay-number', x, .045, z, su, .03, sv, yellow, yaw)
+    for s0 in (28.0, 34.0, 40.0, total - 66.0, total - 60.0, total - 54.0):
+        for sign in (-1, 1):
+            x, z, yaw = at(s0, sign * .75, 0)
+            cube('pit-chevron', x, .04, z, 1.7, .03, .22, edge, yaw + sign * .55)
+
+
+def pit_lane(track, cube):
+    """Pit lane floor: darker service asphalt, hazard edge lines, an apron with painted service boxes, the timing line. The walls and the
+    garages are authored kit modules (razorline_dress_pit); this only paints the ground the collision slabs of generate.py cover."""
+    pit = track.get('pitlane')
+    if not pit:
+        return
+    # The lane slabs have the same top as the racing road (y = 0, the collision contract), and the mouth and the tail overlap the road: coplanar
+    # surfaces of different colour fight for the depth buffer. The painted floor (not the collision) stands PIT_LIFT above the road, everything on it
+    # keeps its height relative to the asphalt.
+    paint = cube
+    cube = lambda name, x, y, *rest: paint(name, x, y + PIT_LIFT, *rest)
+    pal = track.get('palette', {})
+    color = lambda name, default: tuple(pal[name]) if name in pal else default
+    asphalt, apron = color('pit_asphalt', (.15, .16, .20)), color('pit_apron', (.27, .25, .23))
+    edge, white, yellow = color('pit_edge', (1.0, .46, .08)), color('pit_line', (.90, .90, .92)), color('pit_box', (.95, .78, .30))
+    for piece in pit_road(track):
+        cube('pit-asphalt', *piece[:6], asphalt, *piece[6:])
+    for seg in pit_segments(track):
+        x, z, yaw = (seg['p']['x'] + seg['q']['x']) / 2, (seg['p']['z'] + seg['q']['z']) / 2, seg['yaw']
+        cx, cz = math.cos(yaw), -math.sin(yaw)
+        for lateral, width, tone in ((-seg['left'] + .45, .5, edge), (seg['right'] - .45, .5, edge)):
+            cube('pit-edge', x + cx * lateral, .03, z + cz * lateral, width, .03, seg['length'] + .1, tone, yaw)
+        if seg['left'] > seg['right'] + 1:                       # the apron in front of the bays: warm concrete, a white line separates it from the lane
+            width = seg['left'] - seg['right']
+            lateral = -(seg['right'] + width / 2)
+            cube('pit-apron', x + cx * lateral, .02, z + cz * lateral, width, .03, seg['length'] + .1, apron, yaw)
+            cube('pit-lane-line', x - cx * seg['right'], .045, z - cz * seg['right'], .22, .03, seg['length'] + .1, white, yaw)
+    for bay in pit.get('bays', []):                              # the service box of every bay: a yellow outline
+        yaw = bay['yaw']
+        c, s = math.cos(yaw), -math.sin(yaw)
+        u, v = math.sin(yaw), math.cos(yaw)
+        w, d = bay['zone']['width'], bay['zone']['depth']
+        for dx, dz, sx, sz in ((-d / 2, 0, .2, w), (d / 2, 0, .2, w), (0, -w / 2, d, .2), (0, w / 2, d, .2)):
+            cube('pit-bay-box', bay['x'] + c * dx + u * dz, .05, bay['z'] + s * dx + v * dz, sx, .03, sz, yellow, yaw)
+    pit_markings(track, pit, cube, white, edge, yellow)
+    marker = next((m for m in pit.get('markers', []) if m['kind'] == 'timing'), None)
+    if marker:                                                   # the finish line continues across the lane
+        yaw = marker['yaw']
+        c, s = math.cos(yaw), -math.sin(yaw)
+        lane = pit['width']
+        cells = int(lane // .8)
+        for row in range(2):
+            for k in range(cells):
+                lateral = -lane / 2 + (k + .5) * lane / cells
+                cube('finish-check', marker['x'] + c * lateral + math.sin(yaw) * (row - .5) * .8, .035, marker['z'] + s * lateral + math.cos(yaw) * (row - .5) * .8,
+                     lane / cells, .04, .8, CREAM if (k + row) % 2 else DARK, yaw)

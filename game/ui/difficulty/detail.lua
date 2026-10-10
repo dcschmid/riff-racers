@@ -45,7 +45,7 @@ function M.show(self,index)
     gui.set_text(d.name,row.name)
     gui.set_scale(d.name,vmath.vector3(45/56,45/56,1));controls.fit(d.name,L.panel.w-48)
     local c=tone.label[2];gui.set_color(d.name,vmath.vector4(c[1],c[2],c[3],1))
-    controls.stat_set(d.tiles[1],tostring(row.racers),row.note and ("RACERS ("..row.note..")") or "RACERS")
+    controls.stat_set(d.tiles[1],tostring(row.racers),"RACERS / "..row.laps.." LAPS")
     controls.stat_set(d.tiles[2],row.fans,row.reward_note)
     controls.stat_set(d.tiles[3],row.feel~="" and row.feel or "-","RIVAL SKILL")
     d.fractions={row.racers_frac,row.fans_frac,row.skill}

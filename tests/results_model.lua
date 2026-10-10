@@ -33,7 +33,7 @@ local function result(index,position,opts)
         field[i]={position=i,driver_name="Racer "..i,is_player=i==position,status="finished",total_time=100+i}
     end
     return {race_id="rm_"..serial,track_id=world[index],world_id="metal",mode="solo",player_position=position,difficulty=opts.difficulty or "headliner",
-        assists=opts.assists,progression_earned=opts.fans or 50,challenges_completed=opts.challenges or {},challenge_qualifying={},
+        assists=opts.assists,lap_count=opts.lap_count or difficulty.get(opts.difficulty or "headliner").lap_count,progression_earned=opts.fans or 50,challenges_completed=opts.challenges or {},challenge_qualifying={},
         rewards_unlocked={},telemetry={routes={}},total_time=222.816,best_lap=69.442,riff_score=opts.riff or 4200,rating="x",
         position_reward=750,bonuses=opts.bonuses or {},race_score=opts.race_score or 4950,rating_name=opts.rating_name or "Electric",
         standings=field,record_broken=opts.record,already_awarded=opts.already_awarded}
@@ -160,7 +160,7 @@ profile.read_only=false;profile.current=nil;sys=real_sys
 -- Stats and Fans (only values the game tracks; multipliers come from the difficulty table).
 local s=profile.sanitize({fans=12450});r,m=finish(s,1,1,{fans=1250})
 check(m.stats[1][1]=="RACE TIME" and m.stats[1][2]=="3:42.816" and m.stats[2][1]=="BEST LAP" and m.stats[2][2]=="1:09.442","race time and best lap")
-check(#m.stats==3 and m.stats[3][1]=="LAPS" and m.stats[3][2]==tostring(catalog.track(world[1]).laps),"page 1 keeps the clock, laps and standings; score and difficulty live on page 2")
+check(#m.stats==3 and m.stats[3][1]=="LAPS" and m.stats[3][2]==tostring(r.lap_count),"page 1 keeps the clock, race laps and standings; score and difficulty live on page 2")
 check(m.fans.text=="+1,250" and m.perf.multiplier=="×1.25" and m.fans.amount==1250 and m.fans.total=="13,700","Fans earned, the difficulty multiplier and the committed total")
 check(page(r,s,"next").next.earned=="+1,250" and page(r,s,"next").next.total=="13,700","WHAT'S NEXT repeats the Fans total")
 for id,label in pairs({warm_up="×0.75",opening_act="×1.00",headliner="×1.25",encore="×1.50",legendary_set="×2.00"}) do

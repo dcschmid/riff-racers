@@ -18,6 +18,7 @@ function M.reset(k, spawn)
     k.drifting, k.grounded, k.pad, k.ramp = false, true, nil, nil
     k.drift_tier, k.drift_exit, k.airtime, k.pitch, k.roll = 0,0,0,0,0
     k.end_x, k.end_z = nil, nil     -- a respawn is a teleport: the next gate segment must not bridge it
+    k.track_node=nil
 end
 -- env.ground(x,y,z) returns height, slope pitch; nil means no ground.
 -- env.surface(x,z) returns road/offroad. All velocity is gameplay-owned.
@@ -26,6 +27,7 @@ function M.step(k, input, t, world, env, dt, emit)
     k.throttle=input.throttle
     local fx, fz = math.sin(k.yaw), math.cos(k.yaw)
     local forward = k.vx*fx + k.vz*fz
+    local previous_forward=forward
     local lateral = k.vx*fz - k.vz*fx
     k.surface = env.surface(k.x, k.z, k.y)
     local drift = input.drift and k.grounded and k.surface=="road"
@@ -71,11 +73,11 @@ function M.step(k, input, t, world, env, dt, emit)
     if k.boost_time > 0 then
         k.boost_time = math.max(0, k.boost_time-dt)
         maximum = maximum + k.boost_strength
-        forward = forward + t.acceleration*1.5*dt
+        forward = forward + t.acceleration*1.5*(1-input.brake)*dt
     else k.boost_strength = 0 end
     maximum = math.min(maximum, t.maximum_boost_speed)
     -- Ease down from a boost or onto offroad, without abrupt speed snaps.
-    if forward > maximum then forward = math.max(maximum, forward - t.braking_force*dt) end
+    if forward > maximum then forward = math.max(maximum, math.min(forward,previous_forward) - t.braking_force*dt) end
     forward = math.max(-t.reverse_speed, forward)
     local ratio = util.clamp(math.abs(forward)/t.maximum_speed, 0, 1)
     local curve = t.steering_low_speed + (t.steering_high_speed-t.steering_low_speed)*ratio

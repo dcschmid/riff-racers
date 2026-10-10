@@ -189,6 +189,9 @@ screenshotted; mouse clicks on tiers, panels and empty space are a manual check.
 
 ## Pause, Controls, Settings and Credits polish (2026-10-04)
 
+This is historical verification. The Credits page book, pagination tests and node counts below were superseded on
+2026-10-09 by the six-section system and on-demand license reader. Current Credits evidence: [credits-audit.md](credits-audit.md).
+
 Pause, Controls, Settings and the Credits reader now share one scaffold (`common/chrome.lua`, `transition.lua`, `slider.lua`,
 `glyphs.lua`, `dialog.lua`, `scrim.lua`). Pause asks before Retry / Track Select / Main Menu and fades out on Resume; Controls is a
 two-column table that leads with the active device; Settings uses equalizer-bar sliders; Credits is generated into structured entry

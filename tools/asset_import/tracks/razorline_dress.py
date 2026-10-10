@@ -13,16 +13,19 @@ from track_geometry import main_distance
 from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
 from tracks.razorline_dress_bridge import bridge, piers
 from tracks.razorline_dress_core import machine_walls, roof_rigging, wall_at, WALLS
-from tracks.razorline_dress_outer import midground, trackside, overhead, breakneck, lamp_posts, ground_patches, skyline
+from tracks.razorline_cut import keep_out
+from tracks.razorline_dress_cut import dress_cut, light_pools as cut_light_pools
+from tracks.razorline_dress_pit import dress_pit, pit_light_pools
+from tracks.razorline_dress_outer import midground, trackside, overhead, breakneck, lamp_posts, ground_patches, skyline, route_clear
 
 SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-speaker-tower': (6.4, 4.4), 'riot-banner-a': (3.8, 1.4), 'riot-banner-b': (3.8, 1.4), 'riot-chevron-l': (4.0, .6),
-             'riot-chevron-r': (4.0, .6), 'riot-alley-wall': (16.4, 6.0), 'razor-bridge-pier': (24.3, 3.7), 'razor-bridge-arch': (18.2, 3.4),
+             'riot-chevron-r': (4.0, .6), 'riot-alley-stand': (16.4, 6.0), 'razor-bridge-pier': (24.3, 3.7), 'razor-bridge-arch': (18.2, 3.4),
              'riot-core-wall': (16.2, 3.5), 'riot-core-portal': (25.4, 5.7), 'razor-press-frame': (9.6, 9.7), 'razor-press-head': (4.7, 6.3),
              'riot-driftwall-l': (16.5, 3.3), 'riot-driftwall-r': (16.5, 3.3), 'riot-chevron-post-l': (4.7, 1.3), 'riot-chevron-post-r': (4.7, 1.3), 'riot-shortcut-board': (9.3, 1.2), 'riot-tower-a': (16.0, 13.0),
              'riot-crane': (14.0, 6.0), 'riot-core-roof': (26.0, 18.4), 'riot-plaza': (56.0, 42.0),
-             'riot-stand-c': (14.0, 5.5), 'riot-stand-d': (14.0, 5.0)})       # clearance footprints (the pylons stand in front of the terraces)
-STANDS = [('riot-stand-c', 16.4, 8.6), ('riot-stand-d', 16.4, 7.9)]        # bright-crowd terraces (V2.1; they replace the V2 stands)
+             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0)})       # clearance footprints (the pylons stand in front of the terraces)
+STANDS = [('riot-stand-e', 16.4, 8.6), ('riot-stand-f', 16.4, 7.9)]        # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed)
 GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
 BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m
@@ -35,6 +38,9 @@ def riot_chevron(side, post=False):
 
 def chevron(P, base, node, side, gap, k):
     """Every third bend board is the compact post-mounted one, so a bend is not always one giant plate behind the barrier."""
+    x, z, _ = at(P.nodes, node, 0, side * (P.edge(node) + gap))
+    if keep_out(P.track, x, z):                                  # never in the mouth cone of the Catwalk Cut
+        return None
     post = k % 3 == 1
     return P.at_node(base, riot_chevron(side, post), node, side * (P.edge(node) + (gap - 0.8 if post else gap)), face='road', spans=True)
 
@@ -45,6 +51,9 @@ def driftwall(side):
 
 def pylon(P, base, node, lateral, k=1.0, **kw):
     """Burner pylon with its animated flame: every flame on the circuit stands on a visible emitter."""
+    x, z, _ = at(P.nodes, node, 0, lateral)
+    if keep_out(P.track, x, z):
+        return None
     item = P.at_node(base, 'riot-flame-pylon', node, lateral, face='road', scale=[k, k, k] if k != 1.0 else None, **kw)
     if item:
         pos = item['position']
@@ -125,7 +134,7 @@ def dress(P, ctx):
             P.at_node('arena_tower', 'riot-speaker-tower', node, side * (P.edge(node) + 6.0 + 8.6 + 5.0), face='road')
     # --- KNIFE ALLEY: riot walls with crowd platforms on both sides, chevrons on the outside of every flick, burner pylons at the exits
     lo, hi = ctx.zone('alley')
-    wall_seq(P, ctx, 'alley_wall', [('riot-alley-wall', 16.4, 6.0)], lo + 1, hi - 1, 5.0)
+    wall_seq(P, ctx, 'alley_wall', [('riot-alley-stand', 16.4, 6.0)], lo + 1, hi - 1, 5.0)
     for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 15)):
         side = P.outside(node)
         chevron(P, 'alley_chevron', node, side, 2.4, k)
@@ -162,25 +171,25 @@ def dress(P, ctx):
     roof_rigging(P, ctx, lo, hi, press_nodes)
     for k, node in enumerate(bends(ctx, lo + 3, hi, 15, minimum=.02)):
         side = P.outside(node)
-        chevron(P, 'core_chevron', node, side, 2.4, k)
+        if route_clear(P, node, side * (P.edge(node) + 2.4), 11.0):
+            chevron(P, 'core_chevron', node, side, 2.4, k)
     for side in (-1, 1):
-        pylon(P, 'core_pylon', hi - 2, side * (P.edge(hi - 2) + 4.4), 1.1)
-    # --- CATWALK CUT: SHORTCUT boards on the outside of the fork, chevrons on the loop, hanging fire on the loop
+        if route_clear(P, hi - 2, side * (P.edge(hi - 2) + 4.4), 6.0):
+            pylon(P, 'core_pylon', hi - 2, side * (P.edge(hi - 2) + 4.4), 1.1)
+    # --- CATWALK CUT: SHORTCUT boards on the outside of the fork, then the hero structure of the risk jump (razorline_dress_cut)
     cut = next(r for r in track['shortcuts'] if r['id'] == 'catwalk_cut')
     for back in (3, 7):
         node = ctx.node_before(cut['node'], back * 4.8)
         P.at_node('shortcut_board', 'riot-shortcut-board', node, -(P.edge(node) + 3.2), face='road', spans=True)
-    for u in (.36, .48, .60, .72, .84):                             # steel W-piers carry the raised catwalk deck; burners flank its weaving middle
-        x, z, y, heading = route_frame(cut, u)
-        top = y - .7
-        if top > 1.4:
-            P.put('catwalk_pier', 'razor-bridge-pier', x, z, heading, scale=[round((cut['width'] + 1.2) / 24.2, 3), round(top / 10.05, 3), 1.0], spans=True)
+    dress_cut(P, ctx)
     lo, hi = ctx.zone('detour')
     for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 14, minimum=.02)):
         side = P.outside(node)
-        chevron(P, 'detour_chevron', node, side, 2.4, k)
+        if route_clear(P, node, side * (P.edge(node) + 2.4), 11.0):          # the outside of the first bend is the mouth of the Catwalk Cut: boards never hide it
+            chevron(P, 'detour_chevron', node, side, 2.4, k)
     for node in along(ctx, lo + 2, hi - 2, 26):
-        pylon(P, 'detour_pylon', node, P.outside(node) * (P.edge(node) + 4.6), 1.0)
+        if route_clear(P, node, P.outside(node) * (P.edge(node) + 4.6), 6.0):
+            pylon(P, 'detour_pylon', node, P.outside(node) * (P.edge(node) + 4.6), 1.0)
     # --- DRIFTWALL RING: the painted driftwall on the outside of the sweepers, stands behind it, pylons
     lo, hi = ctx.zone('ring')
     for node in along(ctx, lo + 1, hi - 1, 17.0):
@@ -198,6 +207,7 @@ def dress(P, ctx):
     for k, node in enumerate(along(ctx, lo + 4, hi - 2, 18)):
         pylon(P, 'finale_pylon', node, P.outside(node) * (P.edge(node) + 3.4), 1.1)
         P.at_node('finale_banner', ['riot-banner-a', 'riot-banner-b'][k % 2], node, -P.outside(node) * (P.edge(node) + 2.4), face='road')
+    dress_pit(P, ctx)                                                      # Round 4: the pit lane's walls, garages, gantries, platforms and crew
     seal_mouths(P, track)
     plazas(P, track, rng)
     ground_patches(P, track, rng)
@@ -224,10 +234,10 @@ def light_pools(P, ctx):
              pool(m['bridge_top'] + 3, 0, 0, 9.0, [1, .40, .32], 16, 2.0, 2.4, .4, .3),
              pool(m['press_a'], 0, 0, 5.0, [1, .55, .22], 14, 2.2, 2.2, .4, .3),
              pool(m['press_b'], 0, 0, 5.0, [1, .55, .22], 14, 2.2, 2.2, .4, .3),
-             pool(m['cut_entry'], -10, 0, 5.0, [1, .42, .36], 14, 2.0, 2.3, .3, .2),
              pool(m['ring_end'] - 30, 0, 0, 5.0, [1, .45, .42], 16, 1.8, 2.0, .3, .25),
-             pool(m['finale_chicane'], 0, 0, 5.0, [1, .5, .4], 14, 1.9, 2.0, .35, .25)]
-    return pools
+             pool(m['finale_chicane'], 0, 0, 5.0, [1, .5, .4], 14, 1.9, 2.0, .35, .25),
+             pool((m['cut_entry'] + m['cut_exit']) // 2, 0, 0, 6.0, [.88, .90, 1.0], 14, 1.0, 2.0, .2, .1)]     # neutral track light on the safe loop; the shortcut is hot orange
+    return pools + cut_light_pools(ctx) + pit_light_pools(P, ctx)
 
 
 def life(P, ctx):

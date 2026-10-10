@@ -1,7 +1,24 @@
 local roster=require "game.core.racers.roster"
 local M={}
-function M.entries(count,humans)
+function M.entries(count,humans,seed)
     local entries=roster.resolve(count)
+    if seed then
+        local random=require "game.core.ai.random"
+        local rng={random=random.seed(seed,0)}
+        local first=(humans and #humans or 1)+1
+        for i=count,first+1,-1 do
+            local j=first+math.floor(random.next(rng)*(i-first+1))
+            entries[i],entries[j]=entries[j],entries[i]
+        end
+        local slots={};for i=1,count do slots[i]=i end
+        for i=count,2,-1 do
+            local j=1+math.floor(random.next(rng)*i)
+            slots[i],slots[j]=slots[j],slots[i]
+        end
+        -- Logical human/entrant IDs stay stable; only their physical grid slots vary.
+        for i,e in ipairs(entries) do e.entrant_id="entrant_"..i;e.grid_slot=slots[i] end
+    end
+    for i,e in ipairs(entries) do e.grid_slot=e.grid_slot or i end
     for i,h in ipairs(humans or {}) do
         if h.driver_id then entries[i].driver=h.driver_id end
         if h.kart_id then entries[i].kart=h.kart_id end

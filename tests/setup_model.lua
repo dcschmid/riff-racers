@@ -30,7 +30,8 @@ for i,d in ipairs(difficulty.data) do
     check(row.id==d.id and row.index==i and row.rank==i and row.name==string.upper(d.name),"tier "..i.." keeps data order and name")
     check(row.description==d.description and #row.description>0,"tier "..i.." shows its data description")
     check(model.TONES[row.tone],"tier "..i.." has an allowed tone")
-    check(model.PRESENT[d.id] and #model.PRESENT[d.id].feel>0,"tier "..d.id.." has presentation data")
+    check(model.PRESENT[d.id] and row.feel==d.character and #row.feel>0,"tier "..d.id.." uses its configured character")
+    check(row.laps==i+2,"tier "..d.id.." exposes its selected lap count")
     check(#row.name<=14,"tier name fits the card and the display title: "..row.name)
     check(#widgets.wrap(row.description,44)<=3,"tier description fits the panel: "..d.id)
     if row.recommended then recommended=recommended+1;check(row.id==difficulty.default_id and row.tone=="core","recommended tier is the default core tier") end

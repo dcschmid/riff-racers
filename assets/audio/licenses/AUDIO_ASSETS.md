@@ -210,7 +210,7 @@ The engine source currently carries CC0; the creator explicitly replaced an earl
 
 ## Original project soundtrack
 
-Supplied by the project owner as original Riff Racers music. LicenseRef-Project-Original; no CC0 dedication. No master changes. Stereo Vorbis derivatives use static attenuation; reviewed edits are recorded in music.json.
+Original soundtrack created by Daniel Schmid using AceMusic. LicenseRef-Project-Original; no CC0 dedication. No master changes. Stereo Vorbis derivatives use static attenuation; reviewed edits are recorded in music.json.
 
 Cathedral of Ash — assets/audio/source/mureka/cathedral_of_ash/cathedral_of_ash.wav
 SHA256: `1fc250643d9d14ccccf996e8754fe61d56488ccf39a5e1c7c103f6d3180f63ba`

@@ -13,7 +13,7 @@ function M.build(self,m)
     skin.header(self,string.format("02 / SELECT TRACK   -   TRACK %02d OF %02d",m.index,#m.tracks),string.upper(track.name))
     local master=soundtrack.masters[track.music_id]
     skin.display(self,L.col,541,string.upper(master and master.subgenre or m.world.config.name),23,T.orange,445)
-    skin.text(self,L.col,513,track.laps.." LAPS",20,T.white)
+    skin.text(self,L.col,513,require("game.core.race.difficulty").get(require("game.app.state").settings.difficulty).lap_count.." LAPS",20,T.white)
     skin.panel(self,L.col,382,L.panel_w,212)
     local x=L.col+22
     skin.display(self,x,465,"TRACK INTENSITY",18,T.cyan)

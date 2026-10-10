@@ -3,6 +3,70 @@
 
 # Metal world reusable production kits
 
+## Razorline Riot Round 4 pit lane kit (2026-10-09)
+
+29 more original CC0 modules for the **Underground Riot Service Area**, the pit lane beside the start straight, modelled in the live Blender session through the MCP like the earlier Razorline kits
+(one scene per asset in a fresh scene of the session, boxes, cylinders, beams, extruded polygons and extruded text; no generator scripts in the repository; master `.blend` plus runtime GLB; the same
+`Surface` / COLOR_0 contract, colours written straight to the `Color` attribute so the colour pitfall below does not apply). Origin on the ground (wall-mounted signs: on their plate), glTF +Z is the
+face that looks at the lane / the driver. Everything is placed from the lane data by `tools/asset_import/tracks/razorline_dress_pit.py`, nothing by hand.
+
+| Asset | Size W × H × D (m) | Triangles | Use |
+| --- | --- | ---: | --- |
+| pit-wall-a | 6.0 × 1.6 × 1.1 | 828 | pit wall, 6 m module: concrete plinth, crash panel, crimson / off-white hazard band, rail posts, a lane-side LED strip and cable tray, a sponsor plate with chevrons on the track side |
+| pit-wall-b | 6.0 × 3.6 × 1.4 | 1,144 | the same wall with a catch fence (posts, wires, braces) and a work lamp on an arm; every third piece of the road-side wall |
+| pit-wall-c | 6.0 × 1.2 × 1.1 | 304 | low plain wall for the outer side of the lane |
+| pit-wall-nose | 4.0 × 1.9 × 0.9 | 552 | stepped, tapered end piece with hazard blocks and a red beacon where a pit wall meets the racing barrier (mouth and tail) |
+| pit-bay-a / -b / -c | 10.5-11.2 × 6.6-9.1 × 8.2 | 5,456 / 4,012 / 5,072 | service bay, 10 m wide, 7 m deep, open front behind a counter-high wall that is also the collision line: fascia (crimson or graphite), cross trusses, work lamps, back wall with a poster, ribs, louvres, service door and riser pipe, roof furniture (vent stack, AC units, an antenna mast with a beacon, speaker horns, a flag). a: tool cabinets, monitor desk, tyre rack, jack, drum. b: workbench with vise and crates, parts shelves, compressor, cable reel, battery cart. c: tyre stacks, engine hoist, speaker stack, a loft with a ladder |
+| pit-bay-end | 0.9 × 5.7 × 8.2 | 576 | closing post, divider and roof end of the bay row |
+| pit-bay-sign-1 ... -6 | 2.9 × 1.2 × 0.3 | 668 ... 1,240 | hanging BAY n plates with extruded, emissive numerals |
+| pit-gantry-entry / -exit | 12.7 × 8.2 × 1.3 | 2,192 / 1,804 | truss gantries over the lane (8 m clear), lit PIT ENTRY / PIT EXIT sign with red / green triangles and status lamps; two collision boxes per gantry come from the track data |
+| pit-truss-light | 16.2 × 8.5 × 1.0 | 1,188 | overhead service truss from the post of a bay across the lane to a pylon in the pit wall zone (clear height 7.2 m), three work lamps and a beacon |
+| pit-crew-platform | 6.4 × 3.6 × 4.4 | 1,776 | the pit wall deck in the pocket between the racing barrier and the lane: canopy, a strategy desk with three monitors, stools, rails, stairs, a lit PIT WALL plate on the track side |
+| pit-light-mast | 3.6 × 12.7 × 1.1 | 748 | 12 m floodlight mast with six lamps and a beacon |
+| pit-tire-stack, pit-equipment-cases, pit-crew-cart, pit-power-box | see GLBs | 848 / 728 / 692 / 420 | apron and yard props: tyre pallet, flight cases with an open toolbox and cable roll, red tool cart with an air tank, utility cabinet with a cable reel |
+| pit-marker-post | 0.3 × 1.2 × 0.3 | 184 | striped delineator with a red lamp |
+| pit-sign-entry / pit-sign-lane | 6.3 × 6.0 × 0.7 / 3.5 × 3.0 × 0.6 | 2,204 / 1,544 | roadside PIT arrow board for the approach, PIT LANE board at the mouth |
+| pit-crew-a / -b / -c | 0.7-0.8 × 1.9 × 0.7-1.4 | 1,964 / 2,012 / 1,912 | static crew (rounded tapered limbs, knee and shoulder pads, belt and tool pouch, ears, eyes and brows, hair under a visor helmet, headset with a mic boom): a mechanic carrying a tyre, one with an air wrench, a crew chief with a tablet |
+
+The 29 modules add 43,896 triangles to the repository; on the lap the dressing places 167 modules (about 177,000 triangles, concentrated in the two finale chunks and the arena chunk); the lane footprint removed the arena's pit-side stands and pylons (about 170,000 triangles), so the circuit grows by only 0.4 % (1.802 M against 1.794 M). The lane floor
+itself (asphalt, apron, edge lines, centre dashes, bay boxes and numerals, chevrons, the timing line) is painted by `circuit_features.pit_lane` from the track data and is not a kit module.
+
+## Razorline Riot Polish 3 kit (2026-10-09)
+
+12 more original CC0 modules, modelled in the live Blender session through the MCP like the V2 / V2.1 kits (one scene per asset, bmesh boxes, beams,
+cones, extruded text, painted hazard stripes; no generator scripts in the repository; master `.blend` plus runtime GLB; same `Surface` / COLOR_0 contract).
+They build the hero structure of the Catwalk Cut (the risk shortcut with the jump), a Core Pit chain rig, and replace the V2.1 grandstands and the Knife Alley
+wall with versions whose crowd is built from individual people: 14 poses (fists, horns, clapping, flag, phone, flare, drink, sign, rail lean, arms wide ...),
+8 hair / headwear styles (short, mohawk, long, spikes, beanie, cap, bandana, bald), band-tee prints, tapered torsos, shades, banners on poles, and a weighted wardrobe (about 40 % dark neutrals, 25 % reds, 15 % off-white / grey, 20 % accents: a readable crowd, not confetti). A braced rear
+(A-frames, a service catwalk, a ladder, a hazard door, a skull panel) keeps the back of every stand from reading as a black slab.
+
+| Asset | Size W × H × D (m) | Triangles | Use |
+| --- | --- | ---: | --- |
+| razor-cut-gate | 12.7 × 15.2 × 3.0 | 2,664 | SHORTCUT gate: a cantilever mast with a razor crest, a truss arm over the mouth, a hanging blade, a lit billboard (SHORTCUT / RISK JUMP, three chevrons, serrated crest) and hazard-striped under-lights |
+| razor-cut-ramp | 5.3 × 5.4 × 8.6 | 1,700 | the kicker: steel plate with hazard kerbs and chevrons, a folded nose with beacons, side girders, two trestles and two hydraulic jacks (deck level 3.0 m is built in; 1.7 m rise) |
+| razor-cut-climb | 6.0 × 6.5 × 11.2 | 1,596 | 11 m climb module (1.5 m rise): plates, kerbs, girders, three trestles, lamp posts with sagging chains; turned around it is the descent |
+| razor-cut-landing | 6.0 × 8.8 × 13.4 | 1,568 | landing platform with a torn, serrated rim (hot edge, snapped cables, a hanging girder stub), painted landing chevrons, trestles |
+| razor-cut-pit | 14.2 × 6.7 × 24.1 | 3,300 | the machinery bay under the gap: slag channel, rim blocks, wrecked conveyors, crates, drums, a gear, a collapsed press frame, flame stacks (its side walls are collision boxes in the track data) |
+| razor-cut-crane | 21.0 × 20.3 × 2.6 | 3,740 | lattice crane gantry over the gap: chains, two loads, a broken catwalk dangling from one chain, a skull plate |
+| razor-cut-apron | 6.0 × 0.1 × 10.0 | 432 | steel apron over the generated deck where it lies on the road (mouth and merge): hazard kerbs, orange / white chevrons |
+| razor-core-chains | 16.8 × 4.0 × 2.1 | 1,564 | Core Pit: two ballast blocks on chain bridles and a curtain of hooks under the roof rig |
+| riot-stand-e / -f | 18.0 × 10.1 × 8.4 / 18.0 × 9.5 × 8.4 | 14,154 / 14,808 | grandstands, six tiers of 13 individual fans; f is roofed with an LED valance |
+| riot-stand-g | 14.0 × 8.4 × 8.4 | 7,988 | small grandstand, four tiers of 10 fans |
+| riot-alley-stand | 16.6 × 11.7 × 8.3 | 5,126 | Knife Alley platform: two rows of fans, scaffold, floodlights, speaker stacks and a skull billboard (replaces `riot-alley-wall`) |
+
+**Colour pitfall (found and fixed after the first Polish 3 export).** `bmesh` colour layers hold sRGB-encoded bytes: a value written with `loop[layer] = (r, g, b, a)` is decoded to linear when
+Blender reads the attribute and when the glTF exporter writes `COLOR_0`, so every colour in the first export came out roughly three times too dark (a terrace written as 0.37 exported as 0.115).
+The grandstands read as dark skeletons with a dull crowd, and the Catwalk Cut kit as navy and orange instead of steel and yellow. The fix is to re-encode the attribute once after building
+(`enc(c) = 1.055 * c ** (1 / 2.4) - 0.055`, alpha untouched), so the exported value equals the authored one; the Polish 3 modules were re-exported that way. Values in this README,
+in the palette and in the old modules are GLB values. A new helper that writes colours through `bmesh` must re-encode them, or write `mesh.color_attributes[...].data[i].color` directly.
+Grandstand terraces are warm sand again (cool grey made the crowd vanish), shirts are satin (alpha .75) and the wardrobe is bright (reds, whites, yellows, blues, teals with about one in eight dark).
+
+Superseded and removed in this pass: `riot-stand-c`, `riot-stand-d`, `riot-stand-small` and `riot-alley-wall`. **Material pass:** the near-black share of the Razorline
+kit fell from 26 % to 4 % of the vertices (measured on the final GLBs). The darkest V2 / V2.1 modules (`riot-tower-a`, `riot-core-wall`, `riot-crane`, `riot-core-roof`, `riot-flame-pylon`,
+`riot-speaker-tower`, `riot-gantry`, `riot-banner-a/-b`, `razor-bridge-arch`, `razor-bridge-pier`, `riot-plaza`, `riot-barrier-a/-b`, `riot-driftwall-l/-r`) were
+re-exported with their blackest vertex colours lifted to dark anthracite, warm-brown or plum tints (floor 0.12, strength 0.5; emissive vertices untouched; geometry
+and triangle counts unchanged). Chevron boards and tyres keep their black on purpose: it carries the contrast.
+
 ## Razorline Riot V2 kit (2026-10-08)
 
 29 original, project-authored CC0 modules for the rebuilt Razorline Riot, modelled interactively through the Blender MCP in one
@@ -19,14 +83,13 @@ skyline layers with lit windows and burning spires).
 | Asset | Size W × H × D (m) | Triangles | Use |
 | --- | --- | ---: | --- |
 | riot-gantry | 41.2 × 32.7 × 5.9 | 7,956 | RIFF RACERS start/finish gantry: speaker towers, lit sign, skull crown, checker strip |
-| riot-stand-a / -b | removed in V2.1 | | replaced by riot-stand-c / -d (see the V2.1 kit) |
+| riot-stand-a / -b | removed in V2.1 | | replaced by riot-stand-c / -d, which Polish 3 replaced by riot-stand-e / -f / -g |
 | riot-barrier-a / -b | 0.7 × 1.9 × 4.5 / 0.7 × 3.4 × 4.5 | 156 / 456 | road wall kit (diagonal red/white, black/red with chain-link) |
 | flame-riot, flame-riot-core, ember-riot | 3.6 × 7.4 × 3.1 / 2.1 × 4.6 × 1.5 / 3.4 × 7.0 × 2.8 | 480 / 176 / 440 | layered flame (nine tongues, bright core, rising embers) |
 | riot-flame-pylon | 3.6 × 10.1 × 3.6 | 668 | burner pylon every flame stands on |
 | riot-speaker-tower | 6.4 × 25.2 × 4.5 | 2,496 | A-frame line-array tower |
 | riot-banner-a / -b | 4.2 × 12.9 × 1.5 | 456 / 304 | skull and bolt flags |
 | riot-chevron-l / -r | 9.9 × 7.5 × 2.1 | 240 | bend boards (the glyph points into the bend) |
-| riot-alley-wall | 16.4 × 11.0 × 5.7 | 4,968 | Knife Alley wall: red/black panels, crowd platform, scaffold, skull band |
 | razor-bridge-pier | 24.3 × 10.1 × 3.7 | 1,004 | W-shaped steel pier (scaled to deck width and height) |
 | razor-bridge-arch | 18.2 × 30.2 × 3.4 | 952 | A-frame arch with a skull crown over the Razor Bridge |
 | razor-press-frame / razor-press-head | 9.6 × 22.8 × 9.7 / 4.7 × 10.7 × 6.3 | 1,160 / 1,052 | cantilever press frame and the animated ram |
@@ -60,7 +123,6 @@ tones and nine poses (arms up, one arm, clapping, horns, leaning, neutral). Tria
 | riot-core-rig | 17.6 × 2.4 × 18.0 | 1,812 | roof rig: air duct, pipe bundle, cable ladder and caged lamps |
 | razor-press-frame / razor-press-head | 10.0 × 22.8 × 9.4 / 7.7 × 14.4 × 8.1 | 1,632 / 1,240 | rebuilt press: cantilever frame with guide rails, hydraulic housing and service platform; ram with rod, crosshead and roller shoes on the rails |
 | riot-scaffold-tower | 7.0 × 17.9 × 6.8 | 2,612 | four-level scaffold with two crowd platforms, banner and speakers |
-| riot-stand-c / -d / -small | 18.8 × 8.3 × 8.4 / 18.8 × 9.0 × 7.8 / 14.2 × 8.5 × 7.0 | 11,412 / 9,384 / 4,476 | grandstands with two rows of fans per terrace, rails, access stairs, banner and floodlight masts (d is roofed) |
 | riot-fence-run, riot-adboards, riot-tyres, riot-barrier-lamp, riot-props-a / -b | see GLBs | 2,004 / 484 / 1,912 / 108 / 872 / 1,456 | trackside layer: crowd fence with fans, sponsor boards, tyre piles, barrier lamp, stage gear and yard gear |
 | riot-light-span | 22.2 × 11.7 × 1.4 | 1,604 | overhead light truss over Knife Alley with spot cans, speaker stacks and pennants |
 | riot-chevron-post-l / -r | 4.7 × 5.6 × 1.3 | 280 | compact post-mounted bend boards (every third bend, so a bend is not always one giant plate) |

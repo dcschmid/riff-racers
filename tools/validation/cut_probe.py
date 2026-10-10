@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Actual-engine trials of the Razorline CATWALK CUT jump (real Bullet ground, ramp, route deck, landing, walled pit, recovery).
+
+  python3 tools/validation/cut_probe.py <dmengine> [scenario ...] [--timeout S]
+
+Each scenario is one run of the opt-in game/main/cut_probe.lua fixture (racing.cut_probe=<spec>): the kart starts 36 m before the route mouth,
+is steered along the route like the AI and reports how the jump ended. The expectation per scenario is part of this file: a trial that ends
+differently fails the probe. Results are appended to build/evidence/razorline_riot/cut-probe.json. These are scripted bots, not human playtests.
+"""
+import json, os, subprocess, sys, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+os.chdir(ROOT)
+sys.path.insert(0, str(ROOT / 'tools/validation'))
+import engine_args
+
+OUTPUT = engine_args.evidence_dir(ROOT)
+# name -> (spec, acceptable outcomes). `complete` = the route was completed (landing included); `failed:*` = the jump was missed, the kart ends on the infield
+# (a kart lost in the pit is recovered: `runtime.respawn` reports `failed:recovery`, older builds `recovery`).
+SCENARIOS = {
+    'slow':          ('speed=10',                       ('failed:deck', 'failed:recovery', 'recovery')),
+    'too_slow':      ('speed=14',                       ('failed:deck', 'failed:recovery', 'recovery')),
+    'minimum':       ('speed=18',                       ('complete',)),
+    'normal':        ('speed=22',                       ('complete',)),
+    'optimal':       ('speed=25',                       ('complete',)),
+    'boosted':       ('speed=25,boost=1',               ('complete',)),
+    'bad_angle_l':   ('speed=22,yaw=-0.12,blind=0',     ('failed:deck', 'failed:recovery', 'recovery')),
+    'bad_angle_r':   ('speed=22,yaw=0.12,blind=0',      ('failed:deck', 'failed:recovery', 'recovery')),
+    'small_angle_l': ('speed=22,yaw=-0.04,blind=0',     ('complete',)),
+    'small_angle_r': ('speed=22,yaw=0.04,blind=0',      ('complete',)),
+    'offset_l':      ('speed=22,lateral=-2.5,blind=0',  ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
+    'offset_r':      ('speed=22,lateral=2.5,blind=0',   ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
+    'late_steer':    ('speed=22,yaw=0.05,blind=44',     ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
+    # Timed runs (`after=1`): seconds from the start, 36 m before the mouth, until the next mandatory gate is credited. A fall is recovered at once
+    # (the best case of a deliberate fall), then the race AI drives the safe loop. `safe_loop` is the reference: the same start, no route.
+    'safe_loop':     ('mode=safe',                      ('open',)),
+    'timed_jump':    ('speed=22,after=1',               ('complete',)),
+    'timed_fall_10': ('speed=10,after=1',               ('failed:recovery', 'recovery')),
+    'timed_fall_14': ('speed=14,after=1',               ('failed:recovery', 'recovery')),
+}
+TIMED = ('safe_loop', 'timed_jump', 'timed_fall_10', 'timed_fall_14')
+
+
+def run(engine, name, spec, timeout, port):
+    log = OUTPUT / f'cut-{name}.log'
+    command = [engine, '--config=racing.boot_mode=race', f'--config=racing.cut_probe={spec}', '--config=physics.max_fixed_timesteps=8',
+               '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
+               '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]
+    with log.open('w') as stream:
+        process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, env={**os.environ, 'LP_NUM_THREADS': os.environ.get('LP_NUM_THREADS', '2')})
+        started = time.monotonic()
+        while process.poll() is None:
+            text = log.read_text()
+            if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text:
+                process.terminate(); raise RuntimeError('engine script/resource error in ' + str(log))
+            if time.monotonic() - started > timeout:
+                process.terminate(); raise RuntimeError(f'{name}: cut probe exceeded {timeout}s')
+            time.sleep(.3)
+    line = next((l for l in log.read_text().splitlines() if 'CUT_PROBE_RESULT ' in l), None)
+    if process.returncode != 0 or not line:
+        raise RuntimeError(f'{name}: cut probe failed; inspect {log}')
+    return dict(item.split('=', 1) for item in line.split('CUT_PROBE_RESULT ', 1)[1].split() if '=' in item)
+
+
+# The risk / reward contract of the Catwalk Cut in seconds between the start (36 m before the mouth) and the next mandatory gate. Measured, see
+# docs/worlds/razorline-riot.md: a clean jump must pay (but not absurdly), a deliberate fall (recovered at once) must never be faster than the safe loop.
+MIN_JUMP_GAIN, MAX_JUMP_GAIN, MIN_FALL_LOSS = 1.0, 6.0, 1.0
+
+
+def timing(results):
+    """Check the timed scenarios against each other; returns the names that break the contract."""
+    if not all(name in results for name in TIMED): return []
+    seconds = {}
+    for name in TIMED:
+        value = results[name].get('gate_t', '-')
+        if value == '-':
+            print(f'CUT FAIL {name}: the next mandatory gate was never credited')
+            return [name]
+        seconds[name] = float(value)
+    base, bad = seconds['safe_loop'], []
+    gain = base - seconds['timed_jump']
+    print(f"CUT TIMES safe loop {base:.2f} s, clean jump {seconds['timed_jump']:.2f} s (gain {gain:.2f} s), "
+          f"deliberate fall at 10 m/s {seconds['timed_fall_10']:.2f} s (loss {seconds['timed_fall_10'] - base:.2f} s), at 14 m/s {seconds['timed_fall_14']:.2f} s (loss {seconds['timed_fall_14'] - base:.2f} s)", flush=True)
+    if not MIN_JUMP_GAIN <= gain <= MAX_JUMP_GAIN:
+        print(f'CUT FAIL timed_jump: the gain {gain:.2f} s is outside {MIN_JUMP_GAIN}-{MAX_JUMP_GAIN} s'); bad.append('timed_jump')
+    for name in ('timed_fall_10', 'timed_fall_14'):
+        if seconds[name] - base < MIN_FALL_LOSS:
+            print(f'CUT FAIL {name}: a deliberate fall costs only {seconds[name] - base:.2f} s (needs at least {MIN_FALL_LOSS} s)'); bad.append(name)
+    return bad
+
+
+def main():
+    args = sys.argv[1:]
+    engine = args.pop(0)
+    timeout = int(args.pop(args.index('--timeout') + 1)) if '--timeout' in args else 240
+    if '--timeout' in args: args.remove('--timeout')
+    names = args or list(SCENARIOS)
+    results, failures = {}, []
+    for n, name in enumerate(names):
+        spec, expected = SCENARIOS[name]
+        r = run(engine, name, spec, timeout, 8150 + n)
+        ok = any(r['outcome'] == e or r['outcome'].startswith(e + ':') for e in expected)
+        if r['outcome'] == 'complete' and int(r['walls']) > 0:         # a clean run over the route must not scrape a wall (fairness)
+            ok = False; r['note'] = 'wall contact on a completed route'
+        if r['outcome'] == 'complete' and int(r.get('deck_offroad', 0)) > 0:  # the deck, ramp and platform are road: never 'off track' while on the route
+            ok = False; r['note'] = 'off-road ticks on the route deck: ' + r['deck_offroad']
+        r['expected'] = '|'.join(expected); r['pass'] = ok
+        results[name] = r
+        print(f"CUT {'PASS' if ok else 'FAIL'} {name:14s} {r['outcome']:16s} takeoff s={r['takeoff_s']} v={r['takeoff_v']} landing s={r['landing_s']} v={r['landing_v']} "
+              f"air={r['air']} impact={r['impact']} walls={r['walls']} deck_offroad={r.get('deck_offroad', '-')} min_y={r['min_y']} end s={r['end_s']} y={r['end_y']} {r['end_surface']} (expected {r['expected']}) {r.get('note', '')}", flush=True)
+        if not ok: failures.append(name)
+    failures += timing(results)
+    path = OUTPUT / 'cut-probe.json'
+    merged = json.loads(path.read_text()) if path.is_file() else {}
+    merged.update(results)
+    path.write_text(json.dumps(merged, indent=2) + '\n')
+    if failures:
+        print('CUT PROBE FAIL:', ', '.join(failures)); sys.exit(1)
+    print('CUT PROBE PASS:', len(names), 'scenarios')
+
+
+if __name__ == '__main__':
+    try: main()
+    except (RuntimeError, OSError) as error:
+        print('CUT PROBE FAIL:', error); sys.exit(1)

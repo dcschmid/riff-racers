@@ -20,8 +20,8 @@ return {
             haze_warm={.70,.22,.24,0},haze={start=70,finish=520,max=.55},
             rules={
                 [KIT.."riot-gantry.glb"]={offset={0,6,9},color={1,.52,.40},radius=22,intensity=1.9,priority=3.2,music={energy=.4,pulse=.25}},
-                [KIT.."riot-stand-c.glb"]={offset={0,3.5,-3},color={1,.62,.36},radius=15,intensity=1.5,priority=1.4},
-                [KIT.."riot-stand-d.glb"]={offset={0,3.5,-3},color={1,.62,.36},radius=15,intensity=1.5,priority=1.4},
+                [KIT.."riot-stand-e.glb"]={offset={0,3.5,-3},color={1,.62,.36},radius=15,intensity=1.5,priority=1.4},
+                [KIT.."riot-stand-f.glb"]={offset={0,3.5,-3},color={1,.62,.36},radius=15,intensity=1.5,priority=1.4},
                 [KIT.."razor-bridge-gate.glb"]={offset={0,12,-3},color={1,.45,.40},radius=22,intensity=1.7,priority=2.6,music={energy=.4,pulse=.25}},
                 [KIT.."riot-core-wall-furnace.glb"]={offset={0,3.2,-3.5},color={1,.50,.20},radius=15,intensity=1.9,priority=2.3,music={energy=.35,pulse=.2}},
                 [KIT.."riot-core-rig.glb"]={offset={0,6.0,0},color={1,.82,.56},radius=13,intensity=1.3,priority=1.5},

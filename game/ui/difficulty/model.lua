@@ -1,16 +1,16 @@
 -- Pure view-model for the Race Difficulty screen: one row per configured tier plus the previewed/committed
 -- bookkeeping, copy and hint words. No gui calls, so it is unit-tested in tests/setup_model.lua.
--- Tier data (grid, AI, Fans) stays in difficulties.json; only presentation (tone, feel word) lives here and an
+-- Tier data (grid, laps, AI, Fans, character) stays in difficulties.json; only presentation tone lives here and an
 -- unknown or new tier falls back to a rank-derived tone, so adding a tier never breaks the screen.
 local difficulty=require "game.core.race.difficulty"
 local progression=require "game.content.foundation.progression"
 local M={}
 M.PRESENT={
-    warm_up={tone="soft",feel="FORGIVING"},
-    opening_act={tone="standard",feel="CASUAL"},
-    headliner={tone="core",feel="BALANCED"},
-    encore={tone="hard",feel="SHARP"},
-    legendary_set={tone="elite",feel="RELENTLESS"},
+    warm_up={tone="soft"},
+    opening_act={tone="standard"},
+    headliner={tone="core"},
+    encore={tone="hard"},
+    legendary_set={tone="elite"},
 }
 M.TONES={soft=true,standard=true,core=true,hard=true,elite=true}
 local SHORT={auto_recovery="RECOVERY",track_guidance="GUIDANCE"}
@@ -36,8 +36,8 @@ function M.build(o)
         local present=M.PRESENT[d.id] or {}
         local recommended=d.id==difficulty.default_id
         rows[i]={index=i,id=d.id,name=string.upper(d.name),rank=i,count=count,recommended=recommended,
-            tone=present.tone or fallback_tone(i,count,recommended),feel=present.feel or "",
-            racers=racers,requested=requested,capped=racers<requested,
+            tone=present.tone or fallback_tone(i,count,recommended),feel=d.character or "",
+            racers=racers,laps=d.lap_count,requested=requested,capped=racers<requested,
             note=racers<requested and "TRACK LIMIT" or (o.tour and "LEG 1" or nil),
             fans=string.format("×%.2f",d.reward_multiplier),multiplier=d.reward_multiplier,reward_note=M.reward_note(d.reward_multiplier),
             skill=d.ai_skill,description=d.description}

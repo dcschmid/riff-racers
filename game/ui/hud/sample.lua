@@ -2,9 +2,10 @@
 -- session (race, karts, track, world, entries, bus...) but is plain data a test can mutate frame by frame.
 local query=require "game.core.track.query"
 local events=require "game.core.audio.events"
+local difficulty=require "game.core.race.difficulty"
 local M={}
 local NAMES={"KIRA VOLT","MAX RIVET","NOVA SLAG","DEX CHORD","LUNA FUZZ","ROOK BASS","ECHO FORGE","JUNO GRIT","AXL REVERB","VEX TEMPO","SOL DRIVE","ZED FLUX"}
-local function ring()
+local function ring(laps)
     local points={}
     for i=0,23 do   -- 24 nodes on a 300 x 200 loop; node 1 sits at (0,200) heading +x
         local a=i/24*2*math.pi
@@ -12,7 +13,7 @@ local function ring()
     end
     local gates={}
     for i=1,24,3 do gates[#gates+1]={node=i} end
-    return query.prepare({points=points,checkpoints=gates,width=24,shoulder=3,laps=3,id="sample_ring"})
+    return query.prepare({points=points,checkpoints=gates,width=24,shoulder=3,laps=laps,id="sample_ring"})
 end
 function M.driver(i,over)
     local d={id=i,laps=0,next_gate=2,last_gate=1,passed=0,position=i,finished=false,lap_start=0,progress=0,valid_progress=true,node=1}
@@ -25,12 +26,12 @@ function M.kart(over)
     for key,v in pairs(over or {}) do k[key]=v end
     return k
 end
--- opts: drivers (count), phase, elapsed, laps, accent
+-- opts: difficulty, drivers (count), phase, elapsed, laps, accent
 function M.session(opts)
     opts=opts or {}
-    local n=opts.drivers or 8
-    local track=ring()
-    track.laps=opts.laps or 3
+    local row=difficulty.get(opts.difficulty)
+    local n=opts.drivers or row.racer_count
+    local track=ring(opts.laps or row.lap_count)
     local s={track=track,track_name="SAMPLE RING",mode="solo",section="intro",debug=false,bus=events.new(),clock={time=0},
         world={name="Heavy Metal",environment={accent=opts.accent or {1,.22,.045},gain_pulse=.12},groove={maximum=100},
             remix={name="AMPLIFY",cost=60,duration=4.5,enabled=true},music={bpm=120}},

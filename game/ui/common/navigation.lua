@@ -6,10 +6,12 @@ local directions={throttle="up",brake="down",left="left",right="right",pad_up="u
 local names={start="confirm",drift="confirm",pad_confirm="confirm",pad_start="confirm",back="back",pad_back="back",click="confirm"}
 local direction_ids={};for key,value in pairs(directions) do direction_ids[hash(key)]=value end
 local name_ids={};for key,value in pairs(names) do name_ids[hash(key)]=value end
--- Bumpers and PageUp/PageDown turn pages, but only on screens that opt in (nav.paging, set by the input router for
--- Credits); everywhere else they stay "any", so skipping an intro or a title prompt behaves as before.
+-- Screens opt into paging. Credits adds section bumpers and wheel scrolling;
+-- elsewhere unused bindings stay "any", preserving intro/title prompts.
 local paging={pad_remix="page_prev",pad_drift="page_next",page_up="page_prev",page_down="page_next"}
 local paging_ids={};for key,value in pairs(paging) do paging_ids[hash(key)]=value end
+local credits={pad_remix="section_prev",pad_drift="section_next",wheel_up="wheel_up",wheel_down="wheel_down"}
+local credits_ids={};for key,value in pairs(credits) do credits_ids[hash(key)]=value end
 local garage={garage_category="page_next",pad_remix="page_prev",pad_drift="page_next",page_up="kart_prev",page_down="kart_next",
     pad_recover="kart_next",remix="rotate_left",garage_rotate="rotate_right"}
 local garage_ids={};for key,value in pairs(garage) do garage_ids[hash(key)]=value end
@@ -72,6 +74,7 @@ function M.event(self,id,action)
           if name_ids[id] then return name_ids[id] end
         if self.settings and id==hash("garage_category") then return "page_next" end
         if self.garage and garage_ids[id] then return garage_ids[id] end
+        if self.credits and credits_ids[id] then return credits_ids[id] end
         if self.paging and paging_ids[id] then return paging_ids[id] end
         return "any"
     end

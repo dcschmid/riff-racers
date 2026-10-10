@@ -1,0 +1,195 @@
+{
+  "sections": [
+    {
+      "id": "development",
+      "title": "DEVELOPMENT",
+      "subtitle": "Creator and development",
+      "icon": "gamepad",
+      "headline": "DANIEL SCHMID",
+      "role": "CREATOR / DEVELOPER",
+      "description": "Riff Racers is created and developed by Daniel Schmid.",
+      "items": [
+        "Game Design",
+        "Programming",
+        "Gameplay",
+        "UI / UX",
+        "Production",
+        "Technical Direction"
+      ]
+    },
+    {
+      "id": "art",
+      "title": "ART & 3D",
+      "subtitle": "Original visual production",
+      "icon": "cube",
+      "headline": "DANIEL SCHMID",
+      "role": "ART & VISUAL DIRECTION",
+      "description": "Most Riff Racers visual assets are created specifically for the project using Blender.",
+      "items": [
+        "3D Models",
+        "Karts & Tracks",
+        "Environments",
+        "Props",
+        "World Assets",
+        "UI / Layout Direction"
+      ],
+      "note": "External asset exceptions are credited under Third-party & Licenses."
+    },
+    {
+      "id": "music",
+      "title": "MUSIC & AUDIO",
+      "subtitle": "Original soundtrack and sound",
+      "icon": "music",
+      "headline": "ORIGINAL SOUNDTRACK",
+      "role": "DANIEL SCHMID",
+      "description": "Original soundtrack created by Daniel Schmid using AceMusic.",
+      "items": [
+        "Music-driven worlds",
+        "Original project music"
+      ],
+      "note": "External sound effects are credited under Third-party & Licenses."
+    },
+    {
+      "id": "tools",
+      "title": "TOOLS",
+      "subtitle": "Core creation technologies",
+      "icon": "monitor",
+      "description": "The core tools used to create Riff Racers.",
+      "cards": [
+        {
+          "title": "DEFOLD",
+          "body": "Game engine"
+        },
+        {
+          "title": "BLENDER",
+          "body": "3D asset creation"
+        },
+        {
+          "title": "ACEMUSIC",
+          "body": "Music production"
+        }
+      ]
+    },
+    {
+      "id": "licenses",
+      "title": "THIRD-PARTY & LICENSES",
+      "subtitle": "External content and legal notices",
+      "icon": "list",
+      "description": "Select an entry to view its credit and exact license notices.",
+      "note": "Platform runtime notices accompany desktop distributions."
+    },
+    {
+      "id": "thanks",
+      "title": "SPECIAL THANKS",
+      "subtitle": "Acknowledgements",
+      "icon": "heart",
+      "headline": "THANK YOU",
+      "role": "TO THE PLAYERS & TESTERS",
+      "description": "To everyone who tested Riff Racers, shared feedback and helped improve the game.",
+      "note": "Your support helps shape every race."
+    }
+  ],
+  "external": [
+    {
+      "id": "lato",
+      "name": "Lato",
+      "type": "FONT",
+      "usage": "Interface typography",
+      "packs": [
+        "lato-blackitalic",
+        "lato-bold"
+      ]
+    },
+    {
+      "id": "kenney",
+      "name": "Car Kit",
+      "type": "3D ASSET",
+      "usage": "Imported kart model and fallback assets",
+      "packs": [
+        "kenney-car-kit"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "Racing car engine sound loops",
+      "type": "SOUND EFFECTS",
+      "usage": "Kart engine loops",
+      "packs": [
+        "audio-engine"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical Sounds",
+      "type": "SOUND EFFECTS",
+      "usage": "Mechanical, kart and world effects",
+      "packs": [
+        "audio-clank1",
+        "audio-rattle1",
+        "audio-mechanical1"
+      ]
+    },
+    {
+      "id": "impact",
+      "name": "Impact Sounds",
+      "type": "SOUND EFFECTS",
+      "usage": "Kart and impact effects",
+      "packs": [
+        "audio-impact-sounds"
+      ],
+      "notices": [
+        "assets/audio/licenses/kenney-impact.txt"
+      ]
+    },
+    {
+      "id": "ui",
+      "name": "UI Audio",
+      "type": "SOUND EFFECTS",
+      "usage": "Interface sounds",
+      "packs": [
+        "audio-ui-audio"
+      ],
+      "notices": [
+        "assets/audio/licenses/kenney-ui.txt"
+      ]
+    },
+    {
+      "id": "karting",
+      "name": "Karting.flac",
+      "type": "SOUND EFFECTS",
+      "usage": "Kart movement effects",
+      "packs": [
+        "audio-karting"
+      ]
+    },
+    {
+      "id": "crowd",
+      "name": "AF Crowd Cheer Clapping LOOP.wav",
+      "type": "SOUND EFFECTS",
+      "usage": "Crowd ambience",
+      "packs": [
+        "audio-crowd"
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "industrial steam pipes hiss hum.flac",
+      "type": "SOUND EFFECTS",
+      "usage": "World ambience",
+      "packs": [
+        "audio-steam"
+      ]
+    }
+  ],
+  "engine": {
+    "id": "defold",
+    "name": "Defold",
+    "type": "GAME ENGINE",
+    "creator": "Defold Foundation and runtime contributors",
+    "usage": "Game runtime",
+    "license": "Defold License and runtime notices",
+    "sources": [
+      "https://github.com/defold/defold/blob/1.13.2/COMPLYING_WITH_LICENSES.md"
+    ]
+  }
+}

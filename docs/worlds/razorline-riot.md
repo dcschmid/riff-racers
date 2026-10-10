@@ -1,4 +1,4 @@
-# Razorline Riot (Thrash / Speed Metal, 176 BPM) — V2
+# Razorline Riot (Thrash / Speed Metal, 176 BPM) — V2 / Polish 3
 
 Registry id `razorline_riot` · world `metal` · 3 laps · 12-slot grid · spec `tools/asset_import/tracks/razorline_riot.py` (layout, gates, pads,
 hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, animated life, light pools).
@@ -14,6 +14,20 @@ hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, 
 > added three environment depths instead of one, a hero structure for the bridge, machine variety for the core pit, a mixed industrial
 > skyline, calmer crowd clothing and a recoloured, brighter dusk fill. Details: "Polish pass V2.1" below; the new modules are in the kit README.
 
+> **POLISH 3 (2026-10-09).** Not a rebuild: the seven sections, their order, the gates and every number outside the Catwalk Cut stayed. The pass
+> turned the shortcut into a real risk / reward feature with a **risk jump over a machinery pit**, replaced the grandstands and the Knife Alley
+> platform with versions whose crowd is made of individual people, hung chains and ballast blocks in the Core Pit roof, lifted the near-black
+> share of the kit from 26 % to 6 %, and added the review and test tooling for jumps (`cut-probe`, `tests/razorline_cut.lua`). Details: "Polish pass 3" below.
+
+> **ROUND 4 (2026-10-09): PIT LANE.** Not a new section and not a gameplay system: the infrastructure for pit stops. A service lane (the "Underground Riot Service Area") leaves the Riot Finale before
+> the last chicane, loops outside the last corner and runs beside the start straight with six service bays; it is part of START / RIOT ARENA + FINALE. The racing line, every gate, hazard,
+> route, pace band and the Catwalk Cut are unchanged. No speed limit, no stops, no service, no AI use: only the lane, its hooks and its anti-exploit contract. Details: "Pit lane" below.
+
+> **FINAL / FROZEN (ROUND 5, 2026-10-10).** Razorline Riot is the second finished Metal demo track. Layout, the seven sections, the gates, hazards, the Catwalk Cut with its risk jump, the pit lane, the kit, lighting, crowd and skyline are done:
+> from now on the track changes only for a **bug, a collision, AI, performance or gameplay problem, the real pit-stop task (it may extend the pit lane hooks, not rebuild its geometry) or an engine compatibility issue**, and never for taste
+> (no more art passes, no re-laid curves for a second of lap time). What Round 5 found and fixed, the final numbers and what could not be measured are in "Round 5" below; the evidence is in `docs/verification.md`. After any such fix run
+> `./tools/validate`, `./tools/defold cut-probe` / `pit-probe` / `smoke` (and `lap-probe` and `foundation-smoke` if a route, the AI or a gate was touched).
+
 A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD shows the section names briefly when a racer enters them):
 
 | # | Section (HUD name) | Nodes | Length | Peak height | Normal bot | Character |
@@ -22,12 +36,12 @@ A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD show
 | 2 | KNIFE ALLEY | 32-70 | 192 m | 0 | 9 s | six rapid direction changes (r 22-26 m, 14-16 m wide, drift) between riot walls with crowd platforms; chevrons on every flick |
 | 3 | RAZOR BRIDGE | 71-144 | 402 m | 8 m | 16 s | swing north-east, climb to a raised 11-12 m wide steel deck (W-piers every 20 m), a left kink, an S-flick, the 11 m neck under the arches, a right bow, an S-flick and the long descent |
 | 4 | CORE PIT | 145-221 | 401 m | 0 | 17 s | the descent into the pit, a portal, a roof that turns the complex into a tunnel, three hanging-press rows, a left-right squeeze and a closing kink between machine walls |
-| 5 | CATWALK CUT | 222-253 | 154 m | 3 m (route) | 7 s | the safe loop swings out and back in three drifting arcs; the shortcut crosses the infield on a narrow raised catwalk |
-| 6 | DRIFTWALL RING | 254-319 | 313 m | 0 | 12 s | three big fast sweepers (r 96-150 m) along the painted driftwall: flow |
-| 7 | RIOT FINALE | 320-365 | 226 m | 0 | 9 s | a straight, a fast flick, a knife chicane, the last corner and the line |
-| 0 | START GRID | 366-371 | 36 m | 0 | 1 s | grid below the gantry |
+| 5 | CATWALK CUT | 222-254 | 154 m | 3 m (route) | 7 s | the safe loop swings out and back in three drifting arcs; the shortcut crosses the infield on a narrow raised deck and jumps a 22 m gap over a machinery pit |
+| 6 | DRIFTWALL RING | 255-320 | 313 m | 0 | 12 s | three big fast sweepers (r 96-150 m) along the painted driftwall: flow |
+| 7 | RIOT FINALE | 321-366 | 226 m | 0 | 9 s | a straight, a fast flick, a knife chicane, the last corner and the line |
+| 0 | START GRID | 367-372 | 36 m | 0 | 1 s | grid below the gantry |
 
-371 nodes, 1906 m, 24 gates, 52 respawns, 12 spawns; 8 m peak (the bridge), steepest grade 10.2 % (limit 12 %), no overlapping roads and so no
+372 nodes, 1906 m, 24 gates, 53 respawns, 12 spawns; 8 m peak (the bridge), steepest grade 10.2 % (limit 12 %), no overlapping roads and so no
 `crossings`. The road is 11-18 m wide (neck 11 m, start 18 m) with 1.4-3 m shoulders; the barrier line hugs the narrow sections (`SHOULDER`
 in the spec). Palette: asphalt `[.27 .27 .32]`, crimson/white kerbs, plum ground; lighting is a rose-magenta dusk key with violet shade
 (`overlay.lua`).
@@ -39,15 +53,18 @@ two laps, flying lap = lap 2; the pure-Lua harness `tests/track_report.lua` agre
 
 | Profile | Flying lap | Notes |
 | --- | ---: | --- |
-| novice bot | 84.95 s (harness) | 1:25, inside the beginner target of 1:20-1:30 |
-| normal bot | 77.95 s (engine) | 0 recoveries, 0 hazard hits; takes the Catwalk but misses its narrow entry (2 deck failures, no penalty) |
-| expert bot (drift, routes) | 69.47 s (engine) | catwalk 2/2, 0 failures; human laps are not measured (the expert bot is a calibrated bot, not a playtest) |
-| route-only bot | 75.77 s (harness) | the Catwalk saves 2.2 s on the normal bot |
+| novice bot | 85.17 s (engine) | 1:25, inside the beginner target of 1:20-1:30 (V2.1 harness 84.95 s) |
+| normal bot | 78.08 s (engine) | 0 recoveries, 0 hazard hits; this profile never takes a route (V2.1: 77.95 s) |
+| expert bot (drift, routes) | 68.92 s (engine) | catwalk 2/2, 0 failures; human laps are not measured (the expert bot is a calibrated bot, not a playtest) (V2.1: 69.47 s) |
+| route-only bot | 75.43 s (engine) | 2 of 2 jumps cleared; saves 2.65 s on the normal bot (V2.1: 75.77 s harness) |
+
+The Polish 3 numbers are from the real engine in a clean worktree (parked field, flying lap 2 of 2, host load average 11-17, repeated: the route-only lap reproduced to the hundredth).
+The lap is 9 m longer (the safe loop bulges outward, see below) and the shortcut is shorter than before, so the normal and novice laps moved by +0.1 s and +0.2 s, the expert lap by -0.5 s.
 
 The brief's 7-section time budget (10 / 12 / 13 / 15 / 12 / 16 / 12 s of a 90 s lap) is met in order and proportion on the 78 s lap
 (7 / 9 / 16 / 17 / 7 / 12 / 9 s); the bridge is the longest section on purpose (hero moment, kinks and the descent).
 The engine foundation smoke (`./tools/defold foundation-smoke --track razorline_riot --difficulties headliner,legendary_set`) races 8 and 12 AI
-karts for three laps: all finish, 0 recoveries, a finish spread of about 11 s, and 11 of 12 karts take the Catwalk at least once. The five-driver race
+karts for three laps (V2.1: all finish, a finish spread of about 11 s, 11 of 12 karts took the Catwalk; Polish 3: see "Polish pass 3"). The five-driver race
 smoke, `polish-smoke` (Solo traversal and Amplify on the Catwalk) and the keyboard `input-smoke` (start node 12) pass; physical gamepads were not tested. Foundation bands
 (`game/content/foundation/tracks.json`): novice 80-92, normal 72-84, expert 62-74; challenge `breakneck_pace` under 72 s; `record_layout` 2
 parks the old 45 s times (see progression.md).
@@ -67,14 +84,47 @@ Two ramps on the flat start straight (node 21, 66 m after the first grid mark) b
 *perfect landing* (14 Groove and a 9 m/s, 1 s boost). Nothing is fatal; a missed strip only loses the bonus. It gives the race the one jump the shared race
 smoke requires (`jumps > 0`) and a risk/reward choice in the first seconds.
 
-## Shortcut: CATWALK CUT
+## Shortcut: CATWALK CUT (Polish 3: the risk jump)
 
-A 6.6 m wide `bridge` route (`kind = "bridge"`) between the same two mandatory gates as the safe loop (`cut_entry` 221 -> `cut_exit` 253;
-no gate lies between, the validator rejects a gate inside the window). The mouth is flared to 10 m (`entry_width`) and sits on the inside of the
-fork; after 25 m of flat approach the deck climbs 3 m, weaves 1.3 m left and right over three kinks and drops back. Falling off the deck is
-recovered without checkpoint credit; a clean traversal pays the Groove reward `catwalk` (18) once per lap and an exit boost (7 m/s, 0.7 s).
-Route length is 124 m against 154 m of main road, so the saving is real but the line is narrow, raised and weaving. SHORTCUT boards stand on
-the outside of the fork. Respawn point `catwalk_mid` lies on the deck.
+HAUPTROUTE = SAFE, SHORTCUT = FASTER BUT RISKY. At the fork the safe loop (14 m wide, three drifting arcs, neutral light, burner pylons) swings out
+to the infield and back; the shortcut is a 5.8 m wide `bridge` route (`kind = "bridge"`) that runs straight across between the same two mandatory gates
+(`cut_entry` 221 -> `cut_exit` 254; no gate lies between, the validator rejects one). The route is built from the numbers in
+`tools/asset_import/tracks/razorline_cut.py` (`CUT`); the kit modules of `razorline_dress_cut.py` read the same numbers, so retuning the cut moves the deck, the ramp
+and the dressing together.
+
+| s (m along the 123 m chord) | What | Gameplay |
+| --- | --- | --- |
+| 0-12 | the mouth: flared to 9 m (`entry_width`), steel aprons, the SHORTCUT gate over it (`razor-cut-gate`: mast, razor crest, truss arm, lit billboard, hazard under-lights) | the entry gate for the route sits at 10.2 m |
+| 14 / 21 | two small kinks, flush with the road | the technical line |
+| 24-44 | the climb (two modules, 3 m rise) | 15 % grade |
+| 44-52 | the ramp (1.7 m, hydraulic trestles, hazard nose with beacons) | route ramp `cut_kicker`, impulse 9.0 |
+| 52-74 | **THE GAP**, 22 m | a machinery pit under it: slag channel with fire, wrecked conveyors, a collapsed press, a crane gantry with chains, loads and a broken catwalk; its four side walls are collision boxes |
+| 74-87 | the landing platform with a torn rim, painted landing chevrons | the same 5.8 m as the deck |
+| 87-104 | the descent (two modules) back to the road level | 17 % grade |
+| 104-123 | flush with the main road: the merge | barrier openings from `Ctx.corridor_walls` |
+
+**Numbers (measured, real engine, `./tools/defold cut-probe --track razorline_riot`, 13 scenarios, all as expected).** A kart needs about 17 m/s at the lip; the flight is
+1.2-1.3 s and 23-30 m long. 18 m/s lands on the platform, 22 and 25 m/s land in its middle, at the 38 m/s boost cap the kart lands on the descent deck (overshooting is never
+a fall). 10 and 14 m/s fall short into the pit and are recovered (the shared off-road watchdog after 3 s, or the human's recover key); a heading error of 0.12 rad misses the
+5.8 m deck, 0.04 rad is forgiven; a lateral error of 2.5 m at the fork loses the mouth. The route grants **no checkpoint credit** (also after a failed jump and its recovery)
+and pays only once per lap: Groove reward `catwalk` (18) and an exit boost (9 m/s, 1.0 s). `tests/razorline_cut.lua` pins the structure, the speed sweep, the angles, the
+credit and the AI rule in `./tools/validate`.
+
+**Respawn.** A kart that misses the gap lands in the walled pit (no way out but the recover key or the off-road watchdog after 3 s) and returns to the latest respawn point behind its nearest road node (measured with `runtime.respawn` from each route point: a fall into the pit returns to node 229 or 238 on the **safe loop**, a fall at the ramp foot to the last point before the fork, node 219), never on the infield; the route state is cleared and no checkpoint credit is given.
+
+**Route length 136 m against 176 m of safe loop**; the shortcut saves about 3.2 s on the normal bot, more for a driver who holds the line (expert 69.0 s against
+the normal bot's 78.7 s). The safe loop is deliberately comfortable: wide, no jump, no walls close to the line.
+
+**Readability, without UI markers.** The environment explains the choice: from the Core Pit exit the SHORTCUT billboard (orange glyphs on a dark plate, hazard stripes, razor
+crest) stands over the mouth, two SHORTCUT boards stand on the outside of the fork, the deck is dark steel with hot-orange hazard kerbs and a yellow centre line, the light on
+the deck, the ramp, over the pit and on the landing is hot orange (`light_pools`) while the safe loop gets a neutral cool light, and nothing of the usual scenery (chevrons, pylons, walls) stands in the mouth cone
+(`razorline_cut.keep_out`). The ramp and the landing are lit and visible from the climb.
+
+**AI.** Route chances come from the track's `ai_trait` (`shortcut_usage`). The route declares `ai_min_speed` (16 m/s): a bot that arrives slower (traffic, a wall hit) stays on
+the safe loop instead of falling into the pit; one that is fast enough commits and clears the jump. Real engine, `foundation-smoke` (three laps): 8 karts (headliner) all finish with 0 recoveries and every kart takes the route; 12 karts (legendary set) all finish with 1 recovery in the whole race, 11 of 12 take the route
+(finish spread 17 s). Pure-Lua harness, same field: 11 of 12 complete the route at least once, every AI take-off is 24-26 m/s (none falls short), 1 kart lost the 5.8 m deck in traffic. Bots with a larger lateral error at the fork miss the 9 m mouth and drop the attempt without penalty (karts 5 and 10 did so repeatedly): that is the "AI uses the shortcut
+only when it can hold the line" behaviour; no bot attempts the jump with too little speed. `routes.on_deck` accepts a kart that is still in the air over the landing deck
+(a jump ends above the deck it lands on).
 
 ## Art and VFX
 
@@ -86,6 +136,57 @@ gradient and lit skyline layers. Counts on the lap (V2.1): 630 landmarks and 114
 1010 static colliders of the 1400 budget (decorations carry none), 231 of 256 model components (V2: 200; the budget formula is life entries + chunks + 98). Frame time on a real GPU is not measured: only software
 rendering under Xvfb was available. Chevrons only stand on the outside of real bends and point into them; the driftwall carries the
 direction on the outside of the ring.
+
+## Pit lane (Round 4, 2026-10-09)
+
+Source of truth: `tools/asset_import/tracks/razorline_pit.py` (the numbers `PIT` and the centre line), `razorline_pit_data.py` (walls, openings, gate spans, bays, markers, respawns: the `pitlane` block of
+`track.json`), `razorline_dress_pit.py` (the dressing, placed from that data only) and `circuit_features.pit_lane` (the painted floor). Runtime: `game/core/track/pitlane.lua`.
+
+**Layout.** The lane leaves the racing line 90 m before the finale chicane (`entry_node`, finale straight), swings out to the outside of the last corner (a 24 degree left arc, a straight, a
+right arc), runs west of the start straight 26.2 m from its centre line, passes six bays (10 m pitch, `PIT.bays`, 60 m of bays beside the Riot Arena) and merges into the left edge of the start
+straight before the Riot Kicker (`exit_node` 17). 352 m long against 299 m of racing line between the same two nodes (a validator rule requires at least 110 %). 8 m wide (the flared mouth 14 m for its first 16 m),
+a 5.2 m apron in front of the bays, the stop box of each bay 3.8 m x 6 m. The crew sees the track side (stands, crowd, pyro) across the pit wall zone; the pit side has the service area.
+
+| s (m along the lane) | What | Hooks (`pitlane.markers`) |
+| --- | --- | --- |
+| 0 - 16 | the mouth: flared, orange edge lines, painted chevrons, hazard nose pieces where the walls meet the racing barrier | `pit_entry` |
+| 35 | the PIT ENTRY gantry over the lane (lit sign, red triangles, status lamps), the PIT arrow board in the pocket behind it, a PIT LANE board | `pit_speed_start` (35 m) |
+| 35 - 215 | the lane: south run and the loop around the last corner, scaffold crowd towers, banners and masts outside | |
+| 217 - 272 | the bays: counter wall (collision line), crimson / graphite fascia, trusses, numbered signs, crew, carts, tyre stacks; truss spans over the lane; crew platforms in the pocket | `pit_bay_01` ... `pit_bay_06`, `pit_timing` (the finish line crosses the lane here) |
+| 286 - 352 | the PIT EXIT gantry (green), the tail, the merge, nose pieces at the racing barrier | `pit_speed_end` (286 m), `pit_exit` (352 m) |
+
+**Not a route.** A route (shortcut) never straddles a checkpoint gate; a pit lane crosses five of them (22, 23, 24, the finish line and 2). The lane therefore shares the checkpoints: gates 23, 24 and 1 carry a lateral `span`
+(`checkpoints[].span`, metres around the gate node, left negative) that covers the lane (gate 1: 40.7 m to the left, so the finish line continues across the lane and the timing line is painted there); gates 22 and 2 are crossed
+inside the road width, where the lane still overlaps the racing road. `query.crossed` tests the plane against `[gate.lo, gate.hi]`. A lap through the lane credits 22, 23, 24, 1, 2 in order, exactly like the racing line:
+no second finish line, no double count, no missed lap.
+
+**Anti-exploit contract** (`tools/validation/pitlane.py`, `tests/test_pitlane.py`, `tests/razorline_pit.lua`, `./tools/defold pit-probe`):
+- the lane crosses exactly the gates that lie on the racing line between its entry and its exit, once each, in lap order, inside their span (no skipped gate, no early or second finish);
+- it is longer than the racing line it replaces (>= 110 %) and slower by geometry alone: the same pilot at the same speed cap needs 21.8 s between gates 22 and 2 on the lane against 12.9 s on the racing line (loss 8.9 s, the target is 5-10 s; no braking fields, no timers, no speed hacks);
+- a reverse run, a pass without gate 21, a second pass in the same lap and a recovery grant nothing; the road-side pit wall, the counter wall of the bay row and the racing barrier hold a kart that tries to cut between lane and track;
+- the pocket between the racing barrier and the pit wall is not road (`query.surface` offroad): nothing drivable lies between them.
+
+**Surface, walls, recovery.** `query.surface` knows the lane polygon (`pitlane.contains`, with the apron), so the lane is road (grip, the off-track watchdog stays quiet). The walls are collision boxes along the authored
+polylines (`track_geometry.pit_walls`), the lane floor has its own slabs (`pit_road`), and the left racing barrier has openings at the mouth and the tail (`pitlane.openings`, read by `wall_gap`). Recovery:
+`race_manager.recovery_spawn` returns to a **pit respawn** (`pitlane.respawns`, about every 36 m, each tagged with the gate the lane has passed there) when the kart is in the lane and not on the racing asphalt, otherwise to
+the racing respawns as before; never credit, never on the racing line, never behind a wall. The colliders grew from 1010 to 1155 of the 1400 budget.
+
+**AI.** The race AI never turns into the lane (its lane is clamped to the road; the openings are on the barrier, not on the line); `tests/razorline_pit.lua` records zero ticks of a flying lap on lane-only ground.
+The lane is also an AI pit line for later: `pitlane.ai_route` is a route-shaped polyline (`ai_path`, `ai_info`): 12 nodes of racing line with the speed ramping down to the lane's entry speed (a bot is slow before it
+leaves the line; the legacy AI drops a route more than 7 m from its line, so it has to be handed over on the line), the lane, and 6 nodes of departure. `racing.review_route=riot_pit:<metres>` (metres from the lane entry) drives the
+autoplay AI along it, and the lap probe profile `pit:<laps>` (`pit:010` takes the lane on lap 2 only) hands it to the AI at the approach on the chosen laps. Nothing in a race uses it yet.
+
+**Hooks for the pit gameplay task.** `pitlane.markers` (`pit_entry`, `pit_speed_start`, `pit_bay_01` ... `06`, `pit_timing`, `pit_speed_end`, `pit_exit`: position, heading, arclength), `pitlane.bays` (stop position, lane point, service zone, garage footprint),
+`pitlane.points` (the centre line with drivable extents and authored AI speeds), `pitlane.respawns`, `pitlane.walls` / `openings`, `track.pitlane.segments` and `pitlane.locate / contains / progress` in Lua. A pit speed zone is
+`pit_speed_start` -> `pit_speed_end` (arclength 35 -> 286 m, entry gantry to exit gantry); a service trigger is the `zone` box of a bay. No code reads these yet (the probe and the review start are the only users of the lane data besides
+surface and recovery).
+
+**Dressing (the kit is in `assets/blender/metal/README.md`, 29 modules).** Pocket (between the racing barrier and the pit wall): three crew platforms with strategy desks, light masts, a power box and cases. Pit wall: plain, fenced and
+lamp pieces, noses at both ends. Lane: PIT ENTRY / PIT EXIT gantries, the painted floor (white centre dashes, orange chevrons, numbered service boxes, the timing line), overhead trusses with work lamps, bay signs. Apron: crew with a tyre or
+an air wrench, a cart, cases or a tyre stack per bay. Garages: three equipment variants with alternating fascia colours and an end cap. Outside: scaffold crowd towers, banners, masts. Light: warm pools over the bays, red at the mouth, green at the tail.
+The grandstands, speaker towers and pylons of the arena's pit side were removed (the lane footprint is reserved in `layout_props.Placer.free`), the track side keeps its crowd: the asymmetry is the point.
+
+**Evidence** (this tree, real engine under Xvfb, scripted bots; physical gamepads, human laps and GPU frame time are not measured): see "Round 4 evidence" in `docs/verification.md`.
 
 ## Polish pass V2.1 (2026-10-09)
 
@@ -135,11 +236,79 @@ stays, piers, catwalks), `razorline_dress_core.py` (walls, roof rig, hoists, ani
 depths, breakneck, lamp masts, ground patches, skyline). New life assets are registered in `assets/presentation.json`. The kit table is in
 `assets/blender/metal/README.md`; the dusk cubemap comes from `tools/render_audit/skyboxes.py razorline_dusk`.
 
+## Polish pass 3 (2026-10-09)
+
+Goal: bring the lap closer to the *Razorline Riot overview* (the seven areas readable, hero moments, risk / reward) and to the Iron Chorus bar, without a
+rebuild. **Layout fidelity:** the order (arena, knife alley, razor bridge, core pit, shortcut with jump, driftwall ring, finale) and every section outside the Catwalk
+Cut are unchanged: Core Pit nodes 145-221 (400.7 m), the press rows at 187 / 206 / 213, the 24 gates and the pace bands. The lap has one more node (372, the nodes after the cut shift by one; the safe loop of the Catwalk Cut
+bulges outward, `DETOUR` in the spec, so that the elevated part of the shortcut stays 5.7 m clear of the road; its chord and length equal the V2.1 loop). The reference
+image was compared again for every area (silhouette, density, landmarks, height, trackside architecture, crowd, light, hero moment):
+
+| Area | Gap to the reference | Done |
+| --- | --- | --- |
+| Riot Arena | crowd read as dark blocks from the chase camera | grandstands rebuilt (`riot-stand-e/-f/-g`): 6 tiers of 13 individual fans each in 14 poses, 8 hair / headwear styles, band tees, flags, phones, flares; braced rear, floodlight masts, speakers, LED valance on the roofed one |
+| Knife Alley | single crowd row on the platforms | `riot-alley-stand`: two rows of fans, scaffold with floodlights, speaker stacks and a skull billboard |
+| Razor Bridge | good (portals, arches, stays, parapet trusses); the pier / arch were near-black | piers, arches, banners re-lit (material pass); under-deck and side views checked (`racing.showcase` 5 / 6) |
+| Core Pit | hanging machinery missing (the reference shows heavy blocks on chains) | `razor-core-chains`: two ballast blocks on chain bridles and a curtain of hooks under the roof rig on every second roof module; the walls, roof and portal re-lit |
+| Shortcut | a plain 6.6 m catwalk with three kinks, no jump | the risk jump over a machinery pit with fire (see "Shortcut" above): gate, aprons, climb, ramp, pit, crane, landing, descent |
+| Driftwall Ring / Finale | good; the driftwall black panels | driftwalls re-lit, lamp masts and stands as before |
+| Skyline | mixed after V2.1 | unchanged (halls, silos, stacks, masts, cranes, stage towers, a few gothic towers); the near-black gothic tower and crane were re-lit |
+
+**Material pass.** Near-black vertices of the Razorline kit fell from 26 % to 4 % (kit README). The darkest modules were re-exported with their blackest colours lifted to dark
+anthracite / warm brown / plum (floor 0.12, strength 0.5, emissive untouched, geometry unchanged); chevrons and tyres keep their black for contrast. Red stays the accent.
+
+**Colour correction.** The first Polish 3 export had a colour-space bug (bmesh colour layers are sRGB bytes, the exporter decodes them to linear: everything came out about three times too dark), which made the surroundings look emptier than V2.1: dark grandstand skeletons, a dull crowd, a navy shortcut. All twelve modules were re-encoded and re-exported (kit README, "Colour pitfall"); the terraces are warm sand again and the crowd wardrobe is bright. Compared old against new from the same chase-camera and overview positions, the stands, the crowd and the roofs now read brighter than in V2.1.
+
+**Light.** Hazard light on the shortcut (hot orange pools at the gate, the ramp, over the pit and on the landing), neutral cool light on the safe loop; the grandstand rules follow the renamed stands.
+
+**New kit (12 modules).** `razor-cut-gate / -ramp / -climb / -landing / -pit / -crane / -apron`, `razor-core-chains`, `riot-stand-e / -f / -g`, `riot-alley-stand`
+(measurements in the kit README). Removed: `riot-stand-c`, `riot-stand-d`, `riot-stand-small`, `riot-alley-wall` (superseded; nothing references them).
+
+**Tooling.** `./tools/defold cut-probe --track razorline_riot` (13 jump scenarios in the real engine, expectations in `tools/validation/cut_probe.py`),
+`tests/razorline_cut.lua` (in `./tools/validate`), `racing.review_route=<route>:<metres>` and `capture.py --route name=route:metres[:speed[:delay]]` to review any shortcut deck,
+`ai_min_speed` on a route (`game/core/ai/driver.lua`).
+
+## Round 5: final polish, validation and freeze (2026-10-10)
+
+Not a rebuild and not a new feature. The V2.1 / Polish 3 / pit-lane state was audited in the real engine (chase camera at 60 nodes, five side / below / overview views, the
+whole shortcut, every pit-lane station), then only what the audit proved weak was fixed. Everything else stayed.
+
+| Finding | Evidence | Fix |
+| --- | --- | --- |
+| **The Catwalk Cut was announced to every kart that merely drove the safe loop.** The mouth is flared (9 m) and its first 14 m lie on the main road, so each bot on the loop crossed the entry gate, got a shortcut attempt in the telemetry and 1 s later a `deck` failure (16 failures in each of the two foundation races). The same `special_route_enter` / `special_route_failed` events drive the `solo_entry` cue and the solo music hook in `core/audio/feedback.lua`, so a human who drives the loop would have triggered them too (not listened to, read from the code). | `foundation-smoke` logs `FOUNDATION_ROUTE_FAILED ... reason=deck` at x = 451.5, z = 204.5 (5 m from the route axis) for 7-8 karts per lap. | `CUT['confirm_gate'] = 3` in `razorline_cut.py`: a route with `confirm_gate` keeps a *pending* entry (no event, no route state, no cue) until the kart crosses that route gate on the narrow deck (the second kink, 14 m along the chord); leaving the deck first drops it silently. `routes.step` only; routes without the key behave as before. After: 0 route failures in both races; 27 of 27 attempts completed in the 12-kart race. |
+| Pit-lane floor flickered at the mouth, the merge and the apron edge (z-fighting). | Zoomed captures of `pit00`, `pit335`. The lane slabs share the top (y = 0) with the racing road (collision contract), so the painted floor was coplanar with the road where they overlap. | `circuit_features.PIT_LIFT` = 25 mm: the painted lane floor stands above the road (visual only, no collision change). Re-captured: clean. |
+| `cut-probe` failed 4 of 13 on a label (`failed:recovery`). | Round 4 evidence; `runtime.respawn` now reports `failed:recovery`. | The expectation accepts `failed:recovery` (a lost kart is still a recovered failed jump). No physics value changed. |
+| The cost of a deliberate fall was only argued, not measured; the pit-lane gate contract only tested by pilots. | - | `cut-probe` timed scenarios, `tests/razorline_exploit.lua`, `cut_gamepad_probe.py` (below). |
+
+**What stayed untouched because the audit found nothing:** layout, gates, hazards, pads, collision, pace bands, the arena, Knife Alley, the bridge (silhouette, arches, stays, parapets, under-deck views),
+the Core Pit (roof rig, presses, chains, telegraph lamps, readable floor), the shortcut gate / ramp / pit / crane / landing, the ring, the finale, the pit lane's dressing and the crowd (individual people, 14 poses).
+No sight of a primitive cube, a floating object or an unfinished transition in the chase camera, the below views of the bridge and the ramp, or the overviews.
+
+**Shortcut, measured** (`./tools/defold cut-probe --track razorline_riot`, real engine, 17 scenarios, all as expected): the same start 36 m before the mouth until the next mandatory gate is credited:
+safe loop **9.43 s**, clean jump **7.27 s** (gain 2.16 s, the contract is 1-6 s), a deliberate fall at 10 m/s recovered at once **13.90 s** (loss 4.47 s), at 14 m/s **11.70 s** (loss 2.27 s): falling on purpose is
+never faster than the safe loop. 18 / 22 / 25 m/s and a boosted 25 m/s land, 10 and 14 m/s do not, a heading error of 0.12 rad misses, 0.04 rad is forgiven; the deck, the ramp and the platform are `road` for the whole run
+(`deck_offroad` = 0 on every completed run). A kart that falls short is `offroad` in the walled pit (the watchdog and the recover key apply) and returns to the safe loop without credit.
+**Controller** (`cut_gamepad_probe.py`, uinput virtual Xbox pad, the game's own deadzone and curve): Knife Alley without and with the drift button and with an imprecise-stick weave, the shortcut entry and
+the jump at 22 m/s, with and without a weave of 0.05: all 5 pass (0 walls, 0 recoveries, the jump lands with an impact of 10.4). The pit lane passes the same way (`pit-gamepad-probe`, 21.4 s through the lane).
+**Pit lane anti-exploit, gate level** (`tests/razorline_exploit.lua`, 37 assertions, mutation-checked): forward / backward / back-and-forth passes of the finish line, the gates 23 and 24 and the span edges in the lane
+and on the road count once; outside the span nothing counts; lane and road mixed at the line count one lap; a finished racer cannot finish again. Engine side: `pit-probe` 10 of 10 (lane 21.83 s against 12.90 s on the racing line, loss 8.93 s).
+
+**Pace (final, real engine, parked field, flying lap):** normal 78.26 s, novice 85.63 s, expert 72.18 s (3 of 3 shortcuts), route-only 75.71 s, a lap that takes the lane 83.95 s (against 78.28 s the same lap: +5.7 s; both laps
+of `pit:010` together +7.4 s). Inside the 1:00-1:30 band and in the 1:10-1:20 target for a normal driver. Pure-Lua pace bands unchanged (85.6 / 78.3 / 72.2).
+**AI (real engine, `foundation-smoke`):** 8 karts (headliner, 5 laps) and 12 karts (legendary set, 7 laps) all finish, 0 recoveries, 0 hard resets, 0 route failures, 0 ticks on lane-only ground; in the 12-kart race 27 of 27 shortcut
+attempts completed and 46 of 46 jumps landed, in the 8-kart race the bots (shortcut competence 0.57) stay on the safe loop. Stability over show: nothing was tuned for the AI.
+**Performance (software rasterizer, Xvfb, not a GPU result):** engine profile of the review nodes of all eight areas (3.4-4.8 ms simulation, 50-116 draw calls, 196 model components, 1.8 M triangles, 1.0 GB, nothing near a budget):
+the arena, the core pit and the pit lane are the busiest (94 / 110 / 116 draw calls), Iron Chorus has 74 at its review node. A hardware measurement was tried on the desktop session (`render_audit/benchmark.py`, Vulkan and OpenGL on the Radeon 780M)
+and returned 1 frame per second for every scene including Iron Chorus: the session was idle / screen-blanked and vsync-throttled, so it is **not a measurement**. Nothing was reduced.
+
+**Freeze.** See the banner at the top. After this pass the track changes only for a bug, a collision / AI / performance / gameplay problem, the real pit-stop task or an engine compatibility issue, never for taste.
+
 ## AI
 
 Route chances come from the track's `ai_trait` (`shortcut_usage`); hazard dodging uses the shared `hazard_lane`. Normal and novice bots enter
 the Catwalk mouth but rarely hold it (their lateral error at the fork exceeds the 3.3 m half-width of the deck and the attempt is dropped without
-penalty); expert and route bots complete it. No Razorline-specific code exists in the AI or the runtime.
+penalty); expert and route bots complete it. No Razorline-specific code exists in the AI or the runtime. (Round 5: the entry of the route is only announced at `confirm_gate`, so the bots that decline the
+shortcut no longer produce the attempt and the `deck` failure described above; the numbers in the earlier text were measured with the older entry rule.)
 
 ## Audio
 

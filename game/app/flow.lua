@@ -128,7 +128,7 @@ function M.command(self,command)
     elseif command=="retry" then
         if state.launch.tour and state.results_final then return end
         if require("game.core.progression.profile").pending then preferences.save(state.settings) end
-        require("game.app.race_options").refresh();state.result=nil
+        require("game.app.race_options").refresh(true);state.result=nil
           if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=1,mode=0}) end
           require("game.core.audio.session").pause(false)
           devices.clear();msg.post(self.race_url,"shell_control",{command="retry"});M.enter(self,"RACE")

@@ -239,6 +239,105 @@ the unrelated working-tree changes of another session (Garage UI) could not infl
 - Not verified: a human lap, camera comfort at the new bridge portals, a physical gamepad (the keyboard and the virtual-gamepad menu probes ran; no gamepad drove a lap),
   GPU frame time, audio (`audio-smoke` was not rerun: no sound ids or ambience zones changed), Windows. Crowd readability is judged from captures, not tested with players.
 
+## Razorline Riot Round 4: pit lane (2026-10-09)
+
+Pit lane infrastructure (see `worlds/razorline-riot.md`, "Pit lane"). Evidence on this Linux host under Xvfb/llvmpipe (software rendering), scripted bots, a virtual uinput gamepad and a virtual keyboard, never a human
+hand or a physical controller. The tree also carries another session's uncommitted AI, UI and credits work (see the cut-probe note below); the engine probes below ran sequentially on a quiet host, after the last asset rebuild.
+
+- `./tools/validate`: PASS (305 Lua files, 134 Python tests, both Lua bundles incl. the registry-wide `tests/tracks.lua` 1186 assertions over five tracks, the new `tests/razorline_pit.lua` 77 assertions and the new
+  `tests/test_pitlane.py` 10 negative / positive validator cases). Mutating the data makes the tests fail as intended (a gate span removed: "credits gates ..."; a span shrunk to the road: gate 1 not credited).
+  The shared builder files changed (`build.py`, `generate.py`, `circuit_features.py`, `track_geometry.py`), so every track's build manifest was stale: the other four tracks were rebuilt
+  (`./tools/assets build --track iron_chorus --track cathedral_of_ash --track machine_reign --track frostfire_run`); their chunk meshes came out **bit-identical in content** (positions, normals, colours, indices of
+  all 47 changed GLBs equal the committed ones; only the container bytes differed), so their committed GLB bytes were restored and only their `build-manifest.json` files changed.
+- `./tools/defold build`, `smoke --track razorline_riot` (five drivers, three valid laps, 0 script/resource errors), `input-smoke` (keyboard), `polish-smoke`: PASS. Model budget 128 life entries + 19 chunks + 98 = 245 of 256 components
+  (the removed pit-side arena pylons freed six animated flames).
+- **Pit probe, real engine, 10 scenarios** (`./tools/defold pit-probe --track razorline_riot`, each expectation in `tools/validation/pit_probe.py`), all PASS: the lane lap credits gates 22-23-24-1-2 exactly once with one lap, 0 recoveries and 0 wall
+  contacts (22 m/s and 14 m/s, and with a steering weave imitating an imprecise analog stick); the racing line credits the same gates; a late-braking pass of the entry at 26 m/s on the racing line touches nothing; the lane driven backwards
+  credits nothing; a kart aimed across the road-side pit wall into the pocket, into the counter wall of the bay row, or straight on out of the last corner is stopped by the wall (and ends in the lane / on the road, without credit); a crash in the lane
+  followed by the recover key returns to the lane without credit. **The lane is slower by geometry alone:** the same pilot at the same speed cap needs 21.83 s between gates 22 and 2 on the lane against 12.90 s on the racing line (loss 8.93 s;
+  the brief's rough target is 5-10 s); no braking fields, timers or speed hacks.
+- **Controller probe** (`./tools/defold pit-gamepad-probe`): a uinput virtual Xbox pad is the only input (Defold's real joystick driver and the game's own deadzone / curve); a Python pilot drives the racing line to the entry, the whole lane and the racing line after the exit
+  with left-stick X and the two triggers at about 25 Hz: PASS (gates 22-23-24-1-2 credited once, 1 lap, 0 recoveries, 0 wall contacts, 21.4 s through the lane). This is a virtual pad, not a physical controller or a human hand.
+- Lap probes (engine, parked field, three laps, normal wall time 223-262 s each): normal 78.26 s (laps 79.35 / 78.28 / 78.23, unchanged by the lane: the baseline in the Polish 3 notes is 78.08 s), expert 72.18 s, catwalk route-only 75.71 s (3/3 completions),
+  and the AI on the pit line: `pit:010` (lane on lap 2 only) laps 79.35 / 83.95 / 80.03 s, `pit:111` (lane on every lap) 85.02 / 85.70 / 85.70 s, 0 recoveries, 0 hazard hits, three laps counted and finished. Lap 2 of `pit:010` ends on the timing line inside the lane,
+  so the lane's tail (after the line) is part of lap 3: both laps together cost +7.4 s against the racing line. The expert figure is **not** a regression of this work: the pure-Lua pace printed by the very first `./tools/validate` run of the session, before any change, was already expert 72.2 s
+  (the tree has another session's uncommitted AI changes; the Polish 3 note's 68.92 s predates them).
+- AI separation: `tests/razorline_pit.lua` records 0 ticks of a flying lap on lane-only ground; `./tools/defold foundation-smoke --difficulties headliner,legendary_set` (8 and 12 AI karts, three laps, real engine): both PASS and a new counter in `game/main/foundation_probe.lua` (now an assertion) records **0 ticks of any AI kart on lane-only ground** in both races: the AI never turned into the lane.
+- Visual review (`tools/render_audit/capture.py`, chase camera and `racing.showcase` 7 overviews, 30 captures in five rounds): blockout (collision and floor only), the first dressing, the polish round, and two final rounds. Rounds fixed: the entry board stood behind the ring's
+  driftwall (moved into the pit wall pocket behind the fork, past the gantry's pylon), the painted bay numbers read mirrored (the engine shows data-right on screen-left), a crew platform overlapped the start gantry's speaker tower (moved clear), the lane floor had no
+  guidance (centre dashes, numbered service boxes, chevrons), the south run was an empty field (scaffold crowd towers, banners, masts), the crew figures were blocks (rounded limbs, pads, helmets, headsets), the garages had flat roofs and plain backs (roof furniture, ribs, louvres, door, pipe), a sign had overlapping text.
+- Geometry: 1.802 M triangles in 14 node chunks plus ground and four far quadrants (the Polish 3 note: 1.794 M, net +0.4 %: the 167 placed pit modules add about 177,000 triangles, the lane footprint removed the arena's pit-side stands and pylons, about 170,000);
+  the largest chunk is now `c14_finale` with 284 k (it was about 167 k before the lane; the arena chunk is 268 k). 785 landmarks (167 pit); 1155 static colliders of the 1400 budget (+145: pit walls, floor slabs, four gantry boxes).
+- **Software-render frame time (CPU rasterizer under Xvfb, one autoplay kart for 15 s per run, `racing.benchmark=1`, 1280x720, two runs, median of medians; not a GPU result, noise up to 25 %, no A/B against a pre-lane build because the
+  Polish 3 state exists only in the working tree):** pit mouth and south run 128 ms, pit bays and tail 117 ms, start straight / arena 106 ms, knife alley 115 ms, razor bridge 149 ms, core pit 108 ms, riot finale 152 ms. Driving the pit lane lies in the same band as the other busy
+  parts of the lap and is not the heaviest. The measured cost of the lane is geometry, not draw calls: the dressing is baked into the existing node chunks (no new model component), and the net triangle count is +0.4 % against the Polish 3 note. Frame time on a real GPU is **not measured**; nothing was reduced
+  because nothing was measured to be too slow there. First things to check on a GPU: chunk `c14_finale` (284 k triangles, start straight with the garage row) and the arena chunk (268 k).
+- **`cut-probe` (existing Catwalk Cut jump probe): 9 of 13 pass, 4 fail on a label, not on physics, and not because of the pit lane.** `slow`, `too_slow`, `offset_l` and `offset_r` end with the outcome `failed:recovery` where `tools/validation/cut_probe.py` expects `failed:deck` or `recovery`.
+  Cause: an uncommitted edit of `game/main/runtime.lua` from another session (`runtime.respawn` now emits `special_route_failed{reason="recovery"}`; it is not in HEAD). Proof: with that single line neutralised, the same four scenarios pass with identical numbers
+  (take-off 10.1 / 14.0 m/s, landing, air time, impact, end position and wall counts equal to the failing run) and only the label changes to `recovery`. The line was restored afterwards; `cut_probe.py` was not changed (it belongs to that change: its expectation should also accept `failed:recovery`).
+
+
+- Not verified: a human lap through the lane, camera comfort in the narrow part from a human hand, a physical gamepad, GPU frame time, audio (no lane-specific audio exists), Windows / HTML5, split-screen co-op in the lane (the lane is 8 m wide, four karts fit abreast, but no co-op race was driven through it).
+
+## Razorline Riot Round 5: final polish, validation and freeze (2026-10-10)
+
+Audit, two fixes, new probes and the freeze (see `worlds/razorline-riot.md`, "Round 5"). Evidence on this Linux host under Xvfb/llvmpipe, scripted bots and a uinput virtual gamepad, never a human hand or a physical controller.
+The tree also carries other sessions' uncommitted AI, UI and credits work; every number below is from the whole working tree.
+
+- **Audit** (`tools/render_audit/capture.py`, chase camera at 60 review nodes over all seven sections, the pit lane from entry to exit, every stage of the shortcut by `--route`, `racing.showcase` 5 / 6 / 7 from the side, from below and from above): no placeholder, no floating or
+  clipping object, no unfinished transition. Two real defects: the shortcut mouth announcing the route to every kart on the safe loop (found in `foundation-smoke`, not on a picture) and the pit-lane floor z-fighting with the road. Both fixed (below).
+- `./tools/validate`: PASS (13 min; 134 Python tests, `tests/tracks.lua` 1186 assertions over five tracks, `tests/razorline_cut.lua` 71 (was 49; adds the safe-loop and entry assertions, mutation-checked: removing `confirm_gate` fails it), `tests/razorline_pit.lua` 77,
+  the new `tests/razorline_exploit.lua` 37 (mutation-checked: a bidirectional gate crossing fails it), `tests/iron_chorus.lua` 552). Razorline pace bands 85.6 / 78.3 / 72.2.
+- Shared modules: `circuit_features.py` is hashed into every track manifest, so the four other tracks were rebuilt headless; all 47 changed GLBs have identical positions, normals, colours and indices to the committed ones (checked with a GLB reader, only the material's
+  `roughnessFactor` 0.5 / 0.65 differs, a headless-Blender default) and their committed bytes were restored: only the five `build-manifest.json` files changed. Iron Chorus' meshes are untouched.
+- Clean build: `./tools/defold build --output build/clean-r5` (an isolated QA archive, built from nothing): PASS, and the final probes ran against that archive.
+- **Final probes, real engine, clean archive:** `cut-probe` 17 of 17 (adds the timed scenarios: safe loop 9.43 s, clean jump 7.27 s, a deliberate fall 13.90 s / 11.70 s), `pit-probe` 10 of 10, `smoke --track razorline_riot` (five drivers, three valid laps), `input-smoke` (keyboard),
+  `polish-smoke`, `coop-smoke` (its five-track tour included; it passes with the lane and the shortcut in place, but no co-op race was driven through the lane or the jump). Before the last rebuild, on the same code: lap probes (normal 78.26 s, novice 85.63 s, expert 72.18 s with 3 of 3 shortcuts, route-only 75.71 s, `pit:010` laps 79.35 / 83.95 / 80.03 s, no recovery, no hazard hit),
+  `pit-gamepad-probe` (21.38 s through the lane, 0 walls), `cut_gamepad_probe.py` 5 of 5 (Knife Alley plain / drift / imprecise stick, the jump plain / imprecise stick: 0 walls, 0 recoveries, `deck_offroad` 0), `foundation-smoke` (8 karts headliner, 5 laps, and 12 karts legendary set, 7 laps: all finish,
+  0 recoveries, 0 hard resets, **0 route failures** (16 before the fix, in each race), 0 ticks on lane-only ground, 27 of 27 shortcut attempts completed and 46 of 46 jumps landed in the 12-kart race, finish spreads 25 s and 28 s with no straggler).
+- Iron Chorus (frozen, shared runtime path `routes.step` changed): `smoke` on the clean archive PASS (five drivers, three valid laps), `tests/iron_chorus.lua` 552 assertions in `./tools/validate`.
+- Pure-Lua check of the fix over ten fields (seeds 731 and 17, five difficulties): route failures 0 in all, attempts and completions only where the bots' shortcut competence allows (warm-up and opening act: none, legendary set: 7 of 36 opportunities per race, all completed).
+- **Profile (software rasterizer; `racing.profile_dump=1` at the review node of each area, median of four dumps):** simulation 3.4-4.8 ms, draw calls 50 (finale) - 116 (pit), 196 model components, 1.8 M triangles in 14 node chunks plus ground and four far quadrants, 1155 colliders of 1400,
+  about 1.0 GB; Iron Chorus at its review node: 3.3 ms, 74 draw calls, 810 MB. Software frame times (50-102 ms against 53 ms at Iron Chorus' node) are not a GPU result.
+- **Not measured:** GPU frame time (`benchmark.py` on the desktop session, Vulkan and OpenGL, reported 1 fps for every scene including Iron Chorus: an idle / vsync-throttled session; discarded), a physical gamepad, a human lap or jump, camera comfort from a human hand, audio, Windows / HTML5.
+
+## Razorline Riot Polish 3 (2026-10-09)
+
+Shortcut with a risk jump, new crowd and grandstands, Core Pit chains, material lift (see `worlds/razorline-riot.md`, "Shortcut: CATWALK CUT" and "Polish pass 3"). Evidence on this Linux
+host under Xvfb/llvmpipe (software rendering), bots and a virtual keyboard, never a human. The final chain ran in a clean `git worktree` of `HEAD` plus only the Razorline Polish 3 files
+(another session had uncommitted AI, UI and credits work in the main tree; its files were not part of the evidence). The host load average was 11-17 from other processes.
+
+- `./tools/validate`: PASS (138 Python tests incl. the new route-ramp validator cases; registry-wide `tests/tracks.lua` 1186 assertions, Razorline pace bands 85.2 / 78.1 / 68.9; the new
+  `tests/razorline_cut.lua`: 49 route structure, jump, speed, angle, checkpoint-credit and AI assertions). Model budget: 134 life entries + 19 chunks + 98 = 251 of 256 components.
+- `./tools/assets build --track razorline_riot` (headless Flatpak Blender, rebuild only), `./tools/defold build`: PASS. The twelve new modules and the re-lit V2 / V2.1 modules were modelled / re-exported
+  in the live Blender session through the MCP (no generator scripts); validated by `./tools/validate` (licence registry, build manifest, GLB geometry freshness).
+- Real-engine jump trials, `./tools/defold cut-probe --track razorline_riot` (13 scenarios, each expectation in `tools/validation/cut_probe.py`): 10 and 14 m/s fall short into the pit and
+  are recovered; 18, 22, 25 m/s and a boosted 25 m/s clear the gap (flight 1.2-1.3 s, landing impact 10.4-11.5, no wall contact on a completed route); a heading error of 0.12 rad misses the deck
+  (`failed:deck`), 0.04 rad and a late steer input are forgiven; a lateral error of 2.5 m at the fork loses the mouth. All 13 PASS.
+- `smoke --track razorline_riot` (five drivers, three valid laps, `WORLD_LIFE_READY 134 visuals`, 0 script/resource errors), `input-smoke` (keyboard), `polish-smoke` (Solo traversal incl. the jump,
+  paid Amplify; its Groove expectation now adds the AIRTIME reward of a route ramp), `foundation-smoke --difficulties headliner,legendary_set` (8 and 12 AI karts, three laps; 8/8 and 11/12 take the shortcut,
+  1 recovery in the 12-kart race) PASS.
+- Lap probes (engine, parked field, flying lap 2 of 2): novice 85.17 s, normal 78.08 s, expert 68.92 s (catwalk 2/0), route-only 75.43 s (2/0; reproduced to the hundredth in a repeat run). One earlier
+  route-bot run reported flying laps of 54.9 / 56.1 s with one recovery and no route entry, about 20 s faster than every other run, which would mean a skipped stretch. It took **788 s wall
+  clock** for the lap against 150-210 s for every other profile and rerun (another session was running its own probes on the host), and it did not reproduce in three reruns (75.43 s each time; the
+  pure-Lua harness gives 76.85 / 75.60 s with all 24 gates credited in order, and the `LAP_PROBE_GATE` lines of a rerun show every gate of the lap in order). The most likely cause is
+  tunnelling through a thin barrier at a very low frame rate (the headless probes allow up to 8 fixed steps, about 3 m at 25 m/s, between contact checks); that is a property of the software-render probe on
+  an overloaded host and was not proven here. Rule for these numbers: a lap probe counts only with a normal wall time. `lap-probe` now prints one `LAP_PROBE_GATE` line per credited gate so a skipped stretch shows up at once.
+- Visual review (`tools/render_audit/capture.py --track razorline_riot --node ...` / `--route name=route:metres`, chase camera, plus `racing.showcase` 5 / 6 / 7 from the side, from below and from above):
+  arena, alley (three views), bridge (three), the descent, core pit (four), the fork, every stage of the shortcut (mouth, climb, ramp, flight, landing, descent, from above, from the side, from below), the ring (two),
+  the finale (two) and the grid, in four rounds. Rounds fixed: the first shortcut had no gate, aprons or clear mouth (SHORTCUT gate, steel aprons, a keep-out cone for chevrons, pylons and Core Pit walls),
+  the loop hid the deck from the road (the loop bulges outward), the ramp and climb floated (trestles), the landing was a plain slab (torn rim), the crowd read as confetti (weighted wardrobe), the V2.1
+  kit was near-black (material lift: 26 % to 4 % near-black vertices), the Core Pit had no hanging machinery (chain rigs), the gate mast stood on the barrier (moved 11.5 m out).
+- Colour fix after user feedback ("the surroundings look emptier than before"): measured, the new stands had 95 % near-black metal against 22 % in V2.1 and a paint brightness of 0.31 against 0.57. Cause: bmesh colour layers are sRGB bytes decoded by the exporter (kit README, "Colour pitfall"). All 12 new modules were re-encoded and re-exported, terraces made warm sand and the crowd wardrobe brightened; old / new were captured from identical chase-camera and overview positions (arena, alley, ring, finale, fork, shortcut) and the new build now reads brighter than V2.1. Only colours changed: geometry, collision and every probe result above are unaffected; a game build and 4 capture runs loaded the new GLBs without errors.
+- Geometry: 1.794 M triangles in 14 node chunks plus ground and four far quadrants (V2.1: 1.541 M, +16 %); 641 landmarks (V2.1: 630), 134 life entries (V2.1: 114); 1043 static colliders of the 1400
+  budget (V2.1: 1029; +14: the four pit wall boxes, the route ramp and the extra route deck segments).
+- **Software-render frame time (CPU rasterizer under load, not a GPU result):** A/B against the V2.1 build at nine fixed review nodes (`racing.benchmark=1`, 1280x720, two repetitions, median of medians):
+  node 8 +20 %, 24 +3 %, 56 +3 %, 108 +33 %, 190 -3 %, 296 +7 %, 358 +13 %, the two jump views (route 40 / 70) -12 % / -9 %. The numbers are noisy (repetitions of the same node differ by up to 25 %), the
+  trend follows the +16 % triangles and the denser crowd (stand-e/-f carry 14 k triangles against 11 k). Frame time on a real GPU is **not measured**; nothing was reduced because nothing was measured
+  to be too slow there. First things to check on a GPU: the arena start straight (stands e / f, 29 + 27 instances) and the bridge (node 108).
+- Not verified: a human lap or a human jump, camera comfort over the ramp and the landing from a human hand, a physical gamepad, GPU frame time, audio, Windows. Crowd readability and the "does the shortcut read at
+  a glance" question are judged from captures, not tested with players.
+
 ## World life and starter roster (2026-10-02)
 
 See `docs/iron-chorus-world-life.md` for the implemented sky/background, ambient motion,

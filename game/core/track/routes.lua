@@ -29,9 +29,18 @@ local function on_deck(r,k,wide)
         if distance<best then best,deck,leg=distance,a.y+(b.y-a.y)*u,i end
     end
     -- Airborne leg of a drop route (no deck): the kart only has to stay near the line.
-    if r.points[leg].air then return best<=(r.width/2+3)^2 end
+    if r.points[leg].air then return best<=(r.width/2+3)^2,leg end
     local half=((wide and r.entry_width) or r.width)/2+.3
-    return best<=half^2 and k.y>=deck-.35 and k.y<=deck+2
+    -- A kart still in the air (the end of a jump over a gap) may be higher than the deck it is about to land on.
+    return best<=half^2 and k.y>=deck-.35 and (k.y<=deck+2 or not k.grounded),leg
+end
+M.on_deck=on_deck
+-- A validated lower deck is road; terrain underneath an air leg is still a fall.
+function M.grounded_on_deck(k,state)
+    local r=state and state.active
+    if not r or not k.grounded then return false end
+    local valid,leg=on_deck(r,k)
+    return valid and not r.points[leg].air
 end
 -- Pit Dive style corridors: a hard wall hit while on the route costs speed and forfeits the route.
 function M.bind(session)
@@ -54,7 +63,23 @@ function M.step(session,id,ax,az,dt)
     local k,d=session.karts[id],session.race.drivers[id]
     local state=session.routes[id]
     state.done=state.done or {}
-    if d.finished then state.active=nil; return end
+    if d.finished then state.active,state.pending=nil,nil; return end
+    -- A route with `confirm_gate` (Razorline's Catwalk Cut) shares its first metres with the main road: a kart on the safe loop crosses the flared
+    -- mouth too. Such a mouth is pending and silent (no event, no route state) until the kart has crossed that gate on the narrow deck; leaving
+    -- the deck before that drops it without a trace. Routes without the key announce the entry at the mouth as before.
+    if state.pending then
+        local r=state.pending
+        state.time=state.time+dt
+        if state.time>r.timeout or d.next_gate~=r.entry_gate or not on_deck(r,k,state.time<(r.entry_grace or 1.0)) then state.pending=nil
+        elseif query.crossed(r.gates[state.next],ax,az,k.x,k.z) then
+            state.next=state.next+1
+            if state.next>r.confirm_gate then
+                state.pending,state.active=nil,r
+                events.emit(session.bus,"special_route_enter",{driver_id=id,route_id=r.id})
+            end
+        end
+        return
+    end
     if state.active then
         local r=state.active
         state.time=state.time+dt
@@ -79,9 +104,29 @@ function M.step(session,id,ax,az,dt)
     for _,r in ipairs(session.track.shortcuts or {}) do
         if d.next_gate==r.entry_gate and state.done[r.id]~=d.laps
             and query.crossed(r.gates[1],ax,az,k.x,k.z) and on_deck(r,k,true) then
-            state.active,state.next,state.time=r,2,0
-            events.emit(session.bus,"special_route_enter",{driver_id=id,route_id=r.id})
+            state.next,state.time=2,0
+            if r.confirm_gate then state.pending=r
+            else
+                state.active=r
+                events.emit(session.bus,"special_route_enter",{driver_id=id,route_id=r.id})
+            end
         end
     end
+end
+-- Map an active alternate corridor to the main route's distance, without granting gates.
+function M.distance(track,k,state)
+    local r=state and state.active;if not r then return end
+    local best,along,total=math.huge,0,0
+    for i=1,#r.points-1 do
+        local a,b=r.points[i],r.points[i+1];local dx,dz=b.x-a.x,b.z-a.z
+        local length=math.sqrt(dx*dx+dz*dz)
+        local u=util.clamp(((k.x-a.x)*dx+(k.z-a.z)*dz)/(length*length),0,1)
+        local distance=(k.x-a.x-dx*u)^2+(k.z-a.z-dz*u)^2
+        if distance<best then best,along=distance,total+u*length end
+        total=total+length
+    end
+    local start=track.points[r.node].distance
+    local span=(track.points[r.exit_node].distance-start)%track.length
+    return (start+span*along/math.max(total,1))%track.length
 end
 return M

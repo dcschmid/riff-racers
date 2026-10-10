@@ -2,7 +2,7 @@
 """Native local co-op journey: real Linux input, Bullet world, cameras, UI and save.
 Finishes are opt-in checkpoint fixtures, not claims of human-driven timed laps.
 """
-import os,re,time
+import ctypes,os,re,time
 from pathlib import Path
 import menu_probe as fixture
 from virtual_gamepad import Gamepad
@@ -25,14 +25,53 @@ def button(pad,code=304,binding='pad_confirm'):
     else:raise RuntimeError('No controller release acknowledgement '+binding)
     time.sleep(.25)
 def tap(name):fixture.run=run;fixture.tap(name)
+def pause_row(pad,target):
+    # Slow software-rendered frames can repeat a held D-pad before its release.
+    # Confirm only after checking the engine's actual focus, including overshoot.
+    for _ in range(12):
+        focus=int(re.findall(r'SHELL_FOCUS PAUSE (\d+)',run.log.read_text())[-1])
+        if focus==target:return
+        value=1 if focus<target else -1
+        binding='menu_down' if value==1 else 'menu_up'
+        start=run.log.stat().st_size;pad.event(3,17,value)
+        deadline=time.monotonic()+8
+        try:
+            while time.monotonic()<deadline:
+                if '['+binding+']' in run.log.read_text()[start:]:break
+                time.sleep(.02)
+            else:raise RuntimeError('No D-pad acknowledgement '+binding)
+        finally:pad.event(3,17,0)
+        deadline=time.monotonic()+8
+        while time.monotonic()<deadline:
+            if any('SHELL_RELEASE' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
+            time.sleep(.02)
+        else:raise RuntimeError('No D-pad release acknowledgement '+binding)
+        time.sleep(.3)
+    raise RuntimeError('Owner pause row was not reached: '+str(target))
 def key(name):
     binding={'F7':'probe_resize','F8':'probe_finish','F9':'probe_first_finish'}[name]
+    # Resize can clear Xvfb keyboard focus before the key-up reaches GLFW.
+    # Preserve this isolated display's focused game window through that change.
+    focused=ctypes.c_ulong();revert=ctypes.c_int()
+    fixture.x.XGetInputFocus.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_ulong),ctypes.POINTER(ctypes.c_int)]
+    fixture.x.XGetInputFocus(fixture.display,ctypes.byref(focused),ctypes.byref(revert))
     start=run.log.stat().st_size;fixture.key(name,1);deadline=time.monotonic()+8
+    try:
+        while time.monotonic()<deadline:
+            if any('SHELL_INPUT' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
+            time.sleep(.02)
+        else:raise RuntimeError('No fixture key acknowledgement '+name)
+    finally:
+        if name=='F7' and focused.value>1:
+            fixture.x.XSetInputFocus.argtypes=[ctypes.c_void_p,ctypes.c_ulong,ctypes.c_int,ctypes.c_ulong]
+            fixture.x.XSetInputFocus(fixture.display,focused.value,1,0);fixture.x.XFlush(fixture.display)
+        fixture.key(name,0)
+    deadline=time.monotonic()+8
     while time.monotonic()<deadline:
-        if any('SHELL_INPUT' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
+        if any('SHELL_RELEASE' in line and '['+binding+']' in line for line in run.log.read_text()[start:].splitlines()):break
         time.sleep(.02)
-    else:raise RuntimeError('No fixture key acknowledgement '+name)
-    fixture.key(name,0);time.sleep(.3)
+    else:raise RuntimeError('No fixture key release acknowledgement '+name)
+    time.sleep(.3)
 def trace():
     start=run.log.stat().st_size;deadline=time.monotonic()+20
     while time.monotonic()<deadline:
@@ -91,8 +130,7 @@ try:
     assert before['time']==after['time'],'Global race timer continued paused'
     assert 'SHELL_FOCUS PAUSE 2' not in run.log.read_text(),'Other player navigated owned pause menu'
     # The owner opens Settings from Pause (D-pad down x4, A); the non-owner keyboard cannot move inside it either.
-    for n in range(2,6):
-        pad.event(3,17,1);run.wait('SHELL_FOCUS PAUSE %d'%n);pad.event(3,17,0);time.sleep(.3)
+    pause_row(pad,5)
     button(pad);run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE')
     tap('Down');time.sleep(.3)
     assert 'SHELL_FOCUS SETTINGS 2' not in run.log.read_text(),'Other player navigated the owned settings screen'

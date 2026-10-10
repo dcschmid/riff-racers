@@ -111,6 +111,7 @@ function M.handle(self,id,action,flow,dispatch)
     end
       if action.pressed and id==hash("debug") and require("game.core.build_info").is_development() then state.debug=not state.debug;state.revision=state.revision+1;return true end
     self.nav.paging=state.current=="CREDITS" or state.current=="SETTINGS"
+    self.nav.credits=state.current=="CREDITS"
     self.nav.settings=state.current=="SETTINGS"
     self.nav.garage=state.current=="GARAGE"
     local name=navigation.event(self.nav,id,action)

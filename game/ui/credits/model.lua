@@ -1,19 +1,17 @@
--- The paginated credits book (built once, cached) and the page arithmetic the screen needs. No gui calls.
-local paginate=require "game.ui.credits.paginate"
+-- Credits state contains no GUI nodes or loaded legal bodies.
 local M={}
-local book
--- measure(text,size) -> width; the screen passes the real font measure, tests pass a fake one.
-function M.get(measure,chapters)
-    if not book then book=paginate.build(chapters or require "game.content.credits",measure) end
-    return book
+function M.clamp(n,value) return math.max(1,math.min(math.max(1,n),value)) end
+function M.section(c,n,delta)
+    c.section=M.clamp(n,(c.section or 1)+delta)
+    c.mode,c.scroll,c.file="sections",1,1
 end
-function M.reset() book=nil end
--- Clamped page turn (no wrap, so the final licenses are never skipped past). Returns the new page and whether it moved.
-function M.step(total,page,delta)
-    local to=math.max(1,math.min(total,page+delta))
-    return to,to~=page
+function M.scroll(c,total,visible,delta)
+    c.scroll=M.clamp(total-visible+1,(c.scroll or 1)+delta)
 end
-function M.chapter_of(b,page)
-    return b.chapters[b.pages[page].chapter]
+function M.back(c)
+    if c.mode=="license" then c.mode,c.scroll="detail",1
+    elseif c.mode=="detail" then c.mode,c.scroll="list",1
+    elseif c.mode=="list" then c.mode="sections"
+    else return "credits_back" end
 end
 return M

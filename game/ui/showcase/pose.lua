@@ -51,7 +51,7 @@ end
 -- Main Menu keeps the title's long lens, lifting the concert above the theme block.
 M.MENU_K,M.MENU_KY=.43,.19
 function M.menu_target(state)
-    local setup=(state.current=="TRACK_SELECT" or state.current=="DIFFICULTY" or state.current=="ASSISTS" or state.current=="COOP_LOBBY" or state.current=="SETTINGS") and not state.pause_ui
+    local setup=(state.current=="TRACK_SELECT" or state.current=="DIFFICULTY" or state.current=="ASSISTS" or state.current=="COOP_LOBBY" or state.current=="SETTINGS" or state.current=="CREDITS") and not state.pause_ui
     return (state.current=="MAIN_MENU" or setup) and 1 or 0
 end
 function M.menu(t,aspect)

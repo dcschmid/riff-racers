@@ -59,10 +59,21 @@ try:
     for _ in range(4):down()
     button(304,'pad_confirm');run.wait('SHELL_CONFIRM main_menu')
     press(3,16,1,'menu_right');button(304,'pad_confirm');run.wait('SHELL_STATE MAIN_MENU');run.wait('SHELL_SCENE showcase')
-    # Credits: bumpers turn pages, B returns.
+    # Credits: bumpers switch sections, D-pad/stick browse and scroll, B follows the hierarchy.
     for _ in range(4):down()
     button(304,'pad_confirm');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/')
     button(311,'pad_drift');run.wait('SHELL_CREDITS 2/');button(310,'pad_remix');run.wait('SHELL_CREDITS 1/')
+    for _ in range(4):button(311,'pad_drift')
+    run.wait('SHELL_CREDITS 5/6');button(304,'pad_confirm');run.wait('SHELL_CREDITS_MODE list')
+    down();run.wait('SHELL_CREDITS_MODE list item=2 ')
+    press(3,1,-32768,'pad_up');run.wait('SHELL_CREDITS_MODE list item=1 ')
+    button(304,'pad_confirm');run.wait('SHELL_CREDITS_MODE detail item=1 ')
+    button(304,'pad_confirm');run.wait('SHELL_CREDITS_MODE license item=1 ')
+    down();run.wait('SHELL_CREDITS_SCROLL 2')
+    press(3,1,32767,'pad_down');run.wait('SHELL_CREDITS_SCROLL 3')
+    time.sleep(.4);shot('gamepad-credits-license')
+    for mode in ('detail','list','sections'):
+        button(305,'pad_back');run.wait('SHELL_CREDITS_MODE '+mode)
     button(305,'pad_back');run.wait('SHELL_STATE MAIN_MENU')
     # Garage uses the actual Linux joystick driver: bumpers, stick, Y, A/B.
     for _ in range(2):down()

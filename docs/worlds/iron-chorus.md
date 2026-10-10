@@ -1,7 +1,7 @@
 # Iron Chorus / Metal Circuit
 
-A 1.96 km heavy-metal festival circuit, three laps per race, laid out as a ring around one central landmark: the
-**Main Stage** at the end of the start straight. One player races four opponents over 370 racing-line nodes and 17 ordered
+A 1.96 km heavy-metal festival circuit, with 3–7 laps and 5–12 racers selected by difficulty, laid out as a ring around one central landmark: the
+**Main Stage** at the end of the start straight. Racers compete over 370 racing-line nodes and 17 ordered
 checkpoints through seven named sections that all circle the stage, so the LED wall, the horned skull and the flame towers
 stay in view from almost everywhere. The look is *Premium Stylized Low-Poly Anime Racing* in bright daylight: red, orange
 and anthracite with electric blue and violet accents, a bright sky, large readable shapes and a road that always separates
@@ -16,6 +16,18 @@ checked-in output; never hand-edit generated arrays (see "Authoring").
 > gameplay problem, regression, balance or performance problem or technical incompatibility, never for another look pass. After such a fix
 > run `./tools/validate`, `./tools/defold smoke` and `lap-probe`; a layout change also raises `record_layout` (see below). What the other
 > tracks should take from it is in "Benchmark for the other tracks".
+
+## Competitive AI calibration update (2026-10-09)
+
+The historical V4/V5 measurements below predate the shared boost correction.
+All karts now respect the existing 38 m/s boost ceiling, and braking suppresses
+boost acceleration. The old expert proxy benefited from overspeed acceleration;
+its current analytic flying lap is 68.2 s (band 65–72 s), versus novice 85.7 s and
+normal 78.1 s. Clean Amp/Backstage savings remain 1.90/2.23 s. Production Legendary
+uses the new layered AI rather than the legacy proxy. Its clean/crowded pace,
+seven-lap fields and real-Bullet evidence are recorded in
+[competitive-ai-worklog.md](../competitive-ai-worklog.md). These bots do not replace
+Daniel's personal Legendary balancing review. Earlier tables remain historical.
 
 ## Lap structure
 

@@ -62,6 +62,12 @@ function M.sanitize(data)
         -- Layout revision the times were set on, and the one parked slot of times from an earlier revision (see records.lua).
         local function revision(v) return type(v)=="number" and v>=0 and v<1e6 and math.floor(v) or nil end
         r.layout=revision(value.layout)
+        if type(value.total_laps)=="number" and value.total_laps>=1 and value.total_laps<=12 then r.total_laps=math.floor(value.total_laps) end
+        r.totals={}
+        for key,time in pairs(map(value.totals)) do
+            local laps=tonumber(key)
+            if laps and laps>=1 and laps<=12 and laps==math.floor(laps) and type(time)=="number" and time>0 and time<1e12 then r.totals[tostring(laps)]=time end
+        end
         local old=map(value.legacy_times)
         if type(old.best_total)=="number" and old.best_total>0 and old.best_total<1e12 or type(old.best_lap)=="number" and old.best_lap>0 and old.best_lap<1e12 then
             r.legacy_times={layout=revision(old.layout) or 0}

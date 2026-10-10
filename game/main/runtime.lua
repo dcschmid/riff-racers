@@ -20,45 +20,48 @@ local score=require "game.core.scoring.score"
 local racecraft=require "game.core.scoring.racecraft"
 local participants=require "game.core.race.participants"
 local offtrack=require "game.core.track.offtrack"
+local telemetry=require "game.core.race.telemetry"
+local ai_path=require "game.core.ai.path"
+local ai_special=require "game.core.ai.special"
+local contacts=require "game.core.race.contact"
 local M={}
 local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
 function M.new(world,track,environment,options)
     options=options or {}
+    if options.difficulty then track=difficulty.track(track,options.difficulty) end
     local count=options.difficulty and difficulty.grid(track,options.difficulty,options.mode) or #definitions.data.entries
     local humans=options.humans or (options.mode=="coop" and {{player_slot=1},{player_slot=2}} or nil)
-    local entries=participants.entries(count,humans)
+    local entries=participants.entries(count,humans,options.seed)
     query.prepare(track)
     routes.prepare(track)
+    ai_path.prepare(track);ai_special.prepare(track)
     local session={world=world,track=track,env=environment,race=race_manager.new(track,count),
         karts={},ai={},profiles={},bus=events.new(),clock=clock.new(world.music),section="intro",
         debug=false,pad_cooldowns={},trigger_cooldowns={},routes={},
         lane_cooldowns={},hazard_hits={},claims={},zone={},chain={},zone_state={},fall={},offtrack={},
         feedback={text="",time=0}}
     session.entries=entries;session.difficulty=difficulty.get(options.difficulty);session.mode=options.mode or "solo"
-    session.feedbacks={};session.banners={}
+    session.feedbacks,session.banners={},{}
     session.assists=options.assists or {auto_recovery=true,track_guidance=true}
     session.debug_scoring=options.debug_scoring
     session.ai_config=options.difficulty and quality.config(world.ai,session.difficulty,entries,options.seed,track) or world.ai
     if session.debug_scoring then
-        local requested=session.difficulty.grid_size
+        local requested=session.difficulty.racer_count
         print("RIFF_GRID selected="..count.." requested="..requested.." difficulty="..session.difficulty.id)
         for i,p in ipairs(session.ai_config.personalities or {}) do
             if type(p)=="table" then print("RIFF_AI entrant="..i.." precision="..tostring(p.precision).." consistency="..tostring(p.consistency).." aggression="..tostring(p.aggression).." mistakes="..tostring(p.mistake_rate)) end
         end
     end
     for i=1,count do
-        local spawn=track.spawns[i]
+        local spawn=track.spawns[entries[i].grid_slot]
+        session.race.drivers[i].grid_slot=entries[i].grid_slot
         session.karts[i]=controller.new(query.spawn(track,spawn.node,spawn.lane))
         session.ai[i]=ai_driver.new(i)
         session.profiles[i]=definitions.profile(entries[i],tuning,world.handling)
-        session.pad_cooldowns[i]={}
-        session.trigger_cooldowns[i]={}
-        session.routes[i]={}
-        session.lane_cooldowns[i]={}
-        session.hazard_hits[i]={}
-        session.zone_state[i]={}
-        session.fall[i]=0
-        session.offtrack[i]=offtrack.new()
+        session.pad_cooldowns[i],session.trigger_cooldowns[i]={},{}
+        session.routes[i],session.zone_state[i]={},{}
+        session.lane_cooldowns[i],session.hazard_hits[i]={},{}
+        session.fall[i],session.offtrack[i]=0,offtrack.new()
           session.chain[i]={count=0,time=-100}
           session.feedbacks[i]=i==1 and session.feedback or {text="",time=0}
     end
@@ -69,37 +72,27 @@ function M.new(world,track,environment,options)
     remix.bind(session)
     scoring.bind(session)
     race_manager.rank(session.race,session.karts)
+    telemetry.new(session,options.telemetry)
+    ai_driver.bind(session)
     return session
 end
-function M.respawn(session,id)
+function M.respawn(session,id,reason)
+    local kart,ai=session.karts[id],session.ai[id]
+    local incident={driver_id=id,reason=reason or "manual",x=kart.x,y=kart.y,z=kart.z,speed=kart.speed,
+        node=kart.track_node or session.race.drivers[id].node,ai_state=ai.state,ramp_id=kart.ramp,airtime=kart.airtime,
+        route_id=ai.route and ai.route.id,surface=kart.surface}
+    local active=session.routes[id].active
+    if active then events.emit(session.bus,"special_route_failed",{driver_id=id,route_id=active.id,reason="recovery"}) end
     controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id]))
     offtrack.reset(session.offtrack[id])
     session.routes[id].active=nil
-    session.ai[id].route=nil
-    events.emit(session.bus,"recovery",{driver_id=id})
+    ai.route,ai.node=nil,nil
+    ai.trouble,ai.recovery_elapsed=0,0
+    ai.reverse_until,ai.hard_reset_requested=nil,nil
+    if session.participants[id].type=="ai" and session.ai_config.quality then ai.reset_until=session.clock.time+quality.parameters.recover_reset_penalty end
+    events.emit(session.bus,"recovery",incident)
 end
 local PUSH_LIMIT=1.5    -- metres a contact may move a kart between two steps and still count as the same movement
-local function separate_karts(session)
-    for i=1,#session.karts-1 do
-        for j=i+1,#session.karts do
-            local a,b=session.karts[i],session.karts[j]
-            local dx,dz=a.x-b.x,a.z-b.z
-            local distance=math.sqrt(dx*dx+dz*dz)
-            if distance<tuning.radius*2 and math.abs(a.y-b.y)<1.2 then
-                local nx,nz=1,0
-                if distance>0.001 then nx,nz=dx/distance,dz/distance end
-                local depth=tuning.radius*2-distance
-                local closing=math.max(0,-(a.vx-b.vx)*nx-(a.vz-b.vz)*nz)
-                local contact_id="kart:"..i..":"..j
-                local wa,wb=session.profiles[i].weight,session.profiles[j].weight
-                events.emit(session.bus,"significant_collision",{driver_id=i,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,-a.vx*nx-a.vz*nz)})
-                events.emit(session.bus,"significant_collision",{driver_id=j,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,b.vx*nx+b.vz*nz)})
-                controller.contact(a,nx,nz,depth*wb/(wa+wb),tuning)
-                controller.contact(b,-nx,-nz,depth*wa/(wa+wb),tuning)
-            end
-        end
-    end
-end
 function M.step(session,input,dt,autoplay,player_inputs)
     local race=session.race
     if race.paused then return end
@@ -109,16 +102,16 @@ function M.step(session,input,dt,autoplay,player_inputs)
     for _,feedback in ipairs(session.feedbacks) do feedback.time=math.max(0,feedback.time-dt) end
     for _,banner in pairs(session.banners) do banner.time=math.max(0,banner.time-dt) end
     for i,kart in ipairs(session.karts) do
+        kart.boost_ready=kart.groove>=session.world.remix.cost and kart.remix_time<=0
         local p=session.participants[i];local human=p.type=="human" and not autoplay
-        local controls=human and (player_inputs and player_inputs[p.player_slot] or input) or ai_driver.step(session.ai[i],kart,session.track,session.karts,session.ai_config,race.drivers[i].laps,session.clock.time,race.drivers[i])
+        local controls=race.drivers[i].finished and idle or human and (player_inputs and player_inputs[p.player_slot] or input) or ai_driver.step(session.ai[i],kart,session.track,session.karts,session.ai_config,race.drivers[i].laps,session.clock.time,race.drivers[i],dt,session.profiles[i])
         controls=controls or idle
-        if race.drivers[i].finished then controls=idle end
+        if race.drivers[i].finished or (not human and session.ai[i].reset_until and session.clock.time<session.ai[i].reset_until) then controls=idle end
         if not race.drivers[i].finished then
             if human and controls.recover then M.respawn(session,i) end
             if human and controls.boost then remix.request(session.bus,kart,i,session.world.id) end
             if not human and session.ai_config.quality then
-                local p=session.ai_config.personalities[i]
-                if kart.groove>=session.world.remix.cost and kart.speed>quality.parameters.boost_min_speed and math.abs(controls.steer)<quality.parameters.boost_max_steer and p.boost_skill>.5 then
+                if kart.groove>=session.world.remix.cost and kart.speed>quality.parameters.boost_min_speed and math.abs(controls.steer)<quality.parameters.boost_max_steer and controls.boost then
                     remix.request(session.bus,kart,i,session.world.id)
                 end
             end
@@ -177,14 +170,18 @@ function M.step(session,input,dt,autoplay,player_inputs)
             -- Grounded far below the road (terrain under an elevated run): recover after a short grace.
             local node,along=query.nearest(session.track,kart.x,kart.z,kart.y)
             local below=kart.grounded and kart.y<query.height(session.track,node,along)-4
+                and not routes.grounded_on_deck(kart,session.routes[i])
             session.fall[i]=below and session.fall[i]+dt or 0
-            if session.fall[i]>1.2 then session.fall[i]=0; M.respawn(session,i) end
+            if session.fall[i]>1.2 then session.fall[i]=0; M.respawn(session,i,"fell below road") end
         end
-        if not race.drivers[i].finished and (kart.y < -8 or (kart.stuck>tuning.recovery_timeout and (session.participants[i].type=="ai" or session.assists.auto_recovery))) then M.respawn(session,i) end
+        if not race.drivers[i].finished and (kart.y < -8 or (not human and session.ai[i].hard_reset_requested) or (kart.stuck>(session.ai_config.quality and session.participants[i].type=="ai" and quality.parameters.recover_reset_after or tuning.recovery_timeout) and (session.participants[i].type=="ai" or session.assists.auto_recovery))) then
+            M.respawn(session,i,kart.y < -8 and "fell out of world" or session.ai[i].hard_reset_requested and "AI stuck" or "stationary")
+        end
         if not race.drivers[i].finished and offtrack.step(session.offtrack[i],session,i,dt) then offtrack.recover(session,i,M.respawn) end
     end
-    separate_karts(session)
-    race_manager.rank(race,session.karts)
+    contacts.step(session)
+    race_manager.rank(race,session.karts,session.routes)
+    telemetry.step(session,dt)
     racecraft.step(session)
     score.tick(session)
     for i,d in ipairs(race.drivers) do

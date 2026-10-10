@@ -295,6 +295,10 @@ def assemble(track_id):
     ctx.gate_list = [dict(id=f'gate_{k}', order=k, node=node) for k, node in enumerate(gate_nodes, 1)]
     features = dict(spec.features(ctx))
     extras = features.pop('extra_respawns', {})
+    for gate in ctx.gate_list:                    # a gate may be wider than its road: lateral [lo, hi] metres around the node (a pit lane crosses it)
+        if gate['order'] in features.get('gate_spans', {}):
+            gate['span'] = features['gate_spans'][gate['order']]
+    features.pop('gate_spans', None)
     avoid = features.pop('respawn_avoid', [])
     track = dict(id=meta['id'], world_id=meta['world_id'], laps=meta['laps'], max_grid_size=meta['max_grid_size'],
                  width=meta['width'], shoulder=meta['shoulder'], points=points,
