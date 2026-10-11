@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "d40b3280ddb4e850c671f999dfea8b17b167327d15ab09eaa167decbae5e84c1",
+  "track_geometry_sha256": "9faed86d7eeba4c37396f7be4c43ea6158ed58cd59e6af447d2f60d371715ebe",
   "landmark_sources_sha256": {
     "assets/processed/metal/pit-bay-a.glb": "72a95d7406bffdc3571ac93b21ac1cc78a64027384d9f0c68cc9ed21a92cb8c8",
     "assets/processed/metal/pit-bay-b.glb": "e2e27304fb60f9f4d8f72bca53788849d943eadcc7870f03d4f59fa730ef8490",
@@ -58,6 +58,7 @@
     "assets/processed/metal/riot-chevron-post-l.glb": "0057ee309aa600bd1e4760b45db7b5301232c0ca2effc86688f3d46d2d5b65a5",
     "assets/processed/metal/riot-chevron-post-r.glb": "f95c2311c5a69193ab7db030034a1e54b0b398ce9925a2618985c35310ed8334",
     "assets/processed/metal/riot-chevron-r.glb": "54339a9819981c1630e408f6f645bd1ab46b4ff5031c57b1ef744ad21a55191d",
+    "assets/processed/metal/riot-citadel.glb": "cfea5b71b1cb63099e3c5a5cb87aaaa5304519a74c83dba0416633ccef701f5f",
     "assets/processed/metal/riot-container-stack.glb": "fb37150f9a05350926799f7b3699e0f78ac22976278dd32f0df41e04a3145e75",
     "assets/processed/metal/riot-core-hoist.glb": "3965ceba3ba3daab0dbc1d19730e30445bcc05aee43a57e02e98000bae289d79",
     "assets/processed/metal/riot-core-portal.glb": "9f210e1f95cbb993f6c24d0c092a6a307200cde66dcbe2825945a7fcfa7b4bb0",
@@ -110,7 +111,7 @@
     "c04_bridge": 84880,
     "c05_bridge": 70180,
     "c06_bridge": 54932,
-    "c07_core": 60064,
+    "c07_core": 63064,
     "c08_core": 56476,
     "c09_core": 53380,
     "c10_detour": 71256,
@@ -119,10 +120,10 @@
     "c13_finale": 207024,
     "c14_finale": 283910,
     "ground": 12,
-    "far_ne": 27128,
-    "far_nw": 24248,
-    "far_se": 33072,
-    "far_sw": 42388
+    "far_ne": 23984,
+    "far_nw": 28192,
+    "far_se": 31092,
+    "far_sw": 43360
   },
   "blender_version": "5.2.0 LTS"
 }

@@ -66,9 +66,9 @@
   },
   {
     "id": "cathedral_of_ash",
-    "name": "Cathedral of Ash",
+    "name": "Cathedral Circuit",
     "world_id": "metal",
-    "description": "Climb the burning nave, time the colossal Doom Gates and leap the crypt ledge to the road below.",
+    "description": "Race the moonlit ruins of a gothic cathedral: the grand apse, a cloister cut, a broken gallery and two leaps.",
     "difficulty": 3,
     "preview": "/assets/processed/ui/cathedral-of-ash.png",
     "runtime_module": "game.worlds.metal.cathedral_of_ash.track",

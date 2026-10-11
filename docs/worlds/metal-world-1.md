@@ -9,7 +9,7 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 | --- | --- | --- | --- | --- | --- |
 | Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1949 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Backstage Cut (crate slalom), Amp Cut (corridors) |
 | Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
-| Cathedral of Ash `cathedral_of_ash` | Doom / 74 | 1324 m | 13 m | Doom Gates (slow monumental leaves) | Crypt Drop (ledge jump to the lower road) |
+| Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Cloister Cut (corridor), Broken Gallery (raised deck over a collapsed bay) |
 | Machine Reign `machine_reign` | Industrial / 120 | 1102 m | 2.6 m | Machine Rhythm (beat-locked pistons, gates, presses) | Conveyor Cut (belt corridor) |
 | Frostfire Run `frostfire_run` | Folk Metal / 140 | 1328 m | 14 m | High Road / Low Road, Frost grip and Fire pads | High Road (timber hump deck) |
 
@@ -65,7 +65,7 @@ Real Bullet engine, AI-controlled player kart, parked field, 3 laps, flying lap 
 | --- | --- | --- | --- | --- | --- |
 | Razorline Riot (V2, 1906 m) | 72-84 s | 77.95 s | 69.47 s | 75.77 s harness (Catwalk Cut 2/2 on the expert bot) | not measured |
 | Machine Reign | 45-55 s | 46.13 s | 39.01 s | 43.96 s (Conveyor Cut 3/3) | 44.43 s (3/3) |
-| Cathedral of Ash | 50-60 s | 53.85 s | 47.88 s | 51.68 s (Crypt Drop 3/3) | 52.79 s (0/3, 3 recoveries, 1 hit) |
+| Cathedral Circuit (rebuilt 2026-10-11, 2521 m) | 92-106 s | 100.61 s | 92.73 s (Cloister Cut 3/3, Broken Gallery 3/3) | not measured |
 | Frostfire Run | 50-60 s | 55.33 s | 45.38 s | 52.83 s (High Road 3/3) | 52.76 s (3/3) |
 | Iron Chorus (V6, 1949 m, three-lap flying lap) | 70-80 s | 78.19 s | 68.48 s (boost-capped expert) | 75.74 s (Backstage Cut 3/3; Amp Cut 76.34 s) | 84.40 s (never enters the corridor; V5: 92-96 s, head-on into crate 2) |
 
@@ -76,7 +76,7 @@ straighter Frostfire/Machine/Razorline routes they complete and save little. The
 and pads rather than punishing a good attempt.
 
 Historical scene measurements (circuit chunks, generated collision scene, life entries): Razorline V1 270k triangles / 486 colliders / 31
-life (V2: about 1.41M triangles, 278 landmarks, 71 life entries; see razorline-riot.md), Machine Reign 270k / 508 / 39, Cathedral 298k / 726 / 18, Frostfire 233k / 761 / 16 (Iron Chorus 1.06M / 901 / 92;
+life (V2: about 1.41M triangles, 278 landmarks, 71 life entries; see razorline-riot.md), Machine Reign 270k / 508 / 39, Cathedral (old layout) 298k / 726 / 18 (the Cathedral Circuit: 24 chunks, 1382 colliders, 28 life entries), Frostfire 233k / 761 / 16 (Iron Chorus 1.06M / 901 / 92;
 the technical checks retain 1400 collider headroom and 256 configured models).
 The former 72-life-entry quota has been replaced by actual model capacity including
 chunks, racers and effects; these triangle counts are measurements, not artistic

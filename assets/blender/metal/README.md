@@ -3,6 +3,47 @@
 
 # Metal world reusable production kits
 
+## Cathedral Circuit kit (2026-10-11)
+
+72 original, project-authored CC0 modules (71 `cath-*` plus the animated `flame-nave`, 42,833 triangles in total) for the rebuilt track 3 (`cathedral_of_ash`, shown as
+"Cathedral Circuit"), modelled interactively through the Blender MCP in the live session, one scene per module (`from_pydata` meshes with per-face colours, arch rings lofted
+from arcs, lettering from text curves converted to meshes; no generator scripts, no third-party geometry, no `assets/source` input). One `Surface` material, COLOR_0 only
+(alpha = surface code: 0 emissive, .5 metal, .625 skin, .75 paint, 1 matte), origin on the ground centre, glTF +Z front, exported with `use_selection=True` and
+`use_active_scene=True` and checked with `tools/render_audit/glb_info.py`. No `.blend` masters exist: safe mode forbids library writes, so the GLB is the source of truth and
+re-imports losslessly. The palette is moonlit stone (blue-grey, violet shadow, brown mortar), weathered iron, warm torch amber and the stained-glass hues (cyan, violet, cobalt, green,
+magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). Triangle counts are measurements, not limits.
+
+| Asset | Size W x H x D (m) | Triangles | Use |
+| --- | --- | ---: | --- |
+| cath-start-gantry | 35.1 x 20.1 x 3.9 | 3,730 | start/finish gantry over the grid: stone piers, a lit CATHEDRAL CIRCUIT banner (lettering from text curves converted to meshes) and blind arches; the banner side faces the grid |
+| cath-stand-a / -b | 20.2 x 12.6 x 10.2 | 5,488 / 5,456 | grandstands with a pilgrim crowd (about 5.5k triangles each) |
+| cath-nave-bay-a / -b / -c | 14.2 x 33.4 x 3.7 | 802 / 826 / 826 | arcade bay on either side of the nave: half-piers, pointed arch and lancet windows of stained glass (three variants with different glass colours) |
+| cath-nave-arch | 34.2 x 26.1 x 5.0 | 1,092 | rib arch over the road with a lit chandelier, every 14 m |
+| cath-rose-wall | 73.1 x 76.9 x 17.8 | 3,586 | facade with a rose window of stained glass, seen at the end of the nave |
+| cath-statue | 38.9 x 35.8 x 38.9 | 1,772 | winged guardian statue for the Grand Apse infield |
+| cath-apse-bay-a / -b / -c | 24.4 x 44.5 x 7.5 | 688 / 652 / 640 | the apse ring: tall lancet bays placed around the 180 degree turn |
+| cath-ruin-pier-a / -b / -c | 6.6 x 29.2 / 16.9 / 24.9 x 5.4 | 168 / 132 / 132 | broken piers of different heights (apse, ruins) |
+| cath-cloister-bay-a / -b, cath-cloister-gate, cath-well | 8.1 x 14.2 x 3.1 / 11.0 x 13.5 x 3.3 / 4.8 x 5.7 x 4.8 | 422 each / 368 / 288 | the cloister: arcade bays, the pointed entry gate of the Cloister Cut, the well with a blue glow |
+| cath-tree-a / -b, cath-bush | 4.2 x 11.2 / 8.2 x 4.3 / 4.7 x 1.4 x 3.5 | 116 / 116 / 164 | trees and a shrub for the courtyard |
+| cath-bell-tower | 28.0 x 62.2 x 28.9 | 4,128 | the Bell Tower beside the gallery exit, the hero of the second half |
+| cath-viaduct-05 / -08 / -11 / -14 / -17 | 12.4 x 5 / 8 / 11 / 14 / 17 x 25.6 | 262 each | arch bays under the raised roads (one module per height; the arch span is scaled to the available height so no ring pokes through the deck) |
+| cath-ruin-wall-a / -b / -c, cath-arch-gate-a / -b | 14.6 x 12.9 / 10.9 / 13.4 x 5.9 / 37.8 x 39.3 / 32.7 x 5.0 / 10.0 | 228 each / 208 / 192 | transept ruin walls and the broken arch gates over the road |
+| cath-water-a / -b | 31.4 x 0.7 x 31.4 / 71.4 x 0.7 x 19.4 | 98 / 120 | water surfaces under the Ruin Gap and the Broken Gallery, the canal |
+| cath-barrier-a / -b | 0.6 x 1.5 x 4.5 | 156 / 192 | the road wall kit (two variants) |
+| cath-torch, cath-brazier, cath-banner-a, flame-nave | 1.0 x 5.3 x 1.0 / 2.7 x 5.8 x 2.6 / 3.0 x 10.4 x 0.4 / 1.2 x 2.8 x 1.1 | 240 / 286 / 86 / 214 | torch stands, braziers, a banner and the animated flame (a flicker life entry; embers and smoke through `fx.lua`) |
+| cath-chevron-l / -r | 3.2 x 4.2 x 0.9 | 72 each | bend boards |
+| cath-far-tower-a / -b, cath-far-nave-a / -b, cath-far-spire | 13.4 x 91.8 / 55.3 / 60.0 x 74 / 12.0 x 59.0 | 302 / 288 / 992 / 992 / 182 | far ring: towers, nave silhouettes and a spire for the horizon |
+| cath-ground-plate-a / -b | 28.0 x 0.1 x 28.0 | 100 / 52 | flat flagstone plates on the ground so it has form instead of a flat floor |
+| cath-pit-wall-a / -b / -c / -nose | 6.2 x 1.3 / 3.4 / 2.1 / 3.2 x 1.2 | 48 / 92 / 208 / 46 | pit lane wall in three heights and the nose |
+| cath-pit-bay-a / -b / -c / -end, cath-pit-bay-sign-1..6 | 10.5 x 9.6 x 8.5 / 0.8 x 7.6 x 8.2 / 3.0 x 1.8 x 0.4 | 316 / 352 / 348 / 22 / 60-114 | pit bays (three variants), the end cap and six numbered bay signs (digits as geometry) |
+| cath-pit-gantry-entry / -exit, cath-pit-sign-entry / -lane | 13.3 x 15.9 x 1.9 / 6.0 x 6.8 x 1.1 / 3.6 x 2.7 x 0.6 | 622 / 536 / 177 / 256 | entry and exit gantries with lit text, the PIT sign at the entry and the lane sign |
+| cath-pit-lamp, cath-pit-post, cath-pit-crew-a / -b | 2.3 x 11.8 x 1.6 / 0.4 x 1.0 x 0.4 / 0.8 x 1.7 x 1.2 | 136 / 32 / 144 / 92 | lamp mast, post, pit crew figures |
+
+Composition notes: the track is dressed in layers, nave and start (arcade bays, rib arches, torches, rose wall, stands), the Grand Apse (statue, seven bays, ruin ring),
+the cloister (arcade bays, gate, well, trees), the ruins (transept walls and gates, viaduct arches under raised roads, the bell tower, flooded yards, canal), the pit lane and
+the far ring. `cath-viaduct-*` was re-exported after a first version whose low-height variants let arch rings poke through the deck (found with Blender ray casts and a capture;
+fixed in the modules, not worked around in the placement). The sky is the generated `cathedral-vault` cubemap (`tools/render_audit/skyboxes.py cathedral_vault`).
+
 ## Rendering 2.0: Main Stage with the Skull Titan (2026-10-10)
 
 `main-stage-titan.glb` replaces `main-stage-led.glb` as the Iron Chorus Main Stage (placement, scale 1.3 and every collision/clearance rule are unchanged;
@@ -14,6 +55,19 @@ material, COLOR_0 only. Colours: steel greys (alpha .5), bone and red paint (alp
 the shader's amber accent code r > .75, g > .28, b < .15: the eyes are (1.0, .62, .24), the fire strips (1.0, .24, .10)). Origin and orientation are the stage's.
 The master `.blend` was not written: the project's safe mode forbids Blender library writes and the live session also holds unrelated
 work; the GLB re-imports losslessly (`bpy.ops.import_scene.gltf`) and is the source of truth until a clean master export is made.
+
+## Rendering 2.0 landmark pass (2026-10-11)
+
+Two hero silhouettes, modelled interactively through the Blender MCP in one scene each (boxes, cylinders, pyramids, an ellipsoid skull cranium and extruded outlines; no generator
+scripts, no third-party geometry). Origin on the ground centre, glTF +Z is the front, one `Surface` material, COLOR_0 only (written straight to a `BYTE_COLOR` `Color`
+attribute through `color_attributes[..].data[i].color`, so the exported values equal the authored ones; checked by reading `COLOR_0` back from the GLB). Emissive parts are
+code 0 and avoid the shader's amber accent code. No `.blend` master was written (safe mode forbids library writes); the GLBs re-import losslessly. The live session also holds
+unrelated work, so export with `use_active_scene=True`.
+
+| Asset | Size W x H x D (m) | Triangles | Use |
+| --- | --- | ---: | --- |
+| guitar-monolith | 25.5 x 47.4 x 25.0 | 1,792 | Iron Chorus Guitar Bridge: an upright red electric guitar on an octagonal stage plinth. Double-cutaway body with a raised cream-bound panel, a lightning bolt, two chrome pickups with six glowing pole pieces each, a bridge, four chrome knobs with lit red pointers, a 17-fret neck (twelve-tone spacing, pearl inlays), six strings, a headstock with a skull plate and six tuning pegs; the guitar leans 6 degrees. Placed at scale 1.5 with four `flame-brazier-tower` flames around the plinth |
+| riot-citadel | 122.0 x 118.6 x 55.5 | 5,880 | Razorline Riot Blade Line destination: a bastion with a glowing gate and buttresses, a keep and two spired towers with about 200 lit windows (a fixed random pattern, one in eight red), a bone skull (cranium, brow, sockets with red eyes, teeth, jaw, steel straps and spine at the back) between two razor blades with red edges, two lattice crane jibs and two smokestacks with a glowing crown (the burning flames are generator emitters). Placed at scale .5 |
 
 ## Iron Chorus pit lane kit (2026-10-10)
 

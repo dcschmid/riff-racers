@@ -121,8 +121,8 @@ lights, exaggerated industrial forms, strong rock formations, banners and
 controlled Metal imagery. Do not make everything dark, dirty, realistic or noisy.
 Use blue/violet shadows and steel with confident warm accents and useful midvalues.
 The five tracks retain their individual identities: Iron Chorus festival,
-Razorline Riot rock/road energy, Machine Reign machinery, Cathedral of Ash
-monumental gothic forms and Frostfire Run cold/warm contrast. Preserve their
+Razorline Riot rock/road energy, Machine Reign machinery, Cathedral Circuit
+moonlit gothic ruin and Frostfire Run cold/warm contrast. Preserve their
 existing gameplay, routes and collision while art is rebuilt in later tasks.
 
 ## Materials, shading and lighting
@@ -157,7 +157,7 @@ no photorealism) and differs only in its **look table** (`environment.look`), so
 | palette | blue sky, orange fire, red, black, steel grey, controlled cyan accents, stage colours | red, black, deep violet, steel, orange fire |
 | finish | exposure 1.03, saturation 1.16, contrast 1.07, soft warm bloom, vignette .09 | exposure .95, saturation 1.04, contrast 1.20, red-orange bloom, vignette .22 |
 | surfaces | warm sheen on grey asphalt, gold fretboard on the Guitar Bridge, steel/amp metal reflecting the sky | dark asphalt with red neon sheen, steel reflecting violet sky, red rim light |
-| landmarks | Main Stage with the 85 m horned **Skull Titan**, Guitar Bridge (fretboard), Speaker Jump, Amp Canyon | Riot Arena gantry, Razor Bridge, Core Pit presses, driftwall ring, skyline and cranes |
+| landmarks | Main Stage with the 85 m horned **Skull Titan**, Guitar Bridge (fretboard and the 71 m **guitar monolith**), Speaker Jump, Amp Canyon | Riot Arena gantry, the **Riot Citadel** at the end of the Blade Line, Razor Bridge, Core Pit presses, driftwall ring, skyline and cranes |
 | mood | energetic, spectacular, celebratory | aggressive, dangerous, dirty, intense |
 
 Rules: emissive means a surface with code 0 (logos, arrows, warning strips, stage LED, neon, windows, flames); only those bloom. Real

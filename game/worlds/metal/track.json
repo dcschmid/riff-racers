@@ -5275,6 +5275,81 @@
    "yaw": 1.5586
   },
   {
+   "id": "guitar_monolith_1",
+   "asset": "assets/processed/metal/guitar-monolith.glb",
+   "position": {
+    "x": 104.53,
+    "y": 0.0,
+    "z": 347.307
+   },
+   "yaw": -1.1981,
+   "scale": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "id": "monolith_torch_1",
+   "asset": "assets/processed/metal/flame-brazier-tower.glb",
+   "position": {
+    "x": 74.409,
+    "y": 0.0,
+    "z": 334.121
+   },
+   "yaw": -1.1981,
+   "scale": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "id": "monolith_torch_2",
+   "asset": "assets/processed/metal/flame-brazier-tower.glb",
+   "position": {
+    "x": 91.343,
+    "y": 0.0,
+    "z": 377.428
+   },
+   "yaw": -1.1981,
+   "scale": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "id": "monolith_torch_3",
+   "asset": "assets/processed/metal/flame-brazier-tower.glb",
+   "position": {
+    "x": 117.716,
+    "y": 0.0,
+    "z": 317.187
+   },
+   "yaw": -1.1981,
+   "scale": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
+   "id": "monolith_torch_4",
+   "asset": "assets/processed/metal/flame-brazier-tower.glb",
+   "position": {
+    "x": 134.65,
+    "y": 0.0,
+    "z": 360.494
+   },
+   "yaw": -1.1981,
+   "scale": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  },
+  {
    "id": "pit_stand_1",
    "asset": "assets/processed/metal/grandstand-lite-a.glb",
    "position": {
@@ -7263,21 +7338,6 @@
    "id": "bridge_tower_8",
    "asset": "assets/processed/metal/speaker-tower-giant-b.glb",
    "position": {
-    "x": 97.088,
-    "y": 0.0,
-    "z": 348.575
-   },
-   "yaw": -0.2125,
-   "scale": [
-    1.176,
-    1.176,
-    1.176
-   ]
-  },
-  {
-   "id": "bridge_tower_9",
-   "asset": "assets/processed/metal/speaker-tower-giant-b.glb",
-   "position": {
     "x": 123.325,
     "y": 0.0,
     "z": 443.183
@@ -7290,22 +7350,7 @@
    ]
   },
   {
-   "id": "bridge_tower_10",
-   "asset": "assets/processed/metal/speaker-tower-giant-c.glb",
-   "position": {
-    "x": 135.305,
-    "y": 0.0,
-    "z": 360.042
-   },
-   "yaw": -0.1911,
-   "scale": [
-    1.182,
-    1.182,
-    1.182
-   ]
-  },
-  {
-   "id": "bridge_tower_11",
+   "id": "bridge_tower_9",
    "asset": "assets/processed/metal/speaker-tower-giant-c.glb",
    "position": {
     "x": 185.65,
@@ -7320,7 +7365,7 @@
    ]
   },
   {
-   "id": "bridge_tower_12",
+   "id": "bridge_tower_10",
    "asset": "assets/processed/metal/speaker-tower-giant-b.glb",
    "position": {
     "x": 154.167,
@@ -12117,6 +12162,7 @@
   "assets/processed/metal/grandstand-lite-b.glb",
   "assets/processed/metal/grandstand-tall-a.glb",
   "assets/processed/metal/ground-yard.glb",
+  "assets/processed/metal/guitar-monolith.glb",
   "assets/processed/metal/iron-barrier-a.glb",
   "assets/processed/metal/iron-barrier-b.glb",
   "assets/processed/metal/iron-pit-bay-a.glb",

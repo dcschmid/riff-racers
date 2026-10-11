@@ -24,6 +24,7 @@ SIZE.update({
     'festival-tent-b': (17.0, 17.0), 'festival-tent-c': (17.0, 17.0), 'tour-bus': (3.4, 12.0), 'ground-yard': (70.0, 46.0), 'ground-dirt': (64.0, 50.0),
     'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
     'main-stage-titan': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
+    'guitar-monolith': (26.0, 26.0),
     'bridge-pier': (24.0, 5.2), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
 })
 STAGE_SCALE = 1.3           # the stage is scaled up so the LED wall and the skull dominate the start straight
@@ -277,6 +278,32 @@ def gateway_node(P, nodes, node, lowest):
     return lowest
 
 
+MONOLITH_AFTER = 9             # nodes past the headstock: the S-bend where the deck turns away from the guitar's axis
+MONOLITH_GAP = 14.0             # metres from the barrier line to the edge of the plinth (25 m across at scale 1)
+MONOLITH_SCALE = 1.5            # the model is 47 m tall: at 1.5 it stands 71 m above the infield, clear of the mesas behind it
+MONOLITH_TORCH = 1.5            # scale of the four flame towers around the plinth
+
+
+def guitar_monolith(P, ctx):
+    """The Guitar Bridge's silhouette: a 47 m (scaled 1.5) upright electric guitar on a stage plinth, in the infield beside the S-bend after the headstock.
+    From the 100 m of straight neck it stands almost dead ahead (a few degrees right of the road), so every driver on the bridge drives toward a
+    guitar; its front faces the neck. Four flame towers stand at the corners of the plinth."""
+    m, nodes = ctx.marks, ctx.nodes
+    node = m['headstock'] + MONOLITH_AFTER
+    x, z, _ = at(nodes, node, 0, P.edge(node) + MONOLITH_GAP + 12.5*MONOLITH_SCALE)
+    tx, tz, _ = at(nodes, m['neck_start'] + 10, 0, 0)
+    yaw = math.atan2(tx - x, tz - z)
+    if not P.put('guitar_monolith', 'guitar-monolith', x, z, yaw, scale=[MONOLITH_SCALE]*3):
+        raise RuntimeError('guitar monolith has no room at node %d' % node)
+    c, s = math.cos(yaw), math.sin(yaw)
+    for lx, lz in ((-15.5, 15.5), (15.5, 15.5), (-15.5, -15.5), (15.5, -15.5)):
+        lx, lz = lx*MONOLITH_SCALE, lz*MONOLITH_SCALE
+        wx, wz = x + lx*c + lz*s, z - lx*s + lz*c
+        if P.put('monolith_torch', 'flame-brazier-tower', wx, wz, yaw, scale=[MONOLITH_TORCH]*3, spans=True):
+            P.flames.append((wx, FIRE_TOP*MONOLITH_TORCH, wz, MONOLITH_TORCH))
+            P.occupied.append((wx, wz, 4.0))
+
+
 def dress(P, ctx):
     m, track, nodes = ctx.marks, P.track, ctx.nodes
     rng = random.Random(1977)
@@ -301,6 +328,7 @@ def dress(P, ctx):
     for off, r in ((20, 42), (60, 30), (100, 28), (140, 30)):        # keep fillers out of the guitar footprint
         n = nodes[ctx.node_after(m['body_start'], off) - 1]
         P.occupied.append((n['x'], n['z'], r))
+    guitar_monolith(P, ctx)
     # --- ARENA / PIT: tall packed stands on both sides of the Main Stage straight, banners, light masts, speaker towers behind
     lo, hi = ctx.zone('arena')
     pit_lo, pit_hi = ctx.zone('pit')

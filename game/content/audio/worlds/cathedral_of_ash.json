@@ -7,83 +7,84 @@
   },
   "zones": {
     "pit": {
-      "mw_cavern_drone": 0.3,
-      "mw_fire_crackle": 0.2
+      "mw_crowd_distant": 0.35,
+      "mw_fire_crackle": 0.25
     },
     "nave": {
       "mw_cavern_drone": 0.4,
-      "mw_crowd_distant": 0.25
+      "mw_crowd_distant": 0.3
     },
-    "procession": {
-      "mw_cavern_drone": 0.3,
+    "north_transept": {
+      "mw_cavern_drone": 0.35,
       "mw_wind_gust": 0.3
     },
-    "doom": {
-      "mw_machinery_hard": 0.5,
-      "mw_chain_rattle": 0.5,
+    "grand_apse": {
+      "mw_wind_gust": 0.4,
+      "mw_cavern_drone": 0.3,
+      "mw_fire_crackle": 0.3
+    },
+    "south_transept": {
+      "mw_tunnel_rumble": 0.35,
       "mw_cavern_drone": 0.3
     },
-    "altar": {
-      "mw_fire_crackle": 0.7,
-      "mw_furnace_steam": 0.6
+    "cloister": {
+      "mw_fire_crackle": 0.35,
+      "mw_wind_gust": 0.2
     },
-    "crypt": {
+    "ruined_gallery": {
+      "mw_wind_gust": 0.5,
+      "mw_cavern_drone": 0.25
+    },
+    "bell_tower": {
       "mw_chain_rattle": 0.6,
-      "mw_tunnel_rumble": 0.4
+      "mw_wind_gust": 0.4
     },
-    "bell": {
-      "mw_chain_rattle": 0.7
-    },
-    "chain": {
-      "mw_chain_rattle": 0.8
-    },
-    "organ": {
-      "mw_industrial_hum": 0.5,
-      "mw_wind_gust": 0.3
-    },
-    "requiem": {
-      "mw_cavern_drone": 0.6,
+    "final_nave": {
+      "mw_crowd_distant": 0.4,
+      "mw_cavern_drone": 0.3,
       "mw_fire_crackle": 0.3
     }
   },
   "emitters": [
     {
-      "prefix": "brazier",
+      "prefix": "torch",
       "sound": "mw_fire_crackle",
-      "radius": 22,
-      "gain": 0.7
+      "radius": 18,
+      "gain": 0.45
     },
     {
-      "prefix": "chain_gantry",
+      "prefix": "portal_brazier",
+      "sound": "mw_fire_crackle",
+      "radius": 26,
+      "gain": 0.6
+    },
+    {
+      "prefix": "apse_brazier",
+      "sound": "mw_fire_crackle",
+      "radius": 28,
+      "gain": 0.6
+    },
+    {
+      "prefix": "bell_tower",
       "sound": "mw_chain_rattle",
-      "radius": 24,
-      "gain": 0.7
-    },
-    {
-      "prefix": "hazard_bay",
-      "sound": "mw_machinery_hard",
-      "radius": 34,
-      "gain": 0.8
+      "radius": 40,
+      "gain": 0.5
     }
   ],
   "accents": {
     "nave": [
       "mw_structure_creak"
     ],
-    "doom": [
-      "mw_metal_clank",
+    "north_transept": [
       "mw_structure_creak"
     ],
-    "altar": [
-      "mw_steam_vent"
-    ],
-    "crypt": [
+    "south_transept": [
       "mw_structure_creak"
     ],
-    "bell": [
+    "ruined_gallery": [
       "mw_structure_creak"
     ],
-    "organ": [
+    "bell_tower": [
       "mw_structure_creak"
     ]
   },

@@ -31,12 +31,20 @@ def lane_setup(track):
         passed = [c[0] for c in crossings if c[1] <= s]
         return passed[-1] if passed else (gates[0] - 2) % len(track['checkpoints']) + 1
     bays = pit['bays']
-    pocket_s = bays[0]['s'] - 12.0 if engine_args.track_id() == 'iron_chorus' else 130.0
-    recover_s = bays[0]['s'] - 25.0 if engine_args.track_id() == 'iron_chorus' else 150.0
+    tid = engine_args.track_id()
+    legacy = tid == 'razorline_riot'          # Razorline's lane positions were authored by hand; every later track derives them from its bays and its last corner
+    pocket_s = 130.0 if legacy else bays[0]['s'] - 12.0
+    recover_s = 150.0 if legacy else bays[0]['s'] - 25.0
     bay = 3
-    corner = pit['entry_node'] + 7 if engine_args.track_id() == 'iron_chorus' else 354
+    if legacy:
+        corner, corner_gate = 354, gate_at(0.0)
+    elif tid == 'iron_chorus':
+        corner, corner_gate = pit['entry_node'] + 7, (gates[0] - 2) % len(track['checkpoints']) + 1
+    else:                                      # the last corner before the grid: a few nodes into the closing arc after the finale chicane
+        corner = track['marks']['finale_chicane'] + 8
+        corner_gate = max((k for k, g in enumerate(track['checkpoints'], 1) if g['node'] <= corner), default=1)
     return dict(gates='-'.join(str(g) for g in gates), first=gates[0], last=gates[-1], pocket_s=pocket_s, pocket_gate=gate_at(pocket_s), garage_bay=bay,
-                garage_gate=gate_at(bays[bay - 1]['s']), corner_node=corner, corner_gate=gate_at(0.0) if engine_args.track_id() != 'iron_chorus' else (gates[0] - 2) % len(track['checkpoints']) + 1,
+                garage_gate=gate_at(bays[bay - 1]['s']), corner_node=corner, corner_gate=corner_gate,
                 recover_s=recover_s, recover_gate=gate_at(recover_s))
 
 

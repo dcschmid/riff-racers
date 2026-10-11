@@ -160,20 +160,35 @@ query.prepare(gap_track);special.prepare(gap_track)
 check(math.abs(gap.ai_info.jump_speed-whole_gap)<.001,"consecutive air markers preserve the speed needed to reach the final landing")
 local cathedral=require "game.worlds.metal.cathedral_of_ash.track"
 query.prepare(cathedral);routes.prepare(cathedral);special.prepare(cathedral)
-local crypt=cathedral.shortcuts[1]
-local saving=driver.new(6);saving.plan["crypt_drop:0"]=true
-local before=cathedral.points[50];local saving_k=controller.new{x=before.x,z=before.z,y=before.y+.28,yaw=before.yaw};saving_k.speed=25
-special.think(saving,saving_k,cathedral,50,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=4},1)
-check(saving.plan["crypt_drop:0"] and saving.boost_reserve and not saving.route_candidate,
-    "a chosen earned-speed jump reserves future Remix before straight-line spending exhausts it")
-check(crypt.ai_info.min_speed>tuning.maximum_speed and crypt.ai_info.min_speed<tuning.maximum_boost_speed,
-    "Crypt launch uses its physical landing strip instead of requiring impossible speed to the later route exit")
-local launch_ai=driver.new(1);launch_ai.route=crypt;launch_ai.route_state={active=crypt,next=2};launch_ai.route_entered=true;launch_ai.route_validated=true
-local launch_k=controller.new{x=285.8,z=-16,y=15.5,yaw=math.pi};launch_k.speed=33;launch_k.vz=-33;launch_k.boost_time=2;launch_k.boost_strength=8
+-- Cathedral Circuit: the Broken Gallery is the jump route (a bridge with a route ramp); its entry, node and speeds come from the track's own marks and route data.
+local gallery
+for _,r in ipairs(cathedral.shortcuts) do if r.id=="broken_gallery" then gallery=r end end
+check(gallery and gallery.kind=="bridge" and gallery.ai_info.air_start and gallery.ai_info.air_start>2,
+    "the Broken Gallery jumps only after a technical deck approach, so it shares no airborne mouth with the main road")
+check(gallery.ai_info.min_speed>=15 and gallery.ai_info.min_speed<=tuning.maximum_speed-3,
+    "the Broken Gallery gap needs less than the kart's own top speed, so every difficulty can make it")
+local fork=gallery.node
+local approach=cathedral.points[fork-3]
+local saving=driver.new(6);saving.plan["broken_gallery:0"]=true
+local saving_k=controller.new{x=approach.x,z=approach.z,y=approach.y+.28,yaw=approach.yaw};saving_k.speed=24
+special.think(saving,saving_k,cathedral,fork-3,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=gallery.entry_gate,position=4},1)
+check(saving.plan["broken_gallery:0"] and not saving.boost_reserve,
+    "a gap that needs no earned speed reserves no Remix")
+check(saving.route_candidate==gallery or saving.route==gallery,"a chosen fast aligned approach commits to the Broken Gallery at its fork")
+local slow=driver.new(6);slow.plan["broken_gallery:0"]=true
+local near_fork=cathedral.points[fork-1]
+local slow_k=controller.new{x=near_fork.x,z=near_fork.z,y=near_fork.y+.28,yaw=near_fork.yaw};slow_k.speed=11
+special.think(slow,slow_k,cathedral,fork-1,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=gallery.entry_gate,position=4},1)
+check(slow.plan["broken_gallery:0"]==false and not slow.route,"a slow approach declines the Broken Gallery instead of falling into the yard")
+local lip
+for i=1,#gallery.points-1 do if gallery.points[i].air and not lip then lip=i end end
+local launch_ai=driver.new(1);launch_ai.route=gallery;launch_ai.route_state={active=gallery,next=2};launch_ai.route_entered=true;launch_ai.route_validated=true
+local before_lip=gallery.points[lip-1]
+local launch_k=controller.new{x=before_lip.x,z=before_lip.z,y=before_lip.y+.28,yaw=math.atan(gallery.points[lip].x-before_lip.x,gallery.points[lip].z-before_lip.z)};launch_k.speed=30;launch_k.boost_time=2;launch_k.boost_strength=8
+launch_k.vx,launch_k.vz=math.sin(launch_k.yaw)*30,math.cos(launch_k.yaw)*30
 local launch_config=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,cathedral)
-driver.step(launch_ai,launch_k,cathedral,{launch_k},launch_config,0,1,{next_gate=crypt.entry_gate,position=4},1/60)
-check(launch_ai.speed_target>=crypt.ai_info.min_speed,"the actual ramp approach does not brake for a slower authored air marker")
-check(launch_ai.target_z<crypt.points[2].z-5,"grounded jump steering aligns with the flight leg before the launch lip")
+driver.step(launch_ai,launch_k,cathedral,{launch_k},launch_config,0,1,{next_gate=gallery.entry_gate,position=4},1/60)
+check(launch_ai.speed_target>=gallery.ai_info.min_speed,"the actual ramp approach does not brake for a slower authored air marker")
 local jumper=driver.new(2);jumper.plan["gap:0"]=true
 local jump_p={routes={gap=1},risk=1,jump_skill=1,shortcut_skill=1}
 local jump_k=controller.new{x=0,z=18,y=8.28,yaw=0};jump_k.speed=25
@@ -226,51 +241,93 @@ driver.bind(mouth);emit(mouth.bus,"special_route_enter",{driver_id=1})
 check(not mouth.ai[1].route,"an incidental flared-mouth crossing does not force an unplanned corridor")
 mouth.ai[1].route_candidate=bend_track.shortcuts[1];emit(mouth.bus,"special_route_enter",{driver_id=1})
 check(mouth.ai[1].route_validated and mouth.ai[1].route==mouth.routes[1].active,"a planned route still binds its validated physical traversal")
-mouth.ai[1]=driver.new(1);mouth.routes[1].active=crypt
+mouth.ai[1]=driver.new(1);mouth.routes[1].active=gap
 emit(mouth.bus,"special_route_enter",{driver_id=1})
 check(not mouth.ai[1].route,"crossing a drop's overlapping mouth cannot override an unsafe jump veto")
-local safe_k=controller.new{x=288.3331,z=15,y=13.48,yaw=math.pi}
-local upstream=driver.new(6);upstream.plan["crypt_drop:0"]=true
-local upstream_k=controller.new{x=288.3331,z=95,y=11.4,yaw=math.pi};upstream_k.speed=33;upstream_k.boost_time=1
-special.think(upstream,upstream_k,cathedral,122,jump_p,0,{next_gate=crypt.entry_gate,position=4},1)
-check(upstream.plan["crypt_drop:0"]==false and upstream.jump_lane and upstream.jump_lane<0,
+-- The declined-gap contract, on the synthetic drop route `drop` (an airborne mouth that overlaps the main road, the case Crypt Drop used to cover): the geometry is the
+-- fixture's, the behaviour is the shared AI's. Positions come from the route's own entry node.
+local drop_track=fixtures.loop{shortcuts={{id="drop",node=5,exit_node=15,width=6,kind="drop",entry_gate=1,timeout=8,
+    points={{x=2.5,z=24,y=8,speed=23},{x=2.5,z=40,y=12,speed=26,air=true},{x=2.5,z=100,y=3,speed=24},{x=0,z=120,y=0,speed=22}}}},
+    ramps={{id="drop_lip",route="drop",point=1,offset=0,length=9,width=5,height=3,impulse=10}}}
+query.prepare(drop_track);routes.prepare(drop_track);special.prepare(drop_track)
+local drop=drop_track.shortcuts[1]
+local gn=drop.node
+local at=function(node) return drop_track.points[(node-1)%#drop_track.points+1] end
+local gp=at(gn-3)
+local safe_k=controller.new{x=gp.x,z=gp.z,y=.28,yaw=gp.yaw or 0}
+local upstream=driver.new(6);upstream.plan["drop:0"]=true
+local up=at(gn-18)
+local upstream_k=controller.new{x=up.x,z=up.z,y=.28,yaw=up.yaw or 0};upstream_k.speed=33;upstream_k.boost_time=1
+special.think(upstream,upstream_k,drop_track,(gn-19)%#drop_track.points+1,jump_p,0,{next_gate=drop.entry_gate,position=4},1)
+check(upstream.plan["drop:0"]==false and upstream.jump_lane and upstream.jump_lane<0,
     "a boost that expires before an earned-speed gap selects the safe line before the upstream ramp")
-local safe_lane=nav.safe_entry_lane(crypt,safe_k,cathedral,40,tuning.radius+.45)
-check(safe_lane and safe_lane<-1,"declining Crypt keeps the kart clear of both its overlapping mouth and launch lip")
+local safe_lane=nav.safe_entry_lane(drop,safe_k,drop_track,40,tuning.radius+.45)
+check(safe_lane and safe_lane<-1,"declining a drop keeps the kart clear of both its overlapping mouth and launch lip")
 safe_k.speed=25
-local declined=driver.new(1);declined.plan["crypt_drop:0"]=false
-special.think(declined,safe_k,cathedral,137,jump_p,0,{next_gate=crypt.entry_gate,position=1},1)
+local declined=driver.new(1);declined.plan["drop:0"]=false
+special.think(declined,safe_k,drop_track,gn-3,jump_p,0,{next_gate=drop.entry_gate,position=1},1)
 check(not declined.route and declined.jump_approach and declined.jump_lane<-2 and not declined.safe_entry_blocked,
     "an actual declined-gap decision reserves a full safe corridor before its physical entrance")
 declined.near_count=1;declined.near[1]={id=2,forward=3,lateral=declined.jump_lane}
-special.think(declined,safe_k,cathedral,137,jump_p,0,{next_gate=crypt.entry_gate,position=1},1.1)
+special.think(declined,safe_k,drop_track,gn-3,jump_p,0,{next_gate=drop.entry_gate,position=1},1.1)
 check(not declined.safe_entry_blocked and declined.jump_lane<declined.near[1].lateral-1.8,
     "an occupied preferred bypass uses another free lane inside the safe main-road corridor")
 local overlap=driver.new(6);overlap.lateral=4;overlap.near_count=1;overlap.near[1]={id=2,forward=0,lateral=-2.1}
 check(traffic.merge_lane(overlap,-2.1,-1,10,1.95)==nil,
     "a free far-side lane never permits steering across a kart already alongside")
-local corridor=nav.safe_entry_lane(crypt,safe_k,cathedral,120,require("game.content.foundation.ai").kart_clearance)
+local corridor=nav.safe_entry_lane(drop,safe_k,drop_track,120,require("game.content.foundation.ai").kart_clearance)
 declined.near_count=0
-for lane=corridor,-(cathedral.points[137].width or cathedral.width)/2+tuning.radius+.45,-1.95 do
+for lane=corridor,-(drop_track.points[gn-3].width or drop_track.width)/2+tuning.radius+.45,-1.95 do
     declined.near_count=declined.near_count+1;declined.near[declined.near_count]={id=declined.near_count+1,forward=3,lateral=lane}
 end
-special.think(declined,safe_k,cathedral,137,jump_p,0,{next_gate=crypt.entry_gate,position=1},1.15)
+special.think(declined,safe_k,drop_track,gn-3,jump_p,0,{next_gate=drop.entry_gate,position=1},1.15)
 check(declined.safe_entry_blocked and not declined.route,"occupied safe approach space makes the AI wait rather than commit to the gap")
-local waiting_config=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,cathedral)
+local waiting_config=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,drop_track)
 declined.random=random.seed(731,1);declined.next_decision=math.huge;declined.planned_speed=25;declined.cruise_speed=25
-declined.target_lane=declined.jump_lane;declined.state="YIELD";safe_k.vz=-25
-driver.step(declined,safe_k,cathedral,{safe_k},waiting_config,0,1.2,{position=1},1/60)
+declined.target_lane=declined.jump_lane;declined.state="YIELD";safe_k.vx,safe_k.vz=0,25*math.cos(safe_k.yaw)
+driver.step(declined,safe_k,drop_track,{safe_k},waiting_config,0,1.2,{position=1},1/60)
 check(declined.speed_target==0 and declined.brake>.9 and declined.throttle==0,
     "an occupied gap bypass applies the real brakes instead of creeping onto its launch ramp")
 declined.lateral=declined.jump_lane
-special.think(declined,safe_k,cathedral,137,jump_p,0,{next_gate=crypt.entry_gate,position=1},1.3)
+special.think(declined,safe_k,drop_track,gn-3,jump_p,0,{next_gate=drop.entry_gate,position=1},1.3)
 check(not declined.safe_entry_blocked,"a kart already in the safe corridor can follow traffic without waiting for a redundant lane change")
 declined.lateral=4;for i=1,declined.near_count do declined.near[i].forward=12 end
-special.think(declined,safe_k,cathedral,137,jump_p,0,{next_gate=crypt.entry_gate,position=1},1.4)
+special.think(declined,safe_k,drop_track,gn-3,jump_p,0,{next_gate=drop.entry_gate,position=1},1.4)
 check(not declined.safe_entry_blocked,"a free merge gap behind a distant kart cannot deadlock the bypass queue")
-safe_k.x,safe_k.z=cathedral.points[145].x,cathedral.points[145].z
-check(nav.safe_entry_lane(crypt,safe_k,cathedral,40,tuning.radius+.45)==nil,
+safe_k.x,safe_k.z=at(gn+5).x,at(gn+5).z
+check(nav.safe_entry_lane(drop,safe_k,drop_track,40,tuning.radius+.45)==nil,
     "safe-route alignment ends after the launch lip instead of following the shortcut to its exit")
+-- Cathedral Circuit's own declined routes: the Broken Gallery has a flat approach and no airborne mouth, so a driver that declines it needs no bypass corridor; the
+-- twin-ramp jumps are chosen by skill and risk: a skilled, risk-taking driver behind the leader aims for the high ramp, a cautious one for the wide safe ramp.
+local safe_gallery=driver.new(1);safe_gallery.seed=731;safe_gallery.plan["broken_gallery:0"]=false
+local fk=controller.new{x=approach.x,z=approach.z,y=approach.y+.28,yaw=approach.yaw};fk.speed=24
+special.think(safe_gallery,fk,cathedral,fork-3,jump_p,0,{next_gate=gallery.entry_gate,position=1},1)
+check(not safe_gallery.route and not safe_gallery.jump_approach,"a driver that declines the Broken Gallery needs no safe-entry corridor")
+for _,pair in ipairs({{"gap_normal","gap_risk"},{"bell_normal","bell_risk"}}) do
+    local normal,risk
+    for _,r in ipairs(cathedral.ramps) do if r.id==pair[1] then normal=r elseif r.id==pair[2] then risk=r end end
+    local base=cathedral.points[normal.node-4]
+    local function drive(skill,risk_taking,position)
+        local a=driver.new(3);a.seed=731
+        local k=controller.new{x=base.x,z=base.z,y=base.y+.28,yaw=base.yaw};k.speed=24
+        special.think(a,k,cathedral,normal.node-4,{routes={},risk=risk_taking,jump_skill=skill,shortcut_skill=skill},0,{next_gate=1,position=position},1)
+        return a
+    end
+    local cautious=drive(.2,.2,3)
+    check(cautious.jump_ramp==normal and cautious.jump_lane==normal.offset,"a cautious driver aims for the wide "..pair[1].." ramp")
+    local seen=false
+    for id=1,40 do
+        local a=driver.new(id);a.seed=731
+        local k=controller.new{x=base.x,z=base.z,y=base.y+.28,yaw=base.yaw};k.speed=24
+        special.think(a,k,cathedral,normal.node-4,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=4},1)
+        if a.jump_ramp==risk then seen=true end
+    end
+    check(seen,"skilled risk-taking drivers behind the leader take the high "..pair[2].." ramp")
+    local leader=driver.new(2);leader.seed=731
+    local k=controller.new{x=base.x,z=base.z,y=base.y+.28,yaw=base.yaw};k.speed=24
+    special.think(leader,k,cathedral,normal.node-4,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=1},1)
+    check(leader.jump_ramp==normal,"the leader protects the lead on the safe "..pair[1].." ramp")
+end
 local folded={points={{x=0,z=0},{x=0,z=10},{x=2,z=10},{x=2,z=0}}}
 check(nav.nearest_on_route(folded,2,5)==3 and nav.nearest_on_route(folded,2,5,2)==1,
     "nearby shortcut legs cannot skip the next ordered route marker")

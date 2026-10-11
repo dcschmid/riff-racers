@@ -134,7 +134,7 @@ def gothic_layer(y, az, rng, base, spacing, tallest, windows, fires):
         hv = np.modf(np.sin(np.floor((dx + w) * 1500) * 9.1 + np.floor(y * 900) * 4.3 + rng.random() * 71) * 4375.85)[0] % 1
         lit |= win & (hv > 1 - windows)
         if rng.random() < fires:
-            fx, fy = hb + hs, np.hypot(dx / .022, (y - (hb + hs + .004)) / .016)
+            fx, fy = hb + hs, np.hypot(dx / .011, (y - (hb + hs + .002)) / .008)
             fire = np.maximum(fire, np.exp(-fy ** 2))
         mask |= m
         a += w * 2 + rng.uniform(.006, .04) * spacing
@@ -307,33 +307,53 @@ def machine_smog(d):
 
 
 # --------------------------------------------------------------------------------------------- CATHEDRAL
+CATHEDRAL_MOON = (.46, .20)            # azimuth (0 = the nave straight heading north) and elevation (sine): a low full moon rising over the ruins, inside the chase camera's frame
+CATHEDRAL_FIRES = (-2.6, -1.4, .15, 1.2, 2.3)
+
+
 def cathedral_vault(d):
+    """Moonlit gothic night: deep blue gradient, a big low moon with a cyan-violet halo, thin silver cloud banks, stars and three depths of ruined spires and towers
+    (haze-lit far layer, a middle layer, a near layer that is deep blue rather than black) with a few lit windows and watch fires."""
     y = d[:, :, 1]; az = np.arctan2(d[:, :, 0], d[:, :, 2]); h = np.clip(y, 0, 1)
-    glows = (-2.4, -.4, 1.5)
+    glows = CATHEDRAL_FIRES
     warm = np.zeros_like(y)
     for c in glows:
-        warm = np.maximum(warm, np.exp(-wrap(az - c) ** 2 / .5))
-    horizon = vec(.06, .035, .03) + (vec(.50, .13, .035) - vec(.06, .035, .03)) * (warm * .9)[..., None]
-    rgb = gradient(h, horizon, vec(.05, .028, .03), vec(.008, .006, .01), .3, .7)
-    rgb += (warm ** 1.5 * np.exp(-h / .16))[..., None] * vec(.2, .055, .015)
-    # Drifting ash and furnace smoke in the vault: dark bands lit from below.
-    rgb = noise_bank(rgb, az, h, .12, .10, 18, 5, .65, vec(.22, .07, .03) * (.35 + warm[..., None]), .36)
-    rgb = noise_bank(rgb, az, h, .38, .16, 12, 8, .5, vec(.05, .03, .03), .4)
-    # Gothic ribs: pointed arches on the horizon ring, ember light shining through every other bay.
-    bays = 12
-    cell = (az + np.pi) / (2 * np.pi) * bays
-    local = (cell % 1.0) * 2 - 1
-    arch_top = .50
-    inside = (np.abs(local) < 1 - (h / arch_top) ** 1.6 * 1.0) & (h < arch_top)
-    rib = (np.abs(np.abs(local) - (1 - (h / arch_top) ** 1.6)) < .045) & (h < arch_top + .02)
-    bay_id = np.floor(cell).astype(int)
-    glowing = (bay_id % 2 == 0)
-    rgb = np.where((inside & glowing)[..., None], rgb * .55 + vec(.30, .09, .03) * (.4 + .6 * np.exp(-h / .3))[..., None], rgb)
-    rgb = np.where((rib & (h > .01))[..., None], vec(.018, .014, .016), rgb)
-    pillar = (np.abs(np.abs(local) - 1) < .05) & (y > 0)
-    rgb = np.where(pillar[..., None], vec(.015, .012, .014), rgb)
+        warm = np.maximum(warm, np.exp(-wrap(az - c) ** 2 / .22))
+    mx, mz = np.cos(np.arcsin(CATHEDRAL_MOON[1])) * np.sin(CATHEDRAL_MOON[0]), np.cos(np.arcsin(CATHEDRAL_MOON[1])) * np.cos(CATHEDRAL_MOON[0])
+    moon = vec(mx, CATHEDRAL_MOON[1], mz)
+    ang = np.arccos(np.clip(d @ moon, -1, 1))
+    hz, lo, mid, up, zen = vec(.22, .26, .44), vec(.13, .16, .34), vec(.07, .09, .24), vec(.035, .05, .16), vec(.012, .02, .075)
+    t = h[..., None]
+    rgb = np.where(t < .08, hz + (lo - hz) * np.clip(t / .08, 0, 1),
+          np.where(t < .28, lo + (mid - lo) * np.clip((t - .08) / .20, 0, 1),
+          np.where(t < .62, mid + (up - mid) * np.clip((t - .28) / .34, 0, 1), up + (zen - up) * np.clip((t - .62) / .38, 0, 1))))
+    rgb = rgb + (warm ** 2 * np.exp(-h / .07))[..., None] * vec(.22, .09, .03)
+    # moon: a large bright disc with maria, a tight silver halo and a wide cyan-violet glow
+    rgb += (np.exp(-(ang / .55) ** 2))[..., None] * vec(.05, .07, .16)
+    rgb += (np.exp(-(ang / .20) ** 2))[..., None] * vec(.16, .20, .34)
+    rgb += (np.exp(-(ang / .095) ** 2))[..., None] * vec(.22, .26, .36)
+    # the disc edge is anti-aliased (about two cubemap texels): a hard edge turns into visible blocks once the face is magnified on screen
+    edge = lambda r, w: np.clip((r - ang) / w + .5, 0, 1)[..., None]
+    maria = (value_noise((az + np.pi) / (2 * np.pi) * 90, h * 90, 90, 5) > .60)[..., None]
+    rgb = rgb + (vec(.82, .90, 1.0) - rgb) * edge(.076, .0030)
+    rgb = rgb + (np.where(maria, vec(.80, .84, .94), vec(.96, .97, 1.0)) - rgb) * edge(.0725, .0030)
+    # thin silver and violet cloud banks, brightest near the moon
+    near_moon = np.exp(-(wrap(az - CATHEDRAL_MOON[0]) / .9) ** 2)[..., None]
+    rgb = noise_bank(rgb, az, h, .10, .06, 24, 3, .55, vec(.30, .34, .52) * (.55 + near_moon * .6))
+    rgb = noise_bank(rgb, az, h, .27, .09, 16, 9, .42, vec(.16, .15, .34) * (.7 + near_moon * .5))
+    rgb = noise_bank(rgb, az, h, .46, .12, 11, 17, .30, vec(.09, .10, .26))
+    stars(rgb, az, h, .9958, .24, (.34, .36, .52), 260)
+    # three skyline depths, painted back to front
+    for seed, layer, base, tallest, windows, fires in ((23, 0, vec(.15, .18, .34), .090, .06, .10), (47, 1, vec(.085, .10, .23), .125, .09, .12), (31, 2, vec(.050, .058, .15), .165, .12, .16)):
+        rng = np.random.default_rng(seed)
+        mask, lit, fire = gothic_layer(y, az, rng, base, 1.0 + layer * .2, tallest, windows, fires)
+        side = np.exp(-(wrap(az - CATHEDRAL_MOON[0]) / .8) ** 2)[..., None]
+        rim = (np.clip(1 - (tallest - y) / .02, 0, 1) * (y < tallest))[..., None]
+        rgb[mask] = (base + vec(.10, .14, .26) * side * (1 - layer * .25) * rim + vec(.18, .08, .04) * (warm[..., None] ** 2) * np.clip(1 - y / .07, 0, 1)[..., None] * .8)[mask]
+        rgb[lit & mask] = vec(1.0, .68, .34) if layer < 2 else vec(1.0, .62, .26)
+        rgb += fire[..., None] * vec(1.0, .56, .22) * .8 * (layer + 1) / 3
     below = y < -.004
-    rgb[below] = (vec(.03, .02, .02) + horizon * .4 * np.exp(y / .04)[..., None])[below]
+    rgb[below] = (vec(.025, .03, .06) + hz * .22 * np.exp(y / .035)[..., None])[below]
     return rgb
 
 

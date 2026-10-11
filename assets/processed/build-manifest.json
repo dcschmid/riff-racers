@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "38775aa8e26df55158efa19e9293ac968c52ceb60733c75c114f6fa0f6821ace",
+  "track_geometry_sha256": "14a72ee630495ee30c57ec68519a2d1bba8585313e3416165545e95102698f9f",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -39,6 +39,7 @@
     "assets/processed/metal/grandstand-lite-b.glb": "5d531c915288ef26485a144aae76035c7ed851cf214a79d7808ecd86239cdf11",
     "assets/processed/metal/grandstand-tall-a.glb": "d1d19250d422ad2f085e04f5a7f5647c65476c3c1367687f0465befa2ab092bf",
     "assets/processed/metal/ground-yard.glb": "8da89ebb64dbde1be3245aaa980bf16e1b1aae739b07f4d4121bb9d66c700086",
+    "assets/processed/metal/guitar-monolith.glb": "603273bdefcddb96784b3e5170a1e905b2b5506ae489afc4610037ec4e4d7707",
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-barrier-b.glb": "9f81db9bd5411cdd4255465bd65af633e11752fe567bea8078341c6dafbae434",
     "assets/processed/metal/iron-pit-bay-a.glb": "76dba731ce28164b7bc892141436f78d0e02302e6495ef3441eef5057395c422",
@@ -109,9 +110,9 @@
     "c05_canyon": 74440,
     "c06_guitar": 43212,
     "c07_guitar": 39772,
-    "c08_guitar": 63996,
-    "c09_guitar": 45629,
-    "c10_forge": 49142,
+    "c08_guitar": 66468,
+    "c09_guitar": 36869,
+    "c10_forge": 50678,
     "c11_backstage": 56916,
     "c12_backstage": 62016,
     "c13_jump": 37700,

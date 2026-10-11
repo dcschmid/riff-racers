@@ -24,7 +24,7 @@ SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-core-wall': (16.2, 3.5), 'riot-core-portal': (25.4, 5.7), 'razor-press-frame': (9.6, 9.7), 'razor-press-head': (4.7, 6.3),
              'riot-driftwall-l': (16.5, 3.3), 'riot-driftwall-r': (16.5, 3.3), 'riot-chevron-post-l': (4.7, 1.3), 'riot-chevron-post-r': (4.7, 1.3), 'riot-shortcut-board': (9.3, 1.2), 'riot-tower-a': (16.0, 13.0),
              'riot-crane': (14.0, 6.0), 'riot-core-roof': (26.0, 18.4), 'riot-plaza': (56.0, 42.0),
-             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0)})       # clearance footprints (the pylons stand in front of the terraces)
+             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-citadel': (122.0, 55.0)})       # clearance footprints (the pylons stand in front of the terraces)
 STANDS = [('riot-stand-e', 16.4, 8.6), ('riot-stand-f', 16.4, 7.9)]        # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed)
 GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
@@ -100,6 +100,30 @@ def plazas(P, track, rng):
             break
 
 
+CITADEL = (78.0, 252.0)             # the Blade Line's destination: infield, just east of Knife Alley, 260 m from the grid (the chase camera sees 300 m)
+CITADEL_SCALE = .5                  # 61 m wide and 59 m tall: the chase camera sees only 12 degrees above the horizon, so at 260 m a landmark must stay under about 55 m to show its skull
+CITADEL_FACING = (0.0, 60.0)        # its front looks down the start straight
+CITADEL_STACKS = (54.0, 14.0, 99.0)  # model x of the smokestacks (mirrored), depth behind the front, crown height
+CITADEL_FLAME = 2.8
+
+
+def riot_citadel(P):
+    """The Riot Citadel (a 119 m model, scaled .5): a gothic-industrial fortress with a bone skull between two razor blades, flanking towers, cranes and two smokestacks
+    that burn at the top. It closes the view down the 178 m Blade Line (the long start straight) and shows over the Knife Alley stands."""
+    x, z = CITADEL
+    yaw = math.atan2(CITADEL_FACING[0] - x, CITADEL_FACING[1] - z)
+    if not P.put('riot_citadel', 'riot-citadel', x, z, yaw, scale=[CITADEL_SCALE] * 3, spans=True):
+        raise RuntimeError('riot citadel has no room')
+    P.occupied.append((x, z, 72.0 * CITADEL_SCALE))         # the stacks stand 54 m off the centre: keep every filler out of the whole compound
+    c, s = math.cos(yaw), math.sin(yaw)
+    sx_, depth, top = CITADEL_STACKS
+    for side in (-1, 1):
+        lx, lz = side * sx_ * CITADEL_SCALE, -depth * CITADEL_SCALE       # model depth +Y (behind the front) is glTF -Z
+        wx, wz = x + lx * c + lz * s, z - lx * s + lz * c
+        P.flames.append((wx, top * CITADEL_SCALE, wz, CITADEL_FLAME * CITADEL_SCALE, True))
+        P.embers.append((wx, top * CITADEL_SCALE, wz, CITADEL_FLAME * CITADEL_SCALE))
+
+
 def dress(P, ctx):
     m, track, nodes = ctx.marks, P.track, ctx.nodes
     rng = random.Random(2026)
@@ -109,6 +133,7 @@ def dress(P, ctx):
     P.embers = []                                   # (x, y, z, scale)
     P.crowds = []
     P.pit_crowd = []
+    riot_citadel(P)                                                       # landmark first: every filler rule respects it
     # --- RIOT ARENA: scaffold stands on both sides of the straight, burner pylons, banners, speaker towers, the RIFF RACERS gantry
     pit_lo, pit_hi = ctx.zone('pit')
     lo, hi = ctx.zone('arena')

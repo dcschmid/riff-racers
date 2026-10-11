@@ -1,0 +1,101 @@
+"""CATHEDRAL CIRCUIT dressing: the orchestration (landmarks first, then the filler rules), shared helpers, animated life and light pools.
+
+Every placement is node-relative (P.at_node / P.line / P.put through a node frame), so retuning the lap moves the scenery with it. The modules are authored in the live
+Blender session (assets/blender/metal/README.md, "Cathedral Circuit kit"); the footprints below are what the Placer reserves for each of them.
+"""
+import math
+import layout_props
+from layout_features import at
+from layout_life import entry
+
+SIZE = {
+    'cath-nave-bay-a': (14, 3.6), 'cath-nave-bay-b': (14, 3.6), 'cath-nave-bay-c': (14, 3.6), 'cath-nave-arch': (34, 5), 'cath-torch': (1.2, 1.2), 'cath-brazier': (2.7, 2.7),
+    'cath-barrier-a': (.6, 4.5), 'cath-barrier-b': (.6, 4.5), 'cath-start-gantry': (35, 4), 'cath-banner-a': (3, .4), 'cath-stand-a': (20.2, 12.6), 'cath-stand-b': (20.2, 12.6),
+    'cath-rose-wall': (73, 13), 'cath-statue': (40, 40), 'cath-apse-bay-a': (23, 6.5), 'cath-apse-bay-b': (23, 6.5), 'cath-apse-bay-c': (23, 6.5),
+    'cath-cloister-bay-a': (8, 2.6), 'cath-cloister-bay-b': (8, 2.6), 'cath-well': (6, 6), 'cath-cloister-gate': (11, 3), 'cath-tree-a': (4.4, 4.4), 'cath-tree-b': (4.4, 4.4), 'cath-bush': (3.4, 3),
+    'cath-viaduct-05': (12, 25), 'cath-viaduct-08': (12, 25), 'cath-viaduct-11': (12, 25), 'cath-viaduct-14': (12, 25), 'cath-viaduct-17': (12, 25),
+    'cath-ruin-wall-a': (14, 3), 'cath-ruin-wall-b': (14, 3), 'cath-ruin-wall-c': (14, 3), 'cath-arch-gate-a': (36, 5), 'cath-arch-gate-b': (36, 5),
+    'cath-water-a': (30, 30), 'cath-water-b': (70, 18), 'cath-bell-tower': (28, 28),
+    'cath-pit-wall-a': (6, 1.1), 'cath-pit-wall-b': (6, 1.1), 'cath-pit-wall-c': (6, 1.1), 'cath-pit-wall-nose': (4, 1.2), 'cath-pit-bay-a': (10.4, 8.2), 'cath-pit-bay-b': (10.4, 8.2),
+    'cath-pit-bay-c': (10.4, 8.2), 'cath-pit-bay-end': (.8, 8.2), 'cath-pit-gantry-entry': (13, 2), 'cath-pit-gantry-exit': (13, 2), 'cath-pit-sign-entry': (6, 1.2),
+    'cath-pit-sign-lane': (3.6, .6), 'cath-pit-lamp': (3, 1.6), 'cath-pit-post': (.5, .5), 'cath-pit-crew-a': (1, 1), 'cath-pit-crew-b': (1, 1),
+    'cath-far-tower-a': (11, 11), 'cath-far-tower-b': (9, 9), 'cath-far-nave-a': (70, 6), 'cath-far-nave-b': (70, 6), 'cath-far-spire': (12, 12), 'cath-chevron-l': (2.6, .9),
+    'cath-chevron-r': (2.6, .9),
+    'cath-ground-plate-a': (28, 28), 'cath-ground-plate-b': (28, 28),
+    'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
+}
+layout_props.SIZE.update(SIZE)
+FLAME_ASSET = 'flame-nave'
+
+
+def walk(ctx, node, meters):
+    """(node, along) of the point `meters` along the lap from `node`: feed it to P.at_node(..., node, lateral, along=along)."""
+    nodes, n = ctx.nodes, len(ctx.nodes)
+    i = node
+    while True:
+        a, b = nodes[(i - 1) % n], nodes[i % n]
+        d = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if meters <= d:
+            return i, meters
+        meters -= d
+        i = i % n + 1
+
+
+def stations(ctx, lo, hi, meters, first=None):
+    """(node, along) every `meters` of road between node `lo` and node `hi` (the node step differs between the sections, so spacing is always in metres)."""
+    nodes = ctx.nodes
+    total = sum(math.hypot(nodes[i]['x'] - nodes[i - 1]['x'], nodes[i]['z'] - nodes[i - 1]['z']) for i in range(lo, hi))
+    s = meters / 2 if first is None else first
+    while s < total:
+        yield walk(ctx, lo, s)
+        s += meters
+
+
+def place(P, ctx, base, asset, node, meters, lateral, **kw):
+    """P.at_node at `meters` after `node` (the arcs and straights of a section are placed by distance, not by node count)."""
+    i, along = walk(ctx, node, meters)
+    return P.at_node(base, asset, i, lateral, along=along, **kw)
+
+
+def flame(P, item, lift, scale=1.0):
+    """Register an animated flame (a life entry) above a placed prop."""
+    if item is not None:
+        p = item['position']
+        P.flames.append((p['x'], p['y'] + lift, p['z'], scale))
+
+
+def dress(P, ctx):
+    from tracks import cathedral_dress_nave as nave
+    from tracks import cathedral_dress_start as start
+    from tracks import cathedral_dress_apse as apse
+    from tracks import cathedral_dress_cloister as cloister
+    from tracks import cathedral_dress_ruins as ruins
+    P.flames = []
+    P.hardware = []
+    start.start(P, ctx)
+    nave.nave(P, ctx)
+    apse.apse(P, ctx)
+    cloister.cloister(P, ctx)
+    ruins.ruins(P, ctx)
+    from tracks import cathedral_dress_pit as pit
+    from tracks import cathedral_dress_far as far
+    pit.dress_pit(P, ctx)
+    far.chevrons(P, ctx)
+    far.far_ring(P, ctx)
+    from tracks import cathedral_dress_ground as ground
+    ground.plates(P, ctx)
+    return P
+
+
+def life(P, ctx):
+    out = list(P.hardware)
+    for k, (x, y, z, s) in enumerate(P.flames):
+        out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
+                         environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
+                                                    phase=round((k % 7) * .137, 3))))
+    return out
+
+
+def light_pools(P, ctx):
+    from tracks import cathedral_dress_pit as pit
+    return pit.pit_light_pools(P, ctx)

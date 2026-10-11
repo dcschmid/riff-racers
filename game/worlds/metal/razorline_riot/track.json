@@ -5662,6 +5662,21 @@
    "yaw": -4.5437
   },
   {
+   "id": "riot_citadel_1",
+   "asset": "assets/processed/metal/riot-citadel.glb",
+   "position": {
+    "x": 78.0,
+    "y": 0.0,
+    "z": 252.0
+   },
+   "yaw": -2.7557,
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
    "id": "grid_stand_1",
    "asset": "assets/processed/metal/riot-stand-e.glb",
    "position": {
@@ -11460,9 +11475,9 @@
    "id": "plaza_3",
    "asset": "assets/processed/metal/riot-plaza.glb",
    "position": {
-    "x": 88.827,
+    "x": 72.231,
     "y": 0.0,
-    "z": 297.534
+    "z": 66.862
    },
    "yaw": -1.5708
   },
@@ -11470,9 +11485,9 @@
    "id": "plaza_4",
    "asset": "assets/processed/metal/riot-plaza.glb",
    "position": {
-    "x": 72.231,
+    "x": 502.179,
     "y": 0.0,
-    "z": 66.862
+    "z": 497.946
    },
    "yaw": -1.5708
   },
@@ -14083,21 +14098,36 @@
   },
   {
    "id": "skyline_29",
-   "asset": "assets/processed/metal/riot-tower-c.glb",
+   "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
-    "x": 267.471,
+    "x": 122.268,
     "y": 0.0,
-    "z": -251.589
+    "z": 279.282
    },
-   "yaw": -0.4114,
+   "yaw": -1.677,
    "scale": [
-    1.338,
-    1.338,
-    1.338
+    0.903,
+    0.903,
+    0.903
    ]
   },
   {
    "id": "skyline_30",
+   "asset": "assets/processed/metal/riot-mast.glb",
+   "position": {
+    "x": -112.283,
+    "y": 0.0,
+    "z": 59.1
+   },
+   "yaw": 1.8303,
+   "scale": [
+    0.983,
+    0.983,
+    0.983
+   ]
+  },
+  {
+   "id": "skyline_31",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
     "x": -80.027,
@@ -14112,7 +14142,7 @@
    ]
   },
   {
-   "id": "skyline_31",
+   "id": "skyline_32",
    "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
     "x": 613.953,
@@ -14127,7 +14157,7 @@
    ]
   },
   {
-   "id": "skyline_32",
+   "id": "skyline_33",
    "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
     "x": 217.551,
@@ -14142,7 +14172,7 @@
    ]
   },
   {
-   "id": "skyline_33",
+   "id": "skyline_34",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
     "x": -7.187,
@@ -14157,7 +14187,7 @@
    ]
   },
   {
-   "id": "skyline_34",
+   "id": "skyline_35",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 219.194,
@@ -14172,7 +14202,7 @@
    ]
   },
   {
-   "id": "skyline_35",
+   "id": "skyline_36",
    "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
     "x": 545.445,
@@ -14187,7 +14217,7 @@
    ]
   },
   {
-   "id": "skyline_36",
+   "id": "skyline_37",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 345.911,
@@ -14202,7 +14232,7 @@
    ]
   },
   {
-   "id": "skyline_37",
+   "id": "skyline_38",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 173.277,
@@ -14217,7 +14247,7 @@
    ]
   },
   {
-   "id": "skyline_38",
+   "id": "skyline_39",
    "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
     "x": 37.685,
@@ -14232,7 +14262,7 @@
    ]
   },
   {
-   "id": "skyline_39",
+   "id": "skyline_40",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 539.713,
@@ -14247,7 +14277,7 @@
    ]
   },
   {
-   "id": "skyline_40",
+   "id": "skyline_41",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 278.047,
@@ -14262,7 +14292,7 @@
    ]
   },
   {
-   "id": "skyline_41",
+   "id": "skyline_42",
    "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
     "x": 376.834,
@@ -14277,7 +14307,7 @@
    ]
   },
   {
-   "id": "skyline_42",
+   "id": "skyline_43",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 111.319,
@@ -14292,7 +14322,7 @@
    ]
   },
   {
-   "id": "skyline_43",
+   "id": "skyline_44",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
     "x": -115.369,
@@ -14307,7 +14337,7 @@
    ]
   },
   {
-   "id": "skyline_44",
+   "id": "skyline_45",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 502.581,
@@ -14322,7 +14352,7 @@
    ]
   },
   {
-   "id": "skyline_45",
+   "id": "skyline_46",
    "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
     "x": 167.268,
@@ -14337,7 +14367,7 @@
    ]
   },
   {
-   "id": "skyline_46",
+   "id": "skyline_47",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 617.76,
@@ -14352,7 +14382,7 @@
    ]
   },
   {
-   "id": "skyline_47",
+   "id": "skyline_48",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 172.342,
@@ -14367,7 +14397,7 @@
    ]
   },
   {
-   "id": "skyline_48",
+   "id": "skyline_49",
    "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
     "x": 200.014,
@@ -14382,7 +14412,7 @@
    ]
   },
   {
-   "id": "skyline_49",
+   "id": "skyline_50",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 327.068,
@@ -14397,7 +14427,7 @@
    ]
   },
   {
-   "id": "skyline_50",
+   "id": "skyline_51",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 102.146,
@@ -14412,7 +14442,7 @@
    ]
   },
   {
-   "id": "skyline_51",
+   "id": "skyline_52",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 60.019,
@@ -14427,7 +14457,7 @@
    ]
   },
   {
-   "id": "skyline_52",
+   "id": "skyline_53",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 289.241,
@@ -14442,7 +14472,7 @@
    ]
   },
   {
-   "id": "skyline_53",
+   "id": "skyline_54",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 331.181,
@@ -14457,7 +14487,7 @@
    ]
   },
   {
-   "id": "skyline_54",
+   "id": "skyline_55",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": -104.094,
@@ -14472,7 +14502,7 @@
    ]
   },
   {
-   "id": "skyline_55",
+   "id": "skyline_56",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 543.463,
@@ -14487,7 +14517,7 @@
    ]
   },
   {
-   "id": "skyline_56",
+   "id": "skyline_57",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 219.4,
@@ -14502,7 +14532,7 @@
    ]
   },
   {
-   "id": "skyline_57",
+   "id": "skyline_58",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 149.233,
@@ -14517,7 +14547,7 @@
    ]
   },
   {
-   "id": "skyline_58",
+   "id": "skyline_59",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 586.564,
@@ -14532,7 +14562,7 @@
    ]
   },
   {
-   "id": "skyline_59",
+   "id": "skyline_60",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 576.187,
@@ -14547,7 +14577,7 @@
    ]
   },
   {
-   "id": "skyline_60",
+   "id": "skyline_61",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 564.384,
@@ -14562,7 +14592,7 @@
    ]
   },
   {
-   "id": "skyline_61",
+   "id": "skyline_62",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 268.546,
@@ -14577,7 +14607,7 @@
    ]
   },
   {
-   "id": "skyline_62",
+   "id": "skyline_63",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 142.435,
@@ -14592,7 +14622,7 @@
    ]
   },
   {
-   "id": "skyline_63",
+   "id": "skyline_64",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 183.679,
@@ -14604,21 +14634,6 @@
     1.068,
     1.068,
     1.068
-   ]
-  },
-  {
-   "id": "skyline_64",
-   "asset": "assets/processed/metal/riot-silos.glb",
-   "position": {
-    "x": 544.738,
-    "y": 0.0,
-    "z": 496.942
-   },
-   "yaw": -1.8387,
-   "scale": [
-    1.045,
-    1.045,
-    1.045
    ]
   }
  ],
@@ -14700,6 +14715,7 @@
   "assets/processed/metal/riot-chevron-post-l.glb",
   "assets/processed/metal/riot-chevron-post-r.glb",
   "assets/processed/metal/riot-chevron-r.glb",
+  "assets/processed/metal/riot-citadel.glb",
   "assets/processed/metal/riot-container-stack.glb",
   "assets/processed/metal/riot-core-hoist.glb",
   "assets/processed/metal/riot-core-portal.glb",

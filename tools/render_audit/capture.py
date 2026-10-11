@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser()
 p.add_argument('--label',required=True)
-p.add_argument('--engine',default=str(ROOT/'.cache/defold/dmengine'))
+p.add_argument('--engine',default=str(next((e for e in (ROOT/'.cache/defold/dmengine',ROOT/'build/engines/debug/combined/x86_64-linux/dmengine') if e.exists()),ROOT/'build/engines/debug/combined/x86_64-linux/dmengine')))
 p.add_argument('--project-file',default='build/default/game.projectc',help='Optional isolated build archive for before/after reviews')
 p.add_argument('--config',action='append',default=[])
 p.add_argument('--driver',help='Development-only player driver id, e.g. nova_pulse')

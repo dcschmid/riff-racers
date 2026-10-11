@@ -264,12 +264,12 @@
     }
   },
   "cathedral_of_ash": {
-    "pace_target": 55,
+    "pace_target": 96,
     "pace_points": 500,
     "challenges": [
       {
-        "id": "ash_podium",
-        "display_name": "Ash Podium",
+        "id": "cathedral_podium",
+        "display_name": "Cathedral Podium",
         "description": "Finish in the Top 3.",
         "condition": "position",
         "target": 3,
@@ -280,11 +280,11 @@
         "repeatable": false
       },
       {
-        "id": "leap_the_ledge",
-        "display_name": "Leap the Ledge",
-        "description": "Complete the Crypt Drop.",
+        "id": "cloister_runner",
+        "display_name": "Cloister Runner",
+        "description": "Complete the Cloister Cut.",
         "condition": "route",
-        "target": "crypt_drop",
+        "target": "cloister_cut",
         "reward": {
           "fans": 100
         },
@@ -292,11 +292,11 @@
         "repeatable": false
       },
       {
-        "id": "ember_riff",
-        "display_name": "Ember Riff",
-        "description": "Earn 3500 Riff Score.",
-        "condition": "riff_score",
-        "target": 3500,
+        "id": "gallery_leap",
+        "display_name": "Gallery Leap",
+        "description": "Clear the gap on the Broken Gallery.",
+        "condition": "route",
+        "target": "broken_gallery",
         "reward": {
           "fans": 100
         },
@@ -304,8 +304,8 @@
         "repeatable": false
       },
       {
-        "id": "clean_mass",
-        "display_name": "Clean Mass",
+        "id": "quiet_vigil",
+        "display_name": "Quiet Vigil",
         "description": "Finish without respawning.",
         "condition": "respawns",
         "target": 0,
@@ -316,11 +316,11 @@
         "repeatable": false
       },
       {
-        "id": "requiem_pace",
-        "display_name": "Requiem Pace",
-        "description": "Complete a lap under 52 seconds.",
+        "id": "nave_pace",
+        "display_name": "Nave Pace",
+        "description": "Complete a lap under 96 seconds.",
         "condition": "best_lap",
-        "target": 52,
+        "target": 96,
         "reward": {
           "fans": 100
         },
@@ -329,26 +329,27 @@
       }
     ],
     "calibration": {
-      "track_length_m": 1324,
-      "normal_flying_lap": 54.0,
-      "technical_flying_lap": 47.9,
+      "track_length_m": 2521.0,
+      "normal_flying_lap": 100.61,
+      "technical_flying_lap": 92.73,
       "lap_bands": {
         "novice": [
-          55.0,
-          62.0
+          102.0,
+          118.0
         ],
         "normal": [
-          50.0,
-          58.0
+          92.0,
+          106.0
         ],
         "expert": [
-          43.0,
-          51.0
+          85.0,
+          98.0
         ]
       },
       "evidence": "build/evidence/cathedral_of_ash/lap-probe.json",
       "method": "Real Bullet, AI-controlled player kart, parked field; human comfort unverified"
-    }
+    },
+    "record_layout": 2
   },
   "frostfire_run": {
     "pace_target": 55,

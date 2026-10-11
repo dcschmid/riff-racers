@@ -28,6 +28,10 @@ hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, 
 > (no more art passes, no re-laid curves for a second of lap time). What Round 5 found and fixed, the final numbers and what could not be measured are in "Round 5" below; the evidence is in `docs/verification.md`. After any such fix run
 > `./tools/validate`, `./tools/defold cut-probe` / `pit-probe` / `smoke` (and `lap-probe` and `foundation-smoke` if a route, the AI or a gate was touched).
 
+> **RIOT CITADEL (2026-10-11).** The Blade Line (the 178 m start straight) had no destination. `riot-citadel.glb` (5,880 triangles, scaled .5: 61 m wide, 59 m tall) is a gothic-industrial fortress with a bone
+> skull between two razor blades, lit towers, crane jibs and two burning smokestacks, standing in the infield 260 m from the grid, a little left of the straight's axis and facing down it. It is a landmark only:
+> no road, gate, collision, AI or pace data changed, and no other prop was displaced. Placed by `riot_citadel()` in `razorline_dress.py`; see [../RENDERING_2_0.md](../RENDERING_2_0.md#landmark-pass-2026-10-11).
+>
 > **RENDERING 2.0 LOOK (2026-10-10).** Art direction only, no geometry: `environment.look` in `razorline_riot/overlay.lua` gives the night its finish (exposure .95,
 > contrast 1.20, red-orange bloom of the emissive neon, violet shadow tint, vignette .22, red rim light, neon sheen on the asphalt). Embers and smoke rise above
 > the 47 flame pylons. See [../RENDERING_2_0.md](../RENDERING_2_0.md).

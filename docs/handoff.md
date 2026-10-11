@@ -234,6 +234,12 @@ positions / normals / colours / indices are identical and restore their committe
 must keep the lane at least 110 % of the line it replaces. Open and not measurable here: GPU frame time (the desktop session returned 1 fps for every scene, an idle / vsync-throttled session, not a result), a physical gamepad, human laps and jumps, audio. Safe Qwen tasks: evidence and docs only.
 Codex / Claude: everything above.
 
+### Track 3 redesign handover (2026-10-11)
+
+**Done on 2026-10-11:** track 3 was rebuilt in place as the Cathedral Circuit (see the closing section of [handover-track-3.md](handover-track-3.md) and [worlds/cathedral-of-ash.md](worlds/cathedral-of-ash.md)). The text below is the brief that was used.
+
+The owner redesigns track 3 (Cathedral of Ash) completely. Everything a person or session needs, what to read, the ripple map of files, the Rendering 2.0 rules, the Blender MCP workflow, commands and the done-checklist, is in [handover-track-3.md](handover-track-3.md).
+
 ### Rendering 2.0 handoff (2026-10-10)
 
 Read [RENDERING_2_0.md](RENDERING_2_0.md) first. The renderer is no longer the 2026-10-02 audit state: the world draws into a scene render target (HDR, MSAA per
@@ -248,6 +254,13 @@ sprites. Codex / Claude: the pipeline, shadow pass, shaders, `display.lua`, the 
 (thinned or distant entries must still reach `native.step` while paused: `input-smoke` checks it).
 Tracks 3-5 have no look and are untouched art-wise. Open: no human playtest, no non-iGPU measurement, Windows / macOS fullscreen untested, the master `.blend`
 of `main-stage-titan` was not written (safe mode blocks library writes).
+
+**Landmark pass (2026-10-11).** `guitar-monolith.glb` (Iron Chorus, `guitar_monolith()` in `iron_chorus_dress.py`) and `riot-citadel.glb` (Razorline, `riot_citadel()` in
+`razorline_dress.py`), both placed before the filler rules; scales, positions and the reason for them are constants at the top of those functions and explained in
+[RENDERING_2_0.md](RENDERING_2_0.md#landmark-pass-2026-10-11). The chase camera sees only about 12 degrees above the horizon and 300 m ahead, so a hero asset must be sized
+for its first appearance. Re-baking after a change: `tracklayout --write`, `./tools/assets build --track <id>` (about 4 min), `./tools/assets data`, `./tools/defold build`.
+When exporting from the live Blender session use `use_active_scene=True` (it also holds unrelated work; without it the exporter writes every selected object of every scene).
+No `.blend` master exists for either asset (safe mode); the GLBs re-import losslessly.
 
 ### Rendering audit handoff (2026-10-02)
 

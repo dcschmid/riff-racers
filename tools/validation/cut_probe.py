@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual-engine trials of the Razorline CATWALK CUT jump (real Bullet ground, ramp, route deck, landing, walled pit, recovery).
+"""Actual-engine trials of a track's route jump: the Razorline CATWALK CUT and the Cathedral BROKEN GALLERY (real Bullet ground, ramp, route deck, landing, pit, recovery).
 
   python3 tools/validation/cut_probe.py <dmengine> [scenario ...] [--timeout S]
 
@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 import engine_args
 
 OUTPUT = engine_args.evidence_dir(ROOT)
+ROUTES = {'cathedral_of_ash': 'broken_gallery'}      # the jump route of tracks with more than one shortcut (the default is the track's first route)
 # name -> (spec, acceptable outcomes). `complete` = the route was completed (landing included); `failed:*` = the jump was missed, the kart ends on the infield
 # (a kart lost in the pit is recovered: `runtime.respawn` reports `failed:recovery`, older builds `recovery`).
 SCENARIOS = {
@@ -39,10 +40,16 @@ SCENARIOS = {
     'timed_fall_14': ('speed=14,after=1',               ('failed:recovery', 'recovery')),
 }
 TIMED = ('safe_loop', 'timed_jump', 'timed_fall_10', 'timed_fall_14')
+# Outcomes that are also legitimate for one track's geometry. At 14 m/s the Broken Gallery kart touches the lower yard before the recovery watchdog fires, so the first failure it
+# records is the deck; timing() below still requires the fall to cost at least MIN_FALL_LOSS seconds, which is what proves it was recovered (3.2 s measured).
+EXTRA = {('cathedral_of_ash', 'timed_fall_14'): ('failed:deck',)}
 
 
 def run(engine, name, spec, timeout, port):
     log = OUTPUT / f'cut-{name}.log'
+    route = ROUTES.get(engine_args.track_id())
+    if route and 'route=' not in spec:
+        spec += ',route=' + route
     command = [engine, '--config=racing.boot_mode=race', f'--config=racing.cut_probe={spec}', '--config=physics.max_fixed_timesteps=8',
                '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
                '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]
@@ -98,6 +105,7 @@ def main():
     results, failures = {}, []
     for n, name in enumerate(names):
         spec, expected = SCENARIOS[name]
+        expected = tuple(expected) + EXTRA.get((engine_args.track_id(), name), ())
         r = run(engine, name, spec, timeout, 8150 + n)
         ok = any(r['outcome'] == e or r['outcome'].startswith(e + ':') for e in expected)
         if r['outcome'] == 'complete' and int(r['walls']) > 0:         # a clean run over the route must not scrape a wall (fairness)

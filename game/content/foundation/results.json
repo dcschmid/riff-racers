@@ -81,11 +81,18 @@
       "target": "conveyor_cut"
     },
     {
-      "id": "crypt_drop_completion",
-      "name": "Crypt Drop",
+      "id": "cloister_cut_completion",
+      "name": "Cloister Cut",
       "points": 200,
       "condition": "route",
-      "target": "crypt_drop"
+      "target": "cloister_cut"
+    },
+    {
+      "id": "broken_gallery_completion",
+      "name": "Broken Gallery",
+      "points": 250,
+      "condition": "route",
+      "target": "broken_gallery"
     },
     {
       "id": "high_road_completion",

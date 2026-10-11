@@ -40,6 +40,11 @@ shadows, soft warm bloom, violet shadow tint), the stylized asphalt (recognised 
 The Main Stage carries the 85 m tall horned **Skull Titan** (`main-stage-titan.glb`, see the kit README); embers and smoke rise above the 40 flame
 towers, the forge smoke plumes and the forge spark emitters. Retune the zone if the guitar moves.
 
+**Guitar monolith (2026-10-11).** The guitar of the Guitar Bridge is the deck itself, so from the road nothing said "guitar". `guitar-monolith.glb` (1,792 triangles, scaled 1.5, 71 m)
+is an upright red electric guitar on a stage plinth with four flame towers, standing in the infield beside the S-bend 9 nodes after the headstock; from the loading ramp the whole
+guitar rises over the neck pylons and on the neck it stays on the left of the road, facing the driver. Layout, gates, pads, routes, collision and AI are untouched; two speaker towers
+of the bridge's tower rule no longer stand where the plinth is. Constants and reasoning: `guitar_monolith()` in `iron_chorus_dress.py`, [../RENDERING_2_0.md](../RENDERING_2_0.md#landmark-pass-2026-10-11).
+
 **Gateway gantry under the overpass (2026-10-10).** After V6 the Guitar Bridge deck crosses the Amp Canyon exit, and the canyon's exit gateway (`amp-gantry`,
 22.7 m tall, 38.6 m wide, at ground level) stood through the deck, so its upper part appeared as a scaffold on the bridge road. The overlap was invisible to the
 generator because clearance checks work in plan view. `gateway_node()` in `iron_chorus_dress.py` now walks the gantry back along the lap until no road surface

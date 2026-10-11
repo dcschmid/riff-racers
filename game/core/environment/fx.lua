@@ -10,6 +10,7 @@ local INTERVAL=.35
 local RULES={
     ["flame-big"]={embers={lift=.8},smoke={lift=2.2}},
     ["flame-riot"]={embers={lift=.8},smoke={lift=2.2}},
+    ["flame-nave"]={embers={lift=.8},smoke={lift=2.2}},
     ["ember-riot"]={embers={lift=.4}},
     ["smoke-plume"]={smoke={lift=0}},
     ["ambient-sparks"]={sparks={lift=0}},

@@ -7,11 +7,16 @@ are documented separately. No release has been published by this preparation.
 
 ### Added
 
+- **Cathedral Circuit** (track 3, `cathedral_of_ash`, rebuilt in place): a 2521 m moonlit gothic ruin over four levels with the Grand Apse, the Cloister Cut and the Broken Gallery
+  shortcuts, the Ruin Gap and Bell Tower jumps, a pit lane, a dedicated night look, 72 new CC0 Blender modules, new audio zones, challenges and AI/checkpoint data,
+  `record_layout` 2 (old best times do not compete). See [docs/worlds/cathedral-of-ash.md](docs/worlds/cathedral-of-ash.md).
 - **Rendering 2.0** ([docs/RENDERING_2_0.md](docs/RENDERING_2_0.md)): scene render target with dynamic resolution, HDR bloom of emissive surfaces,
   sun shadow map, FXAA / MSAA per tier, stylized asphalt and metal response, particle embers / smoke / sparks, per-track look tables,
   and one central graphics quality system (AUTO, Performance, Low, Medium, High, Ultra) with a frame-time controller.
 - Desktop builds start **fullscreen** on the first launch; a saved Windowed choice is remembered and applied by one restart.
 - Iron Chorus: Main Stage with a large horned Skull Titan, Guitar Bridge fretboard. Razorline Riot: night look with red neon bloom.
+- Landmark pass: a 71 m upright **guitar monolith** beside the Iron Chorus Guitar Bridge (the bridge now has a silhouette from the road) and a **Riot Citadel**
+  (skull, razor blades, lit towers, burning stacks) at the end of the Razorline Riot Blade Line. Layout, gameplay and collision are untouched.
 
 - Linux-based release packaging for Linux x86_64, Windows x86_64 and HTML5.
 - Canonical application/save versions, dev/beta/stable channels and title build label.

@@ -164,6 +164,32 @@ scenery distance and crowd/fire thinning above.
 * **Razorline Riot** — thrash / punk industrial night: darker exposure, higher contrast, red-orange bloom, violet shadows, red rim light,
   stronger road sheen under the neon, vignette. Look in `razorline_riot/overlay.lua`. No new geometry.
 
+### Landmark pass (2026-10-11)
+
+Two silhouettes were added where the first pass left the brief's "hero landmark" unanswered. Both were checked against the **chase camera**, which sees only
+about 12 degrees above the horizon and 300 m ahead (`game/main/chase.camera`, `far_z` 300): a landmark is fully visible only if its height is below roughly
+0.2 x its distance, so a hero asset is sized for the moment it first appears, not for the moment the camera is beside it.
+
+* **Iron Chorus, Guitar Bridge: `guitar-monolith.glb`** (1,792 triangles, scaled 1.5 in the track: 71 m). An upright red electric guitar on a stage plinth
+  (cream-bound double-cutaway body with a lightning bolt, two pickups with glowing pole pieces, four chrome knobs with lit pointers, 17-fret neck with pearl inlays,
+  six strings, headstock with a small skull plate and six tuning pegs, leaning 6 degrees), with four flame towers at the plinth corners. It stands in the infield beside
+  the S-bend after the headstock (`MONOLITH_AFTER` 9 nodes past `headstock`, 14 m from the barrier line) and faces the neck. From the loading ramp (about 230 m)
+  the whole guitar rises over the neck pylons; on the neck its body and the lower neck stay in frame. Before this pass the guitar was only visible
+  from above (the deck itself is the guitar), so nothing told a driver on the road that this is the guitar bridge. Placed by `guitar_monolith()` in
+  `iron_chorus_dress.py`; the two speaker towers that stood there are gone, nothing else moved.
+* **Razorline Riot, Blade Line: `riot-citadel.glb`** (5,880 triangles, scaled .5: 61 m wide, 59 m tall). A gothic-industrial fortress: stepped bastion with a glowing
+  gate, a keep and two spired towers with lit windows, a bone skull with red eyes between two razor blades, two crane jibs and two smokestacks that burn at the top
+  (animated flame and embers). It stands in the infield 260 m from the start grid, a little left of the straight's axis, and faces down the straight: the
+  Blade Line now has a destination. Its scale is the compromise above: at .5 the skull (34 to 48 m) is still inside the frame at the grid, at 1.0 only the towers were.
+  Placed by `riot_citadel()` in `razorline_dress.py` before every filler rule, with a 36 m claim; no other prop was displaced.
+
+Both assets use the one `Surface` material, COLOR_0 only, emissive parts avoid the shader's amber accent code. They were modelled interactively through the
+Blender MCP (no `.blend` master was written, see the kit README) and exported with `use_active_scene` (the live session also holds unrelated work).
+Evidence: `docs/rendering-2-0/iron-*-guitar-*.jpg`, `riot-*-citadel-*.jpg`.
+
+Not done in this pass, on purpose: Speaker Jump, Backstage and Amp Canyon already read at race speed (towers, fire, ramps and arrows; the BACKSTAGE hall sign; amp walls
+as architecture), so no new geometry was added there. Razorline's other sections keep their kit.
+
 ## Migrating a track
 
 1. Add `environment.look={…}` to the track overlay (copy the Iron Chorus table, change numbers; every key is optional and neutral by default — see `game/render/look.lua`).
@@ -172,7 +198,8 @@ scenery distance and crowd/fire thinning above.
 4. Optional painted zones, new landmark GLBs through the Blender MCP workflow (masters in `assets/blender/metal`).
 5. Capture with `tools/render_audit/capture.py --real --node name=NODE:SPEED:LANE:DELAY --track <id>`, review at HIGH, then run the tier matrix and a smoke.
 
-Tracks 3–5 (Cathedral of Ash, Machine Reign, Frostfire Run) have no `look`, so they render with the neutral finish plus the new
+Track 3 (Cathedral Circuit, `cathedral_of_ash`) was rebuilt on this renderer on 2026-10-11 with its own `look` (moonlit stone road, torch pools, stained-glass bloom;
+see `docs/worlds/cathedral-of-ash.md` and `docs/handover-track-3.md`). Tracks 4 and 5 (Machine Reign, Frostfire Run) have no `look`, so they render with the neutral finish plus the new
 pipeline, shadows, bloom of their own emissives and particles of their life entries. They were not art-directed.
 
 ## Measured results
