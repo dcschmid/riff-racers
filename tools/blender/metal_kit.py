@@ -74,7 +74,7 @@ def create(group='festival'):
     elif group=='circuit_b':
         from metal_kit_circuit_b import CIRCUIT_B
         builders=CIRCUIT_B
-    elif group in ('w1_shared','razorline','machine','cathedral','frostfire'):
+    elif group in ('w1_shared','razorline','machine','cathedral'):
         import importlib
         builders=getattr(importlib.import_module('metal_kit_'+(group if group=='w1_shared' else 'w1_'+group)),group.upper())
     mat=bpy.data.materials.get('Surface') or bpy.data.materials.new('Surface')

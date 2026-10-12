@@ -177,12 +177,12 @@
     "record_layout": 2
   },
   "machine_reign": {
-    "pace_target": 47,
+    "pace_target": 95,
     "pace_points": 500,
     "challenges": [
       {
-        "id": "assembly_podium",
-        "display_name": "Assembly Podium",
+        "id": "thunder_podium",
+        "display_name": "Thunder Podium",
         "description": "Finish in the Top 3.",
         "condition": "position",
         "target": 3,
@@ -193,11 +193,11 @@
         "repeatable": false
       },
       {
-        "id": "cut_the_line",
-        "display_name": "Cut the Line",
-        "description": "Complete the Conveyor Cut.",
+        "id": "furnace_runner",
+        "display_name": "Furnace Runner",
+        "description": "Complete the Furnace Cut.",
         "condition": "route",
-        "target": "conveyor_cut",
+        "target": "furnace_cut",
         "reward": {
           "fans": 100
         },
@@ -205,11 +205,11 @@
         "repeatable": false
       },
       {
-        "id": "machine_riff",
-        "display_name": "Machine Riff",
-        "description": "Earn 3000 Riff Score.",
-        "condition": "riff_score",
-        "target": 3000,
+        "id": "bridge_leap",
+        "display_name": "Bridge Leap",
+        "description": "Clear the gap on the Broken Bridge.",
+        "condition": "route",
+        "target": "broken_bridge",
         "reward": {
           "fans": 100
         },
@@ -217,8 +217,8 @@
         "repeatable": false
       },
       {
-        "id": "clean_cycle",
-        "display_name": "Clean Cycle",
+        "id": "clean_forge",
+        "display_name": "Clean Forge",
         "description": "Finish without respawning.",
         "condition": "respawns",
         "target": 0,
@@ -229,11 +229,11 @@
         "repeatable": false
       },
       {
-        "id": "reign_pace",
-        "display_name": "Reign Pace",
-        "description": "Complete a lap under 45 seconds.",
+        "id": "thunder_pace",
+        "display_name": "Thunder Pace",
+        "description": "Complete a lap under 95 seconds.",
         "condition": "best_lap",
-        "target": 45,
+        "target": 95,
         "reward": {
           "fans": 100
         },
@@ -242,26 +242,27 @@
       }
     ],
     "calibration": {
-      "track_length_m": 1102,
-      "normal_flying_lap": 46.4,
-      "technical_flying_lap": 39.0,
+      "track_length_m": 2467.5,
+      "normal_flying_lap": 98.83,
+      "technical_flying_lap": 92.16,
       "lap_bands": {
         "novice": [
-          48.5,
-          55.0
+          97.0,
+          113.0
         ],
         "normal": [
-          43.5,
-          50.0
+          91.0,
+          106.0
         ],
         "expert": [
-          36.5,
-          43.0
+          85.0,
+          99.0
         ]
       },
       "evidence": "build/evidence/machine_reign/lap-probe.json",
       "method": "Real Bullet, AI-controlled player kart, parked field; human comfort unverified"
-    }
+    },
+    "record_layout": 2
   },
   "cathedral_of_ash": {
     "pace_target": 96,
@@ -352,7 +353,7 @@
     "record_layout": 2
   },
   "frostfire_run": {
-    "pace_target": 55,
+    "pace_target": 96,
     "pace_points": 500,
     "challenges": [
       {
@@ -380,11 +381,23 @@
         "repeatable": false
       },
       {
-        "id": "folk_riff",
-        "display_name": "Folk Riff",
-        "description": "Earn 3500 Riff Score.",
-        "condition": "riff_score",
-        "target": 3500,
+        "id": "hellfire_leap",
+        "display_name": "Hellfire Leap",
+        "description": "Clear the Hellfire Leap over the lava.",
+        "condition": "route",
+        "target": "hellfire_leap",
+        "reward": {
+          "fans": 150
+        },
+        "completed": false,
+        "repeatable": false
+      },
+      {
+        "id": "glacier_runner",
+        "display_name": "Glacier Runner",
+        "description": "Complete the Glacier Cut.",
+        "condition": "route",
+        "target": "glacier_cut",
         "reward": {
           "fans": 100
         },
@@ -392,8 +405,8 @@
         "repeatable": false
       },
       {
-        "id": "clean_ascent",
-        "display_name": "Clean Ascent",
+        "id": "clean_descent",
+        "display_name": "Clean Descent",
         "description": "Finish without respawning.",
         "condition": "respawns",
         "target": 0,
@@ -404,11 +417,11 @@
         "repeatable": false
       },
       {
-        "id": "hall_pace",
-        "display_name": "Hall Pace",
-        "description": "Complete a lap under 54 seconds.",
+        "id": "frostfire_pace",
+        "display_name": "Frostfire Pace",
+        "description": "Complete a lap under 96 seconds.",
         "condition": "best_lap",
-        "target": 54,
+        "target": 96,
         "reward": {
           "fans": 100
         },
@@ -417,25 +430,26 @@
       }
     ],
     "calibration": {
-      "track_length_m": 1328,
-      "normal_flying_lap": 55.3,
-      "technical_flying_lap": 45.4,
+      "track_length_m": 2516.4,
+      "normal_flying_lap": 99.79,
+      "technical_flying_lap": 91.42,
       "lap_bands": {
         "novice": [
-          57.0,
-          64.5
+          98.0,
+          114.0
         ],
         "normal": [
-          50.5,
-          59.0
+          92.0,
+          107.0
         ],
         "expert": [
-          41.0,
-          49.0
+          85.0,
+          99.0
         ]
       },
       "evidence": "build/evidence/frostfire_run/lap-probe.json",
       "method": "Real Bullet, AI-controlled player kart, parked field; human comfort unverified"
-    }
+    },
+    "record_layout": 2
   }
 }

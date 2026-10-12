@@ -3,7 +3,7 @@
 
   python3 tools/render_audit/fx_sprites.py
 
-Writes assets/processed/fx/{glow,ember,flame,smoke_a,smoke_b,spark}.png (RGBA, premultiplied-friendly white
+Writes assets/processed/fx/{glow,ember,flame,smoke_a,smoke_b,spark,rain,snow}.png (RGBA, premultiplied-friendly white
 sprites tinted by the emitters). Layers follow the skybox recipe: analytic falloffs shaped by value noise.
 """
 import sys
@@ -64,6 +64,13 @@ def build():
     sx, sy = grid(16, 64)
     streak = np.clip(1 - np.abs(sx) / (.25 + .75 * ((sy + 1) / 2) ** 2), 0, 1) * np.clip(1 - np.abs(sy), 0, 1) ** .6
     save('spark', streak)
+    # rain: a thin streak, brightest in the middle and fading at both ends (the quad keeps the 1:8 aspect, so it stays hair-thin)
+    rx, ry = grid(8, 64)
+    save('rain', np.clip(1 - np.abs(rx) / .7, 0, 1) ** 1.2 * np.sin(np.pi * (ry + 1) / 2) ** .7, (.78, .88, 1.0))
+    # snow: a soft round flake with a brighter core (flat quads at several yaw angles read as drifting flakes from every side)
+    sx, sy = grid(32, 32)
+    sr = np.sqrt(sx * sx + sy * sy)
+    save('snow', np.clip(1 - sr, 0, 1) ** .7 * (.55 + .45 * np.clip(1 - sr * 2.2, 0, 1)), (.93, .97, 1.0))
     print('wrote', sorted(p.name for p in OUT.glob('*.png')))
 
 

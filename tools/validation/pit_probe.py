@@ -41,7 +41,8 @@ def lane_setup(track):
     elif tid == 'iron_chorus':
         corner, corner_gate = pit['entry_node'] + 7, (gates[0] - 2) % len(track['checkpoints']) + 1
     else:                                      # the last corner before the grid: a few nodes into the closing arc after the finale chicane
-        corner = track['marks']['finale_chicane'] + 8
+        marks = track['marks']                 # Thunderforge marks the end of its closing arc (the grid straight follows) as `last_corner`: start a few nodes inside it
+        corner = marks['finale_chicane'] + 8 if 'finale_chicane' in marks else marks['last_corner'] - 4
         corner_gate = max((k for k, g in enumerate(track['checkpoints'], 1) if g['node'] <= corner), default=1)
     return dict(gates='-'.join(str(g) for g in gates), first=gates[0], last=gates[-1], pocket_s=pocket_s, pocket_gate=gate_at(pocket_s), garage_bay=bay,
                 garage_gate=gate_at(bays[bay - 1]['s']), corner_node=corner, corner_gate=corner_gate,
@@ -54,8 +55,8 @@ FIXTURE = ','.join(f'{k}={SETUP[k]}' for k in ('first', 'last', 'pocket_s', 'poc
 
 
 def through(r):
-    before = (SETUP['first'] - 2) % len(TRACK['checkpoints']) + 1
-    credited = r['credited'][len(str(before)) + 1:] if r['credited'].startswith(f'{before}-') else r['credited']      # a run that starts before the first lane gate is credited the gate before it first
+    tokens = r['credited'].split('-')
+    credited = '-'.join(tokens[tokens.index(str(SETUP['first'])):]) if str(SETUP['first']) in tokens else r['credited']      # a run that starts before the first lane gate is credited the gates before it first
     return credited.startswith(CHECKPOINTS) and int(r['laps']) == 1 and int(r['recov']) == 0
 
 
@@ -69,7 +70,7 @@ SCENARIOS = {
     'reverse':   (f'mode=reverse,speed=12,{FIXTURE}',        lambda r: None if r['credited'] == 'none' and int(r['laps']) == 0 and int(r['passed']) == 0 else 'driving the lane backwards must grant nothing'),
     'pocket':    (f'mode=pocket,speed=20,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_lane']) == 1 and int(r['end_road']) == 0 and r['credited'] == 'none' else 'the road-side pit wall must stop a kart that tries to cross into the pocket'),
     'garage':    (f'mode=garage,speed=20,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_lane']) == 1 and r['credited'] == 'none' else 'the counter wall of the bay row must stop a kart on the apron'),
-    'corner':    (f'mode=corner,speed=22,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_road']) == 1 else 'the racing barrier must hold a kart that runs straight on out of the last corner'),
+    'corner':    (f'mode=corner,speed=22,{FIXTURE}',         lambda r: None if int(r['walls']) >= 1 and int(r['end_held']) == 1 else 'the racing barrier must hold a kart that runs straight on out of the last corner'),
     'convoy':     (f'mode=convoy,karts=4,speed=16,{FIXTURE}', lambda r: None if r.get('arrived') == r.get('karts') and int(r['recov_all']) == 0 and float(r['in_lane']) >= 8.0 and int(r['contacts']) <= 6 and through(r) else 'four AI karts must drive the whole lane one behind the other (AI pit line), every one inside the lane for >= 8 s, none recovered, at most 6 kart contacts, kart 1 credits the lane gates once'),
     'recover':   (f'mode=recover,speed=14,{FIXTURE}',        lambda r: None if int(r['recov']) == 1 and int(r['end_lane']) == 1 and int(r['passed']) == 0 else 'a recovery in the lane must return to the lane without credit'),
 }
@@ -110,7 +111,7 @@ def main():
         r['pass'] = error is None
         results[name] = r
         print(f"PIT {'PASS' if error is None else 'FAIL'} {name:10s} credited={r['credited']} laps={r['laps']} recov={r['recov']} walls={r['walls']} maxwall={r['maxwall']} "
-              f"lane_time={r['lane_time']} end_lane={r['end_lane']} end_road={r['end_road']} min_speed={r['min_speed']} time={r['time']}"
+              f"lane_time={r['lane_time']} end_lane={r['end_lane']} end_road={r['end_road']} end_held={r['end_held']} min_speed={r['min_speed']} time={r['time']}"
               f"{' arrived=' + r['arrived'] + '/' + r['karts'] + ' contacts=' + r['contacts'] + ' recov_all=' + r['recov_all'] + ' in_lane=' + r['in_lane'] if 'arrived' in r else ''} {error or ''}", flush=True)
         if error: failures.append(name)
     # The lane must be clearly slower than the racing line over the same gates (same pilot, same speed cap).

@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/machine_reign/metal-circuit-c02_hydraulic.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

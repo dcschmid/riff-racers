@@ -7,6 +7,13 @@ are documented separately. No release has been published by this preparation.
 
 ### Added
 
+- **Frostfire Run** (track 5, `frostfire_run`, rebuilt in place as the finale of the first demo): a 2516 m lap over 27 m of height in seven sections (Frostfire Gate, Frozen Fang, Split Rune Pass, Dragon's Maw, Inferno Rift, Frostfire Collapse, Valhalla Descent),
+  the High Road / Low Road split, the Hellfire Leap (32 m jump over the lava) and the Glacier Cut corridor, two Valhalla kickers, a 12-bay pit lane, a dusk look with snow, 127 new CC0 Blender modules, the `frostfire-dual` sky, eight audio zones, challenges and AI/checkpoint data,
+  `record_layout` 2 (old best times do not compete). A fall off the High Road or into the rift now recovers near the fork and costs real time. See [docs/worlds/frostfire-run.md](docs/worlds/frostfire-run.md) and [docs/handover-track-5.md](docs/handover-track-5.md).
+- **Thunderforge** (track 4, `machine_reign`, rebuilt in place): a 2467 m thunderstorm over a mountain forge in eleven phases (start gate, Lightning Climb, Broken Bridge, Cliff Run, the Forge, Forge Drop,
+  the Hammer, Maintenance Tunnel, Thunder Run), the Furnace Cut and Maintenance Tunnel corridors, the Broken Bridge jump, the Hammer twin ramps, a 12-bay pit lane, a storm look with light rain and distant lightning,
+  81 new CC0 Blender modules, audio zones (outside, forge interior, tunnel), challenges and AI/checkpoint data, `record_layout` 2. The rain, deco and storm effects scale with the quality tier (`rain`, `deco`, `storm`)
+  and never change gameplay. The particle effects now carry colour curves (embers, smoke and sparks had been drawn black). See [docs/worlds/machine-reign.md](docs/worlds/machine-reign.md).
 - **Cathedral Circuit** (track 3, `cathedral_of_ash`, rebuilt in place): a 2521 m moonlit gothic ruin over four levels with the Grand Apse, the Cloister Cut and the Broken Gallery
   shortcuts, the Ruin Gap and Bell Tower jumps, a pit lane, a dedicated night look, 72 new CC0 Blender modules, new audio zones, challenges and AI/checkpoint data,
   `record_layout` 2 (old best times do not compete). See [docs/worlds/cathedral-of-ash.md](docs/worlds/cathedral-of-ash.md).

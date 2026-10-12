@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/machine_reign/metal-circuit-c05_fan_hall.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

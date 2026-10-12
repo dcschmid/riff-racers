@@ -4,12 +4,16 @@ images { image: "/assets/processed/fx/flame.png" sprite_trim_mode: SPRITE_TRIM_M
 images { image: "/assets/processed/fx/smoke_a.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF }
 images { image: "/assets/processed/fx/smoke_b.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF }
 images { image: "/assets/processed/fx/spark.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF }
+images { image: "/assets/processed/fx/rain.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF }
+images { image: "/assets/processed/fx/snow.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF }
 animations { id: "glow" images { image: "/assets/processed/fx/glow.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
 animations { id: "ember" images { image: "/assets/processed/fx/ember.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
 animations { id: "flame" images { image: "/assets/processed/fx/flame.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
 animations { id: "smoke_a" images { image: "/assets/processed/fx/smoke_a.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
 animations { id: "smoke_b" images { image: "/assets/processed/fx/smoke_b.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
 animations { id: "spark" images { image: "/assets/processed/fx/spark.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
+animations { id: "rain" images { image: "/assets/processed/fx/rain.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
+animations { id: "snow" images { image: "/assets/processed/fx/snow.png" sprite_trim_mode: SPRITE_TRIM_MODE_OFF } playback: PLAYBACK_NONE fps: 30 flip_horizontal: 0 flip_vertical: 0 }
 margin: 0
 extrude_borders: 2
 inner_padding: 0

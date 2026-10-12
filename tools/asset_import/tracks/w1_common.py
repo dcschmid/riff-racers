@@ -6,8 +6,7 @@ from layout_life import entry
 
 SIZE.update({'doom-gate-bay': (4.8, 13.0), 'doom-gate-leaf': (3.4, 11.4), 'cathedral-column': (5.2, 5.2), 'cathedral-rib-arch': (36, 4.2), 'rose-window': (24, 3.0), 'crypt-ledge': (9.6, 4.4), 'chain-gantry': (6.0, 2.4), 'fire-brazier': (2.4, 2.4), 'press-frame': (8.2, 2.6), 'press-head': (4.6, 6.2), 'machine-arch': (29, 3.4), 'robot-arm': (2.4, 4.4), 'gear-wheel': (5.4, 1.0), 'steam-vent-stack': (3.0, 3.0), 'factory-smokestack': (4.4, 4.4), 'gate-housing': (4.4, 13.4), 'gate-gantry': (22, 2.0), 'gate-lamp': (1.9, .8), 'brake-board-a': (3.6, .5),
              'brake-board-b': (3.6, .5), 'brake-board-c': (3.6, .5), 'razor-blade-arch': (29, 3.2), 'razor-banner': (1.7, .4),
-             'frostfire-arch': (26.4, 3.0), 'timber-bridge-span': (9.6, 1.3), 'frost-crystal-cluster': (5.5, 4.0), 'pine-cluster': (9.6, 6.2),
-             'cliff-face': (34, 11), 'watchfire-hall': (42, 27), 'frost-barrier-a': (.63, 4.5), 'frost-barrier-b': (.65, 4.5)})
+             })
 
 
 def hazard_hardware(P, track, nodes, rows_with_gantry=(), reach_scale=True):

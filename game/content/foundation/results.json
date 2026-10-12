@@ -74,11 +74,25 @@
       "target": "catwalk_cut"
     },
     {
-      "id": "conveyor_cut_completion",
-      "name": "Conveyor Cut",
+      "id": "broken_bridge_completion",
+      "name": "Broken Bridge",
+      "points": 250,
+      "condition": "route",
+      "target": "broken_bridge"
+    },
+    {
+      "id": "furnace_cut_completion",
+      "name": "Furnace Cut",
       "points": 200,
       "condition": "route",
-      "target": "conveyor_cut"
+      "target": "furnace_cut"
+    },
+    {
+      "id": "maintenance_cut_completion",
+      "name": "Maintenance Tunnel",
+      "points": 200,
+      "condition": "route",
+      "target": "maintenance_cut"
     },
     {
       "id": "cloister_cut_completion",
@@ -100,6 +114,20 @@
       "points": 200,
       "condition": "route",
       "target": "high_road"
+    },
+    {
+      "id": "hellfire_leap_completion",
+      "name": "Hellfire Leap",
+      "points": 250,
+      "condition": "route",
+      "target": "hellfire_leap"
+    },
+    {
+      "id": "glacier_cut_completion",
+      "name": "Glacier Cut",
+      "points": 200,
+      "condition": "route",
+      "target": "glacier_cut"
     },
     {
       "id": "shortcut_discovery",

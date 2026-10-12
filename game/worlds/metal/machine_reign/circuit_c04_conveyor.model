@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/machine_reign/metal-circuit-c04_conveyor.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

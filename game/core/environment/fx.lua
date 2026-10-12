@@ -1,7 +1,8 @@
 -- Rendering 2.0 particle effects around fixed sources: embers and smoke above flames, smoke plumes, forge sparks.
 -- Sources are the world's own life entries (flames, plumes, spark emitters), so a layout change moves them too.
 -- Cost is bounded by quality: only sources inside the (scaled) range of the player and inside the density share
--- run, re-evaluated a few times per second. Visual only: nothing here reads or changes simulation state.
+-- run, re-evaluated a few times per second. Weather (rain, snow) is the one effect that follows the focus kart: a few emitters ride 18-24 m above it and their drops stay in the world.
+-- Visual only: nothing here reads or changes simulation state.
 local quality=require "game.render.quality"
 local M={}
 local RANGE=110
@@ -19,8 +20,26 @@ local DENSITY={embers="fire",smoke="smoke",sparks="sparks"}
 local FACTORY={embers="#fx_embers",smoke="#fx_smoke",sparks="#fx_sparks"}
 -- Stable pseudo-random rank in 0..1: the same sources always make up the same share at a given density.
 local function rank(i) return (i*.6180339887)%1 end
-function M.new(config,rules)
-    local state={sources={},clock=0,rules=rules or RULES}
+local RAIN_HEIGHT,RAIN_COPIES=24,3
+-- Precipitation kinds: a weather table may declare `rain` and / or `snow` (a density 0..1 each); both ride above the focus kart with the quality tier's `rain` share.
+local PRECIP={rain={factory="#fx_rain",height=RAIN_HEIGHT},snow={factory="#fx_snow",height=18}}
+local function precipitation(kind,density,height)
+    -- up to RAIN_COPIES (+1 at the top tier) copies of one box emitter at different yaw: flat streaks (or flakes) seen from the side are thin, from two or three angles they read as weather
+    local spec=PRECIP[kind]
+    local state={density=density,height=height or spec.height,copies={}}
+    for i=1,RAIN_COPIES+1 do
+        local yaw=(i-1)*math.pi/(RAIN_COPIES+1)
+        local id=factory.create(spec.factory,vmath.vector3(0,-100,0),vmath.quat_rotation_y(yaw))
+        local url=msg.url(nil,id,"fx")
+        particlefx.stop(url)
+        state.copies[i]={id=id,url=url,playing=false}
+    end
+    return state
+end
+function M.new(config,rules,weather)
+    local state={sources={},clock=0,rules=rules or RULES,rain=nil,snow=nil}
+    if weather and (weather.rain or 0)>0 then state.rain=precipitation("rain",weather.rain,weather.height) end
+    if weather and (weather.snow or 0)>0 then state.snow=precipitation("snow",weather.snow,weather.snow_height) end
     for index,entry in ipairs(config or {}) do
         local rule=state.rules[entry.asset]
         if rule and entry.position then
@@ -41,10 +60,27 @@ local function set(source,on)
     if on then particlefx.play(source.url) else particlefx.stop(source.url,{clear=false}) end
 end
 function M.reset(state)
+    for _,drop in ipairs(state.rain and state.rain.copies or {}) do drop.playing=false;particlefx.stop(drop.url,{clear=true}) end
+    for _,drop in ipairs(state.snow and state.snow.copies or {}) do drop.playing=false;particlefx.stop(drop.url,{clear=true}) end
     for _,source in ipairs(state.sources) do set(source,false);particlefx.stop(source.url,{clear=true}) end
     state.clock=INTERVAL
 end
+-- Rain and snow follow the focus kart every frame (the emitter is small, the drops stay in the world); how many copies run is the quality tier's `rain` share.
+local function weather(state,session,rain)
+    local k=session.karts[1]
+    local wanted=math.min(RAIN_COPIES+1,math.floor(RAIN_COPIES*(quality.current().rain or 0)*rain.density+.5))
+    for i,drop in ipairs(rain.copies) do
+        local on=i<=wanted
+        if on~=drop.playing then
+            drop.playing=on
+            if on then particlefx.play(drop.url) else particlefx.stop(drop.url,{clear=false}) end
+        end
+        if on then go.set_position(vmath.vector3(k.x,(k.y or 0)+rain.height,k.z),drop.id) end
+    end
+end
 function M.step(state,session,dt)
+    if state.rain then weather(state,session,state.rain) end
+    if state.snow then weather(state,session,state.snow) end
     if #state.sources==0 then return end
     state.clock=state.clock+dt
     if state.clock<INTERVAL then return end

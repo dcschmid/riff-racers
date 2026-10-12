@@ -1,0 +1,116 @@
+"""THUNDERFORGE dressing: the orchestration (landmarks first, then the filler rules), shared helpers, animated life and light pools.
+
+Every placement is node-relative (P.at_node / P.line / P.put through a node frame), so retuning the lap moves the scenery with it. The modules (`tf-*`) are authored in the live
+Blender session (assets/blender/metal/README.md, "Thunderforge kit"); the footprints below are what the Placer reserves for each of them.
+"""
+import math
+import layout_props
+from layout_features import at
+from layout_life import entry
+
+SIZE = {
+    'tf-start-gate': (44.6, 7.0), 'tf-barrier-a': (.6, 4.5), 'tf-barrier-b': (.6, 4.5),
+    'tf-rock-column-a': (17.7, 19.2), 'tf-rock-column-b': (22.6, 24.7), 'tf-rock-column-c': (14.3, 13.5), 'tf-rock-wall-a': (26, 15.2), 'tf-rock-wall-b': (26, 18.9),
+    'tf-rock-wall-c': (26, 13.7), 'tf-pit-wall-a': (6, 1.1), 'tf-pit-wall-b': (6, 3.3), 'tf-pit-wall-c': (6, 1.0), 'tf-pit-wall-nose': (4, 1.2),
+    'tf-pit-bay-a': (11.2, 9.0), 'tf-pit-bay-b': (11.2, 9.0), 'tf-pit-bay-c': (11.2, 9.0), 'tf-pit-bay-end': (1.0, 8.1), 'tf-pit-gantry-entry': (13.2, 2.0), 'tf-pit-gantry-exit': (13.2, 2.0),
+    'tf-pit-sign-entry': (5.6, 1.0), 'tf-pit-sign-lane': (3.4, .7), 'tf-pit-lamp': (2.8, 1.2), 'tf-pit-post': (.3, .3), 'tf-pit-crew-a': (.9, .9), 'tf-pit-crew-b': (.9, 1.1),
+    'tf-chevron-l': (3.3, .7), 'tf-chevron-r': (3.3, .7), 'tf-lamp-post': (1.0, 3.4), 'tf-pylon': (6.0, 6.0), 'tf-beacon': (.8, .8), 'tf-sign-jump': (4.3, .6),
+    'tf-forge-portal': (36.8, 8.4), 'tf-forge-rib': (28.4, 2.4), 'tf-forge-wall-a': (1.8, 12.0), 'tf-cut-gate': (12.6, 4.0),
+    'tf-forge-machine-a': (8.0, 6.0), 'tf-forge-machine-b': (10.0, 5.0), 'tf-forge-machine-c': (8.0, 5.0), 'tf-crucible': (25.4, 28.6), 'tf-blast-furnace': (45.0, 42.0),
+    'tf-stack-a': (10.0, 10.0), 'tf-stack-b': (8.4, 8.4), 'tf-silo-cluster': (24.0, 12.0), 'tf-hall-block': (29.0, 21.0), 'tf-pipe-bridge': (53.0, 8.0), 'tf-crane-gantry': (46.4, 5.8),
+    'tf-slag-heap': (20.0, 18.5), 'tf-lava-pool-a': (45.0, 34.0), 'tf-lava-pool-b': (32.0, 45.0), 'tf-lava-fall': (11.4, 12.0),
+    'tf-far-forge-a': (30.0, 18.0), 'tf-far-forge-b': (30.0, 18.0), 'tf-far-crane': (60.0, 4.7), 'tf-foundry-deck': (60.0, 36.0),
+    'tf-bridge-truss': (7.6, 12.4), 'tf-bridge-broken-a': (10.9, 12.8), 'tf-bridge-broken-b': (10.9, 12.6), 'tf-bridge-pier': (8.8, 8.8), 'tf-hammer-gantry': (37.0, 4.0),
+    'tf-tunnel-portal': (20.0, 5.9), 'tf-tunnel-segment': (9.7, 10.0), 'tf-trestle': (17.0, 6.0),
+    **{'tf-pit-bay-sign-%d' % i: (2.9, .4) for i in range(1, 13)}, 'tf-rock-boulder-b': (4.1, 4.2), 'tf-peak-a': (210, 210), 'tf-peak-b': (180, 180), 'tf-peak-c': (240, 240),
+}
+layout_props.SIZE.update(SIZE)
+FLAME_ASSET = 'flame-big'
+
+
+def walk(ctx, node, meters):
+    """(node, along) of the point `meters` along the lap from `node`: feed it to P.at_node(..., node, lateral, along=along)."""
+    nodes, n = ctx.nodes, len(ctx.nodes)
+    i = node
+    while True:
+        a, b = nodes[(i - 1) % n], nodes[i % n]
+        d = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if meters <= d:
+            return i, meters
+        meters -= d
+        i = i % n + 1
+
+
+def stations(ctx, lo, hi, meters, first=None):
+    """(node, along) every `meters` of road between node `lo` and node `hi` (the node step differs between the sections, so spacing is always in metres)."""
+    nodes = ctx.nodes
+    total = sum(math.hypot(nodes[i]['x'] - nodes[i - 1]['x'], nodes[i]['z'] - nodes[i - 1]['z']) for i in range(lo, hi))
+    s = meters / 2 if first is None else first
+    while s < total:
+        yield walk(ctx, lo, s)
+        s += meters
+
+
+def place(P, ctx, base, asset, node, meters, lateral, **kw):
+    """P.at_node at `meters` after `node` (the arcs and straights of a section are placed by distance, not by node count)."""
+    i, along = walk(ctx, node, meters)
+    return P.at_node(base, asset, i, lateral, along=along, **kw)
+
+
+def flame(P, item, lift, scale=1.0):
+    """Register an animated flame (a life entry) above a placed prop."""
+    if item is not None:
+        p = item['position']
+        P.flames.append((p['x'], p['y'] + lift, p['z'], scale))
+
+
+def dress(P, ctx):
+    from tracks import machine_reign_dress_start as start
+    from tracks import machine_reign_dress_mountain as mountain
+    P.flames = []
+    P.smoke = []
+    P.sparks = []
+    P.deco = []
+    P.hardware = []
+    start.start(P, ctx)
+    from tracks import machine_reign_dress_forge as forge
+    from tracks import machine_reign_dress_cuts as cuts
+    from tracks import machine_reign_dress_road as road
+    from tracks import machine_reign_dress_far as far
+    forge.forge(P, ctx)                                        # the landmarks first, so every filler rule keeps clear of them
+    cuts.bridge(P, ctx)
+    cuts.hammer(P, ctx)
+    cuts.tunnel(P, ctx)
+    from tracks import machine_reign_dress_pit as pit
+    pit.dress_pit(P, ctx)
+    road.pylons(P, ctx)
+    mountain.mountain(P, ctx)
+    road.road(P, ctx)
+    far.gorge(P, ctx)
+    mountain.spires(P, ctx)
+    mountain.peaks(P, ctx)
+    far.far_ring(P, ctx)
+    return P
+
+
+def life(P, ctx):
+    from tracks import machine_reign_dress_far as far
+    out = list(P.hardware)
+    far.bolts(P, ctx, out)
+    for k, (x, y, z, s) in enumerate(P.flames):
+        out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
+                         environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
+                                                    phase=round((k % 7) * .137, 3))))
+    for k, (x, y, z, s) in enumerate(P.smoke):                      # a scrolling plume (the fx rule adds the particles)
+        out.append(entry(f'smoke_{k}', 'smoke-plume', x, round(y, 3), z, round(k * .8, 3), scale=round(s, 3),
+                         environment_animation=dict(type='scroll', axis='y', speed=.08, distance=5, phase=round(.5 + k * .37, 2), min=.6)))
+    for k, (x, y, z) in enumerate(P.sparks):
+        out.append(entry(f'sparks_{k}', 'ambient-sparks', x, round(y, 3), z, 0.0))
+    for k, (asset, x, y, z, yaw, anim) in enumerate(P.deco):
+        out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim))
+    return out
+
+
+def light_pools(P, ctx):
+    from tracks import machine_reign_dress_pit as pit
+    return pit.pit_light_pools(P, ctx)

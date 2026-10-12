@@ -1,0 +1,255 @@
+-- FROSTFIRE RUN (track id frostfire_run): the layout contract, the HIGH ROAD, the GLACIER CUT corridor, the Valhalla kickers, their recoveries and a bot lap.
+-- Registry-wide invariants live in tests/tracks.lua; the Hellfire Leap has tests/frostfire_cuts.lua, the pit lane tests/frostfire_pit.lua and tests/frostfire_exploit.lua.
+-- Pure Lua on the lap harness's analytic ground; the real-engine confirmation is ./tools/defold smoke / lap-probe / cut-probe --track frostfire_run.
+-- Everything is coupled to the track's named marks and ids, never to node numbers, so a retuned layout moves the assertions with it.
+math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
+local runtime=require 'game.main.runtime'
+local manager=require 'game.core.race.manager'
+local events=require 'game.core.audio.events'
+local query=require 'game.core.track.query'
+local util=require 'game.core.math'
+local harness=require 'tests.lap_harness'
+local world=require 'game.worlds.metal.world'
+local track=require 'game.worlds.metal.frostfire_run.track'
+local checks=0
+local function check(v,m) assert(v,m); checks=checks+1 end
+query.prepare(track); require('game.core.track.routes').prepare(track); require('game.core.ai.special').prepare(track)
+local marks,points=track.marks,track.points
+local function route(id) for _,r in ipairs(track.shortcuts) do if r.id==id then return r end end end
+local function ramp(id) for _,r in ipairs(track.ramps) do if r.id==id then return r end end end
+local function zone(id) for _,z in ipairs(track.landing_zones) do if z.id==id then return z end end end
+
+-- Sections: the seven stretches in lap order plus the grid, each named, covering the lap once; the audio profile is keyed by the same ids.
+local expected={'start','fang','split','maw','rift','collapse','valhalla','pit'}
+check(#track.art_zones==#expected,'eight art zones (seven stretches and the grid)')
+for i,id in ipairs(expected) do check(track.art_zones[i].id==id and track.art_zones[i].name~='','section '..id..' is named and in lap order') end
+local audio=require 'game.content.audio.worlds.frostfire_run'
+for _,id in ipairs(expected) do check(audio.zones[id]~=nil,'the ambience profile has a zone for '..id) end
+for id in pairs(audio.zones) do
+    local found=false
+    for _,z in ipairs(expected) do if z==id then found=true end end
+    check(found,'the ambience zone '..id..' belongs to a section that exists')
+end
+check(track.length>=2400 and track.length<=2600,'the finale lap is about 2.5 km long ('..string.format('%.0f',track.length)..' m)')
+
+-- Levels: ground level at the line, the Fang rises to the plateau, the Split and the Maw sit lower, the Collapse climbs to the glacier shelf and on to the summit, the descent brings the lap back to zero.
+check(math.abs(points[1].y)<.01 and math.abs(points[#points].y)<.01,'the lap starts and ends at ground level')
+local function top(a,b) local m=-1; for n=a,b do m=math.max(m,points[n].y) end; return m end
+local function bottom(a,b) local m=1e9; for n=a,b do m=math.min(m,points[n].y) end; return m end
+local function zone_nodes(id) for _,z in ipairs(track.art_zones) do if z.id==id then return z.nodes[1],z.nodes[2] end end end
+local a,b=zone_nodes('start'); check(top(a,b)<=.3,'the start straight is flat')
+a,b=zone_nodes('fang'); check(top(a,b)>=6.5 and top(a,b)<=7.5,'the Frozen Fang climbs to about 7 m ('..string.format('%.1f',top(a,b))..')')
+a,b=zone_nodes('maw'); check(top(a,b)-bottom(a,b)<.01,'the road through the Dragon\'s Maw is flat')
+a,b=zone_nodes('rift'); check(bottom(a,b)>=3.5 and top(a,b)<=10.5,'the Inferno Rift stays low, down in the canyon ('..string.format('%.1f..%.1f',bottom(a,b),top(a,b))..')')
+a,b=zone_nodes('collapse'); check(top(a,b)>=26 and bottom(a,b)<=11,'the Collapse climbs from the rift to the summit ('..string.format('%.1f..%.1f',bottom(a,b),top(a,b))..')')
+check(math.abs(points[marks.summit].y-27)<.3,'the summit is the highest point of the lap (27 m)')
+local steepest=0
+for n=1,#points do
+    local q=points[n%#points+1]
+    steepest=math.max(steepest,math.abs(q.y-points[n].y)/math.max(.1,math.sqrt((q.x-points[n].x)^2+(q.z-points[n].z)^2)))
+end
+check(steepest<=.12,'no grade above 12 % ('..string.format('%.1f',steepest*100)..' %)')
+check(steepest>=.06,'the climbs and the great descent are steep enough to be felt ('..string.format('%.1f',steepest*100)..' %)')
+check(points[marks.last_corner].y<.01 and points[track.pitlane.entry_node].y<.01,'the final run is down at ground level before the pit lane leaves it')
+check(points[marks.descent_end].y<3.5,'the descent has lost nearly all its height before the last corners')
+
+-- HIGH ROAD: the narrow raised ledge over the inside of the Low Road's bulge; the Low Road is the main line.
+local high=route('high_road')
+check(high and high.kind=='bridge' and high.ai_trait=='risk_tolerance','the High Road is a bridge route driven by risk tolerance')
+check(high.width<=8.5 and high.width<points[high.node].width*.45,'the High Road is much narrower than the Low Road')
+for _,g in ipairs(track.checkpoints) do check(not (high.node<g.node and g.node<high.exit_node),'no mandatory gate lies inside the High Road') end
+local crest=-1
+for _,p in ipairs(high.points) do crest=math.max(crest,p.y-points[high.node].y) end
+check(crest>=8,'the ledge rises at least 8 m over the road at the fork ('..string.format('%.1f',crest)..')')
+local main,alt=0,0
+for n=high.node,high.exit_node-1 do main=main+points[n].length end
+for i=1,#high.points-1 do alt=alt+math.sqrt((high.points[i+1].x-high.points[i].x)^2+(high.points[i+1].z-high.points[i].z)^2) end
+check(alt<main*.85 and alt>main*.5,'the High Road is shorter than the Low Road but not absurdly ('..string.format('%.0f vs %.0f',alt,main)..' m)')
+check(high.ai_info and high.ai_info.gain>=.5 and high.ai_info.gain<=2.5,'the expected gain of the High Road is a second or two ('..string.format('%.2f',high.ai_info.gain)..' s)')
+for i=1,#high.points-1 do
+    local p,q=high.points[i],high.points[i+1]
+    local run=math.sqrt((q.x-p.x)^2+(q.z-p.z)^2)
+    check(math.abs(q.y-p.y)/math.max(run,.1)<=.20,'the High Road never climbs steeper than 20 % ('..string.format('%.1f',math.abs(q.y-p.y)/math.max(run,.1)*100)..' %)')
+end
+
+-- GLACIER CUT: a walled ground corridor straight through the crevasse, narrow, flat, between the same two gates as the loop and shorter than it.
+local glacier=route('glacier_cut')
+check(glacier and glacier.kind=='corridor' and glacier.wall_penalty~=nil,'the Glacier Cut is a walled corridor with a wall penalty')
+check(glacier.width<=6.0 and glacier.width<points[glacier.node].width*.5,'the Glacier Cut is much narrower than the loop')
+for _,g in ipairs(track.checkpoints) do check(not (glacier.node<g.node and g.node<glacier.exit_node),'no mandatory gate lies inside the Glacier Cut') end
+main,alt=0,0
+for n=glacier.node,glacier.exit_node-1 do main=main+points[n].length end
+for i=1,#glacier.points-1 do alt=alt+math.sqrt((glacier.points[i+1].x-glacier.points[i].x)^2+(glacier.points[i+1].z-glacier.points[i].z)^2) end
+check(alt<main*.9 and alt>main*.5,'the Glacier Cut is a real but not absurd shortcut ('..string.format('%.0f vs %.0f',alt,main)..' m)')
+check(glacier.ai_info and glacier.ai_info.gain>=.8 and glacier.ai_info.gain<=3,'the expected gain of the Glacier Cut is about one to two seconds ('..string.format('%.2f',glacier.ai_info.gain)..' s)')
+for _,p in ipairs(glacier.points) do check(math.abs(p.y-points[glacier.node].y)<.01,'the Glacier Cut stays at the level of the shelf') end
+check(glacier.ai_trait=='drift_skill','the Glacier Cut rewards a precise line (drift skill), the Hellfire Leap courage')
+local env=harness.environment(track)
+local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
+local function follow(s,k,line,speed,ticks,on_tick)
+    for tick=1,ticks do
+        local best,seg,u0=math.huge,1,0
+        for i=1,#line-1 do
+            local q,t=line[i],line[i+1]
+            local dx,dz=t.x-q.x,t.z-q.z
+            local u=util.clamp(((k.x-q.x)*dx+(k.z-q.z)*dz)/(dx*dx+dz*dz),0,1)
+            local dd=(k.x-q.x-dx*u)^2+(k.z-q.z-dz*u)^2
+            if dd<best then best,seg,u0=dd,i,u end
+        end
+        local i,u,remaining=seg,u0,5+k.speed*.12
+        local tx,tz
+        while true do
+            local q,t=line[i],line[i+1]
+            local len=math.sqrt((t.x-q.x)^2+(t.z-q.z)^2)
+            if len*(1-u)>=remaining or i>=#line-1 then local f=math.min(1,u+remaining/len); tx,tz=q.x+(t.x-q.x)*f,q.z+(t.z-q.z)*f; break end
+            remaining=remaining-len*(1-u); i=i+1; u=0
+        end
+        local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
+        runtime.step(s,{throttle=k.speed<speed and 1 or 0,brake=k.speed>speed+2 and .35 or 0,steer=steer,drift=false,jump=false},1/60,false)
+        harness.clamp_walls(track,k,s)
+        harness.clamp_corridor(s,k)
+        if on_tick and on_tick(tick)=='stop' then break end
+    end
+end
+local function cut_trial(r,speed,lateral)
+    local s=runtime.new(world,track,env)
+    manager.start(s.race); manager.step(s.race,3.1)
+    local k,d=s.karts[1],s.race.drivers[1]
+    freeze_field(s)
+    d.next_gate=r.entry_gate; d.last_gate=r.entry_gate-1
+    local p0,p1=r.points[1],r.points[2]
+    local yaw0=util.atan2(p1.x-p0.x,p1.z-p0.z)
+    k.x=p0.x-math.sin(yaw0)*30+math.cos(yaw0)*(lateral or 0); k.z=p0.z-math.cos(yaw0)*30-math.sin(yaw0)*(lateral or 0)
+    k.y=p0.y+.28; k.yaw=yaw0; k.vx,k.vz,k.speed=math.sin(yaw0)*speed,math.cos(yaw0)*speed,speed
+    local result={enter=0,complete=0,failed=0,recovery=0,passed=d.passed,next_gate=d.next_gate}
+    for name,key in pairs({special_route_enter='enter',special_route_complete='complete',special_route_failed='failed',recovery='recovery'}) do
+        events.on(s.bus,name,function(data) if data.driver_id==1 then result[key]=result[key]+1 end end)
+    end
+    local line={}
+    for _,p in ipairs(r.points) do line[#line+1]={x=p.x,z=p.z} end
+    table.insert(line,1,{x=p0.x-math.sin(yaw0)*40,z=p0.z-math.cos(yaw0)*40})
+    follow(s,k,line,speed,60*24,function() if result.complete>0 then return 'stop' end end)
+    result.passed_after,result.next_gate_after=d.passed,d.next_gate
+    return result
+end
+for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
+    local r=case[1]
+    for _,v in ipairs({14,18,22}) do
+        local t=cut_trial(r,v)
+        check(t.enter==1 and t.complete==1 and t.failed==0 and t.recovery==0,'at '..v..' m/s a clean line through the '..case[2]..' enters and completes it once (enter '..t.enter..', complete '..t.complete..', failed '..t.failed..', recovery '..t.recovery..')')
+        check(t.passed_after==t.passed and t.next_gate_after==t.next_gate,'the '..case[2]..' grants no checkpoint credit at '..v..' m/s')
+    end
+    check(r.confirm_gate~=nil,'the '..case[2]..' confirms its entry on the route itself, so the Low Road never announces it')
+    local function loop_run(lane,speed)
+        local s=runtime.new(world,track,env)
+        manager.start(s.race); manager.step(s.race,3.1)
+        local k,d=s.karts[1],s.race.drivers[1]
+        freeze_field(s)
+        d.next_gate=r.entry_gate; d.last_gate=r.entry_gate-1; d.passed=r.entry_gate-2
+        local line={}
+        for node=r.node-6,r.exit_node+3 do local q=points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
+        k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,points[r.node-6].y+.28,math.atan(line[2].x-line[1].x,line[2].z-line[1].z)
+        k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
+        local out={enter=0,failed=0,complete=0,passed=d.passed}
+        for name,key in pairs({special_route_enter='enter',special_route_failed='failed',special_route_complete='complete'}) do
+            events.on(s.bus,name,function(data) if data.driver_id==1 then out[key]=out[key]+1 end end)
+        end
+        follow(s,k,line,speed,60*24,nil)
+        out.passed_after=d.passed
+        return out
+    end
+    for _,lane in ipairs({-5,-3,0,3,5}) do
+        local out=loop_run(lane,19)
+        check(out.enter==0 and out.failed==0 and out.complete==0,'a kart on the loop (lane '..lane..' m) never enters, fails or completes the '..case[2]..' (enter '..out.enter..', failed '..out.failed..')')
+        check(out.passed_after>out.passed,'the loop of the '..case[2]..' (lane '..lane..' m) credits the gate after the cut')
+    end
+end
+
+-- VALHALLA KICKERS: twin ramps on the flat summit before the great descent: a wide low kicker and a narrow high one with a perfect-landing strip (the risky one is on the driver's left).
+local function check_pair(prefix,node,flat_before)
+    local normal,risk=ramp(prefix..'_normal'),ramp(prefix..'_risk')
+    check(normal and risk and normal.variant=='normal' and risk.variant=='risk','the '..prefix..' jump has a safe and a risk ramp')
+    check(normal.node==node and risk.node==node,'both ramps stand on the same node')
+    check(normal.offset*risk.offset<0,'the two ramps are on opposite sides of the road')
+    check(risk.offset>0,'the risky ramp is on the driver\'s left (positive plan offset)')
+    check(normal.width>risk.width and normal.height<risk.height and normal.impulse<risk.impulse,'the risk ramp is narrower, higher and stronger')
+    check(normal.width>=8 and risk.width<=5.5,'the safe ramp is wide, the risky one narrow')
+    local grade=math.abs(points[node%#points+1].y-points[node].y)/points[node].length
+    check(grade<=.03,'the ramp node is flat ('..string.format('%.1f',grade*100)..' %)')
+    for i=1,flat_before do check(math.abs(points[node-i].y-points[node].y)<.3,'the approach to '..prefix..' is flat') end
+    local rz,nz=zone(prefix..'_risk_landing'),zone(prefix..'_normal_landing')
+    check(rz and nz and rz.quality=='perfect' and nz.quality=='clean' and rz.boost_strength>0 and nz.boost_strength==0,'the risk landing pays a boost, the safe landing does not')
+    check(rz.start>nz.start and rz.finish>nz.finish,'the risky ramp lands further ahead than the safe one')
+    check(rz.finish<=70 and nz.finish<=70,'both landing strips lie within the descent after the ramp')
+    return normal,risk
+end
+local kick=marks.summit-1
+local kick_normal,kick_risk=check_pair('valhalla',kick,3)
+check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the Valhalla kickers are small jumps, nothing like the Hellfire Leap')
+local function jump_trial(r,speed)
+    local s=runtime.new(world,track,env)
+    manager.start(s.race); manager.step(s.race,3.1)
+    local k,d=s.karts[1],s.race.drivers[1]
+    freeze_field(s)
+    local node=r.node
+    d.next_gate=0
+    for i,g in ipairs(track.checkpoints) do if g.node>node-9 then d.next_gate=i; break end end
+    d.last_gate=(d.next_gate-2)%#track.checkpoints+1
+    local line={}
+    for n=node-7,node+22 do local p=points[n]; line[#line+1]={x=p.x+math.cos(p.yaw)*r.offset,z=p.z-math.sin(p.yaw)*r.offset} end
+    local q=points[node-7]
+    k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,q.y+.28,util.atan2(line[2].x-line[1].x,line[2].z-line[1].z)
+    k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
+    local result={jump=0,land=0,landing={},recovery=0,wall=0}
+    events.on(s.bus,'jump',function(data) if data.driver_id==1 then result.jump=result.jump+1 end end)
+    events.on(s.bus,'land',function(data) if data.driver_id==1 then result.land=result.land+1 end end)
+    events.on(s.bus,'recovery',function(data) if data.driver_id==1 then result.recovery=result.recovery+1 end end)
+    events.on(s.bus,'wall_contact',function(data) if data.driver_id==1 then result.wall=result.wall+1 end end)
+    events.on(s.bus,'jump_landing',function(data) if data.driver_id==1 then result.landing[#result.landing+1]=data.quality end end)
+    follow(s,k,line,speed,60*6,function() if k.z~=k.z then return 'stop' end end)
+    result.after=k
+    return result
+end
+for _,v in ipairs({16,20,24}) do
+    local r=jump_trial(kick_normal,v)
+    check(r.jump>=1 and r.land>=1 and r.recovery==0 and r.wall==0,'the safe kicker at '..v..' m/s is a clean jump without recovery or wall contact (jump '..r.jump..', recovery '..r.recovery..', wall '..r.wall..')')
+end
+for _,v in ipairs({22,26}) do
+    local r=jump_trial(kick_risk,v)
+    check(r.jump>=1 and r.recovery==0 and r.wall==0,'the risk kicker at '..v..' m/s is a clean jump ('..r.jump..' jumps, '..r.recovery..' recoveries)')
+end
+
+-- Recovery points: every dangerous stretch has a respawn on the road, ahead of the landing strip and in the direction of travel.
+local respawns={}
+for _,r in ipairs(track.respawns) do respawns[r.kind]=r.node end
+local kinds={'high_mid','high_landing','leap_mid','leap_landing','glacier_mid','maw_mid','summit','lake_mid'}
+for _,kind in ipairs(kinds) do check(respawns[kind],'the track has a recovery point '..kind) end
+check(respawns.leap_landing>marks.leap_exit and respawns.leap_landing<marks.leap_exit+8,'the Hellfire landing respawn lies on the road behind the merge')
+check(respawns.high_landing>marks.split_exit and respawns.high_landing<marks.split_exit+8,'the High Road landing respawn lies on the road behind the merge')
+for _,kind in ipairs(kinds) do
+    local s=runtime.new(world,track,env)
+    manager.start(s.race); manager.step(s.race,3.1)
+    local k,d=s.karts[1],s.race.drivers[1]
+    local node=respawns[kind]
+    local p=points[node]
+    d.last_gate,d.next_gate=0,0
+    for i,g in ipairs(track.checkpoints) do if g.node<=node then d.last_gate=i end end
+    d.next_gate=d.last_gate%#track.checkpoints+1
+    local before=d.passed
+    k.x,k.z,k.y=p.x+30,p.z+30,-8
+    runtime.respawn(s,1)
+    local node_after=query.nearest(track,k.x,k.z,k.y)
+    local sg=points[node_after]
+    check(math.abs(util.angle(k.yaw-sg.yaw))<.6,'the '..kind..' recovery faces the direction of travel')
+    check(d.passed==before,'the '..kind..' recovery grants no checkpoint credit')
+    check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
+end
+
+-- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
+local result=harness.run({world=world,track=track,laps=2,max_time=320})
+check(result.finished,'the baseline bot finishes two laps')
+check(result.events.recovery==0 and result.events.hazard_hit==0,'the bot needs no recovery ('..result.events.recovery..')')
+local flying=harness.flying(result)
+check(flying>80 and flying<125,'a flying lap takes 80 to 125 seconds ('..string.format('%.1f',flying)..' s)')
+print('FROSTFIRE PASS: '..checks..' sections, levels, High Road, Glacier Cut, Valhalla kickers, recoveries and bot lap assertions; flying lap '..string.format('%.1f',flying)..' s')
+return checks

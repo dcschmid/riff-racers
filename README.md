@@ -108,7 +108,7 @@ Rebuild full assets when changing track geometry so visuals and collisions agree
 
 World `metal` has five tracks, all discovered from `game/content/tracks.json`
 (Track Select has no per-track code): Iron Chorus, Razorline Riot (thrash), Cathedral Circuit (`cathedral_of_ash`, doom),
-Machine Reign (industrial) and Frostfire Run (folk metal). Only the first is open at the start; a top-3
+Thunderforge (`machine_reign`, industrial) and Frostfire Run (folk metal). Only the first is open at the start; a top-3
 finish unlocks the next and earns a Gold/Silver/Bronze trophy (see [progression](docs/progression.md)).
 See [Metal World 1](docs/worlds/metal-world-1.md).
 

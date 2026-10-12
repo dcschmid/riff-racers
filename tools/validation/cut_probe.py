@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 import engine_args
 
 OUTPUT = engine_args.evidence_dir(ROOT)
-ROUTES = {'cathedral_of_ash': 'broken_gallery'}      # the jump route of tracks with more than one shortcut (the default is the track's first route)
+ROUTES = {'cathedral_of_ash': 'broken_gallery', 'machine_reign': 'broken_bridge', 'frostfire_run': 'hellfire_leap'}      # the jump route of tracks with more than one shortcut (the default is the track's first route)
 # name -> (spec, acceptable outcomes). `complete` = the route was completed (landing included); `failed:*` = the jump was missed, the kart ends on the infield
 # (a kart lost in the pit is recovered: `runtime.respawn` reports `failed:recovery`, older builds `recovery`).
 SCENARIOS = {
@@ -40,9 +40,18 @@ SCENARIOS = {
     'timed_fall_14': ('speed=14,after=1',               ('failed:recovery', 'recovery')),
 }
 TIMED = ('safe_loop', 'timed_jump', 'timed_fall_10', 'timed_fall_14')
-# Outcomes that are also legitimate for one track's geometry. At 14 m/s the Broken Gallery kart touches the lower yard before the recovery watchdog fires, so the first failure it
+# Per-track speed bands: the Hellfire Leap is the longest jump of the game (a 32 m gap over lava), it needs about 21.5 m/s at the lip, so its minimum is 22.5 m/s and 18 m/s already falls;
+# the `timed_fall_14` scenario runs at 16 m/s there (14 m/s falls early in the gap, 16 m/s late in it: the late fall is the case a respawn in the middle of the bulge used to make free).
+OVERRIDE = {('frostfire_run', 'too_slow'): ('speed=18', ('failed:deck', 'failed:recovery', 'recovery')),
+            ('frostfire_run', 'minimum'): ('speed=22.5', ('complete',)),
+            ('frostfire_run', 'normal'): ('speed=24', ('complete',)),
+            ('frostfire_run', 'timed_jump'): ('speed=24,after=1', ('complete',)),
+            ('frostfire_run', 'timed_fall_14'): ('speed=16,after=1', ('failed:recovery', 'recovery'))}
+# Outcomes that are also legitimate for one track's geometry. The Thunderforge kart that misses the Broken Bridge falls 22 m into the gorge and the deck failure is recorded first (loss 3-6 s measured).
+# At 14 m/s the Broken Gallery kart touches the lower yard before the recovery watchdog fires, so the first failure it
 # records is the deck; timing() below still requires the fall to cost at least MIN_FALL_LOSS seconds, which is what proves it was recovered (3.2 s measured).
-EXTRA = {('cathedral_of_ash', 'timed_fall_14'): ('failed:deck',)}
+EXTRA = {('cathedral_of_ash', 'timed_fall_14'): ('failed:deck',), ('machine_reign', 'timed_fall_10'): ('failed:deck',), ('machine_reign', 'timed_fall_14'): ('failed:deck',),
+         ('frostfire_run', 'timed_fall_10'): ('failed:deck',), ('frostfire_run', 'timed_fall_14'): ('failed:deck',)}
 
 
 def run(engine, name, spec, timeout, port):
@@ -104,7 +113,7 @@ def main():
     names = args or list(SCENARIOS)
     results, failures = {}, []
     for n, name in enumerate(names):
-        spec, expected = SCENARIOS[name]
+        spec, expected = OVERRIDE.get((engine_args.track_id(), name), SCENARIOS[name])
         expected = tuple(expected) + EXTRA.get((engine_args.track_id(), name), ())
         r = run(engine, name, spec, timeout, 8150 + n)
         ok = any(r['outcome'] == e or r['outcome'].startswith(e + ':') for e in expected)

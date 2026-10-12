@@ -228,6 +228,9 @@ function M.check(p,session,dt)
     local node,_,dist=query.nearest(track,k.x,k.z,k.y)
     local on_road=dist<=(track.points[node].width or track.width)/2
     local lane=pitlane.contains(track,k.x,k.z,.5) and not on_road
+    -- Held: still inside the racing barrier line (road plus shoulder, a metre of kart body) and not in the lane. A kart that scrapes along a barrier at a shallow angle (a gentle last corner)
+    -- stays on the shoulder instead of bouncing back onto the asphalt; it was held all the same.
+    local held=dist<=(track.points[node].width or track.width)/2+(track.points[node].shoulder or track.shoulder)+1 and not lane
     local convoy_text=""
     if p.convoy then
         local c,arrived,least=p.convoy,0,math.huge
@@ -239,8 +242,8 @@ function M.check(p,session,dt)
     end
     local first,last=p.o.first or 22,p.o.last or 2
     local lane_time=(p.gate_time[last] and p.gate_time[first]) and p.gate_time[last]-p.gate_time[first] or -1
-    print(string.format("PIT_PROBE_RESULT mode=%s credited=%s laps=%d passed=%d next=%d recov=%d walls=%d maxwall=%.1f lane_time=%.2f end_lane=%d end_road=%d end_x=%.1f end_z=%.1f min_speed=%.1f time=%.1f spec=%s",
-        p.mode,#p.credited>0 and table.concat(p.credited,"-") or "none",d.laps-p.laps0,d.passed-p.passed0,d.next_gate,p.recovery,p.walls,p.maxwall,lane_time,lane and 1 or 0,on_road and 1 or 0,k.x,k.z,p.min_speed,p.time,p.spec)..convoy_text)
+    print(string.format("PIT_PROBE_RESULT mode=%s credited=%s laps=%d passed=%d next=%d recov=%d walls=%d maxwall=%.1f lane_time=%.2f end_lane=%d end_road=%d end_held=%d end_x=%.1f end_z=%.1f min_speed=%.1f time=%.1f spec=%s",
+        p.mode,#p.credited>0 and table.concat(p.credited,"-") or "none",d.laps-p.laps0,d.passed-p.passed0,d.next_gate,p.recovery,p.walls,p.maxwall,lane_time,lane and 1 or 0,on_road and 1 or 0,held and 1 or 0,k.x,k.z,p.min_speed,p.time,p.spec)..convoy_text)
     sys.exit(0)
 end
 return M

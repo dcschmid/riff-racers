@@ -17,7 +17,7 @@ import metal_kit
 if only:
     import metal_kit_industrial, importlib
     table={'circuit_a':'metal_kit_circuit_a.CIRCUIT_A','circuit_b':'metal_kit_circuit_b.CIRCUIT_B','circuit_c':'metal_kit_circuit_c.CIRCUIT_C',
-           **{g:('metal_kit_w1_shared' if g=='w1_shared' else f'metal_kit_w1_{g}')+'.'+g.upper() for g in ('w1_shared','razorline','machine','cathedral','frostfire')}}[group]
+           **{g:('metal_kit_w1_shared' if g=='w1_shared' else f'metal_kit_w1_{g}')+'.'+g.upper() for g in ('w1_shared','razorline','machine','cathedral')}}[group]
     module,attr=table.split('.')
     builders=getattr(importlib.import_module(module),attr)
     for name in list(builders):

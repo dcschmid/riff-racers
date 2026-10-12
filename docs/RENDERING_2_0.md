@@ -148,6 +148,14 @@ scene and the bloom mask; smoke is alpha blended. Density scales with `fire` / `
 `110 m × prop_distance` of the player are stopped. Crowd life entries are thinned (`crowd`), culled beyond `280 m × prop_distance`
 and animated at `crowd_rate` Hz. Gameplay machines (presses, gate lamps, fans) are never touched.
 
+**Particle authoring rules** (found the hard way on Thunderforge, 2026-10-11): every emitter needs `PARTICLE_KEY_SCALE`, `PARTICLE_KEY_RED`, `PARTICLE_KEY_GREEN`, `PARTICLE_KEY_BLUE` and `PARTICLE_KEY_ALPHA`
+curves. A missing curve is not "1": a missing scale draws nothing, missing colour curves give a black vertex colour (additive black is invisible). Defold emits a box emitter along its local +Y; with
+`PARTICLE_ORIENTATION_MOVEMENT_DIRECTION` an emitter pointing exactly along the world's vertical axis leaves the sprite orientation undefined (nothing is drawn), so the rain emitter is tilted 8 degrees.
+
+**Weather**: a track may declare `environment.weather={rain=1.0}`. `fx.lua` then keeps up to four copies of the box emitter `rain` (`game/content/fx/rain.particlefx`, yawed 0/45/90/135 degrees because particles are flat) 24 m above the
+focus kart; the drops stay in the world. The quality key `rain` is the share of the copies that run (PERFORMANCE 0, LOW .34, MEDIUM .67, HIGH 1, ULTRA 1.34 = four). `deco` (rotating gears, fans, manipulator arms) and `storm`
+(distant lightning bolts, `tf-bolt-*`) thin the matching life classes in `life.lua`. Visual only.
+
 ## LOD, culling, instancing
 
 Defold frustum culling applies to every model (`render.draw` default). Scenery is already merged into 15–20 chunk models per track
@@ -199,8 +207,7 @@ as architecture), so no new geometry was added there. Razorline's other sections
 5. Capture with `tools/render_audit/capture.py --real --node name=NODE:SPEED:LANE:DELAY --track <id>`, review at HIGH, then run the tier matrix and a smoke.
 
 Track 3 (Cathedral Circuit, `cathedral_of_ash`) was rebuilt on this renderer on 2026-10-11 with its own `look` (moonlit stone road, torch pools, stained-glass bloom;
-see `docs/worlds/cathedral-of-ash.md` and `docs/handover-track-3.md`). Tracks 4 and 5 (Machine Reign, Frostfire Run) have no `look`, so they render with the neutral finish plus the new
-pipeline, shadows, bloom of their own emissives and particles of their life entries. They were not art-directed.
+see `docs/worlds/cathedral-of-ash.md` and `docs/handover-track-3.md`). Track 4 (Thunderforge, `machine_reign`) was rebuilt the same day with a storm look (wet anthracite road, orange forge pools, rain, lightning; see `docs/worlds/machine-reign.md` and `docs/handover-track-4.md`). Track 5 (Frostfire Run, rebuilt 2026-10-12) has a dusk look of its own: a cold violet-blue twilight with an aurora and the glow of the volcanoes, a lit slate road with an icy sheen, a blue hemisphere from above and ember-orange from below, bloom that picks up cyan ice and orange fire alike (`game/worlds/metal/frostfire_run/overlay.lua`, `docs/worlds/frostfire-run.md`, `docs/handover-track-5.md`). It adds **snow** as the second precipitation (`environment.weather = {snow = 1.0}`; `game/core/environment/fx.lua` generalises the rain emitters, the quality tier decides how many run, PERFORMANCE has none) and the `frostfire-dual` sky (blue aurora to the north-west, fire glow to the south-east).
 
 ## Measured results
 

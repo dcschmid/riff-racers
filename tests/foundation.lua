@@ -101,13 +101,13 @@ do
     local rec=require "game.core.progression.records"
     local layout=rec.layout("iron_chorus")
     check(layout and layout>=4,"Iron Chorus declares its layout revision")
-    check(rec.layout("machine_reign")==nil,"tracks without a declared revision are untouched")
+    check(rec.layout("no_such_track")==nil and rec.layout("frostfire_run")==2,"unregistered tracks have no revision, Frostfire Run declares its rebuilt lap")
     check(p.records.iron_chorus.overall.layout==layout and select(1,rec.times(p.records.iron_chorus.overall,"iron_chorus"))==160,"a fresh record carries the revision and its times count")
     local old=profile.sanitize({records={iron_chorus={overall={best_total=125.4,best_lap=39.8,best_riff=9000,best_rating="electric",best_position=1},
-        difficulties={headliner={best_total=125.4,best_lap=39.8,best_riff=9000,best_position=2}}},machine_reign={overall={best_total=140,best_lap=45}}}})
+        difficulties={headliner={best_total=125.4,best_lap=39.8,best_riff=9000,best_position=2}}},frostfire_run={overall={best_total=140,best_lap=45,layout=rec.layout("frostfire_run")}}}})
     local t,l=rec.times(old.records.iron_chorus.overall,"iron_chorus")
     check(t==nil and l==nil,"times from before the layout revision do not count on the rebuilt track")
-    check(select(1,rec.times(old.records.machine_reign.overall,"machine_reign"))==140,"other tracks keep their stored times")
+    check(select(1,rec.times(old.records.frostfire_run.overall,"frostfire_run"))==140,"other tracks keep their stored times")
     local slow={track_id="iron_chorus",difficulty="headliner",total_time=250,best_lap=80,riff_score=1000,rating="solid",player_position=3}
     rec.apply(old,slow)
     local o=old.records.iron_chorus.overall

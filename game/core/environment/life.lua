@@ -12,12 +12,16 @@ local function rotation(axis,angle)
 end
 -- Entries the quality settings may thin out or slow down; gameplay machines (presses, gates, lamps) are never touched.
 local FIRE={["flame-big"]=true,["flame-core"]=true,["flame-riot"]=true,["flame-riot-core"]=true,["ember-riot"]=true}
+-- Decorative machinery (gears, fans, manipulator arms): the quality tier's `deco` share of them runs, the rest stays out of view.
+local DECO={["gear-wheel"]=true,["fan-rotor"]=true,["robot-arm"]=true}
 function M.class(asset)
     if FIRE[asset] then return "fire" end
+    if DECO[asset] then return "deco" end
+    if asset and asset:find("^tf%-bolt") then return "storm" end
     if asset and asset:find("^crowd%-") then return "crowd" end
 end
-function M.new(config,fog)
-    local state={objects={},time=0,fx=fx.new(config)}
+function M.new(config,fog,weather)
+    local state={objects={},time=0,fx=fx.new(config,nil,weather)}
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
@@ -60,7 +64,7 @@ function M.step(state,session,dt)
         local skip=false
         if item.class then
             local dx,dz=p[1]-focus.x,p[3]-focus.z
-            local density=item.class=="crowd" and q.crowd or q.fire
+            local density=item.class=="crowd" and q.crowd or item.class=="deco" and (q.deco or 1) or item.class=="storm" and (q.storm or 1) or q.fire
             local shown=dx*dx+dz*dz<reach and item.rank<=density
             if not shown then
                 skip=true

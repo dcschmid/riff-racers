@@ -8,6 +8,9 @@
 --   shadow_rate       the (static) casters are redrawn every N frames; the map keeps its own matrix in between
 --   lights            practical light pools evaluated per pixel (1..6)
 --   particles/smoke/fire/sparks   density multipliers of the particle emitters (1 = authored)
+--   rain              share of the precipitation emitters (rain or snow) a track runs (0 none; 1 = three; above 1 adds a fourth); only tracks that declare `environment.weather` have any
+--   storm             fraction of the distant lightning bolts (tf-bolt-*) that strike
+--   deco              fraction of the decorative machinery (rotating gears, fans, manipulator arms) that runs
 --   crowd             fraction of animated spectators drawn      crowd_rate  crowd animation updates per second
 --   prop_distance     draw distance multiplier of animated scenery   lod_bias  LOD distance multiplier
 --   bloom             0 off | 1..4 (resolution and blur width)     atmosphere  1 distance haze | 2 + sun scatter in the haze | 3 + 1.6x stronger scatter
@@ -18,19 +21,19 @@
 local M={ORDER={"PERFORMANCE","LOW","MEDIUM","HIGH","ULTRA"}}
 M.tiers={
     PERFORMANCE={render_scale=.70,dyn_min=.60,shadow=1,shadow_size=0,shadow_distance=0,shadow_rate=1,lights=2,
-        particles=.35,smoke=.30,fire=.50,sparks=.35,crowd=.35,crowd_rate=8,prop_distance=.60,lod_bias=.60,
+        particles=.35,smoke=.30,fire=.50,sparks=.35,rain=0,deco=0,storm=.35,crowd=.35,crowd_rate=8,prop_distance=.60,lod_bias=.60,
         bloom=0,atmosphere=1,reflections=0,msaa=1,aa=0,hdr=false,sharpen=.45,surface_detail=true},
     LOW={render_scale=.80,dyn_min=.68,shadow=2,shadow_size=1024,shadow_distance=30,shadow_rate=3,lights=3,
-        particles=.50,smoke=.45,fire=.70,sparks=.50,crowd=.50,crowd_rate=12,prop_distance=.75,lod_bias=.75,
+        particles=.50,smoke=.45,fire=.70,sparks=.50,rain=.34,deco=.3,storm=.5,crowd=.50,crowd_rate=12,prop_distance=.75,lod_bias=.75,
         bloom=1,atmosphere=1,reflections=0,msaa=1,aa=1,hdr=false,sharpen=.35,surface_detail=true},
     MEDIUM={render_scale=.90,dyn_min=.75,shadow=2,shadow_size=2048,shadow_distance=50,shadow_rate=3,lights=4,
-        particles=.70,smoke=.65,fire=.85,sparks=.70,crowd=.70,crowd_rate=20,prop_distance=.90,lod_bias=.90,
+        particles=.70,smoke=.65,fire=.85,sparks=.70,rain=.67,deco=.6,storm=.65,crowd=.70,crowd_rate=20,prop_distance=.90,lod_bias=.90,
         bloom=2,atmosphere=2,reflections=1,msaa=1,aa=2,hdr=true,sharpen=.25,surface_detail=true},
     HIGH={render_scale=1,dyn_min=.85,shadow=2,shadow_size=2048,shadow_distance=80,shadow_rate=2,lights=6,
-        particles=1,smoke=1,fire=1,sparks=1,crowd=1,crowd_rate=30,prop_distance=1,lod_bias=1,
+        particles=1,smoke=1,fire=1,sparks=1,rain=1,deco=1,storm=.8,crowd=1,crowd_rate=30,prop_distance=1,lod_bias=1,
         bloom=3,atmosphere=2,reflections=1,msaa=2,aa=1,hdr=true,sharpen=0,surface_detail=true},
     ULTRA={render_scale=1,dyn_min=.90,shadow=2,shadow_size=3072,shadow_distance=120,shadow_rate=2,lights=6,
-        particles=1.25,smoke=1.25,fire=1.25,sparks=1.25,crowd=1,crowd_rate=60,prop_distance=1.25,lod_bias=1.3,
+        particles=1.25,smoke=1.25,fire=1.25,sparks=1.25,rain=1.34,deco=1,storm=1,crowd=1,crowd_rate=60,prop_distance=1.25,lod_bias=1.3,
         bloom=4,atmosphere=3,reflections=2,msaa=4,aa=0,hdr=true,sharpen=0,surface_detail=true},
 }
 -- AUTO never picks ULTRA by itself (it is an explicit choice) and starts conservatively.
@@ -38,7 +41,7 @@ M.AUTO_FIRST,M.AUTO_LAST,M.AUTO_START=1,4,"MEDIUM"
 -- Pressure steps beyond resolution, in the order AUTO sheds cost: distant particles, shadow reach,
 -- distant light budget, crowd update rate, distant scenery. Each is cumulative.
 M.pressure=function(index,p)
-    if index==1 then p.particles=p.particles*.6;p.smoke=p.smoke*.6;p.sparks=p.sparks*.6
+    if index==1 then p.particles=p.particles*.6;p.smoke=p.smoke*.6;p.sparks=p.sparks*.6;p.rain=(p.rain or 0)*.6
     elseif index==2 then p.shadow_distance=math.floor(p.shadow_distance*.7)
     elseif index==3 then p.lights=math.max(2,p.lights-1)
     elseif index==4 then p.crowd_rate=math.max(6,math.floor(p.crowd_rate*.5))

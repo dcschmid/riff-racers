@@ -100,7 +100,7 @@ function init(self)
     self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),appearance,self.race_options.mode=="coop" and 2 or 1)
     self.objects=self.racer_view.objects
     self.effects=effects.new()
-    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1))
+    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1),world.environment.weather)
     restart(self)
     self.audio_probe=require("game.core.build_info").dev_config("racing.audio_probe","")=="fixture" and require("game.main.audio_probe").new() or nil
     self.foundation=require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1" and require("game.main.foundation_probe").new(bridge.current) or nil

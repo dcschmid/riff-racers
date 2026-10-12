@@ -1,31 +1,97 @@
-# Machine Reign (Industrial Metal, 120 BPM)
+# Thunderforge (`machine_reign`, Industrial Metal, 120 BPM)
 
-Registry id `machine_reign` · world `metal` · 3 laps · 12-slot grid · spec `tools/asset_import/tracks/machine_reign.py`.
-Counter-clockwise lap of about 1102 m, 206 nodes, up to 2.6 m of height (mezzanine at the Press Floor). Sodium/teal
-foundry lighting, smog sky.
+Registry id `machine_reign` (display name **Thunderforge** since the rebuild of 2026-10-11, the id never changed) · world `metal` · 3 laps · 12-slot grid · spec `tools/asset_import/tracks/machine_reign.py`
+(plus `machine_reign_cuts.py`, `machine_reign_pit.py` and the `machine_reign_dress_*.py` modules) · `record_layout` 2.
 
-## Layout
+A thunderstorm over a mountain forge at night: a lap of 2467 m over three levels (the grid at 0 m, the climb plateau at 22.4 m, the cliff and forge level at 30 m, the drop to the
+12 m floor and back to 0 m), 282 nodes, steepest grade 10.7 %, three shortcuts, one jump with twin ramps and a pit lane. Difficulty 4 of 5. The old Machine Reign (1102 m, Line Zero, Conveyor Cut)
+was replaced in place; its handover is [../handover-track-4.md](../handover-track-4.md).
 
-Line Zero (FAST) → Hydraulic Row (rhythm hazards) → Assembly Bend (TECHNICAL right angles, brake boards) → Conveyor Cut
-(ROUTE) → Fan Hall (FLOW, boost plates) → Press Floor (SPECTACLE: mezzanine climb and crane jump) → Robot Alley
-(TECHNICAL S-turns) → Smelter Sweep (drift) → Final Cycle (gate sprint).
+## Layout (eleven phases)
 
-## Signature: MACHINE RHYTHM
+| Phase | Section | Nodes | Length | What happens |
+| --- | --- | --- | ---: | --- |
+| 1 START / FINISH | `start` | 1-17 | 204 m | the grid straight under the THUNDERFORGE gate (a steel gate with a lit sign on both faces and the bolt emblem), the pit lane running beside it on the driver's right |
+| 2 LIGHTNING CLIMB | `climb` | 18-54 | 279 m | rising and narrower: S-bends up a rock wall (rock on one side, the gorge on the other), guardrails, warning beacons, lightning pylons; `climb_boost` pad |
+| 3 BROKEN BRIDGE | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the jump over the collapsed bridge (see Shortcuts) |
+| 4 CLIFF RUN | `cliff` | 84-109 | 241 m | fast wide curves along the cliff, the whole valley and the forge below as the view; `cliff_boost` pad |
+| 5 THE FORGE | `forge` | 110-133 | 184 m | the forge hall: a portal, ribs and slit walls, crucibles, machines and a lava lake; a readable road through orange light; **Furnace Cut** through the middle; `forge_boost` pad |
+| 6 FORGE DROP | `drop` | 134-157 | 222 m | the steep descent (up to 10.7 %) with the lower track visible below |
+| 7 THE HAMMER | `hammer` | 158-193 | 298 m | a hairpin, a long straight and a left sweep to the Hammer gantry with twin ramps (see Jumps) |
+| 8 MAINTENANCE TUNNEL | `tunnel` | 194-228 | 231 m | the hairpin on the 12 m level; the **Maintenance Tunnel** cuts through its neck |
+| 9 THUNDER RUN | `thunder` | 229-261 | 312 m | fast S-bends, a descent, a long straight (`thunder_boost`) and the important last corner into the grid |
+| pit | `pit` | 262-282 | 254 m | the grid straight again (`final_boost`) with the pit entry on it |
 
-Twelve machines of three kinds share one beat grid at 120 BPM (a beat is 0.5 s): `piston` (the Iron Chorus hardware),
-`gate` (period 4 s = 8 beats) and `press` (period 2 s = 4 beats, visual axis y, `solid` threshold 0.9). Every offset is a
-whole number of beats, so a lap of the row can be learned and hummed. They are never mandatory: reach and phase leave
-at least 4.4 m free at all times, and AI/collision/visuals read the same pure clock function. Fan rotors and gear wheels turn BPM-synchronised
-(`bpm_sync`), robot arms sweep, steam plumes scroll over the stacks; all of it is visual only.
+The node step is 12 m on straights and arcs, finer in the cuts; dressing is placed in metres (`walk` / `place` / `stations` in `machine_reign_dress.py`), never in node counts. 64 respawn points (a ring of gate respawns
+plus `bridge_landing`, `furnace_mid`, `hammer_landing`, `tunnel_mid`, `bridge_mid`, `forge_top`, `drop_top`, `cliff_mid`), 23 checkpoint gates (the auto gates keep out of the three route windows).
 
-## Shortcut: CONVEYOR CUT
+## Shortcuts
 
-A 6.2 m corridor with a 4.6 m belt (`conveyors[]`, push 14 m/s, along-belt, not boost-capped) along the middle of its
-chord. Straight entries ride the belt out; a ragged entry touches the corridor walls and `wall_penalty` (speed x0.45 on a hit of
-7.5 m/s or more) makes it a net loss. Reward `conveyor`, label CONVEYOR CUT, `ai_trait` `shortcut_usage`.
+* **Furnace Cut** (`furnace_cut`, kind `corridor`, 6.2 m wide, 113 m chord, forge level): straight through the furnace hall instead of around its loop. A flared mouth between two crucibles, a slalom between
+  the machines (three kinks), a hard exit. About 1.2 s faster than the loop when driven cleanly; a hard wall hit (severity 6.5) costs half the speed and forfeits the cut (`wall_penalty`). Groove bonus 14.
+* **Maintenance Tunnel** (`maintenance_cut`, kind `corridor`, 5.6 m wide, 79 m route, 12 m level): the hairpin is the slowest corner of the lap (26 m radius); the tunnel is a roofed gallery of three segments across its
+  neck (a slight S), lit by lamps, behind an entrance portal with a hazard frame that reads **MAINTENANCE - AUTHORIZED CREW ONLY**. The gallery is deliberately open at its exit and has no hill over it: the chase camera trails
+  about 8 m behind the kart and 5 m up, and a solid slab or hill around the tunnel ends swallowed it (found with real-GPU captures). About 1.5 s faster than the hairpin; the least forgiving cut of the lap. Groove bonus 14.
+* **Broken Bridge** (`broken_bridge`, kind `bridge` with a route ramp, 5.8 m wide, 142 m chord): the old gorge bridge is cut in two. A flared mouth, two small kinks, the climb onto a 2 m deck, a 1.9 m ramp (impulse 9.2)
+  over a 22 m gap with the gorge below, a landing platform and a descent. A kart needs about 17 m/s at the lip (`ai_min_speed` 17); below that it falls into the gorge and the shared recovery puts it back
+  (`bridge_landing` respawn). The safe route is the longer loop that bulges outward. The jump gains roughly 1-2 s. Groove bonus 22. The route data is written once in `machine_reign_cuts.py`; the dressing reads the same numbers.
 
-## Art and audio
+All three are telegraphed by sign boards and mouth beacons; the only obstacles in them are the machines and walls the player can see.
 
-New Blender assets: `press-head`, `press-frame`, `machine-arch`, `robot-arm`, `gear-wheel`, `steam-vent-stack`,
-`factory-smokestack`, machine barriers. Reused: pistons, fans, pipes, furnace gantry, smoke plumes, speaker towers.
-Ambience: factory hum, machinery loops, steam vents on beat accents (`machine_reign.json`).
+## Jumps (twin ramps with landing zones)
+
+* **The Hammer** after the long straight: `hammer_normal` (offset -5.5, 9 m wide, 2.6 m high, impulse 8.2) is the safe wide low ramp, `hammer_risk` (offset +6.0, 5 m wide, 4.6 m high, impulse 11.6) the narrow high line over the
+  gap, farther and 0.5-1 s faster. Landing zones `hammer_normal_landing` (22-46 m, clean) and `hammer_risk_landing` (40-64 m, perfect, boost 9 for 1 s). The Hammer gantry with its beacons and trestles stands over both ramps and says which is which.
+
+## Pit lane (the Foundry Service Lane)
+
+`machine_reign_pit.py` with `pit_data.build`: the lane leaves the grid straight 70 m before the first bay with an entry swing (58 degrees, radius 30, 44 m out to the driver's right where the garages are), runs
+along the straight past twelve service bays (pitch 10 m, bay signs 1-12), merges back with a flared exit (two 56 degree arcs of radius 45). The lane is deliberately longer and slower than the racing line (it loses about 3.4 s over
+the gates it crosses, `min_ratio` 1.1); it crosses the gates 1 and 2 (they carry lane spans) so there is no second finish line and no lap can be counted twice. Entry and exit gantries with lit text, PIT ENTRY and PIT LANE
+signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (no pit-stop gameplay yet, later hooks only); the AI already drives it in a convoy.
+
+## Art and look
+
+* **Mood**: cold storm blue, dark steel and the warm orange of the forge. Anthracite wet asphalt (road `[.20,.21,.25]` with a strong sheen; never a big black area), orange kerb lines and edge lights, a hemisphere that is blue
+  from above and orange from the lava below. The `look` table in `game/worlds/metal/machine_reign/overlay.lua` (exposure 1.12, contrast 1.14, bloom tinted toward the forge); light pools per hero model (gate, portal, crucible, lava pools, Hammer gantry, tunnel).
+* **Landmarks**: the start gate, the pit complex, the Forge (portal, ribs, crucible and lava lake, the blast furnace behind it, stacks with flames, the pipe bridge and crane), the Hammer gantry, the Maintenance Tunnel portal and gallery, the rock walls and
+  spires of the mountain, the far ring of silhouettes and cranes. Placed where the chase camera looks (about 12 degrees above the horizon, 300 m ahead).
+* **Sky**: the generated `night-sky-thunder` cubemap (heavy cloud banks lit from inside, a skyline of the valley), `tools/render_audit/skyboxes.py thunder_storm` -> `game/render/thunder-storm.cubemap`.
+* **Weather**: light rain around the kart (`environment.weather={rain=1.0}`: up to four emitters ride 24 m above the focus kart, slanted 8 degrees off vertical because an exactly vertical emitter has no defined sprite orientation), 24 distant lightning bolt entries (`tf-bolt-a/b/c`,
+  emissive sheets that blink at irregular intervals; no full-screen flash), flames on the stacks, rotating gears and manipulator arms. Everything is visual only and thins with the quality tier.
+* **Quality tiers**: `game/render/quality_presets.lua` is the only place for the numbers; the new keys are `rain` (share of the rain emitters: PERFORMANCE 0, LOW .34, MEDIUM .67, HIGH 1, ULTRA 1.34), `deco` (gears and arms) and `storm` (bolts).
+  Gameplay is identical on every tier.
+* **Kit**: 81 original CC0 modules (`tf-*`, about 71k triangles) modelled interactively through the Blender MCP in the live session, listed with sizes and triangle counts in `assets/blender/metal/README.md`.
+* **Particles**: the particle effects (embers, smoke, sparks, rain) only had scale and alpha curves; RED/GREEN/BLUE curves are required or the vertex colour is black. All four effects now have them.
+
+## Audio
+
+`game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
+and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, the forge portal, the blast furnace, the stacks, the tunnel segments and the gorge falls; accents (spark zap, structure creak, press thud, steam vent, metal clank);
+`metal_routes` `furnace_cut` and `maintenance_cut`. Music: the existing Industrial Metal track, 120 BPM, section energy in the overlay.
+
+## AI, camera, respawn, checkpoints
+
+* AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Broken Bridge too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
+  first version. The Hammer is chosen like the other twin ramps.
+* Camera: `camera.jump_follow=6` for the bridge and the Hammer.
+* Respawn: see above; recovery after a fall into the gorge returns to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3-4) keep incidental passes from counting.
+
+## Progression and challenges
+
+`game/content/foundation/tracks.json`: challenges `thunder_podium`, `furnace_runner`, `bridge_leap`, `clean_forge`, `thunder_pace` (lap under 95 s); `pace_target` 95 s; `record_layout` 2 (old best times do not compete with the new lap);
+`calibration` from `lap-probe` (see Tests). `game/content/foundation/results.json`: the conveyor bonus became `furnace_cut_completion`, `maintenance_cut_completion` and `broken_bridge_completion`.
+
+## Generator and spec changes
+
+* New: `machine_reign.py` (the lap), `machine_reign_cuts.py`, `machine_reign_pit.py`, `machine_reign_dress.py` and `_start`, `_mountain`, `_pit`, `_road`, `_forge`, `_cuts`, `_far`.
+* `pit_data.merge` now limits its arc search to the feasible range (with a tight radius the straight between the two arcs ran backwards and the lane doubled back on itself).
+* `tools/validation/pit_probe.py` finds the last corner by the track's own marks (`finale_chicane`, or `last_corner` for Thunderforge) and reads the gates before the first lane gate as part of a run.
+* `tools/validation/cut_probe.py`: route per track (`broken_bridge`) and the `failed:deck` outcome of the timed-fall scenarios.
+* Engine: `fx.lua` (rain follows the focus kart), `life.lua` (`deco` and `storm` classes), `bootstrap.script` (passes `environment.weather`), `quality_presets.lua`, the rain particle effect, `skyboxes.py`, `fx_sprites.py`, `presentation_assets.py` (rain factory for every race collection).
+
+## Tests
+
+`tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Broken Bridge: structure, jump, speed, angle, credit, AI),
+`tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
+Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `smoke`.

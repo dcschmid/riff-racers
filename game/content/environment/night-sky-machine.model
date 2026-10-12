@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/night-sky.glb"
-materials { name: "Surface" material: "/game/render/sky.material" textures { sampler: "iron_night" texture: "/game/render/machine-smog.cubemap" } }

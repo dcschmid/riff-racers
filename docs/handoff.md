@@ -234,6 +234,12 @@ positions / normals / colours / indices are identical and restore their committe
 must keep the lane at least 110 % of the line it replaces. Open and not measurable here: GPU frame time (the desktop session returned 1 fps for every scene, an idle / vsync-throttled session, not a result), a physical gamepad, human laps and jumps, audio. Safe Qwen tasks: evidence and docs only.
 Codex / Claude: everything above.
 
+### Track 4 redesign handover (2026-10-11)
+
+**Done on 2026-10-11:** track 4 was rebuilt in place as Thunderforge (`machine_reign`; see [handover-track-4.md](handover-track-4.md) and [worlds/machine-reign.md](worlds/machine-reign.md)). Things worth knowing before touching
+it: the layout and everything placed along it is generated (`tools/asset_import/tracks/machine_reign*.py`, never hand-edit `track.json`, `life.json`, the collections or the chunk GLBs); the three shortcut routes and the pit lane
+are described once (`machine_reign_cuts.py`, `machine_reign_pit.py`); a particle effect needs RED/GREEN/BLUE/SCALE/ALPHA curves or it is invisible; rain is weather (`environment.weather`), not a life entry; Blender work is MCP-only.
+
 ### Track 3 redesign handover (2026-10-11)
 
 **Done on 2026-10-11:** track 3 was rebuilt in place as the Cathedral Circuit (see the closing section of [handover-track-3.md](handover-track-3.md) and [worlds/cathedral-of-ash.md](worlds/cathedral-of-ash.md)). The text below is the brief that was used.
@@ -385,4 +391,4 @@ collections. Edit `tools/asset_import/tracks/<id>.py` or the registry/foundation
 - Championship UI/flow built on `championships.json`, cup scoring and unlock rules.
 - Rubber-banding and tactical AI beyond the trait-based route chances and the shared hazard lane rule.
 - GPU profiling, human handling/feel and gamepad playtests of the five tracks; collider/model budget changes.
-- Review of the Blender kit for the new silhouettes (Frostfire landmarks, cathedral scale) against the chase camera.
+- Review of the Blender kit for the new silhouettes (the Frostfire Run, Thunderforge and Cathedral landmarks) against the chase camera; the Maw ribs and the Glacier corridor are the two places with the strongest bloom and the closest walls (see docs/handover-track-5.md).

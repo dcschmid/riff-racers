@@ -183,14 +183,6 @@
   "model": "assets/processed/metal/gate-lamp.glb",
   "factory": "env_gate_lamp"
  },
- "night-sky-machine": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_sky_machine",
-  "sky": true,
-  "track": "machine_reign",
-  "cubemap": "/game/render/machine-smog.cubemap"
- },
  "press-head": {
   "category": "environment",
   "model": "assets/processed/metal/press-head.glb",
@@ -225,7 +217,7 @@
   "factory": "env_sky_frostfire",
   "sky": true,
   "track": "frostfire_run",
-  "cubemap": "/game/render/frostfire-night.cubemap"
+  "cubemap": "/game/render/frostfire-dual.cubemap"
  },
  "forge-press-head": {
   "category": "environment",
@@ -313,5 +305,31 @@
   "model": "assets/processed/metal/flame-nave.glb",
   "factory": "env_flame_nave",
   "track": "cathedral_of_ash"
+ },
+ "tf-bolt-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-bolt-a.glb",
+  "factory": "env_tf_bolt_a",
+  "track": "machine_reign"
+ },
+ "tf-bolt-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-bolt-b.glb",
+  "factory": "env_tf_bolt_b",
+  "track": "machine_reign"
+ },
+ "tf-bolt-c": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-bolt-c.glb",
+  "factory": "env_tf_bolt_c",
+  "track": "machine_reign"
+ },
+ "night-sky-thunder": {
+  "category": "environment",
+  "model": "assets/processed/metal/night-sky.glb",
+  "factory": "env_sky_thunder",
+  "sky": true,
+  "track": "machine_reign",
+  "cubemap": "/game/render/thunder-storm.cubemap"
  }
 }

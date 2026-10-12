@@ -20,7 +20,8 @@ def merge(extent, shift, radius):
         side, along, sin, cos = lateral(a)
         s = (shift - side) / sin
         return along + s * cos, s
-    lo, hi = 1.0, 60.0
+    hi_limit = math.degrees(math.acos(max(-1.0, 1.0 - shift / (2 * radius))))     # beyond this the two arcs alone already overshoot `shift` and the straight between them would run backwards
+    lo, hi = 1.0, min(60.0, hi_limit)
     for _ in range(60):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if forward(mid)[0] > extent else (lo, mid)

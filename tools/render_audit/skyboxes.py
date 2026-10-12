@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original per-track cubemaps for Metal World 1 (deterministic, ray-direction based; no external art).
 
-  python3 tools/render_audit/skyboxes.py [razorline_dusk machine_smog cathedral_vault frostfire_night]
+  python3 tools/render_audit/skyboxes.py [razorline_dusk cathedral_vault frostfire_dual thunder_storm]
 
 Each sky writes assets/processed/metal/skybox/<id>/{right,left,top,bottom,front,back}.png and
 game/render/<id>.cubemap. The Iron Chorus sky stays in skybox.py. Layers follow the same recipe: gradient,
@@ -276,36 +276,6 @@ def razorline_dusk(d):
     return rgb
 
 
-# --------------------------------------------------------------------------------------------- MACHINE
-def machine_smog(d):
-    y = d[:, :, 1]; az = np.arctan2(d[:, :, 0], d[:, :, 2]); h = np.clip(y, 0, 1)
-    glows = (-2.2, -.6, .9, 2.4)
-    warm = np.zeros_like(y)
-    for c in glows:
-        warm = np.maximum(warm, np.exp(-wrap(az - c) ** 2 / .35))
-    horizon = vec(.12, .095, .075) + (vec(.58, .30, .10) - vec(.12, .095, .075)) * (warm * .8)[..., None]
-    rgb = gradient(h, horizon, vec(.085, .07, .07), vec(.025, .03, .04), .18, .5)
-    rgb += (warm ** 2 * np.exp(-h / .09))[..., None] * vec(.2, .10, .03)
-    # Heavy smog ceiling: three banks, teal-grey high up, sodium-lit low.
-    rgb = noise_bank(rgb, az, h, .06, .07, 20, 4, .8, vec(.34, .20, .10) * (.45 + warm[..., None]), .36)
-    rgb = noise_bank(rgb, az, h, .17, .09, 14, 7, .65, vec(.10, .13, .14), .38)
-    rgb = noise_bank(rgb, az, h, .32, .12, 9, 13, .5, vec(.05, .075, .085), .4)
-    rng = np.random.default_rng(23)
-    far, lit, red = silhouette_layer(y, az, rng, vec(.05, .045, .05), ['block', 'block', 'tank', 'tank', 'chimney', 'chimney', 'tower', 'crane'], .9, .12)
-    plume_edge = np.zeros_like(y)
-    rgb[far] = (vec(.04, .036, .045) + vec(.26, .13, .05) * warm[..., None] ** 2 * np.clip(1 - y / .07, 0, 1)[..., None] * .5)[far]
-    rgb[lit & far] = vec(.95, .55, .15)
-    rgb[red & ~far] = vec(.9, .15, .1)
-    # Steam plumes from the chimneys: soft columns lit sodium on one side.
-    for k in range(9):
-        c = -np.pi + k * np.pi * 2 / 9 + .21
-        col = np.exp(-(wrap(az - c) / (.02 + .05 * h)) ** 2) * np.exp(-((h - .09) / .09) ** 2) * (value_noise((az + np.pi) * 11, h * 40, 11, 31 + k) > .38)
-        rgb = rgb * (1 - .5 * col[..., None]) + vec(.20, .15, .11) * .5 * col[..., None]
-    below = y < -.004
-    rgb[below & ~far] = (vec(.04, .035, .04) + horizon * .3 * np.exp(y / .035)[..., None])[below & ~far]
-    return rgb
-
-
 # --------------------------------------------------------------------------------------------- CATHEDRAL
 CATHEDRAL_MOON = (.46, .20)            # azimuth (0 = the nave straight heading north) and elevation (sine): a low full moon rising over the ruins, inside the chase camera's frame
 CATHEDRAL_FIRES = (-2.6, -1.4, .15, 1.2, 2.3)
@@ -358,39 +328,68 @@ def cathedral_vault(d):
 
 
 # --------------------------------------------------------------------------------------------- FROSTFIRE
-def frostfire_night(d):
+# --------------------------------------------------------------------------------------------- FROSTFIRE RUN
+FIRE_SKY = 2.6                                   # azimuth of the lava glow (0 = the start straight heading north, the ring turns clockwise on the plan: south-south-east is the Inferno Rift)
+VOLCANOES = (2.15, 2.75, 3.35, -2.6)             # volcano cones on the horizon in the fire half of the sky
+
+
+def frostfire_dual(d):
+    """Ice meets fire in one sky: a violet dusk with an aurora over the cold north and west, the underside of the clouds burning orange over the volcanic south-east, snow ridges
+    on one side and glowing volcano cones on the other, a few runic watch towers with lit windows on the far ridge. The fire half is a glow, never a flat black."""
     y = d[:, :, 1]; az = np.arctan2(d[:, :, 0], d[:, :, 2]); h = np.clip(y, 0, 1)
-    horizon = vec(.075, .13, .24)
-    rgb = gradient(h, horizon, vec(.03, .06, .15), vec(.006, .014, .055), .25, .6)
-    # Aurora: two slow curtains in green-teal, tinted violet at the top edge.
-    for seed, centre, tilt, width in ((3, .34, .5, .09), (7, .46, -.4, .06)):
+    fire = np.exp(-wrap(az - FIRE_SKY) ** 2 / 1.1)
+    horizon = vec(.34, .22, .36) * (1 - fire[..., None]) + vec(.62, .26, .12) * fire[..., None]
+    rgb = gradient(h, horizon, vec(.075, .09, .22) * (1 - fire[..., None] * .35) + vec(.20, .07, .09) * fire[..., None] * .35, vec(.012, .022, .08), .26, .62)
+    # aurora over the cold half: two curtains, green-teal with a violet hem
+    cold = 1.0 - fire
+    for seed, centre, width in ((3, .36, .10), (7, .50, .07), (13, .27, .06)):
         wave = .06 * np.sin(az * 3 + seed) + .035 * np.sin(az * 7 + seed * 2.1) + .02 * value_noise((az + np.pi) * 5, np.zeros_like(az), 5, seed)
         band = np.exp(-((h - centre - wave) / width) ** 2) * (.5 + .5 * np.sin(az * 11 + h * 40 + seed))
         rays = (.55 + .45 * value_noise((az + np.pi) * 40, h * 4, 40, seed + 40))
-        rgb += (band * rays * .55)[..., None] * (vec(.10, .55, .38) * (1 - np.clip((h - centre) / width, 0, 1))[..., None] + vec(.28, .18, .55) * np.clip((h - centre) / width, 0, 1)[..., None]) * .55
-    stars(rgb, az, h, .9945, .12, (.20, .22, .30), 300)
-    moon = np.exp(-(np.hypot(wrap(az + 2.2), (h - .46) * 1.4) / .045) ** 2)
-    rgb += moon[..., None] * vec(.55, .62, .78)
-    rgb += np.exp(-(np.hypot(wrap(az + 2.2), (h - .46) * 1.4) / .22) ** 2)[..., None] * vec(.03, .045, .07)
-    # Layered mountain ridges: far (hazy blue), mid, near (dark, snow-lit tops facing the moon).
-    for k, (base_h, amp, colour, snow) in enumerate(((.075, .09, vec(.06, .10, .19), .5), (.045, .075, vec(.035, .06, .12), .6), (.015, .06, vec(.018, .03, .062), .75))):
-        ridge = base_h + amp * (.5 * value_noise((az + np.pi) / (2 * np.pi) * (7 + k * 4), np.zeros_like(az), 7 + k * 4, 41 + k) + .3 * value_noise((az + np.pi) / (2 * np.pi) * (19 + k * 6), np.zeros_like(az), 19 + k * 6, 53 + k) + .2 * np.abs(np.sin(az * (3 + k))))
+        hem = np.clip((h - centre) / width, 0, 1)[..., None]
+        rgb += (band * rays * cold ** 1.5 * .62)[..., None] * (vec(.10, .62, .52) * (1 - hem) + vec(.34, .20, .64) * hem) * .6
+    stars(rgb, az, h, .9945, .20, (.22, .24, .34), 300)
+    # cloud decks: violet smoke, underlit orange over the volcanoes
+    glow = fire ** 1.1
+    rgb = noise_bank(rgb, az, h, .12, .08, 18, 5, .80, vec(.34, .17, .16) * (.4 + glow[..., None] * 1.9) + vec(.12, .12, .24) * (1 - glow[..., None]), .38)
+    rgb = noise_bank(rgb, az, h, .26, .12, 13, 11, .74, vec(.16, .14, .26) * (.6 + glow[..., None] * .9), .38)
+    rgb = noise_bank(rgb, az, h, .46, .17, 9, 19, .66, vec(.08, .09, .19), .38)
+    rgb += (glow * np.exp(-h / .20))[..., None] * vec(.44, .17, .05) * .8
+    # the moon in the cold sky
+    moon = np.exp(-(np.hypot(wrap(az + .8), (h - .52) * 1.4) / .04) ** 2)
+    rgb += moon[..., None] * vec(.62, .70, .88)
+    rgb += np.exp(-(np.hypot(wrap(az + .8), (h - .52) * 1.4) / .2) ** 2)[..., None] * vec(.03, .05, .09) * cold[..., None]
+    # three ridges: far haze-lit, middle, near; snow tops pick up the moon in the cold half and glow orange along the volcanoes
+    rng = np.random.default_rng(11)
+    for k, (base_h, amp, colour, snow) in enumerate(((.085, .12, vec(.15, .16, .30), .8), (.05, .10, vec(.075, .085, .19), .85), (.016, .08, vec(.035, .04, .09), .9))):
+        ridge = base_h + amp * (.5 * value_noise((az + np.pi) / (2 * np.pi) * (7 + k * 4), np.zeros_like(az), 7 + k * 4, 81 + k) + .3 * value_noise((az + np.pi) / (2 * np.pi) * (19 + k * 6), np.zeros_like(az), 19 + k * 6, 93 + k) + .2 * np.abs(np.sin(az * (3 + k))))
+        for c in VOLCANOES:                                              # volcano cones rise out of the ridge on the fire side
+            cone = np.clip(1 - np.abs(wrap(az - c - k * .07)) / (.20 - .03 * k), 0, 1)
+            ridge = np.maximum(ridge, base_h + (.19 + .05 * (2 - k)) * cone ** 1.2)
         mask = (y < ridge) & (y > -.05)
-        top = np.clip(1 - (ridge - y) / (.012 + .006 * k), 0, 1)
-        lightness = np.exp(-(wrap(az + 2.2) / .9) ** 2)
-        rgb[mask] = (colour + vec(.30, .38, .52) * (top * lightness * snow)[..., None])[mask]
-    # Distant warm halls and watchfires on the far ridge.
-    rng = np.random.default_rng(5)
-    for _ in range(14):
-        c = rng.uniform(-np.pi, np.pi); size = rng.uniform(.0035, .007)
-        spot = np.exp(-((wrap(az - c) / size) ** 2 + ((y - .055 - rng.uniform(0, .05)) / (size * 1.2)) ** 2))
-        rgb += spot[..., None] * vec(.95, .48, .16) * .55
+        top = np.clip(1 - (ridge - y) / (.010 + .005 * k), 0, 1)
+        col = colour * (1 - fire[..., None] * .2) + vec(.045, .03, .035) * fire[..., None] * .2
+        out = col + vec(.32, .40, .58) * (top * snow * cold)[..., None] * .6
+        out += vec(.95, .32, .08) * (top * fire ** 1.4)[..., None] * (.6 - k * .12)                  # glowing rim and lava streaks on the fire ridges
+        out += vec(.30, .09, .03) * (fire ** 2 * np.clip(1 - y / .07, 0, 1))[..., None] * .7
+        rgb[mask] = out[mask]
+    # lava streaks running down the cones and sparks at their craters
+    for c in VOLCANOES:
+        crater = np.exp(-((wrap(az - c - .1) / .012) ** 2 + ((y - .27) / .02) ** 2))
+        rgb += crater[..., None] * vec(1.0, .55, .18) * .9
+        streak = np.exp(-(wrap(az - c - .1 + .02 * np.sin(y * 90)) / .004) ** 2) * np.clip((.27 - y) / .2, 0, 1) * (y > .05)
+        rgb += streak[..., None] * vec(1.0, .40, .12) * .35
+    # runic watch towers on the far ridge: lit windows and a few watchfires
+    for _ in range(16):
+        c = rng.uniform(-np.pi, np.pi); size = rng.uniform(.0035, .008)
+        spot = np.exp(-((wrap(az - c) / size) ** 2 + ((y - .06 - rng.uniform(0, .05)) / (size * 1.3)) ** 2))
+        rgb += spot[..., None] * (vec(.95, .55, .22) if rng.random() < .7 else vec(.45, .75, 1.0)) * .5
     below = y < -.004
-    rgb[below] = (vec(.012, .02, .045) + horizon * .35 * np.exp(y / .04)[..., None])[below]
+    rgb[below] = (vec(.02, .024, .05) + horizon * .30 * np.exp(y / .04)[..., None])[below]
     return rgb
 
 
-SKIES = {'razorline_dusk': razorline_dusk, 'machine_smog': machine_smog, 'cathedral_vault': cathedral_vault, 'frostfire_night': frostfire_night}
+SKIES = {'frostfire_dual': frostfire_dual, 'razorline_dusk': razorline_dusk, 'cathedral_vault': cathedral_vault, 'thunder_storm': thunder_storm}
 
 
 def generate(name, size=1024):

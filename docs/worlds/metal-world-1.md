@@ -2,7 +2,7 @@
 
 World `metal` ships five selectable tracks. Track Select discovers them from `game/content/tracks.json`; there is no
 per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot](razorline-riot.md),
-[Machine Reign](machine-reign.md), [Cathedral of Ash](cathedral-of-ash.md), [Frostfire Run](frostfire-run.md);
+[Thunderforge (Machine Reign)](machine-reign.md), [Cathedral of Ash](cathedral-of-ash.md), [Frostfire Run](frostfire-run.md);
 [Iron Chorus](iron-chorus.md) was rebuilt as V2 (the quality benchmark for the other four).
 
 | Track (registry order) | Genre / BPM | Length | Height | Signature | Shortcut |
@@ -10,8 +10,8 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 | Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1949 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Backstage Cut (crate slalom), Amp Cut (corridors) |
 | Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
 | Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Cloister Cut (corridor), Broken Gallery (raised deck over a collapsed bay) |
-| Machine Reign `machine_reign` | Industrial / 120 | 1102 m | 2.6 m | Machine Rhythm (beat-locked pistons, gates, presses) | Conveyor Cut (belt corridor) |
-| Frostfire Run `frostfire_run` | Folk Metal / 140 | 1328 m | 14 m | High Road / Low Road, Frost grip and Fire pads | High Road (timber hump deck) |
+| Thunderforge `machine_reign` | Industrial / 120 | 2467 m (rebuilt 2026-10-11) | 30 m (climb plateau, cliff run and forge level; the drop to 12 m) | Thunderstorm over a mountain forge: start gate, Lightning Climb, the Forge hall, the Hammer twin ramps, rain and lightning, pit lane | Furnace Cut and Maintenance Tunnel (corridors), Broken Bridge (jump over the gorge) |
+| Frostfire Run `frostfire_run` | Viking / Folk Metal / 140 | 2516 m (rebuilt 2026-10-12) | 27 m (summit; glacier shelf at 13 m) | Ice meets fire: Frostfire Gate, Frozen Fang, Dragon's Maw, Inferno Rift, Valhalla Descent, pit lane, snow | High Road (ledge over the Split Rune Pass), Hellfire Leap (32 m jump over the lava), Glacier Cut (corridor) |
 
 Each track has 3 laps, a 12-slot grid, the shared difficulty/AI/Groove/Amplify/scoring/results systems, one data-driven
 route with its own `ai_trait`, 12 spawns and about 30 respawns (every checkpoint gate plus route extras).
@@ -64,24 +64,24 @@ Real Bullet engine, AI-controlled player kart, parked field, 3 laps, flying lap 
 | Track | Target (normal) | normal | expert | route bot | sloppy route bot |
 | --- | --- | --- | --- | --- | --- |
 | Razorline Riot (V2, 1906 m) | 72-84 s | 77.95 s | 69.47 s | 75.77 s harness (Catwalk Cut 2/2 on the expert bot) | not measured |
-| Machine Reign | 45-55 s | 46.13 s | 39.01 s | 43.96 s (Conveyor Cut 3/3) | 44.43 s (3/3) |
+| Thunderforge (rebuilt 2026-10-11, 2467 m) | 91-106 s | 98.83 s (novice 105.48 s) | 92.16 s (Furnace Cut 3/3, Maintenance Tunnel 3/3, Broken Bridge 3/3) | not measured | not measured |
 | Cathedral Circuit (rebuilt 2026-10-11, 2521 m) | 92-106 s | 100.61 s | 92.73 s (Cloister Cut 3/3, Broken Gallery 3/3) | not measured |
-| Frostfire Run | 50-60 s | 55.33 s | 45.38 s | 52.83 s (High Road 3/3) | 52.76 s (3/3) |
+| Frostfire Run (rebuilt 2026-10-12, 2516 m) | 92-107 s | 99.79 s (novice 106.00 s) | 91.42 s (Hellfire Leap 3/3, High Road 3/3, Glacier Cut 3/3; `cut-probe`: clean Leap 4.0 s faster than the loop, a deliberate fall 5.5-9.7 s slower) | 98.09 s High Road, 96.00 s Hellfire Leap, 98.42 s Glacier Cut (3/3 each, real engine) | pure-Lua harness: High Road 100.40 s (falls), Hellfire Leap 98.15 s, Glacier Cut 99.82 s |
 | Iron Chorus (V6, 1949 m, three-lap flying lap) | 70-80 s | 78.19 s | 68.48 s (boost-capped expert) | 75.74 s (Backstage Cut 3/3; Amp Cut 76.34 s) | 84.40 s (never enters the corridor; V5: 92-96 s, head-on into crate 2) |
 
 All normal bots finish with 0 recoveries. The pure-Lua harness (`tests/track_report.lua`) agrees within 0.1 s for
-Frostfire (55.35 s) and Razorline (47.82 s), which is why it is used for tuning before an engine run.
+Frostfire (99.78 s against 99.79 s in the real engine; the route bots agree to 0.01 s) and Razorline (47.82 s), which is why it is used for tuning before an engine run.
 The sloppy route bots (steering x0.9, short look-ahead, full speed) only fail the Crypt Drop in the engine; on the
-straighter Frostfire/Machine/Razorline routes they complete and save little. The shortcuts therefore reward a clean line
+straighter Machine/Razorline routes (and the Hellfire Leap) they complete and save little. The shortcuts therefore reward a clean line
 and pads rather than punishing a good attempt.
 
 Historical scene measurements (circuit chunks, generated collision scene, life entries): Razorline V1 270k triangles / 486 colliders / 31
-life (V2: about 1.41M triangles, 278 landmarks, 71 life entries; see razorline-riot.md), Machine Reign 270k / 508 / 39, Cathedral (old layout) 298k / 726 / 18 (the Cathedral Circuit: 24 chunks, 1382 colliders, 28 life entries), Frostfire 233k / 761 / 16 (Iron Chorus 1.06M / 901 / 92;
+life (V2: about 1.41M triangles, 278 landmarks, 71 life entries; see razorline-riot.md), Thunderforge (old Machine Reign 270k / 508 / 39; the rebuild: 23 chunks, 42 life entries), Cathedral (old layout) 298k / 726 / 18 (the Cathedral Circuit: 24 chunks, 1382 colliders, 28 life entries), Frostfire (old) 233k / 761 / 16 (the rebuilt Frostfire Run: 23 chunks with 490k triangles, 1039 colliders, 1021 landmarks, 59 life entries) (Iron Chorus 1.06M / 901 / 92;
 the technical checks retain 1400 collider headroom and 256 configured models).
 The former 72-life-entry quota has been replaced by actual model capacity including
 chunks, racers and effects; these triangle counts are measurements, not artistic
-ceilings. See [the migration audit](../art-direction-migration.md). Frostfire's
-legacy kit adds 164-2052 triangles per asset (hall 1272, arch 2052).
+ceilings. See [the migration audit](../art-direction-migration.md). The old Frostfire's
+legacy kit (164-2052 triangles per asset) was replaced by the 127-module `ff-*` kit (71,434 triangles in total).
 
 Gates run on the final tree (2026-10-04): `./tools/validate` (60 Python tests plus the Lua chain, every registry track), `./tools/defold build`,
 `menu-smoke`, `smoke --track <id>` for all five tracks (five drivers, three valid laps), `audio-smoke --track <id>` for all five
@@ -96,7 +96,7 @@ racers across the difficulty tiers) and the lap probes above. HUD-free engine sc
   Blender 5.2 (flatpak) with the project's review script and four views per module; the README still says Blender 4.5.
 * A full rebuild re-exported 40 shared/legacy GLBs with identical geometry bytes but different Blender datablock names
   (`.001` suffix counters). Iron Chorus's circuit, track, life and collision outputs are byte-identical.
-* The AI route bots complete the straighter shortcuts (Machine, Frostfire, Razorline) even with degraded steering; only
+* The AI route bots complete the straighter shortcuts (Machine, Razorline, the Hellfire Leap) even with degraded steering; only
   the Crypt Drop punishes them. Risk there is mostly speed, narrow decks and pads for human drivers.
 * Razorline V2's Catwalk Cut saves 2.2 s on the normal bot (harness); the normal and novice bots enter its narrow mouth but cannot hold the deck, the expert bot completes it.
 * Mureka entries are placeholders (`status: pending`); no soundtrack playback exists. The championship list is data only.

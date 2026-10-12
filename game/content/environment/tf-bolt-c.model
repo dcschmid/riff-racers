@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/tf-bolt-c.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }
