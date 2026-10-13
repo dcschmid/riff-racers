@@ -62,11 +62,13 @@ engine capacities and explicit separate LOD preservation remain valid.
 
 ## Build, verification and distribution
 
-`tools/defold` and `tools/defold_build.py` use pinned Defold 1.13.2. `tools/validate`
+`tools/defold` and `tools/defold_build.py` use pinned Defold 1.14.0. `tools/validate`
 runs content/license/source checks, Lua suites and Python discovery. Native runtime
 probes under `tools/validation` exercise the game through the same wrapper.
 `tools/render_audit/{capture,benchmark,skybox,skyboxes}.py` remain current visual,
 performance and sky-image tools. `tools/editor_http.py` remains the editor adapter.
+`tools/defold-mcp` manages the machine-local Defold MCP server shared by Claude Code and
+Codex; see [defold-mcp.md](defold-mcp.md).
 
 `launcher` contains Rust/Slint source, the locked dependency graph, signed-manifest
 verification, archive checks, install recovery/rollback and updater tests.

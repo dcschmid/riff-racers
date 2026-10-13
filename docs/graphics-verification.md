@@ -28,7 +28,8 @@ and official pinned Defold references are in [graphics-backends.md](graphics-bac
 
 ## Configuration and implementation
 
-Defold stays **1.13.2**, SHA `20692b3a510a29dde4df99401f0881bfcec1d9fb`.
+This historical pass used **1.13.2**, SHA `20692b3a510a29dde4df99401f0881bfcec1d9fb`.
+The current 1.14.0 migration evidence is in [verification.md](verification.md#defold-1140-compatibility-pass-2026-10-13).
 The manifest uses the pinned editor's supported graphics choices. Linux and Windows
 include Vulkan + OpenGL. macOS contexts prepare native Metal + OpenGL; Metal needs
 an actual macOS build and stability/shader/device QA before release. Android, iOS

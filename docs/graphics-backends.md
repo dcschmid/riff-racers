@@ -7,10 +7,10 @@ Bullet 3D. No physics, race rules, saves, assets or rendering framework were rep
 
 ## Engine and manifest
 
-Defold remains stable **1.13.2**, SHA `20692b3a510a29dde4df99401f0881bfcec1d9fb`.
+Defold is pinned to stable **1.14.0**, SHA `a81dbb0478e8b73931dc2d671563204f6ac0ef82`.
 `native_extension.app_manifest` in `game.project` points to
 `/game/render/desktop.appmanifest`. Its contexts follow the pinned editor's
-[official graphics choices](https://github.com/defold/defold/blob/1.13.2/editor/src/clj/editor/app_manifest.clj):
+[official graphics choices](https://github.com/defold/defold/blob/1.14.0/editor/src/clj/editor/app_manifest.clj):
 
 | Target | Included adapters | Preference |
 | --- | --- | --- |
@@ -89,13 +89,13 @@ Its text refreshes twice per second; there is no per-frame logging. Draw calls a
 triangles are explicitly unavailable. The panel is gated by engine `is_debug` and
 does not appear in a Release engine, even when file logging is enabled.
 
-Native Metal is selectable in the pinned 1.13.2 manifest. Its initial 1.13.1
-implementation was experimental; a macOS build and hardware/shader QA are required
-before shipping that configuration. See the [official Metal status](https://defold.com/2026/08/17/Defold-1-13-1/)
+Native Metal is the macOS default in 1.14.0; the existing manifest still includes
+OpenGL as well. macOS hardware/shader QA is required before shipping that
+configuration. See the [official 1.14.0 release](https://forum.defold.com/t/defold-1-14-0-has-been-released/83348)
 and pinned manifest choices above. No macOS success is inferred from Linux tests.
 
-Defold 1.13.2 has no Lua fullscreen query/switch API. Fullscreen is selected at
-launch (`game.project` starts fullscreen; a saved Windowed choice is applied by one engine `reboot`, see Rendering 2.0); the panel labels it **running**. Actual fullscreen is verified with
+Fullscreen is selected at launch (`game.project` starts fullscreen; a saved Windowed
+choice is applied by one engine `reboot`, see Rendering 2.0); the panel labels it **running**. Actual fullscreen is verified with
 X11 QA against the active monitor mode. Defold 1.13.1+ uses
 [borderless fullscreen](https://defold.com/2026/08/17/Defold-1-13-1/), which need not
 set the EWMH fullscreen property. RandR scaling can make the logical desktop larger

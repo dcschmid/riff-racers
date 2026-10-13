@@ -1,5 +1,19 @@
 # Riff Racers handoff
 
+## Defold 1.14.0 compatibility upgrade (2026-10-13)
+
+Use Defold **1.14.0** and the single pin in `tools/defold-version.json` for editor,
+Bob and engine builds. Java 25 is required by Bob. Read the
+[migration evidence and limitations](verification.md#defold-1140-compatibility-pass-2026-10-13)
+before treating this as a clean upgrade PASS: today's HTML5 resources already
+failed under 1.13.2, the Iron Chorus fan-motion smoke assertion and one torch
+collision trial fail with both engines, Vulkan/fullscreen startup logs a missing
+render socket, and the existing display-mode reboot logs two navigation Lua errors
+with both Release engines. The default input fixture
+also fails on its curve; the existing straight-node override passes unchanged.
+This pass keeps those unrelated fixes separate. Existing gameplay, tracks, physics and rendering architecture are
+retained; no 1.14.0 performance or visual enhancement is implemented.
+
 ## Cathedral Circuit gameplay pass (2026-10-12)
 
 Read [handover-track-3.md](handover-track-3.md) section 12 first. The Cathedral has a collision audit (`tools/asset_import/collision_audit.py`), a real-engine `collision-probe`, five hazards (a new `swing` kind), stone masonry for
@@ -42,7 +56,7 @@ The current scoring/results/difficulty/progression foundation is documented in
 [foundation-verification.md](foundation-verification.md). It supersedes the older
 five-racer, main-route-only AI, thin finish overlay and Coming Soon Garage notes below.
 
-The existing Defold 1.13.2 architecture is retained. The slice now has a varied
+The existing architecture is retained after the Defold 1.14.0 compatibility upgrade. The slice now has a varied
 1.96 km Iron Chorus circuit (V4, a ring around the Main Stage: seven sections, a guitar bridge that crosses over the canyon exit,
 forge presses, speaker jump, two walled shortcut corridors, an off-track watchdog), variable-width road, event-based Groove and paid timed Amplify. The kart has stronger arcade response,
 latched drift/exit grip and three readable charge tiers; chase framing/FOV is eased.

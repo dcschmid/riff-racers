@@ -33,7 +33,7 @@ def run_platform(platform, output, work, metadata, cache):
     variant = 'debug' if metadata['channel'] == 'dev' else 'release'
     report = output / 'reports' / (platform + '-bob')
     binary = ROOT / 'build' if platform == 'html5' else scratch / 'engine'
-    # Bob 1.13.2's HTML bundler locates its merged template in root/build/wasm-web.
+    # Bob 1.14.0's HTML bundler locates its merged template in root/build/wasm-web.
     if platform == 'html5' and (binary / 'wasm-web').exists(): shutil.rmtree(binary / 'wasm-web')
     build(cache, variant, ('--bundle-output', staging, 'resolve', 'build', 'bundle'),
           binary_output=binary, platform=PLATFORMS[platform], data_output=scratch / 'data',

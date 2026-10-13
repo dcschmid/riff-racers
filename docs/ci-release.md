@@ -25,7 +25,7 @@ VERSION=$(python3 -c 'import sys; sys.path.insert(0,"tools"); from release.versi
 Cache `.cache/defold` with keys containing Defold version/Bob SHA/runtime-lock
 hash. Cached downloads remain checksum-verified. Preserve `reports/` even after
 failure. Release builds use `build/releases/<channel>-<version>`; never cache stale
-compiled data as a substitute for running Bob. Bob's 1.13.2 HTML bundler reads its
+compiled data as a substitute for running Bob. Bob's 1.14.0 HTML bundler reads its
 merged engine template from `build/wasm-web`, so the backend deliberately keeps that
 binary path while isolating data/reports. Build locks serialize shared state.
 

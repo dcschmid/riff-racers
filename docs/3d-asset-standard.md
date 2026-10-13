@@ -71,7 +71,7 @@ runtime distance switching remains future work. Do not pretend absent LODs exist
 
 ## Technical limits and performance
 
-Keep the pinned Defold 1.13.2 engine and Lua/Bullet pipeline. There is no justified
+Keep the pinned Defold 1.14.0 engine and Lua/Bullet pipeline. There is no justified
 project triangle, vertex, bone, animation-count or GLB-byte ceiling. GLB buffer
 bounds, finite data, valid indices, nonempty surfaces, skin indices/weights and
 positive-duration animation are hard structural checks. One skeleton root and

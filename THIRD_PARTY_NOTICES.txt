@@ -73,7 +73,7 @@ Defold
 Creator: Defold Foundation and runtime contributors
 License: Defold License and runtime notices
 Use: Game runtime
-Source: https://github.com/defold/defold/blob/1.13.2/COMPLYING_WITH_LICENSES.md
+Source: https://github.com/defold/defold/blob/1.14.0/COMPLYING_WITH_LICENSES.md
 License file: licenses/Defold-LICENSE.txt
 License file: licenses/assets/defold/NOTICE.txt
 License file: licenses/assets/defold/NOTICE-mbedtls.txt

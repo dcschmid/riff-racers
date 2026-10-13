@@ -189,7 +189,7 @@
     "usage": "Game runtime",
     "license": "Defold License and runtime notices",
     "sources": [
-      "https://github.com/defold/defold/blob/1.13.2/COMPLYING_WITH_LICENSES.md"
+      "https://github.com/defold/defold/blob/1.14.0/COMPLYING_WITH_LICENSES.md"
     ]
   }
 }

@@ -1,6 +1,6 @@
 # Riff Racers
 
-A desktop arcade kart racer built with Defold 1.13.2, Lua and Bullet 3D.
+A desktop arcade kart racer built with Defold 1.14.0, Lua and Bullet 3D.
 Metal World 1 has five tracks, interchangeable drivers and karts, difficulty tiers,
 scoring, unlocks, a garage and two-player local co-op. The native Rust + Slint
 launcher supports signed updates, Stable/Beta channels, recovery and offline play.
@@ -13,11 +13,11 @@ tools and generated output. Earlier visual-pass reports are historical evidence.
 
 ## Linux quick start
 
-Open `game.project` in **Defold 1.13.2** and choose **Project → Build** (Ctrl+B).
+Open `game.project` in **Defold 1.14.0** and choose **Project → Build** (Ctrl+B).
 The processed assets are included; Blender is only needed when rebuilding assets.
 The Defold editor is available from https://defold.com/download/.
 
-For the command line, install Java 21 or newer and curl. The wrapper downloads the
+For the command line, install Java 25 or newer and curl. The wrapper downloads the
 pinned Bob builder into `.cache/defold` on first use. The application manifest
 builds the matching engine with Vulkan and OpenGL through Defold's build service.
 
@@ -33,6 +33,8 @@ Use `./tools/defold bundle --variant release` for `dist/bundle/release/RIFF RACE
 Launch its `riff-racers` script for Vulkan preference and automatic OpenGL rescue.
 Use `DEFOLD_CACHE=/path/to/cache` or `--cache /path/to/cache` to reuse a tool cache.
 A graphical Linux session with a working GPU driver is required for normal play.
+The engine migration and current baseline limitations are recorded in
+[verification](docs/verification.md#defold-1140-compatibility-pass-2026-10-13).
 See [graphics backends and Linux diagnostics](docs/graphics-backends.md) and
 [hardware verification](docs/graphics-verification.md). `run --backend opengl`
 or `run --backend vulkan` selects an API for development.

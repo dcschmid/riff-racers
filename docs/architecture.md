@@ -191,7 +191,7 @@ trades away fine-grained culling; split static zones only when measured necessar
 ## Build and evidence
 
 Desktop engines use `game/render/desktop.appmanifest`: Vulkan + OpenGL on Linux
-and Windows x86-64, native Metal + OpenGL on macOS. Defold 1.13.2 remains pinned;
+and Windows x86-64, native Metal + OpenGL on macOS. Defold 1.14.0 is pinned;
 Android/iOS/web defaults are retained. `tools/defold` executes the built custom
 engine, rather than the stock cached OpenGL engine. Linux bundles include a
 separate OpenGL engine with the same resource archive and a startup rescue launcher.

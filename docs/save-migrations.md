@@ -82,4 +82,4 @@ new progression; preserve the pre-migration backup and ask the user explicitly.
 
 Evidence basis: [Defold file access](https://defold.com/manuals/file-access/),
 [sys.save/load](https://defold.com/ref/stable/sys-lua/#sys.save),
-[pinned sys implementation](https://github.com/defold/defold/blob/20692b3a510a29dde4df99401f0881bfcec1d9fb/engine/script/src/script_sys.cpp).
+[original 1.13.2 sys implementation](https://github.com/defold/defold/blob/20692b3a510a29dde4df99401f0881bfcec1d9fb/engine/script/src/script_sys.cpp).

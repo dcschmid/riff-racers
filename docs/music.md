@@ -1,7 +1,7 @@
 # Music
 
 Metal World 1 uses the seven original instrumental compositions supplied by the
-project owner. The production player uses native Defold 1.13.2 audio. Original
+project owner. The production player uses native Defold 1.14.0 audio. Original
 WAV masters remain unchanged under `assets/audio/source/mureka/`; every master
 has a SHA256 entry in `assets/licenses/registry.json`. These recordings are
 `LicenseRef-Project-Original`, not CC0. External SFX keep their existing CC0 rules.
@@ -227,7 +227,8 @@ native backend diagnosis. Listening approval belongs to the agreed reviewer.
 - [Collection factories](https://defold.com/manuals/collection-factory/): dynamic
   asynchronous resource loading and explicit unloading.
 
-The manuals are cross-checked against the pinned 1.13.2 engine and native probes.
+The original manual cross-check used the 1.13.2 engine and native probes; the
+1.14.0 menu/race audio regression evidence is in [verification.md](verification.md#defold-1140-compatibility-pass-2026-10-13).
 Shell-owned object properties are updated from shell context; hooks originating
 in a race proxy enqueue those operations. Optional reviewed result stingers overlay
 the ongoing result bed, apply a gentle bed duck and preserve their complete tails.

@@ -1,4 +1,4 @@
-# Defold 1.13.2 automation
+# Defold 1.14.0 automation
 
 Use the pinned Bob wrapper for headless work. An open graphical editor is optional.
 
@@ -17,7 +17,7 @@ to make an automation example work.
 
 ## Open editor HTTP API
 
-Open this repository's `game.project` in Defold 1.13.2 first. The editor publishes
+Open this repository's `game.project` in Defold 1.14.0 first. The editor publishes
 its ephemeral port in `.internal/editor.port`. Wait for that file and a valid
 `GET http://127.0.0.1:<port>/openapi.json`; the running editor's schema is the source
 of truth. The API is experimental. Do not assume endpoint availability from a

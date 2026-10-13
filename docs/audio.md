@@ -1,6 +1,6 @@
 # Native audio and CC0 pipeline
 
-Riff Racers uses Defold 1.13.2 sound components. Supplied original soundtrack
+Riff Racers uses Defold 1.14.0 sound components. Supplied original soundtrack
 playback now uses saved Music settings; see [music.md](music.md) for the current
 musical review status. The prototype riff remains exclusively opt-in with
 `./tools/defold run --boot race --test-music 1`.
@@ -39,7 +39,7 @@ variation times dynamic gain. In the pinned engine, property changes replace the
 active voice's launch parameter, so the adapter explicitly retains registry gain.
 Each generated component's resource gain/speed is 1. `sound.use_linear_gain=1`
 makes authored gains literal. This behavior was checked against the
-[pinned engine source](https://github.com/defold/defold/blob/1.13.2/engine/gamesys/src/gamesys/components/comp_sound.cpp#L257).
+[original 1.13.2 engine source](https://github.com/defold/defold/blob/1.13.2/engine/gamesys/src/gamesys/components/comp_sound.cpp#L257).
 
 The persistent app owns the UI bank and advances service time. The race proxy
 owns the race and current Iron Chorus bank. `audio/session.lua` binds the session

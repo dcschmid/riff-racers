@@ -6,6 +6,204 @@ tests, probes (`./tools/defold hud-shots`) and markers are described in [hud.md]
 The expanded Settings system, current options, migration and native layout/input
 evidence are described in [settings.md](settings.md).
 
+## Defold 1.14.0 compatibility pass (2026-10-13)
+
+The repository now uses Defold **1.14.0**, engine SHA
+`a81dbb0478e8b73931dc2d671563204f6ac0ef82`. The previous baseline was **1.13.2**,
+SHA `20692b3a510a29dde4df99401f0881bfcec1d9fb`. This is an engine compatibility
+pass only. Its acceptance status is **DEFOLD_1_14_UPGRADE_BLOCKED**: the existing
+HTML5 shader failure, failing native fixtures and existing Release startup errors
+prevent a completely green baseline. They reproduce with the old engine and were
+deliberately left outside this upgrade's scope.
+
+### Toolchain, scope and dependencies
+
+`tools/defold-version.json` is the single Bob/engine pin used by `tools/defold`,
+`tools/defold_build.py`, packaging and the shell release scripts. Bob 1.14.0's
+SHA-256 is `90da834167c21be956af2be5a2a64b2ee1e16ad980dfa99f35a6b26516958d0f`;
+the downloaded `.cache/defold/bob.jar` was checked against the official archive.
+Both Bob versions require Java 25; the old README's Java 21 advice was corrected.
+Actual engine logs report `Defold Engine 1.14.0 (a81dbb0)`.
+
+The repository inventory covered project/app manifests, shell/Python build and
+packaging scripts, itch.io deployment, desktop/web settings, the separate
+Rust/Slint launcher, render scripts, materials/shaders, input/physics settings,
+documentation and handover notes. There is no checked-in CI workflow, Docker
+toolchain, Defold library dependency, native extension, precompiled dmSDK library
+or custom editor plugin. Bob `resolve` succeeds with zero dependency archives.
+The custom desktop engine is rebuilt by Defold's build service for the existing
+graphics app manifest; that is not an additional native extension. Launcher,
+desktop runtime, asset and other third-party dependency versions are unchanged.
+
+The official [1.14.0 release and breaking changes](https://forum.defold.com/t/defold-1-14-0-has-been-released/83348),
+[tagged engine release](https://github.com/defold/defold/releases/tag/1.14.0) and
+[shared-state/Windows migration announcement](https://forum.defold.com/t/removing-32-bit-windows-support-and-separate-lua-states/83211)
+were read before the upgrade. The existing manifest also matches the
+[1.14.0 editor graphics choices](https://github.com/defold/defold/blob/1.14.0/editor/src/clj/editor/app_manifest.clj).
+
+| Breaking change | Applicability and action |
+| --- | --- |
+| Shared Lua state required | Already `script.shared_state = 1`; retained. GUI, GO and render scripts/modules unchanged. |
+| Generational game-object handles | No native code or opaque-handle assumptions. Normal Lua left unchanged; matching native engines rebuilt. |
+| Native extensions / dmSDK ABI | No project extensions or prebuilt SDK libraries to migrate. No unrelated dependency updates. |
+| 32-bit Windows removal | No `x86-win32` references. Existing `x86_64-win32` packaging/configuration retained. |
+| Accelerometer disabled by default | No accelerometer bindings/events; remains disabled. |
+| Editor plugin resource API | No custom resource-type editor plugins; no action. |
+| Native `SetRenderTarget()` API | No native graphics code; existing Lua renderer/materials/shaders retained. |
+| IAC / iOS links | No IAC, URL schemes, universal links or iOS link handling; no action. |
+
+Metal is now the engine's macOS default. The existing Metal + OpenGL manifest
+compiled for both Mac architectures without edits; actual macOS device/shader QA
+remains required. This pass introduces no new rendering features.
+
+The engine's official Basis Universal and LZ4 notices changed. Their exact
+1.14.0 texts and checksums were updated, with engine source URLs in the notice
+registry and credits. Other notices were compared against the tagged sources and
+retain their bytes. `credits.lua` and `THIRD_PARTY_NOTICES.txt` were regenerated
+through the existing credits generator. The legal reader's existing label font
+needed only three additional characters (`§©™`) for the new official notice;
+the credits glyph audit and actual-engine legal-resource navigation then passed.
+Font face, sizes, layout, artwork and game visuals were not redesigned.
+
+### Builds and baseline comparison
+
+All builds used fresh isolated data outputs. Evidence is ignored under
+`build/evidence/defold-upgrade/{baseline,upgraded}`; archives/native engines are
+under `build/defold-upgrade`. Linux/Windows packaging additionally validated the
+bundle inventory, required licenses and ZIP contents. Local packages are in
+`dist/defold-upgrade-1.14.0`; nothing was published.
+
+| Existing configured target | 1.13.2 baseline | 1.14.0 result |
+| --- | --- | --- |
+| Linux `x86_64-linux` | Debug and Release clean builds PASS | Debug clean build PASS; Release build/bundle/ZIP PASS, including the separate OpenGL rescue engine |
+| Windows `x86_64-win32` | Debug cross-build PASS | Release cross-build/bundle/ZIP PASS |
+| macOS `x86_64-macos` | Debug cross-build PASS | Debug cross-build PASS, existing manifest |
+| macOS `arm64-macos` | Debug cross-build PASS | Debug cross-build PASS, existing manifest |
+| HTML5 `wasm-web` | Debug build FAIL | Release build FAIL: same existing GLES2 shader incompatibility |
+
+The HTML5 error is `textureSize is not supported in ESSL 100` when compiling
+`riff_stylized.fp` / `stylized_r2.glsl` in the `mika_skinned.vp` material pipeline.
+The existing release settings do not exclude GLES SM100. Both engines reproduce
+it; the web engine itself builds successfully, but game-resource compilation
+fails. No shader rewrite or change to the supported web graphics configuration
+was made. Historical successful web builds predate the current rendering pass
+and do not prove that today's resources build.
+
+`./tools/validate` passed both before and after the upgrade: 175 Python tests,
+313 Lua files, the existing gameplay/track/UI/audio suites, content/license checks
+and immutable source hashes. The final `./tools/defold build` also passed with
+the 1.14.0 pin.
+
+### Runtime verification
+
+The old and new archives were executed on Linux with the existing probes. Xvfb
+OpenGL selected llvmpipe; these are functional checks, not GPU performance data.
+Private save profiles, null sound devices and the audio probe's isolated
+PipeWire sink preserved normal user saves and silent QA. Concurrent probes used
+unique Remotery ports in temporary launch wrappers; diagnostics were not disabled.
+
+| Actual execution | Baseline and upgraded outcome |
+| --- | --- |
+| Intro/title/main menu, world/track selection, race spawn/countdown, pause/settings, retry, repeated collection unload/load, persistence and quit | Existing `menu_probe.py` PASS |
+| Iron Chorus full race | Existing `foundation_probe.py` PASS: eight normal AI participants on Headliner, all five laps/checkpoints and finish; no production AI changes |
+| Razorline Riot, Cathedral of Ash, Thunderforge (`machine_reign`), Frostfire Run | Existing `runtime_smoke.py` PASS on each: five participants, three validated laps, track loading, Bullet ground/ramp/landing checks and finish |
+| Keyboard controls | `./tools/defold input-smoke`, `RIFF_INPUT_NODE=325`, PASS: start, throttle, steering, charged drift/boost, paused scenery, resume, recovery and restart |
+| Finish/results lifecycle | Existing `menu_finish_probe.py` PASS: actual finished race, all three result pages, reward persistence, retry/countdown and return to track selection |
+| Music, effects and engines | Existing `audio_probe.py` fixture, menu-music and full race-music modes PASS; isolated sink PCM is nonzero, zero clipped samples, lifecycle/voice checks pass |
+| Credits/legal resources | Upgraded existing `shell_shots_probe.py` credits mode PASS: six sections, ten entries, every referenced legal resource, scrolling and Back |
+| Switching tracks within one process | Temporary input harness PASS on both: Iron Chorus → track selection → Razorline Riot race → main menu; real collection destruction/recreation |
+| Acceleration/braking | Temporary keyboard harness and inspected HUD screenshots: upgraded throttle reaches 67 km/h, then brake reduces to 2 km/h; baseline braking also slows to near standstill |
+| Existing Linux OpenGL/Vulkan renderer on hardware | Both versions PASS the existing graphics probe's backend, resize and minimize/restore assertions on Radeon 780M / RADV PHOENIX; F1 and fullscreen were not retested |
+| Linux Release startup | Both versions stay running on hardware. Vulkan/default fullscreen logs the same missing `@render` socket; an OpenGL display-mode reboot logs the same two Lua exceptions before reaching the title. Neither is a clean runtime PASS |
+| Detailed Iron Chorus collision probe | Same failure set: 351/352 PASS; `prop_monolith_torch_2_solid0` fails in both versions |
+| Default Iron Chorus smoke command | Same existing `bootstrap.script:159` assertion, `Fan did not move`; no successful smoke-command claim |
+
+### Existing failures, warnings and limits
+
+The failing torch trial reports the kart centre inside the solid by 1.46 m
+(baseline) / 1.47 m (upgrade). Wall, other prop and jump trials pass. This fixture
+contains **zero kart-versus-kart body trials**; do not infer a separate controlled
+body-collision test from its name. Ordinary racers/traffic execute in the full
+race probes. The identical failed trial is not a new engine regression.
+
+The temporary desktop graphics harness captures the root window instead of an
+ImageMagick client-window capture that timed out, and permits 90 seconds for
+loading on the contended host. Engine/backend/resize assertions and error checks
+are retained. Baseline and upgraded main-menu, race and result screenshots were
+inspected; animation timing and random grid slots differ between captures. The
+existing Xvfb result captures are partly clipped in both versions, so they do not
+provide full result-layout acceptance; the result navigation assertions pass.
+
+The default input fixture at node 154 also timed out before upgrading: on that
+curve it loses its drift charge off-road. The existing node override selects the
+long straight at node 325 and passes on both engines without changing handling,
+AI, track data or assertions. The default fixture failure remains documented.
+The old parallel races also reported `ERROR:PROFILER: Remotery ... 5` from a port
+collision. Unique launch ports remove that harness conflict in the upgrade runs.
+The audio recording tools print `Invalid non-ASCII character: 0xffffffc3` in both
+versions; their recordings and assertions pass. Protected-save messages in Lua
+tests are expected failure-fixture diagnostics. Normal engine menu/race/audio
+probe logs contain no new Lua, shader, rendering, resource, input or physics errors.
+
+The standalone upgraded Linux Release package was also launched on hardware with
+Vulkan at its normal fullscreen setting and with OpenGL and a private profile.
+The Vulkan startup in both versions logs `Could not find '@render' socket` before
+loading the archive; both engines remain alive for the 20-second observation.
+Desktop windows obscured those captures, so no Vulkan Release title-screen visual
+acceptance is claimed. Those unrelated desktop captures were removed. The engine
+error was not suppressed.
+Forcing the OpenGL initial window mode to differ from the
+saved/default setting exercises the existing display synchronization/reboot path.
+Before that restart, `input_router.lua:113` indexes missing `nav`, and
+`navigation.lua:83` indexes missing `self` (called by `controller.script:88`).
+The unchanged controller `init()` returns after requesting the reboot, before
+creating navigation state. An isolated **1.13.2 Release** build reproduces the
+same two exceptions at the same lines and subsequently reaches the same title.
+The existing probes disable display synchronization, so their successful results
+do not cover this failure. It remains an unresolved production lifecycle issue,
+not a new 1.14.0 compatibility change. Release engine logs are written to
+`log.txt`; empty stdout alone is not evidence of a clean console. The fullscreen
+launch was observed, but active-monitor coverage was not measured by this pass.
+
+Windows/macOS runtime, HTML5 browser runtime, physical controllers, human audio
+listening/handling acceptance and the editor UI were not tested. macOS cross-build
+success does not verify Metal on a Mac. Full gameplay/visual equivalence is not a
+claim of pixel-identical animated frames or representative frame-rate performance.
+No gameplay parameters, renderer/shader code, physics/input configuration, track
+geometry or source assets were changed by this pass. Pre-existing uncommitted
+track work was preserved and excluded from the upgrade diff review.
+
+### Changed files and diff review
+
+The complete diff was reviewed. A SHA-256 snapshot taken before the upgrade
+confirms that only the following 26 files changed; all other captured files retain
+their bytes. Generated build/evidence/package/cache files are ignored. Temporary
+input and capture harnesses stayed outside the repository. `git diff --check`
+passes. Concurrently committed pre-existing track work was preserved.
+
+| Files | Required change |
+| --- | --- |
+| `tools/defold-version.json` | Single 1.14.0 version, engine SHA and verified Bob SHA-256. |
+| `tools/release/build.py` | Comment identifies 1.14.0's unchanged fixed HTML5 template path. No packaging logic changed. |
+| `assets/licenses/defold/sources.json` | Tagged 1.14.0 notice provenance; only Basis/LZ4 notice hashes changed. |
+| `assets/licenses/defold/NOTICE-basisuniversal.txt`, `NOTICE-lz4.txt` | Exact notices shipped by the new engine. |
+| `game/content/credits.json` | Defold legal-guidance URL points to the new tag. |
+| `game/content/credits.lua`, `THIRD_PARTY_NOTICES.txt` | Existing generator updates only engine provenance and notice hashes. |
+| `game/ui/fonts/hud_label.font` | Three glyphs needed to display the new official notice. |
+| `AGENTS.md`, `docs/qwen-rules.md` | Current engine instructions use the single new version. |
+| `README.md` | Editor/Bob version, Java 25 requirement and migration evidence link. |
+| `docs/3d-asset-standard.md`, `docs/architecture.md`, `docs/defold-editor-automation.md`, `docs/live-update.md`, `docs/releases.md`, `docs/repository-guide.md` | Existing development/build guidance names the current engine. |
+| `docs/audio.md`, `docs/music.md`, `docs/save-migrations.md` | Current audio engine updated; old source/probe evidence explicitly retained as historical. |
+| `docs/ci-release.md` | Current Bob version in the existing HTML5 path documentation. |
+| `docs/graphics-backends.md`, `docs/graphics-verification.md` | Current pin and macOS default; original hardware evidence remains dated and links to this pass. |
+| `docs/handoff.md`, `docs/verification.md` | Migration decisions, real evidence, existing blockers and untested limits. |
+
+For a later dedicated pass only: evaluate cubemap render targets/environment
+reflections, the new dmSDK SSBO rendering possibilities, and Bullet body-ID debug
+access. None is implemented here.
+
+## Original vertical-slice baseline
+
 Verified on 2026-10-02: Linux x86_64, Defold 1.13.2
 (`20692b3a510a29dde4df99401f0881bfcec1d9fb`), Java 25, Blender 4.5.3 LTS,
 Lua 5.4 shared-library test runner, OpenGL/Bullet under a private Xvfb display.
