@@ -64,6 +64,13 @@ four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog
 * **Weather**: soft snow around the kart (`environment.weather = {snow = 1.0}`, `game/core/environment/fx.lua` generalised from the rain; the quality tier decides how many emitters run, PERFORMANCE has none), embers, smoke and steam from the particle files with colour curves.
 * **Crowds** only where something happens: the gate, the pit lane, the Maw approach, the rim of the rift, the descent plinths.
 
+## Final polish (2026-10-12)
+
+[../final-track-polish.md](../final-track-polish.md). Layout, gates, the three routes, the Valhalla kickers, the pit lane and pace are untouched (the AI got one shared corridor fix, see the polish doc). Added: **animated clansfolk terraces** (fur collars, horned helmets, beards,
+axes and shields) on rock plinths where the road is raised (the start, the fork, the Maw approach, both ends of the Hellfire Leap, the Glacier gate, the summit, the descent), **pennants** on timber poles that sweep in the wind,
+**road wear** (tyre marks, patches, stains, cracks, dirt and gravel; none on the ice plates), collision for the High Road portal legs. Props that stood on the asphalt moved: the High Road merge portal is 30 m further back, where its legs
+are clear of the Low Road; the crystals at the Glacier Cut mouths stand beside the mouth instead of in it.
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, thirteen emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka

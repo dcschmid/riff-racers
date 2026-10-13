@@ -1,5 +1,21 @@
 # Riff Racers handoff
 
+## Cathedral Circuit gameplay pass (2026-10-12)
+
+Read [handover-track-3.md](handover-track-3.md) section 12 first. The Cathedral has a collision audit (`tools/asset_import/collision_audit.py`), a real-engine `collision-probe`, five hazards (a new `swing` kind), stone masonry for
+its shortcuts and jumps (`tools/blender/circuit_masonry.py`, opt-in through `palette.masonry`) and AI changes (`navigation.ramp_lane`, a speed-scaled jump plan distance on masonry tracks). **Run `foundation-smoke --difficulties
+legendary_set --laps 3` after every collider, landmark or AI change on any track**: `lap-probe` and `smoke` use the legacy AI on fixed lanes and do not see a solid on the road. Safe Qwen tasks: prop placement through `Placer`, doc and
+evidence updates, new kit modules through the Blender MCP with the README table. Needs Codex / Claude: anything in `track_geometry.py`, `ghost_colliders.py`, `gimmicks.lua`, `special.lua`, `navigation.lua`, the collider budget
+(1400 is the owner's number), and running the audit on the other four tracks.
+
+## Final track polish (2026-10-12)
+
+All five tracks got a last pass: road wear, the pit lane floor in the racing asphalt, animated people terraces, flags and windsocks, the Thunderforge works, the Cathedral ruin fields, marshal posts and collision for the big
+solid props that stood in the way. Read [final-track-polish.md](final-track-polish.md) first. **Any change to `tools/blender/circuit_*.py`, `build.py`, `ghost_colliders.py` or a track spec needs every affected track rebaked**
+(`./tools/assets build --track <id>`, 7-10 min each, three can run in parallel; the build manifest hashes the builder and the landmark data) before `./tools/validate`. QA runs are silent; keep them silent
+(`./tools/defold run --mute`). Safe Qwen tasks: new people / prop placements through `Placer.spot` / `flag_at_node`, doc and evidence updates. Needs Codex / Claude: changes to `ghost_colliders.SOLID`, new colliders on or near the
+asphalt, anything that changes the gate, route or pit data.
+
 ## Release engineering continuation
 
 Start with [releases.md](releases.md), then the [checklist](release-checklist.md)
@@ -392,3 +408,10 @@ collections. Edit `tools/asset_import/tracks/<id>.py` or the registry/foundation
 - Rubber-banding and tactical AI beyond the trait-based route chances and the shared hazard lane rule.
 - GPU profiling, human handling/feel and gamepad playtests of the five tracks; collider/model budget changes.
 - Review of the Blender kit for the new silhouettes (the Frostfire Run, Thunderforge and Cathedral landmarks) against the chase camera; the Maw ribs and the Glacier corridor are the two places with the strongest bloom and the closest walls (see docs/handover-track-5.md).
+
+## Thunderforge gameplay pass (2026-10-13)
+
+Read [thunderforge-gameplay-pass.md](thunderforge-gameplay-pass.md) and section 8 of [handover-track-4.md](handover-track-4.md) first. Thunderforge now has the Cathedral's tools: the static collision audit (0 gaps, 0 holes, 0 ghosts), the real-engine `collision-probe` with corner trials (311), the opt-in corner mitre, the steel variant of the masonry builder
+(shortcut mouths painted into the road, steel ramp bodies with a blue / red-orange colour code) and a new non-solid hazard kind, `burst` (steam, arc). **Run `collision-probe --track machine_reign` and `foundation-smoke --difficulties legendary_set --laps 3` after every collider, landmark or AI change; run `collision_audit.py` on the
+other three tracks that have no mitre yet (Razorline Riot, Frostfire Run, Iron Chorus): they very probably have the barrier gaps and road holes this track and the Cathedral had.** Safe Qwen tasks: prop placement through `Placer`, life entries, doc and evidence updates, new kit modules with the README table. Needs Codex / Claude: anything in
+`track_geometry.py`, `ghost_colliders.py`, `circuit_masonry.py`, `gimmicks.lua`, `life.lua`, `navigation.lua`, the pit lane numbers (the 110 % rule) and the model budget of the race collection (256).

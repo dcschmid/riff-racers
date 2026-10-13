@@ -22,7 +22,7 @@ steepest grade 8.6 %, two shortcuts, two jumps and a pit lane. The old track (13
 | `pit` | 389-394 | 36 m | the pit lane stretch before the start |
 
 The node step is 4.8 m on small arcs and 6 m on straights, and coarser (8-15 m) on the large arcs (apse R100, the R80 and R90 sweeps, the R46/R50 bends of the south transept) and on the long tapered or smoothly
-climbing straights: curves cost one collision box per node and a tapered straight cannot merge, so the lap (the longest of the five) stays under the 1400 collider budget (1382). All dressing is placed in metres,
+climbing straights: curves cost one collision box per node and a tapered straight cannot merge, so the lap (the longest of the five) stays under the 1400 collider budget (1382 before the gameplay pass, 1138 after its deck-only slabs). All dressing is placed in metres,
 never in node counts, for the same reason.
 
 Height: ground (0 m) in the nave and transepts, a raised road on arched viaducts in the apse (up to 10 m), the gallery deck at 4 m above the road of the loop, the plateau at 15.4 m,
@@ -40,8 +40,8 @@ the dive back to 0 m before the pit entry. Every raised road stands on `cath-via
 ## Jumps (twin ramps with landing zones)
 
 * **Ruin Gap** at the end of the gallery plateau: `gap_normal` (offset -5.0, 8 m wide, 2.4 m high, impulse 7.8) is the safe line, `gap_risk` (offset +5.5, 5 m wide, 4 m high, impulse 10.8) is the high, narrow
-  line over the collapsed bay. The main road has no deck under the gap (an `air` leg), so a missed jump falls to the yard. Landing zones `gap_normal_landing` and `gap_risk_landing` pay a boost for a clean
-  landing.
+  line over the collapsed bay. Both jumps are **kickers on a continuous road** (the main road has no `air` leg: a kart that skips the ramps just drives on; the one real gap of the lap is the Broken Gallery,
+  22 m, with the flooded yard below; an earlier version of this page said otherwise). Landing zones `gap_normal_landing` and `gap_risk_landing` pay a boost for a clean landing.
 * **Bell Tower Jump** after the drop: `bell_normal` (offset +5.0, 9 m long, 2.5 m high, impulse 8.0) and `bell_risk` (offset -5.5, 12 m long, 4.4 m high, impulse 11.2) over the broken bridge, with
   `bell_normal_landing` (clean, no boost) and `bell_risk_landing` (perfect, boost 9 for 1 s).
 
@@ -66,6 +66,83 @@ It has no pit-stop gameplay yet (later hooks only); `tests/cathedral_pit.lua` (7
   counts in `assets/blender/metal/README.md`; no generator scripts, no `.blend` masters. Surface alpha codes: 0 emissive (windows, flames, signs), .5 metal, .75 paint, 1 matte.
 * **Fire** is a model (`flame-nave`) plus a flicker life entry plus embers and smoke (`game/core/environment/fx.lua`) and a light pool for braziers and torches; it thins with the quality tier.
 
+## Final polish (2026-10-12)
+
+[../final-track-polish.md](../final-track-polish.md). Layout, gates, both cuts, both jumps, pit lane and pace are untouched (the AI got one shared corridor fix, see the polish doc). Added: **stone balconies on pillars** beside the raised roads with **animated pilgrim terraces**
+(both jumps, the mouth of the Broken Gallery, the plateau; more on the paving in the courtyard and on the last straight), **gothic banners** that sweep in the wind, the **ruined city on the paving** under and beside the
+viaducts (broken walls, arcade fragments, piers, trees, braziers), ruin piers and two arch gates on the gallery plateau, a marshal post, **road wear**, collision for the start gantry's legs and the broken arch gates,
+a slightly lighter stone road and hemisphere.
+
+## Gameplay, collision and world-life pass (2026-10-12)
+
+The track was **not** rebuilt: layout, gates, both cuts, both jumps (ramp data), the pit lane and the pace are the ones above. The pass audited what a kart can and cannot drive through, made the shortcuts and jumps grow out
+of the architecture, added five fair traps and a layer of world life, and polished AI, respawns and audio around them. Handover with the findings and the traps that cost time:
+[../handover-track-3.md](../handover-track-3.md) section 12.
+
+### Collision (pass A)
+
+`tools/asset_import/collision_audit.py` (static, from `track.json` and the glTF footprints; `tests/test_collision_audit.py`, 8 tests including a mutation check) and the real-engine
+`./tools/defold collision-probe --track cathedral_of_ash` (249 scripted trials: a kart driven into the barrier at 161 places, into 24 props, into the cheeks of the 4 launch ramps of the main road from both sides, and 56 jump runs).
+
+| Found | Fix |
+| --- | --- |
+| 83 gaps in the barrier, up to 1.42 m wide, on the outside of every kink (one box per node, each rotated to its own segment: a 1.7 m kart slips through) | opt-in `corner_miter` (`track_geometry.mitre`): the wall, route-wall, road and deck pieces of a kink are cut to the mitre line; 0 gaps over 0.6 m left |
+| 217 nodes of the raised road with wedge-shaped holes between two slabs on the outside of a bend (a kart falls through a viaduct) | the same mitre for the slabs; 0 holes in 134,885 samples |
+| 4 debris landmarks (two rubble heaps, the fallen column, the pew wreck) and the nose of the pit wall were solid-looking in the drivable area without a collider; the fallen blocks of the ruined arch gates lay 2-9 m into the road | the debris is boxed through the `OBSTACLE` / `SOLID` sets of `ghost_colliders.py` (always a box, reaching at most 1.5 m onto the asphalt); the blocks were **cut from the arch-gate model** (a box on them wedged the modern AI of the 12-kart field for 100 s a race, no box left a ghost); the cloister gates moved off the corridor mouths (`clear_route_spot`) |
+| the stone bodies under the launch ramps were hollow (the kart drove into them from the side) | one thin solid cheek inside each plank edge, from where the body is half a metre high to the lip (`track_geometry.ramp_supports`, 10 boxes for the 5 ramps) |
+| 1433 colliders (the budget is 1400) after the mitre | deck-only collision slabs under raised runs; the lap now has **1138** |
+
+Boxes directly under a ramp plank stop a riding kart (the sphere reaches lower than the ride height suggests), and cheeks outside the plank narrowed the free road: both were tried and dropped. A kart that skips both
+planks of a twin ramp has 2.3 m of centre line between the two inner cheeks (the kart is 1.7 m wide); this is a deliberate trade for solid stone and the first thing a human playtest should judge.
+`racing.physics_debug=1` shows the Bullet shapes (`game/main/review.lua`, used once for the review).
+
+### Traps (pass C)
+
+Five hazards in three kinds, all on the beat grid of the 74 BPM music, none on a gate or within two nodes of a respawn, none an instant death, each with a telegraph of at least a second and a free lane of at least 4.4 m
+(`tools/asset_import/tracks/cathedral_hazards.py`, `tools/validation/expanded.py`, `game/core/track/gimmicks.lua`):
+
+| Trap | Where | What it does |
+| --- | --- | --- |
+| **Rubble fall** x2 (`press`) | North Transept, on the inside of the S, 75 and 122 m after the nave | a block hangs on a ruined gallery ledge 9.8 m above the road edge, shakes and sheds dust while a shadow patch grows under it (2 beats), drops, lies there for a second and crumbles; it covers the outer 6 m, the rest of the road is open |
+| **Gargoyle jets** x2 (`piston`) | South Transept, opposite walls, half a cycle apart | a pilot flame glows in a stone beast's mouth and grows for a second, then a jet spits across the outer 7 m; contact scorches (speed x .75) once per episode |
+| **Bell pendulum** (`swing`, new kind) | Bell Tower, 68 m after the Ruin Gap | a bronze bell on an 8 m chain from a stone portal swings along the road every 4 beats; only the middle of the arc is low enough to hit (about 40 % of the time), 9 m of road is always free |
+
+The hazard footprints are painted on the road (hatched gold and dark) before the telegraph starts. The visuals (shaking and falling block, flame length, bell angle, shadow growth) sample the same race clock as the gameplay
+(`game/core/environment/life.lua`), and the AI dodges to the free lane only when the hazard will be live on arrival (`navigation.hazard_lane`). The optional collapsing passage of the brief was **not** built (see known issues).
+
+### Shortcuts and jumps from the architecture (pass B)
+
+`tools/blender/circuit_masonry.py`, opt-in through `palette.masonry` (every other track builds exactly as before): the corridor of the Cloister Cut has a flagstone floor with stone kerbs and a lighter sill at each mouth (laid
+only where the corridor has left the road, so the cut opens in the edge of the road instead of lying on it as a dark strip); the Broken Gallery deck has stone kerbs, stair nosings and masonry piers instead of neon
+strips and steel posts; every launch ramp stands on a stone body (cheeks, plinth, coping) and the road before it is repaved with ashlar panels and three warning bands; the landing strips are platforms with chevrons.
+A ruined portal (`cath-bell-beam`, two lanterns on chains) spans the road 16 m before each ramp tail, so the leap is announced and the ramps stand inside a frame.
+
+### Barriers
+
+`barrier_zones` (per stretch, `cath-barrier-stone` / `-rail` / `-heavy`): the classic barrier on the start straight and from the finale chicane into the pit lane, coursed stone with blind lancets in the North Transept, the South Transept with the cloister and the first stretch of the final nave (nodes 24-63,
+98-147, 322-360), a metal rail on the viaduct of the apse and on the whole gallery run down to the Bell Tower (64-97, 148-321), and a reinforced barrier around every trap and both jumps (seven overlapping stretches).
+
+### World life (pass D)
+
+On top of the flags, flames and terraces of the earlier passes: **four lanterns** on chains swing under the bell portal and two under each jump gate; **bat flocks** circle the Bell Tower spire and the guardian's head;
+**smoke plumes** rise from six burning ruins; the **flooded yards breathe** (a slow brightness pulse on the water); the **pit crew** turns to watch the karts; the **terraces** no longer all bob alike (a third jump, a third rock from
+side to side, a third bob on the beat); the **rubble** raises dust where it lands (`game/content/fx/dust.*`). Distant life is a life entry each; everything thins with the quality tier like the other deco.
+
+### AI and respawns (pass E)
+
+The AI dodges the new hazards (the swing joins `hazard_lane`) and keeps to the free strip beside the planks when it does not line up for a twin ramp (`navigation.ramp_lane`, masonry tracks only: the fixed calibration lane of
+driver 1 ran exactly along a plank edge and stopped dead on a cheek, which cost 4 s a lap in the first version of the cheeks). A kart whose shortcut failed inside a corridor drives out along the corridor instead of pinning itself
+against its wall (a fix of the earlier polish pass in `special.lua`). There is an extra respawn in the middle of the North Transept (`transept_mid`), and no respawn or gate sits within two nodes of a trap (`tests/cathedral_circuit.lua`).
+
+### Audio
+
+A synthesised bell (`tools/audio_pipeline/bell.py`, recipe `bell_toll`) tolls at the zero crossing of the pendulum; the rubble creaks while it telegraphs and thuds when it lands; the jets hiss on the strike
+(`game/core/audio/ambience.lua`, one cue per hazard kind, positional). New emitters: bell portal, gargoyles, jump gates, cloister gate, stands and balconies.
+
+### Performance
+
+Colliders 1138 of 1400. Frame time on the real GPU (Radeon 780M, 1080p, HIGH): 151-179 fps at the nave, apse, cloister, both trap sites and the Bell Tower (`docs/verification.md`). The pass adds 16 kit modules (`assets/blender/metal/README.md`) and life entries for the hazard hardware, the lanterns, the bats and the plumes; the baked chunks grow by the masonry only.
+
 ## Audio
 
 `game/content/audio/worlds/cathedral_of_ash.json`: nine zones keyed by the section ids (`pit nave north_transept grand_apse south_transept cloister ruined_gallery bell_tower final_nave`),
@@ -79,6 +156,15 @@ emitters for torches, portal braziers, apse braziers and the bell. Music: Mureka
 
 ## Tests
 
-`tests/cathedral_circuit.lua` (layout, levels, both cuts, twin-ramp jumps, recoveries, a bot lap), `tests/cathedral_cuts.lua`, `tests/cathedral_pit.lua`, `tests/cathedral_exploit.lua`,
+`tests/cathedral_circuit.lua` (layout, levels, both cuts, twin-ramp jumps, recoveries, the traps on the beat grid, the ramp lanes of the AI, a bot lap), `tests/cathedral_cuts.lua`, `tests/cathedral_pit.lua`, `tests/cathedral_exploit.lua`,
+`tests/hazards.lua` (the shared hazard kinds including the pendulum), `tests/test_collision_audit.py` (static audit with a mutation check, obstacles, cheeks, hazards, barrier zones),
 `tests/competitive_ai.lua` (rewritten for the new track: Broken Gallery by marks, twin-ramp decisions on a drop fixture, route prepare/special; not loosened), `tests/look.lua`.
-Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_gallery`), `pit-probe`, `smoke`, `input-smoke`.
+Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_gallery`), `pit-probe`, `collision-probe`, `smoke`, `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI race: the only probe that
+sees a solid on the road wedge a racer), `input-smoke`.
+
+## Known issues and open items
+
+* No human playtest. The twin ramps leave 2.3 m of centre line between their inner cheeks; a racer who clips a cheek end at 25-35 m/s stops almost dead (it is stone). The modern AI does it a few times per 12-kart race, never costing a recovery.
+* Not built from the brief: the optional collapsing passage, a tower clock, crowd cheering when a kart is close, gore hatching on the shortcut mouths.
+* The bell, rubble and jet sounds were checked as events and asset checksums, not by ear. A GPU frame time was measured at six spots only.
+* `corner_miter`, the masonry builder and `collision_audit.py` are used by this track alone; the other four tracks very probably have the barrier gaps and road holes this track had.

@@ -13,6 +13,20 @@ def bounce(phase, gain=2):
     return dict(type='oscillate', axis='y', speed=.8, bpm_sync=True, amplitude=.025, music_gain=gain, phase=phase)
 
 
+def crowd_entries(P):
+    """Life entries for the crowd terraces reserved with Placer.spot: they bob on the beat, and speed and phase differ per terrace so neighbours never move in step."""
+    return [entry(ident, asset, x, y, z, yaw, environment_animation=dict(type='oscillate', axis='y', speed=round(.82 + (k % 5) * .04, 3), bpm_sync=True, amplitude=.075,
+                                                                           music_gain=1.5, phase=round((k * .371) % 1, 3)))
+            for k, (ident, asset, x, y, z, yaw) in enumerate(P.spots)]
+
+
+def flag_entries(P, amplitude=.30, speed=.55):
+    """Life entries for the flags and windsocks reserved with Placer.flag_at_node: a yaw sweep about the pole, speed and phase differ per prop so a row of flags never moves in step."""
+    return [entry(f'flag_{k}', asset, x, y, z, yaw, environment_animation=dict(type='sweep', axis='y', amplitude=round(amplitude + (k % 3) * .06, 3),
+                                                                             speed=round(speed + (k % 4) * .09, 3), phase=round((k * .233) % 1, 3)))
+            for k, (asset, x, y, z, yaw) in enumerate(P.flags)]
+
+
 def skyline(P, track, nodes, count=16):
     """Service-hall silhouettes ring the lap ~60-110 m out, each facing its nearest road node."""
     halls, step = [], max(1, len(nodes) // (count * 2))

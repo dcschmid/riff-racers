@@ -2,6 +2,7 @@
 around it, and a narrow pointed gate with guiding chevrons marks each mouth of the Cloister Cut. The courtyard centre is derived from the ring itself."""
 import math
 from tracks.cathedral_dress import place
+from track_geometry import clear_route_spot
 
 
 def courtyard(ctx):
@@ -37,11 +38,11 @@ def cloister(P, ctx):
     for k in range(7):
         a = k * math.tau / 7 + 1.1
         P.put('cloister_bush', 'cath-bush', cx + (4.6 + (k % 2) * 3.2) * math.cos(a), cz + (4.6 + (k % 2) * 3.2) * math.sin(a), k * .9, y=y)
-    # the gates over both mouths of the Cloister Cut
+    # the gates of the Cloister Cut: each stands where the corridor has left the road far enough that both legs (4.5 m from its middle) are beyond the barrier line, so a kart can only
+    # ever meet them between the walls of the corridor, never on the road
     route = next(r for r in P.track['shortcuts'] if r['id'] == 'cloister_cut')
-    pts = route['points']
-    for index, back in ((1, True), (len(pts) - 2, False)):
-        p, q = pts[index], pts[index + 1 if index + 1 < len(pts) else index]
-        r = pts[index - 1]
-        yaw = math.atan2(q['x'] - r['x'], q['z'] - r['z'])
-        P.put('cloister_gate', 'cath-cloister-gate', p['x'], p['z'], yaw + (math.pi if back else 0.0), y=p['y'], spans=True)
+    for from_end in (False, True):
+        spot = clear_route_spot(P.track, route, from_end)
+        if spot is not None:
+            x, z, heading, y = spot
+            P.put('cloister_gate', 'cath-cloister-gate', x, z, heading + math.pi, y=y, spans=True)      # the entry gate faces the arriving traffic, the exit gate looks out of the corridor

@@ -311,6 +311,12 @@ and returned 1 frame per second for every scene including Iron Chorus: the sessi
 
 **Freeze.** See the banner at the top. After this pass the track changes only for a bug, a collision / AI / performance / gameplay problem, the real pit-stop task or an engine compatibility issue, never for taste.
 
+## Final polish (2026-10-12)
+
+The freeze above was lifted for the final pass over all five tracks ([../final-track-polish.md](../final-track-polish.md)); the layout, gates, hazards, the Catwalk Cut, the pit lane and pace are untouched
+(`cut-probe` 17 scenarios, `pit-probe` 11, `lap-probe` unchanged). What changed: the pit lane floor in the racing asphalt, **road wear** along the whole ring, four **animated riot terraces** (punks with neon
+mohawks, flares and phones) on the finale straight, at the detour and on the ring, collision for the press frame legs and the bridge burner pylons that stand inside the barrier line.
+
 ## AI
 
 Route chances come from the track's `ai_trait` (`shortcut_usage`); hazard dodging uses the shared `hazard_lane`. Normal and novice bots enter

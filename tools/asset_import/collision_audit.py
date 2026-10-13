@@ -1,0 +1,193 @@
+"""Static collision audit of a generated track: what a kart could drive through or fall through, found from track.json and the glTF footprints, before the engine runs.
+
+  python3 tools/asset_import/collision_audit.py cathedral_of_ash
+
+  wall_gaps      barrier pieces that leave a gap to the next one (a kart is 1.7 m wide; the pieces of a bend used to leave up to 2.4 m on its outside)
+  road_holes     grid points of the raised road (asphalt and shoulder up to 1 m inside the barrier) that no road or deck slab covers (a kart falls through them)
+  ghost_solids   solid props (the slab between 0.25 and 3.3 m above their base, measured from the glTF) that stand where a kart can be, at the height of the road, with no collider
+                 box of the generated scene within 0.4 m of them (a barrier, a pit wall or a ramp cheek makes a prop solid by itself)
+The actual-engine counterpart is tools/validation/collision_probe.py (it drives into all of it). Small decoration is a ghost on purpose: GHOST_OK lists it.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/asset_import'))
+import ghost_colliders                      # noqa: E402
+import track_paths                          # noqa: E402
+from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance)   # noqa: E402
+
+KART = .85
+KART_TOP = 1.75                          # the sphere of a kart reaches this high: a part of a prop that starts above it can only overhang
+# decoration a kart may drive through (people, thin posts, lamps and signs, the crowd and the chevron boards): never worth a collider
+GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 'cath-pit-bay-sign', 'cath-torch', 'cath-chevron', 'cath-banner', 'marshal-post', 'cath-lantern',
+            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken ends of the bridge stand in the 22 m gap, below the
+            # ramp lip a kart takes off from (the cut-probe drives it); the markers, lamps, signs and beacons are thin
+            'tf-pit-crew', 'tf-pit-lamp', 'tf-pit-post', 'tf-pit-sign', 'tf-pit-bay-sign', 'tf-beacon', 'tf-chevron', 'tf-windsock', 'tf-bridge-broken')
+
+
+def load(track_id):
+    return json.loads((ROOT / track_paths.for_id(track_id).track_json).read_text())
+
+
+def corners(piece):
+    x, y, z, w, h, d, yaw, pitch = piece
+    return x, z, w / 2, d / 2 * math.cos(pitch), yaw
+
+
+def wall_gaps(track, threshold=.6):
+    """[(gap in metres, x, z)] between consecutive wall pieces of one run (end of a to the box of b, measured past the .5 m thickness)."""
+    walls = geometry(track)[1]
+
+    def ends(w):
+        x, y, z, wd, h, d, yaw, pitch = w
+        dx, dz = math.sin(yaw) * d / 2, math.cos(yaw) * d / 2
+        return (x - dx, z - dz), (x + dx, z + dz)
+
+    def reach(point, piece):
+        (x0, z0), (x1, z1) = ends(piece)
+        dx, dz = x1 - x0, z1 - z0
+        u = max(0, min(1, ((point[0] - x0) * dx + (point[1] - z0) * dz) / (dx * dx + dz * dz)))
+        return math.hypot(point[0] - x0 - dx * u, point[1] - z0 - dz * u)
+
+    out = []
+    for a, b in zip(walls, walls[1:]):
+        end, start = ends(a)[1], ends(b)[0]
+        if math.hypot(end[0] - start[0], end[1] - start[1]) < 12:
+            gap = min(reach(end, b), reach(start, a)) - .5
+            if gap > threshold:
+                out.append((round(gap, 2), round(end[0], 1), round(end[1], 1)))
+    return out
+
+
+def road_holes(track, cell=.6):
+    """[(node, x, z)] of grid points on a raised road that no slab covers (one per node at most), plus the sample count."""
+    rects = [corners(p) for p in sum(collision_slabs(track), []) + pit_road(track)]            # the slabs of the Bullet scene, not the visual ones
+    big = 8.0
+    index = {}
+    for r in rects:
+        x, z, hw, hd, yaw = r
+        span = hw + hd + 1
+        for i in range(int((x - span) // big), int((x + span) // big) + 1):
+            for j in range(int((z - span) // big), int((z + span) // big) + 1):
+                index.setdefault((i, j), []).append(r)
+
+    def covered(px, pz):
+        for x, z, hw, hd, yaw in index.get((int(px // big), int(pz // big)), []):
+            dx, dz = px - x, pz - z
+            if abs(dx * math.cos(yaw) - dz * math.sin(yaw)) <= hw and abs(dx * math.sin(yaw) + dz * math.cos(yaw)) <= hd:
+                return True
+        return False
+
+    segs = segments(track)
+    n = len(segs)
+    seen, found, total = set(), {}, 0
+    steps = int(14 / cell)
+    for i, s in enumerate(segs):
+        if max(s['y'], s['y'] + s['dy']) < 1.0:
+            continue                                 # on the ground (or within a metre of it): the terrain catches the kart
+        for a in range(-steps, steps + 1):
+            for b in range(-steps, steps + 1):
+                px, pz = s['p']['x'] + a * cell, s['p']['z'] + b * cell
+                key = (round(px / cell), round(pz / cell))
+                if key in seen:
+                    continue
+                seen.add(key)
+                best, shoulder, height = 1e9, s['shoulder'], 0.0
+                for k in range(i - 3, i + 4):
+                    t = segs[k % n]
+                    p, q = t['p'], t['q']
+                    dx, dz = q['x'] - p['x'], q['z'] - p['z']
+                    u = max(0, min(1, ((px - p['x']) * dx + (pz - p['z']) * dz) / (dx * dx + dz * dz)))
+                    d = math.hypot(px - p['x'] - dx * u, pz - p['z'] - dz * u) - t['width'] / 2
+                    if d < best:
+                        best, shoulder, height = d, t['shoulder'], t['y'] + t['dy'] * u
+                if best < shoulder - 1.0 and height >= 1.0:             # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain
+                    total += 1
+                    if not covered(px, pz):
+                        found.setdefault(s['node'], (s['node'], round(px, 1), round(pz, 1)))
+    return sorted(found.values()), total
+
+
+def colliders(track):
+    """Every wall-group box of the generated scene as (x, z, half width, half depth, yaw)."""
+    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
+    return [corners(p) for p in pieces]
+
+
+def near_collider(boxes, px, pz, within=.4):
+    for x, z, hw, hd, yaw in boxes:
+        dx, dz = px - x, pz - z
+        lx = dx * math.cos(yaw) - dz * math.sin(yaw)
+        lz = dx * math.sin(yaw) + dz * math.cos(yaw)
+        if math.hypot(max(abs(lx) - hw, 0), max(abs(lz) - hd, 0)) <= within:
+            return True
+    return False
+
+
+def surfaces_at(track, segs, px, pz, ylo, yhi):
+    """True when (px, pz) is drivable at a height a prop slab [ylo, yhi] would block: the main road and its shoulder band, a corridor or route deck, the pit lane."""
+    for s in segs:
+        p, q = s['p'], s['q']
+        dx, dz = q['x'] - p['x'], q['z'] - p['z']
+        u = max(0, min(1, ((px - p['x']) * dx + (pz - p['z']) * dz) / (dx * dx + dz * dz or 1)))
+        d = math.hypot(px - p['x'] - dx * u, pz - p['z'] - dz * u) - s['width'] / 2
+        ry = p.get('y', 0) + (q.get('y', 0) - p.get('y', 0)) * u
+        if d < s['shoulder'] - .25 - KART - .25 and ylo <= ry + 1.7 and yhi >= ry:       # a footprint must reach a quarter metre into the part of the shoulder a kart can use
+            return True
+    for r in track.get('shortcuts', []):
+        for a, b in zip(r['points'], r['points'][1:]):
+            if a.get('air'):
+                continue
+            dx, dz = b['x'] - a['x'], b['z'] - a['z']
+            u = max(0, min(1, ((px - a['x']) * dx + (pz - a['z']) * dz) / (dx * dx + dz * dz or 1)))
+            ry = a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u
+            if math.hypot(px - a['x'] - dx * u, pz - a['z'] - dz * u) < r['width'] / 2 + .3 and ylo <= ry + 1.7 and yhi >= ry:
+                return True
+    return pit_clearance(track, px, pz) < .3 and ylo <= 1.7
+
+
+def ghost_solids(track):
+    """[(landmark id, asset, x, z)] solid footprints in the drivable area at the height of the road with no collider box near them."""
+    boxes, segs, out = colliders(track), segments(track), []
+    for item in track['landmarks']:
+        name = Path(item.get('asset', '')).stem
+        if item.get('collision_boxes') or not name or name.startswith(GHOST_OK):
+            continue
+        try:
+            footprint = ghost_colliders.local_boxes(item, top=KART_TOP)
+        except (OSError, KeyError, ValueError):
+            continue
+        p, yaw = item['position'], item['yaw']
+        s, c = math.sin(yaw), math.cos(yaw)
+        base = p.get('y', 0)
+        for _, bx, bz, w, d in footprint:
+            wx, wz = p['x'] + c * bx + s * bz, p['z'] - s * bx + c * bz
+            # a sample point of the footprint that a kart could stand on (drivable, and not walled off: a collider within a kart radius keeps the kart away from it)
+            free = [(sx, sz) for a in (-.5, 0, .5) for b in (-.5, 0, .5)
+                    for sx, sz in [(wx + c * a * w + s * b * d, wz - s * a * w + c * b * d)]
+                    if surfaces_at(track, segs, sx, sz, base + ghost_colliders.LOW, base + KART_TOP) and not near_collider(boxes, sx, sz, within=KART + .25)]
+            if free:
+                out.append((item['id'], name, round(wx, 1), round(wz, 1)))
+    return out
+
+
+def main():
+    track = load(sys.argv[1] if len(sys.argv) > 1 else 'cathedral_of_ash')
+    gaps = wall_gaps(track)
+    holes, samples = road_holes(track)
+    ghosts = ghost_solids(track)
+    print(f"{track['id']}: {len(gaps)} barrier gaps over .6 m (max {max([g[0] for g in gaps], default=0)} m), {len(holes)} nodes with holes in the raised road ({samples} samples), {len(ghosts)} ghost solids")
+    for g in gaps[:10]:
+        print('  gap', g)
+    for h in holes[:10]:
+        print('  hole', h)
+    for g in ghosts[:20]:
+        print('  ghost', g)
+    return 1 if gaps or holes or ghosts else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

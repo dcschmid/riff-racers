@@ -226,8 +226,9 @@ def features(ctx):
                      ramp_deck=[.62, .17, .10], ramp_edge=[1.0, .80, .10], ramp_mark=[.96, .93, .86],
                      deck=[.36, .20, .14], dash=[.92, .88, .74], pier=[.46, .40, .40], fascia=[.66, .12, .09],
                      bridge_deck=[.40, .22, .15], bridge_edge=[1.0, .55, .10], bridge_center=[.94, .90, .80], bridge_post=[.46, .40, .40],
-                     # the pit lane floor (circuit_features.pit_lane): darker service asphalt, warm concrete apron, hazard orange edges, painted white / yellow lines
-                     pit_asphalt=[.30, .29, .33], pit_apron=[.52, .43, .36], pit_edge=[1.0, .50, .08], pit_line=[.94, .91, .86], pit_box=[.97, .80, .22]))
+                     # the pit lane (circuit_features.pit_lane) is the racing asphalt; apron, hazard orange edges and painted white / yellow lines have their own colours
+                     pit_apron=[.52, .43, .36], pit_edge=[1.0, .50, .08], pit_line=[.94, .91, .86], pit_box=[.97, .80, .22],
+                     wear_skip=['guitar']))        # the neck is painted as a fretboard by the look: no tyre marks on the strings
 
 
 from tracks.iron_chorus_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

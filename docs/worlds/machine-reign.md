@@ -46,7 +46,7 @@ All three are telegraphed by sign boards and mouth beacons; the only obstacles i
 ## Pit lane (the Foundry Service Lane)
 
 `machine_reign_pit.py` with `pit_data.build`: the lane leaves the grid straight 70 m before the first bay with an entry swing (58 degrees, radius 30, 44 m out to the driver's right where the garages are), runs
-along the straight past twelve service bays (pitch 10 m, bay signs 1-12), merges back with a flared exit (two 56 degree arcs of radius 45). The lane is deliberately longer and slower than the racing line (it loses about 3.4 s over
+along the straight past twelve service bays (pitch 10 m, bay signs 1-12), merges back with a flared exit (80 m on a 50 m radius since the gameplay pass; the mouth is an eight-node widening of the road). The lane is deliberately longer and slower than the racing line (it loses about 3.4 s over
 the gates it crosses, `min_ratio` 1.1); it crosses the gates 1 and 2 (they carry lane spans) so there is no second finish line and no lap can be counted twice. Entry and exit gantries with lit text, PIT ENTRY and PIT LANE
 signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (no pit-stop gameplay yet, later hooks only); the AI already drives it in a convoy.
 
@@ -63,6 +63,26 @@ signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (
   Gameplay is identical on every tier.
 * **Kit**: 81 original CC0 modules (`tf-*`, about 71k triangles) modelled interactively through the Blender MCP in the live session, listed with sizes and triangle counts in `assets/blender/metal/README.md`.
 * **Particles**: the particle effects (embers, smoke, sparks, rain) only had scale and alpha curves; RED/GREEN/BLUE curves are required or the vertex colour is black. All four effects now have them.
+
+## Gameplay, collision and world-life pass (2026-10-13)
+
+[../thunderforge-gameplay-pass.md](../thunderforge-gameplay-pass.md) has the full report. The track was audited, not rebuilt; layout, gates, route data, the ramps' numbers and the pace stay (the lap probe moved by 0.1-0.3 s: 105.56 / 99.11 / 92.33 s).
+
+* **Collision:** the corner mitre (`corner_miter`) closed 142 gaps in the barrier of the bends (up to 2.35 m) and 199 nodes with holes in the raised road; the pit wall and the hall's wall panels, which stood across their wall lines as fins, run along them; a Furnace Cut gate leg, a hall rib and a bridge truss
+  that stood on the road, in the corridor or on the shoulder were moved. The static audit reports 0 / 0 / 0, the real-engine `collision-probe` passes 311 trials (105 aimed at the joints of the barrier), colliders 1103 -> 906.
+* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): a **lightning arc** on the Lightning Climb, two **rockfalls** on the Cliff Run, two **steam vents** in the Forge and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
+  leaves more than 4.4 m of road free, never costs more than a quarter of the speed and a push, and is dodged by the AI; the steam is the new non-solid `burst` kind. Red-orange means danger, yellow and black a shortcut or a warning, blue the safe route.
+* **Shortcuts and ramps** (steel variant of `circuit_masonry.py`): the mouths are painted into the road (dashed yellow lane lines and arrows along the route), start with a bolted threshold plate where the route leaves the road and end the barrier in striped terminals; the Hammer ramps stand on steel bodies with cheeks,
+  coloured by their role (blue safe, red-orange risky), on a repaved approach with a hatched gore between them.
+* **Pit lane:** the wall is continuous (it was a comb of fins), the mouth is an eight-node widening of the road, the merge takes 80 m on a 50 m radius; the swing itself is bound by the 110 % rule of the pit validator.
+* **Life:** four far cranes slew, a push-pull cargo train and two ingot carts shuttle on rails, roof fans and the pit crew turn; `deco_rank` places each in the quality tiers.
+
+## Final polish (2026-10-12)
+
+[../final-track-polish.md](../final-track-polish.md). Layout, gates, the three cuts, the Hammer, the pit lane and pace are untouched (the AI got one shared corridor fix, see the polish doc). The audit measured this track as the emptiest (7.6 props within 60 m of the road
+against 19-27 on the others): the **Forge Works** now stand behind the start and grid straights and across the valley (warehouses, container stacks, tank farms, floodlight towers, flare stacks with a flame, cooling towers
+with steam, pipe racks, slag and wet concrete ground plates; 12 new modules, light pools for the floodlights, warehouses, tanks, flare and cooling tower), **work-crew terraces** with hi-vis and head lamps on the start and grid
+straights, **windsocks** along the road, a marshal post, **road wear** (tyre marks, patches, stains, cracks).
 
 ## Audio
 
@@ -94,4 +114,5 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 
 `tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Broken Bridge: structure, jump, speed, angle, credit, AI),
 `tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
-Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `smoke`.
+Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `collision-probe` (311 trials: the barrier, its corner joints, the pit walls, the props, the ramp cheeks, 42 jump runs, shoulder runs), `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI field), `smoke`.
+Static: `tests/test_collision_audit.py` (`ThunderforgeAuditTest`: no gap, hole or ghost, a mutation check that the audit finds the old defects, wall pieces along their walls, the hazards' fairness and beat grid, the budgets), `tests/hazards.lua` (the `burst` kind), the hazard and ramp-lane blocks of `tests/thunderforge_circuit.lua`.

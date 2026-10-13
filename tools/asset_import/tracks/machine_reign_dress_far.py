@@ -14,9 +14,17 @@ def far_ring(P, ctx):
     """Forge silhouettes and cranes 90-200 m from the road (they stand on the ground, 30-40 m below the plateau, and rise above it)."""
     from tracks.machine_reign_dress_mountain import band
     rnd = random.Random(11)
-    k = 0
+    k = cranes = 0
     for px, pz, d in band(P, 90.0, 200.0, 58.0, 18.0, 5):
-        if P.put('far', FAR[k % len(FAR)], px, pz, rnd.uniform(0, math.tau), 0.0, [1.5, 1.5, 1.5], spans=False):
+        asset = FAR[k % len(FAR)]
+        if asset == 'tf-far-crane' and cranes < 4 and P.free(px, pz, 34.0, False, 3.5):
+            # four of the cranes work: the jib slews (a yaw sweep about the tower, one swing every 30-60 s; rank = from which quality tier on: the first ones from LOW)
+            P.deco.append(('tf-far-crane', px, 0.0, pz, rnd.uniform(0, math.tau), dict(type='sweep', axis='y', amplitude=.55, speed=round(.022 + .004 * cranes, 3), phase=round(cranes * .21, 2),
+                                                                                        scale=1.5, rank=round(.10 + .04 * cranes, 2))))
+            P.occupied.append((px, pz, 34.0))
+            cranes += 1
+            k += 1
+        elif P.put('far', asset, px, pz, rnd.uniform(0, math.tau), 0.0, [1.5, 1.5, 1.5], spans=False):
             k += 1
         if k >= 22:
             break

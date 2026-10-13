@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/cath-rubble-block.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

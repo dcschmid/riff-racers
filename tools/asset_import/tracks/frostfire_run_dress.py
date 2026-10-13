@@ -9,7 +9,7 @@ pit lane stands. `heat` runs from 0 (frost: the start, the Fang, the Split) thro
 import math
 import layout_props
 from layout_features import at
-from layout_life import entry
+from layout_life import entry, crowd_entries, flag_entries
 
 SIZE = {
     'ff-banner-a': (3.2, 0.3), 'ff-banner-b': (3.2, 0.3), 'ff-banner-c': (3.2, 0.3), 'ff-barrier-a': (0.6, 4.5), 'ff-barrier-b': (0.6, 4.5),
@@ -109,6 +109,7 @@ def dress(P, ctx):
     from tracks import frostfire_run_dress_cuts as cuts
     from tracks import frostfire_run_dress_road as road
     from tracks import frostfire_run_dress_world as world
+    from tracks import frostfire_run_dress_crowd as crowd
     P.flames = []
     P.smoke = []
     P.sparks = []
@@ -126,6 +127,9 @@ def dress(P, ctx):
     sets.collapse(P, ctx)
     sets.fang(P, ctx)
     sets.crowds(P, ctx)
+    crowd.crowds(P, ctx)
+    crowd.flags(P, ctx)
+    crowd.staff(P, ctx)
     road.road(P, ctx)
     world.walls(P, ctx)
     world.pillars(P, ctx)
@@ -138,7 +142,7 @@ def dress(P, ctx):
 
 
 def life(P, ctx):
-    out = list(P.hardware)
+    out = list(P.hardware) + crowd_entries(P) + flag_entries(P, amplitude=.32, speed=.6)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,

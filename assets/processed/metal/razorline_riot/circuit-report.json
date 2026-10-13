@@ -4,56 +4,56 @@
     "triangles": 268312
   },
   "c02_alley": {
-    "objects": 172,
-    "triangles": 183006
+    "objects": 263,
+    "triangles": 184098
   },
   "c03_alley": {
-    "objects": 105,
-    "triangles": 71228
+    "objects": 177,
+    "triangles": 72092
   },
   "c04_bridge": {
-    "objects": 199,
-    "triangles": 84880
+    "objects": 246,
+    "triangles": 85444
   },
   "c05_bridge": {
-    "objects": 210,
-    "triangles": 70180
+    "objects": 220,
+    "triangles": 70300
   },
   "c06_bridge": {
-    "objects": 164,
-    "triangles": 54932
+    "objects": 196,
+    "triangles": 55316
   },
   "c07_core": {
-    "objects": 185,
-    "triangles": 63064
+    "objects": 245,
+    "triangles": 63784
   },
   "c08_core": {
-    "objects": 138,
-    "triangles": 56476
+    "objects": 216,
+    "triangles": 57412
   },
   "c09_core": {
-    "objects": 129,
-    "triangles": 53380
+    "objects": 144,
+    "triangles": 53560
   },
   "c10_detour": {
-    "objects": 316,
-    "triangles": 71256
+    "objects": 393,
+    "triangles": 72180
   },
   "c11_ring": {
-    "objects": 159,
-    "triangles": 103868
+    "objects": 218,
+    "triangles": 104576
   },
   "c12_ring": {
-    "objects": 166,
-    "triangles": 106770
+    "objects": 240,
+    "triangles": 107658
   },
   "c13_finale": {
-    "objects": 200,
-    "triangles": 207024
+    "objects": 232,
+    "triangles": 207408
   },
   "c14_finale": {
-    "objects": 454,
-    "triangles": 283910
+    "objects": 552,
+    "triangles": 285086
   },
   "ground": {
     "objects": 1,

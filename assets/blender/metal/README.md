@@ -3,6 +3,67 @@
 
 # Metal world reusable production kits
 
+## Thunderforge gameplay kit: hazards and background life (2026-10-13)
+
+13 more original, project-authored CC0 modules (5,662 triangles in total) for the gameplay pass of `machine_reign` (the hammer press, the steam vents, the lightning arc, the rockfall and the background life), modelled interactively through the Blender MCP in the live
+session like the rest of the kit (one scene per module, box / cylinder / frustum / beam builders with per-face colours written straight to a `FLOAT_COLOR` `Color` attribute, no generator scripts in the repository, no third-party geometry, no `.blend` masters: the GLB is the
+source of truth). One `Surface` material, COLOR_0 only, alpha = surface code (0 emissive, .5 metal, .75 paint, 1 matte), origin as noted, glTF +Z is the front (the side that faces the road for the hazard hardware), exported with `use_selection=True`, `use_active_scene=True`,
+`export_vertex_color='NAME'` and checked with `tools/render_audit/glb_info.py`. The colour language of the track: hazard yellow and black for warnings, red-orange for danger, steam and arc in a cold white-blue. Placed by `tools/asset_import/tracks/machine_reign_hazards.py`
+and `machine_reign_dress_life.py`.
+
+| Module | W x H x D in m | Triangles | What |
+| --- | --- | ---: | --- |
+| `tf-hammer-frame` | 4.4 x 18.0 x 10.8 | 444 | the press frame beside the barrier: a hazard-banded pillar, an arm and a housing 17 m up and a guide sleeve (9.5-14.4 m) that the rod of the head slides in at every height; origin at the pillar foot, the housing stands 6.8 m toward the road |
+| `tf-hammer-head` | 5.1 x 11.1 x 8.1 | 444 | the hammer (life entry, `timed` + `axis y`): a hazard-banded block with a glowing die face, origin at its underside, and a 9 m rod; 8 m across the road, 5 m along it, up 6 m, down to 0.2 m |
+| `tf-vent-stack` | 3.2 x 6.5 x 3.0 | 468 | a pipe stack with a valve wheel, flanges, a hazard-striped manifold and a warning plate, beside the barrier |
+| `tf-vent-grate` | 6.0 x 0.1 x 7.7 | 372 | the vent in the road edge (life entry, `lamp`): a dark grating with hazard-striped border and five glowing slots; dim while idle, lit while the vent telegraphs and is live |
+| `tf-steam-jet` | 1.7 x 1.0 x 1.6 | 108 | a billowing column of three cones, 1 m tall, origin at the nozzle (life entry, `timed` + `grow` + `up`: stretched to 6 m) |
+| `tf-arc-coil` | 3.6 x 9.8 x 8.3 | 596 | a lattice mast with a boom, an insulator chain and a coil head with a glowing ring, 5.7 m toward the road |
+| `tf-arc-bolt` | 1.4 x 1.1 x 0.4 | 156 | the discharge (life entry, `timed` + `grow` + `up`): a zigzag bolt with branches, 1 m tall, stretched to the 9 m of the boom |
+| `tf-rock-ledge` | 9.4 x 9.9 x 14.2 | 132 | an outcrop of the rock wall with a shelf 9.4 m up that reaches 8 m over the road edge: the seat of the falling rocks; the buttress stays behind the barrier |
+| `tf-rock-fall` | 8.1 x 3.0 x 5.1 | 96 | the loose cluster (life entry, `timed` + `fall`): eight angular rocks, origin at the base |
+| `tf-fall-shadow` | 7.9 x 0.1 x 5.2 | 86 | the warning patch under it (life entry, `timed` + `shadow`): a dark octagon with an ember rim and hatch bars that grows during the telegraph |
+| `tf-rail-piece` | 3.4 x 0.3 x 20.0 | 276 | 20 m of single track with ballast and sleepers (static, chained end to end) |
+| `tf-ingot-cart` | 2.2 x 2.7 x 6.3 | 376 | a flatcart with a load of glowing ingots (life entry, `oscillate` along its rail) |
+| `tf-cargo-train` | 3.3 x 4.8 x 56.3 | 2,108 | a push-pull set: a locomotive at each end and four cars (life entry, `oscillate` along its rail line, far from the road) |
+
+## Final polish kit: people, flags and the Thunderforge works (2026-10-12)
+
+28 original, project-authored CC0 modules (82,052 triangles in total) made in the last pass over the five tracks, modelled interactively through the Blender MCP in the live session (one scene per
+module, `People Kit - <name>` / `Thunderforge Kit 2 - <name>` and so on; box, frustum, round-prism and sphere builders with per-face colours; no generator scripts in the repository, no third-party
+geometry, no `assets/source` input, no `.blend` masters: the GLB is the source of truth). Same contract as the other kits: one `Surface` material, COLOR_0 only (alpha = surface code: 0 emissive, .25 hair,
+.5 metal, .625 skin, .75 cloth / paint, 1 matte), colours written straight to the `Color` attribute, origin on the ground centre, glTF +Z front, exported with `use_selection=True`, `use_active_scene=True`,
+`export_vertex_color='NAME'` and checked with `tools/render_audit/glb_info.py` and `art_quality.inspect`.
+
+**People.** Every spectator is built from a tapered torso, neck, head, two-segment arms with hands and (in the front row) trousers and shoes, about 1.78 m tall (1.66-1.86 m with a per-person
+height), turned up to 0.3 rad off the road, in eight arm poses (down, wave, high, V, clap, pump, photo, hold) with a theme wardrobe: pilgrims (hoods, caps, robes in plum, navy, maroon and ash,
+candle lanterns), forge crews (hi-vis vests with reflective bands, hard hats with head lamps, rain hoods and caps, hand lamps), clansfolk (fur collars, horned helmets, beards, axes and shields)
+and punks (leather with studs, mohawks in neon colours, flares and phones). A terrace is three tiers (16 x 3.8 m, 43-47 people, 8.0-9.7k triangles) with a rail and two banner poles. It is a life asset
+that bobs on the beat (`oscillate`, `crowd_entries` in `tools/asset_import/layout_life.py`), reserved with `Placer.spot` (it keeps the clearance of every prop and never stands inside the barrier line).
+
+| Module | W x H x D in m | Triangles | What |
+| --- | --- | ---: | --- |
+| `crowd-cath-a` / `-b` | 16.4 x 4.6 x 3.8 | 8,840 / 8,120 | pilgrims on a stone terrace, a third of them with a candle |
+| `crowd-tf-a` / `-b` | 16.4 x 4.6 x 3.8 | 8,520 / 8,016 | forge crews on a steel terrace with hazard-yellow rail |
+| `crowd-ff-a` / `-b` | 16.4 x 4.6 x 3.8 | 9,452 / 9,672 | clansfolk on a timber terrace |
+| `crowd-riot-a` / `-b` | 16.4 x 4.6 x 3.8 | 8,864 / 8,432 | punks on a black steel terrace with a red rail |
+| `marshal-post-a` | 3.4 x 4.1 x 2.0 | 528 | two marshals in orange coveralls, one waves a yellow flag, a red fire box (static, `tools/asset_import/people.py`) |
+| `cath-balcony-a` / `-b` | 18.4 x 22.9 x 7.1 | 768 / 696 | a crenellated stone balcony on pillars that run 20 m down to the paving: the footing for a terrace beside a raised road (top level with the deck underside) |
+| `cath-flag-a` / `-b` | 2.8 x 9.2 x 0.3 | 104 each | iron pole, gothic banner with a cross (animated: a yaw sweep about the pole) |
+| `ff-flag-a` / `-b` | 3.9 x 8.7 x 0.3 | 80 each | timber pole, swallowtail pennant (animated) |
+| `tf-windsock` | 5.0 x 9.6 x 1.2 | 140 | steel pole, orange and white sock (animated) |
+| `tf-container-stack-a` / `-b` | 13.2 x 5.6 x 9.0 / 13.4 x 5.6 x 6.8 | 1,596 / 1,116 | shipping containers, two high, ribs, door ends |
+| `tf-tank-farm` | 25.0 x 13.6 x 11.0 | 780 | three storage tanks with a catwalk ring, ladders and a manifold |
+| `tf-floodlight-tower` | 6.4 x 25.4 x 3.8 | 756 | lattice tower with a bank of cold-white lamps |
+| `tf-flare-stack` | 5.6 x 36.0 x 5.6 | 284 | stack with a service platform (the flame is a life entry) |
+| `tf-warehouse` | 29.8 x 12.4 x 14.0 | 652 | hall with roller doors, lamps, a lit clerestory and roof vents |
+| `tf-cooling-tower` | 31.0 x 44.3 x 31.3 | 780 | hyperboloid shell (the steam is a life entry) |
+| `tf-pipe-rack` | 24.3 x 5.4 x 2.4 | 840 | three pipes on A-frames with a catwalk |
+| `tf-ground-slag-a` / `-b`, `tf-ground-wet-a` / `-b` | 80 x 0.2 x 80 | 996 / 996 / 420 / 420 | slag with glowing cracks and wet concrete plates (visual only) |
+
+Placement is in `tools/asset_import/tracks/cathedral_dress_crowd.py` and `cathedral_dress_fields.py` (balconies, terraces, banners, the plateau piers and arch gates, the ruined city on the paving),
+`machine_reign_dress_yard.py` (terraces, yards, trackside works, windsocks, the valley works), `frostfire_run_dress_crowd.py` (terraces on rock plinths, pennants) and `razorline_dress_crowd.py`.
+
 ## Frostfire Run kit (2026-10-12)
 
 127 original, project-authored CC0 modules (`ff-*`, 71,434 triangles in total) for the rebuilt track 5 (`frostfire_run`, shown as "Frostfire Run", the finale of the first demo), modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / lofted-ring / tube builders with per-face colours and baked rock lighting: snow settles on the up-facing faces, shade tints blue in the cold half and warm in the fire, lava veins and glow faces are emissive; lettering from text curves converted to meshes; no generator scripts, no third-party geometry, no `assets/source` input). One `Surface` material, COLOR_0 only (alpha = surface code: 0 emissive, .5 metal, .625 skin, .75 paint / satin, 1 matte), origin on the ground centre, glTF +Z front, exported with `use_selection=True`, `use_active_scene=True`, `export_vertex_color='NAME'` and checked with `tools/render_audit/glb_info.py`. No `.blend` masters (safe mode forbids library writes, the GLB is the source of truth). Palette: frost (ice cyan and violet emitters, snow white, blue-grey rock, slate roofs) against fire (ember-orange and hot-yellow emitters, black basalt, iron and gold trim); none of the emissives hits the shader's amber accent code. Counts are measurements, not limits; the placement footprints are the `SIZE` table in `tools/asset_import/tracks/frostfire_run_dress.py` (measured from these GLBs).
@@ -72,7 +133,7 @@ magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). T
 | cath-tree-a / -b, cath-bush | 4.2 x 11.2 / 8.2 x 4.3 / 4.7 x 1.4 x 3.5 | 116 / 116 / 164 | trees and a shrub for the courtyard |
 | cath-bell-tower | 28.0 x 62.2 x 28.9 | 4,128 | the Bell Tower beside the gallery exit, the hero of the second half |
 | cath-viaduct-05 / -08 / -11 / -14 / -17 | 12.4 x 5 / 8 / 11 / 14 / 17 x 25.6 | 262 each | arch bays under the raised roads (one module per height; the arch span is scaled to the available height so no ring pokes through the deck) |
-| cath-ruin-wall-a / -b / -c, cath-arch-gate-a / -b | 14.6 x 12.9 / 10.9 / 13.4 x 5.9 / 37.8 x 39.3 / 32.7 x 5.0 / 10.0 | 228 each / 208 / 192 | transept ruin walls and the broken arch gates over the road |
+| cath-ruin-wall-a / -b / -c, cath-arch-gate-a / -b | 14.6 x 12.9 / 10.9 / 13.4 x 5.9 / 37.8 x 39.3 / 32.7 x 5.0 / 10.0 | 228 each / 208 / 192 | transept ruin walls and the broken arch gates over the road (the three fallen blocks of `cath-arch-gate-b` lay in the road and were cut from the model in the gameplay pass of 2026-10-12: 192 -> 156 triangles, depth 10.0 -> 5.0 m; the field race of the modern AI had wedged against them) |
 | cath-water-a / -b | 31.4 x 0.7 x 31.4 / 71.4 x 0.7 x 19.4 | 98 / 120 | water surfaces under the Ruin Gap and the Broken Gallery, the canal |
 | cath-barrier-a / -b | 0.6 x 1.5 x 4.5 | 156 / 192 | the road wall kit (two variants) |
 | cath-torch, cath-brazier, cath-banner-a, flame-nave | 1.0 x 5.3 x 1.0 / 2.7 x 5.8 x 2.6 / 3.0 x 10.4 x 0.4 / 1.2 x 2.8 x 1.1 | 240 / 286 / 86 / 214 | torch stands, braziers, a banner and the animated flame (a flicker life entry; embers and smoke through `fx.lua`) |
@@ -88,6 +149,31 @@ Composition notes: the track is dressed in layers, nave and start (arcade bays, 
 the cloister (arcade bays, gate, well, trees), the ruins (transept walls and gates, viaduct arches under raised roads, the bell tower, flooded yards, canal), the pit lane and
 the far ring. `cath-viaduct-*` was re-exported after a first version whose low-height variants let arch rings poke through the deck (found with Blender ray casts and a capture;
 fixed in the modules, not worked around in the placement). The sky is the generated `cathedral-vault` cubemap (`tools/render_audit/skyboxes.py cathedral_vault`).
+
+## Cathedral Circuit gameplay kit (2026-10-12)
+
+16 more original, project-authored CC0 modules (3,982 triangles in total) for the gameplay pass of `cathedral_of_ash` (traps, debris, world life, the barrier variants), modelled interactively through the Blender MCP in the live session like the
+rest of the kit (one scene per module, `from_pydata` meshes with per-face colours written straight to a `BYTE_COLOR` `Color` attribute, lathes for the bell and the flame, no generator scripts, no third-party geometry). One `Surface` material,
+COLOR_0 only, alpha codes as in the kit above (stone 1, iron and bronze .5, fire and glow 0, never the shader's amber accent code), origin as noted, glTF +Z is the front, exported with `use_selection=True` and `use_active_scene=True`
+(the Blender MCP safe mode forbids classes, lambdas and `driver_namespace`, so the helpers are plain functions pasted into every call). Placed by `tools/asset_import/tracks/cathedral_hazards.py` and `cathedral_dress_life.py`.
+
+| Asset | Size W x H x D (m) | Triangles | Use |
+| --- | --- | ---: | --- |
+| cath-bell-pendulum | 3.4 x 9.5 x 3.4 | 544 | the swinging bell (life entry, `timed` + `swing`): origin at the pivot axle, a 12-link iron chain, a headstock and a 12-sided bronze bell (lathe, gold bands) with its clapper; lowest point the rim, 9.4 m under the pivot |
+| cath-bell-beam | 31.2 x 15.1 x 3.6 | 628 | the stone portal over the road: two 13 m piers with pinnacles and corbels, a timber crossbeam (underside 10.0 m) with iron hooks (one with a chain stub); carries the pendulum and, without it, frames both jumps |
+| cath-rubble-ledge | 9.9 x 11.8 x 8.1 | 252 | a ruined wall behind the barrier with a corbelled gallery fragment 9.8 m up that overhangs the road; the seat a loose block hangs on |
+| cath-rubble-block | 7.2 x 3.8 x 5.9 | 132 | the falling block (life entry, `fall`): a broken chunk of cornice with satellite chunks, used at scale .75; origin at its base |
+| cath-rubble-shadow | 5.7 x 0.04 x 4.8 | 54 | the warning patch under it (life entry, `shadow`): a dark octagon with an emissive ember rim and hatch bars that grows while the hazard telegraphs |
+| cath-gargoyle-jet | 4.0 x 4.0 x 5.2 | 284 | a crouching stone beast behind the barrier, its jaw over the barrier top, glowing eyes and a pilot flame in the throat |
+| flame-jet | 1.6 x 1.6 x 1.0 | 176 | the jet (life entry, `grow`): two nested emissive lathes 1 m long, stretched to the reach of the hazard; origin at the nozzle |
+| cath-rubble-pile-a / -b | 6.3 x 2.5 x 4.7 / 7.8 x 2.6 x 3.5 | 108 / 120 | static debris heaps (obstacles with a collision box), -b with broken roof beams |
+| cath-fallen-column | 10.5 x 2.3 x 3.7 | 264 | a colonnade column of three drums and a capital lying across the shoulder (obstacle) |
+| cath-pew-wreck | 5.9 x 2.0 x 5.2 | 180 | toppled pews and planks (obstacle) |
+| cath-lantern-hang | 1.0 x 3.0 x 0.9 | 212 | an iron lantern with a lit core on a chain; origin at the hanging point, life entry (`sweep`) |
+| cath-bat-flock | 16.2 x 3.4 x 16.2 | 420 | seven bats on a ring of 6-9.5 m radius, each flying along the ring; life entry (`rotate`), thinned by the quality tier like the other deco |
+| cath-barrier-stone / -rail / -heavy | 0.6 x 1.5 x 4.5 | 252 / 168 / 188 | the barrier variants (same module frame as `cath-barrier-a`): a coursed stone parapet with blind lancets and a gold cat-eye line, a stone kerb with iron posts and two rails for the raised roads, a jersey-profile racing barrier with gold hazard blocks and amber lamps for the danger zones |
+
+The bell toll (`mw_bell_toll`) is not a model: it is synthesized by `tools/audio_pipeline/bell.py` (eight inharmonic partials with their own decay times, a beating prime and a strike transient, recipe in `assets/audio/recipes.json`).
 
 ## Rendering 2.0: Main Stage with the Skull Titan (2026-10-10)
 

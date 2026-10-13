@@ -15,10 +15,13 @@ import math
 from layout_path import Path
 from pit_data import merge
 
+# The shape of the lane is bound by the anti-shortcut rule of tools/validation/pitlane.py (the lane must be at least 110 % as long as the racing line it replaces): a shallower swing than this
+# one (it was tried: 30 degrees on 75 m, 1.05) would make the pit lane a shortcut. What is gentle instead: the mouth is a long widening of the road (eight nodes, 9 m either side of the line
+# narrowing to 4.8 m, so the lane begins as a second lane) and the lane merges back over 80 m on a 50 m radius (it was 74 m on 45 m; the lane ends two nodes behind the gate 3, ratio 1.12: a longer merge moved its end onto the gate and the lane no longer credited it).
 PIT = dict(id='forge_pit', entry_before=70.0, lane=8.0, offset=44.0, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=30.0, angle=58.0,
-           bays=12, pitch=10.0, first_bay=-46.0, merge_gap=8.0, merge_extent=74.0, merge_radius=45.0, merge_lateral=-4.0,
-           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True)
+           bays=12, pitch=10.0, first_bay=-46.0, merge_gap=8.0, merge_extent=80.0, merge_radius=50.0, merge_lateral=-4.0,
+           flare=(9.0, 8.4, 7.8, 7.2, 6.6, 6.0, 5.4, 4.8), min_ratio=1.1, markers_extended=True)
 SPEEDS = dict(entry=19.0, lane=14.0, bay=11.0, merge=15.0, exit=21.0)
 STEP = 4.0
 

@@ -424,6 +424,15 @@ What a finished track should reach, measured on this circuit:
 - **Method.** Generator rules with clearance checks, never hand coordinates; re-run `layout.py` and the full asset build after every change; judge
   the chase camera, not the editor viewport; measure before reducing anything.
 
+## Final polish (2026-10-12)
+
+The freeze above was lifted for the final pass over all five tracks ([../final-track-polish.md](../final-track-polish.md)); the layout, gates, routes, hazards and pace are untouched (`record_layout` stays 5, `lap-probe`
+numbers unchanged). What changed: the Festival Service Lane floor is painted in the racing asphalt (no seam at the mouth), **road wear** (tyre marks in the bends, repair patches, stains, cracks, dirt and gravel; none on the
+guitar neck, which the look paints as a fretboard), the headstock **crest towers** are scale 1.0 and stand on the shoulder with **collision** (like the 12 bridge masts, the 5 press frames and the monolith torch: the
+ghost-object pass), the Backstage hall gear keeps off the main road. The 12-kart AI field found a real, pre-existing fault (16 recoveries): a kart that hit a Backstage Cut crate lost its route and was then steered
+at the main line through the corridor wall until the stuck rule reset it; the AI now drives out along the corridor after a failed route (`game/core/ai/special.lua`): 16 recoveries -> 0; the crates, the layout and the
+single-bot lap times are unchanged.
+
 ## Controls, handling, camera, Amplify
 
 Unchanged. See `docs/gameplay.md` and `game/core/kart/tuning.lua`.

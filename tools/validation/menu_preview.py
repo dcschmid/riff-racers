@@ -6,6 +6,8 @@
 Under xvfb: xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/menu_preview.py .cache/defold/dmengine --track razorline_riot ...
 """
 import argparse,os,subprocess,sys,time
+# QA runs never reach the speakers: OpenAL Soft is forced onto its null backend.
+os.environ.setdefault('ALSOFT_DRIVERS','null')
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];os.chdir(ROOT)
 p=argparse.ArgumentParser()

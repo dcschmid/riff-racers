@@ -180,8 +180,8 @@ def features(ctx):
                      # generic route deck / ramp surfaces under the Catwalk Cut kit: dark steel, hot orange hazard edges, yellow centre mark
                      bridge_deck=[.13, .14, .18], bridge_edge=[1.0, .34, .06], bridge_center=[.55, .42, .10], bridge_post=[.20, .20, .25],
                      ramp_deck=[.10, .11, .14], ramp_edge=[1.0, .45, .08], ramp_mark=[.95, .78, .30],
-                     # the pit lane floor (circuit_features.pit_lane): darker service asphalt, warm concrete apron, hazard orange edges, painted white / yellow lines
-                     pit_asphalt=[.15, .16, .20], pit_apron=[.30, .27, .24], pit_edge=[1.0, .46, .08], pit_line=[.90, .90, .92], pit_box=[.95, .78, .30]))
+                     # the pit lane (circuit_features.pit_lane) is the racing asphalt; apron, hazard orange edges and painted white / yellow lines have their own colours
+                     pit_apron=[.30, .27, .24], pit_edge=[1.0, .46, .08], pit_line=[.90, .90, .92], pit_box=[.95, .78, .30]))
 
 
 from tracks.razorline_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

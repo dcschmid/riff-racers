@@ -222,6 +222,60 @@ for _,kind in ipairs({'gap_landing','bell_landing','cloister_mid','gallery_mid',
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
 end
 
+-- The traps (cathedral_hazards.py): two rockfalls in the north transept, a pair of gargoyle jets in the south transept and the bell pendulum after the Ruin Gap. Few, spread over the lap,
+-- clear of every gate and every respawn, and each on the beat grid of the music (a whole number of beats of 74 BPM).
+do
+    local hazards,kinds=track.timed_hazards,{}
+    check(#hazards==5,'five hazards, not a trap course ('..#hazards..')')
+    for _,h in ipairs(hazards) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
+    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1,'two rockfalls, two gargoyle jets, one pendulum')
+    local beat=60/world.music.bpm
+    for _,h in ipairs(hazards) do
+        local cycles=h.period/beat
+        check(math.abs(cycles-math.floor(cycles+.5))<.02,h.id..' cycles on the beat grid ('..string.format('%.2f',cycles)..' beats)')
+        check(((h.offset or 0)/beat)%1<.02 or ((h.offset or 0)/beat)%1>.98,h.id..' starts on a beat')
+        for _,g in ipairs(track.checkpoints) do check(math.abs(g.node-h.node)>=2,h.id..' is not on a gate') end
+        for _,r in ipairs(track.respawns) do check(math.abs(r.node-h.node)>=2,h.id..' has no respawn in its footprint') end
+        local telegraph=h.kind=='swing' and 99 or h.telegraph
+        check(telegraph>=1.0,h.id..' warns at least one second ahead')
+    end
+    local sections={}
+    for _,h in ipairs(hazards) do local z=track.art_zones[1]; for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then z=zone end end; sections[z.id]=true end
+    check(sections.north_transept and sections.south_transept and sections.bell_tower and not sections.grand_apse and not sections.final_nave,'the traps sit in the transepts and the bell tower, not in the apse or the finale')
+end
+
+-- The stone ramps have solid cheeks inside the plank edges: a driver that does not take a ramp is moved to the free strip beside the planks (nav.ramp_lane), from well before it,
+-- and a driver far from every ramp keeps its lane. The calibration lane of driver 1 (-1.3) used to run along the inner edge of the Ruin Gap plank and stop dead on its cheek.
+do
+    local nav=require 'game.core.ai.navigation'
+    check(track.palette and track.palette.masonry,'the Cathedral is a masonry track (its ramps have cheeks)')
+    for _,pair in ipairs({{'gap_normal','gap_risk'},{'bell_normal','bell_risk'}}) do
+        local a,b=ramp(pair[1]),ramp(pair[2])
+        local node=a.node
+        local function blocked(lane,margin)
+            for _,r in ipairs({a,b}) do if lane>r.offset-r.width/2-margin and lane<r.offset+r.width/2+margin then return true end end
+            return false
+        end
+        for _,before in ipairs({0,1,2,3,5}) do                  -- nodes before the ramp centre (6 m each): the lane is fully corrected for the last 20 m, blended before
+            local at=node-before
+            for lane=-9,9,.5 do
+                local moved=nav.ramp_lane(track,at,lane)
+                if before<=3 then check(not blocked(moved,.85+.2),pair[1]..': lane '..lane..' becomes '..string.format('%.2f',moved)..', clear of both planks') end
+                check(math.abs(moved-lane)<=14,'the correction moves a lane by at most the width of the ramps')
+            end
+        end
+        check(nav.ramp_lane(track,node-(pair[1]=='bell_normal' and 9 or 30),-1.3)==-1.3,pair[1]..': far from the ramp the lane is untouched')
+        -- the legacy calibration driver (take): a lane already on the safe plank drives to the middle of it; a lane in the strip or on the risk plank's side is unchanged or moved clear
+        local on_plank=a.offset+(a.offset<0 and 3.7 or -3.7)
+        check(math.abs(nav.ramp_lane(track,node-1,on_plank,true)-a.offset)<.01,pair[1]..': a lane on the safe plank drives to its middle')
+        local low,high=a,b; if b.offset<a.offset then low,high=b,a end
+        local mid=(low.offset+low.width/2+high.offset-high.width/2)/2          -- the middle of the strip between the inner plank edges
+        check(math.abs(nav.ramp_lane(track,node-1,mid,true)-mid)<.01,pair[1]..': the strip between the planks is a free lane')
+        local strip_lane=nav.ramp_lane(track,node-3,-1.3)
+        check(math.abs(strip_lane)<=track.points[node].width/2,pair[1]..': the strip lane is on the road')
+    end
+end
+
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
 local result=harness.run({world=world,track=track,laps=2,max_time=320})
 check(result.finished,'the baseline bot finishes two laps')

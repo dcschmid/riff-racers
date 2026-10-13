@@ -267,6 +267,7 @@ def find_crossings(nodes, shoulder):
 
 track_skipped = {}
 track_skips = {}
+track_ghosts = {}
 
 
 def assemble(track_id):
@@ -322,6 +323,8 @@ def assemble(track_id):
     if getattr(spec, 'SKYLINE', False):
         track['skyline_compounds'] = skyline(placer, track, nodes, getattr(spec, 'SKYLINE_COUNT', 16))
     track['landmarks'] = track['landmarks'] + placer.items
+    import ghost_colliders
+    track_ghosts[track_id] = ghost_colliders.add(track)         # solid props that stand where a kart can drive get their collision (see ghost_colliders.py)
     track_skipped[track_id] = placer.skipped
     track_skips[track_id] = dict(placer.skips)
     if getattr(spec, 'DISTANT_RIGS', False):
@@ -331,6 +334,8 @@ def assemble(track_id):
     kit = {name: f'{KIT_DIR}{name}.glb' for name in (*BASE_KIT, *getattr(spec, 'KIT', ()))}
     for base, variant in zip(BASE_KIT, getattr(spec, 'BARRIER_KIT', ())):    # per-track barrier look
         kit[base] = f'{KIT_DIR}{variant}.glb'
+    for style, variant in getattr(spec, 'BARRIER_STYLES', {}).items():      # barrier variants a track may use per stretch (track['barrier_zones'])
+        kit['barrier-' + style] = f'{KIT_DIR}{variant}.glb'
     track['visual_kit'] = kit
     used = {i['asset'] for i in track['landmarks'] if i.get('asset')} | set(kit.values())
     paths = track_paths.for_id(track_id)

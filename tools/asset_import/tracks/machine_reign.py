@@ -13,6 +13,7 @@ import math
 from layout_path import Path as Line
 import pit_data
 from tracks import machine_reign_cuts as cuts
+from tracks import machine_reign_hazards as traps
 from tracks import machine_reign_pit
 
 META = dict(id='machine_reign', world_id='metal', laps=3, max_grid_size=12, width=20, shoulder=4)
@@ -157,8 +158,11 @@ def features(ctx):
     tunnel = cuts.tunnel(ctx)
     ramps += cuts.bridge_ramps(bridge)
     pit = pit_data.build(ctx, machine_reign_pit)       # the service lane beside the start straight (data only) and the spans of the gates it crosses
+    hazards = traps.hazards(ctx)                       # a lightning arc, two rockfalls, two steam vents and the pair of hammers (see machine_reign_hazards.py)
     return dict(
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[bridge, furnace, tunnel], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
+        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
+        corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         music_triggers=[dict(id='climb_marker', node=m['start_end'], event='lightning_climb_start'), dict(id='forge_marker', node=m['furnace_entry'] - 8, event='forge_approach')],
         extra_respawns={'bridge_landing': ctx.node_after(m['bridge_exit'], 4), 'furnace_mid': (m['furnace_entry'] + m['furnace_exit']) // 2,
                         'hammer_landing': hammer + 9, 'tunnel_mid': (m['tunnel_entry'] + m['tunnel_exit']) // 2,
@@ -167,10 +171,16 @@ def features(ctx):
         palette=dict(asphalt=[.20, .21, .25], curb_a=[1.0, .46, .12], curb_b=[.80, .84, .92], ground=[.10, .10, .13],
                      deck=[.15, .16, .20], dash=[.88, .82, .62], pier=[.24, .26, .31], fascia=[.14, .15, .19],
                      # route deck / ramp surfaces: wet steel plate with orange hazard edges and a pale centre mark
-                     bridge_deck=[.17, .19, .24], bridge_edge=[1.0, .50, .14], bridge_center=[.86, .84, .72], bridge_post=[.28, .30, .36],
+                     bridge_deck=[.17, .19, .24], bridge_edge=[1.0, .74, .12], bridge_center=[.86, .84, .72], bridge_post=[.28, .30, .36],
                      ramp_deck=[.15, .17, .22], ramp_edge=[1.0, .52, .16], ramp_mark=[.92, .86, .66],
+                     # steel architecture (tools/blender/circuit_masonry.py, 'steel'): the colour language of the track. Yellow: a shortcut or a warning; red-orange: danger (hazards, the risky ramp);
+                     # blue: the safe, technical route. The routes, ramps, approaches and hazard footprints are built from these.
+                     masonry='steel', kerb_a=[.95, .74, .10], kerb_b=[.07, .07, .08], corridor_floor=[.17, .18, .22], corridor_sill=[.36, .38, .45], corridor_seam=[.09, .10, .13],
+                     route_mark=[.95, .74, .10], route_glow=[1.0, .74, .12], plate_bolt=[.52, .54, .60], plate_light=[.36, .38, .45], approach=[.24, .26, .32],
+                     ramp_body=[.17, .19, .24], ramp_safe=[.22, .58, 1.0], ramp_risk=[1.0, .26, .07], ramp_edge_normal=[.22, .58, 1.0], ramp_edge_risk=[1.0, .30, .08],
+                     hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09],
                      # the pit lane floor: darker service concrete, grey apron, orange edges, painted white / yellow lines
-                     pit_asphalt=[.17, .18, .22], pit_apron=[.30, .31, .35], pit_edge=[1.0, .48, .14], pit_line=[.90, .91, .96], pit_box=[.96, .76, .26]))
+                     pit_apron=[.30, .31, .35], pit_edge=[1.0, .48, .14], pit_line=[.90, .91, .96], pit_box=[.96, .76, .26]))
 
 
 from tracks.machine_reign_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

@@ -8,6 +8,8 @@ iteration costs about one lap section instead of three complete laps.
       --label benchmark [--showcase] [--config racing.surface_detail=0]
 """
 import argparse, json, os, subprocess, sys, time
+# QA runs never reach the speakers: OpenAL Soft is forced onto its null backend.
+os.environ.setdefault('ALSOFT_DRIVERS','null')
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser()

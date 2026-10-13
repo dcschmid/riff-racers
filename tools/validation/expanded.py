@@ -5,7 +5,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 
 
-HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press')
+HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst')
+BURST_CUES = (None, 'steam', 'arc')
 ROUTE_KINDS = ('bridge', 'corridor', 'drop')
 PAD_KINDS = (None, 'boost', 'fire')
 MAX_GRADE = .12
@@ -37,9 +38,48 @@ def hazard_phase(h, t):
 
 def hazard_extent(h, t):
     e = hazard_phase(h, t)
-    if h.get('kind') == 'press':
+    if h.get('kind') in ('press', 'burst'):
         return h['reach'] if e >= h.get('solid', .7) else 0.0
     return e * h['reach'] if e > h.get('creep', 0) / h['reach'] + .02 else 0.0
+
+
+def swing_state(h, t):
+    """Python twin of gimmicks.swing_state: (metres along the road from the pivot line, rim height above the road)."""
+    angle = h['amplitude'] * math.sin((t - h.get('offset', 0)) / h['period'] * math.tau)
+    return h['arm'] * math.sin(angle), h['pivot'] - h['arm'] * math.cos(angle) - h['drop']
+
+
+def check_swing(h, track, points, count, need):
+    """A pendulum: swings for ever, so fairness is geometric: only the middle of the arc is low, a free lane remains, and every cycle has a window to pass."""
+    name = h.get('id')
+    keys = ('period', 'amplitude', 'arm', 'pivot', 'drop', 'radius', 'reach', 'length')
+    need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in keys) and isinstance(h.get('lateral'), (int, float)), f'{name}: invalid swing data')
+    if not all(isinstance(h.get(k), (int, float)) for k in keys):
+        return
+    need(h['period'] >= 2.4, f'{name}: a pendulum needs a period of at least 2.4 s (a kart must be able to read it)')
+    need(math.radians(20) <= h['amplitude'] <= math.radians(60), f'{name}: swing amplitude outside 20-60 degrees')
+    clear = h.get('clear', 1.4)
+    low = sum(1 for k in range(400) if swing_state(h, h['period'] * k / 400)[1] < clear) / 400
+    need(.1 <= low <= .5, f'{name}: the bell hangs low {low * 100:.0f} % of the time (design range 10-50 %)')
+    need(swing_state(h, h.get('offset', 0))[1] < clear, f'{name}: the lowest point of the arc must be below the kart clearance ({clear} m) or the bell is decoration')
+    # the longest span the bell stays above the kart clearance must let a kart through: arc length of the low zone plus kart and bell, at 18 m/s
+    ts = [h['period'] * k / 800 for k in range(800)]
+    run = best = 0
+    for t in ts + ts:
+        run = run + 1 if swing_state(h, t)[1] >= clear else 0
+        best = max(best, run)
+    window = best * h['period'] / 800
+    zone = 2 * h['arm'] * math.sin(math.acos(max(-1, min(1, (h['pivot'] - h['drop'] - clear) / h['arm'])))) + 2 * h['radius'] + 1.7
+    need(window >= .55 and zone / 18 <= window + .6, f'{name}: safe window {window:.2f} s is too short for a {zone:.1f} m danger zone')
+    if 1 <= h.get('node', 0) <= count:
+        p = points[h['node'] - 1]
+        width = p.get('width', track['width'])
+        wall = width / 2 + p.get('shoulder', track['shoulder']) - .25
+        inner = wall - (abs(h['lateral']) - h['radius'])               # metres from the wall to the inner edge of the bell's lane
+        need(abs(h['reach'] - inner) < .6, f'{name}: reach {h["reach"]} does not match the bell lane (inner edge {inner:.1f} m from the wall)')
+        free = width - max(0, h['reach'] - (wall - width / 2)) - 0
+        need(free >= 4.4, f'{name}: the bell lane leaves only {free:.1f} m free (need >= 4.4 m)')
+        need(h['lateral'] * h['side'] > 0 and abs(h['lateral']) + h['radius'] <= wall, f'{name}: the bell must hang over its own side of the road, inside the wall')
 
 
 def lap_length(points):
@@ -74,6 +114,10 @@ def check(track, collider_count=None):
     for h in track.get('timed_hazards', []):
         name = h.get('id'); need(bool(name) and name not in ids, 'duplicate/missing hazard id'); ids.add(name)
         need(isinstance(h.get('node'), int) and 1 <= h.get('node', 0) <= count and h.get('side') in (-1, 1), f'{name}: invalid hazard node/side')
+        need(h.get('penalty') is None or (isinstance(h['penalty'], (int, float)) and .3 <= h['penalty'] <= 1), f'{name}: invalid hit penalty (a speed factor of .3-1)')
+        if h.get('kind') == 'swing':
+            check_swing(h, track, points, count, need)
+            continue
         parts = ('telegraph', 'strike', 'extended', 'retract')
         need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts + ('period', 'reach', 'length')), f'{name}: invalid hazard timing')
         if all(isinstance(h.get(k), (int, float)) for k in parts + ('period',)):
@@ -81,6 +125,15 @@ def check(track, collider_count=None):
             need(h['telegraph'] >= .6, f'{name}: hazard needs a telegraph of at least 0.6 s')
         need(h.get('kind') in HAZARD_KINDS, f'{name}: unknown hazard kind')
         need(isinstance(h.get('solid', .7), (int, float)) and .5 <= h.get('solid', .7) <= .98, f'{name}: invalid press solid threshold')
+        if h.get('kind') == 'burst':
+            # a burst is not solid, so its fairness is about time: a long telegraph, a short live window, a real pause, a cost that is a speed loss and never a stop
+            need(h.get('cue') in BURST_CUES, f'{name}: unknown burst cue')
+            need(isinstance(h.get('penalty'), (int, float)) and isinstance(h.get('push', 0), (int, float)) and 0 <= h.get('push', 0) <= 6, f'{name}: a burst needs a penalty and a push of 0-6 m/s')
+            if all(isinstance(h.get(k), (int, float)) for k in parts + ('period', 'reach')) and h['reach'] > 0 and h['strike'] > 0 and h['retract'] > 0:
+                live = [t / 50 for t in range(int(h['period'] * 50)) if hazard_extent(h, t / 50 + h.get('offset', 0)) > 0]
+                need(.6 <= len(live) / 50 <= 2.0, f'{name}: a burst is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
+                need(h['telegraph'] >= 1.0, f'{name}: a burst needs a telegraph of at least 1.0 s (a kart at 25 m/s reads a lamp 25 m ahead)')
+                need(h['period'] - len(live) / 50 - h['telegraph'] >= 1.2, f'{name}: a burst needs at least 1.2 s of quiet per cycle')
         if 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
             p = points[h['node'] - 1]
             width = p.get('width', track['width'])
@@ -173,6 +226,11 @@ def check(track, collider_count=None):
     if track.get('chunks'):
         need(sorted(covered) == list(range(1, count + 1)), 'visual chunks must cover the lap exactly once')
         need(len({c['id'] for c in track['chunks']}) == len(track['chunks']), 'duplicate chunk id')
+    for zone in track.get('barrier_zones', []):                    # barrier variants by stretch (a track opts in with a `barrier-<style>` entry of its visual kit)
+        span = zone.get('nodes')
+        need(isinstance(span, list) and len(span) == 2 and 1 <= span[0] <= span[1] <= count, f'invalid barrier zone span {span}')
+        need('barrier-' + str(zone.get('style')) in track.get('visual_kit', {}), f'barrier zone style {zone.get("style")} is not in the visual kit')
+    need('corner_miter' not in track or isinstance(track['corner_miter'], bool), 'corner_miter must be a boolean')
     if collider_count is not None:
         need(collider_count <= 1400, f'{collider_count} colliders exceed the 1400 budget (engine cap 1536)')
     for zone in track.get('art_zones', []):

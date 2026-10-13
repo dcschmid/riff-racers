@@ -4,20 +4,20 @@
     "triangles": 316012
   },
   "c02_arena": {
-    "objects": 119,
-    "triangles": 86010
+    "objects": 163,
+    "triangles": 86538
   },
   "c03_canyon": {
-    "objects": 133,
-    "triangles": 99452
+    "objects": 227,
+    "triangles": 100580
   },
   "c04_canyon": {
-    "objects": 193,
-    "triangles": 164792
+    "objects": 264,
+    "triangles": 165644
   },
   "c05_canyon": {
-    "objects": 166,
-    "triangles": 74440
+    "objects": 210,
+    "triangles": 74968
   },
   "c06_guitar": {
     "objects": 181,
@@ -36,20 +36,20 @@
     "triangles": 36869
   },
   "c10_forge": {
-    "objects": 150,
-    "triangles": 50678
+    "objects": 184,
+    "triangles": 51086
   },
   "c11_backstage": {
-    "objects": 218,
-    "triangles": 56916
+    "objects": 240,
+    "triangles": 56084
   },
   "c12_backstage": {
-    "objects": 200,
-    "triangles": 62016
+    "objects": 267,
+    "triangles": 62276
   },
   "c13_jump": {
-    "objects": 154,
-    "triangles": 37700
+    "objects": 160,
+    "triangles": 37772
   },
   "c14_jump": {
     "objects": 101,

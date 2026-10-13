@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/crowd-tf-a.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

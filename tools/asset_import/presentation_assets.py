@@ -45,7 +45,7 @@ def artifacts(root=ROOT):
     if roster.exists(): result['game/content/racers.lua']='-- Generated from racers.json.\nreturn '+lua(json.loads(roster.read_text()))+'\n'
     base='components { id: "camera_factory" component: "/game/main/camera.factory" }\ncomponents { id: "animation_pivot_factory" component: "/game/core/environment/pivot.factory" }\ncomponents { id: "bootstrap" component: "/game/main/bootstrap.script" }\ncomponents { id: "kart_factory" component: "/game/main/kart.factory" }\ncomponents { id: "hud" component: "/game/ui/hud.gui" }\ncomponents { id: "music" component: "/game/main/music.sound" }\ncomponents { id: "spark_factory" component: "/game/core/feedback/spark.factory" }\n'
     # Rendering 2.0 particle effects (embers, smoke, sparks): hand-authored particlefx, spawned by game/core/environment/fx.lua.
-    base+=''.join('components { id: "fx_'+name+'" component: "/game/content/fx/'+name+'.factory" }\n' for name in ('embers','smoke','sparks','rain','snow'))
+    base+=''.join('components { id: "fx_'+name+'" component: "/game/content/fx/'+name+'.factory" }\n' for name in ('embers','smoke','sparks','rain','snow','dust'))
     import sys
     sys.path.insert(0,str(ROOT/'tools'))
     from audio_pipeline import content as audio_content
@@ -106,5 +106,5 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
         if c:
             need(c.get('type') in ('rotate','oscillate','pulse','blink','scroll','sweep','timed','flicker'),'unknown motion type')
             need(c.get('axis','y') in ('x','y','z'),'invalid animation axis')
-            need(all(isinstance(v,(int,float)) and math.isfinite(v) for k,v in c.items() if k not in ('type','axis','bpm_sync','hazard','lane','lamp','fixed')),'invalid motion numeric parameter')
+            need(all(isinstance(v,(int,float)) and math.isfinite(v) for k,v in c.items() if k not in ('type','axis','bpm_sync','hazard','lane','lamp','fixed','swing','fall','shadow','grow')),'invalid motion numeric parameter')
     return errors

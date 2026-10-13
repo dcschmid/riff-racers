@@ -208,3 +208,59 @@ the expert `lap-probe` profile completes that cut 3/3 and the Lua tests cover it
 * The road shows faint blotches from the shader's detail noise at close range; the sky clouds are stepped.
 * The grid / stands crowd and the stained-glass variety could take another art pass; the statue and the wall bays are single modules.
 * Menu preview `assets/processed/ui/cathedral-of-ash.png` is an Xvfb capture (software rendering): re-shoot it on a GPU if the art changes.
+
+## 12. Outcome (2026-10-12): the gameplay, collision and world-life pass
+
+The brief of this pass: do not rebuild the track, drive it, find what is not solid, not fair or not alive, and fix it section by section. The track page has the result by theme
+([worlds/cathedral-of-ash.md](worlds/cathedral-of-ash.md), "Gameplay, collision and world-life pass"); this section has what the next person needs: where everything lives, what the pass found, what it cost, and what is still open.
+
+### Where it lives
+
+| Concern | Files |
+| --- | --- |
+| Collision audit (static) | `tools/asset_import/collision_audit.py` (wall gaps, road holes, ghost solids), `tests/test_collision_audit.py` (8 tests, includes a mutation check that the audit finds the old defects) |
+| Collision probe (real engine) | `./tools/defold collision-probe --track cathedral_of_ash`: `game/main/collision_probe.lua`, `tools/validation/collision_probe.py` (249 trials: barrier, props, ramp cheeks, jumps, a kart driven badly on purpose); `racing.physics_debug=1` and the `review_clock` freeze in `game/main/review.lua` |
+| Corner mitre, deck-only slabs, ramp cheeks | `tools/asset_import/track_geometry.py` (`corner_miter` is **opt-in** per track, `collision_slabs`, `mitre`, `ramp_supports`, `clear_route_spot`), `generate.py` (the `rampbody` group), `ghost_colliders.py` (`OBSTACLE`, `SOLID`) |
+| Traps | `tools/asset_import/tracks/cathedral_hazards.py` (sites, parameters, hardware, debris), `game/core/track/gimmicks.lua` (`swing`, `stage`, `penalty` once per episode), `game/core/environment/life.lua` (`swing`, `fall`, `shadow`, `grow` flags of `timed` entries, dust), `tools/validation/expanded.py` (fairness gate, `check_swing`), `tests/hazards.lua`, the trap block of `tests/cathedral_circuit.lua` |
+| Stone architecture | `tools/blender/circuit_masonry.py` (opt-in `palette.masonry`; hooks in `build.py`, `circuit_chunks.py`, `circuit_features.py`, `metal_props.py` for the barrier variants), `cathedral_of_ash.py` (`BARRIER_STYLES`, `barrier_zones`, palette keys) |
+| Life | `tools/asset_import/tracks/cathedral_dress_life.py` (lanterns, bats, smoke, water pulse, pit crew, jump gates, varied crowd), `cathedral_dress.py`, `game/content/fx/dust.*` |
+| Audio | `tools/audio_pipeline/bell.py` (recipe `bell_toll`; kept out of `dsp.py` so every other sound stays byte-identical), `game/core/audio/ambience.lua` (hazard cues), `game/content/audio/worlds/cathedral_of_ash.json` |
+| AI | `game/core/ai/navigation.lua` (`ramp_lane`: a driver that does not line up for a ramp keeps beside the cheeks; the legacy calibration driver takes the safe plank when it is already on it), `driver.lua` (both drivers call it), `special.lua` (on a masonry track the jump plan distance grows to 3.4 x speed; the corridor recovery is from the earlier polish pass) |
+
+### What the audit found (all fixed, numbers from `collision_audit.py` on the old data)
+
+83 gaps in the barrier (up to 1.42 m) and 217 nodes with wedge holes in the raised road, both on the outside of kinks; 4 debris landmarks and the pit-wall nose that looked solid and had no collider; fallen blocks of the arch
+gates that lay 2-9 m into the road; hollow stone bodies under the ramps; a collider count of 1433 against the 1400 budget once the mitre was in. The same defects very probably exist on the other four tracks: the mitre is opt-in, **no other track was changed** (their GLBs and colliders are
+byte-identical apart from the earlier polish pass). Running `collision_audit.py <track>` on them is the first thing to do before the next pass over a different track.
+
+### Traps that cost time (so they do not cost it again)
+
+* **A solid in the road costs the calibration drivers.** `lap-probe` and `smoke` run the *legacy* AI (`session.ai_config` without `quality`): a fixed lane per driver (driver 1 at -1.3 m), no jump planning, no avoidance of static
+  solids. The first version of the ramp cheeks sat inside the plank edge, exactly on that lane: the probe driver hit the end face of a 1 m wall at 21-25 m/s, stood still for 3 s and was recovered every lap (+4 s a lap).
+  Races with a difficulty use the modern AI (`special.think` lines up with a ramp lane), so the real game never showed it. The fix is `navigation.ramp_lane`; read the lap-probe log for `LAP_PROBE_WALL contact=` before
+  blaming the pace.
+* **A solid on the asphalt wedges the modern AI, and only a 12-kart field shows it.** `lap-probe` and `smoke` never touch a prop that is off their fixed lanes; `foundation-smoke --difficulties legendary_set --laps 3` (12 racers, modern AI)
+  did: four of twelve drivers lost 100 s a race on a box over the fallen blocks of an arch gate (the AI has no notion of static solids; its lane limit is the road width), and on every cheek end a boosted AI met at 25-35 m/s
+  because it started its 6 m lane change only 55 m before the ramp (the lane rate is 2.8 m/s: about 80 m at 35 m/s). The blocks were cut from `cath-arch-gate-b`; the jump plan distance now scales with speed. Run the field race after
+  every collider change; read `FOUNDATION_RECOVERY` and, with a temporary `wall_contact` print, the contact ids.
+* **Boxes under a ramp plank stop a riding kart**: the kart sphere (r 0.85) reaches 0.3 m lower than the ride height suggests, so any box whose top is more than about 0.3 m above the ramp surface blocks it. Solid ramp
+  bodies are therefore thin cheek walls beside (inside the edges of) the plank, never fill under it.
+* **Free strips**: cheeks make the strip between the two planks of a twin ramp 2.3 m wide for the kart centre. Do not make the planks wider or the cheeks thicker without opening the strip.
+* **Dropped colliders are measured by the validator, not the generator**: `validate.py` counts every `embedded_instances` of the collection (budget 1400, engine cap 1536). Raised runs use deck-only collision slabs; the budget
+  is the owner's decision, not a knob.
+* **Stuck-recovery distorts probes**: a trial that counts distance after a stuck recovery measures the teleport. `collision_probe` counts only up to the first recovery.
+* **Builds must not overlap**: two `bob` builds at once fail with `HashMap$Node cannot be cast to TreeNode` or a permission error on `dmengine`; rerun. A full Cathedral chunk build killed half-way leaves
+  chunk GLBs from two layouts: always finish it. `pkill` with a broad pattern kills the shell that runs it; kill by pid.
+* **Blender MCP safe mode** rejects class definitions, lambdas and `bpy.app.driver_namespace`: plain functions, resend the helper library on every call. Export with `use_selection`, `use_active_scene`, `export_vertex_color='NAME'`.
+* **A file with uncommitted work from an earlier pass must never be reverted with `git checkout`** (`special.lua` carried the corridor recovery of the polish pass): edit the debug lines out instead.
+
+### Checks that were run on the final tree
+
+See `docs/verification.md`, "Cathedral Circuit gameplay pass". Not run: a human lap, a gamepad, a GPU frame time.
+
+### Open items
+
+* The collapsing passage, a tower clock, crowd cheering when a kart is close and gore hatching on the shortcuts were optional in the brief and are **not built**.
+* The twin ramps leave 2.3 m of centre line between the cheeks; a human should judge whether that is fair.
+* Only the Cathedral has the audit and the mitre; the other tracks were not audited.
+* Bell, rubble and jet sounds were verified as events and asset checksums, not by ear.

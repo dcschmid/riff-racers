@@ -1,10 +1,23 @@
 """THE THREE SET PIECES: the BROKEN BRIDGE (side trusses on the intact deck, two broken ends, piers, a lava lake in the gorge), THE HAMMER (the RISK / SAFE gantry before the twin ramps and the
 trestles under the plateau) and the MAINTENANCE TUNNEL (the entrance portal and the roofed gallery of segments). Everything is placed from the chord frames of the routes."""
 import math
+from track_geometry import main_distance
 from tracks import machine_reign_cuts as cuts
 from tracks.machine_reign_dress import stations
 
 PIER_H = 22.05
+
+
+def clear_station(P, ctx, s, reach=4.8):
+    """First chord distance at or after `s` where all posts of a side truss (3.9 m either side of the chord, 6 m either end) stand `reach` m clear of the main road: the loop bulges away from the
+    chord, but near the fork the first truss used to stand on the shoulder of the road."""
+    while s < 60.0:
+        x, z, h = cuts.frame(ctx, 'bridge_entry', 'bridge_exit', s, 0.0)
+        posts = [(x + math.sin(h) * a + math.cos(h) * b, z + math.cos(h) * a - math.sin(h) * b) for a in (-6.0, 0.0, 6.0) for b in (-3.9, 3.9)]
+        if all(main_distance(P.track, px, pz) >= reach for px, pz in posts):
+            return s
+        s += 1.0
+    return s
 
 
 def bridge(P, ctx):
@@ -16,9 +29,9 @@ def bridge(P, ctx):
 
     def y(s):
         return base + cuts.deck_y(ctx, s)
-    for s in (41.0, 99.0):
+    for s in (clear_station(P, ctx, 41.0), 99.0):
         x, z, h = f(s)
-        P.put('bridge_truss', 'tf-bridge-truss', x, z, h, y(min(s, 90.0)) if s < 90 else y(94.0), spans=True)
+        P.put('bridge_truss', 'tf-bridge-truss', x, z, h, y(min(s, 90.0)) if s < 90 else y(94.0), [1.12, 1.0, 1.0], spans=True)      # x 1.12: the posts stand 0.35 m clear of the deck edge
     x, z, h = f(56.0)
     P.put('bridge_lip', 'tf-bridge-broken-b', x, z, h, y(56.0), spans=True)         # the tip reaches into the gap
     x, z, h = f(86.0)

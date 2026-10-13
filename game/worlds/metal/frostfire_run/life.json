@@ -10,6 +10,901 @@
   "yaw": 0
  },
  {
+  "id": "crowd_1",
+  "asset": "crowd-ff-b",
+  "position": [
+   304.332,
+   7.0,
+   277.305
+  ],
+  "yaw": 1.4224,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.82,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "crowd_2",
+  "asset": "crowd-ff-a",
+  "position": [
+   343.101,
+   7.0,
+   283.099
+  ],
+  "yaw": 4.564,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.86,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.371
+  }
+ },
+ {
+  "id": "crowd_3",
+  "asset": "crowd-ff-b",
+  "position": [
+   361.886,
+   4.0,
+   55.826
+  ],
+  "yaw": 4.6426,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.742
+  }
+ },
+ {
+  "id": "crowd_4",
+  "asset": "crowd-ff-a",
+  "position": [
+   363.142,
+   4.0,
+   37.87
+  ],
+  "yaw": 4.6426,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.94,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.113
+  }
+ },
+ {
+  "id": "crowd_5",
+  "asset": "crowd-ff-b",
+  "position": [
+   382.979,
+   6.0,
+   -147.672
+  ],
+  "yaw": -1.5284,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.98,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.484
+  }
+ },
+ {
+  "id": "crowd_6",
+  "asset": "crowd-ff-b",
+  "position": [
+   358.839,
+   6.0,
+   -419.545
+  ],
+  "yaw": 1.501,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.82,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.855
+  }
+ },
+ {
+  "id": "crowd_7",
+  "asset": "crowd-ff-a",
+  "position": [
+   391.958,
+   6.0,
+   -417.229
+  ],
+  "yaw": 4.6426,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.86,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.226
+  }
+ },
+ {
+  "id": "crowd_8",
+  "asset": "crowd-ff-a",
+  "position": [
+   273.803,
+   13.0,
+   -473.522
+  ],
+  "yaw": -3.5212,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.597
+  }
+ },
+ {
+  "id": "crowd_9",
+  "asset": "crowd-ff-b",
+  "position": [
+   6.018,
+   27.0,
+   -547.325
+  ],
+  "yaw": -1.6057,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.94,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.968
+  }
+ },
+ {
+  "id": "crowd_10",
+  "asset": "crowd-ff-a",
+  "position": [
+   -35.157,
+   27.0,
+   -548.763
+  ],
+  "yaw": 1.5359,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.98,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.339
+  }
+ },
+ {
+  "id": "crowd_11",
+  "asset": "crowd-ff-b",
+  "position": [
+   -37.739,
+   26.234,
+   -474.808
+  ],
+  "yaw": 1.5359,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.82,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.71
+  }
+ },
+ {
+  "id": "crowd_12",
+  "asset": "crowd-ff-b",
+  "position": [
+   57.065,
+   1.211,
+   -319.016
+  ],
+  "yaw": -1.7802,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.86,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.081
+  }
+ },
+ {
+  "id": "crowd_13",
+  "asset": "crowd-ff-a",
+  "position": [
+   18.722,
+   1.211,
+   -327.167
+  ],
+  "yaw": 1.3614,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.452
+  }
+ },
+ {
+  "id": "crowd_14",
+  "asset": "crowd-ff-b",
+  "position": [
+   -19.6,
+   0.0,
+   -218.0
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.94,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.823
+  }
+ },
+ {
+  "id": "flag_0",
+  "asset": "ff-flag-a",
+  "position": [
+   17.0,
+   0.0,
+   35.875
+  ],
+  "yaw": 0.0,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.6,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "flag_1",
+  "asset": "ff-flag-a",
+  "position": [
+   -17.0,
+   0.0,
+   83.875
+  ],
+  "yaw": 3.1416,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.69,
+   "phase": 0.233
+  }
+ },
+ {
+  "id": "flag_2",
+  "asset": "ff-flag-b",
+  "position": [
+   17.0,
+   0.0,
+   131.875
+  ],
+  "yaw": 0.0,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.78,
+   "phase": 0.466
+  }
+ },
+ {
+  "id": "flag_3",
+  "asset": "ff-flag-b",
+  "position": [
+   -2.486,
+   0.827,
+   246.359
+  ],
+  "yaw": 3.6816,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.87,
+   "phase": 0.699
+  }
+ },
+ {
+  "id": "flag_4",
+  "asset": "ff-flag-a",
+  "position": [
+   61.646,
+   1.828,
+   263.542
+  ],
+  "yaw": 1.129,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.6,
+   "phase": 0.932
+  }
+ },
+ {
+  "id": "flag_5",
+  "asset": "ff-flag-a",
+  "position": [
+   112.611,
+   2.828,
+   307.0
+  ],
+  "yaw": 4.7124,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.69,
+   "phase": 0.165
+  }
+ },
+ {
+  "id": "flag_6",
+  "asset": "ff-flag-b",
+  "position": [
+   178.537,
+   3.828,
+   281.838
+  ],
+  "yaw": 1.1868,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.78,
+   "phase": 0.398
+  }
+ },
+ {
+  "id": "flag_7",
+  "asset": "ff-flag-b",
+  "position": [
+   224.081,
+   4.828,
+   337.166
+  ],
+  "yaw": 4.5117,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.87,
+   "phase": 0.631
+  }
+ },
+ {
+  "id": "flag_8",
+  "asset": "ff-flag-a",
+  "position": [
+   282.026,
+   5.828,
+   307.912
+  ],
+  "yaw": 1.9239,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.6,
+   "phase": 0.864
+  }
+ },
+ {
+  "id": "flag_9",
+  "asset": "ff-flag-a",
+  "position": [
+   339.232,
+   6.828,
+   282.134
+  ],
+  "yaw": 6.0321,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.69,
+   "phase": 0.097
+  }
+ },
+ {
+  "id": "flag_10",
+  "asset": "ff-flag-b",
+  "position": [
+   395.88,
+   5.954,
+   202.843
+  ],
+  "yaw": 5.3756,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.78,
+   "phase": 0.33
+  }
+ },
+ {
+  "id": "flag_11",
+  "asset": "ff-flag-a",
+  "position": [
+   383.515,
+   5.257,
+   143.142
+  ],
+  "yaw": -2.8763,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.87,
+   "phase": 0.563
+  }
+ },
+ {
+  "id": "flag_12",
+  "asset": "ff-flag-a",
+  "position": [
+   369.889,
+   4.56,
+   91.017
+  ],
+  "yaw": 0.7941,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.6,
+   "phase": 0.796
+  }
+ },
+ {
+  "id": "flag_13",
+  "asset": "ff-flag-b",
+  "position": [
+   326.581,
+   4.0,
+   50.359
+  ],
+  "yaw": 3.0718,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.69,
+   "phase": 0.029
+  }
+ },
+ {
+  "id": "flag_14",
+  "asset": "ff-flag-b",
+  "position": [
+   362.62,
+   4.0,
+   -6.274
+  ],
+  "yaw": 6.2134,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.78,
+   "phase": 0.262
+  }
+ },
+ {
+  "id": "flag_15",
+  "asset": "ff-flag-a",
+  "position": [
+   334.485,
+   4.0,
+   -48.339
+  ],
+  "yaw": 3.0718,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.87,
+   "phase": 0.495
+  }
+ },
+ {
+  "id": "flag_16",
+  "asset": "ff-flag-a",
+  "position": [
+   367.203,
+   4.0,
+   -86.149
+  ],
+  "yaw": 6.2134,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.6,
+   "phase": 0.728
+  }
+ },
+ {
+  "id": "flag_17",
+  "asset": "ff-flag-b",
+  "position": [
+   344.303,
+   5.026,
+   -174.406
+  ],
+  "yaw": 3.0718,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.69,
+   "phase": 0.961
+  }
+ },
+ {
+  "id": "flag_18",
+  "asset": "ff-flag-b",
+  "position": [
+   373.674,
+   6.0,
+   -240.65
+  ],
+  "yaw": 0.2668,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.78,
+   "phase": 0.194
+  }
+ },
+ {
+  "id": "flag_19",
+  "asset": "ff-flag-a",
+  "position": [
+   307.625,
+   6.0,
+   -259.337
+  ],
+  "yaw": -1.9548,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.87,
+   "phase": 0.427
+  }
+ },
+ {
+  "id": "flag_20",
+  "asset": "ff-flag-a",
+  "position": [
+   309.11,
+   6.0,
+   -319.97
+  ],
+  "yaw": 5.7945,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.6,
+   "phase": 0.66
+  }
+ },
+ {
+  "id": "flag_21",
+  "asset": "ff-flag-b",
+  "position": [
+   348.534,
+   6.0,
+   -360.454
+  ],
+  "yaw": 2.062,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.69,
+   "phase": 0.893
+  }
+ },
+ {
+  "id": "flag_22",
+  "asset": "ff-flag-b",
+  "position": [
+   387.54,
+   6.0,
+   -405.661
+  ],
+  "yaw": 6.2134,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.78,
+   "phase": 0.126
+  }
+ },
+ {
+  "id": "flag_23",
+  "asset": "ff-flag-a",
+  "position": [
+   349.521,
+   7.912,
+   -457.794
+  ],
+  "yaw": -2.426,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.87,
+   "phase": 0.359
+  }
+ },
+ {
+  "id": "flag_24",
+  "asset": "ff-flag-a",
+  "position": [
+   263.914,
+   11.843,
+   -511.328
+  ],
+  "yaw": 1.3753,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.6,
+   "phase": 0.592
+  }
+ },
+ {
+  "id": "flag_25",
+  "asset": "ff-flag-b",
+  "position": [
+   204.634,
+   13.0,
+   -502.179
+  ],
+  "yaw": -1.2959,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.69,
+   "phase": 0.825
+  }
+ },
+ {
+  "id": "flag_26",
+  "asset": "ff-flag-b",
+  "position": [
+   153.246,
+   13.0,
+   -515.729
+  ],
+  "yaw": 0.8441,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.78,
+   "phase": 0.058
+  }
+ },
+ {
+  "id": "flag_27",
+  "asset": "ff-flag-a",
+  "position": [
+   118.007,
+   13.0,
+   -552.554
+  ],
+  "yaw": -2.1686,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.87,
+   "phase": 0.291
+  }
+ },
+ {
+  "id": "flag_28",
+  "asset": "ff-flag-a",
+  "position": [
+   70.727,
+   17.183,
+   -604.701
+  ],
+  "yaw": 1.3753,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.6,
+   "phase": 0.524
+  }
+ },
+ {
+  "id": "flag_29",
+  "asset": "ff-flag-b",
+  "position": [
+   17.543,
+   22.8,
+   -568.09
+  ],
+  "yaw": -0.8552,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.69,
+   "phase": 0.757
+  }
+ },
+ {
+  "id": "flag_30",
+  "asset": "ff-flag-b",
+  "position": [
+   -33.513,
+   26.53,
+   -492.671
+  ],
+  "yaw": 3.1067,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.78,
+   "phase": 0.99
+  }
+ },
+ {
+  "id": "flag_31",
+  "asset": "ff-flag-a",
+  "position": [
+   7.761,
+   22.455,
+   -446.279
+  ],
+  "yaw": 0.3142,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.87,
+   "phase": 0.223
+  }
+ },
+ {
+  "id": "flag_32",
+  "asset": "ff-flag-a",
+  "position": [
+   -10.863,
+   18.38,
+   -390.587
+  ],
+  "yaw": 3.1765,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.6,
+   "phase": 0.456
+  }
+ },
+ {
+  "id": "flag_33",
+  "asset": "ff-flag-b",
+  "position": [
+   12.049,
+   14.305,
+   -335.287
+  ],
+  "yaw": -0.3124,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.69,
+   "phase": 0.689
+  }
+ },
+ {
+  "id": "flag_34",
+  "asset": "ff-flag-b",
+  "position": [
+   -24.701,
+   10.23,
+   -286.836
+  ],
+  "yaw": 3.269,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.38,
+   "speed": 0.78,
+   "phase": 0.922
+  }
+ },
+ {
+  "id": "flag_35",
+  "asset": "ff-flag-a",
+  "position": [
+   19.952,
+   6.155,
+   -243.106
+  ],
+  "yaw": 0.2727,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.44,
+   "speed": 0.87,
+   "phase": 0.155
+  }
+ },
+ {
+  "id": "flag_36",
+  "asset": "ff-flag-a",
+  "position": [
+   -7.421,
+   2.08,
+   -188.877
+  ],
+  "yaw": 3.0434,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.32,
+   "speed": 0.6,
+   "phase": 0.388
+  }
+ },
+ {
   "id": "flame_0",
   "asset": "flame-big",
   "position": [

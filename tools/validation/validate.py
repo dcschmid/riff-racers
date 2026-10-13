@@ -136,7 +136,7 @@ def check_track(paths,registry,errors):
         for chunk in track.get('chunks',[]):
             if not (ROOT/paths.glb(chunk['id'])).is_file(): errors.append(tag+'missing circuit chunk GLB: '+chunk['id'])
 
-MODULES=(('circuit_features','tools/blender/circuit_features.py'),('circuit_chunks','tools/blender/circuit_chunks.py'),('track_geometry','tools/asset_import/track_geometry.py'))
+MODULES=(('circuit_features','tools/blender/circuit_features.py'),('circuit_chunks','tools/blender/circuit_chunks.py'),('circuit_wear','tools/blender/circuit_wear.py'),('circuit_masonry','tools/blender/circuit_masonry.py'),('track_geometry','tools/asset_import/track_geometry.py'))
 
 def main():
     import os

@@ -1088,5 +1088,20 @@
     "loop": false,
     "priority": 65,
     "positional": true
+  },
+  "mw_bell_toll": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/bell_toll.wav",
+    "category": "ambience",
+    "bank": "metal_world_1",
+    "gain": 0.5,
+    "pitch_min": 0.99,
+    "pitch_max": 1.01,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 0.9,
+    "max_voices": 2,
+    "loop": false,
+    "priority": 70,
+    "positional": true
   }
 }

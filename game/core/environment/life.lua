@@ -13,7 +13,9 @@ end
 -- Entries the quality settings may thin out or slow down; gameplay machines (presses, gates, lamps) are never touched.
 local FIRE={["flame-big"]=true,["flame-core"]=true,["flame-riot"]=true,["flame-riot-core"]=true,["ember-riot"]=true}
 -- Decorative machinery (gears, fans, manipulator arms): the quality tier's `deco` share of them runs, the rest stays out of view.
-local DECO={["gear-wheel"]=true,["fan-rotor"]=true,["robot-arm"]=true}
+local DECO={["gear-wheel"]=true,["fan-rotor"]=true,["robot-arm"]=true,["cath-bat-flock"]=true,
+    -- Thunderforge background life: cranes slew, lava breathes, a train and a cart shuttle, the pit crew turns (an entry's `deco_rank` says from which tier on it runs: see quality_presets `deco`)
+    ["tf-far-crane"]=true,["tf-lava-pool-a"]=true,["tf-lava-pool-b"]=true,["tf-cargo-train"]=true,["tf-ingot-cart"]=true,["vent-rotor"]=true,["tf-pit-crew-a"]=true,["tf-pit-crew-b"]=true}
 function M.class(asset)
     if FIRE[asset] then return "fire" end
     if DECO[asset] then return "deco" end
@@ -26,9 +28,11 @@ function M.new(config,fog,weather)
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
         local id=factory.create(entry.factory,vmath.vector3(p[1],p[2],p[3]),base)
+        if entry.scale then go.set_scale(entry.scale,id) end             -- native animations (sweeps, rotations) never set it: a big crane keeps its size
         local model=msg.url(nil,id,"model")
         if not entry.sky then go.set(model,"fog_color",fog) end
-        local item={id=id,model=model,config=entry,base=base,class=M.class(entry.asset),rank=((p[1]*7.13+p[3]*3.71)%1)}
+        -- `deco_rank` (0..1) fixes where an entry sits in the quality tier's `deco` share: the big motions (cranes) have a low rank and run from the lowest tier that has any, the small ones a high one
+        local item={id=id,model=model,config=entry,base=base,class=M.class(entry.asset),rank=entry.deco_rank or ((p[1]*7.13+p[3]*3.71)%1)}
         local c=entry.environment_animation
         if c and native.types[c.type] and sys.get_config_string("racing.native_animation","1")=="1" then
             item.native={running=false}
@@ -38,6 +42,12 @@ function M.new(config,fog,weather)
                 go.set_position(vmath.vector3(),id);go.set_rotation(vmath.quat(),id)
             end
         end
+        if c and c.fall then
+            -- a falling block sheds dust where it hangs when it starts to shake and bursts it on the road when it lands (one-shot emitters, played on the stage changes)
+            local function emitter(x,y,z,scale) local e=factory.create("#fx_dust",vmath.vector3(x,y,z),nil,nil,scale);local url=msg.url(nil,e,"fx");particlefx.stop(url);return url end
+            item.dust_high=emitter(p[1],p[2]+(c.travel or 8)-1.5,p[3],.7)
+            item.dust_low=emitter(p[1],p[2]+.4,p[3],1.5)
+        end
         state.objects[#state.objects+1]=item
     end
     return state
@@ -45,7 +55,11 @@ end
 function M.reset(state)
     state.time=0
     fx.reset(state.fx)
-    for _,item in ipairs(state.objects) do item.angle=nil;native.reset(item) end
+    for _,item in ipairs(state.objects) do
+        item.angle=nil;native.reset(item)
+        item.stage=nil
+        if item.dust_high then particlefx.stop(item.dust_high,{clear=true});particlefx.stop(item.dust_low,{clear=true}) end
+    end
 end
 function M.step(state,session,dt)
     local paused=session.race.paused
@@ -70,6 +84,7 @@ function M.step(state,session,dt)
                 skip=true
                 if not item.hidden then item.hidden=true;go.set_scale(.001,item.id) end
             else
+                if item.hidden then go.set_scale(entry.scale or 1,item.id) end          -- a prop that was thinned out or out of reach comes back at its own size (native animations never set it)
                 item.hidden=false
                 skip=item.class=="crowd" and not crowd_due
             end
@@ -90,18 +105,58 @@ function M.step(state,session,dt)
                         -- axis z (default): slide along the visual's facing; x: sideways; y: up/down (presses).
                         -- `travel` overrides the stroke length, `sign` flips direction (presses move down).
                         -- `lamp` lights the visual while the hazard telegraphs or is out; `fixed` keeps it in place.
-                        local phase,lit=gimmicks.piston(h,t)
-                        if c.lamp then
-                            local level=(lit or phase>.02) and 1 or .12
-                            go.set(item.model,"tint",vmath.vector4(level,level,level,1))
-                            go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
-                        end
-                        if not c.fixed then
-                            local extension=phase*(c.travel or h.reach)*(c.sign or 1)
-                            local yaw=entry.yaw or 0
-                            if c.axis=="y" then go.set_position(vmath.vector3(p[1],p[2]+extension,p[3]),item.id)
-                            elseif c.axis=="x" then go.set_position(vmath.vector3(p[1]+math.cos(yaw)*extension,p[2],p[3]-math.sin(yaw)*extension),item.id)
-                            else go.set_position(vmath.vector3(p[1]+math.sin(yaw)*extension,p[2],p[3]+math.cos(yaw)*extension),item.id) end
+                        -- `swing` turns the visual about its own axis (default x) by the pendulum angle of a swing hazard (the origin of the model is the pivot).
+                        -- `fall` is a loose block: it hangs `travel` m above its resting place, shakes while the hazard telegraphs, drops on the strike, lies there and crumbles on the retract.
+                        -- `shadow` is the warning patch under it: it grows during the telegraph and vanishes with the block. `grow` stretches a visual along its facing with the extension (flame jets);
+                        -- with `up` it stretches upward instead (steam columns, arcs of a `burst` hazard).
+                        if c.swing then
+                            go.set_rotation(item.base*rotation(c.axis or "x",gimmicks.swing_angle(h,t)*(c.sign or 1)),item.id)
+                        else
+                            local phase,lit=gimmicks.piston(h,t)
+                            if c.lamp then
+                                if entry.scale and not item.scaled then item.scaled=true;go.set_scale(entry.scale,item.id) end
+                                local level=(lit or phase>.02) and 1 or .12
+                                go.set(item.model,"tint",vmath.vector4(level,level,level,1))
+                                go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
+                            end
+                            if c.fall then
+                                local stage,u=gimmicks.stage(h,t)
+                                if stage~=item.stage then
+                                    item.stage=stage
+                                    local dx,dz=p[1]-focus.x,p[3]-focus.z
+                                    if dx*dx+dz*dz<160*160 then
+                                        if stage=="telegraph" then particlefx.play(item.dust_high) elseif stage=="extended" then particlefx.play(item.dust_low) end
+                                    end
+                                end
+                                local top=p[2]+(c.travel or 8)
+                                local x,y,z,size=p[1],top,p[3],1
+                                if stage=="idle" then size=math.min(1,.15+u*3.6)
+                                elseif stage=="telegraph" then
+                                    local shake=.05+.1*u
+                                    x,z=x+math.sin(t*47)*shake,z+math.cos(t*39)*shake
+                                elseif stage=="strike" then y=top-(c.travel or 8)*u*u
+                                elseif stage=="extended" then y=p[2]
+                                else y,size=p[2]-.3*u,math.max(.001,1-u) end
+                                go.set_position(vmath.vector3(x,y,z),item.id)
+                                go.set_scale(size*(entry.scale or 1),item.id)
+                            elseif c.shadow then
+                                local stage,u=gimmicks.stage(h,t)
+                                local size=stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
+                                go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
+                            elseif c.grow then
+                                local length=math.max(c.min or .001,phase)*(c.travel or h.reach)
+                                local width=.6+.4*phase
+                                local s=entry.scale or 1
+                                -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
+                                if c.up then go.set_scale(vmath.vector3(width*s,length*s,width*s),item.id)
+                                else go.set_scale(vmath.vector3(width*s,width*s,length*s),item.id) end
+                            elseif not c.fixed then
+                                local extension=phase*(c.travel or h.reach)*(c.sign or 1)
+                                local yaw=entry.yaw or 0
+                                if c.axis=="y" then go.set_position(vmath.vector3(p[1],p[2]+extension,p[3]),item.id)
+                                elseif c.axis=="x" then go.set_position(vmath.vector3(p[1]+math.cos(yaw)*extension,p[2],p[3]-math.sin(yaw)*extension),item.id)
+                                else go.set_position(vmath.vector3(p[1]+math.sin(yaw)*extension,p[2],p[3]+math.cos(yaw)*extension),item.id) end
+                            end
                         end
                     end
                 end

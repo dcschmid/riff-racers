@@ -133,7 +133,11 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
             end
         end
     end
-    local best,meters=nil,C.jump_plan_distance
+    -- Stone ramps have solid cheeks inside the plank edges: a kart that lines up late meets the end of one head-on. The lane changes at C.lane_rate, so the plan distance grows with the speed
+    -- (a boosted approach at 35 m/s needs a 6 m shift over about 80 m).
+    local plan=C.jump_plan_distance
+    if track.palette and track.palette.masonry then plan=math.max(plan,kart.speed*3.4) end
+    local best,meters=nil,plan
     for _,r in ipairs(track.ramps or {}) do
         if r.node then
             local paired=false
@@ -176,7 +180,13 @@ end
 function M.route(ai,kart,track,node,p,maximum,profile)
     local r=ai.route;if not r then return end
     local state=ai.route_state
-    if state and state.active~=r then ai.route=nil;ai.route_state=nil;return end
+    if state and state.active~=r then
+        -- The route failed (a crate or wall hit, a contact). A kart that is still between the walls of a corridor drives out along the corridor;
+        -- steering at the main line from there only pins it against the corridor wall until the stuck rule resets it (12-kart fields lost ~15 s a time).
+        local fi,fu,fd=nav.nearest_on_route(r,kart.x,kart.z)
+        if r.kind~="corridor" or fd>r.width/2+.5 or (fi>=#r.points-1 and fu>=.9) then ai.route=nil;ai.route_state=nil;return end
+        state=nil;ai.route_state=nil
+    end
     local index,u,distance=nav.nearest_on_route(r,kart.x,kart.z,state and state.next)
     if index>1 or u>.15 then ai.route_entered=true end
     -- On layered jumps the nearest main-road node may already be beyond the exit.

@@ -50,6 +50,11 @@ local function on_route(session,spec)
     return false
 end
 function M.apply(session)
+    -- Review aid: racing.physics_debug=1 draws every collision shape (the engine's own debug draw, rendered by the world pass); development builds only.
+    if require("game.core.build_info").dev_config("racing.physics_debug","0")=="1" then msg.post("@system:","toggle_physics_debug") end
+    -- racing.review_clock=<seconds> freezes the race clock, so the timed hazards (rockfall, jets, the bell) hold the pose of that moment of their cycle while the kart drives past.
+    local freeze=tonumber(require("game.core.build_info").dev_config("racing.review_clock",""))
+    if freeze then session.clock_freeze=freeze;print("REVIEW_CLOCK "..freeze) end
     local route=require("game.core.build_info").dev_config("racing.review_route","")
     if route~="" and on_route(session,route) then return true end
     local node=tonumber(require("game.core.build_info").dev_config("racing.review_node","0")) or 0

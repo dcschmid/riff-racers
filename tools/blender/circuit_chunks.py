@@ -41,10 +41,12 @@ def assign(track, objects):
     return groups
 
 
-def export_chunks(track, out_dir):
+def export_chunks(track, out_dir, only=None):
     bpy.context.view_layer.update()
     objects = [o for o in bpy.context.scene.objects if o.type == 'MESH']
     groups = assign(track, objects)
+    if only:
+        groups = {cid: members for cid, members in groups.items() if cid in only}
     out_dir.mkdir(parents=True, exist_ok=True)
     report = {}
     mat = bpy.data.materials.get('Surface') or bpy.data.materials.new('Surface')

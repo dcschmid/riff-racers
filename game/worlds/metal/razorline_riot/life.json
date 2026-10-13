@@ -435,6 +435,82 @@
   }
  },
  {
+  "id": "crowd_1",
+  "asset": "crowd-riot-b",
+  "position": [
+   185.023,
+   0.0,
+   -65.534
+  ],
+  "yaw": -3.002,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.82,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "crowd_2",
+  "asset": "crowd-riot-b",
+  "position": [
+   180.765,
+   0.0,
+   -95.836
+  ],
+  "yaw": 0.1396,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.86,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.371
+  }
+ },
+ {
+  "id": "crowd_3",
+  "asset": "crowd-riot-a",
+  "position": [
+   125.555,
+   0.0,
+   -118.873
+  ],
+  "yaw": 0.0474,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.742
+  }
+ },
+ {
+  "id": "crowd_4",
+  "asset": "crowd-riot-b",
+  "position": [
+   462.199,
+   0.0,
+   216.871
+  ],
+  "yaw": 3.8594,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.94,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.113
+  }
+ },
+ {
   "id": "flame_0",
   "asset": "flame-riot",
   "position": [

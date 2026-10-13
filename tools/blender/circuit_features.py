@@ -19,17 +19,19 @@ def node_frame(track, node, along=0.0, lateral=0.0):
 
 
 def landing_strips(track, cube):
-    """Perfect landings glow cyan with chevrons; clean-landing zones get discreet cream bounds."""
+    """Perfect landings glow cyan with chevrons; clean-landing zones get discreet cream bounds. A palette may recolour them (`landing_platform`, `landing_chevron`)."""
+    pal = track.get('palette', {})
+    platform, chevron = tuple(pal.get('landing_platform', CYAN)), tuple(pal.get('landing_chevron', CREAM))
     for zone in track.get('landing_zones', []):
         length = zone['finish'] - zone['start']
         x, z, yaw = node_frame(track, zone['node'], (zone['start'] + zone['finish']) / 2, zone['offset'])
         if zone['boost_strength'] > 0:
-            cube('landing-platform', x, .045, z, zone['width'], .06, length, CYAN, yaw)
+            cube('landing-platform', x, .045, z, zone['width'], .06, length, platform, yaw)
             for k in range(4):
                 cx, cz, _ = node_frame(track, zone['node'], zone['start'] + 3 + k * (length - 6) / 3, zone['offset'])
                 for sign in (-1, 1):
                     ox, oz = math.cos(yaw) * sign * .9, -math.sin(yaw) * sign * .9
-                    cube('boost-chevron', cx + ox, .09, cz + oz, 2.2, .035, .22, CREAM, yaw + sign * .45)
+                    cube('boost-chevron', cx + ox, .09, cz + oz, 2.2, .035, .22, chevron, yaw + sign * .45)
         else:
             for edge in (zone['start'], zone['finish']):
                 cx, cz, _ = node_frame(track, zone['node'], edge, zone['offset'])
@@ -151,17 +153,18 @@ def pit_lane(track, cube):
     pit = track.get('pitlane')
     if not pit:
         return
-    # The lane slabs have the same top as the racing road (y = 0, the collision contract), and the mouth and the tail overlap the road: coplanar
-    # surfaces of different colour fight for the depth buffer. The painted floor (not the collision) stands PIT_LIFT above the road, everything on it
-    # keeps its height relative to the asphalt.
+    # The lane slabs have the same top as the racing road (y = 0, the collision contract), and the mouth and the tail overlap the road. The slab is
+    # painted in exactly the racing asphalt (the shader recognises asphalt by colour, so the lane gets the same tone, grain and sheen and the mouth
+    # shows no seam) and stays flush: coplanar surfaces of one colour cannot be told apart, a lifted slab showed its edge as a dashed dark line.
+    # Everything painted on the lane (edges, lines, numbers) stands PIT_LIFT above it.
     paint = cube
     cube = lambda name, x, y, *rest: paint(name, x, y + PIT_LIFT, *rest)
     pal = track.get('palette', {})
     color = lambda name, default: tuple(pal[name]) if name in pal else default
-    asphalt, apron = color('pit_asphalt', (.15, .16, .20)), color('pit_apron', (.27, .25, .23))
+    asphalt, apron = color('asphalt', (.108, .112, .13)), color('pit_apron', (.27, .25, .23))
     edge, white, yellow = color('pit_edge', (1.0, .46, .08)), color('pit_line', (.90, .90, .92)), color('pit_box', (.95, .78, .30))
     for piece in pit_road(track):
-        cube('pit-asphalt', *piece[:6], asphalt, *piece[6:])
+        paint('pit-asphalt', *piece[:6], asphalt, *piece[6:])
     for seg in pit_segments(track):
         x, z, yaw = (seg['p']['x'] + seg['q']['x']) / 2, (seg['p']['z'] + seg['q']['z']) / 2, seg['yaw']
         cx, cz = math.cos(yaw), -math.sin(yaw)

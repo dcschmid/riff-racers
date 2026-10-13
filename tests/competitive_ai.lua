@@ -210,6 +210,23 @@ query.prepare(bend_track);special.prepare(bend_track)
 local planned=require("game.core.ai.speed").route(jump_k,bend_track.shortcuts[1],1,0,
     {precision=1,cornering=1,braking=1,reaction=.1},nil,25)
 check(planned<16,"a tight shortcut bend gets a physically achievable speed below its entry requirement")
+-- A failed corridor route: the kart is still between the walls, so the AI drives out along the corridor instead of steering at the main line through the wall.
+local cut_track=fixtures.loop{shortcuts={{id="cut",kind="corridor",node=5,exit_node=15,width=6,
+    points={{x=0,z=0,y=0,speed=22},{x=0,z=20,y=0,speed=22},{x=0,z=40,y=0,speed=22},{x=0,z=60,y=0,speed=22}}}}}
+query.prepare(cut_track);special.prepare(cut_track)
+local cut=cut_track.shortcuts[1]
+local failed_ai=driver.new(1);failed_ai.route=cut;failed_ai.route_state={active=nil,next=2};failed_ai.route_entered=true
+local inside=controller.new{x=1.2,z=24,y=.28,yaw=0};inside.speed=14
+local tx,tz,tspeed=special.route(failed_ai,inside,cut_track,5,{precision=1,cornering=1,braking=1,reaction=.1},25,nil)
+check(failed_ai.route==cut and tx and tz>24 and tspeed,"after a failed corridor route the AI keeps following the corridor towards its exit")
+local outside_ai=driver.new(2);outside_ai.route=cut;outside_ai.route_state={active=nil,next=2};outside_ai.route_entered=true
+local outside=controller.new{x=9,z=24,y=.28,yaw=0};outside.speed=14
+check(special.route(outside_ai,outside,cut_track,5,{precision=1,cornering=1,braking=1,reaction=.1},25,nil)==nil and outside_ai.route==nil,
+    "a kart that left the corridor rejoins the main line")
+local exit_ai=driver.new(3);exit_ai.route=cut;exit_ai.route_state={active=nil,next=3};exit_ai.route_entered=true
+local at_exit=controller.new{x=0,z=59,y=.28,yaw=0};at_exit.speed=14
+check(special.route(exit_ai,at_exit,cut_track,5,{precision=1,cornering=1,braking=1,reaction=.1},25,nil)==nil and exit_ai.route==nil,
+    "at the end of the corridor the AI hands over to the main line")
 local valued=fixtures.loop{shortcuts={{id="value",node=5,exit_node=15,width=6,
     points={{x=20,z=24,speed=22},{x=20,z=84,speed=22}}}}}
 query.prepare(valued);special.prepare(valued)

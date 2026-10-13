@@ -1,0 +1,45 @@
+"""VIKING CROWDS AND FLAGS: where something happens on the Frostfire Run, a cheering terrace of clansfolk stands behind the barrier (animated on the beat), on a rock plinth where the
+road is raised, and pennants snap in the mountain wind along the road. The spots are given in metres from a mark, so retuning the lap moves them with it; a spot without room is
+skipped by the Placer."""
+import people
+from tracks.frostfire_run_dress import stations
+from tracks.frostfire_run_dress_set import plinth
+
+# (mark, metres along the lap from the mark, side: +1 inside of the ring / -1 outside, crowd variant)
+SPOTS = (
+    ('start_end', -120.0, 1, 'a'), ('start_end', -80.0, 1, 'b'), ('start_end', -40.0, 1, 'a'),
+    ('split_entry', -36.0, 1, 'b'), ('split_entry', -36.0, -1, 'a'), ('split_exit', 8.0, -1, 'b'),
+    ('maw_entry', -64.0, -1, 'a'), ('maw_entry', -104.0, -1, 'b'),
+    ('leap_entry', -80.0, 1, 'a'), ('leap_entry', -80.0, -1, 'b'), ('leap_exit', 40.0, 1, 'b'), ('leap_exit', 40.0, -1, 'a'),
+    ('glacier_entry', -62.0, 1, 'a'), ('glacier_entry', -62.0, -1, 'b'),
+    ('summit', -50.0, 1, 'b'), ('summit', -50.0, -1, 'a'), ('summit', 24.0, 1, 'a'), ('summit', 24.0, -1, 'b'),
+    ('descent_end', -150.0, 1, 'b'), ('descent_end', -150.0, -1, 'a'), ('last_corner', -90.0, 1, 'a'), ('last_corner', -90.0, -1, 'b'),
+)
+OFFSET = 4.6                     # terrace centre beyond the barrier line
+
+
+def crowds(P, ctx):
+    m = ctx.marks
+    for mark, meters, side, variant in SPOTS:
+        node = m[mark]
+        lateral = side * (P.edge(node) + OFFSET)
+        ident = P.spot_at_node('crowd', 'crowd-ff-' + variant, node, lateral, along=meters, face='road')
+        if ident:
+            _, _, x, y, z, _ = P.spots[-1]
+            plinth(P, x, z, y, 24.0, 12.0)                       # a raised road needs a footing under the terrace (a flat rock, nothing on the road level)
+
+
+def staff(P, ctx):
+    """Marshal posts at the exits of the sharpest bends at ground level (the start, the descent and the last corner)."""
+    people.corner_posts(P, ctx, count=4)
+
+
+def flags(P, ctx):
+    """Pennants on timber poles at the barrier, the cloth pointing away from the road."""
+    k = 0
+    for zone, pitch in (('start', 48.0), ('fang', 60.0), ('split', 56.0), ('maw', 40.0), ('rift', 64.0), ('collapse', 64.0), ('valhalla', 52.0)):
+        lo, hi = ctx.zone(zone)
+        for node, along in stations(ctx, lo + 1, hi - 1, pitch, first=pitch / 2):
+            side = 1 if k % 2 == 0 else -1
+            P.flag_at_node('ff-flag-' + 'ab'[(k // 2) % 2], node, side * (P.edge(node) + 1.0), along=along, face='forward' if side > 0 else 'back')
+            k += 1

@@ -1,0 +1,436 @@
+"""Stone architecture for the road features of a masonry track (the Cathedral Circuit): everything a kart drives on or sees up close that is not a kit module.
+
+A track opts in with `palette.masonry`; every other circuit is built exactly as before. All of it is derived from track.json (routes, ramps, hazards) and uses build.py's cube()
+and mesh_object() helpers; colours come from the track palette through col(name, default).
+
+`palette.masonry = 'steel'` is the industrial variant (Thunderforge): the same features in steel plate instead of stone. Shortcut mouths stop being a dark patch on the road: where a route
+still lies on the road its floor is not drawn, the road is painted instead (yellow guide lines and arrows, the shortcut colour of this track), the floor starts with a bolted threshold plate
+where the route leaves the road, and the barrier ends in a flared terminal either side of an opening. Launch ramps stand on a steel body with their own colour code (blue: the safe ramp,
+red-orange: the risky one) and the twin ramps share one repaved approach with a hatched gore between them.
+
+  corridor_floor   the floor of a ground corridor (the Cloister Cut): flagstones with stone kerbs, laid only where the corridor has left the main road (where it overlaps the road
+                   the road is the floor), with a lighter sill at each mouth, so the cut opens in the edge of the road instead of lying on it as a dark strip.
+  gallery          the deck of a bridge route (the Broken Gallery): stone kerbs instead of neon strips, stair nosings on the climb, masonry piers instead of steel posts.
+  ramp_bodies      every launch ramp stands on a stone body (cheeks, plinth, coping) instead of being a thin plank on the road.
+  approach         the road before a launch ramp is repaved: ashlar panels and warning bands, so the jump is announced and the ramp grows out of a prepared stretch.
+  hazard_marks     the exact footprint of every timed hazard painted on the road (hatched gold and dark) so the danger zone reads before the telegraph starts.
+"""
+import math
+from track_geometry import main_distance, route_geometry, ramp_frame, clear_route_spot
+
+STONE = (.26, .26, .34)
+STONE_LIGHT = (.45, .44, .53)
+STONE_DARK = (.18, .18, .24)
+GOLD = (.86, .66, .26)
+SEAM = (.15, .15, .2)
+
+
+def enabled(track):
+    return bool(track.get('palette', {}).get('masonry'))
+
+
+def steel(track):
+    """True for the industrial variant (palette.masonry == 'steel'): the other value of the flag is the stone of the Cathedral."""
+    return track.get('palette', {}).get('masonry') == 'steel'
+
+
+YELLOW = (.95, .74, .10)               # shortcuts and warnings
+BLACK = (.07, .07, .08)
+RED = (1.0, .26, .07)                  # danger, and the risky ramp
+BLUE = (.22, .58, 1.0)                 # the safe, technical route
+PLATE = (.19, .21, .26)
+PLATE_LIGHT = (.36, .38, .45)
+WELD = (.62, .58, .50)
+BOLT = (.52, .54, .60)
+
+
+def lateral(yaw, offset):
+    return math.cos(yaw) * offset, -math.sin(yaw) * offset
+
+
+def emissive(obj):
+    obj['surface_emissive'] = True
+    return obj
+
+
+def corridor_floor(track, cube, col):
+    """Flagstone floor, kerbs and mouth sills for every ground corridor; nothing where the corridor still lies on the main road."""
+    if steel(track):
+        return steel_corridor_floor(track, cube, col)
+    floor, kerb_a, kerb_b = col('corridor_floor', (.21, .21, .28)), col('kerb_a', STONE_LIGHT), col('kerb_b', STONE)
+    sill, seam = col('corridor_sill', (.40, .39, .47)), col('corridor_seam', SEAM)
+    for route in track.get('shortcuts', []):
+        if route.get('kind') != 'corridor':
+            continue
+        half = route['width'] / 2
+        pieces = []
+        for a, b in zip(route['points'], route['points'][1:]):
+            dx, dz = b['x'] - a['x'], b['z'] - a['z']
+            length = math.hypot(dx, dz)
+            n = max(1, round(length / 2.0))
+            for k in range(n):
+                t = (k + .5) / n
+                cx, cz = a['x'] + dx * t, a['z'] + dz * t
+                inside = main_distance(track, cx, cz) < -(half + .4)             # the whole strip lies on the road: the road is the floor
+                pieces.append((cx, cz, math.atan2(dx, dz), length / n, (a.get('y', 0) + b.get('y', 0)) / 2, inside))
+        for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
+            if inside:
+                continue
+            cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
+            cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
+            for sign in (-1, 1):
+                ox, oz = lateral(yaw, sign * (half - .28))
+                cube('corridor-kerb', cx + ox, base + .09, cz + oz, .56, .2, step + .02, kerb_a if i % 2 == 0 else kerb_b, yaw)
+            first = i == 0 or pieces[i - 1][5]
+            last = i == len(pieces) - 1 or pieces[i + 1][5]
+            for edge, flag in ((-step / 2 + .3, first), (step / 2 - .3, last)):      # a lighter sill where the corridor leaves / meets the road
+                if flag:
+                    cube('corridor-sill', cx + math.sin(yaw) * edge, base + .018, cz + math.cos(yaw) * edge, route['width'], .03, .6, sill, yaw)
+                    for sign in (-1, 1):
+                        ox, oz = lateral(yaw, sign * (half - .5))
+                        emissive(cube('ember-glow-sill', cx + math.sin(yaw) * edge + ox, base + .04, cz + math.cos(yaw) * edge + oz, .12, .03, .5, col('bridge_edge', GOLD), yaw))
+
+
+def gallery(track, cube, col):
+    """The deck of a bridge route in stone: kerbs instead of neon strips, stair nosings on the climb, masonry piers instead of steel posts, and a gate tower pair on each end.
+    Pieces whose whole strip still lies on the main road are not drawn (the road is the deck there)."""
+    deck, deck_edge, kerb = col('bridge_deck', (.2, .2, .28)), col('bridge_edge', GOLD), col('kerb_a', STONE_LIGHT)
+    pier, cap, center = col('bridge_post', STONE), col('kerb_a', STONE_LIGHT), col('bridge_center', (.82, .72, .52))
+    for route in track.get('shortcuts', []):
+        if route.get('kind') not in ('bridge', 'drop'):
+            continue
+        for x, y, z, w, h, d, yaw, pitch in route_geometry({'shortcuts': [route]}):
+            if main_distance(track, x, z) < -(w / 2 + .4):
+                continue
+            cube('solo-deck', x, y, z, w, h, d, deck, yaw, pitch)
+            rotation = lateral(yaw, 1.0)
+            emissive(cube('ember-glow-centre', x, y + h / 2 + .03, z, .2, .05, d * .6, center, yaw, pitch))
+            for sign in (-1, 1):
+                off = sign * (w / 2 - .3)
+                cube('gallery-kerb', x + rotation[0] * off, y + h / 2 + .14, z + rotation[1] * off, .6, .28, d, kerb, yaw, pitch)
+                emissive(cube('ember-glow-inlay', x + rotation[0] * sign * (w / 2 - .72), y + h / 2 + .03, z + rotation[1] * sign * (w / 2 - .72), .1, .03, d * .96, deck_edge, yaw, pitch))
+            if abs(pitch) > .08:                                              # the climb: stair nosings every 1.5 m (the deck itself is a smooth slope)
+                for s in range(max(1, int(d // 1.5))):
+                    along = -d / 2 + (s + .5) * 1.5
+                    flat = along * math.cos(pitch)
+                    cube('gallery-nosing', x + math.sin(yaw) * flat, y + h / 2 + .03 - along * math.sin(pitch), z + math.cos(yaw) * flat, w - 1.4, .07, .3, kerb, yaw, pitch)
+            if y > 1.5 and d > 3.0:                                           # masonry piers under the deck, a capital on each
+                for sign in (-1, 1):
+                    off = sign * w * .38
+                    px, pz = x + rotation[0] * off, z + rotation[1] * off
+                    top = y - h / 2
+                    cube('gallery-pier', px, top / 2, pz, 1.2, top, 1.2, pier, yaw)
+                    cube('gallery-capital', px, top - .2, pz, 1.7, .4, 1.7, cap, yaw)
+        for from_end in (False, True):
+            spot = None if steel(track) else clear_route_spot(track, route, from_end, leg=route['width'] / 2 + 1.6)       # a steel track stands its gates as kit props (the beacons and gates of the dressing)
+            if spot is not None:
+                gate_tower(cube, spot, route['width'], col)
+
+
+def gate_tower(cube, spot, width, col):
+    """A pair of stone towers either side of a route with a lintel across: they stand on the ground (a pier from the ground up to the deck) and rise 9 m above the deck, so the lintel
+    (8 m over the deck) stays above the chase camera."""
+    stone, light, dark = col('bridge_post', STONE), col('kerb_a', STONE_LIGHT), col('corridor_seam', STONE_DARK)
+    x, z, yaw, y = spot
+    half = width / 2 + 1.6
+    for sign in (-1, 1):
+        ox, oz = lateral(yaw, sign * half)
+        cube('gate-tower-pier', x + ox, (y - .4) / 2, z + oz, 1.9, y - .4, 1.9, dark, yaw)
+        cube('gate-tower', x + ox, y + 4.3, z + oz, 1.6, 9.4, 1.6, stone, yaw)
+        for band in (1.2, 3.8, 6.4):
+            cube('gate-tower-band', x + ox, y + band, z + oz, 1.85, .22, 1.85, light, yaw)
+        cube('gate-tower-cap', x + ox, y + 9.2, z + oz, 2.1, .5, 2.1, light, yaw)
+        cube('gate-tower-crest', x + ox, y + 9.9, z + oz, 1.2, .9, 1.2, stone, yaw, 0)
+    cube('gate-lintel', x, y + 8.3, z, 2 * half - .8, 1.0, 1.4, stone, yaw)
+    cube('gate-lintel-band', x, y + 8.9, z, 2 * half - .6, .2, 1.6, light, yaw)
+    for sign in (-1, 1):
+        ox, oz = lateral(yaw, sign * (half - 1.4))
+        cube('gate-corbel', x + ox, y + 7.5, z + oz, 1.3, .8, 1.3, light, yaw)
+
+
+def wedge(mesh, name, vertices, color):
+    """A closed convex solid from 6 vertices (a triangular prism); faces are wound outwards by their centroid."""
+    from mathutils import Vector
+    centroid = sum((Vector(v) for v in vertices), Vector()) / len(vertices)
+    faces = [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
+    out = []
+    for f in faces:
+        pts = [Vector(vertices[i]) for i in f]
+        normal = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+        centre = sum(pts, Vector()) / len(pts)
+        out.append(tuple(f) if normal.dot(centre - centroid) >= 0 else tuple(reversed(f)))
+    return mesh(name, vertices, out, (0, 0, 0), color)
+
+
+def ramp_bodies(track, cube, mesh, col):
+    """A stone body under every ramp: the cheeks rise with the slope, a plinth runs along the foot, a coping crowns the cheek."""
+    if steel(track):
+        return steel_ramp_bodies(track, cube, mesh, col)
+    body, plinth, coping = col('ramp_body', (.23, .23, .31)), col('kerb_b', STONE), col('kerb_a', STONE_LIGHT)
+    for r in track.get('ramps', []):
+        px, pz, yaw, base = ramp_frame(track, r)
+        length, height, width = r['length'], r['height'], r['width']            # the body is as wide as the plank: its cheeks are the walls of the collision (track_geometry.ramp_supports)
+        cx, cz = px + math.cos(yaw) * r.get('offset', 0), pz - math.sin(yaw) * r.get('offset', 0)
+        s, c = math.sin(yaw), math.cos(yaw)
+
+        def at(u, v, y):          # blender coordinates of a point at u metres along the ramp and v metres to its right
+            return (cx + s * u + c * v, -(cz + c * u - s * v), y)
+        tail, lip = base - .05, base + height - .26
+        wedge(mesh, 'ramp-body', [at(-length / 2, -width / 2, tail), at(length / 2, -width / 2, tail), at(length / 2, -width / 2, lip),
+                                  at(-length / 2, width / 2, tail), at(length / 2, width / 2, tail), at(length / 2, width / 2, lip)], body)
+        pitch = -math.atan2(height, length)
+        slope = math.hypot(length, height)
+        for sign in (-1, 1):
+            ox, oz = lateral(yaw, sign * (width / 2 + .12))
+            cube('ramp-plinth', cx + ox, base + .1, cz + oz, .5, .2, length + 1.2, plinth, yaw)
+            ox, oz = lateral(yaw, sign * (width / 2 - .25))
+            cube('ramp-coping', cx + ox, base + height / 2 - .17, cz + oz, .5, .16, slope, coping, yaw, pitch)
+
+
+def approach(track, cube, col):
+    """Ashlar panels and warning bands on the road before every launch ramp (grouped by node: a twin ramp has one approach)."""
+    if steel(track):
+        return steel_approach(track, cube, col)
+    panel, seam, band = col('approach', (.335, .335, .415)), col('corridor_seam', SEAM), col('approach_band', (.62, .58, .68))
+    groups = {}
+    for r in track.get('ramps', []):
+        if r.get('route'):
+            continue
+        groups.setdefault(r['node'], []).append(r)
+    pts = track['points']
+    for node, ramps in groups.items():
+        p, q = pts[node - 1], pts[node % len(pts)]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        base = p.get('y', 0)
+        width = p.get('width', track['width'])
+        tail = max(r['length'] for r in ramps) / 2
+        length = 14.0
+        for k in range(int(length // 3.5)):                                    # ashlar panels, 3.5 m long, a seam between them
+            along = -tail - 1.5 - k * 3.5 - 1.75
+            x, z = p['x'] + math.sin(yaw) * along, p['z'] + math.cos(yaw) * along
+            cube('approach-panel', x, base + .012, z, width - .6, .02, 3.38, panel, yaw)
+            cube('approach-seam', x + math.sin(yaw) * -1.75, base + .026, z + math.cos(yaw) * -1.75, width - .6, .02, .1, seam, yaw)
+        for k, gap in enumerate((3.0, 7.0, 11.0)):                              # three warning bands, closer together toward the ramp
+            along = -tail - gap
+            x, z = p['x'] + math.sin(yaw) * along, p['z'] + math.cos(yaw) * along
+            for lane in (-1, 1):
+                ox, oz = lateral(yaw, lane * width * .22)
+                emissive(cube('ember-glow-band', x + ox, base + .04, z + oz, width * .38, .03, .32, band, yaw + lane * .5))
+
+
+def hazard_marks(track, cube, col):
+    """The footprint of every timed hazard on the asphalt: a dark field with a gold hatch (and a gold border for a pendulum's lane)."""
+    ink, field, border = col('hazard_gold', (.86, .64, .2)), col('hazard_field', (.07, .065, .09)), col('hazard_gold', (.86, .64, .2))
+    pts = track['points']
+    for h in track.get('timed_hazards', []):
+        p, q = pts[h['node'] - 1], pts[h['node'] % len(pts)]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        half = p.get('width', track['width']) / 2
+        wall = half + p.get('shoulder', track['shoulder']) - .25
+        side, base = h['side'], p.get('y', 0)
+        if h.get('kind') == 'swing':
+            lo, hi = abs(h['lateral']) - h['radius'] - .6, abs(h['lateral']) + h['radius'] + .6
+            along_len = h['length'] + 1.2
+        else:
+            lo, hi = wall - h['reach'], half                                    # the part of the footprint that lies on the asphalt
+            along_len = h['length'] + 1.4
+        lo, hi = max(lo, 0), min(hi, half)
+        if hi - lo < .5:
+            continue
+        middle = side * (lo + hi) / 2
+        ox, oz = lateral(yaw, middle)
+        cx, cz = p['x'] + ox, p['z'] + oz
+        cube('hazard-field', cx, base + .014, cz, hi - lo, .02, along_len, field, yaw)
+        for k in range(int((hi - lo) // .9)):
+            v = side * (lo + .45 + k * .9)
+            if v * side > hi:
+                break
+            sx, sz = lateral(yaw, v)
+            cube('hazard-hatch', p['x'] + sx, base + .03, p['z'] + sz, .34, .02, along_len - .2, ink if k % 2 == 0 else field, yaw)
+        if h.get('kind') == 'swing':
+            for edge in (-along_len / 2 + .15, along_len / 2 - .15):
+                emissive(cube('ember-glow-hazard', cx + math.sin(yaw) * edge, base + .04, cz + math.cos(yaw) * edge, hi - lo, .03, .3, border, yaw))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Steel (palette.masonry == 'steel'): the industrial variant of the features above
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+def route_pieces(track, route, step=2.0):
+    """[(x, z, yaw, length, base height, inside)] of a route polyline cut into ~`step` m pieces; `inside`: the whole strip lies on the main road (the road is the floor there)."""
+    half = route['width'] / 2
+    out = []
+    for a, b in zip(route['points'], route['points'][1:]):
+        if a.get('air'):
+            continue
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        length = math.hypot(dx, dz)
+        n = max(1, round(length / step))
+        for k in range(n):
+            t = (k + .5) / n
+            cx, cz = a['x'] + dx * t, a['z'] + dz * t
+            out.append((cx, cz, math.atan2(dx, dz), length / n, (a.get('y', 0) + b.get('y', 0)) / 2, main_distance(track, cx, cz) < -(half + .4)))
+    return out
+
+
+def bolts(cube, x, z, base, yaw, across, along, color, top=.03):
+    """A bolt head at each corner of a plate (`across` x `along` metres, centre x, z)."""
+    for sa in (-1, 1):
+        for sb in (-1, 1):
+            ox, oz = lateral(yaw, sa * across / 2)
+            cube('plate-bolt', x + ox + math.sin(yaw) * sb * along / 2, base + top, z + oz + math.cos(yaw) * sb * along / 2, .16, .04, .16, color, yaw)
+
+
+def steel_corridor_floor(track, cube, col):
+    """Steel service floor for every ground corridor: plates with seams and bolts, hazard-striped kerbs, nothing where the corridor still lies on the main road, and a threshold plate
+    (lighter steel, bolted, with an amber edge) where the floor starts and where it ends, so the cut opens in the edge of the road instead of lying on it as a dark patch."""
+    floor, seam, plate = col('corridor_floor', PLATE), col('corridor_seam', (.09, .1, .13)), col('corridor_sill', PLATE_LIGHT)
+    yellow, black, bolt, glow = col('kerb_a', YELLOW), col('kerb_b', BLACK), col('plate_bolt', BOLT), col('route_glow', YELLOW)
+    for route in track.get('shortcuts', []):
+        if route.get('kind') != 'corridor':
+            continue
+        half = route['width'] / 2
+        pieces = route_pieces(track, route)
+        for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
+            if inside:
+                continue
+            cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
+            cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
+            for sign in (-1, 1):
+                ox, oz = lateral(yaw, sign * (half - .28))
+                cube('corridor-kerb', cx + ox, base + .09, cz + oz, .56, .2, step + .02, yellow if i % 2 == 0 else black, yaw)
+            if i % 2 == 0:
+                bolts(cube, cx, cz, base, yaw, route['width'] - 1.5, step - .5, bolt)
+            first = i == 0 or pieces[i - 1][5]
+            last = i == len(pieces) - 1 or pieces[i + 1][5]
+            for edge, flag in ((-step / 2 + .45, first), (step / 2 - .45, last)):
+                if flag:
+                    ex, ez = cx + math.sin(yaw) * edge, cz + math.cos(yaw) * edge
+                    cube('corridor-sill', ex, base + .02, ez, route['width'] + .3, .035, .9, plate, yaw)
+                    cube('corridor-weld', ex + math.sin(yaw) * .5 * (1 if edge > 0 else -1), base + .042, ez + math.cos(yaw) * .5 * (1 if edge > 0 else -1), route['width'] - .2, .015, .06, WELD, yaw)
+                    bolts(cube, ex, ez, base, yaw, route['width'] - .3, .6, bolt, .045)
+                    for sign in (-1, 1):
+                        ox, oz = lateral(yaw, sign * (half - .5))
+                        emissive(cube('ember-glow-sill', ex + ox, base + .045, ez + oz, .14, .03, .7, glow, yaw))
+
+
+def fork_marks(track, cube, col):
+    """Where a shortcut still lies on the main road its lane is painted instead of drawn: two dashed yellow edge lines and a yellow arrow every 8 m (pointing along the route), so the road
+    visibly splits into a second lane that carries on as the shortcut. The same marks lead the shortcut back in at its exit (the arrows point along the route, away from the corridor)."""
+    yellow = col('route_mark', YELLOW)
+    for route in track.get('shortcuts', []):
+        if route.get('kind') not in ('corridor', 'bridge', 'drop'):
+            continue
+        half = route['width'] / 2
+        pieces = route_pieces(track, route)
+        for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
+            if not inside:
+                continue
+            if i % 2 == 0:
+                for sign in (-1, 1):
+                    ox, oz = lateral(yaw, sign * (half - .12))
+                    cube('route-line', cx + ox, base + .03, cz + oz, .16, .02, step * .8, yellow, yaw)
+            if i % 4 == 1:
+                for sign in (-1, 1):
+                    ox, oz = lateral(yaw, sign * .62)
+                    cube('route-arrow', cx + ox + math.sin(yaw) * .35, base + .031, cz + oz + math.cos(yaw) * .35, 1.3, .02, .2, yellow, yaw + sign * .6)
+
+
+def terminals(track, cube, col):
+    """The barrier ends in a striped terminal either side of every shortcut opening (a raw cut ends of a modular barrier read as a hole): a yellow and black block on the barrier line with an
+    amber lamp on top, 0.6 m back from the end so it stands on the last piece."""
+    yellow, black = col('kerb_a', YELLOW), col('kerb_b', BLACK)
+    pts = track['points']
+    n = len(pts)
+    for route in track.get('shortcuts', []):
+        for g in route.get('openings', []):
+            for node, sign_along in ((g['from'], -1), (g['to'] % n + 1, 1)):
+                p, q = pts[(node - 1) % n], pts[node % n]
+                yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+                half = p.get('width', track['width']) / 2 + p.get('shoulder', track['shoulder'])
+                x, z = p['x'] + math.cos(yaw) * g['side'] * half + math.sin(yaw) * sign_along * .7, p['z'] - math.sin(yaw) * g['side'] * half + math.cos(yaw) * sign_along * .7
+                base = p.get('y', 0)
+                cube('barrier-end', x, base + .85, z, .9, 1.7, 1.2, yellow, yaw)
+                for k, h in enumerate((.35, .95, 1.55)):
+                    cube('barrier-end-band', x, base + h, z, .94, .2, 1.24, black, yaw)
+                emissive(cube('beacon-lens-end', x, base + 1.84, z, .34, .22, .34, (1.0, .52, .12), yaw))
+
+
+def steel_ramp_bodies(track, cube, mesh, col):
+    """A steel body under every ramp: a welded wedge between two cheeks, a base frame along the foot, and an angle-iron edge in the ramp's colour code (blue: the safe ramp, red-orange: the risky
+    one). The cheeks are the walls of the collision (track_geometry.ramp_supports)."""
+    body, frame, bolt = col('ramp_body', (.17, .19, .24)), col('plate_light', PLATE_LIGHT), col('plate_bolt', BOLT)
+    codes = {'normal': col('ramp_safe', BLUE), 'risk': col('ramp_risk', RED)}
+    for r in track.get('ramps', []):
+        px, pz, yaw, base = ramp_frame(track, r)
+        length, height, width = r['length'], r['height'], r['width']
+        cx, cz = px + math.cos(yaw) * r.get('offset', 0), pz - math.sin(yaw) * r.get('offset', 0)
+        s, c = math.sin(yaw), math.cos(yaw)
+
+        def at(u, v, y):
+            return (cx + s * u + c * v, -(cz + c * u - s * v), y)
+        tail, lip = base - .05, base + height - .26
+        wedge(mesh, 'ramp-body', [at(-length / 2, -width / 2, tail), at(length / 2, -width / 2, tail), at(length / 2, -width / 2, lip),
+                                  at(-length / 2, width / 2, tail), at(length / 2, width / 2, tail), at(length / 2, width / 2, lip)], body)
+        pitch = -math.atan2(height, length)
+        slope = math.hypot(length, height)
+        code = codes.get(r.get('variant'), YELLOW)
+        for sign in (-1, 1):
+            ox, oz = lateral(yaw, sign * (width / 2 + .12))
+            cube('ramp-plinth', cx + ox, base + .1, cz + oz, .5, .2, length + 1.2, frame, yaw)
+            ox, oz = lateral(yaw, sign * (width / 2 - .25))
+            emissive(cube('ember-glow-ramp', cx + ox, base + height / 2 - .17, cz + oz, .42, .16, slope, code, yaw, pitch))
+            for k in range(int(length // 2.4)):                       # bolt heads along the cheek, one every 2.4 m
+                u = -length / 2 + (k + .5) * length / int(length // 2.4)
+                ox, oz = lateral(yaw, sign * (width / 2 + .12))
+                cube('ramp-bolt', cx + ox + s * u, base + .22, cz + oz + c * u, .16, .05, .16, bolt, yaw)
+
+
+def steel_approach(track, cube, col):
+    """The road before a launch ramp is repaved in steel plates (3.5 m, a weld seam between them, bolts at the corners) and the twin ramps share it: each ramp has its own coloured lane (blue to
+    the safe ramp, red-orange to the risky one) and a hatched yellow and black gore fills the strip between the two planks, narrowing away from them over 14 m."""
+    plate, seam, bolt = col('approach', (.26, .28, .34)), col('corridor_seam', (.09, .1, .13)), col('plate_bolt', BOLT)
+    codes = {'normal': col('ramp_safe', BLUE), 'risk': col('ramp_risk', RED)}
+    yellow, black = col('kerb_a', YELLOW), col('kerb_b', BLACK)
+    groups = {}
+    for r in track.get('ramps', []):
+        if r.get('route'):
+            continue
+        groups.setdefault(r['node'], []).append(r)
+    pts = track['points']
+    for node, ramps in groups.items():
+        p, q = pts[node - 1], pts[node % len(pts)]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        base = p.get('y', 0)
+        width = p.get('width', track['width'])
+        tail = max(r['length'] for r in ramps) / 2
+        length = 14.0
+        for k in range(int(length // 3.5)):
+            along = -tail - 1.5 - k * 3.5 - 1.75
+            x, z = p['x'] + math.sin(yaw) * along, p['z'] + math.cos(yaw) * along
+            cube('approach-panel', x, base + .012, z, width - .6, .02, 3.38, plate, yaw)
+            cube('approach-seam', x + math.sin(yaw) * -1.75, base + .026, z + math.cos(yaw) * -1.75, width - .6, .02, .1, seam, yaw)
+            bolts(cube, x, z, base, yaw, width - 1.4, 3.0, bolt, .024)
+        ordered = sorted(ramps, key=lambda r: r.get('offset', 0))
+        for r in ordered:                                                       # a coloured lane to each plank: two edge lines and a run of chevrons that point at the ramp
+            code = codes.get(r.get('variant'), yellow)
+            offset = r.get('offset', 0)
+            for sign in (-1, 1):
+                ox, oz = lateral(yaw, offset + sign * (r['width'] / 2 - .2))
+                x, z = p['x'] + ox - math.sin(yaw) * (tail + length / 2), p['z'] + oz - math.cos(yaw) * (tail + length / 2)
+                emissive(cube('ember-glow-lane', x, base + .04, z, .2, .03, length, code, yaw))
+            for k, gap in enumerate((2.5, 5.5, 8.5, 11.5)):
+                for sign in (-1, 1):
+                    ox, oz = lateral(yaw, offset + sign * r['width'] * .2)
+                    emissive(cube('ember-glow-chevron', p['x'] + ox - math.sin(yaw) * (tail + gap), base + .042, p['z'] + oz - math.cos(yaw) * (tail + gap), r['width'] * .3, .03, .26, code, yaw + sign * .55))
+        for a, b in zip(ordered, ordered[1:]):                                  # the gore between two planks
+            lo, hi = a.get('offset', 0) + a['width'] / 2, b.get('offset', 0) - b['width'] / 2
+            if hi - lo < 1.0:
+                continue
+            for k in range(6):
+                shrink = 1.0 - k / 6.5
+                along = -tail - .8 - k * 2.2
+                mid = (lo + hi) / 2
+                ox, oz = lateral(yaw, mid)
+                cube('gore-hatch', p['x'] + ox + math.sin(yaw) * along, base + .034, p['z'] + oz + math.cos(yaw) * along, (hi - lo) * shrink, .02, .7, yellow if k % 2 == 0 else black, yaw)

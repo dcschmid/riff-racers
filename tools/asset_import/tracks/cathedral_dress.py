@@ -6,7 +6,7 @@ Blender session (assets/blender/metal/README.md, "Cathedral Circuit kit"); the f
 import math
 import layout_props
 from layout_features import at
-from layout_life import entry
+from layout_life import entry, flag_entries
 
 SIZE = {
     'cath-nave-bay-a': (14, 3.6), 'cath-nave-bay-b': (14, 3.6), 'cath-nave-bay-c': (14, 3.6), 'cath-nave-arch': (34, 5), 'cath-torch': (1.2, 1.2), 'cath-brazier': (2.7, 2.7),
@@ -23,6 +23,7 @@ SIZE = {
     'cath-chevron-r': (2.6, .9),
     'cath-ground-plate-a': (28, 28), 'cath-ground-plate-b': (28, 28),
     'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
+    'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-nave'
@@ -70,13 +71,25 @@ def dress(P, ctx):
     from tracks import cathedral_dress_apse as apse
     from tracks import cathedral_dress_cloister as cloister
     from tracks import cathedral_dress_ruins as ruins
+    from tracks import cathedral_dress_crowd as crowd
+    from tracks import cathedral_dress_fields as fields
+    from tracks import cathedral_hazards as traps
+    from tracks import cathedral_dress_life as life_dress
+    import people
     P.flames = []
     P.hardware = []
+    P.hardware += traps.dress_hazards(P, ctx, P.track['timed_hazards'])        # first: the traps keep their ground, the filler rules work around them
+    traps.dress_debris(P, ctx)
     start.start(P, ctx)
     nave.nave(P, ctx)
     apse.apse(P, ctx)
     cloister.cloister(P, ctx)
     ruins.ruins(P, ctx)
+    crowd.crowds(P, ctx)
+    crowd.flags(P, ctx)
+    crowd.plateau(P, ctx)
+    people.corner_posts(P, ctx, count=3)
+    fields.fields(P, ctx)
     from tracks import cathedral_dress_pit as pit
     from tracks import cathedral_dress_far as far
     pit.dress_pit(P, ctx)
@@ -84,11 +97,14 @@ def dress(P, ctx):
     far.far_ring(P, ctx)
     from tracks import cathedral_dress_ground as ground
     ground.plates(P, ctx)
+    P.hardware += (life_dress.jump_gates(P, ctx) + life_dress.lanterns(P, ctx, P.track['timed_hazards']) + life_dress.bats(P) + life_dress.smoke(P, ctx)
+                   + life_dress.pit_crew(P) + life_dress.water(P))      # last: the water and the crew leave the baked landmarks
     return P
 
 
 def life(P, ctx):
-    out = list(P.hardware)
+    from tracks.cathedral_dress_life import crowd_entries as varied_crowd
+    out = list(P.hardware) + varied_crowd(P) + flag_entries(P)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,

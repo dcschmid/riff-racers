@@ -1,0 +1,34 @@
+emitters {
+  id: "dust_0"
+  mode: PLAY_MODE_ONCE
+  duration: 0.35
+  space: EMISSION_SPACE_WORLD
+  position { x: 0.0 y: 0.0 z: 0.0 }
+  rotation { x: 0.0 y: 0.0 z: 0.0 w: 1.0 }
+  tile_source: "/game/content/fx/fx.atlas"
+  animation: "smoke_a"
+  material: "/game/render/fx_smoke.material"
+  blend_mode: BLEND_MODE_ALPHA
+  particle_orientation: PARTICLE_ORIENTATION_DEFAULT
+  inherit_velocity: 0.0
+  max_particle_count: 14
+  type: EMITTER_TYPE_SPHERE
+  start_delay: 0.0
+  properties { key: EMITTER_KEY_SPAWN_RATE points { x: 0.0 y: 36.0 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_SIZE_X points { x: 0.0 y: 1.6 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_SIZE_Y points { x: 0.0 y: 0.5 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_SIZE_Z points { x: 0.0 y: 1.6 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_PARTICLE_LIFE_TIME points { x: 0.0 y: 1.1 t_x: 1.0 t_y: 0.0 } spread: 0.3 }
+  properties { key: EMITTER_KEY_PARTICLE_SPEED points { x: 0.0 y: 3.2 t_x: 1.0 t_y: 0.0 } spread: 1.4 }
+  properties { key: EMITTER_KEY_PARTICLE_SIZE points { x: 0.0 y: 1.9 t_x: 1.0 t_y: 0.0 } spread: 0.6 }
+  properties { key: EMITTER_KEY_PARTICLE_RED points { x: 0.0 y: 0.5 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_PARTICLE_GREEN points { x: 0.0 y: 0.48 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_PARTICLE_BLUE points { x: 0.0 y: 0.58 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  properties { key: EMITTER_KEY_PARTICLE_ALPHA points { x: 0.0 y: 1.0 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
+  particle_properties { key: PARTICLE_KEY_RED points { x: 0.0 y: 1.0 t_x: 1.0 t_y: 0.0 } points { x: 1.0 y: 1.0 t_x: 1.0 t_y: 0.0 } }
+  particle_properties { key: PARTICLE_KEY_GREEN points { x: 0.0 y: 1.0 t_x: 1.0 t_y: 0.0 } points { x: 1.0 y: 1.0 t_x: 1.0 t_y: 0.0 } }
+  particle_properties { key: PARTICLE_KEY_BLUE points { x: 0.0 y: 1.0 t_x: 1.0 t_y: 0.0 } points { x: 1.0 y: 1.0 t_x: 1.0 t_y: 0.0 } }
+  particle_properties { key: PARTICLE_KEY_SCALE points { x: 0.0 y: 0.5 t_x: 1.0 t_y: 0.0 } points { x: 0.6 y: 1.0 t_x: 1.0 t_y: 0.0 } points { x: 1.0 y: 1.2 t_x: 1.0 t_y: 0.0 } }
+  particle_properties { key: PARTICLE_KEY_ALPHA points { x: 0.0 y: 0.0 t_x: 1.0 t_y: 0.0 } points { x: 0.1 y: 0.75 t_x: 1.0 t_y: 0.0 } points { x: 1.0 y: 0.0 t_x: 1.0 t_y: 0.0 } }
+  modifiers { type: MODIFIER_TYPE_DRAG position { x: 0.0 y: 0.0 z: 0.0 } rotation { x: 0.0 y: 0.0 z: 0.0 w: 1.0 } use_direction: 0 properties { key: MODIFIER_KEY_MAGNITUDE points { x: 0.0 y: 1.6 t_x: 1.0 t_y: 0.0 } spread: 0.0 } }
+}

@@ -2,6 +2,7 @@
 canyon rim) and the GLACIER CUT (the ice gate and the walls of the crevasse). Everything is placed from the route polylines of `track['shortcuts']`, which `frostfire_run_cuts.py` wrote, so a retune
 of the routes moves the dressing with them."""
 import math
+from layout_props import SIZE
 from track_geometry import main_distance
 from tracks import frostfire_run_cuts as cuts
 
@@ -46,6 +47,17 @@ def first_clear(P, r, lo, hi, half, step=2.0, margin=2.5):
     return hi
 
 
+def last_clear(P, r, lo, hi, half, step=2.0, margin=2.5):
+    """Last chord position in [lo, hi] (searching down from hi) where both ends of a `half` wide gate stand clear of the main road; None when there is none."""
+    s = hi
+    while s >= lo:
+        x, z, y, yaw, air = on_route(r, s)
+        if all(clear_of_road(P, *side(x, z, yaw, v), margin) for v in (-half, half)):
+            return s
+        s -= step
+    return None
+
+
 def high_road(P, ctx):
     r = route(P, 'high_road')
     L = length(r)
@@ -53,9 +65,10 @@ def high_road(P, ctx):
     s_in = first_clear(P, r, 26.0, 70.0, 9.0)
     x, z, y, yaw, _ = on_route(r, s_in)
     P.put('high_portal', 'ff-high-portal', x, z, yaw + math.pi, y, spans=True)
-    s_out = L - first_clear(P, r, 26.0, 60.0, 9.0) + 8.0 if False else L - 30.0
-    x, z, y, yaw, _ = on_route(r, s_out)
-    P.put('high_portal', 'ff-high-portal', x, z, yaw + math.pi, y, spans=True)
+    s_out = last_clear(P, r, L - 130.0, L - 30.0, 9.0)      # the merge portal stands where the legs are clear of the Low Road (the deck is flush with the road in the last 40 m)
+    if s_out is not None:
+        x, z, y, yaw, _ = on_route(r, s_out)
+        P.put('high_portal', 'ff-high-portal', x, z, yaw + math.pi, y, spans=True)
     # lantern posts on both edges of the ledge, a timber trestle under it every 15 m
     s = 12.0
     k = 0
@@ -141,5 +154,7 @@ def glacier(P, ctx):
     for s_, name in ((8.0, 'ff-crystal-a'), (L - 8.0, 'ff-crystal-b'), (L * .5, 'ff-crystal-c')):
         x, z, y, yaw, _ = on_route(r, s_)
         for sg in (-1, 1):
-            px, pz = side(x, z, yaw, sg * (c['width'] / 2 + 3.4))
-            P.put('mouth_crystal', name, px, pz, yaw + sg * .8, y, spans=True)
+            for reach in (3.4, 5.2, 7.0, 9.0, 12.0, 15.0):                    # the cluster stands beside the mouth, never in it: clear of the corridor walls and of the main road
+                px, pz = side(x, z, yaw, sg * (c['width'] / 2 + reach))
+                if clear_of_road(P, px, pz, max(SIZE.get(name, (8, 8))) / 2 + 1.0) and P.put('mouth_crystal', name, px, pz, yaw + sg * .8, y, spans=True):
+                    break

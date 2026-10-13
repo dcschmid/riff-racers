@@ -9,7 +9,7 @@ from generate import geometry, route_geometry, route_walls, ground_box, build, s
 import track_paths
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from metal_props import modular_barriers
-import circuit_features, circuit_chunks, circuit_w1
+import circuit_features, circuit_chunks, circuit_w1, circuit_wear, circuit_masonry
 from anime_style import polish_surface
 OUT=ROOT/'assets/processed'
 
@@ -173,6 +173,7 @@ def circuit(paths):
     clear(); track=json.loads((ROOT/paths.track_json).read_text())
     pal=track.get('palette',{})      # per-track colours; absent for Iron Chorus => legacy values
     def col(name,default): return tuple(pal[name]) if name in pal else default
+    masonry=circuit_masonry.enabled(track)        # a stone track (the Cathedral Circuit): routes, ramps and corridors are built by circuit_masonry instead of the neon / steel versions
     dark=(.08,.09,.13); steel=(.24,.28,.34); orange=col('curb_a',(.95,.30,.06)); cream=col('curb_b',(.82,.82,.84))
     gx,gz,gw,gd=ground_box(track)
     cube('ash-field',gx,-.6,gz,gw,1,gd,col('ground',(.052,.055,.07)))
@@ -193,12 +194,13 @@ def circuit(paths):
     for chunk in track['chunks']:
         if chunk['nodes']:
             road_edges(track,orange,cream,chunk['nodes'][0],chunk['nodes'][1],'ribbon:'+chunk['id'])
+    circuit_wear.wear(track,cube)            # tyre marks, patches, cracks and dirt on the asphalt (visual only)
     for i,piece in enumerate([] if modular_barriers(track,walls) else walls):
         cube('barrier',*piece[:6],steel if i%4<2 else dark,*piece[6:])
         x,y,z,w,h,d,yaw,pitch=piece
         cube('barrier-top',x,y+h/2+.03,z,w+.08,.08,d,orange,yaw)
     bridges=[r for r in track['shortcuts'] if r.get('kind','bridge') in ('bridge','drop')]
-    for piece in [q for r in bridges for q in route_geometry({'shortcuts':[r]})]:
+    for piece in [q for r in ([] if masonry else bridges) for q in route_geometry({'shortcuts':[r]})]:       # a masonry track builds its route decks in circuit_masonry.gallery
         cube('solo-deck',*piece[:6],col('bridge_deck',(.28,.12,.32)),*piece[6:])
         x,y,z,w,h,d,yaw,pitch=piece
         for sign in [-1,1]:
@@ -210,7 +212,7 @@ def circuit(paths):
             offset=sign*w*.4
             beam('solo-support',(x+math.cos(yaw)*offset,0,z-math.sin(yaw)*offset),
                 (x+math.cos(yaw)*offset,max(.1,y),z-math.sin(yaw)*offset),.13,col('bridge_post',steel))
-    for route in bridges:
+    for route in ([] if masonry else bridges):
         for n,p in enumerate(route['points']):
             if n==len(route['points'])-1: continue
             q=route['points'][n+1]; yaw=math.atan2(q['x']-p['x'],q['z']-p['z'])
@@ -218,13 +220,14 @@ def circuit(paths):
                 x,z=p['x']+math.cos(yaw)*sign*3,p['z']-math.sin(yaw)*sign*3
                 beam('solo-light-post',(x,p['y'],z),(x,p['y']+4.2,z),.13,col('bridge_post',steel))
                 for h in [1,2,3,4]: cube('solo-light',x,p['y']+h,z,.24,.38,.24,col('bridge_edge',(1,.12,.65)))
-    for piece in ramps:
+    for ramp_index,piece in enumerate(ramps):
+        variant=track['ramps'][ramp_index].get('variant')       # a palette may colour the edge of a ramp by its variant (ramp_edge_normal, ramp_edge_risk): the colour code of the safe and the risky ramp
         cube('launch-deck',*piece[:6],col('ramp_deck',(.17,.075,.05)),*piece[6:])
         x,y,z,w,h,d,yaw,pitch=piece
         rotation=Euler((pitch,0,yaw)).to_matrix()
         for side in [-1,1]:
             offset=rotation@Vector((side*(w/2-.18),0,h/2+.035))
-            cube('ramp-edge',x+offset.x,y+offset.z,z-offset.y,.12,.04,d*.94,col('ramp_edge',(1,.38,.055)),yaw,pitch)
+            cube('ramp-edge',x+offset.x,y+offset.z,z-offset.y,.12,.04,d*.94,col('ramp_edge_'+str(variant),col('ramp_edge',(1,.38,.055))),yaw,pitch)
         # Broad white chevrons lie on the ramp plane and communicate its launch direction.
         for forward in [-d*.24,0,d*.24]:
             for side in [-1,1]:
@@ -244,14 +247,19 @@ def circuit(paths):
                 cube('boost-chevron',p['x']+math.cos(yaw)*dx+math.sin(yaw)*dz,.08,p['z']-math.sin(yaw)*dx+math.cos(yaw)*dz,2,.035,.2,cream,yaw+sign*.45)
     circuit_features.landing_strips(track,cube)
     circuit_features.pulse_lanes(track,cube)
-    circuit_features.corridors(track,cube)
+    if masonry:
+        circuit_masonry.corridor_floor(track,cube,col); circuit_masonry.gallery(track,cube,col); circuit_masonry.ramp_bodies(track,cube,mesh_object,col)
+        circuit_masonry.approach(track,cube,col); circuit_masonry.hazard_marks(track,cube,col)
+        if circuit_masonry.steel(track): circuit_masonry.fork_marks(track,cube,col); circuit_masonry.terminals(track,cube,col)       # the industrial variant: painted lanes at the mouths and striped barrier terminals
+    else:
+        circuit_features.corridors(track,cube)
     circuit_features.pit_lane(track,cube)
     circuit_features.mosh_arena(track,cube,cylinder)
     circuit_features.tunnel_floor(track,cube)
     circuit_w1.track_extras(track,cube,cylinder,beam,col)
-    report=circuit_chunks.export_chunks(track,ROOT/paths.glb_dir)
+    report=circuit_chunks.export_chunks(track,ROOT/paths.glb_dir,CHUNK_FILTER)
     print('CIRCUIT CHUNKS',paths.id,json.dumps(report))
-    (ROOT/paths.report).write_text(json.dumps(report,indent=2)+'\n')
+    if not CHUNK_FILTER: (ROOT/paths.report).write_text(json.dumps(report,indent=2)+'\n')
     return report
 
 def spark():
@@ -263,7 +271,7 @@ def spark():
 
 OUT.mkdir(parents=True,exist_ok=True)
 MODULES={'circuit_features':'tools/blender/circuit_features.py','circuit_chunks':'tools/blender/circuit_chunks.py',
-    'track_geometry':'tools/asset_import/track_geometry.py'}
+    'circuit_wear':'tools/blender/circuit_wear.py','circuit_masonry':'tools/blender/circuit_masonry.py','track_geometry':'tools/asset_import/track_geometry.py'}
 
 def write_manifest(paths,chunk_report):
     track=json.loads((ROOT/paths.track_json).read_text())
@@ -282,6 +290,8 @@ def write_manifest(paths,chunk_report):
 # (repeatable); `--kit` also re-exports approved kit .blend files (needed after authoring a module).
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 only=[args[i+1] for i,a in enumerate(args) if a=='--track']
+# Review aid: `--chunks c08_cloister,c09_ruined_gallery` exports only those chunks (the others, the report and the manifest stay as they are, so ./tools/validate flags the track as stale until a full build)
+CHUNK_FILTER=args[args.index('--chunks')+1].split(',') if '--chunks' in args else None
 from anime_polish import export_approved
 selected=[t for t in track_paths.tracks(ROOT) if not only or t.id in only]
 if only:
@@ -290,5 +300,6 @@ if only:
 else:
     export_approved(); build(); kart(); spark()
 for paths in selected:
-    write_manifest(paths,circuit(paths))
+    report=circuit(paths)
+    if not CHUNK_FILTER: write_manifest(paths,report)
 print('ASSET BUILD COMPLETE:','tracks '+', '.join(t.id for t in selected) if only else 'kart.glb, circuit chunks, track.lua, circuit.collection')

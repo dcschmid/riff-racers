@@ -3,6 +3,10 @@
 -- Hazards never fill the road: a free lane stays open, and missing a pulse lane costs nothing.
 -- A hazard `kind` only changes its footprint and visuals: piston (default), gate and doom slide in from
 -- the wall as it extends; press drops a fixed footprint onto the road once it is nearly down.
+-- `swing` is a pendulum (a bell on a chain) over one lane: it swings along the road for ever, and only the middle of the arc is low enough to hit a kart.
+-- `burst` (a steam vent, an electric arc) is not a solid: it has the press cycle, and while it is live a kart inside its footprint loses speed (`penalty`) and is kicked sideways
+-- (`push`, m/s, toward the middle of the road), once per episode. Nothing stops the kart, so a hit costs a second and never the race.
+-- A hazard may carry `penalty` (a speed factor applied once per hit) on top of the push of the contact.
 local controller=require "game.core.kart.controller"
 local events=require "game.core.audio.events"
 local tuning=require "game.core.kart.tuning"
@@ -25,46 +29,116 @@ function M.piston(h,t)
     u=u-h.extended
     return smooth(1-u/h.retract),false
 end
+-- The same cycle as named stages with their progress 0..1, for visuals that do more than slide (a falling block that crumbles, a shadow that grows).
+function M.stage(h,t)
+    local idle=h.period-h.telegraph-h.strike-h.extended-h.retract
+    local u=(t-(h.offset or 0))%h.period
+    if u<idle then return "idle",u/idle end
+    u=u-idle
+    if u<h.telegraph then return "telegraph",u/h.telegraph end
+    u=u-h.telegraph
+    if u<h.strike then return "strike",u/h.strike end
+    u=u-h.strike
+    if u<h.extended then return "extended",u/h.extended end
+    u=u-h.extended
+    return "retract",u/h.retract
+end
+-- Pendulum: angle (rad) from the vertical, zero at the lowest point of the arc.
+function M.swing_angle(h,t)
+    return h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2)
+end
+-- Where the bell is: metres along the road from the pivot line (+forward) and the height of its rim above the road.
+function M.swing_state(h,t)
+    local angle=h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2)
+    return h.arm*math.sin(angle),h.pivot-h.arm*math.cos(angle)-h.drop
+end
 -- How far (metres from the wall) a hazard's solid reaches at time t; 0 while it is harmless.
+-- A swing reports its full `reach` while the bell hangs low enough to hit a kart (that is what the AI looks at).
 function M.extent(h,t)
+    if h.kind=="swing" then
+        local _,bottom=M.swing_state(h,t)
+        return bottom<(h.clear or 1.4) and h.reach or 0
+    end
     local e=M.piston(h,t)
-    if h.kind=="press" then return e>=(h.solid or .7) and h.reach or 0 end
+    if h.kind=="press" or h.kind=="burst" then return e>=(h.solid or .7) and h.reach or 0 end
     return e>(h.creep or 0)/h.reach+.02 and e*h.reach or 0
 end
 function M.lane_active(lane,beat)
     return (beat/lane.period+lane.phase)%1<lane.duty
 end
 local function beat(session) return session.clock.time*session.world.music.bpm/60 end
+-- A hit slows the kart once per episode (the flag clears when the kart leaves the footprint). Returns true for the hit that opens an episode.
+local function first_hit(session,id,h,k)
+    local hit=session.hazard_hits[id]
+    if hit[h.id] then return false end
+    hit[h.id]=true
+    if h.penalty then k.vx,k.vz,k.speed=k.vx*h.penalty,k.vz*h.penalty,k.speed*h.penalty end
+    events.emit(session.bus,"hazard_hit",{driver_id=id,hazard_id=h.id})
+    return true
+end
+-- Burst: a live footprint of `reach` metres from the wall and `length` along the road. A kart on the ground inside it is slowed and kicked toward the middle of the road once;
+-- a kart in the air above it (a jump) is not touched.
+local function burst_collide(session,id,k,track,h)
+    local hits=session.hazard_hits[id]
+    if M.extent(h,session.clock.time)<=0 then hits[h.id]=nil;return end
+    local p=track.points[h.node]
+    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
+    local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
+    local inside=k.grounded and math.abs(forward)<h.length/2+tuning.radius*.5
+        and h.side*lateral>wall-h.reach-tuning.radius*.5 and h.side*lateral<wall+tuning.radius
+    if not inside then hits[h.id]=nil;return end
+    if first_hit(session,id,h,k) and h.push then
+        k.vx,k.vz=k.vx-h.side*math.cos(p.yaw)*h.push,k.vz+h.side*math.sin(p.yaw)*h.push
+        k.speed=math.sqrt(k.vx*k.vx+k.vz*k.vz)
+    end
+end
+-- Swing: the bell is a vertical cylinder of radius `radius` at (along, lateral) in the road frame of its node, solid while its rim is below `clear`.
+-- A kart under it is pushed out sideways from the bell's axis and slowed by the hazard's penalty, once per hit.
+local function swing_collide(session,id,k,track,h)
+    local along,bottom=M.swing_state(h,session.clock.time)
+    local p=track.points[h.node]
+    local high=(k.y or 0)-(p.y or 0)
+    if bottom>=(h.clear or 1.4) or high+.7<=bottom or high>bottom+2*h.drop then session.hazard_hits[id][h.id]=nil;return end
+    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
+    local dx,dz=forward-along,lateral-h.lateral
+    local reach=h.radius+tuning.radius
+    local d=math.sqrt(dx*dx+dz*dz)
+    if d>=reach then session.hazard_hits[id][h.id]=nil;return end
+    if d<1e-3 then dx,dz,d=0,h.side,1 end
+    local s,c=math.sin(p.yaw),math.cos(p.yaw)
+    controller.contact(k,(dx*s+dz*c)/d,(dx*c-dz*s)/d,math.min(reach-d,.35),tuning)
+    first_hit(session,id,h,k)
+end
 -- Solid ram: resolve overlap along the shallower axis, capped per tick (no violent knockback).
 function M.collide(session,id)
     local k,track=session.karts[id],session.track
     local t=session.clock.time
     for _,h in ipairs(track.timed_hazards or {}) do
-        local reach=M.extent(h,t)
-        if reach>0 then
-            local p=track.points[h.node]
-            local forward,lateral=landings.frame(track,h.node,k.x,k.z)
-            local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
-            local front=wall-reach
-            local r=tuning.radius
-            local across=h.side*lateral+r-front
-            local along=h.length/2+r-math.abs(forward)
-            if across>0 and along>0 and h.side*lateral<wall+r then
-                local nx,nz,depth
-                if along<across then
-                    local sign=forward>=0 and 1 or -1
-                    nx,nz,depth=sign*math.sin(p.yaw),sign*math.cos(p.yaw),along
-                else
-                    nx,nz,depth=-h.side*math.cos(p.yaw),h.side*math.sin(p.yaw),across
-                end
-                controller.contact(k,nx,nz,math.min(depth,.35),tuning)
-                local hit=session.hazard_hits[id]
-                if not hit[h.id] then
-                    hit[h.id]=true
-                    events.emit(session.bus,"hazard_hit",{driver_id=id,hazard_id=h.id})
-                end
+        if h.kind=="swing" then swing_collide(session,id,k,track,h)
+        elseif h.kind=="burst" then burst_collide(session,id,k,track,h)
+        else
+            local reach=M.extent(h,t)
+            if reach>0 then
+                local p=track.points[h.node]
+                local forward,lateral=landings.frame(track,h.node,k.x,k.z)
+                local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
+                local front=wall-reach
+                local r=tuning.radius
+                local across=h.side*lateral+r-front
+                local along=h.length/2+r-math.abs(forward)
+                if across>0 and along>0 and h.side*lateral<wall+r then
+                    local nx,nz,depth
+                    if along<across then
+                        local sign=forward>=0 and 1 or -1
+                        nx,nz,depth=sign*math.sin(p.yaw),sign*math.cos(p.yaw),along
+                    else
+                        nx,nz,depth=-h.side*math.cos(p.yaw),h.side*math.sin(p.yaw),across
+                    end
+                    controller.contact(k,nx,nz,math.min(depth,.35),tuning)
+                    first_hit(session,id,h,k)
+                else session.hazard_hits[id][h.id]=nil end
             else session.hazard_hits[id][h.id]=nil end
-        else session.hazard_hits[id][h.id]=nil end
+        end
     end
 end
 -- Alternating boost lanes: entering an active lane boosts once per activation.

@@ -4,68 +4,68 @@
     "triangles": 41089
   },
   "c02_fang": {
-    "objects": 151,
-    "triangles": 20963
+    "objects": 162,
+    "triangles": 21095
   },
   "c03_fang": {
     "objects": 223,
     "triangles": 21669
   },
   "c04_fang": {
-    "objects": 214,
-    "triangles": 24724
+    "objects": 232,
+    "triangles": 24940
   },
   "c05_split": {
-    "objects": 307,
-    "triangles": 33827
+    "objects": 344,
+    "triangles": 34765
   },
   "c06_split": {
-    "objects": 305,
-    "triangles": 27985
+    "objects": 373,
+    "triangles": 28801
   },
   "c07_maw": {
-    "objects": 156,
-    "triangles": 24459
+    "objects": 159,
+    "triangles": 24700
   },
   "c08_rift": {
     "objects": 150,
-    "triangles": 21896
+    "triangles": 22021
   },
   "c09_rift": {
-    "objects": 248,
-    "triangles": 22467
+    "objects": 298,
+    "triangles": 23067
   },
   "c10_rift": {
-    "objects": 214,
-    "triangles": 22468
+    "objects": 259,
+    "triangles": 23008
   },
   "c11_rift": {
-    "objects": 124,
-    "triangles": 15285
+    "objects": 142,
+    "triangles": 15239
   },
   "c12_collapse": {
-    "objects": 267,
-    "triangles": 32959
+    "objects": 309,
+    "triangles": 33588
   },
   "c13_collapse": {
-    "objects": 260,
-    "triangles": 26937
+    "objects": 292,
+    "triangles": 27321
   },
   "c14_collapse": {
-    "objects": 137,
-    "triangles": 15618
+    "objects": 139,
+    "triangles": 16136
   },
   "c15_valhalla": {
-    "objects": 200,
-    "triangles": 23701
+    "objects": 201,
+    "triangles": 23779
   },
   "c16_valhalla": {
-    "objects": 168,
-    "triangles": 24697
+    "objects": 216,
+    "triangles": 25273
   },
   "c17_valhalla": {
-    "objects": 129,
-    "triangles": 18807
+    "objects": 149,
+    "triangles": 19220
   },
   "c18_pit": {
     "objects": 286,

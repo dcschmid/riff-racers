@@ -8,7 +8,7 @@ import math
 import random
 from layout_features import at
 from layout_props import SIZE, face_yaw
-from layout_life import entry
+from layout_life import entry, crowd_entries
 from track_geometry import main_distance
 from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
 from tracks.razorline_dress_bridge import bridge, piers
@@ -242,6 +242,8 @@ def dress(P, ctx):
     lamp_posts(P, ctx)
     breakneck(P, ctx)
     skyline(P, track, rng)
+    from tracks import razorline_dress_crowd as crowd
+    crowd.crowds(P, ctx)                                                   # animated riot terraces: only where the landmarks left room
     return P
 
 
@@ -266,7 +268,7 @@ def light_pools(P, ctx):
 
 
 def life(P, ctx):
-    out = list(P.hardware) + list(P.machines)
+    out = list(P.hardware) + list(P.machines) + crowd_entries(P)
     for k, (x, y, z, s, *rest) in enumerate(P.flames):
         # Layered flame: eight outer tongues flicker (stretch/thin, music-deepened), the bright core inside swirls on its own clock.
         out.append(entry(f'flame_{k}', 'flame-riot', x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3),

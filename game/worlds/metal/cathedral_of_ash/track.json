@@ -3266,7 +3266,90 @@
    "boost_duration": 0
   }
  ],
- "timed_hazards": [],
+ "timed_hazards": [
+  {
+   "id": "ruin_fall_1",
+   "node": 39,
+   "side": 1,
+   "offset": 0.0,
+   "reach": 6.0,
+   "kind": "press",
+   "period": 6.486,
+   "telegraph": 1.622,
+   "strike": 0.5,
+   "extended": 1.0,
+   "retract": 0.6,
+   "creep": 0.4,
+   "length": 5.0,
+   "solid": 0.9
+  },
+  {
+   "id": "ruin_fall_2",
+   "node": 48,
+   "side": -1,
+   "offset": 3.243,
+   "reach": 6.0,
+   "kind": "press",
+   "period": 6.486,
+   "telegraph": 1.622,
+   "strike": 0.5,
+   "extended": 1.0,
+   "retract": 0.6,
+   "creep": 0.4,
+   "length": 5.0,
+   "solid": 0.9
+  },
+  {
+   "id": "gargoyle_1",
+   "node": 112,
+   "side": 1,
+   "offset": 0.0,
+   "reach": 7.0,
+   "kind": "piston",
+   "period": 3.243,
+   "telegraph": 1.0,
+   "strike": 0.2,
+   "extended": 0.75,
+   "retract": 0.4,
+   "creep": 0.6,
+   "length": 2.0,
+   "penalty": 0.75
+  },
+  {
+   "id": "gargoyle_2",
+   "node": 113,
+   "side": -1,
+   "offset": 1.622,
+   "reach": 7.0,
+   "kind": "piston",
+   "period": 3.243,
+   "telegraph": 1.0,
+   "strike": 0.2,
+   "extended": 0.75,
+   "retract": 0.4,
+   "creep": 0.6,
+   "length": 2.0,
+   "penalty": 0.75
+  },
+  {
+   "id": "bell_pendulum",
+   "node": 293,
+   "side": 1,
+   "offset": 0.0,
+   "lateral": 4.2,
+   "kind": "swing",
+   "period": 3.243,
+   "arm": 8.0,
+   "pivot": 9.85,
+   "drop": 1.4,
+   "radius": 1.7,
+   "amplitude": 0.96,
+   "clear": 1.4,
+   "penalty": 0.7,
+   "reach": 8.75,
+   "length": 11.0
+  }
+ ],
  "pulse_lanes": [],
  "shortcuts": [
   {
@@ -3499,9 +3582,9 @@
    "kind": "gate"
   },
   {
-   "id": "respawn_41",
-   "node": 41,
-   "kind": "interval"
+   "id": "respawn_44",
+   "node": 44,
+   "kind": "transept_mid"
   },
   {
    "id": "respawn_50",
@@ -3557,11 +3640,6 @@
    "id": "respawn_105",
    "node": 105,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_110",
-   "node": 110,
-   "kind": "interval"
   },
   {
    "id": "respawn_116",
@@ -3870,6 +3948,93 @@
    "idea": "The grid in front of the nave, below the great rose window"
   }
  ],
+ "barrier_zones": [
+  {
+   "nodes": [
+    24,
+    63
+   ],
+   "style": "stone"
+  },
+  {
+   "nodes": [
+    98,
+    147
+   ],
+   "style": "stone"
+  },
+  {
+   "nodes": [
+    64,
+    97
+   ],
+   "style": "rail"
+  },
+  {
+   "nodes": [
+    148,
+    321
+   ],
+   "style": "rail"
+  },
+  {
+   "nodes": [
+    322,
+    360
+   ],
+   "style": "stone"
+  },
+  {
+   "nodes": [
+    33,
+    44
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    42,
+    53
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    106,
+    117
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    107,
+    118
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    287,
+    298
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    264,
+    282
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    295,
+    313
+   ],
+   "style": "heavy"
+  }
+ ],
+ "corner_miter": true,
  "pitlane": {
   "id": "cathedral_pit",
   "entry_node": 355,
@@ -5460,9 +5625,9 @@
  },
  "palette": {
   "asphalt": [
-   0.23,
-   0.24,
-   0.31
+   0.27,
+   0.28,
+   0.36
   ],
   "curb_a": [
    0.6,
@@ -5534,11 +5699,6 @@
    0.8,
    0.56
   ],
-  "pit_asphalt": [
-   0.19,
-   0.2,
-   0.27
-  ],
   "pit_apron": [
    0.33,
    0.3,
@@ -5558,9 +5718,220 @@
    0.95,
    0.78,
    0.34
+  ],
+  "masonry": true,
+  "kerb_a": [
+   0.46,
+   0.45,
+   0.54
+  ],
+  "kerb_b": [
+   0.3,
+   0.3,
+   0.38
+  ],
+  "ramp_body": [
+   0.23,
+   0.23,
+   0.31
+  ],
+  "approach": [
+   0.335,
+   0.335,
+   0.415
+  ],
+  "approach_band": [
+   0.92,
+   0.74,
+   0.42
+  ],
+  "corridor_floor": [
+   0.21,
+   0.21,
+   0.28
+  ],
+  "corridor_sill": [
+   0.4,
+   0.39,
+   0.47
+  ],
+  "corridor_seam": [
+   0.15,
+   0.15,
+   0.2
+  ],
+  "hazard_gold": [
+   0.86,
+   0.64,
+   0.2
+  ],
+  "hazard_field": [
+   0.07,
+   0.065,
+   0.09
+  ],
+  "landing_platform": [
+   0.8,
+   0.58,
+   0.26
+  ],
+  "landing_chevron": [
+   0.95,
+   0.92,
+   0.8
   ]
  },
  "landmarks": [
+  {
+   "id": "rubble_ledge_1",
+   "asset": "assets/processed/metal/cath-rubble-ledge.glb",
+   "position": {
+    "x": -52.857,
+    "y": 2.467,
+    "z": 270.623
+   },
+   "yaw": -2.7208
+  },
+  {
+   "id": "rubble_ledge_2",
+   "asset": "assets/processed/metal/cath-rubble-ledge.glb",
+   "position": {
+    "x": -93.441,
+    "y": 3.25,
+    "z": 280.215
+   },
+   "yaw": 0.5527
+  },
+  {
+   "id": "gargoyle_1",
+   "asset": "assets/processed/metal/cath-gargoyle-jet.glb",
+   "position": {
+    "x": 83.427,
+    "y": 7.367,
+    "z": 247.291
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "gargoyle_2",
+   "asset": "assets/processed/metal/cath-gargoyle-jet.glb",
+   "position": {
+    "x": 106.172,
+    "y": 7.1,
+    "z": 240.829
+   },
+   "yaw": 4.66
+  },
+  {
+   "id": "bell_portal_1",
+   "asset": "assets/processed/metal/cath-bell-beam.glb",
+   "position": {
+    "x": 325.864,
+    "y": 14.8,
+    "z": 184.136
+   },
+   "yaw": 3.0194
+  },
+  {
+   "id": "debris_1",
+   "asset": "assets/processed/metal/cath-rubble-pile-b.glb",
+   "position": {
+    "x": -19.617,
+    "y": 1.8,
+    "z": 266.423
+   },
+   "yaw": 0.3272,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": -0.25,
+      "y": 1.65,
+      "z": 0.0
+     },
+     "size": [
+      8.5,
+      3.3,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debris_2",
+   "asset": "assets/processed/metal/cath-rubble-pile-a.glb",
+   "position": {
+    "x": 57.468,
+    "y": 9.18,
+    "z": 311.833
+   },
+   "yaw": 3.1402,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 0.0,
+      "y": 1.65,
+      "z": 0.0
+     },
+     "size": [
+      7.0,
+      3.3,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debris_3",
+   "asset": "assets/processed/metal/cath-fallen-column.glb",
+   "position": {
+    "x": 220.412,
+    "y": 9.4,
+    "z": 118.464
+   },
+   "yaw": 1.8057,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 0.5,
+      "y": 1.65,
+      "z": -0.75
+     },
+     "size": [
+      11.0,
+      3.3,
+      4.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debris_4",
+   "asset": "assets/processed/metal/cath-pew-wreck.glb",
+   "position": {
+    "x": 146.301,
+    "y": 4.9,
+    "z": 131.493
+   },
+   "yaw": 3.1832,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 0.25,
+      "y": 1.65,
+      "z": -0.25
+     },
+     "size": [
+      6.5,
+      3.3,
+      5.5
+     ]
+    }
+   ]
+  },
   {
    "id": "start_gantry_1",
    "asset": "assets/processed/metal/cath-start-gantry.glb",
@@ -5569,7 +5940,61 @@
     "y": 0.0,
     "z": 0.0
    },
-   "yaw": 3.1416
+   "yaw": 3.1416,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 13.0,
+      "y": 1.65,
+      "z": 1.25
+     },
+     "size": [
+      2.0,
+      3.3,
+      1.5
+     ]
+    },
+    {
+     "id": "solid1",
+     "position": {
+      "x": -13.0,
+      "y": 1.65,
+      "z": 1.25
+     },
+     "size": [
+      3.0,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid2",
+     "position": {
+      "x": -13.0,
+      "y": 1.65,
+      "z": 1.75
+     },
+     "size": [
+      2.0,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid3",
+     "position": {
+      "x": -13.0,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      2.0,
+      3.3,
+      0.5
+     ]
+    }
+   ]
   },
   {
    "id": "stand_1",
@@ -6052,16 +6477,6 @@
    "yaw": 2.9496
   },
   {
-   "id": "apse_pool_1",
-   "asset": "assets/processed/metal/cath-water-a.glb",
-   "position": {
-    "x": -34.239,
-    "y": 0.0,
-    "z": 349.273
-   },
-   "yaw": 0.0
-  },
-  {
    "id": "apse_pier_1",
    "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
    "position": {
@@ -6325,21 +6740,21 @@
    "id": "cloister_gate_1",
    "asset": "assets/processed/metal/cath-cloister-gate.glb",
    "position": {
-    "x": 105.188,
+    "x": 104.02,
     "y": 4.9,
-    "z": 157.028
+    "z": 136.559
    },
-   "yaw": 0.0933
+   "yaw": 6.1258
   },
   {
    "id": "cloister_gate_2",
    "asset": "assets/processed/metal/cath-cloister-gate.glb",
    "position": {
-    "x": 102.703,
+    "x": 102.502,
     "y": 4.9,
-    "z": 85.856
+    "z": 110.447
    },
-   "yaw": -3.1067
+   "yaw": 3.3453
   },
   {
    "id": "ruin_wall_1",
@@ -8647,26 +9062,6 @@
    "yaw": -1.4835
   },
   {
-   "id": "gap_pool_1",
-   "asset": "assets/processed/metal/cath-water-a.glb",
-   "position": {
-    "x": 349.903,
-    "y": 0.0,
-    "z": 287.86
-   },
-   "yaw": -3.1067
-  },
-  {
-   "id": "gallery_pool_1",
-   "asset": "assets/processed/metal/cath-water-a.glb",
-   "position": {
-    "x": 214.665,
-    "y": 0.0,
-    "z": 254.748
-   },
-   "yaw": 0.0349
-  },
-  {
    "id": "gallery_pier_1",
    "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
    "position": {
@@ -8705,16 +9100,6 @@
     "z": 282.912
    },
    "yaw": 0.0349
-  },
-  {
-   "id": "canal_1",
-   "asset": "assets/processed/metal/cath-water-b.glb",
-   "position": {
-    "x": 201.68,
-    "y": 0.0,
-    "z": -25.143
-   },
-   "yaw": -1.5359
   },
   {
    "id": "torch_1",
@@ -9407,6 +9792,866 @@
    "yaw": 1.2804
   },
   {
+   "id": "balcony_1",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 336.492,
+    "y": 14.72,
+    "z": 402.398
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "balcony_2",
+   "asset": "assets/processed/metal/cath-balcony-a.glb",
+   "position": {
+    "x": 335.236,
+    "y": 14.72,
+    "z": 366.42
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "balcony_3",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 302.056,
+    "y": 14.72,
+    "z": 367.579
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "balcony_4",
+   "asset": "assets/processed/metal/cath-balcony-a.glb",
+   "position": {
+    "x": 297.379,
+    "y": 14.72,
+    "z": 233.661
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "balcony_5",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 330.559,
+    "y": 14.72,
+    "z": 232.502
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "balcony_6",
+   "asset": "assets/processed/metal/cath-balcony-a.glb",
+   "position": {
+    "x": 343.347,
+    "y": 9.12,
+    "z": 152.794
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "balcony_7",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 310.167,
+    "y": 9.12,
+    "z": 153.953
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "balcony_8",
+   "asset": "assets/processed/metal/cath-balcony-a.glb",
+   "position": {
+    "x": 308.911,
+    "y": 9.12,
+    "z": 117.975
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "balcony_9",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 342.091,
+    "y": 9.12,
+    "z": 116.816
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "balcony_10",
+   "asset": "assets/processed/metal/cath-balcony-a.glb",
+   "position": {
+    "x": 304.234,
+    "y": 8.842,
+    "z": -15.943
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "balcony_11",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 337.414,
+    "y": 8.842,
+    "z": -17.102
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "balcony_12",
+   "asset": "assets/processed/metal/cath-balcony-b.glb",
+   "position": {
+    "x": 190.863,
+    "y": 11.72,
+    "z": 124.699
+   },
+   "yaw": 1.6755
+  },
+  {
+   "id": "plateau_pier_1",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 238.311,
+    "y": 0.0,
+    "z": 358.798
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "plateau_pier_2",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 202.51,
+    "y": 0.0,
+    "z": 393.282
+   },
+   "yaw": 3.233
+  },
+  {
+   "id": "plateau_pier_3",
+   "asset": "assets/processed/metal/cath-ruin-pier-c.glb",
+   "position": {
+    "x": 248.857,
+    "y": 0.0,
+    "z": 389.303
+   },
+   "yaw": 2.0459
+  },
+  {
+   "id": "plateau_pier_4",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 265.196,
+    "y": 0.0,
+    "z": 430.904
+   },
+   "yaw": 7.0765
+  },
+  {
+   "id": "plateau_pier_5",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 286.761,
+    "y": 0.0,
+    "z": 389.33
+   },
+   "yaw": 5.4313
+  },
+  {
+   "id": "plateau_pier_6",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 341.052,
+    "y": 0.0,
+    "z": 410.693
+   },
+   "yaw": 10.6582
+  },
+  {
+   "id": "plateau_gate_1",
+   "asset": "assets/processed/metal/cath-arch-gate-a.glb",
+   "position": {
+    "x": 231.044,
+    "y": 0.0,
+    "z": 401.064
+   },
+   "yaw": 0.8858
+  },
+  {
+   "id": "marshal_post_1",
+   "asset": "assets/processed/metal/marshal-post-a.glb",
+   "position": {
+    "x": -15.032,
+    "y": 0.0,
+    "z": -54.255
+   },
+   "yaw": 1.3936
+  },
+  {
+   "id": "ruin_wall_16",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 29.33,
+    "y": 0.0,
+    "z": 324.585
+   },
+   "yaw": 1.2184
+  },
+  {
+   "id": "ruin_pier_7",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 107.834,
+    "y": 0.0,
+    "z": 322.817
+   },
+   "yaw": 3.9019
+  },
+  {
+   "id": "ruin_pier_8",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 139.501,
+    "y": 0.0,
+    "z": 235.416
+   },
+   "yaw": 4.42
+  },
+  {
+   "id": "ruin_wall_17",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 70.74,
+    "y": 0.0,
+    "z": 192.874
+   },
+   "yaw": 1.3439
+  },
+  {
+   "id": "ruin_tree_1",
+   "asset": "assets/processed/metal/cath-tree-b.glb",
+   "position": {
+    "x": 138.007,
+    "y": 0.0,
+    "z": 180.597
+   },
+   "yaw": 3.8354
+  },
+  {
+   "id": "ruin_bay_1",
+   "asset": "assets/processed/metal/cath-nave-bay-a.glb",
+   "position": {
+    "x": 97.362,
+    "y": 0.0,
+    "z": 130.357
+   },
+   "yaw": -4.4708
+  },
+  {
+   "id": "ruin_pier_9",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 142.369,
+    "y": 0.0,
+    "z": 65.232
+   },
+   "yaw": -0.9523
+  },
+  {
+   "id": "brazier_1",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": 76.758,
+    "y": 0.0,
+    "z": 41.224
+   },
+   "yaw": 1.3167
+  },
+  {
+   "id": "ruin_pier_10",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 138.107,
+    "y": 0.0,
+    "z": 80.177
+   },
+   "yaw": 3.3837
+  },
+  {
+   "id": "ruin_wall_18",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 146.624,
+    "y": 0.0,
+    "z": -0.533
+   },
+   "yaw": 0.1549
+  },
+  {
+   "id": "ruin_tree_2",
+   "asset": "assets/processed/metal/cath-tree-a.glb",
+   "position": {
+    "x": 170.699,
+    "y": 0.0,
+    "z": 84.643
+   },
+   "yaw": 2.811
+  },
+  {
+   "id": "ruin_wall_19",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 216.828,
+    "y": 0.0,
+    "z": 20.178
+   },
+   "yaw": -0.745
+  },
+  {
+   "id": "ruin_bay_2",
+   "asset": "assets/processed/metal/cath-nave-bay-b.glb",
+   "position": {
+    "x": 169.774,
+    "y": 0.0,
+    "z": 76.184
+   },
+   "yaw": 1.9821
+  },
+  {
+   "id": "ruin_tree_3",
+   "asset": "assets/processed/metal/cath-tree-b.glb",
+   "position": {
+    "x": 250.43,
+    "y": 0.0,
+    "z": 89.8
+   },
+   "yaw": -1.7759
+  },
+  {
+   "id": "ruin_pier_11",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 165.32,
+    "y": 0.0,
+    "z": 116.787
+   },
+   "yaw": 1.6057
+  },
+  {
+   "id": "ruin_wall_20",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 246.109,
+    "y": 0.0,
+    "z": 137.981
+   },
+   "yaw": -1.2959
+  },
+  {
+   "id": "brazier_2",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": 172.992,
+    "y": 0.0,
+    "z": 164.549
+   },
+   "yaw": 1.4257
+  },
+  {
+   "id": "ruin_wall_21",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 253.885,
+    "y": 0.0,
+    "z": 182.831
+   },
+   "yaw": -1.4061
+  },
+  {
+   "id": "ruin_pier_12",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 192.831,
+    "y": 0.0,
+    "z": 239.919
+   },
+   "yaw": 2.6736
+  },
+  {
+   "id": "ruin_bay_3",
+   "asset": "assets/processed/metal/cath-nave-bay-c.glb",
+   "position": {
+    "x": 257.019,
+    "y": 0.0,
+    "z": 161.347
+   },
+   "yaw": -0.3261
+  },
+  {
+   "id": "ruin_pier_13",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 236.051,
+    "y": 0.0,
+    "z": 254.394
+   },
+   "yaw": 2.3906
+  },
+  {
+   "id": "ruin_wall_22",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 337.468,
+    "y": 0.0,
+    "z": 249.313
+   },
+   "yaw": -1.8359
+  },
+  {
+   "id": "ruin_tree_4",
+   "asset": "assets/processed/metal/cath-tree-b.glb",
+   "position": {
+    "x": 231.16,
+    "y": 0.0,
+    "z": 247.804
+   },
+   "yaw": 0.8808
+  },
+  {
+   "id": "ruin_wall_23",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 257.46,
+    "y": 0.0,
+    "z": 321.584
+   },
+   "yaw": -2.6857
+  },
+  {
+   "id": "ruin_pier_14",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 198.37,
+    "y": 0.0,
+    "z": 272.815
+   },
+   "yaw": 0.5978
+  },
+  {
+   "id": "brazier_3",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": 268.727,
+    "y": 0.0,
+    "z": 321.813
+   },
+   "yaw": -1.6057
+  },
+  {
+   "id": "ruin_bay_4",
+   "asset": "assets/processed/metal/cath-nave-bay-a.glb",
+   "position": {
+    "x": 173.309,
+    "y": 0.0,
+    "z": 345.554
+   },
+   "yaw": 1.8457
+  },
+  {
+   "id": "ruin_wall_24",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 254.098,
+    "y": 0.0,
+    "z": 366.747
+   },
+   "yaw": -1.7159
+  },
+  {
+   "id": "ruin_tree_5",
+   "asset": "assets/processed/metal/cath-tree-a.glb",
+   "position": {
+    "x": 189.553,
+    "y": 0.0,
+    "z": 409.418
+   },
+   "yaw": 2.1239
+  },
+  {
+   "id": "ruin_wall_25",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 261.713,
+    "y": 0.0,
+    "z": 360.468
+   },
+   "yaw": -0.1232
+  },
+  {
+   "id": "ruin_pier_15",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 265.546,
+    "y": 0.0,
+    "z": 455.407
+   },
+   "yaw": 3.0565
+  },
+  {
+   "id": "ruin_tree_6",
+   "asset": "assets/processed/metal/cath-tree-b.glb",
+   "position": {
+    "x": 279.797,
+    "y": 0.0,
+    "z": 375.046
+   },
+   "yaw": 0.3513
+  },
+  {
+   "id": "ruin_pier_16",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 338.429,
+    "y": 0.0,
+    "z": 422.58
+   },
+   "yaw": 3.7273
+  },
+  {
+   "id": "ruin_bay_5",
+   "asset": "assets/processed/metal/cath-nave-bay-b.glb",
+   "position": {
+    "x": 267.67,
+    "y": 0.0,
+    "z": 368.506
+   },
+   "yaw": 1.3494
+  },
+  {
+   "id": "brazier_4",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": 363.523,
+    "y": 0.0,
+    "z": 351.224
+   },
+   "yaw": -1.3559
+  },
+  {
+   "id": "ruin_wall_26",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 280.335,
+    "y": 0.0,
+    "z": 330.114
+   },
+   "yaw": -4.9175
+  },
+  {
+   "id": "ruin_pier_17",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 366.445,
+    "y": 0.0,
+    "z": 303.093
+   },
+   "yaw": -1.5359
+  },
+  {
+   "id": "ruin_pier_18",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 358.812,
+    "y": 0.0,
+    "z": 231.855
+   },
+   "yaw": 4.5149
+  },
+  {
+   "id": "ruin_wall_27",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 285.913,
+    "y": 0.0,
+    "z": 194.146
+   },
+   "yaw": 1.2992
+  },
+  {
+   "id": "ruin_bay_6",
+   "asset": "assets/processed/metal/cath-nave-bay-c.glb",
+   "position": {
+    "x": 364.5,
+    "y": 0.0,
+    "z": 185.376
+   },
+   "yaw": 4.8902
+  },
+  {
+   "id": "ruin_wall_28",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 285.33,
+    "y": 0.0,
+    "z": 156.185
+   },
+   "yaw": -4.7975
+  },
+  {
+   "id": "ruin_pier_19",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 370.745,
+    "y": 0.0,
+    "z": 127.186
+   },
+   "yaw": -1.4159
+  },
+  {
+   "id": "brazier_5",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": 288.387,
+    "y": 0.0,
+    "z": 104.047
+   },
+   "yaw": -4.9775
+  },
+  {
+   "id": "ruin_pier_20",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 364.058,
+    "y": 0.0,
+    "z": 75.388
+   },
+   "yaw": -1.5959
+  },
+  {
+   "id": "ruin_wall_29",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 280.201,
+    "y": 0.0,
+    "z": 52.301
+   },
+   "yaw": -4.4975
+  },
+  {
+   "id": "ruin_tree_7",
+   "asset": "assets/processed/metal/cath-tree-a.glb",
+   "position": {
+    "x": 368.24,
+    "y": 0.0,
+    "z": 23.21
+   },
+   "yaw": -1.7759
+  },
+  {
+   "id": "ruin_bay_7",
+   "asset": "assets/processed/metal/cath-nave-bay-a.glb",
+   "position": {
+    "x": 284.583,
+    "y": 0.0,
+    "z": 0.116
+   },
+   "yaw": -4.6775
+  },
+  {
+   "id": "ruin_pier_21",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 367.297,
+    "y": 0.0,
+    "z": -72.029
+   },
+   "yaw": -0.8247
+  },
+  {
+   "id": "ruin_tree_8",
+   "asset": "assets/processed/metal/cath-tree-b.glb",
+   "position": {
+    "x": 277.383,
+    "y": 0.0,
+    "z": -21.259
+   },
+   "yaw": -3.6532
+  },
+  {
+   "id": "ruin_pier_22",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 259.785,
+    "y": 0.0,
+    "z": -109.223
+   },
+   "yaw": 0.0949
+  },
+  {
+   "id": "ruin_wall_30",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 233.049,
+    "y": 0.0,
+    "z": -15.232
+   },
+   "yaw": -2.8067
+  },
+  {
+   "id": "brazier_6",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": 199.682,
+    "y": 0.0,
+    "z": -111.126
+   },
+   "yaw": -0.0851
+  },
+  {
+   "id": "ruin_wall_31",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 170.443,
+    "y": 0.0,
+    "z": -17.378
+   },
+   "yaw": -3.0449
+  },
+  {
+   "id": "ruin_bay_8",
+   "asset": "assets/processed/metal/cath-nave-bay-b.glb",
+   "position": {
+    "x": 153.697,
+    "y": 0.0,
+    "z": -110.276
+   },
+   "yaw": -0.556
+  },
+  {
+   "id": "ruin_tree_9",
+   "asset": "assets/processed/metal/cath-tree-a.glb",
+   "position": {
+    "x": 113.531,
+    "y": 0.0,
+    "z": -30.72
+   },
+   "yaw": -3.1667
+  },
+  {
+   "id": "ruin_pier_23",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": 106.321,
+    "y": 0.0,
+    "z": -113.134
+   },
+   "yaw": -0.3227
+  },
+  {
+   "id": "ruin_wall_32",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": 54.279,
+    "y": 0.0,
+    "z": -40.51
+   },
+   "yaw": -3.4235
+  },
+  {
+   "id": "ruin_tree_10",
+   "asset": "assets/processed/metal/cath-tree-b.glb",
+   "position": {
+    "x": 11.102,
+    "y": 0.0,
+    "z": -123.99
+   },
+   "yaw": 0.3303
+  },
+  {
+   "id": "ruin_wall_33",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 39.162,
+    "y": 0.0,
+    "z": -44.895
+   },
+   "yaw": -1.7443
+  },
+  {
+   "id": "ruin_pier_24",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": -174.325,
+    "y": 0.0,
+    "z": 370.306
+   },
+   "yaw": 1.4781
+  },
+  {
+   "id": "brazier_7",
+   "asset": "assets/processed/metal/cath-brazier.glb",
+   "position": {
+    "x": -80.724,
+    "y": 0.0,
+    "z": 386.64
+   },
+   "yaw": -1.0047
+  },
+  {
+   "id": "ruin_pier_25",
+   "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
+   "position": {
+    "x": -112.827,
+    "y": 0.0,
+    "z": 479.388
+   },
+   "yaw": 2.9005
+  },
+  {
+   "id": "ruin_wall_34",
+   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
+   "position": {
+    "x": -43.076,
+    "y": 0.0,
+    "z": 416.516
+   },
+   "yaw": -0.2422
+  },
+  {
+   "id": "ruin_tree_11",
+   "asset": "assets/processed/metal/cath-tree-a.glb",
+   "position": {
+    "x": 7.733,
+    "y": 0.0,
+    "z": 489.74
+   },
+   "yaw": 3.5583
+  },
+  {
+   "id": "ruin_wall_35",
+   "asset": "assets/processed/metal/cath-ruin-wall-a.glb",
+   "position": {
+    "x": 4.641,
+    "y": 0.0,
+    "z": 395.495
+   },
+   "yaw": 0.4156
+  },
+  {
+   "id": "ruin_pier_26",
+   "asset": "assets/processed/metal/cath-ruin-pier-a.glb",
+   "position": {
+    "x": 101.013,
+    "y": 0.0,
+    "z": 412.73
+   },
+   "yaw": 4.2161
+  },
+  {
    "id": "pit_wall_1",
    "asset": "assets/processed/metal/cath-pit-wall-a.glb",
    "position": {
@@ -9854,7 +11099,35 @@
     "y": 0.0,
     "z": -82.693
    },
-   "yaw": -1.5358
+   "yaw": -1.5358,
+   "collision_boxes": [
+    {
+     "id": "solid2",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": -0.75
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid3",
+     "position": {
+      "x": -1.75,
+      "y": 1.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      3.3,
+      2.0
+     ]
+    }
+   ]
   },
   {
    "id": "pit_nose_2",
@@ -9864,7 +11137,61 @@
     "y": 0.0,
     "z": 44.458
    },
-   "yaw": -0.0
+   "yaw": -0.0,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 0.75,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      3.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid1",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": 0.25
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid2",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": -0.75
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid3",
+     "position": {
+      "x": -1.75,
+      "y": 1.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      3.3,
+      2.0
+     ]
+    }
+   ]
   },
   {
    "id": "pit_wall_45",
@@ -10294,7 +11621,48 @@
     "y": 0.0,
     "z": -82.861
    },
-   "yaw": -1.5936
+   "yaw": -1.5936,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 0.75,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      3.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid1",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": 0.25
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid2",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": -0.75
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    }
+   ]
   },
   {
    "id": "pit_nose_4",
@@ -10304,7 +11672,48 @@
     "y": 0.0,
     "z": 65.922
    },
-   "yaw": -0.0
+   "yaw": -0.0,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 0.75,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      3.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid1",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": 0.25
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    },
+    {
+     "id": "solid2",
+     "position": {
+      "x": 1.25,
+      "y": 1.65,
+      "z": -0.75
+     },
+     "size": [
+      2.5,
+      3.3,
+      0.5
+     ]
+    }
+   ]
   },
   {
    "id": "pit_bay_1_1",
@@ -10477,32 +11886,12 @@
    "yaw": -1.5708
   },
   {
-   "id": "pit_crew_1_0_1",
-   "asset": "assets/processed/metal/cath-pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": -36.902
-   },
-   "yaw": 1.5708
-  },
-  {
    "id": "pit_crew_1_1_1",
    "asset": "assets/processed/metal/cath-pit-crew-b.glb",
    "position": {
     "x": -34.7,
     "y": 0.0,
     "z": -33.102
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_crew_2_0_1",
-   "asset": "assets/processed/metal/cath-pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": -26.902
    },
    "yaw": 1.5708
   },
@@ -10517,32 +11906,12 @@
    "yaw": 1.5708
   },
   {
-   "id": "pit_crew_3_0_1",
-   "asset": "assets/processed/metal/cath-pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": -16.902
-   },
-   "yaw": 1.5708
-  },
-  {
    "id": "pit_crew_3_1_1",
    "asset": "assets/processed/metal/cath-pit-crew-b.glb",
    "position": {
     "x": -34.7,
     "y": 0.0,
     "z": -13.102
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_crew_4_0_1",
-   "asset": "assets/processed/metal/cath-pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": -6.902
    },
    "yaw": 1.5708
   },
@@ -10557,32 +11926,12 @@
    "yaw": 1.5708
   },
   {
-   "id": "pit_crew_5_0_1",
-   "asset": "assets/processed/metal/cath-pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": 3.098
-   },
-   "yaw": 1.5708
-  },
-  {
    "id": "pit_crew_5_1_1",
    "asset": "assets/processed/metal/cath-pit-crew-b.glb",
    "position": {
     "x": -34.7,
     "y": 0.0,
     "z": 6.898
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_crew_6_0_1",
-   "asset": "assets/processed/metal/cath-pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": 13.098
    },
    "yaw": 1.5708
   },
@@ -10793,16 +12142,6 @@
    "yaw": 0.0
   },
   {
-   "id": "pit_ruin_3",
-   "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
-   "position": {
-    "x": 11.153,
-    "y": 0.0,
-    "z": -119.0
-   },
-   "yaw": 0.0
-  },
-  {
    "id": "pit_south_tree_3",
    "asset": "assets/processed/metal/cath-tree-a.glb",
    "position": {
@@ -10823,7 +12162,7 @@
    "yaw": 0.9538
   },
   {
-   "id": "pit_ruin_4",
+   "id": "pit_ruin_3",
    "asset": "assets/processed/metal/cath-ruin-wall-b.glb",
    "position": {
     "x": -41.272,
@@ -11796,7 +13135,7 @@
    "id": "ground_plate_34",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 144.6,
+    "x": 225.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11806,7 +13145,7 @@
    "id": "ground_plate_35",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 171.6,
+    "x": 252.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11816,7 +13155,7 @@
    "id": "ground_plate_36",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 198.6,
+    "x": 279.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11826,7 +13165,7 @@
    "id": "ground_plate_37",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 225.6,
+    "x": 306.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11836,7 +13175,7 @@
    "id": "ground_plate_38",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 252.6,
+    "x": 333.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11846,7 +13185,7 @@
    "id": "ground_plate_39",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 279.6,
+    "x": 360.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11856,7 +13195,7 @@
    "id": "ground_plate_40",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 306.6,
+    "x": 387.6,
     "y": 0.0,
     "z": -113.7
    },
@@ -11866,9 +13205,9 @@
    "id": "ground_plate_41",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 333.6,
+    "x": -111.9,
     "y": 0.0,
-    "z": -113.7
+    "z": -86.7
    },
    "yaw": 0.0
   },
@@ -11876,9 +13215,9 @@
    "id": "ground_plate_42",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 360.6,
+    "x": -84.9,
     "y": 0.0,
-    "z": -113.7
+    "z": -86.7
    },
    "yaw": 1.5708
   },
@@ -11886,9 +13225,9 @@
    "id": "ground_plate_43",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 387.6,
+    "x": -57.9,
     "y": 0.0,
-    "z": -113.7
+    "z": -86.7
    },
    "yaw": 3.1416
   },
@@ -11896,7 +13235,7 @@
    "id": "ground_plate_44",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -111.9,
+    "x": 185.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11906,7 +13245,7 @@
    "id": "ground_plate_45",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -84.9,
+    "x": 293.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11916,7 +13255,7 @@
    "id": "ground_plate_46",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -57.9,
+    "x": 320.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11926,7 +13265,7 @@
    "id": "ground_plate_47",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 185.1,
+    "x": 347.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11936,7 +13275,7 @@
    "id": "ground_plate_48",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 293.1,
+    "x": 374.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11946,7 +13285,7 @@
    "id": "ground_plate_49",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 320.1,
+    "x": 401.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11956,7 +13295,7 @@
    "id": "ground_plate_50",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 347.1,
+    "x": 428.1,
     "y": 0.0,
     "z": -86.7
    },
@@ -11966,9 +13305,9 @@
    "id": "ground_plate_51",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 374.1,
+    "x": -98.4,
     "y": 0.0,
-    "z": -86.7
+    "z": -59.7
    },
    "yaw": 3.1416
   },
@@ -11976,9 +13315,9 @@
    "id": "ground_plate_52",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 401.1,
+    "x": -71.4,
     "y": 0.0,
-    "z": -86.7
+    "z": -59.7
    },
    "yaw": 4.7124
   },
@@ -11986,9 +13325,9 @@
    "id": "ground_plate_53",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 428.1,
+    "x": 387.6,
     "y": 0.0,
-    "z": -86.7
+    "z": -59.7
    },
    "yaw": 0.0
   },
@@ -11996,9 +13335,9 @@
    "id": "ground_plate_54",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -98.4,
+    "x": -111.9,
     "y": 0.0,
-    "z": -59.7
+    "z": -32.7
    },
    "yaw": 1.5708
   },
@@ -12006,9 +13345,9 @@
    "id": "ground_plate_55",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -71.4,
+    "x": -84.9,
     "y": 0.0,
-    "z": -59.7
+    "z": -32.7
    },
    "yaw": 3.1416
   },
@@ -12016,9 +13355,9 @@
    "id": "ground_plate_56",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 387.6,
+    "x": 77.1,
     "y": 0.0,
-    "z": -59.7
+    "z": -32.7
    },
    "yaw": 4.7124
   },
@@ -12026,7 +13365,7 @@
    "id": "ground_plate_57",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -111.9,
+    "x": 104.1,
     "y": 0.0,
     "z": -32.7
    },
@@ -12036,7 +13375,7 @@
    "id": "ground_plate_58",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -84.9,
+    "x": 131.1,
     "y": 0.0,
     "z": -32.7
    },
@@ -12046,7 +13385,7 @@
    "id": "ground_plate_59",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 50.1,
+    "x": 158.1,
     "y": 0.0,
     "z": -32.7
    },
@@ -12056,7 +13395,7 @@
    "id": "ground_plate_60",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 77.1,
+    "x": 266.1,
     "y": 0.0,
     "z": -32.7
    },
@@ -12066,7 +13405,7 @@
    "id": "ground_plate_61",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 104.1,
+    "x": 374.1,
     "y": 0.0,
     "z": -32.7
    },
@@ -12076,7 +13415,7 @@
    "id": "ground_plate_62",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 131.1,
+    "x": 401.1,
     "y": 0.0,
     "z": -32.7
    },
@@ -12086,9 +13425,9 @@
    "id": "ground_plate_63",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 158.1,
+    "x": -125.4,
     "y": 0.0,
-    "z": -32.7
+    "z": -5.7
    },
    "yaw": 3.1416
   },
@@ -12096,9 +13435,9 @@
    "id": "ground_plate_64",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 266.1,
+    "x": -98.4,
     "y": 0.0,
-    "z": -32.7
+    "z": -5.7
    },
    "yaw": 4.7124
   },
@@ -12106,9 +13445,9 @@
    "id": "ground_plate_65",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 374.1,
+    "x": -71.4,
     "y": 0.0,
-    "z": -32.7
+    "z": -5.7
    },
    "yaw": 0.0
   },
@@ -12116,9 +13455,9 @@
    "id": "ground_plate_66",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 401.1,
+    "x": 63.6,
     "y": 0.0,
-    "z": -32.7
+    "z": -5.7
    },
    "yaw": 1.5708
   },
@@ -12126,7 +13465,7 @@
    "id": "ground_plate_67",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -125.4,
+    "x": 90.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12136,7 +13475,7 @@
    "id": "ground_plate_68",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -98.4,
+    "x": 117.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12146,7 +13485,7 @@
    "id": "ground_plate_69",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -71.4,
+    "x": 252.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12156,7 +13495,7 @@
    "id": "ground_plate_70",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 63.6,
+    "x": 360.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12166,7 +13505,7 @@
    "id": "ground_plate_71",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 90.6,
+    "x": 387.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12176,7 +13515,7 @@
    "id": "ground_plate_72",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 117.6,
+    "x": 414.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12186,7 +13525,7 @@
    "id": "ground_plate_73",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 144.6,
+    "x": 441.6,
     "y": 0.0,
     "z": -5.7
    },
@@ -12196,9 +13535,9 @@
    "id": "ground_plate_74",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 252.6,
+    "x": -111.9,
     "y": 0.0,
-    "z": -5.7
+    "z": 21.3
    },
    "yaw": 1.5708
   },
@@ -12206,9 +13545,9 @@
    "id": "ground_plate_75",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 279.6,
+    "x": -84.9,
     "y": 0.0,
-    "z": -5.7
+    "z": 21.3
    },
    "yaw": 3.1416
   },
@@ -12216,9 +13555,9 @@
    "id": "ground_plate_76",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 360.6,
+    "x": 50.1,
     "y": 0.0,
-    "z": -5.7
+    "z": 21.3
    },
    "yaw": 4.7124
   },
@@ -12226,9 +13565,9 @@
    "id": "ground_plate_77",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 387.6,
+    "x": 77.1,
     "y": 0.0,
-    "z": -5.7
+    "z": 21.3
    },
    "yaw": 0.0
   },
@@ -12236,9 +13575,9 @@
    "id": "ground_plate_78",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 414.6,
+    "x": 104.1,
     "y": 0.0,
-    "z": -5.7
+    "z": 21.3
    },
    "yaw": 1.5708
   },
@@ -12246,9 +13585,9 @@
    "id": "ground_plate_79",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 441.6,
+    "x": 239.1,
     "y": 0.0,
-    "z": -5.7
+    "z": 21.3
    },
    "yaw": 3.1416
   },
@@ -12256,7 +13595,7 @@
    "id": "ground_plate_80",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -111.9,
+    "x": 266.1,
     "y": 0.0,
     "z": 21.3
    },
@@ -12266,7 +13605,7 @@
    "id": "ground_plate_81",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -84.9,
+    "x": 293.1,
     "y": 0.0,
     "z": 21.3
    },
@@ -12276,7 +13615,7 @@
    "id": "ground_plate_82",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 50.1,
+    "x": 374.1,
     "y": 0.0,
     "z": 21.3
    },
@@ -12286,7 +13625,7 @@
    "id": "ground_plate_83",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 77.1,
+    "x": 401.1,
     "y": 0.0,
     "z": 21.3
    },
@@ -12296,7 +13635,7 @@
    "id": "ground_plate_84",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 104.1,
+    "x": 428.1,
     "y": 0.0,
     "z": 21.3
    },
@@ -12306,9 +13645,9 @@
    "id": "ground_plate_85",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 212.1,
+    "x": -125.4,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 0.0
   },
@@ -12316,9 +13655,9 @@
    "id": "ground_plate_86",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 239.1,
+    "x": -98.4,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 1.5708
   },
@@ -12326,9 +13665,9 @@
    "id": "ground_plate_87",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 266.1,
+    "x": -71.4,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 3.1416
   },
@@ -12336,9 +13675,9 @@
    "id": "ground_plate_88",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 293.1,
+    "x": 63.6,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 4.7124
   },
@@ -12346,9 +13685,9 @@
    "id": "ground_plate_89",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 374.1,
+    "x": 252.6,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 0.0
   },
@@ -12356,9 +13695,9 @@
    "id": "ground_plate_90",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 401.1,
+    "x": 360.6,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 1.5708
   },
@@ -12366,9 +13705,9 @@
    "id": "ground_plate_91",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 428.1,
+    "x": 387.6,
     "y": 0.0,
-    "z": 21.3
+    "z": 48.3
    },
    "yaw": 3.1416
   },
@@ -12376,7 +13715,7 @@
    "id": "ground_plate_92",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -125.4,
+    "x": 414.6,
     "y": 0.0,
     "z": 48.3
    },
@@ -12386,7 +13725,7 @@
    "id": "ground_plate_93",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -98.4,
+    "x": 441.6,
     "y": 0.0,
     "z": 48.3
    },
@@ -12396,9 +13735,9 @@
    "id": "ground_plate_94",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -71.4,
+    "x": -111.9,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 1.5708
   },
@@ -12406,9 +13745,9 @@
    "id": "ground_plate_95",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 63.6,
+    "x": -84.9,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 3.1416
   },
@@ -12416,9 +13755,9 @@
    "id": "ground_plate_96",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 252.6,
+    "x": -57.9,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 4.7124
   },
@@ -12426,9 +13765,9 @@
    "id": "ground_plate_97",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 279.6,
+    "x": 50.1,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 0.0
   },
@@ -12436,9 +13775,9 @@
    "id": "ground_plate_98",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 360.6,
+    "x": 77.1,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 1.5708
   },
@@ -12446,9 +13785,9 @@
    "id": "ground_plate_99",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 387.6,
+    "x": 239.1,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 3.1416
   },
@@ -12456,9 +13795,9 @@
    "id": "ground_plate_100",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 414.6,
+    "x": 266.1,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 4.7124
   },
@@ -12466,9 +13805,9 @@
    "id": "ground_plate_101",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 441.6,
+    "x": 293.1,
     "y": 0.0,
-    "z": 48.3
+    "z": 75.3
    },
    "yaw": 0.0
   },
@@ -12476,7 +13815,7 @@
    "id": "ground_plate_102",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -111.9,
+    "x": 374.1,
     "y": 0.0,
     "z": 75.3
    },
@@ -12486,7 +13825,7 @@
    "id": "ground_plate_103",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -84.9,
+    "x": 401.1,
     "y": 0.0,
     "z": 75.3
    },
@@ -12496,7 +13835,7 @@
    "id": "ground_plate_104",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -57.9,
+    "x": 428.1,
     "y": 0.0,
     "z": 75.3
    },
@@ -12506,9 +13845,9 @@
    "id": "ground_plate_105",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 50.1,
+    "x": -125.4,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 0.0
   },
@@ -12516,9 +13855,9 @@
    "id": "ground_plate_106",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 77.1,
+    "x": -98.4,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 1.5708
   },
@@ -12526,9 +13865,9 @@
    "id": "ground_plate_107",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 158.1,
+    "x": -71.4,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 3.1416
   },
@@ -12536,9 +13875,9 @@
    "id": "ground_plate_108",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 239.1,
+    "x": -44.4,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 4.7124
   },
@@ -12546,9 +13885,9 @@
    "id": "ground_plate_109",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 266.1,
+    "x": 63.6,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 0.0
   },
@@ -12556,9 +13895,9 @@
    "id": "ground_plate_110",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 293.1,
+    "x": 171.6,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 1.5708
   },
@@ -12566,9 +13905,9 @@
    "id": "ground_plate_111",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 374.1,
+    "x": 252.6,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 3.1416
   },
@@ -12576,9 +13915,9 @@
    "id": "ground_plate_112",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 401.1,
+    "x": 279.6,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 4.7124
   },
@@ -12586,9 +13925,9 @@
    "id": "ground_plate_113",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 428.1,
+    "x": 360.6,
     "y": 0.0,
-    "z": 75.3
+    "z": 102.3
    },
    "yaw": 0.0
   },
@@ -12596,7 +13935,7 @@
    "id": "ground_plate_114",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -125.4,
+    "x": 387.6,
     "y": 0.0,
     "z": 102.3
    },
@@ -12606,7 +13945,7 @@
    "id": "ground_plate_115",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -98.4,
+    "x": 414.6,
     "y": 0.0,
     "z": 102.3
    },
@@ -12616,7 +13955,7 @@
    "id": "ground_plate_116",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -71.4,
+    "x": 441.6,
     "y": 0.0,
     "z": 102.3
    },
@@ -12626,9 +13965,9 @@
    "id": "ground_plate_117",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -44.4,
+    "x": -111.9,
     "y": 0.0,
-    "z": 102.3
+    "z": 129.3
    },
    "yaw": 0.0
   },
@@ -12636,9 +13975,9 @@
    "id": "ground_plate_118",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 63.6,
+    "x": -84.9,
     "y": 0.0,
-    "z": 102.3
+    "z": 129.3
    },
    "yaw": 1.5708
   },
@@ -12646,9 +13985,9 @@
    "id": "ground_plate_119",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 171.6,
+    "x": -57.9,
     "y": 0.0,
-    "z": 102.3
+    "z": 129.3
    },
    "yaw": 3.1416
   },
@@ -12656,9 +13995,9 @@
    "id": "ground_plate_120",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 252.6,
+    "x": 50.1,
     "y": 0.0,
-    "z": 102.3
+    "z": 129.3
    },
    "yaw": 4.7124
   },
@@ -12666,9 +14005,9 @@
    "id": "ground_plate_121",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 279.6,
+    "x": 77.1,
     "y": 0.0,
-    "z": 102.3
+    "z": 129.3
    },
    "yaw": 0.0
   },
@@ -12676,134 +14015,14 @@
    "id": "ground_plate_122",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 360.6,
+    "x": 266.1,
     "y": 0.0,
-    "z": 102.3
+    "z": 129.3
    },
    "yaw": 1.5708
   },
   {
    "id": "ground_plate_123",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 387.6,
-    "y": 0.0,
-    "z": 102.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_124",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 414.6,
-    "y": 0.0,
-    "z": 102.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_125",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 441.6,
-    "y": 0.0,
-    "z": 102.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_126",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -111.9,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_127",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -84.9,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_128",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -57.9,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_129",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 50.1,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_130",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 77.1,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_131",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 185.1,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_132",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 239.1,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_133",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 266.1,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_134",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 293.1,
-    "y": 0.0,
-    "z": 129.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_135",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 374.1,
@@ -12813,7 +14032,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_136",
+   "id": "ground_plate_124",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": 401.1,
@@ -12823,7 +14042,7 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_137",
+   "id": "ground_plate_125",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 428.1,
@@ -12833,7 +14052,7 @@
    "yaw": 0.0
   },
   {
-   "id": "ground_plate_138",
+   "id": "ground_plate_126",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -125.4,
@@ -12843,7 +14062,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ground_plate_139",
+   "id": "ground_plate_127",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": -98.4,
@@ -12853,7 +14072,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_140",
+   "id": "ground_plate_128",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -71.4,
@@ -12863,7 +14082,7 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_141",
+   "id": "ground_plate_129",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -44.4,
@@ -12873,7 +14092,7 @@
    "yaw": 0.0
   },
   {
-   "id": "ground_plate_142",
+   "id": "ground_plate_130",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": 63.6,
@@ -12883,7 +14102,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ground_plate_143",
+   "id": "ground_plate_131",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 171.6,
@@ -12893,118 +14112,78 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_144",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 252.6,
-    "y": 0.0,
-    "z": 156.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_145",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 279.6,
-    "y": 0.0,
-    "z": 156.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_146",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 360.6,
-    "y": 0.0,
-    "z": 156.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_147",
+   "id": "ground_plate_132",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 387.6,
     "y": 0.0,
     "z": 156.3
    },
-   "yaw": 3.1416
+   "yaw": 4.7124
   },
   {
-   "id": "ground_plate_148",
+   "id": "ground_plate_133",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": 414.6,
     "y": 0.0,
     "z": 156.3
    },
-   "yaw": 4.7124
+   "yaw": 0.0
   },
   {
-   "id": "ground_plate_149",
+   "id": "ground_plate_134",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -138.9,
     "y": 0.0,
     "z": 183.3
    },
-   "yaw": 0.0
+   "yaw": 1.5708
   },
   {
-   "id": "ground_plate_150",
+   "id": "ground_plate_135",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -111.9,
     "y": 0.0,
     "z": 183.3
    },
-   "yaw": 1.5708
+   "yaw": 3.1416
   },
   {
-   "id": "ground_plate_151",
+   "id": "ground_plate_136",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": -84.9,
     "y": 0.0,
     "z": 183.3
    },
-   "yaw": 3.1416
+   "yaw": 4.7124
   },
   {
-   "id": "ground_plate_152",
+   "id": "ground_plate_137",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -57.9,
     "y": 0.0,
     "z": 183.3
    },
-   "yaw": 4.7124
+   "yaw": 0.0
   },
   {
-   "id": "ground_plate_153",
+   "id": "ground_plate_138",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 50.1,
     "y": 0.0,
     "z": 183.3
    },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_154",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 77.1,
-    "y": 0.0,
-    "z": 183.3
-   },
    "yaw": 1.5708
   },
   {
-   "id": "ground_plate_155",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "id": "ground_plate_139",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": 158.1,
     "y": 0.0,
@@ -13013,7 +14192,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_156",
+   "id": "ground_plate_140",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 185.1,
@@ -13023,47 +14202,7 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_157",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 239.1,
-    "y": 0.0,
-    "z": 183.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_158",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 266.1,
-    "y": 0.0,
-    "z": 183.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_159",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 293.1,
-    "y": 0.0,
-    "z": 183.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_160",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 374.1,
-    "y": 0.0,
-    "z": 183.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_161",
+   "id": "ground_plate_141",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 401.1,
@@ -13073,8 +14212,8 @@
    "yaw": 0.0
   },
   {
-   "id": "ground_plate_162",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "id": "ground_plate_142",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": 428.1,
     "y": 0.0,
@@ -13083,8 +14222,8 @@
    "yaw": 1.5708
   },
   {
-   "id": "ground_plate_163",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "id": "ground_plate_143",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -179.4,
     "y": 0.0,
@@ -13093,7 +14232,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_164",
+   "id": "ground_plate_144",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -152.4,
@@ -13103,8 +14242,8 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_165",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "id": "ground_plate_145",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": -125.4,
     "y": 0.0,
@@ -13113,8 +14252,8 @@
    "yaw": 0.0
   },
   {
-   "id": "ground_plate_166",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "id": "ground_plate_146",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -98.4,
     "y": 0.0,
@@ -13123,7 +14262,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ground_plate_167",
+   "id": "ground_plate_147",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -71.4,
@@ -13133,8 +14272,8 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_168",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "id": "ground_plate_148",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": -44.4,
     "y": 0.0,
@@ -13143,8 +14282,8 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_169",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "id": "ground_plate_149",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 36.6,
     "y": 0.0,
@@ -13153,12 +14292,212 @@
    "yaw": 0.0
   },
   {
+   "id": "ground_plate_150",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 144.6,
+    "y": 0.0,
+    "z": 210.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_151",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 171.6,
+    "y": 0.0,
+    "z": 210.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_152",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 360.6,
+    "y": 0.0,
+    "z": 210.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_153",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 387.6,
+    "y": 0.0,
+    "z": 210.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_154",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 414.6,
+    "y": 0.0,
+    "z": 210.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_155",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 441.6,
+    "y": 0.0,
+    "z": 210.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_156",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -219.9,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_157",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -192.9,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_158",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -165.9,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_159",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -138.9,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_160",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -111.9,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_161",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 131.1,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_162",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 158.1,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_163",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 185.1,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_164",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 374.1,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_165",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 401.1,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_166",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 428.1,
+    "y": 0.0,
+    "z": 237.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_167",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -233.4,
+    "y": 0.0,
+    "z": 264.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_168",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -206.4,
+    "y": 0.0,
+    "z": 264.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_169",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -179.4,
+    "y": 0.0,
+    "z": 264.3
+   },
+   "yaw": 0.0
+  },
+  {
    "id": "ground_plate_170",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 63.6,
+    "x": -152.4,
     "y": 0.0,
-    "z": 210.3
+    "z": 264.3
    },
    "yaw": 1.5708
   },
@@ -13168,7 +14507,7 @@
    "position": {
     "x": 144.6,
     "y": 0.0,
-    "z": 210.3
+    "z": 264.3
    },
    "yaw": 3.1416
   },
@@ -13178,7 +14517,7 @@
    "position": {
     "x": 171.6,
     "y": 0.0,
-    "z": 210.3
+    "z": 264.3
    },
    "yaw": 4.7124
   },
@@ -13186,9 +14525,9 @@
    "id": "ground_plate_173",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 360.6,
+    "x": 387.6,
     "y": 0.0,
-    "z": 210.3
+    "z": 264.3
    },
    "yaw": 0.0
   },
@@ -13196,9 +14535,9 @@
    "id": "ground_plate_174",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 387.6,
+    "x": 414.6,
     "y": 0.0,
-    "z": 210.3
+    "z": 264.3
    },
    "yaw": 1.5708
   },
@@ -13206,9 +14545,9 @@
    "id": "ground_plate_175",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 414.6,
+    "x": -246.9,
     "y": 0.0,
-    "z": 210.3
+    "z": 291.3
    },
    "yaw": 3.1416
   },
@@ -13216,9 +14555,9 @@
    "id": "ground_plate_176",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 441.6,
+    "x": -219.9,
     "y": 0.0,
-    "z": 210.3
+    "z": 291.3
    },
    "yaw": 4.7124
   },
@@ -13226,9 +14565,9 @@
    "id": "ground_plate_177",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -219.9,
+    "x": -192.9,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 0.0
   },
@@ -13236,9 +14575,9 @@
    "id": "ground_plate_178",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -192.9,
+    "x": -165.9,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 1.5708
   },
@@ -13246,9 +14585,9 @@
    "id": "ground_plate_179",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -165.9,
+    "x": -30.9,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 3.1416
   },
@@ -13256,9 +14595,9 @@
    "id": "ground_plate_180",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -138.9,
+    "x": -3.9,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 4.7124
   },
@@ -13266,9 +14605,9 @@
    "id": "ground_plate_181",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -111.9,
+    "x": 131.1,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 0.0
   },
@@ -13276,9 +14615,9 @@
    "id": "ground_plate_182",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 131.1,
+    "x": 158.1,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 1.5708
   },
@@ -13286,9 +14625,9 @@
    "id": "ground_plate_183",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 158.1,
+    "x": 185.1,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 3.1416
   },
@@ -13296,9 +14635,9 @@
    "id": "ground_plate_184",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 185.1,
+    "x": 401.1,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 4.7124
   },
@@ -13306,9 +14645,9 @@
    "id": "ground_plate_185",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 347.1,
+    "x": 428.1,
     "y": 0.0,
-    "z": 237.3
+    "z": 291.3
    },
    "yaw": 0.0
   },
@@ -13316,9 +14655,9 @@
    "id": "ground_plate_186",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 374.1,
+    "x": -233.4,
     "y": 0.0,
-    "z": 237.3
+    "z": 318.3
    },
    "yaw": 1.5708
   },
@@ -13326,9 +14665,9 @@
    "id": "ground_plate_187",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 401.1,
+    "x": -206.4,
     "y": 0.0,
-    "z": 237.3
+    "z": 318.3
    },
    "yaw": 3.1416
   },
@@ -13336,9 +14675,9 @@
    "id": "ground_plate_188",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 428.1,
+    "x": -179.4,
     "y": 0.0,
-    "z": 237.3
+    "z": 318.3
    },
    "yaw": 4.7124
   },
@@ -13346,9 +14685,9 @@
    "id": "ground_plate_189",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -233.4,
+    "x": -44.4,
     "y": 0.0,
-    "z": 264.3
+    "z": 318.3
    },
    "yaw": 0.0
   },
@@ -13356,9 +14695,9 @@
    "id": "ground_plate_190",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -206.4,
+    "x": -17.4,
     "y": 0.0,
-    "z": 264.3
+    "z": 318.3
    },
    "yaw": 1.5708
   },
@@ -13366,9 +14705,9 @@
    "id": "ground_plate_191",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -179.4,
+    "x": 9.6,
     "y": 0.0,
-    "z": 264.3
+    "z": 318.3
    },
    "yaw": 3.1416
   },
@@ -13376,9 +14715,9 @@
    "id": "ground_plate_192",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -152.4,
+    "x": 117.6,
     "y": 0.0,
-    "z": 264.3
+    "z": 318.3
    },
    "yaw": 4.7124
   },
@@ -13388,7 +14727,7 @@
    "position": {
     "x": 144.6,
     "y": 0.0,
-    "z": 264.3
+    "z": 318.3
    },
    "yaw": 0.0
   },
@@ -13398,252 +14737,12 @@
    "position": {
     "x": 171.6,
     "y": 0.0,
-    "z": 264.3
+    "z": 318.3
    },
    "yaw": 1.5708
   },
   {
    "id": "ground_plate_195",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 387.6,
-    "y": 0.0,
-    "z": 264.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_196",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 414.6,
-    "y": 0.0,
-    "z": 264.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_197",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -246.9,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_198",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -219.9,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_199",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -192.9,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_200",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -165.9,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_201",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -30.9,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_202",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -3.9,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_203",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 131.1,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_204",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 158.1,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_205",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 185.1,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_206",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 401.1,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_207",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 428.1,
-    "y": 0.0,
-    "z": 291.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_208",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -233.4,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_209",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -206.4,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_210",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -179.4,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_211",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -44.4,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_212",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -17.4,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_213",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 9.6,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_214",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 117.6,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_215",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 144.6,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_216",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 171.6,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_217",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 252.6,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_218",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 279.6,
-    "y": 0.0,
-    "z": 318.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_219",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 360.6,
@@ -13653,7 +14752,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_220",
+   "id": "ground_plate_196",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": 387.6,
@@ -13663,7 +14762,7 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_221",
+   "id": "ground_plate_197",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": 414.6,
@@ -13673,7 +14772,7 @@
    "yaw": 0.0
   },
   {
-   "id": "ground_plate_222",
+   "id": "ground_plate_198",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -246.9,
@@ -13683,7 +14782,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "ground_plate_223",
+   "id": "ground_plate_199",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
     "x": -219.9,
@@ -13693,7 +14792,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "ground_plate_224",
+   "id": "ground_plate_200",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -192.9,
@@ -13703,12 +14802,252 @@
    "yaw": 4.7124
   },
   {
-   "id": "ground_plate_225",
+   "id": "ground_plate_201",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
     "x": -165.9,
     "y": 0.0,
     "z": 345.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_202",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -84.9,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_203",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -3.9,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_204",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 23.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_205",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 104.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_206",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 131.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_207",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 347.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_208",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 374.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_209",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 401.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_210",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 428.1,
+    "y": 0.0,
+    "z": 345.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_211",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -233.4,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_212",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -206.4,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_213",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -98.4,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_214",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -71.4,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_215",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 9.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_216",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 36.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_217",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 117.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_218",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 144.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_219",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 171.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_220",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": 360.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_221",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 387.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "ground_plate_222",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": 414.6,
+    "y": 0.0,
+    "z": 372.3
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "ground_plate_223",
+   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
+   "position": {
+    "x": -246.9,
+    "y": 0.0,
+    "z": 399.3
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "ground_plate_224",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -219.9,
+    "y": 0.0,
+    "z": 399.3
+   },
+   "yaw": 4.7124
+  },
+  {
+   "id": "ground_plate_225",
+   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
+   "position": {
+    "x": -192.9,
+    "y": 0.0,
+    "z": 399.3
    },
    "yaw": 0.0
   },
@@ -13718,7 +15057,7 @@
    "position": {
     "x": -84.9,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 1.5708
   },
@@ -13726,9 +15065,9 @@
    "id": "ground_plate_227",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -3.9,
+    "x": -57.9,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 3.1416
   },
@@ -13736,9 +15075,9 @@
    "id": "ground_plate_228",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 23.1,
+    "x": -30.9,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 4.7124
   },
@@ -13748,7 +15087,7 @@
    "position": {
     "x": 104.1,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 0.0
   },
@@ -13758,7 +15097,7 @@
    "position": {
     "x": 131.1,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 1.5708
   },
@@ -13768,7 +15107,7 @@
    "position": {
     "x": 158.1,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 3.1416
   },
@@ -13778,7 +15117,7 @@
    "position": {
     "x": 185.1,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 4.7124
   },
@@ -13786,9 +15125,9 @@
    "id": "ground_plate_233",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 266.1,
+    "x": 374.1,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 0.0
   },
@@ -13796,9 +15135,9 @@
    "id": "ground_plate_234",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 347.1,
+    "x": 401.1,
     "y": 0.0,
-    "z": 345.3
+    "z": 399.3
    },
    "yaw": 1.5708
   },
@@ -13806,9 +15145,9 @@
    "id": "ground_plate_235",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 374.1,
+    "x": -233.4,
     "y": 0.0,
-    "z": 345.3
+    "z": 426.3
    },
    "yaw": 3.1416
   },
@@ -13816,9 +15155,9 @@
    "id": "ground_plate_236",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 401.1,
+    "x": -206.4,
     "y": 0.0,
-    "z": 345.3
+    "z": 426.3
    },
    "yaw": 4.7124
   },
@@ -13826,9 +15165,9 @@
    "id": "ground_plate_237",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 428.1,
+    "x": -179.4,
     "y": 0.0,
-    "z": 345.3
+    "z": 426.3
    },
    "yaw": 0.0
   },
@@ -13836,9 +15175,9 @@
    "id": "ground_plate_238",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -233.4,
+    "x": 90.6,
     "y": 0.0,
-    "z": 372.3
+    "z": 426.3
    },
    "yaw": 1.5708
   },
@@ -13846,9 +15185,9 @@
    "id": "ground_plate_239",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -206.4,
+    "x": 117.6,
     "y": 0.0,
-    "z": 372.3
+    "z": 426.3
    },
    "yaw": 3.1416
   },
@@ -13856,9 +15195,9 @@
    "id": "ground_plate_240",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -98.4,
+    "x": 333.6,
     "y": 0.0,
-    "z": 372.3
+    "z": 426.3
    },
    "yaw": 4.7124
   },
@@ -13866,9 +15205,9 @@
    "id": "ground_plate_241",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -71.4,
+    "x": 360.6,
     "y": 0.0,
-    "z": 372.3
+    "z": 426.3
    },
    "yaw": 0.0
   },
@@ -13876,9 +15215,9 @@
    "id": "ground_plate_242",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 9.6,
+    "x": 387.6,
     "y": 0.0,
-    "z": 372.3
+    "z": 426.3
    },
    "yaw": 1.5708
   },
@@ -13886,9 +15225,9 @@
    "id": "ground_plate_243",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 36.6,
+    "x": 414.6,
     "y": 0.0,
-    "z": 372.3
+    "z": 426.3
    },
    "yaw": 3.1416
   },
@@ -13896,9 +15235,9 @@
    "id": "ground_plate_244",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 117.6,
+    "x": -192.9,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 4.7124
   },
@@ -13906,9 +15245,9 @@
    "id": "ground_plate_245",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 144.6,
+    "x": -165.9,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 0.0
   },
@@ -13916,9 +15255,9 @@
    "id": "ground_plate_246",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 171.6,
+    "x": 50.1,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 1.5708
   },
@@ -13926,9 +15265,9 @@
    "id": "ground_plate_247",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 252.6,
+    "x": 77.1,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 3.1416
   },
@@ -13936,9 +15275,9 @@
    "id": "ground_plate_248",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 279.6,
+    "x": 104.1,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 4.7124
   },
@@ -13946,9 +15285,9 @@
    "id": "ground_plate_249",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 360.6,
+    "x": 239.1,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 0.0
   },
@@ -13956,9 +15295,9 @@
    "id": "ground_plate_250",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 387.6,
+    "x": 266.1,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 1.5708
   },
@@ -13966,9 +15305,9 @@
    "id": "ground_plate_251",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 414.6,
+    "x": 293.1,
     "y": 0.0,
-    "z": 372.3
+    "z": 453.3
    },
    "yaw": 3.1416
   },
@@ -13976,9 +15315,9 @@
    "id": "ground_plate_252",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -246.9,
+    "x": 320.1,
     "y": 0.0,
-    "z": 399.3
+    "z": 453.3
    },
    "yaw": 4.7124
   },
@@ -13986,9 +15325,9 @@
    "id": "ground_plate_253",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -219.9,
+    "x": 347.1,
     "y": 0.0,
-    "z": 399.3
+    "z": 453.3
    },
    "yaw": 0.0
   },
@@ -13996,9 +15335,9 @@
    "id": "ground_plate_254",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -192.9,
+    "x": -206.4,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 1.5708
   },
@@ -14006,9 +15345,9 @@
    "id": "ground_plate_255",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -84.9,
+    "x": -179.4,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 3.1416
   },
@@ -14016,9 +15355,9 @@
    "id": "ground_plate_256",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -57.9,
+    "x": -152.4,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 4.7124
   },
@@ -14026,9 +15365,9 @@
    "id": "ground_plate_257",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -30.9,
+    "x": -125.4,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 0.0
   },
@@ -14036,9 +15375,9 @@
    "id": "ground_plate_258",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -3.9,
+    "x": 9.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 1.5708
   },
@@ -14046,9 +15385,9 @@
    "id": "ground_plate_259",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 23.1,
+    "x": 36.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 3.1416
   },
@@ -14056,9 +15395,9 @@
    "id": "ground_plate_260",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 104.1,
+    "x": 63.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 4.7124
   },
@@ -14066,9 +15405,9 @@
    "id": "ground_plate_261",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 131.1,
+    "x": 90.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 0.0
   },
@@ -14076,9 +15415,9 @@
    "id": "ground_plate_262",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 158.1,
+    "x": 117.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 1.5708
   },
@@ -14086,9 +15425,9 @@
    "id": "ground_plate_263",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 185.1,
+    "x": 225.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 3.1416
   },
@@ -14096,9 +15435,9 @@
    "id": "ground_plate_264",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 347.1,
+    "x": 252.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 4.7124
   },
@@ -14106,9 +15445,9 @@
    "id": "ground_plate_265",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 374.1,
+    "x": 279.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 0.0
   },
@@ -14116,9 +15455,9 @@
    "id": "ground_plate_266",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 401.1,
+    "x": 306.6,
     "y": 0.0,
-    "z": 399.3
+    "z": 480.3
    },
    "yaw": 1.5708
   },
@@ -14126,9 +15465,9 @@
    "id": "ground_plate_267",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -233.4,
+    "x": 333.6,
     "y": 0.0,
-    "z": 426.3
+    "z": 480.3
    },
    "yaw": 3.1416
   },
@@ -14136,9 +15475,9 @@
    "id": "ground_plate_268",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -206.4,
+    "x": 360.6,
     "y": 0.0,
-    "z": 426.3
+    "z": 480.3
    },
    "yaw": 4.7124
   },
@@ -14146,9 +15485,9 @@
    "id": "ground_plate_269",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -179.4,
+    "x": -192.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 0.0
   },
@@ -14156,9 +15495,9 @@
    "id": "ground_plate_270",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -44.4,
+    "x": -165.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 1.5708
   },
@@ -14166,9 +15505,9 @@
    "id": "ground_plate_271",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 90.6,
+    "x": -138.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 3.1416
   },
@@ -14176,9 +15515,9 @@
    "id": "ground_plate_272",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 117.6,
+    "x": -111.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 4.7124
   },
@@ -14186,9 +15525,9 @@
    "id": "ground_plate_273",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 333.6,
+    "x": -84.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 0.0
   },
@@ -14196,9 +15535,9 @@
    "id": "ground_plate_274",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 360.6,
+    "x": -57.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 1.5708
   },
@@ -14206,9 +15545,9 @@
    "id": "ground_plate_275",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 387.6,
+    "x": -30.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 3.1416
   },
@@ -14216,9 +15555,9 @@
    "id": "ground_plate_276",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 414.6,
+    "x": -3.9,
     "y": 0.0,
-    "z": 426.3
+    "z": 507.3
    },
    "yaw": 4.7124
   },
@@ -14226,9 +15565,9 @@
    "id": "ground_plate_277",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -192.9,
+    "x": 23.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 0.0
   },
@@ -14236,9 +15575,9 @@
    "id": "ground_plate_278",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -165.9,
+    "x": 50.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 1.5708
   },
@@ -14246,9 +15585,9 @@
    "id": "ground_plate_279",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 50.1,
+    "x": 77.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 3.1416
   },
@@ -14256,9 +15595,9 @@
    "id": "ground_plate_280",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 77.1,
+    "x": 104.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 4.7124
   },
@@ -14266,9 +15605,9 @@
    "id": "ground_plate_281",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 104.1,
+    "x": 131.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 0.0
   },
@@ -14276,9 +15615,9 @@
    "id": "ground_plate_282",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 239.1,
+    "x": 185.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 1.5708
   },
@@ -14286,9 +15625,9 @@
    "id": "ground_plate_283",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 266.1,
+    "x": 212.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 3.1416
   },
@@ -14296,9 +15635,9 @@
    "id": "ground_plate_284",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 293.1,
+    "x": 239.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 4.7124
   },
@@ -14306,9 +15645,9 @@
    "id": "ground_plate_285",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 320.1,
+    "x": 266.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 0.0
   },
@@ -14316,9 +15655,9 @@
    "id": "ground_plate_286",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 347.1,
+    "x": 293.1,
     "y": 0.0,
-    "z": 453.3
+    "z": 507.3
    },
    "yaw": 1.5708
   },
@@ -14326,9 +15665,9 @@
    "id": "ground_plate_287",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -206.4,
+    "x": 320.1,
     "y": 0.0,
-    "z": 480.3
+    "z": 507.3
    },
    "yaw": 3.1416
   },
@@ -14336,9 +15675,9 @@
    "id": "ground_plate_288",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -179.4,
+    "x": -152.4,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 4.7124
   },
@@ -14346,9 +15685,9 @@
    "id": "ground_plate_289",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": -152.4,
+    "x": -125.4,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 0.0
   },
@@ -14356,9 +15695,9 @@
    "id": "ground_plate_290",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": -125.4,
+    "x": -98.4,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 1.5708
   },
@@ -14366,9 +15705,9 @@
    "id": "ground_plate_291",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 9.6,
+    "x": -71.4,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 3.1416
   },
@@ -14376,9 +15715,9 @@
    "id": "ground_plate_292",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 36.6,
+    "x": -44.4,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 4.7124
   },
@@ -14386,9 +15725,9 @@
    "id": "ground_plate_293",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 63.6,
+    "x": -17.4,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 0.0
   },
@@ -14396,9 +15735,9 @@
    "id": "ground_plate_294",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 90.6,
+    "x": 9.6,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 1.5708
   },
@@ -14406,9 +15745,9 @@
    "id": "ground_plate_295",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 117.6,
+    "x": 36.6,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 3.1416
   },
@@ -14416,9 +15755,9 @@
    "id": "ground_plate_296",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 225.6,
+    "x": 63.6,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 4.7124
   },
@@ -14426,9 +15765,9 @@
    "id": "ground_plate_297",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 252.6,
+    "x": 90.6,
     "y": 0.0,
-    "z": 480.3
+    "z": 534.3
    },
    "yaw": 0.0
   },
@@ -14436,9 +15775,9 @@
    "id": "ground_plate_298",
    "asset": "assets/processed/metal/cath-ground-plate-b.glb",
    "position": {
-    "x": 279.6,
+    "x": -30.9,
     "y": 0.0,
-    "z": 480.3
+    "z": 561.3
    },
    "yaw": 1.5708
   },
@@ -14446,9 +15785,9 @@
    "id": "ground_plate_299",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 306.6,
+    "x": 23.1,
     "y": 0.0,
-    "z": 480.3
+    "z": 561.3
    },
    "yaw": 3.1416
   },
@@ -14456,341 +15795,31 @@
    "id": "ground_plate_300",
    "asset": "assets/processed/metal/cath-ground-plate-a.glb",
    "position": {
-    "x": 333.6,
-    "y": 0.0,
-    "z": 480.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_301",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 360.6,
-    "y": 0.0,
-    "z": 480.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_302",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -192.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_303",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -165.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_304",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -138.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_305",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -111.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_306",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -84.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_307",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -57.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_308",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -30.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_309",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -3.9,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_310",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 23.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_311",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 50.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_312",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 77.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_313",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 104.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_314",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 131.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_315",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 185.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_316",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 212.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_317",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 239.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_318",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 266.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_319",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 293.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_320",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 320.1,
-    "y": 0.0,
-    "z": 507.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_321",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -152.4,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_322",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -125.4,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_323",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -98.4,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_324",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -71.4,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_325",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -44.4,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_326",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": -17.4,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_327",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 9.6,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_328",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": 36.6,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_329",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 63.6,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 0.0
-  },
-  {
-   "id": "ground_plate_330",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 90.6,
-    "y": 0.0,
-    "z": 534.3
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "ground_plate_331",
-   "asset": "assets/processed/metal/cath-ground-plate-b.glb",
-   "position": {
-    "x": -30.9,
-    "y": 0.0,
-    "z": 561.3
-   },
-   "yaw": 3.1416
-  },
-  {
-   "id": "ground_plate_332",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
-    "x": 23.1,
-    "y": 0.0,
-    "z": 561.3
-   },
-   "yaw": 4.7124
-  },
-  {
-   "id": "ground_plate_333",
-   "asset": "assets/processed/metal/cath-ground-plate-a.glb",
-   "position": {
     "x": 50.1,
     "y": 0.0,
     "z": 561.3
    },
-   "yaw": 0.0
+   "yaw": 4.7124
+  },
+  {
+   "id": "jump_gate_1",
+   "asset": "assets/processed/metal/cath-bell-beam.glb",
+   "position": {
+    "x": 317.738,
+    "y": 15.4,
+    "z": 341.015
+   },
+   "yaw": -3.1067
+  },
+  {
+   "id": "jump_gate_2",
+   "asset": "assets/processed/metal/cath-bell-beam.glb",
+   "position": {
+    "x": 324.803,
+    "y": 9.8,
+    "z": 97.408
+   },
+   "yaw": -3.1067
   }
  ],
  "marks": {
@@ -14817,9 +15846,15 @@
   "assets/processed/metal/cath-apse-bay-c.glb",
   "assets/processed/metal/cath-arch-gate-a.glb",
   "assets/processed/metal/cath-arch-gate-b.glb",
+  "assets/processed/metal/cath-balcony-a.glb",
+  "assets/processed/metal/cath-balcony-b.glb",
   "assets/processed/metal/cath-banner-a.glb",
   "assets/processed/metal/cath-barrier-a.glb",
   "assets/processed/metal/cath-barrier-b.glb",
+  "assets/processed/metal/cath-barrier-heavy.glb",
+  "assets/processed/metal/cath-barrier-rail.glb",
+  "assets/processed/metal/cath-barrier-stone.glb",
+  "assets/processed/metal/cath-bell-beam.glb",
   "assets/processed/metal/cath-bell-tower.glb",
   "assets/processed/metal/cath-brazier.glb",
   "assets/processed/metal/cath-bush.glb",
@@ -14828,17 +15863,20 @@
   "assets/processed/metal/cath-cloister-bay-a.glb",
   "assets/processed/metal/cath-cloister-bay-b.glb",
   "assets/processed/metal/cath-cloister-gate.glb",
+  "assets/processed/metal/cath-fallen-column.glb",
   "assets/processed/metal/cath-far-nave-a.glb",
   "assets/processed/metal/cath-far-nave-b.glb",
   "assets/processed/metal/cath-far-spire.glb",
   "assets/processed/metal/cath-far-tower-a.glb",
   "assets/processed/metal/cath-far-tower-b.glb",
+  "assets/processed/metal/cath-gargoyle-jet.glb",
   "assets/processed/metal/cath-ground-plate-a.glb",
   "assets/processed/metal/cath-ground-plate-b.glb",
   "assets/processed/metal/cath-nave-arch.glb",
   "assets/processed/metal/cath-nave-bay-a.glb",
   "assets/processed/metal/cath-nave-bay-b.glb",
   "assets/processed/metal/cath-nave-bay-c.glb",
+  "assets/processed/metal/cath-pew-wreck.glb",
   "assets/processed/metal/cath-pit-bay-a.glb",
   "assets/processed/metal/cath-pit-bay-b.glb",
   "assets/processed/metal/cath-pit-bay-c.glb",
@@ -14849,7 +15887,6 @@
   "assets/processed/metal/cath-pit-bay-sign-4.glb",
   "assets/processed/metal/cath-pit-bay-sign-5.glb",
   "assets/processed/metal/cath-pit-bay-sign-6.glb",
-  "assets/processed/metal/cath-pit-crew-a.glb",
   "assets/processed/metal/cath-pit-crew-b.glb",
   "assets/processed/metal/cath-pit-gantry-entry.glb",
   "assets/processed/metal/cath-pit-gantry-exit.glb",
@@ -14862,6 +15899,9 @@
   "assets/processed/metal/cath-pit-wall-c.glb",
   "assets/processed/metal/cath-pit-wall-nose.glb",
   "assets/processed/metal/cath-rose-wall.glb",
+  "assets/processed/metal/cath-rubble-ledge.glb",
+  "assets/processed/metal/cath-rubble-pile-a.glb",
+  "assets/processed/metal/cath-rubble-pile-b.glb",
   "assets/processed/metal/cath-ruin-pier-a.glb",
   "assets/processed/metal/cath-ruin-pier-b.glb",
   "assets/processed/metal/cath-ruin-pier-c.glb",
@@ -14879,9 +15919,8 @@
   "assets/processed/metal/cath-viaduct-08.glb",
   "assets/processed/metal/cath-viaduct-11.glb",
   "assets/processed/metal/cath-viaduct-14.glb",
-  "assets/processed/metal/cath-water-a.glb",
-  "assets/processed/metal/cath-water-b.glb",
   "assets/processed/metal/cath-well.glb",
+  "assets/processed/metal/marshal-post-a.glb",
   "assets/processed/metal/cathedral_of_ash/metal-circuit-c01_nave.glb",
   "assets/processed/metal/cathedral_of_ash/metal-circuit-c02_nave.glb",
   "assets/processed/metal/cathedral_of_ash/metal-circuit-c03_north_transept.glb",
@@ -14910,7 +15949,10 @@
  ],
  "visual_kit": {
   "metal-barrier-a": "assets/processed/metal/cath-barrier-a.glb",
-  "metal-barrier-b": "assets/processed/metal/cath-barrier-b.glb"
+  "metal-barrier-b": "assets/processed/metal/cath-barrier-b.glb",
+  "barrier-stone": "assets/processed/metal/cath-barrier-stone.glb",
+  "barrier-rail": "assets/processed/metal/cath-barrier-rail.glb",
+  "barrier-heavy": "assets/processed/metal/cath-barrier-heavy.glb"
  },
  "skyline_compounds": [],
  "ground": {

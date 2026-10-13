@@ -566,5 +566,13 @@
     "recipe_sha256": "2a6d1d7be2614e921b180f2c7f595cf09d3497addde71604951669cd43c9d42a",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "4de29c5638b529b3772ef35402672e74649e20761b49d6008699d12a8c38926b"
+  },
+  "assets/audio/processed/worlds/metal_world_1/bell_toll.wav": {
+    "duration": 4.599977324263039,
+    "peak_db": -9.0,
+    "rms_db": -16.501368919705556,
+    "recipe_sha256": "11712524cd1d6bab47c4d4a8f48528ab151fd1ecc711e789d064a009a67f3e21",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "e47066918c56b481fbedac755dd7363e79b9d80fa6c8901edef288d7b45b51ff"
   }
 }

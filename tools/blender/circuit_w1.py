@@ -141,7 +141,7 @@ def track_extras(track, cube, cylinder, beam, col):
         grip_zone_decal(track, zone, cube)
     for belt in track.get('conveyors', []):
         conveyor_belt(track, belt, cube)
-    for hazard in track.get('timed_hazards', []):
+    for hazard in ([] if track.get('palette', {}).get('masonry') else track.get('timed_hazards', [])):      # a masonry track paints exact footprints (circuit_masonry.hazard_marks)
         hazard_stripes(track, hazard, cube)
     piers(track, cube, col)
     steel = (.33, .38, .45); light = (.54, .59, .66); amber = (1, .38, .055)

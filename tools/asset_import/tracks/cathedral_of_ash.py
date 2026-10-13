@@ -15,6 +15,7 @@ from layout_path import Path as Line
 import pit_data
 from tracks import cathedral_cuts as cuts
 from tracks import cathedral_pit
+from tracks import cathedral_hazards as traps
 
 META = dict(id='cathedral_of_ash', world_id='metal', laps=3, max_grid_size=12, width=16, shoulder=4)
 SECTIONS = {
@@ -34,6 +35,7 @@ BOUNDS = [(0, 500), (0, 600), (-40, 40)]
 SKY = 'night-sky-cathedral'
 KIT = ()
 BARRIER_KIT = ('cath-barrier-a', 'cath-barrier-b')
+BARRIER_STYLES = {'stone': 'cath-barrier-stone', 'rail': 'cath-barrier-rail', 'heavy': 'cath-barrier-heavy'}      # the barrier varies by stretch (barrier_zones in features)
 SKYLINE = False
 DISTANT_RIGS = False
 GROUND_MARGIN = 220.0
@@ -135,6 +137,20 @@ def gate_nodes(ctx):
     return auto_gates(ctx, 85.0, avoid=[(m['cloister_entry'], m['cloister_exit'] + 2), (m['gallery_entry'], m['gallery_exit'] + 2)])
 
 
+def barrier_zones(ctx, hazards, ramps):
+    """Where the barrier changes its look (later entries win): classic neon barrier on the grid and the finale (the default), stone parapets in the transepts and the cloister, an iron rail on the
+    raised roads, the reinforced racing barrier around every hazard and every jump."""
+    m = ctx.marks
+    zones = [dict(nodes=list(ctx.zone('north_transept')), style='stone'), dict(nodes=[ctx.zone('south_transept')[0], ctx.zone('cloister')[1]], style='stone'),
+             dict(nodes=list(ctx.zone('grand_apse')), style='rail'), dict(nodes=[ctx.zone('ruined_gallery')[0], ctx.zone('bell_tower')[1]], style='rail'),
+             dict(nodes=[ctx.zone('final_nave')[0], m['finale_chicane'] - 12], style='stone')]
+    for h in hazards:
+        zones.append(dict(nodes=[h['node'] - 6, h['node'] + 5], style='heavy'))
+    for node in sorted({r['node'] for r in ramps if r.get('node')}):
+        zones.append(dict(nodes=[node - 10, node + 8], style='heavy'))
+    return zones
+
+
 def features(ctx):
     m = ctx.marks
     pads = [dict(id='nave_boost', node=ctx.node_after(m['nave_portal'], 6), radius=4, strength=8, duration=1.0),
@@ -158,18 +174,25 @@ def features(ctx):
     gallery = cuts.gallery(ctx)
     ramps += cuts.gallery_ramps(gallery)
     pit = pit_data.build(ctx, cathedral_pit)           # the service lane beside the nave straight (data only) and the spans of the gates it crosses
-    return dict(
+    hazards = traps.hazards(ctx)                       # two rockfalls, a pair of gargoyle jets and the bell pendulum (see cathedral_hazards.py)
+    return dict(barrier_zones=barrier_zones(ctx, hazards, ramps),
+        
+        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards], corner_miter=True,       # corner_miter: road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes)
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[cloister, gallery], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='apse_marker', node=m['transept_end'], event='grand_apse_approach'), dict(id='bell_marker', node=m['tower_gallery'], event='bell_tower_approach')],
-        extra_respawns={'gap_landing': gap + 9, 'bell_landing': bell + 9, 'cloister_mid': (m['cloister_entry'] + m['cloister_exit']) // 2,
+        extra_respawns={'transept_mid': ctx.node_after(m['nave_end'], 100.0), 'gap_landing': gap + 9, 'bell_landing': bell + 9, 'cloister_mid': (m['cloister_entry'] + m['cloister_exit']) // 2,
                         'gallery_mid': (m['gallery_entry'] + m['gallery_exit']) // 2, 'tower_top': m['tower_gallery'], 'apse_top': m['apse_end'] - 30},
-        palette=dict(asphalt=[.23, .24, .31], curb_a=[.60, .56, .68], curb_b=[.26, .26, .36], ground=[.13, .13, .17],
+        palette=dict(asphalt=[.27, .28, .36], curb_a=[.60, .56, .68], curb_b=[.26, .26, .36], ground=[.13, .13, .17],
                      deck=[.17, .17, .24], dash=[.78, .70, .52], pier=[.30, .29, .36], fascia=[.15, .14, .21],
                      # route deck / ramp surfaces: weathered stone with warm gold edges and a pale centre mark
                      bridge_deck=[.20, .20, .28], bridge_edge=[1.0, .60, .24], bridge_center=[.82, .72, .52], bridge_post=[.30, .29, .36],
                      ramp_deck=[.16, .17, .25], ramp_edge=[1.0, .62, .26], ramp_mark=[.90, .80, .56],
                      # the pit lane floor: darker service stone, warm flagstone apron, gold edges, painted white / yellow lines
-                     pit_asphalt=[.19, .20, .27], pit_apron=[.33, .30, .30], pit_edge=[1.0, .58, .22], pit_line=[.88, .88, .94], pit_box=[.95, .78, .34]))
+                     pit_apron=[.33, .30, .30], pit_edge=[1.0, .58, .22], pit_line=[.88, .88, .94], pit_box=[.95, .78, .34],
+                     # masonry (tools/blender/circuit_masonry.py): routes, ramps, corridors, approaches and hazard fields are built in stone instead of neon and steel
+                     masonry=True, kerb_a=[.46, .45, .54], kerb_b=[.30, .30, .38], ramp_body=[.23, .23, .31], approach=[.335, .335, .415], approach_band=[.92, .74, .42],
+                     corridor_floor=[.21, .21, .28], corridor_sill=[.40, .39, .47], corridor_seam=[.15, .15, .20], hazard_gold=[.86, .64, .20], hazard_field=[.07, .065, .09],
+                     landing_platform=[.80, .58, .26], landing_chevron=[.95, .92, .80]))
 
 
 from tracks.cathedral_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

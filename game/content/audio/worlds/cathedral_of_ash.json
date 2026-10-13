@@ -21,7 +21,8 @@
     "grand_apse": {
       "mw_wind_gust": 0.4,
       "mw_cavern_drone": 0.3,
-      "mw_fire_crackle": 0.3
+      "mw_fire_crackle": 0.3,
+      "mw_wind_high": 0.2
     },
     "south_transept": {
       "mw_tunnel_rumble": 0.35,
@@ -33,7 +34,8 @@
     },
     "ruined_gallery": {
       "mw_wind_gust": 0.5,
-      "mw_cavern_drone": 0.25
+      "mw_cavern_drone": 0.25,
+      "mw_wind_high": 0.3
     },
     "bell_tower": {
       "mw_chain_rattle": 0.6,
@@ -69,6 +71,42 @@
       "sound": "mw_chain_rattle",
       "radius": 40,
       "gain": 0.5
+    },
+    {
+      "prefix": "bell_portal",
+      "sound": "mw_chain_rattle",
+      "radius": 55,
+      "gain": 0.55
+    },
+    {
+      "prefix": "gargoyle",
+      "sound": "mw_fire_crackle",
+      "radius": 32,
+      "gain": 0.7
+    },
+    {
+      "prefix": "jump_gate",
+      "sound": "mw_wind_gust",
+      "radius": 55,
+      "gain": 0.4
+    },
+    {
+      "prefix": "cloister_gate",
+      "sound": "mw_wind_gust",
+      "radius": 32,
+      "gain": 0.3
+    },
+    {
+      "prefix": "stand",
+      "sound": "mw_crowd_distant",
+      "radius": 85,
+      "gain": 0.55
+    },
+    {
+      "prefix": "balcony",
+      "sound": "mw_crowd_distant",
+      "radius": 60,
+      "gain": 0.45
     }
   ],
   "accents": {
@@ -82,10 +120,17 @@
       "mw_structure_creak"
     ],
     "ruined_gallery": [
-      "mw_structure_creak"
+      "mw_structure_creak",
+      "mw_bell_toll"
     ],
     "bell_tower": [
-      "mw_structure_creak"
+      "mw_structure_creak",
+      "mw_bell_toll",
+      "mw_metal_clank"
+    ],
+    "grand_apse": [
+      "mw_structure_creak",
+      "mw_bell_toll"
     ]
   },
   "metal_routes": []

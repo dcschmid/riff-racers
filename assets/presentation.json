@@ -331,5 +331,209 @@
   "sky": true,
   "track": "machine_reign",
   "cubemap": "/game/render/thunder-storm.cubemap"
+ },
+ "crowd-cath-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-cath-a.glb",
+  "factory": "env_crowd_cath_a",
+  "track": "cathedral_of_ash"
+ },
+ "crowd-cath-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-cath-b.glb",
+  "factory": "env_crowd_cath_b",
+  "track": "cathedral_of_ash"
+ },
+ "crowd-tf-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-tf-a.glb",
+  "factory": "env_crowd_tf_a",
+  "track": "machine_reign"
+ },
+ "crowd-tf-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-tf-b.glb",
+  "factory": "env_crowd_tf_b",
+  "track": "machine_reign"
+ },
+ "crowd-ff-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-ff-a.glb",
+  "factory": "env_crowd_ff_a",
+  "track": "frostfire_run"
+ },
+ "crowd-ff-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-ff-b.glb",
+  "factory": "env_crowd_ff_b",
+  "track": "frostfire_run"
+ },
+ "ff-flag-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-flag-a.glb",
+  "factory": "env_ff_flag_a",
+  "track": "frostfire_run"
+ },
+ "ff-flag-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-flag-b.glb",
+  "factory": "env_ff_flag_b",
+  "track": "frostfire_run"
+ },
+ "cath-flag-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-flag-a.glb",
+  "factory": "env_cath_flag_a",
+  "track": "cathedral_of_ash"
+ },
+ "cath-flag-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-flag-b.glb",
+  "factory": "env_cath_flag_b",
+  "track": "cathedral_of_ash"
+ },
+ "tf-windsock": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-windsock.glb",
+  "factory": "env_tf_windsock",
+  "track": "machine_reign"
+ },
+ "crowd-riot-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-riot-a.glb",
+  "factory": "env_crowd_riot_a",
+  "track": "razorline_riot"
+ },
+ "crowd-riot-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-riot-b.glb",
+  "factory": "env_crowd_riot_b",
+  "track": "razorline_riot"
+ },
+ "cath-bell-pendulum": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-bell-pendulum.glb",
+  "factory": "env_cath_bell_pendulum",
+  "track": "cathedral_of_ash"
+ },
+ "cath-rubble-block": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-rubble-block.glb",
+  "factory": "env_cath_rubble_block",
+  "track": "cathedral_of_ash"
+ },
+ "cath-rubble-shadow": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-rubble-shadow.glb",
+  "factory": "env_cath_rubble_shadow",
+  "track": "cathedral_of_ash"
+ },
+ "flame-jet": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-jet.glb",
+  "factory": "env_flame_jet",
+  "track": "cathedral_of_ash"
+ },
+ "cath-lantern-hang": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-lantern-hang.glb",
+  "factory": "env_cath_lantern_hang",
+  "track": "cathedral_of_ash"
+ },
+ "cath-bat-flock": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-bat-flock.glb",
+  "factory": "env_cath_bat_flock",
+  "track": "cathedral_of_ash"
+ },
+ "cath-water-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-water-a.glb",
+  "factory": "env_cath_water_a",
+  "track": "cathedral_of_ash"
+ },
+ "cath-water-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-water-b.glb",
+  "factory": "env_cath_water_b",
+  "track": "cathedral_of_ash"
+ },
+ "cath-pit-crew-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/cath-pit-crew-a.glb",
+  "factory": "env_cath_pit_crew_a",
+  "track": "cathedral_of_ash"
+ },
+ "tf-hammer-head": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-hammer-head.glb",
+  "factory": "env_tf_hammer_head",
+  "track": "machine_reign"
+ },
+ "tf-vent-grate": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-vent-grate.glb",
+  "factory": "env_tf_vent_grate",
+  "track": "machine_reign"
+ },
+ "tf-steam-jet": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-steam-jet.glb",
+  "factory": "env_tf_steam_jet",
+  "track": "machine_reign"
+ },
+ "tf-arc-bolt": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-arc-bolt.glb",
+  "factory": "env_tf_arc_bolt",
+  "track": "machine_reign"
+ },
+ "tf-rock-fall": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-rock-fall.glb",
+  "factory": "env_tf_rock_fall",
+  "track": "machine_reign"
+ },
+ "tf-fall-shadow": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-fall-shadow.glb",
+  "factory": "env_tf_fall_shadow",
+  "track": "machine_reign"
+ },
+ "tf-beacon": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-beacon.glb",
+  "factory": "env_tf_beacon",
+  "track": "machine_reign"
+ },
+ "tf-far-crane": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-far-crane.glb",
+  "factory": "env_tf_far_crane",
+  "track": "machine_reign"
+ },
+ "tf-cargo-train": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-cargo-train.glb",
+  "factory": "env_tf_cargo_train",
+  "track": "machine_reign"
+ },
+ "tf-ingot-cart": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-ingot-cart.glb",
+  "factory": "env_tf_ingot_cart",
+  "track": "machine_reign"
+ },
+ "tf-pit-crew-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-pit-crew-a.glb",
+  "factory": "env_tf_pit_crew_a",
+  "track": "machine_reign"
+ },
+ "tf-pit-crew-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-pit-crew-b.glb",
+  "factory": "env_tf_pit_crew_b",
+  "track": "machine_reign"
  }
 }

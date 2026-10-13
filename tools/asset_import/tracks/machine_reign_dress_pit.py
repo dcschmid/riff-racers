@@ -50,17 +50,20 @@ def wall_pieces(P, ctx, lane):
             x, z, d = point(s)
             if run['side'] < 0 and bays_lo <= lane.nearest_s(x, z) <= bays_hi:
                 continue
+            # The tf-pit-wall modules (like the nose) have their long axis along local Z; the pit kits of the other tracks have it along X. The rule `d -+ pi / 2` of those kits stood these
+            # pieces across the wall line, a comb of 6 m fins that reached 3 m into the lane while the collision was one invisible wall behind them. Local +Z runs along the wall here.
             if run['side'] > 0:
-                name, yaw = ('tf-pit-wall-b' if i % 3 == 1 else 'tf-pit-wall-a'), d - math.pi / 2
+                name, yaw = ('tf-pit-wall-b' if i % 3 == 1 else 'tf-pit-wall-a'), d
             else:
-                name, yaw = ('tf-pit-wall-a' if i % 4 == 2 else 'tf-pit-wall-c'), d + math.pi / 2
+                name, yaw = ('tf-pit-wall-a' if i % 4 == 2 else 'tf-pit-wall-c'), d
             count += bool(put(P, 'pit_wall', asset(name), x, z, yaw))
         for k, at_start in ((0, True), (1, False)):
             if nose[k]:
-                x, z, d = point(0.0 if at_start else total)
+                # the nose lies ON the wall, 2 m from its end, along the wall there (the first segment of a run is the short piece that joins it to the barrier, perpendicular to the road,
+                # and the wall bends on its way into the merge: taking the direction of either made the nose stand across the lane edge)
+                cx, cz, d = point(2.0 if at_start else total - 2.0)
                 ux, uz = (-math.sin(d), -math.cos(d)) if at_start else (math.sin(d), math.cos(d))
-                cx, cz = x - ux * 2.0, z - uz * 2.0
-                put(P, 'pit_nose', asset('tf-pit-wall-nose'), cx, cz, math.atan2(-uz, ux))
+                put(P, 'pit_nose', asset('tf-pit-wall-nose'), cx, cz, math.atan2(ux, uz))
     return count
 
 
@@ -93,7 +96,12 @@ def apron(P, lane, bays):
         yaw = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
         for j, name in enumerate(CREW):
             x, z, _ = lane.at(bay['s'] + (-1.9 if j == 0 else 1.9), -8.5)
-            put(P, f'pit_crew_{k + 1}_{j}', asset(name), x, z, yaw)
+            # a life entry instead of a still landmark: the mechanic turns slowly toward the lane and back (speed and phase differ per person; the quality tier thins the crew like the other deco)
+            # (the race collection holds 256 model components: only the first mechanic of each bay is a life entry, the second stays a still landmark)
+            if j == 0:
+                P.deco.append((name, x, 0.0, z, yaw, dict(type='sweep', axis='y', amplitude=round(.28 + .06 * (k % 3), 2), speed=round(.07 + .02 * (k % 4), 3), phase=round((k * .29) % 1, 2), rank=.6 + .04 * (k % 4))))
+            else:
+                put(P, f'pit_crew_{k + 1}_{j}', asset(name), x, z, yaw)
 
 
 def gantries(P, ctx, lane):
@@ -160,6 +168,8 @@ def dress_pit(P, ctx):
         s0 = garages(P, lane, pit['bays'])
         pocket(P, lane, s0)
         apron(P, lane, pit['bays'])
+        from tracks import machine_reign_dress_life as background
+        background.pit_life(P, lane, pit['bays'], FRONT, GARAGE_DEPTH)
         gantries(P, ctx, lane)
         approach(P, ctx, lane)
         surround(P, ctx, lane)

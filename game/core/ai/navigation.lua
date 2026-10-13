@@ -90,4 +90,48 @@ function M.hazard_lane(track,node,lane,speed,time)
     end
     return best or lane
 end
+-- Launch ramps stand on the road as stone bodies with solid cheeks inside the plank edges (track_geometry.ramp_supports). A driver that does not line up for a ramp must not graze one: the
+-- fixed lane of calibration driver 1 ran exactly along a plank edge and stopped dead on a cheek. From RAMP_REACH metres before the ramp (blended in over the last RAMP_BLEND of them) the lane
+-- moves to the nearest lane that is a kart radius plus RAMP_MARGIN clear of every plank of that ramp group. `take` (the legacy calibration driver, which has no jump planning) instead takes
+-- the safe ramp when its lane is already on the plank: it drives to the middle of the plank and jumps, as the old edge graze did by accident.
+local RAMP_REACH,RAMP_BLEND,RAMP_MARGIN=36,22,1.3
+function M.ramp_lane(track,node,lane,take,speed)
+    if not (track.palette and track.palette.masonry) then return lane end         -- only the stone ramps have cheeks
+    local points=track.points
+    local here,done=points[node].distance,{}
+    for _,r in ipairs(track.ramps or {}) do
+        if r.node and not r.route and not done[r.node] then
+            done[r.node]=true
+            local d=(points[r.node].distance-here)%track.length
+            if d>track.length/2 then d=d-track.length end
+            local reach=0
+            for _,o in ipairs(track.ramps) do if o.node==r.node then reach=math.max(reach,o.length/2) end end
+            local look=math.max(RAMP_REACH,(speed or 0)*3.4)            -- the lane changes at a fixed rate: a fast kart needs a longer run
+            local blend=math.max(RAMP_BLEND,look*.6)
+            if d<reach+look and d>-reach-2 then
+                local w=d<=reach+look-blend and 1 or util.clamp((reach+look-d)/blend,0,1)
+                local blocked={}
+                for _,o in ipairs(track.ramps) do
+                    if o.node==r.node then
+                        local offset=o.offset or 0
+                        if take and o.variant=="normal" and math.abs(lane-offset)<=o.width/2 then return lane+(offset-lane)*w end
+                        blocked[#blocked+1]={offset-o.width/2-RAMP_MARGIN,offset+o.width/2+RAMP_MARGIN}
+                    end
+                end
+                local function free(v) for _,b in ipairs(blocked) do if v>b[1]+1e-6 and v<b[2]-1e-6 then return false end end return true end
+                if not free(lane) then
+                    local edge=math.max(0,(points[node].width or track.width)/2-.85-.45)
+                    local target,distance
+                    for _,b in ipairs(blocked) do
+                        for _,v in ipairs({b[1],b[2]}) do
+                            if math.abs(v)<=edge and free(v) and (not distance or math.abs(v-lane)<distance) then target,distance=v,math.abs(v-lane) end
+                        end
+                    end
+                    if target then return lane+(target-lane)*w end
+                end
+            end
+        end
+    end
+    return lane
+end
 return M

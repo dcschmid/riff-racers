@@ -243,8 +243,8 @@
     ],
     "calibration": {
       "track_length_m": 2467.5,
-      "normal_flying_lap": 98.83,
-      "technical_flying_lap": 92.16,
+      "normal_flying_lap": 99.11,
+      "technical_flying_lap": 92.33,
       "lap_bands": {
         "novice": [
           97.0,

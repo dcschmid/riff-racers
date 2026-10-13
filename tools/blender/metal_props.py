@@ -49,6 +49,8 @@ def modular_barriers(track,walls):
     kit=track.get('visual_kit',{})
     if not kit: return False
     mouths=piston_mouths(track); pieces=[]; n=0
+    zones=track.get('barrier_zones',[])         # a track may vary its barrier by stretch: [{nodes: [first, last], style}] with kit entries `barrier-<style>`; the later zone wins
+    nodes=track['points']
     for (x,y,z,w,h,d,yaw,pitch) in walls:
         count=max(1,math.ceil(d/6.75)); length=d/count
         for j in range(count):
@@ -57,7 +59,12 @@ def modular_barriers(track,walls):
             px,pz=x+math.sin(yaw)*flat,z+math.cos(yaw)*flat
             n+=1
             if any(math.hypot(px-mx,pz-mz)<3.4 for mx,mz in mouths): continue
-            asset=kit['metal-barrier-b' if n%8<2 else 'metal-barrier-a']
+            style=None
+            if zones:
+                node=min(range(len(nodes)),key=lambda i:(nodes[i]['x']-px)**2+(nodes[i]['z']-pz)**2)+1
+                for zone in zones:
+                    if zone['nodes'][0]<=node<=zone['nodes'][1] and 'barrier-'+zone['style'] in kit: style=zone['style']
+            asset=kit['barrier-'+style] if style else kit['metal-barrier-b' if n%8<2 else 'metal-barrier-a']
             piece={'id':f'barrier_{n}','asset':asset,'position':{'x':px,'y':y-h/2-along*math.sin(pitch) if pitch else y-h/2,'z':pz},
                    'yaw':yaw,'scale':[w/.5,h/1.5,length/4.5]}
             if pitch: piece['pitch']=pitch

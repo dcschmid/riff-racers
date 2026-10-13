@@ -23,6 +23,7 @@ local scene=require "game.core.environment.scene"
 local lap_probe=require "game.main.lap_probe"
 local cut_probe=require "game.main.cut_probe"
 local pit_probe=require "game.main.pit_probe"
+local collision_probe=require "game.main.collision_probe"
 local review=require "game.main.review"
 local race_audio=require "game.core.audio.session"
 local devices=require "game.core.input.devices"
@@ -52,6 +53,7 @@ local function restart(self)
     self.lap=self.lap_profile~="" and lap_probe.new(bridge.current,self.lap_profile) or nil
     self.cut=self.cut_spec~="" and cut_probe.new(bridge.current,self.cut_spec) or nil
     self.pit=self.pit_spec~="" and pit_probe.new(bridge.current,self.pit_spec) or nil
+    self.col=self.col_spec~="" and collision_probe.new(bridge.current,self.col_spec) or nil
     review.apply(bridge.current)
     if self.life then life.reset(self.life) end
     if self.racer_view then racer_view.reset(self.racer_view) end
@@ -91,8 +93,9 @@ function init(self)
     self.lap_profile=require("game.core.build_info").dev_config("racing.lap_probe","")
     self.cut_spec=require("game.core.build_info").dev_config("racing.cut_probe","")
     self.pit_spec=require("game.core.build_info").dev_config("racing.pit_probe","")
+    self.col_spec=require("game.core.build_info").dev_config("racing.collision_probe","")
     self.probe=input_probe.new()
-    self.race_options=require("game.app.race_options").runtime(self.smoke or self.input_test or self.polish_test or self.lap_profile~="" or self.cut_spec~="" or self.pit_spec~="")
+    self.race_options=require("game.app.race_options").runtime(self.smoke or self.input_test or self.polish_test or self.lap_profile~="" or self.cut_spec~="" or self.pit_spec~="" or self.col_spec~="")
     require("game.main.roster_review").apply(self.race_options)
     local count=self.race_options.difficulty and require("game.core.race.difficulty").grid(track,self.race_options.difficulty,self.race_options.mode) or #require("game.content.racers").entries
     local look=require("game.core.progression.garage").look(require("game.app.state").settings)
@@ -118,12 +121,13 @@ end
 function fixed_update(self,dt)
     local session=bridge.current
     local controls=self.polish and polish_probe.controls(self.polish,session,dt)
-        or self.lap and lap_probe.controls(self.lap,session,dt) or self.cut and cut_probe.controls(self.cut,session,dt) or self.pit and pit_probe.controls(self.pit,session,dt) or input.read(self.input,true)
+        or self.lap and lap_probe.controls(self.lap,session,dt) or self.cut and cut_probe.controls(self.cut,session,dt) or self.pit and pit_probe.controls(self.pit,session,dt) or self.col and collision_probe.controls(self.col,session,dt) or input.read(self.input,true)
     if not self.reveal then runtime.step(session,controls,dt,self.autoplay,not self.direct_input and devices.read() or nil) end
     if self.polish then polish_probe.check(self.polish,session) end
     if self.lap then lap_probe.check(self.lap,session) end
     if self.cut then cut_probe.check(self.cut,session,dt) end
     if self.pit then pit_probe.check(self.pit,session,dt) end
+    if self.col then collision_probe.check(self.col,session,dt) end
     if self.foundation then require("game.main.foundation_probe").check(self.foundation,session,dt) end
     race_audio.step(self.audio,session,dt)
     if self.audio_probe then require("game.main.audio_probe").step(self.audio_probe,session,dt,self.audio) end

@@ -390,7 +390,7 @@ def dress(P, ctx):
             P.at_node('bridge_mast', 'light-mast', node, side*(P.edge(node) - 1.5), face='road', spans=True)
     for node in (m['headstock'] + 1, m['headstock'] + 4):
         for side in (-1, 1):
-            fire_tower(P, 'crest_torch', node, side*(P.edge(node) - 1.8), 1.2, spans=True)
+            fire_tower(P, 'crest_torch', node, side*(P.edge(node) - 1.8), 1.0, spans=True)      # 1.0: the tower base (3.4 m) fits the 4 m shoulder, so its collision never reaches the asphalt
     for node in along(ctx, m['guitar_start'] + 3, m['body_start'], 22):                     # piers under the loading spiral, never on the road below
         top = P.node_y(node) - 0.7
         px, pz, _ = at(nodes, node)
@@ -475,7 +475,10 @@ def dress(P, ctx):
         for side in (-1, 1):
             asset = hall_kit[(k + (side > 0)*3) % 6]
             lat = side*6.0
-            P.put('hall_gear', asset, cx + math.cos(ch)*lat, cz - math.sin(ch)*lat, face_yaw(ch, side, 'road') + (k % 2 - .5)*.1, y=cy, spans=True)
+            gx, gz = cx + math.cos(ch)*lat, cz - math.sin(ch)*lat
+            if main_distance(track, gx, gz) < track['shoulder'] + 1.0:           # the main road passes the hall: no case stack or wagon stands on its asphalt or shoulder
+                continue
+            P.put('hall_gear', asset, gx, gz, face_yaw(ch, side, 'road') + (k % 2 - .5)*.1, y=cy, spans=True)
     for u in (.34, .66):
         cx, cz, cy, ch = chord_frame(cut_b, u)
         P.put('hall_light', 'backstage-truss-lights', cx + math.cos(ch)*5.6, cz - math.sin(ch)*5.6, face_yaw(ch, 1, 'road'), y=cy, spans=True)

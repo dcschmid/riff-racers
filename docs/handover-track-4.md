@@ -85,3 +85,25 @@ BLENDER=$PWD/.agents/skills/riff-racers-blender-asset/scripts/blender-run.sh ./t
 python3 tools/render_audit/capture.py --real --track machine_reign --label x --views none --node name=NODE:SPEED:LANE:DELAY --route name=ROUTE:METRES:SPEED:DELAY
 python3 tools/render_audit/track_plan.py game/worlds/metal/machine_reign/track.json out.png
 ```
+
+## 8. Outcome (2026-10-13): the gameplay, collision and world-life pass
+
+The track was audited and made solid, fair and alive, not rebuilt. The report is [thunderforge-gameplay-pass.md](thunderforge-gameplay-pass.md) (what was found and fixed, by theme, with the numbers); this section is what the next person needs.
+
+**Where it lives:** hazards `tools/asset_import/tracks/machine_reign_hazards.py` (sites by marks and metres, parameters, hardware); the non-solid `burst` kind in `game/core/track/gimmicks.lua`, `life.lua` (`up` columns, `deco_rank`), `ambience.lua`; steel architecture in `tools/blender/circuit_masonry.py`
+(`palette.masonry = 'steel'`, opt-in; the palette keys are in `machine_reign.py`); the dressing fixes in `machine_reign_dress_forge.py`, `_pit.py`, `_cuts.py`; background life in `machine_reign_dress_life.py` and `_far.py`; kit in `assets/blender/metal/README.md` ("Thunderforge gameplay kit").
+
+**Traps that cost time (so they do not cost it again):**
+
+* **A kit module's long axis is not a convention across kits.** The `tf-pit-wall-*` and `tf-pit-wall-nose` modules have it along Z, the other tracks' pit walls along X; the shared placement rule stood them across the wall line (a comb of fins) and nobody saw it because the collision is a separate continuous wall. Look at `collision_audit.py` ghost footprints
+  first, and at a **top-down** capture (`--config racing.showcase=11`) of every placed rule, not only at the chase camera.
+* **The pit lane's shape is bound by the 110 % rule** (`tools/validation/pitlane.py`): a shallower swing than 58 degrees on 30 m makes the lane too short, and a merge that ends on the plane of a gate (gate 3 here) leaves the lane without the credit of that gate (the Lua pit test catches it). Scan with the assembler (`pit_data.build`) before touching `machine_reign_pit.py`.
+* **The race collection holds 256 model components** (`presentation_assets.py`: life entries + chunks + 98 reserved). Thunderforge is at 236; every hazard needs a grate or a head, a beacon and its columns, so count before adding life.
+* **`life.lua` thins `DECO` classes by hiding them** (scale 0.001): only assets in its `DECO` table are thinned, and an entry's `deco_rank` decides from which tier it runs. A prop that must stay visible on every tier must not be in `DECO`.
+* **The review kart ignores `racing.review_speed`** when the autoplay AI drives it: to catch a hazard in a given phase take several captures across one cycle (a 4 s cycle: every 0.3-0.4 s, the race clock is the HUD time), and a top-down view for the footprints; from the chase camera a steam column is a thin pale pillar and a hammer head high on its frame is easy to miss.
+* **A change to `build.py` or `circuit_masonry.py` changes the build manifest of all five tracks:** rebake them all (`./tools/assets build --track <id>`, five in parallel took 16 minutes); the chunks of the four other tracks come out byte-identical.
+* **Landmarks are baked into the chunks:** a change to the dressing (even a nose piece) needs a rebake of the track before `./tools/validate` is green. Kill a running bake by pid, not by `pkill -f` (the pattern matches your own shell).
+* **The collision probe's wall trials aim at the middle of a piece**: only the corner trials (`joint_trials`) find a gap on the outside of a bend; run them after any change to the barrier geometry.
+
+**Open items:** see "What was not done" in the report. The hammer pair's gap is 4.4 m free at its narrowest in the data and a human should judge the S it forces; the steam kick (3 m/s) and the arc's quarter of the speed are values from the fairness gate, not from play. The hammer, the vents, the coil and the ledge were judged on captures and
+the shared hazard tests, not on a real GPU frame time at every spot.

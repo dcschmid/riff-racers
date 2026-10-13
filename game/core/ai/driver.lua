@@ -50,7 +50,7 @@ local function legacy(ai,kart,track,karts,c,lap,time,driver)
     end
     if not x then
         local look=c.look_ahead+kart.speed*c.speed_look
-        local lane=nav.hazard_lane(track,current,ai.lane,kart.speed,time)
+        local lane=nav.ramp_lane(track,current,nav.hazard_lane(track,current,ai.lane,kart.speed,time),true,kart.speed)
         for id,k in ipairs(karts) do
             local dx,dz=k.x-kart.x,k.z-kart.z;local f=dx*math.sin(kart.yaw)+dz*math.cos(kart.yaw)
             if id~=ai.id and f>0 and f<9 and dx*dx+dz*dz<81 and math.abs(k.y-kart.y)<3 then lane=lane+(ai.id%2==0 and c.avoidance or -c.avoidance) end
@@ -105,7 +105,9 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     end
     lane=mistakes.line(ai,lane)
     local edge=math.max(0,track.ai_path[node].width/2-.85-.45)
-    lane=util.clamp(nav.hazard_lane(track,node,lane,kart.speed,time),-edge,edge)
+    lane=nav.hazard_lane(track,node,lane,kart.speed,time)
+    if not ai.jump_approach and not ai.route then lane=nav.ramp_lane(track,node,lane,false,kart.speed) end        -- a driver that does not take a ramp passes beside its stone cheeks
+    lane=util.clamp(lane,-edge,edge)
     if not traffic.clear(ai,lane,C.side_window,C.side_window,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane end
     local rate=(ai.state=="RACE_LINE" and C.lane_return_rate or C.lane_rate)*dt
     ai.lane=ai.lane+util.clamp(lane-ai.lane,-rate,rate)

@@ -1,0 +1,121 @@
+"""CATHEDRAL CIRCUIT world life: what moves at the edge of the road and in the distance, beyond flags, flames and the crowd bob of the earlier passes.
+
+  lanterns   hang from the bell portal and sway on their chains (a sweep about the chain, speed and phase differ per lantern)
+  bats       a small flock circles the spire of the Bell Tower and the head of the guardian statue (one rotate entry each; thinned by the quality tier like the other deco)
+  smoke      thin plumes rise from the burning ruins in the infields (the particle effect of fx.lua)
+  water      the flooded yards and the reflecting pool breathe: a slow pulse of brightness, so the moon seems to move on them
+  crowd      the terraces are no longer all the same bob: some jump, some rock from side to side, the rest bob on the beat
+  jump gates a ruined arch spans the plateau in front of both jumps (placed here, as it belongs to the approach)
+
+Everything is a life entry or a landmark placed from the lap (node frames, marks), never by hand.
+"""
+import math
+from layout_features import at
+from layout_life import entry
+from layout_props import SIZE
+
+WATER = ('cath-water-a', 'cath-water-b')
+SIZE.update({'cath-bat-flock': (19, 19), 'cath-lantern-hang': (1.1, 1.1)})
+
+
+def lanterns(P, ctx, hazards):
+    """Four lanterns under the beam of the bell portal, either side of the pendulum, each on its own chain length and sway."""
+    out = []
+    for h in hazards:
+        if h.get('kind') != 'swing':
+            continue
+        y = P.node_y(h['node']) + 10.0
+        for k, lateral in enumerate((-10.5, -7.2, 8.4, 10.8)):
+            x, z, heading = at(ctx.nodes, h['node'], 0, lateral)
+            out.append(entry(f'lantern_{k}', 'cath-lantern-hang', x, round(y, 3), z, heading,
+                             environment_animation=dict(type='sweep', axis='x' if k % 2 == 0 else 'z', amplitude=round(.10 + .03 * (k % 3), 3),
+                                                        speed=round(.30 + .07 * k, 3), phase=round((k * .29) % 1, 3))))
+    return out
+
+
+def bats(P):
+    """One flock around the tip of the Bell Tower and one around the guardian: a rotate entry on a ring of seven bats, slow and in opposite senses."""
+    out = []
+    for name, base, height, speed in (('bell_tower', 'tower', 52.0, .45), ('apse_statue', 'statue', 47.0, -.38)):
+        item = next((i for i in P.items if i['id'].startswith(name)), None)
+        if item is None:
+            continue
+        p = item['position']
+        out.append(entry(f'bats_{base}', 'cath-bat-flock', p['x'], round(p['y'] + height, 3), p['z'], 0.0,
+                         environment_animation=dict(type='rotate', axis='y', speed=speed, phase=0.0)))
+    return out
+
+
+def smoke(P, ctx):
+    """Plumes from the ruins: beside the north transept, in the south transept's halls, over the ruined gallery and at the east flank (a few hundred metres apart, so one is nearly always in view)."""
+    m = ctx.marks
+    out = []
+    for k, (mark, meters, lateral) in enumerate((('nave_end', 60.0, 38.0), ('apse_end', 70.0, -34.0), ('cloister_exit', 90.0, 40.0), ('gallery_exit', 40.0, -36.0), ('gap_end', 60.0, 40.0), ('jump_landing', 30.0, 36.0))):
+        node = ctx.node_after(m[mark], meters)
+        x, z, _ = at(ctx.nodes, node, 0, lateral)
+        out.append(entry(f'smoke_{k}', 'smoke-plume', x, round(P.node_y(node) if P.elev else 0, 3), z, 0.0))
+    return out
+
+
+def water(P):
+    """Turn the water landmarks into life entries with a slow pulse (the entries leave the baked chunks)."""
+    out, keep = [], []
+    for item in P.items:
+        if item['asset'].rsplit('/', 1)[-1][:-4] in WATER:
+            p = item['position']
+            k = len(out)
+            out.append(entry(f'water_{k}', item['asset'].rsplit('/', 1)[-1][:-4], p['x'], p['y'], p['z'], item['yaw'],
+                             environment_animation=dict(type='pulse', speed=round(.16 + .04 * (k % 3), 3), min=.8, max=1.0, phase=round(k * .31 % 1, 3))))
+        else:
+            keep.append(item)
+    P.items[:] = keep
+    return out
+
+
+def pit_crew(P):
+    """The mechanics of the pit bays (`cath-pit-crew-a`, one per bay) turn to watch the karts: they leave the baked chunks and become sweep entries about their own axis, each with its
+    own speed and phase. The second crew figure of every bay stays static (a model per life entry is the budget)."""
+    out, keep = [], []
+    for item in P.items:
+        if item['asset'].endswith('cath-pit-crew-a.glb'):
+            p = item['position']
+            k = len(out)
+            out.append(entry(item['id'], 'cath-pit-crew-a', p['x'], p['y'], p['z'], item['yaw'],
+                             environment_animation=dict(type='sweep', axis='y', amplitude=round(.5 + .08 * (k % 3), 3), speed=round(.26 + .05 * (k % 4), 3), phase=round((k * .23) % 1, 3))))
+        else:
+            keep.append(item)
+    P.items[:] = keep
+    return out
+
+
+def jump_gates(P, ctx):
+    """A stone portal over the road in front of each jump (the bell portal's frame without its bell), so the leap is announced and the ramps stand inside a frame; two lanterns
+    hang from its beam, one over each ramp lane. Returns the lantern life entries."""
+    m, out = ctx.marks, []
+    for k, (mark, ramps) in enumerate((('gap_ramp', ('gap_normal', 'gap_risk')), ('jump_ramp', ('bell_normal', 'bell_risk')))):
+        lanes = [r for r in P.track['ramps'] if r['id'] in ramps]
+        tail = max(r['length'] for r in lanes) / 2
+        node = ctx.node_before(m[mark], tail + 16.0)
+        P.at_node('jump_gate', 'cath-bell-beam', node, 0, face='forward', spans=True)
+        y = P.node_y(node) + 10.0
+        for j, r in enumerate(lanes):
+            x, z, heading = at(ctx.nodes, node, 0, r['offset'])
+            out.append(entry(f'jump_lantern_{k}_{j}', 'cath-lantern-hang', x, round(y, 3), z, heading,
+                             environment_animation=dict(type='sweep', axis='x' if j % 2 == 0 else 'z', amplitude=.11, speed=round(.33 + .06 * j + .03 * k, 3), phase=round((j * .37 + k * .21) % 1, 3))))
+    return out
+
+
+def crowd_entries(P):
+    """The crowd terraces of Placer.spot with three kinds of motion: jumping fans, fans that rock from side to side, and the bob on the beat of the earlier passes."""
+    out = []
+    for k, (ident, asset, x, y, z, yaw) in enumerate(P.spots):
+        phase = round((k * .371) % 1, 3)
+        kind = k % 3
+        if kind == 0:
+            motion = dict(type='oscillate', axis='y', speed=round(.82 + (k % 5) * .04, 3), bpm_sync=True, amplitude=.075, music_gain=1.5, phase=phase)
+        elif kind == 1:
+            motion = dict(type='oscillate', axis='y', speed=round(.9 + (k % 4) * .05, 3), bpm_sync=True, amplitude=.17, music_gain=2.2, phase=phase)
+        else:
+            motion = dict(type='sweep', axis='z', amplitude=round(.035 + (k % 3) * .01, 3), speed=round(.45 + (k % 4) * .06, 3), phase=phase)
+        out.append(entry(ident, asset, x, y, z, yaw, environment_animation=motion))
+    return out

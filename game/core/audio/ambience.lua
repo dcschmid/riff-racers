@@ -1,4 +1,5 @@
 local audio=require "game.core.audio.service"
+local gimmicks=require "game.core.track.gimmicks"
 local M={}
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
 function M.spatial(player,position,radius)
@@ -7,9 +8,38 @@ function M.spatial(player,position,radius)
     local gain=(1-math.min(1,d/radius))^2
     return gain,(dx*math.cos(player.yaw)-dz*math.sin(player.yaw))/math.max(8,d)
 end
+-- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
+-- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
+local HAZARD_RANGE=120
+local CUES={press={telegraph={"mw_structure_creak",.9},extended={"mw_press_thud",1.2}},piston={strike={"mw_steam_vent",1.1}},
+    steam={telegraph={"mw_steam_vent",.45},strike={"mw_steam_vent",1.2}},arc={telegraph={"mw_spark_zap",.5},strike={"mw_spark_zap",1.3}}}      -- a burst hazard: a short hiss (or crackle) as it telegraphs, the full cue as it goes live
+local function cue_set(h)
+    if h.kind=="burst" then return CUES[h.cue or "steam"] end
+    return CUES[h.kind=="press" and "press" or "piston"]
+end
+local function hazard_cues(state,session)
+    local track=session.track
+    if not track.timed_hazards or #track.timed_hazards==0 or not session.clock then return end
+    local t,p=session.clock.time,session.karts[1]
+    for _,h in ipairs(track.timed_hazards) do
+        local node=track.points[h.node]
+        local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
+        local gain,pan=M.spatial(p,node,HAZARD_RANGE)
+        if h.kind=="swing" then
+            local angle=gimmicks.swing_angle(h,t)
+            if memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world("mw_bell_toll",{gain=gain,pan=pan}) end
+            memory.angle=angle
+        else
+            local stage=gimmicks.stage(h,t)
+            local cue=cue_set(h)[stage]
+            if memory.stage~=stage and memory.stage~=nil and cue and gain>.02 then audio.play_world(cue[1],{gain=math.min(1.5,cue[2]*gain),pan=pan}) end
+            memory.stage=stage
+        end
+    end
+end
 function M.new(session)
     local config=session.world.audio or {}
-    local state={config=config,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={}}
+    local state={config=config,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={},hazards={}}
     for _,rule in ipairs(config.emitters or {}) do
         for _,landmark in ipairs(session.track.landmarks or {}) do
             if landmark.id:sub(1,#rule.prefix)==rule.prefix then
@@ -52,6 +82,7 @@ function M.step(state,session,dt)
             audio.set_loop_gain(e.handle,e.gain);audio.set_loop_pan(e.handle,e.pan)
         else audio.stop_loop(e.handle);e.handle=nil end
     end
+    hazard_cues(state,session)
     if state.time>=state.next_accent then
         state.seed=(state.seed*48271)%2147483647
         local cues=(config.accents or {})[state.zone]

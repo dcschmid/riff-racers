@@ -236,6 +236,97 @@ a first convoy run passed although no kart used the lane (the competitive race A
 (its band since the boost cap of 2026-10-09 is 65-72 s); the pit lane has no speed limit, stops, service or AI use, a bay count of 12 was not tried, and the other four tracks were not re-driven (their generated data is unchanged except for the
 hash of the shared builder file `circuit_features.py` in their build manifests).
 
+## Thunderforge gameplay pass (2026-10-13)
+
+The collision, hazard, shortcut, pit lane and world-life pass over `machine_reign` ([thunderforge-gameplay-pass.md](thunderforge-gameplay-pass.md), [handover-track-4.md](handover-track-4.md) section 8). Evidence on this Linux host under Xvfb (software rendering, scripted bots, silent) and, for frame time, on the real GPU; never a
+human hand or a physical controller. Layout, gates, the routes' and ramps' numbers did not change; the shared builder (`build.py`, `circuit_masonry.py`) did, so all five tracks were rebaked and the chunk GLBs of the four others came out byte-identical (only their build manifests changed).
+
+| Check | Result |
+| --- | --- |
+| `./tools/validate` | PASS (exit 0): all Lua suites, 175 Python tests (`ThunderforgeAuditTest` 6 of them, the mutation check that the audit finds the old defects included). `tests/thunderforge_circuit.lua` 920 assertions (the hazard block: seven hazards at four spots, on the beat grid, clear of every gate and respawn, a telegraph of a second or more, more than 4.4 m free, the burst never solid, the hammer pair down together under 12 %; the steel ramp lanes), `tests/hazards.lua` 1450 (the `burst` kind: live only at its threshold, the hiss harmless, a hit costs speed once and kicks sideways, a kart in the air is not hit) |
+| static collision audit (`collision_audit.py`) | before: 142 barrier gaps over 0.6 m (max 2.35 m), 199 nodes with holes in the raised road (125,557 samples), 145 ghost footprints; **after: 0 / 0 (123,368 samples) / 0** |
+| real-engine `collision-probe` | before: 191 of 193 (the risky Hammer ramp at 28 and 30 m/s touched a wall); **after: PASS, 311 trials**: 129 wall, 105 corner joints (a kart at 22 m/s aimed at the joint of two barrier pieces), 18 pit wall, 9 corridor wall, 4 prop, 4 ramp body (cheek), 12 jump runs, 30 shoulder runs. The probe itself had to be fixed twice (it crashed on a track without cheeks; a 1.6 m connector is not a wall) |
+| real-engine `lap-probe` (parked field, three laps, legacy calibration driver) | novice 105.56 s, normal 99.11 s, expert 92.33 s (documented before: 105.48 / 98.83 / 92.16, so +0.08 / +0.28 / +0.17 s: the mitre, the cheeks and the AI's lane changes around live hazards); **0 hits, 0 recoveries**; the expert takes all three routes 3/0 each. The calibration in `foundation/tracks.json` is updated |
+| real-engine `foundation-smoke` (12 racers, `legendary_set`, modern AI, 3 laps) | PASS: all 12 finish in 276.8-299.9 s (spread 23.1 s), **0 recoveries for every driver**, ten of the twelve take a route (nine the Furnace Cut, one the Broken Bridge); 0 AI ticks on lane-only ground. Wall contacts were not counted |
+| real-engine `smoke` (five drivers, three valid laps) | PASS |
+| real-engine `cut-probe` | PASS, 17 scenarios (the Broken Bridge: clean jump, a deliberate fall at 10 and 14 m/s recovered, the AI) |
+| real-engine `pit-probe` | PASS, 11 scenarios (lane, slow, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery); the lane loses 3.44 s against the racing line (expected 3-14 s, as before); no wall contact in the driving scenarios |
+| budgets | colliders 1103 -> 906 of 1400; model components 220 -> 236 of 256 (life 99 -> 115); baked chunk triangles 558,872 -> 564,044 (+0.9 %), objects 4,176 -> 4,466 |
+| frame time, A/B (real GPU: Radeon 780M, Vulkan, debug engine, 1920 x 1080, HIGH, 12 s per spot with the kart driving, `benchmark.py` + `racing.review_node`; the old tree built from `HEAD` in an isolated directory, runs alternated) | start 121.7 -> 116.4 fps (median 8.12 -> 8.57 ms), bridge 118.3 -> 114.4, cliff 112.1 -> 109.2, forge 115.0 -> 114.2, hammer 115.7 -> 111.5, pit 120.1 -> 118.4 fps; p95 11.5-13.3 ms on both. **-0.7 to -4.4 % fps, +0.2 to +0.45 ms median**: about the noise of the method, no spot slower than 109 fps |
+| captures | the mouths, the Hammer ramps, the steam column, the hammer in two phases, the arc, the rockfall, the pit lane from above and the merge markings (`docs/thunderforge-gameplay/`; before and after at the same nodes), 22 audit captures at fixed nodes round the lap (`build/evidence/art-benchmark/audit1/`) |
+
+**What the captures found** that no probe could: the pit wall and the hall's wall panels stood across their lines (the collision was a separate, continuous wall behind them); the mouths were a dark rectangle laid over the road; the ramps were flat wedges; the steam jet is a thin pale pillar from the chase camera (a full 6 m column, see `docs/thunderforge-gameplay/tf-steam-column.jpg`); and the review kart ignores `racing.review_speed` when the autoplay AI drives it, so hazard phases have to be caught with several captures.
+
+**Errors of my own along the way** (kept here because they cost time): a `pkill -f` pattern that also matched my own shell (killed my command; use pids), `git stash` around a capture that did not need it (the capture reads the built archive, not the tree; the stash was popped intact), a first pit lane with a shallow swing that the 110 % rule rejected (scanned and reverted instead of loosening the
+rule), a merge that ended on the plane of the gate 3 and cost the lane its credit (caught by `tests/thunderforge_pit.lua`), a Python comment character in a Lua file (caught by the build), and a model budget exceeded by three components (cut back, see the report).
+
+**Not verified:** a human lap (the 4.4 m free beside each hazard, the S the hammer pair forces, the steam kick), a physical gamepad, audio by ear (the steam, spark and thud cues use existing sounds and were checked as events), the frame time at every spot of the lap (six spots), Windows and macOS.
+
+## Cathedral Circuit gameplay pass (2026-10-12)
+
+The collision, trap and world-life pass over `cathedral_of_ash` ([worlds/cathedral-of-ash.md](worlds/cathedral-of-ash.md), [handover-track-3.md](handover-track-3.md) section 12). Evidence on this Linux host under Xvfb / llvmpipe (software
+rendering), scripted bots, silent; never a human hand or a physical controller. Frame time was measured on the real GPU (below). The layout, gates, routes, ramp data and the pit lane did not change; the four other tracks were rebaked
+(the shared builder and `track_geometry.py` changed) and their 87 chunk GLBs came out **byte-identical** from the rebake (compared by checksum).
+
+| Check | Result |
+| --- | --- |
+| `./tools/validate` | PASS: 313 Lua files, all Lua suites, 169 Python tests (`tests/test_collision_audit.py` 8, `tests/test_polish.py` 12). `tests/cathedral_circuit.lua` 1278 assertions (traps, beat grid, gates and respawns, ramp lanes, bot lap 98.1 s), `tests/hazards.lua` 836, `tests/competitive_ai.lua` 153 |
+| static collision audit (`collision_audit.py`) | 0 barrier gaps over 0.6 m, 0 nodes with holes in the raised road (134,885 samples), 0 ghost solids. The same audit with the mitre switched off finds 83 gaps (max 1.42 m) and 217 nodes with holes; without the debris boxes it finds 4-6 ghosts (the mutation check of the test) |
+| real-engine `collision-probe` | PASS, 249 trials: 161 wall (a kart driven into the barrier at every kind of spot, none gets through), 24 prop, 8 ramp-cheek (from outside, aimed at the cheek), 56 jump |
+| real-engine `lap-probe` (parked field, three laps, legacy calibration driver) | novice 109.98 s, normal 100.64 s, expert 92.21 s (documented before the pass: 109.9 / 100.6 / 92.7); **0 hits, 0 recoveries, 0 wall impacts** over 4 m/s in all three; the expert takes the Cloister Cut and the Broken Gallery 3/3; the driver now takes the Ruin Gap and Bell Tower normal ramps by itself |
+| real-engine `smoke` (five drivers, three valid laps) | PASS, 6 jumps and 7 landings, 93 boost pads |
+| real-engine `foundation-smoke` (12 racers, `legendary_set`, modern AI, 3 laps) | PASS: all 12 finish in 271.7-298.1 s (spread 26.4 s; 41.5 s in the polish pass), **0 recoveries**, 8 wall contacts in the whole race (5 on the Ruin Gap cheeks by two drivers, 3 on the barrier at the finish line, none costing a recovery), 12 of 12 take the Cloister Cut |
+| real-engine `cut-probe` | PASS, 17 scenarios, unchanged: clean jump 8.50 s against the safe loop 10.25 s (gain 1.75 s), a deliberate fall at 10 / 14 m/s costs 4.70 / 3.22 s |
+| real-engine `pit-probe` | PASS, 11 scenarios; the lane loses 9.62 s against the racing line (as before) |
+| frame time (real GPU: Radeon 780M, Vulkan, debug engine, 1920 x 1080, HIGH, 12 s per spot with the kart driving, `benchmark.py` + `racing.review_node`) | nave start 159.7 fps (median 6.25 ms, worst frame 25 ms), apse 150.9, cloister 150.5, rubble falls 168.7, gargoyle jets 160.6, Bell Tower approach 178.6 fps (worst frames 12-21 ms). The pass before (2026-10-11) measured 152 / 143 / 145 / 136 fps at the start, apse, cloister and Bell Tower; the spots are not identical, so read this as "no regression", not as a delta |
+| captures | Ruin Gap and Bell Tower approaches with the repaved road, the warning bands, the stone ramp bodies and the jump gate with its lanterns (`build/evidence/art-benchmark/final2/`) |
+
+**What the field race found** (the lap-probe and smoke are blind to it, they run the legacy AI on fixed lanes): with the first version of the pass 4 of 12 drivers lost about 100 s a race wedged against the box over the fallen
+blocks of an arch gate, and almost every driver brushed a ramp cheek end at 25-35 m/s. Fixes: the blocks were cut from `cath-arch-gate-b` (a box there was right for the model and wrong for the road), and the AI plans its
+lane change for a stone ramp 3.4 x speed ahead instead of a fixed 55 m (`special.lua`); a driver that does not take a ramp keeps to the strip beside the planks (`navigation.ramp_lane`).
+
+**Errors of my own along the way** (kept here because they cost time): the first ramp cheeks sat on the lane of the legacy calibration driver and cost it 4 s a lap; a `git checkout` of `special.lua` to remove debug prints also threw away the
+uncommitted corridor recovery of the earlier pass (restored from the diff that was on screen, verified line by line against it); `test_polish.py` asserted a bobbing-only crowd and was updated to the three bounded kinds
+(bob, jump up to 20 cm, rock up to 3.4 degrees) because the new terraces jump and rock on purpose.
+
+**Not verified:** a human lap (the 2.3 m of centre line between the cheeks of a twin ramp in particular), a gamepad, the Windows and macOS builds, the sound of the bell, the rubble and the jets by ear
+(events and asset checksums only), the other four tracks against `collision_audit.py` (the same defects very probably exist there), and a rebuild of the sources in `assets/source` (never touched).
+
+## Final track polish (2026-10-12)
+
+The last pass over all five tracks ([final-track-polish.md](final-track-polish.md)). Evidence on this Linux host under Xvfb / llvmpipe (software rendering), scripted bots, **silent** (`sound.device=null` and `ALSOFT_DRIVERS=null`; the
+sink-input count of PulseAudio did not change while the engine ran); never a human hand, a physical controller or a GPU. All five tracks were rebaked (`./tools/assets build --track <id>`, the builder and the landmark data changed).
+
+| Check | Result |
+| --- | --- |
+| `./tools/validate` | PASS on the rebaked data (312 Lua files, all Lua suites, 161 Python tests incl. the 12 of `tests/test_polish.py`). Run again after the last AI change (`tests/competitive_ai.lua` with the three new corridor assertions): all Lua suites PASS, and the Python suite passes (161) on an idle machine; during that second run `test_graphics.test_software_rescues_once_then_warns_nonfatally` failed once (`unknown` instead of `software`) while profile runs and Xvfb engines were running in parallel; it passes alone, in the first full run and in a re-run of the whole suite, so it is load-dependent, not a regression |
+| `tests/test_polish.py` | wear deterministic and on the asphalt; blocked nodes (pads, ramps, route mouths, pit mouth) stay clean; the pit floor uses the racing asphalt; crowds, flags and windsocks stand clear of the road, every route and the pit lane; the crowd animation is a bounded bob; model-component budget; **no big solid prop stands in the way without collision and none stands on the asphalt** |
+| mutation check | the new AI assertions fail on the old `special.lua` |
+| real-engine `smoke` (five drivers, three valid laps) | PASS on all five tracks |
+| real-engine `pit-probe` | PASS, 11 scenarios, on all five tracks (the lane loses 3.4-9.6 s against the racing line: Iron Chorus 8.11, Cathedral Circuit 9.62, Thunderforge 3.44, Razorline Riot 7.26, Frostfire Run 8.93) |
+| real-engine `cut-probe` | PASS, 17 scenarios, on Razorline Riot, Cathedral Circuit, Thunderforge and Frostfire Run |
+| real-engine `lap-probe` (parked field, three laps) | the documented times reproduce to the hundredth, 0 hits, 0 recoveries: Iron Chorus 85.83 / 78.19 / 68.48 s (novice / normal / expert), Razorline Riot 85.63 / 78.26 / 72.18, Cathedral Circuit 109.88 / 100.61 / 92.73, Thunderforge 105.48 / 98.83 / 92.16, Frostfire Run 106.00 / 99.79 / 91.42; every route taken by the expert (Frostfire: High Road, Hellfire Leap and Glacier Cut 3/0 each) |
+| real-engine `foundation-smoke`, 12 racers (`legendary_set`, 7 laps) | all 12 finish on all five tracks with **0 recoveries** (Iron Chorus: 16 before the corridor fix, 0 after; finish spread 73.7 -> 43.8 s); finish spread Razorline Riot 27.9 s, Cathedral Circuit 41.5, Thunderforge 44.7, Frostfire Run 44.6; 12 of 12 take a route on every track (the Razorline field ran before the AI fix, it has no corridor) |
+| `input-smoke` (Iron Chorus, keyboard) | PASS |
+| captures | chase camera at 14-17 nodes per track before and after, Xvfb software rendering at 1280 x 720; the pairs in `docs/final-polish/` |
+
+**Chunk geometry** (the baked static triangles, `circuit-report.json`, before -> after): Iron Chorus 1.490 -> 1.493 M, Razorline Riot 1.805 -> 1.814 M, Cathedral Circuit 0.391 -> 0.425 M (+8.8 %), Thunderforge 0.493 -> 0.531 M, Frostfire Run 0.491 -> 0.497 M. The animated terraces are
+life entries (8.0-9.7k triangles each: Cathedral Circuit 14, Thunderforge 8, Frostfire Run 14, Razorline Riot 4; thinned and slowed by the `crowd` quality share and the 280 m prop reach). New colliders (static boxes of 1400, engine cap 1536): Iron Chorus +37 (1128 -> 1165), Razorline Riot +17 (1155 -> 1172), Cathedral Circuit +5 (1382 -> 1387),
+Frostfire Run +3 (1042 -> 1045), Thunderforge 0 (1103).
+
+**Engine counters, before -> after** (`racing.profile_dump=1`, four frames at one crowd-heavy review node per track with five karts driving, software rendering, a baseline archive built from the commit before this pass and run
+with the same engine; the camera moves 100-200 m during the four frames, so read ranges, not single values): Iron Chorus finale (node 350) draw calls 151-193 -> 156-193, memory 854 -> 853 MB (no crowd was added there);
+Razorline Riot finale (340) 102-132 -> 123-154, memory 1051 -> 1060 MB; Cathedral Circuit gallery (252) 50-68 -> 60-95, 567 -> 604 MB; Thunderforge start (4) 50-72 -> 50-86, 595 -> 630 MB; Frostfire Run start (6) 69-73 -> 74-97,
+590 -> 619 MB. Submitted model vertices at the same nodes grow by up to 0.5-0.6 M where a terrace is in view and are unchanged elsewhere. So the people cost about 10-40 draw calls and 15-35 MB where they are on screen;
+the `crowd` quality share and the 280 m prop reach thin them on the lower tiers. A GPU frame time was **not** measured.
+
+**Found by the audits and fixed** (details in the polish doc): the pit floor seam; big solid props in the way without collision and props standing on the asphalt (the High Road merge portal, the Glacier Cut mouth crystals, the
+backstage gear, the crest towers); the empty surroundings of Thunderforge; spectators that did not read as people; and **the AI pinned in the Backstage Cut** (16 recoveries in the 12-kart race, pre-existing, found only because the
+field race counts recoveries by position).
+
+**Not verified:** a human lap, a physical gamepad, GPU frame time (the numbers above are not a GPU result), the Windows and macOS builds, and the crowd animation on screen in motion (the captures are single frames; the
+bob is a 7.5 cm vertical oscillation covered by the shared `world_life` test). The grandstands of Iron Chorus and Razorline Riot were not rebuilt.
+
 ## Razorline Riot V2.1 polish (2026-10-09)
 
 Art-only pass over the V2 lap (see `worlds/razorline-riot.md`, "Polish pass V2.1"). Evidence on this Linux host under Xvfb/llvmpipe (software rendering) with

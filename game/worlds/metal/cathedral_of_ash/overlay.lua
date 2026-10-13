@@ -13,12 +13,12 @@ return {
         -- Rendering 2.0 look: a moonlit gothic ruin at the blue hour. Dark, but every surface keeps form: lifted blue-violet shadows, a cool hemisphere, a stone road that the shader
         -- recognises (road_color = palette.asphalt) and wet-sheen reflections of the torches, warm gold only where fire or glass is. Same technology as the other tracks, different numbers.
         look={
-            exposure=1.10,saturation=.94,contrast=1.12,shoulder=.80,vignette=.18,
+            exposure=1.13,saturation=.94,contrast=1.12,shoulder=.80,vignette=.18,
             bloom_intensity=.72,bloom_threshold=.10,bloom_knee=.14,bloom_gain=1.25,bloom_tint={.84,.88,1.0},
             emissive_gain=2.1,hdr_white=.30,
             shadow_tint={.03,.035,.10,1},highlight_tint={.92,.94,1.0,.28},
-            hemi=.34,sky_light={.24,.27,.42},ground_light={.24,.20,.22},sky_reflect=.55,
-            ground_noise=.32,road_color={.23,.24,.31},road_tolerance=.05,road_detail=.20,road_sheen=.70,road_tone={1.0,1.0,1.0},
+            hemi=.40,sky_light={.26,.29,.44},ground_light={.24,.20,.22},sky_reflect=.55,
+            ground_noise=.32,road_color={.27,.28,.36},road_tolerance=.05,road_detail=.20,road_sheen=.70,road_tone={1.0,1.0,1.0},
             sun_scatter=.45,sun_tint={.62,.72,1.0},sun_exponent=4,
             rim_color={.55,.66,1.0},rim_strength=.30,
             shadow_strength=.42,

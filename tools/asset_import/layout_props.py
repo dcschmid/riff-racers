@@ -16,7 +16,9 @@ SIZE = {'speaker-tower': (2.8, 2.4), 'equipment-case-stack': (2.8, 1.5), 'track-
         'furnace-gantry': (32, 2.4), 'main-stage': (34, 22), 'stage-portal': (32, 3), 'led-screen': (13, 1.8),
         'spotlight-tower': (2.6, 2.6), 'crowd-silhouettes': (8, 3.6), 'amp-tunnel-segment': (19, 8),
         'amp-tunnel-portal': (19, 2.4), 'maintenance-door': (12.6, 1.8), 'maintenance-block': (14, 22),
-        'distant-rig': (6, 6)}
+        'distant-rig': (6, 6),
+        'crowd-cath-a': (16.4, 3.8), 'crowd-cath-b': (16.4, 3.8), 'crowd-tf-a': (16.4, 3.8), 'crowd-tf-b': (16.4, 3.8),
+        'crowd-ff-a': (16.4, 3.8), 'crowd-ff-b': (16.4, 3.8), 'crowd-riot-a': (16.4, 3.8), 'crowd-riot-b': (16.4, 3.8)}
 
 
 def turn_at(nodes, i):
@@ -39,6 +41,8 @@ class Placer:
         self.track, self.nodes, self.marks = track, nodes, marks
         self.pit = False             # True while the pit dressing itself places props
         self.items, self.skipped = [], 0
+        self.spots = []          # animated life props (crowd terraces): (id, asset, x, y, z, yaw), turned into life entries by layout_life.crowd_entries
+        self.flags = []          # moving props at the barrier (flags, windsocks): (asset, x, y, z, yaw), turned into life entries by layout_life.flag_entries
         self.skips = {}          # prop base name -> placements rejected for lack of clearance
         self.occupied = []   # (x, z, radius)
         self.ids = {}
@@ -90,6 +94,42 @@ class Placer:
         if claim and not spans:
             self.occupied.append((x, z, radius))
         return item
+
+    def spot(self, base, asset, x, z, yaw, y=0.0):
+        """Reserve ground for an animated life prop (a crowd terrace) with the clearance rules of `put`; returns its id or None when there is no room."""
+        w, d = SIZE.get(asset, (3, 3))
+        radius = math.hypot(w, d) / 2 * .75
+        if not self.free(x, z, radius, False, min(w, d) / 2):
+            self.skipped += 1
+            self.skips[base] = self.skips.get(base, 0) + 1
+            return None
+        ident = self.name(base)
+        self.spots.append((ident, asset, x, round(y, 3), z, yaw))
+        self.occupied.append((x, z, radius))
+        return ident
+
+    def spot_at_node(self, base, asset, node, lateral, along=0.0, face='road', y=0.0, extra_yaw=0.0, ground=False):
+        """`spot` at a node frame (same conventions as `at_node`)."""
+        x, z, heading = at(self.nodes, node, along, lateral)
+        if self.elev and not ground:
+            y = y + self.node_y(node, along)
+        return self.spot(base, asset, x, z, face_yaw(heading, lateral, face) + extra_yaw, y)
+
+    def flag_at_node(self, asset, node, lateral, along=0.0, face='forward', ground=False, y=0.0, extra_yaw=0.0):
+        """A flag or windsock (a life prop that sweeps in the wind) at a node frame; like a spanning prop it may stand at the barrier line, so only the pit lane footprint is kept clear."""
+        x, z, heading = at(self.nodes, node, along, lateral)
+        if self.elev and not ground:
+            y = y + self.node_y(node, along)
+        on_route = any(math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u) < r['width'] / 2 + 1.5
+                       for r in self.track.get('shortcuts', []) for a, b in zip(r['points'], r['points'][1:])
+                       for dx, dz in [(b['x'] - a['x'], b['z'] - a['z'])] if dx or dz
+                       for u in [max(0, min(1, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))])
+        if on_route or not self.free(x, z, 1.0, True):
+            self.skipped += 1
+            self.skips['flag'] = self.skips.get('flag', 0) + 1
+            return None
+        self.flags.append((asset, x, round(y, 3), z, face_yaw(heading, lateral, face) + extra_yaw))
+        return len(self.flags)
 
     def clear_below(self, x, z, y, reach=1.5):
         """True when no road surface lies more than 5 m under height `y` at (x, z): a pier may stand here (overpass-safe)."""

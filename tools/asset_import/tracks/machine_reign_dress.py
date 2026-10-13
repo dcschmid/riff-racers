@@ -6,7 +6,7 @@ Blender session (assets/blender/metal/README.md, "Thunderforge kit"); the footpr
 import math
 import layout_props
 from layout_features import at
-from layout_life import entry
+from layout_life import entry, crowd_entries, flag_entries
 
 SIZE = {
     'tf-start-gate': (44.6, 7.0), 'tf-barrier-a': (.6, 4.5), 'tf-barrier-b': (.6, 4.5),
@@ -20,6 +20,9 @@ SIZE = {
     'tf-stack-a': (10.0, 10.0), 'tf-stack-b': (8.4, 8.4), 'tf-silo-cluster': (24.0, 12.0), 'tf-hall-block': (29.0, 21.0), 'tf-pipe-bridge': (53.0, 8.0), 'tf-crane-gantry': (46.4, 5.8),
     'tf-slag-heap': (20.0, 18.5), 'tf-lava-pool-a': (45.0, 34.0), 'tf-lava-pool-b': (32.0, 45.0), 'tf-lava-fall': (11.4, 12.0),
     'tf-far-forge-a': (30.0, 18.0), 'tf-far-forge-b': (30.0, 18.0), 'tf-far-crane': (60.0, 4.7), 'tf-foundry-deck': (60.0, 36.0),
+    'tf-container-stack-a': (13.2, 9.0), 'tf-container-stack-b': (13.4, 6.8), 'tf-tank-farm': (25.0, 11.0), 'tf-floodlight-tower': (6.4, 3.8), 'tf-flare-stack': (5.6, 5.6),
+    'tf-warehouse': (29.8, 14.0), 'tf-cooling-tower': (31.0, 31.3), 'tf-pipe-rack': (24.3, 2.4), 'tf-ground-slag-a': (80.0, 80.0), 'tf-ground-slag-b': (81.0, 80.0),
+    'tf-ground-wet-a': (80.0, 80.0), 'tf-ground-wet-b': (80.0, 80.0),
     'tf-bridge-truss': (7.6, 12.4), 'tf-bridge-broken-a': (10.9, 12.8), 'tf-bridge-broken-b': (10.9, 12.6), 'tf-bridge-pier': (8.8, 8.8), 'tf-hammer-gantry': (37.0, 4.0),
     'tf-tunnel-portal': (20.0, 5.9), 'tf-tunnel-segment': (9.7, 10.0), 'tf-trestle': (17.0, 6.0),
     **{'tf-pit-bay-sign-%d' % i: (2.9, .4) for i in range(1, 13)}, 'tf-rock-boulder-b': (4.1, 4.2), 'tf-peak-a': (210, 210), 'tf-peak-b': (180, 180), 'tf-peak-c': (240, 240),
@@ -73,6 +76,8 @@ def dress(P, ctx):
     P.deco = []
     P.hardware = []
     start.start(P, ctx)
+    from tracks import machine_reign_hazards as traps
+    P.hardware += traps.dress_hazards(P, ctx, P.track['timed_hazards'])        # first: the hazards keep their ground, the filler rules work around them
     from tracks import machine_reign_dress_forge as forge
     from tracks import machine_reign_dress_cuts as cuts
     from tracks import machine_reign_dress_road as road
@@ -90,12 +95,16 @@ def dress(P, ctx):
     mountain.spires(P, ctx)
     mountain.peaks(P, ctx)
     far.far_ring(P, ctx)
+    from tracks import machine_reign_dress_yard as yard
+    yard.dress_yard(P, ctx)                                    # the works: last, so it only takes the room the landmarks and the mountain left
+    from tracks import machine_reign_dress_life as background
+    background.machines(P, ctx)                                # the cargo train and the ingot carts: far from the road, on whatever room is left
     return P
 
 
 def life(P, ctx):
     from tracks import machine_reign_dress_far as far
-    out = list(P.hardware)
+    out = list(P.hardware) + crowd_entries(P) + flag_entries(P, amplitude=.26, speed=.5)
     far.bolts(P, ctx, out)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
@@ -107,7 +116,11 @@ def life(P, ctx):
     for k, (x, y, z) in enumerate(P.sparks):
         out.append(entry(f'sparks_{k}', 'ambient-sparks', x, round(y, 3), z, 0.0))
     for k, (asset, x, y, z, yaw, anim) in enumerate(P.deco):
-        out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim))
+        anim, extra = dict(anim), {}
+        for key, name in (('rank', 'deco_rank'), ('scale', 'scale')):      # the quality-tier rank and the size of an animated prop ride in its animation dict
+            if key in anim:
+                extra[name] = anim.pop(key)
+        out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim, **extra))
     return out
 
 

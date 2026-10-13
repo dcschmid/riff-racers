@@ -4465,11 +4465,6 @@
    0.94,
    1.0
   ],
-  "pit_asphalt": [
-   0.16,
-   0.18,
-   0.23
-  ],
   "pit_apron": [
    0.3,
    0.33,
@@ -5381,11 +5376,11 @@
    "id": "high_portal_2",
    "asset": "assets/processed/metal/ff-high-portal.glb",
    "position": {
-    "x": 343.09,
-    "y": 4.488,
-    "z": 92.297
+    "x": 345.763,
+    "y": 7.224,
+    "z": 118.105
    },
-   "yaw": 0.1356
+   "yaw": 6.0023
   },
   {
    "id": "high_post_1",
@@ -6311,19 +6306,34 @@
    "id": "mouth_crystal_1",
    "asset": "assets/processed/metal/ff-crystal-a.glb",
    "position": {
-    "x": 218.68,
+    "x": 222.717,
     "y": 13.0,
-    "z": -522.25
+    "z": -529.843
    },
-   "yaw": -2.8595
+   "yaw": -2.8595,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": 1.5,
+      "y": 1.65,
+      "z": -0.5
+     },
+     "size": [
+      7.0,
+      3.3,
+      6.0
+     ]
+    }
+   ]
   },
   {
    "id": "mouth_crystal_2",
    "asset": "assets/processed/metal/ff-crystal-a.glb",
    "position": {
-    "x": 212.671,
+    "x": 207.225,
     "y": 13.0,
-    "z": -510.948
+    "z": -500.706
    },
    "yaw": -1.2595
   },
@@ -6331,21 +6341,51 @@
    "id": "mouth_crystal_3",
    "asset": "assets/processed/metal/ff-crystal-b.glb",
    "position": {
-    "x": 130.464,
+    "x": 134.501,
     "y": 13.0,
-    "z": -569.156
+    "z": -576.749
    },
-   "yaw": -2.8595
+   "yaw": -2.8595,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": -0.25,
+      "y": 1.65,
+      "z": 0.0
+     },
+     "size": [
+      6.5,
+      3.3,
+      9.0
+     ]
+    }
+   ]
   },
   {
    "id": "mouth_crystal_4",
    "asset": "assets/processed/metal/ff-crystal-b.glb",
    "position": {
-    "x": 124.455,
+    "x": 119.009,
     "y": 13.0,
-    "z": -557.854
+    "z": -547.611
    },
-   "yaw": -1.2595
+   "yaw": -1.2595,
+   "collision_boxes": [
+    {
+     "id": "solid0",
+     "position": {
+      "x": -0.25,
+      "y": 1.65,
+      "z": 0.0
+     },
+     "size": [
+      6.5,
+      3.3,
+      9.0
+     ]
+    }
+   ]
   },
   {
    "id": "mouth_crystal_5",
@@ -8429,6 +8469,171 @@
    "yaw": 4.6426
   },
   {
+   "id": "plinth_9",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 304.332,
+    "y": 0.0,
+    "z": 277.305
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.30454545454545456,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_10",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 343.101,
+    "y": 0.0,
+    "z": 283.099
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.30454545454545456,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_11",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 361.886,
+    "y": 0.0,
+    "z": 55.826
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.16818181818181818,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_12",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 363.142,
+    "y": 0.0,
+    "z": 37.87
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.16818181818181818,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_13",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 382.979,
+    "y": 0.0,
+    "z": -147.672
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.2590909090909091,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_14",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 358.839,
+    "y": 0.0,
+    "z": -419.545
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.2590909090909091,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_15",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 391.958,
+    "y": 0.0,
+    "z": -417.229
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.2590909090909091,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_16",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 273.803,
+    "y": 0.0,
+    "z": -473.522
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    0.5772727272727273,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_17",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": 6.018,
+    "y": 0.0,
+    "z": -547.325
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    1.2136363636363636,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_18",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": -35.157,
+    "y": 0.0,
+    "z": -548.763
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    1.2136363636363636,
+    0.25
+   ]
+  },
+  {
+   "id": "plinth_19",
+   "asset": "assets/processed/metal/ff-mesa-b.glb",
+   "position": {
+    "x": -37.739,
+    "y": 0.0,
+    "z": -474.808
+   },
+   "yaw": 0.0,
+   "scale": [
+    0.34782608695652173,
+    1.1788181818181818,
+    0.25
+   ]
+  },
+  {
    "id": "chevron_1",
    "asset": "assets/processed/metal/ff-chevron-r.glb",
    "position": {
@@ -9370,16 +9575,6 @@
   },
   {
    "id": "rune_post_36",
-   "asset": "assets/processed/metal/ff-rune-post-a.glb",
-   "position": {
-    "x": 359.893,
-    "y": 4.0,
-    "z": 51.352
-   },
-   "yaw": 4.6426
-  },
-  {
-   "id": "rune_post_37",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 341.704,
@@ -9389,7 +9584,7 @@
    "yaw": 1.501
   },
   {
-   "id": "rune_post_38",
+   "id": "rune_post_37",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 372.23,
@@ -9399,7 +9594,7 @@
    "yaw": 4.6426
   },
   {
-   "id": "rune_post_39",
+   "id": "rune_post_38",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 344.495,
@@ -9409,7 +9604,7 @@
    "yaw": 1.501
   },
   {
-   "id": "rune_post_40",
+   "id": "rune_post_39",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 375.02,
@@ -9419,7 +9614,7 @@
    "yaw": 4.6426
   },
   {
-   "id": "rune_post_41",
+   "id": "rune_post_40",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 346.389,
@@ -9429,7 +9624,7 @@
    "yaw": -4.67
   },
   {
-   "id": "rune_post_42",
+   "id": "rune_post_41",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 376.962,
@@ -9439,7 +9634,7 @@
    "yaw": -1.5284
   },
   {
-   "id": "rune_post_43",
+   "id": "rune_post_42",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 332.475,
@@ -9449,7 +9644,7 @@
    "yaw": -3.548
   },
   {
-   "id": "rune_post_44",
+   "id": "rune_post_43",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 291.644,
@@ -9459,7 +9654,7 @@
    "yaw": -3.9444
   },
   {
-   "id": "rune_post_45",
+   "id": "rune_post_44",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 312.217,
@@ -9469,7 +9664,7 @@
    "yaw": -0.8029
   },
   {
-   "id": "rune_post_46",
+   "id": "rune_post_45",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 279.515,
@@ -9479,7 +9674,7 @@
    "yaw": 1.2915
   },
   {
-   "id": "rune_post_47",
+   "id": "rune_post_46",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 307.007,
@@ -9489,7 +9684,7 @@
    "yaw": 4.4331
   },
   {
-   "id": "rune_post_48",
+   "id": "rune_post_47",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 317.735,
@@ -9499,7 +9694,7 @@
    "yaw": 0.2443
   },
   {
-   "id": "rune_post_49",
+   "id": "rune_post_48",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 324.654,
@@ -9509,7 +9704,7 @@
    "yaw": 3.3859
   },
   {
-   "id": "rune_post_50",
+   "id": "rune_post_49",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 359.004,
@@ -9519,7 +9714,7 @@
    "yaw": 1.501
   },
   {
-   "id": "rune_post_51",
+   "id": "rune_post_50",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 387.535,
@@ -9529,7 +9724,7 @@
    "yaw": 4.6426
   },
   {
-   "id": "rune_post_52",
+   "id": "rune_post_51",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 348.927,
@@ -9539,7 +9734,7 @@
    "yaw": -4.1396
   },
   {
-   "id": "rune_post_53",
+   "id": "rune_post_52",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 374.643,
@@ -9549,7 +9744,7 @@
    "yaw": -0.998
   },
   {
-   "id": "rune_post_54",
+   "id": "rune_post_53",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 323.96,
@@ -9559,7 +9754,7 @@
    "yaw": -3.5684
   },
   {
-   "id": "rune_post_55",
+   "id": "rune_post_54",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 336.627,
@@ -9569,7 +9764,7 @@
    "yaw": -0.4268
   },
   {
-   "id": "rune_post_56",
+   "id": "rune_post_55",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 279.291,
@@ -9579,7 +9774,7 @@
    "yaw": -3.2114
   },
   {
-   "id": "rune_post_57",
+   "id": "rune_post_56",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 281.426,
@@ -9589,7 +9784,7 @@
    "yaw": -0.0698
   },
   {
-   "id": "rune_post_58",
+   "id": "rune_post_57",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 237.887,
@@ -9599,7 +9794,7 @@
    "yaw": -3.5046
   },
   {
-   "id": "rune_post_59",
+   "id": "rune_post_58",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 248.754,
@@ -9609,7 +9804,7 @@
    "yaw": -0.363
   },
   {
-   "id": "rune_post_60",
+   "id": "rune_post_59",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 209.028,
@@ -9619,7 +9814,7 @@
    "yaw": -3.0849
   },
   {
-   "id": "rune_post_61",
+   "id": "rune_post_60",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 207.35,
@@ -9629,7 +9824,7 @@
    "yaw": 0.0567
   },
   {
-   "id": "rune_post_62",
+   "id": "rune_post_61",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 181.814,
@@ -9639,7 +9834,7 @@
    "yaw": -2.6783
   },
   {
-   "id": "rune_post_63",
+   "id": "rune_post_62",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 168.585,
@@ -9649,7 +9844,7 @@
    "yaw": 0.4633
   },
   {
-   "id": "rune_post_64",
+   "id": "rune_post_63",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 128.989,
@@ -9659,7 +9854,7 @@
    "yaw": -4.1063
   },
   {
-   "id": "rune_post_65",
+   "id": "rune_post_64",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 153.317,
@@ -9669,7 +9864,7 @@
    "yaw": -0.9647
   },
   {
-   "id": "rune_post_66",
+   "id": "rune_post_65",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 121.081,
@@ -9679,7 +9874,7 @@
    "yaw": -4.612
   },
   {
-   "id": "rune_post_67",
+   "id": "rune_post_66",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 104.296,
@@ -9689,7 +9884,7 @@
    "yaw": -3.6303
   },
   {
-   "id": "rune_post_68",
+   "id": "rune_post_67",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 118.192,
@@ -9699,7 +9894,7 @@
    "yaw": -0.4887
   },
   {
-   "id": "rune_post_69",
+   "id": "rune_post_68",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 72.776,
@@ -9709,7 +9904,7 @@
    "yaw": -3.4208
   },
   {
-   "id": "rune_post_70",
+   "id": "rune_post_69",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 81.211,
@@ -9719,7 +9914,7 @@
    "yaw": -0.2793
   },
   {
-   "id": "rune_post_71",
+   "id": "rune_post_70",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 42.681,
@@ -9729,7 +9924,7 @@
    "yaw": -2.9496
   },
   {
-   "id": "rune_post_72",
+   "id": "rune_post_71",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 36.461,
@@ -9739,7 +9934,7 @@
    "yaw": 0.192
   },
   {
-   "id": "rune_post_73",
+   "id": "rune_post_72",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 16.383,
@@ -9749,7 +9944,7 @@
    "yaw": -2.426
   },
   {
-   "id": "rune_post_74",
+   "id": "rune_post_73",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -5.005,
@@ -9759,7 +9954,7 @@
    "yaw": 0.7156
   },
   {
-   "id": "rune_post_75",
+   "id": "rune_post_74",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 2.36,
@@ -9769,7 +9964,7 @@
    "yaw": -1.6406
   },
   {
-   "id": "rune_post_76",
+   "id": "rune_post_75",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -34.151,
@@ -9779,7 +9974,7 @@
    "yaw": 1.501
   },
   {
-   "id": "rune_post_77",
+   "id": "rune_post_76",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 3.89,
@@ -9789,7 +9984,7 @@
    "yaw": -1.3963
   },
   {
-   "id": "rune_post_78",
+   "id": "rune_post_77",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -32.154,
@@ -9799,7 +9994,7 @@
    "yaw": 1.7453
   },
   {
-   "id": "rune_post_79",
+   "id": "rune_post_78",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -18.046,
@@ -9809,7 +10004,7 @@
    "yaw": 1.947
   },
   {
-   "id": "rune_post_80",
+   "id": "rune_post_79",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -12.019,
@@ -9819,7 +10014,7 @@
    "yaw": 1.5204
   },
   {
-   "id": "rune_post_81",
+   "id": "rune_post_80",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 13.286,
@@ -9829,7 +10024,7 @@
    "yaw": -1.8832
   },
   {
-   "id": "rune_post_82",
+   "id": "rune_post_81",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -19.639,
@@ -9839,7 +10034,7 @@
    "yaw": 1.2584
   },
   {
-   "id": "rune_post_83",
+   "id": "rune_post_82",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 7.938,
@@ -9849,7 +10044,7 @@
    "yaw": -1.59
   },
   {
-   "id": "rune_post_84",
+   "id": "rune_post_83",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -26.655,
@@ -9859,7 +10054,7 @@
    "yaw": 1.5516
   },
   {
-   "id": "rune_post_85",
+   "id": "rune_post_84",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 14.319,
@@ -9869,7 +10064,7 @@
    "yaw": -1.2235
   },
   {
-   "id": "rune_post_86",
+   "id": "rune_post_85",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -18.215,
@@ -9879,7 +10074,7 @@
    "yaw": 1.9181
   },
   {
-   "id": "rune_post_87",
+   "id": "rune_post_86",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 25.906,
@@ -9889,7 +10084,7 @@
    "yaw": -1.4464
   },
   {
-   "id": "rune_post_88",
+   "id": "rune_post_87",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -8.427,
@@ -9899,7 +10094,7 @@
    "yaw": 1.6952
   },
   {
-   "id": "rune_post_89",
+   "id": "rune_post_88",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 23.439,
@@ -9909,7 +10104,7 @@
    "yaw": -1.7802
   },
   {
-   "id": "rune_post_90",
+   "id": "rune_post_89",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -10.405,
@@ -10244,21 +10439,6 @@
    ]
   },
   {
-   "id": "wall_frost_16",
-   "asset": "assets/processed/metal/ff-rock-wall-b.glb",
-   "position": {
-    "x": 372.839,
-    "y": 0.0,
-    "z": 62.616
-   },
-   "yaw": 4.6426,
-   "scale": [
-    1.0,
-    0.5945945945945946,
-    1.0
-   ]
-  },
-  {
    "id": "wall_fire_1",
    "asset": "assets/processed/metal/ff-basalt-wall-b.glb",
    "position": {
@@ -10395,36 +10575,6 @@
   },
   {
    "id": "wall_fire_10",
-   "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
-   "position": {
-    "x": 399.265,
-    "y": 0.0,
-    "z": -415.645
-   },
-   "yaw": 4.6426,
-   "scale": [
-    1.0,
-    0.6770833333333334,
-    1.0
-   ]
-  },
-  {
-   "id": "wall_fire_11",
-   "asset": "assets/processed/metal/ff-basalt-wall-b.glb",
-   "position": {
-    "x": 351.382,
-    "y": 0.0,
-    "z": -418.993
-   },
-   "yaw": 1.501,
-   "scale": [
-    1.0,
-    0.6701030927835052,
-    1.0
-   ]
-  },
-  {
-   "id": "wall_fire_12",
    "asset": "assets/processed/metal/ff-basalt-wall-b.glb",
    "position": {
     "x": 398.262,
@@ -10439,7 +10589,22 @@
    ]
   },
   {
-   "id": "wall_fire_13",
+   "id": "wall_fire_11",
+   "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
+   "position": {
+    "x": 344.556,
+    "y": 0.0,
+    "z": -438.914
+   },
+   "yaw": -4.4252,
+   "scale": [
+    1.0,
+    0.6000254772853111,
+    1.0
+   ]
+  },
+  {
+   "id": "wall_fire_12",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 379.037,
@@ -10454,22 +10619,7 @@
    ]
   },
   {
-   "id": "wall_fire_14",
-   "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
-   "position": {
-    "x": 332.245,
-    "y": 0.0,
-    "z": -451.757
-   },
-   "yaw": -3.9968,
-   "scale": [
-    1.0,
-    0.7333704469843055,
-    1.0
-   ]
-  },
-  {
-   "id": "wall_fire_15",
+   "id": "wall_fire_13",
    "asset": "assets/processed/metal/ff-basalt-wall-b.glb",
    "position": {
     "x": 265.407,
@@ -10484,7 +10634,7 @@
    ]
   },
   {
-   "id": "wall_fire_16",
+   "id": "wall_fire_14",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 254.53,
@@ -10499,7 +10649,7 @@
    ]
   },
   {
-   "id": "wall_fire_17",
+   "id": "wall_fire_15",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 220.26,
@@ -10529,7 +10679,7 @@
    ]
   },
   {
-   "id": "wall_fire_18",
+   "id": "wall_fire_16",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 104.099,
@@ -10544,7 +10694,7 @@
    ]
   },
   {
-   "id": "wall_fire_19",
+   "id": "wall_fire_17",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 108.338,
@@ -10574,7 +10724,7 @@
    ]
   },
   {
-   "id": "wall_fire_20",
+   "id": "wall_fire_18",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 62.947,
@@ -10589,7 +10739,7 @@
    ]
   },
   {
-   "id": "wall_fire_21",
+   "id": "wall_fire_19",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 42.437,
@@ -10604,7 +10754,7 @@
    ]
   },
   {
-   "id": "wall_fire_22",
+   "id": "wall_fire_20",
    "asset": "assets/processed/metal/ff-basalt-wall-b.glb",
    "position": {
     "x": 29.851,
@@ -10619,22 +10769,7 @@
    ]
   },
   {
-   "id": "wall_frost_17",
-   "asset": "assets/processed/metal/ff-rock-wall-b.glb",
-   "position": {
-    "x": -47.673,
-    "y": 0.0,
-    "z": -462.42
-   },
-   "yaw": 1.7453,
-   "scale": [
-    1.0,
-    1.1526851141087402,
-    1.0
-   ]
-  },
-  {
-   "id": "wall_frost_18",
+   "id": "wall_frost_16",
    "asset": "assets/processed/metal/ff-rock-wall-c.glb",
    "position": {
     "x": -37.447,
@@ -10649,7 +10784,7 @@
    ]
   },
   {
-   "id": "wall_frost_19",
+   "id": "wall_frost_17",
    "asset": "assets/processed/metal/ff-rock-wall-a.glb",
    "position": {
     "x": -23.855,
@@ -10664,7 +10799,7 @@
    ]
   },
   {
-   "id": "wall_frost_20",
+   "id": "wall_frost_18",
    "asset": "assets/processed/metal/ff-rock-wall-b.glb",
    "position": {
     "x": -30.036,
@@ -10679,7 +10814,7 @@
    ]
   },
   {
-   "id": "wall_frost_21",
+   "id": "wall_frost_19",
    "asset": "assets/processed/metal/ff-rock-wall-c.glb",
    "position": {
     "x": -43.589,
@@ -10694,7 +10829,7 @@
    ]
   },
   {
-   "id": "wall_frost_22",
+   "id": "wall_frost_20",
    "asset": "assets/processed/metal/ff-rock-wall-a.glb",
    "position": {
     "x": -34.737,
@@ -10709,22 +10844,7 @@
    ]
   },
   {
-   "id": "wall_frost_23",
-   "asset": "assets/processed/metal/ff-rock-wall-b.glb",
-   "position": {
-    "x": -25.197,
-    "y": 0.0,
-    "z": -226.326
-   },
-   "yaw": 1.8435,
-   "scale": [
-    1.0,
-    0.6443683536764911,
-    1.0
-   ]
-  },
-  {
-   "id": "wall_frost_24",
+   "id": "wall_frost_21",
    "asset": "assets/processed/metal/ff-rock-wall-c.glb",
    "position": {
     "x": -25.545,
@@ -10739,7 +10859,7 @@
    ]
   },
   {
-   "id": "wall_frost_25",
+   "id": "wall_frost_22",
    "asset": "assets/processed/metal/ff-rock-wall-a.glb",
    "position": {
     "x": -26.013,
@@ -10754,7 +10874,7 @@
    ]
   },
   {
-   "id": "wall_frost_26",
+   "id": "wall_frost_23",
    "asset": "assets/processed/metal/ff-rock-wall-b.glb",
    "position": {
     "x": 76.0,
@@ -10769,7 +10889,7 @@
    ]
   },
   {
-   "id": "wall_frost_27",
+   "id": "wall_frost_24",
    "asset": "assets/processed/metal/ff-rock-wall-c.glb",
    "position": {
     "x": 79.0,
@@ -10784,7 +10904,7 @@
    ]
   },
   {
-   "id": "wall_frost_28",
+   "id": "wall_frost_25",
    "asset": "assets/processed/metal/ff-rock-wall-a.glb",
    "position": {
     "x": 82.0,
@@ -10890,13 +11010,13 @@
   },
   {
    "id": "pillar_7",
-   "asset": "assets/processed/metal/ff-basalt-pillar-a.glb",
+   "asset": "assets/processed/metal/ff-rock-pillar-b.glb",
    "position": {
-    "x": 328.438,
+    "x": 376.829,
     "y": 0.0,
-    "z": -148.227
+    "z": 62.895
    },
-   "yaw": 3.0718,
+   "yaw": 9.3718,
    "scale": [
     1.0,
     0.15,
@@ -10907,9 +11027,9 @@
    "id": "pillar_8",
    "asset": "assets/processed/metal/ff-basalt-pillar-a.glb",
    "position": {
-    "x": 384.302,
+    "x": 328.438,
     "y": 0.0,
-    "z": -144.32
+    "z": -148.227
    },
    "yaw": 3.0718,
    "scale": [
@@ -10950,21 +11070,6 @@
   },
   {
    "id": "pillar_11",
-   "asset": "assets/processed/metal/ff-basalt-pillar-a.glb",
-   "position": {
-    "x": 282.811,
-    "y": 0.0,
-    "z": -466.964
-   },
-   "yaw": -1.6406,
-   "scale": [
-    1.0,
-    0.35302976190476193,
-    1.0
-   ]
-  },
-  {
-   "id": "pillar_12",
    "asset": "assets/processed/metal/ff-rock-pillar-c.glb",
    "position": {
     "x": 234.324,
@@ -10979,7 +11084,7 @@
    ]
   },
   {
-   "id": "pillar_13",
+   "id": "pillar_12",
    "asset": "assets/processed/metal/ff-rock-pillar-a.glb",
    "position": {
     "x": 156.454,
@@ -10994,7 +11099,7 @@
    ]
   },
   {
-   "id": "pillar_14",
+   "id": "pillar_13",
    "asset": "assets/processed/metal/ff-rock-pillar-b.glb",
    "position": {
     "x": -11.774,
@@ -11009,7 +11114,7 @@
    ]
   },
   {
-   "id": "pillar_15",
+   "id": "pillar_14",
    "asset": "assets/processed/metal/ff-rock-pillar-c.glb",
    "position": {
     "x": -46.441,
@@ -11024,7 +11129,7 @@
    ]
   },
   {
-   "id": "pillar_16",
+   "id": "pillar_15",
    "asset": "assets/processed/metal/ff-rock-pillar-a.glb",
    "position": {
     "x": 15.517,
@@ -11039,7 +11144,7 @@
    ]
   },
   {
-   "id": "pillar_17",
+   "id": "pillar_16",
    "asset": "assets/processed/metal/ff-rock-pillar-a.glb",
    "position": {
     "x": -46.332,
@@ -11050,6 +11155,21 @@
    "scale": [
     1.0,
     1.0208333333333333,
+    1.0
+   ]
+  },
+  {
+   "id": "pillar_17",
+   "asset": "assets/processed/metal/ff-rock-pillar-b.glb",
+   "position": {
+    "x": -51.965,
+    "y": 0.0,
+    "z": -473.331
+   },
+   "yaw": 1.0047,
+   "scale": [
+    1.0,
+    0.9522851856423489,
     1.0
    ]
   },
@@ -11075,6 +11195,21 @@
     "x": 40.091,
     "y": 0.0,
     "z": -259.078
+   },
+   "yaw": 7.5469,
+   "scale": [
+    1.0,
+    0.1751645382177007,
+    1.0
+   ]
+  },
+  {
+   "id": "pillar_20",
+   "asset": "assets/processed/metal/ff-rock-pillar-c.glb",
+   "position": {
+    "x": -35.144,
+    "y": 0.0,
+    "z": -231.881
    },
    "yaw": 7.5469,
    "scale": [
@@ -13240,6 +13375,21 @@
   },
   {
    "id": "pine_64",
+   "asset": "assets/processed/metal/ff-pine-a.glb",
+   "position": {
+    "x": -22.994,
+    "y": 0.0,
+    "z": -230.582
+   },
+   "yaw": 5.5255,
+   "scale": [
+    1.1169855310963352,
+    1.1169855310963352,
+    1.1169855310963352
+   ]
+  },
+  {
+   "id": "pine_65",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 49.693,
@@ -13254,7 +13404,7 @@
    ]
   },
   {
-   "id": "pine_65",
+   "id": "pine_66",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 45.477,
@@ -13269,7 +13419,7 @@
    ]
   },
   {
-   "id": "pine_66",
+   "id": "pine_67",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 38.715,
@@ -13284,7 +13434,22 @@
    ]
   },
   {
-   "id": "pine_67",
+   "id": "pine_68",
+   "asset": "assets/processed/metal/ff-pine-b.glb",
+   "position": {
+    "x": -29.153,
+    "y": 0.0,
+    "z": -220.449
+   },
+   "yaw": 5.6689,
+   "scale": [
+    1.2140043318755802,
+    1.2140043318755802,
+    1.2140043318755802
+   ]
+  },
+  {
+   "id": "pine_69",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 38.247,
@@ -13299,7 +13464,7 @@
    ]
   },
   {
-   "id": "pine_68",
+   "id": "pine_70",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 51.21,
@@ -13314,7 +13479,7 @@
    ]
   },
   {
-   "id": "pine_69",
+   "id": "pine_71",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 48.227,
@@ -13329,7 +13494,7 @@
    ]
   },
   {
-   "id": "pine_70",
+   "id": "pine_72",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 37.0,
@@ -13344,7 +13509,7 @@
    ]
   },
   {
-   "id": "pine_71",
+   "id": "pine_73",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 34.289,
@@ -13359,7 +13524,7 @@
    ]
   },
   {
-   "id": "pine_72",
+   "id": "pine_74",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 43.799,
@@ -13374,7 +13539,7 @@
    ]
   },
   {
-   "id": "pine_73",
+   "id": "pine_75",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 40.024,
@@ -13389,7 +13554,7 @@
    ]
   },
   {
-   "id": "pine_74",
+   "id": "pine_76",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 35.52,
@@ -13404,7 +13569,7 @@
    ]
   },
   {
-   "id": "pine_75",
+   "id": "pine_77",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 39.083,
@@ -13419,7 +13584,7 @@
    ]
   },
   {
-   "id": "pine_76",
+   "id": "pine_78",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 36.205,
@@ -13434,7 +13599,7 @@
    ]
   },
   {
-   "id": "pine_77",
+   "id": "pine_79",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 41.364,
@@ -13449,7 +13614,7 @@
    ]
   },
   {
-   "id": "pine_78",
+   "id": "pine_80",
    "asset": "assets/processed/metal/ff-pine-a.glb",
    "position": {
     "x": 32.158,
@@ -13464,7 +13629,7 @@
    ]
   },
   {
-   "id": "pine_79",
+   "id": "pine_81",
    "asset": "assets/processed/metal/ff-pine-b.glb",
    "position": {
     "x": 42.794,

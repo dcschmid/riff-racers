@@ -99,6 +99,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
     race_manager.step(race,dt)
     if race.phase ~= "racing" then return end
     clock.step(session.clock,dt,session.bus)
+    if session.clock_freeze then session.clock.time=session.clock_freeze end      -- review aid (racing.review_clock): hazards hold one pose
     for _,feedback in ipairs(session.feedbacks) do feedback.time=math.max(0,feedback.time-dt) end
     for _,banner in pairs(session.banners) do banner.time=math.max(0,banner.time-dt) end
     for i,kart in ipairs(session.karts) do

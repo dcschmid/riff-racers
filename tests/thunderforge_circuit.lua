@@ -7,6 +7,7 @@ local runtime=require 'game.main.runtime'
 local manager=require 'game.core.race.manager'
 local events=require 'game.core.audio.events'
 local query=require 'game.core.track.query'
+local gimmicks=require 'game.core.track.gimmicks'
 local util=require 'game.core.math'
 local harness=require 'tests.lap_harness'
 local world=require 'game.worlds.metal.world'
@@ -238,6 +239,69 @@ for _,kind in ipairs(kinds) do
     check(math.abs(util.angle(k.yaw-sg.yaw))<.6,'the '..kind..' recovery faces the direction of travel')
     check(d.passed==before,'the '..kind..' recovery grants no checkpoint credit')
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
+end
+
+-- The hazards (machine_reign_hazards.py): a lightning arc on the Lightning Climb, two rockfalls on the Cliff Run, two steam vents in the Forge and the pair of hammers before the left U-turn of
+-- The Hammer. Four spots, none of them on a shortcut, on a gate or within two nodes of a respawn, each cycle a whole number of beats of the 120 BPM music, each warning at least a second ahead,
+-- and every one leaves the road at least 4.4 m free at all times (the fairness gate of tools/validation/expanded.py asserts the same on the data).
+do
+    local hazards,kinds,sections={},{},{}
+    local hz=track.timed_hazards
+    check(#hz==7,'seven hazards at four spots, not a trap course ('..#hz..')')
+    for _,h in ipairs(hz) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
+    check(kinds.burst==3 and kinds.press==4,'an arc and two steam vents (burst), two rockfalls and two hammers (press)')
+    local bpm=require('game.worlds.metal.machine_reign.overlay').music.bpm       -- the music of this track (the shared Metal world runs at 148)
+    check(bpm==120,'the Industrial Metal of Thunderforge runs at 120 BPM')
+    local beat=60/bpm
+    for _,h in ipairs(hz) do
+        local cycles=h.period/beat
+        check(math.abs(cycles-math.floor(cycles+.5))<.02,h.id..' cycles on the beat grid ('..string.format('%.2f',cycles)..' beats)')
+        check(((h.offset or 0)/beat)%1<.02 or ((h.offset or 0)/beat)%1>.98,h.id..' starts on a beat')
+        for _,g in ipairs(track.checkpoints) do check(math.abs(g.node-h.node)>=2,h.id..' is not on a gate') end
+        for _,r in ipairs(track.respawns) do check(math.abs(r.node-h.node)>=2,h.id..' has no respawn in its footprint') end
+        check(h.telegraph>=1.0,h.id..' warns at least one second ahead')
+        for _,r in ipairs(track.shortcuts) do
+            local inside=h.node>=r.node-1 and h.node<=r.exit_node+1
+            -- the steam vents stand on the loop of the Furnace Cut (the road the cut bypasses), nowhere else is a hazard inside the window of a shortcut
+            check(not inside or (r.id=='furnace_cut' and h.id:sub(1,5)=='steam'),h.id..' is not inside the window of '..r.id)
+        end
+        local width=points[h.node].width or track.width
+        local wall=width/2+(points[h.node].shoulder or track.shoulder)-.25
+        check(width-math.max(0,h.reach-(wall-width/2))>=4.4,h.id..' leaves at least 4.4 m of road free')
+        for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then sections[h.id]=zone.id end end
+    end
+    check(sections.arc_climb=='climb' and sections.rockfall_1=='cliff' and sections.rockfall_2=='cliff','the arc is on the climb and the rocks fall on the Cliff Run')
+    check(sections.steam_vent_1=='forge' and sections.steam_vent_2=='forge' and sections.hammer_1=='hammer' and sections.hammer_2=='hammer','the steam is in the Forge and the hammers are in The Hammer')
+    -- a burst never stops a kart: it is not solid, costs a speed factor and kicks sideways by at most 6 m/s
+    for _,h in ipairs(hz) do
+        if h.kind=='burst' then check(h.penalty and h.penalty>=.7 and h.penalty<1 and (h.push or 0)<=6,h.id..' only costs speed and a sideways kick') end
+        check(not (h.kind=='burst' and h.solid),h.id..' is not solid')
+    end
+    -- the pair of hammers closes the road only from opposite sides and half a cycle apart: both are down together for at most a moment
+    local a,b
+    for _,h in ipairs(hz) do if h.id=='hammer_1' then a=h elseif h.id=='hammer_2' then b=h end end
+    check(a.side==-b.side and math.abs(a.node-b.node)<=1,'the hammers are a pair on opposite sides')
+    local together=0
+    for i=0,399 do local t=a.period*i/400; if gimmicks.extent(a,t)>0 and gimmicks.extent(b,t)>0 then together=together+1 end end
+    check(together/400<.12,'the two hammers are down together at most 12 percent of the cycle ('..together/400 ..')')
+end
+
+-- The steel ramps have solid cheeks inside the plank edges (palette.masonry = steel): a driver that does not take a ramp is moved to the free strip beside the planks (nav.ramp_lane).
+do
+    local nav=require 'game.core.ai.navigation'
+    check(track.palette and track.palette.masonry=='steel','Thunderforge is a steel masonry track (its ramps have cheeks)')
+    local a,b=ramp('hammer_normal'),ramp('hammer_risk')
+    local function blocked(lane,margin)
+        for _,r in ipairs({a,b}) do if lane>r.offset-r.width/2-margin and lane<r.offset+r.width/2+margin then return true end end
+        return false
+    end
+    for _,before in ipairs({0,1,2,4}) do                      -- nodes before the ramp centre (10-11 m each on this straight): fully corrected for the last 20 m, blended before
+        for lane=-9,9,.5 do
+            local moved=nav.ramp_lane(track,a.node-before,lane)
+            if before<=1 then check(not blocked(moved,.85+.2) or math.abs(lane)>track.points[a.node].width/2,'hammer: lane '..lane..' becomes '..string.format('%.2f',moved)..', clear of both planks') end
+        end
+    end
+    check(nav.ramp_lane(track,a.node-40,-1.3)==-1.3,'far from the Hammer ramps the lane is untouched')
 end
 
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.

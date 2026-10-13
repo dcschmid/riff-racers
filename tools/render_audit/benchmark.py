@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Solo wall-clock baseline; GPU evidence required unless explicitly diagnostic."""
 import argparse,json,os,re,subprocess,sys,time
+# QA runs never reach the speakers: OpenAL Soft is forced onto its null backend.
+os.environ.setdefault('ALSOFT_DRIVERS','null')
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/linux'))

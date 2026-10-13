@@ -182,7 +182,7 @@ def features(ctx):
                      bridge_deck=[.22, .24, .30], bridge_edge=[1.0, .50, .14], bridge_center=[.78, .90, 1.0], bridge_post=[.30, .27, .26],
                      ramp_deck=[.18, .19, .25], ramp_edge=[1.0, .52, .16], ramp_mark=[.90, .94, 1.0],
                      # the pit lane floor: darker service stone, grey apron, orange edges, painted white / yellow lines
-                     pit_asphalt=[.16, .18, .23], pit_apron=[.30, .33, .40], pit_edge=[1.0, .48, .14], pit_line=[.92, .95, 1.0], pit_box=[.96, .76, .26]))
+                     pit_apron=[.30, .33, .40], pit_edge=[1.0, .48, .14], pit_line=[.92, .95, 1.0], pit_box=[.96, .76, .26]))
 
 
 from tracks.frostfire_run_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)
