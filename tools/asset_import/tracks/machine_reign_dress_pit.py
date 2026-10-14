@@ -81,6 +81,23 @@ def garages(P, lane, bays):
     return s0
 
 
+BAY_FLOOR = .06
+# what stands inside a service bay, in the bay's own frame (x along the lane, z toward the lane, the interior is 10.4 x 8.2 m): asset, x, z, turn, role. Every second bay mirrors the layout.
+BAY_PROPS = (('tf-pit-cart', -2.6, -.4, .5, 'cart'), ('tf-pit-tyres', 2.5, -2.1, -.3, 'tyres'), ('tf-pit-display', -3.0, -3.5, 0.0, 'display'))
+
+
+def bay_props(P, lane, bays):
+    """The inside of the twelve service bays: a tool cart with a work lamp, a stack of racing tyres and a timing board against the back wall. They stand behind the counter wall, where no kart
+    can reach, so none of them has a collider (the open front of the bay shows them from the lane). The same three modules in every bay, mirrored in every second one."""
+    for k, bay in enumerate(bays):
+        x, z, _ = lane.at(bay['s'], -(FRONT + GARAGE_DEPTH / 2))
+        face = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
+        c, s = math.cos(face), math.sin(face)
+        flip = -1 if k % 2 else 1
+        for name, lx, lz, turn, role in BAY_PROPS:
+            put(P, f'pit_bay_{role}_{k + 1}', asset(name), x + c * lx * flip + s * lz, z - s * lx * flip + c * lz, face + turn * flip, y=BAY_FLOOR)
+
+
 def pocket(P, lane, s0):
     """The pit wall zone between the racing barrier and the lane: a floodlight mast at every second bay."""
     def yaw_lane(s):
@@ -166,6 +183,7 @@ def dress_pit(P, ctx):
         lane = Lane(pit)
         wall_pieces(P, ctx, lane)
         s0 = garages(P, lane, pit['bays'])
+        bay_props(P, lane, pit['bays'])
         pocket(P, lane, s0)
         apron(P, lane, pit['bays'])
         from tracks import machine_reign_dress_life as background
@@ -191,7 +209,7 @@ def pit_light_pools(P, ctx):
         out.append(dict(position=[round(x, 2), y, round(z, 2)], color=color, radius=radius, intensity=intensity, priority=priority, music=dict(energy=.12, pulse=.05)))
     mk = {m['id']: m for m in pit['markers']}
     for bay in pit['bays']:
-        pool(bay['s'], -4.6, 5.2, [1, .66, .34], 11, 2.0, 2.7)
+        pool(bay['s'], -8.4, 4.6, [1, .66, .34], 12, 2.0, 2.7)          # over the front of the bay: it lights the apron and the bay behind the counter wall (cart, tyres and board)
     pool(mk['pit_speed_start']['s'] + 6, 0, 7.0, [1, .30, .26], 15, 2.2, 2.6)
     pool(mk['pit_speed_end']['s'] + 8, 0, 7.0, [.56, 1, .64], 13, 1.8, 2.4)
     for k in range(3):

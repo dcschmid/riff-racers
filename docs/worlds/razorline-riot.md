@@ -28,6 +28,11 @@ hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, 
 > (no more art passes, no re-laid curves for a second of lap time). What Round 5 found and fixed, the final numbers and what could not be measured are in "Round 5" below; the evidence is in `docs/verification.md`. After any such fix run
 > `./tools/validate`, `./tools/defold cut-probe` / `pit-probe` / `smoke` (and `lap-probe` and `foundation-smoke` if a route, the AI or a gate was touched).
 
+> **CORRECTIVE PASS (2026-10-13).** The freeze was lifted for a collision, gameplay and technical-quality problem: [../razorline-riot-corrective-pass.md](../razorline-riot-corrective-pass.md). Layout, sections, gates, the six presses, the Catwalk Cut's
+> numbers and the pace are unchanged (the lap probe reproduces the calibrated times to within 0.1 s). New: the corner mitre and a barrier line that never jumps (0 barrier gaps, 0 holes in the raised road, 0 ghost solids; `collision-probe` 308 of 308), solid arch legs,
+> pit apron props and ramp bodies, **two riot pyro jets in Knife Alley** next to the Core Pit presses, the steel variant of the road features (a painted fork and merge for the Catwalk Cut, steel ramp bodies for the Riot Kicker, painted hazard footprints), and a few large
+> background motions (three slewing cranes, waving banners, a chase of stage lights, a turning pit crew, status lights, smoke on three stacks).
+
 > **RIOT CITADEL (2026-10-11).** The Blade Line (the 178 m start straight) had no destination. `riot-citadel.glb` (5,880 triangles, scaled .5: 61 m wide, 59 m tall) is a gothic-industrial fortress with a bone
 > skull between two razor blades, lit towers, crane jibs and two burning smokestacks, standing in the infield 260 m from the grid, a little left of the straight's axis and facing down it. It is a landmark only:
 > no road, gate, collision, AI or pace data changed, and no other prop was displaced. Placed by `riot_citadel()` in `razorline_dress.py`; see [../RENDERING_2_0.md](../RENDERING_2_0.md#landmark-pass-2026-10-11).
@@ -85,9 +90,16 @@ Each row has one press per side half a period apart so one half of the road is a
 shared `hazard_lane` rule). Visuals (`razor-press-frame` cantilever, animated `razor-press-head` ram with chains and hazard stripes, `gate-lamp`)
 share the clock of the hazard through life entries; there is no random timing.
 
+## Signature 2: RIOT PYRO (Knife Alley, corrective pass 2026-10-13)
+
+Two `burst` hazards (cue `flame`) on the two short links between the flicks of Knife Alley (nodes 46 and 61, four nodes from the gates 42 and 57): the first on the inside of the following bend (it guards the apex), the second on its outside (the line into the flick), half a cycle apart.
+Twelve beats (4.09 s at 176 BPM): a pilot flame, a blinking beacon 8 m ahead and the painted footprint announce it for 1.02 s, then a column of fire stands on the nozzle plate for about a second; 15 % of the speed and a 3 m/s kick toward the middle of the road,
+never a stop. Hardware (`razorline_hazards.py`): the `iron-flame-grate` nozzle plate and the `iron-pyro-rack` gas rack of the Iron Chorus kit, the Razorline flame (`flame-riot` and its core, stretched with the hazard), a `razor-beacon`. The press row C moved one node (5 m) down the road
+(it stood two nodes behind gate 16).
+
 ## Jump: RIOT KICKER
 
-Two ramps on the flat start straight (node 21, 66 m after the first grid mark) between burner pylons: a wide safe ramp on the left (7.6 m wide,
+Two ramps on the flat start straight (node 21, 66 m after the first grid mark) between burner pylons, both on steel bodies with a 4.6 m free strip between them (corrective pass: a wide safe ramp on the left (6.2 m wide,
 1.9 m high, impulse 7.0, clean landing) and a narrow one on the right (4.4 m wide, 3.2 m high, impulse 9.5) whose landing strip 30-48 m later pays a
 *perfect landing* (14 Groove and a 9 m/s, 1 s boost). Nothing is fatal; a missed strip only loses the bonus. It gives the race the one jump the shared race
 smoke requires (`jumps > 0`) and a risk/reward choice in the first seconds.
@@ -103,7 +115,7 @@ and the dressing together.
 | s (m along the 123 m chord) | What | Gameplay |
 | --- | --- | --- |
 | 0-12 | the mouth: flared to 9 m (`entry_width`), steel aprons, the SHORTCUT gate over it (`razor-cut-gate`: mast, razor crest, truss arm, lit billboard, hazard under-lights) | the entry gate for the route sits at 10.2 m |
-| 14 / 21 | two small kinks, flush with the road | the technical line |
+| 15 / 22 | two small kinks (0.8 m and -0.7 m, under 20 degrees), flush with the road (2.5 cm above the asphalt) | the technical line |
 | 24-44 | the climb (two modules, 3 m rise) | 15 % grade |
 | 44-52 | the ramp (1.7 m, hydraulic trestles, hazard nose with beacons) | route ramp `cut_kicker`, impulse 9.0 |
 | 52-74 | **THE GAP**, 22 m | a machinery pit under it: slag channel with fire, wrecked conveyors, a collapsed press, a crane gantry with chains, loads and a broken catwalk; its four side walls are collision boxes |

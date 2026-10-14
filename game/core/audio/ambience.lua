@@ -12,7 +12,7 @@ end
 -- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
 local HAZARD_RANGE=120
 local CUES={press={telegraph={"mw_structure_creak",.9},extended={"mw_press_thud",1.2}},piston={strike={"mw_steam_vent",1.1}},
-    steam={telegraph={"mw_steam_vent",.45},strike={"mw_steam_vent",1.2}},arc={telegraph={"mw_spark_zap",.5},strike={"mw_spark_zap",1.3}}}      -- a burst hazard: a short hiss (or crackle) as it telegraphs, the full cue as it goes live
+    steam={telegraph={"mw_steam_vent",.45},strike={"mw_steam_vent",1.2}},flame={telegraph={"mw_spark_zap",.4},strike={"mw_steam_vent",1.05}},arc={telegraph={"mw_spark_zap",.5},strike={"mw_spark_zap",1.3}}}      -- a burst hazard: a short hiss (a crackle of sparks for the flame jets: the ignition) as it telegraphs, the full cue (a gas whoosh for the flames) as it goes live. One-shots only: the loops of the bank cannot be played as cues
 local function cue_set(h)
     if h.kind=="burst" then return CUES[h.cue or "steam"] end
     return CUES[h.kind=="press" and "press" or "piston"]

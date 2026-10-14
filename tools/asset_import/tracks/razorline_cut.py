@@ -4,7 +4,7 @@ Distances are metres along the chord from the fork (`cut_entry`) to the merge (`
 (razorline_dress_cut.py) read the same numbers, so retuning the cut moves its deck, ramp and kit modules together.
 
   chord s   0 ... 12      mouth: flared entry on the road level, gate at 10.2 m
-           14 / 21        two small kinks (the technical line), deck still flush with the road
+           15 / 22        two small kinks (the technical line: 0.8 and 0.7 m, under 20 degrees, so the deck pieces and their kerbs join without a visible corner), deck still flush with the road
            24 ... 44      climb to the deck (3 m, two 10 m modules)
            44 ... 52      the ramp (1.7 m high), lip at 52
            52 ... 74      THE GAP, 22 m of nothing: a kart needs about 17 m/s at the lip, the infield (fire, machinery) is 3 m below
@@ -23,14 +23,16 @@ chord stays 5.7 m or more clear of the road between s = 23 and s = 100: the whol
 import math
 from layout_path import distance
 
-CUT = dict(width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((14.0, 1.4), (21.0, -1.2)), climb=(24.0, 44.0), deck=3.0,
+CUT = dict(width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((15.0, .8), (22.0, -.7)), climb=(24.0, 44.0), deck=3.0,
            ramp=(44.0, 52.0), ramp_height=1.7, ramp_width=5.0, impulse=9.0, gap=(52.0, 74.0), platform=(74.0, 87.0), descent=17.0,
            # the gap needs about 15 m/s at the lip and the 30 m of climb and ramp add speed; a bot slower than this at the fork stays on the loop
            ai_min_speed=16.0,
-           # the route gate whose crossing announces the entry: gate 3 stands at the second kink (14 m), 5 m from the safe loop, so a kart that only drives the loop
-           # through the shared first metres never enters the route (no cue, no attempt, no failure). Gate 1 is the mouth, gate 2 the end of the flare.
-           confirm_gate=3)
+           # the route gate whose crossing announces the entry: gate 4 stands at the second kink (22 m), 11 m from the safe loop, so a kart that only drives the loop
+           # through the shared first metres never enters the route (no cue, no attempt, no failure). Gate 1 is the mouth, gate 2 the end of the flare, gate 3 the first kink
+           # (which stands only 6.9 m from the loop since the kinks were eased to 0.8 m: a kart on the outer lane of the loop could still cross it).
+           confirm_gate=4)
 ROUTE_ID = 'catwalk_cut'
+FLUSH = .025                  # height of the deck over the asphalt where it lies on the road (mouth, kinks, merge)
 
 
 def chord(ctx):
@@ -40,16 +42,17 @@ def chord(ctx):
 
 
 def profile(length):
-    """[(s, lateral, y, ai speed, flags)]: the route polyline in chord coordinates (y above the main road, which is flat here)."""
+    """[(s, lateral, y, ai speed, flags)]: the route polyline in chord coordinates (y above the main road, which is flat here). The deck lies FLUSH (y = FLUSH, 2.5 cm above the asphalt) wherever it overlaps
+    the road: the painted lane of the fork and the deck pieces that straddle the road edge then never share a plane with the asphalt (no z-fighting; a kart rides over 2.5 cm without noticing)."""
     c = CUT
     deck, lip = c['deck'], c['ramp'][1]
-    out = [(0.0, 0.0, 0.0, 22, {}), (c['mouth'], 0.0, 0.0, 22, {})]
-    out += [(s, v, 0.0, 22, {}) for s, v in c['kink']]
-    out += [(c['climb'][0], 0.0, 0.0, 23, {}), (c['climb'][1], 0.0, deck, 25, {}),
+    out = [(0.0, 0.0, FLUSH, 22, {}), (c['mouth'], 0.0, FLUSH, 22, {})]
+    out += [(s, v, FLUSH, 22, {}) for s, v in c['kink']]
+    out += [(c['climb'][0], 0.0, FLUSH, 23, {}), (c['climb'][1], 0.0, deck, 25, {}),
             (sum(c['ramp']) / 2, 0.0, deck, 25, dict(air=True)),                # ramp centre: the ramp box is the surface, no generated deck
             (lip, 0.0, deck + c['ramp_height'], 25, dict(air=True)),            # lip: everything beyond it up to the landing is airborne
             (c['gap'][1], 0.0, deck, 23, {}), (c['platform'][1], 0.0, deck, 22, {}),
-            (c['platform'][1] + c['descent'], 0.0, 0.0, 21, {}), (length, 0.0, 0.0, 22, {})]
+            (c['platform'][1] + c['descent'], 0.0, FLUSH, 21, {}), (length, 0.0, FLUSH, 22, {})]
     return out
 
 

@@ -7,6 +7,8 @@ local quality=require "game.render.quality"
 local M={}
 local RANGE=110
 local INTERVAL=.35
+local EMITTER_BUDGET,EMITTERS_PER_EFFECT=52,2        -- of the 64 emitters the engine allows in the scene; embers, smoke and sparks have two emitters each
+local TAIL=7                                          -- seconds a stopped effect keeps its emitters until its last particle has died (smoke lives longest)
 -- life asset -> effects spawned at its position (offset in metres above it)
 local RULES={
     ["flame-big"]={embers={lift=.8},smoke={lift=2.2}},
@@ -42,7 +44,8 @@ function M.new(config,rules,weather)
     if weather and (weather.snow or 0)>0 then state.snow=precipitation("snow",weather.snow,weather.snow_height) end
     for index,entry in ipairs(config or {}) do
         local rule=state.rules[entry.asset]
-        if rule and entry.position then
+        local anim=entry.environment_animation
+        if rule and entry.position and not (anim and anim.type=="timed") then       -- a flame that belongs to a hazard (the stage pyro) burns only while its trap is live: no embers and smoke from the idle nozzle
             local p=entry.position;local scale=entry.scale or 1
             for kind,spec in pairs(rule) do
                 local id=factory.create(FACTORY[kind],vmath.vector3(p[1],p[2]+(spec.lift or 0)*math.max(1,scale*.35),p[3]),nil,nil,math.max(.6,math.min(2.2,scale*.5)))
@@ -62,7 +65,7 @@ end
 function M.reset(state)
     for _,drop in ipairs(state.rain and state.rain.copies or {}) do drop.playing=false;particlefx.stop(drop.url,{clear=true}) end
     for _,drop in ipairs(state.snow and state.snow.copies or {}) do drop.playing=false;particlefx.stop(drop.url,{clear=true}) end
-    for _,source in ipairs(state.sources) do set(source,false);particlefx.stop(source.url,{clear=true}) end
+    for _,source in ipairs(state.sources) do set(source,false);particlefx.stop(source.url,{clear=true});source.tail=nil end
     state.clock=INTERVAL
 end
 -- Rain and snow follow the focus kart every frame (the emitter is small, the drops stay in the world); how many copies run is the quality tier's `rain` share.
@@ -79,6 +82,7 @@ local function weather(state,session,rain)
     end
 end
 function M.step(state,session,dt)
+    state.time=(state.time or 0)+dt
     if state.rain then weather(state,session,state.rain) end
     if state.snow then weather(state,session,state.snow) end
     if #state.sources==0 then return end
@@ -89,10 +93,31 @@ function M.step(state,session,dt)
     local k=session.karts[1]
     local range=RANGE*q.prop_distance
     local limit=range*range
+    -- The engine plays at most particle_fx.max_emitter_count (64) emitters in the whole scene and drops the rest with a warning every frame. Every effect here has two, and a stopped effect keeps
+    -- its emitters until its last particle has died (TAIL), so the budget counts the effects that play and those that are dying out. Running effects keep their place while they stay in range
+    -- (no churn at the edge of the range on a fast straight); new sources take a free slot, the nearest first. What the weather rides on is kept back.
+    local wanted,want={},{}
     for _,source in ipairs(state.sources) do
         local dx,dz=source.x-k.x,source.z-k.z
-        local near=dx*dx+dz*dz<limit
-        set(source,near and source.rank<=(q[DENSITY[source.kind]] or 1))
+        local d2=dx*dx+dz*dz
+        if d2<limit and source.rank<=(q[DENSITY[source.kind]] or 1) then wanted[#wanted+1]={source=source,d2=d2};want[source]=true end
+    end
+    table.sort(wanted,function(a,b) return a.d2<b.d2 end)
+    local used=0
+    for _,source in ipairs(state.sources) do
+        if source.playing and not want[source] then set(source,false);source.tail=state.time+TAIL end
+        if source.playing or (source.tail and source.tail>state.time) then used=used+EMITTERS_PER_EFFECT end
+    end
+    local budget=EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)
+    for _,w in ipairs(wanted) do
+        local source=w.source
+        if not source.playing then
+            local counted=source.tail and source.tail>state.time           -- its emitters are still alive: starting it again costs nothing more
+            if counted or used+EMITTERS_PER_EFFECT<=budget then
+                if not counted then used=used+EMITTERS_PER_EFFECT end
+                source.tail=nil;set(source,true)
+            end
+        end
     end
 end
 return M

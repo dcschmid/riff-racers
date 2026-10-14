@@ -68,10 +68,16 @@ Tools that edit the project (`defold_set_setting`, `defold_create_resource`,
    Hot reload does work (verified `tick v1` -> `tick v2` in one process) for an engine running loose
    files, e.g. a build without any archive in `build/default`; do not delete archive files to get there
    unless asked.
-4. **Unattended runs**: pass `extra_engine_args: ["--config=display.fullscreen=0", "--config=sound.device=null"]`
-   (`game.project` is fullscreen and the game plays audio). The game opens on the `DISPLAY` that
-   `start.sh` had; to keep windows off your desktop start the server with `DISPLAY` pointing at an
-   Xvfb screen.
+4. **Unattended runs and sound**: pass `extra_engine_args: ["--config=display.fullscreen=0"]` (`game.project` is
+   fullscreen). **`--config=sound.device=null` does not silence the game**: the engine still opens the
+   'default' OpenAL device (`Initialised sound device 'default'` in the log) and plays through the speakers.
+   The project's silent path is the environment variable `ALSOFT_DRIVERS=null` (OpenAL Soft's null backend), which
+   `./tools/defold` (every probe and `run --mute`) and `capture.py` set themselves and which the MCP server process
+   does **not** have, so a game started with `defold_run` is audible. For a silent OpenGL run launch the same stock
+   engine yourself with the variable set (the engine service on port 8001 keeps working for `defold_engine_command`
+   and `defold_engine_logs`): `ALSOFT_DRIVERS=null ~/.cache/defold-mcp/engine/1.14.0/x86_64-linux/dmengine <config args> build/default/game.projectc`
+   after `defold_build {archive: true}` (found out on 2026-10-14, when a `defold_run` race played through the speakers). The game
+   opens on the `DISPLAY` that the process has; to keep windows off your desktop use an Xvfb screen.
 5. **`defold_run` uses the stock 1.14.0 `dmengine`** (OpenGL adapter only), not the project's
    custom Vulkan-enabled engine. For graphics-backend, Vulkan or release-faithful behaviour use
    `./tools/defold run --backend vulkan|opengl`.
@@ -80,6 +86,7 @@ Tools that edit the project (`defold_set_setting`, `defold_create_resource`,
    omits the wrapper's `--settings build/version.settings` and `--binary-output`, and drops the custom
    engine at `build/x86_64-linux/` (ignored build output).
 7. `./tools/validate`, `./tools/defold smoke|input-smoke`, probes and bundles remain authoritative.
+8. **The silent OpenGL run with the MCP's profiler** (verified on 2026-10-14): `defold_build {archive: true, version: "1.14.0"}`, then start the stock engine by hand with `ALSOFT_DRIVERS=null` (rule 4) on `build/default/game.projectc`; the engine service on port 8001 then takes `defold_engine_command` (`toggle_profile`, `toggle_physics_debug`, `exit`) and `defold_engine_logs` (`action: "connect"` first, a log stream only holds what comes after the connection). A picture of the game window: `import -window <id>` with the window of the engine's own process group (`tools/validation/graphics_window.find_window(os.getpgid(pid))`). **Never pick the window with `wmctrl -l | grep -i riff`: it matches a browser tab titled "Riff Racers"** (a screenshot of the wrong window was taken once and deleted at once). The physics debug draw logs `Out of debug vertex data (10000)` on a whole track: that is the debug buffer, not a game problem.
    The MCP never changes what they check.
 
 ## Verified on 2026-10-13

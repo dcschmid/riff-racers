@@ -60,3 +60,8 @@ class NativeAnimationTests(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('lua_runner',ROOT/'tools/validation/lua.py')
         runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)
         self.assertEqual(runner.run((ROOT/'tests/native_animation.lua').read_text()),0)
+    def test_particle_emitter_budget(self):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('lua_runner',ROOT/'tools/validation/lua.py')
+        runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)
+        self.assertEqual(runner.run((ROOT/'tests/fx_budget.lua').read_text()),0)

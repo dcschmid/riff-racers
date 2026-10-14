@@ -165,11 +165,26 @@ def pit_lane(track, cube):
     edge, white, yellow = color('pit_edge', (1.0, .46, .08)), color('pit_line', (.90, .90, .92)), color('pit_box', (.95, .78, .30))
     for piece in pit_road(track):
         paint('pit-asphalt', *piece[:6], asphalt, *piece[6:])
-    for seg in pit_segments(track):
+    smooth = bool(pal.get('pit_edge_smooth'))
+    segs = pit_segments(track)
+    for i, seg in enumerate(segs):
         x, z, yaw = (seg['p']['x'] + seg['q']['x']) / 2, (seg['p']['z'] + seg['q']['z']) / 2, seg['yaw']
         cx, cz = math.cos(yaw), -math.sin(yaw)
-        for lateral, width, tone in ((-seg['left'] + .45, .5, edge), (seg['right'] - .45, .5, edge)):
-            cube('pit-edge', x + cx * lateral, .03, z + cz * lateral, width, .03, seg['length'] + .1, tone, yaw)
+        if smooth and any(abs(seg['p'][key] - seg['q'][key]) > 1e-6 for key in ('left', 'right')):
+            # the flare of the mouth and of the merge: the extents change from point to point, and one straight cube per segment at its start extent made the edge a flight of steps.
+            # Each edge piece runs from the edge point of its start to the edge point of its end (one normal per point, so neighbours share their corner)
+            for key, sign in (('left', -1), ('right', 1)):
+                ends = []
+                for j, pt in ((i, seg['p']), (i + 1, seg['q'])):
+                    a, b = segs[j - 1]['yaw'] if j > 0 else None, segs[j]['yaw'] if j < len(segs) else None
+                    pyaw = a if b is None else b if a is None else math.atan2(math.sin(a) + math.sin(b), math.cos(a) + math.cos(b))
+                    lateral = sign * (pt[key] - .45)
+                    ends.append((pt['x'] + math.cos(pyaw) * lateral, pt['z'] - math.sin(pyaw) * lateral))
+                (ax, az), (bx, bz) = ends
+                cube('pit-edge', (ax + bx) / 2, .03, (az + bz) / 2, .5, .03, math.hypot(bx - ax, bz - az) + .1, edge, math.atan2(bx - ax, bz - az))
+        else:
+            for lateral, width, tone in ((-seg['left'] + .45, .5, edge), (seg['right'] - .45, .5, edge)):
+                cube('pit-edge', x + cx * lateral, .03, z + cz * lateral, width, .03, seg['length'] + .1, tone, yaw)
         if seg['left'] > seg['right'] + 1:                       # the apron in front of the bays: warm concrete, a white line separates it from the lane
             width = seg['left'] - seg['right']
             lateral = -(seg['right'] + width / 2)

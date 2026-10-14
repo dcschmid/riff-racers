@@ -4,6 +4,8 @@ stacks with fire, warehouses, containers) on slag and wet concrete plates. Every
 spot without room is simply skipped by the Placer."""
 import math
 import people
+from layout_features import at
+from layout_props import face_yaw
 from track_geometry import main_distance
 from tracks.machine_reign_dress import stations
 
@@ -104,6 +106,43 @@ def windsocks(P, ctx):
             side = 1 if k % 2 == 0 else -1
             P.flag_at_node('tf-windsock', node, side * (P.edge(node) + 1.2), along=along, face='forward' if side > 0 else 'back')
             k += 1
+
+
+DECK_TOP = 6.0                 # height of the slab of tf-deck-support (the crowd terrace stands on it)
+SECTORS = ('climb', 'bridge', 'cliff', 'forge', 'drop', 'hammer', 'tunnel', 'thunder')       # SECTOR 1 ... 8 of the lap (the grid is the start and the end of it)
+
+
+def observation_decks(P, ctx):
+    """Observation decks: a work crew cheers from a steel trestle 6 m up over the places where the road is at the ground (the viaduct and the cliffs have no ground to stand on): the outside of the
+    first climb bend and of the last corner, where the camera looks across the bend. The crowd is reserved first (a life entry that jumps when the kart passes, see `cheer`), the trestle then
+    stands under it. Both lie beyond the barrier, nothing here has a collider."""
+    m = ctx.marks
+    lo, _ = ctx.zone('climb')
+    for base, node, along in (('deck_climb', lo + 3, 0.0), ('deck_finale', ctx.node_before(m['last_corner'], 40.0), 0.0)):
+        side = P.outside(node)
+        for reach in (16.0, 24.0, 32.0):
+            lateral = side * (P.edge(node) + reach)
+            ident = P.spot_at_node(base, 'crowd-tf-b' if base == 'deck_finale' else 'crowd-tf-a', node, lateral, along=along, face='road', y=DECK_TOP, ground=True)
+            if ident is None:
+                continue
+            x, z, heading = at(ctx.nodes, node, along, lateral)
+            P.put(base + '_trestle', 'tf-deck-support', x, z, face_yaw(heading, side, 'road'), 0.0, spans=True)
+            break
+
+
+def sector_signs(P, ctx):
+    """The SECTOR boards: one on the right (or, where that is taken, the left) of the road a few metres into each of the eight sections, facing the oncoming driver."""
+    for n, zone in enumerate(SECTORS, 1):
+        lo, _ = ctx.zone(zone)
+        node = lo + 3
+        done = False
+        for side in (1, -1):
+            for reach in (3.0, 4.0, 5.0):
+                if P.at_node('sector_sign', f'tf-sector-sign-{n}', node, side * (P.edge(node) + reach), face='back'):
+                    done = True
+                    break
+            if done:
+                break
 
 
 def dress_yard(P, ctx):

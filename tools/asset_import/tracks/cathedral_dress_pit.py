@@ -7,8 +7,9 @@ LEFT of the start straight (negative lateral from the straight), the pocket betw
   pocket (lateral +4.9 ... +14.4)   lamp posts and the nave arcade behind the racing barrier
   pit wall   (+4.45)                stone wall modules (a: plain band, b: lantern post), nose pieces where it meets the racing barrier
   lane       (-4 ... +4)            the service lane; gantries over its mouth and its tail; the timing line is painted on the floor
-  apron      (-4 ... -9.2)          service boxes, crew, carts and tyre stacks
-  garages    (-9.2 ... -17.4)       six open service bays under pointed arches behind a counter wall (the collision line), signs with the bay numbers, an end cap
+  apron      (-4 ... -9.2)          the crew (the carts and tyre stacks stand inside the bays: on the apron they would be solids in the lane)
+  garages    (-9.2 ... -17.4)       six open service bays under pointed arches behind a counter wall (the collision line), signs with the bay numbers, an end cap; in every bay a tool cart,
+                                    a stack of tyres and a timing board (`bay_props`)
 """
 import math
 from tracks.cathedral_pit import PIT
@@ -19,6 +20,9 @@ GARAGE_DEPTH = 8.2
 FRONT = PIT['lane'] / 2 + PIT['apron']                        # lateral of the counter wall face: 9.2 m
 BAY_VARIANTS = ('cath-pit-bay-a', 'cath-pit-bay-b', 'cath-pit-bay-c')
 CREW = ('cath-pit-crew-a', 'cath-pit-crew-b')
+# Inside every service bay (bay frame: x across, z toward the lane, the back wall at z = -3.3): (module, x, z, turn, role). The cart and the tyres swap sides from bay to bay.
+BAY_PROPS = (('cath-pit-cart', -2.5, .3, .35, 'cart'), ('cath-pit-tyres', 2.4, -.5, -.25, 'tyres'), ('cath-pit-display', 0.0, -3.3, 0.0, 'display'))
+BAY_FLOOR = .1
 
 
 def asset(name):
@@ -75,6 +79,19 @@ def garages(P, lane, bays):
     x, z, yaw = lane.at(s0, -(FRONT + GARAGE_DEPTH / 2))
     put(P, 'pit_bay_end', asset('cath-pit-bay-end'), x, z, yaw + math.pi / 2, radius=3.0)
     return s0
+
+
+def bay_props(P, lane, bays):
+    """The inside of the six service bays: a tool cart with a work lamp, a stack of racing tyres and a timing board on the back wall. They stand behind the counter wall, where no kart
+    can reach, so none of them has a collider; the open arch of the bay shows them from the lane."""
+    for k, bay in enumerate(bays):
+        x, z, _ = lane.at(bay['s'], -(FRONT + GARAGE_DEPTH / 2))
+        face = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
+        c, s = math.cos(face), math.sin(face)
+        flip = -1 if k % 2 else 1
+        for name, lx, lz, turn, role in BAY_PROPS:
+            side = 1 if role == 'display' else flip
+            put(P, f'pit_bay_{role}_{k + 1}', asset(name), x + c * lx * side + s * lz, z - s * lx * side + c * lz, face + turn * side, y=BAY_FLOOR)
 
 
 def pocket(P, lane, s0):
@@ -161,6 +178,7 @@ def dress_pit(P, ctx):
         lane = Lane(pit)
         wall_pieces(P, ctx, lane)
         s0 = garages(P, lane, pit['bays'])
+        bay_props(P, lane, pit['bays'])
         pocket(P, lane, s0)
         apron(P, lane, pit['bays'])
         gantries(P, ctx, lane)

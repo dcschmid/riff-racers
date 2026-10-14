@@ -264,3 +264,24 @@ See `docs/verification.md`, "Cathedral Circuit gameplay pass". Not run: a human 
 * The twin ramps leave 2.3 m of centre line between the cheeks; a human should judge whether that is fair.
 * Only the Cathedral has the audit and the mitre; the other tracks were not audited.
 * Bell, rubble and jet sounds were verified as events and asset checksums, not by ear.
+
+## 13. Outcome (2026-10-14): the integration, collision and world-life pass
+
+Report: [cathedral-integration-pass.md](cathedral-integration-pass.md). The brief of this pass was the whole of section 12 again with a harder eye (drive it, physics debug, destructive tests, jumps, shortcuts, hazards, world life, AI, Vulkan and OpenGL). The finding is that **section 12 held**: the static audit is 0 / 0 / 0, the real-engine collision
+probe passes 407 of 407, the destructive variant (boost speed, steep angles) drives through nothing, the 12-kart field race has 0 recoveries. What was weak, and is fixed: the start / finish grandstands were cones (now animated people), the twin ramps read as neon planks (now road stone), the pit bays were empty (cart, tyres, timing board), and crowds and flames never reacted (`cheer`).
+
+### Traps that cost time (so they do not cost it again)
+
+* **`defold_run` through the MCP is not silent.** `sound.device=null` does not stop the engine from opening the default OpenAL device; only `ALSOFT_DRIVERS=null` does, and the MCP server process does not have it. Start the stock engine from `~/.cache/defold-mcp/engine/1.14.0/x86_64-linux/dmengine` yourself with the variable set (docs/defold-mcp.md rule 4).
+* **The collision probe is 407 trials now** and the wrapper caps `--probe-timeout` at 900 s: run `tools/validation/collision_probe.py <engine> --timeout 3000` directly (RIFF_TRACK, RIFF_PROJECT_FILE, ALSOFT_DRIVERS=null, under `xvfb-run`; 16 min).
+* **A capture label directory can hold pictures of an earlier pass** (`build/evidence/art-benchmark/<label>/` is not cleaned): use a fresh label or delete the target PNG first, or a failed capture is judged by a stale picture. The first shots of a series may show the loading screen when the machine is busy.
+* **Never `pkill` / `pgrep -f` with a pattern that matches the shell's own command line**: it killed the shell that ran it once; kill by pid. A killed chunk bake must be repeated in full.
+* **The destructive joint trials need their own criterion**: the probe's bisector-plane test is only valid for the aim it builds; judge a rotated approach by where the kart ends (inside the barrier line: `main_distance` below the shoulder).
+* **Everything that moves with the kart is a life entry with `cheer`**: radius in metres, `cheer_gain` the energy added at distance 0. The crowd class (`crowd-*` asset names) is thinned and rate-limited by the quality tier; a stand crowd asset must keep that prefix.
+
+### Open items
+
+* No human lap, no gamepad, no GPU frame time beyond the spots measured (section 6 of the pass report).
+* The Bell Tower has no visible bell in its belfry (louvres); the pendulum bell and the portal carry the sector.
+* `AGENTS.md` still recommends `sound.device=null` for `defold_run`.
+

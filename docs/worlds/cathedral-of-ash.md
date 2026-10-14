@@ -143,6 +143,12 @@ A synthesised bell (`tools/audio_pipeline/bell.py`, recipe `bell_toll`) tolls at
 
 Colliders 1138 of 1400. Frame time on the real GPU (Radeon 780M, 1080p, HIGH): 151-179 fps at the nave, apse, cloister, both trap sites and the Bell Tower (`docs/verification.md`). The pass adds 16 kit modules (`assets/blender/metal/README.md`) and life entries for the hazard hardware, the lanterns, the bats and the plumes; the baked chunks grow by the masonry only.
 
+## Integration, collision and world-life pass (2026-10-14)
+
+[../cathedral-integration-pass.md](../cathedral-integration-pass.md). The track was driven and audited again (static audit, real-engine collision probe 407 of 407, physics debug over the whole lap, 33 chase-camera captures, the 12-kart field race) and **held up**: no collider was missing and no invisible
+wall was found. Changed: the grandstands of the start / finish straight have **people** instead of cones (68 / 66 per stand, animated life entries `crowd-cath-stand-a/-b`, structure baked); the twin ramps are the stone of the road with dimmed edge lines and warning bars instead of dark planks with neon; the six service bays hold a
+tool cart, a tyre stack and a timing board; **crowds jump higher and flames flare as a kart passes** (`environment_animation.cheer`). Life entries 122 (model components 244 of 256). Surface codes, layout, gates, hazards, shortcuts, jumps, pit data and pace are unchanged.
+
 ## Audio
 
 `game/content/audio/worlds/cathedral_of_ash.json`: nine zones keyed by the section ids (`pit nave north_transept grand_apse south_transept cloister ruined_gallery bell_tower final_nave`),
@@ -167,4 +173,5 @@ sees a solid on the road wedge a racer), `input-smoke`.
 * No human playtest. The twin ramps leave 2.3 m of centre line between their inner cheeks; a racer who clips a cheek end at 25-35 m/s stops almost dead (it is stone). The modern AI does it a few times per 12-kart race, never costing a recovery.
 * Not built from the brief: the optional collapsing passage, a tower clock, crowd cheering when a kart is close, gore hatching on the shortcut mouths.
 * The bell, rubble and jet sounds were checked as events and asset checksums, not by ear. A GPU frame time was measured at six spots only.
+* The cut-probe, pit-probe and the field race were repeated on 2026-10-14 with the same numbers; the AI dodges hazards whenever they will be live (2 hits in 180 passes), which is a shared rule and not tuned here.
 * `corner_miter`, the masonry builder and `collision_audit.py` are used by this track alone; the other four tracks very probably have the barrier gaps and road holes this track had.

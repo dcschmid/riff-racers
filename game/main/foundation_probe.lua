@@ -19,6 +19,12 @@ function M.new(session)
             d.driver_id,session.race.elapsed,d.reason,tostring(d.node),d.ai_state or "none",d.route_id or "none",d.ramp_id or "none",
             d.x,d.y,d.z,d.speed,d.airtime or 0,d.surface or "none"))
     end)
+    -- How often the timed hazards (presses, lifts, flame jets) caught the field: per hazard, hits by driver. A trap that catches the same driver on every lap is a design fault.
+    probe.hazard_hits={}
+    require("game.core.audio.events").on(session.bus,"hazard_hit",function(d)
+        local by=probe.hazard_hits[d.hazard_id] or {};probe.hazard_hits[d.hazard_id]=by
+        by[d.driver_id]=(by[d.driver_id] or 0)+1
+    end)
     require("game.core.audio.events").on(session.bus,"special_route_failed",function(d)
         if (probe.route_incidents or 0)>=16 then return end
         probe.route_incidents=(probe.route_incidents or 0)+1
@@ -68,6 +74,16 @@ function M.check(probe,session,dt)
             print(string.format("FOUNDATION_DRIVER entrant=%d driver=%s time=%.3f lap=%.3f riff=%d recoveries=%d routes=%s",
                 i,session.entries[i].driver,d.finish_time,d.best_lap,s.total,s.respawns,next(s.routes) or "none"))
         end
+        local ids={};for id in pairs(probe.hazard_hits) do ids[#ids+1]=id end;table.sort(ids)
+        local total,worst=0,0
+        for _,id in ipairs(ids) do
+            local drivers,count,most=0,0,0
+            for _,n in pairs(probe.hazard_hits[id]) do drivers=drivers+1;count=count+n;most=math.max(most,n) end
+            total=total+count;worst=math.max(worst,most)
+            print(string.format("FOUNDATION_HAZARD id=%s hits=%d drivers=%d most_by_one_driver=%d",id,count,drivers,most))
+        end
+        print(string.format("FOUNDATION_HAZARDS total_hits=%d worst_repeat=%d hazards_hit=%d of %d laps=%d",total,worst,#ids,#(session.track.timed_hazards or {}),session.track.laps))
+        assert(worst<=session.track.laps,"a hazard caught one driver more than once per lap")
         if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d karts=%d",probe.pit_ticks or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
         assert(not session.track.pitlane or (probe.pit_ticks or 0)==0,"an AI kart drove onto the pit lane")
         print("FOUNDATION_PASS difficulty="..session.difficulty.id.." grid="..#session.karts.." time="..session.race.elapsed)

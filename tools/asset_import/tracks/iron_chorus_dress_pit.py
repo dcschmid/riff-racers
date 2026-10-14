@@ -15,12 +15,15 @@ import math
 from tracks.iron_chorus_pit import PIT
 from pit_data import at_s, barrier_distance
 from pit_dress import Lane, put, pylon_boxes
+from ghost_colliders import vertices
 
 GARAGE_DEPTH = 7.0
 FRONT = PIT['lane'] / 2 + PIT['apron']                        # lateral of the counter wall face: 9.2 m
 BAY_VARIANTS = ('iron-pit-bay-a', 'iron-pit-bay-b', 'iron-pit-bay-c')
 CREW = ('pit-crew-a', 'pit-crew-b')                           # the shared static mechanics (rounded limbs, headset, visor helmet)
-APRON_PROPS = ('iron-pit-tool-cart', 'flight-case-stack-a', 'iron-pit-service-rack', 'iron-pit-tool-cart', 'flight-case-stack-b')
+APRON_PROPS = ('iron-pit-tool-cart', 'flight-case-stack-a', 'iron-pit-tire-rack', 'iron-pit-tool-cart', 'flight-case-stack-a')
+TURNING_CREW = (1, 4, 6, 8)                                   # bays whose first mechanic turns (life entries)
+CREW_LATERAL = -(FRONT - .35)                                 # the crew stands against the counter wall: the kart sphere is held 0.85 m off the wall, so nobody can be driven through
 TOWERS = ('speaker-tower-giant-b', 'speaker-tower-giant-c', 'speaker-tower-giant-a')
 BANNERS = ('metal-banner-c', 'metal-banner-d')
 TRUSS_SPAN = 15.25                                            # iron-pit-truss-light: from the bay post to the pit wall pocket pylon
@@ -62,8 +65,12 @@ def wall_pieces(P, ctx, lane):
             count += bool(put(P, 'pit_wall', name, x, z, yaw))
         for k, at_start in ((0, True), (1, False)):
             if nose[k]:
-                x, z, d = point(0.0 if at_start else total)
-                ux, uz = (-math.sin(d), -math.cos(d)) if at_start else (math.sin(d), math.cos(d))
+                # The nose lies on the wall, along its direction over the last 6 m (the wall ends in a 2 m connector to the barrier at the merge: the heading of the last segment alone stood the
+                # 4.5 m block across the lane edge, 2.6 m into the lane, with no collider behind it).
+                x, z, _ = point(0.0 if at_start else total)
+                xi, zi, _ = point(min(total, 6.0) if at_start else max(0.0, total - 6.0))
+                run = math.hypot(x - xi, z - zi) or 1.0
+                ux, uz = (x - xi) / run, (z - zi) / run
                 cx, cz = x - ux * 2.0, z - uz * 2.0
                 put(P, 'pit_nose', 'iron-pit-wall-nose', cx, cz, math.atan2(-uz, ux))
     return count
@@ -109,17 +116,38 @@ def pocket(P, lane, s0):
         put(P, 'pit_pocket_prop', name, x, z, yaw_lane(s0) + math.pi / 2, radius=1.6)
 
 
+def footprint(name, top=3.3):
+    """(centre x, centre z, width, depth, height) in the module's own frame of the slab a kart can hit (between 0.25 m and `top`), measured from the GLB: one simple box per prop."""
+    v = vertices(f'assets/processed/metal/{name}.glb')
+    m = (v[:, 1] >= .25) & (v[:, 1] <= top)
+    x0, x1, z0, z1 = v[m, 0].min(), v[m, 0].max(), v[m, 2].min(), v[m, 2].max()
+    return (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, min(float(v[:, 1].max()), top), z0
+
+
+def apron_prop(P, lane, base, name, s, yaw):
+    """An apron prop (tool cart, tyre rack, case stack) standing flush against the counter wall with its own box: solid-looking equipment on the apron is solid, and it does not lean
+    into the stop zone (the old placement turned it by 35 degrees and left it half on the apron without a collider)."""
+    cx, cz, w, d, h, back = footprint(name)
+    x, z, _ = lane.at(s, -(FRONT - .12 + back))                 # `back` is negative: the origin sits that far in front of the rear face
+    box = dict(id='body', position=dict(x=round(cx, 3), y=round(h / 2, 3), z=round(cz, 3)), size=[round(w + .1, 3), round(h, 3), round(d + .1, 3)])
+    return put(P, base, name, x, z, yaw, boxes=[box])
+
+
 def apron(P, lane, bays):
-    """Service crew on the apron, tool carts, flight cases and screens between the bays, a kart on a stand in some bays, yard props behind the row."""
+    """Service crew on the apron, tool carts, case stacks and screens between the bays, a kart on a stand in some bays, yard props behind the row."""
     for k, bay in enumerate(bays):
         yaw = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
         for j, name in enumerate(CREW):
             if j == 1 and k % 2:                                                                # every second bay has one mechanic only
                 continue
-            x, z, _ = lane.at(bay['s'] + (-1.9 if j == 0 else 1.9), -8.5)
+            x, z, _ = lane.at(bay['s'] + (-1.9 if j == 0 else 1.9), CREW_LATERAL)
+            if j == 0 and k in TURNING_CREW:                                                    # the mechanic turns slowly toward the lane and back (a life entry; the others stand as landmarks)
+                P.moving.append((P.name(f'pit_crew_{k + 1}_{j}'), CREW[(j + k) % 2], x, 0.0, z, yaw,
+                                 dict(type='sweep', axis='y', amplitude=.42, speed=round(.10 + .017 * TURNING_CREW.index(k), 3), phase=round(.23 * TURNING_CREW.index(k), 3)), {}))
+                continue
             put(P, f'pit_crew_{k + 1}_{j}', CREW[(j + k) % 2], x, z, yaw)
-        x, z, _ = lane.at(bay['s'] + 4.0, -8.55)
-        put(P, 'pit_apron_prop', APRON_PROPS[k % len(APRON_PROPS)], x, z, yaw + (0.6 if k % 2 else -0.6))
+        name = APRON_PROPS[k % len(APRON_PROPS)]
+        apron_prop(P, lane, 'pit_apron_prop', name, bay['s'] + (5.0 if name.startswith('flight') else 4.0), yaw + (.06 if k % 2 else -.06))
         if k % 4 == 1:
             x, z, _ = lane.at(bay['s'] - 3.9, -8.7)
             put(P, f'pit_screen_{k + 1}', 'iron-pit-screen', x, z, yaw)

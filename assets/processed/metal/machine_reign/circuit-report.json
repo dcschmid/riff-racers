@@ -1,75 +1,75 @@
 {
   "c01_start": {
-    "objects": 432,
-    "triangles": 58758
+    "objects": 459,
+    "triangles": 69278
   },
   "c02_climb": {
-    "objects": 170,
-    "triangles": 22696
+    "objects": 173,
+    "triangles": 24412
   },
   "c03_climb": {
     "objects": 233,
     "triangles": 27956
   },
   "c04_bridge": {
-    "objects": 290,
-    "triangles": 27120
+    "objects": 295,
+    "triangles": 28860
   },
   "c05_bridge": {
-    "objects": 258,
-    "triangles": 28556
+    "objects": 262,
+    "triangles": 29612
   },
   "c06_cliff": {
-    "objects": 170,
-    "triangles": 21532
+    "objects": 171,
+    "triangles": 22248
   },
   "c07_cliff": {
     "objects": 101,
     "triangles": 17324
   },
   "c08_forge": {
-    "objects": 479,
-    "triangles": 59388
+    "objects": 486,
+    "triangles": 61644
   },
   "c09_drop": {
-    "objects": 203,
-    "triangles": 23352
+    "objects": 206,
+    "triangles": 24560
   },
   "c10_drop": {
     "objects": 170,
     "triangles": 21824
   },
   "c11_hammer": {
-    "objects": 212,
-    "triangles": 32872
+    "objects": 213,
+    "triangles": 33668
   },
   "c12_hammer": {
-    "objects": 231,
-    "triangles": 26884
+    "objects": 236,
+    "triangles": 30784
   },
   "c13_tunnel": {
-    "objects": 488,
-    "triangles": 40320
+    "objects": 496,
+    "triangles": 42800
   },
   "c14_tunnel": {
     "objects": 172,
     "triangles": 16752
   },
   "c15_thunder": {
-    "objects": 228,
-    "triangles": 26104
+    "objects": 229,
+    "triangles": 26848
   },
   "c16_thunder": {
-    "objects": 152,
-    "triangles": 23696
+    "objects": 153,
+    "triangles": 24524
   },
   "c17_pit": {
     "objects": 90,
     "triangles": 16864
   },
   "c18_pit": {
-    "objects": 268,
-    "triangles": 36806
+    "objects": 283,
+    "triangles": 42462
   },
   "ground": {
     "objects": 1,
@@ -80,8 +80,8 @@
     "triangles": 7345
   },
   "far_nw": {
-    "objects": 24,
-    "triangles": 11447
+    "objects": 25,
+    "triangles": 14147
   },
   "far_se": {
     "objects": 34,

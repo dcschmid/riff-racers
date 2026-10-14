@@ -2,6 +2,13 @@
 local M={}
 -- timed: driven by the race clock in environment/life.lua (pistons, pulse-lane lamps); neutral here.
 M.types={rotate=true,oscillate=true,pulse=true,blink=true,scroll=true,sweep=true,timed=true,flicker=true}
+-- A crowd or a flame that reacts to a kart: `cheer` is the radius in metres, `cheer_gain` the energy it adds at distance 0, falling off linearly to nothing at the radius.
+-- The result is added to the music energy of the entry, so the same `music_gain` that makes a crowd jump to a loud passage makes it jump higher for a kart.
+function M.cheer(config,distance)
+    local radius=config.cheer
+    if not radius or distance>=radius then return 0 end
+    return (config.cheer_gain or 1.5)*(1-distance/radius)
+end
 function M.sample(config,time,beat,energy)
     local phase=(config.bpm_sync and beat or time)*(config.speed or 1)+(config.phase or 0)
     local wave=.5+.5*math.sin(phase*math.pi*2)

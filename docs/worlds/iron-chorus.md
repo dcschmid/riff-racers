@@ -19,6 +19,17 @@ checked-in output; never hand-edit generated arrays (see "Authoring").
 > run `./tools/validate`, `./tools/defold smoke` and `lap-probe`; a layout change also raises `record_layout` (see below). What the other
 > tracks should take from it is in "Benchmark for the other tracks".
 
+## Gameplay, collision and world-life pass (2026-10-13)
+
+Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md). Layout, sections, gates, routes, ramp data, the pit lane's authored numbers and the pace are unchanged (`record_layout` stays 5; the normal bot flies 78.5 s). What changed:
+
+- **Collision.** `corner_miter` is on (no gap in the barrier of a bend, no hole in the raised road), the landing deck behind the Speaker Jump widens over 30 m instead of in one step, the apron props and crew of the pit lane are flush against the counter wall with a box each, a pit wall nose lies on its wall,
+  the guitar monolith's flame towers stand clear of every road. Static audit 0 / 0 / 0, `collision-probe` 373 of 373.
+- **Traps.** Next to the five forge presses: **stage pyro** (`stage_jet_1`, `stage_jet_2`: `burst`, cue `flame`, ten beats, on the inside of the arena sweep) and **two lifting road barriers** (`canyon_lift_1`, `canyon_lift_2`: `press`, eight beats, the Amp Canyon straight before the S). Hardware: `iron-flame-grate`, `iron-pyro-rack`, `iron-lift-barrier`, `iron-lift-pump`
+  (`tools/asset_import/tracks/iron_chorus_hazards.py`).
+- **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Amp Cut and the Backstage Cut are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
+- **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
+
 ## Competitive AI calibration update (2026-10-09)
 
 The historical V4/V5 measurements below predate the shared boost correction.
@@ -168,6 +179,7 @@ is the harder, bigger shortcut (narrower than the road, bigger exit boost); AI u
 `shortcut_usage` (Backstage Cut) traits.
 
 ### Timed machines (`game/core/track/gimmicks.lua`)
+The five forge presses below are joined by the stage pyro and the two canyon lifts of the gameplay pass above (ten and eight beats; a `burst` and two `press` hazards).
 - **Presses** (five, kind `press`): 3.24 s cycle (exactly eight beats at 148 BPM), 0.9 s telegraph with lit lamps and a slow
   creep, 0.18 s strike, 0.55 s hold, 0.45 s retract. A press reaches 6.5 m from the wall and always leaves at least 4.4 m of
   free road. Contact is a soft push (<= 0.35 m per step), not a knockback. The cycle is a pure function of the race clock, so

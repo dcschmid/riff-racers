@@ -14,8 +14,10 @@ end
 local FIRE={["flame-big"]=true,["flame-core"]=true,["flame-riot"]=true,["flame-riot-core"]=true,["ember-riot"]=true}
 -- Decorative machinery (gears, fans, manipulator arms): the quality tier's `deco` share of them runs, the rest stays out of view.
 local DECO={["gear-wheel"]=true,["fan-rotor"]=true,["robot-arm"]=true,["cath-bat-flock"]=true,
-    -- Thunderforge background life: cranes slew, lava breathes, a train and a cart shuttle, the pit crew turns (an entry's `deco_rank` says from which tier on it runs: see quality_presets `deco`)
-    ["tf-far-crane"]=true,["tf-lava-pool-a"]=true,["tf-lava-pool-b"]=true,["tf-cargo-train"]=true,["tf-ingot-cart"]=true,["vent-rotor"]=true,["tf-pit-crew-a"]=true,["tf-pit-crew-b"]=true}
+    -- Thunderforge background life: cranes slew, lava breathes, a train, a cart and the cableway gondola shuttle, the pit crew turns (an entry's `deco_rank` says from which tier on it runs: see quality_presets `deco`)
+    ["tf-far-crane"]=true,["tf-lava-pool-a"]=true,["tf-lava-pool-b"]=true,["tf-cargo-train"]=true,["tf-ingot-cart"]=true,["tf-cable-car"]=true,["vent-rotor"]=true,["tf-pit-crew-a"]=true,["tf-pit-crew-b"]=true,
+    -- Razorline Riot: the far cranes slew, the pit crew turns toward the lane
+    ["riot-far-crane"]=true,["riot-pit-crew-a"]=true,["riot-pit-crew-b"]=true}
 function M.class(asset)
     if FIRE[asset] then return "fire" end
     if DECO[asset] then return "deco" end
@@ -32,8 +34,9 @@ function M.new(config,fog,weather)
         local model=msg.url(nil,id,"model")
         if not entry.sky then go.set(model,"fog_color",fog) end
         -- `deco_rank` (0..1) fixes where an entry sits in the quality tier's `deco` share: the big motions (cranes) have a low rank and run from the lowest tier that has any, the small ones a high one
-        local item={id=id,model=model,config=entry,base=base,class=M.class(entry.asset),rank=entry.deco_rank or ((p[1]*7.13+p[3]*3.71)%1)}
         local c=entry.environment_animation
+        -- A hazard's own parts (a flame jet, a lamp, a press ram) follow its timeline and are never thinned out by the quality tier: the trap must look the same on every tier.
+        local item={id=id,model=model,config=entry,base=base,class=not (c and c.type=="timed") and M.class(entry.asset) or nil,rank=entry.deco_rank or ((p[1]*7.13+p[3]*3.71)%1)}
         if c and native.types[c.type] and sys.get_config_string("racing.native_animation","1")=="1" then
             item.native={running=false}
             if c.type=="rotate" or c.type=="sweep" then
@@ -144,6 +147,7 @@ function M.step(state,session,dt)
                                 local size=stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
                                 go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
                             elseif c.grow then
+                                if entry.unlit and not item.unlit_set then item.unlit_set=true;go.set(item.model,"concert",vmath.vector4(0,0,1,0)) end          -- a flame column is unlit like every other flame
                                 local length=math.max(c.min or .001,phase)*(c.travel or h.reach)
                                 local width=.6+.4*phase
                                 local s=entry.scale or 1
@@ -171,6 +175,7 @@ function M.step(state,session,dt)
             end
         elseif c and not paused then
             local e=entry.group=="solo" and solo or energy
+            if c.cheer then e=e+motion.cheer(c,math.sqrt((p[1]-focus.x)^2+(p[3]-focus.z)^2)) end          -- crowds jump and flames flare as the kart passes
             local angle,offset,intensity,scale,squash=motion.sample(c,state.time,beat,e)
             if c.type=="rotate" then
                 local rate=(c.speed or 1)*(1+(c.music_gain or 0)*e)
@@ -180,8 +185,14 @@ function M.step(state,session,dt)
             end
             local axis=c.axis or "y"
             go.set_rotation(item.base*rotation(axis,angle),item.id)
-            go.set_position(vmath.vector3(p[1]+(axis=="x" and offset or 0),
-                p[2]+(axis=="y" and offset or 0),p[3]+(axis=="z" and offset or 0)),item.id)
+            -- `local_axis`: an oscillation along the prop's own x (across) or z (along its facing) instead of the world axes: a gantry crane rolling on rails that run across its span.
+            local ox,oy,oz=0,0,0
+            if axis=="y" then oy=offset
+            elseif c.local_axis then
+                local yaw=entry.yaw or 0
+                if axis=="z" then ox,oz=math.sin(yaw)*offset,math.cos(yaw)*offset else ox,oz=math.cos(yaw)*offset,-math.sin(yaw)*offset end
+            elseif axis=="x" then ox=offset else oz=offset end
+            go.set_position(vmath.vector3(p[1]+ox,p[2]+oy,p[3]+oz),item.id)
             local size=(entry.scale or 1)*scale
             if intensity<=0 then size=.001 end
             if c.type=="flicker" then go.set_scale(vmath.vector3(size*squash,size,size*squash),item.id) else go.set_scale(size,item.id) end

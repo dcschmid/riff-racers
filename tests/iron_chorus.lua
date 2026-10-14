@@ -22,34 +22,53 @@ check(#track.art_zones==#expected,'eight art zones (seven stretches and the grid
 for i,id in ipairs(expected) do check(track.art_zones[i].id==id and track.art_zones[i].name~='','section '..id..' is named and ordered') end
 check(track.length>=1750 and track.length<=2000,'the lap is about 1.9 km long')
 
--- Forge presses: every press leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
-local presses=0
+-- Forge presses, canyon lifts and stage pyro: every trap leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
+-- The presses and the lifts are solid `press` hazards (eight beats, 0.9 s lamp and creep); the pyro is a `burst` (ten beats, a telegraph of more than a second, a cost in speed and never a stop).
+local presses,lifts,jets=0,0,0
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press','forge hazards are presses')
-    presses=presses+1
+    check(h.kind=='press' or h.kind=='burst','Iron Chorus hazards are presses, lifts and flame jets')
     local p=track.points[h.node]
     local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
     check((p.width or track.width)-math.max(0,h.reach-(wall-(p.width or track.width)/2))>=4.4,h.id..': a free lane of at least 4.4 m remains')
-    check(h.telegraph>=.6 and math.abs(h.period*world.music.bpm/60-8)<.03,h.id..': the cycle is eight beats with a telegraph of at least 0.6 s')
-    local peak,lit=0,false
-    for i=0,400 do local e,warn=gimmicks.piston(h,h.offset+i*h.period/400); peak=math.max(peak,e); lit=lit or warn end
-    check(peak==1 and lit,h.id..': lamp lit during the telegraph, full stroke afterwards')
-    -- Footprint: harmless while telegraphing, solid only once the head is nearly down, centre lane always open.
-    local node=h.node
     local function stand(lateral) k.x,k.z=p.x+math.cos(p.yaw)*lateral,p.z-math.sin(p.yaw)*lateral; k.y=(p.y or 0)+.28; k.vx,k.vz=0,0 end
-    local t_idle,t_hold
-    for t=0,h.period,.02 do
-        local e=gimmicks.piston(h,t+h.offset)
-        if not t_idle and e==0 then t_idle=t end
-        if not t_hold and e>=1 then t_hold=t end
+    if h.kind=='press' then
+        if h.id:find('^canyon_lift') then lifts=lifts+1 else presses=presses+1 end
+        check(h.telegraph>=.6 and math.abs(h.period*world.music.bpm/60-8)<.03,h.id..': the cycle is eight beats with a telegraph of at least 0.6 s')
+        local peak,lit=0,false
+        for i=0,400 do local e,warn=gimmicks.piston(h,h.offset+i*h.period/400); peak=math.max(peak,e); lit=lit or warn end
+        check(peak==1 and lit,h.id..': lamp lit during the telegraph, full stroke afterwards')
+        -- Footprint: harmless while telegraphing, solid only once the head is nearly down, centre lane always open.
+        local t_idle,t_hold
+        for t=0,h.period,.02 do
+            local e=gimmicks.piston(h,t+h.offset)
+            if not t_idle and e==0 then t_idle=t end
+            if not t_hold and e>=1 then t_hold=t end
+        end
+        check(gimmicks.extent(h,t_idle+h.offset)==0,h.id..': an idle press is harmless')
+        s.clock.time=t_hold; stand(0); local x,z=k.x,k.z; gimmicks.collide(s,1)
+        check(math.abs(k.x-x)+math.abs(k.z-z)<1e-9,h.id..': the centre lane stays open while the press is down')
+        stand(h.side*(wall-h.reach/2)); x,z=k.x,k.z; gimmicks.collide(s,1)
+        check(math.sqrt((k.x-x)^2+(k.z-z)^2)<=.351,h.id..': a pressed footprint pushes at most a soft 0.35 m per step')
+    else
+        jets=jets+1
+        check(h.cue=='flame' and h.penalty and h.penalty>=.8 and (h.push or 0)<=6,h.id..': a flame jet costs a little speed and kicks softly')
+        check(math.abs(h.period*world.music.bpm/60-10)<.03 and h.telegraph>=1.0,h.id..': ten beats and a telegraph of at least a second')
+        -- It stands on the inside of the sweep it guards, and is harmless at the pilot flame, live for 0.6-2.0 s per cycle, quiet for at least 1.2 s.
+        check(math.abs(h.side)==1,h.id..': on one side of the road')
+        local live=0
+        for t=0,h.period,.01 do if gimmicks.extent(h,t+h.offset)>0 then live=live+.01 end end
+        check(live>=.6 and live<=2.0 and h.period-live-h.telegraph>=1.2,h.id..': live for '..string.format('%.2f',live)..' s per cycle with at least 1.2 s of quiet')
+        local t_live
+        for t=0,h.period,.01 do if gimmicks.extent(h,t+h.offset)>0 then t_live=t;break end end
+        s.clock.time=t_live+h.offset+.1; s.hazard_hits[1]={}; stand(h.side*(wall-h.reach/2)); local speed=k.speed; k.speed=20; k.vx,k.vz=0,0; k.grounded=true
+        gimmicks.collide(s,1)
+        check(math.abs(k.speed-20*h.penalty)<1e-6 or h.push>0,h.id..': a live flame costs its speed factor once')
+        s.clock.time=0; s.hazard_hits[1]={}
     end
-    check(gimmicks.extent(h,t_idle+h.offset)==0,h.id..': an idle press is harmless')
-    s.clock.time=t_hold; stand(0); local x,z=k.x,k.z; gimmicks.collide(s,1)
-    check(math.abs(k.x-x)+math.abs(k.z-z)<1e-9,h.id..': the centre lane stays open while the press is down')
-    stand(h.side*(wall-h.reach/2)); x,z=k.x,k.z; gimmicks.collide(s,1)
-    check(math.sqrt((k.x-x)^2+(k.z-z)^2)<=.351,h.id..': a pressed footprint pushes at most a soft 0.35 m per step')
 end
 check(presses>=5,'the Steelworks has at least five presses')
+check(lifts==2,'two lifting road barriers stand in the Amp Canyon')
+check(jets==2,'two stage pyro jets stand in the arena sweep')
 
 -- Shortcuts: both ground corridors sit between mandatory gates, never skip one and save time on the map.
 local backstage,amp=route('backstage_cut'),route('amp_cut')

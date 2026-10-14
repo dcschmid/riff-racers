@@ -52,6 +52,12 @@ def route_clear(P, node, lateral, margin=6.0):
     return True
 
 
+def crowded(P, x, z, radius=1.4):
+    """True when a landmark stands within `radius` m of the point (plan view). The props that stand at the barrier line are placed with `spans=True`, which skips the clearance rules; two
+    of them used to share one spot (a banner pole inside a chevron post, a burner pylon in the middle of a parapet truss, an ad board behind a post)."""
+    return any(math.hypot(i['position']['x'] - x, i['position']['z'] - z) < radius for i in P.items)
+
+
 def side_for(P, node, mode, k):
     if mode == 'out':
         return P.outside(node)
@@ -88,7 +94,7 @@ def trackside(P, ctx, rng):
             if boards:
                 side = 1 if k % 2 == 0 else -1
                 side = side if straight(P, node) else P.outside(node)
-                if route_clear(P, node, side * (P.edge(node) + 1.7)):
+                if route_clear(P, node, side * (P.edge(node) + 1.7)) and not crowded(P, *at(P.nodes, node, 0, side * (P.edge(node) + 1.7))[:2]):
                     P.at_node('adboard', 'riot-adboards', node, side * (P.edge(node) + 1.7), face='road', spans=True)
         for k, node in enumerate(along(ctx, lo + 9, hi - 4, tyres or 1000)):
             if tyres and not straight(P, node, .02) and route_clear(P, node, P.outside(node) * (P.edge(node) + 1.2)):

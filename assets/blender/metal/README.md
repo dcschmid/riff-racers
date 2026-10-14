@@ -3,6 +3,58 @@
 
 # Metal world reusable production kits
 
+## Thunderforge integration kit: pit bays, loading dock, deck trestle, sector signs, cableway (2026-10-14)
+
+Fifteen original, project-authored CC0 modules (12,600 triangles in total) for the integration pass of `machine_reign`, modelled interactively through the Blender MCP in the live session, one scene per module (box, cylinder and beam builders with per-face colours written to a `FLOAT_COLOR` `Color` attribute, the
+SECTOR lettering as a font curve evaluated to a mesh; no generator scripts in the repository, no third-party geometry, no `.blend` masters: the GLB is the source of truth). One `Surface` material, COLOR_0 only (no UVs), alpha = surface code (0 emissive: lamps, screen rows, the digit; .5 metal; .75 paint; 1 matte), origin on the ground, glTF +Z
+(Blender -Y) is the front, exported with `use_selection=True`, `use_active_scene=True`, `export_vertex_color='NAME'` and read back with `tools/render_audit/glb_info.py`.
+
+| Module | W x H x D in m | Triangles | What |
+| --- | --- | ---: | --- |
+| `tf-pit-cart` | 1.1 x 1.9 x 0.6 | 276 | a wheeled tool cart in a service bay: a red body with three steel drawers, a tray, a work lamp on a pole (emissive bulb) |
+| `tf-pit-tyres` | 1.6 x 0.9 x 1.0 | 748 | two stacks of racing tyres (4 and 3, each tyre a little out of line, a yellow band on the top one) with light hub discs on a wooden pallet |
+| `tf-pit-display` | 1.6 x 2.2 x 0.5 | 192 | a timing board on a post: a dark screen with five green time rows, amber lap marks and a red status bar (emissive) |
+| `tf-loading-dock` | 24.6 x 9.4 x 6.6 (origin 4.3 m behind the front edge) | 2,124 | a raised steel loading dock: a deck 2.8 m up on braced columns with a hazard-striped edge, bollards, four roller doors with lamps and levellers under a canopy. It stands beside the Hammer ramps at the height of their lips |
+| `tf-deck-support` | 18.1 x 11.0 x 5.0 | 828 | a 6 m steel trestle with X braces, a hazard-striped slab edge, a ladder and two floodlight masts: the crowd terrace `crowd-tf-a / -b` (16.4 x 3.8) stands on its top (observation deck) |
+| `tf-sector-sign-1` ... `-8` | 3.0 x 5.4 x 0.7 | 624-744 | the SECTOR boards at the start of every section of the lap (1 Lightning Climb ... 8 Thunder Run): a dark board with the word SECTOR, the bolt emblem and a big glowing digit on a post, a hazard stripe under the board and a lamp on top |
+| `tf-cableway` | 127.6 x 46.0 x 8.0 | 2,700 | the freight cableway across the valley: two 44 m lattice towers 120 m apart (X bracing, rings, the upper third banded red and white like the flare stacks because a dark lattice vanished into the fog, a cross arm with cable shoes, a red warning lamp on top) and a double cable between them at 40.6 m with amber marker lamps every 24 m, taut (no sag, so the car stays on it). Static, baked into the chunks |
+| `tf-cable-car` | 10.8 x 6.7 x 4.6 (origin on the cable line) | 336 | the gondola that rides it: a carriage on both strands, two hangers, a freight gondola of 10.4 m with door seams, warm windows on both long faces and a red lamp on the roof. A life entry (`oscillate` along the cable, +-52 m, `deco_rank` .5: from MEDIUM up) |
+
+Placed by `tools/asset_import/tracks/machine_reign_dress_pit.py` (`bay_props`: the cart, the tyres and the board stand inside every one of the twelve bays behind the counter wall, where no kart reaches, so none of them has a collider), `machine_reign_dress_cuts.py` (`loading_docks`: one dock each side of the ramps, on `tf-trestle` columns to the ground because
+the Hammer plateau is a viaduct) and `machine_reign_dress_yard.py` (`observation_decks`, `sector_signs`) and `machine_reign_dress_life.py` (`cableway`: in the valley beside the cliff run and the bridge plateau, the cable across the road's heading and 30 m or more clear of every road).
+
+## Cathedral Circuit integration kit: the stand crowds and the service bays (2026-10-14)
+
+Five new original, project-authored CC0 modules and two re-exports for the gameplay and integration pass of `cathedral_of_ash`, modelled interactively through the Blender MCP in the live session (box, frustum and octagonal-prism builders with per-face colours written to a `FLOAT_COLOR`
+`Color` attribute; no generator scripts in the repository, no third-party geometry, no `.blend` masters: the GLB is the source of truth). One `Surface` material, COLOR_0 only, alpha = surface code (0 emissive: candle flames, the timing board rows, the lamp bulb; .5 metal; .625 skin; .75 paint), origin on
+the ground, glTF +Z is the front, exported with `use_selection=True`, `use_active_scene=True`, `export_vertex_color='NAME'` and read back with `tools/render_audit/glb_info.py` (the COLOR_0 values equal the authored ones).
+
+| Module | W x H x D in m | Triangles | What |
+| --- | --- | ---: | --- |
+| `cath-stand-a` / `-b` (re-exported) | 20.2 x 12.6 x 10.3 | 356 / 332 | the grandstand of the start / finish straight, structure only: four tiers, the back wall with its dark panels, the beam with its six banners and the two spire towers. The 50 cone-and-cube figures that were baked into it (5.1k triangles of the old 5.5k) are gone |
+| `crowd-cath-stand-a` / `-b` | 17.9 x 5.1 x 5.6 / 17.1 x 5.1 x 5.6 | 11,920 / 11,832 | the people on those tiers (68 / 66, same origin as the structure): legs, a tapered torso (long robe or short tunic), a head of eight sides a little larger than life, hair or a hood with cowl, two-segment arms with hands in nine poses (down, high, V, wave, clap, hold, photo, pump, one arm up), a candle with a glowing flame in some hands. Skin, hair and clothes are chosen from the palette of the stand itself; a life entry per stand (`crowd-cath-stand-*` is a crowd-class asset: thinned and rate-limited by the quality tier) |
+| `cath-pit-cart` | 1.1 x 1.9 x 0.6 | 192 | a wheeled tool cart in the bay: a painted body, three steel drawers with handles, a tray, a work lamp on a pole with a glowing bulb |
+| `cath-pit-tyres` | 1.6 x 0.9 x 1.0 | 404 | two stacks of racing tyres (4 and 3, each tyre a little out of line) with light hub discs on a steel pallet |
+| `cath-pit-display` | 1.6 x 2.2 x 0.4 | 120 | a timing board on a post: a dark screen with five green time rows and a red status bar (emissive) |
+
+Placed by `tools/asset_import/tracks/cathedral_dress_life.py` (`stand_crowds`, one life entry per stand, lifted by its own amplitude so the bob never sinks the feet into the steps) and `cathedral_dress_pit.py` (`bay_props`: the cart, the tyres and the board stand inside every service bay, behind the counter wall where no kart reaches).
+
+## Iron Chorus gameplay kit: stage pyro and lifting road barriers (2026-10-13)
+
+Four more original, project-authored CC0 modules (2,608 triangles in total) for the gameplay pass of `iron_chorus` (the stage pyro in the arena sweep and the two lifting road barriers of the Amp Canyon), modelled interactively through the Blender MCP in
+the live session like the rest of the kit (one scene per module, box / prism / frustum builders with per-face colours written to a `FLOAT_COLOR` `Color` attribute, no generator scripts in the repository, no third-party geometry, no `.blend` masters: the GLB is the source of
+truth). One `Surface` material, COLOR_0 only, alpha = surface code (0 emissive, .5 metal, .75 paint), origin as noted, glTF +Z is the front (the side that faces the road), exported with `use_selection=True`, `use_active_scene=True`, `export_vertex_color='NAME'` and checked with
+`tools/render_audit/glb_info.py`. Colour language of the lap: hazard yellow and black for warnings, red-orange for danger (the flames, the bumper of the barrier), blue for hydraulics. Placed by `tools/asset_import/tracks/iron_chorus_hazards.py`.
+
+| Module | W x H x D in m | Triangles | What |
+| --- | --- | ---: | --- |
+| `iron-flame-grate` | 4.7 x 0.22 x 5.3 | 1,052 | the pyro nozzle plate in the road edge (static): a hazard-striped frame round a dark field, a glowing manifold ring, a centre barrel and six ring barrels (all below 0.25 m, so a kart rolls over them and no collider is needed), two louvred side vents and the gas-line cover that runs under the barrier; origin at the centre of the footprint, the cover points to the barrier (-Z) |
+| `iron-pyro-rack` | 3.1 x 2.0 x 1.9 | 684 | the gas rack behind the barrier (static): two red bottles with white bands on a hazard-edged plinth in a steel frame, an orange header with a valve wheel, a down-pipe to the nozzle plate and a yellow warning diamond; origin at the plinth centre |
+| `iron-lift-barrier` | 4.8 x 1.6 x 6.6 | 372 | the lifting road barrier (life entry, `timed` + `axis y`): a steel block with a chamfered shoulder, three yellow chevrons on the top pointing at the road, flight-case corner protectors, a danger-red bumper with a glowing slot on the road side and guide bars on the long faces; origin at its underside, it sinks 1.7 m with its top 0.15 m under the asphalt |
+| `iron-lift-pump` | 2.7 x 1.7 x 1.6 | 480 | the hydraulic unit behind the barrier (static): a blue oil tank, a pump block with a motor drum, two accumulators with red caps, orange pressure lines and a hazard panel; origin at the plinth centre |
+
+The beacon posts of both traps are the `tf-beacon` module of the Thunderforge kit, registered for this track under its own catalog key (`iron-beacon`: a catalog entry belongs to one race collection); the flames are the existing `flame-big` and `flame-core`, stretched with the hazard.
+
 ## Thunderforge gameplay kit: hazards and background life (2026-10-13)
 
 13 more original, project-authored CC0 modules (5,662 triangles in total) for the gameplay pass of `machine_reign` (the hammer press, the steam vents, the lightning arc, the rockfall and the background life), modelled interactively through the Blender MCP in the live
@@ -275,7 +327,6 @@ wall with versions whose crowd is built from individual people: 14 poses (fists,
 | razor-cut-landing | 6.0 × 8.8 × 13.4 | 1,568 | landing platform with a torn, serrated rim (hot edge, snapped cables, a hanging girder stub), painted landing chevrons, trestles |
 | razor-cut-pit | 14.2 × 6.7 × 24.1 | 3,300 | the machinery bay under the gap: slag channel, rim blocks, wrecked conveyors, crates, drums, a gear, a collapsed press frame, flame stacks (its side walls are collision boxes in the track data) |
 | razor-cut-crane | 21.0 × 20.3 × 2.6 | 3,740 | lattice crane gantry over the gap: chains, two loads, a broken catwalk dangling from one chain, a skull plate |
-| razor-cut-apron | 6.0 × 0.1 × 10.0 | 432 | steel apron over the generated deck where it lies on the road (mouth and merge): hazard kerbs, orange / white chevrons |
 | razor-core-chains | 16.8 × 4.0 × 2.1 | 1,564 | Core Pit: two ballast blocks on chain bridles and a curtain of hooks under the roof rig |
 | riot-stand-e / -f | 18.0 × 10.1 × 8.4 / 18.0 × 9.5 × 8.4 | 14,154 / 14,808 | grandstands, six tiers of 13 individual fans; f is roofed with an LED valance |
 | riot-stand-g | 14.0 × 8.4 × 8.4 | 7,988 | small grandstand, four tiers of 10 fans |

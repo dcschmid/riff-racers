@@ -18,6 +18,12 @@ a,o,i,s=motion.sample({type="flicker",speed=1,amplitude=.1},.13,0,0); local s2=s
 local calm=select(4,motion.sample({type="flicker",speed=1,amplitude=.1,music_gain=1},.13,0,0)); local loud=select(4,motion.sample({type="flicker",speed=1,amplitude=.1,music_gain=1},.13,0,1))
 assert(math.abs(loud-1)>math.abs(calm-1),'music energy deepens the flicker')
 assert(not pcall(motion.sample,{type="unknown"},0,0,0))
+-- Cheer: a crowd or a flame near a kart gets extra energy, full gain at the entry and none at the radius (or without a `cheer` radius).
+local cheer={cheer=40,cheer_gain=2}
+close(motion.cheer(cheer,0),2); close(motion.cheer(cheer,10),1.5); close(motion.cheer(cheer,20),1); close(motion.cheer(cheer,40),0); close(motion.cheer(cheer,400),0)
+close(motion.cheer({cheer=30},0),1.5); close(motion.cheer({},3),0)
+local still=select(2,motion.sample({type="oscillate",speed=1,amplitude=.1,music_gain=1.5},.25,0,0)); local near=select(2,motion.sample({type="oscillate",speed=1,amplitude=.1,music_gain=1.5},.25,0,motion.cheer(cheer,5)))
+assert(near>still*1.5,'a kart beside a crowd makes it jump higher')
 local config=require "game.worlds.metal.life"
 assert(#config>0) -- Allocation safety is checked against game.project by the content validator.
 local ids={}

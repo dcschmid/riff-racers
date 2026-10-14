@@ -15,6 +15,7 @@ SIZE.update({'riot-core-wall-furnace': (16.0, 3.0), 'riot-core-wall-fans': (16.0
              'razor-core-chains': (16.8, 2.1)})
 WALLS = ('riot-core-wall', 'riot-core-wall-furnace', 'riot-core-wall-pipes', 'riot-core-wall', 'riot-core-wall-fans', 'riot-core-wall-pipes')
 FANS = (-5.2, 0.0, 5.2)           # fan hub positions on riot-core-wall-fans (model x); hub height 5.0 m, blade plane 2.12 m in front of the wall
+CHAIN_LIFT = .5                   # the ballast blocks of razor-core-chains hang from 1.76 m: lifted half a metre they clear the kart's roof by a metre and read as overhead, not as an obstacle at head height
 TROLLEY = 2.8                     # trolley position on riot-core-hoist (model x); the load pivots 5.7 m above the road
 
 
@@ -72,7 +73,7 @@ def roof_rigging(P, ctx, lo, hi, press_nodes):
             P.at_node('core_rig', 'riot-core-rig', node, 0, face='forward', spans=True)
             if k % 2 == 1:
                 machines(P, P.at_node('core_hoist', 'riot-core-hoist', node, 0, along=5.0, face='forward', spans=True), 'hoist')
-            P.at_node('core_chains', 'razor-core-chains', node, 0, along=-4.0, face='back', spans=True)      # ballast blocks on chains: the hazard faces turn to the driver
+            P.at_node('core_chains', 'razor-core-chains', node, 0, along=-4.0, face='back', spans=True, y=CHAIN_LIFT)      # ballast blocks on chains: the hazard faces turn to the driver
         nxt = ctx.node_after(node, 18.4)
         if nxt <= node:
             break

@@ -357,6 +357,48 @@
   }
  },
  {
+  "id": "deck_climb_1",
+  "asset": "crowd-tf-a",
+  "position": [
+   18.961,
+   6.0,
+   240.621
+  ],
+  "yaw": -2.0944,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.82,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.0,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
+  }
+ },
+ {
+  "id": "deck_finale_1",
+  "asset": "crowd-tf-b",
+  "position": [
+   8.14,
+   6.0,
+   -326.859
+  ],
+  "yaw": -0.9282,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.86,
+   "bpm_sync": true,
+   "amplitude": 0.075,
+   "music_gain": 1.5,
+   "phase": 0.371,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
+  }
+ },
+ {
   "id": "crowd_1",
   "asset": "crowd-tf-a",
   "position": [
@@ -368,11 +410,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.82,
+   "speed": 0.9,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.0
+   "phase": 0.742,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -387,11 +431,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.86,
+   "speed": 0.94,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.371
+   "phase": 0.113,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -406,11 +452,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.9,
+   "speed": 0.98,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.742
+   "phase": 0.484,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -425,11 +473,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.94,
+   "speed": 0.82,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.113
+   "phase": 0.855,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -444,11 +494,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.98,
+   "speed": 0.86,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.484
+   "phase": 0.226,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -463,11 +515,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.82,
+   "speed": 0.9,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.855
+   "phase": 0.597,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -482,11 +536,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.86,
+   "speed": 0.94,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.226
+   "phase": 0.968,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -501,11 +557,13 @@
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
-   "speed": 0.9,
+   "speed": 0.98,
    "bpm_sync": true,
    "amplitude": 0.075,
    "music_gain": 1.5,
-   "phase": 0.597
+   "phase": 0.339,
+   "cheer": 55.0,
+   "cheer_gain": 1.6
   }
  },
  {
@@ -2021,6 +2079,24 @@
  },
  {
   "id": "deco_28",
+  "asset": "tf-cable-car",
+  "position": [
+   -392.231,
+   40.6,
+   24.774
+  ],
+  "yaw": 0.0,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "x",
+   "speed": 0.014,
+   "amplitude": 52.0,
+   "phase": 0.2
+  },
+  "deco_rank": 0.5
+ },
+ {
+  "id": "deco_29",
   "asset": "tf-cargo-train",
   "position": [
    -453.619,
@@ -2038,7 +2114,7 @@
   "deco_rank": 0.45
  },
  {
-  "id": "deco_29",
+  "id": "deco_30",
   "asset": "tf-ingot-cart",
   "position": [
    -307.076,
@@ -2056,7 +2132,7 @@
   "deco_rank": 0.8
  },
  {
-  "id": "deco_30",
+  "id": "deco_31",
   "asset": "tf-ingot-cart",
   "position": [
    -120.352,

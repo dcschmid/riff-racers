@@ -163,6 +163,19 @@ function update(self,dt)
                 end
             end
         end
+        if self.smoke and not self.travel_checked then
+            for _,item in ipairs(self.life.objects) do        -- a gantry that rolls on its rails (oscillate along its own axis): it must be somewhere else a second later
+                local c=item.config.environment_animation
+                if c and c.type=="oscillate" and c.local_axis then
+                    if self.life.time<.5 then self.travel_initial=go.get_position(item.id) end
+                    if self.life.time>1 and self.travel_initial then
+                        assert(vmath.length(go.get_position(item.id)-self.travel_initial)>.2,"Gantry did not travel")
+                        self.travel_checked=true; print("WORLD_TRAVEL_PASS gantry rolled along its own axis in the engine")
+                    end
+                    break
+                end
+            end
+        end
         racer_view.step(self.racer_view,session,dt)
     end
     debug_draw.draw(session)

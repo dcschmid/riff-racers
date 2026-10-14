@@ -459,9 +459,9 @@
       "id": "razorline-riot-polish-3-kit",
       "creator": "Project contributors",
       "license": "CC0-1.0",
-      "source": "assets/blender/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-cut-apron,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.blend (modelled interactively through the Blender MCP in one scene per asset; no generator scripts)",
-      "output": "assets/processed/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-cut-apron,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.glb",
-      "modifications": "Original Razorline Riot Polish 3 kit for the Catwalk Cut risk jump: SHORTCUT gate gantry, kicker ramp with hydraulic trestles, climb/descent module, landing platform with torn rim, walled machinery pit with a slag channel, a crane gantry with hanging loads a steel apron over the road at the mouth and the merge, and three new grandstands (open, roofed, small) whose crowd is built from individual fans: 14 poses, 8 hair/headwear styles, band-tee prints, flags, signs, flares and phones, with a braced rear, a two-row alley grandstand with scaffold, floodlights and a skull billboard, and a Core Pit chain-and-ballast rig; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
+      "source": "assets/blender/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.blend (modelled interactively through the Blender MCP in one scene per asset; no generator scripts)",
+      "output": "assets/processed/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.glb",
+      "modifications": "Original Razorline Riot Polish 3 kit for the Catwalk Cut risk jump: SHORTCUT gate gantry, kicker ramp with hydraulic trestles, climb/descent module, landing platform with torn rim, walled machinery pit with a slag channel, a crane gantry with hanging loads (a steel apron module for the mouth and the merge was retired on 2026-10-13: the road is painted there now), and three new grandstands (open, roofed, small) whose crowd is built from individual fans: 14 poses, 8 hair/headwear styles, band-tee prints, flags, signs, flares and phones, with a braced rear, a two-row alley grandstand with scaffold, floodlights and a skull billboard, and a Core Pit chain-and-ballast rig; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
     },
     {
       "id": "razorline-riot-pit-lane-kit",
@@ -546,12 +546,36 @@
       "modifications": "Original modules for the gameplay pass of the Cathedral Circuit (cathedral_of_ash): traps, debris, world life and barrier variants; 16 GLBs with one Surface material and COLOR_0 vertex colours, no textures, plus one synthesized sound. assets/source unchanged."
     },
     {
+      "id": "cathedral-integration-kit",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "modelled interactively through the Blender MCP in the live session (box, frustum and octagonal-prism builders with per-face colours written to the Color attribute; people are built from head, hair or hood, torso, legs and two-segment arms in nine poses with themed clothing and a candle in some hands; no generator scripts in the repository, no third-party geometry, no .blend master: the GLB is the source of truth)",
+      "output": "assets/processed/metal/{crowd-cath-stand-a,crowd-cath-stand-b,cath-pit-cart,cath-pit-tyres,cath-pit-display}.glb; assets/processed/metal/{cath-stand-a,cath-stand-b}.glb (re-exported without the old cone figures: the stand structure only); assets/processed/metal/cathedral_of_ash/ (rebuilt chunks)",
+      "modifications": "Original modules for the integration pass of the Cathedral Circuit (cathedral_of_ash): the grandstand crowds of the start / finish straight as people on the tiers (68 / 66 per stand, animated life entries) instead of the cone figures that were baked into the stands, and the service bays of the pit lane (a tool cart, a tyre stack and a timing board each). One Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
+    },
+    {
       "id": "thunderforge-gameplay-kit",
       "creator": "Project contributors",
       "license": "CC0-1.0",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / frustum / beam builders with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{tf-hammer-frame,tf-hammer-head,tf-vent-stack,tf-vent-grate,tf-steam-jet,tf-arc-coil,tf-arc-bolt,tf-rock-ledge,tf-rock-fall,tf-fall-shadow,tf-rail-piece,tf-ingot-cart,tf-cargo-train}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
       "modifications": "Original modules for the gameplay pass of Thunderforge (machine_reign): the hammer press, steam vents, lightning arc and rockfall hardware and the background life (rail line, ingot cart, cargo train); 13 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
+    },
+    {
+      "id": "iron-chorus-gameplay-kit",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / prism / frustum builders with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
+      "output": "assets/processed/metal/{iron-flame-grate,iron-pyro-rack,iron-lift-barrier,iron-lift-pump}.glb; assets/processed/metal/circuit/ (rebuilt Iron Chorus chunks)",
+      "modifications": "Original modules for the gameplay pass of Iron Chorus: the stage pyro nozzle plate and gas rack, the lifting road barrier and its hydraulic unit; 4 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
+    },
+    {
+      "id": "thunderforge-integration-kit",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / beam builders and font-curve lettering with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
+      "output": "assets/processed/metal/{tf-pit-cart,tf-pit-tyres,tf-pit-display,tf-loading-dock,tf-deck-support,tf-sector-sign-1,tf-sector-sign-2,tf-sector-sign-3,tf-sector-sign-4,tf-sector-sign-5,tf-sector-sign-6,tf-sector-sign-7,tf-sector-sign-8,tf-cableway,tf-cable-car}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
+      "modifications": "Original modules for the integration pass of Thunderforge (machine_reign): the service bays of the pit lane (a tool cart, a tyre stack, a timing board), the raised loading dock beside the Hammer ramps, the steel trestle under a crowd terrace, the eight SECTOR signs and the cableway with its gondola; 15 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
     }
   ]
 }

@@ -32,7 +32,9 @@ check(aggressive<safe and aggressive>=66 and aggressive<=77,string.format('aggre
 local amp=lap(nil,{speed=1.2,routes={amp_cut=1}})
 local backstage=lap(nil,{speed=1.2,routes={backstage_cut=1}})
 local amp_saving,backstage_saving=normal-amp,normal-backstage
-check(amp_saving>=.7 and amp_saving<=2.2,string.format('clean Amp Cut saves %.2fs (about 1-2s target)',amp_saving))
+-- The canyon lifts (2026-10-13 gameplay pass) cost the normal line a dodge of about half a second per lap that a bot on the Amp Cut route does not take (it follows its route from seven nodes before the fork), so the
+-- cut saves 2.2 s in the model (1.8 s before) and 2.0 s in the real-engine lap probe; the Backstage Cut stays the bigger shortcut.
+check(amp_saving>=.7 and amp_saving<=2.4,string.format('clean Amp Cut saves %.2fs (about 1-2.3s target)',amp_saving))
 check(backstage_saving>=1.8 and backstage_saving<=3.8,string.format('clean Backstage Cut saves %.2fs (about 2-3.5s target)',backstage_saving))
 check(backstage_saving>amp_saving,'the Backstage Cut is the bigger shortcut')
 local fast=lap(nil,{speed=1.7})

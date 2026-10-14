@@ -11,6 +11,7 @@ import math
 from layout_path import Path as Line
 import pit_data
 from tracks import iron_chorus_pit
+from tracks import iron_chorus_hazards as traps
 
 META = dict(id='iron_chorus', world_id='metal', laps=3, max_grid_size=12, width=16, shoulder=4)
 SECTIONS = {
@@ -126,7 +127,7 @@ def build(free):
     p.straight(20, 20, 24)
     p.mark('ramp')
     p.straight(12, 20, 24)
-    p.straight(30, 24, 24)
+    p.straight(30, (20, 24), 24)                                                # the landing deck widens over its first 30 m (a 4 m step right behind the ramp left a gap in the barrier and a hole in the deck)
     p.mark('landing_end')
     p.straight(52, (24, 18), (24, 22), rise=-4.0, ease='smooth')
     p.mark('jump_end')
@@ -180,6 +181,7 @@ def features(ctx):
         press('forge_press_b2', ctx.node_after(m['press_b'], 26), 1, 6),
         press('forge_press_b3', ctx.node_after(m['press_b'], 48), -1, 0),
     ]
+    hazards += traps.hazards(ctx)                    # stage pyro in the arena sweep and two lifting road barriers in the Amp Canyon (iron_chorus_hazards.py)
     pads = [dict(id='arena_boost', node=ctx.node_after(m['arena_mid'], 20), radius=4, strength=8, duration=1.0),
             dict(id='canyon_boost', node=m['cut_a_exit'] + 4, radius=4, strength=9, duration=1.1)]
     # Fire pads sit on the flat headstock (the validator wants near-flat road); the neck itself climbs at up to 11 %.
@@ -219,15 +221,25 @@ def features(ctx):
         pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='stage_marker', node=m['jump_end'] + 20, event='stage_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
+        corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         extra_respawns={'jump_landing': ramp + 9, 'backstage_mid': (m['cut_entry'] + m['cut_exit']) // 2,
                         'amp_mid': (m['cut_a_entry'] + m['cut_a_exit']) // 2, 'guitar_top': m['headstock'] + 2,
-                        'forge_approach': m['guitar_end'] - 2, 'forge_gauntlet': m['press_b'] - 6},
+                        'forge_approach': m['guitar_end'] - 2, 'forge_gauntlet': m['press_b'] - 6,
+                        # the pyro and the lifts clear the interval recovery points around them: a mid point for the two long intervals they sit in (between the jets, and before the first lift)
+                        'sweep_mid': m['arena_end'] - 12, 'canyon_run': ctx.node_after(m['canyon_start'], 82.0)},
         palette=dict(asphalt=[.48, .46, .49], curb_a=[.93, .17, .10], curb_b=[.94, .91, .86], ground=[.50, .34, .27],
                      ramp_deck=[.62, .17, .10], ramp_edge=[1.0, .80, .10], ramp_mark=[.96, .93, .86],
                      deck=[.36, .20, .14], dash=[.92, .88, .74], pier=[.46, .40, .40], fascia=[.66, .12, .09],
                      bridge_deck=[.40, .22, .15], bridge_edge=[1.0, .55, .10], bridge_center=[.94, .90, .80], bridge_post=[.46, .40, .40],
                      # the pit lane (circuit_features.pit_lane) is the racing asphalt; apron, hazard orange edges and painted white / yellow lines have their own colours
                      pit_apron=[.52, .43, .36], pit_edge=[1.0, .50, .08], pit_line=[.94, .91, .86], pit_box=[.97, .80, .22],
+                     # steel architecture (tools/blender/circuit_masonry.py, 'steel'), the colour language of the lap: yellow and black = a shortcut or a warning (the painted lanes and arrows of a fork,
+                     # the barrier terminals, the hatched gore), red-orange = danger (the press and flame footprints, the risky ramp), blue = the safe ramp. A shortcut corridor starts with a bolted
+                     # threshold plate and its floor is not drawn where it still lies on the road; the twin ramps stand on a steel body and share one repaved approach.
+                     masonry='steel', kerb_a=[.95, .74, .10], kerb_b=[.07, .07, .08], corridor_floor=[.17, .18, .22], corridor_sill=[.36, .38, .45], corridor_seam=[.09, .10, .13],
+                     route_mark=[.95, .74, .10], route_glow=[1.0, .74, .12], plate_bolt=[.52, .54, .60], plate_light=[.36, .38, .45], approach=[.30, .31, .37],
+                     ramp_body=[.17, .19, .24], ramp_safe=[.22, .58, 1.0], ramp_risk=[1.0, .26, .07], ramp_edge_normal=[.22, .58, 1.0], ramp_edge_risk=[1.0, .30, .08],
+                     hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09],
                      wear_skip=['guitar']))        # the neck is painted as a fretboard by the look: no tyre marks on the strings
 
 

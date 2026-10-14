@@ -81,7 +81,10 @@ function M.controls(p,session,dt)
     if p.pit and session.track.pitlane then
         local pit,ai=session.track.pitlane,session.ai[1]
         local ahead=(pit.ai_route.node-(d.node or 1))%#session.track.points
-        if not ai.route and p.pit:sub(d.laps+1,d.laps+1)=="1" and ahead<=1 and p.pit_lap~=d.laps then
+        -- The route is taken up once the kart is at its first point (the AI drops a route that starts more than half a lane width + 3 m away: entering one node early is a coin flip on 7.2 m against 7.0 m).
+        local first=pit.ai_route.points[1]
+        local close=(first.x-k.x)^2+(first.z-k.z)^2<=4.5^2
+        if not ai.route and p.pit:sub(d.laps+1,d.laps+1)=="1" and ahead<=2 and close and p.pit_lap~=d.laps then
             ai.route,ai.route_entered,ai.route_validated,ai.route_since=pit.ai_route,true,true,session.clock.time
             p.pit_used,p.pit_lap=p.pit_used+1,d.laps
             print(string.format("LAP_PROBE_PIT_ENTER lap=%d t=%.1f",d.laps+1,session.race.elapsed))

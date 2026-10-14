@@ -52,13 +52,14 @@ function M.controls(p,session,dt)
     p.time=p.time+dt
     if p.completed then return {throttle=1,brake=0,steer=0,drift=false} end
     local state=session.routes[1]
-    local target=p.route.gates[state.active and state.next or 1]
+    -- A route with `confirm_gate` (Razorline's Catwalk Cut) is pending, not active, until that gate is crossed: the pilot follows the gates in both states.
+    local progress=(state.active or state.pending) and state.next or 1
+    local target=p.route.gates[progress]
     local k=session.karts[1]
     local dx,dz=target.x-k.x,target.z-k.z
     -- Follow through a gate, rather than steering toward the point after passing it.
     if dx*dx+dz*dz<9 then
-        local index=state.active and state.next or 1
-        target=p.route.gates[math.min(index+1,#p.route.gates)]
+        target=p.route.gates[math.min(progress+1,#p.route.gates)]
         dx,dz=target.x-k.x+target.nx*3,target.z-k.z+target.nz*3
     end
     local error=util.angle(util.atan2(dx,dz)-k.yaw)

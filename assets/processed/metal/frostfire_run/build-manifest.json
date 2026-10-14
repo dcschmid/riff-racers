@@ -128,7 +128,7 @@
   "props_sha256": "751b5334947d4ae859127d9a3667e89ab5c8dc91e93da897aae27ecb42c5c084",
   "generator_sha256": "9a39d93aab9b7e49f78dc3bbd8be4891cfdd83da2385d56af49517fafaf7a305",
   "modules_sha256": {
-    "circuit_features": "ff4639a3c6a9105128be127f8f1ba588fb2a80db35d6bd768c9b5080439a513e",
+    "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
     "circuit_chunks": "f3356bbe56725f84689cb4c3e425b1c97f776a4f886bf34423e1e8ad305bdfef",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "3e5b707eac90186394cdcffaf3e7b2da67c763eb8405427ecc270402f97fdea4",

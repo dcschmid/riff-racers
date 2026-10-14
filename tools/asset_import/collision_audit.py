@@ -25,7 +25,13 @@ KART_TOP = 1.75                          # the sphere of a kart reaches this hig
 GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 'cath-pit-bay-sign', 'cath-torch', 'cath-chevron', 'cath-banner', 'marshal-post', 'cath-lantern',
             # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken ends of the bridge stand in the 22 m gap, below the
             # ramp lip a kart takes off from (the cut-probe drives it); the markers, lamps, signs and beacons are thin
-            'tf-pit-crew', 'tf-pit-lamp', 'tf-pit-post', 'tf-pit-sign', 'tf-pit-bay-sign', 'tf-beacon', 'tf-chevron', 'tf-windsock', 'tf-bridge-broken')
+            'tf-pit-crew', 'tf-pit-lamp', 'tf-pit-post', 'tf-pit-sign', 'tf-pit-bay-sign', 'tf-beacon', 'tf-chevron', 'tf-windsock', 'tf-bridge-broken',
+            # Iron Chorus: the shared mechanics (pit-crew-a/b/c) stand against the counter wall of the bay row, 0.35 m off it
+            'pit-crew',
+            # Razorline Riot: the climb and the descent of the Catwalk Cut are deck modules on trestles: the deck plate itself rises 1.5 m across the module, so the flat slab of this audit (0.25-1.75 m above
+            # the module's low end) always contains it; what stands on it is a lamp post at each corner and a rope between them (thin decoration, the rope hangs above kart height). The cut-probe
+            # drives the whole deck
+            'razor-cut-climb')
 
 
 def load(track_id):
@@ -128,15 +134,25 @@ def near_collider(boxes, px, pz, within=.4):
 
 
 def surfaces_at(track, segs, px, pz, ylo, yhi):
-    """True when (px, pz) is drivable at a height a prop slab [ylo, yhi] would block: the main road and its shoulder band, a corridor or route deck, the pit lane."""
+    """True when (px, pz) is drivable at a height a prop slab [ylo, yhi] would block: the main road and its shoulder band, a corridor or route deck, the pit lane.
+    On the main road the segments that cover the point are grouped by height: the segment ends of a wide road overlap their neighbours (a road of 18 m with nodes 5 m apart), so a point on a climb
+    is covered by the end of a lower segment and by the deck itself. Only the deepest-inside segment of a height group (within 1.2 m) counts, the road a kart really stands on; roads at another level
+    (the overpass) stay separate."""
+    covering = []
     for s in segs:
         p, q = s['p'], s['q']
         dx, dz = q['x'] - p['x'], q['z'] - p['z']
         u = max(0, min(1, ((px - p['x']) * dx + (pz - p['z']) * dz) / (dx * dx + dz * dz or 1)))
         d = math.hypot(px - p['x'] - dx * u, pz - p['z'] - dz * u) - s['width'] / 2
         ry = p.get('y', 0) + (q.get('y', 0) - p.get('y', 0)) * u
-        if d < s['shoulder'] - .25 - KART - .25 and ylo <= ry + 1.7 and yhi >= ry:       # a footprint must reach a quarter metre into the part of the shoulder a kart can use
-            return True
+        if d < s['shoulder'] - .25 - KART - .25:       # a footprint must reach a quarter metre into the part of the shoulder a kart can use
+            covering.append((d, ry))
+    levels = []
+    for d, ry in sorted(covering):
+        if all(abs(ry - other) >= 1.2 for other in levels):
+            levels.append(ry)
+    if any(ylo <= ry + 1.7 and yhi >= ry for ry in levels):
+        return True
     for r in track.get('shortcuts', []):
         for a, b in zip(r['points'], r['points'][1:]):
             if a.get('air'):

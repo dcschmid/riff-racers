@@ -50,12 +50,13 @@ def _seal(pts, track, gap, closed_at):
     return pieces
 
 
-def mouth_walls(track, pit=False):
-    """Seal pieces of the shortcut openings, and of the pit lane openings when `pit` (a track opts in: Razorline Riot's frozen data must not change)."""
+def mouth_walls(track, pit=False, kinds=('corridor',)):
+    """Seal pieces of the shortcut openings (the routes of the given `kinds`: a bridge deck is as narrow as a corridor and leaves the same pocket), and of the pit lane openings when `pit` (a track opts
+    in: Razorline Riot's frozen data must not change)."""
     pts = track['points']
     pieces = []
     for route in track.get('shortcuts', []):
-        if route.get('kind') != 'corridor':
+        if route.get('kind') not in kinds:
             continue
         keep_clear = route['width'] / 2 + OVERLAP
         for gap in route.get('openings', []):
@@ -72,3 +73,40 @@ def _piece(p, dx, dz, yaw, off, length, t0, t1):
     cx = p['x'] + dx * tm + math.cos(yaw) * off
     cz = p['z'] + dz * tm - math.sin(yaw) * off
     return (cx, .65, cz, .5, 1.5, (t1 - t0) * length + .3, yaw, 0)
+
+
+def _ends(piece):
+    x, _y, z, _w, _h, length, yaw, _pitch = piece
+    return [(x - math.sin(yaw) * length / 2, z - math.cos(yaw) * length / 2), (x + math.sin(yaw) * length / 2, z + math.cos(yaw) * length / 2)]
+
+
+def _box_distance(point, piece):
+    """Plan distance from a point to the footprint of a wall piece (0 inside it)."""
+    x, _y, z, w, _h, length, yaw, _pitch = piece
+    dx, dz = point[0] - x, point[1] - z
+    lx = dx * math.cos(yaw) - dz * math.sin(yaw)
+    lz = dx * math.sin(yaw) + dz * math.cos(yaw)
+    return math.hypot(max(abs(lx) - w / 2, 0.0), max(abs(lz) - length / 2, 0.0))
+
+
+def mouth_connectors(track, pieces, reach=4.0, touch=.6):
+    """Short pieces that close the seam between a seal piece and the barrier beside it. The barrier ends at the node where an opening starts and the seal begins on the segment after it; on the
+    outside of a bend the two do not meet (each follows the normal of its own segment: 2.4 m apart at a 14 degree bend, 3 m at the tight S of the Maintenance Tunnel), and a kart that slid along
+    the barrier drove through the seam. An end of a seal piece that touches nothing within `touch` metres (another seal, the barrier, a corridor wall, a pit wall) gets a piece to the nearest end of the
+    main barrier or of a pit wall within `reach` metres."""
+    from track_geometry import geometry, pit_walls, route_walls
+    barrier = geometry(track)[1] + pit_walls(track)
+    walls = barrier + route_walls(track)
+    out = []
+    for k, piece in enumerate(pieces):
+        others = walls + pieces[:k] + pieces[k + 1:]
+        for end in _ends(piece):
+            if min(_box_distance(end, o) for o in others) <= touch:
+                continue
+            candidates = [(math.hypot(e[0] - end[0], e[1] - end[1]), e) for b in barrier for e in _ends(b)]
+            gap, partner = min(candidates)
+            if gap > reach:
+                continue
+            yaw = math.atan2(partner[0] - end[0], partner[1] - end[1])
+            out.append(((end[0] + partner[0]) / 2, .65, (end[1] + partner[1]) / 2, .5, 1.5, gap + .3, yaw, 0))
+    return out

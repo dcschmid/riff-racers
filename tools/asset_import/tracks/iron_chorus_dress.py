@@ -8,9 +8,10 @@ import random
 from layout_features import at
 from layout_props import SIZE, face_yaw, turn_at
 from layout_life import entry
-from track_geometry import main_distance
+from track_geometry import main_distance, pit_clearance
 from track_mouths import mouth_walls
 from tracks.iron_chorus_dress_pit import dress_pit, pit_light_pools
+from tracks import iron_chorus_hazards as traps
 
 SIZE.update({
     'amp-wall-a': (16.0, 7.0), 'amp-wall-b': (16.0, 7.0), 'amp-wall-c': (8.0, 6.0), 'amp-rack-tower': (3.4, 2.8),
@@ -87,12 +88,34 @@ def chevron(side):
     return 'chevron-board-l' if side < 0 else 'chevron-board-r'
 
 
-def fire_tower(P, base, node, lateral, k=1.0, **kw):
+def near_pit(P, node, lateral, margin):
+    """True when the spot at `lateral` from `node` lies within `margin` metres of the service lane footprint (lane plus apron): the pocket, the garages and the yard belong to the pit dressing."""
+    x, z, _ = at(P.nodes, node, 0, lateral)
+    return pit_clearance(P.track, x, z) < margin
+
+
+def moving(P, base, asset, node, lateral, animation, face='road', y=0.0, extra_yaw=0.0, **extra):
+    """A prop that moves (a life entry) instead of a static landmark: placed with the clearance rules of Placer.put, so it still respects every other prop and the road. Returns the entry id or None."""
+    x, z, heading = at(P.nodes, node, 0, lateral)
+    yaw = face_yaw(heading, lateral, face) + extra_yaw
+    w, d = SIZE.get(asset, (3, 3))
+    radius = math.hypot(w, d) / 2 * .75
+    if not P.free(x, z, radius, False, min(w, d) / 2):
+        P.skipped += 1
+        P.skips[base] = P.skips.get(base, 0) + 1
+        return None
+    ident = P.name(base)
+    P.moving.append((ident, asset, x, round(y + (P.node_y(node) if P.elev else 0), 3), z, yaw, animation, extra))
+    P.occupied.append((x, z, radius + animation.get('amplitude', 0) * 1.1))
+    return ident
+
+
+def fire_tower(P, base, node, lateral, k=1.0, core=True, **kw):
     """Burner tower with its animated flame: every flame on the circuit stands on a visible emitter."""
     item = P.at_node(base, 'flame-brazier-tower', node, lateral, face='road', scale=[k, k, k] if k != 1.0 else None, **kw)
     if item:
         pos = item['position']
-        P.flames.append((pos['x'], pos['y'] + FIRE_TOP*k, pos['z'], k))
+        P.flames.append((pos['x'], pos['y'] + FIRE_TOP*k, pos['z'], k, core))
     return item
 
 
@@ -162,10 +185,15 @@ def chord_frame(route, u):
             math.atan2(b['x'] - a['x'], b['z'] - a['z']))
 
 
+def forge_presses(track):
+    """The Steelworks presses (a C-frame, a ram and a lamp each); the stage pyro and the canyon lifts bring their own hardware (iron_chorus_hazards.py)."""
+    return [h for h in track['timed_hazards'] if h['id'].startswith('forge_press')]
+
+
 def press_hardware(P, track, nodes):
     """C-frame, animated plunger and telegraph lamp for every forge press (visuals share the hazard clock)."""
     out = []
-    for h in track['timed_hazards']:
+    for h in forge_presses(track):
         wall = P.edge(h['node']) - .25
         y = round(P.node_y(h['node']), 3) if P.elev else 0
         lateral = h['side']*(wall - h['reach']/2.0)
@@ -244,6 +272,8 @@ def infield(P, track, rng):
         d = main_distance(track, x, z)
         if d < 60 or d > 150 or any(math.hypot(x - tx, z - tz) < 55 for tx, tz in mids + placed):
             continue
+        if any(math.hypot(x - mx, z - mz) < 62 for _, _, mx, _, mz, *_ in P.moving):         # a mesa (30 m of radius) stays clear of a gantry that rolls on its rails
+            continue
         if math.hypot(x - STAGE[0], z - STAGE[1]) < 120 or math.hypot(x - FERRIS[0], z - FERRIS[1]) < 50:
             continue
         mids.append((x, z))
@@ -282,6 +312,7 @@ MONOLITH_AFTER = 9             # nodes past the headstock: the S-bend where the 
 MONOLITH_GAP = 14.0             # metres from the barrier line to the edge of the plinth (25 m across at scale 1)
 MONOLITH_SCALE = 1.5            # the model is 47 m tall: at 1.5 it stands 71 m above the infield, clear of the mesas behind it
 MONOLITH_TORCH = 1.5            # scale of the four flame towers around the plinth
+TORCH_CLEAR = 14.0              # metres from the road edge (plan) to the centre of a flame tower: the 4 m shoulder, the barrier and half the 5.1 m base, with room to spare
 
 
 def guitar_monolith(P, ctx):
@@ -290,15 +321,22 @@ def guitar_monolith(P, ctx):
     guitar; its front faces the neck. Four flame towers stand at the corners of the plinth."""
     m, nodes = ctx.marks, ctx.nodes
     node = m['headstock'] + MONOLITH_AFTER
-    x, z, _ = at(nodes, node, 0, P.edge(node) + MONOLITH_GAP + 12.5*MONOLITH_SCALE)
     tx, tz, _ = at(nodes, m['neck_start'] + 10, 0, 0)
-    yaw = math.atan2(tx - x, tz - z)
+    corners = ((-15.5, 15.5), (15.5, 15.5), (-15.5, -15.5), (15.5, -15.5))
+    # The plinth moves out from the road until all four flame towers (15.6 m tall, 5.1 m across) stand clear of every road surface in plan: at the original 14 m gap the nearest one stood
+    # on the ground under the edge of the neck's descent, 4.6 m from the asphalt, and rose through the barrier of the deck 11 m above it.
+    for gap in range(int(MONOLITH_GAP), int(MONOLITH_GAP) + 25):
+        x, z, _ = at(nodes, node, 0, P.edge(node) + gap + 12.5*MONOLITH_SCALE)
+        yaw = math.atan2(tx - x, tz - z)
+        c, s = math.cos(yaw), math.sin(yaw)
+        spots = [(x + lx*MONOLITH_SCALE*c + lz*MONOLITH_SCALE*s, z - lx*MONOLITH_SCALE*s + lz*MONOLITH_SCALE*c) for lx, lz in corners]
+        if all(main_distance(P.track, wx, wz) >= TORCH_CLEAR for wx, wz in spots):
+            break
+    else:
+        raise RuntimeError('guitar monolith: no gap puts its flame towers clear of the road at node %d' % node)
     if not P.put('guitar_monolith', 'guitar-monolith', x, z, yaw, scale=[MONOLITH_SCALE]*3):
         raise RuntimeError('guitar monolith has no room at node %d' % node)
-    c, s = math.cos(yaw), math.sin(yaw)
-    for lx, lz in ((-15.5, 15.5), (15.5, 15.5), (-15.5, -15.5), (15.5, -15.5)):
-        lx, lz = lx*MONOLITH_SCALE, lz*MONOLITH_SCALE
-        wx, wz = x + lx*c + lz*s, z - lx*s + lz*c
+    for wx, wz in spots:
         if P.put('monolith_torch', 'flame-brazier-tower', wx, wz, yaw, scale=[MONOLITH_TORCH]*3, spans=True):
             P.flames.append((wx, FIRE_TOP*MONOLITH_TORCH, wz, MONOLITH_TORCH))
             P.occupied.append((wx, wz, 4.0))
@@ -309,7 +347,9 @@ def dress(P, ctx):
     rng = random.Random(1977)
     var = random.Random(1987)                          # tower variation only, so no other rule's random draws move
     P.hardware = press_hardware(P, track, nodes)
+    P.hazard_life = traps.dress_hazards(P, ctx, [h for h in track['timed_hazards'] if not h['id'].startswith('forge_press')])      # before the filler rules: the gas racks and hydraulic units claim their ground
     P.flames = []                                        # (x, y, z, scale) animated flame emitters
+    P.moving = []                                        # (id, asset, x, y, z, yaw, animation, extra) props that move instead of standing as landmarks
     # --- landmarks first so every filler rule respects them
     k = STAGE_SCALE
     P.put('main_stage', 'main-stage-titan', STAGE[0], STAGE[1], math.pi, scale=[k, k, k], spans=True)
@@ -346,10 +386,14 @@ def dress(P, ctx):
             P.at_node('arena_mast', 'light-mast', node, side*(P.edge(node) + 6.5 + 14.5 + 4.2), face='road')
     for k, node in enumerate(straight_nodes(ctx, 44, 2)):
         for side in (-1, 1):
+            if near_pit(P, node, side*(P.edge(node) + 6.5 + 14.5 + 9.0), 15.0):        # the garages and the yard of the service lane stand there: a speaker tower would stand inside a bay
+                continue
             P.at_node('arena_tower', ['speaker-tower-giant-c', 'speaker-tower-giant-b'][k % 2], node, side*(P.edge(node) + 6.5 + 14.5 + 9.0), face='road')
     for k, node in enumerate(straight_nodes(ctx, 24, 6)):
         for side in (-1, 1):
-            fire_tower(P, 'arena_torch', node, side*(P.edge(node) + 3.8))
+            if near_pit(P, node, side*(P.edge(node) + 3.8), 11.0):                      # the pit wall pocket between the racing barrier and the lane has its own platforms and masts
+                continue
+            fire_tower(P, 'arena_torch', node, side*(P.edge(node) + 3.8), core=(k + (side > 0)) % 2 == 0)        # the lighter core inside the flame on every second tower: the budget of model components goes to the motion that matters
     for k, node in enumerate(straight_nodes(ctx, 24, 4, shift=12.0)):
         for side in (-1, 1):
             P.at_node('arena_banner', ['metal-banner-c', 'metal-banner-d'][(k + (side > 0)) % 2], node, side*(P.edge(node) + 2.6), face='road')
@@ -360,12 +404,12 @@ def dress(P, ctx):
         for sx in (-1, 1):
             gx, gz, _ = at(nodes, node, 0, sx*17.0)
             P.occupied.append((gx, gz, 6.5))
-    canyon_walls(P, ctx, lo + 1, hi - 1, random.Random(4711))
-    cut = next(r for r in track['shortcuts'] if r['id'] == 'amp_cut')
-    for entry_node in (m['cut_a_entry'], m['cut_entry']):             # SHORTCUT boards on the outside of the fork, facing oncoming karts
+    for entry_node in (m['cut_a_entry'], m['cut_entry']):             # SHORTCUT boards on the outside of the fork, facing oncoming karts: placed before the filler walls, so a wall never takes their spot
         for back in (3, 7):
             node = ctx.node_before(entry_node, back*4.8)
             P.at_node('shortcut_board', 'shortcut-board', node, (P.edge(node) + 3.4), face='back')
+    canyon_walls(P, ctx, lo + 1, hi - 1, random.Random(4711))
+    cut = next(r for r in track['shortcuts'] if r['id'] == 'amp_cut')
     for side in (-1, 1):
         for k, u in enumerate((.34, .50, .66, .82)):
             x, z, y, heading = route_frame(cut, u)
@@ -413,7 +457,7 @@ def dress(P, ctx):
     lo, hi = ctx.zone('forge')
     lo_f, hi_f = lo, hi
     P.gears = []
-    press_nodes = [h['node'] for h in track['timed_hazards']]
+    press_nodes = [h['node'] for h in forge_presses(track)]
     # Industrial set pieces first (the continuous walls and furnaces yield to them): pipe racks span the road on straights,
     # silo clusters, the molten-metal ladle crane and slag conveyors stand behind the barrier line on alternating sides.
     bridge_nodes = [ctx.node_before(m['twist_start'], 8), ctx.node_before(m['press_b'], 8)]
@@ -428,6 +472,8 @@ def dress(P, ctx):
         if any(abs(node - bn) <= 1 for bn in bridge_nodes):
             continue
         asset, lat = [('forge-silo', 22.0), ('forge-ladle', 24.0), ('forge-conveyor', 18.0), ('forge-silo', 22.0)][k % 4]
+        if asset == 'forge-ladle' and moving(P, 'forge_set', asset, node, side*(P.edge(node) + lat), dict(type='oscillate', axis='z', local_axis=True, amplitude=3.5, speed=.035, phase=.55)):
+            continue                                              # the ladle gantry rolls along its rails
         P.at_node('forge_set', asset, node, side*(P.edge(node) + lat), face='road')
     wall_skip = [(bn - 3, bn + 3) for bn in bridge_nodes]
     for si, side in enumerate((-1, 1)):
@@ -448,7 +494,9 @@ def dress(P, ctx):
         if item:
             chimneys.append(item)
     crane_node = ctx.node_after(m['twist_start'], 16)
-    P.at_node('forge_crane', 'forge-crane', crane_node, P.outside(crane_node)*(P.edge(crane_node) + 52.0), face='road')
+    # The gantry crane travels on its rails (across its span, 12 m over 50 s): a far background motion that costs one model component.
+    if not moving(P, 'forge_crane', 'forge-crane', crane_node, P.outside(crane_node)*(P.edge(crane_node) + 52.0), dict(type='oscillate', axis='z', local_axis=True, amplitude=6.0, speed=.02, phase=.1)):
+        P.at_node('forge_crane', 'forge-crane', crane_node, P.outside(crane_node)*(P.edge(crane_node) + 52.0), face='road')
     P.lavas = []
     for k, node in enumerate(along(ctx, lo + 10, hi - 4, 26)):
         item = P.at_node('lava', 'lava-pool', node, (-1 if k % 2 else 1)*(P.edge(node) + 40.0), face='road', spans=True)
@@ -520,7 +568,7 @@ def dress(P, ctx):
     wall_seq(P, ctx, 'landing_stand', lite, ramp + 12, m['landing_end'] + 10, 6.5, ground=True)
     for node in along(ctx, lo + 2, ramp - 12, 16):
         for side in (-1, 1):
-            fire_tower(P, 'jump_torch', node, side*(P.edge(node) + 3.8), 1.2)
+            fire_tower(P, 'jump_torch', node, side*(P.edge(node) + 3.8), 1.2, core=(node // 16 + (side > 0)) % 2 == 0)
     for node in along(ctx, m['landing_end'] + 4, hi - 2, 22):
         for side in (-1, 1):
             P.at_node('jump_tower', 'speaker-tower-giant-b', node, side*(P.edge(node) + 8.0), face='road', ground=True, **vary(var))
@@ -530,7 +578,7 @@ def dress(P, ctx):
         side = P.outside(node)
         P.at_node('finale_chevron', chevron(side), node, side*(P.edge(node) + 2.2), face='road')
     for node in along(ctx, lo + 4, hi - 2, 16):
-        fire_tower(P, 'finale_torch', node, P.outside(node)*(P.edge(node) + 3.8), 1.2)
+        fire_tower(P, 'finale_torch', node, P.outside(node)*(P.edge(node) + 3.8), 1.2, core=(node // 16) % 2 == 0)
         P.at_node('finale_banner', ['metal-banner-c', 'metal-banner-d'][(node // 16) % 2], node, -P.outside(node)*(P.edge(node) + 3.8), face='road')
     wall_seq(P, ctx, 'finale_stand', lite, lo + 3, hi - 1, 6.5)
     for k, node in enumerate(along(ctx, lo + 4, hi, 30)):
@@ -561,15 +609,18 @@ def light_pools(P, ctx):
              pool(m['arena_mid'], -2, 0, 5.0, [1, .52, .20], 18, 2.8, 3.0, .45, .3),
              pool(m['ramp'], 0, 0, 5.0, [1, .55, .2], 16, 2.4, 2.6, .4, .3),
              pool(m['jump_end'] + 6, 0, 0, 5.0, [.34, .72, 1], 14, 1.25, 2.0, .3, .3)]      # blue accent, kept below the white-out threshold of the lane markings
-    for h in P.track['timed_hazards'][::2]:
+    for h in forge_presses(P.track)[::2]:
         pools.append(pool(h['node'], -4, 0, 5.0, [1, .45, .12], 13, 2.3, 2.3, .4, .3))
+    for h in P.track['timed_hazards']:
+        if h['id'].startswith('stage_jet'):                                    # the pyro lights the sweep: a warm accent over each nozzle plate
+            pools.append(pool(h['node'], 0, h['side']*(P.edge(h['node']) - .25 - h['reach']/2), 5.5, [1, .50, .18], 12, 2.4, 2.2, .45, .35))
     pools.append(pool(ctx.node_after(m['cut_entry'], 40), 0, 0, 5.0, [1, .62, .22], 14, 2.2, 2.0, .3, .2))
     return pools + pit_light_pools(P, ctx)
 
 
 def life(P, ctx):
     nodes = ctx.nodes
-    out = list(P.hardware)
+    out = list(P.hardware) + list(P.hazard_life)
     for k, (x, y, z, s, *rest) in enumerate(P.flames):
         # Layered flame: the outer tongues flicker (stretch/thin, music-deepened), the lighter core inside swirls on its own clock.
         out.append(entry(f'flame_{k}', 'flame-big', x, round(y, 3), z, round(k*.9, 3), scale=round(s, 3),
@@ -599,6 +650,8 @@ def life(P, ctx):
         p = item['position']
         out.append(entry(f'forge_gear_{k}', 'forge-gear', p['x'], p['y'], p['z'], item['yaw'],
                          environment_animation=dict(type='rotate', axis='z', speed=(.32 if k % 2 else -.28), music_gain=.2)))
+    for ident, asset, x, y, z, yaw, animation, extra in P.moving:
+        out.append(entry(ident, asset, x, y, z, yaw, environment_animation=animation, **extra))
     fx, fy, fz, fyaw = P.ferris
     out.append(entry('ferris_wheel', 'ferris-wheel', fx, fy, fz, fyaw, environment_animation=dict(type='rotate', axis='z', speed=.07)))
     g = P.track['ground']

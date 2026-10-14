@@ -288,6 +288,42 @@
   "factory": "env_razor_press_head",
   "track": "razorline_riot"
  },
+ "razor-beacon": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-beacon.glb",
+  "factory": "env_razor_beacon",
+  "track": "razorline_riot"
+ },
+ "riot-flag-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/riot-banner-a.glb",
+  "factory": "env_riot_flag_a",
+  "track": "razorline_riot"
+ },
+ "riot-flag-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/riot-banner-b.glb",
+  "factory": "env_riot_flag_b",
+  "track": "razorline_riot"
+ },
+ "riot-far-crane": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-far-crane.glb",
+  "factory": "env_riot_far_crane",
+  "track": "razorline_riot"
+ },
+ "riot-pit-crew-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/pit-crew-a.glb",
+  "factory": "env_riot_pit_crew_a",
+  "track": "razorline_riot"
+ },
+ "riot-pit-crew-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/pit-crew-b.glb",
+  "factory": "env_riot_pit_crew_b",
+  "track": "razorline_riot"
+ },
  "riot-fan-rotor": {
   "category": "environment",
   "model": "assets/processed/metal/riot-fan-rotor.glb",
@@ -342,6 +378,18 @@
   "category": "environment",
   "model": "assets/processed/metal/crowd-cath-b.glb",
   "factory": "env_crowd_cath_b",
+  "track": "cathedral_of_ash"
+ },
+ "crowd-cath-stand-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-cath-stand-a.glb",
+  "factory": "env_crowd_cath_stand_a",
+  "track": "cathedral_of_ash"
+ },
+ "crowd-cath-stand-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/crowd-cath-stand-b.glb",
+  "factory": "env_crowd_cath_stand_b",
   "track": "cathedral_of_ash"
  },
  "crowd-tf-a": {
@@ -534,6 +582,48 @@
   "category": "environment",
   "model": "assets/processed/metal/tf-pit-crew-b.glb",
   "factory": "env_tf_pit_crew_b",
+  "track": "machine_reign"
+ },
+ "iron-lift-barrier": {
+  "category": "environment",
+  "model": "assets/processed/metal/iron-lift-barrier.glb",
+  "factory": "env_iron_lift_barrier",
+  "track": "iron_chorus"
+ },
+ "iron-beacon": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-beacon.glb",
+  "factory": "env_iron_beacon",
+  "track": "iron_chorus"
+ },
+ "forge-crane": {
+  "category": "environment",
+  "model": "assets/processed/metal/forge-crane.glb",
+  "factory": "env_forge_crane",
+  "track": "iron_chorus"
+ },
+ "forge-ladle": {
+  "category": "environment",
+  "model": "assets/processed/metal/forge-ladle.glb",
+  "factory": "env_forge_ladle",
+  "track": "iron_chorus"
+ },
+ "pit-crew-a": {
+  "category": "environment",
+  "model": "assets/processed/metal/pit-crew-a.glb",
+  "factory": "env_pit_crew_a",
+  "track": "iron_chorus"
+ },
+ "pit-crew-b": {
+  "category": "environment",
+  "model": "assets/processed/metal/pit-crew-b.glb",
+  "factory": "env_pit_crew_b",
+  "track": "iron_chorus"
+ },
+ "tf-cable-car": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-cable-car.glb",
+  "factory": "env_tf_cable_car",
   "track": "machine_reign"
  }
 }

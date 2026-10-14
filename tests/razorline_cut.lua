@@ -110,7 +110,7 @@ for _,e in ipairs({-.12,.12}) do
 end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
-check(route.confirm_gate==3,'the Catwalk Cut confirms its entry at the third route gate')
+check(route.confirm_gate==4,'the Catwalk Cut confirms its entry at the fourth route gate')
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -154,10 +154,11 @@ for _,lane in ipairs({-5,-3,-1,0,1,3,4.5}) do
     check(r.enter==0 and r.failed==0 and r.complete==0,'a kart on the safe loop (lane '..lane..' m) never enters, fails or completes the route (enter '..r.enter..', failed '..r.failed..')')
     check(r.passed_after>r.passed,'the safe loop (lane '..lane..' m) credits the gate after the fork')
 end
--- The road is 13 m wide at the fork (lane +-6.5 m): a kart that hugs the inner edge (lane 5 m and beyond) drives along the deck's axis for its first 14 m and does enter.
+-- The road is 13 m wide at the fork (lane +-6.5 m): a kart that hugs the inner edge of the loop (lane 5 m) shares the first metres of the deck's footprint, but the loop curves away from the chord and
+-- the kart is 8 m off the deck by the confirm gate (the second kink, 22 m along it): it never enters. Only a kart that follows the route enters (the speed trials above count exactly one entry).
 do
     local r=loop_run(5,20)
-    check(r.enter==1,'a kart that follows the deck footprint through the first 14 m enters the route once ('..r.enter..')')
+    check(r.enter==0 and r.failed==0,'a kart that hugs the inner edge of the loop leaves the deck footprint before the confirm gate and never enters ('..r.enter..')')
 end
 -- No checkpoint credit from the route (the gates stay mandatory), recovery included.
 local r=trial({speed=22})

@@ -24,9 +24,11 @@ SIZE = {
     'cath-ground-plate-a': (28, 28), 'cath-ground-plate-b': (28, 28),
     'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
     'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
+    'cath-pit-cart': (1.1, .7), 'cath-pit-tyres': (1.7, 1.0), 'cath-pit-display': (1.6, .5),
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-nave'
+FLARE_RADIUS, FLARE_GAIN = 34.0, 2.0         # a flame within this many metres of the kart flares up as it passes (life.lua: `cheer`)
 
 
 def walk(ctx, node, meters):
@@ -98,7 +100,7 @@ def dress(P, ctx):
     from tracks import cathedral_dress_ground as ground
     ground.plates(P, ctx)
     P.hardware += (life_dress.jump_gates(P, ctx) + life_dress.lanterns(P, ctx, P.track['timed_hazards']) + life_dress.bats(P) + life_dress.smoke(P, ctx)
-                   + life_dress.pit_crew(P) + life_dress.water(P))      # last: the water and the crew leave the baked landmarks
+                   + life_dress.stand_crowds(P) + life_dress.pit_crew(P) + life_dress.water(P))      # last: the water and the crew leave the baked landmarks
     return P
 
 
@@ -108,7 +110,7 @@ def life(P, ctx):
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
-                                                    phase=round((k % 7) * .137, 3))))
+                                                    phase=round((k % 7) * .137, 3), cheer=FLARE_RADIUS, cheer_gain=FLARE_GAIN)))
     return out
 
 

@@ -1,6 +1,8 @@
 """THE THREE SET PIECES: the BROKEN BRIDGE (side trusses on the intact deck, two broken ends, piers, a lava lake in the gorge), THE HAMMER (the RISK / SAFE gantry before the twin ramps and the
 trestles under the plateau) and the MAINTENANCE TUNNEL (the entrance portal and the roofed gallery of segments). Everything is placed from the chord frames of the routes."""
 import math
+from layout_features import at
+from layout_props import face_yaw
 from track_geometry import main_distance
 from tracks import machine_reign_cuts as cuts
 from tracks.machine_reign_dress import stations
@@ -57,6 +59,49 @@ def hammer(P, ctx):
             P.at_node('trestle', 'tf-trestle', node, 0, along=along, face='forward', ground=True, spans=True, scale=[1.0, (y - .5) / 10.74, 1.0])
     P.at_node('hammer_beacon', 'tf-beacon', r, -P.edge(r) + .6, along=-8.0, face='road', spans=True)
     P.at_node('hammer_beacon', 'tf-beacon', r, P.edge(r) - .6, along=-8.0, face='road', spans=True)
+    loading_docks(P, ctx, r)
+
+
+DOCK_FRONT = 4.3               # metres from the origin of tf-loading-dock to its front edge (measured from the GLB: +Z is the front)
+DOCK_GAP = 1.8                 # the front edge of the dock stands this far beyond the barrier line
+DOCK_DEPTH = 6.6
+TRESTLE_REACH = 10.74          # height of tf-trestle at scale 1
+
+
+def loading_docks(P, ctx, r):
+    """Why the twin ramps are there: they are the loading ramps of an old transport yard. A raised steel dock with roller doors stands beside them on each side of the road, its deck at the height of the
+    ramp lips, so the two steel bodies read as the ramps that trucks used to reach it. The Hammer plateau is a viaduct 12 m above the ground: each dock stands on two trestles (`tf-trestle`, rotated
+    to run along the road and shortened to the dock's length) that reach down to the ground. Beyond the barrier, so nothing here has a collider."""
+    y = P.node_y(r)
+    for side in (-1, 1):
+        lateral = side * (P.edge(r) + DOCK_GAP + DOCK_FRONT)
+        x, z, heading = at(ctx.nodes, r, 2.0, lateral)
+        item = P.put('loading_dock', 'tf-loading-dock', x, z, face_yaw(heading, side, 'road'), y - .5, spans=True)
+        if item is None:
+            continue
+        P.occupied.append((x, z, 16.0))
+        for along in (-4.5, 8.5):
+            P.at_node('dock_trestle', 'tf-trestle', r, side * (P.edge(r) + DOCK_GAP + DOCK_DEPTH / 2 - 1.2), along=along, face='road', ground=True, spans=True,
+                      scale=[.75, (y - .5) / TRESTLE_REACH, 1.0])
+
+
+def seal_mouths(P, ctx):
+    """Close the pocket beside every shortcut mouth, every merge and the pit lane's mouth and tail. An opening removes whole barrier segments, so between the end of the main barrier and the corridor's own
+    side wall (or the pit wall, or the narrow bridge deck) a free pocket of 2-4 m remains, and a kart that bounced along the barrier into it left the plateau (the destructive collision probe of 2026-10-14
+    drove one off the Furnace Cut's mouth). The seals are barrier landmarks with a collision box, exactly where the removed barrier lies outside the corridor, the deck or the lane (`track_mouths`)."""
+    from track_mouths import mouth_walls, mouth_connectors
+    P.pit = True                              # the seals at the pit lane's mouth and tail stand right beside its reserved footprint on purpose
+    try:
+        nodes = ctx.nodes
+        seals = mouth_walls(P.track, True, ('corridor', 'bridge'))
+        # the seam between a seal and the barrier beside it is closed too: on the outside of a bend the two do not meet (2.4-3 m), and a kart that slid along the barrier drove through it
+        for base, pieces in (('mouth_wall', seals), ('mouth_link', mouth_connectors(P.track, seals))):
+            for x, _y, z, _w, _h, length, yaw, _pitch in pieces:
+                node = min(range(len(nodes)), key=lambda i: (nodes[i]['x'] - x) ** 2 + (nodes[i]['z'] - z) ** 2)
+                P.put(base, 'tf-barrier-a', x, z, yaw, nodes[node].get('y', 0.0), scale=[1.0, 1.0, round(length / 4.5, 3)], spans=True,
+                      boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+    finally:
+        P.pit = False
 
 
 def tunnel(P, ctx):

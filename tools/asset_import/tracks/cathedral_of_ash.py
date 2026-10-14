@@ -184,13 +184,13 @@ def features(ctx):
                         'gallery_mid': (m['gallery_entry'] + m['gallery_exit']) // 2, 'tower_top': m['tower_gallery'], 'apse_top': m['apse_end'] - 30},
         palette=dict(asphalt=[.27, .28, .36], curb_a=[.60, .56, .68], curb_b=[.26, .26, .36], ground=[.13, .13, .17],
                      deck=[.17, .17, .24], dash=[.78, .70, .52], pier=[.30, .29, .36], fascia=[.15, .14, .21],
-                     # route deck / ramp surfaces: weathered stone with warm gold edges and a pale centre mark
+                     # route deck / ramp surfaces: weathered stone with warm gold edges and a pale centre mark (the ramp deck is the stone of the road, so a ramp grows out of the paving instead of lying on it as a dark plank)
                      bridge_deck=[.20, .20, .28], bridge_edge=[1.0, .60, .24], bridge_center=[.82, .72, .52], bridge_post=[.30, .29, .36],
-                     ramp_deck=[.16, .17, .25], ramp_edge=[1.0, .62, .26], ramp_mark=[.90, .80, .56],
+                     ramp_deck=[.25, .255, .335], ramp_edge=[.78, .55, .26], ramp_mark=[.80, .74, .58],
                      # the pit lane floor: darker service stone, warm flagstone apron, gold edges, painted white / yellow lines
                      pit_apron=[.33, .30, .30], pit_edge=[1.0, .58, .22], pit_line=[.88, .88, .94], pit_box=[.95, .78, .34],
                      # masonry (tools/blender/circuit_masonry.py): routes, ramps, corridors, approaches and hazard fields are built in stone instead of neon and steel
-                     masonry=True, kerb_a=[.46, .45, .54], kerb_b=[.30, .30, .38], ramp_body=[.23, .23, .31], approach=[.335, .335, .415], approach_band=[.92, .74, .42],
+                     masonry=True, kerb_a=[.46, .45, .54], kerb_b=[.30, .30, .38], ramp_body=[.23, .23, .31], approach=[.335, .335, .415], approach_band=[.60, .46, .24],
                      corridor_floor=[.21, .21, .28], corridor_sill=[.40, .39, .47], corridor_seam=[.15, .15, .20], hazard_gold=[.86, .64, .20], hazard_field=[.07, .065, .09],
                      landing_platform=[.80, .58, .26], landing_chevron=[.95, .92, .80]))
 

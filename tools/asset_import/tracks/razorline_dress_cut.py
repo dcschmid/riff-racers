@@ -3,7 +3,8 @@
 From the fork: the SHORTCUT gate gantry, two climb modules, the ramp with the hydraulic trestles, THE GAP over a machinery pit (a walled
 bay with a slag channel, wrecked conveyors and a collapsed press) crossed by a crane gantry with hanging loads, the landing platform with
 its torn rim and the two descent modules. Everything is a Blender-modelled kit module (assets/blender/metal/razor-cut-*.blend) that sits
-on top of the generated route deck (the generic deck stays the physics surface; kit plates lie 4 cm above it).
+on top of the generated route deck (the generic deck stays the physics surface; kit plates lie 4 cm above it). Where the deck still lies on the road (the mouth, the last metres of
+the merge) there is no kit plate at all: the road is painted (circuit_masonry.fork_marks) and the deck starts where it leaves the asphalt.
 
 Orientation: the climb/landing/ramp modules are modelled with the travel direction as glTF +Z, so yaw = chord heading; the gate faces the
 oncoming racers (heading + pi) and the descent modules are the climb turned 180 degrees (their low end then points down the route). Collision: the pit walls only (decoration
@@ -14,7 +15,7 @@ from layout_props import SIZE
 from tracks import razorline_cut as cut
 
 SIZE.update({'razor-cut-gate': (12.5, 3.0), 'razor-cut-ramp': (5.3, 8.6), 'razor-cut-climb': (6.0, 11.2), 'razor-cut-landing': (6.0, 13.4),
-             'razor-cut-pit': (14.2, 24.1), 'razor-cut-crane': (21.0, 2.6), 'razor-cut-apron': (6.0, 10.0)})
+             'razor-cut-pit': (14.2, 24.1), 'razor-cut-crane': (21.0, 2.6)})
 LIFT = .04                  # kit plates sit this far above the generated deck (no z-fighting)
 GATE_SIDE = 11.5            # lateral offset of the gate mast: 6 m outside the road edge, beyond the barrier line and the mouth flare
 GATE_STRETCH = 1.35         # the gate arm is stretched (10.4 m x 1.35) so it reaches over the flared mouth from there
@@ -37,19 +38,8 @@ def dress_cut(P, ctx):
     for s in range(0, int(length) + 1, 8):
         x, z, _ = cut.frame(ctx, s)
         P.occupied.append((x, z, 13.0 if c['ramp'][0] - 2 <= s <= c['platform'][1] + 8 else 8.0))
-    # steel aprons cover the generated deck where it lies flat on the road (mouth, kinks, merge): modules of about 10 m, stretched to fit the stretch
-    pts = next(r for r in P.track['shortcuts'] if r['id'] == cut.ROUTE_ID)['points']
-    flush = [i for i in range(len(pts) - 1) if pts[i]['y'] < .01 and pts[i + 1]['y'] < .01]
-    for i in flush:
-        a, b = pts[i], pts[i + 1]
-        dx, dz = b['x'] - a['x'], b['z'] - a['z']
-        seg = math.hypot(dx, dz)
-        n = max(1, round(seg / 10.0))
-        wide = 9.4 / 6.0 if i == 0 else 1.0
-        for k in range(n):
-            u = (k + .5) / n
-            P.put('cut_apron', 'razor-cut-apron', a['x'] + dx * u, a['z'] + dz * u, math.atan2(dx, dz),
-                  scale=[round(wide, 3), 1.0, round((seg / n + .4) / 10.0, 3)], spans=True)
+    # No aprons: the generated deck (circuit_masonry.gallery: kerbs, glow lines, steel plate) is the floor where the route has left the road, and where it still lies on the asphalt the road is painted
+    # instead (circuit_masonry.fork_marks). The old kit plates lay on top of both and doubled every kerb.
     # entrance: the gate gantry stands outside the mouth flare, its arm reaches over the deck and turns its face to the oncoming racers
     put('cut_gate', 'razor-cut-gate', c['gate'], GATE_SIDE, yaw=heading + math.pi, scale=[GATE_STRETCH, 1.0, 1.0])
     # the climb: two modules (rise 1.5 m each, built 11 m long) squeezed to the stretch; origin = module centre at the deck height of its low end

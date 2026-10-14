@@ -4,7 +4,8 @@
   bats       a small flock circles the spire of the Bell Tower and the head of the guardian statue (one rotate entry each; thinned by the quality tier like the other deco)
   smoke      thin plumes rise from the burning ruins in the infields (the particle effect of fx.lua)
   water      the flooded yards and the reflecting pool breathe: a slow pulse of brightness, so the moon seems to move on them
-  crowd      the terraces are no longer all the same bob: some jump, some rock from side to side, the rest bob on the beat
+  crowd      the terraces are no longer all the same bob: some jump, some rock from side to side, the rest bob on the beat; the jumpers jump higher when a kart comes by (`cheer`)
+  stands     the grandstands of the start / finish straight carry their people as animated life entries (the structure stays baked); flames flare as a kart passes
   jump gates a ruined arch spans the plateau in front of both jumps (placed here, as it belongs to the approach)
 
 Everything is a life entry or a landmark placed from the lap (node frames, marks), never by hand.
@@ -105,6 +106,26 @@ def jump_gates(P, ctx):
     return out
 
 
+CHEER_RADIUS, CHEER_GAIN = 55.0, 1.6            # a kart this close makes a crowd jump higher (life.lua: `cheer`): full strength at the crowd, none at the radius
+STANDS = {'cath-stand-a.glb': 'crowd-cath-stand-a', 'cath-stand-b.glb': 'crowd-cath-stand-b'}
+
+
+def stand_crowds(P):
+    """The grandstands along the start / finish straight keep their stone structure as a baked landmark (`cath-stand-a/-b`); the people on the tiers are a life entry per stand
+    (`crowd-cath-stand-a/-b`, the same origin as the structure), so the stands jump to the beat like the terraces do, each at its own speed, height and phase, and harder
+    when a kart comes by. The entry sits one amplitude above the tier so the bob never sinks the feet into the steps."""
+    out = []
+    items = [i for i in P.items if i['asset'].rsplit('/', 1)[-1] in STANDS]
+    for k, item in enumerate(items):
+        p = item['position']
+        amplitude = (.06, .085, .07, .10, .065)[k % 5]
+        asset = STANDS[item['asset'].rsplit('/', 1)[-1]]
+        out.append(entry(f'stand_crowd_{k}', asset, p['x'], round(p['y'] + amplitude, 3), p['z'], item['yaw'],
+                         environment_animation=dict(type='oscillate', axis='y', speed=round(.82 + (k % 4) * .05, 3), bpm_sync=True, amplitude=amplitude, music_gain=1.8,
+                                                    phase=round((k * .371) % 1, 3), cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)))
+    return out
+
+
 def crowd_entries(P):
     """The crowd terraces of Placer.spot with three kinds of motion: jumping fans, fans that rock from side to side, and the bob on the beat of the earlier passes."""
     out = []
@@ -112,9 +133,9 @@ def crowd_entries(P):
         phase = round((k * .371) % 1, 3)
         kind = k % 3
         if kind == 0:
-            motion = dict(type='oscillate', axis='y', speed=round(.82 + (k % 5) * .04, 3), bpm_sync=True, amplitude=.075, music_gain=1.5, phase=phase)
+            motion = dict(type='oscillate', axis='y', speed=round(.82 + (k % 5) * .04, 3), bpm_sync=True, amplitude=.075, music_gain=1.5, phase=phase, cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
         elif kind == 1:
-            motion = dict(type='oscillate', axis='y', speed=round(.9 + (k % 4) * .05, 3), bpm_sync=True, amplitude=.17, music_gain=2.2, phase=phase)
+            motion = dict(type='oscillate', axis='y', speed=round(.9 + (k % 4) * .05, 3), bpm_sync=True, amplitude=.17, music_gain=2.2, phase=phase, cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
         else:
             motion = dict(type='sweep', axis='z', amplitude=round(.035 + (k % 3) * .01, 3), speed=round(.45 + (k % 4) * .06, 3), phase=phase)
         out.append(entry(ident, asset, x, y, z, yaw, environment_animation=motion))

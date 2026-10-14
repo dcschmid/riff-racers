@@ -5,7 +5,8 @@ M.types={rotate=true,pulse=true,blink=true,sweep=true}
 local function start(item)
     local a=item.native; local c=item.config.environment_animation
     local gain=1+(c.music_gain or 0)*a.energy
-    local speed=math.max(.001,(c.speed or 1)*(c.bpm_sync and a.bpm/60 or 1))
+    -- A negative `speed` turns a rotation the other way (counter-rotating gears); it used to clamp to .001 and the gear stood still.
+    local speed=math.max(.001,math.abs(c.speed or 1)*(c.bpm_sync and a.bpm/60 or 1))
     a.generation=(a.generation or 0)+1
     local generation=a.generation
     local function pingpong(low,high,duration)
@@ -24,7 +25,7 @@ local function start(item)
         a.target=item.id; a.property="euler."..axis
         local from=go.get(a.target,a.property)%360
         go.set(a.target,a.property,from)
-        go.animate(a.target,a.property,go.PLAYBACK_LOOP_FORWARD,from+360,go.EASING_LINEAR,math.pi*2/(speed*gain))
+        go.animate(a.target,a.property,go.PLAYBACK_LOOP_FORWARD,from+((c.speed or 1)<0 and -360 or 360),go.EASING_LINEAR,math.pi*2/(speed*gain))
     elseif c.type=="sweep" then
         a.target=item.id; a.property="euler."..axis
         local extent=(c.amplitude or .4)*gain*180/math.pi

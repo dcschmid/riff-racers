@@ -1,7 +1,7 @@
 {
   "c01_nave": {
-    "objects": 310,
-    "triangles": 42874
+    "objects": 317,
+    "triangles": 29322
   },
   "c02_nave": {
     "objects": 76,
@@ -72,8 +72,8 @@
     "triangles": 21833
   },
   "c19_final_nave": {
-    "objects": 367,
-    "triangles": 33584
+    "objects": 378,
+    "triangles": 25788
   },
   "ground": {
     "objects": 1,

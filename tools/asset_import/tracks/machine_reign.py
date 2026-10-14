@@ -180,7 +180,8 @@ def features(ctx):
                      ramp_body=[.17, .19, .24], ramp_safe=[.22, .58, 1.0], ramp_risk=[1.0, .26, .07], ramp_edge_normal=[.22, .58, 1.0], ramp_edge_risk=[1.0, .30, .08],
                      hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09],
                      # the pit lane floor: darker service concrete, grey apron, orange edges, painted white / yellow lines
-                     pit_apron=[.30, .31, .35], pit_edge=[1.0, .48, .14], pit_line=[.90, .91, .96], pit_box=[.96, .76, .26]))
+                     pit_apron=[.30, .31, .35], pit_edge=[1.0, .48, .14], pit_line=[.90, .91, .96], pit_box=[.96, .76, .26],
+                     pit_edge_smooth=True))        # opt-in: the orange edge of the pit lane follows the flare of the mouth and the merge instead of stepping (circuit_features.pit_lane)
 
 
 from tracks.machine_reign_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

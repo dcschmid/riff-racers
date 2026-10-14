@@ -6,7 +6,7 @@ sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 
 
 HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst')
-BURST_CUES = (None, 'steam', 'arc')
+BURST_CUES = (None, 'steam', 'arc', 'flame')
 ROUTE_KINDS = ('bridge', 'corridor', 'drop')
 PAD_KINDS = (None, 'boost', 'fire')
 MAX_GRADE = .12

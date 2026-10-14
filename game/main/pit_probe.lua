@@ -70,7 +70,17 @@ function M.new(session,spec)
         cfg.personalities={}
         for i=1,#session.karts do cfg.personalities[i]={speed=1.0,drift=false,routes={}} end
         session.ai_config=cfg
-        local base=(pit.ai_route.node-8-1)%n+1                  -- the AI pit line begins before the entry: the group is handed over there
+        -- The AI pit line begins before the entry: the group is handed over there, 8 nodes ahead of the route start. A track whose ramps have solid bodies (palette.masonry) and whose route start lies
+        -- within 16 nodes behind a ramp (the Speaker Jump of Iron Chorus: its landing deck is the approach of the pit lane) starts the group after the ramp, not inside its body.
+        local lead=8
+        if track.palette and track.palette.masonry then
+            for _,r in ipairs(track.ramps or {}) do
+                local behind=r.node and (pit.ai_route.node-r.node)%n or nil
+                if behind and behind>=0 and behind<=16 then lead=2 end
+            end
+        end
+        local base=(pit.ai_route.node-lead-1)%n+1
+        convoy.warmup=lead<8 and 2.0 or 0                        -- a group that had to start close behind the route start jostles for a moment: its contacts count from 2 s on
         for i=1,convoy.n do
             local node=(base-2*math.floor((i-1)/2)-1)%n+1
             gate=gates_before(track,node)
@@ -125,7 +135,7 @@ function M.new(session,spec)
     session.race.phase="racing"
     local p={convoy=convoy,spec=spec,o=o,mode=mode,line=line,speed=o.speed or 22,pace=o.pace or 1,time=0,credited={},gate_time={},walls=0,maxwall=0,recovery=0,
         laps0=d.laps,passed0=d.passed,next0=d.next_gate,min_speed=99}
-    events.on(session.bus,"significant_collision",function(data) if convoy and data.kind=="kart" and data.driver_id==1 then convoy.contacts=convoy.contacts+1 end end)
+    events.on(session.bus,"significant_collision",function(data) if convoy and data.kind=="kart" and data.driver_id==1 and p.time>=convoy.warmup then convoy.contacts=convoy.contacts+1 end end)
     events.on(session.bus,"wall_contact",function(data)
         if (data.driver_id==1 or convoy) and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1; p.maxwall=math.max(p.maxwall,data.impact_speed or 0) end
     end)

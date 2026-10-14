@@ -5685,19 +5685,19 @@
    0.36
   ],
   "ramp_deck": [
-   0.16,
-   0.17,
-   0.25
+   0.25,
+   0.255,
+   0.335
   ],
   "ramp_edge": [
-   1.0,
-   0.62,
+   0.78,
+   0.55,
    0.26
   ],
   "ramp_mark": [
-   0.9,
    0.8,
-   0.56
+   0.74,
+   0.58
   ],
   "pit_apron": [
    0.33,
@@ -5741,9 +5741,9 @@
    0.415
   ],
   "approach_band": [
-   0.92,
-   0.74,
-   0.42
+   0.6,
+   0.46,
+   0.24
   ],
   "corridor_floor": [
    0.21,
@@ -11846,6 +11846,186 @@
    "yaw": 1.5708
   },
   {
+   "id": "pit_bay_cart_1_1",
+   "asset": "assets/processed/metal/cath-pit-cart.glb",
+   "position": {
+    "x": -39.2,
+    "y": 0.1,
+    "z": -32.502
+   },
+   "yaw": 1.9208
+  },
+  {
+   "id": "pit_bay_tyres_1_1",
+   "asset": "assets/processed/metal/cath-pit-tyres.glb",
+   "position": {
+    "x": -40.0,
+    "y": 0.1,
+    "z": -37.402
+   },
+   "yaw": 1.3208
+  },
+  {
+   "id": "pit_bay_display_1_1",
+   "asset": "assets/processed/metal/cath-pit-display.glb",
+   "position": {
+    "x": -42.8,
+    "y": 0.1,
+    "z": -35.002
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_bay_cart_2_1",
+   "asset": "assets/processed/metal/cath-pit-cart.glb",
+   "position": {
+    "x": -39.2,
+    "y": 0.1,
+    "z": -27.502
+   },
+   "yaw": 1.2208
+  },
+  {
+   "id": "pit_bay_tyres_2_1",
+   "asset": "assets/processed/metal/cath-pit-tyres.glb",
+   "position": {
+    "x": -40.0,
+    "y": 0.1,
+    "z": -22.602
+   },
+   "yaw": 1.8208
+  },
+  {
+   "id": "pit_bay_display_2_1",
+   "asset": "assets/processed/metal/cath-pit-display.glb",
+   "position": {
+    "x": -42.8,
+    "y": 0.1,
+    "z": -25.002
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_bay_cart_3_1",
+   "asset": "assets/processed/metal/cath-pit-cart.glb",
+   "position": {
+    "x": -39.2,
+    "y": 0.1,
+    "z": -12.502
+   },
+   "yaw": 1.9208
+  },
+  {
+   "id": "pit_bay_tyres_3_1",
+   "asset": "assets/processed/metal/cath-pit-tyres.glb",
+   "position": {
+    "x": -40.0,
+    "y": 0.1,
+    "z": -17.402
+   },
+   "yaw": 1.3208
+  },
+  {
+   "id": "pit_bay_display_3_1",
+   "asset": "assets/processed/metal/cath-pit-display.glb",
+   "position": {
+    "x": -42.8,
+    "y": 0.1,
+    "z": -15.002
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_bay_cart_4_1",
+   "asset": "assets/processed/metal/cath-pit-cart.glb",
+   "position": {
+    "x": -39.2,
+    "y": 0.1,
+    "z": -7.502
+   },
+   "yaw": 1.2208
+  },
+  {
+   "id": "pit_bay_tyres_4_1",
+   "asset": "assets/processed/metal/cath-pit-tyres.glb",
+   "position": {
+    "x": -40.0,
+    "y": 0.1,
+    "z": -2.602
+   },
+   "yaw": 1.8208
+  },
+  {
+   "id": "pit_bay_display_4_1",
+   "asset": "assets/processed/metal/cath-pit-display.glb",
+   "position": {
+    "x": -42.8,
+    "y": 0.1,
+    "z": -5.002
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_bay_cart_5_1",
+   "asset": "assets/processed/metal/cath-pit-cart.glb",
+   "position": {
+    "x": -39.2,
+    "y": 0.1,
+    "z": 7.498
+   },
+   "yaw": 1.9208
+  },
+  {
+   "id": "pit_bay_tyres_5_1",
+   "asset": "assets/processed/metal/cath-pit-tyres.glb",
+   "position": {
+    "x": -40.0,
+    "y": 0.1,
+    "z": 2.598
+   },
+   "yaw": 1.3208
+  },
+  {
+   "id": "pit_bay_display_5_1",
+   "asset": "assets/processed/metal/cath-pit-display.glb",
+   "position": {
+    "x": -42.8,
+    "y": 0.1,
+    "z": 4.998
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_bay_cart_6_1",
+   "asset": "assets/processed/metal/cath-pit-cart.glb",
+   "position": {
+    "x": -39.2,
+    "y": 0.1,
+    "z": 12.498
+   },
+   "yaw": 1.2208
+  },
+  {
+   "id": "pit_bay_tyres_6_1",
+   "asset": "assets/processed/metal/cath-pit-tyres.glb",
+   "position": {
+    "x": -40.0,
+    "y": 0.1,
+    "z": 17.398
+   },
+   "yaw": 1.8208
+  },
+  {
+   "id": "pit_bay_display_6_1",
+   "asset": "assets/processed/metal/cath-pit-display.glb",
+   "position": {
+    "x": -42.8,
+    "y": 0.1,
+    "z": 14.998
+   },
+   "yaw": 1.5708
+  },
+  {
    "id": "pit_lamp_1_1",
    "asset": "assets/processed/metal/cath-pit-lamp.glb",
    "position": {
@@ -15887,13 +16067,16 @@
   "assets/processed/metal/cath-pit-bay-sign-4.glb",
   "assets/processed/metal/cath-pit-bay-sign-5.glb",
   "assets/processed/metal/cath-pit-bay-sign-6.glb",
+  "assets/processed/metal/cath-pit-cart.glb",
   "assets/processed/metal/cath-pit-crew-b.glb",
+  "assets/processed/metal/cath-pit-display.glb",
   "assets/processed/metal/cath-pit-gantry-entry.glb",
   "assets/processed/metal/cath-pit-gantry-exit.glb",
   "assets/processed/metal/cath-pit-lamp.glb",
   "assets/processed/metal/cath-pit-post.glb",
   "assets/processed/metal/cath-pit-sign-entry.glb",
   "assets/processed/metal/cath-pit-sign-lane.glb",
+  "assets/processed/metal/cath-pit-tyres.glb",
   "assets/processed/metal/cath-pit-wall-a.glb",
   "assets/processed/metal/cath-pit-wall-b.glb",
   "assets/processed/metal/cath-pit-wall-c.glb",

@@ -12,6 +12,7 @@ import math
 from layout_path import Path as Line
 from tracks import razorline_cut as cut
 from tracks import razorline_pit_data as pit_data
+from tracks import razorline_hazards as traps
 
 META = dict(id='razorline_riot', world_id='metal', laps=3, max_grid_size=12, width=14, shoulder=3)
 SECTIONS = {
@@ -128,7 +129,21 @@ def build(free):
     p.straight(42, 18, 24, section='pit')
     for node in p.nodes:                                              # the barrier line hugs the narrow sections
         node['shoulder'] = SHOULDER[node['section']]
+    soften(p.nodes)
     return p
+
+
+def soften(nodes, step=.6):
+    """The barrier line (half the road width plus the shoulder) never jumps by more than `step` metres from one node to the next: a section boundary used to step it by up to 1.3 m (the bridge into the
+    Core Pit, the last corner into the start straight), which left a visible jog and a 0.7 m gap between two barrier pieces. The shoulder grows toward the narrower side, so the barrier ramps
+    out over a few nodes; widths, nodes and gates stay as they are."""
+    edge = [n['width'] / 2 + n['shoulder'] for n in nodes]
+    for i in range(1, len(edge)):
+        edge[i] = min(max(edge[i], edge[i - 1] - step), edge[i - 1] + step)
+    for i in range(len(edge) - 2, -1, -1):
+        edge[i] = min(max(edge[i], edge[i + 1] - step), edge[i + 1] + step)
+    for n, e in zip(nodes, edge):
+        n['shoulder'] = round(e - n['width'] / 2, 3)
 
 
 def gate_nodes(ctx):
@@ -151,8 +166,8 @@ def features(ctx):
                press('core_press_a2', ctx.node_after(m['press_a'], 6), -1, 6),
                press('core_press_b1', ctx.node_after(m['press_b'], 6), -1, 3),
                press('core_press_b2', ctx.node_after(m['press_b'], 6), 1, 9),
-               press('core_press_c1', ctx.node_after(m['press_c'], 6), -1, 2),
-               press('core_press_c2', ctx.node_after(m['press_c'], 6), 1, 8)]
+               press('core_press_c1', ctx.node_after(m['press_c'], 12), -1, 2),
+               press('core_press_c2', ctx.node_after(m['press_c'], 12), 1, 8)]
     pads = [dict(id='arena_boost', node=ctx.node_after(m['arena_mid'], 20), radius=4, strength=8, duration=1.0),
             dict(id='alley_exit_boost', node=m['alley_end'] - 2, radius=4, strength=8, duration=.9),
             dict(id='bridge_boost', node=m['bridge_top'] + 2, radius=4, strength=8, duration=1.0),
@@ -160,19 +175,23 @@ def features(ctx):
             dict(id='ring_boost', node=m['ring_end'] - 6, radius=4, strength=9, duration=1.1)]
     # RIOT KICKER on the start straight (flat, 18 m wide): a wide safe ramp on the left, a narrow high one on the right with a perfect-landing strip
     ramp = ctx.node_after(m['arena_mid'], 66)
-    ramps = [dict(id='kicker_normal', variant='normal', node=ramp, offset=-4.2, length=8, width=7.6, height=1.9, impulse=7.0),
-             dict(id='kicker_risk', variant='risk', node=ramp, offset=4.4, length=10, width=4.4, height=3.2, impulse=9.5)]
-    landing = [dict(id='kicker_risk_landing', ramp='kicker_risk', node=ramp, offset=4.4, width=7.0, start=30.0, finish=48.0,
+    # The twin ramps stand on solid steel bodies (palette.masonry = 'steel'), so the strip between them is a lane of its own: it is 4.6 m wide between the two bodies (it was 2.6 m: the racing
+    # line down the middle of the start straight clipped a cheek at 22 m/s), and the road beside the ramps (shoulders up to the barrier) stays open.
+    ramps = [dict(id='kicker_normal', variant='normal', node=ramp, offset=-5.0, length=8, width=6.2, height=1.9, impulse=7.0),
+             dict(id='kicker_risk', variant='risk', node=ramp, offset=4.9, length=10, width=4.4, height=3.2, impulse=9.5)]
+    landing = [dict(id='kicker_risk_landing', ramp='kicker_risk', node=ramp, offset=4.9, width=7.0, start=30.0, finish=48.0,
                     quality='perfect', boost_strength=9, boost_duration=1.0),
-               dict(id='kicker_normal_landing', ramp='kicker_normal', node=ramp, offset=-4.2, width=8.0, start=18.0, finish=38.0,
+               dict(id='kicker_normal_landing', ramp='kicker_normal', node=ramp, offset=-5.0, width=8.0, start=18.0, finish=38.0,
                     quality='clean', boost_strength=0, boost_duration=0)]
+    hazards += traps.hazards(ctx)                    # the riot pyro of Knife Alley: two flame jets on the beat grid (razorline_hazards.py)
     catwalk = cut.route(ctx)
     pit = pit_data.build(ctx)                          # Round 4: the pit lane (data only) and the lateral spans of the four gates it crosses
     ramps += cut.ramps(catwalk)                      # the risk jump on the Catwalk Cut: a route ramp over the gap
     return dict(
         timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[catwalk], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='bridge_marker', node=m['bridge_start'] - 4, event='bridge_approach')],
-        respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
+        respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards] + [(ramp - 3, ramp + 3)],      # the Riot Kicker's solid steel bodies stand on the road there
+        corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         extra_respawns={'jump_landing': ramp + 9, 'bridge_top': m['bridge_top'] + 2, 'core_mid': (m['core_start'] + m['core_end']) // 2,
                         'catwalk_mid': (m['cut_entry'] + m['cut_exit']) // 2},
         palette=dict(asphalt=[.27, .27, .32], curb_a=[.90, .06, .10], curb_b=[.94, .92, .92], ground=[.15, .09, .12],
@@ -181,7 +200,14 @@ def features(ctx):
                      bridge_deck=[.13, .14, .18], bridge_edge=[1.0, .34, .06], bridge_center=[.55, .42, .10], bridge_post=[.20, .20, .25],
                      ramp_deck=[.10, .11, .14], ramp_edge=[1.0, .45, .08], ramp_mark=[.95, .78, .30],
                      # the pit lane (circuit_features.pit_lane) is the racing asphalt; apron, hazard orange edges and painted white / yellow lines have their own colours
-                     pit_apron=[.30, .27, .24], pit_edge=[1.0, .46, .08], pit_line=[.90, .90, .92], pit_box=[.95, .78, .30]))
+                     pit_apron=[.30, .27, .24], pit_edge=[1.0, .46, .08], pit_line=[.90, .90, .92], pit_box=[.95, .78, .30],
+                     # steel architecture (tools/blender/circuit_masonry.py, 'steel'), the colour language of the lap: yellow and black = a shortcut or a warning (the painted lane and arrows of the Catwalk
+                     # fork and merge, the barrier terminals, the hatched gore of the Riot Kicker), red-orange = danger (the press and flame footprints, the risky ramp), blue = the safe ramp.
+                     # The Catwalk deck is dark steel with orange edges (bridge_*), the twin ramps of the start straight stand on a steel body and share one repaved approach.
+                     masonry='steel', kerb_a=[.95, .74, .10], kerb_b=[.07, .07, .08], corridor_floor=[.17, .18, .22], corridor_sill=[.36, .38, .45], corridor_seam=[.09, .10, .13],
+                     route_mark=[.95, .74, .10], route_glow=[1.0, .74, .12], plate_bolt=[.52, .54, .60], plate_light=[.36, .38, .45], approach=[.30, .31, .37],
+                     ramp_body=[.17, .19, .24], ramp_safe=[.22, .58, 1.0], ramp_risk=[1.0, .26, .07], ramp_edge_normal=[.22, .58, 1.0], ramp_edge_risk=[1.0, .30, .08],
+                     hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09]))
 
 
 from tracks.razorline_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

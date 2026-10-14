@@ -6,6 +6,21 @@ tests, probes (`./tools/defold hud-shots`) and markers are described in [hud.md]
 The expanded Settings system, current options, migration and native layout/input
 evidence are described in [settings.md](settings.md).
 
+## Thunderforge integration pass (2026-10-14)
+
+Full evidence in [thunderforge-integration-pass.md](thunderforge-integration-pass.md), section 5. Silent runs only (`ALSOFT_DRIVERS=null`), one at a time, on the final tree: static collision audit **0 / 0 / 0**; the real-engine `collision_probe.py` **365 of 365** (new: 24 `opening` trials judged by the kart's whole trace, 30 seal and link boxes) and its new destructive `--boost` variant **359 of 359** (11 plane-only crossings excused and listed; the old tree had 13 failures, two of them real: a fall off the plateau at the Furnace Cut's mouth); `lap-probe` novice 105.56 / normal 99.11 / expert 92.33 s (unchanged to the hundredth) with 0 hits and 0 recoveries, the expert takes all three cuts 3 / 3; `cut-probe` 17 scenarios (loop 10.47 s, jump 8.73 s); `pit-probe` 11 scenarios (the lane loses 3.44 s); the 12-kart field race finishes in 276.8-298.2 s with 0 recoveries and 0 hazard hits in 252 passes; `smoke` PASS; `./tools/validate` **exit 0** (202 Python tests, every Lua suite); both graphics paths ran a complete three-lap race on the real GPU (Vulkan: only the known `@render` socket line, OpenGL: 0 errors, 0 warnings); frame time on the Radeon 780M (HIGH, 1080p, old tree and new interleaved) within the +-0.4 ms noise of the APU except possibly the finale (+0.2 to +0.7 ms, 115-196 fps everywhere); model components 236 -> 239 of 256, colliders 906 -> 936 of 1400, baked triangles +6.4 %. The shared probe, run on the other four tracks, finds the same pocket beside their shortcut mouths (Frostfire Run falls off its road at 11 of 24 openings, Cathedral 5 of 18 and Razorline 2 of 12 end just beyond the barrier, Iron Chorus 18 of 18 pass): found, not fixed. Scripted bots, not human playtests.
+
+## Cathedral Circuit integration pass (2026-10-14)
+
+Full evidence in [cathedral-integration-pass.md](cathedral-integration-pass.md), section 6. Silent runs only (`ALSOFT_DRIVERS=null`), isolated archive `build/qa-final`, one probe at a time: static collision audit 0 / 0 / 0; `collision_probe.py` 407 of 407 PASS; destructive variant (364 trials at boost speed and steep angles) drove through nothing; Lua subset and 194 Python tests PASS; `foundation-smoke --difficulties legendary_set --laps 3` PASS (12 finish, 0 recoveries); `smoke`, `pit-probe` (11), `cut-probe` (17) PASS.
+
+## Razorline Riot corrective gameplay pass (2026-10-13)
+
+Full evidence, numbers and captures in [razorline-riot-corrective-pass.md](razorline-riot-corrective-pass.md) (section 8). On the final tree, from isolated archives, one run at a time: static collision audit 28 / 14 / 43 -> **0 / 0 / 0**; `collision-probe` **305 of 305** (old 286 of 286 with 25 props);
+`./tools/validate` **exit 0** (194 Python tests, `RAZORLINE CIRCUIT PASS` 976 assertions); `smoke`, `input-smoke`, `polish-smoke` PASS; `cut-probe` 17 scenarios (safe loop 9.43 s, jump 7.27 s), `pit-probe` 11 scenarios (+8.93 s for the lane), `cut_gamepad_probe` 5, `pit-gamepad-probe` PASS;
+`lap-probe` novice 85.62 / normal 78.23 / expert 72.17 s with 0 hits and 0 recoveries; the 12-kart field finishes three laps with 0 recoveries (11 hazard hits in 288 passes). OpenGL through the Defold MCP (`version: "1.14.0"`): a complete 5-lap race, no warning or error in the log; Vulkan (the project's engine,
+RADV): 400 s of race, only the known `@render` socket message. GPU frame time (Radeon 780M, 1080p, HIGH): 91-182 fps, +-0-4 % at three of four nodes, +0.45-0.75 ms at the Core Pit exit. Scripted bots and captures; no human playtest, no physical gamepad.
+
 ## Defold 1.14.0 compatibility pass (2026-10-13)
 
 The repository now uses Defold **1.14.0**, engine SHA
@@ -433,6 +448,25 @@ a first convoy run passed although no kart used the lane (the competitive race A
 **Not verified:** human play (lap feel, pit entry from a human hand), a physical gamepad, GPU frame time, audio; the layout match is a measure against a schematic minimap, not a survey; the expert bot is 0.5 s above the old 1:08 "very good" mark
 (its band since the boost cap of 2026-10-09 is 65-72 s); the pit lane has no speed limit, stops, service or AI use, a bay count of 12 was not tried, and the other four tracks were not re-driven (their generated data is unchanged except for the
 hash of the shared builder file `circuit_features.py` in their build manifests).
+
+## Iron Chorus gameplay pass (2026-10-13)
+
+The collision, trap, shortcut, ramp, pit lane and world-life pass over `iron_chorus` ([iron-chorus-gameplay-pass.md](iron-chorus-gameplay-pass.md), section 8 has the full table). Evidence on this Linux host: scripted bots under Xvfb (software rendering), a Defold-MCP OpenGL session, the debug engine on Vulkan on the real GPU (AMD Radeon 780M) and a release-variant build; never a human hand or a physical controller.
+Only the Iron Chorus data changed (the other four tracks' generated files are untouched); shared code that changed: `native_animation.lua` (a negative `speed` turns the right way, which also fixes one prop of the Cathedral and three of Thunderforge), `life.lua` (`local_axis`, hazard-bound entries), `fx.lua` (emitter budget), the hazard `flame` cue, and the validators and probes named in the pass document. Run on the final tree after the cleanup, from a clean isolated build.
+
+| Check | Result |
+| --- | --- |
+| `./tools/validate` | PASS (exit 0): 313 Lua files, 185 Python tests (`IronChorusAuditTest` 9), `tests/iron_chorus.lua` 781 assertions, pit 77 and pit-exploit 29, `tests/fx_budget.lua` (mutation-checked: fails with the old module and with a zero tail) |
+| static collision audit | before: 134 barrier gaps, 40 nodes with holes in the raised road, 37 ghost footprints; **after: 0 / 0 (37,941 samples) / 0** |
+| real-engine `collision-probe` | before 351 of 352 (a torch); **after: PASS, 373 trials** (263 wall incl. joints, 70 prop, 4 body, 36 jump) |
+| `smoke --track iron_chorus` | PASS: five drivers, three valid laps, `WORLD_MOTION_PASS`, `WORLD_TRAVEL_PASS` |
+| `foundation-smoke --difficulties legendary_set --laps 3` | PASS: 12 racers, 0 recoveries, `FOUNDATION_HAZARDS total_hits=0` of 9 hazards |
+| `lap-probe` normal / Amp Cut / Backstage Cut / pit:010 / expert | 78.53 / 76.49 / 76.08 / 82.22 / 68.48 s, 0 hits, 0 recoveries (old tree 78.19 / 76.34 / 75.74 / 81.80 / 68.48; the figure is the mean of laps 2 and 3) |
+| `pit-probe`, `pit-gamepad-probe`, `polish-smoke`, `input-smoke` | PASS (11 pit scenarios: lane 15.98 s against 7.87 s on the racing line) |
+| frame time, real GPU, 4 nodes, Vulkan and OpenGL, 1920x1080 HIGH | old tree 6.3-9.7 ms median, new tree 6.0-10.0 ms: within the noise of a 12 s window (table in the pass document) |
+| emitter warnings, full-grid Vulkan race, HIGH | before 26 in 150 s, **after 0 in 200 s and in 330 s** |
+| release variant | builds, starts on Vulkan, stays on the title (release ignores the `racing.*` developer options); the race itself ran on the debug engine |
+| Not verified | Windows, macOS, HTML5; physical gamepads; human laps; GPUs other than the Radeon 780M |
 
 ## Thunderforge gameplay pass (2026-10-13)
 

@@ -261,7 +261,7 @@
    "width": 15.0,
    "y": 0.0,
    "drift": true,
-   "shoulder": 2.4
+   "shoulder": 2.9
   },
   {
    "x": -0.6702,
@@ -603,7 +603,7 @@
    "speed": 20.0,
    "width": 14.0,
    "y": 0.136,
-   "shoulder": 1.4
+   "shoulder": 1.8
   },
   {
    "x": -1.5487,
@@ -1195,7 +1195,7 @@
    "speed": 22.0,
    "width": 13.0,
    "y": 7.868,
-   "shoulder": 2.2
+   "shoulder": 1.5
   },
   {
    "x": 351.9475,
@@ -1203,7 +1203,7 @@
    "speed": 22.0,
    "width": 13.0,
    "y": 7.737,
-   "shoulder": 2.2
+   "shoulder": 2.1
   },
   {
    "x": 356.5139,
@@ -1812,7 +1812,7 @@
    "width": 14.0,
    "y": 0.0,
    "drift": true,
-   "shoulder": 2.6
+   "shoulder": 2.3
   },
   {
    "x": 450.1586,
@@ -2109,7 +2109,7 @@
    "width": 15.0,
    "y": 0.0,
    "drift": true,
-   "shoulder": 3.0
+   "shoulder": 2.7
   },
   {
    "x": 429.988,
@@ -2878,7 +2878,7 @@
    "speed": 18.0,
    "width": 13.0,
    "y": 0.0,
-   "shoulder": 2.8
+   "shoulder": 3.2
   },
   {
    "x": 81.3491,
@@ -2958,7 +2958,7 @@
    "speed": 22.0,
    "width": 15.0,
    "y": 0.0,
-   "shoulder": 2.8
+   "shoulder": 2.4
   },
   {
    "x": 36.9003,
@@ -3070,7 +3070,7 @@
    "speed": 24.0,
    "width": 18.0,
    "y": 0.0,
-   "shoulder": 3.0
+   "shoulder": 2.4
   },
   {
    "x": -0.0,
@@ -3352,9 +3352,9 @@
    "id": "kicker_normal",
    "variant": "normal",
    "node": 21,
-   "offset": -4.2,
+   "offset": -5.0,
    "length": 8,
-   "width": 7.6,
+   "width": 6.2,
    "height": 1.9,
    "impulse": 7.0
   },
@@ -3362,7 +3362,7 @@
    "id": "kicker_risk",
    "variant": "risk",
    "node": 21,
-   "offset": 4.4,
+   "offset": 4.9,
    "length": 10,
    "width": 4.4,
    "height": 3.2,
@@ -3385,7 +3385,7 @@
    "id": "kicker_risk_landing",
    "ramp": "kicker_risk",
    "node": 21,
-   "offset": 4.4,
+   "offset": 4.9,
    "width": 7.0,
    "start": 30.0,
    "finish": 48.0,
@@ -3397,7 +3397,7 @@
    "id": "kicker_normal_landing",
    "ramp": "kicker_normal",
    "node": 21,
-   "offset": -4.2,
+   "offset": -5.0,
    "width": 8.0,
    "start": 18.0,
    "finish": 38.0,
@@ -3473,7 +3473,7 @@
   },
   {
    "id": "core_press_c1",
-   "node": 213,
+   "node": 214,
    "side": -1,
    "offset": 0.682,
    "reach": 6.5,
@@ -3489,7 +3489,7 @@
   },
   {
    "id": "core_press_c2",
-   "node": 213,
+   "node": 214,
    "side": 1,
    "offset": 2.727,
    "reach": 6.5,
@@ -3502,6 +3502,42 @@
    "creep": 0.5,
    "length": 4.6,
    "solid": 0.9
+  },
+  {
+   "id": "alley_jet_1",
+   "node": 46,
+   "side": -1,
+   "offset": 0.0,
+   "reach": 7.0,
+   "kind": "burst",
+   "cue": "flame",
+   "period": 4.091,
+   "telegraph": 1.023,
+   "strike": 0.25,
+   "extended": 0.85,
+   "retract": 0.45,
+   "creep": 0.9,
+   "length": 6.0,
+   "penalty": 0.85,
+   "push": 3.0
+  },
+  {
+   "id": "alley_jet_2",
+   "node": 61,
+   "side": 1,
+   "offset": 2.045,
+   "reach": 7.0,
+   "kind": "burst",
+   "cue": "flame",
+   "period": 4.091,
+   "telegraph": 1.023,
+   "strike": 0.25,
+   "extended": 0.85,
+   "retract": 0.45,
+   "creep": 0.9,
+   "length": 6.0,
+   "penalty": 0.85,
+   "push": 3.0
   }
  ],
  "pulse_lanes": [],
@@ -3522,25 +3558,25 @@
     {
      "x": 447.204,
      "z": 206.661,
-     "y": 0.0,
+     "y": 0.025,
      "speed": 22
     },
     {
-     "x": 445.539,
-     "z": 204.875,
-     "y": 0.0,
+     "x": 445.994,
+     "z": 203.801,
+     "y": 0.025,
      "speed": 22
     },
     {
-     "x": 447.139,
-     "z": 197.581,
-     "y": 0.0,
+     "x": 446.505,
+     "z": 196.661,
+     "y": 0.025,
      "speed": 22
     },
     {
      "x": 445.534,
      "z": 194.778,
-     "y": 0.0,
+     "y": 0.025,
      "speed": 23
     },
     {
@@ -3578,7 +3614,7 @@
     {
      "x": 434.4,
      "z": 115.556,
-     "y": 0.0,
+     "y": 0.025,
      "speed": 21
     },
     {
@@ -3599,7 +3635,7 @@
    "entry_u": 0.85,
    "entry_width": 9.0,
    "ai_min_speed": 16.0,
-   "confirm_gate": 3,
+   "confirm_gate": 4,
    "openings": [
     {
      "side": 1,
@@ -3629,11 +3665,6 @@
    "id": "respawn_14",
    "node": 14,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_21",
-   "node": 21,
-   "kind": "interval"
   },
   {
    "id": "respawn_27",
@@ -5508,6 +5539,7 @@
   ],
   "length": 352.39
  },
+ "corner_miter": true,
  "palette": {
   "asphalt": [
    0.27,
@@ -5593,6 +5625,92 @@
    0.95,
    0.78,
    0.3
+  ],
+  "masonry": "steel",
+  "kerb_a": [
+   0.95,
+   0.74,
+   0.1
+  ],
+  "kerb_b": [
+   0.07,
+   0.07,
+   0.08
+  ],
+  "corridor_floor": [
+   0.17,
+   0.18,
+   0.22
+  ],
+  "corridor_sill": [
+   0.36,
+   0.38,
+   0.45
+  ],
+  "corridor_seam": [
+   0.09,
+   0.1,
+   0.13
+  ],
+  "route_mark": [
+   0.95,
+   0.74,
+   0.1
+  ],
+  "route_glow": [
+   1.0,
+   0.74,
+   0.12
+  ],
+  "plate_bolt": [
+   0.52,
+   0.54,
+   0.6
+  ],
+  "plate_light": [
+   0.36,
+   0.38,
+   0.45
+  ],
+  "approach": [
+   0.3,
+   0.31,
+   0.37
+  ],
+  "ramp_body": [
+   0.17,
+   0.19,
+   0.24
+  ],
+  "ramp_safe": [
+   0.22,
+   0.58,
+   1.0
+  ],
+  "ramp_risk": [
+   1.0,
+   0.26,
+   0.07
+  ],
+  "ramp_edge_normal": [
+   0.22,
+   0.58,
+   1.0
+  ],
+  "ramp_edge_risk": [
+   1.0,
+   0.3,
+   0.08
+  ],
+  "hazard_gold": [
+   1.0,
+   0.3,
+   0.07
+  ],
+  "hazard_field": [
+   0.07,
+   0.065,
+   0.09
   ]
  },
  "landmarks": [
@@ -5765,11 +5883,11 @@
    "id": "press_frame_5",
    "asset": "assets/processed/metal/razor-press-frame.glb",
    "position": {
-    "x": 461.681,
+    "x": 460.84,
     "y": 0.0,
-    "z": 254.856
+    "z": 249.972
    },
-   "yaw": -1.4021,
+   "yaw": -1.3439,
    "collision_boxes": [
     {
      "id": "solid0",
@@ -5803,11 +5921,11 @@
    "id": "press_frame_6",
    "asset": "assets/processed/metal/razor-press-frame.glb",
    "position": {
-    "x": 451.428,
+    "x": 450.706,
     "y": 0.0,
-    "z": 256.602
+    "z": 252.311
    },
-   "yaw": -4.5437,
+   "yaw": -4.4855,
    "collision_boxes": [
     {
      "id": "solid0",
@@ -5851,6 +5969,46 @@
     0.5,
     0.5
    ]
+  },
+  {
+   "id": "alley_jet_1_grate_1",
+   "asset": "assets/processed/metal/iron-flame-grate.glb",
+   "position": {
+    "x": -6.553,
+    "y": 0.0,
+    "z": 245.174
+   },
+   "yaw": 2.2689
+  },
+  {
+   "id": "alley_jet_1_rack_1",
+   "asset": "assets/processed/metal/iron-pyro-rack.glb",
+   "position": {
+    "x": -12.375,
+    "y": 0.0,
+    "z": 250.06
+   },
+   "yaw": 2.2689
+  },
+  {
+   "id": "alley_jet_2_grate_1",
+   "asset": "assets/processed/metal/iron-flame-grate.glb",
+   "position": {
+    "x": 2.71,
+    "y": 0.0,
+    "z": 306.475
+   },
+   "yaw": -0.9774
+  },
+  {
+   "id": "alley_jet_2_rack_1",
+   "asset": "assets/processed/metal/iron-pyro-rack.glb",
+   "position": {
+    "x": 9.01,
+    "y": 0.0,
+    "z": 302.225
+   },
+   "yaw": -0.9774
   },
   {
    "id": "grid_stand_1",
@@ -6196,56 +6354,6 @@
    "id": "arena_banner_1",
    "asset": "assets/processed/metal/riot-banner-b.glb",
    "position": {
-    "x": 14.22,
-    "y": 0.0,
-    "z": 71.636
-   },
-   "yaw": -1.5708
-  },
-  {
-   "id": "arena_banner_2",
-   "asset": "assets/processed/metal/riot-banner-b.glb",
-   "position": {
-    "x": -13.99,
-    "y": 0.0,
-    "z": 101.182
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "arena_banner_3",
-   "asset": "assets/processed/metal/riot-banner-a.glb",
-   "position": {
-    "x": 13.99,
-    "y": 0.0,
-    "z": 101.182
-   },
-   "yaw": -1.5708
-  },
-  {
-   "id": "arena_banner_4",
-   "asset": "assets/processed/metal/riot-banner-a.glb",
-   "position": {
-    "x": -13.765,
-    "y": 0.0,
-    "z": 130.727
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "arena_banner_5",
-   "asset": "assets/processed/metal/riot-banner-b.glb",
-   "position": {
-    "x": 13.765,
-    "y": 0.0,
-    "z": 130.727
-   },
-   "yaw": -1.5708
-  },
-  {
-   "id": "arena_banner_6",
-   "asset": "assets/processed/metal/riot-banner-b.glb",
-   "position": {
     "x": -13.535,
     "y": 0.0,
     "z": 160.273
@@ -6253,7 +6361,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "arena_banner_7",
+   "id": "arena_banner_2",
    "asset": "assets/processed/metal/riot-banner-a.glb",
    "position": {
     "x": 13.535,
@@ -6376,16 +6484,6 @@
    "id": "alley_wall_3",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
-    "x": -18.768,
-    "y": 0.0,
-    "z": 248.897
-   },
-   "yaw": 2.2689
-  },
-  {
-   "id": "alley_wall_4",
-   "asset": "assets/processed/metal/riot-alley-stand.glb",
-   "position": {
     "x": -11.845,
     "y": 0.0,
     "z": 262.654
@@ -6393,7 +6491,7 @@
    "yaw": 0.9076
   },
   {
-   "id": "alley_wall_5",
+   "id": "alley_wall_4",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": -24.199,
@@ -6403,7 +6501,7 @@
    "yaw": 1.4312
   },
   {
-   "id": "alley_wall_6",
+   "id": "alley_wall_5",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": -18.366,
@@ -6413,7 +6511,7 @@
    "yaw": 2.1642
   },
   {
-   "id": "alley_wall_7",
+   "id": "alley_wall_6",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": -16.466,
@@ -6423,7 +6521,7 @@
    "yaw": 1.2915
   },
   {
-   "id": "alley_wall_8",
+   "id": "alley_wall_7",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 16.918,
@@ -6433,7 +6531,7 @@
    "yaw": -1.7578
   },
   {
-   "id": "alley_wall_9",
+   "id": "alley_wall_8",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 9.884,
@@ -6443,7 +6541,7 @@
    "yaw": -2.057
   },
   {
-   "id": "alley_wall_10",
+   "id": "alley_wall_9",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 7.89,
@@ -6453,7 +6551,7 @@
    "yaw": -0.8727
   },
   {
-   "id": "alley_wall_11",
+   "id": "alley_wall_10",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 22.238,
@@ -6463,7 +6561,7 @@
    "yaw": -1.4399
   },
   {
-   "id": "alley_wall_12",
+   "id": "alley_wall_11",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 14.79,
@@ -6473,17 +6571,7 @@
    "yaw": -2.234
   },
   {
-   "id": "alley_wall_13",
-   "asset": "assets/processed/metal/riot-alley-stand.glb",
-   "position": {
-    "x": 9.655,
-    "y": 0.0,
-    "z": 295.759
-   },
-   "yaw": -0.9774
-  },
-  {
-   "id": "alley_wall_14",
+   "id": "alley_wall_12",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 21.907,
@@ -6493,7 +6581,7 @@
    "yaw": -1.5184
   },
   {
-   "id": "alley_wall_15",
+   "id": "alley_wall_13",
    "asset": "assets/processed/metal/riot-alley-stand.glb",
    "position": {
     "x": 16.986,
@@ -6920,7 +7008,48 @@
     "y": 8.0,
     "z": 432.348
    },
-   "yaw": 4.1888
+   "yaw": 4.1888,
+   "collision_boxes": [
+    {
+     "id": "arch0",
+     "position": {
+      "x": -6.9,
+      "y": 1.65,
+      "z": 1.5
+     },
+     "size": [
+      1.5,
+      3.3,
+      1.0
+     ]
+    },
+    {
+     "id": "arch1",
+     "position": {
+      "x": 7.075,
+      "y": 1.65,
+      "z": 1.5
+     },
+     "size": [
+      1.15,
+      3.3,
+      1.0
+     ]
+    },
+    {
+     "id": "arch2",
+     "position": {
+      "x": 6.325,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      0.35,
+      3.3,
+      2.5
+     ]
+    }
+   ]
   },
   {
    "id": "bridge_arch_2",
@@ -6930,7 +7059,48 @@
     "y": 8.0,
     "z": 468.353
    },
-   "yaw": 4.6077
+   "yaw": 4.6077,
+   "collision_boxes": [
+    {
+     "id": "arch0",
+     "position": {
+      "x": -6.638,
+      "y": 1.65,
+      "z": 1.5
+     },
+     "size": [
+      1.275,
+      3.3,
+      1.0
+     ]
+    },
+    {
+     "id": "arch1",
+     "position": {
+      "x": 6.888,
+      "y": 1.65,
+      "z": 1.5
+     },
+     "size": [
+      0.775,
+      3.3,
+      1.0
+     ]
+    },
+    {
+     "id": "arch2",
+     "position": {
+      "x": 6.25,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      0.5,
+      3.3,
+      2.5
+     ]
+    }
+   ]
   },
   {
    "id": "bridge_arch_3",
@@ -6940,7 +7110,48 @@
     "y": 8.0,
     "z": 517.84
    },
-   "yaw": 4.119
+   "yaw": 4.119,
+   "collision_boxes": [
+    {
+     "id": "arch0",
+     "position": {
+      "x": -6.9,
+      "y": 1.65,
+      "z": 1.5
+     },
+     "size": [
+      1.5,
+      3.3,
+      1.0
+     ]
+    },
+    {
+     "id": "arch1",
+     "position": {
+      "x": 7.075,
+      "y": 1.65,
+      "z": 1.5
+     },
+     "size": [
+      1.15,
+      3.3,
+      1.0
+     ]
+    },
+    {
+     "id": "arch2",
+     "position": {
+      "x": 6.325,
+      "y": 1.65,
+      "z": 0.75
+     },
+     "size": [
+      0.35,
+      3.3,
+      2.5
+     ]
+    }
+   ]
   },
   {
    "id": "bridge_truss_1",
@@ -6986,9 +7197,9 @@
    "id": "bridge_truss_5",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 111.568,
+    "x": 110.988,
     "y": 7.5,
-    "z": 426.996
+    "z": 428.103
    },
    "yaw": 2.6587
   },
@@ -7006,9 +7217,9 @@
    "id": "bridge_truss_7",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 151.257,
+    "x": 151.162,
     "y": 8.0,
-    "z": 448.472
+    "z": 448.703
    },
    "yaw": 2.7489
   },
@@ -7066,9 +7277,9 @@
    "id": "bridge_truss_13",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 267.8,
+    "x": 267.044,
     "y": 8.0,
-    "z": 482.556
+    "z": 484.134
    },
    "yaw": 2.6948
   },
@@ -7086,9 +7297,9 @@
    "id": "bridge_truss_15",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 302.764,
+    "x": 302.268,
     "y": 8.0,
-    "z": 505.655
+    "z": 506.217
    },
    "yaw": 2.4173
   },
@@ -7106,9 +7317,9 @@
    "id": "bridge_truss_17",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 339.23,
+    "x": 338.839,
     "y": 8.0,
-    "z": 532.171
+    "z": 532.811
    },
    "yaw": 2.5927
   },
@@ -7186,9 +7397,9 @@
    "id": "bridge_truss_25",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 27.846,
+    "x": 28.259,
     "y": 1.5,
-    "z": 384.752
+    "z": 383.31
    },
    "yaw": -0.2793
   },
@@ -7246,9 +7457,9 @@
    "id": "bridge_truss_31",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 157.342,
+    "x": 157.438,
     "y": 8.0,
-    "z": 433.783
+    "z": 433.552
    },
    "yaw": -0.3927
   },
@@ -7266,9 +7477,9 @@
    "id": "bridge_truss_33",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 192.696,
+    "x": 192.812,
     "y": 8.0,
-    "z": 452.987
+    "z": 452.765
    },
    "yaw": -0.4817
   },
@@ -7276,9 +7487,9 @@
    "id": "bridge_truss_34",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 207.295,
+    "x": 207.514,
     "y": 8.0,
-    "z": 459.056
+    "z": 457.572
    },
    "yaw": -0.1466
   },
@@ -7346,9 +7557,9 @@
    "id": "bridge_truss_41",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 347.525,
+    "x": 348.308,
     "y": 8.0,
-    "z": 518.607
+    "z": 517.327
    },
    "yaw": -0.5489
   },
@@ -7356,9 +7567,9 @@
    "id": "bridge_truss_42",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 362.989,
+    "x": 363.228,
     "y": 7.474,
-    "z": 524.175
+    "z": 522.948
    },
    "yaw": -0.1924
   },
@@ -7366,9 +7577,9 @@
    "id": "bridge_truss_43",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 379.176,
+    "x": 378.931,
     "y": 6.947,
-    "z": 525.274
+    "z": 523.795
    },
    "yaw": 0.164
   },
@@ -7376,9 +7587,9 @@
    "id": "bridge_truss_44",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 394.728,
+    "x": 393.982,
     "y": 6.421,
-    "z": 520.657
+    "z": 519.355
    },
    "yaw": 0.5204
   },
@@ -7386,9 +7597,9 @@
    "id": "bridge_truss_45",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 407.692,
+    "x": 406.539,
     "y": 5.895,
-    "z": 510.903
+    "z": 509.943
    },
    "yaw": 0.8768
   },
@@ -7826,96 +8037,6 @@
    "id": "bridge_pylon_1",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 69.223,
-    "y": 4.532,
-    "z": 414.593
-   },
-   "yaw": 2.8623,
-   "scale": [
-    0.7,
-    0.7,
-    0.7
-   ],
-   "collision_boxes": [
-    {
-     "id": "solid0",
-     "position": {
-      "x": 0.0,
-      "y": 1.65,
-      "z": 0.0
-     },
-     "size": [
-      3.0,
-      3.3,
-      3.0
-     ]
-    }
-   ]
-  },
-  {
-   "id": "bridge_pylon_2",
-   "asset": "assets/processed/metal/riot-flame-pylon.glb",
-   "position": {
-    "x": 141.073,
-    "y": 8.0,
-    "z": 425.506
-   },
-   "yaw": -0.5236,
-   "scale": [
-    0.7,
-    0.7,
-    0.7
-   ],
-   "collision_boxes": [
-    {
-     "id": "solid0",
-     "position": {
-      "x": 0.0,
-      "y": 1.65,
-      "z": 0.0
-     },
-     "size": [
-      3.0,
-      3.3,
-      3.0
-     ]
-    }
-   ]
-  },
-  {
-   "id": "bridge_pylon_3",
-   "asset": "assets/processed/metal/riot-flame-pylon.glb",
-   "position": {
-    "x": 195.055,
-    "y": 8.0,
-    "z": 470.989
-   },
-   "yaw": 2.8274,
-   "scale": [
-    0.7,
-    0.7,
-    0.7
-   ],
-   "collision_boxes": [
-    {
-     "id": "solid0",
-     "position": {
-      "x": 0.0,
-      "y": 1.65,
-      "z": 0.0
-     },
-     "size": [
-      3.0,
-      3.3,
-      3.0
-     ]
-    }
-   ]
-  },
-  {
-   "id": "bridge_pylon_4",
-   "asset": "assets/processed/metal/riot-flame-pylon.glb",
-   "position": {
     "x": 264.81,
     "y": 8.0,
     "z": 465.137
@@ -8051,9 +8172,9 @@
    "id": "bridge_city_8",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
-    "x": 369.167,
+    "x": 368.856,
     "y": 0.0,
-    "z": 484.302
+    "z": 484.929
    },
    "yaw": -0.4598,
    "scale": [
@@ -8104,16 +8225,6 @@
   },
   {
    "id": "bridge_chevron_2",
-   "asset": "assets/processed/metal/riot-chevron-post-r.glb",
-   "position": {
-    "x": 114.279,
-    "y": 7.0,
-    "z": 409.761
-   },
-   "yaw": -0.4014
-  },
-  {
-   "id": "bridge_chevron_3",
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 138.293,
@@ -8123,7 +8234,7 @@
    "yaw": 2.6442
   },
   {
-   "id": "bridge_chevron_4",
+   "id": "bridge_chevron_3",
    "asset": "assets/processed/metal/riot-chevron-r.glb",
    "position": {
     "x": 162.388,
@@ -8133,7 +8244,7 @@
    "yaw": -0.4451
   },
   {
-   "id": "bridge_chevron_5",
+   "id": "bridge_chevron_4",
    "asset": "assets/processed/metal/riot-chevron-post-l.glb",
    "position": {
     "x": 189.801,
@@ -8143,7 +8254,7 @@
    "yaw": 2.7437
   },
   {
-   "id": "bridge_chevron_6",
+   "id": "bridge_chevron_5",
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 209.792,
@@ -8153,7 +8264,7 @@
    "yaw": 3.0369
   },
   {
-   "id": "bridge_chevron_7",
+   "id": "bridge_chevron_6",
    "asset": "assets/processed/metal/riot-chevron-r.glb",
    "position": {
     "x": 265.283,
@@ -8163,7 +8274,7 @@
    "yaw": -0.2513
   },
   {
-   "id": "bridge_chevron_8",
+   "id": "bridge_chevron_7",
    "asset": "assets/processed/metal/riot-chevron-post-r.glb",
    "position": {
     "x": 283.993,
@@ -8173,17 +8284,7 @@
    "yaw": -0.5934
   },
   {
-   "id": "bridge_chevron_9",
-   "asset": "assets/processed/metal/riot-chevron-l.glb",
-   "position": {
-    "x": 338.265,
-    "y": 8.0,
-    "z": 533.75
-   },
-   "yaw": 2.5927
-  },
-  {
-   "id": "bridge_chevron_10",
+   "id": "bridge_chevron_8",
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 359.097,
@@ -8193,7 +8294,7 @@
    "yaw": 2.9491
   },
   {
-   "id": "bridge_chevron_11",
+   "id": "bridge_chevron_9",
    "asset": "assets/processed/metal/riot-chevron-post-l.glb",
    "position": {
     "x": 382.367,
@@ -8203,7 +8304,7 @@
    "yaw": 3.3056
   },
   {
-   "id": "bridge_chevron_12",
+   "id": "bridge_chevron_10",
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 404.847,
@@ -8213,7 +8314,7 @@
    "yaw": 3.662
   },
   {
-   "id": "bridge_chevron_13",
+   "id": "bridge_chevron_11",
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 423.335,
@@ -8537,7 +8638,7 @@
    "asset": "assets/processed/metal/razor-core-chains.glb",
    "position": {
     "x": 468.617,
-    "y": 0.0,
+    "y": 0.5,
     "z": 359.01
    },
    "yaw": 5.5564
@@ -8577,7 +8678,7 @@
    "asset": "assets/processed/metal/razor-core-chains.glb",
    "position": {
     "x": 479.56,
-    "y": 0.0,
+    "y": 0.5,
     "z": 342.883
    },
    "yaw": 0.0212
@@ -8607,40 +8708,10 @@
    "asset": "assets/processed/metal/razor-core-chains.glb",
    "position": {
     "x": 475.561,
-    "y": 0.0,
+    "y": 0.5,
     "z": 323.033
    },
    "yaw": 0.4887
-  },
-  {
-   "id": "core_roof_4",
-   "asset": "assets/processed/metal/riot-core-roof.glb",
-   "position": {
-    "x": 452.109,
-    "y": 0.0,
-    "z": 237.676
-   },
-   "yaw": -2.9147
-  },
-  {
-   "id": "core_rig_4",
-   "asset": "assets/processed/metal/riot-core-rig.glb",
-   "position": {
-    "x": 452.109,
-    "y": 0.0,
-    "z": 237.676
-   },
-   "yaw": -2.9147
-  },
-  {
-   "id": "core_chains_4",
-   "asset": "assets/processed/metal/razor-core-chains.glb",
-   "position": {
-    "x": 453.009,
-    "y": 0.0,
-    "z": 241.573
-   },
-   "yaw": 0.2269
   },
   {
    "id": "core_chevron_1",
@@ -8723,96 +8794,6 @@
    "yaw": -1.4021
   },
   {
-   "id": "cut_apron_1",
-   "asset": "assets/processed/metal/razor-cut-apron.glb",
-   "position": {
-    "x": 448.039,
-    "y": 0.0,
-    "z": 212.603
-   },
-   "yaw": -3.002,
-   "scale": [
-    1.567,
-    1.0,
-    1.24
-   ]
-  },
-  {
-   "id": "cut_apron_2",
-   "asset": "assets/processed/metal/razor-cut-apron.glb",
-   "position": {
-    "x": 446.371,
-    "y": 0.0,
-    "z": 205.768
-   },
-   "yaw": -2.3912,
-   "scale": [
-    1.0,
-    1.0,
-    0.284
-   ]
-  },
-  {
-   "id": "cut_apron_3",
-   "asset": "assets/processed/metal/razor-cut-apron.glb",
-   "position": {
-    "x": 446.339,
-    "y": 0.0,
-    "z": 201.228
-   },
-   "yaw": 2.9257,
-   "scale": [
-    1.0,
-    1.0,
-    0.787
-   ]
-  },
-  {
-   "id": "cut_apron_4",
-   "asset": "assets/processed/metal/razor-cut-apron.glb",
-   "position": {
-    "x": 446.337,
-    "y": 0.0,
-    "z": 196.179
-   },
-   "yaw": -2.6216,
-   "scale": [
-    1.0,
-    1.0,
-    0.363
-   ]
-  },
-  {
-   "id": "cut_apron_5",
-   "asset": "assets/processed/metal/razor-cut-apron.glb",
-   "position": {
-    "x": 433.73,
-    "y": 0.0,
-    "z": 110.788
-   },
-   "yaw": -3.002,
-   "scale": [
-    1.0,
-    1.0,
-    1.003
-   ]
-  },
-  {
-   "id": "cut_apron_6",
-   "asset": "assets/processed/metal/razor-cut-apron.glb",
-   "position": {
-    "x": 432.39,
-    "y": 0.0,
-    "z": 101.253
-   },
-   "yaw": -3.002,
-   "scale": [
-    1.0,
-    1.0,
-    1.003
-   ]
-  },
-  {
    "id": "cut_gate_1",
    "asset": "assets/processed/metal/razor-cut-gate.glb",
    "position": {
@@ -8832,7 +8813,7 @@
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
     "x": 444.838,
-    "y": 0.04,
+    "y": 0.065,
     "z": 189.826
    },
    "yaw": -3.002,
@@ -8847,7 +8828,7 @@
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
     "x": 443.446,
-    "y": 1.54,
+    "y": 1.552,
     "z": 179.924
    },
    "yaw": -3.002,
@@ -8961,7 +8942,7 @@
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
     "x": 436.174,
-    "y": 1.54,
+    "y": 1.552,
     "z": 128.182
    },
    "yaw": 0.1396,
@@ -8976,7 +8957,7 @@
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
     "x": 434.991,
-    "y": 0.04,
+    "y": 0.065,
     "z": 119.765
    },
    "yaw": 0.1396,
@@ -9680,9 +9661,9 @@
    "id": "finale_chevron_4",
    "asset": "assets/processed/metal/riot-chevron-post-r.glb",
    "position": {
-    "x": 85.496,
+    "x": 85.483,
     "y": 0.0,
-    "z": -64.629
+    "z": -64.229
    },
    "yaw": -3.173
   },
@@ -9792,21 +9773,6 @@
    "yaw": -0.2123
   },
   {
-   "id": "finale_pylon_2",
-   "asset": "assets/processed/metal/riot-flame-pylon.glb",
-   "position": {
-    "x": 132.049,
-    "y": 0.0,
-    "z": -96.233
-   },
-   "yaw": -0.0175,
-   "scale": [
-    1.1,
-    1.1,
-    1.1
-   ]
-  },
-  {
    "id": "finale_banner_3",
    "asset": "assets/processed/metal/riot-banner-a.glb",
    "position": {
@@ -9827,7 +9793,7 @@
    "yaw": -2.9322
   },
   {
-   "id": "finale_pylon_3",
+   "id": "finale_pylon_2",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
     "x": 92.056,
@@ -9852,7 +9818,7 @@
    "yaw": 0.1292
   },
   {
-   "id": "finale_pylon_4",
+   "id": "finale_pylon_3",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
     "x": 62.578,
@@ -9887,7 +9853,7 @@
    "yaw": -2.9322
   },
   {
-   "id": "finale_pylon_5",
+   "id": "finale_pylon_4",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
     "x": 21.452,
@@ -9912,7 +9878,7 @@
    "yaw": -2.7465
   },
   {
-   "id": "finale_pylon_6",
+   "id": "finale_pylon_5",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
     "x": -0.505,
@@ -9935,21 +9901,6 @@
     "z": -60.74
    },
    "yaw": -2.2515
-  },
-  {
-   "id": "finale_pylon_7",
-   "asset": "assets/processed/metal/riot-flame-pylon.glb",
-   "position": {
-    "x": -12.737,
-    "y": 0.0,
-    "z": -54.421
-   },
-   "yaw": 1.3852,
-   "scale": [
-    1.1,
-    1.1,
-    1.1
-   ]
   },
   {
    "id": "finale_banner_10",
@@ -10395,21 +10346,21 @@
    "id": "pit_nose_1",
    "asset": "assets/processed/metal/pit-wall-nose.glb",
    "position": {
-    "x": 104.453,
+    "x": 103.218,
     "y": 0.0,
-    "z": -91.687
+    "z": -90.861
    },
-   "yaw": -1.3617
+   "yaw": -0.6002
   },
   {
    "id": "pit_nose_2",
    "asset": "assets/processed/metal/pit-wall-nose.glb",
    "position": {
-    "x": -13.972,
+    "x": -12.872,
     "y": 0.0,
-    "z": 51.71
+    "z": 49.908
    },
-   "yaw": 0.0082
+   "yaw": -1.104
   },
   {
    "id": "pit_wall_44",
@@ -10835,21 +10786,21 @@
    "id": "pit_nose_3",
    "asset": "assets/processed/metal/pit-wall-nose.glb",
    "position": {
-    "x": 118.968,
+    "x": 117.484,
     "y": 0.0,
-    "z": -94.352
+    "z": -93.408
    },
-   "yaw": -1.4598
+   "yaw": -0.5489
   },
   {
    "id": "pit_nose_4",
    "asset": "assets/processed/metal/pit-wall-nose.glb",
    "position": {
-    "x": -13.808,
+    "x": -13.029,
     "y": 0.0,
-    "z": 73.166
+    "z": 71.567
    },
-   "yaw": 0.0073
+   "yaw": -0.9144
   },
   {
    "id": "pit_bay_1_1",
@@ -11135,7 +11086,7 @@
    "id": "pit_crew_1_0_1",
    "asset": "assets/processed/metal/pit-crew-a.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": -36.899
    },
@@ -11145,7 +11096,7 @@
    "id": "pit_crew_1_1_1",
    "asset": "assets/processed/metal/pit-crew-b.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": -33.099
    },
@@ -11155,27 +11106,32 @@
    "id": "pit_apron_prop_1",
    "asset": "assets/processed/metal/pit-crew-cart.glb",
    "position": {
-    "x": -34.75,
+    "x": -34.873,
     "y": 0.0,
-    "z": -30.999
+    "z": -30.599
    },
-   "yaw": 0.9708
-  },
-  {
-   "id": "pit_crew_2_0_1",
-   "asset": "assets/processed/metal/pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": -26.899
-   },
-   "yaw": 1.5708
+   "yaw": 1.5108,
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": -0.05,
+      "y": 0.675,
+      "z": 0.002
+     },
+     "size": [
+      1.95,
+      1.35,
+      0.917
+     ]
+    }
+   ]
   },
   {
    "id": "pit_crew_2_1_1",
    "asset": "assets/processed/metal/pit-crew-b.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": -23.099
    },
@@ -11185,17 +11141,32 @@
    "id": "pit_apron_prop_2",
    "asset": "assets/processed/metal/pit-equipment-cases.glb",
    "position": {
-    "x": -34.75,
+    "x": -34.18,
     "y": 0.0,
-    "z": -20.999
+    "z": -20.599
    },
-   "yaw": 2.1708
+   "yaw": 1.6308,
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.29,
+      "y": 0.545,
+      "z": -0.313
+     },
+     "size": [
+      3.68,
+      1.09,
+      1.675
+     ]
+    }
+   ]
   },
   {
    "id": "pit_crew_3_0_1",
    "asset": "assets/processed/metal/pit-crew-a.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": -16.899
    },
@@ -11205,7 +11176,7 @@
    "id": "pit_crew_3_1_1",
    "asset": "assets/processed/metal/pit-crew-b.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": -13.099
    },
@@ -11215,27 +11186,32 @@
    "id": "pit_apron_prop_3",
    "asset": "assets/processed/metal/pit-tire-stack.glb",
    "position": {
-    "x": -34.75,
+    "x": -34.829,
     "y": 0.0,
-    "z": -10.999
+    "z": -10.599
    },
-   "yaw": 0.9708
-  },
-  {
-   "id": "pit_crew_4_0_1",
-   "asset": "assets/processed/metal/pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": -6.899
-   },
-   "yaw": 1.5708
+   "yaw": 1.5108,
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.344,
+      "y": 0.803,
+      "z": 0.074
+     },
+     "size": [
+      1.691,
+      1.605,
+      1.151
+     ]
+    }
+   ]
   },
   {
    "id": "pit_crew_4_1_1",
    "asset": "assets/processed/metal/pit-crew-b.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": -3.099
    },
@@ -11245,17 +11221,32 @@
    "id": "pit_apron_prop_4",
    "asset": "assets/processed/metal/pit-crew-cart.glb",
    "position": {
-    "x": -34.75,
+    "x": -34.873,
     "y": 0.0,
-    "z": -0.999
+    "z": -0.599
    },
-   "yaw": 2.1708
+   "yaw": 1.6308,
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": -0.05,
+      "y": 0.675,
+      "z": 0.002
+     },
+     "size": [
+      1.95,
+      1.35,
+      0.917
+     ]
+    }
+   ]
   },
   {
    "id": "pit_crew_5_0_1",
    "asset": "assets/processed/metal/pit-crew-a.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": 3.101
    },
@@ -11265,7 +11256,7 @@
    "id": "pit_crew_5_1_1",
    "asset": "assets/processed/metal/pit-crew-b.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": 6.901
    },
@@ -11275,27 +11266,32 @@
    "id": "pit_apron_prop_5",
    "asset": "assets/processed/metal/pit-equipment-cases.glb",
    "position": {
-    "x": -34.75,
+    "x": -34.18,
     "y": 0.0,
-    "z": 9.001
+    "z": 9.401
    },
-   "yaw": 0.9708
-  },
-  {
-   "id": "pit_crew_6_0_1",
-   "asset": "assets/processed/metal/pit-crew-a.glb",
-   "position": {
-    "x": -34.7,
-    "y": 0.0,
-    "z": 13.101
-   },
-   "yaw": 1.5708
+   "yaw": 1.5108,
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.29,
+      "y": 0.545,
+      "z": -0.313
+     },
+     "size": [
+      3.68,
+      1.09,
+      1.675
+     ]
+    }
+   ]
   },
   {
    "id": "pit_crew_6_1_1",
    "asset": "assets/processed/metal/pit-crew-b.glb",
    "position": {
-    "x": -34.7,
+    "x": -35.05,
     "y": 0.0,
     "z": 16.901
    },
@@ -11305,11 +11301,26 @@
    "id": "pit_apron_prop_6",
    "asset": "assets/processed/metal/pit-tire-stack.glb",
    "position": {
-    "x": -34.75,
+    "x": -34.829,
     "y": 0.0,
-    "z": 19.001
+    "z": 19.401
    },
-   "yaw": 2.1708
+   "yaw": 1.6308,
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.344,
+      "y": 0.803,
+      "z": 0.074
+     },
+     "size": [
+      1.691,
+      1.605,
+      1.151
+     ]
+    }
+   ]
   },
   {
    "id": "pit_yard_1_1",
@@ -11926,6 +11937,21 @@
    "id": "mid_scaffold-tower_4",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
+    "x": -19.399,
+    "y": 0.0,
+    "z": 254.427
+   },
+   "yaw": 1.0993,
+   "scale": [
+    1.052,
+    1.052,
+    1.052
+   ]
+  },
+  {
+   "id": "mid_scaffold-tower_5",
+   "asset": "assets/processed/metal/riot-scaffold-tower.glb",
+   "position": {
     "x": -23.151,
     "y": 0.0,
     "z": 325.469
@@ -11938,7 +11964,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_5",
+   "id": "mid_scaffold-tower_6",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 27.076,
@@ -12283,7 +12309,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_6",
+   "id": "mid_scaffold-tower_7",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 61.785,
@@ -12298,7 +12324,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_7",
+   "id": "mid_scaffold-tower_8",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 131.554,
@@ -12313,7 +12339,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_8",
+   "id": "mid_scaffold-tower_9",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 206.494,
@@ -12328,7 +12354,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_9",
+   "id": "mid_scaffold-tower_10",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 236.953,
@@ -12343,7 +12369,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_10",
+   "id": "mid_scaffold-tower_11",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 304.411,
@@ -12358,7 +12384,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_11",
+   "id": "mid_scaffold-tower_12",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 301.195,
@@ -12373,7 +12399,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_12",
+   "id": "mid_scaffold-tower_13",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 500.282,
@@ -12388,7 +12414,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_13",
+   "id": "mid_scaffold-tower_14",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 491.193,
@@ -12553,7 +12579,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_14",
+   "id": "mid_scaffold-tower_15",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 385.993,
@@ -12568,7 +12594,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_15",
+   "id": "mid_scaffold-tower_16",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 325.213,
@@ -12583,7 +12609,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_16",
+   "id": "mid_scaffold-tower_17",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 304.951,
@@ -12598,7 +12624,7 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_17",
+   "id": "mid_scaffold-tower_18",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
     "x": 266.228,
@@ -12791,16 +12817,6 @@
    "id": "adboard_2",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": -22.58,
-    "y": 0.0,
-    "z": 221.967
-   },
-   "yaw": 1.6581
-  },
-  {
-   "id": "adboard_3",
-   "asset": "assets/processed/metal/riot-adboards.glb",
-   "position": {
     "x": 6.278,
     "y": 0.0,
     "z": 234.408
@@ -12808,7 +12824,7 @@
    "yaw": -0.8727
   },
   {
-   "id": "adboard_4",
+   "id": "adboard_3",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 15.707,
@@ -12818,7 +12834,7 @@
    "yaw": -1.8937
   },
   {
-   "id": "adboard_5",
+   "id": "adboard_4",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": -15.851,
@@ -12828,17 +12844,7 @@
    "yaw": 1.2217
   },
   {
-   "id": "adboard_6",
-   "asset": "assets/processed/metal/riot-adboards.glb",
-   "position": {
-    "x": -13.144,
-    "y": 0.0,
-    "z": 311.137
-   },
-   "yaw": 2.1642
-  },
-  {
-   "id": "adboard_7",
+   "id": "adboard_5",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 15.76,
@@ -12948,7 +12954,7 @@
    "yaw": 2.0624
   },
   {
-   "id": "adboard_8",
+   "id": "adboard_6",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 467.223,
@@ -12958,7 +12964,7 @@
    "yaw": 3.8537
   },
   {
-   "id": "adboard_9",
+   "id": "adboard_7",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 487.105,
@@ -12968,7 +12974,7 @@
    "yaw": 4.3982
   },
   {
-   "id": "adboard_10",
+   "id": "adboard_8",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 489.797,
@@ -12978,7 +12984,7 @@
    "yaw": -1.3404
   },
   {
-   "id": "adboard_11",
+   "id": "adboard_9",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 474.521,
@@ -13038,7 +13044,7 @@
    "yaw": -0.9381
   },
   {
-   "id": "adboard_12",
+   "id": "adboard_10",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 437.231,
@@ -13048,7 +13054,7 @@
    "yaw": -1.1931
   },
   {
-   "id": "adboard_13",
+   "id": "adboard_11",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 425.362,
@@ -13058,7 +13064,7 @@
    "yaw": -0.9767
   },
   {
-   "id": "adboard_14",
+   "id": "adboard_12",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 408.707,
@@ -13068,7 +13074,7 @@
    "yaw": -0.7603
   },
   {
-   "id": "adboard_15",
+   "id": "adboard_13",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 388.044,
@@ -13078,7 +13084,7 @@
    "yaw": -0.5438
   },
   {
-   "id": "adboard_16",
+   "id": "adboard_14",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 356.061,
@@ -13088,7 +13094,7 @@
    "yaw": -3.5063
   },
   {
-   "id": "adboard_17",
+   "id": "adboard_15",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 333.044,
@@ -13098,7 +13104,7 @@
    "yaw": -3.6624
   },
   {
-   "id": "adboard_18",
+   "id": "adboard_16",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 311.941,
@@ -13108,7 +13114,7 @@
    "yaw": -3.8186
   },
   {
-   "id": "adboard_19",
+   "id": "adboard_17",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 293.266,
@@ -13118,7 +13124,7 @@
    "yaw": -3.9748
   },
   {
-   "id": "adboard_20",
+   "id": "adboard_18",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 296.809,
@@ -13128,7 +13134,7 @@
    "yaw": -0.8687
   },
   {
-   "id": "adboard_21",
+   "id": "adboard_19",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 277.709,
@@ -13138,7 +13144,7 @@
    "yaw": -0.6228
   },
   {
-   "id": "adboard_22",
+   "id": "adboard_20",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 254.697,
@@ -13148,7 +13154,7 @@
    "yaw": -0.3768
   },
   {
-   "id": "adboard_23",
+   "id": "adboard_21",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 229.157,
@@ -13378,17 +13384,7 @@
    "yaw": -0.7712
   },
   {
-   "id": "adboard_24",
-   "asset": "assets/processed/metal/riot-adboards.glb",
-   "position": {
-    "x": 173.221,
-    "y": 0.0,
-    "z": -67.214
-   },
-   "yaw": -3.034
-  },
-  {
-   "id": "adboard_25",
+   "id": "adboard_22",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 147.105,
@@ -13398,7 +13394,7 @@
    "yaw": -3.3539
   },
   {
-   "id": "adboard_26",
+   "id": "adboard_23",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 126.706,
@@ -13408,7 +13404,7 @@
    "yaw": 0.0474
   },
   {
-   "id": "adboard_27",
+   "id": "adboard_24",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 73.142,
@@ -13418,7 +13414,7 @@
    "yaw": -3.4941
   },
   {
-   "id": "adboard_28",
+   "id": "adboard_25",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 56.622,
@@ -13428,17 +13424,7 @@
    "yaw": -0.0314
   },
   {
-   "id": "adboard_29",
-   "asset": "assets/processed/metal/riot-adboards.glb",
-   "position": {
-    "x": 28.467,
-    "y": 0.0,
-    "z": -92.687
-   },
-   "yaw": 0.2713
-  },
-  {
-   "id": "adboard_30",
+   "id": "adboard_26",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 0.816,
@@ -13691,9 +13677,9 @@
    "id": "breakneck_scaffold_3",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
-    "x": -14.806,
+    "x": -15.203,
     "y": 0.0,
-    "z": 360.356
+    "z": 360.402
    },
    "yaw": 1.6866,
    "scale": [
@@ -13706,9 +13692,9 @@
    "id": "breakneck_scaffold_4",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
-    "x": 10.622,
+    "x": 11.02,
     "y": 0.0,
-    "z": 357.397
+    "z": 357.351
    },
    "yaw": -1.455,
    "scale": [
@@ -14894,6 +14880,8 @@
   "finale_chicane": 352
  },
  "assets": [
+  "assets/processed/metal/iron-flame-grate.glb",
+  "assets/processed/metal/iron-pyro-rack.glb",
   "assets/processed/metal/pit-bay-a.glb",
   "assets/processed/metal/pit-bay-b.glb",
   "assets/processed/metal/pit-bay-c.glb",
@@ -14932,7 +14920,6 @@
   "assets/processed/metal/razor-bridge-stays.glb",
   "assets/processed/metal/razor-bridge-truss.glb",
   "assets/processed/metal/razor-core-chains.glb",
-  "assets/processed/metal/razor-cut-apron.glb",
   "assets/processed/metal/razor-cut-climb.glb",
   "assets/processed/metal/razor-cut-crane.glb",
   "assets/processed/metal/razor-cut-gate.glb",

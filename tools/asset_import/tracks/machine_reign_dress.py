@@ -26,6 +26,9 @@ SIZE = {
     'tf-bridge-truss': (7.6, 12.4), 'tf-bridge-broken-a': (10.9, 12.8), 'tf-bridge-broken-b': (10.9, 12.6), 'tf-bridge-pier': (8.8, 8.8), 'tf-hammer-gantry': (37.0, 4.0),
     'tf-tunnel-portal': (20.0, 5.9), 'tf-tunnel-segment': (9.7, 10.0), 'tf-trestle': (17.0, 6.0),
     **{'tf-pit-bay-sign-%d' % i: (2.9, .4) for i in range(1, 13)}, 'tf-rock-boulder-b': (4.1, 4.2), 'tf-peak-a': (210, 210), 'tf-peak-b': (180, 180), 'tf-peak-c': (240, 240),
+    # the integration kit (assets/blender/metal/README.md): bay props, the loading dock, the trestle under an observation terrace and the SECTOR boards
+    'tf-pit-cart': (1.1, .6), 'tf-pit-tyres': (1.6, 1.0), 'tf-pit-display': (1.6, .5), 'tf-loading-dock': (24.6, 6.6), 'tf-deck-support': (18.1, 5.0),
+    **{'tf-sector-sign-%d' % i: (3.0, .7) for i in range(1, 9)},
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-big'
@@ -88,9 +91,13 @@ def dress(P, ctx):
     cuts.tunnel(P, ctx)
     from tracks import machine_reign_dress_pit as pit
     pit.dress_pit(P, ctx)
+    cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the plateau)
+    from tracks import machine_reign_dress_yard as yard
+    yard.observation_decks(P, ctx)                             # the crowds on their trestles take their ground before the mountain and the works
     road.pylons(P, ctx)
     mountain.mountain(P, ctx)
     road.road(P, ctx)
+    yard.sector_signs(P, ctx)                                  # after the bend boards: they have the first claim on the barrier line, the SECTOR boards take what is left
     far.gorge(P, ctx)
     mountain.spires(P, ctx)
     mountain.peaks(P, ctx)
@@ -102,9 +109,15 @@ def dress(P, ctx):
     return P
 
 
+CHEER_RADIUS, CHEER_GAIN = 55.0, 1.6        # a kart this close makes a crowd jump higher (life.lua: `cheer`): full strength at the crowd, none at the radius (as on the Cathedral Circuit)
+
+
 def life(P, ctx):
     from tracks import machine_reign_dress_far as far
-    out = list(P.hardware) + crowd_entries(P) + flag_entries(P, amplitude=.26, speed=.5)
+    crowds = crowd_entries(P)
+    for crowd in crowds:
+        crowd['environment_animation'].update(cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
+    out = list(P.hardware) + crowds + flag_entries(P, amplitude=.26, speed=.5)
     far.bolts(P, ctx, out)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
