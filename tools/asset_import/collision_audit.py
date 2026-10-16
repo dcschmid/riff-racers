@@ -4,6 +4,7 @@
 
   wall_gaps      barrier pieces that leave a gap to the next one (a kart is 1.7 m wide; the pieces of a bend used to leave up to 2.4 m on its outside)
   road_holes     grid points of the raised road (asphalt and shoulder up to 1 m inside the barrier) that no road or deck slab covers (a kart falls through them)
+  route_intruders  landmarks with a vertex in the kart volume of a shortcut (a prop that stands beside a raised deck and reaches up into it: invisible to the ghost audit, which looks at the prop's own base height)
   ghost_solids   solid props (the slab between 0.25 and 3.3 m above their base, measured from the glTF) that stand where a kart can be, at the height of the road, with no collider
                  box of the generated scene within 0.4 m of them (a barrier, a pit wall or a ramp cheek makes a prop solid by itself)
 The actual-engine counterpart is tools/validation/collision_probe.py (it drives into all of it). Small decoration is a ghost on purpose: GHOST_OK lists it.
@@ -31,7 +32,17 @@ GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 
             # Razorline Riot: the climb and the descent of the Catwalk Cut are deck modules on trestles: the deck plate itself rises 1.5 m across the module, so the flat slab of this audit (0.25-1.75 m above
             # the module's low end) always contains it; what stands on it is a lamp post at each corner and a rope between them (thin decoration, the rope hangs above kart height). The cut-probe
             # drives the whole deck
-            'razor-cut-climb')
+            'razor-cut-climb',
+            # Frostfire Run: the pit crew stands against the counter wall of the bay row (the wall holds the kart 0.2 m off it); the lantern posts of the High Road are bolted to the outside of the
+            # deck edge and the landing lights stand beside the landing deck (thin posts, as the torches and lanterns of the Cathedral)
+            'ff-pit-crew', 'ff-high-post', 'ff-landing-light',
+            # the stone body of the Hellfire Leap's take-off abutment lies under the ramp plank and the approach deck (everything a kart can reach there is the plank), its parapet fragments stand
+            # outside the deck edge
+            'ff-leap-takeoff', 'ff-leap-landing')
+
+
+# the dressing of the routes themselves: the portals and gates stand astride their route (their legs are outside the deck), the mouth seals and ramp abutments lie below or beside it
+ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-')
 
 
 def load(track_id):
@@ -190,19 +201,112 @@ def ghost_solids(track):
     return out
 
 
+def route_intruders(track, band=(-.3, 4.0), margin=.2):
+    """[(landmark id, asset, route id, metres along the route)] landmarks with a vertex inside the kart volume of a shortcut: within half the route's width (plus `margin`) of its polyline and between `band` metres
+    above its deck. The ghost audit only looks at the height of the prop's own base, so a tall prop (a basalt body, an ice slab, a lava fall) that stands on the ground beside a raised deck and reaches up into it
+    is invisible to it. Props that are solid by design carry collision boxes (`ghost_colliders.add`); everything else, a mesh that lies in the deck's way, is reported."""
+    import numpy as np
+    out = []
+    for item in track['landmarks']:
+        name = Path(item.get('asset', '')).stem
+        if not name or name.startswith(ROUTE_FURNITURE) or item.get('collision_boxes'):
+            continue
+        try:
+            v = ghost_colliders.vertices(item['asset'])
+        except (OSError, KeyError, ValueError):
+            continue
+        sc = item.get('scale') or [1, 1, 1]
+        if not isinstance(sc, list):
+            sc = [sc] * 3
+        p, yaw = item['position'], item['yaw']
+        s_, c_ = math.sin(yaw), math.cos(yaw)
+        lx, ly, lz = v[:, 0] * sc[0], v[:, 1] * sc[1], v[:, 2] * sc[2]
+        wx, wy, wz = p['x'] + c_ * lx + s_ * lz, p.get('y', 0) + ly, p['z'] - s_ * lx + c_ * lz
+        reach = math.hypot(wx.max() - wx.min(), wz.max() - wz.min())
+        for route in track.get('shortcuts', []):
+            run = 0.0
+            for a, b in zip(route['points'], route['points'][1:]):
+                dx, dz = b['x'] - a['x'], b['z'] - a['z']
+                seg = math.hypot(dx, dz) or 1.0
+                if math.hypot(p['x'] - a['x'] - dx / 2, p['z'] - a['z'] - dz / 2) > reach + seg:
+                    run += seg
+                    continue
+                u = np.clip(((wx - a['x']) * dx + (wz - a['z']) * dz) / (seg * seg), 0, 1)
+                near = np.hypot(wx - a['x'] - dx * u, wz - a['z'] - dz * u) < route['width'] / 2 + margin
+                above = wy - (a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u)
+                hit = near & (above > band[0]) & (above < band[1]) if not a.get('air') else near & False
+                if hit.any():
+                    out.append((item['id'], name, route['id'], round(run + float(u[hit][0]) * seg, 1)))
+                    break
+                run += seg
+            else:
+                continue
+            break
+    return out
+
+
+def pit_intruders(track, own=('ff-pit-', 'tf-pit-', 'pit-'), margin=.5, band=(-.3, 4.5)):
+    """[(landmark id, asset, vertices inside)] landmarks that are not part of the pit's own dressing (`own`: name prefixes) and have a vertex inside the pit lane footprint (the lane plus the apron in front of
+    the bays, widened by `margin` m) between `band` metres above the lane's surface: a ground plate, a peak or a wall that stands over the lane (the kart drives through a mountain). The centre of a big prop
+    can stand 40 m from the lane while its body reaches over it, which the placer's clearance check (centre only) does not see. The mouth and tail seals of the lane are barrier pieces of the pit's own
+    dressing and are excluded by their asset, the shortcut seals likewise (`own` carries the barrier of the track when it uses one)."""
+    import numpy as np
+    from track_geometry import pit_clearance, pit_segments
+    if not track.get('pitlane'):
+        return []
+    segs = pit_segments(track)
+    reach = max(max(sg['left'], sg['right']) for sg in segs) + margin + 2.0
+    x0 = min(min(sg['p']['x'], sg['q']['x']) for sg in segs) - reach
+    x1 = max(max(sg['p']['x'], sg['q']['x']) for sg in segs) + reach
+    z0 = min(min(sg['p']['z'], sg['q']['z']) for sg in segs) - reach
+    z1 = max(max(sg['p']['z'], sg['q']['z']) for sg in segs) + reach
+    out = []
+    for item in track['landmarks']:
+        name = Path(item.get('asset', '')).stem
+        if not name or name.startswith(tuple(own)):
+            continue
+        try:
+            v = ghost_colliders.vertices(item['asset'])
+        except (OSError, KeyError, ValueError):
+            continue
+        sc = item.get('scale') or [1, 1, 1]
+        if not isinstance(sc, list):
+            sc = [sc] * 3
+        p, yaw = item['position'], item['yaw']
+        s_, c_ = math.sin(yaw), math.cos(yaw)
+        lx, ly, lz = v[:, 0] * sc[0], v[:, 1] * sc[1], v[:, 2] * sc[2]
+        wx, wy, wz = p['x'] + c_ * lx + s_ * lz, p.get('y', 0) + ly, p['z'] - s_ * lx + c_ * lz
+        if wx.max() < x0 or wx.min() > x1 or wz.max() < z0 or wz.min() > z1:
+            continue
+        keep = np.where((wy > band[0]) & (wy < band[1]) & (wx > x0) & (wx < x1) & (wz > z0) & (wz < z1))[0]
+        if len(keep) == 0:
+            continue
+        keep = keep[::max(1, len(keep) // 600)]
+        inside = sum(1 for i in keep if pit_clearance(track, float(wx[i]), float(wz[i])) <= margin)
+        if inside:
+            out.append((item['id'], name, inside))
+    return out
+
+
 def main():
     track = load(sys.argv[1] if len(sys.argv) > 1 else 'cathedral_of_ash')
     gaps = wall_gaps(track)
     holes, samples = road_holes(track)
     ghosts = ghost_solids(track)
-    print(f"{track['id']}: {len(gaps)} barrier gaps over .6 m (max {max([g[0] for g in gaps], default=0)} m), {len(holes)} nodes with holes in the raised road ({samples} samples), {len(ghosts)} ghost solids")
+    intruders = route_intruders(track)
+    pit_in = pit_intruders(track)
+    print(f"{track['id']}: {len(gaps)} barrier gaps over .6 m (max {max([g[0] for g in gaps], default=0)} m), {len(holes)} nodes with holes in the raised road ({samples} samples), {len(ghosts)} ghost solids, {len(intruders)} meshes in a shortcut, {len(pit_in)} meshes over the pit lane (information)")
     for g in gaps[:10]:
         print('  gap', g)
     for h in holes[:10]:
         print('  hole', h)
     for g in ghosts[:20]:
         print('  ghost', g)
-    return 1 if gaps or holes or ghosts else 0
+    for g in intruders[:20]:
+        print('  in a route', g)
+    for g in pit_in[:20]:
+        print('  over the pit lane', g)
+    return 1 if gaps or holes or ghosts else 0          # the route-volume list is information for the other tracks (their gates and trusses stand astride their routes on purpose); Frostfire Run pins it at 0 in tests/test_collision_audit.py
 
 
 if __name__ == '__main__':

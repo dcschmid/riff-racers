@@ -1,4 +1,4 @@
--- Opt-in art/gameplay review start (racing.review_node=<node>): puts the player on the racing line
+-- Opt-in art/gameplay review start (racing.review_node=<node>; racing.review_route=<route>:<metres>; racing.review_pit=<metres>): puts the player on the racing line
 -- at a node with some speed, gates consistent, the rest of the field parked. Never used in normal play.
 local query=require "game.core.track.query"
 local M={}
@@ -49,12 +49,45 @@ local function on_route(session,spec)
     end
     return false
 end
+-- Review start in the pit lane: racing.review_pit=<metres along the lane> puts the player in the lane there, heading along it, with racing.review_speed (art review of the lane, its bays and what stands around it).
+local function in_pit_lane(session,metres)
+    local track=session.track
+    local pit=track.pitlane
+    if not (pit and pit.segments) then return false end
+    local x,z,yaw
+    for _,sg in ipairs(pit.segments) do
+        if metres<=sg.s+sg.length then
+            local f=math.max(0,(metres-sg.s)/sg.length)
+            x,z,yaw=sg.x+sg.dx*sg.length*f,sg.z+sg.dz*sg.length*f,sg.yaw
+            break
+        end
+    end
+    if not x then local sg=pit.segments[#pit.segments];x,z,yaw=sg.x+sg.dx*sg.length,sg.z+sg.dz*sg.length,sg.yaw end
+    local k,d=session.karts[1],session.race.drivers[1]
+    k.x,k.z,k.yaw=x,z,yaw
+    k.y=(track.points[pit.entry_node].y or 0)+.28
+    local speed=tonumber(require("game.core.build_info").dev_config("racing.review_speed","18")) or 18
+    k.vx,k.vz,k.speed=math.sin(yaw)*speed,math.cos(yaw)*speed,speed
+    local best=pit.respawns and pit.respawns[1]
+    for _,spawn in ipairs(pit.respawns or {}) do if spawn.s<=metres then best=spawn end end
+    local gate=best and best.gate or 1
+    d.last_gate=gate;d.next_gate=gate%#track.checkpoints+1;d.passed=gate-1
+    for j=2,#session.karts do
+        session.race.drivers[j].finished=true
+        session.karts[j].x,session.karts[j].z=3000+j*20,3000
+    end
+    session.race.phase="racing"
+    print(string.format("REVIEW_PIT s=%s x=%.1f z=%.1f yaw=%.2f",metres,x,z,yaw))
+    return true
+end
 function M.apply(session)
     -- Review aid: racing.physics_debug=1 draws every collision shape (the engine's own debug draw, rendered by the world pass); development builds only.
     if require("game.core.build_info").dev_config("racing.physics_debug","0")=="1" then msg.post("@system:","toggle_physics_debug") end
     -- racing.review_clock=<seconds> freezes the race clock, so the timed hazards (rockfall, jets, the bell) hold the pose of that moment of their cycle while the kart drives past.
     local freeze=tonumber(require("game.core.build_info").dev_config("racing.review_clock",""))
     if freeze then session.clock_freeze=freeze;print("REVIEW_CLOCK "..freeze) end
+    local pit_s=tonumber(require("game.core.build_info").dev_config("racing.review_pit",""))
+    if pit_s and in_pit_lane(session,pit_s) then return true end
     local route=require("game.core.build_info").dev_config("racing.review_route","")
     if route~="" and on_route(session,route) then return true end
     local node=tonumber(require("game.core.build_info").dev_config("racing.review_node","0")) or 0

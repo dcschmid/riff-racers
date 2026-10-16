@@ -37,7 +37,7 @@ def staff(P, ctx):
 def flags(P, ctx):
     """Pennants on timber poles at the barrier, the cloth pointing away from the road."""
     k = 0
-    for zone, pitch in (('start', 48.0), ('fang', 60.0), ('split', 56.0), ('maw', 40.0), ('rift', 64.0), ('collapse', 64.0), ('valhalla', 52.0)):
+    for zone, pitch in (('start', 70.0), ('fang', 76.0), ('split', 70.0), ('maw', 50.0), ('rift', 80.0), ('collapse', 80.0), ('valhalla', 84.0)):      # one pennant in four fewer than the first pass: the race collection holds 256 model components
         lo, hi = ctx.zone(zone)
         for node, along in stations(ctx, lo + 1, hi - 1, pitch, first=pitch / 2):
             side = 1 if k % 2 == 0 else -1

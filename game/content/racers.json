@@ -359,5 +359,61 @@
       "kart": "ironclad"
     }
   ],
-  "wheel_factory": "#wheels_kart_wheel"
+  "wheel_factory": "#wheels_kart_wheel",
+  "race_entries": [
+    {
+      "driver": "mika_blaze",
+      "kart": "groove_machine"
+    },
+    {
+      "driver": "jax_riot",
+      "kart": "riff_runner"
+    },
+    {
+      "driver": "nova_pulse",
+      "kart": "riff_runner"
+    },
+    {
+      "driver": "miles_groove",
+      "kart": "riff_runner"
+    },
+    {
+      "driver": "ella_rune",
+      "kart": "ironclad"
+    },
+    {
+      "driver": "kira_volt",
+      "kart": "road_howler"
+    },
+    {
+      "driver": "mika_blaze",
+      "kart": "ironclad",
+      "personality_variant": "late_attacker"
+    },
+    {
+      "driver": "jax_riot",
+      "kart": "road_howler",
+      "personality_variant": "pressure_defender"
+    },
+    {
+      "driver": "nova_pulse",
+      "kart": "road_howler",
+      "personality_variant": "late_braker"
+    },
+    {
+      "driver": "miles_groove",
+      "kart": "ironclad",
+      "personality_variant": "clean_attacker"
+    },
+    {
+      "driver": "ella_rune",
+      "kart": "ironclad",
+      "personality_variant": "steady_climber"
+    },
+    {
+      "driver": "kira_volt",
+      "kart": "riff_runner",
+      "personality_variant": "route_specialist"
+    }
+  ]
 }

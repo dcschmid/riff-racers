@@ -1,6 +1,7 @@
 {
-  "track_geometry_sha256": "777a48473ec75b633646f161af9e7b48ab6cedafa409b9333a08711a976e511a",
+  "track_geometry_sha256": "dbf50d417c759cf8bd3e2e97ca62c6ca506f4f772d03897d1d89f6b9a1d25b73",
   "landmark_sources_sha256": {
+    "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
     "assets/processed/metal/iron-pyro-rack.glb": "1e00c6c2414c7f884acad3c9e609dcd3f8bb8a3c7e053de243ab80616fac8cce",
     "assets/processed/metal/pit-bay-a.glb": "72a95d7406bffdc3571ac93b21ac1cc78a64027384d9f0c68cc9ed21a92cb8c8",
@@ -104,7 +105,7 @@
     "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
     "circuit_chunks": "f3356bbe56725f84689cb4c3e425b1c97f776a4f886bf34423e1e8ad305bdfef",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
-    "circuit_masonry": "3e5b707eac90186394cdcffaf3e7b2da67c763eb8405427ecc270402f97fdea4",
+    "circuit_masonry": "ee9e37eadf6038182ae4d0b6467d5f842f52bb5591e0832a69ef5b1bdb0e644e",
     "track_geometry": "784a5b2207e317c7f694479193170aebfef8b412a92df88d6d5d56ce26b0ec4c"
   },
   "chunk_triangles": {
@@ -117,8 +118,8 @@
     "c07_core": 64192,
     "c08_core": 58396,
     "c09_core": 47368,
-    "c10_detour": 68916,
-    "c11_ring": 105136,
+    "c10_detour": 71924,
+    "c11_ring": 105888,
     "c12_ring": 108210,
     "c13_finale": 205188,
     "c14_finale": 282538,

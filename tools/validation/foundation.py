@@ -18,19 +18,19 @@ def validate(root):
     modes=data['difficulties'];mode_ids=ids(modes,'difficulty')
     need('headliner' in mode_ids,'missing default Headliner')
     for mode in modes:
-        need(type(mode.get('racer_count')) is int and 2<=mode['racer_count']<=32,'racer_count must be 2..32')
+        need(type(mode.get('racer_count')) is int and mode['racer_count']==12,'every difficulty requires 12 racers')
         need(type(mode.get('lap_count')) is int and 1<=mode['lap_count']<=12,'lap_count must be 1..12')
         if 'solo_ai_count' in mode:need(mode['solo_ai_count']==mode.get('racer_count',0)-1,'Solo AI count must preserve the grid')
         if 'coop_ai_count' in mode:need(type(mode['coop_ai_count']) is int and mode['coop_ai_count']==mode.get('racer_count',0)-2,'invalid co-op AI count')
         need(mode.get('character') in ('FORGIVING','CASUAL','RECOMMENDED','SHARP','RELENTLESS'),'difficulty needs character')
         capabilities=mode.get('ai',{})
-        normalized=('corner_execution','braking_execution','throttle_execution','overtaking','defending','shortcut_competence','jump_competence','line_accuracy','risk_tolerance','recovery_skill','boost_timing')
+        normalized=('corner_execution','braking_execution','throttle_execution','overtaking','defending','shortcut_competence','jump_competence','line_accuracy','risk_tolerance','recovery_skill','boost_timing','mistake_severity')
         for key in normalized:need(number(capabilities.get(key),0,1),'invalid difficulty AI capability '+key)
         for key,bounds in {'following_distance':(1.7,12),'decision_hz':(4,15),'mistakes_per_minute':(.01,5),'reaction_delay':(.05,1)}.items():need(number(capabilities.get(key),*bounds),'invalid difficulty AI parameter '+key)
         need(bool(mode.get('name')) and bool(mode.get('description')),'difficulty needs display text')
         for key in ('ai_skill','ai_consistency'):need(number(mode.get(key),0,1),'invalid '+key)
         for key in ('ai_aggression_modifier','mistake_modifier','reward_multiplier'):need(number(mode.get(key),0,3),'invalid '+key)
-        need(number(mode.get('rubber_band'),0,.03),'rubber band must be at most 3%')
+        need(mode.get('rubber_band')==0,'race difficulty must not add catch-up')
     for key,value in data['ai'].items():need(number(value,0,120),'invalid AI parameter '+key)
     scoring=data['scoring'];style=scoring['style']
     need(len(style['levels'])==len(style['actions']) and style['levels'][0]==1 and style['levels'][-1]<=3,'invalid style tiers')
@@ -84,10 +84,22 @@ def validate(root):
         if slot.get('default'):need(all(bool(slot['default'].get(k)) for k in ('name','blurb','effect')),'Garage default needs presentation copy')
     need(all(r['type'] in slot_ids for r in data['rewards']),'reward without Garage slot')
     roster=json.loads((root/'game/content/racers.json').read_text())
+    traits=('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time')
     for id,p in data['personalities'].items():
         need(id in roster['drivers'],'unknown AI personality driver')
-        for key in ('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time'):need(number(p.get(key),0,1),'invalid personality '+key)
+        for profile in [p,*p.get('variants',{}).values()]:
+            for key in traits:need(number(profile.get(key),0,1),'invalid personality '+key)
+            need(bool(profile.get('archetype')),'personality needs an archetype')
     need(set(roster['drivers'])<=set(data['personalities']),'missing driver AI personality')
+    race_entries=roster.get('race_entries',[])
+    need(len(race_entries)==max(m['racer_count'] for m in modes),'competitive roster must fill the field')
+    identities=set()
+    for entry in race_entries:
+        driver=entry.get('driver');variant=entry.get('personality_variant')
+        need(driver in roster['drivers'] and entry.get('kart') in roster['karts'],'invalid competitive entry')
+        personality=data['personalities'].get(driver,{})
+        need(variant is None or variant in personality.get('variants',{}),'unknown personality variant')
+        identity=(driver,variant);need(identity not in identities,'duplicate competitive driving profile');identities.add(identity)
     worlds={w['id'] for w in json.loads((root/'game/content/worlds.json').read_text())}
     by_id={t['id']:t for t in tracks}
     for id,cup in data.get('championships',{}).items():
@@ -113,7 +125,7 @@ def validate(root):
         path=root/(track['runtime_module'].replace('.','/')+'.json')
         if path.exists():
             geometry=json.loads(path.read_text());capacity=geometry.get('max_grid_size',len(geometry['spawns']))
-            need(type(capacity) is int and 2<=capacity<=len(geometry['spawns']),'invalid track grid capacity')
+            need(type(capacity) is int and max(m['racer_count'] for m in modes)<=capacity<=len(geometry['spawns']),'track must support the complete race field')
     campaign=data['progression'].get('campaign',{});trophies=campaign.get('trophies',[]);ids(trophies,'trophy')
     positions=[t.get('position') for t in trophies]
     need(bool(trophies) and all(type(n) is int and n>=1 for n in positions) and positions==sorted(set(positions)),'trophy positions must be unique ascending integers')

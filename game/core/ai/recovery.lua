@@ -8,11 +8,15 @@ function M.step(ai,kart,error,distance,dt,p)
     local recovering=ai.trouble>C.recover_turn_after or ai.reverse_until and ai.time<ai.reverse_until
     if not recovering then
         ai.recovering=false
-        if math.abs(error)<.8 and kart.speed>6 and distance<6 then ai.recovery_elapsed=0 end
+        local forward=kart.vx*math.sin(kart.yaw)+kart.vz*math.cos(kart.yaw)
+        local clear=kart.grounded and math.abs(error)<.8 and forward>6 and distance<6
+        ai.recovery_clear=clear and (ai.recovery_clear or 0)+dt or 0
+        if ai.recovery_clear>C.recover_turn_after then ai.recovery_elapsed=0 end
         return false
     end
     if not ai.recovering then ai.stats.recovery_events=(ai.stats.recovery_events or 0)+1 end
     ai.recovering=true
+    ai.recovery_clear=0
     ai.recovery_elapsed=(ai.recovery_elapsed or 0)+dt
     ai.hard_reset_requested=ai.recovery_elapsed>C.recover_reset_after
     ai.state="RECOVER";ai.reason="correct heading and rejoin"

@@ -5,7 +5,9 @@ local quality=require "game.render.quality"
 function M.new()
     local config=require("game.core.build_info").dev_config
     -- Opt-in engine profile: dumps Defold's own scope timings and counters (draw calls, components, memory) for a few frames.
-    if config('racing.profile_dump','0')=='1' then return {profile=true,started=socket.gettime(),dumps=0} end
+    if config('racing.profile_dump','0')=='1' then
+        return {profile=true,started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20}
+    end
     if config('racing.benchmark','0')~='1' then return nil end
     return {started=socket.gettime(),last=nil,samples={},seconds=tonumber(require("game.core.build_info").dev_config('racing.benchmark_seconds','15')) or 15,
         static=require("game.core.build_info").dev_config('racing.benchmark_static','0')=='1'}
@@ -21,14 +23,16 @@ local function profile_step(state)
     end
     local elapsed=socket.gettime()-state.started
     if elapsed>6 and not state.enabled then profiler.enable(true);state.enabled=true end
-    if state.enabled and elapsed>8+state.dumps*1.5 and state.dumps<4 then
+    local due=state.full_race and race.elapsed>=state.next_race_dump or not state.full_race and elapsed>8+state.dumps*1.5
+    if state.enabled and due and state.dumps<(state.full_race and 12 or 4) then
         state.dumps=state.dumps+1
+        state.next_race_dump=race.elapsed+math.max(30,session.track.laps*6)
         print(string.format("PROFILE_FRAME %d phase=%s racers=%d race_time=%.3f",state.dumps,race.phase,#session.karts,race.elapsed))
         profiler.dump_frame()
         local memory=profiler.get_memory_usage()
         print("PROFILE_STATS "..json.encode({cpu=profiler.get_cpu_usage(),memory=memory,lua_kb=collectgarbage("count")}))
     end
-    if state.dumps>=4 and elapsed>16 then sys.exit(0) end
+    if not state.full_race and state.dumps>=4 and elapsed>16 then sys.exit(0) end
 end
 function M.step(state)
     if not state then return end

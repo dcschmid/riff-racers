@@ -18,7 +18,11 @@ end
 function M.plan(ai,kart,track,node,u,p,profile)
     profile=profile or {tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}}
     local t=profile.tuning
-    local maximum=t.maximum_speed*(profile.handling.speed_multiplier or 1)
+    -- Race pace: an AI driver uses only a share of the top-speed margin of a fast kart (never more than the kart can do), so the kart
+    -- table does not decide the order of the field. A slow kart is simply slow. This only ever lowers the AI's target, never raises it.
+    local multiplier=profile.handling.speed_multiplier or 1
+    if multiplier>1 then multiplier=1+C.kart_speed_share*(multiplier-1) end
+    local maximum=t.maximum_speed*multiplier
     if kart.boost_time>0 then maximum=math.min(t.maximum_boost_speed,maximum+kart.boost_strength) end
     local target=maximum;local distance=0;local i=node
     local decel=t.braking_force*p.braking

@@ -4,6 +4,8 @@
 -- something solid. A `jump` trial is a pilot that follows the road on a lane and takes a ramp at a chosen speed. Never enabled in normal play.
 --   trial   {id, x, y, z, yaw, speed, steer, throttle, time, plane={nx,nz,d}}                      -> COLLISION_TRIAL id=... crossed=0|1 max_s=... final_s=... walls=... recov=...
 --   jump    {id, kind="jump", node, lane, speed, back, time}                                          -> COLLISION_TRIAL id=... kind=jump takeoff_s=... land_s=... walls=... recov=... end_y=...
+--   launch  {id, kind="launch", x, y, z, yaw, speed, time, node}   an unsteered kart that takes a ramp at an angle (a side launch); the gates are set as for a kart on that node
+--                                                                  -> COLLISION_TRIAL id=... kind=launch jumps=... recov=... node=... passed=... next=... path=... end_x=... end_y=...
 local events=require "game.core.audio.events"
 local util=require "game.core.math"
 local M={}
@@ -25,11 +27,18 @@ local function place(session,t)
     else
         k.x,k.y,k.z,k.yaw=t.x,t.y,t.z,t.yaw
     end
+    if t.kind=="launch" then                         -- the lap state of a kart that drives there: the gates before the start node are behind it
+        local d,track=session.race.drivers[1],session.track
+        local last=1
+        for i,g in ipairs(track.checkpoints) do if g.node<=t.node then last=i end end
+        d.last_gate,d.next_gate,d.passed=last,last%#track.checkpoints+1,last-1
+        d.node=t.node
+    end
     local speed=t.speed or 20
     k.vx,k.vz,k.vy,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,0,speed
     k.grounded,k.airtime,k.stuck=true,0,0
     k.boost_time,k.boost_strength,k.charge,k.drifting,k.ramp=0,0,0,false,nil
-    return {t=t,time=0,walls=0,recov=0,jumps=0,max_s=-1e9,s=-1e9,lands=0,takeoff=nil,landing=nil,min_y=99}
+    return {t=t,time=0,walls=0,recov=0,jumps=0,max_s=-1e9,s=-1e9,lands=0,takeoff=nil,landing=nil,min_y=99,path=0,last_x=k.x,last_z=k.z}
 end
 function M.new(session,path)
     local list=read(path)
@@ -77,6 +86,10 @@ local function finish(p,session)
             t.id,c.jumps,c.lands,c.walls,c.recov,c.takeoff and string.format("%.2f",c.takeoff.x) or "-",c.takeoff and string.format("%.2f",c.takeoff.z) or "-",c.takeoff and string.format("%.1f",c.takeoff.v) or "-",
             c.landing and string.format("%.2f",c.landing.x) or "-",c.landing and string.format("%.2f",c.landing.z) or "-",c.landing and string.format("%.2f",c.landing.air or 0) or "-",
             k.x,k.z,k.y,k.speed,tostring(k.grounded)))
+    elseif t.kind=="launch" then
+        local d=session.race.drivers[1]
+        print(string.format("COLLISION_TRIAL id=%s kind=launch jumps=%d lands=%d walls=%d recov=%d node=%d dist=%.1f passed=%d next=%d path=%.1f min_y=%.2f end_x=%.2f end_z=%.2f end_y=%.2f speed=%.1f grounded=%s",
+            t.id,c.jumps,c.lands,c.walls,c.recov,d.node or 0,session.track.points[d.node or 1].distance,d.passed or 0,d.next_gate or 0,c.path,c.min_y,k.x,k.z,k.y,k.speed,tostring(k.grounded)))
     else
         print(string.format("COLLISION_TRIAL id=%s crossed=%d max_s=%.2f final_s=%.2f inside=%d depth=%.2f walls=%d recov=%d speed=%.1f end_x=%.2f end_z=%.2f end_y=%.2f",
             t.id,c.max_s>0 and 1 or 0,c.max_s,c.s,(c.depth or -9)>0 and 1 or 0,c.depth or -9,c.walls,c.recov,k.speed,k.x,k.z,k.y))
@@ -87,6 +100,9 @@ function M.check(p,session,dt)
     local c,t,k=p.cur,p.cur.t,session.karts[1]
     c.time=c.time+dt
     c.min_y=math.min(c.min_y,k.y)
+    local step=math.sqrt((k.x-c.last_x)^2+(k.z-c.last_z)^2)
+    if step<4 then c.path=c.path+step end                                  -- metres driven or flown (a recovery's teleport is no path)
+    c.last_x,c.last_z=k.x,k.z
     if t.debug and math.floor(c.time*8)~=math.floor((c.time-dt)*8) then print(string.format("COLLISION_DEBUG %s t=%.2f x=%.2f y=%.2f z=%.2f yaw=%.2f speed=%.1f grounded=%s surface=%s",t.id,c.time,k.x,k.y,k.z,k.yaw,k.speed,tostring(k.grounded),tostring(k.surface))) end
     -- A kart that sits pinned against a wall is put back on the road by the stuck rule (a teleport): nothing after that counts.
     if t.plane and c.recov==0 then

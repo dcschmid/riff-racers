@@ -31,7 +31,7 @@ for i,d in ipairs(difficulty.data) do
     check(row.description==d.description and #row.description>0,"tier "..i.." shows its data description")
     check(model.TONES[row.tone],"tier "..i.." has an allowed tone")
     check(model.PRESENT[d.id] and row.feel==d.character and #row.feel>0,"tier "..d.id.." uses its configured character")
-    check(row.laps==i+2,"tier "..d.id.." exposes its selected lap count")
+    check(row.laps==2*i+1,"tier "..d.id.." exposes its selected lap count")
     check(#row.name<=14,"tier name fits the card and the display title: "..row.name)
     check(#widgets.wrap(row.description,44)<=3,"tier description fits the panel: "..d.id)
     if row.recommended then recommended=recommended+1;check(row.id==difficulty.default_id and row.tone=="core","recommended tier is the default core tier") end
@@ -41,7 +41,7 @@ check(m.rows[1].tone=="soft" and m.rows[m.count].tone=="elite","softest and hard
 check(m.default==difficulty.index(difficulty.default_id) and m.committed==m.default,"default index resolves")
 
 -- Racers come from difficulty.grid for solo, co-op and capped tracks; Fans keep results' x-format.
-local solo={5,6,8,10,12}
+local solo={12,12,12,12,12}
 for i,expected in ipairs(solo) do
     check(m.rows[i].racers==expected and not m.rows[i].capped and m.rows[i].note==nil,"solo racers "..expected)
     check(m.rows[i].racers==difficulty.grid(real,difficulty.data[i].id,"solo"),"racers match difficulty.grid")
@@ -53,7 +53,7 @@ check(tour.tour and tour.rows[1].note=="LEG 1","a co-op tour labels the first le
 local capped=build({track=track(7,7)})
 check(capped.rows[#capped.rows].racers==7 and capped.rows[#capped.rows].capped and capped.rows[#capped.rows].requested==12
     and capped.rows[#capped.rows].note=="TRACK LIMIT","a small track caps the field and says so")
-check(not capped.rows[1].capped,"tiers that fit are not capped")
+check(capped.rows[1].capped,"even Warm-Up requests the full field")
 local spawn_limited=build({track=track(6,12)})
 check(spawn_limited.rows[3].racers==6 and spawn_limited.rows[3].capped,"spawn slots also cap the field")
 local fans={"×0.75","×1.00","×1.25","×1.50","×2.00"}

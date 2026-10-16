@@ -18,7 +18,7 @@ local routes=require "game.core.track.routes"
 local count=0
 local function check(ok,message) count=count+1;assert(ok,message) end
 for i,d in ipairs(difficulty.data) do
-    check(d.racer_count==({5,6,8,10,12})[i] and d.lap_count==i+2,"exact difficulty race format")
+    check(d.racer_count==12 and d.lap_count==2*i+1,"final full-field difficulty race format")
     check(d.reward_multiplier==({.75,1,1.25,1.5,2})[i] and d.rubber_band==0,"rewards and no hidden catch-up")
 end
 local formats=fixtures.loop()
@@ -323,11 +323,15 @@ check(not safe_gallery.route and not safe_gallery.jump_approach,"a driver that d
 for _,pair in ipairs({{"gap_normal","gap_risk"},{"bell_normal","bell_risk"}}) do
     local normal,risk
     for _,r in ipairs(cathedral.ramps) do if r.id==pair[1] then normal=r elseif r.id==pair[2] then risk=r end end
-    local base=cathedral.points[normal.node-4]
+    -- A kart that has to change lanes must still have the road to do it (a stone ramp declined late is a head-on crash, see special.think):
+    -- start about 110 m back, inside the planning window and far enough to move across the road.
+    local back=1
+    while (cathedral.points[normal.node].distance-cathedral.points[normal.node-back-1].distance)%cathedral.length<=110 do back=back+1 end
+    local base=cathedral.points[normal.node-back]
     local function drive(skill,risk_taking,position)
         local a=driver.new(3);a.seed=731
         local k=controller.new{x=base.x,z=base.z,y=base.y+.28,yaw=base.yaw};k.speed=24
-        special.think(a,k,cathedral,normal.node-4,{routes={},risk=risk_taking,jump_skill=skill,shortcut_skill=skill},0,{next_gate=1,position=position},1)
+        special.think(a,k,cathedral,normal.node-back,{routes={},risk=risk_taking,jump_skill=skill,shortcut_skill=skill},0,{next_gate=1,position=position},1)
         return a
     end
     local cautious=drive(.2,.2,3)
@@ -336,13 +340,13 @@ for _,pair in ipairs({{"gap_normal","gap_risk"},{"bell_normal","bell_risk"}}) do
     for id=1,40 do
         local a=driver.new(id);a.seed=731
         local k=controller.new{x=base.x,z=base.z,y=base.y+.28,yaw=base.yaw};k.speed=24
-        special.think(a,k,cathedral,normal.node-4,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=4},1)
+        special.think(a,k,cathedral,normal.node-back,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=4},1)
         if a.jump_ramp==risk then seen=true end
     end
     check(seen,"skilled risk-taking drivers behind the leader take the high "..pair[2].." ramp")
     local leader=driver.new(2);leader.seed=731
     local k=controller.new{x=base.x,z=base.z,y=base.y+.28,yaw=base.yaw};k.speed=24
-    special.think(leader,k,cathedral,normal.node-4,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=1},1)
+    special.think(leader,k,cathedral,normal.node-back,{routes={},risk=1,jump_skill=1,shortcut_skill=1},0,{next_gate=1,position=1},1)
     check(leader.jump_ramp==normal,"the leader protects the lead on the safe "..pair[1].." ramp")
 end
 local folded={points={{x=0,z=0},{x=0,z=10},{x=2,z=10},{x=2,z=0}}}

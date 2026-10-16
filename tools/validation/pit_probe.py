@@ -9,16 +9,26 @@ expectation per scenario is part of this file (the anti-exploit contract: no ski
 slower than the racing line). Results are appended to build/evidence/<track>/pit-probe.json (build/evidence for Iron Chorus). These are scripted bots, not human playtests.
 The gates the lane crosses and the lane positions of the wall scenarios are worked out from the track data (`lane_setup`), so one table serves every track.
 """
-import json, os, subprocess, sys, time
+import json, math, os, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / 'tools/validation'))
+sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import engine_args
+from track_geometry import main_distance
 
 OUTPUT = engine_args.evidence_dir(ROOT)
 TRACK = json.loads((ROOT / ('game/worlds/metal/track.json' if engine_args.track_id() == 'iron_chorus' else f"game/worlds/metal/{engine_args.track_id()}/track.json")).read_text())
 import pitlane as rules
+
+
+def leaves_the_road(track, node, metres=90.0):
+    """True when a kart that runs straight on from `node` at its heading crosses the racing barrier line within `metres`."""
+    pts = track['points']
+    p, q = pts[node - 1], pts[node]
+    yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+    return any(main_distance(track, p['x'] + math.sin(yaw) * m, p['z'] + math.cos(yaw) * m) > track['shoulder'] + .2 for m in range(10, int(metres), 5))
 
 
 def lane_setup(track):
@@ -43,6 +53,8 @@ def lane_setup(track):
     else:                                      # the last corner before the grid: a few nodes into the closing arc after the finale chicane
         marks = track['marks']                 # Thunderforge marks the end of its closing arc (the grid straight follows) as `last_corner`: start a few nodes inside it
         corner = marks['finale_chicane'] + 8 if 'finale_chicane' in marks else marks['last_corner'] - 4
+        while 'finale_chicane' not in marks and corner > marks['last_corner'] - 24 and not leaves_the_road(track, corner):
+            corner -= 1                        # a wide closing arc (the Frostfire pit straight is 30 m wide) is nearly straight at its end: start where a kart that runs straight on reaches the barrier within the trial's five seconds
         corner_gate = max((k for k, g in enumerate(track['checkpoints'], 1) if g['node'] <= corner), default=1)
     return dict(gates='-'.join(str(g) for g in gates), first=gates[0], last=gates[-1], pocket_s=pocket_s, pocket_gate=gate_at(pocket_s), garage_bay=bay,
                 garage_gate=gate_at(bays[bay - 1]['s']), corner_node=corner, corner_gate=corner_gate,

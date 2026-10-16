@@ -27,7 +27,7 @@ local function finish(s,id,place)
         end
     end
 end
-local expected={5,6,8,10,12}
+local expected={12,12,12,12,12}
 for _,track in ipairs(catalog.tracks) do
     for i,tier in ipairs(difficulty.data) do
         local s=session(track,tier.id);s.race.phase='racing'
@@ -62,7 +62,7 @@ local p=profile.sanitize{version=2,fans=25,records={iron_chorus={overall={best_t
 local launch={race_id='coop_1',track_id='iron_chorus',world_id='metal'}
 local r=complete.result(s,launch,p)
 check(r.team_riff_score==4750 and #r.team_bonuses==4 and r.team_result=='PERFECT DUO','stacking team bonuses use existing scores')
-check(#r.standings==8 and r.standings[1].player_slot==1 and r.standings[2].player_slot==2,'all humans and AI in one order')
+check(#r.standings==difficulty.get('headliner').racer_count and r.standings[1].player_slot==1 and r.standings[2].player_slot==2,'all humans and AI in one order')
 local seen={};local challenge_fans=0
 for _,c in ipairs(r.challenges_completed) do check(not seen[c.id],'shared challenge paid once');seen[c.id]=true;challenge_fans=challenge_fans+(c.reward.fans or 0) end
 local config=require 'game.content.foundation.progression'

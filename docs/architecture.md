@@ -73,7 +73,7 @@ scripted collision response, not physically simulated vehicle impacts.
 
 `race/manager.lua`: ready → countdown → racing → finished. Pause freezes gameplay
 and music. Individual drivers can finish while the remaining drivers continue;
-finished karts coast. The selected difficulty's 3–7 laps finish each racer; the global phase ends when the
+finished karts coast. The selected difficulty's 3–11 laps finish each racer; the global phase ends when the
 field finishes. Co-op waits for both humans, then applies the existing 20-second AI
 classification timeout from the last human finish. Restart returns to the grid.
 

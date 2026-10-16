@@ -1,6 +1,6 @@
 # Iron Chorus / Metal Circuit
 
-A 1.95 km heavy-metal festival circuit, with 3–7 laps and 5–12 racers selected by difficulty, laid out as a ring around one central landmark: the
+A 1.95 km heavy-metal festival circuit, with 3–11 laps and 12 racers on every difficulty, laid out as a ring around one central landmark: the
 **Main Stage** at the end of the start straight. Racers compete over 368 racing-line nodes and 18 ordered
 checkpoints through seven named sections that all circle the stage, so the LED wall, the horned skull and the flame towers
 stay in view from almost everywhere. The look is *Premium Stylized Low-Poly Anime Racing* in bright daylight: red, orange

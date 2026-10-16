@@ -1,6 +1,7 @@
 # Handover: Track 5 (Frostfire Run) — full redesign
 
 **Status 2026-10-12: the redesign is done.** Track 5 (registry id `frostfire_run`, unchanged) was rebuilt in place as **Frostfire Run**, the ICE MEETS FIRE finale of the first demo, to the level of the rebuilt tracks 1-4.
+**Update 2026-10-15: the rescue pass** ([frostfire-rescue-pass.md](frostfire-rescue-pass.md)): the track was driven and audited again and rebuilt where the audit found structure that did not hold (forks that start on the outside of their bend and never cross the road, a High Road that is level with the road wherever it lies over it, the Hellfire Leap as the remains of a destroyed bridge, six hazards on the beat grid, background life, a 30 m pit straight, the Valhalla arches, the audit that no prop reaches into a route). The numbers below that changed are marked.
 This file is what was built, how it was verified, what to know before touching it and what is left. The per-track page is [worlds/frostfire-run.md](worlds/frostfire-run.md);
 read [RENDERING_2_0.md](RENDERING_2_0.md), [art-style.md](art-style.md) and [blender-mcp.md](blender-mcp.md) first for the renderer, the look rules and the only Blender surface.
 
@@ -33,7 +34,7 @@ audio zones, and priorities drivability > readability > gameplay > AI / checkpoi
 
 ## What was built
 
-* **The lap** (`tools/asset_import/tracks/frostfire_run.py`): 2516 m, 269 nodes, five levels (0 / 7 / 4-6 / 13 / 27 m), steepest grade 8.8 % (validator limit 12 %), 22 gates, 54 respawns, 12 spawn slots, 1039 colliders (budget 1400).
+* **The lap** (`tools/asset_import/tracks/frostfire_run.py`): 2516 m, 269 nodes, five levels (0 / 7 / 4-6 / 13 / 27 m), steepest grade 8.8 % (validator limit 12 %), 22 gates, 54 respawns, 12 spawn slots, 1039 colliders (budget 1400). **Since the rescue pass: 2571 m, 344 nodes, steepest grade 9.6 %, 23 gates, 54 respawns, 1169 colliders; the road widens to 32 / 28 / 24 m before each fork and the pit straight is 30 m wide.**
   The layout was solved with the generator's closure on three free parameters (the descent straight, the straight along the west flank, a closing angle) and then tuned with the Lua pace harness and the real engine.
 * **Three routes** (`frostfire_run_cuts.py`): High Road and Hellfire Leap (`bridge`, the Leap with a route ramp and an `air` leg over the lava), Glacier Cut (`corridor`). Gains in the pure-Lua harness: High Road 1.7 s, Hellfire Leap 3.8 s, Glacier Cut 1.4 s; real engine:
   a clean Hellfire jump 4.0 s faster than the loop, a deliberate fall 5.5-9.7 s slower. Choice by the shared AI (`special.lua`: trait x value x chase x risk), no cheats.
@@ -42,7 +43,7 @@ audio zones, and priorities drivability > readability > gameplay > AI / checkpoi
 * **Dressing**: 127 new CC0 modules (Blender MCP), dressed by the `frostfire_run_dress_*.py` modules, node-relative, by climate (frost to fire).
 * **Look and atmosphere**: dusk look (`overlay.lua`), the generated `frostfire-dual` cubemap, **snow** as the second weather (`environment.weather`, `game/core/environment/fx.lua` generalised from the rain), light pools for gate / braziers / Maw / Leap / glacier / lava / crystals.
 * **Audio**: eight zones, thirteen emitters, accents per section, a Leap route cue; the existing Viking / Folk Metal music at 140 BPM.
-* **Data**: challenges, results bonuses, calibration, `record_layout` 2; the menu preview `assets/processed/ui/frostfire-run.png` is a fresh native-engine capture (`tools/validation/menu_preview.py --track frostfire_run --node 252`).
+* **Data**: challenges, results bonuses, calibration, `record_layout` 2 (**3 since the rescue pass: expert 94.5 s, normal 102.4 s, novice 108.5 s; `frostfire_pace` under 99 s**); the menu preview `assets/processed/ui/frostfire-run.png` is a fresh native-engine capture (`tools/validation/menu_preview.py --track frostfire_run --node 252`).
 * **Removed**: the old kit (8 GLBs and their `.blend` masters), the old chunks and models, the old `frostfire-night` sky.
 
 ## Verification (2026-10-12)

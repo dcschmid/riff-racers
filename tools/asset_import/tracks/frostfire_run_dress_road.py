@@ -44,7 +44,7 @@ def torches(P, ctx):
             if zone in ('start', 'pit') and abs(P.nodes[node - 1]['x']) < 1 and -140 < P.nodes[node - 1]['z'] < 200 and side < 0:
                 continue                                          # the pit lane stands there: its own floodlight masts light it
             item = P.at_node('torch', 'ff-torch-post', node, side * (P.edge(node) + .9), along=along, face='road', spans=True)
-            if item is not None and heat(ctx, node) > .5:
+            if item is not None and heat(ctx, node) > .5 and k % 2 == 0:                 # every second fire torch throws sparks (the model-component budget of the race collection is the limit)
                 P.sparks.append((item['position']['x'], item['position']['y'] + 7.7, item['position']['z']))
 
 

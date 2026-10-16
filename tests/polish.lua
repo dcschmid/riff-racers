@@ -69,10 +69,12 @@ end
 crossing(1,true)
 check(not s.routes[1].active,'reverse Backstage Cut entry rejected')
 crossing(1)
-check(s.routes[1].active and s.routes[1].next==2,'forward Backstage Cut entry starts traversal')
+  check(s.routes[1].pending and not s.routes[1].active and s.routes[1].next==2,'forward flared mouth awaits route confirmation')
+  for i=2,r.confirm_gate do crossing(i) end
+  check(s.routes[1].active,'narrow route gates confirm Backstage Cut traversal')
 crossing(#r.gates)
 check(completed==0,'skipping route gates cannot complete the Backstage Cut')
-s.routes[1].active=nil
+  s.routes[1].active,s.routes[1].pending=nil,nil
 crossing(1)
 for i=2,#r.gates do crossing(i) end
 check(completed==1 and k.groove==world.groove.routes.backstage and k.boost_time>0,'ordered on-route Backstage Cut rewards Groove and exit boost')

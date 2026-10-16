@@ -1,0 +1,245 @@
+-- Second race-polish regressions: kart pairing and pace, launch reaction, shortcut appetite, solid scenery (crates, ramp cheeks),
+-- severe errors, final-lap urgency and the absence of catch-up. Native races remain authoritative.
+local difficulty=require "game.core.race.difficulty"
+local participants=require "game.core.race.participants"
+local definitions=require "game.core.racers.definitions"
+local quality=require "game.core.ai.quality"
+local traffic=require "game.core.ai.traffic"
+local random=require "game.core.ai.random"
+local driver=require "game.core.ai.driver"
+local special=require "game.core.ai.special"
+local speed=require "game.core.ai.speed"
+local nav=require "game.core.ai.navigation"
+local mistakes=require "game.core.ai.mistakes"
+local path=require "game.core.ai.path"
+local controller=require "game.core.kart.controller"
+local tuning=require "game.core.kart.tuning"
+local query=require "game.core.track.query"
+local routes=require "game.core.track.routes"
+local runtime=require "game.main.runtime"
+local fixtures=require "tests.fixtures"
+local world=require "game.worlds.metal.world"
+local circuit=require "game.worlds.metal.track"
+local cathedral=require "game.worlds.metal.cathedral_of_ash.track"
+local checks=0
+local function check(ok,why) checks=checks+1;assert(ok,why) end
+local entries=participants.entries(12,nil,731)
+
+-- The AI roster is paired so that kart top speed does not decide the field: no entrant uses the slowest kart and no kart is overused.
+local used,seen={},{}
+for _,e in ipairs(definitions.data.race_entries) do
+    used[e.kart]=(used[e.kart] or 0)+1
+    local identity=e.driver..":"..(e.personality_variant or "default")
+    check(not seen[identity],"each roster entry is a distinct driver profile");seen[identity]=true
+    check(e.kart~="static_spark","no AI entrant is handicapped by the slowest kart; it stays a garage choice")
+end
+local distinct=0;for _,n in pairs(used) do distinct=distinct+1;check(n<=4,"no kart carries more than a third of the field") end
+check(distinct>=4,"the AI field still shows several kart bodies")
+
+-- A forgiving difficulty has the slower, more varied reaction to the green light; nobody launches before it.
+local function launch_times(mode)
+    local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty=mode,seed=731})
+    session.race.phase="racing"
+    runtime.step(session,nil,1/60,true)
+    local list,first={}
+    for i,ai in ipairs(session.ai) do
+        list[i]=ai.launch_at-session.clock.time
+        first=first or list[i]
+        check(ai.throttle==0 and ai.brake==0,"an AI driver is still waiting for its launch reaction")
+        local c=session.ai_config.personalities[i]
+        check(list[i]>=0 and list[i]<=c.reaction*1.4+1/60,"launch reaction stays within the driver's reaction time")
+    end
+    return list
+end
+local mean=function(list) local s=0;for _,v in ipairs(list) do s=s+v end return s/#list end
+local warm,legend=launch_times("warm_up"),launch_times("legendary_set")
+local distinct_launch={};for _,v in ipairs(warm) do distinct_launch[string.format("%.3f",v)]=true end
+local count=0;for _ in pairs(distinct_launch) do count=count+1 end
+check(count>=8,"launch reactions differ between entrants")
+check(mean(warm)>mean(legend)*1.8,"Warm-Up reacts later to the light than Legendary")
+
+-- Shortcut appetite belongs to the driver: hunters keep taking routes and cautious drivers keep declining them at every difficulty.
+local cut;for _,r in ipairs(circuit.shortcuts) do if r.id=="backstage_cut" then cut=r end end
+query.prepare(circuit);routes.prepare(circuit);special.prepare(circuit)
+local function route_rate(mode,identity)
+    local c=quality.config(world.ai,difficulty.get(mode),entries,731,circuit)
+    local p;for _,candidate in ipairs(c.personalities) do if candidate.identity==identity then p=candidate end end
+    local node=cut.node-12
+    local taken=0
+    for lap=0,199 do
+        local ai=driver.new(1);ai.seed=731
+        local k=controller.new{x=circuit.points[node].x,z=circuit.points[node].z,y=circuit.points[node].y+.28,yaw=circuit.points[node].yaw};k.speed=22
+        special.think(ai,k,circuit,node,p,lap,{next_gate=cut.entry_gate,position=6},1)
+        if ai.plan[cut.id..":"..lap] then taken=taken+1 end
+    end
+    return taken/200
+end
+for _,mode in ipairs({"warm_up","headliner","legendary_set"}) do
+    local hunter,cautious=route_rate(mode,"jax_riot:default"),route_rate(mode,"ella_rune:steady_climber")
+    check(hunter>cautious+0.05 or hunter>=cautious*2.5,"a shortcut hunter outpaces a cautious driver on "..mode)
+end
+check(route_rate("legendary_set","ella_rune:steady_climber")<route_rate("legendary_set","jax_riot:default")*.6,"Legendary does not turn a cautious driver into a hunter")
+check(route_rate("headliner","jax_riot:default")>route_rate("warm_up","jax_riot:default"),"competence raises how often the same hunter acts on its taste")
+
+-- Backstage Cut has solid stage crates inside its corridor: the route driver detours around them on the roomier side.
+check(cut.ai_obstacles and #cut.ai_obstacles==4,"the four stage crates are known route obstacles")
+for i,o in ipairs(cut.ai_obstacles) do
+    check(math.abs(o.offset)<cut.width/2-tuning.radius,"a detour stays inside the corridor")
+    if i>1 then check(o.offset*cut.ai_obstacles[i-1].offset<0,"the crates alternate sides, so the detours alternate too") end
+end
+local amp;for _,r in ipairs(circuit.shortcuts) do if r.id=="amp_cut" then amp=r end end
+check(#amp.ai_obstacles==0,"a corridor without solid scenery has no detours")
+do
+    local crate=cut.ai_obstacles[3]
+    local here=crate.station-14;local index=1
+    while cut.ai_station[index+1] and cut.ai_station[index+1]<here do index=index+1 end
+    local a,b=cut.points[index],cut.points[index+1]
+    local u=(here-cut.ai_station[index])/cut.ai_path[index].length
+    local yaw=math.atan(b.x-a.x,b.z-a.z)
+    local k=controller.new{x=a.x+(b.x-a.x)*u,z=a.z+(b.z-a.z)*u,y=.28,yaw=yaw};k.speed=19.5
+    local ai=driver.new(1);ai.route=cut;ai.time=1;ai.route_entered=true
+    local resolved=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,circuit).personalities[1]
+    local x,z=special.route(ai,k,circuit,cut.node,resolved,25,{tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}})
+    local lateral=(x-k.x)*math.cos(yaw)-(z-k.z)*math.sin(yaw)
+    check(lateral*crate.offset>0 and math.abs(lateral)>.3,"the route target leans away from a crate that is about to be reached")
+end
+
+-- Sharp kinks in a narrow corridor (Frostfire's Glacier Cut): the target leans to the inside, because a kart that holds the centre line swings wide.
+do
+    local frost=require "game.worlds.metal.frostfire_run.track"
+    local C=require "game.content.foundation.ai"
+    query.prepare(frost);routes.prepare(frost);special.prepare(frost)
+    local glacier;for _,r in ipairs(frost.shortcuts) do if r.id=="glacier_cut" then glacier=r end end
+    local sharp;for i,leg in ipairs(glacier.ai_path) do if not sharp and math.abs(leg.turn or 0)>=C.corridor_kink_angle then sharp=i end end
+    check(sharp~=nil,"the Glacier Cut has sharp kinks")
+    local a,b=glacier.points[sharp],glacier.points[sharp+1]
+    local yaw=math.atan(b.x-a.x,b.z-a.z)
+    local k=controller.new{x=a.x+(b.x-a.x)*.7,z=a.z+(b.z-a.z)*.7,y=a.y+.28,yaw=yaw};k.speed=18
+    local resolved=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,frost).personalities[1]
+    local function target()
+        local ai=driver.new(1);ai.route=glacier;ai.time=1;ai.route_entered=true
+        return special.route(ai,k,frost,glacier.node,resolved,25,{tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}})
+    end
+    local aim=C.corridor_kink_aim
+    C.corridor_kink_aim=0;local x0,z0=target()
+    C.corridor_kink_aim=aim;local x1,z1=target()
+    local shift=(x1-x0)*math.cos(yaw)-(z1-z0)*math.sin(yaw)
+    local turn=glacier.ai_path[sharp].turn
+    check(shift*turn>0 and math.abs(shift)>.3 and math.abs(shift)<=aim+1e-6,"the aim point leans to the inside of a sharp corridor kink")
+end
+
+-- Stone ramp cheeks: a kart that cannot line up declines the ramp, and a kart over the flanks leaves them on the nearer side, braking if it is close.
+query.prepare(cathedral);routes.prepare(cathedral);special.prepare(cathedral)
+local normal;for _,r in ipairs(cathedral.ramps) do if r.id=="gap_normal" then normal=r end end
+local frame=cathedral.points[normal.node]
+local function at(node,lateral,speed_value)
+    local p=cathedral.points[node]
+    local k=controller.new{x=p.x+math.cos(p.yaw)*lateral,z=p.z-math.sin(p.yaw)*lateral,y=p.y+.28,yaw=p.yaw};k.speed=speed_value
+    k.vx,k.vz=math.sin(p.yaw)*speed_value,math.cos(p.yaw)*speed_value
+    return k
+end
+do
+    local jump={routes={},risk=.2,jump_skill=.2,shortcut_skill=.2}
+    local late=driver.new(3);late.seed=731;late.lateral=0
+    special.think(late,at(normal.node-4,0,24),cathedral,normal.node-4,jump,0,{next_gate=1,position=3},1)
+    check(late.ramp_declined and late.ramp_declined["gap_normal:0"] and not late.jump_ramp,"a kart 20 m from a ramp it cannot reach declines it")
+    local over=driver.new(3);over.seed=731
+    local offset,half=normal.offset,normal.width/2
+    over.lateral=offset+half+.3
+    local k=at(normal.node-5,over.lateral,24)
+    special.think(over,k,cathedral,normal.node-5,jump,0,{next_gate=1,position=3},1)
+    check(over.jump_approach and not over.jump_ramp and math.abs(over.jump_lane-offset)>=half+1.5,"a kart over the flanks of a declined ramp aims for the free lane")
+    check(over.ramp_speed and over.ramp_speed<24,"a kart that cannot clear the flanks in time eases off")
+    local free=nav.ramp_lane(cathedral,normal.node-4,offset,false,24)
+    check(not nav.ramp_free(cathedral,normal.node-4,offset,24) and nav.ramp_free(cathedral,normal.node-4,free,24),"pass lanes are tested against ramp bodies")
+end
+
+-- Between the cheeks of a declined ramp a kart can only go up it; beside the ramp it leaves on its own side, never across the ramp.
+do
+    local offset,half=normal.offset,normal.width/2
+    local function plan(lateral)
+        local a=driver.new(3);a.seed=731;a.lateral=lateral
+        a.ramp_declined={["gap_normal:0"]=true}
+        special.think(a,at(normal.node-5,lateral,24),cathedral,normal.node-5,{routes={},risk=.2,jump_skill=.2,shortcut_skill=.2},0,{next_gate=1,position=3},1)
+        return a
+    end
+    local inside=plan(offset+half-1.0)
+    check(inside.jump_approach and math.abs(inside.jump_lane-offset)<1e-6,"a kart between the cheeks of a declined ramp aims up the plank, not through the wall")
+    local inner=plan(offset+half+.5)
+    check(inner.jump_approach and inner.jump_lane>offset+half,"a kart beside the ramp's inner flank leaves on its own side")
+    local outer=plan(offset-half-.5)
+    check(outer.jump_approach and outer.jump_lane<offset,"a kart beside the ramp's outer flank never aims across the ramp")
+end
+
+-- Fast karts do not turn their top-speed margin into pace; slow karts stay slow (and nothing can exceed the kart).
+do
+    local c=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,circuit)
+    local base=path.prepare and fixtures.loop();query.prepare(base);path.prepare(base)
+    local function cruise(multiplier)
+        local ai=driver.new(1);local k=controller.new{x=0,z=0,y=.28,yaw=0};k.speed=10
+        speed.plan(ai,k,base,1,0,c.personalities[1],{tuning=tuning,handling={speed_multiplier=multiplier,grip_multiplier=1}})
+        return ai.cruise_speed
+    end
+    check(cruise(1.04)<=tuning.maximum_speed*1.04 and cruise(1.04)<=tuning.maximum_speed*(1+require("game.content.foundation.ai").kart_speed_share*.04)+1e-6,"a fast kart's top-speed margin is not fully used")
+    check(math.abs(cruise(.97)-tuning.maximum_speed*.97)<1e-6,"a slow kart is not driven beyond its own top speed")
+end
+
+-- Severe errors are rare, risk-driven and only ever run wide; difficulty scales them down.
+do
+    local function overdrive(p,curve)
+        local ai=driver.new(2);ai.random=random.seed(731,2);ai.pressure=1;ai.near_count=5
+        local k=controller.new{x=0,z=0,y=.28,yaw=0};k.speed=24
+        mistakes.think(ai,k,p,1,1,curve)
+        return ai
+    end
+    local p={mistake_rate=1000,consistency=.6,severe=1}
+    local right,left=overdrive(p,.04),overdrive(p,-.04)
+    check(right.mistake=="overdrive" and right.mistake_lane<0 and left.mistake_lane>0,"an overdrive runs wide, to the outside of the corner")
+    local speed_up=mistakes.speed(right,20)
+    check(speed_up>20 and math.abs(mistakes.line(right,0))>1.2,"an overdrive carries speed and leaves the line")
+    p.severe=0
+    local none=0
+    for id=1,200 do
+        local ai=driver.new(id);ai.random=random.seed(731,id);ai.pressure=1;ai.near_count=5
+        mistakes.think(ai,controller.new{x=0,z=0,y=.28,yaw=0},p,1,1,.04)
+        if ai.mistake=="overdrive" then none=none+1 end
+    end
+    check(none==0,"a driver with no severe tendency never overdrives")
+    local function severity(mode,identity)
+        local c=quality.config(world.ai,difficulty.get(mode),entries,731)
+        for _,candidate in ipairs(c.personalities) do if candidate.identity==identity then return candidate.severe end end
+    end
+    check(severity("headliner","jax_riot:default")>severity("headliner","ella_rune:steady_climber"),"risk-takers carry the larger severe-error share")
+    check(severity("warm_up","jax_riot:default")<severity("headliner","jax_riot:default"),"Warm-Up softens the severe errors")
+end
+
+-- The final lap raises the appetite to attack; it never removes the occupied-space rules.
+do
+    local track=fixtures.loop();query.prepare(track);path.prepare(track)
+    track.points[1].x,track.points[1].z,track.points[1].dx,track.points[1].dz,track.points[1].yaw=0,0,0,50,0
+    track.ai_path[1].width=14
+    local function attacks(final)
+        local total=0
+        for id=1,120 do
+            local ai=driver.new(id);ai.random=random.seed(731,id);ai.final_lap=final;ai.last_stretch=final
+            local k=controller.new{x=0,z=0,y=.28,yaw=0};k.speed=22;k.vz=22
+            local front=controller.new{x=0,z=9,y=.28,yaw=0};front.speed=16;front.vz=16
+            local p={aggression=.6,overtaking=.35,defending=.5,decision_interval=.1,following_distance=3.1,reaction=.1,risk=1}
+            for tick=1,40 do
+                traffic.scan(ai,k,{k,front},track,1,0);traffic.think(ai,k,track,1,p,tick*.1,0,0)
+                if ai.state=="OVERTAKE" then total=total+1;break end
+            end
+        end
+        return total
+    end
+    check(attacks(true)>attacks(false),"the final lap brings more attack attempts than an ordinary lap")
+end
+
+-- No catch-up of any kind: the old setting is zero everywhere and no AI module reads a rubber-band value.
+for _,d in ipairs(difficulty.data) do check(d.rubber_band==0,"difficulty "..d.id.." has no catch-up") end
+for _,name in ipairs({"driver","quality","speed","special","traffic","mistakes","navigation","path","recovery","random","route_cost"}) do
+    local file=assert(io.open("game/core/ai/"..name..".lua","r"));local text=file:read("a");file:close()
+    local first=text:find("rubber",1,true)
+    check(not first or name=="quality","no AI module reads a rubber-band value")
+end
+print('RACE POLISH PASS: '..checks..' pairing, launch, shortcut, scenery, severity, final-lap and no-catch-up assertions')

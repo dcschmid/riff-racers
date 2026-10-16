@@ -44,7 +44,9 @@ The existing `ai/driver.lua` API orchestrates small modules:
   small apex misses; late braking is rarer. Cooldowns prevent cascades.
 - `recovery`: heading correction, reverse/rejoin, then checkpoint-safe hard reset
   only when stuck. The shared safety watchdog remains active. AI hard resets incur
-  a one-second actuation hold and never award checkpoint credit.
+  a one-second actuation hold and never award checkpoint credit. Recovery clears
+  only after sustained forward driving; reversing or briefly accelerating into the
+  same obstacle does not erase the fallback timeout.
 
 An attack commits to one side and target, holds a lane for a minimum interval,
 and completes only after clearing the opponent. Occupied space, narrowing,
@@ -59,8 +61,10 @@ Logical player/entrant IDs remain stable for input, cameras, HUD and rewards;
 initial rank ties use the actual grid slot. Retry keeps the same seed and grid.
 
 Technical Nova/Miles, aggressive Jax, defensive Ella, opportunist Kira and wild
-Mika retain their personalities across difficulties. Duplicate demo roster entries
-still have distinct seeds. Production uses race seed + entrant identity, never
+Mika retain their personalities across difficulties. The full grid resolves twelve
+distinct profiles: each existing character has a default and a trade-off variant.
+Trait weights retain differences at Legendary rather than converging on maximum
+values. Production uses race seed + entrant identity, never
 frame-rate randomness or repeated reseeding. `racing.race_seed=731` reproduces a race.
 The old numeric world AI API remains supported for existing calibrated lap probes;
 production difficulty races use the layered controller.
@@ -102,9 +106,46 @@ The opt-in native fixture prints at most sixteen immediate recovery diagnostics.
 With `racing.foundation_trace=<entrant ID>`, it also records that racer's special-section
 approach every 0.25 simulated seconds, capped at 120 lines. This native trace is
 disabled by default and exposes lane occupancy, target position/speed and decision reason.
+`racing.foundation_trace_start` and `racing.foundation_trace_interval` can move
+that bounded capture to a later lap without filling the log during the start.
 Disabled telemetry installs no
 listeners and performs no sampling or logging. `boost_uses` counts paid Remix;
 drift and route boosts remain separate gameplay/scoring events.
+
+## Second race-polish pass (16 October 2026)
+
+Measured against native 1.14.0 races and the analytic harness; evidence, method and numbers are in
+[final-race-polish-2.md](final-race-polish-2.md). The behaviours below are AI decisions only: they never raise
+the AI above the shared kart limits, and the Fans multiplier still changes nothing physical.
+
+- **Kart pace.** The kart table, not the driver, used to decide the field (a 5% lap-time spread by kart against
+  about 0.1% by personality). `ai.json` `kart_speed_share` (0) makes an AI driver cruise at the baseline top speed
+  even on a faster kart; a slower kart is simply slower. The roster pairing in `racers.json` `race_entries` is chosen
+  from measured pace (cautious drivers on grippy karts, route hunters on neutral ones) so effective pace differs by
+  about 1%. Static Spark stays a garage kart.
+- **Shortcut appetite.** `special.think` multiplies the driver's own trait for the route (`want`) by competence
+  (`ability`, saturating at Headliner), so a hunter stays a hunter in Warm-Up and a cautious driver stays cautious in
+  Legendary. Position-aware willingness (`chase`, +15..35% when behind P3, -10% when leading) remains and is the only
+  position-dependent decision in the controller.
+- **Launch.** Every entrant reacts to the green light after a seeded delay (`launch_*`, scaled by difficulty reaction
+  and aggression). A human holding the throttle through the countdown still launches first.
+- **Lines.** Each entrant keeps a small seeded lane preference on open road (`line_variety`, faded in bends), so the
+  field does not follow one line into the first corner.
+- **Errors.** A rare `overdrive` (`severe_*`, share driven by the risk trait, scaled by `mistake_severity`) carries
+  too much speed and runs wide to the outside of the corner. It is the only error that costs real time.
+- **Final lap.** `final_lap`/`last_stretch` raise the appetite to attack and defend (`final_attack`, `final_defend`)
+  and shave the side margin (`final_clearance`) by the risk trait. Occupied-space rules are unchanged.
+- **Solid scenery.** Corridor routes detour around authored collision boxes inside the corridor (Backstage Cut's stage
+  crates; `route_obstacles`), and aim to the inside of sharp corridor kinks (`corridor_kink_*`). On stone-ramp tracks a
+  driver commits to a ramp plank only if the lane change still fits in the time left (`ramp_lane_share`, steering lag
+  `ramp_lag`); otherwise it declines for the lap and passes beside the ramp (`navigation.ramp_lane`, margin 1.7 m). A
+  kart beside a ramp's flank leaves on its own side (never across the ramp), a kart between the cheeks goes up the plank, and both may never go faster than they can still stop from
+  (`ramp_stop_decel`); pass lanes are tested against ramp bodies (`navigation.ramp_free`). Ramps are planned `ramp_plan_time` = 7 s of travel ahead.
+
+Development telemetry (`racing.ai_telemetry=1` or `telemetry=true` in the harness) additionally prints
+`RIFF_LAP_CONTACTS`, `RIFF_ROUTE_LAPS`, `RIFF_CONTACT_MAP` (track-node buckets), `RIFF_WALL_OBJECT` and `RIFF_WALL_HIT`
+(first 40 hits with state). Contacts after the finish flag are not counted. `tools/validation/race_balance.py` turns
+race logs into per-profile, per-difficulty, per-track and per-race tables.
 
 Repeatable tuning uses existing infrastructure:
 
@@ -113,7 +154,7 @@ python3 tools/validation/run_lua.py tests/competitive_report.lua iron_chorus leg
 # Optional: bounded laps, solo/main/forced-routes/trace, then traced racer ID.
 python3 tools/validation/run_lua.py tests/competitive_report.lua cathedral_of_ash legendary_set 731 2 trace 8
 ./tools/defold foundation-smoke --difficulties legendary_set --backend opengl
-# Optional short native reproduction; production and default probes retain seven laps.
+# Optional short native reproduction; production and default probes retain eleven laps for Legendary.
 ./tools/defold foundation-smoke --track razorline_riot --difficulties legendary_set --laps 1 --backend opengl
 ```
 
@@ -121,5 +162,6 @@ The analytic harness is a tuning aid; the engine field probe validates Bullet,
 resources, checkpoints and complete production-length races. Its opt-in input
 filter prevents external virtual/physical controllers from pausing automated races;
 320×180 software capture is used because this probe tests gameplay, not UI or FPS.
-Performance evidence
-and remaining human balancing work are in [competitive-ai-worklog.md](competitive-ai-worklog.md).
+The final full-field format and measured tuning results are in
+[final-race-polish.md](final-race-polish.md). Earlier overhaul evidence is retained
+in [competitive-ai-worklog.md](competitive-ai-worklog.md).

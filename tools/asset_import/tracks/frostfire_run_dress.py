@@ -41,6 +41,7 @@ SIZE = {
     'ff-volcano-b': (160.2, 163.8), 'ff-vspire-a': (8.3, 8.6), 'ff-vspire-b': (9.3, 8.1)
 }
 layout_props.SIZE.update(SIZE)
+layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
 FLAME_ASSET = 'flame-big'
 
 # (node mark or None, heat): the climate along the lap, interpolated by node number
@@ -116,13 +117,18 @@ def dress(P, ctx):
     P.deco = []
     P.hardware = []
     start.start(P, ctx)                                          # the landmarks first, so every filler rule keeps clear of them
+    from tracks import frostfire_run_hazards as traps
+    P.hardware += traps.dress_hazards(P, ctx, P.track['timed_hazards'])      # the hazards keep their ground, the filler rules work around them
     sets.maw(P, ctx)
     sets.valhalla(P, ctx)
+    sets.valhalla_arches(P, ctx)
+    sets.glaze(P, ctx)
     sets.icefalls(P, ctx)
     cuts.high_road(P, ctx)
     cuts.hellfire(P, ctx)
     cuts.glacier(P, ctx)
     pit.dress_pit(P, ctx)
+    cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the road)
     sets.rift(P, ctx)
     sets.collapse(P, ctx)
     sets.fang(P, ctx)
@@ -138,11 +144,25 @@ def dress(P, ctx):
     world.banks(P, ctx)
     world.spires(P, ctx)
     world.peaks(P, ctx)
+    import collision_audit
+    gone = {hit[0] for hit in collision_audit.route_intruders(dict(landmarks=P.items, shortcuts=P.track['shortcuts']))}
+    if gone:                                                     # a mesh that reaches into the kart volume of a deck or a corridor (a peak's flank, an ice slab, a crystal) is not drawn
+        P.items = [item for item in P.items if item['id'] not in gone]
+        P.skips['route_intruder'] = len(gone)
+    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-barrier-a'))}
+    if gone:                                                     # a ground plate or a peak whose body reaches over the pit lane (its centre stood 40 m away, which the placer's clearance does not see): the kart drove through a mountain
+        P.items = [item for item in P.items if item['id'] not in gone]
+        P.skips['pit_intruder'] = len(gone)
+    from tracks import frostfire_run_dress_life as background
+    background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P
 
 
 def life(P, ctx):
-    out = list(P.hardware) + crowd_entries(P) + flag_entries(P, amplitude=.32, speed=.6)
+    crowds = crowd_entries(P)
+    for e in crowds:                                                # the terraces jump when the player's kart passes (55 m), as on the other tracks
+        e['environment_animation'].update(cheer=55.0, cheer_gain=1.5)
+    out = list(P.hardware) + crowds + flag_entries(P, amplitude=.32, speed=.6)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
@@ -152,8 +172,9 @@ def life(P, ctx):
                          environment_animation=dict(type='scroll', axis='y', speed=.08, distance=5, phase=round(.5 + k * .37, 2), min=.6)))
     for k, (x, y, z) in enumerate(P.sparks):
         out.append(entry(f'sparks_{k}', 'ambient-sparks', x, round(y, 3), z, 0.0))
-    for k, (asset, x, y, z, yaw, anim) in enumerate(P.deco):
-        out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim))
+    for k, item in enumerate(P.deco):
+        asset, x, y, z, yaw, anim = item[:6]
+        out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim, **(item[6] if len(item) > 6 else {})))
     return out
 
 

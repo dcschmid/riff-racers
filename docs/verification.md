@@ -1,5 +1,9 @@
 # Iron Chorus vertical-slice verification
 
+Historical validation record: earlier field-size and lap-distance claims below
+describe their test builds. The current format is twelve racers at every level
+and 3/5/7/9/11 laps; see [final-race-polish.md](final-race-polish.md).
+
 The later first-game-shell pass and its complete player-flow/controller evidence
 are recorded in [game-shell-verification.md](game-shell-verification.md). The in-race HUD
 tests, probes (`./tools/defold hud-shots`) and markers are described in [hud.md](hud.md).

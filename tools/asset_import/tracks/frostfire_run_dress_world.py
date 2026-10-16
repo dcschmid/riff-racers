@@ -6,6 +6,7 @@ import random
 from track_geometry import main_distance
 from layout_features import at
 from tracks.frostfire_run_dress import stations, heat
+from tracks.frostfire_run_dress_cuts import route_distance
 
 FROST_WALL = ('ff-rock-wall-a', 'ff-rock-wall-b', 'ff-rock-wall-c')
 FROST_H = (34.0, 37.0, 40.0)
@@ -129,6 +130,11 @@ def banks(P, ctx):
             for sg in (1, -1):
                 if zone in ('start', 'pit') and sg < 0:
                     continue
+                x, z, _ = at(P.nodes, node, along, sg * (P.edge(node) + 1.6))
+                if abs(P.nodes[int(node) - 1].get('width', 0) - P.nodes[min(int(node), len(P.nodes) - 1)].get('width', 0)) > .5:
+                    continue                                           # where the road tapers the barrier is a chord of two different offsets: the bank would stand partly inside it
+                if route_distance(P, x, z) < 36.0 or any(o['from'] - 4 <= nearest_node(P, x, z) <= o['to'] + 4 and o['side'] == sg for r in P.track.get('shortcuts', []) for o in r.get('openings', [])):
+                    continue                                           # a bank is solid-looking snow: none where a shortcut opens the barrier, nor in the 4 nodes around the opening
                 P.at_node('snow_bank', ('ff-snow-bank-a', 'ff-snow-bank-b')[(k + (1 if sg > 0 else 0)) % 2], node, sg * (P.edge(node) + 1.6), along=along, face='forward', extra_yaw=math.pi / 2, spans=True)
 
 

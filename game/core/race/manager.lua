@@ -18,27 +18,35 @@ function M.step(race, dt)
     if race.phase == "countdown" then
         race.countdown = race.countdown-dt
         if race.countdown <= 0 then race.phase = "racing" end
-    elseif race.phase == "racing" then race.elapsed = race.elapsed+dt end
+    elseif race.phase == "racing" then race.step_dt=dt;race.elapsed = race.elapsed+dt end
 end
 function M.progress(race, id, ax, az, bx, bz, y)
     local d = race.drivers[id]
     if race.phase ~= "racing" or d.finished then return end
     local gates = race.track.checkpoints
     local gate = gates[d.next_gate]
-    if not query.crossed(gate,ax,az,bx,bz,y) then return end
+    local crossed,fraction=query.crossed(gate,ax,az,bx,bz,y)
+    if not crossed then return end
+    local crossing_time=race.elapsed-(race.step_dt or 0)*(1-fraction)
     d.last_gate, d.passed = d.next_gate, d.passed+1
-    d.gate_times[d.passed]=race.elapsed
-    d.sector_times[d.passed]=race.elapsed-d.sector_start;d.sector_start=race.elapsed
+    d.gate_times[d.passed]=crossing_time
+    d.sector_times[d.passed]=crossing_time-d.sector_start;d.sector_start=crossing_time
     if d.next_gate == 1 then
-        local lap_time=race.elapsed-d.lap_start
+        local lap_time=crossing_time-d.lap_start
         d.best_lap=math.min(d.best_lap or math.huge,lap_time)
         d.lap_times[#d.lap_times+1]=lap_time
-        d.lap_start=race.elapsed
+        d.lap_start=crossing_time
         d.laps = d.laps+1
         if d.laps >= race.track.laps then
-            d.finished, d.finish_time = true, race.elapsed
+            d.finished, d.finish_time = true, crossing_time
             race.finish_order[#race.finish_order+1] = id
-            d.position = #race.finish_order
+            -- Several karts can cross in one fixed tick; compare the actual segment
+            -- fractions before publishing results at the end of that tick.
+            table.sort(race.finish_order,function(a,b)
+                local ta,tb=race.drivers[a].finish_time,race.drivers[b].finish_time
+                return ta<tb or ta==tb and a<b
+            end)
+            for place,entrant in ipairs(race.finish_order) do race.drivers[entrant].position=place end
         end
     end
     d.next_gate = d.next_gate % #gates+1
@@ -74,7 +82,7 @@ function M.rank(race, karts,route_states)
         if da.finished then return da.position < db.position end
         if scores[a] == scores[b] then
             if da.passed==0 and db.passed==0 then return (da.grid_slot or a)<(db.grid_slot or b) end
-            return a < b
+            return da.position < db.position
         end
         return scores[a] > scores[b]
     end)

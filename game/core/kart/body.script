@@ -18,7 +18,7 @@ function on_message(self,id,message,sender)
           self.correction=(self.correction or vmath.vector3())+correction
           if depth>0 then
               require("game.core.audio.events").emit(session.bus,"significant_collision",{
-                  driver_id=self.driver_id,kind="barrier",severity=math.max(0,-kart.vx*message.normal.x-kart.vz*message.normal.z)})
+                    driver_id=self.driver_id,kind="barrier",impact_speed=impact,severity=impact})
           end
         controller.contact(kart,message.normal.x,message.normal.z,depth,tuning)
         go.set_position(vmath.vector3(kart.x,kart.y,kart.z))

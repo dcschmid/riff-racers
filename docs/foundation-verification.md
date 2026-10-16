@@ -12,7 +12,7 @@ Foundation JSON is editable; matching Lua is generated with `./tools/assets data
 | Scoring implemented | Eleven configured events, five style tiers, source/lap claims, cooldowns and valid forward progress; completed scores freeze | [scoring.md](scoring.md) |
 | Results flow | Finish coast, live full-field classification, scrolling standings, performance, challenges/rewards, retry and exit; confirm speeds reveals | [results.md](results.md) |
 | Difficulty system | Five selectable modes; separate performance rating; configurable Fans multipliers | [difficulty.md](difficulty.md) |
-| Grid size behavior | 5/6/8/10/12 entrants; capacity capped by track metadata and available spawns; repeated roster pairs have unique entrant IDs | [difficulty.md](difficulty.md) |
+| Grid size behavior | Final format: 12 entrants on every difficulty; 3/5/7/9/11 laps; twelve distinct driving profiles across the six available characters | [difficulty.md](difficulty.md) |
 | AI scaling | Prediction, braking, precision, consistency, mistakes, drift, earned boost and route decisions; identical physical limits and nominal target pace across modes | [ai-difficulty.md](ai-difficulty.md) |
 | AI personalities | Jax aggressive, Nova precise, Miles smooth/drift focused, Kira balanced, Ella conservative; one shared driver implementation | [ai-difficulty.md](ai-difficulty.md) |
 | Driving assists | Auto Recovery and Track Guidance independently saved; no progression penalty | [difficulty.md](difficulty.md) |

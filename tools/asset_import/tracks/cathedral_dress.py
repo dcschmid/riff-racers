@@ -67,6 +67,31 @@ def flame(P, item, lift, scale=1.0):
         P.flames.append((p['x'], p['y'] + lift, p['z'], scale))
 
 
+def seal_mouths(P, ctx):
+    """Close the pocket beside every shortcut mouth, every merge and the pit lane's mouth and tail. An opening removes whole barrier segments (about 5 m), so between the end of the main barrier and the
+    side wall of a corridor, the narrow deck of a bridge route or the pit wall a free pocket of 2-4 m remained, and a kart that slid along the barrier into it left the road (the end trials of the
+    Thunderforge integration pass found 5 of 18 on this track, the probe of 2026-10-15 still 3: the Cloister Cut's mouths at nodes 124 and 142 and the pit lane's tail at 357). The seals are barrier
+    landmarks with a collision box, exactly where the removed barrier lies outside the corridor, the deck or the lane (`track_mouths`), in the barrier style of that stretch (`barrier_zones`)."""
+    from track_mouths import mouth_walls, mouth_connectors
+    from tracks.cathedral_of_ash import BARRIER_STYLES
+    zones = P.track.get('barrier_zones', [])
+    nodes = ctx.nodes
+    P.pit = True                              # the seals at the pit lane's mouth and tail stand right beside its reserved footprint on purpose
+    try:
+        seals = mouth_walls(P.track, True, ('corridor', 'bridge'))
+        for base, pieces in (('mouth_wall', seals), ('mouth_link', mouth_connectors(P.track, seals))):
+            for x, _y, z, _w, _h, length, yaw, _pitch in pieces:
+                node = min(range(len(nodes)), key=lambda i: (nodes[i]['x'] - x) ** 2 + (nodes[i]['z'] - z) ** 2)
+                style = None
+                for zone in zones:                                           # later entries win, as in the builder
+                    if zone['nodes'][0] <= node + 1 <= zone['nodes'][1]:
+                        style = zone['style']
+                P.put(base, BARRIER_STYLES.get(style, 'cath-barrier-a'), x, z, yaw, nodes[node].get('y', 0.0), scale=[1.0, 1.0, round(length / 4.5, 3)], spans=True,
+                      boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+    finally:
+        P.pit = False
+
+
 def dress(P, ctx):
     from tracks import cathedral_dress_nave as nave
     from tracks import cathedral_dress_start as start
@@ -95,6 +120,7 @@ def dress(P, ctx):
     from tracks import cathedral_dress_pit as pit
     from tracks import cathedral_dress_far as far
     pit.dress_pit(P, ctx)
+    seal_mouths(P, ctx)                                                        # the barrier closes around the mouths and merges of the Cloister Cut and the Broken Gallery and the pit lane's mouth and tail
     far.chevrons(P, ctx)
     far.far_ring(P, ctx)
     from tracks import cathedral_dress_ground as ground

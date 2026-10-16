@@ -22,7 +22,7 @@ INSIDE = 1.0                             # a box counts as "in the way" when it 
 SOLID = frozenset((
     'flame-brazier-tower', 'backstage-cases', 'backstage-wagon', 'forge-press-frame', 'light-mast',
     'cath-start-gantry', 'cath-arch-gate-a', 'cath-arch-gate-b', 'cath-pit-wall-nose',
-    'ff-crystal-a', 'ff-crystal-b', 'ff-high-portal',
+    'ff-crystal-a', 'ff-crystal-b', 'ff-high-portal', 'ff-pit-wall-nose',
     'razor-press-frame', 'riot-flame-pylon'))
 # Obstacles are meant to be hit: debris that lies on the shoulder and may reach a metre onto the asphalt edge (never the racing line). Always one box around the whole cluster, asphalt or not.
 OBSTACLE = frozenset(('cath-rubble-pile-a', 'cath-rubble-pile-b', 'cath-fallen-column', 'cath-pew-wreck'))      # the arch gates are not obstacles: their fallen blocks lay in the road (the modern AI has no idea of static solids and wedged against them), they were cut from the model and only the piers beyond the barrier remain

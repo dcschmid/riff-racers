@@ -38,6 +38,7 @@ function init(self)
     lighting.init(self.constants)
     self.input_debug=require("game.core.build_info").dev_config("racing.input_debug","0")=="1"
     self.verbose=require("game.core.build_info").is_development()
+    self.headless_probe=require("game.core.build_info").dev_config("racing.headless_probe","0")=="1"
     self.mode="SOLO"
     self.views={{constants=self.constants,player_slot=1}}
     self.views[1].draw_options={constants=self.constants}
@@ -81,6 +82,9 @@ local function world_constants(self,q,hdr_active,bloom_active,source,shadows)
     end
 end
 function update(self,dt)
+    -- Native Bullet race batches need no draw submission. This opt-in development
+    -- flag is separate from the rendered race/performance verification.
+    if self.headless_probe then return end
     local width,height=render.get_window_width(),render.get_window_height()
     if width<1 or height<2 then return end
     local split=self.mode=="COOP_SPLITSCREEN"

@@ -8,8 +8,8 @@
     "mistake_modifier": 1.6,
     "rubber_band": 0,
     "reward_multiplier": 0.75,
-    "description": "Relaxed races with smaller grids and forgiving opponents.",
-    "racer_count": 5,
+    "description": "A full field of forgiving opponents with generous racing room.",
+    "racer_count": 12,
     "lap_count": 3,
     "character": "FORGIVING",
     "ai": {
@@ -27,7 +27,8 @@
       "line_accuracy": 0.52,
       "risk_tolerance": 0.2,
       "recovery_skill": 0.48,
-      "boost_timing": 0.25
+      "boost_timing": 0.25,
+      "mistake_severity": 0.4
     }
   },
   {
@@ -40,8 +41,8 @@
     "rubber_band": 0,
     "reward_multiplier": 1,
     "description": "A casual arcade challenge.",
-    "racer_count": 6,
-    "lap_count": 4,
+    "racer_count": 12,
+    "lap_count": 5,
     "character": "CASUAL",
     "ai": {
       "corner_execution": 0.76,
@@ -58,7 +59,8 @@
       "line_accuracy": 0.68,
       "risk_tolerance": 0.38,
       "recovery_skill": 0.62,
-      "boost_timing": 0.42
+      "boost_timing": 0.42,
+      "mistake_severity": 0.7
     }
   },
   {
@@ -71,8 +73,8 @@
     "rubber_band": 0,
     "reward_multiplier": 1.25,
     "description": "The intended Riff Racers experience.",
-    "racer_count": 8,
-    "lap_count": 5,
+    "racer_count": 12,
+    "lap_count": 7,
     "character": "RECOMMENDED",
     "ai": {
       "corner_execution": 0.88,
@@ -89,7 +91,8 @@
       "line_accuracy": 0.84,
       "risk_tolerance": 0.6,
       "recovery_skill": 0.77,
-      "boost_timing": 0.66
+      "boost_timing": 0.66,
+      "mistake_severity": 1.0
     }
   },
   {
@@ -101,9 +104,9 @@
     "mistake_modifier": 0.4,
     "rubber_band": 0,
     "reward_multiplier": 1.5,
-    "description": "Fast opponents, larger grids and stronger racecraft.",
-    "racer_count": 10,
-    "lap_count": 6,
+    "description": "Fast opponents and demanding racecraft over nine laps.",
+    "racer_count": 12,
+    "lap_count": 9,
     "character": "SHARP",
     "ai": {
       "corner_execution": 0.96,
@@ -120,7 +123,8 @@
       "line_accuracy": 0.94,
       "risk_tolerance": 0.78,
       "recovery_skill": 0.9,
-      "boost_timing": 0.85
+      "boost_timing": 0.85,
+      "mistake_severity": 1.0
     }
   },
   {
@@ -134,7 +138,7 @@
     "reward_multiplier": 2,
     "description": "Relentless racecraft. Precise lines. Every position must be earned.",
     "racer_count": 12,
-    "lap_count": 7,
+    "lap_count": 11,
     "character": "RELENTLESS",
     "ai": {
       "corner_execution": 1.0,
@@ -151,7 +155,8 @@
       "line_accuracy": 0.98,
       "risk_tolerance": 0.9,
       "recovery_skill": 0.98,
-      "boost_timing": 0.97
+      "boost_timing": 0.97,
+      "mistake_severity": 1.0
     }
   }
 ]

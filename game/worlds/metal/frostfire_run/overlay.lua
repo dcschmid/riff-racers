@@ -59,6 +59,13 @@ return {
                 [KIT.."ff-pit-lamp.glb"]={offset={0,11,0},color={1,.88,.62},radius=16,intensity=1.6,priority=1.2},
                 [KIT.."ff-torch-post.glb"]={offset={0,7.6,3},color={1,.62,.30},radius=14,intensity=1.5,priority=1.0,flicker=.16},
                 [KIT.."ff-beacon.glb"]={offset={0,1.8,0},color={1,.55,.18},radius=7,intensity=1.4,priority=.9},
+                -- the destroyed bridge of the Hellfire Leap glows from the lava below its broken edges; the vents, the ice shelves and the Gates of Valhalla light their own ground
+                [KIT.."ff-leap-takeoff.glb"]={offset={0,-2.5,12},color={1,.46,.16},radius=24,intensity=2.3,priority=2.6,flicker=.12,music={energy=.3,pulse=.2}},
+                [KIT.."ff-leap-landing.glb"]={offset={0,-2.5,-.5},color={1,.46,.16},radius=22,intensity=2.1,priority=2.4,flicker=.12},
+                [KIT.."ff-vent-grate.glb"]={offset={0,.8,0},color={1,.50,.16},radius=13,intensity=2.0,priority=1.8,flicker=.16},
+                [KIT.."ff-steam-grate.glb"]={offset={0,.8,0},color={.85,.80,.95},radius=12,intensity=1.7,priority=1.5},
+                [KIT.."ff-ice-ledge.glb"]={offset={0,7,4},color={.50,.80,1},radius=17,intensity=1.7,priority=1.6},
+                [KIT.."ff-valhalla-arch.glb"]={offset={0,12,3},color={1,.66,.34},radius=56,intensity=3.0,priority=3.2,music={energy=.35,pulse=.25}},
                 [KIT.."ff-rune-post-a.glb"]={offset={0,2.0,0},color={.45,.80,1},radius=8,intensity=1.2,priority=.8},
                 [KIT.."ff-rune-post-b.glb"]={offset={0,2.0,0},color={1,.50,.20},radius=8,intensity=1.2,priority=.8},
             },

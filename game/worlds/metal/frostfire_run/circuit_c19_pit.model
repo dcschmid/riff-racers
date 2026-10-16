@@ -1,2 +1,2 @@
-mesh: "/assets/processed/metal/frostfire_run/metal-circuit-c18_pit.glb"
+mesh: "/assets/processed/metal/frostfire_run/metal-circuit-c19_pit.glb"
 materials { name: "Surface" material: "/game/render/lowpoly.material" }

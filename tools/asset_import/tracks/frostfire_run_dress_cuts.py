@@ -28,6 +28,17 @@ def on_route(r, s):
     return pts[-1]['x'], pts[-1]['z'], pts[-1].get('y', 0), 0.0, False
 
 
+def route_distance(P, x, z):
+    """Metres from (x, z) to the nearest shortcut polyline (infinity without routes)."""
+    best = math.inf
+    for r in P.track.get('shortcuts', []):
+        for a, b in zip(r['points'], r['points'][1:]):
+            dx, dz = b['x'] - a['x'], b['z'] - a['z']
+            u = max(0.0, min(1.0, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz or 1.0)))
+            best = min(best, math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u))
+    return best
+
+
 def side(x, z, yaw, lateral):
     return x + math.cos(yaw) * lateral, z - math.sin(yaw) * lateral
 
@@ -58,6 +69,25 @@ def last_clear(P, r, lo, hi, half, step=2.0, margin=2.5):
     return None
 
 
+def seal_mouths(P, ctx):
+    """Close the pocket beside every shortcut mouth, every merge and the pit lane's mouth and tail. An opening removes whole barrier segments (about 5 m), so between the end of the main barrier
+    and the side wall of a corridor, the narrow deck of a bridge route or the pit wall a free pocket of 2-4 m remained, and a kart that bounced along the barrier into it left the road (the destructive
+    collision probe of 2026-10-14 drove 11 of 24 opening trials of this track off its road, the kart ended 1-2 m below it at the mouths of the High Road, the Hellfire Leap and the Glacier Cut). The
+    seals are barrier landmarks with a collision box, exactly where the removed barrier lies outside the corridor, the deck or the lane (`track_mouths`)."""
+    from track_mouths import mouth_walls, mouth_connectors
+    P.pit = True                              # the seals at the pit lane's mouth and tail stand right beside its reserved footprint on purpose
+    try:
+        nodes = ctx.nodes
+        seals = mouth_walls(P.track, True, ('corridor', 'bridge'))
+        for base, pieces in (('mouth_wall', seals), ('mouth_link', mouth_connectors(P.track, seals))):
+            for x, _y, z, _w, _h, length, yaw, _pitch in pieces:
+                node = min(range(len(nodes)), key=lambda i: (nodes[i]['x'] - x) ** 2 + (nodes[i]['z'] - z) ** 2)
+                P.put(base, 'ff-barrier-a', x, z, yaw, nodes[node].get('y', 0.0), scale=[1.0, 1.0, round(length / 4.5, 3)], spans=True,
+                      boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+    finally:
+        P.pit = False
+
+
 def high_road(P, ctx):
     r = route(P, 'high_road')
     L = length(r)
@@ -75,15 +105,16 @@ def high_road(P, ctx):
     while s < L - 10.0:
         x, z, y, yaw, air = on_route(r, s)
         if not air:
-            for v in (-3.7, 3.7):
+            for v in (-4.65, 4.65):                                         # bolted to the outside of the deck edge (half width 4.0), so no lantern stands on the road a kart drives on
                 px, pz = side(x, z, yaw, v)
-                P.put('high_post', 'ff-high-post', px, pz, yaw, y, spans=True)
+                if clear_of_road(P, px, pz, 1.2):                           # where the deck still lies on the main road the lane is painted, not lined with posts
+                    P.put('high_post', 'ff-high-post', px, pz, yaw, y, spans=True)
         s += 9.0
         k += 1
     s = 38.0
     while s < L - 36.0:
         x, z, y, yaw, air = on_route(r, s)
-        if y > 4.2 and not air:
+        if y > 4.2 and not air and clear_of_road(P, x, z, -1.0):                    # no trestle where the deck lies on the road (the road's own foundation carries it)
             P.put('trestle', 'ff-trestle', x, z, yaw, 0.0, [1.0, max(.3, (y - .45) / 10.9), 1.0], spans=True)
         s += 15.0
     m = ctx.marks
@@ -106,18 +137,29 @@ def hellfire(P, ctx):
             gx, gz = side(x, z, yaw, sg * 9.0)
             P.flames.append((gx, y + 15.5, gz, 2.6))
             P.sparks.append((gx, y + 18.0, gz))
-    deck = r['points'][4]['y'] if False else None
-    # torches at the lip, lights on the landing platform
-    for s_, name in ((c['ramp'][0] - 2.0, 'ff-leap-torch'), (c['ramp'][1] + 1.0, 'ff-leap-torch'), (c['platform'][0] + 6.0, 'ff-landing-light'), (c['platform'][1] - 2.0, 'ff-landing-light')):
+    # THE DESTROYED BRIDGE: the ramp is what is left of an old stone bridge. The take-off abutment (kit module `ff-leap-takeoff`: stepped masonry, a broken arch rib, torn timber beams, the parapet
+    # fragments) stands under the ramp and its far counterpart (`ff-leap-landing`) at the other side of the gap; both are placed from the route frame, below the deck, so nothing solid stands on it
+    foot, far = c['ramp'][0], c['gap'][1]
+    slope = c['ramp_height'] / (c['ramp'][1] - c['ramp'][0])
+    for s_, asset in ((foot, 'ff-leap-takeoff'), (far, 'ff-leap-landing')):
         x, z, y, yaw, _ = on_route(r, s_)
-        yy = y if s_ < c['ramp'][1] else on_route(r, c['gap'][1] + 1.0)[2]
+        P.put('leap_ruin', asset, x, z, yaw, y, spans=True)
+    for sg in (-1, 1):                                     # a torch on each parapet row of the take-off, in the gap between two fragments
+        x, z, y, yaw, _ = on_route(r, foot + 3.1)
+        px, pz = side(x, z, yaw, sg * 5.05)
+        yy = y + .03 + slope * 3.1 - .36
+        item = P.put('leap_marker', 'ff-leap-torch', px, pz, yaw, yy, spans=True)
+        if item is not None:
+            P.flames.append((px, yy + 6.9, pz, 2.2))
+    for s_ in (far + 6.5, c['platform'][1] - 2.0):          # landing lights beside the landing deck (on the abutment, then beside the platform)
+        x, z, y, yaw, _ = on_route(r, s_)
+        yy = y - .36 if s_ < far + 9.0 else y
         for sg in (-1, 1):
-            px, pz = side(x, z, yaw, sg * 4.6)
-            item = P.put('leap_marker', name, px, pz, yaw, yy, spans=True)
-            if item is not None and name == 'ff-leap-torch':
-                P.flames.append((px, yy + 6.9, pz, 2.2))
-    # piers under the climb and the landing platform (basalt, scaled to the deck height)
-    for s_ in (46.0, 58.0, 114.0, 126.0):
+            px, pz = side(x, z, yaw, sg * 5.5)                 # the lamp head is 1.3 m wide: its inner edge stays outside the 9 m deck
+            if clear_of_road(P, px, pz, 1.2):
+                P.put('leap_marker', 'ff-landing-light', px, pz, yaw, yy, spans=True)
+    # piers under the climb and the platform (basalt, scaled to the deck height); the landing abutment replaces the first pier of the platform
+    for s_ in (46.0, 58.0, 126.0):
         x, z, y, yaw, air = on_route(r, s_)
         if y > 3.0:
             P.put('leap_pier', 'ff-basalt-pillar-a', x, z, yaw, 0.0, [.55, max(.2, (y - .5) / 24.0), .55], spans=True)
@@ -148,7 +190,8 @@ def glacier(P, ctx):
         x, z, y, yaw, _ = on_route(r, s)
         for sg in (-1, 1):
             px, pz = side(x, z, yaw, sg * 10.0)
-            P.put('crevasse', ('ff-iceglow-wall-a', 'ff-iceglow-wall-b')[k % 2], px, pz, yaw - sg * math.pi / 2 + (math.pi if False else 0.0), y, [.42, .5, 1.0], spans=True)
+            if clear_of_road(P, px, pz, 8.0):                                  # a 14 m wall that stands in the shoulder of the main road is a glitch, not scenery
+                P.put('crevasse', ('ff-iceglow-wall-a', 'ff-iceglow-wall-b')[k % 2], px, pz, yaw - sg * math.pi / 2, y, [.42, .5, 1.0], spans=True)
         s += 15.0
         k += 1
     for s_, name in ((8.0, 'ff-crystal-a'), (L - 8.0, 'ff-crystal-b'), (L * .5, 'ff-crystal-c')):

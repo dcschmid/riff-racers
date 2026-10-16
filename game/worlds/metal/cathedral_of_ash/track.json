@@ -12392,6 +12392,726 @@
    "yaw": 0.0
   },
   {
+   "id": "mouth_wall_1",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 98.832,
+    "y": 4.9,
+    "z": 152.595
+   },
+   "yaw": 2.6529,
+   "scale": [
+    1.0,
+    1.0,
+    1.182
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.617
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_2",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 108.548,
+    "y": 4.9,
+    "z": 141.179
+   },
+   "yaw": 2.234,
+   "scale": [
+    1.0,
+    1.0,
+    0.959
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.614
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_3",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 107.663,
+    "y": 4.9,
+    "z": 107.117
+   },
+   "yaw": -2.1642,
+   "scale": [
+    1.0,
+    1.0,
+    0.791
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      3.861
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_4",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 96.863,
+    "y": 4.9,
+    "z": 96.197
+   },
+   "yaw": -2.5831,
+   "scale": [
+    1.0,
+    1.0,
+    1.182
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.617
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_5",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 207.07,
+    "y": 12.4,
+    "z": 205.241
+   },
+   "yaw": 0.5236,
+   "scale": [
+    1.0,
+    1.0,
+    1.183
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.622
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_6",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 222.603,
+    "y": 12.4,
+    "z": 286.941
+   },
+   "yaw": -0.8727,
+   "scale": [
+    1.0,
+    1.0,
+    1.183
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.622
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_7",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 212.439,
+    "y": 12.4,
+    "z": 298.726
+   },
+   "yaw": -0.5934,
+   "scale": [
+    1.0,
+    1.0,
+    0.122
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      0.851
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_8",
+   "asset": "assets/processed/metal/cath-barrier-a.glb",
+   "position": {
+    "x": -15.0,
+    "y": 0.233,
+    "z": 43.496
+   },
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.25
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.926
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_9",
+   "asset": "assets/processed/metal/cath-barrier-a.glb",
+   "position": {
+    "x": -15.0,
+    "y": 0.4,
+    "z": 69.112
+   },
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    0.461
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.375
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_10",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 129.545,
+    "y": 0.0,
+    "z": -80.797
+   },
+   "yaw": -1.5941,
+   "scale": [
+    1.0,
+    1.0,
+    0.458
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_11",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 114.871,
+    "y": 0.0,
+    "z": -80.797
+   },
+   "yaw": -1.5359,
+   "scale": [
+    1.0,
+    1.0,
+    0.289
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_1",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 97.223,
+    "y": 4.9,
+    "z": 155.822
+   },
+   "yaw": -0.3895,
+   "scale": [
+    1.0,
+    1.0,
+    0.489
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.502
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_2",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 111.07,
+    "y": 4.9,
+    "z": 139.333
+   },
+   "yaw": 2.1328,
+   "scale": [
+    1.0,
+    1.0,
+    0.499
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.544
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_3",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 109.996,
+    "y": 4.9,
+    "z": 108.573
+   },
+   "yaw": 1.0786,
+   "scale": [
+    1.0,
+    1.0,
+    0.499
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.544
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_4",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 95.032,
+    "y": 4.9,
+    "z": 93.09
+   },
+   "yaw": -2.6823,
+   "scale": [
+    1.0,
+    1.0,
+    0.489
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.502
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_5",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 205.472,
+    "y": 12.4,
+    "z": 202.396
+   },
+   "yaw": -2.682,
+   "scale": [
+    1.0,
+    1.0,
+    0.335
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.806
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_6",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 225.128,
+    "y": 12.4,
+    "z": 284.874
+   },
+   "yaw": 2.2049,
+   "scale": [
+    1.0,
+    1.0,
+    0.335
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.805
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_7",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 212.134,
+    "y": 12.4,
+    "z": 299.247
+   },
+   "yaw": -0.5495,
+   "scale": [
+    1.0,
+    1.0,
+    0.457
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.356
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_8",
+   "asset": "assets/processed/metal/cath-barrier-rail.glb",
+   "position": {
+    "x": 211.98,
+    "y": 12.4,
+    "z": 299.475
+   },
+   "yaw": -0.5294,
+   "scale": [
+    1.0,
+    1.0,
+    0.335
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.805
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_9",
+   "asset": "assets/processed/metal/cath-barrier-a.glb",
+   "position": {
+    "x": -15.16,
+    "y": 0.267,
+    "z": 45.499
+   },
+   "yaw": -2.9469,
+   "scale": [
+    1.0,
+    1.0,
+    0.434
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.251
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_10",
+   "asset": "assets/processed/metal/cath-barrier-a.glb",
+   "position": {
+    "x": -15.0,
+    "y": 0.4,
+    "z": 68.912
+   },
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    0.439
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.275
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_11",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 131.129,
+    "y": 0.0,
+    "z": -80.731
+   },
+   "yaw": 1.4946,
+   "scale": [
+    1.0,
+    1.0,
+    0.314
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.712
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_12",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 127.645,
+    "y": 0.0,
+    "z": -80.717
+   },
+   "yaw": -1.4511,
+   "scale": [
+    1.0,
+    1.0,
+    0.456
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.352
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_13",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 115.071,
+    "y": 0.0,
+    "z": -80.804
+   },
+   "yaw": -1.5359,
+   "scale": [
+    1.0,
+    1.0,
+    0.267
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
    "id": "chevron_1",
    "asset": "assets/processed/metal/cath-chevron-l.glb",
    "position": {

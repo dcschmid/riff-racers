@@ -18,7 +18,7 @@ from pit_data import merge
 PIT = dict(id='frostfire_pit', entry_before=70.0, lane=8.0, offset=44.0, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=30.0, angle=58.0,
            bays=12, pitch=10.0, first_bay=-46.0, merge_gap=8.0, merge_extent=74.0, merge_radius=45.0, merge_lateral=-4.0,
-           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True)
+           flare=(9.5, 8.8, 8.1, 7.4, 6.7, 6.0, 5.4, 4.9), min_ratio=1.1, markers_extended=True)
 SPEEDS = dict(entry=19.0, lane=14.0, bay=11.0, merge=15.0, exit=21.0)
 STEP = 4.0
 

@@ -100,6 +100,9 @@ session. The OpenGL runs of this pass therefore use the same stock 1.14.0 engine
 
 ## What was not done, and why
 
+> **Update 2026-10-15:** the pocket beside the shortcut mouths that the Thunderforge integration pass found on this track (the `openingend` end trials) is fixed: seals and connectors at every opening, rebaked, see [frostfire-rescue-pass.md](frostfire-rescue-pass.md) section 17.
+
+
 * No human lap, no physical gamepad: everything is scripted bots, captures and counters.
 * The AI is unchanged. It dodges a hazard whenever it will be live on arrival (a deterministic rule on the shared race clock), so it hit 2 of 180 hazard passes in the 12-kart race: believable for a skilled field, not tuned. A per-driver misjudgement belongs to the shared AI of all five tracks and is a separate decision.
 * No new hazard: five traps over a 2.5 km lap with a 100 s lap time is the brief's "two to four memorable ones instead of ten gimmicks" with some margin; more would only thicken the transepts.

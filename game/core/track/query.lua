@@ -128,6 +128,6 @@ function M.crossed(gate, ax, az, bx, bz, y)
     local u = -before/(after-before)
     local x, z = ax+(bx-ax)*u, az+(bz-az)*u
     local lateral = (x-gate.x)*gate.nz-(z-gate.z)*gate.nx
-    return lateral >= (gate.lo or -gate.width/2) and lateral <= (gate.hi or gate.width/2)
+    return lateral >= (gate.lo or -gate.width/2) and lateral <= (gate.hi or gate.width/2),u
 end
 return M

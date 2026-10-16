@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/frostfire_run/metal-circuit-c15_collapse.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

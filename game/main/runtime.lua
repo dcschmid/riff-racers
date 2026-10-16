@@ -87,7 +87,7 @@ function M.respawn(session,id,reason)
     offtrack.reset(session.offtrack[id])
     session.routes[id].active=nil
     ai.route,ai.node=nil,nil
-    ai.trouble,ai.recovery_elapsed=0,0
+    ai.trouble,ai.recovery_elapsed,ai.recovery_clear=0,0,0
     ai.reverse_until,ai.hard_reset_requested=nil,nil
     if session.participants[id].type=="ai" and session.ai_config.quality then ai.reset_until=session.clock.time+quality.parameters.recover_reset_penalty end
     events.emit(session.bus,"recovery",incident)

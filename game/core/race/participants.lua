@@ -20,7 +20,7 @@ function M.entries(count,humans,seed)
     end
     for i,e in ipairs(entries) do e.grid_slot=e.grid_slot or i end
     for i,h in ipairs(humans or {}) do
-        if h.driver_id then entries[i].driver=h.driver_id end
+        if h.driver_id then entries[i].driver=h.driver_id;entries[i].personality_variant=nil end
         if h.kart_id then entries[i].kart=h.kart_id end
     end
     return entries

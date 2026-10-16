@@ -45,6 +45,26 @@ class ContentValidation(unittest.TestCase):
                 track=copy.deepcopy(self.track); track['shortcuts'][0][key]=value
                 self.assertTrue(any(message in e for e in validator.validate(track,self.registry)))
 
+    def test_route_endpoints_sit_on_the_road_or_in_the_lane_the_route_declares(self):
+        """Frostfire Run's routes start in a lane of the widened road (`start_lane`): the validator accepts that, and nothing else off the road's centre line."""
+        track=copy.deepcopy(self.track); route=track['shortcuts'][0]
+        node=track['points'][route['node']-1]
+        yaw=math.atan2(track['points'][route['node']]['x']-node['x'],track['points'][route['node']]['z']-node['z'])
+        lane=5.0
+        route['points'][0]['x']=node['x']+math.cos(yaw)*lane; route['points'][0]['z']=node['z']-math.sin(yaw)*lane
+        last=track['points'][route['exit_node']-1]
+        yaw_out=math.atan2(track['points'][route['exit_node']]['x']-last['x'],track['points'][route['exit_node']]['z']-last['z']) if route['exit_node']<len(track['points']) else yaw
+        route['points'][-1]['x']=last['x']+math.cos(yaw_out)*lane; route['points'][-1]['z']=last['z']-math.sin(yaw_out)*lane
+        node['width']=last['width']=route['width']+2*lane+2
+        def endpoint_errors(t): return [e for e in validator.validate(t,self.registry) if 'route endpoint' in e]
+        self.assertTrue(endpoint_errors(track),'an endpoint beside the centre line without a declared lane is rejected')
+        route['start_lane']=lane
+        self.assertEqual(endpoint_errors(track),[])
+        route['start_lane']=lane+2                      # the declared lane is not where the route starts
+        self.assertTrue(endpoint_errors(track))
+        route['start_lane']=lane; node['width']=last['width']=route['width']+lane      # the deck would hang over the edge of the road
+        self.assertTrue(endpoint_errors(track))
+
     def test_reject_unfair_or_broken_expanded_content(self):
         def errors(mutate):
             track=copy.deepcopy(self.track); mutate(track)

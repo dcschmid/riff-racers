@@ -94,7 +94,7 @@ end
 -- fixed lane of calibration driver 1 ran exactly along a plank edge and stopped dead on a cheek. From RAMP_REACH metres before the ramp (blended in over the last RAMP_BLEND of them) the lane
 -- moves to the nearest lane that is a kart radius plus RAMP_MARGIN clear of every plank of that ramp group. `take` (the legacy calibration driver, which has no jump planning) instead takes
 -- the safe ramp when its lane is already on the plank: it drives to the middle of the plank and jumps, as the old edge graze did by accident.
-local RAMP_REACH,RAMP_BLEND,RAMP_MARGIN=36,22,1.3
+local RAMP_REACH,RAMP_BLEND,RAMP_MARGIN=36,22,1.7      -- the margin includes the lane-tracking error (about half a metre) beside a solid cheek
 function M.ramp_lane(track,node,lane,take,speed)
     if not (track.palette and track.palette.masonry) then return lane end         -- only the stone ramps have cheeks
     local points=track.points
@@ -133,5 +133,9 @@ function M.ramp_lane(track,node,lane,take,speed)
         end
     end
     return lane
+end
+-- True when a lane is clear of every ramp body the kart is about to reach.
+function M.ramp_free(track,node,lane,speed)
+    return math.abs(M.ramp_lane(track,node,lane,false,speed)-lane)<.05
 end
 return M

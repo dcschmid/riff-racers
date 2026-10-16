@@ -2,6 +2,7 @@
 local util=require "game.core.math"
 local C=require "game.content.foundation.ai"
 local random=require "game.core.ai.random"
+local nav=require "game.core.ai.navigation"
 local M={}
 local function count(ai,name) ai.stats[name]=(ai.stats[name] or 0)+1 end
 function M.scan(ai,kart,karts,track,node,u)
@@ -38,7 +39,7 @@ function M.clear(ai,lane,ahead,behind,clearance,ignore)
     end
     return true
 end
-local function crossing_clear(ai,lane,clearance)
+function M.crossing_clear(ai,lane,clearance)
     local from=ai.lateral or ai.lane
     for i=1,ai.near_count or 0 do
         local o=ai.near[i]
@@ -49,9 +50,9 @@ end
 function M.merge_lane(ai,lane,side,edge,clearance)
     local previous=ai.jump_lane
     if previous and side*(previous-lane)>=0 and math.abs(previous)<=edge
-        and M.clear(ai,previous,C.side_window,C.side_window,clearance) and crossing_clear(ai,previous,clearance) then return previous end
+        and M.clear(ai,previous,C.side_window,C.side_window,clearance) and M.crossing_clear(ai,previous,clearance) then return previous end
     for candidate=lane,edge*side,clearance*side do
-        if M.clear(ai,candidate,C.side_window,C.side_window,clearance) and crossing_clear(ai,candidate,clearance) then return candidate end
+        if M.clear(ai,candidate,C.side_window,C.side_window,clearance) and M.crossing_clear(ai,candidate,clearance) then return candidate end
     end
 end
 local function opponent(ai,id)
@@ -61,8 +62,13 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
     local width=track.ai_path[node].width
     local edge=math.max(0,width/2-.85-.45)
     local clearance=C.comfortable_clearance-(C.comfortable_clearance-C.aggressive_clearance)*p.aggression
+    -- The final lap, and above all its last stretch, raises the appetite to attack and defend; the risk trait decides how far a driver goes.
+    local urgency=(ai.final_lap and .5 or 0)+(ai.last_stretch and .5 or 0)
+    local boldness=p.risk or .5
+    clearance=math.max(1.8,clearance-C.final_clearance*urgency*boldness)
     ai.clearance=clearance;ai.cooldown=ai.cooldown or 0
     local front=opponent(ai,ai.front);local rear=opponent(ai,ai.rear)
+    if ai.sensed_rear~=ai.rear then ai.sensed_rear=ai.rear;ai.rear_seen_at=time end
     ai.pressure=rear and util.clamp((12-rear.closing*2-ai.rear_distance)/12,0,1) or 0
     ai.follow_speed=nil
     if ai.state=="OVERTAKE" then
@@ -77,7 +83,7 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
             ai.reason="committed pass";return
         end
     elseif ai.state=="DEFEND" and time<ai.commit_until and not ai.jump_approach then
-        if M.clear(ai,ai.target_lane,5,5,clearance) then ai.reason="hold defensive line";return end
+        if M.clear(ai,ai.target_lane,5,5,clearance) and M.crossing_clear(ai,ai.target_lane,clearance) then ai.reason="hold defensive line";return end
         ai.state="YIELD";ai.reason="overlap blocks defense";ai.cooldown=time+C.defend_cooldown
     end
     ai.state="RACE_LINE";ai.target_lane=util.clamp(ideal,-edge,edge);ai.target=nil;ai.reason="clear road"
@@ -86,11 +92,12 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
         ai.follow_speed=math.max(4,front.speed+(front.forward-p.following_distance)*1.6)
         local advantage=front.closing>.5 or kart.boost_ready or (math.abs(curve)>.01 and front.closing>-.2 and p.overtaking>.55)
         if time>ai.cooldown and advantage and front.forward>2.5 and not ai.jump_approach
-            and random.next(ai)<p.overtaking*(.3+.7*p.aggression)*p.decision_interval*.75 then
+            and random.next(ai)<p.overtaking*(.3+.7*p.aggression)*p.decision_interval*.75*(1+C.final_attack*urgency*boldness) then
             local left,right=front.lateral-clearance-.15,front.lateral+clearance+.15
             local look=math.max(10,kart.speed*.6)
-            local l=left>=-edge and M.clear(ai,left,look,5,clearance,front.id)
-            local r=right<=edge and M.clear(ai,right,look,5,clearance,front.id)
+            -- A pass lane may not run through the solid flanks of a stone ramp ahead (navigation.ramp_lane shifts it, too late at speed).
+            local l=left>=-edge and M.clear(ai,left,look,5,clearance,front.id) and M.crossing_clear(ai,left,clearance) and nav.ramp_free(track,node,left,kart.speed)
+            local r=right<=edge and M.clear(ai,right,look,5,clearance,front.id) and M.crossing_clear(ai,right,clearance) and nav.ramp_free(track,node,right,kart.speed)
             local lane
             if l and r then
                 if math.abs(curve)>.008 then lane=curve>0 and right or left
@@ -103,10 +110,10 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
                 count(ai,"overtakes_attempted")
             end
         end
-    elseif rear and rear.forward > -18 and rear.closing<-.5 and time>ai.cooldown and not ai.jump_approach
-        and math.abs(curve)>.008 and random.next(ai)<p.defending*.6 then
+    elseif rear and rear.forward > -18 and rear.closing<-.5 and time>ai.cooldown and time-(ai.rear_seen_at or time)>=(p.reaction or .1) and not ai.jump_approach
+          and math.abs(curve)>.008 and random.next(ai)<p.defending*(.45+.55*p.aggression)*(p.decision_interval or .1)*.9*(1+C.final_defend*urgency) then
         local lane=util.clamp((curve>0 and 1 or -1)*math.min(edge,1.5+p.aggression*.4),-edge,edge)
-        if M.clear(ai,lane,6,6,clearance) then
+        if M.clear(ai,lane,6,6,clearance) and M.crossing_clear(ai,lane,clearance) then
             ai.state="DEFEND";ai.target=rear.id;ai.target_lane=lane;ai.commit_until=time+C.defend_commit
             ai.cooldown=ai.commit_until+C.defend_cooldown;ai.reason="cover inside before corner";count(ai,"defensive_actions")
         end

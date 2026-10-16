@@ -174,6 +174,10 @@ same reason (it rewrites every installed copy).
   Blender run and it never models.
 - **Existing generator scripts in `tools/blender/`** are history from before the live-session rule; do not add new ones.
 
+- **Safe mode rejects every `class` statement** ("class definitions are the registration path for persistent bpy types"): author a module with plain functions and one state dict (`S = {}`), and repeat the helper functions in every call, because nothing survives between calls. A `bmesh` with a `float_color` loop layer named `Color` (created with `bm.loops.layers.float_color.new('Color')`) becomes the FLOAT_COLOR corner attribute the kit contract wants; build in glTF axes (x right, y up, z front) and write the vertex as `(x, -z, y)`.
+- **`look` of a vertex-colour module**: `shading='material'` shows the colours, `'rendered'` is black in a fresh scene (no lights), `'solid'` is grey. Free the orphan meshes (`bpy.data.meshes` with 0 users) before an export, otherwise the primitive is named `ff-name.003` (the node name is right, the mesh name is cosmetic).
+- **Re-exporting an existing GLB** (a recolour or an inset of an existing module): import it (`bpy.ops.import_scene.gltf`), `bpy.ops.geometry.color_attribute_convert(domain='CORNER', data_type='FLOAT_COLOR')` (the importer writes BYTE_COLOR), edit the loops, then replace the imported material by the session's `Surface` (the importer names it `Surface.001` and the contract is exactly one material called `Surface`) and export with the same options as a new module.
+
 ## Rollback
 
 Copies of every file changed for this switch are in `~/.cache/mcp-for-blender/backup-20261008-193338/` (`mcp.json`, `codex-project-config.toml`,

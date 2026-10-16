@@ -96,12 +96,16 @@ def gallery(track, cube, col):
     Pieces whose whole strip still lies on the main road are not drawn (the road is the deck there)."""
     deck, deck_edge, kerb = col('bridge_deck', (.2, .2, .28)), col('bridge_edge', GOLD), col('kerb_a', STONE_LIGHT)
     pier, cap, center = col('bridge_post', STONE), col('kerb_a', STONE_LIGHT), col('bridge_center', (.82, .72, .52))
+    lift = track.get('palette', {}).get('deck_lift', 0.0)          # opt-in (Frostfire Run): metres a deck piece that overlaps the main road is lifted
+    nosings = track.get('palette', {}).get('deck_nosing', True)    # opt-out (Frostfire Run): its climb is a plain plate, a rung every 1.5 m read as a ladder
     for route in track.get('shortcuts', []):
         if route.get('kind') not in ('bridge', 'drop'):
             continue
         for x, y, z, w, h, d, yaw, pitch in route_geometry({'shortcuts': [route]}):
             if main_distance(track, x, z) < -(w / 2 + .4):
                 continue
+            if lift and main_distance(track, x, z) < w / 2 + 1.0:
+                y += lift                                       # the piece still overlaps the asphalt of the main road: lifted a hand's breadth, so deck and road never share a plane (z-fighting)
             cube('solo-deck', x, y, z, w, h, d, deck, yaw, pitch)
             rotation = lateral(yaw, 1.0)
             emissive(cube('ember-glow-centre', x, y + h / 2 + .03, z, .2, .05, d * .6, center, yaw, pitch))
@@ -109,7 +113,7 @@ def gallery(track, cube, col):
                 off = sign * (w / 2 - .3)
                 cube('gallery-kerb', x + rotation[0] * off, y + h / 2 + .14, z + rotation[1] * off, .6, .28, d, kerb, yaw, pitch)
                 emissive(cube('ember-glow-inlay', x + rotation[0] * sign * (w / 2 - .72), y + h / 2 + .03, z + rotation[1] * sign * (w / 2 - .72), .1, .03, d * .96, deck_edge, yaw, pitch))
-            if abs(pitch) > .08:                                              # the climb: stair nosings every 1.5 m (the deck itself is a smooth slope)
+            if nosings and abs(pitch) > .08:                                  # the climb: stair nosings every 1.5 m (the deck itself is a smooth slope)
                 for s in range(max(1, int(d // 1.5))):
                     along = -d / 2 + (s + .5) * 1.5
                     flat = along * math.cos(pitch)
@@ -118,6 +122,8 @@ def gallery(track, cube, col):
                 for sign in (-1, 1):
                     off = sign * w * .38
                     px, pz = x + rotation[0] * off, z + rotation[1] * off
+                    if lift and main_distance(track, px, pz) < 1.5:               # opt-in (Frostfire Run): no pier on or beside the asphalt, the road's own foundation carries a deck that lies on it
+                        continue
                     top = y - h / 2
                     cube('gallery-pier', px, top / 2, pz, 1.2, top, 1.2, pier, yaw)
                     cube('gallery-capital', px, top - .2, pz, 1.7, .4, 1.7, cap, yaw)
@@ -287,6 +293,7 @@ def steel_corridor_floor(track, cube, col):
     (lighter steel, bolted, with an amber edge) where the floor starts and where it ends, so the cut opens in the edge of the road instead of lying on it as a dark patch."""
     floor, seam, plate = col('corridor_floor', PLATE), col('corridor_seam', (.09, .1, .13)), col('corridor_sill', PLATE_LIGHT)
     yellow, black, bolt, glow = col('kerb_a', YELLOW), col('kerb_b', BLACK), col('plate_bolt', BOLT), col('route_glow', YELLOW)
+    lift = track.get('palette', {}).get('deck_lift', 0.0)          # opt-in (Frostfire Run): a floor piece that overlaps the main road is lifted, so it never shares a plane with the asphalt
     for route in track.get('shortcuts', []):
         if route.get('kind') != 'corridor':
             continue
@@ -295,6 +302,8 @@ def steel_corridor_floor(track, cube, col):
         for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
             if inside:
                 continue
+            if lift and main_distance(track, cx, cz) < half + 1.0:
+                base += lift
             cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
             cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
             for sign in (-1, 1):
@@ -371,17 +380,20 @@ def steel_ramp_bodies(track, cube, mesh, col):
         def at(u, v, y):
             return (cx + s * u + c * v, -(cz + c * u - s * v), y)
         tail, lip = base - .05, base + height - .26
-        wedge(mesh, 'ramp-body', [at(-length / 2, -width / 2, tail), at(length / 2, -width / 2, tail), at(length / 2, -width / 2, lip),
-                                  at(-length / 2, width / 2, tail), at(length / 2, width / 2, tail), at(length / 2, width / 2, lip)], body)
+        built = r.get('body') is not False                              # a ramp whose body is a kit module (the broken bridge of the Hellfire Leap) draws only its glowing edges
+        if built:
+            wedge(mesh, 'ramp-body', [at(-length / 2, -width / 2, tail), at(length / 2, -width / 2, tail), at(length / 2, -width / 2, lip),
+                                      at(-length / 2, width / 2, tail), at(length / 2, width / 2, tail), at(length / 2, width / 2, lip)], body)
         pitch = -math.atan2(height, length)
         slope = math.hypot(length, height)
         code = codes.get(r.get('variant'), YELLOW)
         for sign in (-1, 1):
-            ox, oz = lateral(yaw, sign * (width / 2 + .12))
-            cube('ramp-plinth', cx + ox, base + .1, cz + oz, .5, .2, length + 1.2, frame, yaw)
+            if built:
+                ox, oz = lateral(yaw, sign * (width / 2 + .12))
+                cube('ramp-plinth', cx + ox, base + .1, cz + oz, .5, .2, length + 1.2, frame, yaw)
             ox, oz = lateral(yaw, sign * (width / 2 - .25))
             emissive(cube('ember-glow-ramp', cx + ox, base + height / 2 - .17, cz + oz, .42, .16, slope, code, yaw, pitch))
-            for k in range(int(length // 2.4)):                       # bolt heads along the cheek, one every 2.4 m
+            for k in range(int(length // 2.4) if built else 0):       # bolt heads along the cheek, one every 2.4 m
                 u = -length / 2 + (k + .5) * length / int(length // 2.4)
                 ox, oz = lateral(yaw, sign * (width / 2 + .12))
                 cube('ramp-bolt', cx + ox + s * u, base + .22, cz + oz + c * u, .16, .05, .16, bolt, yaw)

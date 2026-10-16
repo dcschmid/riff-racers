@@ -34,6 +34,22 @@ class CollisionAuditTest(unittest.TestCase):
     def test_no_ghost_solid_in_the_drivable_area(self):
         self.assertEqual(audit.ghost_solids(self.track), [], 'a solid prop stands where a kart can drive and has no collider')
 
+    def test_the_mouths_are_sealed(self):
+        """The Cloister Cut's mouths and the pit lane's tail left a pocket beside the end of the barrier (the end trials of the Thunderforge integration pass found 5 of 18, the probe of 2026-10-15 still 3:
+        `openingend_cloister_cut_124_a`, `_142_a` and `openingend_pit_357_a`, a kart ended 4.3-4.5 m beside the road). Every piece `track_mouths` computes is a barrier landmark with a box now."""
+        from track_mouths import mouth_walls, mouth_connectors
+        seals = mouth_walls(self.track, True, ('corridor', 'bridge'))
+        links = mouth_connectors(self.track, seals)
+        self.assertGreaterEqual(len(seals), 8, 'two routes and the pit lane have two openings each')
+        for prefix, wanted in (('mouth_wall_', seals), ('mouth_link_', links)):
+            placed = [i for i in self.track['landmarks'] if i['id'].startswith(prefix)]
+            self.assertEqual(len(placed), len(wanted), prefix + ' piece was skipped for lack of room')
+            for item in placed:
+                self.assertEqual(len(item.get('collision_boxes', [])), 1, item['id'] + ' is a barrier and needs its box')
+            for x, _y, z, _w, _h, length, yaw, _pitch in wanted:
+                near = [i for i in placed if math.hypot(i['position']['x'] - x, i['position']['z'] - z) < .05]
+                self.assertEqual(len(near), 1, f'no {prefix} piece at ({x:.1f}, {z:.1f})')
+
     def test_the_audit_finds_the_old_defects(self):
         old = dict(self.track, corner_miter=False)
         self.assertGreater(len(audit.wall_gaps(old)), 40, 'without the mitre the barrier of the bends has gaps')
@@ -239,6 +255,149 @@ class ThunderforgeAuditTest(unittest.TestCase):
         self.assertGreater(joints(old), .4, 'without the opt-in the flare steps (the test would be vacuous)')
 
 
+class FrostfireAuditTest(unittest.TestCase):
+    """Frostfire Run (the rescue pass of 2026-10-14): the audit found 80 barrier gaps (up to 2.0 m), 184 nodes with holes in the raised road and 84 ghost solids on the old data, and the
+    destructive collision probe 11 of 24 opening trials that ended below the road. The forks start in a lane of a widened road, the Hellfire ramp stands on the take-off abutment of a destroyed bridge,
+    three hazards were built."""
+    @classmethod
+    def setUpClass(cls):
+        cls.track = audit.load('frostfire_run')
+
+    def test_barrier_road_and_props_are_solid(self):
+        self.assertTrue(self.track.get('corner_miter'), 'Frostfire Run opts in to the corner mitre')
+        self.assertEqual(audit.wall_gaps(self.track), [], 'barrier pieces leave a gap a kart can slip through')
+        holes, samples = audit.road_holes(self.track)
+        self.assertGreater(samples, 50000)
+        self.assertEqual(holes, [], 'a slab of the raised road leaves a wedge-shaped hole on the outside of a bend')
+        self.assertEqual(audit.ghost_solids(self.track), [], 'a solid prop stands where a kart can drive and has no collider')
+
+    def test_no_mesh_reaches_into_a_route(self):
+        """The three forks start in the lane on the outside of the bend they cut off: a lava fall, an ice slab or a peak that stood beside the old line stood in the new one. The audit looks at every vertex of every
+        landmark: none lies in the kart volume (the width of the deck, from its surface to 4 m above it) of a shortcut."""
+        self.assertEqual(audit.route_intruders(self.track), [], 'a prop stands in the way of a shortcut')
+        moved = json.loads(json.dumps(self.track))
+        for route in moved['shortcuts']:
+            for p in route['points']:
+                p['x'] += 6.0                      # the same routes six metres to the side: the audit finds what it was written for
+        self.assertGreater(len(audit.route_intruders(moved)), 0)
+
+    def test_routes_start_on_the_outside_and_never_cross_the_road(self):
+        """The Low Road bulges to one side of each chord; the route's deck stays on the other side of the road's centre line for as long as it lies on the road (a deck that crosses the road is a ceiling or a lane
+        that cuts across the Low Road's lane marks), and where it lies over the road it is level with it."""
+        pts = self.track['points']
+        for route in self.track['shortcuts']:
+            lo, hi = route['node'], route['exit_node']
+            sides = set()
+            for a, b in zip(route['points'], route['points'][1:]):
+                if a.get('air'):
+                    continue
+                best = min(range(max(0, lo - 3), min(len(pts) - 1, hi + 3)), key=lambda i: (pts[i]['x'] - a['x']) ** 2 + (pts[i]['z'] - a['z']) ** 2)
+                n, m = pts[best], pts[best + 1]
+                dx, dz = m['x'] - n['x'], m['z'] - n['z']
+                u = max(0, min(1, ((a['x'] - n['x']) * dx + (a['z'] - n['z']) * dz) / (dx * dx + dz * dz)))
+                px, pz = n['x'] + dx * u, n['z'] + dz * u
+                if math.hypot(a['x'] - px, a['z'] - pz) < n.get('width', self.track['width']) / 2 - 1.0:      # the deck's centre lies on the road
+                    sides.add(((a['x'] - px) * dz - (a['z'] - pz) * dx) > 0)
+                    self.assertLess(abs(a['y'] - (n.get('y', 0) + (m.get('y', 0) - n.get('y', 0)) * u)), .45, route['id'] + ' lies on the road but not level with it')
+            self.assertLessEqual(len(sides), 1, route['id'] + ' crosses the centre line of the Low Road')
+
+    def test_no_mountain_stands_over_the_pit_lane(self):
+        """The pit lane lay under the snow: the ground plates (80 x 80 m, up to 3 m high) and a peak were placed by their centre, 40 m from the lane, and their bodies reached over it (the kart drove through a
+        mountain, found by the pit-lane review captures of 2026-10-15). The audit looks at every vertex of every landmark against the lane's footprint (lane plus apron) up to 4.5 m above it."""
+        own = ('ff-pit-', 'tf-pit-', 'ff-barrier-a')
+        self.assertEqual(audit.pit_intruders(self.track, own=own), [], 'a prop of the world stands over the pit lane')
+        moved = json.loads(json.dumps(self.track))
+        plate = next(i for i in moved['landmarks'] if i['asset'].endswith('ff-ground-snow-a.glb'))
+        bay = moved['pitlane']['bays'][3]
+        plate['position'].update(x=bay['lane']['x'], z=bay['lane']['z'], y=0.05)
+        self.assertEqual([hit[0] for hit in audit.pit_intruders(moved, own=own)], [plate['id']], 'the audit finds a plate laid over the lane')
+
+    def test_the_audit_finds_the_old_defects(self):
+        old = dict(self.track, corner_miter=False)
+        self.assertGreater(len(audit.wall_gaps(old)), 60, 'without the mitre the barrier of the bends has gaps')
+        self.assertGreater(len(audit.road_holes(old)[0]), 100, 'without the mitre the slabs of the bends leave holes')
+
+    def test_hazards_pass_the_fairness_gate(self):
+        self.assertEqual(expanded.check(self.track), [])
+        kinds = sorted((h['kind'], h.get('cue', '')) for h in self.track['timed_hazards'])
+        self.assertEqual(kinds, [('burst', 'flame')] * 2 + [('burst', 'steam')] * 2 + [('press', '')] * 2)
+        beat = 60 / 140
+        for h in self.track['timed_hazards']:
+            self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), places=2, msg=h['id'] + ' is off the beat grid')
+        gates = {g['node'] for g in self.track['checkpoints']}
+        respawns = {r['node'] for r in self.track['respawns']}
+        for h in self.track['timed_hazards']:
+            for node in range(h['node'] - 1, h['node'] + 2):
+                self.assertNotIn(node, gates, h['id'] + ' is within a node of a gate')
+                self.assertNotIn(node, respawns, h['id'] + ' is within a node of a respawn')
+
+    def test_budgets(self):
+        collection = (ROOT / audit.track_paths.for_id('frostfire_run').collection).read_text()
+        self.assertLessEqual(collection.count('embedded_instances'), 1400, 'the collider budget of the generated scene')
+        life = json.loads((ROOT / audit.track_paths.for_id('frostfire_run').life_json).read_text())
+        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, 256, 'the model component budget of the race collection')
+
+    def test_the_forks_are_painted_not_pasted(self):
+        """The steel (plate) architecture is on: a deck is not drawn on the main road, the fork is painted, the ramps have cheeks, and a deck that overlaps the road is lifted off it."""
+        pal = self.track['palette']
+        self.assertEqual(pal.get('masonry'), 'steel')
+        self.assertGreater(pal.get('deck_lift', 0), .015)
+        self.assertTrue(pal.get('frost_blend'))
+        self.assertEqual(len(ramp_supports(self.track)), 2 * len(self.track['ramps']))
+        for key in ('ramp_safe', 'ramp_risk', 'route_mark', 'kerb_a', 'corridor_floor'):
+            self.assertIn(key, pal)
+        for route in self.track['shortcuts']:
+            node = self.track['points'][route['node'] - 1]
+            self.assertGreater(node['width'], route['width'] * 2.4, route['id'] + ': the road is not wide enough at the fork to hold the lane')
+
+    def test_the_hellfire_ramp_stands_on_the_destroyed_bridge(self):
+        leap = next(r for r in self.track['ramps'] if r['id'] == 'leap_kicker')
+        self.assertIs(leap.get('body'), False)
+        items = {i['id']: i for i in self.track['landmarks']}
+        for key in ('leap_ruin_1', 'leap_ruin_2'):
+            self.assertIn(key, items)
+        self.assertTrue(items['leap_ruin_1']['asset'].endswith('ff-leap-takeoff.glb'))
+        self.assertTrue(items['leap_ruin_2']['asset'].endswith('ff-leap-landing.glb'))
+        route = next(r for r in self.track['shortcuts'] if r['id'] == 'hellfire_leap')
+        for key, wanted in (('leap_ruin_1', 'the foot of the ramp'), ('leap_ruin_2', 'the far edge of the gap')):
+            p = items[key]['position']
+            near = min(math.hypot(p['x'] - q['x'], p['z'] - q['z']) for q in route['points'])
+            self.assertLess(near, 40.0, key + ' stands at ' + wanted)
+            self.assertAlmostEqual(p['y'], route['points'][0]['y'], delta=2.7, msg=key + ' stands at the level of the deck')
+
+    def test_the_mouths_are_sealed(self):
+        from track_mouths import mouth_walls, mouth_connectors
+        seals = mouth_walls(self.track, True, ('corridor', 'bridge'))
+        links = mouth_connectors(self.track, seals)
+        self.assertGreaterEqual(len(seals), 12, 'three routes and the pit lane have two openings each')
+        for prefix, wanted in (('mouth_wall_', seals), ('mouth_link_', links)):
+            placed = [i for i in self.track['landmarks'] if i['id'].startswith(prefix)]
+            self.assertEqual(len(placed), len(wanted), prefix + ' piece was skipped for lack of room')
+            for item in placed:
+                self.assertEqual(len(item.get('collision_boxes', [])), 1, item['id'] + ' is a barrier and needs its box')
+
+    def test_the_gates_of_valhalla_stand_beyond_the_barrier(self):
+        import track_geometry as tg
+        arches = [i for i in self.track['landmarks'] if i['id'].startswith('valhalla_arch_')]
+        self.assertGreaterEqual(len(arches), 2, 'the finale is announced by at least two arches')
+        for item in arches:
+            self.assertEqual(len(item['collision_boxes']), 2, item['id'] + ' has a solid tower either side')
+            p, yaw = item['position'], item['yaw']
+            for box in item['collision_boxes']:
+                bx, bz = box['position']['x'] * item['scale'][0], box['position']['z']
+                x, z = p['x'] + math.cos(yaw) * bx + math.sin(yaw) * bz, p['z'] - math.sin(yaw) * bx + math.cos(yaw) * bz
+                inner = tg.main_distance(self.track, x, z) - box['size'][0] * item['scale'][0] / 2
+                self.assertGreater(inner, self.track['shoulder'] - .25, item['id'] + ' has a tower inside the barrier line')
+
+    def test_the_hazard_hardware_stands_behind_the_barrier(self):
+        import track_geometry as tg
+        items = [i for i in self.track['landmarks'] if i['id'].startswith(('ice_ledge_', 'lava_vent_1_stack', 'lava_vent_2_stack', 'steam_vent_1_stack', 'steam_vent_2_stack'))]
+        self.assertGreaterEqual(len(items), 6, 'two ledges and four stacks')
+        for item in items:
+            p = item['position']
+            self.assertGreater(tg.main_distance(self.track, p['x'], p['z']), self.track['shoulder'] - .25, item['id'] + ' stands inside the barrier line')
+
+
 class IronChorusAuditTest(unittest.TestCase):
     """Iron Chorus (the gameplay pass of 2026-10-13): the audit found 134 barrier gaps (up to 1.5 m), 40 nodes with holes in the raised road and 37 ghost solids on the old data (tool carts, case
     stacks and crew on the pit apron without a collider, a nose of the pit wall lying across the lane tail, a flame tower of the guitar monolith standing under the edge of the descent)."""
@@ -363,6 +522,23 @@ class RazorlineAuditTest(unittest.TestCase):
         self.assertGreater(samples, 15000)
         self.assertEqual(holes, [], 'a slab of the raised road leaves a hole')
         self.assertEqual(audit.ghost_solids(self.track), [], 'a solid prop stands where a kart can drive and has no collider')
+
+    def test_the_mouths_of_the_catwalk_cut_are_sealed(self):
+        """The Catwalk Cut is a bridge route; the seal helper of Iron Chorus that Razorline calls sealed corridors only, and the end trials of the Thunderforge integration pass (`openingend_*`) found two kart
+        escapes at its mouths (2 of 12), re-measured on 2026-10-15 (a kart ended 3.5-4.3 m outside the road edge). Every piece `track_mouths` computes is a barrier landmark with a box now (the pit lane stays as it
+        was: its data is frozen)."""
+        from track_mouths import mouth_walls, mouth_connectors
+        seals = mouth_walls(self.track, False, ('corridor', 'bridge'))
+        links = mouth_connectors(self.track, seals)
+        self.assertGreaterEqual(len(seals), 4, 'the Catwalk Cut has two openings')
+        for prefix, wanted in (('mouth_wall_', seals), ('mouth_link_', links)):
+            placed = [i for i in self.track['landmarks'] if i['id'].startswith(prefix)]
+            self.assertEqual(len(placed), len(wanted), prefix + ' piece was skipped for lack of room')
+            for item in placed:
+                self.assertEqual(len(item.get('collision_boxes', [])), 1, item['id'] + ' is a barrier and needs its box')
+            for x, _y, z, _w, _h, length, yaw, _pitch in wanted:
+                near = [i for i in placed if math.hypot(i['position']['x'] - x, i['position']['z'] - z) < .05]
+                self.assertEqual(len(near), 1, f'no {prefix} piece at ({x:.1f}, {z:.1f})')
 
     def test_the_audit_finds_the_old_defects(self):
         old = dict(self.track, corner_miter=False)

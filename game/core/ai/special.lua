@@ -49,6 +49,67 @@ local function jump_speed(route,track)
     end
     return required
 end
+-- Authored solid scenery inside a ground corridor (the Backstage stage crates) is part of the route, like its walls. A route
+-- driver detours around each box on the roomier side; the detour comes from the collision data alone and never reacts to a kart.
+-- The margin includes the pure-pursuit tracking error: a kart cutting a bend runs about a metre inside its target line.
+local OBSTACLE_MARGIN=1.25
+local function route_obstacles(track,r)
+    local list={}
+    if r.kind~="corridor" then return list end
+    local half=r.width/2
+    local limit=half-tuning.radius-.3
+    local stations,total={},0
+    for i,leg in ipairs(r.ai_path) do stations[i]=total;total=total+leg.length end
+    r.ai_station=stations
+    for _,item in ipairs(track.landmarks or {}) do
+        local s,c=math.sin(item.yaw or 0),math.cos(item.yaw or 0)
+        for _,box in ipairs(item.collision_boxes or {}) do
+            local cx=item.position.x+c*box.position.x+s*box.position.z
+            local cz=item.position.z-s*box.position.x+c*box.position.z
+            local best,index,along=math.huge,1,0
+            for i=1,#r.points-1 do
+                local a,b=r.points[i],r.points[i+1]
+                local dx,dz=b.x-a.x,b.z-a.z
+                local u=util.clamp(((cx-a.x)*dx+(cz-a.z)*dz)/(dx*dx+dz*dz),0,1)
+                local d=(cx-a.x-dx*u)^2+(cz-a.z-dz*u)^2
+                if d<best then best,index,along=d,i,u end
+            end
+            local a,b=r.points[index],r.points[index+1]
+            local yaw=util.atan2(b.x-a.x,b.z-a.z)
+            local lateral=(cx-a.x)*math.cos(yaw)-(cz-a.z)*math.sin(yaw)
+            -- Extents of the (yawed) box across and along this leg.
+            local turn=(item.yaw or 0)-yaw
+            local across=box.size[1]/2*math.abs(math.cos(turn))+box.size[3]/2*math.abs(math.sin(turn))
+            local radius=box.size[1]/2*math.abs(math.sin(turn))+box.size[3]/2*math.abs(math.cos(turn))
+            local clearance=across+tuning.radius+OBSTACLE_MARGIN
+            if along>0 and along<1 and math.abs(lateral)<clearance and (box.position.y or 0)-(box.size[2] or 0)/2<(a.y or 0)+1.2 then
+                local low,high=lateral-clearance,lateral+clearance
+                local offset
+                if math.abs(low)<=limit and (math.abs(high)>limit or math.abs(low)<=math.abs(high)) then offset=low
+                elseif math.abs(high)<=limit then offset=high
+                else offset=util.clamp(math.abs(low)<math.abs(high) and low or high,-limit,limit) end
+                list[#list+1]={station=stations[index]+along*r.ai_path[index].length,radius=radius,offset=offset}
+            end
+        end
+    end
+    table.sort(list,function(p,q) return p.station<q.station end)
+    return list
+end
+-- Lateral target shift for a driver at route station `here` aiming `look` metres ahead. The detour starts early enough to turn
+-- at the kart's lane rate, holds past the box and returns once the whole kart has cleared it.
+local function obstacle_offset(r,here,look,speed)
+    local offset=0
+    local blend=math.max(9,speed*.9)
+    for _,o in ipairs(r.ai_obstacles) do
+        local ahead_target=o.station-(here+look)
+        local ahead_kart=o.station-here
+        local engage=util.clamp((blend-ahead_target)/(blend*.6),0,1)
+        local release=util.clamp((ahead_kart+o.radius+1.2)/3,0,1)
+        local weight=engage*release
+        if weight>0 then offset=offset+(o.offset-offset)*weight end
+    end
+    return offset
+end
 function M.prepare(track)
     for _,r in ipairs(track.shortcuts or {}) do
         local length,risk,air_start=0,r.kind=="drop" and .7 or r.kind=="bridge" and .55 or .25,nil
@@ -62,7 +123,9 @@ function M.prepare(track)
                 local angle=util.angle(util.atan2(c.x-b.x,c.z-b.z)-util.atan2(b.x-a.x,b.z-a.z))
                 curve=math.abs(angle)/math.max(1,(leg+next_length)/2)
             end
-            r.ai_path[i]={length=leg,curvature=curve}
+            local turn=0
+            if c then turn=util.angle(util.atan2(c.x-b.x,c.z-b.z)-util.atan2(b.x-a.x,b.z-a.z)) end
+            r.ai_path[i]={length=leg,curvature=curve,turn=turn}
             length=length+leg
             if a.air then risk=math.max(risk,.85);air_start=air_start or i end
         end
@@ -72,10 +135,12 @@ function M.prepare(track)
         r.ai_info={length=length,gain=hint.time_gain or gain,resource_gain=resource_gain,
             risk=hint.risk or risk,min_speed=math.max(hint.min_speed or r.ai_min_speed or 0,launch),jump_speed=launch,
             skill=hint.skill_requirement or 0,air_start=air_start}
+        r.ai_obstacles=route_obstacles(track,r)
     end
 end
 function M.think(ai,kart,track,node,p,lap,driver,time)
     ai.jump_approach=nil
+    ai.ramp_speed=nil
     ai.route_candidate=nil
     ai.boost_reserve=false
     ai.safe_entry_blocked=nil
@@ -88,11 +153,14 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                     local stage=(lap or 0)/track.laps
                     local chase=driver and driver.position>3 and .15+stage*.2 or -.1
                     local value=util.clamp(info.gain/2+C.route_min_gain,0,1)
-                    local chance=(p.routes[r.id] or 0)*value*(1+chase)*(.6+.4*p.risk)
+                    -- Appetite is the driver's own taste for this route (the personality trait, whatever the difficulty); competence only
+                    -- scales how often that taste is acted on. A cautious driver stays cautious at Legendary, a hunter stays a hunter in Warm-Up.
+                    local appetite=util.clamp((p.routes[r.id] or 0)/math.max(p.shortcut_skill,.05),0,1)
+                    local want=util.clamp((appetite-C.route_appetite_floor)/(1-C.route_appetite_floor),0,1)^C.route_appetite_curve
+                    local ability=util.clamp(C.route_ability_floor+C.route_ability_slope*p.shortcut_skill,0,1)
+                    local chance=want*ability*value*(1+chase)*(.6+.4*p.risk)
                     if info.risk>.5 then chance=chance*(.3+.7*p.jump_skill) end
                     chance=util.clamp(chance,0,1)
-                    -- Skilled drivers reliably exploit valuable safe routes; risk and personality still matter.
-                    chance=chance+(1-chance)*value*p.shortcut_skill*p.shortcut_skill*(1-info.risk)
                     ai.plan[key]=p.shortcut_skill>=info.skill and random.choice(ai.seed,ai.id,lap,index)<chance
                 end
                 if ai.plan[key] and distance<C.jump_boost_reserve_distance and distance>C.route_plan_distance and info.jump_speed>tuning.maximum_speed and not kart.boost_ready and kart.boost_time<distance/math.max(kart.speed,1) then ai.plan[key]=false end
@@ -136,7 +204,7 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
     -- Stone ramps have solid cheeks inside the plank edges: a kart that lines up late meets the end of one head-on. The lane changes at C.lane_rate, so the plan distance grows with the speed
     -- (a boosted approach at 35 m/s needs a 6 m shift over about 80 m).
     local plan=C.jump_plan_distance
-    if track.palette and track.palette.masonry then plan=math.max(plan,kart.speed*3.4) end
+    if track.palette and track.palette.masonry then plan=math.max(plan,kart.speed*C.ramp_plan_time) end
     local best,meters=nil,plan
     for _,r in ipairs(track.ramps or {}) do
         if r.node then
@@ -162,6 +230,56 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
     local lane=hint.preferred_position or selected.offset or 0
     if p.jump_skill<(hint.skill_requirement or 0) or kart.speed<(hint.min_speed or 0) then
         for _,r in ipairs(track.ramps) do if r.node==selected.node and r.variant=="normal" then selected=r;lane=r.offset or 0 end end
+    end
+    -- Stone ramps have solid cheeks, so a kart that reaches one far from its plank, or over its flanks, meets them head-on. The driver
+    -- compares the time a lane change needs (at the lane rate, plus the steering lag of the real kart) with the time left before the ramp:
+    -- it commits to the plank if it can still line up, otherwise declines (sticky for the lap) and passes beside the ramp. Whatever it
+    -- decided, a kart over the flanks of either ramp of the pair gets clear on the nearer side, or lines up, and eases off just enough to
+    -- make it in time. Nothing here reacts to a particular kart.
+    local committed=true
+    if track.palette and track.palette.masonry then
+        ai.ramp_declined=ai.ramp_declined or {}
+        local key=selected.id..":"..lap
+        local here=ai.lateral or ai.lane
+        local rate=C.lane_rate*C.ramp_lane_share
+        local room=math.max(0,meters-(selected.length or 8)/2-C.ramp_settle)
+        local available=math.max(.05,room/math.max(kart.speed,6))
+        local slack=math.max(0,(selected.width or 5)/2-C.ramp_cheek_margin)
+        local to_plank=math.max(0,math.abs(lane-here)-slack)/rate+C.ramp_lag
+        if not ai.ramp_declined[key] and to_plank>available then
+            ai.ramp_declined[key]=true;ai.stats.ramps_declined=(ai.stats.ramps_declined or 0)+1
+        end
+        committed=not ai.ramp_declined[key]
+        local edge=(track.points[node].width or track.width)/2-tuning.radius-.45
+        for _,other in ipairs(track.ramps) do
+            if other.node==selected.node then
+                local offset,half=other.offset or 0,(other.width or 5)/2
+                local error=math.abs(here-offset)
+                -- Just outside the flank zone a neighbour can still push the kart in: hold a speed it can stop from there too.
+                if error>=half+C.ramp_flank and error<half+C.ramp_flank+C.ramp_halo then
+                    ai.ramp_speed=math.min(ai.ramp_speed or math.huge,math.max(C.ramp_min_speed,math.sqrt(2*C.ramp_stop_decel*room)))
+                end
+                if error<half+C.ramp_flank and error>math.max(0,half-C.ramp_cheek_margin) then
+                    local needed
+                    if other==selected and committed then needed=to_plank
+                    elseif error<half then
+                        -- Between the cheeks of a ramp the kart cannot leave sideways (they are solid walls): it can only straighten up and take the ramp.
+                        ai.jump_approach=true;ai.jump_lane=offset;ai.jump_ramp=other;ai.reason="straighten up the ramp"
+                        needed=error/rate+C.ramp_lag
+                    else
+                        -- Beside the ramp: leave on the side the kart is already on, as far as the road allows (never across the ramp).
+                        local side=here>=offset and 1 or -1
+                        local exit=util.clamp(offset+side*(half+C.ramp_exit_margin),-edge,edge)
+                        ai.jump_approach=true;ai.jump_lane=exit;ai.jump_ramp=nil;ai.reason="clear the ramp cheeks"
+                        needed=math.abs(exit-here)/rate+C.ramp_lag
+                    end
+                    if needed>available then ai.ramp_speed=math.min(ai.ramp_speed or math.huge,math.max(C.ramp_min_speed,room/needed)) end
+                    -- A neighbour may block the way out, so a kart over the flanks never goes faster than it can still stop from.
+                    ai.ramp_speed=math.min(ai.ramp_speed or math.huge,math.max(C.ramp_min_speed,math.sqrt(2*C.ramp_stop_decel*room)))
+                end
+            end
+        end
+        if not committed then return end
     end
     if traffic.clear(ai,lane,math.min(meters+5,18),5,ai.clearance or C.kart_clearance) then
         ai.jump_approach=true;ai.jump_lane=lane;ai.jump_ramp=selected;ai.state="JUMP_APPROACH";ai.reason="align before ramp"
@@ -200,6 +318,24 @@ function M.route(ai,kart,track,node,p,maximum,profile)
     -- bend within the corridor width, instead of reacting at a tiny leg's endpoint.
     if state and not approach then look=math.min(look,r.ai_path[index].length*(1-u)+r.width/2) end
     local x,z,target=nav.route_point(r,index,u,look)
+    if r.ai_obstacles and #r.ai_obstacles>0 then
+        local shift=obstacle_offset(r,r.ai_station[index]+u*r.ai_path[index].length,look,kart.speed)
+        if shift~=0 then
+            local a,b=r.points[index],r.points[index+1]
+            local yaw=util.atan2(b.x-a.x,b.z-a.z)
+            x,z=x+math.cos(yaw)*shift,z-math.sin(yaw)*shift
+        end
+    end
+    -- Approaching a sharp kink in a narrow corridor, aim a little to its inside: a kart that holds the centre line swings wide and scrapes the outer wall.
+    if r.kind=="corridor" and C.corridor_kink_aim>0 then
+        local turn=r.ai_path[index].turn or 0
+        if math.abs(turn)>=C.corridor_kink_angle and r.ai_path[index].length*(1-u)<look+C.corridor_kink_lead then
+            local a,b=r.points[index],r.points[index+1]
+            local yaw=util.atan2(b.x-a.x,b.z-a.z)
+            local shift=(turn>0 and 1 or -1)*C.corridor_kink_aim*math.min(1,math.abs(turn)/.4)
+            x,z=x+math.cos(yaw)*shift,z-math.sin(yaw)*shift
+        end
+    end
     ai.state="SHORTCUT";ai.reason="follow committed route";ai.target=r.id
     target=speed.route(kart,r,index,u,p,profile,maximum)
     -- Entry-speed requirements do not prohibit braking for a tight bend inside a route.

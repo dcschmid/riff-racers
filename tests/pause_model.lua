@@ -52,7 +52,7 @@ check(act(leaving,"confirm","resume")==nil and act(leaving,"back")==nil,"input i
 -- Paused-race card.
 local info=model.info({mode="coop",difficulty="headliner",assists={auto_recovery=true,track_guidance=false},tour={leg=2}},
     {name="Iron Chorus",laps=3},{config={name="Heavy Metal"}})
-check(info.mode=="CO-OP" and info.tour=="TOUR LEG 2" and info.track=="IRON CHORUS" and info.world=="HEAVY METAL" and info.laps==5,"info card fields")
+check(info.mode=="CO-OP" and info.tour=="TOUR LEG 2" and info.track=="IRON CHORUS" and info.world=="HEAVY METAL" and info.laps==7,"info card fields")
 check(info.assists:find("OFF",1,true) and #info.difficulty>0,"info card assists and difficulty")
 check(model.info(nil,nil,nil).mode=="SOLO","info card tolerates a missing launch")
 

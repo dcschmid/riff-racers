@@ -14,6 +14,7 @@ from layout_path import Path as Line
 import pit_data
 from tracks import frostfire_run_cuts as cuts
 from tracks import frostfire_run_pit
+from tracks import frostfire_run_hazards as traps
 
 META = dict(id='frostfire_run', world_id='metal', laps=3, max_grid_size=12, width=22, shoulder=4)
 SECTIONS = {
@@ -38,6 +39,9 @@ GROUND_MARGIN = 220.0
 BPM = 140
 
 LAKE = 24.0                                  # the frozen lake straight on the west flank
+COLLAPSE_LEAD = 35.0
+SPLIT_APPROACH, SPLIT_RUN_OUT, GLACIER_APPROACH, GLACIER_RUN_OUT = 48.0, 36.0, 16.0, 14.0       # straights that carry the widening / narrowing at the forks
+FORK_WIDTH, LEAP_WIDTH, GLACIER_WIDTH, PIT_WIDTH = 32.0, 28.0, 24.0, 30.0     # road width at the three forks (the road widens before each fork and narrows after each merge)
 FANG_TOP, SPLIT_LOW, MAW_Y, RIFT_Y, SHELF, SUMMIT = 7.0, 4.0, 4.0, 6.0, 13.0, 27.0
 
 
@@ -77,48 +81,52 @@ def build(free):
     p.mark('lake_end')
     Lf(20, 120, (28, 20), 23, g, step=10.0)
     straight(20, 20, 22, g, step=10.0)
-    Lf(90, 60, 18, 19, g, step=7.0)
+    Lf(90, 60, (18, 24), 19, g, step=7.0)                                       # the technical left hander already opens up toward the fork
     p.mark('fang_end')
-    # SPLIT RUNE PASS: the road bulges to the outside around the waterfall (LOW ROAD); the HIGH ROAD crosses the inside
-    straight(24, (20, 22), 24, section='split', step=12.0)
+    # SPLIT RUNE PASS: the road bulges to the outside around the waterfall (LOW ROAD); the HIGH ROAD crosses the inside. The road itself announces the fork: it widens from 20 to 32 m over the last
+    # 60 m of the approach (a lane for the High Road opens on its inner side), narrows again over the first bend of the Low Road, and mirrors that at the merge.
+    straight(SPLIT_APPROACH, (24, FORK_WIDTH), 24, section='split', step=6.0)
     p.mark('split_entry')
     dy = to(SPLIT_LOW, arc_length(72, 48) * 4)
-    R(72, 48, 22, 23, dy, step=8.0)
+    R(72, 48, (FORK_WIDTH, 22), 23, dy, step=6.0)
     Lf(144, 48, 22, 23, dy, step=8.0)
-    R(72, 48, 22, 23, dy, step=8.0)
+    R(72, 48, (22, FORK_WIDTH), 23, dy, step=6.0)
     p.mark('split_exit')
-    straight(30, 22, 25, step=12.0)
+    straight(SPLIT_RUN_OUT, (FORK_WIDTH, 22), 25, step=4.0)
     # DRAGON'S MAW: the road runs through the skull and the jaw
     straight(60, 22, 25, section='maw', step=10.0)
     p.mark('maw_entry')
     straight(70, 20, 24, step=10.0)
     p.mark('maw_exit')
     straight(20, (20, 18), 24, step=10.0)
-    # INFERNO RIFT: the run-up with its boost pad, then the loop around the lava rift (the HELLFIRE LEAP crosses it)
-    straight(110, 18, 25, to(RIFT_Y, 110), section='rift', step=12.0)
+    # INFERNO RIFT: the run-up with its boost pad, then the loop around the lava rift (the HELLFIRE LEAP crosses it). The run-up widens over its last 55 m (the direct line opens on the outside of the
+    # loop), the loop starts wide and narrows through its first bend; the merge mirrors it.
+    gr = to(RIFT_Y, 110)
+    straight(55, 18, 25, gr, section='rift', step=11.0)
+    straight(55, (18, LEAP_WIDTH), 25, gr, step=5.0)
     p.mark('leap_entry')
-    Lf(90, 38, 16, 21, step=8.0)
+    Lf(90, 38, (LEAP_WIDTH, 16), 21, step=5.0)
     R(180, 38, 16, 21, step=8.0)
-    Lf(90, 38, 16, 21, step=8.0)
+    Lf(90, 38, (16, LEAP_WIDTH), 21, step=5.0)
     p.mark('leap_exit')
-    straight(40, 16, 24, step=10.0)
+    straight(40, (LEAP_WIDTH, 18), 24, step=4.0)
     gx = to(SHELF, arc_length(90, 70) + 35 + arc_length(24, 110))
     Lf(90, 70, 18, 22, gx, step=10.0)                                         # the SE corner into the Collapse, already climbing
     # FROSTFIRE COLLAPSE: up the east flank to the glacier shelf, the Glacier Cut loop, then up to the summit
-    straight(35, 18, 23, gx, section='collapse', step=10.0)
-    R(24, 110, 18, 23, gx, step=10.0)                                              # the Collapse row runs down toward the west: room for the Valhalla Descent
+    straight(COLLAPSE_LEAD, 18, 23, gx, section='collapse', step=10.0)
+    R(24, 110, (18, 22), 23, gx, step=8.0)                                              # the Collapse row runs down toward the west: room for the Valhalla Descent
     p.mark('shelf_start')
-    straight(10, 18, 23, step=5.0)
+    straight(GLACIER_APPROACH, (22, GLACIER_WIDTH), 23, step=3.0)                           # the shelf road widens: the crevasse opens on the inside of the first bend
     p.mark('glacier_entry')
-    Lf(75, 30, 17, 20, step=7.0)
+    Lf(75, 30, (GLACIER_WIDTH, 17), 20, step=4.0)
     R(150, 30, 17, 20, step=7.0)
-    Lf(75, 30, 17, 20, step=7.0)
+    Lf(75, 30, (17, GLACIER_WIDTH), 20, step=4.0)
     p.mark('glacier_exit')
-    straight(10, 17, 23, step=5.0)
+    straight(GLACIER_RUN_OUT, (GLACIER_WIDTH, 20), 23, step=2.0)
     gs = to(SUMMIT, run_w + arc_length(24, 110) + arc_length(90, 60))
-    straight(run_w, 18, 24, gs, step=10.0)
+    straight(run_w, (20, 18), 24, gs, step=5.0)
     Lf(24, 110, 18, 24, gs, step=10.0)
-    Lf(90, 60, 20, 24, gs, step=10.0)
+    Lf(90, 60, (20, 24), 24, gs, step=6.0)                                     # opens up into the summit plateau (24 m)
     # VALHALLA DESCENT: the summit, then the great descent toward the gate
     straight(40, 24, 25, section='valhalla', step=10.0)
     p.mark('summit')
@@ -129,9 +137,9 @@ def build(free):
     R(34, 130, 22, 27, gd, step=10.0)
     p.mark('descent_end')
     p.straight(run_a, 22, 28, rise=-p.y, step=12.0)
-    Lf(8 + closing, 160, 22, 27, step=10.0)                                    # the last corners end in a long fast kink into the grid straight
+    Lf(8 + closing, 160, (22, PIT_WIDTH), 27, step=5.0)                        # the last corner opens up: the pit lane leaves from a road that has visibly widened                                    # the last corners end in a long fast kink into the grid straight
     p.mark('last_corner')
-    straight(128, 24, 27, section='pit', step=12.0)
+    straight(128, (PIT_WIDTH, 24), 27, section='pit', step=8.0)
     return p
 
 
@@ -156,7 +164,11 @@ def features(ctx):
     for k, (back, offset) in enumerate(((46, -4.2), (32, 4.2), (20, -4.2))):
         pads.append(dict(id=f'ember_{k + 1}', node=m['leap_entry'] - back // 3, offset=offset, length=9, width=4.4, radius=4, kind='fire', strength=11, duration=1.3))
     zones = [dict(id='ice_lake', kind='frost', **{'from': m['fang_start'] - 6, 'to': m['lake_end'] + 3}, offset=0, width=20.0, grip=.74, steer=1.12, charge=1.4),
-             dict(id='ice_shelf', kind='frost', **{'from': m['shelf_start'] - 4, 'to': m['glacier_entry'] - 1}, offset=0, width=11.0, grip=.7, steer=1.12, charge=1.4)]
+             dict(id='ice_shelf', kind='frost', **{'from': m['shelf_start'] - 4, 'to': m['glacier_entry'] - 1}, offset=0, width=11.0, grip=.7, steer=1.12, charge=1.4),
+             # THE GLAZE: meltwater from the summit freezes across the descent where its second and third sweeper meet (the S): 30 m of ice, 15 m wide on a 22 m road. The lanes beside it keep their grip, the
+             # patch is painted into the road (frost_blend fades it in from the road colour) and two crystal clusters stand at its mouth; a kart that arrives in the middle at the speed of the descent
+             # slides wide and has to be caught, one that keeps to the edge or lifts does not notice
+             dict(id='ice_glaze', kind='frost', **{'from': m['descent_end'] - 20, 'to': m['descent_end'] - 18}, offset=0, width=15.0, grip=.72, steer=1.12, charge=1.4)]
     # VALHALLA KICKERS: the small jumps at the start of the great descent, a wide low kicker and a narrow high one on the flat summit
     kick = m['summit'] - 1
     ramps = [dict(id='valhalla_normal', variant='normal', node=kick, offset=-5.5, length=9, width=9.0, height=1.4, impulse=7.0),
@@ -165,13 +177,15 @@ def features(ctx):
                dict(id='valhalla_normal_landing', ramp='valhalla_normal', node=kick, offset=-5.5, width=10.0, start=18.0, finish=44.0, quality='clean', boost_strength=0, boost_duration=0)]
     ramps += cuts.hellfire_ramps(leap)
     pit = pit_data.build(ctx, frostfire_run_pit)       # the service lane beside the start straight (data only) and the spans of the gates it crosses
+    hazards = traps.hazards(ctx)                       # falling ice on the Fang, lava vents on the Rift run-up, steam vents on the Collapse climb (see frostfire_run_hazards.py)
     return dict(
-        boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[high, leap, glacier], grip_zones=zones, pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
+        boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[high, leap, glacier], grip_zones=zones, pitlane=pit['pitlane'], gate_spans=pit['gate_spans'], timed_hazards=hazards,
         music_triggers=[dict(id='fang_marker', node=m['start_end'], event='frozen_fang_start'), dict(id='maw_marker', node=m['maw_entry'] - 8, event='dragons_maw_approach'),
                         dict(id='descent_marker', node=m['summit'], event='valhalla_descent_start')],
         # Recovery after a fall: a missed jump or a fall from the High Road puts the kart back near the FORK, not into the middle of the bulge it skipped (the nearest road node
         # of a kart that fell late is far along the bulge), so a fall always costs the run it wasted. `respawn_avoid` keeps interval points out of the second half of both bulges.
-        respawn_avoid=[(m['split_entry'] + 9, m['split_exit'] - 1), (m['leap_entry'] + 9, m['leap_exit'] - 1)],
+        respawn_avoid=[(m['split_entry'] + 9, m['split_exit'] - 1), (m['leap_entry'] + 9, m['leap_exit'] - 1)] + [(h['node'] - 6, h['node'] + 2) for h in hazards],
+        corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         extra_respawns={'high_mid': m['split_entry'] + 6, 'high_landing': ctx.node_after(m['split_exit'], 4),
                         'leap_mid': m['leap_entry'] + 7, 'leap_landing': ctx.node_after(m['leap_exit'], 4),
                         'glacier_mid': (m['glacier_entry'] + m['glacier_exit']) // 2, 'maw_mid': (m['maw_entry'] + m['maw_exit']) // 2,
@@ -182,7 +196,18 @@ def features(ctx):
                      bridge_deck=[.22, .24, .30], bridge_edge=[1.0, .50, .14], bridge_center=[.78, .90, 1.0], bridge_post=[.30, .27, .26],
                      ramp_deck=[.18, .19, .25], ramp_edge=[1.0, .52, .16], ramp_mark=[.90, .94, 1.0],
                      # the pit lane floor: darker service stone, grey apron, orange edges, painted white / yellow lines
-                     pit_apron=[.30, .33, .40], pit_edge=[1.0, .48, .14], pit_line=[.92, .95, 1.0], pit_box=[.96, .76, .26]))
+                     pit_apron=[.30, .33, .40], pit_edge=[1.0, .48, .14], pit_line=[.92, .95, 1.0], pit_box=[.96, .76, .26],
+                     pit_edge_smooth=True,
+                     frost_blend=True, frost_core=[.235, .255, .315], frost_rail=[.40, .58, .76],      # frost patches fade in from the colour of the road (no rectangle with a hard edge); the core stays within the road shader's tolerance (.05), so it keeps the grain and the icy sheen of the asphalt
+                     deck_lift=.025,                                                              # route decks and corridor floors that overlap the asphalt stand 2.5 cm above it (no z-fighting)
+                     deck_nosing=False,                                                         # the High Road's climb is a plain plate (the rungs of the stone gallery read as a ladder)
+                     # plate architecture (tools/blender/circuit_masonry.py, 'steel': the variant for dark plate and rune iron, not only industry): the colour language of the lap is the one of the other
+                     # metal tracks. Yellow and black = a shortcut or a warning (the painted lane and arrows at every fork and merge, the barrier terminals, the hatched gore of the Valhalla kickers),
+                     # red-orange = danger (hazard footprints, the risky ramp), ice blue = the safe ramp. Route decks are rune-forged plate with ember edges; the twin ramps stand on iron bodies.
+                     masonry='steel', kerb_a=[.95, .74, .10], kerb_b=[.07, .07, .08], corridor_floor=[.15, .17, .23], corridor_sill=[.34, .38, .48], corridor_seam=[.07, .08, .12],
+                     route_mark=[.95, .74, .10], route_glow=[1.0, .66, .16], plate_bolt=[.50, .56, .66], plate_light=[.32, .38, .50], approach=[.22, .25, .33],
+                     ramp_body=[.14, .16, .22], ramp_safe=[.30, .70, 1.0], ramp_risk=[1.0, .30, .08], ramp_edge_normal=[.30, .70, 1.0], ramp_edge_risk=[1.0, .34, .09],
+                     hazard_gold=[1.0, .34, .08], hazard_field=[.07, .07, .11]))
 
 
 from tracks.frostfire_run_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

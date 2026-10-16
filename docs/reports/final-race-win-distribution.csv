@@ -1,0 +1,13 @@
+profile,starts,wins,podiums,average_position,laps,attempts,passes,defenses,contacts,kart_contacts,wall_contacts,impacts,mistakes,resets,late_gains,shortcuts_completed,shortcuts_attempted,jumps_completed,jumps_attempted
+ella_rune:default,35,0,7,4.83,245,405,34,31,432,328,104,88,102,0,119,139,153,113,113
+ella_rune:steady_climber,35,6,26,3.2,245,275,23,33,487,367,120,95,131,0,104,140,154,67,67
+jax_riot:default,35,19,29,2.46,245,262,27,25,507,384,123,88,213,0,67,192,217,104,104
+jax_riot:pressure_defender,35,6,27,2.77,245,318,31,26,524,424,100,88,176,0,86,146,169,83,83
+kira_volt:default,35,0,1,7.83,245,482,29,59,257,146,111,80,115,0,161,190,200,111,111
+kira_volt:route_specialist,35,0,2,6.86,245,470,38,58,300,176,124,91,181,0,129,219,230,163,163
+mika_blaze:default,35,0,1,6.86,245,430,28,55,354,216,138,89,172,1,110,218,232,171,171
+mika_blaze:late_attacker,35,0,2,7.23,245,475,33,63,287,184,103,93,411,0,109,186,200,117,117
+miles_groove:clean_attacker,35,0,5,7.69,245,423,29,39,185,92,93,66,124,0,114,176,185,93,93
+miles_groove:default,35,4,4,7.74,245,339,22,34,285,120,165,89,163,2,110,205,215,103,103
+nova_pulse:default,35,0,1,10.06,245,305,14,63,105,49,56,44,112,0,88,198,205,106,106
+nova_pulse:late_braker,35,0,0,10.49,245,336,15,47,135,44,91,43,90,1,82,216,222,126,126

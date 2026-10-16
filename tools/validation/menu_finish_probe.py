@@ -13,7 +13,7 @@ try:
     fixture.tap('Return');fixture.tap('Return');run.wait('SHELL_STATE DIFFICULTY')
     for _ in range(3):fixture.tap('Down')
     fixture.tap('Return');run.wait('SHELL_STATE RACE')
-    # Difficulty now owns 3–7 laps; allow a full race under software rendering.
+    # Difficulty now owns 3–11 laps; allow a full race under software rendering.
     run.wait('SHELL_STATE RACE_FINISH',1200);run.wait('SHELL_RESULTS_FINAL',60)
     # Solo opens on the RESULTS page once the field is classified; Confirm skips its reveal, the button arrives after a short guard.
     run.wait('SHELL_RESULT_PAGE results');time.sleep(.5);fixture.shot('results-staged')

@@ -11,7 +11,9 @@ function M.new(session)
     end
     print("FOUNDATION_READY difficulty="..session.difficulty.id.." grid="..#session.karts.." laps="..session.track.laps)
     local trace=tonumber(require("game.core.build_info").dev_config("racing.foundation_trace","0"))
-    local probe={done=false,time=0,incidents=0,trace=trace and trace>=1 and trace<=#session.karts and math.floor(trace) or nil}
+    local probe={done=false,time=0,incidents=0,trace=trace and trace>=1 and trace<=#session.karts and math.floor(trace) or nil,
+        trace_start=tonumber(require("game.core.build_info").dev_config("racing.foundation_trace_start","0")) or 0,
+        trace_interval=math.max(.25,tonumber(require("game.core.build_info").dev_config("racing.foundation_trace_interval",".25")) or .25)}
     require("game.core.audio.events").on(session.bus,"recovery",function(d)
         if probe.incidents>=16 then return end
         probe.incidents=probe.incidents+1
@@ -29,15 +31,15 @@ function M.new(session)
         if (probe.route_incidents or 0)>=16 then return end
         probe.route_incidents=(probe.route_incidents or 0)+1
         local k,ai,state=session.karts[d.driver_id],session.ai[d.driver_id],session.routes[d.driver_id]
-        print(string.format("FOUNDATION_ROUTE_FAILED id=%d time=%.2f route=%s reason=%s next=%s x=%.2f y=%.2f z=%.2f speed=%.2f yaw=%.2f target_x=%.2f target_z=%.2f steer=%.2f target_speed=%.2f",
+        print(string.format("FOUNDATION_ROUTE_FAILED id=%d time=%.2f route=%s reason=%s next=%s x=%.2f y=%.2f z=%.2f speed=%.2f yaw=%.2f target_x=%.2f target_z=%.2f steer=%.2f target_speed=%.2f impact=%.1f contact=%s",
             d.driver_id,session.race.elapsed,d.route_id,d.reason,tostring(state.next),k.x,k.y,k.z,k.speed,k.yaw,
-            ai.target_x or k.x,ai.target_z or k.z,ai.steer,ai.speed_target or 0))
+            ai.target_x or k.x,ai.target_z or k.z,ai.steer,ai.speed_target or 0,d.impact or 0,tostring(d.contact)))
     end)
     return probe
 end
 local function trace(probe,session)
-    if not probe.trace or (probe.trace_count or 0)>=120 or session.race.elapsed<(probe.trace_next or 0) then return end
-    probe.trace_next=session.race.elapsed+.25
+    if not probe.trace or (probe.trace_count or 0)>=120 or session.race.elapsed<math.max(probe.trace_start,probe.trace_next or 0) then return end
+    probe.trace_next=session.race.elapsed+probe.trace_interval
     local id=probe.trace;local k,a=session.karts[id],session.ai[id]
     if not (a.route_candidate or a.jump_approach or k.ramp or session.routes[id].active) then return end
     probe.trace_count=(probe.trace_count or 0)+1
@@ -90,7 +92,11 @@ function M.check(probe,session,dt)
         sys.exit(0)
     elseif probe.time>session.track.laps*130 then
         probe.done=true
-        for i,d in ipairs(session.race.drivers) do print("FOUNDATION_STUCK",i,d.laps,d.next_gate,session.karts[i].x,session.karts[i].z) end
+        for i,d in ipairs(session.race.drivers) do
+            local k,a=session.karts[i],session.ai[i]
+            print(string.format("FOUNDATION_STUCK id=%d laps=%d next=%d x=%.3f y=%.3f z=%.3f speed=%.3f target=%.3f state=%s blocked=%s near=%d route=%s reason=%s",
+                i,d.laps,d.next_gate,k.x,k.y,k.z,k.speed,a.speed_target or 0,a.state,tostring(a.safe_entry_blocked),a.near_count or 0,a.route and a.route.id or "none",a.reason))
+        end
         print("FOUNDATION_FAIL timeout");sys.exit(1)
     end
 end

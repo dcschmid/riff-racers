@@ -61,7 +61,7 @@ function M.new(session,spec)
     local n=#track.points
     local start_node=(pit.entry_node-(o.start or 8)-1)%n+1
     local last_node=(pit.exit_node+22-1)%n+1
-    local line,x,z,yaw,gate=nil,nil,nil,nil,nil
+    local line,x,z,yaw,gate,corner_y=nil,nil,nil,nil,nil,nil
     local convoy
     if mode=="convoy" then
         convoy={n=math.min(o.karts or 4,#session.karts),arrived={},lane_time={},recov=0,contacts=0}
@@ -116,12 +116,12 @@ function M.new(session,spec)
     elseif mode=="garage" then
         local lx,lz,h=lane_frame(track,pit.bays[o.garage_bay or 3].s); x,z,yaw=lx+math.cos(h)*-1.5,lz-math.sin(h)*-1.5,h-math.pi/2; gate=o.garage_gate or 24
     elseif mode=="corner" then
-        local p=track.points[o.corner_node or 354]; x,z,yaw=p.x,p.z,p.yaw; gate=o.corner_gate or 23
+        local p=track.points[o.corner_node or 354]; x,z,yaw=p.x,p.z,p.yaw; gate=o.corner_gate or 23; corner_y=p.y
     elseif mode=="recover" then
         local lx,lz,h=lane_frame(track,o.recover_s or 150); x,z,yaw=lx,lz,h; gate=o.recover_gate or 23
     else error("pit_probe: unknown mode "..tostring(mode)) end
     if not convoy then
-        k.x,k.z,k.y,k.yaw=x,z,(line and line[1].y or 0)+.28,yaw       -- on the road surface of the start node (raised on a track whose approach is on a deck)
+        k.x,k.z,k.y,k.yaw=x,z,(line and line[1].y or corner_y or 0)+.28,yaw       -- on the road surface of the start node (raised on a track whose approach is on a deck)
         local speed=o.speed or 22
         if mode=="pocket" or mode=="garage" or mode=="corner" then speed=o.speed or 20 end
         k.vx,k.vz,k.speed=math.sin(yaw)*speed,math.cos(yaw)*speed,speed

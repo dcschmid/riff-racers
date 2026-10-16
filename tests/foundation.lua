@@ -101,7 +101,7 @@ do
     local rec=require "game.core.progression.records"
     local layout=rec.layout("iron_chorus")
     check(layout and layout>=4,"Iron Chorus declares its layout revision")
-    check(rec.layout("no_such_track")==nil and rec.layout("frostfire_run")==2,"unregistered tracks have no revision, Frostfire Run declares its rebuilt lap")
+    check(rec.layout("no_such_track")==nil and rec.layout("frostfire_run")==3,"unregistered tracks have no revision, Frostfire Run declares its rebuilt lap (3: the rescue pass)")
     check(p.records.iron_chorus.overall.layout==layout and select(1,rec.times(p.records.iron_chorus.overall,"iron_chorus"))==160,"a fresh record carries the revision and its times count")
     local old=profile.sanitize({records={iron_chorus={overall={best_total=125.4,best_lap=39.8,best_riff=9000,best_rating="electric",best_position=1},
         difficulties={headliner={best_total=125.4,best_lap=39.8,best_riff=9000,best_position=2}}},frostfire_run={overall={best_total=140,best_lap=45,layout=rec.layout("frostfire_run")}}}})

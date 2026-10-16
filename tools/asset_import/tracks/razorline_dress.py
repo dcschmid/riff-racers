@@ -247,7 +247,7 @@ def dress(P, ctx):
         pylon(P, 'finale_pylon', node, P.outside(node) * (P.edge(node) + 3.4), 1.1)
         P.at_node('finale_banner', ['riot-banner-a', 'riot-banner-b'][k % 2], node, -P.outside(node) * (P.edge(node) + 2.4), face='road')
     dress_pit(P, ctx)                                                      # Round 4: the pit lane's walls, garages, gantries, platforms and crew
-    seal_mouths(P, track)
+    seal_mouths(P, track, kinds=('corridor', 'bridge'), connectors=True)      # the Catwalk Cut is a bridge route: its mouths left a pocket the end trials of the Thunderforge pass found (2 of 12)
     plazas(P, track, rng)
     ground_patches(P, track, rng)
     midground(P, ctx, rng)

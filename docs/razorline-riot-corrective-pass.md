@@ -145,6 +145,9 @@ Everything below was run on the final tree (after the last bake and the cleanup 
 
 ## What was not done, and why
 
+> **Update 2026-10-15:** the pocket beside the shortcut mouths that the Thunderforge integration pass found on this track (the `openingend` end trials) is fixed: seals and connectors at every opening, rebaked, see [frostfire-rescue-pass.md](frostfire-rescue-pass.md) section 17.
+
+
 * No human playtest and no physical gamepad (everything is scripted bots, captures and counters; the virtual-gamepad probes drive the pit lane and the shortcut).
 * No new Blender modules. The Blender MCP was needed twice and was not the limiting factor: a flag, a crane, a beacon, a plume and the pyro hardware already exist in the kit and were reused under Razorline's own catalog keys (an entry belongs to one race collection). A modelled third hazard (a swinging steel ballast) was
   weighed and left out, see section 2.

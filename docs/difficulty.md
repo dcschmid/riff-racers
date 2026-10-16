@@ -8,11 +8,11 @@ there are no separately editable counts.
 
 | Difficulty | Racers total | Laps | Fans reward | Character |
 | --- | ---: | ---: | ---: | --- |
-| Warm-Up | 5 | 3 | x0.75 | FORGIVING |
-| Opening Act | 6 | 4 | x1.00 | CASUAL |
-| Headliner | 8 | 5 | x1.25 | RECOMMENDED |
-| Encore | 10 | 6 | x1.50 | SHARP |
-| Legendary Set | 12 | 7 | x2.00 | RELENTLESS |
+| Warm-Up | 12 | 3 | x0.75 | FORGIVING |
+| Opening Act | 12 | 5 | x1.00 | CASUAL |
+| Headliner | 12 | 7 | x1.25 | RECOMMENDED |
+| Encore | 12 | 9 | x1.50 | SHARP |
+| Legendary Set | 12 | 11 | x2.00 | RELENTLESS |
 
 A production race receives a session-local track view with the selected lap count.
 Authored track metadata remains reusable; its legacy lap value is not production
@@ -30,8 +30,10 @@ shows the next validated checkpoint or active route.
 The total grid is the same in Solo and co-op, capped by authored safe spawn capacity.
 Co-op replaces two entrant slots with humans. AI roster order varies with the race
 seed while human slots remain stable. Retry preserves the seed for reproducibility;
-a new launch can choose another seed. Repeated drivers have distinct entrant IDs
-and random streams; future roster additions only need data and legal assets.
+a new launch can choose another seed. The full grid uses twelve distinct driving
+profiles from `racers.json.race_entries`, with six existing character identities
+and a second style variant for each. Legacy five-kart calibration probes still use
+`entries`; they do not configure production difficulty races.
 
 Validation checks capability bounds and legacy-count consistency. Use
 `./tools/defold foundation-smoke --difficulties warm_up,headliner,legendary_set`

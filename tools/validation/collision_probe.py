@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Actual-engine trials of everything solid on a track: drive badly into it and see whether anything can be driven through (real Bullet scene, one engine run).
 
-  python3 tools/validation/collision_probe.py <dmengine> [--timeout S] [--no-jumps] [--boost]
+  python3 tools/validation/collision_probe.py <dmengine> [--timeout S] [--no-jumps] [--boost] [--abuse]
 
 `--boost` is the destructive variant: the same solids at boost speed (barrier head-on at 36 m/s and at 60 degrees, joints at 30 m/s, props at 30 m/s, ramp cheeks at 24 m/s, the twin ramps at 32 / 36 / 38 m/s),
 what a kart reaches on a pad with Amplify. The same judge: nothing solid may be driven through.
@@ -13,6 +13,9 @@ The trials are written from track.json (the same geometry the Bullet scene is ge
   jump      every twin-ramp: a pilot takes each ramp lane at 12 .. 30 m/s; a clean run does not touch a wall, is not recovered and ends on the road
   opening   every barrier opening (a shortcut mouth or merge, the pit lane's mouth and tail): a kart that hugs the barrier a few degrees into it, 14 m before the opening, and does not turn: it must pass the
             opening and still end on the road, a corridor or the pit lane, at the height of the surface (the pocket between the end of the barrier and the side wall of a corridor let it drive off the edge)
+  launch    (`--abuse`) every ramp that is not a route's, taken at 10, 20 and 30 degrees off its line to either side at a normal and a boost speed, unsteered: a side launch. The kart may leave the track (over the barrier,
+            off the plateau) only if the shared recovery then puts it back, and it must never end further along the lap than the metres it drove or flew (a shortcut)
+  wallout   (`--abuse`) the barrier from the OUTSIDE where the road is at ground level (the start, the last corner, the pit straight): a kart that is outside (after a jump or a fall) must not get in across it
 A trial fails when the kart's centre ever lies inside a solid box (or crosses the plane of a wall). These are scripted bots, not human playtests.
 """
 import json, math, os, subprocess, sys, time
@@ -29,6 +32,7 @@ OUTPUT = engine_args.evidence_dir(ROOT)
 SPACING = 35.0
 KART = .85
 EXCUSED = []                             # wall trials that crossed their piece's plane but ended on the track (see judge)
+LEFT = []                                # side launches that left the track and were recovered (see judge)
 
 
 def drivable(track, x, z, slack=0.0):
@@ -214,7 +218,69 @@ def end_trials(track, angle=35.0, speed=24):
     return out
 
 
-def trials(track, jumps=True, shoulders=True, boost=False):
+def lap_distances(track):
+    """Metres from the first node to every node along the lap (the `distance` of the runtime's query.prepare) and the length of the lap."""
+    pts = track['points']
+    out, total = [], 0.0
+    for i, p in enumerate(pts):
+        out.append(total)
+        q = pts[(i + 1) % len(pts)]
+        total += math.hypot(q['x'] - p['x'], q['z'] - p['z'])
+    return out, total
+
+
+def launch_trials(track, boost=False, back=18.0):
+    """Side launches: for every ramp that is not a route's (the routes' ramps have the `cut-probe`), the kart starts `back` m before the ramp's foot on its lane, turned `angle` degrees off the road's heading and
+    moved sideways so that it reaches the ramp's middle line at that angle, and is not steered: it takes the ramp crooked. Speeds: a normal run and a boost run. 8 s are enough to land, fall and be recovered."""
+    pts = track['points']
+    n = len(pts)
+    dist, _ = lap_distances(track)
+    out = []
+    for r in track.get('ramps', []):
+        if r.get('route'):
+            continue
+        p, q = pts[r['node'] - 1], pts[r['node'] % n]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        run = r['length'] / 2 + back                                   # the ramp's box is centred on its node
+        start_node = max((i for i in range(n) if dist[i] <= dist[r['node'] - 1] - run), default=0) + 1
+        for speed in ((30, 36) if boost else (24, 30)):
+            for deg in (-30, -20, -10, 10, 20, 30):
+                theta = math.radians(deg)
+                lateral = r.get('offset', 0) - back * math.tan(theta)  # theta > 0 turns right, so the start lies to the left of the lane
+                x = p['x'] + math.cos(yaw) * lateral - math.sin(yaw) * run
+                z = p['z'] - math.sin(yaw) * lateral - math.cos(yaw) * run
+                out.append(dict(id=f"launch_{r['id']}_{speed}_{deg:+d}", kind='launch', x=round(x, 3), y=round(p.get('y', 0) + .3, 3), z=round(z, 3), yaw=round(yaw + theta, 4), speed=speed, steer=0, throttle=1,
+                                time=8.0, debug=True, node=start_node, ramp=r['id'], at=[round(x, 1), round(z, 1)]))
+    return out
+
+
+def outside_trials(track, speed=24, angle=35, ground=1.2):
+    """The barrier from the outside where the road is at ground level (a kart that is outside after a jump or a fall must not get back onto the road across it): 3 m outside the barrier, `angle` degrees into
+    it. The judge wants the kart still outside, or recovered, at the end."""
+    out = []
+    walls = geometry(track)[1]
+    for k, (x, y, z, w, h, d, yaw, pitch) in enumerate(walls):
+        if d < 3.0 or y - .65 > ground or k % 6:
+            continue
+        nx, nz = math.cos(yaw), -math.sin(yaw)
+        inside = None
+        for sign in (1, -1):
+            if drivable(track, x - sign * nx * 2.2, z - sign * nz * 2.2) and not drivable(track, x + sign * nx * 2.2, z + sign * nz * 2.2):
+                inside = sign
+        if inside is None:
+            continue
+        ox, oz = -inside * nx, -inside * nz                      # from the outside toward the road
+        sx, sz = x - ox * 3.0 - math.sin(yaw) * 2.0, z - oz * 3.0 - math.cos(yaw) * 2.0
+        if drivable(track, sx, sz, 1.0):
+            continue
+        phi = math.radians(angle)
+        heading = math.atan2(ox * math.cos(phi) + math.sin(yaw) * math.sin(phi), oz * math.cos(phi) + math.cos(yaw) * math.sin(phi))
+        out.append(dict(id=f'wallout_{k}', kind='wallout', x=round(sx, 3), y=round(-.1 + .3, 3), z=round(sz, 3), yaw=round(heading, 4), speed=speed, steer=0, throttle=1, time=1.6,
+                        plane=dict(nx=round(ox, 5), nz=round(oz, 5), d=round(ox * x + oz * z, 4)), at=[round(x, 1), round(z, 1)]))
+    return out
+
+
+def trials(track, jumps=True, shoulders=True, boost=False, abuse=False):
     road, walls, ramps = geometry(track)
     out = []
     fast = dict(wall=36 if boost else 24, angle=60 if boost else 35, joint=30 if boost else 22, corridor=28 if boost else 18, pit=24 if boost else 16, prop=30 if boost else 18, body=24 if boost else 12,
@@ -260,6 +326,9 @@ def trials(track, jumps=True, shoulders=True, boost=False):
                     out.append(dict(id=f'shoulder_{i + 1}_{"l" if sign < 0 else "r"}', kind='jump', node=(i + 18) % len(pts) + 1, lane=sign * (width / 2 + 2.2), speed=14, back=110, time=9.0, shoulder=True))
     out += opening_trials(track, 36 if boost else 24)
     out += end_trials(track, fast['angle'], 36 if boost else 24)
+    if abuse:
+        out += launch_trials(track, boost)
+        out += outside_trials(track, 36 if boost else 24, 60 if boost else 35)
     if jumps:
         for r in track.get('ramps', []):
             if r.get('route'):
@@ -314,6 +383,34 @@ def judge(track, trial, result):
             if y < nearest.get('y', 0) - 1.0:
                 return False, f"fell to {y:.1f} m at ({x:.0f}, {z:.0f}), the road there is {nearest.get('y', 0):.1f} m"
         return True, ''
+    if trial['kind'] == 'launch':
+        # A side launch may leave the track (over the barrier, off the plateau) but then the shared recovery must have put the kart back, and wherever it ends it must not be further along the lap than the
+        # metres it drove or flew: a launch that lands on another stretch of the road would be a shortcut (the gates would still have to be crossed in order, `passed` may rise by one at most).
+        samples = list(result.get('trace', [])) + [(float(result['end_x']), float(result['end_y']), float(result['end_z']))]
+        left = next(((x, y, z) for x, y, z in samples if not drivable(track, x, z, .6) and not in_flare(track, x, z)), None)
+        dist, total = lap_distances(track)
+        gain = (float(result['dist']) - dist[trial['node'] - 1]) % total
+        if gain > total / 2:
+            gain -= total                                           # behind the start (a recovery puts the kart back)
+        if gain > float(result['path']) + 30.0:
+            return False, f"ended {gain:.0f} m further along the lap than the {float(result['path']):.0f} m it drove or flew: a shortcut"
+        gates = track['checkpoints']
+        first = max((k for k, g in enumerate(gates, 1) if g['node'] <= trial['node']), default=1)
+        credited = int(result['passed']) - (first - 1)
+        reachable = sum(1 for g in gates if 0 < (dist[g['node'] - 1] - dist[trial['node'] - 1]) % total <= float(result['path']) + 30.0)
+        if credited > reachable:
+            return False, f"{credited} gates credited, only {reachable} lie within the {float(result['path']):.0f} m it drove or flew"
+        if left is not None:
+            if int(result['recov']) < 1:
+                return False, f"left the track at ({left[0]:.0f}, {left[2]:.0f}), {left[1]:.1f} m high, and was not recovered (ended at ({float(result['end_x']):.0f}, {float(result['end_z']):.0f}), {float(result['end_y']):.1f} m)"
+            LEFT.append(trial['id'])
+        return True, ''
+    if trial['kind'] == 'wallout':
+        if int(result['crossed']):
+            ex, ez, ey = float(result['end_x']), float(result['end_z']), float(result['end_y'])
+            if drivable(track, ex, ez, -.3) and ey > -.5:
+                return False, f"got in across the barrier from the outside and ended on the road at ({ex:.0f}, {ez:.0f})"
+        return True, ''
     if trial['kind'] == 'jump':
         ramp = next(r for r in track['ramps'] if r['id'] == trial['ramp'])
         if int(result['recov']):
@@ -354,14 +451,18 @@ def main():
     if '--timeout' in args: args.remove('--timeout')
     jumps = '--no-jumps' not in args
     track = json.loads((ROOT / track_paths.for_id(engine_args.track_id()).track_json).read_text())
-    plan = trials(track, jumps, '--no-shoulders' not in args, '--boost' in args)
+    plan = trials(track, jumps, '--no-shoulders' not in args, '--boost' in args, '--abuse' in args)
+    kinds = os.environ.get('COLLISION_KINDS')                # COLLISION_KINDS=launch,wallout runs only those kinds (with --abuse: the abuse trials alone, 4 minutes instead of 15)
+    if kinds:
+        plan = [t for t in plan if t['kind'] in kinds.split(',')]
     only = os.environ.get('COLLISION_ONLY')                 # COLLISION_ONLY=jump_gap_normal_20 runs (and prints the path of) a single trial
     if only:
         plan = [dict(t, debug=True) for t in plan if t['id'] in only.split(',')]
     path = OUTPUT / 'collision-trials.json'
     path.write_text(json.dumps(plan))
     print(f'COLLISION PROBE {len(plan)} trials ({sum(1 for t in plan if t["kind"] == "wall")} wall, {sum(1 for t in plan if t["kind"] == "prop")} prop, '
-          f'{sum(1 for t in plan if t["kind"] == "body")} body, {sum(1 for t in plan if t["kind"] == "opening")} opening, {sum(1 for t in plan if t["kind"] == "jump")} jump)', flush=True)
+          f'{sum(1 for t in plan if t["kind"] == "body")} body, {sum(1 for t in plan if t["kind"] == "opening")} opening, {sum(1 for t in plan if t["kind"] == "jump")} jump, '
+          f'{sum(1 for t in plan if t["kind"] == "launch")} launch, {sum(1 for t in plan if t["kind"] == "wallout")} wallout)', flush=True)
     results = run(engine, str(path.resolve()), timeout)
     by_id = {r['id']: r for r in results}
     failures = []
@@ -378,6 +479,8 @@ def main():
         print('COLLISION PROBE FAIL:', len(failures), 'of', len(plan)); sys.exit(1)
     if EXCUSED:
         print(f'COLLISION NOTE {len(EXCUSED)} wall trial(s) crossed the plane of their wall piece (outside of a bend, or at the end of a pit wall run) and ended on the track: ' + ', '.join(EXCUSED))
+    if LEFT:
+        print(f'COLLISION NOTE {len(LEFT)} side launch(es) left the track and were recovered (the kart is put back by the shared recovery, nothing is gained): ' + ', '.join(LEFT))
     print('COLLISION PROBE PASS:', len(plan), 'trials')
 
 

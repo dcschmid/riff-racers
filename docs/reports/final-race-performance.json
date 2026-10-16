@@ -1,0 +1,243 @@
+{
+  "engine": "1.14.0",
+  "build": "polish-balance-final",
+  "backend": "Vulkan",
+  "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+  "notes": [
+    "Rendered 12-racer Legendary starts, not full-race FPS baselines.",
+    "Other host work remained active; own bulk engines were paused for benchmarks.",
+    "Sound decoding ran on the main thread for scope visibility.",
+    "No condition or serviced-pit workload exists.",
+    "The larger benchmark measures the actual 3072x1776 window after desktop resizing; it is not a 2560x1440 result."
+  ],
+  "benchmarks": [
+    {
+      "seconds": 17.022521018982,
+      "auto_changes": 0,
+      "max_ms": 27.54020690918,
+      "median_ms": 16.656875610352,
+      "p95_ms": 17.643928527832,
+      "height": 720,
+      "width": 1280,
+      "engine": "1.14.0",
+      "tier": "MEDIUM",
+      "backend": "vulkan",
+      "static": false,
+      "render_scale": 0.9,
+      "render_height": 648,
+      "render_width": 1152,
+      "fps": 59.920619211607,
+      "pressure": 0,
+      "hardware": "unverified",
+      "quality": "AUTO",
+      "racers": 12,
+      "mode": "solo",
+      "views": 1,
+      "frames": 1020,
+      "debug": true,
+      "source_log": "build/evidence/final-polish/balanced-performance-720/benchmark.log"
+    },
+    {
+      "static": false,
+      "engine": "1.14.0",
+      "frames": 637,
+      "racers": 12,
+      "quality": "AUTO",
+      "render_height": 1421,
+      "render_width": 2458,
+      "mode": "solo",
+      "debug": true,
+      "width": 3072,
+      "render_scale": 0.8,
+      "views": 1,
+      "tier": "MEDIUM",
+      "auto_changes": 2,
+      "max_ms": 44.44694519043,
+      "median_ms": 26.721954345703,
+      "height": 1776,
+      "seconds": 17.028334856033,
+      "pressure": 2,
+      "hardware": "unverified",
+      "p95_ms": 33.644914627075,
+      "backend": "vulkan",
+      "fps": 37.40823782158,
+      "source_log": "build/evidence/final-polish/balanced-performance-1440/benchmark.log",
+      "note": "Requested 2560x1440; desktop resized actual window to 3072x1776. Actual resolution is authoritative."
+    }
+  ],
+  "rendered_scope_samples": [
+    {
+      "frame": 1,
+      "race_time": 10.017,
+      "stats": {
+        "lua_kb": 16991.428710938,
+        "memory": 389369856,
+        "cpu": 0.025316455696203
+      },
+      "Frame": [
+        {
+          "ms": 6.428,
+          "count": 1
+        }
+      ],
+      "fixed_update@@game/main/bootstrap.script": [
+        {
+          "ms": 1.234,
+          "count": 1
+        }
+      ],
+      "RayCast3D": [
+        {
+          "ms": 0.104,
+          "count": 12
+        },
+        {
+          "ms": 0.004,
+          "count": 1
+        }
+      ],
+      "StepWorld3D": [
+        {
+          "ms": 0.337,
+          "count": 1
+        }
+      ],
+      "CollisionCallbacks": [
+        {
+          "ms": 0.001,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "race_time": 11.5,
+      "stats": {
+        "lua_kb": 17019.663085938,
+        "memory": 389464064,
+        "cpu": 0.025943396226415
+      },
+      "Frame": [
+        {
+          "ms": 5.932,
+          "count": 1
+        }
+      ],
+      "fixed_update@@game/main/bootstrap.script": [
+        {
+          "ms": 1.372,
+          "count": 1
+        }
+      ],
+      "RayCast3D": [
+        {
+          "ms": 0.123,
+          "count": 12
+        },
+        {
+          "ms": 0.003,
+          "count": 1
+        }
+      ],
+      "StepWorld3D": [
+        {
+          "ms": 0.269,
+          "count": 1
+        }
+      ],
+      "CollisionCallbacks": [
+        {
+          "ms": 0.001,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "race_time": 13.0,
+      "stats": {
+        "lua_kb": 16153.674804688,
+        "memory": 389603328,
+        "cpu": 0.025125628140704
+      },
+      "Frame": [
+        {
+          "ms": 7.632,
+          "count": 1
+        }
+      ],
+      "fixed_update@@game/main/bootstrap.script": [
+        {
+          "ms": 1.402,
+          "count": 1
+        }
+      ],
+      "RayCast3D": [
+        {
+          "ms": 0.094,
+          "count": 12
+        },
+        {
+          "ms": 0.003,
+          "count": 1
+        }
+      ],
+      "StepWorld3D": [
+        {
+          "ms": 0.264,
+          "count": 1
+        }
+      ],
+      "CollisionCallbacks": [
+        {
+          "ms": 0.001,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "race_time": 14.5,
+      "stats": {
+        "lua_kb": 15598.041992188,
+        "memory": 389009408,
+        "cpu": 0.026004728132388
+      },
+      "Frame": [
+        {
+          "ms": 8.25,
+          "count": 1
+        }
+      ],
+      "fixed_update@@game/main/bootstrap.script": [
+        {
+          "ms": 2.485,
+          "count": 1
+        }
+      ],
+      "RayCast3D": [
+        {
+          "ms": 0.118,
+          "count": 12
+        },
+        {
+          "ms": 0.003,
+          "count": 1
+        }
+      ],
+      "StepWorld3D": [
+        {
+          "ms": 0.281,
+          "count": 1
+        }
+      ],
+      "CollisionCallbacks": [
+        {
+          "ms": 0.001,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "native_long_race_samples": []
+}

@@ -7,7 +7,7 @@ from layout_features import at
 from tracks import frostfire_run_cuts as cuts
 from tracks.frostfire_run_dress import stations, walk, flame, big, heat
 from tracks.frostfire_run_dress_start import local_to_world
-from tracks.frostfire_run_dress_cuts import route, on_route, side, clear_of_road
+from tracks.frostfire_run_dress_cuts import route, on_route, side, clear_of_road, route_distance
 
 
 def plinth(P, x, z, y, w, d):
@@ -63,15 +63,14 @@ def valhalla(P, ctx):
     hall = P.put('valhalla_hall', 'ff-valhalla-hall', x, z, hd - math.pi / 2, 27.0, spans=True)
     if hall is not None:
         P.occupied.append((x, z, 82.0))
-        for lx in (-20.0, -10.0, 10.0, 20.0):
+        for k, lx in enumerate((-20.0, -10.0, 10.0, 20.0)):             # the braziers of the hall's stair burn in a wave that runs along it, on the beat of the music
             fx, fy, fz = local_to_world(hall, lx, 17.2, 8.4)
-            P.flames.append((fx, fy + .2, fz, 1.8))
+            P.deco.append(('flame-big', fx, fy + .2, fz, round(k * .9, 3), dict(type='pulse', speed=.25, bpm_sync=True, min=.3, max=1.0, phase=round(k * .25, 2)), dict(scale=1.8, unlit=True)))
         for lx in (-40.0, 40.0):
             fx, fy, fz = local_to_world(hall, lx, 76.0, -2.0)
             P.sparks.append((fx, fy, fz))
-        for k in range(5):
-            fx, fy, fz = local_to_world(hall, -26.0 + 13.0 * k, 46.0, 0.0)
-            P.sparks.append((fx, fy, fz))
+        fx, fy, fz = local_to_world(hall, 0.0, 46.0, 0.0)               # one more over the middle of the roof: the race collection holds 256 model components, the hall had seven
+        P.sparks.append((fx, fy, fz))
         # the stranded longship before the hall and braziers either side of the stair
         lx, ly, lz = local_to_world(hall, -64.0, 0.0, 38.0)
         P.put('longship', 'ff-longship', lx, lz, hd + .6, 26.5, spans=True)
@@ -99,15 +98,53 @@ def valhalla(P, ctx):
             P.put('descent_crowd', 'ff-stand-a' if k % 2 else 'ff-stand-b', px, pz, yaw - sg * math.pi / 2, y, spans=True)
 
 
+ARCH_SCALE = 1.3                 # the towers of ff-valhalla-arch stand 17.5 m from its middle: scaled across, they clear the barrier of a 24 m road (barrier face at 16.3 m) with the inner face of the tower at 17.8 m
+ARCH_HALF = 17.5 * ARCH_SCALE
+ARCH_PITCH = 112.0               # metres between the gates of Valhalla: the next one is always in sight over the bend
+ARCH_LINTEL = 12.0               # height of the underside of the lintel (measured from the module)
+CHAIN_SCALE = .75                # ff-chain-bowl hangs 7 m from its pivot: scaled, the bowl swings 6.7 m over the road, above the chase camera
+
+
+def valhalla_arches(P, ctx):
+    """THE GATES OF VALHALLA: rune arches over the great descent, 112 m apart (the first 57 m past the first stand), each two stepped towers with a brazier bowl, banners, a lintel with
+    glowing runes and the Frostfire sigil. The finale announces itself: the driver passes under a gate and the next one stands ahead on the next bend. **The fire of the gates runs**: the brazier
+    flames pulse on the beat of the music (140 BPM), a quarter of a cycle apart from gate to gate, so a wave of light runs down the descent toward the line; from the first three lintels hangs
+    a chain with a fire bowl that swings slowly across the road. The towers stand beyond the barrier (solid, with boxes), the flames and the bowls are life entries. They claim their ground before the filler rules."""
+    lo, hi = ctx.zone('valhalla')
+    count = 0
+    for k, (nd, a) in enumerate(stations(ctx, lo + 8, hi - 6, ARCH_PITCH, first=57.0)):
+        y = P.node_y(nd, a)
+        item = P.at_node('valhalla_arch', 'ff-valhalla-arch', nd, 0.0, along=a, face='back', scale=[ARCH_SCALE, 1.0, 1.0], spans=True,
+                         boxes=[dict(id=f'tower_{i}', position=dict(x=round(sg * 17.5, 3), y=8.0, z=0.0), size=[5.6 / 1.0, 16.0, 5.4]) for i, sg in enumerate((-1, 1))])
+        if item is None:
+            continue
+        P.occupied.append((item['position']['x'], item['position']['z'], 30.0))
+        for sg in (-1, 1):
+            fx, fy, fz = local_to_world(item, sg * ARCH_HALF, 17.6, 0.0)
+            P.deco.append(('flame-big', fx, fy, fz, round((2 * count + (sg > 0)) * .9, 3),
+                           dict(type='pulse', speed=.25, bpm_sync=True, min=.3, max=1.0, phase=round((count * .25) % 1, 2)), dict(scale=2.4, unlit=True)))
+        if count < 3:
+            cx, cy, cz = local_to_world(item, 0.0, ARCH_LINTEL - .05, 0.0)
+            P.deco.append(('ff-chain-bowl', cx, cy, cz, item['yaw'], dict(type='sweep', axis='z', amplitude=round(.2 + .04 * count, 2), speed=round(.2 + .03 * count, 2), phase=round(.35 * count, 2)),
+                           dict(scale=CHAIN_SCALE)))
+        P.sparks.append(local_to_world(item, 0.0, 20.0, 0.0)) if count == 1 else None
+        count += 1
+
+
 def icefalls(P, ctx):
     m = ctx.marks
     node = (m['split_entry'] + m['split_exit']) // 2
     item = big(P, 'icefall_grand', 'ff-icefall-grand', *at(ctx.nodes, node, 0.0, -(P.edge(node) + 64.0))[:2], at(ctx.nodes, node, 0, -1)[2] + math.pi / 2, 0.0, None, 50.0)
+    if item is not None:                                         # the meltwater of the grand icefall turns to mist where it hits the ground: a slow white cloud at its foot, seen across the whole Split
+        mx, my, mz = at(ctx.nodes, node, 0.0, -(P.edge(node) + 44.0))[0], 2.5, at(ctx.nodes, node, 0.0, -(P.edge(node) + 44.0))[1]
+        P.smoke.append((mx, my, mz, 3.2))
     lo, hi = ctx.zone('fang')
     for k, (nd, a) in enumerate(stations(ctx, lo + 3, hi - 3, 96.0, first=40.0)):
         px, pz, yaw = at(ctx.nodes, nd, a, -(P.edge(nd) + 30.0))
-        P.put('icefall', 'ff-icefall-a' if k % 2 == 0 else 'ff-icefall-b', px, pz, yaw + math.pi / 2, 0.0, [1.4, 1.0, 1.4], spans=True)
+        placed = P.put('icefall', 'ff-icefall-a' if k % 2 == 0 else 'ff-icefall-b', px, pz, yaw + math.pi / 2, 0.0, [1.4, 1.0, 1.4], spans=True)
         P.occupied.append((px, pz, 14.0))
+        if placed is not None and k == 1:                        # and the frozen waterfall of the Fang that stands closest to the lake
+            P.smoke.append((px, 2.0, pz, 2.2))
 
 
 def rift(P, ctx):
@@ -125,7 +162,8 @@ def rift(P, ctx):
     for k, (nd, a) in enumerate(stations(ctx, lo + 2, hi - 2, 66.0, first=20.0)):
         px, pz, yaw = at(ctx.nodes, nd, a, -(P.edge(nd) + 26.0))
         if k % 2 == 0:
-            P.put('lavafall', 'ff-lavafall-a' if k % 4 == 0 else 'ff-lavafall-b', px, pz, yaw + math.pi / 2, 0.0, [1.5, 1.2, 1.5], spans=True)
+            if route_distance(P, px, pz) >= 26.0:                  # a lava fall is a 17 m wide body of basalt: none where the Hellfire deck passes (it has no collision box, the deck would run through it)
+                P.put('lavafall', 'ff-lavafall-a' if k % 4 == 0 else 'ff-lavafall-b', px, pz, yaw + math.pi / 2, 0.0, [1.5, 1.2, 1.5], spans=True)
         else:
             P.put('rift_boulder', 'ff-boulder-c', px + 4.0, pz + 3.0, k * .9, 0.0, [3.0, 3.0, 3.0], spans=True)
     node = ctx.node_before(m['leap_entry'], 20.0)
@@ -196,3 +234,16 @@ def crowds(P, ctx):
         if clear_of_road(P, px, pz, 6.0):
             plinth(P, px, pz, y, 16.0, 11.0)
             P.put('split_crowd', 'ff-platform-a' if k == 0 else 'ff-platform-b', px, pz, yaw + math.pi / 2, y, spans=True)
+
+
+def glaze(P, ctx):
+    """The mouth of the ICE GLAZE on the Valhalla Descent: two crystal clusters on the shoulder beside the first node of the zone and a flat ice slab at each verge, so the frozen stretch is announced before the painted patch (frost_blend) is under the wheels."""
+    zone = next((z for z in P.track.get('grip_zones', []) if z['id'] == 'ice_glaze'), None)
+    if zone is None:
+        return
+    node = zone['from']
+    edge = P.edge(node)
+    for sg, name in ((-1, 'ff-crystal-b'), (1, 'ff-crystal-c')):
+        P.at_node('glaze_crystal', name, node, sg * (edge + 4.0), along=-8.0, face='road', spans=True)
+    for sg in (-1, 1):
+        P.at_node('glaze_slab', 'ff-ice-slab-a', node, sg * (edge + 11.0), along=8.0, face='forward', spans=True)

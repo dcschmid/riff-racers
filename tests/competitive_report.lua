@@ -7,6 +7,24 @@ local catalog=require "game.content.catalog"
 local telemetry=require "game.core.race.telemetry"
 local events=require "game.core.audio.events"
 local args=ARGS or {}
+-- Optional bounded racecraft diagnostics; no production controller hooks/logging.
+local craft={}
+if args[5]=="racecraft" then
+    local traffic=require "game.core.ai.traffic"
+    local original=traffic.think
+    traffic.think=function(ai,kart,track,node,p,time,ideal,curve)
+        local passing=ai.state=="OVERTAKE"
+        local other
+        if passing then for n=1,ai.near_count do if ai.near[n].id==ai.target then other=ai.near[n];break end end end
+        local timeout=passing and time>ai.commit_until+require("game.content.foundation.ai").pass_timeout
+          local aborted=ai.stats.passes_aborted or 0
+          original(ai,kart,track,node,p,time,ideal,curve)
+          if passing and (ai.stats.passes_aborted or 0)>aborted then
+            local reason=not other and "lost_target" or timeout and "timeout" or ai.jump_approach and "jump" or other.closing<-.8 and other.forward>4 and "lost_advantage" or "occupied_or_narrow"
+            local row=craft[ai.id] or {};craft[ai.id]=row;row[reason]=(row[reason] or 0)+1
+        end
+    end
+end
 local ids={"iron_chorus","razorline_riot","machine_reign","frostfire_run","cathedral_of_ash"}
 local modes={"warm_up","headliner","legendary_set"}
 for _,id in ipairs(args[1] and {args[1]} or ids) do
@@ -41,6 +59,10 @@ for _,id in ipairs(args[1] and {args[1]} or ids) do
         end
         print(string.format("FIELD track=%s difficulty=%s finished=%s elapsed=%.2f cpu=%.2f",id,mode,tostring(session.race.phase=="finished"),session.race.elapsed,os.clock()-began))
         telemetry.report(session)
+          if args[5]=="racecraft" then for i,row in pairs(craft) do
+              local reasons={};for name,n in pairs(row) do reasons[#reasons+1]=name.."="..n end;table.sort(reasons)
+              print("RACECRAFT id="..i.." "..table.concat(reasons," "))
+          end end
         for i,d in ipairs(session.race.drivers) do
             local laps={};for _,v in ipairs(d.lap_times) do laps[#laps+1]=string.format("%.2f",v) end
             print("LAPS id="..i.." values="..table.concat(laps,",").." node="..d.node.." next="..d.next_gate)

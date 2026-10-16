@@ -15,21 +15,31 @@ function M.think(ai,kart,p,time,interval,curve)
     local probability=1-math.exp(-p.mistake_rate/60*interval*(.45+demand))
     if random.next(ai)>=probability then return end
     local choice=random.next(ai)
-    ai.mistake=choice<.32 and "hesitation" or choice<.64 and "miss_apex" or choice<.90 and "early_brake" or "late_brake"
+    -- A rare overdrive (too much speed into a corner, running wide) is the cost of a risk-taking style; it is the only error that can cost real time.
+    local severe=(p.severe or 0)>0 and random.next(ai)<p.severe
+    ai.mistake=severe and "overdrive" or choice<.32 and "hesitation" or choice<.64 and "miss_apex" or choice<.90 and "early_brake" or "late_brake"
     ai.mistake_strength=.03+random.next(ai)*(.07+.05*(1-p.consistency))
     ai.mistake_lane=(random.next(ai)*2-1)*C.mistake_lane_max
     ai.mistake_until=time+C.mistake_duration_min+random.next(ai)*(C.mistake_duration_max-C.mistake_duration_min)
+    if severe then
+        local outside=math.abs(curve)>.004 and (curve>0 and -1 or 1) or (random.next(ai)<.5 and -1 or 1)
+        ai.mistake_strength=C.severe_strength*(.8+.4*random.next(ai))
+        ai.mistake_lane=outside*C.severe_lane*(.75+.5*random.next(ai))
+        ai.mistake_until=math.max(ai.mistake_until,time+.9)
+        ai.stats.severe_mistakes=(ai.stats.severe_mistakes or 0)+1
+    end
     ai.mistake_cooldown=ai.mistake_until+C.mistake_cooldown
     ai.stats.mistakes=(ai.stats.mistakes or 0)+1
 end
 function M.speed(ai,target)
     if ai.mistake=="hesitation" or ai.mistake=="early_brake" then target=target*(1-ai.mistake_strength)
     elseif ai.mistake=="late_brake" then target=target*(1+ai.mistake_strength*.4)
+    elseif ai.mistake=="overdrive" then target=target*(1+ai.mistake_strength)
     end
     return target
 end
 function M.line(ai,lane)
-    return ai.mistake=="miss_apex" and lane+(ai.mistake_lane or 0) or lane
+    return (ai.mistake=="miss_apex" or ai.mistake=="overdrive") and lane+(ai.mistake_lane or 0) or lane
 end
 function M.apply(ai,target,lane)
     return M.speed(ai,target),M.line(ai,lane)

@@ -153,13 +153,19 @@ def canyon_walls(P, ctx, lo, hi, rng, gap=2.2):
             node = nxt
 
 
-def seal_mouths(P, track, pit=False):
-    """Close the pocket beside every shortcut corridor mouth and, with `pit`, at the mouth and tail of the pit lane: barrier landmarks with collision where the opening is wider than the corridor or the lane."""
+def seal_mouths(P, track, pit=False, kinds=('corridor',), connectors=False, asset='iron-barrier-a'):
+    """Close the pocket beside every shortcut mouth of the given route `kinds` and, with `pit`, at the mouth and tail of the pit lane: barrier landmarks with collision where the opening is wider than the
+    corridor or the lane. Iron Chorus seals ground corridors only (the default, its data is unchanged); a track with a bridge route (Razorline Riot's Catwalk Cut) asks for `kinds` with 'bridge' too, and with
+    `connectors` the seam between a seal and the barrier beside it is closed as well (on the outside of a bend the two do not meet and a kart that slid along the barrier drove through the seam)."""
+    from track_mouths import mouth_connectors
     P.pit = pit                        # the seals at the pit lane mouth and tail stand right beside its reserved footprint on purpose
     try:
-        for x, _y, z, _w, _h, length, yaw, _pitch in mouth_walls(track, pit):
-            P.put('mouth_wall', 'iron-barrier-a', x, z, yaw, scale=[1.0, 1.0, round(length/4.5, 3)], spans=True,
-                  boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+        seals = mouth_walls(track, pit, kinds)
+        pieces = [('mouth_wall', seals)] + ([('mouth_link', mouth_connectors(track, seals))] if connectors else [])
+        for base, group in pieces:
+            for x, _y, z, _w, _h, length, yaw, _pitch in group:
+                P.put(base, asset, x, z, yaw, scale=[1.0, 1.0, round(length/4.5, 3)], spans=True,
+                      boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
     finally:
         P.pit = False
 

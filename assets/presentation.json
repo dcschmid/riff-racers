@@ -625,5 +625,59 @@
   "model": "assets/processed/metal/tf-cable-car.glb",
   "factory": "env_tf_cable_car",
   "track": "machine_reign"
+ },
+ "ff-ice-fall": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-ice-fall.glb",
+  "factory": "env_ff_ice_fall",
+  "track": "frostfire_run"
+ },
+ "ff-ice-shadow": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-ice-shadow.glb",
+  "factory": "env_ff_ice_shadow",
+  "track": "frostfire_run"
+ },
+ "ff-beacon-lamp": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-beacon.glb",
+  "factory": "env_ff_beacon_lamp",
+  "track": "frostfire_run"
+ },
+ "ff-flame-jet": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-riot.glb",
+  "factory": "env_ff_flame_jet",
+  "track": "frostfire_run"
+ },
+ "ff-flame-jet-core": {
+  "category": "environment",
+  "model": "assets/processed/metal/flame-riot-core.glb",
+  "factory": "env_ff_flame_jet_core",
+  "track": "frostfire_run"
+ },
+ "ff-steam-jet": {
+  "category": "environment",
+  "model": "assets/processed/metal/tf-steam-jet.glb",
+  "factory": "env_ff_steam_jet",
+  "track": "frostfire_run"
+ },
+ "ff-dragon-eye": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-dragon-eye.glb",
+  "factory": "env_ff_dragon_eye",
+  "track": "frostfire_run"
+ },
+ "ff-avalanche": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-avalanche.glb",
+  "factory": "env_ff_avalanche",
+  "track": "frostfire_run"
+ },
+ "ff-chain-bowl": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-chain-bowl.glb",
+  "factory": "env_ff_chain_bowl",
+  "track": "frostfire_run"
  }
 }

@@ -55,8 +55,50 @@ def pad_decal(track, pad, cube):
             cube('fire-rail', x + ox, y + .075, z + oz, .16, .04, length, EMBER, yaw)
 
 
+def blend(a, b, t):
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+
+def frost_patch(track, zone, cube):
+    """A patch of frost on the asphalt (palette.frost_blend): the plates fade in from the colour of the road over the first and last 14 m (the grip of the zone applies to its full width, so only the colour
+    fades), so there is no rectangle with a hard edge across the road. Faint rails and cracks only where the frost is dense."""
+    pal = track.get('palette', {})
+    road = tuple(pal.get('asphalt', (.19, .21, .27)))
+    core = tuple(pal.get('frost_core', (.22, .33, .46)))
+    rail = tuple(pal.get('frost_rail', (.46, .66, .84)))
+    pts = track['points']
+    nodes = list(range(zone['from'], zone['to'] + 1))
+    lengths = [math.hypot(pts[n % len(pts)]['x'] - pts[n - 1]['x'], pts[n % len(pts)]['z'] - pts[n - 1]['z']) for n in nodes]
+    total = sum(lengths)
+    walked = 0.0
+    for k, node in enumerate(nodes):
+        a, b = pts[node - 1], pts[node % len(pts)]
+        length = lengths[k]
+        mid = walked + length / 2
+        walked += length
+        fade = min(mid, total - mid) / 14.0
+        t = max(0.0, min(1.0, fade)) ** 2 * (3 - 2 * max(0.0, min(1.0, fade)))
+        if t < .04:
+            continue
+        width = zone['width'] * (1 + .03 * math.sin(node * 2.3))                 # the zone's grip applies to its full width: only the colour fades, never the extent
+        x, z, yaw = node_frame(track, node, length / 2, zone.get('offset', 0))
+        y = (a.get('y', 0) + b.get('y', 0)) / 2
+        pitch = -math.atan2(b.get('y', 0) - a.get('y', 0), length) if b.get('y', 0) != a.get('y', 0) else 0
+        cube('frost-plate', x, y + .03, z, width, .04, length + .15, blend(road, core, t), yaw, pitch)
+        if t > .55:
+            for sign in (-1, 1):
+                ox, oz = lateral(yaw, sign * (width / 2 - .1))
+                cube('frost-rail', x + ox, y + .058, z + oz, .1, .03, length + .1, blend(road, rail, (t - .55) / .45 * .8), yaw, pitch)
+            if node % 3 == 0:
+                for sign in (-1, 1):
+                    ox, oz = lateral(yaw, sign * width * .18)
+                    cube('frost-slash', x + ox, y + .06, z + oz, width * .22, .025, .09, blend(road, rail, .7), yaw + sign * .7, pitch)
+
+
 def grip_zone_decal(track, zone, cube):
     """Frost grip zone: pale ice plates follow the road node by node, with cool rails and crystalline slashes."""
+    if track.get('palette', {}).get('frost_blend'):
+        return frost_patch(track, zone, cube)
     pts = track['points']
     for node in range(zone['from'], zone['to'] + 1):
         a, b = pts[node - 1], pts[node % len(pts)]

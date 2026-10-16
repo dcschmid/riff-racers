@@ -1,5 +1,9 @@
 # Competitive race AI overhaul
 
+Historical overhaul log. Its earlier grid/lap formats are superseded by the final
+12-racer, 3/5/7/9/11-lap configuration in [difficulty.md](difficulty.md).
+Current polish evidence and limitations are in [final-race-polish.md](final-race-polish.md).
+
 ## Audit and implementation contract
 
 The existing game has a shared scalar arcade vehicle controller, 60 Hz gameplay in

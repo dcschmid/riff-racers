@@ -16,6 +16,15 @@ function M.prepare(track)
         for i=2,#r.points do
             r.gates[i]=gate(r.points[i-1],r.points[i],r.width,1)
         end
+        -- A flared mouth can overlap the main road. Confirm at the first gate
+        -- wholly beyond that road before applying route rewards or penalties.
+        if r.kind=="corridor" and r.entry_width and not r.confirm_gate then
+            for i=2,#r.gates do
+                local g=r.gates[i]
+                local node,_,distance=query.nearest(track,g.x,g.z,r.points[i].y)
+                if distance>((track.points[node].width or track.width)+r.width)/2 then r.confirm_gate=i;break end
+            end
+        end
     end
 end
 -- `wide`: use the flared mouth width (entry and the first moments on the route) when the route has one.
@@ -64,7 +73,7 @@ function M.step(session,id,ax,az,dt)
     local state=session.routes[id]
     state.done=state.done or {}
     if d.finished then state.active,state.pending=nil,nil; return end
-    -- A route with `confirm_gate` (Razorline's Catwalk Cut) shares its first metres with the main road: a kart on the safe loop crosses the flared
+    -- A route with `confirm_gate` shares its first metres with the main road: a kart on the safe loop crosses the flared
     -- mouth too. Such a mouth is pending and silent (no event, no route state) until the kart has crossed that gate on the narrow deck; leaving
     -- the deck before that drops it without a trace. Routes without the key announce the entry at the mouth as before.
     if state.pending then

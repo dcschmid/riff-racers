@@ -45,7 +45,12 @@ local function legacy(ai,kart,track,karts,c,lap,time,driver)
     if ai.route then
         local r=ai.route;local index,along,distance=nav.nearest_on_route(r,kart.x,kart.z)
         local past=(current-r.exit_node)%#track.points
-        if (index>=#r.points-1 and along>=.9) or distance>r.width/2+3 or (past>=1 and past<#track.points/2) then ai.route=nil
+        local reach=(r.entry_width or r.width)/2+3
+        if index<=2 then          -- the flared mouth: a route that starts in a lane beside the road centre line is that far from a bot that has just committed to it (and a bot on the other side of the centre line is the lane's offset further)
+            local n,e=track.points[r.node],r.points[1]
+            reach=reach+math.abs((e.x-n.x)*math.cos(n.yaw)-(e.z-n.z)*math.sin(n.yaw))
+        end
+        if (index>=#r.points-1 and along>=.9) or distance>reach or (past>=1 and past<#track.points/2) then ai.route=nil
         else x,z,target=nav.route_point(r,index,along,math.max(3.5,2.5+kart.speed*.16));target=target*factor end
     end
     if not x then
@@ -75,14 +80,21 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     if not ai.random then
         ai.seed=c.seed;ai.random=random.seed(c.seed,ai.id);ai.next_decision=time
         local n,u=query.nearest(track,kart.x,kart.z,kart.y);ai.lane=path.lateral(track,n,u,kart)
+        -- Reaction to the green light: seeded per entrant, quicker for sharp and eager drivers, slower on the forgiving difficulties.
+        -- A human holding the throttle through the countdown still launches first.
+        ai.launch_at=time+c.reaction*(C.launch_floor+C.launch_spread*random.next(ai))*(1.15-.3*c.aggression)
+        -- Each entrant keeps its own small lane preference on open road, so the field does not all follow one line into the first corner.
+        ai.line_bias=(random.next(ai)*2-1)*C.line_variety*(.55+.45*c.aggression)
     end
     local node,u,distance=path.locate(ai,kart,track);ai.node=node;ai.along=u
+    ai.final_lap=track.laps~=nil and (lap or 0)>=track.laps-1
+    ai.last_stretch=ai.final_lap and track.length-track.points[node].distance<C.final_stretch
     local curve=path.corner(track,node,u,math.max(12,kart.speed*.75))
     if time>=ai.next_decision then
         traffic.scan(ai,kart,karts,track,node,u)
         ai.following_distance=c.following_distance
         special.think(ai,kart,track,node,c,lap or 0,driver,time)
-        local ideal=track.ai_path[node].lane*c.precision+wobble
+        local ideal=track.ai_path[node].lane*c.precision+wobble+(ai.line_bias or 0)/(1+math.abs(curve)*C.line_curve_fade)
         if track.points[node].speed<18 then ideal=0 end
         if ai.route_candidate then ideal=0 end
         traffic.think(ai,kart,track,node,c,time,ideal,curve)
@@ -108,7 +120,8 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     lane=nav.hazard_lane(track,node,lane,kart.speed,time)
     if not ai.jump_approach and not ai.route then lane=nav.ramp_lane(track,node,lane,false,kart.speed) end        -- a driver that does not take a ramp passes beside its stone cheeks
     lane=util.clamp(lane,-edge,edge)
-    if not traffic.clear(ai,lane,C.side_window,C.side_window,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane end
+    if not traffic.clear(ai,lane,C.side_window,C.side_window,ai.clearance or C.kart_clearance)
+        or not traffic.crossing_clear(ai,lane,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane end
     local rate=(ai.state=="RACE_LINE" and C.lane_return_rate or C.lane_rate)*dt
     ai.lane=ai.lane+util.clamp(lane-ai.lane,-rate,rate)
     local look=util.clamp((c.look_ahead+kart.speed*c.speed_look)/(1+math.abs(curve)*C.look_curvature_reduction),C.look_min,C.look_max)
@@ -119,6 +132,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     if not ai.route then local jx,jz=special.flight(kart,track);if jx then x,z=jx,jz end end
     -- Route planning must not erase timing errors; immediate traffic safety still wins.
     target=mistakes.speed(ai,target)
+    if ai.ramp_speed then target=math.min(target,ai.ramp_speed) end
     target=traffic.actuate(ai,kart,karts,target)
     local error=util.angle(util.atan2(x-kart.x,z-kart.z)-kart.yaw)
     local steer=util.clamp(error*c.steering/(kart.drifting and profile.tuning.drift_steering or 1),-1,1)
@@ -135,6 +149,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     ai.boost=kart.speed>12 and math.abs(error)<.2 and (not ai.front or ai.state=="OVERTAKE") and c.boost_skill>.4 and not ai.mistake
         and (jump_boost or (math.abs(curve)<.018 and ai.speed_target>kart.speed-.5 and not ai.jump_approach and not launch and not ai.boost_reserve))
     recovery.step(ai,kart,error,distance,dt,c)
+    if time<(ai.launch_at or 0) then ai.throttle,ai.brake,ai.drift,ai.boost=0,0,false,false end
     return ai
 end
 return M

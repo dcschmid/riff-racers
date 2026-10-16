@@ -1,7 +1,7 @@
 {
   "c01_nave": {
-    "objects": 317,
-    "triangles": 29322
+    "objects": 321,
+    "triangles": 29946
   },
   "c02_nave": {
     "objects": 76,
@@ -28,24 +28,24 @@
     "triangles": 24714
   },
   "c08_cloister": {
-    "objects": 407,
-    "triangles": 32624
+    "objects": 413,
+    "triangles": 34136
   },
   "c09_ruined_gallery": {
-    "objects": 291,
-    "triangles": 20968
+    "objects": 293,
+    "triangles": 21472
   },
   "c10_ruined_gallery": {
     "objects": 179,
     "triangles": 18086
   },
   "c11_ruined_gallery": {
-    "objects": 411,
-    "triangles": 22662
+    "objects": 413,
+    "triangles": 22998
   },
   "c12_ruined_gallery": {
-    "objects": 300,
-    "triangles": 20762
+    "objects": 305,
+    "triangles": 21602
   },
   "c13_ruined_gallery": {
     "objects": 270,
@@ -68,8 +68,8 @@
     "triangles": 24590
   },
   "c18_final_nave": {
-    "objects": 250,
-    "triangles": 21833
+    "objects": 255,
+    "triangles": 23093
   },
   "c19_final_nave": {
     "objects": 378,

@@ -11699,6 +11699,306 @@
    "yaw": 1.5708
   },
   {
+   "id": "mouth_wall_1",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 440.598,
+    "y": 0.0,
+    "z": 209.23
+   },
+   "yaw": 2.8558,
+   "scale": [
+    1.0,
+    1.0,
+    1.072
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.123
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_2",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 442.209,
+    "y": 0.0,
+    "z": 204.295
+   },
+   "yaw": 2.5722,
+   "scale": [
+    1.0,
+    1.0,
+    0.178
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.103
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_3",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 452.333,
+    "y": 0.0,
+    "z": 193.72
+   },
+   "yaw": 2.1921,
+   "scale": [
+    1.0,
+    1.0,
+    1.115
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.318
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_4",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 441.888,
+    "y": 0.0,
+    "z": 119.395
+   },
+   "yaw": -1.9129,
+   "scale": [
+    1.0,
+    1.0,
+    1.115
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.318
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_5",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 438.582,
+    "y": 0.0,
+    "z": 118.145
+   },
+   "yaw": -2.0093,
+   "scale": [
+    1.0,
+    1.0,
+    0.178
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.103
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_6",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 429.712,
+    "y": 0.0,
+    "z": 112.435
+   },
+   "yaw": -2.2929,
+   "scale": [
+    1.0,
+    1.0,
+    0.458
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.359
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_1",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 440.051,
+    "y": 0.0,
+    "z": 212.648
+   },
+   "yaw": 0.1197,
+   "scale": [
+    1.0,
+    1.0,
+    0.561
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.825
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_2",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 451.836,
+    "y": 0.0,
+    "z": 194.114
+   },
+   "yaw": 2.1755,
+   "scale": [
+    1.0,
+    1.0,
+    0.9
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.349
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_3",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 441.3,
+    "y": 0.0,
+    "z": 119.153
+   },
+   "yaw": 1.2453,
+   "scale": [
+    1.0,
+    1.0,
+    0.9
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.349
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_4",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 428.181,
+    "y": 0.0,
+    "z": 110.878
+   },
+   "yaw": -2.4286,
+   "scale": [
+    1.0,
+    1.0,
+    0.582
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.918
+     ]
+    }
+   ]
+  },
+  {
    "id": "plaza_1",
    "asset": "assets/processed/metal/riot-plaza.glb",
    "position": {
@@ -14880,6 +15180,7 @@
   "finale_chicane": 352
  },
  "assets": [
+  "assets/processed/metal/iron-barrier-a.glb",
   "assets/processed/metal/iron-flame-grate.glb",
   "assets/processed/metal/iron-pyro-rack.glb",
   "assets/processed/metal/pit-bay-a.glb",

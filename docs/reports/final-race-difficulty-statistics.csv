@@ -1,0 +1,6 @@
+difficulty,races,driver_laps,iron_mean_lap,attempts,passes,defenses,contacts,kart_contacts,wall_contacts,impacts,mistakes,resets,late_gains,kart_contacts_per_driver_lap,wall_contacts_per_driver_lap,impacts_per_driver_lap,mistakes_per_driver_lap
+warm_up,10,360,91.271,324,6,31,649,394,255,215,642,3,58,1.094,0.708,0.597,1.783
+opening_act,5,300,77.5,393,17,47,299,220,79,91,360,0,122,0.733,0.263,0.303,1.2
+headliner,5,420,73.119,775,63,76,558,415,143,134,400,0,229,0.988,0.34,0.319,0.952
+encore,5,540,71.601,868,60,97,771,520,251,151,261,1,229,0.963,0.465,0.28,0.483
+legendary_set,10,1320,70.217,2160,177,282,1581,981,600,363,327,0,641,0.743,0.455,0.275,0.248
