@@ -12,11 +12,13 @@ function M.think(ai,kart,p,time,interval,curve)
     local contact=time-(ai.contact_time or -10)<2 and .8 or 0
     local demand=corner+traffic*.5+pressure*.7+risk+contact
     if demand<.2 then return end
-    local probability=1-math.exp(-p.mistake_rate/60*interval*(.45+demand))
+    local wx=ai.wx
+    -- A slippery road makes every driver's slips more likely, the less consistent and the bolder more so (core/weather/response.lua).
+    local probability=1-math.exp(-p.mistake_rate*(wx and not wx.dry and wx.mistake_scale or 1)/60*interval*(.45+demand))
     if random.next(ai)>=probability then return end
     local choice=random.next(ai)
     -- A rare overdrive (too much speed into a corner, running wide) is the cost of a risk-taking style; it is the only error that can cost real time.
-    local severe=(p.severe or 0)>0 and random.next(ai)<p.severe
+    local severe=(p.severe or 0)>0 and random.next(ai)<p.severe*(wx and not wx.dry and wx.severe_scale or 1)
     ai.mistake=severe and "overdrive" or choice<.32 and "hesitation" or choice<.64 and "miss_apex" or choice<.90 and "early_brake" or "late_brake"
     ai.mistake_strength=.03+random.next(ai)*(.07+.05*(1-p.consistency))
     ai.mistake_lane=(random.next(ai)*2-1)*C.mistake_lane_max

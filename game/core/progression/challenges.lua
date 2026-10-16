@@ -6,7 +6,7 @@ local conditions={
     route=function(r,c) return r.telemetry.routes[c.target]==true end,
     riff_score=function(r,c) return r.riff_score>=c.target end,
     respawns=function(r,c) return r.telemetry.respawns<=c.target end,
-    best_lap=function(r,c) return r.best_lap and r.best_lap<c.target end,
+    best_lap=function(r,c) return r.best_lap and r.best_lap_counts~=false and r.best_lap<c.target end,
 }
 function M.evaluate(result,profile)
     local completed,qualifying={},{}

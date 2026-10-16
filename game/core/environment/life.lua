@@ -4,6 +4,7 @@ local presentation=require "game.core.audio.presentation"
 local gimmicks=require "game.core.track.gimmicks"
 local fx=require "game.core.environment.fx"
 local quality=require "game.render.quality"
+local visual=require("game.content.foundation.weather").visual
 local M={}
 local function rotation(axis,angle)
     if axis=="x" then return vmath.quat_rotation_x(angle) end
@@ -76,12 +77,16 @@ function M.step(state,session,dt)
     local crowd_due=state.crowd_clock>=1/q.crowd_rate
     if crowd_due then state.crowd_clock=0 end
     local reach=(280*q.prop_distance)^2
+    -- Lightning belongs to the storm: with the weather system on, the bolts only strike once the rain is heavy (more of them the heavier it gets).
+    local storm=1
+    local weather=session.weather
+    if weather and weather.enabled then storm=math.max(0,math.min(1,(weather.rain_intensity-visual.storm_from)/visual.storm_span)) end
     for _,item in ipairs(state.objects) do
         local entry=item.config; local p=entry.position; local c=entry.environment_animation
         local skip=false
         if item.class then
             local dx,dz=p[1]-focus.x,p[3]-focus.z
-            local density=item.class=="crowd" and q.crowd or item.class=="deco" and (q.deco or 1) or item.class=="storm" and (q.storm or 1) or q.fire
+            local density=item.class=="crowd" and q.crowd or item.class=="deco" and (q.deco or 1) or item.class=="storm" and (q.storm or 1)*storm or q.fire
             local shown=dx*dx+dz*dz<reach and item.rank<=density
             if not shown then
                 skip=true

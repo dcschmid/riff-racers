@@ -40,7 +40,7 @@ local function update(record,r,layout)
     local key=tostring(laps)
     record.totals[key]=math.min(record.totals[key] or math.huge,r.total_time)
     record.best_total,record.total_laps=record.totals[key],laps
-    if r.best_lap then record.best_lap=math.min(record.best_lap or math.huge,r.best_lap) end
+    if r.best_lap and r.best_lap_counts~=false then record.best_lap=math.min(record.best_lap or math.huge,r.best_lap) end
     record.best_riff=math.max(record.best_riff or 0,r.riff_score)
     if rating_index(r.rating)>rating_index(record.best_rating) then record.best_rating=r.rating end
     -- Best finishing place at this difficulty; lets the Garage show real progress toward "win on X" rewards.

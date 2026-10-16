@@ -35,7 +35,26 @@ function M.new(session)
             d.driver_id,session.race.elapsed,d.route_id,d.reason,tostring(state.next),k.x,k.y,k.z,k.speed,k.yaw,
             ai.target_x or k.x,ai.target_z or k.z,ai.steer,ai.speed_target or 0,d.impact or 0,tostring(d.contact)))
     end)
+    -- Weather (racing.weather_* development settings): every change of the sky and a sample every 15 s, so a native race shows what the field drove through.
+    if session.weather and session.weather.enabled then
+        probe.weather_changes,probe.weather_peak={},{precipitation=0,road_wetness=0,snow_amount=0,severity=0}
+        require("game.core.audio.events").on(session.bus,"weather_change",function(d)
+            probe.weather_changes[#probe.weather_changes+1]=d.to
+            print(string.format("FOUNDATION_WEATHER_CHANGE time=%.2f progress=%.3f from=%s to=%s",session.race.elapsed,session.weather.race_progress,d.from,d.to))
+        end)
+        print(string.format("FOUNDATION_WEATHER_START seed=%d scenario=%s track=%s",session.weather.seed,session.weather.scenario,session.track.id))
+    end
     return probe
+end
+local function weather_sample(probe,session)
+    local w=session.weather
+    if not probe.weather_peak then return end
+    for _,key in ipairs({"precipitation","road_wetness","snow_amount"}) do probe.weather_peak[key]=math.max(probe.weather_peak[key],w[key]) end
+    probe.weather_peak.severity=math.max(probe.weather_peak.severity,w.gameplay.severity)
+    if session.race.elapsed<(probe.weather_next or 0) then return end
+    probe.weather_next=session.race.elapsed+15
+    print(string.format("FOUNDATION_WEATHER_SAMPLE time=%.1f progress=%.3f state=%s target=%s cloud=%.2f precip=%.2f wet=%.2f snow=%.2f dark=%.2f grip=%.3f spray=%.2f",
+        session.race.elapsed,w.race_progress,w.current_state,w.target_state,w.cloud_amount,w.precipitation,w.road_wetness,w.snow_amount,w.ambient_darkness,w.gameplay.grip,w.spray_intensity))
 end
 local function trace(probe,session)
     if not probe.trace or (probe.trace_count or 0)>=120 or session.race.elapsed<math.max(probe.trace_start,probe.trace_next or 0) then return end
@@ -66,7 +85,7 @@ end
 function M.check(probe,session,dt)
     if probe.done then return end
     probe.time=probe.time+dt
-    if session.race.phase=="racing" then pit_intrusions(probe,session);trace(probe,session) end
+    if session.race.phase=="racing" then pit_intrusions(probe,session);trace(probe,session);weather_sample(probe,session) end
     if session.race.phase=="finished" then
         probe.done=true
         require("game.core.race.telemetry").report(session)
@@ -88,6 +107,11 @@ function M.check(probe,session,dt)
         assert(worst<=session.track.laps,"a hazard caught one driver more than once per lap")
         if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d karts=%d",probe.pit_ticks or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
         assert(not session.track.pitlane or (probe.pit_ticks or 0)==0,"an AI kart drove onto the pit lane")
+        if probe.weather_peak then
+            local w,peak=session.weather,probe.weather_peak
+            print(string.format("FOUNDATION_WEATHER seed=%d scenario=%s changes=%d final=%s peak_precip=%.2f peak_wet=%.2f peak_snow=%.2f peak_severity=%.2f",
+                w.seed,w.scenario,#probe.weather_changes,w.current_state,peak.precipitation,peak.road_wetness,peak.snow_amount,peak.severity))
+        end
         print("FOUNDATION_PASS difficulty="..session.difficulty.id.." grid="..#session.karts.." time="..session.race.elapsed)
         sys.exit(0)
     elseif probe.time>session.track.laps*130 then

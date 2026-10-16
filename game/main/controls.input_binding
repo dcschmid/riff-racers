@@ -44,6 +44,10 @@ gamepad_trigger { input: GAMEPAD_RAW action: "pad_raw" }
 gamepad_trigger { input: GAMEPAD_RPAD_UP action: "pad_recover" }
 key_trigger { input: KEY_F8 action: "probe_finish" }
 key_trigger { input: KEY_F9 action: "probe_first_finish" }
+key_trigger { input: KEY_F10 action: "weather_state" }
+key_trigger { input: KEY_F11 action: "weather_wetness" }
+key_trigger { input: KEY_F12 action: "weather_snow" }
+key_trigger { input: KEY_INSERT action: "weather_seed" }
 key_trigger { input: KEY_F7 action: "probe_resize" }
 key_trigger { input: KEY_PAGEUP action: "page_up" }
 key_trigger { input: KEY_PAGEDOWN action: "page_down" }

@@ -24,6 +24,8 @@ local telemetry=require "game.core.race.telemetry"
 local ai_path=require "game.core.ai.path"
 local ai_special=require "game.core.ai.special"
 local contacts=require "game.core.race.contact"
+local weather=require "game.core.weather.manager"
+local weather_gameplay=require "game.core.weather.gameplay"
 local M={}
 local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
 function M.new(world,track,environment,options)
@@ -41,6 +43,21 @@ function M.new(world,track,environment,options)
         lane_cooldowns={},hazard_hits={},claims={},zone={},chain={},zone_state={},fall={},offtrack={},
         feedback={text="",time=0}}
     session.entries=entries;session.difficulty=difficulty.get(options.difficulty);session.mode=options.mode or "solo"
+    -- One weather for the whole race (options.weather asks for it; a race without it is dry and clear): the same state for the
+    -- player, every AI driver and the visuals. Timeline = f(track profile, weather seed, laps); the difficulty plays no part.
+    session.weather=options.weather and weather.new(track.id,{seed=options.weather.seed,race_seed=options.weather.race_seed or options.seed,laps=options.weather.laps or track.laps,
+        lap_seconds=weather.lap_seconds(track),override=options.weather.override,scenario=options.weather.scenario,peak=options.weather.peak,log=options.weather.log,profile=options.weather.profile,
+        on_change=function(from,to,w)
+            events.emit(session.bus,"weather_change",{from=from,to=to})
+            local text=weather.announcement(w,from,to)
+            if not text then return end
+            for i,p in ipairs(session.participants or {}) do      -- the human players are told; the AI simply drives on
+                if p.type=="human" then
+                    session.banners[i]={text=text,time=2.4}
+                    if i==1 then session.banner=session.banners[i] end
+                end
+            end
+        end}) or weather.disabled()
     session.feedbacks,session.banners={},{}
     session.assists=options.assists or {auto_recovery=true,track_guidance=true}
     session.debug_scoring=options.debug_scoring
@@ -57,6 +74,7 @@ function M.new(world,track,environment,options)
         session.race.drivers[i].grid_slot=entries[i].grid_slot
         session.karts[i]=controller.new(query.spawn(track,spawn.node,spawn.lane))
         session.ai[i]=ai_driver.new(i)
+        session.ai[i].weather=session.weather.gameplay        -- shared, read only: drivers see the road the karts feel
         session.profiles[i]=definitions.profile(entries[i],tuning,world.handling)
         session.pad_cooldowns[i],session.trigger_cooldowns[i]={},{}
         session.routes[i],session.zone_state[i]={},{}
@@ -99,6 +117,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
     race_manager.step(race,dt)
     if race.phase ~= "racing" then return end
     clock.step(session.clock,dt,session.bus)
+    if session.weather.enabled then weather.step(session.weather,dt,weather.race_progress(race)) end
     if session.clock_freeze then session.clock.time=session.clock_freeze end      -- review aid (racing.review_clock): hazards hold one pose
     for _,feedback in ipairs(session.feedbacks) do feedback.time=math.max(0,feedback.time-dt) end
     for _,banner in pairs(session.banners) do banner.time=math.max(0,banner.time-dt) end
@@ -126,6 +145,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
         kart.visual_steer=controls.steer
         local profile=session.profiles[i]
         zones.grip(session,i)
+        weather_gameplay.apply(kart,session.weather.gameplay)
         controller.step(kart,controls,profile.tuning,profile.handling,session.env,dt,function(event,data)
             data.driver_id=i
             if event=="land" then data.ramp_id=kart.ramp end

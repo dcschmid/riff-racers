@@ -62,6 +62,9 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
     local width=track.ai_path[node].width
     local edge=math.max(0,width/2-.85-.45)
     local clearance=C.comfortable_clearance-(C.comfortable_clearance-C.aggressive_clearance)*p.aggression
+    local wx=ai.wx
+    local slippery=wx and not wx.dry
+    if slippery then clearance=clearance+wx.clearance_add end        -- a long braking distance and a loose kart: the cautious leave more room
     -- The final lap, and above all its last stretch, raises the appetite to attack and defend; the risk trait decides how far a driver goes.
     local urgency=(ai.final_lap and .5 or 0)+(ai.last_stretch and .5 or 0)
     local boldness=p.risk or .5
@@ -92,7 +95,7 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
         ai.follow_speed=math.max(4,front.speed+(front.forward-p.following_distance)*1.6)
         local advantage=front.closing>.5 or kart.boost_ready or (math.abs(curve)>.01 and front.closing>-.2 and p.overtaking>.55)
         if time>ai.cooldown and advantage and front.forward>2.5 and not ai.jump_approach
-            and random.next(ai)<p.overtaking*(.3+.7*p.aggression)*p.decision_interval*.75*(1+C.final_attack*urgency*boldness) then
+            and random.next(ai)<p.overtaking*(.3+.7*p.aggression)*p.decision_interval*.75*(1+C.final_attack*urgency*boldness)*(slippery and wx.pass_scale or 1) then
             local left,right=front.lateral-clearance-.15,front.lateral+clearance+.15
             local look=math.max(10,kart.speed*.6)
             -- A pass lane may not run through the solid flanks of a stone ramp ahead (navigation.ramp_lane shifts it, too late at speed).

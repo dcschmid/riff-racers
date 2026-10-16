@@ -19,6 +19,7 @@ uniform fs_uniforms {
     highp mat4 shadow_vp; mediump vec4 shadow_params;
     highp vec4 pool_pos[6]; mediump vec4 pool_col[6];
     highp vec4 kart_pos[12]; mediump vec4 kart_dir[12];
+    mediump vec4 weather; mediump vec4 weather_b; mediump vec4 weather_c; mediump vec4 weather_d; mediump vec4 weather_e; mediump vec4 weather_f;
 };
 uniform sampler2D shadow_map;
 // Surface codes in COLOR_0 alpha. 0 emissive, .25 hair, .5 metal, .625 skin,
@@ -113,6 +114,9 @@ void main() {
     vec3 l = key_dir.xyz;
     float ndl = dot(n, l);
     float sun_shadow = r2_shadow(var_world, n, ndl);
+    // Weather (weather.*, weather_b.x = the weather system is on): clouds soften the sun's shadows before anything else reacts to them.
+    float wx_on = weather_b.x;
+    sun_shadow = mix(sun_shadow, 1.0, wx_on * weather_b.y * weather_d.y);
     vec3 refl = reflect(-v, n);
     float road_mask = 0.0;
     if (r2_road.w > .001) {
@@ -156,6 +160,29 @@ void main() {
             albedo = mix(albedo, painted, zone * road_mask);
         }
     }
+    // Weather surface: wet asphalt is darker and shines in patches; snow whitens every matte, up-facing surface (the road less: it is driven on).
+    float wet = weather.x * wx_on;
+    float puddle = 0.0;
+    float snow_cover = 0.0;
+    if (wx_on > .5) {
+        if (wet > .001 && road_mask > .001) {
+            puddle = smoothstep(.38, .72, r2_noise(var_world.xz * weather_e.w) * .65 + r2_noise(var_world.xz * weather_e.w * 3.1) * .35) * (1.0 - smoothstep(35.0, 110.0, dist));
+            albedo *= 1.0 - weather_c.z * wet * road_mask * (.75 + .25 * puddle);
+        }
+        if (weather.y > .001) {
+            float up = smoothstep(.85, .95, n.y) * matte * (1.0 - emissive);
+            float clump = r2_noise(var_world.xz * .22) * .6 + r2_noise(var_world.xz * 1.3) * .4;
+            // Ground: closed cover soon after the first flakes. Road: patches of snow beside bare asphalt (the traffic wears it), up to weather_d.x deep.
+            float cover_ground = smoothstep(.0, 1.0, weather.y * 1.6 - clump * .5);
+            float cover_road = smoothstep(.15, .85, weather.y * 1.1 - clump * .9) * min(1.0, weather_d.x * 1.3);
+            // Lane lines, kerb stripes and signs stay readable: bright or colourful surfaces keep most of their own colour under the snow.
+            float lum = dot(albedo, vec3(.2126, .7152, .0722));
+            float chroma = max(albedo.r, max(albedo.g, albedo.b)) - min(albedo.r, min(albedo.g, albedo.b));
+            float marking = max(smoothstep(.45, .8, lum), smoothstep(.22, .55, chroma));
+            snow_cover = up * mix(cover_ground, cover_road, road_mask) * (1.0 - .85 * marking);
+            albedo = mix(albedo, weather_e.rgb, snow_cover);
+        }
+    }
     if (r2_a.y > .001) {
         // Broad tone variation on the flat plain so large up-facing areas never read as one flat colour.
         float plain = smoothstep(.85, .95, n.y) * matte * (1.0 - road_mask);
@@ -175,6 +202,9 @@ void main() {
     illumination += mix(r2_ground.rgb, r2_sky.rgb, n.y * .5 + .5) * r2_a.x * mix(.55, 1.0, sun_shadow);
     // Grounding: vertical faces darken toward the ground plane.
     illumination *= mix(1.0, mix(.58, 1.0, smoothstep(.0, 1.5, var_world.y + .15)), 1.0 - abs(n.y));
+    // Cloud cover: less light, and the festival colours grey out a little under thick cloud.
+    illumination *= 1.0 - weather.z * wx_on;
+    illumination = mix(illumination, vec3(dot(illumination, vec3(.3333))), wx_on * weather_b.y * weather_f.z);
 
     float occlusion = 0.0;
     vec3 pools = vec3(0.0);
@@ -215,11 +245,19 @@ void main() {
 
     vec3 color = albedo * illumination;
     color += r2_cut2.yzw * cut_hole * .55;
-    if (road_mask > .001 && r2_a.z > .001 && r2_fx.x > .5) {
+    // The authored sheen of the track's look is what a damp road shows; with the weather system on, a dry road keeps a share of it and
+    // a wet one shines more (patchy: puddles), and snow takes it away.
+    float sheen = r2_a.z * mix(1.0, mix(weather_c.x, weather_c.y, wet), wx_on) * (1.0 + puddle * wet * .8) * (1.0 - snow_cover);
+    if (road_mask > .001 && sheen > .001 && r2_fx.x > .5) {
         // Stylized wet sheen: grazing sky reflection plus elongated reflections of the nearest practical lights.
         float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
         vec3 sky_reflect = mix(fog_color.rgb * .55, r2_sky.rgb * 1.25, clamp(refl.y * 2.0, 0.0, 1.0)) * mix(.4, 1.0, step(1.5, r2_fx.x));
-        color += road_mask * r2_a.z * ((min(fres, .55) * .30 + .008) * sky_reflect + min(pool_spec * .7, vec3(.30))) * (1.0 - occlusion);
+        color += road_mask * sheen * ((min(fres, .55) * .30 + .008) * sky_reflect + min(pool_spec * .7, vec3(.30))) * (1.0 - occlusion);
+        if (wx_on > .5 && wet > .05 && weather_b.z > .02) {
+            // Raindrops on a wet road: small bright rings that come and go near the camera.
+            float drops = smoothstep(.62, 1.0, r2_noise(var_world.xz * 7.0 + vec2(weather_b.w * 2.3, -weather_b.w * 1.7)));
+            color += road_mask * wet * weather_b.z * weather_c.w * drops * (1.0 - smoothstep(18.0, 50.0, dist)) * sky_reflect * .5;
+        }
     }
     vec3 h = normalize(l + v);
     float nh = max(dot(n, h), 0.0);
@@ -258,15 +296,17 @@ void main() {
 
     // Layered haze: denser near the ground, warm toward the painted festival glows.
     float bloom_fade = 1.0;
+    float haze_end = haze.y * (1.0 - weather.w * wx_on * weather_d.z);
     if (dist > haze.x) {
-        float fog = smoothstep(haze.x, haze.y, dist) * haze.z;
+        float fog = smoothstep(haze.x, haze_end, dist) * min(max(haze.z, 1.0), haze.z + weather.w * wx_on * weather_d.w);
         bloom_fade = 1.0 - fog * .85;
         fog *= mix(.55, 1.0, exp(-max(var_world.y, 0.0) * .045));
         vec2 dir = normalize(-v.xz + vec2(.0001));
         float warm = max(max(smoothstep(.45, 1.0, dot(dir, vec2(-.6755, -.7374))),
             smoothstep(.45, 1.0, dot(dir, vec2(-.3429, .9394)))), smoothstep(.45, 1.0, dot(dir, vec2(.9917, -.1288))));
         vec3 haze_color = mix(fog_color.rgb, haze_warm.rgb, warm * haze_warm.w);
-        if (r2_fx.y > 1.5) haze_color += r2_sun.rgb * (pow(max(dot(-v, l), 0.0), r2_sun.w) * r2_a.w);
+        haze_color = mix(haze_color, vec3(dot(haze_color, vec3(.3333))) * (1.0 - weather.z * wx_on) + vec3(.02), weather.w * wx_on * .6);
+        if (r2_fx.y > 1.5) haze_color += r2_sun.rgb * (pow(max(dot(-v, l), 0.0), r2_sun.w) * r2_a.w) * (1.0 - wx_on * weather_b.y * .8);
         color = mix(color, haze_color, fog * (1.0 - emissive * .45));
     }
 

@@ -24,7 +24,8 @@ local FACTORY={embers="#fx_embers",smoke="#fx_smoke",sparks="#fx_sparks"}
 local function rank(i) return (i*.6180339887)%1 end
 local RAIN_HEIGHT,RAIN_COPIES=24,3
 -- Precipitation kinds: a weather table may declare `rain` and / or `snow` (a density 0..1 each); both ride above the focus kart with the quality tier's `rain` share.
-local PRECIP={rain={factory="#fx_rain",height=RAIN_HEIGHT},snow={factory="#fx_snow",height=18}}
+local PRECIP={rain={factory="#fx_rain",height=RAIN_HEIGHT,emitter="rain_0"},snow={factory="#fx_snow",height=18,emitter="snow_0"}}
+M.SPRAY_SLOTS=8       -- emitters the wheel spray (environment/spray.lua) may play while the weather is on; the ambient effects leave them free
 local function precipitation(kind,density,height)
     -- up to RAIN_COPIES (+1 at the top tier) copies of one box emitter at different yaw: flat streaks (or flakes) seen from the side are thin, from two or three angles they read as weather
     local spec=PRECIP[kind]
@@ -34,7 +35,7 @@ local function precipitation(kind,density,height)
         local id=factory.create(spec.factory,vmath.vector3(0,-100,0),vmath.quat_rotation_y(yaw))
         local url=msg.url(nil,id,"fx")
         particlefx.stop(url)
-        state.copies[i]={id=id,url=url,playing=false}
+        state.copies[i]={id=id,url=url,playing=false,strength=1}
     end
     return state
 end
@@ -63,28 +64,51 @@ local function set(source,on)
     if on then particlefx.play(source.url) else particlefx.stop(source.url,{clear=false}) end
 end
 function M.reset(state)
-    for _,drop in ipairs(state.rain and state.rain.copies or {}) do drop.playing=false;particlefx.stop(drop.url,{clear=true}) end
-    for _,drop in ipairs(state.snow and state.snow.copies or {}) do drop.playing=false;particlefx.stop(drop.url,{clear=true}) end
+    for _,drop in ipairs(state.rain and state.rain.copies or {}) do drop.playing=false;drop.strength=-1;particlefx.stop(drop.url,{clear=true}) end
+    for _,drop in ipairs(state.snow and state.snow.copies or {}) do drop.playing=false;drop.strength=-1;particlefx.stop(drop.url,{clear=true}) end
     for _,source in ipairs(state.sources) do set(source,false);particlefx.stop(source.url,{clear=true});source.tail=nil end
     state.clock=INTERVAL
 end
 -- Rain and snow follow the focus kart every frame (the emitter is small, the drops stay in the world); how many copies run is the quality tier's `rain` share.
-local function weather(state,session,rain)
+-- With the dynamic weather on (session.weather.enabled) the copies follow what falls NOW: whole copies run at full strength and the next one fades in
+-- through the emitter's tint, so a shower builds up and thins out without a step. Without it a track keeps its own always-on look (environment.weather).
+local function weather(state,session,rain,kind)
     local k=session.karts[1]
-    local wanted=math.min(RAIN_COPIES+1,math.floor(RAIN_COPIES*(quality.current().rain or 0)*rain.density+.5))
+    local share=quality.current().rain or 0
+    local w=session.weather
+    local dynamic=w and w.enabled
+    local level
+    if dynamic then level=math.min(RAIN_COPIES+1,RAIN_COPIES*share*(kind=="rain" and w.rain_intensity or w.snow_intensity))
+    else level=math.min(RAIN_COPIES+1,math.floor(RAIN_COPIES*share*rain.density+.5)) end
     for i,drop in ipairs(rain.copies) do
-        local on=i<=wanted
+        local strength=dynamic and math.max(0,math.min(1,level-(i-1))) or (i<=level and 1 or 0)
+        local on=strength>.02
         if on~=drop.playing then
             drop.playing=on
-            if on then particlefx.play(drop.url) else particlefx.stop(drop.url,{clear=false}) end
+            if on then particlefx.play(drop.url);drop.started=state.frames else particlefx.stop(drop.url,{clear=false}) end
+            if on then drop.strength=-1 end                      -- whatever the tint was, it is sent again
         end
-        if on then go.set_position(vmath.vector3(k.x,(k.y or 0)+rain.height,k.z),drop.id) end
+        -- the tint is only sent when it moved visibly, but always when it arrives at full strength (a ramp must not stall at .97);
+        -- the engine creates the effect on the next update, so the first frame after play() cannot take a constant yet
+        if on and dynamic and drop.started~=state.frames and (math.abs(strength-drop.strength)>.04 or (strength>=1 and drop.strength<1)) then
+            drop.strength=strength
+            drop.tint=drop.tint or vmath.vector4(1,1,1,1)
+            drop.tint.w=strength
+            particlefx.set_constant(drop.url,PRECIP[kind].emitter,"tint",drop.tint)
+        end
+        if on then
+            local p=drop.pos
+            if not p then p=vmath.vector3(0,0,0);drop.pos=p end       -- one vector per emitter, rewritten every frame (no garbage)
+            p.x,p.y,p.z=k.x,(k.y or 0)+rain.height,k.z
+            go.set_position(p,drop.id)
+        end
     end
 end
 function M.step(state,session,dt)
     state.time=(state.time or 0)+dt
-    if state.rain then weather(state,session,state.rain) end
-    if state.snow then weather(state,session,state.snow) end
+    state.frames=(state.frames or 0)+1
+    if state.rain then weather(state,session,state.rain,"rain") end
+    if state.snow then weather(state,session,state.snow,"snow") end
     if #state.sources==0 then return end
     state.clock=state.clock+dt
     if state.clock<INTERVAL then return end
@@ -108,7 +132,7 @@ function M.step(state,session,dt)
         if source.playing and not want[source] then set(source,false);source.tail=state.time+TAIL end
         if source.playing or (source.tail and source.tail>state.time) then used=used+EMITTERS_PER_EFFECT end
     end
-    local budget=EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)
+    local budget=EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)-(session.weather and session.weather.enabled and M.SPRAY_SLOTS or 0)
     for _,w in ipairs(wanted) do
         local source=w.source
         if not source.playing then

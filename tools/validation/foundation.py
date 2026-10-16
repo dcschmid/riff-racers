@@ -131,4 +131,6 @@ def validate(root):
     need(bool(trophies) and all(type(n) is int and n>=1 for n in positions) and positions==sorted(set(positions)),'trophy positions must be unique ascending integers')
     need(all(bool(t.get('name')) for t in trophies),'trophy needs a name')
     need(type(campaign.get('unlock_position')) is int and campaign['unlock_position']>=1,'invalid campaign unlock position')
+    from weather_content import validate as validate_weather
+    errors.extend(validate_weather(root,track_ids))
     return errors

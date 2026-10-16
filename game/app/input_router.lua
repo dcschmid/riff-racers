@@ -105,7 +105,8 @@ function M.handle(self,id,action,flow,dispatch)
         if action.pressed then
             if pause[id] then self.pause_owner=device.id;flow.pause(self)
             elseif id==hash("restart") then flow.command(self,"retry")
-              elseif id==hash("debug") and require("game.core.build_info").is_development() then bridge.current.debug=not bridge.current.debug end
+              elseif id==hash("debug") and require("game.core.build_info").is_development() then bridge.current.debug=not bridge.current.debug
+              else require("game.core.weather.debug").key(bridge.current,id) end
         end
         return true
     end

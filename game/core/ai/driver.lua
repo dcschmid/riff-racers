@@ -9,6 +9,7 @@ local mistakes=require "game.core.ai.mistakes"
 local recovery=require "game.core.ai.recovery"
 local special=require "game.core.ai.special"
 local random=require "game.core.ai.random"
+local response=require "game.core.weather.response"
 local C=require "game.content.foundation.ai"
 local tuning=require "game.core.kart.tuning"
 local M={}
@@ -91,6 +92,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     ai.last_stretch=ai.final_lap and track.length-track.points[node].distance<C.final_stretch
     local curve=path.corner(track,node,u,math.max(12,kart.speed*.75))
     if time>=ai.next_decision then
+        response.update(ai,c.weather)         -- what this driver makes of the road today (a dry road: every term neutral)
         traffic.scan(ai,kart,karts,track,node,u)
         ai.following_distance=c.following_distance
         special.think(ai,kart,track,node,c,lap or 0,driver,time)
@@ -112,7 +114,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     if ai.safe_entry_blocked then target=0 end
     if ai.route_candidate and not ai.route then
         local r=ai.route_candidate
-        if r.ai_info.min_speed>(r.points[1].speed or target) then target=math.min(ai.cruise_speed or target,r.ai_info.min_speed+1)
+        if r.ai_info.min_speed>(r.points[1].speed or target) then target=math.min(ai.base_cruise or ai.cruise_speed or target,r.ai_info.min_speed+1)
         else target=math.min(target,r.points[1].speed or target) end
     end
     lane=mistakes.line(ai,lane)
@@ -127,7 +129,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     local look=util.clamp((c.look_ahead+kart.speed*c.speed_look)/(1+math.abs(curve)*C.look_curvature_reduction),C.look_min,C.look_max)
     if track.points[node].speed<18 then look=math.min(look,8) end
     local x,z=path.sample(track,node,u,look,ai.lane)
-    local rx,rz,rt=special.route(ai,kart,track,node,c,ai.cruise_speed or profile.tuning.maximum_speed,profile)
+    local rx,rz,rt=special.route(ai,kart,track,node,c,ai.base_cruise or ai.cruise_speed or profile.tuning.maximum_speed,profile)
     if rx then x,z,target=rx,rz,rt end
     if not ai.route then local jx,jz=special.flight(kart,track);if jx then x,z=jx,jz end end
     -- Route planning must not erase timing errors; immediate traffic safety still wins.
@@ -135,14 +137,20 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     if ai.ramp_speed then target=math.min(target,ai.ramp_speed) end
     target=traffic.actuate(ai,kart,karts,target)
     local error=util.angle(util.atan2(x-kart.x,z-kart.z)-kart.yaw)
-    local steer=util.clamp(error*c.steering/(kart.drifting and profile.tuning.drift_steering or 1),-1,1)
+    local wx=ai.wx
+    local slippery=wx and not wx.dry
+    -- A calmer hand on the wheel (fewer, smoother corrections) belongs to the open road. A route corridor is a chain of full-lock bends where a slower
+    -- reaction costs the line and hits the wall, so there the wheel keeps its dry response.
+    local calm=slippery and not (ai.route or ai.route_candidate)
+    local steer=util.clamp(error*c.steering*(calm and wx.authority or 1)/(kart.drifting and profile.tuning.drift_steering or 1),-1,1)
     if not kart.grounded then steer=util.clamp(steer,-.3,.3) end
-    ai.steer=ai.steer+(steer-ai.steer)*(1-math.exp(-C.steer_smoothing*dt))
-    ai.speed_target=math.min(target,ai.cruise_speed or target);ai.target_x,ai.target_z=x,z
+    ai.steer=ai.steer+(steer-ai.steer)*(1-math.exp(-C.steer_smoothing*(calm and wx.smoothing or 1)*dt))
+    local cruise=(ai.route or ai.route_candidate) and ai.base_cruise or ai.cruise_speed       -- on a route or its approach the weather's cruise lift does not apply
+    ai.speed_target=math.min(target,cruise or target);ai.target_x,ai.target_z=x,z
     speed.controls(ai,kart,ai.speed_target,c,profile,error)
     ai.drift=(c.drift and not ai.route and not ai.jump_approach and ai.state=="RACE_LINE" and track.points[node].drift and track.points[node].speed>=18
-        and kart.speed>14 and kart.grounded and kart.boost_time<=0 and math.abs(curve)>.008 and math.abs(curve)<.045
-        and math.abs(error)<(ai.drift and .45 or .35) and (ai.near_count or 0)<4 and (ai.drift or math.abs(ai.steer)>.22)) or false
+        and kart.speed>14 and kart.grounded and kart.boost_time<=0 and math.abs(curve)>.008 and math.abs(curve)<.045*(slippery and wx.drift_band or 1)
+        and math.abs(error)<(ai.drift and .45 or .35) and (ai.near_count or 0)<4 and (ai.drift or math.abs(ai.steer)>.22*(slippery and wx.drift_entry or 1))) or false
     ai.jump=false
     local launch=ai.route_candidate or ai.route
     local jump_boost=launch and launch.ai_info.jump_speed>0 and kart.grounded and kart.boost_ready and kart.speed<launch.ai_info.min_speed+1

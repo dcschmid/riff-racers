@@ -298,6 +298,10 @@ The HUD uses Lato distance-field fonts (`game/ui/fonts/`). Its nodes are built a
 by `game/ui/hud/` from a pure view-model; `hud.gui` is only a skeleton (fonts, node budget).
 See `docs/hud.md` and `docs/visual-benchmark.md`.
 
+## Weather (2026-10-16)
+
+One weather per race (`session.weather`), generated before the start from the track's profile, a weather seed and the race length, advanced once per fixed step by the leader's race progress, and read by everything else: the kart controller (through the existing per-tick multipliers), the AI (decisions only), the shaders (six constant vectors, `render/weather_look.lua`), the particle systems and the HUD. Pure Lua under `game/core/weather/`, data in `foundation/weather.json`, an own SplitMix64 stream that no gameplay stream shares, no per-frame allocation. A race without weather options (probes, menus, old callers) is dry, clear and unchanged to the bit. See [weather.md](weather.md) for the design, the data, the AI response, the developer tools and the measurements.
+
 ## Scoring and progression foundation
 
 The race runtime accepts optional difficulty/assists/seed options and resolves a dynamic roster before spawning models. Legacy three-argument runtime callers keep the five-entry field. Difficulty and driver personality only tune the existing AI decision layer. Kart physics and track/render architecture remain in place; contact shadows now cover the supported twelve-slot field.

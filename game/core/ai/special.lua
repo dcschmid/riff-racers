@@ -337,7 +337,7 @@ function M.route(ai,kart,track,node,p,maximum,profile)
         end
     end
     ai.state="SHORTCUT";ai.reason="follow committed route";ai.target=r.id
-    target=speed.route(kart,r,index,u,p,profile,maximum)
+    target=speed.route(kart,r,index,u,p,profile,maximum,ai.wx)
     -- Entry-speed requirements do not prohibit braking for a tight bend inside a route.
     if r.ai_info.jump_speed>0 and r.points[index].air then target=math.max(target,math.min(maximum,r.ai_info.jump_speed+1)) end
     return x,z,target

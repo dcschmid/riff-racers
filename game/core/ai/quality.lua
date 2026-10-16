@@ -2,6 +2,7 @@
 local personalities=require "game.content.foundation.personalities"
 local util=require "game.core.math"
 local config=require "game.content.foundation.ai"
+local weather_response=require "game.core.weather.response"
 local M={parameters=config}
 -- Route-choice chance per route id. A route names the personality trait that drives it (`ai_trait`);
 -- the two Iron Chorus routes keep their implicit traits for callers that pass no track.
@@ -28,6 +29,7 @@ function M.config(base,difficulty,entries,seed,track)
             reaction=d.reaction_delay*(1.1-.2*p.reaction_time),decision_interval=1/d.decision_hz,
             following_distance=d.following_distance,boost_skill=d.boost_timing,
             drift_skill=p.drift_skill*skill,drift=skill*p.drift_skill>.35,routes={}}
+        r.weather=weather_response.resolve(p,d)        -- the driver's answer to a wet or snowy road, from the traits above (never a physics bonus)
         for _,route in ipairs(track and track.shortcuts or {}) do
             local trait=route.ai_trait or LEGACY_TRAITS[route.id]
             if trait then r.routes[route.id]=(p[trait] or p.shortcut_affinity or .5)*d.shortcut_competence end

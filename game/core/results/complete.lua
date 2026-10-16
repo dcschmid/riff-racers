@@ -15,6 +15,7 @@ function M.individual(session,launch,profile,id)
         player_position=d.position,total_time=d.finish_time,best_lap=d.best_lap,riff_score=s.total,
         telemetry={respawns=s.respawns,collisions=s.collisions,routes=s.routes,events=s.events},
         standings=standings.snapshot(session,true)}
+    r.best_lap_counts=require("game.core.weather.manager").clean(session.weather)        -- false after a wet or snowy race: no lap record, no lap-time challenge
     r.challenges_completed,r.challenge_qualifying=challenges.evaluate(r,profile)
     local record_profile=profile
     if session.mode=="coop" then record_profile={records=profile.coop_records.players[session.participants[id].player_slot],discoveries=profile.discoveries} end

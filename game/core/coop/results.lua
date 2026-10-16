@@ -48,6 +48,7 @@ function M.result(session,launch,profile,individual)
     r.total_time=math.max(players[1].total_time,players[2].total_time)
     r.best_lap=math.min(players[1].best_lap or math.huge,players[2].best_lap or math.huge)
     if r.best_lap==math.huge then r.best_lap=nil end
+    r.best_lap_counts=players[1].best_lap_counts~=false and players[2].best_lap_counts~=false
     r.race_score=placement+riff+r.bonus_score
     local base=progression.completion+placement*progression.placement_weight+riff*progression.riff_weight+r.bonus_score*progression.bonus_weight
     r.progression_earned=math.floor(base*difficulty.get(r.difficulty).reward_multiplier)

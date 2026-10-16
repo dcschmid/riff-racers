@@ -151,6 +151,7 @@ function M.build(m,s,id,d,k,ctx)
     v.debug.on=s.debug and true or false
     v.debug.line=s.debug and string.format("CP %d -> %d / %s / v %.1f %.1f %.1f / %s",d.last_gate,d.next_gate,
         tostring(k.surface),k.vx or 0,k.vy or 0,k.vz or 0,string.upper(s.section or "")) or ""
+    if s.debug then v.debug.weather_a,v.debug.weather_b,v.debug.weather_c=require("game.core.weather.debug").lines(s) else v.debug.weather_a,v.debug.weather_b,v.debug.weather_c="","","" end
     return v
 end
 return M

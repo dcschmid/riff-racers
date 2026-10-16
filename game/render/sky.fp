@@ -2,7 +2,7 @@
 in mediump vec2 sky_uv;
 in highp vec3 sky_ray;
 uniform samplerCube iron_night;
-uniform sky_fs { mediump vec4 cubemap_enabled; highp vec4 menu_sky; };
+uniform sky_fs { mediump vec4 cubemap_enabled; highp vec4 menu_sky; mediump vec4 weather; mediump vec4 weather_b; mediump vec4 weather_f; };
 out vec4 out_fragColor;
 #include "/game/ui/showcase/menu_sky.glsl"
 void main() {
@@ -12,6 +12,10 @@ void main() {
     float warm=.5+.5*sin(sky_uv.x*12.0);
     color+=vec3(.055,.022,.006)*haze*warm;
     if (cubemap_enabled.x>0.5) color=texture(iron_night,sky_ray).rgb;
+    // Cloud cover: the sky dims and goes grey with the cloud amount and the darkness of the weather (neutral while the weather system is off).
+    float overcast = weather_b.x * weather_b.y;
+    vec3 grey = vec3(dot(color, vec3(.3333))) * vec3(.82, .88, 1.0) * (1.0 - weather.z * .9);
+    color = mix(color, mix(color * (1.0 - weather.z * .6), grey, weather_f.y), overcast * weather_f.x);
     if (menu_sky.x > .001) color=menu_background(color);
     out_fragColor=vec4(color,0.0);
 }

@@ -1,0 +1,16 @@
+track,difficulty,laps,race_seed,case,weather_seed,scenario,changes,peak_precip,peak_wet,peak_snow,mean,delta_pct,gap12,spread,recoveries,walls,contacts,warnings,errors
+machine_reign,headliner,2,731,dry,,dry,,,,,199.94,0.0,0.98,6.01,0,0,2,0,0
+machine_reign,headliner,2,731,state-heavy_rain,957511,forced,0,1.00,1.00,0.00,204.02,2.04,0.64,6.18,0,0,2,0,0
+machine_reign,headliner,2,731,seed-1001,1001,rain_front,5,0.64,0.85,0.00,200.44,0.25,0.41,4.83,0,0,4,0,0
+machine_reign,headliner,2,731,seed-1002,1002,rain_front,3,0.93,1.00,0.00,202.66,1.36,1.77,9.3,0,2,5,0,0
+machine_reign,headliner,2,731,seed-1003,1003,rain_front,2,0.65,0.85,0.00,200.88,0.47,0.74,5.16,0,0,2,0,0
+iron_chorus,headliner,2,731,dry,,dry,,,,,157.38,0.0,5.08,19.4,1,8,7,0,0
+iron_chorus,headliner,2,731,state-heavy_rain,804343,forced,0,1.00,1.00,0.00,159.5,1.35,1.48,17.37,1,7,2,0,0
+iron_chorus,headliner,2,731,seed-2001,2001,rain_front,4,0.63,0.61,0.00,157.91,0.33,4.77,23.76,1,9,7,0,0
+iron_chorus,headliner,2,731,seed-2002,2002,rain_front,4,0.71,0.85,0.00,159.58,1.4,4.67,24.72,1,11,11,0,0
+iron_chorus,headliner,2,731,seed-2003,2003,rain_front,4,0.30,0.35,0.00,156.84,-0.34,4.98,19.21,1,8,8,0,0
+frostfire_run,headliner,2,731,dry,,dry,,,,,202.3,0.0,2.88,14.18,0,3,10,0,0
+frostfire_run,headliner,2,731,state-heavy_snow,791407,forced,0,1.00,0.00,1.00,208.29,2.96,2.88,12.73,0,1,16,0,0
+frostfire_run,headliner,2,731,seed-3001,3001,snow_front,5,0.61,0.00,0.37,203.01,0.35,3.09,16.69,0,1,10,0,0
+frostfire_run,headliner,2,731,seed-3002,3002,snow_front,2,0.66,0.00,0.75,204.06,0.87,3.72,13.5,0,2,8,0,0
+frostfire_run,headliner,2,731,seed-3003,3003,snow_front,3,0.60,0.00,0.75,204.83,1.25,7.2,14.24,0,0,14,0,0

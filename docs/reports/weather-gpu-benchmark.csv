@@ -1,0 +1,12 @@
+track,case,runs,fps,median_ms,p95_ms,max_ms,frames,device,backend,resolution,quality
+Iron Chorus,weather system off (dry),3,79.1,12.65,16.87,27.27,951,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Iron Chorus,"weather on, clear sky",3,77.8,12.78,17.51,30.5,936,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Iron Chorus,light rain,3,75.7,13.26,17.48,28.92,909,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Iron Chorus,heavy rain + spray,3,74.6,13.35,17.56,27.72,896,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Thunderforge,weather system off (the track's own always-on rain),3,117.9,8.19,11.56,19.74,1416,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Thunderforge,"weather on, clear sky",3,134.7,6.96,10.58,18.22,1617,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Thunderforge,"heavy rain, no spray",3,122.7,7.9,11.28,17.57,1474,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Thunderforge,heavy rain + spray,3,120.7,8.23,11.03,19.12,1449,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Frostfire Run,weather system off (the track's own always-on snow),3,114.8,8.63,11.99,18.88,1380,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Frostfire Run,"weather on, clear sky",3,129.2,7.38,11.04,19.48,1553,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH
+Frostfire Run,heavy snow + spray,3,104.8,9.53,12.94,18.33,1258,AMD Radeon 780M (RADV PHOENIX),vulkan,1280x720,HIGH

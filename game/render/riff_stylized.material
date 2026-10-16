@@ -39,3 +39,9 @@ fragment_constants { name: "pool_pos" type: CONSTANT_TYPE_USER value { x: 0 y: -
 fragment_constants { name: "pool_col" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } value { x: 0 y: 0 z: 0 w: 0 } value { x: 0 y: 0 z: 0 w: 0 } value { x: 0 y: 0 z: 0 w: 0 } value { x: 0 y: 0 z: 0 w: 0 } value { x: 0 y: 0 z: 0 w: 0 } }
 fragment_constants { name: "kart_pos" type: CONSTANT_TYPE_USER value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } value { x: 0 y: -1000 z: 0 w: 0 } }
 fragment_constants { name: "kart_dir" type: CONSTANT_TYPE_USER value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } value { x: 0 y: 1 z: 1.2 w: 0.9 } }
+fragment_constants { name: "weather" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "weather_b" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+fragment_constants { name: "weather_c" type: CONSTANT_TYPE_USER value { x: 0.35 y: 1.35 z: 0.36 w: 0.55 } }
+fragment_constants { name: "weather_d" type: CONSTANT_TYPE_USER value { x: 0.5 y: 0.85 z: 0.45 w: 0.18 } }
+fragment_constants { name: "weather_e" type: CONSTANT_TYPE_USER value { x: 0.8 y: 0.85 z: 0.94 w: 0.045 } }
+fragment_constants { name: "weather_f" type: CONSTANT_TYPE_USER value { x: 0.65 y: 0.55 z: 0.3 w: 0 } }

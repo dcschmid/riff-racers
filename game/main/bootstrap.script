@@ -18,6 +18,8 @@ local polish_probe=require "game.main.polish_probe"
 local racer_view=require "game.core.racers.view"
 local render_benchmark=require "game.main.render_benchmark"
 local life=require "game.core.environment.life"
+local spray=require "game.core.environment.spray"
+local weather_profile=require "game.core.weather.profile"
 local showcase=require "game.main.showcase"
 local scene=require "game.core.environment.scene"
 local lap_probe=require "game.main.lap_probe"
@@ -33,7 +35,7 @@ local function restart(self)
     race_audio.stop()
     bridge.current=runtime.new(world,track,bullet.environment(track),self.race_options)
     bridge.current.mureka=shell.selected() and shell.selected().mureka
-    bridge.current.debug=debug or false
+    bridge.current.debug=debug or require("game.core.build_info").dev_config("racing.debug","0")=="1"      -- racing.debug=1: the F1 overlay from the start (screenshots, probes)
     self.audio=race_audio.new(bridge.current)
     local selected=shell.selected();bridge.current.track_name=selected and selected.name or track.id
     local sky=world.environment.sky
@@ -56,6 +58,7 @@ local function restart(self)
     self.col=self.col_spec~="" and collision_probe.new(bridge.current,self.col_spec) or nil
     review.apply(bridge.current)
     if self.life then life.reset(self.life) end
+    if self.spray then spray.reset(self.spray) end
     if self.racer_view then racer_view.reset(self.racer_view) end
     presentation.step(bridge.current)
     if self.input_test then
@@ -103,7 +106,15 @@ function init(self)
     self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),appearance,self.race_options.mode=="coop" and 2 or 1)
     self.objects=self.racer_view.objects
     self.effects=effects.new()
-    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1),world.environment.weather)
+    -- Precipitation emitters: the track's own always-on weather (environment.weather), or, with the weather system on, what its weather profile can bring.
+    local precipitation=world.environment.weather
+    if not precipitation and self.race_options.weather then
+        local kind=weather_profile.precipitation(weather_profile.for_track(track.id))
+        precipitation=kind and {[kind]=1.0} or nil
+    end
+    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1),precipitation)
+    -- wheel and drift spray (a few emitters that follow the nearest karts while the road is wet); racing.weather_spray=0 leaves it out (cost measurements)
+    self.spray=self.race_options.weather and require("game.core.build_info").dev_config("racing.weather_spray","1")=="1" and spray.new() or nil
     restart(self)
     self.audio_probe=require("game.core.build_info").dev_config("racing.audio_probe","")=="fixture" and require("game.main.audio_probe").new() or nil
     self.foundation=require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1" and require("game.main.foundation_probe").new(bridge.current) or nil
@@ -145,6 +156,7 @@ function update(self,dt)
     render_benchmark.step(self.render_benchmark)
     local session=bridge.current
     life.step(self.life,session,dt)
+    if self.spray then spray.step(self.spray,session,dt) end
     if not session.race.paused then
           cameras.step(self,session,dt)
         if self.reveal then shell.camera(self) else showcase.step(self.showcase,session.karts[1],session.track) end
@@ -214,6 +226,7 @@ function on_input(self,id,action)
             print("INPUT_PROBE_RECOVERED")
         end
       elseif id==hash("debug") and require("game.core.build_info").is_development() then session.debug=not session.debug
+    elseif require("game.core.weather.debug").key(session,id) then -- developer weather overrides (F10 state, F11 wetness, F12 snow, Insert seed)
     elseif id==hash("remix") or id==hash("pad_remix") or id==hash("pad_confirm") then
         remix.request(session.bus,session.karts[1],1,session.world.id);self.input.boost=false
     end

@@ -7,8 +7,8 @@ sys.path.insert(0,str(ROOT/'tools/validation'))
 import engine_args
 OUT=Path(os.environ.get('RIFF_FOUNDATION_EVIDENCE',str(engine_args.evidence_dir(ROOT)/'foundation')))
 OUT.mkdir(parents=True,exist_ok=True)
-def run(engine,difficulty,laps=None,*,seed=731,track=None,profile=False,trace=None,trace_start=0,trace_interval=.25):
-    case=(track+'-' if track else '')+difficulty+('-'+str(seed) if track or seed!=731 else '')
+def run(engine,difficulty,laps=None,*,seed=731,track=None,profile=False,trace=None,trace_start=0,trace_interval=.25,config=(),label=''):
+    case=(track+'-' if track else '')+difficulty+('-'+str(seed) if track or seed!=731 else '')+(('-'+label) if label else '')
     log=OUT/(case+'.log')
     # Parallel track probes need independent debug endpoints; otherwise Remotery
     # reports a bind error even though the gameplay simulation is valid.
@@ -22,6 +22,7 @@ def run(engine,difficulty,laps=None,*,seed=731,track=None,profile=False,trace=No
         '--config=engine.max_time_step=0.2','--config=display.width=320','--config=display.height=180',
         *engine_args.track_config(),engine_args.project_file()]
     if laps is not None: command.insert(-1,'--config=racing.foundation_laps='+str(laps))
+    for item in config: command.insert(-1,'--config='+item)        # e.g. racing.weather_seed=483927 (weather probes, tools/validation/weather_probe.py)
     if track: command.insert(-1,'--config=racing.track='+track)
     if trace is not None:
         assert 1<=trace<=12 and trace_start>=0 and trace_interval>=.25

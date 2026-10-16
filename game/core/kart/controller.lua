@@ -23,6 +23,9 @@ end
 -- env.ground(x,y,z) returns height, slope pitch; nil means no ground.
 -- env.surface(x,z) returns road/offroad. All velocity is gameplay-owned.
 -- Optional per-tick multipliers set by track zones (default 1): k.grip_scale, k.yaw_scale, k.charge_scale.
+-- The weather adds more (core/weather/gameplay.lua, same for every kart, absent on a dry road): k.slide_scale (drift grip),
+-- k.exit_scale / k.exit_time_scale (grip and duration of the drift exit), k.brake_scale, k.traction_scale, k.drift_steer_scale
+-- (the steering it takes to start a drift). A missing multiplier is 1, so dry handling is unchanged.
 function M.step(k, input, t, world, env, dt, emit)
     k.throttle=input.throttle
     local fx, fz = math.sin(k.yaw), math.cos(k.yaw)
@@ -32,7 +35,7 @@ function M.step(k, input, t, world, env, dt, emit)
     k.surface = env.surface(k.x, k.z, k.y)
     local drift = input.drift and k.grounded and k.surface=="road"
         and forward > t.drift_min_speed
-        and (k.drifting or math.abs(input.steer) > 0.18)
+        and (k.drifting or math.abs(input.steer) > 0.18*(k.drift_steer_scale or 1))
     if k.drifting and not input.drift and k.grounded and k.surface=="road" then
         local tier = 0
         for i, threshold in ipairs(t.drift_tiers) do
@@ -42,7 +45,7 @@ function M.step(k, input, t, world, env, dt, emit)
             M.boost(k, t.drift_boost_strength + tier*1.5, t.drift_boost_duration*tier)
             emit("drift_boost", {tier=tier})
         end
-        k.drift_exit = t.drift_exit_duration
+        k.drift_exit = t.drift_exit_duration*(k.exit_time_scale or 1)
     end
     if drift then
         k.charge = k.charge + dt*t.drift_charge_rate*(k.charge_scale or 1)
@@ -53,17 +56,17 @@ function M.step(k, input, t, world, env, dt, emit)
         k.drift_tier=tier
     else k.charge, k.drift_tier = 0,0 end
     k.drifting = drift
-    local grip = (drift and t.drift_grip or t.lateral_grip)*world.grip_multiplier*(k.grip_scale or 1)
-    if k.drift_exit>0 and not drift then grip=t.drift_exit_grip end
+    local grip = (drift and t.drift_grip*(k.slide_scale or 1) or t.lateral_grip)*world.grip_multiplier*(k.grip_scale or 1)
+    if k.drift_exit>0 and not drift then grip=t.drift_exit_grip*(k.exit_scale or 1) end
     k.drift_exit=math.max(0,k.drift_exit-dt)
     if not k.grounded then grip=grip*t.air_steering end
     lateral = lateral*math.exp(-grip*dt)
     if input.throttle > 0 then
         local curve=1-t.acceleration_falloff*util.clamp(forward/t.maximum_speed,0,1)
-        forward = forward + t.acceleration*curve*input.throttle*dt
+        forward = forward + t.acceleration*(k.traction_scale or 1)*curve*input.throttle*dt
     end
     if input.brake > 0 then
-        forward = math.max(-t.reverse_speed, forward - t.braking_force*input.brake*dt)
+        forward = math.max(-t.reverse_speed, forward - t.braking_force*(k.brake_scale or 1)*input.brake*dt)
     elseif input.throttle == 0 then
         local drag = t.coast_drag*dt
         forward = forward > 0 and math.max(0, forward-drag) or math.min(0, forward+drag)

@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "timing": {
+    "min_step_seconds": 11,
+    "level_speed": 0.115,
+    "level_smoothing": 1.6,
+    "lap_seconds_fallback": 95,
+    "end_margin": 0.985,
+    "cloud_bias": [-0.03, 0.10],
+    "length_classes": [
+      {"id": "short", "max_laps": 3, "max_events": 1, "max_climb": 3},
+      {"id": "medium", "max_laps": 5, "max_events": 2, "max_climb": 4},
+      {"id": "long", "max_laps": 99, "max_events": 3, "max_climb": 5}
+    ]
+  },
+  "states": {
+    "clear":         {"label": "CLEAR",         "kind": "dry",  "cloud": 0.06, "precip": 0.0,  "darkness": 0.0,  "haze": 0.0,  "wet_cap": 0.0,  "snow_cap": 0.0},
+    "clear_cold":    {"label": "CLEAR COLD",    "kind": "dry",  "cloud": 0.08, "precip": 0.0,  "darkness": 0.0,  "haze": 0.0,  "wet_cap": 0.0,  "snow_cap": 0.0},
+    "partly_cloudy": {"label": "PARTLY CLOUDY", "kind": "dry",  "cloud": 0.38, "precip": 0.0,  "darkness": 0.04, "haze": 0.05, "wet_cap": 0.0,  "snow_cap": 0.0},
+    "cloudy":        {"label": "CLOUDY",        "kind": "dry",  "cloud": 0.78, "precip": 0.0,  "darkness": 0.12, "haze": 0.15, "wet_cap": 0.0,  "snow_cap": 0.0},
+    "light_rain":    {"label": "LIGHT RAIN",    "kind": "rain", "cloud": 0.86, "precip": 0.30, "darkness": 0.18, "haze": 0.30, "wet_cap": 0.55, "snow_cap": 0.0},
+    "rain":          {"label": "RAIN",          "kind": "rain", "cloud": 0.94, "precip": 0.65, "darkness": 0.28, "haze": 0.50, "wet_cap": 0.85, "snow_cap": 0.0},
+    "heavy_rain":    {"label": "HEAVY RAIN",    "kind": "rain", "cloud": 1.0,  "precip": 1.0,  "darkness": 0.40, "haze": 0.75, "wet_cap": 1.0,  "snow_cap": 0.0},
+    "light_snow":    {"label": "LIGHT SNOW",    "kind": "snow", "cloud": 0.85, "precip": 0.30, "darkness": 0.10, "haze": 0.30, "wet_cap": 0.0,  "snow_cap": 0.45},
+    "snow":          {"label": "SNOW",          "kind": "snow", "cloud": 0.93, "precip": 0.65, "darkness": 0.16, "haze": 0.50, "wet_cap": 0.0,  "snow_cap": 0.75},
+    "heavy_snow":    {"label": "HEAVY SNOW",    "kind": "snow", "cloud": 1.0,  "precip": 1.0,  "darkness": 0.24, "haze": 0.80, "wet_cap": 0.0,  "snow_cap": 1.0}
+  },
+  "ladders": {
+    "rain": ["clear", "partly_cloudy", "cloudy", "light_rain", "rain", "heavy_rain"],
+    "snow": ["clear_cold", "cloudy", "light_snow", "snow", "heavy_snow"]
+  },
+  "surface": {
+    "wet_gain": 0.035,
+    "wet_gain_exponent": 1.0,
+    "wet_dry_rate": 0.010,
+    "wet_dry_floor": 0.35,
+    "wet_dry_cloud": 0.45,
+    "snow_gain": 0.014,
+    "snow_gain_exponent": 1.1,
+    "snow_melt_rate": 0.0045,
+    "snow_melt_floor": 0.35,
+    "snow_melt_cloud": 0.6
+  },
+  "grip": {
+    "rain": {
+      "surface_curve": 1.2,
+      "surface_loss": 0.135,
+      "direct_loss": 0.020,
+      "slide_loss": 0.14,
+      "exit_loss": 0.20,
+      "exit_time_gain": 0.30,
+      "brake_loss": 0.12,
+      "traction_loss": 0.04,
+      "steer_loss": 0.03,
+      "drift_steer_gain": 0.14
+    },
+    "snow": {
+      "surface_curve": 1.1,
+      "surface_loss": 0.26,
+      "direct_loss": 0.030,
+      "slide_loss": 0.20,
+      "exit_loss": 0.28,
+      "exit_time_gain": 0.45,
+      "brake_loss": 0.18,
+      "traction_loss": 0.07,
+      "steer_loss": 0.04,
+      "drift_steer_gain": 0.22
+    },
+    "severity_span": 0.25
+  },
+  "records": {"max_wetness": 0.30, "max_snow": 0.20},
+  "visual": {
+    "dry_sheen": 0.35,
+    "wet_sheen": 1.35,
+    "wet_darken": 0.36,
+    "ripple": 0.55,
+    "puddle_scale": 0.045,
+    "snow_color": [0.80, 0.85, 0.94],
+    "snow_cover_road": 0.50,
+    "cloud_shadow": 0.85,
+    "haze_pull": 0.45,
+    "haze_gain": 0.18,
+    "sky_dim": 0.65,
+    "sky_grey": 0.55,
+    "overcast_desaturate": 0.30,
+    "storm_from": 0.40,
+    "storm_span": 0.60
+  },
+  "ai": {
+    "boldness": {"risk": 0.5, "aggression": 0.3, "inconsistency": 0.2},
+    "control": {"pivot": 0.75},
+    "trust": {"base": 1.30, "boldness": 0.80, "competence_pivot": 0.85, "competence_gain": 0.6, "floor": 0.5, "ceiling": 1.3},
+    "margin": {"base": 0.035, "boldness": 0.10, "pivot": 0.60, "competence_gain": 0.8, "relief": 0.4},
+    "cruise": {"base": 0.018, "boldness": 0.07, "pivot": 0.60, "competence_gain": 0.8, "relief": 0.6},
+    "brake": {"buffer": 4.0, "boldness": 6.0, "pivot": 0.55, "relief": 0.4},
+    "drift": {"skill_pivot": 0.70, "skill_gain": 2.2, "boldness_pivot": 0.55, "boldness_gain": 0.8, "more": 0.2, "less": 0.8, "entry": 0.4},
+    "steer": {"pivot": 0.6, "gain": 1.5, "ceiling": 0.6, "smoothing": 0.6, "authority": 0.2},
+    "pass": {"gain": 1.2, "clearance": 0.35, "pivot": 0.55},
+    "mistake": {"gain": 1.6, "severe_gain": 1.5, "severe_pivot": 0.4}
+  },
+  "scenarios": {
+    "stable_clear": {
+      "family": "dry", "label": "STABLE CLEAR", "pattern": "hold",
+      "start": {"clear": 1.0, "clear_cold": 1.0}
+    },
+    "stable_cloudy": {
+      "family": "dry", "label": "STABLE CLOUDY", "pattern": "hold",
+      "start": {"cloudy": 1.0}
+    },
+    "changing_clouds": {
+      "family": "dry", "label": "CHANGING CLOUDS", "pattern": "wander",
+      "start": {"clear": 0.4, "clear_cold": 0.4, "partly_cloudy": 0.4, "cloudy": 0.2},
+      "moves": [2, 4], "first": [0.10, 0.30], "spacing": [0.10, 0.22], "speed": [0.7, 1.2]
+    },
+    "light_shower": {
+      "family": "rain", "label": "LIGHT SHOWER", "pattern": "event",
+      "start": {"clear": 0.30, "partly_cloudy": 0.40, "cloudy": 0.30},
+      "peak": {"light_rain": 0.82, "rain": 0.18},
+      "finish": {"cloudy": 0.50, "partly_cloudy": 0.35, "clear": 0.15},
+      "begin": [0.18, 0.62], "length": [0.20, 0.35],
+      "rise": [0.25, 0.40], "hold": [0.30, 0.50], "cloud_lead": [0.45, 0.65],
+      "persist": 0.0, "speed": [0.8, 1.3], "intensity": [0.9, 1.1], "wet_start": [0.0, 0.0]
+    },
+    "rain_front": {
+      "family": "rain", "label": "RAIN FRONT", "pattern": "event",
+      "start": {"clear": 0.25, "partly_cloudy": 0.35, "cloudy": 0.40},
+      "peak": {"light_rain": 0.15, "rain": 0.55, "heavy_rain": 0.30},
+      "finish": {"light_rain": 0.35, "cloudy": 0.45, "partly_cloudy": 0.20},
+      "begin": [0.12, 0.50], "length": [0.32, 0.62],
+      "rise": [0.25, 0.40], "hold": [0.30, 0.50], "cloud_lead": [0.40, 0.60],
+      "persist": 0.25, "speed": [0.8, 1.3], "intensity": [0.9, 1.1], "wet_start": [0.0, 0.0]
+    },
+    "clearing_rain": {
+      "family": "rain", "label": "CLEARING RAIN", "pattern": "event",
+      "start": {"light_rain": 0.35, "rain": 0.50, "heavy_rain": 0.15},
+      "peak": {},
+      "finish": {"cloudy": 0.50, "partly_cloudy": 0.30, "clear": 0.20},
+      "begin": [0.0, 0.0], "length": [0.40, 0.75],
+      "rise": [0.0, 0.0], "hold": [0.15, 0.35], "cloud_lead": [0.5, 0.5],
+      "persist": 0.0, "speed": [0.8, 1.2], "intensity": [0.95, 1.05], "wet_start": [0.8, 1.0]
+    },
+    "unstable": {
+      "family": "rain", "label": "UNSTABLE", "pattern": "event",
+      "start": {"partly_cloudy": 0.45, "cloudy": 0.55},
+      "peak": {"light_rain": 0.75, "rain": 0.25},
+      "finish": {"cloudy": 0.60, "partly_cloudy": 0.40},
+      "begin": [0.08, 0.26], "length": [0.10, 0.18], "gap": [0.10, 0.22],
+      "rise": [0.25, 0.40], "hold": [0.30, 0.50], "cloud_lead": [0.4, 0.6],
+      "persist": 0.0, "speed": [0.9, 1.4], "intensity": [0.9, 1.1], "wet_start": [0.0, 0.0]
+    },
+    "light_snow": {
+      "family": "snow", "label": "LIGHT SNOW", "pattern": "event",
+      "start": {"clear_cold": 0.35, "cloudy": 0.65},
+      "peak": {"light_snow": 0.85, "snow": 0.15},
+      "finish": {"cloudy": 0.60, "clear_cold": 0.40},
+      "begin": [0.0, 0.35], "length": [0.40, 0.80],
+      "rise": [0.20, 0.30], "hold": [0.40, 0.60], "cloud_lead": [0.4, 0.6],
+      "persist": 0.40, "speed": [0.8, 1.2], "intensity": [0.9, 1.1], "wet_start": [0.0, 0.0]
+    },
+    "snow_front": {
+      "family": "snow", "label": "SNOW FRONT", "pattern": "event",
+      "start": {"clear_cold": 0.30, "cloudy": 0.70},
+      "peak": {"light_snow": 0.30, "snow": 0.55, "heavy_snow": 0.15},
+      "finish": {"light_snow": 0.40, "cloudy": 0.60},
+      "begin": [0.10, 0.45], "length": [0.35, 0.65],
+      "rise": [0.25, 0.40], "hold": [0.30, 0.50], "cloud_lead": [0.4, 0.6],
+      "persist": 0.30, "speed": [0.8, 1.3], "intensity": [0.9, 1.1], "wet_start": [0.0, 0.0]
+    },
+    "heavy_snow": {
+      "family": "snow", "label": "HEAVY SNOW", "pattern": "event",
+      "start": {"clear_cold": 0.20, "cloudy": 0.80},
+      "peak": {"snow": 0.20, "heavy_snow": 0.80},
+      "finish": {"snow": 0.30, "light_snow": 0.40, "cloudy": 0.30},
+      "begin": [0.10, 0.40], "length": [0.30, 0.55],
+      "rise": [0.25, 0.40], "hold": [0.30, 0.50], "cloud_lead": [0.4, 0.6],
+      "persist": 0.30, "speed": [0.8, 1.2], "intensity": [0.95, 1.05], "wet_start": [0.0, 0.0]
+    },
+    "clearing_snow": {
+      "family": "snow", "label": "CLEARING SNOW", "pattern": "event",
+      "start": {"light_snow": 0.40, "snow": 0.45, "heavy_snow": 0.15},
+      "peak": {},
+      "finish": {"cloudy": 0.55, "clear_cold": 0.45},
+      "begin": [0.0, 0.0], "length": [0.40, 0.75],
+      "rise": [0.0, 0.0], "hold": [0.15, 0.35], "cloud_lead": [0.5, 0.5],
+      "persist": 0.0, "speed": [0.8, 1.2], "intensity": [0.95, 1.05], "wet_start": [0.8, 1.0]
+    }
+  },
+  "default_profile": {
+    "ladder": "rain",
+    "allowed_weather": ["clear"],
+    "scenarios": {"stable_clear": 1.0}
+  },
+  "profiles": {
+    "iron_chorus": {
+      "ladder": "rain",
+      "allowed_weather": ["clear", "partly_cloudy", "cloudy", "light_rain", "rain", "heavy_rain"],
+      "scenarios": {
+        "stable_clear": 0.26,
+        "stable_cloudy": 0.16,
+        "changing_clouds": 0.18,
+        "light_shower": 0.14,
+        "clearing_rain": 0.08,
+        "unstable": 0.06,
+        "rain_front": 0.12
+      }
+    },
+    "razorline_riot": {
+      "ladder": "rain",
+      "allowed_weather": ["clear", "partly_cloudy", "cloudy", "light_rain", "rain", "heavy_rain"],
+      "scenarios": {
+        "stable_clear": 0.30,
+        "stable_cloudy": 0.18,
+        "changing_clouds": 0.20,
+        "light_shower": 0.12,
+        "clearing_rain": 0.07,
+        "unstable": 0.05,
+        "rain_front": 0.08
+      }
+    },
+    "cathedral_of_ash": {
+      "ladder": "rain",
+      "allowed_weather": ["clear", "partly_cloudy", "cloudy", "light_rain", "rain"],
+      "scenarios": {
+        "stable_clear": 0.34,
+        "stable_cloudy": 0.24,
+        "changing_clouds": 0.22,
+        "light_shower": 0.08,
+        "clearing_rain": 0.06,
+        "unstable": 0.06
+      }
+    },
+    "machine_reign": {
+      "ladder": "rain",
+      "allowed_weather": ["clear", "partly_cloudy", "cloudy", "light_rain", "rain", "heavy_rain"],
+      "scenarios": {
+        "stable_clear": 0.24,
+        "stable_cloudy": 0.16,
+        "changing_clouds": 0.18,
+        "light_shower": 0.14,
+        "clearing_rain": 0.09,
+        "unstable": 0.09,
+        "rain_front": 0.10
+      }
+    },
+    "frostfire_run": {
+      "ladder": "snow",
+      "allowed_weather": ["clear_cold", "cloudy", "light_snow", "snow", "heavy_snow"],
+      "scenarios": {
+        "stable_clear": 0.22,
+        "stable_cloudy": 0.22,
+        "changing_clouds": 0.12,
+        "light_snow": 0.16,
+        "clearing_snow": 0.08,
+        "snow_front": 0.12,
+        "heavy_snow": 0.08
+      }
+    }
+  }
+}

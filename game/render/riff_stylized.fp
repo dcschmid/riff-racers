@@ -17,6 +17,7 @@ uniform fs_uniforms {
     highp mat4 shadow_vp; mediump vec4 shadow_params;
     highp vec4 pool_pos[6]; mediump vec4 pool_col[6];
     highp vec4 kart_pos[12]; mediump vec4 kart_dir[12];
+    mediump vec4 weather; mediump vec4 weather_b; mediump vec4 weather_c; mediump vec4 weather_d; mediump vec4 weather_e; mediump vec4 weather_f;
 };
 uniform sampler2D shadow_map;
 // Surface codes in COLOR_0 alpha. 0 emissive, .25 hair, .5 metal, .625 skin,
@@ -52,6 +53,8 @@ void main() {
     vec3 l = key_dir.xyz;
     float ndl = dot(n, l);
     float sun_shadow = r2_shadow(var_world, n, ndl);
+    float wx_on = weather_b.x;
+    sun_shadow = mix(sun_shadow, 1.0, wx_on * weather_b.y * weather_d.y);      // clouds soften the sun's shadows (as in the world)
     vec3 refl = reflect(-v, n);
     float road_mask = 0.0;
 
@@ -73,6 +76,8 @@ void main() {
     illumination += mix(r2_ground.rgb, r2_sky.rgb, n.y * .5 + .5) * r2_a.x * mix(.55, 1.0, sun_shadow);
     // Grounding: vertical faces darken toward the ground plane.
     illumination *= mix(1.0, mix(.58, 1.0, smoothstep(.0, 1.5, var_world.y + .15)), 1.0 - abs(n.y));
+    illumination *= 1.0 - weather.z * wx_on;
+    illumination = mix(illumination, vec3(dot(illumination, vec3(.3333))), wx_on * weather_b.y * weather_f.z);
 
     float occlusion = 0.0;
     vec3 pools = vec3(0.0);

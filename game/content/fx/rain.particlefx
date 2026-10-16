@@ -13,7 +13,7 @@ emitters {
   inherit_velocity: 0.0
   max_particle_count: 170
   type: EMITTER_TYPE_BOX
-  start_delay: 0.0
+  start_delay: 0.1
   properties { key: EMITTER_KEY_SPAWN_RATE points { x: 0.0 y: 160.0 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
   properties { key: EMITTER_KEY_SIZE_X points { x: 0.0 y: 56.0 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
   properties { key: EMITTER_KEY_SIZE_Y points { x: 0.0 y: 2.0 t_x: 1.0 t_y: 0.0 } spread: 0.0 }
