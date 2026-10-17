@@ -18,5 +18,10 @@
     "path": "assets/blender/references/riff-runner.png",
     "sha256": "3bcbeb176c7ae6a02052f620b9b4acb137fcbdaf71512b7b72062b246b4534ca",
     "provenance": "User-provided Riff Runner kart reference sheet (2026-10-06, red/black/white/orange redesign); visual source of truth for the premium stylized rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "driver-01": {
+    "path": "assets/blender/references/driver-01.png",
+    "sha256": "6ac9608f79f6f34989698cb58f5b96d1b90293d53c40e2a2cb9fe050df9d9674",
+    "provenance": "User-provided Driver 01 concept sheet (sheet label \"Nova\"; internal id driver_01, 2026-10-17); primary visual source of truth; no license assertion; not embedded in runtime assets"
   }
 }

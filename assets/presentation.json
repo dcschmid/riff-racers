@@ -120,6 +120,35 @@
   ],
   "default_animation": "drive_idle"
  },
+ "driver-01": {
+  "category": "drivers",
+  "model": "assets/processed/drivers/driver-01.glb",
+  "factory": "drivers_driver_01",
+  "material": "/game/render/mika_skinned.material",
+  "skeleton": "assets/processed/drivers/driver-01.glb",
+  "animation_dir": "assets/processed/drivers/driver-01-animations",
+  "clips": [
+   "drive_idle",
+   "drive_left",
+   "drive_right",
+   "drive_left_hard",
+   "drive_right_hard",
+   "drive_accel",
+   "drive_brake",
+   "drive_boost",
+   "drive_hit",
+   "drive_airborne",
+   "drive_land",
+   "drive_spin",
+   "drive_recover",
+   "start_anticipation",
+   "garage_idle",
+   "stand_idle",
+   "victory",
+   "defeat"
+  ],
+  "default_animation": "drive_idle"
+ },
  "riff-runner": {
   "category": "karts",
   "model": "assets/processed/karts/riff-runner.glb",

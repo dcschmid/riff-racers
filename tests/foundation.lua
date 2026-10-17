@@ -28,9 +28,10 @@ check(low.ai_config.personalities[2].aggression<s.ai_config.personalities[2].agg
 local traits={}
 for _,v in ipairs(s.ai_config.personalities) do traits[v.driver]=v end
 check(traits.jax_riot.aggression>traits.miles_groove.aggression and traits.nova_pulse.consistency>traits.jax_riot.consistency,"distinct driver personalities survive seeded grid")
-local duplicate=false
-for _,e in ipairs(s.entries) do if e.driver==s.entries[1].driver and e.duplicate==2 then duplicate=e.display_name==e.driver_name.." #2" end end
-check(duplicate,"duplicate display")
+-- Any driver that appears twice in the field shows its second car as "<name> #2" (which driver repeats depends on the roster).
+local duplicate,repeats=true,0
+for _,e in ipairs(s.entries) do if e.duplicate==2 then repeats=repeats+1;duplicate=duplicate and e.display_name==e.driver_name.." #2" end end
+check(duplicate and repeats>0,"duplicate display")
 local restricted={spawns=track.spawns,max_grid_size=6}
 check(difficulty.grid(restricted,"legendary_set")==6,"safe grid cap")
 low.race.phase="racing"

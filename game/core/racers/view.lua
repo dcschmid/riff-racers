@@ -29,7 +29,7 @@ local function animate(visual,race_driver,kart,dt,phase)
         clip,restart=driver_motion.present(visual.motion,driver_motion.result_clip(race_driver.position))
     else
         clip,restart=driver_motion.step(visual.motion,dt,kart.speed or 0,kart.visual_steer or 0,
-            {phase=phase,grounded=kart.grounded,boosted=(kart.boost_time or 0)>0})
+            {phase=phase,grounded=kart.grounded,boosted=(kart.boost_time or 0)>0,drifting=kart.drifting})
     end
     if restart then play(visual.driver,clip,visual.review_loop) end
 end

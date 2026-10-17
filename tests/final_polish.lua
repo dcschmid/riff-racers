@@ -26,7 +26,7 @@ for i,d in ipairs(difficulty.data) do
     check(styles['ella_rune:default'].defending>styles['mika_blaze:late_attacker'].defending,"defense style survives difficulty")
     check(styles['ella_rune:steady_climber'].consistency>styles['mika_blaze:late_attacker'].consistency,"consistency survives difficulty")
     check(styles['kira_volt:route_specialist'].routes.backstage_cut>styles['ella_rune:default'].routes.backstage_cut,"route preference survives difficulty")
-    check(styles['mika_blaze:default'].jump_skill>styles['ella_rune:steady_climber'].jump_skill,"jump preference survives difficulty")
+    check(styles['driver_01:default'].jump_skill>styles['ella_rune:steady_climber'].jump_skill,"jump preference survives difficulty")
 end
 local changed=participants.entries(12,{{driver_id='ella_rune',kart_id='ironclad'}},731)
 check(changed[1].driver=='ella_rune' and not changed[1].personality_variant,"human selection retains its own personality")

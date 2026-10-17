@@ -48,7 +48,7 @@ local ok,err=pcall(function()
     step(10)
     assert(#calls.play==0,"steady driving restarts nothing: "..played())
 
-    session.karts[1].visual_steer=.8;step(40)
+    session.karts[1].visual_steer=.6;step(40)
     assert(played()=="drive_left","steering plays its clip once: "..played())
     assert(calls.play[1].mode=="loop" and calls.play[1].blend==.18,"steering clip loops and cross-fades")
     assert(calls.play[1].url==visual.driver.."#model","the clip is played on the driver's model component")
@@ -107,6 +107,25 @@ local ok,err=pcall(function()
     view.reset(kira)
     session.race.phase="countdown";view.step(kira,session,1/60)
     assert(calls.play[#calls.play].clip=="start_anticipation","restart preserves the driver's optional clips")
+
+    -- Driver 01 ships hard-steering, spin-out and recover clips; they follow the same race signals as every other clip.
+    local d1=view.new({1,1,1,1},{{driver="driver_01",kart="riff_runner"}},nil,1)
+    session.race.phase="racing";session.race.drivers[1].finished=false
+    local k=session.karts[1];k.grounded=true;k.boost_time=0;k.visual_steer=.95;k.drifting=false
+    for _=1,60 do view.step(d1,session,1/60) end
+    local hard=calls.play[#calls.play]
+    assert(hard.clip=="drive_left_hard" and hard.mode=="loop" and hard.blend==.16,"full lock plays the hard steering clip")
+    k.visual_steer=0;for _=1,60 do view.step(d1,session,1/60) end
+    events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=9})
+    view.step(d1,session,1/60)
+    assert(calls.play[#calls.play].clip=="drive_spin" and calls.play[#calls.play].mode=="loop","a heavy impact spins the driver")
+    local spun=#calls.play
+    for _=1,30 do view.step(d1,session,1/60) end
+    assert(#calls.play==spun,"the spin loop is not restarted every frame")
+    for _=1,40 do view.step(d1,session,1/60) end
+    local recovered=false
+    for i=spun+1,#calls.play do if calls.play[i].clip=="drive_recover" and calls.play[i].mode=="once" then recovered=true end end
+    assert(recovered,"the spin ends with the recover one-shot")
 
     -- The opt-in development review holds one clip; race events cannot replace it.
     local build=require "game.core.build_info"

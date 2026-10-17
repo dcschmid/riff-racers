@@ -26,6 +26,7 @@
   },
   "initial_unlocks": {
     "driver": [
+      "driver_01",
       "mika_blaze",
       "kira_volt",
       "jax_riot",

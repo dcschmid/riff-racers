@@ -124,4 +124,45 @@ assert(c=="drive_idle","missing physics context is not an airborne or landing ev
 s=motion.new()
 c=motion.step(s,DT,0,0,{phase="countdown",grounded=false,boosted=true})
 assert(c=="drive_idle","drivers without optional clips retain the established contract")
-print("DRIVER MOTION PASS: steering, one-shots, hits, results, optional start/boost/airborne/landing")
+
+-- Hard steering and spin-outs are optional clips: only drivers that ship them in motion_clips use them.
+local rich={left_hard="drive_left_hard",right_hard="drive_right_hard",spin="drive_spin",recover="drive_recover"}
+local function lap(state,seconds,steer,context)
+    local clip_,restarts_,t_=state.clip,0,0
+    while t_<seconds do
+        local c_,r_=motion.step(state,DT,12,steer,context);clip_=c_
+        if r_ then restarts_=restarts_+1 end
+        t_=t_+DT
+    end
+    return clip_,restarts_
+end
+s=motion.new(rich)
+clip=lap(s,.6,.6);assert(clip=="drive_left","moderate input is the normal steering pose: "..clip)
+clip=lap(s,.6,.9);assert(clip=="drive_left_hard","full lock enters the hard pose: "..clip)
+clip,restarts=lap(s,.6,.65);assert(clip=="drive_left_hard" and restarts==0,"hysteresis keeps the hard pose between the limits")
+clip=lap(s,.6,.4);assert(clip=="drive_left","below the hard limit the normal pose returns: "..clip)
+clip=lap(s,.6,.05);assert(clip=="drive_idle")
+clip=lap(s,.6,-.9);assert(clip=="drive_right_hard","negative full lock is the right hard pose")
+s=motion.new(rich)
+clip=lap(s,.6,.6,{drifting=true});assert(clip=="drive_left_hard","a drift at half lock already uses the hard pose")
+clip=lap(s,.6,.6,{drifting=false});assert(clip=="drive_left_hard","between the limits the hard pose is kept after the drift ends")
+clip=lap(s,.6,.5,{drifting=false});assert(clip=="drive_left","drift over and below the hard limit: back to the normal pose")
+s=motion.new()
+clip=lap(s,.6,.95);assert(clip=="drive_left","drivers without hard clips keep the plain steering pose")
+-- a heavy impact is a spin-out, then the recover one-shot, then the steady clip; a medium impact stays a hit
+s=motion.new(rich);lap(s,.2,0)
+motion.wall_contact(s,6.0);c,r=motion.step(s,DT,12,0);assert(c=="drive_hit" and r,"a medium impact is still a hit")
+s=motion.new(rich);lap(s,.2,0)
+motion.wall_contact(s,9.0);c,r=motion.step(s,DT,12,0);assert(c=="drive_spin" and r,"a heavy impact starts the spin")
+c,r=motion.step(s,DT,12,0);assert(c=="drive_spin" and not r,"the spin loop is not restarted every frame")
+motion.wall_contact(s,6.0);c,r=motion.step(s,DT,12,0);assert(c=="drive_spin" and not r,"a hit cannot interrupt a spin")
+local entered_recover
+t=0;while t<motion.SPIN_TIME+.1 do c,r=motion.step(s,DT,12,0);if c=="drive_recover" and r then entered_recover=true end;t=t+DT end
+assert(entered_recover,"the spin ends with the recover one-shot")
+t=0;while t<1.2 do c=motion.step(s,DT,12,0);t=t+DT end
+assert(c=="drive_idle","after recovering the steady clip resumes: "..c)
+s=motion.new(rich);lap(s,.2,0)
+motion.kart_collision(s,9.0);c=motion.step(s,DT,12,0);assert(c=="drive_spin","a heavy kart collision also spins the driver")
+s=motion.new(extra);lap(s,.2,0)
+motion.wall_contact(s,12.0);c=motion.step(s,DT,12,0);assert(c=="drive_hit","drivers without a spin clip get a hit at any impact")
+print("DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing")

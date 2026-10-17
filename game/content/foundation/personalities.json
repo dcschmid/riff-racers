@@ -238,5 +238,24 @@
         "shortcut_affinity": 0.38
       }
     }
+  },
+  "driver_01": {
+    "aggression": 0.7,
+    "shortcut_usage": 0.85,
+    "drift_skill": 0.8,
+    "consistency": 0.78,
+    "mistake_rate": 0.07,
+    "archetype": "wild",
+    "raw_skill": 0.96,
+    "defensive_skill": 0.76,
+    "overtaking_skill": 0.94,
+    "braking_skill": 0.93,
+    "cornering_skill": 0.94,
+    "risk_tolerance": 0.9,
+    "jump_confidence": 0.98,
+    "mistake_resistance": 0.76,
+    "recovery_skill": 0.95,
+    "shortcut_affinity": 0.85,
+    "reaction_time": 0.9
   }
 }

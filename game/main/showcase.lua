@@ -14,6 +14,8 @@ local VIEWS={
     {offset={-5,3.5,-14},target={0,8,40},fov=70},        -- 10 hero review: wide low three-quarter from behind
     {offset={0,75,-30},target={0,0,30},fov=55},          -- 11 landmark review: high and close above the road ahead (large structures from above)
     {offset={1.5,2.6,-4},target={-13,1.4,-3.5},fov=62}, -- 12 pit review: from the middle of a pit lane across the apron into the service bays on its left (start the kart on the lane)
+    {offset={0,1.3,1.55},target={0,1.255,-.1},fov=15},   -- 13 driver face close-up, straight on (likeness review)
+    {offset={-.85,1.31,1.3},target={0,1.255,-.1},fov=15}, -- 14 driver face close-up, three-quarter (likeness review)
 }
 function M.new()
     local index=tonumber(require("game.core.build_info").dev_config("racing.showcase","0")) or 0

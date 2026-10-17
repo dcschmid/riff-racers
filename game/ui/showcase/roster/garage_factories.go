@@ -11,5 +11,6 @@ components { id: "garage_driver_nova_pulse" component: "/game/ui/showcase/roster
 components { id: "garage_driver_miles_groove" component: "/game/ui/showcase/roster/driver_miles_groove.factory" }
 components { id: "garage_driver_ella_rune" component: "/game/ui/showcase/roster/driver_ella_rune.factory" }
 components { id: "garage_driver_mika_blaze" component: "/game/ui/showcase/roster/driver_mika_blaze.factory" }
+components { id: "garage_driver_driver_01" component: "/game/ui/showcase/roster/driver_driver_01.factory" }
 components { id: "garage_wheel_factory" component: "/game/ui/showcase/roster/wheel_factory.factory" }
 components { id: "garage_wheel_riff_runner" component: "/game/ui/showcase/roster/wheel_riff_runner.factory" }
