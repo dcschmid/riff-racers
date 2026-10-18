@@ -3,6 +3,8 @@
 The Garage is a live 3D workshop and deterministic collection hub. Four top tabs
 lead to eight content slots. The catalog currently contains **34 earned rewards**,
 six defaults, six existing drivers and five existing karts: **51 collection entries**.
+(Since 2026-10-17 the driver list is the twelve official drivers in roster order, see [roster.md](roster.md); totals are
+derived from the definitions.)
 A fresh profile owns 17 entries. Existing demo roster ownership is preserved.
 
 ## Delivery record

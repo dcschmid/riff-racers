@@ -131,7 +131,7 @@ check(base.music.bpm==148 and #base.music.sections==2 and base.audio.bank=='x','
 check(overlay.apply(base,nil)==base,'no overlay returns the world itself')
 
 -- Route AI traits: explicit ai_trait, legacy ids keep theirs, no track keeps the old table.
-local entries_list={{driver='kira_volt'},{driver='jax_riot'}}
+local entries_list={{driver='zoe_volt'},{driver='kira_pulse'}}
 local cfg=quality.config(world.ai,difficulty.get('headliner'),entries_list,1,{shortcuts={{id='pit_dive',ai_trait='aggression'},{id='backstage_cut'},{id='unknown'}}})
 local p=cfg.personalities[2]
 check(p.routes.pit_dive and p.routes.backstage_cut and p.routes.unknown==nil,'routes without a trait are not offered to the AI')

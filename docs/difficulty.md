@@ -31,8 +31,8 @@ The total grid is the same in Solo and co-op, capped by authored safe spawn capa
 Co-op replaces two entrant slots with humans. AI roster order varies with the race
 seed while human slots remain stable. Retry preserves the seed for reproducibility;
 a new launch can choose another seed. The full grid uses twelve distinct driving
-profiles from `racers.json.race_entries`, with six existing character identities
-and a second style variant for each. Legacy five-kart calibration probes still use
+profiles from `racers.json.race_entries`: one per official driver ([roster.md](roster.md)),
+each on the calibrated placeholder kart of its slot. Legacy five-kart calibration probes still use
 `entries`; they do not configure production difficulty races.
 
 Validation checks capability bounds and legacy-count consistency. Use

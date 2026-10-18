@@ -4,7 +4,11 @@ local query=require "game.core.track.query"
 local events=require "game.core.audio.events"
 local difficulty=require "game.core.race.difficulty"
 local M={}
-local NAMES={"KIRA VOLT","MAX RIVET","NOVA SLAG","DEX CHORD","LUNA FUZZ","ROOK BASS","ECHO FORGE","JUNO GRIT","AXL REVERB","VEX TEMPO","SOL DRIVE","ZED FLUX"}
+local definitions=require "game.core.racers.definitions"
+local function name(i)
+    local id=definitions.order[i]
+    return id and definitions.data.drivers[id].display_name:upper() or ("RIVAL "..i)
+end
 local function ring(laps)
     local points={}
     for i=0,23 do   -- 24 nodes on a 300 x 200 loop; node 1 sits at (0,200) heading +x
@@ -40,7 +44,7 @@ function M.session(opts)
     for i=1,n do
         s.race.drivers[i]=M.driver(i)
         s.karts[i]=M.kart()
-        s.entries[i]={display_name=NAMES[i] or ("RIVAL "..i)}
+        s.entries[i]={display_name=name(i)}
         s.scoring[i]={total=0,multiplier=1}
         s.routes[i]={}
         s.feedbacks[i]={text="",time=0}

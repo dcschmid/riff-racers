@@ -22,6 +22,8 @@ local ok,err=pcall(function()
     package.loaded["game.core.racers.view"]=nil
     local definitions=require "game.core.racers.definitions"
     local events=require "game.core.audio.events"
+    -- Official drivers without their own model show a placeholder figure; pick a driver by the clips of the figure it shows.
+    local function showing(asset) for _,id in ipairs(definitions.order) do if definitions.driver(id).asset_id==asset then return id end end end
     local view=require "game.core.racers.view"
     local entry=definitions.data.entries[1]
     local driver=definitions.resolve(entry)
@@ -93,7 +95,7 @@ local ok,err=pcall(function()
     step(2);events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=7});step(1)
     assert(calls.play[#calls.play].clip=="drive_hit","a restarted race listens on its new bus")
 
-    local kira=view.new({1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1)
+    local kira=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1)
     session.race.phase="countdown";session.karts[1].grounded=true;session.karts[1].boost_time=0
     view.step(kira,session,1/60)
     assert(calls.play[#calls.play].clip=="start_anticipation" and calls.play[#calls.play].mode=="loop")
@@ -108,8 +110,8 @@ local ok,err=pcall(function()
     session.race.phase="countdown";view.step(kira,session,1/60)
     assert(calls.play[#calls.play].clip=="start_anticipation","restart preserves the driver's optional clips")
 
-    -- Driver 01 ships hard-steering, spin-out and recover clips; they follow the same race signals as every other clip.
-    local d1=view.new({1,1,1,1},{{driver="driver_01",kart="riff_runner"}},nil,1)
+    -- The Driver 01 figure ships hard-steering, spin-out and recover clips; they follow the same race signals as every other clip.
+    local d1=view.new({1,1,1,1},{{driver=showing("driver_01"),kart="riff_runner"}},nil,1)
     session.race.phase="racing";session.race.drivers[1].finished=false
     local k=session.karts[1];k.grounded=true;k.boost_time=0;k.visual_steer=.95;k.drifting=false
     for _=1,60 do view.step(d1,session,1/60) end
@@ -132,7 +134,7 @@ local ok,err=pcall(function()
     local config=build.dev_config
     local review_ok,review_error=pcall(function()
         build.dev_config=function(key,default) return key=="racing.review_clip" and "victory" or default end
-        local review=view.new({1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1)
+        local review=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1)
         local before_review=#calls.play
         view.step(review,session,1/60);view.step(review,session,1/60)
         assert(#calls.play==before_review+1 and calls.play[#calls.play].clip=="victory","review clip plays once")
@@ -142,12 +144,12 @@ local ok,err=pcall(function()
             if key=="racing.review_loop" then return "1" end
             return default
         end
-        local loop_review=view.new({1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1)
+        local loop_review=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1)
         view.step(loop_review,session,1/60)
         assert(calls.play[#calls.play].clip=="drive_land" and calls.play[#calls.play].mode=="loop","opt-in review repeats short reactions")
         assert(kira.entries[1].review_clip==nil,"ordinary races have no review override")
         build.dev_config=function(key,default) return key=="racing.review_clip" and "missing_clip" or default end
-        assert(not pcall(view.new,{1,1,1,1},{{driver="kira_volt",kart="riff_runner"}},nil,1),"unknown review clips fail before playback")
+        assert(not pcall(view.new,{1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1),"unknown review clips fail before playback")
     end)
     build.dev_config=config
     assert(review_ok,review_error)

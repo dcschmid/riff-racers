@@ -39,7 +39,7 @@ do
     for i,entry in ipairs(plain.entries) do
         for _,other in ipairs({a,b}) do
             local e=other.entries[i]
-            check(e.driver==entry.driver and e.kart==entry.kart and e.grid_slot==entry.grid_slot and e.personality_variant==entry.personality_variant,
+            check(e.driver==entry.driver and e.kart==entry.kart and e.grid_slot==entry.grid_slot,
                 "the roster and the grid do not depend on the weather seed")
         end
     end
@@ -55,7 +55,8 @@ do
         for _,other in ipairs({a,b}) do
             local o=other.karts[i]
             check(k.x==o.x and k.z==o.z and k.yaw==o.yaw and k.speed==o.speed and k.vx==o.vx and k.vz==o.vz,"a clear race is the same race under any weather seed")
-            check(plain.ai[i].random==other.ai[i].random,"AI random streams are consumed identically (the weather rolls none)")
+            local ps,os=plain.ai[i].random.state,other.ai[i].random.state       -- a SplitMix64 stream is a table: identical state = identical consumption
+            check(ps[1]==os[1] and ps[2]==os[2] and ps[3]==os[3] and ps[4]==os[4],"AI random streams are consumed identically (the weather rolls none)")
             check(plain.ai[i].mistake==other.ai[i].mistake and (plain.ai[i].stats.mistakes or 0)==(other.ai[i].stats.mistakes or 0),"AI mistakes do not depend on the weather seed")
         end
     end

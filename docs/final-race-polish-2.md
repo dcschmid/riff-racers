@@ -1,5 +1,11 @@
 # Final race polish, second pass — 16 October 2026
 
+> **Update 2026-10-17/18:** the kart and shortcut findings of this report were taken further in [competitive-calibration.md](competitive-calibration.md): the AI
+> now drifts on any sustained bend (two tracks had no authored hint), takes safe shortcuts as a rational choice, performs like the starter kart whatever kart it
+> is shown on (`kart_speed_share` stays 1.0 and is no longer a lever for production fields), uses SplitMix64 streams keyed by driver identity, and the
+> difficulty ladder was recalibrated against a reference driver. The numbers below describe the state of 16 October.
+
+
 This is the report of the second balancing pass over the competitive AI. It follows [final-race-polish.md](final-race-polish.md)
 (15 October), which fixed the format, replaced the repeated roster with twelve distinct profiles and recorded the first native
 matrix. This pass measured that result again, found that **kart top speed, not the driver, decided the field**, and tuned the

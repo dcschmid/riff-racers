@@ -25,6 +25,26 @@ function M.prepare(track)
         elseif math.abs(d.curvature)<.004 then amount=0 end
         d.lane=amount*sign
     end
+    -- Drift opportunity: an authored hint, or any sustained bend inside the band the controller drifts in. A human drifts wherever the road
+    -- bends; the hint exists only on the tracks that were drawn with it (two of the five have none), so it grants a drift, it does not gate one.
+    local start=1
+    for i,d in ipairs(data) do if not (math.abs(d.curvature)>=C.drift_curve_min and math.abs(d.curvature)<=C.drift_curve_max) then start=i;break end end
+    local run,length,runs={},0,0
+    for step=1,n+1 do
+        local i=(start+step-2)%n+1
+        local d,p=data[i],nodes[i]
+        local inside=step<=n and math.abs(d.curvature)>=C.drift_curve_min and math.abs(d.curvature)<=C.drift_curve_max and (p.speed or 99)>=18
+        if inside then run[#run+1]=d;length=length+p.length
+        else
+            if length>=C.drift_run_min then runs=runs+1 end
+            for _,r in ipairs(run) do
+                r.drift=r.drift or length>=C.drift_run_min
+                if length>=C.drift_run_min then r.run=runs end        -- one id per bend: a driver decides once, when it reaches the bend
+            end
+            run,length={},0
+        end
+    end
+    for i,d in ipairs(data) do d.drift=d.drift or nodes[i].drift==true end
     track.ai_path=data
 end
 function M.advance(track,index,u,meters)

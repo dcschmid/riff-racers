@@ -174,10 +174,14 @@ time and best lap. F1 retains the original geometry/velocity debugging.
 
 ## Asset and performance decisions
 
-Original source ZIPs are immutable and hashed. Blender extracts into temporary
-storage, normalizes/bakes/joins and exports processed GLBs. Material `Surface` and
-vertex attribute `color` are explicit import contracts. Source textures are baked;
-no texture samplers, PBR middleware or shader dependencies are needed for this slice.
+Original source ZIPs are immutable and hashed. The existing starter-pack importer
+extracts into temporary storage and explicitly converts its legacy palette.
+New/reference-based assets follow [3d-asset-pipeline.md](3d-asset-pipeline.md):
+`riff-racers-3d → blender-director → selected specialists → live Blender MCP`,
+direct modeling with iterative reference correction, then QA and Defold 1.14.0.
+`Surface` / `COLOR_0` mapped to shader `color` are current import bindings, not
+permission to bake arbitrary authored textures away. New runtime materials or
+textures require explicit integration; see [3d-asset-standard.md](3d-asset-standard.md).
 
 The environment is one static model; five karts are separate small models. Static
 road/wall boxes support raycasts and collision; props have no dynamic physics.

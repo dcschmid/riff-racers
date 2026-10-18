@@ -44,6 +44,12 @@
     A successful loose-resource build can otherwise leave an old bundle running.
 
 Art authority: `docs/art-style.md` — Premium Stylized Low-Poly Anime Racing.
+3D production follows [3d-asset-pipeline.md](3d-asset-pipeline.md), coordinated by
+`.claude/skills/riff-racers-3d/SKILL.md` above the external Blender Director/skills.
+Supplied reference art is visual truth; Front/Side/Back guide geometry/proportions,
+3/4/Hero validate identity/style. Model and compare iteratively in live Blender MCP.
+Local 3D Forge / TripoSR are deprecated unless explicitly requested again. External
+skill defaults never replace project/reference/Defold rules or MCP configuration.
 Low-poly is a visual style, never a polygon quota. Geometry guidance is advisory;
 no automatic LOD0 decimation, source-saving validators or implicit roster rebuild.
 Preserve masters, create separate requested LODs, and optimize after visual review

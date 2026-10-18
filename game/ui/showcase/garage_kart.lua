@@ -3,6 +3,7 @@ local pose=require "game.ui.showcase.pose"
 local motion=require "game.ui.common.motion"
 local effects=require "game.core.feedback.effects"
 local roster=require "game.content.racers"
+local definitions=require "game.core.racers.definitions"
 local garage=require "game.core.progression.garage"
 local bridge=require "game.core.session"
 local M={}
@@ -11,8 +12,8 @@ local function spawn(kind,id) return factory.create("/stage_controller#garage_".
 function M.new(blend) return {blend=blend,paint={1,1,1,0},wheel={1,1,1,0},rotation=0,clock=0} end
 local function replace(self,pv)
     if self.root then go.delete(self.root,true) end
-    local kart,driver=roster.karts[pv.kart],roster.drivers[pv.driver]
-    self.root=spawn("kart",pv.kart);self.driver=spawn("driver",pv.driver)
+    local kart,driver=roster.karts[pv.kart],definitions.driver(pv.driver)
+    self.root=spawn("kart",pv.kart);self.driver=spawn("driver",driver.asset_id)
     go.set_parent(self.driver,self.root,false)
     go.set_position(vmath.vector3(kart.seat[1],kart.seat[2]-.28,kart.seat[3]),self.driver)
     if driver.animated then model.play_anim(url(self.driver),"garage_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3}) end

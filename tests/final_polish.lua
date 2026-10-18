@@ -22,14 +22,23 @@ for i,d in ipairs(difficulty.data) do
         styles[p.identity]=p
         check(p.braking<=1 and p.cornering<=1 and p.throttle<=1,"skill cannot exceed shared capabilities")
     end
-    check(styles['jax_riot:default'].aggression>styles['ella_rune:default'].aggression,"aggression order survives difficulty")
-    check(styles['ella_rune:default'].defending>styles['mika_blaze:late_attacker'].defending,"defense style survives difficulty")
-    check(styles['ella_rune:steady_climber'].consistency>styles['mika_blaze:late_attacker'].consistency,"consistency survives difficulty")
-    check(styles['kira_volt:route_specialist'].routes.backstage_cut>styles['ella_rune:default'].routes.backstage_cut,"route preference survives difficulty")
-    check(styles['driver_01:default'].jump_skill>styles['ella_rune:steady_climber'].jump_skill,"jump preference survives difficulty")
+    -- Difficulty raises skill; it never erases who a driver is (the pairs are the ones the calibration brief names).
+    check(styles['mika_blaze'].aggression>styles['kira_pulse'].aggression,"Mika stays bolder than Kira")
+    check(styles['kira_pulse'].precision>=styles['jax_monroe'].precision and styles['kira_pulse'].consistency>styles['jax_monroe'].consistency,"Kira stays more precise than Jax")
+    check(styles['tex_rivers'].defending>styles['rhythm_kaur'].defending and styles['tex_rivers'].stubborn>styles['rhythm_kaur'].stubborn,"Tex stays the harder driver to pass")
+    check(styles['jax_monroe'].risk>styles['sage_chen'].risk and styles['jax_monroe'].jump_skill>styles['sage_chen'].jump_skill,"Jax stays the bigger risk-taker")
+    check(styles['jax_monroe'].routes.backstage_cut>styles['sage_chen'].routes.backstage_cut,"route preference survives difficulty")
+    check(styles['imani_reed'].closer>styles['mika_blaze'].closer and styles['imani_reed'].composure>styles['jax_monroe'].composure,"Imani stays the composed closer")
+    check(styles['sage_chen'].patience>styles['zoe_volt'].patience,"Sage stays the more patient driver")
+    check(styles['valen_koa'].grit>styles['nia_solara'].grit and styles['valen_koa'].recovery>=styles['jax_monroe'].recovery,"Valen stays the persistent one")
+    check(styles['zoe_volt'].boost_skill>=styles['tex_rivers'].boost_skill,"Zoe stays the sharper boost user")
+    check(styles['nia_solara'].drift_exec>styles['rhythm_kaur'].drift_exec,"Nia stays the smoother drifter")
 end
-local changed=participants.entries(12,{{driver_id='ella_rune',kart_id='ironclad'}},731)
-check(changed[1].driver=='ella_rune' and not changed[1].personality_variant,"human selection retains its own personality")
+local changed=participants.entries(12,{{driver_id='rhythm_kaur',kart_id='ironclad'}},731)
+check(changed[1].driver=='rhythm_kaur' and changed[1].kart=='ironclad',"human selection retains its own driver and kart")
+local copies=0;for _,e in ipairs(changed) do if e.driver=='rhythm_kaur' then copies=copies+1 end end
+check(copies==1 and #changed==12,"a chosen driver is not spawned a second time as AI")
+check(quality.config(world.ai,difficulty.data[1],changed,731).personalities[1].identity=='rhythm_kaur',"the chosen driver keeps their own AI profile")
 -- A clear destination does not make a lane change through an overlapping kart fair.
 local track=fixtures.loop();query.prepare(track);path.prepare(track)
 track.points[1].x,track.points[1].z,track.points[1].dx,track.points[1].dz,track.points[1].yaw=0,0,0,50,0

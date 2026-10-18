@@ -4,8 +4,10 @@ One shared, loopback-only [defold-mcp](https://github.com/Fulviuus/defold-mcp) s
 and Codex the real Defold 1.14.0 toolchain for this project: project/resource introspection, the
 version-matched API reference, `bob` builds with structured errors, running the game, runtime logs,
 engine state, hot reload and profiler toggles. It **augments** normal file editing and the existing
-`./tools/defold` wrapper; it does not replace either. Agent rules live in `AGENTS.md` (the one
-instruction file both agents read).
+`./tools/defold` wrapper; it does not replace either. Shared agent rules live in
+`AGENTS.md`; `CLAUDE.md` imports them and points to the
+[3D pipeline](3d-asset-pipeline.md). Installed Blender skills do not change this
+server, the engine pin or client configuration.
 
 | | |
 |---|---|

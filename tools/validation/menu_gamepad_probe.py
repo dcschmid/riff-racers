@@ -89,8 +89,8 @@ try:
     button(304,'pad_confirm');time.sleep(.4)
     assert 'SHELL_GARAGE_EQUIP' not in run.log.read_text(),'a locked reward must not equip from the controller'
     button(311,'pad_drift');run.wait('SHELL_GARAGE tab=driver')
-    press(3,1,32767,'pad_down');run.wait('SHELL_GARAGE tab=driver row=driver:ella_rune state=unlocked')
-    button(304,'pad_confirm');run.wait('SHELL_GARAGE_EQUIP driver:ella_rune')
+    press(3,1,32767,'pad_down');run.wait('SHELL_GARAGE tab=driver row=driver:kira_pulse state=unlocked')
+    button(304,'pad_confirm');run.wait('SHELL_GARAGE_EQUIP driver:kira_pulse')
     button(305,'pad_back');run.wait('SHELL_STATE MAIN_MENU')
     # Disconnect during a held stick: focus must stop repeating.
     pad.event(3,1,32767);run.wait('SHELL_FOCUS MAIN_MENU 2');pad.close()

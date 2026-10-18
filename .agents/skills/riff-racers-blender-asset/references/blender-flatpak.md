@@ -18,27 +18,17 @@ flatpak run org.blender.Blender --version
 flatpak run org.blender.Blender
 ```
 
-## Background validation
+## Live modeling, inspection and export
 
-From the project root:
+Read `docs/blender-mcp.md` and `docs/3d-asset-pipeline.md`. Use the existing
+`blender` MCP: `get_addon_status → get_scene_info → execute_blender_code / look`.
+Model and validate against references in the live scene; export independent
+copies through MCP. Never write bpy code into temporary/repository scripts or
+launch ad-hoc headless validation/modeling/export probes.
 
-```bash
-flatpak run org.blender.Blender   assets/blender/metal/wall-of-sound.blend   --background   --python .agents/skills/riff-racers-blender-asset/scripts/validate_scene.py
-```
-
-## Background asset report
-
-```bash
-flatpak run org.blender.Blender   assets/blender/metal/wall-of-sound.blend   --background   --python .agents/skills/riff-racers-blender-asset/scripts/quick_asset_report.py
-```
-
-## Background GLB export
-
-Use an absolute host path for the output to avoid ambiguity:
-
-```bash
-flatpak run org.blender.Blender   assets/blender/metal/wall-of-sound.blend   --background   --python .agents/skills/riff-racers-blender-asset/scripts/export_glb.py   -- "$PWD/assets/processed/metal/wall-of-sound.glb"
-```
+The existing standalone `validate_scene.py`, `quick_asset_report.py` and
+`export_glb.py` are historical helpers, not a second production surface. The
+established `./tools/assets build` pipeline retains its headless rebuild exception.
 
 ## Filesystem
 

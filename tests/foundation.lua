@@ -27,11 +27,13 @@ check(low.profiles[1].tuning.acceleration==s.profiles[1].tuning.acceleration and
 check(low.ai_config.personalities[2].aggression<s.ai_config.personalities[2].aggression and low.ai_config.personalities[3].precision<s.ai_config.personalities[3].precision,"difficulty changes racecraft parameters")
 local traits={}
 for _,v in ipairs(s.ai_config.personalities) do traits[v.driver]=v end
-check(traits.jax_riot.aggression>traits.miles_groove.aggression and traits.nova_pulse.consistency>traits.jax_riot.consistency,"distinct driver personalities survive seeded grid")
--- Any driver that appears twice in the field shows its second car as "<name> #2" (which driver repeats depends on the roster).
-local duplicate,repeats=true,0
-for _,e in ipairs(s.entries) do if e.duplicate==2 then repeats=repeats+1;duplicate=duplicate and e.display_name==e.driver_name.." #2" end end
-check(duplicate and repeats>0,"duplicate display")
+check(traits.mika_blaze.aggression>traits.kira_pulse.aggression and traits.kira_pulse.consistency>traits.jax_monroe.consistency,"distinct driver personalities survive seeded grid")
+-- Every official driver races exactly once and is shown by their display name (no "#2" copies).
+local names={}
+for _,e in ipairs(s.entries) do
+    check(not names[e.driver],"a driver appears once in the field");names[e.driver]=true
+    check(e.display_name==e.driver_name and not e.display_name:find("#",1,true),"plain display name")
+end
 local restricted={spawns=track.spawns,max_grid_size=6}
 check(difficulty.grid(restricted,"legendary_set")==6,"safe grid cap")
 low.race.phase="racing"
@@ -73,7 +75,7 @@ local rows=standings.snapshot(s,true)
 check(#rows==12 and rows[2].status=="dnf" and rows[2].total_time==nil,"honest DNF table")
 check(rows[1].championship_points==15 and rows[2].championship_points==0,"finished-only championship points")
 check(standings.time(144.811)=="2:24.811","millisecond formatting")
-local launch={race_id="fixture_1",track_id="iron_chorus",world_id="metal",driver_id="kira_volt",kart_id="riff_runner"}
+local launch={race_id="fixture_1",track_id="iron_chorus",world_id="metal",driver_id="mika_blaze",kart_id="riff_runner"}
 local result=complete.result(s,launch,p)
 check(result.race_score==result.position_reward+result.riff_score+result.bonus_score,"separate score components")
 check(result.position_reward==1000 and result.rating and result.progression_earned>0,"result foundation")

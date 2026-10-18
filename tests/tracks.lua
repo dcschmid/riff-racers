@@ -112,7 +112,7 @@ for cid,cup in pairs(cups) do
     check(#cup.races==#content.for_world(cup.world_id),cid..': the cup lists every track of its world')
     for i,rid in ipairs(cup.races) do
         check(content.track(rid)~=nil,cid..': cup race '..rid..' is a registered track')
-        check(championship.add(c,{race_id=cid..'_'..i,track_id=rid,standings={{entrant_id=1,driver_id='kira_volt',status='finished',position=1,championship_points=25}}}),cid..': cup accepts '..rid)
+        check(championship.add(c,{race_id=cid..'_'..i,track_id=rid,standings={{entrant_id=1,driver_id='mika_blaze',status='finished',position=1,championship_points=25}}}),cid..': cup accepts '..rid)
     end
 end
 print(string.format('TRACKS PASS: %d registry-wide gate, grid, AI field, route, recovery and pace assertions over %d tracks',checks,#content.tracks))

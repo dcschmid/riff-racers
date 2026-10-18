@@ -6,6 +6,13 @@ reports, Blender recipes, agent prompts and benchmark documents. Technical deliv
 is described in [3d-asset-standard.md](3d-asset-standard.md); the complete gate audit
 is in [art-direction-migration.md](art-direction-migration.md).
 
+The binding reference-led production process is
+[3d-asset-pipeline.md](3d-asset-pipeline.md), coordinated by `riff-racers-3d` above
+the installed Blender specialists. Supplied reference designs define visual
+identity within this project direction; generic style skills must not reinterpret
+them. Front/Side/Back guide geometry/proportions; 3/4/Hero validate visual/style
+fidelity through repeated comparison and correction in live Blender MCP.
+
 **Low-poly is a deliberate visual style, NOT an aggressive polygon-reduction target.**
 
 Riff Racers should look polished, colorful, charming, energetic and intentionally
@@ -24,6 +31,9 @@ boost elements, signs, barriers, grandstands, landmarks, garage spaces, co-op
 lobbies, menus/world presentation, particles, VFX, lighting, materials and decals.
 Music worlds have distinct themes within this shared visual language. Global
 Riff Racers branding remains genre-neutral; Metal imagery belongs to its world.
+Rock, Punk, Country, Pop, Electronic, Hip-Hop, Funk, Soul and future genres can
+have their own worlds. Shared DNA is stylized, music-driven, energetic arcade
+racing, low-poly, strong silhouettes, high readability and distinctive worlds.
 This migration changes art and production rules, not race rules or unrelated UX.
 
 ## Drivers
@@ -148,8 +158,9 @@ foundations. No complex Blender-only shader graph is required.
 
 Technology and numbers: [RENDERING_2_0.md](RENDERING_2_0.md). The art rule behind it: **the improvement comes from lighting,
 materials, atmosphere, depth, landmarks and controlled effects, not from polygon count.** Dark is never invisible; readability beats
-effects. Every track keeps the shared Riff Racers identity (chunky karts, bold colour blocks, vertex-colour materials, no textures,
-no photorealism) and differs only in its **look table** (`environment.look`), so the same renderer gives two clearly different worlds.
+effects. These two tracks keep the shared Riff Racers identity (chunky karts, bold colour blocks, vertex-colour materials,
+no photorealism); their current binding uses no textures. New textures require the explicit runtime integration in the asset standard.
+Their **look tables** (`environment.look`) let the same renderer give two clearly different worlds.
 
 | | Iron Chorus: metal festival | Razorline Riot: thrash / punk industrial night |
 |---|---|---|

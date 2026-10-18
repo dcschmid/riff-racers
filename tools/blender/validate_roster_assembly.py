@@ -42,7 +42,7 @@ def center(obj):
 
 def main():
     config=json.loads((ROOT/'game/content/racers.json').read_text())
-    drivers={key:meshes('drivers',key.replace('_','-')) for key in config['drivers']}
+    drivers={key:meshes('drivers',key.replace('_','-')) for key in config['driver_assets']}
     karts={key:meshes('karts',key.replace('_','-')) for key in config['karts']}
     wheel=meshes('karts','kart-wheel');report=[]
     for kid,kart in karts.items():

@@ -1,5 +1,11 @@
 # Driver 01 (roster id `driver_01`)
 
+> **Status (2026-10-17, later):** the official twelve-driver roster ([roster.md](roster.md)) is fixed and does not contain
+> a driver named "Driver 01" or "Nova". `driver_01` is no longer a roster id or a grid slot (Mika Blaze is slot 01); the
+> figure, its rig and its 18 clips are unchanged and live on as the `driver_01` entry of `driver_assets`, one of the
+> placeholder figures. Which official driver it becomes is open: set that driver's `driver_asset`. The "Decisions" below
+> describe the state before the roster was fixed.
+
 First driver of the final 12-driver roster. The production master is
 `assets/blender/drivers/driver-01.blend`; the game mesh is `assets/processed/drivers/driver-01.glb`;
 its 18 baked clips live in `assets/processed/drivers/driver-01-animations/`. Every modelling, rigging,

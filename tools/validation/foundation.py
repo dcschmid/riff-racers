@@ -24,7 +24,7 @@ def validate(root):
         if 'coop_ai_count' in mode:need(type(mode['coop_ai_count']) is int and mode['coop_ai_count']==mode.get('racer_count',0)-2,'invalid co-op AI count')
         need(mode.get('character') in ('FORGIVING','CASUAL','RECOMMENDED','SHARP','RELENTLESS'),'difficulty needs character')
         capabilities=mode.get('ai',{})
-        normalized=('corner_execution','braking_execution','throttle_execution','overtaking','defending','shortcut_competence','jump_competence','line_accuracy','risk_tolerance','recovery_skill','boost_timing','mistake_severity')
+        normalized=('corner_execution','braking_execution','throttle_execution','overtaking','defending','shortcut_competence','jump_competence','line_accuracy','risk_tolerance','recovery_skill','boost_timing','mistake_severity','drift_execution')
         for key in normalized:need(number(capabilities.get(key),0,1),'invalid difficulty AI capability '+key)
         for key,bounds in {'following_distance':(1.7,12),'decision_hz':(4,15),'mistakes_per_minute':(.01,5),'reaction_delay':(.05,1)}.items():need(number(capabilities.get(key),*bounds),'invalid difficulty AI parameter '+key)
         need(bool(mode.get('name')) and bool(mode.get('description')),'difficulty needs display text')
@@ -84,22 +84,37 @@ def validate(root):
         if slot.get('default'):need(all(bool(slot['default'].get(k)) for k in ('name','blurb','effect')),'Garage default needs presentation copy')
     need(all(r['type'] in slot_ids for r in data['rewards']),'reward without Garage slot')
     roster=json.loads((root/'game/content/racers.json').read_text())
-    traits=('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time')
+    traits=('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time','composure','patience','grit','closer','stubborn','boost_sense')
+    drivers=roster['drivers'];field=max(m['racer_count'] for m in modes)
+    # Official roster (docs/roster.md): permanent ids, stable slots 1..N, one driver per grid slot; assets are optional references.
+    need(len(drivers)==field,'the roster needs exactly one driver per grid slot')
+    need(sorted(d.get('roster_index') if type(d.get('roster_index')) is int else 0 for d in drivers.values())==list(range(1,len(drivers)+1)),'roster slots must be 1..N without gaps or repeats')
+    names=[d.get('display_name') for d in drivers.values()]
+    need(len(set(names))==len(names) and all(isinstance(n,str) and n and n==n.strip() for n in names),'driver display names must be unique and clean')
+    for id,d in drivers.items():
+        need(bool(re.fullmatch('[a-z][a-z0-9_]*',id)) and d.get('id')==id,'invalid driver id '+id)
+        need(isinstance(d.get('available'),bool),'driver '+id+' needs available true/false')
+        need(set(d)<={'id','roster_index','display_name','available','driver_asset','kart_asset','portrait_asset'},'unknown field on driver '+id+' (add it to this list and docs/roster.md first)')
+        need(d.get('driver_asset') is None or d['driver_asset'] in roster['driver_assets'],'driver '+id+' references an unknown driver asset')
+        need(d.get('kart_asset') is None or d['kart_asset'] in roster['karts'],'driver '+id+' references an unknown kart asset')
+        need(d.get('portrait_asset') is None or isinstance(d['portrait_asset'],str),'driver '+id+' has an invalid portrait asset')
+    pool=roster.get('placeholders',{}).get('driver_assets',[])
+    need(bool(pool) and all(a in roster['driver_assets'] for a in pool),'invalid placeholder driver pool')
     for id,p in data['personalities'].items():
-        need(id in roster['drivers'],'unknown AI personality driver')
-        for profile in [p,*p.get('variants',{}).values()]:
-            for key in traits:need(number(profile.get(key),0,1),'invalid personality '+key)
-            need(bool(profile.get('archetype')),'personality needs an archetype')
-    need(set(roster['drivers'])<=set(data['personalities']),'missing driver AI personality')
+        need(id in drivers,'unknown AI personality driver')
+        for key in traits:need(number(p.get(key),-1 if key=='closer' else 0,1),'invalid personality '+key)        # closer: -1 opener .. 0 .. 1 closer
+        need(bool(p.get('archetype')),'personality needs an archetype')
+    need(set(drivers)==set(data['personalities']),'every driver needs exactly one AI personality')
     race_entries=roster.get('race_entries',[])
-    need(len(race_entries)==max(m['racer_count'] for m in modes),'competitive roster must fill the field')
-    identities=set()
+    need(len(race_entries)==field,'competitive roster must fill the field')
+    seen=set()
     for entry in race_entries:
-        driver=entry.get('driver');variant=entry.get('personality_variant')
-        need(driver in roster['drivers'] and entry.get('kart') in roster['karts'],'invalid competitive entry')
-        personality=data['personalities'].get(driver,{})
-        need(variant is None or variant in personality.get('variants',{}),'unknown personality variant')
-        identity=(driver,variant);need(identity not in identities,'duplicate competitive driving profile');identities.add(identity)
+        driver=entry.get('driver')
+        need(driver in drivers and entry.get('kart') in roster['karts'],'invalid competitive entry')
+        need(driver not in seen,'a driver appears twice in the competitive field');seen.add(driver)
+    starters=roster.get('entries',[])
+    need(len({e.get('driver') for e in starters})==len(starters) and all(e.get('driver') in drivers for e in starters),'starter entries need distinct roster drivers')
+    need(set(data['progression']['initial_unlocks']['driver'])==set(drivers),'every roster driver must be unlocked from the start')
     worlds={w['id'] for w in json.loads((root/'game/content/worlds.json').read_text())}
     by_id={t['id']:t for t in tracks}
     for id,cup in data.get('championships',{}).items():

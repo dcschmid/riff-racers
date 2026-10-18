@@ -43,6 +43,7 @@ function M.new(world,track,environment,options)
         lane_cooldowns={},hazard_hits={},claims={},zone={},chain={},zone_state={},fall={},offtrack={},
         feedback={text="",time=0}}
     session.entries=entries;session.difficulty=difficulty.get(options.difficulty);session.mode=options.mode or "solo"
+    session.seed=options.seed       -- the race seed: track, difficulty and seed identify (and reproduce) a race
     -- One weather for the whole race (options.weather asks for it; a race without it is dry and clear): the same state for the
     -- player, every AI driver and the visuals. Timeline = f(track profile, weather seed, laps); the difficulty plays no part.
     session.weather=options.weather and weather.new(track.id,{seed=options.weather.seed,race_seed=options.weather.race_seed or options.seed,laps=options.weather.laps or track.laps,
@@ -75,7 +76,7 @@ function M.new(world,track,environment,options)
         session.karts[i]=controller.new(query.spawn(track,spawn.node,spawn.lane))
         session.ai[i]=ai_driver.new(i)
         session.ai[i].weather=session.weather.gameplay        -- shared, read only: drivers see the road the karts feel
-        session.profiles[i]=definitions.profile(entries[i],tuning,world.handling)
+        session.profiles[i]=definitions.profile(entries[i],tuning,world.handling,not (humans or {{}})[i])        -- a human keeps the chosen kart; the AI performs like the starter kart
         session.pad_cooldowns[i],session.trigger_cooldowns[i]={},{}
         session.routes[i],session.zone_state[i]={},{}
         session.lane_cooldowns[i],session.hazard_hits[i]={},{}

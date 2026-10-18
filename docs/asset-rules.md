@@ -2,6 +2,9 @@
 
 The visual authority is [art-style.md](art-style.md); the non-destructive export
 contract is [3d-asset-standard.md](3d-asset-standard.md).
+Production follows [3d-asset-pipeline.md](3d-asset-pipeline.md), coordinated by
+`riff-racers-3d` above external Blender skills. Supplied references guide direct
+live Blender MCP modeling and iterative correction; target is Defold 1.14.0.
 
 1. Never edit or overwrite anything under `assets/source/`.
 2. Store original downloads unchanged. Extract into temporary storage or a separate

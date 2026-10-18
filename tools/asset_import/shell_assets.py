@@ -45,8 +45,9 @@ def artifacts(root=ROOT):
     roster=json.loads((root/'game/content/racers.json').read_text())
     garage='components { id: "stage" component: "/game/ui/showcase/stage.script" }\ncomponents { id: "spark_factory" component: "/game/core/feedback/spark.factory" }\n'
     variants=[]
-    for kind in ('kart','driver'):
-        for id,d in roster[kind+'s'].items():variants.append((kind+'_'+id,'/game/content/'+kind+'s/'+Path(d['model']).stem+'.model'))
+    # Drivers are previewed by their model asset (`driver_assets`), not by roster identity: several drivers may share a placeholder figure.
+    for kind,table in (('kart','karts'),('driver','driver_assets')):
+        for id,d in roster[table].items():variants.append((kind+'_'+id,'/game/content/'+kind+'s/'+Path(d['model']).stem+'.model'))
     variants.append(('wheel_factory','/game/content/wheels/kart-wheel.model'))
     for id,k in roster['karts'].items():
         if k.get('wheel_factory'):

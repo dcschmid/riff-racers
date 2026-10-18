@@ -1,7 +1,7 @@
 local roster=require "game.core.racers.roster"
 local M={}
 function M.entries(count,humans,seed)
-    local entries=roster.resolve(count)
+    local entries=roster.resolve(count,humans or {{}})      -- no list means one local player on the default driver
     if seed then
         local random=require "game.core.ai.random"
         local rng={random=random.seed(seed,0)}
@@ -19,10 +19,6 @@ function M.entries(count,humans,seed)
         for i,e in ipairs(entries) do e.entrant_id="entrant_"..i;e.grid_slot=slots[i] end
     end
     for i,e in ipairs(entries) do e.grid_slot=e.grid_slot or i end
-    for i,h in ipairs(humans or {}) do
-        if h.driver_id then entries[i].driver=h.driver_id;entries[i].personality_variant=nil end
-        if h.kart_id then entries[i].kart=h.kart_id end
-    end
     return entries
 end
 function M.bind(session,humans)

@@ -1,8 +1,9 @@
 # Current repository surface
 
-Start with [architecture.md](architecture.md), [art-style.md](art-style.md) and
+Start with [architecture.md](architecture.md), [art-style.md](art-style.md),
+[3d-asset-pipeline.md](3d-asset-pipeline.md) and
 [3d-asset-standard.md](3d-asset-standard.md). They own runtime architecture, visual
-direction and asset delivery. Dated visual-pass reports preserve measurements and
+direction, reference-based production and asset delivery. Dated visual-pass reports preserve measurements and
 decisions; their integration claims and old geometry quotas are historical.
 
 ## Game and content
@@ -17,8 +18,9 @@ decisions; their integration claims and old geometry quotas are historical.
   Ash, Machine Reign and Frostfire Run. `track_paths.py` resolves their JSON,
   generated Lua, collections, chunk models and GLBs. Edit track JSON/layout
   sources and rebuild geometry/collision together.
-- `game/content/racers.json` and `assets/presentation.json` register the shipping
-  five drivers, five kart bodies, shared wheel and ambient assets. Difficulty
+- `game/content/racers.json` and `assets/presentation.json` register the twelve
+  official drivers ([roster.md](roster.md); identities, with figures as `driver_assets`), five kart bodies, shared wheel
+  and ambient assets. Difficulty
   supports grids up to twelve racers. Mika/Pulsefire sources, clips, references
   and candidate resources remain development work; their presence does not mean
   they are registered in the shipping roster.
@@ -45,16 +47,18 @@ decisions; their integration claims and old geometry quotas are historical.
 - `tools/assets`, `tools/asset_import`, `tools/blender`, `tools/audio` and
   `tools/audio_pipeline` are the current generation/import lanes. Older guarded
   reconstruction recipes remain useful for the approved sources they authored;
-  they are not the art standard. The asset skill and `blender-run.sh` remain active.
+  they are not the art standard. The existing asset helper supports delivery below
+  the project coordinator. `blender-run.sh` remains an implementation detail of the
+  established `./tools/assets build` rebuild lane, not an ad hoc modeling or QA surface.
 
-Read-only Blender review writes scratch exports, reports and optional images under
-`build/evidence/art-quality/<category>/<asset>/`, leaving masters/runtime untouched:
-
-```sh
-.agents/skills/riff-racers-blender-asset/scripts/blender-run.sh --background \
-  --factory-startup --python-exit-code 1 --python tools/blender/validate_anime_assets.py -- \
-  metal/wall-of-sound drivers/kira-volt karts/riff-runner --render
-```
+For new Blender work or read-only asset review, load
+[`riff-racers-3d`](../.claude/skills/riff-racers-3d/SKILL.md), then use
+`blender-director` and the selected specialists through the existing live Blender
+MCP. Run `bpy` only through `execute_blender_code`; use `look` for reference
+comparisons. Keep masters/runtime untouched during review and write any requested
+scratch exports, reports or images under
+`build/evidence/art-quality/<category>/<asset>/`. Standalone headless validation
+recipes are historical; do not invoke them for new asset work.
 
 No active test/exporter enforces the retired driver 10k, kart 8k or wheel 1.2k
 triangle caps. Geometry counts are advisory. Mesh/material/rig/transform checks,

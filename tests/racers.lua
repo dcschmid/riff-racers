@@ -8,16 +8,20 @@ for _,entry in ipairs(definitions.data.entries) do
     for _,value in pairs(kart.handling) do assert(value>=.9 and value<=1.1) end
 end
 -- Every driver can use every kart; changing driver must never change handling.
+local combinations=0
 for driver in pairs(definitions.data.drivers) do
     for kart in pairs(definitions.data.karts) do
         local p=definitions.profile({driver=driver,kart=kart},tuning,world.handling)
-        local q=definitions.profile({driver='kira_volt',kart=kart},tuning,world.handling)
+        local q=definitions.profile({driver='mika_blaze',kart=kart},tuning,world.handling)
         for key,value in pairs(p.tuning) do assert(value==q.tuning[key]) end
         assert(p.weight==q.weight and p.handling.speed_multiplier==q.handling.speed_multiplier)
+        combinations=combinations+1
     end
 end
-local base=definitions.profile({driver='kira_volt',kart='riff_runner'},tuning,world.handling)
+local base=definitions.profile({driver='mika_blaze',kart='riff_runner'},tuning,world.handling)
 for key,value in pairs(tuning) do assert(base.tuning[key]==value) end
 assert(tuning.acceleration==17 and world.handling.speed_multiplier==1)
 assert(not pcall(definitions.resolve,{driver='missing',kart='riff_runner'}))
-print('RACERS PASS: five unique defaults, 25 free combinations, unchanged baseline, bounded profiles')
+-- Retired placeholder names are no longer drivers; their figures survive only as model assets.
+assert(not pcall(definitions.resolve,{driver='kira_volt',kart='riff_runner'}))
+print('RACERS PASS: five unique starter entries, '..combinations..' free driver/kart combinations, unchanged baseline, bounded profiles')

@@ -63,6 +63,8 @@ initial rank ties use the actual grid slot. Retry keeps the same seed and grid.
 Technical Nova/Miles, aggressive Jax, defensive Ella, opportunist Kira and wild
 Mika retain their personalities across difficulties. The full grid resolves twelve
 distinct profiles: each existing character has a default and a trade-off variant.
+Since the official roster ([roster.md](roster.md)) the twelve profiles are keyed by driver id in `personalities.json`
+(one flat profile per driver; no variants) and carry over the calibration of the former default/variant pairs.
 Trait weights retain differences at Legendary rather than converging on maximum
 values. Production uses race seed + entrant identity, never
 frame-rate randomness or repeated reseeding. `racing.race_seed=731` reproduces a race.
@@ -138,7 +140,7 @@ the AI above the shared kart limits, and the Fans multiplier still changes nothi
 - **Solid scenery.** Corridor routes detour around authored collision boxes inside the corridor (Backstage Cut's stage
   crates; `route_obstacles`), and aim to the inside of sharp corridor kinks (`corridor_kink_*`). On stone-ramp tracks a
   driver commits to a ramp plank only if the lane change still fits in the time left (`ramp_lane_share`, steering lag
-  `ramp_lag`); otherwise it declines for the lap and passes beside the ramp (`navigation.ramp_lane`, margin 1.7 m). A
+  `ramp_lag`, counted only when there is a lane to change: a kart already on the plank stays committed up to the ramp, and a busy plank does not end the commitment, the driver holds its lane while the target is occupied); otherwise it declines for the lap and passes beside the ramp (`navigation.ramp_lane`, margin 1.7 m). A
   kart beside a ramp's flank leaves on its own side (never across the ramp), a kart between the cheeks goes up the plank, and both may never go faster than they can still stop from
   (`ramp_stop_decel`); pass lanes are tested against ramp bodies (`navigation.ramp_free`). Ramps are planned `ramp_plan_time` = 7 s of travel ahead.
 
@@ -165,3 +167,33 @@ filter prevents external virtual/physical controllers from pausing automated rac
 The final full-field format and measured tuning results are in
 [final-race-polish.md](final-race-polish.md). Earlier overhaul evidence is retained
 in [competitive-ai-worklog.md](competitive-ai-worklog.md).
+
+## Calibration pass (17 October 2026)
+
+Measured and documented in [competitive-calibration.md](competitive-calibration.md); this section is the mechanism summary. **It supersedes the kart
+and shortcut notes of the second race-polish pass above** (`kart_speed_share` 0, "personality-driven shortcut appetite").
+
+- **Drift.** A drift opportunity is any sustained bend (>= `drift_run_min` 24 m of road inside the drift curvature band `drift_curve_min..drift_curve_max`, node
+  speed >= 18) plus any authored `drift` hint (`path.prepare` writes `ai_path[i].drift` and one `run` id per bend). Machine Reign and Frostfire Run have no
+  authored hint, so the AI never drifted there before. Each bend is **one decision per driver**: `drift_execution` (a difficulty capability) scaled by the driver's drift
+  skill decides whether it drifts the bend at all, and `drift_delay` (up to `drift_delay_max`) how late it commits, which sets the boost tier it can reach. A
+  drift may start while a boost is running (`drift_while_boosting`).
+- **Remix.** A driver spends an available Remix at once on a straight (`boost_curve_max`); a driver with low boost skill (difficulty `boost_timing` plus the
+  driver's `boost_sense`, +/- `boost_sense_range`/2) sits on it for up to `boost_latency` seconds, re-rolled each stretch.
+- **Shortcuts.** A clear safe corridor is chosen by every competent driver (`route_safe_floor` 0.8 of the chance regardless of taste, then competence and gain).
+  A route over a gap is an expected-value decision (`launch_fault` x (1 - jump skill) = miss odds, `fault_cost` seconds weighed by (1.6 - risk)); a miss
+  means the driver backs out before committing. Position only matters through the old "trailing drivers gamble a little" bonus; the leader is no longer penalised.
+- **Temperament** (`personalities.json`, all 0..1, a missing one is neutral): `composure` (pressure and contact scale the error odds by 1.3 - composure, severe errors by
+  1 + pressure x (1 - composure)), `patience` (an attack's odds are scaled by 1 - patience x (1 - chance), chance = closing speed / `patience_opportunity` +
+  0.5 with a boost in hand + 0.35 in a corner), `grit` (attack odds x (1 + 0.8 x grit x ground lost); ground lost = places behind the best recent position / 3,
+  `grit_memory` 25 s), `closer` (-1 opener .. 1 closer: attack appetite 1 - 0.35 x closer x (1 - race stage); final-lap urgency x (1 + max(0, closer))), `stubborn` (defence odds x (0.6 + 0.8 x
+  stubborn), hold x (0.8 + 0.5 x stubborn), defence also rises with the pressure behind for aggressive drivers), `boost_sense`.
+- **Karts.** AI drivers perform like the starter kart (`definitions.performance_kart`), whatever kart they are shown on. Reason and consequences in section 6 of the
+  calibration document.
+- **Randomness.** SplitMix64 per driver identity (`ai/random.lua` over `weather/rng.lua`); see section 8 of the calibration document.
+- **Ladder.** The difficulty rows now differ mostly in `corner_execution`, `braking_execution`, `line_accuracy` and `drift_execution` (about 1 % of a lap per 0.1 of
+  execution), plus the older competence terms; see section 11 of the calibration document. Legendary was eased once to 0.85 / 0.85 / 0.82 / 0.84 after the final code moved a 1.4 % player from P4.3 to P6.8.
+- **Stone ramps.** A kart on the plank has no lane change left, so it stays committed up to the ramp whatever the traffic on it; a lane change that only just fits eases off for a
+  `ramp_late_margin` (1.3) time margin. Measured natively (the analytic harness has no cheeks): Frostfire Run ramp-body hits 4.6-5.5 -> 0.2 per race, none above 12 m/s in 25 final races.
+- **Development tools.** `tests/pace_lab.lua` (`cap:`, `set:` toggles), `tests/ai_race.lua` with the ghost, `tools/validation/ai_matrix.py`, the human recorder
+  (`./tools/defold run --boot race --record-pace`) and `tools/validation/human_vs_ai.py`.

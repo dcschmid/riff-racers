@@ -25,13 +25,13 @@ local track=require(item.runtime_module)
 local function solo()
     local index,laps,kart_override=tonumber(args[5]) or 1,tonumber(args[6]) or 3,args[7]
     local source=definitions.data.race_entries[index]
-    local src={driver=source.driver,kart=kart_override or source.kart,personality_variant=source.personality_variant}
+    local src={driver=source.driver,kart=kart_override or source.kart}
     local original=participants.entries
     participants.entries=function(count,humans,s)
         local entries=original(count,humans,s)
         local driver,kart=definitions.resolve(src)
         entries[1]={driver=src.driver,kart=src.kart,entrant_id="entrant_1",driver_name=driver.display_name,kart_name=kart.display_name,
-            duplicate=1,personality_variant=src.personality_variant,display_name=driver.display_name,grid_slot=entries[1].grid_slot}
+            display_name=driver.display_name,grid_slot=entries[1].grid_slot}
         return entries
     end
     local session=runtime.new(world,track,harness.environment(track),{difficulty=level,seed=seed,telemetry=true})
@@ -45,8 +45,8 @@ local function solo()
     end
     local d=session.race.drivers[1];local row=session.telemetry.rows[1]
     local values={};for _,v in ipairs(d.lap_times) do values[#values+1]=string.format("%.2f",v) end
-    print(string.format("SOLO track=%s difficulty=%s seed=%d profile=%s:%s kart=%s laps=%s mistakes=%d shortcuts=%d/%d jumps=%d/%d finished=%s",
-        id,level,seed,src.driver,src.personality_variant or "default",src.kart,table.concat(values,","),session.ai[1].stats.mistakes or 0,
+    print(string.format("SOLO track=%s difficulty=%s seed=%d profile=%s kart=%s laps=%s mistakes=%d shortcuts=%d/%d jumps=%d/%d finished=%s",
+        id,level,seed,src.driver,src.kart,table.concat(values,","),session.ai[1].stats.mistakes or 0,
         row.shortcut_successes,row.shortcut_attempts,row.risky_jump_successes,row.risky_jump_attempts,tostring(d.finished)))
 end
 
@@ -54,11 +54,11 @@ local function bench()
     local variant,kart_id=args[5] or "clean",args[6] or "riff_runner"
     if args[7] then require("game.content.foundation.ai").kart_speed_share=tonumber(args[7]) end
     local session=runtime.new(world,track,harness.environment(track),{difficulty=level,seed=seed,telemetry=true})
-    local reference=quality.config(world.ai,difficulty.get("legendary_set"),{{driver="miles_groove"}},seed,session.track).personalities[1]
+    local reference=quality.config(world.ai,difficulty.get("legendary_set"),{{driver="nia_solara"}},seed,session.track).personalities[1]
     reference.mistake_rate=0;reference.severe=0;reference.identity="benchmark:reference";reference.aggression=.7
     session.ai_config.personalities[1]=reference
     session.entries[1].driver="benchmark";session.entries[1].kart=kart_id
-    session.profiles[1]=definitions.profile({driver="miles_groove",kart=kart_id},tuning,world.handling)
+    session.profiles[1]=definitions.profile({driver="nia_solara",kart=kart_id},tuning,world.handling)
     if kart_id~="riff_runner" then
         local speed=require "game.core.ai.speed"
         local C=require "game.content.foundation.ai"

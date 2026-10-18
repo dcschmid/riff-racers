@@ -3,6 +3,10 @@
 Read `docs/art-style.md`, the sole visual authority: **Premium Stylized Low-Poly
 Anime Racing**. Read `docs/3d-asset-standard.md` for delivery, soft category/LOD
 ranges, non-destructive sources and actual Defold constraints.
+Production is coordinated by `.claude/skills/riff-racers-3d/SKILL.md` and
+`docs/3d-asset-pipeline.md`: supplied references define the design, Front/Side/Back
+guide proportions, 3/4/Hero validate identity/style, and live MCP comparison/fix
+loops continue throughout modeling. Metal examples below are world-specific.
 
 Low-poly is a deliberate style, not aggressive reduction. Establish silhouette,
 proportions, anime eye/simple nose design, large hair clumps, clothing shapes,

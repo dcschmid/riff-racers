@@ -3,11 +3,13 @@ import json
 import shutil
 import subprocess
 import hashlib
+import os
 import fcntl
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = json.loads((ROOT / 'tools/defold-version.json').read_text())
+BRIDGE_SETTINGS = ROOT / 'tools/automation-bridge.settings'      # development overlay: the Automation Bridge extension (docs/automation-bridge.md)
 
 
 def setup(cache):
@@ -38,7 +40,11 @@ def engine(variant, compatibility=False):
 
 
 def build(cache, variant='debug', commands=(), compatibility=False, binary_output=None,
-          platform='x86_64-linux', data_output=None, settings_paths=(), report=None, log=None):
+          platform='x86_64-linux', data_output=None, settings_paths=(), report=None, log=None, bridge=False):
+    # bridge=True adds the Automation Bridge (debug-only native extension, tools/automation-bridge.settings) to a Linux debug build. It is opt-in, never the default:
+    # `./tools/defold build --bridge` builds it into build/bridge, apart from the engine every other probe uses. Release, bundle and web builds never see it.
+    if bridge and (variant != 'debug' or platform != 'x86_64-linux' or compatibility):
+        raise RuntimeError('The Automation Bridge belongs to Linux debug builds only')
     setup(cache)
     from release.versioning import settings as version_settings
     (ROOT / 'build').mkdir(exist_ok=True)
@@ -48,6 +54,7 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
         version_settings(generated, platform='html5' if platform == 'wasm-web' else 'windows' if platform == 'x86_64-win32' else 'linux')
         settings = ['--settings', str(generated)]
         if compatibility: settings += ['--settings', str(ROOT / 'tools/graphics-opengl.settings')]
+        if bridge: settings += ['--settings', str(BRIDGE_SETTINGS)]
         for path in settings_paths: settings += ['--settings', str(path)]
         args = ['java', '-jar', str(cache / 'bob.jar'), '--platform', platform,
                 '--variant', variant, '--archive', '--binary-output', str(binary_output or binary_dir(variant, compatibility)), *settings]

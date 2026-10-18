@@ -60,13 +60,13 @@ check(v.position.n==3 and v.position.suffix=="RD" and not v.position.gain and v.
 check(lane(v,"main")==nil,"callout waits longer than the numeral")
 v=adv(m,s,.15)
 check(lane(v,"main") and lane(v,"main").kind=="lost" and lane(v,"main").title=="3RD","position lost callout")
-check(lane(v,"main").sub=="NOVA SLAG PASSES" and lane(v,"main").tag=="POSITION LOST","names the driver who passed")
+check(lane(v,"main").sub=="TEX RIVERS PASSES" and lane(v,"main").tag=="POSITION LOST","names the driver who passed")
 v=adv(m,s,6)
 check(lane(v,"main")==nil,"callout leaves")
 shuffle(s,{2,1,3,4,5,6,7,8})            -- retake one place: P2, passing the driver now behind
 v=adv(m,s,.6)
 check(lane(v,"main") and lane(v,"main").kind=="gained" and lane(v,"main").title=="2ND","position gained callout")
-check(lane(v,"main").sub=="PASSED NOVA SLAG" and v.position.gain,"gain names the driver passed")
+check(lane(v,"main").sub=="PASSED TEX RIVERS" and v.position.gain,"gain names the driver passed")
 s,m,v=fresh({elapsed=1})
 shuffle(s,{2,1,3,4,5,6,7,8});v=adv(m,s,1)
 check(v.position.n==2 and lane(v,"main")==nil,"no position callouts while the grid is still forming")
@@ -197,7 +197,7 @@ check(lane(v,"main")==nil,"no countdown without the auto-recovery assist")
 
 -- rivals ---------------------------------------------------------------------------------------------------
 s,m,v=fresh()
-check(not v.rivals.ahead.show and v.rivals.behind.show and v.rivals.behind.name=="MAX RIVET","P1 shows only the rival behind")
+check(not v.rivals.ahead.show and v.rivals.behind.show and v.rivals.behind.name=="KIRA PULSE","P1 shows only the rival behind")
 s.race.drivers[1].passed,s.race.drivers[1].last_gate,s.race.drivers[1].next_gate,s.race.drivers[1].progress=1,2,3,1.5
 v=adv(m,s,DT)
 check(v.rivals.behind.text:sub(1,1)=="~" and v.rivals.behind.gap>0,"approximate gap text")

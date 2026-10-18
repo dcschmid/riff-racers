@@ -79,7 +79,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     dt=dt or 1/60;time=time or (ai.time or 0)+dt;profile=profile or default_profile;ai.time=time
     if not track.ai_path then path.prepare(track);special.prepare(track) end
     if not ai.random then
-        ai.seed=c.seed;ai.random=random.seed(c.seed,ai.id);ai.next_decision=time
+        ai.seed=c.seed;ai.key=c.identity or ai.id;ai.random=random.seed(c.seed,ai.key);ai.next_decision=time      -- the stream follows the driver's identity, not the grid slot
         local n,u=query.nearest(track,kart.x,kart.z,kart.y);ai.lane=path.lateral(track,n,u,kart)
         -- Reaction to the green light: seeded per entrant, quicker for sharp and eager drivers, slower on the forgiving difficulties.
         -- A human holding the throttle through the countdown still launches first.
@@ -88,6 +88,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
         ai.line_bias=(random.next(ai)*2-1)*C.line_variety*(.55+.45*c.aggression)
     end
     local node,u,distance=path.locate(ai,kart,track);ai.node=node;ai.along=u
+    ai.lap=lap or 0
     ai.final_lap=track.laps~=nil and (lap or 0)>=track.laps-1
     ai.last_stretch=ai.final_lap and track.length-track.points[node].distance<C.final_stretch
     local curve=path.corner(track,node,u,math.max(12,kart.speed*.75))
@@ -95,6 +96,13 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
         response.update(ai,c.weather)         -- what this driver makes of the road today (a dry road: every term neutral)
         traffic.scan(ai,kart,karts,track,node,u)
         ai.following_distance=c.following_distance
+        -- Race stage (0 start .. 1 flag) and the ground lost lately: a slow memory of the best position, in places lost (capped at three).
+        ai.stage=track.laps and track.laps>0 and math.min(1,((lap or 0)+node/#track.points)/track.laps) or 0
+        if driver and driver.position then
+            local best=ai.best_position or driver.position
+            if driver.position<best then best=driver.position else best=best+(driver.position-best)*math.min(1,c.decision_interval/C.grit_memory) end
+            ai.best_position=best;ai.lost_ground=math.min(1,math.max(0,(driver.position-best)/3))
+        end
         special.think(ai,kart,track,node,c,lap or 0,driver,time)
         local ideal=track.ai_path[node].lane*c.precision+wobble+(ai.line_bias or 0)/(1+math.abs(curve)*C.line_curve_fade)
         if track.points[node].speed<18 then ideal=0 end
@@ -148,14 +156,28 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     local cruise=(ai.route or ai.route_candidate) and ai.base_cruise or ai.cruise_speed       -- on a route or its approach the weather's cruise lift does not apply
     ai.speed_target=math.min(target,cruise or target);ai.target_x,ai.target_z=x,z
     speed.controls(ai,kart,ai.speed_target,c,profile,error)
-    ai.drift=(c.drift and not ai.route and not ai.jump_approach and ai.state=="RACE_LINE" and track.points[node].drift and track.points[node].speed>=18
-        and kart.speed>14 and kart.grounded and kart.boost_time<=0 and math.abs(curve)>.008 and math.abs(curve)<.045*(slippery and wx.drift_band or 1)
+    -- A bend is a decision taken once, when the driver reaches it: how well the driver reads the bend (drift execution) decides whether it
+    -- drifts it at all and how late it commits, which sets how many boost tiers the drift can still reach.
+    local bend=track.ai_path[node].run
+    if bend~=ai.drift_bend then
+        ai.drift_bend=bend;ai.drift_since=time
+        ai.drift_take=bend~=nil and random.next(ai)<c.drift_exec
+    end
+    local committed=ai.drift_take and time-(ai.drift_since or 0)>=c.drift_delay
+    ai.drift=(c.drift and committed and not ai.route and not ai.jump_approach and ai.state=="RACE_LINE" and track.ai_path[node].drift and track.points[node].speed>=18
+        and kart.speed>14 and kart.grounded and (kart.boost_time<=0 or C.drift_while_boosting>0) and math.abs(curve)>C.drift_curve_min and math.abs(curve)<C.drift_curve_max*(slippery and wx.drift_band or 1)
         and math.abs(error)<(ai.drift and .45 or .35) and (ai.near_count or 0)<4 and (ai.drift or math.abs(ai.steer)>.22*(slippery and wx.drift_entry or 1))) or false
     ai.jump=false
     local launch=ai.route_candidate or ai.route
     local jump_boost=launch and launch.ai_info.jump_speed>0 and kart.grounded and kart.boost_ready and kart.speed<launch.ai_info.min_speed+1
-    ai.boost=kart.speed>12 and math.abs(error)<.2 and (not ai.front or ai.state=="OVERTAKE") and c.boost_skill>.4 and not ai.mistake
-        and (jump_boost or (math.abs(curve)<.018 and ai.speed_target>kart.speed-.5 and not ai.jump_approach and not launch and not ai.boost_reserve))
+    local want_boost=kart.speed>12 and math.abs(error)<.2 and (not ai.front or ai.state=="OVERTAKE") and c.boost_skill>.4 and not ai.mistake
+        and (jump_boost or (math.abs(curve)<C.boost_curve_max and ai.speed_target>kart.speed-.5 and not ai.jump_approach and not launch and not ai.boost_reserve))
+    -- A sharp driver spends an available Remix the moment the road allows it; others sit on it for a stretch (a jump launch never waits).
+    if want_boost and not jump_boost then
+        if not ai.boost_due then ai.boost_due=time+C.boost_latency*(1-c.boost_skill)^2*(.5+random.next(ai)) end
+        want_boost=time>=ai.boost_due
+    elseif not want_boost then ai.boost_due=nil end
+    ai.boost=want_boost
     recovery.step(ai,kart,error,distance,dt,c)
     if time<(ai.launch_at or 0) then ai.throttle,ai.brake,ai.drift,ai.boost=0,0,false,false end
     return ai

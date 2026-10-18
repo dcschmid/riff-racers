@@ -19,7 +19,7 @@ def build(*commands):
         if not output.is_relative_to(ROOT/'build'): raise ValueError('probe output must be beneath build/')
         commands=('--output',output.relative_to(ROOT).as_posix(),*(commands or ('resolve','build')))
         binary_output=output/'engine'
-    defold_build.build(CACHE,VARIANT,commands,binary_output=binary_output)
+    defold_build.build(CACHE,VARIANT,commands,binary_output=binary_output,bridge='--bridge' in sys.argv)
 
 def engine():
     if '--engine' in sys.argv: return str(Path(sys.argv[sys.argv.index('--engine')+1]).resolve())
@@ -34,6 +34,10 @@ def main():
         CACHE=Path(sys.argv[sys.argv.index('--cache')+1]).resolve()
     if '--variant' in sys.argv: VARIANT=sys.argv[sys.argv.index('--variant')+1]
     if VARIANT not in ('debug','release'): raise ValueError('variant must be debug or release')
+    if action=='automation-smoke' and '--bridge' not in sys.argv: sys.argv.append('--bridge')
+    if '--bridge' in sys.argv:       # the Automation Bridge engine is a separate, opt-in build (docs/automation-bridge.md): its own archive and engine beneath build/bridge
+        if VARIANT!='debug': raise ValueError('--bridge needs the debug variant')
+        if '--output' not in sys.argv: sys.argv+=['--output','build/bridge']
     if action!='audio-smoke' and (action!='run' or '--mute' in sys.argv): os.environ['ALSOFT_DRIVERS']='null'      # QA actions never reach the speakers
     backend=sys.argv[sys.argv.index('--backend')+1] if '--backend' in sys.argv else 'auto'
     if backend not in ('auto','vulkan','opengl'): raise ValueError('backend must be auto, vulkan or opengl')
@@ -54,8 +58,10 @@ def main():
         build()
         # racing.project_arg lets the in-game display-mode restart re-launch this project file (see core/preferences/display.lua).
         extra=['--config=display.display_device_info=1','--config=racing.project_arg='+os.environ.get('RIFF_PROJECT_FILE','build/default/game.projectc')]
-        for flag,key in [('--boot','boot_mode'),('--track','track'),('--difficulty','difficulty'),('--test-music','test_music'),('--audio-debug','audio_debug'),('--music-debug','music_debug'),('--unlock-all','unlock_all')]:
+        for flag,key in [('--boot','boot_mode'),('--track','track'),('--difficulty','difficulty'),('--test-music','test_music'),('--audio-debug','audio_debug'),('--music-debug','music_debug'),('--unlock-all','unlock_all'),('--race-seed','race_seed')]:
             if flag in sys.argv: extra+=['--config=racing.'+key+'='+sys.argv[sys.argv.index(flag)+1]]
+        if '--record-pace' in sys.argv: extra.append('--config=racing.record_pace=1')      # development: print one RIFF_HUMAN pace line per finished human (docs/competitive-calibration.md)
+        if '--bridge' in sys.argv: print('AUTOMATION WARNING: the Automation Bridge is active; the engine service (input, screenshots, riff_racers.* state) listens on ALL interfaces of this machine. Use it on a trusted network only.',flush=True)
         if backend!='auto': extra.insert(0,'--graphics-adapter='+backend)
         if '--mute' in sys.argv: extra.append('--config=sound.device=null')      # silent interactive run (probes are always silent)
         subprocess.run([engine(),*extra,os.environ.get('RIFF_PROJECT_FILE','build/default/game.projectc')],check=True)
@@ -152,6 +158,14 @@ def main():
             for case in cases:
                 assert case in ('keyboard','gamepad','layout')
                 subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/pre_race_probe.py',engine(),size,case],check=True)
+    elif action=='automation-smoke':
+        # Starts the bridge engine inside a private network namespace (the engine service listens on every interface; here nothing outside can reach it), asks the
+        # bridge and the riff_racers.* Lua channel what they expose and checks the contract; see tools/validation/automation_probe.py and docs/automation-bridge.md.
+        build()
+        isolate=subprocess.run(['unshare','-rn','true'],capture_output=True).returncode==0
+        if not isolate: print('AUTOMATION WARNING: no private network namespace (unshare -rn); the probe engine listens on all interfaces for its short life.',flush=True)
+        wrap=['unshare','-rn','sh','-c','ip link set lo up && exec "$@"','sh'] if isolate else []
+        subprocess.run([*wrap,*display,'python3','tools/validation/automation_probe.py',engine()],check=True)
     elif action=='bundle': defold_build.bundle(CACHE,VARIANT)
     elif action in ('smoke','input-smoke','polish-smoke','lap-probe','cut-probe','pit-probe','collision-probe','pit-gamepad-probe','menu-smoke','menu-gamepad-smoke','menu-finish-smoke','assists-smoke','foundation-smoke','coop-smoke','settings-smoke','settings-gamepad-smoke','settings-hud-smoke'):
         build()
@@ -168,10 +182,11 @@ def main():
         if not real_display: print('QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.',flush=True)
         subprocess.run([*display,'python3','tools/validation/'+probe,engine(),*extra],check=True)
     else:
-        print('Usage: ./tools/defold setup|build|run|bundle|pre-race-smoke|select-shots|setup-shots|garage-shots|results-shots|hud-shots|shell-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|cut-probe|pit-probe|collision-probe|pit-gamepad-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|coop-smoke|settings-smoke|settings-gamepad-smoke|settings-hud-smoke|menu-shots|title-shots [--sizes WxH,...]  [--track <id>]')
+        print('Usage: ./tools/defold setup|build|run|bundle|automation-smoke|pre-race-smoke|select-shots|setup-shots|garage-shots|results-shots|hud-shots|shell-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|cut-probe|pit-probe|collision-probe|pit-gamepad-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|coop-smoke|settings-smoke|settings-gamepad-smoke|settings-hud-smoke|menu-shots|title-shots [--sizes WxH,...]  [--track <id>]')
         print('Requires Java 25+, curl. smoke also requires Xvfb and ImageMagick.')
         print('Options: --backend auto|vulkan|opengl --variant debug|release --display real|xvfb --mute (run: silent; every probe is always silent)')
         print('Isolated QA archive: --output build/<directory>')
+        print('Automation Bridge (debug only, opt-in, own build beneath build/bridge): build|run --bridge, automation-smoke')
         return 2
     return 0
 if __name__=='__main__':

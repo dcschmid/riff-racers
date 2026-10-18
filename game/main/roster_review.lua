@@ -14,7 +14,8 @@ function M.apply(options)
     if kart~="" then options.humans[1].kart_id=kart end
     if coop then
         options.mode="coop"
-        options.humans[2]=options.humans[2] or {player_slot=2,driver_id="jax_riot",kart_id="road_howler"}
+        local second=catalog.entries[2]
+        options.humans[2]=options.humans[2] or {player_slot=2,driver_id=second.driver,kart_id=second.kart}
     end
     return options
 end

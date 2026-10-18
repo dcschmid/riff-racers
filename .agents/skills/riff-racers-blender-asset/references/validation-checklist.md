@@ -1,10 +1,12 @@
 # Blender Asset Validation Checklist
 
 Run the relevant checks before calling an asset done.
+Apply `docs/3d-asset-pipeline.md` and the `riff-racers-3d` coordinator first.
+Target: Defold 1.14.0. A structural pass does not replace visual/reference review.
 
 ## Scene
 - [ ] Source originals were not modified.
-- [ ] Working file saved under `assets/blender/`.
+- [ ] Candidate saved in `build/scratch`; approved editable master under `assets/blender/`.
 - [ ] Object names are clear.
 - [ ] No accidental duplicate objects.
 - [ ] No irrelevant hidden objects exported.
@@ -12,7 +14,7 @@ Run the relevant checks before calling an asset done.
 
 ## Geometry
 - [ ] Scale is plausible.
-- [ ] Intended transforms are applied.
+- [ ] Required transforms prepared on export copies; master transforms preserved.
 - [ ] Normals preserve smooth round forms and intentionally sharp structural edges.
 - [ ] Silhouette reads from gameplay distance.
 - [ ] No unnecessary micro-geometry.
@@ -24,7 +26,7 @@ Run the relevant checks before calling an asset done.
 - [ ] No real-world protected logos.
 - [ ] Emissive details are restrained.
 - [ ] Materials survive GLB export.
-- [ ] COLOR_0 surface response survives round-trip: 0 emissive / .5 metal / .75 satin / 1 matte; GLB stays OPAQUE.
+- [ ] COLOR_0 response survives round-trip: 0 emissive / .25 hair / .5 metal / .625 skin / .75 satin / 1 matte; GLB stays OPAQUE.
 
 ## Track modules
 - [ ] Road width matches project convention.
@@ -40,7 +42,7 @@ Run the relevant checks before calling an asset done.
 - [ ] Exhaust/FX anchors are correct if used.
 
 ## Export
-- [ ] GLB written to `assets/processed/`.
+- [ ] Candidate GLB in `build/scratch`; approved requested delivery in `assets/processed/`.
 - [ ] Export file exists and is non-zero.
 - [ ] Only intended objects were exported.
 - [ ] Orientation verified.
@@ -49,7 +51,17 @@ Run the relevant checks before calling an asset done.
 - [ ] Asset registry updated if external material was used.
 
 ## Visual review
+- [ ] Supplied reference design retained, with analysis and iterative screenshot/compare/fix evidence at major phases.
 - [ ] Front view reviewed.
 - [ ] Side view reviewed.
+- [ ] Back view reviewed; Front/Side/Back proportions and measurements agree.
 - [ ] 3/4 view reviewed.
+- [ ] Hero view, identity, colors, materials and volume match the reference.
 - [ ] Gameplay-distance read reviewed when relevant.
+- [ ] Gameplay paths, boundaries, pitlane, hazards and sightlines preserved in visual reworks.
+
+## Animation and engine
+- [ ] Required rig, weights, joint deformation, clips and expressions reviewed; driver fits kart/seat/wheels.
+- [ ] Defold model/material/animation bindings verified in the engine.
+- [ ] Performance assessed for the full 12-driver + 12-kart scene; no imported external quota.
+- [ ] Required validate/build and applicable smoke checks passed, with limitations reported.

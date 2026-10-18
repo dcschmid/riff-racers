@@ -27,6 +27,14 @@ concrete goal, constraints, ordered files/steps and validation. Execute authoriz
 implementation work after planning; do not stop at a plan.
 
 Art authority: `docs/art-style.md` — Premium Stylized Low-Poly Anime Racing.
+3D production: `docs/3d-asset-pipeline.md`; load `.claude/skills/riff-racers-3d/SKILL.md`
+before `blender-director` and task-specific installed Blender skills. Model directly
+in live Blender through the existing Blender MCP from supplied reference artwork.
+Reference art is the visual source of truth: Front/Side/Back primarily define
+geometry/proportions; 3/4/Hero validate visual identity/style. Compare and correct
+iteratively. Do not use Local 3D Forge or TripoSR unless explicitly requested again.
+Project/pipeline/reference/Defold rules override external skill defaults. Preserve
+MCP configurations; no automatic driver/kart/track reworks or roster rebuilds.
 Low-poly is a visual style, never a polygon quota. Geometry guidance is advisory;
 no automatic LOD0 decimation, source-saving validators or implicit roster rebuild.
 Preserve masters, create separate requested LODs, and optimize after visual review

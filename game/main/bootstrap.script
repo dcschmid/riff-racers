@@ -118,6 +118,8 @@ function init(self)
     restart(self)
     self.audio_probe=require("game.core.build_info").dev_config("racing.audio_probe","")=="fixture" and require("game.main.audio_probe").new() or nil
     self.foundation=require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1" and require("game.main.foundation_probe").new(bridge.current) or nil
+    self.benchmark=require("game.core.build_info").dev_config("racing.record_pace","0")=="1" and require("game.main.human_benchmark").new() or nil     -- development only: RIFF_HUMAN pace record of the human
+    self.automation=rawget(_G,"automation_bridge") and require("game.main.automation").new() or nil     -- development only: read-only riff_racers.* channel of the Automation Bridge (nil in every engine without it)
     self.notify_ready=true
     if self.input_test then print("INPUT_PROBE_READY") end
     if self.smoke then
@@ -140,6 +142,8 @@ function fixed_update(self,dt)
     if self.pit then pit_probe.check(self.pit,session,dt) end
     if self.col then collision_probe.check(self.col,session,dt) end
     if self.foundation then require("game.main.foundation_probe").check(self.foundation,session,dt) end
+    if self.benchmark then require("game.main.human_benchmark").check(self.benchmark,session,dt) end
+    if self.automation then require("game.main.automation").check(self.automation,session,dt) end
     race_audio.step(self.audio,session,dt)
     if self.audio_probe then require("game.main.audio_probe").step(self.audio_probe,session,dt,self.audio) end
     if session.race.phase=="racing" and not self.music_started and require("game.core.build_info").dev_config("racing.test_music","0")=="1" then

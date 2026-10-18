@@ -77,13 +77,14 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
         need(item.get('category') in ('environment','drivers','karts','wheels'),'invalid presentation category')
     need(bool(roster.get('entries',[])),'roster requires race entries')
     refs={'#'+f for f in factories}
-    for group in ('drivers','karts'):
+    # `drivers` are identities (checked in tools/validation/foundation.py); the figures they show are `driver_assets`.
+    for group in ('driver_assets','karts'):
         items=roster.get(group,{})
         need(bool(items),'nonempty definitions required: '+group)
         for key,item in items.items():
-            need(item.get('id')==key and bool(item.get('display_name')),'invalid racer identity')
+            need(item.get('id')==key and (group=='driver_assets' or bool(item.get('display_name'))),'invalid racer identity')
             need(item.get('factory') in refs,'missing racer factory')
-            need(any(c['model']==item.get('model') and '#'+c['factory']==item.get('factory') and c['category']==group for c in catalog.values()),'racer model/factory mismatch')
+            need(any(c['model']==item.get('model') and '#'+c['factory']==item.get('factory') and c['category']==('drivers' if group=='driver_assets' else group) for c in catalog.values()),'racer model/factory mismatch')
             if group=='karts':
                 h=item.get('handling',{})
                 need(set(h)=={'speed','acceleration','grip','drift','steering','weight','boost_retention'} and all(isinstance(x,(float,int)) and math.isfinite(x) and .9<=x<=1.1 for x in h.values()),'kart profile outside starter bounds')
@@ -94,6 +95,8 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
                 need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .2<=item['wheel_radius']<=.6),'invalid wheel radius')
     for e in roster.get('entries',[]):
         need(e.get('driver') in roster.get('drivers',{}) and e.get('kart') in roster.get('karts',{}),'unknown race combination')
+    placeholders=roster.get('placeholders',{}).get('driver_assets',[])
+    need(all(a in roster.get('driver_assets',{}) for a in placeholders) and all(d.get('driver_asset') in (None,*roster.get('driver_assets',{})) for d in roster.get('drivers',{}).values()),'driver references an unknown driver asset')
     need(roster.get('wheel_factory') in refs,'missing wheel factory')
     # Twelve complete assemblies (body+driver+4 wheels), 18 feedback shards,
     # eight reserved presentation models, plus this track's actual static chunks.

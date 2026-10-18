@@ -6,6 +6,12 @@ Anime Racing**. Its category/LOD guidance is implemented by
 artistic rejection thresholds. This document specifies delivery, not a competing
 art direction.
 
+The binding production process is [3d-asset-pipeline.md](3d-asset-pipeline.md):
+supplied reference art → direct live Blender MCP modeling → iterative comparison
+and correction → QA → Defold 1.14.0. Use `riff-racers-3d` above external specialists.
+The confirmed engine handoff is also indexed in its
+[Defold export reference](../.claude/skills/riff-racers-3d/references/defold-export.md).
+
 ## Preserve masters
 
 Never modify `assets/source`; license registry hashes remain binding. Editable
@@ -99,8 +105,10 @@ Do not infer game performance from one driver's polygon count.
 
 - `./tools/validate`: content/license/freshness checks, objective GLB/LOD checks and tests.
 - `python3 tools/validation/art_quality.py`: all export metrics; optional explicit GLB paths.
-- `blender-run.sh --background --factory-startup --python-exit-code 1 --python tools/blender/validate_anime_assets.py -- drivers/mika-blaze karts/riff-runner karts/riff-runner-wheel karts/kart-wheel metal/speaker-tower`: read-only source/export review and scratch round trip.
+- Live Blender MCP `get_scene_info` / `execute_blender_code` / `look`: source inspection, export-copy preparation, multi-angle reference and deformation review. Do not run ad-hoc headless Blender probes.
 - `./tools/defold build` and `./tools/defold smoke`: engine delivery and startup/race correctness.
 
-Use the bundled launcher under `.agents/skills/riff-racers-blender-asset/scripts`.
+Only the established `./tools/assets build` rebuild pipeline may run headless
+Blender, using the bundled launcher under `.agents/skills/riff-racers-blender-asset/scripts`.
+Historical standalone Blender scripts remain tooling history, not an alternate modeling surface.
 Visual approval and asset reconstruction remain separate from structural validity.

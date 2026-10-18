@@ -29,12 +29,29 @@ local entries=participants.entries(12,nil,731)
 local used,seen={},{}
 for _,e in ipairs(definitions.data.race_entries) do
     used[e.kart]=(used[e.kart] or 0)+1
-    local identity=e.driver..":"..(e.personality_variant or "default")
-    check(not seen[identity],"each roster entry is a distinct driver profile");seen[identity]=true
+    check(not seen[e.driver],"each roster entry is a distinct driver profile");seen[e.driver]=true
     check(e.kart~="static_spark","no AI entrant is handicapped by the slowest kart; it stays a garage choice")
 end
 local distinct=0;for _,n in pairs(used) do distinct=distinct+1;check(n<=4,"no kart carries more than a third of the field") end
 check(distinct>=4,"the AI field still shows several kart bodies")
+
+-- The AI field performs like the starter kart whatever kart it is shown on; a human keeps the kart that was chosen.
+do
+    local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="legendary_set",seed=731,humans={{player_slot=1,driver_id="rhythm_kaur",kart_id="ironclad"}}})
+    local starter=definitions.profile({driver="mika_blaze",kart="riff_runner"},tuning,world.handling)
+    check(session.profiles[1].handling.speed_multiplier==1.03 and session.profiles[1].handling.grip_multiplier==1.03,"the human keeps the chosen kart's performance")
+    local shown={}
+    for i=2,#session.profiles do
+        local p=session.profiles[i]
+        shown[session.entries[i].kart]=true
+        check(p.handling.speed_multiplier==starter.handling.speed_multiplier and p.handling.grip_multiplier==starter.handling.grip_multiplier,"AI top speed and grip are the starter kart's")
+        check(p.tuning.acceleration==starter.tuning.acceleration and p.tuning.steering_strength==starter.tuning.steering_strength,"AI acceleration and steering are the starter kart's")
+        check(p.tuning.drift_charge_rate==starter.tuning.drift_charge_rate and p.tuning.drift_boost_duration==starter.tuning.drift_boost_duration,"AI drift and boost retention are the starter kart's")
+        check(p.weight==definitions.data.karts[session.entries[i].kart].handling.weight,"contacts still use the weight of the kart shown")
+    end
+    local bodies=0;for _ in pairs(shown) do bodies=bodies+1 end
+    check(bodies>=3,"the AI field still shows several kart bodies")
+end
 
 -- A forgiving difficulty has the slower, more varied reaction to the green light; nobody launches before it.
 local function launch_times(mode)
@@ -58,7 +75,8 @@ local count=0;for _ in pairs(distinct_launch) do count=count+1 end
 check(count>=8,"launch reactions differ between entrants")
 check(mean(warm)>mean(legend)*1.8,"Warm-Up reacts later to the light than Legendary")
 
--- Shortcut appetite belongs to the driver: hunters keep taking routes and cautious drivers keep declining them at every difficulty.
+-- Shortcut decisions are rational first and tasteful second: a clear safe gain is taken by every competent driver, competence decides how
+-- often a driver acts on it, and the bold line over a gap stays a matter of taste and nerve.
 local cut;for _,r in ipairs(circuit.shortcuts) do if r.id=="backstage_cut" then cut=r end end
 query.prepare(circuit);routes.prepare(circuit);special.prepare(circuit)
 local function route_rate(mode,identity)
@@ -66,20 +84,34 @@ local function route_rate(mode,identity)
     local p;for _,candidate in ipairs(c.personalities) do if candidate.identity==identity then p=candidate end end
     local node=cut.node-12
     local taken=0
-    for lap=0,199 do
-        local ai=driver.new(1);ai.seed=731
+    for trial=0,199 do
+        -- 200 independent draws (the seed varies) on the first lap of the race, behind P3 as the middle of a full grid is.
+        local ai=driver.new(1);ai.seed=731+trial*7919
         local k=controller.new{x=circuit.points[node].x,z=circuit.points[node].z,y=circuit.points[node].y+.28,yaw=circuit.points[node].yaw};k.speed=22
-        special.think(ai,k,circuit,node,p,lap,{next_gate=cut.entry_gate,position=6},1)
-        if ai.plan[cut.id..":"..lap] then taken=taken+1 end
+        special.think(ai,k,circuit,node,p,0,{next_gate=cut.entry_gate,position=6},1)
+        if ai.plan[cut.id..":0"] then taken=taken+1 end
     end
     return taken/200
 end
-for _,mode in ipairs({"warm_up","headliner","legendary_set"}) do
-    local hunter,cautious=route_rate(mode,"jax_riot:default"),route_rate(mode,"ella_rune:steady_climber")
-    check(hunter>cautious+0.05 or hunter>=cautious*2.5,"a shortcut hunter outpaces a cautious driver on "..mode)
+for _,identity in ipairs({"mika_blaze","kira_pulse","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}) do
+    check(route_rate("headliner",identity)>=.7,identity.." takes a clear, safe shortcut on Headliner")
+    check(route_rate("legendary_set",identity)>=.85,identity.." takes a clear, safe shortcut on Legendary")
 end
-check(route_rate("legendary_set","ella_rune:steady_climber")<route_rate("legendary_set","jax_riot:default")*.6,"Legendary does not turn a cautious driver into a hunter")
-check(route_rate("headliner","jax_riot:default")>route_rate("warm_up","jax_riot:default"),"competence raises how often the same hunter acts on its taste")
+check(route_rate("headliner","jax_monroe")>route_rate("warm_up","jax_monroe"),"competence raises how often the same driver acts on a shortcut")
+check(route_rate("warm_up","jax_monroe")<.7,"Warm-Up still favours the main road")
+check(route_rate("legendary_set","jax_monroe")>=route_rate("legendary_set","sage_chen"),"taste still orders the odds of a shortcut")
+-- The same decision for a bold line over a gap (a route the data marks as risky) is an expected-value call: skill raises the odds for every
+-- driver, nerve decides the marginal ones. Where the odds are poor (Headliner) the bold take it far more often than the careful; where every
+-- driver clears the gap nearly every time (Legendary) everybody takes it.
+do
+    local saved=cut.ai_info.risk;cut.ai_info.risk=.85
+    local bold,careful=route_rate("headliner","jax_monroe"),route_rate("headliner","sage_chen")
+    check(bold>careful+.15,"a risk-taker takes the bold line far more often than a careful driver on Headliner")
+    check(route_rate("legendary_set","sage_chen")>=.8 and route_rate("legendary_set","jax_monroe")>=.85,"at Legendary every driver takes a gap it clears nearly every time")
+    check(route_rate("legendary_set","jax_monroe")>=route_rate("legendary_set","sage_chen"),"taste still orders the odds of the bold line")
+    check(route_rate("warm_up","jax_monroe")<.35,"Warm-Up rarely attempts the bold line")
+    cut.ai_info.risk=saved
+end
 
 -- Backstage Cut has solid stage crates inside its corridor: the route driver detours around them on the roomier side.
 check(cut.ai_obstacles and #cut.ai_obstacles==4,"the four stage crates are known route obstacles")
@@ -154,6 +186,45 @@ do
     check(not nav.ramp_free(cathedral,normal.node-4,offset,24) and nav.ramp_free(cathedral,normal.node-4,free,24),"pass lanes are tested against ramp bodies")
 end
 
+-- A busy plank does not end the commitment: it used to drop the lane to the open-road line (across the cheek), and declining the ramp for the lap sent the kart
+-- across the cheek instead. A committed kart keeps aiming for the plank (the driver holds its lane while the target is occupied); only the time budget declines it.
+do
+    local offset,half=normal.offset,normal.width/2
+    local a=driver.new(3);a.seed=731;a.lateral=offset+half+1.0
+    local k=at(normal.node-14,a.lateral,20)
+    local blocker=at(normal.node-12,offset,20)
+    blocker.track_distance=nil
+    local karts={k,blocker}
+    traffic.scan(a,k,karts,cathedral,normal.node-14,0)
+    special.think(a,k,cathedral,normal.node-14,{routes={},risk=.9,jump_skill=.95,shortcut_skill=.9,clearance=2},0,{next_gate=1,position=3},1)
+    check(not (a.ramp_declined and a.ramp_declined["gap_normal:0"]),"a committed kart that finds the plank busy keeps its commitment")
+    check(a.jump_approach and a.jump_ramp==normal and math.abs(a.jump_lane-offset)<1e-6,"it keeps aiming for the plank instead of the open-road line")
+    local free=driver.new(4);free.seed=731;free.lateral=offset+half+1.0
+    special.think(free,at(normal.node-14,free.lateral,20),cathedral,normal.node-14,{routes={},risk=.9,jump_skill=.95,shortcut_skill=.9},0,{next_gate=1,position=3},1)
+    check(not (free.ramp_declined and free.ramp_declined["gap_normal:0"]),"with a clear plank the same kart commits")
+end
+
+-- A kart on the plank has no lane to change, so it never runs out of time for one: lined up it keeps the plank to the ramp (the steering lag used to decline it inside 35 m).
+do
+    local offset=normal.offset
+    for back=2,8 do
+        local a=driver.new(3);a.seed=731;a.lateral=offset+.3
+        special.think(a,at(normal.node-back,a.lateral,24),cathedral,normal.node-back,{routes={},risk=.2,jump_skill=.2,shortcut_skill=.2},0,{next_gate=1,position=3},1)
+        check(not (a.ramp_declined and a.ramp_declined["gap_normal:0"]) and a.jump_approach and a.jump_ramp==normal,"a kart lined up with the plank keeps it "..back.." nodes from the ramp")
+    end
+end
+
+-- A kart lined up with the plank keeps its lane when the plank gets busy: dropping to the open-road line crosses the cheek.
+do
+    local offset=normal.offset
+    local a=driver.new(3);a.seed=731;a.lateral=offset+.4
+    local k=at(normal.node-12,a.lateral,22)
+    local blocker=at(normal.node-10,offset+1.0,22)
+    traffic.scan(a,k,{k,blocker},cathedral,normal.node-12,0)
+    special.think(a,k,cathedral,normal.node-12,{routes={},risk=.9,jump_skill=.95,shortcut_skill=.9},0,{next_gate=1,position=3},1)
+    check(a.jump_approach and a.jump_ramp==normal and math.abs(a.jump_lane-offset)<1e-6,"a kart lined up with a busy plank holds the plank lane")
+end
+
 -- Between the cheeks of a declined ramp a kart can only go up it; beside the ramp it leaves on its own side, never across the ramp.
 do
     local offset,half=normal.offset,normal.width/2
@@ -209,8 +280,8 @@ do
         local c=quality.config(world.ai,difficulty.get(mode),entries,731)
         for _,candidate in ipairs(c.personalities) do if candidate.identity==identity then return candidate.severe end end
     end
-    check(severity("headliner","jax_riot:default")>severity("headliner","ella_rune:steady_climber"),"risk-takers carry the larger severe-error share")
-    check(severity("warm_up","jax_riot:default")<severity("headliner","jax_riot:default"),"Warm-Up softens the severe errors")
+    check(severity("headliner","jax_monroe")>severity("headliner","sage_chen"),"risk-takers carry the larger severe-error share")
+    check(severity("warm_up","jax_monroe")<severity("headliner","jax_monroe"),"Warm-Up softens the severe errors")
 end
 
 -- The final lap raises the appetite to attack; it never removes the occupied-space rules.

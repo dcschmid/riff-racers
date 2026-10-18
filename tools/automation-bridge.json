@@ -1,0 +1,8 @@
+{
+  "name": "defold/extension-automation-bridge",
+  "version": "2.5.0",
+  "url": "https://github.com/defold/extension-automation-bridge/archive/refs/tags/2.5.0.zip",
+  "sha256": "95db125bc9c227ba4ab13508f00cfa5354fa1be7d242a4b61cf196c9989ae907",
+  "defold_min_version": "1.13.1",
+  "license": "none declared in the repository (checked 2026-10-18); debug builds only, never in release, bundle or web builds"
+}

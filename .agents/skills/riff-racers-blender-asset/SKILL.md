@@ -1,11 +1,17 @@
 ---
 name: riff-racers-blender-asset
-description: Create, adapt, validate, and export Premium Stylized Low-Poly Anime Racing Blender assets for the Riff Racers Defold kart-racing project. Use for props, track modules, karts, landmarks, collision meshes, materials, CC0 asset adaptation, and GLB delivery.
+description: Technical delivery helper for the riff-racers-3d coordinator, with established Riff Racers Blender templates, provenance, collision and GLB export guidance for Defold 1.14.0.
 ---
 
 # Riff Racers Blender Asset Creator
 
-Use this skill whenever work touches Blender assets for Riff Racers.
+For Blender asset work, first load
+[riff-racers-3d](../../../.claude/skills/riff-racers-3d/SKILL.md) via the repository
+path `.claude/skills/riff-racers-3d/SKILL.md`. This legacy entry point remains a
+subordinate technical delivery helper. The binding production workflow is
+`docs/3d-asset-pipeline.md`; external specialists are selected by Blender Director.
+Supplied reference artwork guides direct live Blender MCP modeling and repeated
+comparison, not a generated base mesh or automatic asset-pack substitution.
 
 The goal is not merely to produce a model. The goal is to deliver a **game-ready, stylistically coherent, legally traceable, performance-conscious GLB asset** that fits the existing Defold project.
 
@@ -31,7 +37,7 @@ Do not rewrite the asset pipeline to depend on host-installed Blender Python pac
 ## Mandatory operating rules
 
 1. Inspect the repository and existing art/asset conventions before creating anything.
-2. Reuse or adapt approved CC0 assets when that gives a better result than rebuilding from scratch.
+2. Model directly from supplied references. Adapt approved CC0 assets only when the task calls for adaptation; do not substitute them for a specified design.
 3. Never edit files in `assets/source/`.
 4. Preserve masters in `assets/blender/`. Build candidates under `build/scratch`;
    publish to master/runtime paths only for an explicitly requested replacement.
@@ -41,7 +47,7 @@ Do not rewrite the asset pipeline to depend on host-installed Blender Python pac
    Low-poly is a deliberate style, not aggressive polygon reduction. Use enough
    geometry for silhouette, anime faces, round wheels and deformation. Soft ranges
    never reject assets; report metrics and optimize after visual review.
-8. Use MCP for Blender (server `blender`, read `docs/blender-mcp.md` first) when it is available, but keep the resulting `.blend` scene understandable to a human.
+8. Use the existing MCP for Blender exclusively (server `blender`, read `docs/blender-mcp.md` first). If unavailable, diagnose that setup; no competing MCP or saved-script/headless modeling fallback. Keep the `.blend` scene understandable to a human.
 9. Prefer a small number of reusable materials.
 10. Geometry should communicate shape; do not hide weak forms behind complex materials.
 11. Keep collision geometry simpler than visual geometry.
@@ -57,11 +63,11 @@ Do not rewrite the asset pipeline to depend on host-installed Blender Python pac
 Before editing, inspect:
 - `docs/art-style.md`
 - `docs/asset-rules.md`
-- `docs/worlds/iron-chorus.md` when present
+- the requested world's documentation (Iron Chorus only for an Iron Chorus task)
 - existing processed assets near the requested asset category
 - existing naming conventions and material palette
 
-Also read the supporting references in this skill:
+Read relevant supporting references for the requested category:
 - `references/art-direction.md`
 - `references/defold-glb-rules.md`
 - `references/track-modules.md`
@@ -101,7 +107,7 @@ For adapted CC0 assets:
 - remove irrelevant parts
 - optimize only after silhouette, proportions, style, deformation, materials and
   in-game appearance pass review; use separate LOD copies for reductions
-- replace inconsistent materials with the Riff Racers palette
+- preserve authored master materials; prepare compatible export copies and explicitly integrate any new runtime bindings
 - make the result visually belong to Riff Racers rather than looking like an untouched asset-pack object
 
 ### 4. Scene hygiene
@@ -119,7 +125,7 @@ Before export:
 
 ### 5. Validate visually
 
-Whenever MCP for Blender or local Blender rendering is available, create quick validation views (`look` with `angles` gives an auto-framed multi-view sheet; `wireframe`/`xray` shading shows topology):
+Use live Blender MCP for validation views (`look` with `angles` gives an auto-framed multi-view sheet; `wireframe`/`xray` shading shows topology):
 - front
 - side
 - rear when relevant
@@ -132,11 +138,12 @@ Review gameplay readability and hero/garage presentation; both are quality requi
 
 Export to GLB using the project conventions.
 
-Default destination:
-`assets/processed/<world-or-category>/<asset-name>.glb`
+Candidate destination: `build/scratch/<task>/<asset-name>.glb`.
+For an explicitly requested delivery/replacement, publish approved runtime output
+to `assets/processed/<world-or-category>/<asset-name>.glb`.
 
-Keep the source `.blend` under:
-`assets/blender/<world-or-category>/<asset-name>.blend`
+Keep candidate masters in `build/scratch`; approved editable masters live under
+`assets/blender/<world-or-category>/<asset-name>.blend`.
 
 ### 7. Validate exported result
 
@@ -150,7 +157,9 @@ After export, verify:
 - exported asset can be referenced by the game
 - no duplicate/unwanted objects were exported
 
-Use the bundled validation scripts when practical.
+Use host-side validators for GLBs and live MCP for Blender scene queries. Existing
+standalone bpy scripts remain historical helpers; only the established asset
+rebuild pipeline has a headless exception.
 
 ### 8. Record provenance
 

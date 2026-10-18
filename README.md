@@ -11,6 +11,12 @@ polygon counts are guidance, never quality-reducing limits. The
 contracts. [Repository guide](docs/repository-guide.md) maps current source, assets,
 tools and generated output. Earlier visual-pass reports are historical evidence.
 
+The [3D production pipeline](docs/3d-asset-pipeline.md) starts with supplied
+reference artwork and direct modeling in the existing Blender MCP. Use
+[riff-racers-3d](.claude/skills/riff-racers-3d/SKILL.md) above Blender Director and
+the 94 installed specialists; compare references iteratively and deliver to
+Defold 1.14.0. Pipeline setup does not rebuild existing assets.
+
 ## Linux quick start
 
 Open `game.project` in **Defold 1.14.0** and choose **Project → Build** (Ctrl+B).
@@ -87,7 +93,10 @@ establishes hardware acceleration or a performance baseline.
 
 ## Rebuild assets
 
-Use Blender **4.5 LTS**, tested with 4.5.3. No Blender add-ons are required.
+Production uses the existing MCP for Blender 2.1.9 add-on in Flatpak Blender
+**5.2 LTS**; see [Blender MCP](docs/blender-mcp.md). The established headless
+rebuild pipeline below is separate from live modeling and needs no extra add-ons.
+Blender 4.5.3 was its earlier tested baseline.
 
 ```sh
 BLENDER=/path/to/blender ./tools/assets build

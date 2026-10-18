@@ -1,6 +1,7 @@
 -- Catalog boundary and per-kart cosmetic loadouts. No GUI, engine or handling mutations.
 local data=require "game.content.foundation.garage"
 local roster=require "game.content.racers"
+local definitions=require "game.core.racers.definitions"
 local rewards=require "game.core.progression.rewards"
 local M={data=data,slots=data.slots,categories=data.categories}
 function M.slot(id) for _,s in ipairs(data.slots) do if s.id==id then return s end end end
@@ -14,12 +15,17 @@ function M.selected(profile)
     local fallback=roster.entries[1]
     local function choice(kind,defs,id)
         local chosen=(profile.equipped or {})[kind]
-        return chosen and defs[chosen] and ((profile.unlocks or {})[kind] or {})[chosen] and chosen or id
+        return chosen and defs[chosen] and defs[chosen].available~=false and ((profile.unlocks or {})[kind] or {})[chosen] and chosen or id
     end
     return {kart=choice("kart",roster.karts,fallback.kart),driver=choice("driver",roster.drivers,fallback.driver)}
 end
 function M.roster(kind)
-    local list={};for id,d in pairs(kind=="kart" and roster.karts or roster.drivers) do list[#list+1]=d end
+    local list={}
+    if kind~="kart" then      -- drivers keep the official roster order
+        for _,id in ipairs(definitions.order) do if definitions.available(id) then list[#list+1]=definitions.driver(id) end end
+        return list
+    end
+    for id,d in pairs(roster.karts) do list[#list+1]=d end
     table.sort(list,function(a,b)
         local starter=roster.entries[1][kind]
         if a.id==starter then return true elseif b.id==starter then return false end

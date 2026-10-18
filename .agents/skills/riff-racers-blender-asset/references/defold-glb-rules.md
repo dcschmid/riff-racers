@@ -1,13 +1,16 @@
 # Defold GLB Delivery Rules
 
 These are project defaults. If the existing Riff Racers repository already defines stricter conventions, the repository wins.
+Use `.claude/skills/riff-racers-3d/references/defold-export.md` and
+`docs/3d-asset-standard.md` for the confirmed Defold 1.14.0 binding; this helper
+does not establish a new material, collision naming or external-engine contract.
 
 ## Units and scale
 
 - Model in meters.
 - Keep real gameplay dimensions explicit.
 - Avoid compensating for wrong scale inside Defold.
-- Apply scale before final export unless the project intentionally relies on transforms.
+- Prepare scale/transforms on independent export copies; preserve intentional master transforms.
 
 ## Orientation
 
@@ -65,7 +68,7 @@ Before export:
 
 Visual and collision geometry should be separate when collision complexity matters.
 
-Suggested naming:
+Optional working-scene labels (not a Defold import schema):
 - `VIS_<name>`
 - `COL_<name>`
 
@@ -76,6 +79,8 @@ Collision meshes should be:
 - free of tiny decorative protrusions
 
 Do not use detailed visual geometry as collision merely because it is convenient.
+Track JSON/builders and existing Bullet resources own gameplay collision. Labels
+alone never generate it; do not adopt Unreal UCX names or change route footprints.
 
 ## File naming
 

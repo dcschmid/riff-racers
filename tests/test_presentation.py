@@ -11,7 +11,7 @@ class PresentationTests(unittest.TestCase):
     def errors(self): return validate_content(self.catalog,self.roster,self.life)
     def test_combinations_valid(self): self.assertEqual(self.errors(),[])
     def test_roster_extension_is_not_rejected_by_starter_count(self):
-        self.roster['drivers']['hero']=dict(self.roster['drivers']['kira_volt'],id='hero',display_name='Hero')
+        self.roster['driver_assets']['hero']=dict(self.roster['driver_assets']['kira_volt'],id='hero')
         self.assertEqual(self.errors(),[])
     def test_unknown_driver_rejected(self):
         self.roster['entries'][0]['driver']='ghost'; self.assertIn('unknown race combination',self.errors())

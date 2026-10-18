@@ -1,5 +1,12 @@
 # Blender MCP on this machine: MCP for Blender + Flatpak Blender
 
+Production entry point: [3d-asset-pipeline.md](3d-asset-pipeline.md) and
+`.claude/skills/riff-racers-3d/SKILL.md`, above `blender-director` and selected
+specialists. The external collection complements this existing MCP; its old
+tool names/setup examples do not replace this configuration. Use `look` for
+external screenshot examples and `execute_blender_code` for direct modeling.
+Reference art is visual truth; no Local 3D Forge / TripoSR base-mesh step.
+
 Read this before touching Blender in a new session. Decision of 2026-10-08 (owner, supersedes the earlier decision of the same day for
 `blender-ai-mcp`): **MCP for Blender** (`ahujasid/mcp-for-blender`, MIT, formerly `blender-mcp`) is the one Blender automation surface for Claude
 Code, Codex and OMP. Reason: it is the most actively maintained Blender MCP (release 2.1.9 on 2026-10-06, pushed the same day, ~30k stars, a
@@ -77,7 +84,9 @@ materials). Verify with measurements, not by eye alone: `look` with `angles` (au
 shader nodes up by type, never by name; read enum identifiers instead of hardcoding them (the server's own instructions). Flatpak Blender cannot read
 or write the host's `/tmp` (its own `/tmp` is private); put renders, reference images, exports and any file you hand to `look` under `build/scratch/`
 or another path below the home folder. The server's own capture files use `TMPDIR` (table above).
-The user-level skill `mm-blender-asset-pipeline` and the project skill `riff-racers-blender-asset` describe the same workflow.
+The project coordinator is `riff-racers-3d`; `riff-racers-blender-asset` remains
+its subordinate delivery helper. User-level Blender skills and the external
+collection follow this project's reference, MCP and Defold rules.
 
 ## Client configuration
 

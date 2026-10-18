@@ -24,8 +24,8 @@ function M.plan(ai,kart,track,node,u,p,profile)
     profile=profile or {tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}}
     local t=profile.tuning
     local wx=ai.wx
-    -- Race pace: an AI driver uses only a share of the top-speed margin of a fast kart (never more than the kart can do), so the kart
-    -- table does not decide the order of the field. A slow kart is simply slow. This only ever lowers the AI's target, never raises it.
+    -- A fast kart's top-speed margin is only used up to ai.json kart_speed_share. Production fields never meet a fast kart (AI karts perform like the
+    -- starter kart, see runtime.new), so this is a guard for hand-built sessions: it only ever lowers the target, never raises it.
     local multiplier=profile.handling.speed_multiplier or 1
     if multiplier>1 then multiplier=1+C.kart_speed_share*(multiplier-1) end
     local maximum=t.maximum_speed*multiplier
@@ -44,7 +44,7 @@ function M.plan(ai,kart,track,node,u,p,profile)
         local curve=d.curvature/(1+math.abs(d.curvature)*d.width*C.corner_width_radius*p.precision)
         local limit=M.limit(curve,profile,p,kart,wx)
         if ai.state=="DEFEND" or ai.state=="OVERTAKE" then limit=limit*(.94+.06*p.cornering) end
-        if point.drift and p.drift and math.abs(d.curvature)<.045*(wx and not wx.dry and wx.drift_band or 1) then limit=limit*math.min(1.12,t.drift_steering) end
+        if d.drift and p.drift and math.abs(d.curvature)<C.drift_curve_max*(wx and not wx.dry and wx.drift_band or 1) then limit=limit*math.min(1.12,t.drift_steering) end
         -- Low authored speeds identify technical hazards/descent entries that curvature alone cannot describe.
         if point.speed<18 then
             local nextp=track.points[i%#track.points+1]

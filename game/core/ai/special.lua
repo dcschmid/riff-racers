@@ -151,17 +151,30 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                 local key=r.id..":"..lap
                 if ai.plan[key]==nil then
                     local stage=(lap or 0)/track.laps
-                    local chase=driver and driver.position>3 and .15+stage*.2 or -.1
-                    local value=util.clamp(info.gain/2+C.route_min_gain,0,1)
+                    -- A driver trailing the leaders gambles a little more; the front is not penalised for being there.
+                    local chase=driver and driver.position>3 and .15+stage*.2 or 0
+                    local value=util.clamp(info.gain/C.route_value_scale+C.route_min_gain,0,1)
                     -- Appetite is the driver's own taste for this route (the personality trait, whatever the difficulty); competence only
                     -- scales how often that taste is acted on. A cautious driver stays cautious at Legendary, a hunter stays a hunter in Warm-Up.
                     local appetite=util.clamp((p.routes[r.id] or 0)/math.max(p.shortcut_skill,.05),0,1)
                     local want=util.clamp((appetite-C.route_appetite_floor)/(1-C.route_appetite_floor),0,1)^C.route_appetite_curve
                     local ability=util.clamp(C.route_ability_floor+C.route_ability_slope*p.shortcut_skill,0,1)
-                    local chance=want*ability*value*(1+chase)*(.6+.4*p.risk)
-                    if info.risk>.5 then chance=chance*(.3+.7*p.jump_skill) end
+                    -- A clear, safe gain is taken by every competent driver: a corridor with no jump costs a careful driver nothing that its own
+                    -- skill does not cover, so taste only moves the odds a little. The bold line over a gap stays a matter of taste and nerve.
+                    local safe=info.risk<=.5
+                    local chance
+                    if safe then chance=(C.route_safe_floor+(1-C.route_safe_floor)*want)*ability*value*(1+chase)
+                    else
+                        -- The bold line over a gap is an expected-value decision. The driver knows how often it misses the launch (its jump skill) and
+                        -- what a miss costs; a cautious driver weighs that cost heavier, a bold one lighter. Skill raises the odds for everyone, taste
+                        -- decides the marginal calls: at Legendary every driver takes a gap it clears nearly every time, at Headliner only the bold do.
+                        local miss=C.launch_fault*(1-p.jump_skill)
+                        local cost=C.fault_cost*(1.6-p.risk)
+                        local ev=info.gain*(1-miss)-miss*cost
+                        chance=util.clamp(ev/(C.route_ev_scale*math.max(info.gain,.5)),0,1)*(.75+.25*want)*(1+chase)
+                    end
                     chance=util.clamp(chance,0,1)
-                    ai.plan[key]=p.shortcut_skill>=info.skill and random.choice(ai.seed,ai.id,lap,index)<chance
+                    ai.plan[key]=p.shortcut_skill>=info.skill and random.choice(ai.seed,ai.key or ai.id,lap,index)<chance
                 end
                 if ai.plan[key] and distance<C.jump_boost_reserve_distance and distance>C.route_plan_distance and info.jump_speed>tuning.maximum_speed and not kart.boost_ready and kart.boost_time<distance/math.max(kart.speed,1) then ai.plan[key]=false end
                 if ai.plan[key] and info.jump_speed>tuning.maximum_speed then ai.boost_reserve=true end
@@ -175,7 +188,14 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                         if distance<C.route_abort_distance and (kart.speed<info.min_speed or math.abs(util.angle(heading-kart.yaw))>C.jump_entry_angle) then
                             ai.plan[key]=false;ai.route_candidate=nil;ai.reason="unsafe shortcut approach"
                         elseif distance<math.max(C.route_entry_look_min,kart.speed*C.route_entry_look_time) and kart.speed>=info.min_speed then
-                            ai.route=r;ai.route_state=nil;ai.route_entered=false;ai.route_validated=false;ai.route_since=time;ai.state="SHORTCUT";ai.reason="time gain and safe entry";break
+                            -- A launch over a gap can be misjudged, with the odds the driver's own jump skill implies (once per attempt: a pure function of the
+                            -- seed, the driver, the lap and the route). The driver feels it before committing and backs out: no gain, a lost run-up. Skilled
+                            -- drivers hardly ever; nobody never.
+                            if info.jump_speed>0 and random.choice(ai.seed,ai.key or ai.id,lap,200+index)<C.launch_fault*(1-p.jump_skill) then
+                                ai.plan[key]=false;ai.route_candidate=nil;ai.stats.launch_faults=(ai.stats.launch_faults or 0)+1;ai.reason="unsure of the launch"
+                            else
+                                ai.route=r;ai.route_state=nil;ai.route_entered=false;ai.route_validated=false;ai.route_since=time;ai.state="SHORTCUT";ai.reason="time gain and safe entry";break
+                            end
                         end
                     elseif distance<C.route_abort_distance and (not safe or kart.speed<info.min_speed) then ai.plan[key]=false end
                 end
@@ -223,7 +243,7 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
     -- Paired normal/risk ramps: choose once per lap, never switch during the approach.
     local selected=best
     for index,r in ipairs(track.ramps) do
-        if r.node==best.node and r.variant=="risk" and random.choice(ai.seed,ai.id,lap,index+100)<p.jump_skill*p.risk*.45
+        if r.node==best.node and r.variant=="risk" and random.choice(ai.seed,ai.key or ai.id,lap,index+100)<p.jump_skill*p.risk*.45
             and (not driver or driver.position>1) then selected=r end
     end
     local hint=selected.ai_hint or {}
@@ -237,6 +257,7 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
     -- decided, a kart over the flanks of either ramp of the pair gets clear on the nearer side, or lines up, and eases off just enough to
     -- make it in time. Nothing here reacts to a particular kart.
     local committed=true
+    local slack=math.max(0,(selected.width or 5)/2-C.ramp_cheek_margin)
     if track.palette and track.palette.masonry then
         ai.ramp_declined=ai.ramp_declined or {}
         local key=selected.id..":"..lap
@@ -244,12 +265,19 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
         local rate=C.lane_rate*C.ramp_lane_share
         local room=math.max(0,meters-(selected.length or 8)/2-C.ramp_settle)
         local available=math.max(.05,room/math.max(kart.speed,6))
-        local slack=math.max(0,(selected.width or 5)/2-C.ramp_cheek_margin)
-        local to_plank=math.max(0,math.abs(lane-here)-slack)/rate+C.ramp_lag
+        -- A kart already on the plank has no lane to change: the steering lag only counts when it still has to cross. (Counted always, it declined every
+        -- kart inside the last 35 m, lined up or not, and sent them across the cheek to the open-road line.)
+        local excess=math.max(0,math.abs(lane-here)-slack)
+        local to_plank=excess>0 and excess/rate+C.ramp_lag or 0
         if not ai.ramp_declined[key] and to_plank>available then
             ai.ramp_declined[key]=true;ai.stats.ramps_declined=(ai.stats.ramps_declined or 0)+1
         end
         committed=not ai.ramp_declined[key]
+        -- A lane change that only just fits needs a margin: the kart answers the wheel later than the plan assumes (measured on Machine Reign's hammer ramps: committed
+        -- karts 1-2 m short of the plank, at 15-27 m/s). A tight approach eases off so that the time left exceeds the time needed by `ramp_late_margin`.
+        if committed and to_plank*C.ramp_late_margin>available then
+            ai.ramp_speed=math.min(ai.ramp_speed or math.huge,math.max(C.ramp_min_speed,room/(to_plank*C.ramp_late_margin)))
+        end
         local edge=(track.points[node].width or track.width)/2-tuning.radius-.45
         for _,other in ipairs(track.ramps) do
             if other.node==selected.node then
@@ -281,7 +309,11 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
         end
         if not committed then return end
     end
-    if traffic.clear(ai,lane,math.min(meters+5,18),5,ai.clearance or C.kart_clearance) then
+    -- Once a driver is committed to a stone plank it stays committed: the time budget above is the only reason to give it up. A busy plank used to drop the lane
+    -- target to the open-road line, which runs across the cheek (measured on Frostfire's Valhalla ramps: 32 hits above 12 m/s in 10 races, all at the same corner of the same
+    -- cheek), and declining it for the lap sent the kart across the cheek instead. Traffic on the plank is handled where it belongs: the driver holds its lane while the
+    -- target lane is occupied, and the speed follows the kart ahead.
+    if (track.palette and track.palette.masonry) or traffic.clear(ai,lane,math.min(meters+5,18),5,ai.clearance or C.kart_clearance) then
         ai.jump_approach=true;ai.jump_lane=lane;ai.jump_ramp=selected;ai.state="JUMP_APPROACH";ai.reason="align before ramp"
     end
 end

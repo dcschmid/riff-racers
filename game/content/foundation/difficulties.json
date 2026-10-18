@@ -13,8 +13,8 @@
     "lap_count": 3,
     "character": "FORGIVING",
     "ai": {
-      "corner_execution": 0.64,
-      "braking_execution": 0.66,
+      "corner_execution": 0.6,
+      "braking_execution": 0.62,
       "throttle_execution": 0.78,
       "overtaking": 0.18,
       "defending": 0.12,
@@ -24,11 +24,12 @@
       "jump_competence": 0.15,
       "mistakes_per_minute": 1.4,
       "reaction_delay": 0.34,
-      "line_accuracy": 0.52,
+      "line_accuracy": 0.5,
       "risk_tolerance": 0.2,
       "recovery_skill": 0.48,
       "boost_timing": 0.25,
-      "mistake_severity": 0.4
+      "mistake_severity": 0.4,
+      "drift_execution": 0.24
     }
   },
   {
@@ -45,8 +46,8 @@
     "lap_count": 5,
     "character": "CASUAL",
     "ai": {
-      "corner_execution": 0.76,
-      "braking_execution": 0.77,
+      "corner_execution": 0.68,
+      "braking_execution": 0.69,
       "throttle_execution": 0.86,
       "overtaking": 0.38,
       "defending": 0.28,
@@ -56,11 +57,12 @@
       "jump_competence": 0.33,
       "mistakes_per_minute": 1.0,
       "reaction_delay": 0.26,
-      "line_accuracy": 0.68,
+      "line_accuracy": 0.58,
       "risk_tolerance": 0.38,
       "recovery_skill": 0.62,
       "boost_timing": 0.42,
-      "mistake_severity": 0.7
+      "mistake_severity": 0.7,
+      "drift_execution": 0.42
     }
   },
   {
@@ -77,8 +79,8 @@
     "lap_count": 7,
     "character": "RECOMMENDED",
     "ai": {
-      "corner_execution": 0.88,
-      "braking_execution": 0.87,
+      "corner_execution": 0.74,
+      "braking_execution": 0.74,
       "throttle_execution": 0.93,
       "overtaking": 0.66,
       "defending": 0.6,
@@ -88,11 +90,12 @@
       "jump_competence": 0.61,
       "mistakes_per_minute": 0.65,
       "reaction_delay": 0.19,
-      "line_accuracy": 0.84,
+      "line_accuracy": 0.68,
       "risk_tolerance": 0.6,
       "recovery_skill": 0.77,
       "boost_timing": 0.66,
-      "mistake_severity": 1.0
+      "mistake_severity": 1.0,
+      "drift_execution": 0.59
     }
   },
   {
@@ -109,8 +112,8 @@
     "lap_count": 9,
     "character": "SHARP",
     "ai": {
-      "corner_execution": 0.96,
-      "braking_execution": 0.95,
+      "corner_execution": 0.82,
+      "braking_execution": 0.82,
       "throttle_execution": 0.98,
       "overtaking": 0.84,
       "defending": 0.82,
@@ -120,11 +123,12 @@
       "jump_competence": 0.84,
       "mistakes_per_minute": 0.36,
       "reaction_delay": 0.14,
-      "line_accuracy": 0.94,
+      "line_accuracy": 0.77,
       "risk_tolerance": 0.78,
       "recovery_skill": 0.9,
       "boost_timing": 0.85,
-      "mistake_severity": 1.0
+      "mistake_severity": 1.0,
+      "drift_execution": 0.74
     }
   },
   {
@@ -141,8 +145,8 @@
     "lap_count": 11,
     "character": "RELENTLESS",
     "ai": {
-      "corner_execution": 1.0,
-      "braking_execution": 0.99,
+      "corner_execution": 0.85,
+      "braking_execution": 0.85,
       "throttle_execution": 1.0,
       "overtaking": 0.97,
       "defending": 0.96,
@@ -152,11 +156,12 @@
       "jump_competence": 0.97,
       "mistakes_per_minute": 0.2,
       "reaction_delay": 0.1,
-      "line_accuracy": 0.98,
+      "line_accuracy": 0.82,
       "risk_tolerance": 0.9,
       "recovery_skill": 0.98,
       "boost_timing": 0.97,
-      "mistake_severity": 1.0
+      "mistake_severity": 1.0,
+      "drift_execution": 0.84
     }
   }
 ]
