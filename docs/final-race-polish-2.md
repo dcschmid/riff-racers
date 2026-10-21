@@ -33,7 +33,7 @@ remain a content task, not a tuning task.
 
 `game/content/foundation/difficulties.json` is the single source (`racer_count`, `lap_count`); generated Lua, the HUD, setup,
 pause, results, records and the AI counts derive from it. `tests/competitive_ai.lua`, `tests/final_polish.lua` and
-`tools/validation/foundation.py` assert 12 racers and `2·rank+1` laps; `rubber_band` is validated to be exactly 0. A search for old
+`tools/validation/foundation.py` assert 12 racers and `2·rank+1` laps; `rubber_band` is validated to be exactly 0. A search for old **Update, 20 October 2026:** the rule changed on the owner's decision; `rubber_band` is now the strength (0..1, shipped 1.0) of a bounded pack pace that never goes beyond a flawless driver and writes no kart field ([ai-pressure.md](ai-pressure.md) section 7).
 assumptions found only historical verification documents (`docs/verification.md`, `docs/handover-track-5.md`,
 `docs/frostfire-rescue-pass.md`, `docs/competitive-ai-worklog.md`), which are marked or noted as superseded. No code, UI or test reads
 a 5/6/8/10 field or a 3/4/5/6/7 lap ladder. Native full-distance races on all five tracks completed with the selected lap counts
@@ -253,7 +253,7 @@ Raw data: `docs/reports/race-polish-2-native-final2-races.csv` (final), `race-po
 **Catch-up:** `rubber_band` is 0 on every difficulty, validated by `tools/validation/foundation.py` and asserted in `tests/race_polish.lua`, which also
 checks that no AI module reads a rubber-band value (only `quality.lua` forces it to 0). The only position-dependent decisions are the existing shortcut
 willingness (`chase`: +15% to +35% when behind P3, −10% when leading, scaling the driver's own appetite, not replacing it) and the new final-lap urgency (a function of lap, not of
-the player). There are no leader penalties and no scripted events.
+the player). There are no leader penalties and no scripted events. **Update, 20 October 2026:** the rule changed on the owner's decision; `rubber_band` is now the strength (0..1, shipped 1.0) of a bounded pack pace that never goes beyond a flawless driver and writes no kart field ([ai-pressure.md](ai-pressure.md) section 7).
 
 **Same physics:** AI drivers write ordinary throttle, brake, steer and drift controls into the shared kart controller. Top speed, acceleration, braking, grip, boost and
 collision response are the kart's. The one AI-side modifier this pass added only *lowers* the AI's target (`kart_speed_share = 0`: the AI paces to the baseline top speed

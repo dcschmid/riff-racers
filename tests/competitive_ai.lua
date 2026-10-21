@@ -19,7 +19,7 @@ local count=0
 local function check(ok,message) count=count+1;assert(ok,message) end
 for i,d in ipairs(difficulty.data) do
     check(d.racer_count==12 and d.lap_count==2*i+1,"final full-field difficulty race format")
-    check(d.reward_multiplier==({.75,1,1.25,1.5,2})[i] and d.rubber_band==0,"rewards and no hidden catch-up")
+    check(d.reward_multiplier==({.75,1,1.25,1.5,2})[i] and d.rubber_band>=0 and d.rubber_band<=1,"rewards and a pack-pace strength inside [0,1]")
 end
 local formats=fixtures.loop()
 local original_laps=formats.laps
@@ -378,6 +378,24 @@ local clean_route=timing_control(nil)
 local imperfect_route=timing_control("early_brake")
 check(imperfect_route.speed_target<clean_route.speed_target-.5 and imperfect_route.brake>clean_route.brake,
     "a committed shortcut preserves a contextual timing error in actual controls")
+-- An attack with the Remix in hand spends it at once (ai.json attack_boost_latency 0); the neutral value keeps the driver's usual latency.
+do
+    local C=require "game.content.foundation.ai"
+    local track=fixtures.loop{speed=20};query.prepare(track);path.prepare(track);special.prepare(track)
+    local config=quality.config(world.ai,difficulty.get("headliner"),entries,731,track)
+    local function boosts(state)
+        local a=driver.new(1);a.random=random.seed(731,1);a.state=state
+        a.next_decision=math.huge;a.planned_speed=25;a.cruise_speed=25;a.following_distance=3
+        local kart=controller.new{x=0,z=10,y=.28,yaw=0};kart.speed=24;kart.vz=24;kart.boost_ready=true
+        return driver.step(a,kart,track,{kart},config,0,1,{position=1},1/60).boost
+    end
+    local latency=C.attack_boost_latency
+    check(latency==0 and boosts("OVERTAKE")==true,"an attacker with the Remix ready fires it at once")
+    check(boosts("RACE_LINE")==false,"a free-running driver keeps its usual latency")
+    C.attack_boost_latency=1
+    check(boosts("OVERTAKE")==false,"and the neutral value gives the attacker no head start")
+    C.attack_boost_latency=latency
+end
 local blocked=controller.new{x=0,z=11,y=.28,yaw=0};blocked.speed=8;blocked.vz=8
 local late_route=timing_control("late_brake",blocked)
 check(late_route.speed_target<=4.001,"late braking never overrides immediate occupied-space safety")

@@ -1,0 +1,4 @@
+material: "/game/render/wx_marks.material"
+vertices: "/game/content/fx/weather/wx_marks.buffer"
+primitive_type: PRIMITIVE_TRIANGLES
+position_stream: "position"

@@ -16,8 +16,8 @@ function M.step(session)
                 local closing=math.max(0,-(a.vx-b.vx)*nx-(a.vz-b.vz)*nz)
                 local contact_id="kart:"..i..":"..j
                 local wa,wb=session.profiles[i].weight,session.profiles[j].weight
-                events.emit(session.bus,"significant_collision",{driver_id=i,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,-a.vx*nx-a.vz*nz)})
-                events.emit(session.bus,"significant_collision",{driver_id=j,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,b.vx*nx+b.vz*nz)})
+                events.emit(session.bus,"significant_collision",{driver_id=i,other_id=j,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,-a.vx*nx-a.vz*nz)})
+                events.emit(session.bus,"significant_collision",{driver_id=j,other_id=i,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,b.vx*nx+b.vz*nz)})
                 controller.contact(a,nx,nz,depth*wb/(wa+wb),tuning)
                 controller.contact(b,-nx,-nz,depth*wa/(wa+wb),tuning)
             end

@@ -14,6 +14,7 @@ local SPECS={
     {group="TL",mod=require "game.ui.hud.w_rivals"},
     {group="TL",mod=require "game.ui.hud.w_debug"},
     {group="TR",mod=require "game.ui.hud.w_times"},
+    {group="TR",mod=require "game.ui.hud.w_weather"},
     {group="BL",mod=require "game.ui.hud.w_groove"},
     {group="BR",mod=require "game.ui.hud.w_speed"},
     {group="TC",mod=require "game.ui.hud.w_callouts"},

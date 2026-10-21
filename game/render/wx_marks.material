@@ -1,0 +1,8 @@
+name: "wx_marks"
+tags: "wx_marks"
+vertex_program: "/game/render/wx_marks.vp"
+fragment_program: "/game/render/wx_marks.fp"
+vertex_space: VERTEX_SPACE_LOCAL
+vertex_constants { name: "wx_marks_a" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 1 w: 0 } }
+vertex_constants { name: "wx_cam" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+vertex_constants { name: "wx_marks_b" type: CONSTANT_TYPE_USER value { x: 1 y: 0 z: 0 w: 0 } }

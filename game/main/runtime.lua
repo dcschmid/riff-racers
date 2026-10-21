@@ -24,8 +24,13 @@ local telemetry=require "game.core.race.telemetry"
 local ai_path=require "game.core.ai.path"
 local ai_special=require "game.core.ai.special"
 local contacts=require "game.core.race.contact"
+local incidents=require "game.core.race.incidents"
+local rivalry=require "game.core.ai.rivalry"
+local rivalry_config=require "game.content.foundation.rivalry"
 local weather=require "game.core.weather.manager"
 local weather_gameplay=require "game.core.weather.gameplay"
+local puddles=require "game.core.weather.puddles"
+local shelter=require "game.core.weather.shelter"
 local M={}
 local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
 function M.new(world,track,environment,options)
@@ -58,7 +63,18 @@ function M.new(world,track,environment,options)
                     if i==1 then session.banner=session.banners[i] end
                 end
             end
+        end,
+        on_surface=function(text)                              -- the road itself changed: it is wet, it is white (said once)
+            for i,p in ipairs(session.participants or {}) do
+                if p.type=="human" then
+                    session.banners[i]={text=text,time=2.4}
+                    if i==1 then session.banner=session.banners[i] end
+                end
+            end
         end}) or weather.disabled()
+    session.puddles=session.weather.enabled and puddles.build(track) or {}        -- standing water at planned places (needs the node headings of query.prepare)
+    session.puddle_state={}
+    session.shelter=session.weather.enabled and shelter.build(track.id) or {}      -- roofed places (rain and snow do not fall there)
     session.feedbacks,session.banners={},{}
     session.assists=options.assists or {auto_recovery=true,track_guidance=true}
     session.debug_scoring=options.debug_scoring
@@ -76,6 +92,7 @@ function M.new(world,track,environment,options)
         session.karts[i]=controller.new(query.spawn(track,spawn.node,spawn.lane))
         session.ai[i]=ai_driver.new(i)
         session.ai[i].weather=session.weather.gameplay        -- shared, read only: drivers see the road the karts feel
+        session.ai[i].puddles=session.puddles                 -- the standing water a driver can see on the road (read only)
         session.profiles[i]=definitions.profile(entries[i],tuning,world.handling,not (humans or {{}})[i])        -- a human keeps the chosen kart; the AI performs like the starter kart
         session.pad_cooldowns[i],session.trigger_cooldowns[i]={},{}
         session.routes[i],session.zone_state[i]={},{}
@@ -93,6 +110,13 @@ function M.new(world,track,environment,options)
     race_manager.rank(session.race,session.karts)
     telemetry.new(session,options.telemetry)
     ai_driver.bind(session)
+    -- Dynamic rivalry (docs/rivalry.md): contacts become blamed incidents, incidents become directed grudges, grudges bias existing racecraft decisions.
+    -- Only the layered AI of the difficulty ladder uses it; the numeric calibration probes keep their old behaviour.
+    if session.ai_config.quality and rivalry_config.enabled>0 then
+        incidents.new(session);rivalry.new(session)
+        if options.rivalry_preset and options.rivalry_preset~="" then rivalry.preset(session,session.rivalry,options.rivalry_preset) end
+        for i=1,count do session.ai[i].rivals=session.rivalry end
+    end
     return session
 end
 function M.respawn(session,id,reason)
@@ -118,7 +142,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
     race_manager.step(race,dt)
     if race.phase ~= "racing" then return end
     clock.step(session.clock,dt,session.bus)
-    if session.weather.enabled then weather.step(session.weather,dt,weather.race_progress(race)) end
+    if session.weather.enabled then weather.step(session.weather,dt,weather.race_progress(race));puddles.update(session.puddles,session.weather);shelter.step(session,dt) end
     if session.clock_freeze then session.clock.time=session.clock_freeze end      -- review aid (racing.review_clock): hazards hold one pose
     for _,feedback in ipairs(session.feedbacks) do feedback.time=math.max(0,feedback.time-dt) end
     for _,banner in pairs(session.banners) do banner.time=math.max(0,banner.time-dt) end
@@ -147,6 +171,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
         local profile=session.profiles[i]
         zones.grip(session,i)
         weather_gameplay.apply(kart,session.weather.gameplay)
+        puddles.kart(session,i,kart,dt)
         controller.step(kart,controls,profile.tuning,profile.handling,session.env,dt,function(event,data)
             data.driver_id=i
             if event=="land" then data.ramp_id=kart.ramp end
@@ -203,11 +228,12 @@ function M.step(session,input,dt,autoplay,player_inputs)
     end
     contacts.step(session)
     race_manager.rank(race,session.karts,session.routes)
+    if session.incidents then incidents.step(session,dt);rivalry.step(session,session.rivalry,dt) end
     telemetry.step(session,dt)
     racecraft.step(session)
     score.tick(session)
     for i,d in ipairs(race.drivers) do
-        session.karts[i].race_progress=d.progress
+        session.karts[i].race_progress=d.progress;session.karts[i].race_finished=d.finished
         local zone=session.track.zone_of and session.track.zone_of[d.node]
         if zone and zone~=session.zone[i] then
             session.zone[i]=zone

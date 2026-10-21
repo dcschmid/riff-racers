@@ -62,16 +62,18 @@ function M.plan(ai,kart,track,node,u,p,profile)
     ai.braking_horizon=horizon;ai.cruise_speed=maximum;ai.base_cruise=base
     return math.max(8,target)
 end
-function M.controls(ai,kart,target,p,profile,error)
+-- `hold` (optional, below `target`): the throttle target of a driver that lifts; the brakes keep the plan, so a lift never brakes on the straight.
+function M.controls(ai,kart,target,p,profile,error,hold)
     local t=profile and profile.tuning or tuning
     local forward=kart.vx*math.sin(kart.yaw)+kart.vz*math.cos(kart.yaw)
     local delta=target-forward
+    local reach=(hold or target)-forward
     local throttle,brake=0,0
-    if delta>C.throttle_deadband then throttle=p.throttle
+    if reach>C.throttle_deadband then throttle=p.throttle
     elseif delta<-C.brake_deadband then
         local extra=kart.boost_time>0 and t.acceleration*1.5 or 0
         brake=util.clamp((-delta*5+extra)/(t.braking_force+extra),0,1)
-    elseif kart.boost_time<=0 then throttle=util.clamp(.15+delta*.35,0,p.throttle) end
+    elseif kart.boost_time<=0 then throttle=util.clamp(.15+reach*.35,0,p.throttle) end
     if math.abs(error)>1.1 then throttle=math.min(throttle,.4) end
     ai.throttle,ai.brake=throttle,brake
 end

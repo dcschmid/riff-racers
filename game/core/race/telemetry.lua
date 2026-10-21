@@ -1,6 +1,7 @@
 -- Opt-in session telemetry. No sampling, event listeners or logging when disabled.
 local events=require "game.core.audio.events"
 local C=require "game.content.foundation.ai"
+local R=require "game.content.foundation.rivalry"
 local routes=require "game.core.track.routes"
 local query=require "game.core.track.query"
 local M={}
@@ -40,6 +41,15 @@ function M.new(session,enabled)
     events.on(session.bus,"special_route_enter",function(data)
         local row=t.rows[data.driver_id];row.route_laps[session.race.drivers[data.driver_id].laps+1]=true
     end)
+    -- Rivalry (docs/rivalry.md): escalations and resolved quarrels, bounded.
+    t.rivalry_events={}
+    for _,name in ipairs({"rivalry_change","rivalry_resolved"}) do
+        events.on(session.bus,name,function(data)
+            if #t.rivalry_events>=R.log_size*2 then return end
+            local row={event=name};for k,v in pairs(data) do row[k]=v end
+            t.rivalry_events[#t.rivalry_events+1]=row
+        end)
+    end
     for event,counter in pairs(counters) do
         events.on(session.bus,event,function(data)
             local row=t.rows[data.driver_id];row[counter]=row[counter]+1
@@ -144,6 +154,8 @@ function M.step(session,dt)
         row.state=ai.state;row.target=ai.target
         row.passing_side=ai.pass_side;row.line_offset=ai.lane;row.speed_target=ai.speed_target;row.reason=ai.reason
         for name,value in pairs(ai.stats) do row[name]=value end
+        local rv=session.rivalry
+        if rv then for name,value in pairs(rv.stats[i]) do row["rivalry_"..name]=value end end
         for _,side in ipairs({"ahead","behind"}) do
             local other=places[d.position+(side=="ahead" and -1 or 1)]
             if other then
@@ -180,6 +192,36 @@ function M.report(session)
             print(string.format("RIFF_INCIDENT id=%d event=%s route=%s reason=%s lap=%d time=%.3f x=%.2f y=%.2f z=%.2f speed=%.2f node=%s state=%s ramp=%s",
                 i,incident.event,incident.route or "none",incident.reason or "none",incident.lap,incident.time,
                 incident.x,incident.y,incident.z,incident.speed,tostring(incident.node or "none"),incident.ai_state or "none",incident.ramp or "none"))
+        end
+    end
+    local rv=session.rivalry
+    if rv then
+        local totals=session.incidents and session.incidents.totals or {}
+        print(string.format("RIFF_INCIDENTS episodes=%d brush=%d ordinary=%d meaningful=%d severe=%d ambiguous=%d",totals.episodes or 0,totals.brush or 0,totals.ordinary or 0,totals.meaningful or 0,totals.severe or 0,totals.ambiguous or 0))
+        for i,row in ipairs(t.rows) do
+            local s=rv.stats[i]
+            print(string.format("RIFF_RIVALRY id=%d driver=%s formed=%d escalated=%d heated=%d resolved=%d attempts=%d defences=%d offender=%d victim=%d mutual=%d peak=%.1f hazard_pressure=%d hazard_yields=%d",
+                i,row.driver,s.formed,s.escalated,s.heated,s.resolved,row.revenge_attempts or 0,row.revenge_defences or 0,s.as_offender,s.as_victim,s.mutual,s.peak,row.hazard_pressure or 0,row.hazard_yields or 0))
+        end
+        local pairs_list={};for _,p in pairs(rv.pairs) do pairs_list[#pairs_list+1]=p end
+        table.sort(pairs_list,function(a,b) return a.peak>b.peak or (a.peak==b.peak and a.holder*64+a.target<b.holder*64+b.target) end)
+        for n=1,math.min(#pairs_list,24) do
+            local p=pairs_list[n]
+            print(string.format("RIFF_RIVAL holder=%d(%s) target=%d(%s) peak=%.1f incidents=%d first=%.1f last=%.1f class=%s",p.holder,t.rows[p.holder].driver,p.target,t.rows[p.target].driver,p.peak,p.incidents,p.first,p.last,p.class))
+        end
+        for _,inc in ipairs(session.incidents and session.incidents.log or {}) do
+            if inc.rank>=3 then
+                print(string.format("RIFF_INCIDENT_KART t=%.1f a=%d b=%d class=%s peak=%.1f offender=%s victim=%s confidence=%.2f reason=%s lost=%d swapped=%s slow=%.2f off=%s",inc.t,inc.a,inc.b,inc.class,inc.peak,tostring(inc.offender),tostring(inc.victim),inc.confidence,inc.reason,inc.lost,tostring(inc.swapped),inc.speed_loss,tostring(inc.off)))
+            end
+        end
+        local funnel={};for name,count in pairs(rv.funnel) do funnel[#funnel+1]=name.."="..count end
+        table.sort(funnel)
+        print("RIFF_HAZARD_FUNNEL "..table.concat(funnel," "))
+        for _,e in ipairs(rv.log) do
+            print(string.format("RIFF_HAZARD_PRESSURE t=%.1f holder=%d target=%d hazard=%s level=%d distance=%.1f eta=%.2f",e.t,e.holder,e.target,e.hazard,e.level,e.distance,e.eta))
+        end
+        for _,e in ipairs(t.rivalry_events) do
+            print(string.format("RIFF_RIVALRY_EVENT event=%s t=%.1f holder=%d target=%d to=%s value=%.1f",e.event,e.time or 0,e.holder,e.target,tostring(e.to or "-"),e.value or 0))
         end
     end
     -- Where on the track the field touched each other and the barriers (bucket start node : events), busiest first.

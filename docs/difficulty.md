@@ -3,6 +3,8 @@
 `game/content/foundation/difficulties.json` owns `racer_count`, `lap_count`,
 `reward_multiplier`, display character and compound AI capabilities. Generated
 Lua is refreshed by `./tools/assets data`. Headliner remains the recommended default.
+`rubber_band` (0 to 1, shipped 1.0 on every row) is the strength of the AI's pack pace: how much the gap to the karts ahead and behind moves a driver's execution toward a flawless driver
+of the same kart and makes the leader lift a little. 0 switches it off. See [ai-pressure.md](ai-pressure.md) section 7.
 `core/race/difficulty.lua` derives the older grid/AI-count compatibility fields;
 there are no separately editable counts.
 
@@ -38,4 +40,4 @@ each on the calibrated placeholder kart of its slot. Legacy five-kart calibratio
 Validation checks capability bounds and legacy-count consistency. Use
 `./tools/defold foundation-smoke --difficulties warm_up,headliner,legendary_set`
 for full-length real-Bullet races and `./tools/defold assists-smoke` for assist,
-selection and restart persistence. See [ai-difficulty.md](ai-difficulty.md).
+selection and restart persistence. See [ai-difficulty.md](ai-difficulty.md). How the field closes in and slips under pressure: [ai-pressure.md](ai-pressure.md).

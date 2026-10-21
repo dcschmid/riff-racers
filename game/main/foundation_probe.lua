@@ -53,8 +53,8 @@ local function weather_sample(probe,session)
     probe.weather_peak.severity=math.max(probe.weather_peak.severity,w.gameplay.severity)
     if session.race.elapsed<(probe.weather_next or 0) then return end
     probe.weather_next=session.race.elapsed+15
-    print(string.format("FOUNDATION_WEATHER_SAMPLE time=%.1f progress=%.3f state=%s target=%s cloud=%.2f precip=%.2f wet=%.2f snow=%.2f dark=%.2f grip=%.3f spray=%.2f",
-        session.race.elapsed,w.race_progress,w.current_state,w.target_state,w.cloud_amount,w.precipitation,w.road_wetness,w.snow_amount,w.ambient_darkness,w.gameplay.grip,w.spray_intensity))
+    print(string.format("FOUNDATION_WEATHER_SAMPLE time=%.1f progress=%.3f state=%s target=%s cloud=%.2f precip=%.2f wet=%.2f snow=%.2f dark=%.2f grip=%.3f spray=%.2f packed=%.2f warm=%.2f",
+        session.race.elapsed,w.race_progress,w.current_state,w.target_state,w.cloud_amount,w.precipitation,w.road_wetness,w.snow_amount,w.ambient_darkness,w.gameplay.grip,w.spray_intensity,w.snow_packed or 0,w.warm or 0))
 end
 local function trace(probe,session)
     if not probe.trace or (probe.trace_count or 0)>=120 or session.race.elapsed<math.max(probe.trace_start,probe.trace_next or 0) then return end
@@ -66,18 +66,29 @@ local function trace(probe,session)
         id,session.race.elapsed,tostring(k.track_node),k.x,k.y,k.z,k.yaw,k.speed,tostring(k.grounded),k.ramp or "none",a.state,a.lane,a.target_lane or 0,
         a.target_x or 0,a.target_z or 0,a.speed_target or 0,tostring(a.safe_entry_blocked),a.reason))
 end
--- Pit lane (Razorline Riot): the race AI must never drive onto lane-only ground. Counts the ticks any AI kart spends there (0 expected).
+-- Pit lane (Razorline Riot): a RACING AI kart must never drive onto lane-only ground. Counts the ticks any AI kart that has not finished spends there (0 expected).
+-- A kart that has crossed the line is on its cool-down lap: it may follow the jump approach beside the pit exit, and in the wet the field spreads out so that
+-- the first finishers drive on for ten seconds or more. Those ticks are counted apart (FOUNDATION_PIT after_finish=), not hidden.
 local function pit_intrusions(probe,session)
     local track=session.track
     if not track.pitlane then return end
     local query,pitlane=require "game.core.track.query",require "game.core.track.pitlane"
     probe.pit_ticks,probe.pit_karts=probe.pit_ticks or 0,probe.pit_karts or {}
+    probe.pit_after_finish=probe.pit_after_finish or 0
     for i,k in ipairs(session.karts) do
         if session.participants[i].type=="ai" then
             local node,_,distance=query.nearest(track,k.x,k.z,k.y)
             local p=track.points[node]
             if distance>(p.width or track.width)/2+(p.shoulder or track.shoulder)+.5 and pitlane.contains(track,k.x,k.z,0) then
-                probe.pit_ticks=probe.pit_ticks+1;probe.pit_karts[i]=true
+                local done=session.race.drivers[i].finished==true
+                if done then probe.pit_after_finish=probe.pit_after_finish+1 else probe.pit_ticks=probe.pit_ticks+1 end
+                if not probe.pit_karts[i] then      -- the first tick of every intruder, with what the kart was doing (a weather side effect shows here)
+                    local st=session.puddle_state and session.puddle_state[i] or {}
+                    local a=session.ai[i] or {}
+                    print(string.format("FOUNDATION_PIT_FIRST kart=%d driver=%s t=%.1f node=%s x=%.1f z=%.1f speed=%.1f drifting=%s ai_state=%s lane=%.2f lat=%.2f dist=%.1f hydro=%.2f depth=%.2f recent_hydro=%s finished=%s finish_time=%s",
+                        i,tostring(session.entries[i] and session.entries[i].driver),session.race.elapsed,tostring(node),k.x,k.z,k.speed,tostring(k.drifting),tostring(a.state),a.lane or 0,a.lateral or 0,distance,st.hydro or 0,st.depth or 0,tostring(st.planing),tostring(session.race.drivers[i].finished),tostring(session.race.drivers[i].finish_time)))
+                end
+                probe.pit_karts[i]=true
             end
         end
     end
@@ -105,7 +116,7 @@ function M.check(probe,session,dt)
         end
         print(string.format("FOUNDATION_HAZARDS total_hits=%d worst_repeat=%d hazards_hit=%d of %d laps=%d",total,worst,#ids,#(session.track.timed_hazards or {}),session.track.laps))
         assert(worst<=session.track.laps,"a hazard caught one driver more than once per lap")
-        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d karts=%d",probe.pit_ticks or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
+        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d after_finish=%d karts=%d",probe.pit_ticks or 0,probe.pit_after_finish or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
         assert(not session.track.pitlane or (probe.pit_ticks or 0)==0,"an AI kart drove onto the pit lane")
         if probe.weather_peak then
             local w,peak=session.weather,probe.weather_peak

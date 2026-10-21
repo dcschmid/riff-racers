@@ -1,0 +1,106 @@
+Devlog scratch-build hooks for tools/devlog/devcap.lua. SCRATCH BUILD ONLY: never apply this to the repository itself.
+Made against bb5e999 (every hunk applies to it with `git apply --check`). Use on a COPY of the project:
+  cp -r <repo> <copy>   (without build/)
+  cp tools/devlog/devcap.lua <copy>/game/main/devcap.lua
+  patch -p1 -d <copy> < tools/devlog/devcap-hooks.patch
+Capture hooks (marked SCRATCH BUILD ONLY): life.lua, effects.lua, difficulty.lua (racing.cap_laps), cameras.lua and the ctx.entrant line in hud.gui_script.
+Two hunks are NOT capture hooks but fixes found in the scratch copy and never taken into the game; review them before doing so:
+  game/render/post_bright.fp   NaN/Inf guard and clamp on the scene sample before the bloom
+  game/ui/hud.gui_script       msg.post(".", "disable") -> msg.post("#", "disable") when the HUD is hidden for art captures
+--- a/game/core/environment/life.lua
++++ b/game/core/environment/life.lua
+@@ -71,7 +71,7 @@
+     fx.step(state.fx,session,dt)
+     local energy,solo,pulse,beat=presentation.values(session)
+     local q=quality.current()
+-    local focus=session.karts[1]
++    local focus=session.karts[session.devcap_target or 1]      -- SCRATCH BUILD ONLY (devlog director)
+     -- Crowd animation runs at the quality's update rate (a beat of the crowd needs no more than 30 Hz).
+     state.crowd_clock=(state.crowd_clock or 0)+dt
+     local crowd_due=state.crowd_clock>=1/q.crowd_rate
+--- a/game/core/feedback/effects.lua
++++ b/game/core/feedback/effects.lua
+@@ -17,7 +17,9 @@
+     for _,p in ipairs(state.pool) do p.time=0; go.set_position(vmath.vector3(0,-100,0),p.id) end
+     for _,event in ipairs({"land","drift_boost","remix_activated","special_route_complete"}) do
+         events.on(session.bus,event,function(data)
+-            if state.players[data.driver_id] then state.players[data.driver_id].burst=6 end
++            local id=data.driver_id
++            if session.devcap_target then id=(id==session.devcap_target) and 1 or nil end      -- SCRATCH BUILD ONLY (devlog director)
++            if id and state.players[id] then state.players[id].burst=6 end
+         end)
+     end
+ end
+@@ -40,8 +42,9 @@
+     -- Decorative spark spawn interval follows the quality spark density (1 = .055 s); drift tiers, boost and cues are unchanged.
+     local interval=.055/math.max(.25,require("game.render.quality").current().sparks)
+     for id,p in ipairs(state.players) do
+-        local k=session.karts[id]
+-        local active=session.race.phase=="racing" and not session.race.drivers[id].finished
++        local kid=id==1 and session.devcap_target or id      -- SCRATCH BUILD ONLY (devlog director)
++        local k=session.karts[kid]
++        local active=session.race.phase=="racing" and not session.race.drivers[kid].finished
+         p.interval=p.interval+dt
+         local color=k.drift_tier>=3 and vmath.vector4(1,.25,1,1)
+             or k.drift_tier>=2 and vmath.vector4(.35,.8,1,1) or vmath.vector4(1,.8,.3,1)
+--- a/game/core/race/difficulty.lua
++++ b/game/core/race/difficulty.lua
+@@ -25,7 +25,7 @@
+ -- A race owns its length. Never mutate shared catalog/generated track metadata.
+ function M.track(track,id)
+     local view={};for k,v in pairs(track) do view[k]=v end
+-    view.laps=M.get(id).lap_count
++    view.laps=tonumber(require("game.core.build_info").dev_config("racing.cap_laps","")) or M.get(id).lap_count      -- SCRATCH BUILD ONLY: devlog capture can shorten the race
+     return view
+ end
+ return M
+--- a/game/main/cameras.lua
++++ b/game/main/cameras.lua
+@@ -1,4 +1,5 @@
+ local chase=require "game.core.camera.chase"
++local devcap=require "game.main.devcap"      -- SCRATCH BUILD ONLY (devlog media capture): race log + camera-mode plan
+ local M={}
+ function M.reset(self,session)
+     self.camera=chase.new();self.cameras={self.camera}
+@@ -6,9 +7,11 @@
+         if not self.second_camera then self.second_camera=factory.create("#camera_factory") end
+         self.cameras[2]=chase.new(self.second_camera,msg.url(nil,self.second_camera,"camera"))
+     end
++    devcap.attach(self,session)
+     M.step(self,session,1/60)
+ end
+ function M.step(self,session,dt)
++    if devcap.step(self,session,dt) then return end
+     for i,p in ipairs(session.humans) do chase.step(self.cameras[i],session.karts[p.entrant_id],dt,session.world.camera) end
+ end
+ function M.publish(self,session)
+--- a/game/render/post_bright.fp
++++ b/game/render/post_bright.fp
+@@ -11,6 +11,8 @@
+ vec3 source(vec2 px) {
+     vec2 uv = clamp(screen_uv * region.xy + px * region.zw, region.zw * .5, region.xy - region.zw * .5);
+     vec4 c = texture(scene_texture, uv);
++    if (any(isnan(c)) || any(isinf(c))) c = vec4(0.0);
++    c = clamp(c, vec4(0.0), vec4(64.0));
+     return c.rgb * c.a * bloom_params.z + max(c.rgb - vec3(1.0), vec3(0.0));
+ }
+ void main() {
+--- a/game/ui/hud.gui_script
++++ b/game/ui/hud.gui_script
+@@ -10,7 +10,7 @@
+ local ctx={dt=0}
+ function init(self)
+     -- Opt-in art review captures (racing.showcase) frame the characters without HUD.
+-    if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post(".","disable") end
++    if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post("#","disable") end
+     self.hud=hud.new()
+     -- racing.hud_preview=<scenario>: draw the HUD from a scripted synthetic session (probes, art review).
+     local scenario=require("game.core.build_info").dev_config("racing.hud_preview","")
+@@ -51,6 +51,7 @@
+     hud.visible(self.hud,not hidden)
+     if hidden then return end
+     ctx.dt,ctx.screen=wall,screen
++    ctx.entrant=session.devcap_target      -- SCRATCH BUILD ONLY (devlog director): the HUD reads the followed kart
+     ctx.records=state.settings and state.settings.records
+     ctx.profile=state.settings
+     ctx.track_id=state.launch and state.launch.track_id

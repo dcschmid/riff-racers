@@ -7,6 +7,11 @@
 --   ghost_scale=X          the ghost drives at X (0.985 = 1.5% slower) of the speed it plans: how a strong but imperfect human would fare
 --   ghost_loss=N           ghost loses N seconds of control (speed x0.35 and idle) once, at 30% of the race
 --   set:KEY=VALUE          override one ai.json parameter (before the session is built)
+--   preset=H:T:V           (repeatable) holder H starts the race with grudge V (0..100) against T: the retaliation can be watched on purpose
+--   rv:KEY=VALUE           override one rivalry.json parameter (rv:enabled=0 switches the whole rivalry system off)
+--   report                 also print the telemetry report after the AIRACE line (the rivalry story of the race)
+--   diff:LEVEL.KEY=VALUE   one value of a difficulty row (LEVEL or all; the row or its ai table), for ladder experiments without regenerating the data
+--   rb=X                   pack-pace strength X (0..1) on every difficulty instead of the data value (ai/pace.lua)
 --   solo                   park every other kart (clean-air pace)
 --   segments=N             per-driver mean time of N equal gate groups on clean laps (default 8)
 -- Output: AIRACE {json}. Fields: track difficulty seed laps finished elapsed order[] metrics{} drivers[].
@@ -23,20 +28,34 @@ local C=require "game.content.foundation.ai"
 local args=ARGS or {}
 local id,level,seed=args[1] or "iron_chorus",args[2] or "legendary_set",tonumber(args[3]) or 731
 local laps=tonumber(args[4])
+local presets={}
+local want_report=false
 local opts={};local ghost,ghost_driver,ghost_kart,ghost_loss,ghost_scale,solo,segments=false,"nia_solara","riff_runner",0,1,false,8
 for item in tostring(args[5] or ""):gmatch("[^,]+") do
     local name,rest=item:match("^([%w_]+)[:=]?(.*)$")
     if item:match("^set:") then local key,value=item:match("^set:([%w_]+)=([%-%d%.]+)$");if key then C[key]=tonumber(value) end
+    elseif item:match("^diff:") then
+        -- diff:LEVEL.KEY=VALUE (LEVEL may be "all"): one value of a difficulty row, in the row or in its `ai` table, before the session is built
+        local level,key,value=item:match("^diff:([%w_]+)%.([%w_]+)=([%-%d%.]+)$")
+        if level then for _,row in ipairs(difficulty.data) do
+            if level=="all" or row.id==level then
+                if row.ai and row.ai[key]~=nil then row.ai[key]=tonumber(value) else row[key]=tonumber(value) end
+            end
+        end end
+    elseif item:match("^rv:") then local key,value=item:match("^rv:([%w_]+)=([%-%d%.]+)$");if key then require("game.content.foundation.rivalry")[key]=tonumber(value) end
     elseif name=="ghost" then ghost=true;local d,k=rest:match("^([%w_]*):?([%w_]*)$");if d and d~="" then ghost_driver=d end;if k and k~="" then ghost_kart=k end
     elseif name=="ghost_loss" then ghost_loss=tonumber(rest) or 0
     elseif name=="ghost_scale" then ghost_scale=tonumber(rest) or 1
+    elseif name=="preset" then presets[#presets+1]=rest         -- preset=jax_monroe:mika_blaze:60 (repeatable): start with a grudge so a retaliation can be watched on purpose
+    elseif name=="report" then want_report=true                    -- also print the telemetry report (RIFF_RIVALRY, RIFF_RIVAL, RIFF_INCIDENT_KART ...): the story of the race
+    elseif name=="rb" then for _,row in ipairs(difficulty.data) do row.rubber_band=tonumber(rest) or 0 end        -- rb=X: pack-pace strength X on every difficulty (ai/pace.lua)
     elseif name=="solo" then solo=true
     elseif name=="segments" then segments=tonumber(rest) or 8 end
 end
 local item=catalog.track(id)
 local world=catalog.world(item.world_id).config
 local track=require(item.runtime_module)
-local session=runtime.new(world,track,harness.environment(track),{difficulty=level,seed=seed,telemetry=true})
+local session=runtime.new(world,track,harness.environment(track),{difficulty=level,seed=seed,telemetry=true,rivalry_preset=table.concat(presets,",")})
 if laps and laps>0 then session.track.laps=laps end
 laps=session.track.laps
 if ghost then
@@ -71,8 +90,9 @@ local count=#session.karts
 if solo then for i=2,count do session.race.drivers[i].finished=true;session.karts[i].x=2000+i*20;session.karts[i].z=2000 end end
 -- Event counters per driver.
 local stat={}
-for i=1,count do stat[i]={drift_boost=0,pads=0,remix=0,boost_ticks=0,drift_ticks=0,ticks=0,speed_sum=0,brake_ticks=0,walls=0,hard_walls=0,tier={0,0,0}} end
+for i=1,count do stat[i]={hazard_hits=0,drift_boost=0,pads=0,remix=0,boost_ticks=0,drift_ticks=0,ticks=0,speed_sum=0,brake_ticks=0,walls=0,hard_walls=0,tier={0,0,0}} end
 events.on(session.bus,"drift_boost",function(d) local s=stat[d.driver_id];s.drift_boost=s.drift_boost+1;s.tier[d.tier]=s.tier[d.tier]+1 end)
+events.on(session.bus,"hazard_hit",function(d) if not session.race.drivers[d.driver_id].finished then stat[d.driver_id].hazard_hits=stat[d.driver_id].hazard_hits+1 end end)
 events.on(session.bus,"boost_pad",function(d) stat[d.driver_id].pads=stat[d.driver_id].pads+1 end)
 events.on(session.bus,"remix_activated",function(d) stat[d.driver_id].remix=stat[d.driver_id].remix+1 end)
 events.on(session.bus,"wall_contact",function(d)
@@ -103,9 +123,57 @@ local function cheek_step(i,k)
     if inside and not cheek_in[i] and k.speed>8 then cheek_hits[1]=cheek_hits[1]+1;if k.speed>15 then cheek_hard[1]=cheek_hard[1]+1 end end
     cheek_in[i]=inside
 end
+-- Preset pairs: what happened between the holder and its rival (incidents by blame, resolved passes).
+local pair_stats={}
+if #presets>0 then
+    local index={};for i,e in ipairs(session.entries) do index[e.driver]=i end
+    for _,text in ipairs(presets) do
+        for holder,target in text:gmatch("([%w_]+):([%w_]+):[%d%.]+") do
+            if index[holder] and index[target] then
+                local h,t=index[holder],index[target]
+                local st={holder=holder,target=target,holder_blamed=0,target_blamed=0,ambiguous=0,meaningful_or_worse=0,resolved=0,contacts=0}
+                pair_stats[#pair_stats+1]=st
+                events.on(session.bus,"race_incident",function(inc)
+                    if not ((inc.a==h and inc.b==t) or (inc.a==t and inc.b==h)) then return end
+                    st.contacts=st.contacts+1
+                    if inc.rank>=3 then st.meaningful_or_worse=st.meaningful_or_worse+1 end
+                    if inc.offender==h then st.holder_blamed=st.holder_blamed+1 elseif inc.offender==t then st.target_blamed=st.target_blamed+1 else st.ambiguous=st.ambiguous+1 end
+                end)
+                events.on(session.bus,"rivalry_resolved",function(e) if e.holder==h and e.target==t then st.resolved=st.resolved+1 end end)
+            end
+        end
+    end
+end
 -- Order tracking: sampled every 0.25 s of race time.
 local order_changes,gains,leader,lead_changes,last_pos,last_sample={},{},nil,0,{},-1
 for i=1,count do gains[i]=0 end
+-- What the person at the controls would feel (ghost runs only): how often somebody is on the ghost's tail (time gap behind it), how often a kart ahead of it makes an
+-- error it can use, how many places it loses and gains. Pure observation of the race; nothing here feeds back into it.
+local feel={ticks=0,tail15=0,tail06=0,lead_ticks=0,lead_tail15=0,chances=0,lost=0,gained=0,gap_sum=0,gap_n=0}
+local prev_mistake={}
+local function feel_step(race)
+    local g=session.karts[1];local length=session.track.length;local gates=#session.track.checkpoints
+    if race.drivers[1].finished or not g.track_distance then return end
+    local speed=math.max(g.speed,8);local nearest=math.huge
+    for j=2,count do
+        local k,d=session.karts[j],race.drivers[j]
+        if not d.finished and k.track_distance and math.abs(d.passed-race.drivers[1].passed)<gates/2 then
+            local gap=(g.track_distance-k.track_distance+length/2)%length-length/2       -- > 0: kart j is behind the ghost
+            if gap>0 and gap<nearest then nearest=gap end
+            local m=session.ai[j].mistake
+            if m and not prev_mistake[j] and gap<-4 and gap>-60 then feel.chances=feel.chances+1 end
+            prev_mistake[j]=m
+        end
+    end
+    feel.ticks=feel.ticks+1
+    local lead=race.drivers[1].position==1
+    if lead then feel.lead_ticks=feel.lead_ticks+1 end
+    if nearest<math.huge then
+        feel.gap_sum=feel.gap_sum+math.min(nearest/speed,10);feel.gap_n=feel.gap_n+1
+        if nearest/speed<=1.5 then feel.tail15=feel.tail15+1;if lead then feel.lead_tail15=feel.lead_tail15+1 end end
+        if nearest/speed<=.6 then feel.tail06=feel.tail06+1 end
+    end
+end
 manager.start(session.race)
 local stalled=false
 local limit=laps*140*60
@@ -115,6 +183,7 @@ for _=1,limit do
     local race=session.race
     if race.phase=="racing" then
         if #cheeks>0 then for i,k in ipairs(session.karts) do if not race.drivers[i].finished then cheek_step(i,k) end end end
+        if ghost then feel_step(race) end
         for i,k in ipairs(session.karts) do
             local s=stat[i]
             if not race.drivers[i].finished then
@@ -127,6 +196,7 @@ for _=1,limit do
         if race.elapsed-last_sample>=.25 then
             last_sample=race.elapsed
             for i,d in ipairs(race.drivers) do
+                if i==1 and last_pos[1] and d.position>last_pos[1] and not d.finished then feel.lost=feel.lost+d.position-last_pos[1] end
                 if last_pos[i] and d.position<last_pos[i] and not d.finished then gains[i]=gains[i]+last_pos[i]-d.position end
                 last_pos[i]=d.position
                 if d.position==1 and not d.finished and leader~=i then
@@ -177,14 +247,17 @@ for i,d in ipairs(race.drivers) do
     drivers[i]={entrant=i,driver=(ghost and i==1) and "ghost" or row.driver,profile=row.profile,kart=session.entries[i].kart,grid=d.grid_slot,position=d.position,
         time=d.finish_time or race.elapsed,best=d.best_lap or 0,mean=mean,median_clean=median(clean) or mean,clean_laps=#clean,lap_times=d.lap_times,incident_laps=incidents,
         segments=seg,aggression=row.aggression,
-        attempts=row.overtakes_attempted or 0,passes=row.overtakes_completed or 0,aborted=row.passes_aborted or 0,defenses=row.defensive_actions or 0,
+        squeezes=row.squeezes or 0,chased=row.chased or 0,lifted=row.lifted or 0,attempts=row.overtakes_attempted or 0,passes=row.overtakes_completed or 0,aborted=row.passes_aborted or 0,defenses=row.defensive_actions or 0,
         mistakes=row.mistakes or 0,severe=row.severe_mistakes or 0,kart_contacts=row.kart_contacts,wall_contacts=row.wall_contacts,impacts=row.significant_impacts,
         resets=row.hard_resets,recoveries=row.recovery_events or 0,shortcut_att=row.shortcut_attempts,shortcut_ok=row.shortcut_successes,
         route_laps=#routes,jump_att=row.risky_jump_attempts,jump_ok=row.risky_jump_successes,boosts=row.boost_uses,
         drift_boosts=s.drift_boost,tier3=s.tier[3],pads=s.pads,remix=s.remix,boost_share=s.boost_ticks/math.max(1,s.ticks),drift_share=s.drift_ticks/math.max(1,s.ticks),
         brake_share=s.brake_ticks/math.max(1,s.ticks),mean_speed=s.speed_sum/math.max(1,s.ticks),walls=s.walls,hard_walls=s.hard_walls,
         lap1_gain=(d.grid_slot or i)-(rank_at(per_lap_gates,i) or (d.grid_slot or i)),final_gain=(rank_at(math.max(1,(laps-1)*per_lap_gates),i) or d.position)-d.position,time_leading=row.time_leading,time_battles=row.time_in_battles,gains=gains[i],late_gains=row.late_position_gains or 0,
-        start_contacts=row.start_contacts,declined=row.ramps_declined or 0}
+        start_contacts=row.start_contacts,declined=row.ramps_declined or 0,
+        revenge_attempts=row.revenge_attempts or 0,revenge_defences=row.revenge_defences or 0,hazard_pressure=row.hazard_pressure or 0,hazard_yields=row.hazard_yields or 0,hazard_hits=s.hazard_hits,pk_boost=row.pk_boost or 0,pk_boost_ok=row.pk_boost_ok or 0,pk_closing=row.pk_closing or 0,pk_closing_ok=row.pk_closing_ok or 0,pk_corner=row.pk_corner or 0,pk_corner_ok=row.pk_corner_ok or 0,abort_gone=row.abort_gone or 0,abort_timeout=row.abort_timeout or 0,abort_edge=row.abort_edge or 0,abort_blocked=row.abort_blocked or 0,abort_pulled_away=row.abort_pulled_away or 0,abort_jump=row.abort_jump or 0,
+        grudges=row.rivalry_formed or 0,escalated=row.rivalry_escalated or 0,heated=row.rivalry_heated or 0,resolved=row.rivalry_resolved or 0,
+        as_offender=row.rivalry_as_offender or 0,as_victim=row.rivalry_as_victim or 0,mutual=row.rivalry_mutual or 0,rival_peak=row.rivalry_peak or 0}
 end
 -- Gap between first and second at every gate every driver has passed (arrival order, not final order).
 local gaps,maxgap,gapsum,gapn={},0,0,0
@@ -214,6 +287,20 @@ local unique=0;for i=1,count do if gains[i]>0 then unique=unique+1 end end
 local total_gains=0;for i=1,count do total_gains=total_gains+gains[i] end
 local sum=function(f) local t=0;for _,d in ipairs(drivers) do t=t+(d[f] or 0) end;return t end
 local ghost_row=ghost and drivers[1] or nil
+-- Rivalry evidence: incident classes, the directed pairs that fell out (strongest first), hazard-side pressure events.
+local totals=session.incidents and session.incidents.totals or {}
+local rivals={}
+if session.rivalry then
+    local list={};for _,p in pairs(session.rivalry.pairs) do list[#list+1]=p end
+    table.sort(list,function(a,b) return a.peak>b.peak or (a.peak==b.peak and a.holder*64+a.target<b.holder*64+b.target) end)
+    for n=1,math.min(#list,8) do local p=list[n];rivals[n]={holder=drivers[p.holder].driver,target=drivers[p.target].driver,peak=p.peak,incidents=p.incidents,first=p.first,last=p.last,class=p.class} end
+end
+local reasons={}
+for _,inc in ipairs(session.incidents and session.incidents.log or {}) do
+    if inc.rank>=3 then local key=inc.class..":"..inc.reason;reasons[key]=(reasons[key] or 0)+1 end
+end
+local hazard_log={}
+if session.rivalry then for n,e in ipairs(session.rivalry.log) do hazard_log[n]={t=e.t,holder=drivers[e.holder].driver,target=drivers[e.target].driver,level=e.level,eta=e.eta} end end
 local result={v=1,track=id,difficulty=level,seed=seed,laps=laps,ghost=ghost and ghost_driver..":"..ghost_kart or false,ghost_loss=ghost_loss,ghost_scale=ghost_scale,solo=solo,
     finished=race.phase=="finished",elapsed=race.elapsed,winner=drivers[order[1]].driver,winner_entrant=order[1],
     ghost_position=ghost_row and ghost_row.position or nil,ghost_gap=ghost_row and ghost_row.time-winner.finish_time or nil,
@@ -221,9 +308,18 @@ local result={v=1,track=id,difficulty=level,seed=seed,laps=laps,ghost=ghost and 
     metrics={position_gains=total_gains,unique_gainers=unique,lead_changes=lead_changes,p1p2_avg=gapn>0 and gapsum/gapn or 0,p1p2_max=maxgap,
         winner_margin=(second.finish_time or 0)-(winner.finish_time or 0),spread=(last.finish_time or race.elapsed)-(winner.finish_time or 0),
         kart_contacts=sum("kart_contacts"),wall_contacts=sum("wall_contacts"),impacts=sum("impacts"),mistakes=sum("mistakes"),severe=sum("severe"),
-        shortcut_att=sum("shortcut_att"),shortcut_ok=sum("shortcut_ok"),resets=sum("resets"),recoveries=sum("recoveries"),attempts=sum("attempts"),
+        shortcut_att=sum("shortcut_att"),shortcut_ok=sum("shortcut_ok"),resets=sum("resets"),recoveries=sum("recoveries"),squeezes=sum("squeezes"),chased=sum("chased"),lifted=sum("lifted"),attempts=sum("attempts"),
         passes=sum("passes"),aborted=sum("aborted"),defenses=sum("defenses"),start_contacts=sum("start_contacts"),hard_walls=sum("hard_walls"),
         cheek_hits=cheek_hits[1],cheek_hard=cheek_hard[1],jumps_att=sum("jump_att"),jumps_ok=sum("jump_ok"),mean_lap=sum("mean")/count,
+        incidents=totals.episodes or 0,incidents_ordinary=totals.ordinary or 0,incidents_meaningful=totals.meaningful or 0,incidents_severe=totals.severe or 0,incidents_ambiguous=totals.ambiguous or 0,
+        grudges=sum("grudges"),escalations=sum("escalated"),heated=sum("heated"),resolutions=sum("resolved"),mutual=sum("mutual"),revenge_attempts=sum("revenge_attempts"),revenge_defences=sum("revenge_defences"),
+        hazard_pressure=sum("hazard_pressure"),hazard_yields=sum("hazard_yields"),hazard_hits=sum("hazard_hits"),
         tight_share=gates_n>0 and tight_sum/(gates_n*(count-1)) or 0,chain_avg=gates_n>0 and chain_sum/gates_n or 0,chain_max=chain_max,train_share=gates_n>0 and train_gates/gates_n or 0},
-    drivers=drivers}
+    drivers=drivers,rivals=rivals,hazard_log=hazard_log,incident_reasons=reasons,hazard_funnel=session.rivalry and session.rivalry.funnel or {},preset_pairs=pair_stats}
+if ghost then
+    local t=math.max(1,feel.ticks)
+    result.ghost_feel={tail15=feel.tail15/t,tail06=feel.tail06/t,lead_share=feel.lead_ticks/t,lead_tail15=feel.lead_ticks>0 and feel.lead_tail15/feel.lead_ticks or 0,
+        mean_gap=feel.gap_n>0 and feel.gap_sum/feel.gap_n or 10,chances=feel.chances,lost=feel.lost,gained=gains[1],seconds=feel.ticks/60}
+end
 print("AIRACE "..enc(result))
+if want_report then telemetry.report(session) end

@@ -1,6 +1,7 @@
 """Bounded validation of the editable foundation JSON and its cross references."""
 import json,math,re
 from pathlib import Path
+RETALIATION_STYLES=('impulsive','technical','stubborn','momentum','strategic','passionate','reckless','tactical','balanced','analytical','persistent','composed')
 def validate(root):
     directory=root/'game/content/foundation'
     data={p.stem:json.loads(p.read_text()) for p in directory.glob('*.json')}
@@ -30,7 +31,8 @@ def validate(root):
         need(bool(mode.get('name')) and bool(mode.get('description')),'difficulty needs display text')
         for key in ('ai_skill','ai_consistency'):need(number(mode.get(key),0,1),'invalid '+key)
         for key in ('ai_aggression_modifier','mistake_modifier','reward_multiplier'):need(number(mode.get(key),0,3),'invalid '+key)
-        need(mode.get('rubber_band')==0,'race difficulty must not add catch-up')
+        need(number(mode.get('rubber_band'),0,1),'invalid rubber_band (pack pace strength, ai/pace.lua)')
+        need(number(mode.get('pace_lift'),0,1),'invalid pace_lift (share of the pack-pace lift, ai/pace.lua)')
     for key,value in data['ai'].items():need(number(value,0,120),'invalid AI parameter '+key)
     scoring=data['scoring'];style=scoring['style']
     need(len(style['levels'])==len(style['actions']) and style['levels'][0]==1 and style['levels'][-1]<=3,'invalid style tiers')
@@ -84,7 +86,7 @@ def validate(root):
         if slot.get('default'):need(all(bool(slot['default'].get(k)) for k in ('name','blurb','effect')),'Garage default needs presentation copy')
     need(all(r['type'] in slot_ids for r in data['rewards']),'reward without Garage slot')
     roster=json.loads((root/'game/content/racers.json').read_text())
-    traits=('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time','composure','patience','grit','closer','stubborn','boost_sense')
+    traits=('aggression','shortcut_usage','drift_skill','consistency','mistake_rate','raw_skill','defensive_skill','overtaking_skill','braking_skill','cornering_skill','risk_tolerance','jump_confidence','mistake_resistance','recovery_skill','reaction_time','composure','patience','grit','closer','stubborn','boost_sense','grudge','revenge','forgive','rain_skill','snow_skill')
     drivers=roster['drivers'];field=max(m['racer_count'] for m in modes)
     # Official roster (docs/roster.md): permanent ids, stable slots 1..N, one driver per grid slot; assets are optional references.
     need(len(drivers)==field,'the roster needs exactly one driver per grid slot')
@@ -104,7 +106,34 @@ def validate(root):
         need(id in drivers,'unknown AI personality driver')
         for key in traits:need(number(p.get(key),-1 if key=='closer' else 0,1),'invalid personality '+key)        # closer: -1 opener .. 0 .. 1 closer
         need(bool(p.get('archetype')),'personality needs an archetype')
+        need(p.get('style') in RETALIATION_STYLES,'personality needs a known retaliation style')
     need(set(drivers)==set(data['personalities']),'every driver needs exactly one AI personality')
+    # Dynamic rivalry (docs/rivalry.md): a bounded, directed, per-race memory. Every number is a decision parameter, never a physical one.
+    rv=data.get('rivalry',{})
+    need(rv.get('enabled') in (0,1),'rivalry.enabled must be 0 or 1')
+    for key in ('sample_dt','window','episode_gap','aftermath','brush_speed','ordinary_speed','severe_speed','wall_impact','side_forward','overlap_forward','inline_lateral','cut_in','cut_in_clear','min_move','min_rate','pass_closing','lost_gain','swap_gain','slow_gain','slow_cap','off_gain','hazard_gain','pass_gain','cooldown','escalation_window','incident_cap','step_dt','decay','near_gap','far_gap','settle','resolve_lead','resolve_cooldown','min_clearance','defend_curve','momentum_closing','analytic_closing','hazard_min_time','hazard_range','hazard_hold','hazard_target_cooldown','hazard_protect','hazard_alongside','hazard_margin','hazard_rival_speed','leader_gap','cascade_window'):
+        need(number(rv.get(key),0,1e4),'invalid rivalry parameter '+key)
+    for key in ('cut_in_confidence','rear_confidence','quarter_confidence','min_confidence','ambiguous_scale','feud_scale','cooldown_share','escalation','near_scale','resolve_drop','decisive_quality','strategic_quality','wait_share','hazard_chance'):
+        need(number(rv.get(key),0,1),'invalid rivalry fraction '+key)
+    for key in ('far_scale','finish_scale'):need(number(rv.get(key),1,50),'invalid rivalry multiplier '+key)
+    need(type(rv.get('history')) is int and rv['history']>=8 and type(rv.get('log_size')) is int and rv['log_size']>=8,'invalid rivalry history')
+    need(type(rv.get('max_active')) is int and 1<=rv['max_active']<=6 and type(rv.get('escalation_cap')) is int and 1<=rv['escalation_cap']<=5,'invalid rivalry bounds')
+    need(type(rv.get('hazard_per_race')) is int and 0<=rv['hazard_per_race']<=6,'invalid rivalry hazard budget')
+    need(number(rv.get('brush_speed'),0,rv.get('ordinary_speed',0)) and rv.get('ordinary_speed',0)<rv.get('severe_speed',0),'rivalry contact classes must rise')
+    need(rv.get('min_clearance',0)>=1.8,'a pass margin below a kart width plus a gap is not a valid gap')
+    need(rv.get('window',0)>0 and rv.get('hazard_min_time',0)>=1.0,'a hazard-side rival must keep at least a second to react')
+    levels=rv.get('levels',[])
+    need(len(levels)==4 and levels==sorted(levels) and levels[0]>0 and levels[-1]<100,'rivalry levels must rise inside 0..100')
+    gains=rv.get('gain',{})
+    need(set(gains)=={'brush','ordinary','meaningful','severe'} and gains.get('brush')==0 and all(number(v,0,100) for v in gains.values()) and gains.get('ordinary',0)<=gains.get('meaningful',0)<=gains.get('severe',0),'invalid rivalry incident gains (harmless brushing must be worth nothing)')
+    rows=rv.get('difficulty',{})
+    need(set(rows)==mode_ids,'rivalry needs one intensity row per difficulty')
+    last=None
+    for mode in modes:
+        row=rows.get(mode['id'],{})
+        need(number(row.get('gain'),.1,2) and number(row.get('effect'),0,1) and number(row.get('hazard'),0,1) and number(row.get('cap'),10,100),'invalid rivalry difficulty row '+mode['id'])
+        need(last is None or row.get('effect',0)>=last,'rivalry intensity must not fall with the difficulty');last=row.get('effect',0)
+    need(rows.get('warm_up',{}).get('hazard')==0 and rows.get('opening_act',{}).get('hazard')==0,'no hazard-side pressure on the forgiving difficulties')
     race_entries=roster.get('race_entries',[])
     need(len(race_entries)==field,'competitive roster must fill the field')
     seen=set()

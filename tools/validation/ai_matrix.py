@@ -23,6 +23,8 @@ import argparse, collections, concurrent.futures as cf, json, os, shutil, statis
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+RIVALRY = ['incidents', 'incidents_ordinary', 'incidents_meaningful', 'incidents_severe', 'incidents_ambiguous', 'grudges', 'escalations', 'heated', 'resolutions', 'mutual',
+           'revenge_attempts', 'revenge_defences', 'hazard_pressure', 'hazard_hits', 'hazard_yields']
 TRACKS = ['iron_chorus', 'razorline_riot', 'machine_reign', 'cathedral_of_ash', 'frostfire_run']
 LEVELS = ['warm_up', 'opening_act', 'headliner', 'encore', 'legendary_set']
 OUT = Path(os.environ.get('CAL_OUT') or ROOT / 'build' / 'evidence' / 'calibration')
@@ -116,6 +118,8 @@ def headline(races):
         m['shortcuts_per_lap'].append(x['shortcut_ok'] / laps)
         m['passes'].append(x['passes']); m['attempts'].append(x['attempts']); m['resets'].append(x['resets'])
         m['hard_walls'].append(x['hard_walls'])
+        for k in RIVALRY:
+            m[k].append(x.get(k, 0))
         m['start_contacts'].append(x.get('start_contacts', 0))
         for k in ('tight_share', 'chain_avg', 'train_share'):
             if k in x:
@@ -160,6 +164,15 @@ def summary_one(tag, races, by_driver, by_track):
                      fmt(h['contacts_per_lap'], 3), fmt(h['walls_per_lap'], 3), fmt(h['mistakes_per_lap'], 2), fmt(h['shortcuts_per_lap'], 2), fmt(h['resets'], 1), fmt(h.get('tight_share', 0) * 100, 0) + '%', fmt(h.get('chain_avg', 0), 1), fmt(h.get('start_contacts', 0), 1)])
     lines.append(table(rows, ['difficulty', 'races', 'front AI lap', 'field lap', 'best AI lap', 'ghost lap', 'ghost-front /lap', 'ghost best', 'ghost pos/win/podium',
                               'P1-P2 gap', 'win margin', 'spread', 'pos gains', 'lead chg', 'kart ct/lap', 'wall ct/lap', 'mistakes/lap', 'routes/lap', 'resets', 'tight', 'chain', 'start ct']))
+    rows = []
+    for level in LEVELS:
+        sel = [r for r in ok if r['difficulty'] == level]
+        if sel:
+            h = headline(sel)
+            rows.append([level, h['races']] + [fmt(h[k], 2) for k in RIVALRY])
+    if rows and any(float(c) for r in rows for c in r[2:]):
+        lines += ['', '### rivalry and hazards (per race)', table(rows, ['difficulty', 'races'] + ['incidents', 'ordinary', 'meaningful', 'severe', 'ambiguous', 'grudges', 'escalations', 'heated', 'resolved', 'mutual',
+                                                                                            'revenge att', 'revenge def', 'hazard pressure', 'hazard hits', 'hazard waits'])]
     if by_track:
         rows = []
         for track in TRACKS:
@@ -191,6 +204,9 @@ def summary_one(tag, races, by_driver, by_track):
             s['lead'].append(d['time_leading'] / max(1, d['time']))
             if 'lap1_gain' in d:
                 s['lap1'].append(d['lap1_gain']); s['final'].append(d['final_gain'])
+            s['grudge'].append(d.get('grudges', 0)); s['rv_att'].append(d.get('revenge_attempts', 0)); s['rv_def'].append(d.get('revenge_defences', 0))
+            s['caused'].append(d.get('as_offender', 0)); s['suffered'].append(d.get('as_victim', 0)); s['hazhit'].append(d.get('hazard_hits', 0))
+            s['hazyield'].append(d.get('hazard_yields', 0)); s['hazpress'].append(d.get('hazard_pressure', 0))
     if stats:
         field_clean = mean([mean(s['clean']) for s in stats.values()])
         rows = []
@@ -201,6 +217,13 @@ def summary_one(tag, races, by_driver, by_track):
                          fmt(mean(s['sev']), 3), fmt(mean(s['route']), 2), fmt(mean(s['jump']), 2), fmt(mean(s['drift']), 1), fmt(mean(s['boost']), 2), fmt(mean(s['rec']), 3), fmt(mean(s['lap1']), 2), fmt(mean(s['final']), 2)])
         lines += ['', '### drivers (AI entrants; per lap unless noted; clean lap = median clean lap vs the field mean)',
                   table(rows, ['driver', 'n', 'finish', 'wins', 'podium', 'clean lap', 'lap std', 'att', 'pass', 'abort', 'defend', 'kart ct', 'wall ct', 'mistake', 'severe', 'route', 'jump', 'drift bst', 'boost', 'recov', 'lap1 gain', 'last-lap gain'])]
+        rows = []
+        for name in sorted(stats):
+            s2 = stats[name]
+            rows.append([name, len(s2['pos']), fmt(mean(s2['grudge']), 2), fmt(mean(s2['rv_att']), 2), fmt(mean(s2['rv_def']), 2), fmt(mean(s2['caused']), 2), fmt(mean(s2['suffered']), 2),
+                         fmt(mean(s2['hazhit']), 2), fmt(mean(s2['hazyield']), 2), fmt(mean(s2['hazpress']), 3)])
+        if any(mean(stats[n]['rv_att']) or mean(stats[n]['grudge']) for n in stats):
+            lines += ['', '### drivers: rivalry (per race)', table(rows, ['driver', 'n', 'grudges formed', 'attacks on a rival', 'defences vs a rival', 'incidents caused', 'incidents suffered', 'hazard hits', 'hazard waits', 'hazard pressure'])]
         wins = collections.Counter(r['winner'] for r in ok)
         lines += ['', '### winners: ' + ', '.join(f'{k} {v}' for k, v in wins.most_common())]
     if by_driver:
@@ -228,7 +251,8 @@ def compare(args):
     names = [('front_pace', 'front AI mean flying lap (s)'), ('field_pace', 'field mean flying lap (s)'), ('best_ai_lap', 'best AI lap (s)'), ('ghost_pace', 'ghost mean lap (s)'),
              ('ghost_delta_lap', 'ghost - front, per lap (s)'), ('ghost_pos_mean', 'ghost mean finish'), ('ghost_win', 'ghost win rate'), ('winner_margin', 'winner margin (s)'),
              ('p1p2_avg', 'avg P1-P2 gap (s)'), ('position_gains', 'position gains / race'), ('lead_changes', 'lead changes / race'), ('contacts_per_lap', 'kart contacts / driver-lap'),
-             ('walls_per_lap', 'wall contacts / driver-lap'), ('mistakes_per_lap', 'mistakes / driver-lap'), ('shortcuts_per_lap', 'shortcuts / driver-lap'), ('resets', 'hard resets / race')]
+             ('walls_per_lap', 'wall contacts / driver-lap'), ('mistakes_per_lap', 'mistakes / driver-lap'), ('shortcuts_per_lap', 'shortcuts / driver-lap'), ('resets', 'hard resets / race'),
+             ('hazard_hits', 'hazard hits / race'), ('grudges', 'grudges formed / race'), ('revenge_attempts', 'attacks on a rival / race'), ('incidents', 'incident episodes / race')]
     rows = [[label, fmt(a.get(k), 3), fmt(b.get(k), 3), fmt((b.get(k) or 0) - (a.get(k) or 0), 3) if k in a and k in b else '-'] for k, label in names if k in a or k in b]
     print(table(rows, ['metric', args.tags[0], args.tags[1], 'change']))
 

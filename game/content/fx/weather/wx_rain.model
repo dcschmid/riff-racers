@@ -1,0 +1,2 @@
+mesh: "/assets/processed/weather/wx_rain.glb"
+materials { name: "Weather" material: "/game/render/wx_rain.material" }

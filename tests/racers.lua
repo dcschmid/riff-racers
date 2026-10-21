@@ -6,6 +6,8 @@ for _,entry in ipairs(definitions.data.entries) do
     local driver,kart=definitions.resolve(entry)
     assert(not drivers[driver.id] and not karts[kart.id]); drivers[driver.id]=true; karts[kart.id]=true
     for _,value in pairs(kart.handling) do assert(value>=.9 and value<=1.1) end
+    -- Kart parity (owner decision, 19 October 2026): every kart drives exactly like the starter kart; the kart is a look and a sound, never a speed bonus.
+    for name,value in pairs(kart.handling) do assert(value==1,"kart "..kart.id.." must not differ from the starter kart in "..name) end
 end
 -- Every driver can use every kart; changing driver must never change handling.
 local combinations=0

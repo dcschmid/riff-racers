@@ -1,0 +1,29 @@
+#version 140
+// Tyre marks, drawn into a top-down map of the road around the camera (game/render/marks_pass.lua) and read back by the world shader
+// (lowpoly.fp: marks_map), which darkens the asphalt, dries the water, or opens the snow where a wheel went. The marks are ribbons written by
+// the race script (weather_marks.lua) into one fixed ring of 6144 segments; their age is computed here, so nothing is erased or faded on the CPU.
+//   position  world position of the ribbon edge (y = height of the road)     texcoord0  x: 0 left edge .. 1 right edge, y: metres along the ribbon
+//   color     r: kind (0 rubber, 1 wet, 2 snow)  g: intensity  b: birth time (race clock)  a: drift (0..1)
+in highp vec4 position;
+in mediump vec2 texcoord0;
+in highp vec4 color;
+out mediump vec2 var_uv;
+out mediump vec4 var_c;
+uniform vs_uniforms {
+    highp vec4 wx_marks_a;     // x, z centre of the map, y half size (m), w height of the followed kart
+    highp vec4 wx_cam;         // w race clock
+    highp vec4 wx_marks_b;     // x overall strength (snowfall covers the tracks again)
+};
+void main() {
+    float age = wx_cam.w - color.b;
+    float kind = color.r;
+    float life = kind < .5 ? 18.0 : (kind < 1.5 ? 7.0 : 26.0);
+    float fade = 1.0 - smoothstep(life * .42, life, age);
+    float vis = step(0.0, age) * step(age, life) * color.g * fade * wx_marks_b.x;
+    vis *= 1.0 - smoothstep(1.8, 4.2, abs(position.y - wx_marks_a.w));          // another level of the track is not this map's road
+    vec2 c = (position.xz - wx_marks_a.xy) / wx_marks_a.z;
+    if (vis < .004 || abs(c.x) > 1.05 || abs(c.y) > 1.05) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); var_uv = vec2(0.0); var_c = vec4(0.0); return; }
+    gl_Position = vec4(c, 0.0, 1.0);
+    var_uv = texcoord0;
+    var_c = vec4(kind, vis, color.a, age / life);
+}

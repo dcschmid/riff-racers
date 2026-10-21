@@ -1357,5 +1357,65 @@
     "seed": 7,
     "peak_db": -9,
     "layers": []
+  },
+  {
+    "output": "assets/audio/processed/weather/rain_light.ogg",
+    "notes": [],
+    "noise": 0.2,
+    "peak_db": -22,
+    "duration": 10,
+    "loop": true,
+    "layers": [],
+    "seed": 61,
+    "noise_low": 2600,
+    "noise_high": 9500
+  },
+  {
+    "output": "assets/audio/processed/weather/rain_heavy.ogg",
+    "notes": [],
+    "noise": 0.34,
+    "peak_db": -16,
+    "duration": 10,
+    "loop": true,
+    "layers": [],
+    "seed": 62,
+    "noise_low": 800,
+    "noise_high": 8800
+  },
+  {
+    "output": "assets/audio/processed/weather/tire_wet.wav",
+    "notes": [],
+    "noise": 0.22,
+    "peak_db": -18,
+    "duration": 1.6,
+    "loop": true,
+    "layers": [],
+    "seed": 63,
+    "noise_low": 2200,
+    "noise_high": 6500
+  },
+  {
+    "output": "assets/audio/processed/weather/snow_swish.wav",
+    "notes": [],
+    "noise": 0.18,
+    "peak_db": -20,
+    "duration": 1.6,
+    "loop": true,
+    "layers": [],
+    "seed": 64,
+    "noise_low": 350,
+    "noise_high": 2400
+  },
+  {
+    "output": "assets/audio/processed/weather/splash.wav",
+    "notes": [],
+    "noise": 0.65,
+    "peak_db": -10,
+    "duration": 0.6,
+    "loop": false,
+    "layers": [],
+    "seed": 65,
+    "noise_low": 600,
+    "noise_high": 6200
   }
 ]

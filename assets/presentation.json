@@ -708,5 +708,23 @@
   "model": "assets/processed/metal/ff-chain-bowl.glb",
   "factory": "env_ff_chain_bowl",
   "track": "frostfire_run"
+ },
+ "ff-snowdrift-fang": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-snowdrift-fang.glb",
+  "factory": "env_ff_snowdrift_fang",
+  "track": "frostfire_run"
+ },
+ "ff-snowdrift-split": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-snowdrift-split.glb",
+  "factory": "env_ff_snowdrift_split",
+  "track": "frostfire_run"
+ },
+ "ff-snowdrift-valhalla": {
+  "category": "environment",
+  "model": "assets/processed/metal/ff-snowdrift-valhalla.glb",
+  "factory": "env_ff_snowdrift_valhalla",
+  "track": "frostfire_run"
  }
 }

@@ -63,6 +63,7 @@ def main():
     ap.add_argument('--scenario', default='', help='force a scenario (e.g. rain_front)')
     ap.add_argument('--state', default='', help='force a weather state for the whole race (e.g. heavy_rain)')
     ap.add_argument('--no-dry', action='store_true', help='skip the dry baseline race')
+    ap.add_argument('--thaw', action='store_true', help='force the warm spell after a snow event (racing.weather_thaw=1): slush')
     ap.add_argument('--workers', type=int, default=3)
     ap.add_argument('--output', default='build/evidence/weather')
     ap.add_argument('--csv', default='')
@@ -80,6 +81,8 @@ def main():
         config = ['racing.weather_seed=' + seed, 'racing.weather_log=1', 'racing.weather=on']
         if args.scenario:
             config.append('racing.weather_scenario=' + args.scenario)
+        if args.thaw:
+            config.append('racing.weather_thaw=1')
         cases.append(('seed-' + seed, config))
     if not cases:
         ap.error('nothing to run: give --state or --weather-seeds')

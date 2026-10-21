@@ -36,7 +36,7 @@ names come from the one definition in `game/content/racers.json` (`drivers`).
 | `drivers` | Identities: `id`, `roster_index`, `display_name`, `available`, optional `driver_asset`, `kart_asset`, `portrait_asset`. |
 | `driver_assets` | Driver figures (`model`, `factory`, `colors.accent`, `animated`, `motion_clips`). Keys are file-name slugs of the existing figures, **not** driver identities. |
 | `placeholders.driver_assets` | Ordered pool of figures shown by drivers that have no `driver_asset` of their own. |
-| `karts` | Kart bodies, handling and anchors (unchanged). |
+| `karts` | Kart bodies, handling and anchors. Handling factors are all 1.00 since 19 October 2026 (all karts drive alike; `tests/racers.lua`). |
 | `entries` | Five starter combinations: defaults for Garage, co-op slots and the five-racer fixture/smoke field. |
 | `race_entries` | The calibrated placeholder kart pairing of the 12-racer field, one per driver. |
 
@@ -106,6 +106,10 @@ A human keeps the kart chosen in the Garage; every AI driver is shown on its pla
 calibration pass (2026-10-18) the twelve profiles are written for the official drivers (the target identities: strength, tendency, trade-off; see
 [competitive-calibration.md](competitive-calibration.md) section 7) and keyed by driver id, never by slot. Do not re-tune a profile without the
 calibration tools (`tools/validation/ai_matrix.py`, `tests/pace_lab.lua`) and the identity pairs asserted in `tests/final_polish.lua`.
+
+Each profile also carries the **rivalry temperament** ([rivalry.md](rivalry.md), 2026-10-18): `grudge` (how easily the driver is irritated), `revenge` (how much of a grudge becomes retaliation), `forgive` (how fast it cools) and a retaliation `style`
+(`impulsive` Mika, `technical` Kira, `stubborn` Tex, `momentum` Nia, `strategic` Rhythm, `passionate` Zoe, `reckless` Jax, `tactical` Luca, `balanced` Leo, `analytical` Sage, `persistent` Valen, `composed` Imani), each a different gate in
+`ai/revenge.lua`, not a multiplier. The difficulty scales the *intensity* of a rivalry only, never these four.
 
 ## Saves
 

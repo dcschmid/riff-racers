@@ -59,11 +59,11 @@ end
 
 -- Profiles: data driven, with a safe default.
 do
-    check(#rain.rungs==6 and rain.rungs[1].id=="clear" and rain.rungs[6].id=="heavy_rain","the rain ladder runs clear to heavy rain")
-    check(#snow.rungs==5 and snow.rungs[1].id=="clear_cold" and snow.rungs[5].id=="heavy_snow","the snow ladder runs clear-cold to heavy snow")
+    check(#rain.rungs==7 and rain.rungs[1].id=="clear" and rain.rungs[4].id=="drizzle" and rain.rungs[7].id=="heavy_rain","the rain ladder runs clear to heavy rain through the first drops")
+    check(#snow.rungs==6 and snow.rungs[1].id=="clear_cold" and snow.rungs[3].id=="flurries" and snow.rungs[6].id=="heavy_snow","the snow ladder runs clear-cold to heavy snow through the first flakes")
     local total=0
     for _,entry in ipairs(rain.scenarios) do total=total+entry.weight;check(profile.data.scenarios[entry.id].family~="snow","a rain track has no snow scenario") end
-    check(math.abs(total-1)<1e-9 and #rain.scenarios==7,"rain track weights are normalised")
+    check(math.abs(total-1)<1e-9 and #rain.scenarios==9,"rain track weights are normalised")
     for _,entry in ipairs(snow.scenarios) do check(profile.data.scenarios[entry.id].family~="rain","a snow track has no rain scenario") end
     local default=profile.for_track("a_track_without_a_profile")
     check(#default.scenarios==1 and default.scenarios[1].id=="stable_clear" and not default.declared,"a track without a profile is a dry clear race")
@@ -125,8 +125,8 @@ for _,track in ipairs({rain,snow}) do
         end
     end
 end
-for _,state in ipairs({"clear","partly_cloudy","cloudy","light_rain","rain","heavy_rain"}) do check(seen_state["machine_reign:"..state],"the rain ladder reaches "..state) end
-for _,state in ipairs({"clear_cold","cloudy","light_snow","snow","heavy_snow"}) do check(seen_state["frostfire_run:"..state],"the snow ladder reaches "..state) end
+for _,state in ipairs({"clear","partly_cloudy","cloudy","drizzle","light_rain","rain","heavy_rain"}) do check(seen_state["machine_reign:"..state],"the rain ladder reaches "..state) end
+for _,state in ipairs({"clear_cold","cloudy","flurries","light_snow","snow","heavy_snow"}) do check(seen_state["frostfire_run:"..state],"the snow ladder reaches "..state) end
 
 -- Frequencies follow the track profile, a dry race is a full scenario, and a bigger event is the exception.
 do
@@ -140,9 +140,9 @@ do
         check(math.abs(share-entry.weight)<.035,entry.id.." follows its weight ("..share.." vs "..entry.weight..")")
     end
     local calm=(counts.stable_clear+counts.stable_cloudy+counts.changing_clouds)/total
-    local big=counts.rain_front/total
-    check(calm>.5 and calm<.65,"a dry or cloud-only race is the common case ("..calm..")")
-    check(big>.08 and big<.15,"a bigger weather event is the exception ("..big..")")
+    local big=(counts.rain_front+counts.storm)/total
+    check(calm>.25 and calm<.36,"Thunderforge: a dry or cloud-only race is still a third of the races ("..calm..")")
+    check(big>.22 and big<.35,"a front or a storm is a quarter of the races ("..big..")")
 end
 
 -- Every track of the game: its profile is honoured (1000+ seeds each), nothing outside it ever appears, all five race lengths hold up,
@@ -167,8 +167,14 @@ do
         end
         local dry=0
         for name,n in pairs(counts) do if data.scenarios[name].family=="dry" then dry=dry+n end end
-        check(dry/total>=.5 and dry/total<=.8,id..": 50-80% of the races bring no precipitation ("..string.format("%.2f",dry/total)..")")
-        check((counts.stable_clear or 0)/total>=.2 and (counts.stable_cloudy or 0)/total>=.1,id..": a fully clear race and a fully cloudy race are both common")
+        -- the brief's starting distribution: rain tracks 35 / 30 / 25 / 10 % (dry / light / front / intense), snow tracks 25 / 35 / 30 / 10 %; each track tunes its own climate
+        local groups={dry=0,light=0,front=0,intense=0}
+        for name,n in pairs(counts) do local g=data.scenarios[name].group;groups[g]=groups[g]+n/total end
+        for group,target in pairs(data.profiles[id].targets) do
+            check(math.abs(groups[group]-target)<.04,id..": group "..group.." follows its target ("..string.format("%.3f",groups[group]).." vs "..target..")")
+        end
+        check(dry/total>=.22 and dry/total<=.45,id..": a quarter to 45% of the races bring no precipitation ("..string.format("%.2f",dry/total)..")")
+        check((counts.stable_clear or 0)/total>=.06 and (counts.stable_cloudy or 0)/total>=.08,id..": a fully clear race and a fully cloudy race both stay possible")
         for _,laps in ipairs(LAPS) do
             for seed=1,60 do
                 check(#timeline.problems(timeline.generate(p,seed*131,laps,{lap_seconds=95}),p)==0,id..": legal at "..laps.." laps")
@@ -231,7 +237,7 @@ do
     local path={}
     for _,key in ipairs(forced.keyframes) do path[#path+1]=key.state end
     local text=table.concat(path,">")
-    check(text:find("cloudy>light_rain>rain>heavy_rain",1,true) or text:find("^clear>partly_cloudy>cloudy>light_rain>rain>heavy_rain"),"heavy rain is reached through every rung: "..text)
+    check(text:find("cloudy>drizzle>light_rain>rain>heavy_rain",1,true),"heavy rain is reached through every rung, first drops included: "..text)
     local clearing=timeline.generate(rain,3,5,{scenario="clearing_rain"})
     check(clearing.initial.wetness>.4 and clearing.keyframes[1].progress==0,"a race that starts in rain starts on a wet road")
     check(timeline.generate(rain,3,5,{scenario="stable_clear"}).initial.wetness==0,"a dry race starts dry")

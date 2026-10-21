@@ -68,13 +68,15 @@ recorders. Everything is read-only and under the project prefix `riff_racers.`:
 | state | `riff_racers.ai` | per AI driver: state machine, reason, lane, target lane, speed target, planned speed, mistake, route, drift, boost, jump approach, ramp speed, pressure |
 | state | `riff_racers.balance` | order by driver, gap in seconds to the car ahead (at the last gate both passed), number of cars within 0.8 s of the car ahead |
 | state | `riff_racers.telemetry` | per-driver counters (contacts, wall contacts, resets, shortcuts, boosts, start contacts…) when started with `--config=racing.ai_telemetry=1`; `enabled=false` otherwise |
+| state | `riff_racers.rivalry` | the live grudges of the race (holder, target, value, level, incidents, last incident, class), the incident totals by class and the hazard-side pressure count ([rivalry.md](rivalry.md)); `enabled=false` for a session without the layered AI |
 | event | `riff_racers.race.session` / `.phase` / `.lap` / `.finish` | a session was attached; the phase changed; a racer finished a lap (once); a racer finished the race (once) |
 | command | `riff_racers.race.snapshot` | the `riff_racers.race` value now |
 | command | `riff_racers.ai.drivers` | resolved traits and capabilities of every AI driver |
 | command | `riff_racers.balance.ladder` | the five authored difficulty rows (a copy) |
 | command | `riff_racers.telemetry.report` | the telemetry state now |
+| command | `riff_racers.rivalry.report` | the rivalry state now |
 
-States are published twice per simulated second; each value is far below the bridge's 32 KiB limit. Invariants (all asserted in `tests/automation_bridge.lua`, 138 assertions):
+States are published twice per simulated second; each value is far below the bridge's 32 KiB limit. Invariants (all asserted in `tests/automation_bridge.lua`, 152 assertions):
 
 * **Read-only and parameterless.** Commands ignore their payload completely; there is no name containing eval, exec, lua, set, write, reset, start or run; nothing writes to a kart, an
   AI, the race, a setting or a save; the module's source contains no `load`, `loadstring`, `dofile`, `setfenv`, `os.`, `io.` or `debug.`.
@@ -89,6 +91,7 @@ The bridge's input injection is not used by the project's tests: the existing `i
 
 * `./tools/defold automation-smoke` on the real engine (Defold 1.14.0, Linux, OpenGL under Xvfb, private network namespace): `AUTOMATION PASS: bridge 2.5.0 (API v2, debug),
   33 capabilities, 12 riff_racers.* names each with a contract, no code-running route, 4 states, 4 commands payload-proof, events and an atomic screenshot`.
+* 2026-10-18 (rivalry): the probe now starts its race with a development preset grudge and asserts that `riff_racers.rivalry` reports it natively; `AUTOMATION PASS` with 14 names (5 states, 5 commands, 4 events).
 * `tests/automation_bridge.lua` (138), `tests/test_automation_bridge.py` (6), `./tools/validate`, and the ordinary `./tools/defold build` / `smoke` / `input-smoke` on the bridge-free engine
   (its binary contains no `automation-bridge` string).
 * The extension's `health.native_version` reads `2.0.0` in 2.5.0 (a constant in its source, not the release tag); the pin is the archive hash.

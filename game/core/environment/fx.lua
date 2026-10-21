@@ -1,8 +1,9 @@
 -- Rendering 2.0 particle effects around fixed sources: embers and smoke above flames, smoke plumes, forge sparks.
 -- Sources are the world's own life entries (flames, plumes, spark emitters), so a layout change moves them too.
 -- Cost is bounded by quality: only sources inside the (scaled) range of the player and inside the density share
--- run, re-evaluated a few times per second. Weather (rain, snow) is the one effect that follows the focus kart: a few emitters ride 18-24 m above it and their drops stay in the world.
--- Visual only: nothing here reads or changes simulation state.
+-- run, re-evaluated a few times per second. A track's own always-on rain or snow (environment.weather, used when the weather system is off: probes, menus) is the one
+-- effect that follows the focus kart: a few emitters ride 18-24 m above it and their drops stay in the world. The dynamic weather draws its rain and snow
+-- on the GPU instead (game/render/weather_fx.lua). Visual only: nothing here reads or changes simulation state.
 local quality=require "game.render.quality"
 local M={}
 local RANGE=110
@@ -25,7 +26,6 @@ local function rank(i) return (i*.6180339887)%1 end
 local RAIN_HEIGHT,RAIN_COPIES=24,3
 -- Precipitation kinds: a weather table may declare `rain` and / or `snow` (a density 0..1 each); both ride above the focus kart with the quality tier's `rain` share.
 local PRECIP={rain={factory="#fx_rain",height=RAIN_HEIGHT,emitter="rain_0"},snow={factory="#fx_snow",height=18,emitter="snow_0"}}
-M.SPRAY_SLOTS=8       -- emitters the wheel spray (environment/spray.lua) may play while the weather is on; the ambient effects leave them free
 local function precipitation(kind,density,height)
     -- up to RAIN_COPIES (+1 at the top tier) copies of one box emitter at different yaw: flat streaks (or flakes) seen from the side are thin, from two or three angles they read as weather
     local spec=PRECIP[kind]
@@ -70,31 +70,16 @@ function M.reset(state)
     state.clock=INTERVAL
 end
 -- Rain and snow follow the focus kart every frame (the emitter is small, the drops stay in the world); how many copies run is the quality tier's `rain` share.
--- With the dynamic weather on (session.weather.enabled) the copies follow what falls NOW: whole copies run at full strength and the next one fades in
--- through the emitter's tint, so a shower builds up and thins out without a step. Without it a track keeps its own always-on look (environment.weather).
+-- This is the track's own always-on look (environment.weather); the dynamic weather has its own GPU volumes and never creates these emitters.
 local function weather(state,session,rain,kind)
     local k=session.karts[1]
     local share=quality.current().rain or 0
-    local w=session.weather
-    local dynamic=w and w.enabled
-    local level
-    if dynamic then level=math.min(RAIN_COPIES+1,RAIN_COPIES*share*(kind=="rain" and w.rain_intensity or w.snow_intensity))
-    else level=math.min(RAIN_COPIES+1,math.floor(RAIN_COPIES*share*rain.density+.5)) end
+    local level=math.min(RAIN_COPIES+1,math.floor(RAIN_COPIES*share*rain.density+.5))
     for i,drop in ipairs(rain.copies) do
-        local strength=dynamic and math.max(0,math.min(1,level-(i-1))) or (i<=level and 1 or 0)
-        local on=strength>.02
+        local on=i<=level
         if on~=drop.playing then
             drop.playing=on
-            if on then particlefx.play(drop.url);drop.started=state.frames else particlefx.stop(drop.url,{clear=false}) end
-            if on then drop.strength=-1 end                      -- whatever the tint was, it is sent again
-        end
-        -- the tint is only sent when it moved visibly, but always when it arrives at full strength (a ramp must not stall at .97);
-        -- the engine creates the effect on the next update, so the first frame after play() cannot take a constant yet
-        if on and dynamic and drop.started~=state.frames and (math.abs(strength-drop.strength)>.04 or (strength>=1 and drop.strength<1)) then
-            drop.strength=strength
-            drop.tint=drop.tint or vmath.vector4(1,1,1,1)
-            drop.tint.w=strength
-            particlefx.set_constant(drop.url,PRECIP[kind].emitter,"tint",drop.tint)
+            if on then particlefx.play(drop.url) else particlefx.stop(drop.url,{clear=false}) end
         end
         if on then
             local p=drop.pos
@@ -132,7 +117,7 @@ function M.step(state,session,dt)
         if source.playing and not want[source] then set(source,false);source.tail=state.time+TAIL end
         if source.playing or (source.tail and source.tail>state.time) then used=used+EMITTERS_PER_EFFECT end
     end
-    local budget=EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)-(session.weather and session.weather.enabled and M.SPRAY_SLOTS or 0)
+    local budget=EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)
     for _,w in ipairs(wanted) do
         local source=w.source
         if not source.playing then

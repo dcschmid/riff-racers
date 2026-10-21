@@ -94,9 +94,13 @@ for identity,rain in pairs(rain_plan) do
 end
 do
     local function lift(plans,identity) local wx=plans[identity].wx;return 1-wx.cruise_scale end
-    check(lift(snow_plan,"sage_chen")>lift(snow_plan,"jax_monroe")*3,"the cautious lift several times more than the bold in heavy snow")
-    check(lift(snow_plan,"jax_monroe")<.012,"the boldest driver lifts hardly at all")
+    -- The temperament alone (a neutral weather skill): the cautious lift several times more than the bold. Jax Monroe has no touch for snow (snow_skill .10), so he also
+    -- loses pace to his own corrections and lifts more than a neutral bold driver would; Sage Chen is neutral and shows the cautious end.
+    local neutral_bold=response.resolve(setmetatable({snow_skill=.5,rain_skill=.5},{__index=require("game.content.foundation.personalities").jax_monroe}),nil)
+    check(neutral_bold.cruise*3<response.resolve(require("game.content.foundation.personalities").sage_chen,nil).cruise,"the cautious lift several times more than the bold (the temperament alone)")
+    check(lift(snow_plan,"jax_monroe")>neutral_bold.cruise,"a driver without the touch for snow lifts more than his temperament alone would ("..lift(snow_plan,"jax_monroe")..")")
     check(lift(snow_plan,"sage_chen")<.06,"the most cautious driver lifts by a few percent, not more")
+    for identity,plan in pairs(snow_plan) do check(lift(snow_plan,identity)<.09,identity..": nobody lifts by more than a few percent on straights, not even without the touch") end
     check(snow_plan["jax_monroe"].wx.mistake_scale>snow_plan["sage_chen"].wx.mistake_scale,"the bold slip up more in the snow")
     check(snow_plan["sage_chen"].wx.clearance_add>snow_plan["jax_monroe"].wx.clearance_add,"the cautious leave more room")
     check(snow_plan["jax_monroe"].wx.pass_scale>1 and snow_plan["sage_chen"].wx.pass_scale<1,"the bold attack more, the cautious less")
@@ -146,5 +150,77 @@ for _,state in ipairs({"light_rain","heavy_rain","light_snow","heavy_snow"}) do
         if not seen[key] then seen[key]=true;unique=unique+1 end
     end
     check(unique>=9,"the twelve finish at different times in "..state)
+end
+-- I: weather skill (rain_skill / snow_skill): decisions only, neutral at .5, true perception for a master, exaggeration for a driver without the touch.
+do
+    local gameplay=require "game.core.weather.gameplay"
+    local personalities=require "game.content.foundation.personalities"
+    local function road(o)
+        local w={road_wetness=o.wet or 0,snow_amount=o.snow or 0,rain_intensity=0,snow_intensity=0,snow_packed=o.packed or 0,wet_cap=0,snow_cap=0,cloud_amount=.9,gameplay=gameplay.new()}
+        gameplay.update(w)
+        return w.gameplay
+    end
+    local function wx_of(base,rain_skill,snow_skill,g)
+        local p=setmetatable({rain_skill=rain_skill,snow_skill=snow_skill},{__index=personalities[base]})
+        local r=response.resolve(p,nil)
+        local ai={weather=g}
+        response.update(ai,r)
+        return ai.wx,r
+    end
+    local rain,snow,slush=road({wet=1}),road({snow=1}),road({snow=.75,wet=.65})
+    for _,base in ipairs({"jax_monroe","sage_chen","kira_pulse"}) do
+        local n,r=wx_of(base,.5,.5,rain)
+        local s=rain.severity
+        check(math.abs(n.cruise_scale-(1-r.cruise*s))<1e-12 and math.abs(n.margin_scale-(1-r.margin*s))<1e-12,base..": a neutral driver lifts exactly as before the skill existed")
+        check(math.abs(n.grip_ratio-(1-(1-rain.grip)*r.trust)/rain.grip)<1e-12 and math.abs(n.mistake_scale-(1+s*r.mistake_gain))<1e-12,base..": and perceives and slips up exactly as before")
+        local m=wx_of(base,.95,.95,rain)
+        local u=wx_of(base,.05,.05,rain)
+        check(m.cruise_scale>n.cruise_scale and n.cruise_scale>u.cruise_scale,base..": a master keeps more pace than the neutral driver, the driver without the touch less ("..string.format("%.3f / %.3f / %.3f",m.cruise_scale,n.cruise_scale,u.cruise_scale)..")")
+        check(m.margin_scale>n.margin_scale and n.margin_scale>u.margin_scale,base..": the same in the corners")
+        check(m.mistake_scale<n.mistake_scale and n.mistake_scale<u.mistake_scale,base..": a master slips up less, the driver without the touch more")
+        check(math.abs(m.grip_ratio-1)<math.abs(n.grip_ratio-1) and math.abs(n.grip_ratio-1)<=math.abs(u.grip_ratio-1)+1e-12,base..": a master perceives the road truer, the temperament's bias grows without the touch")
+        check(u.brake_buffer>=n.brake_buffer and n.brake_buffer>=m.brake_buffer,base..": and brakes earlier without the touch")
+    end
+    -- the kind of road decides which skill counts
+    local a=wx_of("kira_pulse",.95,.5,snow)
+    local b=wx_of("kira_pulse",.5,.5,snow)
+    check(a.cruise_scale==b.cruise_scale and a.margin_scale==b.margin_scale and a.mistake_scale==b.mistake_scale,"a rain master is a neutral driver on a snowy road")
+    local c=wx_of("kira_pulse",.5,.95,snow)
+    local d=wx_of("kira_pulse",.5,.95,rain)
+    local e=wx_of("kira_pulse",.5,.5,rain)
+    check(c.cruise_scale>b.cruise_scale and d.cruise_scale==e.cruise_scale,"a snow master is a master on snow only")
+    local sm,sn,su=wx_of("kira_pulse",.95,.95,slush),wx_of("kira_pulse",.5,.5,slush),wx_of("kira_pulse",.05,.05,slush)
+    check(sm.cruise_scale>sn.cruise_scale and sn.cruise_scale>su.cruise_scale,"on slush (snow and water) the skills mix")
+    check(slush.snow_share>0 and slush.snow_share<1 and snow.snow_share>.99 and rain.snow_share==0,"the share of snow in what the road takes: 0 rain, between for slush, 1 snow ("..slush.snow_share..")")
+    -- a dry road is dry for everybody, whatever they are
+    local dry=road({})
+    local dm=wx_of("jax_monroe",.05,.05,dry)
+    check(dm.dry and dm.cruise_scale==1 and dm.margin_scale==1 and dm.mistake_scale==1 and dm.grip_ratio==1,"on a dry road the skill changes nothing")
+    -- the road itself is untouched by anybody's skill
+    local before={rain.grip,rain.brake,rain.slide,rain.traction,rain.steer,rain.severity}
+    wx_of("jax_monroe",.05,.05,rain);wx_of("tex_rivers",.95,.95,rain)
+    local after={rain.grip,rain.brake,rain.slide,rain.traction,rain.steer,rain.severity}
+    local same=true
+    for i=1,#before do same=same and before[i]==after[i] end
+    check(same,"the shared road (grip, brakes, traction, steering) is the same table for everybody, whatever their skill")
+    -- the roster: four specialists among the drivers who rarely win a dry race, three who lose their edge, the rest neutral
+    local rain_masters,snow_masters,weak,neutral_count={}, {}, {}, 0
+    for id,p in pairs(personalities) do
+        check(p.rain_skill and p.snow_skill and p.rain_skill>=0 and p.rain_skill<=1 and p.snow_skill>=0 and p.snow_skill<=1,id..": both skills are numbers between 0 and 1")
+        if p.rain_skill>=.85 then rain_masters[#rain_masters+1]=id end
+        if p.snow_skill>=.85 then snow_masters[#snow_masters+1]=id end
+        if p.rain_skill<=.3 or p.snow_skill<=.3 then weak[#weak+1]=id end
+        if p.rain_skill==.5 and p.snow_skill==.5 then neutral_count=neutral_count+1 end
+    end
+    table.sort(rain_masters);table.sort(snow_masters);table.sort(weak)
+    check(table.concat(rain_masters,",")=="luca_moretti,tex_rivers","the rain specialists: Luca Moretti and Tex Rivers ("..table.concat(rain_masters,",")..")")
+    check(table.concat(snow_masters,",")=="rhythm_kaur,valen_koa","the snow specialists: Rhythm Kaur and Valen Koa ("..table.concat(snow_masters,",")..")")
+    check(table.concat(weak,",")=="jax_monroe,mika_blaze,zoe_volt","the three hard attackers lose their edge when the road lets go ("..table.concat(weak,",")..")")
+    check(neutral_count==5,"five drivers are neutral")
+    local ranked={}
+    for id,p in pairs(personalities) do ranked[#ranked+1]={id,p.raw_skill} end
+    table.sort(ranked,function(x,y) return x[2]<y[2] end)
+    local median=(ranked[6][2]+ranked[7][2])/2
+    for _,id in ipairs({"tex_rivers","luca_moretti","rhythm_kaur","valen_koa"}) do check(personalities[id].raw_skill<=median+1e-9,id..": a specialist is a driver whose dry pace is at or below the field's median (so it changes who has a chance)") end
 end
 print("WEATHER AI PASS: "..checks.." response, neutrality, fairness and full-field assertions")

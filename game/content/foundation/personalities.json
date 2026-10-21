@@ -22,7 +22,13 @@
     "grit": 0.8,
     "closer": -0.8,
     "stubborn": 0.45,
-    "boost_sense": 0.7
+    "boost_sense": 0.7,
+    "grudge": 0.85,
+    "revenge": 0.8,
+    "forgive": 0.4,
+    "rain_skill": 0.1,
+    "snow_skill": 0.15,
+    "style": "impulsive"
   },
   "kira_pulse": {
     "archetype": "precision",
@@ -47,7 +53,13 @@
     "grit": 0.35,
     "closer": 0,
     "stubborn": 0.3,
-    "boost_sense": 0.6
+    "boost_sense": 0.6,
+    "grudge": 0.6,
+    "revenge": 0.5,
+    "forgive": 0.3,
+    "rain_skill": 0.5,
+    "snow_skill": 0.5,
+    "style": "technical"
   },
   "tex_rivers": {
     "archetype": "defender",
@@ -72,7 +84,13 @@
     "grit": 0.6,
     "closer": 0.2,
     "stubborn": 1.0,
-    "boost_sense": 0.5
+    "boost_sense": 0.5,
+    "grudge": 0.6,
+    "revenge": 0.9,
+    "forgive": 0.3,
+    "rain_skill": 0.95,
+    "snow_skill": 0.55,
+    "style": "stubborn"
   },
   "nia_solara": {
     "archetype": "smooth",
@@ -97,7 +115,13 @@
     "grit": 0.3,
     "closer": 0.1,
     "stubborn": 0.3,
-    "boost_sense": 0.8
+    "boost_sense": 0.8,
+    "grudge": 0.35,
+    "revenge": 0.4,
+    "forgive": 0.7,
+    "rain_skill": 0.5,
+    "snow_skill": 0.5,
+    "style": "momentum"
   },
   "rhythm_kaur": {
     "archetype": "strategist",
@@ -122,7 +146,13 @@
     "grit": 0.5,
     "closer": 0.5,
     "stubborn": 0.4,
-    "boost_sense": 0.85
+    "boost_sense": 0.85,
+    "grudge": 0.5,
+    "revenge": 0.7,
+    "forgive": 0.4,
+    "rain_skill": 0.55,
+    "snow_skill": 0.95,
+    "style": "strategic"
   },
   "zoe_volt": {
     "archetype": "attacker",
@@ -147,7 +177,13 @@
     "grit": 0.55,
     "closer": -0.4,
     "stubborn": 0.35,
-    "boost_sense": 1.0
+    "boost_sense": 1.0,
+    "grudge": 0.9,
+    "revenge": 0.85,
+    "forgive": 0.5,
+    "rain_skill": 0.2,
+    "snow_skill": 0.2,
+    "style": "passionate"
   },
   "jax_monroe": {
     "archetype": "risk_taker",
@@ -172,7 +208,13 @@
     "grit": 0.5,
     "closer": -0.3,
     "stubborn": 0.3,
-    "boost_sense": 0.6
+    "boost_sense": 0.6,
+    "grudge": 0.8,
+    "revenge": 1.0,
+    "forgive": 0.6,
+    "rain_skill": 0.05,
+    "snow_skill": 0.1,
+    "style": "reckless"
   },
   "luca_moretti": {
     "archetype": "tactician",
@@ -197,7 +239,13 @@
     "grit": 0.5,
     "closer": 0.3,
     "stubborn": 0.6,
-    "boost_sense": 0.7
+    "boost_sense": 0.7,
+    "grudge": 0.5,
+    "revenge": 0.7,
+    "forgive": 0.4,
+    "rain_skill": 0.9,
+    "snow_skill": 0.5,
+    "style": "tactical"
   },
   "leo_cruz": {
     "archetype": "all_rounder",
@@ -222,7 +270,13 @@
     "grit": 0.5,
     "closer": 0.3,
     "stubborn": 0.5,
-    "boost_sense": 0.6
+    "boost_sense": 0.6,
+    "grudge": 0.3,
+    "revenge": 0.35,
+    "forgive": 0.8,
+    "rain_skill": 0.5,
+    "snow_skill": 0.5,
+    "style": "balanced"
   },
   "sage_chen": {
     "archetype": "analyst",
@@ -247,7 +301,13 @@
     "grit": 0.3,
     "closer": 0.5,
     "stubborn": 0.4,
-    "boost_sense": 0.85
+    "boost_sense": 0.85,
+    "grudge": 0.45,
+    "revenge": 0.6,
+    "forgive": 0.4,
+    "rain_skill": 0.5,
+    "snow_skill": 0.5,
+    "style": "analytical"
   },
   "valen_koa": {
     "archetype": "comeback",
@@ -272,7 +332,13 @@
     "grit": 1.0,
     "closer": 0.3,
     "stubborn": 0.65,
-    "boost_sense": 0.6
+    "boost_sense": 0.6,
+    "grudge": 0.6,
+    "revenge": 0.85,
+    "forgive": 0.15,
+    "rain_skill": 0.5,
+    "snow_skill": 0.95,
+    "style": "persistent"
   },
   "imani_reed": {
     "archetype": "closer",
@@ -297,6 +363,12 @@
     "grit": 0.6,
     "closer": 1.0,
     "stubborn": 0.55,
-    "boost_sense": 0.8
+    "boost_sense": 0.8,
+    "grudge": 0.4,
+    "revenge": 0.6,
+    "forgive": 0.6,
+    "rain_skill": 0.5,
+    "snow_skill": 0.5,
+    "style": "composed"
   }
 }

@@ -1,4 +1,6 @@
 local lighting=require "game.render.lighting"
+local weather_fx=require "game.render.weather_fx"
+local marks_pass=require "game.render.marks_pass"
 local M={}
 local sky_options={use_frustum=false};local world_options={use_frustum=true}
 function M.draw(self,pass)
@@ -19,7 +21,10 @@ function M.draw(self,pass)
     render.set_camera(pass.camera,world_options)
     local map=(not self.no_shadow) and self.shadow and self.shadow.maps[pass.player_slot or 1]
     if map then render.enable_texture("shadow_map",map,graphics.BUFFER_TYPE_DEPTH_BIT) end
+    local marks=self.marks and marks_pass.map(self.marks,pass.player_slot or 1)
+    if marks then render.enable_texture("marks_map",marks,graphics.BUFFER_TYPE_COLOR0_BIT) end
     render.draw(self.model,pass.draw_options)
+    if marks then render.disable_texture("marks_map") end
     if map then render.disable_texture("shadow_map") end
     -- Particles (embers, smoke, sparks): after the opaque world, depth-tested, no depth writes; additive ones feed the bloom.
     render.set_depth_mask(false);render.disable_state(graphics.STATE_CULL_FACE);render.enable_state(graphics.STATE_BLEND)
@@ -27,6 +32,22 @@ function M.draw(self,pass)
     render.draw(self.fx_add,{constants=self.fx_constants})
     render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
     render.draw(self.fx_alpha,{constants=self.fx_smoke_constants})
+    -- Weather volumes (rain, snow): GPU quads placed around this view's camera, depth-tested, premultiplied alpha, the bloom mask (alpha) untouched.
+    local buffers=pass.wx_buffers
+    if not buffers then buffers=weather_fx.buffers();pass.wx_buffers=buffers end
+    local session=require("game.core.session").current
+    local focus=session and session.karts and session.karts[pass.player_slot or 1]
+    local rain,snow,sprayed,splashed=weather_fx.apply(self.weather_fx,buffers,constants,focus,session)
+    if rain or snow or sprayed or splashed then
+        render.set_camera(pass.camera,sky_options)        -- no frustum culling: the meshes are positioned by their vertex programs, their boxes sit at the origin
+        render.set_color_mask(true,true,true,false)
+        render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
+        if sprayed then render.draw(self.wx_spray,{constants=buffers.spray}) end
+        if splashed then render.draw(self.wx_burst,{constants=buffers.burst}) end
+        if rain then render.draw(self.wx_rain,{constants=buffers.rain}) end
+        if snow then render.draw(self.wx_snow,{constants=buffers.snow}) end
+        render.set_color_mask(true,true,true,true)
+    end
     render.disable_state(graphics.STATE_BLEND);render.set_depth_mask(true);render.enable_state(graphics.STATE_CULL_FACE)
     render.draw_debug3d()
 end

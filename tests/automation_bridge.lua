@@ -67,7 +67,7 @@ for name in pairs(api.commands) do
     check(not name:lower():find("eval") and not name:lower():find("exec") and not name:lower():find("lua") and not name:lower():find("set") and not name:lower():find("write")
         and not name:lower():find("reset") and not name:lower():find("start") and not name:lower():find("run"),"no verb that could run or change anything: "..name)
 end
-check(count==#automation.names.commands,"exactly the four documented commands")
+check(count==#automation.names.commands and count==5,"exactly the five documented commands")
 local seen_kind={}
 for _,d in ipairs(api.described) do
     check(allowed[d.name] and d.name:find("^riff_racers%.")~=nil,"described name belongs to the project: "..d.name)
@@ -109,7 +109,8 @@ local race=api.published["riff_racers.race"]
 check(race.phase=="racing" and race.racers==12 and #race.drivers==12 and race.track==session.track.id and race.seed==731 and race.difficulty=="headliner","race snapshot identifies track, difficulty, seed and grid")
 check(#api.published["riff_racers.ai"].drivers==11 and race.drivers[1].human and api.published["riff_racers.telemetry"].enabled==true,"the 11 AI drivers are listed (slot 1 is the human); telemetry shows up when the session records it")
 check(api.published["riff_racers.balance"].racers==12 and #api.published["riff_racers.balance"].order==12,"the balance state carries the order")
-check(api.publishes>=4*7 and api.publishes<=4*9,"states are published about twice a simulated second, not every tick ("..api.publishes..")")
+check(api.published["riff_racers.rivalry"].enabled==true and type(api.published["riff_racers.rivalry"].rivalries)=="table" and api.commands["riff_racers.rivalry.report"]().enabled==true,"the rivalry state and its report command are live and read-only")
+check(api.publishes>=#automation.names.states*7 and api.publishes<=#automation.names.states*9,"states are published about twice a simulated second, not every tick ("..api.publishes..")")
 local names={}
 for _,e in ipairs(api.events) do names[e.name]=(names[e.name] or 0)+1 end
 check(names["riff_racers.race.session"]==1 and names["riff_racers.race.phase"]>=2,"one session event and the phase changes were emitted")
@@ -175,6 +176,6 @@ do
         check(not text:find(bad),"automation.lua contains no "..bad)
     end
     for _ in text:gmatch('require%s*"([^"]+)"') do end
-    for module in text:gmatch('require%s*"([^"]+)"') do check(module=="game.core.race.difficulty" or module=="game.core.build_info","only fixed game modules are required: "..module) end
+    for module in text:gmatch('require%s*"([^"]+)"') do check(module=="game.core.race.difficulty" or module=="game.core.build_info" or module=="game.core.ai.rivalry","only fixed game modules are required: "..module) end
 end
 print("AUTOMATION BRIDGE PASS: "..checks.." registration, read-only, JSON, size, event-once, no-effect and no-eval assertions")

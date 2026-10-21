@@ -27,17 +27,17 @@ do
         seen[mode]=true
         check(s.weather==w and w.gameplay==gameplay,"the weather and its gameplay table stay the same objects")
     end
-    check(order[1]=="CLEAR" and order[2]=="PARTLY_CLOUDY" and order[6]=="HEAVY_RAIN" and order[7]=="AUTO" and order[8]=="CLEAR","AUTO, then the ladder from clear to heavy rain, then AUTO again ("..table.concat(order," ")..")")
+    check(order[1]=="CLEAR" and order[2]=="PARTLY_CLOUDY" and order[7]=="HEAVY_RAIN" and order[8]=="AUTO" and order[9]=="CLEAR","AUTO, then the ladder from clear to heavy rain, then AUTO again ("..table.concat(order," ")..")")
     local snow=session_for("frostfire_run",{seed=5})
     local modes={}
-    for _=1,6 do modes[#modes+1]=debug_weather.command(snow,"state"):match("^WEATHER (.+)$") end
-    check(table.concat(modes," ")=="CLEAR_COLD CLOUDY LIGHT_SNOW SNOW HEAVY_SNOW AUTO","a snow track offers its own states ("..table.concat(modes," ")..")")
+    for _=1,7 do modes[#modes+1]=debug_weather.command(snow,"state"):match("^WEATHER (.+)$") end
+    check(table.concat(modes," ")=="CLEAR_COLD CLOUDY FLURRIES LIGHT_SNOW SNOW HEAVY_SNOW AUTO","a snow track offers its own states ("..table.concat(modes," ")..")")
 end
 
 -- A forced state takes effect at once: the road is what the state would have made it.
 do
     local s=session_for("machine_reign",{seed=7})
-    for _=1,6 do debug_weather.command(s,"state") end             -- CLEAR .. HEAVY_RAIN
+    for _=1,7 do debug_weather.command(s,"state") end             -- CLEAR .. HEAVY_RAIN
     local w=s.weather
     check(w.override.state=="heavy_rain" and w.current_state=="heavy_rain" and w.road_wetness>=.99 and w.gameplay.grip<.86,"heavy rain is forced: a wet road and less grip at once")
     check(w.enabled and w.scenario=="forced","a forced weather says so")

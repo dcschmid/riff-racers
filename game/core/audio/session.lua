@@ -2,6 +2,7 @@ local audio=require "game.core.audio.service"
 local engine=require "game.core.audio.engine"
 local feedback=require "game.core.audio.feedback"
 local ambience=require "game.core.audio.ambience"
+local weather_audio=require "game.core.audio.weather"
 local M={bank=nil}
 local boundaries={.1,.25,.5,1,2,5,100}
 function M.new(session)
@@ -10,7 +11,7 @@ function M.new(session)
     audio.music_hook("race_start")
     audio.attach("race","main:/main#");if M.bank then audio.attach(M.bank,"main:/main#") end
     local shared={discovered={},remix={},routes={}}
-    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
+    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
     if session.mode=="coop" then result.engine2=engine.new(session,2);result.feedback2=feedback.bind(session,2,shared) end
     result.debug={};return result
 end
@@ -21,6 +22,7 @@ function M.step(state,session,dt)
     engine.step(state.engine,session,dt);feedback.step(state.feedback,session,dt)
     if state.engine2 then engine.step(state.engine2,session,dt);feedback.step(state.feedback2,session,dt) end
     ambience.step(state.ambience,session,dt)
+    weather_audio.step(state.weather,session,dt)
     local elapsed=(socket.gettime()-started)*1000
     state.update_peak=math.max(state.update_peak,elapsed);state.update_sum=state.update_sum+elapsed;state.updates=state.updates+1
     for i,b in ipairs(boundaries) do if elapsed<=b then state.buckets[i]=state.buckets[i]+1;break end end

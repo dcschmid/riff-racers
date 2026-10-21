@@ -25,7 +25,8 @@ end
 -- Optional per-tick multipliers set by track zones (default 1): k.grip_scale, k.yaw_scale, k.charge_scale.
 -- The weather adds more (core/weather/gameplay.lua, same for every kart, absent on a dry road): k.slide_scale (drift grip),
 -- k.exit_scale / k.exit_time_scale (grip and duration of the drift exit), k.brake_scale, k.traction_scale, k.drift_steer_scale
--- (the steering it takes to start a drift). A missing multiplier is 1, so dry handling is unchanged.
+-- (the steering it takes to start a drift), k.lat_limit (the lateral acceleration the surface allows in m/s^2, absent = unlimited) k.speed_scale (the road's drag on the top speed) and k.yaw_kick (an extra yaw rate in rad/s, from aquaplaning). A missing multiplier is 1
+-- and a missing limit is none, so dry handling is unchanged.
 function M.step(k, input, t, world, env, dt, emit)
     k.throttle=input.throttle
     local fx, fz = math.sin(k.yaw), math.cos(k.yaw)
@@ -71,7 +72,7 @@ function M.step(k, input, t, world, env, dt, emit)
         local drag = t.coast_drag*dt
         forward = forward > 0 and math.max(0, forward-drag) or math.min(0, forward+drag)
     end
-    local maximum = t.maximum_speed*world.speed_multiplier
+    local maximum = t.maximum_speed*world.speed_multiplier*(k.speed_scale or 1)
     if k.surface == "offroad" then maximum = maximum*t.off_road_multiplier end
     if k.boost_time > 0 then
         k.boost_time = math.max(0, k.boost_time-dt)
@@ -88,6 +89,14 @@ function M.step(k, input, t, world, env, dt, emit)
     if forward < 0 then yaw_rate = -yaw_rate end
     if drift then yaw_rate = yaw_rate*t.drift_steering end
     yaw_rate = yaw_rate*(k.yaw_scale or 1)
+    -- The surface's limit on cornering (set by the weather, core/weather/gameplay.lua; absent on a dry road): the lateral acceleration a kart can pull. A kart that
+    -- turns in faster than the road allows does not turn any harder, it runs wide (understeer): the grip of a wet or snowy road matters to how fast a bend can be taken.
+    k.lat_capped = false
+    if k.lat_limit then
+        local cap = k.lat_limit/math.max(math.abs(forward), 4)*(drift and t.drift_steering or 1)
+        if yaw_rate > cap then yaw_rate,k.lat_capped = cap,true elseif yaw_rate < -cap then yaw_rate,k.lat_capped = -cap,true end
+    end
+    if k.yaw_kick then yaw_rate = yaw_rate + k.yaw_kick end      -- a disturbance, not steering (aquaplaning: the water pulls a kart toward its wetter side, core/weather/puddles.lua)
     if not k.grounded then yaw_rate = yaw_rate*t.air_steering end
     k.yaw = util.angle(k.yaw + yaw_rate*dt)
     -- Preserve momentum while yaw changes: drift leaves the velocity behind the nose.

@@ -20,8 +20,12 @@ uniform fs_uniforms {
     highp vec4 pool_pos[6]; mediump vec4 pool_col[6];
     highp vec4 kart_pos[12]; mediump vec4 kart_dir[12];
     mediump vec4 weather; mediump vec4 weather_b; mediump vec4 weather_c; mediump vec4 weather_d; mediump vec4 weather_e; mediump vec4 weather_f;
+    highp vec4 wx_marks_a;          // tyre-mark map: x, z centre, y half size (m), w on (1)
+    highp vec4 wx_puddle_a[8];      // the nearest puddles: x, z (world), y (road height), radius
+    mediump vec4 wx_puddle_b[8];    // fill 0..1 (0 = dry), aspect (length / width), sin and cos of the road heading
 };
 uniform sampler2D shadow_map;
+uniform sampler2D marks_map;
 // Surface codes in COLOR_0 alpha. 0 emissive, .25 hair, .5 metal, .625 skin,
 // .75 satin paint/legacy skin+hair, 1 matte cloth/road/rubber. Never transparency.
 // Codes are constant per face, so cheap step selects are exact.
@@ -119,9 +123,12 @@ void main() {
     sun_shadow = mix(sun_shadow, 1.0, wx_on * weather_b.y * weather_d.y);
     vec3 refl = reflect(-v, n);
     float road_mask = 0.0;
+    float road_wide = 0.0;       // the same recognition with a wider tolerance: snow treats the road's own frost-blended and apron paint as road too, so no stretch of road whitens like open ground
     if (r2_road.w > .001) {
         // Asphalt: recognised by colour on matte, up-facing faces; large-scale tone and fine grain (fades with distance).
-        road_mask = (1.0 - smoothstep(r2_road.w * .55, r2_road.w, length(albedo - r2_road.rgb))) * smoothstep(.85, .95, n.y) * matte;
+        float road_dist = length(albedo - r2_road.rgb);
+        road_mask = (1.0 - smoothstep(r2_road.w * .55, r2_road.w, road_dist)) * smoothstep(.85, .95, n.y) * matte;
+        road_wide = (1.0 - smoothstep(r2_road.w * 1.1, r2_road.w * 2.8, road_dist)) * smoothstep(.85, .95, n.y) * matte;
         vec2 wp = var_world.xz;
         float grain = (r2_noise(wp * .31) - .5) * .9 + (r2_noise(wp * 1.7) - .5) * .5;
         albedo *= mix(vec3(1.0), r2_tone.rgb, road_mask);
@@ -160,27 +167,71 @@ void main() {
             albedo = mix(albedo, painted, zone * road_mask);
         }
     }
+    // Tyre marks (marks_pass.lua): r rubber, g water pushed aside, b compacted snow, a the snow ridge. Read wherever a wheel can have been
+    // (matte, up-facing: asphalt, snow, ground), before any lighting.
+    vec4 mk = vec4(0.0);
+    float mark_surface = smoothstep(.85, .95, n.y) * matte * (1.0 - emissive);
+    if (weather_b.x > .5 && wx_marks_a.w > .5 && mark_surface > .001) {
+        vec2 muv = (var_world.xz - wx_marks_a.xy) / (2.0 * wx_marks_a.z) + .5;
+        float within = 1.0 - smoothstep(.40, .49, max(abs(muv.x - .5), abs(muv.y - .5)));
+        mk = texture(marks_map, muv) * within * mark_surface * (1.0 - smoothstep(55.0, 110.0, dist));
+        albedo *= 1.0 - mk.r * .62;
+    }
     // Weather surface: wet asphalt is darker and shines in patches; snow whitens every matte, up-facing surface (the road less: it is driven on).
     float wet = weather.x * wx_on;
-    float puddle = 0.0;
+    float wetv = pow(wet, .7);                // a damp road already reads as wet
+    float puddle = 0.0;                        // 0..1: how much standing water this fragment of road carries
+    float wet_here = 0.0;                      // 0..1: how wet this fragment is (patchy while the rain begins and while the road dries)
     float snow_cover = 0.0;
+    float coat = 0.0;                          // how much of the road's sheen the snow hides: packed snow shines through, slush is wet
+    float slush = 0.0;                         // snow and water together 0..1
     if (wx_on > .5) {
+        vec2 wpos = var_world.xz;
         if (wet > .001 && road_mask > .001) {
-            puddle = smoothstep(.38, .72, r2_noise(var_world.xz * weather_e.w) * .65 + r2_noise(var_world.xz * weather_e.w * 3.1) * .35) * (1.0 - smoothstep(35.0, 110.0, dist));
-            albedo *= 1.0 - weather_c.z * wet * road_mask * (.75 + .25 * puddle);
+            float patch = r2_noise(wpos * .21) * .55 + r2_noise(wpos * .83) * .30 + r2_noise(wpos * 2.9) * .15;
+            wet_here = smoothstep(patch - .12, patch + .12, wetv * 1.22 - .06) * (1.0 - mk.g * .85);
+            for (int i = 0; i < 8; i++) {
+                vec4 pa = wx_puddle_a[i]; vec4 pb = wx_puddle_b[i];
+                if (pb.x <= .001) continue;
+                vec2 d = wpos - pa.xy;
+                float u = dot(d, vec2(pb.z, pb.w));
+                float v = dot(d, vec2(pb.w, -pb.z));
+                float e = length(vec2(u / pb.y, v)) / pa.w;
+                float wob = (r2_noise(wpos * .9 + float(i) * 7.3) - .5) * .5;
+                float inside = (1.0 - smoothstep(.55, 1.0, e + wob * (.4 + .6 * e))) * (1.0 - smoothstep(.5, 1.1, abs(var_world.y - pa.z)));
+                puddle = max(puddle, inside * pb.x * (1.0 - mk.g * .9));
+            }
+            puddle *= 1.0 - smoothstep(70.0, 150.0, dist);
+            wet_here = max(wet_here, puddle);
+            // Wet asphalt is darker and a little richer in colour, never a blue film: the road keeps its own colour and grain.
+            float w = wet_here * road_mask;
+            vec3 darker = pow(albedo, vec3(1.0 + .75 * w)) * (1.0 - weather_c.z * w * (1.0 - .45 * puddle));
+            albedo = mix(albedo, darker, w);
+        } else if (wet > .001) {
+            // the rest of the world: a slight, cool darkening of matte surfaces that face up (kerbs, ground), nothing on emissive or metal
+            float other = smoothstep(.55, .9, n.y) * matte * (1.0 - emissive) * (1.0 - road_mask) * wetv;
+            albedo = mix(albedo, pow(albedo, vec3(1.25)) * .86, other * .55);
         }
         if (weather.y > .001) {
             float up = smoothstep(.85, .95, n.y) * matte * (1.0 - emissive);
-            float clump = r2_noise(var_world.xz * .22) * .6 + r2_noise(var_world.xz * 1.3) * .4;
+            float packed_snow = weather_f.w * wx_on;
+            float clump = (r2_noise(var_world.xz * .22) * .6 + r2_noise(var_world.xz * 1.3) * .4) * (1.0 - .6 * packed_snow);     // a packed cover lies evenly
             // Ground: closed cover soon after the first flakes. Road: patches of snow beside bare asphalt (the traffic wears it), up to weather_d.x deep.
-            float cover_ground = smoothstep(.0, 1.0, weather.y * 1.6 - clump * .5);
-            float cover_road = smoothstep(.15, .85, weather.y * 1.1 - clump * .9) * min(1.0, weather_d.x * 1.3);
+            float cover_ground = smoothstep(.0, 1.0, weather.y * 1.6 - clump * .5) * (1.0 - mk.b * .92);
+            float cover_road = smoothstep(.15, .85, weather.y * 1.1 - clump * .9) * min(1.0, weather_d.x * 1.3) * (1.0 - mk.b * .92);
             // Lane lines, kerb stripes and signs stay readable: bright or colourful surfaces keep most of their own colour under the snow.
             float lum = dot(albedo, vec3(.2126, .7152, .0722));
             float chroma = max(albedo.r, max(albedo.g, albedo.b)) - min(albedo.r, min(albedo.g, albedo.b));
             float marking = max(smoothstep(.45, .8, lum), smoothstep(.22, .55, chroma));
-            snow_cover = up * mix(cover_ground, cover_road, road_mask) * (1.0 - .85 * marking);
-            albedo = mix(albedo, weather_e.rgb, snow_cover);
+            snow_cover = up * mix(cover_ground, cover_road, max(road_mask, road_wide)) * (1.0 - .85 * marking);
+            // The kinds of snow cover (the same blend as the grip): packed snow, driven flat, is duller, bluer and shines; slush, snow with water on it, is grey and wet.
+            slush = smoothstep(.12, .50, wet) * min(1.0, weather.y / .30);
+            vec3 snow_col = weather_e.rgb;
+            snow_col = mix(snow_col, snow_col * vec3(.66, .76, .94), packed_snow * (1.0 - slush));
+            snow_col = mix(snow_col, vec3(.38, .42, .49), slush);
+            coat = snow_cover * (1.0 - max(slush * .75, packed_snow * (1.0 - slush) * .85));
+            albedo = mix(albedo, snow_col, snow_cover);
+            albedo = mix(albedo, snow_col * 1.06, mk.a * clamp(weather.y * 1.6, 0.0, 1.0));      // the ridge the tyre pushed up
         }
     }
     if (r2_a.y > .001) {
@@ -247,16 +298,51 @@ void main() {
     color += r2_cut2.yzw * cut_hole * .55;
     // The authored sheen of the track's look is what a damp road shows; with the weather system on, a dry road keeps a share of it and
     // a wet one shines more (patchy: puddles), and snow takes it away.
-    float sheen = r2_a.z * mix(1.0, mix(weather_c.x, weather_c.y, wet), wx_on) * (1.0 + puddle * wet * .8) * (1.0 - snow_cover);
+    float sheen = r2_a.z * mix(1.0, mix(weather_c.x, weather_c.y, wet), wx_on) * (1.0 + puddle * wet * .8) * (1.0 - coat);
     if (road_mask > .001 && sheen > .001 && r2_fx.x > .5) {
         // Stylized wet sheen: grazing sky reflection plus elongated reflections of the nearest practical lights.
         float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
         vec3 sky_reflect = mix(fog_color.rgb * .55, r2_sky.rgb * 1.25, clamp(refl.y * 2.0, 0.0, 1.0)) * mix(.4, 1.0, step(1.5, r2_fx.x));
         color += road_mask * sheen * ((min(fres, .55) * .30 + .008) * sky_reflect + min(pool_spec * .7, vec3(.30))) * (1.0 - occlusion);
-        if (wx_on > .5 && wet > .05 && weather_b.z > .02) {
-            // Raindrops on a wet road: small bright rings that come and go near the camera.
-            float drops = smoothstep(.62, 1.0, r2_noise(var_world.xz * 7.0 + vec2(weather_b.w * 2.3, -weather_b.w * 1.7)));
-            color += road_mask * wet * weather_b.z * weather_c.w * drops * (1.0 - smoothstep(18.0, 50.0, dist)) * sky_reflect * .5;
+    }
+    if (wx_on > .5 && road_mask > .001 && wet_here > .01) {
+        // Wet road, stylized: a mirror-like film of sky and horizon that grows with the angle (Fresnel), glints of the practical lights,
+        // and a lot more of it in a puddle. The road underneath keeps its colour; the reflection is added on top, never painted over it.
+        float ndv = max(dot(n, v), 0.0);
+        float fres = pow(1.0 - ndv, 4.0);
+        float gloss = mix(.70, 1.0, puddle);
+        float overcast = 1.0 - .45 * weather_b.y;
+        float rup = clamp(refl.y * 1.7, 0.0, 1.0);
+        vec3 horizon = fog_color.rgb * 1.7 + r2_sky.rgb * .55 + vec3(.04);
+        vec3 zenith = r2_sky.rgb * 1.9 + vec3(.03);
+        float refl_on = step(.5, r2_fx.x);                        // the quality tiers without reflections (PERFORMANCE, LOW): a flat horizon sheen instead of the full mirror
+        vec3 env = mix(horizon, zenith, rup * refl_on);
+        env = mix(env, vec3(dot(env, vec3(.3333))) * 1.05, weather_b.y * .55) * overcast;
+        vec2 rdir = normalize(refl.xz + vec2(.0001));
+        float glow_dir = max(max(smoothstep(.45, 1.0, dot(rdir, vec2(-.6755, -.7374))), smoothstep(.45, 1.0, dot(rdir, vec2(-.3429, .9394)))), smoothstep(.45, 1.0, dot(rdir, vec2(.9917, -.1288))));
+        env += haze_warm.rgb * glow_dir * haze_warm.w * (1.0 - rup) * 1.6;
+        // Without the full mirror the sheen stays (a wet road that turns black is not readable): flat horizon colour, no zenith, glints or rings.
+        float amount = (.12 + .88 * fres) * gloss * wet_here * road_mask * (1.0 - coat) * (1.0 - occlusion) * mix(.75, 1.0, refl_on);
+        color += env * amount;
+        float glint = pow(max(dot(refl, l), 0.0), mix(70.0, 420.0, puddle)) * smoothstep(-.1, .25, l.y) * (1.0 - weather_b.y * .65);
+        color += key_color.rgb * glint * wet_here * road_mask * (.8 + 1.6 * puddle) * (1.0 - occlusion) * refl_on;
+        color += min(pool_spec, vec3(.6)) * wet_here * road_mask * (.9 + 1.8 * puddle) * (1.0 - occlusion);
+        if (weather_b.z > .02 && refl_on > .5) {
+            // Rain on the road: rings spreading from where the drops land, in the puddles and on the wet asphalt; fewer the further away.
+            vec2 g = var_world.xz * 2.3;
+            vec2 cell = floor(g);
+            float rings = 0.0;
+            for (int k = 0; k < 4; k++) {
+                vec2 c = cell + vec2(float(k & 1), float(k >> 1)) - vec2(.0, .0);
+                float h1 = r2_hash(c * 1.37), h2 = r2_hash(c + 17.3), h3 = r2_hash(c * .73 + 3.1);
+                float life = fract(weather_b.w * (.7 + .6 * h1) + h2);
+                float d = length(g - (c + vec2(h1, h2) * .76 + .12));
+                float r = life * .5;
+                float ring = (1.0 - smoothstep(.0, .07 + .05 * life, abs(d - r))) * (1.0 - life) * (1.0 - life);
+                rings += ring * step(h3, weather_b.z * 1.15 + .12);
+            }
+            float near = 1.0 - smoothstep(14.0, 42.0, dist);
+            color += (env * 1.1 + vec3(.04)) * rings * near * wet_here * road_mask * (.35 + .9 * puddle) * weather_c.w * (1.0 - coat);
         }
     }
     vec3 h = normalize(l + v);

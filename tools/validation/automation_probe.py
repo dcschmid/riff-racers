@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 import engine_args
 PIN = json.loads((ROOT / 'tools/automation-bridge.json').read_text())
 NAMES = {
-    'state': ['riff_racers.race', 'riff_racers.ai', 'riff_racers.balance', 'riff_racers.telemetry'],
+    'state': ['riff_racers.race', 'riff_racers.ai', 'riff_racers.balance', 'riff_racers.telemetry', 'riff_racers.rivalry'],
     'event': ['riff_racers.race.session', 'riff_racers.race.phase', 'riff_racers.race.lap', 'riff_racers.race.finish'],
-    'command': ['riff_racers.race.snapshot', 'riff_racers.ai.drivers', 'riff_racers.balance.ladder', 'riff_racers.telemetry.report'],
+    'command': ['riff_racers.race.snapshot', 'riff_racers.ai.drivers', 'riff_racers.balance.ladder', 'riff_racers.telemetry.report', 'riff_racers.rivalry.report'],
 }
 NEEDED = ['application.catalog', 'application.state', 'application.commands', 'application.events', 'screenshot', 'input.key', 'scene']
 
@@ -71,7 +71,7 @@ def main():
     log = ROOT / 'build/evidence/automation-probe.log'
     log.parent.mkdir(parents=True, exist_ok=True)
     command = [engine, '--config=racing.boot_mode=race', '--config=racing.autoplay=1', '--graphics-adapter=' + os.environ.get('RIFF_GRAPHICS_ADAPTER', 'opengl'),
-        '--config=racing.race_seed=731', '--config=racing.difficulty=warm_up', '--config=racing.ai_telemetry=1', '--config=racing.preferences=automation-probe',
+        '--config=racing.race_seed=731', '--config=racing.difficulty=warm_up', '--config=racing.ai_telemetry=1', '--config=racing.rivalry_preset=jax_monroe:mika_blaze:80', '--config=racing.preferences=automation-probe',
         '--config=sound.device=null', '--config=profiler.remotery_port=%d' % remotery, '--config=physics.max_fixed_timesteps=8', '--config=engine.max_time_step=0.2',
         '--config=display.width=320', '--config=display.height=180', *engine_args.track_config(), engine_args.project_file()]
     started = time.monotonic()
@@ -137,6 +137,13 @@ def main():
         assert balance['racers'] == 12 and len(balance['order']) == 12
         telemetry = bridge.data('GET', '/state', {'name': 'riff_racers.telemetry'})['states'][0]['value']
         assert telemetry['enabled'] is True and len(telemetry['rows']) == 12
+        # the development preset reached the real race, and the new read-only state reports the grudge (docs/rivalry.md)
+        for _ in range(60):
+            rivalry = bridge.data('GET', '/state', {'name': 'riff_racers.rivalry'})['states'][0]['value']
+            if rivalry.get('enabled') and rivalry.get('rivalries'):
+                break
+            time.sleep(.5)
+        assert rivalry['enabled'] is True and any(r['holder'] == 'jax_monroe' and r['target'] == 'mika_blaze' and r['value'] > 60 and r['level'] in ('grudge', 'heated') for r in rivalry['rivalries']), rivalry
         # 4. every command answers JSON and ignores a hostile payload
         for name in NAMES['command']:
             plain = bridge.run(name)
@@ -165,7 +172,7 @@ def main():
         assert shot['state'] == 'complete' and shot['sha256'], shot
         png = Path(shot['path']).read_bytes()
         assert png[:8] == b'\x89PNG\r\n\x1a\n' and hashlib.sha256(png).hexdigest() == shot['sha256']
-        print('AUTOMATION PASS: bridge %s (API v2, debug), %d capabilities, %d riff_racers.* names each with a contract, no code-running route, 4 states, 4 commands payload-proof, '
+        print('AUTOMATION PASS: bridge %s (API v2, debug), %d capabilities, %d riff_racers.* names each with a contract, no code-running route, 5 states, 5 commands payload-proof, '
               'events and an atomic screenshot (%dx%d); engine %.0f s' % (PIN['version'], len(health['capabilities']), len(entries), shot['width'], shot['height'], time.monotonic() - started), flush=True)
     finally:
         if process.poll() is None:

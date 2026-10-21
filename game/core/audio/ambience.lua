@@ -59,6 +59,12 @@ function M.step(state,session,dt)
         local z=session.zone[player];local name=z and session.track.art_zones[z].id or "pit"
         for id,g in pairs((config.zones or {})[name] or {}) do target[id]=(target[id] or 0)+g/count end
     end
+    -- the wind rises with the weather: a snowfall or a storm makes the wind layers of this track louder (and brings in the high wind where the track's bank has it)
+    local wind=require("game.core.audio.weather").wind(session)
+    if wind>0 then
+        for id,g in pairs(target) do if id:find("wind",1,true) then target[id]=g*(1+wind) end end
+        if config.bank=="metal_world_1" then target.mw_wind_high=math.max(target.mw_wind_high or 0,.2*wind) end
+    end
     for id in pairs(target) do state.layers[id]=state.layers[id] or {gain=0} end
     for id,layer in pairs(state.layers) do
         layer.gain=smooth(layer.gain,target[id] or 0,dt,config.fade_seconds or .75)

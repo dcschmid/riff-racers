@@ -574,5 +574,45 @@
     "recipe_sha256": "11712524cd1d6bab47c4d4a8f48528ab151fd1ecc711e789d064a009a67f3e21",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "e47066918c56b481fbedac755dd7363e79b9d80fa6c8901edef288d7b45b51ff"
+  },
+  "assets/audio/processed/weather/rain_light.ogg": {
+    "duration": 9.92,
+    "peak_db": -22.0,
+    "rms_db": -34.675176830468395,
+    "recipe_sha256": "43065c50023871303f87abea58cb8827b1f9fea9bb7e81963d32f4e39dbfd5cc",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "1fe9a30da2debfd7475e32cd0cd6c90894e6fc544d21830b028ba5226d38f099"
+  },
+  "assets/audio/processed/weather/rain_heavy.ogg": {
+    "duration": 9.92,
+    "peak_db": -16.0,
+    "rms_db": -27.319592496574984,
+    "recipe_sha256": "bd575325812f6396b35104642cda6c2d645cfdd5735f56562b80248292913d10",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "e45f980f4a8eddef2690349091d4373d76367cc34945f419def69149dd7f9207"
+  },
+  "assets/audio/processed/weather/tire_wet.wav": {
+    "duration": 1.52,
+    "peak_db": -18.0,
+    "rms_db": -29.785872721624962,
+    "recipe_sha256": "b6f9ad9861810bcf3aaf6f75cee2cb81bbf101a2eb79b951e7726413528a4aa1",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "001a823bfdf4702c93e6f09cdc3ce8d02641437b798edfcf6e2cbd321a1d7a09"
+  },
+  "assets/audio/processed/weather/snow_swish.wav": {
+    "duration": 1.52,
+    "peak_db": -20.0,
+    "rms_db": -31.88700220511194,
+    "recipe_sha256": "575a07d7d69c4d12561a5a6baca92a0c547833cfac2050a82d3f484c4157c27e",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "68c4a6d95e7299d6cc60ae7102b314cc9b917521e7f2638ad38d2756b1ce96a5"
+  },
+  "assets/audio/processed/weather/splash.wav": {
+    "duration": 0.6,
+    "peak_db": -10.0,
+    "rms_db": -21.929782559855543,
+    "recipe_sha256": "7c72d490dc153fac4628b10463b6ed97b14a7a3808ad882e98f3597521bb6575",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "6f46689716f4305246c57351b83a4999661f5411007c58a1da88adbfa8b0a3cb"
   }
 }

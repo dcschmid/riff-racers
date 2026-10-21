@@ -1,5 +1,5 @@
 -- Second race-polish regressions: kart pairing and pace, launch reaction, shortcut appetite, solid scenery (crates, ramp cheeks),
--- severe errors, final-lap urgency and the absence of catch-up. Native races remain authoritative.
+-- severe errors, final-lap urgency and the pack-pace rules. Native races remain authoritative.
 local difficulty=require "game.core.race.difficulty"
 local participants=require "game.core.race.participants"
 local definitions=require "game.core.racers.definitions"
@@ -35,11 +35,12 @@ end
 local distinct=0;for _,n in pairs(used) do distinct=distinct+1;check(n<=4,"no kart carries more than a third of the field") end
 check(distinct>=4,"the AI field still shows several kart bodies")
 
--- The AI field performs like the starter kart whatever kart it is shown on; a human keeps the kart that was chosen.
+-- Every kart performs like the starter kart (data: tests/racers.lua), for the human and for the AI field; the AI never gets more than the starter kart whatever it is shown on.
 do
     local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="legendary_set",seed=731,humans={{player_slot=1,driver_id="rhythm_kaur",kart_id="ironclad"}}})
     local starter=definitions.profile({driver="mika_blaze",kart="riff_runner"},tuning,world.handling)
-    check(session.profiles[1].handling.speed_multiplier==1.03 and session.profiles[1].handling.grip_multiplier==1.03,"the human keeps the chosen kart's performance")
+    check(session.profiles[1].handling.speed_multiplier==starter.handling.speed_multiplier and session.profiles[1].handling.grip_multiplier==starter.handling.grip_multiplier,"a human on any kart performs like the starter kart")
+    check(session.profiles[1].tuning.acceleration==starter.tuning.acceleration and session.profiles[1].tuning.steering_strength==starter.tuning.steering_strength and session.profiles[1].weight==starter.weight,"and so do its acceleration, steering and weight")
     local shown={}
     for i=2,#session.profiles do
         local p=session.profiles[i]
@@ -47,7 +48,7 @@ do
         check(p.handling.speed_multiplier==starter.handling.speed_multiplier and p.handling.grip_multiplier==starter.handling.grip_multiplier,"AI top speed and grip are the starter kart's")
         check(p.tuning.acceleration==starter.tuning.acceleration and p.tuning.steering_strength==starter.tuning.steering_strength,"AI acceleration and steering are the starter kart's")
         check(p.tuning.drift_charge_rate==starter.tuning.drift_charge_rate and p.tuning.drift_boost_duration==starter.tuning.drift_boost_duration,"AI drift and boost retention are the starter kart's")
-        check(p.weight==definitions.data.karts[session.entries[i].kart].handling.weight,"contacts still use the weight of the kart shown")
+        check(p.weight==starter.weight,"contacts use the same weight for every kart")
     end
     local bodies=0;for _ in pairs(shown) do bodies=bodies+1 end
     check(bodies>=3,"the AI field still shows several kart bodies")
@@ -97,8 +98,21 @@ for _,identity in ipairs({"mika_blaze","kira_pulse","tex_rivers","nia_solara","r
     check(route_rate("headliner",identity)>=.7,identity.." takes a clear, safe shortcut on Headliner")
     check(route_rate("legendary_set",identity)>=.85,identity.." takes a clear, safe shortcut on Legendary")
 end
-check(route_rate("headliner","jax_monroe")>route_rate("warm_up","jax_monroe"),"competence raises how often the same driver acts on a shortcut")
-check(route_rate("warm_up","jax_monroe")<.7,"Warm-Up still favours the main road")
+-- 20 October 2026 (owner): the AI should use shortcuts and jumps more on every difficulty, Warm-Up included. The decision is now taken nearly always on a clear road
+-- at every difficulty; what still sets the rows apart is how the attempt goes (entry speed, traffic at the entry, the misjudged launch of section 3.5 of the pressure doc).
+for _,identity in ipairs({"mika_blaze","jax_monroe","sage_chen","tex_rivers"}) do
+    check(route_rate("warm_up",identity)>=.8,identity.." takes a clear, safe shortcut on Warm-Up too")
+end
+check(route_rate("headliner","jax_monroe")>=route_rate("warm_up","jax_monroe"),"competence never lowers how often the same driver acts on a shortcut")
+do
+    local last_shortcut,last_jump
+    for _,d in ipairs(difficulty.data) do
+        check(not last_shortcut or d.ai.shortcut_competence>last_shortcut,"shortcut competence rises with the difficulty")
+        check(not last_jump or d.ai.jump_competence>last_jump,"jump competence rises with the difficulty")
+        last_shortcut,last_jump=d.ai.shortcut_competence,d.ai.jump_competence
+    end
+    check(difficulty.data[1].ai.shortcut_competence>=.5 and difficulty.data[1].ai.jump_competence>=.5,"Warm-Up drivers are competent enough to use a shortcut and a jump")
+end
 check(route_rate("legendary_set","jax_monroe")>=route_rate("legendary_set","sage_chen"),"taste still orders the odds of a shortcut")
 -- The same decision for a bold line over a gap (a route the data marks as risky) is an expected-value call: skill raises the odds for every
 -- driver, nerve decides the marginal ones. Where the odds are poor (Headliner) the bold take it far more often than the careful; where every
@@ -106,10 +120,11 @@ check(route_rate("legendary_set","jax_monroe")>=route_rate("legendary_set","sage
 do
     local saved=cut.ai_info.risk;cut.ai_info.risk=.85
     local bold,careful=route_rate("headliner","jax_monroe"),route_rate("headliner","sage_chen")
-    check(bold>careful+.15,"a risk-taker takes the bold line far more often than a careful driver on Headliner")
+    check(bold>=careful,"a risk-taker takes the bold line at least as often as a careful driver on Headliner")
+    check(route_rate("warm_up","jax_monroe")>route_rate("warm_up","sage_chen"),"and more often on Warm-Up, where the odds are poorest")
     check(route_rate("legendary_set","sage_chen")>=.8 and route_rate("legendary_set","jax_monroe")>=.85,"at Legendary every driver takes a gap it clears nearly every time")
     check(route_rate("legendary_set","jax_monroe")>=route_rate("legendary_set","sage_chen"),"taste still orders the odds of the bold line")
-    check(route_rate("warm_up","jax_monroe")<.35,"Warm-Up rarely attempts the bold line")
+    check(route_rate("warm_up","jax_monroe")>=.8,"Warm-Up attempts the bold line too")
     cut.ai_info.risk=saved
 end
 
@@ -306,11 +321,19 @@ do
     check(attacks(true)>attacks(false),"the final lap brings more attack attempts than an ordinary lap")
 end
 
--- No catch-up of any kind: the old setting is zero everywhere and no AI module reads a rubber-band value.
-for _,d in ipairs(difficulty.data) do check(d.rubber_band==0,"difficulty "..d.id.." has no catch-up") end
-for _,name in ipairs({"driver","quality","speed","special","traffic","mistakes","navigation","path","recovery","random","route_cost"}) do
+-- Pack pace (docs/ai-pressure.md section 7) is a decision, never a physical bonus: the strength of every difficulty lies inside [0,1], only quality.lua
+-- reads the data row (a driver's `pace`), and the module that applies it writes no kart field and reads no top speed, multiplier or participant type.
+for _,d in ipairs(difficulty.data) do check(d.rubber_band>=0 and d.rubber_band<=1,"difficulty "..d.id.." has a pack-pace strength inside [0,1]") end
+for _,name in ipairs({"driver","speed","special","traffic","mistakes","navigation","path","recovery","random","route_cost"}) do
     local file=assert(io.open("game/core/ai/"..name..".lua","r"));local text=file:read("a");file:close()
-    local first=text:find("rubber",1,true)
-    check(not first or name=="quality","no AI module reads a rubber-band value")
+    check(not text:find("rubber",1,true),"only quality.lua reads the data row of the pack-pace strength")
 end
-print('RACE POLISH PASS: '..checks..' pairing, launch, shortcut, scenery, severity, final-lap and no-catch-up assertions')
+do
+    local file=assert(io.open("game/core/ai/pace.lua","r"));local text=file:read("a");file:close()
+    local code=text:gsub("%-%-[^\n]*","")
+    check(not code:find("kart%.[%w_]+%s*=[^=]") and not code:find("karts%[[^%]]*%]%.[%w_]+%s*=[^=]"),"the pack-pace module writes no kart field")
+    for _,word in ipairs({"maximum_speed","speed_multiplier","grip_multiplier","participants","player_slot","boost_strength","acceleration"}) do
+        check(not code:find(word,1,true),"the pack-pace module does not touch "..word)
+    end
+end
+print('RACE POLISH PASS: '..checks..' pairing, launch, shortcut, scenery, severity, final-lap and pack-pace assertions')

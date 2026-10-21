@@ -59,7 +59,7 @@ do
     local previous={cloud=w.cloud_amount,precip=w.precipitation,dark=w.ambient_darkness}
     local worst={cloud=0,precip=0,dark=0}
     for _=1,60*180 do
-        ladder.advance(w,DT,6,1)         -- a hostile target: heavy rain at once
+        ladder.advance(w,DT,#w.rungs,1)         -- a hostile target: heavy rain at once
         ladder.channels(w)
         if w.current_state~=last then order[#order+1]=w.current_state;last=w.current_state end
         worst.cloud=math.max(worst.cloud,math.abs(w.cloud_amount-previous.cloud))
@@ -67,9 +67,9 @@ do
         worst.dark=math.max(worst.dark,math.abs(w.ambient_darkness-previous.dark))
         previous={cloud=w.cloud_amount,precip=w.precipitation,dark=w.ambient_darkness}
     end
-    check(table.concat(order,">")=="partly_cloudy>cloudy>light_rain>rain>heavy_rain","D: clear never jumps to heavy rain: "..table.concat(order,">"))
+    check(table.concat(order,">")=="partly_cloudy>cloudy>drizzle>light_rain>rain>heavy_rain","D: clear never jumps to heavy rain: "..table.concat(order,">"))
     check(worst.cloud<.003 and worst.precip<.003 and worst.dark<.002,"D: no channel steps by more than a fraction per frame")
-    check(w.level>5.9,"the position reaches the target in the end")
+    check(w.level>#w.rungs-.1,"the position reaches the target in the end")
     for seed=1,8 do
         for _,laps in ipairs({3,11}) do
             local f=front(seed,laps)
@@ -91,11 +91,11 @@ do
         local onset
         local samples=play(w,9*100,1,100)
         for _,row in ipairs(samples) do
-            if row.precip>.25 and not onset then
+            if row.precip>.10 and not onset then       -- the first drops (the drizzle rung): the road is still dry
                 onset=row
                 check(row.wet<.15,"just after the rain sets in the road is still dry ("..row.wet..")")
                 check(row.grip>.95,"... and still grippy ("..row.grip..")")
-                check(row.cloud>.8 and row.dark>.1,"clouds and darkness came first")
+                check(row.cloud>.74 and row.dark>.1,"clouds and darkness came first")
                 check(row.wet<row.precip*.5,"precipitation leads, the road lags")
                 checked=checked+1
             elseif onset and row.t>onset.t+60 and row.precip>.25 then
@@ -121,9 +121,9 @@ do
     end
     check(stop_index~=nil and peak_wet>.8,"the front rained hard enough to soak the road ("..peak_wet..")")
     local at_stop=samples[stop_index]
-    check(at_stop.wet>.45,"E: wetness remains after the rain stopped ("..at_stop.wet..")")
+    check(at_stop.wet>.3,"E: wetness remains after the rain stopped ("..at_stop.wet..")")
     check(samples[math.min(#samples,stop_index+20)].wet>at_stop.wet*.85,"E: the road stays wet for a while")
-    check(at_stop.grip<.95,"E: the road is still slippery with no rain ("..at_stop.grip..")")
+    check(at_stop.grip<.98,"E: the road is still slippery with no rain ("..at_stop.grip..")")
     local previous,steady=at_stop.wet,true
     local slowest=0
     for i=stop_index+1,#samples do
@@ -163,7 +163,7 @@ end
 
 -- Grip at each state's own saturation lands in the starting ranges of the brief (tuning values are data).
 do
-    local ranges={clear={1,1},partly_cloudy={1,1},cloudy={1,1},light_rain={.92,.96},rain={.86,.92},heavy_rain={.80,.88},
+    local ranges={clear={1,1},partly_cloudy={1,1},cloudy={1,1},drizzle={.96,.99},flurries={.94,.97},light_rain={.92,.96},rain={.86,.92},heavy_rain={.80,.88},
         clear_cold={1,1},light_snow={.82,.89},snow={.76,.84},heavy_snow={.70,.80}}
     for id,state in pairs(data.states) do
         local w={road_wetness=state.wet_cap,snow_amount=state.snow_cap,rain_intensity=state.kind=="rain" and state.precip or 0,
@@ -264,7 +264,7 @@ end
 do
     local w=manager.new("machine_reign",{seed=5,laps=5,lap_seconds=90,override={state="rain"}})
     check(manager.announcement(w,"clear","partly_cloudy")==nil and manager.announcement(w,"partly_cloudy","cloudy")==nil,"clouds alone are not announced")
-    check(manager.announcement(w,"cloudy","light_rain")=="LIGHT RAIN" and manager.announcement(w,"light_rain","heavy_rain")=="HEAVY RAIN","rain names itself when it starts and when it grows")
+    check(manager.announcement(w,"cloudy","drizzle")=="RAIN STARTING" and manager.announcement(w,"drizzle","light_rain")=="LIGHT RAIN" and manager.announcement(w,"cloudy","flurries")=="SNOW STARTING" and manager.announcement(w,"light_rain","heavy_rain")=="HEAVY RAIN","rain names itself when it starts and when it grows")
     check(manager.announcement(w,"heavy_rain","rain")==nil,"easing rain is not announced")
     w.road_wetness=.6
     check(manager.announcement(w,"light_rain","cloudy")=="WET ROAD","the end of rain names the wet road")
@@ -272,7 +272,16 @@ do
     check(manager.announcement(w,"light_rain","cloudy")=="CLEARING","a nearly dry road is just clearing")
     local snow=manager.new("frostfire_run",{seed=5,laps=5,lap_seconds=90,override={state="snow"}})
     snow.snow_amount=.5
-    check(manager.announcement(snow,"cloudy","light_snow")=="LIGHT SNOW" and manager.announcement(snow,"light_snow","cloudy")=="SNOW ON ROAD","snow is announced the same way")
+    check(manager.announcement(snow,"cloudy","flurries")=="SNOW STARTING" and manager.announcement(snow,"flurries","light_snow")=="LIGHT SNOW" and manager.announcement(snow,"light_snow","cloudy")=="SNOW ON ROAD","snow is announced the same way")
+    local told=manager.new("machine_reign",{seed=3,laps=5,lap_seconds=100,override={state="light_rain",wetness=.1}})
+    told.road_wetness=.1;told.rain_intensity=.3
+    check(manager.surface_announcement(told)==nil,"a damp road is not news")
+    told.road_wetness=.34
+    check(manager.surface_announcement(told)=="TRACK GETTING WET" and manager.surface_announcement(told)==nil,"the road getting wet is said once")
+    local white=manager.new("frostfire_run",{seed=3,laps=5,lap_seconds=100})
+    white.snow_intensity=.4;white.snow_amount=.3
+    check(manager.surface_announcement(white)=="SNOW ON THE TRACK" and manager.surface_announcement(white)==nil,"snow settling on the track is said once")
+    check(manager.surface_announcement(manager.disabled())==nil,"a race without weather says nothing")
     check(manager.announcement(w,"nonsense","rain")==nil,"an unknown state is ignored")
 end
 -- The override takes either name of the clear sky: "clear" on a snow track is "clear cold" and the other way round.

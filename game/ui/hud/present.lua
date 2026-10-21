@@ -14,7 +14,7 @@ local M={}
 function M.new()
     return {fade={0,0,0,0},dim=1,position={},lap={},times={time={},lap={},best={}},rivals={ahead={},behind={}},
         groove={},drift={pips={false,false,false}},riff={},feed={},speed={},guidance={},
-        start={lit={false,false,false}},finish={},debug={}}
+        start={lit={false,false,false}},finish={},debug={},weather={}}
 end
 local function position(m,v,s,race)
     local p=v.position
@@ -37,6 +37,24 @@ local function times(m,v,race,d)
     local best=math.min(base.best_lap or math.huge,d.best_lap or math.huge)
     if best<math.huge then t.best.whole,t.best.frac=derive.clock_parts(best) else t.best.whole,t.best.frac="-:--",".--" end
     t.best.new=base.best_lap~=nil and d.best_lap~=nil and d.best_lap<base.best_lap
+end
+-- The weather indicator: the state in words (the sky), a note on the road when it matters, and a pulse that decays after the state changed.
+local KIND={clear="clear",clear_cold="clear",partly_cloudy="partly",cloudy="cloud",drizzle="rain",light_rain="rain",rain="rain",heavy_rain="rain",
+    flurries="snow",light_snow="snow",snow="snow",heavy_snow="snow"}
+local function weather(m,v,s)
+    local out,w=v.weather,s.weather
+    if not (w and w.enabled and w.current_state) then out.show=false;return end
+    local data=require "game.content.foundation.weather"
+    local state=w.current_state
+    if m.weather_state~=state then m.weather_state,m.weather_t0=state,m.clock end
+    out.show=true
+    out.kind=KIND[state] or "cloud"
+    out.label=data.states[state].label
+    -- the road itself, in the words a driver uses: slush (snow and water together), packed snow (driven flat), snow, a wet road
+    if w.snow_amount>.18 and w.road_wetness>=.30 then out.road="SLUSH"
+    elseif w.snow_amount>.22 then out.road=(w.snow_packed or 0)>=.60 and "PACKED SNOW" or "SNOW ON ROAD"
+    else out.road=w.road_wetness>.22 and "WET ROAD" or "" end
+    out.pulse=m.weather_t0 and m.weather_t0>0 and 1-seg(m.clock-m.weather_t0,0,3.2) or 0
 end
 local function rival(m,row,s,d,k,other,dt)
     if not other or s.race.phase~="racing" or d.finished then row.show,row.id=false,nil;return end
@@ -145,13 +163,13 @@ function M.build(m,s,id,d,k,ctx)
     v.speed.kmh=math.floor(math.max(0,k.speed or 0)*3.6+.5)
     v.speed.boosted=((k.boost_time or 0)>0 or (k.remix_time or 0)>0) and true or false
     v.speed.off_track=(racing and not d.finished and k.surface=="offroad") and true or false
-    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d)
+    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s)
     v.accent=m.accent
     v.callouts=callouts.view(m.q)
     v.debug.on=s.debug and true or false
     v.debug.line=s.debug and string.format("CP %d -> %d / %s / v %.1f %.1f %.1f / %s",d.last_gate,d.next_gate,
         tostring(k.surface),k.vx or 0,k.vy or 0,k.vz or 0,string.upper(s.section or "")) or ""
-    if s.debug then v.debug.weather_a,v.debug.weather_b,v.debug.weather_c=require("game.core.weather.debug").lines(s) else v.debug.weather_a,v.debug.weather_b,v.debug.weather_c="","","" end
+    if s.debug then v.debug.weather_a,v.debug.weather_b,v.debug.weather_c,v.debug.weather_d,v.debug.weather_e=require("game.core.weather.debug").lines(s) else v.debug.weather_a,v.debug.weather_b,v.debug.weather_c,v.debug.weather_d,v.debug.weather_e="","","","","" end
     return v
 end
 return M

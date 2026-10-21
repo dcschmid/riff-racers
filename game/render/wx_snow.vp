@@ -1,0 +1,65 @@
+#version 140
+// Snow as a GPU volume: flakes of different sizes sink at different speeds, wobble on their way down, drift with the wind and are wrapped
+// around the camera (see wx_rain.vp). A flake is a camera-facing quad that stretches along its motion relative to the lens, so a fast kart
+// turns the nearest flakes into short streaks while the far field stays calm.
+//   position  x, y: the corner of the flake (-1 / +1)   z: layer (0 near .. 1 far)
+//   color     r, g, b = place in the volume, a = the intensity at which this flake first appears
+in highp vec4 position;
+in mediump vec2 texcoord0;
+in highp vec4 color;
+out mediump vec2 var_uv;
+out mediump float var_alpha;
+out mediump float var_depth;
+uniform vs_uniforms {
+    highp mat4 view_proj;
+    highp vec4 wx_cam;     // xyz camera position, w race time
+    highp vec4 wx_a;       // x intensity 0..1, y wind x, z wind z (m/s), w exposure (s)
+    highp vec4 wx_b;       // xyz camera velocity (m/s), w alpha gain
+    highp vec4 wx_c;       // x volume height (m), y near fade start (m), z near fade end (m), w flake size (m)
+};
+float hash(float x) { return fract(sin(x * 91.3458) * 47453.5453); }
+void main() {
+    float r1 = color.r, r2 = color.g, r3 = color.b, r4 = color.a, layer = position.z;
+    float level = wx_a.x;
+    float exist = smoothstep(r4, r4 + .10, level);
+    float span = mix(8.0, 40.0, layer);
+    float height = wx_c.x;
+    float h1 = hash(r1 + r2 * 7.0 + r3 * 13.0);
+    float h2 = hash(r3 + r1 * 5.0 + r2 * 3.0 + 1.7);
+    float h3 = hash(r2 + r3 * 11.0 + r1 * 2.0 + 4.1);
+    float speed = mix(.9, 2.3, h1) * mix(1.0, .75, layer * .5);        // big flakes sink faster
+    float t = wx_cam.w;
+    // wobble: a lazy sway that is different for every flake
+    vec3 sway = vec3(sin(t * mix(.6, 1.5, h2) + r1 * 6.2831), 0.0, cos(t * mix(.5, 1.3, h3) + r3 * 6.2831)) * mix(.25, .85, h3);
+    vec3 fall = vec3(wx_a.y * mix(.55, 1.0, h2), -speed, wx_a.z * mix(.55, 1.0, h2));
+    vec3 base = vec3(r1 * span, r2 * height, r3 * span);
+    vec3 rel = base + fall * t - wx_cam.xyz;
+    rel.x = mod(rel.x + .5 * span, span) - .5 * span;
+    rel.z = mod(rel.z + .5 * span, span) - .5 * span;
+    rel.y = mod(rel.y + .30 * height, height) - .30 * height;
+    float inside = (1.0 - smoothstep(.36 * span, .5 * span, abs(rel.x))) * (1.0 - smoothstep(.36 * span, .5 * span, abs(rel.z)))
+                 * (1.0 - smoothstep(.55 * height, .70 * height, rel.y)) * smoothstep(-.30 * height, -.22 * height, rel.y);
+    rel += sway;
+    float dist = length(rel);
+    vec3 vdir = rel / max(dist, .001);
+    vec3 vrel = fall - wx_b.xyz;
+    vec3 vproj = vrel - vdir * dot(vrel, vdir);
+    float lp = length(vproj);
+    vec3 d2 = lp > .0001 ? vproj / lp : vec3(0.0, 1.0, 0.0);
+    vec3 side = normalize(cross(vdir, d2));
+    float size = wx_c.w * mix(.55, 1.5, h2 * h2) * (1.0 + .06 * dist);
+    float stretch = min(lp * wx_a.w, 1.6);
+    // the flake spins slowly in the image plane: rotate the (side, along) frame by an angle of its own
+    float spin = r1 * 6.2831 + t * mix(-.8, .8, h3);
+    float len = size + stretch;
+    float spin_mix = 1.0 - clamp(stretch / max(size, .001), 0.0, 1.0);
+    vec2 corner = position.xy;
+    float cs = cos(spin * spin_mix), sn = sin(spin * spin_mix);
+    corner = vec2(corner.x * cs - corner.y * sn, corner.x * sn + corner.y * cs);
+    vec3 world = wx_cam.xyz + rel + side * (corner.x * .5 * size) + d2 * (corner.y * .5 * len);
+    gl_Position = view_proj * vec4(world, 1.0);
+    float near = smoothstep(wx_c.y, wx_c.z, dist);
+    var_alpha = exist * inside * near * mix(.55, 1.0, 1.0 - layer) * wx_b.w;
+    var_uv = texcoord0;
+    var_depth = layer;
+}

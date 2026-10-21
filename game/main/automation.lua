@@ -2,18 +2,19 @@
 -- The extension is a debug-only native module that exists in `./tools/defold build --bridge` engines when `[automation_bridge] application_api = 1`;
 -- everywhere else the global `automation_bridge` is nil, `new()` returns nil and this module costs nothing.
 -- It only READS the running session and publishes plain data under the project prefix `riff_racers.`:
---   states    riff_racers.race / .ai / .balance / .telemetry      (latest value, published twice a simulated second)
+--   states    riff_racers.race / .ai / .balance / .telemetry / .rivalry   (latest value, published twice a simulated second)
 --   events    riff_racers.race.session / .phase / .lap / .finish  (once per fact)
---   commands  riff_racers.race.snapshot / riff_racers.ai.drivers / riff_racers.balance.ladder / riff_racers.telemetry.report   (named, parameterless, read-only)
+--   commands  riff_racers.race.snapshot / riff_racers.ai.drivers / riff_racers.balance.ladder / riff_racers.telemetry.report / riff_racers.rivalry.report   (named, parameterless, read-only)
 -- There is no evaluation of Lua, no command with a parameter that selects behaviour, no write to a kart, an AI, the race, a setting or a save, and nothing here
 -- draws from a random stream, so a race with the channel attached is the same race frame for frame (tests/automation_bridge.lua pins that).
 local difficulty=require "game.core.race.difficulty"
+local rivalry=require "game.core.ai.rivalry"
 local M={}
 local PUBLISH_EVERY=.5        -- seconds of simulation time between state publications
 M.names={
-    states={"riff_racers.race","riff_racers.ai","riff_racers.balance","riff_racers.telemetry"},
+    states={"riff_racers.race","riff_racers.ai","riff_racers.balance","riff_racers.telemetry","riff_racers.rivalry"},
     events={"riff_racers.race.session","riff_racers.race.phase","riff_racers.race.lap","riff_racers.race.finish"},
-    commands={"riff_racers.race.snapshot","riff_racers.ai.drivers","riff_racers.balance.ladder","riff_racers.telemetry.report"},
+    commands={"riff_racers.race.snapshot","riff_racers.ai.drivers","riff_racers.balance.ladder","riff_racers.telemetry.report","riff_racers.rivalry.report"},
 }
 local function r3(v) return v and math.floor(v*1000+.5)/1000 or nil end
 local function driver_name(session,i) local e=session.entries and session.entries[i];return e and e.driver or ("slot"..i) end
@@ -79,6 +80,23 @@ function M.telemetry_state(session)
     return {enabled=true,rows=rows}
 end
 
+-- The live grudges of the race (docs/rivalry.md): who holds what against whom, strongest first, and the incident totals. Plain data, a copy.
+function M.rivalry_state(session)
+    local rv=session.rivalry
+    if not rv then return {enabled=false} end
+    local rows={}
+    for holder,row in pairs(rv.rows) do
+        for target,rec in pairs(row) do
+            rows[#rows+1]={holder=driver_name(session,holder),target=driver_name(session,target),value=r3(rec.v),level=rivalry.levels[rivalry.level(rec.v)],incidents=rec.incidents,
+                last_incident=r3(rec.last_incident),class=rec.class,reason=rec.reason}
+        end
+    end
+    table.sort(rows,function(a,b) return a.value>b.value or (a.value==b.value and (a.holder..a.target)<(b.holder..b.target)) end)
+    local totals=session.incidents and session.incidents.totals or {}
+    local copy={};for key,value in pairs(totals) do copy[key]=value end
+    return {enabled=true,rivalries=rows,incidents=copy,hazard_pressure=#rv.log,difficulty=session.difficulty and session.difficulty.id}
+end
+
 -- The five difficulty rows as authored: format, rewards, AI capability block. A copy, so a caller can never reach the data the game reads.
 function M.ladder()
     local out={}
@@ -120,12 +138,15 @@ function M.register(api)
     api.command("riff_racers.ai.drivers",function() return a.session and M.drivers_static(a.session) or {drivers={}} end)
     api.command("riff_racers.balance.ladder",function() return M.ladder() end)
     api.command("riff_racers.telemetry.report",function() return a.session and M.telemetry_state(a.session) or {enabled=false} end)
+    api.command("riff_racers.rivalry.report",function() return a.session and M.rivalry_state(a.session) or {enabled=false} end)
     local describe=api.describe
     if describe then
         describe("command","riff_racers.race.snapshot",{description="Read-only snapshot of the running race: track, difficulty, seed, phase and every racer's position, lap, speed and flags."})
         describe("command","riff_racers.ai.drivers",{description="Read-only: the resolved traits and capabilities of every AI driver of the running race."})
         describe("command","riff_racers.balance.ladder",{description="Read-only: the five authored difficulty rows (laps, racers, rewards, AI capability block)."})
         describe("command","riff_racers.telemetry.report",{description="Read-only: per-driver telemetry counters; needs the engine option racing.ai_telemetry=1, otherwise enabled=false."})
+        describe("command","riff_racers.rivalry.report",{description="Read-only: the live grudges of the running race (holder, target, value, level, incidents), the incident totals and the hazard-side pressure count."})
+        describe("state","riff_racers.rivalry",{description="Latest live grudges and incident totals of the running race."})
         describe("state","riff_racers.race",{description="Latest race snapshot (same shape as the riff_racers.race.snapshot command), published twice a simulated second."})
         describe("state","riff_racers.ai",{description="Latest AI state per driver: state machine, reason, lanes, target speeds, route, drift, boost."})
         describe("state","riff_racers.balance",{description="Latest race shape: order, gap to the car ahead in seconds, cars within 0.8 s of the car ahead."})
@@ -169,6 +190,7 @@ local function step(a,session,dt)
         a.api.publish("riff_racers.ai",M.ai_state(session))
         a.api.publish("riff_racers.balance",M.balance_state(session))
         a.api.publish("riff_racers.telemetry",M.telemetry_state(session))
+        a.api.publish("riff_racers.rivalry",M.rivalry_state(session))
     end
 end
 -- A development aid must never break a race: the first error switches the channel off for this run and prints one line.

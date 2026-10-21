@@ -113,7 +113,8 @@ The preview lifetime is separate from race feedback. Leaving hides the hierarchy
 clears the transient preview and restores the Title/Main Menu lighting setup.
 
 The base stat bars display actual roster `speed`, `acceleration`, `steering` and
-`drift` multipliers, with numeric values. They change only when browsing/selecting
+`drift` multipliers, with numeric values. **Since 19 October 2026 every kart's multipliers are 1.00** (owner decision: all karts drive alike, the kart is a look and a
+sound; `tests/racers.lua` enforces it), so every bar reads 1.00x; see [ai-pressure.md](ai-pressure.md) section 4. They change only when browsing/selecting
 a different kart. Bar scale is fixed at 1.5× and clamped; the number remains exact.
 Future drivers/karts need registry entries, legal asset registration, runtime
 models and model-only generated factories. Future slots require their real preview

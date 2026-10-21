@@ -21,7 +21,24 @@ ai_driver.step=function(...)
     spent=spent+(clock()-t);calls=calls+1
     return result
 end
+-- time spent in the incident tracker and the rivalry memory (docs/rivalry.md), plus how many contact callbacks and incidents they handled
+local incidents=require "game.core.race.incidents"
+local rivalry=require "game.core.ai.rivalry"
+local inc_spent,inc_calls,riv_spent,riv_calls,worst_rivalry=0,0,0,0,0
+local inc_original,riv_original=incidents.step,rivalry.step
+incidents.step=function(...)
+    local t=clock();local result=inc_original(...);local d=clock()-t
+    inc_spent=inc_spent+d;inc_calls=inc_calls+1;worst_rivalry=math.max(worst_rivalry,d);return result
+end
+rivalry.step=function(...)
+    local t=clock();local result=riv_original(...);local d=clock()-t
+    riv_spent=riv_spent+d;riv_calls=riv_calls+1;worst_rivalry=math.max(worst_rivalry,d);return result
+end
 local session=runtime.new(world,track,harness.environment(track),{difficulty=level,seed=731,telemetry=false})
+local contact_callbacks,incident_events=0,0
+local bus_events=require "game.core.audio.events"
+bus_events.on(session.bus,"significant_collision",function(d) if d.kind=="kart" then contact_callbacks=contact_callbacks+1 end end)
+bus_events.on(session.bus,"race_incident",function() incident_events=incident_events+1 end)
 manager.start(session.race)
 local ticks=seconds*60
 local worst,total=0,0
@@ -38,5 +55,7 @@ for _=1,ticks do
 end
 local racing=0;for _ in pairs(session.karts) do racing=racing+1 end
 collectgarbage();collectgarbage()
+print(string.format("AIPERF_RIVALRY incidents_us_per_tick=%.2f rivalry_us_per_tick=%.2f combined_us_per_tick=%.2f worst_call_us=%.0f contact_callbacks=%d incidents=%d (budget us=16667)",
+    inc_spent/math.max(inc_calls,1)*1e6,riv_spent/math.max(inc_calls,1)*1e6,(inc_spent+riv_spent)/math.max(inc_calls,1)*1e6,worst_rivalry*1e6,contact_callbacks,incident_events))
 print(string.format("AIPERF track=%s difficulty=%s racers=%d simulated=%.0fs ai_step_us=%.1f ai_us_per_tick_field=%.0f whole_tick_us=%.0f worst_tick_us=%.0f heap_growth_kb=%.0f budget_us=16667",
     id,level,racing,seconds,spent/math.max(calls,1)*1e6,spent/math.max(steps,1)*1e6,total/math.max(steps,1)*1e6,worst*1e6,collectgarbage("count")-heap0))

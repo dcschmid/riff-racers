@@ -2210,5 +2210,35 @@
    "min": 0.0,
    "phase": 0.65
   }
+ },
+ {
+  "id": "snowdrift_fang",
+  "asset": "ff-snowdrift-fang",
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0
+ },
+ {
+  "id": "snowdrift_split",
+  "asset": "ff-snowdrift-split",
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0
+ },
+ {
+  "id": "snowdrift_valhalla",
+  "asset": "ff-snowdrift-valhalla",
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0
  }
 ]

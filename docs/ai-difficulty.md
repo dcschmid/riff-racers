@@ -5,7 +5,7 @@ traits in `personalities.json`, and shared tuning in `ai.json`. `ai/quality.lua`
 resolves them once per session. Difficulty changes braking execution, corner
 execution, throttle timing, line accuracy, reaction/decision timing, attack,
 defense, safety distances, consistency, shortcut/jump competence and recovery.
-The Fans multiplier never changes physical performance. All catch-up is zero.
+The Fans multiplier never changes physical performance. No kart is faster than the starter kart. Since 20 October 2026 the order of the field couples to the pace (`ai/pace.lua`, strength `rubber_band` per row, 0..1, shipped 1.0): a driver far behind the kart in front drives nearer to a flawless driver of the same kart, the leader of the race lifts a little when the pack is far behind it; nothing goes beyond a flawless driver and nothing is written to a kart (ai-pressure.md section 7).
 
 The existing `ai/driver.lua` API orchestrates small modules:
 
@@ -21,6 +21,7 @@ The existing `ai/driver.lua` API orchestrates small modules:
    execution headroom within actual normal/earned-boost limits; dense alternating
    bends, steep legs and airborne entries keep their safety hints. Shared boost
    limits apply to everyone.
+- `pace`: the gaps to the nearest unfinished kart ahead and behind in the running order (from the published standings, in seconds at a nominal 26 m/s); a chase moves the driver's execution traits toward a flawless driver, the head of the race lifts its throttle target by at most 12 %. Strength: `rubber_band`; 0 is the plain driver.
 - `traffic`: reusable nearby-racer records at staggered 8–12 Hz, including humans
   and every AI. Track-local inside/outside and occupancy determine passing space.
 - `special`: expected shortcut gain, risk, entry checkpoint, alignment, speed,
@@ -188,6 +189,7 @@ and shortcut notes of the second race-polish pass above** (`kart_speed_share` 0,
   0.5 with a boost in hand + 0.35 in a corner), `grit` (attack odds x (1 + 0.8 x grit x ground lost); ground lost = places behind the best recent position / 3,
   `grit_memory` 25 s), `closer` (-1 opener .. 1 closer: attack appetite 1 - 0.35 x closer x (1 - race stage); final-lap urgency x (1 + max(0, closer))), `stubborn` (defence odds x (0.6 + 0.8 x
   stubborn), hold x (0.8 + 0.5 x stubborn), defence also rises with the pressure behind for aggressive drivers), `boost_sense`.
+- **Weather skill** (`rain_skill`, `snow_skill`, 0..1, neutral 0.5; [weather.md](weather.md) section 7): how well a driver reads and handles a wet or a snowy road. A master (0.9-0.95) perceives the lost grip truly, lifts less, leaves a smaller margin and slips up less; a driver without the touch (0.05-0.20) exaggerates its temperament, slips up more and loses pace to its own corrections; 0.5 is exactly the behaviour before the skill existed. Decisions only: the kart and the road are the same for everybody. Specialists: Tex Rivers and Luca Moretti (rain), Rhythm Kaur and Valen Koa (snow); no touch for the wet: Jax Monroe, Mika Blaze and Zoe Volt. On a dry road the skill does nothing. Tune it in `weather.json` `ai.skill` (the size of each effect) and `personalities.json` (who is good at what; `tests/weather_ai.lua` pins the roster), and measure with one driver alone on the track, dry and wet, against the field.
 - **Karts.** AI drivers perform like the starter kart (`definitions.performance_kart`), whatever kart they are shown on. Reason and consequences in section 6 of the
   calibration document.
 - **Randomness.** SplitMix64 per driver identity (`ai/random.lua` over `weather/rng.lua`); see section 8 of the calibration document.
@@ -197,3 +199,48 @@ and shortcut notes of the second race-polish pass above** (`kart_speed_share` 0,
   `ramp_late_margin` (1.3) time margin. Measured natively (the analytic harness has no cheeks): Frostfire Run ramp-body hits 4.6-5.5 -> 0.2 per race, none above 12 m/s in 25 final races.
 - **Development tools.** `tests/pace_lab.lua` (`cap:`, `set:` toggles), `tests/ai_race.lua` with the ghost, `tools/validation/ai_matrix.py`, the human recorder
   (`./tools/defold run --boot race --record-pace`) and `tools/validation/human_vs_ai.py`.
+
+## Rivalry pass (18 October 2026)
+
+Mechanism summary; the design, rules, measurements and limits are in [rivalry.md](rivalry.md).
+
+- **Incidents.** `race/incidents.lua` folds the per-tick `significant_collision` callbacks into one episode per kart pair (a scrape of any length is one), classifies it by peak closing speed (brush / ordinary / meaningful / severe), judges its cost after a
+  3 s aftermath (places lost, speed lost, wall / recovery / hazard) and publishes `race_incident` once. `race/blame.lua` attributes fault from the motion in the 0.5 s before the touch, conservatively: a held line, a mutual convergence, a pile-up (a kart
+  that was just in another contact) or thin evidence blames nobody.
+- **Memory.** `ai/rivalry.lua`: directed, bounded (three relationships per racer, 0..100), per race only; gain from the cost of the incident, a cooldown, escalation, decay (slower while the two race close together, faster when far apart) and resolution by a clean
+  pass. `rivalry.json` holds every number; `personalities.json` gives each driver `grudge`, `revenge`, `forgive` and a retaliation `style`.
+- **Retaliation.** `ai/revenge.lua`: twelve styles, each with its own gate (who attacks at any chance, who needs a good place, who needs a real speed advantage, who waits ten seconds), applied as a bias on the attack and defence decisions of `ai/traffic.lua` against a rival the
+  sensing already finds ahead or behind. A grudge never steers, never pushes, never chases, and is ignored on a route, a jump or ramp approach, in the air, in recovery or during a mistake. Intensity scales with the difficulty, personality does not.
+- **Hazards.** Hazard-side pressure (boldest styles, strongest grudge, Headliner 0.15 / Encore 0.5 / Legendary 1 of a base chance of 0.3 per half second, never on Warm-Up or Opening Act) holds the free lane *beside* a rival, never toward it; the rival keeps at least 1.4 s to react, a rival that has fallen or been struck is
+  left alone, and every AI kart now arrives at a hazard it cannot leave in time after the hazard has retracted (`nav.hazard_gate`), with a quick lane rate for the dodge. Hazard strikes of the whole field fell from 4.2 to 1.6 per race at no cost in pace.
+- **Fairness.** No physical modifier and no catch-up were added; the rivalry code never writes a kart field (a test scans for it); an incident is judged by the same rules whoever is at the controls; a race without an incident is bit-identical to the one before this pass.
+- **Tools.** `tests/ai_race.lua`: `preset=H:T:V`, `rv:KEY=VALUE`, `report`; telemetry lines `RIFF_INCIDENTS`, `RIFF_RIVALRY`, `RIFF_RIVAL`, `RIFF_INCIDENT_KART`, `RIFF_HAZARD_PRESSURE`, `RIFF_HAZARD_FUNNEL`, `RIFF_RIVALRY_EVENT`; `ai_matrix.py` prints the rivalry tables;
+  `./tools/defold run --boot race --rival jax_monroe:mika_blaze:80` starts a race with a grudge (development engines only); Automation Bridge state `riff_racers.rivalry`.
+- **Second round** ([rivalry.md](rivalry.md) section 13.10). Kept: a clearly blamed, costly incident can now make a *strong grudge* on its own (per-incident cap 70, `severe` 30, escalation window 150 s, an existing feud stays warm on unclear contacts), the cut-in blame threshold 1.5 m, calibrated on labelled synthetic incident
+  families (`tests/rivalry.lua`), and the hazard-side line inside a committed pass. Measured and rejected (removed): a longer wait after a failed attack, and higher attack odds with a Remix ready: the opening lap decides the race (lap-1 rank against final position, correlation 0.69) because equal karts have no
+  closing speed except boost and drift. Encore needed no change (pooled 60 ghost races: 50 % wins).
+
+## Pressure pass (19 October 2026)
+
+Mechanism summary; the design, measurements, limits and the open decisions are in [ai-pressure.md](ai-pressure.md). **The ladder numbers in section 11 of [competitive-calibration.md](competitive-calibration.md) describe the previous pass; the current values are in `difficulties.json` and in the table of ai-pressure.md section 3.1.**
+
+- **Ladder.** The execution values (`corner_execution`, `braking_execution`, `line_accuracy`, `drift_execution`), `boost_timing`, `overtaking` and `ai_skill` of every row move 20 / 30 / 38 / 42 / 46 % of the way to 1.0 (Warm-Up … Legendary), `defending` half as far; `ai_aggression_modifier` is up on every row, `following_distance` and `reaction_delay` are tighter, `mistakes_per_minute` is higher on every row. Shortcut, jump and risk values rise only as far as `tests/race_polish.lua` allows (Warm-Up shortcut ≤ ~0.25, Headliner jump ≤ 0.65).
+- **Fights.** `pass_cooldown` 2.5 → 1.8 s, `defend_cooldown` 4.0 → 3.2 s.
+- **Pressure.** `ai/traffic.lua` measures it from the nearest same-heading kart behind within `pressure_band` (4.5 m) and `pressure_range` (22 m), weighted by its closing speed; `ai/mistakes.lua` turns it into more frequent (`pressure_demand`), bigger (`pressure_error_gain`) and wider (`pressure_lane_gain`) slips that are mostly a hesitation or a missed apex (`pressure_wide`) and may follow each other sooner (`pressure_cooldown`).
+- **Racecraft** (ai-pressure.md section 3.4). *Impatience*: stuck behind the same kart, the attack odds grow with the wait, even with no closing speed (`impatience_*`; patient drivers wait longer). *Shading*: a follower shades its line off the leader's toward the inside of the next bend (`weave*`). *Closing the door* (`ai/traffic.lua`, state DEFEND, reason "close the door"): abreast of a kart on the outside of a bend, a bold driver edges toward it to a gap of 1.95 m, corners only, at most 6 per driver and race (`squeeze*`). *Hazard pressure without a grudge* (`ai/revenge.lua` `contest`, scale per difficulty in `rivalry.json`): the grudge version's rule, driven by temperament, with all its safety rules. *Remix in the attack* (`ai/driver.lua`, `attack_boost_*`): an attacker with the Remix ready spends it at once on a wider road.
+- **Neutral values.** Range 12, band 2.55, demand 0.7 and the other pressure keys 0; `impatience_gain` 0, `weave` 0, `squeeze` 0, `contest` 0, `attack_boost_error` .2 / `curve` 1 / `latency` 1; cooldowns 2.5 / 4.0: with these and the previous ladder the previous race is reproduced bit for bit.
+- **Karts.** Every kart's handling factors are 1.00 (`racers.json`, `tests/racers.lua`); `racers/definitions.lua` keeps its AI-performance-kart guard as a safety net.
+- **Fairness.** No physical modifier: the code only changes who slips, how well the field drives and what an attacker or a bold driver decides; every rule applies to every kart with another kart near it, human or AI. (Round 3 adds the bounded pack pace below; until then this read "and no catch-up".)
+- **Tools.** `tools/validation/ai_feel.py` (tail shares, usable errors, places traded), `ghost_feel` and `squeezes` telemetry in `tests/ai_race.lua`.
+
+## Pack pace, drifting and the Remix (20 October 2026)
+
+Design, measurements and limits are in [ai-pressure.md](ai-pressure.md) sections 7 and 8.
+
+- **Pack pace** (`ai/pace.lua`). Each driver turns the published standings into the gaps to the nearest unfinished kart ahead and behind. More than 0.4 s behind the kart in front: a *chase* (full at 1.9 s) moves corner, brake, raw and throttle execution, boost timing, drift execution, line precision (and the look-ahead, steering gain and braking margin that follow it), shortcut and jump competence, reaction time, slip rate and the rare overdrive that share of the way to a flawless driver of the same kart. The kart at the head of the race with the nearest kart behind it more than 0.4 s away *lifts*: its throttle target is lowered by up to 12 % (the brakes keep the plan; no lift on a route, a jump approach or in the air). Final lap: the gap numbers times 0.6. Strength: `rubber_band` 1.0 on every row (data), keys `pace_*` in `ai.json`.
+- **Drift and Remix decisions** (`ai/driver.lua`). `drift_take_floor` .85: every driver takes most drift bends sideways; `drift_follow_gap` 10 m: a follower more than 10 m behind may drift; `boost_gate` .1 (boost timing needed to fire a Remix at all); `boost_follow_gap` 12 m (a charged Remix may be spent with a kart more than 12 m ahead); `boost_latency` 2 s.
+- **Neutral values.** `rubber_band` 0; `drift_take_floor` 0, `drift_follow_gap` 120, `boost_gate` .4, `boost_follow_gap` 120, `boost_latency` 5: with these the previous race is reproduced bit for bit (five full races, with and without the reference driver).
+- **Fairness.** The module writes no kart field and reads no top speed, multiplier or participant type (a test scans it); only `quality.lua` reads the data row; the bound of a chase is a flawless driver, which is also the reference the calibration uses.
+- **Tools.** `tests/ai_race.lua` options `rb=X` (strength on every row) and the `chased`/`lifted` telemetry; `tools/validation/ai_feel.py`.
+- **Round 4 (same day, the owner's answers).** *Rows:* `pace_lift` (new per-row value, 0..1, scales `pace_lift_max`) is 0.5 on Legendary Set and 1.0 elsewhere; Legendary's `corner_execution`, `braking_execution`, `line_accuracy` and `drift_execution` are 0.94 / 0.94 / 0.928 / 0.936 (`t` = 0.6) and Headliner's 0.86 / 0.86 / 0.827 / 0.779 (`t` = 0.46); Warm-Up `ai_aggression_modifier` 0.75; `shortcut_competence` 0.55 / 0.7 / 0.82 / 0.9 / 0.968, `jump_competence` 0.7 / 0.78 / 0.85 / 0.92 / 0.984, `risk_tolerance` 0.5 / 0.6 / 0.72 / 0.826 / 0.923 (ai-pressure.md sections 7.6 and 8.1). *Code:* the route-entry clearance (`ai/special.lua`) reads `route_entry_ahead` (8 m) and `route_entry_behind` (0 m) from `ai.json` (the old numbers 20 and 5 are the neutral values); `ai/pace.lua` multiplies the lift by the row's `pace_lift` (`c.lift_scale`, 1 when absent). *Tests:* the two Warm-Up route assertions were rewritten for the new intent; the validator requires `pace_lift` in [0,1].
+- **Neutral values (round 4).** `pace_lift` 1, `route_entry_ahead` 20, `route_entry_behind` 5 and the pre-round-3 row values give back the previous race bit for bit (five full races).

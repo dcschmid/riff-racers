@@ -19,9 +19,24 @@ local function key(ctx,list,progress,rung,speed,intensity)
     list[#list+1]={progress=math.min(progress,TIMING.end_margin),rung=rung,state=ctx.profile.rungs[rung].id,speed=speed,intensity=intensity or 1}
 end
 -- The rung a scenario starts on (the first allowed one of its list; the lowest rung when none is allowed).
+-- A scenario with a peak only starts where an allowed peak lies above it (a "wet day" cannot start on the highest rung of a track that has no heavier rain).
 function M.start(ctx,weights,low,high)
+    local def,rung_of=ctx.def,ctx.profile.rung_of
+    if def and def.peak and next(def.peak) then
+        local top,peaks=0,0
+        for id in pairs(def.peak) do
+            if rung_of[id] then peaks=peaks+1;if rung_of[id]>top then top=rung_of[id] end end
+        end
+        if top>0 then high=math.min(high or top-1,top-1) end
+        -- A scenario with one fixed peak (a storm) must start close enough to it for the race length (data: timing.length_classes.max_climb).
+        if top>0 and peaks==1 and ctx.class then
+            local near=choose(ctx.r,weights,ctx,math.max(low or 1,top-ctx.class.max_climb),high)
+            if near then return rung_of[near] end
+            return rung_of[choose(ctx.r,weights,ctx,low,high)] or 1
+        end
+    end
     local id=choose(ctx.r,weights,ctx,low,high)
-    return id and ctx.profile.rung_of[id] or 1
+    return id and rung_of[id] or 1
 end
 function M.hold(ctx,list,at) key(ctx,list,0,at,1) end
 -- Cloud cover that drifts between dry rungs a few times: never any precipitation.
@@ -65,6 +80,8 @@ local function slots(ctx,def,from,peak,total)
     local out={}
     for i=from+1,peak-1 do
         local share=rungs[i].state.kind=="dry" and (dry>0 and lead/dry or 0) or (wet>0 and (1-lead)/wet or 0)
+        -- the first rung of precipitation (the first drops, the first flakes) is a phase of its own and lasts longer than the others
+        if rungs[i].state.kind~="dry" and rungs[i-1] and rungs[i-1].state.kind=="dry" then share=share*(def.first_drops or 1) end
         out[#out+1]=total*share*(.8+.4*rng.next(ctx.r))
     end
     local sum=0
@@ -105,7 +122,24 @@ function M.event(ctx,list,at,begin,events)
             if i>finish then t=t+math.max(delta,per*(.8+.4*rng.next(r))) end
         end
     end
-    events[#events+1]={start=start,peak_at=peak_at,finish_at=t,peak=profile.rungs[peak].id,finish=profile.rungs[finish].id,persists=finish==peak}
+    events[#events+1]={start=start,peak_at=math.min(peak_at,TIMING.end_margin),finish_at=math.min(t,TIMING.end_margin),peak=profile.rungs[peak].id,finish=profile.rungs[finish].id,persists=finish==peak}
     return finish,t
+end
+-- A warm spell during the end of a snow event (a thaw): the snow melts into slush and then into a wet road. Planned once from its own random stream, after the event, so the
+-- keyframes of every scenario stay exactly what they were. Returns {{progress, warm}, ...} (warm 0..1, then back to 0) or nil. `forced` (a developer option)
+-- makes it certain; without a snow event that ended there is nothing to thaw.
+function M.thaw(ctx,events,r,forced)
+    local def=ctx.def.thaw or (forced and data.timing.thaw_default)
+    local last=events[#events]
+    if not def or not last or last.persists or ctx.profile.ladder~="snow" then return nil end       -- only a snow track has snow to thaw
+    local rung=ctx.profile.rung_of[last.finish]
+    if not rung or ctx.profile.rungs[rung].state.kind~="dry" then return nil end
+    local roll=rng.next(r)                                       -- always drawn: a forced and a chance thaw leave the stream where it was
+    local onset,length,value=span(r,def.onset),span(r,def.span),span(r,def.warm)
+    if not forced and roll>=def.chance then return nil end
+    -- the warm-up comes with the clearing: part of the way from the event's peak to its end, while the snow is still on the road
+    local start=last.peak_at+(last.finish_at-last.peak_at)*onset
+    if start>.92 then return nil end
+    return {{progress=start,value=value},{progress=math.min(.985,start+length),value=0}}
 end
 return M

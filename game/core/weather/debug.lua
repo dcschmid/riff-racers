@@ -1,7 +1,9 @@
 -- Developer controls for the weather (development builds only, while the F1 overlay is on): cycle the forced weather state, lock the road
 -- wetness or the snow, roll another weather seed. Nothing here is reachable from a release build, and the weather works without it.
+--   Home preset   AUTO -> CLEAR -> LIGHT RAIN -> HEAVY RAIN -> SNOW -> HEAVY SNOW -> WET ROAD -> SNOW ROAD -> SLUSH ROAD -> PACKED SNOW ROAD (only what the track can show) -> AUTO
 --   F10 state   AUTO -> the states this track allows, in ladder order       F11 wetness   free -> 0 -> .5 -> 1
 --   F12 snow    free -> 0 -> .5 -> 1 (tracks with snow only)               Insert seed   the next weather seed (a new timeline)
+-- A preset is only an override (the same one the F10-F12 keys set): it never changes a race seed, and AUTO returns to the seeded timeline.
 local manager=require "game.core.weather.manager"
 local profile=require "game.core.weather.profile"
 local M={}
@@ -19,33 +21,73 @@ local actions
 -- Handles a key action while the F1 overlay is on in a development build; returns the overlay text when it was a weather key, else nil.
 function M.key(session,id)
     if not session.debug or not require("game.core.build_info").is_development() then return nil end
-    actions=actions or {[hash("weather_state")]="state",[hash("weather_wetness")]="wetness",[hash("weather_snow")]="snow",[hash("weather_seed")]="seed"}
+    actions=actions or {[hash("weather_preset")]="preset",[hash("weather_state")]="state",[hash("weather_wetness")]="wetness",[hash("weather_snow")]="snow",[hash("weather_seed")]="seed"}
     local name=actions[id]
     if not name then return nil end
     local text=M.command(session,name)
     if text then print("RIFF_WEATHER_DEBUG "..text) end
     return text or ""
 end
--- name: "state" | "wetness" | "snow" | "seed"; returns a short text for the overlay, or nil when nothing could be done.
+-- The presets: a forced sky and road. `need` is the state a track must allow for the preset to be offered (a rain track has no snow preset).
+M.PRESETS={
+    {id="auto",label="AUTO"},
+    {id="clear",label="FORCE CLEAR",state={"clear","clear_cold"},wetness=0,snow=0},
+    {id="light_rain",label="FORCE LIGHT RAIN",state={"light_rain"}},
+    {id="heavy_rain",label="FORCE HEAVY RAIN",state={"heavy_rain"}},
+    {id="snow",label="FORCE SNOW",state={"snow"}},
+    {id="heavy_snow",label="FORCE HEAVY SNOW",state={"heavy_snow"}},
+    {id="wet_road",label="FORCE WET ROAD",state={"clear"},wetness=1},
+    {id="snow_road",label="FORCE SNOW-COVERED ROAD",state={"clear_cold"},snow=1},
+    {id="slush_road",label="FORCE SLUSH ROAD",state={"clear_cold"},snow=.75,wetness=.65},
+    {id="packed_road",label="FORCE PACKED SNOW ROAD",state={"clear_cold"},snow=.85,packed=.95},
+}
+-- The presets this weather's track can show, AUTO first.
+function M.presets(w)
+    local out={}
+    for _,preset in ipairs(M.PRESETS) do
+        local ok=preset.state==nil
+        for _,state in ipairs(preset.state or {}) do if profile.allows(w.profile,state) then ok=true;preset=setmetatable({pick=state},{__index=preset}) end end
+        if ok then out[#out+1]=preset end
+    end
+    return out
+end
+-- Applies a preset by id (nil = the next one after the current). Returns its label.
+function M.preset(session,id)
+    local w=session.weather
+    if not w or not w.enabled then return nil end
+    local list=M.presets(w)
+    local at=1
+    for i,p in ipairs(list) do if p.id==(id or w.preset_id or "auto") then at=i end end
+    local pick=id and list[at] or list[at%#list+1]
+    if id and pick.id~=id then return nil end
+    w=manager.set_override(w,pick.pick,pick.wetness,pick.snow,pick.packed)
+    session.weather=w
+    w.preset_id=pick.id
+    return pick.label
+end
+-- name: "preset" | "state" | "wetness" | "snow" | "seed"; returns a short text for the overlay, or nil when nothing could be done.
 function M.command(session,name)
     local w=session.weather
     if not w or not w.enabled then return nil end
     local o=w.override or {}
-    if name=="state" then
+    if name=="preset" then
+        local label=M.preset(session)
+        return label and ("WEATHER "..label)
+    elseif name=="state" then
         local list={false}
         for _,state in ipairs(profile.allowed_states(w.profile)) do list[#list+1]=state end
         local at=1
         for i,v in ipairs(list) do if v==(o.state or false) then at=i end end
         local pick=list[at%#list+1]
-        manager.set_override(w,nilable(pick),o.wetness,o.snow)
+        manager.set_override(w,nilable(pick),o.wetness,o.snow,o.packed)
         return "WEATHER "..(pick and string.upper(pick) or "AUTO")
     elseif name=="wetness" then
         local pick=next_lock(o.wetness)
-        manager.set_override(w,o.state,nilable(pick),o.snow)
+        manager.set_override(w,o.state,nilable(pick),o.snow,o.packed)
         return "WETNESS "..(pick==false and "FREE" or string.format("%.1f",pick))
     elseif name=="snow" then
         local pick=next_lock(o.snow)
-        manager.set_override(w,o.state,o.wetness,nilable(pick))
+        manager.set_override(w,o.state,o.wetness,nilable(pick),o.packed)
         return "SNOW "..(pick==false and "FREE" or string.format("%.1f",pick))
     elseif name=="seed" then
         manager.reseed(w,w.seed%999999+1)
@@ -55,7 +97,7 @@ end
 -- The overlay's weather lines (plain strings, short: the graphics panel covers the right half of the screen).
 function M.lines(session)
     local w=session.weather
-    if not w or not w.enabled then return "WEATHER off (dry)","","" end
+    if not w or not w.enabled then return "WEATHER off (dry)","","","","" end
     local o=w.override or {}
     local mode=(o.state and string.upper(o.state)) or "AUTO"
     local next_key=manager.upcoming(w)
@@ -63,9 +105,14 @@ function M.lines(session)
     -- transition progress: the ladder position (1 = the first rung) against the rung the timeline is heading for
     local second=string.format("%s > %s  step %.2f/%d  cloud %.2f  rain %.2f  snowfall %.2f",string.upper(w.current_state),string.upper(w.target_state),w.level,w.target,
         w.cloud_amount,w.rain_intensity,w.snow_intensity)
-    local third=string.format("wet %.2f  snow %.2f  dark %.2f  grip %.3f  spray %.2f  override %s%s%s%s",w.road_wetness,w.snow_amount,w.ambient_darkness,w.gameplay.grip,w.spray_intensity,
-        mode,o.wetness and string.format(" wet=%.1f",o.wetness) or "",o.snow and string.format(" snow=%.1f",o.snow) or "",
+    local third=string.format("wet %.2f  snow %.2f  packed %.2f  warm %.2f  dark %.2f  grip %.3f  spray %.2f  override %s%s%s%s%s",w.road_wetness,w.snow_amount,w.snow_packed or 0,w.warm or 0,w.ambient_darkness,w.gameplay.grip,w.spray_intensity,
+        mode,o.wetness and string.format(" wet=%.1f",o.wetness) or "",o.snow and string.format(" snow=%.1f",o.snow) or "",o.packed and string.format(" packed=%.1f",o.packed) or "",
         next_key and string.format("  next %s @%.2f",string.upper(next_key.state),next_key.progress) or "")
-    return first,second,third
+    -- what the weather costs right now: GPU volumes (visible streaks and flakes), karts that throw spray, live splashes, puddles, tyre-mark segments
+    local fx=require("game.render.weather_fx").stats(session)
+    local fourth=string.format("fx rain %d  snow %d  spray karts %d  splashes %d  puddles %d/%d  marks %d",fx.rain,fx.snow,fx.spray,fx.splashes,fx.puddles_full,fx.puddles,fx.marks)
+    local fifth=string.format("%s  track %s  next %s",w.scenario=="forced" and "FORCED" or "AUTO",tostring(session.track and session.track.id),
+        next_key and string.upper(next_key.state) or "-")
+    return first,second,third,fourth,fifth
 end
 return M

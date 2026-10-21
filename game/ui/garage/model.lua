@@ -37,7 +37,7 @@ local function roster_rows(profile,s,newset)
   end end
   local equipped=chosen==d.id
   rows[#rows+1]={key=s.id..":"..d.id,id=reward and reward.id,roster_id=d.id,kind=s.id,kind_label=s.kind_label,name=d.display_name,
-   blurb=s.id=="driver" and string.format("Riff Racers roster driver %02d.",d.roster_index) or "A distinct kart silhouette and base handling profile.",
+   blurb=s.id=="driver" and string.format("Riff Racers roster driver %02d.",d.roster_index) or "A distinct kart silhouette. Every kart handles the same.",
    effect=s.effect,reward=reward,color=d.colors and d.colors.accent,owned=owned,equipped=equipped,rarity="STANDARD",
    state=equipped and "equipped" or owned and "unlocked" or "locked",can_equip=owned and not equipped,requirements=reqs,new=reward and newset[reward.id]==true or false}
  end

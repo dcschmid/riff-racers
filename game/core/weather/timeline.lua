@@ -17,7 +17,7 @@ local function initial(def,rung,r)
     local share=def.wet_start and rng.range(r,def.wet_start[1],def.wet_start[2]) or 0
     return {wetness=state.kind=="rain" and state.wet_cap*share or 0,snow=state.kind=="snow" and state.snow_cap*share or 0}
 end
--- opts: scenario (force one), peak (force the peak state of an event), lap_seconds (pace of the track, scales minimum steps)
+-- opts: scenario (force one), peak (force the peak state of an event), thaw (force the warm spell after a snow event), lap_seconds (pace of the track, scales minimum steps)
 function M.generate(profile,seed,laps,opts)
     opts=opts or {}
     laps=math.max(1,laps or 3)
@@ -46,9 +46,10 @@ function M.generate(profile,seed,laps,opts)
             if begin>TIMING.end_margin-.12 or events[#events].persists then break end
         end
     end
+    local warm=(def.thaw or opts.thaw) and scenario.thaw(ctx,events,rng.new(seed,3),opts.thaw) or nil
     return {seed=seed,scenario=id,label=def.label,ladder=profile.ladder,profile=profile.id,laps=laps,length_class=class.id,
         race_seconds=race_seconds,keyframes=list,events=events,cloud_bias=bias,initial=initial(def,start_rung,r),
-        start_rung=list[1].rung}
+        start_rung=list[1].rung,warm=warm}
 end
 -- A developer-forced state: one keyframe, the road already at what the state would have made it.
 function M.forced(profile,state,seed,laps)
@@ -78,6 +79,8 @@ end
 function M.describe(timeline)
     local parts={}
     for _,key in ipairs(timeline.keyframes) do parts[#parts+1]=string.format("%.2f %s",key.progress,key.state) end
-    return string.format("seed=%d scenario=%s laps=%d [%s]",timeline.seed,timeline.scenario,timeline.laps,table.concat(parts," > "))
+    local thaw=""
+    if timeline.warm then thaw=string.format(" thaw %.2f-%.2f (%.2f)",timeline.warm[1].progress,timeline.warm[2].progress,timeline.warm[1].value) end
+    return string.format("seed=%d scenario=%s laps=%d [%s]%s",timeline.seed,timeline.scenario,timeline.laps,table.concat(parts," > "),thaw)
 end
 return M

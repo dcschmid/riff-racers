@@ -1,5 +1,7 @@
 local util=require "game.core.math"
 local gimmicks=require "game.core.track.gimmicks"
+local tuning=require "game.core.kart.tuning"
+local C=require "game.content.foundation.ai"
 local M={}
 local function chance(id,lap,index) return ((id*7919+lap*104729+index*1299709)%1000)/1000 end
 function M.nearest_on_route(r,x,z,next_gate)
@@ -89,6 +91,58 @@ function M.hazard_lane(track,node,lane,speed,time)
         end
     end
     return best or lane
+end
+-- A kart that cannot leave the road in time (traffic beside it, or too far from the free lane for the lane change to finish) must not simply drive into a
+-- hazard that will be live when it arrives: it arrives just after the hazard has retracted. hazard_exposure answers for the earliest timed hazard that will
+-- strike the road at `lateral` within C.hazard_wait_time seconds: the hazard, its distance, the seconds from now until it has retracted, and the metres
+-- the kart would have to move sideways to be clear. The footprint is the one the lane choice uses (the reach from the wall while the hazard is live, plus
+-- the kart radius); nil when nothing threatens the kart.
+local function footprint_edge(track,h,reach)
+    local p=track.points[h.node]
+    return (p.width or track.width)/2+(p.shoulder or track.shoulder)-.25-reach-tuning.radius
+end
+function M.hazard_exposure(track,node,lateral,speed,time)
+    if time==nil then return nil end
+    local points=track.points
+    local best,best_d,best_wait,best_shift
+    for _,h in ipairs(track.timed_hazards or {}) do
+        -- The solid reaches half its length plus the kart radius before its own centre: that leading edge is what the kart must reach after the hazard has retracted.
+        local front=(points[h.node].distance-points[node].distance)%track.length-((h.length or 4)/2+tuning.radius)
+        local eta=front/math.max(speed,C.hazard_wait_floor)
+        if front>0 and front<track.length/2 and eta<=C.hazard_wait_time and (not best_d or front<best_d) then
+            -- Is the hazard live at any moment within a third of a second of the kart's arrival? Then the safe time is the end of that live window.
+            local start,reach
+            for dt=-.35,.35,.05 do
+                local e=gimmicks.extent(h,time+eta+dt)
+                if e>0 and h.side*lateral>footprint_edge(track,h,e) then start=start or eta+dt;reach=math.max(reach or 0,e) end
+            end
+            if start then
+                local wait=start
+                while wait<start+h.period and gimmicks.extent(h,time+wait)>0 do wait=wait+.05 end
+                best,best_d,best_wait,best_shift=h,front,wait+C.hazard_wait_margin,h.side*lateral-footprint_edge(track,h,reach)
+            end
+        end
+    end
+    return best_d,best_wait,best_shift,best
+end
+-- The stateful side of the same rule, one gate per kart: once a kart has to wait for a hazard it keeps a single arrival time (so it does not slow down, see the
+-- threat vanish at the lower speed, speed up again and arrive as the next cycle goes live) until it is clear of the footprint, at the hazard or on time.
+-- Returns the speed to hold, or nil. `blocked` says traffic beside the kart stops the lane change; `rate` is the lane change speed in metres per second.
+function M.hazard_gate(ai,track,node,lateral,speed,time,rate,blocked)
+    local gate=ai.hazard_gate
+    if gate then
+        local h=gate.hazard
+        local front=(track.points[h.node].distance-track.points[node].distance)%track.length-((h.length or 4)/2+tuning.radius)
+        if front<=.5 or front>track.length/2 or time>=gate.t_safe or h.side*lateral<=footprint_edge(track,h,h.reach)-.1 then ai.hazard_gate=nil
+        else return math.max(C.hazard_wait_floor,front/math.max(.15,gate.t_safe-time)) end
+    end
+    local front,wait,shift,h=M.hazard_exposure(track,node,lateral,speed,time)
+    if not front then return nil end
+    local eta=front/math.max(speed,C.hazard_wait_floor)
+    if not blocked and shift/math.max(rate,.1)+.25<eta then return nil end         -- the lane change will be done in time
+    ai.hazard_gate={hazard=h,t_safe=time+wait}
+    ai.stats.hazard_yields=(ai.stats.hazard_yields or 0)+1
+    return math.max(C.hazard_wait_floor,front/wait)
 end
 -- Launch ramps stand on the road as stone bodies with solid cheeks inside the plank edges (track_geometry.ramp_supports). A driver that does not line up for a ramp must not graze one: the
 -- fixed lane of calibration driver 1 ran exactly along a plank edge and stopped dead on a cheek. From RAMP_REACH metres before the ramp (blended in over the last RAMP_BLEND of them) the lane

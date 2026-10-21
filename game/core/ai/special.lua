@@ -181,7 +181,7 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                 if distance<C.route_plan_distance and (not driver or driver.next_gate==r.entry_gate) then
                     local entry=r.points[1];local yaw=track.points[r.node].yaw
                     local lane=(entry.x-track.points[r.node].x)*math.cos(yaw)-(entry.z-track.points[r.node].z)*math.sin(yaw)
-                    local safe=traffic.clear(ai,lane,math.min(20,distance+5),5,ai.clearance or C.kart_clearance)
+                    local safe=traffic.clear(ai,lane,math.min(C.route_entry_ahead,distance+5),C.route_entry_behind,ai.clearance or C.kart_clearance)
                     if ai.plan[key] and safe and ai.state~="OVERTAKE" then
                         ai.route_candidate=r
                         local heading=util.atan2(r.points[2].x-entry.x,r.points[2].z-entry.z)

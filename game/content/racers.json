@@ -241,12 +241,12 @@
       "model": "assets/processed/karts/ironclad.glb",
       "factory": "#karts_ironclad",
       "handling": {
-        "speed": 1.03,
-        "acceleration": 0.96,
-        "grip": 1.03,
+        "speed": 1,
+        "acceleration": 1,
+        "grip": 1,
         "drift": 1,
-        "steering": 0.97,
-        "weight": 1.08,
+        "steering": 1,
+        "weight": 1,
         "boost_retention": 1
       },
       "seat": [
@@ -284,12 +284,12 @@
       "model": "assets/processed/karts/static-spark.glb",
       "factory": "#karts_static_spark",
       "handling": {
-        "speed": 0.97,
-        "acceleration": 1.04,
+        "speed": 1,
+        "acceleration": 1,
         "grip": 1,
-        "drift": 1.03,
-        "steering": 1.035,
-        "weight": 0.94,
+        "drift": 1,
+        "steering": 1,
+        "weight": 1,
         "boost_retention": 1
       },
       "seat": [
@@ -327,13 +327,13 @@
       "model": "assets/processed/karts/groove-machine.glb",
       "factory": "#karts_groove_machine",
       "handling": {
-        "speed": 0.99,
+        "speed": 1,
         "acceleration": 1,
-        "grip": 1.02,
-        "drift": 1.05,
+        "grip": 1,
+        "drift": 1,
         "steering": 1,
         "weight": 1,
-        "boost_retention": 1.04
+        "boost_retention": 1
       },
       "seat": [
         0,
@@ -370,12 +370,12 @@
       "model": "assets/processed/karts/road-howler.glb",
       "factory": "#karts_road_howler",
       "handling": {
-        "speed": 1.04,
-        "acceleration": 0.97,
+        "speed": 1,
+        "acceleration": 1,
         "grip": 1,
         "drift": 1,
-        "steering": 0.97,
-        "weight": 1.01,
+        "steering": 1,
+        "weight": 1,
         "boost_retention": 1
       },
       "seat": [

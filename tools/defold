@@ -58,7 +58,7 @@ def main():
         build()
         # racing.project_arg lets the in-game display-mode restart re-launch this project file (see core/preferences/display.lua).
         extra=['--config=display.display_device_info=1','--config=racing.project_arg='+os.environ.get('RIFF_PROJECT_FILE','build/default/game.projectc')]
-        for flag,key in [('--boot','boot_mode'),('--track','track'),('--difficulty','difficulty'),('--test-music','test_music'),('--audio-debug','audio_debug'),('--music-debug','music_debug'),('--unlock-all','unlock_all'),('--race-seed','race_seed')]:
+        for flag,key in [('--boot','boot_mode'),('--track','track'),('--difficulty','difficulty'),('--test-music','test_music'),('--audio-debug','audio_debug'),('--music-debug','music_debug'),('--unlock-all','unlock_all'),('--race-seed','race_seed'),('--rival','rivalry_preset')]:
             if flag in sys.argv: extra+=['--config=racing.'+key+'='+sys.argv[sys.argv.index(flag)+1]]
         if '--record-pace' in sys.argv: extra.append('--config=racing.record_pace=1')      # development: print one RIFF_HUMAN pace line per finished human (docs/competitive-calibration.md)
         if '--bridge' in sys.argv: print('AUTOMATION WARNING: the Automation Bridge is active; the engine service (input, screenshots, riff_racers.* state) listens on ALL interfaces of this machine. Use it on a trusted network only.',flush=True)

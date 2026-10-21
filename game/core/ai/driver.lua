@@ -5,6 +5,7 @@ local path=require "game.core.ai.path"
 local speed=require "game.core.ai.speed"
 local nav=require "game.core.ai.navigation"
 local traffic=require "game.core.ai.traffic"
+local pace=require "game.core.ai.pace"
 local mistakes=require "game.core.ai.mistakes"
 local recovery=require "game.core.ai.recovery"
 local special=require "game.core.ai.special"
@@ -95,6 +96,9 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     if time>=ai.next_decision then
         response.update(ai,c.weather)         -- what this driver makes of the road today (a dry road: every term neutral)
         traffic.scan(ai,kart,karts,track,node,u)
+        pace.sense(ai,kart,karts,track)
+        pace.update(ai,c,c.decision_interval)         -- the gaps in the running order, followed with a short lag
+        pace.apply(ai,c)                              -- a chasing driver drives nearer to its kart's limit (a no-op while the strength is 0)
         ai.following_distance=c.following_distance
         -- Race stage (0 start .. 1 flag) and the ground lost lately: a slow memory of the best position, in places lost (capped at three).
         ai.stage=track.laps and track.laps>0 and math.min(1,((lap or 0)+node/#track.points)/track.laps) or 0
@@ -127,13 +131,27 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     end
     lane=mistakes.line(ai,lane)
     local edge=math.max(0,track.ai_path[node].width/2-.85-.45)
-    lane=nav.hazard_lane(track,node,lane,kart.speed,time)
+    lane=response.puddle_lane(ai,track,node,lane,kart.speed,edge,curve)        -- standing water on the line: a driver that can leave it cheaply does (weather/response.lua)
+    -- A held hazard-side line (ai/revenge.lua) is safe by construction and is not given up for the usual dodge toward the free lane.
+    local before_dodge=lane
+    local plan=ai.hazard_plan
+    if plan and time>=plan.finish then ai.hazard_plan,plan=nil,nil end        -- an expired plan must not switch the usual dodge off in a later, ordinary defence
+    if not (plan and (ai.state=="DEFEND" or ai.state=="OVERTAKE")) then lane=nav.hazard_lane(track,node,lane,kart.speed,time) end
+    ai.hazard_dodging=lane~=before_dodge
     if not ai.jump_approach and not ai.route then lane=nav.ramp_lane(track,node,lane,false,kart.speed) end        -- a driver that does not take a ramp passes beside its stone cheeks
     lane=util.clamp(lane,-edge,edge)
+    local blocked=false
     if not traffic.clear(ai,lane,C.side_window,C.side_window,ai.clearance or C.kart_clearance)
-        or not traffic.crossing_clear(ai,lane,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane end
-    local rate=(ai.state=="RACE_LINE" and C.lane_return_rate or C.lane_rate)*dt
+        or not traffic.crossing_clear(ai,lane,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane;blocked=true end
+    -- A hazard dodge is a decision to leave the road's closing side now, so it uses the quick lane rate; the ordinary return to the racing line stays slow.
+    local rate=((ai.state=="RACE_LINE" and not ai.hazard_dodging and not ai.puddle_dodging) and C.lane_return_rate or C.lane_rate)*dt
+    -- A hazard that will be live where this kart cannot get out of in time (traffic beside it, or too far from the free lane) is not driven into: the kart
+    -- arrives just after the hazard retracts (docs/rivalry.md section 7). It applies to every driver and every opponent alike, and it is what keeps a
+    -- squeeze beside a hazard avoidable.
+    ai.hazard_wait=nil
+    if not ai.route and track.timed_hazards and #track.timed_hazards>0 then ai.hazard_wait=nav.hazard_gate(ai,track,node,ai.lateral or ai.lane,kart.speed,time,rate/dt,blocked) end
     ai.lane=ai.lane+util.clamp(lane-ai.lane,-rate,rate)
+    if not ai.route and not ai.route_candidate and not ai.jump_approach then target=response.puddle_speed(ai,track,node,kart.speed,ai.lane,target) end       -- water it cannot avoid: lift before it, by temperament
     local look=util.clamp((c.look_ahead+kart.speed*c.speed_look)/(1+math.abs(curve)*C.look_curvature_reduction),C.look_min,C.look_max)
     if track.points[node].speed<18 then look=math.min(look,8) end
     local x,z=path.sample(track,node,u,look,ai.lane)
@@ -144,6 +162,7 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     target=mistakes.speed(ai,target)
     if ai.ramp_speed then target=math.min(target,ai.ramp_speed) end
     target=traffic.actuate(ai,kart,karts,target)
+    if ai.hazard_wait then target=math.min(target,ai.hazard_wait) end
     local error=util.angle(util.atan2(x-kart.x,z-kart.z)-kart.yaw)
     local wx=ai.wx
     local slippery=wx and not wx.dry
@@ -155,26 +174,31 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     ai.steer=ai.steer+(steer-ai.steer)*(1-math.exp(-C.steer_smoothing*(calm and wx.smoothing or 1)*dt))
     local cruise=(ai.route or ai.route_candidate) and ai.base_cruise or ai.cruise_speed       -- on a route or its approach the weather's cruise lift does not apply
     ai.speed_target=math.min(target,cruise or target);ai.target_x,ai.target_z=x,z
-    speed.controls(ai,kart,ai.speed_target,c,profile,error)
+    -- A driver far ahead of the kart behind lifts a little on open road; a route, a jump approach and the air keep their authored pace.
+    local hold=(not (ai.route or ai.route_candidate or ai.jump_approach) and kart.grounded) and pace.hold(ai,c,ai.speed_target) or nil
+    ai.speed_hold=hold or ai.speed_target
+    speed.controls(ai,kart,ai.speed_target,c,profile,error,hold)
     -- A bend is a decision taken once, when the driver reaches it: how well the driver reads the bend (drift execution) decides whether it
     -- drifts it at all and how late it commits, which sets how many boost tiers the drift can still reach.
     local bend=track.ai_path[node].run
     if bend~=ai.drift_bend then
         ai.drift_bend=bend;ai.drift_since=time
-        ai.drift_take=bend~=nil and random.next(ai)<c.drift_exec
+        ai.drift_take=bend~=nil and random.next(ai)<C.drift_take_floor+(1-C.drift_take_floor)*c.drift_exec      -- every driver takes some bends sideways; the skill adds the rest
     end
     local committed=ai.drift_take and time-(ai.drift_since or 0)>=c.drift_delay
-    ai.drift=(c.drift and committed and not ai.route and not ai.jump_approach and ai.state=="RACE_LINE" and track.ai_path[node].drift and track.points[node].speed>=18
+    ai.drift=(c.drift and committed and not ai.route and not ai.jump_approach and (ai.state=="RACE_LINE" or (ai.state=="FOLLOW" and (ai.front_distance or 0)>C.drift_follow_gap)) and track.ai_path[node].drift and track.points[node].speed>=18
         and kart.speed>14 and kart.grounded and (kart.boost_time<=0 or C.drift_while_boosting>0) and math.abs(curve)>C.drift_curve_min and math.abs(curve)<C.drift_curve_max*(slippery and wx.drift_band or 1)
         and math.abs(error)<(ai.drift and .45 or .35) and (ai.near_count or 0)<4 and (ai.drift or math.abs(ai.steer)>.22*(slippery and wx.drift_entry or 1))) or false
     ai.jump=false
     local launch=ai.route_candidate or ai.route
     local jump_boost=launch and launch.ai_info.jump_speed>0 and kart.grounded and kart.boost_ready and kart.speed<launch.ai_info.min_speed+1
-    local want_boost=kart.speed>12 and math.abs(error)<.2 and (not ai.front or ai.state=="OVERTAKE") and c.boost_skill>.4 and not ai.mistake
-        and (jump_boost or (math.abs(curve)<C.boost_curve_max and ai.speed_target>kart.speed-.5 and not ai.jump_approach and not launch and not ai.boost_reserve))
+    -- An attack with the Remix in hand spends it at once and on a wider road than a free-running driver would: the pass is decided in the next seconds.
+    local attacking=ai.state=="OVERTAKE" and kart.boost_ready
+    local want_boost=kart.speed>12 and math.abs(error)<(attacking and C.attack_boost_error or .2) and (not ai.front or ai.state=="OVERTAKE" or (ai.front_distance or 0)>C.boost_follow_gap) and c.boost_skill>C.boost_gate and not ai.mistake
+        and (jump_boost or (math.abs(curve)<C.boost_curve_max*(attacking and C.attack_boost_curve or 1) and ai.speed_hold>kart.speed-.5 and not ai.jump_approach and not launch and not ai.boost_reserve))
     -- A sharp driver spends an available Remix the moment the road allows it; others sit on it for a stretch (a jump launch never waits).
     if want_boost and not jump_boost then
-        if not ai.boost_due then ai.boost_due=time+C.boost_latency*(1-c.boost_skill)^2*(.5+random.next(ai)) end
+        if not ai.boost_due then ai.boost_due=time+C.boost_latency*(1-c.boost_skill)^2*(.5+random.next(ai))*(attacking and C.attack_boost_latency or 1) end
         want_boost=time>=ai.boost_due
     elseif not want_boost then ai.boost_due=nil end
     ai.boost=want_boost

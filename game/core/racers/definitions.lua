@@ -32,9 +32,9 @@ function M.resolve(entry)
     assert(driver and kart,"Unknown race entry driver/kart")
     return driver,kart
 end
--- The AI field's performance kart. Every AI driver is shown on its own kart (race_entries) but performs like the starter kart: kart choice is a
--- privilege of the player, and a field whose karts differ by 3% splits into a fast and a slow class (measured: four fast-kart drivers won 17 of 17
--- Legendary races). Only the kart's weight, which decides contacts, stays the real one.
+-- The AI field's performance kart. Every AI driver is shown on its own kart (race_entries) but performs like the starter kart. Since the 19 October 2026
+-- owner decision every kart's handling is the starter kart's anyway (tests/racers.lua), so this is the guard that keeps it so if a kart table ever differs again.
+-- (Before that a field whose karts differed by 3% split into a fast and a slow class: four fast-kart drivers won 17 of 17 Legendary races.)
 M.performance_kart="riff_runner"
 function M.profile(entry,base,world,neutral)
     if neutral and entry.kart~=M.performance_kart then

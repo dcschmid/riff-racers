@@ -18,8 +18,8 @@ local polish_probe=require "game.main.polish_probe"
 local racer_view=require "game.core.racers.view"
 local render_benchmark=require "game.main.render_benchmark"
 local life=require "game.core.environment.life"
-local spray=require "game.core.environment.spray"
-local weather_profile=require "game.core.weather.profile"
+local weather_fx=require "game.render.weather_fx"
+local weather_marks=require "game.render.weather_marks"
 local showcase=require "game.main.showcase"
 local scene=require "game.core.environment.scene"
 local lap_probe=require "game.main.lap_probe"
@@ -58,7 +58,8 @@ local function restart(self)
     self.col=self.col_spec~="" and collision_probe.new(bridge.current,self.col_spec) or nil
     review.apply(bridge.current)
     if self.life then life.reset(self.life) end
-    if self.spray then spray.reset(self.spray) end
+    weather_fx.reset()
+    self.marks=weather_marks.new("#wx_marks")
     if self.racer_view then racer_view.reset(self.racer_view) end
     presentation.step(bridge.current)
     if self.input_test then
@@ -67,6 +68,8 @@ local function restart(self)
     events.on(bridge.current.bus,"boost_pad",function() self.smoke_counts.boosts=self.smoke_counts.boosts+1 end)
     events.on(bridge.current.bus,"jump",function() self.smoke_counts.jumps=self.smoke_counts.jumps+1 end)
     events.on(bridge.current.bus,"land",function() self.smoke_counts.lands=self.smoke_counts.lands+1 end)
+    events.on(bridge.current.bus,"puddle_splash",function(data) weather_fx.splash(data,false) end)      -- a kart drove into standing water: the splash is drawn by the weather pass
+    events.on(bridge.current.bus,"hydroplane",function(data) weather_fx.hydroplane(data) end)           -- ... and one that aquaplaned gets a big one
     sound.stop("#music")
     for i,k in ipairs(bridge.current.karts) do
         go.set_position(vmath.vector3(k.x,k.y,k.z),self.objects[i])
@@ -106,15 +109,10 @@ function init(self)
     self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),appearance,self.race_options.mode=="coop" and 2 or 1)
     self.objects=self.racer_view.objects
     self.effects=effects.new()
-    -- Precipitation emitters: the track's own always-on weather (environment.weather), or, with the weather system on, what its weather profile can bring.
-    local precipitation=world.environment.weather
-    if not precipitation and self.race_options.weather then
-        local kind=weather_profile.precipitation(weather_profile.for_track(track.id))
-        precipitation=kind and {[kind]=1.0} or nil
-    end
+    -- Precipitation emitters: only the track's own always-on weather (environment.weather) of a race without the weather system (probes, menus).
+    -- With the weather system on, rain and snow are GPU volumes drawn by the render script's weather pass (game/render/weather_fx.lua).
+    local precipitation=not self.race_options.weather and world.environment.weather or nil
     self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1),precipitation)
-    -- wheel and drift spray (a few emitters that follow the nearest karts while the road is wet); racing.weather_spray=0 leaves it out (cost measurements)
-    self.spray=self.race_options.weather and require("game.core.build_info").dev_config("racing.weather_spray","1")=="1" and spray.new() or nil
     restart(self)
     self.audio_probe=require("game.core.build_info").dev_config("racing.audio_probe","")=="fixture" and require("game.main.audio_probe").new() or nil
     self.foundation=require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1" and require("game.main.foundation_probe").new(bridge.current) or nil
@@ -160,12 +158,12 @@ function update(self,dt)
     render_benchmark.step(self.render_benchmark)
     local session=bridge.current
     life.step(self.life,session,dt)
-    if self.spray then spray.step(self.spray,session,dt) end
     if not session.race.paused then
           cameras.step(self,session,dt)
         if self.reveal then shell.camera(self) else showcase.step(self.showcase,session.karts[1],session.track) end
         presentation.step(session)
         effects.step(self.effects,session,dt)
+        if self.marks then weather_marks.step(self.marks,session,weather_fx.shared and weather_fx.shared.time or 0) end
         if self.smoke and not self.motion_checked then
             for _,item in ipairs(self.life.objects) do
                 if not item.class and item.config.environment_animation and item.config.environment_animation.type=="rotate" then -- quality-thinned entries (flames, crowd) may be culled by distance

@@ -1,0 +1,11 @@
+name: "wx_snow"
+tags: "wx_snow"
+vertex_program: "/game/render/wx_snow.vp"
+fragment_program: "/game/render/wx_snow.fp"
+vertex_space: VERTEX_SPACE_LOCAL
+vertex_constants { name: "view_proj" type: CONSTANT_TYPE_VIEWPROJ }
+vertex_constants { name: "wx_cam" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0 } }
+vertex_constants { name: "wx_a" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 0.012 } }
+vertex_constants { name: "wx_b" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 1 } }
+vertex_constants { name: "wx_c" type: CONSTANT_TYPE_USER value { x: 22 y: 1.2 z: 3.5 w: 0.075 } }
+fragment_constants { name: "wx_tint" type: CONSTANT_TYPE_USER value { x: 0.95 y: 0.97 z: 1 w: 0.95 } }
