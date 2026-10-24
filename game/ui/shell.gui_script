@@ -5,7 +5,7 @@ local graphics_panel=require "game.ui.graphics_panel"
 local screens={INTRO=require "game.ui.intro.screen",TITLE=require "game.ui.title.screen",
     MAIN_MENU=require "game.ui.main_menu.screen",TRACK_SELECT=require "game.ui.track_select.screen",
     RESULTS=require "game.ui.results.screen",DIFFICULTY=require "game.ui.difficulty.screen",
-      ASSISTS=require "game.ui.assists.screen",GARAGE=require "game.ui.garage.screen",SETTINGS=require "game.ui.settings.screen",CREDITS=require "game.ui.credits.screen",
+      ASSISTS=require "game.ui.assists.screen",SETTINGS=require "game.ui.settings.screen",CREDITS=require "game.ui.credits.screen",
       COOP_LOBBY=require "game.ui.coop.screen",COOP_SELECT=require "game.ui.coop.screen",
       PAUSE=require "game.ui.pause.screen",HELP=require "game.ui.controls.screen"}
 local overlays=require "game.ui.race.screen"

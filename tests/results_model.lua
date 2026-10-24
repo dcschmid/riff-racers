@@ -1,5 +1,5 @@
 -- Results flow contract. Pure Lua: real complete.commit -> campaign report -> view-model, for every outcome the three
--- pages (RESULTS, PERFORMANCE & REWARDS, WHAT'S NEXT) have to present (trophy tiers, upgrades, replays, unlock once, world
+-- pages (RESULTS, PERFORMANCE, WHAT'S NEXT) have to present (trophy tiers, upgrades, replays, unlock once, world
 -- complete, perfect set), plus the page timelines, standings window for 5..12+ racers, button sets, audio cue map and
 -- the NEXT TRACK guard.
 -- This does not prove the GUI renders; the engine probes (results-shots, menu-finish-smoke) do.
@@ -34,15 +34,13 @@ local function result(index,position,opts)
     end
     return {race_id="rm_"..serial,track_id=world[index],world_id="metal",mode="solo",player_position=position,difficulty=opts.difficulty or "headliner",
         assists=opts.assists,lap_count=opts.lap_count or difficulty.get(opts.difficulty or "headliner").lap_count,progression_earned=opts.fans or 50,challenges_completed=opts.challenges or {},challenge_qualifying={},
-        rewards_unlocked={},telemetry={routes={}},total_time=222.816,best_lap=69.442,riff_score=opts.riff or 4200,rating="x",
+        telemetry={routes={}},total_time=222.816,best_lap=69.442,riff_score=opts.riff or 4200,rating="x",
         position_reward=750,bonuses=opts.bonuses or {},race_score=opts.race_score or 4950,rating_name=opts.rating_name or "Electric",
         standings=field,record_broken=opts.record,already_awarded=opts.already_awarded}
 end
 local function finish(p,index,position,opts)
     local r=result(index,position,opts)
     check(complete.commit(r,p),"the result is committed")
-    -- commit recomputes rewards from the real reward table; tests that need a specific list set it afterwards.
-    if opts and opts.rewards then r.rewards_unlocked=opts.rewards end
     return r,model.build(r,{catalog=catalog,difficulty=difficulty,profile=p})
 end
 local function page(r,p,name) return model.build(r,{catalog=catalog,difficulty=difficulty,profile=p},name) end
@@ -59,7 +57,7 @@ check(m.banner.kind=="track" and m.banner.kicker=="NEW TRACK UNLOCKED" and m.ban
 check(campaign.status(p,world,2)=="unlocked" and r.campaign.unlocked_id==world[2],"the next track is unlocked")
 local up=page(r,p,"next")
 check(labels(up.buttons)=="NEXT TRACK|RETRY|TRACK SELECT|MAIN MENU" and up.buttons[1].command=="next_track" and up.buttons[4].command=="main_menu","WHAT'S NEXT: NEXT TRACK leads, MAIN MENU closes")
-check(labels(m.buttons)=="CONTINUE" and labels(page(r,p,"performance").buttons)=="CONTINUE","RESULTS and PERFORMANCE & REWARDS only continue")
+check(labels(m.buttons)=="CONTINUE" and labels(page(r,p,"performance").buttons)=="CONTINUE","RESULTS and PERFORMANCE only continue")
 check(up.next.track.name==track_name(2) and up.next.track.open and up.next.hint==nil and up.next.track.line=="Heavy Metal — Track 02","the next-track card names the track and its place in the world")
 check(m.kicker=="HEAVY METAL  •  "..track_name(1),"the world and track line")
 -- The unlock is shown exactly once.
@@ -83,7 +81,7 @@ for _,position in ipairs({4,5,8,12}) do
     local q=profile.sanitize({})
     r,m=finish(q,1,position,{grid=12})
     local up=page(r,q,"next")
-    check(m.trophy==nil and not m.record and #m.rewards==0 and campaign.status(q,world,2)=="locked","position "..position..": no trophy and the next track stays locked")
+    check(m.trophy==nil and not m.record and campaign.status(q,world,2)=="locked","position "..position..": no trophy and the next track stays locked")
     check(m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO UNLOCK THE NEXT TRACK" and up.next.track.open==false,"position "..position..": the encouraging hint on WHAT'S NEXT")
     check(labels(up.buttons)=="RETRY|TRACK SELECT|MAIN MENU","position "..position..": no NEXT TRACK or CONTINUE")
     check(m.ordinal==select_model_ordinal(position) and has(m.badges,"text","NEW BEST") and m.best.value==select_model_ordinal(position),"position "..position..": shown normally, best finish without a trophy")
@@ -167,8 +165,8 @@ for id,label in pairs({warm_up="×0.75",opening_act="×1.00",headliner="×1.25",
     local q=profile.sanitize({});local _,mm=finish(q,1,1,{difficulty=id});check(mm.perf.multiplier==label and mm.perf.difficulty==string.upper(difficulty.get(id).name),"multiplier and difficulty copy for "..id)
 end
 check(model.thousands(0)=="0" and model.thousands(999)=="999" and model.thousands(1000)=="1,000" and model.thousands(1234567)=="1,234,567","thousands separators")
-local rec=profile.sanitize({});_,m=finish(rec,1,1,{record=true,challenges={{id="a"},{id="b"}},rewards={{id="x"}}})
-check(m.record and #m.challenges==2 and #m.rewards==1,"a record, two challenges and a reward reach page 2")
+local rec=profile.sanitize({});_,m=finish(rec,1,1,{record=true,challenges={{id="a"},{id="b"}}})
+check(m.record and #m.challenges==2,"a record and two challenges reach page 2")
 
 -- Standings: 5..12 racers fit; larger grids keep the player visible.
 for grid=5,12 do
@@ -182,7 +180,7 @@ first,last=model.window((function() local l={};for i=1,16 do l[i]={is_player=i==
 local dnf=result(1,5);dnf.standings[8].status="dnf";dnf.standings[8].total_time=nil
 check(model.build(dnf,{catalog=catalog,difficulty=difficulty,profile=p}).field[8].time=="DNF","unfinished racers read DNF")
 
--- PERFORMANCE & REWARDS: Race Difficulty and Performance Rating are separate rows with different vocabularies, and the
+-- PERFORMANCE: Race Difficulty and Performance Rating are separate rows with different vocabularies, and the
 -- visible score rows always add up.
 local pf=profile.sanitize({})
 r,m=finish(pf,1,2,{difficulty="headliner",rating_name="Chart Topper",bonuses={{name="Clean Race",points=200},{name="Best Lap",points=250}}})
@@ -200,16 +198,7 @@ for _,rating in ipairs(real_ratings) do
         check(string.upper(rating.name)~=string.upper(difficulty.data[index].name),"rating "..rating.name.." is not a difficulty name")
     end
 end
--- Reward hierarchy: the kind leads ("NEW TRAIL"), then the name, then where to find it.
-local rewards=require("game.ui.results.pages").rewards
-for type_,label in pairs({badge="NEW BADGE",title="NEW TITLE",cosmetic_trail="NEW TRAIL",kart_color="NEW KART COLOR"}) do
-    local list=rewards({rewards_unlocked={{id="x",type=type_,name="Some Name",color={.2,.85,1}}}})
-    check(list[1].kicker==label and list[1].name=="SOME NAME" and list[1].hint=="Available in Garage" and list.more==0,"reward kind "..type_.." reads "..label)
-end
-check(rewards({rewards_unlocked={{id="x",type="paint",name="Odd"}}})[1].kicker=="NEW PAINT","an unknown reward kind still gets a label")
-r,m=finish(profile.sanitize({}),1,1,{rewards={{id="a",type="badge",name="Rising Fan"},{id="b",type="cosmetic_trail",name="Chorus Cyan",color={.2,.85,1}},{id="c",type="title",name="Iron Chorus Headliner"}}})
-check(#m.rewards==2 and m.rewards.more==1 and m.rewards[1].kicker=="NEW BADGE" and m.rewards[1].name=="RISING FAN" and m.rewards[2].color[3]==1,"the page shows two reward cards and counts the rest")
--- The unlock reveal belongs to PERFORMANCE & REWARDS and names the track with its place in the world.
+-- The unlock reveal belongs to PERFORMANCE and names the track with its place in the world.
 local fresh=profile.sanitize({})
 r,m=finish(fresh,1,2)
 check(world[2]=="razorline_riot" and m.banner.kind=="track" and m.banner.title=="RAZORLINE RIOT" and m.banner.kicker=="NEW TRACK UNLOCKED" and m.banner.sub=="Heavy Metal — Track 02","Iron Chorus 2nd: NEW TRACK UNLOCKED, RAZORLINE RIOT, Heavy Metal — Track 02")
@@ -218,7 +207,7 @@ r,m=finish(fresh,1,2)
 check(m.banner.kind=="none" and page(r,fresh,"performance").timeline.banner==nil,"a second Iron Chorus 2nd does not replay the unlock")
 
 -- Timelines: every page and combination stays 0.8-3 s, stages are ordered, cues fall inside it and are named.
-local full={record=true,challenges={{id="a"}},rewards={{id="b"}}}
+local full={record=true,challenges={{id="a"}}}
 local function sample(position,opts,name) local q=profile.sanitize({});local rr=finish(q,1,position,opts);return page(rr,q,name) end
 for _,name in ipairs(model.PAGES) do
     local samples={sample(1,nil,name),sample(5,nil,name),sample(2,full,name),
@@ -236,7 +225,7 @@ local hint,trophy=sample(5,nil,"results"),sample(1,nil,"results")
 check(hint.timeline.trophy==nil and trophy.timeline.trophy~=nil and hint.timeline.total<trophy.timeline.total,"no trophy stage below 3rd; the page gets shorter")
 check(has(trophy.cues,"name","trophy") and has(trophy.cues,"name","reveal") and has(trophy.cues,"name","best") and not has(hint.cues,"name","trophy"),"page 1 cues follow what is shown")
 local perf=sample(1,full,"performance")
-check(has(perf.cues,"name","unlock") and has(perf.cues,"name","record") and has(perf.cues,"name","challenge") and has(perf.cues,"name","reward"),"page 2 cues follow the unlock, record, challenge and reward")
+check(has(perf.cues,"name","unlock") and has(perf.cues,"name","record") and has(perf.cues,"name","challenge"),"page 2 cues follow the unlock, record and challenge")
 check(not has(sample(1,nil,"results").cues,"name","unlock"),"the unlock sound never plays on page 1")
 
 -- Input gating: Confirm / Back only skip while the reveal runs; every input is dead for the guard window after it ends.

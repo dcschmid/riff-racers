@@ -114,7 +114,6 @@ function M.handle(self,id,action,flow,dispatch)
     self.nav.paging=state.current=="CREDITS" or state.current=="SETTINGS"
     self.nav.credits=state.current=="CREDITS"
     self.nav.settings=state.current=="SETTINGS"
-    self.nav.garage=state.current=="GARAGE"
     local name=navigation.event(self.nav,id,action)
     dispatch(self,name,action)
     return true

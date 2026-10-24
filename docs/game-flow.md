@@ -105,7 +105,7 @@ See [Settings](settings.md) for supported graphics options and verification.
 ## Future integration
 
 Reserved states: DRIVER_SELECT, KART_SELECT, CHAMPIONSHIP, TIME_TRIAL.
-SETTINGS, RESULTS and the cosmetic GARAGE are implemented.
+SETTINGS and RESULTS are implemented (the cosmetic GARAGE was removed on 2026-10-23).
 
 The launch request carries world/track, legacy driver/kart IDs, mode, logical human
 participants, difficulty/assists and an optional tour leg. Human identities reach

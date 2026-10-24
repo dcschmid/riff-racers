@@ -10,6 +10,12 @@ local function kart_of(id,source)
     end
     return data.entries[1].kart
 end
+-- The kart a local player races in when nobody chooses (solo has no selection screen): the first starter driver on that driver's own kart.
+function M.default_player()
+    local data=definitions.data
+    local driver=data.entries[1].driver
+    return {driver=driver,kart=kart_of(driver,data.entries)}
+end
 -- The field of a race: every official driver at most once. `humans` is the list of local players ({driver_id,kart_id}, both
 -- optional) and takes the first slots. A player's driver leaves the pool; a player without a (free, available) driver
 -- gets the first one in roster order. The remaining slots are AI drivers from the grid in use (the starter grid for the

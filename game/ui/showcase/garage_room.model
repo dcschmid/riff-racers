@@ -1,2 +1,0 @@
-mesh: "/assets/processed/garage/backstage-workshop.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

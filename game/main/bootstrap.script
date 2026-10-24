@@ -48,8 +48,6 @@ local function restart(self)
     self.smoke_counts={boosts=0,jumps=0,lands=0}
     self.smoke_mark,self.finish_shot,self.smoke_gate=0,false,1
     self.motion_checked,self.motion_initial=false,nil
-    bridge.current.appearance=require("game.core.progression.rewards").equipped(require("game.app.state").settings,"cosmetic_trail")
-    bridge.current.garage_look=require("game.core.progression.garage").look(require("game.app.state").settings)
     effects.bind(self.effects,bridge.current)
     self.polish=self.polish_test and polish_probe.new(bridge.current) or nil
     self.lap=self.lap_profile~="" and lap_probe.new(bridge.current,self.lap_profile) or nil
@@ -104,9 +102,7 @@ function init(self)
     self.race_options=require("game.app.race_options").runtime(self.smoke or self.input_test or self.polish_test or self.lap_profile~="" or self.cut_spec~="" or self.pit_spec~="" or self.col_spec~="")
     require("game.main.roster_review").apply(self.race_options)
     local count=self.race_options.difficulty and require("game.core.race.difficulty").grid(track,self.race_options.difficulty,self.race_options.mode) or #require("game.content.racers").entries
-    local look=require("game.core.progression.garage").look(require("game.app.state").settings)
-    local appearance={color=look.kart_color,wheel_style=look.wheel_style}
-    self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),appearance,self.race_options.mode=="coop" and 2 or 1)
+    self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),self.race_options.mode=="coop" and 2 or 1)
     self.objects=self.racer_view.objects
     self.effects=effects.new()
     -- Precipitation emitters: only the track's own always-on weather (environment.weather) of a race without the weather system (probes, menus).
@@ -133,6 +129,8 @@ function fixed_update(self,dt)
     local session=bridge.current
     local controls=self.polish and polish_probe.controls(self.polish,session,dt)
         or self.lap and lap_probe.controls(self.lap,session,dt) or self.cut and cut_probe.controls(self.cut,session,dt) or self.pit and pit_probe.controls(self.pit,session,dt) or self.col and collision_probe.controls(self.col,session,dt) or input.read(self.input,true)
+    local scripted=session.review_input       -- racing.review_input (art review only): nil until read once, then an empty list in normal play
+    if scripted==nil or #scripted>0 then controls=review.controls(session,controls) end
     if not self.reveal then runtime.step(session,controls,dt,self.autoplay,not self.direct_input and devices.read() or nil) end
     if self.polish then polish_probe.check(self.polish,session) end
     if self.lap then lap_probe.check(self.lap,session) end
@@ -149,7 +147,7 @@ function fixed_update(self,dt)
     end
     for i,k in ipairs(session.karts) do
         go.set_position(vmath.vector3(k.x,k.y,k.z),self.objects[i])
-        go.set_rotation(vmath.quat_rotation_y(k.yaw)*vmath.quat_rotation_x(k.pitch)*vmath.quat_rotation_z(k.roll),self.objects[i])
+        go.set_rotation(vmath.quat_rotation_y(k.yaw)*vmath.quat_rotation_x(k.pitch+racer_view.pitch(self.racer_view,i))*vmath.quat_rotation_z(k.roll),self.objects[i])
     end
     require("game.main.smoke_feedback").step(self,session,dt)
 end

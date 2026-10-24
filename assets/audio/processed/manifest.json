@@ -614,5 +614,29 @@
     "recipe_sha256": "7c72d490dc153fac4628b10463b6ed97b14a7a3808ad882e98f3597521bb6575",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "6f46689716f4305246c57351b83a4999661f5411007c58a1da88adbfa8b0a3cb"
+  },
+  "assets/audio/processed/kart/tyres/skid_loop.wav": {
+    "duration": 1.6,
+    "peak_db": -12.0,
+    "rms_db": -21.459075360628024,
+    "recipe_sha256": "023f97ee4b51dc74c999aff974179acc08fe73623a1c52a98407adc7f5bc8724",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "8d69de4a958a2b7d7a7a4d01edc3a7039599d211203d3fad9406e876b69a7ded"
+  },
+  "assets/audio/processed/kart/tyres/disc_sizzle.wav": {
+    "duration": 2.0,
+    "peak_db": -17.0,
+    "rms_db": -36.40263823462977,
+    "recipe_sha256": "0ec2c030139943731eddacf3a9a46ccf9d2606bf400b6ec2940fad4e0540c715",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "f7db2fcdbc87bb6ff06f0c35ceed3db74e07e5f91c978c54baa50421e72878b7"
+  },
+  "assets/audio/processed/kart/tyres/lockup.wav": {
+    "duration": 0.3,
+    "peak_db": -12.0,
+    "rms_db": -23.532890794060105,
+    "recipe_sha256": "bd4159c3cf6101a37e035e363b64e9a938f7faca19e8fc833be75da484a661a1",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "86b6fb67cd034ffd08bb6ae138d192c28a31267c5e413a5646edc6c340965515"
   }
 }

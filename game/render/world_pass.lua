@@ -1,6 +1,7 @@
 local lighting=require "game.render.lighting"
 local weather_fx=require "game.render.weather_fx"
 local marks_pass=require "game.render.marks_pass"
+local tyre_smoke=require "game.render.tyre_smoke"
 local M={}
 local sky_options={use_frustum=false};local world_options={use_frustum=true}
 function M.draw(self,pass)
@@ -38,12 +39,16 @@ function M.draw(self,pass)
     local session=require("game.core.session").current
     local focus=session and session.karts and session.karts[pass.player_slot or 1]
     local rain,snow,sprayed,splashed=weather_fx.apply(self.weather_fx,buffers,constants,focus,session)
-    if rain or snow or sprayed or splashed then
+    -- Tyre smoke of locked wheels (dry road): its own field and buffer, drawn after the wheel spray.
+    buffers.smoke=buffers.smoke or render.constant_buffer()
+    local smoked=tyre_smoke.apply(self.tyre_smoke,buffers.smoke,constants.cam_world,focus,session)
+    if rain or snow or sprayed or splashed or smoked then
         render.set_camera(pass.camera,sky_options)        -- no frustum culling: the meshes are positioned by their vertex programs, their boxes sit at the origin
         render.set_color_mask(true,true,true,false)
         render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
         if sprayed then render.draw(self.wx_spray,{constants=buffers.spray}) end
         if splashed then render.draw(self.wx_burst,{constants=buffers.burst}) end
+        if smoked then render.draw(self.wx_smoke,{constants=buffers.smoke}) end
         if rain then render.draw(self.wx_rain,{constants=buffers.rain}) end
         if snow then render.draw(self.wx_snow,{constants=buffers.snow}) end
         render.set_color_mask(true,true,true,true)

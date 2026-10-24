@@ -10,6 +10,4 @@ return {current="BOOT",revision=0,launch=nil,settings=nil,world_index=1,track_in
     new_unlock=nil,
     -- Title presentation: the camera eases to the menu pose once the title starts leaving;
     -- scene_ready is true once the showcase scene is the active camera.
-    title_leaving=false,scene_ready=false,
-    -- Garage preview read by the showcase stage while GARAGE is current: {paint={r,g,b}|nil,trail={r,g,b}|nil,show=bool}.
-    garage_preview=nil}
+    title_leaving=false,scene_ready=false}

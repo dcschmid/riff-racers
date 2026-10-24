@@ -185,44 +185,16 @@ held confirmation, locked-track refusal, pointer browsing, assist adjustment, re
 Use `--cases layout --sizes 1920x1080,2560x1440,1920x1200,2560x1080` for the four-screen capture matrix.
 `tests/setup_motion.lua` checks safe areas, the setup camera target and premultiplied procedural surfaces.
 
-The shell now dispatches DIFFICULTY, ASSISTS, GARAGE and RESULTS modules. RESULTS consumes data from core/results without scoring in GUI code. Its standings viewport renders seven reusable rows, scrolls any supported field and highlights the player. RACE_FINISH is only the brief coast presentation; for solo the in-race HUD owns its finish card (the shell draws nothing there, co-op keeps its overlay; see hud.md). Results reveal state is disposable; progression commit state belongs to the app/profile.
+The shell now dispatches DIFFICULTY, ASSISTS and RESULTS modules. RESULTS consumes data from core/results without scoring in GUI code. Its standings viewport renders seven reusable rows, scrolls any supported field and highlights the player. RACE_FINISH is only the brief coast presentation; for solo the in-race HUD owns its finish card (the shell draws nothing there, co-op keeps its overlay; see hud.md). Results reveal state is disposable; progression commit state belongs to the app/profile.
 Solo RESULTS plays three staged pages, `results` -> `performance` -> `next` (`ui/results/reveal.lua` is the page runner; `hero`, `panels`, `field` build page 1, `performance.lua` page 2, `upnext.lua` page 3, plus `banner`, `layout`, the pure `model.lua` / `pages.lua` and the audio map `cues.lua`; details in results.md). Each page keeps its own clock in the view carry (`carry.rt`, `carry.done`, `carry.guard`, reset when `carry.page` changes), so a same-screen rebuild resumes where it was without replaying sounds or motion, while the gameplay dim-in (`carry.t`) plays once. Each page uses about 130 to 150 nodes (shell.gui allows 1024). `widgets.help` gained `mode(widgets.SKIP)` for a single "confirm = skip" cap while input is blocked. Leaving results goes through `app/results_nav.lua` (`next_track`, `results_tracks`, `results_world` commands in `flow.lua`).
 
-## Garage
+## Garage (removed)
 
-The [Backstage Garage](garage.md) reuses the native shell, setup skin/surfaces/tokens,
-shared focus graph, motion, audio, glow and device navigation. `ui/garage/model.lua`
-is a pure catalog-driven view-model; `screen.lua` handles focus, scrolling, preview,
-equip and saves. `tabs`, `cards`, `detail`, `fans`, `stage` and `collection` build
-four top categories and eight real content slots on the existing 1280×720 FIT canvas.
-The left six-row viewport scrolls the catalog; the center presents the live roster;
-the right holds detail/equip/base stats; bottom tiles show real owned/total counts.
-There are 34 earned rewards, six defaults and eleven existing roster entries.
+The Backstage Garage (screen, 3D workshop, kart/driver selection, cosmetic loadouts and the 34 cosmetic rewards) was removed on 2026-10-23 in one commit, which
+can be reverted as a whole. `ui/showcase/metal.collection` keeps the title/menu stage; its controller is `ui/showcase/stage_controller.go` (only `stage.script`).
+`pose.lua` keeps the title and menu camera poses. Solo has no selection screen: `roster.default_player()` returns the first starter driver on that driver's own kart
+(Mika Blaze on the Hard Rock Kart). The Tab binding is now `menu_tab` (Settings pages); `garage_rotate` is gone. Main menu: SOLO, CO-OP, SETTINGS, CREDITS, QUIT.
 
-`foundation/garage.json` owns slots/defaults; `foundation/rewards.json` owns rewards,
-compatibility, sort order and deterministic conditions. `core/progression/garage.lua`
-owns per-kart cosmetic loadouts and selected roster IDs. Old saves retain all original
-unlocks/equipment, with additive loadouts and unchanged schema 4. Requirements and
-progress derive from `reward_progress`, not GUI condition checks. NEW flags clear
-when leaving a viewed row; equipped and selected are independent states.
-
-Navigation: arrows/WASD or D-pad/stick move focus; Tab or LB/RB switch top categories;
-Page Up/Down or Y cycle owned karts; Enter/A equips; Escape/B returns. Q/E manually
-rotates the preview without consuming navigation. Collection tiles select a slot.
-The active-device footer uses the project bindings. Screen carry preserves the
-clock through rebuilds. Garage views peak at 396 nodes; `shell.gui` allows 1024
-for old/new nodes during deferred deletion plus the graphics overlay.
-
-`ui/showcase/metal.collection` contains the original 3D workshop and stage controller.
-Generated model-only factories reuse actual roster bodies/drivers/wheels; no race
-collision/script components run in the Garage. `garage_kart.lua` manages dynamic
-hierarchies, idle/sway, color easing and an 18-spark effect preview. `pose.lua` pins
-hero framing to the safe center column; `tests/ui_motion.lua` guards camera bounds.
-The existing stage light/shadow pools restore their Title/Main Menu settings on exit.
-
-Probes: `./tools/defold garage-shots --sizes ... --cases fresh,milestone,mid,new,full,input`
-and `./tools/defold menu-gamepad-smoke`. Run virtual-controller and screenshot
-journeys sequentially: a Linux uinput device is visible to every running engine.
 
 ## In-race HUD
 

@@ -1,4 +1,4 @@
--- Pure view-model of the solo results flow: three pages (RESULTS, PERFORMANCE & REWARDS, WHAT'S NEXT), their copy, buttons,
+-- Pure view-model of the solo results flow: three pages (RESULTS, PERFORMANCE, WHAT'S NEXT), their copy, buttons,
 -- timelines and input gate. No gui calls, so tests/results_model.lua exercises every outcome. Progress comes only from
 -- result.campaign (core/progression/campaign.lua report); this module never recomputes unlocks or trophies.
 -- build() always returns the data of every page; `page` only selects the buttons, timeline and cues of the page on screen.
@@ -9,7 +9,7 @@ local M={MAX_ROWS=12,GUARD=.3,PAGES={"results","performance","next"},thousands=p
 M.copy={reveal="RACE RESULTS",best="NEW BEST",upgraded="TROPHY UPGRADED",unlocked="NEW TRACK UNLOCKED",
     world="WORLD COMPLETE",world_sub="EVERY TRACK CLEARED",perfect="PERFECT SET",perfect_sub="ALL GOLD",
     hint_next=pages.copy.hint_next,hint_final=pages.copy.hint_final}
-M.TITLE={results="RACE RESULTS",performance="PERFORMANCE & REWARDS",next="WHAT'S NEXT"}
+M.TITLE={results="RACE RESULTS",performance="PERFORMANCE",next="WHAT'S NEXT"}
 local upper=pages.upper
 -- Rows [first,last] of the field that fit on screen, keeping the player visible for grids larger than `max`.
 function M.window(list,max)
@@ -54,7 +54,7 @@ local function banner(cp,ctx,world_name)
     end
     return {kind="none"}
 end
--- Page buttons. RESULTS and PERFORMANCE & REWARDS only continue; WHAT'S NEXT holds every way out. NEXT TRACK / CONTINUE lead
+-- Page buttons. RESULTS and PERFORMANCE only continue; WHAT'S NEXT holds every way out. NEXT TRACK / CONTINUE lead
 -- (the label depends only on the stored progress); MAIN MENU is last.
 function M.buttons(cp,page)
     if page~="next" then return {{label="CONTINUE",command="results_next"}} end
@@ -82,7 +82,6 @@ function M.timeline(m,page)
         t.rating={c-.1,c+.35};c=c+.3
         t.fans={c-.2,c+.4};c=c+.25
         if #m.challenges>0 then t.challenges={c,c+.35};c=c+.25 end
-        if #m.rewards>0 then t.rewards={c,c+.4};c=c+.3 end
         if m.banner.kind~="none" then t.banner={c,c+.5};c=c+.35 end
     elseif page=="next" then
         t.fans={.1,.5};t.track={.3,.8};c=.6
@@ -102,7 +101,6 @@ local function cue_list(m,t,page)
         cues[1]={t=.05,name="reveal"}
         if m.record then cues[#cues+1]={t=t.fans[1]+.2,name="record"} end
         if t.challenges then cues[#cues+1]={t=t.challenges[1],name="challenge"} end
-        if t.rewards then cues[#cues+1]={t=t.rewards[1],name="reward"} end
         local kind=m.banner.kind
         if t.banner then cues[#cues+1]={t=t.banner[1],name=kind=="track" and "unlock" or kind} end
     elseif page=="next" then
@@ -132,7 +130,7 @@ function M.build(r,ctx,page)
     local m={page=page,title=M.TITLE[page],position=r.player_position,ordinal=select_model.ordinal(r.player_position),world_name=world_name,
         track_name=upper(track and track.name or r.track_id),campaign=cp,badges=badges(cp),banner=banner(cp,ctx,world_name),
         buttons=M.buttons(cp,page),difficulty=upper(diff.name),record=r.record_broken==true,best=best(cp),
-        challenges=pages.challenges(r),rewards=pages.rewards(r),perf=pages.performance(r,diff),
+        challenges=pages.challenges(r),perf=pages.performance(r,diff),
         next=pages.next_up(cp,r,ctx,select_model.threshold())}
     m.kicker=world_name.."  •  "..m.track_name
     local tier=cp and cp.race_trophy

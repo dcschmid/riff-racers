@@ -3,17 +3,11 @@ local catalog=require "game.content.catalog"
 local state=require "game.app.state"
 local pose=require "game.ui.showcase.pose"
 local motion=require "game.ui.common.motion"
-local garage=require "game.ui.showcase.garage_kart"
 function init(self)
     self.time=0
     -- Snap to the pose of the screen that loaded us; later screen changes ease.
     self.blend=pose.target(state)
     self.menu=pose.menu_target(state)
-    self.garage=garage.new(pose.garage_target(state))
-    self.stage_positions={}
-    for _,id in ipairs({"stage","portal","screen","tower_left","tower_right","sweep_left","sweep_right"}) do
-        self.stage_positions[id]=go.get_position("/"..id)
-    end
     local world=catalog.world("metal").config
     self.base_rig=world.environment.lighting
     local rig={};for k,v in pairs(self.base_rig) do rig[k]=v end
@@ -23,7 +17,7 @@ function init(self)
             -- Presentation accents, active on Title/Main Menu only.
             {position={0,13,9},radius=26,color={.3,.8,1},intensity=0},
             {position={10,3,11},radius=18,color={1,.3,.6},intensity=0},
-            -- Garage key light beside the kart (intensity 0 outside the Garage).
+            -- Spare pool slot (the shader reads six pools), kept dark.
             {position={4,6,6},radius=15,color={1,.93,.82},intensity=0},
             {position={0,6,-3},radius=11,color={1,.88,.7},intensity=0}}}
     msg.post("@render:","clear_color",{color=vmath.vector4(.105,.115,.215,1)})
@@ -34,8 +28,7 @@ function update(self,dt)
     local want=pose.target(state)
     self.blend=math.abs(want-self.blend)<.002 and want or motion.damp(self.blend,want,dt,.28)
     self.menu=motion.damp(self.menu,pose.menu_target(state),dt,.20)
-    local g=self.garage.blend
-    local w=math.max(self.blend,self.menu,g)
+    local w=math.max(self.blend,self.menu)
     local rig,base=bridge.showcase.rig,self.base_rig
     local function palette(key,c)
         local a=base[key];rig[key]={motion.lerp(a[1],c[1],w),motion.lerp(a[2],c[2],w),motion.lerp(a[3],c[3],w)}
@@ -47,12 +40,6 @@ function update(self,dt)
     go.set("/sky#model","menu_sky",vmath.vector4(self.menu,t,aspect,0))
     local pos,target,fov=pose.camera(t,self.blend,aspect)
     pos,target,fov=pose.menu_blend(pos,target,fov,t,self.menu,aspect)
-    garage.update(self.garage,dt,t,state,pose.garage_target(state))
-    g=self.garage.blend
-    go.set_position(vmath.vector3(0,g>.01 and 0 or -200,0),"/garage_room")
-    for id,p0 in pairs(self.stage_positions) do go.set_position(vmath.vector3(p0.x,p0.y-200*g,p0.z),"/"..id) end
-    go.set("/garage_room#model","title_stage",vmath.vector4(g,t,0,0))
-    pos,target,fov=pose.garage_blend(pos,target,fov,t,self.garage.blend,aspect)
     local p=vmath.vector3(pos[1],pos[2],pos[3])
     local view=vmath.matrix4_look_at(p,vmath.vector3(target[1],target[2],target[3]),vmath.vector3(0,1,0))
     go.set_position(p,"/camera");go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),"/camera")
@@ -69,21 +56,8 @@ function update(self,dt)
     pools[1].intensity=.65+.5*w;pools[2].intensity=.55+.6*w
     pools[3].position={-10+math.sin(t*.13)*6,13,8};pools[3].intensity=.7*w
     pools[4].position={12+math.sin(t*.19+2)*3,6,5};pools[4].intensity=.75*w
-    pools[5].intensity=.7*self.garage.blend
+    pools[5].intensity=0
     pools[6].intensity=.95*w
-    if g>.01 then
-        pools[1].position={-4,3,-3};pools[2].position={4,3,-4}
-        pools[1].radius=5;pools[2].radius=5;pools[3].radius=5;pools[4].radius=5;pools[5].radius=10;pools[6].radius=4
-        pools[1].color={.05,.64,1};pools[2].color={1,.08,.44}
-        pools[1].intensity=.8*g;pools[2].intensity=.7*g
-        pools[3].position={-2,5,2};pools[3].intensity=.55*g
-        pools[4].position={1,3,-2};pools[4].intensity=.7*g
-        pools[5].position={4,5,5};pools[5].intensity=1.4*g
-        pools[6].position={-1,3,-2};pools[6].color={.08,.76,1};pools[6].intensity=.85*g
-    else
-        pools[1].radius=20;pools[2].radius=22;pools[3].radius=26;pools[4].radius=18;pools[5].radius=15;pools[6].radius=11
-        pools[1].color={1,.46,.18};pools[2].color={.38,.34,1};pools[6].color={1,.88,.7}
-    end
     local c=vmath.vector4(.55,.1+.08*math.sin(t*2)+.05*w*math.sin(t*.9),0,.55)
     for _,id in ipairs({"stage","portal","screen","sweep_left","sweep_right"}) do go.set("/"..id.."#model","concert",c) end
     for _,id in ipairs({"stage","portal","screen","tower_left","tower_right","sweep_left","sweep_right"}) do

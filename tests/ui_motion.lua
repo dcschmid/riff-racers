@@ -131,39 +131,6 @@ for _,aspect in ipairs({16/9,16/10,4/3,21/9,32/9}) do
     end
 end
 
--- Garage pose: only GARAGE targets it, a zero blend leaves the menu/title camera untouched, and the kart centre lands in the
--- canvas column between the reward list and the detail card for every window shape (the GUI canvas fits the window width
--- when narrower than 16:9 and its height when wider, so the horizontal placement is canvas relative).
-assert(pose.garage_target({current="GARAGE"})==1 and pose.garage_target({current="MAIN_MENU"})==0 and pose.garage_target({current="TITLE"})==0)
-do
-    local p0,t0,f0=pose.camera(7,0,16/9);local p1,t1,f1=pose.garage_blend(p0,t0,f0,7,0,16/9)
-    assert(p1==p0 and t1==t0 and f1==f0,"zero garage blend returns the menu camera")
-    local centre=pose.kart_centre()
-    for _,aspect in ipairs({16/9,16/10,4/3,21/9,32/9}) do
-        for _,t in ipairs({0,13,41,88}) do
-            local gp,gt,gf=pose.garage(t,aspect)
-            local nx,ny,depth=pose.project(gp,gt,gf,aspect,centre)
-            local canvas_x=nx*math.max(1,aspect/pose.WIDE)
-            assert(depth>3 and near(canvas_x,pose.GARAGE_K,1e-6) and near(ny,pose.GARAGE_KY,1e-6),string.format("kart centre placement aspect=%.2f",aspect))
-            -- The kart, swaying through its full +-KART_SWAY, stays inside the centre column and above the caption strip.
-            local lo,hi,top,bottom=9,-9,-9,9
-            for step=-4,4 do
-                local yaw=pose.KART_YAW+step/4*pose.KART_SWAY
-                local c,s=math.cos(yaw),math.sin(yaw)
-                for _,corner in ipairs({{-.8,-1.1},{.8,-1.1},{-.8,1.2},{.8,1.2}}) do
-                    for _,y in ipairs({-.28,.9}) do
-                        local wx,wz=corner[1]*c+corner[2]*s,-corner[1]*s+corner[2]*c
-                        local px,py=pose.project(gp,gt,gf,aspect,{pose.KART[1]+wx,pose.KART[2]+y,pose.KART[3]+wz})
-                        px=px*math.max(1,aspect/pose.WIDE)
-                        lo,hi,top,bottom=math.min(lo,px),math.max(hi,px),math.max(top,py),math.min(bottom,py)
-                    end
-                end
-            end
-            assert(lo>=(436-640)/640 and hi<=(936-640)/640 and top<=.45 and bottom>=-.4,string.format("kart stays in the centre column aspect=%.2f x[%.2f,%.2f] y[%.2f,%.2f]",aspect,lo,hi,bottom,top))
-        end
-    end
-end
-
 -- Prompt wording follows the active device; with none known it depends on connected controllers.
 hash=hash or function(v) return v end
 local view=require "game.ui.common.view"

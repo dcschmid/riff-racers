@@ -17,8 +17,8 @@ def values(b,j,base,index):
     return [struct.unpack_from('<'+fmt*count,b,start+i*v.get('byteStride',size)) for i in range(a['count'])]
 
 class AnimeAssets(unittest.TestCase):
-    # COLOR_0 alpha codes: 0 emissive, .25 hair, .5 metal, .625 skin, .75 satin, 1 matte.
-    CODES=(0,.25,.5,.625,.75,1)
+    # COLOR_0 alpha codes: 0 emissive, .25 hair, .375 brake disc, .5 metal, .625 skin, .75 satin, 1 matte.
+    CODES=(0,.25,.375,.5,.625,.75,1)
 
     def test_runtime_roster_uses_lit_body_colors(self):
         catalog=json.loads((ROOT/'assets/presentation.json').read_text())

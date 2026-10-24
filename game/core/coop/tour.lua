@@ -8,7 +8,7 @@ function M.start(profile,id,difficulty,assists,humans)
     local locked={};for key,value in pairs(assists) do locked[key]=value end
     local stamp=socket and socket.gettime and math.floor(socket.gettime()*1000) or os.time()
     local run={id=id,run_id=tostring(stamp)..":"..M.serial,legs={},difficulty=difficulty,assists=locked,humans=humans,
-        p1_points=0,p2_points=0,team_points=0,riff_score=0,fans=0,rewards={},championship=championship.new(id)}
+        p1_points=0,p2_points=0,team_points=0,riff_score=0,fans=0,championship=championship.new(id)}
     profile.coop_tours.active=run;return run
 end
 function M.next(run) return M.tracks(run.id)[#run.legs+1] end
@@ -25,7 +25,6 @@ function M.apply(profile,result)
     run.legs[#run.legs+1]=leg
     run.p1_points=run.p1_points+leg.p1_points;run.p2_points=run.p2_points+leg.p2_points
     run.team_points=run.p1_points+run.p2_points;run.riff_score=run.riff_score+leg.riff_score;run.fans=run.fans+leg.fans
-    for _,reward in ipairs(result.rewards_unlocked) do run.rewards[reward.id]=true end
     run.rating="Completed"
     for _,tier in ipairs(config.tours[run.id].thresholds) do if run.team_points>=tier.points then run.rating=tier.name end end
     result.tour_summary=run

@@ -1,0 +1,17 @@
+#version 140
+// Tyre smoke: a soft, slightly lumpy puff, light grey when it is young and greyer as it ages. Premultiplied alpha, bloom mask untouched.
+in mediump vec2 var_uv;
+in mediump vec2 var_a;
+uniform fs_uniforms {
+    mediump vec4 wx_smoke_tint;   // rgb colour of young smoke, w gain
+};
+out vec4 out_fragColor;
+void main() {
+    vec2 q = var_uv * 2.0 - 1.0;
+    float r = length(q);
+    float puff = exp(-r * r * 2.5) * (1.0 - smoothstep(.55, 1.0, r));
+    puff *= .86 + .14 * sin(q.x * 3.1 + var_a.y * 5.0) * sin(q.y * 2.7 - var_a.y * 4.0);
+    vec3 col = mix(wx_smoke_tint.rgb, wx_smoke_tint.rgb * .68, var_a.y);
+    float a = puff * var_a.x * wx_smoke_tint.w;
+    out_fragColor = vec4(col * a, a);
+}

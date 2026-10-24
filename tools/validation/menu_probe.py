@@ -15,7 +15,7 @@ def key(name,down):
     xt.XTestFakeKeyEvent(display,x.XKeysymToKeycode(display,x.XStringToKeysym(name.encode())),down,0);x.XFlush(display)
 def tap(name):
     if os.environ.get('RIFF_FOCUS_INPUT')=='1':run.focus()
-    binding={'Down':'brake','Up':'throttle','Left':'left','Right':'right','Return':'start','Escape':'back','space':'drift','Page_Down':'page_down','Tab':'garage_category'}[name]
+    binding={'Down':'brake','Up':'throttle','Left':'left','Right':'right','Return':'start','Escape':'back','space':'drift','Page_Down':'page_down','Tab':'menu_tab'}[name]
     def acknowledged(prefix,start):
         deadline=time.monotonic()+5
         while time.monotonic()<deadline:
@@ -133,13 +133,13 @@ def main():
         tap('Right');tap('Return');run.wait('SHELL_STATE TRACK_SELECT')
         run.wait('SHELL_SCENE showcase');tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
         # Settings save, replay intro returns to Settings, credits are navigable.
-        tap('Down');tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE SETTINGS')
+        tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE SETTINGS')
         settings_categories('accessibility','credits','audio');tap('Left');shot('settings')
         settings_categories('controls','graphics','gameplay');tap('Down');tap('Down')
         tap('Return');run.wait('SHELL_STATE INTRO');tap('Return');run.wait('SHELL_STATE SETTINGS')
         time.sleep(.5);assert 'SHELL_STATE TITLE' not in run.log.read_text()[run.cursor:],'Replay skip fired intro_done twice'
         tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
-        for _ in range(4):tap('Down')
+        for _ in range(3):tap('Down')
         tap('Return');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/');shot('credits')
         total=int(re.search(r'SHELL_CREDITS 1/(\d+)',run.log.read_text()).group(1))
         tap('Right');shot('credits-art')

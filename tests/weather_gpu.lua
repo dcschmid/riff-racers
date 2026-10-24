@@ -367,7 +367,7 @@ do
     check(state.written==0 and state.col[2]==0,"a restart empties the ring")
     k=kart(0,0,24)
     drive(k,weather({wet=.7,rain=.6}),8)
-    check(state.written>=12 and state.col[1]==1,"a wet road: the water pushed aside, from both rear wheels")
+    check(state.written>=12 and state.col[1]==1,"a wet road: the water pushed aside, from both rear wheels (and nothing from the front pair)")
     marks.reset(state)
     k=kart(0,0,24)
     drive(k,weather({snowy=.7,snow=.3}),8)
@@ -382,9 +382,9 @@ do
     for _=1,6 do session.karts[2].z=session.karts[2].z+1.2;session.karts[1].z=session.karts[1].z+1.2;marks.step(state,session,10) end
     local near_only=state.written
     check(near_only>=6,"the followed kart marks")
-    check(not state.trails[2*2+1].on and not state.trails[2*2].on,"a kart far from every human does not")
+    check(not state.trails[2*4+3].on and not state.trails[2*4+4].on,"a kart far from every human does not")
     -- a kart that stops marking ends its ribbon, and a jump starts a new one
-    local trail=state.trails[1*2+1]
+    local trail=state.trails[1*4+4]
     check(trail.on,"the ribbon is running")
     session.karts[1].grounded=false
     marks.step(state,session,10)
@@ -395,6 +395,31 @@ do
     session.karts[1].z=session.karts[1].z+1.2
     marks.step(state,session,10)
     check(state.written>=before and trail.s<5,"and it starts again where the kart lands, with no ribbon across the gap")
+    -- locked wheels leave a black skid on a dry road: all four wheels of a hard brake, the rear pair of a hand brake, none below the lock threshold
+    marks.reset(state)
+    local locked=kart(0,0,24)
+    local lock_session=drive(locked,weather({wet=0}),8)
+    lock_session.tyres={{lock_front=1,lock_rear=1,front_x=.655,rear_x=.625,front_z=.698,rear_z=-.979}}
+    local base=state.written
+    for _=1,8 do locked.z=locked.z+1.1;marks.step(state,lock_session,10) end
+    check(state.written-base>=24 and state.written-base<=32,"a hard brake skids with all four wheels ("..(state.written-base)..")")
+    check(state.trails[1*4+1].on and state.trails[1*4+2].on and state.trails[1*4+3].on and state.trails[1*4+4].on,"front and rear ribbons run")
+    check(state.col[1]==0 and state.col[2]>.7,"a skid is dark rubber, close to full strength")
+    local front_left,rear_left=state.trails[1*4+1],state.trails[1*4+3]
+    check(front_left.z>rear_left.z+1.5 and front_left.x~=rear_left.x,"the front ribbons lie ahead of the rear ones, at the real wheel positions")
+    lock_session.tyres[1].lock_front=0;lock_session.tyres[1].lock_rear=1
+    locked.z=locked.z+1.1;marks.step(state,lock_session,10)
+    check(not state.trails[1*4+1].on and not state.trails[1*4+2].on and state.trails[1*4+3].on and state.trails[1*4+4].on,"a hand brake skids with the rear pair only")
+    lock_session.tyres[1].lock_rear=.4
+    locked.z=locked.z+1.1;marks.step(state,lock_session,10)
+    check(not state.trails[1*4+3].on and not state.trails[1*4+4].on,"a wheel that is barely locked marks nothing")
+    marks.reset(state)
+    local rain=kart(0,0,24)
+    local rain_session=session_of({rain},weather({wet=.7,rain=.6}))
+    rain_session.tyres={{lock_front=1,lock_rear=1,front_x=.655,rear_x=.625,front_z=.698,rear_z=-.979}}
+    for _=1,8 do rain.z=rain.z+1.1;marks.step(state,rain_session,10) end
+    check(state.col[1]==1 and not state.trails[1*4+1].on and not state.trails[1*4+2].on,"on a wet road there are no black skids, only the rear water tracks")
+    marks.reset(state)
     -- the ring is bounded: a very long race overwrites the oldest segments
     marks.reset(state)
     local runner=session_of({kart(0,0,24)},weather({snowy=.8}))

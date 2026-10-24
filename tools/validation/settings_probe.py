@@ -25,7 +25,7 @@ def switch(run,name):
 def enter(run):
     run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(.7)
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-    for _ in range(3):press(run,'Down')
+    for _ in range(2):press(run,'Down')
     press(run,'Return');run.wait('SHELL_STATE SETTINGS');time.sleep(.5)
 def shot(name):time.sleep(.35);capture(OUT,name)
 def check(run):

@@ -4,7 +4,6 @@
 local definitions=require "game.core.racers.definitions"
 local roster=require "game.core.racers.roster"
 local participants=require "game.core.race.participants"
-local garage=require "game.core.progression.garage"
 local profile=require "game.core.progression.profile"
 local quality=require "game.core.ai.quality"
 local difficulty=require "game.core.race.difficulty"
@@ -74,7 +73,9 @@ local unseeded=participants.entries(12)
 local names={};for i,e in ipairs(unseeded) do names[i]=e.display_name end
 check(table.concat(names,",")=="Mika Blaze,Kira Pulse,Tex Rivers,Nia Solara,Rhythm Kaur,Zoe Volt,Jax Monroe,Luca Moretti,Leo Cruz,Sage Chen,Valen Koa,Imani Reed","names and order of an unshuffled field")
 local pair={};for _,e in ipairs(data.race_entries) do pair[e.driver]=e.kart end
-for _,e in ipairs(unseeded) do check(e.kart==pair[e.driver] and data.karts[e.kart]~=nil,"karts follow the calibrated pairing") end
+-- A driver with a finished kart of their own (`kart_asset`, Mika Blaze's Hard Rock Kart) races it; everyone else follows the pairing.
+for _,e in ipairs(unseeded) do check(e.kart==(data.drivers[e.driver].kart_asset or pair[e.driver]) and data.karts[e.kart]~=nil,"karts follow the calibrated pairing or the driver's own kart") end
+check(data.drivers.mika_blaze.kart_asset=="hard_rock_kart" and unseeded[1].kart=="hard_rock_kart","Mika Blaze races the Hard Rock Kart in the AI field")
 for seed=1,25 do check(sorted(field(participants.entries(12,nil,seed)))==OFFICIAL_SET,"every seed fields all twelve") end
 
 -- Whoever the player picks races once, in slot 1, and leaves the AI pool.
@@ -97,7 +98,8 @@ local small=participants.entries(5,{{driver_id="leo_cruz"}},731)
 check(#small==5 and small[1].driver=="leo_cruz",small[1].driver)
 field(small)
 local starters=participants.entries(5)
-for i,e in ipairs(starters) do check(e.driver==data.entries[i].driver and e.kart==data.entries[i].kart,"fixture grid is the starter entries") end
+-- The starter entries keep the calibrated pairing; a driver with a kart of their own (`kart_asset`) races that kart instead.
+for i,e in ipairs(starters) do check(e.driver==data.entries[i].driver and e.kart==(data.drivers[e.driver].kart_asset or data.entries[i].kart),"fixture grid is the starter entries") end
 local seven=participants.entries(7,{{driver_id="mika_blaze"}},9)
 field(seven);check(#seven==7,"capped grid")
 -- An unavailable driver is out of the field; the roster cannot be over-subscribed.
@@ -136,12 +138,11 @@ for i,id in ipairs(ids) do check(triggers.name_of(hud,i)==OFFICIAL[i][2]:upper()
 
 -- Old saves: retired placeholder ids are ignored, everything official is unlocked from the start.
 local legacy=profile.sanitize({equipped={driver="kira_volt"},unlocks={driver={kira_volt=true,driver_01=true}}})
-check(garage.selected(legacy).driver=="mika_blaze","an old equipped driver falls back to the default driver")
+check(legacy.equipped==nil,"the removed Garage loadout of an old save is dropped")
 for _,id in ipairs(ids) do check(legacy.unlocks.driver[id]==true,id.." is unlocked") end
-check(garage.selected(profile.sanitize({equipped={driver="zoe_volt"}})).driver=="zoe_volt","an official choice survives")
-local list=garage.roster("driver")
-check(#list==12,"the Garage lists twelve drivers")
-for slot,d in ipairs(list) do check(d.id==ids[slot],"Garage order is roster order") end
+-- Solo has no selection screen: the player is the first starter driver on that driver's own kart.
+local player=roster.default_player()
+check(player.driver=="mika_blaze" and player.kart=="hard_rock_kart" and data.karts[player.kart]~=nil,"the default player is Mika Blaze on the Hard Rock Kart")
 
 print(string.format("ROSTER PASS: %d assertions: twelve official drivers, stable ids and slots, placeholders, unique fields, AI control and save fallbacks",checks))
 return checks

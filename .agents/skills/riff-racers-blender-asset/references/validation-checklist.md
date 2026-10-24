@@ -26,7 +26,7 @@ Target: Defold 1.14.0. A structural pass does not replace visual/reference revie
 - [ ] No real-world protected logos.
 - [ ] Emissive details are restrained.
 - [ ] Materials survive GLB export.
-- [ ] COLOR_0 response survives round-trip: 0 emissive / .25 hair / .5 metal / .625 skin / .75 satin / 1 matte; GLB stays OPAQUE.
+- [ ] COLOR_0 response survives round-trip: 0 emissive / .25 hair / .375 brake disc (wheels) / .5 metal / .625 skin / .75 satin / 1 matte; GLB stays OPAQUE.
 
 ## Track modules
 - [ ] Road width matches project convention.

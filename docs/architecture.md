@@ -28,8 +28,7 @@ loaded only when a player starts a race. Intro has no 3D dependency; Title uses 
 bounded model-only stage showcase. Renderer scene selection is an additive
 `active_camera` message for the showcase and `race_views` for Solo/co-op; shaders remain intact.
 
-The [Backstage Garage](garage.md) extends that showcase with a separate workshop,
-model-only roster factories, transient previews and per-kart cosmetic loadouts.
+The Backstage Garage that once extended that showcase with a separate workshop was removed (see ui-architecture.md, "Garage (removed)").
 Its centralized catalog reuses progression and campaign rules. Selected Solo
 driver/kart IDs feed the existing race participants; cosmetics never change handling.
 
@@ -266,7 +265,7 @@ for historical measurements, evidence and guarded restoration.
 
 The [2026-10-05 roster pass](roster-art-pass.md) extends those shared builders to
 all five drivers/karts and trackside figures. Main kart panels reserve surface
-code .75 for Garage repainting; fixed cockpit and trim retain matte/metal codes.
+code .75 for satin paint; fixed cockpit and trim retain matte/metal codes.
 Approved Blender geometry revision 6 is exported without procedural regeneration.
 Development-only `game/main/roster_review.lua` selects arbitrary assemblies and
 the two-camera review fixture through `build_info.dev_config`.
@@ -283,7 +282,7 @@ Mika Blaze, Riff Runner and Metal samples establish the new benchmark; earlier
 pass sections above and `anime-realism-pass.md` record historical implementation.
 
 The existing opaque palette shader remains useful: response codes are 0 emissive,
-.25 hair, .5 metal, .625 skin, .75 satin/repaintable paint, 1 matte. Smooth authored
+.25 hair, .375 brake disc (glows with the wheel's heat), .5 metal, .625 skin, .75 satin/repaintable paint, 1 matte. Smooth authored
 normals, selected hard edges, intentional polygonal forms and useful bevels coexist.
 This migration does not change gameplay, track JSON/collision or material programs.
 
@@ -312,7 +311,7 @@ The race runtime accepts optional difficulty/assists/seed options and resolves a
 
 Scoring subscribes to the existing event bus and validates the race manager's progress interval. `core/scoring` owns score/style/claims; `core/results` builds standings, bonuses and rating data; `core/progression` owns profile/challenges/rewards/records. Player telemetry freezes in the finish step. `app/results_flow` waits for field classification, commits once, then the persistent shell GUI presents standings/performance/rewards/actions. `app/result.snapshot` preserves its legacy API and accepts a profile for the complete result.
 
-Editable JSON is under `game/content/foundation`; generated Lua is included in the existing shell data generator. `./tools/assets data` refreshes it and `./tools/validate` validates cross references. One version-4 profile backs preferences, Solo and co-op progression, with total-time records separated by race lap count. See scoring.md, results.md, difficulty.md, ai-difficulty.md, progression.md, rewards.md and challenges.md for module contracts. The pure championship adapter supplies the co-op tour points.
+Editable JSON is under `game/content/foundation`; generated Lua is included in the existing shell data generator. `./tools/assets data` refreshes it and `./tools/validate` validates cross references. One version-4 profile backs preferences, Solo and co-op progression, with total-time records separated by race lap count. See scoring.md, results.md, difficulty.md, ai-difficulty.md, progression.md and challenges.md for module contracts. The pure championship adapter supplies the co-op tour points.
 
 ### Local co-op
 

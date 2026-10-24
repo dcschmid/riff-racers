@@ -53,7 +53,7 @@ function M.result(session,launch,profile,individual)
     local base=progression.completion+placement*progression.placement_weight+riff*progression.riff_weight+r.bonus_score*progression.bonus_weight
     r.progression_earned=math.floor(base*difficulty.get(r.difficulty).reward_multiplier)
     for _,c in ipairs(r.challenges_completed) do r.progression_earned=r.progression_earned+((c.reward or {}).fans or 0) end
-    r.rewards_unlocked={};return r
+    return r
 end
 function M.records(profile,r)
     for number,p in ipairs(r.players) do

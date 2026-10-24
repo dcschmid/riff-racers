@@ -80,6 +80,31 @@ local function in_pit_lane(session,metres)
     print(string.format("REVIEW_PIT s=%s x=%.1f z=%.1f yaw=%.2f",metres,x,z,yaw))
     return true
 end
+-- Scripted pedals for art review (racing.review_input="throttle:0-60,brake:6-7.5,drift:9-12,left:9-12", race seconds): holds the named inputs over their
+-- window on top of the player's own, so a hard stop, a hand brake drift or a turn can be filmed on a real track without a hand on the keys. Never used in normal play.
+local function parse_input(spec)
+    local windows={}
+    for name,from,to in spec:gmatch("(%a+):([%d%.]+)%-([%d%.]+)") do windows[#windows+1]={name=name,from=tonumber(from),to=tonumber(to)} end
+    return windows
+end
+function M.controls(session,controls)
+    local spec=session.review_input
+    if spec==nil then
+        spec=parse_input(require("game.core.build_info").dev_config("racing.review_input",""))
+        session.review_input=spec
+    end
+    local t=session.race.elapsed
+    for _,w in ipairs(spec) do
+        if session.race.phase=="racing" and t>=w.from and t<w.to then
+            if w.name=="throttle" then controls.throttle=1
+            elseif w.name=="brake" then controls.brake=1
+            elseif w.name=="drift" then controls.drift=true
+            elseif w.name=="left" then controls.steer=1
+            elseif w.name=="right" then controls.steer=-1 end
+        end
+    end
+    return controls
+end
 function M.apply(session)
     -- Review aid: racing.physics_debug=1 draws every collision shape (the engine's own debug draw, rendered by the world pass); development builds only.
     if require("game.core.build_info").dev_config("racing.physics_debug","0")=="1" then msg.post("@system:","toggle_physics_debug") end

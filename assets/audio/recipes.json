@@ -1417,5 +1417,46 @@
     "seed": 65,
     "noise_low": 600,
     "noise_high": 6200
+  },
+  {
+    "output": "assets/audio/processed/kart/tyres/skid_loop.wav",
+    "synth": "skid",
+    "kind": "squeal",
+    "duration": 1.6,
+    "base": 1180.0,
+    "wobble": 0.05,
+    "slip": 31,
+    "noise": 0.5,
+    "noise_low": 1100,
+    "noise_high": 6500,
+    "seed": 11,
+    "peak_db": -12,
+    "loop": true,
+    "layers": []
+  },
+  {
+    "output": "assets/audio/processed/kart/tyres/disc_sizzle.wav",
+    "synth": "skid",
+    "kind": "sizzle",
+    "duration": 2.0,
+    "hiss": 0.25,
+    "ticks": 38,
+    "tick_level": 0.6,
+    "seed": 13,
+    "peak_db": -17,
+    "loop": true,
+    "layers": []
+  },
+  {
+    "output": "assets/audio/processed/kart/tyres/lockup.wav",
+    "synth": "skid",
+    "kind": "chirp",
+    "duration": 0.3,
+    "base": 1900.0,
+    "fall": 0.62,
+    "seed": 17,
+    "peak_db": -12,
+    "loop": false,
+    "layers": []
   }
 ]

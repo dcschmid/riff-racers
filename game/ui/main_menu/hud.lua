@@ -32,7 +32,6 @@ function M.build(self,state)
     gui.set_font(sub,"display");gui.set_scale(sub,vmath.vector3(14/56,14/56,1))
     self.fans=view.text(self,640,314,state.settings.fans.." FANS",25,hud.cyan,true)
     gui.set_font(self.fans,"display");gui.set_scale(self.fans,vmath.vector3(25/56,25/56,1))
-    self.profile=view.text(self,640,291,require("game.ui.garage.model").profile_line(state.settings),12,{.6,.66,.8,1},true)
     self.into=nil
     self.help_group=view.group(self);self.into=self.help_group
     self.help=widgets.help(self,640,360)
@@ -54,9 +53,6 @@ function M.layout(self)
     hud.place(self.tagline,l.left,l.tagline_y)
     hud.place(self.theme,l.theme_x,l.theme_y)
     hud.place(self.help_group,l.left,l.bottom)
-    local max_w=470
-    local s=math.min(1,max_w/view.text_width(self.profile,12/22))
-    gui.set_scale(self.profile,vmath.vector3(12/22*s,12/22*s,1))
 end
 function M.update(self,leave)
     local T,l=self.time,self.layout

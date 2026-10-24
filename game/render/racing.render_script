@@ -9,6 +9,7 @@ local pipeline=require "game.render.pipeline"
 local look=require "game.render.look"
 local weather_look=require "game.render.weather_look"
 local weather_fx=require "game.render.weather_fx"
+local tyre_smoke=require "game.render.tyre_smoke"
 local marks_pass=require "game.render.marks_pass"
 local shadow=require "game.render.shadow"
 local bridge=require "game.core.session"
@@ -29,6 +30,7 @@ function init(self)
     self.wx_snow=render.predicate({"wx_snow"})
     self.wx_spray=render.predicate({"wx_spray"})
     self.wx_burst=render.predicate({"wx_burst"})
+    self.wx_smoke=render.predicate({"wx_smoke"})
     self.wx_marks=render.predicate({"wx_marks"})
     self.fx_constants=render.constant_buffer()
     self.fx_smoke_constants=render.constant_buffer()
@@ -52,6 +54,7 @@ function init(self)
     self.views[1].draw_options={constants=self.constants}
     self.weather_look=weather_look.new()        -- weather as shader constants, shared by every view (see weather_look.lua)
     self.weather_fx=weather_fx.new()            -- rain and snow as GPU volumes (see weather_fx.lua)
+    self.tyre_smoke=tyre_smoke.new()            -- the smoke of locked wheels, a GPU field like the wheel spray (see tyre_smoke.lua)
     self.marks=marks_pass.new()                 -- the road-marks map (tyre marks, see marks_pass.lua)
     self.pipe=pipeline.new()
     self.no_shadow=sys.get_config_string("racing.r2_disable","")=="shadow"
@@ -127,6 +130,7 @@ function update(self,dt)
     if not self.no_shadow then shadows=shadow.draw(self,q,session,split) end
     marks_pass.draw(self,session,split,self.weather_fx.time)
     weather_fx.sample(self.weather_fx,session,dt)
+    tyre_smoke.sample(self.tyre_smoke,session,dt)
     weather_look.sample(self.weather_look,session,self.weather_fx.time)
     world_constants(self,q,self.pipe.hdr_active,self.pipe.bloom_active or 0,source,shadows)
     if staged then pipeline.begin_scene(self.pipe) end

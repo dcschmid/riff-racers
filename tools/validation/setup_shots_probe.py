@@ -71,7 +71,7 @@ def assists(run,wait,shot,key):
 
 def settings(run,wait,shot,key):
     key('Escape');wait('SHELL_STATE MAIN_MENU')      # the boot stage is the world card: Escape leaves for the main menu
-    for _ in range(3):key('Down')
+    for _ in range(2):key('Down')
     key('Return');wait('SHELL_STATE SETTINGS')
     for category in ('controls','graphics','gameplay'):
         key('Tab');wait('SHELL_SETTINGS '+category);time.sleep(.3)

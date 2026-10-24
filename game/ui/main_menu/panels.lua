@@ -6,12 +6,11 @@ local hud=require "game.ui.title.hud"
 local surface=require "game.ui.main_menu.surface"
 local layout=require "game.ui.main_menu.layout"
 local M={}
-local ITEMS={{"SOLO","play"},{"CO-OP","coop_lobby"},{"GARAGE","garage"},{"SETTINGS","settings"},{"CREDITS","credits"},{"QUIT","quit"}}
+local ITEMS={{"SOLO","play"},{"CO-OP","coop_lobby"},{"SETTINGS","settings"},{"CREDITS","credits"},{"QUIT","quit"}}
 local WHITE={1,1,1,1}
 function M.build(self,state)
     surface.ensure();self.rows={};self.animated=true
     local l=self.layout
-    local unseen=#require("game.core.progression.rewards").unseen(state.settings)
     for i,item in ipairs(ITEMS) do
         local g=view.group(self);self.into=g
         local row={group=g,k=i==self.focus and 1 or 0}
@@ -26,10 +25,6 @@ function M.build(self,state)
         row.sweep=glow.node(self,"beam",640+l.panel_w*.6,360,28,layout.PANEL_H-8,{.05,.85,1,0},true)
         gui.set_rotation(row.sweep,vmath.vector3(0,0,-23));gui.move_below(row.sweep,b.label)
         row.slash=view.box(self,640+l.panel_w+9,360,3,30,{1,.06,.65,0});gui.set_rotation(row.slash,vmath.vector3(0,0,-28))
-        if i==3 and unseen>0 then
-            row.badge=view.text(self,640+l.panel_w-44,360,"NEW",13,hud.cyan,true)
-            gui.set_outline(row.badge,vmath.vector4(0,0,0,0))
-        end
         self.rows[i]=row
     end
     self.into=nil

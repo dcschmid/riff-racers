@@ -2,6 +2,7 @@ local definitions=require "game.core.racers.definitions"
 local driver_motion=require "game.core.racers.driver_motion"
 local events=require "game.core.audio.events"
 local build=require "game.core.build_info"
+local tyres=require "game.core.racers.tyres"
 local M={}
 local function model(id) return msg.url(nil,id,"model") end
 -- Animated drivers (`animated` in racers.json) play their baked clips; `driver_motion` decides when a clip (re)starts.
@@ -17,23 +18,63 @@ local function listen(state,session)
     events.on(session.bus,"wall_contact",function(data)
         local m=motion(data);if m then driver_motion.wall_contact(m,data.impact_speed) end
     end)
+    -- The hand brake is the drift button: a driver with the optional lever clip pulls the lever as the drift starts.
+    events.on(session.bus,"drift_start",function(data)
+        local m=motion(data);if m then driver_motion.handbrake(m) end
+    end)
     events.on(session.bus,"significant_collision",function(data)
-        local m=motion(data);if m then driver_motion.kart_collision(m,data.severity) end
+        local m=motion(data)
+        if not m then return end
+        -- The other kart's side lets an optional impact clip lean away from it; the bump logic itself decides who was rammed (severity against closing speed).
+        local side=data.kind=="kart" and data.other_id and driver_motion.side_of(session.karts[data.driver_id],session.karts[data.other_id]) or nil
+        driver_motion.kart_collision(m,data.severity,side)
+        driver_motion.rival_bump(m,data,side)
     end)
 end
-local function animate(visual,race_driver,kart,dt,phase)
+local function animate(visual,race_driver,kart,dt,phase,field)
     local clip,restart
     if visual.review_clip then
         clip,restart=driver_motion.present(visual.motion,visual.review_clip)
     elseif race_driver and race_driver.finished then
-        clip,restart=driver_motion.present(visual.motion,driver_motion.result_clip(race_driver.position))
+        clip,restart=driver_motion.present_result(visual.motion,dt,driver_motion.result_clip(race_driver.position,nil,visual.motion.extra_clips,field))
     else
         clip,restart=driver_motion.step(visual.motion,dt,kart.speed or 0,kart.visual_steer or 0,
             {phase=phase,grounded=kart.grounded,boosted=(kart.boost_time or 0)>0,drifting=kart.drifting})
     end
     if restart then play(visual.driver,clip,visual.review_loop) end
 end
-function M.new(fog,entries,appearance,human_count)
+-- Cosmetic weight transfer: the body squats under acceleration and dives under braking. The pitch is smoothed from the speed change and only ever
+-- added to the controller's own slope pitch by the caller (`M.pitch`), so the physics and the chase camera never see it. Airborne karts level out.
+M.PITCH_GAIN,M.PITCH_LIMIT,M.PITCH_RESPONSE,M.ACCEL_RESPONSE=.05,12,10,8   -- radians at the limit, m/s^2 at the limit, 1/s, 1/s
+local function weight_transfer(visual,k,dt)
+    local last=visual.last_speed or k.speed
+    visual.last_speed=k.speed
+    local accel=dt>0 and (k.speed-last)/dt or 0
+    visual.accel=(visual.accel or 0)+(accel-(visual.accel or 0))*math.min(1,dt*M.ACCEL_RESPONSE)
+    -- Defold turns the nose down for a positive rotation about X, so acceleration (nose up) is negative.
+    local target=k.grounded and -math.max(-1,math.min(1,visual.accel/M.PITCH_LIMIT))*M.PITCH_GAIN or 0
+    visual.pitch=(visual.pitch or 0)+(target-(visual.pitch or 0))*math.min(1,dt*M.PITCH_RESPONSE)
+end
+function M.pitch(state,i)
+    local visual=state.entries[i]
+    return visual and visual.pitch or 0
+end
+-- Glowing brake discs: the `heat` constant of the wheel models (lowpoly.fp). One value per axle, written only when it changes (and once more when it drops to zero).
+local function glow_discs(visual)
+    local t=visual.tyres
+    for axle=1,2 do
+        local value=tyres.glow(axle==1 and t.heat_front or t.heat_rear)
+        local last=visual.glow[axle]
+        if math.abs(value-last)>=.01 or (value==0 and last~=0) then
+            visual.glow[axle]=value
+            visual.heat_vector.x=value
+            for j,id in ipairs(visual.wheels) do
+                if (j<=2 and 1 or 2)==axle then go.set(model(id),"heat",visual.heat_vector) end
+            end
+        end
+    end
+end
+function M.new(fog,entries,human_count)
     local state={objects={},entries={},spin={}}
     local review_clip=build.dev_config("racing.review_clip","")
     local review_loop=build.dev_config("racing.review_loop","")=="1"
@@ -45,9 +86,6 @@ function M.new(fog,entries,appearance,human_count)
     for i,entry in ipairs(entries or definitions.data.entries) do
         local driver,kart=definitions.resolve(entry)
         local root=factory.create(kart.factory,vmath.vector3(),nil,{driver_id=i})
-        if i<=(human_count or 1) and appearance and appearance.color then
-            local c=appearance.color;go.set(model(root),"paint",vmath.vector4(c[1],c[2],c[3],1))
-        end
         local body=factory.create(driver.factory)
         go.set_parent(body,root,false)
         local seat=kart.seat
@@ -55,16 +93,40 @@ function M.new(fog,entries,appearance,human_count)
         go.set(model(root),"fog_color",fog); go.set(model(body),"fog_color",fog)
         local wheels={}
         -- A hero kart may bring its own wheel model and radius; every other kart keeps the shared wheel.
+        -- A kart with smaller front tyres also names `front_wheel_factory` / `front_wheel_radius` (wheels 1-2 are the front pair).
         local wheel_factory=kart.wheel_factory or definitions.data.wheel_factory
         for j,p in ipairs(kart.wheels) do
-            local wheel=factory.create(wheel_factory)
+            local wheel=factory.create(j<=2 and kart.front_wheel_factory or wheel_factory)
             go.set_parent(wheel,root,false)
             go.set_position(vmath.vector3(p[1],p[2]-.28,p[3]),wheel)
             go.set(model(wheel),"fog_color",fog)
-            if i<=(human_count or 1) and appearance and appearance.wheel_style then local c=appearance.wheel_style;go.set(model(wheel),"wheel_finish",vmath.vector4(c[1],c[2],c[3],1)) end
             wheels[j]=wheel
         end
-        state.objects[i]=root; state.entries[i]={driver=body,wheels=wheels,radius=kart.wheel_radius or .33,motion=driver.animated and driver_motion.new(driver.motion_clips) or nil}; state.spin[i]=0
+        -- Optional turning steering wheel: its own model on a pivot tilted about X; it turns about its local Y axis.
+        local steering
+        if kart.steering_wheel then
+            local s=kart.steering_wheel
+            local id=factory.create(s.factory)
+            go.set_parent(id,root,false)
+            go.set_position(vmath.vector3(s.position[1],s.position[2]-.28,s.position[3]),id)
+            go.set(model(id),"fog_color",fog)
+            steering={id=id,tilt=vmath.quat_rotation_x(math.rad(s.tilt or 0)),max=math.rad(s.max_angle or 45)}
+            go.set_rotation(steering.tilt,id)
+        end
+        -- Optional hand brake lever: its own model with the origin on the hinge, swung about X while the driver's pull clip plays.
+        -- `curve` holds the lever angle in degrees per frame of that clip (sampled from the Blender action at `fps`).
+        local lever
+        if kart.handbrake_lever then
+            local l=kart.handbrake_lever
+            local id=factory.create(l.factory)
+            go.set_parent(id,root,false)
+            go.set_position(vmath.vector3(l.position[1],l.position[2]-.28,l.position[3]),id)
+            go.set(model(id),"fog_color",fog)
+            lever={id=id,curve=l.curve,fps=l.fps or 30,time=0}
+        end
+        local radius=kart.wheel_radius or .33
+        state.objects[i]=root; state.entries[i]={driver=body,wheels=wheels,radius=radius,front_radius=kart.front_wheel_radius or radius,steering=steering,lever=lever,tyres=tyres.new(kart.wheels),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
+            motion=driver.animated and driver_motion.new(driver.motion_clips) or nil}; state.spin[i]=0
         if i==1 and review_clip~="" then
             state.entries[i].review_clip=review_clip
             state.entries[i].review_loop=review_loop
@@ -75,6 +137,10 @@ end
 function M.reset(state)
     for i in ipairs(state.spin) do state.spin[i]=0 end
     for _,visual in ipairs(state.entries) do
+        visual.front_spin=0
+        visual.pitch,visual.accel,visual.last_speed=0,0,nil
+        tyres.reset(visual.tyres);glow_discs(visual)
+        if visual.lever then visual.lever.time=0;go.set_rotation(vmath.quat_rotation_x(0),visual.lever.id) end
         if visual.motion then visual.motion=driver_motion.new(visual.motion.extra_clips);play(visual.driver,driver_motion.CLIP.idle) end
     end
 end
@@ -89,14 +155,37 @@ function M.step(state,session,dt)
     end
     if paused then return end
     listen(state,session)
+    local dry=tyres.dry(session)
+    session.tyres=session.tyres or {}
     for i,k in ipairs(session.karts) do
         local visual=state.entries[i]
-        state.spin[i]=(state.spin[i]+k.speed/visual.radius*dt)%(2*math.pi)
+        -- Locked wheels stand still while the kart slides on; the tyre smoke (render/tyre_smoke.lua) and the discs' glow follow the same state.
+        tyres.step(visual.tyres,k,dt,dry);glow_discs(visual)
+        session.tyres[i]=visual.tyres
+        state.spin[i]=(state.spin[i]+k.speed/visual.radius*dt*(1-visual.tyres.lock_rear))%(2*math.pi)
+        weight_transfer(visual,k,dt)
         go.set_rotation(vmath.quat_rotation_z(-(k.roll or 0)*.35),visual.driver)
-        if visual.motion then animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase) end
+        if visual.motion then animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts) end
+        -- Front tyres with a smaller radius turn faster for the same ground speed (own accumulator: no jump at the wrap).
+        visual.front_spin=((visual.front_spin or 0)+k.speed/visual.front_radius*dt*(1-visual.tyres.lock_front))%(2*math.pi)
+        local front_spin=visual.front_spin
         for j,id in ipairs(visual.wheels) do
             local steer=j<=2 and (k.visual_steer or 0)*.32 or 0
-            go.set_rotation(vmath.quat_rotation_y(steer)*vmath.quat_rotation_x(state.spin[i]),id)
+            go.set_rotation(vmath.quat_rotation_y(steer)*vmath.quat_rotation_x(j<=2 and front_spin or state.spin[i]),id)
+        end
+        if visual.steering then
+            -- visual_steer > 0 is a left turn: the rim turns counter-clockwise as seen by the driver (+ about the column axis).
+            go.set_rotation(visual.steering.tilt*vmath.quat_rotation_y((k.visual_steer or 0)*visual.steering.max),visual.steering.id)
+        end
+        if visual.lever then
+            -- The lever follows the pull clip from the frame it starts; at rest (and after the clip) it stands upright.
+            local l=visual.lever
+            local pulling=visual.motion and visual.motion.clip~=nil and visual.motion.clip==visual.motion.extra_clips.handbrake
+            l.time=pulling and l.time+dt or 0
+            -- the review loop (racing.review_loop) repeats the clip: the lever repeats with it
+            if pulling and visual.review_loop then l.time=l.time%driver_motion.DURATION[visual.motion.clip] end
+            local angle=pulling and l.curve[math.min(math.floor(l.time*l.fps)+1,#l.curve)] or 0
+            go.set_rotation(vmath.quat_rotation_x(math.rad(angle)),l.id)
         end
         local boosted=(k.boost_time or 0)>0
         go.set(model(state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))

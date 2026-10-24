@@ -19,7 +19,7 @@ live Blender MCP modeling and iterative correction; target is Defold 1.14.0.
 6. Keep the pack's original license text alongside the readable `ASSETS.md` index.
 7. Match the pipeline contract: metre scale, Y-up/+Z forward in GLB, ground-level origin,
    sane authored normals, named `Surface` material and authored palette `COLOR_0`.
-   Vertex alpha is opaque surface data: 0 emissive, .25 hair, .5 metal, .625 skin,
+   Vertex alpha is opaque surface data: 0 emissive, .25 hair, .375 brake disc, .5 metal, .625 skin,
    .75 satin/paint, 1 matte;
    never enable material transparency on this binding. Existing 0/1 assets remain
    compatible. New materials/textures require explicit runtime bindings; do not

@@ -64,6 +64,11 @@ and the `#pulse` component (group `music`) for Music while a race is paused (men
 Ambience has no menu sound, so its row says "Heard during races" and a change only answers with the navigate click. Master scaling every group through Defold's master group is
 documented above, not verified by a unit test (`tests/audio.lua` stubs the mixer).
 
+Tyre sounds (`game/core/audio/tyres.lua`, from the cosmetic tyre state of `core/racers/tyres.lua`, see `docs/tyre-smoke-and-brakes.md`): `tyre_skid` (the squeal of locked wheels, loop,
+priority 64, four voices: the human kart or karts and the two nearest opponents within 34 m), `tyre_lockup` (a chirp when a wheel locks, one-shot, priority 58) and `disc_sizzle`
+(glowing brake discs, loop, priority 48, human karts only). All three are original synthesized sounds (`tools/audio_pipeline/skid.py`, CC0-1.0, no recorded source);
+the debug line (`racing.audio_debug=1`) prints `tyre_loops`.
+
 Managed limits are 33 global, 20 SFX, 8 ambience, 2 UI and 3 music voices (two
 audible fade voices and one suspended menu voice).
 Native capacity is 48 playing instances and 192 components per collection; these

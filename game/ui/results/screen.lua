@@ -29,7 +29,7 @@ local function rows(self)
 end
 function M.enter(self)
     local r=state.result
-    -- Solo: the three staged pages (RESULTS, PERFORMANCE & REWARDS, WHAT'S NEXT) replace the old page chain.
+    -- Solo: the three staged pages (RESULTS, PERFORMANCE, WHAT'S NEXT) replace the old page chain.
     -- Co-op, and the live standings waiting room, keep the original pages below.
     if r and r.mode~="coop" and staged.is_page(state.result_page) then return staged.enter(self) end
     self.reveals={};self.reveal_time=0;self.fast=false;self.offset=0
@@ -38,7 +38,7 @@ function M.enter(self)
     local track=require("game.content.catalog").track(state.launch.track_id)
     local difficulty=require("game.core.race.difficulty").get(r and r.difficulty or bridge.current.difficulty.id)
     view.header(self,string.upper(track.name).." / "..string.upper(difficulty.name),
-        state.result_page=="standings" and "RACE RESULTS" or state.result_page=="performance" and "YOUR PERFORMANCE" or state.result_page=="rewards" and "CHALLENGES + REWARDS" or "YOUR NEXT SET")
+        state.result_page=="standings" and "RACE RESULTS" or state.result_page=="performance" and "YOUR PERFORMANCE" or state.result_page=="rewards" and "CHALLENGES" or "YOUR NEXT SET")
     if state.result_page=="standings" then
         for _,col in ipairs({{80,"POS"},{155,"DRIVER"},{495,"KART"},{850,"TIME"},{1040,"BEST LAP"}}) do view.text(self,col[1],524,col[2],18,view.accent) end
         self.rows={}
@@ -59,12 +59,6 @@ function M.enter(self)
         for i,c in ipairs(r.challenges_completed) do
             reveal(self,view.text(self,70,470-(i-1)*57,string.upper(c.name).."   +"..((c.reward or {}).fans or 0).." FANS",24),i*.15)
             reveal(self,view.text(self,70,448-(i-1)*57,c.description,18,view.muted),i*.15)
-        end
-        view.text(self,740,510,"NEW REWARDS",20,gold)
-        if #r.rewards_unlocked==0 then view.text(self,740,452,"Your next unlock awaits.",23,view.muted) end
-        for i,reward in ipairs(r.rewards_unlocked) do
-            reveal(self,view.text(self,740,465-(i-1)*55,reward.name,27,gold),.5+i*.15)
-            reveal(self,view.text(self,740,441-(i-1)*55,reward.type:gsub("_"," "):upper().." / EQUIP IN GARAGE",16,view.muted),.5+i*.15)
         end
         view.button(self,880,105,330,"CONTINUE","results_next")
     else

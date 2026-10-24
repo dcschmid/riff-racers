@@ -12,9 +12,6 @@ local paging={pad_remix="page_prev",pad_drift="page_next",page_up="page_prev",pa
 local paging_ids={};for key,value in pairs(paging) do paging_ids[hash(key)]=value end
 local credits={pad_remix="section_prev",pad_drift="section_next",wheel_up="wheel_up",wheel_down="wheel_down"}
 local credits_ids={};for key,value in pairs(credits) do credits_ids[hash(key)]=value end
-local garage={garage_category="page_next",pad_remix="page_prev",pad_drift="page_next",page_up="kart_prev",page_down="kart_next",
-    pad_recover="kart_next",remix="rotate_left",garage_rotate="rotate_right"}
-local garage_ids={};for key,value in pairs(garage) do garage_ids[hash(key)]=value end
 local function source(action) return action.gamepad~=nil and "gamepad:"..action.gamepad or "keyboard" end
 local function key(id,action) return source(action)..":"..tostring(id) end
 function M.new() return {held={},down={},blocked={},presses={},device="keyboard",source="keyboard"} end
@@ -72,8 +69,7 @@ function M.event(self,id,action)
     if action.pressed then
           self.source=source(action);self.device=action.gamepad~=nil and "gamepad" or "keyboard"
           if name_ids[id] then return name_ids[id] end
-        if self.settings and id==hash("garage_category") then return "page_next" end
-        if self.garage and garage_ids[id] then return garage_ids[id] end
+        if self.settings and id==hash("menu_tab") then return "page_next" end
         if self.credits and credits_ids[id] then return credits_ids[id] end
         if self.paging and paging_ids[id] then return paging_ids[id] end
         return "any"

@@ -2,7 +2,7 @@
 
 A desktop arcade kart racer built with Defold 1.14.0, Lua and Bullet 3D.
 Metal World 1 has five tracks, interchangeable drivers and karts, difficulty tiers,
-scoring, unlocks, a garage and two-player local co-op. The native Rust + Slint
+scoring, unlocks and two-player local co-op. The native Rust + Slint
 launcher supports signed updates, Stable/Beta channels, recovery and offline play.
 
 [Art style](docs/art-style.md) defines Premium Stylized Low-Poly Anime Racing;

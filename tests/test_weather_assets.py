@@ -12,7 +12,8 @@ import weather_volumes
 
 RENDER = ROOT / 'game/render'
 STAGES = {'wx_rain': ('wx_rain.vp', 'wx_rain.fp'), 'wx_snow': ('wx_snow.vp', 'wx_snow.fp'), 'wx_spray': ('wx_spray.vp', 'wx_spray.fp'),
-          'wx_burst': ('wx_burst.vp', 'wx_burst.fp'), 'wx_marks': ('wx_marks.vp', 'wx_marks.fp')}
+          'wx_burst': ('wx_burst.vp', 'wx_burst.fp'), 'wx_marks': ('wx_marks.vp', 'wx_marks.fp'),
+          'wx_smoke': ('wx_smoke.vp', 'wx_smoke.fp')}
 BUILTIN = {'view_proj', 'mtx_view'}      # engine constants (CONSTANT_TYPE_VIEWPROJ / CONSTANT_TYPE_VIEW)
 
 
@@ -104,13 +105,17 @@ class WeatherAssets(unittest.TestCase):
     def test_components_reach_every_race_collection(self):
         for collection in sorted((ROOT / 'game/main').glob('*.collection')):
             text = collection.read_text()
-            for component in ('wx_rain', 'wx_snow', 'wx_spray', 'wx_burst', 'wx_marks'):
+            for component in ('wx_rain', 'wx_snow', 'wx_spray', 'wx_burst', 'wx_marks', 'wx_smoke'):
                 self.assertTrue('id: \\"%s\\"' % component in text, '%s lacks %s' % (collection.name, component))
             self.assertTrue('fx_spray' not in text, collection.name + ': the emitter-based spray is gone')
         for model in ('wx_rain', 'wx_snow', 'wx_spray', 'wx_burst'):
             text = (ROOT / 'game/content/fx/weather' / (model + '.model')).read_text()
             self.assertIn('/assets/processed/weather/%s.glb' % model, text)
             self.assertIn('/game/render/%s.material' % model, text)
+        # the tyre smoke of locked wheels draws on the wheel spray's mesh (same kart / wheel indices, same quads)
+        smoke = (ROOT / 'game/content/fx/weather/wx_smoke.model').read_text()
+        self.assertIn('/assets/processed/weather/wx_spray.glb', smoke)
+        self.assertIn('/game/render/wx_smoke.material', smoke)
         mesh = (ROOT / 'game/content/fx/weather/wx_marks.mesh').read_text()
         self.assertIn('/game/render/wx_marks.material', mesh)
         streams = json.loads((ROOT / 'game/content/fx/weather/wx_marks.buffer').read_text())
@@ -126,9 +131,9 @@ class WeatherAssets(unittest.TestCase):
     def test_race_script_draws_every_weather_predicate(self):
         script = (RENDER / 'racing.render_script').read_text()
         world = (RENDER / 'world_pass.lua').read_text()
-        for tag in ('wx_rain', 'wx_snow', 'wx_spray', 'wx_burst', 'wx_marks'):
+        for tag in ('wx_rain', 'wx_snow', 'wx_spray', 'wx_burst', 'wx_marks', 'wx_smoke'):
             self.assertIn('render.predicate({"%s"})' % tag, script)
-        for predicate in ('self.wx_rain', 'self.wx_snow', 'self.wx_spray', 'self.wx_burst'):
+        for predicate in ('self.wx_rain', 'self.wx_snow', 'self.wx_spray', 'self.wx_burst', 'self.wx_smoke'):
             self.assertIn('render.draw(%s' % predicate, world)
         self.assertIn('render.draw(self.wx_marks', (RENDER / 'marks_pass.lua').read_text())
         self.assertIn('render.set_color_mask(true,true,true,false)', world, 'the bloom mask (alpha) is never written by the weather')

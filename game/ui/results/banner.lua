@@ -1,4 +1,4 @@
--- Progression banner of the PERFORMANCE & REWARDS page: NEW TRACK UNLOCKED (with the track preview and "Heavy Metal — Track 02"),
+-- Progression banner of the PERFORMANCE page: NEW TRACK UNLOCKED (with the track preview and "Heavy Metal — Track 02"),
 -- WORLD COMPLETE or PERFECT SET (all gold). World and perfect banners are larger and brighter. The banner fills the rectangle
 -- it is given (the page stacks it under the other sections); everything is laid out from its left edge.
 local view=require "game.ui.common.view"

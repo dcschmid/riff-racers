@@ -83,7 +83,7 @@ local function disc(self,icon,x,y,d,c)
     if not glow.ok.disc then return part(self,icon,x,y,d*.85,d*.85,c) end
     local node=glow.node(self,"disc",x,y,d,d,c);icon.nodes[#icon.nodes+1]=node;return node
 end
--- Wheel rim and six spokes use five primitives, shared by Garage rows and tiles.
+-- Wheel rim and six spokes use five primitives, shared by the menu screens.
 function M.wheel(self,x,y,s,c)
     local icon={nodes={}};c=c or M.colors.silver
     disc(self,icon,x,y,s,c);disc(self,icon,x,y,s*.72,{.035,.045,.09,1})

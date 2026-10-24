@@ -9,8 +9,8 @@ local input=require "game.core.kart.input"
 local count=0
 local function check(ok,message) count=count+1;assert(ok,message) end
 local p=profile.sanitize({master=.37,music=.82,sfx=0,ui=.1,ambience=.9,fans=123, intro_seen=true,
- difficulty="headliner",assists={auto_recovery=false,track_guidance=true},equipped={kart="riff_runner"},
- records={iron_chorus={overall={best_total=93}}},seen_rewards={example=true}})
+ difficulty="headliner",assists={auto_recovery=false,track_guidance=true},
+ records={iron_chorus={overall={best_total=93}}}})
 check(p.master==.37 and p.music==.82 and p.sfx==0,"migration retains existing non-grid mixer levels and silence")
 check(p.preferences.version==schema.VERSION and schema.get(p,"controls.steering_deadzone")==.2,"new preference defaults preserve the old native steering gate")
 check(schema.get(p,"audio.dynamic_music") and schema.get(p,"graphics.vsync") and schema.get(p,"graphics.quality")=="AUTO"
@@ -41,9 +41,9 @@ schema.set(p,'audio.master',.4);check(model.preset(p,'audio')=='CUSTOM',"individ
 schema.set(p,'graphics.quality','HIGH');check(require('game.render.quality').preset(p)=='HIGH',"diagnostics and Settings share the one quality selector")
 check(model.preset(p,'graphics')=='HIGH',"the graphics category reports its quality level")
 schema.set(p,'graphics.vsync',false);schema.set(p,'graphics.frame_limit',144)
-local before={fans=p.fans,records=p.records,equipped=p.equipped,seen=p.seen_rewards}
+local before={fans=p.fans,records=p.records}
 schema.reset(p,'audio');check(p.master==1 and schema.get(p,'graphics.frame_limit')==144,"category reset affects only that category")
-schema.reset(p);check(p.fans==before.fans and p.records==before.records and p.equipped==before.equipped and p.seen_rewards==before.seen and p.intro_seen,"reset all preserves progression, cosmetics and intro history")
+schema.reset(p);check(p.fans==before.fans and p.records==before.records and p.intro_seen,"reset all preserves progression and intro history")
 local maps=p.preferences.controls.bindings
 local ok,conflict=bindings.assign(maps,'keyboard','throttle','key_s')
 check(not ok and conflict=='brake' and maps.keyboard.throttle[1]=='key_w',"conflicts leave bindings intact until explicit confirmation")

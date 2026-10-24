@@ -1,11 +1,10 @@
--- Pure data of the second and third results pages (PERFORMANCE & REWARDS, WHAT'S NEXT): the score breakdown, challenges,
--- reward announcements, and the next-track card. No gui calls; ui/results/model.lua assembles these into the view-model and
+-- Pure data of the second and third results pages (PERFORMANCE, WHAT'S NEXT): the score breakdown, challenges,
+-- and the next-track card. No gui calls; ui/results/model.lua assembles these into the view-model and
 -- tests/results_model.lua exercises them. Nothing here recomputes a score, unlock or trophy: it only words what the
 -- committed result (and its campaign report) already says.
 local select_model=require "game.ui.track_select.model"
-local kinds=require("game.ui.garage.copy").KIND
-local M={MAX_SCORE_ROWS=7,MAX_CHALLENGES=3,MAX_REWARDS=2,
-    copy={garage="Available in Garage",cleared="FINAL TRACK CLEARED",
+local M={MAX_SCORE_ROWS=7,MAX_CHALLENGES=3,
+    copy={cleared="FINAL TRACK CLEARED",
         hint_next="FINISH TOP %d TO UNLOCK THE NEXT TRACK",hint_final="FINISH TOP %d TO CLEAR THE FINAL TRACK"}}
 local function upper(s) return string.upper(s or "") end
 M.upper=upper
@@ -37,18 +36,6 @@ function M.challenges(r)
     for i,c in ipairs(all) do
         if i>M.MAX_CHALLENGES then break end
         list[i]={name=upper(c.name),fans=(c.reward or {}).fans or 0,description=c.description}
-    end
-    list.more=#all-#list
-    return list
-end
--- "NEW TRAIL / CHORUS CYAN / Available in Garage": the kind leads, so the player knows what they got before its name.
-function M.rewards(r)
-    local all,list=r.rewards_unlocked or {},{}
-    for i,reward in ipairs(all) do
-        if i>M.MAX_REWARDS then break end
-        local kind=kinds[reward.type]
-        local label=kind and kind.short or upper((tostring(reward.type or "reward"):gsub("_"," ")))
-        list[i]={kind=reward.type,kicker="NEW "..label,name=upper(reward.name),hint=M.copy.garage,color=reward.color}
     end
     list.more=#all-#list
     return list

@@ -7,7 +7,7 @@ local devices=require "game.core.input.devices"
 local coop=require "game.app.coop_flow"
 local pause_flow=require "game.app.pause_flow"
 local M={future={DRIVER_SELECT=true,KART_SELECT=true,CHAMPIONSHIP=true,TIME_TRIAL=true}}
--- Result pages: solo plays RESULTS -> PERFORMANCE & REWARDS -> WHAT'S NEXT (the last page holds every way out, so it has no
+-- Result pages: solo plays RESULTS -> PERFORMANCE -> WHAT'S NEXT (the last page holds every way out, so it has no
 -- successor); co-op keeps its original chain.
 local PAGES={solo={standings="results",results="performance",performance="next"},
     coop={standings="performance",performance="rewards",rewards="actions"}}
@@ -19,7 +19,7 @@ function M.enter(self,name)
     if state.current~=name then
         local service=require "game.core.audio.service"
         service.play_ui("screen_transition",{gain=.4})
-        local menus={TITLE=true,MAIN_MENU=true,TRACK_SELECT=true,DIFFICULTY=true,GARAGE=true,SETTINGS=true,CREDITS=true,COOP_LOBBY=true,COOP_SELECT=true,ASSISTS=true}
+        local menus={TITLE=true,MAIN_MENU=true,TRACK_SELECT=true,DIFFICULTY=true,SETTINGS=true,CREDITS=true,COOP_LOBBY=true,COOP_SELECT=true,ASSISTS=true}
         if state.current=="TRACK_SELECT" and name~="TRACK_SELECT" then audio.stop_preview() end
         if menus[name] and not keep then
             if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_MUSIC_HOOK menu "..name) end
@@ -51,7 +51,7 @@ function M.selected()
 end
 function M.launch(self,direct)
     local world,track=M.selected()
-    local entry=require("game.core.progression.garage").selected(state.settings)
+    local entry=require("game.core.racers.roster").default_player()
     if state.mode=="coop" and not devices.ready() then M.enter(self,"COOP_LOBBY");return end
     if state.mode~="coop" then devices.solo(self.last_device) end
     state.launch={world_id=world.id,track_id=track.id,driver_id=entry.driver,kart_id=entry.kart,mode=state.mode or "solo",
@@ -99,7 +99,6 @@ function M.command(self,command)
         if command=="play" then state.mode="solo";state.tour_run=nil;state.tour_pending=nil end
         state.error=nil
         state.track_stage="world";state.track_index=1;M.showcase(self,"TRACK_SELECT")
-    elseif command=="garage" then M.enter(self,"GARAGE")
     elseif command=="settings" then M.enter(self,"SETTINGS")
     elseif command=="credits" or command=="settings_credits" then self.credits_return=current;M.enter(self,"CREDITS")
     elseif command=="credits_back" then M.enter(self,self.credits_return or "MAIN_MENU")

@@ -17,7 +17,7 @@ local function run(value)
     local definition=config.tours[value.id];if not definition then return end
     local tracks=require("game.content.foundation.championships")[definition.championship].races
     local r={id=value.id,run_id=value.run_id,difficulty=require("game.core.race.difficulty").get(value.difficulty).id,
-        assists=map(value.assists),humans={},legs={},p1_points=0,p2_points=0,team_points=0,riff_score=0,fans=0,rewards={}}
+        assists=map(value.assists),humans={},legs={},p1_points=0,p2_points=0,team_points=0,riff_score=0,fans=0}
     local roster=require "game.content.racers"
     for _,a in ipairs(require("game.content.foundation.progression").assists) do
         if type(r.assists[a.id])~="boolean" then r.assists[a.id]=a.default end
@@ -33,7 +33,6 @@ local function run(value)
         r.riff_score=r.riff_score+l.riff_score;r.fans=r.fans+l.fans
     end
     r.team_points=r.p1_points+r.p2_points
-    for id,owned in pairs(map(value.rewards)) do if type(id)=="string" and owned==true then r.rewards[id]=true end end
     r.championship={id=r.id,races={},standings={}}
     for _,leg in ipairs(r.legs) do r.championship.races[leg.race_id]=leg.track_id end
     for id,s in pairs(map(map(value.championship).standings)) do

@@ -1,5 +1,5 @@
 -- Race statistics panel of the RESULTS page (race time, best lap, laps), under the position. Score, difficulty and Fans are
--- on the PERFORMANCE & REWARDS page, so this page only shows what the finish card did not.
+-- on the PERFORMANCE page, so this page only shows what the finish card did not.
 local view=require "game.ui.common.view"
 local widgets=require "game.ui.common.widgets"
 local motion=require "game.ui.common.motion"

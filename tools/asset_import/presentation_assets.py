@@ -47,7 +47,7 @@ def artifacts(root=ROOT):
     # Rendering 2.0 particle effects (embers, smoke, sparks): hand-authored particlefx, spawned by game/core/environment/fx.lua.
     base+=''.join('components { id: "fx_'+name+'" component: "/game/content/fx/'+name+'.factory" }\n' for name in ('embers','smoke','sparks','rain','snow','dust'))
     # Weather volumes (rain, snow): static GPU meshes drawn by the render script's weather pass (game/render/weather_fx.lua).
-    base+=''.join('components { id: "wx_'+name+'" component: "/game/content/fx/weather/wx_'+name+'.model" }\n' for name in ('rain','snow','spray','burst'))
+    base+=''.join('components { id: "wx_'+name+'" component: "/game/content/fx/weather/wx_'+name+'.model" }\n' for name in ('rain','snow','spray','burst','smoke'))
     # Tyre marks: a mesh component whose vertex buffer the race script replaces at run time (game/render/weather_marks.lua).
     base+='components { id: "wx_marks" component: "/game/content/fx/weather/wx_marks.mesh" }\n'
     import sys
@@ -97,14 +97,30 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
                 # Optional hero wheel: its own factory and tyre radius (visual spin rate); other karts share the roster wheel.
                 need(item.get('wheel_factory',roster.get('wheel_factory')) in refs,'missing kart wheel factory')
                 need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .2<=item['wheel_radius']<=.6),'invalid wheel radius')
+                # Optional smaller front tyres (wheels 1-2): their own factory and radius, always together.
+                need(('front_wheel_factory' in item)==('front_wheel_radius' in item),'front wheel factory and radius go together')
+                need('front_wheel_factory' not in item or item['front_wheel_factory'] in refs,'missing front wheel factory')
+                need('front_wheel_radius' not in item or (isinstance(item['front_wheel_radius'],(float,int)) and .15<=item['front_wheel_radius']<=.6),'invalid front wheel radius')
+                # Optional turning steering wheel: model factory, pivot (kart space), tilt about X and max turn (degrees).
+                s=item.get('steering_wheel')
+                need(s is None or (isinstance(s,dict) and s.get('factory') in refs and vector(s.get('position'))
+                     and isinstance(s.get('tilt',0),(float,int)) and -90<=s.get('tilt',0)<=90
+                     and isinstance(s.get('max_angle',45),(float,int)) and 0<s.get('max_angle',45)<=120),'invalid steering wheel')
+                # Optional hand brake lever: its own model (origin on the hinge), the hinge in kart space and the lever angle in degrees per frame of the pull clip.
+                h=item.get('handbrake_lever')
+                need(h is None or (isinstance(h,dict) and h.get('factory') in refs and vector(h.get('position'))
+                     and isinstance(h.get('fps',30),(float,int)) and 10<=h.get('fps',30)<=60
+                     and isinstance(h.get('curve'),list) and 2<=len(h['curve'])<=240
+                     and all(isinstance(x,(float,int)) and math.isfinite(x) and abs(x)<=90 for x in h['curve'])),'invalid handbrake lever')
     for e in roster.get('entries',[]):
         need(e.get('driver') in roster.get('drivers',{}) and e.get('kart') in roster.get('karts',{}),'unknown race combination')
     placeholders=roster.get('placeholders',{}).get('driver_assets',[])
     need(all(a in roster.get('driver_assets',{}) for a in placeholders) and all(d.get('driver_asset') in (None,*roster.get('driver_assets',{})) for d in roster.get('drivers',{}).values()),'driver references an unknown driver asset')
     need(roster.get('wheel_factory') in refs,'missing wheel factory')
-    # Twelve complete assemblies (body+driver+4 wheels), 18 feedback shards,
-    # eight reserved presentation models, plus this track's actual static chunks.
-    need(len(life)+chunk_count+12*6+18+8<=model_limit,'configured model component capacity exceeded')
+    # Twelve complete assemblies (body+driver+4 wheels, plus a steering wheel and a hand brake lever when any kart has one),
+    # 18 feedback shards, eight reserved presentation models, plus this track's actual static chunks.
+    assembly=6+(1 if any(k.get('steering_wheel') for k in roster.get('karts',{}).values()) else 0)+(1 if any(k.get('handbrake_lever') for k in roster.get('karts',{}).values()) else 0)
+    need(len(life)+chunk_count+12*assembly+18+8<=model_limit,'configured model component capacity exceeded')
     ids=set()
     for entry in life:
         need(entry.get('id') and entry['id'] not in ids,'duplicate environment id'); ids.add(entry.get('id'))

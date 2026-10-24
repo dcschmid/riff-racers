@@ -1,7 +1,7 @@
 name: "showcase_metal"
 instances { id: "camera" prototype: "/game/main/camera.go" }
 instances { id: "sky" prototype: "/game/content/environment/night-sky.go" }
-instances { id: "stage_controller" prototype: "/game/ui/showcase/roster/garage_factories.go" }
+instances { id: "stage_controller" prototype: "/game/ui/showcase/stage_controller.go" }
 embedded_instances { id: "stage" data: "components { id: \"model\" component: \"/game/ui/showcase/stage.model\" }" position { x: 0 y: 0 z: 0 } }
 embedded_instances { id: "portal" data: "components { id: \"model\" component: \"/game/ui/showcase/portal.model\" }" position { x: 0 y: 0 z: 10 } }
 embedded_instances { id: "tower_left" data: "components { id: \"model\" component: \"/game/ui/showcase/tower_left.model\" }" position { x: -20 y: 0 z: 6 } }
@@ -10,4 +10,3 @@ embedded_instances { id: "screen" data: "components { id: \"model\" component: \
 embedded_instances { id: "sweep_left" data: "components { id: \"model\" component: \"/game/ui/showcase/sweep_left.model\" }" position { x: -12 y: 9 z: 5 } }
 embedded_instances { id: "sweep_right" data: "components { id: \"model\" component: \"/game/ui/showcase/sweep_right.model\" }" position { x: 12 y: 9 z: 5 } }
 embedded_instances { id: "smoke" data: "components { id: \"model\" component: \"/game/ui/showcase/smoke.model\" }" position { x: 8 y: 1 z: 14 } }
-embedded_instances { id: "garage_room" data: "components { id: \"model\" component: \"/game/ui/showcase/garage_room.model\" }" position { y: -200 } }

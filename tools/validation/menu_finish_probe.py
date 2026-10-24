@@ -63,21 +63,6 @@ try:
     assert ('iron_chorus=completed:%d:%s'%(position,trophy) if position<=3 else 'iron_chorus=unlocked:%d:-'%position) in line,line
     assert ('razorline_riot=unlocked' in line)==(position<=3) and 'cathedral_of_ash=locked' in line,line
     run.wait('SHELL_STATE TITLE');fixture.tap('Return');run.wait('SHELL_STATE MAIN_MENU')
-    fixture.tap('Down');fixture.tap('Down');fixture.tap('Return');run.wait('SHELL_STATE GARAGE');run.wait('SHELL_GARAGE tab=kart');fixture.shot('garage')
-    # A podium finish completed First Headliner, so the Iron Chorus Headliner title is unlocked and still NEW after the restart;
-    # anything lower leaves it locked and Enter must not equip it.
-    podium=position<=3
-    fixture.tap('Tab');run.wait('SHELL_GARAGE tab=driver')
-    fixture.tap('Up');fixture.tap('Up') # item -> category -> collection slots
-    slots=json.loads((fixture.ROOT/'game/content/foundation/garage.json').read_text())['slots']
-    for _ in range(next(i for i,slot in enumerate(slots) if slot['id']=='title')):fixture.tap('Right')
-    fixture.tap('Return');run.wait('SHELL_GARAGE tab=driver row=default:title')
-    fixture.tap('Down')
-    run.wait('SHELL_GARAGE tab=driver row=title:iron_chorus_headliner state=%s new=%s'%(('unlocked','true') if podium else ('locked','false')))
-    fixture.tap('Return');time.sleep(.3)
-    if podium:run.wait('SHELL_GARAGE_EQUIP title:iron_chorus_headliner')
-    else:assert 'SHELL_GARAGE_EQUIP' not in run.log.read_text(),'a locked reward must not equip'
-    fixture.shot('garage-equipped')
     print('FINISH SHELL PASS: actual race finish, the three staged result pages and skip, retry/countdown and return to track select')
 finally:
     run.close()

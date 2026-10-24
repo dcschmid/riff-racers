@@ -1178,5 +1178,50 @@
     "loop": false,
     "priority": 60,
     "positional": false
+  },
+  "tyre_skid": {
+    "asset": "/assets/audio/processed/kart/tyres/skid_loop.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.32,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 0.08,
+    "max_voices": 4,
+    "loop": true,
+    "priority": 64,
+    "positional": false
+  },
+  "disc_sizzle": {
+    "asset": "/assets/audio/processed/kart/tyres/disc_sizzle.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.5,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 0.08,
+    "max_voices": 2,
+    "loop": true,
+    "priority": 48,
+    "positional": false
+  },
+  "tyre_lockup": {
+    "asset": "/assets/audio/processed/kart/tyres/lockup.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.45,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 0.12,
+    "max_voices": 3,
+    "loop": false,
+    "priority": 58,
+    "positional": false
   }
 }

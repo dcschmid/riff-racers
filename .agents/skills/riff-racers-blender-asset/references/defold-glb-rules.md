@@ -50,7 +50,7 @@ Prefer:
 Avoid unnecessary node complexity that will not transfer reliably to GLB.
 
 The current palette contract uses one `Surface` material and `COLOR_0`: RGB is
-authored color, alpha is **0 emissive / .25 hair / .5 metal / .625 skin / .75 satin / 1 matte**.
+authored color, alpha is **0 emissive / .25 hair / .375 brake disc (wheels) / .5 metal / .625 skin / .75 satin / 1 matte**.
 Old 0/1 assets remain compatible. Keep the GLB material OPAQUE;
 this alpha is surface data, never transparency. Export authored smooth/sharp normals.
 

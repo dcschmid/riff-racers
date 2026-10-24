@@ -3,18 +3,18 @@
 local names={"vmath","msg","factory","go","model"}
 local saved={}
 for _,n in ipairs(names) do saved[n]=rawget(_G,n) end
-local calls={play={},rate={},finish={}}
+local calls={play={},rate={},rot={},heat={}}
 local ids=0
 local made={}
-local function quat() return setmetatable({},{__mul=function() return {} end}) end
+local function quat(axis) return function(angle) return setmetatable({axis=axis,angle=angle},{__mul=function() return {} end}) end end
 vmath={vector3=function(x,y,z) return {x=x,y=y,z=z} end,vector4=function(x,y,z,w) return {x,y,z,w} end,
-    quat_rotation_x=quat,quat_rotation_y=quat,quat_rotation_z=quat}
+    quat_rotation_x=quat("x"),quat_rotation_y=quat("y"),quat_rotation_z=quat("z")}
 msg={url=function(_,id,component) return tostring(id).."#"..component end}
 factory={create=function(proto) ids=ids+1;made[#made+1]=proto;return "go"..ids end}
-go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function() end,set_rotation=function() end,
+go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function() end,set_rotation=function(q,id) calls.rot[id]=q end,
     set=function(url,property,value)
         if property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value}
-        elseif property=="wheel_finish" then calls.finish[#calls.finish+1]={url=url,value=value} end
+        elseif property=="heat" then calls.heat[#calls.heat+1]={url=url,value=value.x} end
     end}
 model={play_anim=function(url,clip,mode,props) calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props and props.blend_duration} end}
 
@@ -26,9 +26,14 @@ local ok,err=pcall(function()
     local function showing(asset) for _,id in ipairs(definitions.order) do if definitions.driver(id).asset_id==asset then return id end end end
     local view=require "game.core.racers.view"
     local entry=definitions.data.entries[1]
+    -- The first sections check the original clip contract (one hit clip, two result clips), so Mika keeps only the hard-steering clips for them;
+    -- the registered map is put back after the animated-seat section below.
+    local registered_mika=definitions.driver("mika_blaze")
+    local registered_clips=registered_mika.motion_clips
+    registered_mika.motion_clips={left_hard="drive_left_hard",right_hard="drive_right_hard"}
     local driver=definitions.resolve(entry)
     assert(driver.animated,"the first Golden Sample driver is animated")
-    local state=view.new({1,1,1,1},{entry},nil,1)
+    local state=view.new({1,1,1,1},{entry},1)
     local visual=state.entries[1]
     assert(visual.motion,"an animated driver gets a motion state")
     -- the hero kart brings its own wheel model and tyre radius; every other kart keeps the shared wheel
@@ -36,12 +41,8 @@ local ok,err=pcall(function()
     assert(kart.wheel_factory=="#wheels_riff_runner_wheel" and visual.radius==kart.wheel_radius,"the hero kart uses its own wheel and radius")
     local hero=0;for _,proto in ipairs(made) do if proto==kart.wheel_factory then hero=hero+1 end end
     assert(hero==4,"four hero wheels are spawned, got "..hero)
-    local other=view.new({1,1,1,1},{definitions.data.entries[2]},nil,1)
+    local other=view.new({1,1,1,1},{definitions.data.entries[2]},1)
     assert(other.entries[1].radius==.33 and made[#made]==definitions.data.wheel_factory,"other karts keep the shared wheel and radius")
-    local painted=view.new({1,1,1,1},{entry,definitions.data.entries[2]},{wheel_style={.2,.6,1}},1)
-    assert(#calls.finish==4,"only the human's four rims receive the finish")
-    for i,c in ipairs(calls.finish) do assert(c.url==painted.entries[1].wheels[i].."#model" and c.value[4]==1,"finish binds to wheel models") end
-    assert(painted.entries[1].radius==kart.wheel_radius,"cosmetic rim finish preserves the wheel radius")
     local session={race={paused=false,drivers={{finished=false,position=1}}},
         karts={{speed=20,visual_steer=0,roll=0,boost_time=0}},bus=events.new()}
     local function step(n) for _=1,n do view.step(state,session,1/60) end end
@@ -83,7 +84,7 @@ local ok,err=pcall(function()
     session.race.drivers[1].finished=true;session.race.drivers[1].position=2;step(1)
     assert(calls.play[#calls.play].clip=="victory" and calls.play[#calls.play].mode=="once","podium finish celebrates")
     local count=#calls.play;step(30);assert(#calls.play==count,"the result clip is requested once")
-    local lower=view.new({1,1,1,1},{entry},nil,1)
+    local lower=view.new({1,1,1,1},{entry},1)
     session.race.drivers[1].position=7
     view.step(lower,session,1/60)
     assert(calls.play[#calls.play].clip=="defeat","a back-of-field finish is disappointed")
@@ -95,7 +96,7 @@ local ok,err=pcall(function()
     step(2);events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=7});step(1)
     assert(calls.play[#calls.play].clip=="drive_hit","a restarted race listens on its new bus")
 
-    local kira=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1)
+    local kira=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},1)
     session.race.phase="countdown";session.karts[1].grounded=true;session.karts[1].boost_time=0
     view.step(kira,session,1/60)
     assert(calls.play[#calls.play].clip=="start_anticipation" and calls.play[#calls.play].mode=="loop")
@@ -111,7 +112,7 @@ local ok,err=pcall(function()
     assert(calls.play[#calls.play].clip=="start_anticipation","restart preserves the driver's optional clips")
 
     -- The Driver 01 figure ships hard-steering, spin-out and recover clips; they follow the same race signals as every other clip.
-    local d1=view.new({1,1,1,1},{{driver=showing("driver_01"),kart="riff_runner"}},nil,1)
+    local d1=view.new({1,1,1,1},{{driver=showing("driver_01"),kart="riff_runner"}},1)
     session.race.phase="racing";session.race.drivers[1].finished=false
     local k=session.karts[1];k.grounded=true;k.boost_time=0;k.visual_steer=.95;k.drifting=false
     for _=1,60 do view.step(d1,session,1/60) end
@@ -129,12 +130,196 @@ local ok,err=pcall(function()
     for i=spun+1,#calls.play do if calls.play[i].clip=="drive_recover" and calls.play[i].mode=="once" then recovered=true end end
     assert(recovered,"the spin ends with the recover one-shot")
 
+    -- Weight transfer is cosmetic: the body squats under acceleration (nose up = negative pitch about X), dives under braking, levels out in the air
+    -- and never leaves the limit. `view.pitch` is what the caller adds to the controller's own pitch.
+    local ps={race={paused=false,drivers={{finished=false,position=1}}},karts={{speed=20,visual_steer=0,roll=0,boost_time=0,grounded=true}},bus=events.new()}
+    local pv=view.new({1,1,1,1},{definitions.data.entries[1]},1)
+    local pk=ps.karts[1]
+    for _=1,30 do view.step(pv,ps,1/60) end
+    assert(math.abs(view.pitch(pv,1))<1e-6,"steady speed adds no pitch")
+    for _=1,30 do pk.speed=pk.speed+10/60;view.step(pv,ps,1/60) end
+    local squat=view.pitch(pv,1)
+    assert(squat<-.02 and squat>=-view.PITCH_GAIN,"accelerating lifts the nose: "..squat)
+    for _=1,45 do pk.speed=pk.speed-12/60;view.step(pv,ps,1/60) end
+    local dive=view.pitch(pv,1)
+    assert(dive>.02 and dive<=view.PITCH_GAIN+1e-9,"braking dips the nose: "..dive)
+    pk.speed=80;view.step(pv,ps,1/60)
+    for _=1,45 do pk.speed=pk.speed-40/60;view.step(pv,ps,1/60) end
+    assert(math.abs(view.pitch(pv,1)-view.PITCH_GAIN)<.002,"an extreme stop is clamped to the limit")
+    pk.grounded=false
+    for _=1,90 do view.step(pv,ps,1/60) end
+    assert(math.abs(view.pitch(pv,1))<.002,"an airborne kart levels out")
+    pk.grounded=true;for _=1,20 do pk.speed=pk.speed+10/60;view.step(pv,ps,1/60) end
+    view.reset(pv)
+    assert(view.pitch(pv,1)==0 and view.pitch(pv,99)==0,"reset and unknown entries have no pitch")
+
+    -- The Hard Rock Kart has smaller front tyres and a turning steering wheel; Mika ships the drift-lean (hard steering) clips.
+    local hr=definitions.data.karts.hard_rock_kart
+    assert(hr and hr.front_wheel_factory and hr.steering_wheel,"the Hard Rock Kart declares front wheels and a steering wheel")
+    local first=#made+1
+    local rock=view.new({1,1,1,1},{{driver="mika_blaze",kart="hard_rock_kart"}},1)
+    local fronts,rears,wheels=0,0,0
+    for i=first,#made do
+        if made[i]==hr.front_wheel_factory then fronts=fronts+1 end
+        if made[i]==hr.wheel_factory then rears=rears+1 end
+        if made[i]==hr.steering_wheel.factory then wheels=wheels+1 end
+    end
+    assert(fronts==2 and rears==2 and wheels==1,"two front tyres, two rear tyres and one steering wheel are spawned")
+    local rv=rock.entries[1]
+    assert(rv.radius==hr.wheel_radius and rv.front_radius==hr.front_wheel_radius and rv.steering,"front and rear radii and the steering pivot are kept")
+    local rk=session.karts[1];rk.visual_steer=.95;rk.drifting=true;rk.boost_time=0;rk.grounded=true;session.race.phase="racing"
+    for _=1,60 do view.step(rock,session,1/60) end
+    assert(calls.play[#calls.play].clip=="drive_left_hard","Mika leans into a drift with the hard steering clip")
+    assert(rv.front_spin>0 and rv.front_spin<2*math.pi,"front tyres keep their own wrapped spin angle")
+    view.reset(rock)
+    assert(rv.front_spin==0,"reset returns the front tyres to zero")
+
+    -- Hard braking on a dry road: the wheels stop turning and smoke, the discs heat up and glow, and a restart cools them down again.
+    local tv=view.new({1,1,1,1},{definitions.data.entries[1]},1)
+    local tk={speed=25,vx=0,vz=25,yaw=0,grounded=true,surface="road",brake=0,visual_steer=0,roll=0,boost_time=0}
+    local ts={race={paused=false,drivers={{finished=false,position=1}}},karts={tk},bus=events.new()}
+    local tvis=tv.entries[1]
+    local function tstep(n,decel) for _=1,n do if decel then tk.speed=math.max(0,tk.speed-decel/60);tk.vz=tk.speed end;view.step(tv,ts,1/60) end end
+    tstep(30)
+    assert(ts.tyres and ts.tyres[1]==tvis.tyres,"the race session gets the kart's tyre state (the render script reads it for the smoke)")
+    assert(tvis.front_spin>0 and tvis.tyres.lock_front==0,"rolling wheels turn")
+    tk.brake=1;tstep(10,26)
+    local frozen=tvis.front_spin;local rear_frozen=tv.spin[1]
+    tstep(12,26)
+    assert(math.abs(tvis.front_spin-frozen)<.05 and math.abs(tv.spin[1]-rear_frozen)<.05,"locked wheels stand still while the kart slides on")
+    assert(tvis.tyres.smoke_front>.3 and tvis.tyres.smoke_rear>.3,"locked wheels at speed smoke")
+    tk.brake=0;tk.speed,tk.vz=20,20;tstep(90)
+    assert(tvis.front_spin~=frozen and tvis.tyres.lock_front<.01,"released wheels turn again")
+    for _=1,3 do tk.brake=1;tk.speed,tk.vz=25,25;tstep(54,28);tk.brake=0;tk.speed,tk.vz=18,18;tstep(36) end
+    local fronts,rears={},{}
+    for _,c in ipairs(calls.heat) do
+        local id=tostring(c.url):match("^(go%d+)#model$")
+        if id==tvis.wheels[1] or id==tvis.wheels[2] then fronts[#fronts+1]=c.value elseif id==tvis.wheels[3] or id==tvis.wheels[4] then rears[#rears+1]=c.value end
+    end
+    assert(#fronts>0 and fronts[#fronts]>.2,"repeated hard stops make the front discs glow")
+    assert(#rears==0 or rears[#rears]<fronts[#fronts],"the rear discs glow less than the front ones")
+    tk.speed,tk.vz=25,25;tstep(60*20)
+    assert(calls.heat[#calls.heat].value==0,"the discs go dark again while the kart rolls")
+    tk.brake=1;tk.speed,tk.vz=25,25;tstep(40,28);tk.brake=0;tk.speed,tk.vz=25,25
+    view.reset(tv)
+    assert(tvis.tyres.heat_front==0 and tvis.tyres.lock_front==0 and tvis.tyres.smoke_front==0,"reset clears the tyre state")
+    local wet=ts
+    wet.weather={enabled=true,road_wetness=.6,snow_amount=0}
+    tk.brake=1;tk.speed,tk.vz=25,25;tstep(15,26)
+    assert(tvis.tyres.lock_front==0 and tvis.tyres.smoke_front==0,"a wet road locks no wheel and makes no tyre smoke")
+    rk.visual_steer=0;rk.drifting=false
+    local riff=view.new({1,1,1,1},{{driver="mika_blaze",kart="riff_runner"}},1)
+    assert(riff.entries[1].steering==nil and riff.entries[1].front_radius==riff.entries[1].radius,"other karts keep a static wheel and one tyre size")
+
+    -- A fully animated seat (drift, side hits, rival bumps, graded results) reacts to the real race bus. The section grants Mika the clip map it needs
+    -- (a subset of the registered one) for its own session only.
+    local assets=definitions.driver("mika_blaze")      -- the cached merged view that view.new reads
+    local saved_clips=assets.motion_clips
+    assets.motion_clips={left_hard="drive_left_hard",right_hard="drive_right_hard",drift_left="drive_drift_left",drift_right="drive_drift_right",
+        drift_end_left="drive_drift_left_exit",drift_end_right="drive_drift_right_exit",hit_left="drive_hit_left",hit_right="drive_hit_right",
+        angry_left="drive_angry_left",angry_right="drive_angry_right",handbrake="drive_handbrake",small_victory="victory_small",
+        victory_hold="victory_hold",defeat_hold="defeat_hold",small_victory_hold="victory_small_hold",stand_victory_hold="victory_stand_hold"}
+    local seat_ok,seat_error=pcall(function()
+        local field={}
+        for n=1,12 do field[n]={driver="mika_blaze",kart="hard_rock_kart"} end   -- a full grid, so the field size for graded results is twelve
+        local seated=view.new({1,1,1,1},field,1)
+        local sv=seated.entries[1]
+        assert(sv.motion.extra_clips.angry_left=="drive_angry_left","the driver's optional clips reach the motion state")
+        local karts={}
+        for n=1,12 do karts[n]={x=n*3,z=0,yaw=0,speed=20,visual_steer=0,roll=0,boost_time=0,grounded=true,drifting=false} end
+        karts[1].x,karts[1].z=0,0
+        karts[2].x,karts[2].z=2,1          -- a rival on the left of kart 1 (it faces +z, whose left-hand side is +x)
+        karts[3].x,karts[3].z=-2,1         -- and one on the right
+        local drivers={}
+        for n=1,12 do drivers[n]={finished=false,position=n} end
+        local driver_motion=require "game.core.racers.driver_motion"
+        local sess={race={paused=false,phase="racing",drivers=drivers},karts=karts,bus=events.new()}
+        local function go_on(n) for _=1,n do view.step(seated,sess,1/60) end end
+        local mu=sv.driver.."#model"
+        local function mine() local out={};for _,c in ipairs(calls.play) do if c.url==mu then out[#out+1]=c end end;return out end
+        local function last() local m=mine();return m[#m] end
+        go_on(20)
+        local before=#mine()
+        -- the rival rams kart 1 from the left: kart 1 has a low severity at a high closing speed, so it is the victim
+        events.emit(sess.bus,"significant_collision",{driver_id=1,other_id=2,kind="kart",impact_speed=6,severity=.3})
+        events.emit(sess.bus,"significant_collision",{driver_id=2,other_id=1,kind="kart",impact_speed=6,severity=5.7})
+        go_on(1)
+        local new_clips={}
+        for n=before+1,#mine() do new_clips[#new_clips+1]=mine()[n].clip end
+        assert(#mine()==before+1 and last().clip=="drive_angry_left" and last().mode=="once","the victim turns angry towards the rival on the left: "..table.concat(new_clips,","))
+        events.emit(sess.bus,"significant_collision",{driver_id=1,other_id=3,kind="kart",impact_speed=6,severity=.3})
+        go_on(1)
+        assert(last().clip=="drive_angry_left" and #mine()==before+1,"a second bump inside the cooldown changes nothing")
+        -- a hard hit from the right while calm: the impact leans the other way
+        for _=1,600 do view.step(seated,sess,1/60) end
+        local n0=#mine()
+        events.emit(sess.bus,"significant_collision",{driver_id=1,other_id=3,kind="kart",impact_speed=6,severity=3})
+        go_on(1)
+        assert(last().clip=="drive_hit_right" and #mine()==n0+1,"a rammed driver with a heavy contact leans away from a rival on the right: "..tostring(last().clip))
+        go_on(60)
+        -- the hand brake is the drift button: the lever is pulled as a drift starts, the lever model swings with the clip, then the drift pose resumes
+        go_on(400)       -- let the outburst after the hit play out: a hit or an outburst owns the driver, the pull never interrupts them
+        local lever=seated.entries[1].lever
+        assert(lever and lever.id and #lever.curve>=2,"the Hard Rock Kart builds its hand brake lever")
+        assert(sv.motion.extra_clips.handbrake=="drive_handbrake","Mika ships the pull clip")
+        local pulls=0
+        for _,c in ipairs(mine()) do if c.clip=="drive_handbrake" then pulls=pulls+1 end end
+        assert(pulls==0 and calls.rot[lever.id] and calls.rot[lever.id].angle==0,"no pull and an upright lever before a drift")
+        karts[1].drifting=true
+        events.emit(sess.bus,"drift_start",{driver_id=1})
+        go_on(1)
+        assert(last().clip=="drive_handbrake" and last().mode=="once","a drift start pulls the lever once: "..tostring(last().clip))
+        local peak=0
+        for _=1,math.floor(driver_motion.DURATION.drive_handbrake*60) do
+            view.step(seated,sess,1/60)
+            local q=calls.rot[lever.id];if q and q.angle<peak then peak=q.angle end
+        end
+        assert(math.abs(math.deg(peak)-(-42))<1,"the lever swings to its full pull: "..math.deg(peak))
+        go_on(10)
+        assert(calls.rot[lever.id].angle==0 and last().clip~="drive_handbrake","the lever is back at rest and the pose moved on: "..tostring(last().clip))
+        local count_pull=#mine()
+        events.emit(sess.bus,"drift_start",{driver_id=1});go_on(30)
+        for n=count_pull+1,#mine() do assert(mine()[n].clip~="drive_handbrake","a second drift start inside the wait does not pull again") end
+        events.emit(sess.bus,"drift_start",{driver_id=7});go_on(2)
+        karts[1].drifting=false;karts[1].visual_steer=0
+        go_on(120)
+        -- a drift to the left plays the drift pose, ending it plays the exit
+        karts[1].visual_steer=.8;karts[1].drifting=true
+        go_on(40)
+        assert(last().clip=="drive_drift_left","the left drift pose is played: "..tostring(last().clip))
+        karts[1].drifting=false;karts[1].visual_steer=0
+        go_on(2)
+        assert(last().clip=="drive_drift_left_exit" and last().mode=="once","the drift exit is played once")
+        go_on(60)
+        -- graded results, only after the race confirms the finish
+        local count=#mine()
+        drivers[1].finished=false;go_on(5)
+        assert(#mine()==count or last().clip~="victory","no celebration before the finish is confirmed")
+        drivers[1].finished=true;drivers[1].position=1;go_on(1)
+        assert(last().clip=="victory","the winner celebrates fully")
+        drivers[1].position=3;seated.entries[1].motion.clip=nil;go_on(1)
+        assert(last().clip=="victory_small","the rest of the podium pumps a fist")
+        drivers[1].position=5;seated.entries[1].motion.clip=nil;go_on(1)
+        assert(last().clip=="drive_idle","mid-field stays calm")
+        drivers[1].position=11;seated.entries[1].motion.clip=nil;go_on(1)
+        assert(last().clip=="defeat","the back of a twelve kart field is disappointed")
+        -- the result clip plays out, then the hold of its last pose loops (Defold would otherwise show the bind pose)
+        drivers[1].position=1;seated.entries[1].motion.clip=nil;seated.entries[1].motion.result=nil;go_on(1)
+        assert(last().clip=="victory" and last().mode=="once","the winner's clip plays once")
+        go_on(math.ceil(require("game.core.racers.driver_motion").RESULT_LENGTH.victory*60)+10)
+        assert(last().clip=="victory_hold" and last().mode=="loop","the last pose of the victory is held")
+        local held=#mine();go_on(120);assert(#mine()==held,"the hold is requested once")
+    end)
+    assets.motion_clips=registered_clips
+    assert(seat_ok,seat_error)
+    assert(registered_clips and registered_clips.small_victory=="victory_small" and registered_clips.drift_left=="drive_drift_left","the registered Mika ships the animated-seat clips")
+
     -- The opt-in development review holds one clip; race events cannot replace it.
     local build=require "game.core.build_info"
     local config=build.dev_config
     local review_ok,review_error=pcall(function()
         build.dev_config=function(key,default) return key=="racing.review_clip" and "victory" or default end
-        local review=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1)
+        local review=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},1)
         local before_review=#calls.play
         view.step(review,session,1/60);view.step(review,session,1/60)
         assert(#calls.play==before_review+1 and calls.play[#calls.play].clip=="victory","review clip plays once")
@@ -144,12 +329,12 @@ local ok,err=pcall(function()
             if key=="racing.review_loop" then return "1" end
             return default
         end
-        local loop_review=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1)
+        local loop_review=view.new({1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},1)
         view.step(loop_review,session,1/60)
         assert(calls.play[#calls.play].clip=="drive_land" and calls.play[#calls.play].mode=="loop","opt-in review repeats short reactions")
         assert(kira.entries[1].review_clip==nil,"ordinary races have no review override")
         build.dev_config=function(key,default) return key=="racing.review_clip" and "missing_clip" or default end
-        assert(not pcall(view.new,{1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},nil,1),"unknown review clips fail before playback")
+        assert(not pcall(view.new,{1,1,1,1},{{driver=showing("kira_volt"),kart="riff_runner"}},1),"unknown review clips fail before playback")
     end)
     build.dev_config=config
     assert(review_ok,review_error)
@@ -157,4 +342,4 @@ end)
 for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil
 assert(ok,err)
-print("RACERS VIEW PASS: hero wheel, steering, hit from the race bus, pause, result clips, restart")
+print("RACERS VIEW PASS: hero wheel, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart")

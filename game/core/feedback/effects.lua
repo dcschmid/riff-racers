@@ -1,7 +1,6 @@
 local events=require "game.core.audio.events"
 local M={}
 -- Shared human feedback: fixed 18-object opaque pool, no physics, no transparency.
--- The Garage preview builds a smaller pool of its own and drives it with spawn/advance (no race session).
 function M.new(size)
     local state={pool={},cursor=0,interval=0,burst=0,players={}}
     for i=1,size or 18 do
@@ -32,8 +31,6 @@ function M.spawn(state,k,color,side)
     go.set(msg.url(nil,p.id,"model"),"tint",color)
     go.set_rotation(vmath.quat_rotation_y(k.yaw),p.id)
     go.set_position(vmath.vector3(p.x,p.y,p.z),p.id)
-    local scale=state.scale or 1 -- race pool: 1; the Garage preview pool is larger so a trail reads at menu distance
-    go.set_scale(vmath.vector3(scale,scale,scale),p.id)
 end
 function M.step(state,session,dt)
     if session.race.paused then return end
@@ -47,13 +44,6 @@ function M.step(state,session,dt)
             or k.drift_tier>=2 and vmath.vector4(.35,.8,1,1) or vmath.vector4(1,.8,.3,1)
         if k.remix_time>0 then color=vmath.vector4(1,.25,1,1)
         elseif not k.drifting and k.boost_time>0 then color=vmath.vector4(.35,.8,1,1) end
-        if session.appearance and session.appearance.color and k.boost_time>0 then
-            local c=session.appearance.color;color=vmath.vector4(c[1],c[2],c[3],1)
-        end
-        if session.garage_look then
-            local c=k.boost_time>0 and (session.garage_look.boost_effect or session.garage_look.cosmetic_trail) or session.garage_look.cosmetic_trail
-            if c then color=vmath.vector4(c[1],c[2],c[3],1) end
-        end
         if active and p.interval>=interval and ((k.drifting and k.grounded) or k.boost_time>0) then
             p.interval=0
             M.spawn(state,k,color,-.65); M.spawn(state,k,color,.65)
@@ -72,7 +62,7 @@ function M.advance(state,dt)
             p.time=math.max(0,p.time-dt)
             p.x,p.z,p.y=p.x+p.vx*dt,p.z+p.vz*dt,p.y+dt*.9
             go.set_position(vmath.vector3(p.x,p.time>0 and p.y or -100,p.z),p.id)
-            go.set_scale((state.scale or 1)*math.max(.01,p.time/p.life),p.id)
+            go.set_scale(math.max(.01,p.time/p.life),p.id)
         end
     end
 end

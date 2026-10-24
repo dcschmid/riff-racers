@@ -1,0 +1,221 @@
+{
+  "schema": "imgai.design-spec/1",
+  "id": "mika-blaze",
+  "name": "Mika Blaze",
+  "created": "2026-10-22T17:23:47",
+  "style": "roster-lowpoly",
+  "style_prompt": "premium stylized low-poly 3D game character and vehicle concept art in the look of polished indie/AA stylized games: clearly visible faceted planar geometry with simplified chunky forms, flat-shaded polygon facets with subtle gradients, slightly exaggerated anime-inspired proportions, large readable shapes, clean cel-like color blocking, coherent clean materials, soft studio lighting, controlled saturated colors, not realistic, not a photograph, no skin pores, no fabric micro detail, no clutter",
+  "style_negative": "photorealistic, photograph, realistic skin, realistic fabric texture, 2d flat illustration, comic outline, extremely primitive blocky geometry, noisy micro detail, clutter, text, watermark, logo, extra limbs, deformed, cropped, inconsistent materials",
+  "background": "plain uniform light neutral gray studio background, no floor pattern, no text, no watermark",
+  "character": {
+    "name": "Mika Blaze",
+    "type": "adult arena-rock lead performer turned arcade racing driver, broad-shouldered man in his early thirties",
+    "outfit": "fitted black racing jacket with red panel sections and dark silver armor-like shoulder plates, red racing trousers with black knee guards, warm gold trim lines, heavy black boots with silver toe caps",
+    "colors": {
+      "red": "#C8201E",
+      "black": "#17181B",
+      "dark silver": "#7F858C",
+      "warm gold": "#D9A441"
+    },
+    "accessories": "black open-face racing helmet with a red central ridge stripe, gold guitar-pick shaped emblem on the chest, fingerless black gloves with silver knuckle plates, wide gold belt buckle",
+    "personality": "bold, energetic, confident performer with a wide stance",
+    "proportions": "athletic and broad, 6.5 heads tall, strong shoulders, large readable boots and gloves",
+    "description": "inspired by Hard Rock / Arena Rock music culture without costume parody, bold, energetic, lead-performer",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4101,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4101,
+        "score": 1.626,
+        "candidates": 1
+      },
+      "front": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "character/front.png",
+        "seed": 5110,
+        "score": 1.677,
+        "candidates": 2
+      },
+      "side": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "character/side.png",
+        "seed": 5110,
+        "score": 1.63,
+        "candidates": 2
+      },
+      "back": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "character/back.png",
+        "seed": 4101,
+        "score": 1.628,
+        "candidates": 2
+      },
+      "three-quarter": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "character/three-quarter.png",
+        "seed": 4101,
+        "score": 1.658,
+        "candidates": 2
+      }
+    },
+    "front_only": "gold guitar-pick shaped emblem on the chest, wide gold belt buckle, confident grin",
+    "back_only": "plain back of the black racing jacket with one vertical red stripe along the spine and thin gold trim lines, dark silver shoulder plates seen from behind, back of the black helmet with the red central ridge stripe, wide black belt without buckle seen from behind",
+    "side_only": "wearing the black open-face racing helmet with the red central ridge stripe in profile, dark silver shoulder plate, black fingerless glove with silver knuckle plates, red trousers with black knee guard, black boot with silver toe cap"
+  },
+  "consistency": {
+    "method": "fixed textual design spec + shared seed + automatic candidate scoring",
+    "reference_conditioning": false,
+    "note": "MOSS-Image and Z-Image ignore -r reference images in this engine build; views are similar but not identical. See validation.md for measured deviations."
+  },
+  "updated": "2026-10-22T18:30:28",
+  "validation": {
+    "checked": "2026-10-22T17:28:08",
+    "automatic_checks": 17,
+    "not_passed": 0
+  },
+  "vehicle": {
+    "type": "kart",
+    "description": "aggressive broad powerful kart: wide low stance, big rear tires, oversized side pods with red and black panels, silver engine block with exposed gold-trimmed exhaust pipes, wide front bumper with a bold gold stripe, subtle amplifier-grille inspired side vents. Design DNA of the driver's Hard Rock / Arena Rock identity, bold, energetic, lead-performer",
+    "colors": {
+      "red": "#C8201E",
+      "black": "#17181B",
+      "dark silver": "#7F858C",
+      "warm gold": "#D9A441"
+    },
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4101,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4101,
+        "score": 1.682,
+        "candidates": 1
+      },
+      "front": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "vehicle/front.png",
+        "seed": 5110,
+        "score": 1.8,
+        "candidates": 2
+      },
+      "side": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "vehicle/side.png",
+        "seed": 5110,
+        "score": 1.613,
+        "candidates": 2
+      },
+      "back": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "vehicle/back.png",
+        "seed": 5110,
+        "score": 1.8,
+        "candidates": 2
+      },
+      "top": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "vehicle/top.png",
+        "seed": 4101,
+        "score": 1.598,
+        "candidates": 2
+      },
+      "materials": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "vehicle/materials.png",
+        "seed": 4101,
+        "score": 0.782,
+        "candidates": 1
+      }
+    },
+    "rear_only": "silver engine block with two gold-trimmed exhaust pipes pointing at the viewer, rear axle with two big black rear tires, back of the black bucket seat, black rear bumper, red and black side pods seen from behind"
+  },
+  "frozen": {
+    "frozen": "2026-10-22T18:11:46",
+    "note": "Hero art approved by the user 2026-10-22; repair must not touch these files.",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "e745681d96b38f53c79f1fd5239415dd5c6a3b3c2294885b120e94aa65010654"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "f5e2314515aa6f040e403c905c9a0103bf0dee07ee6ac6e5378c7010e988bcd8"
+      }
+    },
+    "palette": {
+      "red": "#C8201E",
+      "black": "#17181B",
+      "dark silver": "#7F858C",
+      "warm gold": "#D9A441"
+    },
+    "vehicle_palette": {
+      "red": "#C8201E",
+      "black": "#17181B",
+      "dark silver": "#7F858C",
+      "warm gold": "#D9A441"
+    },
+    "proportions": {
+      "character": {
+        "bbox_aspect": 0.577,
+        "fill": 0.459,
+        "image_size": [
+          576,
+          768
+        ]
+      },
+      "vehicle": {
+        "bbox_aspect": 1.893,
+        "fill": 0.639,
+        "image_size": [
+          768,
+          576
+        ]
+      }
+    },
+    "recurring_details": {
+      "character": [
+        "gold guitar-pick/heart emblem on the chest (front only)",
+        "wide gold belt with buckle (front)",
+        "dark silver armor-like shoulder plates",
+        "black helmet with red central ridge stripe",
+        "black fingerless gloves with silver knuckle plates",
+        "black boots with silver toe caps",
+        "red trousers with black knee guards",
+        "gold trim lines on jacket"
+      ],
+      "kart": [
+        "wide low stance with big rear tires",
+        "black/red side pods with vent slits",
+        "silver engine block with gold-trimmed exhaust pipes at the rear",
+        "long pointed nose with a gold lightning-like stripe",
+        "wide front spoiler with gold edge",
+        "tubular silver chassis, black bucket seat, black steering wheel"
+      ]
+    }
+  },
+  "qa": {
+    "status": "REVIEW_REQUIRED",
+    "checked": "2026-10-22T18:30:28",
+    "counts": {
+      "PASS": 69,
+      "REVIEW_REQUIRED": 2,
+      "FAIL": 0
+    }
+  }
+}

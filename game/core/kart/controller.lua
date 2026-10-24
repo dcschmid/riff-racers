@@ -29,6 +29,7 @@ end
 -- and a missing limit is none, so dry handling is unchanged.
 function M.step(k, input, t, world, env, dt, emit)
     k.throttle=input.throttle
+    k.brake=input.brake                      -- read by the racer view (locking wheels, glowing brake discs); handling never reads it back
     local fx, fz = math.sin(k.yaw), math.cos(k.yaw)
     local forward = k.vx*fx + k.vz*fz
     local previous_forward=forward

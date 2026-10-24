@@ -30,7 +30,7 @@ local used,seen={},{}
 for _,e in ipairs(definitions.data.race_entries) do
     used[e.kart]=(used[e.kart] or 0)+1
     check(not seen[e.driver],"each roster entry is a distinct driver profile");seen[e.driver]=true
-    check(e.kart~="static_spark","no AI entrant is handicapped by the slowest kart; it stays a garage choice")
+    check(e.kart~="static_spark","no AI entrant is handicapped by the slowest kart; it stays a kart choice")
 end
 local distinct=0;for _,n in pairs(used) do distinct=distinct+1;check(n<=4,"no kart carries more than a third of the field") end
 check(distinct>=4,"the AI field still shows several kart bodies")

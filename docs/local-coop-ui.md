@@ -190,8 +190,7 @@ its native engine independent of other builds running in the shared workspace.
 ## 15. Limitations and cleanup
 
 The roster previews show the existing fixed co-op racers in their default
-appearance; equipped Garage paint is still applied in gameplay and is not
-reflected in these baked sprites. Existing controller mapping support and
+appearance. Existing controller mapping support and
 keyboard-P1 ownership rules are unchanged. The compact device panel summarizes
 overflow. Existing keyboard/controller navigation remains the interaction
 model; mouse joining was not introduced.
@@ -208,6 +207,4 @@ changes are preserved. The final diff has no whitespace errors.
 
 Validate physical controllers on the intended shipping platforms, including
 vendor-specific reconnect behavior. If controller mapping exposes reliable
-vendor glyphs, extend the existing footer helper with those prompts. Add
-Garage-paint preview variants only if matching equipped appearance becomes a
-product requirement; the current sprites avoid a separate rendering subsystem.
+vendor glyphs, extend the existing footer helper with those prompts. The current sprites avoid a separate rendering subsystem.

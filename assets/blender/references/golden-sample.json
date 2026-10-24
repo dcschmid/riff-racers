@@ -2,7 +2,7 @@
   "mika-blaze": {
     "path": "assets/blender/references/mika-blaze.png",
     "sha256": "602e4c4d0793122f1296619086f4014f1a340ae986263155bd3b3e7bb18eecec",
-    "provenance": "User-provided Mika Blaze reference sheet (2026-10-06, red/black/white redesign); visual source of truth for the premium stylized rebuild; no license assertion; not embedded in runtime assets"
+    "provenance": "User-provided Mika Blaze reference sheet (2026-10-06, red/black/white redesign); visual source of truth for the premium stylized rebuild; no license assertion; not embedded in runtime assets; SUPERSEDED 2026-10-23 by the hard-rock redesign (mika-blaze-hardrock-*); kept as the record of the 2026-10-07 benchmark"
   },
   "kira-volt": {
     "path": "assets/blender/references/kira-volt.png",
@@ -23,5 +23,60 @@
     "path": "assets/blender/references/driver-01.png",
     "sha256": "6ac9608f79f6f34989698cb58f5b96d1b90293d53c40e2a2cb9fe050df9d9674",
     "provenance": "User-provided Driver 01 concept sheet (sheet label \"Nova\"; internal id driver_01, 2026-10-17); primary visual source of truth; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-character-back": {
+    "path": "assets/blender/references/mika-blaze-hardrock/character-back.png",
+    "sha256": "90aab831f4d15c04d7b3bdfd8b7bccc5c7796734a1c2ad24c11003232b8ad58f",
+    "provenance": "User-approved Mika Blaze hard-rock character reference (character-back.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-character-front": {
+    "path": "assets/blender/references/mika-blaze-hardrock/character-front.png",
+    "sha256": "1fd1abc0b9de0d4a5f6256c6b84fecc0b1b4f36538c1188604b9c5d0ad3a9d39",
+    "provenance": "User-approved Mika Blaze hard-rock character reference (character-front.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-character-hero": {
+    "path": "assets/blender/references/mika-blaze-hardrock/character-hero.png",
+    "sha256": "e745681d96b38f53c79f1fd5239415dd5c6a3b3c2294885b120e94aa65010654",
+    "provenance": "User-approved Mika Blaze hard-rock character reference (character-hero.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-character-side": {
+    "path": "assets/blender/references/mika-blaze-hardrock/character-side.png",
+    "sha256": "dbf3ffd9e9d9241177d629bc149f0dc09f23a9f1bba3690ae3cd7d4b1dbcea1c",
+    "provenance": "User-approved Mika Blaze hard-rock character reference (character-side.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-character-three-quarter": {
+    "path": "assets/blender/references/mika-blaze-hardrock/character-three-quarter.png",
+    "sha256": "4419f0af5a78d40b6396675ac1e392092eaa3b58f8156f57b7f622d4dee9d274",
+    "provenance": "User-approved Mika Blaze hard-rock character reference (character-three-quarter.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-design-spec": {
+    "path": "assets/blender/references/mika-blaze-hardrock/design-spec.json",
+    "sha256": "f57ddc3ff4ae4604c25c91ae00df51447ccbe843b871ed9fd6c489d2bd9b9562",
+    "provenance": "User-approved Mika Blaze hard-rock design spec reference (design-spec.json, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-kart-back": {
+    "path": "assets/blender/references/mika-blaze-hardrock/kart-back.png",
+    "sha256": "dbcbec2bf1febf0fea2d7e7b2018766533ddec7db06a4a5815b1e4ba78aed520",
+    "provenance": "User-approved Mika Blaze hard-rock kart reference (kart-back.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-kart-front": {
+    "path": "assets/blender/references/mika-blaze-hardrock/kart-front.png",
+    "sha256": "18a3b8233f6211aeb4f261e5bf7d524c8490a5fd6db844817fcdc61e5cb3ec30",
+    "provenance": "User-approved Mika Blaze hard-rock kart reference (kart-front.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-kart-hero": {
+    "path": "assets/blender/references/mika-blaze-hardrock/kart-hero.png",
+    "sha256": "f5e2314515aa6f040e403c905c9a0103bf0dee07ee6ac6e5378c7010e988bcd8",
+    "provenance": "User-approved Mika Blaze hard-rock kart reference (kart-hero.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-kart-side": {
+    "path": "assets/blender/references/mika-blaze-hardrock/kart-side.png",
+    "sha256": "5d055c340ee69559c747a20941a3165d14cbfbc4e712d0a8a051f51291a3e908",
+    "provenance": "User-approved Mika Blaze hard-rock kart reference (kart-side.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-hardrock-kart-top": {
+    "path": "assets/blender/references/mika-blaze-hardrock/kart-top.png",
+    "sha256": "4d40e98a4d750e8c77fa417b7a1db181d96871526719ac205266cf382dde417b",
+    "provenance": "User-approved Mika Blaze hard-rock kart reference (kart-top.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
   }
 }

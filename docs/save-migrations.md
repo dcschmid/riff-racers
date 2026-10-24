@@ -47,7 +47,7 @@ before rename leaves the primary untouched. Browser IndexedDB sync is asynchrono
 this does **not** promise desktop power-loss atomicity. Wait after saving before
 closing, and test reload on the actual browser/origin.
 
-Additive profile fields do not need a version. The Garage added `seen_rewards` and per-difficulty `best_position` without a bump: both are defaulted in `sanitize` (a save without `seen_rewards` counts the rewards it already owns as seen; a missing `best_position` only leaves requirement progress at "raced, placement unknown"), and an older build simply ignores them. Bump the version when old data must be rewritten, not when a field is added.
+Additive profile fields do not need a version: a field the code no longer reads is simply dropped at the next save, and an older build ignores a field it does not know. The Garage fields `equipped`, `seen_rewards` and `garage_loadouts` (and the per-difficulty `best_position` added with it, which stays) were removed this way on 2026-10-23: an old save loads, the three Garage fields are not kept, nothing else changes. Bump the version when old data cannot be read safely.
 
 The expanded [Settings system](settings.md) adds `preferences.version = 1` and
 category groups without changing progression schema 4. The original five mixer
@@ -57,17 +57,8 @@ remain false. Malformed groups, nonfinite values and invalid binding sources are
 sanitized. The old read-only `deadzone` field remains stored for compatibility;
 the new configurable radial steering gate defaults to the former actual native
 20% gate. Settings reset changes these preferences and assists only; Fans,
-records, trophies, unlocks, loadouts, difficulty and intro history survive. It
+records, trophies, unlocks, difficulty and intro history survive. It
 does not invoke a progression migration or create a new save path.
-
-The Backstage Garage also adds `garage_loadouts[kart_id]` without a bump. If absent,
-the existing equipped paint/trail/rim/boost IDs become the selected known kart's
-loadout (otherwise the starter kart). Sanitization copies nested string IDs and
-retains unknown slots for later content. Switching saves the outgoing cosmetics
-and restores the incoming kart's known slots; driver/title/badge remain global.
-Stored unlocks and equipped IDs are retained. Startup reward sync only adds rewards
-already proven by Fans, records, challenges or campaign milestones. Existing
-seen rewards stay seen; newly granted catalog additions may show NEW. See [garage.md](garage.md).
 
 Record layout revisions (`layout`, `legacy_times` inside a record) are such additive fields: see progression.md, "Record layout revision". They are sanitized with the record, survive a save round trip, and an older build simply ignores them (and would show the old times again).
 

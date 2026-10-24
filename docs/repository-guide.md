@@ -9,7 +9,7 @@ decisions; their integration claims and old geometry quotas are historical.
 ## Game and content
 
 - `game.project` boots `game/app/app.collection`: title/menu, settings, track
-  selection, garage, race loading and results. `game/ui` contains the native GUI
+  selection, race loading and results. `game/ui` contains the native GUI
   and its model-based stage showcase; its atlases, fonts and textures are runtime assets.
 - `game/core` owns arcade handling, Bullet queries, AI/difficulty, race rules,
   scoring, rewards, profile migration/storage, input/controllers, local co-op,

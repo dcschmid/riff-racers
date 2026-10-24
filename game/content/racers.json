@@ -5,7 +5,8 @@
       "roster_index": 1,
       "display_name": "Mika Blaze",
       "available": true,
-      "driver_asset": "mika_blaze"
+      "driver_asset": "mika_blaze",
+      "kart_asset": "hard_rock_kart"
     },
     "kira_pulse": {
       "id": "kira_pulse",
@@ -153,7 +154,28 @@
           0.11
         ]
       },
-      "animated": true
+      "animated": true,
+      "motion_clips": {
+        "start": "start_anticipation",
+        "left_hard": "drive_left_hard",
+        "right_hard": "drive_right_hard",
+        "drift_left": "drive_drift_left",
+        "drift_right": "drive_drift_right",
+        "drift_end_left": "drive_drift_left_exit",
+        "drift_end_right": "drive_drift_right_exit",
+        "hit_left": "drive_hit_left",
+        "hit_right": "drive_hit_right",
+        "angry_left": "drive_angry_left",
+        "angry_right": "drive_angry_right",
+        "brake_hard": "drive_brake_hard",
+        "handbrake": "drive_handbrake",
+        "small_victory": "victory_small",
+        "stand_victory": "victory_stand",
+        "victory_hold": "victory_hold",
+        "defeat_hold": "defeat_hold",
+        "small_victory_hold": "victory_small_hold",
+        "stand_victory_hold": "victory_stand_hold"
+      }
     },
     "driver_01": {
       "id": "driver_01",
@@ -406,6 +428,112 @@
         ]
       ],
       "audio_profile": "road_howler"
+    },
+    "hard_rock_kart": {
+      "id": "hard_rock_kart",
+      "display_name": "Hard Rock Kart",
+      "model": "assets/processed/karts/hard-rock-kart.glb",
+      "factory": "#karts_hard_rock_kart",
+      "handling": {
+        "speed": 1,
+        "acceleration": 1,
+        "grip": 1,
+        "drift": 1,
+        "steering": 1,
+        "weight": 1,
+        "boost_retention": 1
+      },
+      "seat": [
+        0,
+        0,
+        0
+      ],
+      "wheels": [
+        [
+          -0.655,
+          0.223,
+          0.698
+        ],
+        [
+          0.655,
+          0.223,
+          0.698
+        ],
+        [
+          -0.625,
+          0.27,
+          -0.979
+        ],
+        [
+          0.625,
+          0.27,
+          -0.979
+        ]
+      ],
+      "wheel_factory": "#wheels_hard_rock_kart_wheel_rear",
+      "wheel_radius": 0.27,
+      "front_wheel_factory": "#wheels_hard_rock_kart_wheel_front",
+      "front_wheel_radius": 0.223,
+      "steering_wheel": {
+        "factory": "#wheels_hard_rock_kart_steering",
+        "position": [
+          0,
+          0.82,
+          0.41
+        ],
+        "tilt": -74,
+        "max_angle": 92
+      },
+      "audio_profile": "riff_runner",
+      "handbrake_lever": {
+        "factory": "#wheels_hard_rock_kart_handbrake",
+        "position": [
+          -0.272,
+          0.29,
+          -0.03
+        ],
+        "fps": 30,
+        "curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -4.87,
+          -17.2,
+          -31.11,
+          -38.89,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -38.89,
+          -31.11,
+          -21.0,
+          -10.89,
+          -3.11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
     }
   },
   "entries": [

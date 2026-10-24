@@ -1,4 +1,4 @@
--- Number formatting shared by menu screens (results, Garage). Pure Lua.
+-- Number formatting shared by menu screens (results). Pure Lua.
 local M={}
 -- 1234567 -> "1,234,567"; rounds to a whole number and treats anything that is not a number as 0.
 function M.thousands(n)

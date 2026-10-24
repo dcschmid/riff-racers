@@ -21,7 +21,6 @@ function init(self)
     -- A saved WINDOWED choice (game.project starts fullscreen) is applied by one early engine restart.
     if require("game.core.preferences.display").sync(state.settings) then return end
     if require("game.core.preferences.display").fit_fullscreen() then require("game.render.quality").set_render_cap(require("game.core.preferences.display").render_cap) end
-    if #require("game.core.progression.rewards").sync(state.settings)>0 then preferences.save(state.settings) end
     require("game.core.launcher").profile_ready=true
     local test_music=require("game.core.build_info").dev_config("racing.test_music","0")
     audio_startup.init(self,test_music~="1" and require("game.core.build_info").dev_config("racing.music_enabled","1")~="0")
@@ -42,7 +41,6 @@ function init(self)
         seeds.seed(state.settings,require("game.core.build_info").dev_config("racing.menu_campaign",""))
         print("SHELL_CAMPAIGN_PROFILE "..seeds.describe(state.settings))
     end
-    if self.probe then require("game.app.garage_probe").seed(state.settings,require("game.core.build_info").dev_config("racing.menu_garage","")) end
     if self.probe then require("game.app.campaign_probe").seed_tour(state.settings,require("game.core.build_info").dev_config("racing.menu_coop_tour","")) end
     if self.probe then print("SHELL_ASSISTS auto_recovery="..tostring(state.settings.assists.auto_recovery).." track_guidance="..tostring(state.settings.assists.track_guidance)) end
     -- Developer/probe only: size the window to check shell layouts at other resolutions.

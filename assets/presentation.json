@@ -110,13 +110,32 @@
    "drive_idle",
    "drive_left",
    "drive_right",
+   "drive_left_hard",
+   "drive_right_hard",
    "drive_accel",
    "drive_brake",
    "drive_hit",
    "garage_idle",
    "victory",
    "defeat",
-   "stand_idle"
+   "stand_idle",
+   "start_anticipation",
+   "drive_drift_left",
+   "drive_drift_right",
+   "drive_drift_left_exit",
+   "drive_drift_right_exit",
+   "drive_hit_left",
+   "drive_hit_right",
+   "drive_angry_left",
+   "drive_angry_right",
+   "drive_brake_hard",
+   "drive_handbrake",
+   "victory_small",
+   "victory_stand",
+   "victory_hold",
+   "defeat_hold",
+   "victory_small_hold",
+   "victory_stand_hold"
   ],
   "default_animation": "drive_idle"
  },
@@ -174,6 +193,11 @@
   "model": "assets/processed/karts/road-howler.glb",
   "factory": "karts_road_howler"
  },
+ "hard-rock-kart": {
+  "category": "karts",
+  "model": "assets/processed/karts/hard-rock-kart.glb",
+  "factory": "karts_hard_rock_kart"
+ },
  "kart-wheel": {
   "category": "wheels",
   "model": "assets/processed/karts/kart-wheel.glb",
@@ -183,6 +207,26 @@
   "category": "wheels",
   "model": "assets/processed/karts/riff-runner-wheel.glb",
   "factory": "wheels_riff_runner_wheel"
+ },
+ "hard-rock-kart-wheel-front": {
+  "category": "wheels",
+  "model": "assets/processed/karts/hard-rock-kart-wheel-front.glb",
+  "factory": "wheels_hard_rock_kart_wheel_front"
+ },
+ "hard-rock-kart-wheel-rear": {
+  "category": "wheels",
+  "model": "assets/processed/karts/hard-rock-kart-wheel-rear.glb",
+  "factory": "wheels_hard_rock_kart_wheel_rear"
+ },
+ "hard-rock-kart-steering": {
+  "category": "wheels",
+  "model": "assets/processed/karts/hard-rock-kart-steering.glb",
+  "factory": "wheels_hard_rock_kart_steering"
+ },
+ "hard-rock-kart-handbrake": {
+  "category": "wheels",
+  "model": "assets/processed/karts/hard-rock-kart-handbrake.glb",
+  "factory": "wheels_hard_rock_kart_handbrake"
  },
  "piston-head": {
   "category": "environment",

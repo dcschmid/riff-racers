@@ -98,7 +98,7 @@ end
 -- Static rules, with the numbers read from content. Each line is true of the shipped co-op code.
 function M.rules(unlock_position)
     return {"Each racer keeps their own finishing place.","Fans go to your shared profile, once per race.",
-        "Trophies use the better finish; top "..unlock_position.." unlocks the next track.","Challenges and Garage rewards work as in Solo."}
+        "Trophies use the better finish; top "..unlock_position.." unlocks the next track.","Challenges work as in Solo."}
 end
 -- i: {profile, cards, ready, missing, unlock_all} (+ optional catalog/tour/config/campaign/difficulty for tests)
 function M.select(i)

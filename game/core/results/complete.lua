@@ -2,7 +2,6 @@ local config=require "game.content.foundation.progression"
 local difficulty=require "game.core.race.difficulty"
 local standings=require "game.core.results.standings"
 local challenges=require "game.core.progression.challenges"
-local rewards=require "game.core.progression.rewards"
 local records=require "game.core.progression.records"
 local campaign=require "game.core.progression.campaign"
 local M={}
@@ -25,7 +24,6 @@ function M.individual(session,launch,profile,id)
     local base=config.completion+r.position_reward*config.placement_weight+r.riff_score*config.riff_weight+r.bonus_score*config.bonus_weight
     r.progression_earned=math.floor(base*difficulty.get(r.difficulty).reward_multiplier)
     for _,c in ipairs(r.challenges_completed) do r.progression_earned=r.progression_earned+((c.reward or {}).fans or 0) end
-    r.rewards_unlocked={}
     return r
 end
 function M.result(session,launch,profile)
@@ -46,7 +44,6 @@ function M.commit(r,profile,save)
     r.campaign=campaign.apply(profile,r,catalog.track_ids(track and track.world_id),track and track.world_id)
     profile.discoveries[r.track_id]=profile.discoveries[r.track_id] or {}
     for id in pairs(r.telemetry.routes) do profile.discoveries[r.track_id][id]=true end
-    r.rewards_unlocked=rewards.unlock(r,profile)
     if r.tour then require("game.core.coop.tour").apply(profile,r) end
     -- Bound the idempotency ledger while retaining the current result.
     local keys={};for id in pairs(profile.awarded) do keys[#keys+1]=id end;table.sort(keys)

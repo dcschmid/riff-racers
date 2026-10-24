@@ -37,7 +37,6 @@ function M.update(self,enter)
             if session.debug_scoring then
                 print("RIFF_PROGRESSION awarded="..state.result.progression_earned)
                 for _,c in ipairs(state.result.challenges_completed) do print("RIFF_CHALLENGE completed="..c.id) end
-                for _,r in ipairs(state.result.rewards_unlocked) do print("RIFF_UNLOCK reward="..r.id) end
             end
             -- Solo opens on the RESULTS page; the live table above was only the waiting room for the field.
             if r.mode~="coop" and state.result_page=="standings" then state.result_page="results" end

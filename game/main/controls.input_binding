@@ -52,8 +52,7 @@ key_trigger { input: KEY_INSERT action: "weather_seed" }
 key_trigger { input: KEY_F7 action: "probe_resize" }
 key_trigger { input: KEY_PAGEUP action: "page_up" }
 key_trigger { input: KEY_PAGEDOWN action: "page_down" }
-key_trigger { input: KEY_TAB action: "garage_category" }
-key_trigger { input: KEY_E action: "garage_rotate" }
+key_trigger { input: KEY_TAB action: "menu_tab" }
 
 # Separate physical gameplay sources. Menu / pause bindings above stay fixed.
 key_trigger { input: KEY_A action: "key_a" }

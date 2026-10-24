@@ -1,7 +1,7 @@
 -- Probe-only fixture (racing.boot_mode=results, racing.menu_probe=1): commits one synthetic race through the real
 -- complete.commit / campaign rules and opens the real RESULTS screen, so the reveal can be driven and photographed
 -- without a three-minute race. Never active in normal play.
--- racing.menu_results="track=iron_chorus,pos=1,grid=8,difficulty=headliner,fans=1250,record=1,challenges=2,rewards=1"
+-- racing.menu_results="track=iron_chorus,pos=1,grid=8,difficulty=headliner,fans=1250,record=1,challenges=2"
 -- Earlier progress comes from racing.menu_campaign (see campaign_probe.lua).
 local state=require "game.app.state"
 local catalog=require "game.content.catalog"
@@ -38,7 +38,7 @@ function M.result(o,profile)
         driver_id=entries[1].driver,kart_id=entries[1].kart,difficulty=o.difficulty or "headliner",assists={},grid_size=grid,lap_count=laps,player_position=position,
         total_time=222.816,best_lap=69.442,riff_score=4200,telemetry={respawns=0,collisions=0,routes={}},standings=field,
         challenges_completed=challenges,challenge_qualifying={},bonuses=bonuses,bonus_score=bonus_score,position_reward=750,race_score=4950+bonus_score,
-        rating="electric",rating_name="Electric",rating_score=4200,progression_earned=tonumber(o.fans) or 1250,rewards_unlocked={},
+        rating="electric",rating_name="Electric",rating_score=4200,progression_earned=tonumber(o.fans) or 1250,
         record_broken=o.record=="1"}
     return r
 end
@@ -51,13 +51,6 @@ function M.boot(self,flow)
     state.mode="solo"
     state.launch={world_id=r.world_id,track_id=r.track_id,driver_id=r.driver_id,kart_id=r.kart_id,mode="solo",race_id=r.race_id}
     complete.commit(r,state.settings,preferences.save)
-    -- rewards=N announces N rewards, cycling through every kind so each category look is on screen.
-    local kinds={{type="badge",name="Rising Fan"},{type="cosmetic_trail",name="Chorus Cyan",color={.2,.85,1}},
-        {type="title",name="Iron Chorus Headliner"},{type="kart_color",name="Chorus Orange",color={1,.42,.12}}}
-    for i=1,tonumber(o.rewards) or 0 do
-        local k=kinds[(i-1)%#kinds+1]
-        r.rewards_unlocked[i]={id="probe_reward_"..i,name=k.name,type=k.type,color=k.color}
-    end
     state.result,state.result_page,state.results_final=r,"results",true
     local cp=r.campaign
     state.new_unlock=cp and cp.unlocked_id

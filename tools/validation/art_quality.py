@@ -10,7 +10,7 @@ except ImportError:
     from glb import GLB
 
 ROOT = Path(__file__).resolve().parents[2]
-CODES = (0, .25, .5, .625, .75, 1)
+CODES = (0, .25, .375, .5, .625, .75, 1)
 
 
 def inspect(path, category='environment', lod=0, require_rig=False, textured=False):

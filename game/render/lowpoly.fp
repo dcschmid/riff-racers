@@ -11,6 +11,7 @@ uniform fs_uniforms {
     mediump vec4 grid; mediump vec4 paint; mediump vec4 wheel_finish; mediump vec4 tint; mediump vec4 fog_color; mediump vec4 concert; mediump vec4 native_lighting;
     mediump vec4 color_grade; mediump vec4 toon; mediump vec4 hdr; mediump vec4 toon_light; mediump vec4 comfort;
     mediump vec4 title_stage; // x: title blend, y: time, z: central LED display
+    mediump vec4 heat; // x: brake heat of this wheel 0..1 (the brake discs, surface code .375, glow with it)
     highp vec4 cam_world; mediump vec4 key_dir; mediump vec4 key_color; mediump vec4 shade_color;
     mediump vec4 fill_color; mediump vec4 haze_warm; mediump vec4 haze;
     mediump vec4 r2_a; mediump vec4 r2_sky; mediump vec4 r2_ground; mediump vec4 r2_road; mediump vec4 r2_sun; mediump vec4 r2_rim; mediump vec4 r2_fx; mediump vec4 r2_tone;
@@ -26,7 +27,7 @@ uniform fs_uniforms {
 };
 uniform sampler2D shadow_map;
 uniform sampler2D marks_map;
-// Surface codes in COLOR_0 alpha. 0 emissive, .25 hair, .5 metal, .625 skin,
+// Surface codes in COLOR_0 alpha. 0 emissive, .25 hair, .375 brake disc (steel that glows with the wheel's heat), .5 metal, .625 skin,
 // .75 satin paint/legacy skin+hair, 1 matte cloth/road/rubber. Never transparency.
 // Codes are constant per face, so cheap step selects are exact.
 float code_band(float code, float center, float width) {
@@ -106,7 +107,8 @@ void main() {
         return;
     }
     float hair = code_band(code, .25, .08);
-    float metal = code_band(code, .5, .08);
+    float disc = code_band(code, .375, .06);
+    float metal = max(code_band(code, .5, .08), disc);
     float skin = code_band(code, .625, .06);
     float satin = code_band(code, .75, .06);
     float matte = step(.9, code);
@@ -378,6 +380,12 @@ void main() {
     glow *= mix(1.0, 0.55 + 0.45 * smoothstep(0.45, 0.85, energy), amber);
     emissive = max(emissive, concert.z);
     color = mix(color, albedo * glow * hdr.x, emissive); // hdr.x: emissive gain of the float scene target (1 when LDR)
+    // Brake discs glow with the wheel's heat (heat.x, written per wheel by game/core/racers/tyres.lua through view.lua): dull red, then orange, then yellow-white.
+    // Emissive, so the bloom mask and the haze treat a hot disc like a lamp. A cold disc (heat 0) is plain steel.
+    float hot = disc * smoothstep(.04, .3, heat.x);
+    vec3 incandescent = mix(vec3(.62, .06, .01), mix(vec3(1.0, .30, .04), vec3(1.0, .76, .36), smoothstep(.55, 1.0, heat.x)), smoothstep(.12, .6, heat.x));
+    color = mix(color, incandescent * (.6 + .9 * heat.x) * hdr.x, hot);
+    emissive = max(emissive, hot);
     if (title_stage.x > .001) color = mix(color, title_lighting(color, albedo, n, v, emissive), title_stage.x);
 
     // Layered haze: denser near the ground, warm toward the painted festival glows.

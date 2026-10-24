@@ -18,7 +18,7 @@ Foundation JSON is editable; matching Lua is generated with `./tools/assets data
 | Driving assists | Auto Recovery and Track Guidance independently saved; no progression penalty | [difficulty.md](difficulty.md) |
 | Iron Chorus challenges | Top 3, Backstage Cut, 24200 Riff Score, zero respawns (an automatic off-track reset counts as a respawn), lap below 70 seconds; higher difficulty qualification retained | [challenges.md](challenges.md) |
 | Progression | Fans from completion, placement, style, bonuses and challenges; difficulty increases race earnings | [progression.md](progression.md) |
-| Rewards | Badge, titles, Encore paint and Headliner+ challenge trail; ownership schema supports future content types | [rewards.md](rewards.md) |
+| Rewards | Badge, titles, Encore paint and Headliner+ challenge trail (removed with the Garage on 2026-10-23) | - |
 | Save data | Canonical version-2 profile, version-1 migration, backup, pending writes, future-version protection, overall/difficulty records | [progression.md](progression.md) |
 | Championship preparation | Separate configured points and pure cumulative standings adapter; no tournament mode/UI | [results.md](results.md) |
 

@@ -15,7 +15,7 @@ repeat/neutral rules are preserved.
 - New `layout.lua`, `surface.lua`, `panels.lua`, `hud.lua`, `ambience.lua` beside it:
   geometry, native procedural surfaces, focus styling, branding/help, ambient motion.
 - `game/ui/showcase/pose.lua` and `stage.script`: additive main-menu camera pose and
-  title-style light pools; existing title, garage and other-menu paths remain.
+  title-style light pools; existing title and other-menu paths remain.
 - `game/ui/showcase/title_stage.glsl`: main-menu-only multicolour LED cells, warm
   continuous waveform and graphic floor trim. No geometry/export changes.
 - New `game/ui/showcase/menu_sky.glsl`, `game/render/sky.fp` and `sky.material`:
@@ -87,7 +87,7 @@ for all five drivers; `input-smoke` passed acceleration, charged drift/boost, pa
 resume and restart. `menu-smoke` passed the complete keyboard journey, SOLO race
 loading/return, nested screens, all credits pages and Quit. `menu-gamepad-smoke`
 passed through a Linux virtual Xbox driver: A/B/Start, D-pad, analog sticks, race
-pause/return, Controls/Settings, credits bumpers, Garage and disconnect handling.
+pause/return, Controls/Settings, credits bumpers and disconnect handling.
 No physical controller was available.
 
 Additional native checks opened all six menu commands and returned, seeded 900 Fans

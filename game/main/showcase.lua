@@ -1,4 +1,4 @@
--- Opt-in art review camera (racing.showcase=1..12); normal play never loads a view.
+-- Opt-in art review camera (racing.showcase=1..15); normal play never loads a view.
 -- Frames the player's driver/kart in the real engine renderer with real lighting.
 local M={}
 local VIEWS={
@@ -16,13 +16,15 @@ local VIEWS={
     {offset={1.5,2.6,-4},target={-13,1.4,-3.5},fov=62}, -- 12 pit review: from the middle of a pit lane across the apron into the service bays on its left (start the kart on the lane)
     {offset={0,1.3,1.55},target={0,1.255,-.1},fov=15},   -- 13 driver face close-up, straight on (likeness review)
     {offset={-.85,1.31,1.3},target={0,1.255,-.1},fov=15}, -- 14 driver face close-up, three-quarter (likeness review)
+    {offset={-3.6,.9,0},target={0,.62,0},fov=30},        -- 15 side profile from the driver's right (the hand brake lever side)
 }
 function M.new()
     local index=tonumber(require("game.core.build_info").dev_config("racing.showcase","0")) or 0
-    return VIEWS[index]
+    return VIEWS[index] or require("game.main.photo").new()       -- racing.photo: free camera for track screenshots (photo.lua; nil in normal play)
 end
 function M.step(view,kart,track)
     if not view then return end
+    if view.photo then return require("game.main.photo").step(view,kart,track) end
     if view.fit then
         -- Above the middle of the road network, high enough that its longer side fits the field of view; a little behind the vertical so the look-at stays defined.
         if not view.box then

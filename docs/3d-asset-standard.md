@@ -37,7 +37,7 @@ requires its own structural checks.
 
 The current project binds the opaque `Surface` slot to a COLOR_0 palette shader.
 RGB is palette color; alpha is a constant surface response per face:
-0 emissive, .25 hair, .5 metal, .625 skin, .75 satin/paint, 1 matte. It is not opacity.
+0 emissive, .25 hair, .375 brake disc (steel that glows with the wheel's heat), .5 metal, .625 skin, .75 satin/paint, 1 matte. It is not opacity.
 Garage recoloring depends on .75; fixed cockpit/trim must retain their codes.
 This is a project material binding, not an engine-wide one-material ceiling.
 Multiple master materials remain intact. To deliver textures or new runtime slots,

@@ -7,7 +7,6 @@ local M={map={
     best="personal_best",
     record="personal_best",
     challenge="challenge_complete",
-    reward="reward_unlock",
     unlock="reward_unlock",
     world={"challenge_complete",{"reward_unlock",.28}},
     perfect={"challenge_complete",{"reward_unlock",.28},{"personal_best",.56}},
@@ -22,7 +21,7 @@ end
 function M.play(step)
     local service=require "game.core.audio.service"
     if step=="record" then service.music_hook("new_record")
-    elseif step=="unlock" or step=="reward" then service.music_hook("reward_unlock") end
+    elseif step=="unlock" then service.music_hook("reward_unlock") end
     for _,e in ipairs(entries(step)) do
         local options=e[3] and {gain=e[3]} or nil
         if (e[2] or 0)>0 then service.schedule(e[1],e[2],options) else service.play_ui(e[1],options) end
@@ -34,6 +33,6 @@ function M.classified(r)
     local cp=r.campaign
     if r.record_broken then service.schedule("personal_best",.2);service.music_hook("new_record") end
     if #r.challenges_completed>0 then service.schedule("challenge_complete",.7) end
-    if #r.rewards_unlocked>0 or (cp and cp.unlocked_id) then service.schedule("reward_unlock",1.2);service.music_hook("reward_unlock") end
+    if cp and cp.unlocked_id then service.schedule("reward_unlock",1.2);service.music_hook("reward_unlock") end
 end
 return M

@@ -165,4 +165,172 @@ s=motion.new(rich);lap(s,.2,0)
 motion.kart_collision(s,9.0);c=motion.step(s,DT,12,0);assert(c=="drive_spin","a heavy kart collision also spins the driver")
 s=motion.new(extra);lap(s,.2,0)
 motion.wall_contact(s,12.0);c=motion.step(s,DT,12,0);assert(c=="drive_hit","drivers without a spin clip get a hit at any impact")
-print("DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing")
+-- ===== fully animated seat (optional clips): drift, side hits, rival bumps, hard braking, hand brake, graded results =====
+local seat={left_hard="drive_left_hard",right_hard="drive_right_hard",drift_left="drive_drift_left",drift_right="drive_drift_right",
+    drift_end_left="drive_drift_left_exit",drift_end_right="drive_drift_right_exit",hit_left="drive_hit_left",hit_right="drive_hit_right",
+    angry_left="drive_angry_left",angry_right="drive_angry_right",brake_hard="drive_brake_hard",handbrake="drive_handbrake",
+    small_victory="victory_small",stand_victory="victory_stand",
+    victory_hold="victory_hold",defeat_hold="defeat_hold",small_victory_hold="victory_small_hold",stand_victory_hold="victory_stand_hold"}
+local function tick(state,seconds,speed,steer,context)
+    local c_,r_,n_=state.clip,false,0
+    local t_=0
+    while t_<seconds do
+        local cc,rr=motion.step(state,DT,speed,steer,context)
+        c_=cc
+        if rr then n_=n_+1 end
+        t_=t_+DT
+    end
+    return c_,n_
+end
+local function ramming(i,j,closing,severity) return {driver_id=i,other_id=j,kind="kart",impact_speed=closing,severity=severity} end
+
+-- every optional clip has a blend time and is a loop or a one-shot with a duration
+for key,id in pairs(seat) do
+    if not (key=="left_hard" or key=="right_hard") then
+        assert(motion.BLEND[id],"missing blend for "..id)
+        assert(motion.LOOPING[id] or motion.DURATION[id],"optional clip neither loop nor one-shot: "..id)
+    end
+end
+
+-- side of a rival: the left-hand side of a kart facing +z is +x; yaw 90 degrees faces +x, whose left is -z
+assert(motion.side_of({x=0,z=0,yaw=0},{x=2,z=1})==1,"rival at +x of a kart facing +z is on the left")
+assert(motion.side_of({x=0,z=0,yaw=0},{x=-2,z=1})==-1,"rival at -x is on the right")
+assert(motion.side_of({x=0,z=0,yaw=math.pi/2},{x=1,z=-2})==1,"turning left by 90 degrees keeps the left side consistent")
+assert(motion.side_of({x=0,z=0,yaw=0},{x=0,z=5})==0 and motion.side_of(nil,{x=1,z=1})==0,"straight ahead or no data is unknown")
+
+-- drift: the pose follows the side the drift started on, ends with the exit one-shot, then steering resumes
+s=motion.new(seat);tick(s,.4,15,0)
+clip,restarts=tick(s,.6,15,.7,{drifting=true});assert(clip=="drive_drift_left" and restarts==1,"left drift enters the left drift loop once: "..clip)
+clip,restarts=tick(s,1.0,15,-.2,{drifting=true});assert(clip=="drive_drift_left" and restarts==0,"counter-steering does not flip the drift side")
+clip=tick(s,.05,15,0,{drifting=false});assert(clip=="drive_drift_left_exit","ending the drift plays the exit once: "..clip)
+clip=tick(s,1.2,15,0,{drifting=false});assert(clip=="drive_idle","after the exit the steady clip resumes: "..clip)
+s=motion.new(seat);tick(s,.4,15,0)
+clip=tick(s,.6,15,-.7,{drifting=true});assert(clip=="drive_drift_right","a right drift uses the right loop")
+s=motion.new(rich);tick(s,.4,15,0)
+clip=tick(s,.6,15,.7,{drifting=true});assert(clip=="drive_left_hard","drivers without drift clips keep the hard steering pose while drifting")
+
+-- impacts know their side
+s=motion.new(seat);tick(s,.2,12,0)
+motion.kart_collision(s,3.0,1);c,r=motion.step(s,DT,12,0);assert(c=="drive_hit_left" and r,"a hit from the left uses the left clip")
+s=motion.new(seat);tick(s,.2,12,0)
+motion.kart_collision(s,3.0,-1);c=motion.step(s,DT,12,0);assert(c=="drive_hit_right","a hit from the right uses the right clip")
+s=motion.new(seat);tick(s,.2,12,0)
+motion.kart_collision(s,3.0,0);c=motion.step(s,DT,12,0);assert(c=="drive_hit","an unknown side falls back to the plain hit")
+s=motion.new(extra);tick(s,.2,12,0)
+motion.kart_collision(s,3.0,1);c=motion.step(s,DT,12,0);assert(c=="drive_hit","drivers without side clips keep the plain hit")
+s=motion.new(seat);tick(s,.2,12,0)
+motion.kart_collision(s,3.0,1);motion.step(s,DT,12,0);c,r=motion.step(s,DT,12,0);assert(c=="drive_hit_left" and not r,"the side hit is not restarted every frame")
+c=tick(s,1.2,12,0);assert(c=="drive_idle","the side hit ends and the steady clip resumes")
+
+-- a rival's bump: only the driver who was rammed gets angry
+s=motion.new(seat);tick(s,.2,12,0)
+assert(motion.rival_bump(s,ramming(1,2,6.0,.4),1),"a hard bump from the left queues the outburst")
+c,r=motion.step(s,DT,12,0);assert(c=="drive_angry_left" and r,"the outburst turns towards the rival on the left")
+c=tick(s,.5,12,0);assert(c=="drive_angry_left","the outburst plays on")
+s=motion.new(seat);tick(s,.2,12,0)
+assert(motion.rival_bump(s,ramming(1,2,6.0,.4),-1) and motion.step(s,DT,12,0)=="drive_angry_right","a rival on the right gets the mirrored clip")
+s=motion.new(seat);tick(s,.2,12,0)
+assert(not motion.rival_bump(s,ramming(1,2,6.0,5.5),1),"the driver who rammed the other kart is not angry")
+assert(not motion.rival_bump(s,ramming(1,2,2.0,.1),1),"a scrape below the closing-speed limit is not an outburst")
+assert(not motion.rival_bump(s,{driver_id=1,kind="barrier",impact_speed=9,severity=0},1),"a wall is not a rival")
+assert(not motion.rival_bump(s,{driver_id=1,kind="kart",impact_speed=9,severity=0},1),"a contact without a source kart is not a rival")
+assert(not motion.rival_bump(motion.new(extra),ramming(1,2,6.0,.4),1),"drivers without angry clips ignore the bump")
+-- cooldown: a second bump right after is ignored, a later one counts
+s=motion.new(seat);tick(s,.2,12,0)
+motion.rival_bump(s,ramming(1,2,6.0,.4),1);tick(s,.1,12,0)
+assert(not motion.rival_bump(s,ramming(1,2,6.0,.4),1),"no second outburst while one runs")
+tick(s,4.0,12,0)
+assert(not motion.rival_bump(s,ramming(1,3,6.0,.4),1),"the cooldown holds after the clip ended")
+tick(s,motion.ANGRY_COOLDOWN,12,0)
+assert(motion.rival_bump(s,ramming(1,3,6.0,.4),1),"a later bump counts again")
+-- priority: a heavier hit comes first, the outburst follows; a hit during the outburst interrupts it
+s=motion.new(seat);tick(s,.2,12,0)
+motion.kart_collision(s,3.0,1);motion.rival_bump(s,ramming(1,2,6.0,.4),1)
+c=motion.step(s,DT,12,0);assert(c=="drive_hit_left","the physical reaction plays first")
+c=tick(s,motion.DURATION["drive_hit_left"]+.1,12,0);assert(c=="drive_angry_left","the queued outburst follows the hit: "..c)
+motion.kart_collision(s,3.0,-1);c=motion.step(s,DT,12,0);assert(c=="drive_hit_right","a new hit interrupts the outburst")
+-- a queued bump behind a long reaction is dropped after the window
+s=motion.new(rich);tick(s,.2,12,0)
+-- the outburst never blocks driving: hard steering ends it
+s=motion.new(seat);tick(s,.2,12,0);motion.rival_bump(s,ramming(1,2,6.0,.4),1);tick(s,.3,12,0)
+c=tick(s,.3,12,.9);assert(c=="drive_left_hard","hard steering ends the outburst: "..c)
+-- no outburst while the race is starting
+local seat_start={}
+for key,id in pairs(seat) do seat_start[key]=id end
+seat_start.start="start_anticipation"
+s=motion.new(seat_start);motion.rival_bump(s,ramming(1,2,6.0,.4),1)
+c=motion.step(s,DT,0,0,{phase="countdown"});assert(c=="start_anticipation","the countdown is not interrupted by an outburst: "..c)
+c=tick(s,.4,12,0,{phase="racing"});assert(c=="drive_angry_left","a bump that is still queued plays once the race runs: "..c)
+
+-- harder braking uses its own clip, a normal brake the normal one
+s=motion.new(seat);speed=20;tick(s,.2,speed,0)
+local function brake_run(state,rate)
+    local v,t_=20,0
+    local entered_
+    while t_<.6 do
+        v=math.max(0,v+rate*DT)
+        local cc,rr=motion.step(state,DT,v,0)
+        if rr and (cc=="drive_brake" or cc=="drive_brake_hard") then entered_=cc end
+        t_=t_+DT
+    end
+    return entered_
+end
+assert(brake_run(motion.new(seat),-20)=="drive_brake_hard","a very hard brake plays the hard clip")
+assert(brake_run(motion.new(seat),-12)=="drive_brake","an ordinary brake plays the normal clip")
+assert(brake_run(motion.new(extra),-20)=="drive_brake","drivers without the clip keep the normal brake")
+
+-- hand brake (the game requests it when a drift starts)
+s=motion.new(seat);tick(s,.2,12,0);assert(motion.handbrake(s)==true,"the request is taken")
+c,r=motion.step(s,DT,12,0);assert(c=="drive_handbrake" and r,"the hand brake plays its lever clip")
+assert(motion.DURATION.drive_handbrake==37/30,"the pull clip has 38 frames at 30 fps")
+assert(motion.handbrake(s)==false,"a pull that is running takes no second request")
+c=tick(s,motion.DURATION.drive_handbrake+.1,12,0);assert(c~="drive_handbrake","the pull ends by itself: "..c)
+assert(motion.handbrake(s)==false,"the next pull waits")
+local p0=0
+tick(s,motion.HANDBRAKE_WAIT,12,0);assert(motion.handbrake(s)==true,"after the wait the lever can be pulled again")
+assert(motion.handbrake(motion.new(extra))==false,"a driver without the clip ignores the request")
+s=motion.new(seat);tick(s,.2,12,0);motion.kart_collision(s,3.0,1);assert(motion.handbrake(s)==true)
+c=motion.step(s,DT,12,0);assert(c=="drive_hit_left","a hit has priority over the hand brake")
+-- a request that comes while a hit plays waits behind it for a moment and is dropped (the drift it belonged to is over), not played late
+s=motion.new(seat);tick(s,.2,12,0);motion.kart_collision(s,3.0,1);c=motion.step(s,DT,12,0);assert(c=="drive_hit_left")
+assert(motion.handbrake(s)==true);tick(s,.1,12,0)
+assert(s.handbrake==true,"inside the window a request still waits behind the hit")
+c=tick(s,motion.DURATION.drive_hit_left+.2,12,0)
+assert(c~="drive_handbrake" and s.handbrake==false,"a stale request is dropped after its window: "..c)
+
+-- graded results: only a confirmed finish asks; the winner celebrates, the podium pumps, mid-field is calm, the back is disappointed
+assert(motion.result_clip(1,3,seat,12)=="victory" and motion.result_clip(2,3,seat,12)=="victory_small" and motion.result_clip(3,3,seat,12)=="victory_small")
+assert(motion.result_clip(4,3,seat,12)=="drive_idle" and motion.result_clip(6,3,seat,12)=="drive_idle","mid-field stays calm")
+assert(motion.result_clip(7,3,seat,12)=="defeat" and motion.result_clip(12,3,seat,12)=="defeat","the lower half is disappointed")
+assert(motion.result_clip(1,3,nil,12)=="victory" and motion.result_clip(3,3,{},12)=="victory" and motion.result_clip(4,3,{},12)=="defeat","other drivers keep the established results")
+assert(motion.podium_clip(1,3,seat)=="victory_stand" and motion.podium_clip(5,3,seat)=="stand_idle" and motion.podium_clip(1,3,nil)=="stand_idle","podium clip")
+
+-- result holds: Defold falls back to the bind pose when a once clip ends, so a driver with hold clips hands over to a looping last pose
+for _,hold in ipairs({"victory_hold","defeat_hold","victory_small_hold","victory_stand_hold"}) do
+    assert(motion.LOOPING[hold] and motion.BLEND[hold],"hold clips loop and blend: "..hold)
+end
+for _,case in ipairs({{"victory","victory_hold"},{"defeat","defeat_hold"},{"victory_small","victory_small_hold"},{"victory_stand","victory_stand_hold"}}) do
+    local result,hold=case[1],case[2]
+    local length=motion.RESULT_LENGTH[result]
+    assert(length and length>1,"result length known: "..result)
+    s=motion.new(seat)
+    local clip,restart=motion.present_result(s,DT,result)
+    assert(clip==result and restart,"the result clip starts first: "..result)
+    local restarts,tt=0,DT
+    while tt<length-.05 do clip,restart=motion.present_result(s,DT,result);if restart then restarts=restarts+1 end;tt=tt+DT end
+    assert(clip==result and restarts==0,"the result clip plays out without restarts: "..result)
+    local handed=false
+    while tt<length+.3 do clip,restart=motion.present_result(s,DT,result);if clip==hold and restart then handed=true end;tt=tt+DT end
+    assert(handed and clip==hold,"the hold takes over when the result clip has played out: "..result)
+    local again=0
+    for _=1,120 do clip,restart=motion.present_result(s,DT,result);if restart then again=again+1 end end
+    assert(clip==hold and again==0,"the hold is requested once and stays: "..result)
+end
+-- drivers without hold clips behave as before: the result clip is requested once and nothing follows
+s=motion.new(nil)
+local clip,restart=motion.present_result(s,DT,"victory");assert(clip=="victory" and restart)
+for _=1,600 do clip,restart=motion.present_result(s,DT,"victory");assert(clip=="victory" and not restart,"no hold without the clips") end
+s=motion.new(seat);clip=motion.present_result(s,DT,"victory")
+clip,restart=motion.present_result(s,DT,"defeat");assert(clip=="defeat" and restart and s.result_time<=DT+1e-9,"a new result restarts the timer")
+
+print("DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing, drift, side hits, rival bumps, hand brake, graded results, result holds")

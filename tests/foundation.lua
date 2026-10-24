@@ -126,7 +126,6 @@ do
     check(old.records.iron_chorus.overall.best_total==240 and old.records.iron_chorus.overall.legacy_times.best_total==125.4,"later races improve the new times and leave the parked slot alone")
     check(profile.sanitize({records={iron_chorus={overall={best_total=100,layout=-3,legacy_times="x"}}}}).records.iron_chorus.overall.legacy_times==nil,"malformed layout data is sanitized")
 end
-check(p.unlocks.kart_color.iron_chorus_orange and p.unlocks.title.legendary_chorus,"prestige cosmetics")
 launch.race_id="fixture_2";local next_result=complete.result(s,launch,p)
 check(#next_result.challenges_completed==0,"one-time challenge reward")
 local champ=require("game.core.race.championship").new("future")
@@ -145,8 +144,6 @@ local newly,qualifying=require("game.core.progression.challenges").evaluate(chal
 check(#newly==0 and qualifying.sound_barrier==3,"higher qualification without duplicate challenge payout")
 challenge_result.challenges_completed=newly;challenge_result.challenge_qualifying=qualifying
 require("game.core.progression.challenges").apply(challenge_result,prestige)
-require("game.core.progression.rewards").unlock(challenge_result,prestige)
-check(prestige.unlocks.cosmetic_trail.chorus_cyan,"all Headliner+ prestige reward")
 local list=require("game.content.foundation.tracks").iron_chorus.challenges
 list[#list+1]={id="test_repeatable",display_name="Test",description="Test",condition="position",target=3,reward={fans=1},repeatable=true,assists={auto_recovery=false}}
 newly=require("game.core.progression.challenges").evaluate(challenge_result,prestige)
@@ -167,4 +164,4 @@ check(profile.load().fans==fans and profile.current.master==.6,"settings save pr
 storage.fixture="corrupt";check(profile.load().fans==fans,"backup recovery")
 storage.fixture={version=99,fans=100};profile.load();check(not profile.save(profile.current),"future save version protected")
 profile.read_only=false;profile.current=p
-print("FOUNDATION PASS: "..count.." scoring, farming, grids, results, rewards, migration and persistence assertions")
+print("FOUNDATION PASS: "..count.." scoring, farming, grids, results, migration and persistence assertions")

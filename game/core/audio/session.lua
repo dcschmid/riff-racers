@@ -3,6 +3,7 @@ local engine=require "game.core.audio.engine"
 local feedback=require "game.core.audio.feedback"
 local ambience=require "game.core.audio.ambience"
 local weather_audio=require "game.core.audio.weather"
+local tyre_audio=require "game.core.audio.tyres"
 local M={bank=nil}
 local boundaries={.1,.25,.5,1,2,5,100}
 function M.new(session)
@@ -11,7 +12,7 @@ function M.new(session)
     audio.music_hook("race_start")
     audio.attach("race","main:/main#");if M.bank then audio.attach(M.bank,"main:/main#") end
     local shared={discovered={},remix={},routes={}}
-    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
+    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),tyres=tyre_audio.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
     if session.mode=="coop" then result.engine2=engine.new(session,2);result.feedback2=feedback.bind(session,2,shared) end
     result.debug={};return result
 end
@@ -23,6 +24,7 @@ function M.step(state,session,dt)
     if state.engine2 then engine.step(state.engine2,session,dt);feedback.step(state.feedback2,session,dt) end
     ambience.step(state.ambience,session,dt)
     weather_audio.step(state.weather,session,dt)
+    tyre_audio.step(state.tyres,session,dt)
     local elapsed=(socket.gettime()-started)*1000
     state.update_peak=math.max(state.update_peak,elapsed);state.update_sum=state.update_sum+elapsed;state.updates=state.updates+1
     for i,b in ipairs(boundaries) do if elapsed<=b then state.buckets[i]=state.buckets[i]+1;break end end
@@ -34,7 +36,7 @@ function M.step(state,session,dt)
     state.time=state.time+dt
     if state.time>=5 and require("game.core.build_info").dev_config("racing.audio_debug","0")=="1" then
         state.time=0;local d=audio.debug();local a=session.audio_debug
-        print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95))
+        print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d tyre_loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,tyre_audio.count(state.tyres),d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95))
     end
 end
 function M.stop()

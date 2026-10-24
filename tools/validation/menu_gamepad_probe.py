@@ -60,7 +60,7 @@ try:
     button(304,'pad_confirm');run.wait('SHELL_CONFIRM main_menu')
     press(3,16,1,'menu_right');button(304,'pad_confirm');run.wait('SHELL_STATE MAIN_MENU');run.wait('SHELL_SCENE showcase')
     # Credits: bumpers switch sections, D-pad/stick browse and scroll, B follows the hierarchy.
-    for _ in range(4):down()
+    for _ in range(3):down()
     button(304,'pad_confirm');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/')
     button(311,'pad_drift');run.wait('SHELL_CREDITS 2/');button(310,'pad_remix');run.wait('SHELL_CREDITS 1/')
     for _ in range(4):button(311,'pad_drift')
@@ -75,23 +75,6 @@ try:
     for mode in ('detail','list','sections'):
         button(305,'pad_back');run.wait('SHELL_CREDITS_MODE '+mode)
     button(305,'pad_back');run.wait('SHELL_STATE MAIN_MENU')
-    # Garage uses the actual Linux joystick driver: bumpers, stick, Y, A/B.
-    for _ in range(2):down()
-    button(304,'pad_confirm');run.wait('SHELL_STATE GARAGE');run.wait('SHELL_GARAGE tab=kart')
-    for category in ('driver','accessories','effects','kart'):
-        button(311,'pad_drift');run.wait('SHELL_GARAGE tab='+category)
-    button(310,'pad_remix');run.wait('SHELL_GARAGE tab=effects')
-    button(311,'pad_drift');run.wait('SHELL_GARAGE tab=kart')
-    button(308,'pad_recover');run.wait('SHELL_GARAGE_KART groove_machine')
-    down();run.wait('SHELL_GARAGE tab=kart row=kart_color:iron_chorus_orange state=locked')
-    press(3,16,1,'menu_right');run.wait('SHELL_FOCUS GARAGE 11');time.sleep(1.4);shot('gamepad-garage-equip-focus')
-    press(3,16,-1,'menu_left');run.wait('SHELL_FOCUS GARAGE 6')
-    button(304,'pad_confirm');time.sleep(.4)
-    assert 'SHELL_GARAGE_EQUIP' not in run.log.read_text(),'a locked reward must not equip from the controller'
-    button(311,'pad_drift');run.wait('SHELL_GARAGE tab=driver')
-    press(3,1,32767,'pad_down');run.wait('SHELL_GARAGE tab=driver row=driver:kira_pulse state=unlocked')
-    button(304,'pad_confirm');run.wait('SHELL_GARAGE_EQUIP driver:kira_pulse')
-    button(305,'pad_back');run.wait('SHELL_STATE MAIN_MENU')
     # Disconnect during a held stick: focus must stop repeating.
     pad.event(3,1,32767);run.wait('SHELL_FOCUS MAIN_MENU 2');pad.close()
     run.wait('SHELL_DISCONNECTED MAIN_MENU')
@@ -99,7 +82,7 @@ try:
     text=run.log.read_text()[run.cursor:]
     focus=re.findall(r'SHELL_FOCUS MAIN_MENU (\d+)',text)
     assert all(value=='2' for value in focus),'Navigation changed focus after gamepad disconnected'
-    print('GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers, Garage tabs/focus/refused equip and disconnect')
+    print('GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers and disconnect')
 finally:
     pad.close()
     if run:

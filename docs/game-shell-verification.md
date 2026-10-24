@@ -90,7 +90,7 @@ geometry/collision fingerprints and unchanged legal source checksums. No files i
 Settings cover master/music/SFX gains and steering deadzone; display toggles are
 outside this pass. Track previews are static, and world/track music-preview
 callbacks are prepared without a preview soundtrack. The Garage is implemented
-(see [rewards.md](rewards.md#garage); `./tools/defold garage-shots`). Driver/Kart Select, full Results, Championship, Time Trial and
+(Garage removed on 2026-10-23). Driver/Kart Select, full Results, Championship, Time Trial and
 progression remain future integrations described in [game-flow.md](game-flow.md).
 
 Linux software-rendered validation does not establish target-GPU performance,

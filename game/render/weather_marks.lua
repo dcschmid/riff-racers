@@ -1,15 +1,17 @@
--- Tyre marks of every kart: the ribbons. Each rear wheel that is leaving a mark (a drift, a wet road, snow) adds quads behind it to one ring
+-- Tyre marks of every kart: the ribbons. Each wheel that is leaving a mark (a drift, a wet road, snow; locked wheels on a dry road) adds quads behind it to one ring
 -- buffer of SEGMENTS ribbons; the oldest are overwritten. The buffer is a mesh component's vertex buffer (replaced at run time); it is drawn into a
 -- map of the road around the camera by marks_pass.lua and read by the world shader, so marks lie on the road, follow the wheel path, fade by age
 -- (computed in wx_marks.vp) and never cost more than the fixed ring, however long the race.
---   kind 0  rubber: a dark mark where a kart drifts or slides hard (also on a dry road)
+--   kind 0  rubber: a dark mark where a kart drifts or slides hard, and a black skid under every locked wheel (dry road; all four wheels of a hard brake,
+--           the rear pair of a hand brake: the lock comes from game/core/racers/tyres.lua through session.tyres)
 --   kind 1  wet:    the tyre pushes the water aside, a drier strip behind the wheel (wider and stronger in a drift)
 --   kind 2  snow:   the tyre packs the snow and the asphalt shows through, a ridge beside it (much wider and longer lasting in a drift)
 -- Needs the engine (buffer, resource, go), so it runs in the race script, never in the plain-Lua tests of the weather model.
 local M={SEGMENTS=6144,WINDOW=60}
 local VERTS=6
 local SPACING,SPACING_TIGHT=.9,.5
-local WHEEL_SIDE,WHEEL_BACK=.66,.86
+local WHEEL_SIDE,WHEEL_BACK=.66,.86                  -- default rear wheel of a kart without tyre state (x, metres behind the centre)
+local LOCK_WIDTH={front=.28,rear=.34}               -- a skid is the width of the tyre
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 M.shared=nil
 function M.new(url)
@@ -32,8 +34,9 @@ function M.reset(state)
     for i=1,M.SEGMENTS*VERTS do col[(i-1)*4+2]=0 end          -- intensity 0: nothing is drawn
     state.head,state.dirty,state.trails,state.written=0,true,{},0
 end
--- What the wheels of this kart leave behind right now: kind, intensity 0..1, ribbon width (m), drift 0..1 and the spacing of its samples; nil = nothing.
-local function decide(k,w)
+-- What a wheel of this kart leaves behind right now: kind, intensity 0..1, ribbon width (m), drift 0..1 and the spacing of its samples; nil = nothing.
+-- `lock` (0..1) is how locked this wheel is, `front` whether it is a front wheel: the front wheels only ever leave a skid, on a dry road.
+local function decide(k,w,lock,front)
     if not k.grounded or k.surface=="offroad" or k.speed<2.2 then return nil end
     local slide=0
     if k.speed>3.5 then
@@ -43,9 +46,14 @@ local function decide(k,w)
     local drift=k.drifting and 1 or clamp(slide*1.15,0,1)
     local tight=drift>.3 and SPACING_TIGHT or SPACING
     local snow=w.snow_amount
+    if front then
+        if lock>.5 and snow<=.10 and w.road_wetness<=.22 then return 0,clamp(lock*(.6+.4*k.speed/20),0,1),LOCK_WIDTH.front,drift,SPACING end
+        return nil
+    end
     if snow>.10 then return 2,clamp(snow*1.3,0,1)*clamp((k.speed-1.5)/6,.4,1),.46+.24*drift,drift,tight end
     local wet=w.road_wetness
     if wet>.22 then return 1,clamp(wet^.8,0,1)*clamp((k.speed-2)/9,.25,1)*(.65+.35*drift),.38+.20*drift,drift,tight end
+    if lock>.5 then return 0,clamp(lock*(.6+.4*k.speed/20),0,1),LOCK_WIDTH.rear+.04*drift,drift,SPACING end
     if drift>.35 then return 0,clamp(drift,0,1)*(1-wet*1.2),.30+.12*drift,drift,tight end
     return nil
 end
@@ -94,18 +102,26 @@ function M.step(state,session,time)
                 near=dx*dx+dz*dz<M.WINDOW*M.WINDOW
             end
         end
-        local kind,inten,width,drift,spacing
-        if near then kind,inten,width,drift,spacing=decide(k,w) end
-        for side=-1,1,2 do
-            local key=i*2+(side>0 and 1 or 0)
+        local t=session.tyres and session.tyres[i]
+        local sy,cy=math.sin(k.yaw),math.cos(k.yaw)
+        for wheel=1,4 do
+            local front=wheel<=2
+            local side=wheel%2==1 and -1 or 1
+            local key=i*4+wheel
             local tr=state.trails[key]
             if not tr then tr={on=false,lx=0,lz=0,rx=0,rz=0,x=0,z=0,y=0,s=0};state.trails[key]=tr end
+            local kind,inten,width,drift,spacing
+            if near then
+                local lock=t and (front and t.lock_front or t.lock_rear) or 0
+                kind,inten,width,drift,spacing=decide(k,w,lock,front)
+            end
             if not kind then
                 tr.on=false
             else
-                local sy,cy=math.sin(k.yaw),math.cos(k.yaw)
-                local x=k.x+cy*side*WHEEL_SIDE-sy*WHEEL_BACK
-                local z=k.z-sy*side*WHEEL_SIDE-cy*WHEEL_BACK
+                local across=t and (front and t.front_x or t.rear_x) or WHEEL_SIDE
+                local along=t and (front and t.front_z or t.rear_z) or -WHEEL_BACK
+                local x=k.x+cy*side*across+sy*along
+                local z=k.z-sy*side*across+cy*along
                 local y=k.y-.28
                 if not tr.on or tr.kind~=kind then
                     tr.on,tr.kind,tr.x,tr.z,tr.y,tr.s=true,kind,x,z,y,0
