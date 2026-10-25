@@ -350,6 +350,7 @@ void main() {
     vec3 h = normalize(l + v);
     float nh = max(dot(n, h), 0.0);
     float key_mask = smoothstep(.0, .3, ndl) * (1.0 - occlusion);
+    float spec_bloom = 0.0;      // bloom mask share of glossy metal highlights (0 elsewhere)
     // Matte cloth/road/rubber and emissive accents skip highlight work entirely.
     if (toon.y > 0.5 && emissive < .5 && matte < .5) {
         // Metal: darker diffuse plus a controlled cool sky gradient and tight highlight.
@@ -361,6 +362,29 @@ void main() {
         float paint = smoothstep(.955, .985, nh) * .50 + nh8 * nh8 * .16;
         float steel = smoothstep(.93, .975, nh) * .55 + nh8 * .10;
         color += key_color.rgb * key_mask * (paint * satin + steel * metal);
+        // Gloss (metal code .5 only, not the brake discs): a stylised environment in the mirror direction. A sharp horizon (dark ground below,
+        // bright sky above), a soft band right at the horizon, and the warm stage glows in the same three directions the wet road uses, so lit
+        // edges of faceted panels catch a streak. Strongest on grazing facets (fourth-power Fresnel); the hottest part and the key highlight
+        // also feed the bloom mask.
+        float gloss = code_band(code, .5, .08);
+        float fr_gloss = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+        float band = exp(-pow((r.y - .06) * 4.5, 2.0));
+        float horizon_cut = smoothstep(-.04, .10, r.y);
+        vec3 horizon_col = fog_color.rgb * 1.3 + r2_sky.rgb * .55 + vec3(.05);
+        vec3 gloss_env = mix(r2_ground.rgb * .45 + vec3(.02), r2_sky.rgb * 1.0 + vec3(.03), horizon_cut) + horizon_col * band * .55;
+        vec2 gdir = normalize(r.xz + vec2(.0001));
+        float glow_refl = max(max(smoothstep(.45, 1.0, dot(gdir, vec2(-.6755, -.7374))), smoothstep(.45, 1.0, dot(gdir, vec2(-.3429, .9394)))), smoothstep(.45, 1.0, dot(gdir, vec2(.9917, -.1288))));
+        gloss_env += haze_warm.rgb * haze_warm.w * glow_refl * (1.0 - smoothstep(.0, .55, r.y)) * 1.3;
+        // Two long soft light strips like a studio softbox (one low, one overhead) on the side of the key light; they are what makes a curved or
+        // faceted glossy panel show a bright streak instead of a uniform sheen. No texture: the shared material has no environment sampler.
+        vec2 rxz = normalize(r.xz + vec2(.0001));
+        float key_side = smoothstep(-.3, .8, dot(rxz, normalize(key_dir.xz + vec2(.0001))));
+        float box_low = exp(-pow((r.y - .42) * 10.0, 2.0)) * key_side;
+        float box_top = exp(-pow((r.y - .80) * 8.0, 2.0)) * (.35 + .65 * key_side);
+        vec3 boxes = key_color.rgb * (box_low * .80 + box_top * .50);
+        color += gloss_env * (.03 + .40 * fr_gloss) * gloss * (1.0 - occlusion);
+        color += boxes * (.05 + .32 * fr_gloss) * gloss * (1.0 - occlusion);
+        spec_bloom = gloss * clamp(band * fr_gloss * 1.4 + box_low * fr_gloss * .8 + steel * key_mask * .6, 0.0, 1.0);
         // Hair: a soft directional band, strands assumed to fall from the crown.
         vec3 t = normalize(vec3(0.0, -1.0, 0.0) + n * n.y + vec3(.0001, 0.0, 0.0));
         float th = dot(t, h);
@@ -410,5 +434,5 @@ void main() {
     // Hue-preserving highlight shoulder: scale by the brightest channel, never clip per channel.
     float peak = max(graded.r, max(graded.g, graded.b));
     if (peak > .78) graded *= (.78 + .22 * (1.0 - exp(-(peak - .78) / .22))) / peak;
-    out_fragColor = vec4(mix(color, graded, color_grade.x), emissive * hdr.y * bloom_fade); // alpha: bloom mask (emissive surfaces only)
+    out_fragColor = vec4(mix(color, graded, color_grade.x), max(emissive, spec_bloom * .35) * hdr.y * bloom_fade); // alpha: bloom mask (emissive surfaces, plus the hot highlights of glossy metal)
 }

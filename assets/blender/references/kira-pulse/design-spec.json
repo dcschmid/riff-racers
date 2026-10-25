@@ -1,0 +1,124 @@
+{
+  "schema": "imgai.design-spec/1",
+  "id": "kira-pulse",
+  "name": "Kira Pulse",
+  "created": "2026-10-23T05:59:16",
+  "style": "roster-style",
+  "style_prompt": "premium stylized low-poly 3D game character and vehicle concept art in the look of polished indie/AA stylized games: clearly visible faceted planar geometry with simplified chunky forms, flat-shaded polygon facets with subtle gradients, slightly exaggerated anime-inspired proportions, large readable shapes, clean cel-like color blocking, coherent clean materials, soft studio lighting, controlled saturated colors, not realistic, not a photograph, no skin pores, no fabric micro detail, no clutter",
+  "style_negative": "photorealistic, photograph, realistic skin, realistic fabric texture, 2d flat illustration, comic outline, extremely primitive blocky geometry, noisy micro detail, clutter, text, watermark, logo, extra limbs, deformed, cropped, inconsistent materials",
+  "background": "plain uniform light neutral gray studio background, no floor pattern, no text, no watermark",
+  "character": {
+    "name": "Kira Pulse",
+    "type": "adult electro-pop racing driver, slim woman in her mid twenties",
+    "outfit": "sleek dark graphite bodysuit-style racing suit with thin glowing cyan and magenta piping, violet gradient panels on the sleeves, clean segmented collar, graphite boots with cyan soles",
+    "colors": {
+      "cyan": "#19D3E6",
+      "magenta": "#E0289C",
+      "violet": "#6B3FD0",
+      "dark graphite": "#25262E"
+    },
+    "accessories": "streamlined graphite helmet with a magenta visor band and small cyan fin, violet wrist bands, thin cyan light strips along the legs",
+    "personality": "cool, precise, quick, quietly confident",
+    "proportions": "slender and tall, 7 heads tall, long legs, clean narrow silhouette with a small fin on the helmet",
+    "description": "inspired by Synthwave / Electro Pop music culture without costume parody, futuristic, clean, neon, fast",
+    "front_only": "",
+    "back_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4102,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4102,
+        "score": 1.492,
+        "candidates": 1
+      }
+    },
+    "appearance": "short dark bob haircut under the graphite helmet, light skin, small cyan fin on top of the helmet and a magenta visor band"
+  },
+  "consistency": {
+    "method": "fixed textual design spec + shared seed + automatic candidate scoring",
+    "reference_conditioning": false,
+    "note": "MOSS-Image and Z-Image ignore -r reference images in this engine build; views are similar but not identical. See validation.md for measured deviations."
+  },
+  "updated": "2026-10-24T10:25:51",
+  "frozen": {
+    "frozen": "2026-10-23T06:07:15",
+    "note": "frozen by roster build (kart hero added)",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "dc4b2efdfc3f832e451576221e7898b79b6f1b9666e48e854e90bb6b576e3db6"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "79f5cf07ba72c4cc816037d30c1948278bed5a56054ecc809b4eb0a476064f72"
+      }
+    },
+    "palette": {
+      "cyan": "#19D3E6",
+      "magenta": "#E0289C",
+      "violet": "#6B3FD0",
+      "dark graphite": "#25262E"
+    },
+    "vehicle_palette": {
+      "cyan": "#19D3E6",
+      "magenta": "#E0289C",
+      "violet": "#6B3FD0",
+      "dark graphite": "#25262E"
+    },
+    "proportions": {
+      "character": {
+        "bbox_aspect": 0.411,
+        "fill": 0.366,
+        "image_size": [
+          576,
+          768
+        ]
+      },
+      "vehicle": {
+        "bbox_aspect": 1.8,
+        "fill": 0.584,
+        "image_size": [
+          768,
+          576
+        ]
+      }
+    }
+  },
+  "vehicle": {
+    "type": "kart",
+    "description": "sleek aerodynamic light-tech kart: low smooth bodywork in dark graphite, cyan and magenta light strip accents, violet underglow panel, narrow nose cone, enclosed wheel fairings, small rear wing, elegant minimal chassis. Design DNA of the driver's Synthwave / Electro Pop identity, futuristic, clean, neon, fast",
+    "colors": {
+      "cyan": "#19D3E6",
+      "magenta": "#E0289C",
+      "violet": "#6B3FD0",
+      "dark graphite": "#25262E"
+    },
+    "rear_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4102,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4102,
+        "score": 1.212,
+        "candidates": 1
+      }
+    }
+  },
+  "qa": {
+    "status": "REVIEW_REQUIRED",
+    "checked": "2026-10-24T10:25:51",
+    "counts": {
+      "PASS": 80,
+      "REVIEW_REQUIRED": 1,
+      "FAIL": 0
+    }
+  }
+}

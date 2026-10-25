@@ -78,5 +78,60 @@
     "path": "assets/blender/references/mika-blaze-hardrock/kart-top.png",
     "sha256": "4d40e98a4d750e8c77fa417b7a1db181d96871526719ac205266cf382dde417b",
     "provenance": "User-approved Mika Blaze hard-rock kart reference (kart-top.png, ~/Pictures/AI-Generated/drivers/mika-blaze, approved 2026-10-22; hero frozen, side/back views repaired by the owner's Blueprint Validation v1.1); AI-generated, not geometrically exact; visual source of truth for the 2026-10-23 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-character-hero": {
+    "path": "assets/blender/references/kira-pulse/character-hero.png",
+    "sha256": "dc4b2efdfc3f832e451576221e7898b79b6f1b9666e48e854e90bb6b576e3db6",
+    "provenance": "Kira Pulse (driver 02) reference character-hero.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-character-front": {
+    "path": "assets/blender/references/kira-pulse/character-front.png",
+    "sha256": "96bf42b404cc26dccf217eb15f94fb85053b32a7b12505855817b2b9396c8c71",
+    "provenance": "Kira Pulse (driver 02) reference character-front.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-character-side": {
+    "path": "assets/blender/references/kira-pulse/character-side.png",
+    "sha256": "f2f083c43255a8e1dbcfb2c8adbd835b22012bfcd5077a225abb6ef4a1e682b3",
+    "provenance": "Kira Pulse (driver 02) reference character-side.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-character-back": {
+    "path": "assets/blender/references/kira-pulse/character-back.png",
+    "sha256": "6b73699b4f9877a3c3f46c03cf7c950d21f929e7673c4c28d01ce612ab39525d",
+    "provenance": "Kira Pulse (driver 02) reference character-back.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-character-three-quarter": {
+    "path": "assets/blender/references/kira-pulse/character-three-quarter.png",
+    "sha256": "4360531e7ba97d55134734b8dcccbcee530520105441e6b044fb3161583a114d",
+    "provenance": "Kira Pulse (driver 02) reference character-three-quarter.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-kart-hero": {
+    "path": "assets/blender/references/kira-pulse/kart-hero.png",
+    "sha256": "79f5cf07ba72c4cc816037d30c1948278bed5a56054ecc809b4eb0a476064f72",
+    "provenance": "Kira Pulse (driver 02) reference kart-hero.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-kart-front": {
+    "path": "assets/blender/references/kira-pulse/kart-front.png",
+    "sha256": "9bc2a797d86af10034ebbf4a7b4dfd538bfa0a9def3d0de690d6cee5f33ff4d9",
+    "provenance": "Kira Pulse (driver 02) reference kart-front.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-kart-side": {
+    "path": "assets/blender/references/kira-pulse/kart-side.png",
+    "sha256": "c7f3a16a9cbedaf937f6cfa2cd70c23db7b9ed19cb4ad155cad6fca1078fad9f",
+    "provenance": "Kira Pulse (driver 02) reference kart-side.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); replaced on 2026-10-24 by regenerated candidates (kart_side_wing_6103 / kart_back_wing_6004) because the earlier views disagreed with the hero (windscreen bubble, small wing, rear wheel fairings, no tall rear wing); the back view still needs a person sign-off; AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-kart-back": {
+    "path": "assets/blender/references/kira-pulse/kart-back.png",
+    "sha256": "1dc09c3e8da37d748aa094b01a29c09b6f75635629b0440fa0431b19a98363ed",
+    "provenance": "Kira Pulse (driver 02) reference kart-back.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); replaced on 2026-10-24 by regenerated candidates (kart_side_wing_6103 / kart_back_wing_6004) because the earlier views disagreed with the hero (windscreen bubble, small wing, rear wheel fairings, no tall rear wing); the back view still needs a person sign-off; AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-kart-top": {
+    "path": "assets/blender/references/kira-pulse/kart-top.png",
+    "sha256": "9c4498835f67e54655aa8dea29a5183de3a4ee3ae9114b6aa9f266ebc62fe99d",
+    "provenance": "Kira Pulse (driver 02) reference kart-top.png, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-design-spec": {
+    "path": "assets/blender/references/kira-pulse/design-spec.json",
+    "sha256": "2d1fd3762dade898c74732385a5624b78c1280cee695cd15313dd9beb33c19cc",
+    "provenance": "Kira Pulse (driver 02) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
   }
 }

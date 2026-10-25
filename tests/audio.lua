@@ -13,7 +13,8 @@ local ambience=require "game.core.audio.ambience"
 audio.attach("race","main:/main#");audio.attach("ui","app:/app#")
 -- World banks load only during a race; exercise a real registered ambience bank.
 local ambience_bank
-for _,def in pairs(require('game.content.audio.sounds')) do if def.category=='ambience' then ambience_bank=def.bank;break end end
+-- The race bank itself carries weather ambience; detaching it would silence the engine loops, so pick a world bank.
+for _,def in pairs(require('game.content.audio.sounds')) do if def.category=='ambience' and def.bank~='race' then ambience_bank=def.bank;break end end
 audio.attach(ambience_bank,'main:/ambience#')
 for _,category in ipairs({'master','music','sfx','ambience','ui'}) do
     audio.set_category_volume(category,0);assert(groups[category]==0,'zero must silence '..category)

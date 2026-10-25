@@ -36,7 +36,7 @@ for slot,row in ipairs(OFFICIAL) do
     check(definitions.driver(row[1]).display_name==row[2],"the merged view keeps the identity")
 end
 
--- Assets are optional references. Mika Blaze has her own figure; everyone else shows a generic placeholder that exists.
+-- Assets are optional references. Mika Blaze and Kira Pulse have their own figures; everyone else shows a generic placeholder that exists.
 local own=0
 for _,id in ipairs(definitions.order) do
     local driver=definitions.driver(id)
@@ -47,7 +47,8 @@ for _,id in ipairs(definitions.order) do
     check(driver.placeholder==(data.drivers[id].driver_asset==nil),id.." placeholder flag")
 end
 check(definitions.driver("mika_blaze").asset_id=="mika_blaze" and not definitions.driver("mika_blaze").placeholder,"Mika Blaze keeps her model")
-check(own>=1 and definitions.driver("kira_pulse").placeholder,"a driver without an asset falls back to the placeholder pool")
+check(own>=2 and definitions.driver("tex_rivers").placeholder,"a driver without an asset falls back to the placeholder pool")
+check(data.drivers.kira_pulse.driver_asset=="kira_pulse" and not definitions.driver("kira_pulse").placeholder,"Kira Pulse keeps her model")
 check(definitions.driver("nobody")==nil,"unknown ids resolve to nothing")
 -- A defined kart asset wins over the placeholder pairing; a driver without any pairing gets the default kart.
 data.drivers.tex_rivers.kart_asset="static_spark"
@@ -76,6 +77,7 @@ local pair={};for _,e in ipairs(data.race_entries) do pair[e.driver]=e.kart end
 -- A driver with a finished kart of their own (`kart_asset`, Mika Blaze's Hard Rock Kart) races it; everyone else follows the pairing.
 for _,e in ipairs(unseeded) do check(e.kart==(data.drivers[e.driver].kart_asset or pair[e.driver]) and data.karts[e.kart]~=nil,"karts follow the calibrated pairing or the driver's own kart") end
 check(data.drivers.mika_blaze.kart_asset=="hard_rock_kart" and unseeded[1].kart=="hard_rock_kart","Mika Blaze races the Hard Rock Kart in the AI field")
+check(data.drivers.kira_pulse.kart_asset=="pulse_kart" and unseeded[2].kart=="pulse_kart","Kira Pulse races the Pulse Kart in the AI field")
 for seed=1,25 do check(sorted(field(participants.entries(12,nil,seed)))==OFFICIAL_SET,"every seed fields all twelve") end
 
 -- Whoever the player picks races once, in slot 1, and leaves the AI pool.

@@ -12,7 +12,9 @@
       "id": "kira_pulse",
       "roster_index": 2,
       "display_name": "Kira Pulse",
-      "available": true
+      "available": true,
+      "driver_asset": "kira_pulse",
+      "kart_asset": "pulse_kart"
     },
     "tex_rivers": {
       "id": "tex_rivers",
@@ -198,6 +200,40 @@
         "right_hard": "drive_right_hard",
         "spin": "drive_spin",
         "recover": "drive_recover"
+      }
+    },
+    "kira_pulse": {
+      "id": "kira_pulse",
+      "model": "assets/processed/drivers/kira-pulse.glb",
+      "factory": "#drivers_kira_pulse",
+      "colors": {
+        "accent": [
+          0.1,
+          0.83,
+          0.9
+        ]
+      },
+      "animated": true,
+      "motion_clips": {
+        "start": "start_anticipation",
+        "left_hard": "drive_left_hard",
+        "right_hard": "drive_right_hard",
+        "drift_left": "drive_drift_left",
+        "drift_right": "drive_drift_right",
+        "drift_end_left": "drive_drift_left_exit",
+        "drift_end_right": "drive_drift_right_exit",
+        "hit_left": "drive_hit_left",
+        "hit_right": "drive_hit_right",
+        "angry_left": "drive_angry_left",
+        "angry_right": "drive_angry_right",
+        "brake_hard": "drive_brake_hard",
+        "handbrake": "drive_handbrake",
+        "small_victory": "victory_small",
+        "stand_victory": "victory_stand",
+        "victory_hold": "victory_hold",
+        "defeat_hold": "defeat_hold",
+        "small_victory_hold": "victory_small_hold",
+        "stand_victory_hold": "victory_stand_hold"
       }
     }
   },
@@ -491,6 +527,112 @@
           -0.272,
           0.29,
           -0.03
+        ],
+        "fps": 30,
+        "curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -4.87,
+          -17.2,
+          -31.11,
+          -38.89,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -38.89,
+          -31.11,
+          -21.0,
+          -10.89,
+          -3.11,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pulse_kart": {
+      "id": "pulse_kart",
+      "display_name": "Pulse Kart",
+      "model": "assets/processed/karts/pulse-kart.glb",
+      "factory": "#karts_pulse_kart",
+      "handling": {
+        "speed": 1,
+        "acceleration": 1,
+        "grip": 1,
+        "drift": 1,
+        "steering": 1,
+        "weight": 1,
+        "boost_retention": 1
+      },
+      "seat": [
+        0,
+        0,
+        0
+      ],
+      "wheels": [
+        [
+          -0.4725,
+          0.166,
+          0.5058
+        ],
+        [
+          0.4725,
+          0.166,
+          0.5058
+        ],
+        [
+          -0.54,
+          0.18,
+          -0.9118
+        ],
+        [
+          0.54,
+          0.18,
+          -0.9118
+        ]
+      ],
+      "wheel_factory": "#wheels_pulse_kart_wheel_rear",
+      "wheel_radius": 0.18,
+      "front_wheel_factory": "#wheels_pulse_kart_wheel_front",
+      "front_wheel_radius": 0.166,
+      "steering_wheel": {
+        "factory": "#wheels_pulse_kart_steering",
+        "position": [
+          0,
+          0.56,
+          0.05
+        ],
+        "tilt": -53.13,
+        "max_angle": 92
+      },
+      "audio_profile": "riff_runner",
+      "handbrake_lever": {
+        "factory": "#wheels_pulse_kart_handbrake",
+        "position": [
+          -0.272,
+          0.3,
+          0.0
         ],
         "fps": 30,
         "curve": [

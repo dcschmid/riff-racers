@@ -94,9 +94,9 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
                 need(set(h)=={'speed','acceleration','grip','drift','steering','weight','boost_retention'} and all(isinstance(x,(float,int)) and math.isfinite(x) and .9<=x<=1.1 for x in h.values()),'kart profile outside starter bounds')
                 need(vector(item.get('seat')),'invalid driver seat')
                 need(len(item.get('wheels',[]))==4 and all(vector(v) for v in item['wheels']),'invalid wheel anchors')
-                # Optional hero wheel: its own factory and tyre radius (visual spin rate); other karts share the roster wheel.
+                # Optional hero wheel: its own factory and tyre radius (visual spin rate; the Pulse Kart's small rear tyres are 0.18 m, so the floor is the same .15 as for front tyres); other karts share the roster wheel.
                 need(item.get('wheel_factory',roster.get('wheel_factory')) in refs,'missing kart wheel factory')
-                need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .2<=item['wheel_radius']<=.6),'invalid wheel radius')
+                need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .15<=item['wheel_radius']<=.6),'invalid wheel radius')
                 # Optional smaller front tyres (wheels 1-2): their own factory and radius, always together.
                 need(('front_wheel_factory' in item)==('front_wheel_radius' in item),'front wheel factory and radius go together')
                 need('front_wheel_factory' not in item or item['front_wheel_factory'] in refs,'missing front wheel factory')

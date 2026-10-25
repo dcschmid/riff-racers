@@ -17,6 +17,9 @@ local VIEWS={
     {offset={0,1.3,1.55},target={0,1.255,-.1},fov=15},   -- 13 driver face close-up, straight on (likeness review)
     {offset={-.85,1.31,1.3},target={0,1.255,-.1},fov=15}, -- 14 driver face close-up, three-quarter (likeness review)
     {offset={-3.6,.9,0},target={0,.62,0},fov=30},        -- 15 side profile from the driver's right (the hand brake lever side)
+    {offset={0,.84,1.4},target={0,.79,-.165},fov=15},    -- 16 Kira Pulse face close-up, straight on (she sits low in the Pulse Kart: head height 0.79 m)
+    {offset={-.8,.86,1.15},target={0,.79,-.165},fov=15}, -- 17 Kira Pulse face close-up, three-quarter
+    {offset={2.2,1.0,2.3},target={0,.5,-.1},fov=30},     -- 18 Pulse Kart cockpit three-quarter (driver, steering wheel and seat)
 }
 function M.new()
     local index=tonumber(require("game.core.build_info").dev_config("racing.showcase","0")) or 0
