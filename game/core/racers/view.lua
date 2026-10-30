@@ -88,9 +88,24 @@ function M.new(fog,entries,human_count)
         local root=factory.create(kart.factory,vmath.vector3(),nil,{driver_id=i})
         local body=factory.create(driver.factory)
         go.set_parent(body,root,false)
+        -- A kart may be shown larger or smaller than it was modelled (`scale`, racers.json). Scaling is done on the game objects (the engine ignores
+        -- the component scale of a model inside a prototype): every part is scaled by its own object and the anchors measured in the model's space are
+        -- multiplied here; the ground stays at -.28. The kart's own object carries the collision shape and the race script and stays at scale 1, so a
+        -- scaled kart shows its body as a separate object (`body_factory`); its own prototype then has no model component (the model count is unchanged).
+        local scale=kart.scale or 1
+        local function scaled(id) if scale~=1 then go.set_scale(scale,id) end end
+        local shell
+        if kart.body_factory then
+            shell=factory.create(kart.body_factory)
+            go.set_parent(shell,root,false)
+            go.set_position(vmath.vector3(0,-.28,0),shell)
+            scaled(shell)
+        end
         local seat=kart.seat
-        go.set_position(vmath.vector3(seat[1],seat[2]-.28,seat[3]),body)
-        go.set(model(root),"fog_color",fog); go.set(model(body),"fog_color",fog)
+        go.set_position(vmath.vector3(seat[1]*scale,seat[2]*scale-.28,seat[3]*scale),body)
+        -- The driver's own scale (driver_assets) is set on its game object: the component scale of a skinned, animated model is ignored by the engine.
+        if driver.scale and driver.scale~=1 then go.set_scale(driver.scale,body) end
+        go.set(model(shell or root),"fog_color",fog); go.set(model(body),"fog_color",fog)
         local wheels={}
         -- A hero kart may bring its own wheel model and radius; every other kart keeps the shared wheel.
         -- A kart with smaller front tyres also names `front_wheel_factory` / `front_wheel_radius` (wheels 1-2 are the front pair).
@@ -98,7 +113,8 @@ function M.new(fog,entries,human_count)
         for j,p in ipairs(kart.wheels) do
             local wheel=factory.create(j<=2 and kart.front_wheel_factory or wheel_factory)
             go.set_parent(wheel,root,false)
-            go.set_position(vmath.vector3(p[1],p[2]-.28,p[3]),wheel)
+            go.set_position(vmath.vector3(p[1]*scale,p[2]*scale-.28,p[3]*scale),wheel)
+            scaled(wheel)
             go.set(model(wheel),"fog_color",fog)
             wheels[j]=wheel
         end
@@ -108,7 +124,8 @@ function M.new(fog,entries,human_count)
             local s=kart.steering_wheel
             local id=factory.create(s.factory)
             go.set_parent(id,root,false)
-            go.set_position(vmath.vector3(s.position[1],s.position[2]-.28,s.position[3]),id)
+            go.set_position(vmath.vector3(s.position[1]*scale,s.position[2]*scale-.28,s.position[3]*scale),id)
+            scaled(id)
             go.set(model(id),"fog_color",fog)
             steering={id=id,tilt=vmath.quat_rotation_x(math.rad(s.tilt or 0)),max=math.rad(s.max_angle or 45)}
             go.set_rotation(steering.tilt,id)
@@ -120,12 +137,15 @@ function M.new(fog,entries,human_count)
             local l=kart.handbrake_lever
             local id=factory.create(l.factory)
             go.set_parent(id,root,false)
-            go.set_position(vmath.vector3(l.position[1],l.position[2]-.28,l.position[3]),id)
+            go.set_position(vmath.vector3(l.position[1]*scale,l.position[2]*scale-.28,l.position[3]*scale),id)
+            scaled(id)
             go.set(model(id),"fog_color",fog)
             lever={id=id,curve=l.curve,fps=l.fps or 30,time=0}
         end
-        local radius=kart.wheel_radius or .33
-        state.objects[i]=root; state.entries[i]={driver=body,wheels=wheels,radius=radius,front_radius=kart.front_wheel_radius or radius,steering=steering,lever=lever,tyres=tyres.new(kart.wheels),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
+        local radius=(kart.wheel_radius or .33)*scale
+        local anchors={}
+        for j,p in ipairs(kart.wheels) do anchors[j]={p[1]*scale,p[2]*scale,p[3]*scale} end
+        state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=(kart.front_wheel_radius or kart.wheel_radius or .33)*scale,steering=steering,lever=lever,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
             motion=driver.animated and driver_motion.new(driver.motion_clips) or nil}; state.spin[i]=0
         if i==1 and review_clip~="" then
             state.entries[i].review_clip=review_clip
@@ -188,7 +208,7 @@ function M.step(state,session,dt)
             go.set_rotation(vmath.quat_rotation_x(math.rad(angle)),l.id)
         end
         local boosted=(k.boost_time or 0)>0
-        go.set(model(state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
+        go.set(model(visual.shell or state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
     end
 end
 return M

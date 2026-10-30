@@ -36,7 +36,7 @@ for slot,row in ipairs(OFFICIAL) do
     check(definitions.driver(row[1]).display_name==row[2],"the merged view keeps the identity")
 end
 
--- Assets are optional references. Mika Blaze and Kira Pulse have their own figures; everyone else shows a generic placeholder that exists.
+-- Assets are optional references. Mika Blaze, Kira Pulse, Tex Rivers, Nia Solara, Rhythm Kaur and Zoe Volt have their own figures; everyone else shows a generic placeholder that exists.
 local own=0
 for _,id in ipairs(definitions.order) do
     local driver=definitions.driver(id)
@@ -47,13 +47,18 @@ for _,id in ipairs(definitions.order) do
     check(driver.placeholder==(data.drivers[id].driver_asset==nil),id.." placeholder flag")
 end
 check(definitions.driver("mika_blaze").asset_id=="mika_blaze" and not definitions.driver("mika_blaze").placeholder,"Mika Blaze keeps her model")
-check(own>=2 and definitions.driver("tex_rivers").placeholder,"a driver without an asset falls back to the placeholder pool")
+check(own>=6 and definitions.driver("jax_monroe").placeholder,"a driver without an asset falls back to the placeholder pool")
 check(data.drivers.kira_pulse.driver_asset=="kira_pulse" and not definitions.driver("kira_pulse").placeholder,"Kira Pulse keeps her model")
+check(data.drivers.tex_rivers.driver_asset=="tex_rivers" and not definitions.driver("tex_rivers").placeholder,"Tex Rivers keeps his model")
+check(data.drivers.nia_solara.driver_asset=="nia_solara" and not definitions.driver("nia_solara").placeholder,"Nia Solara keeps her model")
+check(data.drivers.rhythm_kaur.driver_asset=="rhythm_kaur" and not definitions.driver("rhythm_kaur").placeholder,"Rhythm Kaur keeps her model")
+check(data.drivers.zoe_volt.driver_asset=="zoe_volt" and not definitions.driver("zoe_volt").placeholder,"Zoe Volt keeps her model")
 check(definitions.driver("nobody")==nil,"unknown ids resolve to nothing")
 -- A defined kart asset wins over the placeholder pairing; a driver without any pairing gets the default kart.
+local own_kart=data.drivers.tex_rivers.kart_asset
 data.drivers.tex_rivers.kart_asset="static_spark"
 local with_kart=roster.resolve(12)[3]
-data.drivers.tex_rivers.kart_asset=nil
+data.drivers.tex_rivers.kart_asset=own_kart
 check(with_kart.driver=="tex_rivers" and with_kart.kart=="static_spark","a driver's own kart asset is used")
 
 -- The field: every driver exactly once, official names, calibrated kart pairing, human slots first.
@@ -78,6 +83,8 @@ local pair={};for _,e in ipairs(data.race_entries) do pair[e.driver]=e.kart end
 for _,e in ipairs(unseeded) do check(e.kart==(data.drivers[e.driver].kart_asset or pair[e.driver]) and data.karts[e.kart]~=nil,"karts follow the calibrated pairing or the driver's own kart") end
 check(data.drivers.mika_blaze.kart_asset=="hard_rock_kart" and unseeded[1].kart=="hard_rock_kart","Mika Blaze races the Hard Rock Kart in the AI field")
 check(data.drivers.kira_pulse.kart_asset=="pulse_kart" and unseeded[2].kart=="pulse_kart","Kira Pulse races the Pulse Kart in the AI field")
+check(data.drivers.tex_rivers.kart_asset=="backroad_kart" and unseeded[3].kart=="backroad_kart","Tex Rivers races the Backroad Kart in the AI field")
+check(data.drivers.nia_solara.kart_asset=="indie_pop_kart" and unseeded[4].kart=="indie_pop_kart","Nia Solara races the Indie Pop Kart in the AI field")
 for seed=1,25 do check(sorted(field(participants.entries(12,nil,seed)))==OFFICIAL_SET,"every seed fields all twelve") end
 
 -- Whoever the player picks races once, in slot 1, and leaves the AI pool.

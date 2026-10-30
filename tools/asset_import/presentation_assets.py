@@ -8,6 +8,13 @@ def artifacts(root=ROOT):
     from generate import lua
     catalog=json.loads((root/'assets/presentation.json').read_text())
     result={}; components=[]
+    # A kart shown at another size (racers.json `scale`) names `body_factory`: its body model is an object of its own, so the kart's own prototype
+    # (collision shape and race script, never scaled) carries no model component. The model count of an assembly stays the same.
+    roster_path=root/'game/content/racers.json'
+    bodyless=set()
+    if roster_path.exists():
+        for racer in json.loads(roster_path.read_text()).get('karts',{}).values():
+            if racer.get('body_factory'): bodyless.add(racer.get('factory','').lstrip('#'))
     for name,item in catalog.items():
         folder='game/content/'+item['category']; stem=folder+'/'+name
         material=item.get('material') or ('/game/render/sky.material' if item.get('sky') else '/game/render/lowpoly.material')
@@ -22,9 +29,7 @@ def artifacts(root=ROOT):
             folder_path='/'+item['animation_dir'].strip('/')
             result[stem+'.animationset']=''.join('animations { animation: '+json.dumps(folder_path+'/'+clip+'.glb')+' }\n' for clip in clips)
         if item.get('sky'): result[stem+'.model']=result[stem+'.model'].replace(' }\n',' textures { sampler: "iron_night" texture: '+json.dumps(item.get('cubemap','/game/render/iron-night.cubemap'))+' } }\n')
-        go='components { id: "model" component: '+json.dumps('/'+stem+'.model')
-        if item['category']=='karts': go+=' position { x: 0 y: -0.28 z: 0 }'
-        go+=' }\n'
+        go='' if item['factory'] in bodyless else 'components { id: "model" component: '+json.dumps('/'+stem+'.model')+(' position { x: 0 y: -0.28 z: 0 }' if item['category']=='karts' else '')+' }\n'
         if item['category']=='karts':
             go+='components { id: "body" component: "/game/core/kart/body.script" }\ncomponents { id: "collision" component: "/game/core/kart/kart.collisionobject" position { x: 0 y: 0.6 z: 0 } }\n'
         result[stem+'.go']=go
@@ -88,6 +93,12 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
         for key,item in items.items():
             need(item.get('id')==key and (group=='driver_assets' or bool(item.get('display_name'))),'invalid racer identity')
             need(item.get('factory') in refs,'missing racer factory')
+            # Optional `scale` (shown larger or smaller than modelled, applied to the game objects by game/core/racers/view.lua; the component scale of a
+            # model in a prototype is ignored by the engine). A scaled kart also names `body_factory`: its body model as an object of its own, because the
+            # kart's own object carries the collision shape and the race script and stays at scale 1.
+            need('scale' not in item or (isinstance(item['scale'],(float,int)) and .5<=item['scale']<=2),'invalid racer scale')
+            need(group!='karts' or item.get('scale',1)==1 or item.get('body_factory') in refs,'a scaled kart needs a body factory')
+            need(group!='karts' or 'body_factory' not in item or item['body_factory'] in refs,'missing kart body factory')
             need(any(c['model']==item.get('model') and '#'+c['factory']==item.get('factory') and c['category']==('drivers' if group=='driver_assets' else group) for c in catalog.values()),'racer model/factory mismatch')
             if group=='karts':
                 h=item.get('handling',{})

@@ -1,0 +1,125 @@
+{
+  "schema": "imgai.design-spec/1",
+  "id": "rhythm-kaur",
+  "name": "Rhythm Kaur",
+  "created": "2026-10-23T06:48:52",
+  "style": "roster-style",
+  "style_prompt": "premium stylized low-poly 3D game character and vehicle concept art in the look of polished indie/AA stylized games: clearly visible faceted planar geometry with simplified chunky forms, flat-shaded polygon facets with subtle gradients, slightly exaggerated anime-inspired proportions, large readable shapes, clean cel-like color blocking, coherent clean materials, soft studio lighting, controlled saturated colors, not realistic, not a photograph, no skin pores, no fabric micro detail, no clutter",
+  "style_negative": "photorealistic, photograph, realistic skin, realistic fabric texture, 2d flat illustration, comic outline, extremely primitive blocky geometry, noisy micro detail, clutter, text, watermark, logo, extra limbs, deformed, cropped, inconsistent materials",
+  "background": "plain uniform light neutral gray studio background, no floor pattern, no text, no watermark",
+  "character": {
+    "name": "Rhythm Kaur",
+    "type": "adult dance-pop racing driver, graceful woman in her late twenties with a long braid",
+    "outfit": "fitted deep blue racing suit with turquoise flowing panel sections, pink sash-like waist wrap with gold edge, gold ornamental trim lines on collar and cuffs, deep blue boots with gold details",
+    "colors": {
+      "turquoise": "#17B5B0",
+      "gold": "#D9A93A",
+      "pink": "#E64A86",
+      "deep blue": "#1D2D6B"
+    },
+    "accessories": "smooth turquoise helmet with a gold ornamental crest line and a long braid exiting at the back, gold bangles on both wrists, small pink scarf tail",
+    "personality": "elegant, poised, rhythmic grace, precise",
+    "proportions": "graceful and slim, 7 heads tall, long arms, dynamic flowing silhouette with braid and sash",
+    "description": "inspired by Bollywood Pop / Dance Fusion music culture without costume parody, elegant, rhythmic, colorful, precise",
+    "front_only": "fitted deep-blue jacket with turquoise side panels, pink sash tied at the waist, two clearly separated legs in deep-blue trousers with turquoise side stripes, gold bangles, the long braid hanging over one shoulder",
+    "back_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4105,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4105,
+        "score": 1.715,
+        "candidates": 1
+      }
+    },
+    "appearance": "smooth turquoise helmet with a gold ornamental crest line, one long dark braid hanging behind, brown skin, fitted deep-blue suit with turquoise side panels and a pink waist sash with flowing tails, long trousers (NOT a long tunic or dress), blue boots with gold details",
+    "negative_extra": "long tunic, long coat, dress, skirt, robe, kimono, apron panel"
+  },
+  "consistency": {
+    "method": "fixed textual design spec + shared seed + automatic candidate scoring",
+    "reference_conditioning": false,
+    "note": "MOSS-Image and Z-Image ignore -r reference images in this engine build; views are similar but not identical. See validation.md for measured deviations."
+  },
+  "updated": "2026-10-23T14:44:37",
+  "frozen": {
+    "frozen": "2026-10-23T06:56:24",
+    "note": "frozen by roster build (kart hero added)",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "aeaae788ec05e568effa6444faefc907d5fc40eda70e9733ba2fc79f39b6d1d6"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "921bfb1ad8e330e57ec8afb41469ac19d93543ce386d6f68b04105e0f3551842"
+      }
+    },
+    "palette": {
+      "turquoise": "#17B5B0",
+      "gold": "#D9A93A",
+      "pink": "#E64A86",
+      "deep blue": "#1D2D6B"
+    },
+    "vehicle_palette": {
+      "turquoise": "#17B5B0",
+      "gold": "#D9A93A",
+      "pink": "#E64A86",
+      "deep blue": "#1D2D6B"
+    },
+    "proportions": {
+      "character": {
+        "bbox_aspect": 0.631,
+        "fill": 0.336,
+        "image_size": [
+          576,
+          768
+        ]
+      },
+      "vehicle": {
+        "bbox_aspect": 1.577,
+        "fill": 0.578,
+        "image_size": [
+          768,
+          576
+        ]
+      }
+    }
+  },
+  "vehicle": {
+    "type": "kart",
+    "description": "flowing elegant kart with decorative but readable details: sweeping turquoise body lines, gold ornamental trim inlays, pink accent panels, deep blue seat, curved fenders resembling flowing fabric, clean chassis underneath. Design DNA of the driver's Bollywood Pop / Dance Fusion identity, elegant, rhythmic, colorful, precise",
+    "colors": {
+      "turquoise": "#17B5B0",
+      "gold": "#D9A93A",
+      "pink": "#E64A86",
+      "deep blue": "#1D2D6B"
+    },
+    "rear_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4105,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4105,
+        "score": 1.249,
+        "candidates": 1
+      }
+    }
+  },
+  "qa": {
+    "status": "PASS",
+    "checked": "2026-10-23T14:44:37",
+    "counts": {
+      "PASS": 81,
+      "REVIEW_REQUIRED": 0,
+      "FAIL": 0
+    }
+  }
+}

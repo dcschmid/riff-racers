@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/zoe-volt.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+skeleton: "/assets/processed/drivers/zoe-volt.glb"
+animations: "/game/content/drivers/zoe-volt.animationset"
+default_animation: "drive_idle"

@@ -133,5 +133,225 @@
     "path": "assets/blender/references/kira-pulse/design-spec.json",
     "sha256": "2d1fd3762dade898c74732385a5624b78c1280cee695cd15313dd9beb33c19cc",
     "provenance": "Kira Pulse (driver 02) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/kira-pulse (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-24 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-character-back": {
+    "path": "assets/blender/references/tex-rivers/character-back.png",
+    "sha256": "5038df8b64fe503f10bbb831c607771bf83ba2e58ec185f183e31aae77892369",
+    "provenance": "Tex Rivers (driver 03) reference character-back.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-character-front": {
+    "path": "assets/blender/references/tex-rivers/character-front.png",
+    "sha256": "9ecc223f4c1798fe0e54e10464099babcfe21fa684aebf7d4c21f190dde9c125",
+    "provenance": "Tex Rivers (driver 03) reference character-front.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-character-hero": {
+    "path": "assets/blender/references/tex-rivers/character-hero.png",
+    "sha256": "26ec4363844bbfe50a085ce6b0ecc93ff202183fafc87db7a10204a62f2b7679",
+    "provenance": "Tex Rivers (driver 03) reference character-hero.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-character-side": {
+    "path": "assets/blender/references/tex-rivers/character-side.png",
+    "sha256": "a10f6fae57722deba67f3b66e4483fdc2277f97186727fb36eb840f2058e41f3",
+    "provenance": "Tex Rivers (driver 03) reference character-side.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-character-three-quarter": {
+    "path": "assets/blender/references/tex-rivers/character-three-quarter.png",
+    "sha256": "6fed8928b8282e5d6246c79e9324c30bc4940d80012d8d2defd32772cb24bccd",
+    "provenance": "Tex Rivers (driver 03) reference character-three-quarter.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-design-spec": {
+    "path": "assets/blender/references/tex-rivers/design-spec.json",
+    "sha256": "041362cf9f49239d2591ce64139de9edf7b35893839f7587905603dbf06f7fd9",
+    "provenance": "Tex Rivers (driver 03) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-kart-back": {
+    "path": "assets/blender/references/tex-rivers/kart-back.png",
+    "sha256": "d792f8a0aabff5c2dca8f5fa46836291087e1078dbd10f8b06ddc634245f0f67",
+    "provenance": "Tex Rivers (driver 03) reference kart-back.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-kart-front": {
+    "path": "assets/blender/references/tex-rivers/kart-front.png",
+    "sha256": "4344e01ed777c606a83b11f50db8e90cb20c26c8c3de6db950531a646e12fc6f",
+    "provenance": "Tex Rivers (driver 03) reference kart-front.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-kart-hero": {
+    "path": "assets/blender/references/tex-rivers/kart-hero.png",
+    "sha256": "4ef22e413f59fe153e0068ac967e2c5608a300cb2f9543e4c5a06cc1256957b2",
+    "provenance": "Tex Rivers (driver 03) reference kart-hero.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-kart-side": {
+    "path": "assets/blender/references/tex-rivers/kart-side.png",
+    "sha256": "11ba7b598d96d06acb2ce62188e4f32564e76227f30441b6e30a6349ca7f0d30",
+    "provenance": "Tex Rivers (driver 03) reference kart-side.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-kart-top": {
+    "path": "assets/blender/references/tex-rivers/kart-top.png",
+    "sha256": "72c89e0140684c56f886ce61f004c2ce1eff5136f19a339f030d0d7aaa27831d",
+    "provenance": "Tex Rivers (driver 03) reference kart-top.png, from ~/Pictures/AI-Generated/drivers/tex-rivers (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-25 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-character-hero": {
+    "path": "assets/blender/references/nia-solara/character-hero.png",
+    "sha256": "7a5bcf6aeef942f538968d1dbec25656072144cf2e46db74edeea471f4eefd9a",
+    "provenance": "Nia Solara (driver 04) reference character-hero.png, from ~/Pictures/AI-Generated/drivers/nia-solara/character/hero.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-character-front": {
+    "path": "assets/blender/references/nia-solara/character-front.png",
+    "sha256": "21d769d9240029d1f6a87068febab28cd4747b6f8a66f2624d71858226f508f7",
+    "provenance": "Nia Solara (driver 04) reference character-front.png, from ~/Pictures/AI-Generated/drivers/nia-solara/character/front.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-character-side": {
+    "path": "assets/blender/references/nia-solara/character-side.png",
+    "sha256": "6fde72f6aedc6ca7cd8322979584197fa4eabd70d4a0e231a10d19a80d86ff3a",
+    "provenance": "Nia Solara (driver 04) reference character-side.png, from ~/Pictures/AI-Generated/drivers/nia-solara/character/side.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-character-back": {
+    "path": "assets/blender/references/nia-solara/character-back.png",
+    "sha256": "d2f0cf4b4185cb3b93b6e639c2306bef519458af1046ad0fd4a38e69bcbd513e",
+    "provenance": "Nia Solara (driver 04) reference character-back.png, from ~/Pictures/AI-Generated/drivers/nia-solara/character/back.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-character-three-quarter": {
+    "path": "assets/blender/references/nia-solara/character-three-quarter.png",
+    "sha256": "25ff68ceab9a81ff7f8b52fc34529259744fba239cde7c16ced56f4eebd81762",
+    "provenance": "Nia Solara (driver 04) reference character-three-quarter.png, from ~/Pictures/AI-Generated/drivers/nia-solara/character/three-quarter.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-kart-hero": {
+    "path": "assets/blender/references/nia-solara/kart-hero.png",
+    "sha256": "b7d1b1d423f6e6ad81f391705a888bbd2fc9e4658525327efd4bfff3580fcb4c",
+    "provenance": "Nia Solara (driver 04) reference kart-hero.png, from ~/Pictures/AI-Generated/drivers/nia-solara/kart/hero.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-kart-front": {
+    "path": "assets/blender/references/nia-solara/kart-front.png",
+    "sha256": "ae9a49cdc0157d13558cd25cf4b15a506f573435548b3f5e66066dc355c4c2d5",
+    "provenance": "Nia Solara (driver 04) reference kart-front.png, from ~/Pictures/AI-Generated/drivers/nia-solara/vehicle/front.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-kart-side": {
+    "path": "assets/blender/references/nia-solara/kart-side.png",
+    "sha256": "8dda3d53e746aac460fdc62884ac560872f01ac8010a6e5613d97443a9715a17",
+    "provenance": "Nia Solara (driver 04) reference kart-side.png, from ~/Pictures/AI-Generated/drivers/nia-solara/vehicle/side.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-kart-back": {
+    "path": "assets/blender/references/nia-solara/kart-back.png",
+    "sha256": "ff6503d26a9884a9c338369634be75ada251eab18336ea217503d3bfb02bab70",
+    "provenance": "Nia Solara (driver 04) reference kart-back.png, from ~/Pictures/AI-Generated/drivers/nia-solara/vehicle/back.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-kart-top": {
+    "path": "assets/blender/references/nia-solara/kart-top.png",
+    "sha256": "ace73217b94132fcbe2d60b0a0a218ed361d5116e2701e31d8609d629ce8dfeb",
+    "provenance": "Nia Solara (driver 04) reference kart-top.png, from ~/Pictures/AI-Generated/drivers/nia-solara/vehicle/top.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-design-spec": {
+    "path": "assets/blender/references/nia-solara/design-spec.json",
+    "sha256": "9f5e377a235363e7016b787fb045c703032acf0c6d8506cfae9e1a2631084b3a",
+    "provenance": "Nia Solara (driver 04) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/nia-solara/design-spec.json (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-character-hero": {
+    "path": "assets/blender/references/rhythm-kaur/character-hero.png",
+    "sha256": "aeaae788ec05e568effa6444faefc907d5fc40eda70e9733ba2fc79f39b6d1d6",
+    "provenance": "Rhythm Kaur (driver 05) reference character-hero.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/character/hero.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-character-front": {
+    "path": "assets/blender/references/rhythm-kaur/character-front.png",
+    "sha256": "100ca51b4471604cef34cd3a32d11119c97bf8c6b98c40f9aa7607a4d1e2367e",
+    "provenance": "Rhythm Kaur (driver 05) reference character-front.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/character/front.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-character-side": {
+    "path": "assets/blender/references/rhythm-kaur/character-side.png",
+    "sha256": "275688ba22a5f354a306b3b6d38a2946193eee1675b7d678a03009433f307122",
+    "provenance": "Rhythm Kaur (driver 05) reference character-side.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/character/side.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-character-back": {
+    "path": "assets/blender/references/rhythm-kaur/character-back.png",
+    "sha256": "e4987b7311f7388b2b33ff2139a74b5937b7cdcf84c11e0c2bb86218d59db6a7",
+    "provenance": "Rhythm Kaur (driver 05) reference character-back.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/character/back.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-character-three-quarter": {
+    "path": "assets/blender/references/rhythm-kaur/character-three-quarter.png",
+    "sha256": "a079a6bf95be3ef81ac83ab73aa11bb7e6071b39f89fc31cc758c9d113f82aae",
+    "provenance": "Rhythm Kaur (driver 05) reference character-three-quarter.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/character/three-quarter.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-kart-hero": {
+    "path": "assets/blender/references/rhythm-kaur/kart-hero.png",
+    "sha256": "921bfb1ad8e330e57ec8afb41469ac19d93543ce386d6f68b04105e0f3551842",
+    "provenance": "Rhythm Kaur (driver 05) reference kart-hero.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/vehicle/hero.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-kart-front": {
+    "path": "assets/blender/references/rhythm-kaur/kart-front.png",
+    "sha256": "65d59be7a40df3fd275d7e971237bc330d147b5f1b2008a450d3d5a2c77676ed",
+    "provenance": "Rhythm Kaur (driver 05) reference kart-front.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/vehicle/front.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-kart-side": {
+    "path": "assets/blender/references/rhythm-kaur/kart-side.png",
+    "sha256": "eb50ac7acd88ce66a90e788cef42e44aae69c6963792a1c2eee913e8eb070a46",
+    "provenance": "Rhythm Kaur (driver 05) reference kart-side.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/vehicle/side.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-kart-back": {
+    "path": "assets/blender/references/rhythm-kaur/kart-back.png",
+    "sha256": "ea4b73be99a1c33f8d6effa63407f02c3a88a6e8817db16c68fcf029c1a10f88",
+    "provenance": "Rhythm Kaur (driver 05) reference kart-back.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/vehicle/back.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-kart-top": {
+    "path": "assets/blender/references/rhythm-kaur/kart-top.png",
+    "sha256": "9d45b6f1ccd3ca405795497986a40da16fae0b8069404f1ea3636316c8be56a0",
+    "provenance": "Rhythm Kaur (driver 05) reference kart-top.png, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/vehicle/top.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-design-spec": {
+    "path": "assets/blender/references/rhythm-kaur/design-spec.json",
+    "sha256": "4117fdb53e0c616802f4410a7a7442769ba80f16cdd5d4f473c3baccb2f9601d",
+    "provenance": "Rhythm Kaur (driver 05) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/rhythm-kaur/design-spec.json (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json); AI-generated, not geometrically exact; visual source of truth for the 2026-10-26 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-character-hero": {
+    "path": "assets/blender/references/zoe-volt/character-hero.png",
+    "sha256": "fd7949dd95365d5daa71e564f299022f8d0d2665396791ccd19e888215d3db2b",
+    "provenance": "Zoe Volt (driver 06) reference character-hero.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/character/hero.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-character-front": {
+    "path": "assets/blender/references/zoe-volt/character-front.png",
+    "sha256": "f428ee2345ab68dcbb6c4ddde49e0a067799409de8ced085ff7b47c52ed9590a",
+    "provenance": "Zoe Volt (driver 06) reference character-front.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/character/front.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-character-side": {
+    "path": "assets/blender/references/zoe-volt/character-side.png",
+    "sha256": "09853285bff5d3a3fb87a3c19a9ed93b158346750526b8fbd15b8d18bef3613e",
+    "provenance": "Zoe Volt (driver 06) reference character-side.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/character/side.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-character-back": {
+    "path": "assets/blender/references/zoe-volt/character-back.png",
+    "sha256": "c19512c204e25f32bc35d5ab8799fa45288ac38b1a5b0985329be5373ec83a01",
+    "provenance": "Zoe Volt (driver 06) reference character-back.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/character/back.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-character-three-quarter": {
+    "path": "assets/blender/references/zoe-volt/character-three-quarter.png",
+    "sha256": "72965170fbc891cccf8ed3dc943260b2ab037669fdf23a6a47e762222082cac9",
+    "provenance": "Zoe Volt (driver 06) reference character-three-quarter.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/character/three-quarter.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-kart-hero": {
+    "path": "assets/blender/references/zoe-volt/kart-hero.png",
+    "sha256": "12255ccd1beb65041f06902192f13c07252ea7b4f764952f30348a5baf2e9ba1",
+    "provenance": "Zoe Volt (driver 06) reference kart-hero.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/vehicle/hero.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-kart-front": {
+    "path": "assets/blender/references/zoe-volt/kart-front.png",
+    "sha256": "bd242c080939f9c073c9a961aabddde1f4fede84752b46c1315fb32129df3584",
+    "provenance": "Zoe Volt (driver 06) reference kart-front.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/vehicle/front.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-kart-side": {
+    "path": "assets/blender/references/zoe-volt/kart-side.png",
+    "sha256": "d86d148e546d0ffd1683e6e3c5a6573b9df92c42914ec25cde86aa565ac0791c",
+    "provenance": "Zoe Volt (driver 06) reference kart-side.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/vehicle/side.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-kart-back": {
+    "path": "assets/blender/references/zoe-volt/kart-back.png",
+    "sha256": "b81eae7733d26c273614cadc90b1b11151689f19fe47552927a594c2fe15b621",
+    "provenance": "Zoe Volt (driver 06) reference kart-back.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/vehicle/back.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-kart-top": {
+    "path": "assets/blender/references/zoe-volt/kart-top.png",
+    "sha256": "7ad4f83a92c1e36a5d45e54e79de0bd9df0a9616a06920155a6fb30c69674183",
+    "provenance": "Zoe Volt (driver 06) reference kart-top.png, from ~/Pictures/AI-Generated/drivers/zoe-volt/vehicle/top.png (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-design-spec": {
+    "path": "assets/blender/references/zoe-volt/design-spec.json",
+    "sha256": "8640cb9c88eab1a9995c2ccbf5f9ca312ca32f64befa01ad9d0b6810d6349792",
+    "provenance": "Zoe Volt (driver 06) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/zoe-volt/design-spec.json (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
   }
 }

@@ -1,4 +1,4 @@
--- Opt-in art review camera (racing.showcase=1..15); normal play never loads a view.
+-- Opt-in art review camera (racing.showcase=1..21); normal play never loads a view.
 -- Frames the player's driver/kart in the real engine renderer with real lighting.
 local M={}
 local VIEWS={
@@ -17,9 +17,12 @@ local VIEWS={
     {offset={0,1.3,1.55},target={0,1.255,-.1},fov=15},   -- 13 driver face close-up, straight on (likeness review)
     {offset={-.85,1.31,1.3},target={0,1.255,-.1},fov=15}, -- 14 driver face close-up, three-quarter (likeness review)
     {offset={-3.6,.9,0},target={0,.62,0},fov=30},        -- 15 side profile from the driver's right (the hand brake lever side)
-    {offset={0,.84,1.4},target={0,.79,-.165},fov=15},    -- 16 Kira Pulse face close-up, straight on (she sits low in the Pulse Kart: head height 0.79 m)
-    {offset={-.8,.86,1.15},target={0,.79,-.165},fov=15}, -- 17 Kira Pulse face close-up, three-quarter
-    {offset={2.2,1.0,2.3},target={0,.5,-.1},fov=30},     -- 18 Pulse Kart cockpit three-quarter (driver, steering wheel and seat)
+    {offset={0,1.092,1.82},target={0,1.027,-.215},fov=15}, -- 16 Kira Pulse face close-up, straight on (she sits low in the Pulse Kart; the set is shown at scale 1.3)
+    {offset={-1.04,1.118,1.5},target={0,1.027,-.215},fov=15}, -- 17 Kira Pulse face close-up, three-quarter
+    {offset={2.86,1.3,3},target={0,.65,-.13},fov=30}, -- 18 Pulse Kart cockpit three-quarter (driver, steering wheel and seat)
+    {offset={0,1.44,1.745},target={0,1.38,-.216},fov=15},  -- 19 Tex Rivers face close-up, straight on (eye height about 1.38 m in the Backroad Kart, shown at scale 1.2)
+    {offset={-.96,1.462,1.44},target={0,1.38,-.216},fov=15}, -- 20 Tex Rivers face close-up, three-quarter
+    {offset={2.76,1.26,2.88},target={0,.6,-.12},fov=30}, -- 21 Backroad Kart cockpit three-quarter (driver, steering wheel and seat)
 }
 function M.new()
     local index=tonumber(require("game.core.build_info").dev_config("racing.showcase","0")) or 0

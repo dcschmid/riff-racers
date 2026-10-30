@@ -42,7 +42,7 @@ local function restart(self)
     local fog=vmath.vector4(sky[1],sky[2],sky[3],1)
     msg.post("@render:","clear_color",{color=fog})
     for _,url in ipairs(scene.urls(world,track)) do go.set(url,"fog_color",fog) end
-    for _,object in ipairs(self.objects) do go.set(msg.url(nil,object,"model"),"fog_color",fog) end
+    for i,object in ipairs(self.objects) do go.set(msg.url(nil,self.racer_view.entries[i].shell or object,"model"),"fog_color",fog) end
     self.input=input.new(true)
     self.music_started=false
     self.smoke_counts={boosts=0,jumps=0,lands=0}

@@ -1,0 +1,125 @@
+{
+  "schema": "imgai.design-spec/1",
+  "id": "nia-solara",
+  "name": "Nia Solara",
+  "created": "2026-10-23T06:38:09",
+  "style": "roster-style",
+  "style_prompt": "premium stylized low-poly 3D game character and vehicle concept art in the look of polished indie/AA stylized games: clearly visible faceted planar geometry with simplified chunky forms, flat-shaded polygon facets with subtle gradients, slightly exaggerated anime-inspired proportions, large readable shapes, clean cel-like color blocking, coherent clean materials, soft studio lighting, controlled saturated colors, not realistic, not a photograph, no skin pores, no fabric micro detail, no clutter",
+  "style_negative": "photorealistic, photograph, realistic skin, realistic fabric texture, 2d flat illustration, comic outline, extremely primitive blocky geometry, noisy micro detail, clutter, text, watermark, logo, extra limbs, deformed, cropped, inconsistent materials",
+  "background": "plain uniform light neutral gray studio background, no floor pattern, no text, no watermark",
+  "character": {
+    "name": "Nia Solara",
+    "type": "adult indie-pop racing driver, friendly young woman in her mid twenties",
+    "outfit": "cropped apricot racing jacket with cream sleeves and petrol collar, high-waist petrol racing trousers with soft yellow side stripe, cream sneakers-style racing shoes with apricot accents",
+    "colors": {
+      "apricot": "#F4A261",
+      "cream": "#F6EBD3",
+      "petrol": "#176B7A",
+      "soft yellow": "#F2D56B"
+    },
+    "accessories": "rounded cream helmet with apricot stripe and a small soft yellow star decal, small petrol shoulder bag strap, round wrist bands in soft yellow",
+    "personality": "warm, creative, friendly smile, lightly playful",
+    "proportions": "medium build, 6.5 heads tall, soft rounded shapes, slightly larger head for charm",
+    "description": "inspired by Indie Pop music culture without costume parody, friendly, creative, stylish, lightly playful",
+    "front_only": "",
+    "back_only": "back of the rounded CREAM-WHITE helmet with one apricot stripe (the helmet is cream-white, not orange), orange cropped jacket seen from behind with cream sleeves, petrol trousers with a soft yellow side stripe, small petrol bag strap",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4104,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4104,
+        "score": 1.8,
+        "candidates": 1
+      }
+    },
+    "appearance": "rounded cream-white open-face helmet with a single apricot stripe and a small star decal, short brown curly bob hair, small teal shoulder bag, cream sneakers; NO cap, NO ponytail, NO orange helmet",
+    "negative_extra": "orange helmet, full-face helmet, baseball cap, ponytail"
+  },
+  "consistency": {
+    "method": "fixed textual design spec + shared seed + automatic candidate scoring",
+    "reference_conditioning": false,
+    "note": "MOSS-Image and Z-Image ignore -r reference images in this engine build; views are similar but not identical. See validation.md for measured deviations."
+  },
+  "updated": "2026-10-23T14:44:35",
+  "frozen": {
+    "frozen": "2026-10-23T06:45:02",
+    "note": "frozen by roster build (kart hero added)",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "7a5bcf6aeef942f538968d1dbec25656072144cf2e46db74edeea471f4eefd9a"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "b7d1b1d423f6e6ad81f391705a888bbd2fc9e4658525327efd4bfff3580fcb4c"
+      }
+    },
+    "palette": {
+      "apricot": "#F4A261",
+      "cream": "#F6EBD3",
+      "petrol": "#176B7A",
+      "soft yellow": "#F2D56B"
+    },
+    "vehicle_palette": {
+      "apricot": "#F4A261",
+      "cream": "#F6EBD3",
+      "petrol": "#176B7A",
+      "soft yellow": "#F2D56B"
+    },
+    "proportions": {
+      "character": {
+        "bbox_aspect": 0.554,
+        "fill": 0.618,
+        "image_size": [
+          576,
+          768
+        ]
+      },
+      "vehicle": {
+        "bbox_aspect": 1.557,
+        "fill": 0.591,
+        "image_size": [
+          768,
+          576
+        ]
+      }
+    }
+  },
+  "vehicle": {
+    "type": "kart",
+    "description": "inviting compact charming kart with soft curves: rounded apricot body, cream side panels, petrol seat, soft yellow accent ring around the steering wheel, round headlight-like front lamps, small friendly proportions. Design DNA of the driver's Indie Pop identity, friendly, creative, stylish, lightly playful",
+    "colors": {
+      "apricot": "#F4A261",
+      "cream": "#F6EBD3",
+      "petrol": "#176B7A",
+      "soft yellow": "#F2D56B"
+    },
+    "rear_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4104,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4104,
+        "score": 1.8,
+        "candidates": 1
+      }
+    }
+  },
+  "qa": {
+    "status": "PASS",
+    "checked": "2026-10-23T14:44:35",
+    "counts": {
+      "PASS": 81,
+      "REVIEW_REQUIRED": 0,
+      "FAIL": 0
+    }
+  }
+}

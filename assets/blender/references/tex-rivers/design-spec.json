@@ -1,0 +1,124 @@
+{
+  "schema": "imgai.design-spec/1",
+  "id": "tex-rivers",
+  "name": "Tex Rivers",
+  "created": "2026-10-23T06:29:41",
+  "style": "roster-style",
+  "style_prompt": "premium stylized low-poly 3D game character and vehicle concept art in the look of polished indie/AA stylized games: clearly visible faceted planar geometry with simplified chunky forms, flat-shaded polygon facets with subtle gradients, slightly exaggerated anime-inspired proportions, large readable shapes, clean cel-like color blocking, coherent clean materials, soft studio lighting, controlled saturated colors, not realistic, not a photograph, no skin pores, no fabric micro detail, no clutter",
+  "style_negative": "photorealistic, photograph, realistic skin, realistic fabric texture, 2d flat illustration, comic outline, extremely primitive blocky geometry, noisy micro detail, clutter, text, watermark, logo, extra limbs, deformed, cropped, inconsistent materials",
+  "background": "plain uniform light neutral gray studio background, no floor pattern, no text, no watermark",
+  "character": {
+    "name": "Tex Rivers",
+    "type": "adult country-rock racing driver, sturdy man in his late thirties with a short beard",
+    "outfit": "sand colored work-style racing jacket with brown leather shoulder patches, denim blue racing trousers with riveted seams, off-white collar and cuffs, brown leather boots with a small heel",
+    "colors": {
+      "sand": "#D8BE8A",
+      "denim blue": "#3A5F8F",
+      "brown": "#6B4A2E",
+      "off-white": "#F1EBDD"
+    },
+    "accessories": "brown half-shell racing helmet with a short front brim and sand colored stripe, brown leather belt with a simple round buckle, off-white neckerchief, brown leather gloves",
+    "personality": "laid-back, friendly, dependable, relaxed smile",
+    "proportions": "sturdy and solid, 6.5 heads tall, broad torso, practical boots",
+    "description": "inspired by Country Rock / Americana music culture without costume parody, laid-back, grounded, robust, warm",
+    "front_only": "",
+    "back_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4103,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4103,
+        "score": 1.8,
+        "candidates": 1
+      }
+    },
+    "appearance": "brown half-shell helmet with a cream stripe and short brim, short brown hair and a short brown beard, warm tan skin"
+  },
+  "consistency": {
+    "method": "fixed textual design spec + shared seed + automatic candidate scoring",
+    "reference_conditioning": false,
+    "note": "MOSS-Image and Z-Image ignore -r reference images in this engine build; views are similar but not identical. See validation.md for measured deviations."
+  },
+  "updated": "2026-10-23T14:44:33",
+  "frozen": {
+    "frozen": "2026-10-23T06:35:15",
+    "note": "frozen by roster build (kart hero added)",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "26ec4363844bbfe50a085ce6b0ecc93ff202183fafc87db7a10204a62f2b7679"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "4ef22e413f59fe153e0068ac967e2c5608a300cb2f9543e4c5a06cc1256957b2"
+      }
+    },
+    "palette": {
+      "sand": "#D8BE8A",
+      "denim blue": "#3A5F8F",
+      "brown": "#6B4A2E",
+      "off-white": "#F1EBDD"
+    },
+    "vehicle_palette": {
+      "sand": "#D8BE8A",
+      "denim blue": "#3A5F8F",
+      "brown": "#6B4A2E",
+      "off-white": "#F1EBDD"
+    },
+    "proportions": {
+      "character": {
+        "bbox_aspect": 0.558,
+        "fill": 0.492,
+        "image_size": [
+          576,
+          768
+        ]
+      },
+      "vehicle": {
+        "bbox_aspect": 1.454,
+        "fill": 0.611,
+        "image_size": [
+          768,
+          576
+        ]
+      }
+    }
+  },
+  "vehicle": {
+    "type": "kart",
+    "description": "stable rugged slightly mechanical kart: sturdy brown tubular frame, sand colored panels with riveted seams, denim blue seat, wooden-look steering wheel rim, visible bolts and leather-look seat trim, chunky tires, simple honest mechanical parts. Design DNA of the driver's Country Rock / Americana identity, laid-back, grounded, robust, warm",
+    "colors": {
+      "sand": "#D8BE8A",
+      "denim blue": "#3A5F8F",
+      "brown": "#6B4A2E",
+      "off-white": "#F1EBDD"
+    },
+    "rear_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4103,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4103,
+        "score": 1.8,
+        "candidates": 1
+      }
+    }
+  },
+  "qa": {
+    "status": "PASS",
+    "checked": "2026-10-23T14:44:33",
+    "counts": {
+      "PASS": 81,
+      "REVIEW_REQUIRED": 0,
+      "FAIL": 0
+    }
+  }
+}

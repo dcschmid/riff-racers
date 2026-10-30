@@ -3,18 +3,19 @@
 local names={"vmath","msg","factory","go","model"}
 local saved={}
 for _,n in ipairs(names) do saved[n]=rawget(_G,n) end
-local calls={play={},rate={},rot={},heat={}}
+local calls={play={},rate={},rot={},heat={},pos={},scale={},posted={},fog={}}
 local ids=0
 local made={}
 local function quat(axis) return function(angle) return setmetatable({axis=axis,angle=angle},{__mul=function() return {} end}) end end
 vmath={vector3=function(x,y,z) return {x=x,y=y,z=z} end,vector4=function(x,y,z,w) return {x,y,z,w} end,
     quat_rotation_x=quat("x"),quat_rotation_y=quat("y"),quat_rotation_z=quat("z")}
-msg={url=function(_,id,component) return tostring(id).."#"..component end}
+msg={url=function(_,id,component) return tostring(id).."#"..component end,post=function(url,message) calls.posted[#calls.posted+1]={url=url,message=message} end}
 factory={create=function(proto) ids=ids+1;made[#made+1]=proto;return "go"..ids end}
-go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function() end,set_rotation=function(q,id) calls.rot[id]=q end,
+go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function(p,id) calls.pos[id]=p end,set_scale=function(s,id) calls.scale[id]=s end,set_rotation=function(q,id) calls.rot[id]=q end,
     set=function(url,property,value)
         if property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value}
-        elseif property=="heat" then calls.heat[#calls.heat+1]={url=url,value=value.x} end
+        elseif property=="heat" then calls.heat[#calls.heat+1]={url=url,value=value.x}
+        elseif property=="fog_color" then calls.fog[#calls.fog+1]=url end
     end}
 model={play_anim=function(url,clip,mode,props) calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props and props.blend_duration} end}
 
@@ -43,6 +44,41 @@ local ok,err=pcall(function()
     assert(hero==4,"four hero wheels are spawned, got "..hero)
     local other=view.new({1,1,1,1},{definitions.data.entries[2]},1)
     assert(other.entries[1].radius==.33 and made[#made]==definitions.data.wheel_factory,"other karts keep the shared wheel and radius")
+    -- a kart shown at another size (racers.json `scale`) has its anchors and tyre radii multiplied, the ground stays at -.28
+    local scaled_kart=definitions.data.karts["hard_rock_kart"]       -- has a steering wheel and a hand brake lever
+    local registered_scale=scaled_kart.scale
+    scaled_kart.scale=2
+    scaled_kart.body_factory="#wheels_test_body"
+    local big=view.new({1,1,1,1},{{driver=entry.driver,kart="hard_rock_kart"}},1)
+    local big_driver=calls.pos[big.entries[1].driver]
+    assert(math.abs(big_driver.y-(scaled_kart.seat[2]*2-.28))<1e-9 and math.abs(big_driver.z-scaled_kart.seat[3]*2)<1e-9,"the seat is scaled with the kart")
+    local wheel_position=calls.pos[big.entries[1].wheels[3]]
+    assert(math.abs(wheel_position.x-scaled_kart.wheels[3][1]*2)<1e-9 and math.abs(wheel_position.y-(scaled_kart.wheels[3][2]*2-.28))<1e-9,"the wheel anchors are scaled with the kart")
+    assert(math.abs(big.entries[1].radius-(scaled_kart.wheel_radius or .33)*2)<1e-9,"the tyre radius (spin rate) is scaled with the kart")
+    -- every part is scaled by its own object, the body is a separate object and the model of the kart's own (collision) object is hidden
+    for j=1,4 do assert(calls.scale[big.entries[1].wheels[j]]==2,"each wheel object is scaled") end
+    if big.entries[1].steering then assert(calls.scale[big.entries[1].steering.id]==2,"the steering wheel object is scaled") end
+    local shell=big.entries[1].shell
+    assert(shell and calls.scale[shell]==2,"the kart body is a separate scaled object")
+    local root_model=tostring(big.objects[1]).."#model"
+    local touched_root=false
+    for _,u in ipairs(calls.fog) do if u==root_model then touched_root=true end end
+    assert(not touched_root,"a scaled kart's own (collision) object has no model component to address")
+    local touched_shell=false
+    for _,u in ipairs(calls.fog) do if u==tostring(shell).."#model" then touched_shell=true end end
+    assert(touched_shell,"the kart body object gets the fog colour")
+    scaled_kart.scale=registered_scale
+    scaled_kart.body_factory=nil
+    -- a driver with its own scale (driver_assets) is scaled on its game object; an unscaled one is left alone
+    local scaled_driver=definitions.driver(entry.driver)
+    local registered_driver_scale=scaled_driver.scale
+    scaled_driver.scale=1.5
+    local grown=view.new({1,1,1,1},{entry},1)
+    assert(calls.scale[grown.entries[1].driver]==1.5,"the driver's scale is set on its game object")
+    scaled_driver.scale=nil
+    local plain=view.new({1,1,1,1},{entry},1)
+    assert(calls.scale[plain.entries[1].driver]==nil,"an unscaled driver keeps its size")
+    scaled_driver.scale=registered_driver_scale
     local session={race={paused=false,drivers={{finished=false,position=1}}},
         karts={{speed=20,visual_steer=0,roll=0,boost_time=0}},bus=events.new()}
     local function step(n) for _=1,n do view.step(state,session,1/60) end end
@@ -342,4 +378,4 @@ end)
 for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil
 assert(ok,err)
-print("RACERS VIEW PASS: hero wheel, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart")
+print("RACERS VIEW PASS: hero wheel, scaled kart, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart")

@@ -29,6 +29,34 @@ class PresentationTests(unittest.TestCase):
     def test_hero_kart_wheel_radius_bounds(self):
         self.roster['karts']['riff_runner']['wheel_radius']=2
         self.assertIn('invalid wheel radius',self.errors())
+    def test_racer_scale_is_bounded(self):
+        self.roster['karts']['pulse_kart']['scale']=4
+        self.assertIn('invalid racer scale',self.errors())
+        self.roster['karts']['pulse_kart']['scale']=1.3
+        self.roster['driver_assets']['kira_pulse']['scale']=.1
+        self.assertIn('invalid racer scale',self.errors())
+    def test_scaled_racers_have_a_body_object_and_no_component_scale(self):
+        # the engine ignores the component scale of a model inside a prototype: view.lua scales the game objects, so no .go carries a scale,
+        # and a scaled kart brings its body model as an object of its own (the kart's own object keeps the collision shape at scale 1)
+        from presentation_assets import artifacts
+        result=artifacts(ROOT)
+        for path,text in result.items():
+            if path.endswith('.go'): self.assertNotIn('scale {',text,path)
+        for stem in ('pulse-kart','backroad-kart'):
+            self.assertIn('/game/content/wheels/'+stem+'-body.model',result['game/content/wheels/'+stem+'-body.go'])
+            # the kart's own prototype keeps the collision shape and the race script but no model: the body model is the object above
+            own=result['game/content/karts/'+stem+'.go']
+            self.assertNotIn('"model"',own); self.assertIn('kart.collisionobject',own); self.assertIn('body.script',own)
+        self.assertIn('"model"',result['game/content/karts/hard-rock-kart.go'])
+        for kart,body in (('pulse_kart','#wheels_pulse_kart_body'),('backroad_kart','#wheels_backroad_kart_body')):
+            self.assertEqual(self.roster['karts'][kart]['body_factory'],body)
+        self.assertEqual(self.roster['driver_assets']['tex_rivers']['scale'],1.2)
+        self.assertEqual(self.roster['driver_assets']['kira_pulse']['scale'],1.3)
+        self.assertEqual(self.roster['karts']['backroad_kart']['scale'],1.2)
+        self.assertEqual(self.roster['karts']['pulse_kart']['scale'],1.3)
+    def test_scaled_kart_without_body_factory_is_rejected(self):
+        del self.roster['karts']['pulse_kart']['body_factory']
+        self.assertIn('a scaled kart needs a body factory',self.errors())
     def test_duplicate_prop_rejected(self):
         self.life.append(copy.deepcopy(self.life[0])); self.assertIn('duplicate environment id',self.errors())
     def test_nonfinite_motion_rejected(self):
