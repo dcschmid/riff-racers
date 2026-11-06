@@ -9,7 +9,7 @@ function M.individual(session,launch,profile,id)
     local d=session.race.drivers[id];if not d.finished then return end
     local entry=session.entries[id]
     local s=session.scoring[id];local r={race_id=launch.race_id,track_id=launch.track_id or session.track.id,mode=session.mode or "solo",
-        world_id=launch.world_id,driver_id=entry.driver or launch.driver_id,kart_id=entry.kart or launch.kart_id,
+        championship=launch.championship,finalized=false,world_id=launch.world_id,driver_id=entry.driver or launch.driver_id,kart_id=entry.kart or launch.kart_id,
         difficulty=session.difficulty.id,assists=session.assists,grid_size=#session.karts,lap_count=session.track.laps,
         player_position=d.position,total_time=d.finish_time,best_lap=d.best_lap,riff_score=s.total,
         telemetry={respawns=s.respawns,collisions=s.collisions,routes=s.routes,events=s.events},
@@ -35,6 +35,11 @@ function M.commit(r,profile,save)
     if r.tour then
         local run=profile.coop_tours.active
         if not run or run.run_id~=r.tour.run_id or r.tour.leg~=#run.legs+1 then r.already_awarded=true;return false end
+    end
+    if r.championship then
+        local accepted,reason=require("game.core.championship.manager").accept(profile,r)
+        if not accepted then r.championship_error=reason;return false end
+        r.championship_error=nil
     end
     profile.awarded[r.race_id]=true;profile.fans=profile.fans+r.progression_earned
     challenges.apply(r,profile)

@@ -56,7 +56,8 @@ def shot(name, proc):
 
 with log.open('w') as stream:
     proc = subprocess.Popen(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, start_new_session=a.real,
-                            env={**os.environ, 'LP_NUM_THREADS': os.environ.get('LP_NUM_THREADS', '4')})
+                            env={**os.environ, 'DM_SERVICE_PORT': os.environ.get('DM_SERVICE_PORT', 'dynamic'),
+                                 'LP_NUM_THREADS': os.environ.get('LP_NUM_THREADS', '4')})
     started = time.monotonic()
     green = None
     done = set()
@@ -65,7 +66,7 @@ with log.open('w') as stream:
             text = log.read_text(errors='replace')
             if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text:
                 raise RuntimeError('engine error; inspect ' + str(log))
-            if green is None and ('RUNTIME_SMOKE_READY' in text or 'SHELL_RACE_PHASE countdown' in text):
+            if green is None and ('RUNTIME_SMOKE_READY' in text or 'SHELL_RACE_PHASE countdown' in text or 'RIFF_GRAPHICS_RACE_READY' in text):
                 green = time.monotonic() + 4          # the countdown takes about four seconds
             if green is not None:
                 for t in times:

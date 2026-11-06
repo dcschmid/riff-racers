@@ -1,0 +1,7 @@
+case,track,difficulty,laps,finished,mean_seconds,recoveries,wall_contacts,errors
+razor-ground,razorline_riot,headliner,5,12,378.128,0,2,0
+cathedral-rolling,cathedral_of_ash,headliner,7,12,656.373,0,15,0
+iron-dense,iron_chorus,headliner,3,12,222.682,0,0,0
+iron-clear,iron_chorus,headliner,3,12,222.682,0,0,0
+thunder-rain-fog,machine_reign,encore,9,12,870.574,0,102,0
+frost-snow-fog-wind,frostfire_run,legendary_set,11,12,1083.448,3,28,0

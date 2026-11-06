@@ -17,7 +17,9 @@ uniform vs_uniforms {
     highp vec4 wx_c;       // x volume height (m), y near fade start (m), z near fade end (m), w streak width (m)
 };
 float hash(float x) { return fract(sin(x * 91.3458) * 47453.5453); }
+out highp vec3 atm_world;
 void main() {
+    atm_world=vec3(0.0);
     float r1 = color.r, r2 = color.g, r3 = color.b, r4 = color.a, layer = position.z;
     float level = wx_a.x;
     float exist = smoothstep(r4, r4 + .10, level);
@@ -47,6 +49,7 @@ void main() {
     vec3 side = normalize(cross(vdir, d2));
     float width = wx_c.w * (.7 + .6 * h1) * (1.0 + .05 * dist);
     vec3 world = p - d2 * (position.y * len) + side * (position.x * .5 * width);
+    atm_world=world;
     gl_Position = view_proj * vec4(world, 1.0);
     float near = smoothstep(wx_c.y, wx_c.z, dist);
     var_alpha = exist * inside * near * mix(.55, 1.0, 1.0 - layer) * wx_b.w;

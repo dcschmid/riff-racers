@@ -9,7 +9,10 @@ uniform fs_uniforms {
     mediump vec4 tint;    // per emitter (particlefx.set_constant): rgb colour, a strength; 1,1,1,1 leaves a particle untouched (weather fades rain, snow and spray with it)
 };
 out vec4 out_fragColor;
+in highp vec3 atm_world;
+#include "/game/render/atmosphere.glsl"
 void main() {
     vec4 c = texture(texture_sampler, var_texcoord0.xy) * var_color * tint;
-    out_fragColor = vec4(c.rgb * fx_gain.x, c.a * fx_gain.y);
+    if (!(c.a>.001)) discard;
+    out_fragColor = vec4(c.rgb * fx_gain.x * (1.0-atm_amount(atm_world)*.8), c.a * fx_gain.y);
 }

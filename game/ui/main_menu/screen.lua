@@ -19,6 +19,7 @@ function M.layout(self,f)
 end
 function M.enter(self,state)
     self.carry.keep_clock=true;self.custom_footer=true;self.no_pop=true;glow.ensure()
+    self.ui_theme=require("game.ui.common.theme").resolve(nil,nil,self.theme_definitions)
     self.f=frame.get();self.layout=layout.get(self.f)
     self.back=view.box(self,640,360,1,1,{.012,.017,.05,.16})
     ambience.build(self)

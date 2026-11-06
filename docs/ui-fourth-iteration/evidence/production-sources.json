@@ -1,0 +1,110 @@
+[
+  {
+    "path": "game/app/flow.lua",
+    "sha256": "34f31e76e509fb6c61bdbd9f52704ca237ea304786d42064569b82addddc7fe1"
+  },
+  {
+    "path": "game/content/catalog.lua",
+    "sha256": "93da2b9d58a3f95b92ef2833264ca7a7edc20d0a9526061ab3374927af9ce857"
+  },
+  {
+    "path": "game/content/ui_themes.lua",
+    "sha256": "dfed275c3ced19b7409792b4d142de94461b6eafd510688097b99c64d499d810"
+  },
+  {
+    "path": "game/ui/hud.gui_script",
+    "sha256": "84f1763578aefe0f76a143ad7fcc80abbcebaf16fbe2a0c115148bce8e9b8517"
+  },
+  {
+    "path": "game/ui/shell.gui_script",
+    "sha256": "85cd65369d83daa9b971bcb24009b5d6487b790a28074de39bc90ae221a21251"
+  },
+  {
+    "path": "game/ui/theme_probe.lua",
+    "sha256": "4abe176e446dc42d431b2ae6c0eef0fed280ee74f839a0f421d8afc7b7251008"
+  },
+  {
+    "path": "game/ui/assists/screen.lua",
+    "sha256": "cf7f8b8b244ca038d8fa7b73b207dca390f26b55a3fb6c942773fd11cb49b6b8"
+  },
+  {
+    "path": "game/ui/common/chrome.lua",
+    "sha256": "22b8fbc16e761a661fce7974a6baf54b4618f07a7483021f3765ffb252326c51"
+  },
+  {
+    "path": "game/ui/common/theme_color.lua",
+    "sha256": "7f6694db8369b320c0da58b59ccb95a85845c37befaa1961ffe58fcea93a6a62"
+  },
+  {
+    "path": "game/ui/common/theme.lua",
+    "sha256": "a707cfa8e7270d049ed57c3436c633759cd33a4840b0a6882b86c8c6a9ac54c7"
+  },
+  {
+    "path": "game/ui/controls/screen.lua",
+    "sha256": "c3bc5441de37da4d69208c9561fc6952d51a98e320d70d8357225860f079e0b2"
+  },
+  {
+    "path": "game/ui/coop/select.lua",
+    "sha256": "3a87009214c1a2665471acac92a906e65a5370fdc1d6735bcd9693f7d51d6756"
+  },
+  {
+    "path": "game/ui/difficulty/screen.lua",
+    "sha256": "bcbeef82610a0f6f4a4d94b5ec9c5a0a568721df1fb6228999e86466c6044c99"
+  },
+  {
+    "path": "game/ui/hud/hud.lua",
+    "sha256": "a3d07d55460bceeaa62a191bb22e0702004bc189c4664f0f8fa70d66c15ef835"
+  },
+  {
+    "path": "game/ui/hud/model.lua",
+    "sha256": "076d66fde752ea405fe695125efee1eb0d22b1ec9302d57bfe2f34f5e31d46af"
+  },
+  {
+    "path": "game/ui/hud/tokens.lua",
+    "sha256": "e5439ba407d71bad1c44bad268c87bac68ce5391a1ff6bdb434005fd35abc532"
+  },
+  {
+    "path": "game/ui/main_menu/ambience.lua",
+    "sha256": "ffcf92ea8fa2788513b4520fc4a7a1c6400ede245529e3f268aba38f4b00b493"
+  },
+  {
+    "path": "game/ui/main_menu/screen.lua",
+    "sha256": "6bc9c4b2160a78b3a7067b18e9fe9a23bfdeef2e58925c7bdd728c6f8bbea16b"
+  },
+  {
+    "path": "game/ui/pause/screen.lua",
+    "sha256": "97a2a3192b14cfc9694e45833c1f9ed47d402a5b21a88225eafd53703788b523"
+  },
+  {
+    "path": "game/ui/results/hero.lua",
+    "sha256": "ca3a145c4db0186f3a38bcadcd1554ab8a7208430560e8c2022391d89886c623"
+  },
+  {
+    "path": "game/ui/results/reveal.lua",
+    "sha256": "4a1d4ee6c5b5ce78b0c17abe659fe8f13f0f54bcaf999304888f80b0f5fe4e03"
+  },
+  {
+    "path": "game/ui/track_select/screen.lua",
+    "sha256": "69f57c2fdc555b21b4e4a5707604c8f004560872cd7e7607d048a9442b536818"
+  },
+  {
+    "path": "game/ui/track_select/track.lua",
+    "sha256": "f877ee9779be3f4727dc07af5cb2971c301736117ab7aaa7743c893da864f4c5"
+  },
+  {
+    "path": "game/ui/track_select/world.lua",
+    "sha256": "e9931d5a15908afe232de9a948d0367cb0ebefb24853d77e673a13eb94403024"
+  },
+  {
+    "path": "game/ui/common/setup/flow.lua",
+    "sha256": "96895b285cef1ece751896ceb397e4770a8a0eafb110bcac48dd6c4262886235"
+  },
+  {
+    "path": "game/ui/common/setup/scene.lua",
+    "sha256": "f81ea72d60b30cb4d9b55ba1389ae2b2a104102ebe05f000030297f343bd664e"
+  },
+  {
+    "path": "game/ui/common/setup/skin.lua",
+    "sha256": "1db89b09c4d8b92519ef35ac9be276015a3d268c1c249037e974f525b21af964"
+  }
+]

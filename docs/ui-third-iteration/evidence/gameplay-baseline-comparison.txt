@@ -1,0 +1,8 @@
+Five deterministic track-pace rows exactly match the passed second-iteration validator.
+This compares these reported values, not every serialized gameplay state.
+
+  iron_chorus pace: novice 86.4 normal 78.6 expert 68.2
+  razorline_riot pace: novice 85.5 normal 78.2 expert 72.2
+  cathedral_of_ash pace: novice 109.9 normal 100.6 expert 92.0
+  machine_reign pace: novice 105.3 normal 99.2 expert 92.3
+  frostfire_run pace: novice 108.5 normal 102.3 expert 94.4

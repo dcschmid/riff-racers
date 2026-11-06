@@ -1,0 +1,5 @@
+THEME JOURNEY default 1024x768 PASS
+THEME JOURNEY metal 1024x768 PASS
+THEME JOURNEY alternate 1024x768 PASS
+THEME JOURNEY invalid 1024x768 PASS
+THEME CONTRACTS 1024x768 PASS: actions, bounds, focus, Core roles and fallback; -> /home/danielschmid/dev/github/riff-racers/build/evidence/themes/1024x768

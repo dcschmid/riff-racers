@@ -39,6 +39,14 @@ M.PRESETS={
     {id="wet_road",label="FORCE WET ROAD",state={"clear"},wetness=1},
     {id="snow_road",label="FORCE SNOW-COVERED ROAD",state={"clear_cold"},snow=1},
     {id="slush_road",label="FORCE SLUSH ROAD",state={"clear_cold"},snow=.75,wetness=.65},
+    {id="no_fog",label="NO FOG",atmosphere="no_fog"},
+    {id="light_haze",label="LIGHT HAZE",atmosphere="light_haze"},
+    {id="morning_mist",label="MORNING MIST",atmosphere="morning_mist"},
+    {id="ground_fog",label="GROUND FOG",atmosphere="ground_fog"},
+    {id="dense_fog",label="DENSE FOG",atmosphere="dense_fog"},
+    {id="fog_banks",label="FOG BANKS",atmosphere="fog_banks"},
+    {id="rain_with_fog",label="RAIN WITH FOG",state={"rain"},atmosphere="rain_with_fog"},
+    {id="snow_with_fog",label="SNOW WITH FOG",state={"snow"},atmosphere="snow_with_fog"},
     {id="packed_road",label="FORCE PACKED SNOW ROAD",state={"clear_cold"},snow=.85,packed=.95},
 }
 -- The presets this weather's track can show, AUTO first.
@@ -47,6 +55,7 @@ function M.presets(w)
     for _,preset in ipairs(M.PRESETS) do
         local ok=preset.state==nil
         for _,state in ipairs(preset.state or {}) do if profile.allows(w.profile,state) then ok=true;preset=setmetatable({pick=state},{__index=preset}) end end
+        if preset.atmosphere and not require("game.core.weather.atmosphere").allowed(w.profile,preset.atmosphere) then ok=false end
         if ok then out[#out+1]=preset end
     end
     return out
@@ -60,7 +69,7 @@ function M.preset(session,id)
     for i,p in ipairs(list) do if p.id==(id or w.preset_id or "auto") then at=i end end
     local pick=id and list[at] or list[at%#list+1]
     if id and pick.id~=id then return nil end
-    w=manager.set_override(w,pick.pick,pick.wetness,pick.snow,pick.packed)
+    w=manager.set_override(w,pick.pick,pick.wetness,pick.snow,pick.packed,pick.atmosphere or "auto")
     session.weather=w
     w.preset_id=pick.id
     return pick.label
@@ -101,7 +110,7 @@ function M.lines(session)
     local o=w.override or {}
     local mode=(o.state and string.upper(o.state)) or "AUTO"
     local next_key=manager.upcoming(w)
-    local first=string.format("WEATHER seed %d  %s  race %.2f",w.seed,string.upper(w.scenario),w.race_progress)
+    local first=string.format("WEATHER seed %d  %s / %s  race %.2f",w.seed,string.upper(w.scenario),string.upper(w.atmosphere.scenario),w.race_progress)
     -- transition progress: the ladder position (1 = the first rung) against the rung the timeline is heading for
     local second=string.format("%s > %s  step %.2f/%d  cloud %.2f  rain %.2f  snowfall %.2f",string.upper(w.current_state),string.upper(w.target_state),w.level,w.target,
         w.cloud_amount,w.rain_intensity,w.snow_intensity)
@@ -111,8 +120,11 @@ function M.lines(session)
     -- what the weather costs right now: GPU volumes (visible streaks and flakes), karts that throw spray, live splashes, puddles, tyre-mark segments
     local fx=require("game.render.weather_fx").stats(session)
     local fourth=string.format("fx rain %d  snow %d  spray karts %d  splashes %d  puddles %d/%d  marks %d",fx.rain,fx.snow,fx.spray,fx.splashes,fx.puddles_full,fx.puddles,fx.marks)
-    local fifth=string.format("%s  track %s  next %s",w.scenario=="forced" and "FORCED" or "AUTO",tostring(session.track and session.track.id),
-        next_key and string.upper(next_key.state) or "-")
-    return first,second,third,fourth,fifth
+    local a=w.atmosphere
+    local fifth=string.format("FOG %s %s density %.2f start %.0fm end %.0fm height %.1fm vis %.2f",a.fog_density+a.ground_fog_amount>.001 and "ON" or "OFF",
+        string.upper(a.type),a.fog_density,a.fog_start_distance,a.fog_end_distance,a.fog_height,a.visibility_factor)
+    local sixth=string.format("FOG RGB %.2f %.2f %.2f WIND dir %.2f %.2f speed %.1fm/s gust %.2f duration %.1fs time %.1f",a.fog_color[1],a.fog_color[2],a.fog_color[3],
+        a.wind_x,a.wind_z,a.wind_strength,a.wind_gust_intensity,a.wind_gust_duration,a.elapsed)
+    return first,second,third,fourth,fifth,sixth
 end
 return M

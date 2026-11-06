@@ -64,7 +64,8 @@ function M.enter(self)
     self.m=model.build(state.settings,self.opts)
     self.dm=dmodel.build{track=track.runtime,mode=state.mode,committed=state.settings.difficulty,tour=state.tour_pending}
     self.changed=-10;self.shown=math.max(1,math.min(self.focus,self.m.count))
-    setup.begin(self,{identity="assists",paused=paused})
+    setup.begin(self,{identity="assists",paused=paused,world=(self.m.from_setup or paused) and world or nil,
+        environment=(self.m.from_setup or paused) and track.overlay and track.overlay.environment})
     skin.header(self,model.kicker(self.m.from_setup and "DIFFICULTY" or nil),"DRIVING ASSISTS",self.m.from_setup and
         dmodel.context{track_name=track.name,world_name=world.config.name,laps=self.dm.rows[self.dm.committed].laps,tour=self.m.tour} or model.context(self.m))
     build_cards(self);build_promise(self);build_context(self,world,track)

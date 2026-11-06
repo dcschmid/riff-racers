@@ -1,0 +1,12 @@
+Deterministic five-track pace output: exactly equal to the passed first-iteration full validator.
+Reference: docs/ui-first-iteration/evidence/validator-final.txt
+Current: full validator for UI iteration 2.
+
+  iron_chorus pace: novice 86.4 normal 78.6 expert 68.2
+  razorline_riot pace: novice 85.5 normal 78.2 expert 72.2
+  cathedral_of_ash pace: novice 109.9 normal 100.6 expert 92.0
+  machine_reign pace: novice 105.3 normal 99.2 expert 92.3
+  frostfire_run pace: novice 108.5 normal 102.3 expert 94.4
+
+This compares these reported deterministic pace values, not a serialized hash of every gameplay state.
+Tracked core/content/worlds/game.project/source files have no diff.

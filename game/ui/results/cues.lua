@@ -18,6 +18,34 @@ local function entries(step)
     for i,e in ipairs(entry or {}) do list[i]=type(e)=="string" and {e,0} or e end
     return list
 end
+-- Delays live on the existing view clock. Dropping the view drops every unplayed entry.
+function M.expand(cues)
+    local out={}
+    for _,cue in ipairs(cues) do
+        for i,e in ipairs(entries(cue.name)) do
+            out[#out+1]={id=e[1],t=cue.t+(e[2] or 0),gain=e[3],hook=i==1 and cue.name or nil,
+                key=cue.name..":"..cue.t..":"..i}
+        end
+    end
+    return out
+end
+function M.emit(cue)
+    local service=require "game.core.audio.service"
+    if cue.hook=="record" then service.music_hook("new_record")
+    elseif cue.hook=="unlock" then service.music_hook("reward_unlock") end
+    service.play_ui(cue.id,cue.gain and {gain=cue.gain} or nil)
+    if require("game.core.build_info").dev_config("racing.ui_feedback_probe","0")=="1" then print("UI_RESULT_CUE "..cue.id.." "..cue.key) end
+end
+-- played belongs to one result page. Skipping consumes due entries without replaying them on rebuild.
+function M.step(list,played,clock,skip,emit,prefix)
+    for _,cue in ipairs(list) do
+        local key=(prefix or "")..cue.key
+        if not played[key] and clock>=cue.t then
+            played[key]=true
+            if not skip then emit(cue) end
+        end
+    end
+end
 function M.play(step)
     local service=require "game.core.audio.service"
     if step=="record" then service.music_hook("new_record")

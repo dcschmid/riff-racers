@@ -115,9 +115,15 @@ def validate(root):
     need(set(data['progression']['initial_unlocks']['driver'])==set(drivers),'every roster driver must be unlocked from the start')
     worlds={w['id'] for w in json.loads((root/'game/content/worlds.json').read_text())}
     by_id={t['id']:t for t in tracks}
+    enabled_worlds=set()
     for id,cup in data.get('championships',{}).items():
         need(bool(re.fullmatch('[a-z][a-z0-9_]*',id)) and bool(cup.get('name')),'invalid championship '+id)
         need(cup.get('world_id') in worlds,'championship '+id+' references an unknown world')
+        if cup.get('enabled') is True:
+            need(cup.get('world_id') not in enabled_worlds,'only one enabled championship per world')
+            enabled_worlds.add(cup.get('world_id'))
+            need(isinstance(cup.get('trophy_id'),str) and bool(cup.get('trophy_name')),'enabled championship needs trophy identity')
+            need(len(cup.get('races',[]))==5,'enabled world championship needs five races')
         races=cup.get('races',[])
         need(len(races)>=1 and len(set(races))==len(races),'championship '+id+' needs unique races')
         for race in races:

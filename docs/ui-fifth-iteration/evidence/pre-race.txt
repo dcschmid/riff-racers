@@ -1,0 +1,33 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 19:54:05 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Building engine
+ 85% Reading tasks
+ 93% Reading tasks
+2026-11-04 19:54:08 INFO    Engine build took 0.592000 s 
+ 95% Reading tasks
+ 95% Building
+2026-11-04 19:54:11 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 19:54:11 INFO    Build tasks 
+2026-11-04 19:54:12 INFO    Generating the resource graph 
+2026-11-04 19:54:16 INFO    Generating the resource graph took 4.552000 s 
+2026-11-04 19:54:16 INFO    Creation of the excluded resources list. 
+2026-11-04 19:54:16 INFO    Creation of the excluded resources list took 0.000000 s 
+2026-11-04 19:54:16 INFO    GameProjectBuilder.createArchive 
+2026-11-04 19:54:16 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-11-04 19:54:21 INFO    GameProjectBuilder.createArchive took 4.154000 
+2026-11-04 19:54:21 INFO    buildManifestData begin 
+2026-11-04 19:54:21 INFO    ManifestBuilder.buildManifestData took 0.027000 
+2026-11-04 19:54:21 INFO    buildManifestData begin 
+2026-11-04 19:54:21 INFO    ManifestBuilder.buildManifestData took 0.021000 
+2026-11-04 19:54:21 INFO    Writing the resource graph to json 
+2026-11-04 19:54:21 INFO    Writing the resource graph to json took 0.028000 s 
+2026-11-04 19:54:21 INFO    Build tasks took 9.456000 s 
+100% Building
+PRE-RACE PASS 1280x720 keyboard : all tiers, held confirm, adjustments, return flow and persistence
+PRE-RACE PASS 1280x720 gamepad : all tiers, held confirm, adjustments, return flow and persistence

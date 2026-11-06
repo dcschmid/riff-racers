@@ -1,9 +1,10 @@
 # Settings system
 
-The Settings screen uses the existing concert showcase and setup UI. A category
-rail, seven-row scrolling option panel and focus description/preset panel replace
-the former flat list. Audio, Controls, Graphics, Gameplay, Accessibility and Credits
-share the same row widgets and focus model. The background uses a calmer stage
+The Settings screen uses the neutral Core buttons/panels, existing concert showcase and setup flow.
+A category rail, seven visible option rows and a measured description/preset panel provide one layout
+for Audio, Controls, Graphics, Gameplay, Accessibility and Credits. The mouse wheel reaches offscreen
+options; keyboard/controller focus stays visible. [Third UI iteration](ui-third-iteration.md) records the
+November 4 presentation update and its native evidence. The background uses a calmer stage
 camera and darker overlay; menus and race HUD always render at native resolution.
 
 ## Ownership and extension
@@ -26,7 +27,10 @@ read-only and did not control the former native 20% gate. The new steering defau
 preserves that actual gate. See [save-migrations.md](save-migrations.md).
 
 Changes apply and save through the existing application preferences boundary.
-The screen briefly shows SAVED; protected or failed writes show SAVING UNAVAILABLE.
+The screen reads the existing profile module's `pending` and `read_only` flags. It briefly shows SAVED,
+retains NOT SAVED after a failed write even when Settings is reopened, and offers RETRY SAVE through the
+same `save_settings` command. PROFILE PROTECTED explains that changes work only for this session and
+keeps the original save protected. Unrelated update-launcher notices are shown in context, not as save failures.
 Category reset, binding reset and reset all ask for deliberate confirmation,
 defaulting to KEEP. Reset all changes preferences and driving assists only; it
 does not erase progression or force a replay of the intro.
@@ -66,7 +70,7 @@ is scaled; the HUD and all menus render afterwards at native resolution. Quality
 
 AUTO measures real frame times during races and adapts resolution and distant effects slowly (details and hysteresis in the Rendering 2.0
 document); the last stable level is stored in the hidden `graphics.auto_level` preference. Changing Display Mode asks once to restart
-(RESTART NOW / LATER): Defold 1.13.2 has no run-time fullscreen call, so the choice is applied by one `reboot` of the engine with
+(RESTART GAME / LATER): the pinned Defold 1.14.0 window API has no run-time fullscreen call, so the choice is applied by one `reboot` of the engine with
 `display.fullscreen=0|1`. The first launch is always fullscreen because `game.project` starts fullscreen; a saved WINDOWED choice is
 re-applied by one restart at start-up, never more than once (loop guard `racing.display_applied`). HTML5 ignores the option.
 
@@ -80,48 +84,51 @@ Audio presets likewise change the five actual mixers: Quiet
 Ambience/UI). CUSTOM is derived from those five values. No preset is forced on
 migrated profiles.
 
-The pinned [window API](https://defold.com/ref/stable/window/) offers no run-time mode switch or display-mode enumeration, so Settings offers
+The pinned window API (verified through the Defold MCP with `version: "1.14.0"`) offers no run-time mode switch or display-mode enumeration, so Settings offers
 no resolution or refresh-rate selector; the window mode uses the restart described above.
 
 ## Navigation and presentation
 
 Up/down moves focus, left/right adjusts a value, Enter/A confirms, Esc/B returns,
 and Tab/LB/RB switches categories. Controls has General/Controller/Keyboard tabs.
-Scroll focus always stays visible; fixed footer and reset actions remain outside
+The mouse wheel moves within the option list without changing values. Scroll focus stays visible; fixed footer and reset actions remain outside
 the option window. Mouse clicks use the same controls, including slider arrows,
 and confirmation dialogs block click-through. Keyboard/gamepad footers follow
 the existing last-device state. Remapping does not alter global menu navigation.
 
-Shared setup skin, typography, clipped panels, focus motion and toggle widgets
-are reused. Selected categories have an edge, outline, marker and icon emphasis;
-selection never depends solely on colour. Only focused controls receive strong
-emphasis. Category panels fade out for 80 ms and in for 120 ms; slider/toggle
-interpolation survives preference-triggered GUI rebuilds. Last category, sub-tab
-and scrolling focus survive closing Settings and returning from assists/credits.
+Core surfaces, fonts and buttons reuse the existing native helpers. A selected category or tab has
+its own marker/underline and raised surface; keyboard/controller focus has a separate edge. The ON
+word and knob use dark ink on the bright toggle, including Strong UI Focus. Category transitions
+retain the existing 80 ms out / 120 ms in motion and widget interpolation.
+
+`credits/measure.lua` and `credits/wrap.lua` supply real label-font metrics and word wrap for descriptions
+and dialogs. The context says APPLIES NOW, NEXT RACE, AFTER THIS TOUR or RESTART TO APPLY as appropriate.
+An active race/tour retains its existing assist snapshot; old launch metadata does not imply an active tour
+when Settings is opened from the main menu. The live input panel prefers the lowest connected mapped pad,
+reports additional unmapped inputs, and shows an actual unmapped device only when no mapped pad is available.
+The common footer gives a concise mapping notice; the full diagnostic remains owned by the input router.
+
+Dialog verbs name the actual action: RESET AUDIO, RESET BINDINGS, SWAP BINDINGS or RESTART GAME.
+The left default is KEEP SETTINGS, KEEP BINDINGS or LATER; Capture offers CANCEL and names the action being bound.
+Dialog help replaces category/adjust help, and the veil follows real window resizing. Closing/cancelling restores
+the existing opener focus. Last category, sub-tab and scrolling focus still survive assists/credits returns.
 
 ## Changed areas
 
 No new `.gui`, `.gui_script`, atlas, texture, model or art asset is required.
-Construction stays inside the existing Shell GUI and its shared responsive safe
-area. The intentional code areas are:
+Construction stays inside the existing Shell GUI and FIT canvas.
 
-- `game/ui/settings/{screen,model,sections,widgets,detail,controller,dialogs}.lua`:
-  screen composition, focus/scrolling, reusable rows, descriptions, live pad and
-  reset/capture/conflict dialogs.
-- `game/ui/common/{view,icons,navigation}.lua` and
-  `game/ui/common/setup/{flow,skin}.lua`: existing shared helpers, four footer cells,
-  native primitive category icons and stronger focus support.
-- `game/core/preferences/{schema,bindings,runtime}.lua`, progression profile,
-  application preferences/flow/controller/input router and opt-in settings probe:
-  migration, application, saving, focus and binding capture.
-- `game/core/kart/{input,input_preferences}.lua`, input devices, main bootstrap,
-  input binding and gamepad map resources: actual configurable input and safe
-  held-input handling. Controls help and Credits return routing reuse their APIs.
-- Audio service/music/presentation, camera chase, feedback effects, solo/co-op HUD,
-  render lighting/quality/preferences/script, lowpoly material/shader and showcase
-  shader/pose: actual effects behind exposed settings.
-- Settings Lua contract tests, audio/music/controls/render assertions and native
-  Settings probes; existing menu/setup/shell probes follow the new category paths.
+- `settings/{screen,model,sections,widgets,detail,controller,dialogs,dialog_copy}.lua`: presentation,
+  existing focus/scroll state, measured context, explicit modal copy and existing reset/capture reducer.
+- `common/{buttons,status,controls,navigation,widgets}.lua`, `common/setup/{flow,skin}.lua`:
+  native selection/focus palettes, presentation of owner flags, opt-in wheel routing, readable toggles and footer.
+- Existing `core/preferences/{schema,bindings,runtime}.lua`, `core/progression/profile.lua` and
+  `app/preferences.lua` remain the unchanged owners of defaults, input assignments, application and storage.
+  This iteration introduces no preference, save format, migration, audio or graphics option.
+- `ui/reconnect.lua`, `ui/race/screen.lua`, `app/{input_router,flow}.lua`: shared safe quit confirmation
+  on Reconnect. The existing session/reclaim/pause ownership logic is retained; the modal uses fresh input gates.
+- `app/settings_probe.lua`: development-only JSON includes actual progression fields so native reset/persistence
+  checks compare real profile data; the retired `equipped` field is not invented for a stale test.
 
 `game/main/gamepads.gamepads` derives from the pinned Defold 1.13.2
 `bob.jar` resource `builtins/input/default.gamepads`, original SHA-256
@@ -149,12 +156,10 @@ co-op scaling, including 67% scene rendering with native-resolution HUD and
 strong-focus edges. The opt-in development settings probe emits state only when asked;
 it supplies no release UI or automatic debug output.
 
-Reviewed native sizes: **1280×720, 1280×800, 1920×1080, 1920×1200,
-2560×1440 and 2560×1080**. Two Settings-specific visual passes covered layout/focus/
-readability first, then borders, spacing, toggle/slider sizing, calmer background,
-typography and animations. The second pass reduced idle border emphasis and
-improved context wrapping. Ultrawide uses centered bounded panels; 16:10 retains
-the fixed footer. Review screenshots are temporary and removed after inspection.
+The November 4 UI uses native review sizes **1280×720, 1024×768, 1280×800, 1920×1080 and 2560×1080**.
+An open dialog was additionally resized through its verified X11 engine window to 980×650, then cancelled safely.
+Current pictures/provenance, node counts, final test results and limits are retained in the
+[third iteration](ui-third-iteration.md). Older six-format results below belong to the earlier Settings implementation.
 
 Linux native QA uses virtual Xbox-compatible pads, one/two-pad combinations,
 keyboard, mixed keyboard/controller and mouse. Co-op covers reversed joins,
@@ -220,16 +225,16 @@ Preserve the shared schema and existing application APIs for these extensions.
 | 8. Controller additions | Steering/trigger deadzones, sensitivity, response and live connection/input diagnostics. |
 | 9. Remapping | Seven keyboard driving actions and three real pad actions; deliberate conflict swap, cancellation and reset. |
 | 10. Graphics additions | Quality (AUTO ... Ultra), display mode, dynamic resolution, pacing and scene scale. |
-| 11. Runtime graphics | Every exposed graphics option applies at runtime; V-Sync/frame target are desktop-only and driver-dependent. |
+| 11. Runtime graphics | Quality/scene scale/pacing use runtime application; display mode requires the saved restart path. V-Sync/frame target are desktop-only and driver-dependent. |
 | 12. Gameplay additions | Speed Camera, existing assists link/state and Replay Intro. |
 | 13. Accessibility additions | Solo/co-op HUD scale, Strong UI Focus, reduced stage flashes and bright effects. |
 | 14. Graphics presets | AUTO, Performance, Low, Medium, High, Ultra; pacing independent. |
 | 15. Audio presets | Quiet/Balanced/Loud and derived Custom. |
 | 16. Persistence | Existing save path/protection retained; autosave and restart verified. |
-| 17. Display rollback | No disruptive mode control is exposed; no unsupported mode change or countdown. |
+| 17. Display change | Explicit RESTART GAME / LATER; no unsupported runtime switch or automatic rollback countdown. |
 | 18. Detection | Real name/index/mapping status, safe disconnect/reconnect, capture cancellation. |
 | 19. Platform limits | Desktop pacing/focus options gated; virtual-pad Linux QA, other hardware requires validation. |
-| 20. Resolutions | Six native sizes listed above, including 16:9, 16:10 and 21:9. |
+| 20. Resolutions | Current five-size review includes 4:3, 16:9, 16:10 and ultrawide; native modal resize also checked. |
 | 21. Input coverage | Keyboard, one/two virtual pads, reversed joins, mixed input and mouse. |
 | 22. Performance | Bounded GUI nodes, reused assets, default direct rendering; no hardware FPS claim. |
 | 23. Build/tests | Required validation/build/smoke/input gates and additional native Settings/menu/co-op journeys. |

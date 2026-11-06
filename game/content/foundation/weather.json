@@ -277,6 +277,53 @@
         "light_shower": 0.20, "unstable": 0.10,
         "rain_front": 0.15, "clearing_rain": 0.05, "wet_day": 0.05,
         "storm": 0.10
+      },
+      "atmosphere": {
+        "color": [
+          0.76,
+          0.76,
+          0.72
+        ],
+        "wind": [
+          0.5,
+          2.7
+        ],
+        "scenarios": {
+          "dry": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "morning_mist": 0.12,
+            "ground_fog": 0.06,
+            "fog_rolling_in": 0.04,
+            "fog_clearing": 0.03,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          },
+          "rain": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "rain_with_fog": 0.17,
+            "rain_clearing_to_mist": 0.08,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          }
+        },
+        "zones": [
+          {
+            "node": 70,
+            "lateral": 12.0,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          },
+          {
+            "node": 316,
+            "lateral": -12.5,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          }
+        ]
       }
     },
     "razorline_riot": {
@@ -288,6 +335,53 @@
         "light_shower": 0.22, "unstable": 0.10,
         "rain_front": 0.14, "clearing_rain": 0.05, "wet_day": 0.04,
         "storm": 0.07
+      },
+      "atmosphere": {
+        "color": [
+          0.54,
+          0.46,
+          0.62
+        ],
+        "wind": [
+          1,
+          3.5
+        ],
+        "scenarios": {
+          "dry": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "morning_mist": 0.12,
+            "ground_fog": 0.06,
+            "fog_rolling_in": 0.04,
+            "fog_clearing": 0.03,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          },
+          "rain": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "rain_with_fog": 0.17,
+            "rain_clearing_to_mist": 0.08,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          }
+        },
+        "zones": [
+          {
+            "node": 80,
+            "lateral": 11.5,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          },
+          {
+            "node": 282,
+            "lateral": -12.5,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          }
+        ]
       }
     },
     "cathedral_of_ash": {
@@ -298,6 +392,53 @@
         "stable_clear": 0.14, "stable_cloudy": 0.14, "changing_clouds": 0.14,
         "light_shower": 0.20, "unstable": 0.16,
         "rain_front": 0.12, "clearing_rain": 0.06, "wet_day": 0.04
+      },
+      "atmosphere": {
+        "color": [
+          0.4,
+          0.45,
+          0.57
+        ],
+        "wind": [
+          0.3,
+          1.7
+        ],
+        "scenarios": {
+          "dry": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "morning_mist": 0.12,
+            "ground_fog": 0.06,
+            "fog_rolling_in": 0.04,
+            "fog_clearing": 0.03,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          },
+          "rain": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "rain_with_fog": 0.17,
+            "rain_clearing_to_mist": 0.08,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          }
+        },
+        "zones": [
+          {
+            "node": 31,
+            "lateral": 13.0,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          },
+          {
+            "node": 106,
+            "lateral": -12.5,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          }
+        ]
       }
     },
     "machine_reign": {
@@ -309,6 +450,51 @@
         "light_shower": 0.18, "unstable": 0.10,
         "rain_front": 0.16, "clearing_rain": 0.05, "wet_day": 0.06,
         "storm": 0.15
+      },
+      "atmosphere": {
+        "color": [
+          0.44,
+          0.49,
+          0.59
+        ],
+        "wind": [
+          2,
+          5
+        ],
+        "scenarios": {
+          "dry": {
+            "no_fog": 0.53,
+            "light_haze": 0.2,
+            "morning_mist": 0.12,
+            "ground_fog": 0.06,
+            "fog_rolling_in": 0.04,
+            "fog_clearing": 0.03,
+            "dense_fog": 0.02
+          },
+          "rain": {
+            "no_fog": 0.53,
+            "light_haze": 0.2,
+            "rain_with_fog": 0.17,
+            "rain_clearing_to_mist": 0.08,
+            "dense_fog": 0.02
+          }
+        },
+        "zones": [
+          {
+            "node": 104,
+            "lateral": 15.0,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          },
+          {
+            "node": 246,
+            "lateral": -14.0,
+            "radius": 24,
+            "height": 2.1,
+            "drift": 2
+          }
+        ]
       }
     },
     "frostfire_run": {
@@ -320,8 +506,213 @@
         "light_snow": 0.20, "snow_flurry": 0.15,
         "snow_front": 0.20, "clearing_snow": 0.10,
         "heavy_snow": 0.10
+      },
+      "atmosphere": {
+        "color": [
+          0.55,
+          0.68,
+          0.82
+        ],
+        "wind": [
+          1.5,
+          4
+        ],
+        "scenarios": {
+          "dry": {
+            "no_fog": 0.5,
+            "light_haze": 0.2,
+            "morning_mist": 0.12,
+            "ground_fog": 0.06,
+            "fog_rolling_in": 0.04,
+            "fog_clearing": 0.03,
+            "fog_banks": 0.03,
+            "dense_fog": 0.02
+          },
+          "snow": {
+            "no_fog": 0.38,
+            "light_haze": 0.16,
+            "morning_mist": 0.12,
+            "snow_with_fog": 0.18,
+            "snow_with_wind": 0.1,
+            "ground_fog": 0.04,
+            "fog_banks": 0.02
+          }
+        },
+        "zones": [
+          {
+            "node": 40,
+            "lateral": 18.665,
+            "radius": 28,
+            "height": 2.8,
+            "drift": 2
+          },
+          {
+            "node": 262,
+            "lateral": -13.5,
+            "radius": 28,
+            "height": 2.8,
+            "drift": 2
+          }
+        ]
       }
     }
+  },
+  "atmosphere": {
+    "safety": {
+      "maximum_speed": 38,
+      "reaction_seconds": 2,
+      "camera_allowance": 24,
+      "near_clear": 18,
+      "local_cap": 0.52,
+      "minimum_contrast": 0.38
+    },
+    "scenarios": {
+      "no_fog": {
+        "type": "clear",
+        "density": 0,
+        "start": 140,
+        "finish": 480,
+        "height": 3,
+        "falloff": 0.09,
+        "ground": 0,
+        "haze": 0,
+        "envelope": "hold",
+        "gust": 0.35
+      },
+      "light_haze": {
+        "type": "light_haze",
+        "density": 0.25,
+        "start": 60,
+        "finish": 300,
+        "height": 5,
+        "falloff": 0.035,
+        "ground": 0,
+        "haze": 1,
+        "envelope": "hold",
+        "gust": 0.35
+      },
+      "morning_mist": {
+        "type": "morning_mist",
+        "density": 0.76,
+        "start": 24,
+        "finish": 170,
+        "height": 4,
+        "falloff": 0.1,
+        "ground": 0.35,
+        "haze": 0.3,
+        "envelope": "morning",
+        "gust": 0.35
+      },
+      "ground_fog": {
+        "type": "ground_fog",
+        "density": 0.24,
+        "start": 40,
+        "finish": 240,
+        "height": 1.6,
+        "falloff": 0.24,
+        "ground": 0.85,
+        "haze": 0.2,
+        "envelope": "hold",
+        "gust": 0.35
+      },
+      "dense_fog": {
+        "type": "dense_fog",
+        "density": 0.98,
+        "start": 18,
+        "finish": 100,
+        "height": 5,
+        "falloff": 0.065,
+        "ground": 0.3,
+        "haze": 0.25,
+        "envelope": "hold",
+        "gust": 0.35
+      },
+      "fog_rolling_in": {
+        "type": "dense_fog",
+        "density": 0.96,
+        "start": 18,
+        "finish": 110,
+        "height": 5,
+        "falloff": 0.065,
+        "ground": 0.45,
+        "haze": 0.3,
+        "envelope": "in",
+        "gust": 0.35
+      },
+      "fog_clearing": {
+        "type": "morning_mist",
+        "density": 0.8,
+        "start": 24,
+        "finish": 175,
+        "height": 4,
+        "falloff": 0.1,
+        "ground": 0.5,
+        "haze": 0.3,
+        "envelope": "out",
+        "gust": 0.35
+      },
+      "fog_banks": {
+        "type": "fog_banks",
+        "density": 0.38,
+        "start": 32,
+        "finish": 200,
+        "height": 2,
+        "falloff": 0.18,
+        "ground": 1,
+        "haze": 0.25,
+        "envelope": "event",
+        "gust": 0.35
+      },
+      "rain_with_fog": {
+        "type": "morning_mist",
+        "density": 0.76,
+        "start": 24,
+        "finish": 165,
+        "height": 4,
+        "falloff": 0.1,
+        "ground": 0.45,
+        "haze": 0.4,
+        "envelope": "event",
+        "gust": 0.55
+      },
+      "rain_clearing_to_mist": {
+        "type": "morning_mist",
+        "density": 0.72,
+        "start": 28,
+        "finish": 175,
+        "height": 3,
+        "falloff": 0.12,
+        "ground": 0.55,
+        "haze": 0.3,
+        "envelope": "in",
+        "gust": 0.35
+      },
+      "snow_with_fog": {
+        "type": "ground_fog",
+        "density": 0.78,
+        "start": 20,
+        "finish": 150,
+        "height": 3,
+        "falloff": 0.13,
+        "ground": 0.85,
+        "haze": 0.35,
+        "envelope": "event",
+        "gust": 0.65
+      },
+      "snow_with_wind": {
+        "type": "light_haze",
+        "density": 0.25,
+        "start": 60,
+        "finish": 300,
+        "height": 4,
+        "falloff": 0.08,
+        "ground": 0.15,
+        "haze": 0.6,
+        "envelope": "hold",
+        "gust": 1.0
+      }
+    },
+    "bank_extinction": 0.16
   },
   "puddles": {
     "iron_chorus": [

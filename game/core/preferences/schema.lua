@@ -30,6 +30,7 @@ add("accessibility","hud_scale","selector","HUD SCALE","Race information size","
 add("accessibility","high_contrast","toggle","STRONG UI FOCUS","Brighter text and selection","Strengthens menu text and selected edges. Focus also has a marker and outline, so colour is never the only cue.",false)
 add("accessibility","reduced_flashing","toggle","REDUCED STAGE FLASHES","Steadier concert lighting","Removes beat pulses and rapid light flicker from the stage and track lighting. Static lighting and gameplay cues remain visible.",false)
 add("accessibility","reduced_brightness","toggle","REDUCED BRIGHT EFFECTS","Softer emissive accents","Reduces the extra brightness of reactive emissive effects and the post-process halo. Keeps static lighting and track cues.",false)
+add("accessibility","reduced_fog","toggle","REDUCED FOG","Clearer view of the road","Softens distance fog and ground mist. The weather, grip and race timing stay the same.",false)
 local function finite(v) return type(v)=="number" and v==v and math.abs(v)<math.huge end
 function M.clean(d,v)
     if d.type=="toggle" then if type(v)=="boolean" then return v end;return d.default end

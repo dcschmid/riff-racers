@@ -105,5 +105,29 @@ check(devices.slots[2].ready and not devices.missing(),"disconnect clears the ol
 reset("MAIN_MENU");send("start");state.current="COOP_LOBBY";send("start")
 check(not devices.slots[1],"opening press cannot also join the lobby")
 release("start");send("start");check(devices.slots[1] and not devices.slots[1].ready,"new press joins reopened lobby")
+-- Reconnect exit is a modal request, never a direct Back-to-main command. Confirm aliases remain gated.
+local bridge=require "game.core.session"
+local prior_session,prior_pause=bridge.current,state.pause_ui
+bridge.current={race={paused=true}}
+reset("RECONNECT");state.reconnect_exit_confirm=nil;plug(0)
+devices.join(devices.devices.keyboard);devices.join(devices.pads[0])
+local p1=devices.slots[1].device
+local lost=devices.slots[2].device
+unplug(0)
+send("back")
+check(state.reconnect_exit_confirm==true and last()~="command:main_menu" and bridge.current.race.paused,"Reconnect Back asks while the session stays paused")
+local dispatched_before=dispatched
+send("back")
+check(dispatched==dispatched_before,"held Back cannot immediately cancel or confirm the new modal")
+release("back");send("start")
+check(dispatched==dispatched_before+1 and devices.missing()==2 and devices.slots[1].device==p1,"modal Confirm is dispatched to its safe default, not used to claim a slot")
+state.reconnect_exit_confirm=nil;release("start")
+self.reconnect_return="RACE";self.reconnect_was_paused=false;self.reconnect_owner=lost
+plug(1);send("pad_confirm",1)
+check(devices.missing()==nil and devices.slots[1].device==p1 and self.reconnect_owner==devices.slots[2].device,"claiming the lost device preserves the other racer and replaces the pause owner")
+local enter_count=#calls
+send("pad_start",1)
+check(#calls==enter_count,"another held confirm alias cannot also resume the race")
+bridge.current=prior_session;state.pause_ui=prior_pause;state.reconnect_exit_confirm=nil
 devices.clock=function() return socket and socket.gettime and socket.gettime() or os.clock() end
 print("LOBBY ROUTER PASS: "..count.." lobby input assertions")

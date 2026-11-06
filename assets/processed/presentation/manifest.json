@@ -1,0 +1,81 @@
+{
+  "created": "2026-11-05",
+  "workflow": "Live Blender MCP 2.1.9; original props; animation-only derivatives of original stand_idle skeletons",
+  "license": "CC0-1.0",
+  "grip_bone": "hand.R",
+  "missing_own_models": [
+    "luca_moretti",
+    "leo_cruz",
+    "sage_chen",
+    "valen_koa",
+    "imani_reed"
+  ],
+  "source_sha256": {
+    "assets/processed/drivers/mika-blaze.glb": "2f00227e2bdc709de0f6be9f6a9cc791259653c2bc833e1c2e38813b371fdba1",
+    "assets/processed/drivers/mika-blaze-animations/stand_idle.glb": "9be0eae11d0a9bb3d5b6160c0d67c040fcc05b48cb264069c958877434634b38",
+    "assets/processed/drivers/kira-pulse.glb": "038d721af5dcff0b4ac584413ee669c3aa902709b35bb05fe2190b7700d3c8b0",
+    "assets/processed/drivers/kira-pulse-animations/stand_idle.glb": "ebd617c4c9a042c38eb45c4f49e1557c5206d214105d4e64330cc9ab6664fd65",
+    "assets/processed/drivers/tex-rivers.glb": "d5a19f6b6a15e4a03df10118eab1e8eb7e4fba6aaaa6259ae30b60da804f9961",
+    "assets/processed/drivers/tex-rivers-animations/stand_idle.glb": "5c0b812d53634f9aa081a92852c96fcabf3f7643ec7becb3fe15044289d2b029",
+    "assets/processed/drivers/nia-solara.glb": "e8f0a95855da406c2e6b66c405d850e629d570a4d347bcf37fc17bb39b06b96c",
+    "assets/processed/drivers/nia-solara-animations/stand_idle.glb": "efdd61adb2411e7387892672be49f7e73f018691c4c7e0414b3520436dd44a94",
+    "assets/processed/drivers/rhythm-kaur.glb": "c0cb5d327a7244baad685ebbf1a5281bd004a6bd32593b3c9f3a1c133e89f4dd",
+    "assets/processed/drivers/rhythm-kaur-animations/stand_idle.glb": "8bb71610581dcdc050d535e9a213ea58bcfc0416840ad1cb7268afc715fc7da6",
+    "assets/processed/drivers/zoe-volt.glb": "31b3f7d86e33552df14eb7f7ebf0391a16f1617293a6490817c040b5d5316799",
+    "assets/processed/drivers/zoe-volt-animations/stand_idle.glb": "8d0873ee8b2ff4e591dc4773df546bf7830d1878b133db5a60751ff53f8351f6",
+    "assets/processed/drivers/jax-monroe.glb": "ef5b43123d03fb5671f1d0a1ab4af69a078c7ffce62ee87ea9d591317aaf915a",
+    "assets/processed/drivers/jax-monroe-animations/stand_idle.glb": "8189e79d31fc2becb7fd95efdb408b8783f238595a460f60f2919fe9141a69d6"
+  },
+  "outputs": {
+    "assets/processed/presentation/championship-stage.glb": "b4ccf26cc20448e264edb1f4ddc4e89baad35d24971c0d4bda46828ea5dfc946",
+    "assets/processed/presentation/championship-trophy.glb": "470a4c699f9131ae6e5dc54b4f24a05df6b81d9c351c36571094f5e616713523",
+    "assets/processed/presentation/jax-monroe/trophy_hold.glb": "df99f33b91c618e89a141ff620147b2851d40bb53b762fba11db74173ae05efb",
+    "assets/processed/presentation/jax-monroe/trophy_raise.glb": "d1c369a9cdcb69267fbeee9504bf69c23af4d803be5e7d75e940085640af38e1",
+    "assets/processed/presentation/jax_monroe_live.png": "39562324643aca68f75c2a83d74d3eb5b49efe78de2c31e8d4f48100f30c6173",
+    "assets/processed/presentation/jax_monroe_live_head.png": "7f304b2505201c9f6294dd27307dd55e21502d60465dcbe2007b5f0e0424c073",
+    "assets/processed/presentation/kira-pulse/trophy_hold.glb": "83b44f15d17b58b5e1457f1664327d8efd90d57b327c03ffedf930351360502f",
+    "assets/processed/presentation/kira-pulse/trophy_raise.glb": "ea10acd83a19ae7552cb15b43f0b6d5c9f3cd2c36fdd093d904d0dd7990f0a00",
+    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "41cb1b6c5e0e8aa7758709a568aa2f5b709fe8370f98315704a05938498f016b",
+    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "ceff445eb9fa86eba54873eb8c43d5d1b79def5b2bfa370abeac7eea55166277",
+    "assets/processed/presentation/nia-solara/trophy_hold.glb": "b38033479417257ae4448cede3f12aaee4143318a8a83a4030103616bb4eed21",
+    "assets/processed/presentation/nia-solara/trophy_raise.glb": "d50ae2b515040c553e6ba9beb700d4d8f713e46af02167719c03c610f40b3bfe",
+    "assets/processed/presentation/rhythm-kaur/trophy_hold.glb": "5eded3a20ba248a8396a757dc0cca385b33fcfce90112b3ee03135a6326c6ad3",
+    "assets/processed/presentation/rhythm-kaur/trophy_raise.glb": "19ecf28712923f216d0739e39a8f3416b45cc525046c56e66709333c269a8a77",
+    "assets/processed/presentation/tex-rivers/trophy_hold.glb": "c6326af0d1926bbcaae0aa722c4a4fe89130c36d2c13d7e9b0da00f0c9338740",
+    "assets/processed/presentation/tex-rivers/trophy_raise.glb": "d81ac37a225abdc22f11224b5b9eaea5e7e0af58f25c01beba4f7c2bdc9ba268",
+    "assets/processed/presentation/zoe-volt/trophy_hold.glb": "9c52025eda1bbf4603830c8f4a9deea659a962c653451f7c96b843ba8f89fa29",
+    "assets/processed/presentation/zoe-volt/trophy_raise.glb": "eab763b0c6d94d5b31040775e341b6f6027ca436b3a000efb956ea50de90c1ea"
+  },
+  "portrait": "Jax supplemental UI portraits render his original GLB, with original stand_idle global bone matrices sampled into the matching imported skeleton. Temporary render scene removed; gameplay registration unchanged.",
+  "preview_bounds": {
+    "mika_blaze": {
+      "height": 1.806,
+      "ground": 0
+    },
+    "kira_pulse": {
+      "height": 2.255,
+      "ground": -0.001
+    },
+    "tex_rivers": {
+      "height": 2.159,
+      "ground": 0
+    },
+    "nia_solara": {
+      "height": 1.696,
+      "ground": 0
+    },
+    "rhythm_kaur": {
+      "height": 1.724,
+      "ground": -0.001
+    },
+    "zoe_volt": {
+      "height": 1.769,
+      "ground": 0.002
+    },
+    "jax_monroe": {
+      "height": 1.845,
+      "ground": -0.023
+    }
+  },
+  "bounds_method": "Read-only CPU evaluation of original mesh POSITION/JOINTS_0/WEIGHTS_0 and inverse bind matrices with stand_idle joint world matrices, including original registered actor scale. Used only to frame the preview camera."
+}

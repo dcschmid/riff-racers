@@ -14,11 +14,15 @@ function M.enter(self)
     local c=self.carry
     local m=model.build(state,state.settings,content,model.unlock_all())
     local stage=state.track_stage
+    if stage=="track" then
+        state.track_memory=state.track_memory or {};state.track_memory[m.world.id]=m.index
+    end
     self.m,self.stage,self.stage_mod=m,stage,stages[stage]
     self.dir,self.prev_index=c.dir or 0,c.prev;c.prev=nil
     if c.stage~=stage then self.focus=1;self.dir=0;self.prev_index=nil;c.stage=stage end
     if stage=="track" and state.new_unlock then c.new_id=state.new_unlock;state.new_unlock=nil end
-    setup.begin(self,{identity=stage..":"..m.world.id..":"..m.index})
+    setup.begin(self,{identity=stage..":"..m.world.id..":"..m.index,core=true,world=m.world,
+        environment=stage=="track" and m.row.track.overlay and m.row.track.overlay.environment})
     self.stage_mod.build(self,m)
     self.cardg=setup.layer(self,T.motion.stagger,32);self.into=self.cardg
     self.stage_mod.build_card(self,m)
@@ -28,8 +32,9 @@ end
 local function complete(self,command)
     if command=="select_world" or command=="change_world" then
         state.track_stage=command=="select_world" and "track" or "world"
-        if command=="select_world" then state.track_index=self.m.suggested end
+        if command=="select_world" then state.track_index=model.entry_index(self.m,state.track_memory and state.track_memory[self.m.world.id]) end
         setup.swap(self,command=="select_world" and 1 or -1);state.revision=state.revision+1
+        if command=="select_world" then view.send("world_showcase",true) end
     else view.send(command,true) end
 end
 function M.update(self,dt)
@@ -82,7 +87,7 @@ function M.action(self,name,action)
         end
         setup.leave(self,command,command=="change_world" or command==model.back_command(state))
     elseif name=="back" then
-        setup.leave(self,self.stage=="track" and "change_world" or model.back_command(state),true)
+        setup.leave(self,model.back_command(state),true)
     end
 end
 return M

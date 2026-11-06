@@ -1,0 +1,26 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 20:07:57 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-04 20:08:00 INFO    Engine build took 0.630000 s 
+ 95% Building engine
+ 95% Building
+2026-11-04 20:08:04 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 20:08:04 INFO    Build tasks 
+2026-11-04 20:08:04 INFO    Build tasks took 0.499000 s 
+100% Building
+RESULTS SHOTS 1280x720 gold max nodes 146
+RESULTS SHOTS 1280x720 fail12 max nodes 153
+RESULTS PAD 1280x720 next-track ok
+RESULTS PAD 1280x720 back ok
+RESULTS SHOTS 1280x720 world max nodes 146
+RESULTS SHOTS 1280x720 perfect max nodes 146
+RESULTS DIRECT SETUP 1280x720 ok
+RESULTS SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/results/1280x720

@@ -1,5 +1,17 @@
 # Local Co-op lobby redesign
 
+Reconnect now uses the shared safe quit confirmation. Back cannot discard the race directly;
+KEEP RACE retains the paused session and lost slot. Owner/reclaim/tour rules remain unchanged.
+See [third UI iteration](ui-third-iteration.md) for the current input and native evidence.
+
+Current HUD update (4 November 2026): `coop/hud.lua` now shares Solo drawing helpers, Core colours and
+weather words, with per-viewport geometry in `coop/hud_layout.lua`. Position/lap, time/weather,
+Groove, score/feedback and speed/guidance remain separate per player. Session rules and this
+lobby's join/ready/claim behaviour are unchanged. See [second UI iteration](ui-second-iteration.md)
+for current native evidence and the combined 256-node budget check. Earlier verification figures
+below document the lobby implementation's original baseline.
+
+
 Implementation and verification record, 2026-10-08. The supplied Local Co-op
 mockup guides the composition; the lobby uses the project's native Defold UI,
 current roster and real device rules.

@@ -1,6 +1,7 @@
 -- Small native GUI construction helpers, all coordinates in a 1280 x 720 canvas.
 local motion=require "game.ui.common.motion"
-local M={white={.95,.96,1,1},muted={.7,.74,.85,1},accent={.49,.85,1,1},ink={.035,.045,.09,1}}
+local palette=require("game.ui.common.tokens").view
+local M={white=palette.white,muted=palette.muted,accent=palette.accent,ink=palette.ink}
 local function color(c) return vmath.vector4(c[1],c[2],c[3],c[4] or 1) end
 -- Nodes attach to the active group (self.into) when one is set, otherwise to the root.
 local function attach(self,node,x,y)
@@ -81,7 +82,7 @@ end
 function M.footer(self,device,extra)
     self.footer_extra=extra;self.footer=M.text(self,70,30,extra or prompt(device),18,M.muted)
     local error=require("game.app.state").controller_error
-    if error then M.text(self,70,52,error,16,M.accent) end
+    if error then M.text(self,70,52,require("game.ui.common.status").device_error(error),16,M.accent) end
 end
 function M.device(self,device)
     self.device=device
@@ -96,34 +97,13 @@ function M.button(self,x,y,w,label,command,opts)
     local h,pad,dy=opts.h or 54,opts.pad or 24,opts.dy or 0
     local button={box=M.box(self,x+w/2,y,w,h,{.1,.13,.21,.9}),bar=M.box(self,x+3,y,6,h,opts.palette and opts.palette.bar or self.accent),
         label=M.text(self,x+pad,y+dy,label,opts.size or 28),command=command,bx=x,by=y,bw=w,bh=h,pad=pad,dy=dy,k=0,
-        disabled=opts.disabled or nil,marker=opts.marker,nudge=opts.nudge,palette=opts.palette,extra={}}
+        disabled=opts.disabled or nil,marker=opts.marker,nudge=opts.nudge,palette=opts.palette,extra={},contrast_label=opts.contrast_label}
     self.buttons[#self.buttons+1]=button
     return button
 end
 function M.extra(button,node,x,y) button.extra[#button.extra+1]={node=node,x=x,y=y};return node end
-local function lerp_color(a,b,k) return vmath.vector4(a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k,(a[4] or 1)+((b[4] or 1)-(a[4] or 1))*k) end
-local STYLE={box={{.07,.09,.15,.86},{.2,.29,.43,1}},label={M.muted,M.white},
-    off_box={{.06,.07,.11,.8},{.11,.13,.19,.95}},off_label={{.4,.44,.54,1},{.5,.54,.64,1}},off_bar={.4,.44,.54,1}}
--- Applies the look for each button's easing value b.k (0 = idle, 1 = focused); animate_buttons moves it.
-local function style(self)
-    for _,b in ipairs(self.buttons) do
-        local off,pal=b.disabled,b.palette
-        local box=off and STYLE.off_box or pal and pal.box or STYLE.box
-        local label=off and STYLE.off_label or pal and pal.label or STYLE.label
-        gui.set_color(b.box,lerp_color(box[1],box[2],b.k))
-        gui.set_color(b.label,not off and require("game.core.preferences.runtime").get("accessibility.high_contrast") and color(M.white) or lerp_color(label[1],label[2],b.k))
-        gui.set_enabled(b.bar,b.k>.02)
-        if off then gui.set_color(b.bar,color(STYLE.off_bar)) end
-        if self.animated then
-            local nudge=b.nudge==false and 0 or 8*b.k
-            gui.set_size(b.bar,vmath.vector3(6*b.k,b.bh,0))
-            gui.set_position(b.box,vmath.vector3(b.bx+b.bw/2+nudge-640,b.by-360,0))
-            gui.set_position(b.bar,vmath.vector3(b.bx+3+nudge-640,b.by-360,0))
-            gui.set_position(b.label,vmath.vector3(b.bx+b.pad+nudge-640,b.by+b.dy-360,0))
-            for _,e in ipairs(b.extra) do gui.set_position(e.node,vmath.vector3(e.x+nudge-640,e.y-360,0)) end
-        end
-    end
-end
+local style=require("game.ui.common.button_style").apply
+
 function M.focus(self,index)
     self.focus=(index-1)%math.max(1,#self.buttons)+1
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_FOCUS "..require("game.app.state").current.." "..self.focus) end
@@ -136,7 +116,7 @@ function M.focus(self,index)
 end
 -- Eases the focus highlight and a small nudge; call from a screen's update (self.animated = true).
 function M.animate_buttons(self,dt,tau)
-    for i,b in ipairs(self.buttons) do b.k=motion.damp(b.k,i==self.focus and 1 or 0,dt,tau or .07) end
+    for i,b in ipairs(self.buttons) do b.k=motion.damp(b.k,i==self.focus and 1 or 0,dt,tau or require("game.ui.common.tokens").motion.focus) end
     style(self)
 end
 -- custom_footer: the screen draws its own help bar. no_pop: skip the 0.2 s entrance scale.
@@ -175,8 +155,9 @@ function M.command(self)
 end
 -- Confirm target: a click counts only on a button (never falls back to the focused one); keys/pad use focus.
 function M.target(self,action)
-    if action and action.x then return M.hit(self,action.x,action.y) end
-    return M.command(self)
+    local command,why
+    if action and action.x then command,why=M.hit(self,action.x,action.y) else command,why=M.command(self) end
+    return require("game.ui.common.feedback").activate(self,command,why)
 end
 function M.delete(self) gui.delete_node(self.root) end
 -- Which input words a prompt should use: "keyboard", "gamepad", or "both" while the active device

@@ -1,0 +1,8 @@
+luajit: ./tests/weather_model.lua:9: stepping the weather allocates nothing (238.0390625 KB over ten minutes)
+stack traceback:
+	[C]: in function 'assert'
+	./tests/weather_model.lua:9: in function 'check'
+	./tests/weather_model.lua:258: in main chunk
+	[C]: in function 'require'
+	(command line):1: in main chunk
+	[C]: at 0x5560164c7b00

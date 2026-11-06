@@ -68,6 +68,13 @@ inward velocity and resolves residual penetration. Kart pairs use lightweight
 horizontal circle separation with a vertical tolerance. This is intentionally
 scripted collision response, not physically simulated vehicle impacts.
 
+## World Championships and personal career
+
+See [world-championships.md](world-championships.md) for the installed-world adapter,
+locked five-race series, atomic finalized-result integration, bounded personal
+records, schema 5 migration and native validation commands. The persistent shell
+reuses the existing race loader, roster, results commit and profile storage.
+
 ## Race flow and validation
 
 `race/manager.lua`: ready → countdown → racing → finished. Pause freezes gameplay
@@ -303,6 +310,12 @@ See `docs/hud.md` and `docs/visual-benchmark.md`.
 
 ## Weather (2026-10-16)
 
+The [Weather 3.0 atmosphere extension](weather-3.0.md) lives inside this same
+manager. A separate seed stream plans fog and wind from each track's weather
+profile; shared simulation seconds advance them independently of kart laps.
+The existing render passes receive world-space fog constants for models and
+transparent effects, with no extra draw pass or change to surface grip.
+
 One weather per race (`session.weather`), generated before the start from the track's profile, a weather seed and the race length, advanced once per fixed step by the leader's race progress, and read by everything else: the kart controller (through the existing per-tick multipliers), the AI (decisions only), the shaders (six constant vectors, `render/weather_look.lua`), the particle systems and the HUD. Pure Lua under `game/core/weather/`, data in `foundation/weather.json`, an own SplitMix64 stream that no gameplay stream shares, no per-frame allocation. A race without weather options (probes, menus, old callers) is dry, clear and unchanged to the bit. See [weather.md](weather.md) for the design, the data, the AI response, the developer tools and the measurements.
 
 ## Scoring and progression foundation
@@ -311,7 +324,7 @@ The race runtime accepts optional difficulty/assists/seed options and resolves a
 
 Scoring subscribes to the existing event bus and validates the race manager's progress interval. `core/scoring` owns score/style/claims; `core/results` builds standings, bonuses and rating data; `core/progression` owns profile/challenges/rewards/records. Player telemetry freezes in the finish step. `app/results_flow` waits for field classification, commits once, then the persistent shell GUI presents standings/performance/rewards/actions. `app/result.snapshot` preserves its legacy API and accepts a profile for the complete result.
 
-Editable JSON is under `game/content/foundation`; generated Lua is included in the existing shell data generator. `./tools/assets data` refreshes it and `./tools/validate` validates cross references. One version-4 profile backs preferences, Solo and co-op progression, with total-time records separated by race lap count. See scoring.md, results.md, difficulty.md, ai-difficulty.md, progression.md and challenges.md for module contracts. The pure championship adapter supplies the co-op tour points.
+Editable JSON is under `game/content/foundation`; generated Lua is included in the existing shell data generator. `./tools/assets data` refreshes it and `./tools/validate` validates cross references. One version-5 profile backs preferences, Solo and co-op progression, with total-time records separated by race lap count. See scoring.md, results.md, difficulty.md, ai-difficulty.md, progression.md and challenges.md for module contracts. The pure championship adapter supplies the co-op tour points.
 
 ### Local co-op
 

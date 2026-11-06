@@ -19,12 +19,12 @@ function M.build(scene,g)
     w.cap=ui.box(scene,w.meter,0,26,10,3,{pivot=gui.PIVOT_S})
     w.bar_bg=ui.box(scene,g,0,BAR_Y,WIDTH,3,{pivot=gui.PIVOT_SW})
     w.bar=ui.box(scene,g,0,BAR_Y,0,3,{pivot=gui.PIVOT_SW})
-    w.label=ui.text(scene,g,0,50,{scale=.72})
-    w.state=ui.text(scene,g,74,50,{scale=.72})
-    w.riff=ui.text(scene,g,0,80,{scale=.72})
+    w.label=ui.text(scene,g,0,50,{scale=18/22,maxw=276})
+    w.state=ui.text(scene,g,88,50,{scale=18/22,maxw=184})
+    w.riff=ui.text(scene,g,0,80,{scale=18/22,maxw=276})
     for i=1,3 do w.pips[i]=ui.box(scene,g,(i-1)*36,108,30,6,{pivot=gui.PIVOT_SW}) end
-    w.drift=ui.text(scene,g,118,111,{scale=.72})
-    w.feed=ui.text(scene,g,0,128,{scale=.78,shadow=true})
+    w.drift=ui.text(scene,g,118,111,{scale=18/22,maxw=158})
+    w.feed=ui.text(scene,g,0,128,{scale=18/22,maxw=276,shadow=true})
     ui.put(w.label,"GROOVE");ui.tint(w.label,tokens.muted);ui.tint(w.riff,tokens.white)
     return w
 end
@@ -60,7 +60,7 @@ function M.apply(w,v,t)
     if frac>0 then ui.size(w.bar,WIDTH*frac,3);ui.tint(w.bar,color);ui.tint(w.bar_bg,tokens.dim) end
     if last.label~=gr.label then last.label=gr.label;ui.put(w.state,gr.label) end
     ui.tint(w.state,base,gr.state=="ready" and (.75+.25*math.sin(t*12.5)) or 1)   -- ready pulses at 2 Hz
-    ui.scale(w.label,.72*gr.pulse)
+    ui.scale(w.label,(18/22)*gr.pulse)
     -- riff / style
     local r=v.riff
     if last.score~=r.score or last.style~=r.style then

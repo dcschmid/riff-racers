@@ -1,0 +1,49 @@
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+CAMPAIGN PASS: 117 unlock, trophy, upgrade, content-change, sanitize, persistence and commit assertions
+SAVE PROTECTED: migration backup failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration commit failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration v2 failed: ./tests/releases.lua:36: migration failure; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE ERROR: staged save rename failed: fixture error
+RELEASE CONTRACT PASS channel gates, sequential migrations, backup/failure/future/corrupt protection and staged web saves
+LAUNCHER BRIDGE PASS explicit distribution, session identity and startup readiness; no save writes
+DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing, drift, side hits, rival bumps, hand brake, graded results, result holds
+RACERS VIEW PASS: hero wheel, scaled kart, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart
+RACERS TYRES PASS: lock, smoke, release, hold of short pulses, hand brake, heat and glow, cooling, wet and off-road, reverse, dryness
+AUDIO TYRES PASS: squeal, chirp, sizzle, fade out, field in earshot, nearest only, stop, co-op
+GRAPHICS QUALITY PASS: 252 preset, adaptation and hysteresis assertions
+DISPLAY MODE PASS: 21 first launch, persistence and restart assertions
+LOOK PASS: 87 per-track look assertions
+WEATHER MODEL PASS: 674473 transition, wetness, drying, snow, grip, override and performance assertions
+WEATHER TIMELINE PASS: 139363 seed, profile, variation, fairness and transition assertions
+WEATHER GAMEPLAY PASS: 1568 dry-identity, drift, braking, traction and fairness assertions
+WEATHER ISOLATION PASS: 409 isolation assertions
+WEATHER AI PASS: 229 response, neutrality, fairness and full-field assertions
+WEATHER FX PASS: 8 emitter assertions
+WEATHER GPU PASS: 683 volume, spray, puddle, shelter and tyre-mark assertions
+WEATHER AUDIO PASS: 20 loop, splash and wind assertions
+WEATHER DRY IDENTITY PASS: 204 bit-identity assertions over four tracks
+WEATHER PUDDLE AI PASS: 193 decision, hold, chain, limit, neutrality and fairness assertions
+WEATHER SNOW KINDS PASS: 2821 packed snow, slush, thaw, grip-blend and planning assertions
+WEATHER HYDRO PASS: 24 aquaplaning, symmetry, determinism and event assertions
+WEATHER LOOK PASS: 10 shader-constant assertions
+WEATHER PERF (Lua, per frame, 12 karts, 2 minutes of heavy rain):
+  weather step                          2.48 us/frame   memory growth     0.0 KB over 7200 frames
+  kart multipliers x12                  2.04 us/frame   memory growth     4.5 KB over 7200 frames
+  AI weather terms x2 per frame         2.88 us/frame   memory growth    10.0 KB over 7200 frames
+  shader constants + puddles            1.49 us/frame   memory growth     0.5 KB over 7200 frames
+  puddles: fill, 12 karts, events      30.86 us/frame   memory growth     3.3 KB over 7200 frames
+  rain, snow, spray x12 (sample)       14.41 us/frame   memory growth     0.1 KB over 7200 frames
+  per view: constants                   4.03 us/frame   memory growth     0.6 KB over 7200 frames
+  tyre marks x24 wheels                41.05 us/frame   memory growth    24.2 KB over 7200 frames
+  TOTAL                                99.25 us/frame
+  one-off: driver response 1.8 us, timeline 167 us
+WEATHER PERF PASS: 11 cost and allocation assertions
+WEATHER PROGRESSION PASS: 27 lap record and lap-time challenge assertions
+WEATHER SCENARIOS PASS: 3601562 scenario x race-length assertions
+WEATHER DEBUG PASS: 58 override, lock, seed and overlay assertions

@@ -1,0 +1,178 @@
+{
+  "frames": [
+    {
+      "y": 167,
+      "x": 52,
+      "box_h": 56,
+      "box_w": 414,
+      "applied_width": 7.344226360321,
+      "width": 7.3442263660657,
+      "w": 414,
+      "pulse": 0.67211318303286,
+      "phase": "active",
+      "h": 56,
+      "focus": 1,
+      "command": "select_world"
+    },
+    {
+      "y": 167,
+      "x": 52,
+      "box_h": 56,
+      "box_w": 414,
+      "applied_width": 6,
+      "width": 6,
+      "w": 414,
+      "pulse": 0,
+      "phase": "settled",
+      "h": 56,
+      "focus": 1,
+      "command": "select_world"
+    },
+    {
+      "y": 167,
+      "x": 52,
+      "box_h": 56,
+      "box_w": 414,
+      "applied_width": 7.4242253303528,
+      "width": 7.4242251196031,
+      "w": 414,
+      "pulse": 0.71211255980153,
+      "phase": "active",
+      "h": 56,
+      "focus": 1,
+      "command": "start_race"
+    },
+    {
+      "y": 167,
+      "x": 52,
+      "box_h": 56,
+      "box_w": 414,
+      "applied_width": 6,
+      "width": 6,
+      "w": 414,
+      "pulse": 0,
+      "phase": "settled",
+      "h": 56,
+      "focus": 1,
+      "command": "start_race"
+    },
+    {
+      "y": 167,
+      "x": 52,
+      "box_h": 56,
+      "box_w": 414,
+      "applied_width": 7.4202909469604,
+      "width": 7.4202911495149,
+      "w": 414,
+      "pulse": 0.71014557475747,
+      "phase": "active",
+      "h": 56,
+      "focus": 1,
+      "command": "start_race"
+    },
+    {
+      "y": 167,
+      "x": 52,
+      "box_h": 56,
+      "box_w": 414,
+      "applied_width": 6,
+      "width": 6,
+      "w": 414,
+      "pulse": 0,
+      "phase": "settled",
+      "h": 56,
+      "focus": 1,
+      "command": "start_race"
+    },
+    {
+      "y": 484,
+      "x": 290,
+      "box_h": 96,
+      "box_w": 224,
+      "applied_width": 2,
+      "width": 2,
+      "w": 224,
+      "pulse": 1,
+      "phase": "active",
+      "h": 96,
+      "focus": 0,
+      "command": "difficulty:opening_act"
+    },
+    {
+      "y": 484,
+      "x": 290,
+      "box_h": 96,
+      "box_w": 224,
+      "applied_width": 5.4402465820312,
+      "width": 5.4402464475424,
+      "w": 224,
+      "pulse": 0,
+      "phase": "settled",
+      "h": 96,
+      "focus": 0.90670774125707,
+      "command": "difficulty:opening_act"
+    }
+  ],
+  "audio": [
+    {
+      "ui_volume": 1,
+      "bank": "ui",
+      "category": "ui",
+      "theme": "metal",
+      "played": true,
+      "pitch": 1.02,
+      "id": "confirm",
+      "gain": 1
+    },
+    {
+      "ui_volume": 1,
+      "bank": "ui",
+      "category": "ui",
+      "theme": "metal",
+      "played": true,
+      "pitch": 0.98,
+      "id": "navigate",
+      "gain": 0.85
+    },
+    {
+      "ui_volume": 1,
+      "bank": "ui",
+      "category": "ui",
+      "theme": "metal",
+      "played": true,
+      "pitch": 1.0177652705823,
+      "id": "disabled",
+      "gain": 0.9
+    },
+    {
+      "ui_volume": 1,
+      "bank": "ui",
+      "category": "ui",
+      "theme": "metal",
+      "played": true,
+      "pitch": 0.98,
+      "id": "navigate",
+      "gain": 0.85
+    },
+    {
+      "ui_volume": 1,
+      "bank": "ui",
+      "category": "ui",
+      "theme": "metal",
+      "played": true,
+      "pitch": 1.02,
+      "id": "confirm",
+      "gain": 1
+    },
+    {
+      "ui_volume": 1,
+      "bank": "ui",
+      "category": "ui",
+      "theme": "metal",
+      "played": true,
+      "pitch": 0.98,
+      "id": "navigate",
+      "gain": 0.85
+    }
+  ]
+}

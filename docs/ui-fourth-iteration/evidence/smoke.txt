@@ -1,0 +1,20 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 18:26:37 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-04 18:26:39 INFO    Engine build took 0.746000 s 
+ 95% Building engine
+ 95% Building
+2026-11-04 18:26:42 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 18:26:42 INFO    Build tasks 
+2026-11-04 18:26:43 INFO    Build tasks took 0.455000 s 
+100% Building
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in /home/danielschmid/dev/github/riff-racers/build/evidence

@@ -1,0 +1,29 @@
+Defold 1.14.0
+
+## gui.set_color(node, color)
+*function* — namespace `gui` (Lua)
+
+sets the node color
+
+Sets the color of the supplied node. The components
+of the supplied vector3 or vector4 should contain the color channel values
+in the range 0 to 1:
+
+Component
+Color value
+
+x
+Red value
+
+y
+Green value
+
+z
+Blue value
+
+w vector4
+Alpha value
+
+**Parameters:**
+- `node` (node): node to set the color for
+- `color` (vector3 | vector4): new color

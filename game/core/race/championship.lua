@@ -1,5 +1,7 @@
--- A pure future-mode adapter; race scores and Fans never become championship points.
-local M={}
+-- Shared series adapter. The existing co-op new/add API remains compatible;
+-- world-series managers use the same exported finalized classification/countback rules.
+local rules=require "game.core.championship.rules"
+local M={maximum=rules.maximum,grid=rules.grid,score=rules.score,classify=rules.classify,table=rules.table,movements=rules.movements}
 function M.new(id) return {id=id,races={},standings={}} end
 function M.add(championship,result)
     if championship.races[result.race_id] then return false end

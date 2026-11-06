@@ -66,7 +66,8 @@ def run(extra,names):
     command=[a.engine,*['--config='+key+'='+value for key,value in configs.items()],a.project_file]
     with log.open('w') as stream:
         proc=subprocess.Popen(command,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,start_new_session=a.real,
-            env={**os.environ,'LP_NUM_THREADS':os.environ.get('LP_NUM_THREADS','4')})
+            env={**os.environ,'DM_SERVICE_PORT':os.environ.get('DM_SERVICE_PORT','dynamic'),
+                 'LP_NUM_THREADS':os.environ.get('LP_NUM_THREADS','4')})
         CURRENT['proc']=proc
         started=time.monotonic(); ready=None; racing=None; done=set()
         try:

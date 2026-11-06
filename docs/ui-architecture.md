@@ -12,19 +12,28 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
    navigation threshold and .32s initial / .10s repeat. Held inputs must return to
     neutral across screen changes. `core/input/devices.lua` assigns devices to slots
     and uses the existing `kart/input.lua` API for normalized vehicle controls.
-- `common/audio.lua`: registry-backed UI cues plus compatible highlight/stop-preview hooks.
+- `game/content/ui_themes.lua` / `common/theme.lua`: data-only decorative profiles and world-ID mappings, strict allowed fields,
+  safe Default fallback and fresh colour tables. `theme_color.lua` shares contrast derivation with the HUD; Core focus/status/action,
+  fonts, layout, input and timing cannot be themed. Setup/chrome/results/HUD resolve at build/session reset, and reuse existing nodes/textures.
+  Global Main Menu/Settings/Credits stay Default. Registered showcase selection is a separate catalog/loader concern, refreshed on World Confirm.
+  See [World-Theming](ui-fourth-iteration.md) for extension instructions, contrast limits, atlas budget and native verification.
+- `common/button_style.lua`: private rendering extracted from `view.lua`; Core focus uses the shared 55-ms constant.
+  `common/feedback.lua` supplies a clock-derived 120-ms marker response, with no new nodes, timers or hit-box/label transforms.
+  `view.target` marks real confirmation/disabled attempts; `view.command` remains a read-only query. Difficulty's selected underline
+  uses the same pulse and keeps immediate data/launch behaviour. See [Animation and feedback](ui-fifth-iteration.md).
+- `common/audio.lua`: registry-backed UI cues plus compatible highlight/stop-preview hooks. Shell sets only its current
+  data theme and clears it on Race/Boot/final. Optional theme `ui_cues` accepts gain 0–1 and pitch .9–1.1 for the existing
+  navigate/confirm/back/disabled sounds; no bank, resource, music or mixer ownership moves into themes.
 - `intro`, `title`, `main_menu`, `track_select`, `pause`, `controls`, `settings`, `credits`: screen
   modules exposing `enter(view, state)`, optional `update(view, dt)`, `action`.
-- `main_menu/`: `screen.lua` retains the six shared commands and navigation; `layout.lua`
-  pins the brand/help and theme to visible FIT bounds, `surface.lua` creates two small
-  clipped HUD textures, `panels.lua` eases focus, `hud.lua` reuses the official logo and
-  device-aware keycaps, and `ambience.lua` animates restrained beams/haze/floor curves.
-  The main menu uses 115 nodes (116 with a NEW reward badge), no timers, an immediate
-  input path and a guarded 230 ms leave. See [main-menu.md](main-menu.md).
+- `main_menu/`: seven shared commands, optional Continue Championship and stable Core buttons, using `common/buttons.lua` over
+  the existing `view.button` focus/picking API. The official logo, ambient background modules
+  and showcase resources remain. The earlier five-action four-format check used 86 nodes; the menu retains immediate input and a guarded
+  230 ms leave. See [main-menu.md](main-menu.md).
 - `common/setup/`: one presentation system for World Select, Track Select, Race Difficulty, Driving Assists and Local Co-op.
-  `tokens.lua` reuses the title palette and centralizes type sizes, safe margins and motion;
+  `tokens.lua` uses pure `common/tokens.lua` compatibility roles and centralizes type sizes, safe margins and motion;
   `surface.lua` adapts the main-menu procedural surfaces; `skin.lua` builds clipped cards, framed previews,
-  buttons, headings and arrows; `scene.lua` reuses calmer main-menu ambience over the live showcase;
+  buttons, headings and arrows; its opt-in Core skin is used by World/Track Select. `scene.lua` reuses calmer main-menu ambience over the live showcase;
   `flow.lua` owns staggered entrance, reverse back motion, guarded departure and device-aware help.
   See [pre-race-ui.md](pre-race-ui.md) for layout, input contracts and validation.
 - `track_select/`: `screen.lua` (dispatch, input), `world.lua` / `track.lua` (stage layouts), `rail.lua`
@@ -39,20 +48,21 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   `frame.get()`). A disabled button returns `nil,"disabled"` from `view.command` / `view.hit`.
   Setup uses a 0.28 s entrance, 0.045 s panel stagger and 0.20 s guarded leave. Highlight changes slide/fade;
   same-screen rebuilds preserve the clock and focus instead of replaying entrance. No `gui.animate` and no timers.
-- `difficulty/` and `assists/` (Race Setup): `screen.lua` (dispatch, entrance, input), `model.lua` (pure view-model, unit-tested in
-  `tests/setup_model.lua`: tiers with racers/Fans/tone, preview vs committed rules, assist rows and state-specific effect copy),
-  `difficulty/layout.lua` (geometry, tier tones), `cards.lua` / `detail.lua` (tier cards and the detail panel) and
-  `assists/panel.lua`. Five tier cards are ordinary `view.button`s, so the linear focus order (tiers 1-5, START RACE, DRIVING ASSISTS,
-  BACK; assists 1-2, BACK) and the probes are unchanged; Enter commits a tier, moving focus only previews it in the detail panel.
-  `common/controls.lua` holds the sliding ON/OFF toggle (an opt-in rounded switch for setup, with pointer picking), stat tile,
-  context block, soft focus cursor, `fit`/`text_right` and `eq_update` (animates the waveform bars that `view.background` records in `self.eq`). `view.button` takes
-  opt-in `{h,size,pad,dy,marker,nudge,palette}` and `view.extra` nodes that nudge with the button; `view.target` makes a mouse
-  click count only on a button; `view.move_row` moves left/right inside a button run. Assists are shown from Settings (cyan) and from Race Setup (`state.assists_return`,
-  the same setup skin, step-numbered kicker); a co-op tour says difficulty and assists lock when it starts.
-- Settings uses `common/setup/flow.lua`, `skin.lua` and the native concert showcase, like Difficulty and Driving Assists.
+- `difficulty/` and `assists/` (Race Setup): pure models keep data from the existing difficulty/progression APIs.
+  Difficulty has one active `committed` index (the public name remains for Assists compatibility), five horizontal cards,
+  a selected value block and a fixed action row. `model.move` makes Left/Right select without wrapping; Down goes directly
+  to START RACE. Enter/A on any tier starts; a pointer tier click only selects. Start, Assists and Back retain button indices
+  6/7/8, but their visual row is Back/Assists/Start. `state.difficulty_focus` restores the Assists opener on return.
+  Difficulty's compact geometry is separate from the existing Assist panel rectangles in `difficulty/layout.lua`.
+  `common/tokens.lua` is pure data; `view`, title and setup preserve their old public palettes while new Difficulty and
+  Results actions use semantic surface/text/action roles. `view.button`'s optional `contrast_label` preserves dark primary
+  labels under Strong UI Focus. `controls.lua` retains its toggle/stat/context helpers for existing screens.
+  Assists keep their current two rows and progression promise; pause/next-race/tour snapshots are unchanged.
+- Settings opts into Core `common/setup/flow.lua`/`skin.lua`, keeps the native concert showcase and reuses Credits font measurement/wrapping.
   Six icon categories lead to seven visible, scrollable option rows and a live explanation/preset/controller panel.
   `settings/widgets.lua` shares slider, selector, rounded-toggle, binding and action focus behaviour; `dialogs.lua` owns
-  binding capture, explicit conflict swaps and preference-only resets. `core/preferences/schema.lua` owns defaults,
+  binding capture, explicit conflict swaps and preference-only resets. `dialog_copy.lua` supplies precise action text;
+  `common/status.lua` presents existing profile flags and mapping notices, without owning their lifecycle. `core/preferences/schema.lua` owns defaults,
   validation and descriptions; `runtime.lua` applies real engine capabilities. Audio steps are 5 %. Category swaps fade
   out for 80 ms and in for 120 ms without restarting the environment. See [Settings](settings.md) for the feature and test contract.
 - Pause and Controls: `common/chrome.lua` is the scaffold
@@ -63,7 +73,7 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   sounds (keeps `view.lua` under its 200-line cap), `slider.lua` is the ten-bar equalizer slider, `glyphs.lua` the keycaps
   and the position-drawn face-button cluster, `dialog.lua` the confirmation card.
   - `pause/` (`model.lua` item order, confirmation copy and the pure reducer `act(carry,name,command)`; `screen.lua`; `info.lua`
-    paused-race card). Order RESUME, RETRY, TRACK SELECT, CONTROLS, SETTINGS, MAIN MENU. RETRY / TRACK SELECT / MAIN MENU open a
+    paused-race card). Order RESUME, SETTINGS, RETRY, TRACK SELECT, CONTROLS, MAIN MENU. RETRY / TRACK SELECT / MAIN MENU open a
     YES/NO dialog that replaces the list inside the same screen (`carry.confirm` + a same-screen rebuild; NO is the default; Esc,
     B or Start mean NO). RESUME, Esc, B and Start start a `carry.leave_at` fade (.15 s) and send `resume` once it ends; input is
     ignored meanwhile and the race stays frozen until then. The in-race **R** key remains an instant restart by decision.
@@ -92,7 +102,8 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   and preserves the artwork's 2048:682 ratio. Its footer follows the real bottom/right
   edges. The main menu also pins its outer columns/help to visible bounds; other
   screens still use the centred 1280×720 canvas.
-- `race/screen.lua`: loading, landmark title, reconnect and finish action overlay (Pause and Controls moved to `pause/` and `controls/`).
+- `race/screen.lua`: loading, landmark title and finish overlay; Reconnect delegates to `ui/reconnect.lua`, reusing the Pause quit copy and safe common dialog.
+  Reconnect Back requests a transient confirmation; only its deliberate YES leaves. Router claim/return/owner logic stays in place.
 - `coop`: device lobby, independent top/bottom HUD regions and shared team results. The lobby ("BUILD YOUR BAND") uses
   `common/setup/flow`, `skin`, `scene` and cached surfaces; Co-op Select ("YOUR NEXT SET") retains `chrome` behind the thin
   `coop/screen.lua` dispatcher. Copy, card states and numbers are the pure `coop/model.lua` (`tests/lobby_model.lua`); `card.lua`
@@ -131,8 +142,8 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
 
 Canvas: 1280×720, centered parent with native FIT adjustment. A selection has a
 high-contrast panel, left bar and `>` marker, so color is never its only cue. Fonts
-reuse licensed Lato. Title/Main Menu and pre-race setup share navy/cyan/magenta/orange; other menus use neutral navy/cyan.
-Setup distinguishes cyan focus from the orange committed difficulty and primary action. Background motif/preview and
+reuse licensed Lato. Title and remaining legacy setup views retain their palettes. Main Menu, World/Track Select, Difficulty and Pause share pure Core surface/text/action roles through common buttons.
+Migrated Difficulty distinguishes a selected underline/label from keyboard/controller focus; Start uses a stable cyan surface. Background motif/preview and
 optional preview-music fields are registry content, not track-specific branches.
 
 Keyboard: WASD/arrows navigate, Enter/Space confirm, Escape back. Gamepad: stick or
@@ -186,14 +197,16 @@ Use `--cases layout --sizes 1920x1080,2560x1440,1920x1200,2560x1080` for the fou
 `tests/setup_motion.lua` checks safe areas, the setup camera target and premultiplied procedural surfaces.
 
 The shell now dispatches DIFFICULTY, ASSISTS and RESULTS modules. RESULTS consumes data from core/results without scoring in GUI code. Its standings viewport renders seven reusable rows, scrolls any supported field and highlights the player. RACE_FINISH is only the brief coast presentation; for solo the in-race HUD owns its finish card (the shell draws nothing there, co-op keeps its overlay; see hud.md). Results reveal state is disposable; progression commit state belongs to the app/profile.
+Solo reveal cue tails are expanded from the existing cue map and stepped on the page carry clock; leaving/skipping cannot leave delayed decoration in the global audio queue. The Co-op classification cues keep their existing owner.
+
 Solo RESULTS plays three staged pages, `results` -> `performance` -> `next` (`ui/results/reveal.lua` is the page runner; `hero`, `panels`, `field` build page 1, `performance.lua` page 2, `upnext.lua` page 3, plus `banner`, `layout`, the pure `model.lua` / `pages.lua` and the audio map `cues.lua`; details in results.md). Each page keeps its own clock in the view carry (`carry.rt`, `carry.done`, `carry.guard`, reset when `carry.page` changes), so a same-screen rebuild resumes where it was without replaying sounds or motion, while the gameplay dim-in (`carry.t`) plays once. Each page uses about 130 to 150 nodes (shell.gui allows 1024). `widgets.help` gained `mode(widgets.SKIP)` for a single "confirm = skip" cap while input is blocked. Leaving results goes through `app/results_nav.lua` (`next_track`, `results_tracks`, `results_world` commands in `flow.lua`).
 
 ## Garage (removed)
 
 The Backstage Garage (screen, 3D workshop, kart/driver selection, cosmetic loadouts and the 34 cosmetic rewards) was removed on 2026-10-23 in one commit, which
 can be reverted as a whole. `ui/showcase/metal.collection` keeps the title/menu stage; its controller is `ui/showcase/stage_controller.go` (only `stage.script`).
-`pose.lua` keeps the title and menu camera poses. Solo has no selection screen: `roster.default_player()` returns the first starter driver on that driver's own kart
-(Mika Blaze on the Hard Rock Kart). The Tab binding is now `menu_tab` (Settings pages); `garage_rotate` is gone. Main menu: SOLO, CO-OP, SETTINGS, CREDITS, QUIT.
+`pose.lua` keeps the title and menu camera poses. Quick Race has no driver selection screen; World Championship now has its own registry-driven selection. For Quick Race, `roster.default_player()` returns the first starter driver on that driver's own kart
+(Mika Blaze on the Hard Rock Kart). The Tab binding is now `menu_tab` (Settings pages and Championship setup sections); `garage_rotate` is gone. Main menu: QUICK RACE, WORLD CHAMPIONSHIP, MY RACING CAREER, CO-OP, SETTINGS, CREDITS, QUIT, plus CONTINUE CHAMPIONSHIP when a series is active.
 
 
 ## In-race HUD
@@ -204,3 +217,22 @@ only reads the live session. It follows the shell conventions (one `ADJUST_FIT` 
 animation with no timers or `gui.animate`, `frame.lua` bounds for edge pinning) and shares
 `motion.lua` and the view colours. Architecture, layout, callouts, data sources and
 verification are in [hud.md](hud.md).
+
+## World Championships and personal career
+
+`championship/` provides one-screen world/driver/difficulty setup with a four-by-three
+portrait grid, a large driver preview, scoped section shortcuts and a fixed Start action, a compact twelve-driver
+standings screen and the animated final ceremony. `career/` provides profile
+statistics, installed-world records, difficulty filters and persistent trophies.
+Both reuse Core buttons, FIT coordinates, theme resolution and logical device
+navigation. See [world-championships.md](world-championships.md).
+
+The career/selection visual revision shares `championship/presentation.lua`, which
+uses existing setup skins, surfaces, glows, fonts and native hit boxes.
+`championship/art.atlas` contains the registered driver portraits and music-note
+trophy; their exact source/output provenance is in
+`assets/processed/ui/career-art.json`. No live rendering cameras or additional
+3D models are instantiated for the GUI. Career opens with its world record in
+focus; Up/Down moves between filters, world records and actions.
+
+Championship show extension: `ui/presentation/show.collection` is an alternative single loaded proxy for the driver selection, podium ceremony and trophy inspection. It includes the existing post-process quad, uses the normal 3D camera/world pass and `session.showcase` lighting bridge, and draws GUI afterward. `presentation/driver_preview.lua` owns native actor lifetimes and a `model.get_go(...,"hand.R")` attachment. Dedicated per-skeleton animation sets reference unchanged production meshes. Only original identity models are shown; missing own models are explicit. `ui/championship/presentation`, `track_card`, `points_gain`, `race_results`, `standings` and the career trophy preview share the show styling; all points are read from finalized data. Details and evidence: `docs/championship-ui-overhaul.md`.

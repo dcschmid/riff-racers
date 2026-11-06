@@ -4,7 +4,9 @@
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local M={}
-local X,Y=-190,-134
+local geometry=require("game.ui.hud.layout").weather
+local X,Y=geometry.x,geometry.y
+M.TEXT_SCALE=geometry.text_size/22
 local COLORS={sun={1,.80,.32,1},cloud={.78,.85,.96,1},drop={.45,.72,1,1},flake={.95,.98,1,1}}
 -- icon pieces: kind -> list of {x, y, w, h, colour key, rotation}; a piece is a box centred on (x, y) relative to the icon.
 local PIECES={
@@ -15,7 +17,7 @@ local PIECES={
     snow={{0,3,17,6,"cloud"},{-3,7,8,7,"cloud"},{4,6,8,6,"cloud"},{-6,-5,3,3,"flake",45},{0,-6,3,3,"flake",45},{6,-5,3,3,"flake",45}},
 }
 function M.build(scene,g)
-    local w={icons={},last={}}
+    local w={icons={},last={},color={0,0,0,1}}
     for kind,pieces in pairs(PIECES) do
         local list={}
         for _,p in ipairs(pieces) do
@@ -26,8 +28,8 @@ function M.build(scene,g)
         w.icons[kind]=list
         for _,box in ipairs(list) do ui.show(box,false) end
     end
-    w.label=ui.text(scene,g,X+24,Y+1,{scale=.5})
-    w.road=ui.text(scene,g,X+24,Y-19,{scale=.4})
+    w.label=ui.text(scene,g,X+geometry.text_dx,Y+1,{scale=M.TEXT_SCALE,maxw=geometry.text_w})
+    w.road=ui.text(scene,g,X+geometry.text_dx,Y+geometry.road_dy,{scale=M.TEXT_SCALE,maxw=geometry.text_w})
     ui.show(w.label,false);ui.show(w.road,false)
     return w
 end
@@ -43,8 +45,7 @@ function M.apply(w,v)
     if w.last.label~=wx.label then w.last.label=wx.label;ui.put(w.label,wx.label) end
     if w.last.road~=wx.road then w.last.road=wx.road;ui.put(w.road,wx.road) end
     local k=wx.pulse or 0
-    local c=tokens.muted
-    ui.tint(w.label,{c[1]+(1-c[1])*k,c[2]+(1-c[2])*k,c[3]+(1-c[3])*k,1})
-    ui.tint(w.road,{c[1]*.85,c[2]*.85,c[3]*.85,.9})
+    ui.tint(w.label,ui.mix(w.color,tokens.white,tokens.cyan,k))
+    ui.tint(w.road,tokens.muted)
 end
 return M

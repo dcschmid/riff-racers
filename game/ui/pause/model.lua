@@ -6,10 +6,10 @@ local dmodel=require "game.ui.difficulty.model"
 local M={}
 M.ITEMS={
     {label="RESUME",command="resume"},
+    {label="SETTINGS",command="pause_settings"},
     {label="RETRY",command="retry",confirm=true},
     {label="TRACK SELECT",command="track_select",confirm=true},
     {label="CONTROLS",command="help"},
-    {label="SETTINGS",command="pause_settings"},
     {label="MAIN MENU",command="main_menu",confirm=true},
 }
 M.INDEX={};for i,item in ipairs(M.ITEMS) do M.INDEX[item.command]=i end
@@ -20,7 +20,7 @@ M.CONFIRM={
     track_select={kicker="TRACK SELECT",title="LEAVE FOR TRACK SELECT?",lines={"The race ends here.","This attempt will not count."},yes="YES, LEAVE"},
     main_menu={kicker="MAIN MENU",title="QUIT TO THE MAIN MENU?",lines={"The race ends here.","This attempt will not count."},yes="YES, QUIT"},
 }
-M.NO_LABEL="NO, KEEP RACING"
+M.NO_LABEL="KEEP RACE"
 -- Copy for a command, with the co-op tour reassurance appended when the race belongs to a tour.
 function M.confirm_copy(command,tour)
     local c=M.CONFIRM[command]
@@ -33,8 +33,8 @@ end
 function M.info(launch,track,world)
     launch=launch or {}
     return {
-        mode=launch.mode=="coop" and "CO-OP" or "SOLO",
-        tour=launch.tour and ("TOUR LEG "..tostring(launch.tour.leg)) or nil,
+        mode=launch.championship and "CHAMPIONSHIP" or launch.mode=="coop" and "CO-OP" or "SOLO",
+        tour=launch.championship and ("RACE "..launch.championship.race_index.."/5") or launch.tour and ("TOUR LEG "..tostring(launch.tour.leg)) or nil,
         track=string.upper(track and track.name or ""),
         world=string.upper(world and world.config and world.config.name or ""),
         laps=difficulty.get(launch.difficulty).lap_count,

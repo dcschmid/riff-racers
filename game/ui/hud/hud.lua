@@ -24,17 +24,18 @@ local SPECS={
 }
 local INTRO={TL={1,-24},TR={2,24},BL={3,-24},BR={4,24}}
 local SCRIMS={"TL","TR","BL","BR"}
-local SCRIM_PADS={30,17,5}   -- three stacked layers give a soft edge without textures
+local SCRIM_PADS={8}
 function M.new()
     local scene=ui.scene()
-    local h={scene=scene,model=model.new(),groups={},widgets={},rev=-1,on=false,resume=false,stepped=false}
+    local h={scene=scene,model=model.new(),groups={},widgets={},scrims={},rev=-1,on=false,resume=false,stepped=false}
     for _,name in ipairs(layout.GROUPS) do h.groups[name]=ui.group(scene,nil,0,0) end
     if tokens.scrim_alpha>0 then   -- navy backing for contrast over bright skies; built first so it sits under the widgets
         for _,name in ipairs(SCRIMS) do
-            for _,pad in ipairs(SCRIM_PADS) do
+            for i,pad in ipairs(SCRIM_PADS) do
                 local cx,cy,w,hh=layout.scrim(name,pad)
                 local box=ui.box(scene,h.groups[name],cx,cy,w,hh,{pivot=gui.PIVOT_CENTER})
-                ui.tint(box,tokens.scrim,tokens.scrim_alpha/#SCRIM_PADS)
+                ui.tint(box,tokens.scrim,tokens.scrim_layers[i])
+                h.scrims[#h.scrims+1]={name=name,pad=pad,item=box}
             end
         end
     end
@@ -51,24 +52,30 @@ function M.visible(h,on)
     gui.set_enabled(h.scene.root,on)
     if not on and h.stepped then h.resume=true end   -- when shown again, the same session only re-fades
 end
-local function relayout(h,f)
+local function relayout(h,f,scale)
     h.rev=f.rev
-    for name,at in pairs(layout.anchors(f)) do ui.place(h.groups[name],at[1]-640,at[2]-360) end
+    for name,at in pairs(layout.anchors(f,scale)) do ui.place(h.groups[name],at[1]-640,at[2]-360) end
     for _,e in ipairs(h.widgets) do if e.mod.layout then e.mod.layout(e.w,f) end end
 end
 -- ctx: see game.ui.hud.model. Returns true when a frame was drawn.
 function M.step(h,session,ctx)
     local f=frame.get()
-    if f.rev~=h.rev then relayout(h,f) end
     local scale=require("game.core.preferences.runtime").get("accessibility.hud_scale")/100
+    if f.rev~=h.rev or h.scale~=scale then relayout(h,f,scale);h.scale=scale end
     for _,group in pairs(h.groups) do ui.gscale(group,scale) end
     ctx.resumed=h.resume
     local before=h.model.session
     local v=model.step(h.model,session,ctx)
     if not v then return false end
+    for _,back in ipairs(h.scrims) do
+        local x,y,w,hh=layout.scrim(back.name,back.pad,v)
+        ui.at(back.item,x,y);ui.size(back.item,w,hh)
+    end
     h.resume,h.stepped=false,true
     if h.probe and h.model.session~=before then
         print("HUD_RESET")
+        require("game.ui.theme_probe").report({ui_theme=h.model.theme,
+            race={racers=#session.race.drivers,laps=session.track.laps,difficulty=session.difficulty and session.difficulty.id}},"HUD")
         if not h.counted then h.counted=true;print("HUD_NODES "..(#h.scene.nodes+1)) end
     end
     if h.probe then M.mark(h,v) end
@@ -83,6 +90,9 @@ function M.step(h,session,ctx)
 end
 -- Probe markers (racing.menu_probe=1): what the HUD is presenting, for the engine probes to wait on.
 function M.mark(h,v)
+    local wx=v.weather
+    local words=wx.show and (wx.label.."|"..wx.road) or "OFF"
+    if words~=h.m_weather then h.m_weather=words;print("HUD_WEATHER "..words) end
     local second=math.floor(h.model.clock)
     if second~=h.m_second then h.m_second=second;print("HUD_CLOCK "..second) end
     if v.finish.show and not h.m_finish then h.m_finish=true;print("HUD_FINISH") end

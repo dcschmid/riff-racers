@@ -1,0 +1,124 @@
+{
+  "schema": "imgai.design-spec/1",
+  "id": "jax-monroe",
+  "name": "Jax Monroe",
+  "created": "2026-10-23T07:09:13",
+  "style": "roster-style",
+  "style_prompt": "premium stylized low-poly 3D game character and vehicle concept art in the look of polished indie/AA stylized games: clearly visible faceted planar geometry with simplified chunky forms, flat-shaded polygon facets with subtle gradients, slightly exaggerated anime-inspired proportions, large readable shapes, clean cel-like color blocking, coherent clean materials, soft studio lighting, controlled saturated colors, not realistic, not a photograph, no skin pores, no fabric micro detail, no clutter",
+  "style_negative": "photorealistic, photograph, realistic skin, realistic fabric texture, 2d flat illustration, comic outline, extremely primitive blocky geometry, noisy micro detail, clutter, text, watermark, logo, extra limbs, deformed, cropped, inconsistent materials",
+  "background": "plain uniform light neutral gray studio background, no floor pattern, no text, no watermark",
+  "character": {
+    "name": "Jax Monroe",
+    "type": "adult punk-rock racing driver, wiry man in his late twenties with short spiky hair",
+    "outfit": "black racing jacket with white asymmetrical stripe panels, red patched shoulder, acid yellow stitching accents, black fitted trousers with white knee patches, chunky black boots with white laces",
+    "colors": {
+      "black": "#141416",
+      "white": "#F2F2EE",
+      "red": "#D42A2A",
+      "acid yellow": "#D8F218"
+    },
+    "accessories": "black helmet with spiky white ridge and red stripe, acid yellow safety-pin shaped badge, studded black wrist band, torn-style red scarf tail",
+    "personality": "rebellious, direct, cocky grin, edgy but not villainous",
+    "proportions": "wiry and compact, 6.5 heads tall, angular shapes, chunky boots",
+    "description": "inspired by Punk Rock music culture without costume parody, rebellious, raw, direct, edgy",
+    "front_only": "",
+    "back_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4107,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4107,
+        "score": 1.499,
+        "candidates": 1
+      }
+    },
+    "appearance": "short spiky dark hair, black helmet with a spiky white ridge and a red stripe, red scarf tail, light skin"
+  },
+  "consistency": {
+    "method": "fixed textual design spec + shared seed + automatic candidate scoring",
+    "reference_conditioning": false,
+    "note": "MOSS-Image and Z-Image ignore -r reference images in this engine build; views are similar but not identical. See validation.md for measured deviations."
+  },
+  "updated": "2026-10-23T14:44:41",
+  "frozen": {
+    "frozen": "2026-10-23T07:13:10",
+    "note": "frozen by roster build (kart hero added)",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "b1e6fd777305df60c2ec4fa313d96f7957c28537d7745f2ac7b9dc6bfe14da4f"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "dedcfaee8e8bd6e5aa85fe0da45efb41a3ec492834ffca0cbd08fadfe913473b"
+      }
+    },
+    "palette": {
+      "black": "#141416",
+      "white": "#F2F2EE",
+      "red": "#D42A2A",
+      "acid yellow": "#D8F218"
+    },
+    "vehicle_palette": {
+      "black": "#141416",
+      "white": "#F2F2EE",
+      "red": "#D42A2A",
+      "acid yellow": "#D8F218"
+    },
+    "proportions": {
+      "character": {
+        "bbox_aspect": 0.551,
+        "fill": 0.395,
+        "image_size": [
+          576,
+          768
+        ]
+      },
+      "vehicle": {
+        "bbox_aspect": 1.725,
+        "fill": 0.603,
+        "image_size": [
+          768,
+          576
+        ]
+      }
+    }
+  },
+  "vehicle": {
+    "type": "kart",
+    "description": "angular compact edgy kart that stays clean and playable: sharp triangular body panels in black and white, red stripes, acid yellow accent bolts, exposed tubular frame, small spiked bumper details, short wheelbase. Design DNA of the driver's Punk Rock identity, rebellious, raw, direct, edgy",
+    "colors": {
+      "black": "#141416",
+      "white": "#F2F2EE",
+      "red": "#D42A2A",
+      "acid yellow": "#D8F218"
+    },
+    "rear_only": "",
+    "model": "moss",
+    "preset": "balanced",
+    "seed": 4107,
+    "views": {
+      "hero": {
+        "model": "moss",
+        "preset": "balanced",
+        "file": "hero.png",
+        "seed": 4107,
+        "score": 1.368,
+        "candidates": 1
+      }
+    }
+  },
+  "qa": {
+    "status": "PASS",
+    "checked": "2026-10-23T14:44:41",
+    "counts": {
+      "PASS": 81,
+      "REVIEW_REQUIRED": 0,
+      "FAIL": 0
+    }
+  }
+}

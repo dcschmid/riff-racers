@@ -4,7 +4,8 @@ Run under Xvfb. No injected preferences; only a temporary Linux controller/save.
 """
 import os,re,sys,time
 from virtual_gamepad import Gamepad
-from menu_probe import Run,key
+from pause_probe import focus as pause_focus
+from menu_probe import Run,key,main_focus
 from hud_shots_probe import press,capture,clean,check_log
 from settings_probe import enter,switch,change,prefs,OUT
 
@@ -19,11 +20,13 @@ def main(size):
             assert time.monotonic()<deadline,'Missing controller confirm';time.sleep(.02)
         pad.event(1,304,0);time.sleep(.3)
     def shot(name):time.sleep(.5);capture(OUT,name)
-    def to_race():
-        run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_VIEW TRACK_SELECT world');time.sleep(.4)
-        press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT track');time.sleep(.4)
+    def to_race(world=False):
+        run.wait('SHELL_STATE TRACK_SELECT')
+        if world:run.wait('SHELL_VIEW TRACK_SELECT world');press(run,'Return')
+        run.wait('SHELL_VIEW TRACK_SELECT track');time.sleep(.4)
         press(run,'Return');run.wait('SHELL_STATE DIFFICULTY');time.sleep(.4)
-        for _ in range(3):press(run,'Down')
+        shot('difficulty-strong-focus')
+        press(run,'Down')
         press(run,'Return');run.wait('SHELL_STATE RACE_LOADING')
     try:
         enter(run)
@@ -38,19 +41,19 @@ def main(size):
         run.wait('SHELL_STATE RACE_INTRO');press(run,'Return');run.wait('SHELL_RACE_PHASE racing',30)
         key('w',1);time.sleep(2);key('w',0);shot('hud-solo-120')
         press(run,'Escape');run.wait('SHELL_STATE PAUSE')
-        for _ in range(4):press(run,'Down')
+        pause_focus(run,'pause_settings',lambda name:press(run,name))
         press(run,'Return');run.wait('SHELL_STATE SETTINGS');run.wait('SHELL_SETTINGS accessibility')
         change(run,'Left');change(run,'Left');assert prefs(run)['preferences']['accessibility']['hud_scale']==100
         press(run,'Escape');run.wait('SHELL_STATE PAUSE');press(run,'Escape');run.wait('SHELL_STATE RACE');shot('hud-solo-100')
         press(run,'Escape');run.wait('SHELL_STATE PAUSE')
-        for _ in range(5):press(run,'Down')
+        pause_focus(run,'main_menu',lambda name:press(run,name))
         press(run,'Return');press(run,'Right');press(run,'Return');run.wait('SHELL_STATE MAIN_MENU')
-        for _ in range(3):press(run,'Down')
+        main_focus(run,'settings',lambda name:press(run,name))
         press(run,'Return');run.wait('SHELL_STATE SETTINGS');change(run,'Right');change(run,'Right')
         press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-        press(run,'Down');press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
+        main_focus(run,'coop_lobby',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
         press(run,'Return');press(run,'Return');pad=Gamepad();time.sleep(.8);button();button();press(run,'Return')
-        run.wait('SHELL_STATE COOP_SELECT');time.sleep(.4);press(run,'Return');to_race()
+        run.wait('SHELL_STATE COOP_SELECT');time.sleep(.4);press(run,'Return');to_race(world=True)
         run.wait('SHELL_STATE RACE_INTRO');press(run,'Return');run.wait('SHELL_RACE_PHASE racing',30)
         start=run.log.stat().st_size;pad.event(3,5,0);deadline=time.monotonic()+20
         while True:
@@ -63,6 +66,8 @@ def main(size):
         pad.event(3,5,-32768)
         assert prefs(run)['preferences']['accessibility']['hud_scale']==120
         assert prefs(run)['preferences']['graphics']['render_scale']==67
+        combined=[int(n) for n in re.findall(r'HUD_COMBINED_NODES (\d+)',run.log.read_text())]
+        assert combined and max(combined)<=256,('combined Solo/Co-op GUI node budget',combined)
         print('SETTINGS HUD PASS',size,'Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes',max(check_log(run,'settings HUD')),flush=True)
     finally:
         key('w',0)

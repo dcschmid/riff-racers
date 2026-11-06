@@ -1,0 +1,5074 @@
+{
+  "default": {
+    "world": {
+      "focus": 1,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "TRACK_SELECT",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 167,
+          "x": 52,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "command": "select_world",
+          "disabled": false,
+          "w": 414,
+          "h": 56
+        },
+        {
+          "y": 105,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "main_menu",
+          "disabled": false,
+          "w": 414,
+          "h": 56
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "track": {
+      "focus": 1,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "TRACK_SELECT",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 167,
+          "x": 52,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "command": "start_race",
+          "disabled": false,
+          "w": 414,
+          "h": 56
+        },
+        {
+          "y": 105,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "change_world",
+          "disabled": false,
+          "w": 414,
+          "h": 56
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "DIFFICULTY": {
+      "focus": 3,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "DIFFICULTY",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 484,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "difficulty:warm_up",
+          "disabled": false,
+          "w": 224,
+          "h": 96
+        },
+        {
+          "y": 484,
+          "x": 290,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "difficulty:opening_act",
+          "disabled": false,
+          "w": 224,
+          "h": 96
+        },
+        {
+          "y": 484,
+          "x": 528,
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "difficulty:headliner",
+          "disabled": false,
+          "w": 224,
+          "h": 96
+        },
+        {
+          "y": 484,
+          "x": 766,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "difficulty:encore",
+          "disabled": false,
+          "w": 224,
+          "h": 96
+        },
+        {
+          "y": 484,
+          "x": 1004,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "difficulty:legendary_set",
+          "disabled": false,
+          "w": 224,
+          "h": 96
+        },
+        {
+          "y": 112,
+          "x": 850,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "command": "launch_race",
+          "disabled": false,
+          "w": 378,
+          "h": 56
+        },
+        {
+          "y": 112,
+          "x": 272,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "assists",
+          "disabled": false,
+          "w": 300,
+          "h": 56
+        },
+        {
+          "y": 112,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "setup_back",
+          "disabled": false,
+          "w": 198,
+          "h": 56
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "HUD": {
+      "focus": 0,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "race": {
+        "laps": 3,
+        "racers": 12,
+        "difficulty": "warm_up"
+      },
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "HUD",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": {},
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "PAUSE": {
+      "focus": 1,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "PAUSE",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 488,
+          "x": 70,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "command": "resume",
+          "disabled": false,
+          "w": 440,
+          "h": 56
+        },
+        {
+          "y": 424,
+          "x": 70,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "pause_settings",
+          "disabled": false,
+          "w": 440,
+          "h": 56
+        },
+        {
+          "y": 360,
+          "x": 70,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "retry",
+          "disabled": false,
+          "w": 440,
+          "h": 56
+        },
+        {
+          "y": 296,
+          "x": 70,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "track_select",
+          "disabled": false,
+          "w": 440,
+          "h": 56
+        },
+        {
+          "y": 232,
+          "x": 70,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "help",
+          "disabled": false,
+          "w": 440,
+          "h": 56
+        },
+        {
+          "y": 168,
+          "x": 70,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "main_menu",
+          "disabled": false,
+          "w": 440,
+          "h": 56
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "HELP": {
+      "focus": 1,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "HELP",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 112,
+          "x": 1116,
+          "command": "help_back",
+          "disabled": false,
+          "w": 120,
+          "h": 54
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "SETTINGS": {
+      "focus": 7,
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "SETTINGS",
+      "id": "default",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 515,
+          "x": 52,
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "category:1",
+          "disabled": false,
+          "w": 224,
+          "h": 62
+        },
+        {
+          "y": 445,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "category:2",
+          "disabled": false,
+          "w": 224,
+          "h": 62
+        },
+        {
+          "y": 375,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "category:3",
+          "disabled": false,
+          "w": 224,
+          "h": 62
+        },
+        {
+          "y": 305,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "category:4",
+          "disabled": false,
+          "w": 224,
+          "h": 62
+        },
+        {
+          "y": 235,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "category:5",
+          "disabled": false,
+          "w": 224,
+          "h": 62
+        },
+        {
+          "y": 165,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "category:6",
+          "disabled": false,
+          "w": 224,
+          "h": 62
+        },
+        {
+          "y": 464,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.master",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 412,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.music",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 360,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.sfx",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 308,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.ambience",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 256,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.ui",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 204,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.menu_music",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 152,
+          "x": 296,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "audio.dynamic_music",
+          "disabled": false,
+          "w": 532,
+          "h": 50
+        },
+        {
+          "y": 99,
+          "x": 316,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "reset_category",
+          "disabled": false,
+          "w": 360,
+          "h": 40
+        },
+        {
+          "y": 380,
+          "x": 870,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "preset:1",
+          "disabled": false,
+          "w": 108,
+          "h": 44
+        },
+        {
+          "y": 380,
+          "x": 985,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "preset:2",
+          "disabled": false,
+          "w": 108,
+          "h": 44
+        },
+        {
+          "y": 380,
+          "x": 1100,
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "preset:3",
+          "disabled": false,
+          "w": 108,
+          "h": 44
+        },
+        {
+          "y": 607,
+          "x": 1043,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "reset_all",
+          "disabled": false,
+          "w": 185,
+          "h": 44
+        },
+        {
+          "y": 99,
+          "x": 52,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "command": "settings_exit",
+          "disabled": false,
+          "w": 224,
+          "h": 56
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ]
+    },
+    "RESULTS": {
+      "focus": 1,
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "h": 48,
+          "disabled": false,
+          "command": "retry",
+          "palette": {
+            "bar": "0c1222ff",
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "w": 186,
+          "x": 52,
+          "y": 100
+        },
+        {
+          "h": 48,
+          "disabled": false,
+          "command": "results_difficulty",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "x": 250,
+          "y": 100
+        },
+        {
+          "h": 48,
+          "disabled": false,
+          "command": "results_tracks",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "x": 448,
+          "y": 100
+        },
+        {
+          "h": 48,
+          "disabled": false,
+          "command": "next_track",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "x": 646,
+          "y": 100
+        },
+        {
+          "h": 48,
+          "disabled": false,
+          "command": "results_next",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "x": 844,
+          "y": 100
+        },
+        {
+          "h": 48,
+          "disabled": false,
+          "command": "main_menu",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "x": 1042,
+          "y": 100
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "screen": "RESULTS",
+      "id": "default",
+      "motif": "waveform"
+    },
+    "MAIN_MENU": {
+      "focus": 1,
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "h": 56,
+          "disabled": false,
+          "command": "play",
+          "palette": {
+            "bar": "0c1222ff",
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "w": 418,
+          "x": 640,
+          "y": 360
+        },
+        {
+          "h": 56,
+          "disabled": false,
+          "command": "coop_lobby",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "x": 640,
+          "y": 360
+        },
+        {
+          "h": 56,
+          "disabled": false,
+          "command": "settings",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "x": 640,
+          "y": 360
+        },
+        {
+          "h": 56,
+          "disabled": false,
+          "command": "credits",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "x": 640,
+          "y": 360
+        },
+        {
+          "h": 56,
+          "disabled": false,
+          "command": "quit",
+          "palette": {
+            "bar": "ffd166ff",
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "x": 640,
+          "y": 360
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "screen": "MAIN_MENU",
+      "id": "default",
+      "motif": "waveform"
+    }
+  },
+  "metal": {
+    "world": {
+      "screen": "TRACK_SELECT",
+      "id": "metal",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "stage",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 167,
+          "x": 52,
+          "command": "select_world",
+          "disabled": false,
+          "w": 414,
+          "h": 56,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          }
+        },
+        {
+          "y": 105,
+          "x": 52,
+          "command": "main_menu",
+          "disabled": false,
+          "w": 414,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        }
+      ],
+      "accent": [
+        1,
+        0.294941778496,
+        0.136755639056,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "focus": 1
+    },
+    "track": {
+      "screen": "TRACK_SELECT",
+      "id": "metal",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "stage",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 167,
+          "x": 52,
+          "command": "start_race",
+          "disabled": false,
+          "w": 414,
+          "h": 56,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          }
+        },
+        {
+          "y": 105,
+          "x": 52,
+          "command": "change_world",
+          "disabled": false,
+          "w": 414,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        }
+      ],
+      "accent": [
+        1,
+        0.3,
+        0.08,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "focus": 1
+    },
+    "DIFFICULTY": {
+      "screen": "DIFFICULTY",
+      "id": "metal",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "stage",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 484,
+          "x": 52,
+          "command": "difficulty:warm_up",
+          "disabled": false,
+          "w": 224,
+          "h": 96,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 484,
+          "x": 290,
+          "command": "difficulty:opening_act",
+          "disabled": false,
+          "w": 224,
+          "h": 96,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 484,
+          "x": 528,
+          "command": "difficulty:headliner",
+          "disabled": false,
+          "w": 224,
+          "h": 96,
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 484,
+          "x": 766,
+          "command": "difficulty:encore",
+          "disabled": false,
+          "w": 224,
+          "h": 96,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 484,
+          "x": 1004,
+          "command": "difficulty:legendary_set",
+          "disabled": false,
+          "w": 224,
+          "h": 96,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 112,
+          "x": 850,
+          "command": "launch_race",
+          "disabled": false,
+          "w": 378,
+          "h": 56,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          }
+        },
+        {
+          "y": 112,
+          "x": 272,
+          "command": "assists",
+          "disabled": false,
+          "w": 300,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 112,
+          "x": 52,
+          "command": "setup_back",
+          "disabled": false,
+          "w": 198,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        }
+      ],
+      "accent": [
+        1,
+        0.3,
+        0.08,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "focus": 3
+    },
+    "HUD": {
+      "screen": "HUD",
+      "id": "metal",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "stage",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": {},
+      "accent": [
+        1,
+        0.3,
+        0.08,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "race": {
+        "laps": 3,
+        "difficulty": "warm_up",
+        "racers": 12
+      },
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "focus": 0
+    },
+    "PAUSE": {
+      "screen": "PAUSE",
+      "id": "metal",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "stage",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 488,
+          "x": 70,
+          "command": "resume",
+          "disabled": false,
+          "w": 440,
+          "h": 56,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          }
+        },
+        {
+          "y": 424,
+          "x": 70,
+          "command": "pause_settings",
+          "disabled": false,
+          "w": 440,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 360,
+          "x": 70,
+          "command": "retry",
+          "disabled": false,
+          "w": 440,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 296,
+          "x": 70,
+          "command": "track_select",
+          "disabled": false,
+          "w": 440,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 232,
+          "x": 70,
+          "command": "help",
+          "disabled": false,
+          "w": 440,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 168,
+          "x": 70,
+          "command": "main_menu",
+          "disabled": false,
+          "w": 440,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        }
+      ],
+      "accent": [
+        1,
+        0.3,
+        0.08,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "focus": 1
+    },
+    "HELP": {
+      "screen": "HELP",
+      "id": "metal",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "stage",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 112,
+          "x": 1116,
+          "command": "help_back",
+          "disabled": false,
+          "w": 120,
+          "h": 54
+        }
+      ],
+      "accent": [
+        1,
+        0.294941778496,
+        0.136755639056,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "focus": 1
+    },
+    "SETTINGS": {
+      "screen": "SETTINGS",
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "motif": "waveform",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "y": 515,
+          "x": 52,
+          "command": "category:1",
+          "disabled": false,
+          "w": 224,
+          "h": 62,
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 445,
+          "x": 52,
+          "command": "category:2",
+          "disabled": false,
+          "w": 224,
+          "h": 62,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 375,
+          "x": 52,
+          "command": "category:3",
+          "disabled": false,
+          "w": 224,
+          "h": 62,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 305,
+          "x": 52,
+          "command": "category:4",
+          "disabled": false,
+          "w": 224,
+          "h": 62,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 235,
+          "x": 52,
+          "command": "category:5",
+          "disabled": false,
+          "w": 224,
+          "h": 62,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 165,
+          "x": 52,
+          "command": "category:6",
+          "disabled": false,
+          "w": 224,
+          "h": 62,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 464,
+          "x": 296,
+          "command": "audio.master",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 412,
+          "x": 296,
+          "command": "audio.music",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 360,
+          "x": 296,
+          "command": "audio.sfx",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 308,
+          "x": 296,
+          "command": "audio.ambience",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 256,
+          "x": 296,
+          "command": "audio.ui",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 204,
+          "x": 296,
+          "command": "audio.menu_music",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 152,
+          "x": 296,
+          "command": "audio.dynamic_music",
+          "disabled": false,
+          "w": 532,
+          "h": 50,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 99,
+          "x": 316,
+          "command": "reset_category",
+          "disabled": false,
+          "w": 360,
+          "h": 40,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 380,
+          "x": 870,
+          "command": "preset:1",
+          "disabled": false,
+          "w": 108,
+          "h": 44,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 380,
+          "x": 985,
+          "command": "preset:2",
+          "disabled": false,
+          "w": 108,
+          "h": 44,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 380,
+          "x": 1100,
+          "command": "preset:3",
+          "disabled": false,
+          "w": 108,
+          "h": 44,
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 607,
+          "x": 1043,
+          "command": "reset_all",
+          "disabled": false,
+          "w": 185,
+          "h": 44,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        },
+        {
+          "y": 99,
+          "x": 52,
+          "command": "settings_exit",
+          "disabled": false,
+          "w": 224,
+          "h": 56,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          }
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 7
+    },
+    "RESULTS": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "screen": "RESULTS",
+      "background": [
+        0.105,
+        0.115,
+        0.215,
+        1
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        1,
+        0.3,
+        0.08,
+        1
+      ],
+      "motif": "stage",
+      "focus": 1,
+      "id": "metal",
+      "buttons": [
+        {
+          "w": 186,
+          "h": 48,
+          "x": 52,
+          "y": 100,
+          "command": "retry",
+          "palette": {
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 186,
+          "h": 48,
+          "x": 250,
+          "y": 100,
+          "command": "results_difficulty",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 186,
+          "h": 48,
+          "x": 448,
+          "y": 100,
+          "command": "results_tracks",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 186,
+          "h": 48,
+          "x": 646,
+          "y": 100,
+          "command": "next_track",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 186,
+          "h": 48,
+          "x": 844,
+          "y": 100,
+          "command": "results_next",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 186,
+          "h": 48,
+          "x": 1042,
+          "y": 100,
+          "command": "main_menu",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        }
+      ]
+    },
+    "MAIN_MENU": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "screen": "MAIN_MENU",
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "motif": "waveform",
+      "focus": 1,
+      "id": "default",
+      "buttons": [
+        {
+          "w": 418,
+          "h": 56,
+          "x": 640,
+          "y": 360,
+          "command": "play",
+          "palette": {
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 418,
+          "h": 56,
+          "x": 640,
+          "y": 360,
+          "command": "coop_lobby",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 418,
+          "h": 56,
+          "x": 640,
+          "y": 360,
+          "command": "settings",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 418,
+          "h": 56,
+          "x": 640,
+          "y": 360,
+          "command": "credits",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        },
+        {
+          "w": 418,
+          "h": 56,
+          "x": 640,
+          "y": 360,
+          "command": "quit",
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "disabled": false
+        }
+      ]
+    }
+  },
+  "alternate": {
+    "world": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "qa",
+      "focus": 1,
+      "buttons": [
+        {
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "y": 167,
+          "disabled": false,
+          "x": 52,
+          "h": 56,
+          "command": "select_world",
+          "w": 414
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 105,
+          "disabled": false,
+          "x": 52,
+          "h": 56,
+          "command": "main_menu",
+          "w": 414
+        }
+      ],
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "motif": "waveform",
+      "screen": "TRACK_SELECT",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "track": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "qa",
+      "focus": 1,
+      "buttons": [
+        {
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "y": 167,
+          "disabled": false,
+          "x": 52,
+          "h": 56,
+          "command": "start_race",
+          "w": 414
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 105,
+          "disabled": false,
+          "x": 52,
+          "h": 56,
+          "command": "change_world",
+          "w": 414
+        }
+      ],
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "motif": "waveform",
+      "screen": "TRACK_SELECT",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "DIFFICULTY": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "qa",
+      "focus": 3,
+      "buttons": [
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 484,
+          "disabled": false,
+          "x": 52,
+          "h": 96,
+          "command": "difficulty:warm_up",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 484,
+          "disabled": false,
+          "x": 290,
+          "h": 96,
+          "command": "difficulty:opening_act",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "24344dff",
+              "24344dff"
+            ]
+          },
+          "y": 484,
+          "disabled": false,
+          "x": 528,
+          "h": 96,
+          "command": "difficulty:headliner",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 484,
+          "disabled": false,
+          "x": 766,
+          "h": 96,
+          "command": "difficulty:encore",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 484,
+          "disabled": false,
+          "x": 1004,
+          "h": 96,
+          "command": "difficulty:legendary_set",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "y": 112,
+          "disabled": false,
+          "x": 850,
+          "h": 56,
+          "command": "launch_race",
+          "w": 378
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 112,
+          "disabled": false,
+          "x": 272,
+          "h": 56,
+          "command": "assists",
+          "w": 300
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 112,
+          "disabled": false,
+          "x": 52,
+          "h": 56,
+          "command": "setup_back",
+          "w": 198
+        }
+      ],
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "motif": "waveform",
+      "screen": "DIFFICULTY",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "HUD": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "qa",
+      "focus": 0,
+      "buttons": {},
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "motif": "waveform",
+      "race": {
+        "racers": 12,
+        "difficulty": "warm_up",
+        "laps": 3
+      },
+      "screen": "HUD",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "PAUSE": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "qa",
+      "focus": 1,
+      "buttons": [
+        {
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "y": 488,
+          "disabled": false,
+          "x": 70,
+          "h": 56,
+          "command": "resume",
+          "w": 440
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 424,
+          "disabled": false,
+          "x": 70,
+          "h": 56,
+          "command": "pause_settings",
+          "w": 440
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 360,
+          "disabled": false,
+          "x": 70,
+          "h": 56,
+          "command": "retry",
+          "w": 440
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 296,
+          "disabled": false,
+          "x": 70,
+          "h": 56,
+          "command": "track_select",
+          "w": 440
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 232,
+          "disabled": false,
+          "x": 70,
+          "h": 56,
+          "command": "help",
+          "w": 440
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 168,
+          "disabled": false,
+          "x": 70,
+          "h": 56,
+          "command": "main_menu",
+          "w": 440
+        }
+      ],
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "motif": "waveform",
+      "screen": "PAUSE",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "HELP": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "qa",
+      "focus": 1,
+      "buttons": [
+        {
+          "y": 112,
+          "disabled": false,
+          "x": 1116,
+          "h": 54,
+          "command": "help_back",
+          "w": 120
+        }
+      ],
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "motif": "waveform",
+      "screen": "HELP",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "SETTINGS": {
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "default",
+      "focus": 7,
+      "buttons": [
+        {
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "24344dff",
+              "24344dff"
+            ]
+          },
+          "y": 515,
+          "disabled": false,
+          "x": 52,
+          "h": 62,
+          "command": "category:1",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 445,
+          "disabled": false,
+          "x": 52,
+          "h": 62,
+          "command": "category:2",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 375,
+          "disabled": false,
+          "x": 52,
+          "h": 62,
+          "command": "category:3",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 305,
+          "disabled": false,
+          "x": 52,
+          "h": 62,
+          "command": "category:4",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 235,
+          "disabled": false,
+          "x": 52,
+          "h": 62,
+          "command": "category:5",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 165,
+          "disabled": false,
+          "x": 52,
+          "h": 62,
+          "command": "category:6",
+          "w": 224
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 464,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.master",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 412,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.music",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 360,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.sfx",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 308,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.ambience",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 256,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.ui",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 204,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.menu_music",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 152,
+          "disabled": false,
+          "x": 296,
+          "h": 50,
+          "command": "audio.dynamic_music",
+          "w": 532
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 99,
+          "disabled": false,
+          "x": 316,
+          "h": 40,
+          "command": "reset_category",
+          "w": 360
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 380,
+          "disabled": false,
+          "x": 870,
+          "h": 44,
+          "command": "preset:1",
+          "w": 108
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 380,
+          "disabled": false,
+          "x": 985,
+          "h": 44,
+          "command": "preset:2",
+          "w": 108
+        },
+        {
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "24344dff",
+              "24344dff"
+            ]
+          },
+          "y": 380,
+          "disabled": false,
+          "x": 1100,
+          "h": 44,
+          "command": "preset:3",
+          "w": 108
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 607,
+          "disabled": false,
+          "x": 1043,
+          "h": 44,
+          "command": "reset_all",
+          "w": 185
+        },
+        {
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "y": 99,
+          "disabled": false,
+          "x": 52,
+          "h": 56,
+          "command": "settings_exit",
+          "w": 224
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "motif": "waveform",
+      "screen": "SETTINGS",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "RESULTS": {
+      "motif": "waveform",
+      "accent": [
+        0.15,
+        1,
+        0.5,
+        1
+      ],
+      "id": "qa",
+      "focus": 1,
+      "buttons": [
+        {
+          "y": 100,
+          "x": 52,
+          "command": "retry",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "w": 186,
+          "h": 48
+        },
+        {
+          "y": 100,
+          "x": 250,
+          "command": "results_difficulty",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "h": 48
+        },
+        {
+          "y": 100,
+          "x": 448,
+          "command": "results_tracks",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "h": 48
+        },
+        {
+          "y": 100,
+          "x": 646,
+          "command": "next_track",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "h": 48
+        },
+        {
+          "y": 100,
+          "x": 844,
+          "command": "results_next",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "h": 48
+        },
+        {
+          "y": 100,
+          "x": 1042,
+          "command": "main_menu",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 186,
+          "h": 48
+        }
+      ],
+      "background": [
+        0.025,
+        0.1,
+        0.06,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "screen": "RESULTS",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    },
+    "MAIN_MENU": {
+      "motif": "waveform",
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "id": "default",
+      "focus": 1,
+      "buttons": [
+        {
+          "y": 360,
+          "x": 640,
+          "command": "play",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ]
+          },
+          "w": 418,
+          "h": 56
+        },
+        {
+          "y": 360,
+          "x": 640,
+          "command": "coop_lobby",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "h": 56
+        },
+        {
+          "y": 360,
+          "x": 640,
+          "command": "settings",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "h": 56
+        },
+        {
+          "y": 360,
+          "x": 640,
+          "command": "credits",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "h": 56
+        },
+        {
+          "y": 360,
+          "x": 640,
+          "command": "quit",
+          "disabled": false,
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ]
+          },
+          "w": 418,
+          "h": 56
+        }
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "screen": "MAIN_MENU",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ]
+    }
+  },
+  "invalid": {
+    "world": {
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "disabled": false,
+          "command": "select_world",
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "w": 414,
+          "h": 56,
+          "y": 167,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "main_menu",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 414,
+          "h": 56,
+          "y": 105,
+          "x": 52
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "TRACK_SELECT",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 1
+    },
+    "track": {
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "disabled": false,
+          "command": "start_race",
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "w": 414,
+          "h": 56,
+          "y": 167,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "change_world",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 414,
+          "h": 56,
+          "y": 105,
+          "x": 52
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "TRACK_SELECT",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 1
+    },
+    "DIFFICULTY": {
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "disabled": false,
+          "command": "difficulty:warm_up",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 96,
+          "y": 484,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "difficulty:opening_act",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 96,
+          "y": 484,
+          "x": 290
+        },
+        {
+          "disabled": false,
+          "command": "difficulty:headliner",
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 96,
+          "y": 484,
+          "x": 528
+        },
+        {
+          "disabled": false,
+          "command": "difficulty:encore",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 96,
+          "y": 484,
+          "x": 766
+        },
+        {
+          "disabled": false,
+          "command": "difficulty:legendary_set",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 96,
+          "y": 484,
+          "x": 1004
+        },
+        {
+          "disabled": false,
+          "command": "launch_race",
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "w": 378,
+          "h": 56,
+          "y": 112,
+          "x": 850
+        },
+        {
+          "disabled": false,
+          "command": "assists",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 300,
+          "h": 56,
+          "y": 112,
+          "x": 272
+        },
+        {
+          "disabled": false,
+          "command": "setup_back",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 198,
+          "h": 56,
+          "y": 112,
+          "x": 52
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "DIFFICULTY",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 3
+    },
+    "HUD": {
+      "race": {
+        "difficulty": "warm_up",
+        "racers": 12,
+        "laps": 3
+      },
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": {},
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "HUD",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 0
+    },
+    "PAUSE": {
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "disabled": false,
+          "command": "resume",
+          "palette": {
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ],
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "bar": "0c1222ff"
+          },
+          "w": 440,
+          "h": 56,
+          "y": 488,
+          "x": 70
+        },
+        {
+          "disabled": false,
+          "command": "pause_settings",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 440,
+          "h": 56,
+          "y": 424,
+          "x": 70
+        },
+        {
+          "disabled": false,
+          "command": "retry",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 440,
+          "h": 56,
+          "y": 360,
+          "x": 70
+        },
+        {
+          "disabled": false,
+          "command": "track_select",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 440,
+          "h": 56,
+          "y": 296,
+          "x": 70
+        },
+        {
+          "disabled": false,
+          "command": "help",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 440,
+          "h": 56,
+          "y": 232,
+          "x": 70
+        },
+        {
+          "disabled": false,
+          "command": "main_menu",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 440,
+          "h": 56,
+          "y": 168,
+          "x": 70
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "PAUSE",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 1
+    },
+    "HELP": {
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "disabled": false,
+          "command": "help_back",
+          "w": 120,
+          "h": 54,
+          "y": 112,
+          "x": 1116
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "HELP",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 1
+    },
+    "SETTINGS": {
+      "id": "default",
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "disabled": false,
+          "command": "category:1",
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 62,
+          "y": 515,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "category:2",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 62,
+          "y": 445,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "category:3",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 62,
+          "y": 375,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "category:4",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 62,
+          "y": 305,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "category:5",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 62,
+          "y": 235,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "category:6",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 62,
+          "y": 165,
+          "x": 52
+        },
+        {
+          "disabled": false,
+          "command": "audio.master",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 464,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "audio.music",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 412,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "audio.sfx",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 360,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "audio.ambience",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 308,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "audio.ui",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 256,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "audio.menu_music",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 204,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "audio.dynamic_music",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 532,
+          "h": 50,
+          "y": 152,
+          "x": 296
+        },
+        {
+          "disabled": false,
+          "command": "reset_category",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 360,
+          "h": 40,
+          "y": 99,
+          "x": 316
+        },
+        {
+          "disabled": false,
+          "command": "preset:1",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 108,
+          "h": 44,
+          "y": 380,
+          "x": 870
+        },
+        {
+          "disabled": false,
+          "command": "preset:2",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 108,
+          "h": 44,
+          "y": 380,
+          "x": 985
+        },
+        {
+          "disabled": false,
+          "command": "preset:3",
+          "palette": {
+            "label": [
+              "f5f7ffff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "24344dff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 108,
+          "h": 44,
+          "y": 380,
+          "x": 1100
+        },
+        {
+          "disabled": false,
+          "command": "reset_all",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 185,
+          "h": 44,
+          "y": 607,
+          "x": 1043
+        },
+        {
+          "disabled": false,
+          "command": "settings_exit",
+          "palette": {
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ],
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "bar": "ffd166ff"
+          },
+          "w": 224,
+          "h": 56,
+          "y": 99,
+          "x": 52
+        }
+      ],
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "screen": "SETTINGS",
+      "motif": "waveform",
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "focus": 7
+    },
+    "RESULTS": {
+      "focus": 1,
+      "screen": "RESULTS",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "x": 52,
+          "h": 48,
+          "command": "retry",
+          "disabled": false,
+          "w": 186,
+          "palette": {
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ]
+          },
+          "y": 100
+        },
+        {
+          "x": 250,
+          "h": 48,
+          "command": "results_difficulty",
+          "disabled": false,
+          "w": 186,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 100
+        },
+        {
+          "x": 448,
+          "h": 48,
+          "command": "results_tracks",
+          "disabled": false,
+          "w": 186,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 100
+        },
+        {
+          "x": 646,
+          "h": 48,
+          "command": "next_track",
+          "disabled": false,
+          "w": 186,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 100
+        },
+        {
+          "x": 844,
+          "h": 48,
+          "command": "results_next",
+          "disabled": false,
+          "w": 186,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 100
+        },
+        {
+          "x": 1042,
+          "h": 48,
+          "command": "main_menu",
+          "disabled": false,
+          "w": 186,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 100
+        }
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "motif": "waveform",
+      "id": "default",
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ]
+    },
+    "MAIN_MENU": {
+      "focus": 1,
+      "screen": "MAIN_MENU",
+      "primary": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "buttons": [
+        {
+          "x": 640,
+          "h": 56,
+          "command": "play",
+          "disabled": false,
+          "w": 418,
+          "palette": {
+            "bar": "0c1222ff",
+            "box": [
+              "5de4ffff",
+              "5de4ffff"
+            ],
+            "label": [
+              "0c1222ff",
+              "0c1222ff"
+            ]
+          },
+          "y": 360
+        },
+        {
+          "x": 640,
+          "h": 56,
+          "command": "coop_lobby",
+          "disabled": false,
+          "w": 418,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 360
+        },
+        {
+          "x": 640,
+          "h": 56,
+          "command": "settings",
+          "disabled": false,
+          "w": 418,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 360
+        },
+        {
+          "x": 640,
+          "h": 56,
+          "command": "credits",
+          "disabled": false,
+          "w": 418,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 360
+        },
+        {
+          "x": 640,
+          "h": 56,
+          "command": "quit",
+          "disabled": false,
+          "w": 418,
+          "palette": {
+            "bar": "ffd166ff",
+            "box": [
+              "18243aff",
+              "24344dff"
+            ],
+            "label": [
+              "b8c6ddff",
+              "f5f7ffff"
+            ]
+          },
+          "y": 360
+        }
+      ],
+      "warning": [
+        1,
+        0.54509803921569,
+        0.56862745098039,
+        1
+      ],
+      "background": [
+        0.047058823529412,
+        0.070588235294118,
+        0.13333333333333,
+        1
+      ],
+      "motif": "waveform",
+      "id": "default",
+      "accent": [
+        0.36470588235294,
+        0.89411764705882,
+        1,
+        1
+      ],
+      "focus_color": [
+        1,
+        0.81960784313725,
+        0.4,
+        1
+      ]
+    }
+  }
+}

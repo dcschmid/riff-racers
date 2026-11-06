@@ -1,0 +1,30 @@
+images { image: "/assets/processed/ui/drivers/imani_reed.png" }
+images { image: "/assets/processed/ui/drivers/imani_reed_head.png" }
+images { image: "/assets/processed/ui/drivers/jax_monroe.png" }
+images { image: "/assets/processed/ui/drivers/jax_monroe_head.png" }
+images { image: "/assets/processed/ui/drivers/kira_pulse.png" }
+images { image: "/assets/processed/ui/drivers/kira_pulse_head.png" }
+images { image: "/assets/processed/ui/drivers/leo_cruz.png" }
+images { image: "/assets/processed/ui/drivers/leo_cruz_head.png" }
+images { image: "/assets/processed/ui/drivers/luca_moretti.png" }
+images { image: "/assets/processed/ui/drivers/luca_moretti_head.png" }
+images { image: "/assets/processed/ui/drivers/mika_blaze.png" }
+images { image: "/assets/processed/ui/drivers/mika_blaze_head.png" }
+images { image: "/assets/processed/ui/drivers/nia_solara.png" }
+images { image: "/assets/processed/ui/drivers/nia_solara_head.png" }
+images { image: "/assets/processed/ui/drivers/rhythm_kaur.png" }
+images { image: "/assets/processed/ui/drivers/rhythm_kaur_head.png" }
+images { image: "/assets/processed/ui/drivers/sage_chen.png" }
+images { image: "/assets/processed/ui/drivers/sage_chen_head.png" }
+images { image: "/assets/processed/ui/drivers/tex_rivers.png" }
+images { image: "/assets/processed/ui/drivers/tex_rivers_head.png" }
+images { image: "/assets/processed/ui/drivers/valen_koa.png" }
+images { image: "/assets/processed/ui/drivers/valen_koa_head.png" }
+images { image: "/assets/processed/ui/drivers/zoe_volt.png" }
+images { image: "/assets/processed/ui/drivers/zoe_volt_head.png" }
+images { image: "/assets/processed/ui/career-trophy.png" }
+images { image: "/assets/processed/ui/metal-career-banner.png" }
+margin: 2
+images { image: "/assets/processed/presentation/jax_monroe_live.png" }
+images { image: "/assets/processed/presentation/jax_monroe_live_head.png" }
+extrude_borders: 2

@@ -47,7 +47,7 @@ def journey(run,size,out):
     entries=credits_parse.content(menu_probe.ROOT)["third_party"]
     run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(.7)
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-    for _ in range(3):press(run,'Down')
+    menu_probe.main_focus(run,'credits',lambda name:press(run,name))
     press(run,'Return');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/6')
     for i in range(1,7):
         if i>1:press(run,'Right');run.wait('SHELL_CREDITS %d/6'%i)
@@ -91,10 +91,10 @@ def journey(run,size,out):
     run.wait('SHELL_CREDITS 1/6')
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
     for _ in range(2):
-        for _ in range(3):press(run,'Down')
+        menu_probe.main_focus(run,'credits',lambda name:press(run,name))
         press(run,'Return');run.wait('SHELL_STATE CREDITS');press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
     # Actual Settings controls, then Credits entered from its Settings parent.
-    for _ in range(2):press(run,'Down')
+    menu_probe.main_focus(run,'settings',lambda name:press(run,name))
     press(run,'Return');run.wait('SHELL_STATE SETTINGS')
     for category in ('controls','graphics','gameplay','accessibility'):
         press(run,'Tab');run.wait('SHELL_SETTINGS '+category)

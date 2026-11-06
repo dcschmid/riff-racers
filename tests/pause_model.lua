@@ -11,9 +11,9 @@ local function check(ok,message) count=count+1;assert(ok,message) end
 -- Item order is the user-facing contract: only the three destructive items ask first.
 local order={}
 for i,item in ipairs(model.ITEMS) do order[i]=item.command end
-check(table.concat(order,",")=="resume,retry,track_select,help,pause_settings,main_menu","pause item order")
-check(model.INDEX.resume==1 and model.INDEX.retry==2 and model.INDEX.track_select==3 and model.INDEX.help==4
-    and model.INDEX.pause_settings==5 and model.INDEX.main_menu==6,"pause item indexes")
+check(table.concat(order,",")=="resume,pause_settings,retry,track_select,help,main_menu","pause item order")
+check(model.INDEX.resume==1 and model.INDEX.retry==3 and model.INDEX.track_select==4 and model.INDEX.help==5
+    and model.INDEX.pause_settings==2 and model.INDEX.main_menu==6,"pause item indexes")
 for _,item in ipairs(model.ITEMS) do
     local asks=item.command=="retry" or item.command=="track_select" or item.command=="main_menu"
     check((item.confirm==true)==asks,item.command.." confirmation flag")

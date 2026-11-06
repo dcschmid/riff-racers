@@ -1,0 +1,33 @@
+INFO:ENGINE: Defold Engine 1.14.0 (a81dbb0)
+DEBUG:SCRIPT: SHELL_SAVE_PATH <isolated-qa-profile>/ui-audit-57579-results
+DEBUG:SCRIPT: SHELL_SETTINGS 1 false
+DEBUG:SCRIPT: SHELL_PROFILE fans=0 difficulty=headliner version=4
+DEBUG:SCRIPT: SHELL_CAMPAIGN_PROFILE iron_chorus=unlocked:-:- razorline_riot=locked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open
+DEBUG:SCRIPT: SHELL_ASSISTS auto_recovery=true track_guidance=true
+DEBUG:SCRIPT: SHELL_CAMPAIGN track=iron_chorus position=1 trophy=gold improved=true unlocked=razorline_riot world_complete=false world_perfect=false
+DEBUG:SCRIPT: SHELL_CAMPAIGN_PROFILE_AFTER iron_chorus=completed:1:gold razorline_riot=unlocked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 151
+DEBUG:SCRIPT: SHELL_RESULT_PAGE results
+DEBUG:SCRIPT: SHELL_REVEAL done skipped=false
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=1 focus=1
+DEBUG:SCRIPT: SHELL_INPUT RESULTS hash: [start]
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 67
+DEBUG:SCRIPT: SHELL_RESULT_PAGE performance
+DEBUG:SCRIPT: SHELL_RELEASE RESULTS hash: [start]
+DEBUG:SCRIPT: SHELL_REVEAL done skipped=false
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=1 focus=1
+DEBUG:SCRIPT: SHELL_INPUT RESULTS hash: [start]
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 48
+DEBUG:SCRIPT: SHELL_RESULT_PAGE next
+DEBUG:SCRIPT: SHELL_RELEASE RESULTS hash: [start]
+DEBUG:SCRIPT: SHELL_REVEAL done skipped=false
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=4 focus=1

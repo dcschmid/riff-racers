@@ -72,15 +72,18 @@ def key(name):
         time.sleep(.02)
     else:raise RuntimeError('No fixture key release acknowledgement '+name)
     time.sleep(.3)
-def trace():
+def trace(ready=None):
     start=run.log.stat().st_size;deadline=time.monotonic()+20
+    latest=None
     while time.monotonic()<deadline:
         text=run.log.read_text()
         assert 'ERROR:SCRIPT:' not in text,text[-2200:]
         lines=[line for line in text[start:].splitlines() if 'COOP_TRACE' in line]
-        if lines:return dict(re.findall(r'(\w+)=([^ ]+)',lines[-1]))
+        if lines:
+            latest=dict(re.findall(r'(\w+)=([^ ]+)',lines[-1]))
+            if ready is None or ready(latest):return latest
         time.sleep(.05)
-    raise RuntimeError('No fresh telemetry')
+    raise RuntimeError('No matching fresh telemetry: '+str(latest))
 def boot(label,profile,extra=()):
     global run
     run=fixture.Run(label,profile,('--config=racing.coop_probe=1','--config=racing.input_debug=1',*extra));fixture.run=run
@@ -89,7 +92,7 @@ def boot(label,profile,extra=()):
     else:run.wait('SHELL_STATE TITLE')
     tap('Return');run.wait('SHELL_STATE MAIN_MENU')
 def lobby():
-    tap('Down');tap('Return');run.wait('SHELL_STATE COOP_LOBBY')
+    fixture.main_focus(run,'coop_lobby',tap);tap('Return');run.wait('SHELL_STATE COOP_LOBBY')
 def select(tour=False):
     run.wait('SHELL_STATE COOP_SELECT')
     if tour:tap('Down')
@@ -97,7 +100,7 @@ def select(tour=False):
     if not tour:
         run.wait('SHELL_STATE TRACK_SELECT');tap('Return');tap('Return')
     run.wait('SHELL_STATE DIFFICULTY')
-    for _ in range(3):tap('Down')
+    tap('Down')
     tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE racing',30)
 def finish():
     key('F8');run.wait('COOP_FIXTURE_ALL_FINISHED');run.wait('SHELL_RESULTS_FINAL',30)
@@ -117,9 +120,14 @@ try:
     pad=Gamepad();pads.append(pad);time.sleep(1);button(pad);tap('Return')
     select(tour=True)
     first=trace();assert first['mode']=='coop' and first['p1']=='keyboard'
-    fixture.key('w',1);a=trace();fixture.key('w',0)
+    # The first sampled input frame can precede acceleration; wait for actual movement, not wall time.
+    fixture.key('w',1)
+    try:a=trace(lambda t:float(t['speed1'])>2)
+    finally:fixture.key('w',0)
     assert float(a['throttle1'])==1 and float(a['throttle2'])==0 and float(a['speed1'])>2,a
-    pad.event(3,5,0);a=trace();pad.event(3,5,-32768)
+    pad.event(3,5,0)
+    try:a=trace(lambda t:float(t['speed2'])>2)
+    finally:pad.event(3,5,-32768)
     assert float(a['throttle1'])==0 and .2<float(a['throttle2'])<.8 and float(a['speed2'])>2,a
     pad.event(3,0,16384);a=trace();pad.event(3,0,0)
     assert -.8<float(a['steer2'])<-.2 and float(a['steer1'])==0,a
@@ -130,7 +138,7 @@ try:
     assert before['time']==after['time'],'Global race timer continued paused'
     assert 'SHELL_FOCUS PAUSE 2' not in run.log.read_text(),'Other player navigated owned pause menu'
     # The owner opens Settings from Pause (D-pad down x4, A); the non-owner keyboard cannot move inside it either.
-    pause_row(pad,5)
+    pause_row(pad,2)
     button(pad);run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE')
     tap('Down');time.sleep(.3)
     assert 'SHELL_FOCUS SETTINGS 2' not in run.log.read_text(),'Other player navigated the owned settings screen'
@@ -139,6 +147,10 @@ try:
     old=trace();pad.close();run.wait('SHELL_STATE RECONNECT');before=trace();after=trace()
     assert before['time']==after['time'] and before['p1']==old['p1'],'disconnect changed progress or other ownership'
     fixture.shot('coop-reconnect')
+    tap('Escape');run.wait('SHELL_RECONNECT_DIALOG true');fixture.shot('coop-reconnect-keep-default')
+    held=trace();tap('Return');run.wait('SHELL_RECONNECT_DIALOG false');kept=trace()
+    assert kept['time']==held['time'] and kept['p1']==old['p1'], 'Default reconnect exit confirmation did not keep the race'
+    tap('Escape');run.wait('SHELL_RECONNECT_DIALOG true');tap('Right');tap('Escape');run.wait('SHELL_RECONNECT_DIALOG false')
     pad=Gamepad();pads.append(pad);time.sleep(1);button(pad);button(pad);run.wait('SHELL_STATE RACE')
     resumed=trace();assert resumed['p1']==old['p1'] and float(resumed['time'])>float(after['time'])
     key('F7');run.wait('viewport=0,325,980,325');fixture.shot('coop-resized')
@@ -165,15 +177,21 @@ try:
     assert .2<float(t['throttle1'])<.8 and float(t['throttle2'])==0 and .2<float(t['steer2'])<.8,t
     button(a,315,'pad_start');run.wait('SHELL_STATE PAUSE');button(a,315,'pad_start');run.wait('SHELL_STATE RACE')
     finish();tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
-    # Solo after co-op uses one assigned controller and one world pass.
-    button(b);run.wait('SHELL_STATE TRACK_SELECT');button(b);button(b);run.wait('SHELL_STATE DIFFICULTY')
-    for _ in range(3):tap('Down')
+    # Solo after co-op uses one assigned controller and the direct Track entry.
+    button(b);run.wait('SHELL_STATE TRACK_SELECT');button(b);run.wait('SHELL_STATE DIFFICULTY')
+    tap('Down')
     solo_start=run.log.stat().st_size
     button(b);run.wait('SHELL_STATE RACE_INTRO');button(b);run.wait('SHELL_RACE_PHASE racing',30)
     t=trace();assert t['mode']=='solo' and t['p2']=='nil',t
-    b.event(3,5,0);t=trace();b.event(3,5,-32768);assert float(t['throttle1'])>.2 and float(t['speed1'])>2,t
+    b.event(3,5,0)
+    try:t=trace(lambda t:float(t['speed1'])>2)
+    finally:b.event(3,5,-32768)
+    assert float(t['throttle1'])>.2 and float(t['speed1'])>2,t
     solo_render=run.log.read_text()[solo_start:]
     assert 'RIFF_RENDER mode=SOLO camera=1' in solo_render and 'camera=2' not in solo_render,'Solo rendered two views'
+    # Leaving a live race after a lost input requires a deliberate YES, including in Solo.
+    b.close();run.wait('SHELL_STATE RECONNECT');tap('Escape');run.wait('SHELL_RECONNECT_DIALOG true')
+    fixture.shot('reconnect-deliberate-exit');tap('Right');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
     print('CO-OP NATIVE PASS: keyboard+pad, two pads, reverse joins, analog/deadzone, hot-plug, pause ownership, reconnect, resize, fullscreen startup, five-track tour, restart/progression, results and Solo controller regression')
 finally:
     close()

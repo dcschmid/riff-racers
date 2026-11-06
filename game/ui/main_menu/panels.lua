@@ -1,56 +1,44 @@
--- Native focusable buttons retain the shared command/hit API; only their presentation changes.
+-- Core buttons share the same native hit/focus contract as Race Setup.
 local view=require "game.ui.common.view"
+local buttons=require "game.ui.common.buttons"
+local core=require "game.ui.common.tokens"
 local glow=require "game.ui.common.glow"
 local motion=require "game.ui.common.motion"
 local hud=require "game.ui.title.hud"
-local surface=require "game.ui.main_menu.surface"
 local layout=require "game.ui.main_menu.layout"
 local M={}
-local ITEMS={{"SOLO","play"},{"CO-OP","coop_lobby"},{"SETTINGS","settings"},{"CREDITS","credits"},{"QUIT","quit"}}
-local WHITE={1,1,1,1}
+local ITEMS={{"QUICK RACE","play"},{"WORLD CHAMPIONSHIP","championship"},{"MY RACING CAREER","career"},
+    {"CO-OP","coop_lobby"},{"SETTINGS","settings"},{"CREDITS","credits"},{"QUIT","quit"}}
 function M.build(self,state)
-    surface.ensure();self.rows={};self.animated=true
+    self.rows={};self.animated=true
     local l=self.layout
-    for i,item in ipairs(ITEMS) do
+    local items={};for i,item in ipairs(ITEMS) do items[i]=item end
+    for _,w in ipairs(require("game.core.championship.worlds").available()) do
+        local r=state.settings.championships.active[w.world_id]
+        if r and not r.completed then table.insert(items,2,{"CONTINUE CHAMPIONSHIP","champ_resume:"..w.world_id});break end
+    end
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        local commands={};for _,item in ipairs(items) do commands[#commands+1]=item[2] end
+        print("SHELL_MAIN_ACTIONS "..table.concat(commands,"|"))
+    end
+    for i,item in ipairs(items) do
         local g=view.group(self);self.into=g
-        local row={group=g,k=i==self.focus and 1 or 0}
-        row.glow=glow.node(self,"glow",640+l.panel_w/2,360,l.panel_w*1.15,100,{.05,.6,1,0},true)
-        local b=view.button(self,640,360,l.panel_w,item[1],item[2],{h=layout.PANEL_H,size=32,pad=36,marker=false,nudge=false,
-            palette={box={WHITE,WHITE},label={hud.pale,WHITE},bar=hud.cyan}})
-        surface.apply(b.box,"idle");row.button=b
-        row.active=view.box(self,640+l.panel_w/2,360,l.panel_w,layout.PANEL_H,WHITE);surface.apply(row.active,"active")
-        gui.move_above(b.label,row.active)
-        row.arrow=view.text(self,662,360,">",26,hud.cyan,true)
-        gui.set_font(row.arrow,"display");gui.set_scale(row.arrow,vmath.vector3(26/56,26/56,1))
-        row.sweep=glow.node(self,"beam",640+l.panel_w*.6,360,28,layout.PANEL_H-8,{.05,.85,1,0},true)
-        gui.set_rotation(row.sweep,vmath.vector3(0,0,-23));gui.move_below(row.sweep,b.label)
-        row.slash=view.box(self,640+l.panel_w+9,360,3,30,{1,.06,.65,0});gui.set_rotation(row.slash,vmath.vector3(0,0,-28))
+        local row={group=g}
+        row.glow=glow.node(self,"glow",640+l.panel_w/2,360,l.panel_w*1.1,80,{.36,.89,1,0},true)
+        row.button=buttons.build(self,640,360,l.panel_w,item[1],item[2],
+            {h=layout.PANEL_H,size=24,pad=24,primary=i==1})
         self.rows[i]=row
     end
     self.into=nil
 end
 function M.update(self,dt,leave)
+    view.animate_buttons(self,dt,core.motion.focus)
     local l,T=self.layout,self.time
     for i,row in ipairs(self.rows) do
-        row.k=motion.damp(row.k,i==self.focus and 1 or 0,dt or 0,.055)
-        local k=row.k
-        -- A newly focused row is visible immediately, even during the entrance stagger.
-        local enter=math.max(motion.seg(T,.20+(i-1)*.045,.47+(i-1)*.045,motion.outcubic),i==self.focus and .9 or 0)
-        hud.place(row.group,l.left-12*(1-enter)+8*k-18*leave,l.first_y-(i-1)*layout.STEP)
+        local enter=math.max(motion.seg(T,.12+(i-1)*.035,.34+(i-1)*.035,motion.outcubic),i==self.focus and .9 or 0)
+        hud.place(row.group,l.left-12*(1-enter)-18*leave,l.first_y-(i-1)*layout.STEP)
         hud.tint(row.group,{1,1,1},enter*(1-leave))
-        gui.set_enabled(row.button.bar,false)
-        hud.tint(row.button.box,{1,1,1},1)
-        hud.tint(row.active,{1,1,1},k)
-        hud.tint(row.button.label,{motion.lerp(.79,1,k),motion.lerp(.84,1,k),1},1)
-        gui.set_scale(row.button.label,vmath.vector3((32+.7*k)/56,(32+.7*k)/56,1))
-        hud.place(row.button.label,676+10*k,360)
-        hud.tint(row.arrow,hud.cyan,k)
-        local flash=self.carry.leave_at and i==self.focus and motion.seg(T-self.carry.leave_at,0,.055)*(1-leave) or 0
-        hud.tint(row.glow,i==self.focus and hud.cyan or hud.pink,(.10+.025*motion.pulse(T,.24)+flash*.14)*k)
-        hud.tint(row.slash,hud.pink,.8*k)
-        local cycle=(T*.12+i*.17)%1
-        hud.place(row.sweep,658+cycle*(l.panel_w-38),360)
-        hud.tint(row.sweep,hud.cyan,.08*k*math.sin(cycle*math.pi)^2)
+        hud.tint(row.glow,core.action.primary,.07*row.button.k)
     end
 end
 return M

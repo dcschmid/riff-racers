@@ -1,0 +1,1704 @@
+
+=== first-two ===
+ERROR:ENGINE: Unable to create engine web-server (-1)
+INFO:DLIB: Log server started on port 36625
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.0 (a81dbb0)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:43907/rmt)
+INFO:GRAPHICS: Vulkan device selected: NVIDIA GeForce RTX 5070 Laptop GPU
+INFO:GRAPHICS: Device: Vulkan 1.4.351  NVIDIA GeForce RTX 5070 Laptop GPU
+INFO:GRAPHICS: Device ID: 0x2d58  Type: discrete_gpu
+INFO:GRAPHICS: Vendor: NVIDIA (0x10de) driver version: 0x99d38200
+INFO:GRAPHICS: Device extensions (291):
+INFO:GRAPHICS:   VK_KHR_16bit_storage (spec version 1)
+INFO:GRAPHICS:   VK_KHR_8bit_storage (spec version 1)
+INFO:GRAPHICS:   VK_KHR_acceleration_structure (spec version 13)
+INFO:GRAPHICS:   VK_KHR_bind_memory2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_buffer_device_address (spec version 1)
+INFO:GRAPHICS:   VK_KHR_calibrated_timestamps (spec version 1)
+INFO:GRAPHICS:   VK_KHR_compute_shader_derivatives (spec version 1)
+INFO:GRAPHICS:   VK_KHR_cooperative_matrix (spec version 2)
+INFO:GRAPHICS:   VK_KHR_copy_commands2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_copy_memory_indirect (spec version 1)
+INFO:GRAPHICS:   VK_KHR_create_renderpass2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dedicated_allocation (spec version 3)
+INFO:GRAPHICS:   VK_KHR_deferred_host_operations (spec version 4)
+INFO:GRAPHICS:   VK_KHR_depth_clamp_zero_one (spec version 1)
+INFO:GRAPHICS:   VK_KHR_depth_stencil_resolve (spec version 1)
+INFO:GRAPHICS:   VK_KHR_descriptor_update_template (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_address_commands (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_fault (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_group (spec version 4)
+INFO:GRAPHICS:   VK_KHR_draw_indirect_count (spec version 1)
+INFO:GRAPHICS:   VK_KHR_driver_properties (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dynamic_rendering (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dynamic_rendering_local_read (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_fence (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_fence_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_memory (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_memory_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_semaphore (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_semaphore_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_format_feature_flags2 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_fragment_shader_barycentric (spec version 1)
+INFO:GRAPHICS:   VK_KHR_fragment_shading_rate (spec version 2)
+INFO:GRAPHICS:   VK_KHR_get_memory_requirements2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_global_priority (spec version 1)
+INFO:GRAPHICS:   VK_KHR_image_format_list (spec version 1)
+INFO:GRAPHICS:   VK_KHR_imageless_framebuffer (spec version 1)
+INFO:GRAPHICS:   VK_KHR_incremental_present (spec version 2)
+INFO:GRAPHICS:   VK_KHR_index_type_uint8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_internally_synchronized_queues (spec version 1)
+INFO:GRAPHICS:   VK_KHR_line_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_KHR_load_store_op_none (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance1 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_maintenance10 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance11 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance3 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance4 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_maintenance5 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance6 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance7 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance9 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_map_memory2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_multiview (spec version 1)
+INFO:GRAPHICS:   VK_KHR_opacity_micromap (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_binary (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_executable_properties (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_library (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_id (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_id2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_mode_fifo_latest_ready (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_wait (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_wait2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_push_descriptor (spec version 2)
+INFO:GRAPHICS:   VK_KHR_ray_query (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_pipeline (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_position_fetch (spec version 1)
+INFO:GRAPHICS:   VK_KHR_relaxed_block_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_robustness2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_sampler_mirror_clamp_to_edge (spec version 3)
+INFO:GRAPHICS:   VK_KHR_sampler_ycbcr_conversion (spec version 14)
+INFO:GRAPHICS:   VK_KHR_separate_depth_stencil_layouts (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_abort (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_atomic_int64 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_bfloat16 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_clock (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_constant_data (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_draw_parameters (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_expect_assume (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_float16_int8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_float_controls (spec version 4)
+INFO:GRAPHICS:   VK_KHR_shader_float_controls2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_fma (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_integer_dot_product (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_maximal_reconvergence (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_non_semantic_info (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_quad_control (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_relaxed_extended_instruction (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_extended_types (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_rotate (spec version 2)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_uniform_control_flow (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_terminate_invocation (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_untyped_pointers (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shared_presentable_image (spec version 1)
+INFO:GRAPHICS:   VK_KHR_spirv_1_4 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_storage_buffer_storage_class (spec version 1)
+INFO:GRAPHICS:   VK_KHR_swapchain (spec version 70)
+INFO:GRAPHICS:   VK_KHR_swapchain_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_swapchain_mutable_format (spec version 1)
+INFO:GRAPHICS:   VK_KHR_synchronization2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_timeline_semaphore (spec version 2)
+INFO:GRAPHICS:   VK_KHR_unified_image_layouts (spec version 1)
+INFO:GRAPHICS:   VK_KHR_uniform_buffer_standard_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_variable_pointers (spec version 1)
+INFO:GRAPHICS:   VK_KHR_vertex_attribute_divisor (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_decode_av1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_decode_h264 (spec version 9)
+INFO:GRAPHICS:   VK_KHR_video_decode_h265 (spec version 8)
+INFO:GRAPHICS:   VK_KHR_video_decode_queue (spec version 8)
+INFO:GRAPHICS:   VK_KHR_video_decode_vp9 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_av1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_h264 (spec version 14)
+INFO:GRAPHICS:   VK_KHR_video_encode_h265 (spec version 14)
+INFO:GRAPHICS:   VK_KHR_video_encode_intra_refresh (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_quantization_map (spec version 2)
+INFO:GRAPHICS:   VK_KHR_video_encode_queue (spec version 12)
+INFO:GRAPHICS:   VK_KHR_video_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_maintenance2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_queue (spec version 8)
+INFO:GRAPHICS:   VK_KHR_vulkan_memory_model (spec version 3)
+INFO:GRAPHICS:   VK_KHR_workgroup_memory_explicit_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_zero_initialize_workgroup_memory (spec version 1)
+INFO:GRAPHICS:   VK_EXT_4444_formats (spec version 1)
+INFO:GRAPHICS:   VK_EXT_attachment_feedback_loop_dynamic_state (spec version 1)
+INFO:GRAPHICS:   VK_EXT_attachment_feedback_loop_layout (spec version 2)
+INFO:GRAPHICS:   VK_EXT_blend_operation_advanced (spec version 2)
+INFO:GRAPHICS:   VK_EXT_border_color_swizzle (spec version 1)
+INFO:GRAPHICS:   VK_EXT_buffer_device_address (spec version 2)
+INFO:GRAPHICS:   VK_EXT_calibrated_timestamps (spec version 2)
+INFO:GRAPHICS:   VK_EXT_color_write_enable (spec version 1)
+INFO:GRAPHICS:   VK_EXT_conditional_rendering (spec version 2)
+INFO:GRAPHICS:   VK_EXT_conservative_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_EXT_custom_border_color (spec version 12)
+INFO:GRAPHICS:   VK_EXT_custom_resolve (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_bias_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clamp_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clamp_zero_one (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clip_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clip_enable (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_range_unrestricted (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_buffer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_heap (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_indexing (spec version 2)
+INFO:GRAPHICS:   VK_EXT_device_address_binding_report (spec version 1)
+INFO:GRAPHICS:   VK_EXT_device_fault (spec version 2)
+INFO:GRAPHICS:   VK_EXT_device_generated_commands (spec version 1)
+INFO:GRAPHICS:   VK_EXT_device_memory_report (spec version 2)
+INFO:GRAPHICS:   VK_EXT_discard_rectangles (spec version 2)
+INFO:GRAPHICS:   VK_EXT_display_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_dynamic_rendering_unused_attachments (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state2 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state3 (spec version 2)
+INFO:GRAPHICS:   VK_EXT_external_memory_dma_buf (spec version 1)
+INFO:GRAPHICS:   VK_EXT_external_memory_host (spec version 1)
+INFO:GRAPHICS:   VK_EXT_fragment_shader_interlock (spec version 1)
+INFO:GRAPHICS:   VK_EXT_global_priority (spec version 2)
+INFO:GRAPHICS:   VK_EXT_global_priority_query (spec version 1)
+INFO:GRAPHICS:   VK_EXT_graphics_pipeline_library (spec version 1)
+INFO:GRAPHICS:   VK_EXT_hdr_metadata (spec version 3)
+INFO:GRAPHICS:   VK_EXT_host_image_copy (spec version 1)
+INFO:GRAPHICS:   VK_EXT_host_query_reset (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_2d_view_of_3d (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_drm_format_modifier (spec version 2)
+INFO:GRAPHICS:   VK_EXT_image_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_sliced_view_of_3d (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_view_min_lod (spec version 1)
+INFO:GRAPHICS:   VK_EXT_index_type_uint8 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_inline_uniform_block (spec version 1)
+INFO:GRAPHICS:   VK_EXT_legacy_vertex_attributes (spec version 1)
+INFO:GRAPHICS:   VK_EXT_line_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_EXT_load_store_op_none (spec version 1)
+INFO:GRAPHICS:   VK_EXT_map_memory_placed (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_budget (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_decompression (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_priority (spec version 1)
+INFO:GRAPHICS:   VK_EXT_mesh_shader (spec version 1)
+INFO:GRAPHICS:   VK_EXT_multi_draw (spec version 1)
+INFO:GRAPHICS:   VK_EXT_mutable_descriptor_type (spec version 1)
+INFO:GRAPHICS:   VK_EXT_nested_command_buffer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_non_seamless_cube_map (spec version 1)
+INFO:GRAPHICS:   VK_EXT_opacity_micromap (spec version 2)
+INFO:GRAPHICS:   VK_EXT_pageable_device_local_memory (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pci_bus_info (spec version 2)
+INFO:GRAPHICS:   VK_EXT_physical_device_drm (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_creation_cache_control (spec version 3)
+INFO:GRAPHICS:   VK_EXT_pipeline_creation_feedback (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_library_group_handles (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_post_depth_coverage (spec version 1)
+INFO:GRAPHICS:   VK_EXT_present_mode_fifo_latest_ready (spec version 1)
+INFO:GRAPHICS:   VK_EXT_present_timing (spec version 3)
+INFO:GRAPHICS:   VK_EXT_primitive_restart_index (spec version 1)
+INFO:GRAPHICS:   VK_EXT_primitive_topology_list_restart (spec version 1)
+INFO:GRAPHICS:   VK_EXT_primitives_generated_query (spec version 1)
+INFO:GRAPHICS:   VK_EXT_private_data (spec version 1)
+INFO:GRAPHICS:   VK_EXT_provoking_vertex (spec version 1)
+INFO:GRAPHICS:   VK_EXT_queue_family_foreign (spec version 1)
+INFO:GRAPHICS:   VK_EXT_ray_tracing_invocation_reorder (spec version 2)
+INFO:GRAPHICS:   VK_EXT_robustness2 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_sample_locations (spec version 1)
+INFO:GRAPHICS:   VK_EXT_sampler_filter_minmax (spec version 2)
+INFO:GRAPHICS:   VK_EXT_scalar_block_layout (spec version 1)
+INFO:GRAPHICS:   VK_EXT_separate_stencil_usage (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_64bit_indexing (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_atomic_float (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_demote_to_helper_invocation (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_float8 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_image_atomic_int64 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_long_vector (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_module_identifier (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_object (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_replicated_composites (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_split_barrier (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_ballot (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_partitioned (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_vote (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_uniform_buffer_unsized_array (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_viewport_index_layer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_subgroup_size_control (spec version 2)
+INFO:GRAPHICS:   VK_EXT_swapchain_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_texel_buffer_alignment (spec version 1)
+INFO:GRAPHICS:   VK_EXT_tooling_info (spec version 1)
+INFO:GRAPHICS:   VK_EXT_transform_feedback (spec version 1)
+INFO:GRAPHICS:   VK_EXT_vertex_attribute_divisor (spec version 3)
+INFO:GRAPHICS:   VK_EXT_vertex_attribute_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_vertex_input_dynamic_state (spec version 2)
+INFO:GRAPHICS:   VK_EXT_ycbcr_2plane_444_formats (spec version 1)
+INFO:GRAPHICS:   VK_EXT_ycbcr_image_arrays (spec version 1)
+INFO:GRAPHICS:   VK_EXT_zero_initialize_device_memory (spec version 1)
+INFO:GRAPHICS:   VK_NV_clip_space_w_scaling (spec version 1)
+INFO:GRAPHICS:   VK_NV_cluster_acceleration_structure (spec version 4)
+INFO:GRAPHICS:   VK_NV_compute_occupancy_priority (spec version 1)
+INFO:GRAPHICS:   VK_NV_compute_shader_derivatives (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix2 (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix_decode_vector (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_vector (spec version 4)
+INFO:GRAPHICS:   VK_NV_copy_memory_indirect (spec version 1)
+INFO:GRAPHICS:   VK_NV_corner_sampled_image (spec version 2)
+INFO:GRAPHICS:   VK_NV_coverage_reduction_mode (spec version 1)
+INFO:GRAPHICS:   VK_NV_cuda_kernel_launch (spec version 2)
+INFO:GRAPHICS:   VK_NV_dedicated_allocation (spec version 1)
+INFO:GRAPHICS:   VK_NV_dedicated_allocation_image_aliasing (spec version 1)
+INFO:GRAPHICS:   VK_NV_descriptor_pool_overallocation (spec version 1)
+INFO:GRAPHICS:   VK_NV_device_diagnostic_checkpoints (spec version 2)
+INFO:GRAPHICS:   VK_NV_device_diagnostics_config (spec version 2)
+INFO:GRAPHICS:   VK_NV_device_generated_commands (spec version 3)
+INFO:GRAPHICS:   VK_NV_device_generated_commands_compute (spec version 2)
+INFO:GRAPHICS:   VK_NV_disk_cache_utils (spec version 1)
+INFO:GRAPHICS:   VK_NV_extended_sparse_address_space (spec version 1)
+INFO:GRAPHICS:   VK_NV_fill_rectangle (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_coverage_to_color (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_shader_barycentric (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_shading_rate_enums (spec version 1)
+INFO:GRAPHICS:   VK_NV_framebuffer_mixed_samples (spec version 1)
+INFO:GRAPHICS:   VK_NV_geometry_shader_passthrough (spec version 1)
+INFO:GRAPHICS:   VK_NV_inherited_viewport_scissor (spec version 1)
+INFO:GRAPHICS:   VK_NV_internal_handle (spec version 1)
+INFO:GRAPHICS:   VK_NV_internal_nvpresent (spec version 1)
+INFO:GRAPHICS:   VK_NV_linear_color_attachment (spec version 1)
+INFO:GRAPHICS:   VK_NV_low_latency (spec version 2)
+INFO:GRAPHICS:   VK_NV_low_latency2 (spec version 3)
+INFO:GRAPHICS:   VK_NV_memory_decompression (spec version 1)
+INFO:GRAPHICS:   VK_NV_mesh_shader (spec version 1)
+INFO:GRAPHICS:   VK_NV_optical_flow (spec version 1)
+INFO:GRAPHICS:   VK_NV_partitioned_acceleration_structure (spec version 1)
+INFO:GRAPHICS:   VK_NV_present_metering (spec version 1)
+INFO:GRAPHICS:   VK_NV_push_constant_bank (spec version 1)
+INFO:GRAPHICS:   VK_NV_raw_access_chains (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing (spec version 3)
+INFO:GRAPHICS:   VK_NV_ray_tracing_invocation_reorder (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing_linear_swept_spheres (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing_motion_blur (spec version 1)
+INFO:GRAPHICS:   VK_NV_representative_fragment_test (spec version 2)
+INFO:GRAPHICS:   VK_NV_sample_mask_override_coverage (spec version 1)
+INFO:GRAPHICS:   VK_NV_scissor_exclusive (spec version 2)
+INFO:GRAPHICS:   VK_NV_shader_atomic_float16_vector (spec version 1)
+INFO:GRAPHICS:   VK_NV_shader_image_footprint (spec version 2)
+INFO:GRAPHICS:   VK_NV_shader_sm_builtins (spec version 1)
+INFO:GRAPHICS:   VK_NV_shader_subgroup_partitioned (spec version 1)
+INFO:GRAPHICS:   VK_NV_shading_rate_image (spec version 3)
+INFO:GRAPHICS:   VK_NV_viewport_array2 (spec version 1)
+INFO:GRAPHICS:   VK_NV_viewport_swizzle (spec version 1)
+INFO:GRAPHICS:   VK_NVX_binary_import (spec version 2)
+INFO:GRAPHICS:   VK_NVX_image_view_handle (spec version 4)
+INFO:GRAPHICS:   VK_NVX_multiview_per_view_attributes (spec version 1)
+INFO:GRAPHICS:   VK_AMD_buffer_marker (spec version 1)
+INFO:GRAPHICS:   VK_GOOGLE_hlsl_functionality1 (spec version 1)
+INFO:GRAPHICS:   VK_GOOGLE_user_type (spec version 1)
+INFO:ENGINE: Loading data from: archive:build/default/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Bullet v3.25
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: Riff Racers Graphics
+DEBUG:SCRIPT: Platform: Linux | Defold: 1.14.0 | SHA: a81dbb0478e8b73931dc2d671563204f6ac0ef82
+DEBUG:SCRIPT: Backend: vulkan | API: 1.4
+DEBUG:SCRIPT: Registered Backends (compiled, not driver availability): vulkan, opengl
+DEBUG:SCRIPT: Max Texture Size 2D: 32768
+DEBUG:SCRIPT: INSTANCING: yes
+DEBUG:SCRIPT: COMPUTE_SHADER: yes
+DEBUG:SCRIPT: STORAGE_BUFFER: yes
+DEBUG:SCRIPT: TEXTURE_ARRAY: yes
+DEBUG:SCRIPT: MULTI_TARGET_RENDERING: yes
+DEBUG:SCRIPT: 3D_TEXTURES: yes
+DEBUG:SCRIPT: VSYNC: yes
+DEBUG:SCRIPT: Physical GPU: unverified by Lua; use native device logs and OS diagnostics
+DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-b75e78a-0ad8c84baff9 dirty=true
+DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+DEBUG:SCRIPT: SHELL_SAVE_PATH /home/danielschmid/.local/share/riff_racers/championship-probe-398029
+DEBUG:SCRIPT: SHELL_SETTINGS 1 false
+DEBUG:SCRIPT: SHELL_PROFILE fans=0 difficulty=headliner version=5
+DEBUG:SCRIPT: SHELL_CAMPAIGN_PROFILE iron_chorus=unlocked:-:- razorline_riot=locked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open
+DEBUG:SCRIPT: SHELL_ASSISTS auto_recovery=true track_guidance=true
+DEBUG:SCRIPT: SHELL_STATE INTRO
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu TITLE
+DEBUG:SCRIPT: SHELL_STATE TITLE
+DEBUG:SCRIPT: SHELL_VIEW TITLE world
+DEBUG:SCRIPT: SHELL_NODES TITLE 111
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 95
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_world:metal|main_menu
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 41
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_driver:mika_blaze|champ_driver:kira_pulse|champ_driver:tex_rivers|champ_driver:nia_solara|champ_driver:rhythm_kaur|champ_driver:zoe_volt|champ_driver:jax_monroe|champ_driver:luca_moretti|champ_driver:leo_cruz|champ_driver:sage_chen|champ_driver:valen_koa|champ_driver:imani_reed|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 75
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 3
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_difficulty:warm_up|champ_difficulty:opening_act|champ_difficulty:headliner|champ_difficulty:encore|champ_difficulty:legendary_set|champ_start|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 62
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER OFF
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: CHAMP_NATIVE_START index=1 track=iron_chorus grid=12 laps=3 difficulty=warm_up
+DEBUG:SCRIPT: SHELL_RACE_PHASE countdown
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: HUD_DIGIT 2
+DEBUG:SCRIPT: HUD_DIGIT 1
+DEBUG:SCRIPT: HUD_GO
+DEBUG:SCRIPT: SHELL_RACE_PHASE racing
+DEBUG:SCRIPT: HUD_CLOCK 1
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 2
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 3
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 4
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 5
+DEBUG:SCRIPT: HUD_CLOCK 6
+DEBUG:SCRIPT: HUD_CLOCK 7
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 8
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 0->1 tier=MEDIUM scale=0.85
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 9
+DEBUG:SCRIPT: HUD_CLOCK 10
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 11
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 12
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 13
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 14
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 1->2 tier=MEDIUM scale=0.80
+DEBUG:SCRIPT: HUD_CLOCK 15
+DEBUG:SCRIPT: HUD_CLOCK 16
+DEBUG:SCRIPT: HUD_CLOCK 17
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 18
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 19
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 20
+DEBUG:SCRIPT: HUD_CALLOUT lap
+DEBUG:SCRIPT: HUD_HOLD lap
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 2->3 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 21
+DEBUG:SCRIPT: HUD_CLOCK 22
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 23
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 24
+DEBUG:SCRIPT: HUD_CLOCK 25
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 26
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 3->4 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 27
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 28
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 29
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 30
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 31
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 32
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 4->5 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 33
+DEBUG:SCRIPT: HUD_CLOCK 34
+DEBUG:SCRIPT: HUD_CLOCK 35
+DEBUG:SCRIPT: HUD_CLOCK 36
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 37
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 38
+DEBUG:SCRIPT: HUD_CALLOUT final_lap
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 5->6 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_HOLD final_lap
+DEBUG:SCRIPT: HUD_CLOCK 39
+DEBUG:SCRIPT: HUD_CLOCK 40
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 41
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 42
+DEBUG:SCRIPT: HUD_CLOCK 43
+DEBUG:SCRIPT: HUD_CLOCK 44
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 6->7 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 45
+DEBUG:SCRIPT: HUD_CLOCK 46
+DEBUG:SCRIPT: HUD_CLOCK 47
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 48
+DEBUG:SCRIPT: HUD_CLOCK 49
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 50
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 7->8 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 51
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 52
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 53
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 54
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 55
+DEBUG:SCRIPT: HUD_CLOCK 56
+DEBUG:SCRIPT: HUD_CLOCK 57
+DEBUG:SCRIPT: HUD_FINISH
+DEBUG:SCRIPT: SHELL_STATE RACE_FINISH
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_CLOCK 58
+DEBUG:SCRIPT: SHELL_CAMPAIGN track=iron_chorus position=3 trophy=bronze improved=true unlocked=razorline_riot world_complete=false world_perfect=false
+DEBUG:SCRIPT: SHELL_RESULTS_FINAL fans=918 rows=12
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_FINISH_HOLD
+DEBUG:SCRIPT: HUD_CLOCK 59
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_RESULT_ACTIONS champ_standings|results_next|main_menu
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 156
+DEBUG:SCRIPT: SHELL_RESULT_PAGE results
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=3 focus=1
+DEBUG:SCRIPT: CHAMP_NATIVE_RESULT {"rows":[{"points":25,"total_time":231.70328370867,"status":"finished","position":1,"driver_id":"sage_chen"},{"points":20,"total_time":232.42181653886,"status":"finished","position":2,"driver_id":"tex_rivers"},{"points":16,"total_time":232.64169983962,"status":"finished","position":3,"driver_id":"mika_blaze"},{"points":13,"total_time":232.94443462897,"status":"finished","position":4,"driver_id":"kira_pulse"},{"points":11,"total_time":233.51739751507,"status":"finished","position":5,"driver_id":"luca_moretti"},{"points":9,"total_time":233.95660882302,"status":"finished","position":6,"driver_id":"zoe_volt"},{"points":7,"total_time":234.34199880392,"status":"finished","position":7,"driver_id":"rhythm_kaur"},{"points":5,"total_time":234.81455114935,"status":"finished","position":8,"driver_id":"jax_monroe"},{"points":4,"total_time":235.00490601412,"status":"finished","position":9,"driver_id":"valen_koa"},{"points":3,"total_time":235.41039787668,"status":"finished","position":10,"driver_id":"nia_solara"},{"points":2,"total_time":235.64771107161,"status":"finished","position":11,"driver_id":"imani_reed"},{"points":1,"total_time":235.91412594828,"status":"finished","position":12,"driver_id":"leo_cruz"}],"index":1,"track":"iron_chorus"}
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_STANDINGS 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_continue|career|championship
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_STANDINGS world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_STANDINGS 126
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER OFF
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: CHAMP_NATIVE_START index=2 track=razorline_riot grid=12 laps=3 difficulty=warm_up
+DEBUG:SCRIPT: SHELL_RACE_PHASE countdown
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: HUD_DIGIT 2
+DEBUG:SCRIPT: HUD_DIGIT 1
+DEBUG:SCRIPT: HUD_GO
+DEBUG:SCRIPT: SHELL_RACE_PHASE racing
+DEBUG:SCRIPT: HUD_CLOCK 1
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 2
+DEBUG:SCRIPT: HUD_CLOCK 3
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 4
+DEBUG:SCRIPT: HUD_CLOCK 5
+DEBUG:SCRIPT: HUD_CLOCK 6
+DEBUG:SCRIPT: HUD_CLOCK 7
+DEBUG:SCRIPT: HUD_CLOCK 8
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 9
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 10
+DEBUG:SCRIPT: HUD_CLOCK 11
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 12
+DEBUG:SCRIPT: HUD_CLOCK 13
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 14
+DEBUG:SCRIPT: HUD_CLOCK 15
+DEBUG:SCRIPT: HUD_CLOCK 16
+DEBUG:SCRIPT: HUD_CLOCK 17
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY tier MEDIUM->LOW tier=LOW scale=0.80
+DEBUG:SCRIPT: HUD_CLOCK 18
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 19
+DEBUG:SCRIPT: HUD_CLOCK 20
+DEBUG:SCRIPT: HUD_CALLOUT lap
+DEBUG:SCRIPT: HUD_HOLD lap
+DEBUG:SCRIPT: HUD_CLOCK 21
+DEBUG:SCRIPT: HUD_CLOCK 22
+DEBUG:SCRIPT: HUD_CLOCK 23
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 0->1 tier=LOW scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 24
+DEBUG:SCRIPT: HUD_CLOCK 25
+DEBUG:SCRIPT: HUD_CLOCK 26
+DEBUG:SCRIPT: HUD_CLOCK 27
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 28
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 29
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 1->2 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 30
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 31
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 32
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 33
+DEBUG:SCRIPT: HUD_CLOCK 34
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 35
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 2->3 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 36
+DEBUG:SCRIPT: HUD_CLOCK 37
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 38
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 39
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT final_lap
+DEBUG:SCRIPT: HUD_HOLD final_lap
+DEBUG:SCRIPT: HUD_CLOCK 40
+DEBUG:SCRIPT: HUD_CLOCK 41
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 3->4 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 42
+DEBUG:SCRIPT: HUD_CLOCK 43
+DEBUG:SCRIPT: HUD_CLOCK 44
+DEBUG:SCRIPT: HUD_CLOCK 45
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 46
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 47
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 4->5 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 48
+DEBUG:SCRIPT: HUD_CLOCK 49
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 50
+DEBUG:SCRIPT: HUD_CLOCK 51
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 52
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 53
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 5->6 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 54
+DEBUG:SCRIPT: HUD_CLOCK 55
+DEBUG:SCRIPT: HUD_CLOCK 56
+DEBUG:SCRIPT: HUD_CLOCK 57
+DEBUG:SCRIPT: HUD_FINISH
+DEBUG:SCRIPT: SHELL_STATE RACE_FINISH
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_CLOCK 58
+DEBUG:SCRIPT: HUD_FINISH_HOLD
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 85
+DEBUG:SCRIPT: SHELL_RESULT_PAGE standings
+DEBUG:SCRIPT: SHELL_CAMPAIGN track=razorline_riot position=1 trophy=gold improved=true unlocked=cathedral_of_ash world_complete=false world_perfect=false
+DEBUG:SCRIPT: SHELL_RESULTS_FINAL fans=764 rows=12
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_RESULT_ACTIONS champ_standings|results_next|main_menu
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 156
+DEBUG:SCRIPT: SHELL_RESULT_PAGE results
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=3 focus=1
+DEBUG:SCRIPT: CHAMP_NATIVE_RESULT {"rows":[{"points":25,"total_time":239.01964678182,"status":"finished","position":1,"driver_id":"mika_blaze"},{"points":20,"total_time":239.42006516644,"status":"finished","position":2,"driver_id":"zoe_volt"},{"points":16,"total_time":239.66506284653,"status":"finished","position":3,"driver_id":"valen_koa"},{"points":13,"total_time":241.71697923181,"status":"finished","position":4,"driver_id":"rhythm_kaur"},{"points":11,"total_time":242.42976943066,"status":"finished","position":5,"driver_id":"nia_solara"},{"points":9,"total_time":242.82253178491,"status":"finished","position":6,"driver_id":"kira_pulse"},{"points":7,"total_time":242.94087365073,"status":"finished","position":7,"driver_id":"tex_rivers"},{"points":5,"total_time":243.82403690238,"status":"finished","position":8,"driver_id":"luca_moretti"},{"points":4,"total_time":245.51843619011,"status":"finished","position":9,"driver_id":"leo_cruz"},{"points":3,"total_time":245.99934572161,"status":"finished","position":10,"driver_id":"sage_chen"},{"points":2,"total_time":246.90772943377,"status":"finished","position":11,"driver_id":"jax_monroe"},{"points":1,"total_time":248.46618644308,"status":"finished","position":12,"driver_id":"imani_reed"}],"index":2,"track":"razorline_riot"}
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_STANDINGS 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_continue|career|championship
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_STANDINGS world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_STANDINGS 126
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: CHAMP_NATIVE_CHECKPOINT races=2
+
+=== resume-final ===
+ERROR:ENGINE: Unable to create engine web-server (-1)
+INFO:DLIB: Log server started on port 39143
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.0 (a81dbb0)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:41371/rmt)
+INFO:GRAPHICS: Vulkan device selected: NVIDIA GeForce RTX 5070 Laptop GPU
+INFO:GRAPHICS: Device: Vulkan 1.4.351  NVIDIA GeForce RTX 5070 Laptop GPU
+INFO:GRAPHICS: Device ID: 0x2d58  Type: discrete_gpu
+INFO:GRAPHICS: Vendor: NVIDIA (0x10de) driver version: 0x99d38200
+INFO:GRAPHICS: Device extensions (291):
+INFO:GRAPHICS:   VK_KHR_16bit_storage (spec version 1)
+INFO:GRAPHICS:   VK_KHR_8bit_storage (spec version 1)
+INFO:GRAPHICS:   VK_KHR_acceleration_structure (spec version 13)
+INFO:GRAPHICS:   VK_KHR_bind_memory2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_buffer_device_address (spec version 1)
+INFO:GRAPHICS:   VK_KHR_calibrated_timestamps (spec version 1)
+INFO:GRAPHICS:   VK_KHR_compute_shader_derivatives (spec version 1)
+INFO:GRAPHICS:   VK_KHR_cooperative_matrix (spec version 2)
+INFO:GRAPHICS:   VK_KHR_copy_commands2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_copy_memory_indirect (spec version 1)
+INFO:GRAPHICS:   VK_KHR_create_renderpass2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dedicated_allocation (spec version 3)
+INFO:GRAPHICS:   VK_KHR_deferred_host_operations (spec version 4)
+INFO:GRAPHICS:   VK_KHR_depth_clamp_zero_one (spec version 1)
+INFO:GRAPHICS:   VK_KHR_depth_stencil_resolve (spec version 1)
+INFO:GRAPHICS:   VK_KHR_descriptor_update_template (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_address_commands (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_fault (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_group (spec version 4)
+INFO:GRAPHICS:   VK_KHR_draw_indirect_count (spec version 1)
+INFO:GRAPHICS:   VK_KHR_driver_properties (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dynamic_rendering (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dynamic_rendering_local_read (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_fence (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_fence_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_memory (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_memory_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_semaphore (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_semaphore_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_format_feature_flags2 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_fragment_shader_barycentric (spec version 1)
+INFO:GRAPHICS:   VK_KHR_fragment_shading_rate (spec version 2)
+INFO:GRAPHICS:   VK_KHR_get_memory_requirements2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_global_priority (spec version 1)
+INFO:GRAPHICS:   VK_KHR_image_format_list (spec version 1)
+INFO:GRAPHICS:   VK_KHR_imageless_framebuffer (spec version 1)
+INFO:GRAPHICS:   VK_KHR_incremental_present (spec version 2)
+INFO:GRAPHICS:   VK_KHR_index_type_uint8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_internally_synchronized_queues (spec version 1)
+INFO:GRAPHICS:   VK_KHR_line_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_KHR_load_store_op_none (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance1 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_maintenance10 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance11 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance3 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance4 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_maintenance5 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance6 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance7 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance9 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_map_memory2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_multiview (spec version 1)
+INFO:GRAPHICS:   VK_KHR_opacity_micromap (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_binary (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_executable_properties (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_library (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_id (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_id2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_mode_fifo_latest_ready (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_wait (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_wait2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_push_descriptor (spec version 2)
+INFO:GRAPHICS:   VK_KHR_ray_query (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_pipeline (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_position_fetch (spec version 1)
+INFO:GRAPHICS:   VK_KHR_relaxed_block_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_robustness2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_sampler_mirror_clamp_to_edge (spec version 3)
+INFO:GRAPHICS:   VK_KHR_sampler_ycbcr_conversion (spec version 14)
+INFO:GRAPHICS:   VK_KHR_separate_depth_stencil_layouts (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_abort (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_atomic_int64 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_bfloat16 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_clock (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_constant_data (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_draw_parameters (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_expect_assume (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_float16_int8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_float_controls (spec version 4)
+INFO:GRAPHICS:   VK_KHR_shader_float_controls2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_fma (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_integer_dot_product (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_maximal_reconvergence (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_non_semantic_info (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_quad_control (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_relaxed_extended_instruction (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_extended_types (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_rotate (spec version 2)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_uniform_control_flow (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_terminate_invocation (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_untyped_pointers (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shared_presentable_image (spec version 1)
+INFO:GRAPHICS:   VK_KHR_spirv_1_4 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_storage_buffer_storage_class (spec version 1)
+INFO:GRAPHICS:   VK_KHR_swapchain (spec version 70)
+INFO:GRAPHICS:   VK_KHR_swapchain_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_swapchain_mutable_format (spec version 1)
+INFO:GRAPHICS:   VK_KHR_synchronization2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_timeline_semaphore (spec version 2)
+INFO:GRAPHICS:   VK_KHR_unified_image_layouts (spec version 1)
+INFO:GRAPHICS:   VK_KHR_uniform_buffer_standard_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_variable_pointers (spec version 1)
+INFO:GRAPHICS:   VK_KHR_vertex_attribute_divisor (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_decode_av1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_decode_h264 (spec version 9)
+INFO:GRAPHICS:   VK_KHR_video_decode_h265 (spec version 8)
+INFO:GRAPHICS:   VK_KHR_video_decode_queue (spec version 8)
+INFO:GRAPHICS:   VK_KHR_video_decode_vp9 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_av1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_h264 (spec version 14)
+INFO:GRAPHICS:   VK_KHR_video_encode_h265 (spec version 14)
+INFO:GRAPHICS:   VK_KHR_video_encode_intra_refresh (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_quantization_map (spec version 2)
+INFO:GRAPHICS:   VK_KHR_video_encode_queue (spec version 12)
+INFO:GRAPHICS:   VK_KHR_video_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_maintenance2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_queue (spec version 8)
+INFO:GRAPHICS:   VK_KHR_vulkan_memory_model (spec version 3)
+INFO:GRAPHICS:   VK_KHR_workgroup_memory_explicit_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_zero_initialize_workgroup_memory (spec version 1)
+INFO:GRAPHICS:   VK_EXT_4444_formats (spec version 1)
+INFO:GRAPHICS:   VK_EXT_attachment_feedback_loop_dynamic_state (spec version 1)
+INFO:GRAPHICS:   VK_EXT_attachment_feedback_loop_layout (spec version 2)
+INFO:GRAPHICS:   VK_EXT_blend_operation_advanced (spec version 2)
+INFO:GRAPHICS:   VK_EXT_border_color_swizzle (spec version 1)
+INFO:GRAPHICS:   VK_EXT_buffer_device_address (spec version 2)
+INFO:GRAPHICS:   VK_EXT_calibrated_timestamps (spec version 2)
+INFO:GRAPHICS:   VK_EXT_color_write_enable (spec version 1)
+INFO:GRAPHICS:   VK_EXT_conditional_rendering (spec version 2)
+INFO:GRAPHICS:   VK_EXT_conservative_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_EXT_custom_border_color (spec version 12)
+INFO:GRAPHICS:   VK_EXT_custom_resolve (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_bias_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clamp_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clamp_zero_one (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clip_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clip_enable (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_range_unrestricted (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_buffer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_heap (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_indexing (spec version 2)
+INFO:GRAPHICS:   VK_EXT_device_address_binding_report (spec version 1)
+INFO:GRAPHICS:   VK_EXT_device_fault (spec version 2)
+INFO:GRAPHICS:   VK_EXT_device_generated_commands (spec version 1)
+INFO:GRAPHICS:   VK_EXT_device_memory_report (spec version 2)
+INFO:GRAPHICS:   VK_EXT_discard_rectangles (spec version 2)
+INFO:GRAPHICS:   VK_EXT_display_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_dynamic_rendering_unused_attachments (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state2 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state3 (spec version 2)
+INFO:GRAPHICS:   VK_EXT_external_memory_dma_buf (spec version 1)
+INFO:GRAPHICS:   VK_EXT_external_memory_host (spec version 1)
+INFO:GRAPHICS:   VK_EXT_fragment_shader_interlock (spec version 1)
+INFO:GRAPHICS:   VK_EXT_global_priority (spec version 2)
+INFO:GRAPHICS:   VK_EXT_global_priority_query (spec version 1)
+INFO:GRAPHICS:   VK_EXT_graphics_pipeline_library (spec version 1)
+INFO:GRAPHICS:   VK_EXT_hdr_metadata (spec version 3)
+INFO:GRAPHICS:   VK_EXT_host_image_copy (spec version 1)
+INFO:GRAPHICS:   VK_EXT_host_query_reset (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_2d_view_of_3d (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_drm_format_modifier (spec version 2)
+INFO:GRAPHICS:   VK_EXT_image_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_sliced_view_of_3d (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_view_min_lod (spec version 1)
+INFO:GRAPHICS:   VK_EXT_index_type_uint8 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_inline_uniform_block (spec version 1)
+INFO:GRAPHICS:   VK_EXT_legacy_vertex_attributes (spec version 1)
+INFO:GRAPHICS:   VK_EXT_line_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_EXT_load_store_op_none (spec version 1)
+INFO:GRAPHICS:   VK_EXT_map_memory_placed (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_budget (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_decompression (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_priority (spec version 1)
+INFO:GRAPHICS:   VK_EXT_mesh_shader (spec version 1)
+INFO:GRAPHICS:   VK_EXT_multi_draw (spec version 1)
+INFO:GRAPHICS:   VK_EXT_mutable_descriptor_type (spec version 1)
+INFO:GRAPHICS:   VK_EXT_nested_command_buffer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_non_seamless_cube_map (spec version 1)
+INFO:GRAPHICS:   VK_EXT_opacity_micromap (spec version 2)
+INFO:GRAPHICS:   VK_EXT_pageable_device_local_memory (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pci_bus_info (spec version 2)
+INFO:GRAPHICS:   VK_EXT_physical_device_drm (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_creation_cache_control (spec version 3)
+INFO:GRAPHICS:   VK_EXT_pipeline_creation_feedback (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_library_group_handles (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_post_depth_coverage (spec version 1)
+INFO:GRAPHICS:   VK_EXT_present_mode_fifo_latest_ready (spec version 1)
+INFO:GRAPHICS:   VK_EXT_present_timing (spec version 3)
+INFO:GRAPHICS:   VK_EXT_primitive_restart_index (spec version 1)
+INFO:GRAPHICS:   VK_EXT_primitive_topology_list_restart (spec version 1)
+INFO:GRAPHICS:   VK_EXT_primitives_generated_query (spec version 1)
+INFO:GRAPHICS:   VK_EXT_private_data (spec version 1)
+INFO:GRAPHICS:   VK_EXT_provoking_vertex (spec version 1)
+INFO:GRAPHICS:   VK_EXT_queue_family_foreign (spec version 1)
+INFO:GRAPHICS:   VK_EXT_ray_tracing_invocation_reorder (spec version 2)
+INFO:GRAPHICS:   VK_EXT_robustness2 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_sample_locations (spec version 1)
+INFO:GRAPHICS:   VK_EXT_sampler_filter_minmax (spec version 2)
+INFO:GRAPHICS:   VK_EXT_scalar_block_layout (spec version 1)
+INFO:GRAPHICS:   VK_EXT_separate_stencil_usage (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_64bit_indexing (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_atomic_float (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_demote_to_helper_invocation (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_float8 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_image_atomic_int64 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_long_vector (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_module_identifier (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_object (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_replicated_composites (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_split_barrier (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_ballot (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_partitioned (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_vote (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_uniform_buffer_unsized_array (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_viewport_index_layer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_subgroup_size_control (spec version 2)
+INFO:GRAPHICS:   VK_EXT_swapchain_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_texel_buffer_alignment (spec version 1)
+INFO:GRAPHICS:   VK_EXT_tooling_info (spec version 1)
+INFO:GRAPHICS:   VK_EXT_transform_feedback (spec version 1)
+INFO:GRAPHICS:   VK_EXT_vertex_attribute_divisor (spec version 3)
+INFO:GRAPHICS:   VK_EXT_vertex_attribute_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_vertex_input_dynamic_state (spec version 2)
+INFO:GRAPHICS:   VK_EXT_ycbcr_2plane_444_formats (spec version 1)
+INFO:GRAPHICS:   VK_EXT_ycbcr_image_arrays (spec version 1)
+INFO:GRAPHICS:   VK_EXT_zero_initialize_device_memory (spec version 1)
+INFO:GRAPHICS:   VK_NV_clip_space_w_scaling (spec version 1)
+INFO:GRAPHICS:   VK_NV_cluster_acceleration_structure (spec version 4)
+INFO:GRAPHICS:   VK_NV_compute_occupancy_priority (spec version 1)
+INFO:GRAPHICS:   VK_NV_compute_shader_derivatives (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix2 (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix_decode_vector (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_vector (spec version 4)
+INFO:GRAPHICS:   VK_NV_copy_memory_indirect (spec version 1)
+INFO:GRAPHICS:   VK_NV_corner_sampled_image (spec version 2)
+INFO:GRAPHICS:   VK_NV_coverage_reduction_mode (spec version 1)
+INFO:GRAPHICS:   VK_NV_cuda_kernel_launch (spec version 2)
+INFO:GRAPHICS:   VK_NV_dedicated_allocation (spec version 1)
+INFO:GRAPHICS:   VK_NV_dedicated_allocation_image_aliasing (spec version 1)
+INFO:GRAPHICS:   VK_NV_descriptor_pool_overallocation (spec version 1)
+INFO:GRAPHICS:   VK_NV_device_diagnostic_checkpoints (spec version 2)
+INFO:GRAPHICS:   VK_NV_device_diagnostics_config (spec version 2)
+INFO:GRAPHICS:   VK_NV_device_generated_commands (spec version 3)
+INFO:GRAPHICS:   VK_NV_device_generated_commands_compute (spec version 2)
+INFO:GRAPHICS:   VK_NV_disk_cache_utils (spec version 1)
+INFO:GRAPHICS:   VK_NV_extended_sparse_address_space (spec version 1)
+INFO:GRAPHICS:   VK_NV_fill_rectangle (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_coverage_to_color (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_shader_barycentric (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_shading_rate_enums (spec version 1)
+INFO:GRAPHICS:   VK_NV_framebuffer_mixed_samples (spec version 1)
+INFO:GRAPHICS:   VK_NV_geometry_shader_passthrough (spec version 1)
+INFO:GRAPHICS:   VK_NV_inherited_viewport_scissor (spec version 1)
+INFO:GRAPHICS:   VK_NV_internal_handle (spec version 1)
+INFO:GRAPHICS:   VK_NV_internal_nvpresent (spec version 1)
+INFO:GRAPHICS:   VK_NV_linear_color_attachment (spec version 1)
+INFO:GRAPHICS:   VK_NV_low_latency (spec version 2)
+INFO:GRAPHICS:   VK_NV_low_latency2 (spec version 3)
+INFO:GRAPHICS:   VK_NV_memory_decompression (spec version 1)
+INFO:GRAPHICS:   VK_NV_mesh_shader (spec version 1)
+INFO:GRAPHICS:   VK_NV_optical_flow (spec version 1)
+INFO:GRAPHICS:   VK_NV_partitioned_acceleration_structure (spec version 1)
+INFO:GRAPHICS:   VK_NV_present_metering (spec version 1)
+INFO:GRAPHICS:   VK_NV_push_constant_bank (spec version 1)
+INFO:GRAPHICS:   VK_NV_raw_access_chains (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing (spec version 3)
+INFO:GRAPHICS:   VK_NV_ray_tracing_invocation_reorder (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing_linear_swept_spheres (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing_motion_blur (spec version 1)
+INFO:GRAPHICS:   VK_NV_representative_fragment_test (spec version 2)
+INFO:GRAPHICS:   VK_NV_sample_mask_override_coverage (spec version 1)
+INFO:GRAPHICS:   VK_NV_scissor_exclusive (spec version 2)
+INFO:GRAPHICS:   VK_NV_shader_atomic_float16_vector (spec version 1)
+INFO:GRAPHICS:   VK_NV_shader_image_footprint (spec version 2)
+INFO:GRAPHICS:   VK_NV_shader_sm_builtins (spec version 1)
+INFO:GRAPHICS:   VK_NV_shader_subgroup_partitioned (spec version 1)
+INFO:GRAPHICS:   VK_NV_shading_rate_image (spec version 3)
+INFO:GRAPHICS:   VK_NV_viewport_array2 (spec version 1)
+INFO:GRAPHICS:   VK_NV_viewport_swizzle (spec version 1)
+INFO:GRAPHICS:   VK_NVX_binary_import (spec version 2)
+INFO:GRAPHICS:   VK_NVX_image_view_handle (spec version 4)
+INFO:GRAPHICS:   VK_NVX_multiview_per_view_attributes (spec version 1)
+INFO:GRAPHICS:   VK_AMD_buffer_marker (spec version 1)
+INFO:GRAPHICS:   VK_GOOGLE_hlsl_functionality1 (spec version 1)
+INFO:GRAPHICS:   VK_GOOGLE_user_type (spec version 1)
+INFO:ENGINE: Loading data from: archive:build/default/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Bullet v3.25
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: Riff Racers Graphics
+DEBUG:SCRIPT: Platform: Linux | Defold: 1.14.0 | SHA: a81dbb0478e8b73931dc2d671563204f6ac0ef82
+DEBUG:SCRIPT: Backend: vulkan | API: 1.4
+DEBUG:SCRIPT: Registered Backends (compiled, not driver availability): vulkan, opengl
+DEBUG:SCRIPT: Max Texture Size 2D: 32768
+DEBUG:SCRIPT: INSTANCING: yes
+DEBUG:SCRIPT: COMPUTE_SHADER: yes
+DEBUG:SCRIPT: STORAGE_BUFFER: yes
+DEBUG:SCRIPT: TEXTURE_ARRAY: yes
+DEBUG:SCRIPT: MULTI_TARGET_RENDERING: yes
+DEBUG:SCRIPT: 3D_TEXTURES: yes
+DEBUG:SCRIPT: VSYNC: yes
+DEBUG:SCRIPT: Physical GPU: unverified by Lua; use native device logs and OS diagnostics
+DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-b75e78a-0ad8c84baff9 dirty=true
+DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+DEBUG:SCRIPT: SHELL_SAVE_PATH /home/danielschmid/.local/share/riff_racers/championship-probe-398029
+DEBUG:SCRIPT: SHELL_SETTINGS 1 true
+DEBUG:SCRIPT: SHELL_PROFILE fans=1682 difficulty=headliner version=5
+DEBUG:SCRIPT: SHELL_CAMPAIGN_PROFILE iron_chorus=completed:3:bronze razorline_riot=completed:1:gold cathedral_of_ash=unlocked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open
+DEBUG:SCRIPT: SHELL_ASSISTS auto_recovery=true track_guidance=true
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu TITLE
+DEBUG:SCRIPT: SHELL_STATE TITLE
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 100
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER OFF
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: CHAMP_NATIVE_START index=3 track=cathedral_of_ash grid=12 laps=3 difficulty=warm_up
+DEBUG:SCRIPT: SHELL_RACE_PHASE countdown
+DEBUG:SCRIPT: HUD_DIGIT 2
+DEBUG:SCRIPT: HUD_DIGIT 1
+DEBUG:SCRIPT: SHELL_RACE_PHASE racing
+DEBUG:SCRIPT: HUD_GO
+DEBUG:SCRIPT: HUD_CLOCK 1
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 2
+DEBUG:SCRIPT: HUD_CLOCK 3
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 4
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 5
+DEBUG:SCRIPT: HUD_CLOCK 6
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 7
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 8
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 0->1 tier=MEDIUM scale=0.85
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 9
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 10
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 11
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 12
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 13
+DEBUG:SCRIPT: HUD_CLOCK 14
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 1->2 tier=MEDIUM scale=0.80
+DEBUG:SCRIPT: HUD_CLOCK 15
+DEBUG:SCRIPT: HUD_CLOCK 16
+DEBUG:SCRIPT: HUD_CLOCK 17
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 18
+DEBUG:SCRIPT: HUD_CLOCK 19
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 20
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 2->3 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 21
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 22
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 23
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 24
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 25
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 26
+DEBUG:SCRIPT: HUD_CALLOUT lap
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 27
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 3->4 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_HOLD lap
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 28
+DEBUG:SCRIPT: HUD_CLOCK 29
+DEBUG:SCRIPT: HUD_CLOCK 30
+DEBUG:SCRIPT: HUD_CLOCK 31
+DEBUG:SCRIPT: HUD_CLOCK 32
+DEBUG:SCRIPT: HUD_CLOCK 33
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 4->5 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 34
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 35
+DEBUG:SCRIPT: HUD_CLOCK 36
+DEBUG:SCRIPT: HUD_CLOCK 37
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 38
+DEBUG:SCRIPT: HUD_CLOCK 39
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 5->6 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 40
+DEBUG:SCRIPT: HUD_CLOCK 41
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 42
+DEBUG:SCRIPT: HUD_CLOCK 43
+DEBUG:SCRIPT: HUD_CLOCK 44
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 45
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 6->7 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 46
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 47
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 48
+DEBUG:SCRIPT: HUD_CLOCK 49
+DEBUG:SCRIPT: HUD_CLOCK 50
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 51
+DEBUG:SCRIPT: HUD_CALLOUT final_lap
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD final_lap
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 7->8 tier=MEDIUM scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 52
+DEBUG:SCRIPT: HUD_CLOCK 53
+DEBUG:SCRIPT: HUD_CLOCK 54
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 55
+DEBUG:SCRIPT: HUD_CLOCK 56
+DEBUG:SCRIPT: HUD_CLOCK 57
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 58
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 59
+DEBUG:SCRIPT: HUD_CLOCK 60
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 61
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 62
+DEBUG:SCRIPT: HUD_CLOCK 63
+DEBUG:SCRIPT: HUD_CLOCK 64
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 65
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 66
+DEBUG:SCRIPT: HUD_CLOCK 67
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 68
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY tier MEDIUM->LOW tier=LOW scale=0.80
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 69
+DEBUG:SCRIPT: HUD_CLOCK 70
+DEBUG:SCRIPT: HUD_CLOCK 71
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 72
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 73
+DEBUG:SCRIPT: HUD_FINISH
+DEBUG:SCRIPT: SHELL_STATE RACE_FINISH
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_CLOCK 74
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 0->1 tier=LOW scale=0.75
+DEBUG:SCRIPT: HUD_CLOCK 75
+DEBUG:SCRIPT: SHELL_CAMPAIGN track=cathedral_of_ash position=5 trophy=nil improved=false unlocked=nil world_complete=false world_perfect=false
+DEBUG:SCRIPT: SHELL_RESULTS_FINAL fans=1113 rows=12
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_FINISH_HOLD
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_RESULT_ACTIONS champ_standings|results_next|main_menu
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 146
+DEBUG:SCRIPT: SHELL_RESULT_PAGE results
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=3 focus=1
+DEBUG:SCRIPT: CHAMP_NATIVE_RESULT {"rows":[{"status":"finished","total_time":294.06458331999,"position":1,"driver_id":"tex_rivers","points":25},{"status":"finished","total_time":294.81743485671,"position":2,"driver_id":"leo_cruz","points":20},{"status":"finished","total_time":295.14654841718,"position":3,"driver_id":"jax_monroe","points":16},{"status":"finished","total_time":295.6100467537,"position":4,"driver_id":"nia_solara","points":13},{"status":"finished","total_time":296.00501603188,"position":5,"driver_id":"mika_blaze","points":11},{"status":"finished","total_time":296.2728547354,"position":6,"driver_id":"valen_koa","points":9},{"status":"finished","total_time":296.80233574,"position":7,"driver_id":"imani_reed","points":7},{"status":"finished","total_time":297.1251664866,"position":8,"driver_id":"rhythm_kaur","points":5},{"status":"finished","total_time":297.48305229767,"position":9,"driver_id":"kira_pulse","points":4},{"status":"finished","total_time":299.47055539889,"position":10,"driver_id":"zoe_volt","points":3},{"status":"finished","total_time":300.03640115692,"position":11,"driver_id":"sage_chen","points":2},{"status":"finished","total_time":300.29911012802,"position":12,"driver_id":"luca_moretti","points":1}],"track":"cathedral_of_ash","index":3}
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_STANDINGS 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_continue|career|championship
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_STANDINGS world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_STANDINGS 126
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER OFF
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: CHAMP_NATIVE_START index=4 track=machine_reign grid=12 laps=3 difficulty=warm_up
+DEBUG:SCRIPT: SHELL_RACE_PHASE countdown
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: HUD_DIGIT 2
+DEBUG:SCRIPT: HUD_DIGIT 1
+DEBUG:SCRIPT: HUD_GO
+DEBUG:SCRIPT: SHELL_RACE_PHASE racing
+DEBUG:SCRIPT: HUD_CLOCK 1
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 2
+DEBUG:SCRIPT: HUD_CLOCK 3
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 4
+DEBUG:SCRIPT: HUD_CLOCK 5
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 6
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 7
+DEBUG:SCRIPT: HUD_CLOCK 8
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 1->2 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 9
+DEBUG:SCRIPT: HUD_CLOCK 10
+DEBUG:SCRIPT: HUD_CLOCK 11
+DEBUG:SCRIPT: HUD_CLOCK 12
+DEBUG:SCRIPT: HUD_CLOCK 13
+DEBUG:SCRIPT: HUD_CLOCK 14
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 2->3 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 15
+DEBUG:SCRIPT: HUD_CLOCK 16
+DEBUG:SCRIPT: HUD_CLOCK 17
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 18
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 19
+DEBUG:SCRIPT: HUD_CLOCK 20
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 3->4 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 21
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 22
+DEBUG:SCRIPT: HUD_CLOCK 23
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 24
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 25
+DEBUG:SCRIPT: HUD_CLOCK 26
+DEBUG:SCRIPT: HUD_CALLOUT lap
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD lap
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 27
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 4->5 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 28
+DEBUG:SCRIPT: HUD_CLOCK 29
+DEBUG:SCRIPT: HUD_CLOCK 30
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 31
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 32
+DEBUG:SCRIPT: HUD_CLOCK 33
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 5->6 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 34
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 35
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 36
+DEBUG:SCRIPT: HUD_CLOCK 37
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 38
+DEBUG:SCRIPT: HUD_CLOCK 39
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 6->7 tier=LOW scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 40
+DEBUG:SCRIPT: HUD_CLOCK 41
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 42
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 43
+DEBUG:SCRIPT: HUD_CLOCK 44
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 45
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 46
+DEBUG:SCRIPT: HUD_CLOCK 47
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 48
+DEBUG:SCRIPT: HUD_CLOCK 49
+DEBUG:SCRIPT: HUD_CLOCK 50
+DEBUG:SCRIPT: HUD_CALLOUT final_lap
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD final_lap
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 51
+DEBUG:SCRIPT: HUD_CLOCK 52
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 53
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 54
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 55
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY tier LOW->PERFORMANCE tier=PERFORMANCE scale=0.70
+DEBUG:SCRIPT: HUD_CLOCK 56
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 57
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 58
+DEBUG:SCRIPT: HUD_CLOCK 59
+DEBUG:SCRIPT: HUD_CLOCK 60
+DEBUG:SCRIPT: HUD_CLOCK 61
+DEBUG:SCRIPT: HUD_CLOCK 62
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 0->1 tier=PERFORMANCE scale=0.65
+DEBUG:SCRIPT: HUD_CLOCK 63
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 64
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_CLOCK 65
+DEBUG:SCRIPT: HUD_CLOCK 66
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 67
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 68
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 1->2 tier=PERFORMANCE scale=0.60
+DEBUG:SCRIPT: HUD_CLOCK 69
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 70
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 71
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 72
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 73
+DEBUG:SCRIPT: HUD_CLOCK 74
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 2->3 tier=PERFORMANCE scale=0.60
+DEBUG:SCRIPT: HUD_CLOCK 75
+DEBUG:SCRIPT: HUD_FINISH
+DEBUG:SCRIPT: SHELL_STATE RACE_FINISH
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_CLOCK 76
+DEBUG:SCRIPT: SHELL_CAMPAIGN track=machine_reign position=4 trophy=nil improved=false unlocked=nil world_complete=false world_perfect=false
+DEBUG:SCRIPT: SHELL_RESULTS_FINAL fans=1026 rows=12
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_FINISH_HOLD
+DEBUG:SCRIPT: HUD_CLOCK 77
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_RESULT_ACTIONS champ_standings|results_next|main_menu
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 146
+DEBUG:SCRIPT: SHELL_RESULT_PAGE results
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=3 focus=1
+DEBUG:SCRIPT: CHAMP_NATIVE_RESULT {"rows":[{"status":"finished","total_time":295.90347909098,"position":1,"driver_id":"nia_solara","points":25},{"status":"finished","total_time":297.11325083394,"position":2,"driver_id":"valen_koa","points":20},{"status":"finished","total_time":297.42189001843,"position":3,"driver_id":"zoe_volt","points":16},{"status":"finished","total_time":297.64553149162,"position":4,"driver_id":"mika_blaze","points":13},{"status":"finished","total_time":297.79810914039,"position":5,"driver_id":"luca_moretti","points":11},{"status":"finished","total_time":298.31335868169,"position":6,"driver_id":"sage_chen","points":9},{"status":"finished","total_time":299.72864911149,"position":7,"driver_id":"tex_rivers","points":7},{"status":"finished","total_time":300.24790396832,"position":8,"driver_id":"rhythm_kaur","points":5},{"status":"finished","total_time":301.109242037,"position":9,"driver_id":"imani_reed","points":4},{"status":"finished","total_time":301.44734194572,"position":10,"driver_id":"jax_monroe","points":3},{"status":"finished","total_time":301.70084014387,"position":11,"driver_id":"leo_cruz","points":2},{"status":"finished","total_time":301.9938810359,"position":12,"driver_id":"kira_pulse","points":1}],"track":"machine_reign","index":4}
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_STANDINGS 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_continue|career|championship
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_STANDINGS world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_STANDINGS 126
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER OFF
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: CHAMP_NATIVE_START index=5 track=frostfire_run grid=12 laps=3 difficulty=warm_up
+DEBUG:SCRIPT: SHELL_RACE_PHASE countdown
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: HUD_DIGIT 2
+DEBUG:SCRIPT: HUD_DIGIT 1
+DEBUG:SCRIPT: SHELL_RACE_PHASE racing
+DEBUG:SCRIPT: HUD_GO
+DEBUG:SCRIPT: HUD_CLOCK 1
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 2
+DEBUG:SCRIPT: HUD_CLOCK 3
+DEBUG:SCRIPT: HUD_CLOCK 4
+DEBUG:SCRIPT: HUD_CLOCK 5
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 6
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 7
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 8
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 3->4 tier=PERFORMANCE scale=0.60
+DEBUG:SCRIPT: HUD_CLOCK 9
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 10
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 11
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 12
+DEBUG:SCRIPT: HUD_CLOCK 13
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 14
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 4->5 tier=PERFORMANCE scale=0.60
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 15
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 16
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 17
+DEBUG:SCRIPT: HUD_CLOCK 18
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 19
+DEBUG:SCRIPT: HUD_HOLD amplify_ready
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 20
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 5->6 tier=PERFORMANCE scale=0.60
+DEBUG:SCRIPT: HUD_CLOCK 21
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 22
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 23
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 24
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 25
+DEBUG:SCRIPT: HUD_CLOCK 26
+DEBUG:SCRIPT: HUD_CALLOUT lap
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD lap
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 27
+DEBUG:SCRIPT: RIFF_AUTO_QUALITY pressure 6->7 tier=PERFORMANCE scale=0.60
+DEBUG:SCRIPT: HUD_CLOCK 28
+DEBUG:SCRIPT: HUD_CLOCK 29
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 30
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 31
+DEBUG:SCRIPT: HUD_CLOCK 32
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 33
+DEBUG:SCRIPT: HUD_CLOCK 34
+DEBUG:SCRIPT: HUD_CLOCK 35
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 36
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 37
+DEBUG:SCRIPT: HUD_CLOCK 38
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_CLOCK 39
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 40
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 41
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 42
+DEBUG:SCRIPT: HUD_CLOCK 43
+DEBUG:SCRIPT: HUD_CLOCK 44
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 45
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 46
+DEBUG:SCRIPT: HUD_CLOCK 47
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 48
+DEBUG:SCRIPT: HUD_CLOCK 49
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 50
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT final_lap
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 51
+DEBUG:SCRIPT: HUD_HOLD final_lap
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 52
+DEBUG:SCRIPT: HUD_CLOCK 53
+DEBUG:SCRIPT: HUD_CLOCK 54
+DEBUG:SCRIPT: HUD_CLOCK 55
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 56
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 57
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 58
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CLOCK 59
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 60
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 61
+DEBUG:SCRIPT: HUD_CLOCK 62
+DEBUG:SCRIPT: HUD_CLOCK 63
+DEBUG:SCRIPT: HUD_CLOCK 64
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 65
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CLOCK 66
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 67
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CLOCK 68
+DEBUG:SCRIPT: HUD_CALLOUT lost
+DEBUG:SCRIPT: HUD_HOLD lost
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 69
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CALLOUT section
+DEBUG:SCRIPT: HUD_CLOCK 70
+DEBUG:SCRIPT: HUD_HOLD section
+DEBUG:SCRIPT: HUD_CALLOUT amplify_ready
+DEBUG:SCRIPT: HUD_CALLOUT gained
+DEBUG:SCRIPT: HUD_CLOCK 71
+DEBUG:SCRIPT: HUD_HOLD gained
+DEBUG:SCRIPT: HUD_CALLOUT checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 72
+DEBUG:SCRIPT: HUD_HOLD checkpoint
+DEBUG:SCRIPT: HUD_CLOCK 73
+DEBUG:SCRIPT: HUD_CLOCK 74
+DEBUG:SCRIPT: HUD_FINISH
+DEBUG:SCRIPT: SHELL_STATE RACE_FINISH
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_CLOCK 75
+DEBUG:SCRIPT: SHELL_CAMPAIGN track=frostfire_run position=6 trophy=nil improved=false unlocked=nil world_complete=false world_perfect=false
+DEBUG:SCRIPT: SHELL_RESULTS_FINAL fans=1020 rows=12
+DEBUG:SCRIPT: SHELL_FOCUS RACE_FINISH 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_FINISH world
+DEBUG:SCRIPT: SHELL_NODES RACE_FINISH 1
+DEBUG:SCRIPT: HUD_CLOCK 76
+DEBUG:SCRIPT: HUD_FINISH_HOLD
+DEBUG:SCRIPT: SHELL_STATE RESULTS
+DEBUG:SCRIPT: SHELL_FOCUS RESULTS 1
+DEBUG:SCRIPT: SHELL_RESULT_ACTIONS champ_standings|results_next|main_menu
+DEBUG:SCRIPT: SHELL_VIEW RESULTS world
+DEBUG:SCRIPT: SHELL_NODES RESULTS 146
+DEBUG:SCRIPT: SHELL_RESULT_PAGE results
+DEBUG:SCRIPT: SHELL_REVEAL ready buttons=3 focus=1
+DEBUG:SCRIPT: CHAMP_NATIVE_RESULT {"rows":[{"status":"finished","total_time":293.27368724722,"position":1,"driver_id":"valen_koa","points":25},{"status":"finished","total_time":293.93542601753,"position":2,"driver_id":"luca_moretti","points":20},{"status":"finished","total_time":294.41702761266,"position":3,"driver_id":"nia_solara","points":16},{"status":"finished","total_time":294.97568167296,"position":4,"driver_id":"leo_cruz","points":13},{"status":"finished","total_time":295.50755340236,"position":5,"driver_id":"kira_pulse","points":11},{"status":"finished","total_time":295.58658267345,"position":6,"driver_id":"mika_blaze","points":9},{"status":"finished","total_time":297.21027277276,"position":7,"driver_id":"imani_reed","points":7},{"status":"finished","total_time":297.39135694563,"position":8,"driver_id":"sage_chen","points":5},{"status":"finished","total_time":297.55775435457,"position":9,"driver_id":"tex_rivers","points":4},{"status":"finished","total_time":299.37734963776,"position":10,"driver_id":"rhythm_kaur","points":3},{"status":"finished","total_time":300.24182435591,"position":11,"driver_id":"zoe_volt","points":2},{"status":"finished","total_time":300.82447445292,"position":12,"driver_id":"jax_monroe","points":1}],"track":"frostfire_run","index":5}
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_STANDINGS
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_STANDINGS 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_ceremony|career|championship
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_STANDINGS world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_STANDINGS 126
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_CEREMONY
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_CEREMONY
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_CEREMONY 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_finish
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_CEREMONY world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_CEREMONY 100
+DEBUG:SCRIPT: CHAMP_NATIVE_CHAMPION valen_koa
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CAREER
+DEBUG:SCRIPT: SHELL_STATE CAREER
+DEBUG:SCRIPT: SHELL_FOCUS CAREER 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS career_filter:all|career_filter:warm_up|career_filter:opening_act|career_filter:headliner|career_filter:encore|career_filter:legendary_set|championship|career_overview|main_menu
+DEBUG:SCRIPT: SHELL_VIEW CAREER world
+DEBUG:SCRIPT: SHELL_NODES CAREER 130
+DEBUG:SCRIPT: CHAMP_NATIVE_PASS {"race_wins":1,"titles":0,"best_finish":2,"worlds_won":0,"points":74,"races":5,"attempts":1,"completed":1,"podiums":2}

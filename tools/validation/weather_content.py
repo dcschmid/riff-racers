@@ -208,4 +208,6 @@ def validate(root, track_ids):
     need(pud['max_shift'] * (1 - pud['boldness']) > 0.3, 'ai.puddle: even the boldest driver steps out of a puddle that costs it almost nothing')
     need(0 < ai['control']['pivot'] < 1 and all(0 <= ai[k]['relief'] <= 1 for k in ('margin', 'cruise', 'brake')), 'control pivot and relief shares')
     need(ai['cruise']['base'] + ai['cruise']['boldness'] * ai['cruise']['pivot'] < 0.1, 'the AI never lifts more than a few percent of its cruise speed')
+    import atmosphere_content
+    errors.extend(atmosphere_content.validate(data, tracks))
     return errors

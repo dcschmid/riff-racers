@@ -4,8 +4,7 @@ local glow=require "game.ui.common.glow"
 local icons=require "game.ui.common.icons"
 local motion=require "game.ui.common.motion"
 local skin=require "game.ui.common.setup.skin"
-local surface=require "game.ui.common.setup.surface"
-local T=require "game.ui.common.setup.tokens"
+local T=require("game.ui.common.setup.tokens").neutral
 local M={}
 local GAP,HEIGHT=12,46
 function M.build(self,m,cx,y,width,selected,new_id)
@@ -21,14 +20,14 @@ function M.build(self,m,cx,y,width,selected,new_id)
             skin.display(self,x-16,y+31,"NEW",13,T.cyan)
         end
         local box=view.box(self,x,y,w,HEIGHT,{1,1,1,1})
-        surface.apply(box,on and "primary" or "button");rail.nodes[i]=box
-        skin.display(self,x-w/2+14,y,string.format("%02d",i),23,row.locked and T.muted or T.white)
+        gui.set_color(box,vmath.vector4(unpack(on and T.raised or T.navy)));rail.nodes[i]=box
+        skin.display(self,x-w/2+14,y,string.format("%02d",i),23,on and T.gold or row.locked and T.locked or T.white)
         local ix=x+w/2-23
         if row.locked then icons.lock(self,ix,y,23,T.muted)
         elseif row.trophy then icons.trophy(self,ix,y,29,row.trophy)
-        else icons.diamond(self,ix,y,24,T.orange) end
+        else icons.diamond(self,ix,y,24,T.cyan) end
     end
-    rail.marker=view.box(self,rail.x[selected or 1],y-HEIGHT/2-4,w-18,2,T.cyan)
+    rail.marker=view.box(self,rail.x[selected or 1],y-HEIGHT/2-4,w-18,3,T.orange)
     if not selected then gui.set_enabled(rail.marker,false) end
     return rail
 end

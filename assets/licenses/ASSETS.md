@@ -178,3 +178,13 @@ Zoe Volt (`zoe_volt`, `assets/processed/drivers/zoe-volt*.glb`) and the Drum & B
 geometry authored interactively in Blender through MCP (see `docs/zoe-volt-production.md`) from the user-supplied reference art registered as `zoe-volt-*` in
 `assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). No external mesh,
 texture, font or downloaded model was used.
+
+## Championship and career UI art
+
+`riff-career-presentation` contains original transparent driver portraits and an original vector trophy (CC0-1.0). Portraits use the canonical registered driver/placeholder meshes, rendered through live Blender MCP in isolated scenes; source GLBs and masters are unchanged. `assets/processed/ui/career-art.json` records identities, input/output checksums, framing, lighting and preview color conversion. The trophy source is `assets/processed/ui/career-trophy.svg`.
+
+`riff-metal-career-key-art` is an original AI-assisted UI illustration, generated locally with MOSS SFT (model license Apache-2.0). Its full prompt, seed, model source, runtime fingerprint and image checksum are in `assets/processed/ui/metal-career-banner.json`. This illustration is menu artwork, not a rendering or modification of playable track geometry; model weights are not shipped.
+
+## Championship show
+
+`riff-championship-show`: original stage, physical three-step podium, universal trophy and supplementary per-skeleton trophy animation, authored through live Blender MCP. `assets/blender/championship-presentation.blend` preserves the new production scene; `assets/processed/presentation/manifest.json` records original character/idle inputs and new outputs. No character mesh or race animation was replaced. Jax's supplemental portrait uses his own existing production model; unproduced drivers are marked as missing rather than shown as a generic substitute.

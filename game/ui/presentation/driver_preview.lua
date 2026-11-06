@@ -1,0 +1,31 @@
+-- Reusable native actor lifetime. Only the selected actor / actual podium occupants are instantiated.
+local catalog=require "game.ui.presentation.catalog"
+local M={}
+function M.create(id,position,rotation,clip)
+    local a=catalog[id]
+    if not a then return nil end
+    local p=position or vmath.vector3();p=p+vmath.vector3(0,-a.ground,0)
+    local root=factory.create(a.factory,p,rotation,nil,a.scale)
+    local actor={root=root,url=msg.url(nil,root,"model"),id=id,scale=a.scale,height=a.height}
+    model.play_anim(actor.url,clip or "stand_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.12})
+    return actor
+end
+function M.delete(actor) if actor then go.delete(actor.root,true) end end
+function M.raise(actor,trophy_factory)
+    if not actor then return end
+    local hand=model.get_go(actor.url,"hand.R")
+    local trophy=factory.create(trophy_factory)
+    go.set_parent(trophy,hand,false)
+    actor.hand,actor.trophy=hand,trophy
+    go.set_position(vmath.vector3(0,.045,0),trophy)
+    model.play_anim(actor.url,"trophy_raise",go.PLAYBACK_ONCE_FORWARD,{blend_duration=.12},function()
+        if go.exists(actor.root) then model.play_anim(actor.url,"trophy_hold",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.12}) end
+    end)
+end
+function M.update(actor)
+    if actor and actor.hand then
+        -- The grip follows the actual animated palm; compensate rotation so the heavy cup stays upright.
+        go.set_rotation(vmath.conj(go.get_world_rotation(actor.hand)),actor.trophy)
+    end
+end
+return M

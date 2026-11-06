@@ -1,5 +1,5 @@
--- Pure view-model for the Race Difficulty screen: one row per configured tier plus the previewed/committed
--- bookkeeping, copy and hint words. No gui calls, so it is unit-tested in tests/setup_model.lua.
+-- One active difficulty for both presentation and launch. `committed` remains the public selected index
+-- used by Driving Assists; focus never creates a second preview value.
 -- Tier data (grid, laps, AI, Fans, character) stays in difficulties.json; only presentation tone lives here and an
 -- unknown or new tier falls back to a rank-derived tone, so adding a tier never breaks the screen.
 local difficulty=require "game.core.race.difficulty"
@@ -48,23 +48,34 @@ function M.build(o)
     local committed=difficulty.index(difficulty.get(o.committed).id)
     return {rows=rows,count=count,committed=committed,default=difficulty.index(difficulty.default_id),tour=o.tour and true or false}
 end
--- The tier shown in the detail panel: the focused tier row, else (an action button has focus) the committed tier.
-function M.preview(m,focus)
-    if focus and focus>=1 and focus<=m.count then return focus end
-    return m.committed
+function M.preview(m) return m.committed end
+-- Horizontal selection stops at the ends; Down goes straight to Start. The action row is visually
+-- BACK, ASSISTS, START (indices count+3, count+2, count+1). Only tier movement changes the selection.
+function M.move(m,focus,name)
+    local delta=(name=="left" and -1 or name=="right" and 1)
+    if focus<=m.count then
+        if delta then local i=math.max(1,math.min(m.count,m.committed+delta));return i,i end
+        if name=="down" then return m.count+1 end
+        if name=="up" then return m.count+3 end
+    else
+        if name=="up" or name=="down" then return m.committed end
+        if delta then return math.max(m.count+1,math.min(m.count+3,focus-delta)) end
+    end
 end
 function M.confirm_word(kind)
     return kind=="gamepad" and "A" or kind=="both" and "ENTER / A" or "ENTER"
 end
-function M.state_label(m,index,kind)
-    if index==m.committed then return "SELECTED" end
-    return "PRESS "..M.confirm_word(kind).." TO SELECT"
-end
+function M.state_label(m,index) return index==m.committed and "SELECTED" or "" end
 -- Keycap words while a tier row has focus (action buttons use the widget's default CONFIRM words).
 M.TIER_HELP={
-    keyboard={{"ARROWS / WASD","MOVE"},{"ENTER","SELECT"},{"ESC","BACK"}},
-    gamepad={{"D-PAD / STICK","MOVE"},{"A","SELECT"},{"B","BACK"}},
-    both={{"ARROWS / WASD / D-PAD","MOVE"},{"ENTER / A","SELECT"},{"ESC / B","BACK"}},
+    keyboard={{"LEFT / RIGHT","DIFFICULTY"},{"ENTER","START RACE"},{"ESC","BACK"}},
+    gamepad={{"D-PAD / STICK","DIFFICULTY"},{"A","START RACE"},{"B","BACK"}},
+    both={{"LEFT / RIGHT / D-PAD","DIFFICULTY"},{"ENTER / A","START RACE"},{"ESC / B","BACK"}},
+}
+M.START_HELP={
+    keyboard={{"ARROWS / WASD","MOVE"},{"ENTER","START RACE"},{"ESC","BACK"}},
+    gamepad={{"D-PAD / STICK","MOVE"},{"A","START RACE"},{"B","BACK"}},
+    both={{"ARROWS / D-PAD","MOVE"},{"ENTER / A","START RACE"},{"ESC / B","BACK"}},
 }
 -- "RECOVERY ON  -  GUIDANCE OFF" for the committed summary; `assists` is state.settings.assists.
 function M.assists_line(assists)

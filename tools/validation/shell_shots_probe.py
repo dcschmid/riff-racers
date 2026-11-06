@@ -15,6 +15,7 @@ import menu_probe
 from menu_probe import Run,ROOT
 from hud_shots_probe import press,capture,clean,to_race
 from engine_args import evidence_dir
+from pause_probe import focus as pause_focus
 
 BUDGET=380
 def session(size,label):
@@ -36,19 +37,19 @@ def pause(size,out):
         press(run,'Escape');run.wait('SHELL_STATE PAUSE');shot('menu')
         start=run.log.stat().st_size
         # Confirmations: RETRY, TRACK SELECT and MAIN MENU; Escape answers NO and returns to the row that opened them.
-        press(run,'Down');press(run,'Return');run.wait('SHELL_CONFIRM retry');shot('confirm-retry')
+        pause_focus(run,'retry',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_CONFIRM retry');shot('confirm-retry')
         press(run,'Escape');run.wait('SHELL_CONFIRM none')
-        press(run,'Down');press(run,'Return');run.wait('SHELL_CONFIRM track_select');shot('confirm-track-select')
+        pause_focus(run,'track_select',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_CONFIRM track_select');shot('confirm-track-select')
         press(run,'Escape');run.wait('SHELL_CONFIRM none')
-        for _ in range(3):press(run,'Down')
+        pause_focus(run,'main_menu',lambda name:press(run,name))
         press(run,'Return');run.wait('SHELL_CONFIRM main_menu');shot('confirm-main-menu')
         press(run,'Right');shot('confirm-main-menu-yes-focus')
         press(run,'Escape');run.wait('SHELL_CONFIRM none')
         # Controls (the keyboard column leads), then Settings and Driving Assists from Pause.
-        for _ in range(2):press(run,'Up')
+        pause_focus(run,'help',lambda name:press(run,name))
         press(run,'Return');run.wait('SHELL_STATE HELP');shot('controls-keyboard')
-        press(run,'Escape');run.wait('SHELL_FOCUS PAUSE 4')
-        press(run,'Down');press(run,'Return');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');shot('settings')
+        press(run,'Escape');run.wait('SHELL_FOCUS PAUSE 5')
+        pause_focus(run,'pause_settings',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');shot('settings')
         for _ in range(20):press(run,'Left')
         shot('settings-master-min');press(run,'Left');press(run,'Right');time.sleep(.1);capture(out,'pause-settings-master-changing')
         from settings_probe import switch

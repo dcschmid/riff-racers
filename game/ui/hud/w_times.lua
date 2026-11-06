@@ -4,7 +4,7 @@
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local M={}
-local LABEL_X=-196
+local LABEL_X=-220
 local ROWS={
     {key="time",label="TIME",y=-22,scale=.66,hero=true},
     {key="lap",label="LAP",y=-60,scale=.5},
@@ -16,7 +16,7 @@ function M.build(scene,g)
     local w={rows={},last={}}
     for _,r in ipairs(ROWS) do
         local row={}
-        row.label=ui.text(scene,g,LABEL_X,r.y,{scale=.68})
+        row.label=ui.text(scene,g,LABEL_X,r.y,{scale=18/22})
         row.frac=ui.text(scene,g,0,r.y-1,{font="display",scale=r.scale*FRAC})
         row.whole=ui.text(scene,g,0,r.y,{font="display",scale=r.scale,pivot=gui.PIVOT_E,shadow=r.hero})
         ui.put(row.label,tokens.copy[r.key]);ui.tint(row.label,tokens.muted)
@@ -25,7 +25,7 @@ function M.build(scene,g)
         ui.at(row.frac,fx,r.y-1);ui.at(row.whole,fx-3,r.y)
         w.rows[r.key]=row
     end
-    w.new=ui.text(scene,g,LABEL_X+38,ROWS[3].y,{scale=.62})
+    w.new=ui.text(scene,g,LABEL_X+54,ROWS[3].y,{scale=18/22})
     ui.put(w.new,tokens.copy.new_best_lap:sub(1,3));ui.show(w.new,false)
     w.under=ui.box(scene,g,LABEL_X,-112,-LABEL_X,3)
     return w

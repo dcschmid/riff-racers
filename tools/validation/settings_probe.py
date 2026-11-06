@@ -5,7 +5,7 @@ Uses an isolated save, removed after verification. No settings are injected into
 """
 import json,os,re,sys,time
 from pathlib import Path
-from menu_probe import Run,key,ROOT
+from menu_probe import Run,key,ROOT,main_focus
 from hud_shots_probe import press,capture,clean
 OUT=ROOT/'build/evidence/settings'/sys.argv[2];OUT.mkdir(parents=True,exist_ok=True)
 def prefs(run):
@@ -25,7 +25,7 @@ def switch(run,name):
 def enter(run):
     run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(.7)
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-    for _ in range(2):press(run,'Down')
+    main_focus(run,'settings',lambda name:press(run,name))
     press(run,'Return');run.wait('SHELL_STATE SETTINGS');time.sleep(.5)
 def shot(name):time.sleep(.35);capture(OUT,name)
 def check(run):
@@ -36,6 +36,8 @@ def check(run):
     assert not errors,'Engine errors: '+repr(errors)
     nodes=[int(n) for n in re.findall(r'SHELL_NODES SETTINGS (\d+)',text)]
     assert nodes and max(nodes)<=380,('Settings node budget',nodes)
+    assert all(int(n)<=7 for n in re.findall(r'SHELL_SETTINGS_TEXT_LINES (\d+)',text)), 'Focused description exceeds its measured panel'
+    assert all(int(n)<=6 for n in re.findall(r'SHELL_SETTINGS_DIALOG \w+ default=dialog_no lines=(\d+)',text)), 'Dialog copy exceeds its measured panel'
     return max(nodes)
 def keyboard(size,full):
     profile='settings-qa-'+size+'-'+str(os.getpid());runs=[]
@@ -85,6 +87,7 @@ def keyboard(size,full):
         if full:
             change(run,'Right');assert prefs(run)['preferences']['accessibility']['hud_scale']==110
             press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return')
+            press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['accessibility']['reduced_fog']
             shot('accessibility-reduced')
         switch(run,'credits');shot('credits-action')
         press(run,'Return');run.wait('SHELL_STATE CREDITS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
@@ -102,7 +105,8 @@ def keyboard(size,full):
             final=prefs(run)
             assert final['master']==1 and final['preferences']['controls']['steering_deadzone']==.2
             assert final['preferences']['graphics']['render_scale']==0 and final['preferences']['accessibility']['hud_scale']==100
-            assert final['fans']==saved['fans'] and final['equipped']==saved['equipped'] and final['intro_seen']==saved['intro_seen']
+            assert not final['preferences']['accessibility']['reduced_fog']
+            assert final['fans']==saved['fans'] and final['progress']==saved['progress'] and final['intro_seen']==saved['intro_seen']
         print('SETTINGS PASS',size,'full' if full else 'shots','nodes',max(check(r) for r in runs),flush=True)
     finally:
         for r in runs:

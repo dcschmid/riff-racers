@@ -1,0 +1,68 @@
+{
+  "metal": {
+    "confirm": {
+      "category": "ui",
+      "bank": "ui",
+      "ui_volume": 1,
+      "theme": "metal",
+      "played": true,
+      "id": "confirm",
+      "gain": 1,
+      "pitch": 1.02
+    },
+    "global_navigation": {
+      "category": "ui",
+      "bank": "ui",
+      "ui_volume": 1,
+      "theme": "default",
+      "played": true,
+      "id": "navigate",
+      "gain": 1,
+      "pitch": 1.000304082716
+    }
+  },
+  "alternate": {
+    "confirm": {
+      "theme": "qa",
+      "pitch": 1.08,
+      "bank": "ui",
+      "id": "confirm",
+      "category": "ui",
+      "ui_volume": 1,
+      "gain": 0.7,
+      "played": true
+    },
+    "global_navigation": {
+      "theme": "default",
+      "pitch": 1.000304082716,
+      "bank": "ui",
+      "id": "navigate",
+      "category": "ui",
+      "ui_volume": 1,
+      "gain": 1,
+      "played": true
+    }
+  },
+  "invalid": {
+    "confirm": {
+      "pitch": 1.0107137416819,
+      "played": true,
+      "ui_volume": 1,
+      "bank": "ui",
+      "theme": "default",
+      "id": "confirm",
+      "category": "ui",
+      "gain": 1
+    },
+    "global_navigation": {
+      "pitch": 1.000304082716,
+      "played": true,
+      "ui_volume": 1,
+      "bank": "ui",
+      "theme": "default",
+      "id": "navigate",
+      "category": "ui",
+      "gain": 1
+    }
+  }
+}

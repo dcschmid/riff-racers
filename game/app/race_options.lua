@@ -9,6 +9,10 @@ function M.refresh(preserve_seed)
         state.launch.difficulty=override~="" and difficulty.get(override).id or state.settings.difficulty
         state.launch.assists={auto_recovery=state.settings.assists.auto_recovery,track_guidance=state.settings.assists.track_guidance}
     end
+    if state.launch.championship then
+        local run=require("game.core.championship.manager").active(state.settings,state.launch.world_id)
+        state.launch.race_id=require("game.core.championship.manager").race_id(run)
+    end
     state.launch.seed=tonumber(require("game.core.build_info").dev_config("racing.race_seed",""))
         or (preserve_seed and state.launch.seed) or math.floor(socket.gettime()*1000)%2147483646+M.serial
 end
@@ -27,11 +31,13 @@ local function weather_options(probe)
     -- Any automated run (probes, benchmarks, art captures) is a dry race unless it asks for weather: the recorded baselines stay what they were.
     for _,key in ipairs(AUTOMATED) do local v=cfg(key);if v~="" and v~="0" then probe=true end end
     local explicit=false
-    for _,key in ipairs({"weather_seed","weather_state","weather_scenario","weather_thaw","wetness","snow","snow_packed","weather_preset"}) do if cfg(key)~="" then explicit=true end end
+    for _,key in ipairs({"weather_seed","weather_state","weather_scenario","weather_thaw","wetness","snow","snow_packed","weather_preset","atmosphere","atmosphere_force"}) do if cfg(key)~="" then explicit=true end end
     local mode=cfg("weather")
     if mode=="off" or (probe and not explicit and mode~="on") then return nil end
     local options={laps=tonumber(cfg("foundation_laps")),seed=tonumber(cfg("weather_seed")),scenario=cfg("weather_scenario")~="" and cfg("weather_scenario") or nil,
         peak=cfg("weather_peak")~="" and cfg("weather_peak") or nil,thaw=cfg("weather_thaw")=="1" or nil,log=cfg("weather_log")=="1" and print or nil}
+    options.atmosphere=string.lower(cfg("atmosphere"))
+    options.force_atmosphere=cfg("atmosphere_force")=="1"
     local state=string.lower(cfg("weather_state"))
     if state=="auto" then state="" end
     if state~="" or cfg("wetness")~="" or cfg("snow")~="" or cfg("snow_packed")~="" then
@@ -40,12 +46,18 @@ local function weather_options(probe)
     -- racing.weather_preset=clear|light_rain|heavy_rain|snow|heavy_snow|wet_road|snow_road: the developer presets of the F-key overlay (weather/debug.lua), from the start
     local preset=PRESETS[string.lower(cfg("weather_preset"))]
     if preset then options.override={state=preset.state,wetness=preset.wetness,snow=preset.snow,packed=preset.packed} end
+    for _,p in ipairs(require("game.core.weather.debug").PRESETS) do
+        if p.id==string.lower(cfg("weather_preset")) and p.atmosphere then
+            options.atmosphere=p.atmosphere
+            if p.state then options.override={state=p.state[1]} end
+        end
+    end
     return options
 end
 function M.runtime(probe)
     if probe then local weather=weather_options(true);return weather and {weather=weather} or {} end
     local launch=state.launch or {};local override=require("game.core.build_info").dev_config("racing.difficulty","")
-    return {difficulty=override~="" and difficulty.get(override).id or launch.difficulty or "headliner",
+    return {difficulty=launch.locked and launch.difficulty or (override~="" and difficulty.get(override).id or launch.difficulty or "headliner"),
           assists=launch.assists,seed=launch.seed,mode=launch.mode,humans=launch.humans,
           telemetry=require("game.core.build_info").dev_config("racing.ai_telemetry","0")=="1" or require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1",
           debug_scoring=require("game.core.build_info").dev_config("racing.scoring_debug","0")=="1",weather=weather_options(false),

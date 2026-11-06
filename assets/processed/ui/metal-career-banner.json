@@ -1,0 +1,33 @@
+{
+  "purpose": "Original AI-assisted Metal-world UI key art, not playable geometry or a race screenshot",
+  "provider": "Local Image AI Service",
+  "model": "MOSS SFT",
+  "model_license": "Apache-2.0",
+  "model_source": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+  "image_id": "b46bbee85b6443ebba2fc7ed62382517",
+  "request": {
+    "prompt": "Premium stylized 3D arcade kart racing game key art, music festival metal world at blue hour. Wide cinematic environmental illustration, a grand outdoor rock concert main stage on the RIGHT of frame framed by monumental curved steel horns and towering speaker stacks, warm amber stage lights, cyan and magenta practical concert lighting, a distant faceted mountain skyline and a flowing smooth racing road in the foreground. Rich indigo night sky, atmospheric volumetric festival beams, warm sparks and tiny crowd lights, chunky graphic silhouettes, carefully beveled forms with clean stylized smooth shading, colorful high-end anime racing art direction. Strong visual depth and dramatic lighting, beautiful restrained palette of midnight blue, violet, warm gold and selective cyan. Keep the LEFT half quiet and dark with a clear open road so UI text can remain readable. The festival stage and illuminated steel structures are the focal point on the right, the upper third includes a readable skyline. No cars, no drivers, no characters, no interface, no typography, no lettering, no logos, no watermark. Full bleed game menu environment illustration, polished game promotional art.",
+    "model": "moss",
+    "seed": 33719,
+    "size": "1024x576",
+    "steps": 50,
+    "cfg_scale": 3.0,
+    "negative_prompt": "photorealistic, photograph, realistic dirty grunge, mobile low poly, primitive blockout, wireframe, triangle grid, PS1, text, letters, logos, watermark, vehicles, cars, people, clutter",
+    "sampler": "euler",
+    "mode": "text",
+    "strength": 0.65,
+    "feather": 8,
+    "preset": "none"
+  },
+  "sampling": {
+    "steps": 50,
+    "cfg": 3.0,
+    "sampler": "euler",
+    "scheduler": "discrete",
+    "shift": 5.0
+  },
+  "runtime_revision": "a77d3623180b2bc1886f3dd04c0aa04156a987ef",
+  "fingerprint": "9cd116f306a39885e255d9b7abe9d97d000aa0318c078d77c04c2cecc09916ec",
+  "output": "assets/processed/ui/metal-career-banner.png",
+  "sha256": "2755a489d6f09b85d12b4d233f2495a343f52d301ef701432d2ca02637404593"
+}

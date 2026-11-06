@@ -7,6 +7,7 @@ local M={}
 local function clock(seconds) return string.format("%d:%05.2f",math.floor((seconds or 0)/60),(seconds or 0)%60) end
 function M.enter(self)
     local current=state.current
+    if current=="RECONNECT" then return require("game.ui.reconnect").enter(self) end
     local track=state.launch and content.track(state.launch.track_id)
     if current=="RACE_LOADING" then
         view.background(self)
@@ -23,16 +24,6 @@ function M.enter(self)
         local laps=require("game.core.race.difficulty").get(state.launch.difficulty).lap_count
         view.text(self,70,128,content.world(track.world_id).config.name.."   /   "..laps.." LAPS",24,view.accent)
         view.button(self,965,110,245,"SKIP / START","skip_reveal")
-    elseif current=="RECONNECT" then
-        view.background(self,.9);view.header(self,"YOUR BAND IS ON HOLD","RECONNECT CONTROLLER")
-        local devices=require "game.core.input.devices"
-        for i=1,2 do
-            local slot=devices.slots[i]
-            if slot then view.text(self,70,445-(i-1)*65,"P"..i.." / "..devices.description(i)..(slot.lost and " / DISCONNECTED" or " / CONNECTED"),28,slot.lost and view.accent or view.muted) end
-        end
-        view.text(self,70,245,devices.missing() and "Press Start / Confirm on an available controller to reclaim the missing slot." or "Controllers restored. Confirm to continue.",24)
-        view.text(self,70,195,"Race progress is preserved.",22,view.muted)
-        if state.controller_error then view.text(self,70,145,state.controller_error,20,view.accent) end
     elseif current=="RACE_FINISH" then
         local session=bridge.current
         if session and session.mode=="coop" then
@@ -50,10 +41,12 @@ function M.enter(self)
     end
     view.finish(self,self.device)
 end
-function M.update(self)
+function M.update(self,dt)
+    if state.current=="RECONNECT" then return require("game.ui.reconnect").update(self,dt) end
     if self.loading then gui.set_text(self.loading,"LOADING"..string.rep(".",math.floor(self.time*3)%4)) end
 end
 function M.action(self,name,action)
+    if state.current=="RECONNECT" then return require("game.ui.reconnect").action(self,name,action) end
     if view.move(self,name) then return end
     if name=="confirm" or (state.current=="RACE_INTRO" and name=="any") then
         view.send(action.x and view.hit(self,action.x,action.y) or view.command(self))

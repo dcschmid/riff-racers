@@ -66,7 +66,7 @@ function M.resolve(raw,id)
     local weights={}
     for _,entry in ipairs(list) do weights[entry.id]=entry.weight/total end
     return {id=id or "custom",ladder=raw.ladder or "rain",rungs=rungs,rung_of=rung_of,allowed=allowed,
-        scenarios=list,weights=weights,look=raw.look,declared=raw~=data.default_profile}
+        scenarios=list,weights=weights,atmosphere=raw.atmosphere,look=raw.look,declared=raw~=data.default_profile}
 end
 -- Can this scenario run inside the profile's allowed rungs? (tests and forced scenarios ask; the profile list is already filtered)
 function M.can_run(profile,id)

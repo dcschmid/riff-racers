@@ -35,6 +35,12 @@ whole,frac=derive.clock_parts(134.328)
 check(whole=="2:14" and frac==".32","clock_parts 134.328")
 check(derive.clock(0)=="0:00.00" and derive.clock(nil)=="0:00.00" and derive.clock(-3)=="0:00.00","clock clamps empty values")
 check(derive.clock(600.5)=="10:00.50","clock minutes beyond 9")
+local timing={elapsed=82.5}
+local finisher={finished=true,finish_time=80.25}
+check(derive.race_time(timing,{finished=false})==82.5,"active player time follows the race")
+timing.elapsed=90
+check(derive.race_time(timing,finisher)==80.25,"finished player time stays frozen while the field races on")
+check(derive.clock(derive.race_time(timing,finisher))=="1:20.25","Solo/Co-op use the player's authoritative finish time")
 check(derive.delta(41.0,41.52)=="-0.52" and derive.delta(42.1,41.0)=="+1.10" and derive.delta(1,nil)==nil,"lap delta text")
 check(derive.round_distance(47)==45 and derive.round_distance(101)==100 and derive.round_distance(156)==160,"distance rounding")
 
@@ -87,10 +93,13 @@ end
 local gate_session=session({x=0,z=0,yaw=0,speed=0},driver{node=1})
 local rel,meters=derive.guidance(gate_session,1)
 check(rel>1.5 and rel<1.6,"a checkpoint to +x while facing +z is to the left (positive)")
+check(derive.direction_label(rel)=="< LEFT","co-op labels the same positive bearing as the solo arrow")
 check(near(meters,200,1e-6),"guidance straight distance")
 gate_session.karts[1].yaw=math.pi
 rel=derive.guidance(gate_session,1)
 check(rel<-1.5 and rel>-1.6,"facing -z puts +x on the right (negative)")
+check(derive.direction_label(rel)=="RIGHT >","co-op labels the same negative bearing as the solo arrow")
+for _,angle in ipairs({-.3,0,.3}) do check(derive.direction_label(angle)=="AHEAD","co-op keeps the forward dead band") end
 local valid=session({x=100,z=0,yaw=math.pi/2,speed=0},driver{node=2,valid_progress=true,last_gate=1,next_gate=2})
 rel,meters=derive.guidance(valid,1)
 check(near(rel,0,1e-6) and near(meters,100,1e-6),"driving at the gate reads dead ahead")
@@ -113,7 +122,8 @@ check(not derive.wrong_way_raw(paused,1),"paused never flags")
 local sizes={{1280,720},{1920,1080},{2560,1440},{2560,1080},{1024,768},{1280,800},{980,650}}
 for _,s in ipairs(sizes) do
     local f=frame.compute(s[1],s[2])
-    local rects=layout.rects(f)
+    for _,scale in ipairs({.9,1,1.2}) do
+    local rects=layout.rects(f,scale)
     local names={}
     for name in pairs(rects) do names[#names+1]=name end
     table.sort(names)
@@ -121,6 +131,7 @@ for _,s in ipairs(sizes) do
     for i=1,#names do for j=i+1,#names do
         check(layout.exclusive_pair(names[i],names[j]) or not layout.overlap(rects[names[i]],rects[names[j]]),string.format("%s and %s are disjoint at %dx%d",names[i],names[j],s[1],s[2]))
     end end
+end
 end
 local base=layout.anchors(frame.compute(1280,720))
 for _,s in ipairs({{1920,1080},{2560,1440}}) do
@@ -134,13 +145,56 @@ check(wide.l<0 and wide.r>1280,"ultrawide pins to the real window edges")
 local tall=layout.edges(frame.compute(1024,768))
 check(tall.t>720 and tall.b<0,"4:3 pins to the taller window")
 local e=layout.edges(frame.compute(1280,720))
-check(e.l==60 and e.r==1220 and e.t==682 and e.b==38,"reference edges")
+check(e.l==52 and e.r==1228 and e.t==682 and e.b==38,"reference edges")
 check(layout.exclusive_pair("BC","C") and layout.exclusive_pair("C","BC") and not layout.exclusive_pair("TL","TR"),"only the declared clusters may share space")
 local sx,sy,sw,sh=layout.scrim("TL")
-check(sw==238 and sh==200 and sx==105 and sy==-86,"scrim covers the padded cluster")
+check(sw==248 and sh==204 and sx==110 and sy==-88,"scrim covers the padded cluster")
 for name,box in pairs(layout.scrim_box) do
     local ext=layout.extent[name]
     check(box[1]>=ext[1] and box[2]>=ext[2] and box[3]<=ext[3] and box[4]<=ext[4],name.." scrim content box fits its extent")
+end
+
+-- Weather dimensions describe the actual widget, including both 18-unit lines.
+local wx_bounds=layout.weather_bounds()
+check(layout.weather.text_size>=18,"weather and road labels keep an actual readable size")
+do
+    local v={weather={show=false,road=""},feed={text=""},drift={label=""}}
+    local _,_,_,dry_h=layout.scrim("TR",8,v)
+    v.weather.show=true
+    local _,_,_,sky_h=layout.scrim("TR",8,v)
+    v.weather.road="WET ROAD"
+    local _,_,_,road_h=layout.scrim("TR",8,v)
+    check(dry_h<sky_h and sky_h<road_h,"weather backing grows with the actual visible lines")
+    local _,_,_,quiet_h=layout.scrim("BL",8,v)
+    v.drift.label="DRIFT"
+    local _,_,_,drift_h=layout.scrim("BL",8,v)
+    v.feed.text="GROOVE GAIN"
+    local _,_,_,feed_h=layout.scrim("BL",8,v)
+    check(quiet_h<drift_h and drift_h<feed_h,"Groove backing leaves more track visible while feedback is quiet")
+end
+for i,v in ipairs(wx_bounds) do
+    local covered=(i<3 and v>=layout.scrim_box.TR[i]) or (i>=3 and v<=layout.scrim_box.TR[i])
+    check(covered,"weather content is covered by the timer/weather scrim")
+end
+local wx=require "game.ui.hud.weather"
+local out={}
+check(not wx.describe(out,nil).show,"no weather indicator when the session has no weather")
+local wet={enabled=true,current_state="heavy_rain",snow_amount=0,road_wetness=.7}
+wx.describe(out,wet);check(out.show and out.kind=="rain" and out.road=="WET ROAD","shared Solo/Co-op heavy rain words")
+wet.current_state="heavy_snow";wet.snow_amount=.8;wet.road_wetness=.1;wet.snow_packed=.8
+wx.describe(out,wet);check(out.kind=="snow" and out.road=="PACKED SNOW","shared Solo/Co-op packed snow words")
+wet.road_wetness=.5;wx.describe(out,wet);check(out.road=="SLUSH","shared slush priority")
+local split=require "game.ui.coop.hud_layout"
+for _,size in ipairs(sizes) do
+    local f=frame.compute(size[1],size[2])
+    for _,scale in ipairs({.9,1,1.2}) do
+        for slot,rects in ipairs(split.rects(f,scale)) do
+            local half={x0=f.x0,x1=f.x1,y0=slot==1 and 360 or f.y0,y1=slot==1 and f.y1 or 360}
+            for name,r in pairs(rects) do check(layout.inside(r,half),"co-op "..slot.." "..name.." stays in its real viewport") end
+            check(not layout.overlap(rects.TL,rects.TR) and not layout.overlap(rects.BL,rects.BR)
+                and not layout.overlap(rects.TL,rects.BL) and not layout.overlap(rects.TR,rects.BR),"co-op panels stay disjoint at every HUD scale")
+        end
+    end
 end
 
 -- callouts -----------------------------------------------------------------------------------------

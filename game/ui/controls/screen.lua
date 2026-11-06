@@ -17,7 +17,8 @@ function M.enter(self)
     local launch=state.launch or {}
     local world=launch.world_id and content.world(launch.world_id) or content.worlds[state.world_index]
     c.kind=c.kind or view.input_kind(self)
-    chrome.begin(self,{accent=chrome.world_accent(world),opacity=.9,tint=world and (world.menu_background or world.config.environment.sky),
+    local theme=require("game.ui.common.theme").resolve(world,nil,self.theme_definitions)
+    chrome.begin(self,{theme=theme,opacity=.9,
         kicker="FIND YOUR RHYTHM",title="CONTROLS",context=model.context(c.kind)})
     local body=chrome.layer(self,"body",{dx=transition.OFFSET.x,dy=transition.OFFSET.y})
     self.into=body.node

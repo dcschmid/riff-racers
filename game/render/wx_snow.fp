@@ -7,6 +7,8 @@ uniform fs_uniforms {
     mediump vec4 wx_tint;    // rgb colour of the snow, w base opacity
 };
 out vec4 out_fragColor;
+in highp vec3 atm_world;
+#include "/game/render/atmosphere.glsl"
 void main() {
     vec2 q = var_uv * 2.0 - 1.0;
     float r = length(q);
@@ -15,5 +17,6 @@ void main() {
     float arms = pow(abs(cos(angle * 3.0)), 6.0);
     float crystal = (1.0 - smoothstep(.0, .95, r)) * arms * (1.0 - smoothstep(.2, .6, var_depth));
     float a = clamp(disc * .75 + crystal * .55, 0.0, 1.0) * var_alpha * wx_tint.w;
-    out_fragColor = vec4(wx_tint.rgb * a, a);
+    if (!(a>.001)) discard;
+    out_fragColor = vec4(mix(wx_tint.rgb,atm_color.rgb,atm_amount(atm_world)*.65) * a, a);
 }

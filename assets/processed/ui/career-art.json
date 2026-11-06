@@ -1,0 +1,193 @@
+{
+  "purpose": "Canonical registered driver portraits rendered in isolated live Blender MCP scenes; no source meshes or roster changes",
+  "license": "CC0-1.0",
+  "drivers": {
+    "mika_blaze": {
+      "asset_id": "mika_blaze",
+      "source": "assets/processed/drivers/mika-blaze.glb",
+      "portrait": "mika_blaze.png",
+      "headshot": "mika_blaze_head.png"
+    },
+    "kira_pulse": {
+      "asset_id": "kira_pulse",
+      "source": "assets/processed/drivers/kira-pulse.glb",
+      "portrait": "kira_pulse.png",
+      "headshot": "kira_pulse_head.png"
+    },
+    "tex_rivers": {
+      "asset_id": "tex_rivers",
+      "source": "assets/processed/drivers/tex-rivers.glb",
+      "portrait": "tex_rivers.png",
+      "headshot": "tex_rivers_head.png"
+    },
+    "nia_solara": {
+      "asset_id": "nia_solara",
+      "source": "assets/processed/drivers/nia-solara.glb",
+      "portrait": "nia_solara.png",
+      "headshot": "nia_solara_head.png"
+    },
+    "rhythm_kaur": {
+      "asset_id": "rhythm_kaur",
+      "source": "assets/processed/drivers/rhythm-kaur.glb",
+      "portrait": "rhythm_kaur.png",
+      "headshot": "rhythm_kaur_head.png"
+    },
+    "zoe_volt": {
+      "asset_id": "zoe_volt",
+      "source": "assets/processed/drivers/zoe-volt.glb",
+      "portrait": "zoe_volt.png",
+      "headshot": "zoe_volt_head.png"
+    },
+    "jax_monroe": {
+      "asset_id": "driver_01",
+      "source": "assets/processed/drivers/driver-01.glb",
+      "portrait": "jax_monroe.png",
+      "headshot": "jax_monroe_head.png"
+    },
+    "luca_moretti": {
+      "asset_id": "jax_riot",
+      "source": "assets/processed/drivers/jax-riot.glb",
+      "portrait": "luca_moretti.png",
+      "headshot": "luca_moretti_head.png"
+    },
+    "leo_cruz": {
+      "asset_id": "nova_pulse",
+      "source": "assets/processed/drivers/nova-pulse.glb",
+      "portrait": "leo_cruz.png",
+      "headshot": "leo_cruz_head.png"
+    },
+    "sage_chen": {
+      "asset_id": "miles_groove",
+      "source": "assets/processed/drivers/miles-groove.glb",
+      "portrait": "sage_chen.png",
+      "headshot": "sage_chen_head.png"
+    },
+    "valen_koa": {
+      "asset_id": "ella_rune",
+      "source": "assets/processed/drivers/ella-rune.glb",
+      "portrait": "valen_koa.png",
+      "headshot": "valen_koa_head.png"
+    },
+    "imani_reed": {
+      "asset_id": "kira_volt",
+      "source": "assets/processed/drivers/kira-volt.glb",
+      "portrait": "imani_reed.png",
+      "headshot": "imani_reed_head.png"
+    }
+  },
+  "inputs": {
+    "assets/processed/drivers/mika-blaze.glb": "2f00227e2bdc709de0f6be9f6a9cc791259653c2bc833e1c2e38813b371fdba1",
+    "assets/processed/drivers/kira-pulse.glb": "038d721af5dcff0b4ac584413ee669c3aa902709b35bb05fe2190b7700d3c8b0",
+    "assets/processed/drivers/tex-rivers.glb": "d5a19f6b6a15e4a03df10118eab1e8eb7e4fba6aaaa6259ae30b60da804f9961",
+    "assets/processed/drivers/nia-solara.glb": "e8f0a95855da406c2e6b66c405d850e629d570a4d347bcf37fc17bb39b06b96c",
+    "assets/processed/drivers/rhythm-kaur.glb": "c0cb5d327a7244baad685ebbf1a5281bd004a6bd32593b3c9f3a1c133e89f4dd",
+    "assets/processed/drivers/zoe-volt.glb": "31b3f7d86e33552df14eb7f7ebf0391a16f1617293a6490817c040b5d5316799",
+    "assets/processed/drivers/driver-01.glb": "d8a4ad14694238c3a3c1c0552cc26ac428ff40be829c6cff25b8945ec7f72d9f",
+    "assets/processed/drivers/jax-riot.glb": "440b4cc5fdfc4472be31f88959642fb6194012b8eeca5a1947ad1caf9d5d3c8b",
+    "assets/processed/drivers/nova-pulse.glb": "090857d4995bcbb50b6bedfbe8b8388e2be5a73d629fbe49ca3323ec74001930",
+    "assets/processed/drivers/miles-groove.glb": "00def2c47d192183c68769d32243792bc08108b8a46a12ce0a338db40c18466a",
+    "assets/processed/drivers/ella-rune.glb": "c8e5df597a1a52a7d46797e85c2a0ed9f0f46df4cdcb0a0b0a9ff700df187a9e",
+    "assets/processed/drivers/kira-volt.glb": "9d347147b054d95c1ae210aa8e5b1a29393b782f5b5c2234bc151998dd80c000"
+  },
+  "outputs": {
+    "assets/processed/ui/drivers/imani_reed.png": "507a42dd5c099f149aea84d0269aac947861a099238335b3d51de7a22653a291",
+    "assets/processed/ui/drivers/imani_reed_head.png": "e4b8cf82483f8efe334d340b002b3c3260400d33e264682ab8862ad209547441",
+    "assets/processed/ui/drivers/jax_monroe.png": "39465b9a0f574f249c070d35f10dd9113c692b0ec8f75cbf4ea4914d1b3d7182",
+    "assets/processed/ui/drivers/jax_monroe_head.png": "b667c72d89bf2c44fb9fa95cdcb3d40fabc94b1c013009fa12e7a6047226985d",
+    "assets/processed/ui/drivers/kira_pulse.png": "3c2d1fcd7e8a286d647f71f5026394c1016e4e0de27af0f42ba6d34b2c0f8a03",
+    "assets/processed/ui/drivers/kira_pulse_head.png": "e19b2c69059186411a7bcd01b49a69211c4d11795986e3b912905461a89b5ef3",
+    "assets/processed/ui/drivers/leo_cruz.png": "142ae6a483b7a6739f1de8d4111ce47107b2883c86106a93f09c0d330c554181",
+    "assets/processed/ui/drivers/leo_cruz_head.png": "d8777119f3bca5d7276b45896a53e38a184ca5014c28626d40ebccc4c9ecce51",
+    "assets/processed/ui/drivers/luca_moretti.png": "d035fa9b9025c7455108a3f4bc237eee17a98a98efc139932fedb938f6577df2",
+    "assets/processed/ui/drivers/luca_moretti_head.png": "9d9834b3995fc68b9ed2e13d387510f628c60af147f51afb78dc82418a5ba878",
+    "assets/processed/ui/drivers/mika_blaze.png": "04bc570bef0d5672c3c04422dc68979ddf27233a9710e2c742eff4c6e4d691d2",
+    "assets/processed/ui/drivers/mika_blaze_head.png": "dbdb4cae84d43a71bfc568fa6423c4fdad270c32c5dd192e639f04526aac7757",
+    "assets/processed/ui/drivers/nia_solara.png": "65b98a611ab0c4214e5348698748e13ae51ef6cfe073e9ad95c909a954acdeab",
+    "assets/processed/ui/drivers/nia_solara_head.png": "855e4d797d938702be314e8b41e3c04c6fe40a5e9a95ad5a800814f147db2fd7",
+    "assets/processed/ui/drivers/rhythm_kaur.png": "0596830a356f009f95c6655039af6ff585fefe725dd731bc9d91d465279699ad",
+    "assets/processed/ui/drivers/rhythm_kaur_head.png": "d269e32e4f066356097c707592b225453e35e42755128157aa1c5c89239e5df0",
+    "assets/processed/ui/drivers/sage_chen.png": "bb4df0995480ea966427baa22e8747a0b9649550fc28b514f19d370248ab9eca",
+    "assets/processed/ui/drivers/sage_chen_head.png": "4405fb072b507047be5dcd4f4bb129f562d833a98154d9c641c0544cd5dfe378",
+    "assets/processed/ui/drivers/tex_rivers.png": "854d007964124651f7f5b8c0b03739e1e9ead128696309964019b53690285b0d",
+    "assets/processed/ui/drivers/tex_rivers_head.png": "8633d894b5eb33bf5aa5b484fbdf64c38e02ed64fcaaedb99421d675e7f56b9b",
+    "assets/processed/ui/drivers/valen_koa.png": "28eb4255c54c91b93e100b2c1a7b08adfe35a49f25a1cf979c6e8a939600a4b1",
+    "assets/processed/ui/drivers/valen_koa_head.png": "2089fe8efbdafa28805ddad2071e1862ad73d75d8b60bc57a37de4863349f0be",
+    "assets/processed/ui/drivers/zoe_volt.png": "627cd658139e78b426a1e600e1bd25768dafc07c6d6bf602b0bb9b88a989073a",
+    "assets/processed/ui/drivers/zoe_volt_head.png": "3af0adc1ca473d571afe5340388d48e28c4d8364ee74ebe02429c32991ef9f5f",
+    "assets/processed/ui/career-trophy.svg": "7e2e9b1b547e572373b18b7c480da299d5a7138903fd48fd392d8b4d7e91cc26",
+    "assets/processed/ui/career-trophy.png": "bdb114ec1df93031e04f4b64c43f60a3c2b8545cd5347988897e96c633d9baf5"
+  },
+  "render": {
+    "blender": "5.2.2",
+    "engine": "CYCLES",
+    "samples": 32,
+    "portrait": [
+      384,
+      512
+    ],
+    "headshot": [
+      192,
+      192
+    ],
+    "transparent": true,
+    "view_transform": "Standard",
+    "exposure": -0.15,
+    "color_gamma": 2.2,
+    "camera_offset": [
+      1.1,
+      -5,
+      0.25
+    ],
+    "crop": "portrait: top - span * .44, span height * .64; headshot: top - span * .43, span height * .36",
+    "lighting": {
+      "key": {
+        "location": [
+          2,
+          -4,
+          5
+        ],
+        "power": 450,
+        "color": [
+          1,
+          0.88,
+          0.75
+        ]
+      },
+      "fill": {
+        "location": [
+          -3,
+          -2,
+          3
+        ],
+        "power": 330,
+        "color": [
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "rim": {
+        "location": [
+          1,
+          2,
+          4
+        ],
+        "power": 550,
+        "color": [
+          0.2,
+          0.85,
+          1
+        ]
+      }
+    },
+    "preview_material": {
+      "roughness": 0.72,
+      "metallic": 0
+    },
+    "lighting_shapes": {
+      "portrait": "DISK",
+      "headshot": "SQUARE"
+    }
+  },
+  "trophy": "Original code-native SVG, rasterized with ImageMagick; music-note gold cup, no external artwork"
+}

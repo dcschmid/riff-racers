@@ -1,6 +1,6 @@
 -- In-race HUD. The nodes are built at runtime by game.ui.hud.hud from the pure view-model (game.ui.hud.model);
 -- this script only decides when the HUD is visible and feeds it the live session. Solo uses the new HUD;
--- co-op keeps game.ui.coop.hud unchanged.
+-- co-op uses the same drawing helpers in independent viewport groups.
 local bridge=require "game.core.session"
 local state=require "game.app.state"
 local hud=require "game.ui.hud.hud"
@@ -12,6 +12,7 @@ function init(self)
     -- Opt-in art review captures (racing.showcase) frame the characters without HUD.
     if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post(".","disable") end
     self.hud=hud.new()
+    ctx.theme_definitions=require("game.ui.theme_probe").definitions()
     -- racing.hud_preview=<scenario>: draw the HUD from a scripted synthetic session (probes, art review).
     local scenario=require("game.core.build_info").dev_config("racing.hud_preview","")
     if scenario~="" then self.preview_mod=require "game.ui.hud.preview";self.preview=self.preview_mod.new(scenario) end
@@ -42,7 +43,12 @@ function update(self,dt)
     if coop then
         hud.visible(self.hud,false)
         local coop_hud=require "game.ui.coop.hud"
-        self.coop=self.coop or coop_hud.new()
+        if not self.coop then
+            self.coop=coop_hud.new()
+            if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+                print("HUD_COMBINED_NODES "..(#self.hud.scene.nodes+#self.coop.scene.nodes+2))
+            end
+        end
         coop_hud.visible(self.coop,not hidden)
         if not hidden then coop_hud.step(self.coop,session) end
         return

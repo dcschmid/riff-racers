@@ -11,6 +11,9 @@ M.copy={reveal="RACE RESULTS",best="NEW BEST",upgraded="TROPHY UPGRADED",unlocke
     hint_next=pages.copy.hint_next,hint_final=pages.copy.hint_final}
 M.TITLE={results="RACE RESULTS",performance="PERFORMANCE",next="WHAT'S NEXT"}
 local upper=pages.upper
+function M.save_notice(result)
+    return result and result.save_pending and "Progress earned. Saving is pending; retrying when you leave results." or nil
+end
 -- Rows [first,last] of the field that fit on screen, keeping the player visible for grids larger than `max`.
 function M.window(list,max)
     max=max or M.MAX_ROWS
@@ -54,23 +57,21 @@ local function banner(cp,ctx,world_name)
     end
     return {kind="none"}
 end
--- Page buttons. RESULTS and PERFORMANCE only continue; WHAT'S NEXT holds every way out. NEXT TRACK / CONTINUE lead
--- (the label depends only on the stored progress); MAIN MENU is last.
+-- Every finalized page offers the same exits. Details are optional; one Confirm repeats the race.
 function M.buttons(cp,page)
-    if page~="next" then return {{label="CONTINUE",command="results_next"}} end
-    local list={}
-    if cp and cp.next_id and cp.next_open then list[1]={label="NEXT TRACK",command="next_track"}
-    elseif cp and not cp.next_id and cp.completed then list[1]={label="CONTINUE",command="results_world"} end
-    list[#list+1]={label="RETRY",command="retry"}
-    list[#list+1]={label="TRACK SELECT",command="results_tracks"}
+    local list={{label="RACE AGAIN",command="retry"},{label="DIFFICULTY",command="results_difficulty"},
+        {label="TRACK SELECT",command="results_tracks"}}
+    if cp and cp.next_id and cp.next_open then list[#list+1]={label="NEXT TRACK",command="next_track"}
+    elseif cp and not cp.next_id and cp.completed then list[#list+1]={label="WORLD SELECT",command="results_world"} end
+    list[#list+1]={label=page=="performance" and "WHAT'S NEXT" or page=="next" and "RESULTS" or "PERFORMANCE",command="results_next"}
     list[#list+1]={label="MAIN MENU",command="main_menu"}
     return list
 end
--- What an input does while a page reveal blocks the menu. Before it ends only Confirm / Back act, and only to skip it;
--- after it ends the buttons stay deaf for GUARD seconds so a mashed Confirm cannot trigger an action.
+-- A fixed entry guard prevents carry-over presses. Decorative reveals never extend it.
 function M.gate(name,done,guard)
+    if (guard or 0)>=M.GUARD then return "pass" end
     if not done then return (name=="confirm" or name=="back") and "skip" or "block" end
-    return (guard or 0)>=M.GUARD and "pass" or "block"
+    return "block"
 end
 -- Seconds of one page's staged reveal. Stages overlap a little and are skipped when absent, so every page stays 0.8 - 3 s.
 function M.timeline(m,page)
@@ -132,6 +133,11 @@ function M.build(r,ctx,page)
         buttons=M.buttons(cp,page),difficulty=upper(diff.name),record=r.record_broken==true,best=best(cp),
         challenges=pages.challenges(r),perf=pages.performance(r,diff),
         next=pages.next_up(cp,r,ctx,select_model.threshold())}
+    if r.championship then
+        m.buttons={{label="CHAMPIONSHIP STANDINGS",command="champ_standings"},
+            {label=page=="performance" and "RESULTS" or "PERFORMANCE",command="results_next"},
+            {label="MAIN MENU",command="main_menu"}}
+    end
     m.kicker=world_name.."  •  "..m.track_name
     local tier=cp and cp.race_trophy
     if tier then m.trophy={tier=tier,label=upper(tier).." TROPHY"} end

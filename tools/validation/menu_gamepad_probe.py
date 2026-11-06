@@ -3,7 +3,8 @@
 import os,re,time
 from pathlib import Path
 from virtual_gamepad import Gamepad
-from menu_probe import Run,shot
+from menu_probe import Run,shot,main_focus
+from pause_probe import focus as pause_focus
 
 pad=Gamepad();run=None
 def press(kind,code,value,binding):
@@ -19,6 +20,8 @@ def press(kind,code,value,binding):
     ack('SHELL_RELEASE');time.sleep(.25)
 def button(code,binding):press(1,code,1,binding)
 def down():press(3,17,1,'menu_down')
+def pause_move(name):
+    press(3,17,1 if name=='Down' else -1,'menu_down' if name=='Down' else 'menu_up')
 try:
     run=Run('gamepad','gamepad-probe-'+str(os.getpid()))
     # B (pad_back) skips the intro; the title then accepts any controller button (A here).
@@ -29,15 +32,13 @@ try:
     press(3,17,-1,'menu_up');run.wait('SHELL_FOCUS MAIN_MENU 2')
     press(3,1,-32768,'pad_up');run.wait('SHELL_FOCUS MAIN_MENU 1')
     button(304,'pad_confirm');run.wait('SHELL_STATE TRACK_SELECT')
-    press(3,16,1,'menu_right');press(3,16,-1,'menu_left')
-    button(304,'pad_confirm');run.wait('SHELL_VIEW TRACK_SELECT track')
+    run.wait('SHELL_VIEW TRACK_SELECT track')
     # A fresh profile has only the first track open: D-pad right lands on a locked one, A is refused, left returns.
     press(3,16,1,'menu_right');run.wait('SHELL_VIEW TRACK_SELECT track')
     button(304,'pad_confirm');run.wait('SHELL_LOCKED razorline_riot');time.sleep(.6);shot('gamepad-track-locked')
     press(3,16,-1,'menu_left');run.wait('SHELL_VIEW TRACK_SELECT track')
-    button(305,'pad_back');run.wait('SHELL_VIEW TRACK_SELECT world')
+    down();button(304,'pad_confirm');run.wait('SHELL_VIEW TRACK_SELECT world')
     button(304,'pad_confirm');button(304,'pad_confirm');run.wait('SHELL_STATE DIFFICULTY')
-    for _ in range(3):down()
     button(304,'pad_confirm');run.wait('SHELL_STATE RACE_INTRO')
     button(304,'pad_confirm');run.wait('SHELL_STATE RACE')
     run.wait('SHELL_RACE_PHASE racing',30)
@@ -47,20 +48,20 @@ try:
     # Start resumes through the Pause screen's short fade, exactly like B.
     button(315,'pad_start');run.wait('SHELL_STATE RACE');button(315,'pad_start');run.wait('SHELL_STATE PAUSE')
     # Controls and Settings are nested screens: B goes back to the row that opened them and never resumes.
-    for _ in range(3):down()
-    button(304,'pad_confirm');run.wait('SHELL_STATE HELP');time.sleep(1.3);shot('gamepad-controls');button(305,'pad_back');run.wait('SHELL_FOCUS PAUSE 4')
-    down();button(304,'pad_confirm');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');time.sleep(.4);shot('gamepad-settings-paused')
+    pause_focus(run,'help',pause_move)
+    button(304,'pad_confirm');run.wait('SHELL_STATE HELP');time.sleep(1.3);shot('gamepad-controls');button(305,'pad_back');run.wait('SHELL_FOCUS PAUSE 5')
+    pause_focus(run,'pause_settings',pause_move);button(304,'pad_confirm');run.wait('SHELL_PAUSE SETTINGS paused=true return=PAUSE');time.sleep(.4);shot('gamepad-settings-paused')
     press(3,16,-1,'menu_left');run.wait('SHELL_VOLUME master 0.95');press(3,16,1,'menu_right');run.wait('SHELL_VOLUME master 1.00')
-    button(305,'pad_back');run.wait('SHELL_PAUSE PAUSE paused=true');run.wait('SHELL_FOCUS PAUSE 5')
+    button(305,'pad_back');run.wait('SHELL_PAUSE PAUSE paused=true');run.wait('SHELL_FOCUS PAUSE 2')
     # RETRY asks first: B cancels. MAIN MENU is confirmed with D-pad right then A (NO is the default).
-    for _ in range(3):press(3,17,-1,'menu_up')
+    pause_focus(run,'retry',pause_move)
     button(304,'pad_confirm');run.wait('SHELL_CONFIRM retry');time.sleep(.4);shot('gamepad-pause-confirm')
     button(305,'pad_back');run.wait('SHELL_CONFIRM none')
-    for _ in range(4):down()
+    pause_focus(run,'main_menu',pause_move)
     button(304,'pad_confirm');run.wait('SHELL_CONFIRM main_menu')
     press(3,16,1,'menu_right');button(304,'pad_confirm');run.wait('SHELL_STATE MAIN_MENU');run.wait('SHELL_SCENE showcase')
     # Credits: bumpers switch sections, D-pad/stick browse and scroll, B follows the hierarchy.
-    for _ in range(3):down()
+    main_focus(run,'credits',pause_move)
     button(304,'pad_confirm');run.wait('SHELL_STATE CREDITS');run.wait('SHELL_CREDITS 1/')
     button(311,'pad_drift');run.wait('SHELL_CREDITS 2/');button(310,'pad_remix');run.wait('SHELL_CREDITS 1/')
     for _ in range(4):button(311,'pad_drift')

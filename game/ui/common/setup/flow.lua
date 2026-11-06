@@ -12,7 +12,9 @@ local audio=require "game.ui.common.audio"
 local M={direction=1}
 function M.begin(self,o)
     o=o or {};local c=self.carry
-    c.keep_clock=true;self.f=frame.get();self.accent=T.orange
+    c.keep_clock=true;self.f=frame.get();self.core_style=o.core
+    self.ui_theme=require("game.ui.common.theme").resolve(o.world,o.environment,self.theme_definitions)
+    self.accent=o.core and T.neutral.cyan or T.orange
     self.custom_footer,self.animated,self.no_pop=true,true,true
     self.layers={};glow.ensure();surface.ensure();scene.build(self,o.paused)
     local now=socket.gettime()-self.started;self.time=now
@@ -32,7 +34,11 @@ function M.finish(self,words,hook,count)
     self.into=nil
     self.help=widgets.help(self,T.safe,self.f.y0+T.footer,count)
     self.help.mode(words);self.help.set(view.input_kind(self))
-    for _,cell in ipairs(self.help.cells) do surface.apply(cell.cap,"button");gui.set_color(cell.cap,vmath.vector4(1,1,1,1)) end
+    for _,cell in ipairs(self.help.cells) do
+        if self.core_style then
+            local c=T.neutral.navy;gui.set_color(cell.cap,vmath.vector4(c[1],c[2],c[3],1))
+        else surface.apply(cell.cap,"button");gui.set_color(cell.cap,vmath.vector4(1,1,1,1)) end
+    end
     self.on_device=function(v) v.help.set(view.input_kind(v));if hook then hook(v) end end
     view.finish(self,self.device);skin.update(self,0)
 end

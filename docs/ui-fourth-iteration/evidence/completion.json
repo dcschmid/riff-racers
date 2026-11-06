@@ -1,0 +1,25 @@
+{
+  "completed_at_utc": "2026-11-04T18:29:14.460265+00:00",
+  "defold": "1.14.0",
+  "validate_exit_code": 0,
+  "lua_sources": 340,
+  "python_tests": 244,
+  "theme_assertions": 438,
+  "hud_ui_assertions": 943,
+  "native_theme_profiles": 4,
+  "native_theme_formats": [
+    "1280x720",
+    "2560x1080",
+    "1024x768"
+  ],
+  "views_per_theme": 9,
+  "production_racers_verified": 12,
+  "warm_up_laps_verified": 3,
+  "solo_hud_nodes": 173,
+  "protected_files_unchanged": 136,
+  "production_source_files_frozen": 27,
+  "native_all_pass": true,
+  "semgrep_rules": 151,
+  "semgrep_findings": 0,
+  "report_sha256": "5523edd19579de4b3f4016a1ee02caec3616d767248fd651cb4536385b905eb1"
+}

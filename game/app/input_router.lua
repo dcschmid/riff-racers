@@ -65,7 +65,10 @@ function M.handle(self,id,action,flow,dispatch)
         return true
     end
     if state.current=="RECONNECT" then
-        if action.pressed and confirm[id] then
+        if state.reconnect_exit_confirm then
+            local name=navigation.event(self.nav,id,action)
+            if not ((confirm[id] or back[id]) and not fresh) then dispatch(self,name,action) end
+        elseif fresh and confirm[id] then
             local missing=devices.missing()
             if missing then
                   local old=devices.slots[missing].device
@@ -76,7 +79,9 @@ function M.handle(self,id,action,flow,dispatch)
                     self.pause_owner=self.reconnect_owner;flow.enter(self,self.reconnect_return)
                 else flow.resume(self,self.reconnect_return or "RACE") end
             end
-        elseif action.pressed and back[id] then flow.command(self,"main_menu") end
+        elseif fresh and back[id] then
+            state.reconnect_exit_confirm=true;navigation.clear(self.nav);state.revision=state.revision+1
+        end
         return true
     end
     -- The pause owner's device alone drives Pause, Controls, Settings and Driving Assists while the race is paused.
@@ -111,7 +116,8 @@ function M.handle(self,id,action,flow,dispatch)
         return true
     end
       if action.pressed and id==hash("debug") and require("game.core.build_info").is_development() then state.debug=not state.debug;state.revision=state.revision+1;return true end
-    self.nav.paging=state.current=="CREDITS" or state.current=="SETTINGS"
+    self.nav.paging=state.current=="CREDITS" or state.current=="SETTINGS" or state.current=="CHAMPIONSHIP_SETUP" or state.current=="RESULTS" and state.result and state.result.championship~=nil
+    self.nav.groups=state.current=="CHAMPIONSHIP_SETUP"
     self.nav.credits=state.current=="CREDITS"
     self.nav.settings=state.current=="SETTINGS"
     local name=navigation.event(self.nav,id,action)

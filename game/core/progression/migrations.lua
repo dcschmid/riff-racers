@@ -15,6 +15,9 @@ M.steps={
     [3]=function(data) -- Sequential campaign progression and trophies.
         data.campaign=data.campaign or {};data.version=4;return data
     end,
+    [4]=function(data) -- Independent world series and bounded personal career records.
+        data.championships=data.championships or {};data.career=data.career or {};data.version=5;return data
+    end,
 }
 function M.schema(data)
     if data.version==nil then return 1 end -- Historical unversioned preferences.

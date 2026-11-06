@@ -91,6 +91,7 @@ vec3 r2_zone_light(vec3 world) {
     }
     return tint_total;
 }
+#include "/game/render/atmosphere.glsl"
 void main() {
     vec3 albedo = var_color.rgb * tint.rgb;
     float code = var_color.a;
@@ -103,7 +104,7 @@ void main() {
         float light = 0.48 + 0.52 * max(dot(normalize(var_world_normal), normalize(vec3(-0.4, 0.85, 0.25))), 0.0);
         vec3 legacy = albedo * mix(vec3(light), vec3(1.0), emissive);
         float legacy_fog = smoothstep(80.0, 210.0, length(cam_world.xyz - var_world));
-        out_fragColor = vec4(mix(legacy, fog_color.rgb, legacy_fog), 0.0);
+        out_fragColor = vec4(atm_shade(mix(legacy, fog_color.rgb, legacy_fog),var_world,emissive), 0.0);
         return;
     }
     float hair = code_band(code, .25, .08);
@@ -417,6 +418,7 @@ void main() {
     float haze_end = haze.y * (1.0 - weather.w * wx_on * weather_d.z);
     if (dist > haze.x) {
         float fog = smoothstep(haze.x, haze_end, dist) * min(max(haze.z, 1.0), haze.z + weather.w * wx_on * weather_d.w);
+        fog *= 1.0-atm_fog.x*.75;
         bloom_fade = 1.0 - fog * .85;
         fog *= mix(.55, 1.0, exp(-max(var_world.y, 0.0) * .045));
         vec2 dir = normalize(-v.xz + vec2(.0001));
@@ -427,6 +429,10 @@ void main() {
         if (r2_fx.y > 1.5) haze_color += r2_sun.rgb * (pow(max(dot(-v, l), 0.0), r2_sun.w) * r2_a.w) * (1.0 - wx_on * weather_b.y * .8);
         color = mix(color, haze_color, fog * (1.0 - emissive * .45));
     }
+
+    float atmosphere_fog=atm_amount(var_world);
+    color=atm_tint(color,atmosphere_fog,emissive);
+    bloom_fade*=1.0-atmosphere_fog*.6;
 
     // Gentle grade: slight saturation, violet toe and a soft highlight shoulder.
     float luma = dot(color, vec3(.2126, .7152, .0722));

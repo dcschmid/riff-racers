@@ -1,0 +1,4 @@
+CHAMPIONSHIP PASS: 159 scoring, classifications, progression, career, migration and content assertions
+CHAMPIONSHIP COMMIT PASS: finalized transaction, save failure, reload, stale instance, Quick Race and all countback places
+CHAMPIONSHIP NAVIGATION PASS: Pause/Track Select and Main Menu leave a resumable run and clear the next Quick Race context
+CHAMPIONSHIP SETUP PASS: 111 one-screen, no-scroll, direct-start and keyboard/controller assertions

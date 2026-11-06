@@ -1,0 +1,14 @@
+SHELL CONTRACT PASS registries, preferences, ownership, analog threshold, repeat, disconnect, proxy cancellation
+DEVICE PASS: 33 assignment, analog, held inputs, hot-plug and navigation assertions
+SETUP MOTION PASS: safe areas, stable camera and premultiplied clipped surfaces
+SELECT MODEL PASS: 51 lock state, copy, summary, developer switch, wrapping and probe-seed assertions
+SETUP MODEL PASS: 245 difficulty tiers, racers/Fans, preview/commit, assists, copy fit and progression-promise assertions
+RESULTS MODEL PASS: 329 trophy, upgrade, unlock-once, world complete, perfect set, persistence, stats, standings, timeline, audio and navigation assertions
+HUD UI PASS: 937 token, layout, callout and derivation assertions
+HUD MODEL PASS: 172 trigger, debounce, restart-safety and real-race assertions (64.8s of real races)
+PAUSE MODEL PASS: 69 assertions
+SETTINGS MODEL PASS: 44 migration, reset, presets, remapping and analog-effect assertions
+CONTROLS MODEL PASS: 100 assertions
+CREDITS UI PASS: 52 assertions, six sections and lazy reader
+LOBBY MODEL PASS: 70 lobby and mode-select assertions
+LOBBY ROUTER PASS: 40 lobby input assertions

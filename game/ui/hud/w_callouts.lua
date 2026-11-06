@@ -12,9 +12,9 @@ local TICKS=3
 function M.build(scene,g)
     local w={last={},lt={},rt={}}
     w.main=ui.group(scene,g,0,MAIN_Y)
-    w.tag=ui.text(scene,w.main,0,40,{scale=.72,pivot=gui.PIVOT_CENTER})
-    w.title=ui.text(scene,w.main,0,0,{font="display",scale=.9,pivot=gui.PIVOT_CENTER,shadow=true})
-    w.sub=ui.text(scene,w.main,0,-38,{scale=.8,pivot=gui.PIVOT_CENTER})
+    w.tag=ui.text(scene,w.main,0,40,{scale=18/22,maxw=300,pivot=gui.PIVOT_CENTER})
+    w.title=ui.text(scene,w.main,0,0,{font="display",scale=.9,maxw=260,pivot=gui.PIVOT_CENTER,shadow=true})
+    w.sub=ui.text(scene,w.main,0,-38,{scale=18/22,maxw=340,pivot=gui.PIVOT_CENTER})
     w.bar_bg=ui.box(scene,w.main,0,-58,160,4,{pivot=gui.PIVOT_CENTER})
     w.bar=ui.box(scene,w.main,-80,-58,0,4,{pivot=gui.PIVOT_W})
     w.fl=ui.box(scene,w.main,0,0,0,3,{pivot=gui.PIVOT_E})
@@ -23,7 +23,7 @@ function M.build(scene,g)
         w.lt[i]=ui.box(scene,w.main,0,0,3,6,{pivot=gui.PIVOT_S})
         w.rt[i]=ui.box(scene,w.main,0,0,3,6,{pivot=gui.PIVOT_S})
     end
-    w.info=ui.text(scene,g,0,-134,{scale=.75,pivot=gui.PIVOT_CENTER,shadow=true})
+    w.info=ui.text(scene,g,0,-134,{scale=18/22,maxw=400,pivot=gui.PIVOT_CENTER,shadow=true})
     ui.show(w.main,false);ui.show(w.info,false)
     return w
 end
@@ -53,8 +53,8 @@ local function main(w,s,t,accent)
         ui.size(w.bar,160*math.min(1,math.max(0,s.progress)),4)
     end
     -- flank bars wipe outward from the title and end in a few equalizer ticks
-    local len=FLANK*s.wipe
     local half=last.half or 60
+    local len=math.min(FLANK,math.max(0,190-half-22))*s.wipe
     ui.at(w.fl,-half,0);ui.at(w.fr,half,0)
     ui.size(w.fl,len,3);ui.size(w.fr,len,3)
     ui.tint(w.fl,c,s.alpha*.9);ui.tint(w.fr,c,s.alpha*.9)

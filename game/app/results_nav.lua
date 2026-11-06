@@ -11,8 +11,21 @@ local function indices(track)
     for i,t in ipairs(content.for_world(track.world_id)) do if t.id==track.id then ti=i end end
     return wi,ti
 end
-local function point_at(track) state.world_index,state.track_index=indices(track) end
+local function point_at(track)
+    state.world_index,state.track_index=indices(track)
+    state.track_memory=state.track_memory or {};state.track_memory[track.world_id]=state.track_index
+end
 local function reset() state.error=nil;state.tour_run=nil;state.tour_pending=nil;state.mode="solo" end
+-- The existing finalized solo result points back to the same track's setup. No race starts here.
+function M.difficulty(self,flow)
+    local r=state.result
+    local track=r and r.mode~="coop" and not r.tour and content.track(r.track_id)
+    if not track then return false end
+    local wi,ti=indices(track)
+    if model.selected_locked({world_index=wi,track_index=ti},state.settings,content) then return false end
+    reset();point_at(track);state.track_stage="track"
+    flow.showcase(self,"DIFFICULTY");return true
+end
 -- NEXT TRACK: the track that follows the one just raced, straight into race setup (difficulty). The race never
 -- starts without that confirmation. A locked or missing next track is refused with the disabled cue.
 function M.next_track(self,flow)

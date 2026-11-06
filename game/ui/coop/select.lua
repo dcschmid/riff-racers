@@ -41,8 +41,8 @@ local function tour(self,m,layer,accent)
     local x0,dx=p.cx-p.w/2+40,(p.w-80)/math.max(1,n-1)
     for i,stop in ipairs(m.tour.stops) do
         local x=x0+(i-1)*dx
-        if i>1 then view.box(self,x-dx/2,sy,dx-34,2,m.tour.stops[i-1].state=="done" and accent or {.3,.35,.5,1}) end
-        local d=view.box(self,x,sy,20,20,stop.state=="done" and accent or stop.state=="next" and view.white or {.3,.35,.5,1})
+        if i>1 then view.box(self,x-dx/2,sy,dx-34,2,m.tour.stops[i-1].state=="done" and self.accent or {.3,.35,.5,1}) end
+        local d=view.box(self,x,sy,20,20,stop.state=="done" and self.accent or stop.state=="next" and view.white or {.3,.35,.5,1})
         gui.set_rotation(d,vmath.vector3(0,0,45))
         gui.set_outline(view.text(self,x,sy,tostring(stop.number),14,INK,true),vmath.vector4(0,0,0,0))
     end
@@ -79,7 +79,7 @@ function M.enter(self)
     view.button(self,S.col,S.back_y,300,"BACK TO LOBBY","coop_back",{size=24,nudge=false})
     self.into=nil
     rules(self,m,right)
-    self.previews={single=single(self,m,right,self.accent),tour=tour(self,m,right,chrome.world_accent(m.tour.world))}
+    self.previews={single=single(self,m,right,self.accent),tour=tour(self,m,right,chrome.world_accent(m.tour.world,self.theme_definitions))}
     if m.banner then
         self.into=ribbon.node
         view.box(self,640,S.banner_y,1140,38,{.16,.09,.08,.95});view.box(self,73,S.banner_y,6,38,card.WARN)

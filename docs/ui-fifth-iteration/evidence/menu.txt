@@ -1,0 +1,33 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 20:04:26 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Building engine
+ 85% Reading tasks
+ 93% Reading tasks
+2026-11-04 20:04:28 INFO    Engine build took 0.593000 s 
+ 95% Reading tasks
+ 95% Building
+2026-11-04 20:04:32 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 20:04:32 INFO    Build tasks 
+2026-11-04 20:04:33 INFO    Generating the resource graph 
+2026-11-04 20:04:37 INFO    Generating the resource graph took 4.049000 s 
+2026-11-04 20:04:37 INFO    Creation of the excluded resources list. 
+2026-11-04 20:04:37 INFO    Creation of the excluded resources list took 0.000000 s 
+2026-11-04 20:04:37 INFO    GameProjectBuilder.createArchive 
+2026-11-04 20:04:37 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-11-04 20:04:41 INFO    GameProjectBuilder.createArchive took 4.526000 
+2026-11-04 20:04:41 INFO    buildManifestData begin 
+2026-11-04 20:04:41 INFO    ManifestBuilder.buildManifestData took 0.031000 
+2026-11-04 20:04:41 INFO    buildManifestData begin 
+2026-11-04 20:04:41 INFO    ManifestBuilder.buildManifestData took 0.025000 
+2026-11-04 20:04:41 INFO    Writing the resource graph to json 
+2026-11-04 20:04:41 INFO    Writing the resource graph to json took 0.031000 s 
+2026-11-04 20:04:41 INFO    Build tasks took 9.274000 s 
+100% Building
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits section, quit and both dev boot modes

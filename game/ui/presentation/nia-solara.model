@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/nia-solara.glb"
+skeleton: "/assets/processed/drivers/nia-solara.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+animations: "/game/ui/presentation/nia-solara.animationset"
+default_animation: "stand_idle"

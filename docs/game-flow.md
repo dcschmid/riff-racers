@@ -3,7 +3,7 @@
 `game.project` contains the official title once: `project.title = RIFF RACERS`.
 All shell logos read it through `sys.get_config_string`.
 
-Production boot: **BOOT → INTRO → TITLE → MAIN_MENU → TRACK_SELECT →
+Production boot: **BOOT → INTRO → TITLE → MAIN_MENU → TRACK_SELECT (track) → DIFFICULTY →
 RACE_LOADING → RACE_INTRO → RACE**. Intro plays on first launch only; any key,
 controller direction/button or pointer click skips it (the hint advertises `ESC` for
 keyboard and `B` for controller). Completion and skipping both save `intro_seen`
@@ -14,7 +14,7 @@ Settings offers Replay Intro (an action, main menu only) and returns to Settings
 
 Title: the camera frames the Metal stage large and right of centre (see
 `game/ui/showcase/pose.lua`); the logo column enters once `state.scene_ready` (or
-after 1.2 s). The first confirm/back/direction/click starts a ~0.42 s leave (prompt
+after 1.2 s). The first confirm/back/direction/click starts a ~0.28 s leave (prompt
 punch, logo column slide/fade, dim, camera easing to the menu pose) and then sends
 `title_done` once. `flow.enter` resets `state.title_leaving`. The prompt reads
 `PRESS ANY KEY`, `PRESS ANY BUTTON` or, before any input with a controller
@@ -24,20 +24,19 @@ connected, `PRESS ANY KEY OR BUTTON`.
 `flow.lua` lists explicit transitions/commands. `state.lua` is the small shared
 presentation bridge; race modules still use `game/core/session.lua`.
 
-Solo opens world selection, then track selection. Left/right cycles registered
-content. Up/down chooses the primary action or Back. The world stage is a progress hub
+Quick Race (Solo) opens Track Select directly, using the campaign recommendation on the first visit
+and a valid unlocked track from the current session on return. Change World is an explicit
+secondary action; Back returns to Main Menu (or Co-op Select). Left/right cycles registered content. Up/down chooses the screen's actions. The world stage is a progress hub
 (tracks unlocked/completed, trophy tally, world-complete and all-gold markers). The track
 stage lists every track in a rail: locked tracks stay visible and focusable but RACE SETUP is
 disabled, Confirm plays the disabled cue and shakes the status panel, and `flow.command("start_race")`
-refuses a locked track as a second guard. Entering the track stage pre-selects the first open,
-uncompleted track; the track unlocked by the race just finished carries a one-time NEW tag. A single world/track still
-shows the same carousel composition and selection phases. Confirming Start Race
-unloads the showcase, asynchronously loads the selected race collection, waits
+refuses a locked track as a second guard. The first visit recommends the first open, uncompleted track; the track unlocked by the race just finished carries a one-time NEW tag. World Select remains available even with one world, but is not a mandatory Solo step. Difficulty shows five tiers horizontally; left/right selects immediately, and Enter/A on the
+selection starts without visiting another action. Confirming Start Race unloads the showcase, asynchronously loads the selected race collection, waits
 for `race_ready`, shows a skippable 1.2-second landmark shot, then automatically
 starts the existing three-second countdown. No developer key starts normal play.
 Retry omits the landmark shot and retains the countdown.
 
-Enter/Escape or controller Start opens Pause: Resume, Retry, Track Select, Controls, Settings and
+Enter/Escape or controller Start opens Pause: Resume, Settings, Retry, Track Select, Controls and
 Main Menu, in that order. Retry, Track Select and Main Menu ask "yes or no" first (NO is the default;
 Esc, B or Start mean NO); Resume, Esc, B and Start fade out in .15 s and only then resume the race. The
 in-race **R** key is still an instant restart. Controls, Settings and Driving Assists (opened from Settings)
@@ -56,14 +55,15 @@ Ready, then either joined player continues when both are ready (BAND READY). Bac
 unreadies, then leaves; an unassigned device's Back releases a lost slot, else exits
 the lobby. Keyboard can join P1; any two mapped gamepads can join in
 either physical order. Single Race uses the existing track/difficulty/assists
-screens; Back from its world stage returns to Co-op Select (`coop_select`), and Back to
+screens; Back from either selection stage returns to Co-op Select (`coop_select`), and Back to
 Lobby (`coop_back`) keeps the joined racers. Metal World 1 Co-op Tour references the existing championship tracks.
 Resume Saved Tour rejoins devices and loads the next leg with its saved setup.
 
 Either assigned player pauses the whole race. The device that paused owns menu
 navigation of the whole pause stack (Pause, Controls, Settings, Driving Assists). A missing assigned controller opens RECONNECT and freezes the proxy;
 an unassigned mapped controller explicitly claims the missing slot. Confirm then
-returns to the previous screen without resetting race progress. Co-op results
+returns to the previous screen without resetting race progress. Reconnect Back opens a quit confirmation,
+with KEEP RACE selected; cancel retains the pause and missing slot. Only deliberate YES returns to Main Menu. Co-op results
 wait for both humans and show one shared standings/performance/rewards/actions
 flow. A tour's completed leg is saved before Next Tour Race becomes available.
 
@@ -96,15 +96,21 @@ The original five mixer gains and assists retain their saved values; new typed p
 use an independent version-1 schema nested inside the existing progression profile.
 Audio sliders step by 5 % without quantizing valid old values during migration.
 Controls use a configurable 20 % default radial gate, analog response and validated physical bindings.
-Changes apply immediately and save through `save_settings`; a failure leaves the current session usable
-and reports that saving is unavailable. Confirmed resets only restore preferences and assists.
-Progress, equipment, records, unlocks and intro-seen survive. Profiles still use
+The context shows immediate, next-race/tour or restart timing. Changes save through `save_settings`; a failed write
+leaves the session usable, retains NOT SAVED after reentry and offers RETRY SAVE. Protected profiles remain protected. Confirmed resets only restore preferences and assists.
+Progress, difficulty, records, unlocks and intro-seen survive. Profiles still use
 `sys.get_save_file("riff_racers", "preferences")`; probes use isolated files.
 See [Settings](settings.md) for supported graphics options and verification.
 
 ## Future integration
 
-Reserved states: DRIVER_SELECT, KART_SELECT, CHAMPIONSHIP, TIME_TRIAL.
+Reserved states: DRIVER_SELECT, KART_SELECT, TIME_TRIAL.
+
+World Championships now use CHAMPIONSHIP_SETUP (world, driver, difficulty),
+CHAMPIONSHIP_STANDINGS and CHAMPIONSHIP_CEREMONY, with the independent CAREER
+screen. The existing finalized results transaction commits their progress;
+Continue reloads the locked series configuration. Grand Championship remains
+unavailable. See [world-championships.md](world-championships.md).
 SETTINGS and RESULTS are implemented (the cosmetic GARAGE was removed on 2026-10-23).
 
 The launch request carries world/track, legacy driver/kart IDs, mode, logical human
@@ -114,7 +120,11 @@ registry. Future Driver/Kart Select screens can update the same human entries.
 
 `game/app/result.lua` preserves the original detached finish snapshot API and
 delegates complete scoring/rewards to `core/results`. RESULTS consumes those
-snapshots and offers retry, track select, main menu or the next tour leg without
+snapshots and offers retry, difficulty, track select, main menu or the next tour leg without
 recomputing finish values. Current Groove balance is not earned Groove.
 
-The completed foundation adds Race Setup (a difficulty screen with a tier preview/commit panel, plus a separate Driving Assists screen reached from it or from Settings; `state.assists_return` records which) before launch. Finished races coast briefly, show live/dynamic standings until classification, then (solo) play a staged results reveal (position, trophy, statistics, Fans, standings, unlock/world banner) with NEXT TRACK / CONTINUE, RETRY, TRACK SELECT and SCORE DETAILS (performance, challenges/rewards); co-op shows performance, challenges/rewards and exit options. Retry starts a fresh race ID; results rewards are committed before presentation. Garage now equips initial paint/trail/title/badge rewards. See docs/results.md.
+Race Setup combines immediate difficulty selection and launch, with Driving Assists reached separately from it or Settings
+(`state.assists_return` records the origin). Finished races coast briefly and show live standings until classification.
+Every finalized solo page then offers Race Again, Difficulty, Track Select, Main Menu and an optional Next Track / World Select.
+Performance and What's Next are optional detail pages. Co-op retains its performance, challenges/rewards and exit chain.
+Retry starts a fresh race ID; rewards are committed before presentation. See [results.md](results.md).

@@ -46,6 +46,12 @@ function M.build(state,profile,catalog,unlock_all)
         summary=summary,suggested=campaign.suggested(profile,ids),threshold=threshold}
 end
 function M.threshold() return campaign.config.unlock_position end
+-- Remember visits only for this app session. On the first visit use the campaign recommendation;
+-- a locked/stale remembered track falls back to that same safe recommendation.
+function M.entry_index(m,remembered)
+    local row=remembered and m.rows[remembered]
+    return row and not row.locked and remembered or m.suggested
+end
 -- Where Back from the world stage leads: a co-op Single Race returns to Co-op Select so the joined devices survive.
 function M.back_command(state) return state.mode=="coop" and "coop_select" or "main_menu" end
 -- World progress line items shown on the world card.

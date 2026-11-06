@@ -10,12 +10,12 @@ local M={}
 local BARS,STEP,SIZE=36,16,150
 local function tone(tier) local c=icons.colors[tier];return c and {c[1],c[2],c[3],1} or view.accent end
 function M.build(self,m)
-    local a,P=self.accent,{accent=self.accent,tone=tone(m.trophy and m.trophy.tier)}
+    local a,P=self.accent,{accent=self.accent,wave_accent=self.ui_theme.accent,tone=tone(m.trophy and m.trophy.tier)}
     -- Waveform behind the position: static at rest, rising on entry and reacting to each reward.
     P.bars={}
     for i=1,BARS do
         local base=14+92*math.abs(math.sin(i*.43))*(.55+.45*math.sin(i*.11+.7))
-        P.bars[i]={base=base,node=view.box(self,L.left+8+(i-1)*STEP,L.hero_y,7,base,{a[1],a[2],a[3],.13})}
+        P.bars[i]={base=base,node=view.box(self,L.left+8+(i-1)*STEP,L.hero_y,7,base,{P.wave_accent[1],P.wave_accent[2],P.wave_accent[3],.13})}
     end
     P.pos=view.text(self,L.left,L.hero_y,m.ordinal,SIZE,view.white)
     P.pos_w,P.pos_scale=view.text_width(P.pos),gui.get_scale(P.pos)
@@ -59,7 +59,7 @@ function M.update(P,e,tl)
         local rise=motion.seg(e,tl.position[1]+.012*i,tl.position[1]+.012*i+.3,motion.outcubic)
         local wob=1+.55*b*(.5+.5*math.sin(e*17+i*1.37))
         gui.set_size(bar.node,vmath.vector3(7,math.max(2,bar.base*rise*wob),0))
-        L.alpha(bar.node,a,.1+.2*b*rise)
+        L.alpha(bar.node,P.wave_accent,.1+.2*b*rise)
     end
     -- The finish card already slammed the place in; here it only settles (a soft 112% to 100%, no overshoot, no shake).
     local k=L.stage(e,tl.position,motion.outcubic)

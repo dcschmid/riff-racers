@@ -1,0 +1,3 @@
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/settings_failures_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1280x720', 'restart']
+SETTINGS RESTART PASS: real engine reboot to fullscreen once, original profile and preferences preserved
+EXIT 0

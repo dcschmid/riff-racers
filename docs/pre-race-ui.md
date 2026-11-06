@@ -27,7 +27,7 @@ The companion architecture document is `docs/ui-architecture.md`.
 
 `game/ui/common/setup/` contains:
 
-- `tokens.lua`: title cyan/magenta/orange palette, text colors, spacing and motion.
+- `tokens.lua`: compatibility colors/spacing from pure `common/tokens.lua`; no import of the title view.
 - `surface.lua`: eight cached procedural textures, 2 MiB RGBA, using the
   existing main-menu clipped panel generator with optional height, edge and frame
   settings. Default main-menu output is unchanged.
@@ -39,11 +39,20 @@ The companion architecture document is `docs/ui-architecture.md`.
 - `flow.lua`: clock-derived grouped entrance/departure, same-screen swap and
   device-aware input hints. No timers or independent animation callbacks.
 
-Focus uses a cyan outline, brighter text, a chevron or radio ring and at most an
-eight-unit nudge / 1.5% text enlargement. Committed difficulty retains a filled
-radio and warm frame when focus moves elsewhere; browsing a tier only previews
-its details. Primary actions stay warm and stronger than secondary buttons.
-Locked tracks retain readable labels, a lock icon and their actual unlock reason.
+World/Track Select opt into the Core skin through `setup.begin(...,{core=true})`.
+They use opaque navy panels, cyan primary actions, independent gold focus/selection cues and
+stable button targets. Difficulty uses the same roles; its Start action keeps dark text under
+Strong UI Focus. `common/buttons.lua` supplies these semantic buttons. Other setup views retain
+their compatibility skin until their own migration. The rail marks the selected track separately
+from action focus, while locks/trophies and actual unlock reasons remain visible.
+
+Setup resolves a data-only World Theme into `view.ui_theme`; backgrounds, ambient colours and heading/preview decoration
+reuse existing nodes. Focus, selection, CTA colours and all geometry remain Core. Track and Difficulty pass the same
+selected track overlay as the race session; global Settings/Credits stay Default. See [World-Theming](ui-fourth-iteration.md).
+
+A real difficulty change briefly strengthens the selected underline for 120 ms. Existing button markers also acknowledge
+confirmation/disabled attempts, without moving the label or hit area. The input and selected information are immediate;
+feedback adds no guard or delay. See [Animation and feedback](ui-fifth-iteration.md).
 
 `common/controls.lua` offers an opt-in rounded switch. ON has a bright right knob
 and ON text; OFF has a visible muted left knob and OFF text. Both are selectable.
@@ -67,10 +76,13 @@ windows gain background space without stretching cards. Background and footer us
 `frame.get()` visible bounds; the footer moves to the actual bottom on resize.
 No extra 21:9 layout or resolution-specific texture is needed.
 
-Select screens group progress/intensity and status on the left, a large preview on
+Select screens group progress/course intensity and status on the left, a large preview on
 the right, two actions below the left cards and the track rail below the preview.
-Difficulty has five tier rows, a persistent selected/assist summary and a right
-detail card containing preview, three stats, description and three actions.
+Difficulty has five horizontal tiers, one selected value block, a track preview and
+a fixed action row (Back, Driving Assists, Start Race). All tiers and Start are visible.
+Left/right or a tier click selects immediately; the same value drives text, laps and launch.
+Enter/A on the tier row starts directly. Down reaches Start; left then reaches Assists.
+Up from the action row returns to the selected tier. Returning from Assists restores its opener focus.
 Assists has two explanatory switch rows, a progression reassurance card, retained
 difficulty summary and a consequence-focused detail card.
 
@@ -83,14 +95,15 @@ Multiple-world selection still uses the existing catalog/model wrapping logic.
 
 Keyboard WASD/arrows, Enter/Space and Escape retain their existing bindings.
 Controller D-pad/stick, A/B and device-aware hints retain the central navigation
-map and neutral-across-screen rule. Tier focus previews; confirm commits. Assist
-confirm/left/right toggles immediately save. Left/right on Back does nothing.
+map and neutral-across-screen rule. Difficulty saves a deliberate tier change via the
+existing preferences API; focus restoration never changes the selection. Hover does not select.
+Assist confirm/left/right toggles immediately save. Left/right on Back does nothing.
 Settings/Pause origins and next-race assist snapshots are preserved.
 
 ## Verification
 
 `tests/setup_motion.lua`, included by `tests/ui_motion.lua`, checks safe bounds at
-1280x720, 1366x768, 1920x1080, 2560x1440, 1920x1200 and 2560x1080, the stable setup
+1024x768, 1280x720, 1366x768, 1920x1080, 2560x1440, 1920x1200 and 2560x1080, the stable setup
 camera target, frame transparency and premultiplied texture buffers. Existing
 select/setup models verify progression, trophy, tier and assist data.
 
@@ -108,7 +121,7 @@ Native probes use isolated save profiles and remove those saves on exit:
 ```
 
 `pre-race-smoke` checks the main-menu-to-race journey, held confirmation, all five
-commits, locked refusal, pointer arrows/rail/switches, assist adjustment, return
+immediate tier selections, held-confirm protection, pointer tiers/blank clicks/switches, assist adjustment, return
 flow, Legendary's 12-racer launch, persisted settings and a 240-node ceiling.
 Gamepad mode uses a temporary Xbox-compatible Linux uinput device and the real
 Defold input driver. Run gamepad probes sequentially. Layout mode captures every

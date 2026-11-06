@@ -1,0 +1,516 @@
+ERROR:ENGINE: Unable to create engine web-server (-1)
+INFO:DLIB: Log server started on port 44503
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.0 (a81dbb0)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:36481/rmt)
+INFO:GRAPHICS: Vulkan device selected: NVIDIA GeForce RTX 5070 Laptop GPU
+INFO:GRAPHICS: Device: Vulkan 1.4.351  NVIDIA GeForce RTX 5070 Laptop GPU
+INFO:GRAPHICS: Device ID: 0x2d58  Type: discrete_gpu
+INFO:GRAPHICS: Vendor: NVIDIA (0x10de) driver version: 0x99d38200
+INFO:GRAPHICS: Device extensions (291):
+INFO:GRAPHICS:   VK_KHR_16bit_storage (spec version 1)
+INFO:GRAPHICS:   VK_KHR_8bit_storage (spec version 1)
+INFO:GRAPHICS:   VK_KHR_acceleration_structure (spec version 13)
+INFO:GRAPHICS:   VK_KHR_bind_memory2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_buffer_device_address (spec version 1)
+INFO:GRAPHICS:   VK_KHR_calibrated_timestamps (spec version 1)
+INFO:GRAPHICS:   VK_KHR_compute_shader_derivatives (spec version 1)
+INFO:GRAPHICS:   VK_KHR_cooperative_matrix (spec version 2)
+INFO:GRAPHICS:   VK_KHR_copy_commands2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_copy_memory_indirect (spec version 1)
+INFO:GRAPHICS:   VK_KHR_create_renderpass2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dedicated_allocation (spec version 3)
+INFO:GRAPHICS:   VK_KHR_deferred_host_operations (spec version 4)
+INFO:GRAPHICS:   VK_KHR_depth_clamp_zero_one (spec version 1)
+INFO:GRAPHICS:   VK_KHR_depth_stencil_resolve (spec version 1)
+INFO:GRAPHICS:   VK_KHR_descriptor_update_template (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_address_commands (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_fault (spec version 1)
+INFO:GRAPHICS:   VK_KHR_device_group (spec version 4)
+INFO:GRAPHICS:   VK_KHR_draw_indirect_count (spec version 1)
+INFO:GRAPHICS:   VK_KHR_driver_properties (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dynamic_rendering (spec version 1)
+INFO:GRAPHICS:   VK_KHR_dynamic_rendering_local_read (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_fence (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_fence_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_memory (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_memory_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_semaphore (spec version 1)
+INFO:GRAPHICS:   VK_KHR_external_semaphore_fd (spec version 1)
+INFO:GRAPHICS:   VK_KHR_format_feature_flags2 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_fragment_shader_barycentric (spec version 1)
+INFO:GRAPHICS:   VK_KHR_fragment_shading_rate (spec version 2)
+INFO:GRAPHICS:   VK_KHR_get_memory_requirements2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_global_priority (spec version 1)
+INFO:GRAPHICS:   VK_KHR_image_format_list (spec version 1)
+INFO:GRAPHICS:   VK_KHR_imageless_framebuffer (spec version 1)
+INFO:GRAPHICS:   VK_KHR_incremental_present (spec version 2)
+INFO:GRAPHICS:   VK_KHR_index_type_uint8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_internally_synchronized_queues (spec version 1)
+INFO:GRAPHICS:   VK_KHR_line_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_KHR_load_store_op_none (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance1 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_maintenance10 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance11 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance3 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance4 (spec version 2)
+INFO:GRAPHICS:   VK_KHR_maintenance5 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance6 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance7 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_maintenance9 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_map_memory2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_multiview (spec version 1)
+INFO:GRAPHICS:   VK_KHR_opacity_micromap (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_binary (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_executable_properties (spec version 1)
+INFO:GRAPHICS:   VK_KHR_pipeline_library (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_id (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_id2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_mode_fifo_latest_ready (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_wait (spec version 1)
+INFO:GRAPHICS:   VK_KHR_present_wait2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_push_descriptor (spec version 2)
+INFO:GRAPHICS:   VK_KHR_ray_query (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_pipeline (spec version 1)
+INFO:GRAPHICS:   VK_KHR_ray_tracing_position_fetch (spec version 1)
+INFO:GRAPHICS:   VK_KHR_relaxed_block_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_robustness2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_sampler_mirror_clamp_to_edge (spec version 3)
+INFO:GRAPHICS:   VK_KHR_sampler_ycbcr_conversion (spec version 14)
+INFO:GRAPHICS:   VK_KHR_separate_depth_stencil_layouts (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_abort (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_atomic_int64 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_bfloat16 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_clock (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_constant_data (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_draw_parameters (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_expect_assume (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_float16_int8 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_float_controls (spec version 4)
+INFO:GRAPHICS:   VK_KHR_shader_float_controls2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_fma (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_integer_dot_product (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_maximal_reconvergence (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_non_semantic_info (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_quad_control (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_relaxed_extended_instruction (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_extended_types (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_rotate (spec version 2)
+INFO:GRAPHICS:   VK_KHR_shader_subgroup_uniform_control_flow (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_terminate_invocation (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shader_untyped_pointers (spec version 1)
+INFO:GRAPHICS:   VK_KHR_shared_presentable_image (spec version 1)
+INFO:GRAPHICS:   VK_KHR_spirv_1_4 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_storage_buffer_storage_class (spec version 1)
+INFO:GRAPHICS:   VK_KHR_swapchain (spec version 70)
+INFO:GRAPHICS:   VK_KHR_swapchain_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_swapchain_mutable_format (spec version 1)
+INFO:GRAPHICS:   VK_KHR_synchronization2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_timeline_semaphore (spec version 2)
+INFO:GRAPHICS:   VK_KHR_unified_image_layouts (spec version 1)
+INFO:GRAPHICS:   VK_KHR_uniform_buffer_standard_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_variable_pointers (spec version 1)
+INFO:GRAPHICS:   VK_KHR_vertex_attribute_divisor (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_decode_av1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_decode_h264 (spec version 9)
+INFO:GRAPHICS:   VK_KHR_video_decode_h265 (spec version 8)
+INFO:GRAPHICS:   VK_KHR_video_decode_queue (spec version 8)
+INFO:GRAPHICS:   VK_KHR_video_decode_vp9 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_av1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_h264 (spec version 14)
+INFO:GRAPHICS:   VK_KHR_video_encode_h265 (spec version 14)
+INFO:GRAPHICS:   VK_KHR_video_encode_intra_refresh (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_encode_quantization_map (spec version 2)
+INFO:GRAPHICS:   VK_KHR_video_encode_queue (spec version 12)
+INFO:GRAPHICS:   VK_KHR_video_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_maintenance2 (spec version 1)
+INFO:GRAPHICS:   VK_KHR_video_queue (spec version 8)
+INFO:GRAPHICS:   VK_KHR_vulkan_memory_model (spec version 3)
+INFO:GRAPHICS:   VK_KHR_workgroup_memory_explicit_layout (spec version 1)
+INFO:GRAPHICS:   VK_KHR_zero_initialize_workgroup_memory (spec version 1)
+INFO:GRAPHICS:   VK_EXT_4444_formats (spec version 1)
+INFO:GRAPHICS:   VK_EXT_attachment_feedback_loop_dynamic_state (spec version 1)
+INFO:GRAPHICS:   VK_EXT_attachment_feedback_loop_layout (spec version 2)
+INFO:GRAPHICS:   VK_EXT_blend_operation_advanced (spec version 2)
+INFO:GRAPHICS:   VK_EXT_border_color_swizzle (spec version 1)
+INFO:GRAPHICS:   VK_EXT_buffer_device_address (spec version 2)
+INFO:GRAPHICS:   VK_EXT_calibrated_timestamps (spec version 2)
+INFO:GRAPHICS:   VK_EXT_color_write_enable (spec version 1)
+INFO:GRAPHICS:   VK_EXT_conditional_rendering (spec version 2)
+INFO:GRAPHICS:   VK_EXT_conservative_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_EXT_custom_border_color (spec version 12)
+INFO:GRAPHICS:   VK_EXT_custom_resolve (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_bias_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clamp_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clamp_zero_one (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clip_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_clip_enable (spec version 1)
+INFO:GRAPHICS:   VK_EXT_depth_range_unrestricted (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_buffer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_heap (spec version 1)
+INFO:GRAPHICS:   VK_EXT_descriptor_indexing (spec version 2)
+INFO:GRAPHICS:   VK_EXT_device_address_binding_report (spec version 1)
+INFO:GRAPHICS:   VK_EXT_device_fault (spec version 2)
+INFO:GRAPHICS:   VK_EXT_device_generated_commands (spec version 1)
+INFO:GRAPHICS:   VK_EXT_device_memory_report (spec version 2)
+INFO:GRAPHICS:   VK_EXT_discard_rectangles (spec version 2)
+INFO:GRAPHICS:   VK_EXT_display_control (spec version 1)
+INFO:GRAPHICS:   VK_EXT_dynamic_rendering_unused_attachments (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state2 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_extended_dynamic_state3 (spec version 2)
+INFO:GRAPHICS:   VK_EXT_external_memory_dma_buf (spec version 1)
+INFO:GRAPHICS:   VK_EXT_external_memory_host (spec version 1)
+INFO:GRAPHICS:   VK_EXT_fragment_shader_interlock (spec version 1)
+INFO:GRAPHICS:   VK_EXT_global_priority (spec version 2)
+INFO:GRAPHICS:   VK_EXT_global_priority_query (spec version 1)
+INFO:GRAPHICS:   VK_EXT_graphics_pipeline_library (spec version 1)
+INFO:GRAPHICS:   VK_EXT_hdr_metadata (spec version 3)
+INFO:GRAPHICS:   VK_EXT_host_image_copy (spec version 1)
+INFO:GRAPHICS:   VK_EXT_host_query_reset (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_2d_view_of_3d (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_drm_format_modifier (spec version 2)
+INFO:GRAPHICS:   VK_EXT_image_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_sliced_view_of_3d (spec version 1)
+INFO:GRAPHICS:   VK_EXT_image_view_min_lod (spec version 1)
+INFO:GRAPHICS:   VK_EXT_index_type_uint8 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_inline_uniform_block (spec version 1)
+INFO:GRAPHICS:   VK_EXT_legacy_vertex_attributes (spec version 1)
+INFO:GRAPHICS:   VK_EXT_line_rasterization (spec version 1)
+INFO:GRAPHICS:   VK_EXT_load_store_op_none (spec version 1)
+INFO:GRAPHICS:   VK_EXT_map_memory_placed (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_budget (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_decompression (spec version 1)
+INFO:GRAPHICS:   VK_EXT_memory_priority (spec version 1)
+INFO:GRAPHICS:   VK_EXT_mesh_shader (spec version 1)
+INFO:GRAPHICS:   VK_EXT_multi_draw (spec version 1)
+INFO:GRAPHICS:   VK_EXT_mutable_descriptor_type (spec version 1)
+INFO:GRAPHICS:   VK_EXT_nested_command_buffer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_non_seamless_cube_map (spec version 1)
+INFO:GRAPHICS:   VK_EXT_opacity_micromap (spec version 2)
+INFO:GRAPHICS:   VK_EXT_pageable_device_local_memory (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pci_bus_info (spec version 2)
+INFO:GRAPHICS:   VK_EXT_physical_device_drm (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_creation_cache_control (spec version 3)
+INFO:GRAPHICS:   VK_EXT_pipeline_creation_feedback (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_library_group_handles (spec version 1)
+INFO:GRAPHICS:   VK_EXT_pipeline_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_post_depth_coverage (spec version 1)
+INFO:GRAPHICS:   VK_EXT_present_mode_fifo_latest_ready (spec version 1)
+INFO:GRAPHICS:   VK_EXT_present_timing (spec version 3)
+INFO:GRAPHICS:   VK_EXT_primitive_restart_index (spec version 1)
+INFO:GRAPHICS:   VK_EXT_primitive_topology_list_restart (spec version 1)
+INFO:GRAPHICS:   VK_EXT_primitives_generated_query (spec version 1)
+INFO:GRAPHICS:   VK_EXT_private_data (spec version 1)
+INFO:GRAPHICS:   VK_EXT_provoking_vertex (spec version 1)
+INFO:GRAPHICS:   VK_EXT_queue_family_foreign (spec version 1)
+INFO:GRAPHICS:   VK_EXT_ray_tracing_invocation_reorder (spec version 2)
+INFO:GRAPHICS:   VK_EXT_robustness2 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_sample_locations (spec version 1)
+INFO:GRAPHICS:   VK_EXT_sampler_filter_minmax (spec version 2)
+INFO:GRAPHICS:   VK_EXT_scalar_block_layout (spec version 1)
+INFO:GRAPHICS:   VK_EXT_separate_stencil_usage (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_64bit_indexing (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_atomic_float (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_demote_to_helper_invocation (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_float8 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_image_atomic_int64 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_long_vector (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_module_identifier (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_object (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_replicated_composites (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_split_barrier (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_ballot (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_partitioned (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_subgroup_vote (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_uniform_buffer_unsized_array (spec version 1)
+INFO:GRAPHICS:   VK_EXT_shader_viewport_index_layer (spec version 1)
+INFO:GRAPHICS:   VK_EXT_subgroup_size_control (spec version 2)
+INFO:GRAPHICS:   VK_EXT_swapchain_maintenance1 (spec version 1)
+INFO:GRAPHICS:   VK_EXT_texel_buffer_alignment (spec version 1)
+INFO:GRAPHICS:   VK_EXT_tooling_info (spec version 1)
+INFO:GRAPHICS:   VK_EXT_transform_feedback (spec version 1)
+INFO:GRAPHICS:   VK_EXT_vertex_attribute_divisor (spec version 3)
+INFO:GRAPHICS:   VK_EXT_vertex_attribute_robustness (spec version 1)
+INFO:GRAPHICS:   VK_EXT_vertex_input_dynamic_state (spec version 2)
+INFO:GRAPHICS:   VK_EXT_ycbcr_2plane_444_formats (spec version 1)
+INFO:GRAPHICS:   VK_EXT_ycbcr_image_arrays (spec version 1)
+INFO:GRAPHICS:   VK_EXT_zero_initialize_device_memory (spec version 1)
+INFO:GRAPHICS:   VK_NV_clip_space_w_scaling (spec version 1)
+INFO:GRAPHICS:   VK_NV_cluster_acceleration_structure (spec version 4)
+INFO:GRAPHICS:   VK_NV_compute_occupancy_priority (spec version 1)
+INFO:GRAPHICS:   VK_NV_compute_shader_derivatives (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix2 (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_matrix_decode_vector (spec version 1)
+INFO:GRAPHICS:   VK_NV_cooperative_vector (spec version 4)
+INFO:GRAPHICS:   VK_NV_copy_memory_indirect (spec version 1)
+INFO:GRAPHICS:   VK_NV_corner_sampled_image (spec version 2)
+INFO:GRAPHICS:   VK_NV_coverage_reduction_mode (spec version 1)
+INFO:GRAPHICS:   VK_NV_cuda_kernel_launch (spec version 2)
+INFO:GRAPHICS:   VK_NV_dedicated_allocation (spec version 1)
+INFO:GRAPHICS:   VK_NV_dedicated_allocation_image_aliasing (spec version 1)
+INFO:GRAPHICS:   VK_NV_descriptor_pool_overallocation (spec version 1)
+INFO:GRAPHICS:   VK_NV_device_diagnostic_checkpoints (spec version 2)
+INFO:GRAPHICS:   VK_NV_device_diagnostics_config (spec version 2)
+INFO:GRAPHICS:   VK_NV_device_generated_commands (spec version 3)
+INFO:GRAPHICS:   VK_NV_device_generated_commands_compute (spec version 2)
+INFO:GRAPHICS:   VK_NV_disk_cache_utils (spec version 1)
+INFO:GRAPHICS:   VK_NV_extended_sparse_address_space (spec version 1)
+INFO:GRAPHICS:   VK_NV_fill_rectangle (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_coverage_to_color (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_shader_barycentric (spec version 1)
+INFO:GRAPHICS:   VK_NV_fragment_shading_rate_enums (spec version 1)
+INFO:GRAPHICS:   VK_NV_framebuffer_mixed_samples (spec version 1)
+INFO:GRAPHICS:   VK_NV_geometry_shader_passthrough (spec version 1)
+INFO:GRAPHICS:   VK_NV_inherited_viewport_scissor (spec version 1)
+INFO:GRAPHICS:   VK_NV_internal_handle (spec version 1)
+INFO:GRAPHICS:   VK_NV_internal_nvpresent (spec version 1)
+INFO:GRAPHICS:   VK_NV_linear_color_attachment (spec version 1)
+INFO:GRAPHICS:   VK_NV_low_latency (spec version 2)
+INFO:GRAPHICS:   VK_NV_low_latency2 (spec version 3)
+INFO:GRAPHICS:   VK_NV_memory_decompression (spec version 1)
+INFO:GRAPHICS:   VK_NV_mesh_shader (spec version 1)
+INFO:GRAPHICS:   VK_NV_optical_flow (spec version 1)
+INFO:GRAPHICS:   VK_NV_partitioned_acceleration_structure (spec version 1)
+INFO:GRAPHICS:   VK_NV_present_metering (spec version 1)
+INFO:GRAPHICS:   VK_NV_push_constant_bank (spec version 1)
+INFO:GRAPHICS:   VK_NV_raw_access_chains (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing (spec version 3)
+INFO:GRAPHICS:   VK_NV_ray_tracing_invocation_reorder (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing_linear_swept_spheres (spec version 1)
+INFO:GRAPHICS:   VK_NV_ray_tracing_motion_blur (spec version 1)
+INFO:GRAPHICS:   VK_NV_representative_fragment_test (spec version 2)
+INFO:GRAPHICS:   VK_NV_sample_mask_override_coverage (spec version 1)
+INFO:GRAPHICS:   VK_NV_scissor_exclusive (spec version 2)
+INFO:GRAPHICS:   VK_NV_shader_atomic_float16_vector (spec version 1)
+INFO:GRAPHICS:   VK_NV_shader_image_footprint (spec version 2)
+INFO:GRAPHICS:   VK_NV_shader_sm_builtins (spec version 1)
+INFO:GRAPHICS:   VK_NV_shader_subgroup_partitioned (spec version 1)
+INFO:GRAPHICS:   VK_NV_shading_rate_image (spec version 3)
+INFO:GRAPHICS:   VK_NV_viewport_array2 (spec version 1)
+INFO:GRAPHICS:   VK_NV_viewport_swizzle (spec version 1)
+INFO:GRAPHICS:   VK_NVX_binary_import (spec version 2)
+INFO:GRAPHICS:   VK_NVX_image_view_handle (spec version 4)
+INFO:GRAPHICS:   VK_NVX_multiview_per_view_attributes (spec version 1)
+INFO:GRAPHICS:   VK_AMD_buffer_marker (spec version 1)
+INFO:GRAPHICS:   VK_GOOGLE_hlsl_functionality1 (spec version 1)
+INFO:GRAPHICS:   VK_GOOGLE_user_type (spec version 1)
+INFO:ENGINE: Loading data from: archive:build/default/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Bullet v3.25
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: Riff Racers Graphics
+DEBUG:SCRIPT: Platform: Linux | Defold: 1.14.0 | SHA: a81dbb0478e8b73931dc2d671563204f6ac0ef82
+DEBUG:SCRIPT: Backend: vulkan | API: 1.4
+DEBUG:SCRIPT: Registered Backends (compiled, not driver availability): vulkan, opengl
+DEBUG:SCRIPT: Max Texture Size 2D: 32768
+DEBUG:SCRIPT: INSTANCING: yes
+DEBUG:SCRIPT: COMPUTE_SHADER: yes
+DEBUG:SCRIPT: STORAGE_BUFFER: yes
+DEBUG:SCRIPT: TEXTURE_ARRAY: yes
+DEBUG:SCRIPT: MULTI_TARGET_RENDERING: yes
+DEBUG:SCRIPT: 3D_TEXTURES: yes
+DEBUG:SCRIPT: VSYNC: yes
+DEBUG:SCRIPT: Physical GPU: unverified by Lua; use native device logs and OS diagnostics
+DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-b75e78a-66e5e6171f1b dirty=true
+DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+DEBUG:SCRIPT: SHELL_SAVE_PATH /home/danielschmid/.local/share/riff_racers/championship-probe-formats-641993
+DEBUG:SCRIPT: SHELL_SETTINGS 1 false
+DEBUG:SCRIPT: SHELL_PROFILE fans=0 difficulty=headliner version=5
+DEBUG:SCRIPT: SHELL_CAMPAIGN_PROFILE iron_chorus=unlocked:-:- razorline_riot=locked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open
+DEBUG:SCRIPT: SHELL_ASSISTS auto_recovery=true track_guidance=true
+DEBUG:SCRIPT: SHELL_STATE INTRO
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu TITLE
+DEBUG:SCRIPT: SHELL_STATE TITLE
+DEBUG:SCRIPT: SHELL_VIEW TITLE world
+DEBUG:SCRIPT: SHELL_NODES TITLE 111
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_MAIN_ACTIONS play|championship|career|coop_lobby|settings|credits|quit
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 95
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 18
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_driver:mika_blaze|champ_driver:kira_pulse|champ_driver:tex_rivers|champ_driver:nia_solara|champ_driver:rhythm_kaur|champ_driver:zoe_volt|champ_driver:jax_monroe|champ_driver:luca_moretti|champ_driver:leo_cruz|champ_driver:sage_chen|champ_driver:valen_koa|champ_driver:imani_reed|champ_difficulty:warm_up|champ_difficulty:opening_act|champ_difficulty:headliner|champ_difficulty:encore|champ_difficulty:legendary_set|champ_start|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 207
+ERROR:GAMESYS: The collection /game/ui/showcase/metal.collectionc could not be disabled since it is not enabled. Message 'disable' sent from app:/app#controller to app:/app#showcase_metal.
+DEBUG:SCRIPT: SHELL_SCENE showcase
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_RACE_CONTEXT mode=solo championship=true driver=kira_pulse difficulty=warm_up
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER CLEAR|
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: SHELL_RACE_PHASE countdown
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: CHAMP_FORMAT difficulty=warm_up laps=3 grid=12 driver=kira_pulse
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_MAIN_ACTIONS play|champ_resume:metal|championship|career|coop_lobby|settings|credits|quit
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 100
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 18
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_driver:mika_blaze|champ_driver:kira_pulse|champ_driver:tex_rivers|champ_driver:nia_solara|champ_driver:rhythm_kaur|champ_driver:zoe_volt|champ_driver:jax_monroe|champ_driver:luca_moretti|champ_driver:leo_cruz|champ_driver:sage_chen|champ_driver:valen_koa|champ_driver:imani_reed|champ_difficulty:warm_up|champ_difficulty:opening_act|champ_difficulty:headliner|champ_difficulty:encore|champ_difficulty:legendary_set|champ_start|champ_resume:metal|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 209
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_cancel|champ_restart
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 47
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_RACE_CONTEXT mode=solo championship=true driver=kira_pulse difficulty=opening_act
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER CLOUDY|
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: CHAMP_FORMAT difficulty=opening_act laps=5 grid=12 driver=kira_pulse
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_MAIN_ACTIONS play|champ_resume:metal|championship|career|coop_lobby|settings|credits|quit
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 100
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 18
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_driver:mika_blaze|champ_driver:kira_pulse|champ_driver:tex_rivers|champ_driver:nia_solara|champ_driver:rhythm_kaur|champ_driver:zoe_volt|champ_driver:jax_monroe|champ_driver:luca_moretti|champ_driver:leo_cruz|champ_driver:sage_chen|champ_driver:valen_koa|champ_driver:imani_reed|champ_difficulty:warm_up|champ_difficulty:opening_act|champ_difficulty:headliner|champ_difficulty:encore|champ_difficulty:legendary_set|champ_start|champ_resume:metal|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 209
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_cancel|champ_restart
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 47
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_RACE_CONTEXT mode=solo championship=true driver=kira_pulse difficulty=headliner
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER CLEAR|
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: CHAMP_FORMAT difficulty=headliner laps=7 grid=12 driver=kira_pulse
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_MAIN_ACTIONS play|champ_resume:metal|championship|career|coop_lobby|settings|credits|quit
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 100
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 18
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_driver:mika_blaze|champ_driver:kira_pulse|champ_driver:tex_rivers|champ_driver:nia_solara|champ_driver:rhythm_kaur|champ_driver:zoe_volt|champ_driver:jax_monroe|champ_driver:luca_moretti|champ_driver:leo_cruz|champ_driver:sage_chen|champ_driver:valen_koa|champ_driver:imani_reed|champ_difficulty:warm_up|champ_difficulty:opening_act|champ_difficulty:headliner|champ_difficulty:encore|champ_difficulty:legendary_set|champ_start|champ_resume:metal|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 209
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_cancel|champ_restart
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 47
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_RACE_CONTEXT mode=solo championship=true driver=kira_pulse difficulty=encore
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER CLEAR|
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: CHAMP_FORMAT difficulty=encore laps=9 grid=12 driver=kira_pulse
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_MAIN_ACTIONS play|champ_resume:metal|championship|career|coop_lobby|settings|credits|quit
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 100
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 18
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_driver:mika_blaze|champ_driver:kira_pulse|champ_driver:tex_rivers|champ_driver:nia_solara|champ_driver:rhythm_kaur|champ_driver:zoe_volt|champ_driver:jax_monroe|champ_driver:luca_moretti|champ_driver:leo_cruz|champ_driver:sage_chen|champ_driver:valen_koa|champ_driver:imani_reed|champ_difficulty:warm_up|champ_difficulty:opening_act|champ_difficulty:headliner|champ_difficulty:encore|champ_difficulty:legendary_set|champ_start|champ_resume:metal|champ_back
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 209
+DEBUG:SCRIPT: SHELL_STATE CHAMPIONSHIP_SETUP
+DEBUG:SCRIPT: SHELL_FOCUS CHAMPIONSHIP_SETUP 1
+DEBUG:SCRIPT: SHELL_CHAMP_ACTIONS champ_cancel|champ_restart
+DEBUG:SCRIPT: SHELL_VIEW CHAMPIONSHIP_SETUP world
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_SETUP 47
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING world
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+DEBUG:SCRIPT: SHELL_SCENE race
+DEBUG:SCRIPT: SHELL_RACE_CONTEXT mode=solo championship=true driver=kira_pulse difficulty=legendary_set
+DEBUG:SCRIPT: SHELL_STATE RACE_INTRO
+DEBUG:SCRIPT: SHELL_FOCUS RACE_INTRO 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_INTRO world
+DEBUG:SCRIPT: SHELL_NODES RACE_INTRO 14
+DEBUG:SCRIPT: SHELL_STATE RACE
+DEBUG:SCRIPT: HUD_RESET
+DEBUG:SCRIPT: HUD_NODES 173
+DEBUG:SCRIPT: HUD_WEATHER CLOUDY|
+DEBUG:SCRIPT: HUD_CLOCK 0
+DEBUG:SCRIPT: HUD_START
+DEBUG:SCRIPT: HUD_DIGIT 3
+DEBUG:SCRIPT: CHAMP_FORMAT difficulty=legendary_set laps=11 grid=12 driver=kira_pulse
+DEBUG:SCRIPT: SHELL_MUSIC_HOOK menu MAIN_MENU
+DEBUG:SCRIPT: SHELL_STATE MAIN_MENU
+DEBUG:SCRIPT: SHELL_MAIN_ACTIONS play|champ_resume:metal|championship|career|coop_lobby|settings|credits|quit
+DEBUG:SCRIPT: SHELL_FOCUS MAIN_MENU 1
+DEBUG:SCRIPT: SHELL_VIEW MAIN_MENU world
+DEBUG:SCRIPT: SHELL_NODES MAIN_MENU 100
+DEBUG:SCRIPT: CHAMP_SAVE_CAPACITY bytes=303928 limit=524288 worlds=10 records=50
+DEBUG:SCRIPT: CHAMP_FORMAT_PASS five native formats; aborted races award no championship or career points

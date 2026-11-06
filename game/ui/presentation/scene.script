@@ -1,0 +1,88 @@
+local state=require "game.app.state"
+local bridge=require "game.core.session"
+local actors=require "game.ui.presentation.driver_preview"
+local camera=require "game.ui.presentation.camera"
+local themes=require "game.ui.presentation.theme"
+local function clear(self)
+    for _,a in ipairs(self.actors) do actors.delete(a) end
+    for _,id in ipairs(self.props) do go.delete(id,true) end
+    self.actors,self.props={},{}
+end
+local function ceremony(self)
+    local run=require("game.core.championship.manager").active(state.settings,state.champ_world)
+    if not run or not run.completed then return end
+    local rows=require("game.core.championship.rules").table(run)
+    self.props[1]=factory.create(self.theme.stage)
+    for i=1,3 do
+        local p=({{0,.98,0},{-2.1,.65,0},{2.1,.43,0}})[i]
+        local a=actors.create(rows[i].driver_id,vmath.vector3(unpack(p)),nil,"stand_idle")
+        if a then self.actors[#self.actors+1]=a;if i==1 then self.champion=a end end
+        print("SHOW_PODIUM "..i.." "..rows[i].driver_id.." model="..tostring(a~=nil))
+    end
+end
+local function selection(self)
+    local id=state.champ_driver or "mika_blaze"
+    if self.selected==id then return end
+    self.selected=id
+    for _,a in ipairs(self.actors) do a.leaving=.16 end
+    local actor=actors.create(id,vmath.vector3(),vmath.quat_rotation_y(.12))
+    if actor then actor.appearing=0;self.actors[#self.actors+1]=actor;self.preview_height=actor.height end
+    print("SHOW_DRIVER "..id.." model="..tostring(actor~=nil))
+end
+local function reset(self)
+    clear(self);self.selected=nil;self.champion=nil;self.raised=nil;self.skipped=nil;self.time=0
+    self.mode=state.current=="CHAMPIONSHIP_CEREMONY" and "ceremony" or state.current=="CAREER" and "trophy" or "driver"
+    self.screen=state.current
+    if self.mode=="ceremony" then ceremony(self)
+    elseif self.mode=="driver" then selection(self)
+    else self.props[1]=factory.create(self.theme.trophy,vmath.vector3(0,.65,0),nil,nil,3) end
+end
+function init(self)
+    self.actors,self.props,self.time={}, {},0
+    self.theme=themes.get(state.champ_world)
+    bridge.showcase={rig=self.theme,time=0,pools={
+        {position={-3,3,3},radius=9,color=self.theme.accent,intensity=.65},
+        {position={3,3,-1},radius=8,color=self.theme.secondary,intensity=.6}}}
+    msg.post("@render:","clear_color",{color=vmath.vector4(.025,.038,.085,1)})
+    reset(self)
+end
+function update(self,dt)
+    if self.screen~=state.current then reset(self) end
+    self.time=self.time+dt;bridge.showcase.time=self.time
+    local reduced=require("game.core.preferences.runtime").get("accessibility.reduced_flashing")
+    if self.mode=="driver" then selection(self) end
+    if self.mode=="ceremony" and self.champion and not self.raised and self.time>=.6 then
+        self.raised=true;actors.raise(self.champion,self.theme.trophy)
+        print("SHOW_TROPHY_ATTACH "..self.champion.id.." hand.R")
+    end
+    if state.ceremony_skip and self.champion and self.raised and not self.skipped then
+        self.skipped=true;model.play_anim(self.champion.url,"trophy_hold",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.1})
+    end
+    for i=#self.actors,1,-1 do
+        local a=self.actors[i]
+        if a.leaving then
+            a.leaving=a.leaving-dt
+            if a.leaving<=0 then actors.delete(a);table.remove(self.actors,i)
+            else go.set_scale(math.max(.001,a.scale*a.leaving/.16),a.root) end
+        elseif a.appearing then
+            a.appearing=math.min(1,a.appearing+dt/.18)
+            go.set_scale(a.scale*(.94+.06*a.appearing),a.root)
+            if a.appearing==1 then a.appearing=nil end
+        end
+        if self.mode=="driver" and not a.leaving then go.set_rotation(vmath.quat_rotation_y(.12+(reduced and 0 or .10*math.sin(self.time*.45))),a.root) end
+        actors.update(a)
+    end
+    if self.mode=="trophy" then go.set_rotation(vmath.quat_rotation_y(reduced and 0 or self.time*.22),self.props[1]) end
+    local t=state.ceremony_skip and 7 or self.time
+    camera.update(self.mode,t,reduced,self.preview_height)
+    if not self.diagnosed and self.time>1 then
+        self.diagnosed=true
+        local p=go.get_position("/camera")
+        print("SHOW_CAMERA "..tostring(p).." "..tostring(go.get_rotation("/camera")))
+    end
+    if self.mode=="ceremony" and self.champion and self.champion.hand and self.time>4 and not self.hand_logged then
+        self.hand_logged=true
+        print("SHOW_HAND "..tostring(go.get_world_position(self.champion.hand)).." trophy="..tostring(go.get_world_position(self.champion.trophy)))
+    end
+end
+function final(self) clear(self);bridge.showcase=nil end

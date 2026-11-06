@@ -7,6 +7,7 @@ local quality=require "game.render.quality"
 local auto_quality=require "game.render.auto_quality"
 local pipeline=require "game.render.pipeline"
 local look=require "game.render.look"
+local atmosphere=require "game.render.atmosphere"
 local weather_look=require "game.render.weather_look"
 local weather_fx=require "game.render.weather_fx"
 local tyre_smoke=require "game.render.tyre_smoke"
@@ -52,6 +53,7 @@ function init(self)
     self.mode="SOLO"
     self.views={{constants=self.constants,player_slot=1}}
     self.views[1].draw_options={constants=self.constants}
+    self.atmosphere=atmosphere.new()
     self.weather_look=weather_look.new()        -- weather as shader constants, shared by every view (see weather_look.lua)
     self.weather_fx=weather_fx.new()            -- rain and snow as GPU volumes (see weather_fx.lua)
     self.tyre_smoke=tyre_smoke.new()            -- the smoke of locked wheels, a GPU field like the wheel spray (see tyre_smoke.lua)
@@ -132,6 +134,7 @@ function update(self,dt)
     weather_fx.sample(self.weather_fx,session,dt)
     tyre_smoke.sample(self.tyre_smoke,session,dt)
     weather_look.sample(self.weather_look,session,self.weather_fx.time)
+    atmosphere.sample(self.atmosphere,session)
     world_constants(self,q,self.pipe.hdr_active,self.pipe.bloom_active or 0,source,shadows)
     if staged then pipeline.begin_scene(self.pipe) end
     render.set_viewport(0,0,scene_w,scene_h)

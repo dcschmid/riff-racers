@@ -73,4 +73,27 @@ function M.window(first,index,count)
  if index<first then first=index elseif index>=first+M.VISIBLE then first=index-M.VISIBLE+1 end
  return math.max(1,math.min(first,math.max(1,count-M.VISIBLE+1)))
 end
+-- Presentation timing, separate from schema defaults and actual preference application.
+function M.effect(d,paused,locked)
+ if d.disabled then return "AVAILABLE AFTER THIS RACE" end
+ if d.type=="binding" then return "APPLIES WHEN ASSIGNED" end
+ if d.id=="assists" then return paused and (locked and "AFTER THIS TOUR" or "APPLIES FROM YOUR NEXT RACE") or "CHOOSE IN RACE SETUP" end
+ if d.id=="graphics.display_mode" then return paused and "APPLIES ON NEXT LAUNCH" or "RESTART TO APPLY" end
+ if d.id=="settings_credits" then return "OPENS CREDITS" end
+ if d.id=="check_updates" then return "OPENS UPDATE LAUNCHER" end
+ if d.id=="replay_intro" then return "PLAYS THE INTRO" end
+ if d.id:match("^reset_bindings:") then return "ASKS BEFORE RESETTING" end
+ return "APPLIES NOW"
+end
+-- Prefer a usable mapped controller; an unmapped HID must not conceal a connected pad.
+function M.controller(pads)
+ local chosen,unmapped
+ unmapped=0
+ for _,p in pairs(pads) do if p.connected then
+  if p.unknown then unmapped=unmapped+1 end
+  if not chosen or (chosen.unknown and not p.unknown) or
+   ((not chosen.unknown)==(not p.unknown) and p.index<chosen.index) then chosen=p end
+ end end
+ return chosen,unmapped
+end
 return M

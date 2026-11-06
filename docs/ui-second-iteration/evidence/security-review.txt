@@ -1,0 +1,10 @@
+Semgrep p/python: 151 rules, 14 changed Python/CLI files; scan exit 0.
+Findings: 4; parse/tool errors: 0. No new findings relative to the first-iteration reviewed baseline.
+The four dangerous-subprocess-use-tainted-env-args findings concern the intentional local CLI/probe engine/tool argv.
+These are trusted developer/test arguments passed as argv lists, without shell=True; no new remote/untrusted command surface.
+No rule suppression or test weakening was added. Lua presentation is covered by Lua/Defold checks, not this Python rule pack.
+
+tools/defold:74 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+tools/defold:82 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+tools/defold:181 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+tools/validation/menu_probe.py:50 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args

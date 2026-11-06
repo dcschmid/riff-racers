@@ -1,0 +1,31 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-05 06:30:48 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Building engine
+ 85% Reading tasks
+ 93% Reading tasks
+2026-11-05 06:30:50 INFO    Engine build took 0.581000 s 
+ 95% Reading tasks
+ 95% Building
+2026-11-05 06:30:54 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-05 06:30:54 INFO    Build tasks 
+2026-11-05 06:30:54 INFO    Generating the resource graph 
+2026-11-05 06:30:59 INFO    Generating the resource graph took 4.625000 s 
+2026-11-05 06:30:59 INFO    Creation of the excluded resources list. 
+2026-11-05 06:30:59 INFO    Creation of the excluded resources list took 0.000000 s 
+2026-11-05 06:30:59 INFO    GameProjectBuilder.createArchive 
+2026-11-05 06:30:59 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-11-05 06:31:03 INFO    GameProjectBuilder.createArchive took 4.286000 
+2026-11-05 06:31:03 INFO    buildManifestData begin 
+2026-11-05 06:31:03 INFO    ManifestBuilder.buildManifestData took 0.029000 
+2026-11-05 06:31:03 INFO    buildManifestData begin 
+2026-11-05 06:31:03 INFO    ManifestBuilder.buildManifestData took 0.023000 
+2026-11-05 06:31:03 INFO    Writing the resource graph to json 
+2026-11-05 06:31:03 INFO    Writing the resource graph to json took 0.029000 s 
+2026-11-05 06:31:03 INFO    Build tasks took 9.643000 s 
+100% Building

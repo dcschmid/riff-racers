@@ -12,14 +12,14 @@ function M.build(scene,g)
     local w={last={}}
     w.num=ui.text(scene,g,0,-40,{font="display",scale=BASE,shadow=true})
     w.suffix=ui.text(scene,g,60,-24,{font="display",scale=.56,shadow=true})
-    w.total=ui.text(scene,g,60,-54,{scale=.9})
+    w.total=ui.text(scene,g,60,-54,{scale=18/22})
     w.under=ui.box(scene,g,2,-84,104,3)
     w.tail=ui.box(scene,g,108,-84,18,3)
     w.eq={}
     for i=1,6 do w.eq[i]=ui.box(scene,g,134+(i-1)*6,-84,3,6,{pivot=gui.PIVOT_S}) end
-    w.lap_label=ui.text(scene,g,0,-110,{scale=.72})
+    w.lap_label=ui.text(scene,g,0,-110,{scale=18/22})
     w.lap_value=ui.text(scene,g,LAP_X,-110,{font="display",scale=.62,shadow=true})
-    w.lap_of=ui.text(scene,g,LAP_X+30,-110,{scale=.8})
+    w.lap_of=ui.text(scene,g,LAP_X+30,-110,{scale=18/22})
     ui.put(w.lap_label,tokens.copy.lap)
     ui.tint(w.lap_label,tokens.muted);ui.tint(w.total,tokens.muted);ui.tint(w.lap_of,tokens.muted)
     ui.tint(w.suffix,tokens.white)

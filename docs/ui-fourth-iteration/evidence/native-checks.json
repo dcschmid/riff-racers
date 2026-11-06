@@ -1,0 +1,138 @@
+[
+  {
+    "step": "pre-race",
+    "exit_code": 0,
+    "seconds": 84.98,
+    "command": [
+      "./tools/defold",
+      "pre-race-smoke",
+      "--cases",
+      "keyboard,gamepad"
+    ]
+  },
+  {
+    "step": "input",
+    "exit_code": 0,
+    "seconds": 25.29,
+    "command": [
+      "./tools/defold",
+      "input-smoke"
+    ]
+  },
+  {
+    "step": "menu-gamepad",
+    "exit_code": 0,
+    "seconds": 48.33,
+    "command": [
+      "./tools/defold",
+      "menu-gamepad-smoke"
+    ]
+  },
+  {
+    "step": "menu",
+    "exit_code": 0,
+    "seconds": 100.06,
+    "command": [
+      "./tools/defold",
+      "menu-smoke"
+    ]
+  },
+  {
+    "step": "settings",
+    "exit_code": 0,
+    "seconds": 51.19,
+    "command": [
+      "./tools/defold",
+      "settings-smoke"
+    ]
+  },
+  {
+    "step": "hud-weather",
+    "exit_code": 0,
+    "seconds": 58.01,
+    "command": [
+      "./tools/defold",
+      "hud-shots",
+      "--sizes",
+      "1280x720",
+      "--cases",
+      "weather"
+    ]
+  },
+  {
+    "step": "results",
+    "exit_code": 0,
+    "seconds": 44.44,
+    "command": [
+      "./tools/defold",
+      "results-shots",
+      "--sizes",
+      "1280x720",
+      "--cases",
+      "gold,fail12,pad,world"
+    ]
+  },
+  {
+    "step": "coop",
+    "exit_code": 0,
+    "seconds": 172.42,
+    "command": [
+      "./tools/defold",
+      "coop-smoke"
+    ]
+  },
+  {
+    "step": "smoke-final",
+    "exit_code": 0,
+    "seconds": 279.84,
+    "command": [
+      "./tools/defold",
+      "smoke"
+    ]
+  },
+  {
+    "size": "1280x720",
+    "exit_code": 0,
+    "seconds": 131.32,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "python3",
+      "tools/validation/theme_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "1280x720"
+    ]
+  },
+  {
+    "size": "2560x1080",
+    "exit_code": 0,
+    "seconds": 151.17,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 2560x1080x24",
+      "python3",
+      "tools/validation/theme_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "2560x1080"
+    ]
+  },
+  {
+    "size": "1024x768",
+    "exit_code": 0,
+    "seconds": 129.98,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1024x768x24",
+      "python3",
+      "tools/validation/theme_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "1024x768"
+    ]
+  }
+]

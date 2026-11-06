@@ -1,0 +1,38 @@
+{
+  "DIFFICULTY": {
+    "min": 110,
+    "max": 110
+  },
+  "HELP": {
+    "min": 149,
+    "max": 149
+  },
+  "MAIN_MENU": {
+    "min": 86,
+    "max": 86
+  },
+  "PAUSE": {
+    "min": 77,
+    "max": 77
+  },
+  "RACE_INTRO": {
+    "min": 15,
+    "max": 15
+  },
+  "RACE_LOADING": {
+    "min": 19,
+    "max": 19
+  },
+  "RESULTS": {
+    "min": 100,
+    "max": 166
+  },
+  "SETTINGS": {
+    "min": 271,
+    "max": 271
+  },
+  "TRACK_SELECT": {
+    "min": 138,
+    "max": 152
+  }
+}

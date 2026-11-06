@@ -27,7 +27,7 @@ local function position(m,v,s,race)
 end
 local function times(m,v,race,d)
     local t,base=v.times,m.baseline
-    t.time.whole,t.time.frac=derive.clock_parts(d.finished and d.finish_time or race.elapsed)
+    t.time.whole,t.time.frac=derive.clock_parts(derive.race_time(race,d))
     local lap,tone=0,nil
     if d.finished then lap=m.last_lap or 0
     elseif m.lap_hold and m.clock-m.lap_hold.t0<triggers.cfg.lap_hold then lap,tone=m.last_lap or 0,m.lap_hold.best and "good" or nil
@@ -39,21 +39,11 @@ local function times(m,v,race,d)
     t.best.new=base.best_lap~=nil and d.best_lap~=nil and d.best_lap<base.best_lap
 end
 -- The weather indicator: the state in words (the sky), a note on the road when it matters, and a pulse that decays after the state changed.
-local KIND={clear="clear",clear_cold="clear",partly_cloudy="partly",cloudy="cloud",drizzle="rain",light_rain="rain",rain="rain",heavy_rain="rain",
-    flurries="snow",light_snow="snow",snow="snow",heavy_snow="snow"}
+local weather_words=require "game.ui.hud.weather"
 local function weather(m,v,s)
-    local out,w=v.weather,s.weather
-    if not (w and w.enabled and w.current_state) then out.show=false;return end
-    local data=require "game.content.foundation.weather"
-    local state=w.current_state
-    if m.weather_state~=state then m.weather_state,m.weather_t0=state,m.clock end
-    out.show=true
-    out.kind=KIND[state] or "cloud"
-    out.label=data.states[state].label
-    -- the road itself, in the words a driver uses: slush (snow and water together), packed snow (driven flat), snow, a wet road
-    if w.snow_amount>.18 and w.road_wetness>=.30 then out.road="SLUSH"
-    elseif w.snow_amount>.22 then out.road=(w.snow_packed or 0)>=.60 and "PACKED SNOW" or "SNOW ON ROAD"
-    else out.road=w.road_wetness>.22 and "WET ROAD" or "" end
+    local out=weather_words.describe(v.weather,s.weather)
+    if not out.show then return end
+    if m.weather_state~=s.weather.current_state then m.weather_state,m.weather_t0=s.weather.current_state,m.clock end
     out.pulse=m.weather_t0 and m.weather_t0>0 and 1-seg(m.clock-m.weather_t0,0,3.2) or 0
 end
 local function rival(m,row,s,d,k,other,dt)
@@ -169,7 +159,7 @@ function M.build(m,s,id,d,k,ctx)
     v.debug.on=s.debug and true or false
     v.debug.line=s.debug and string.format("CP %d -> %d / %s / v %.1f %.1f %.1f / %s",d.last_gate,d.next_gate,
         tostring(k.surface),k.vx or 0,k.vy or 0,k.vz or 0,string.upper(s.section or "")) or ""
-    if s.debug then v.debug.weather_a,v.debug.weather_b,v.debug.weather_c,v.debug.weather_d,v.debug.weather_e=require("game.core.weather.debug").lines(s) else v.debug.weather_a,v.debug.weather_b,v.debug.weather_c,v.debug.weather_d,v.debug.weather_e="","","","","" end
+    if s.debug then v.debug.weather_a,v.debug.weather_b,v.debug.weather_c,v.debug.weather_d,v.debug.weather_e,v.debug.weather_f=require("game.core.weather.debug").lines(s) else v.debug.weather_a,v.debug.weather_b,v.debug.weather_c,v.debug.weather_d,v.debug.weather_e,v.debug.weather_f="","","","","","" end
     return v
 end
 return M

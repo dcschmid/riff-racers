@@ -1,0 +1,32 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 20:10:40 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-04 20:10:42 INFO    Engine build took 0.628000 s 
+ 95% Building engine
+ 95% Building
+2026-11-04 20:10:45 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 20:10:45 INFO    Build tasks 
+2026-11-04 20:10:46 INFO    Generating the resource graph 
+2026-11-04 20:10:50 INFO    Generating the resource graph took 4.151000 s 
+2026-11-04 20:10:50 INFO    Creation of the excluded resources list. 
+2026-11-04 20:10:50 INFO    Creation of the excluded resources list took 0.000000 s 
+2026-11-04 20:10:50 INFO    GameProjectBuilder.createArchive 
+2026-11-04 20:10:50 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-11-04 20:10:54 INFO    GameProjectBuilder.createArchive took 4.268000 
+2026-11-04 20:10:54 INFO    buildManifestData begin 
+2026-11-04 20:10:54 INFO    ManifestBuilder.buildManifestData took 0.026000 
+2026-11-04 20:10:54 INFO    buildManifestData begin 
+2026-11-04 20:10:54 INFO    ManifestBuilder.buildManifestData took 0.016000 
+2026-11-04 20:10:54 INFO    Writing the resource graph to json 
+2026-11-04 20:10:54 INFO    Writing the resource graph to json took 0.027000 s 
+2026-11-04 20:10:54 INFO    Build tasks took 9.135000 s 
+100% Building
+HUD SHOTS 1280x720 preview ok: 3 scenarios

@@ -1,6 +1,6 @@
 {
   "metal_world_1": {
-    "name": "Metal World 1 Cup",
+    "name": "Metal Championship",
     "world_id": "metal",
     "races": [
       "iron_chorus",
@@ -9,6 +9,11 @@
       "machine_reign",
       "frostfire_run"
     ],
-    "points": "championship_points"
+    "points": "championship_points",
+    "trophy_id": "metal_champion",
+    "trophy_name": "Metal Champion Trophy",
+    "enabled": true,
+    "genre": "metal",
+    "presentation_art": "metal-career-banner"
   }
 }

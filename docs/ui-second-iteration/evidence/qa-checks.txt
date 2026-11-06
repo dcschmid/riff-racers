@@ -1,0 +1,106 @@
+Native first pilot
+==================
+CHECK ['./tools/defold', 'menu-shots', '--sizes', '1280x720']
+MAIN MENU PASS 1280x720 native captures; WASD/arrows/Enter/Esc, early navigation, reentry; nodes [86, 86]
+EXIT 0
+CHECK ['./tools/defold', 'select-shots', '--sizes', '1280x720', '--cases', 'fresh,mixed']
+SELECT SHOTS 1280x720 fresh max nodes 152
+SELECT SHOTS 1280x720 mixed max nodes 158
+SELECT SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/select/1280x720
+EXIT 0
+CHECK ['./tools/defold', 'shell-shots', '--sizes', '1280x720', '--cases', 'pause']
+SHELL SHOTS 1280x720 pause ok, max nodes 312
+SHELL SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/shell/1280x720
+EXIT 0
+CHECK ['./tools/defold', 'settings-hud-smoke']
+SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 181
+EXIT 0
+
+Native main suite including first weather-probe failure
+=======================================================
+CHECK ['./tools/defold', 'smoke']
+RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in /home/danielschmid/dev/github/riff-racers/build/evidence
+EXIT 0
+CHECK ['./tools/defold', 'input-smoke']
+INPUT PASS: actual keyboard start, acceleration, charged drift/release boost, pause/resume with frozen native scenery, recovery, restart
+EXIT 0
+CHECK ['./tools/defold', 'menu-smoke']
+MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits section, quit and both dev boot modes
+EXIT 0
+CHECK ['./tools/defold', 'menu-gamepad-smoke']
+GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers and disconnect
+EXIT 0
+CHECK ['./tools/defold', 'pre-race-smoke', '--cases', 'keyboard,gamepad']
+PRE-RACE PASS 1280x720 keyboard : all tiers, held confirm, adjustments, return flow and persistence
+PRE-RACE PASS 1280x720 gamepad : all tiers, held confirm, adjustments, return flow and persistence
+EXIT 0
+CHECK ['./tools/defold', 'coop-smoke']
+CO-OP NATIVE PASS: keyboard+pad, two pads, reverse joins, analog/deadzone, hot-plug, pause ownership, reconnect, resize, fullscreen startup, five-track tour, restart/progression, results and Solo controller regression
+EXIT 0
+CHECK ['./tools/defold', 'settings-hud-smoke']
+SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 173
+EXIT 0
+CHECK ['./tools/defold', 'hud-shots', '--sizes', '1280x720', '--cases', 'live,preview,weather']
+HUD SHOTS 1280x720 live ok, HUD nodes 173
+HUD SHOTS 1280x720 preview ok: 13 scenarios
+RuntimeError: Timeout SHELL_RACE_PHASE racing in /home/danielschmid/dev/github/riff-racers/build/evidence/shell/hud-weather-day-clear-1280x720.log
+EXIT 1
+
+Weather READY-wait attempt (Autoplay bypasses READY)
+====================================================
+CHECK ['./tools/defold', 'hud-shots', '--sizes', '1280x720', '--cases', 'weather']
+RuntimeError: Timeout SHELL_RACE_PHASE ready in /home/danielschmid/dev/github/riff-racers/build/evidence/shell/hud-weather-day-clear-1280x720.log
+EXIT 1
+
+Final native continuation with corrected Autoplay probe
+=======================================================
+CHECK ['./tools/defold', 'hud-shots', '--sizes', '1280x720', '--cases', 'weather']
+HUD WEATHER 1280x720 day-clear CLEAR
+HUD WEATHER 1280x720 rain HEAVY RAIN
+HUD WEATHER 1280x720 snow HEAVY SNOW
+HUD WEATHER 1280x720 dark CLEAR
+HUD WEATHER 1280x720 thunderforge-rain HEAVY RAIN
+EXIT 0
+CHECK ['./tools/defold', 'menu-shots', '--sizes', '1280x720,1024x768,1920x1080,2560x1080']
+MAIN MENU PASS 1280x720 native captures; WASD/arrows/Enter/Esc, early navigation, reentry; nodes [86, 86]
+MAIN MENU PASS 1024x768 native captures; WASD/arrows/Enter/Esc, early navigation, reentry; nodes [86, 86]
+MAIN MENU PASS 1920x1080 native captures; WASD/arrows/Enter/Esc, early navigation, reentry; nodes [86, 86]
+MAIN MENU PASS 2560x1080 native captures; WASD/arrows/Enter/Esc, early navigation, reentry; nodes [86, 86]
+EXIT 0
+CHECK ['./tools/defold', 'select-shots', '--sizes', '1024x768,1920x1080,2560x1080', '--cases', 'fresh,perfect']
+SELECT SHOTS 1024x768 fresh max nodes 152
+SELECT SHOTS 1024x768 perfect max nodes 168
+SELECT SHOTS 1024x768 -> /home/danielschmid/dev/github/riff-racers/build/evidence/select/1024x768
+SELECT SHOTS 1920x1080 fresh max nodes 152
+SELECT SHOTS 1920x1080 perfect max nodes 168
+SELECT SHOTS 1920x1080 -> /home/danielschmid/dev/github/riff-racers/build/evidence/select/1920x1080
+SELECT SHOTS 2560x1080 fresh max nodes 152
+SELECT SHOTS 2560x1080 perfect max nodes 168
+SELECT SHOTS 2560x1080 -> /home/danielschmid/dev/github/riff-racers/build/evidence/select/2560x1080
+EXIT 0
+CHECK ['./tools/defold', 'shell-shots', '--sizes', '1024x768,2560x1080', '--cases', 'pause']
+SHELL SHOTS 1024x768 pause ok, max nodes 312
+SHELL SHOTS 1024x768 -> /home/danielschmid/dev/github/riff-racers/build/evidence/shell/1024x768
+SHELL SHOTS 2560x1080 pause ok, max nodes 312
+SHELL SHOTS 2560x1080 -> /home/danielschmid/dev/github/riff-racers/build/evidence/shell/2560x1080
+EXIT 0
+CHECK ['./tools/defold', 'hud-shots', '--sizes', '1024x768,2560x1080', '--cases', 'live']
+HUD SHOTS 1024x768 live ok, HUD nodes 173
+HUD SHOTS 2560x1080 live ok, HUD nodes 173
+EXIT 0
+CHECK ['./tools/defold', 'menu-finish-smoke']
+FINISH SHELL PASS: real twelve-racer finish, optional details, direct retry, one commit and persisted rewards
+EXIT 0
+
+
+Final source freeze: personal finish-time display helper included
+CHECK ./tools/defold build
+EXIT 0
+CHECK ./tools/defold settings-hud-smoke
+SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 173
+EXIT 0
+
+CHECK ./tools/validate
+VALIDATION PASS 333 Lua files, gameplay/weather/UI/licenses/source hashes
+Ran 244 Python tests: OK
+EXIT 0

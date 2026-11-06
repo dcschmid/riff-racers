@@ -91,7 +91,7 @@ for _,bad in ipairs({"bad",42,{tracks="x",unlocked=7}}) do
     local c=profile.sanitize({campaign=bad}).campaign;check(next(c.tracks)==nil and next(c.unlocked)==nil,"malformed campaign falls back to empty")
 end
 local old=profile.sanitize({version=3,music=.4,fans=12})
-check(old.version==4 and old.music==.4 and old.fans==12 and next(old.campaign.tracks)==nil,"v3 save without campaign loads")
+check(old.version==profile.VERSION and old.music==.4 and old.fans==12 and next(old.campaign.tracks)==nil,"v3 save without campaign loads")
 check(campaign.status({},ids,1)=="unlocked" and campaign.status(nil,ids,2)=="locked","queries tolerate a missing campaign table")
 
 -- Persistence through the real profile save/load path with a serializing fake of sys.
@@ -175,7 +175,7 @@ check(campaign.world_state(w,grown_ids,W).complete and campaign.world_state(w,gr
 check(campaign.summary(w,grown_ids,W).complete and campaign.summary(w,grown_ids,W).perfect and not campaign.summary(w,grown_ids).perfect,"summary folds in the sticky flags only for a named world")
 r=world_race(w,"six",1,grown_ids);check(not r.world_complete and not r.world_perfect,"an appended track never repeats an earned world achievement")
 local legacy=profile.sanitize({version=4,campaign={tracks={},unlocked={}}})
-check(next(legacy.campaign.worlds)==nil and legacy.version==4,"a campaign without worlds loads with defaults")
+check(next(legacy.campaign.worlds)==nil and legacy.version==profile.VERSION,"a campaign without worlds loads with defaults")
 local hostile=profile.sanitize({campaign={worlds={good={complete=true},perfect_only={perfect=true},[1]={complete=true},no={complete="yes"},bad="x",both={complete=true,perfect=true},nope={perfect=false,complete=false}}}})
 local hw=hostile.campaign.worlds
 check(hw.good.complete and not hw.good.perfect and hw.perfect_only.complete and hw.perfect_only.perfect and hw.both.perfect,"world flags are read; perfect implies complete")

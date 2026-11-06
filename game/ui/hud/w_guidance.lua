@@ -15,8 +15,8 @@ function M.build(scene,g)
     w.arm_r=ui.box(scene,w.pivot,0,16,6,19,{pivot=gui.PIVOT_N})
     ui.rotate(w.arm_l,-45);ui.rotate(w.arm_r,45)     -- from the tip: down-left and down-right
     w.dist=ui.text(scene,g,34,ARROW_Y,{scale=.82,shadow=true})
-    w.caption=ui.text(scene,g,0,ARROW_Y+32,{scale=.72,pivot=gui.PIVOT_CENTER})
-    w.hold=ui.text(scene,g,0,ARROW_Y+54,{scale=.78,pivot=gui.PIVOT_CENTER})
+    w.caption=ui.text(scene,g,0,ARROW_Y+32,{scale=18/22,maxw=300,pivot=gui.PIVOT_CENTER})
+    w.hold=ui.text(scene,g,0,ARROW_Y+54,{scale=18/22,maxw=300,pivot=gui.PIVOT_CENTER})
     ui.tint(w.hold,tokens.amplify)
     return w
 end

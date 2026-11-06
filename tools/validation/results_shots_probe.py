@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Results flow screenshots and interaction checks: ./tools/defold results-shots [--sizes 1280x720] [--cases gold,fail12,skip,pad,persist].
+"""Results screenshots and interaction checks: ./tools/defold results-shots [--sizes 1280x720] [--cases gold,fail12,skip,pad,persist,save_failure].
 
 Each case boots straight into RESULTS (racing.boot_mode=results): a synthetic race is committed through the real
 complete.commit / campaign rules (racing.menu_results, earlier progress from racing.menu_campaign), so no race is run.
-The flow has three pages (RESULTS -> PERFORMANCE & REWARDS -> WHAT'S NEXT); shots are taken at reveal stages of page 1 and
-when every page is ready (<case>-p1-final, -p2-final, -p3-final). Interaction cases drive the real input path:
-Confirm skips, a second Confirm inside the guard window is blocked, NEXT TRACK opens race setup, TRACK SELECT opens the
-track stage, MAIN MENU leaves to the main menu. Output: build/evidence/results/<size>/. Screenshots are inspected by eye;
+Optional details cycle RESULTS -> PERFORMANCE -> WHAT'S NEXT -> RESULTS; shots cover reveal stages and final presentation.
+Interaction cases drive native input: same-track setup directly from page 1, NEXT TRACK to setup, TRACK SELECT to the
+track stage, MAIN MENU, gamepad navigation, persistence and a visible save-failure notice.
+Output: build/evidence/results/<size>/. Screenshots are inspected by eye;
 there is no pixel diff."""
 import os,re,subprocess,sys,time
 from pathlib import Path
@@ -44,9 +44,13 @@ def press(run,name):
     acknowledged('SHELL_RELEASE',start);time.sleep(.15)
 def capture(out,name): subprocess.run(['import','-window','root','-define','png:compression-level=1',str(out/(name+'.png'))],check=True,timeout=30)
 def count(run,text): return run.log.read_text().count(text)
+def choose(run,command):
+    actions=re.findall(r'SHELL_RESULT_ACTIONS (.+)',run.log.read_text())[-1].split('|')
+    focus=int(re.findall(r'SHELL_FOCUS RESULTS (\d+)',run.log.read_text())[-1])-1
+    for _ in range((actions.index(command)-focus)%len(actions)):press(run,'Right')
+
 def next_page(run,page):
-    # Each page is settled and past its input guard when this is called, so one Confirm advances.
-    press(run,'Return');run.wait('SHELL_RESULT_PAGE '+page,10)
+    choose(run,'results_next');press(run,'Return');run.wait('SHELL_RESULT_PAGE '+page,10)
 def reveal_shots(run,out,label):
     run.wait('SHELL_STATE RESULTS');t0=time.monotonic()
     for stage,at in (('t1',.45),('t2',1.0),('t3',1.6)):
@@ -57,24 +61,17 @@ def reveal_shots(run,out,label):
     next_page(run,'next');run.wait('SHELL_REVEAL ready',30);time.sleep(.5);capture(out,label+'-p3-final')
 def interaction(run,out,label,kind):
     if kind=='next_track':
-        assert 'SHELL_REVEAL ready buttons=4' in run.log.read_text(),'NEXT TRACK, RETRY, TRACK SELECT and MAIN MENU'
-        press(run,'Right');capture(out,label+'-focus-retry');press(run,'Left')
-        press(run,'Return');run.wait('SHELL_STATE DIFFICULTY');run.wait('SHELL_SCENE showcase');capture(out,label+'-next-track-setup')
+        choose(run,'next_track');press(run,'Return');run.wait('SHELL_STATE DIFFICULTY');run.wait('SHELL_SCENE showcase');capture(out,label+'-next-track-setup')
         assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text(),'NEXT TRACK must stop at race setup'
-        press(run,'Escape');run.wait('SHELL_VIEW TRACK_SELECT track');time.sleep(1.2);capture(out,label+'-back-in-track-select')
+        press(run,'Escape');run.wait('SHELL_VIEW TRACK_SELECT track');capture(out,label+'-back-in-track-select')
     elif kind=='fail_flow':
-        text=run.log.read_text();assert 'next_track' not in text
-        # Below the podium WHAT'S NEXT has no NEXT TRACK: RETRY, TRACK SELECT, MAIN MENU. Each page revealed once.
-        assert 'SHELL_REVEAL ready buttons=3' in text and count(run,'SHELL_REVEAL done')==3,'three buttons, three page reveals'
-        press(run,'Down');press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT track');time.sleep(1.2);capture(out,label+'-track-select-after-fail')
+        actions=re.findall(r'SHELL_RESULT_ACTIONS (.+)',run.log.read_text())[-1]
+        assert 'next_track' not in actions,'a locked next track is never offered'
+        choose(run,'results_tracks');press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT track');capture(out,label+'-track-select-after-fail')
     elif kind=='menu_flow':
-        # MAIN MENU is the last button: Up wraps to it from the first.
-        press(run,'Up');capture(out,label+'-focus-main-menu');press(run,'Return');run.wait('SHELL_STATE MAIN_MENU');time.sleep(1.2);capture(out,label+'-main-menu')
+        choose(run,'main_menu');press(run,'Return');run.wait('SHELL_STATE MAIN_MENU');capture(out,label+'-main-menu')
     elif kind=='world_flow':
-        # No next track: CONTINUE leads, and opens the world stage with the world markers.
-        text=run.log.read_text();assert 'next_track' not in text
-        assert 'SHELL_REVEAL ready buttons=4' in text,'CONTINUE, RETRY, TRACK SELECT, MAIN MENU'
-        press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT world');time.sleep(1.2);capture(out,label+'-continue-world-select')
+        choose(run,'results_world');press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT world');capture(out,label+'-continue-world-select')
 def session(size,label,out):
     fixture,seed,expect,kind=CASES[label]
     extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=results','--config=racing.menu_results='+fixture]
@@ -99,21 +96,15 @@ def session(size,label,out):
             if 'SHELL_SAVE_PATH ' in line:
                 save=Path(line.split('SHELL_SAVE_PATH ',1)[1]);save.unlink(missing_ok=True);Path(str(save)+'.backup').unlink(missing_ok=True)
 def skip_guard(size,out):
-    """Confirm during the reveal only skips; a second Confirm inside the guard window never reaches a button."""
-    extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=results','--config=racing.menu_results=track=iron_chorus,pos=1,grid=8']
-    run=Run('results-skip-%s'%size,'results-skip-%s-%d'%(size,os.getpid()),extra);menu_probe.run=run
+    """After the short entry guard, same-track setup is reachable without any detail page."""
+    extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=results','--config=racing.menu_results=track=iron_chorus,pos=1,grid=12']
+    run=Run('results-direct-setup-'+size,'results-direct-setup-'+str(os.getpid()),extra);menu_probe.run=run
     try:
-        run.wait('SHELL_STATE RESULTS');time.sleep(.3)
-        states=count(run,'SHELL_STATE ')
-        press(run,'Return');run.wait('SHELL_REVEAL skip',10)
-        # Raw, unacknowledged presses right after the skip: they land inside the 0.3 s guard (the exact gate decision is
-        # unit-tested in tests/results_model.lua; this checks the engine path and ordering).
-        for name in ('Down','Return'):key(name,1);time.sleep(.03);key(name,0);time.sleep(.03)
-        run.wait('SHELL_REVEAL ready',15);time.sleep(.5);capture(out,'skip-final')
+        run.wait('SHELL_REVEAL ready');capture(out,'direct-actions')
+        press(run,'Right');press(run,'Return');run.wait('SHELL_STATE DIFFICULTY')
         text=run.log.read_text()
-        ready=text.index('SHELL_REVEAL ready')
-        assert 'SHELL_STATE DIFFICULTY' not in text[:ready] and text[:ready].count('SHELL_STATE ')==states,'a mashed Confirm triggered a menu action before the buttons were ready'
-        print('RESULTS SKIP GUARD',size,'blocked inputs:',text[:ready].count('SHELL_REVEAL blocked'))
+        assert 'SHELL_RESULT_PAGE performance' not in text and 'SHELL_RESULT_PAGE next' not in text,'same-track setup must not require detail pages'
+        print('RESULTS DIRECT SETUP',size,'ok')
     finally:
         run.close()
         for line in run.log.read_text().splitlines():
@@ -148,25 +139,13 @@ def pad_session(size,out,label,fixture,steps):
                 if 'SHELL_SAVE_PATH ' in line:
                     save=Path(line.split('SHELL_SAVE_PATH ',1)[1]);save.unlink(missing_ok=True);Path(str(save)+'.backup').unlink(missing_ok=True)
 def pad_next_track(run,press,pad,out):
-    press(1,304,1,'pad_confirm');run.wait('SHELL_REVEAL skip',10)
-    # A D-pad press inside the guard is ignored: no focus change before the buttons are ready.
-    pad.event(3,16,1);time.sleep(.03);pad.event(3,16,0)
     run.wait('SHELL_REVEAL ready',15)
-    text=run.log.read_text();ready=text.index('SHELL_REVEAL ready')
-    assert text[:ready].count('SHELL_FOCUS RESULTS')==1,'D-pad moved focus while the reveal blocked input'
-    capture(out,'pad-ready')
-    # Two more Confirms (each after its page is settled) reach WHAT'S NEXT, where the four buttons live.
-    for page in ('performance','next'):
-        time.sleep(.4);press(1,304,1,'pad_confirm');run.wait('SHELL_RESULT_PAGE '+page,10);run.wait('SHELL_REVEAL ready',30)
-    time.sleep(.4)
-    press(3,16,1,'menu_right');run.wait('SHELL_FOCUS RESULTS 2');press(3,17,-1,'menu_up');run.wait('SHELL_FOCUS RESULTS 1')
-    press(3,17,-1,'menu_up');run.wait('SHELL_FOCUS RESULTS 4');press(3,16,-1,'menu_left');run.wait('SHELL_FOCUS RESULTS 3')
-    press(3,16,1,'menu_right');press(3,17,1,'menu_down');run.wait('SHELL_FOCUS RESULTS 1')
+    for _ in range(3):press(3,16,1,'menu_right')
     press(1,304,1,'pad_confirm');run.wait('SHELL_STATE DIFFICULTY');run.wait('SHELL_SCENE showcase')
-    assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text(),'NEXT TRACK must stop at race setup'
+    assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text(),'NEXT TRACK must stop at setup'
     press(1,305,1,'pad_back');run.wait('SHELL_VIEW TRACK_SELECT track')
 def pad_back(run,press,pad,out):
-    press(1,304,1,'pad_confirm');run.wait('SHELL_REVEAL ready',15)
+    run.wait('SHELL_REVEAL ready',15)
     press(1,305,1,'pad_back');run.wait('SHELL_VIEW TRACK_SELECT track')
 def persistence(size,out):
     """Restart persistence in the real engine: commit a result in one process, read the saved profile back in the next."""
@@ -199,12 +178,32 @@ def persistence(size,out):
             for line in run.log.read_text().splitlines():
                 if 'SHELL_SAVE_PATH ' in line:
                     save=Path(line.split('SHELL_SAVE_PATH ',1)[1]);save.unlink(missing_ok=True);Path(str(save)+'.backup').unlink(missing_ok=True)
+def save_failure(size,out):
+    """A protected/unwritable isolated profile must still show its pending-save notice on solo page one."""
+    profile='results-save-failure-'+str(os.getpid());runs=[];save=None
+    try:
+        seed=Run('results-save-path-'+size,profile,['--config=racing.boot_mode=track_select']);runs.append(seed)
+        seed.wait('SHELL_SAVE_PATH ');seed.wait('SHELL_STATE TRACK_SELECT')
+        save=Path(re.search(r'SHELL_SAVE_PATH (.+)',seed.log.read_text()).group(1));seed.close()
+        save.unlink(missing_ok=True);Path(str(save)+'.backup').unlink(missing_ok=True);save.mkdir()
+        run=Run('results-save-failure-'+size,profile,['--config=racing.boot_mode=results','--config=racing.menu_window='+size,
+            '--config=racing.menu_results=track=iron_chorus,pos=1,grid=12']);runs.append(run)
+        run.wait('SHELL_RESULT_SAVE_PENDING');run.wait('SHELL_REVEAL ready');capture(out,'save-pending')
+        assert 'SAVE PROTECTED:' in run.log.read_text(),'fixture did not exercise a protected save'
+        print('RESULTS SAVE FAILURE',size,'visible notice',flush=True)
+    finally:
+        for run in runs:run.close()
+        if save:
+            if save.is_dir():save.rmdir()
+            else:save.unlink(missing_ok=True)
+            Path(str(save)+'.backup').unlink(missing_ok=True)
 def main():
     size=sys.argv[2] if len(sys.argv)>2 else '1280x720'
-    only=sys.argv[3].split(',') if len(sys.argv)>3 else [*CASES,'skip','pad','persist']
+    only=sys.argv[3].split(',') if len(sys.argv)>3 else [*CASES,'skip','pad','persist','save_failure']
     out=ROOT/'build/evidence/results'/size;out.mkdir(parents=True,exist_ok=True)
     for label in only:
-        if label=='skip':skip_guard(size,out)
+        if label=='save_failure':save_failure(size,out)
+        elif label=='skip':skip_guard(size,out)
         elif label=='persist':persistence(size,out)
         elif label=='pad':
             pad_session(size,out,'next-track','track=iron_chorus,pos=1,grid=8',pad_next_track)

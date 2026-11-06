@@ -96,7 +96,7 @@ function M.help(self,x,y,count)
         bar.cells[i]={cap=view.box(self,x,y,10,26,{.13,.17,.28,1}),key=view.text(self,x,y,"",16,view.white),label=view.text(self,x,y,"",16,view.muted)}
     end
     local error=require("game.app.state").controller_error
-    if error then bar.error=view.text(self,x,y+24,error,16,view.accent) end
+    if error then bar.error=view.text(self,x,y+24,require("game.ui.common.status").device_error(error),16,view.accent) end
     function bar.set(kind)
         bar.kind=kind or bar.kind
         local cx,cy=x,bar.y

@@ -576,6 +576,40 @@
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / beam builders and font-curve lettering with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{tf-pit-cart,tf-pit-tyres,tf-pit-display,tf-loading-dock,tf-deck-support,tf-sector-sign-1,tf-sector-sign-2,tf-sector-sign-3,tf-sector-sign-4,tf-sector-sign-5,tf-sector-sign-6,tf-sector-sign-7,tf-sector-sign-8,tf-cableway,tf-cable-car}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
       "modifications": "Original modules for the integration pass of Thunderforge (machine_reign): the service bays of the pit lane (a tool cart, a tyre stack, a timing board), the raised loading dock beside the Hammer ramps, the steel trestle under a crowd terrace, the eight SECTOR signs and the cableway with its gondola; 15 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
+    },
+    {
+      "id": "riff-career-presentation",
+      "creator": "Project contributors",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/ASSETS.md",
+      "source": "assets/processed/ui/career-art.json",
+      "sha256": "7a554ad2d47c76ca080338200695802081a3f95ad7c6f62a5a200aa9f207d136",
+      "output": "assets/processed/ui/drivers/*.png; assets/processed/ui/career-trophy.svg; assets/processed/ui/career-trophy.png",
+      "modifications": "UI-only renders of the canonical registered meshes through the live Blender MCP in isolated scenes; original scene restored. Manifest records canonical IDs, registered placeholder mappings and all input/output hashes. Original vector trophy. No source model or gameplay changes."
+    },
+    {
+      "id": "riff-metal-career-key-art",
+      "creator": "Project contributors, Local Image AI / MOSS SFT",
+      "license": "LicenseRef-Project-Original",
+      "model_license": "Apache-2.0",
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+      "license_file": "assets/licenses/ASSETS.md",
+      "source": "assets/processed/ui/metal-career-banner.json",
+      "sha256": "31d17f182ecf4b822121db9c3d6228a4f31ea3689d538e927fd9474caaa2e653",
+      "output": "assets/processed/ui/metal-career-banner.png",
+      "modifications": "Original locally generated UI environmental illustration; seed33719 and full prompt/model provenance recorded. Static interface artwork only; no game geometry, collisions, drivers, results or race rules altered. Model weights are not redistributed."
+    },
+    {
+      "id": "riff-championship-show",
+      "name": "Championship stage, podium, trophy and supplemental animation",
+      "creator": "Riff Racers project",
+      "url": "project://riff-racers/championship-show",
+      "download": "Original modeling in live Blender MCP",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/CHAMPIONSHIP-SHOW.txt",
+      "source": "assets/blender/championship-presentation.blend",
+      "sha256": "aed51ea8e76e1bfaf16f899dc99475123716f9f9bc9e6b7fc1d3042a9a89f61c",
+      "modifications": "Original props; baked per-skeleton trophy_raise and trophy_hold. Character meshes and existing clips unchanged. Output and input hashes in assets/processed/presentation/manifest.json."
     }
   ]
 }

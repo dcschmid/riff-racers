@@ -7,6 +7,7 @@ from virtual_gamepad import Gamepad
 from menu_probe import Run,x,xt,display
 from hud_shots_probe import press,clean,capture
 from settings_probe import enter,prefs,check,OUT
+from credits_probe import mouse
 
 def main():
     pad=Gamepad();run=Run('settings-gamepad','settings-pad-'+str(os.getpid()),
@@ -37,6 +38,7 @@ def main():
         enter(run);left();assert prefs(run)['master']==.95
         button(311,'pad_drift');run.wait('SHELL_SETTINGS controls');right()
         assert prefs(run)['preferences']['controls']['steering_deadzone']==.25
+        assert re.search(r'SHELL_SETTINGS_CONTROLLER \d+:true:',run.log.read_text()), 'Live test did not select the mapped controller'
         # Small raw motion stays below menu threshold; trigger travel uses the real driver.
         pad.event(3,0,3500);pad.event(3,5,0);pad.event(3,2,-16000);shot('live-axes')
         pad.event(3,0,0);pad.event(3,5,-32768);pad.event(3,2,-32768)
@@ -60,8 +62,12 @@ def main():
         assert prefs(run)['master']==.9,'Mouse left arrow did not decrease the slider'
         click(1120,113);shot('mouse-reset-dialog');click(160,205)
         assert prefs(run)['master']==.9,'Click through a modal changed settings'
-        click(571,460);assert prefs(run)['master']==1,'Mouse confirmed reset did not apply'
-        shot('mouse-reset');print('SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse; nodes',check(run),flush=True)
+        click(806,460);assert prefs(run)['master']==1,'Mouse confirmed reset did not apply'
+        shot('mouse-reset')
+        for _ in range(7):mouse(run,650,400,5)
+        shot('mouse-wheel-last-row');mouse(run,450,568)
+        assert prefs(run)['preferences']['audio']['mute_unfocused'], 'Mouse wheel did not reach the eighth option'
+        print('SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse and wheel; nodes',check(run),flush=True)
     finally:
         pad.close();run.close();clean(run)
 if __name__=='__main__':main()

@@ -30,6 +30,9 @@ def artifacts(root=ROOT):
     from audio_pipeline import content as audio_content
     base+=audio_content.components('ui',root)
     base+=audio_content.music.components(root)
+    from show_presentation import artifacts as show_artifacts
+    out.update(show_artifacts())
+    base+='components { id: "presentation" component: "/game/app/presentation.collectionproxy" }\n'
     out['game/app/app.collection']='name: "app"\nembedded_instances { id: "app" data: '+json.dumps(base+''.join(proxies))+' }\n'
     previews=sorted({w['preview'] for w in worlds}|{t['preview'] for t in tracks})
     out['game/ui/previews.atlas']=''.join('images { image: '+json.dumps(p)+' }\n' for p in previews)+'margin: 2\nextrude_borders: 2\n'

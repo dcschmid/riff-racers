@@ -48,6 +48,18 @@ for i,expected in ipairs(solo) do
 end
 local coop=build({mode="coop"})
 for i,d in ipairs(difficulty.data) do check(coop.rows[i].racers==math.min(12,2+d.coop_ai_count),"co-op racers for "..d.id) end
+-- Every production track has a full twelve-racer grid; UI selection changes neither its shared metadata nor AI data.
+for _,entry in ipairs(content.tracks) do
+    local original_laps=entry.runtime.laps
+    for _,mode in ipairs({"solo","coop"}) do
+        local rows=build({track=entry.runtime,mode=mode}).rows
+        for i,d in ipairs(difficulty.data) do
+            check(rows[i].racers==12 and rows[i].laps==2*i+1 and difficulty.track(entry.runtime,d.id).laps==rows[i].laps,
+                entry.id.." / "..mode.." / "..d.id.." preserves twelve racers and the authored race length")
+        end
+    end
+    check(entry.runtime.laps==original_laps,"setup never mutates the shared track laps: "..entry.id)
+end
 local tour=build({mode="coop",tour=true})
 check(tour.tour and tour.rows[1].note=="LEG 1","a co-op tour labels the first leg")
 local capped=build({track=track(7,7)})
@@ -68,14 +80,27 @@ check(near(m.rows[m.count].fans_frac,1) and near(m.rows[m.count].racers_frac,1),
 local notes={"-25% FANS EARNED","BASE FANS EARNED","+25% FANS EARNED","+50% FANS EARNED","+100% FANS EARNED"}
 for i,row in ipairs(m.rows) do check(row.reward_note==notes[i],"reward note "..notes[i]);check(#row.reward_note<=18,"reward note fits the tile") end
 
--- Committed and previewed tiers.
+-- A single active tier remains visible regardless of focus. Navigation changes it explicitly.
 check(build({committed="bogus"}).committed==m.default and build({committed=nil}).committed>0,"an unknown committed id never yields index 0")
 check(build({committed="warm_up"}).committed==1 and build({committed="legendary_set"}).committed==5,"committed index follows the setting")
-check(model.preview(m,1)==1 and model.preview(m,5)==5,"a focused tier row is previewed")
+check(model.preview(m,1)==m.committed and model.preview(m,5)==m.committed,"focus never creates a second difficulty preview")
 check(model.preview(m,6)==m.committed and model.preview(m,8)==m.committed and model.preview(m,nil)==m.committed,"action buttons preview the committed tier")
 check(model.state_label(m,m.committed,"keyboard")=="SELECTED","committed tier reads SELECTED")
-check(model.state_label(m,1,"keyboard")=="PRESS ENTER TO SELECT" and model.state_label(m,1,"gamepad")=="PRESS A TO SELECT"
-    and model.state_label(m,1,"both")=="PRESS ENTER / A TO SELECT","hint follows the active device")
+check(model.state_label(m,1,"keyboard")=="" and model.state_label(m,1,"gamepad")=="","unselected tiers do not ask for a second confirmation")
+for i=1,5 do
+    local active=build({committed=difficulty.data[i].id})
+    local down,selected=model.move(active,i,"down")
+    check(down==6 and selected==nil,"every tier reaches Start with one Down")
+    check(model.move(active,6,"up")==i,"Up restores the active tier")
+    local focus,index=model.move(active,i,"left")
+    check(focus==math.max(1,i-1) and index==focus,"Left selects immediately without wrapping")
+    focus,index=model.move(active,i,"right")
+    check(focus==math.min(5,i+1) and index==focus,"Right selects immediately without wrapping")
+end
+check(model.move(m,6,"left")==7 and model.move(m,7,"left")==8,"action row moves left toward Assists and Back")
+check(model.move(m,8,"right")==7 and model.move(m,7,"right")==6,"action row moves right toward Start")
+check(model.move(m,6,"right")==6 and model.move(m,8,"left")==8,"actions stop at visual edges")
+check(model.move(m,3,"confirm")==nil,"Confirm is an action, not another selection step")
 for _,kind in ipairs({"keyboard","gamepad","both"}) do check(#model.TIER_HELP[kind]==3,"tier help keeps the three keycaps") end
 check(model.assists_line({auto_recovery=true,track_guidance=false})=="RECOVERY ON  -  GUIDANCE OFF","assists summary line")
 check(model.assists_line({})=="RECOVERY ON  -  GUIDANCE ON" and model.assists_line(nil)=="RECOVERY ON  -  GUIDANCE ON","missing assists use their defaults")

@@ -18,6 +18,7 @@ BUILTIN = {'view_proj', 'mtx_view'}      # engine constants (CONSTANT_TYPE_VIEWP
 
 
 def uniform_names(source):
+    source = re.sub(r'#[ \t]*include "(/game/[^"]+)"', lambda m: (ROOT / m.group(1).lstrip("/")).read_text(), source)
     names = {}
     for block in re.finditer(r'uniform\s+\w+\s*\{(.*?)\};', source, re.S):
         body = re.sub(r'//.*', '', block.group(1))

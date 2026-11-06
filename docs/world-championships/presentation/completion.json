@@ -1,0 +1,111 @@
+{
+  "completed_at_utc": "2026-11-05T11:14:49.778153+00:00",
+  "defold": "1.14.0",
+  "save_schema": 5,
+  "git_base": "b75e78a5610e08d5e54fee0155cdfdc060bd6c27",
+  "validation": {
+    "command": "./tools/validate",
+    "started_at_utc": "2026-11-05T07:02:28.635280+00:00",
+    "exit_code": 0,
+    "finished_at_utc": "2026-11-05T08:12:23.953324+00:00",
+    "wall_seconds": 4195.32
+  },
+  "lua_sources": 364,
+  "python_tests": 248,
+  "setup_assertions": 111,
+  "art_tests": 2,
+  "native_ui": [
+    {
+      "device": "keyboard/mouse",
+      "size": "1280x720"
+    },
+    {
+      "device": "keyboard/mouse",
+      "size": "1024x768"
+    },
+    {
+      "device": "keyboard/mouse",
+      "size": "2560x1080"
+    },
+    {
+      "device": "Linux uinput Xbox controller",
+      "size": "1280x720"
+    }
+  ],
+  "saved_career": {
+    "points": 83,
+    "driver_id": "imani_reed",
+    "difficulty": "warm_up",
+    "titles": 1,
+    "race_wins": 1,
+    "podiums": 3,
+    "source": "../evidence/native-player-win.json"
+  },
+  "art": {
+    "driver_portraits": 12,
+    "driver_headshots": 12,
+    "source_models_unchanged": true,
+    "world_image_id": "b46bbee85b6443ebba2fc7ed62382517",
+    "world_image_sha256": "2755a489d6f09b85d12b4d233f2495a343f52d301ef701432d2ca02637404593"
+  },
+  "semgrep": {
+    "rules": 151,
+    "python_files": 2,
+    "findings": 0,
+    "errors": 0
+  },
+  "validation_scope": "Full validator plus current syntax/UI unit suite, native input/navigation and saved-career visual checks after final artwork/GUI polish. No claim of new full championship playthrough for this presentation-only revision.",
+  "source_sha256": {
+    "assets/licenses/ASSETS.md": "967c43a5c0f6938c44fb8496e24c61415a9b2efd329cff56d339c66dbb8745f8",
+    "assets/licenses/registry.json": "353e4c1ebb4b6ae58c05633ea8d031b3b3943001a408a484cbea13f3f0835a20",
+    "assets/processed/ui/career-art.json": "7a554ad2d47c76ca080338200695802081a3f95ad7c6f62a5a200aa9f207d136",
+    "assets/processed/ui/career-trophy.png": "bdb114ec1df93031e04f4b64c43f60a3c2b8545cd5347988897e96c633d9baf5",
+    "assets/processed/ui/career-trophy.svg": "7e2e9b1b547e572373b18b7c480da299d5a7138903fd48fd392d8b4d7e91cc26",
+    "assets/processed/ui/drivers/imani_reed.png": "507a42dd5c099f149aea84d0269aac947861a099238335b3d51de7a22653a291",
+    "assets/processed/ui/drivers/imani_reed_head.png": "e4b8cf82483f8efe334d340b002b3c3260400d33e264682ab8862ad209547441",
+    "assets/processed/ui/drivers/jax_monroe.png": "39465b9a0f574f249c070d35f10dd9113c692b0ec8f75cbf4ea4914d1b3d7182",
+    "assets/processed/ui/drivers/jax_monroe_head.png": "b667c72d89bf2c44fb9fa95cdcb3d40fabc94b1c013009fa12e7a6047226985d",
+    "assets/processed/ui/drivers/kira_pulse.png": "3c2d1fcd7e8a286d647f71f5026394c1016e4e0de27af0f42ba6d34b2c0f8a03",
+    "assets/processed/ui/drivers/kira_pulse_head.png": "e19b2c69059186411a7bcd01b49a69211c4d11795986e3b912905461a89b5ef3",
+    "assets/processed/ui/drivers/leo_cruz.png": "142ae6a483b7a6739f1de8d4111ce47107b2883c86106a93f09c0d330c554181",
+    "assets/processed/ui/drivers/leo_cruz_head.png": "d8777119f3bca5d7276b45896a53e38a184ca5014c28626d40ebccc4c9ecce51",
+    "assets/processed/ui/drivers/luca_moretti.png": "d035fa9b9025c7455108a3f4bc237eee17a98a98efc139932fedb938f6577df2",
+    "assets/processed/ui/drivers/luca_moretti_head.png": "9d9834b3995fc68b9ed2e13d387510f628c60af147f51afb78dc82418a5ba878",
+    "assets/processed/ui/drivers/mika_blaze.png": "04bc570bef0d5672c3c04422dc68979ddf27233a9710e2c742eff4c6e4d691d2",
+    "assets/processed/ui/drivers/mika_blaze_head.png": "dbdb4cae84d43a71bfc568fa6423c4fdad270c32c5dd192e639f04526aac7757",
+    "assets/processed/ui/drivers/nia_solara.png": "65b98a611ab0c4214e5348698748e13ae51ef6cfe073e9ad95c909a954acdeab",
+    "assets/processed/ui/drivers/nia_solara_head.png": "855e4d797d938702be314e8b41e3c04c6fe40a5e9a95ad5a800814f147db2fd7",
+    "assets/processed/ui/drivers/rhythm_kaur.png": "0596830a356f009f95c6655039af6ff585fefe725dd731bc9d91d465279699ad",
+    "assets/processed/ui/drivers/rhythm_kaur_head.png": "d269e32e4f066356097c707592b225453e35e42755128157aa1c5c89239e5df0",
+    "assets/processed/ui/drivers/sage_chen.png": "bb4df0995480ea966427baa22e8747a0b9649550fc28b514f19d370248ab9eca",
+    "assets/processed/ui/drivers/sage_chen_head.png": "4405fb072b507047be5dcd4f4bb129f562d833a98154d9c641c0544cd5dfe378",
+    "assets/processed/ui/drivers/tex_rivers.png": "854d007964124651f7f5b8c0b03739e1e9ead128696309964019b53690285b0d",
+    "assets/processed/ui/drivers/tex_rivers_head.png": "8633d894b5eb33bf5aa5b484fbdf64c38e02ed64fcaaedb99421d675e7f56b9b",
+    "assets/processed/ui/drivers/valen_koa.png": "28eb4255c54c91b93e100b2c1a7b08adfe35a49f25a1cf979c6e8a939600a4b1",
+    "assets/processed/ui/drivers/valen_koa_head.png": "2089fe8efbdafa28805ddad2071e1862ad73d75d8b60bc57a37de4863349f0be",
+    "assets/processed/ui/drivers/zoe_volt.png": "627cd658139e78b426a1e600e1bd25768dafc07c6d6bf602b0bb9b88a989073a",
+    "assets/processed/ui/drivers/zoe_volt_head.png": "3af0adc1ca473d571afe5340388d48e28c4d8364ee74ebe02429c32991ef9f5f",
+    "assets/processed/ui/metal-career-banner.json": "31d17f182ecf4b822121db9c3d6228a4f31ea3689d538e927fd9474caaa2e653",
+    "assets/processed/ui/metal-career-banner.png": "2755a489d6f09b85d12b4d233f2495a343f52d301ef701432d2ca02637404593",
+    "game/content/foundation/championships.json": "ed87eb519efa5a03e2e3295b4e5fb7950294ead2911a87cc424ec1723c670858",
+    "game/content/foundation/championships.lua": "f2a6897356a6fba5f5f2035b8543862a69f275e1f8bc2f4a6e6d58be6e9b13a8",
+    "game/core/championship/worlds.lua": "e24558fe0b7ac78db1fe341cebd94b3b06b02195d95ce2e6c302072a4fff214d",
+    "game/ui/career/detail.lua": "7326822500e36abef0b62c394c1bcf66cf0d432569821942c3b92fb65fc1e7b6",
+    "game/ui/career/overview.lua": "321e918be0056cf282dff0bba5b23bd033323878d79bd4f7f079352e21f90a08",
+    "game/ui/career/screen.lua": "da07a8829ed080eec58e10bcba2637a33fc56a2dce97c53a78496450e4149ed7",
+    "game/ui/career/trophies.lua": "b342d31b29f64cda4b1f9ef94f0aac9033e938aca90835353932c4d09e3a4d8b",
+    "game/ui/championship/art.atlas": "2d7c80b27b633dce848ca1737bab4c90a04934116a86aa7a905fc5861008a886",
+    "game/ui/championship/ceremony.lua": "c02437f82f71fc7c76d5beb61aacea028448a1bcbb62e3dd8cd8bde3f4939225",
+    "game/ui/championship/common.lua": "4346bb656cea917fb6ac4ead82ac2757ca06db30bde1e018c88f2a3beeed7bf8",
+    "game/ui/championship/presentation.lua": "9b84da5545d55a8f4430b5119eb36489a2820659ccab5146a98fcd82e010f3b8",
+    "game/ui/championship/setup.lua": "1b7158b41bbf429b6a2ca497208b391004dd7f994a2c1c923c0c439e63c610d9",
+    "game/ui/championship/setup_cards.lua": "e1479f8dc6924e153f220c455ffa7012b5c8cc450778d6db1b150bed5f9e0c93",
+    "game/ui/championship/setup_hero.lua": "c475b69523fea9b2a3ce8363490c70afb311653802dec9f3a93b4387b6bb3115",
+    "game/ui/championship/setup_model.lua": "316fae4bdbf8da67de1eb6d6e83a77451e65435eda092f8a360da9b6b721a48d",
+    "game/ui/championship/standings.lua": "8b1012d3d116fcb094b28cd711d6b4f668d2f5a352c7ff559d0c6cee4e45f0cf",
+    "game/ui/shell.gui": "e4e7648ea49f454a3b0d5b3e96bd50c078dbcd6c0c8574022816b09589edd173",
+    "tests/championship_setup.lua": "c301d4997cfa6fde35dce90fc8dfa33dee2733ef344e5981cd0bd9e8fd523856",
+    "tests/test_career_art.py": "fd0c477bbd9a29fb1d4bb125b31b9c6956f223082b4495ed4369125dc62a9f62",
+    "tools/validation/championship_ui_probe.py": "ba23205ccee47f320d0e287ab5feb748d5dfbeb5b2dcaf6f7c2af5d88004ef36"
+  }
+}

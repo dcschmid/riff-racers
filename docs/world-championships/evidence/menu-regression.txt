@@ -1,0 +1,1 @@
+MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits section, quit and both dev boot modes

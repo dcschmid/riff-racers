@@ -53,6 +53,7 @@ local function weather_sample(probe,session)
     probe.weather_peak.severity=math.max(probe.weather_peak.severity,w.gameplay.severity)
     if session.race.elapsed<(probe.weather_next or 0) then return end
     probe.weather_next=session.race.elapsed+15
+    print("FOUNDATION_ATMOSPHERE time="..session.race.elapsed.." "..require("game.core.weather.atmosphere").line(w.atmosphere))
     print(string.format("FOUNDATION_WEATHER_SAMPLE time=%.1f progress=%.3f state=%s target=%s cloud=%.2f precip=%.2f wet=%.2f snow=%.2f dark=%.2f grip=%.3f spray=%.2f packed=%.2f warm=%.2f",
         session.race.elapsed,w.race_progress,w.current_state,w.target_state,w.cloud_amount,w.precipitation,w.road_wetness,w.snow_amount,w.ambient_darkness,w.gameplay.grip,w.spray_intensity,w.snow_packed or 0,w.warm or 0))
 end

@@ -15,10 +15,10 @@ origin. Changing origin/browser profile or clearing browser storage changes/remo
 that save; deploy in place on a stable origin. Private mode/storage quota can deny
 persistence. Never copy save paths into the application archive or updater install.
 
-Schema **4** is authored separately in `game/core/version.lua`. All newly written
+Schema **5** is authored separately in `game/core/version.lua`. All newly written
 profiles have `version`. Unversioned historical preferences are treated as v1.
-`migrations.lua` implements only the historical sequential 1→2→3→4 additions:
-progression, cooperative records, campaign. It copies input before applying steps;
+`migrations.lua` implements only the historical sequential 1→2→3→4→5 additions:
+progression, cooperative records, campaign, world championships/career. It copies input before applying steps;
 the existing sanitizer preserves valid settings/records and defaults missing or
 unknown settings safely.
 
@@ -62,7 +62,7 @@ does not invoke a progression migration or create a new save path.
 
 Record layout revisions (`layout`, `legacy_times` inside a record) are such additive fields: see progression.md, "Record layout revision". They are sanitized with the record, survive a save round trip, and an older build simply ignores them (and would show the old times again).
 
-When adding v5: bump only `SAVE_VERSION`, add `steps[4]` returning version 5, retain
+When adding v6: bump only `SAVE_VERSION`, add `steps[5]` returning version 6, retain
 all existing steps, and add populated old-save, failure and downgrade tests.
 Run `./tools/validate`; inspect saves before/after a real restart. No imaginary
 future migrations are supplied.
@@ -74,3 +74,6 @@ new progression; preserve the pre-migration backup and ask the user explicitly.
 Evidence basis: [Defold file access](https://defold.com/manuals/file-access/),
 [sys.save/load](https://defold.com/ref/stable/sys-lua/#sys.save),
 [original 1.13.2 sys implementation](https://github.com/defold/defold/blob/20692b3a510a29dde4df99401f0881bfcec1d9fb/engine/script/src/script_sys.cpp).
+
+Schema 5 adds independent active world championships and bounded personal career
+records with migration 4 → 5. See [world-championships.md](world-championships.md).

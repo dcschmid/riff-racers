@@ -8,12 +8,14 @@ Cases (default: live,preview; ./tools/defold hud-shots --cases live,preview,fini
            includes bright (frostfire) and red-accent (razorline) tracks.
   drive    autoplay laps with a shot every ~3 HUD seconds (guidance arrow vs the corner being taken).
   finish   autoplay a full race (minutes): finish card, hand-off to RESULTS exactly once.
+  weather  real clear/rain/snow/dark races; capture after GO has cleared, using explicit weather and seed.
 Shots go to build/evidence/hud/<size>/ and are inspected by eye; there is no pixel diff. The window is resized with
 racing.menu_window, so run under Xvfb sized to at least the requested window (./tools/defold does)."""
 import os,subprocess,sys,time
 from pathlib import Path
 import menu_probe
 from menu_probe import Run,key,ROOT
+from pause_probe import focus as pause_focus
 
 def press(run,name):
     # The engine samples key state once per frame; wait for it to log both edges (see results_shots_probe.py).
@@ -42,7 +44,7 @@ def to_race(run):
     """Real shell route: track select -> difficulty -> loading -> intro, so the HUD sees shell_reveal and the intro."""
     run.wait('SHELL_STATE TRACK_SELECT')
     press(run,'Return');press(run,'Return');run.wait('SHELL_STATE DIFFICULTY')
-    for _ in range(3):press(run,'Down')
+    press(run,'Down')
     press(run,'Return');run.wait('SHELL_STATE RACE_LOADING')
 def live(size,out):
     run=Run('hud-live-'+size,'hud-shots-%s-%d'%(size,os.getpid()),('--config=racing.menu_window='+size,'--config=racing.boot_mode=track_select'))
@@ -58,7 +60,7 @@ def live(size,out):
         press(run,'Escape');run.wait('SHELL_STATE PAUSE');time.sleep(.3);capture(out,'live-pause')
         press(run,'Escape');run.wait('SHELL_STATE RACE');time.sleep(.12);capture(out,'live-resume');time.sleep(.6);capture(out,'live-resumed')
         # Retry replaces the session: the HUD must start clean and replay its intro.
-        press(run,'Escape');run.wait('SHELL_STATE PAUSE');press(run,'Down');press(run,'Return')
+        press(run,'Escape');run.wait('SHELL_STATE PAUSE');pause_focus(run,'retry',lambda name:press(run,name));press(run,'Return')
         run.wait('SHELL_CONFIRM retry');press(run,'Right');press(run,'Return')
         run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE countdown');time.sleep(.3);capture(out,'live-retry-countdown')
         text=run.log.read_text()
@@ -138,7 +140,32 @@ def preview(size,out):
         finally:
             run.close();clean(run)
     print('HUD SHOTS',size,'preview ok:',len([p for p in PREVIEWS if not only or p[0] in only]),'scenarios')
-CASES={'live':live,'preview':preview,'drive':drive,'finish':finish}
+def weather(size,out):
+    """Actual race sessions with explicit weather; no synthetic HUD state."""
+    samples=[('day-clear','iron_chorus','clear','CLEAR'),('rain','iron_chorus','heavy_rain','HEAVY RAIN'),
+        ('snow','frostfire_run','heavy_snow','HEAVY SNOW'),('dark','cathedral_of_ash','clear','CLEAR'),
+        ('thunderforge-rain','machine_reign','heavy_rain','HEAVY RAIN')]
+    for label,track,state,expected in samples:
+        run=Run('hud-weather-'+label+'-'+size,'hud-weather-'+label+'-'+str(os.getpid()),
+            ('--config=racing.menu_window='+size,'--config=racing.boot_mode=race','--config=racing.track='+track,
+             '--config=racing.autoplay=1','--config=racing.weather=on','--config=racing.weather_state='+state,
+             '--config=racing.weather_seed=731'))
+        menu_probe.run=run
+        try:
+            # Autoplay starts the countdown itself; sending Confirm here could cancel loading or pause the race.
+            run.wait('SHELL_RACE_PHASE racing',60)
+            # The HUD clock includes READY/countdown. Wait three more seconds after the racing marker
+            # rather than matching an earlier "3" and capturing a start overlay over the weather.
+            clock=next(int(line.rsplit(' ',1)[1]) for line in reversed(run.log.read_text().splitlines()) if 'HUD_CLOCK ' in line)
+            run.wait('HUD_CLOCK '+str(clock+3),60)
+            words=next(line.split('HUD_WEATHER ',1)[1] for line in reversed(run.log.read_text().splitlines()) if 'HUD_WEATHER ' in line)
+            assert words.split('|',1)[0]==expected,(label,words)
+            capture(out,'weather-'+label)
+            check_log(run,'weather '+label)
+            print('HUD WEATHER',size,label,expected,flush=True)
+        finally:
+            run.close();clean(run)
+CASES={'live':live,'preview':preview,'drive':drive,'finish':finish,'weather':weather}
 def main():
     engine,size=sys.argv[1],sys.argv[2]
     names=sys.argv[3:] or ['live','preview']

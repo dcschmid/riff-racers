@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Pinned, dependency-free Linux Defold setup/build/run/bundle/smoke wrapper."""
-import json, os, subprocess, sys
+import json, os, shutil, subprocess, sys
 from pathlib import Path
 import defold_build
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
+# Optional repository-local QA tools; no system install and no game/runtime dependency.
+qa_bin=ROOT/'.cache/ui-qa/bin'
+if not os.environ.get('VIRTUAL_ENV') and (qa_bin/'python3').is_file():
+    os.environ['PATH']=str(qa_bin)+os.pathsep+os.environ.get('PATH','')
+xvfb_bin=ROOT/'.cache/ui-qa/xvfb/usr/bin'
+if not shutil.which('xvfb-run') and (xvfb_bin/'xvfb-run').is_file():
+    os.environ['PATH']=str(xvfb_bin)+os.pathsep+os.environ.get('PATH','')
 CACHE=Path(os.environ.get('DEFOLD_CACHE',str(ROOT/'.cache/defold'))).resolve()
 PIN=json.loads((ROOT/'tools/defold-version.json').read_text())
 VARIANT='debug'
@@ -46,6 +53,9 @@ def main():
     elif '--output' in sys.argv: os.environ['RIFF_PROJECT_FILE']=str(Path(sys.argv[sys.argv.index('--output')+1]).resolve()/'game.projectc')
     real_display='--display' in sys.argv and sys.argv[sys.argv.index('--display')+1]=='real'
     display=[] if real_display else ['xvfb-run','-a','-s','-screen 0 1280x720x24']
+    if action=='championship-ui-smoke' and not real_display and '--size' in sys.argv:
+        width,height=(int(v) for v in sys.argv[sys.argv.index('--size')+1].split('x'))
+        display=['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height)]
     if '--probe-timeout' in sys.argv:
         timeout=int(sys.argv[sys.argv.index('--probe-timeout')+1])
         if not 30<=timeout<=900: raise ValueError('probe timeout must be 30..900 seconds')
@@ -73,6 +83,17 @@ def main():
         if '--pace' in sys.argv: os.environ['RIFF_MUSIC_PACE']=sys.argv[sys.argv.index('--pace')+1]
         tier=sys.argv[sys.argv.index('--difficulty')+1] if '--difficulty' in sys.argv else 'headliner'
         subprocess.run([*display,'python3','tools/validation/audio_probe.py',engine(),mode,music,tier],check=True)
+    elif action=='show-input':
+        build()
+        mode=sys.argv[sys.argv.index('--device')+1] if '--device' in sys.argv else 'keyboard'
+        subprocess.run([*display,'python3','tools/validation/show_input_probe.py',engine(),mode],check=True)
+    elif action=='show-review':
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/show_review.py',engine(),*cases],env={**os.environ,'RIFF_SHOW_SIZE':size},check=True)
     elif action=='menu-shots':
         build()
         sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720','1920x1080','1920x1200','2560x1080']
@@ -158,10 +179,11 @@ def main():
         wrap=['unshare','-rn','sh','-c','ip link set lo up && exec "$@"','sh'] if isolate else []
         subprocess.run([*wrap,*display,'python3','tools/validation/automation_probe.py',engine()],check=True)
     elif action=='bundle': defold_build.bundle(CACHE,VARIANT)
-    elif action in ('smoke','input-smoke','polish-smoke','lap-probe','cut-probe','pit-probe','collision-probe','pit-gamepad-probe','menu-smoke','menu-gamepad-smoke','menu-finish-smoke','assists-smoke','foundation-smoke','coop-smoke','settings-smoke','settings-gamepad-smoke','settings-hud-smoke'):
+    elif action in ('smoke','input-smoke','polish-smoke','lap-probe','cut-probe','pit-probe','collision-probe','pit-gamepad-probe','menu-smoke','menu-gamepad-smoke','menu-finish-smoke','assists-smoke','foundation-smoke','championship-smoke','championship-ui-smoke','championship-formats','coop-smoke','settings-smoke','settings-gamepad-smoke','settings-hud-smoke'):
         build()
-        probe={'smoke':'runtime_probe.py','input-smoke':'input_probe.py','polish-smoke':'polish_probe.py','lap-probe':'lap_probe.py','cut-probe':'cut_probe.py','pit-probe':'pit_probe.py','collision-probe':'collision_probe.py','pit-gamepad-probe':'pit_gamepad_probe.py','menu-smoke':'menu_probe.py','menu-gamepad-smoke':'menu_gamepad_probe.py','menu-finish-smoke':'menu_finish_probe.py','assists-smoke':'assists_probe.py','foundation-smoke':'foundation_probe.py','coop-smoke':'coop_probe.py','settings-smoke':'settings_probe.py','settings-gamepad-smoke':'settings_gamepad_probe.py','settings-hud-smoke':'settings_hud_probe.py'}[action]
+        probe={'smoke':'runtime_probe.py','input-smoke':'input_probe.py','polish-smoke':'polish_probe.py','lap-probe':'lap_probe.py','cut-probe':'cut_probe.py','pit-probe':'pit_probe.py','collision-probe':'collision_probe.py','pit-gamepad-probe':'pit_gamepad_probe.py','menu-smoke':'menu_probe.py','menu-gamepad-smoke':'menu_gamepad_probe.py','menu-finish-smoke':'menu_finish_probe.py','assists-smoke':'assists_probe.py','foundation-smoke':'foundation_probe.py','championship-smoke':'championship_probe.py','championship-ui-smoke':'championship_ui_probe.py','championship-formats':'championship_formats_probe.py','coop-smoke':'coop_probe.py','settings-smoke':'settings_probe.py','settings-gamepad-smoke':'settings_gamepad_probe.py','settings-hud-smoke':'settings_hud_probe.py'}[action]
         extra=['1280x720'] if action.startswith('settings-') else []
+        if action=='championship-ui-smoke': extra += [sys.argv[sys.argv.index('--device')+1] if '--device' in sys.argv else 'keyboard', sys.argv[sys.argv.index('--size')+1] if '--size' in sys.argv else '1280x720']
         if action=='foundation-smoke' and '--difficulties' in sys.argv: extra+=sys.argv[sys.argv.index('--difficulties')+1].split(',')
         if action=='foundation-smoke' and '--laps' in sys.argv: extra+=['--laps',sys.argv[sys.argv.index('--laps')+1]]
         if action=='lap-probe':
@@ -173,7 +195,7 @@ def main():
         if not real_display: print('QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.',flush=True)
         subprocess.run([*display,'python3','tools/validation/'+probe,engine(),*extra],check=True)
     else:
-        print('Usage: ./tools/defold setup|build|run|bundle|automation-smoke|pre-race-smoke|select-shots|setup-shots|results-shots|hud-shots|shell-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|cut-probe|pit-probe|collision-probe|pit-gamepad-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|coop-smoke|settings-smoke|settings-gamepad-smoke|settings-hud-smoke|menu-shots|title-shots [--sizes WxH,...]  [--track <id>]')
+        print('Usage: ./tools/defold setup|build|run|bundle|show-review|show-input|automation-smoke|pre-race-smoke|select-shots|setup-shots|results-shots|hud-shots|shell-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|cut-probe|pit-probe|collision-probe|pit-gamepad-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|championship-smoke|championship-ui-smoke|championship-formats|coop-smoke|settings-smoke|settings-gamepad-smoke|settings-hud-smoke|menu-shots|title-shots [--sizes WxH,...]  [--track <id>]')
         print('Requires Java 25+, curl. smoke also requires Xvfb and ImageMagick.')
         print('Options: --backend auto|vulkan|opengl --variant debug|release --display real|xvfb --mute (run: silent; every probe is always silent)')
         print('Isolated QA archive: --output build/<directory>')

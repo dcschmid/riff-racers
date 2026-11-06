@@ -13,10 +13,12 @@ local M={
     buttons={y=100,gap=20},
     bright={.84,.88,.96,1},dim={.5,.54,.64,1},
 }
--- Button geometry {x,y,w} per page: one CONTINUE bottom right on pages 1 and 2, a stack on WHAT'S NEXT.
-function M.button_rect(page,i)
-    if page=="next" then return 760,520-(i-1)*80,450 end
-    return 880,M.buttons.y,330
+-- One stable action row across every finalized solo page, inside the central safe area.
+function M.button_rect(page,i,count)
+    count=count or 6
+    local gap=12
+    local w=(1176-gap*(count-1))/count
+    return 52+(i-1)*(w+gap),100,w
 end
 -- Group whose origin sits at canvas (cx,cy). Build its children at (640+dx, 360+dy) while self.into is the group,
 -- then scale or fade the group to animate around that point.

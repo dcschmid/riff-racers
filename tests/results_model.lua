@@ -46,8 +46,10 @@ end
 local function page(r,p,name) return model.build(r,{catalog=catalog,difficulty=difficulty,profile=p},name) end
 local function labels(list) local out={};for _,b in ipairs(list) do out[#out+1]=b.label end;return table.concat(out,"|") end
 local function track_name(i) return string.upper(catalog.track(world[i]).name) end
+check(model.save_notice({save_pending=true}):find("Saving is pending",1,true),"a failed result save remains visible on staged solo pages")
+check(model.save_notice({save_pending=false})==nil and model.save_notice({})==nil and model.save_notice(nil)==nil,"saved results do not show a pending warning")
 
--- First-ever 1st place: Gold, new best, completed, next track unlocked and shown, NEXT TRACK leads the buttons.
+-- First-ever 1st place: Gold, new best, completed, next track unlocked and reachable without delaying retry.
 local p=profile.sanitize({})
 local r,m=finish(p,1,1)
 check(m.ordinal=="1ST" and m.trophy.tier=="gold" and m.trophy.label=="GOLD TROPHY","1st place shows 1ST and the gold trophy")
@@ -56,8 +58,8 @@ check(has(m.badges,"text","NEW BEST") and not has(m.badges,"text","TROPHY UPGRAD
 check(m.banner.kind=="track" and m.banner.kicker=="NEW TRACK UNLOCKED" and m.banner.title==track_name(2) and m.banner.texture==catalog.track(world[2]).texture,"the unlock banner names the next track with its preview")
 check(campaign.status(p,world,2)=="unlocked" and r.campaign.unlocked_id==world[2],"the next track is unlocked")
 local up=page(r,p,"next")
-check(labels(up.buttons)=="NEXT TRACK|RETRY|TRACK SELECT|MAIN MENU" and up.buttons[1].command=="next_track" and up.buttons[4].command=="main_menu","WHAT'S NEXT: NEXT TRACK leads, MAIN MENU closes")
-check(labels(m.buttons)=="CONTINUE" and labels(page(r,p,"performance").buttons)=="CONTINUE","RESULTS and PERFORMANCE only continue")
+check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|NEXT TRACK|RESULTS|MAIN MENU" and up.buttons[1].command=="retry" and up.buttons[6].command=="main_menu","every final page offers direct actions, with retry first")
+check(m.buttons[1].command=="retry" and page(r,p,"performance").buttons[1].command=="retry" and has(m.buttons,"command","results_difficulty"),"RESULTS and PERFORMANCE offer retry and difficulty without compulsory detail pages")
 check(up.next.track.name==track_name(2) and up.next.track.open and up.next.hint==nil and up.next.track.line=="Heavy Metal — Track 02","the next-track card names the track and its place in the world")
 check(m.kicker=="HEAVY METAL  •  "..track_name(1),"the world and track line")
 -- The unlock is shown exactly once.
@@ -65,7 +67,7 @@ local snapshot=copy(p.campaign)
 r,m=finish(p,1,1)
 check(m.banner.kind=="none" and #m.badges==0 and m.trophy.tier=="gold" and r.campaign.unlocked_id==nil and not r.campaign.new_best and not r.campaign.improved,"replaying gold shows no fake NEW BEST and no second unlock")
 check(same(snapshot,p.campaign),"replaying gold leaves the save state unchanged")
-check(m.best.label=="BEST FINISH" and m.best.value=="1ST — GOLD" and page(r,p,"next").buttons[1].label=="NEXT TRACK","the stored best stays visible and the next track stays reachable")
+check(m.best.label=="BEST FINISH" and m.best.value=="1ST — GOLD" and has(page(r,p,"next").buttons,"command","next_track"),"the stored best stays visible and the next track stays reachable")
 
 -- First-ever 2nd and 3rd place.
 for position,tier in pairs({[2]="silver",[3]="bronze"}) do
@@ -83,7 +85,7 @@ for _,position in ipairs({4,5,8,12}) do
     local up=page(r,q,"next")
     check(m.trophy==nil and not m.record and campaign.status(q,world,2)=="locked","position "..position..": no trophy and the next track stays locked")
     check(m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO UNLOCK THE NEXT TRACK" and up.next.track.open==false,"position "..position..": the encouraging hint on WHAT'S NEXT")
-    check(labels(up.buttons)=="RETRY|TRACK SELECT|MAIN MENU","position "..position..": no NEXT TRACK or CONTINUE")
+    check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|RESULTS|MAIN MENU","position "..position..": no NEXT TRACK or CONTINUE")
     check(m.ordinal==select_model_ordinal(position) and has(m.badges,"text","NEW BEST") and m.best.value==select_model_ordinal(position),"position "..position..": shown normally, best finish without a trophy")
     check(not up.next.hint:lower():find("fail") and not up.next.hint:lower():find("lose"),"the hint stays encouraging")
 end
@@ -101,7 +103,7 @@ for _,position in ipairs({2,3,4,9}) do
     r,m=finish(u,1,position)
     check(campaign.best(u,world[1])==1 and select(2,campaign.best(u,world[1]))=="gold" and #m.badges==0 and not r.campaign.new_best and not r.campaign.improved,"gold stays stored after finishing "..position)
     check((position<=3)==(m.trophy~=nil) and m.best.value=="1ST — GOLD","this race's trophy only for the top 3; the best line shows gold")
-    check(m.banner.kind=="none" and page(r,u,"next").buttons[1].label=="NEXT TRACK" and page(r,u,"next").next.hint==nil,"no hint and no new unlock after a worse replay")
+    check(m.banner.kind=="none" and has(page(r,u,"next").buttons,"command","next_track") and page(r,u,"next").next.hint==nil,"no hint and no new unlock after a worse replay")
 end
 -- A first trophy on a track that had a lesser finish is a NEW BEST, still not an "upgrade".
 local first_trophy=profile.sanitize({});finish(first_trophy,1,6)
@@ -126,12 +128,12 @@ local w=profile.sanitize({})
 for i=1,N-1 do r,m=finish(w,i,2);check(m.banner.kind=="track" and m.banner.title==track_name(i+1),"track "..i.." unlocks track "..(i+1)) end
 r,m=finish(w,N,4)
 local up=page(r,w,"next")
-check(r.campaign.next_id==nil and m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO CLEAR THE FINAL TRACK" and up.next.track==nil and labels(up.buttons)=="RETRY|TRACK SELECT|MAIN MENU","a 4th place on the finale gives the final-track hint and no next track")
+check(r.campaign.next_id==nil and m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO CLEAR THE FINAL TRACK" and up.next.track==nil and labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|RESULTS|MAIN MENU","a 4th place on the finale gives the final-track hint and no next track")
 r,m=finish(w,N,2)
 check(r.campaign.next_id==nil and not r.campaign.next_open and r.campaign.unlocked_id==nil,"the finale has no next track to unlock")
 check(m.banner.kind=="world" and m.banner.title=="WORLD COMPLETE" and m.banner.sub=="HEAVY METAL","WORLD COMPLETE followed by the world name")
 up=page(r,w,"next")
-check(labels(up.buttons)=="CONTINUE|RETRY|TRACK SELECT|MAIN MENU" and up.buttons[1].command=="results_world" and not has(up.buttons,"command","next_track") and up.next.hint=="FINAL TRACK CLEARED","CONTINUE replaces NEXT TRACK on the finale")
+check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|WORLD SELECT|RESULTS|MAIN MENU" and up.buttons[4].command=="results_world" and not has(up.buttons,"command","next_track") and up.next.hint=="FINAL TRACK CLEARED","WORLD SELECT replaces NEXT TRACK on the finale without taking the retry default")
 check(campaign.world_state(w,world,"metal").complete and not campaign.world_state(w,world,"metal").perfect and w.campaign.worlds.metal.complete,"world completion is stored")
 r,m=finish(w,N,2);check(m.banner.kind=="none" and not r.campaign.world_complete,"WORLD COMPLETE is not repeated")
 for i=1,N-1 do r,m=finish(w,i,1);check(m.banner.kind=="none","upgrading track "..i.." to gold shows no world banner") end
@@ -236,6 +238,7 @@ for _,name in ipairs({"confirm","back","down","left"}) do
     check(model.gate(name,true,model.GUARD)=="pass" and model.gate(name,true,5)=="pass","after the guard "..name.." reaches the buttons")
 end
 check(model.GUARD>0 and model.gate("confirm",true,nil)=="block","a missing guard clock never opens the buttons")
+for _,name in ipairs({"confirm","back","left","right"}) do check(model.gate(name,false,model.GUARD)=="pass","decorative reveals never hold up "..name.." after the short entry guard") end
 
 -- Audio: every mapped sound exists in the project's registry; nothing external is introduced.
 for step,entry in pairs(cues.map) do
@@ -265,5 +268,14 @@ state.settings=done;rr=result(N,1);complete.commit(rr,done);state.result=rr;stat
 check(not nav.next_track({},flow) and #entered==0 and state.track_index==N,"the final track never offers an invalid next track")
 nav.select({},flow,"world");check(entered[1]=="TRACK_SELECT" and state.track_stage=="world" and state.track_index==1,"CONTINUE opens the world stage")
 nav.select({},flow,"track");check(entered[2]=="TRACK_SELECT" and state.track_stage=="track" and state.track_index==N,"TRACK SELECT opens the track stage on the raced track")
+state.settings=g;state.result=rr;entered={}
+rr=result(1,1);state.result=rr
+local before=copy(g)
+check(nav.difficulty({},flow) and entered[1]=="DIFFICULTY" and state.track_index==1,"difficulty action opens the same raced track without loading a race")
+check(same(g,before),"opening same-track setup never changes progression or awards")
+rr.tour={run_id="locked",leg=1};entered={}
+check(not nav.difficulty({},flow) and #entered==0,"a locked tour cannot change difficulty through solo results")
+rr.tour=nil;rr.mode="coop"
+check(not nav.difficulty({},flow),"co-op results retain their separate flow")
 state.result=nil;state.settings=nil;sys=real
 print("RESULTS MODEL PASS: "..count.." trophy, upgrade, unlock-once, world complete, perfect set, persistence, stats, standings, timeline, audio and navigation assertions")

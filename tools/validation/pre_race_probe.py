@@ -81,28 +81,25 @@ try:
     run = boot(); wait('SHELL_STATE INTRO'); key('Escape'); wait('SHELL_STATE TITLE')
     key('Return'); wait('SHELL_STATE MAIN_MENU'); key('Return'); wait('SHELL_STATE TRACK_SELECT')
     assert 'SHELL_SCENE showcase' in run.log.read_text(), 'menu scene did not load'
-    shot('01-world')
-    # One held confirm must only advance to Track Select, never through to Difficulty.
-    start = run.log.stat().st_size; emit('Return',True)
+    wait('SHELL_VIEW TRACK_SELECT track');shot('01-track')
+    # A held Confirm opens setup exactly once; it cannot also start the race.
+    start=run.log.stat().st_size;emit('Return',True)
     try:
-        edge('SHELL_INPUT',start); wait('SHELL_VIEW TRACK_SELECT track'); time.sleep(.65)
-        assert 'SHELL_STATE DIFFICULTY' not in run.log.read_text()[start:], 'held confirm advanced twice'
-    finally: emit('Return',False)
-    edge('SHELL_RELEASE',start); time.sleep(.22)
-    key('a'); wait('SHELL_VIEW TRACK_SELECT track'); shot('02-track')
-    # Pointer arrows and track chips browse only; they never confirm a locked track.
-    if MODE == 'keyboard':
-        pointer(1208,358); wait('SHELL_VIEW TRACK_SELECT track')
-        pointer(500,358); wait('SHELL_VIEW TRACK_SELECT track')
-        pointer(857,112); wait('SHELL_VIEW TRACK_SELECT track')
-        key('Return'); wait('SHELL_LOCKED cathedral_of_ash')
-        key('a'); key('a'); wait('SHELL_VIEW TRACK_SELECT track')
-    key('Return'); wait('SHELL_STATE DIFFICULTY')
-    key('w'); key('Up'); wait('SHELL_FOCUS DIFFICULTY 1')
-    for index, tier in enumerate(TIERS,1):
-        key('Return'); wait('SHELL_DIFFICULTY '+tier)
-        if index < 5: key('s'); wait('SHELL_FOCUS DIFFICULTY '+str(index+1))
-    shot('03-difficulty'); key('Down'); key('d'); wait('SHELL_FOCUS DIFFICULTY 7')
+        edge('SHELL_INPUT',start);wait('SHELL_STATE DIFFICULTY');time.sleep(.65)
+        assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text()[start:],'held confirm also started a race'
+    finally:emit('Return',False)
+    edge('SHELL_RELEASE',start);time.sleep(.22)
+    key('a');wait('SHELL_DIFFICULTY opening_act')
+    key('Left');wait('SHELL_DIFFICULTY warm_up')
+    for tier in TIERS[1:]:
+        key('d');wait('SHELL_DIFFICULTY '+tier)
+    if MODE=='keyboard':
+        pointer(640,484);wait('SHELL_DIFFICULTY headliner')
+        start=run.log.stat().st_size;pointer(640,550)
+        assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text()[start:],'blank pointer click launched the race'
+        pointer(1116,484);wait('SHELL_DIFFICULTY legendary_set')
+    shot('03-difficulty');key('Down');wait('SHELL_FOCUS DIFFICULTY 6')
+    key('Left');wait('SHELL_FOCUS DIFFICULTY 7')
     key('Return'); wait('SHELL_STATE ASSISTS'); shot('04-assists-on')
     key('Return'); wait('SHELL_ASSIST auto_recovery=false'); shot('04-assists-off')
     if MODE == 'keyboard':
@@ -113,22 +110,23 @@ try:
     key('Down'); wait('SHELL_FOCUS ASSISTS 3')
     start = run.log.stat().st_size; key('a'); key('d')
     assert 'SHELL_STATE ' not in run.log.read_text()[start:], 'adjustment activated Back'
-    key('Escape'); wait('SHELL_STATE DIFFICULTY'); wait('SHELL_VIEW DIFFICULTY'); shot('03-after-assists')
+    key('Escape'); wait('SHELL_STATE DIFFICULTY'); wait('SHELL_FOCUS DIFFICULTY 7'); wait('SHELL_VIEW DIFFICULTY'); shot('03-after-assists')
     if MODE != 'layout':
-        # Back through track/world and return to setup without a stale departure guard.
-        key('Escape'); wait('SHELL_VIEW TRACK_SELECT track')
-        key('Escape'); wait('SHELL_VIEW TRACK_SELECT world')
-        key('Return'); wait('SHELL_VIEW TRACK_SELECT track')
-        key('a'); key('Return'); wait('SHELL_STATE DIFFICULTY')
-        key('Down'); wait('SHELL_FOCUS DIFFICULTY 6'); key('Return')
-        wait('RIFF_GRID selected=12 requested=12 difficulty=legendary_set')
+        key('Escape');wait('SHELL_VIEW TRACK_SELECT track')
+        key('Escape');wait('SHELL_STATE MAIN_MENU')
+        key('Return');wait('SHELL_VIEW TRACK_SELECT track')
+        # World selection remains an explicit optional action.
+        key('Down');key('Return');wait('SHELL_VIEW TRACK_SELECT world')
+        key('Return');wait('SHELL_VIEW TRACK_SELECT track')
+        key('Return');wait('SHELL_STATE DIFFICULTY')
+        key('Return');wait('RIFF_GRID selected=12 requested=12 difficulty=legendary_set')
         wait('SHELL_RACE_PHASE racing')
     run.close()
     run = boot(True)
-    wait('difficulty=legendary_set version=4')
+    wait('difficulty=legendary_set version=5')
     wait('SHELL_ASSISTS auto_recovery=false track_guidance=true')
     wait('SHELL_STATE TRACK_SELECT'); key('Return'); wait('SHELL_VIEW TRACK_SELECT track')
-    key('a'); key('Return'); wait('SHELL_STATE DIFFICULTY')
+    key('Return'); wait('SHELL_STATE DIFFICULTY')
     wait('SHELL_FOCUS DIFFICULTY 5'); wait('SHELL_VIEW DIFFICULTY')
     for value in runs:
         text = value.log.read_text()

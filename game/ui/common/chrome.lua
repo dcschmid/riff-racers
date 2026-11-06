@@ -12,12 +12,11 @@ local widgets=require "game.ui.common.widgets"
 local controls=require "game.ui.common.controls"
 local transition=require "game.ui.common.transition"
 local scrim=require "game.ui.common.scrim"
+local theme=require "game.ui.common.theme"
 local M={col=70,bar_y=112}
--- The shell clamp used by Track Select / Difficulty so a dark world accent stays legible on the navy base.
-function M.world_accent(world)
-    local env=world and world.config and world.config.environment and world.config.environment.accent
-    if not env then return view.accent end
-    return {math.max(.4,env[1]),math.max(.5,env[2]),math.max(.15,env[3]),1}
+-- Decorative world colour; callers keep focus/status roles in the Core palette.
+function M.world_accent(world,data)
+    return theme.resolve(world,nil,data).accent_text
 end
 -- Primary-action palette (the START RACE look): accent-tinted box, white label.
 function M.primary(a)
@@ -33,9 +32,13 @@ end
 function M.begin(self,o)
     self.carry.keep_clock=true
     self.f=frame.get();self.layers={}
-    self.accent=o.accent or view.accent
+    self.ui_theme=o.theme or theme.resolve(nil,nil,self.theme_definitions)
+    self.accent=o.accent or require("game.ui.common.tokens").action.primary
     if o.scrim then scrim.build(self,o.scrim)
-    else view.background(self,o.opacity or .94,o.tint,o.motif or "waveform",true) end
+    else view.background(self,o.opacity or .94,o.tint or self.ui_theme.background,o.motif or self.ui_theme.motif,true) end
+    for _,bar in ipairs(self.eq or {}) do
+        local c=self.ui_theme.accent;gui.set_color(bar.node,vmath.vector4(c[1],c[2],c[3],.18))
+    end
     self.cursor=controls.cursor(self,self.accent)
     self.ui=M.layer(self,"ui",{dx=transition.OFFSET.x,dy=transition.OFFSET.y})
     self.into=self.ui.node

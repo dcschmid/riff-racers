@@ -5,6 +5,8 @@ local glow=require "game.ui.common.glow"
 local surface=require "game.ui.common.setup.surface"
 local T=require "game.ui.common.setup.tokens"
 local hud=require "game.ui.title.hud"
+local core=require "game.ui.common.tokens"
+local buttons=require "game.ui.common.buttons"
 local M={}
 local WHITE={1,1,1,1}
 function M.text(self,x,y,text,size,c,maxw)
@@ -20,10 +22,12 @@ function M.display(self,x,y,text,size,c,maxw)
     return n
 end
 function M.panel(self,x,y,w,h)
+    if self.core_style then return view.box(self,x+w/2,y,w,h,core.surface.panel) end
     local n=view.box(self,x+w/2,y,w,h,WHITE);surface.apply(n,"panel");return n
 end
 function M.button(self,x,y,w,label,command,o)
     o=o or {};local h=o.h or T.button_h
+    if self.core_style then return buttons.build(self,x,y,w,label,command,o) end
     local b=view.button(self,x,y,w,label,command,{h=h,size=o.size or 28,pad=o.pad or 30,dy=o.dy,
         marker=false,nudge=o.nudge~=false,disabled=o.disabled,palette={box={WHITE,WHITE},label={T.pale,T.white},bar=T.cyan}})
     b.skin={row=o.row,primary=o.primary,size=o.size or 28}
@@ -59,6 +63,13 @@ function M.update(self,dt)
     end end
 end
 function M.card(self,c,texture)
+    if self.core_style then
+        local card={cx=c.x,cy=c.y,w=c.w,h=c.h}
+        card.glow=glow.node(self,"glow",c.x,c.y,c.w+30,c.h+25,{self.ui_theme.accent[1],self.ui_theme.accent[2],self.ui_theme.accent[3],.06},true)
+        view.box(self,c.x,c.y,c.w+8,c.h+8,core.surface.raised)
+        card.image=view.image(self,c.x,c.y,c.w,c.h,texture)
+        return card
+    end
     local card={cx=c.x,cy=c.y,w=c.w,h=c.h}
     card.glow=glow.node(self,"glow",c.x,c.y,c.w+60,c.h+55,{1,.06,.65,.16},true)
     view.box(self,c.x+6,c.y-8,c.w+12,c.h+12,{.006,.01,.026,.7})
@@ -67,11 +78,12 @@ function M.card(self,c,texture)
     return card
 end
 function M.header(self,kicker,title,context)
-    M.display(self,T.safe,669,kicker,17,T.pale,1080)
+    local P=self.core_style and T.neutral or T
+    M.display(self,T.safe,669,kicker,self.core_style and 18 or 17,P.pale,1080)
     local maxw=context and 875 or 1120
-    self.heading=M.display(self,T.safe-2,613,title,T.title_size,T.white,maxw)
+    self.heading=M.display(self,T.safe-2,613,title,T.title_size,P.white,maxw)
     local w=math.min(maxw,view.text_width(self.heading)+12)
-    for i,c in ipairs({T.cyan,T.magenta,T.orange}) do
+    for i,c in ipairs(self.ui_theme and self.ui_theme.colors or {T.cyan,T.magenta,T.orange}) do
         local x=T.safe+(i-1)*w/3
         view.box(self,x+w/6,573,w/3+1,2,c)
     end
@@ -86,9 +98,10 @@ function M.chevrons(self,c,active)
     local nodes={}
     for i,sign in ipairs({-1,1}) do
         local x=c.x+sign*(c.w/2+21)
-        local box=view.box(self,x,c.y,32,54,WHITE);surface.apply(box,"row_focus")
-        local text=M.display(self,x-11,c.y,sign<0 and "<" or ">",36,T.cyan)
-        for _,n in ipairs({box,text}) do hud.tint(n,n==box and WHITE or T.cyan,active and 1 or .28) end
+        local box=view.box(self,x,c.y,32,54,self.core_style and core.surface.panel or WHITE)
+        if not self.core_style then surface.apply(box,"row_focus") end
+        local text=M.display(self,x-11,c.y,sign<0 and "<" or ">",36,self.core_style and core.action.primary or T.cyan)
+        for _,n in ipairs({box,text}) do hud.tint(n,n==box and (self.core_style and core.surface.panel or WHITE) or (self.core_style and core.action.primary or T.cyan),active and 1 or .28) end
         nodes[i]=box
     end
     return nodes

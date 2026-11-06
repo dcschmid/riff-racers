@@ -1,0 +1,169 @@
+[
+  {
+    "step": "cue-profiles",
+    "exit_code": 0,
+    "seconds": 12.75,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "python3",
+      "tools/validation/feedback_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "1280x720",
+      "profiles"
+    ]
+  },
+  {
+    "step": "feedback-2560x1080",
+    "exit_code": 0,
+    "seconds": 8.71,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 2560x1080x24",
+      "python3",
+      "tools/validation/feedback_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "2560x1080",
+      "visual"
+    ]
+  },
+  {
+    "step": "feedback-1024x768",
+    "exit_code": 0,
+    "seconds": 7.65,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1024x768x24",
+      "python3",
+      "tools/validation/feedback_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "1024x768",
+      "visual"
+    ]
+  },
+  {
+    "step": "theme-matrix",
+    "exit_code": 0,
+    "seconds": 129.72,
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1280x720x24",
+      "python3",
+      "tools/validation/theme_probe.py",
+      "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+      "1280x720"
+    ]
+  },
+  {
+    "step": "menu",
+    "exit_code": 0,
+    "seconds": 110.77,
+    "command": [
+      "./tools/defold",
+      "menu-smoke"
+    ]
+  },
+  {
+    "step": "menu-gamepad",
+    "exit_code": 0,
+    "seconds": 48.54,
+    "command": [
+      "./tools/defold",
+      "menu-gamepad-smoke"
+    ]
+  },
+  {
+    "step": "settings",
+    "exit_code": 0,
+    "seconds": 52.37,
+    "command": [
+      "./tools/defold",
+      "settings-smoke"
+    ]
+  },
+  {
+    "step": "results",
+    "exit_code": 0,
+    "seconds": 54.47,
+    "command": [
+      "./tools/defold",
+      "results-shots",
+      "--sizes",
+      "1280x720",
+      "--cases",
+      "gold,fail12,pad,world,perfect,skip"
+    ]
+  },
+  {
+    "step": "hud",
+    "exit_code": 0,
+    "seconds": 43.68,
+    "command": [
+      "./tools/defold",
+      "hud-shots",
+      "--sizes",
+      "1280x720",
+      "--cases",
+      "preview"
+    ]
+  },
+  {
+    "step": "coop",
+    "exit_code": 0,
+    "seconds": 174.81,
+    "command": [
+      "./tools/defold",
+      "coop-smoke"
+    ]
+  },
+  {
+    "step": "smoke",
+    "exit_code": 0,
+    "seconds": 280.14,
+    "command": [
+      "./tools/defold",
+      "smoke"
+    ]
+  },
+  {
+    "step": "build-final",
+    "exit_code": 0,
+    "seconds": 11.94,
+    "command": [
+      "./tools/defold",
+      "build"
+    ]
+  },
+  {
+    "step": "feedback-hd",
+    "exit_code": 0,
+    "command": [
+      "xvfb-run",
+      "python3",
+      "tools/validation/feedback_probe.py",
+      "<engine>",
+      "1280x720",
+      "all"
+    ],
+    "log": "feedback-hd.txt"
+  },
+  {
+    "step": "pre-race-keyboard-gamepad",
+    "exit_code": 0,
+    "command": [
+      "./tools/defold",
+      "pre-race-smoke",
+      "--cases",
+      "keyboard,gamepad"
+    ],
+    "log": "pre-race.txt"
+  }
+]

@@ -1,0 +1,9 @@
+CORE AUDIT PASS: championship scoring, race finalization, career aggregation and save/migration sources match the verified implementation.
+game/core/championship/manager.lua
+game/core/championship/rules.lua
+game/core/championship/save.lua
+game/core/progression/career.lua
+game/core/results/complete.lua
+game/app/results_flow.lua
+game/core/progression/profile.lua
+game/core/progression/migrations.lua

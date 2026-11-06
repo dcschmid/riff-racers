@@ -6,9 +6,9 @@ local M={}
 function M.build(scene,g)
     local w={last={}}
     w.num=ui.text(scene,g,0,50,{font="display",scale=1.0,pivot=gui.PIVOT_E,shadow=true})
-    w.unit=ui.text(scene,g,0,14,{scale=.72,pivot=gui.PIVOT_E})
+    w.unit=ui.text(scene,g,0,14,{scale=18/22,pivot=gui.PIVOT_E})
     w.under=ui.box(scene,g,0,2,86,3,{pivot=gui.PIVOT_E})
-    w.off=ui.text(scene,g,0,92,{scale=.78,pivot=gui.PIVOT_E})
+    w.off=ui.text(scene,g,0,92,{scale=18/22,pivot=gui.PIVOT_E})
     ui.put(w.unit,tokens.copy.kmh);ui.tint(w.unit,tokens.muted)
     ui.put(w.off,tokens.copy.off_track);ui.tint(w.off,tokens.warn);ui.show(w.off,false)
     return w

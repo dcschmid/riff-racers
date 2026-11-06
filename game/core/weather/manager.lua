@@ -7,6 +7,7 @@ local rng=require "game.core.weather.rng"
 local profile_mod=require "game.core.weather.profile"
 local timeline_mod=require "game.core.weather.timeline"
 local ladder=require "game.core.weather.ladder"
+local atmosphere=require "game.core.weather.atmosphere"
 local surface=require "game.core.weather.surface"
 local gameplay=require "game.core.weather.gameplay"
 local data=profile_mod.data
@@ -47,6 +48,8 @@ function M.new(track_id,opts)
     if override.wetness or override.snow or override.packed then w.lock={wetness=override.wetness,snow=override.snow,packed=override.packed} end
     ladder.channels(w);w.target_state=w.current_state
     if w.lock then w.road_wetness=w.lock.wetness or w.road_wetness;w.snow_amount=w.lock.snow or w.snow_amount;w.snow_packed=w.lock.packed or 0 end
+    w.atmosphere=atmosphere.new(profile,timeline,seed,opts)
+    atmosphere.sample(w.atmosphere,0)
     surface.step(w,0)
     w.peak_wetness,w.peak_snow=w.road_wetness,w.snow_amount
     w.gameplay=gameplay.new()
@@ -54,6 +57,7 @@ function M.new(track_id,opts)
     if w.log then
         w.log(string.format("[WEATHER] seed=%d",seed))
         w.log("[WEATHER] scenario="..string.upper(timeline.scenario).." "..timeline_mod.describe(timeline))
+        w.log("[ATMOSPHERE] "..atmosphere.line(w.atmosphere))
     end
     return w
 end
@@ -61,6 +65,7 @@ end
 -- AI drivers and the visuals keep their references). Mid-race the new weather snaps to what its timeline says at the current progress.
 local function rebuild(w,opts)
     local progress=w.race_progress
+    local old_atmosphere=w.atmosphere
     local fresh=M.new(w.track_id,opts)
     local gameplay_table=w.gameplay
     for k in pairs(w) do if k~="gameplay" then w[k]=nil end end
@@ -75,6 +80,8 @@ local function rebuild(w,opts)
         if not w.lock or not w.lock.snow then w.snow_amount=w.snow_cap end
         w.warm=M.warm_target(w)
     end
+    w.atmosphere.zones=old_atmosphere.zones
+    atmosphere.sample(w.atmosphere,old_atmosphere.elapsed)
     surface.step(w,0)
     gameplay.update(w)
     w.target_state=w.rungs[w.target].id
@@ -82,10 +89,11 @@ local function rebuild(w,opts)
 end
 local function copy(t) local o={};for k,v in pairs(t or {}) do o[k]=v end;return o end
 -- Developer override: a state of this track (nil = AUTO, the seeded timeline), and a locked road wetness / snow (nil = free).
-function M.set_override(w,state,wetness,snow,packed)
+function M.set_override(w,state,wetness,snow,packed,fog)
     if not w.enabled then return w end
     local opts=copy(w.opts)
     opts.override={state=state,wetness=wetness,snow=snow,packed=packed}
+    if fog~=nil then opts.atmosphere=fog end
     return rebuild(w,opts)
 end
 -- Another weather seed for the same race (developer): a new timeline, the override kept.
@@ -124,6 +132,7 @@ end
 function M.step(w,dt,progress)
     if not w.enabled then return end
     if progress>w.race_progress then w.race_progress=math.min(1,progress) end         -- never runs backwards (respawns, rank noise)
+    atmosphere.sample(w.atmosphere,w.atmosphere.elapsed+dt)
     local keys=w.timeline.keyframes
     while keys[w.key+1] and keys[w.key+1].progress<=w.race_progress do w.key=w.key+1 end
     local key=keys[w.key]

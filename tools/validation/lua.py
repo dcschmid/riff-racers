@@ -1,12 +1,23 @@
 """Run real Lua using an installed executable or the Linux Lua shared library."""
-import ctypes, ctypes.util, shutil, subprocess
+import ctypes, ctypes.util, os, shlex, shutil, subprocess
 
 def run(source):
-    executable=next((shutil.which(x) for x in ('lua5.4','lua5.3','lua','luajit') if shutil.which(x)),None)
+    source='io.stdout:setvbuf("line")\n'+source
+    # Explicit engine-compatible lane, e.g. RIFF_QA_LUA='luajit -joff'. All
+    # assertions still run; the default portable PUC Lua lane stays unchanged.
+    requested=shlex.split(os.environ.get('RIFF_QA_LUA',''))
+    if requested:
+        if not shutil.which(requested[0]):raise RuntimeError('Requested Lua interpreter not found: '+requested[0])
+        return subprocess.run([*requested,'-'],input=source,text=True).returncode
+    executable=next((shutil.which(x) for x in ('lua5.4','lua5.3','lua') if shutil.which(x)),None)
+    # Fedora names its PUC Lua library lua-5.4. Prefer the same reference interpreter
+    # even when only its library is installed: JIT compilation itself grows memory
+    # while allocation tests have the collector stopped.
+    library=next((ctypes.util.find_library(x) for x in ('lua5.4','lua-5.4','lua5.3','lua-5.3') if ctypes.util.find_library(x)),None)
+    if not executable and not library: executable=shutil.which('luajit')
     if executable:
         result=subprocess.run([executable,'-'],input=source,text=True)
         return result.returncode
-    library=ctypes.util.find_library('lua5.4') or ctypes.util.find_library('lua5.3')
     if not library: raise RuntimeError('Install lua5.4 or liblua5.4-0 to run checks')
     lib=ctypes.CDLL(library)
     lib.luaL_newstate.restype=ctypes.c_void_p

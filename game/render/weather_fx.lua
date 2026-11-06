@@ -80,15 +80,22 @@ function M.sample(state,session,dt)
         local shelter=1-(w.shelter or 0)
         rain.level=clamp(w.rain_intensity^.85*seen,0,1)*shelter
         snow.level=clamp(w.snow_intensity^.85*seen,0,1)*shelter
-        local t=state.time
-        local angle=(w.seed%628)/100+.45*math.sin(t*.043)
-        local gust=1+.30*math.sin(t*.37)+.18*math.sin(t*.91+1.3)
-        state.gust=gust
-        local rain_speed=(RAIN.wind+RAIN.wind_gain*w.rain_intensity)*gust
-        local snow_speed=(SNOW.wind+SNOW.wind_gain*w.snow_intensity)*gust
-        state.wind_x,state.wind_z=math.cos(angle),math.sin(angle)
-        rain.a.y,rain.a.z=state.wind_x*rain_speed,state.wind_z*rain_speed
-        snow.a.y,snow.a.z=state.wind_x*snow_speed,state.wind_z*snow_speed
+        local a=w.atmosphere
+        if a then
+            state.wind_x,state.wind_z,state.gust=a.wind_x,a.wind_z,1+a.wind_gust_intensity
+            rain.a.y,rain.a.z=a.wind_x*a.wind_strength,a.wind_z*a.wind_strength
+            snow.a.y,snow.a.z=rain.a.y,rain.a.z
+        else
+            local t=state.time
+            local angle=(w.seed%628)/100+.45*math.sin(t*.043)
+            local gust=1+.30*math.sin(t*.37)+.18*math.sin(t*.91+1.3)
+            state.gust=gust
+            local rain_speed=(RAIN.wind+RAIN.wind_gain*w.rain_intensity)*gust
+            local snow_speed=(SNOW.wind+SNOW.wind_gain*w.snow_intensity)*gust
+            state.wind_x,state.wind_z=math.cos(angle),math.sin(angle)
+            rain.a.y,rain.a.z=state.wind_x*rain_speed,state.wind_z*rain_speed
+            snow.a.y,snow.a.z=state.wind_x*snow_speed,state.wind_z*snow_speed
+        end
     end
     rain.on,snow.on=rain.level>.004,snow.level>.004
     spray.sample(state.spray,session,state.time)

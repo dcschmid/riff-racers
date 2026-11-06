@@ -1,12 +1,15 @@
 # In-race HUD
 
-Solo race HUD for Riff Racers. Co-op keeps `game/ui/coop/hud.lua` (see "Co-op" below).
+Solo and Co-op race HUDs for Riff Racers. Both use the pure Core colour roles and cached native drawing helpers.
 
 Look: dark navy backing, white/cyan readability, the world accent as decoration only
 (underlines, flank bars, the equalizer stub, kickers), Lato Black Italic numerals, small
 music motifs. State colours are fixed across worlds so a state always reads the same
-(warm = Groove building, cyan = Amplify ready, magenta = Amplify active, red-orange = lost
+(warm = Groove building, cyan = Amplify ready, magenta = Amplify active, coral = lost
 place / wrong way / final lap, gold = first place / new best).
+
+The Solo model resolves its decorative theme once per session reset. Core status roles and the existing HUD scrims stay fixed.
+`tokens.accent` keeps its compatibility API and shares the shell colour derivation; see [World-Theming](ui-fourth-iteration.md).
 
 ## Architecture
 
@@ -26,7 +29,7 @@ session (game.core.session.current)      read-only polling, shared_state=1
 `game/ui/hud.gui` is only a skeleton (fonts, material, `max_nodes: 256`); every node is
 built at runtime. The race collections still reference `/game/ui/hud.gui`, so the generator
 (`tools/asset_import/presentation_assets.py`) is unchanged. `game/ui/hud.gui_script`
-decides visibility and feeds the live session; it is about 50 lines.
+decides visibility and feeds the live session. It reports the combined Solo/Co-op node count in development probes.
 
 Rules the design relies on:
 
@@ -59,21 +62,24 @@ the full staggered intro. `racing.showcase` / `racing.preview_capture` still dis
 All nodes live under one `ADJUST_FIT` root in the 1280×720 canvas. Seven size-0 anchor
 groups are re-placed from `game/ui/hud/layout.lua` when the window changes, so corner
 clusters pin to the real window edges (ultrawide and 4:3 included) and centre clusters stay
-on the canvas centre. Safe margins are 60 (x) and 38 (y).
+on the canvas centre. Safe margins are 52 (x) and 38 (y). Layout bounds are computed with the actual 90/100/120 % scale.
+At enlarged scale, centre callouts and the finish card shift slightly apart to retain their safe separation.
 
 | Group | Contents |
 |---|---|
 | TL top-left | Position numeral (scale spring + colour pulse on a change), ordinal, "/ N", accent underline with a small equalizer stub, **LAP n / N** (FINAL in warn on the last lap), rival strip (name + approximate gap ahead/behind) |
-| TR top-right | **TIME / LAP / BEST**: whole part right-aligned, ".cc" pinned so the decimal point never moves; NEW tag on a new best |
+| TR top-right | Weather and road state, plus **TIME / LAP / BEST**: whole part right-aligned, ".cc" pinned so the decimal point never moves; NEW tag on a new best |
 | BL bottom-left | Groove meter (ten ascending equalizer segments, Amplify cost marker at `cost/max`, time bar for Amplify or boost), RIFF / STYLE, drift pips + label, Groove feed |
 | BR bottom-right | Speed numeral (cyan while boosting), unit, accent underline, OFF TRACK |
 | TC top-centre | Main callout lane (tag, title, sub, optional progress bar, flank bars with equalizer ticks), info lane (sections, checkpoints), the start card |
 | BC | Guidance arrow + distance (only with the track-guidance assist), route captions; sits just above the player's kart |
 | C centre | Countdown digit, GO!, three start lights, ready/paused prompt, finish card |
 
-Contrast: outline alpha 1 on all text, shadow duplicates on hero text, and a soft navy
-scrim (three stacked low-alpha boxes, `tokens.scrim_alpha`, can be 0) behind the four corner
-clusters. No large opaque boxes.
+Contrast uses the existing text outlines/shadows and a compact navy backing behind each corner.
+There is one backing per cluster; timer/weather and Groove areas shrink when their optional lines
+are absent. Weather and road labels use 18 canvas units, and their geometry is shared with the
+layout checks. `hud/weather.lua` supplies the same state/road words to Solo and Co-op.
+Callout titles, subtitles and flank decorations have explicit width limits.
 
 ## Data sources
 
@@ -91,7 +97,7 @@ clusters. No large opaque boxes.
 | Guidance | next gate position vs `kart.yaw`; positive bearing = target to the left (steer left increases yaw); arrow rotates counter-clockwise for a positive bearing |
 | Wrong way | forward velocity against `track.points[d.node].yaw`, the same test as `score.valid` |
 | Recovery | `recovery` event on the session bus (counter per entrant), `kart.stuck` for the auto-recovery countdown |
-| Accent | `session.world.environment.accent` (per-track overlay), hue-preserving brightness clamp in `tokens.accent` |
+| Accent | Shared `common/theme.lua` profile by `session.world.id`; existing per-track `environment.accent` only when the profile enables `track_accents` |
 
 ## Callouts
 
@@ -142,14 +148,20 @@ special route.
   `boost_time`; the bar normalises against the largest value seen since it last rose).
 * The recovery event carries no reason, so its copy is neutral.
 * There is no minimap; guidance is the arrow and distance.
-* `game/ui/coop/hud.lua` still prints its old text hint, whose direction is mirrored
-  (a positive bearing prints "RIGHT >" although the target is on the left).
+* Co-op uses `derive.guidance` and `derive.direction_label`; positive bearing reads `< LEFT`, matching the solo arrow.
 
 ## Co-op
 
-Unchanged: `hud.gui_script` disables the solo HUD in co-op and drives `coop/hud.lua`
-(`visible`/`step`). The model and widgets are entrant-aware, so co-op can adopt them
-later with per-half layouts.
+`hud.gui_script` disables the Solo root in Co-op and drives `coop/hud.lua` through the same
+`new` / `visible` / `step` contract. Co-op reuses `hud/ui.lua`, Core colours, `derive` and shared
+`hud/weather.lua` words. It has independent corner groups in each actual viewport, from the pure
+`coop/hud_layout.lua`, with responsive 90/100/120 % scaling. Position/lap lead; time/weather,
+Groove, score, feedback, guidance and speed retain their existing session sources.
+Both views use `derive.race_time`: each player's time freezes at their authoritative finish time
+while the remaining field keeps racing.
+The weather/feedback backing shrinks when optional lines are empty. No extra Solo models, listeners,
+queues or reward logic are created. Both roots coexist under the existing 256-node GUI limit;
+development runs print `HUD_COMBINED_NODES` for their actual total.
 
 ## Tuning
 
@@ -166,7 +178,7 @@ and pause safety, the preview scenarios, and real AI races on every registered t
 false WRONG WAY, FINAL LAP exactly once, finish card shown, no callout survives the
 finish). These do not prove rendering.
 
-Engine (`./tools/defold hud-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases live,preview,drive,finish]`,
+Engine (`./tools/defold hud-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases live,preview,drive,finish,weather]`,
 screenshots in `build/evidence/hud/<size>/`):
 
 * `live`: real shell route into a race: covered intro, countdown, GO, racing, pause/resume,
@@ -174,13 +186,15 @@ screenshots in `build/evidence/hud/<size>/`):
 * `preview`: scripted sessions (`racing.hud_preview=<race|start|callouts|wrongway|stuck|groove|finish>`,
   `game/ui/hud/preview.lua`) so every callout, the start sequence and the finish card can be
   captured, including the bright frostfire track and the red razorline accent.
+* `weather`: actual sessions with forced clear, heavy rain, heavy snow and dark-world conditions,
+  using the existing development weather API. Labels are checked against `HUD_WEATHER` markers.
 * `drive`: autoplay laps with a shot every ~3 HUD seconds (guidance arrow vs the corner).
 * `finish`: a full autoplay race; asserts one RACE_FINISH, the HUD finish card before
   RESULTS and no script error.
 
 Probe markers (printed when `racing.menu_probe=1`): `HUD_NODES n`, `HUD_RESET`, `HUD_CLOCK s`,
 `HUD_START`, `HUD_DIGIT n`, `HUD_GO`, `HUD_CALLOUT kind`, `HUD_HOLD kind`, `HUD_FINISH`,
-`HUD_FINISH_HOLD` (the card is complete, age 1.6 s). Probes wait on these in HUD time: under Xvfb the engine slows down once
+`HUD_WEATHER sky|road`, `HUD_COMBINED_NODES n`, `HUD_FINISH_HOLD` (the card is complete, age 1.6 s). Probes wait on these in HUD time: under Xvfb the engine slows down once
 screenshots start, so wall-clock sleeps capture the wrong animation state.
 
 Also run `./tools/validate`, `./tools/defold build`, `smoke`, `input-smoke`, `coop-smoke`,

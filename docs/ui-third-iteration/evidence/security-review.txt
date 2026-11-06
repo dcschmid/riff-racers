@@ -1,0 +1,8 @@
+Semgrep p/python: 151 rules, 17 changed Python/CLI files; same four reviewed local CLI/probe argv findings as the previous iterations, no parser/tool errors.
+The new X11 resize helper verifies the engine PID before acting; commands use argv lists, no shell=True.
+No suppressions added. Python scan is complementary to Lua/Defold runtime and model checks.
+
+tools/defold:74 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+tools/defold:82 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+tools/defold:181 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+tools/validation/menu_probe.py:50 python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args

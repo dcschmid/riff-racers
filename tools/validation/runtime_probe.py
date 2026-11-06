@@ -9,8 +9,13 @@ import engine_args, track_paths
 OUTPUT=Path(os.environ.get('RIFF_SMOKE_EVIDENCE',str(engine_args.evidence_dir(ROOT))))
 OUTPUT.mkdir(parents=True,exist_ok=True)
 def capture(name):
-    # Fast PNG encoding keeps high-resolution desktop capture out of the race timeout.
-    subprocess.run(['import','-window','root','-define','png:compression-level=1',str(OUTPUT/(name+'.png'))],check=True,timeout=30)
+    target='root'
+    if os.environ.get('RIFF_SMOKE_WINDOW')=='1':
+        from graphics_window import find_window
+        target=find_window(os.getpgid(process.pid))
+        if not target:raise RuntimeError('Owned smoke-test game window unavailable')
+    # Keep the portable import arguments used by the other real-window captures.
+    subprocess.run(['import','-window',target,str(OUTPUT/(name+'.png'))],check=True,timeout=30)
 # A three-lap race on the 1.9 km Iron Chorus needs about 225 s of race clock; software rendering runs it at roughly half real time.
 TIMEOUT=int(os.environ.get('DEFOLD_PROBE_TIMEOUT','600'))
 # First-lap evidence: one screenshot per named section, taken as the player crosses its first gate.

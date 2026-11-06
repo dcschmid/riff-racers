@@ -63,6 +63,7 @@ function M.sanitize(data)
         p.records[id]={overall=record(value.overall),difficulties=tiers}
     end
     p.coop_records,p.coop_tours=require("game.core.progression.coop_save").sanitize(data,record)
+    p.championships,p.career=require("game.core.championship.save").sanitize(data)
     p.campaign=require("game.core.progression.campaign").sanitize(data.campaign)
     for _,a in ipairs(config.assists) do if type(p.assists[a.id])~="boolean" then p.assists[a.id]=a.default end end
     for kind,ids in pairs(config.initial_unlocks) do

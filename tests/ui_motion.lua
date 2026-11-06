@@ -7,7 +7,23 @@ local genres=require "game.ui.intro.genres"
 local pose=require "game.ui.showcase.pose"
 local title_layout=require "game.ui.title.layout"
 require "tests.setup_motion"
+require "tests.ui_theme"
+require "tests.ui_feedback"
 local function near(a,b,e) return math.abs(a-b)<=(e or 1e-6) end
+-- Functional text and the new primary CTA keep strong contrast on their opaque surfaces.
+local core=require "game.ui.common.tokens"
+local function luminance(c)
+    local out=0
+    for i,w in ipairs({.2126,.7152,.0722}) do
+        local v=c[i];out=out+w*(v<=.04045 and v/12.92 or ((v+.055)/1.055)^2.4)
+    end
+    return out
+end
+for _,pair in ipairs({{core.text.primary,core.surface.panel},{core.text.secondary,core.surface.panel},
+        {core.surface.base,core.action.primary},{core.action.focus,core.surface.raised}}) do
+    local a,b=luminance(pair[1]),luminance(pair[2])
+    assert((math.max(a,b)+.05)/(math.min(a,b)+.05)>=4.5,"core functional contrast")
+end
 
 -- Easing endpoints; monotonic except the intended outback overshoot.
 for name,ease in pairs({linear=motion.linear,inquad=motion.inquad,outquad=motion.outquad,outcubic=motion.outcubic,
@@ -51,7 +67,7 @@ for _,size in ipairs({{1280,720},{1366,768},{1920,1080},{2560,1440},{1920,1200},
     assert(near(l.width/l.logo_h,2048/682),"menu logo ratio")
     assert(l.kicker_y>l.logo_y+l.logo_h/2+10 and l.logo_y-l.logo_h/2>l.tagline_y+12,"menu brand separation")
     assert(l.tagline_y>l.first_y+menu_layout.PANEL_H/2+18,"tagline clears panels")
-    assert(l.first_y-5*menu_layout.STEP-menu_layout.PANEL_H/2>l.bottom+32,"panels clear footer")
+    assert(l.first_y-4*menu_layout.STEP-menu_layout.PANEL_H/2>l.bottom+32,"panels clear footer")
     assert(l.theme_x+248<=f.x1-40 and l.theme_y-69>l.bottom+20,"theme safe")
     local aspect=size[1]/size[2]
     for _,t in ipairs({0,20,90}) do

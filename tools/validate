@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 tools/validation/validate.py
-python3 -m unittest discover -s tests -p 'test_*.py'
+qa_python="${RIFF_QA_PYTHON:-python3}"
+if [[ -z "${RIFF_QA_PYTHON:-}${VIRTUAL_ENV:-}" && -x .cache/ui-qa/bin/python ]]; then
+    qa_python=.cache/ui-qa/bin/python
+fi
+"$qa_python" tools/validation/validate.py
+"$qa_python" -m unittest discover -s tests -p 'test_*.py'

@@ -47,7 +47,7 @@ def check_log(run,label,states):
 def to_lobby(run):
     run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(1)
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
-    press(run,'Down');press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
+    menu_probe.main_focus(run,'coop_lobby',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
 def latest_lobby(run):
     return [line for line in run.log.read_text().splitlines() if 'SHELL_LOBBY ' in line][-1]
 def held_join(run):
@@ -89,7 +89,7 @@ def lobby(size,out):
         press(run,'Escape');run.wait('SHELL_STATE COOP_LOBBY');run.wait('p2=lost:CONTROLLER 1 level=lost')
         # Leaving and reopening from Main Menu discards the old band, retaining real device detection.
         for _ in range(4):press(run,'Escape')
-        run.wait('SHELL_STATE MAIN_MENU');press(run,'Down');press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
+        run.wait('SHELL_STATE MAIN_MENU');menu_probe.main_focus(run,'coop_lobby',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
         assert 'p1=empty:- p2=empty:- level=waiting' in latest_lobby(run),'fresh lobby must have no ghost slots'
         shot('reopened-empty')
         nodes=check_log(run,'lobby',('COOP_LOBBY','COOP_SELECT'))

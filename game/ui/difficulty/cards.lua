@@ -1,41 +1,39 @@
--- Focus previews a tier; the filled radio and warm frame mark the independently committed tier.
+-- Five compact choices. Selection is persistent; the focus bar remains a separate cue.
 local view=require "game.ui.common.view"
-local glow=require "game.ui.common.glow"
-local skin=require "game.ui.common.setup.skin"
-local T=require "game.ui.common.setup.tokens"
-local motion=require "game.ui.common.motion"
+local core=require "game.ui.common.tokens"
 local L=require "game.ui.difficulty.layout"
 local M={}
+local function palette(selected)
+    return {box={selected and core.surface.raised or core.surface.panel,core.surface.raised},
+        label={selected and core.text.primary or core.text.secondary,core.text.primary},bar=core.action.focus}
+end
 function M.build(self,m)
     self.cards={}
-    local c=L.card
+    local c=L.tiers
     for i,row in ipairs(m.rows) do
-        local tone=L.TONES[row.tone] or L.TONES.standard
-        local y=L.card_y(i)
-        local b=skin.button(self,c.x,y,c.w,row.name,"difficulty:"..row.id,{h=c.h,size=tone.size,pad=62,dy=9,row=true})
-        local ring=view.extra(b,glow.node(self,"disc",c.x+30,y,16,16,T.muted),c.x+30,y)
-        view.extra(b,glow.node(self,"disc",c.x+30,y,10,10,T.navy),c.x+30,y)
-        local dot=view.extra(b,glow.node(self,"disc",c.x+30,y,8,8,T.orange),c.x+30,y)
-        local caption=row.racers.." RACERS / "..row.laps.." LAPS / "..row.feel
-        view.extra(b,skin.text(self,c.x+62,y-15,caption,14,row.recommended and T.orange or tone.caption,c.w-157),c.x+62,y-15)
-        local fans=skin.display(self,c.x+c.w-25,y,row.fans,25,tone.fans)
-        gui.set_pivot(fans,gui.PIVOT_E);view.extra(b,fans,c.x+c.w-25,y)
-        self.cards[i]={button=b,dot=dot,ring=ring}
+        local x=L.tier_x(i)
+        local b=view.button(self,x,c.y,c.w,row.name,"difficulty:"..row.id,
+            {h=c.h,size=23,pad=16,dy=16,marker=false,nudge=false,palette=palette(i==m.committed)})
+        local label=view.extra(b,view.text(self,x+16,c.y-19,"",18,core.text.secondary),x+16,c.y-19)
+        local line=view.extra(b,view.box(self,x+c.w/2,c.y-c.h/2+3,c.w,3,core.action.focus),x+c.w/2,c.y-c.h/2+3)
+        self.cards[i]={button=b,caption=label,line=line,row=row}
     end
 end
-function M.mark(self,committed)
-    for i,card in ipairs(self.cards) do
-        local on=i==committed;card.button.selected=on
-        gui.set_enabled(card.dot,on)
-        local c=on and T.orange or T.muted
-        gui.set_color(card.ring,vmath.vector4(c[1],c[2],c[3],1))
+function M.mark(self,selected)
+    for i,c in ipairs(self.cards) do
+        local on=i==selected
+        c.button.palette=palette(on)
+        gui.set_text(c.caption,c.row.laps.." LAPS"..(on and "  /  SELECTED" or ""))
+        gui.set_color(c.caption,vmath.vector4(unpack(on and core.action.focus or core.text.secondary)))
+        gui.set_enabled(c.line,on)
     end
+    M.update(self)
 end
-function M.update(self,Tm)
-    local p=self.commit_at and 1-motion.seg(Tm-self.commit_at,0,T.motion.swap,motion.outcubic) or 0
-    for i,card in ipairs(self.cards) do
-        local s=i==self.m.committed and 1+.08*p or 1
-        gui.set_scale(card.dot,vmath.vector3(s,s,1))
+function M.update(self)
+    local feedback=require "game.ui.common.feedback"
+    for _,c in ipairs(self.cards) do
+        local pulse=feedback.value(self,c.button.command)
+        gui.set_size(c.line,vmath.vector3(L.tiers.w,3+3*pulse,0))
     end
 end
 return M

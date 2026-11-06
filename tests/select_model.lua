@@ -28,6 +28,7 @@ check(m.summary.total==#ids and m.summary.unlocked==1 and m.summary.completed==0
 check(model.selected_locked({world_index=1,track_index=1},p,content)==false,"track 1 is raceable")
 check(model.selected_locked({world_index=1,track_index=2},p,content)==true,"track 2 is locked")
 check(m.row==m.rows[1] and build(p,99).index==#ids and build(p,0).index==1,"selection is clamped")
+check(model.entry_index(m,nil)==1 and model.entry_index(m,2)==1 and model.entry_index(m,99)==1,"first or invalid visit opens a raceable recommendation")
 
 -- Mid progress: silver on track 1, a 4th on track 2.
 campaign.apply(p,{track_id=ids[1],player_position=2},ids)
@@ -35,6 +36,9 @@ m=build(p,1)
 check(m.rows[1].status=="completed" and m.rows[1].trophy=="silver" and m.rows[1].label=="COMPLETED","completed row")
 check(m.rows[1].detail=="BEST FINISH 2ND  -  SILVER" and m.rows[1].next_step=="Win for the Gold trophy.","completed copy")
 check(m.rows[2].status=="unlocked" and m.suggested==2 and m.summary.unlocked==2 and m.summary.completed==1,"next track opens")
+check(model.entry_index(m,nil)==2,"first visit follows campaign progress")
+check(model.entry_index(m,1)==1 and model.entry_index(m,2)==2,"return visits preserve either unlocked track")
+check(model.entry_index(m,3)==2,"a locked remembered track never becomes the start target")
 check(m.rows[2].next_step=="Top 3 earns a trophy and unlocks "..names(3)..".","unlocked copy names the next track")
 campaign.apply(p,{track_id=ids[2],player_position=4},ids)
 m=build(p,2)

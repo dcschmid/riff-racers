@@ -1,0 +1,98 @@
+# riff-ui-first-build.log
+
+2026-11-04 06:10:13 INFO    Writing the resource graph to json took 0.030000 s 
+2026-11-04 06:10:13 INFO    Build tasks took 9.603000 s 
+100% Building
+
+# riff-ui-second-build.log
+
+2026-11-04 06:13:38 INFO    Writing the resource graph to json took 0.030000 s 
+2026-11-04 06:13:38 INFO    Build tasks took 9.427000 s 
+100% Building
+
+# riff-ui-required-checks.log
+
+CHECK ['./tools/defold', 'smoke']
+RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in /home/danielschmid/dev/github/riff-racers/build/evidence
+EXIT 0
+CHECK ['./tools/defold', 'input-smoke']
+INPUT PASS: actual keyboard start, acceleration, charged drift/release boost, pause/resume with frozen native scenery, recovery, restart
+EXIT 0
+CHECK ['./tools/defold', 'pre-race-smoke', '--cases', 'keyboard,gamepad']
+    if time.monotonic()>deadline:raise RuntimeError('Timeout '+marker+' in '+str(self.log)+'\n'+text[-1800:])
+RuntimeError: Timeout SHELL_FOCUS DIFFICULTY 7 in /home/danielschmid/dev/github/riff-racers/build/evidence/shell/pre-race-1280x720-keyboard-journey.log
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/pre_race_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1280x720', 'keyboard']' returned non-zero exit status 1.
+EXIT 1
+
+# riff-ui-prerace.log
+
+PRE-RACE PASS 1280x720 keyboard : all tiers, held confirm, adjustments, return flow and persistence
+PRE-RACE PASS 1280x720 gamepad : all tiers, held confirm, adjustments, return flow and persistence
+
+# riff-ui-setup-shots.log
+
+SETUP SHOTS 1280x720 difficulty max nodes 129
+SETUP SHOTS 1280x720 assists max nodes 129
+SETUP SHOTS 1280x720 rebuild max nodes 130
+SETUP SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/setup/1280x720
+
+# riff-ui-remaining-checks.log
+
+CHECK ['./tools/defold', 'results-shots', '--cases', 'gold,fail12,skip,pad,persist,save_failure']
+RESULTS SHOTS 1280x720 gold max nodes 146
+RESULTS SHOTS 1280x720 fail12 max nodes 153
+RESULTS DIRECT SETUP 1280x720 ok
+RESULTS PAD 1280x720 next-track ok
+RESULTS PAD 1280x720 back ok
+RESULTS PERSIST 1280x720 ok
+RESULTS SAVE FAILURE 1280x720 visible notice
+RESULTS SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/results/1280x720
+EXIT 0
+CHECK ['./tools/defold', 'menu-smoke']
+AssertionError: Title leave took 0.28 s
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/menu_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine']' returned non-zero exit status 1.
+EXIT 1
+CHECK ['./tools/defold', 'menu-smoke']
+MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits section, quit and both dev boot modes
+EXIT 0
+CHECK ['./tools/defold', 'menu-gamepad-smoke']
+GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers and disconnect
+EXIT 0
+CHECK ['./tools/defold', 'coop-smoke']
+AssertionError: {'track': 'iron_chorus', 'mode': 'coop', 'time': '1.400', 'paused': 'false', 'p1': 'keyboard', 'p2': 'gamepad:1:2', 'throttle1': '1.000', 'throttle2': '0.000', 'steer1': '0.000', 'steer2': '0.000', 'speed1': '0.278', 'speed2': '0.000'}
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/coop_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine']' returned non-zero exit status 1.
+EXIT 1
+CHECK ['./tools/defold', 'coop-smoke']
+CO-OP NATIVE PASS: keyboard+pad, two pads, reverse joins, analog/deadzone, hot-plug, pause ownership, reconnect, resize, fullscreen startup, five-track tour, restart/progression, results and Solo controller regression
+EXIT 0
+CHECK ['./tools/defold', 'settings-hud-smoke']
+SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 181
+EXIT 0
+CHECK ['./tools/defold', 'setup-shots', '--sizes', '1024x768,1920x1080,2560x1080', '--cases', 'difficulty']
+SETUP SHOTS 1024x768 difficulty max nodes 129
+SETUP SHOTS 1024x768 -> /home/danielschmid/dev/github/riff-racers/build/evidence/setup/1024x768
+SETUP SHOTS 1920x1080 difficulty max nodes 129
+SETUP SHOTS 1920x1080 -> /home/danielschmid/dev/github/riff-racers/build/evidence/setup/1920x1080
+SETUP SHOTS 2560x1080 difficulty max nodes 129
+SETUP SHOTS 2560x1080 -> /home/danielschmid/dev/github/riff-racers/build/evidence/setup/2560x1080
+EXIT 0
+CHECK ['./tools/defold', 'menu-finish-smoke']
+FINISH SHELL PASS: real twelve-racer finish, optional details, direct retry, one commit and persisted rewards
+EXIT 0
+
+# Final build after validator tooling repair
+./tools/defold build
+2026-11-04 07:44:24 INFO    buildManifestData begin 
+2026-11-04 07:44:24 INFO    ManifestBuilder.buildManifestData took 0.018000 
+2026-11-04 07:44:24 INFO    Writing the resource graph to json 
+2026-11-04 07:44:24 INFO    Writing the resource graph to json took 0.028000 s 
+2026-11-04 07:44:24 INFO    Build tasks took 9.273000 s 
+100% Building
+EXIT 0
+
+# Final complete validator with PUC Lua 5.4
+./tools/validate
+VALIDATION PASS: track, licenses, source hashes, 330 Lua files, world config and gameplay
+Ran 244 tests in 174.022s
+OK
+VALIDATE_EXIT 0 elapsed_seconds=4237.2

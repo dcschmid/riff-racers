@@ -1,0 +1,10 @@
+case,median_ms,p95_ms,fps
+clear,11.695,15.519,88.7
+dense,11.818,15.082,88.5
+rain,12.83,16.206,80.1
+rain-fog,12.939,16.448,79.8
+snow,7.973,11.213,122.2
+snow-fog-wind,7.859,11.964,119.2
+razor-ground,12.362,16.223,82.7
+cathedral-dense,8.698,12.576,114.5
+thunder-rain-fog,7.313,11.823,127.3

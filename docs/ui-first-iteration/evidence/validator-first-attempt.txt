@@ -1,0 +1,80 @@
+GAMEPLAY PASS: 34 assertions; five AI drivers finish in 259.48s
+POLISH PASS: 31 Groove, Remix and shortcut assertions
+WORLD LIFE PASS: eight motion modes, music gating and valid content
+RACERS PASS: five unique starter entries, 132 free driver/kart combinations, unchanged baseline, bounded profiles
+ROSTER PASS: 1775 assertions: twelve official drivers, stable ids and slots, placeholders, unique fields, AI control and save fallbacks
+FEATURES PASS: 38 respawn, gimmick, landing, Groove and AI-route assertions
+LAP BUDGET PASS: 12 checks; novice 86.4 normal 78.6 expert 68.2; safe AI 86.4 aggressive AI 72.0; Amp Cut -2.25 Backstage Cut -2.65
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+FOUNDATION PASS: 115 scoring, farming, grids, results, migration and persistence assertions
+COMPETITIVE AI PASS: 160 format, deterministic grid, traffic, pass, defense and record assertions
+FINAL POLISH PASS: 286 format, profile and occupied-space assertions
+RACE POLISH PASS: 233 pairing, launch, shortcut, scenery, severity, final-lap and pack-pace assertions
+AI RANDOM PASS: 24107 SplitMix64 stream, independence, identity-keying and reproducibility assertions
+AI CALIBRATION PASS: 391 drift opportunity, execution, temperament, launch-fault and no-special-casing assertions
+RIVALRY PASS: 139 blame, incident consolidation, grudge memory, decay, symmetry and difficulty assertions
+REVENGE PASS: 541 style, priority, hazard-limit and hazard-wait assertions
+HUMAN BENCHMARK PASS: 19 recorder, single-line and dev-flag assertions
+AUTOMATION BRIDGE PASS: 152 registration, read-only, JSON, size, event-once, no-effect and no-eval assertions
+AUDIO CONTRACT PASS lifecycle, voice limits, pause, contacts, engine smoothing, two human engines and shared soundtrack hooks
+ELEVATION PASS: 19 spawn, surface, slope-following, fall-recovery and route-ramp assertions
+HAZARDS PASS: 1450 phase, footprint, collision and AI-dodge assertions
+ZONES PASS: 24 frost, pad, belt, wall-penalty, drop, overlay and AI-trait assertions
+  iron_chorus pace: novice 86.4 normal 78.6 expert 68.2
+  razorline_riot pace: novice 85.5 normal 78.2 expert 72.2
+  cathedral_of_ash pace: novice 109.9 normal 100.6 expert 92.0
+  machine_reign pace: novice 105.3 normal 99.2 expert 92.3
+  frostfire_run pace: novice 108.5 normal 102.3 expert 94.4
+TRACKS PASS: 2163 registry-wide gate, grid, AI field, route, recovery and pace assertions over 5 tracks
+RAZORLINE CUT PASS: 71 route structure, jump, speed, angle, credit and AI assertions
+RAZORLINE CIRCUIT PASS: 976 section, hazard, budget, barrier-line and recovery assertions
+RAZORLINE PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+RAZORLINE EXPLOIT PASS: 37 gate-level finish, span, oscillation, order and finished-race assertions
+CATHEDRAL CIRCUIT PASS: 1278 sections, levels, Cloister Cut, twin-ramp jumps, recoveries and bot lap assertions; flying lap 98.1 s
+CATHEDRAL GALLERY PASS: 72 route structure, jump, speed, angle, credit and AI assertions
+CATHEDRAL PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+CATHEDRAL EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+THUNDERFORGE PASS: 920 sections, levels, Furnace Cut, Maintenance Tunnel, hammer jump, recoveries and bot lap assertions; flying lap 100.3 s
+THUNDERFORGE BRIDGE PASS: 70 route structure, jump, speed, angle, credit and AI assertions
+/usr/bin/luajit: ./tests/weather_model.lua:9: stepping the weather allocates nothing (239.71875 KB over ten minutes)
+stack traceback:
+	[C]: in function 'assert'
+	./tests/weather_model.lua:9: in function 'check'
+	./tests/weather_model.lua:258: in main chunk
+	[C]: in function 'require'
+	stdin:493: in main chunk
+	[C]: at 0x55f3ae685b00
+THUNDERFORGE PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+THUNDERFORGE EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+FROSTFIRE PASS: 217 sections, levels, High Road, Glacier Cut, Valhalla kickers, recoveries and bot lap assertions; flying lap 103.7 s
+FROSTFIRE LEAP PASS: 73 route structure, jump, speed, angle, credit and AI assertions
+FROSTFIRE RUN PIT PASS: 78 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+FROSTFIRE RUN EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+FROSTFIRE WORLD PASS: 659 forks, hazards, route abuse and steel architecture assertions; flying lap 103.7 s, hazard hits 0
+IRON CHORUS PASS: 781 press, shortcut, guitar deck, overpass, jump and recovery assertions
+IRON CHORUS PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+IRON CHORUS PIT EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+OFFTRACK PASS: 14 watchdog assertions
+CO-OP PASS: 117 five-track/five-tier, results, persistence, tour and viewport assertions
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+CAMPAIGN PASS: 117 unlock, trophy, upgrade, content-change, sanitize, persistence and commit assertions
+SAVE PROTECTED: migration backup failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration commit failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration v2 failed: ./tests/releases.lua:36: migration failure; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE ERROR: staged save rename failed: fixture error
+RELEASE CONTRACT PASS channel gates, sequential migrations, backup/failure/future/corrupt protection and staged web saves
+LAUNCHER BRIDGE PASS explicit distribution, session identity and startup readiness; no save writes
+DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing, drift, side hits, rival bumps, hand brake, graded results, result holds
+RACERS VIEW PASS: hero wheel, scaled kart, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart
+RACERS TYRES PASS: lock, smoke, release, hold of short pulses, hand brake, heat and glow, cooling, wet and off-road, reverse, dryness
+AUDIO TYRES PASS: squeal, chirp, sizzle, fade out, field in earshot, nearest only, stop, co-op
+GRAPHICS QUALITY PASS: 252 preset, adaptation and hysteresis assertions
+DISPLAY MODE PASS: 21 first launch, persistence and restart assertions
+LOOK PASS: 87 per-track look assertions

@@ -35,7 +35,7 @@ def main():
     # Defold uses the first occurrence; merge here so explicit overrides take effect.
     config_map=dict(c.split('=',1) for c in defaults+a.config)
     configs=[key+'='+value for key,value in config_map.items()]
-    env={**os.environ,'RIFF_NO_DIALOG':'1','DM_SERVICE_PORT':'dynamic'}
+    env={**os.environ,'RIFF_NO_DIALOG':'1','DM_SERVICE_PORT':os.environ.get('DM_SERVICE_PORT','dynamic')}
     if a.software_diagnostic:env['RIFF_ALLOW_SOFTWARE']='1'
     with log.open('w') as stream:
         proc=subprocess.Popen([str(engine),*adapter,*['--config='+c for c in configs],str(project)],

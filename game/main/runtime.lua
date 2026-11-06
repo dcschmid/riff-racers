@@ -52,7 +52,7 @@ function M.new(world,track,environment,options)
     -- One weather for the whole race (options.weather asks for it; a race without it is dry and clear): the same state for the
     -- player, every AI driver and the visuals. Timeline = f(track profile, weather seed, laps); the difficulty plays no part.
     session.weather=options.weather and weather.new(track.id,{seed=options.weather.seed,race_seed=options.weather.race_seed or options.seed,laps=options.weather.laps or track.laps,
-        lap_seconds=weather.lap_seconds(track),override=options.weather.override,scenario=options.weather.scenario,peak=options.weather.peak,log=options.weather.log,profile=options.weather.profile,
+        lap_seconds=weather.lap_seconds(track),atmosphere=options.weather.atmosphere,force_atmosphere=options.weather.force_atmosphere,override=options.weather.override,scenario=options.weather.scenario,peak=options.weather.peak,log=options.weather.log,profile=options.weather.profile,
         on_change=function(from,to,w)
             events.emit(session.bus,"weather_change",{from=from,to=to})
             local text=weather.announcement(w,from,to)
@@ -72,6 +72,7 @@ function M.new(world,track,environment,options)
                 end
             end
         end}) or weather.disabled()
+    if session.weather.enabled then require("game.core.weather.atmosphere").bind(session.weather.atmosphere,track) end
     session.puddles=session.weather.enabled and puddles.build(track) or {}        -- standing water at planned places (needs the node headings of query.prepare)
     session.puddle_state={}
     session.shelter=session.weather.enabled and shelter.build(track.id) or {}      -- roofed places (rain and snow do not fall there)

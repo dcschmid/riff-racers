@@ -12,23 +12,25 @@ local state=require "game.app.state"
 local content=require "game.content.catalog"
 local model=require "game.ui.pause.model"
 local info=require "game.ui.pause.info"
+local buttons=require "game.ui.common.buttons"
+local core=require "game.ui.common.tokens"
 local M={}
 local MENU={x=70,w=440,y=488,pitch=64}
 local function probe() return require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" end
 local function menu(self)
     for i,item in ipairs(model.ITEMS) do
-        local opts={size=26,pad=24}
-        if i==1 then opts.palette=chrome.primary(self.accent) end
-        view.button(self,MENU.x,MENU.y-(i-1)*MENU.pitch,MENU.w,item.label,item.command,opts)
+        buttons.build(self,MENU.x,MENU.y-(i-1)*MENU.pitch,MENU.w,item.label,item.command,{size=26,primary=i==1})
     end
 end
 function M.enter(self)
     local c,launch=self.carry,state.launch or {}
+    self.core_style=true
     local track=launch.track_id and content.track(launch.track_id)
     local world=launch.world_id and content.world(launch.world_id) or content.worlds[state.world_index]
-    local accent=chrome.world_accent(world)
-    local tint=world and (world.menu_background or world.config.environment.sky)
-    chrome.begin(self,{accent=accent,scrim={tint=tint,dim=.26,ramp=.72},kicker="TAKE A BREATH",title="PAUSED"})
+    local accent=core.action.primary
+    local theme=require("game.ui.common.theme").resolve(world,track and track.overlay and track.overlay.environment,self.theme_definitions)
+    local tint=theme.background
+    chrome.begin(self,{theme=theme,accent=accent,scrim={tint=tint,dim=.26,ramp=.72},kicker="TAKE A BREATH",title="PAUSED"})
     self.m=model.info(launch,track,world)
     -- Back from Controls / Settings: land on the row that opened them. Cancelling a dialog: land on the row that opened it.
     if state.pause_focus and not c.confirm then self.focus=state.pause_focus;state.pause_focus=nil end
@@ -44,7 +46,11 @@ function M.enter(self)
     local panel=chrome.layer(self,"panel",{delay=transition.PANEL_DELAY,dx=transition.PANEL_DX})
     self.into=panel.node;info.build(self,self.m);self.into=nil
     chrome.finish(self,c.confirm and model.DIALOG_HELP or model.HELP)
-    if probe() then print("SHELL_CONFIRM "..(c.confirm or "none")) end
+    if probe() then
+        print("SHELL_CONFIRM "..(c.confirm or "none"))
+        local commands={};for _,item in ipairs(model.ITEMS) do commands[#commands+1]=item.command end
+        print("SHELL_PAUSE_ACTIONS "..table.concat(commands,"|"))
+    end
 end
 function M.update(self,dt)
     local c=self.carry

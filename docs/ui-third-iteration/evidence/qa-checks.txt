@@ -1,0 +1,72 @@
+
+First Settings keyboard
+SETTINGS PASS 1280x720 full nodes 271
+
+First gamepad/mouse
+SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse; nodes 282
+
+Co-op regression with safe reconnect
+CO-OP NATIVE PASS: keyboard+pad, two pads, reverse joins, analog/deadzone, hot-plug, pause ownership, reconnect, resize, fullscreen startup, five-track tour, restart/progression, results and Solo controller regression
+
+Native suite / initial resize helper failure
+CHECK ['./tools/defold', 'build']
+EXIT 0
+CHECK ['./tools/defold', 'settings-smoke']
+SETTINGS PASS 1280x720 full nodes 271
+EXIT 0
+CHECK ['./tools/defold', 'settings-gamepad-smoke']
+SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse and wheel; nodes 282
+EXIT 0
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/settings_failures_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1280x720']
+SETTINGS SAVE RETRY PASS: failed write, reentry warning, explicit retry and restarted profile
+SETTINGS PROTECTED PASS: existing unreadable profile retained, session values work, accurate persistent status
+Traceback (most recent call last):
+FileNotFoundError: [Errno 2] No such file or directory: 'xwininfo'
+EXIT 1
+
+Corrected native continuation
+CHECK ['./tools/defold', 'build']
+EXIT 0
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/settings_failures_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1280x720', 'display']
+SETTINGS DISPLAY LATER PASS: explicit restart copy, safe default after native resize and unchanged saved mode
+EXIT 0
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1024x768x24', 'python3', 'tools/validation/settings_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1024x768', 'shots']
+SETTINGS PASS 1024x768 shots nodes 271
+EXIT 0
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1280x800x24', 'python3', 'tools/validation/settings_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1280x800', 'shots']
+SETTINGS PASS 1280x800 shots nodes 271
+EXIT 0
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1920x1080x24', 'python3', 'tools/validation/settings_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1920x1080', 'shots']
+SETTINGS PASS 1920x1080 shots nodes 271
+EXIT 0
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 2560x1080x24', 'python3', 'tools/validation/settings_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '2560x1080', 'shots']
+SETTINGS PASS 2560x1080 shots nodes 271
+EXIT 0
+CHECK ['./tools/defold', 'smoke']
+RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in /home/danielschmid/dev/github/riff-racers/build/evidence
+EXIT 0
+CHECK ['./tools/defold', 'input-smoke']
+INPUT PASS: actual keyboard start, acceleration, charged drift/release boost, pause/resume with frozen native scenery, recovery, restart
+EXIT 0
+CHECK ['./tools/defold', 'menu-smoke']
+MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings persistence/replay, every credits section, quit and both dev boot modes
+EXIT 0
+CHECK ['./tools/defold', 'menu-gamepad-smoke']
+GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers and disconnect
+EXIT 0
+CHECK ['./tools/defold', 'settings-hud-smoke']
+SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 173
+EXIT 0
+CHECK ['./tools/defold', 'settings-gamepad-smoke']
+SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse and wheel; nodes 282
+EXIT 0
+
+Real display restart
+CHECK ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/settings_failures_probe.py', '/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine', '1280x720', 'restart']
+SETTINGS RESTART PASS: real engine reboot to fullscreen once, original profile and preferences preserved
+EXIT 0
+
+Full ./tools/validate
+VALIDATION PASS 336 Lua files, gameplay/weather/UI/licenses/source hashes
+Ran 244 Python tests: OK
+EXIT 0

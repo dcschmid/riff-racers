@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/mika-blaze.glb"
+skeleton: "/assets/processed/drivers/mika-blaze.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+animations: "/game/ui/presentation/mika-blaze.animationset"
+default_animation: "stand_idle"

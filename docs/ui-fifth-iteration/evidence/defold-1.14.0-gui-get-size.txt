@@ -1,0 +1,13 @@
+Defold 1.14.0
+
+## gui.get_size(node)
+*function* — namespace `gui` (Lua)
+
+gets the node size
+
+Returns the size of the supplied node.
+
+**Parameters:**
+- `node` (node): node to get the size from
+**Returns:**
+- `size` (vector3): node size

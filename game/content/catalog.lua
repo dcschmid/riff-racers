@@ -18,4 +18,13 @@ function M.track_ids(world_id)
     for _,t in ipairs(M.for_world(world_id)) do ids[#ids+1]=t.id end
     return ids
 end
+-- Presentation lookup only: missing optional showcases fall back without changing the selected world.
+function M.showcase(index)
+    local function available(w)
+        return w and type(w.proxy)=="string" and w.proxy~="" and type(w.showcase_camera)=="string" and w.showcase_camera~=""
+    end
+    local selected=M.worlds[index or 1]
+    if available(selected) then return selected end
+    for _,w in ipairs(M.worlds) do if available(w) then return w end end
+end
 return M

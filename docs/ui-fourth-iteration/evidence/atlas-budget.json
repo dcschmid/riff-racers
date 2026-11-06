@@ -1,0 +1,14 @@
+{
+  "atlas": "game/ui/previews.atlas",
+  "images": 5,
+  "image_width": 1280,
+  "image_height": 720,
+  "compiled_width": 4096,
+  "compiled_height": 2048,
+  "texture_file_bytes": 33554481,
+  "texture_header_bytes": 49,
+  "texture_payload_bytes": 33554432,
+  "projection_50_images_rgba_pixel_min_bytes": 184320000,
+  "projection_ten_equivalent_atlases_bytes": 335544320,
+  "note": "Measured compiled files; estimates exclude all other textures, padding changes, mips and driver overhead. No streaming implemented."
+}

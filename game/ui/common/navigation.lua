@@ -69,8 +69,9 @@ function M.event(self,id,action)
     if action.pressed then
           self.source=source(action);self.device=action.gamepad~=nil and "gamepad" or "keyboard"
           if name_ids[id] then return name_ids[id] end
-        if self.settings and id==hash("menu_tab") then return "page_next" end
+        if (self.settings or self.groups) and id==hash("menu_tab") then return "page_next" end
         if self.credits and credits_ids[id] then return credits_ids[id] end
+        if self.settings and (id==hash("wheel_up") or id==hash("wheel_down")) then return id==hash("wheel_up") and "wheel_up" or "wheel_down" end
         if self.paging and paging_ids[id] then return paging_ids[id] end
         return "any"
     end

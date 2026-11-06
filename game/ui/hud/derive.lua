@@ -2,6 +2,12 @@
 -- state or duplicates race rules; it only turns existing fields (race.drivers, karts, track) into display values.
 local util=require "game.core.math"
 local M={}
+-- A player's displayed race time stops at their finish, even while other entrants are still racing.
+function M.race_time(race,driver) return driver.finished and driver.finish_time or race.elapsed end
+-- The same signed bearing is used by solo arrows and the compact co-op text.
+function M.direction_label(angle)
+    return angle>.3 and "< LEFT" or angle<-.3 and "RIGHT >" or "AHEAD"
+end
 local SUFFIX={"ST","ND","RD"}
 function M.ordinal(n)
     n=math.floor(n or 1)

@@ -4,6 +4,7 @@ local glow=require "game.ui.common.glow"
 local widgets=require "game.ui.common.widgets"
 local motion=require "game.ui.common.motion"
 local hud=require "game.ui.title.hud"
+local core=require "game.ui.common.tokens"
 local M={}
 local function line(self,x,y,w,c)
     return view.box(self,x+w/2,y,w,1,c)
@@ -18,7 +19,7 @@ function M.build(self,state)
     self.logo=view.box(self,890,265,1,1,{1,1,1,1})
     gui.set_texture(self.logo,"title_logo");gui.play_flipbook(self.logo,"riff-racers-logo")
     self.into=nil
-    self.tagline=view.text(self,0,0,"Every world has a rhythm. Find your racing line.",17,hud.pale)
+    self.tagline=view.text(self,0,0,"Every world has a rhythm. Find your racing line.",18,core.text.secondary)
     gui.set_outline(self.tagline,vmath.vector4(.015,.02,.045,.3))
     self.theme=view.group(self);self.into=self.theme
     self.theme_glow=glow.node(self,"glow",640,370,530,98,{.6,.03,.4,.1},true)
@@ -28,8 +29,8 @@ function M.build(self,state)
         local n=view.box(self,i==3 and 877 or 399-i*8,370,18,2,c)
         gui.set_rotation(n,vmath.vector3(0,0,12))
     end
-    local sub=view.text(self,640,341,"D R I F T  /  G R O O V E  /  A M P L I F Y",14,hud.pale,true)
-    gui.set_font(sub,"display");gui.set_scale(sub,vmath.vector3(14/56,14/56,1))
+    local sub=view.text(self,640,341,"DRIFT  /  GROOVE  /  AMPLIFY",18,core.text.secondary,true)
+    gui.set_font(sub,"display");gui.set_scale(sub,vmath.vector3(18/56,18/56,1))
     self.fans=view.text(self,640,314,state.settings.fans.." FANS",25,hud.cyan,true)
     gui.set_font(self.fans,"display");gui.set_scale(self.fans,vmath.vector3(25/56,25/56,1))
     self.into=nil
@@ -37,8 +38,7 @@ function M.build(self,state)
     self.help=widgets.help(self,640,360)
     self.help.set(view.input_kind(self))
     for _,cell in ipairs(self.help.cells) do
-        require("game.ui.main_menu.surface").apply(cell.cap,"idle")
-        hud.tint(cell.cap,{1,1,1},1);hud.tint(cell.key,hud.cyan,1)
+        hud.tint(cell.cap,core.surface.panel,1);hud.tint(cell.key,core.action.primary,1)
         gui.set_outline(cell.key,vmath.vector4(0,0,0,0));gui.set_outline(cell.label,vmath.vector4(0,0,0,.2))
     end
     line(self,622,381,490,{.04,.85,1,.28})
@@ -62,7 +62,7 @@ function M.update(self,leave)
     hud.tint(self.brand,{1,1,1},enter*fade)
     hud.tint(self.logo_glow,hud.pink,.06+.012*motion.pulse(T,.16))
     local k=motion.seg(T,.17,.46,motion.outcubic)
-    hud.tint(self.tagline,hud.pale,k*fade);hud.place(self.tagline,l.left-6*(1-k)-14*leave,l.tagline_y)
+    hud.tint(self.tagline,core.text.secondary,k*fade);hud.place(self.tagline,l.left-6*(1-k)-14*leave,l.tagline_y)
     k=motion.seg(T,.38,.75,motion.outcubic)
     hud.tint(self.theme,{1,1,1},k*fade);hud.place(self.theme,l.theme_x+10*(1-k)+12*leave,l.theme_y)
     hud.tint(self.help_group,{1,1,1},motion.seg(T,.18,.48)*fade)

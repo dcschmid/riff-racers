@@ -4,24 +4,25 @@ local widgets=require "game.ui.common.widgets"
 local icons=require "game.ui.common.icons"
 local rail=require "game.ui.track_select.rail"
 local skin=require "game.ui.common.setup.skin"
-local T=require "game.ui.common.setup.tokens"
+local T=require("game.ui.common.setup.tokens").neutral
 local L=require "game.ui.track_select.layout"
 local soundtrack=require "game.content.audio.music"
 local M={}
 function M.build(self,m)
     local row,track=m.row,m.row.track
-    skin.header(self,string.format("02 / SELECT TRACK   -   TRACK %02d OF %02d",m.index,#m.tracks),string.upper(track.name))
+    skin.header(self,string.format("SELECT TRACK   /   %02d OF %02d",m.index,#m.tracks),string.upper(track.name))
     local master=soundtrack.masters[track.music_id]
-    skin.display(self,L.col,541,string.upper(master and master.subgenre or m.world.config.name),23,T.orange,445)
+    skin.display(self,L.col,541,string.upper(master and master.subgenre or m.world.config.name),23,self.ui_theme.accent_text,445)
     skin.text(self,L.col,513,require("game.core.race.difficulty").get(require("game.app.state").settings.difficulty).lap_count.." LAPS",20,T.white)
     skin.panel(self,L.col,382,L.panel_w,212)
     local x=L.col+22
-    skin.display(self,x,465,"TRACK INTENSITY",18,T.cyan)
-    self.meter=widgets.meter(self,x,408,track.difficulty,5,row.locked and T.muted or T.orange)
-    skin.display(self,x+184,425,track.difficulty.." / 5",29,T.white)
-    view.box(self,L.col+L.panel_w/2,394,L.panel_w-44,1,{.14,.24,.45,.65})
+    skin.display(self,x,469,"COURSE INTENSITY",18,T.cyan)
+    skin.text(self,x,446,"Corners, jumps and hazards",16,T.pale)
+    self.meter=widgets.meter(self,x,395,track.difficulty,5,row.locked and T.muted or T.orange)
+    skin.display(self,x+184,415,track.difficulty.." / 5",29,T.white)
+    view.box(self,L.col+L.panel_w/2,384,L.panel_w-44,1,{.14,.24,.45,.65})
     for i,line in ipairs(widgets.wrap(track.description,38)) do
-        skin.text(self,x,372-(i-1)*22,line,18,T.pale)
+        skin.text(self,x,361-(i-1)*22,line,18,T.pale)
     end
     skin.panel(self,L.col,238,L.panel_w,82)
     if row.locked then icons.lock(self,L.col+44,238,42,T.muted)
@@ -30,7 +31,7 @@ function M.build(self,m)
     skin.display(self,L.col+84,259,row.label,23,c)
     local lines=row.locked and widgets.wrap(row.detail,36) or {row.detail,row.next_step}
     for i,line in ipairs(lines) do if i<=2 then
-        skin.text(self,L.col+84,236-(i-1)*20,line,15,i==1 and T.white or T.muted,L.panel_w-103)
+        skin.text(self,L.col+84,236-(i-1)*20,line,17,i==1 and T.white or T.muted,L.panel_w-103)
     end end
     skin.button(self,L.col,167,L.panel_w,row.locked and "LOCKED" or "RACE SETUP","start_race",{primary=not row.locked,disabled=row.locked})
     skin.button(self,L.col,105,L.panel_w,"CHANGE WORLD","change_world")
@@ -38,6 +39,11 @@ end
 function M.build_card(self,m)
     local c,row=L.card,m.row
     self.card=skin.card(self,c,row.track.texture)
+    -- Broadcast caption keeps course identity on the photograph while the left column owns controls.
+    local P=require "game.ui.championship.presentation"
+    P.shade(self,c.x,c.y-c.h/2+53,c.w,108,true)
+    skin.text(self,c.x-c.w/2+22,c.y-c.h/2+68,"QUICK RACE / TRACK "..string.format("%02d",m.index),13,T.cyan)
+    skin.display(self,c.x-c.w/2+20,c.y-c.h/2+33,string.upper(row.track.name),32,T.white,c.w-155)
     if row.locked then
         widgets.dim_card(self,self.card,{.55,.60,.72},.58)
         icons.lock(self,c.x,c.y+25,85,T.pale)

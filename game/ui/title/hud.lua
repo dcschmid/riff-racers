@@ -1,7 +1,8 @@
 -- Angled chrome using native boxes and the existing distance-field fonts.
 local view=require "game.ui.common.view"
 local glow=require "game.ui.common.glow"
-local M={cyan={.04,.85,1},pink={1,.06,.65},orange={1,.48,.08},pale={.84,.89,1}}
+local palette=require("game.ui.common.tokens").brand
+local M={cyan=palette.cyan,pink=palette.pink,orange=palette.orange,pale=palette.pale}
 function M.place(n,x,y) gui.set_position(n,vmath.vector3(x-640,y-360,0)) end
 function M.tint(n,c,a) gui.set_color(n,vmath.vector4(c[1],c[2],c[3],a)) end
 local function line(self,x1,y1,x2,y2,c,w)

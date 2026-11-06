@@ -1,12 +1,19 @@
 -- Reversible preference resets and deliberate binding swaps. Progress is never touched.
 local view=require "game.ui.common.view"
 local skin=require "game.ui.common.setup.skin"
-local words=require "game.ui.common.widgets"
+local words=require "game.ui.credits.wrap"
+local copy=require "game.ui.settings.dialog_copy"
 local schema=require "game.core.preferences.schema"
 local bindings=require "game.core.preferences.bindings"
 local state=require "game.app.state"
-local T=require "game.ui.common.setup.tokens"
+local T=require("game.ui.common.setup.tokens").neutral
 local M={}
+local HELP={keyboard={{"ARROWS","CHOOSE"},{"ENTER","CONFIRM"},{"ESC","CANCEL"}},
+ gamepad={{"D-PAD / STICK","CHOOSE"},{"A","CONFIRM"},{"B","CANCEL"}},
+ both={{"ARROWS / D-PAD","CHOOSE"},{"ENTER / A","CONFIRM"},{"ESC / B","CANCEL"}}}
+local CAPTURE={keyboard={{"KEY","ASSIGN INPUT"},{"ESC","CANCEL"}},
+ gamepad={{"BUTTON","ASSIGN INPUT"},{"START","CANCEL"}},both={{"KEY / BUTTON","ASSIGN INPUT"},{"ESC / START","CANCEL"}}}
+function M.help(self) return self.carry.dialog and (self.carry.dialog.kind=="capture" and CAPTURE or HELP) end
 function M.open(self,kind,o)
  self.carry.dialog={kind=kind,options=o or {}};state.revision=state.revision+1
 end
@@ -15,18 +22,22 @@ function M.close(self)
 end
 function M.build(self)
  local d=self.carry.dialog;if not d then return end
- self.into=nil;view.box(self,640,360,self.f.vw+4,self.f.vh+4,{.005,.008,.025,.85})
- skin.panel(self,340,361,600,242)
- local capture=d.kind=="capture"
- local display=d.kind=="display"
- local title=capture and "CHOOSE A NEW INPUT" or d.kind=="swap" and "SWAP THESE BINDINGS?" or display and "RESTART TO SWITCH?" or "RESTORE DEFAULTS?"
- skin.display(self,370,435,title,27,T.white,540)
- local text=capture and "Press a key or controller button. Escape or controller Start cancels. Menu, pause and restart inputs stay reserved." or d.kind=="swap" and (d.options.label.." is already assigned to "..bindings.labels[d.options.conflict]..". Swap it with the previous binding?") or display and ("Riff Racers restarts once to switch to "..d.options.mode..". Your settings and progress are saved. Choose LATER to keep playing; the choice applies on the next launch.") or "Only these preferences will be reset. Fans, records, unlocks, cosmetics and race progress stay unchanged."
- for i,line in ipairs(words.wrap(text,63)) do skin.text(self,370,393-(i-1)*23,line,18,T.pale,540) end
+ self.into=nil;self.modal_veil=view.box(self,640,360,self.f.vw+4,self.f.vh+4,{.005,.008,.025,.85})
+ skin.panel(self,300,367,680,306)
+ local c=copy.get(d.kind,d.options,state.settings_binding)
+ skin.display(self,324,481,c.title,32,T.white,632)
+ local lines=words.lines(c.body,20,632,self.measure)
+ for i,line in ipairs(lines) do skin.text(self,324,435-(i-1)*24,line,20,T.pale) end
  self.modal_start=#self.buttons+1
- if not capture then skin.button(self,370,279,260,display and "RESTART NOW" or "RESTORE / CONFIRM","dialog_yes",{h=42,size=19,row=true,nudge=false}) end
- skin.button(self,capture and 510 or 650,279,260,capture and "CANCEL" or display and "LATER" or "KEEP MY SETTINGS","dialog_no",{h=42,size=19,row=true,nudge=false})
- self.focus=#self.buttons
+ skin.button(self,c.capture and 488 or 324,260,304,c.no,"dialog_no",{h=56,size=22,primary=true})
+ if not c.capture then skin.button(self,652,260,304,c.yes,"dialog_yes",{h=56,size=22,danger=c.danger}) end
+ self.focus=self.modal_start
+ if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+  print("SHELL_SETTINGS_DIALOG "..d.kind.." default=dialog_no lines="..#lines)
+ end
+end
+function M.layout(self)
+ if self.modal_veil then gui.set_size(self.modal_veil,vmath.vector3(self.f.vw+4,self.f.vh+4,0)) end
 end
 function M.accept(self)
  local d=self.carry.dialog;local o=d.options

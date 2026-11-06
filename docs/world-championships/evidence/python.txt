@@ -1,0 +1,10 @@
+....................................................................................................../usr/lib64/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 422: 'Unprocessable Content'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.........................MUSIC CONTRACT PASS async loading, stale requests, menu restoration, dwell, voice bounds, pause, GO, slow fallback and results
+......................................NATIVE ANIMATION PASS: scheduling, music, pause/resume, full range, stale callback
+.FX BUDGET PASS: 80 flame sources, at most 26 effects, the nearest first, dying effects counted, no idle hazard embers
+................................................................................
+----------------------------------------------------------------------
+Ran 246 tests in 175.113s
+
+OK

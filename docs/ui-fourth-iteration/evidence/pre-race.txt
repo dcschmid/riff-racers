@@ -1,0 +1,20 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 18:16:52 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-04 18:16:55 INFO    Engine build took 0.603000 s 
+ 95% Building engine
+ 95% Building
+2026-11-04 18:16:58 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 18:16:58 INFO    Build tasks 
+2026-11-04 18:16:58 INFO    Build tasks took 0.430000 s 
+100% Building
+PRE-RACE PASS 1280x720 keyboard : all tiers, held confirm, adjustments, return flow and persistence
+PRE-RACE PASS 1280x720 gamepad : all tiers, held confirm, adjustments, return flow and persistence

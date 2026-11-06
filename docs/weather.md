@@ -1,5 +1,9 @@
 # Weather, wet racing and snow (Dynamic Weather 2.0)
 
+Dynamic Weather 3.0 extends this same manager with a separate seeded atmosphere
+layer, distance/height fog, local banks, wind and reduced-fog accessibility.
+See [weather-3.0.md](weather-3.0.md) for its architecture, profiles and evidence.
+
 Dynamic weather for every race: a seeded **timeline** (chosen per race from the track's climate) drives continuous **sky**, **road wetness / snow**, **puddles**, a **GPU rain and snow volume**, **wheel spray and splashes for all twelve karts**, **tyre marks** on the road and a shared **gameplay response** (grip, slide, braking). The sky leads and the road follows: clouds build, the first drops come, the asphalt darkens and shines, and only then does the grip go. The same road is under every kart; the AI answers it with its own temperament, never with a bonus.
 
 Design goal: two races on one track can develop differently, without being unfair or chaotic. **Weather is variation, not an obligation**: a fully clear race stays possible and common, and no difficulty makes bad weather more likely.

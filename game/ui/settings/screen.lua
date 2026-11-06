@@ -11,7 +11,9 @@ local sections=require "game.ui.settings.sections"
 local widgets=require "game.ui.settings.widgets"
 local detail=require "game.ui.settings.detail"
 local dialogs=require "game.ui.settings.dialogs"
-local T=require "game.ui.common.setup.tokens"
+local T=require("game.ui.common.setup.tokens").neutral
+local status=require "game.ui.common.status"
+local store=require "game.core.progression.profile"
 local M={}
 local HELP={keyboard={{"ARROWS","MOVE / ADJUST"},{"ENTER","SELECT"},{"ESC","BACK"},{"TAB","CATEGORY"}},
  gamepad={{"D-PAD / STICK","MOVE / ADJUST"},{"A","SELECT"},{"B","BACK"},{"LB / RB","CATEGORY"}},
@@ -23,28 +25,31 @@ function M.enter(self)
  if old and self.carry~=old then self.carry={category=old.category,tab=old.tab,row=old.row,first=old.first} end
  local c=self.carry;c.category=c.category or 1;c.tab=c.tab or 1;c.first=c.first or 1;c.row=c.row or 1
  state.settings_ui=c
- flow.begin(self,{identity="settings",paused=state.pause_ui})
+ flow.begin(self,{identity="settings",paused=state.pause_ui,core=true})
  self.settings_skin=true
  gui.set_color(self.atmosphere.base,vmath.vector4(.012,.017,.045,state.pause_ui and .84 or .62))
  skin.header(self,"YOUR MIX","SETTINGS")
- self.status=skin.text(self,1006,671,"SAVED AUTOMATICALLY",14,T.cyan,220)
- skin.text(self,1006,648,"Changes apply instantly",14,T.pale,220)
+ self.status=skin.text(self,850,671,"",18,T.cyan,378)
+ self.status_detail=skin.text(self,850,648,"",18,T.pale,378)
  sections.rail(self)
- self.definitions=model.rows(category(self),c.tab,runtime.available,state.pause_ui,state.launch and state.launch.locked)
+ self.definitions=model.rows(category(self),c.tab,runtime.available,state.pause_ui,state.pause_ui and state.launch and state.launch.locked)
  c.row=math.min(c.row,#self.definitions);c.first=model.window(c.first,c.row,#self.definitions)
  sections.options(self)
  for _,w in ipairs(self.rows) do w.button.definition=w.definition end
  self.into=self.ui;detail.build(self)
- skin.button(self,1043,607,185,"RESET ALL SETTINGS","reset_all",{h=30,size=14,pad=16,row=true,nudge=false})
- skin.button(self,52,99,224,"BACK","settings_exit",{h=48,size=25,pad=44,nudge=false})
+ if store.pending and not store.read_only then skin.button(self,650,650,180,"RETRY SAVE","retry_save",{h=40,size=18,pad=16}) end
+ skin.button(self,1043,607,185,"RESET ALL","reset_all",{h=44,size=18,pad=16,row=true,nudge=false})
+ skin.button(self,52,99,224,"BACK","settings_exit",{h=56,size=24,pad=24,nudge=false})
  self.focus=c.zone=="categories" and c.category or c.zone=="tabs" and self.tabs[c.tab] or self.row_start+c.row-c.first
  if c.zone=="command" then for i,b in ipairs(self.buttons) do if b.command==c.command_focus then self.focus=i end end end
  dialogs.build(self)
- flow.finish(self,HELP,nil,4);detail.update(self)
+ flow.finish(self,dialogs.help(self) or HELP,nil,4);detail.update(self)
  if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_SETTINGS "..category(self).." tab="..c.tab.." rows="..#self.definitions) end
 end
 function M.update(self,dt)
+ local rev=self.f.rev
  local command=flow.update(self,dt);if command then view.send(command,true) end
+ if rev~=self.f.rev then dialogs.layout(self) end
  for _,w in ipairs(self.rows) do widgets.update(w,dt) end
  detail.update(self)
  local pending=self.carry.switch
@@ -55,7 +60,14 @@ function M.update(self,dt)
  local k=pending and math.max(0,1-(self.time-pending.at)/.08) or math.min(1,(self.time-(self.carry.panel_at or self.enter_at))/.12)
  gui.set_color(self.panel,vmath.vector4(1,1,1,k));gui.set_position(self.panel,vmath.vector3((1-k)*12,0,0))
  local saved=self.carry.saved_at and self.time-self.carry.saved_at<1
- gui.set_text(self.status,state.error and "SAVING UNAVAILABLE" or saved and "SAVED" or "SAVED AUTOMATICALLY")
+ local title,body,tone=status.save(store,saved)
+ gui.set_text(self.status,title);gui.set_text(self.status_detail,body)
+ local c=tone=="warning" and require("game.ui.common.tokens").action.danger or T.cyan
+ gui.set_color(self.status,vmath.vector4(c[1],c[2],c[3],1))
+ if self.status_id~=title then
+  self.status_id=title
+  if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_SETTINGS_SAVE_STATE "..title:gsub(" ","_")) end
+ end
 end
 local function switch(self,to,zone)
   if to==self.carry.category then self.carry.zone=zone or "options";self.carry.row=self.carry.first;view.focus(self,self.row_start);return end
@@ -117,6 +129,13 @@ function M.action(self,name,action)
   return
  end
  if name=="page_next" or name=="page_prev" then switch(self,self.carry.category+(name=="page_next" and 1 or -1));return end
+ if name=="wheel_up" or name=="wheel_down" then
+  if action and action.x and not gui.pick_node(self.options_box,action.x,action.y) then return end
+  local target=self.carry.row+(name=="wheel_up" and -1 or 1)
+  if target<1 or target>#self.definitions then return end
+  if self.focus<self.row_start or self.focus>self.row_end then view.focus(self,self.row_start+self.carry.row-self.carry.first) end
+  move(self,name=="wheel_up" and -1 or 1);return
+ end
  if name=="up" or name=="down" then move(self,name=="up" and -1 or 1);return end
  if name=="back" then flow.leave(self,state.settings_return=="PAUSE" and "settings_back" or "main_menu",true);return end
  local command,why
@@ -135,6 +154,7 @@ function M.action(self,name,action)
  if name=="left" then view.focus(self,self.carry.category);self.carry.zone="categories";return end
  if name~="confirm" then return end
  if command=="settings_exit" then M.action(self,"back",{})
+ elseif command=="retry_save" then self.carry.saved_at=self.time;view.send("save_settings",true)
  elseif command=="reset_category" then dialogs.open(self,"category",{category=category(self)})
  elseif command=="reset_all" then dialogs.open(self,"all")
  elseif command and command:match("^preset:") then model.apply_preset(state.settings,category(self),tonumber(command:sub(8)));self.carry.saved_at=self.time;view.send("save_settings",true);audio.cue() end

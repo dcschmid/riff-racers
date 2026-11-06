@@ -8,6 +8,8 @@ uniform fs_uniforms {
     mediump vec4 wx_tint_snow;    // rgb colour of snow powder
 };
 out vec4 out_fragColor;
+in highp vec3 atm_world;
+#include "/game/render/atmosphere.glsl"
 void main() {
     vec2 q = var_uv * 2.0 - 1.0;
     float r = length(q);
@@ -20,5 +22,6 @@ void main() {
     float shape = mix(mist, drop, var_a.y);
     vec3 col = mix(wx_tint.rgb, wx_tint_snow.rgb, snow);
     float a = shape * var_a.x * wx_tint.w;
-    out_fragColor = vec4(col * a, a);
+    if (!(a>.001)) discard;
+    out_fragColor = vec4(mix(col,atm_color.rgb,atm_amount(atm_world)*.65) * a, a);
 }

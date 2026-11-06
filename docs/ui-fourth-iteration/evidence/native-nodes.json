@@ -1,0 +1,47 @@
+{
+  "DIFFICULTY": {
+    "min": 110,
+    "max": 110,
+    "samples": 12
+  },
+  "HELP": {
+    "min": 149,
+    "max": 149,
+    "samples": 12
+  },
+  "MAIN_MENU": {
+    "min": 86,
+    "max": 86,
+    "samples": 12
+  },
+  "PAUSE": {
+    "min": 77,
+    "max": 77,
+    "samples": 36
+  },
+  "RACE_INTRO": {
+    "min": 15,
+    "max": 15,
+    "samples": 12
+  },
+  "RACE_LOADING": {
+    "min": 19,
+    "max": 19,
+    "samples": 12
+  },
+  "RESULTS": {
+    "min": 166,
+    "max": 166,
+    "samples": 12
+  },
+  "SETTINGS": {
+    "min": 271,
+    "max": 271,
+    "samples": 12
+  },
+  "TRACK_SELECT": {
+    "min": 138,
+    "max": 152,
+    "samples": 24
+  }
+}

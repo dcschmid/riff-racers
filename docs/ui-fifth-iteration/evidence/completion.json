@@ -1,0 +1,26 @@
+{
+  "completed_at_utc": "2026-11-04T20:25:58.635217+00:00",
+  "defold": "1.14.0",
+  "validate_exit_code": 0,
+  "lua_sources": 342,
+  "python_tests": 244,
+  "feedback_assertions": 51,
+  "theme_assertions": 438,
+  "hud_ui_assertions": 943,
+  "native_formats": [
+    "1280x720",
+    "2560x1080",
+    "1024x768"
+  ],
+  "native_all_pass": true,
+  "audio_contract": {
+    "sample_rate": 44100,
+    "enabled_rms": 0.015436330918578359,
+    "muted_rms": 0.0
+  },
+  "production_source_files_frozen": 13,
+  "protected_files_unchanged": 159,
+  "semgrep_rules": 151,
+  "semgrep_findings": 0,
+  "report_sha256": "61c0fba437334b54be9938df6e71755a856ec12a99370dd750beff057e108050"
+}

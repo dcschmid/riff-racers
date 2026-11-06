@@ -8,7 +8,6 @@
 local callouts=require "game.ui.hud.callouts"
 local triggers=require "game.ui.hud.triggers"
 local present=require "game.ui.hud.present"
-local tokens=require "game.ui.hud.tokens"
 local events=require "game.core.audio.events"
 local campaign=require "game.core.progression.campaign"
 local M={cfg=triggers.cfg}
@@ -22,7 +21,8 @@ function M.reset(m,s,ctx)
     m.session,m.id,m.clock=s,id,0
     m.q,m.v=callouts.new(),present.new()
     m.fade={t0=0,dur=.35,stagger=.08}
-    m.accent=tokens.accent(s.world and s.world.environment)
+    m.theme=require("game.ui.common.theme").resolve(s.world,s.world and s.world.environment,ctx.theme_definitions)
+    m.accent=m.theme.accent
     -- Personal best at race start: results commit can land in the same frame as the finish, so it is
     -- snapshotted here (same `.overall` record the results flow compares against).
     local record=ctx.records and ctx.records[ctx.track_id or s.track.id]

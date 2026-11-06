@@ -2,8 +2,7 @@
 """Race Setup screenshots and interaction checks at one window size:
 ./tools/defold setup-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases difficulty,assists,settings,rebuild]
 
-difficulty: all five tiers previewed with focus, a committed tier that differs from the focused one, action-row focus
-            (Left/Right inside the row) and a commit that survives a trip through Driving Assists.
+difficulty: all five tiers select immediately, Start is one Down away, and selection/focus survive Driving Assists.
 assists:    both toggles flip ON/OFF visually and in the profile, Left/Right on BACK never leaves the screen, Back returns.
 settings:   Driving Assists opened from Settings keeps its own kicker/colour and returns to Settings.
 Each case also asserts the SHELL_NODES budget. Output: build/evidence/setup/<size>/."""
@@ -41,24 +40,23 @@ def to_difficulty(wait,key):
 
 def difficulty(run,wait,shot,key):
     to_difficulty(wait,key)
-    shot('default')                                   # Headliner focused and committed, RECOMMENDED visible
-    key('Up');wait('SHELL_FOCUS DIFFICULTY 2');shot('preview-opening-act')   # focused != committed: hint line
-    key('Up');wait('SHELL_FOCUS DIFFICULTY 1');shot('preview-warm-up')
-    for _ in range(4):key('Down')
-    wait('SHELL_FOCUS DIFFICULTY 5');shot('preview-legendary-set')
-    key('Return');wait('SHELL_DIFFICULTY legendary_set');shot('committed-legendary-set')
-    key('Down');wait('SHELL_FOCUS DIFFICULTY 6');shot('focus-start-race')      # panel keeps showing the committed tier
-    key('Right');wait('SHELL_FOCUS DIFFICULTY 7');shot('focus-driving-assists')
-    key('Right');wait('SHELL_FOCUS DIFFICULTY 8');key('Right');shot('focus-back')  # Right at the row's end is a no-op
-    key('Left');wait('SHELL_FOCUS DIFFICULTY 7')
+    shot('default')
+    key('Left');wait('SHELL_DIFFICULTY opening_act');shot('selected-opening-act')
+    key('Left');wait('SHELL_DIFFICULTY warm_up');shot('selected-warm-up')
+    for tier in ('opening_act','headliner','encore','legendary_set'):
+        key('Right');wait('SHELL_DIFFICULTY '+tier)
+    shot('selected-legendary-set')
+    key('Down');wait('SHELL_FOCUS DIFFICULTY 6');shot('focus-start-race')
+    key('Left');wait('SHELL_FOCUS DIFFICULTY 7');shot('focus-driving-assists')
+    key('Left');wait('SHELL_FOCUS DIFFICULTY 8');key('Left');shot('focus-back')
+    key('Right');wait('SHELL_FOCUS DIFFICULTY 7')
     key('Return');wait('SHELL_STATE ASSISTS');shot('assists-from-setup')
-    key('Escape');wait('SHELL_STATE DIFFICULTY');shot('after-assists')
-    text=run.log.read_text()
-    assert 'SHELL_DIFFICULTY legendary_set' in text and 'SHELL_STATE RACE_LOADING' not in text,'setup must not start a race'
+    key('Escape');wait('SHELL_STATE DIFFICULTY');wait('SHELL_FOCUS DIFFICULTY 7');shot('after-assists')
+    assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text(),'selection and assists must not start a race'
 
 def assists(run,wait,shot,key):
     to_difficulty(wait,key)
-    for _ in range(4):key('Down')
+    key('Down');key('Left')
     wait('SHELL_FOCUS DIFFICULTY 7');key('Return');wait('SHELL_STATE ASSISTS');shot('default')
     key('Return');wait('SHELL_ASSIST auto_recovery=false');shot('recovery-off')
     key('Down');wait('SHELL_FOCUS ASSISTS 2');key('Right');wait('SHELL_ASSIST track_guidance=false');shot('both-off')
@@ -71,7 +69,7 @@ def assists(run,wait,shot,key):
 
 def settings(run,wait,shot,key):
     key('Escape');wait('SHELL_STATE MAIN_MENU')      # the boot stage is the world card: Escape leaves for the main menu
-    for _ in range(2):key('Down')
+    menu_probe.main_focus(run,'settings',key)
     key('Return');wait('SHELL_STATE SETTINGS')
     for category in ('controls','graphics','gameplay'):
         key('Tab');wait('SHELL_SETTINGS '+category);time.sleep(.3)
@@ -81,7 +79,7 @@ def settings(run,wait,shot,key):
 def rebuild(run,wait,shot,key):
     """A failed save flips state.error, which rebuilds the screen: focus must survive and the error must show."""
     to_difficulty(wait,key)
-    for _ in range(4):key('Down')
+    key('Down');key('Left')
     wait('SHELL_FOCUS DIFFICULTY 7');key('Return');wait('SHELL_STATE ASSISTS')
     save=Path(next(l for l in run.log.read_text().splitlines() if 'SHELL_SAVE_PATH ' in l).split('SHELL_SAVE_PATH ',1)[1])
     for victim in (save,Path(str(save)+'.backup')):victim.unlink(missing_ok=True)

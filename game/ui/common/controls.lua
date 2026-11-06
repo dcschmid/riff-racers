@@ -43,7 +43,7 @@ end
 function M.toggle(self,cx,cy,w,h,on,opts)
     opts=opts or {}
     local t={cx=cx,cy=cy,w=w,h=h,k=on and 1 or 0,on=on and true or false,on_color=opts.on_color or self.accent,
-        round=opts.round,tau=opts.tau or .06}
+        round=opts.round,tau=opts.tau or .06,label_on=opts.label_on,label_off=opts.label_off,knob_on=opts.knob_on or M.OFF.knob_on}
     if opts.round then
         glow.ensure()
         t.halo=glow.node(self,"glow",cx,cy,w+36,h+32,{t.on_color[1],t.on_color[2],t.on_color[3],.12},true)
@@ -69,10 +69,10 @@ function M.toggle_set(t,on,dt)
         gui.set_color(t.halo,vmath.vector4(t.on_color[1],t.on_color[2],t.on_color[3],.08+.10*k))
     end
     gui.set_position(t.knob,vec(t.cx+(k-.5)*(t.w-t.h),t.cy))
-    gui.set_color(t.knob,mix(M.OFF.knob,M.OFF.knob_on,k))
+    gui.set_color(t.knob,mix(M.OFF.knob,t.knob_on,k))
     gui.set_text(t.label,t.on and "ON" or "OFF")
     gui.set_position(t.label,vec(t.cx+(1-2*k)*t.h/2,t.cy))
-    gui.set_color(t.label,t.round and mix(view.white,view.white,k) or mix(M.OFF.label,M.OFF.ink,k))
+    gui.set_color(t.label,t.label_on and mix(t.label_off or view.white,t.label_on,k) or t.round and mix(view.white,view.white,k) or mix(M.OFF.label,M.OFF.ink,k))
 end
 function M.toggle_hit(t,x,y)
     if gui.pick_node(t.track,x,y) or gui.pick_node(t.knob,x,y) then return true end

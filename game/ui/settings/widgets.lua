@@ -6,21 +6,23 @@ local motion=require "game.ui.common.motion"
 local schema=require "game.core.preferences.schema"
 local model=require "game.ui.settings.model"
 local state=require "game.app.state"
-local T=require "game.ui.common.setup.tokens"
+local T=require("game.ui.common.setup.tokens").neutral
+local core=require "game.ui.common.tokens"
 local M={}
 function M.row(self,d,y)
  self.carry.widget_motion=self.carry.widget_motion or {}
  local cache=self.carry.widget_motion[d.id] or {};self.carry.widget_motion[d.id]=cache
  local w={definition=d,y=y,cache=cache}
- w.button=skin.button(self,296,y,532,d.label,d.id,{h=50,size=18,pad=20,dy=9,row=true,nudge=false,disabled=d.disabled})
+ w.button=skin.button(self,296,y,532,d.label,d.id,{h=50,size=20,pad=20,dy=10,row=true,nudge=false,disabled=d.disabled})
  controls.fit(w.button.label,245)
- skin.text(self,316,y-13,d.sub,14,T.pale,247)
+ skin.text(self,316,y-13,d.sub,18,T.pale,247)
  if d.type=="toggle" then
-  w.toggle=controls.toggle(self,776,y,66,25,schema.get(state.settings,d.id),{round=true,size=14,on_color=T.cyan})
+  w.toggle=controls.toggle(self,776,y,76,32,schema.get(state.settings,d.id),{round=true,size=18,on_color=T.cyan,
+   label_on=core.surface.base,label_off=core.text.primary,knob_on=core.surface.base})
   if cache.toggle then w.toggle.k=cache.toggle;controls.toggle_set(w.toggle,schema.get(state.settings,d.id),0) end
  else
-  w.value=controls.text_right(self,805,y,model.value(state.settings,d),d.type=="slider" and 22 or 17,T.white)
-  gui.set_outline(w.value,vmath.vector4(.01,.015,.04,.18));controls.fit(w.value,d.type=="slider" and 80 or 225)
+  w.value=controls.text_right(self,805,y,model.value(state.settings,d),d.type=="slider" and 22 or 20,T.white)
+  gui.set_outline(w.value,vmath.vector4(.01,.015,.04,.18));controls.fit(w.value,d.type=="slider" and 80 or 205)
   if d.type=="slider" then
    w.fill=cache.fill or (schema.get(state.settings,d.id)-d.min)/(d.max-d.min);w.bars={}
    for i=1,10 do w.bars[i]=view.box(self,594+11*(i-1),y-3,8,10+1.9*i,T.cyan) end
@@ -35,8 +37,8 @@ end
 function M.update(w,dt)
  local d=w.definition
  if w.toggle then controls.toggle_set(w.toggle,schema.get(state.settings,d.id),dt);w.cache.toggle=w.toggle.k else
-  gui.set_text(w.value,model.value(state.settings,d));local s=d.type=="slider" and 22/22 or 17/22
-  gui.set_scale(w.value,vmath.vector3(s,s,1));controls.fit(w.value,d.type=="slider" and 80 or 225)
+  gui.set_text(w.value,model.value(state.settings,d));local s=d.type=="slider" and 1 or 20/22
+  gui.set_scale(w.value,vmath.vector3(s,s,1));controls.fit(w.value,d.type=="slider" and 80 or 205)
  end
  if w.bars then
   local goal=(schema.get(state.settings,d.id)-d.min)/(d.max-d.min)

@@ -1,6 +1,6 @@
 -- WHAT'S NEXT page: the Fans total, the next-track card (or why the next track is still locked / that the final track is
--- cleared) and, on the right, every way out as a button stack (NEXT TRACK, RETRY, TRACK SELECT, MAIN MENU; built by
--- reveal.lua from model.buttons). The unlock itself was announced on the previous page, never here.
+-- cleared). The shared action row is built by reveal.lua on every detail page.
+-- The unlock banner belongs to Performance; this page reads the existing campaign report.
 local view=require "game.ui.common.view"
 local widgets=require "game.ui.common.widgets"
 local icons=require "game.ui.common.icons"

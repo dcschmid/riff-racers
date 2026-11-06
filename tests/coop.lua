@@ -84,8 +84,8 @@ for leg,track_id in ipairs(tour.tracks('metal_world_1')) do
     local result=complete.result(race,{race_id='tour_'..leg,track_id=track_id,world_id='metal',tour={run_id=run.run_id,leg=leg}},p)
     check(complete.commit(result,p) and not complete.commit(result,p),'tour leg rewards once')
     p=profile.sanitize(p);run=p.coop_tours.active or p.coop_tours.completed.metal_world_1.headliner
-    check(#run.legs==leg and run.p1_points==15*leg,'tour resumes next shared track after restart')
-    check(run.championship.standings.PLAYER_1.points==15*leg,'championship standings persist between tour legs')
+    check(#run.legs==leg and run.p1_points==25*leg,'tour resumes next shared track after restart')
+    check(run.championship.standings.PLAYER_1.points==25*leg,'championship standings persist between tour legs')
 end
 check(run.completed and run.team_points>=60 and not p.coop_tours.active,'weaker second finishes still complete tour')
 local views={{},{}};layout.update(views,1280,721,true)

@@ -78,4 +78,34 @@ check(paused[1].id=='assists' and paused[#paused].disabled,"assists link remains
 local help=require('game.ui.controls.model').rows(saved)
 check(help[2].keyboard[1].cap=='S' and help[3].keyboard[1].cap=='W',"help reflects the actual remapped controls")
 runtime.use(old)
+-- UI explains timing without changing application/default ownership.
+check(model.effect(schema.by_id['graphics.display_mode'],false)=="RESTART TO APPLY" and model.effect(schema.by_id['graphics.display_mode'],true)=="APPLIES ON NEXT LAUNCH","display restart versus a paused race")
+check(model.effect(paused[1],true)=="APPLIES FROM YOUR NEXT RACE" and model.effect(paused[#paused],true)=="AVAILABLE AFTER THIS RACE","assist snapshots and disabled actions explain their timing")
+check(model.effect(paused[1],true,true)=="AFTER THIS TOUR" and model.effect(paused[1],false,true)=="CHOOSE IN RACE SETUP","an active tour keeps its snapshot and stale launch metadata does not lock the main menu")
+check(model.effect(schema.by_id['audio.master'])=="APPLIES NOW","normal values keep immediate application")
+local unknown={index=0,connected=true,unknown=true,name="Unmapped HID"}
+local mapped={index=4,connected=true,unknown=false,name="Actual controller"}
+local chosen,n=model.controller({unknown,mapped})
+check(chosen==mapped and n==1,"a mapped controller remains visible beside an earlier unknown HID")
+local second={index=2,connected=true}
+check(model.controller({unknown,mapped,second})==second,"diagnostics deterministically choose the lowest mapped index")
+check(model.controller({unknown})==unknown and model.controller({})==nil,"unmapped/no-controller states are truthful")
+local status=require "game.ui.common.status"
+local title,body,tone,retry=status.save({read_only=true,pending=true},true)
+check(title=="PROFILE PROTECTED" and tone=="warning" and not retry,"read-only profile protection takes precedence over a transient saved time")
+title,body,tone,retry=status.save({pending=true},true)
+check(title=="NOT SAVED" and retry,"pending writes remain visible after leaving and revisiting Settings")
+check(status.save({},true)=="SAVED" and status.save({})=="SAVES AUTOMATICALLY","successful and idle saves use the storage flags, not unrelated notices")
+check(status.device_error(nil)==nil and status.device_error("full device diagnostic"):find("UNMAPPED INPUT DEVICE",1,true),"device footer remains concise without concealing an unmapped input")
+local copy=require "game.ui.settings.dialog_copy"
+check(copy.get('all').yes=="RESET SETTINGS" and copy.get('all').body:find('difficulty',1,true),"all reset names the action and preserves difficulty/history/progress")
+check(copy.get('category',{category='audio'}).yes=="RESET AUDIO","category reset is explicit")
+check(copy.get('bindings',{kind='gamepad'}).title=="RESET CONTROLLER BINDINGS?","device reset is explicit")
+check(copy.get('swap',{label='S',conflict='brake',action='throttle'}).no=="KEEP BINDINGS","swap defaults to keeping the existing map")
+check(copy.get('display',{mode='WINDOWED'}).no=="LATER" and copy.get('capture',{}, {action='throttle'}).capture,"restart/capture preserve their safe exit")
+local navigation=require "game.ui.common.navigation"
+local nav=navigation.new();nav.settings=true
+check(navigation.event(nav,'wheel_down',{pressed=true})=='wheel_down' and navigation.event(nav,'wheel_up',{pressed=true})=='wheel_up',"Settings can reach hidden rows using a real mouse wheel")
+nav.settings=false
+check(navigation.event(nav,'wheel_down',{pressed=true})=='any',"wheel routing is opt-in and leaves other screens unchanged")
 print('SETTINGS MODEL PASS: '..count..' migration, reset, presets, remapping and analog-effect assertions')

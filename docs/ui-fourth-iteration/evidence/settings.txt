@@ -1,0 +1,20 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+ 33% Working
+ 33% Reading classes
+2026-11-04 18:21:11 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Building engine
+ 85% Reading tasks
+ 93% Reading tasks
+2026-11-04 18:21:13 INFO    Engine build took 0.559000 s 
+ 95% Reading tasks
+ 95% Building
+2026-11-04 18:21:16 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-04 18:21:16 INFO    Build tasks 
+2026-11-04 18:21:16 INFO    Build tasks took 0.421000 s 
+100% Building
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+SETTINGS PASS 1280x720 full nodes 271

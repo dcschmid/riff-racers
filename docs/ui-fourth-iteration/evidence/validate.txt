@@ -1,0 +1,126 @@
+GAMEPLAY PASS: 34 assertions; five AI drivers finish in 259.48s
+POLISH PASS: 31 Groove, Remix and shortcut assertions
+WORLD LIFE PASS: eight motion modes, music gating and valid content
+RACERS PASS: five unique starter entries, 132 free driver/kart combinations, unchanged baseline, bounded profiles
+ROSTER PASS: 1775 assertions: twelve official drivers, stable ids and slots, placeholders, unique fields, AI control and save fallbacks
+FEATURES PASS: 38 respawn, gimmick, landing, Groove and AI-route assertions
+LAP BUDGET PASS: 12 checks; novice 86.4 normal 78.6 expert 68.2; safe AI 86.4 aggressive AI 72.0; Amp Cut -2.25 Backstage Cut -2.65
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+FOUNDATION PASS: 115 scoring, farming, grids, results, migration and persistence assertions
+COMPETITIVE AI PASS: 160 format, deterministic grid, traffic, pass, defense and record assertions
+FINAL POLISH PASS: 286 format, profile and occupied-space assertions
+RACE POLISH PASS: 233 pairing, launch, shortcut, scenery, severity, final-lap and pack-pace assertions
+AI RANDOM PASS: 24107 SplitMix64 stream, independence, identity-keying and reproducibility assertions
+AI CALIBRATION PASS: 391 drift opportunity, execution, temperament, launch-fault and no-special-casing assertions
+RIVALRY PASS: 139 blame, incident consolidation, grudge memory, decay, symmetry and difficulty assertions
+REVENGE PASS: 541 style, priority, hazard-limit and hazard-wait assertions
+HUMAN BENCHMARK PASS: 19 recorder, single-line and dev-flag assertions
+AUTOMATION BRIDGE PASS: 152 registration, read-only, JSON, size, event-once, no-effect and no-eval assertions
+AUDIO CONTRACT PASS lifecycle, voice limits, pause, contacts, engine smoothing, two human engines and shared soundtrack hooks
+ELEVATION PASS: 19 spawn, surface, slope-following, fall-recovery and route-ramp assertions
+HAZARDS PASS: 1450 phase, footprint, collision and AI-dodge assertions
+ZONES PASS: 24 frost, pad, belt, wall-penalty, drop, overlay and AI-trait assertions
+  iron_chorus pace: novice 86.4 normal 78.6 expert 68.2
+  razorline_riot pace: novice 85.5 normal 78.2 expert 72.2
+  cathedral_of_ash pace: novice 109.9 normal 100.6 expert 92.0
+  machine_reign pace: novice 105.3 normal 99.2 expert 92.3
+  frostfire_run pace: novice 108.5 normal 102.3 expert 94.4
+TRACKS PASS: 2163 registry-wide gate, grid, AI field, route, recovery and pace assertions over 5 tracks
+RAZORLINE CUT PASS: 71 route structure, jump, speed, angle, credit and AI assertions
+RAZORLINE CIRCUIT PASS: 976 section, hazard, budget, barrier-line and recovery assertions
+RAZORLINE PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+RAZORLINE EXPLOIT PASS: 37 gate-level finish, span, oscillation, order and finished-race assertions
+CATHEDRAL CIRCUIT PASS: 1278 sections, levels, Cloister Cut, twin-ramp jumps, recoveries and bot lap assertions; flying lap 98.1 s
+CATHEDRAL GALLERY PASS: 72 route structure, jump, speed, angle, credit and AI assertions
+CATHEDRAL PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+CATHEDRAL EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+THUNDERFORGE PASS: 920 sections, levels, Furnace Cut, Maintenance Tunnel, hammer jump, recoveries and bot lap assertions; flying lap 100.3 s
+THUNDERFORGE BRIDGE PASS: 70 route structure, jump, speed, angle, credit and AI assertions
+THUNDERFORGE PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+THUNDERFORGE EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+FROSTFIRE PASS: 217 sections, levels, High Road, Glacier Cut, Valhalla kickers, recoveries and bot lap assertions; flying lap 103.7 s
+FROSTFIRE LEAP PASS: 73 route structure, jump, speed, angle, credit and AI assertions
+FROSTFIRE RUN PIT PASS: 78 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+FROSTFIRE RUN EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+FROSTFIRE WORLD PASS: 659 forks, hazards, route abuse and steel architecture assertions; flying lap 103.7 s, hazard hits 0
+IRON CHORUS PASS: 781 press, shortcut, guitar deck, overpass, jump and recovery assertions
+IRON CHORUS PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+IRON CHORUS PIT EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+OFFTRACK PASS: 14 watchdog assertions
+CO-OP PASS: 117 five-track/five-tier, results, persistence, tour and viewport assertions
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+CAMPAIGN PASS: 117 unlock, trophy, upgrade, content-change, sanitize, persistence and commit assertions
+SAVE PROTECTED: migration backup failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration commit failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration v2 failed: ./tests/releases.lua:36: migration failure; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE ERROR: staged save rename failed: fixture error
+RELEASE CONTRACT PASS channel gates, sequential migrations, backup/failure/future/corrupt protection and staged web saves
+LAUNCHER BRIDGE PASS explicit distribution, session identity and startup readiness; no save writes
+DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing, drift, side hits, rival bumps, hand brake, graded results, result holds
+RACERS VIEW PASS: hero wheel, scaled kart, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart
+RACERS TYRES PASS: lock, smoke, release, hold of short pulses, hand brake, heat and glow, cooling, wet and off-road, reverse, dryness
+AUDIO TYRES PASS: squeal, chirp, sizzle, fade out, field in earshot, nearest only, stop, co-op
+GRAPHICS QUALITY PASS: 252 preset, adaptation and hysteresis assertions
+DISPLAY MODE PASS: 21 first launch, persistence and restart assertions
+LOOK PASS: 87 per-track look assertions
+WEATHER MODEL PASS: 674473 transition, wetness, drying, snow, grip, override and performance assertions
+WEATHER TIMELINE PASS: 139363 seed, profile, variation, fairness and transition assertions
+WEATHER GAMEPLAY PASS: 1568 dry-identity, drift, braking, traction and fairness assertions
+WEATHER ISOLATION PASS: 409 isolation assertions
+WEATHER AI PASS: 229 response, neutrality, fairness and full-field assertions
+WEATHER FX PASS: 8 emitter assertions
+WEATHER GPU PASS: 683 volume, spray, puddle, shelter and tyre-mark assertions
+WEATHER AUDIO PASS: 20 loop, splash and wind assertions
+WEATHER DRY IDENTITY PASS: 204 bit-identity assertions over four tracks
+WEATHER PUDDLE AI PASS: 193 decision, hold, chain, limit, neutrality and fairness assertions
+WEATHER SNOW KINDS PASS: 2821 packed snow, slush, thaw, grip-blend and planning assertions
+WEATHER HYDRO PASS: 24 aquaplaning, symmetry, determinism and event assertions
+WEATHER LOOK PASS: 10 shader-constant assertions
+WEATHER PERF (Lua, per frame, 12 karts, 2 minutes of heavy rain):
+  weather step                          2.46 us/frame   memory growth     0.1 KB over 7200 frames
+  kart multipliers x12                  1.90 us/frame   memory growth     4.5 KB over 7200 frames
+  AI weather terms x2 per frame         2.80 us/frame   memory growth    10.0 KB over 7200 frames
+  shader constants + puddles            1.36 us/frame   memory growth     0.5 KB over 7200 frames
+  puddles: fill, 12 karts, events      26.52 us/frame   memory growth     3.3 KB over 7200 frames
+  rain, snow, spray x12 (sample)       16.37 us/frame   memory growth     0.1 KB over 7200 frames
+  per view: constants                   5.01 us/frame   memory growth     0.6 KB over 7200 frames
+  tyre marks x24 wheels                41.53 us/frame   memory growth    21.7 KB over 7200 frames
+  TOTAL                                97.95 us/frame
+  one-off: driver response 1.8 us, timeline 194 us
+WEATHER PERF PASS: 11 cost and allocation assertions
+WEATHER PROGRESSION PASS: 27 lap record and lap-time challenge assertions
+WEATHER SCENARIOS PASS: 3601562 scenario x race-length assertions
+WEATHER DEBUG PASS: 58 override, lock, seed and overlay assertions
+SHELL CONTRACT PASS registries, preferences, ownership, analog threshold, repeat, disconnect, proxy cancellation
+DEVICE PASS: 33 assignment, analog, held inputs, hot-plug and navigation assertions
+SETUP MOTION PASS: safe areas, stable camera and premultiplied clipped surfaces
+UI_THEME 438 checks passed
+SELECT MODEL PASS: 51 lock state, copy, summary, developer switch, wrapping and probe-seed assertions
+SETUP MODEL PASS: 245 difficulty tiers, racers/Fans, preview/commit, assists, copy fit and progression-promise assertions
+RESULTS MODEL PASS: 329 trophy, upgrade, unlock-once, world complete, perfect set, persistence, stats, standings, timeline, audio and navigation assertions
+HUD UI PASS: 943 token, layout, callout and derivation assertions
+HUD MODEL PASS: 172 trigger, debounce, restart-safety and real-race assertions (65.1s of real races)
+PAUSE MODEL PASS: 69 assertions
+SETTINGS MODEL PASS: 62 migration, reset, presets, remapping and analog-effect assertions
+CONTROLS MODEL PASS: 100 assertions
+CREDITS UI PASS: 52 assertions, six sections and lazy reader
+LOBBY MODEL PASS: 70 lobby and mode-select assertions
+LOBBY ROUTER PASS: 45 lobby input assertions
+VALIDATION PASS: track, licenses, source hashes, 340 Lua files, world config and gameplay
+..................................................................................................../usr/lib64/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 422: 'Unprocessable Content'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.........................MUSIC CONTRACT PASS async loading, stale requests, menu restoration, dwell, voice bounds, pause, GO, slow fallback and results
+......................................NATIVE ANIMATION PASS: scheduling, music, pause/resume, full range, stale callback
+.FX BUDGET PASS: 80 flame sources, at most 26 effects, the nearest first, dying effects counted, no idle hazard embers
+................................................................................
+----------------------------------------------------------------------
+Ran 244 tests in 175.695s
+
+OK

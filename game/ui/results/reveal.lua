@@ -1,19 +1,18 @@
 -- Staged page runner of the solo results flow (state.result_page = results | performance | next). Each page has its own
--- reveal: one clock (carry.rt) drives everything; there are no tweens, timers or listeners, so a rebuild (controller change,
--- resize) or a skip leaves nothing running. Confirm / Back skip the reveal; buttons ignore input until it ends plus model.GUARD
--- seconds, so a mashed Confirm can never trigger an action. The clock, guard and cue ledger restart on every page; the dim-in of
--- the gameplay layer (carry.t) belongs to the whole flow and plays once.
+-- reveal: one clock (carry.rt) drives detail animations; there are no tweens, timers or listeners.
+-- Every page offers immediate exits after a short entry guard. Before it expires Confirm / Back can only skip.
+-- Page clocks reset, while the per-page cue ledger survives revisits; the gameplay dim-in plays once.
 local view=require "game.ui.common.view"
 local frame=require "game.ui.common.frame"
 local glow=require "game.ui.common.glow"
 local motion=require "game.ui.common.motion"
 local widgets=require "game.ui.common.widgets"
-local chrome=require "game.ui.common.chrome"
 local content=require "game.content.catalog"
 local state=require "game.app.state"
 local model=require "game.ui.results.model"
 local cues=require "game.ui.results.cues"
 local L=require "game.ui.results.layout"
+local core=require "game.ui.common.tokens"
 local hero=require "game.ui.results.hero"
 local panels=require "game.ui.results.panels"
 local field=require "game.ui.results.field"
@@ -30,14 +29,11 @@ local PAGE={
 function M.is_page(name) return PAGE[name]~=nil end
 -- Probe log (racing.menu_probe=1): lets engine tests wait for reveal milestones instead of sleeping.
 local function log(text) if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_REVEAL "..text) end end
-local function accent(world)
-    local env=world.config.environment.accent
-    return {math.max(.4,env[1]),math.max(.5,env[2]),math.max(.15,env[3]),1}
-end
 -- Three dots after the title: which of the pages is on screen.
 local function dots(self,x,page)
     local index=({results=1,performance=2,next=3})[page]
-    for i=1,#model.PAGES do
+    local count=state.result and state.result.championship and 2 or #model.PAGES
+    for i=1,count do
         local c=i==index and self.accent or {.3,.36,.5,1}
         view.box(self,x+(i-1)*20,672,i==index and 12 or 9,i==index and 12 or 9,c)
     end
@@ -45,24 +41,38 @@ end
 function M.enter(self)
     local r,page=state.result,state.result_page
     local m=model.build(r,{catalog=content,difficulty=require("game.core.race.difficulty"),profile=state.settings},page)
+    m.cues=cues.expand(m.cues)
     local world=content.world(r.world_id) or content.worlds[1]
     local c=self.carry;c.keep_clock=true
-    if c.page~=page then c.page,c.rt,c.done,c.guard,c.skipped,c.played=page,0,false,nil,nil,{} end
+    if c.page~=page then
+        c.cues_by_page=c.cues_by_page or {}
+        local revisited=c.cues_by_page[page]~=nil
+        c.page,c.rt,c.done,c.guard,c.skipped=page,revisited and m.timeline.total+SETTLE or 0,revisited,0,revisited
+        c.played=c.cues_by_page[page] or {};c.cues_by_page[page]=c.played
+    end
     if c.done then log("static") end
-    self.m,self.reveal,self.accent,self.f,self.page=m,true,accent(world),frame.get(),PAGE[page]
-    self.tint=world.menu_background or world.config.environment.sky
+    self.m,self.reveal,self.accent,self.f,self.page=m,true,core.action.primary,frame.get(),PAGE[page]
+    local track=content.track(r.track_id)
+    self.ui_theme=require("game.ui.common.theme").resolve(world,track and track.overlay and track.overlay.environment,self.theme_definitions)
+    self.tint=self.ui_theme.background
     glow.ensure()
     view.background(self,.97,self.tint,nil,true)
+    local notice=model.save_notice(r)
+    if notice then
+        view.text(self,L.left,704,notice,18,view.white)
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_RESULT_SAVE_PENDING") end
+    end
     local title=view.text(self,L.left,672,m.title,18,self.accent)
     dots(self,L.left+view.text_width(title)+22,page)
     if page~="results" then L.right(view.text(self,1210,672,m.kicker,16,view.muted)) end
     self.content=self.page.build(self,m)
     self.actions=view.group(self);self.into=self.actions
     for i,b in ipairs(m.buttons) do
-        local x,y,w=L.button_rect(page,i)
-        -- On the last page the way forward (NEXT TRACK / CONTINUE) wears the primary look; page 1 and 2 only have CONTINUE.
-        local primary=i==1 and (page~="next" or b.command=="next_track" or b.command=="results_world")
-        view.button(self,x,y,w,b.label,b.command,primary and {palette=chrome.primary(self.accent)} or nil)
+        local x,y,w=L.button_rect(page,i,#m.buttons)
+        local button=view.button(self,x,y,w,b.label,b.command,{h=48,size=18,pad=14,marker=false,nudge=false,contrast_label=i==1 and core.surface.base,
+            palette=i==1 and {box={core.action.primary,core.action.primary},label={core.surface.base,core.surface.base},bar=core.surface.base}
+                or {box={core.surface.panel,core.surface.raised},label={core.text.secondary,core.text.primary},bar=core.action.focus}})
+        if i==1 then gui.set_outline(button.label,vmath.vector4(0,0,0,0)) end
     end
     self.into=nil
     self.custom_footer,self.animated,self.no_pop=true,true,true
@@ -70,16 +80,13 @@ function M.enter(self)
     self.on_device=function(v) v.help.set(view.input_kind(v)) end
     self.help.set(view.input_kind(self));self.help.mode(widgets.SKIP)
     view.finish(self,self.device)
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        local commands={};for _,b in ipairs(m.buttons) do commands[#commands+1]=b.command end
+        print("SHELL_RESULT_ACTIONS "..table.concat(commands,"|"))
+    end
 end
 local function play_cues(self,c,e)
-    for _,cue in ipairs(self.m.cues) do
-        local key=c.page..":"..cue.name..":"..cue.t
-        if not c.played[key] and (c.done or e>=cue.t) then
-            c.played[key]=true
-            -- Skipping or revisiting a page never replays sounds for steps the player did not wait for.
-            if not c.skipped and not c.done then cues.play(cue.name) end
-        end
-    end
+    cues.step(self.m.cues,c.played,e,c.skipped or c.done,cues.emit,c.page..":")
 end
 function M.update(self,dt)
     local c,tl=self.carry,self.m.timeline
@@ -90,7 +97,7 @@ function M.update(self,dt)
     local e=c.rt
     play_cues(self,c,e)
     if not c.done and e>=tl.total then c.done=true;log("done skipped="..tostring(c.skipped==true)) end
-    if c.done then c.guard=(c.guard or 0)+dt end
+    c.guard=(c.guard or 0)+dt
     local ready=model.gate("confirm",c.done,c.guard)=="pass"
     if ready~=self.ready then
         self.ready=ready;self.help.mode(not ready and widgets.SKIP or nil)
@@ -101,8 +108,7 @@ function M.update(self,dt)
     gui.set_color(self.backdrop.back,vmath.vector4(t[1],t[2],t[3],.97*motion.seg(c.t,tl.dim[1],tl.dim[2],motion.outquad)))
     if not self.settled then
         self.page.update(self.content,self.m,e,tl)
-        local k=L.stage(e,tl.buttons,motion.outcubic)
-        gui.set_position(self.actions,vmath.vector3(0,(1-k)*-12,0));gui.set_color(self.actions,vmath.vector4(1,1,1,k))
+        -- Actions are visible immediately after classification; decorative detail reveals never delay them.
         -- The clock keeps running after the last stage so every reaction envelope fades out before drawing stops.
         self.settled=e>=tl.total+SETTLE
     end
@@ -121,9 +127,7 @@ function M.action(self,name,action)
     if name=="left" or name=="up" then view.focus(self,self.focus-1)
     elseif name=="right" or name=="down" then view.focus(self,self.focus+1)
     elseif name=="confirm" then
-        local command
-        if action.x then command=view.hit(self,action.x,action.y) else command=view.command(self) end
-        view.send(command)
-    elseif name=="back" then view.send("results_tracks") end
+        view.send(view.target(self,action))
+    elseif name=="back" then view.send(state.result.championship and "champ_standings" or "results_tracks") end
 end
 return M

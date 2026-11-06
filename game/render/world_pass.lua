@@ -2,6 +2,7 @@ local lighting=require "game.render.lighting"
 local weather_fx=require "game.render.weather_fx"
 local marks_pass=require "game.render.marks_pass"
 local tyre_smoke=require "game.render.tyre_smoke"
+local atmosphere=require "game.render.atmosphere"
 local M={}
 local sky_options={use_frustum=false};local world_options={use_frustum=true}
 function M.draw(self,pass)
@@ -13,6 +14,9 @@ function M.draw(self,pass)
     local view=camera.get_view(pass.camera);local constants=pass.constants
     constants.sky_inverse_view=vmath.inv(view)
     lighting.apply(pass,constants,constants.sky_inverse_view,pass.player_slot)
+    atmosphere.apply(self.atmosphere,constants,constants.cam_world)
+    atmosphere.apply(self.atmosphere,self.fx_constants,constants.cam_world)
+    atmosphere.apply(self.atmosphere,self.fx_smoke_constants,constants.cam_world)
     constants.toon_light=view*vmath.vector4(-0.4114766,0.8743878,0.2571729,0)
     constants.sky_inverse_projection=vmath.inv(camera.get_projection(pass.camera))
     render.draw(self.sky,pass.draw_options)
@@ -39,8 +43,10 @@ function M.draw(self,pass)
     local session=require("game.core.session").current
     local focus=session and session.karts and session.karts[pass.player_slot or 1]
     local rain,snow,sprayed,splashed=weather_fx.apply(self.weather_fx,buffers,constants,focus,session)
+    for _,buffer in pairs(buffers) do atmosphere.apply(self.atmosphere,buffer,constants.cam_world) end
     -- Tyre smoke of locked wheels (dry road): its own field and buffer, drawn after the wheel spray.
     buffers.smoke=buffers.smoke or render.constant_buffer()
+    atmosphere.apply(self.atmosphere,buffers.smoke,constants.cam_world)
     local smoked=tyre_smoke.apply(self.tyre_smoke,buffers.smoke,constants.cam_world,focus,session)
     if rain or snow or sprayed or splashed or smoked then
         render.set_camera(pass.camera,sky_options)        -- no frustum culling: the meshes are positioned by their vertex programs, their boxes sit at the origin

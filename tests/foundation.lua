@@ -11,7 +11,7 @@ local difficulty=require "game.core.race.difficulty"
 local count=0
 local function check(ok,message) count=count+1;assert(ok,message) end
 local p=profile.sanitize{version=1,music=.4,intro_seen=true}
-check(p.version==4 and p.music==.4 and p.intro_seen and p.fans==0,"v1 migration")
+check(p.version==5 and p.music==.4 and p.intro_seen and p.fans==0,"v1 migration")
 local corrupt=profile.sanitize{records={iron_chorus={overall=8,difficulties={headliner="bad"}}},challenges={iron_chorus=7},unlocks={title=42},fans=math.huge}
 check(corrupt.fans==0 and corrupt.records.iron_chorus.overall.best_total==nil and corrupt.challenges.iron_chorus==nil,"malformed nested save sanitized")
 check(p.difficulty=="headliner" and p.assists.auto_recovery,"defaults")
@@ -73,7 +73,7 @@ s.race.elapsed=190;events.emit(s.bus,"recovery",{driver_id=1})
 check(score.award(s,1,"drift")==0 and s.scoring[1].total==before,"finish freezes telemetry")
 local rows=standings.snapshot(s,true)
 check(#rows==12 and rows[2].status=="dnf" and rows[2].total_time==nil,"honest DNF table")
-check(rows[1].championship_points==15 and rows[2].championship_points==0,"finished-only championship points")
+check(rows[1].championship_points==25 and rows[2].championship_points==0,"finished-only championship points")
 check(standings.time(144.811)=="2:24.811","millisecond formatting")
 local launch={race_id="fixture_1",track_id="iron_chorus",world_id="metal",driver_id="mika_blaze",kart_id="riff_runner"}
 local result=complete.result(s,launch,p)
@@ -130,7 +130,7 @@ launch.race_id="fixture_2";local next_result=complete.result(s,launch,p)
 check(#next_result.challenges_completed==0,"one-time challenge reward")
 local champ=require("game.core.race.championship").new("future")
 check(require("game.core.race.championship").add(champ,result),"championship consumes result")
-check(champ.standings.entrant_1.points==15 and champ.standings.entrant_1.wins==1,"championship points separate")
+check(champ.standings.entrant_1.points==25 and champ.standings.entrant_1.wins==1,"championship points separate")
 check(not require("game.core.race.championship").add(champ,result),"championship idempotency")
 -- Already-completed easy challenges can qualify at higher difficulty without paying twice.
 local prestige=profile.sanitize({})

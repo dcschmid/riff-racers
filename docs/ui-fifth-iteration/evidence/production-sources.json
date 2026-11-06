@@ -1,0 +1,54 @@
+[
+  {
+    "path": "game/content/ui_themes.lua",
+    "sha256": "2bdcd603369af186f365f6b0b23e75f6e985bbb3b40b0378df78e555d57675f3"
+  },
+  {
+    "path": "game/ui/shell.gui_script",
+    "sha256": "eaa4a439914f2040e89204641b680022317b0ef2b9997f4725ca2198e710294f"
+  },
+  {
+    "path": "game/ui/theme_probe.lua",
+    "sha256": "03f864c1018a3d9ab63075784f6c9fa59ee52637e352f9b79d0ff4ef54f955f6"
+  },
+  {
+    "path": "game/ui/common/audio.lua",
+    "sha256": "35fc438cb9d6bd366c5d46122c48f44d0a60b3b516c13678fea6472c87d5f524"
+  },
+  {
+    "path": "game/ui/common/view.lua",
+    "sha256": "6d1e674854629d70664fbad885bf41b0fe4f6a5473d02a54079d689c8f3d0e74"
+  },
+  {
+    "path": "game/ui/common/theme.lua",
+    "sha256": "8a3aa521e3f1f409f40cd28c1b278aa66a9fb25806b6f34f6a1e98e686b575e6"
+  },
+  {
+    "path": "game/ui/common/feedback.lua",
+    "sha256": "1102f59d827998b50e70c018530ccb51c9ef1216fc1dc9d5f5d1c25dd19fa426"
+  },
+  {
+    "path": "game/ui/common/button_style.lua",
+    "sha256": "9bb0ef782b5f25660ef17a6980846cbadf2f2a8fc18c7ceae2b00bbf596eaeec"
+  },
+  {
+    "path": "game/ui/difficulty/cards.lua",
+    "sha256": "abc1618b8e808658c3b88534c38a7bbf641082330f5911f80e46c12d5ec8d253"
+  },
+  {
+    "path": "game/ui/difficulty/screen.lua",
+    "sha256": "0ab9eecf923d8c9fa3fed761f8de0d58e0f70fc418d02a922e9214a0486029fd"
+  },
+  {
+    "path": "game/ui/hud/hud.lua",
+    "sha256": "3fdbe515e640f4de3f9126c1aa741b69d85db0ce0774ddcf867e7b5958b51bdf"
+  },
+  {
+    "path": "game/ui/results/cues.lua",
+    "sha256": "95d8d9294869249a19026b210d376d8166e04846d98d6ea969171eff859ed6ea"
+  },
+  {
+    "path": "game/ui/results/reveal.lua",
+    "sha256": "a599d102255b35403e6411aa6892739f2309ee4248fd08b9d61d5261df6e1942"
+  }
+]

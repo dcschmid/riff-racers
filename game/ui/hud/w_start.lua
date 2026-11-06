@@ -18,10 +18,10 @@ function M.build(scene,g,groups)
     ui.tint(w.prompt,tokens.white);ui.tint(w.prompt_sub,tokens.muted)
     -- start card: world, track, grid and laps, centred at the top where nothing else happens before the race
     w.card=ui.group(scene,groups.TC,0,0)
-    w.kicker=ui.text(scene,w.card,0,-24,{scale=.72,pivot=gui.PIVOT_CENTER})
+    w.kicker=ui.text(scene,w.card,0,-24,{scale=18/22,pivot=gui.PIVOT_CENTER})
     w.track=ui.text(scene,w.card,0,-58,{font="display",scale=.8,pivot=gui.PIVOT_CENTER,maxw=420,shadow=true})
     w.rule=ui.box(scene,w.card,0,-84,120,3,{pivot=gui.PIVOT_CENTER})
-    w.grid=ui.text(scene,w.card,0,-104,{scale=.8,pivot=gui.PIVOT_CENTER})
+    w.grid=ui.text(scene,w.card,0,-104,{scale=18/22,pivot=gui.PIVOT_CENTER})
     ui.tint(w.track,tokens.white);ui.tint(w.grid,tokens.white)
     for _,item in ipairs({w.digit,w.go,w.prompt,w.prompt_sub}) do ui.show(item,false) end
     for i=1,3 do ui.show(w.lights[i],false) end

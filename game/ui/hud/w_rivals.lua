@@ -17,7 +17,7 @@ function M.build(scene,g)
     for _,key in ipairs({"ahead","behind"}) do
         local y=ROW_Y[key]
         w.rows[key]={mark=chevron(scene,g,y,key=="ahead"),
-            name=ui.text(scene,g,22,y,{scale=.7,maxw=124}),gap=ui.text(scene,g,176,y,{scale=.7,pivot=gui.PIVOT_E})}
+            name=ui.text(scene,g,22,y,{scale=18/22,maxw=130}),gap=ui.text(scene,g,220,y,{scale=18/22,pivot=gui.PIVOT_E})}
         w.last[key]={}
     end
     return w

@@ -1,0 +1,15 @@
+Semgrep review, Defold championship implementation
+
+151 Python rules; initial five files: no findings or parser errors.
+Expanded 18-file scan: one raw finding, no parser errors.
+
+Rule: python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
+Location: tools/validation/menu_probe.py, Run.__init__, subprocess.Popen.
+This pre-existing local QA harness intentionally accepts a caller-selected engine
+executable as CLI argument 1. Popen receives an argv list with shell=False (the
+Python default). No shell string is constructed. A caller invoking this local
+fixture already controls which engine they launch. This is intended CLI program
+selection, not a command-injection boundary. No production Lua/UI path invokes
+subprocesses or receives this argument. No suppression or rule change was added.
+Disposition: reviewed false positive / intended CLI behavior; no in-scope fix.
+This is a Python scan, not a claim of Lua security coverage.

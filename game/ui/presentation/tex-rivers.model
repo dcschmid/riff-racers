@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/tex-rivers.glb"
+skeleton: "/assets/processed/drivers/tex-rivers.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+animations: "/game/ui/presentation/tex-rivers.animationset"
+default_animation: "stand_idle"
