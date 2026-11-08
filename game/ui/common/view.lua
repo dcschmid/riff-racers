@@ -28,11 +28,15 @@ function M.box(self,x,y,w,h,c)
     local node=attach(self,gui.new_box_node(vmath.vector3(),vmath.vector3(w,h,0)),x,y)
     gui.set_color(node,color(c or M.ink));return node
 end
+-- Sizes are canvas units; anything below core.type.min is raised to it so no shell label is smaller than 18 px
+-- at the 1280-wide reference (Steam Deck). Decorative-only exceptions do not exist.
+local MIN_TEXT=require("game.ui.common.tokens").type.min
 function M.text(self,x,y,text,size,c,center)
     local node=attach(self,gui.new_text_node(vmath.vector3(),text),x,y)
-    gui.set_font(node,size and size>30 and "display" or "label")
-    local base=size and size>30 and 56 or 22
-    gui.set_scale(node,vmath.vector3((size or 22)/base,(size or 22)/base,1))
+    size=math.max(size or 22,MIN_TEXT)
+    gui.set_font(node,size>30 and "display" or "label")
+    local base=size>30 and 56 or 22
+    gui.set_scale(node,vmath.vector3(size/base,size/base,1))
     gui.set_pivot(node,center and gui.PIVOT_CENTER or gui.PIVOT_W)
     gui.set_color(node,color(c or M.white));gui.set_outline(node,vmath.vector4(.02,.025,.06,.65))
     return node
@@ -82,7 +86,7 @@ end
 function M.footer(self,device,extra)
     self.footer_extra=extra;self.footer=M.text(self,70,30,extra or prompt(device),18,M.muted)
     local error=require("game.app.state").controller_error
-    if error then M.text(self,70,52,require("game.ui.common.status").device_error(error),16,M.accent) end
+    if error then M.text(self,70,52,require("game.ui.common.status").device_error(error),18,M.accent) end
 end
 function M.device(self,device)
     self.device=device
@@ -125,7 +129,7 @@ function M.finish(self,device)
     M.focus(self,self.focus)
     if self.animated then for i,b in ipairs(self.buttons) do b.k=i==self.focus and 1 or 0 end;style(self) end
     if not self.custom_footer then M.footer(self,device) end
-    if not self.no_pop then
+    if not self.no_pop and not motion.reduced then
         gui.set_scale(self.root,vmath.vector3(.988,.988,1))
         gui.animate(self.root,"scale",vmath.vector3(1,1,1),gui.EASING_OUTCUBIC,.2)
     end

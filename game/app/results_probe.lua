@@ -51,7 +51,7 @@ function M.boot(self,flow)
     state.mode="solo"
     state.launch={world_id=r.world_id,track_id=r.track_id,driver_id=r.driver_id,kart_id=r.kart_id,mode="solo",race_id=r.race_id}
     complete.commit(r,state.settings,preferences.save)
-    state.result,state.result_page,state.results_final=r,"results",true
+    state.result,state.result_page,state.results_final=r,o.page or "results",true   -- page=podium opens the Quick Race finale directly
     local cp=r.campaign
     state.new_unlock=cp and cp.unlocked_id
     if cp then
@@ -59,6 +59,11 @@ function M.boot(self,flow)
             tostring(cp.trophy),tostring(cp.improved),tostring(cp.unlocked_id),tostring(cp.world_complete),tostring(cp.world_perfect)))
     end
     print("SHELL_CAMPAIGN_PROFILE_AFTER "..require("game.app.campaign_probe").describe(state.settings))
+    -- podium3d=1: open the real Quick Race finish (3D podium) instead of the GUI pages.
+    if o.podium3d=="1" then
+        state.podium=require("game.ui.championship.stage_data").race(r,r.driver_id);state.result_page="podium"
+        flow.showcase(self,"RESULTS");return
+    end
     flow.enter(self,"RESULTS")
 end
 return M

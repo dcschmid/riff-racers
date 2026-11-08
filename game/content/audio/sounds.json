@@ -1223,5 +1223,35 @@
     "loop": false,
     "priority": 58,
     "positional": false
+  },
+  "pit_wrench": {
+    "asset": "/assets/audio/processed/gameplay/pit_wrench.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 2,
+    "loop": false,
+    "priority": 70,
+    "positional": true
+  },
+  "pit_mount": {
+    "asset": "/assets/audio/processed/gameplay/pit_mount.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 2,
+    "loop": false,
+    "priority": 70,
+    "positional": true
   }
 }

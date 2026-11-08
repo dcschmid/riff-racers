@@ -156,6 +156,8 @@ co-op scaling, including 67% scene rendering with native-resolution HUD and
 strong-focus edges. The opt-in development settings probe emits state only when asked;
 it supplies no release UI or automatic debug output.
 
+**Reduced motion (2026-11-07):** `accessibility.reduced_motion` (REDUCED MOTION, off by default, last accessibility row) collapses every UI/HUD transition to an 80 ms fade, removes slides, springs, shakes and count-ups, freezes the title/menu ambience and the podium camera sweep. Gameplay, timing, audio and the information shown are unchanged. See [ui-design-system.md](ui-design-system.md).
+
 The November 4 UI uses native review sizes **1280×720, 1024×768, 1280×800, 1920×1080 and 2560×1080**.
 An open dialog was additionally resized through its verified X11 engine window to 980×650, then cancelled safely.
 Current pictures/provenance, node counts, final test results and limits are retained in the

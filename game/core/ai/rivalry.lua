@@ -23,6 +23,19 @@ function M.new(session)
         local t=session.ai_config and session.ai_config.personalities and session.ai_config.personalities[i]
         rv.traits[i]=type(t)=="table" and t or {}
     end
+    -- Authored opening relationships (docs/rivalry.md, section "Relationship seeds"): six named pairs start the race with a small
+    -- mutual regard, so the duel reads as personal from the first lap. It is the SAME memory as a grudge (same rows, same decay,
+    -- same resolution) and it opens BELOW the irritated level, so it biases nothing until an incident actually happens; what it
+    -- changes is what an ambiguous contact is worth between these two (feud_scale) and how a resolved quarrel lands (respect).
+    if C.seeds then
+        local index={}
+        for i,e in ipairs(session.entries) do index[e.driver]=i end
+        rv.bonds={}
+        for _,pair in ipairs(C.seeds) do
+            local a,b=index[pair[1]],index[pair[2]]
+            if a and b and a~=b then rv.bonds[a*64+b]=pair[3];rv.bonds[b*64+a]=pair[3] end     -- the seed is symmetric; grudges stay directed
+        end
+    end
     session.rivalry=rv
     events.on(session.bus,"race_incident",function(inc) M.incident(session,rv,inc) end)
     -- A racer that has just fallen or been struck by a hazard is left alone (no hazard-side pressure on it for a while): nobody is punished twice.
@@ -53,15 +66,17 @@ function M.strongest(rv,holder)
     for target,rec in pairs(rv.rows[holder]) do if rec.v>=C.levels[1] and (not best or rec.v>best.v) then best,id=rec,target end end
     return id,best
 end
+-- The authored bond of a seeded pair (docs/rivalry.md), or nil. Symmetric by construction.
+function M.bond(rv,holder,target) return rv.bonds and rv.bonds[holder*64+target] end
 -- What one incident is worth to the racer that was hit, before the holder's temperament and the difficulty.
-function M.worth(inc,feud)
+function M.worth(inc,feud,bond)
     if inc.class=="brush" then return 0 end
     local g=C.gain[inc.class] or 0
     g=g+C.lost_gain*math.min(inc.lost or 0,3)+(inc.swapped and C.swap_gain or 0)+math.min(inc.speed_loss or 0,C.slow_cap)*C.slow_gain
     g=g+(inc.off and C.off_gain or 0)+(inc.hazard and C.hazard_gain or 0)+(inc.pass_attempt and C.pass_gain or 0)
     if inc.ambiguous then
         if inc.rank<3 then return 0 end
-        return g*(feud and C.feud_scale or C.ambiguous_scale)         -- two racers already at odds who touch again, blame unclear, keep the quarrel warm
+        return g*(feud and C.feud_scale or C.ambiguous_scale)*(bond or 1)   -- two racers already at odds (or a seeded pair) who touch again, blame unclear, keep the quarrel warm
     end
     return g*math.max(inc.confidence or 0,C.min_confidence)
 end
@@ -112,13 +127,13 @@ function M.incident(session,rv,inc)
     if inc.offender then
         stats[inc.offender].as_offender=stats[inc.offender].as_offender+1;stats[inc.victim].as_victim=stats[inc.victim].as_victim+1
         local holder,target=inc.victim,inc.offender
-        M.add(session,rv,holder,target,M.worth(inc)*rv.scale.gain*(.6+.8*trait(rv,holder,"grudge",.5)),inc)
+        M.add(session,rv,holder,target,M.worth(inc,rv.rows[holder] and rv.rows[holder][target] and rv.rows[holder][target].v>=C.levels[1],M.bond(rv,holder,target))*rv.scale.gain*(.6+.8*trait(rv,holder,"grudge",.5)),inc)
         -- A retaliation that makes contact is judged like any other contact: if the racer who was holding the grudge is now the one to blame, the
         -- original offender's grudge grows by the same rules (that is how a quarrel can become mutual; the cooldown and the cap keep it finite).
     else
         for _,pair in ipairs({{inc.a,inc.b},{inc.b,inc.a}}) do
             local row=rv.rows[pair[1]][pair[2]]
-            local worth=M.worth(inc,row~=nil and row.v>=C.levels[1])
+            local worth=M.worth(inc,row~=nil and row.v>=C.levels[1],M.bond(rv,pair[1],pair[2]))
             if worth>0 then M.add(session,rv,pair[1],pair[2],worth*rv.scale.gain*(.6+.8*trait(rv,pair[1],"grudge",.5)),inc) end
         end
     end
@@ -142,7 +157,8 @@ function M.step(session,rv,dt)
             if gap<C.near_gap*2 then
                 local side=fwd>C.resolve_lead and 1 or fwd<-C.resolve_lead and -1 or 0
                 if side==1 and rec.side==-1 and rec.v>=C.levels[1] then
-                    rec.v=rec.v*(1-C.resolve_drop);rec.cool_until=now+C.resolve_cooldown;rec.resolved=rec.resolved+1
+                    -- A clean pass settles a quarrel; a seeded pair (respect) settles further, so a personal duel never outruns the race itself.
+                    rec.v=rec.v*(1-math.min(.9,C.resolve_drop*(M.bond(rv,holder,target) or 1)));rec.cool_until=now+C.resolve_cooldown;rec.resolved=rec.resolved+1
                     rv.stats[holder].resolved=rv.stats[holder].resolved+1;rv.stats[holder].passes=rv.stats[holder].passes+1
                     events.emit(session.bus,"rivalry_resolved",{holder=holder,target=target,value=rec.v,time=now})
                 end

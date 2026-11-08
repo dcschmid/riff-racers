@@ -27,8 +27,8 @@
     "assets/processed/drivers/jax-monroe-animations/stand_idle.glb": "8189e79d31fc2becb7fd95efdb408b8783f238595a460f60f2919fe9141a69d6"
   },
   "outputs": {
-    "assets/processed/presentation/championship-stage.glb": "b4ccf26cc20448e264edb1f4ddc4e89baad35d24971c0d4bda46828ea5dfc946",
-    "assets/processed/presentation/championship-trophy.glb": "470a4c699f9131ae6e5dc54b4f24a05df6b81d9c351c36571094f5e616713523",
+    "assets/processed/presentation/championship-stage.glb": "8273b5fdcd601e0135910989e3df8216b15680f1f00de7ed061bdcc124fdf182",
+    "assets/processed/presentation/championship-trophy.glb": "b79bc073de7793a939a0ab1ae983e6daf42e79c4d415d92dbefbd6eb91c3bdf9",
     "assets/processed/presentation/jax-monroe/trophy_hold.glb": "df99f33b91c618e89a141ff620147b2851d40bb53b762fba11db74173ae05efb",
     "assets/processed/presentation/jax-monroe/trophy_raise.glb": "d1c369a9cdcb69267fbeee9504bf69c23af4d803be5e7d75e940085640af38e1",
     "assets/processed/presentation/jax_monroe_live.png": "39562324643aca68f75c2a83d74d3eb5b49efe78de2c31e8d4f48100f30c6173",
@@ -77,5 +77,41 @@
       "ground": -0.023
     }
   },
-  "bounds_method": "Read-only CPU evaluation of original mesh POSITION/JOINTS_0/WEIGHTS_0 and inverse bind matrices with stand_idle joint world matrices, including original registered actor scale. Used only to frame the preview camera."
+  "bounds_method": "Read-only CPU evaluation of original mesh POSITION/JOINTS_0/WEIGHTS_0 and inverse bind matrices with stand_idle joint world matrices, including original registered actor scale. Used only to frame the preview camera.",
+  "concept_art": {
+    "purpose": "Clean standee/portrait art for drivers whose own 3D model is not integrated yet; backdrop removed, nothing redrawn",
+    "license": "CC0-1.0 (project-authored reference art)",
+    "sources": {
+      "~/Downloads/Drivers/luca-moretti/character/hero.png": "a754ebde907e357609d1faa7db85166ec40f347bb7eb3b975aa419b803bbb7d9",
+      "~/Downloads/Drivers/leo-cruz/character/hero.png": "487a60f6e35a8b33b2db3743ff7642d1af49102dde8fee157139c53db8e964c9",
+      "~/Downloads/Drivers/sage-chen/character/hero.png": "eb4615cb98dded09e3969c382cd3273a0715d29b506cf1f9aeedd19e397581b2",
+      "~/Downloads/Drivers/valen-koa/character/hero.png": "b44a2f4d436b88f80d57c60a60f940822b2454bd7eb5e59878ce6ba65ce6e752",
+      "~/Downloads/Drivers/imani-reed/character/hero.png": "a06ed69e0e56bc4451f03f32a775a7612a72ccf62aa419b15feb3cc629ba96fe"
+    },
+    "outputs": {
+      "assets/processed/presentation/concept/imani_reed.png": "d57c166ef5a54f69e968cc0e40017829cfd6ceda668cf58393c0139d144f0e32",
+      "assets/processed/presentation/concept/imani_reed_head.png": "84b3f09213006acba8cdc4d520a3c571358de3d37e34f356c6ab60654e227f70",
+      "assets/processed/presentation/concept/leo_cruz.png": "b849f0a77bccc89593b0a7cf0a8645c26cb95546ed1fa683022a8d193bcb0b21",
+      "assets/processed/presentation/concept/leo_cruz_head.png": "59df17359b9bd33a8c6d4a0210d084c6e24945afff01d42b5ccd2de9551ab9dc",
+      "assets/processed/presentation/concept/luca_moretti.png": "eca3f839f98fd7336e7317c3ddfad35b7e628a8c06f9a7624dcd7c93ee762ded",
+      "assets/processed/presentation/concept/luca_moretti_head.png": "85034817f2e1a5faeefcf59c3cd81348c30771df19c172ee26d37b903d40728e",
+      "assets/processed/presentation/concept/sage_chen.png": "5dcf041bc52da14fa9d3911a2953a9137fec336a8663bc4b5262a523950f86c4",
+      "assets/processed/presentation/concept/sage_chen_head.png": "a92727a6930a4485dd99f6b051c5d1292ad4ba493871160c617d6d4bf78029d3",
+      "assets/processed/presentation/concept/valen_koa.png": "47cdb09a1756210e71f36d43712a29e3012b5ce8b98d02a2980aad5491ddc241",
+      "assets/processed/presentation/concept/valen_koa_head.png": "7f69c015274ad167b8702a6adfb31e243c67485701407af39f4429dfb5a4872e"
+    }
+  },
+  "stage_trophy_v2": {
+    "created": "2026-11-08",
+    "workflow": "Live Blender MCP 2.1.9, original geometry modelled directly (no generator, no library asset); one opaque Surface material with COLOR_0 (alpha = surface code)",
+    "license": "CC0-1.0 (project-authored)",
+    "master": "assets/blender/championship-stage-v2.blend",
+    "master_sha256": "e2bc6d1126e8a6e287fac0107cfd79b0d744cbf6cd2a0a256caee3ee859f14b5",
+    "replaces": "previous stage (1,714 triangles) and trophy (1,224 triangles); the old master assets/blender/championship-presentation.blend is unchanged",
+    "contract": "metres, glTF Y-up / +Z front; stage footprint 18 x 12 m, podium steps and standing heights unchanged (winner .95+.05, second .62+.05, third .40+.05, x 0/-2.1/+2.1); trophy origin at the stem, grip offset unchanged",
+    "triangles": {
+      "championship-stage": 9076,
+      "championship-trophy": 3180
+    }
+  }
 }

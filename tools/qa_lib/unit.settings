@@ -1,0 +1,12 @@
+[project]
+dependencies#0 = https://github.com/britzl/deftest/archive/refs/tags/2.9.0.zip
+
+[bootstrap]
+main_collection = /tests/qa/runner.collectionc
+render = /builtins/render/default.renderc
+
+[display]
+fullscreen = 0
+
+[racing]
+display_sync = 0

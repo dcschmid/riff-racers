@@ -49,6 +49,7 @@ function init(self)
     local menu_w,menu_h=require("game.core.build_info").dev_config("racing.menu_window",""):match("^(%d+)x(%d+)$")
     if menu_w then window.set_size(tonumber(menu_w),tonumber(menu_h)) end
     self.nav=navigation.new();self.loader=loader.new();self.state_time=0
+    self.automation=require("game.app.automation").new()
     self.race_url="main:/main#bootstrap"
     self.boot=require("game.core.build_info").dev_config("racing.boot_mode","shell")
     local selected=content.track(require("game.core.build_info").dev_config("racing.track",content.tracks[1].id))
@@ -77,6 +78,7 @@ function init(self)
     end)
 end
 function update(self,dt)
+    if self.automation then require("game.app.automation").update(self.automation,self,dt) end
     if self.show_review then require("game.app.show_review_probe").update(self) end
     if self.championship_fixture then require("game.app.championship_probe").update(self,flow) end
     if self.championship_formats then require("game.app.championship_format_probe").update(self,flow) end
@@ -91,7 +93,7 @@ function update(self,dt)
         if phase~=self.probe_phase then print("SHELL_RACE_PHASE "..phase);self.probe_phase=phase end
     end
     if state.current~="RACE" then dispatch(self,navigation.update(self.nav,dt)) end
-    if state.current=="RACE_INTRO" and self.state_time>=1.2 then flow.command(self,"skip_reveal") end
+    if state.current=="RACE_INTRO" and self.state_time>=1.2 and not (bridge.current and bridge.current.intro) then flow.command(self,"skip_reveal") end
     local fixture=false
     for _,key in ipairs({"smoke","input_probe","polish_probe","lap_probe","foundation_probe"}) do
         local v=require("game.core.build_info").dev_config("racing."..key,"");if v~="" and v~="0" then fixture=true end

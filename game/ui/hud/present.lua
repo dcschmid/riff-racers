@@ -14,7 +14,7 @@ local M={}
 function M.new()
     return {fade={0,0,0,0},dim=1,position={},lap={},times={time={},lap={},best={}},rivals={ahead={},behind={}},
         groove={},drift={pips={false,false,false}},riff={},feed={},speed={},guidance={},
-        start={lit={false,false,false}},finish={},debug={},weather={}}
+        start={lit={false,false,false}},finish={},debug={},weather={},pit={}}
 end
 local function position(m,v,s,race)
     local p=v.position
@@ -133,6 +133,46 @@ local function finish(m,v,d)
     f.new_time,f.new_lap,f.p1=fin.new_time,fin.new_lap,d.position==1
     v.dim=1-.65*seg(f.age,0,.3)
 end
+-- The pit readout of one racer: the rubber as letters (DRY/WET/SNOW and the condition) while racing, the
+-- machine as one plain line while it runs (a request, the lane, the bay, the service). No lane: no line.
+local pit_state=require "game.core.pit.manager"
+local advisor=require "game.core.pit.advisor"
+local PIT_WORDS={PIT_REQUESTED="PIT STOP ASKED",PIT_ENTRY="PIT IN",PIT_SPEED_LIMITED="SLOW DOWN",
+    PIT_APPROACH="TO THE BAY",PIT_WAITING="IN QUEUE",PIT_STOPPED="STOPPED",PIT_RELEASE="SERVICE COMPLETE",
+    PIT_EXIT="PIT OUT",PIT_MERGE="MERGE"}
+local COMPOUND={dry="DRY",wet="WET",snow="SNOW"}
+local function pit(v,s,k,id)
+    local out=v.pit
+    out.show=false;out.line="";out.warn=false;out.hot=false;out.advice=false
+    if not s.pit then return end
+    local read=pit_state.readout(s,k)
+    if read then
+        out.show=true
+        out.line=read.state=="PIT_SERVICING" and string.format("SERVICE %d%%",math.floor((read.service or 0)*100+.5))
+            or read.service_done and "SERVICE COMPLETE"
+            or PIT_WORDS[read.state] or ""
+        if read.bay and read.bay>0 and (read.state=="PIT_APPROACH" or read.state=="PIT_STOPPED" or read.state=="PIT_SERVICING") then
+            out.line=string.format("BOX %02d / %s",read.bay,out.line)
+        end
+        if read.state=="PIT_APPROACH" and s.entries and s.entries[id] then
+            out.line=string.format("BOX %02d / %s",read.bay,string.upper(s.entries[id].driver_name or s.entries[id].driver))
+        elseif read.state=="PIT_SERVICING" and k.tyres then
+            out.line=out.line.." / "..(COMPOUND[k.tyres.compound] or "").." "..math.floor(k.tyres.condition*100+.5).."%"
+        end
+        out.warn=read.state=="PIT_WAITING"
+        out.hot=read.state=="PIT_SERVICING" or read.service_done and true or false
+    elseif k.tyres then
+        -- the advisor (game/core/pit/advisor.lua): a suggestion in the driver's own numbers, the tyre line
+        -- gives way to it while it speaks; the fingers still decide (a pit stop stays voluntary).
+        local word=advisor.advise(s,id,k)
+        out.show=true
+        local condition=(COMPOUND[k.tyres.compound] or "").." "..math.floor((k.tyres.condition or 1)*100+.5).."%"
+        out.line=word and word.text.." / "..condition or condition
+        out.advice=word~=nil
+        out.warn=word and word.status=="PLAN" or (not word and (k.tyres.condition or 1)<.3)
+        out.hot=word and word.status=="NOW"
+    end
+end
 function M.build(m,s,id,d,k,ctx)
     local v,race=m.v,s.race
     local dt=ctx.dt or 0
@@ -153,7 +193,7 @@ function M.build(m,s,id,d,k,ctx)
     v.speed.kmh=math.floor(math.max(0,k.speed or 0)*3.6+.5)
     v.speed.boosted=((k.boost_time or 0)>0 or (k.remix_time or 0)>0) and true or false
     v.speed.off_track=(racing and not d.finished and k.surface=="offroad") and true or false
-    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s)
+    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s);pit(v,s,k,id)
     v.accent=m.accent
     v.callouts=callouts.view(m.q)
     v.debug.on=s.debug and true or false

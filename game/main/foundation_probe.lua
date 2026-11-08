@@ -67,7 +67,9 @@ local function trace(probe,session)
         id,session.race.elapsed,tostring(k.track_node),k.x,k.y,k.z,k.yaw,k.speed,tostring(k.grounded),k.ramp or "none",a.state,a.lane,a.target_lane or 0,
         a.target_x or 0,a.target_z or 0,a.speed_target or 0,tostring(a.safe_entry_blocked),a.reason))
 end
--- Pit lane (Razorline Riot): a RACING AI kart must never drive onto lane-only ground. Counts the ticks any AI kart that has not finished spends there (0 expected).
+-- Pit lane: a RACING AI kart must never drive onto lane-only ground. A kart whose pit machine is running
+-- (game/core/pit/manager.lua) is a legal visitor - request, lane, bay, service, release - and is counted
+-- apart (pit_visits); only a kart that reaches the lane while racing is an intrusion (0 expected).
 -- A kart that has crossed the line is on its cool-down lap: it may follow the jump approach beside the pit exit, and in the wet the field spreads out so that
 -- the first finishers drive on for ten seconds or more. Those ticks are counted apart (FOUNDATION_PIT after_finish=), not hidden.
 local function pit_intrusions(probe,session)
@@ -75,15 +77,21 @@ local function pit_intrusions(probe,session)
     if not track.pitlane then return end
     local query,pitlane=require "game.core.track.query",require "game.core.track.pitlane"
     probe.pit_ticks,probe.pit_karts=probe.pit_ticks or 0,probe.pit_karts or {}
+    probe.pit_visits,probe.pit_visitors=probe.pit_visits or 0,probe.pit_visitors or {}
     probe.pit_after_finish=probe.pit_after_finish or 0
     for i,k in ipairs(session.karts) do
         if session.participants[i].type=="ai" then
             local node,_,distance=query.nearest(track,k.x,k.z,k.y)
             local p=track.points[node]
             if distance>(p.width or track.width)/2+(p.shoulder or track.shoulder)+.5 and pitlane.contains(track,k.x,k.z,0) then
+                local machine=k.pit
+                local servicing=machine and machine.state~="RACING"
                 local done=session.race.drivers[i].finished==true
-                if done then probe.pit_after_finish=probe.pit_after_finish+1 else probe.pit_ticks=probe.pit_ticks+1 end
-                if not probe.pit_karts[i] then      -- the first tick of every intruder, with what the kart was doing (a weather side effect shows here)
+                if servicing then
+                    probe.pit_visits=probe.pit_visits+1;probe.pit_visitors[i]=true
+                elseif done then probe.pit_after_finish=probe.pit_after_finish+1
+                else probe.pit_ticks=probe.pit_ticks+1 end
+                if not probe.pit_karts[i] and not servicing then      -- the first tick of every intruder, with what the kart was doing (a weather side effect shows here)
                     local st=session.puddle_state and session.puddle_state[i] or {}
                     local a=session.ai[i] or {}
                     print(string.format("FOUNDATION_PIT_FIRST kart=%d driver=%s t=%.1f node=%s x=%.1f z=%.1f speed=%.1f drifting=%s ai_state=%s lane=%.2f lat=%.2f dist=%.1f hydro=%.2f depth=%.2f recent_hydro=%s finished=%s finish_time=%s",
@@ -117,7 +125,7 @@ function M.check(probe,session,dt)
         end
         print(string.format("FOUNDATION_HAZARDS total_hits=%d worst_repeat=%d hazards_hit=%d of %d laps=%d",total,worst,#ids,#(session.track.timed_hazards or {}),session.track.laps))
         assert(worst<=session.track.laps,"a hazard caught one driver more than once per lap")
-        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d after_finish=%d karts=%d",probe.pit_ticks or 0,probe.pit_after_finish or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
+        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d pit_visits=%d visitors=%d after_finish=%d karts=%d",probe.pit_ticks or 0,probe.pit_visits or 0,(function() local n=0;for _ in pairs(probe.pit_visitors or {}) do n=n+1 end;return n end)(),probe.pit_after_finish or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
         assert(not session.track.pitlane or (probe.pit_ticks or 0)==0,"an AI kart drove onto the pit lane")
         if probe.weather_peak then
             local w,peak=session.weather,probe.weather_peak

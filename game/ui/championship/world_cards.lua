@@ -12,12 +12,12 @@ function M.build(self)
         local run=state.settings.championships.active[w.world_id]
         P.world(self,w,x,y,width,height);P.shade(self,x+width/2,y-40,width,height*.75,true)
         P.panel(self,x,y,width,height,"frame_cool")
-        P.text(self,x+22,y+89,string.upper(w.genre or w.world_name).." / WORLD "..string.format("%02d",i),15,P.cyan)
+        P.text(self,x+22,y+89,string.upper(w.genre or w.world_name).." / WORLD "..string.format("%02d",i),18,P.cyan)
         P.display(self,x+20,y+46,w.name,35,P.white,530)
         local record=require("game.core.progression.career").record(state.settings,w.world_id)
         local won=next(record.won)~=nil
-        P.text(self,x+22,y+8,won and "WORLD CHAMPION TROPHY EARNED" or run and run.completed and "CHAMPIONSHIP COMPLETE" or "YOUR NEXT WORLD TITLE",16,P.gold)
-        P.text(self,x+22,y-23,(run and #run.results or 0).." / 5 RACES COMPLETE",15,P.white)
+        P.text(self,x+22,y+8,won and "WORLD CHAMPION TROPHY EARNED" or run and run.completed and "CHAMPIONSHIP COMPLETE" or "YOUR NEXT WORLD TITLE",18,P.gold)
+        P.text(self,x+22,y-23,(run and #run.results or 0).." / 5 RACES COMPLETE",18,P.white)
         P.button(self,x+20,y-80,530,run and not run.completed and "CONTINUE / SELECT WORLD" or "SELECT WORLD","champ_world:"..w.world_id,true,{h=38,size=19})
         if single then
             local route=run or {track_ids=w.track_ids,results={},driver_id=state.champ_driver}

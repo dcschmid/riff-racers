@@ -213,6 +213,29 @@ do
     check(rv.stats[1].resolved==1,"the resolved pass is counted")
 end
 
+-- Authored relationship seeds (docs/rivalry.md): six pairs open the race with a bond, never a grudge. The bond is symmetric,
+-- sits below every grudge level (so it biases no decision on its own), warms what an ambiguous contact is worth between the
+-- pair, and lets a clean pass settle a resolved quarrel deeper than between strangers.
+do
+    check(type(C.seeds)=="table" and #C.seeds==6,"six seed relationships are authored")
+    local s=scene("legendary_set");local rv=s.session.rivalry
+    local index={};for i,e in ipairs(s.session.entries) do index[e.driver]=i end
+    for _,pair in ipairs(C.seeds) do
+        local a,b=index[pair[1]],index[pair[2]]
+        check(a and b and a~=b and rivalry.bond(rv,a,b)==pair[3] and rivalry.bond(rv,b,a)==pair[3],"the seeded pair is symmetric in this race: "..pair[1].." / "..pair[2])
+    end
+    check(rivalry.bond(rv,index.mika_blaze,index.tex_rivers)==nil,"a pair that is not seeded holds no bond")
+    for i=1,#s.session.karts do check(next(rv.rows[i])==nil,"a race with seeds still opens neutral: the bond is not a grudge") end
+    local inc={class="ordinary",ambiguous=true,rank=3,confidence=.9}
+    local plain=rivalry.worth(inc,false)
+    check(rivalry.worth(inc,false,1)==plain and rivalry.worth(inc,false,1.5)>plain,"a bond only warms ambiguous contacts, and a bond of 1 changes nothing")
+    -- The same ambiguous contact stays a whisper (the feud stays warm, it never escalates on its own): bonded or not.
+    check(rivalry.worth(inc,false,2)<C.levels[1],"an ambiguous contact between bonded rivals is still worth less than a grudge")
+    -- Resolve: the seeded pair settles deeper after a clean pass, bounded below by the ordinary drop.
+    local drop=math.min(.9,C.resolve_drop*rivalry.bond(rv,index.mika_blaze,index.jax_monroe))
+    check(drop>C.resolve_drop and drop<=.9,"the seeded pair settles further than strangers, inside the bound")
+end
+
 -- Decay: nothing lasts for ever, a fight keeps a grudge alive longer than distance does, and the bound holds.
 do
     local function lifetime(distance)

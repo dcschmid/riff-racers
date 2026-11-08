@@ -74,11 +74,14 @@ run_engine() {
         tick=$((tick+1));sleep 0.1
     done
     wait "$pid";code=$?;pid=
+    # Final classification: the ready file can appear before the first poll ever read the evidence (fast
+    # engine, slow first grep). The exited process's log is complete, so status must reflect it either way.
+    evidence=$log
+    [ ! -f "$log_dir/log.txt" ] || evidence=$log_dir/log.txt
+    startup_reason=$(classify "$evidence")
+    if [ "$startup_reason" = software ]; then printf 'software\n' > "$status"; fi
     # Never retry a failure after application startup or an ordinary clean exit.
     if [ ! -f "$status.ready" ]; then
-        evidence=$log
-        [ ! -f "$log_dir/log.txt" ] || evidence=$log_dir/log.txt
-        startup_reason=$(classify "$evidence")
         if [ "$startup_reason" = graphics-failure ]; then retry=1;return 90;fi
     fi
     return "$code"

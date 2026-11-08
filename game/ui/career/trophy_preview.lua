@@ -16,7 +16,7 @@ function M.build(self)
         P.display(self,427,343,tostring(award.points).." POINTS",56,P.gold,740)
         P.text(self,430,286,"CHAMPION / "..C.driver(award.driver_id),25,P.white,740)
         P.text(self,430,245,diff.lap_count.." LAPS / FIVE RACES / TWELVE DRIVERS",18,P.muted)
-        P.text(self,430,202,bucket.completed..(bucket.completed==1 and " COMPLETED SET / " or " COMPLETED SETS / ")..bucket.titles..(bucket.titles==1 and " WORLD TITLE" or " WORLD TITLES"),17,P.cyan)
+        P.text(self,430,202,bucket.completed..(bucket.completed==1 and " COMPLETED SET / " or " COMPLETED SETS / ")..bucket.titles..(bucket.titles==1 and " WORLD TITLE" or " WORLD TITLES"),18,P.cyan)
     else
         P.display(self,427,329,"MAKE THIS YOUR STAGE",37,P.white,740)
         P.text(self,430,278,"Win the world title on "..diff.name.." to earn this trophy.",20,P.muted,740)

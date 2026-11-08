@@ -11,5 +11,6 @@ function M.apply(data)
         audio.set_category_volume(category,data[category] or 1)
     end
     require("game.core.preferences.runtime").apply(data)
+    require("game.ui.common.motion").set_reduced(require("game.core.preferences.runtime").get("accessibility.reduced_motion"))
 end
 return M

@@ -1,0 +1,15 @@
+local deftest=require "deftest.deftest"
+local race=require "tests.qa.unit.race_rules"
+local vehicle=require "tests.qa.unit.vehicle_weather"
+local ai=require "tests.qa.integration.ai_session"
+local pitlane=require "tests.qa.unit.pitlane"
+local automation=require "tests.qa.unit.automation"
+local pit_service=require "tests.qa.integration.pit_service"
+local scenario_verifier=require "tests.qa.unit.scenario_verifier"
+local benchmark=require "tests.qa.unit.benchmark"
+local ai_pit=require "tests.qa.integration.ai_pit"
+function init(self)
+    deftest.add(race,vehicle,ai,pitlane,automation,pit_service,scenario_verifier,benchmark,ai_pit)
+    local pattern=sys.get_config_string("qa.pattern","")
+    deftest.run({pattern=pattern~="" and pattern or nil})
+end

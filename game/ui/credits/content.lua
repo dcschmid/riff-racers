@@ -17,7 +17,7 @@ end
 function M.header(self,section,title,subtitle)
     icons.draw(self,section.icon,98,518,32,T.cyan)
     skin.display(self,128,522,title or section.title,26,T.white,574)
-    text(self,128,492,subtitle or section.subtitle,16,T.pale,574)
+    text(self,128,492,subtitle or section.subtitle,18,T.pale,574)
     view.box(self,395,471,626,1,{.22,.36,.52,.75})
 end
 function M.normal(self,s)
@@ -44,7 +44,7 @@ function M.normal(self,s)
             local x=L.x+((i-1)%2)*318;local row=y-math.floor((i-1)/2)*45
             skin.panel(self,x,row,298,36)
             view.box(self,x+14,row,3,14,T.magenta)
-            text(self,x+28,row,item,17,T.white)
+            text(self,x+28,row,item,18,T.white)
         end
     elseif s.id=="thanks" then
         icons.draw(self,"heart",391,222,72,T.magenta)
@@ -57,13 +57,13 @@ function M.list(self,data,s)
     local first=math.max(1,math.min(item-2,#data-L.list_visible+1))
     for index=first,math.min(#data,first+L.list_visible-1) do
         local e=data[index];local y=441-(index-first)*51
-        local b=skin.button(self,L.x,y,L.w,e.name,"item:"..index,{row=true,h=44,size=21,pad=18,dy=7,nudge=false})
+        local b=skin.button(self,L.x,y,L.w,e.name,"item:"..index,{row=true,h=46,size=21,pad=18,dy=11,nudge=false})
         b.category_selected=index==item
-        view.extra(b,text(self,L.x+18,y-13,e.type.." / "..e.license,13,T.pale),L.x+18,y-13)
+        view.extra(b,text(self,L.x+18,y-13,e.type.." / "..e.license,18,T.pale),L.x+18,y-13)
         if index==item then self.focus=#self.buttons end
     end
-    text(self,L.x,124,string.format("%02d / %02d",item,#data),17,T.cyan)
-    text(self,L.x+148,124,"UP / DOWN   BROWSE    ENTER   DETAILS",14,T.pale)
+    text(self,L.x,124,string.format("%02d / %02d",item,#data),18,T.cyan)
+    text(self,L.x+148,124,"UP / DOWN   BROWSE    ENTER   DETAILS",18,T.pale)
     paragraph(self,s.note,96,T.muted)
 end
 local function append(self,out,s)
@@ -89,7 +89,7 @@ function M.legal_lines(self,path)
     return out
 end
 function M.scrollbar(self,total)
-    self.scroll_label=text(self,L.x,136,"",14,T.cyan)
+    self.scroll_label=text(self,L.x,136,"",18,T.cyan)
     view.box(self,715,302,3,300,{.14,.23,.37,1})
     self.scroll_thumb=view.box(self,715,302,3,300,T.cyan)
     self.reader_nodes={}

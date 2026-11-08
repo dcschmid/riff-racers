@@ -30,10 +30,10 @@ function M.build(self,m,rect)
         box(self,ix,0,iw+8,ih+8,P.tone)
         if b.texture then local x,y=at(ix,0);view.image(self,x,y,iw,ih,b.texture) end
         local tx=lx+22+iw+24
-        text(self,tx,B.h/2-24,b.kicker,16,P.tone)
+        text(self,tx,B.h/2-24,b.kicker,18,P.tone)
         L.fit(text(self,tx,B.h/2-56,b.title,32,view.white),B.w-(tx-lx)-20)
         L.fit(text(self,tx,B.h/2-86,b.sub,19,L.bright),B.w-(tx-lx)-20)
-        if b.detail and b.detail~="" then L.fit(text(self,tx,B.h/2-108,b.detail,15,view.muted),B.w-(tx-lx)-20) end
+        if b.detail and b.detail~="" then L.fit(text(self,tx,B.h/2-108,b.detail,18,view.muted),B.w-(tx-lx)-20) end
     else
         if b.kind=="perfect" then local x,y=at(lx+74,4);icons.trophy(self,x,y,B.h-30,"gold") end
         local tx=lx+(b.kind=="perfect" and 150 or 36)

@@ -25,6 +25,7 @@ function M.step(state,session,dt)
     ambience.step(state.ambience,session,dt)
     weather_audio.step(state.weather,session,dt)
     tyre_audio.step(state.tyres,session,dt)
+    require("game.core.audio.pit").step(state,session)
     local elapsed=(socket.gettime()-started)*1000
     state.update_peak=math.max(state.update_peak,elapsed);state.update_sum=state.update_sum+elapsed;state.updates=state.updates+1
     for i,b in ipairs(boundaries) do if elapsed<=b then state.buckets[i]=state.buckets[i]+1;break end end

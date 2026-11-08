@@ -113,8 +113,10 @@ a displaced sticky returns when the interrupter leaves; the finish locks both la
 | BACK ON TRACK | main | 55 | 1.3 s |
 | POSITION GAINED / LOST (+ rival name) | main | 50 | 1.5 s, after a 0.35 s stable change, never in the first 3 s, never after the finish |
 | AMPLIFY READY | main | 45 | 1.4 s, 3 s cooldown |
+| RIVALRY (`<NAME>` + `IS NOW A RIVAL` / `HOLDS A GRUDGE` / `WANTS PAYBACK`) | main | 48 | 2.2 s, 3 s cooldown; only when an AI racer's memory of the player escalates to level 3-5 (`rivalry_change` on the race bus, read-only) |
 | STUCK / AUTO RECOVERY (progress bar) | main | 40 | sticky, only with the auto-recovery assist |
 | Section name | info | 20 | up to 2.2 s |
+| `<NAME> CALMS DOWN` | info | 18 | 1.8 s; a quarrel with the player ended (`rivalry_resolved`) |
 | CHECKPOINT n / N | info | 10 | 0.8 s, 2.5 s cooldown, only with the guidance assist |
 
 Wrong way needs 0.8 s of sustained wrong-direction travel to show and 0.35 s of correct
@@ -147,7 +149,8 @@ special route.
   HUD diffs state instead), and no accurate boost fraction (only the remaining
   `boost_time`; the bar normalises against the largest value seen since it last rose).
 * The recovery event carries no reason, so its copy is neutral.
-* There is no minimap; guidance is the arrow and distance.
+* There is no minimap; guidance is the arrow and distance. (Not added: the brief asked for one only if it exists.)
+* HUD labels never render below 18 units: `hud/ui.put` floors the shrink-to-fit factor and truncates with `...` (see [ui-design-system.md](ui-design-system.md)).
 * Co-op uses `derive.guidance` and `derive.direction_label`; positive bearing reads `< LEFT`, matching the solo arrow.
 
 ## Co-op

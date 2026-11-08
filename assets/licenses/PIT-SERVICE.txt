@@ -1,0 +1,6 @@
+Riff Racers pit service technician and impact wrench
+Original project artwork, adapted from the registered Metal pit-crew-a mesh.
+Creator: Riff Racers project contributors. Dedicated to CC0-1.0.
+Created and rigged in the live Blender MCP. No external geometry or textures.
+Editable scene: assets/blender/pit-service.blend
+Runtime: assets/processed/pit/pit-technician.glb

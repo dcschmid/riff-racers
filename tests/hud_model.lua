@@ -6,6 +6,7 @@ math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local model=require "game.ui.hud.model"
 local sample=require "game.ui.hud.sample"
 local events=require "game.core.audio.events"
+local triggers=require "game.ui.hud.triggers"
 local count=0
 local function check(ok,message) count=count+1;assert(ok,message) end
 local function near(a,b,e) return math.abs(a-b)<=(e or 1e-6) end
@@ -171,6 +172,35 @@ s.karts[1].vx=-18;s.race.paused=true;v=adv(m,s,2)
 check(lane(v,"main")==nil,"paused sessions never flag wrong way")
 s.race.paused=false;s.karts[1].grounded=false;v=adv(m,s,2)
 check(lane(v,"main")==nil,"airborne never flags")
+
+-- rivalry: only what another racer holds against the player is news ---------------------------------------
+s,m,v=fresh()
+v=adv(m,s,.5)
+events.emit(s.bus,"rivalry_change",{holder=2,target=1,from=2,to=2})
+v=adv(m,s,DT)
+check(lane(v,"main")==nil,"an irritated racer (level 2) is not announced")
+events.emit(s.bus,"rivalry_change",{holder=3,target=2,from=2,to=4})
+events.emit(s.bus,"rivalry_change",{holder=1,target=2,from=2,to=4})
+v=adv(m,s,DT)
+check(lane(v,"main")==nil,"grudges between other racers, or held by the player, are ignored")
+events.emit(s.bus,"rivalry_change",{holder=2,target=1,from=2,to=4})
+v=adv(m,s,DT)
+check(lane(v,"main") and lane(v,"main").kind=="rivalry" and lane(v,"main").tag=="RIVALRY" and lane(v,"main").sub=="HOLDS A GRUDGE" and lane(v,"main").title==triggers.name_of(s,2),"a grudge against the player names the racer")
+v=adv(m,s,4)
+events.emit(s.bus,"rivalry_change",{holder=2,target=1,from=4,to=5})
+v=adv(m,s,DT)
+check(lane(v,"main") and lane(v,"main").sub=="WANTS PAYBACK","a heated rivalry escalates the line")
+v=adv(m,s,4)
+events.emit(s.bus,"rivalry_resolved",{holder=2,target=1,value=0})
+v=adv(m,s,DT)
+check(lane(v,"info") and lane(v,"info").kind=="rivalry_calm" and lane(v,"info").title:find("CALMS DOWN",1,true),"a resolved quarrel shows a quiet info line")
+check(#m.rivalry_events==0,"events are consumed")
+s,m,v=fresh();v=adv(m,s,.5)
+s.race.paused=true
+for _=1,6 do events.emit(s.bus,"rivalry_change",{holder=2,target=1,from=2,to=4}) end
+check(#m.rivalry_events<=4,"the rivalry queue is bounded")
+v=adv(m,s,DT)
+check(lane(v,"main")==nil and #m.rivalry_events==0,"nothing is announced while paused, and the queue is still drained")
 
 -- recovery and stuck ------------------------------------------------------------------------------------
 s,m,v=fresh()

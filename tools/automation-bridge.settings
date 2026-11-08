@@ -1,5 +1,5 @@
 [project]
-dependencies#0 = https://github.com/defold/extension-automation-bridge/archive/refs/tags/2.5.0.zip
+dependencies#0 = https://github.com/defold/extension-automation-bridge/archive/refs/tags/2.6.0.zip
 
 [automation_bridge]
 application_api = 1

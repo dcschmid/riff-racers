@@ -32,8 +32,8 @@ for label,stop in [('first-two',2),('resume-final',0),('verify-completed',0)]:
                 text=log.read_text()
                 if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text:raise RuntimeError(text[-4000:])
                 if time.monotonic()-start>1800:raise RuntimeError('Native championship timeout')
-                if label=='resume-final' and recorder is None and 'SHOW_PODIUM 1 ' in text:
-                    recorder=subprocess.Popen(['ffmpeg','-nostdin','-y','-loglevel','error','-f','x11grab','-video_size','1280x720','-framerate','30','-i',os.environ['DISPLAY'],'-t','7','-c:v','mpeg4','-q:v','3','-pix_fmt','yuv420p',str(OUT/(label+'-ceremony.mp4'))])
+                if label=='resume-final' and recorder is None and 'SHOW_TROPHY_ATTACH' in text:
+                    recorder=subprocess.Popen(['ffmpeg','-nostdin','-y','-loglevel','error','-f','x11grab','-video_size','1280x720','-framerate','30','-i',os.environ['DISPLAY'],'-t','14','-c:v','mpeg4','-q:v','3','-pix_fmt','yuv420p',str(OUT/(label+'-ceremony.mp4'))])
                 # Screenshots of the actual screens while their controls remain live.
                 for state in ('CHAMPIONSHIP_SETUP','CHAMPIONSHIP_STANDINGS','CHAMPIONSHIP_CEREMONY','CAREER'):
                     n=text.count('SHELL_VIEW '+state)

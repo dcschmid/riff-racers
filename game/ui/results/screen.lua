@@ -29,7 +29,9 @@ local function rows(self)
 end
 function M.enter(self)
     local r=state.result
-    if r and r.championship and not r.championship_error and state.results_final and state.result_page~="performance" then return require("game.ui.championship.race_results").enter(self) end
+    if r and r.championship and not r.championship_error and state.results_final and state.result_page~="performance" then return require("game.ui.championship.finish").enter(self) end
+    -- A Quick Race classified by the real race flow opens on the same 3D podium (state.podium is set at finalization; fixtures keep the GUI pages).
+    if r and r.mode~="coop" and not r.championship and state.results_final and state.podium and state.result_page=="podium" then return require("game.ui.championship.finish").enter(self) end
     -- Solo: the three staged pages (RESULTS, PERFORMANCE, WHAT'S NEXT) replace the old page chain.
     -- Co-op, and the live standings waiting room, keep the original pages below.
     if r and r.mode~="coop" and staged.is_page(state.result_page) then return staged.enter(self) end
@@ -69,7 +71,7 @@ function M.enter(self)
     view.finish(self,self.device)
 end
 function M.update(self,dt)
-    if self.champ_results then return require("game.ui.championship.race_results").update(self,dt) end
+    if self.champ_results then return require("game.ui.championship.finish").update(self,dt) end
     if self.reveal then return staged.update(self,dt) end
     local c=self.carry;c.t=(c.t or 0)+dt
     if c.t<.3 then gui.set_color(self.dim,vmath.vector4(.024,.032,.07,.97*motion.seg(c.t,0,.3,motion.outquad))) end
@@ -78,7 +80,7 @@ function M.update(self,dt)
     for _,r in ipairs(self.reveals) do gui.set_enabled(r.node,self.fast or self.reveal_time>=r.delay) end
 end
 function M.action(self,name,action)
-    if self.champ_results then return require("game.ui.championship.race_results").action(self,name,action) end
+    if self.champ_results then return require("game.ui.championship.finish").action(self,name,action) end
     if self.reveal then return staged.action(self,name,action) end
     if self.rows and (name=="up" or name=="down") then
         self.offset=math.max(0,math.min(math.max(0,#self.list-7),self.offset+(name=="up" and -1 or 1)));rows(self);return

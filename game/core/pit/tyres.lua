@@ -1,0 +1,75 @@
+-- Tyre wear and grip (arcade): one condition value per racer (1.0 new .. 0.0 spent) and the compound it runs.
+-- The wear is continuous and dt-based (the engine steps at a fixed 60 Hz, so it never depends on the frame rate).
+-- Data: game/content/foundation/pitstop.json (`tyres`). Grip reaches the kart through the existing per-tick
+-- multiplier slots (kart/controller.lua), identically for the player and every AI driver: drivers differ in
+-- what they decide, never in what the road gives them. Visuals stay in game/core/racers/tyres.lua (cosmetic only).
+local data=require "game.content.foundation.pitstop"
+local T=data.tyres
+local M={}
+M.COMPOUNDS={"dry","wet","snow"}
+-- The tuning breakpoints of the grip curve (condition values, descending) and the loss at each, both from the
+-- data table: `grip_loss[i]` is the loss at `BREAKS[i]`. Piecewise-linear between them, flat above 0.7: every
+-- threshold of the tuning brief exists, no step happens at one.
+local BREAKS={0.70,0.50,0.30,0.15,0.00}
+local function clamp(v,low,high)
+    if v<low then return low end
+    if v>high then return high end
+    return v
+end
+-- The grip of a compound on a road of `wet`/`snow` load (both 0..1, from the road state, never from the sky label):
+-- a compound is ideal at its own point and loses a little toward the neighbours; a compound that fits neither
+-- condition pays a small, continuous price (never a cliff).
+function M.fit(compound,wet,snow)
+    local ideal=T.compounds[compound] or T.compounds.dry
+    local wm=clamp(math.abs(wet-ideal.wet_ideal)-.35,0,1)
+    local sm=clamp(math.abs(snow-ideal.snow_ideal)-.35,0,1)
+    return 1-.06*math.max(wm,sm)
+end
+-- The road's own numbers from the weather gameplay table (wet and snowy share of the road's grip loss).
+function M.road(gameplay)
+    if not gameplay or gameplay.dry then return 0,0 end
+    local term=gameplay.term or 0
+    local share=gameplay.snow_share or 0
+    return term*(1-share),term*share
+end
+function M.new(compound)
+    return {condition=1.0,compound=compound or "dry"}
+end
+function M.reset(t,compound)
+    t.condition=1.0
+    if compound then t.compound=compound end
+end
+-- One fixed step of wear for one racer. `kart` is the controller state (speed/visual_steer/drifting/brake/grounded),
+-- `gameplay` the road table (weather/gameplay.lua). Wear per second, continuous, arcade-mild: clean driving
+-- over a full stint costs far less than a stint of drifting and hard braking, and the road only raises the bill.
+function M.step(t,kart,gameplay,dt)
+    if not T.enabled or not kart.grounded then return end
+    local speed=kart.speed or 0
+    if speed<1 then return end
+    local load=speed/T.speed_reference
+    local wear=load*(1+T.steer_load*math.abs(kart.visual_steer or 0)*load
+        +(kart.drifting and T.drift_load or 0)
+        +T.brake_load*(kart.brake or 0)*load)
+    local wet,snow=M.road(gameplay)
+    wear=wear*(1+(T.wet_load-1)*wet+(T.snow_load-1)*snow)
+    local ideal=T.compounds[t.compound] or T.compounds.dry
+    local wrong=math.max(clamp(math.abs(wet-ideal.wet_ideal)-.35,0,1),clamp(math.abs(snow-ideal.snow_ideal)-.35,0,1))
+    t.condition=clamp(t.condition-T.base_wear*wear*(1+(T.wrong_compound_load-1)*wrong)*dt,0,1)
+end
+-- The grip lost at a condition, 0 .. the table maximum. Linear between the breakpoints.
+function M.lose(t)
+    local c=t.condition
+    if c>=BREAKS[1] then return 0 end
+    local L=T.grip_loss
+    for i=1,#BREAKS-1 do
+        if c>=BREAKS[i+1] then return L[i]+(L[i+1]-L[i])*(BREAKS[i]-c)/(BREAKS[i]-BREAKS[i+1]) end
+    end
+    return L[#L]
+end
+-- The per-tick multiplier the kart gets for its rubber (worn rubber and an ill-chosen compound both cost grip,
+-- both gently). Written onto the kart in the same window as weather (runtime), read by the controller.
+function M.scale(t,gameplay)
+    local wet,snow=M.road(gameplay)
+    return (1-M.lose(t))*M.fit(t.compound,wet,snow)
+end
+return M

@@ -1,5 +1,7 @@
 # Championship show presentation
 
+> **Superseded in part by [ui-rework-2-0.md](ui-rework-2-0.md) (2026-11-07):** the setup, race results and ceremony screens described below were replaced by the hub, the 3D podium finish and the three-act finale; the 3D stage, rig and trophy foundations here still apply.
+
 ## Audit (2026-11-05)
 
 Baseline native captures: `~/Downloads/Riff Racers/Championship-UI-Review/before/1280x720/keyboard/`.

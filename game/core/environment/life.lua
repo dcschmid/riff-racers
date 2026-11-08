@@ -61,7 +61,7 @@ function M.reset(state)
     fx.reset(state.fx)
     for _,item in ipairs(state.objects) do
         item.angle=nil;native.reset(item)
-        item.stage=nil
+        item.stage=nil;item.clock=nil
         if item.dust_high then particlefx.stop(item.dust_high,{clear=true});particlefx.stop(item.dust_low,{clear=true}) end
     end
 end
@@ -77,6 +77,14 @@ function M.step(state,session,dt)
     local crowd_due=state.crowd_clock>=1/q.crowd_rate
     if crowd_due then state.crowd_clock=0 end
     local reach=(280*q.prop_distance)^2
+    -- The pit crew is a crew, not a statue: while a kart sits at a bay under service, the crew props near
+    -- that bay work faster (the same sway, the same place, quicker hands - pit/manager.lua's service clock
+    -- is the only truth; a missing prop never delays a service).
+    local crews
+    for _,k in ipairs(session.karts) do
+        local m=k.pit
+        if m and m.state=="PIT_SERVICING" then crews=crews or {} ; crews[#crews+1]={x=k.x,z=k.z} end
+    end
     -- Lightning belongs to the storm: with the weather system on, the bolts only strike once the rain is heavy (more of them the heavier it gets).
     local storm=1
     local weather=session.weather
@@ -181,7 +189,19 @@ function M.step(state,session,dt)
         elseif c and not paused then
             local e=entry.group=="solo" and solo or energy
             if c.cheer then e=e+motion.cheer(c,math.sqrt((p[1]-focus.x)^2+(p[3]-focus.z)^2)) end          -- crowds jump and flames flare as the kart passes
-            local angle,offset,intensity,scale,squash=motion.sample(c,state.time,beat,e)
+            -- The pit crew works while a bay serves: the same sway, quicker hands (item's own clock, so a
+            -- rate change never snaps the phase; the machine, not the prop, owns the service).
+            local clock=state.time
+            if crews and entry.asset and entry.asset:find("pit%-crew") then
+                local working
+                for _,station in ipairs(crews) do
+                    local dx,dz=p[1]-station.x,p[3]-station.z
+                    if dx*dx+dz*dz<196 then working=true;break end
+                end
+                item.clock=(item.clock or state.time)+dt*(working and 2.4 or 1)
+                clock=item.clock
+            end
+            local angle,offset,intensity,scale,squash=motion.sample(c,clock,beat,e)
             if c.type=="rotate" then
                 local rate=(c.speed or 1)*(1+(c.music_gain or 0)*e)
                 if c.bpm_sync then rate=rate*session.world.music.bpm/60 end

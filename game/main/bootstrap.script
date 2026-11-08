@@ -55,6 +55,7 @@ local function restart(self)
     self.pit=self.pit_spec~="" and pit_probe.new(bridge.current,self.pit_spec) or nil
     self.col=self.col_spec~="" and collision_probe.new(bridge.current,self.col_spec) or nil
     review.apply(bridge.current)
+    self.qa=require("game.main.qa_fixture").new(bridge.current)
     if self.life then life.reset(self.life) end
     weather_fx.reset()
     self.marks=weather_marks.new("#wx_marks")
@@ -130,13 +131,18 @@ function fixed_update(self,dt)
     local controls=self.polish and polish_probe.controls(self.polish,session,dt)
         or self.lap and lap_probe.controls(self.lap,session,dt) or self.cut and cut_probe.controls(self.cut,session,dt) or self.pit and pit_probe.controls(self.pit,session,dt) or self.col and collision_probe.controls(self.col,session,dt) or input.read(self.input,true)
     local scripted=session.review_input       -- racing.review_input (art review only): nil until read once, then an empty list in normal play
+    if self.qa then controls=require("game.main.qa_fixture").controls(self.qa,session,controls,dt) end
     if scripted==nil or #scripted>0 then controls=review.controls(session,controls) end
-    if not self.reveal then runtime.step(session,controls,dt,self.autoplay,not self.direct_input and devices.read() or nil) end
+    local capture_drive=self.qa and self.qa.status=="PASSED"
+        and require("game.core.build_info").dev_config("racing.cap_continue","0")=="1"
+        and (not self.qa.pilot or session.karts[1].pit.s>=session.track.pitlane.path_length-1)
+    if not self.reveal then runtime.step(session,controls,dt,self.autoplay or capture_drive,not self.direct_input and devices.read() or nil) end
     if self.polish then polish_probe.check(self.polish,session) end
     if self.lap then lap_probe.check(self.lap,session) end
     if self.cut then cut_probe.check(self.cut,session,dt) end
     if self.pit then pit_probe.check(self.pit,session,dt) end
     if self.col then collision_probe.check(self.col,session,dt) end
+    if self.qa then require("game.main.qa_observe").check(self.qa,session) end
     if self.foundation then require("game.main.foundation_probe").check(self.foundation,session,dt) end
     if self.benchmark then require("game.main.human_benchmark").check(self.benchmark,session,dt) end
     if self.automation then require("game.main.automation").check(self.automation,session,dt) end

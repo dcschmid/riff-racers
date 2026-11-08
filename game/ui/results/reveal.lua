@@ -1,4 +1,4 @@
--- Staged page runner of the solo results flow (state.result_page = results | performance | next). Each page has its own
+-- Staged page runner of the solo results flow (state.result_page = podium | results | performance | next). Each page has its own
 -- reveal: one clock (carry.rt) drives detail animations; there are no tweens, timers or listeners.
 -- Every page offers immediate exits after a short entry guard. Before it expires Confirm / Back can only skip.
 -- Page clocks reset, while the per-page cue ledger survives revisits; the gameplay dim-in plays once.
@@ -23,6 +23,7 @@ local PAGE={
     results={
         build=function(self,m) return {hero=hero.build(self,m),stats=panels.build(self,m),field=field.build(self,m)} end,
         update=function(P,_,e,tl) hero.update(P.hero,e,tl);panels.update(P.stats,e,tl);field.update(P.field,e,tl) end},
+    podium=require "game.ui.results.podium",
     performance=require "game.ui.results.performance",
     next=require "game.ui.results.upnext",
 }
@@ -31,7 +32,7 @@ function M.is_page(name) return PAGE[name]~=nil end
 local function log(text) if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_REVEAL "..text) end end
 -- Three dots after the title: which of the pages is on screen.
 local function dots(self,x,page)
-    local index=({results=1,performance=2,next=3})[page]
+    local index=({podium=1,results=2,performance=3,next=4})[page]
     local count=state.result and state.result.championship and 2 or #model.PAGES
     for i=1,count do
         local c=i==index and self.accent or {.3,.36,.5,1}
@@ -46,9 +47,10 @@ function M.enter(self)
     local c=self.carry;c.keep_clock=true
     if c.page~=page then
         c.cues_by_page=c.cues_by_page or {}
-        local revisited=c.cues_by_page[page]~=nil
+        -- The podium is pure presentation (nothing is awarded on it), so choosing it again replays the ceremony, cues included.
+        local revisited=c.cues_by_page[page]~=nil and page~="podium"
         c.page,c.rt,c.done,c.guard,c.skipped=page,revisited and m.timeline.total+SETTLE or 0,revisited,0,revisited
-        c.played=c.cues_by_page[page] or {};c.cues_by_page[page]=c.played
+        c.played=revisited and c.cues_by_page[page] or {};c.cues_by_page[page]=c.played
     end
     if c.done then log("static") end
     self.m,self.reveal,self.accent,self.f,self.page=m,true,core.action.primary,frame.get(),PAGE[page]
@@ -64,7 +66,7 @@ function M.enter(self)
     end
     local title=view.text(self,L.left,672,m.title,18,self.accent)
     dots(self,L.left+view.text_width(title)+22,page)
-    if page~="results" then L.right(view.text(self,1210,672,m.kicker,16,view.muted)) end
+    if page~="results" then L.right(view.text(self,1210,672,m.kicker,18,view.muted)) end
     self.content=self.page.build(self,m)
     self.actions=view.group(self);self.into=self.actions
     for i,b in ipairs(m.buttons) do

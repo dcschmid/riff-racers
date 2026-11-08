@@ -47,9 +47,9 @@ function M.build(self)
     for i,c in ipairs({M.cyan,M.pink,M.orange}) do
         local n=view.box(self,644+(i-1)*11,360,6,13,c);gui.set_rotation(n,vmath.vector3(0,0,-28))
     end
-    self.credit=view.text(self,682,360,"A N  A R C A D E  R A C I N G  M I X",10,M.pale)
+    self.credit=view.text(self,682,360,"A N  A R C A D E  R A C I N G  M I X",18,M.pale)
     self.into=nil
-    self.build_label=view.text(self,0,0,require("game.core.build_info").label(),11,M.pale)
+    self.build_label=view.text(self,0,0,require("game.core.build_info").label(),18,M.pale)
     gui.set_pivot(self.build_label,gui.PIVOT_E)
 end
 function M.layout(self,l)

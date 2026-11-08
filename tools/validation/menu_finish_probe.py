@@ -16,10 +16,10 @@ try:
     fixture.tap('Left');fixture.tap('Left');run.wait('SHELL_DIFFICULTY warm_up')
     fixture.tap('Return');run.wait('SHELL_STATE RACE')
     run.wait('SHELL_STATE RACE_FINISH',1200);run.wait('SHELL_RESULTS_FINAL',60)
-    run.wait('SHELL_RESULT_PAGE results');run.wait('SHELL_REVEAL ready',30)
+    run.wait('SHELL_RESULT_PAGE podium');run.wait('SHELL_REVEAL ready',30)
     fixture.shot('results-direct-actions')
     awarded=re.search(r'SHELL_RESULTS_FINAL fans=(\d+)',run.log.read_text()).group(1)
-    for page in ('performance','next','results'):
+    for page in ('results','performance','next','podium'):
         next_page(run,page);run.wait('SHELL_REVEAL ready',30);time.sleep(.3)
     # Details can be revisited without awarding or unlocking a second time.
     assert run.log.read_text().count('SHELL_RESULTS_FINAL')==1,'detail navigation repeated the result commit'

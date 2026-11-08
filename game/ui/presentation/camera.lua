@@ -1,4 +1,12 @@
 local M={}
+-- Place the scene camera. The vertical fov keeps the 16:9 horizontal field in narrower windows (the GUI canvas is that 16:9 frame).
+function M.set(pos,target,fov)
+    local w,h=window.get_size();local aspect=w/math.max(h,1)
+    if aspect<16/9 then fov=2*math.atan(math.tan(fov/2)*16/9/aspect) end
+    local matrix=vmath.matrix4_look_at(vmath.vector3(pos[1],pos[2],pos[3]),vmath.vector3(target[1],target[2],target[3]),vmath.vector3(0,1,0))
+    go.set_position(vmath.vector3(pos[1],pos[2],pos[3]),"/camera");go.set_rotation(vmath.quat_matrix4(vmath.inv(matrix)),"/camera")
+    go.set("/camera#camera","fov",fov)
+end
 local function smooth(t) t=math.max(0,math.min(1,t));return t*t*(3-2*t) end
 function M.update(mode,t,reduced,height)
     local w,h=window.get_size();local aspect=w/math.max(h,1)

@@ -10,7 +10,7 @@ local HIDDEN={PAUSE=true,HELP=true,RECONNECT=true,RESULTS=true,RACE_LOADING=true
 local ctx={dt=0}
 function init(self)
     -- Opt-in art review captures (racing.showcase) frame the characters without HUD.
-    if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post(".","disable") end
+    if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post("#","disable") end
     self.hud=hud.new()
     ctx.theme_definitions=require("game.ui.theme_probe").definitions()
     -- racing.hud_preview=<scenario>: draw the HUD from a scripted synthetic session (probes, art review).
@@ -56,6 +56,7 @@ function update(self,dt)
     if self.coop then require("game.ui.coop.hud").visible(self.coop,false) end
     hud.visible(self.hud,not hidden)
     if hidden then return end
+    ctx.entrant=session.devcap_target
     ctx.dt,ctx.screen=wall,screen
     ctx.records=state.settings and state.settings.records
     ctx.profile=state.settings

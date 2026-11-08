@@ -31,6 +31,8 @@ local weather=require "game.core.weather.manager"
 local weather_gameplay=require "game.core.weather.gameplay"
 local puddles=require "game.core.weather.puddles"
 local shelter=require "game.core.weather.shelter"
+local pit=require "game.core.pit.manager"
+local tyres=require "game.core.pit.tyres"
 local M={}
 local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
 function M.new(world,track,environment,options)
@@ -75,6 +77,7 @@ function M.new(world,track,environment,options)
     if session.weather.enabled then require("game.core.weather.atmosphere").bind(session.weather.atmosphere,track) end
     session.puddles=session.weather.enabled and puddles.build(track) or {}        -- standing water at planned places (needs the node headings of query.prepare)
     session.puddle_state={}
+    session.pit=pit.session(track)                                                -- pit lane bays and the decision clock (nil without a lane)
     session.shelter=session.weather.enabled and shelter.build(track.id) or {}      -- roofed places (rain and snow do not fall there)
     session.feedbacks,session.banners={},{}
     session.assists=options.assists or {auto_recovery=true,track_guidance=true}
@@ -150,11 +153,16 @@ function M.step(session,input,dt,autoplay,player_inputs)
     for i,kart in ipairs(session.karts) do
         kart.boost_ready=kart.groove>=session.world.remix.cost and kart.remix_time<=0
         local p=session.participants[i];local human=p.type=="human" and not autoplay
+        -- The pit machine advances before the driver decides (it hands the driver the lane's own line on the
+        -- approach); its pace reaches the kart in the multiplier window below, like the road's.
+        kart.pit_pace=pit.step(session,i,kart,dt)
         local controls=race.drivers[i].finished and idle or human and (player_inputs and player_inputs[p.player_slot] or input) or ai_driver.step(session.ai[i],kart,session.track,session.karts,session.ai_config,race.drivers[i].laps,session.clock.time,race.drivers[i],dt,session.profiles[i])
         controls=controls or idle
+        if kart.pit_halt then controls=idle end      -- the bay holds the car: nobody drives it, player or AI
         if race.drivers[i].finished or (not human and session.ai[i].reset_until and session.clock.time<session.ai[i].reset_until) then controls=idle end
         if not race.drivers[i].finished then
             if human and controls.recover then M.respawn(session,i) end
+            if human and controls.pit then pit.request(session,i,kart) end   -- request / cancel (one-shot)
             if human and controls.boost then remix.request(session.bus,kart,i,session.world.id) end
             if not human and session.ai_config.quality then
                 if kart.groove>=session.world.remix.cost and kart.speed>quality.parameters.boost_min_speed and math.abs(controls.steer)<quality.parameters.boost_max_steer and controls.boost then
@@ -173,6 +181,13 @@ function M.step(session,input,dt,autoplay,player_inputs)
         zones.grip(session,i)
         weather_gameplay.apply(kart,session.weather.gameplay)
         puddles.kart(session,i,kart,dt)
+        -- Pit pace (the lane's own speed) and the racer's rubber reach the kart through the same caller
+        -- slots the road uses; a dry road and a racing racer leave both at 1 (nothing changed).
+        if kart.pit_pace then
+            local maximum=session.profiles[i].tuning.maximum_speed
+            kart.speed_scale=(kart.speed_scale or 1)*math.min(1,kart.pit_pace/maximum)
+        end
+        if kart.tyres then kart.grip_scale=(kart.grip_scale or 1)*tyres.scale(kart.tyres,session.weather and session.weather.gameplay) end
         controller.step(kart,controls,profile.tuning,profile.handling,session.env,dt,function(event,data)
             data.driver_id=i
             if event=="land" then data.ramp_id=kart.ramp end

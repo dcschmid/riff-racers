@@ -8,8 +8,8 @@ local M={}
 function M.build(self,m)
     local F,P=L.field,{rows={}}
     P.head=view.group(self);self.into=P.head
-    view.text(self,F.x+4,F.title_y,"FINAL STANDINGS",16,view.muted)
-    L.right(view.text(self,F.x+F.w,F.title_y,m.field_size.." RACERS",16,view.muted))
+    view.text(self,F.x+4,F.title_y,"FINAL STANDINGS",18,view.muted)
+    L.right(view.text(self,F.x+F.w,F.title_y,m.field_size.." RACERS",18,view.muted))
     self.into=nil
     local n=math.max(1,#m.field)
     local rh=math.max(22,math.min(34,math.floor((F.top-F.bottom)/n)))

@@ -20,7 +20,7 @@ local function build_cards(self)
         local y=CARD.y-(i-1)*CARD.pitch
         skin.button(self,CARD.x,y,CARD.w,row.name,row.id,{h=CARD.h,size=29,pad=25,dy=27,row=true,nudge=false})
         for j,line in ipairs(widgets.wrap(row.description,43)) do
-            if j<=2 then skin.text(self,CARD.x+25,y-5-(j-1)*22,line,17,T.pale,CARD.w-50) end
+            if j<=2 then skin.text(self,CARD.x+25,y-5-(j-1)*22,line,18,T.pale,CARD.w-50) end
         end
         self.toggles[i]=controls.toggle(self,CARD.x+CARD.w-72,y+27,108,43,row.on,{size=21,round=true,tau=T.motion.switch,on_color=T.orange})
     end
@@ -29,17 +29,17 @@ local function build_promise(self)
     local y=250
     skin.panel(self,CARD.x,y,CARD.w,72)
     icons.check(self,CARD.x+33,y,30,T.orange)
-    skin.text(self,CARD.x+63,y+13,model.PROMISE[1],17,T.white,CARD.w-85)
-    skin.text(self,CARD.x+63,y-10,model.PROMISE[2],16,T.pale,CARD.w-85)
-    if self.m.tour then skin.text(self,CARD.x+63,y-28,model.TOUR_NOTE,13,T.orange) end
+    skin.text(self,CARD.x+63,y+13,model.PROMISE[1],18,T.white,CARD.w-85)
+    skin.text(self,CARD.x+63,y-10,model.PROMISE[2],18,T.pale,CARD.w-85)
+    if self.m.tour then skin.text(self,CARD.x+63,y-28,model.TOUR_NOTE,18,T.orange) end
 end
 local function build_context(self,world,track)
     local row=self.dm.rows[self.dm.committed]
-    skin.display(self,L.col,177,"RACE DIFFICULTY",15,T.orange)
+    skin.display(self,L.col,177,"RACE DIFFICULTY",18,T.orange)
     skin.display(self,L.col,148,row.name,31,(L.TONES[row.tone] or L.TONES.standard).label[2],512)
-    skin.text(self,L.col,121,(self.m.from_setup and row.racers.." RACERS / "..row.laps.." LAPS / " or "").."FANS "..row.fans,17,T.pale)
-    if self.m.tour then skin.text(self,L.col,96,"CO-OP TOUR",16,T.muted)
-    elseif self.m.from_setup then skin.text(self,L.col,96,string.upper(track.name).."  -  "..string.upper(world.config.name),16,T.muted,512) end
+    skin.text(self,L.col,121,(self.m.from_setup and row.racers.." RACERS / "..row.laps.." LAPS / " or "").."FANS "..row.fans,18,T.pale)
+    if self.m.tour then skin.text(self,L.col,96,"CO-OP TOUR",18,T.muted)
+    elseif self.m.from_setup then skin.text(self,L.col,96,string.upper(track.name).."  -  "..string.upper(world.config.name),18,T.muted,512) end
 end
 local function help_words(self)
     local category=self.focus<=self.m.count and "row" or "back"
@@ -70,7 +70,7 @@ function M.enter(self)
         dmodel.context{track_name=track.name,world_name=world.config.name,laps=self.dm.rows[self.dm.committed].laps,tour=self.m.tour} or model.context(self.m))
     build_cards(self);build_promise(self);build_context(self,world,track)
     skin.button(self,L.buttons.back.x,L.bar_y,L.buttons.back.w,"BACK","assists_back",{size=24,nudge=false,pad=30})
-    if state.error then skin.text(self,L.panel.x,151,state.error,15,T.orange,L.panel.w) end
+    if state.error then skin.text(self,L.panel.x,151,state.error,18,T.orange,L.panel.w) end
     self.panelg=setup.layer(self,T.motion.stagger);self.detailg=setup.layer(self,T.motion.stagger)
     panel.build(self);panel.show(self,self.shown)
     setup.finish(self);help_words(self)

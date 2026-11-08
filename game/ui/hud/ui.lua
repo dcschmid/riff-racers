@@ -3,6 +3,7 @@
 -- reach the GUI (no per-frame vector allocation, no redundant gui.set_* calls). Colours are {r,g,b,a} tables.
 local view=require "game.ui.common.view"
 local M={}
+local MIN_PX=require("game.ui.common.tokens").type.min
 local V3,V4=vmath.vector3(),vmath.vector4()
 local SHADOW_DX,SHADOW_DY=1.6,-2.2
 function M.scene() return view.new() end
@@ -37,7 +38,7 @@ function M.text(scene,parent,x,y,o)
         gui.set_outline(n,vmath.vector4(.02,.025,.06,o.outline or 1))
         return n
     end
-    local item={x=x,y=y,s=o.scale or 1,fit=1,str="",on=true,maxw=o.maxw}
+    local item={x=x,y=y,s=o.scale or 1,fit=1,str="",on=true,maxw=o.maxw,base=o.font=="display" and 56 or 22}
     if o.shadow then
         item.shade=make()
         gui.set_color(item.shade,vmath.vector4(.01,.012,.03,.75))
@@ -60,9 +61,19 @@ function M.put(item,str)
     item.str=str
     gui.set_text(item.node,str)
     if item.shade then gui.set_text(item.shade,str) end
-    if item.maxw then   -- long names shrink to fit their column
+    if item.maxw then   -- long names shrink to fit their column, never below the minimum text height; then they are cut
         local w=view.text_width(item.node,item.s)
-        item.fit=w>item.maxw and item.maxw/w or 1
+        local fit=w>item.maxw and item.maxw/w or 1
+        local floor=MIN_PX/(item.s*item.base)
+        if floor<1 and fit<floor then
+            fit=floor
+            local text=str
+            while #text>1 and view.text_width(item.node,item.s*fit)>item.maxw do
+                text=text:gsub("[%z\1-\127\194-\244][\128-\191]*$","");gui.set_text(item.node,text.."...")
+            end
+            if item.shade then gui.set_text(item.shade,gui.get_text(item.node)) end
+        end
+        item.fit=fit
         M.scale(item,item.s,true)
     end
 end

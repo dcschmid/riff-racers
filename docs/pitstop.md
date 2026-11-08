@@ -1,0 +1,112 @@
+# Pit stop, tyre wear and race strategy (World 1, all five tracks)
+
+Gameplay on top of the existing pit lane infrastructure (`game/core/track/pitlane.lua` stayed
+infrastructure: road surface, recovery, the AI line). One machine serves the player and every AI driver
+with one pace and one rule; drivers differ only in what they decide. Data authority:
+`game/content/foundation/pitstop.json` (generated `foundation/pitstop.lua`; edit JSON + `./tools/assets data`).
+
+## Modules
+
+| file | role |
+|---|---|
+| `game/core/pit/manager.lua` | the machine: request → entry → speed zone → bay/queue → service → release → exit → merge; bay bookings on the session (`session.pit`), never global |
+| `game/core/pit/tyres.lua` | arcade rubber: one condition per racer (1.0..0), continuous dt-based wear, the grip curve, DRY/WET/SNOW fit to the road |
+| `game/core/ai/pit.lua` | per-driver strategy from the resolved personality (`ai/quality.lua`) + the race seed: stint length, weather call, no fixed box lap |
+| `game/main/runtime.lua` | the single orchestrator: machine step before the driver decides, pace/rubber in the multiplier window with the weather, request/cancel from the one-shot action |
+| `game/ui/hud/w_pit.lua` | one BR-cluster line: rubber (`DRY 84%`) while racing, the machine in words on the lane |
+
+State trail: `RIFF_PIT state=… s=… bay=…`.
+
+## Rules that hold everywhere
+
+- Commitment is the lane mouth: a request cancels until the kart reaches the lane; a second press cancels,
+  a third asks again. No half-stops, no double service (`p.fitted`), no teleport in or out.
+- The lane pace is the lane's own authored profile (`pitlane.points[].speed`, 12.5–21 m/s on the five lanes,
+  cap multiplier in the data). It reaches the kart through `kart.speed_scale` exactly where the weather
+  writes its scalars; rubber through `kart.grip_scale` in the same window. A racing racer and a dry road
+  leave both at 1: nothing that raced before races differently.
+- Bays are exclusive and booked once (`pitlane.bays[]` + `bay.lane` stop point). Six bays on Cathedral and
+  Razorline, ten/twelve elsewhere; a queued racer stops one `queue_gap` behind the last held bay and, when
+  no bay opens within `hold_time`, drives out with the lane and rejoins — no softlock, no double file.
+  Booking begins after entering the speed-limited state. `speed_end` is the authored
+  exit marker beyond the bays, so it must never gate booking. Approach/queue pace
+  remains capped by the authored lane profile. The native QA regression uses the
+  actual Iron Chorus anchors; the Bridge `pitstop` case drives service through merge.
+- Rubber lives with the lane: on a track without a lane nothing touches a kart (no `kart.tyres`, the road's
+  own multipliers stay exactly the road's — the weather suites hold every lane-less session). Wear starts
+  where a service bay exists; without one, ageing a tyre could never be undone.
+- Rubber wears only while the wheels turn, from speed, steering, drifting, braking, the road (wet/snow) and
+  the compound fit; arcade-mild by design (`base_wear` per second; clean stint vs stint of drifts ≈ 1:2).
+  The grip curve is continuous through the 0.70/0.50/0.30/0.15 thresholds (loss 0→34 %, `tyres.grip_loss`).
+- A stop pays the lane plus `service_time_min..max` (2–4 s) — about 0.23–0.31 of a clean lap on the five
+  lanes. Strategy is time, never a bonus: no speed, grip or position is handed to anyone.
+- Recovery is machine-safe: a racer the lane loses for `hold_time` races again; a stopped, serviced car
+  keeps its bay until it drives out.
+- Compound choice follows the road (`w.gameplay` term/snow_share), never the sky label; the service fits
+  fresh rubber on the compound the road wants, inside the lane only.
+
+## Strategy (twelve drivers, one seed)
+
+Decisions ride the resolved personality (`risk`, `composure`, `patience`) and the race seed
+(`ai/random.lua` streams, identity-keyed): stint length = race length × (0.55 ± 0.30·seeded) for the first
+stop, the road breaking under the compound is an honest weather call, the last `last_lap_lockout` laps and
+every Warm-Up (3 laps) run on one set. Undercut, late stop, two-stop (races of `two_stop_laps`+) and
+no-stop fall out of these numbers; the field spreads its stops instead of sharing one lap.
+Difficulty moves decision quality, never the rules.
+
+## Where the lane rules live
+
+- lane geometry/exploits: `tools/validation/pitlane.py`, `pit_probe.py` (3–14 s loss vs the racing line,
+  gates once, walls, recovery) — unchanged, still authoritative
+- behaviour contract: `tests/pitstop.lua` (machine walk, exclusivity, queue release, rubber curve,
+  strategy spread) inside `./tools/validate`
+- warm-up never forces a stop; `foundation_probe` counts machine lane visits apart from racing intrusions
+- player action: `pit` (T / LEFT FACE, rebindable through the Settings controls screen, one-shot like
+  Remix/Recover); HUD line above the speed numeral
+
+## Balance table (clean reference pace, machine-computed)
+
+| lane | lap | wear/lap | 3/5/7/9/11 laps spent | stop cost |
+|---|---|---|---|---|
+| Iron Chorus | ~89 s | 0.108 | 0.33 / 0.54 / 0.76 / 0.98 / 1.0 | ~21 s ≈ 0.24 lap |
+| Razorline Riot | ~84 s | 0.107 | 0.32 / 0.53 / 0.75 / 0.96 / 1.0 | ~26 s ≈ 0.31 lap |
+| Cathedral of Ash | ~112 s | 0.141 | 0.42 / 0.70 / 0.99 / 1.0 / 1.0 | ~27 s ≈ 0.24 lap |
+| Thunderforge | ~107 s | 0.139 | 0.42 / 0.69 / 0.97 / 1.0 / 1.0 | ~25 s ≈ 0.23 lap |
+| Frostfire Run | ~108 s | 0.145 | 0.44 / 0.73 / 1.0 / 1.0 / 1.0 | ~25 s ≈ 0.23 lap |
+
+Warm-Up always keeps its set; Headliner is the first race where a stop pays; Encore/Legendary run the
+field onto fresh rubber — worn rubber is a mild, constant price, never a cliff, so no-stop stays a
+gambit, not an error.
+
+## Extension points (documented, not built)
+
+Damage repair hooks into the service (`manager.lua` service step); future worlds need only a lane with
+markers/bays (the machine derives anchors per track); a pit-fee or second-stop tuning is data, not code.
+
+## The initial visible-service prototype (2026-11-08, superseded below)
+
+Gameplay never changed here; every line below reads the machine, never writes it — a broken visual can
+never break a service, and no visual invents a state the machine did not cross.
+
+| slice | file | what it shows |
+|---|---|---|
+| wheel swap | `game/core/racers/view.lua` | the service phase (`kart.pit.service`) drives the four wheels off their hubs (lift + rest beside the bay) and back as new rubber; `reset()` seats them again |
+| compound skin | `game/core/racers/view.lua` | the fitted compound reads on the wheel face (dry neutral, wet cool-blue, snow pale) via the wheel `tint`, so a change is visible, not announced |
+| working crew | `game/core/environment/life.lua` | a `pit-crew` prop beside a bay under service sways at 2.4× (own clock, no phase snap); crew assets stay authored props, never statues mid-service |
+| release chime | `manager.lua` emits `pit_release` on the session bus (guarded); `audio/feedback.lua` plays one chime for the driver's own let-go |
+| pit framing | `camera/chase.lua` `pit_fov` | a racer standing at its bay gets +6° FOV through the same follow math — crew and wheels in frame, no cut, AI cameras untouched (they have none) |
+| advisor | `game/core/pit/advisor.lua` → `hud/present.lua` → `w_pit.lua` | one line, only when it is worth reading: last lap stays quiet whatever the rubber; ≤30% asks (NOW), ≤50% plans (PLAN), a road that wants other rubber calls the compound; a suggestion, the fingers decide |
+
+## Into the Pits production improvement (2026-11-08)
+
+The earlier wheel sway and accelerated decorative props have been replaced at the serviced kart by four articulated corner mechanics. `racers/pit_service.lua` draws at most two nearby services (eight technicians/eight spare wheels), using the existing kart's exact front/rear wheel factories and anchors. `racers/service_motion.lua` defines the normalized tool, removal and installation stages. Technicians use the registered Metal crew identity, a 16-bone single-root skin and three baked hub-height clips. The existing crew props remain part of the authored garage dressing.
+
+All presentation reads the production service clock. Rubber is now fitted at 74% service progress, when the new wheels reach all four hubs; the kart remains halted until release. `audio/pit.lua` plays two wrench passes and a mounting accent from registered CC0 source derivatives. The HUD retains tyre condition alongside advice, names the currently assigned bay, and explicitly says SERVICE COMPLETE. Bay ownership is per stop; permanent personal bays are not implemented. Weather compounds use the existing wheel meshes with a tint; dedicated wet/snow tread geometry is still absent.
+
+`main/devcap.lua` extends the existing director with explicit development-only camera plans and read-only 10 Hz state/frame/window logs. The optional end-stint fixture initializes lap four and 28% condition; it never changes subsequent wear, grip or AI decisions. QA media options can send a single normal pit control or initialize an AI convoy on the authored approach. They are ignored by release builds. `tools/devlog/capture_pit.py` records the actual owned GPU window and isolated PulseAudio monitor. It does not build or modify game state. Raw dimensions, native crop, configuration and wall-clock start are retained with every take.
+
+The service target is the authored `pitlane.bays[].x/z` on the marked apron, not `bay.lane` on the through lane. `pit/bay_path.lua` derives a per-bay approach/return detour inside the existing drivable apron; AI and the development input pilot follow it. The final approach aims at the actual stop point, and the machine requires physical proximity before halting for service. Lane progress alone cannot trigger service. Through-lane traffic keeps the original pit line. No road, wall or bay geometry was moved for filming.
+
+Crew models explicitly disable `create_go_bones`: the animation uses the GPU skeleton and has no attached objects. This avoids allocating 16 otherwise unused game objects per technician. Confirmed against the Defold 1.14.0 model schema; no game.project capacity change.
+
+The original balance table above predates apron parking. The Iron Chorus native entry-to-merge fixture changed from 19.65 s to 23.98 s after the physical detour into the box. These are partial-race fixture timings, not complete grid-start lap measurements. Service duration, tyre wear/grip and AI traits were not retuned for the trailer. The media pilot now keeps following the pit line until the physical exit before handing controls to ordinary racing AI; the earlier merge-state observation alone was too early for that handoff.

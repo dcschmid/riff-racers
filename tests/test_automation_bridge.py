@@ -2,6 +2,7 @@
 import configparser
 import json
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -22,7 +23,7 @@ class AutomationBridge(unittest.TestCase):
     def test_pin_matches_settings_overlay(self):
         pin = json.loads((ROOT / 'tools/automation-bridge.json').read_text())
         text = (ROOT / 'tools/automation-bridge.settings').read_text()
-        self.assertEqual(pin['version'], '2.5.0')
+        self.assertEqual(pin['version'], '2.6.0')
         self.assertIn('dependencies#0 = ' + pin['url'], text)
         self.assertTrue(pin['url'].endswith('/refs/tags/%s.zip' % pin['version']), 'a tag, never a branch')
         self.assertRegex(pin['sha256'], r'^[0-9a-f]{64}$')
@@ -53,6 +54,8 @@ class AutomationBridge(unittest.TestCase):
         for kwargs in ({'variant': 'release'}, {'platform': 'wasm-web'}, {'platform': 'x86_64-win32'}, {'compatibility': True}):
             with self.assertRaises(RuntimeError):
                 build_args(bridge=True, **kwargs)
+        with self.assertRaises(RuntimeError):
+            build_args(bridge=True, commands=('resolve', 'build', 'bundle'))
 
     def test_release_tooling_does_not_ask_for_the_bridge(self):
         for name in ('tools/release/build.py', 'tools/defold_build.py'):
@@ -64,6 +67,13 @@ class AutomationBridge(unittest.TestCase):
         self.assertIn("sys.argv+=['--output','build/bridge']", text)
         self.assertIn("raise ValueError('--bridge needs the debug variant')", text)
         self.assertIn('unshare', text)       # automation-smoke runs inside a private network namespace
+
+    def test_bridge_cannot_enter_an_unisolated_probe_or_bundle_path(self):
+        for action in ('smoke', 'input-smoke', 'pit-probe', 'bundle'):
+            result = subprocess.run([sys.executable, str(ROOT / 'tools/defold'), action, '--bridge'],
+                                    capture_output=True, text=True, timeout=10)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('--bridge only supports build, run and automation-smoke', result.stdout + result.stderr)
 
 
 if __name__ == '__main__':

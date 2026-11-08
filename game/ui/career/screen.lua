@@ -9,7 +9,7 @@ local function filters(self)
     local list={{id="all",name="All Difficulties"}}
     for _,d in ipairs(difficulty.data) do list[#list+1]={id=d.id,name=d.name} end
     for i,d in ipairs(list) do
-        local b=P.button(self,60+(i-1)*194,558,184,d.name,"career_filter:"..d.id,false,{h=34,size=17,pad=14,row=true})
+        local b=P.button(self,60+(i-1)*194,558,184,d.name,"career_filter:"..d.id,false,{h=34,size=18,pad=14,row=true})
         b.selected=(state.career_filter or "all")==d.id
     end
 end
@@ -18,8 +18,8 @@ function M.enter(self)
     local worlds=require("game.core.championship.worlds").available()
     local w=state.career_world and require("game.core.championship.worlds").get(state.career_world)
     P.begin(self,w and "MY RACING CAREER / WORLD RECORDS" or "RIFF RACERS / YOUR STAGE. YOUR LEGACY.",w and w.name or "MY RACING CAREER",w and w.world_id or #worlds==1 and worlds[1].world_id)
-    P.text(self,942,662,w and "YOUR PERSONAL BESTS" or "THE WORLD TOUR",13,P.cyan)
-    P.text(self,942,636,w and string.upper(w.genre or w.world_name) or #worlds.." "..(#worlds==1 and "WORLD" or "WORLDS").." AVAILABLE",16,P.muted,270)
+    P.text(self,942,662,w and "YOUR PERSONAL BESTS" or "THE WORLD TOUR",18,P.cyan)
+    P.text(self,942,636,w and string.upper(w.genre or w.world_name) or #worlds.." "..(#worlds==1 and "WORLD" or "WORLDS").." AVAILABLE",18,P.muted,270)
     filters(self)
     if w then require("game.ui.career.detail").build(self,state.settings,w,state.career_filter)
     else overview.build(self,state.settings,state.career_filter) end

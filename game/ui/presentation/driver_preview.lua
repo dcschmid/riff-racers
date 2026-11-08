@@ -10,11 +10,19 @@ function M.create(id,position,rotation,clip)
     model.play_anim(actor.url,clip or "stand_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.12})
     return actor
 end
+-- Podium performance: an own-rig intro clip once, then its hold loop. `delay` staggers the three podium actors.
+function M.perform(actor,intro,hold,rate)
+    if not actor then return end
+    if intro==hold then model.play_anim(actor.url,hold,go.PLAYBACK_LOOP_FORWARD,{blend_duration=.15,playback_rate=rate or 1});return end
+    model.play_anim(actor.url,intro,go.PLAYBACK_ONCE_FORWARD,{blend_duration=.12},function()
+        if go.exists(actor.root) then model.play_anim(actor.url,hold,go.PLAYBACK_LOOP_FORWARD,{blend_duration=.2}) end
+    end)
+end
 function M.delete(actor) if actor then go.delete(actor.root,true) end end
 function M.raise(actor,trophy_factory)
     if not actor then return end
     local hand=model.get_go(actor.url,"hand.R")
-    local trophy=factory.create(trophy_factory)
+    local trophy=factory.create(trophy_factory,nil,nil,nil,1.35)
     go.set_parent(trophy,hand,false)
     actor.hand,actor.trophy=hand,trophy
     go.set_position(vmath.vector3(0,.045,0),trophy)

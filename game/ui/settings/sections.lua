@@ -46,7 +46,7 @@ function M.options(self)
   local n=#self.definitions;local track=312;local h=track*model.VISIBLE/n
   view.box(self,824,308,2,track,{.2,.3,.43,.7})
   view.box(self,824,464-h/2-(self.carry.first-1)*track/n,3,h,T.cyan)
-  skin.text(self,712,99,string.format("%d-%d / %d",self.carry.first,math.min(n,self.carry.first+model.VISIBLE-1),n),16,T.muted)
+  skin.text(self,712,99,string.format("%d-%d / %d",self.carry.first,math.min(n,self.carry.first+model.VISIBLE-1),n),18,T.muted)
  end
  if category.id~="credits" then
   skin.button(self,316,99,360,"RESET "..category.label,"reset_category",{h=40,size=18,pad=20,row=true,nudge=false})

@@ -1,0 +1,175 @@
+-- Development-only media director, dormant unless explicit cap_* options are set.
+-- Camera/logging are read-only. The optional cap_stint startup fixture below declares
+-- its initial lap/tyre state; all later gameplay uses the production systems.
+-- 1. racing.cap_log=1 (or any cap_plan): print the race as machine-readable lines (CAPINFO / CAPGRID / CAP samples at 10 Hz / CAPEV events / CAPCAM)
+--    so footage can be searched for overtakes, battles, jumps, shortcuts and rivalry afterwards.
+-- 2. racing.cap_plan="T:MODE;T:MODE;..." (T = race seconds): switches the camera of the player's kart between modes during one take.
+--    Modes: chase | low | wide | mid | lowwide | high | chase:DIST:HEIGHT:FOV:LOOK | <rig> | view:<rig> | orbit:R:H:FOV:SPEED:A0 | fix:AHEAD:LAT:H:FOV
+local build=require "game.core.build_info"
+local events=require "game.core.audio.events"
+local chase=require "game.core.camera.chase"
+local M={}
+local function cfg(key,default) return build.dev_config("racing."..key,default) end
+local function round(v,n) local m=10^(n or 1);return math.floor((v or 0)*m+.5)/m end
+local PRESETS={
+    chase={kind="chase"},
+    low={kind="chase",distance=3.6,height=.8,base_fov=68,look_ahead=7},
+    wide={kind="chase",distance=18,height=9,base_fov=60,look_ahead=14},
+    mid={kind="chase",distance=5,height=1.7,base_fov=64,look_ahead=6},
+    lowwide={kind="chase",distance=4.4,height=.65,base_fov=80,look_ahead=8},
+    high={kind="chase",distance=11,height=11,base_fov=58,look_ahead=12},
+}
+-- kart-relative rigs: offset and target are in the kart frame (x right-ish, y up, z forward), like game.main.showcase
+local RIGS={
+    pit={o={3.3,3.6,5.4},t={0,.7,0},fov=57},
+    pit_side={o={3.4,3.8,0},t={0,.65,0},fov=70},
+    wheel_front={o={3.2,1.15,2.65},t={1,.4,1.0},fov=47},
+    wheel_rear={o={3.2,1.15,-2.8},t={1,.4,-1.0},fov=47},
+    pit_high={o={5.8,6.7,5.7},t={0,.6,0},fov=47},
+    v1={o={2.0,1.15,2.9},t={0,.75,0},fov=34},v2={o={-1.7,1.55,-3.2},t={0,.85,0},fov=34},v3={o={3.6,.9,0},t={0,.62,0},fov=30},
+    v5={o={26,6,-8},t={-3,2,6},fov=58},v7={o={0,34,-62},t={0,2,24},fov=52},v9={o={0,2.6,-9},t={0,16,70},fov=64},v10={o={-5,3.5,-14},t={0,8,40},fov=70},
+    front={o={1.6,1.2,7.5},t={0,.9,-2},fov=52},lowfront={o={1.2,.5,6.2},t={0,.9,-1},fov=64},
+    sidewide={o={8,1.7,-1},t={0,.9,0},fov=54},sidelow={o={6.5,.6,-2},t={0,.8,1},fov=58},
+    heli={o={0,15,-17},t={0,0,8},fov=62},rear34={o={-3.4,1.5,-6.5},t={0,.9,2},fov=48},
+}
+local function parse_mode(text)
+    local a={};for part in string.gmatch(text,"[^:]+") do a[#a+1]=part end
+    local name=a[1]
+    if name=="chase" and #a>1 then return {kind="chase",distance=tonumber(a[2]),height=tonumber(a[3]),base_fov=tonumber(a[4]),look_ahead=tonumber(a[5])} end
+    if PRESETS[name] then return PRESETS[name] end
+    local rig=RIGS[name=="view" and a[2] or name]
+    if rig then return {kind="rig",rig=rig} end
+    if name=="orbit" then return {kind="orbit",r=tonumber(a[2]) or 8,h=tonumber(a[3]) or 2.2,fov=tonumber(a[4]) or 50,speed=tonumber(a[5]) or .35,a0=tonumber(a[6]) or 2.6} end
+    if name=="fix" then return {kind="fix",ahead=tonumber(a[2]) or 45,lat=tonumber(a[3]) or 16,h=tonumber(a[4]) or 3,fov=tonumber(a[5]) or 42} end
+    error("devcap: unknown camera mode "..text)
+end
+local LOGGED={"jump","jump_landing","boost_pad","special_route_enter","special_route_complete","special_route_failed","race_incident","rivalry_change",
+    "rivalry_resolved","hazard_hit","recovery","drift_boost","land"}
+local function flat(data)
+    local out={}
+    for k,v in pairs(data or {}) do
+        local t=type(v)
+        if t=="number" then out[k]=round(v,3) elseif t=="string" or t=="boolean" then out[k]=v end
+    end
+    return out
+end
+local function emit(line,st,tag,payload)
+    local now=round(st.session.race.elapsed,2)
+    if payload.t then payload.te=now else payload.t=now end      -- an event that carries its own time (race_incident: contact start) keeps it; te = when it was logged
+    payload.w=round(socket.gettime(),3)
+    print(tag.." "..json.encode(payload))
+end
+function M.attach(self,session)
+    if cfg("cap_sfx_only","0")=="1" then require("game.core.audio.service").set_category_volume("music",0) end
+    if cfg("cap_stint","0")=="1" then
+        for i,k in ipairs(session.karts) do
+            k.tyres=require("game.core.pit.tyres").new("dry");k.tyres.condition=.28
+            local d=session.race.drivers[i];d.laps=3;d.passed=d.passed+3*#session.track.checkpoints
+        end
+        print("CAPFIXTURE end-stint: initial lap 4, condition 28%; subsequent wear, grip, advice and strategy are production-owned")
+    end
+    local st={session=session,plan={},index=0,next_sample=0,mode=PRESETS.chase,mode_name="chase",shot_start=0}
+    for entry in string.gmatch(cfg("cap_plan",""),"[^;]+") do
+        local t,rest=string.match(entry,"^%s*([%d%.]+):(.+)$")
+        if t then
+            local target,mode=string.match(rest,"^@([^:]+):(.+)$")
+            if target then st.uses_targets=true else mode=rest end
+            st.plan[#st.plan+1]={t=tonumber(t),text=rest,mode=parse_mode(mode),target=target}
+        end
+    end
+    st.active=#st.plan>0 and session.mode~="coop"
+    st.target=1
+    st.log=st.active or cfg("cap_log","0")=="1"
+    self.devcap=st
+    if not st.log then return end
+    print("CAPINFO "..json.encode({track=session.track.id,difficulty=session.difficulty and session.difficulty.id,seed=session.seed,laps=session.track.laps,
+        length=round(session.track.length,1),w=round(socket.gettime(),3),plan=cfg("cap_plan",""),drivers=#session.karts}))
+    local grid={}
+    for i,e in ipairs(session.entries) do grid[i]={i,e.driver,e.kart,e.grid_slot,session.participants and session.participants[i] and session.participants[i].type or "?"} end
+    print("CAPGRID "..json.encode(grid))
+    for _,name in ipairs(LOGGED) do
+        events.on(session.bus,name,function(data) local p=flat(data);p.e=name;emit(nil,st,"CAPEV",p) end)
+    end
+end
+local function sample(st,session)
+    local race=session.race
+    local rows,ais={},{}
+    for i,k in ipairs(session.karts) do
+        local d=race.drivers[i]
+        rows[i]={i,d.position,d.laps,round(k.track_distance,1),round(k.track_lateral,1),round(k.speed,1),k.grounded and 0 or 1,k.drifting and 1 or 0,
+            (k.boost_time or 0)>0 and 1 or 0,d.finished and 1 or 0,round(k.x,1),round(k.z,1),round(k.y,1),round(d.finish_time or 0,2),k.pit and k.pit.state or "",k.pit and round(k.pit.service,3) or 0,k.tyres and round(k.tyres.condition,3) or 1,k.tyres and k.tyres.compound or "dry"}
+        local ai=session.ai[i]
+        if ai then ais[i]={tostring(ai.state or ""),tostring(ai.reason or ""),type(ai.route)=="table" and tostring(ai.route.id) or "",round(ai.pressure or 0,2),ai.near_count or 0} end
+    end
+    local width,height=window.get_size()
+    emit(nil,st,"CAP",{ph=race.phase,k=rows,a=ais,width=width,height=height,frame=st.frame})
+end
+local function place_fix(st,session,kart,mode)
+    local track=session.track
+    local node,left=kart.track_node or 1,mode.ahead
+    local count=#track.points
+    while left>0 do local p=track.points[node];left=left-p.length;node=node%count+1 end
+    local p=track.points[node]
+    local side=vmath.vector3(math.cos(p.yaw),0,-math.sin(p.yaw))
+    st.fix_eye=vmath.vector3(p.x,(p.y or 0)+mode.h,p.z)+side*mode.lat
+    st.fix_aim=vmath.vector3(kart.x,kart.y+.9,kart.z)
+end
+local function look(eye,target,fov)
+    local view=vmath.matrix4_look_at(eye,target,vmath.vector3(0,1,0))
+    go.set_position(eye,"/camera")
+    go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),"/camera")
+    go.set("/camera#camera","fov",math.rad(fov))
+end
+local function rig_world(kart,o)
+    local c,s=math.cos(kart.yaw),math.sin(kart.yaw)
+    return vmath.vector3(kart.x+o[1]*c+o[3]*s,kart.y-.28+o[2],kart.z-o[1]*s+o[3]*c)
+end
+function M.step(self,session,dt)
+    local st=self.devcap
+    if not st or st.session~=session then return false end
+    st.frame=(st.frame or 0)+1
+    local race=session.race
+    if st.log and race.phase~="ready" and race.phase~="countdown" and race.elapsed>=st.next_sample then
+        st.next_sample=race.elapsed+.1
+        sample(st,session)
+    end
+    if not st.active then return false end
+    local now=race.phase=="racing" and race.elapsed or race.phase=="finished" and 1e9 or 0
+    while st.plan[st.index+1] and now>=st.plan[st.index+1].t do
+        st.index=st.index+1
+        local entry=st.plan[st.index]
+        st.mode,st.mode_name,st.shot_start=entry.mode,entry.text,race.elapsed
+        if entry.target then
+            local id=tonumber(entry.target)
+            if not id then for i,e in ipairs(session.entries) do if e.driver==entry.target then id=i end end end
+            assert(id and session.karts[id],"devcap: unknown target "..tostring(entry.target))
+            st.target=id
+        end
+        if st.uses_targets then session.devcap_target=st.target end
+        local kart=session.karts[st.target]
+        if entry.target then self.camera=chase.new();self.cameras[1]=self.camera end
+        if st.mode.kind=="chase" then
+            self.camera=chase.new();self.cameras[1]=self.camera
+            local merged={};for k,v in pairs(session.world.camera or {}) do merged[k]=v end
+            for k,v in pairs(st.mode) do if k~="kind" then merged[k]=v end end
+            st.config=merged
+        elseif st.mode.kind=="fix" then place_fix(st,session,kart,st.mode) end
+        emit(nil,st,"CAPCAM",{mode=entry.text,target=st.target})
+    end
+    if st.index==0 then return false end
+    local mode,kart=st.mode,session.karts[st.target]
+    if mode.kind=="chase" then
+        chase.step(self.cameras[1],kart,dt,st.config)
+    elseif mode.kind=="rig" then
+        look(rig_world(kart,mode.rig.o),rig_world(kart,mode.rig.t),mode.rig.fov)
+    elseif mode.kind=="orbit" then
+        local a=mode.a0+mode.speed*(race.elapsed-st.shot_start)
+        look(rig_world(kart,{mode.r*math.sin(a),mode.h,mode.r*math.cos(a)}),rig_world(kart,{0,.9,0}),mode.fov)
+    elseif mode.kind=="fix" then
+        local aim=vmath.vector3(kart.x+(kart.vx or 0)*.12,kart.y+.9,kart.z+(kart.vz or 0)*.12)
+        st.fix_aim=vmath.lerp(1-math.exp(-12*dt),st.fix_aim,aim)
+        look(st.fix_eye,st.fix_aim,mode.fov)
+    end
+    return true
+end
+return M

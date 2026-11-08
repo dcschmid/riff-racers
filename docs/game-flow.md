@@ -126,5 +126,7 @@ recomputing finish values. Current Groove balance is not earned Groove.
 Race Setup combines immediate difficulty selection and launch, with Driving Assists reached separately from it or Settings
 (`state.assists_return` records the origin). Finished races coast briefly and show live standings until classification.
 Every finalized solo page then offers Race Again, Difficulty, Track Select, Main Menu and an optional Next Track / World Select.
-Performance and What's Next are optional detail pages. Co-op retains its performance, challenges/rewards and exit chain.
+A solo race (Quick Race or championship) opens on the 3D podium finish (real top three, your own result and the campaign news, skippable); the exits sit below it and
+Results, Performance and What's Next are optional detail pages (podium -> results -> performance -> next -> podium). The race proxy is released for the podium, so Race Again loads the track again.
+The World Championship hub (`CHAMPIONSHIP_SETUP`, step `setup`) replaces the old driver-first setup: Start/Continue is one press, the driver select (`step=driver`) is an optional detour. Co-op retains its performance, challenges/rewards and exit chain.
 Retry starts a fresh race ID; rewards are committed before presentation. See [results.md](results.md).

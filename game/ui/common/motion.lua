@@ -1,8 +1,13 @@
 -- Pure easing/timeline helpers for shell screens. No gui or vmath, so a plain Lua host can test them.
 -- Screens derive every animated value from view.time with these, so a skipped or rebuilt view has
 -- no timer, tween callback or listener left behind.
-local M={}
+local M={reduced=false,REDUCED_FADE=.08}
 local pi,sin,cos,exp,floor=math.pi,math.sin,math.cos,math.exp,math.floor
+-- Accessibility "Reduced motion": every seg() window collapses to a short linear fade and travel() distances
+-- vanish, so slides, springs and count-ups settle at once while colour/alpha changes stay readable.
+-- The flag is process-wide (shared Lua state), so the shell and the race HUD follow the same preference.
+function M.set_reduced(on) M.reduced=on==true end
+function M.travel(distance) return M.reduced and 0 or distance end
 function M.clamp(x,a,b)
     a=a or 0;b=b or 1
     if x<a then return a elseif x>b then return b end
@@ -24,6 +29,10 @@ function M.outback(t,s)
 end
 -- Progress of t through [t0,t1] after easing; 0 before and 1 after the window.
 function M.seg(t,t0,t1,ease)
+    if M.reduced then
+        if t1-t0>M.REDUCED_FADE then t1=t0+M.REDUCED_FADE end
+        return M.clamp((t-t0)/(t1-t0))
+    end
     local x=M.clamp((t-t0)/(t1-t0))
     return ease and ease(x) or x
 end

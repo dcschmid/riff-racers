@@ -88,6 +88,7 @@ def keyboard(size,full):
             change(run,'Right');assert prefs(run)['preferences']['accessibility']['hud_scale']==110
             press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return')
             press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['accessibility']['reduced_fog']
+            press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['accessibility']['reduced_motion']
             shot('accessibility-reduced')
         switch(run,'credits');shot('credits-action')
         press(run,'Return');run.wait('SHELL_STATE CREDITS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
@@ -105,7 +106,7 @@ def keyboard(size,full):
             final=prefs(run)
             assert final['master']==1 and final['preferences']['controls']['steering_deadzone']==.2
             assert final['preferences']['graphics']['render_scale']==0 and final['preferences']['accessibility']['hud_scale']==100
-            assert not final['preferences']['accessibility']['reduced_fog']
+            assert not final['preferences']['accessibility']['reduced_fog'] and not final['preferences']['accessibility']['reduced_motion']
             assert final['fans']==saved['fans'] and final['progress']==saved['progress'] and final['intro_seen']==saved['intro_seen']
         print('SETTINGS PASS',size,'full' if full else 'shots','nodes',max(check(r) for r in runs),flush=True)
     finally:

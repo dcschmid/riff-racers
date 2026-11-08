@@ -17,7 +17,7 @@ function M.build(self,m,cx,y,width,selected,new_id)
         local on=i==selected
         if new_id and row.track.id==new_id then
             rail.pulse=glow.node(self,"glow",x,y,w+40,HEIGHT+40,{.04,.85,1,0},true)
-            skin.display(self,x-16,y+31,"NEW",13,T.cyan)
+            skin.display(self,x-16,y+31,"NEW",18,T.cyan)
         end
         local box=view.box(self,x,y,w,HEIGHT,{1,1,1,1})
         gui.set_color(box,vmath.vector4(unpack(on and T.raised or T.navy)));rail.nodes[i]=box

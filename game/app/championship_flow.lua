@@ -44,8 +44,10 @@ function M.command(self,command,flow)
     local current=state.current
     local allowed={champ_start=current=="CHAMPIONSHIP_SETUP" and state.champ_step=="setup",
         champ_restart=current=="CHAMPIONSHIP_SETUP" and state.champ_step=="confirm",
-        champ_standings=current=="RESULTS",champ_ceremony=current=="CHAMPIONSHIP_STANDINGS",
-        champ_finish=current=="CHAMPIONSHIP_CEREMONY",
+        champ_standings=current=="RESULTS",champ_ceremony=current=="CHAMPIONSHIP_STANDINGS" or current=="RESULTS" or current=="CHAMPIONSHIP_SETUP",
+        champ_table=current=="CHAMPIONSHIP_SETUP",champ_driver_select=current=="CHAMPIONSHIP_SETUP" and state.champ_step=="setup",
+        champ_driver_pick=current=="CHAMPIONSHIP_SETUP" and state.champ_step=="driver",champ_driver_cancel=current=="CHAMPIONSHIP_SETUP" and state.champ_step=="driver",
+        champ_finish=current=="CHAMPIONSHIP_CEREMONY",champ_done=current=="CHAMPIONSHIP_CEREMONY",
         champ_continue=current=="CHAMPIONSHIP_STANDINGS" or current=="MAIN_MENU"}
     if allowed[command]==false then return true end
     local value=command:match("^champ_world:(.+)$")
@@ -56,7 +58,7 @@ function M.command(self,command,flow)
     end
     value=command:match("^champ_driver:(.+)$")
     if value then
-        if current~="CHAMPIONSHIP_SETUP" or state.champ_step~="setup" or not require("game.core.racers.definitions").available(value) then return true end
+        if current~="CHAMPIONSHIP_SETUP" or (state.champ_step~="setup" and state.champ_step~="driver") or not require("game.core.racers.definitions").available(value) then return true end
         if state.champ_driver~=value then require("game.ui.championship.audio").play("driver_selected") end
         state.champ_driver=value;return true end
     value=command:match("^champ_difficulty:(.+)$")
@@ -76,12 +78,23 @@ function M.command(self,command,flow)
     if value then state.career_filter=value~="all" and value or nil;state.revision=state.revision+1;return true end
     if command=="championship" then
         state.error=nil;state.champ_step="setup";state.mode="solo"
-        local m=require("game.ui.championship.setup_model").build(state,state.settings)
+        local m=require("game.ui.championship.hub_model").build(state,state.settings)
         if m.world then state.champ_world=m.world.world_id;state.champ_driver=m.driver_id;state.champ_difficulty=m.difficulty end
         flow.showcase(self,"CHAMPIONSHIP_SETUP")
     elseif command=="career" then state.career_world=nil;state.career_trophy=nil;state.error=nil;flow.showcase(self,"CAREER")
     elseif command=="career_overview" then state.career_world=nil;state.career_trophy=nil;flow.showcase(self,"CAREER")
     elseif command=="career_trophy_back" and current=="CAREER" then state.career_trophy=nil;flow.showcase(self,"CAREER")
+    elseif command=="champ_driver_select" then
+        local m=require("game.ui.championship.hub_model").build(state,state.settings)
+        if m.locked then return true end
+        state.champ_driver_prev=state.champ_driver or m.driver_id;state.champ_driver=state.champ_driver_prev
+        state.champ_step="driver";flow.showcase(self,"CHAMPIONSHIP_SETUP")
+    elseif command=="champ_driver_pick" then state.champ_step="setup";flow.showcase(self,"CHAMPIONSHIP_SETUP")
+    elseif command=="champ_driver_cancel" then
+        state.champ_driver=state.champ_driver_prev or state.champ_driver;state.champ_step="setup";flow.showcase(self,"CHAMPIONSHIP_SETUP")
+    elseif command=="champ_table" then
+        local r=manager.active(state.settings,state.champ_world)
+        if r then flow.showcase(self,"CHAMPIONSHIP_STANDINGS") end
     elseif command=="champ_worlds" and current=="CHAMPIONSHIP_SETUP" then
         state.champ_step="world";flow.showcase(self,"CHAMPIONSHIP_SETUP")
     elseif command=="champ_back" then
@@ -101,9 +114,14 @@ function M.command(self,command,flow)
         if not saved() then return true end
         state.champ_world=state.result.world_id;flow.showcase(self,"CHAMPIONSHIP_STANDINGS")
     elseif command=="champ_ceremony" then
+        if current=="RESULTS" and state.result and state.result.championship then state.champ_world=state.result.world_id end
         local r=manager.active(state.settings,state.champ_world)
         if r and r.completed and saved() then state.ceremony_skip=r.ceremony_seen;flow.showcase(self,"CHAMPIONSHIP_CEREMONY") end
     elseif command=="champ_classification" and current=="CHAMPIONSHIP_CEREMONY" then flow.showcase(self,"CHAMPIONSHIP_STANDINGS")
+    elseif command=="champ_done" then
+        local r=manager.active(state.settings,state.champ_world)
+        if r then r.ceremony_seen=true end
+        if saved() then state.error=nil;state.champ_step="setup";state.mode="solo";flow.showcase(self,"CHAMPIONSHIP_SETUP") end
     elseif command=="champ_finish" then
         local r=manager.active(state.settings,state.champ_world)
         if r then r.ceremony_seen=true end

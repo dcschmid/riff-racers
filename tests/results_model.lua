@@ -58,7 +58,7 @@ check(has(m.badges,"text","NEW BEST") and not has(m.badges,"text","TROPHY UPGRAD
 check(m.banner.kind=="track" and m.banner.kicker=="NEW TRACK UNLOCKED" and m.banner.title==track_name(2) and m.banner.texture==catalog.track(world[2]).texture,"the unlock banner names the next track with its preview")
 check(campaign.status(p,world,2)=="unlocked" and r.campaign.unlocked_id==world[2],"the next track is unlocked")
 local up=page(r,p,"next")
-check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|NEXT TRACK|RESULTS|MAIN MENU" and up.buttons[1].command=="retry" and up.buttons[6].command=="main_menu","every final page offers direct actions, with retry first")
+check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|NEXT TRACK|PODIUM|MAIN MENU" and up.buttons[1].command=="retry" and up.buttons[6].command=="main_menu","every final page offers direct actions, with retry first")
 check(m.buttons[1].command=="retry" and page(r,p,"performance").buttons[1].command=="retry" and has(m.buttons,"command","results_difficulty"),"RESULTS and PERFORMANCE offer retry and difficulty without compulsory detail pages")
 check(up.next.track.name==track_name(2) and up.next.track.open and up.next.hint==nil and up.next.track.line=="Heavy Metal — Track 02","the next-track card names the track and its place in the world")
 check(m.kicker=="HEAVY METAL  •  "..track_name(1),"the world and track line")
@@ -85,7 +85,7 @@ for _,position in ipairs({4,5,8,12}) do
     local up=page(r,q,"next")
     check(m.trophy==nil and not m.record and campaign.status(q,world,2)=="locked","position "..position..": no trophy and the next track stays locked")
     check(m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO UNLOCK THE NEXT TRACK" and up.next.track.open==false,"position "..position..": the encouraging hint on WHAT'S NEXT")
-    check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|RESULTS|MAIN MENU","position "..position..": no NEXT TRACK or CONTINUE")
+    check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|PODIUM|MAIN MENU","position "..position..": no NEXT TRACK or CONTINUE")
     check(m.ordinal==select_model_ordinal(position) and has(m.badges,"text","NEW BEST") and m.best.value==select_model_ordinal(position),"position "..position..": shown normally, best finish without a trophy")
     check(not up.next.hint:lower():find("fail") and not up.next.hint:lower():find("lose"),"the hint stays encouraging")
 end
@@ -128,12 +128,12 @@ local w=profile.sanitize({})
 for i=1,N-1 do r,m=finish(w,i,2);check(m.banner.kind=="track" and m.banner.title==track_name(i+1),"track "..i.." unlocks track "..(i+1)) end
 r,m=finish(w,N,4)
 local up=page(r,w,"next")
-check(r.campaign.next_id==nil and m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO CLEAR THE FINAL TRACK" and up.next.track==nil and labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|RESULTS|MAIN MENU","a 4th place on the finale gives the final-track hint and no next track")
+check(r.campaign.next_id==nil and m.banner.kind=="none" and up.next.hint=="FINISH TOP 3 TO CLEAR THE FINAL TRACK" and up.next.track==nil and labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|PODIUM|MAIN MENU","a 4th place on the finale gives the final-track hint and no next track")
 r,m=finish(w,N,2)
 check(r.campaign.next_id==nil and not r.campaign.next_open and r.campaign.unlocked_id==nil,"the finale has no next track to unlock")
 check(m.banner.kind=="world" and m.banner.title=="WORLD COMPLETE" and m.banner.sub=="HEAVY METAL","WORLD COMPLETE followed by the world name")
 up=page(r,w,"next")
-check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|WORLD SELECT|RESULTS|MAIN MENU" and up.buttons[4].command=="results_world" and not has(up.buttons,"command","next_track") and up.next.hint=="FINAL TRACK CLEARED","WORLD SELECT replaces NEXT TRACK on the finale without taking the retry default")
+check(labels(up.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|WORLD SELECT|PODIUM|MAIN MENU" and up.buttons[4].command=="results_world" and not has(up.buttons,"command","next_track") and up.next.hint=="FINAL TRACK CLEARED","WORLD SELECT replaces NEXT TRACK on the finale without taking the retry default")
 check(campaign.world_state(w,world,"metal").complete and not campaign.world_state(w,world,"metal").perfect and w.campaign.worlds.metal.complete,"world completion is stored")
 r,m=finish(w,N,2);check(m.banner.kind=="none" and not r.campaign.world_complete,"WORLD COMPLETE is not repeated")
 for i=1,N-1 do r,m=finish(w,i,1);check(m.banner.kind=="none","upgrading track "..i.." to gold shows no world banner") end
@@ -222,6 +222,37 @@ for _,name in ipairs(model.PAGES) do
         if name=="performance" then check(t.score[1]<t.fans[1]+.3 and t.fans[1]>0 and t.buttons[1]>=t.fans[1],"performance stages run in order") end
         for _,cue in ipairs(mm.cues) do check(cue.t>=0 and cue.t<=t.total and cues.map[cue.name]~=nil,"cue "..cue.name.." is inside the "..name.." page and mapped") end
     end
+end
+
+-- Podium page: the first of four solo pages; one entry per place, only finished rows stand on it, gaps are to the winner.
+check(model.PAGES[1]=="podium" and #model.PAGES==4 and model.TITLE.podium=="PODIUM","the podium opens the four solo pages")
+do
+    local q=profile.sanitize({});local rr=finish(q,1,3)
+    local m3=page(rr,q,"podium")
+    check(#m3.podium==3 and m3.podium[1].filled and m3.podium[2].filled and m3.podium[3].filled,"a full field fills all three places")
+    check(m3.podium[1].name=="RACER 1" and m3.podium[1].gap==nil and m3.podium[2].gap=="+1.000" and m3.podium[3].gap=="+2.000","gaps are measured to the winner, none for the winner")
+    check(m3.podium[3].player and not m3.podium[1].player and m3.podium[1].time=="1:41.000","the player stands on the podium in 3rd")
+    check(m3.crowd=="THE CROWD IS WITH YOU" and m3.crowd_tier=="bronze","a bronze finish gets the bronze crowd line")
+    check(m3.you_line=="YOUR FINISH 3RD   1:43.000   +2.000 BEHIND THE WINNER","the player line names place, time and gap")
+    check(labels(m3.buttons)=="RACE AGAIN|DIFFICULTY|TRACK SELECT|NEXT TRACK|RESULTS|MAIN MENU" and m3.buttons[1].command=="retry","the podium page keeps the same exits, retry first")
+    local t=m3.timeline
+    check(t.rise[1]<t.cast[1] and t.cast[1]<t.winner[1] and t.winner[1]<t.note[1] and t.buttons[1]>=t.note[1]-.2 and t.total>t.buttons[1],"podium stages run in order")
+    check(m3.cues[1].name=="reveal" and m3.cues[2] and m3.cues[2].name=="trophy","a podium finish plays reveal and trophy")
+    local w=page(finish(profile.sanitize({}),1,1),profile.sanitize({}),"podium")
+    check(w.crowd_tier=="gold" and w.podium[1].player and w.you_line:find("YOUR FINISH 1ST",1,true) and not w.you_line:find("BEHIND",1,true),"a win has no gap line")
+    local s5=sample(5,nil,"podium")
+    check(s5.crowd=="KEEP THE RIFF GOING" and s5.crowd_tier==nil and #s5.cues==1,"below the podium: encouragement and no trophy sound")
+    check(not s5.podium[1].player and not s5.podium[2].player and not s5.podium[3].player and s5.you_line:find("YOUR FINISH 5TH",1,true),"a loss still shows the real podium and the player's own place")
+    -- DNF / unfinished rows never stand on the podium and never invent a time.
+    local thin=result(1,2,{grid=4});thin.standings[3].status="dnf";thin.standings[3].total_time=nil;thin.standings[4].status="racing"
+    local pt=model.podium(thin)
+    check(pt[1].filled and pt[2].filled and not pt[3].filled and pt[3].time==nil and pt[3].name==nil,"a DNF leaves its podium slot empty")
+    thin.standings[2].status="dnf";thin.standings[2].is_player=true
+    check(model.you_line(thin)=="YOU DID NOT FINISH","a player DNF is stated plainly")
+    check(#model.podium({standings={}})==3 and not model.podium({})[1].filled and model.you_line({})=="","an empty or missing field is safe")
+    -- Tied times keep their classified order and show a zero gap as no gap.
+    local tie=result(1,2,{grid=3});tie.standings[2].total_time=tie.standings[1].total_time
+    check(model.podium(tie)[2].gap==nil,"a tied time has no gap")
 end
 local hint,trophy=sample(5,nil,"results"),sample(1,nil,"results")
 check(hint.timeline.trophy==nil and trophy.timeline.trophy~=nil and hint.timeline.total<trophy.timeline.total,"no trophy stage below 3rd; the page gets shorter")

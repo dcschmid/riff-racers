@@ -36,6 +36,7 @@ function M.event(state,id,action)
         local target=bindings.owner(M.binding_map(),kind,source)
         if action.pressed and target=="remix" then state.boost=true end
         if action.pressed and target=="recover" then state.recover=true end
+        if action.pressed and target=="pit" then state.pit=true end
         return true
     end
     return legacy[id] and action.gamepad==nil

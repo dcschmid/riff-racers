@@ -3,6 +3,7 @@ local driver_motion=require "game.core.racers.driver_motion"
 local events=require "game.core.audio.events"
 local build=require "game.core.build_info"
 local tyres=require "game.core.racers.tyres"
+local pit_service=require "game.core.racers.pit_service"
 local M={}
 local function model(id) return msg.url(nil,id,"model") end
 -- Animated drivers (`animated` in racers.json) play their baked clips; `driver_motion` decides when a clip (re)starts.
@@ -145,7 +146,7 @@ function M.new(fog,entries,human_count)
         local radius=(kart.wheel_radius or .33)*scale
         local anchors={}
         for j,p in ipairs(kart.wheels) do anchors[j]={p[1]*scale,p[2]*scale,p[3]*scale} end
-        state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=(kart.front_wheel_radius or kart.wheel_radius or .33)*scale,steering=steering,lever=lever,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
+        state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=(kart.front_wheel_radius or kart.wheel_radius or .33)*scale,anchors=anchors,swap=0,compound="dry",kart_scale=scale,wheel_factories={kart.front_wheel_factory or wheel_factory,kart.front_wheel_factory or wheel_factory,wheel_factory,wheel_factory},steering=steering,lever=lever,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
             motion=driver.animated and driver_motion.new(driver.motion_clips) or nil}; state.spin[i]=0
         if i==1 and review_clip~="" then
             state.entries[i].review_clip=review_clip
@@ -158,7 +159,15 @@ function M.reset(state)
     for i in ipairs(state.spin) do state.spin[i]=0 end
     for _,visual in ipairs(state.entries) do
         visual.front_spin=0
+        pit_service.clear(visual)
         visual.pitch,visual.accel,visual.last_speed=0,0,nil
+        -- a restart during a visible swap: the rubber goes back to its hubs (the machine restarts too)
+        if visual.swap>0 then
+            visual.swap=0
+            for j,id in ipairs(visual.wheels) do
+                local a=visual.anchors[j];if a then go.set_position(vmath.vector3(a[1],a[2],a[3]),id) end
+            end
+        end
         tyres.reset(visual.tyres);glow_discs(visual)
         if visual.lever then visual.lever.time=0;go.set_rotation(vmath.quat_rotation_x(0),visual.lever.id) end
         if visual.motion then visual.motion=driver_motion.new(visual.motion.extra_clips);play(visual.driver,driver_motion.CLIP.idle) end
@@ -183,6 +192,13 @@ function M.step(state,session,dt)
         tyres.step(visual.tyres,k,dt,dry);glow_discs(visual)
         session.tyres[i]=visual.tyres
         state.spin[i]=(state.spin[i]+k.speed/visual.radius*dt*(1-visual.tyres.lock_rear))%(2*math.pi)
+        local rubber=k.tyres and k.tyres.compound
+        if rubber and rubber~=visual.compound then
+            -- the fitted rubber is visible: a compound reads on the wheel face (dry warm, wet cool, snow pale)
+            visual.compound=rubber
+            local c=rubber=="wet" and vmath.vector4(.82,.9,1,1) or rubber=="snow" and vmath.vector4(1.15,1.15,1.2,1) or vmath.vector4(1,1,1,1)
+            for _,id in ipairs(visual.wheels) do go.set(model(id),"tint",c) end
+        end
         weight_transfer(visual,k,dt)
         go.set_rotation(vmath.quat_rotation_z(-(k.roll or 0)*.35),visual.driver)
         if visual.motion then animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts) end
@@ -210,5 +226,6 @@ function M.step(state,session,dt)
         local boosted=(k.boost_time or 0)>0
         go.set(model(visual.shell or state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
     end
+    pit_service.step(state,session)
 end
 return M

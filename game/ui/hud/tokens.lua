@@ -39,5 +39,7 @@ M.copy={
     new_best="NEW BEST",trophy_upgraded="TROPHY UPGRADED",
     trophy={gold="GOLD TROPHY",silver="SILVER TROPHY",bronze="BRONZE TROPHY"},
     crowd={gold="THE CROWD GOES WILD",silver="THE CROWD IS ROARING",bronze="THE CROWD IS WITH YOU",none="KEEP THE RIFF GOING"},
+    -- Rivalry (docs/rivalry.md): shown only when an AI racer's memory of YOU escalates to rival or beyond (level 3-5), or cools down.
+    rivalry="RIVALRY",rivalry_sub={[3]="IS NOW A RIVAL",[4]="HOLDS A GRUDGE",[5]="WANTS PAYBACK"},calms=" CALMS DOWN",
 }
 return M

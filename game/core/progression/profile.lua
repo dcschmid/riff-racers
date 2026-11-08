@@ -27,7 +27,8 @@ function M.sanitize(data)
         difficulty=difficulty.get(data.difficulty).id,fans=number(data.fans,0,0,1e12),
         assists=map(data.assists),unlocks=nested(data.unlocks),
         challenges=nested(data.challenges),challenge_difficulties=nested(data.challenge_difficulties),
-        records=nested(data.records),discoveries=nested(data.discoveries),awarded=nested(data.awarded,"boolean")}
+        records=nested(data.records),discoveries=nested(data.discoveries),awarded=nested(data.awarded,"boolean"),
+        seen_intros=nested(data.seen_intros,"boolean")}
     p.preferences=require("game.core.preferences.schema").sanitize(data)
     for id,value in pairs(p.unlocks) do p.unlocks[id]=nested(value,"boolean") end
     for id,value in pairs(p.challenges) do p.challenges[id]=nested(value,"boolean") end

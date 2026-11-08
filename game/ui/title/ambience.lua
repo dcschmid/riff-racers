@@ -27,6 +27,7 @@ function M.build(self)
     self.amb=a
 end
 function M.update(self,T,fade)
+    if require("game.ui.common.calm")() then T=0 end   -- REDUCED MOTION / STAGE FLASHES: still lights, no drifting haze
     local f,a=self.f,self.amb
     local cx=f.x0+f.vw*(1+pose.K)/2
     local breath=.9+.1*math.sin(T*.6)

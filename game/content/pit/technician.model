@@ -1,0 +1,6 @@
+mesh: "/assets/processed/pit/pit-technician.glb"
+skeleton: "/assets/processed/pit/pit-technician.glb"
+animations: "/assets/processed/pit/pit-technician.glb"
+default_animation: "pit_service"
+create_go_bones: false
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }

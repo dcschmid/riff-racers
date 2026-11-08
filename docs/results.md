@@ -1,6 +1,6 @@
 # Race results
 
-Solo: finish -> **finish card** (HUD, 1.9-second coast) -> live standings while the field is classified -> **RESULTS**.
+Solo: finish -> **finish card** (HUD, 1.9-second coast) -> live standings while the field is classified -> **PODIUM** -> RESULTS (four pages, below).
 Every finalized solo page has direct **RACE AGAIN / DIFFICULTY / TRACK SELECT / NEXT TRACK (if open) / details / MAIN MENU** actions.
 Performance and What's Next are optional detail pages; they cycle back to Results. Co-op retains its original page chain.
 The field still has 20 simulation seconds to finish; remaining entrants receive DNF ordered by validated progress.
@@ -18,6 +18,32 @@ Championship preparation lives in `core/race/championship.lua`. `new(id)` and `a
 
 Co-op's final page still shows the compact Track Result card from `result.campaign` (`ui/results/campaign.lua`): the trophy earned
 in this race, `TROPHY UPGRADED` or `NEW BEST FINISH`, and either the newly unlocked track, the next ready track, or the top-3 hint.
+
+## Podium (Quick Race finale)
+
+**Update 2026-11-07 (UI Rework 2.0, [ui-rework-2-0.md](ui-rework-2-0.md)):** a Quick Race (and every solo race) classified by the real race flow now opens on
+the **3D podium finish** (`championship/finish.lua`, quick mode of `finish_model.lua`): the race proxy is released, the real top three stand on the stage, your own race and the
+campaign news (trophy, new best, unlocked track, Fans) sit in the left card, and the exits below are exactly the model's `buttons` (Race Again first). Race Again loads the same track
+again through the normal launch (the resident race proxy is gone), `FULL RESULTS` (Y / Tab) opens the classification in place, `RESULTS` still leads to the detail pages
+(results -> performance -> what's next -> podium). The GUI podium page below remains the fixture/probe and coop-free fallback when no `state.podium` exists (results-shots).
+The older description follows.
+
+`state.result_page=podium` is the first page of a finalized solo Quick Race (championship races keep `championship/race_results`). Cycle:
+`podium -> results -> performance -> next -> podium`; the podium is pure presentation (nothing is awarded on it), so choosing it again replays the
+ceremony, cues included, while the other pages stay static on a revisit.
+
+* Data (`results/model.lua`, pure, `tests/results_model.lua`): `M.podium(r)` returns places 1-3 of the finalized standings. Only a **finished** row can
+  stand on a place; a DNF/unfinished racer leaves the slot empty (`NO FINISH`) and no time is invented. Gaps are measured to the winner, equal times show no gap.
+  `M.you_line(r)` is one line about the player's own race for any place (`YOUR FINISH 7TH   3:54.700   +10.200 BEHIND THE WINNER`, or `YOU DID NOT FINISH`).
+  The crowd line reuses the HUD finish card copy (`THE CROWD GOES WILD` ... `KEEP THE RIFF GOING`).
+* View (`results/podium.lua`): three plinths (winner centre), each with the real driver's portrait from the shared `career_art` atlas, kart name,
+  place numeral, time and gap; a gold trophy and spotlight for the winner; a framed strip for the player's own result; confetti only when the player is on the
+  podium. Timeline 1.75 s, Confirm/Back skip, all exits (Race Again first) are usable after the 0.3 s guard. About 130-170 nodes.
+* Driver identity follows `championship/presentation.art`: the five drivers without an own approved 3D model (Luca, Leo, Sage, Valen, Imani) get the neutral
+  monogram card with `3D MODEL PENDING`, never another character's face.
+* Why GUI portraits and not the 3D ceremony: the race proxy has to stay resident behind Results so Race Again restarts in place; the one-proxy loader
+  cannot show the championship `show.collection` at the same time. The 3D podium, driver models and trophy remain championship-only (docs/championship-ui-overhaul.md).
+* Fixture: `racing.menu_results="track=iron_chorus,pos=3,grid=10,page=podium"`; `./tools/defold results-shots --cases podium_gold,podium_bronze,podium_loss,podium_small`.
 
 ## Solo results flow
 

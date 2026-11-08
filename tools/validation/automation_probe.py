@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 import engine_args
 PIN = json.loads((ROOT / 'tools/automation-bridge.json').read_text())
 NAMES = {
-    'state': ['riff_racers.race', 'riff_racers.ai', 'riff_racers.balance', 'riff_racers.telemetry', 'riff_racers.rivalry'],
+    'state': ['riff_racers.app', 'riff_racers.race', 'riff_racers.ai', 'riff_racers.balance', 'riff_racers.telemetry', 'riff_racers.rivalry'],
     'event': ['riff_racers.race.session', 'riff_racers.race.phase', 'riff_racers.race.lap', 'riff_racers.race.finish'],
     'command': ['riff_racers.race.snapshot', 'riff_racers.ai.drivers', 'riff_racers.balance.ladder', 'riff_racers.telemetry.report', 'riff_racers.rivalry.report'],
 }
@@ -172,7 +172,7 @@ def main():
         assert shot['state'] == 'complete' and shot['sha256'], shot
         png = Path(shot['path']).read_bytes()
         assert png[:8] == b'\x89PNG\r\n\x1a\n' and hashlib.sha256(png).hexdigest() == shot['sha256']
-        print('AUTOMATION PASS: bridge %s (API v2, debug), %d capabilities, %d riff_racers.* names each with a contract, no code-running route, 5 states, 5 commands payload-proof, '
+        print('AUTOMATION PASS: bridge %s (API v2, debug), %d capabilities, %d riff_racers.* names each with a contract, no code-running route, 6 states, 5 commands payload-proof, '
               'events and an atomic screenshot (%dx%d); engine %.0f s' % (PIN['version'], len(health['capabilities']), len(entries), shot['width'], shot['height'], time.monotonic() - started), flush=True)
     finally:
         if process.poll() is None:

@@ -24,10 +24,10 @@ function M.column(self,device)
     self.into=layer.node
     local x=M.slot[device]
     view.box(self,x+M.w/2,M.top-1.5,M.w,3,self.accent)
-    local title=view.text(self,x+20,M.head_y,model.COLUMN_TITLE[device],16,self.accent)
+    local title=view.text(self,x+20,M.head_y,model.COLUMN_TITLE[device],18,self.accent)
     local chip=widgets.chip(self,x+32+view.text_width(title),M.head_y,"IN USE",self.accent)
     for i,row in ipairs(model.rows(require("game.app.state").settings)) do glyphs.row(self,x+20,M.row_y-(i-1)*M.row_pitch,row[device]) end
-    if device=="gamepad" then view.text(self,x+20,M.bottom+14,model.LEGEND,13,view.muted) end
+    if device=="gamepad" then view.text(self,x+20,M.bottom+14,model.LEGEND,18,view.muted) end
     self.into=nil
     layer.chip=chip
     return layer
@@ -36,8 +36,8 @@ end
 function M.tips(self)
     view.box(self,580,112,1020,54,{.06,.1,.14,.92})
     view.box(self,72,112,4,54,self.accent)
-    view.text(self,94,128,"GAMEPLAY TIP",13,self.accent)
-    view.text(self,94,104,model.TIPS[1],17,view.muted)
-    view.text(self,590,104,model.TIPS[2],17,view.muted)
+    view.text(self,94,128,"GAMEPLAY TIP",18,self.accent)
+    view.text(self,94,104,model.TIPS[1],18,view.muted)
+    view.text(self,590,104,model.TIPS[2],18,view.muted)
 end
 return M

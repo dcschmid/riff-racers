@@ -45,6 +45,8 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
     # `./tools/defold build --bridge` builds it into build/bridge, apart from the engine every other probe uses. Release, bundle and web builds never see it.
     if bridge and (variant != 'debug' or platform != 'x86_64-linux' or compatibility):
         raise RuntimeError('The Automation Bridge belongs to Linux debug builds only')
+    if bridge and 'bundle' in commands:
+        raise RuntimeError('The Automation Bridge must never be bundled')
     setup(cache)
     from release.versioning import settings as version_settings
     (ROOT / 'build').mkdir(exist_ok=True)

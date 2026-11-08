@@ -32,17 +32,17 @@ function M.enter(self)
     skin.panel(self,L.panel.x,L.panel.y,L.panel.w,L.panel.h)
     view.box(self,55,L.panel.y,4,L.panel.h,T.cyan)
     self.into=self.ui
-    skin.text(self,768,554,"CONTENTS",17,T.cyan)
+    skin.text(self,768,554,"CONTENTS",18,T.cyan)
     for i,s in ipairs(data.sections) do
         local y=L.rail.top-(i-1)*L.rail.pitch
         local b=skin.button(self,L.rail.x,y,L.rail.w,s.title,"section:"..i,{row=true,h=53,size=22,pad=66,dy=9,nudge=false})
         b.category_selected=i==c.section
         local start=#self.nodes;icons.draw(self,s.icon,799,y,27,i==c.section and T.cyan or T.pale)
         for j=start+1,#self.nodes do local node=self.nodes[j];local p=gui.get_position(node);view.extra(b,node,p.x+640,p.y+360) end
-        view.extra(b,skin.text(self,834,y-15,s.subtitle,14,T.pale),834,y-15)
+        view.extra(b,skin.text(self,834,y-15,s.subtitle,18,T.pale),834,y-15)
         if i==c.section then view.extra(b,skin.display(self,1200,y,">",20,T.cyan),1200,y) end
     end
-    skin.text(self,768,118,"SECTION",14,T.pale)
+    skin.text(self,768,118,"SECTION",18,T.pale)
     skin.display(self,768,87,string.format("%02d",c.section),40,T.cyan)
     skin.text(self,823,84,"/ "..string.format("%02d",#data.sections),21,T.pale)
     skin.button(self,1088,102,140,"BACK","back",{size=23,h=43})
@@ -62,12 +62,12 @@ function M.enter(self)
         content.scrollbar(self,#self.reader_lines);content.populate(self)
         if c.mode=="detail" then
             skin.button(self,L.x,104,276,"READ LICENSE / NOTICES","license",{h=39,size=20})
-            skin.text(self,386,104,#e.files.." file"..(#e.files==1 and "" or "s"),15,T.pale)
+            skin.text(self,386,104,#e.files.." file"..(#e.files==1 and "" or "s"),18,T.pale)
         else
             skin.button(self,L.x,104,59,"<","file_prev",{row=true,h=39,size=20,pad=24,disabled=c.file==1})
             skin.button(self,146,104,59,">","file_next",{row=true,h=39,size=20,pad=24,disabled=c.file==#e.files})
             local file=e.files[c.file].path:match("[^/]+$")
-            skin.text(self,220,104,c.file.." / "..#e.files.."   "..file,14,T.pale,480)
+            skin.text(self,220,104,c.file.." / "..#e.files.."   "..file,18,T.pale,480)
         end
         self.focus=c.mode=="license" and #e.files>1 and 9 or 8
     end
@@ -94,7 +94,7 @@ function M.update(self,dt)
         gui.set_position(self.content_group,vmath.vector3((1-k)*14,0,0));gui.set_color(self.content_group,vmath.vector4(1,1,1,k))
         if k>=1 then c.changed_at=nil end
     end
-    local reduced=prefs.get("accessibility.reduced_flashing")
+    local reduced=require("game.ui.common.calm")()
     require("game.ui.main_menu.ambience").update(self,reduced and 0 or self.time,prefs.get("accessibility.reduced_brightness") and .18 or .35)
     if reduced then
         for _,node in ipairs(self.atmosphere.eq) do gui.set_size(node,vmath.vector3(2,16,0)) end

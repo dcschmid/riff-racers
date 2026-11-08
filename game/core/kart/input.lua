@@ -18,7 +18,7 @@ function M.clear(state,block)
         if block and state[id]>0 and not (state.mapped and preferences.analog[id] and preferences.centered(state,id)) then state.blocked[id]=true end
         state[id]=0
     end
-    state.boost=false;state.recover=false
+    state.boost=false;state.recover=false;state.pit=false
 end
 function M.accept(action) return not action.gamepad_unknown end
 function M.event(state,id,action)
@@ -53,9 +53,9 @@ function M.read(state,consume)
     out.throttle=math.max(state[ids.throttle],state[ids.pad_throttle])
     out.brake=math.max(state[ids.brake],state[ids.pad_brake])
     out.drift=math.max(state[ids.drift],state[ids.pad_drift],state[ids.pad_back])>.5
-    out.jump=false;out.boost=state.boost;out.recover=state.recover
+    out.jump=false;out.boost=state.boost;out.recover=state.recover;out.pit=state.pit
     preferences.read(state,out)
-    if consume then state.boost=false;state.recover=false end
+    if consume then state.boost,state.recover,state.pit=false,false,false end
     return out
 end
 return M

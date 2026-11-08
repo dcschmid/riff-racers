@@ -610,6 +610,17 @@
       "source": "assets/blender/championship-presentation.blend",
       "sha256": "aed51ea8e76e1bfaf16f899dc99475123716f9f9bc9e6b7fc1d3042a9a89f61c",
       "modifications": "Original props; baked per-skeleton trophy_raise and trophy_hold. Character meshes and existing clips unchanged. Output and input hashes in assets/processed/presentation/manifest.json."
+    },
+    {
+      "id": "riff-pit-service",
+      "name": "Articulated pit service technician and impact wrench",
+      "creator": "Riff Racers project",
+      "url": "project://riff-racers/pit-service",
+      "license": "CC0-1.0",
+      "license_file": "assets/licenses/PIT-SERVICE.txt",
+      "source": "assets/blender/pit-service.blend",
+      "sha256": "7f4d09339d6773da9c289db6bdf1f29c733c59c85027f4bc1f923ebf1204f974",
+      "modifications": "Adapted registered pit-crew-a identity; separate complete clothing sections weighted to 15 bones; original impact wrench; baked 121-frame service motion. Runtime vertex colors and Surface contract retained. Immutable assets/source unchanged."
     }
   ]
 }

@@ -9,7 +9,9 @@ function M.new()
         return {profile=true,started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20}
     end
     if config('racing.benchmark','0')~='1' then return nil end
-    return {started=socket.gettime(),last=nil,samples={},seconds=tonumber(require("game.core.build_info").dev_config('racing.benchmark_seconds','15')) or 15,
+    return {started=socket.gettime(),last=nil,samples={},seconds=tonumber(config('racing.benchmark_seconds','15')) or 15,
+        warmup=math.max(0,math.min(60,tonumber(config('racing.benchmark_warmup','3')) or 3)),
+        racing=config('racing.benchmark_racing','0')=='1',
         static=require("game.core.build_info").dev_config('racing.benchmark_static','0')=='1'}
 end
 local function profile_step(state)
@@ -39,6 +41,11 @@ function M.step(state)
     if state.profile then return profile_step(state) end
     local now=socket.gettime()
     local session=require("game.core.session").current or {}
+    if state.racing and not state.racing_started then
+        if not session.race or session.race.phase~="racing" or session.race.elapsed<2 then return end
+        state.racing_started=true;state.started=now;state.last=nil
+        print("RENDER_BENCHMARK_WARMUP "..json.encode({race_elapsed=session.race.elapsed,seconds=state.warmup}))
+    end
     if state.static and not state.frozen then
         -- Same settled grid/cameras, independent of race progress on a busy machine.
         local race=session.race
@@ -46,7 +53,11 @@ function M.step(state)
         race.paused=true;state.frozen=true;state.started=now;state.last=nil
     end
     local elapsed=now-state.started
-    if elapsed>3 and state.last then state.samples[#state.samples+1]=(now-state.last)*1000 end
+    if elapsed>state.warmup and state.last then
+        state.race_start=state.race_start or (session.race and session.race.elapsed)
+        if state.racing and (not session.race or session.race.phase~="racing" or session.race.paused) then state.invalid_racing=true end
+        state.samples[#state.samples+1]=(now-state.last)*1000
+    end
     state.last=now
     if elapsed>state.seconds then
         local s=state.samples; local sum=0
@@ -54,7 +65,10 @@ function M.step(state)
         table.sort(s)
         assert(#s>10,'Too few benchmark frames')
         print('RENDER_BENCHMARK '..json.encode({frames=#s,seconds=sum/1000,fps=#s*1000/sum,
-            median_ms=s[math.ceil(#s*.5)],p95_ms=s[math.ceil(#s*.95)],max_ms=s[#s],
+            median_ms=s[math.ceil(#s*.5)],p95_ms=s[math.ceil(#s*.95)],p99_ms=s[math.ceil(#s*.99)],max_ms=s[#s],
+            warmup_seconds=state.warmup,sample_scope=state.racing and "racing" or state.static and "static" or "startup",
+            racing_valid=state.racing and not state.invalid_racing or false,
+            race_elapsed_start=state.race_start,race_elapsed_end=session.race and session.race.elapsed,
             backend=(diagnostics.info or {}).family,width=diagnostics.window_width,height=diagnostics.window_height,
             render_width=diagnostics.render_width,render_height=diagnostics.render_height,
             auto_changes=require("game.render.diagnostics").auto and require("game.render.auto_quality").snapshot(require("game.render.diagnostics").auto).changes or 0,

@@ -20,6 +20,17 @@ See [launcher.md](launcher.md) and [standalone-distribution.md](standalone-distr
 
 ## Runtime and ownership
 
+Development QA extends the existing runtime through read-only
+`game/app/automation.lua` (shell) and `game/main/automation.lua` (race, vehicle,
+weather, AI). Automation Bridge and DefTest use separate settings overlays and
+build directories; production bootstrap and dependencies remain unchanged.
+See [qa-workflow.md](qa-workflow.md) for the native tests and release boundary.
+Startup-only development fixtures in `main/qa_fixture.lua` reuse the native pit
+input pilot and ordinary AI for targeted service/passing checks. `qa_observe.lua`
+records bounded transition evidence without steering AI or changing kart state;
+its optional trace is read through the existing race snapshot. Normal sessions
+do not create an observer and release engines ignore the fixture configuration.
+
 Production starts in `game/app/app.collection`: a persistent native GUI shell and
 one asynchronous scene proxy at a time. See `game-flow.md`, `ui-architecture.md`
 and `content-registry.md` for application states, lifecycle, navigation, credits,
@@ -317,6 +328,23 @@ The existing render passes receive world-space fog constants for models and
 transparent effects, with no extra draw pass or change to surface grip.
 
 One weather per race (`session.weather`), generated before the start from the track's profile, a weather seed and the race length, advanced once per fixed step by the leader's race progress, and read by everything else: the kart controller (through the existing per-tick multipliers), the AI (decisions only), the shaders (six constant vectors, `render/weather_look.lua`), the particle systems and the HUD. Pure Lua under `game/core/weather/`, data in `foundation/weather.json`, an own SplitMix64 stream that no gameplay stream shares, no per-frame allocation. A race without weather options (probes, menus, old callers) is dry, clear and unchanged to the bit. See [weather.md](weather.md) for the design, the data, the AI response, the developer tools and the measurements.
+
+## Pit stops, rubber and strategy (2026-11-06)
+
+The pit lane was infrastructure (`core/track/pitlane.lua`: road, recovery, AI line); gameplay now rides on
+top of it: `core/pit/manager.lua` (the per-racer machine: request, lane, bays, queue, service, release,
+merge), `core/pit/tyres.lua` (one continuous, dt-based arcade rubber per racer plus the grip curve and the
+DRY/WET/SNOW fit to the road) and `core/ai/pit.lua` (per-driver strategy from the resolved personality and
+the race seed — stint length, weather call, no fixed box lap). Data lives in `foundation/pitstop.json`.
+Player and AI obey one machine, one pace and one rule; drivers differ only in what they decide. The lane's
+pace and the rubber reach the kart through the existing per-tick multiplier slots in the weather window
+(`kart/controller.lua` contract); a dry road and a racing racer leave them at 1, so nothing that raced
+before races differently. Bays are exclusive, booked once, with a queue that releases (no softlock). The
+`pit` one-shot action (T / LEFT FACE, rebindable) requests and cancels a stop; the HUD shows the rubber and
+the machine on one BR-cluster line. `foundation_probe` counts machine lane visits apart from racing
+intrusions. The Linux startup loader (`tools/linux/riff-racers`) classifies the engine log after the process
+exits, so a fast software driver still reaches the HUD as `software` and is rescued only once.
+See [pitstop.md](pitstop.md) for the design, the balance table and the extension points.
 
 ## Scoring and progression foundation
 

@@ -3,7 +3,7 @@
 
 Each case boots straight into RESULTS (racing.boot_mode=results): a synthetic race is committed through the real
 complete.commit / campaign rules (racing.menu_results, earlier progress from racing.menu_campaign), so no race is run.
-Optional details cycle RESULTS -> PERFORMANCE -> WHAT'S NEXT -> RESULTS; shots cover reveal stages and final presentation.
+Optional details cycle PODIUM -> RESULTS -> PERFORMANCE -> WHAT'S NEXT -> PODIUM (the podium_* cases open the finale directly); shots cover reveal stages and final presentation.
 Interaction cases drive native input: same-track setup directly from page 1, NEXT TRACK to setup, TRACK SELECT to the
 track stage, MAIN MENU, gamepad navigation, persistence and a visible save-failure notice.
 Output: build/evidence/results/<size>/. Screenshots are inspected by eye;
@@ -59,6 +59,37 @@ def reveal_shots(run,out,label):
     next_page(run,'performance');time.sleep(.8);capture(out,label+'-p2-t1')
     run.wait('SHELL_REVEAL ready',30);time.sleep(.5);capture(out,label+'-p2-final')
     next_page(run,'next');run.wait('SHELL_REVEAL ready',30);time.sleep(.5);capture(out,label+'-p3-final')
+PODIUM_CASES={
+    'podium_gold':'track=iron_chorus,pos=1,grid=12,page=podium',
+    'podium_bronze':'track=iron_chorus,pos=3,grid=10,page=podium',
+    'podium_loss':'track=iron_chorus,pos=7,grid=12,difficulty=legendary_set,page=podium',
+    'podium_small':'track=iron_chorus,pos=2,grid=5,difficulty=warm_up,page=podium',
+}
+def podium_session(size,label,out):
+    """Quick Race finale: the podium opens first, shows the real top three, offers every exit and replays on revisit."""
+    extra=['--config=racing.menu_window='+size,'--config=racing.boot_mode=results','--config=racing.menu_results='+PODIUM_CASES[label]]
+    run=Run('results-%s-%s'%(label,size),'results-shots-%s-%s-%d'%(label,size,os.getpid()),extra);menu_probe.run=run
+    try:
+        run.wait('SHELL_RESULT_PAGE podium');t0=time.monotonic()
+        for stage,at in (('t1',.45),('t2',.95),('t3',1.5)):
+            time.sleep(max(0,at-(time.monotonic()-t0)));capture(out,'%s-%s'%(label,stage))
+        run.wait('SHELL_REVEAL ready',30);time.sleep(.6);capture(out,label+'-final')
+        actions=re.findall(r'SHELL_RESULT_ACTIONS (.+)',run.log.read_text())[-1].split('|')
+        assert actions[0]=='retry' and 'results_next' in actions and 'main_menu' in actions,'podium page keeps every exit: '+str(actions)
+        next_page(run,'results');run.wait('SHELL_REVEAL ready',30);time.sleep(.4);capture(out,label+'-results')
+        for page in ('performance','next','podium'):
+            next_page(run,page);run.wait('SHELL_REVEAL ready',30)
+        time.sleep(.5);capture(out,label+'-replayed')
+        text=run.log.read_text()
+        nodes=[int(l.split()[-1]) for l in text.splitlines() if 'SHELL_NODES RESULTS' in l]
+        assert nodes and max(nodes)<=300,'podium view node budget: %s'%nodes
+        assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text,'engine reported an error'
+        print('RESULTS PODIUM',size,label,'max nodes',max(nodes))
+    finally:
+        run.close()
+        for line in run.log.read_text().splitlines():
+            if 'SHELL_SAVE_PATH ' in line:
+                save=Path(line.split('SHELL_SAVE_PATH ',1)[1]);save.unlink(missing_ok=True);Path(str(save)+'.backup').unlink(missing_ok=True)
 def interaction(run,out,label,kind):
     if kind=='next_track':
         choose(run,'next_track');press(run,'Return');run.wait('SHELL_STATE DIFFICULTY');run.wait('SHELL_SCENE showcase');capture(out,label+'-next-track-setup')
@@ -199,7 +230,7 @@ def save_failure(size,out):
             Path(str(save)+'.backup').unlink(missing_ok=True)
 def main():
     size=sys.argv[2] if len(sys.argv)>2 else '1280x720'
-    only=sys.argv[3].split(',') if len(sys.argv)>3 else [*CASES,'skip','pad','persist','save_failure']
+    only=sys.argv[3].split(',') if len(sys.argv)>3 else [*CASES,*PODIUM_CASES,'skip','pad','persist','save_failure']
     out=ROOT/'build/evidence/results'/size;out.mkdir(parents=True,exist_ok=True)
     for label in only:
         if label=='save_failure':save_failure(size,out)
@@ -208,6 +239,7 @@ def main():
         elif label=='pad':
             pad_session(size,out,'next-track','track=iron_chorus,pos=1,grid=8',pad_next_track)
             pad_session(size,out,'back','track=iron_chorus,pos=4,grid=8',pad_back)
+        elif label in PODIUM_CASES:podium_session(size,label,out)
         else:session(size,label,out)
     print('RESULTS SHOTS',size,'->',out)
 if __name__=='__main__':main()

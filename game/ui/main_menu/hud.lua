@@ -11,7 +11,7 @@ local function line(self,x,y,w,c)
 end
 function M.build(self,state)
     self.brand=view.group(self);self.into=self.brand
-    self.kicker=view.text(self,640,360,"ON THE GRID",17,hud.cyan)
+    self.kicker=view.text(self,640,360,"ON THE GRID",18,hud.cyan)
     gui.set_font(self.kicker,"display");gui.set_scale(self.kicker,vmath.vector3(17/56,17/56,1))
     line(self,788,358,118,{.04,.85,1,.65})
     local cut=view.box(self,911,355,14,1,hud.cyan);gui.set_rotation(cut,vmath.vector3(0,0,-30))

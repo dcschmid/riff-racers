@@ -8,7 +8,7 @@ local FACE={{"north",0,1},{"west",-1,0},{"east",1,0},{"south",0,-1}}
 -- Chip with its left edge at x (the widgets.help keycap look); returns its width.
 function M.cap(self,x,y,text,fill)
     local box=view.box(self,x,y,10,M.CAP_H,fill or CAP);gui.set_pivot(box,gui.PIVOT_W)
-    local label=view.text(self,x+11,y,text,16,view.white)
+    local label=view.text(self,x+11,y,text,18,view.white)
     gui.set_outline(label,vmath.vector4(0,0,0,0))
     local w=view.text_width(label)+22
     gui.set_size(box,vmath.vector3(w,M.CAP_H,0))
@@ -32,9 +32,9 @@ function M.row(self,x,y,tokens)
         elseif t.word then cx=cx+M.cap(self,cx,y,t.word,WORD)+6
         elseif t.face then
             cx=cx+M.face(self,cx,y,t.face)+6
-            if t.text then cx=cx+view.text_width(view.text(self,cx,y,t.text,14,view.muted))+8 end
+            if t.text then cx=cx+view.text_width(view.text(self,cx,y,t.text,18,view.muted))+8 end
         elseif t.sep then view.text(self,cx+4,y,"/",18,view.muted);cx=cx+22
-        elseif t.note then cx=cx+view.text_width(view.text(self,cx,y,t.note,15,view.muted))+6 end
+        elseif t.note then cx=cx+view.text_width(view.text(self,cx,y,t.note,18,view.muted))+6 end
     end
     return cx-x
 end

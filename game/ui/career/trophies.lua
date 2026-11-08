@@ -5,7 +5,7 @@ local difficulty=require "game.core.race.difficulty"
 local M={}
 function M.shelf(self,profile,w,x,y,width)
     P.shade(self,x+width/2,y-14,width,162,true)
-    P.text(self,x,y+68,"CHAMPION TROPHIES",15,P.white)
+    P.text(self,x,y+68,"CHAMPION TROPHIES",18,P.white)
     local tiers=profile.career.worlds[w.world_id] or {}
     local step=width/5
     for i,d in ipairs(difficulty.data) do
@@ -19,7 +19,7 @@ function M.shelf(self,profile,w,x,y,width)
         if not won then gui.set_color(image,vmath.vector4(.56,.66,.87,.44)) end
         local label=P.text(self,cx,y-54,d.name,12,won and P.gold or P.muted)
         gui.set_pivot(label,gui.PIVOT_CENTER)
-        P.text(self,cx-20,y-74,won and "EARNED" or "LOCKED",9,won and P.gold or P.muted)
+        P.text(self,cx-20,y-74,won and "EARNED" or "LOCKED",18,won and P.gold or P.muted)
     end
 end
 return M

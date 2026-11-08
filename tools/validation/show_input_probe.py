@@ -47,8 +47,7 @@ try:
     fixture.run=run
     try:
         run.wait('SHELL_SCENE presentation');press('Escape');run.wait('SHOW_CEREMONY_SKIP')
-        choose('champ_classification');run.wait('SHELL_STATE CHAMPIONSHIP_STANDINGS');run.wait('SHELL_CHAMP_ACTIONS')
-        choose('champ_ceremony');run.wait('SHELL_STATE CHAMPIONSHIP_CEREMONY');run.wait('SHELL_CHAMP_ACTIONS')
+        choose('tables');time.sleep(.4);press('Escape');time.sleep(.3)
         choose('champ_finish');run.wait('SHELL_STATE CAREER');run.wait('SHELL_CHAMP_ACTIONS')
         choose('career_overview');run.wait('SHELL_CHAMP_ACTIONS')
         if mode=='keyboard':click_trophy()
@@ -63,7 +62,8 @@ try:
     run=fixture.Run('show-results-input-'+mode,'show-review-results-'+mode+'-'+str(os.getpid()),('--config=racing.show_review=results','--config=racing.show_write=1'))
     fixture.run=run
     try:
-        run.wait('SHELL_RESULT_ACTIONS');run.wait('SHELL_SCENE');press('Page_Down')
+        run.wait('SHELL_RESULT_ACTIONS');run.wait('SHELL_SCENE');press('Escape')
+        choose('tables');time.sleep(.4);press('Escape');time.sleep(.3)
         choose('results_next');run.wait('SHELL_RESULT_PAGE performance');time.sleep(.4)
         choose('results_next');run.wait('SHELL_RESULT_PAGE results')
         choose('champ_next');run.wait('SHELL_STATE RACE_LOADING');run.wait('SHELL_RACE_CONTEXT mode=solo championship=true driver=mika_blaze difficulty=headliner')

@@ -28,12 +28,8 @@ function M.pivot(self,cx,cy)
 end
 function M.shift(group,cx,cy,dx,dy) gui.set_position(group,vmath.vector3(cx-640+(dx or 0),cy-360+(dy or 0),0)) end
 function M.alpha(node,c,a) gui.set_color(node,vmath.vector4(c[1],c[2],c[3],a)) end
--- Shrinks a text node so its string is at most maxw canvas units wide.
-function M.fit(node,maxw)
-    local s=gui.get_scale(node)
-    local w=view.text_width(node,s.x)
-    if w>maxw then local k=maxw/w;gui.set_scale(node,vmath.vector3(s.x*k,s.y*k,1)) end
-end
+-- Shrinks a text node to at most maxw canvas units, never below the minimum text height (then it is cut with "...").
+function M.fit(node,maxw) require("game.ui.common.controls").fit(node,maxw) end
 function M.right(node) gui.set_pivot(node,gui.PIVOT_E);return node end
 -- 1 at t0, fading to 0 over len seconds: the short accent-bar reaction that follows each reward.
 function M.env(e,t0,len)

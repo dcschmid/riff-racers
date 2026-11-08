@@ -60,7 +60,12 @@ with log.open('w') as stream:
         tap('Return','INPUT_PROBE_RESUMED')
         tap('BackSpace','INPUT_PROBE_RECOVERED');key('w',False)
         tap('r','INPUT_PROBE_RESTARTED')
-        subprocess.run(['import','-window','root',str(output/'restart.png')],check=True,timeout=10)
+        target='root'
+        if os.environ.get('RIFF_INPUT_WINDOW')=='1':
+            from graphics_window import find_window
+            target=find_window(os.getpgid(process.pid))
+            if not target:raise RuntimeError('Owned input-test game window unavailable')
+        subprocess.run(['import','-window',target,str(output/'restart.png')],check=True,timeout=10)
     finally:
         process.terminate()
         try: process.wait(timeout=5)

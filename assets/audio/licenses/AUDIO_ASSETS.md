@@ -52,6 +52,7 @@ Runtime outputs:
 - assets/audio/processed/worlds/metal_world_1/spark_zap.wav
 - assets/audio/processed/worlds/metal_world_1/press_thud.wav
 - assets/audio/processed/worlds/metal_world_1/structure_creak.wav
+- assets/audio/processed/gameplay/pit_mount.wav
 
 ## Mechanical Sounds / rattle1.wav
 
@@ -102,6 +103,7 @@ Runtime outputs:
 - assets/audio/processed/kart/drift/surface_offroad.wav
 - assets/audio/processed/worlds/metal_world_1/machinery_hard.wav
 - assets/audio/processed/worlds/metal_world_1/factory_hum.ogg
+- assets/audio/processed/gameplay/pit_wrench.wav
 
 ## impact-sounds
 

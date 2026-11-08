@@ -68,6 +68,21 @@ reward a clean line with Groove and an exit boost. Cyan chevrons are boost pads.
 
 ## Validation and smoke tests
 
+The [automated QA workflow](docs/qa-workflow.md) adds isolated Automation Bridge
+runtime tests, DefTest and structured reports without changing release dependencies:
+
+```sh
+./tools/qa doctor
+./tools/qa unit
+./tools/qa smoke --size 640x360
+./tools/qa smoke --matrix --size 640x360
+./tools/qa smoke --case pitstop --size 1280x720
+./tools/qa smoke --case overtake --size 1280x720
+./tools/qa gpu --repeats 3
+./tools/qa release-check
+./tools/qa report --open
+```
+
 Install Lua 5.4 or `liblua5.4-0` (the check runner also supports Lua 5.3/LuaJIT).
 Python 3 is required for tooling, not for the running game.
 

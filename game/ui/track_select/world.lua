@@ -22,10 +22,10 @@ function M.build(self,m)
     local x=L.col+22
     skin.display(self,x,412,"WORLD PROGRESS",19,T.cyan)
     local big=skin.display(self,x,367,string.format("%d / %d",s.unlocked,s.total),42)
-    skin.text(self,x+view.text_width(big)+14,362,"TRACKS UNLOCKED",17,T.pale)
+    skin.text(self,x+view.text_width(big)+14,362,"TRACKS UNLOCKED",18,T.pale)
     self.bar=widgets.bar(self,x,333,L.panel_w-44,10,{.06,.35,.54,1},T.cyan)
     skin.text(self,x,303,string.format("%d / %d COMPLETED",s.completed,s.total),17)
-    right(skin.text(self,L.col+L.panel_w-22,303,"TROPHIES  "..s.trophy_total,17,T.pale))
+    right(skin.text(self,L.col+L.panel_w-22,303,"TROPHIES  "..s.trophy_total,18,T.pale))
     local tx=x+12
     for _,t in ipairs(campaign.config.trophies) do
         local n=s.trophies[t.id] or 0
@@ -49,7 +49,7 @@ function M.build_card(self,m)
     self.card=skin.card(self,c,world.texture)
     view.box(self,c.x,c.y-c.h/2+30,c.w-8,56,{.012,.017,.045,.92})
     skin.display(self,c.x-c.w/2+22,c.y-c.h/2+30,string.upper(world.config.name),32,T.white,400)
-    right(skin.text(self,c.x+c.w/2-22,c.y-c.h/2+30,string.format("WORLD %02d / %02d",m.world_index,m.world_count),17,T.pale))
+    right(skin.text(self,c.x+c.w/2-22,c.y-c.h/2+30,string.format("WORLD %02d / %02d",m.world_index,m.world_count),18,T.pale))
     local marker,kind=model.world_marker(s)
     if marker then widgets.chip(self,c.x-c.w/2+18,c.y+c.h/2-24,marker,kind=="perfect" and T.gold or T.cyan) end
     self.chevrons=skin.chevrons(self,c,m.world_count>1)
@@ -59,7 +59,7 @@ function M.build_card(self,m)
         local run=profile.championships.active[world.id]
         local record=require("game.core.progression.career").record(profile,world.id)
         local label=next(record.won) and "WORLD CHAMPION TROPHY EARNED" or run and not run.completed and "CHAMPIONSHIP / "..#run.results.." OF 5 COMPLETE" or "WORLD CHAMPIONSHIP / FIVE RACES. ONE TITLE."
-        skin.text(self,c.x-c.w/2+22,c.y+c.h/2-24,label,14,T.gold,c.w-44)
+        skin.text(self,c.x-c.w/2+22,c.y+c.h/2-24,label,18,T.gold,c.w-44)
     end
     skin.display(self,c.x-c.w/2,151,"TRACKS IN THIS WORLD",18,T.muted)
     self.rail=rail.build(self,m,c.x,L.rail_y,L.rail_w,nil)

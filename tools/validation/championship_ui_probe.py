@@ -28,27 +28,9 @@ def focus_state():
     return current,commands,focus
 
 def choose(command):
-    current,commands,focus=focus_state();target=commands.index(command)+1
-    if current=='CHAMPIONSHIP_SETUP' and 'champ_start' in commands:
-        def group(index):
-            value=commands[index-1]
-            return 'driver' if value.startswith('champ_driver:') else 'tier' if value.startswith('champ_difficulty:') else 'actions'
-        wanted=group(target)
-        for _ in range(4):
-            if group(focus)==wanted:break
-            press('Page_Down');_,commands,focus=focus_state()
-        assert group(focus)==wanted,'Section shortcut did not reach '+wanted
-        if wanted=='driver':
-            while (focus-1)//4<(target-1)//4:press('Down');_,_,focus=focus_state()
-            while (focus-1)//4>(target-1)//4:press('Up');_,_,focus=focus_state()
-            while (focus-1)%4!=(target-1)%4:press('Right');_,_,focus=focus_state()
-        elif wanted=='tier':
-            for _ in range((target-focus)%5):press('Right')
-        else:
-            actions=len(commands)-17
-            for _ in range((target-focus)%actions):press('Right')
-    else:
-        for _ in range((target-focus)%len(commands)):press('Right')
+    """Career/trophy screens: step Right through the commands (wrapping) to the wanted one and confirm."""
+    _,commands,focus=focus_state();target=commands.index(command)+1
+    for _ in range((target-focus)%len(commands)):press('Right')
     press('Return')
 
 try:
@@ -58,22 +40,32 @@ try:
     run=fixture.Run('champ-ui-'+MODE+'-'+SIZE,'championship-probe-ui-'+str(os.getpid()),('--config=racing.menu_window='+SIZE,))
     fixture.run=run
     run.wait('SHELL_STATE INTRO');press('Escape');run.wait('SHELL_STATE TITLE');press('Return');run.wait('SHELL_STATE MAIN_MENU');shot('main')
-    fixture.main_focus(run,'championship',press);press('Return');run.wait('SHELL_CHAMP_ACTIONS');shot('worlds')
-    assert 'champ_world:metal' not in focus_state()[1], 'Single installed world added an unnecessary screen'
-    run.wait('champ_driver:mika_blaze');shot('drivers')
-    choose('champ_driver:kira_pulse');run.wait('champ_difficulty:warm_up');shot('difficulty')
-    for tier in ('warm_up','opening_act','headliner','encore','legendary_set'):
-        choose('champ_difficulty:'+tier)
+    fixture.main_focus(run,'championship',press);press('Return');run.wait('SHELL_HUB');shot('hub')
+    _,commands,focus=focus_state()
+    assert 'champ_world:metal' not in commands,'Single installed world added an unnecessary screen'
+    assert commands[0]=='champ_driver_select' and commands[focus-1]=='champ_start','Hub must open on Start with driver and difficulty already chosen'
+    # Driver: A on the driver card opens the 12-card select; moving the focus switches the 3D driver at once; A returns to the hub.
+    press('Up');press('Up');_,commands,focus=focus_state();assert commands[focus-1]=='champ_driver_select'
+    press('Return');run.wait('champ_driver:mika_blaze');shot('drivers')
+    press('Right');run.wait('SHOW_DRIVER kira_pulse');shot('driver-kira')
+    press('Return');run.wait('SHELL_HUB');shot('hub-kira')
+    # Difficulty is one control: Left/Right cycles through all five tiers without leaving the hub or starting a race.
+    press('Up');seen=set()
+    for _ in range(5):
+        press('Right');time.sleep(.2)
+        seen.update(re.findall(r'SHELL_CHAMP_TIER (\w+)',run.log.read_text()))
         assert 'SHELL_STATE RACE_LOADING' not in run.log.read_text(),'Difficulty selection started a race'
-    # Start is always visible. Keyboard/pad reaches it directly; mouse clicks its real box at any aspect ratio.
+    assert len(seen)==5,('Not every tier was reached',seen)
+    shot('difficulty')
+    # Start is one action. Keyboard clicks the real primary button at any aspect ratio; the pad confirms it.
     if MODE=='keyboard':
         w,h=map(int,SIZE.split('x'));scale=min(w/1280,h/720)
-        px,py=int(w/2+(230-640)*scale),int(h/2+(360-89)*scale)
+        px,py=int(w/2+(340-640)*scale),int(h/2+(360-296)*scale)
         fixture.xt.XTestFakeMotionEvent.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_ulong]
         fixture.xt.XTestFakeButtonEvent.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int,ctypes.c_ulong]
         fixture.xt.XTestFakeMotionEvent(fixture.display,-1,px,py,0);fixture.xt.XTestFakeButtonEvent(fixture.display,1,1,0);fixture.x.XFlush(fixture.display)
         time.sleep(.1);fixture.xt.XTestFakeButtonEvent(fixture.display,1,0,0);fixture.x.XFlush(fixture.display)
-    else:choose('champ_start')
+    else:press('Down');press('Return')
     run.wait('SHELL_STATE RACE\n');time.sleep(2);press('Pause');run.wait('SHELL_STATE PAUSE')
     pause_focus(run,'track_select',press);press('Return');run.wait('SHELL_CONFIRM track_select');press('Right');press('Return');run.wait('SHELL_VIEW TRACK_SELECT track')
     press('Return');run.wait('SHELL_STATE DIFFICULTY');press('Return')
@@ -94,9 +86,13 @@ try:
     choose('career_filter:legendary_set');shot('legendary')
     press('Escape');run.wait('SHELL_CHAMP_ACTIONS');press('Escape');run.wait('SHELL_STATE MAIN_MENU')
     # New attempt asks before replacing the current world run. Back keeps it.
-    fixture.main_focus(run,'championship',press);press('Return');run.wait('SHELL_CHAMP_ACTIONS');choose('champ_driver:tex_rivers');choose('champ_start')
-    run.wait('champ_cancel|champ_restart');shot('restart-confirm');press('Escape');run.wait('champ_difficulty:warm_up')
-    print('CHAMPIONSHIP UI PASS',MODE,SIZE,'world/driver/five difficulties, visible start, independent Quick Race, resume, career/trophies/filter/back and restart cancellation')
+    fixture.main_focus(run,'championship',press);press('Return');run.wait('SHELL_HUB');shot('hub-active')
+    _,commands,focus=focus_state();assert commands[:2]==['champ_resume:metal','champ_table'] or commands[0]=='champ_resume:metal','Active series: Continue first'
+    assert 'champ_driver_select' not in commands,'A running series locks the driver'
+    press('Down');press('Return');run.wait('SHELL_STATE CHAMPIONSHIP_STANDINGS');shot('standings');press('Escape');run.wait('SHELL_HUB')
+    # Replacing a running series asks first; Back keeps it.
+    press('Down');press('Right');press('Return');run.wait('champ_cancel|champ_restart');shot('restart-confirm');press('Escape');run.wait('SHELL_HUB')
+    print('CHAMPIONSHIP UI PASS',MODE,SIZE,'hub, driver select, five difficulties, one-press start, independent Quick Race, resume, standings, career/trophies/filter/back and restart cancellation')
 finally:
     if pad:pad.close()
     if run:run.close()

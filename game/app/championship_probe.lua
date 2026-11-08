@@ -24,28 +24,38 @@ function M.update(self,flow)
         print(string.format("CHAMP_NATIVE_START index=%d track=%s grid=12 laps=%d difficulty=%s",#run.results+1,state.launch.track_id,session.track.laps,run.difficulty))
         -- Accelerate the entire native collection, retaining its fixed simulation/physics steps.
         msg.post(self.loader.loaded.proxy,"set_time_step",{factor=4,mode=0})
-    elseif current=="RESULTS" and state.results_final and self.state_time>1 then
+    elseif current=="RESULTS" and state.results_final then
         local r=state.result
-        assert(r.finalized and not r.championship_error and not r.save_pending and #r.standings==12)
-        local session=require("game.core.session").current
-        for _,row in ipairs(r.standings) do
-            for i,e in ipairs(session.entries) do if row.driver_id==e.driver then
-                local d=session.race.drivers[i]
-                assert(row.position==d.position and (row.status~="finished" or row.total_time==d.finish_time and d.finished))
-            end end
+        if self.champ_result_for~=r.race_id then
+            -- First frame of the finish screen: the race proxy is still alive (it is released for the 3D podium afterwards), so the
+            -- classification is cross-checked against the real session once.
+            self.champ_result_for=r.race_id
+            assert(r.finalized and not r.championship_error and not r.save_pending and #r.standings==12)
+            local session=require("game.core.session").current
+            assert(session,"the race session must still exist on the first finish-screen frame")
+            for _,row in ipairs(r.standings) do
+                for i,e in ipairs(session.entries) do if row.driver_id==e.driver then
+                    local d=session.race.drivers[i]
+                    assert(row.position==d.position and (row.status~="finished" or row.total_time==d.finish_time and d.finished))
+                end end
+            end
+            local rows={}
+            for i,row in ipairs(r.standings) do
+                rows[i]={driver_id=row.driver_id,position=row.position,status=row.status,points=row.championship_points,total_time=row.total_time}
+            end
+            print("CHAMP_NATIVE_RESULT "..json.encode({index=#run.results,track=r.track_id,rows=rows}))
+        elseif self.state_time>4 then
+            -- The player's one press on the podium screen: NEXT RACE, or the FINALE after race five.
+            assert(run and #require("game.core.championship.rules").table(run)==12)
+            local stop=tonumber(config("racing.championship_stop_after","0"))
+            if stop==#run.results then print("CHAMP_NATIVE_CHECKPOINT races="..#run.results);sys.exit(0)
+            elseif run.completed then flow.command(self,"champ_ceremony") else flow.command(self,"champ_next") end
         end
-        local rows={}
-        for i,row in ipairs(r.standings) do
-            rows[i]={driver_id=row.driver_id,position=row.position,status=row.status,points=row.championship_points,total_time=row.total_time}
-        end
-        print("CHAMP_NATIVE_RESULT "..json.encode({index=#run.results,track=r.track_id,rows=rows}))
-        flow.command(self,"champ_standings")
     elseif current=="CHAMPIONSHIP_STANDINGS" and self.state_time>3 then
+        -- Reached from the hub (a completed series reopened after a restart) or from Continue: the series table is intact.
         assert(run and #require("game.core.championship.rules").table(run)==12)
-        local stop=tonumber(config("racing.championship_stop_after","0"))
-        if stop==#run.results then print("CHAMP_NATIVE_CHECKPOINT races="..#run.results);sys.exit(0)
-        elseif run.completed then flow.command(self,"champ_ceremony") else flow.command(self,"champ_continue") end
-    elseif current=="CHAMPIONSHIP_CEREMONY" and self.state_time>(run.ceremony_seen and 3 or 8) then
+        if run.completed then flow.command(self,"champ_ceremony") else flow.command(self,"champ_continue") end
+    elseif current=="CHAMPIONSHIP_CEREMONY" and self.state_time>(run.ceremony_seen and 3 or 12) then
         print("CHAMP_NATIVE_CHAMPION "..run.champion_id);flow.command(self,"champ_finish")
     elseif current=="CAREER" and self.state_time>3 then
         local s=require("game.core.progression.career").overview(state.settings)

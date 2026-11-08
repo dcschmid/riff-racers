@@ -1,82 +1,169 @@
--- Native 3D owns actors, podium and trophy. GUI is only broadcast typography and controls.
+-- Championship finale. Native 3D owns the giant trophy, stage, actors and cameras (presentation/podium_scene); this GUI adds the
+-- broadcast layer: reveal line, champion headline, plates on the real steps, the player's own verdict, light shafts, audience,
+-- confetti and fireworks. Everything comes from the series table (ceremony_model); Confirm/Back skips the show once.
 local view=require "game.ui.common.view"
 local P=require "game.ui.championship.presentation"
 local C=require "game.ui.championship.common"
 local state=require "game.app.state"
+local model=require "game.ui.championship.ceremony_model"
+local tables=require "game.ui.championship.finish_tables"
+local podium=require "game.ui.presentation.podium"
+local shade=require "game.ui.stage.shade"
+local beams=require "game.ui.stage.beams"
+local crowd=require "game.ui.stage.crowd"
+local confetti=require "game.ui.stage.confetti"
+local fireworks=require "game.ui.stage.fireworks"
+local motion=require "game.ui.common.motion"
 local M={}
-local function skip()
-    state.ceremony_skip=true
-    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHOW_CEREMONY_SKIP") end
+local TIER={{1,.79,.38},{.78,.84,.95},{.9,.55,.32}}
+local PLATE_Y=250
+local function catalog() return require "game.ui.presentation.catalog" end
+local function plate(self,slot,i)
+    local g=view.group(self);self.into=g
+    local own=slot.driver_id==self.run.driver_id
+    local c=TIER[i]
+    P.panel(self,515,360,250,100,own and "player_cool" or "panel")
+    view.box(self,517,360,5,96,{c[1],c[2],c[3],1})
+    P.display(self,530,378,tostring(i),50,c,36)
+    P.display(self,562,388,slot.name,22,P.white,own and 130 or 176)
+    P.text(self,562,360,slot.points.." PTS / "..slot.wins.." WINS",18,own and P.cyan or P.muted,176)
+    if not catalog()[slot.driver_id] then P.text(self,562,334,"CONCEPT ART",18,P.gold,176) end
+    if own then view.box(self,735,394,44,20,P.cyan);local you=P.text(self,735,394,"YOU",18,P.ink,40);gui.set_pivot(you,gui.PIVOT_CENTER) end
+    self.into=nil
+    return {node=g}
+end
+local function standee(self,id)
+    local n=view.box(self,0,0,192,256,{1,1,1,1});gui.set_texture(n,"concept_art");gui.play_flipbook(n,id)
+    gui.set_pivot(n,gui.PIVOT_S);return n
 end
 function M.enter(self)
-    local run=require("game.core.championship.manager").active(state.settings,state.champ_world)
+    local manager=require "game.core.championship.manager"
+    local run=manager.active(state.settings,state.champ_world)
     if not run or not run.completed then C.begin(self,"WORLD CHAMPIONSHIP","RESULTS UNAVAILABLE");C.button(self,60,88,350,"Back to Career","career");C.finish(self);return end
-    local w=require("game.core.championship.worlds").get(run.world_id)
-    local rows=require("game.core.championship.rules").table(run)
-    self.run,self.rows=run,rows;self.carry.keep_clock=true;self.no_pop=true;self.animated=true;self.custom_footer=true
-    self.accent=P.cyan
+    local world=require("game.core.championship.worlds").get(run.world_id)
+    local m=model.build(run,world)
+    self.run,self.m=run,m;self.carry.keep_clock=true;self.no_pop=true;self.animated=true;self.custom_footer=true
+    self.accent=P.cyan;self.ui_theme=require("game.ui.common.theme").resolve(run.world_id,nil,self.theme_definitions)
     require("game.ui.common.setup.surface").ensure();require("game.ui.common.glow").ensure()
-    P.shade(self,640,657,1280,210,true);P.shade(self,640,80,1280,180,true)
-    P.text(self,60,678,string.upper(w.name).." / FINAL SHOW",16,P.cyan)
-    self.title=P.display(self,640,629,"WORLD CHAMPION",53,P.gold,1100);gui.set_pivot(self.title,gui.PIVOT_CENTER)
-    self.winner=P.display(self,640,582,C.driver(rows[1].driver_id),31,P.white,900);gui.set_pivot(self.winner,gui.PIVOT_CENTER)
-    local bindings=require "game.ui.presentation.catalog"
-    self.missing={};self.confetti={}
-    for i=1,3 do
-        local x=({640,335,945})[i]
-        P.panel(self,x-112,178,270,57,"panel")
-        P.text(self,x-100,188,string.format("%02d",i).."  "..C.driver(rows[i].driver_id),19,i==1 and P.gold or P.white,260)
-        P.text(self,x-100,162,rows[i].points.." PTS / "..rows[i].wins.." WINS",13,P.muted)
-        if not bindings[rows[i].driver_id] then
-            local n=P.text(self,x,360,"3D MODEL PENDING",16,P.gold);gui.set_pivot(n,gui.PIVOT_CENTER)
-            self.missing[#self.missing+1]=rows[i].driver_id
-        end
+    local reduced=require("game.ui.common.calm")()
+    local frame=require("game.ui.common.frame").get();self.f=frame
+    local width=frame.vw+120
+    local gold,cyan,pink=P.gold,P.cyan,{1,.25,.5}
+    self.beams=beams.build(self,{{x=250,tilt=-20,w=240,h=640,color=cyan,alpha=.26,sweep=9,speed=.4},{x=1030,tilt=20,w=240,h=640,color=pink,alpha=.26,sweep=9,speed=.34},
+        {x=640,tilt=0,w=300,h=660,color=gold,alpha=.18,sweep=4,speed=.22},{x=470,tilt=-8,w=160,h=620,color=pink,alpha=.14,sweep=11,speed=.5},{x=810,tilt=8,w=160,h=620,color=cyan,alpha=.14,sweep=11,speed=.45}},frame.y1+10)
+    shade.top(self,frame.y1+20,230,{.01,.014,.035,.9},width);shade.bottom(self,frame.y0-20,250,{.01,.014,.035,.97},width)
+    self.crowd=crowd.build(self,{x0=frame.x0-20,x1=frame.x1+20,y=frame.y0+74,count=30,scale=1.2,energy=1})
+    P.text(self,60,frame.y1-44,m.kicker,18,P.cyan)
+    -- Act 1: the reveal line, centred over the giant trophy.
+    self.reveal=P.display(self,640,172+(frame.y0<0 and 0 or 0),m.reveal,40,gold,1000);gui.set_pivot(self.reveal,gui.PIVOT_CENTER)
+    self.head={}
+    self.head.title=P.display(self,60,646,m.title,38,gold,380)
+    self.head.name=P.display(self,60,604,m.champion.name,34,P.white,380)
+    self.head.sub=P.text(self,62,574,m.sub,18,m.player_is_champion and gold or P.muted,380)
+    self.plates,self.standees={},{}
+    for i,slot in ipairs(m.slots) do
+        self.plates[i]=plate(self,slot,i)
+        if not catalog()[slot.driver_id] then self.standees[i]={node=standee(self,slot.driver_id),slot=podium.SLOT[i]} end
     end
-    for _,row in ipairs(rows) do if row.driver_id==run.driver_id then
-        self.player=P.text(self,640,130,"YOUR FINISH / #"..row.position.." OF 12 / "..row.points.." POINTS",15,P.cyan)
-        gui.set_pivot(self.player,gui.PIVOT_CENTER)
-    end end
-    for i=1,44 do
-        local n=view.box(self,60+(i*83)%1160,250+(i*47)%300,4,8,i%3==0 and P.gold or i%2==0 and P.cyan or {1,.28,.5})
-        self.confetti[i]={node=n,x=60+(i*83)%1160,phase=i*47}
+    local outside=m.you and m.you.place>3 and not catalog()[run.driver_id]
+    if outside then self.standees.out={node=standee(self,run.driver_id),slot=podium.OUTSIDE} end
+    -- The player's own verdict: real place, points and what separated them from the title.
+    self.card=view.group(self);self.into=self.card
+    P.panel(self,60,432,262,168)
+    if m.you then
+        view.box(self,64,432,4,164,m.player_is_champion and gold or cyan)
+        P.text(self,82,500,"YOUR CHAMPIONSHIP",18,cyan)
+        P.display(self,80,462,m.you.ordinal,50,m.player_is_champion and gold or P.white,160)
+        P.text(self,82,420,m.you.points.." PTS / "..m.you.wins.." WINS",18,P.white,232)
+        P.text(self,82,394,m.verdict,18,m.player_is_champion and gold or cyan,236)
     end
-    self.final_table=require("game.ui.championship.ceremony_final").build(self,rows,run.driver_id)
-    P.button(self,60,80,290,"SKIP / SHOW RESULTS","ceremony_skip",false,{size=20})
-    P.button(self,380,80,410,"FINAL STANDINGS","champ_classification",true,{size=22})
-    P.button(self,910,80,310,"MY RACING CAREER","champ_finish",false,{size=20})
-    self.focus=2
-    P.finish(self,"ENTER / A  VIEW CLASSIFICATION    ESC / B  SKIP SHOW / CAREER")
+    self.into=nil
+    self.tables=tables.build(self,{table_rows=m.rows},run.driver_id)
+    local c={gold,cyan,pink,{1,1,1}}
+    self.confetti=confetti.build(self,{count=reduced and 0 or 90,colors=c,x0=frame.x0,x1=frame.x1,top=frame.y1+20,bottom=frame.y0,start=podium.FINAL.enter[1]})
+    self.confetti.o.enabled=true
+    local bursts={};for i=1,6 do bursts[i]={x=250+i*130+(i%2)*40,y=470+(i*53)%170,at=podium.FINAL.enter[1]+.3+i*.42,color=c[i%3+1]} end
+    self.fireworks=reduced and {} or fireworks.build(self,bursts,12)
+    P.button(self,60,88,430,m.player_is_champion and "CELEBRATE & CONTINUE" or "CONTINUE","champ_done",true,{size=24,h=54})
+    self.table_button=P.button(self,515,88,330,"FULL STANDINGS","tables",false,{size=20})
+    P.button(self,870,88,350,"MY RACING CAREER","champ_finish",false,{size=20})
+    self.tables_open=require("game.core.build_info").dev_config("racing.show_tables","")=="1"   -- development captures only
+    P.finish(self,"ENTER / A  CONTINUE    Y / TAB  FULL STANDINGS    ESC / B  SKIP SHOW")
     if not self.carry.cue then
         local audio=require "game.ui.championship.audio"
         audio.play("championship_victory");self.carry.cue=true
         local bucket=(state.settings.career.worlds[run.world_id] or {})[run.difficulty]
         if bucket and bucket.trophy and bucket.trophy.instance_id==run.instance_id and not run.ceremony_seen then audio.play("trophy_unlocked") end
+        require("game.core.audio.service").music_hook(m.player_is_champion and "victory" or "results")
     end
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        print("SHOW_FINALE champion="..m.champion.driver_id.." player_place="..tostring(m.you and m.you.place).." player_champion="..tostring(m.player_is_champion))
+    end
+end
+local function stage_time(self)
+    if state.ceremony_skip then return 99 end
+    if not self.t0 then
+        if state.scene_ready then self.t0=self.time or 0 else return 0 end
+    end
+    local t=(self.time or 0)-self.t0
+    local hold=tonumber(require("game.core.build_info").dev_config("racing.show_hold",""))
+    return hold and math.min(t,hold) or t
+end
+local function place_standee(self,s,t,reduced)
+    local pos,target,fov=podium.camera("final",t,reduced)
+    local sx,sy,depth=podium.project({s.slot.x,s.slot.y,s.slot.z},pos,target,fov)
+    if not sx then gui.set_enabled(s.node,false);return end
+    local scale=1.85*360/(math.tan(fov/2)*depth)/256
+    gui.set_enabled(s.node,t>=podium.FINAL.enter[3])
+    gui.set_scale(s.node,vmath.vector3(scale,scale,1));gui.set_position(s.node,vmath.vector3(sx-640,sy-360,0))
 end
 function M.update(self,dt)
-    if not self.rows then return end
-    view.animate_buttons(self,dt)
-    local reduced=require("game.core.preferences.runtime").get("accessibility.reduced_flashing")
-    local t=state.ceremony_skip and 8 or self.time
-    require("game.ui.championship.ceremony_final").update(self,t>=7)
-    local a=math.min(1,math.max(0,(t-.5)/.3))
-    gui.set_color(self.title,vmath.vector4(1,.79,.39,a));gui.set_color(self.winner,vmath.vector4(.96,.97,1,a))
-    for _,p in ipairs(self.confetti) do
-        gui.set_enabled(p.node,not reduced and t>=2.8)
-        local y=220+(p.phase-self.time*47)%350
-        gui.set_position(p.node,vmath.vector3(p.x-640+math.sin(self.time+p.phase)*14,y-360,0))
-        gui.set_rotation(p.node,vmath.vector3(0,0,self.time*35+p.phase))
+    if not self.m then return end
+    P.update(self,dt)
+    local reduced=require("game.ui.common.calm")()
+    local t=stage_time(self);local F=podium.FINAL
+    beams.update(self.beams,self.time or 0,reduced);crowd.update(self.crowd,self.time or 0,reduced)
+    confetti.update(self.confetti,t);fireworks.update(self.fireworks,t)
+    -- Act 1 line fades in, holds over the trophy, leaves as the trophy does.
+    local reveal=motion.seg(t,.5,1.2,motion.outquad)*(1-motion.seg(t,F.trophy_out-.4,F.trophy_out+.2))
+    gui.set_color(self.reveal,vmath.vector4(1,.79,.39,reveal))
+    self.table_k=motion.damp(self.table_k or 0,self.tables_open and 1 or 0,dt,.06)
+    local hide=1-math.min(1,self.table_k*1.4)
+    local a=motion.seg(t,F.enter[1],F.enter[1]+.6,motion.outquad)*hide
+    for _,n in pairs(self.head) do gui.set_color(n,vmath.vector4(1,1,1,a)) end
+    for i,p in pairs(self.plates) do
+        local k=motion.seg(t,F.enter[i]+.3,F.enter[i]+.9,motion.outcubic)*hide
+        local sx,sy=podium.plate(i,"final",t,reduced,PLATE_Y)
+        gui.set_position(p.node,vmath.vector3((sx or 640)-640,(sy or PLATE_Y)-360-(1-k)*28,0));gui.set_color(p.node,vmath.vector4(1,1,1,k))
     end
+    local k=motion.seg(t,F.enter[1]+1,F.enter[1]+1.7,motion.outquad)*hide
+    gui.set_color(self.card,vmath.vector4(1,1,1,k));gui.set_position(self.card,vmath.vector3(motion.travel(-26)*(1-k),0,0))
+    for _,s in pairs(self.standees) do place_standee(self,s,t,reduced);if self.table_k>.3 then gui.set_enabled(s.node,false) end end
+    gui.set_enabled(self.tables,self.table_k>.02);gui.set_color(self.tables,vmath.vector4(1,1,1,self.table_k))
+    self.table_button.text=self.tables_open and "CLOSE STANDINGS" or "FULL STANDINGS"
+    gui.set_text(self.table_button.label,self.table_button.text)
+end
+local function toggle(self) self.tables_open=not self.tables_open end
+local function skip(self)
+    if state.ceremony_skip or (self.t0 and (self.time or 0)-self.t0>podium.FINAL.done) then return false end
+    state.ceremony_skip=true
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHOW_CEREMONY_SKIP") end
+    return true
 end
 function M.action(self,name,action)
-    if not self.rows then return C.action(self,name,action,"career") end
+    if not self.m then return C.action(self,name,action,"career") end
+    if name=="page_next" or name=="page_prev" then toggle(self);return end
     if name=="back" then
-        if not state.ceremony_skip and self.time<7 then skip() else view.send("champ_finish") end
-    elseif name=="confirm" then
+        if skip(self) then return end
+        if self.tables_open then toggle(self) else view.send("champ_done") end
+        return
+    end
+    if name=="confirm" then
+        if skip(self) and not (action and action.x) then return end
         local command=view.target(self,action)
-        if command=="ceremony_skip" then skip();view.focus(self,2)
-        else view.send(command) end
-    elseif name=="left" or name=="up" then view.focus(self,self.focus-1)
-    elseif name=="right" or name=="down" then view.focus(self,self.focus+1) end
+        if command=="tables" then toggle(self) elseif command then view.send(command) end
+        return
+    end
+    C.action(self,name,action,"champ_done")
 end
 return M

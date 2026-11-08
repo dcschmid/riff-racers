@@ -8,7 +8,7 @@ local coop=require "game.app.coop_flow"
 local pause_flow=require "game.app.pause_flow"
 local M={future={DRIVER_SELECT=true,KART_SELECT=true,TIME_TRIAL=true}}
 -- Solo detail pages are optional and cycle; each carries the same exits. Co-op retains its existing chain.
-local PAGES={solo={standings="results",results="performance",performance="next",next="results"},
+local PAGES={solo={standings="podium",podium="results",results="performance",performance="next",next="podium"},
     coop={standings="performance",performance="rewards",rewards="actions"}}
 local LEAVING={track_select=true,main_menu=true,next_track=true,results_tracks=true,results_world=true,results_difficulty=true}
 function M.enter(self,name)
@@ -27,6 +27,7 @@ function M.enter(self,name)
         end
     end
     if not keep then pause_flow.clear(self) end
+    if name~="RESULTS" then state.podium=nil end
     state.title_leaving=false
     state.current=name;state.revision=state.revision+1;require("game.ui.common.navigation").clear(self.nav);self.state_time=0;self.state_started=socket.gettime()
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
@@ -41,7 +42,7 @@ function M.showcase(self,name)
     local w=content.showcase(state.world_index)
     M.enter(self,name)
     state.scene_ready=false
-    local show=name=="CHAMPIONSHIP_CEREMONY" or name=="CHAMPIONSHIP_SETUP" and state.champ_step=="setup" or name=="CAREER" and state.career_trophy
+    local show=name=="CHAMPIONSHIP_CEREMONY" or name=="RESULTS" and state.podium or name=="CHAMPIONSHIP_SETUP" and (state.champ_step=="setup" or state.champ_step=="driver") or name=="CAREER" and state.career_trophy
     if show then
         if loader.request(self.loader,{proxy="#presentation",camera="presentation:/camera#camera",kind="presentation"})=="ready" then state.scene_ready=true end
         return
@@ -49,6 +50,11 @@ function M.showcase(self,name)
     -- "ready" means the proxy was already resident; otherwise controller.script flags it on load.
     if not w then loader.request(self.loader,nil);state.scene_ready=true;return end
     if loader.request(self.loader,{proxy=w.proxy,camera=w.showcase_camera,kind="showcase"})=="ready" then state.scene_ready=true end
+end
+-- Swap the finished race proxy for the 3D podium (championship races have no in-place retry, so the race is not needed any more).
+function M.podium(self,data)
+    state.podium=data;state.scene_ready=false;state.ceremony_skip=false
+    if loader.request(self.loader,{proxy="#presentation",camera="presentation:/camera#camera",kind="presentation"})=="ready" then state.scene_ready=true end
 end
 function M.selected()
     local world=content.worlds[state.world_index]
@@ -156,6 +162,12 @@ function M.command(self,command)
         if state.launch.championship and state.results_final and current=="RESULTS" then return end
         if state.launch.tour and state.results_final then return end
         if require("game.core.progression.profile").pending then preferences.save(state.settings) end
+        if current=="RESULTS" and state.results_final and self.loader.loaded and self.loader.loaded.kind=="presentation" then
+            -- The race proxy was released for the 3D podium: Race Again loads the same track again through the normal launch.
+            local track=state.result and content.track(state.result.track_id)
+            if not track then return end
+            require("game.app.results_nav").point_at(track);state.mode="solo";M.launch(self,false);return
+        end
         require("game.app.race_options").refresh(true);state.result=nil
           if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=1,mode=0}) end
           require("game.core.audio.session").pause(false)

@@ -119,5 +119,37 @@
   "feud_scale": 0.4,
   "contest_strength": 1.0,
   "contest_threshold": 0.5,
-  "contest_appetite": 0.8
+  "contest_appetite": 0.8,
+  "seeds": [
+    [
+      "mika_blaze",
+      "jax_monroe",
+      1.35
+    ],
+    [
+      "kira_pulse",
+      "zoe_volt",
+      1.15
+    ],
+    [
+      "rhythm_kaur",
+      "leo_cruz",
+      1.2
+    ],
+    [
+      "nia_solara",
+      "imani_reed",
+      1.1
+    ],
+    [
+      "tex_rivers",
+      "valen_koa",
+      1.1
+    ],
+    [
+      "luca_moretti",
+      "sage_chen",
+      1.15
+    ]
+  ]
 }

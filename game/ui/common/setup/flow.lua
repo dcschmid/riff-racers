@@ -57,7 +57,7 @@ function M.update(self,dt)
     local leave=c.leave_at and motion.seg(tm-c.leave_at,0,T.motion.leave,motion.inquad) or 0
     for _,l in ipairs(self.layers) do
         local k=motion.seg(e,l.delay,l.delay+T.motion.enter,motion.outcubic)
-        gui.set_position(l.node,vmath.vector3((1-k)*l.dx*self.direction+(c.back and 1 or -1)*leave*28,0,0))
+        gui.set_position(l.node,vmath.vector3(motion.travel((1-k)*l.dx*self.direction+(c.back and 1 or -1)*leave*28),0,0))
         gui.set_color(l.node,vmath.vector4(1,1,1,k*(1-leave)))
     end
     skin.update(self,dt);scene.update(self,tm)

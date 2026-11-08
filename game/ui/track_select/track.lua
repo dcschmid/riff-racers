@@ -17,7 +17,7 @@ function M.build(self,m)
     skin.panel(self,L.col,382,L.panel_w,212)
     local x=L.col+22
     skin.display(self,x,469,"COURSE INTENSITY",18,T.cyan)
-    skin.text(self,x,446,"Corners, jumps and hazards",16,T.pale)
+    skin.text(self,x,446,"Corners, jumps and hazards",18,T.pale)
     self.meter=widgets.meter(self,x,395,track.difficulty,5,row.locked and T.muted or T.orange)
     skin.display(self,x+184,415,track.difficulty.." / 5",29,T.white)
     view.box(self,L.col+L.panel_w/2,384,L.panel_w-44,1,{.14,.24,.45,.65})
@@ -42,13 +42,13 @@ function M.build_card(self,m)
     -- Broadcast caption keeps course identity on the photograph while the left column owns controls.
     local P=require "game.ui.championship.presentation"
     P.shade(self,c.x,c.y-c.h/2+53,c.w,108,true)
-    skin.text(self,c.x-c.w/2+22,c.y-c.h/2+68,"QUICK RACE / TRACK "..string.format("%02d",m.index),13,T.cyan)
+    skin.text(self,c.x-c.w/2+22,c.y-c.h/2+68,"QUICK RACE / TRACK "..string.format("%02d",m.index),18,T.cyan)
     skin.display(self,c.x-c.w/2+20,c.y-c.h/2+33,string.upper(row.track.name),32,T.white,c.w-155)
     if row.locked then
         widgets.dim_card(self,self.card,{.55,.60,.72},.58)
         icons.lock(self,c.x,c.y+25,85,T.pale)
         skin.display(self,c.x-60,c.y-44,"LOCKED",30,T.white)
-        local label=skin.text(self,c.x,c.y-77,row.detail,17,T.pale,c.w-52)
+        local label=skin.text(self,c.x,c.y-77,row.detail,18,T.pale,c.w-52)
         gui.set_pivot(label,gui.PIVOT_CENTER)
     end
     widgets.chip(self,c.x-c.w/2+20,c.y+c.h/2-27,row.label,row.locked and {.15,.20,.30,1} or row.status=="completed" and T.cyan or T.orange,row.locked and T.pale or T.ink)

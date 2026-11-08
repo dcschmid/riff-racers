@@ -93,10 +93,10 @@ M.SKIP={keyboard={{"ENTER","SKIP"}},gamepad={{"A","SKIP"}},both={{"ENTER / A","S
 function M.help(self,x,y,count)
     local bar={cells={},y=y,kind="keyboard"}
     for i=1,math.max(count or 0,#HELP.keyboard) do
-        bar.cells[i]={cap=view.box(self,x,y,10,26,{.13,.17,.28,1}),key=view.text(self,x,y,"",16,view.white),label=view.text(self,x,y,"",16,view.muted)}
+        bar.cells[i]={cap=view.box(self,x,y,10,26,{.13,.17,.28,1}),key=view.text(self,x,y,"",18,view.white),label=view.text(self,x,y,"",18,view.muted)}
     end
     local error=require("game.app.state").controller_error
-    if error then bar.error=view.text(self,x,y+24,require("game.ui.common.status").device_error(error),16,view.accent) end
+    if error then bar.error=view.text(self,x,y+24,require("game.ui.common.status").device_error(error),18,view.accent) end
     function bar.set(kind)
         bar.kind=kind or bar.kind
         local cx,cy=x,bar.y

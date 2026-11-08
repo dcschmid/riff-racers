@@ -54,10 +54,23 @@ local function weather_options(probe)
     end
     return options
 end
+-- The opening cinematic decision (Settings > Gameplay > Race Intro): "show" runs the presenter,
+-- "skip" is the legacy grid card (never marked seen), nil is no opening at all (co-op, probes).
+-- First Time per Track: shown until one ends on its own; a skipped or interrupted opening never counts.
+function M.intro_mode()
+    local launch=state.launch or {}
+    if launch.mode=="coop" or not state.settings then return nil end
+    local mode=require("game.core.preferences.schema").get(state.settings,"gameplay.race_intro")
+    if mode=="ALWAYS SKIP" then return "skip" end
+    local seen=state.settings.seen_intros
+    if mode=="FIRST TIME PER TRACK" and type(seen)=="table" and seen[launch.track_id] then return "skip" end
+    return "show"
+end
 function M.runtime(probe)
     if probe then local weather=weather_options(true);return weather and {weather=weather} or {} end
     local launch=state.launch or {};local override=require("game.core.build_info").dev_config("racing.difficulty","")
-    return {difficulty=launch.locked and launch.difficulty or (override~="" and difficulty.get(override).id or launch.difficulty or "headliner"),
+    return {intro=M.intro_mode(),
+          difficulty=launch.locked and launch.difficulty or (override~="" and difficulty.get(override).id or launch.difficulty or "headliner"),
           assists=launch.assists,seed=launch.seed,mode=launch.mode,humans=launch.humans,
           telemetry=require("game.core.build_info").dev_config("racing.ai_telemetry","0")=="1" or require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1",
           debug_scoring=require("game.core.build_info").dev_config("racing.scoring_debug","0")=="1",weather=weather_options(false),

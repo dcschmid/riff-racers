@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Riff Racers QA entry point. See docs/qa-workflow.md."""
+import argparse
+import fcntl
+import json
+import os
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from qa_lib.common import ROOT, Blocked, isolated_command, run_logged, wrapper, write_json, tool_path
+from qa_lib.report import Report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command', choices=['doctor', 'unit', 'smoke', 'report', 'release-check', 'perf', 'gpu'])
+    parser.add_argument('--case', default='journey', choices=['journey', 'race', 'pitstop', 'overtake', 'ai_pitstop', 'pit_queue'])
+    parser.add_argument('--track', default='iron_chorus', choices=['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'])
+    parser.add_argument('--pattern', default='', help='DefTest Lua test-name pattern')
+    parser.add_argument('--size')
+    parser.add_argument('--backend', choices=['vulkan', 'opengl'], default='vulkan')
+    parser.add_argument('--repeats', type=int, default=3)
+    parser.add_argument('--matrix', action='store_true', help='Run the five authored runtime cases serially')
+    parser.add_argument('--open', action='store_true', help='Open the latest report')
+    args = parser.parse_args()
+    if args.matrix and (args.command != 'smoke' or args.case != 'journey' or args.track != 'iron_chorus'):
+        parser.error('--matrix uses tests/qa/runtime/cases.json; individual --case/--track overrides cannot be combined with it')
+    args.size = args.size or ('1920x1080' if args.command == 'gpu' else '1280x720')
+    os.chdir(ROOT)
+    if args.command == 'report':
+        path = ROOT / 'build/qa/latest/report.html'
+        if not path.exists():
+            parser.error('No QA report yet')
+        print(path.resolve())
+        if args.open:
+            subprocess.run(['xdg-open', str(path)], check=True)
+        return 0
+    # Hold across build AND runtime: another QA invocation must not replace an
+    # archive beneath a running test or perturb its timing measurements.
+    (ROOT / 'build').mkdir(exist_ok=True)
+    qa_lock = (ROOT / 'build/.qa.lock').open('a')
+    fcntl.flock(qa_lock, fcntl.LOCK_EX)
+    report = Report(args.command)
+    try:
+        if args.command == 'doctor':
+            if sys.platform != 'linux' or sys.version_info < (3, 10):
+                raise Blocked('This QA lane needs Linux and Python 3.10+')
+            commands = {name: tool_path(name) for name in ('java', 'curl', 'ip', 'unshare', 'Xvfb', 'xauth', 'xprop')}
+            missing = [name for name, path in commands.items() if not path]
+            report.check('Linux QA tools', 'BLOCKED' if missing else 'PASSED', tools=commands, missing=missing)
+            if missing:
+                raise Blocked('Missing QA tools: ' + ', '.join(missing))
+            editor, _ = wrapper()
+            diagnostic = editor.doctor(ROOT, timeout=1).as_dict()
+            write_json(report.out / 'doctor.json', diagnostic)
+            report.check('Pinned official Python wrapper', version='2.6.0')
+            isolated_command(['true'])
+            report.check('Private network namespace and Xvfb')
+            try:
+                editor.open_project(ROOT, start_if_needed=False, timeout=2)
+                report.check('Editor HTTP API')
+            except editor.Error as error:
+                report.check('Editor HTTP API', 'SKIPPED', reason=str(error), fallback='tools/defold (Bob + owned engine)')
+            result = run_logged(['tools/defold-mcp/call.sh', 'defold_project_info'], report.out / 'mcp.log', timeout=30)
+            report.check('Defold MCP', 'PASSED' if result.returncode == 0 else 'BLOCKED', log='mcp.log')
+            if result.returncode:
+                raise Blocked('Defold MCP unavailable; see mcp.log')
+        elif args.command == 'unit':
+            from qa_lib.unit import run
+            run(report, args.pattern)
+        elif args.command == 'smoke':
+            if args.case in ('pitstop', 'overtake', 'ai_pitstop', 'pit_queue') and args.track != 'iron_chorus':
+                raise Blocked('Targeted pitstop/overtake fixtures currently support Iron Chorus only')
+            width, height = map(int, args.size.split('x'))
+            if not 640 <= width <= 3840 or not 360 <= height <= 2160:
+                raise ValueError('QA size must be 640x360..3840x2160')
+            wrapper()
+            isolated_command(['true'], width, height)
+            result = run_logged(['tools/defold', 'build', '--bridge'], report.out / 'build.log', timeout=600)
+            assert result.returncode == 0, 'Bridge build failed; see build.log'
+            cases = json.loads((ROOT / 'tests/qa/runtime/cases.json').read_text()) if args.matrix else [{'id': args.track, 'case': args.case}]
+            failures = []
+            for case in cases:
+                out = report.out / case['id'] if args.matrix else report.out
+                out.mkdir(exist_ok=True)
+                command = [sys.executable, 'tools/qa_lib/runtime.py', str(out), case['case'], case['id'], args.size]
+                result = run_logged(isolated_command(command, width, height), out / 'client.log', timeout=300)
+                runtime_report = out / 'runtime.json'
+                if runtime_report.exists():
+                    checks = json.loads(runtime_report.read_text())['checks']
+                    for check in checks:
+                        if args.matrix:
+                            check['name'] = case['id'] + ': ' + check['name']
+                            if 'file' in check:
+                                check['file'] = case['id'] + '/' + check['file']
+                    report.data['checks'].extend(checks)
+                if result.returncode:
+                    failures.append((case['id'], result.returncode))
+                    report.check(case['id'], 'BLOCKED' if result.returncode == 2 else 'FAILED', log=str(out / 'client.log'))
+            if failures and all(code == 2 for _, code in failures):
+                raise Blocked('Runtime capabilities unavailable: ' + str(failures))
+            assert not failures, 'Runtime smoke failed: ' + str(failures)
+        elif args.command == 'gpu':
+            from qa_lib.gpu import run
+            run(report, args)
+        elif args.command == 'perf':
+            from qa_lib.performance import run
+            run(report)
+        else:
+            from qa_lib.release import run
+            run(report)
+        report.finish('PASSED')
+        return 0
+    except Blocked as error:
+        report.finish('BLOCKED', error)
+        return 2
+    except (Exception, KeyboardInterrupt) as error:
+        (report.out / 'error.log').write_text(traceback.format_exc())
+        report.finish('FAILED', error)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

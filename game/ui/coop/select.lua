@@ -20,7 +20,7 @@ local function group(self,layer) local g=view.group(self);gui.set_parent(g,layer
 local function caption(self,m)
     local cx=S.preview.cx
     view.text(self,cx,S.caption_y,m.caption,24,nil,true)
-    controls.fit(view.text(self,cx,S.caption_y-24,m.detail,16,view.muted,true),S.right_w)
+    controls.fit(view.text(self,cx,S.caption_y-24,m.detail,18,view.muted,true),S.right_w)
 end
 -- Single Race: the next track's picture, the two racers, and how many tracks are open.
 local function single(self,m,layer,accent)
@@ -53,8 +53,8 @@ local function rules(self,m,layer)
     self.into=layer.node
     local y=S.rules_y
     view.box(self,S.right+S.right_w/2,y,S.right_w,122,{.07,.09,.15,.92});view.box(self,S.right+3,y,6,122,self.accent)
-    view.text(self,S.right+24,y+46,"HOW CO-OP COUNTS",15,self.accent)
-    for i,line in ipairs(m.rules) do controls.fit(view.text(self,S.right+24,y+24-(i-1)*21,line,15,view.muted),S.right_w-48) end
+    view.text(self,S.right+24,y+46,"HOW CO-OP COUNTS",18,self.accent)
+    for i,line in ipairs(m.rules) do controls.fit(view.text(self,S.right+24,y+24-(i-1)*21,line,18,view.muted),S.right_w-48) end
     for n,b in ipairs(m.band) do
         local row,lost=594-(n-1)*26,b.status=="lost"
         local label=controls.text_right(self,1210,row,lost and b.label.."  DISCONNECTED" or b.label,18,lost and card.WARN or view.white)
@@ -83,7 +83,7 @@ function M.enter(self)
     if m.banner then
         self.into=ribbon.node
         view.box(self,640,S.banner_y,1140,38,{.16,.09,.08,.95});view.box(self,73,S.banner_y,6,38,card.WARN)
-        controls.fit(view.text(self,96,S.banner_y,m.banner,17,view.white),1090)
+        controls.fit(view.text(self,96,S.banner_y,m.banner,18,view.white),1090)
         self.into=nil
         self.focus=#self.buttons    -- the way out of a broken band is the lobby
     end

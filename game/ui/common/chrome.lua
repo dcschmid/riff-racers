@@ -11,6 +11,7 @@ local frame=require "game.ui.common.frame"
 local widgets=require "game.ui.common.widgets"
 local controls=require "game.ui.common.controls"
 local transition=require "game.ui.common.transition"
+local motion=require "game.ui.common.motion"
 local scrim=require "game.ui.common.scrim"
 local theme=require "game.ui.common.theme"
 local M={col=70,bar_y=112}
@@ -72,7 +73,7 @@ function M.update(self,dt)
     for _,l in ipairs(self.layers) do
         local k=transition.enter(T,l.delay)
         main=main or k
-        gui.set_position(l.node,vmath.vector3(l.x+(1-k)*l.dx,l.y+(1-k)*l.dy,0))
+        gui.set_position(l.node,vmath.vector3(l.x+motion.travel((1-k)*l.dx),l.y+motion.travel((1-k)*l.dy),0))
         gui.set_color(l.node,vmath.vector4(1,1,1,k*(1-leave)*l.a))
     end
     scrim.fade(self,1-leave)

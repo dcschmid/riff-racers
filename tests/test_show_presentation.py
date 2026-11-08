@@ -27,8 +27,10 @@ class ChampionshipShow(unittest.TestCase):
         for path,sha in {**m['source_sha256'],**m['outputs']}.items():
             with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
     def test_clips_match_each_original_skeleton_and_raise_hand(self):
-        for folder in sorted((ROOT/'assets/processed/presentation').iterdir()):
-            if not folder.is_dir():continue
+        # Rig folders hold the trophy clips; `concept/` holds the cut-out concept art of drivers without a rig and is checked below.
+        folders=[f for f in sorted((ROOT/'assets/processed/presentation').iterdir()) if f.is_dir() and (f/'trophy_raise.glb').exists()]
+        self.assertEqual(len(folders),7,'every integrated driver rig keeps its trophy clips')
+        for folder in folders:
             with self.subTest(driver=folder.name):
                 mesh=ROOT/'assets/processed/drivers'/(folder.name+'.glb')
                 clips={name:folder/(name+'.glb') for name in ('trophy_raise','trophy_hold')}
@@ -38,6 +40,19 @@ class ChampionshipShow(unittest.TestCase):
                 self.assertGreater(end[1][3]-start[1][3],.28)
                 self.assertGreater(end[1][3],head[1][3]+.12)
                 for axis in range(3):self.assertAlmostEqual(end[axis][3],world(hold,89,'hand.R')[axis][3],places=4)
+    def test_concept_art_cutouts_are_registered_and_transparent(self):
+        # The five drivers without a rig are shown from approved hero art with the backdrop removed (tools/asset_import/concept_cutouts.py).
+        from PIL import Image
+        m=json.loads((ROOT/'assets/processed/presentation/manifest.json').read_text())['concept_art']
+        for driver in ('luca_moretti','leo_cruz','sage_chen','valen_koa','imani_reed'):
+            for suffix in ('','_head'):
+                path='assets/processed/presentation/concept/'+driver+suffix+'.png'
+                with self.subTest(path=path):
+                    self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),m['outputs'][path])
+                    image=Image.open(ROOT/path);self.assertEqual(image.mode,'RGBA')
+                    alpha=image.getchannel('A');lo,hi=alpha.getextrema()
+                    self.assertEqual((lo,hi),(0,255),'cut-out has both transparent backdrop and opaque figure')
+                    self.assertEqual(alpha.getpixel((2,2)),0,'corner is backdrop')
     def test_props_use_real_surface_geometry(self):
         for name in ('championship-stage','championship-trophy'):
             result=inspect(ROOT/'assets/processed/presentation'/(name+'.glb'))

@@ -5,7 +5,17 @@ local complete=require "game.core.results.complete"
 local preferences=require "game.app.preferences"
 local participants=require "game.core.race.participants"
 local M={}
+-- A finalized championship race trades its race proxy for the 3D podium once the RESULTS screen is up (never during the coast).
+local function podium(self)
+    local r=state.result
+    if state.current=="RESULTS" and state.results_final and state.podium and r and not r.championship_error
+        and r.mode~="coop" and self.podium_for~=r.race_id then
+        self.podium_for=r.race_id
+        require("game.app.flow").podium(self,state.podium)
+    end
+end
 function M.update(self,enter)
+    podium(self)
     local session=bridge.current;if not session then return end
     local d=session.race.drivers[1]
     if state.current=="RACE" and participants.finished(session) then
@@ -40,7 +50,10 @@ function M.update(self,enter)
                 for _,c in ipairs(state.result.challenges_completed) do print("RIFF_CHALLENGE completed="..c.id) end
             end
             -- Solo opens on the RESULTS page; the live table above was only the waiting room for the field.
-            if r.mode~="coop" and state.result_page=="standings" then state.result_page="results" end
+            -- A Quick Race ends on the podium; a championship race keeps its own classification page.
+            if r.mode~="coop" and state.result_page=="standings" then state.result_page=r.championship and "results" or "podium" end
+            -- Solo races (championship or Quick Race) end on the 3D podium; the occupants are the finalized top three.
+            if r.mode~="coop" and not r.championship_error then state.podium=require("game.ui.championship.stage_data").race(r,r.driver_id) end
             state.results_final=true;state.revision=state.revision+1
               msg.post(self.race_url,"shell_control",{command="pause"})
               if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=0,mode=0}) end

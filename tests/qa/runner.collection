@@ -1,0 +1,7 @@
+name: "qa"
+embedded_instances {
+  id: "runner"
+  data: "components {\n  id: \"runner\"\n  component: \"/tests/qa/runner.script\"\n}\n"
+  position { x: 0.0 y: 0.0 z: 0.0 }
+  rotation { x: 0.0 y: 0.0 z: 0.0 w: 1.0 }
+}

@@ -18,10 +18,10 @@ local function score_card(self,P,m)
     local top,left,right=A.y+A.h/2,A.x+18,A.x+A.w-18
     P.left=view.group(self);self.into=P.left
     widgets.panel(self,A.x,A.y,A.w,A.h)
-    view.text(self,left,top-24,"PERFORMANCE",16,self.accent)
-    view.text(self,left,top-58,"DIFFICULTY",15,view.muted)
+    view.text(self,left,top-24,"PERFORMANCE",18,self.accent)
+    view.text(self,left,top-58,"DIFFICULTY",18,view.muted)
     view.text(self,left,top-90,perf.difficulty,32,view.white)
-    L.right(view.text(self,right,top-90,perf.multiplier.." FANS",17,view.muted))
+    L.right(view.text(self,right,top-90,perf.multiplier.." FANS",18,view.muted))
     view.box(self,A.x+A.w/2,top-122,A.w-36,2,{.2,.27,.4,.8})
     self.into=nil
     P.rows={}
@@ -37,7 +37,7 @@ local function score_card(self,P,m)
     view.box(self,A.x+A.w/2,bottom+128,A.w-36,2,{.2,.27,.4,.8})
     view.text(self,left,bottom+100,"TOTAL",20,view.muted)
     L.right(view.text(self,right,bottom+100,perf.total,38,view.white))
-    view.text(self,left,bottom+62,"PERFORMANCE RATING",15,view.muted)
+    view.text(self,left,bottom+62,"PERFORMANCE RATING",18,view.muted)
     L.fit(view.text(self,left,bottom+28,perf.rating,36,gold),A.w-36)
     self.into=nil
 end
@@ -45,7 +45,7 @@ local function fans_section(self,P,m,top)
     local S=L.side
     P.fans=view.group(self);self.into=P.fans
     widgets.panel(self,S.x,top-H.fans/2,S.w,H.fans)
-    view.text(self,S.x+18,top-26,"FANS EARNED",16,view.muted)
+    view.text(self,S.x+18,top-26,"FANS EARNED",18,view.muted)
     P.amount=view.text(self,S.x+18,top-60,m.fans.text,42,self.accent)
     if m.record then widgets.chip(self,S.x+270,top-60,"NEW TIME RECORD",gold) end
     self.into=nil
@@ -54,8 +54,8 @@ local function challenges_section(self,P,m,top)
     local S,h=L.side,challenges_height(#m.challenges)
     P.challenges=view.group(self);self.into=P.challenges
     widgets.panel(self,S.x,top-h/2,S.w,h)
-    view.text(self,S.x+18,top-24,"CHALLENGES COMPLETED",16,gold)
-    if m.challenges.more>0 then L.right(view.text(self,S.x+S.w-18,top-24,"+"..m.challenges.more.." MORE",16,view.muted)) end
+    view.text(self,S.x+18,top-24,"CHALLENGES COMPLETED",18,gold)
+    if m.challenges.more>0 then L.right(view.text(self,S.x+S.w-18,top-24,"+"..m.challenges.more.." MORE",18,view.muted)) end
     for i,c in ipairs(m.challenges) do
         local y=top-56-(i-1)*28
         L.fit(view.text(self,S.x+18,y,c.name,22,view.white),S.w-220)

@@ -48,7 +48,7 @@ function M.lobby(i)
             if d.connected~=false and not d.unknown and not d.slot and (d.kind=="gamepad" or number==1) then eligible=true end
         end
         cards[number].available=eligible
-        cards[number].eligibility=eligible and "DEVICE AVAILABLE" or "CONNECT CONTROLLER"
+        cards[number].eligibility=eligible and "DEVICE READY" or "NEEDS A PAD"
         if c.status~="empty" then joined=joined+1 end
         if c.status=="ready" then ready=ready+1 end
         if c.status=="lost" and not lost then lost=number end

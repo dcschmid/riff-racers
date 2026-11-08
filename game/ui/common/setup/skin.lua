@@ -16,6 +16,7 @@ function M.text(self,x,y,text,size,c,maxw)
     return n
 end
 function M.display(self,x,y,text,size,c,maxw)
+    size=math.max(size,core.type.min)
     local n=M.text(self,x,y,text,size,c)
     gui.set_font(n,"display");gui.set_scale(n,vmath.vector3(size/56,size/56,1))
     if maxw then controls.fit(n,maxw) end

@@ -638,5 +638,21 @@
     "recipe_sha256": "bd4159c3cf6101a37e035e363b64e9a938f7faca19e8fc833be75da484a661a1",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "86b6fb67cd034ffd08bb6ae138d192c28a31267c5e413a5646edc6c340965515"
+  },
+  "assets/audio/processed/gameplay/pit_wrench.wav": {
+    "duration": 0.45,
+    "peak_db": -13.0,
+    "rms_db": -34.36239492834811,
+    "recipe_sha256": "672b5675702822844e2975955a0a5e43730df6d60091b12506f26d1045e4d883",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "99ebbdf977bf5d5af6843abad5f8fdb4c8c5c6fd28cf9f605835a125267b9d1a"
+  },
+  "assets/audio/processed/gameplay/pit_mount.wav": {
+    "duration": 0.23,
+    "peak_db": -17.0,
+    "rms_db": -35.35410844161423,
+    "recipe_sha256": "8e9a33b8b9d9de26f3d8fdd32dc79180e6a5869b75b27b51cf9a7211f0121617",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "a24eac20c137ca87394b46d469675d4d34887a2781a9c102e02d7c8fa7fc4bd7"
   }
 }

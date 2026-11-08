@@ -15,6 +15,7 @@ local function point_at(track)
     state.world_index,state.track_index=indices(track)
     state.track_memory=state.track_memory or {};state.track_memory[track.world_id]=state.track_index
 end
+M.point_at=point_at
 local function reset() state.error=nil;state.tour_run=nil;state.tour_pending=nil;state.mode="solo" end
 -- The existing finalized solo result points back to the same track's setup. No race starts here.
 function M.difficulty(self,flow)

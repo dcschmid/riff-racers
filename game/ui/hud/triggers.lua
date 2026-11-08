@@ -120,6 +120,25 @@ local function recovery(m,s,k,racing,finished)
         end
     else callouts.clear(q,"stuck") end
 end
+-- A racer's grudge against the player: a main-lane callout when it escalates to rival/grudge/heated, a quiet info line when it cools.
+-- Events arrive from the race bus (model.lua); nothing is shown after the finish or while paused, and nothing is ever written back.
+local function rivalry(m,s,racing,finished)
+    local list=m.rivalry_events
+    if not list or #list==0 then return end
+    for i=1,#list do
+        local e=list[i]
+        if racing and not finished then
+            local name=M.name_of(s,e.holder)
+            if e.kind=="escalated" and copy.rivalry_sub[e.level] then
+                callouts.push(m.q,{kind="rivalry",priority=48,ttl=2.2,cooldown=3,tag=copy.rivalry,title=name,sub=copy.rivalry_sub[e.level],
+                    color=e.level>=4 and tokens.warn or tokens.warm})
+            elseif e.kind=="resolved" then
+                callouts.push(m.q,{kind="rivalry_calm",lane="info",priority=18,ttl=1.8,cooldown=3,title=name..copy.calms,color=tokens.muted})
+            end
+        end
+        list[i]=nil
+    end
+end
 local function section(m,s,id)
     local b=banner_of(s,id)
     if b and b~=m.prev.banner and b.time>0 and b.text then
@@ -136,6 +155,7 @@ function M.detect(m,s,id,d,k)
     groove(m,s,k)
     if racing and not d.finished then wrong_way(m,s,id) elseif m.ww then m.ww,m.ww_since,m.ww_clear=false,nil,nil;callouts.clear(m.q,"wrong_way") end
     recovery(m,s,k,racing,d.finished)
+    rivalry(m,s,racing,d.finished)
     section(m,s,id)
     M.snapshot(m,s,id,d,k)
 end

@@ -1,9 +1,9 @@
 -- Physical sources map only gameplay actions. Navigation / pause / restart remain reserved.
-local M={actions={"throttle","brake","left","right","drift","remix","recover"},pad_actions={"drift","remix","recover"}}
-M.labels={throttle="ACCELERATE",brake="BRAKE / REVERSE",left="STEER LEFT",right="STEER RIGHT",drift="DRIFT",remix="REMIX",recover="RECOVER"}
+local M={actions={"throttle","brake","left","right","drift","remix","recover","pit"},pad_actions={"drift","remix","recover","pit"}}
+M.labels={throttle="ACCELERATE",brake="BRAKE / REVERSE",left="STEER LEFT",right="STEER RIGHT",drift="DRIFT",remix="REMIX",recover="RECOVER",pit="PIT STOP"}
 M.defaults={keyboard={throttle={"key_w","key_up"},brake={"key_s","key_down"},left={"key_a","key_left"},right={"key_d","key_right"},
-    drift={"key_space"},remix={"key_q"},recover={"key_backspace"}},
-    gamepad={drift={"pad_drift","pad_back"},remix={"pad_remix","pad_confirm"},recover={"pad_recover"}}}
+    drift={"key_space"},remix={"key_q"},recover={"key_backspace"},pit={"key_t"}},
+    gamepad={drift={"pad_drift","pad_back"},remix={"pad_remix","pad_confirm"},recover={"pad_recover"},pit={"pad_west"}}}
 M.keys={};for c in ("abcdefghijklmnopqstuvwxyz"):gmatch(".") do M.keys["key_"..c]=c:upper() end
 for _,k in ipairs({"up","down","left","right","space","backspace","lshift","lctrl"}) do M.keys["key_"..k]=k:upper() end
 M.buttons={pad_drift="RB",pad_remix="LB",pad_back="RIGHT FACE",pad_confirm="BOTTOM FACE",pad_recover="TOP FACE",pad_west="LEFT FACE"}

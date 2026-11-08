@@ -17,6 +17,31 @@ def validate(root):
             if isinstance(id,str):seen.add(id)
         return seen
     modes=data['difficulties'];mode_ids=ids(modes,'difficulty')
+    # Pitstop + tyre tuning (game/core/pit/*): the lane pace, the arcade rubber curve, the AI stint window.
+    pit=data['pitstop']['pitstop']
+    need(type(pit.get('enabled')) is bool,'pitstop.enabled must be boolean')
+    need(pit.get('speed_cap_multiplier') is not None and number(pit['speed_cap_multiplier'],.5,1.5),'pitstop.speed_cap_multiplier must be .5..1.5')
+    need(number(pit.get('service_time_min',-1),.5,20) and number(pit.get('service_time_max',-1),.5,30) and pit['service_time_min']<=pit['service_time_max'],'invalid pitstop service time window')
+    need(number(pit.get('stop_radius',-1),1,10) and number(pit.get('queue_gap',-1),3,20) and number(pit.get('hold_time',-1),2,30),'invalid pitstop geometry/timeout')
+    need(type(pit.get('request_cancel')) is bool,'pitstop.request_cancel must be boolean')
+    tyres=data['pitstop']['tyres']
+    need(type(tyres.get('enabled')) is bool,'tyres.enabled must be boolean')
+    need(number(tyres.get('base_wear',-1),0,.05),'tyres.base_wear must be 0..0.05 per second')
+    need(number(tyres.get('speed_reference',-1),5,60),'tyres.speed_reference must be 5..60')
+    for key in ('steer_load','drift_load','brake_load','wet_load','snow_load','wrong_compound_load'):
+        need(number(tyres.get(key,-1),0,4),'tyres.'+key+' must be 0..4')
+    loss=tyres.get('grip_loss',[])
+    need(len(loss)==5 and all(number(v,0,.9) for v in loss) and loss==sorted(loss),'tyres.grip_loss must be five increasing losses')
+    for compound in ('dry','wet','snow'):
+        ideal=tyres.get('compounds',{}).get(compound,{})
+        need(number(ideal.get('wet_ideal',-1),0,1) and number(ideal.get('snow_ideal',-1),0,1),'tyres.compounds.'+compound+' needs wet_ideal/snow_ideal 0..1')
+    strategy=data['pitstop']['strategy']
+    need(type(strategy.get('enabled')) is bool and type(strategy.get('ai_strategy_enabled')) is bool,'strategy flags must be boolean')
+    need(number(strategy.get('pit_lane_time',-1),2,60),'strategy.pit_lane_time must be 2..60')
+    need(number(strategy.get('late_stop_bias',-1),0,1) and number(strategy.get('window_variance',0),0,1),'strategy stint window must be 0..1')
+    need(type(strategy.get('last_lap_lockout')) is int and 0<=strategy['last_lap_lockout']<=3,'strategy.last_lap_lockout must be 0..3')
+    need(type(strategy.get('two_stop_laps')) is int and 6<=strategy['two_stop_laps']<=20,'strategy.two_stop_laps must be 6..20')
+
     need('headliner' in mode_ids,'missing default Headliner')
     for mode in modes:
         need(type(mode.get('racer_count')) is int and mode['racer_count']==12,'every difficulty requires 12 racers')
@@ -97,6 +122,9 @@ def validate(root):
     need(set(gains)=={'brush','ordinary','meaningful','severe'} and gains.get('brush')==0 and all(number(v,0,100) for v in gains.values()) and gains.get('ordinary',0)<=gains.get('meaningful',0)<=gains.get('severe',0),'invalid rivalry incident gains (harmless brushing must be worth nothing)')
     rows=rv.get('difficulty',{})
     need(set(rows)==mode_ids,'rivalry needs one intensity row per difficulty')
+    seeds=rv.get('seeds',[])
+    need(len(seeds)==6 and all(isinstance(p,list) and len(p)==3 and p[0]!=p[1] and p[0] in drivers and p[1] in drivers and number(p[2],1,2) for p in seeds),'rivalry needs six valid directed-distinct seed relationships with a bond in 1..2')
+    need(len({(min(p[0],p[1]),max(p[0],p[1])) for p in seeds})==6,'seed relationships must pair each driver at most once')
     last=None
     for mode in modes:
         row=rows.get(mode['id'],{})

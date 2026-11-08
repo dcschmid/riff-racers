@@ -174,6 +174,8 @@ external list or reader. Left/right change sections or the selected notice; LB/R
 by twelve lines; mouse clicks and wheel work without hover focus. Back returns through license -> item -> list -> section
 -> the actual parent menu. Entry and section motion use the shared clock, with no timers. See [Credits audit](credits-audit.md).
 
+Type, display and motion rules (18-unit text floor, 1280x800 reference, reduced motion) are collected in [ui-design-system.md](ui-design-system.md).
+
 ## Validation
 
 `./tools/validate` (adds `tests/pause_model.lua`, `settings_model.lua`, `controls_model.lua`, `credits_ui.lua` and `test_credits_parse.py`),
@@ -199,7 +201,7 @@ Use `--cases layout --sizes 1920x1080,2560x1440,1920x1200,2560x1080` for the fou
 The shell now dispatches DIFFICULTY, ASSISTS and RESULTS modules. RESULTS consumes data from core/results without scoring in GUI code. Its standings viewport renders seven reusable rows, scrolls any supported field and highlights the player. RACE_FINISH is only the brief coast presentation; for solo the in-race HUD owns its finish card (the shell draws nothing there, co-op keeps its overlay; see hud.md). Results reveal state is disposable; progression commit state belongs to the app/profile.
 Solo reveal cue tails are expanded from the existing cue map and stepped on the page carry clock; leaving/skipping cannot leave delayed decoration in the global audio queue. The Co-op classification cues keep their existing owner.
 
-Solo RESULTS plays three staged pages, `results` -> `performance` -> `next` (`ui/results/reveal.lua` is the page runner; `hero`, `panels`, `field` build page 1, `performance.lua` page 2, `upnext.lua` page 3, plus `banner`, `layout`, the pure `model.lua` / `pages.lua` and the audio map `cues.lua`; details in results.md). Each page keeps its own clock in the view carry (`carry.rt`, `carry.done`, `carry.guard`, reset when `carry.page` changes), so a same-screen rebuild resumes where it was without replaying sounds or motion, while the gameplay dim-in (`carry.t`) plays once. Each page uses about 130 to 150 nodes (shell.gui allows 1024). `widgets.help` gained `mode(widgets.SKIP)` for a single "confirm = skip" cap while input is blocked. Leaving results goes through `app/results_nav.lua` (`next_track`, `results_tracks`, `results_world` commands in `flow.lua`).
+Solo RESULTS plays four staged pages, `podium` -> `results` -> `performance` -> `next` (`results/podium.lua`; details in results.md) (`ui/results/reveal.lua` is the page runner; `hero`, `panels`, `field` build page 1, `performance.lua` page 2, `upnext.lua` page 3, plus `banner`, `layout`, the pure `model.lua` / `pages.lua` and the audio map `cues.lua`; details in results.md). Each page keeps its own clock in the view carry (`carry.rt`, `carry.done`, `carry.guard`, reset when `carry.page` changes), so a same-screen rebuild resumes where it was without replaying sounds or motion, while the gameplay dim-in (`carry.t`) plays once. Each page uses about 130 to 150 nodes (shell.gui allows 1024). `widgets.help` gained `mode(widgets.SKIP)` for a single "confirm = skip" cap while input is blocked. Leaving results goes through `app/results_nav.lua` (`next_track`, `results_tracks`, `results_world` commands in `flow.lua`).
 
 ## Garage (removed)
 
@@ -234,5 +236,9 @@ trophy; their exact source/output provenance is in
 `assets/processed/ui/career-art.json`. No live rendering cameras or additional
 3D models are instantiated for the GUI. Career opens with its world record in
 focus; Up/Down moves between filters, world records and actions.
+
+**UI Rework 2.0 (2026-11-07, [ui-rework-2-0.md](ui-rework-2-0.md)):** the presentation proxy now serves four scenes: the driver/hub stage (`select_scene`, `select_view`, own kart via `kart_preview`),
+the race podium and the finale (`podium_scene`, pure layout/camera/projection in `podium`), and the trophy room. GUI screens `championship/{hub,driver_select,finish,ceremony}` sit on top
+with the shared `ui/stage` kit (shade, beams, crowd, confetti, fireworks). Pure models: `hub_model`, `finish_model`, `ceremony_model`, `driver_info`, `stage_data`.
 
 Championship show extension: `ui/presentation/show.collection` is an alternative single loaded proxy for the driver selection, podium ceremony and trophy inspection. It includes the existing post-process quad, uses the normal 3D camera/world pass and `session.showcase` lighting bridge, and draws GUI afterward. `presentation/driver_preview.lua` owns native actor lifetimes and a `model.get_go(...,"hand.R")` attachment. Dedicated per-skeleton animation sets reference unchanged production meshes. Only original identity models are shown; missing own models are explicit. `ui/championship/presentation`, `track_card`, `points_gain`, `race_results`, `standings` and the career trophy preview share the show styling; all points are read from finalized data. Details and evidence: `docs/championship-ui-overhaul.md`.

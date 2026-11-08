@@ -29,13 +29,13 @@ local function device(self,m,x,pc)
         else icons.gamepad(self,640+x+55,392,44,T.pale) end
         text(self,x,3,m.accepts.keyboard and "KEYBOARD OR" or "CONTROLLER",18,T.pale,160)
         if m.accepts.keyboard then text(self,x,-19,"CONTROLLER",18,T.pale) end
-        text(self,x,-43,m.eligibility,14,m.available and pc or T.muted,160)
+        text(self,x,-43,m.eligibility,18,m.available and pc or T.muted,160)
     else
         if m.kind=="keyboard" then icons.keyboard(self,640+x+23,392,40,pc)
         else icons.gamepad(self,640+x+23,392,44,tone) end
         text(self,x,-6,m.label or "",19,T.white,174)
-        text(self,x,-30,m.status=="lost" and "DISCONNECTED" or "ASSIGNED TO P"..m.number,15,tone,174)
-        if m.name and m.status~="lost" then text(self,x,-47,m.name,14,T.muted,174) end
+        text(self,x,-30,m.status=="lost" and "DISCONNECTED" or "ASSIGNED TO P"..m.number,18,tone,174)
+        if m.name and m.status~="lost" then text(self,x,-47,m.name,18,T.muted,174) end
     end
 end
 function M.build(self,m,rect,ctx)
@@ -52,7 +52,7 @@ function M.build(self,m,rect,ctx)
     display(self,-w/2+30,h/2-38,"PLAYER "..m.number,44,pc,w-134)
     local badge=box(self,w/2-52,h/2-38,66,38,{1,1,1,1});surface.apply(badge,warm and "primary" or "focus")
     display(self,w/2-72,h/2-38,"P"..m.number,27,T.white)
-    text(self,w/2-190,h/2-75,status=="empty" and "OPEN SLOT" or status=="ready" and "LOCKED IN" or status=="lost" and "DEVICE LOST" or "NOT READY",16,status=="lost" and M.WARN or T.pale,165)
+    text(self,w/2-190,h/2-75,status=="empty" and "OPEN SLOT" or status=="ready" and "LOCKED IN" or status=="lost" and "DEVICE LOST" or "NOT READY",18,status=="lost" and M.WARN or T.pale,165)
     -- One sprite per actual roster assembly; no extra cameras, models or render targets.
     local px=-w/2+178
     glow.node(self,"glow",640+px,264,275,36,alpha(pc,.16),true)
@@ -62,11 +62,11 @@ function M.build(self,m,rect,ctx)
     local dx=w/2-184
     device(self,m,dx,pc)
     if status=="lost" then
-        text(self,dx,-67,"RECONNECT / TAKE OVER",14,T.pale,170)
-        text(self,dx,-87,"CONFIRM TO REJOIN",15,T.pale,170)
+        text(self,dx,-67,"RECONNECT / TAKE OVER",18,T.pale,170)
+        text(self,dx,-87,"CONFIRM TO REJOIN",18,T.pale,170)
     elseif ctx.racer then
         text(self,dx,-67,ctx.racer.driver,18,T.white,170)
-        text(self,dx,-87,ctx.racer.kart,15,T.muted,170)
+        text(self,dx,-87,ctx.racer.kart,18,T.muted,170)
     end
     local sy=-h/2+24
     c.cta=box(self,0,sy,w-38,44,{1,1,1,1});surface.apply(c.cta,warm and "primary" or "focus")

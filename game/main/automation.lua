@@ -26,11 +26,11 @@ function M.race_state(session)
         local k,e=session.karts[i],session.entries[i]
         out[i]={slot=i,driver=e.driver,kart=e.kart,human=is_human(session,i),position=d.position,lap=math.min(d.laps+1,session.track.laps),laps_done=d.laps,gates=d.passed,
             finished=d.finished==true,finish_time=r3(d.finish_time),best_lap=r3(d.best_lap),progress=r3(d.progress),speed=r3(k.speed),boost=(k.boost_time or 0)>0,
-            drifting=k.drifting==true,grounded=k.grounded~=false,node=k.track_node}
+            drifting=k.drifting==true,grounded=k.grounded~=false,node=k.track_node,vehicle=require("game.main.automation_inspect").vehicle(k)}
     end
     local order={};for place,i in ipairs(race.order or {}) do order[place]=i end
     return {track=session.track.id,difficulty=session.difficulty and session.difficulty.id,seed=session.seed,laps=session.track.laps,racers=#race.drivers,phase=race.phase,
-        elapsed=r3(race.elapsed),countdown=r3(race.countdown),order=order,drivers=out}
+        elapsed=r3(race.elapsed),countdown=r3(race.countdown),order=order,drivers=out,weather=require("game.main.automation_inspect").weather(session),scenario=require("game.main.qa_observe").snapshot(session)}
 end
 
 function M.ai_state(session)
@@ -88,6 +88,7 @@ function M.rivalry_state(session)
     for holder,row in pairs(rv.rows) do
         for target,rec in pairs(row) do
             rows[#rows+1]={holder=driver_name(session,holder),target=driver_name(session,target),value=r3(rec.v),level=rivalry.levels[rivalry.level(rec.v)],incidents=rec.incidents,
+                bond=rivalry.bond(rv,holder,target),
                 last_incident=r3(rec.last_incident),class=rec.class,reason=rec.reason}
         end
     end

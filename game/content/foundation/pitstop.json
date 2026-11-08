@@ -1,0 +1,40 @@
+{
+  "pitstop": {
+    "enabled": true,
+    "speed_cap_multiplier": 1.0,
+    "service_time_min": 2.0,
+    "service_time_max": 4.0,
+    "stop_radius": 2.5,
+    "stop_speed": 0.8,
+    "queue_gap": 7.0,
+    "hold_time": 6.0,
+    "merge_guard": 2.0,
+    "request_cancel": true
+  },
+  "tyres": {
+    "enabled": true,
+    "base_wear": 0.0011,
+    "speed_reference": 25.0,
+    "steer_load": 1.0,
+    "drift_load": 2.0,
+    "brake_load": 0.6,
+    "wet_load": 1.35,
+    "snow_load": 1.6,
+    "wrong_compound_load": 1.6,
+    "grip_loss": [0.0, 0.06, 0.14, 0.24, 0.34],
+    "compounds": {
+      "dry":  { "wet_ideal": 0.15, "snow_ideal": 0.05 },
+      "wet":  { "wet_ideal": 0.85, "snow_ideal": 0.35 },
+      "snow": { "wet_ideal": 0.35, "snow_ideal": 0.95 }
+    }
+  },
+  "strategy": {
+    "enabled": true,
+    "ai_strategy_enabled": true,
+    "pit_lane_time": 14.0,
+    "late_stop_bias": 0.55,
+    "window_variance": 0.30,
+    "last_lap_lockout": 1,
+    "two_stop_laps": 16
+  }
+}

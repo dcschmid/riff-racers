@@ -1,6 +1,6 @@
 -- Scripted synthetic sessions for racing.hud_preview=<scenario> (engine probes and art review). The HUD is fed one of
 -- these instead of the live race, through the same model/widgets, so every callout fires from the real triggers.
--- Scenarios: race (steady racing), start (3-2-1-GO loop), callouts (every kind in turn), finish / finish_silver / finish_back
+-- Scenarios: race (steady racing), start (3-2-1-GO loop), callouts (every kind in turn), rivalry (an AI racer starts holding a grudge against the player), finish / finish_silver / finish_back
 -- (finish card for 1st, 2nd and 5th place, with its trophy and chips), wrongway, stuck, groove (Amplify cycle).
 local sample=require "game.ui.hud.sample"
 local derive=require "game.ui.hud.derive"
@@ -138,12 +138,19 @@ function SCRIPTS.callouts(p,dt)
     end
     if p.t>.8+3.2*(#EVENTS+1) then p.restart=true end
 end
+-- The escalation repeats every 3.4 s (longer than the callout's 3 s cooldown) so a slow capture still meets one on screen.
+function SCRIPTS.rivalry(p,dt)
+    drive(p,dt)
+    local n=math.floor((p.t-.8)/3.4)+1
+    if p.t>.8 and n>p.index then p.index=n;events.emit(p.s.bus,"rivalry_change",{holder=2,target=1,from=3,to=4}) end
+    if p.t>40 then p.restart=true end
+end
 function M.new(name,difficulty_id)
     local p={name=SCRIPTS[name] and name or "race",difficulty_id=difficulty_id,t=0,index=0}
     p.script=SCRIPTS[p.name]
     local function build()
         p.s=p.name=="start" and fresh("countdown",0,3,difficulty_id) or fresh("racing",52,nil,difficulty_id)
-        p.t,p.index,p.restart,p.flipped=0,0,false,false
+        p.t,p.index,p.restart,p.flipped,p.sent=0,0,false,false,false
         if p.name=="start" then p.s.race.drivers[1].position=1 end
     end
     p.build=build

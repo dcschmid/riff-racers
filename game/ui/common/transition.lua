@@ -14,6 +14,7 @@ function M.leave(T,at)
 end
 -- Horizontal wobble that decays to nothing: amplitude `amp` at t=0, zero at `dur`.
 function M.shake(t,amp,dur)
+    if motion.reduced then return 0 end
     dur=dur or M.SHAKE
     if t<0 or t>=dur then return 0 end
     local k=1-t/dur

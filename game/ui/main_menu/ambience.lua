@@ -20,6 +20,7 @@ function M.build(self)
     for i=1,3 do a.arcs[i]=glow.node(self,"arc",0,0,1,1,{1,1,1,0},true) end
 end
 function M.update(self,T,fade)
+    if require("game.ui.common.calm")() then T=0 end   -- REDUCED MOTION / STAGE FLASHES: still lights, no drifting haze
     local f,a=self.f,self.amb
     local colors=self.ui_theme and self.ui_theme.colors or COLORS
     fade=fade*(self.ui_theme and self.ui_theme.ambience or 1)

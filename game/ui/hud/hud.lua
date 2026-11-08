@@ -17,6 +17,7 @@ local SPECS={
     {group="TR",mod=require "game.ui.hud.w_weather"},
     {group="BL",mod=require "game.ui.hud.w_groove"},
     {group="BR",mod=require "game.ui.hud.w_speed"},
+    {group="BR",mod=require "game.ui.hud.w_pit"},
     {group="TC",mod=require "game.ui.hud.w_callouts"},
     {group="BC",mod=require "game.ui.hud.w_guidance"},
     {group="C",mod=require "game.ui.hud.w_start"},

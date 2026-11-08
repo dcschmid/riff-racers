@@ -13,14 +13,14 @@ function M.build(self)
     self.into=self.detailg
     local x0=p.x+24
     local d={}
-    d.kicker=skin.display(self,x0,top-31,"",16,T.orange)
+    d.kicker=skin.display(self,x0,top-31,"",18,T.orange)
     d.chips={on=widgets.chip(self,x0+135,top-31,"ON BY DEFAULT",T.pale),off=widgets.chip(self,x0+135,top-31,"OFF BY DEFAULT",T.pale)}
     d.name=skin.display(self,x0,top-80,"",43,T.white)
     d.big=controls.toggle(self,x0+84,top-155,168,66,self.m.rows[self.shown].on,{size=31,round=true,tau=T.motion.switch,on_color=T.orange})
     d.effect={}
     for i=1,3 do d.effect[i]=skin.text(self,x0+203,top-138-(i-1)*25,"",20,T.white) end
     view.box(self,cx,L.note_y+15,p.w-48,84,{.018,.025,.067,.8})
-    d.alt_label=skin.display(self,x0+14,L.note_y+40,"",15,T.orange)
+    d.alt_label=skin.display(self,x0+14,L.note_y+40,"",18,T.orange)
     d.alt={}
     for i=1,2 do d.alt[i]=skin.text(self,x0+14,L.note_y+14-(i-1)*23,"",18,T.pale) end
     self.into=nil;self.d=d

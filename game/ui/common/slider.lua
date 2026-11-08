@@ -21,7 +21,7 @@ function M.new(self,o)
         s.bars[i]={h=h,node=view.box(self,o.bx+(i-1)*o.pitch,o.y-19+h/2,11,h,UNLIT)}
     end
     s.pct=view.text(self,o.px,o.y+4,"",26,view.white);gui.set_pivot(s.pct,gui.PIVOT_E)
-    s.tag=view.text(self,o.px,o.y-19,"",13,self.accent);gui.set_pivot(s.tag,gui.PIVOT_E)
+    s.tag=view.text(self,o.px,o.y-19,"",18,self.accent);gui.set_pivot(s.tag,gui.PIVOT_E)
     return s
 end
 -- dir (+1 / -1) marks a change worth animating; nil just shows the value.

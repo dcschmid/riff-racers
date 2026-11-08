@@ -2,7 +2,7 @@ local util=require "game.core.math"
 local M = {}
 local defaults={distance=7.1,speed_distance=.065,height=3.8,follow=8,
     heading_follow=5,look_ahead=4,speed_look=.10,drift_frame=.75,
-    base_fov=58,speed_fov=.16,boost_fov=3,fov_follow=5,jump_follow=3}
+    base_fov=58,speed_fov=.16,boost_fov=3,fov_follow=5,jump_follow=3,pit_fov=6}
 function M.new(object,component) return {position=nil,yaw=nil,height=nil,fov=nil,object=object or "/camera",component=component or "/camera#camera"} end
 function M.step(state,kart,dt,config)
     local c=config or defaults
@@ -32,7 +32,10 @@ function M.step(state,kart,dt,config)
     go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),state.object)
     local mode=require("game.core.preferences.runtime").get("gameplay.speed_effects")
     local strength=mode=="OFF" and 0 or mode=="LOW" and .5 or 1
-    local fov=c.base_fov+strength*(math.min(kart.speed,38)*c.speed_fov+(kart.boost_time>0 and c.boost_fov or 0))
+    -- A racer standing at its bay gets the wider frame: the crew and the four wheels read in view, no cut,
+    -- the same follow math (fov_follow smooths in and out; speed effects leave the pit window alone).
+    local standing=kart.pit and (kart.pit.state=="PIT_STOPPED" or kart.pit.state=="PIT_SERVICING")
+    local fov=c.base_fov+(standing and c.pit_fov or 0)+strength*(math.min(kart.speed,38)*c.speed_fov+(kart.boost_time>0 and c.boost_fov or 0))
     state.fov=state.fov or fov
     state.fov=state.fov+(fov-state.fov)*(1-math.exp(-c.fov_follow*dt))
     go.set(state.component,"fov",math.rad(state.fov))

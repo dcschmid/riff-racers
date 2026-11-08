@@ -12,6 +12,9 @@ function M.art(self,x,y,w,h,id,alpha)
     id=id=="jax_monroe_head" and "jax_monroe_live_head" or id=="jax_monroe" and "jax_monroe_live" or id
     local driver=id:match("^(.-)_head$") or id
     if require("game.content.racers").drivers[driver] and not require("game.ui.presentation.catalog")[driver] then
+        if require("game.ui.presentation.concept")[driver] then
+            local n=view.box(self,x,y,w,h,{1,1,1,alpha or 1});gui.set_texture(n,"concept_art");gui.play_flipbook(n,id);return n
+        end
         local n=view.box(self,x,y,w,h,{.06,.09,.16,alpha or 1})
         surface.apply(n,"panel");gui.set_color(n,vmath.vector4(1,1,1,alpha or 1))
         local label=M.text(self,x,y,w>=70 and "3D PENDING" or "—",w>=70 and 11 or 14,M.muted)
@@ -68,19 +71,19 @@ function M.begin(self,kicker,title,world)
     for i=1,3 do
         local n=view.box(self,870+i*110,360,1,930,{.29,.39,.68,.09});gui.set_rotation(n,vmath.vector3(0,0,-26))
     end
-    skin.text(self,60,676,kicker,15,M.cyan)
+    skin.text(self,60,676,kicker,18,M.cyan)
     skin.display(self,57,624,title,53,M.white,1120)
     view.box(self,100,585,80,3,M.cyan);view.box(self,162,585,36,3,{1,.32,.46,1})
 end
 function M.finish(self,words)
     self.footer_extra=words or "ARROWS / D-PAD   BROWSE     ENTER / A   SELECT     ESC / B   BACK"
-    self.footer=M.text(self,60,30,self.footer_extra,14,M.muted)
+    self.footer=M.text(self,60,30,self.footer_extra,18,M.muted)
     local state=require "game.app.state"
     if state.controller_error then
-        local notice=M.text(self,1220,52,"Controller setup needed / Settings > Controls",12,M.gold)
+        local notice=M.text(self,1220,52,"Controller setup needed / Settings > Controls",18,M.gold)
         gui.set_pivot(notice,gui.PIVOT_E)
     end
-    if state.error then skin.text(self,60,704,state.error,16,{1,.56,.37},1150) end
+    if state.error then skin.text(self,60,704,state.error,18,{1,.56,.37},1150) end
     view.finish(self,self.device);skin.update(self,0)
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         local actions={};for _,b in ipairs(self.buttons) do actions[#actions+1]=b.command end
@@ -93,7 +96,7 @@ function M.update(self,dt)
         if self.background_art then gui.set_size(self.background_art,vmath.vector3(math.max(f.vw,f.vh*16/9),math.max(f.vh,f.vw*9/16),0)) end
     end
     skin.update(self,dt or 0)
-    local reduced=require("game.core.preferences.runtime").get("accessibility.reduced_flashing")
+    local reduced=require("game.ui.common.calm")()
     local t=reduced and 0 or self.time or 0
     for i,n in ipairs(self.haze or {}) do
         local p=gui.get_position(n);p.y=(i==1 and 110 or -130)+math.sin(t*.25+i)*5;gui.set_position(n,p)

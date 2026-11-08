@@ -39,7 +39,7 @@ function M.build(self,m)
     end
     if m.best then
         local bt=m.best.tier and icons.colors[m.best.tier]
-        view.text(self,L.left,L.best_y+14,m.best.label,16,view.muted)
+        view.text(self,L.left,L.best_y+14,m.best.label,18,view.muted)
         view.text(self,L.left,L.best_y-14,m.best.value,26,bt and {bt[1],bt[2],bt[3],1} or view.white)
     end
     self.into=nil

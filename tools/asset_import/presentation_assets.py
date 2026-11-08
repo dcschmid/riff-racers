@@ -49,6 +49,7 @@ def artifacts(root=ROOT):
     roster=root/'game/content/racers.json'
     if roster.exists(): result['game/content/racers.lua']='-- Generated from racers.json.\nreturn '+lua(json.loads(roster.read_text()))+'\n'
     base='components { id: "camera_factory" component: "/game/main/camera.factory" }\ncomponents { id: "animation_pivot_factory" component: "/game/core/environment/pivot.factory" }\ncomponents { id: "bootstrap" component: "/game/main/bootstrap.script" }\ncomponents { id: "kart_factory" component: "/game/main/kart.factory" }\ncomponents { id: "hud" component: "/game/ui/hud.gui" }\ncomponents { id: "music" component: "/game/main/music.sound" }\ncomponents { id: "spark_factory" component: "/game/core/feedback/spark.factory" }\n'
+    base+='components { id: "pit_technician" component: "/game/content/pit/technician.factory" }\n'
     # Rendering 2.0 particle effects (embers, smoke, sparks): hand-authored particlefx, spawned by game/core/environment/fx.lua.
     base+=''.join('components { id: "fx_'+name+'" component: "/game/content/fx/'+name+'.factory" }\n' for name in ('embers','smoke','sparks','rain','snow','dust'))
     # Weather volumes (rain, snow): static GPU meshes drawn by the render script's weather pass (game/render/weather_fx.lua).
@@ -128,10 +129,18 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
     placeholders=roster.get('placeholders',{}).get('driver_assets',[])
     need(all(a in roster.get('driver_assets',{}) for a in placeholders) and all(d.get('driver_asset') in (None,*roster.get('driver_assets',{})) for d in roster.get('drivers',{}).values()),'driver references an unknown driver asset')
     need(roster.get('wheel_factory') in refs,'missing wheel factory')
-    # Twelve complete assemblies (body+driver+4 wheels, plus a steering wheel and a hand brake lever when any kart has one),
-    # 18 feedback shards, eight reserved presentation models, plus this track's actual static chunks.
-    assembly=6+(1 if any(k.get('steering_wheel') for k in roster.get('karts',{}).values()) else 0)+(1 if any(k.get('handbrake_lever') for k in roster.get('karts',{}).values()) else 0)
-    need(len(life)+chunk_count+12*assembly+18+8<=model_limit,'configured model component capacity exceeded')
+    # A full official field plus the two most expensive legal local-player swaps.
+    # AI drivers keep their own kart; two humans can choose any validated kart.
+    karts=roster.get('karts',{})
+    def assembly(k): return 6+bool(k.get('steering_wheel'))+bool(k.get('handbrake_lever'))
+    maximum=max((assembly(k) for k in karts.values()),default=8)
+    pairings={e['driver']:e['kart'] for e in roster.get('race_entries',roster.get('entries',[]))}
+    own=[assembly(karts[d.get('kart_asset') or pairings.get(id,next(iter(karts)))])
+         for id,d in roster.get('drivers',{}).items() if d.get('available',True)]
+    field=sum(own)+sum(sorted((maximum-n for n in own),reverse=True)[:2])
+    # 18 feedback shards, eight existing reserves, and two services of four
+    # technicians plus four spare wheels each (bone gameobjects are disabled).
+    need(len(life)+chunk_count+field+18+8+16<=model_limit,'configured model component capacity exceeded')
     ids=set()
     for entry in life:
         need(entry.get('id') and entry['id'] not in ids,'duplicate environment id'); ids.add(entry.get('id'))

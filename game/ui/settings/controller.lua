@@ -16,11 +16,11 @@ function M.build(self)
  view.box(self,900,408,56,56,{.06,.1,.18,1})
  view.box(self,900,408,1,52,{.3,.45,.6,.6});view.box(self,900,408,52,1,{.3,.45,.6,.6})
  c.dot=view.box(self,900,408,7,7,T.cyan)
- skin.text(self,870,365,"STEERING",16,T.muted)
+ skin.text(self,870,365,"STEERING",18,T.muted)
  c.throttle=ui.bar(self,976,418,221,8,{.1,.2,.3,1},T.cyan)
  c.brake=ui.bar(self,976,385,221,8,{.1,.2,.3,1},T.orange)
- skin.text(self,976,437,"THROTTLE",16,T.pale);skin.text(self,976,404,"BRAKE",16,T.pale)
- c.buttons=skin.text(self,976,365,"No buttons pressed",16,T.pale,230)
+ skin.text(self,976,437,"THROTTLE",18,T.pale);skin.text(self,976,404,"BRAKE",18,T.pale)
+ c.buttons=skin.text(self,976,365,"No buttons pressed",18,T.pale,230)
  self.controller_test=c
 end
 function M.update(self)
@@ -52,6 +52,6 @@ function M.update(self)
  ui.bar_set(c.throttle,0,out.throttle);ui.bar_set(c.brake,0,out.brake)
  local pressed={};if s then for key,label in pairs(require("game.core.preferences.bindings").buttons) do if (s.physical[key] or 0)>.5 then pressed[#pressed+1]=label end end end
  table.sort(pressed);gui.set_text(c.buttons,#pressed>0 and table.concat(pressed," + ") or "No buttons pressed")
- gui.set_scale(c.buttons,vmath.vector3(16/22,16/22,1));require("game.ui.common.controls").fit(c.buttons,230)
+ gui.set_scale(c.buttons,vmath.vector3(18/22,18/22,1));require("game.ui.common.controls").fit(c.buttons,230)
 end
 return M

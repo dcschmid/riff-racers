@@ -62,7 +62,7 @@ function M.enter(self)
     self.hint=view.group(self);self.into=self.hint
     self.cap_edge=view.box(self,0,0,40,28,view.accent);gui.set_color(self.cap_edge,vmath.vector4(.49,.85,1,.45))
     self.cap=view.box(self,0,0,38,26,{.05,.065,.12,1})
-    self.cap_text=view.text(self,0,0,"ESC",16,view.white,true);self.cap_scale=gui.get_scale(self.cap_text).x
+    self.cap_text=view.text(self,0,0,"ESC",18,view.white,true);self.cap_scale=gui.get_scale(self.cap_text).x
     self.skip_text=view.text(self,0,0,"SKIP",18,view.muted);gui.set_pivot(self.skip_text,gui.PIVOT_E)
     self.skip_scale=gui.get_scale(self.skip_text).x
     self.into=nil

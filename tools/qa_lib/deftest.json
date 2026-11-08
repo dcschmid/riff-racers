@@ -1,0 +1,8 @@
+{
+  "name": "britzl/deftest",
+  "version": "2.9.0",
+  "url": "https://github.com/britzl/deftest/archive/refs/tags/2.9.0.zip",
+  "sha256": "5ee3ce2001ad9232721934f2e19eb92e05c03506d2fc9e4821217ace53b8921e",
+  "license": "MIT",
+  "commit": "a75fedc71dce2f7129126501c31f5d10c1815bac"
+}

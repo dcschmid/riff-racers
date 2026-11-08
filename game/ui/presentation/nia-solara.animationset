@@ -1,3 +1,5 @@
 animations { animation: "/assets/processed/drivers/nia-solara-animations/stand_idle.glb" }
+animations { animation: "/assets/processed/drivers/nia-solara-animations/victory_stand.glb" }
+animations { animation: "/assets/processed/drivers/nia-solara-animations/victory_stand_hold.glb" }
 animations { animation: "/assets/processed/presentation/nia-solara/trophy_raise.glb" }
 animations { animation: "/assets/processed/presentation/nia-solara/trophy_hold.glb" }

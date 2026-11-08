@@ -38,7 +38,7 @@ M.ROWS={
 }
 -- The existing explanations, kept verbatim, shown in a compact tip area.
 M.TIPS={"Build Groove with drifts, jumps and special routes.","Spend Groove on Amplify for a burst of speed."}
-M.LEGEND="FACE BUTTONS SHOWN BY POSITION  -  BOTTOM = A / CROSS"
+M.LEGEND="FACE BUTTONS BY POSITION: BOTTOM = A / CROSS"
 M.COLUMN_TITLE={keyboard="KEYBOARD",gamepad="CONTROLLER"}
 -- Keep the help table truthful after a driving binding changes.
 function M.rows(profile)

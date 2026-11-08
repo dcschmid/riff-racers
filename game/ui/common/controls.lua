@@ -13,11 +13,23 @@ M.OFF={track={.15,.18,.27,1},label={.62,.67,.8,1},ink={.035,.045,.09,1},knob={.5
 function M.text_right(self,x,y,text,size,c)
     local node=view.text(self,x,y,text,size,c);gui.set_pivot(node,gui.PIVOT_E);return node
 end
--- Shrinks a text node so its string is at most maxw canvas units wide.
+-- Shrinks a text node so its string is at most maxw canvas units wide, but never below core.type.min canvas
+-- units of text height. If it still does not fit, the string is cut and ends in "..." (ASCII; always in the font).
+local MIN_TEXT=require("game.ui.common.tokens").type.min
 function M.fit(node,maxw)
     local s=gui.get_scale(node)
     local w=view.text_width(node,s.x)
-    if w>maxw then local k=maxw/w;gui.set_scale(node,vmath.vector3(s.x*k,s.y*k,1)) end
+    if w<=maxw then return end
+    local base=gui.get_font(node)==hash("display") and 56 or 22
+    local floor=MIN_TEXT/base
+    local k=math.max(maxw/w,floor/s.x)
+    if k<1 then s=vmath.vector3(s.x*k,s.y*k,1);gui.set_scale(node,s) end
+    w=view.text_width(node,s.x)
+    if w<=maxw then return end
+    local text=gui.get_text(node)
+    while #text>1 and w>maxw do
+        text=text:gsub("[%z\1-\127\194-\244][\128-\191]*$","");gui.set_text(node,text.."...");w=view.text_width(node,s.x)
+    end
 end
 -- Ambience for screens that call it from update: the waveform bars recorded by view.background (self.eq) shimmer
 -- and an occasional pulse sweeps across them. A pure function of T, so nothing is left running after a rebuild.
@@ -87,7 +99,7 @@ function M.stat_tile(self,x,y,w,h,opts)
     local tile={x=x,y=y,w=w,h=h,size=opts.size or 40,bar_w=w-32}
     tile.panel=view.box(self,x,y,w,h,{.07,.09,.15,.92})
     tile.value=view.text(self,left,y+h/2-38,"",tile.size,opts.color or view.white)
-    tile.caption=view.text(self,left,y+h/2-70,"",16,view.muted)
+    tile.caption=view.text(self,left,y+h/2-70,"",18,view.muted)
     tile.back=view.box(self,x,y-h/2+14,tile.bar_w,5,{.12,.16,.26,1})
     tile.fill=view.box(self,left,y-h/2+14,1,5,opts.bar or self.accent);gui.set_pivot(tile.fill,gui.PIVOT_W)
     return tile
@@ -98,7 +110,7 @@ function M.stat_set(tile,value,caption)
     local base=tile.size>30 and tile.size/56 or tile.size/22
     gui.set_scale(tile.value,vmath.vector3(base,base,1));M.fit(tile.value,tile.bar_w)
     gui.set_text(tile.caption,caption)
-    gui.set_scale(tile.caption,vmath.vector3(16/22,16/22,1));M.fit(tile.caption,tile.bar_w)
+    gui.set_scale(tile.caption,vmath.vector3(18/22,18/22,1));M.fit(tile.caption,tile.bar_w)
 end
 -- frac 0..1 sets the thin bar; k (0..1) eases it in after a change.
 function M.stat_bar(tile,frac,k)
@@ -109,7 +121,7 @@ end
 function M.context(self,right,top,lines)
     local block={}
     block[1]=M.text_right(self,right,top,lines[1] or "",24,view.white)
-    block[2]=M.text_right(self,right,top-26,lines[2] or "",16,view.muted)
+    block[2]=M.text_right(self,right,top-26,lines[2] or "",18,view.muted)
     for _,node in ipairs(block) do M.fit(node,520) end
     return block
 end

@@ -6,7 +6,9 @@ return {
         disabled={125/255,138/255,163/255,1}},
     surface={base={12/255,18/255,34/255,1},panel={24/255,36/255,58/255,1},raised={36/255,52/255,77/255,1}},
     action={primary={93/255,228/255,1,1},focus={1,209/255,102/255,1},danger={1,139/255,145/255,1}},
-    type={title=56,heading=44,button=24,body=22,caption=18},
+    -- `min` is the smallest text height (canvas units = px at 1280 wide) any shell text may render at.
+    -- view.text raises smaller requests to it and controls.fit truncates instead of shrinking below it.
+    type={title=56,heading=44,button=24,body=22,caption=18,min=18},
     space={safe=52,gap=12,button_h=56},
     motion={focus=.055,select=.12},
     -- Compatibility palettes preserve the current appearance outside migrated views.

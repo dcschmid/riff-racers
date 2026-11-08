@@ -5,6 +5,7 @@ textures { name: "previews" texture: "/game/ui/previews.atlas" }
 textures { name: "title_logo" texture: "/game/ui/title/logo.atlas" }
 textures { name: "coop_previews" texture: "/game/ui/coop/previews.atlas" }
 textures { name: "career_art" texture: "/game/ui/championship/art.atlas" }
+textures { name: "concept_art" texture: "/game/ui/presentation/concept.atlas" }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
 max_nodes: 1024

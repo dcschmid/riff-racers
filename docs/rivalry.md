@@ -363,7 +363,24 @@ Every change followed hypothesis → small change → repeatable test → measur
 | Cut-in blame too timid | cut-in threshold 2.0 → 1.5 m | recall of a cut-in on the labelled families 41 % → 80 %, wrong blame 0.4 % → 0.5 % | **kept** |
 | Hazard pressure never seen | also inside a committed pass, range 70 → 90 m, alongside ±5 → ±6 m, the plan lasts until the hazard has gone by | with a grudge of 70 held against everybody: alongside moments 616 → 1 015, closing-side exposure unchanged (7 of 126) | **kept**; the limit is the AI's own hazard avoidance (section 13.4) |
 | Encore easier than the calibration pass? | 30 more Encore ghost races | pooled 60: P3.1, 50 % wins, between Headliner 83 % and Legendary 33 % | **no change needed** |
-| Tex wins least | raise his drift and raw skill | clean lap +0.38 % → +0.39 %, wins 0 → 1 of 60 | **reverted**: the deficit is the cost of defending, his designed trade-off |
+| Tex Rivers wins least | raise his drift and raw skill | clean lap +0.38 % → +0.39 %, wins 0 → 1 of 60 | **reverted**: the deficit is the cost of defending, his designed trade-off |
+
+### 13.11 Relationship seeds (the six authored pairs; Living Rivals pass)
+
+Six named pairs (`rivalry.json -> seeds`, `rivalry.bond`) open every race with a small symmetric
+regard: mika_blaze/jax_monroe 1.35, kira_pulse/zoe_volt 1.20, rhythm_kaur/leo_cruz 1.25,
+nia_solara/imani_reed 1.10, tex_rivers/valen_koa 1.05, luca_moretti/sage_chen 1.15. The bond is
+the same memory, not a second one: rows open neutral (no decision changes while nobody has
+touched), an *ambiguous* contact between a bonded pair is worth more (the feud starts warm, still
+under the irritated threshold), and a clean pass that settles a quarrel drops it deeper
+(`resolve_drop × bond`, clamped at 0.9) — a personal duel cools faster and the race result keeps
+priority. Grudges stay directed, decay, caps and the 150 s window are untouched.
+Tests: `tests/rivalry.lua` (162 assertions) holds symmetry, "a bond is not a grudge", the warmer
+ambiguous contact and the deeper resolution; `tools/validation/foundation.py` holds six pairs,
+known drivers, bond 1..2, each driver at most one pair. Balance after the change
+(`ai_matrix.py`, tag `seeds-check`, Legendary, seeds 731/1907, iron_chorus+frostfire_run): four
+races, four winners (valen_koa, jax_monroe, sage_chen, imani_reed) — no bonded pair dominates.
+Parameters and consumers: [ai/LIVING_RIVALS_AI.md](ai/LIVING_RIVALS_AI.md).
 
 ## 14. Native races (real engine, real Bullet)
 

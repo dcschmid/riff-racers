@@ -11,7 +11,7 @@ function M.build(self,copy,no_command,yes_command)
     local cy=(top+bottom)/2
     view.box(self,x+w/2,cy,w,top-bottom,self.core_style and core.surface.panel or {.05,.065,.11,.93})
     view.box(self,x+2,cy,4,top-bottom,self.accent)
-    view.text(self,x+24,top-28,copy.kicker,16,self.accent)
+    view.text(self,x+24,top-28,copy.kicker,18,self.accent)
     local title=view.text(self,x+24,top-75,copy.title,34)
     controls.fit(title,w-48)
     for i,line in ipairs(copy.lines) do view.text(self,x+24,top-123-(i-1)*26,line,18,i==1 and view.white or view.muted) end

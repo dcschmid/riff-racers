@@ -11,7 +11,7 @@ function M.build(self,m)
     widgets.panel(self,S.x,S.y,S.w,S.h)
     for i,row in ipairs(m.stats) do
         local y=S.y+S.h/2-28-(i-1)*36
-        view.text(self,S.x+18,y,row[1],17,view.muted)
+        view.text(self,S.x+18,y,row[1],18,view.muted)
         L.fit(L.right(view.text(self,S.x+S.w-18,y,row[2],24,view.white)),170)
     end
     self.into=nil

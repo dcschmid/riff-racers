@@ -20,10 +20,10 @@ local function track_card(self,t,C)
     end
     local tx=C.x+18+iw+28
     local room=C.w-(tx-C.x)-18
-    view.text(self,tx,top-36,t.open and "NEXT TRACK" or "LOCKED",16,tone)
+    view.text(self,tx,top-36,t.open and "NEXT TRACK" or "LOCKED",18,tone)
     L.fit(view.text(self,tx,top-80,t.name,34,view.white),room)
     L.fit(view.text(self,tx,top-118,t.line,19,L.bright),room)
-    if t.detail~="" then L.fit(view.text(self,tx,top-144,t.detail,16,view.muted),room) end
+    if t.detail~="" then L.fit(view.text(self,tx,top-144,t.detail,18,view.muted),room) end
 end
 local function hint_card(self,n,C)
     local cx,cy=C.x+70,C.y
@@ -33,7 +33,7 @@ end
 function M.build(self,m)
     local P,n,C={},m.next,L.next_card
     P.fans=view.group(self);self.into=P.fans
-    view.text(self,L.left,598,"TOTAL FANS",16,view.muted)
+    view.text(self,L.left,598,"TOTAL FANS",18,view.muted)
     if n.total then
         P.total=view.text(self,L.left,544,n.total,64,view.white)
         view.text(self,L.left+view.text_width(P.total)+16,534,"FANS",26,view.muted)

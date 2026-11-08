@@ -5,11 +5,11 @@
 local standings=require "game.core.results.standings"
 local select_model=require "game.ui.track_select.model"
 local pages=require "game.ui.results.pages"
-local M={MAX_ROWS=12,GUARD=.3,PAGES={"results","performance","next"},thousands=pages.thousands}
+local M={MAX_ROWS=12,GUARD=.3,PAGES={"podium","results","performance","next"},thousands=pages.thousands}
 M.copy={reveal="RACE RESULTS",best="NEW BEST",upgraded="TROPHY UPGRADED",unlocked="NEW TRACK UNLOCKED",
     world="WORLD COMPLETE",world_sub="EVERY TRACK CLEARED",perfect="PERFECT SET",perfect_sub="ALL GOLD",
     hint_next=pages.copy.hint_next,hint_final=pages.copy.hint_final}
-M.TITLE={results="RACE RESULTS",performance="PERFORMANCE",next="WHAT'S NEXT"}
+M.TITLE={podium="PODIUM",results="RACE RESULTS",performance="PERFORMANCE",next="WHAT'S NEXT"}
 local upper=pages.upper
 function M.save_notice(result)
     return result and result.save_pending and "Progress earned. Saving is pending; retrying when you leave results." or nil
@@ -63,7 +63,7 @@ function M.buttons(cp,page)
         {label="TRACK SELECT",command="results_tracks"}}
     if cp and cp.next_id and cp.next_open then list[#list+1]={label="NEXT TRACK",command="next_track"}
     elseif cp and not cp.next_id and cp.completed then list[#list+1]={label="WORLD SELECT",command="results_world"} end
-    list[#list+1]={label=page=="performance" and "WHAT'S NEXT" or page=="next" and "RESULTS" or "PERFORMANCE",command="results_next"}
+    list[#list+1]={label=page=="podium" and "RESULTS" or page=="performance" and "WHAT'S NEXT" or page=="next" and "PODIUM" or "PERFORMANCE",command="results_next"}
     list[#list+1]={label="MAIN MENU",command="main_menu"}
     return list
 end
@@ -77,7 +77,9 @@ end
 function M.timeline(m,page)
     local t={dim={0,.28}}
     local c
-    if page=="performance" then
+    if page=="podium" then
+        t.rise={.08,.93};t.cast={.45,1.25};t.winner={1.1,1.6};t.note={1.35,1.75};c=1.5
+    elseif page=="performance" then
         c=.12
         t.score={c,c+.55};c=c+.5
         t.rating={c-.1,c+.35};c=c+.3
@@ -98,7 +100,10 @@ function M.timeline(m,page)
 end
 local function cue_list(m,t,page)
     local cues={}
-    if page=="performance" then
+    if page=="podium" then
+        cues[1]={t=.1,name="reveal"}
+        if m.position<=3 then cues[#cues+1]={t=t.winner[1],name="trophy"} end
+    elseif page=="performance" then
         cues[1]={t=.05,name="reveal"}
         if m.record then cues[#cues+1]={t=t.fans[1]+.2,name="record"} end
         if t.challenges then cues[#cues+1]={t=t.challenges[1],name="challenge"} end
@@ -112,6 +117,40 @@ local function cue_list(m,t,page)
         if t.badges then cues[#cues+1]={t=t.badges[1],name="best"} end
     end
     return cues
+end
+-- Podium: places 1-3 of the finalized field. Only a finished row can stand on it (a DNF or unfinished racer never does,
+-- so a small or thinned field leaves slots empty instead of inventing a result); gaps are measured to the winner.
+local function gap_text(d)
+    if not d or d<=0 then return nil end
+    return d<60 and string.format("+%.3f",d) or "+"..standings.time(d)
+end
+function M.podium(r)
+    local list,slots,winner=r.standings or {},{},nil
+    for place=1,3 do
+        local row
+        for _,x in ipairs(list) do if x.position==place and x.status=="finished" then row=x;break end end
+        local slot={place=place,filled=row~=nil}
+        if row then
+            slot.driver_id,slot.name,slot.kart=row.driver_id,upper(row.driver_name or ""),row.kart_name or ""
+            slot.player=row.is_player==true;slot.time=standings.time(row.total_time)
+            if place==1 then winner=row else slot.gap=gap_text(winner and row.total_time and winner.total_time and row.total_time-winner.total_time) end
+        end
+        slots[place]=slot
+    end
+    return slots
+end
+-- One honest line about the player's own race, whatever the place; the gap exists only for a finished, non-winning row.
+function M.you_line(r)
+    local winner
+    for _,x in ipairs(r.standings or {}) do if x.position==1 and x.status=="finished" then winner=x end end
+    for _,x in ipairs(r.standings or {}) do
+        if x.is_player then
+            if x.status~="finished" then return "YOU DID NOT FINISH" end
+            local gap=x.position>1 and gap_text(winner and x.total_time and winner.total_time and x.total_time-winner.total_time)
+            return "YOUR FINISH "..select_model.ordinal(x.position).."   "..standings.time(x.total_time)..(gap and ("   "..gap.." BEHIND THE WINNER") or "")
+        end
+    end
+    return ""
 end
 -- BEST FINISH is the stored best (never this race's own result): "2ND — SILVER", or just the place below the podium.
 local function best(cp)
@@ -139,6 +178,9 @@ function M.build(r,ctx,page)
             {label="MAIN MENU",command="main_menu"}}
     end
     m.kicker=world_name.."  •  "..m.track_name
+    m.podium,m.you_line=M.podium(r),M.you_line(r)
+    m.crowd=require("game.ui.hud.tokens").copy.crowd[({"gold","silver","bronze"})[r.player_position] or "none"]
+    m.crowd_tier=({"gold","silver","bronze"})[r.player_position]
     local tier=cp and cp.race_trophy
     if tier then m.trophy={tier=tier,label=upper(tier).." TROPHY"} end
     -- Page 1 shows only what the finish card did not: the clock, laps and standings. Score and difficulty are page 2.

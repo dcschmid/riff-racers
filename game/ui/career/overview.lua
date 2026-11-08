@@ -21,19 +21,19 @@ local function score(self,profile,worlds,filter)
     P.art(self,393,463,88,88,"career-trophy",.20)
     P.text(self,84,481,"TOTAL CAREER POINTS",18,P.cyan)
     P.display(self,80,411,tostring(s.points),100,s.points>0 and P.gold or P.white,348)
-    P.text(self,84,354,"YOUR BEST SETS. YOUR LASTING LEGACY.",12,P.muted)
+    P.text(self,84,354,"YOUR BEST SETS. YOUR LASTING LEGACY.",18,P.muted)
     local completed,total=records(profile,worlds,filter)
     view.box(self,263,326,358,4,{.13,.19,.3,1})
     if total>0 and completed>0 then
         local bar=view.box(self,84,326,358*completed/total,4,P.cyan);gui.set_pivot(bar,gui.PIVOT_W)
     end
-    P.text(self,84,304,completed.." / "..total.." SET RECORDS",14,P.white)
-    for i,item in ipairs({{"WORLD TITLES",s.titles},{"RACE WINS",s.race_wins},{"PODIUMS",s.podiums}}) do
+    P.text(self,84,304,completed.." / "..total.." SET RECORDS",18,P.white)
+    for i,item in ipairs({{"TITLES",s.titles},{"WINS",s.race_wins},{"PODIUMS",s.podiums}}) do
         local x=84+(i-1)*124
         P.display(self,x,250,tostring(item[2]),38,P.white,106)
-        P.text(self,x,219,item[1],11,P.muted)
+        P.text(self,x,219,item[1],18,P.muted)
     end
-    P.text(self,84,184,s.completed.." CHAMPIONSHIPS  /  "..s.races.." RACES COMPLETED",11,P.muted)
+    P.text(self,84,184,s.completed.." CHAMPIONSHIPS  /  "..s.races.." RACES COMPLETED",18,P.muted)
 end
 local function world_card(self,profile,w,i,filter,x,y,width,height,rich)
     local record=career.record(profile,w.world_id,filter)
@@ -48,27 +48,27 @@ local function world_card(self,profile,w,i,filter,x,y,width,height,rich)
             local h=height-12
             P.art(self,x+width-95,y+4,h*.75,h,driver)
             P.panel(self,x+width-177,y-height/2+24,164,23,"panel")
-            local n=P.text(self,x+width-95,y-height/2+24,require("game.ui.championship.common").driver(driver),13,P.white,156)
+            local n=P.text(self,x+width-95,y-height/2+24,require("game.ui.championship.common").driver(driver),18,P.white,156)
             gui.set_pivot(n,gui.PIVOT_CENTER)
         end
     end
     local edge=P.panel(self,x,y,width,height,"frame_cool")
     self.world_cards[#self.world_cards+1]={button=b,frame=edge,image=image}
     if rich then
-        P.text(self,x+24,y+height/2-29,"WORLD "..string.format("%02d",i).."  /  "..string.upper(w.genre or w.world_name),13,P.cyan)
+        P.text(self,x+24,y+height/2-29,"WORLD "..string.format("%02d",i).."  /  "..string.upper(w.genre or w.world_name),18,P.cyan)
         P.display(self,x+22,y+height/2-67,w.name,36,P.white,width-55)
         local label=active and "YOUR SET IS LIVE  /  RACE "..(#run.results+1).." OF 5" or record.best_points and "PERSONAL BEST  /  "..record.best_points.points.." POINTS" or "FIVE TRACKS. ONE WORLD TITLE."
-        P.text(self,x+24,y-height/2+54,label,15,P.gold,width-60)
-        P.text(self,x+24,y-height/2+26,"VIEW WORLD RECORDS   >",15,P.white)
+        P.text(self,x+24,y-height/2+54,label,18,P.gold,width-60)
+        P.text(self,x+24,y-height/2+26,"VIEW WORLD RECORDS   >",18,P.white)
     else
         P.display(self,x+17,y+9,w.name,19,P.white,width-38)
-        P.text(self,x+17,y-15,record.best_points and record.best_points.points.." PTS / BEST FINISH "..(record.best_finish and record.best_finish.position or "—") or active and "ACTIVE / "..#run.results.." OF 5" or "YOUR NEXT STAGE",11,P.muted,width-38)
+        P.text(self,x+17,y-15,record.best_points and record.best_points.points.." PTS / BEST FINISH "..(record.best_finish and record.best_finish.position or "—") or active and "ACTIVE / "..#run.results.." OF 5" or "YOUR NEXT STAGE",18,P.muted,width-38)
     end
 end
 function M.build(self,profile,filter)
     local worlds=require("game.core.championship.worlds").available()
     score(self,profile,worlds,filter)
-    P.text(self,490,528,"YOUR WORLD TOUR",17,P.white)
+    P.text(self,490,528,"YOUR WORLD TOUR",18,P.white)
     self.world_cards={}
     for i,w in ipairs(worlds) do
         if #worlds==1 then world_card(self,profile,w,i,filter,490,410,730,204,true)
@@ -80,8 +80,8 @@ function M.build(self,profile,filter)
     for _,w in ipairs(worlds) do local r=profile.championships.active[w.world_id];if r and not r.completed then active=r;break end end
     P.button(self,60,88,390,active and "CONTINUE CHAMPIONSHIP" or "WORLD CHAMPIONSHIP",active and "champ_resume:"..active.world_id or "championship",true,{size=22})
     P.button(self,1050,88,170,"MAIN MENU","main_menu",false,{size=20})
-    P.text(self,480,98,"Points use your best completed set per world and difficulty.",13,P.muted,550)
-    P.text(self,480,77,"Every new personal best moves your career forward.",13,P.muted,550)
+    P.text(self,480,98,"Points use your best completed set per world and difficulty.",18,P.muted,550)
+    P.text(self,480,77,"Every new personal best moves your career forward.",18,P.muted,550)
 end
 function M.update(self)
     for _,c in ipairs(self.world_cards or {}) do

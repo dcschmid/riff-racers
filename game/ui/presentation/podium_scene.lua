@@ -1,0 +1,82 @@
+-- Native 3D podium: race podium and championship finale share the stage, actors, lights and camera rigs.
+-- The GUI only adds typography and controls; every occupant comes from the finalized data in stage_data.
+local actors=require "game.ui.presentation.driver_preview"
+local camera=require "game.ui.presentation.camera"
+local podium=require "game.ui.presentation.podium"
+local bridge=require "game.core.session"
+local M={}
+local ENTER={[3]=.9,[2]=1.5,[1]=2.2}      -- the winner is revealed last
+local function dev(key) return require("game.core.build_info").dev_config(key,"") end
+-- Spawn the stage and the real occupants. A driver without an own approved model leaves the slot to the GUI standee.
+function M.build(self,data)
+    self.podium={data=data,actors={},started={}}
+    self.props[#self.props+1]=factory.create(self.theme.stage)
+    local override=dev("racing.show_clip")
+    local final=data.kind=="final"
+    if final then self.podium.trophy=factory.create(self.theme.trophy,vmath.vector3(0,1.75,.2),nil,nil,4.6);self.props[#self.props+1]=self.podium.trophy end
+    for i=1,3 do
+        local s,slot=podium.SLOT[i],data.slots[i]
+        if slot then
+            local a=actors.create(slot.driver_id,vmath.vector3(s.x,s.y,s.z),vmath.quat_rotation_y(s.turn),"stand_idle")
+            if a then
+                self.actors[#self.actors+1]=a;self.podium.actors[i]=a;a.place=i
+                -- The finale reveals them one by one: they appear (pop-in) when their turn comes.
+                if final then a.hidden=true;go.set_scale(.001,a.root) end
+            end
+            print("SHOW_PODIUM "..i.." "..slot.driver_id.." model="..tostring(a~=nil))
+            if i==1 and a then self.champion=a end
+        end
+    end
+    local out=data.outside
+    if out then
+        local s=podium.OUTSIDE
+        local a=actors.create(out.driver_id,vmath.vector3(s.x,s.y,s.z),vmath.quat_rotation_y(s.turn),"stand_idle")
+        if a then
+            self.actors[#self.actors+1]=a;self.podium.outside=a
+            a.performance=podium.performance(out.place,out.status)
+        end
+        print("SHOW_OUTSIDE "..out.driver_id.." place="..tostring(out.place).." model="..tostring(a~=nil))
+    end
+    self.podium.override=override~="" and override or nil
+end
+-- Staged reveal: stand still, then each occupant performs. The champion of a final keeps the trophy-lift sequence.
+function M.update(self,dt)
+    local p=self.podium;if not p then return end
+    local skipped=require("game.app.state").ceremony_skip
+    local final=p.data.kind=="final"
+    local enter=final and podium.FINAL.enter or ENTER
+    if final and p.trophy then
+        local k=podium.trophy(skipped and 99 or self.time)
+        go.set_scale(k.scale,p.trophy);go.set_position(vmath.vector3(k.x,k.y,k.z),p.trophy);go.set_rotation(vmath.quat_rotation_y(k.spin),p.trophy)
+    end
+    for i,a in pairs(p.actors) do
+        if not p.started[i] and (self.time>=enter[i] or skipped) then
+            p.started[i]=true
+            local kind=podium.performance(i,"finished")
+            if a.hidden then a.hidden=nil;a.appearing=skipped and 1 or 0 end
+            if final and i==1 then
+                self.raised=true;actors.raise(a,self.theme.trophy);print("SHOW_TROPHY_ATTACH "..a.id.." hand.R")
+            elseif p.override then actors.perform(a,p.override,p.override)
+            else actors.perform(a,podium.clips(kind)) end
+        end
+    end
+    local o=p.outside
+    if o and not p.outside_started and (self.time>=2.6 or skipped) then
+        p.outside_started=true
+        local intro,hold=podium.clips(o.performance)
+        if o.performance=="gutted" then
+            -- Dejected: slow idle, turned away from the cheering podium, shoulders forward.
+            local s=podium.OUTSIDE
+            go.set_rotation(vmath.quat_rotation_y(-s.turn*1.6)*vmath.quat_rotation_x(.12),o.root)
+            actors.perform(o,intro,hold,.5)
+        else actors.perform(o,intro,hold) end
+    end
+end
+function M.camera(self,reduced)
+    local p=self.podium;if not p then return end
+    local pos,target,fov=podium.camera(p.data.kind,require("game.app.state").ceremony_skip and 99 or self.time,reduced)
+    camera.set(pos,target,fov)
+    -- Light pools follow the show: gold on the winner, world colours left/right, a violet back wash.
+    bridge.showcase.pools=podium.pools(self.theme,p.data.kind,self.time)
+end
+return M

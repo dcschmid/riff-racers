@@ -43,7 +43,9 @@ def check_log(run,label):
 def to_race(run):
     """Real shell route: track select -> difficulty -> loading -> intro, so the HUD sees shell_reveal and the intro."""
     run.wait('SHELL_STATE TRACK_SELECT')
-    press(run,'Return');press(run,'Return');run.wait('SHELL_STATE DIFFICULTY')
+    # The world stage departs through a guarded 0.2 s leave: a second press inside it is ignored, so wait for the track stage.
+    press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT track')
+    press(run,'Return');run.wait('SHELL_STATE DIFFICULTY')
     press(run,'Down')
     press(run,'Return');run.wait('SHELL_STATE RACE_LOADING')
 def live(size,out):
@@ -113,6 +115,7 @@ PREVIEWS=[
         ('HUD_HOLD amplify_ready',.15,'callout-amplify-ready'),('HUD_HOLD section',.15,'callout-section'),
         ('HUD_HOLD final_lap',.15,'callout-final-lap')]),
     ('callouts','frostfire_run',[('HUD_HOLD lap',.15,'callout-lap-bright'),('HUD_HOLD gained',.15,'callout-gained-bright')]),
+    ('rivalry','iron_chorus',[('HUD_HOLD rivalry',.0,'callout-rivalry'),('',.9,'callout-rivalry-b'),('',.9,'callout-rivalry-c'),('',.9,'callout-rivalry-d')]),
     ('wrongway','iron_chorus',[('HUD_HOLD wrong_way',.3,'wrong-way')]),
     ('stuck','iron_chorus',[('HUD_HOLD stuck',.3,'stuck-a'),('HUD_CLOCK 4',.05,'stuck-b'),('HUD_HOLD recovered',.1,'recovered')]),
     ('groove','iron_chorus',[('HUD_CLOCK 3',.05,'groove-building'),('HUD_CLOCK 7',.05,'groove-ready'),('HUD_CLOCK 11',.05,'groove-amplify')]),

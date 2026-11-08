@@ -1,0 +1,7 @@
+[
+  {"id":"iron_chorus", "name":"Iron Chorus", "case":"journey"},
+  {"id":"razorline_riot", "name":"Razorline Riot", "case":"race"},
+  {"id":"cathedral_of_ash", "name":"Cathedral of Ash (brief: Into the Cathedral)", "case":"race"},
+  {"id":"machine_reign", "name":"Thunderforge", "case":"race"},
+  {"id":"frostfire_run", "name":"Frostfire Run", "case":"race"}
+]
