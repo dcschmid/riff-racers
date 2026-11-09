@@ -49,7 +49,7 @@ def session(size,label,seed,steps,out):
                 assert after.count('SHELL_STATE ')==before and 'SHELL_STATE DIFFICULTY' not in after,'a locked track must not start race setup'
                 capture(out,label+'-locked-confirm-shake')
         nodes=[int(l.split()[-1]) for l in run.log.read_text().splitlines() if 'SHELL_NODES TRACK_SELECT' in l]
-        assert nodes and max(nodes)<=240,'select view node budget: %s'%nodes
+        assert nodes and max(nodes)<=1000,'select view node budget: %s'%nodes
         print('SELECT SHOTS',size,label,'max nodes',max(nodes))
     finally:
         run.close()

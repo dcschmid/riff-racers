@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/ui/disabled.wav"
+sound: "/assets/audio/processed/ui/disabled.ogg"
 looping: 0
 group: "ui"
 gain: 1

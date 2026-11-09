@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/tyres/disc_sizzle.wav"
+sound: "/assets/audio/processed/kart/tyres/disc_sizzle.ogg"
 looping: 1
 group: "sfx"
 gain: 1

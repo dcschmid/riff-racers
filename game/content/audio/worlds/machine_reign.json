@@ -2,8 +2,8 @@
   "fade_seconds": 1.1,
   "bank": "metal_world_1",
   "global_layers": {
-    "mw_factory_hum": 0.3,
-    "mw_wind_gust": 0.2
+    "mw_wind_gust": 0.2,
+    "ambient_forge": 0.4
   },
   "zones": {
     "pit": {

@@ -20,6 +20,7 @@ M.tiers={{1,.72,.2,1},{.3,.85,1,1},{1,.25,.85,1}}
 M.scrim=core.surface.base   -- navy backing behind the corner clusters
 M.scrim_alpha=.80
 M.scrim_layers={M.scrim_alpha}
+M.pool_alpha=.34          -- the soft pool of shadow behind a corner cluster (it has no edge, so it can be stronger than a plate would be)
 M.fallback_accent=core.action.primary
 local function mix(a,b,t) return {a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t,a[4] or 1} end
 M.mix=mix

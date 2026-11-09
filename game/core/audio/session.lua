@@ -19,6 +19,14 @@ end
 function M.step(state,session,dt)
     audio.pause_bank("race",session.race.paused);if M.bank then audio.pause_bank(M.bank,session.race.paused) end
     if session.race.paused then return end
+    local intro=session.intro
+    local teaser=intro and not intro.finished or false
+    if state.intro_music_duck~=teaser then
+        state.intro_music_duck=teaser;audio.music_hook("duck",{reason="race_intro",active=teaser})
+    end
+    if intro and intro.rev>0 and not intro.ducked then
+        intro.ducked=true;audio.music_hook("duck",{seconds=intro.rev_time+.1})
+    end
     local started=socket.gettime()
     engine.step(state.engine,session,dt);feedback.step(state.feedback,session,dt)
     if state.engine2 then engine.step(state.engine2,session,dt);feedback.step(state.feedback2,session,dt) end

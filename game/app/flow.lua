@@ -24,8 +24,11 @@ function M.enter(self,name)
         if state.current=="TRACK_SELECT" and name~="TRACK_SELECT" then audio.stop_preview() end
         if menus[name] and not keep then
             if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_MUSIC_HOOK menu "..name) end
-            service.music_hook("menu",{world_id=content.worlds[state.world_index].id})
+            service.music_hook("menu",{world_id=content.worlds[state.world_index].id,scene=name,step=state.champ_step})
         end
+    end
+    if state.current==name and name=="CHAMPIONSHIP_SETUP" and not keep then
+        require("game.core.audio.service").music_hook("menu",{world_id=content.worlds[state.world_index].id,scene=name,step=state.champ_step})
     end
     if not keep then pause_flow.clear(self) end
     if name~="RESULTS" and not name:match("^REWIND_") then state.podium=nil end
@@ -160,7 +163,8 @@ function M.command(self,command)
         elseif command=="results_difficulty" then nav.difficulty(self,M)
         else nav.select(self,M,command=="results_world" and "world" or "track") end
     elseif command=="skip_reveal" then
-        msg.post(self.race_url,"shell_control",{command="start"});M.enter(self,"RACE")
+        if current~="RACE_INTRO" then return end
+        msg.post(self.race_url,"shell_control",{command="start"})
     elseif command=="resume" then
           M.resume(self)
     elseif command=="retry" then
@@ -176,7 +180,7 @@ function M.command(self,command)
         require("game.app.race_options").refresh(true);state.result=nil
           if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=1,mode=0}) end
           require("game.core.audio.session").pause(false)
-          devices.clear();msg.post(self.race_url,"shell_control",{command="retry"});M.enter(self,"RACE")
+          devices.clear();msg.post(self.race_url,"shell_control",{command="retry"});M.enter(self,require("game.app.race_options").intro_mode()=="show" and "RACE_INTRO" or "RACE")
     elseif command=="help" then M.enter(self,"HELP")
     elseif command=="help_back" then M.enter(self,"PAUSE")
     elseif command=="replay_intro" then

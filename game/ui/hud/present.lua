@@ -14,7 +14,38 @@ local M={}
 function M.new()
     return {fade={0,0,0,0},dim=1,position={},lap={},times={time={},lap={},best={}},rivals={ahead={},behind={}},
         groove={},drift={pips={false,false,false}},riff={},feed={},speed={},guidance={},
-        start={lit={false,false,false}},finish={},debug={},weather={},pit={}}
+        start={lit={false,false,false}},finish={},debug={},weather={},pit={},tyres={},map={}}
+end
+-- The mini-map: the outline of the track sampled once (`dots` points, scaled to `size` units), every kart as a dot, all in cluster units (y up).
+M.MAP={size=140,dots=120}
+local function map(m,v,s,id)
+    local out=v.map
+    local track=s.track
+    if not track or not track.points or #track.points<3 then out.show=false;return end
+    local c=m.map_cache
+    if not c or c.id~=track.id or c.n~=#track.points then
+        local minx,maxx,minz,maxz=math.huge,-math.huge,math.huge,-math.huge
+        for _,p in ipairs(track.points) do
+            minx=math.min(minx,p.x);maxx=math.max(maxx,p.x);minz=math.min(minz,p.z);maxz=math.max(maxz,p.z)
+        end
+        local span=math.max(maxx-minx,maxz-minz,1)
+        m.map_serial=(m.map_serial or 0)+1
+        c={id=track.id,n=#track.points,cx=(minx+maxx)/2,cz=(minz+maxz)/2,scale=M.MAP.size/span,points={},key=m.map_serial}
+        for i=1,M.MAP.dots do
+            local p=track.points[math.floor((i-1)*#track.points/M.MAP.dots)+1]
+            c.points[i]={x=(p.x-c.cx)*c.scale,y=(p.z-c.cz)*c.scale}
+        end
+        m.map_cache=c
+    end
+    out.show,out.key,out.points,out.start=true,c.key,c.points,c.points[1]
+    out.dots=out.dots or {}
+    local n=0
+    for i,k in ipairs(s.karts) do
+        n=n+1
+        local d=out.dots[n] or {};out.dots[n]=d
+        d.x,d.y,d.me=(k.x-c.cx)*c.scale,(k.z-c.cz)*c.scale,i==id
+    end
+    for i=#out.dots,n+1,-1 do out.dots[i]=nil end
 end
 local function position(m,v,s,race)
     local p=v.position
@@ -40,9 +71,16 @@ local function times(m,v,race,d)
 end
 -- The weather indicator: the state in words (the sky), a note on the road when it matters, and a pulse that decays after the state changed.
 local weather_words=require "game.ui.hud.weather"
-local function weather(m,v,s)
+local lines_core=require "game.core.weather.lines"
+local function weather(m,v,s,k)
     local out=weather_words.describe(v.weather,s.weather)
     if not out.show then return end
+    -- The racing line and the side of the road are different surfaces (weather/lines.lua): when they differ the second line says both, from the
+    -- same numbers the grip is computed from ("LINE DRY/SIDE DAMP"). Same wording as the road line otherwise.
+    if s.surface and k and k.track_distance then
+        local line,side=lines_core.words(s.surface,k.track_distance)
+        if line~=side then out.road="LINE "..(line=="PACKED" and "PACK" or line).."/SIDE "..(side=="PACKED" and "PACK" or side) end
+    end
     if m.weather_state~=s.weather.current_state then m.weather_state,m.weather_t0=s.weather.current_state,m.clock end
     out.pulse=m.weather_t0 and m.weather_t0>0 and 1-seg(m.clock-m.weather_t0,0,3.2) or 0
 end
@@ -137,18 +175,28 @@ end
 -- machine as one plain line while it runs (a request, the lane, the bay, the service). No lane: no line.
 local pit_state=require "game.core.pit.manager"
 local advisor=require "game.core.pit.advisor"
+local assist_hold=require("game.content.foundation.pitstop").assistant.hold
 local PIT_WORDS={PIT_REQUESTED="PIT STOP ASKED",PIT_ENTRY="PIT IN",PIT_SPEED_LIMITED="SLOW DOWN",
     PIT_APPROACH="TO THE BAY",PIT_WAITING="IN QUEUE",PIT_STOPPED="STOPPED",PIT_RELEASE="SERVICE COMPLETE",
     PIT_EXIT="PIT OUT",PIT_MERGE="MERGE"}
-local COMPOUND={dry="DRY",wet="WET",snow="SNOW"}
-local function pit(v,s,k,id)
+local tyres_core=require "game.core.pit.tyres"
+local choice=require "game.core.pit.choice"
+local damage_core=require "game.core.pit.damage"
+local damage_data=require "game.content.foundation.pitstop".damage
+-- "SPEED 84%" (the compound the player reads and the condition), "SPEED 64% / DAMAGED" when the set is hurt.
+local function rubber(k)
+    local text=tyres_core.label(k.tyres.compound).." "..math.floor((k.tyres.condition or 1)*100+.5).."%"
+    local level=damage_core.level(k.tyres)
+    return level and text.." / "..level or text
+end
+local function pit(v,s,k,id,now)
     local out=v.pit
-    out.show=false;out.line="";out.warn=false;out.hot=false;out.advice=false
+    out.show=false;out.line="";out.sub="";out.warn=false;out.hot=false;out.advice=false
     if not s.pit then return end
-    local read=pit_state.readout(s,k)
+    local read=pit_state.readout(s,k,id)
     if read then
         out.show=true
-        out.line=read.state=="PIT_SERVICING" and string.format("SERVICE %d%%",math.floor((read.service or 0)*100+.5))
+        out.line=read.state=="PIT_SERVICING" and (read.held and "HOLD - LANE BUSY" or (read.service or 0)>=1 and "CHIEF CHECK" or string.format("SERVICE %d%%",math.floor((read.service or 0)*100+.5)))
             or read.service_done and "SERVICE COMPLETE"
             or PIT_WORDS[read.state] or ""
         if read.bay and read.bay>0 and (read.state=="PIT_APPROACH" or read.state=="PIT_STOPPED" or read.state=="PIT_SERVICING") then
@@ -157,21 +205,70 @@ local function pit(v,s,k,id)
         if read.state=="PIT_APPROACH" and s.entries and s.entries[id] then
             out.line=string.format("BOX %02d / %s",read.bay,string.upper(s.entries[id].driver_name or s.entries[id].driver))
         elseif read.state=="PIT_SERVICING" and k.tyres then
-            out.line=out.line.." / "..(COMPOUND[k.tyres.compound] or "").." "..math.floor(k.tyres.condition*100+.5).."%"
+            out.sub="FITTING "..tyres_core.label(k.tyres.compound)..(read.held and "" or "")      -- the compound goes on at 74 % of the service
         end
+        -- the next set (a human's own stop): the compound that will be fitted, and the way to change it
+        if read.pick then out.sub="NEXT SET "..tyres_core.label(read.pick).." (PIT KEY)" end
         out.warn=read.state=="PIT_WAITING"
         out.hot=read.state=="PIT_SERVICING" or read.service_done and true or false
     elseif k.tyres then
-        -- the advisor (game/core/pit/advisor.lua): a suggestion in the driver's own numbers, the tyre line
-        -- gives way to it while it speaks; the fingers still decide (a pit stop stays voluntary).
-        local word=advisor.advise(s,id,k)
+        -- the assistant (game/core/pit/advisor.lua): a suggestion from the real state of the race, never a decision. A message
+        -- is shown for `hold` seconds when it appears (and once more every lap while it holds), then the plain rubber line returns:
+        -- it informs, it does not nag. Estimates are marked EST.
+        local mem=out.memory
+        if not mem then mem={key="",since=-100,lap=-1};out.memory=mem end
+        -- the hold clock starts at GO: on the grid the corner is hidden behind the tyre panel, a message shown there would run out unseen
+        local word=s.race.phase=="racing" and advisor.assist(s,id,k) or nil
         out.show=true
-        local condition=(COMPOUND[k.tyres.compound] or "").." "..math.floor((k.tyres.condition or 1)*100+.5).."%"
-        out.line=word and word.text.." / "..condition or condition
-        out.advice=word~=nil
-        out.warn=word and word.status=="PLAN" or (not word and (k.tyres.condition or 1)<.3)
-        out.hot=word and word.status=="NOW"
+        -- `now` is the HUD's own steady clock: the session clock follows the music and can jump at the start
+        local lap=s.race.drivers[id] and s.race.drivers[id].laps or 0
+        if word and (word.key~=mem.key or (lap~=mem.lap and word.status~="INFO")) then mem.key,mem.since,mem.lap=word.key,now,lap end
+        if word then mem.word=word end
+        -- a message that flickers away (the road crosses a threshold for a moment) stays up for the rest of its hold: it informs, it does not blink
+        if not word then
+            mem.key=""
+            if mem.word and now-mem.since<=assist_hold then word=mem.word else mem.word=nil end
+        end
+        local live=word and now-mem.since<=assist_hold
+        local text=rubber(k)
+        if live and word.text~="" then
+            out.line=word.text;out.sub=(word.sub and word.sub~="") and word.sub or text      -- the estimate; the rubber when there is none
+            out.advice=true
+            out.warn=word.status=="PLAN"
+            out.hot=word.status=="NOW"
+        else
+            out.line=text;out.sub=live and word.sub or ""
+            out.warn=(k.tyres.condition or 1)<.3 or (k.tyres.damage or 0)>=damage_data.warn
+        end
     end
+end
+-- The tyre choice on the grid: sky, track, a three-stretch forecast (marked as an estimate) and the compounds on offer.
+local function grid(v,s,id)
+    local t=v.tyres
+    t.show=false
+    local view=choice.view(s,id)
+    if not view then return end
+    t.show=true
+    t.title="TYRES  "..view.sky.."  -  TRACK "..view.road
+    t.chips=t.chips or {}
+    for i,stretch in ipairs(view.stretch) do
+        -- short words so the line fits 1280 x 800: "RAIN?" = possible, "RAIN" = likely; "~" marks the believed chance (an estimate)
+        local word=stretch.text:gsub(" POSSIBLE","?"):gsub(" LIKELY","")
+        local chip=t.chips[i] or {}
+        chip.text=stretch.name.." "..word..(stretch.percent>0 and " ~"..stretch.percent.."%" or "")
+        chip.kind=word:find("^SNOW") and "snow" or word:find("^RAIN") and "rain" or "dry"
+        t.chips[i]=chip
+    end
+    t.cards=t.cards or {}
+    for i=#t.cards,#view.options+1,-1 do t.cards[i]=nil end
+    for i,option in ipairs(view.options) do
+        local card=t.cards[i] or {}
+        card.id,card.label=option.id,option.label
+        card.selected=option.selected;card.recommended=option.recommended
+        card.tag=option.recommended and "RECOMMENDED" or (option.selected and "SELECTED" or "")
+        t.cards[i]=card
+    end
+    t.hint=(view.confident and "~ ESTIMATE" or "~ UNSURE").." - STEER < >"
 end
 function M.build(m,s,id,d,k,ctx)
     local v,race=m.v,s.race
@@ -193,7 +290,7 @@ function M.build(m,s,id,d,k,ctx)
     v.speed.kmh=math.floor(math.max(0,k.speed or 0)*3.6+.5)
     v.speed.boosted=((k.boost_time or 0)>0 or (k.remix_time or 0)>0) and true or false
     v.speed.off_track=(racing and not d.finished and k.surface=="offroad") and true or false
-    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s);pit(v,s,k,id)
+    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s,k);pit(v,s,k,id,m.clock);grid(v,s,id);map(m,v,s,id)
     v.accent=m.accent
     v.callouts=callouts.view(m.q)
     v.debug.on=s.debug and true or false

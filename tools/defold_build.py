@@ -67,6 +67,10 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
             args += ['--output', output_path.as_posix()]
         if report: args += ['--build-report-json', str(report) + '.json', '--build-report-html', str(report) + '.html']
         args += [str(value) for value in (commands or ('resolve', 'build'))]
+        from defold_audio import refresh_streaming_outputs
+        audio_output=ROOT/(str(args[args.index('--output')+1]) if '--output' in args else 'build/default')
+        refreshed=refresh_streaming_outputs(ROOT,audio_output)
+        if refreshed: print('Streaming archive: refreshing '+str(refreshed)+' compiled audio outputs (Defold 1.14.0 cache flags)',flush=True)
         if log:
             with Path(log).open('w') as output:
                 output.write('COMMAND: ' + json.dumps(args) + '\n');output.flush()

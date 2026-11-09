@@ -46,6 +46,9 @@ def keyboard(size,full):
     try:
         enter(run);shot('audio')
         change(run,'Left');assert prefs(run)['master']==.95
+        for category in ('music','sfx','ambience','ui'):
+            press(run,'Down');change(run,'Left');assert prefs(run)[category]==.95
+        for _ in range(4):press(run,'Up')
         for _ in range(7):press(run,'Down')
         shot('audio-scrolled');change(run,'Return');assert prefs(run)['preferences']['audio']['mute_unfocused']
         switch(run,'controls');shot('controls-general');change(run,'Right')
@@ -60,7 +63,8 @@ def keyboard(size,full):
             # Capture can be cancelled without a mutation.
             press(run,'Return');press(run,'Escape');time.sleep(.25)
             assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle']==['key_s']
-            for _ in range(7):press(run,'Down')
+            binding_rows=int(re.findall(r'SHELL_SETTINGS controls tab=3 rows=(\d+)',run.log.read_text())[-1])
+            for _ in range(binding_rows-1):press(run,'Down')
             shot('keyboard-scrolled');press(run,'Return');press(run,'Left');change(run,'Return')
             assert prefs(run)['preferences']['controls']['bindings']['keyboard']['throttle'][0]=='key_w'
         switch(run,'graphics');shot('graphics-auto')
@@ -82,7 +86,9 @@ def keyboard(size,full):
             assert g()['render_scale']==0 and g()['quality']=='AUTO' and g()['display_mode']=='FULLSCREEN' and g()['dynamic_resolution']=='AUTO'
         switch(run,'gameplay');shot('gameplay')
         press(run,'Return');run.wait('SHELL_STATE ASSISTS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
-        press(run,'Down');change(run,'Left');assert prefs(run)['preferences']['gameplay']['speed_effects']=='LOW'
+        gameplay_keys=re.findall(r'add\("gameplay","([^"]+)"',(ROOT/'game/core/preferences/schema.lua').read_text())
+        for _ in range(1+gameplay_keys.index('speed_effects')):press(run,'Down')
+        change(run,'Left');assert prefs(run)['preferences']['gameplay']['speed_effects']=='LOW'
         switch(run,'accessibility');shot('accessibility')
         if full:
             change(run,'Right');assert prefs(run)['preferences']['accessibility']['hud_scale']==110
@@ -104,7 +110,7 @@ def keyboard(size,full):
             assert prefs(run)==saved,'Default confirmation must keep settings'
             press(run,'Return');press(run,'Left');change(run,'Return')
             final=prefs(run)
-            assert final['master']==1 and final['preferences']['controls']['steering_deadzone']==.2
+            assert all(final[key]==1 for key in ('master','music','sfx','ambience','ui')) and final['preferences']['controls']['steering_deadzone']==.2
             assert final['preferences']['graphics']['render_scale']==0 and final['preferences']['accessibility']['hud_scale']==100
             assert not final['preferences']['accessibility']['reduced_fog'] and not final['preferences']['accessibility']['reduced_motion']
             assert final['fans']==saved['fans'] and final['progress']==saved['progress'] and final['intro_seen']==saved['intro_seen']

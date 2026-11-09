@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/ui/confirm.wav"
+sound: "/assets/audio/processed/ui/confirm.ogg"
 looping: 0
 group: "ui"
 gain: 1

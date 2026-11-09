@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/gameplay/shortcut_discovery.wav"
+sound: "/assets/audio/processed/gameplay/shortcut_discovery.ogg"
 looping: 0
 group: "sfx"
 gain: 1

@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/drift/surface_metal.wav"
+sound: "/assets/audio/processed/kart/drift/surface_metal.ogg"
 looping: 1
 group: "sfx"
 gain: 1

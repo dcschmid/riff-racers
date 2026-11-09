@@ -9,6 +9,7 @@
 -- button. The service notice (manager -> M.noticed) records the stop for stint planning and a second stop.
 local tyres=require "game.core.pit.tyres"
 local random=require "game.core.ai.random"
+local strategy=require "game.core.pit.strategy"
 local data=require "game.content.foundation.pitstop"
 local S=data.strategy
 local M={}
@@ -36,6 +37,16 @@ function M.think(ai,kart,track,p,laps,lap)
     -- First stop: the planned stint is spent (or the road broke under the compound: an honest weather call).
     if want>need and (lap<(last or stint)) then return end
     ai.pit=true
+end
+-- The production decision: the strategic model of core/pit/strategy.lua (wear, damage, believed weather, gaps, traffic after the stop,
+-- temperament, rivalry) on its slow clock. Sets the same `ai.pit` request the baseline above sets and remembers the reason for the stop's
+-- record. `think` stays as the baseline for the numeric configs and the contract tests.
+function M.decide(session,id,kart,ai,p)
+    if not session.pit_log or not session.race.drivers[id].progress or not session.race.track.checkpoints then
+        return M.think(ai,kart,session.track,p,session.race.track.laps or 1,session.race.drivers[id].laps or 0)
+    end
+    local plan=strategy.think(session,id,kart,ai,p)
+    if plan then ai.pit=true;ai.pit_reason=plan.reason;ai.pit_compound=plan.compound end
 end
 -- The machine reports its finished stops here (manager, at the release): the stint baseline moves and the
 -- next stop is planned from fresh rubber. No speed, no bonus - a record of what happened.

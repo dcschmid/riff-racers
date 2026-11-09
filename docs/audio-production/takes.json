@@ -1,0 +1,650 @@
+{
+  "w01_01_iron_chorus_style": {
+    "request": {
+      "caption": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Guitar-led, not symphonic or modern djent; no vocals.",
+      "duration": 45,
+      "seed": 13101,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "fda7ef4441a59c4fb0d3346abc03eaa1d28007bcc023a05863ff7b0887e6a9c3",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174349_instrumental-1980s-nwobhm-and-traditiona.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174349_instrumental-1980s-nwobhm-and-traditiona.meta.json",
+    "sha256": "d4b628c2a0937d4aca837bb5a7f9a3b5eb09ac6cda6ae5a625ddc75b354e8ad1",
+    "metrics": {
+      "duration_s": 44.24,
+      "rate": 48000,
+      "bpm": 134,
+      "bpm_conf": 5.02,
+      "rms_db": -15.6,
+      "peak_db": 0.0,
+      "stereo_corr": 0.616,
+      "hf_delta_db": -10.8
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_01_iron_chorus_style.log"
+  },
+  "w01_02_razorline_riot_style": {
+    "request": {
+      "caption": "Instrumental late-1980s old-school thrash and speed metal. Relentless sixteenth-note alternate-picked guitar riffs, rapid downstrokes, chromatic runs, sudden tight stop-start accents, distorted following bass. Dry skank-beat snare, vicious double-kick bursts, crashing cymbals and a short chaotic whammy-bar solo. Raw punchy guitar-amp mix with little reverb, frantic precision for a high-speed container-ring race. No power-metal chorus, EDM, metalcore breakdowns or vocals.",
+      "duration": 45,
+      "seed": 13102,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "5c507fff48d791f50ad7ac63be6cb975488c67b6b4b57d22f7d9eae606666f8c",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174408_instrumental-late-1980s-old-school-thras.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174408_instrumental-late-1980s-old-school-thras.meta.json",
+    "sha256": "2f68d50a48429b66bd54f7703a0972429f35f3d272356c2ded7ad6264d559928",
+    "metrics": {
+      "duration_s": 44.64,
+      "rate": 48000,
+      "bpm": 118,
+      "bpm_conf": 3.57,
+      "rms_db": -17.4,
+      "peak_db": 0.0,
+      "stereo_corr": 0.667,
+      "hf_delta_db": -8.4
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_02_razorline_riot_style.log"
+  },
+  "w01_03_into_the_cathedral_style": {
+    "request": {
+      "caption": "Instrumental gothic doom metal with a steady driving mid-tempo pulse. Deep low-tuned sustained guitar chords, heavy tom-led acoustic drums, moving eighth-note bass, delicate clean-guitar arpeggios and mournful minor-key lead melody. Tolling bells, sparse pipe-organ figures and dark string pads widen a cathedral hall without hiding the guitars. Slow harmonic weight but clear rhythmic momentum; build to a tragic guitar peak then return to the doom riff. No singing, film-score bombast or blast beats.",
+      "duration": 45,
+      "seed": 13103,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "d9a5d6e7d025f28537af589d275d7babe94f43c0fc9fb53390524fcff83b8473",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174429_instrumental-gothic-doom-metal-with-a-st.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174429_instrumental-gothic-doom-metal-with-a-st.meta.json",
+    "sha256": "e9db20cc380b3b706cc778af6d48d23e72ff8c191e8114a090ed77ac0c79a200",
+    "metrics": {
+      "duration_s": 44.4,
+      "rate": 48000,
+      "bpm": 99,
+      "bpm_conf": 8.73,
+      "rms_db": -16.8,
+      "peak_db": 0.0,
+      "stereo_corr": 0.757,
+      "hf_delta_db": -14.3
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_03_into_the_cathedral_style.log"
+  },
+  "w01_04_thunderforge_style": {
+    "request": {
+      "caption": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. No growls, vocals or EDM.",
+      "duration": 45,
+      "seed": 13104,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "2938440a4c781dd4798bd9de6ad4ea05dd2bdad49654b7c0aa57016cbee45c52",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174449_instrumental-european-melodic-power-meta.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174449_instrumental-european-melodic-power-meta.meta.json",
+    "sha256": "4ffe5bfaab377c689f7f9e28806c26608cc151c9adc549c1ea5e33fa750f96d5",
+    "metrics": {
+      "duration_s": 44.64,
+      "rate": 48000,
+      "bpm": 172,
+      "bpm_conf": 1.49,
+      "rms_db": -14.9,
+      "peak_db": 0.0,
+      "stereo_corr": 0.853,
+      "hf_delta_db": -10.3
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_04_thunderforge_style.log"
+  },
+  "w01_05_frostfire_run_style": {
+    "request": {
+      "caption": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal; no vocals or growls.",
+      "duration": 45,
+      "seed": 13105,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "caf81ef5aa5af2fee69f532817acdcacf0bcbbe1aa3f22aab022958804e7901f",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174509_instrumental-gothenburg-style-melodic-de.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174509_instrumental-gothenburg-style-melodic-de.meta.json",
+    "sha256": "f47b52087e3c9b2286bd0f8898782613289773a07789dd61d6c354a5630b92f6",
+    "metrics": {
+      "duration_s": 44.4,
+      "rate": 48000,
+      "bpm": 172,
+      "bpm_conf": 2.95,
+      "rms_db": -14.4,
+      "peak_db": 0.0,
+      "stereo_corr": 0.891,
+      "hf_delta_db": -13.7
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_05_frostfire_run_style.log"
+  },
+  "w01_01_iron_chorus_A": {
+    "request": {
+      "caption": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Guitar-led, not symphonic or modern djent; no vocals.",
+      "duration": 210,
+      "seed": 3101,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "0270ff0be990279dd26b7b1fe690bb7b693dcb2f44a1e1345090fe63e94b145b",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174525_instrumental-1980s-nwobhm-and-traditiona.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174525_instrumental-1980s-nwobhm-and-traditiona.meta.json",
+    "sha256": "6bc17041c53f884340cd36919a911278f5bcb0ee567ed5a319fa349235ca47fb",
+    "metrics": {
+      "duration_s": 209.2,
+      "rate": 48000,
+      "bpm": 73,
+      "bpm_conf": 12.0,
+      "rms_db": -14.7,
+      "peak_db": 0.0,
+      "stereo_corr": 0.687,
+      "hf_delta_db": -12.6
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_01_iron_chorus_A.log"
+  },
+  "w01_01_iron_chorus_B": {
+    "request": {
+      "caption": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Guitar-led, not symphonic or modern djent; no vocals.",
+      "duration": 210,
+      "seed": 3201,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "66955e14c2f5a905ce38eef0aa0b1148d697d2b026b42a3b2d260d5b83df5118",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174635_instrumental-1980s-nwobhm-and-traditiona.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174635_instrumental-1980s-nwobhm-and-traditiona.meta.json",
+    "sha256": "33a98cde9fed09f33610e9b03e55a07c251dee3010b764fa885747edc2ed0765",
+    "metrics": {
+      "duration_s": 209.84,
+      "rate": 48000,
+      "bpm": 182,
+      "bpm_conf": 4.95,
+      "rms_db": -13.7,
+      "peak_db": 0.0,
+      "stereo_corr": 0.783,
+      "hf_delta_db": -8.9
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_01_iron_chorus_B.log"
+  },
+  "w01_02_razorline_riot_A": {
+    "request": {
+      "caption": "Instrumental late-1980s old-school thrash and speed metal. Relentless sixteenth-note alternate-picked guitar riffs, rapid downstrokes, chromatic runs, sudden tight stop-start accents, distorted following bass. Dry skank-beat snare, vicious double-kick bursts, crashing cymbals and a short chaotic whammy-bar solo. Raw punchy guitar-amp mix with little reverb, frantic precision for a high-speed container-ring race. No power-metal chorus, EDM, metalcore breakdowns or vocals.",
+      "duration": 210,
+      "seed": 3102,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "6fd578356f14024da22152400e37e7a803915a914da587325b6a41b2127a5d61",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174729_instrumental-late-1980s-old-school-thras.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174729_instrumental-late-1980s-old-school-thras.meta.json",
+    "sha256": "a9e592ef9ddc6a65090decca394424ced2097737f50e8dbad5c3a85abbb27150",
+    "metrics": {
+      "duration_s": 210.0,
+      "rate": 48000,
+      "bpm": 99,
+      "bpm_conf": 3.09,
+      "rms_db": -17.0,
+      "peak_db": 0.0,
+      "stereo_corr": 0.278,
+      "hf_delta_db": -11.8
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_02_razorline_riot_A.log"
+  },
+  "w01_02_razorline_riot_B": {
+    "request": {
+      "caption": "Instrumental late-1980s old-school thrash and speed metal. Relentless sixteenth-note alternate-picked guitar riffs, rapid downstrokes, chromatic runs, sudden tight stop-start accents, distorted following bass. Dry skank-beat snare, vicious double-kick bursts, crashing cymbals and a short chaotic whammy-bar solo. Raw punchy guitar-amp mix with little reverb, frantic precision for a high-speed container-ring race. No power-metal chorus, EDM, metalcore breakdowns or vocals.",
+      "duration": 210,
+      "seed": 3202,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "93019fa360decd2f658e13648bd1b3ee4f20e03be6ec18a515fc96f27be58613",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174820_instrumental-late-1980s-old-school-thras.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174820_instrumental-late-1980s-old-school-thras.meta.json",
+    "sha256": "268a245e841369459734b6fe39a6278ab5b27064e22a69e328d2a9ff4efe92a5",
+    "metrics": {
+      "duration_s": 210.0,
+      "rate": 48000,
+      "bpm": 182,
+      "bpm_conf": 5.24,
+      "rms_db": -15.6,
+      "peak_db": 0.0,
+      "stereo_corr": 0.855,
+      "hf_delta_db": -11.2
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_02_razorline_riot_B.log"
+  },
+  "w01_03_into_the_cathedral_A": {
+    "request": {
+      "caption": "Instrumental gothic doom metal with a steady driving mid-tempo pulse. Deep low-tuned sustained guitar chords, heavy tom-led acoustic drums, moving eighth-note bass, delicate clean-guitar arpeggios and mournful minor-key lead melody. Tolling bells, sparse pipe-organ figures and dark string pads widen a cathedral hall without hiding the guitars. Slow harmonic weight but clear rhythmic momentum; build to a tragic guitar peak then return to the doom riff. No singing, film-score bombast or blast beats.",
+      "duration": 225,
+      "seed": 3103,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "fe9e00515dabac1ea872952eb805524cf84b52988ab35ab198c96f5106619e72",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174907_instrumental-gothic-doom-metal-with-a-st.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174907_instrumental-gothic-doom-metal-with-a-st.meta.json",
+    "sha256": "5cf20c04fbe009adbf385323b7752bbcf3cb02d2d33277e10126e04b744578d8",
+    "metrics": {
+      "duration_s": 225.04,
+      "rate": 48000,
+      "bpm": 134,
+      "bpm_conf": 2.82,
+      "rms_db": -14.1,
+      "peak_db": 0.0,
+      "stereo_corr": 0.834,
+      "hf_delta_db": -19.6
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_03_into_the_cathedral_A.log"
+  },
+  "w01_03_into_the_cathedral_B": {
+    "request": {
+      "caption": "Instrumental gothic doom metal with a steady driving mid-tempo pulse. Deep low-tuned sustained guitar chords, heavy tom-led acoustic drums, moving eighth-note bass, delicate clean-guitar arpeggios and mournful minor-key lead melody. Tolling bells, sparse pipe-organ figures and dark string pads widen a cathedral hall without hiding the guitars. Slow harmonic weight but clear rhythmic momentum; build to a tragic guitar peak then return to the doom riff. No singing, film-score bombast or blast beats.",
+      "duration": 225,
+      "seed": 3203,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "b983cdde403b0eb410d8c08a475b5afe26677a0545474f597de47a7711832cd3",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174950_instrumental-gothic-doom-metal-with-a-st.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174950_instrumental-gothic-doom-metal-with-a-st.meta.json",
+    "sha256": "9667b6d9bb8c4305aa3f0614eb396be7333cc67a52066ba34c3f3ede526b4e79",
+    "metrics": {
+      "duration_s": 224.4,
+      "rate": 48000,
+      "bpm": 182,
+      "bpm_conf": 1.31,
+      "rms_db": -15.1,
+      "peak_db": 0.0,
+      "stereo_corr": 0.646,
+      "hf_delta_db": -13.4
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_03_into_the_cathedral_B.log"
+  },
+  "w01_04_thunderforge_A": {
+    "request": {
+      "caption": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. No growls, vocals or EDM.",
+      "duration": 210,
+      "seed": 3104,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "f21f3ac3eb818765f05b5230b7abe6a5ea5d022a9ea70c7db196c9e8c179508e",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175032_instrumental-european-melodic-power-meta.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175032_instrumental-european-melodic-power-meta.meta.json",
+    "sha256": "01bfc88bd19fcce84769c312ec7058833abf7c30410ba35cb421fa2277e54a66",
+    "metrics": {
+      "duration_s": 210.0,
+      "rate": 48000,
+      "bpm": 60,
+      "bpm_conf": 5.48,
+      "rms_db": -15.3,
+      "peak_db": 0.0,
+      "stereo_corr": 0.904,
+      "hf_delta_db": -10.6
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_04_thunderforge_A.log"
+  },
+  "w01_04_thunderforge_B": {
+    "request": {
+      "caption": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. No growls, vocals or EDM.",
+      "duration": 210,
+      "seed": 3204,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "9bdf57c251668ce19ca2c2464dfa922dca4715daad8ab57a237ddea3ce62114b",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175117_instrumental-european-melodic-power-meta.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175117_instrumental-european-melodic-power-meta.meta.json",
+    "sha256": "5b161e2a951b6e41be5b71609b705031809d701735bc28796917c9b75640ed64",
+    "metrics": {
+      "duration_s": 210.0,
+      "rate": 48000,
+      "bpm": 65,
+      "bpm_conf": 6.4,
+      "rms_db": -14.0,
+      "peak_db": 0.0,
+      "stereo_corr": 0.876,
+      "hf_delta_db": -10.2
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_04_thunderforge_B.log"
+  },
+  "w01_05_frostfire_run_A": {
+    "request": {
+      "caption": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal; no vocals or growls.",
+      "duration": 240,
+      "seed": 3105,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "7e065a9378a97ec0427e243f252f633ebf980397802f69166089b0f4a4bb9828",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175157_instrumental-gothenburg-style-melodic-de.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175157_instrumental-gothenburg-style-melodic-de.meta.json",
+    "sha256": "61412d96d0f5e32ef34bd5ef3e6fd3378e465f391a49e25426d9aa6d008c3da1",
+    "metrics": {
+      "duration_s": 239.6,
+      "rate": 48000,
+      "bpm": 78,
+      "bpm_conf": 4.35,
+      "rms_db": -15.4,
+      "peak_db": 0.0,
+      "stereo_corr": 0.842,
+      "hf_delta_db": -10.9
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_05_frostfire_run_A.log"
+  },
+  "w01_05_frostfire_run_B": {
+    "request": {
+      "caption": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal; no vocals or growls.",
+      "duration": 240,
+      "seed": 3205,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "40ec96b52cd756e8d287846661e59681675249868745a46bc63eef362d9c65a1",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175239_instrumental-gothenburg-style-melodic-de.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175239_instrumental-gothenburg-style-melodic-de.meta.json",
+    "sha256": "03125170bf16c7b27421ffa4498184668ecb0dc8774b1a05a219ac468f2d4b7d",
+    "metrics": {
+      "duration_s": 239.44,
+      "rate": 48000,
+      "bpm": 110,
+      "bpm_conf": 3.7,
+      "rms_db": -10.5,
+      "peak_db": 0.0,
+      "stereo_corr": 0.927,
+      "hf_delta_db": -15.9
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/w01_05_frostfire_run_B.log"
+  },
+  "global_main_menu_A": {
+    "request": {
+      "caption": "Upbeat instrumental hard rock with a recognizable melodic lead-guitar signature, crisp drums, a slightly playful bass line and subtle retro arcade synth texture. The heavy guitar riff stays the star, inviting rather than hostile; confident home-screen energy with a short catchy hook and relaxed spaces for menu interaction. Modern polished game mix, no vocals or cinematic trailer booms.",
+      "duration": 90,
+      "seed": 4101,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "ff74448b728334e7bca56ace693e92c255b997fbeca01ae8ac37255e6cee7fa6",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175322_upbeat-instrumental-hard-rock-with-a-rec.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175322_upbeat-instrumental-hard-rock-with-a-rec.meta.json",
+    "sha256": "407a47b041f0fde228948ab5fc9eefc8c2c1b25722e1ee9eeed5ae1d5206e3f3",
+    "metrics": {
+      "duration_s": 90.0,
+      "rate": 48000,
+      "bpm": 128,
+      "bpm_conf": 4.85,
+      "rms_db": -15.2,
+      "peak_db": 0.0,
+      "stereo_corr": 0.601,
+      "hf_delta_db": -14.4
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_main_menu_A.log"
+  },
+  "global_garage_A": {
+    "request": {
+      "caption": "Instrumental bluesy hard-rock groove with crunchy muted electric guitar, warm punchy bass, dry snare, small wah-guitar licks and short melodic fills. A swaggering mid-tempo rhythm with plenty of space for UI clicks and character selection, fun but not goofy. Consistent loop-friendly texture, no vocals, no metal virtuoso solo, no large percussion impacts.",
+      "duration": 100,
+      "seed": 4102,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "112baee38e7b35eab6c7deeb0c4d613bfd7d3ef27314e6d08a90b87ce40e951b",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175342_instrumental-bluesy-hard-rock-groove-wit.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175342_instrumental-bluesy-hard-rock-groove-wit.meta.json",
+    "sha256": "34c451264a93d1e7e8c8a32910171ae5d31505af05e10ba98cb78652fc568757",
+    "metrics": {
+      "duration_s": 99.6,
+      "rate": 48000,
+      "bpm": 66,
+      "bpm_conf": 3.78,
+      "rms_db": -14.9,
+      "peak_db": 0.0,
+      "stereo_corr": 0.946,
+      "hf_delta_db": -14.7
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_garage_A.log"
+  },
+  "global_championship_A": {
+    "request": {
+      "caption": "Instrumental motivational melodic metal-rock theme at moderate tempo. Precise drums, memorable alternating-guitar melody, tight bass, a short uplifting bridge and discreet synthesizer atmosphere. Feels like preparing for a serious racing championship; balanced dynamics with room for spoken announcements and selection sounds. Avoid a huge finale, no vocals.",
+      "duration": 105,
+      "seed": 4103,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "45c7e49471e4727b626dad2cc40bfaec2c639fbe604dc303f8a931122f02b5d8",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175403_instrumental-motivational-melodic-metal.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175403_instrumental-motivational-melodic-metal.meta.json",
+    "sha256": "e2abf42b8dda4b5d209a6937cd426703f98f858d0cf42e57e1bf3b3168b74025",
+    "metrics": {
+      "duration_s": 104.4,
+      "rate": 48000,
+      "bpm": 114,
+      "bpm_conf": 4.52,
+      "rms_db": -15.2,
+      "peak_db": 0.0,
+      "stereo_corr": 0.792,
+      "hf_delta_db": -15.6
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_championship_A.log"
+  },
+  "global_results_A": {
+    "request": {
+      "caption": "Instrumental relaxed rock instrumental, articulate electric guitar lead over warm clean rhythm guitar, melodic bass and crisp restrained drums. Positive forward-looking energy after a hard race, short repeating guitar motif and no dramatic climax. Not elevator music, not sad, suitable while players read race results. No vocals or dialogue.",
+      "duration": 65,
+      "seed": 4104,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "2d70557d6665fc857afc887c77329b1cbb6e72387d9df7ed583f5ffe692fb3f3",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175426_instrumental-relaxed-rock-instrumental-a.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175426_instrumental-relaxed-rock-instrumental-a.meta.json",
+    "sha256": "e98c51248705dbecbd3aeb85a2bd9fcd4614c6182f5348033421e0c59ba2050e",
+    "metrics": {
+      "duration_s": 64.24,
+      "rate": 48000,
+      "bpm": 99,
+      "bpm_conf": 5.59,
+      "rms_db": -16.7,
+      "peak_db": 0.0,
+      "stereo_corr": 0.599,
+      "hf_delta_db": -9.8
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_results_A.log"
+  },
+  "global_podium_A": {
+    "request": {
+      "caption": "Instrumental celebratory classic-metal guitar fanfare with strong harmonized lead-guitar melody, massive but tasteful drum hits, punchy bass and bright brass-like synth accents. Brief clear triumphant opening, then a restrained repeating victorious riff underneath the podium animation. Exciting without covering game SFX. No vocals or spoken words.",
+      "duration": 70,
+      "seed": 4105,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "f9e275581de6abad0b6145b85defbe152c2b72683d14e967b64cb6a0f4e0a0a8",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175444_instrumental-celebratory-classic-metal-g.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175444_instrumental-celebratory-classic-metal-g.meta.json",
+    "sha256": "729321999662850a58de97e33a9a10afa7c4c93127ff0d9080f432276bc37e63",
+    "metrics": {
+      "duration_s": 69.84,
+      "rate": 48000,
+      "bpm": 68,
+      "bpm_conf": 2.65,
+      "rms_db": -14.8,
+      "peak_db": 0.0,
+      "stereo_corr": 0.536,
+      "hf_delta_db": -10.1
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_podium_A.log"
+  },
+  "global_champion_A": {
+    "request": {
+      "caption": "Instrumental grand melodic power-metal victory anthem with heroic harmonized electric guitars, rolling double-kick drums, soaring memorable instrumental chorus, triumphant brass accents and a clear emotional payoff. Polished game-score production while remaining unmistakably a guitar-driven metal song. Suitable for a championship trophy moment, not a calm menu loop. No vocals or spoken words.",
+      "duration": 125,
+      "seed": 4106,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "ae1f673680b02cfc0845c0866631201ef9e67c63d866af77bf73ac7e17d4e4f2",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175502_instrumental-grand-melodic-power-metal-v.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175502_instrumental-grand-melodic-power-metal-v.meta.json",
+    "sha256": "617934a4606d21b6b4620e58b45f71dce8f202c3794f2ab069ee7f5e9e6f5d6a",
+    "metrics": {
+      "duration_s": 124.8,
+      "rate": 48000,
+      "bpm": 172,
+      "bpm_conf": 3.71,
+      "rms_db": -15.0,
+      "peak_db": 0.0,
+      "stereo_corr": 0.799,
+      "hf_delta_db": -11.8
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_champion_A.log"
+  },
+  "global_riff_rewind_A": {
+    "request": {
+      "caption": "Instrumental punchy arcade racing hard rock built around fast crunchy guitar riffs, tight drums, audible bass and playful short guitar stabs. Compact energetic motifs, clean breaks for collision and overtaking sound effects, rising excitement but less dense than main race music. Consistent momentum for a brief automatically selected highlight montage. No vocals, no spoken words.",
+      "duration": 90,
+      "seed": 4107,
+      "backend": "acestep.cpp"
+    },
+    "request_sha256": "d7a60a055ab3e38e1ef9d0c0f073d416f18b3e32a41dea17bb9aadea511e15bd",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175529_instrumental-punchy-arcade-racing-hard-r.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175529_instrumental-punchy-arcade-racing-hard-r.meta.json",
+    "sha256": "add0de32be8b74b1c4ca64c62bd4bd854ccdd4c89e4648998a3bb04403999948",
+    "metrics": {
+      "duration_s": 89.2,
+      "rate": 48000,
+      "bpm": 128,
+      "bpm_conf": 16.9,
+      "rms_db": -17.6,
+      "peak_db": 0.0,
+      "stereo_corr": 0.942,
+      "hf_delta_db": -16.8
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/global_riff_rewind_A.log"
+  },
+  "ambient_arena_A": {
+    "request": {
+      "caption": "Distant outdoor arena crowd wash, light wind through steel trusses and occasional distant forge taps. No music, no speech, no chanting, no foreground impacts. Constant quiet outdoor atmosphere.",
+      "duration": 20,
+      "seed": 5100,
+      "backend": "sa3"
+    },
+    "request_sha256": "41f6ef1497954106e5be2e79d4d531bc2d3bf585b0c767e5c3d3192ae212de21",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175552_distant-outdoor-arena-crowd-wash-light-w.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175552_distant-outdoor-arena-crowd-wash-light-w.meta.json",
+    "sha256": "f1d4666c235d2ed815e62fcb861c19300a33a9c838a6c4597318c067e2078a8d",
+    "metrics": {
+      "duration_s": 20.0,
+      "rate": 48000,
+      "bpm": 223,
+      "bpm_conf": 1.14,
+      "rms_db": -17.8,
+      "peak_db": -0.3,
+      "stereo_corr": 1.0,
+      "hf_delta_db": -23.4
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/ambient_arena_A.log"
+  },
+  "ambient_scrapyard_A": {
+    "request": {
+      "caption": "Wind passing between large metal shipping containers, subtle rattling sheet metal and distant industrial machinery. No alarms, music, voices or foreground impacts. Quiet continuous scrapyard ambience.",
+      "duration": 20,
+      "seed": 5101,
+      "backend": "sa3"
+    },
+    "request_sha256": "1f73c61f9a3bc1f2cc2063e1622935fd76d02ec45b7cd40df22358704f83639c",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175557_wind-passing-between-large-metal-shippin.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175557_wind-passing-between-large-metal-shippin.meta.json",
+    "sha256": "4e50b1e726bffa2ff80fb739fe0d8c5c7f9aa1ae3518e9f2ec1e50194cf3ceaf",
+    "metrics": {
+      "duration_s": 20.0,
+      "rate": 48000,
+      "bpm": 207,
+      "bpm_conf": 1.13,
+      "rms_db": -19.0,
+      "peak_db": -0.0,
+      "stereo_corr": 0.598,
+      "hf_delta_db": -10.4
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/ambient_scrapyard_A.log"
+  },
+  "ambient_cathedral_A": {
+    "request": {
+      "caption": "Low wind resonating through tall empty stone arches, distant subtle mechanical bell movement, spacious dark hall air. No music, no voices, no religious performance. Soft continuous atmospheric room tone.",
+      "duration": 20,
+      "seed": 5102,
+      "backend": "sa3"
+    },
+    "request_sha256": "530cb237f69731331e83534775de3ecbabe357939bbb47ef2a0865baa98401ba",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175601_low-wind-resonating-through-tall-empty-s.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175601_low-wind-resonating-through-tall-empty-s.meta.json",
+    "sha256": "2dd31f8943074cf657c376534b5102e1cfe1b985ffe11c8a58eaf30f4b076025",
+    "metrics": {
+      "duration_s": 20.0,
+      "rate": 48000,
+      "bpm": 207,
+      "bpm_conf": 1.12,
+      "rms_db": -13.8,
+      "peak_db": -0.4,
+      "stereo_corr": 0.366,
+      "hf_delta_db": -24.4
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/ambient_cathedral_A.log"
+  },
+  "ambient_forge_A": {
+    "request": {
+      "caption": "Mountain wind outside a distant working forge, low furnace rumble with scattered faint sparks. No alarms, voices or music. Restrained continuous background atmosphere.",
+      "duration": 20,
+      "seed": 5103,
+      "backend": "sa3"
+    },
+    "request_sha256": "5618d536ef04914e7a1c621c3dadd359cc8f4053e416505f62053883fe137271",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175605_mountain-wind-outside-a-distant-working.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175605_mountain-wind-outside-a-distant-working.meta.json",
+    "sha256": "8de927f31b3d74f2dd7e0e041d8fba7a5776e65aefe5c676d57945a484bddb4f",
+    "metrics": {
+      "duration_s": 20.0,
+      "rate": 48000,
+      "bpm": 207,
+      "bpm_conf": 1.11,
+      "rms_db": -24.9,
+      "peak_db": -0.2,
+      "stereo_corr": 0.876,
+      "hf_delta_db": -12.2
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/ambient_forge_A.log"
+  },
+  "ambient_frostfire_A": {
+    "request": {
+      "caption": "Cold wind over an icy mountain pass with distant thermal vent hissing and low muffled volcanic rumble. No music, no voices, no loud impacts. Quiet continuous background atmosphere.",
+      "duration": 20,
+      "seed": 5104,
+      "backend": "sa3"
+    },
+    "request_sha256": "17c4c18edcd5b8eb5d88633a68d8da7fc3c29a99c895ce20d2e313e0841b19a2",
+    "wav": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175609_cold-wind-over-an-icy-mountain-pass-with.wav",
+    "sidecar": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175609_cold-wind-over-an-icy-mountain-pass-with.meta.json",
+    "sha256": "5a1400bc9e5aecf10bd942df973e842b858d0a58cbfd04bf6b4e4e31b4023672",
+    "metrics": {
+      "duration_s": 20.0,
+      "rate": 48000,
+      "bpm": 194,
+      "bpm_conf": 1.17,
+      "rms_db": -21.6,
+      "peak_db": -0.2,
+      "stereo_corr": 0.984,
+      "hf_delta_db": -12.6
+    },
+    "status": "provisional",
+    "log": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/ambient_frostfire_A.log"
+  }
+}

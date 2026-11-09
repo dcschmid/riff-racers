@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/engine/engine_low.wav"
+sound: "/assets/audio/processed/kart/engine/engine_low.ogg"
 looping: 1
 group: "sfx"
 gain: 1

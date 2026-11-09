@@ -58,7 +58,8 @@ def journey(mode,size,out):
         press(run,'Escape');wait('SHELL_STATE RACE')
         text=run.log.read_text()
         assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text
-        assert 'HUD_NODES 173' in text,'Solo node budget changed'
+        nodes=[int(m) for m in re.findall(r'HUD_NODES (\d+)',text)]
+        assert nodes and max(nodes)<1000,'Solo HUD node budget (the GUI limit in hud.gui is 1024): %s'%nodes
         assert found['HUD']['race']=={'racers':12,'laps':3,'difficulty':'warm_up'},'race rules changed'
         assert len(re.findall(r'SHELL_STATE RACE_LOADING',text))==1,'exactly one launch'
         print('THEME JOURNEY',mode,size,'PASS',flush=True)

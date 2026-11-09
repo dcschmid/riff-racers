@@ -3,6 +3,9 @@
 -- Practical light pools are shader-only accents; the hottest sources (stage, gate, presses, furnaces) rank highest.
 local KIT="assets/processed/metal/"
 return {
+    -- Authored birds-eye zoom into the actual starting straight; world-space metres.
+    intro={grid_side=7.2,paths={{{position={-10,115,-20},target={0,0,-12},fov=70},{position={4,13,-42},target={0,3,-4},fov=58}},{{position={12,125,-24},target={0,0,-12},fov=70},{position={-3,14,-44},target={0,3,-4},fov=58}}},fog_path={{position={0,38,-16},target={0,0,-12},fov=58},{position={3,11,-35},target={0,2,-10},fov=58}}},
+
     groove={routes={backstage=16,amp=8}},
     camera={snap_distance=25},                      -- recovery teleports (off-track watchdog, falls) cut instead of gliding
     environment={

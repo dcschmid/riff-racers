@@ -17,6 +17,8 @@ local bay_path=require "game.core.pit.bay_path"
 local events=require "game.core.audio.events"
 local tyres=require "game.core.pit.tyres"
 local ai_pit=require "game.core.ai.pit"
+local strategy=require "game.core.pit.strategy"
+local rejoin=require "game.core.pit.rejoin"
 local random=require "game.core.ai.random"
 local data=require "game.content.foundation.pitstop"
 local C=require "game.content.foundation.ai"
@@ -90,22 +92,85 @@ end
 local function leave(session,p,id)
     if p.bay>0 and session.pit.busy[p.bay]==id then session.pit.busy[p.bay]=nil end
 end
--- The service: fresh rubber on the compound the road wants (once per stop; damage repair would hook here
--- too - no damage model exists, none is invented). The fit follows the road, never the sky label.
-local function service(session,id,p)
-    if p.fitted then return end
-    p.fitted=true
-    local kart=session.karts[id]
-    kart.tyres=kart.tyres or tyres.new("dry")
+-- The compound a service fits: by what the racer believes about the rest of the race (a driver's own forecast with its own error,
+-- the player's panel for a human), on top of the road it sees now. Without weather it is the road's best fit (as before).
+local function pick_compound(session,id,kart)
+    local ai=session.ai[id]
+    if session.weather and session.weather.enabled and session.race.drivers[id].progress then
+        local human=session.participants[id].type=="human"
+        local pers=(ai and ai.resolved) or {}
+        local pick=strategy.compound(session,id,ai or {},human and {risk=.5} or pers,kart.tyres)
+        return pick
+    end
     local wet,snow=tyres.road(session.weather and session.weather.gameplay)
     local pick,fit="dry",-1
     for _,compound in ipairs(tyres.COMPOUNDS) do
         local f=tyres.fit(compound,wet,snow)
         if f>fit then fit,pick=f,compound end
     end
+    return pick
+end
+-- The service: fresh rubber on the compound the racer chose (once per stop, p.fitted). It is the ONLY place that gives a set back its
+-- condition and repairs damage (tyres.reset); nothing else resets rubber, so there is no free repair and no double change.
+local function service(session,id,p)
+    if p.fitted then return end
+    p.fitted=true
+    local kart=session.karts[id]
+    kart.tyres=kart.tyres or tyres.new("dry")
+    local from,damage=kart.tyres.compound,kart.tyres.damage or 0
+    local pick=p.pick or pick_compound(session,id,kart)          -- the human's choice in the lane, else the racer's own call
     tyres.reset(kart.tyres,pick)
-    print(string.format("RIFF_PIT service=tyres compound=%s lap=%d",pick,
-        session.race.drivers[id] and session.race.drivers[id].laps or 0))
+    local entry=p.log
+    if entry then entry.compound_to,entry.damage_repaired,entry.fitted_at=pick,damage,session.clock.time end
+    print(string.format("RIFF_PIT service=tyres compound=%s from=%s lap=%d damage=%.2f",pick,from,
+        session.race.drivers[id] and session.race.drivers[id].laps or 0,damage))
+    if session.bus then events.emit(session.bus,"tyres_fitted",{driver_id=id,compound=pick,from=from,damage=damage}) end
+end
+-- Metres along the road from a kart to the lane mouth (nil without a lane or a position yet).
+function M.entry_distance(session,kart)
+    local pit=session.track and session.track.pitlane
+    if not pit or not pit.entry_node or not kart.track_distance or not session.track.points or not session.track.length then return nil end
+    local mouth=session.track.points[pit.entry_node]
+    if not mouth or not mouth.distance then return nil end
+    return (mouth.distance-kart.track_distance)%session.track.length
+end
+-- True while some held bay is actively served (its service is not overdue): the queue is moving.
+local SERVED={PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}
+function M.queue_moves(session)
+    for _,holder in pairs(session.pit.busy) do
+        local q=session.karts[holder] and session.karts[holder].pit
+        if q and SERVED[q.state] and q.due and session.clock.time<=q.due+1.5 then return true end
+    end
+    return false
+end
+-- The crew chief's check before the let-go: nobody may be rolling through the lane right behind or beside the bay. A racer in the lane
+-- (any state but waiting/stopped/servicing in its own bay) within `release_clear_behind` metres behind or `release_clear_ahead` ahead of
+-- this bay and still moving makes the release unsafe. The wait is bounded (`release_hold_max`), so a busy lane never strands a racer.
+local MOVING={PIT_ENTRY=true,PIT_SPEED_LIMITED=true,PIT_APPROACH=true,PIT_EXIT=true,PIT_MERGE=true,PIT_RELEASE=true}
+function M.release_clear(session,id,p)
+    for j,other in ipairs(session.karts) do
+        local q=other.pit
+        if j~=id and q and MOVING[q.state] and (other.speed or 0)>1 then
+            local gap=q.s-p.s
+            if gap>-P.release_clear_behind and gap<P.release_clear_ahead then return false end
+        end
+    end
+    return true
+end
+-- The record of one stop (session.pit_log): what the strategy and the highlights know about it. Opened at the lane entry (the
+-- moment everybody can see it), completed by the service and the merge. Scalars only: it lives for the race, never longer.
+function M.open_log(session,id,kart,p)
+    local d=session.race.drivers[id]
+    local ai=session.ai[id]
+    local reason=session.participants[id].type=="human" and "PLAYER" or ai and ai.pit_reason or "AI"
+    local entry={id=id,lap=d.laps or 0,time=session.clock.time,place=d.position,reason=reason,
+        compound_from=kart.tyres.compound,condition=kart.tyres.condition,damage=kart.tyres.damage or 0,
+        damage_cause=kart.tyres.damage_cause,weather_key=session.weather and session.weather.key or 0,
+        wet=session.weather and session.weather.road_wetness or 0,progress=d.progress}
+    if d.progress and session.race.track.checkpoints then entry.expected_loss=rejoin.estimate(session,id).place-d.position end
+    session.pit_log=session.pit_log or {}
+    session.pit_log[#session.pit_log+1]=entry
+    p.log,p.t_in=entry,session.clock.time
 end
 -- One fixed step of one racer. Returns the pace the caller writes as the kart's speed scale (nil: the lane
 -- does not govern this racer this tick) and sets kart.pit_halt while stopped or under service. The rubber
@@ -116,8 +181,9 @@ function M.step(session,id,kart,dt)
     -- Rubber lives with the lane: on a track without one nothing here touches a kart, so the road's own
     -- multipliers stay exactly the road's (the weather tests hold every session that has no lane).
     if not owner or not P.enabled then return end
-    kart.tyres=kart.tyres or tyres.new("dry")
-    local gameplay=session.weather and session.weather.gameplay
+    kart.tyres=kart.tyres or tyres.new(session.grid_tyres and session.grid_tyres[id] or "dry")
+    -- the road under THIS kart (its band of the local surface, written by the runtime last tick), else the race's road
+    local gameplay=kart.road_gameplay or (session.weather and session.weather.gameplay)
     if not kart.pit then kart.pit=M.new() end
     local p=kart.pit
     local ai=session.ai[id]
@@ -135,7 +201,7 @@ function M.step(session,id,kart,dt)
     -- The lane lost this racer (a recovery onto the racing line): it races again.
     if p.off>P.hold_time and p.state~="RACING" then
         leave(session,p,id)
-        p.state="RACING";p.bay,p.wait=0,0;p.duration,p.service,p.fitted=nil,nil,nil
+        p.state="RACING";p.bay,p.wait,p.approach=0,0,0;p.duration,p.service,p.fitted=nil,nil,nil
     end
     local a=owner.anchors
     if p.state=="RACING" then
@@ -145,11 +211,13 @@ function M.step(session,id,kart,dt)
         if personality and session.participants[id].type=="ai" then
             if session.clock.time>=(owner.decide[id] or 0) then
                 owner.decide[id]=session.clock.time+(personality.decision_interval or .12)*4
-                ai_pit.think(ai,kart,session.track,personality,
-                    session.race.track.laps or 1,session.race.drivers[id].laps or 0)
+                ai_pit.decide(session,id,kart,ai,personality)
                 if ai.pit then
                     ai.pit=nil
-                    M.request(session,id,kart)               -- the same request the player's button raises
+                    -- The request is committed only close to the lane mouth (`request_distance`): a request made a lap away would time out
+                    -- (hold_time) and be asked again and again. The plan stays cached and asks again on the next decision tick.
+                    local distance=M.entry_distance(session,kart)
+                    if not distance or distance<=P.request_distance then M.request(session,id,kart) end   -- the same request the player's button raises
                 end
             end
         end
@@ -174,7 +242,10 @@ function M.step(session,id,kart,dt)
         tyres.step(kart.tyres,kart,gameplay,dt)
         return
     end
-    if p.state=="PIT_REQUESTED" then transit(session,p,"PIT_ENTRY") end
+    if p.state=="PIT_REQUESTED" then
+        transit(session,p,"PIT_ENTRY")
+        M.open_log(session,id,kart,p)
+    end
     if p.state=="PIT_ENTRY" and s>=a.speed_start then transit(session,p,"PIT_SPEED_LIMITED")
     elseif p.state=="PIT_SPEED_LIMITED" then
         -- speed_end is the lane's exit limit marker, AFTER the service bays on real tracks.
@@ -187,14 +258,19 @@ function M.step(session,id,kart,dt)
             if book(session,p,id,s) then p.stop=a.bays[p.bay].s end         -- the booking holds while it is free
             local bay=a.bays[p.bay]
             local distance=math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2)
+            p.approach=(p.approach or 0)+dt
             if p.stop-p.s<P.stop_radius and distance<1.2 and kart.speed<P.stop_speed then
                 transit(session,p,"PIT_STOPPED")
-            elseif p.stop-p.s<-1 then transit(session,p,"PIT_RELEASE")      -- swept past: drive out
+            elseif p.stop-p.s<-1 or p.approach>P.approach_timeout then      -- swept past, or the bay is not reached in time: drive out (no service)
+                transit(session,p,"PIT_RELEASE")
             end
         else
             p.wait=p.wait+dt
             p.stop=stop_at(session,p)                                       -- queue end behind the bays
-            if p.wait>P.hold_time or p.stop-p.s<-1 then                     -- no bay in sight: rejoin
+            -- A queue behind bays that are being served moves: wait up to queue_wait_max. A queue behind bays that make no progress
+            -- (a stuck racer) still ends after hold_time - the anti-softlock rule is unchanged.
+            local limit=M.queue_moves(session) and P.queue_wait_max or P.hold_time
+            if p.wait>limit or p.stop-p.s<-1 then                           -- no bay in sight: rejoin
                 transit(session,p,"PIT_RELEASE");p.due=session.clock.time
             end
         end
@@ -209,8 +285,11 @@ function M.step(session,id,kart,dt)
         p.service=math.min(1,math.max(0,1-(p.due-session.clock.time)/math.max(.1,p.duration)))
         -- Rubber becomes fresh when the visible replacement has reached all four hubs.
         if p.service>=.74 then service(session,id,p) end                    -- once (p.fitted)
-        if session.clock.time>=p.due then
-            transit(session,p,"PIT_RELEASE");p.due=session.clock.time+1.5
+        -- The chief looks (release_check) and lets the racer go only when the lane is clear; a busy lane holds it, bounded by release_hold_max.
+        local ready=session.clock.time>=p.due+P.release_check
+        p.held=ready and not M.release_clear(session,id,p) and session.clock.time<p.due+P.release_check+P.release_hold_max
+        if ready and not p.held then
+            transit(session,p,"PIT_RELEASE");p.due=session.clock.time+1.5;p.held=nil
             -- the let-go moment: visuals and the mechanic's ear ride the same event the machine crossed
             if session.bus then events.emit(session.bus,"pit_release",{driver_id=id,bay=p.bay}) end
         end
@@ -220,10 +299,25 @@ function M.step(session,id,kart,dt)
     elseif p.state=="PIT_EXIT" and s>=a.merge-2 then transit(session,p,"PIT_MERGE")
     elseif p.state=="PIT_MERGE" and s>a.merge then
         leave(session,p,id)
-        p.state="RACING";p.bay,p.wait=0,0;p.duration,p.service,p.fitted=nil,nil,nil
+        local p_fitted=p.fitted
+        if p.log then
+            if p.fitted then
+                -- the measured lane loss of this race (everybody's estimate follows it) and the stop's record for the highlights
+                rejoin.learn(session,session.clock.time-p.t_in,a.merge-a.entry)
+                p.log.merged_at=session.clock.time;p.log.merged_progress=session.race.drivers[id].progress
+                p.log.place_merge=session.race.drivers[id].position
+                if session.bus then events.emit(session.bus,"pit_stop_done",{driver_id=id,entry=p.log}) end
+            else
+                p.log.aborted=true            -- the queue gave up (no bay in time): a visit, not a stop - nothing is learned, nothing is highlighted
+            end
+            p.log=nil
+        end
+        p.state="RACING";p.bay,p.wait,p.approach=0,0,0;p.duration,p.service,p.fitted=nil,nil,nil
         if ai and session.participants[id].type=="ai" then
-            ai.pit_lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
-            ai.pit_done=(ai.pit_done or 0)+1
+            if p_fitted then
+                ai.pit_lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
+                ai.pit_done=(ai.pit_done or 0)+1
+            else ai.retry_at=session.clock.time+P.retry_wait end        -- an unserved visit is not a stop; ask again a little later
         end
         print(string.format("RIFF_PIT state=RACING released lap=%d",session.race.drivers[id] and session.race.drivers[id].laps or 0))
         tyres.step(kart.tyres,kart,gameplay,dt)
@@ -248,6 +342,23 @@ function M.step(session,id,kart,dt)
     if p.state=="PIT_RELEASE" then return M.cap(session.track,p.s)*math.min(1,(session.clock.time-(p.due-1.5))/1.5)+3 end
     return 0
 end
+local LANE_PICK={PIT_ENTRY=true,PIT_SPEED_LIMITED=true,PIT_APPROACH=true,PIT_WAITING=true}
+-- The compound the stop will fit for a human: its pick, else the call the service would make now (cached for a second: the HUD asks every frame).
+function M.next_set(session,id,kart,p)
+    if p.pick then return p.pick end
+    local now=session.clock.time
+    if not p.pick_cache or now-p.pick_cache.time>1 then p.pick_cache={time=now,value=pick_compound(session,id,kart)} end
+    return p.pick_cache.value
+end
+-- One press = the next compound the track offers (rain track: SPEED, RAIN; snow track: SPEED, FROST).
+function M.cycle_pick(session,id,kart,p)
+    local list=session.weather and session.weather.profile and require("game.core.pit.choice").options(session) or tyres.COMPOUNDS
+    local current=M.next_set(session,id,kart,p)
+    local index=1
+    for i,compound in ipairs(list) do if compound==current then index=i end end
+    p.pick=list[index%#list+1]
+    print(string.format("RIFF_PIT next_set=%s driver=%d",p.pick,id))
+end
 -- The racer's request (the player's one-shot action; a second press before the lane cancels it). The AI
 -- decision (game/core/ai/pit.lua) rides the same entry - one machine, one rule, for both.
 function M.request(session,id,kart)
@@ -259,14 +370,18 @@ function M.request(session,id,kart)
         p.state="RACING";print(string.format("RIFF_PIT state=RACING driver=%d cancelled",id))
         return
     end
+    -- A press once the lane has the racer (before the stop) picks the NEXT SET: no new binding, the committed stop has no other use for the button.
+    if LANE_PICK[p.state] and session.participants and session.participants[id].type=="human" then M.cycle_pick(session,id,kart,p);return end
     if p.state~="RACING" then return end
-    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait=0,0,0,0
+    p.pick,p.pick_cache=nil,nil
+    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach=0,0,0,0,0
     print(string.format("RIFF_PIT state=PIT_REQUESTED driver=%d",id))
 end
 -- What the HUD reads for one racer (nil while it races).
-function M.readout(session,kart)
+function M.readout(session,kart,id)
     local p=kart.pit
     if not p or p.state=="RACING" then return end
-    return {state=p.state,service=p.service or 0,bay=p.bay,service_done=p.fitted and true or false}
+    return {state=p.state,service=p.service or 0,bay=p.bay,service_done=p.fitted and true or false,held=p.held and true or false,
+        pick=id and LANE_PICK[p.state] and session.participants and session.participants[id] and session.participants[id].type=="human" and M.next_set(session,id,kart,p) or nil}
 end
 return M

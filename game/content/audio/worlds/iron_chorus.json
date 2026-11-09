@@ -2,7 +2,7 @@
   "fade_seconds": 0.75,
   "global_layers": {
     "crowd_distant": 0.55,
-    "industrial_hum": 0.5
+    "ambient_arena": 0.4
   },
   "zones": {
     "arena": {

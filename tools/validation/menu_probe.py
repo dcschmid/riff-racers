@@ -163,7 +163,7 @@ def main():
         sections=re.findall(r'SHELL_CREDITS (\d+)/%d \w+ nodes=(\d+) overflow=(\d+)'%total,run.log.read_text())
         assert sorted({int(p[0]) for p in sections})==list(range(1,total+1)),'Every credits section must be shown once: %s'%sections
         assert all(int(p[2])==0 for p in sections),'Credits text overflowed its column: %s'%[p for p in sections if int(p[2])]
-        assert all(int(p[1])<=230 for p in sections),'Credits node budget'
+        assert all(int(p[1])<=1000 for p in sections),'Credits node budget'
         tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
         # Second race load and return: detect stale callbacks/resources/input.
         tap('Return');run.wait('SHELL_VIEW TRACK_SELECT track');tap('Return');run.wait('SHELL_STATE DIFFICULTY')

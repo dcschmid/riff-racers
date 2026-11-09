@@ -3,7 +3,7 @@
   "bank": "metal_world_1",
   "global_layers": {
     "mw_crowd_stage": 0.42,
-    "mw_machinery_hard": 0.3
+    "ambient_scrapyard": 0.4
   },
   "zones": {
     "pit": {

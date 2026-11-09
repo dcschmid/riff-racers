@@ -1,5 +1,6 @@
--- Bottom-left cluster: the Groove meter (ten ascending equalizer segments, a cost marker at the Amplify
--- threshold, a time bar while Amplify or a boost runs), the riff/style row, drift pips and the Groove feed.
+-- Bottom-left cluster: the Groove meter (ten ascending, leaning equalizer segments that glow while they are lit, a cost marker at
+-- the Amplify threshold, a time bar while Amplify or a boost runs), the riff row (the score in big italic numerals, the style
+-- multiplier beside it), drift pips and the Groove feed.
 -- Local coordinates: origin at the bottom-left safe corner, y positive upward.
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
@@ -12,20 +13,26 @@ local AMP={build=.05,ready=.12,amplify=.22}   -- how hard the segments bounce on
 local tmp,tmp2,white={0,0,0,1},{0,0,0,1},{1,1,1,1}
 local function seg_h(i) return 10+(i-1)*1.4 end
 function M.build(scene,g)
-    local w={last={},segs={},pips={}}
+    local w={last={},segs={},halos={},pips={}}
     w.meter=ui.group(scene,g,0,0)
-    for i=1,10 do w.segs[i]=ui.box(scene,w.meter,(i-1)*PITCH,0,SEG_W,seg_h(i),{pivot=gui.PIVOT_SW}) end
+    for i=1,10 do
+        w.halos[i]=ui.shape(scene,w.meter,"halo",(i-1)*PITCH+SEG_W/2,seg_h(i)/2,SEG_W+30,seg_h(i)+30,{pivot=gui.PIVOT_CENTER,add=true})
+    end
+    for i=1,10 do w.segs[i]=ui.shape(scene,w.meter,"seg",(i-1)*PITCH,0,SEG_W,seg_h(i),{pivot=gui.PIVOT_SW}) end
     w.marker=ui.box(scene,w.meter,0,0,2,26,{pivot=gui.PIVOT_S})
     w.cap=ui.box(scene,w.meter,0,26,10,3,{pivot=gui.PIVOT_S})
     w.bar_bg=ui.box(scene,g,0,BAR_Y,WIDTH,3,{pivot=gui.PIVOT_SW})
     w.bar=ui.box(scene,g,0,BAR_Y,0,3,{pivot=gui.PIVOT_SW})
-    w.label=ui.text(scene,g,0,50,{scale=18/22,maxw=276})
-    w.state=ui.text(scene,g,88,50,{scale=18/22,maxw=184})
-    w.riff=ui.text(scene,g,0,80,{scale=18/22,maxw=276})
-    for i=1,3 do w.pips[i]=ui.box(scene,g,(i-1)*36,108,30,6,{pivot=gui.PIVOT_SW}) end
+    w.label=ui.text(scene,g,0,52,{scale=18/22,maxw=276})
+    w.state=ui.text(scene,g,88,52,{font="display",scale=.4,maxw=184,shadow=true})
+    w.riff_word=ui.text(scene,g,0,86,{scale=18/22})
+    w.riff=ui.text(scene,g,46,86,{font="display",scale=.7,shadow=true,depth=1})
+    w.style=ui.text(scene,g,120,86,{scale=20/22,maxw=150})
+    for i=1,3 do w.pips[i]=ui.shape(scene,g,"tag",(i-1)*36,108,32,12,{pivot=gui.PIVOT_SW}) end
     w.drift=ui.text(scene,g,118,111,{scale=18/22,maxw=158})
     w.feed=ui.text(scene,g,0,128,{scale=18/22,maxw=276,shadow=true})
-    ui.put(w.label,"GROOVE");ui.tint(w.label,tokens.muted);ui.tint(w.riff,tokens.white)
+    ui.put(w.label,"GROOVE");ui.tint(w.label,tokens.muted);ui.tint(w.riff,tokens.white);ui.tint(w.style,tokens.white)
+    ui.put(w.riff_word,"RIFF");ui.put(w.style,"STYLE x1.0")
     return w
 end
 function M.apply(w,v,t)
@@ -42,7 +49,12 @@ function M.apply(w,v,t)
         ui.tint(seg,c)
         local bounce=0
         if f>0 and gr.beat then bounce=(1-(gr.beat+(i-1)*.05)%1)^3*amp end   -- ripple travelling along the meter
-        ui.size(seg,SEG_W,seg_h(i)*(1+bounce))
+        local h=seg_h(i)*(1+bounce)
+        ui.size(seg,SEG_W,h)
+        -- a lit segment glows in its own colour, a little brighter on the beat
+        local halo=w.halos[i]
+        ui.show(halo,f>0)
+        if f>0 then ui.tint(halo,c,.3*f+bounce);ui.size(halo,SEG_W+30,h+30);ui.at(halo,(i-1)*PITCH+SEG_W/2,h/2) end
     end
     -- Amplify cost marker
     ui.show(w.marker,gr.marker~=nil);ui.show(w.cap,gr.marker~=nil)
@@ -61,11 +73,15 @@ function M.apply(w,v,t)
     if last.label~=gr.label then last.label=gr.label;ui.put(w.state,gr.label) end
     ui.tint(w.state,base,gr.state=="ready" and (.75+.25*math.sin(t*12.5)) or 1)   -- ready pulses at 2 Hz
     ui.scale(w.label,(18/22)*gr.pulse)
-    -- riff / style
+    ui.tint(w.riff_word,ui.mix(tmp,tokens.white,v.accent,.55))
+    ui.extrude(w.riff,v.accent)
+    -- riff / style: the score is the big number, the style multiplier follows it
     local r=v.riff
     if last.score~=r.score or last.style~=r.style then
         last.score,last.style=r.score,r.style
-        ui.put(w.riff,string.format("RIFF %d   STYLE x%.1f",math.floor(r.score),r.style))
+        ui.put(w.riff,string.format("%d",math.floor(r.score)))
+        ui.put(w.style,string.format("STYLE x%.1f",r.style))
+        ui.at(w.style,46+ui.width(w.riff)+16,86)
     end
     -- drift pips and label
     for i,pip in ipairs(w.pips) do

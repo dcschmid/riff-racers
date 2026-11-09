@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/collision/collision_light_1.wav"
+sound: "/assets/audio/processed/kart/collision/collision_light_1.ogg"
 looping: 0
 group: "sfx"
 gain: 1

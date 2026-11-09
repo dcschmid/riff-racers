@@ -42,6 +42,30 @@ def validate(root):
     need(type(strategy.get('last_lap_lockout')) is int and 0<=strategy['last_lap_lockout']<=3,'strategy.last_lap_lockout must be 0..3')
     need(type(strategy.get('two_stop_laps')) is int and 6<=strategy['two_stop_laps']<=20,'strategy.two_stop_laps must be 6..20')
 
+    # Tactical pit system (docs/pit-strategy.md): forecast, local surface, damage, AI tactics, assistant, highlights.
+    ps=data['pitstop']
+    need(set(ps['tyres'].get('labels',{}))=={'dry','wet','snow'} and all(isinstance(v,str) and v.isupper() and len(v)<=6 for v in ps['tyres']['labels'].values()),'tyres.labels needs SPEED/RAIN/FROST style names for dry/wet/snow')
+    need(number(ps['tyres'].get('fit_slack',-1),0,.6) and number(ps['tyres'].get('fit_loss',-1),0,.5),'tyres.fit_slack 0..0.6 and fit_loss 0..0.5')
+    need(number(ps['tyres'].get('pace_speed',-1),0,1) and number(ps['tyres'].get('pace_traction',-1),0,1) and number(ps['tyres'].get('pace_loss_cap',-1),.05,.6),'tyres.pace_speed/pace_traction must be 0..1 and pace_loss_cap 0.05..0.6 (a driver who never stops stays finishable)')
+    fc=ps.get('forecast',{})
+    need(all(number(fc.get(k,-1),0,1) for k in ('error_base','error_lead','skill_relief','human_skill','chance_cap','confident_error','stint_share')) and type(fc.get('samples')) is int and 2<=fc['samples']<=12,'invalid forecast block')
+    sf=ps.get('surface',{})
+    need(number(sf.get('section_length',-1),10,200) and number(sf.get('step',-1),.05,2) and number(sf.get('band',-1),.05,.6),'invalid surface geometry')
+    need(all(number(sf.get(k,-1),0,5) for k in ('line_gain','off_gain','line_dry','off_dry','traffic_dry','shelter_dry')),'invalid surface gain/dry multipliers')
+    need(len(sf.get('ice',{}).get('spots',[]))>=1 and all(number(v,0,1) for v in sf['ice']['spots']),'surface.ice.spots must be fractions of the lap')
+    dm=ps.get('damage',{})
+    need(number(dm.get('collision_min',-1),5,30) and number(dm.get('collision_full',-1),6,40) and dm['collision_min']<dm['collision_full'],'damage.collision_min < collision_full')
+    need(number(dm.get('landing_min',-1),10,40) and number(dm.get('landing_full',-1),11,50) and dm['landing_min']<dm['landing_full'],'damage.landing_min < landing_full')
+    need(number(dm.get('landing_min',-1),16.5,40),'damage.landing_min must stay above the strongest authored risk-ramp landing (measured 15.9 m/s on Thunderforge/Cathedral)')
+    need(number(dm.get('grip_loss',-1),0,.4) and number(dm.get('slide_loss',-1),0,.3) and number(dm.get('steer_loss',-1),0,.2),'damage effects must keep the kart controllable (grip<=0.4, slide<=0.3, steer<=0.2)')
+    need(number(dm.get('scrub_cap',-1),0,.2) and dm['scrub_cap']<dm.get('pit_threshold',0),'damage.scrub_cap must stay below the pit threshold (a shortcut alone never forces a stop)')
+    need(dm.get('warn',1)<dm.get('serious',0)<=dm.get('max',0)<=1,'damage warn < serious <= max <= 1')
+    tc=ps.get('tactics',{})
+    tracks={'iron_chorus','razorline_riot','cathedral_of_ash','machine_reign','frostfire_run'}
+    need(set(tc.get('pit_loss',{}))==tracks and all(number(v,5,90) for v in tc['pit_loss'].values()),'tactics.pit_loss needs an estimate for each of the five tracks')
+    need(number(tc.get('pace_quadratic',-1),.1,3) and number(tc.get('position_value',-1),0,20) and type(tc.get('min_stint_laps')) is int,'invalid tactics block')
+    need(ps.get('assistant',{}).get('hold',0)>=2 and ps['assistant'].get('entry_distance',0)>=50,'assistant.hold >= 2 s and entry_distance >= 50 m')
+    need(type(ps.get('highlights',{}).get('stop_window')) is int and ps['highlights']['stop_window']>=1,'highlights.stop_window must be a whole number of laps')
     need('headliner' in mode_ids,'missing default Headliner')
     for mode in modes:
         need(type(mode.get('racer_count')) is int and mode['racer_count']==12,'every difficulty requires 12 racers')

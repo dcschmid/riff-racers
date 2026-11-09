@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/boost/boost_loop.wav"
+sound: "/assets/audio/processed/kart/boost/boost_loop.ogg"
 looping: 1
 group: "sfx"
 gain: 1

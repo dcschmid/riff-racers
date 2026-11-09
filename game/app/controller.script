@@ -72,7 +72,10 @@ function init(self)
         if event==window.WINDOW_EVENT_FOCUS_LOST then
             navigation.clear(self.nav)
               devices.clear()
-              if (state.current=="RACE" or state.current=="REWIND_PLAY") and self.boot~="race" then flow.pause(self) end
+              if (state.current=="RACE" or state.current=="RACE_INTRO" or state.current=="REWIND_PLAY") and self.boot~="race" then
+                  if state.current=="RACE_INTRO" then msg.post(self.race_url,"shell_control",{command="start"}) end
+                  flow.pause(self)
+              end
             if bridge.current then msg.post(self.race_url,"shell_control",{command="clear_input"}) end
         end
     end)
@@ -127,6 +130,11 @@ function on_message(self,id,message,sender)
           end
           input_router.ready(self,flow)
         end
+    elseif id==hash("race_intro_done") then
+        if message.seen and state.settings and state.launch then
+            state.settings.seen_intros[state.launch.track_id]=true;preferences.save(state.settings)
+        end
+        if state.current=="RACE_INTRO" then flow.enter(self,"RACE") end
     elseif id==hash("ui_command") then flow.command(self,message.command)
     elseif id==hash("auto_quality_stable") then
         -- AUTO kept one level for a while during a real race: remember it as the next start level (hidden preference, not a user

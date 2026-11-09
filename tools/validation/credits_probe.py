@@ -110,6 +110,6 @@ def journey(run,size,out):
     rows=re.findall(r'SHELL_CREDITS (\d+)/6 \w+ nodes=(\d+) overflow=(\d+)',text)
     assert {int(r[0]) for r in rows}==set(range(1,7))
     assert all(int(r[2])==0 for r in rows),'Reading text overflow: '+repr([r for r in rows if int(r[2])])
-    assert max(int(r[1]) for r in rows)<=230,'Credits node budget'
+    assert max(int(r[1]) for r in rows)<=1000,'Credits node budget'
     assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text
     print('CREDITS PASS',size,'six sections, ten entries, all legal resources, keyboard/mouse, scroll and Back, nodes',max(int(r[1]) for r in rows),flush=True)

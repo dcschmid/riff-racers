@@ -46,3 +46,7 @@ Desktop.ini
 /_crash
 /*.crash
 /.local-worker-cache/
+
+# Locally archived generated music edits; runtime Ogg and small SFX sources remain reviewable.
+/assets/audio/source/gaf/w01_*.wav
+/assets/audio/source/gaf/global_*.wav

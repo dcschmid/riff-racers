@@ -1,0 +1,2 @@
+name: "music_global_champion"
+embedded_instances { id: "music" data: "components { id: \"m_global_champion\" component: \"/game/content/audio/banks/m_global_champion.sound\" }\n" }

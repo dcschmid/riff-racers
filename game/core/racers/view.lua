@@ -197,6 +197,7 @@ function M.new(fog,entries,human_count)
         local anchors={}
         for j,p in ipairs(kart.wheels) do anchors[j]={p[1]*scale,p[2]*scale,p[3]*scale} end
         state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=(kart.front_wheel_radius or kart.wheel_radius or .33)*scale,anchors=anchors,swap=0,compound="dry",kart_scale=scale,wheel_factories={kart.front_wheel_factory or wheel_factory,kart.front_wheel_factory or wheel_factory,wheel_factory,wheel_factory},steering=steering,lever=lever,pedals=pedals,calipers=calipers,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
+            seat={seat[1]*scale,seat[2]*scale-.28,seat[3]*scale},
             motion=driver.animated and driver_motion.new(driver.motion_clips) or nil}; state.spin[i]=0
         if i==1 and review_clip~="" then
             state.entries[i].review_clip=review_clip
@@ -260,6 +261,19 @@ function M.step(state,session,dt)
             visual.compound=rubber
             local c=rubber=="wet" and vmath.vector4(.82,.9,1,1) or rubber=="snow" and vmath.vector4(1.15,1.15,1.2,1) or vmath.vector4(1,1,1,1)
             for _,id in ipairs(visual.wheels) do go.set(model(id),"tint",c) end
+        end
+        local intro=session.intro
+        local rev=intro and not intro.finished and intro.rev or 0
+        if require("game.core.preferences.runtime").get("accessibility.reduced_motion") then rev=0 end
+        local shake=rev*math.sin((intro and intro.t or 0)*(44+i*.7)+i)*.012
+        if rev>0 or visual.rev_shake then
+            visual.rev_shake=rev>0
+            local seat=visual.seat
+            go.set_position(vmath.vector3(seat[1],seat[2]+shake,seat[3]),visual.driver)
+            if visual.shell then go.set_position(vmath.vector3(0,-.28+shake,0),visual.shell) end
+            for j,id in ipairs(visual.wheels) do
+                local a=visual.anchors[j];go.set_position(vmath.vector3(a[1],a[2]-.28+shake*.25,a[3]),id)
+            end
         end
         weight_transfer(visual,k,dt)
         go.set_rotation(vmath.quat_rotation_z(-(k.roll or 0)*.35),visual.driver)

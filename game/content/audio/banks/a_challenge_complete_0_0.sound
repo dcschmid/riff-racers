@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/ui/challenge_complete.wav"
+sound: "/assets/audio/processed/ui/challenge_complete.ogg"
 looping: 0
 group: "ui"
 gain: 1

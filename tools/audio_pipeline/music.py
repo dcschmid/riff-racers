@@ -18,6 +18,18 @@ def project_original(pack):
         '..' not in path.parts and path.suffix.lower() == '.wav')
 
 
+def project_generated(pack):
+    """Narrow project-output exception; never grants a license to external samples."""
+    path = Path(pack.get('source', ''))
+    return (pack.get('origin') == 'project_generated' and
+        pack.get('license') == 'LicenseRef-Project-Generated' and
+        pack.get('generator') in ('ACE-Step-1.5', 'sa3-small-sfx') and
+        path.as_posix().startswith('assets/audio/source/gaf/') and
+        '..' not in path.parts and path.suffix == '.wav' and
+        pack.get('provenance') == 'docs/audio-production/prepared.json' and
+        isinstance(pack.get('seed'), int) and bool(pack.get('prompt')))
+
+
 def required_cues(config):
     result=set()
     for track in config['tracks'].values(): result.update(track.get(k) for k in ('continuous','main'))
@@ -33,7 +45,7 @@ def check(root, runtime=True):
     for key, master in config['masters'].items():
         pack = sources.get(master.get('source'), {})
         source = root/master.get('source','')
-        if not project_original(pack) or pack.get('sha256') != master.get('sha256'):
+        if not (project_original(pack) or project_generated(pack) and pack.get("generator")=="ACE-Step-1.5") or pack.get('sha256') != master.get('sha256'):
             errors.append('unregistered project music: '+key)
         # The masters are git-ignored (large WAVs), so a fresh clone has none: an absent master is fine because the processed OGGs
         # and their manifest are what ships. A master that is present must still match its registered checksum.
@@ -108,9 +120,19 @@ def process(root):
     errors = check(root, runtime=False)
     if errors: raise ValueError('; '.join(errors))
     config = load(root); manifest = {}
+    previous = json.loads((root/MANIFEST).read_text()) if (root/MANIFEST).exists() else {}
+    from .music_dsp import digest
     for cue in config['cues'].values():
         if cue.get('alias'): continue
-        manifest[cue['asset'].lstrip('/')] = render(root, config['masters'][cue['master']], cue, config['encoding'])
+        relative=cue['asset'].lstrip('/'); master=config['masters'][cue['master']]
+        expected=hashlib.sha256(json.dumps(dict(cue=cue,master=master,encoding=config['encoding']),sort_keys=True).encode()).hexdigest()
+        old=previous.get(relative,{})
+        if (old.get('recipe_sha256')==expected and
+            old.get('processor_sha256')==digest(Path(__file__).with_name('music_dsp.py')) and
+            (root/relative).is_file() and digest(root/relative)==old.get('sha256')):
+            manifest[relative]=old
+        else:
+            manifest[relative] = render(root, master, cue, config['encoding'])
     (root/MANIFEST).parent.mkdir(parents=True,exist_ok=True)
     (root/MANIFEST).write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest

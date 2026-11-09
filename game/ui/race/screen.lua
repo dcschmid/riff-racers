@@ -18,12 +18,7 @@ function M.enter(self)
         if state.error then view.text(self,70,235,"Loading is taking longer than expected.",20,view.muted) end
         view.button(self,70,150,350,"BACK TO TRACK SELECT","track_select")
     elseif current=="RACE_INTRO" then
-        view.background(self,.12)
-        view.box(self,410,155,820,180,{.024,.032,.07,.88})
-        view.text(self,70,196,string.upper(track.name),54)
-        local laps=require("game.core.race.difficulty").get(state.launch.difficulty).lap_count
-        view.text(self,70,128,content.world(track.world_id).config.name.."   /   "..laps.." LAPS",24,view.accent)
-        view.button(self,965,110,245,"SKIP / START","skip_reveal")
+        require("game.ui.race.intro").enter(self,track,content.world(track.world_id).config)
     elseif current=="RACE_FINISH" then
         local session=bridge.current
         if session and session.mode=="coop" then
@@ -43,6 +38,7 @@ function M.enter(self)
 end
 function M.update(self,dt)
     if state.current=="RECONNECT" then return require("game.ui.reconnect").update(self,dt) end
+    if state.current=="RACE_INTRO" then require("game.ui.race.intro").update(self) end
     if self.loading then gui.set_text(self.loading,"LOADING"..string.rep(".",math.floor(self.time*3)%4)) end
 end
 function M.action(self,name,action)

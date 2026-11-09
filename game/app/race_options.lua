@@ -55,11 +55,11 @@ local function weather_options(probe)
     return options
 end
 -- The opening cinematic decision (Settings > Gameplay > Race Intro): "show" runs the presenter,
--- "skip" is the legacy grid card (never marked seen), nil is no opening at all (co-op, probes).
+-- "skip" goes straight to countdown (never marked seen), nil is used by isolated probes.
 -- First Time per Track: shown until one ends on its own; a skipped or interrupted opening never counts.
 function M.intro_mode()
     local launch=state.launch or {}
-    if launch.mode=="coop" or not state.settings then return nil end
+    if not state.settings then return nil end
     local mode=require("game.core.preferences.schema").get(state.settings,"gameplay.race_intro")
     if mode=="ALWAYS SKIP" then return "skip" end
     local seen=state.settings.seen_intros

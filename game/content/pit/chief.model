@@ -1,0 +1,6 @@
+mesh: "/assets/processed/pit/pit-chief.glb"
+skeleton: "/assets/processed/pit/pit-chief.glb"
+animations: "/assets/processed/pit/pit-chief.glb"
+default_animation: "chief_ready"
+create_go_bones: false
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }

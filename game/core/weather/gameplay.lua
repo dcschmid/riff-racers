@@ -97,7 +97,9 @@ end
 -- A dry road leaves the kart untouched, so dry handling stays exactly what it was.
 function M.apply(k,g)
     if g.dry then
-        if k.slide_scale then k.slide_scale,k.exit_scale,k.exit_time_scale,k.brake_scale,k.traction_scale,k.drift_steer_scale=nil,nil,nil,nil,nil,nil end
+        -- Every slot is cleared every tick: the tyre set (pit/tyres.lua) multiplies traction and speed after this call, so a slot that was
+        -- only cleared "when the weather had set it" would accumulate the tyre's factor tick after tick.
+        k.slide_scale,k.exit_scale,k.exit_time_scale,k.brake_scale,k.traction_scale,k.drift_steer_scale=nil,nil,nil,nil,nil,nil
         k.lat_limit,k.speed_scale=nil,nil
         return
     end

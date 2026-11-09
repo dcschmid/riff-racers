@@ -112,10 +112,22 @@ function M.handle(self,id,action,flow,dispatch)
         end
         return true
     end
+    if state.current=="RACE_INTRO" then
+        devices.clear()
+        navigation.observe(self.nav,id,action)
+        if fresh and confirm[id] then flow.command(self,"skip_reveal")
+        elseif fresh and back[id] then flow.command(self,"skip_reveal") end
+        return true
+    end
     if state.current=="RACE" then
         navigation.observe(self.nav,id,action)
         if self.boot=="race" then return false end
         if not slot then return true end
+        if bridge.current and bridge.current.race.phase=="countdown" then
+            devices.clear()
+            -- Repeated Skip presses cannot open Pause or queue gameplay actions.
+            if confirm[id] then return true end
+        end
         if action.pressed then
             if pause[id] then self.pause_owner=device.id;flow.pause(self)
             elseif id==hash("restart") then flow.command(self,"retry")

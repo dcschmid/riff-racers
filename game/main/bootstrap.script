@@ -30,6 +30,7 @@ local review=require "game.main.review"
 local race_audio=require "game.core.audio.session"
 local devices=require "game.core.input.devices"
 local cameras=require "game.main.cameras"
+local start_fx=require "game.core.racers.start_fx"
 local function restart(self)
     local previous=bridge.current
     if previous and previous.rewind_player then require("game.main.rewind").stop(self,previous) end
@@ -37,6 +38,7 @@ local function restart(self)
     bridge.presentation=nil
     local debug=bridge.current and bridge.current.debug
     race_audio.stop()
+    if self.start_fx then start_fx.reset(self.start_fx) end
     bridge.current=runtime.new(world,track,bullet.environment(track),self.race_options)
     bridge.current.mureka=shell.selected() and shell.selected().mureka
     bridge.current.debug=debug or require("game.core.build_info").dev_config("racing.debug","0")=="1"      -- racing.debug=1: the F1 overlay from the start (screenshots, probes)
@@ -104,14 +106,16 @@ function init(self)
     self.cut_spec=require("game.core.build_info").dev_config("racing.cut_probe","")
     self.pit_spec=require("game.core.build_info").dev_config("racing.pit_probe","")
     self.col_spec=require("game.core.build_info").dev_config("racing.collision_probe","")
-    self.probe=input_probe.new()
     self.rewind_service_probe=require("game.core.build_info").dev_config("racing.rewind_service_probe","0")=="1"
-    local full_grid=require("game.core.build_info").dev_config("racing.rewind_probe","0")=="1"
+    self.probe=input_probe.new()
+    local full_grid=require("game.core.build_info").dev_config("racing.rewind_probe","0")=="1" or (require("game.core.build_info").dev_config("racing.music_full_grid","0")=="1" and require("game.core.build_info").dev_config("racing.music_probe","0")=="1")
     self.race_options=require("game.app.race_options").runtime(not full_grid and (self.smoke or self.input_test or self.polish_test or self.lap_profile~="" or self.cut_spec~="" or self.pit_spec~="" or self.col_spec~=""))
+    if self.direct_input or full_grid then self.race_options.intro=nil end
     require("game.main.roster_review").apply(self.race_options)
     local count=self.race_options.difficulty and require("game.core.race.difficulty").grid(track,self.race_options.difficulty,self.race_options.mode) or #require("game.content.racers").entries
     self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),self.race_options.mode=="coop" and 2 or 1)
     self.objects=self.racer_view.objects
+    self.start_fx=start_fx.new(self.racer_view)
     self.effects=effects.new()
     -- Precipitation emitters: only the track's own always-on weather (environment.weather) of a race without the weather system (probes, menus).
     -- With the weather system on, rain and snow are GPU volumes drawn by the render script's weather pass (game/render/weather_fx.lua).
@@ -144,7 +148,7 @@ function fixed_update(self,dt)
     local capture_drive=self.qa and self.qa.status=="PASSED"
         and require("game.core.build_info").dev_config("racing.cap_continue","0")=="1"
         and (not self.qa.pilot or session.karts[1].pit.s>=session.track.pitlane.path_length-1)
-    if not self.reveal then runtime.step(session,controls,dt,self.autoplay or capture_drive,not self.direct_input and not self.lap and not (self.qa and self.qa.pilot) and devices.read() or nil) end
+    if not self.reveal or session.intro then runtime.step(session,controls,dt,self.autoplay or capture_drive,not self.direct_input and not self.lap and not (self.qa and self.qa.pilot) and devices.read() or nil) end
     if self.polish then polish_probe.check(self.polish,session) end
     if self.lap then lap_probe.check(self.lap,session) end
     if self.cut then cut_probe.check(self.cut,session,dt) end
@@ -161,6 +165,7 @@ function fixed_update(self,dt)
     if self.foundation then require("game.main.foundation_probe").check(self.foundation,session,dt) end
     if self.benchmark then require("game.main.human_benchmark").check(self.benchmark,session,dt) end
     if self.automation then require("game.main.automation").check(self.automation,session,dt) end
+    shell.step(self,session)
     race_audio.step(self.audio,session,dt)
     if self.audio_probe then require("game.main.audio_probe").step(self.audio_probe,session,dt,self.audio) end
     if session.race.phase=="racing" and not self.music_started and require("game.core.build_info").dev_config("racing.test_music","0")=="1" then
@@ -180,10 +185,14 @@ function update(self,dt)
         require("game.main.rewind").step(self,session,dt)
         return
     end
+    require("game.main.intro_probe").frame(session)
+    start_fx.step(self.start_fx,session)
     life.step(self.life,session,dt)
     if not session.race.paused then
           cameras.step(self,session,dt)
-        if self.reveal then shell.camera(self) else showcase.step(self.showcase,session.karts[1],session.track) end
+        if self.reveal then
+            if not session.intro then shell.camera(self) end
+        else showcase.step(self.showcase,session.karts[1],session.track) end
         presentation.step(session)
         effects.step(self.effects,session,dt)
         if self.marks then weather_marks.step(self.marks,session,weather_fx.shared and weather_fx.shared.time or 0) end

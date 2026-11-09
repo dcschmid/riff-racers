@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/ui/back.wav"
+sound: "/assets/audio/processed/ui/back.ogg"
 looping: 0
 group: "ui"
 gain: 1

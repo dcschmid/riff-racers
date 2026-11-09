@@ -118,6 +118,7 @@ drive(three,1,97,100.4,0.5);drive(three,2,107,110.4,0.5)
 idle(three,3,8)
 drive(three,3,97,221,15)
 check(three.karts[3].pit.state=="RACING","a queued racer that never gets a bay leaves with the lane")
+check(three.ai[3].pit_done==nil and three.ai[3].retry_at,"an unserved visit is not a stop: no stint reset, a pause before it asks again")
 drive(three,1,101,221,15);drive(three,2,111,221,15)
 check(three.karts[1].pit.state=="RACING" and three.karts[2].pit.state=="RACING","both services finish and release")
 -- no double booking, ever
@@ -208,16 +209,116 @@ local function advising(laps,lap,wet,snow,compound,condition)
     return advisor.advise(s,1,{tyres={condition=condition or 1,compound=compound or "dry"}})
 end
 check(advising(7,2)==nil,"fresh rubber on the road it likes says nothing")
-check(advising(7,6,nil,nil,"dry",.27)==nil,"one lap to run on 27%: the driver runs it out (the brief's example)")
-local word=advising(7,2,nil,nil,"dry",.27)
+local word=advising(7,6,nil,nil,"dry",.27)
+check(word and word.text=="STAY OUT - FINAL LAP" and word.status=="PLAN","one lap to run on 27%: the assistant says run it out, it does not call a stop")
+check(advising(7,6,nil,nil,"dry",.9)==nil,"fresh rubber on the last lap says nothing")
+word=advising(7,2,nil,nil,"dry",.27)
 check(word and word.status=="NOW" and word.text=="PIT RECOMMENDED","the red band asks, the fingers decide")
 word=advising(7,2,nil,nil,"dry",.40)
 check(word and word.status=="PLAN","the yellow band plans the window")
 word=advising(7,2,.8)
-check(word and word.text=="WET TYRES RECOMMENDED","a wet road on dry rubber calls the compound")
+check(word and word.text=="RAIN TYRES RECOMMENDED","a wet road on SPEED rubber calls RAIN")
 word=advising(7,2,.8,.9)
-check(word and word.text=="SNOW TYRES RECOMMENDED","snow calls snow rubber")
+check(word and word.text=="FROST TYRES RECOMMENDED","snow calls FROST")
 check(advising(7,2,.8,nil,"wet")==nil,"rubber fitted to the road stays quiet")
 check(advising(7,5,.8)==nil,"one lap from the flag: no compound call to answer")
+
+-- The crew chief's check: the let-go waits for a clear lane, never longer than the data allows, and a lone racer loses only the check.
+do
+    local c=session(lane(),2)
+    local a=c.karts[1]
+    a.pit=manager.new();a.pit.state="PIT_SERVICING";a.pit.s=100;a.pit.bay=1;a.pit.duration=2;a.pit.due=0;a.pit.service=1
+    c.karts[2].pit={state="PIT_APPROACH",s=92};c.karts[2].speed=9
+    check(not manager.release_clear(c,1,a.pit),"a racer rolling in right behind the bay makes the release unsafe")
+    c.karts[2].pit.s=60
+    check(manager.release_clear(c,1,a.pit),"a racer far behind is no reason to wait")
+    c.karts[2].pit.s=92;c.karts[2].speed=0
+    check(manager.release_clear(c,1,a.pit),"a stopped racer is not rolling through")
+    c.karts[2].pit.state="PIT_WAITING";c.karts[2].speed=5
+    check(manager.release_clear(c,1,a.pit),"a queued racer does not block the bay")
+    -- a lane that stays busy holds the racer for exactly the maximum, then it goes
+    c.karts[2].pit.state="PIT_APPROACH";c.karts[2].speed=9;c.clock.time=1
+    manager.request(c,1,a)
+    a.pit.state="PIT_SERVICING";a.pit.fitted=true;a.pit.due=c.clock.time
+    local held,waited=false,0
+    for _=1,60*8 do
+        c.karts[2].pit.s=92
+        manager.step(c,1,a,1/60);c.clock.time=c.clock.time+1/60
+        if a.pit.state=="PIT_SERVICING" then held=held or a.pit.held;waited=waited+1/60 else break end
+    end
+    check(held and a.pit.state=="PIT_RELEASE","a busy lane holds the racer, then the chief lets it go")
+    check(waited<=P.release_check+P.release_hold_max+.1,"the hold is bounded by the data: "..waited)
+    local lone=session(lane(),1)
+    local b=lone.karts[1];manager.request(lone,1,b)
+    b.pit=manager.new();b.pit.state="PIT_SERVICING";b.pit.s=100;b.pit.bay=1;b.pit.duration=2;b.pit.due=lone.clock.time;b.pit.service=1;b.pit.fitted=true
+    local alone=0
+    for _=1,60*3 do manager.step(lone,1,b,1/60);lone.clock.time=lone.clock.time+1/60;if b.pit.state=="PIT_SERVICING" then alone=alone+1/60 else break end end
+    check(alone<=P.release_check+.05,"alone in the lane the chief only looks: "..alone)
+end
+
+-- A queue behind bays that are being served moves: the third racer waits longer than hold_time and then gets the freed bay.
+do
+    local q=session(lane(),3)
+    for i=1,3 do manager.request(q,i,q.karts[i]) end
+    for i=1,3 do drive(q,i,-9,96,15) end
+    drive(q,1,97,100.4,0.5);drive(q,2,107,110.4,0.5)
+    check(q.karts[3].pit.state=="PIT_WAITING","both bays are held")
+    local waited=0
+    for _=1,60*12 do
+        for i=1,3 do manager.step(q,i,q.karts[i],1/60) end
+        q.clock.time=q.clock.time+1/60
+        if q.karts[3].pit.state=="PIT_WAITING" then waited=waited+1/60 end
+    end
+    check(q.karts[3].pit.state~="RACING" and q.pit.busy[1]==3,"the queue moved: the third racer was handed the freed bay instead of being sent back")
+    check(waited>0 and waited<P.queue_wait_max,"it waited for the services, not for ever: "..waited)
+end
+
+-- A racer that cannot reach its bay in time drives out unserved instead of standing in the lane for ever.
+do
+    local ap=session(lane(),1)
+    manager.request(ap,1,ap.karts[1])
+    drive(ap,1,-9,96,15)
+    check(ap.karts[1].pit.state=="PIT_APPROACH","the racer approaches its bay")
+    ap.karts[1].x=96;ap.karts[1].speed=15                     -- it never gets there (blocked on the apron)
+    local seconds=0
+    while ap.karts[1].pit.state=="PIT_APPROACH" and seconds<60 do manager.step(ap,1,ap.karts[1],1/60);ap.clock.time=ap.clock.time+1/60;seconds=seconds+1/60 end
+    check(ap.karts[1].pit.state=="PIT_RELEASE" and seconds<=P.approach_timeout+.1 and not ap.karts[1].pit.fitted,"the approach ends at approach_timeout without a service: "..seconds)
+end
+
+-- A human picks the next set inside the lane with the same button: one press = the next compound the track offers; the service fits it.
+do
+    local h=session(lane(),1)
+    h.participants[1]={type="human"}
+    manager.request(h,1,h.karts[1])
+    manager.request(h,1,h.karts[1])
+    check(h.karts[1].pit.state=="RACING","before the lane the second press still cancels")
+    manager.request(h,1,h.karts[1])
+    drive(h,1,-9,36,15)
+    check(h.karts[1].pit.state=="PIT_SPEED_LIMITED" or h.karts[1].pit.state=="PIT_APPROACH","the lane has the racer: "..h.karts[1].pit.state)
+    local before=manager.readout(h,h.karts[1],1).pick
+    check(before=="dry","without weather the next set is the road's best fit: "..tostring(before))
+    manager.request(h,1,h.karts[1])
+    check(h.karts[1].pit.state~="RACING" and h.karts[1].pit.state~="PIT_REQUESTED","a press in the lane is not a cancel")
+    local picked=manager.readout(h,h.karts[1],1).pick
+    check(picked~=before,"one press picks the next compound: "..tostring(before).." -> "..tostring(picked))
+    drive(h,1,37,96,15);drive(h,1,97,100.4,0.5)
+    idle(h,1,8)
+    check(h.karts[1].tyres.compound==picked,"the service fits the compound the human chose")
+    local ai=session(lane(),1)
+    manager.request(ai,1,ai.karts[1]);drive(ai,1,-9,36,15)
+    manager.request(ai,1,ai.karts[1])
+    check(ai.karts[1].pit.pick==nil and manager.readout(ai,ai.karts[1],1).pick==nil,"an AI driver has no next-set button")
+end
+
+-- The crew chief's clip follows the service state (pure mapping used by racers/pit_service.lua).
+do
+    local motion=require "game.core.racers.service_motion"
+    local function clip(state,t,held) local c,m=motion.chief_clip(state,t,held);return c.."/"..m end
+    check(clip("PIT_APPROACH",0)=="chief_ready/loop","the chief stands ready while the kart arrives")
+    check(clip("PIT_SERVICING",.4)=="chief_ready/loop","and watches the work")
+    check(clip("PIT_SERVICING",.95)=="chief_check/loop","after the step-back the chief checks the lane")
+    check(clip("PIT_SERVICING",.3,true)=="chief_check/loop","a held release keeps the chief checking")
+    check(clip("PIT_RELEASE",1)=="chief_release/once","the release signal plays once")
+end
 
 print("PITSTOP PASS: "..count.." assertions")

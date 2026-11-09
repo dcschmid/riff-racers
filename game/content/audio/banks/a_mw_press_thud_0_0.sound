@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/worlds/metal_world_1/press_thud.wav"
+sound: "/assets/audio/processed/worlds/metal_world_1/press_thud.ogg"
 looping: 0
 group: "ambience"
 gain: 1

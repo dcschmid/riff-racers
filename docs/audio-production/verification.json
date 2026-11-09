@@ -1,0 +1,266 @@
+{
+  "updated_utc": "2026-11-08T22:53:27.879321+00:00",
+  "completion": "Technical delivery complete; human musical listening approval remains pending",
+  "sound_stream_enabled": 0,
+  "new_ogg_count": 17,
+  "new_ogg_bytes": 28664108,
+  "legacy_ogg_derivatives": 72,
+  "legacy_ogg_bytes": 855813,
+  "captures": [
+    {
+      "evidence": "build/audio-production/director-cache-fixed/music-menu-music2.json",
+      "metrics": {
+        "mode": "music-menu",
+        "difficulty": "headliner",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "9e1c31815771e6157b694fa78900944fea386dd75b3aab5dcb479e7ecbea90b1",
+        "timestamp_clock": "wall",
+        "seconds": 154.55201814058958,
+        "peak_db": -9.311464301716718,
+        "rms_db": -29.72534454177996,
+        "clipped_samples": 0,
+        "max_rss_kib": 336276
+      }
+    },
+    {
+      "evidence": "build/audio-production/ogg-menu/music-menu-music2.json",
+      "metrics": {
+        "mode": "music-menu",
+        "difficulty": "headliner",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "d192b47b9e418241f0a3c2466ca4fb6f64a90b638e930109c7d0350575877e4c",
+        "timestamp_clock": "wall",
+        "seconds": 42.72471655328798,
+        "peak_db": -9.311464301716718,
+        "rms_db": -29.83320989541859,
+        "clipped_samples": 0,
+        "max_rss_kib": 246300
+      }
+    },
+    {
+      "evidence": "build/audio-production/fixture-iron/fixture-legendary_set-music2.json",
+      "metrics": {
+        "mode": "fixture",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "66e0e05232e38f7b4f92708603a646d5b2efcda3b7a8308bc8de8f677bfe496f",
+        "timestamp_clock": "simulation",
+        "seconds": 39.00952380952381,
+        "peak_db": -7.3678452786271595,
+        "rms_db": -24.86253743802406,
+        "clipped_samples": 0,
+        "max_rss_kib": 1086440
+      }
+    },
+    {
+      "evidence": "build/audio-production/endurance-final/frostfire_run/music-expert-11laps-music2.json",
+      "metrics": {
+        "mode": "music",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "expert",
+        "laps": 11,
+        "archive_sha256": "36b7df88a152ba442f6eb433363152c74f12f67da45c39496d6f76c6a45b640e",
+        "timestamp_clock": "wall",
+        "seconds": 1028.7368707482992,
+        "peak_db": -7.907396016605296,
+        "rms_db": -24.1094712394767,
+        "clipped_samples": 0,
+        "max_rss_kib": 827604
+      }
+    },
+    {
+      "evidence": "build/audio-production/fixture-cathedral_of_ash/cathedral_of_ash/fixture-legendary_set-music2.json",
+      "metrics": {
+        "mode": "fixture",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "66e0e05232e38f7b4f92708603a646d5b2efcda3b7a8308bc8de8f677bfe496f",
+        "timestamp_clock": "simulation",
+        "seconds": 38.26648526077098,
+        "peak_db": -11.978866956891245,
+        "rms_db": -27.840526917729093,
+        "clipped_samples": 0,
+        "max_rss_kib": 737484
+      }
+    },
+    {
+      "evidence": "build/audio-production/fixture-frostfire_run/frostfire_run/fixture-legendary_set-music2.json",
+      "metrics": {
+        "mode": "fixture",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "66e0e05232e38f7b4f92708603a646d5b2efcda3b7a8308bc8de8f677bfe496f",
+        "timestamp_clock": "simulation",
+        "seconds": 38.26648526077098,
+        "peak_db": -9.032577572320127,
+        "rms_db": -24.97452304753005,
+        "clipped_samples": 0,
+        "max_rss_kib": 821448
+      }
+    },
+    {
+      "evidence": "build/audio-production/fixture-machine_reign/machine_reign/fixture-legendary_set-music2.json",
+      "metrics": {
+        "mode": "fixture",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "66e0e05232e38f7b4f92708603a646d5b2efcda3b7a8308bc8de8f677bfe496f",
+        "timestamp_clock": "simulation",
+        "seconds": 39.381043083900224,
+        "peak_db": -9.811899733094002,
+        "rms_db": -26.426645549652182,
+        "clipped_samples": 0,
+        "max_rss_kib": 820052
+      }
+    },
+    {
+      "evidence": "build/audio-production/fixture-razorline_riot/razorline_riot/fixture-legendary_set-music2.json",
+      "metrics": {
+        "mode": "fixture",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "normal",
+        "laps": 3,
+        "archive_sha256": "66e0e05232e38f7b4f92708603a646d5b2efcda3b7a8308bc8de8f677bfe496f",
+        "timestamp_clock": "simulation",
+        "seconds": 40.12408163265306,
+        "peak_db": -7.872551164150661,
+        "rms_db": -26.9399965644129,
+        "clipped_samples": 0,
+        "max_rss_kib": 1476048
+      }
+    },
+    {
+      "evidence": "build/audio-production/full-grid/frostfire_run/music-expert-11laps-music2.json",
+      "metrics": {
+        "full_grid": true,
+        "mode": "music",
+        "difficulty": "legendary_set",
+        "test_music": "2",
+        "pace": "expert",
+        "laps": 11,
+        "fixture_only": false,
+        "archive_sha256": "44059fcd77a27dcef4fddb67d28f5279ee63c23f69b80dd817cdea1a10adb9e2",
+        "timestamp_clock": "wall",
+        "seconds": 1042.1115646258504,
+        "peak_db": -7.779227285186866,
+        "rms_db": -24.11126895411972,
+        "clipped_samples": 0,
+        "max_rss_kib": 807276
+      },
+      "observed": {
+        "active_grid": 12,
+        "completed_laps": 11,
+        "music_wraps": 6,
+        "recoveries": 0,
+        "result_transition": true,
+        "music_banks_max": 2,
+        "final_music_voices": 1,
+        "music_update_mean_ms": 0.0395,
+        "music_update_max_ms": 5.3029
+      }
+    }
+  ],
+  "checks": {
+    "build": {
+      "log": "build/audio-production-final-build.log",
+      "sha256": "c5d5f9a44dec8cda11ce0e72aa1b5429ce428cc46590f76ef4be2979dd6c28cc",
+      "status": "passed"
+    },
+    "smoke": {
+      "log": "build/audio-production-smoke-native.log",
+      "sha256": "60db335aef12c6c128ef0f2c6b9c58ae3935e95f4f2d01dc455cf0f5b38d52a3",
+      "status": "passed"
+    },
+    "input": {
+      "log": "build/audio-production-input-native.log",
+      "sha256": "5f1b638257039a8ffc6d579b08c83795b2d4a8b6297edcdb032c15a6b1f0b4bf",
+      "status": "passed"
+    },
+    "championship_ui": {
+      "log": "build/audio-production-championship-ui.log",
+      "sha256": "33aa61224441c9551a486a4504d62536dad110c164767e226b30be21d112ad41",
+      "status": "passed"
+    },
+    "settings": {
+      "log": "build/audio-production-settings-final.log",
+      "sha256": "84786ce5582c85c99e1364718f7b5176409d0587b38231c16d45a05cf639a495",
+      "status": "passed"
+    },
+    "director": {
+      "log": "build/audio-production-director-final-native.log",
+      "sha256": "d555f188238ef90e2e05e89f85399d41efd7cc3ad1586624aa24172f55cb9a14",
+      "status": "passed"
+    },
+    "pit": {
+      "log": "build/audio-production-pit-native.log",
+      "sha256": "744a8eaa86e802cf8140183cc00bf065ffcc907479b8349a5d17dd028baf823a",
+      "status": "passed"
+    },
+    "audio_check": {
+      "log": "build/audio-production-audio-final-check.log",
+      "sha256": "a6eda477440690f255f713439915c762e868848c33245e2068354199d9365a7f",
+      "status": "passed"
+    },
+    "security": {
+      "log": "build/audio-production-security-final.json",
+      "sha256": "892040abe3805d9755d1a6c3e72d8d08921a291ccd1379ff0f68df41da527d6c",
+      "status": "passed"
+    },
+    "generation_resume": {
+      "log": "build/audio-production-final-resume.log",
+      "verified_takes": 27,
+      "status": "passed"
+    },
+    "full_validation": {
+      "log": "build/audio-production-validate-engine.log",
+      "sha256": "a958eb4a5ad39dc3926d21cc30c19e5039b2277f1289ed997f773ef580396e7d",
+      "status": "passed",
+      "command": "RIFF_QA_LUA='luajit -joff' ./tools/validate",
+      "lua_files": 424,
+      "python_tests": 282,
+      "python_seconds": 207.535
+    },
+    "earlier_reference_validation": {
+      "log": "build/audio-production-validate.log",
+      "status": "passed",
+      "python_tests": 279
+    },
+    "stopped_reference_rerun": {
+      "note": "build/audio-production/reference-validation-stop.txt",
+      "status": "superseded operator stop, not a pass"
+    }
+  },
+  "pending": [],
+  "human_listening": "pending for every generated take and converted existing sound",
+  "scope_limits": [
+    "Director matrix is 25 short track/difficulty lifecycle tests, not 25 full races",
+    "Weather fixtures inject events, do not complete races",
+    "Isolated endurance parks opponents; full-field endurance is separate",
+    "Steam Deck not executed",
+    "Streaming-enabled captures refer to frozen earlier snapshots; final project uses 0",
+    "Whole-process RSS is not isolated audio memory"
+  ],
+  "final_build": {
+    "project": "build/default/game.projectc",
+    "archive": "build/default/game.arcd",
+    "archive_sha256": "b92d7ab7e0a10a3e7753cd7cc23cb2b2f736c30e639d7f5d56af2105aa822e49",
+    "archive_bytes": 187743408,
+    "wavc_references": 0,
+    "stream_enabled": 0,
+    "unique_ogg_resources": 102
+  }
+}

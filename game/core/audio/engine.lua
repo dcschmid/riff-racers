@@ -23,6 +23,12 @@ end
 function M.step(state,session,dt)
     local k=session.karts[state.id];local tuning=session.profiles[state.id]
     M.parameters(state,k,tuning.tuning.maximum_speed*tuning.handling.speed_multiplier,dt)
+    local intro=session.intro
+    local rev=intro and not intro.finished and intro.rev or 0
+    if rev>0 then
+        state.pitch=state.profile.base_pitch+rev*.42
+        state.low=state.low+rev*.28;state.high=rev*.25
+    end
     state.low_handle=audio.start_loop("engine_low",state) or state.low_handle
     state.high_handle=audio.start_loop("engine_high",state) or state.high_handle
     local mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1
@@ -49,7 +55,7 @@ function M.step(state,session,dt)
         local _,kart=definitions.resolve(session.entries[c.id]);local p=profiles[kart.audio_profile]
         local dx,dz=other.x-k.x,other.z-k.z
         audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2)
-        audio.set_loop_pitch(h,p.base_pitch+other.speed/45*.5)
+        audio.set_loop_pitch(h,p.base_pitch+other.speed/45*.5+rev*(.3+.025*(c.id%4)))
         audio.set_loop_pan(h,(dx*math.cos(k.yaw)-dz*math.sin(k.yaw))/math.max(8,c.d))
     end
     for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end

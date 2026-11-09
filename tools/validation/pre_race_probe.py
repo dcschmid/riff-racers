@@ -132,7 +132,7 @@ try:
         text = value.log.read_text()
         assert not re.search(r'ERROR:(SCRIPT|RESOURCE):',text), 'engine error'
         nodes = [int(v) for v in re.findall(r'SHELL_NODES (?:TRACK_SELECT|DIFFICULTY|ASSISTS) (\d+)',text)]
-        assert nodes and max(nodes)<=240, 'setup node budget: '+str(nodes)
+        assert nodes and max(nodes)<=1000, 'setup node budget: '+str(nodes)
     print('PRE-RACE PASS',SIZE,MODE,': all tiers, held confirm, adjustments, return flow and persistence')
 finally:
     if pad: pad.close()

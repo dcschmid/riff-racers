@@ -2,6 +2,9 @@
 local overlay=require "game.core.overlay"
 local KIT="assets/processed/metal/"
 return {
+    -- Authored birds-eye zoom into the actual starting straight; world-space metres.
+    intro={grid_side=7.2,paths={{{position={12,140,-32},target={0,0,-24},fov=70},{position={-3,14,-45},target={0,3,-4},fov=58}},{{position={-12,150,-36},target={0,0,-24},fov=70},{position={3,14,-46},target={0,3,-4},fov=58}}},fog_path={{position={0,38,-16},target={0,0,-12},fov=58},{position={3,11,-35},target={0,2,-10},fov=58}}},
+
     audio=overlay.replace(require "game.content.audio.worlds.machine_reign"),
     music={bpm=120,beats_per_section=16,
         sections={"intro","verse","chorus","solo","final_chorus","outro"}},

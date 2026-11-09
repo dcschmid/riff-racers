@@ -1,0 +1,35 @@
+ M docs/architecture.md
+ M game/app/controller.script
+ M game/app/flow.lua
+ M game/app/input_router.lua
+ M game/app/race_options.lua
+ M game/app/settings_probe.lua
+ M game/core/audio/engine.lua
+ M game/core/audio/music.lua
+ M game/core/audio/session.lua
+ M game/core/race/intro.lua
+ M game/core/race/manager.lua
+ M game/core/racers/view.lua
+ M game/main/bootstrap.script
+ M game/main/cameras.lua
+ M game/main/runtime.lua
+ M game/main/shell.lua
+ M game/ui/race/screen.lua
+ M game/worlds/metal/cathedral_of_ash/overlay.lua
+ M game/worlds/metal/frostfire_run/overlay.lua
+ M game/worlds/metal/iron_chorus_overlay.lua
+ M game/worlds/metal/machine_reign/overlay.lua
+ M game/worlds/metal/razorline_riot/overlay.lua
+ M tools/validation/validate.py
+?? " audio-handoff/"
+?? docs/audio-production/
+?? docs/race-intro.md
+?? game/core/racers/start_fx.lua
+?? game/main/intro_probe.lua
+?? game/ui/race/intro.lua
+?? tests/race_intro.lua
+?? tools/validation/intro_geometry.py
+?? tools/validation/intro_lifecycle_probe.py
+?? tools/validation/intro_paths.lua
+?? tools/validation/intro_preferences_probe.py
+?? tools/validation/intro_probe.py

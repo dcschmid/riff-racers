@@ -20,24 +20,24 @@ local SPECS={
     {group="BR",mod=require "game.ui.hud.w_pit"},
     {group="TC",mod=require "game.ui.hud.w_callouts"},
     {group="BC",mod=require "game.ui.hud.w_guidance"},
+    {group="MM",mod=require "game.ui.hud.w_map"},
+    {group="GP",mod=require "game.ui.hud.w_tyres"},
     {group="C",mod=require "game.ui.hud.w_start"},
     {group="C",mod=require "game.ui.hud.w_finish"},
 }
-local INTRO={TL={1,-24},TR={2,24},BL={3,-24},BR={4,24}}
+local INTRO={TL={1,-24},TR={2,24},BL={3,-24},BR={4,24},MM={3,-24}}
 local SCRIMS={"TL","TR","BL","BR"}
-local SCRIM_PADS={8}
+local POOL_PAD=46            -- how far the soft shadow reaches past the content of a corner: it fades out inside this margin
 function M.new()
     local scene=ui.scene()
     local h={scene=scene,model=model.new(),groups={},widgets={},scrims={},rev=-1,on=false,resume=false,stepped=false}
     for _,name in ipairs(layout.GROUPS) do h.groups[name]=ui.group(scene,nil,0,0) end
-    if tokens.scrim_alpha>0 then   -- navy backing for contrast over bright skies; built first so it sits under the widgets
+    if tokens.pool_alpha>0 then   -- a soft pool of shadow (no plate, no hard edge) for contrast over bright skies; built first so it sits under the widgets
         for _,name in ipairs(SCRIMS) do
-            for i,pad in ipairs(SCRIM_PADS) do
-                local cx,cy,w,hh=layout.scrim(name,pad)
-                local box=ui.box(scene,h.groups[name],cx,cy,w,hh,{pivot=gui.PIVOT_CENTER})
-                ui.tint(box,tokens.scrim,tokens.scrim_layers[i])
-                h.scrims[#h.scrims+1]={name=name,pad=pad,item=box}
-            end
+            local cx,cy,w,hh=layout.scrim(name,POOL_PAD)
+            local pool=ui.shape(scene,h.groups[name],"soft",cx,cy,w,hh,{pivot=gui.PIVOT_CENTER})
+            ui.tint(pool,tokens.scrim,tokens.pool_alpha)
+            h.scrims[#h.scrims+1]={name=name,pad=POOL_PAD,item=pool}
         end
     end
     for _,spec in ipairs(SPECS) do
@@ -81,9 +81,10 @@ function M.step(h,session,ctx)
     end
     if h.probe then M.mark(h,v) end
     local dim=v.dim
+    local grid=v.tyres and v.tyres.show and 0 or 1        -- the grid's tyre choice replaces the bottom corners until GO
     for name,slot in pairs(INTRO) do
         local k=v.fade[slot[1]]
-        ui.fade(h.groups[name],k*dim,slot[2]*(1-k),0)
+        ui.fade(h.groups[name],k*dim*((name=="BL" or name=="BR") and grid or 1),slot[2]*(1-k),0)
     end
     ui.fade(h.groups.BC,dim,0,0)
     for _,e in ipairs(h.widgets) do e.mod.apply(e.w,v,h.model.clock) end
@@ -94,6 +95,10 @@ function M.mark(h,v)
     local wx=v.weather
     local words=wx.show and (wx.label.."|"..wx.road) or "OFF"
     if words~=h.m_weather then h.m_weather=words;print("HUD_WEATHER "..words) end
+    -- the pit line and its second line as the model produced them (racing.menu_probe=1): what the engine probes check the assistant against
+    local pit=v.pit
+    local pit_words=pit.show and (pit.line.."|"..pit.sub) or "OFF"
+    if pit_words~=h.m_pit then h.m_pit=pit_words;print("HUD_PIT "..pit_words) end
     local second=math.floor(h.model.clock)
     if second~=h.m_second then h.m_second=second;print("HUD_CLOCK "..second) end
     if v.finish.show and not h.m_finish then h.m_finish=true;print("HUD_FINISH") end

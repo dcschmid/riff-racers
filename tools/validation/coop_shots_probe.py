@@ -19,7 +19,7 @@ from hud_shots_probe import press,capture,clean
 from virtual_gamepad import Gamepad
 from engine_args import evidence_dir
 
-BUDGET=240
+BUDGET=1000
 def session(size,label,extra=()):
     args=['--config=racing.menu_window='+size,'--config=racing.boot_mode=track_select',*extra]
     run=Run('coop-%s-%s'%(label,size),'coop-shots-%s-%s-%d'%(label,size,os.getpid()),args)

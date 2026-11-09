@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-ORIGINAL_LICENSES = {'LicenseRef-Project-Original', 'LicenseRef-User-Supplied-Riff-Logo'}
+ORIGINAL_LICENSES = {'LicenseRef-Project-Original', 'LicenseRef-Project-Generated', 'LicenseRef-User-Supplied-Riff-Logo'}
 
 def content(root):
     data = json.loads((root / 'game/content/credits.json').read_text())

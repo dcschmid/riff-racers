@@ -1,5 +1,7 @@
 # Pit stop, tyre wear and race strategy (World 1, all five tracks)
 
+> Extended on 2026-11-09 by the tactical system in [pit-strategy.md](pit-strategy.md): grid tyre choice, local racing-line surface, strategy model, assistant, damage, crew-chief release check, Rewind highlights. The balance table below predates it (wear is now 0.0008 / s and also costs pace).
+
 Gameplay on top of the existing pit lane infrastructure (`game/core/track/pitlane.lua` stayed
 infrastructure: road surface, recovery, the AI line). One machine serves the player and every AI driver
 with one pace and one rule; drivers differ only in what they decide. Data authority:

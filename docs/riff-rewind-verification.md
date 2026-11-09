@@ -5,6 +5,20 @@ implementiert. Architektur und Bedienung stehen in [riff-rewind.md](riff-rewind.
 Die folgenden Angaben unterscheiden reine Vertragstests, analytische Rennen und
 native Engine-Prüfungen. Sie sind keine Steam-Deck-Zertifizierung.
 
+
+## Abgrenzung des Commits
+
+Auf ausdrücklichen Wunsch wird ausschließlich Rewind mit seinen notwendigen
+Integrationspunkten eingecheckt. Die parallelen Boxen-/Reifen-/Wetter-, Intro- und
+Soundtrack-Änderungen bleiben uncommittet. Der separate Prüfcheckout basiert auf
+dem zuvor eingecheckten Spiel. Rewind liest auch dessen Boxenereignisse; der
+zusätzliche Taktikadapter bleibt ohne die optionale Strategie-Konfiguration inaktiv.
+Die Audiobrücke verwendet das bereits lizenzierte Ergebnis-Musikbett für Rewind.
+Neue globale Musikdateien und die umfassende Audio-Konvertierung sind nicht Teil
+dieses Commits. Alle ursprünglichen Nachweise weiter unten beziehen sich auf das
+integrierte Arbeitsverzeichnis; die erneuten Prüfungen des isolierten Commitstands
+sind im folgenden Abschnitt getrennt aufgeführt.
+
 ## Erneute Prüfung des isolierten Commitstands
 
 - Defold-1.14.0-Build und Input-Smoke bestanden.

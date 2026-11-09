@@ -7,6 +7,12 @@ are documented separately. No release has been published by this preparation.
 
 ### Added
 
+- **Tactical pit stop and racing strategy system** ([docs/pit-strategy.md](docs/pit-strategy.md)): a tyre choice panel on the grid (SPEED / RAIN / FROST, uncertain forecast
+  marked as an estimate, the recommendation pre-selected, no extra wait); a local road state with separate numbers for the racing line and the side of the road (dries with traffic,
+  puddles/marks/HUD read the same numbers as the grip); a strategy model for all twelve drivers (wear, damage, believed weather, gaps, measured lane loss, undercut, cover, overcut,
+  track position, weather gamble, temperament, rivalry) on an event-driven clock; an assistant line with an estimated rejoin position; fair tyre damage with visible causes repaired only
+  by a new set; Riff Rewind strategy highlights; and a crew-chief release check in the lane machine. Wear now also costs pace (measured), which is what makes a stop worth considering.
+  New Blender crew characters are **not** part of this change.
 - **UI/UX Rework 2.0: racing-game presentation** ([docs/ui-rework-2-0.md](docs/ui-rework-2-0.md)): the World Championship now opens on a **hub** (world, driver with 3D kart, one-control
   difficulty, the five-race route with your real results, series standing, one big Start/Continue) with an optional **4 x 3 driver select** (instant 3D switch, colour-matched stage light,
   genre/kart/style, A to pick, B to cancel). Drivers without a rig (Luca, Leo, Sage, Valen, Imani) are shown from their approved concept art instead of `3D PENDING`. Every solo race now ends on a

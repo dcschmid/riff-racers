@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/landing/landing_medium.wav"
+sound: "/assets/audio/processed/kart/landing/landing_medium.ogg"
 looping: 0
 group: "sfx"
 gain: 1

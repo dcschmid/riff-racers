@@ -9,7 +9,8 @@ sys.path.insert(0,str(ROOT/'tools/validation'))
 import engine_args
 archive=Path(engine_args.project_file()).with_suffix('.arcd')
 archive_sha=hashlib.sha256(archive.read_bytes()).hexdigest() if archive.exists() else None
-OUTPUT=ROOT/'build/audio-evidence'
+OUTPUT=Path(os.environ.get('RIFF_AUDIO_EVIDENCE',str(ROOT/'build/audio-evidence')))
+if not OUTPUT.resolve().is_relative_to((ROOT/'build').resolve()):raise ValueError('audio evidence must stay under build/')
 if os.environ.get('RIFF_TRACK') and os.environ['RIFF_TRACK']!='iron_chorus':OUTPUT=OUTPUT/os.environ['RIFF_TRACK']
 OUTPUT.mkdir(parents=True,exist_ok=True)
 mode=sys.argv[2] if len(sys.argv)>2 else 'race'
@@ -32,8 +33,14 @@ try:
             '--config=racing.test_music='+music,'--config=racing.audio_debug=1','--config=racing.preferences=audio_probe','--config=racing.difficulty='+tier,
             '--config=physics.max_fixed_timesteps=8','--config=engine.max_time_step=0.2','--config=engine.run_while_iconified=1',
             '--config=profiler.port=18097',*engine_args.track_config()]
+        if os.environ.get('RIFF_AUDIO_WEATHER_PRESET'):
+            preset=os.environ['RIFF_AUDIO_WEATHER_PRESET']
+            if not preset.replace('_','').isalnum():raise ValueError('invalid weather preset')
+            command+=['--config=racing.weather=on','--config=racing.weather_preset='+preset,'--config=racing.weather_log=1']
+        if os.environ.get('RIFF_SOUNDTRACK_PROBE')=='1':command+=['--config=racing.soundtrack_probe=1']
         if mode=='race':command+=['--config=racing.smoke=1']
         if mode=='music':command+=['--config=racing.music_probe=1','--config=racing.lap_probe='+pace,'--config=racing.lap_probe_laps='+str(laps)]
+        if os.environ.get('RIFF_MUSIC_FULL_GRID')=='1':command+=['--config=racing.music_full_grid=1']
         if mode=='music-menu':command+=['--config=racing.music_probe=1','--config=racing.music_menu_probe=1']
         if music=='0':command+=['--config=racing.music_enabled=0']
         process=subprocess.Popen(command+[engine_args.project_file()],env=env,stdout=stream,stderr=subprocess.STDOUT)
@@ -70,7 +77,7 @@ finally:
         recorder.send_signal(signal.SIGINT);recorder.wait(timeout=10)
     subprocess.run(['pactl','unload-module',module],check=True)
 x,rate=sf.read(recording);peak=float(np.max(np.abs(x)));rms=float(np.sqrt(np.mean(x*x)))
-metrics=dict(mode=mode,difficulty=tier,test_music=music,pace=pace,laps=laps,archive_sha256=archive_sha,timestamp_clock='wall' if 'MUSIC_PROBE_CLOCK wall' in log.read_text() else 'simulation',seconds=len(x)/rate,peak_db=20*np.log10(max(1e-12,peak)),rms_db=20*np.log10(max(1e-12,rms)),clipped_samples=int(np.sum(np.abs(x)>=.999)),max_rss_kib=max_rss)
+metrics=dict(full_grid=os.environ.get('RIFF_MUSIC_FULL_GRID')=='1',mode=mode,difficulty=tier,test_music=music,pace=pace,laps=laps if mode in ('music','race') else None,fixture_only=mode=='fixture',archive_sha256=archive_sha,timestamp_clock='wall' if 'MUSIC_PROBE_CLOCK wall' in log.read_text() else 'simulation',seconds=len(x)/rate,peak_db=20*np.log10(max(1e-12,peak)),rms_db=20*np.log10(max(1e-12,rms)),clipped_samples=int(np.sum(np.abs(x)>=.999)),max_rss_kib=max_rss)
 (OUTPUT/(name+'.json')).write_text(json.dumps(metrics,indent=2)+'\n')
 if rms<1e-5:raise RuntimeError('recording is silent; check routing')
 if metrics['clipped_samples']:raise RuntimeError('recording clipped')

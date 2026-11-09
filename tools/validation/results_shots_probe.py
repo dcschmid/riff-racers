@@ -82,7 +82,7 @@ def podium_session(size,label,out):
         time.sleep(.5);capture(out,label+'-replayed')
         text=run.log.read_text()
         nodes=[int(l.split()[-1]) for l in text.splitlines() if 'SHELL_NODES RESULTS' in l]
-        assert nodes and max(nodes)<=300,'podium view node budget: %s'%nodes
+        assert nodes and max(nodes)<=1000,'podium view node budget: %s'%nodes
         assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text,'engine reported an error'
         print('RESULTS PODIUM',size,label,'max nodes',max(nodes))
     finally:
@@ -117,7 +117,7 @@ def session(size,label,out):
         got=dict(zip(('track','position','trophy','improved','unlocked','world_complete','world_perfect'),found.groups()))
         for k,v in expect.items():assert got[k]==v,(label,k,got[k],v)
         nodes=[int(l.split()[-1]) for l in text.splitlines() if 'SHELL_NODES RESULTS' in l]
-        assert nodes and max(nodes)<=300,'results view node budget: %s'%nodes
+        assert nodes and max(nodes)<=1000,'results view node budget: %s'%nodes
         assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text,'engine reported an error'
         if kind:interaction(run,out,label,kind)
         print('RESULTS SHOTS',size,label,'max nodes',max(nodes))

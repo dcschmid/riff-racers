@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/weather/tire_wet.wav"
+sound: "/assets/audio/processed/weather/tire_wet.ogg"
 looping: 1
 group: "sfx"
 gain: 1

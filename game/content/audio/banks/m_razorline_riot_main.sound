@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg"
+sound: "/assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg"
 looping: 1
 group: "music"
 gain: 1

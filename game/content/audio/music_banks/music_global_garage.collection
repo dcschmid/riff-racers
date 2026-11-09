@@ -1,0 +1,2 @@
+name: "music_global_garage"
+embedded_instances { id: "music" data: "components { id: \"m_global_garage\" component: \"/game/content/audio/banks/m_global_garage.sound\" }\n" }

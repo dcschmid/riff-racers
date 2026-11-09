@@ -2,11 +2,17 @@
 -- text/colour/position/scale, so a widget can call put/tint/at/scale every frame and only changed values
 -- reach the GUI (no per-frame vector allocation, no redundant gui.set_* calls). Colours are {r,g,b,a} tables.
 local view=require "game.ui.common.view"
+local shapes=require "game.ui.hud.shapes"
 local M={}
 local MIN_PX=require("game.ui.common.tokens").type.min
 local V3,V4=vmath.vector3(),vmath.vector4()
 local SHADOW_DX,SHADOW_DY=1.6,-2.2
-function M.scene() return view.new() end
+local DEPTH_DX,DEPTH_DY=1.5,-1.9      -- one step of the stacked extrusion behind big numerals
+function M.scene()
+    local scene=view.new()
+    scene.shapes=shapes.ensure()
+    return scene
+end
 function M.delete(scene) view.delete(scene) end
 local function register(scene,node)
     scene.nodes[#scene.nodes+1]=node
@@ -27,7 +33,8 @@ local function attach(scene,parent,node,x,y)
     gui.set_position(node,vmath.vector3(x,y,0))
     gui.set_inherit_alpha(node,true)
 end
--- o: font ("label"|"display"), scale, pivot, color, outline alpha, shadow (dark duplicate behind hero text)
+-- o: font ("label"|"display"), scale, pivot, color, outline alpha, shadow (dark duplicate behind hero text),
+-- depth (n stacked duplicates behind the text that give a numeral an extruded, arcade edge; coloured by M.extrude)
 function M.text(scene,parent,x,y,o)
     o=o or {}
     local function make()
@@ -43,6 +50,12 @@ function M.text(scene,parent,x,y,o)
         item.shade=make()
         gui.set_color(item.shade,vmath.vector4(.01,.012,.03,.75))
     end
+    if o.depth and o.depth>0 then
+        item.ext={}
+        for k=o.depth,1,-1 do item.ext[#item.ext+1]={node=make(),k=k} end     -- furthest first, so the nearer layers draw over it
+        item.ec={1,1,1,1}
+        for _,layer in ipairs(item.ext) do gui.set_color(layer.node,vmath.vector4(1,1,1,1)) end
+    end
     item.node=make()
     M.scale(item,item.s);M.at(item,x,y)
     return item
@@ -56,11 +69,29 @@ function M.box(scene,parent,x,y,w,h,o)
     if o.color then M.tint(item,o.color) end
     return item
 end
+-- A box that uses one of the generated shapes (game.ui.hud.shapes): soft, slant, tag, seg, disc, ring, halo. `o.add` blends
+-- additively (halos). Without the texture a plain shape still draws as a box, a halo is simply not shown.
+function M.shape(scene,parent,kind,x,y,w,h,o)
+    o=o or {}
+    local item=M.box(scene,parent,x,y,w,h,o)
+    if scene.shapes and scene.shapes[kind] then
+        gui.set_texture(item.node,shapes.names[kind])
+        if o.add then gui.set_blend_mode(item.node,gui.BLEND_ADD) end
+    elseif o.add or kind=="halo" then
+        item.never=true
+        gui.set_enabled(item.node,false)
+    end
+    return item
+end
+local function each_copy(item,fn)
+    if item.shade then fn(item.shade) end
+    if item.ext then for _,layer in ipairs(item.ext) do fn(layer.node) end end
+end
 function M.put(item,str)
     if item.str==str then return end
     item.str=str
     gui.set_text(item.node,str)
-    if item.shade then gui.set_text(item.shade,str) end
+    each_copy(item,function(n) gui.set_text(n,str) end)
     if item.maxw then   -- long names shrink to fit their column, never below the minimum text height; then they are cut
         local w=view.text_width(item.node,item.s)
         local fit=w>item.maxw and item.maxw/w or 1
@@ -71,7 +102,8 @@ function M.put(item,str)
             while #text>1 and view.text_width(item.node,item.s*fit)>item.maxw do
                 text=text:gsub("[%z\1-\127\194-\244][\128-\191]*$","");gui.set_text(item.node,text.."...")
             end
-            if item.shade then gui.set_text(item.shade,gui.get_text(item.node)) end
+            local cut=gui.get_text(item.node)
+            each_copy(item,function(n) gui.set_text(n,cut) end)
         end
         item.fit=fit
         M.scale(item,item.s,true)
@@ -87,13 +119,42 @@ function M.tint(item,c,alpha)
         V4.x,V4.y,V4.z,V4.w=.01,.012,.03,a*.75
         gui.set_color(item.shade,V4)
     end
+    if item.ext then M.paint_extrusion(item) end
+end
+-- the colour of the stacked layers behind a numeral (set with `depth`); follows the text's own alpha
+function M.paint_extrusion(item)
+    local c=item.ec
+    V4.x,V4.y,V4.z,V4.w=c[1],c[2],c[3],(item.a or 1)*(c[4] or 1)
+    for _,layer in ipairs(item.ext) do gui.set_color(layer.node,V4) end
+end
+function M.extrude(item,c)
+    if not item.ext then return end
+    local e=item.ec
+    if e[1]==c[1] and e[2]==c[2] and e[3]==c[3] and e[4]==(c[4] or 1) then return end
+    e[1],e[2],e[3],e[4]=c[1],c[2],c[3],c[4] or 1
+    M.paint_extrusion(item)
+end
+-- the dark drop copy and the stacked layers sit behind the text, offset in proportion to its size
+local function lay_copies(item)
+    local k=math.max(1,item.s*item.fit)
+    local steps=item.ext and #item.ext or 0
+    if item.shade then
+        V3.x,V3.y,V3.z=item.x+(SHADOW_DX+steps*DEPTH_DX)*k,item.y+(SHADOW_DY+steps*DEPTH_DY)*k,0
+        gui.set_position(item.shade,V3)
+    end
+    if item.ext then
+        for _,layer in ipairs(item.ext) do
+            V3.x,V3.y,V3.z=item.x+layer.k*DEPTH_DX*k,item.y+layer.k*DEPTH_DY*k,0
+            gui.set_position(layer.node,V3)
+        end
+    end
 end
 function M.at(item,x,y)
     if item.x==x and item.y==y and item.placed then return end
     item.x,item.y,item.placed=x,y,true
     V3.x,V3.y,V3.z=x,y,0
     gui.set_position(item.node,V3)
-    if item.shade then V3.x,V3.y=x+SHADOW_DX,y+SHADOW_DY;gui.set_position(item.shade,V3) end
+    if item.shade or item.ext then lay_copies(item) end
 end
 -- Uniform scale of a text node (times its fit factor); `force` re-applies after the fit changed.
 function M.scale(item,s,force)
@@ -102,7 +163,8 @@ function M.scale(item,s,force)
     local k=s*item.fit
     V3.x,V3.y,V3.z=k,k,1
     gui.set_scale(item.node,V3)
-    if item.shade then gui.set_scale(item.shade,V3) end
+    each_copy(item,function(n) gui.set_scale(n,V3) end)
+    if item.placed and (item.shade or item.ext) then lay_copies(item) end
 end
 function M.size(item,w,h)
     if item.w==w and item.h==h then return end
@@ -118,10 +180,11 @@ function M.rotate(item,degrees)
 end
 function M.show(item,on)
     on=on and true or false
+    if item.never then on=false end
     if item.on==on then return end
     item.on=on
     gui.set_enabled(item.node,on)
-    if item.shade then gui.set_enabled(item.shade,on) end
+    each_copy(item,function(n) gui.set_enabled(n,on) end)
 end
 -- Group alpha and offset (children inherit alpha).
 function M.fade(group,alpha,dx,dy)

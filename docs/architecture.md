@@ -88,7 +88,8 @@ reuses the existing race loader, roster, results commit and profile storage.
 
 ## Race flow and validation
 
-`race/manager.lua`: ready → countdown → racing → finished. Pause freezes gameplay
+`race/manager.lua`: ready (optional fly/grid/rev presentation) → countdown → racing → finished.
+The manager advances the skippable opening on its fixed clock; see [race-intro.md](race-intro.md) for authored cameras, input/persistence and verification. Pause freezes gameplay
 and music. Individual drivers can finish while the remaining drivers continue;
 finished karts coast. The selected difficulty's 3–11 laps finish each racer; the global phase ends when the
 field finishes. Co-op waits for both humans, then applies the existing 20-second AI

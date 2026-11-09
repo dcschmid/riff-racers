@@ -113,7 +113,7 @@ function M.step(state,session,time)
             local kind,inten,width,drift,spacing
             if near then
                 local lock=t and (front and t.lock_front or t.lock_rear) or 0
-                kind,inten,width,drift,spacing=decide(k,w,lock,front)
+                kind,inten,width,drift,spacing=decide(k,k.road_local or w,lock,front)
             end
             if not kind then
                 tr.on=false

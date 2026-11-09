@@ -11,13 +11,26 @@ function M.new(track, count)
     return race
 end
 function M.start(race)
-    if race.phase == "ready" then race.phase = "countdown" end
+    if race.phase ~= "ready" then return false end
+    if race.intro and not race.intro.finished then return false end
+    race.phase = "countdown"
+    return true
+end
+function M.skip_intro(race)
+    if race.phase~="ready" or not race.intro or race.intro.finished then return false end
+    require("game.core.race.intro").finish(race.intro,true)
+    M.start(race)
+    return true
 end
 function M.step(race, dt)
     if race.paused then return end
+    if race.phase=="ready" and race.intro and race.intro.active then
+        if require("game.core.race.intro").step(race.intro,dt) then M.start(race) end
+        return
+    end
     if race.phase == "countdown" then
         race.countdown = race.countdown-dt
-        if race.countdown <= 0 then race.phase = "racing" end
+        if race.countdown <= 0 then race.countdown=0;race.phase = "racing";race.go_serial=1 end
     elseif race.phase == "racing" then race.step_dt=dt;race.elapsed = race.elapsed+dt end
 end
 function M.progress(race, id, ax, az, bx, bz, y)

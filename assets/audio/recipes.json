@@ -1490,5 +1490,75 @@
     "loop": false,
     "noise": 0,
     "peak_db": -17
+  },
+  {
+    "output": "assets/audio/processed/gaf/ambient_arena.ogg",
+    "duration": 17.0,
+    "loop": true,
+    "crossfade": 1,
+    "peak_db": -10,
+    "layers": [
+      {
+        "source": "assets/audio/source/gaf/ambient_arena_phrase-v2.wav",
+        "start": 0,
+        "gain": 0.3
+      }
+    ]
+  },
+  {
+    "output": "assets/audio/processed/gaf/ambient_scrapyard.ogg",
+    "duration": 17.0,
+    "loop": true,
+    "crossfade": 1,
+    "peak_db": -10,
+    "layers": [
+      {
+        "source": "assets/audio/source/gaf/ambient_scrapyard_phrase-v2.wav",
+        "start": 0,
+        "gain": 0.3
+      }
+    ]
+  },
+  {
+    "output": "assets/audio/processed/gaf/ambient_cathedral.ogg",
+    "duration": 17.0,
+    "loop": true,
+    "crossfade": 1,
+    "peak_db": -10,
+    "layers": [
+      {
+        "source": "assets/audio/source/gaf/ambient_cathedral_phrase-v2.wav",
+        "start": 0,
+        "gain": 0.3
+      }
+    ]
+  },
+  {
+    "output": "assets/audio/processed/gaf/ambient_forge.ogg",
+    "duration": 17.0,
+    "loop": true,
+    "crossfade": 1,
+    "peak_db": -10,
+    "layers": [
+      {
+        "source": "assets/audio/source/gaf/ambient_forge_phrase-v2.wav",
+        "start": 0,
+        "gain": 0.3
+      }
+    ]
+  },
+  {
+    "output": "assets/audio/processed/gaf/ambient_frostfire.ogg",
+    "duration": 17.0,
+    "loop": true,
+    "crossfade": 1,
+    "peak_db": -10,
+    "layers": [
+      {
+        "source": "assets/audio/source/gaf/ambient_frostfire_phrase-v2.wav",
+        "start": 0,
+        "gain": 0.3
+      }
+    ]
   }
 ]

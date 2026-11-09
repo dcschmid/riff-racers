@@ -1,5 +1,5 @@
-sound: "/assets/audio/processed/music/metal/machine_reign/continuous.ogg"
-looping: 0
+sound: "/assets/audio/processed/music/gaf/w01_04_thunderforge.ogg"
+looping: 1
 group: "music"
 gain: 1
 speed: 1

@@ -1,7 +1,7 @@
 """Authoring validation, native voice banks and provenance index."""
 import hashlib,json,math,zipfile
 from pathlib import Path
-from . import music
+from . import music, vorbis
 ROOT=Path(__file__).resolve().parents[2]
 def processor_hash():return hashlib.sha256(Path(__file__).with_name('dsp.py').read_bytes()).hexdigest()
 
@@ -18,8 +18,10 @@ def artifacts(root=ROOT):
         for variant,a in enumerate(s.get('variants',[s['asset']])):
             for voice in range(s['max_voices']):
                 name=f'a_{id}_{variant}_{voice}';rel=f'game/content/audio/banks/{name}.sound'
-                out[rel]=f'sound: "{a}"\nlooping: {int(s["loop"])}\ngroup: "{s["category"]}"\ngain: 1\nspeed: 1\n'
+                out[rel]=f'sound: "{vorbis.runtime_path(a)}"\nlooping: {int(s["loop"])}\ngroup: "{s["category"]}"\ngain: 1\nspeed: 1\n'
                 s['components'].append(name);banks[s['bank']][name]=rel
+        s['asset']=vorbis.runtime_path(s['asset'])
+        if s.get('variants'):s['variants']=[vorbis.runtime_path(a) for a in s['variants']]
     music_out,music_sounds,music_banks=music.artifacts(root) if (root/music.CONFIG).exists() else ({},{},{})
     out.update(music_out);sounds.update(music_sounds);banks.update(music_banks)
     out['game/content/audio/sounds.lua']='-- Generated from sounds.json and music.json.\nreturn '+lua(sounds)+'\n'
@@ -51,7 +53,7 @@ def license_index(root):
         if not p['id'].startswith('audio-'):continue
         used=[r for r in recipes if any(l['source']==p['source'] for l in r.get('layers',[]))]
         lines+=['## '+p['name'],'',f"Creator: {p['creator']} — {p['website']}",f"Source: {p['url']}",f"Acquired: {p['download']}",f"License: {p['license']}",f"Original name: {p['original_filename']}",f"Obtained file: {p['source']}",f"SHA256: `{p['sha256']}`",'Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.','ZIP members used: '+', '.join(sorted({l['member'] for r in used for l in r.get('layers',[]) if l['source']==p['source'] and l.get('member')})) if p['source'].endswith('.zip') else 'No archive members.', 'Runtime outputs:']
-        lines+=['- '+r['output'] for r in used];lines+=['']
+        lines+=['- '+vorbis.runtime_path(r['output'])+(' (processed WAV preserved: '+r['output']+')' if r['output'].endswith('.wav') else '') for r in used];lines+=['']
     original=[p for p in packs if music.project_original(p)]
     creators=', '.join(dict.fromkeys(p['creator'] for p in original))
     tools=', '.join(dict.fromkeys(p['creation_tool'] for p in original))
@@ -59,6 +61,10 @@ def license_index(root):
         '## Original project soundtrack','', f'Original soundtrack created by {creators} using {tools}. LicenseRef-Project-Original; no CC0 dedication. No master changes. Stereo Vorbis derivatives use static attenuation; reviewed edits are recorded in music.json.','']
     for p in packs:
         if music.project_original(p):lines += [p['name']+' — '+p['source'], 'SHA256: `'+p['sha256']+'`','']
+    lines += ['## Locally generated project audio', '', 'Rights reserved: LicenseRef-Project-Generated. Powered by Stability AI (SFX workshop). Model terms and commercial prerequisites: docs/audio-production/licenses/GENERATED_OUTPUTS.md. Human listening pending.', '']
+    for p in packs:
+        if music.project_generated(p):
+            lines += [p['name']+' — '+p['generator'], 'Source: '+p['source'], 'SHA256: `'+p['sha256']+'`', 'Seed: '+str(p['seed']), 'Provenance: '+p['provenance'], '']
     return '\n'.join(lines)
 
 def profile_track(root,profile_id):
@@ -97,13 +103,13 @@ def check(root=ROOT,sounds=None,recipes=None):
     errors=[]
     sounds=sounds if sounds is not None else json.loads((root/'game/content/audio/sounds.json').read_text())
     recipes=recipes if recipes is not None else json.loads((root/'assets/audio/recipes.json').read_text())
-    packs=json.loads((root/'assets/licenses/registry.json').read_text())['packs'];sources={p['source']:p for p in packs if p['id'].startswith('audio-')}
+    packs=json.loads((root/'assets/licenses/registry.json').read_text())['packs'];sources={p['source']:p for p in packs if p['id'].startswith('audio-') or music.project_generated(p) and p.get('generator')=='sa3-small-sfx'}
     outputs={r['output'] for r in recipes}
     for p in sources.values():
-        if p['license']!='CC0-1.0':errors.append('non-CC0 audio: '+p['id'])
+        if p['license']!='CC0-1.0' and not music.project_generated(p):errors.append('non-CC0 audio: '+p['id'])
         file=root/p['source']
         if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest()!=p['sha256']:errors.append('audio SOURCE ASSET MODIFIED: '+p['source'])
-    project_sources={p['source']:p for p in packs if music.project_original(p)}
+    project_sources={p['source']:p for p in packs if music.project_original(p) or music.project_generated(p)}
     for p in project_sources.values():
         path=root/p['source']
         # Project masters are git-ignored: absent is fine (the processed audio ships), present must match its checksum.
@@ -157,4 +163,5 @@ def check(root=ROOT,sounds=None,recipes=None):
         if sum((root/p).stat().st_size for p in outputs if (root/p).exists())>16*1024*1024:errors.append('audio size budget exceeded')
     else:errors.append('missing processed manifest')
     errors.extend(music.check(root))
+    if (root/vorbis.MANIFEST).exists():errors.extend(vorbis.check(root))
     return errors

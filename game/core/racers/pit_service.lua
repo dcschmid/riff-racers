@@ -21,6 +21,7 @@ local function seat(v)
 end
 function M.clear(v)
     if v.service then
+        if v.service.chief then go.delete(v.service.chief) end
         for _,crew in ipairs(v.service.crew) do go.delete(crew) end
         for _,wheel in ipairs(v.service.spares) do go.delete(wheel) end
         v.service=nil
@@ -39,6 +40,11 @@ local function create(v,k,fog)
         local clip=hub<.245 and "pit_service_low" or hub<.31 and "pit_service_mid" or "pit_service"
         model.play_anim(model_url(c),clip,go.PLAYBACK_LOOP_FORWARD,{playback_rate=0})
     end
+    -- the crew chief: one more figure per service (same budget rule: at most two services nearby)
+    s.chief=factory.create("#pit_chief")
+    go.set(model_url(s.chief),"fog_color",fog)
+    model.play_anim(model_url(s.chief),"chief_ready",go.PLAYBACK_LOOP_FORWARD)
+    s.chief_clip="chief_ready"
     v.service=s
 end
 local function bay_pose(session,k)
@@ -103,6 +109,15 @@ function M.step(state,session)
                 -- Wheel radius determines a small vertical offset of the tool/contact point.
                 go.set(model_url(c),"cursor",math.min(.9999,t))
             end
+            -- The chief stands ahead of the kart, beside the bay, facing it: ready, then check, then the release signal. Position and heading
+            -- are fixed per service (no walking pose exists, so the chief never slides); only the clip changes with the service state.
+            local clip,playback=motion.chief_clip(p.state,t,p.held)
+            if clip~=s.chief_clip then
+                s.chief_clip=clip
+                model.play_anim(model_url(s.chief),clip,playback=="once" and go.PLAYBACK_ONCE_FORWARD or go.PLAYBACK_LOOP_FORWARD)
+            end
+            go.set_position(world(base,-1.7,0,2.6),s.chief)
+            go.set_rotation(vmath.quat_rotation_y(base.yaw+math.pi*.85),s.chief)
         elseif v.service then M.clear(v) end
     end
 end

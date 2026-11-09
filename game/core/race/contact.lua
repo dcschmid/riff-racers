@@ -9,7 +9,10 @@ function M.step(session)
             local a,b=session.karts[i],session.karts[j]
             local dx,dz=a.x-b.x,a.z-b.z
             local distance=math.sqrt(dx*dx+dz*dz)
-            if distance<tuning.radius*2 and math.abs(a.y-b.y)<1.2 then
+            -- A racer that has taken the flag is out of the race: it rolls to a stop and never blocks or hits one that is still racing
+            -- (a lapped driver behind the winners' stack could otherwise never reach the line).
+            local drivers=session.race.drivers
+            if distance<tuning.radius*2 and math.abs(a.y-b.y)<1.2 and not (drivers[i].finished or drivers[j].finished) then
                 local nx,nz=1,0
                 if distance>0.001 then nx,nz=dx/distance,dz/distance end
                 local depth=tuning.radius*2-distance

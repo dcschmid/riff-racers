@@ -168,17 +168,178 @@
       "processing": {
         "gain_db": -6.7
       }
+    },
+    "w01_01_iron_chorus": {
+      "title": "Iron Chorus — Main Race Theme",
+      "world": "metal",
+      "track": "iron_chorus",
+      "subgenre": "Traditional Heavy Metal / NWOBHM / Arena Metal",
+      "source": "assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav",
+      "sha256": "fcf2e1f289f9de7ddc8af8ef8a0ecfa66669250ab4febfd42b20941335d22c86",
+      "duration": 146.72,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -4.51
+      }
+    },
+    "w01_02_razorline_riot": {
+      "title": "Razorline Riot — Main Race Theme",
+      "world": "metal",
+      "track": "razorline_riot",
+      "subgenre": "Old-school Thrash Metal / Speed Metal",
+      "source": "assets/audio/source/gaf/w01_02_razorline_riot_phrase-v2.wav",
+      "sha256": "27756e0b54657d4aa31266b76025350b2ca77a63e57971065389e3f3b79ea747",
+      "duration": 192.14,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -4.92
+      }
+    },
+    "w01_03_into_the_cathedral": {
+      "title": "Into the Cathedral — Main Race Theme",
+      "world": "metal",
+      "track": "into_the_cathedral",
+      "subgenre": "Gothic Metal / Doom Metal",
+      "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_phrase-v2.wav",
+      "sha256": "3af0dc22e68d675f0066b718c7e831cb03be971354ea63a37ba8a92298e50b38",
+      "duration": 199.58,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -5.67
+      }
+    },
+    "w01_04_thunderforge": {
+      "title": "Thunderforge — Main Race Theme",
+      "world": "metal",
+      "track": "thunderforge",
+      "subgenre": "European Power Metal / Melodic Speed Metal",
+      "source": "assets/audio/source/gaf/w01_04_thunderforge_phrase-v2.wav",
+      "sha256": "826006f643e14659371ff7e4e0dbf0c0ee574a42c4e152de26a6a7f4a86f5191",
+      "duration": 176.0,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -6.4399999999999995
+      }
+    },
+    "w01_05_frostfire_run": {
+      "title": "Frostfire Run — Main Race Theme",
+      "world": "metal",
+      "track": "frostfire_run",
+      "subgenre": "Gothenburg Melodic Death Metal / restrained Symphonic Metal",
+      "source": "assets/audio/source/gaf/w01_05_frostfire_run_phrase-v2.wav",
+      "sha256": "7bc58d35f77f7a17d3132a9c8425fde59c8ffd1785942094a2fbf9ff43c544ca",
+      "duration": 145.82,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -5.3
+      }
+    },
+    "global_main_menu": {
+      "title": "Riff Racers — Main Menu",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_main_menu_phrase-v2.wav",
+      "sha256": "d7ef196abcb42ca1ff0cb854dd4ceb4db050b3d3f35fe59a1ff7b94c31dd0c77",
+      "duration": 36.92,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -5.01
+      }
+    },
+    "global_garage": {
+      "title": "Garage / Driver Select",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_garage_phrase-v2.wav",
+      "sha256": "259cbc7c278778dfc4766e5310c9c0258f1fede4ddefbf200ff459ee64851eff",
+      "duration": 43.2,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -5.529999999999999
+      }
+    },
+    "global_championship": {
+      "title": "Championship Hub",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_championship_phrase-v2.wav",
+      "sha256": "6d92287414ffadc0f996c2fd43a7b8b60899e41b58132bccf63e6ae0e5bb53c5",
+      "duration": 41.74,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -4.31
+      }
+    },
+    "global_results": {
+      "title": "Race Results",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_results_phrase-v2.wav",
+      "sha256": "3b78a092e9b2117506b89205b61e0ad7d129aabf06cf62ffbcb5356de050aecf",
+      "duration": 37.18,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -5.140000000000001
+      }
+    },
+    "global_podium": {
+      "title": "Podium Ceremony",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_podium_phrase-v2.wav",
+      "sha256": "0970f402600aa7c367a5b32b4aeaa885077c9618a47b61cfeecbaca5f00f601a",
+      "duration": 69.84,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -7.6
+      }
+    },
+    "global_champion": {
+      "title": "Championship Victory",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_champion_phrase-v2.wav",
+      "sha256": "a865c49165f66105ceb04cf238f689463ac92f26c15cfb9a2cf06c6c9683a447",
+      "duration": 124.8,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -6.67
+      }
+    },
+    "global_riff_rewind": {
+      "title": "Riff Rewind Highlight Reel",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Rock / Metal; funktionaler Spiel-Cue",
+      "source": "assets/audio/source/gaf/global_riff_rewind_phrase-v2.wav",
+      "sha256": "e6e8c7a66fd365dd04f71649171207fd2f2c88fd212eb6a365c0291e45177e44",
+      "duration": 44.3,
+      "review_status": "provisional",
+      "processing": {
+        "gain_db": -4.14
+      }
     }
   },
   "worlds": {
     "metal": {
       "menu_music": "menu_main",
-      "results_music": "results_main"
+      "results_music": "results_main",
+      "garage_music": "global_garage",
+      "championship_music": "global_championship",
+      "podium_music": "global_podium",
+      "champion_music": "global_champion",
+      "rewind_music": "global_riff_rewind"
     }
   },
   "tracks": {
     "cathedral_of_ash": {
-      "music_id": "cathedral_of_ash",
+      "music_id": "w01_03_into_the_cathedral",
       "continuous": "cathedral_of_ash_continuous",
       "main": "cathedral_of_ash_main",
       "final_lap": null,
@@ -188,7 +349,7 @@
       "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
     },
     "frostfire_run": {
-      "music_id": "frostfire_run",
+      "music_id": "w01_05_frostfire_run",
       "continuous": "frostfire_run_continuous",
       "main": "frostfire_run_main",
       "final_lap": null,
@@ -198,7 +359,7 @@
       "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
     },
     "iron_chorus": {
-      "music_id": "iron_chorus",
+      "music_id": "w01_01_iron_chorus",
       "continuous": "iron_chorus_continuous",
       "main": "iron_chorus_main",
       "final_lap": null,
@@ -208,7 +369,7 @@
       "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
     },
     "machine_reign": {
-      "music_id": "machine_reign",
+      "music_id": "w01_04_thunderforge",
       "continuous": "machine_reign_continuous",
       "main": "machine_reign_main",
       "final_lap": null,
@@ -218,7 +379,7 @@
       "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
     },
     "razorline_riot": {
-      "music_id": "razorline_riot",
+      "music_id": "w01_02_razorline_riot",
       "continuous": "razorline_riot_continuous",
       "main": "razorline_riot_main",
       "final_lap": null,
@@ -230,263 +391,328 @@
   },
   "cues": {
     "cathedral_of_ash_continuous": {
-      "master": "cathedral_of_ash",
+      "master": "w01_03_into_the_cathedral",
       "bank": "music_cathedral_of_ash",
-      "asset": "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg",
       "region": [
         0,
-        228.31
-      ],
-      "loop": false,
-      "fade": 0,
-      "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
-    },
-    "cathedral_of_ash_main": {
-      "master": "cathedral_of_ash",
-      "bank": "music_cathedral_of_ash",
-      "asset": "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
-      "region": [
-        0,
-        228.31
+        199.58
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "cathedral_of_ash_main": {
+      "master": "w01_03_into_the_cathedral",
+      "bank": "music_cathedral_of_ash",
+      "asset": "/assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg",
+      "region": [
+        0,
+        199.58
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "cathedral_of_ash_continuous"
     },
     "cathedral_of_ash_preview": {
-      "master": "cathedral_of_ash",
+      "master": "w01_03_into_the_cathedral",
       "bank": "music_cathedral_of_ash_preview",
-      "asset": "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg",
       "region": [
         0,
-        228.31
+        199.58
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "cathedral_of_ash_continuous"
     },
     "frostfire_run_continuous": {
-      "master": "frostfire_run",
+      "master": "w01_05_frostfire_run",
       "bank": "music_frostfire_run",
-      "asset": "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg",
       "region": [
         0,
-        154.31
-      ],
-      "loop": false,
-      "fade": 0,
-      "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
-    },
-    "frostfire_run_main": {
-      "master": "frostfire_run",
-      "bank": "music_frostfire_run",
-      "asset": "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
-      "region": [
-        0,
-        154.31
+        145.82
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "frostfire_run_main": {
+      "master": "w01_05_frostfire_run",
+      "bank": "music_frostfire_run",
+      "asset": "/assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg",
+      "region": [
+        0,
+        145.82
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "frostfire_run_continuous"
     },
     "frostfire_run_preview": {
-      "master": "frostfire_run",
+      "master": "w01_05_frostfire_run",
       "bank": "music_frostfire_run_preview",
-      "asset": "/assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg",
       "region": [
         0,
-        154.31
+        145.82
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "frostfire_run_continuous"
     },
     "iron_chorus_continuous": {
-      "master": "iron_chorus",
+      "master": "w01_01_iron_chorus",
       "bank": "music_iron_chorus",
-      "asset": "/assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg",
       "region": [
         0,
-        173.27
-      ],
-      "loop": false,
-      "fade": 0,
-      "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
-    },
-    "iron_chorus_main": {
-      "master": "iron_chorus",
-      "bank": "music_iron_chorus",
-      "asset": "/assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
-      "region": [
-        0,
-        173.27
+        146.72
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "iron_chorus_main": {
+      "master": "w01_01_iron_chorus",
+      "bank": "music_iron_chorus",
+      "asset": "/assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg",
+      "region": [
+        0,
+        146.72
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "iron_chorus_continuous"
     },
     "iron_chorus_preview": {
-      "master": "iron_chorus",
+      "master": "w01_01_iron_chorus",
       "bank": "music_iron_chorus_preview",
-      "asset": "/assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg",
       "region": [
         0,
-        173.27
+        146.72
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "iron_chorus_continuous"
     },
     "machine_reign_continuous": {
-      "master": "machine_reign",
+      "master": "w01_04_thunderforge",
       "bank": "music_machine_reign",
-      "asset": "/assets/audio/processed/music/metal/machine_reign/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_04_thunderforge.ogg",
       "region": [
         0,
-        172.47
-      ],
-      "loop": false,
-      "fade": 0,
-      "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
-    },
-    "machine_reign_main": {
-      "master": "machine_reign",
-      "bank": "music_machine_reign",
-      "asset": "/assets/audio/processed/music/metal/machine_reign/continuous.ogg",
-      "region": [
-        0,
-        172.47
+        176.0
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "machine_reign_main": {
+      "master": "w01_04_thunderforge",
+      "bank": "music_machine_reign",
+      "asset": "/assets/audio/processed/music/gaf/w01_04_thunderforge.ogg",
+      "region": [
+        0,
+        176.0
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "machine_reign_continuous"
     },
     "machine_reign_preview": {
-      "master": "machine_reign",
+      "master": "w01_04_thunderforge",
       "bank": "music_machine_reign_preview",
-      "asset": "/assets/audio/processed/music/metal/machine_reign/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_04_thunderforge.ogg",
       "region": [
         0,
-        172.47
+        176.0
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "machine_reign_continuous"
     },
     "menu_continuous": {
-      "master": "menu",
+      "master": "global_main_menu",
       "bank": "music_menu",
-      "asset": "/assets/audio/processed/music/metal/menu/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/global_main_menu.ogg",
       "region": [
         0,
-        188.79
+        36.92
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
+      "notes": "Provisional local ACE-Step; human review pending"
     },
     "menu_main": {
-      "master": "menu",
+      "master": "global_main_menu",
       "bank": "music_menu",
-      "asset": "/assets/audio/processed/music/metal/menu/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/global_main_menu.ogg",
       "region": [
         0,
-        188.79
+        36.92
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "menu_continuous"
     },
     "razorline_riot_continuous": {
-      "master": "razorline_riot",
+      "master": "w01_02_razorline_riot",
       "bank": "music_razorline_riot",
-      "asset": "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg",
       "region": [
         0,
-        199.47
-      ],
-      "loop": false,
-      "fade": 0,
-      "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
-    },
-    "razorline_riot_main": {
-      "master": "razorline_riot",
-      "bank": "music_razorline_riot",
-      "asset": "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
-      "region": [
-        0,
-        199.47
+        192.14
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "razorline_riot_main": {
+      "master": "w01_02_razorline_riot",
+      "bank": "music_razorline_riot",
+      "asset": "/assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg",
+      "region": [
+        0,
+        192.14
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "razorline_riot_continuous"
     },
     "razorline_riot_preview": {
-      "master": "razorline_riot",
+      "master": "w01_02_razorline_riot",
       "bank": "music_razorline_riot_preview",
-      "asset": "/assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg",
       "region": [
         0,
-        199.47
+        192.14
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "razorline_riot_continuous"
     },
     "results_continuous": {
-      "master": "results",
+      "master": "global_results",
       "bank": "music_results",
-      "asset": "/assets/audio/processed/music/metal/results/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/global_results.ogg",
       "region": [
         0,
-        176.47
+        37.18
       ],
       "loop": false,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending."
+      "notes": "Provisional local ACE-Step; human review pending"
     },
     "results_main": {
-      "master": "results",
+      "master": "global_results",
       "bank": "music_results",
-      "asset": "/assets/audio/processed/music/metal/results/continuous.ogg",
+      "asset": "/assets/audio/processed/music/gaf/global_results.ogg",
       "region": [
         0,
-        176.47
+        37.18
       ],
       "loop": true,
       "fade": 0,
       "overlap": 0,
-      "notes": "Complete arrangement for integration testing; musical region review pending.",
+      "notes": "Provisional local ACE-Step; human review pending",
       "alias": "results_continuous"
+    },
+    "global_garage": {
+      "master": "global_garage",
+      "bank": "music_global_garage",
+      "asset": "/assets/audio/processed/music/gaf/global_garage.ogg",
+      "region": [
+        0,
+        43.2
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "global_championship": {
+      "master": "global_championship",
+      "bank": "music_global_championship",
+      "asset": "/assets/audio/processed/music/gaf/global_championship.ogg",
+      "region": [
+        0,
+        41.74
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "global_podium": {
+      "master": "global_podium",
+      "bank": "music_global_podium",
+      "asset": "/assets/audio/processed/music/gaf/global_podium.ogg",
+      "region": [
+        0,
+        69.84
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "global_champion": {
+      "master": "global_champion",
+      "bank": "music_global_champion",
+      "asset": "/assets/audio/processed/music/gaf/global_champion.ogg",
+      "region": [
+        0,
+        124.8
+      ],
+      "loop": false,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "global_riff_rewind": {
+      "master": "global_riff_rewind",
+      "bank": "music_global_riff_rewind",
+      "asset": "/assets/audio/processed/music/gaf/global_riff_rewind.ogg",
+      "region": [
+        0,
+        44.3
+      ],
+      "loop": true,
+      "fade": 0,
+      "overlap": 0,
+      "notes": "Provisional local ACE-Step; human review pending"
     }
   }
 }

@@ -1,0 +1,55 @@
+{
+  "gaf_config_sha256": "7dbf31a87e895a6f809f10f8d0aaf827c2257ee06225a560fe4e59d35f68b560",
+  "gaf_wrapper_sha256": "bc710d475d08d2b3c54fc7fd31afd143f0eb32f0be013dd7f1ff364f6805223e",
+  "gaf_commit": "35b45f1d531df6073ec064ebceb8038c63955c80",
+  "generators": {
+    "acestep.cpp": {
+      "commit": "de858d8e1a94f0e1939cf9bdd8ff7d9631953077",
+      "runtime_license_sha256": "43e5610846745c687f675badd848d769c8af0a671604efe45cb1466517fd3ddb",
+      "models": {
+        "acestep-5Hz-lm-0.6B-Q8_0.gguf": {
+          "bytes": 709846656,
+          "sha256": "bdaf9e292d4470f31c19cafeaca1b74936a114667e3a85e5d33b65247e9908ec"
+        },
+        "acestep-v15-sft-Q8_0.gguf": {
+          "bytes": 2549527936,
+          "sha256": "17f1984e48aaab27b3eb8ccbf0b754a6656e677884c60ea7003845cfc0059b70"
+        },
+        "Qwen3-Embedding-0.6B-Q8_0.gguf": {
+          "bytes": 784144960,
+          "sha256": "972f23255e46adfe744a0eb9a0039f3c63988f65753b0968d776e8b27168c321"
+        },
+        "vae-BF16.gguf": {
+          "bytes": 337420928,
+          "sha256": "0599862ac5d15cd308e1d2e368373aea6c02e25ebd1737ad4a4562a0901b0ef8"
+        }
+      }
+    },
+    "sa3.cpp": {
+      "commit": "425936252152058ab2dbaa69a797480d2a31b07c",
+      "runtime_license_sha256": "522b5a432d43a08a760e8da70e9c3759ee9c09aceb504881b2a79e0c74570498",
+      "models": {
+        "stable-audio-3-small-sfx-dit-0.5B-v1.0-Q8_0.gguf": {
+          "bytes": 494224064,
+          "sha256": "cceae541b7241d0fd67b1d0bae036e03d0cd8cbdd7a485db7d5505ddc118943a"
+        },
+        "stable-audio-3-small-sfx-same-s-v1.0-F32.gguf": {
+          "bytes": 432990496,
+          "sha256": "6868bc2b7c4e893490d505511b1a2473d13add58f7f186828b4c620d804920b7"
+        },
+        "stable-audio-3-small-sfx-conditioner-v1.0-F32.gguf": {
+          "bytes": 793184,
+          "sha256": "c4f253c47d8feadb236619b2fe72a5df9c6a99751382738ed4b96be7ad1bc517"
+        },
+        "t5gemma-b-b-ul2-encoder-0.3B-v1.0-F16.gguf": {
+          "bytes": 563243808,
+          "sha256": "26d7da5bdbe78b1bd11ac5e4b9b7a20ed43295bdd9eb3c1159b2cee004d9de43"
+        },
+        "t5gemma-b-b-ul2-v1.0-vocab.gguf": {
+          "bytes": 13838496,
+          "sha256": "d58ef75568789d5d394a67231c853803bd24778d136aa0d1990210bcdd485d32"
+        }
+      }
+    }
+  }
+}

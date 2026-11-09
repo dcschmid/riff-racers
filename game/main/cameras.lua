@@ -19,7 +19,6 @@ function M.step(self,session,dt)
     if devcap.step(self,session,dt) then return end
     local intro=session.intro
     if intro and not intro.released and session.shell_reveal then
-        intro.step(intro,dt)
         local pose=intro.out
         local focus=vmath.vector3(pose.tx,pose.ty,pose.tz)
         local eye=vmath.vector3(pose.x,pose.y,pose.z)
@@ -29,6 +28,7 @@ function M.step(self,session,dt)
         local floor=query.height(session.track,node,along)+2.2
         if eye.y<floor then eye.y=floor end
         local view=vmath.matrix4_look_at(eye,vmath.vector3(pose.tx,pose.ty,pose.tz),vmath.vector3(0,1,0))
+        go.set("/camera#camera","fov",math.rad(pose.fov))
         go.set_position(eye,"/camera")
         go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),"/camera")
         return
@@ -36,7 +36,7 @@ function M.step(self,session,dt)
     for i,p in ipairs(session.humans) do chase.step(self.cameras[i],session.karts[p.entrant_id],dt,session.world.camera) end
 end
 function M.publish(self,session)
-    msg.post("@render:","race_views",{mode=session.mode=="coop" and not session.rewind_player and "COOP_SPLITSCREEN" or "SOLO",
+    msg.post("@render:","race_views",{mode=session.mode=="coop" and not session.rewind_player and not session.shell_reveal and "COOP_SPLITSCREEN" or "SOLO",
         camera1=msg.url("/camera#camera"),camera2=session.mode=="coop" and self.cameras[2].component or nil})
 end
 return M

@@ -2,8 +2,11 @@
 
 Solo and Co-op race HUDs for Riff Racers. Both use the pure Core colour roles and cached native drawing helpers.
 
-Look: dark navy backing, white/cyan readability, the world accent as decoration only
-(underlines, flank bars, the equalizer stub, kickers), Lato Black Italic numerals, small
+Look (arcade, not boxes): big Lato Black Italic numerals with a dark outline and a stack of
+world-accent layers behind them, leaning tags and bars that follow the italic font, glowing
+speed and Groove segments, a continuous mini-map ribbon with round dots, and only a very soft
+pool of shadow (no plate, no hard edge) behind each corner. White/cyan readability, the world
+accent as decoration only (extrusions, stripes, tags, the equalizer stub, kickers), small
 music motifs. State colours are fixed across worlds so a state always reads the same
 (warm = Groove building, cyan = Amplify ready, magenta = Amplify active, coral = lost
 place / wrong way / final lap, gold = first place / new best).
@@ -20,13 +23,15 @@ session (game.core.session.current)      read-only polling, shared_state=1
         ├─ callouts.lua       two-lane priority queue (main + info), clock driven
         ├─ derive.lua         ordinal, clock text, lap state, rival gaps, guidance, wrong-way
         └─ present.lua        builds the per-frame view table v (allocated once, reused)
-   └─ game/ui/hud/hud.lua     scene controller: anchor groups, scrims, intro slide, widget loop
-        ├─ ui.lua             item wrappers: set text/colour/position/scale only when changed
+   └─ game/ui/hud/hud.lua     scene controller: anchor groups, soft shadow pools, intro slide, widget loop
+        ├─ ui.lua             item wrappers: set text/colour/position/scale only when changed;
+        │                     `ui.shape` boxes with generated textures, `depth`/`extrude` stacked text layers
+        ├─ shapes.lua         runtime textures (soft pool, leaning slant/tag/bar/seg, disc, ring, halo); no assets
         └─ w_*.lua            widgets (draw only): position, rivals, debug, times, groove,
-                              speed, callouts, guidance, start, finish
+                              speed, map, pit, tyres, callouts, guidance, start, finish
 ```
 
-`game/ui/hud.gui` is only a skeleton (fonts, material, `max_nodes: 256`); every node is
+`game/ui/hud.gui` is only a skeleton (fonts, material, `max_nodes: 1024`); every node is
 built at runtime. The race collections still reference `/game/ui/hud.gui`, so the generator
 (`tools/asset_import/presentation_assets.py`) is unchanged. `game/ui/hud.gui_script`
 decides visibility and feeds the live session. It reports the combined Solo/Co-op node count in development probes.
@@ -67,17 +72,19 @@ At enlarged scale, centre callouts and the finish card shift slightly apart to r
 
 | Group | Contents |
 |---|---|
-| TL top-left | Position numeral (scale spring + colour pulse on a change), ordinal, "/ N", accent underline with a small equalizer stub, **LAP n / N** (FINAL in warn on the last lap), rival strip (name + approximate gap ahead/behind) |
-| TR top-right | Weather and road state, plus **TIME / LAP / BEST**: whole part right-aligned, ".cc" pinned so the decimal point never moves; NEW tag on a new best |
-| BL bottom-left | Groove meter (ten ascending equalizer segments, Amplify cost marker at `cost/max`, time bar for Amplify or boost), RIFF / STYLE, drift pips + label, Groove feed |
-| BR bottom-right | Speed numeral (cyan while boosting), unit, accent underline, OFF TRACK |
+| TL top-left | Position numeral (big, accent extrusion, scale spring + colour pulse on a change), ordinal, "/ N", three leaning accent stripes with a small equalizer stub, **LAP n / N** (a leaning LAP tag, FINAL in warn on the last lap), rival strip (name + approximate gap ahead/behind) |
+| MM left, middle | Mini-map: the track as a ribbon with a dark under-stroke, start bar, rivals as round dots, the player as an accent ring with a pulsing halo (north-up, outline sampled once per track) |
+| TR top-right | Weather and road state, plus **TIME / LAP / BEST**: the race time is the hero (accent extrusion), whole part right-aligned, ".cc" pinned so the decimal point never moves; NEW tag on a new best; three leaning stripes |
+| BL bottom-left | Groove meter (ten ascending, leaning segments that glow while lit, Amplify cost marker at `cost/max`, time bar for Amplify or boost), RIFF score in big numerals + STYLE, drift pips + label, Groove feed |
+| BR bottom-right | Speed numeral (accent extrusion, cyan while boosting), unit beside a 16-segment rising speed bar (accent, amber, red; cyan when boosted; lit segments glow), OFF TRACK, the pit/assistant lines on a leaning dark band |
 | TC top-centre | Main callout lane (tag, title, sub, optional progress bar, flank bars with equalizer ticks), info lane (sections, checkpoints), the start card |
 | BC | Guidance arrow + distance (only with the track-guidance assist), route captions; sits just above the player's kart |
 | C centre | Countdown digit, GO!, three start lights, ready/paused prompt, finish card |
 
-Contrast uses the existing text outlines/shadows and a compact navy backing behind each corner.
-There is one backing per cluster; timer/weather and Groove areas shrink when their optional lines
-are absent. Weather and road labels use 18 canvas units, and their geometry is shared with the
+Contrast uses the thick text outlines and drop shadows plus one very soft pool of shadow (`shapes` "soft",
+no hard edge, `tokens.pool_alpha`) behind each corner; only information-heavy parts (the tyre choice
+panel, the assistant lines) get a firm leaning band. The pool follows the cluster size, so the timer/weather and
+Groove areas shrink when their optional lines are absent. Weather and road labels use 18 canvas units, and their geometry is shared with the
 layout checks. `hud/weather.lua` supplies the same state/road words to Solo and Co-op.
 Callout titles, subtitles and flank decorations have explicit width limits.
 

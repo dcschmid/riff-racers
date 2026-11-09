@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/gameplay/pit_mount.wav"
+sound: "/assets/audio/processed/gameplay/pit_mount.ogg"
 looping: 0
 group: "sfx"
 gain: 1

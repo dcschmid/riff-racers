@@ -100,7 +100,7 @@ function M.enter(self)
     self.tables_open=require("game.core.build_info").dev_config("racing.show_tables","")=="1"   -- development captures only
     P.finish(self,"ENTER / A  "..m.primary.label.."    Y / TAB  FULL RESULTS    ESC / B  CLOSE TABLES")
     -- A quick race's title/kicker come from its own model.
-    if not self.carry.results_cue then require("game.ui.championship.audio").play("race_results");self.carry.results_cue=true end
+    if not self.carry.results_cue then require("game.ui.championship.audio").play("race_results");self.carry.results_cue=true;require("game.core.audio.service").music_hook("menu",{world_id=r.world_id,scene="podium"}) end
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         local commands={};for _,b in ipairs(self.buttons) do commands[#commands+1]=b.command end
         print("SHELL_RESULT_ACTIONS "..table.concat(commands,"|"))

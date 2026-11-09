@@ -15,6 +15,10 @@ collectionfactory={load=function(url,callback) callbacks[#callbacks+1]={url,call
     unload=function() unloaded=unloaded+1 end}
 local audio=require 'game.core.audio.service'
 local music=require 'game.core.audio.music'
+-- Also exercise legacy non-looping continuous masters and their EOF recovery.
+-- New authored provisional race derivatives loop natively from the first play.
+require('game.content.audio.music').cues.iron_chorus_continuous.loop=false
+require('game.content.audio.sounds').iron_chorus_continuous.loop=false
 local function step(dt) scope='shell';audio.update(dt);music.update(dt);scope='race' end
 local function complete(request) scope='shell';request[2](nil,request[1],true);scope='race' end
 local function ready()
@@ -33,6 +37,12 @@ schema.set(profile,'audio.menu_music',true);step(.1);step(.1)
 assert(controls[menu.handle.url].gain>0 and music.state.current==menu,'menu re-enable must restore playback without restarting')
 music.play_menu_music('metal');assert(music.state.current.handle.serial==first,'menu restarts on UI navigation')
 assert(controls[menu.handle.url].options.gain==1,'native gain applied twice')
+local routing_world=require('game.content.audio.music').worlds.metal
+local garage=routing_world.garage_music;routing_world.garage_music='missing_optional_cue'
+music.play_menu_music('metal','COOP_SELECT');step(.01)
+assert(music.state.current.handle.serial==first,'missing optional scene cue disrupted menu fallback')
+routing_world.garage_music=garage
+
 music.play_track_preview('iron_chorus');step(.4);assert(#callbacks==0,'preview skipped dwell')
 step(.2);ready();step(1)
 assert(paused[menu.handle.url] and music.state.menu==menu,'preview did not suspend menu')
@@ -58,6 +68,13 @@ assert(music.state.current.handle.serial~=race_serial and music.state.current.ti
 current=music.state.current;step(1)
 music.pause(true);local before=current.time;step(10);assert(current.time==before and paused[current.handle.url])
 music.pause(false);step(.1);assert(current.time>before)
+-- Overlapping named reasons survive expiry of a transient warning and each other's release.
+local stored_music=audio.volumes.music
+music.duck(nil,'pit_a',true);music.duck(nil,'pit_b',true);music.duck(.1);step(.8)
+assert(music.state.duck<.72,'persistent pit duck expired with warning')
+music.duck(nil,'pit_a',false);step(.8);assert(music.state.duck<.72,'one release cleared another reason')
+music.duck(nil,'pit_b',false);step(1);assert(music.state.duck>.99,'duck did not recover')
+assert(audio.volumes.music==stored_music,'duck replaced user setting')
 music.enter_final_lap();step(1)
 assert(music.state.current==current and music.state.energy>1,'missing final cue disrupted continuous playback')
 schema.set(profile,'audio.dynamic_music',false);step(2);step(.1)
@@ -104,11 +121,26 @@ music.init('app:/app#','metal',function() return wall end)
 music.start_race_music('iron_chorus',true);ready()
 wall=1;step(.001);local continuous=music.state.current
 wall=2;step(300);assert(music.state.current==continuous,'scaled simulation timer cut native music short')
-wall=172;step(.001)
+wall=continuous.duration-1.3;step(.001)
 assert(music.state.current.id=='iron_chorus_main' and music.state.outgoing==continuous,'capped engine dt reached native EOF before fallback')
 assert(audio.voices.active[continuous.handle.serial],'fallback waited until continuous native voice ended')
-wall=173;step(.001);local loop=music.state.current;local loop_time=loop.time
+wall=continuous.duration-.3;step(.001);local loop=music.state.current;local loop_time=loop.time
 music.pause(true);wall=500;step(.001);assert(loop.time==loop_time,'real-time music advanced during pause')
 music.pause(false);wall=501;step(.001);assert(math.abs(loop.time-loop_time-1)<.001,'pause accumulated into resumed music clock')
 scope='shell';music.finalize();assert(audio.voices.count()==0)
+music.init('app:/app#','metal')
+schema.set(profile,'audio.menu_music',false);prefs.use(profile)
+music.play_menu_music('metal','podium');ready();step(1)
+assert(music.state.mix==1 and controls[music.state.current.handle.url].gain>0,'menu preference silenced podium fanfare')
+music.play_menu_music('metal','MAIN_MENU');ready();step(1)
+assert(music.state.mix==0,'returning home bypassed menu music preference')
+scope='shell';music.finalize();assert(audio.voices.count()==0)
+local routing=require 'game.core.audio.music_scene' 
+local w={menu_music='home',garage_music='garage',championship_music='cup',podium_music='podium',champion_music='champion'}
+assert(routing.cue(w,'CHAMPIONSHIP_SETUP','driver')=='garage')
+assert(routing.cue(w,'CHAMPIONSHIP_SETUP','setup')=='cup')
+assert(routing.cue(w,'CHAMPIONSHIP_STANDINGS')=='cup')
+assert(routing.cue(w,'podium')=='podium' and routing.cue(w,'champion')=='champion')
+assert(not routing.menu_setting('menu','champion') and routing.menu_setting('menu','CHAMPIONSHIP_SETUP'))
+assert(routing.inherits('SETTINGS') and routing.inherits('CONTROLS') and not routing.inherits('MAIN_MENU'))
 print('MUSIC CONTRACT PASS async loading, stale requests, menu restoration, dwell, voice bounds, pause, GO, slow fallback and results')

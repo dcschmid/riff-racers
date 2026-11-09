@@ -31,10 +31,16 @@ function M.build(track)
     return list
 end
 -- Fills / empties the puddles from the road's wetness (once per step).
-function M.update(list,w)
+-- `surface`/`track` (optional): the local road state (weather/lines.lua) - a puddle then fills and empties with the wetness of its own
+-- part of the road (its section, its lateral place), the same number the grip under a kart reads.
+function M.update(list,w,surface,track)
     local wet=w and w.enabled and w.road_wetness or 0
     local snow=w and w.enabled and w.snow_amount or 0
-    for _,p in ipairs(list) do p.fill=smooth(p.thr,math.min(1,p.thr+P.fill_span),wet)*(1-smooth(.1,.5,snow)) end       -- a soaked road (1) fills every puddle
+    local lines=surface and require "game.core.weather.lines"
+    for _,p in ipairs(list) do
+        local local_wet=lines and lines.wetness_at(surface,track,p.node,p.lateral) or wet
+        p.fill=smooth(p.thr,math.min(1,p.thr+P.fill_span),local_wet)*(1-smooth(.1,.5,snow))       -- a soaked road (1) fills every puddle
+    end
 end
 -- How deep the water is under (x, z): 0 outside every puddle, up to the puddle's fill in its middle (a soft edge).
 function M.depth(list,x,z,y)

@@ -33,6 +33,9 @@ local puddles=require "game.core.weather.puddles"
 local shelter=require "game.core.weather.shelter"
 local pit=require "game.core.pit.manager"
 local tyres=require "game.core.pit.tyres"
+local lines=require "game.core.weather.lines"
+local damage=require "game.core.pit.damage"
+local tyre_choice=require "game.core.pit.choice"
 local M={}
 local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
 function M.new(world,track,environment,options)
@@ -79,6 +82,11 @@ function M.new(world,track,environment,options)
     session.puddle_state={}
     session.pit=pit.session(track)                                                -- pit lane bays and the decision clock (nil without a lane)
     session.shelter=session.weather.enabled and shelter.build(track.id) or {}      -- roofed places (rain and snow do not fall there)
+    -- Local road state (weather/lines.lua): the racing line and the side keep their own water, snow and ice. Nil without weather.
+    session.surface=lines.build(track,session.weather,session.shelter)
+    session.road_scratch={}
+    session.pit_log={}                                                             -- the stops of this race (pit/manager.lua open_log): strategy and highlights read it
+    session.grid_tyres={}                                                          -- the compound each racer starts on (pit/choice.lua)
     session.feedbacks,session.banners={},{}
     session.assists=options.assists or {auto_recovery=true,track_guidance=true}
     session.debug_scoring=options.debug_scoring
@@ -97,6 +105,7 @@ function M.new(world,track,environment,options)
         session.ai[i]=ai_driver.new(i)
         session.ai[i].weather=session.weather.gameplay        -- shared, read only: drivers see the road the karts feel
         session.ai[i].puddles=session.puddles                 -- the standing water a driver can see on the road (read only)
+        session.road_scratch[i]=lines.scratch()
         session.profiles[i]=definitions.profile(entries[i],tuning,world.handling,not (humans or {{}})[i])        -- a human keeps the chosen kart; the AI performs like the starter kart
         session.pad_cooldowns[i],session.trigger_cooldowns[i]={},{}
         session.routes[i],session.zone_state[i]={},{}
@@ -106,6 +115,8 @@ function M.new(world,track,environment,options)
           session.feedbacks[i]=i==1 and session.feedback or {text="",time=0}
     end
     participants.bind(session,humans)
+    damage.bind(session)                                                           -- tyre damage from events with a cause (pit/damage.lua)
+    tyre_choice.init(session,options)                                              -- the grid tyres: AI by temperament and its own forecast, humans by the panel
     events.on(session.bus,"music_section",function(data) session.section=data.section end)
     groove.bind(session)
     routes.bind(session)
@@ -120,6 +131,10 @@ function M.new(world,track,environment,options)
         incidents.new(session);rivalry.new(session)
         if options.rivalry_preset and options.rivalry_preset~="" then rivalry.preset(session,session.rivalry,options.rivalry_preset) end
         for i=1,count do session.ai[i].rivals=session.rivalry end
+    end
+    if options.intro=="show" then
+        session.intro=require("game.core.race.intro").new(session)
+        session.race.intro=session.intro
     end
     session.rewind=require("game.core.rewind.recorder").new()
     require("game.core.rewind.detect").bind(session)
@@ -145,10 +160,25 @@ local PUSH_LIMIT=1.5    -- metres a contact may move a kart between two steps an
 function M.step(session,input,dt,autoplay,player_inputs)
     local race=session.race
     if race.paused then return end
+    local previous=race.phase
     race_manager.step(race,dt)
+    if previous~="racing" then
+        -- the grid: the human's tyre choice (steer left/right) is open until GO; the recommendation is already selected
+        if previous=="ready" or previous=="countdown" then
+            for i,p in ipairs(session.participants or {}) do
+                if p.type=="human" then tyre_choice.input(session,i,player_inputs and player_inputs[p.player_slot] or input) end
+            end
+        end
+        return
+    end
     if race.phase ~= "racing" then return end
     clock.step(session.clock,dt,session.bus)
-    if session.weather.enabled then weather.step(session.weather,dt,weather.race_progress(race));puddles.update(session.puddles,session.weather);shelter.step(session,dt) end
+    if session.weather.enabled then
+        weather.step(session.weather,dt,weather.race_progress(race))
+        lines.step(session.surface,session.weather,dt)
+        puddles.update(session.puddles,session.weather,session.surface,session.track)
+        shelter.step(session,dt)
+    end
     if session.clock_freeze then session.clock.time=session.clock_freeze end      -- review aid (racing.review_clock): hazards hold one pose
     for _,feedback in ipairs(session.feedbacks) do feedback.time=math.max(0,feedback.time-dt) end
     for _,banner in pairs(session.banners) do banner.time=math.max(0,banner.time-dt) end
@@ -181,7 +211,15 @@ function M.step(session,input,dt,autoplay,player_inputs)
         kart.visual_steer=controls.steer
         local profile=session.profiles[i]
         zones.grip(session,i)
-        weather_gameplay.apply(kart,session.weather.gameplay)
+        -- The road under THIS kart: its band of the local surface (the racing line or the side), by the weather's own formulas.
+        local road=session.weather.gameplay
+        if session.surface then
+            lines.touch(session.surface,session.track,kart,dt)
+            road=lines.gameplay(session.surface,session.weather,session.track,kart,session.road_scratch[i])
+            kart.road_local=road~=session.weather.gameplay and session.road_scratch[i] or nil      -- wet/snow for the tyre marks (what is drawn is what grips)
+        end
+        kart.road_gameplay=road
+        weather_gameplay.apply(kart,road)
         puddles.kart(session,i,kart,dt)
         -- Pit pace (the lane's own speed) and the racer's rubber reach the kart through the same caller
         -- slots the road uses; a dry road and a racing racer leave both at 1 (nothing changed).
@@ -189,7 +227,14 @@ function M.step(session,input,dt,autoplay,player_inputs)
             local maximum=session.profiles[i].tuning.maximum_speed
             kart.speed_scale=(kart.speed_scale or 1)*math.min(1,kart.pit_pace/maximum)
         end
-        if kart.tyres then kart.grip_scale=(kart.grip_scale or 1)*tyres.scale(kart.tyres,session.weather and session.weather.gameplay) end
+        if kart.tyres then
+            kart.grip_scale=(kart.grip_scale or 1)*tyres.scale(kart.tyres,road)
+            local fast,traction=tyres.pace(kart.tyres,road)             -- what the set costs in pace (wear, damage, a compound that does not fit)
+            if fast<1 then kart.speed_scale,kart.traction_scale=(kart.speed_scale or 1)*fast,(kart.traction_scale or 1)*traction end
+            local slide,steer=tyres.damage_scales(kart.tyres)           -- a damaged set slips earlier and steers a little less (1,1 when healthy)
+            if slide<1 then kart.slide_scale,kart.yaw_scale=(kart.slide_scale or 1)*slide,(kart.yaw_scale or 1)*steer end
+            damage.step(session,i,kart,dt)
+        end
         controller.step(kart,controls,profile.tuning,profile.handling,session.env,dt,function(event,data)
             data.driver_id=i
             if event=="land" then data.ramp_id=kart.ramp end

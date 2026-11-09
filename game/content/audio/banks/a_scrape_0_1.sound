@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/collision/scrape.wav"
+sound: "/assets/audio/processed/kart/collision/scrape.ogg"
 looping: 1
 group: "sfx"
 gain: 1

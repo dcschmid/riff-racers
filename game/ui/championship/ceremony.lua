@@ -94,7 +94,7 @@ function M.enter(self)
         audio.play("championship_victory");self.carry.cue=true
         local bucket=(state.settings.career.worlds[run.world_id] or {})[run.difficulty]
         if bucket and bucket.trophy and bucket.trophy.instance_id==run.instance_id and not run.ceremony_seen then audio.play("trophy_unlocked") end
-        require("game.core.audio.service").music_hook(m.player_is_champion and "victory" or "results")
+        require("game.core.audio.service").music_hook("menu",{world_id=run.world_id,scene=m.player_is_champion and "champion" or "podium"})
     end
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         print("SHOW_FINALE champion="..m.champion.driver_id.." player_place="..tostring(m.you and m.you.place).." player_champion="..tostring(m.player_is_champion))

@@ -29,7 +29,12 @@ def main():
         for recipe in recipes:
             info={'bell':bell.render,'skid':skid.render}.get(recipe.get('synth'),render)(recipe,ROOT);info['recipe_sha256']=hashlib.sha256(json.dumps(recipe,sort_keys=True).encode()).hexdigest();info['processor_sha256']=content.processor_hash();info['sha256']=hashlib.sha256((ROOT/recipe['output']).read_bytes()).hexdigest();manifest[recipe['output']]=info
         (ROOT/'assets/audio/processed/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+        from audio_pipeline import vorbis
+        if (ROOT/vorbis.MANIFEST).exists():vorbis.process(ROOT)
         print('AUDIO PROCESS PASS:',len(manifest),'outputs')
+    elif action=='ogg-process':
+        from audio_pipeline import vorbis
+        print('VORBIS PROCESS PASS:',len(vorbis.process(ROOT)),'non-destructive runtime derivatives')
     elif action=='music-process':
         from audio_pipeline import music
         print('MUSIC PROCESS PASS:',len(music.process(ROOT)),'stereo Vorbis outputs; masters unchanged')
@@ -49,5 +54,5 @@ def main():
             if not (ROOT/rel).exists() or (ROOT/rel).read_text()!=text:errors.append('audio content stale: '+rel)
         if errors:raise ValueError('; '.join(errors))
         print('AUDIO CHECK PASS')
-    else:raise ValueError('Usage: ./tools/audio acquire|process|music-process|music-inspect|generate|check')
+    else:raise ValueError('Usage: ./tools/audio acquire|process|ogg-process|music-process|music-inspect|generate|check')
 if __name__=='__main__':main()

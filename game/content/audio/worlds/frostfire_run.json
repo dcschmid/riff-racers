@@ -3,7 +3,7 @@
   "bank": "metal_world_1",
   "global_layers": {
     "mw_wind_high": 0.3,
-    "mw_wind_gust": 0.15
+    "ambient_frostfire": 0.4
   },
   "zones": {
     "pit": {

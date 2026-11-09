@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/kart/drift/drift_release.wav"
+sound: "/assets/audio/processed/kart/drift/drift_release.ogg"
 looping: 0
 group: "sfx"
 gain: 1

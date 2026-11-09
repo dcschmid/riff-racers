@@ -57,7 +57,7 @@ function M.step(state,session,dt)
     end
     if d.finished and not state.finished then state.play("finish") end
     if not state.shared.results and (not session.humans and d.finished or session.humans and participants.finished(session)) then
-        state.shared.results=true;audio.music_hook("results")
+        state.shared.results=true;audio.music_hook("results");audio.music_hook("duck",{seconds=.8})
     end
     state.finished,state.phase,state.laps=d.finished,race.phase,d.laps
     local driving=race.phase=="racing" and not d.finished

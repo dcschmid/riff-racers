@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+qa_python="${RIFF_QA_PYTHON:-python3}"
+if [[ -z "${RIFF_QA_PYTHON:-}${VIRTUAL_ENV:-}" && -x .cache/ui-qa/bin/python ]]; then
+    qa_python=.cache/ui-qa/bin/python
+fi
+if [[ -z "${RIFF_QA_LUA:-}" ]] && command -v luajit >/dev/null; then
+    export RIFF_QA_LUA='luajit -joff'
+fi
+exec "$qa_python" tools/soundtrack/production.py "$@"

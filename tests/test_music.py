@@ -41,6 +41,16 @@ class MusicTests(unittest.TestCase):
             self.assertFalse(music.project_original({**pack,'source':value}))
         self.assertFalse(music.project_original({**pack,'origin':'external'}))
 
+    def test_generated_policy_does_not_license_external_samples(self):
+        pack=dict(source='assets/audio/source/gaf/test.wav',origin='project_generated',
+            license='LicenseRef-Project-Generated',generator='ACE-Step-1.5',
+            provenance='docs/audio-production/prepared.json',seed=1,prompt='Instrumental')
+        self.assertTrue(music.project_generated(pack))
+        self.assertTrue(music.project_generated({**pack,'generator':'sa3-small-sfx'}))
+        for patch in [dict(source='assets/source/test.wav'),dict(source='assets/audio/source/gaf/../other.wav'),
+            dict(generator='dasheng'),dict(origin='external'),dict(seed=None),dict(provenance='')]:
+            self.assertFalse(music.project_generated({**pack,**patch}))
+
     def test_outputs_cannot_touch_masters(self):
         for path in ['assets/audio/source/mureka/test.ogg','assets/audio/processed/music/../../source/test.ogg','/tmp/test.ogg','assets/audio/processed/music/a.mp3']:
             with self.assertRaises(ValueError): music_dsp.safe_output(ROOT,path)

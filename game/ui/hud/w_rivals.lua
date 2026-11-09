@@ -4,7 +4,7 @@
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local M={}
-local ROW_Y={ahead=-142,behind=-162}
+local ROW_Y={ahead=-153,behind=-171}
 local ARM=8
 local function chevron(scene,g,y,up)
     local a=ui.box(scene,g,5,y,2.5,ARM,{pivot=gui.PIVOT_CENTER})
@@ -17,7 +17,7 @@ function M.build(scene,g)
     for _,key in ipairs({"ahead","behind"}) do
         local y=ROW_Y[key]
         w.rows[key]={mark=chevron(scene,g,y,key=="ahead"),
-            name=ui.text(scene,g,22,y,{scale=18/22,maxw=130}),gap=ui.text(scene,g,220,y,{scale=18/22,pivot=gui.PIVOT_E})}
+            name=ui.text(scene,g,22,y,{scale=18/22,maxw=130}),gap=ui.text(scene,g,226,y,{scale=18/22,pivot=gui.PIVOT_E})}
         w.last[key]={}
     end
     return w

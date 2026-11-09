@@ -13,4 +13,13 @@ function M.sample(t)
         working=e(.01,.14,t)*(1-e(.88,1,t)),
         tool=(t>=.14 and t<.28) or (t>=.76 and t<.89),fitted=t>=.74}
 end
+-- The crew chief (pit-chief.glb, three clips): which clip and how it plays for a service state. Pure; the caller only plays it on a change.
+--   approach / service up to the step-back   chief_ready    loop   (stands by, glances along the lane)
+--   after the step-back, the check, a hold   chief_check    loop   (looks along the lane, points at the kart; a held release stays here)
+--   release                                   chief_release  once   (the sign goes up, the free arm points down the lane)
+function M.chief_clip(state,t,held)
+    if state=="PIT_RELEASE" then return "chief_release","once" end
+    if state=="PIT_SERVICING" and (held or t>=.88) then return "chief_check","loop" end
+    return "chief_ready","loop"
+end
 return M

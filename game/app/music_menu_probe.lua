@@ -5,6 +5,7 @@ local audio=require "game.core.audio.service"
 local preferences=require "game.app.preferences"
 local M={}
 function M.update(self)
+    if require("game.core.build_info").dev_config("racing.soundtrack_probe","0")=="1" then return require("game.app.soundtrack_probe").update(self,require("game.core.audio.music").elapsed_dt or 0) end
     local t=self.music_probe_time
     if t>=2 and not self.menu_original and music.state.current then self.menu_original=music.state.current.handle.serial end
     local stage,index="world",1

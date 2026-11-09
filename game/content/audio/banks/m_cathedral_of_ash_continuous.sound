@@ -1,5 +1,5 @@
-sound: "/assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg"
-looping: 0
+sound: "/assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg"
+looping: 1
 group: "music"
 gain: 1
 speed: 1

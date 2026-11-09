@@ -1,4 +1,4 @@
-sound: "/assets/processed/ui/menu-cue.wav"
+sound: "/assets/processed/ui/menu-cue.ogg"
 looping: 0
 group: "sfx"
 gain: 0.35

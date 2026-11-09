@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/music/metal/menu/continuous.ogg"
+sound: "/assets/audio/processed/music/gaf/global_main_menu.ogg"
 looping: 1
 group: "music"
 gain: 1

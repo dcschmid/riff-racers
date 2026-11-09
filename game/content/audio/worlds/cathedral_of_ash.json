@@ -2,8 +2,8 @@
   "fade_seconds": 1.1,
   "bank": "metal_world_1",
   "global_layers": {
-    "mw_cavern_drone": 0.55,
-    "mw_machinery": 0.15
+    "mw_machinery": 0.15,
+    "ambient_cathedral": 0.4
   },
   "zones": {
     "pit": {

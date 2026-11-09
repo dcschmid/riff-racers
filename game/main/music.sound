@@ -1,4 +1,4 @@
-sound: "/assets/processed/iron-chorus.wav"
+sound: "/assets/processed/iron-chorus.ogg"
 looping: 1
 gain: 0.85
 group: "music"

@@ -1,0 +1,25 @@
+{
+  "root": "/home/danielschmid/dev/github/riff-racers",
+  "remotes": [
+    {
+      "name": "origin",
+      "url": "git@github.com:dcschmid/riff-racers.git",
+      "direction": "fetch"
+    },
+    {
+      "name": "origin",
+      "url": "git@github.com:dcschmid/riff-racers.git",
+      "direction": "push"
+    }
+  ],
+  "handoff_sha256": {
+    " audio-handoff/MASTERPROMPT.md": "187796e844731d2d66f5af7923ac8795304e37e6eafdcc2632fbfcf2c8bdc11a",
+    " audio-handoff/references/WORLD-01_metal-world-1_BIBLE_DE.md": "38607ce3e96f386782f45d65be76409455008cef5782d68ccccb58103e075de4",
+    " audio-handoff/references/.WORLD-01_metal-world-1_BIBLE_DE.md.kate-swp": "05477c5f9bdeee6528c064988c3b11f18a22b27800837bfc14bd6de5ac0a48ca",
+    " audio-handoff/references/riff-racers-music-v2/README_SOUNDTRACK_V2.md": "a7d7144009ffdaeec25d6a32c9241c70177641668818c30e3807f7adafeabbcd",
+    " audio-handoff/references/riff-racers-music-v2/generate.sh": "8e5cc099d82ddca9c3c91eb6f858ce0937436092518192af296ae2c01f8dc29c",
+    " audio-handoff/references/riff-racers-music-v2/music_controller_example.script": "6486b6c240cb7a2aa239face355298c6075cac45212e9999a8ff3572b6c73c68",
+    " audio-handoff/references/riff-racers-music-v2/prepare_defold_ogg.sh": "6e3da0e46232dfaf8117c84cdfba57b7f5b206e246b42183bab9fb866f528ff5",
+    " audio-handoff/references/riff-racers-music-v2/riff_racers_ace_step_v2.json": "0993ca7474244221561c984b64043cfd1e3132efcafc65e7f5f2d15c99718747"
+  }
+}

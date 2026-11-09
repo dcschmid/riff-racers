@@ -1,3 +1,5 @@
+> Current runtime update (2026-11-08): see [AUDIO_SOUNDTRACK_INTEGRATION.md](AUDIO_SOUNDTRACK_INTEGRATION.md). The original Mureka/AceMusic sources and historical evidence below are preserved; current World 01 playback uses provisional local ACE-Step derivatives.
+
 # Metal World 1 soundtrack integration handoff
 
 Technical implementation and native playback evidence are separate from musical

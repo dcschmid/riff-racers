@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/worlds/iron_chorus/steam_2.wav"
+sound: "/assets/audio/processed/worlds/iron_chorus/steam_2.ogg"
 looping: 0
 group: "ambience"
 gain: 1

@@ -5,6 +5,7 @@
 -- what they decide, never in what the road gives them. Visuals stay in game/core/racers/tyres.lua (cosmetic only).
 local data=require "game.content.foundation.pitstop"
 local T=data.tyres
+local D=data.damage
 local M={}
 M.COMPOUNDS={"dry","wet","snow"}
 -- The tuning breakpoints of the grip curve (condition values, descending) and the loss at each, both from the
@@ -21,9 +22,9 @@ end
 -- condition pays a small, continuous price (never a cliff).
 function M.fit(compound,wet,snow)
     local ideal=T.compounds[compound] or T.compounds.dry
-    local wm=clamp(math.abs(wet-ideal.wet_ideal)-.35,0,1)
-    local sm=clamp(math.abs(snow-ideal.snow_ideal)-.35,0,1)
-    return 1-.06*math.max(wm,sm)
+    local wm=clamp(math.abs(wet-ideal.wet_ideal)-T.fit_slack,0,1)
+    local sm=clamp(math.abs(snow-ideal.snow_ideal)-T.fit_slack,0,1)
+    return 1-T.fit_loss*math.max(wm,sm)
 end
 -- The road's own numbers from the weather gameplay table (wet and snowy share of the road's grip loss).
 function M.road(gameplay)
@@ -32,11 +33,16 @@ function M.road(gameplay)
     local share=gameplay.snow_share or 0
     return term*(1-share),term*share
 end
+-- The name the player reads for a compound (SPEED / RAIN / FROST); the ids stay dry / wet / snow everywhere else.
+function M.label(compound) return T.labels[compound] or T.labels.dry end
 function M.new(compound)
-    return {condition=1.0,compound=compound or "dry"}
+    return {condition=1.0,compound=compound or "dry",damage=0,set=1}
 end
+-- A fresh set: the service is the only place that calls this (new rubber, the damage is gone with the old set).
 function M.reset(t,compound)
     t.condition=1.0
+    t.set=(t.set or 0)+1
+    t.damage=0;t.damage_cause=nil;t.damage_time=nil;t.scrub=0;t.overload=0
     if compound then t.compound=compound end
 end
 -- One fixed step of wear for one racer. `kart` is the controller state (speed/visual_steer/drifting/brake/grounded),
@@ -53,8 +59,10 @@ function M.step(t,kart,gameplay,dt)
     local wet,snow=M.road(gameplay)
     wear=wear*(1+(T.wet_load-1)*wet+(T.snow_load-1)*snow)
     local ideal=T.compounds[t.compound] or T.compounds.dry
-    local wrong=math.max(clamp(math.abs(wet-ideal.wet_ideal)-.35,0,1),clamp(math.abs(snow-ideal.snow_ideal)-.35,0,1))
-    t.condition=clamp(t.condition-T.base_wear*wear*(1+(T.wrong_compound_load-1)*wrong)*dt,0,1)
+    local wrong=math.max(clamp(math.abs(wet-ideal.wet_ideal)-T.fit_slack,0,1),clamp(math.abs(snow-ideal.snow_ideal)-T.fit_slack,0,1))
+    -- a damaged set wears out faster (a cause the driver can see in the damage readout, repaired only by new rubber)
+    local hurt=1+D.wear_gain*(t.damage or 0)
+    t.condition=clamp(t.condition-T.base_wear*wear*hurt*(1+(T.wrong_compound_load-1)*wrong)*dt,0,1)
 end
 -- The grip lost at a condition, 0 .. the table maximum. Linear between the breakpoints.
 function M.lose(t)
@@ -70,6 +78,21 @@ end
 -- both gently). Written onto the kart in the same window as weather (runtime), read by the controller.
 function M.scale(t,gameplay)
     local wet,snow=M.road(gameplay)
-    return (1-M.lose(t))*M.fit(t.compound,wet,snow)
+    return (1-M.lose(t))*M.fit(t.compound,wet,snow)*(1-D.grip_loss*(t.damage or 0))
+end
+-- The pace a set costs: grip alone barely changes a lap (measured, docs/pit-strategy.md), so the whole loss of a set - wear, damage and a
+-- compound that does not fit the road - also reaches the kart as a top-speed and a traction multiplier. One formula, identical for the
+-- player and every driver; (1,1) for a set that costs nothing. Returns the speed and traction multipliers.
+function M.pace(t,gameplay)
+    local loss=math.min(1-M.scale(t,gameplay),T.pace_loss_cap)       -- the cap: a driver who never stops is slow, never stranded
+    if loss<=0 then return 1,1 end
+    return 1-T.pace_speed*loss,1-T.pace_traction*loss
+end
+-- The damaged set also slips earlier and steers a little less (still fully controllable: the losses are capped by data).
+-- Returns slide and steer multipliers; (1,1) for an undamaged set, so a healthy racer is untouched.
+function M.damage_scales(t)
+    local d=t.damage or 0
+    if d<=0 then return 1,1 end
+    return 1-D.slide_loss*d,1-D.steer_loss*d
 end
 return M

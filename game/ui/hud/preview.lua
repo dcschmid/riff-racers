@@ -145,11 +145,48 @@ function SCRIPTS.rivalry(p,dt)
     if p.t>.8 and n>p.index then p.index=n;events.emit(p.s.bus,"rivalry_change",{holder=2,target=1,from=3,to=4}) end
     if p.t>40 then p.restart=true end
 end
+-- The tyre panel on a frozen grid (grid_rain / grid_dry / grid_snow): the race never leaves "ready", so a screenshot is deterministic.
+local GRIDS={
+    grid_rain={sky="HEAVY RAIN",road="WET",ladder="rain",pick="wet",confident=false,
+        stretch={{"EARLY","RAIN",95},{"MID","RAIN",95},{"LATE","RAIN LIKELY",70}}},
+    grid_dry={sky="CLEAR",road="DRY",ladder="rain",pick="dry",confident=false,
+        stretch={{"EARLY","DRY",0},{"MID","RAIN POSSIBLE",25},{"LATE","RAIN LIKELY",60}}},
+    grid_snow={sky="HEAVY SNOW",road="SNOW",ladder="snow",pick="snow",confident=true,
+        stretch={{"EARLY","SNOW",95},{"MID","SNOW",95},{"LATE","SNOW LIKELY",65}}},
+}
+local function grid_session(def,difficulty_id)
+    local s=fresh("ready",0,3,difficulty_id)
+    s.pit={busy={}};s.weather={profile={ladder=def.ladder},enabled=true}
+    local stretch={}
+    for i,row in ipairs(def.stretch) do stretch[i]={name=row[1],text=row[2],percent=row[3]} end
+    s.tyre_panel={[1]={now={sky=def.sky,road=def.road},stretch=stretch,pick=def.pick,confident=def.confident,reason=""}}
+    s.tyre_pick={[1]=def.pick};s.grid_tyres={[1]=def.pick}
+    return s
+end
+for name in pairs(GRIDS) do SCRIPTS[name]=function() end end
+-- The pit assistant on a racing session whose rubber is nearly spent (assist_dry / assist_rain / assist_snow): the scenario reloads every 3.5 s,
+-- so the message (held for 5 s from its first frame) is always on screen and a screenshot is deterministic.
+local ASSISTS={
+    assist_dry={compound="dry",road={dry=true,term=0,snow_share=0}},
+    assist_rain={compound="dry",road={dry=false,term=.8,snow_share=0}},
+    assist_snow={compound="dry",road={dry=false,term=.8,snow_share=.9}},
+}
+local function assist_session(def,difficulty_id)
+    local s=fresh("racing",52,nil,difficulty_id)
+    s.pit={busy={},anchors={bays={{},{},{},{},{},{}}}};s.pit_log={}
+    s.weather={gameplay=def.road,enabled=false}
+    local k=s.karts[1]
+    k.tyres={condition=.27,compound=def.compound,damage=0,set=1}
+    s.race.drivers[1].laps=4
+    s.race.track=s.race.track or s.track
+    return s
+end
+for name in pairs(ASSISTS) do SCRIPTS[name]=function(p,dt) drive(p,dt);if p.t>3.5 then p.restart=true end end end
 function M.new(name,difficulty_id)
     local p={name=SCRIPTS[name] and name or "race",difficulty_id=difficulty_id,t=0,index=0}
     p.script=SCRIPTS[p.name]
     local function build()
-        p.s=p.name=="start" and fresh("countdown",0,3,difficulty_id) or fresh("racing",52,nil,difficulty_id)
+        p.s=GRIDS[p.name] and grid_session(GRIDS[p.name],difficulty_id) or ASSISTS[p.name] and assist_session(ASSISTS[p.name],difficulty_id) or p.name=="start" and fresh("countdown",0,3,difficulty_id) or fresh("racing",52,nil,difficulty_id)
         p.t,p.index,p.restart,p.flipped,p.sent=0,0,false,false,false
         if p.name=="start" then p.s.race.drivers[1].position=1 end
     end

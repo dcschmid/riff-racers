@@ -1,0 +1,707 @@
+{
+  "w01_01_iron_chorus": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/w01_01_iron_chorus_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "68046e7925466f9c4fb7ae0ecc416db52fab1f2e8bcdd5f974728721ff610060",
+    "source": "assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav",
+    "sha256": "fcf2e1f289f9de7ddc8af8ef8a0ecfa66669250ab4febfd42b20941335d22c86",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174525_instrumental-1980s-nwobhm-and-traditiona.wav",
+    "raw_sha256": "6bc17041c53f884340cd36919a911278f5bcb0ee567ed5a319fa349235ca47fb",
+    "selected_take": "w01_01_iron_chorus_A",
+    "seed": 3101,
+    "candidates": [
+      "w01_01_iron_chorus_A",
+      "w01_01_iron_chorus_B"
+    ],
+    "duration": 146.72,
+    "raw_duration": 209.2,
+    "raw_clip_fraction": 1.0107950924155513e-05,
+    "edit": {
+      "bpm_hint": 111.1111111111111,
+      "bars_hint": 68,
+      "spectral_distance": 0.9919492809860795,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        14.22,
+        160.94
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-13.49",
+      "input_tp": "0.30",
+      "input_lra": "2.00",
+      "input_thresh": "-23.49",
+      "output_i": "-17.67",
+      "output_tp": "-4.00",
+      "output_lra": "1.70",
+      "output_thresh": "-27.67",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.33"
+    },
+    "gain_db": -4.51,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "w01_02_razorline_riot": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/w01_02_razorline_riot_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "40ad276550266d7af631b414d50b5fb69740dbad3667e6fb16e93c267d02889d",
+    "source": "assets/audio/source/gaf/w01_02_razorline_riot_phrase-v2.wav",
+    "sha256": "27756e0b54657d4aa31266b76025350b2ca77a63e57971065389e3f3b79ea747",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174729_instrumental-late-1980s-old-school-thras.wav",
+    "raw_sha256": "a9e592ef9ddc6a65090decca394424ced2097737f50e8dbad5c3a85abbb27150",
+    "selected_take": "w01_02_razorline_riot_A",
+    "seed": 3102,
+    "candidates": [
+      "w01_02_razorline_riot_A",
+      "w01_02_razorline_riot_B"
+    ],
+    "duration": 192.14,
+    "raw_duration": 210.0,
+    "raw_clip_fraction": 1.0069444444444445e-05,
+    "edit": {
+      "bpm_hint": 100.0,
+      "bars_hint": 80,
+      "spectral_distance": 1.1530600748459499,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        11.120000000000001,
+        203.26
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-14.03",
+      "input_tp": "0.92",
+      "input_lra": "2.20",
+      "input_thresh": "-24.05",
+      "output_i": "-17.24",
+      "output_tp": "-4.00",
+      "output_lra": "2.50",
+      "output_thresh": "-27.25",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.76"
+    },
+    "gain_db": -4.92,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "w01_03_into_the_cathedral": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/w01_03_into_the_cathedral_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "4d1fcc54c33c8f73e36b5771b8e93fadb5f7e70c5b388da884c877dd35638897",
+    "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_phrase-v2.wav",
+    "sha256": "3af0dc22e68d675f0066b718c7e831cb03be971354ea63a37ba8a92298e50b38",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-174950_instrumental-gothic-doom-metal-with-a-st.wav",
+    "raw_sha256": "9667b6d9bb8c4305aa3f0614eb396be7333cc67a52066ba34c3f3ede526b4e79",
+    "selected_take": "w01_03_into_the_cathedral_B",
+    "seed": 3203,
+    "candidates": [
+      "w01_03_into_the_cathedral_A",
+      "w01_03_into_the_cathedral_B"
+    ],
+    "duration": 199.58,
+    "raw_duration": 224.4,
+    "raw_clip_fraction": 1.0073158051099228e-05,
+    "edit": {
+      "bpm_hint": 125.0,
+      "bars_hint": 104,
+      "spectral_distance": 0.9433357069889704,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        17.68,
+        217.26
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-12.33",
+      "input_tp": "0.37",
+      "input_lra": "9.20",
+      "input_thresh": "-22.69",
+      "output_i": "-16.00",
+      "output_tp": "-4.00",
+      "output_lra": "3.50",
+      "output_thresh": "-26.00",
+      "normalization_type": "dynamic",
+      "target_offset": "-2.00"
+    },
+    "gain_db": -5.67,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "w01_04_thunderforge": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/w01_04_thunderforge_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "dbfa92e33d943973e178d48d9dce59de506b3cb4e6956d206c0818575c051df6",
+    "source": "assets/audio/source/gaf/w01_04_thunderforge_phrase-v2.wav",
+    "sha256": "826006f643e14659371ff7e4e0dbf0c0ee574a42c4e152de26a6a7f4a86f5191",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175032_instrumental-european-melodic-power-meta.wav",
+    "raw_sha256": "01bfc88bd19fcce84769c312ec7058833abf7c30410ba35cb421fa2277e54a66",
+    "selected_take": "w01_04_thunderforge_A",
+    "seed": 3104,
+    "candidates": [
+      "w01_04_thunderforge_A",
+      "w01_04_thunderforge_B"
+    ],
+    "duration": 176.0,
+    "raw_duration": 210.0,
+    "raw_clip_fraction": 1.0119047619047619e-05,
+    "edit": {
+      "bpm_hint": 60.0,
+      "bars_hint": 44,
+      "spectral_distance": 0.8634693920612335,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        17.54,
+        193.54
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-11.56",
+      "input_tp": "0.32",
+      "input_lra": "2.80",
+      "input_thresh": "-21.56",
+      "output_i": "-17.08",
+      "output_tp": "-4.00",
+      "output_lra": "1.70",
+      "output_thresh": "-27.08",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.92"
+    },
+    "gain_db": -6.4399999999999995,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "w01_05_frostfire_run": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/w01_05_frostfire_run_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "0a0f43cec40280bf791b676c6fff16f6dd4b72f0a0324912a0ba8105d4dd6761",
+    "source": "assets/audio/source/gaf/w01_05_frostfire_run_phrase-v2.wav",
+    "sha256": "7bc58d35f77f7a17d3132a9c8425fde59c8ffd1785942094a2fbf9ff43c544ca",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175157_instrumental-gothenburg-style-melodic-de.wav",
+    "raw_sha256": "61412d96d0f5e32ef34bd5ef3e6fd3378e465f391a49e25426d9aa6d008c3da1",
+    "selected_take": "w01_05_frostfire_run_A",
+    "seed": 3105,
+    "candidates": [
+      "w01_05_frostfire_run_A",
+      "w01_05_frostfire_run_B"
+    ],
+    "duration": 145.82,
+    "raw_duration": 239.6,
+    "raw_clip_fraction": 1.0086254869226489e-05,
+    "edit": {
+      "bpm_hint": 78.94736842105263,
+      "bars_hint": 48,
+      "spectral_distance": 0.46190729266718816,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        27.42,
+        173.24
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-13.75",
+      "input_tp": "1.30",
+      "input_lra": "0.60",
+      "input_thresh": "-23.75",
+      "output_i": "-18.00",
+      "output_tp": "-4.00",
+      "output_lra": "0.50",
+      "output_thresh": "-28.00",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.00"
+    },
+    "gain_db": -5.3,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_main_menu": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_main_menu_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "17dd87fbd3709f4cf7d1ca46136d667c884264be64183913cec71388efe86da7",
+    "source": "assets/audio/source/gaf/global_main_menu_phrase-v2.wav",
+    "sha256": "d7ef196abcb42ca1ff0cb854dd4ceb4db050b3d3f35fe59a1ff7b94c31dd0c77",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175322_upbeat-instrumental-hard-rock-with-a-rec.wav",
+    "raw_sha256": "407a47b041f0fde228948ab5fc9eefc8c2c1b25722e1ee9eeed5ae1d5206e3f3",
+    "selected_take": "global_main_menu_A",
+    "seed": 4101,
+    "candidates": [
+      "global_main_menu_A"
+    ],
+    "duration": 36.92,
+    "raw_duration": 90.0,
+    "raw_clip_fraction": 1.0300925925925926e-05,
+    "edit": {
+      "bpm_hint": 130.43478260869566,
+      "bars_hint": 20,
+      "spectral_distance": 0.7534064651831337,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        18.96,
+        55.88
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-12.99",
+      "input_tp": "0.42",
+      "input_lra": "4.80",
+      "input_thresh": "-22.99",
+      "output_i": "-17.55",
+      "output_tp": "-4.00",
+      "output_lra": "5.30",
+      "output_thresh": "-27.55",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.45"
+    },
+    "gain_db": -5.01,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_garage": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_garage_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "6e2d7768f8418864a1ec02927fb38d53c863f050bf37e340e9f0918b9a17840f",
+    "source": "assets/audio/source/gaf/global_garage_phrase-v2.wav",
+    "sha256": "259cbc7c278778dfc4766e5310c9c0258f1fede4ddefbf200ff459ee64851eff",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175342_instrumental-bluesy-hard-rock-groove-wit.wav",
+    "raw_sha256": "34c451264a93d1e7e8c8a32910171ae5d31505af05e10ba98cb78652fc568757",
+    "selected_take": "global_garage_A",
+    "seed": 4102,
+    "candidates": [
+      "global_garage_A"
+    ],
+    "duration": 43.2,
+    "raw_duration": 99.6,
+    "raw_clip_fraction": 1.0249330655957162e-05,
+    "edit": {
+      "bpm_hint": 66.66666666666667,
+      "bars_hint": 12,
+      "spectral_distance": 0.2961569130420685,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        27.5,
+        70.7
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-12.47",
+      "input_tp": "0.11",
+      "input_lra": "2.20",
+      "input_thresh": "-22.47",
+      "output_i": "-17.85",
+      "output_tp": "-5.15",
+      "output_lra": "1.80",
+      "output_thresh": "-27.85",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.15"
+    },
+    "gain_db": -5.529999999999999,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_championship": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_championship_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "0e680b27f742d8f1e4442ae5d55e847fbc2c422cd4d12933be4a37d5b5931501",
+    "source": "assets/audio/source/gaf/global_championship_phrase-v2.wav",
+    "sha256": "6d92287414ffadc0f996c2fd43a7b8b60899e41b58132bccf63e6ae0e5bb53c5",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175403_instrumental-motivational-melodic-metal.wav",
+    "raw_sha256": "e2abf42b8dda4b5d209a6937cd426703f98f858d0cf42e57e1bf3b3168b74025",
+    "selected_take": "global_championship_A",
+    "seed": 4103,
+    "candidates": [
+      "global_championship_A"
+    ],
+    "duration": 41.74,
+    "raw_duration": 104.4,
+    "raw_clip_fraction": 1.0177203065134099e-05,
+    "edit": {
+      "bpm_hint": 115.38461538461539,
+      "bars_hint": 20,
+      "spectral_distance": 0.5304446004904233,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        27.14,
+        68.88
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-13.88",
+      "input_tp": "0.31",
+      "input_lra": "7.60",
+      "input_thresh": "-23.88",
+      "output_i": "-17.48",
+      "output_tp": "-4.00",
+      "output_lra": "7.70",
+      "output_thresh": "-27.48",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.52"
+    },
+    "gain_db": -4.31,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_results": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_results_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "8e315ea8420e0c3640a61aca100066dcd8bfe6c444f8373bacc6a1db96e92ad1",
+    "source": "assets/audio/source/gaf/global_results_phrase-v2.wav",
+    "sha256": "3b78a092e9b2117506b89205b61e0ad7d129aabf06cf62ffbcb5356de050aecf",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175426_instrumental-relaxed-rock-instrumental-a.wav",
+    "raw_sha256": "e98c51248705dbecbd3aeb85a2bd9fcd4614c6182f5348033421e0c59ba2050e",
+    "selected_take": "global_results_A",
+    "seed": 4104,
+    "candidates": [
+      "global_results_A"
+    ],
+    "duration": 37.18,
+    "raw_duration": 64.24,
+    "raw_clip_fraction": 1.0215597758405977e-05,
+    "edit": {
+      "bpm_hint": 103.44827586206897,
+      "bars_hint": 16,
+      "spectral_distance": 0.7676834138302967,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        16.82,
+        54.0
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-12.86",
+      "input_tp": "0.62",
+      "input_lra": "0.90",
+      "input_thresh": "-22.86",
+      "output_i": "-17.90",
+      "output_tp": "-4.09",
+      "output_lra": "1.00",
+      "output_thresh": "-27.90",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.10"
+    },
+    "gain_db": -5.140000000000001,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_podium": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_podium_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "322c77cf40062908a4819175bdbc2bcda8ca1d8ef0f81d412ad2bcf65ee2e55f",
+    "source": "assets/audio/source/gaf/global_podium_phrase-v2.wav",
+    "sha256": "0970f402600aa7c367a5b32b4aeaa885077c9618a47b61cfeecbaca5f00f601a",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175444_instrumental-celebratory-classic-metal-g.wav",
+    "raw_sha256": "729321999662850a58de97e33a9a10afa7c4c93127ff0d9080f432276bc37e63",
+    "selected_take": "global_podium_A",
+    "seed": 4105,
+    "candidates": [
+      "global_podium_A"
+    ],
+    "duration": 69.84,
+    "raw_duration": 69.84,
+    "raw_clip_fraction": 1.0291380297823597e-05,
+    "edit": {
+      "method": "complete one-shot with 30ms entry and 250ms tail fades"
+    },
+    "loudness": {
+      "input_i": "-10.40",
+      "input_tp": "0.25",
+      "input_lra": "14.50",
+      "input_thresh": "-21.16",
+      "output_i": "-17.79",
+      "output_tp": "-4.00",
+      "output_lra": "7.20",
+      "output_thresh": "-27.91",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.21"
+    },
+    "gain_db": -7.6,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_champion": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_champion_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "1e4bb2e67ed6335b4812fc595d28102ae12b4dcdc92b87871c7c5e9b278078b2",
+    "source": "assets/audio/source/gaf/global_champion_phrase-v2.wav",
+    "sha256": "a865c49165f66105ceb04cf238f689463ac92f26c15cfb9a2cf06c6c9683a447",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175502_instrumental-grand-melodic-power-metal-v.wav",
+    "raw_sha256": "617934a4606d21b6b4620e58b45f71dce8f202c3794f2ab069ee7f5e9e6f5d6a",
+    "selected_take": "global_champion_A",
+    "seed": 4106,
+    "candidates": [
+      "global_champion_A"
+    ],
+    "duration": 124.8,
+    "raw_duration": 124.8,
+    "raw_clip_fraction": 1.009949252136752e-05,
+    "edit": {
+      "method": "complete one-shot with 30ms entry and 250ms tail fades"
+    },
+    "loudness": {
+      "input_i": "-11.33",
+      "input_tp": "0.32",
+      "input_lra": "3.20",
+      "input_thresh": "-21.34",
+      "output_i": "-17.02",
+      "output_tp": "-4.00",
+      "output_lra": "2.30",
+      "output_thresh": "-27.03",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.98"
+    },
+    "gain_db": -6.67,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "global_riff_rewind": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/global_riff_rewind_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "90f76d3ebd76436e7ac93c7b8e1e1eb006690d8d8cd2287237b765cf2d8bbf2c",
+    "source": "assets/audio/source/gaf/global_riff_rewind_phrase-v2.wav",
+    "sha256": "e6e8c7a66fd365dd04f71649171207fd2f2c88fd212eb6a365c0291e45177e44",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/music/20261108-175529_instrumental-punchy-arcade-racing-hard-r.wav",
+    "raw_sha256": "add0de32be8b74b1c4ca64c62bd4bd854ccdd4c89e4648998a3bb04403999948",
+    "selected_take": "global_riff_rewind_A",
+    "seed": 4107,
+    "candidates": [
+      "global_riff_rewind_A"
+    ],
+    "duration": 44.3,
+    "raw_duration": 89.2,
+    "raw_clip_fraction": 1.062686846038864e-05,
+    "edit": {
+      "bpm_hint": 130.43478260869566,
+      "bars_hint": 24,
+      "spectral_distance": 0.32633007829603944,
+      "method": "onset-grid and recurrent spectral phrase proposal; human review pending",
+      "region": [
+        12.96,
+        57.26
+      ],
+      "overlap": 0.02
+    },
+    "loudness": {
+      "input_i": "-15.37",
+      "input_tp": "0.14",
+      "input_lra": "2.00",
+      "input_thresh": "-25.37",
+      "output_i": "-18.27",
+      "output_tp": "-4.00",
+      "output_lra": "2.20",
+      "output_thresh": "-28.27",
+      "normalization_type": "dynamic",
+      "target_offset": "0.27"
+    },
+    "gain_db": -4.14,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "ambient_arena": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/ambient_arena_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "4d0ecaaa8ba6d33ee4331eff937351dcee68bbe5d90c939bd57483e7ed0391b4",
+    "source": "assets/audio/source/gaf/ambient_arena_phrase-v2.wav",
+    "sha256": "65d55f1d822de081695b09272cc0404e7f4abb4fcb617fe2e8b25026e951fb36",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175552_distant-outdoor-arena-crowd-wash-light-w.wav",
+    "raw_sha256": "f1d4666c235d2ed815e62fcb861c19300a33a9c838a6c4597318c067e2078a8d",
+    "selected_take": "ambient_arena_A",
+    "seed": 5100,
+    "candidates": [
+      "ambient_arena_A"
+    ],
+    "duration": 17.0,
+    "raw_duration": 20.0,
+    "raw_clip_fraction": 0.0,
+    "edit": {
+      "method": "stationary ambience with 1s complementary overlap; listen for repetition",
+      "region": [
+        1.0,
+        18.0
+      ],
+      "overlap": 1.0
+    },
+    "loudness": {
+      "input_i": "-22.71",
+      "input_tp": "-2.88",
+      "input_lra": "5.30",
+      "input_thresh": "-32.71",
+      "output_i": "-19.36",
+      "output_tp": "-4.00",
+      "output_lra": "4.20",
+      "output_thresh": "-29.36",
+      "normalization_type": "dynamic",
+      "target_offset": "1.36"
+    },
+    "gain_db": -1.12,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "ambient_scrapyard": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/ambient_scrapyard_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "fcc91b86ddab5d81760c534bf89e6ba95e06387a943da06958885b874a2a3d0d",
+    "source": "assets/audio/source/gaf/ambient_scrapyard_phrase-v2.wav",
+    "sha256": "0c62f0110e8e074dc3c79862d1815741c132d5cecc00b12ea7ca8098291e2d50",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175557_wind-passing-between-large-metal-shippin.wav",
+    "raw_sha256": "4e50b1e726bffa2ff80fb739fe0d8c5c7f9aa1ae3518e9f2ec1e50194cf3ceaf",
+    "selected_take": "ambient_scrapyard_A",
+    "seed": 5101,
+    "candidates": [
+      "ambient_scrapyard_A"
+    ],
+    "duration": 17.0,
+    "raw_duration": 20.0,
+    "raw_clip_fraction": 0.0,
+    "edit": {
+      "method": "stationary ambience with 1s complementary overlap; listen for repetition",
+      "region": [
+        1.0,
+        18.0
+      ],
+      "overlap": 1.0
+    },
+    "loudness": {
+      "input_i": "-16.55",
+      "input_tp": "0.04",
+      "input_lra": "16.50",
+      "input_thresh": "-27.26",
+      "output_i": "-19.30",
+      "output_tp": "-4.00",
+      "output_lra": "11.20",
+      "output_thresh": "-29.30",
+      "normalization_type": "dynamic",
+      "target_offset": "1.30"
+    },
+    "gain_db": -6.449999999999999,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "ambient_cathedral": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/ambient_cathedral_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "85ccb7269b00f338e932a1d587288ea5c177071e90a35c37e67d74365b598a62",
+    "source": "assets/audio/source/gaf/ambient_cathedral_phrase-v2.wav",
+    "sha256": "56bde28018524bfa66aced16d9787fc959a455586db8a54c2714d55733e18149",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175601_low-wind-resonating-through-tall-empty-s.wav",
+    "raw_sha256": "2dd31f8943074cf657c376534b5102e1cfe1b985ffe11c8a58eaf30f4b076025",
+    "selected_take": "ambient_cathedral_A",
+    "seed": 5102,
+    "candidates": [
+      "ambient_cathedral_A"
+    ],
+    "duration": 17.0,
+    "raw_duration": 20.0,
+    "raw_clip_fraction": 0.0,
+    "edit": {
+      "method": "stationary ambience with 1s complementary overlap; listen for repetition",
+      "region": [
+        1.0,
+        18.0
+      ],
+      "overlap": 1.0
+    },
+    "loudness": {
+      "input_i": "-11.70",
+      "input_tp": "-0.33",
+      "input_lra": "0.80",
+      "input_thresh": "-21.70",
+      "output_i": "-17.80",
+      "output_tp": "-6.37",
+      "output_lra": "0.80",
+      "output_thresh": "-27.80",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.20"
+    },
+    "gain_db": -11.3,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "ambient_forge": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/ambient_forge_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "93c55c593badcef7a85e48ee3c6d20ac22fffdd764528d253cfe61242cd5e3ec",
+    "source": "assets/audio/source/gaf/ambient_forge_phrase-v2.wav",
+    "sha256": "ac9b90ca6737d45e58a0cd7c39bcc4c69c9e3f7b0f307b81df9b15a9a8b48c9b",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175605_mountain-wind-outside-a-distant-working.wav",
+    "raw_sha256": "8de927f31b3d74f2dd7e0e041d8fba7a5776e65aefe5c676d57945a484bddb4f",
+    "selected_take": "ambient_forge_A",
+    "seed": 5103,
+    "candidates": [
+      "ambient_forge_A"
+    ],
+    "duration": 17.0,
+    "raw_duration": 20.0,
+    "raw_clip_fraction": 0.0,
+    "edit": {
+      "method": "stationary ambience with 1s complementary overlap; listen for repetition",
+      "region": [
+        1.0,
+        18.0
+      ],
+      "overlap": 1.0
+    },
+    "loudness": {
+      "input_i": "-23.79",
+      "input_tp": "-10.36",
+      "input_lra": "3.10",
+      "input_thresh": "-33.79",
+      "output_i": "-18.40",
+      "output_tp": "-4.46",
+      "output_lra": "3.00",
+      "output_thresh": "-28.40",
+      "normalization_type": "dynamic",
+      "target_offset": "0.40"
+    },
+    "gain_db": 0,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  },
+  "ambient_frostfire": {
+    "revision": "phrase-v2",
+    "mastered_archive": "/home/danielschmid/dev/github/game-audio-forge/output/riff-racers-v2/masters/ambient_frostfire_phrase-v2_48k.wav",
+    "mastered_archive_sha256": "90767bd5ed74512b74fb15d303bd59d9cf0e40435e194bad2b7a03f426ac3441",
+    "source": "assets/audio/source/gaf/ambient_frostfire_phrase-v2.wav",
+    "sha256": "b39655573a1288aa5317d68b9840290d9990e6c65cdefabe0cb167b715912380",
+    "raw": "/home/danielschmid/dev/github/game-audio-forge/output/sfx/20261108-175609_cold-wind-over-an-icy-mountain-pass-with.wav",
+    "raw_sha256": "5a1400bc9e5aecf10bd942df973e842b858d0a58cbfd04bf6b4e4e31b4023672",
+    "selected_take": "ambient_frostfire_A",
+    "seed": 5104,
+    "candidates": [
+      "ambient_frostfire_A"
+    ],
+    "duration": 17.0,
+    "raw_duration": 20.0,
+    "raw_clip_fraction": 0.0,
+    "edit": {
+      "method": "stationary ambience with 1s complementary overlap; listen for repetition",
+      "region": [
+        1.0,
+        18.0
+      ],
+      "overlap": 1.0
+    },
+    "loudness": {
+      "input_i": "-20.68",
+      "input_tp": "-0.16",
+      "input_lra": "15.00",
+      "input_thresh": "-32.80",
+      "output_i": "-20.22",
+      "output_tp": "-4.00",
+      "output_lra": "5.50",
+      "output_thresh": "-30.53",
+      "normalization_type": "dynamic",
+      "target_offset": "2.22"
+    },
+    "gain_db": -3.84,
+    "status": "provisional",
+    "listening": "Genre, vocal leakage, riff identity and loop phrasing NOT approved"
+  }
+}

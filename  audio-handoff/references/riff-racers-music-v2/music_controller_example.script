@@ -1,0 +1,57 @@
+-- Example ONLY. Attach to a persistent game object named /audio_manager,
+-- with Sound components listed below. Give all sounds group 'music'.
+-- On race themes enable Looping and set Loopcount=0 (infinite).
+-- Does not assume anything about existing Riff Racers scene architecture.
+local TRACKS = {
+    iron_chorus = "#iron_chorus",
+    razorline_riot = "#razorline_riot",
+    into_the_cathedral = "#into_the_cathedral",
+    thunderforge = "#thunderforge",
+    frostfire_run = "#frostfire_run",
+    -- Add menu and results sound components only when those assets exist.
+}
+
+local function play_cue(self, name)
+    local next_url = TRACKS[name]
+    if not next_url then
+        print("music_controller: unknown or unavailable cue " .. tostring(name))
+        return
+    end
+    if self.current == next_url then return end
+    if self.current then sound.stop(self.current) end
+    self.current = next_url
+    sound.play(next_url, { gain = 1.0 })
+end
+
+function init(self)
+    self.current = nil
+    self.user_gain = 0.65  -- placeholder; load actual music preference here
+    self.duck = 1.0
+    sound.set_group_gain(hash("music"), self.user_gain)
+end
+
+function on_message(self, message_id, message, sender)
+    if message_id == hash("music_play") then
+        play_cue(self, message.cue)
+    elseif message_id == hash("music_stop") then
+        if self.current then sound.stop(self.current) end
+        self.current = nil
+    elseif message_id == hash("music_duck") then
+        self.duck = 0.35
+        sound.set_group_gain(hash("music"), self.user_gain * self.duck)
+    elseif message_id == hash("music_restore") then
+        self.duck = 1.0
+        sound.set_group_gain(hash("music"), self.user_gain)
+    elseif message_id == hash("music_volume") then
+        self.user_gain = math.max(0.0, math.min(1.0, message.gain or 0.65))
+        sound.set_group_gain(hash("music"), self.user_gain * self.duck)
+    end
+end
+
+-- Example from race gameplay (update the URL if your game has different ids):
+-- msg.post("/audio_manager#music_controller", "music_play", { cue = "iron_chorus" })
+-- msg.post("/audio_manager#music_controller", "music_duck")    -- pitstop / countdown
+-- msg.post("/audio_manager#music_controller", "music_restore") -- race resumes
+-- msg.post("/audio_manager#music_controller", "music_stop")    -- finish
+-- TODO before production: fades, voice-level crossfades, pause/resume, final-lap arrangement,
+-- scene transitions, audio settings persistence, voice gating, Steam Deck profiling.

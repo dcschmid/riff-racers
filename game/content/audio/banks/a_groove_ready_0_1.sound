@@ -1,4 +1,4 @@
-sound: "/assets/audio/processed/gameplay/groove_ready.wav"
+sound: "/assets/audio/processed/gameplay/groove_ready.ogg"
 looping: 0
 group: "sfx"
 gain: 1

@@ -32,7 +32,10 @@ local function hazard_cues(state,session)
         else
             local stage=gimmicks.stage(h,t)
             local cue=cue_set(h)[stage]
-            if memory.stage~=stage and memory.stage~=nil and cue and gain>.02 then audio.play_world(cue[1],{gain=math.min(1.5,cue[2]*gain),pan=pan}) end
+            if memory.stage~=stage and memory.stage~=nil and cue and gain>.02 then
+                audio.play_world(cue[1],{gain=math.min(1.5,cue[2]*gain),pan=pan})
+                if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6}) end
+            end
             memory.stage=stage
         end
     end

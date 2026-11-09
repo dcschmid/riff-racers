@@ -97,7 +97,7 @@ through the established collection generator; only the active world loads.
 
 ## Source and processing policy
 
-All new audio is CC0-1.0. No attribution-only, NC, GPL-linked, unclear royalty-free
+External sampled SFX must be CC0-1.0. Local project-generated ACE-Step/SA3 outputs use the narrowly validated LicenseRef-Project-Generated provenance exception; see AUDIO_SOUNDTRACK_INTEGRATION.md and audio-production/licenses/GENERATED_OUTPUTS.md. No attribution-only, NC, GPL-linked, unclear royalty-free
 or ripped game audio is allowed. Verify the specific recording's page, not the
 creator's general profile. Canonical provenance remains in
 `assets/licenses/registry.json`; the generated
@@ -122,14 +122,13 @@ Offline tools need Python numpy/scipy/soundfile and ffmpeg with libvorbis.
 accents, noise seeds and peak ceilings. DSP performs mono/44.1 kHz conversion,
 RMS staging per raw layer, bandpass EQ, soft saturation, fades and raised-cosine
 loop overlap. Peaks are limited downward only: quieter material is not all
-normalized to maximum loudness. Short feedback/engine/contact loops are PCM16
-WAV; 10–12 second ambience is Vorbis OGG. All new runtime files live exclusively
+normalized to maximum loudness. Recipes preserve PCM16 WAV processing inputs for short feedback/engine/contact sounds; native playback uses their Vorbis derivatives. Existing 10–12 second ambience remains Vorbis OGG. All new runtime files live exclusively
 in `assets/audio/processed`; source assets do not enter the runtime dependency
 graph. A manifest checks recipe/DSP hashes and output bytes; bit-exact OGG encoding
 keeps repeated processing reproducible with the same toolchain. No track geometry edits
 or asset/collision rebuild were required.
 
-## Future Mureka boundary
+## Legacy Mureka metadata boundary
 
 `audio.hooks` accepts optional callbacks named menu, world_preview, race,
 final_lap, solo, amplify, results and victory. Hooks carry state/route/preview
@@ -143,8 +142,7 @@ Each `game/content/tracks.json` entry may carry a `mureka` block (validated by `
 `music_id` (`mureka.metal.<track_id>`), `status` (`pending` until a real track is attached), `genre`, `bpm`, `mood`
 and `hooks` for menu, preview, race, final_lap, results and victory. Race sessions put it in `session.mureka` and
 `audio.music_hook(name, data)` fills `data.track_id` and `data.mureka` from `audio.music_context`, so a future player
-can pick a stem set per track without any track branch in the audio code. No music playback exists; the hooks only
-carry metadata. Genres/BPM: Razorline Riot (thrash, 176), Machine Reign (industrial, 120), Cathedral of Ash (doom, 74),
+can pick a stem set per track without any track branch in the audio code. Those legacy labels do not select the current local soundtrack; actual playback uses music.json and the persistent coordinator described in AUDIO_SOUNDTRACK_INTEGRATION.md. Genres/BPM: Razorline Riot (thrash, 176), Machine Reign (industrial, 120), Cathedral of Ash (doom, 74),
 Frostfire Run (folk metal, 140); Iron Chorus has no `mureka` block yet (world tempo 148). Each overlay's music block
 (`bpm`, `beats_per_section`, `sections`) uses the same tempo, so Groove/Amplify pulses and the BPM-locked Machine
 Rhythm hazards stay in time with a future track.
@@ -188,3 +186,7 @@ Codex/Claude work: alter allocation/lifecycle, native sound controls, event
 semantics, collision/landing telemetry, music synchronization/streaming, new world
 bank ownership, platform backend diagnosis or performance budgets. See sfx.md
 for the concrete sound behavior and this pass's evidence.
+
+## Current local soundtrack and Ogg runtime
+
+See [AUDIO_SOUNDTRACK_INTEGRATION.md](AUDIO_SOUNDTRACK_INTEGRATION.md) for the 2026-11-08 provisional ACE-Step soundtrack. All native Sound resources now use Vorbis; existing processed WAVs remain unchanged as derivative inputs. `tools/audio_pipeline/vorbis.py` records the 72 additional Ogg exports and source/output hashes. Re-export with `.cache/ui-qa/bin/python tools/audio ogg-process`, then `./tools/assets data`.

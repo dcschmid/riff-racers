@@ -15,6 +15,18 @@ function M.camera(self)
     local view=vmath.matrix4_look_at(position,vmath.vector3(t[1],t[2],t[3]),vmath.vector3(0,1,0))
     go.set_position(position,"/camera");go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),"/camera")
 end
+function M.step(self,session)
+    local intro=session.intro
+    require("game.main.intro_probe").step(session)
+    if not intro or not intro.finished or intro.released then return end
+    intro.released=true
+    if intro.ducked then require("game.core.audio.service").music_hook("duck",{seconds=-1}) end
+    self.reveal=false;session.shell_reveal=false
+    input.clear(self.input,true);require("game.core.input.devices").clear()
+    require("game.main.cameras").reset(self,session)
+    require("game.main.cameras").publish(self,session)
+    msg.post("app:/app#controller","race_intro_done",{seen=intro.seen})
+end
 function M.message(self,id,message,restart)
     if id~=hash("shell_control") then return end
     local session=bridge.current;input.clear(self.input);require("game.core.input.devices").clear()
@@ -23,14 +35,29 @@ function M.message(self,id,message,restart)
         require("game.main.rewind").start(self,session)
     elseif command=="rewind_stop" then
         require("game.main.rewind").stop(self,session)
-    elseif command=="present" then self.reveal=true;session.shell_reveal=true
+    elseif command=="present" then
+        if session.intro and not session.intro.finished then
+            self.reveal=true;session.shell_reveal=true;session.intro.active=true;require("game.main.cameras").publish(self,session)
+        else
+            self.reveal=false;session.shell_reveal=false;race_manager.start(session.race)
+            msg.post("app:/app#controller","race_intro_done",{seen=false})
+        end
     elseif command=="start" then
-          self.reveal=false;session.shell_reveal=false;require("game.main.cameras").reset(self,session);race_manager.start(session.race)
+          if session.intro then race_manager.skip_intro(session.race);M.step(self,session)
+          else
+              self.reveal=false;session.shell_reveal=false;require("game.main.cameras").reset(self,session);race_manager.start(session.race)
+              msg.post("app:/app#controller","race_intro_done",{seen=false})
+          end
     elseif command=="pause" then session.race.paused=true;sound.pause("#music",true)
     elseif command=="resume" then session.race.paused=session.rewind_player and true or false;sound.pause("#music",false)
     elseif command=="retry" then
         self.reveal=false;self.race_options=require("game.app.race_options").runtime(false);restart(self);session=bridge.current
-        session.track_name=M.selected().name;race_manager.start(session.race)
+        session.track_name=M.selected().name
+        if session.intro then self.reveal=true;session.shell_reveal=true;session.intro.active=true;require("game.main.cameras").publish(self,session)
+        else
+            race_manager.start(session.race)
+            msg.post("app:/app#controller","race_intro_done",{seen=false})
+        end
     end
 end
 return M

@@ -2,6 +2,7 @@
 local audio=require "game.core.audio.service"
 local registry=require "game.content.audio.music"
 local player=require "game.core.audio.music_player"
+local scene_audio=require "game.core.audio.music_scene"
 local M={}
 local function cue(id) return registry.cues[id] end
 local function world(id) return registry.worlds[id or M.world_id] end
@@ -13,17 +14,21 @@ local function reset_context(preserve)
         if preserve then player.leave_context(M.state) else player.stop(M.state) end
     end
     M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={};M.sting_seen={}
-    M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0
+    M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
 end
 function M.stop_music() reset_context(false) end
-function M.play_menu_music(world_id,scene)
-    if scene=="rewind" then M.play_results_music(world_id);M.mode="rewind";return end
+function M.play_menu_music(world_id,scene,step)
     local w=world(world_id);if not w then M.stop_music();return end
-    if M.mode=="menu" and M.world_id==world_id then return end
-    if M.mode=="preview" and M.world_id==world_id then M.stop_preview();return end
-    reset_context(true);M.world_id=world_id;M.mode="menu"
-    play(w.menu_music,.65,1)
+    local routing=scene_audio
+    if routing.inherits(scene) and M.state.current then return end
+    local id=routing.cue(w,scene,step) or w.menu_music
+    if not cue(id) then id=w.menu_music;scene=nil;step=nil end
+    if M.mode=="menu" and M.world_id==world_id and M.menu_cue==id then return end
+    if M.mode=="preview" and M.world_id==world_id and M.menu_cue==id then M.stop_preview();return end
+    reset_context(true);M.world_id=world_id;M.mode="menu";M.menu_cue=id;M.menu_scene=scene;M.menu_step=step
+    play(id,.65,1)
+    if cue(id) and not cue(id).loop then player.reserve(M.state,w.results_music) end
 end
 function M.play_track_preview(track_id)
     local track=registry.tracks[track_id];if not track or not M.state then return end
@@ -37,7 +42,7 @@ function M.stop_preview()
     M.mode="menu"
     if not player.resume_menu(M.state) then
         player.cancel(M.state)
-        local w=world();if w then play(w.menu_music,.65,.8) end
+        local w=world();if w then play(M.menu_cue or w.menu_music,.65,.8) end
     end
 end
 function M.start_race_music(track_id,force)
@@ -61,21 +66,20 @@ end
 function M.play_results_music(world_id)
     local w=world(world_id);if not w or not M.state then return end
     if M.mode=="results" and M.world_id==world_id then return end
-    M.preview=nil;M.final_pending=nil;M.mode="results";M.world_id=world_id
+    M.preview=nil;M.final_pending=nil;M.ducks={};M.duck_time=0;M.mode="results";M.world_id=world_id
     M.amplify=false;M.groove={};M.final_energy=0;player.pause(M.state,false)
     play(w.results_music,.65,1.5)
 end
 function M.finish_race() M.play_results_music(M.world_id) end
 function M.restart_music()
-    local mode,track,world_id=M.mode,M.race_id,M.world_id
-    if mode=="rewind" then M.stop_music();M.play_menu_music(world_id,"rewind");return end
+    local mode,track,world_id,scene,step=M.mode,M.race_id,M.world_id,M.menu_scene,M.menu_step
     local preview=M.preview and M.preview.id
     if mode=="race" or mode=="final" then M.start_race_music(track,true)
     elseif mode=="preview" and preview then M.stop_preview();M.play_track_preview(preview)
     else
         M.stop_music()
         if mode=="results" then M.play_results_music(world_id)
-        else M.play_menu_music(world_id) end
+        else M.play_menu_music(world_id,scene,step) end
     end
 end
 function M.pause(paused)
@@ -87,20 +91,22 @@ function M.sting(name)
         M.sting_seen[name]=true;M.stingers[#M.stingers+1]=id
     end
 end
-function M.duck(seconds)
-    if M.state then M.duck_time=math.max(M.duck_time or 0,seconds or .6) end
+function M.duck(seconds,reason,active)
+    if not M.state then return end
+    if reason then M.ducks=M.ducks or {};M.ducks[reason]=active and true or nil
+    else M.duck_time=seconds and seconds<0 and 0 or math.max(M.duck_time or 0,seconds or .6) end
 end
 function M.update(dt)
     if not M.state then return end
     player.update(M.state,dt)
     if M.state.paused then return end
     M.duck_time=math.max(0,(M.duck_time or 0)-dt)
-    local target=M.duck_time>0 and 10^(-3/20) or 1
+    local target=(M.duck_time>0 or next(M.ducks or {})) and 10^(-3/20) or 1
     M.state.duck=M.state.duck+(target-M.state.duck)*(1-math.exp(-dt/.12))
     local prefs=require "game.core.preferences.runtime"
     local db=prefs.get("audio.dynamic_music") and math.max(M.final_energy or 0,M.amplify and 1 or next(M.groove or {}) and .5 or 0) or 0
     M.state.energy=M.state.energy+(10^(db/20)-M.state.energy)*(1-math.exp(-dt/.4))
-    M.state.mix=(M.muted or ((M.mode=="menu" or M.mode=="preview") and not prefs.get("audio.menu_music"))) and 0 or 1
+    M.state.mix=(M.muted or (scene_audio.menu_setting(M.mode,M.menu_scene) and not prefs.get("audio.menu_music"))) and 0 or 1
     local current=M.state.current
     if M.preview then
         M.preview.wait=M.preview.wait-dt
@@ -122,16 +128,17 @@ function M.update(dt)
         end
         if boundary or request.wait<=0 then M.final_pending=nil;play(request.cue,.8,.8) end
     end
-    if current and not current.loop and current.time>=current.duration-2 and not M.state.destination then
+    if current and not current.loop and current.time>=current.duration-(M.mode=="menu" and .8 or 2) and not M.state.destination then
         if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,.8,1)
         elseif M.mode=="preview" then M.stop_preview()
-        elseif M.mode=="results" or M.mode=="rewind" then play(world().results_music,.65,.8) end
+        elseif M.mode=="results" then play(world().results_music,.65,.8)
+        elseif M.mode=="menu" then M.menu_cue=world().results_music;play(M.menu_cue,.65,.8) end
     end
     if current and not player.valid(current) and not M.state.destination then
         if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,.8,.3)
         elseif M.mode=="preview" then M.stop_preview()
-        elseif M.mode=="results" or M.mode=="rewind" then play(world().results_music,.65,.3)
-        elseif M.mode=="menu" then play(world().menu_music,.65,.3) end
+        elseif M.mode=="results" then play(world().results_music,.65,.3)
+        elseif M.mode=="menu" then play(M.menu_cue or world().menu_music,.65,.3) end
     end
     if M.mode=="results" and current and not M.state.sting
         and not M.state.fade and not M.state.destination and #M.stingers>0 then
@@ -142,7 +149,7 @@ function M.init(prefix,world_id,clock)
     M.state=player.new(prefix);M.world_id=world_id;M.stingers={};M.sting_seen={};M.groove={};M.commands={}
     M.clock=clock or (socket and socket.gettime);M.wall_time=M.clock and M.clock() or 0
     for _,id in ipairs(registry.optional_fallbacks or {}) do print("MUSIC optional cue unavailable; main fallback: "..id) end
-    audio.hooks.menu=function(d) M.play_menu_music(d.world_id or M.world_id,d.scene) end
+    audio.hooks.menu=function(d) M.play_menu_music(d.world_id or M.world_id,d.scene,d.step) end
     audio.hooks.world_preview=function(d)
         if d.track then M.play_track_preview(d.track.id)
         elseif d.world then M.play_menu_music(d.world.id) end
@@ -158,9 +165,7 @@ function M.init(prefix,world_id,clock)
     for _,name in ipairs({"victory","new_record","reward_unlock"}) do
         local key=name;audio.hooks[name]=function() M.sting(key) end
     end
-    audio.hooks.duck=function(d)
-        if not d.reason then M.duck(d.seconds) end
-    end
+    audio.hooks.duck=function(d) M.duck(d.seconds,d.reason,d.active) end
 end
 function M.finalize()
     M.executing=true;M.stop_music();M.executing=false

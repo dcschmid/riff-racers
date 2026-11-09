@@ -12,4 +12,4 @@ return {version=1,hz=20,pre=3,post=4,max_clips=6,max_per_kind=2,max_seconds=36,
         save="GREAT SAVE",jump="PERFECT LANDING",airtime="BIG AIR",pit="PITSTOP MASTERCLASS",
         drift="DRIFT MASTER",pass="EPIC OVERTAKE",finish="RACE TO THE LINE",close="CLOSE CALL",
         undercut="UNDERCUT PAYS OFF",overcut="OVERCUT WORKS",gamble="WEATHER GAMBLE",bad_stop="STOP GONE WRONG",
-        damage_loss="TYRE DAMAGE COST PLACES",tyre_pass="TYRE STRATEGY PASS",rival_split="RIVAL SPLIT"}}
+        damage_loss="DAMAGE COST PLACES",tyre_pass="TYRE STRATEGY PASS",rival_split="RIVAL SPLIT"}}

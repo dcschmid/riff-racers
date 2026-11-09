@@ -1,0 +1,2 @@
+name: "music_global_riff_rewind"
+embedded_instances { id: "music" data: "components { id: \"m_global_riff_rewind\" component: \"/game/content/audio/banks/m_global_riff_rewind.sound\" }\n" }
