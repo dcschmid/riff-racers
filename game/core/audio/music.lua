@@ -17,7 +17,8 @@ local function reset_context(preserve)
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
 end
 function M.stop_music() reset_context(false) end
-function M.play_menu_music(world_id)
+function M.play_menu_music(world_id,scene)
+    if scene=="rewind" then M.play_results_music(world_id);M.mode="rewind";return end
     local w=world(world_id);if not w then M.stop_music();return end
     if M.mode=="menu" and M.world_id==world_id then return end
     if M.mode=="preview" and M.world_id==world_id then M.stop_preview();return end
@@ -67,6 +68,7 @@ end
 function M.finish_race() M.play_results_music(M.world_id) end
 function M.restart_music()
     local mode,track,world_id=M.mode,M.race_id,M.world_id
+    if mode=="rewind" then M.stop_music();M.play_menu_music(world_id,"rewind");return end
     local preview=M.preview and M.preview.id
     if mode=="race" or mode=="final" then M.start_race_music(track,true)
     elseif mode=="preview" and preview then M.stop_preview();M.play_track_preview(preview)
@@ -123,12 +125,12 @@ function M.update(dt)
     if current and not current.loop and current.time>=current.duration-2 and not M.state.destination then
         if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,.8,1)
         elseif M.mode=="preview" then M.stop_preview()
-        elseif M.mode=="results" then play(world().results_music,.65,.8) end
+        elseif M.mode=="results" or M.mode=="rewind" then play(world().results_music,.65,.8) end
     end
     if current and not player.valid(current) and not M.state.destination then
         if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,.8,.3)
         elseif M.mode=="preview" then M.stop_preview()
-        elseif M.mode=="results" then play(world().results_music,.65,.3)
+        elseif M.mode=="results" or M.mode=="rewind" then play(world().results_music,.65,.3)
         elseif M.mode=="menu" then play(world().menu_music,.65,.3) end
     end
     if M.mode=="results" and current and not M.state.sting
@@ -140,7 +142,7 @@ function M.init(prefix,world_id,clock)
     M.state=player.new(prefix);M.world_id=world_id;M.stingers={};M.sting_seen={};M.groove={};M.commands={}
     M.clock=clock or (socket and socket.gettime);M.wall_time=M.clock and M.clock() or 0
     for _,id in ipairs(registry.optional_fallbacks or {}) do print("MUSIC optional cue unavailable; main fallback: "..id) end
-    audio.hooks.menu=function(d) M.play_menu_music(d.world_id or M.world_id) end
+    audio.hooks.menu=function(d) M.play_menu_music(d.world_id or M.world_id,d.scene) end
     audio.hooks.world_preview=function(d)
         if d.track then M.play_track_preview(d.track.id)
         elseif d.world then M.play_menu_music(d.world.id) end
@@ -156,7 +158,9 @@ function M.init(prefix,world_id,clock)
     for _,name in ipairs({"victory","new_record","reward_unlock"}) do
         local key=name;audio.hooks[name]=function() M.sting(key) end
     end
-    audio.hooks.duck=function(d) M.duck(d.seconds) end
+    audio.hooks.duck=function(d)
+        if not d.reason then M.duck(d.seconds) end
+    end
 end
 function M.finalize()
     M.executing=true;M.stop_music();M.executing=false

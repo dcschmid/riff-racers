@@ -390,3 +390,15 @@ license registry, and processed by deterministic tools/audio recipes. New runtim
 files remain exclusively under assets/audio/processed. Supplied original project
 WAV music has a separate narrow provenance rule and immutable hashes; its stereo
 Vorbis derivatives remain under assets/audio/processed/music.
+
+## Riff Rewind
+
+`core/rewind` observes the existing session bus and stable progress without changing
+handling or AI. A three-second 20-Hz ring and at most six bounded clips record all
+twelve karts, driver cursors, pit service and weather. Final selection is diverse,
+limited to 36 source seconds and result-aware. `app/rewind_flow.lua` holds the race
+proxy until Watch/Skip and the explicit Save/Discard choice are resolved, then
+continues the existing committed result/podium flow. Playback uses a separate
+visual facade (`core/session.presentation`), disables kart collision bodies and
+never resimulates gameplay. Local saved sets are versioned, checksummed, bounded
+and accessible from Track Select. See [riff-rewind.md](riff-rewind.md).

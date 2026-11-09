@@ -72,7 +72,8 @@ end
 function M.sample(state,session,dt)
     local w=session and session.weather
     local paused=session and session.race and session.race.paused
-    if not paused then state.time=(state.time+dt)%20000 end
+    if session and session.rewind_playback then state.time=session.clock.time%20000
+    elseif not paused then state.time=(state.time+dt)%20000 end
     local rain,snow=state.rain,state.snow
     rain.level,snow.level=0,0
     if w and w.enabled then

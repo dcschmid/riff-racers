@@ -36,7 +36,7 @@ function M.step(self,session,dt)
     for i,p in ipairs(session.humans) do chase.step(self.cameras[i],session.karts[p.entrant_id],dt,session.world.camera) end
 end
 function M.publish(self,session)
-    msg.post("@render:","race_views",{mode=session.mode=="coop" and "COOP_SPLITSCREEN" or "SOLO",
+    msg.post("@render:","race_views",{mode=session.mode=="coop" and not session.rewind_player and "COOP_SPLITSCREEN" or "SOLO",
         camera1=msg.url("/camera#camera"),camera2=session.mode=="coop" and self.cameras[2].component or nil})
 end
 return M

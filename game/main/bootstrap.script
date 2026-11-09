@@ -31,6 +31,10 @@ local race_audio=require "game.core.audio.session"
 local devices=require "game.core.input.devices"
 local cameras=require "game.main.cameras"
 local function restart(self)
+    local previous=bridge.current
+    if previous and previous.rewind_player then require("game.main.rewind").stop(self,previous) end
+    if previous and previous.rewind then require("game.core.rewind.recorder").discard(previous.rewind) end
+    bridge.presentation=nil
     local debug=bridge.current and bridge.current.debug
     race_audio.stop()
     bridge.current=runtime.new(world,track,bullet.environment(track),self.race_options)
@@ -54,6 +58,7 @@ local function restart(self)
     self.cut=self.cut_spec~="" and cut_probe.new(bridge.current,self.cut_spec) or nil
     self.pit=self.pit_spec~="" and pit_probe.new(bridge.current,self.pit_spec) or nil
     self.col=self.col_spec~="" and collision_probe.new(bridge.current,self.col_spec) or nil
+    if require("game.main.rewind_probe").enabled() then print("REWIND_NATIVE session track="..bridge.current.track.id.." laps="..bridge.current.track.laps.." racers="..#bridge.current.karts) end
     review.apply(bridge.current)
     self.qa=require("game.main.qa_fixture").new(bridge.current)
     if self.life then life.reset(self.life) end
@@ -100,7 +105,9 @@ function init(self)
     self.pit_spec=require("game.core.build_info").dev_config("racing.pit_probe","")
     self.col_spec=require("game.core.build_info").dev_config("racing.collision_probe","")
     self.probe=input_probe.new()
-    self.race_options=require("game.app.race_options").runtime(self.smoke or self.input_test or self.polish_test or self.lap_profile~="" or self.cut_spec~="" or self.pit_spec~="" or self.col_spec~="")
+    self.rewind_service_probe=require("game.core.build_info").dev_config("racing.rewind_service_probe","0")=="1"
+    local full_grid=require("game.core.build_info").dev_config("racing.rewind_probe","0")=="1"
+    self.race_options=require("game.app.race_options").runtime(not full_grid and (self.smoke or self.input_test or self.polish_test or self.lap_profile~="" or self.cut_spec~="" or self.pit_spec~="" or self.col_spec~=""))
     require("game.main.roster_review").apply(self.race_options)
     local count=self.race_options.difficulty and require("game.core.race.difficulty").grid(track,self.race_options.difficulty,self.race_options.mode) or #require("game.content.racers").entries
     self.racer_view=racer_view.new(vmath.vector4(sky[1],sky[2],sky[3],1),require("game.core.race.participants").entries(count,self.race_options.humans,self.race_options.seed),self.race_options.mode=="coop" and 2 or 1)
@@ -128,6 +135,7 @@ function init(self)
 end
 function fixed_update(self,dt)
     local session=bridge.current
+    if session.rewind_player then return end
     local controls=self.polish and polish_probe.controls(self.polish,session,dt)
         or self.lap and lap_probe.controls(self.lap,session,dt) or self.cut and cut_probe.controls(self.cut,session,dt) or self.pit and pit_probe.controls(self.pit,session,dt) or self.col and collision_probe.controls(self.col,session,dt) or input.read(self.input,true)
     local scripted=session.review_input       -- racing.review_input (art review only): nil until read once, then an empty list in normal play
@@ -136,13 +144,20 @@ function fixed_update(self,dt)
     local capture_drive=self.qa and self.qa.status=="PASSED"
         and require("game.core.build_info").dev_config("racing.cap_continue","0")=="1"
         and (not self.qa.pilot or session.karts[1].pit.s>=session.track.pitlane.path_length-1)
-    if not self.reveal then runtime.step(session,controls,dt,self.autoplay or capture_drive,not self.direct_input and devices.read() or nil) end
+    if not self.reveal then runtime.step(session,controls,dt,self.autoplay or capture_drive,not self.direct_input and not self.lap and not (self.qa and self.qa.pilot) and devices.read() or nil) end
     if self.polish then polish_probe.check(self.polish,session) end
     if self.lap then lap_probe.check(self.lap,session) end
     if self.cut then cut_probe.check(self.cut,session,dt) end
     if self.pit then pit_probe.check(self.pit,session,dt) end
     if self.col then collision_probe.check(self.col,session,dt) end
     if self.qa then require("game.main.qa_observe").check(self.qa,session) end
+    if self.rewind_service_probe and not self.rewind_service_sent and self.qa and self.qa.status=="PASSED" then
+        local mark=session.rewind.pitmarks[1]
+        if mark and mark.release and session.race.elapsed>mark.release+4.1 then
+            self.rewind_service_sent=true
+            msg.post("app:/app#controller","ui_command",{command="rewind_service_probe"})
+        end
+    end
     if self.foundation then require("game.main.foundation_probe").check(self.foundation,session,dt) end
     if self.benchmark then require("game.main.human_benchmark").check(self.benchmark,session,dt) end
     if self.automation then require("game.main.automation").check(self.automation,session,dt) end
@@ -161,6 +176,10 @@ function update(self,dt)
     if self.notify_ready then cameras.publish(self,bridge.current);msg.post("app:/app#controller","race_ready");self.notify_ready=false end
     render_benchmark.step(self.render_benchmark)
     local session=bridge.current
+    if session.rewind_player then
+        require("game.main.rewind").step(self,session,dt)
+        return
+    end
     life.step(self.life,session,dt)
     if not session.race.paused then
           cameras.step(self,session,dt)
@@ -209,6 +228,7 @@ function on_input(self,id,action)
     input.event(self.input,id,action)
     if not action.pressed then return end
     local session=bridge.current
+    if session.rewind_player then return false end
     if id==hash("start") or id==hash("pad_start") then
         if session.race.phase=="ready" then
             race_manager.start(session.race)
@@ -239,5 +259,7 @@ function on_input(self,id,action)
 end
 function on_message(self,id,message) shell.message(self,id,message,restart) end
 function final(self)
+    if bridge.current and bridge.current.rewind_player then require("game.main.rewind_probe").stop(bridge.current.rewind_player,bridge.current) end
+    bridge.presentation=nil
     race_audio.stop();sound.stop("#music");bridge.current=nil;msg.post(".","release_input_focus")
 end

@@ -7,6 +7,7 @@ local participants=require "game.core.race.participants"
 local M={}
 -- A finalized championship race trades its race proxy for the 3D podium once the RESULTS screen is up (never during the coast).
 local function podium(self)
+    if require("game.app.rewind_flow").pending() then return end
     local r=state.result
     if state.current=="RESULTS" and state.results_final and state.podium and r and not r.championship_error
         and r.mode~="coop" and self.podium_for~=r.race_id then
@@ -15,6 +16,7 @@ local function podium(self)
     end
 end
 function M.update(self,enter)
+    if state.rewind_library_play or state.rewind_loaded then return end
     podium(self)
     local session=bridge.current;if not session then return end
     local d=session.race.drivers[1]
@@ -55,6 +57,7 @@ function M.update(self,enter)
             -- Solo races (championship or Quick Race) end on the 3D podium; the occupants are the finalized top three.
             if r.mode~="coop" and not r.championship_error then state.podium=require("game.ui.championship.stage_data").race(r,r.driver_id) end
             state.results_final=true;state.revision=state.revision+1
+            require("game.app.rewind_flow").finish(self,session,enter)
               msg.post(self.race_url,"shell_control",{command="pause"})
               if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=0,mode=0}) end
               require("game.core.audio.session").pause(true)

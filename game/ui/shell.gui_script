@@ -2,7 +2,8 @@ local state=require "game.app.state"
 local view=require "game.ui.common.view"
 local audio=require "game.ui.common.audio"
 local graphics_panel=require "game.ui.graphics_panel"
-local screens={INTRO=require "game.ui.intro.screen",TITLE=require "game.ui.title.screen",
+local screens={REWIND_OFFER=require "game.ui.rewind.screen",REWIND_PLAY=require "game.ui.rewind.screen",
+    REWIND_SAVE=require "game.ui.rewind.screen",REWIND_LIBRARY=require "game.ui.rewind.screen",INTRO=require "game.ui.intro.screen",TITLE=require "game.ui.title.screen",
     MAIN_MENU=require "game.ui.main_menu.screen",TRACK_SELECT=require "game.ui.track_select.screen",
     CHAMPIONSHIP_SETUP=require "game.ui.championship.setup",CHAMPIONSHIP_STANDINGS=require "game.ui.championship.standings",
     CHAMPIONSHIP_CEREMONY=require "game.ui.championship.ceremony",CAREER=require "game.ui.career.screen",

@@ -20,7 +20,8 @@ end
 -- Once per frame, for every view alike: the kart data (the view dependent fade is applied in `apply`). The clock stops while the game is paused.
 function M.sample(state,session,dt)
     local paused=session and session.race and session.race.paused
-    if not paused then state.time=(state.time+dt)%20000 end
+    if session and session.rewind_playback then state.time=session.clock.time%20000
+    elseif not paused then state.time=(state.time+dt)%20000 end
     state.active=false
     if not (session and session.tyres) then return end
     state.cfg.x=clamp(math.max(.45,quality.current().particles or 1),.45,1.25)

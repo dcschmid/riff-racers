@@ -12,6 +12,7 @@ local PAGES={solo={standings="podium",podium="results",results="performance",per
     coop={standings="performance",performance="rewards",rewards="actions"}}
 local LEAVING={track_select=true,main_menu=true,next_track=true,results_tracks=true,results_world=true,results_difficulty=true}
 function M.enter(self,name)
+    require("game.app.rewind_flow").leaving(self,name)
     if name~="RECONNECT" then state.reconnect_exit_confirm=nil end
     -- Pause, Controls, Settings and Assists opened from Pause form one stack: the race music stays as it is.
     -- Every other destination (main menu, track select, results, the race itself) ends the stack and its state.
@@ -27,7 +28,7 @@ function M.enter(self,name)
         end
     end
     if not keep then pause_flow.clear(self) end
-    if name~="RESULTS" then state.podium=nil end
+    if name~="RESULTS" and not name:match("^REWIND_") then state.podium=nil end
     state.title_leaving=false
     state.current=name;state.revision=state.revision+1;require("game.ui.common.navigation").clear(self.nav);self.state_time=0;self.state_started=socket.gettime()
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
@@ -62,6 +63,7 @@ function M.selected()
     return world,tracks[state.track_index] or tracks[1]
 end
 function M.launch(self,direct)
+    state.rewind_library_play=nil;state.rewind_loaded=nil
     local world,track=M.selected()
     local entry=require("game.core.racers.roster").default_player()
     if state.mode=="coop" and not devices.ready() then M.enter(self,"COOP_LOBBY");return end
@@ -84,6 +86,7 @@ function M.launch(self,direct)
     loader.request(self.loader,{proxy=track.proxy,camera=track.camera,kind="race"})
 end
 function M.pause(self)
+    if state.current=="REWIND_PLAY" then self.rewind_resume=true end
     devices.clear()
     if require("game.core.session").current then require("game.core.session").current.race.paused=true end
     msg.post(self.race_url,"shell_control",{command="pause"})
@@ -93,6 +96,7 @@ function M.pause(self)
     M.enter(self,"PAUSE")
 end
 function M.resume(self,name)
+    if self.rewind_resume then name="REWIND_PLAY";self.rewind_resume=nil end
     if devices.missing() then M.enter(self,"RECONNECT");return end
     devices.clear();self.pause_owner=nil
     msg.post(self.race_url,"shell_control",{command="resume"})
@@ -105,6 +109,7 @@ function M.command(self,command)
         state.revision=state.revision+1;return
     end
     local current=state.current
+    if require("game.app.rewind_flow").command(self,command,M) then return end
     if require("game.app.championship_flow").command(self,command,M) then return end
     if coop.command(self,command,M) then return end
     if pause_flow.command(self,command,M) then return end

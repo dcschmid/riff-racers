@@ -19,11 +19,15 @@ function M.message(self,id,message,restart)
     if id~=hash("shell_control") then return end
     local session=bridge.current;input.clear(self.input);require("game.core.input.devices").clear()
     local command=message.command
-    if command=="present" then self.reveal=true;session.shell_reveal=true
+    if command=="rewind_start" then
+        require("game.main.rewind").start(self,session)
+    elseif command=="rewind_stop" then
+        require("game.main.rewind").stop(self,session)
+    elseif command=="present" then self.reveal=true;session.shell_reveal=true
     elseif command=="start" then
           self.reveal=false;session.shell_reveal=false;require("game.main.cameras").reset(self,session);race_manager.start(session.race)
     elseif command=="pause" then session.race.paused=true;sound.pause("#music",true)
-    elseif command=="resume" then session.race.paused=false;sound.pause("#music",false)
+    elseif command=="resume" then session.race.paused=session.rewind_player and true or false;sound.pause("#music",false)
     elseif command=="retry" then
         self.reveal=false;self.race_options=require("game.app.race_options").runtime(false);restart(self);session=bridge.current
         session.track_name=M.selected().name;race_manager.start(session.race)

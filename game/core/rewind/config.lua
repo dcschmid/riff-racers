@@ -1,0 +1,15 @@
+-- Replay format and editorial policy, independent of world and lap count.
+return {version=1,hz=20,pre=3,post=4,max_clips=6,max_per_kind=2,max_seconds=36,
+    budget=16*1024*1024,frame_bytes=8192,minimum=55,photo_seconds=.05,close_finish_seconds=.4,
+    drift_seconds=2.5,drift_speed=14,duel_seconds=8,collision_speed=7,
+    ai_penalty=20,rival_value=25,fast_pit_seconds=3,strategy_seconds=60,
+    cooldown=8,stable=.65,pass_window=2,
+    scores={photo=100,winning_pass=95,rivalry=90,collision=75,pileup=85,shortcut=80,
+        multi_pass=80,save=75,jump=70,airtime=70,pit=70,drift=55,pass=60,finish=90,close=60,
+        undercut=84,overcut=80,gamble=88,bad_stop=72,damage_loss=78,tyre_pass=90,rival_split=82},
+    labels={photo="PHOTO FINISH",winning_pass="LAST-LAP DRAMA",rivalry="RIVALRY MOMENT",
+        collision="HEAVY CONTACT",pileup="MULTI-KART CONTACT",shortcut="SHORTCUT SURPRISE",multi_pass="EPIC OVERTAKE",
+        save="GREAT SAVE",jump="PERFECT LANDING",airtime="BIG AIR",pit="PITSTOP MASTERCLASS",
+        drift="DRIFT MASTER",pass="EPIC OVERTAKE",finish="RACE TO THE LINE",close="CLOSE CALL",
+        undercut="UNDERCUT PAYS OFF",overcut="OVERCUT WORKS",gamble="WEATHER GAMBLE",bad_stop="STOP GONE WRONG",
+        damage_loss="TYRE DAMAGE COST PLACES",tyre_pass="TYRE STRATEGY PASS",rival_split="RIVAL SPLIT"}}

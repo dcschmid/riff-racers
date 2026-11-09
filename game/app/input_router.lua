@@ -10,7 +10,7 @@ local pause={};for _,id in ipairs({"start","pad_start","back"}) do pause[hash(id
 local CONTINUE_GUARD=.2
 local function reconnect(self,flow)
     if not devices.missing() or not bridge.current then return end
-    if state.current~="RECONNECT" then self.reconnect_return=state.current;self.reconnect_owner=self.pause_owner;self.reconnect_was_paused=bridge.current.race.paused end
+    if state.current~="RECONNECT" then self.reconnect_return=state.current;self.reconnect_owner=self.pause_owner;self.reconnect_was_paused=bridge.current.race.paused and not bridge.current.rewind_player end
     flow.pause(self);flow.enter(self,"RECONNECT")
 end
 -- Local co-op lobby: one device per racer. Confirm joins (or claims a lost slot), again readies, and again continues once
@@ -102,6 +102,15 @@ function M.handle(self,id,action,flow,dispatch)
     -- Start resumes through the Pause screen so its short fade plays (a dialog treats it as NO).
     if state.current=="PAUSE" and action.pressed and id==hash("pad_start") then
         navigation.event(self.nav,id,action);dispatch(self,"resume",action);return true
+    end
+    if state.current=="REWIND_PLAY" then
+        navigation.observe(self.nav,id,action)
+        if fresh and id==hash("pad_start") then flow.pause(self)
+        else
+            local name=navigation.event(self.nav,id,action)
+            dispatch(self,name,action)
+        end
+        return true
     end
     if state.current=="RACE" then
         navigation.observe(self.nav,id,action)

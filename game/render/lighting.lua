@@ -63,7 +63,7 @@ end
 function M.apply(self,constants,inverse_view,player_slot)
     local camera=vmath.vector3(inverse_view.m03,inverse_view.m13,inverse_view.m23)
     constants.cam_world=vmath.vector4(camera.x,camera.y,camera.z,1)
-    local session=bridge.current
+    local session=bridge.presentation or bridge.current
     if not session then
         local stage=bridge.showcase
         if not stage then return end
@@ -104,7 +104,7 @@ function M.apply(self,constants,inverse_view,player_slot)
     local energy,_,pulse=presentation.values(session)
     local time=session.clock.time or 0
     local participant=player_slot and session.humans[player_slot]
-    local player=session.karts[participant and participant.entrant_id or 1]
+    local player=session.karts[session.devcap_target or (participant and participant.entrant_id) or 1]
     local ahead=state.rig.focus_ahead or 0
     local fx=player.x+math.sin(player.yaw)*ahead
     local fz=player.z+math.cos(player.yaw)*ahead

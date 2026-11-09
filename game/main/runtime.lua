@@ -121,6 +121,8 @@ function M.new(world,track,environment,options)
         if options.rivalry_preset and options.rivalry_preset~="" then rivalry.preset(session,session.rivalry,options.rivalry_preset) end
         for i=1,count do session.ai[i].rivals=session.rivalry end
     end
+    session.rewind=require("game.core.rewind.recorder").new()
+    require("game.core.rewind.detect").bind(session)
     return session
 end
 function M.respawn(session,id,reason)
@@ -248,6 +250,8 @@ function M.step(session,input,dt,autoplay,player_inputs)
     telemetry.step(session,dt)
     racecraft.step(session)
     score.tick(session)
+    require("game.core.rewind.recorder").step(session.rewind,session)
+    require("game.core.rewind.detect").step(session,dt)
     for i,d in ipairs(race.drivers) do
         session.karts[i].race_progress=d.progress;session.karts[i].race_finished=d.finished
         local zone=session.track.zone_of and session.track.zone_of[d.node]

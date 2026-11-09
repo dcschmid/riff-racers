@@ -396,6 +396,17 @@ local ok,err=pcall(function()
     end)
     build.dev_config=config
     assert(review_ok,review_error)
+    -- Riff Rewind captures the actual native cursor and seeks it on its isolated facade.
+    go.get=function(_,property) assert(property=="cursor");return .375 end
+    session.rewind={closed=false};view.step(state,session,1/60)
+    assert(session.karts[1].rewind_cursor==.375 and session.karts[1].rewind_clip,"native animation cursor is recorded")
+    session.rewind_playback=true;session.karts[1].rewind_clip="drive_left";session.karts[1].rewind_cursor=.4
+    view.step(state,session,1/60)
+    assert(calls.play[#calls.play].clip=="drive_left","recorded driver pose selected")
+    local seek_count=#calls.play;view.step(state,session,1/60)
+    assert(#calls.play==seek_count,"seeking a clip never restarts it per frame")
+    session.karts[1].rewind_clip="removed_animation";view.step(state,session,1/60)
+    assert(calls.play[#calls.play].clip=="drive_idle","missing replay animation has a safe idle fallback")
 end)
 for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil

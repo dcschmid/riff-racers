@@ -23,6 +23,9 @@ local function menu(self)
     end
 end
 function M.enter(self)
+    if require("game.core.session").current and require("game.core.session").current.rewind_player then
+        self.rewind_pause=true;return require("game.ui.rewind.pause").enter(self)
+    end
     local c,launch=self.carry,state.launch or {}
     self.core_style=true
     local track=launch.track_id and content.track(launch.track_id)
@@ -53,6 +56,7 @@ function M.enter(self)
     end
 end
 function M.update(self,dt)
+    if self.rewind_pause then return require("game.ui.rewind.pause").update(self,dt) end
     local c=self.carry
     local _,leave=chrome.update(self,dt)
     if c.swap_at then
@@ -68,6 +72,7 @@ local function swap(self,confirm,focus_to)
     state.revision=state.revision+1
 end
 function M.action(self,name,action)
+    if self.rewind_pause then return require("game.ui.rewind.pause").action(self,name,action) end
     local c=self.carry
     if c.leave_at then return end
     if c.confirm then

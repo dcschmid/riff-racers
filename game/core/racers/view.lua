@@ -6,6 +6,8 @@ local tyres=require "game.core.racers.tyres"
 local pit_service=require "game.core.racers.pit_service"
 local pedal_curve=require "game.core.racers.pedal_curve"
 local M={}
+local REPLAY_BASE={drive_idle=true,drive_left=true,drive_right=true,drive_accel=true,drive_brake=true,drive_hit=true,
+    garage_idle=true,victory=true,defeat=true,stand_idle=true}
 local function model(id) return msg.url(nil,id,"model") end
 -- Animated drivers (`animated` in racers.json) play their baked clips; `driver_motion` decides when a clip (re)starts.
 local function play(id,clip,review_loop)
@@ -261,7 +263,26 @@ function M.step(state,session,dt)
         end
         weight_transfer(visual,k,dt)
         go.set_rotation(vmath.quat_rotation_z(-(k.roll or 0)*.35),visual.driver)
-        if visual.motion then animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts) end
+        if visual.motion then
+            if session.rewind_playback and k.rewind_clip then
+                local name=k.rewind_clip
+                local known=REPLAY_BASE[name]
+                for _,clip in pairs(visual.motion.extra_clips) do if clip==name then known=true;break end end
+                if not known then name=driver_motion.CLIP.idle end
+                if visual.rewind_clip~=name then
+                    _G.model.play_anim(model(visual.driver),name,go.PLAYBACK_LOOP_FORWARD,{blend_duration=.08,playback_rate=0})
+                    visual.rewind_clip=name
+                end
+                visual.motion.clip=name
+                go.set(model(visual.driver),"cursor",math.min(.9999,known and (k.rewind_cursor or 0) or 0))
+            else
+                visual.rewind_clip=nil
+                animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts)
+                if session.rewind and not session.rewind.closed then
+                    k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(model(visual.driver),"cursor")
+                end
+            end
+        end
         -- Front tyres with a smaller radius turn faster for the same ground speed (own accumulator: no jump at the wrap).
         visual.front_spin=((visual.front_spin or 0)+k.speed/visual.front_radius*dt*(1-visual.tyres.lock_front))%(2*math.pi)
         local front_spin=visual.front_spin
@@ -277,7 +298,7 @@ function M.step(state,session,dt)
             -- The lever follows the pull clip from the frame it starts; at rest (and after the clip) it stands upright.
             local l=visual.lever
             local pulling=visual.motion and visual.motion.clip~=nil and visual.motion.clip==visual.motion.extra_clips.handbrake
-            l.time=pulling and l.time+dt or 0
+            l.time=pulling and (session.rewind_playback and (k.rewind_cursor or 0)*(driver_motion.DURATION[visual.motion.clip] or 1.2) or l.time+dt) or 0
             -- the review loop (racing.review_loop) repeats the clip: the lever repeats with it
             if pulling and visual.review_loop then l.time=l.time%driver_motion.DURATION[visual.motion.clip] end
             local angle=pulling and l.curve[math.min(math.floor(l.time*l.fps)+1,#l.curve)] or 0

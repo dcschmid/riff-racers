@@ -40,8 +40,9 @@ function M.draw(self,pass)
     -- Weather volumes (rain, snow): GPU quads placed around this view's camera, depth-tested, premultiplied alpha, the bloom mask (alpha) untouched.
     local buffers=pass.wx_buffers
     if not buffers then buffers=weather_fx.buffers();pass.wx_buffers=buffers end
-    local session=require("game.core.session").current
-    local focus=session and session.karts and session.karts[pass.player_slot or 1]
+    local bridge=require "game.core.session"
+    local session=bridge.presentation or bridge.current
+    local focus=session and session.karts and session.karts[session.devcap_target or pass.player_slot or 1]
     local rain,snow,sprayed,splashed=weather_fx.apply(self.weather_fx,buffers,constants,focus,session)
     for _,buffer in pairs(buffers) do atmosphere.apply(self.atmosphere,buffer,constants.cam_world) end
     -- Tyre smoke of locked wheels (dry road): its own field and buffer, drawn after the wheel spray.

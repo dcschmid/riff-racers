@@ -71,7 +71,7 @@ function M.step(state,session,dt)
     fx.step(state.fx,session,dt)
     local energy,solo,pulse,beat=presentation.values(session)
     local q=quality.current()
-    local focus=session.karts[1]
+    local focus=session.karts[session.devcap_target or 1]
     -- Crowd animation runs at the quality's update rate (a beat of the crowd needs no more than 30 Hz).
     state.crowd_clock=(state.crowd_clock or 0)+dt
     local crowd_due=state.crowd_clock>=1/q.crowd_rate

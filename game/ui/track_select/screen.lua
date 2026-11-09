@@ -26,6 +26,7 @@ function M.enter(self)
     self.stage_mod.build(self,m)
     self.cardg=setup.layer(self,T.motion.stagger,32);self.into=self.cardg
     self.stage_mod.build_card(self,m)
+    if stage=="track" then view.button(self,900,620,290,"SAVED HIGHLIGHTS","rewind_library",{h=40,size=20}) end
     setup.finish(self)
     if stage=="track" then audio.on_track_highlighted(m.row.track) else audio.on_world_highlighted(m.world) end
 end

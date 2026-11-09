@@ -40,9 +40,17 @@ function M.new(session,name)
     for _,key in ipairs({"steering","look_ahead"}) do if profile[key] then config[key]=profile[key] end end
     config.personalities={profile,profile,profile,profile,profile}
     local p={name=name,config=config,laps={},last=0,counts={},routes={},time=0,music_probe=music_probe,pit=profile.pit,pit_used=0}
-    for i=2,#session.karts do
-        session.race.drivers[i].finished=true
-        session.karts[i].x,session.karts[i].z=3000+i*20,3000
+    local rewind_probe=require("game.core.build_info").dev_config("racing.rewind_probe","0")=="1"
+    local full_grid=rewind_probe or music_probe and require("game.core.build_info").dev_config("racing.music_full_grid","0")=="1"
+    if not full_grid then
+        for i=2,#session.karts do
+            session.race.drivers[i].finished=true
+            session.karts[i].x,session.karts[i].z=3000+i*20,3000
+        end
+    else
+        assert(#session.karts==12,"Full-grid music QA requires twelve racers")
+        for _,driver in ipairs(session.race.drivers) do assert(not driver.finished) end
+        print("MUSIC_FULL_GRID racers="..#session.karts)
     end
     session.track.laps=tonumber(require("game.core.build_info").dev_config("racing.lap_probe_laps","3"))
     for _,name in ipairs({"boost_pad","jump","land","drift_boost","boost_lane","hazard_hit","recovery","jump_landing","remix_activated","remix_ended"}) do
@@ -122,8 +130,8 @@ function M.check(p,session)
              p.counts.boost_lane,p.counts.hazard_hit,p.counts.recovery,p.counts.jump_landing,session.scoring[1].total,route))
         if p.pit then print(string.format("LAP_PROBE_PIT profile=%s used=%d laps=%d recov=%d",p.name,p.pit_used,#p.laps,p.counts.recovery)) end
         if p.music_probe then print(string.format("MUSIC_GAMEPLAY amplify_start=%d amplify_end=%d",p.counts.remix_activated,p.counts.remix_ended)) end
-        if require("game.core.build_info").dev_config("racing.music_probe","0")~="1" then sys.exit(0) end
-    elseif p.time>(p.music_probe and 840 or 360) then
+        if require("game.core.build_info").dev_config("racing.music_probe","0")~="1" and require("game.core.build_info").dev_config("racing.rewind_probe","0")~="1" then sys.exit(0) end
+    elseif p.time>((p.music_probe or require("game.core.build_info").dev_config("racing.rewind_probe","0")=="1") and math.max(840,session.track.laps*300) or 360) then
         print("LAP_PROBE_FAIL timeout",session.karts[1].x,session.karts[1].z); sys.exit(1)
     end
 end

@@ -6,7 +6,7 @@ local state=require "game.app.state"
 local hud=require "game.ui.hud.hud"
 -- Screens that cover or replace the race view. Solo stays visible in RACE_FINISH: the HUD owns the finish card
 -- (game.ui.race.screen draws nothing there for solo); co-op still hides it.
-local HIDDEN={PAUSE=true,HELP=true,RECONNECT=true,RESULTS=true,RACE_LOADING=true,RACE_INTRO=true}
+local HIDDEN={REWIND_OFFER=true,REWIND_PLAY=true,REWIND_SAVE=true,REWIND_LIBRARY=true,PAUSE=true,HELP=true,RECONNECT=true,RESULTS=true,RACE_LOADING=true,RACE_INTRO=true}
 local ctx={dt=0}
 function init(self)
     -- Opt-in art review captures (racing.showcase) frame the characters without HUD.

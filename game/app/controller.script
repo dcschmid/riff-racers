@@ -72,7 +72,7 @@ function init(self)
         if event==window.WINDOW_EVENT_FOCUS_LOST then
             navigation.clear(self.nav)
               devices.clear()
-              if state.current=="RACE" and self.boot~="race" then flow.pause(self) end
+              if (state.current=="RACE" or state.current=="REWIND_PLAY") and self.boot~="race" then flow.pause(self) end
             if bridge.current then msg.post(self.race_url,"shell_control",{command="clear_input"}) end
         end
     end)
@@ -82,6 +82,7 @@ function update(self,dt)
     if self.show_review then require("game.app.show_review_probe").update(self) end
     if self.championship_fixture then require("game.app.championship_probe").update(self,flow) end
     if self.championship_formats then require("game.app.championship_format_probe").update(self,flow) end
+    require("game.app.rewind_flow").update(self,flow)
     require("game.core.launcher").update(state)
     audio.update(dt)
     local music_started=socket.gettime();music.update(dt)
@@ -98,7 +99,7 @@ function update(self,dt)
     for _,key in ipairs({"smoke","input_probe","polish_probe","lap_probe","foundation_probe"}) do
         local v=require("game.core.build_info").dev_config("racing."..key,"");if v~="" and v~="0" then fixture=true end
     end
-    if not fixture or require("game.core.build_info").dev_config("racing.music_probe","0")=="1" then require("game.app.results_flow").update(self,flow.enter) end
+    if not fixture or require("game.core.build_info").dev_config("racing.music_probe","0")=="1" or require("game.core.build_info").dev_config("racing.rewind_probe","0")=="1" then require("game.app.results_flow").update(self,flow.enter) end
     if require("game.core.build_info").dev_config("racing.music_probe","0")=="1" then require("game.app.music_probe").update(self,music.elapsed_dt or dt) end
     if state.current=="RACE_LOADING" and self.state_time>20 and not state.error then
         state.error="Loading is taking longer than expected. Back returns to Track Select.";state.revision=state.revision+1
@@ -115,6 +116,10 @@ function on_message(self,id,message,sender)
     if id==hash("race_ready") then
         if self.probe then print("SHELL_RACE_CONTEXT mode="..tostring(state.launch.mode).." championship="..tostring(state.launch.championship~=nil).." driver="..state.launch.driver_id.." difficulty="..state.launch.difficulty) end
         self.waiting_race=false
+        if state.rewind_loaded then
+            require("game.app.rewind_flow").loaded(self,flow)
+            return
+        end
           if state.current=="RACE_LOADING" then
             if self.direct then flow.enter(self,"RACE")
             else
