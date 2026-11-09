@@ -1,5 +1,8 @@
 # Mika Blaze — premium stylized rebuild (2026-10-07)
 
+> **Superseded 2026-11-08.** The Mika Blaze rebuilt here (47k triangles, 65-bone rig, the "visual benchmark" below) was replaced in the game by the true low-poly Mika Blaze and Hard Rock Kart; see [art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md#true-low-poly-integration-2026-11-08) and [art-style.md](art-style.md). The text below is kept as history of the earlier, denser model; it is **not** the benchmark any more, and the 65-bone / `face_*` bone names it lists never matched the shipped 55-joint skeleton (`eye.L/R`, `brow.L/R`, `mouth`).
+
+
 Status: **approved as the visual benchmark for the roster (2026-10-07).** Mika was rebuilt from
 scratch against the red/black/white reference sheet now stored as
 [`assets/blender/references/mika-blaze.png`](../assets/blender/references/mika-blaze.png)

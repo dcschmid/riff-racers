@@ -27,6 +27,15 @@ function M.driver(id)
     end
     return view
 end
+-- A fixed driver/kart pair (`fixed_kart` on a driver, `fixed_driver` on a kart; owner decision 2026-11-08, docs/roster.md): the kart's cockpit and the driver's seated
+-- model and clips are authored together, so the fixed driver always drives the fixed kart and nobody else may use it. Returns the kart a driver really gets.
+-- `game/core/racers/roster.lua` applies it to every field it builds (player choices and the AI pairing alike); `resolve` stays a plain lookup.
+function M.paired_kart(driver_id,kart_id)
+    local d,k=data.drivers[driver_id],data.karts[kart_id]
+    if d and d.fixed_kart then return d.fixed_kart end
+    if k and k.fixed_driver and k.fixed_driver~=driver_id then return (d and d.kart_asset) or data.entries[1].kart end
+    return kart_id
+end
 function M.resolve(entry)
     local driver,kart=M.driver(entry.driver),data.karts[entry.kart]
     assert(driver and kart,"Unknown race entry driver/kart")

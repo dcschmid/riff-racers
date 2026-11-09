@@ -90,9 +90,10 @@ def validate(root):
     for id,d in drivers.items():
         need(bool(re.fullmatch('[a-z][a-z0-9_]*',id)) and d.get('id')==id,'invalid driver id '+id)
         need(isinstance(d.get('available'),bool),'driver '+id+' needs available true/false')
-        need(set(d)<={'id','roster_index','display_name','available','driver_asset','kart_asset','portrait_asset'},'unknown field on driver '+id+' (add it to this list and docs/roster.md first)')
+        need(set(d)<={'id','roster_index','display_name','available','driver_asset','kart_asset','portrait_asset','fixed_kart'},'unknown field on driver '+id+' (add it to this list and docs/roster.md first)')
         need(d.get('driver_asset') is None or d['driver_asset'] in roster['driver_assets'],'driver '+id+' references an unknown driver asset')
         need(d.get('kart_asset') is None or d['kart_asset'] in roster['karts'],'driver '+id+' references an unknown kart asset')
+        need(d.get('fixed_kart') is None or d['fixed_kart'] in roster['karts'],'driver '+id+' references an unknown fixed kart')
         need(d.get('portrait_asset') is None or isinstance(d['portrait_asset'],str),'driver '+id+' has an invalid portrait asset')
     pool=roster.get('placeholders',{}).get('driver_assets',[])
     need(bool(pool) and all(a in roster['driver_assets'] for a in pool),'invalid placeholder driver pool')

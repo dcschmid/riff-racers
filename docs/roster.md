@@ -33,7 +33,7 @@ names come from the one definition in `game/content/racers.json` (`drivers`).
 
 | Table | Holds |
 | --- | --- |
-| `drivers` | Identities: `id`, `roster_index`, `display_name`, `available`, optional `driver_asset`, `kart_asset`, `portrait_asset`. |
+| `drivers` | Identities: `id`, `roster_index`, `display_name`, `available`, optional `driver_asset`, `kart_asset`, `portrait_asset`, `fixed_kart` (the kart this driver must drive, see "fixed pair" below). |
 | `driver_assets` | Driver figures (`model`, `factory`, `colors.accent`, `animated`, `motion_clips`). Keys are file-name slugs of the existing figures, **not** driver identities. |
 | `placeholders.driver_assets` | Ordered pool of figures shown by drivers that have no `driver_asset` of their own. |
 | `karts` | Kart bodies, handling and anchors. Handling factors are all 1.00 since 19 October 2026 (all karts drive alike; `tests/racers.lua`). |
@@ -57,13 +57,29 @@ wet-weather behaviour, preferred lines, victory/defeat/idle animation. Each is a
 | Missing | Fallback |
 | --- | --- |
 | `driver_asset` | `placeholders.driver_assets[(roster_index - 1) % pool + 1]` via `definitions.driver(id)` (`placeholder = true`). Today only Mika Blaze has her own model. |
-| `kart_asset` | The placeholder kart pairing in `entries` / `race_entries`, else `entries[1].kart`. The player still picks a kart freely in the Garage. |
+| `kart_asset` | The placeholder kart pairing in `entries` / `race_entries`, else `entries[1].kart`. The player still picks a kart freely in the Garage, **except Mika Blaze** (next section). |
 | `portrait_asset` | Nothing reads portraits yet; the Garage uses the figure's accent colour and the 3D model. |
 
 A defined `driver_asset` / `kart_asset` must exist in `driver_assets` / `karts` (validated). Missing final art can therefore
 never crash a race. To give a driver final art: register the GLB (`assets/presentation.json`, licence registry), add a
 `driver_assets` entry, set `driver_asset` on the driver, run `./tools/assets data`; for a kart add the `karts` entry and set
 `kart_asset`.
+
+### Mika Blaze and the Hard Rock Kart are a fixed pair (owner decision 2026-11-08)
+
+The earlier five karts share one cockpit (grips 0.27 m up and 0.458 m forward of the seat point, footwell 0.60 m forward), and
+every driver clip is authored against it. The true low-poly Hard Rock Kart is a classic low racing kart with outstretched legs, a
+lower seat and a steeper wheel, so Mika Blaze's seated pose, hands, feet and clips are authored against **this kart's** cockpit.
+The cockpit is therefore data per kart: the steering wheel, hand brake, pedal hinges, front hubs and the seat anchor all live in the
+kart's `racers.json` entry (`steering_wheel`, `handbrake_lever`, `pedals`, `front_calipers`, `wheels`, `seat`) and the driver's
+model is exported in that kart's frame. Mika Blaze must be shown with the Hard Rock Kart; the Hard Rock Kart is built for Mika Blaze. The rule is data: `fixed_kart` on the driver and `fixed_driver` on the kart (`game/content/racers.json`), validated both ways by `tools/asset_import/presentation_assets.py`, and applied by `definitions.paired_kart` to every field `game/core/racers/roster.lua` builds: a human or AI pairing that names another kart for Mika, or the Hard Rock Kart for another driver, is replaced by the fixed pair or the driver's own `kart_asset`. `entries[1]` and `race_entries[1]` list Mika on the Hard Rock Kart. `definitions.resolve` stays a plain lookup, so a unit test can still build any combination by hand. Because the fixed kart is never part of another driver's swap, the model-component budget in the validator counts it once, for Mika.
+
+### Mixed art direction
+
+The art direction changed on 2026-11-08 to true low-poly ([art-style.md](art-style.md)). Mika Blaze (about 5.5k triangles) and the
+Hard Rock Kart (7.3k body) are the first assets to it; the other eleven drivers (about 41k-47k triangles each) and the other karts
+(20k+ body) keep their earlier denser models. A field of twelve is therefore stylistically mixed on purpose until the owner orders
+a rework of a given driver or kart; no roster rebuild is automatic.
 
 ### Placeholder figures per slot
 
@@ -72,7 +88,7 @@ figure they showed before the roster was fixed; slots 1 and 7 swapped (Mika Blaz
 
 | Slot | Figure | Placeholder kart (look and weight only; AI performance is the starter kart's) | AI profile (calibration pass, see below) |
 | ---: | --- | --- | --- |
-| 01 | `mika_blaze` (own) | `road_howler` | aggressive front-runner |
+| 01 | `mika_blaze` (own) | `hard_rock_kart` (own, fixed pair) | aggressive front-runner |
 | 02 | `jax_riot` | `riff_runner` | technical precision |
 | 03 | `nova_pulse` | `ironclad` | tough defender |
 | 04 | `miles_groove` | `groove_machine` | smooth momentum racer |

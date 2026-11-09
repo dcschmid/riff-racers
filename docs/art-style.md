@@ -1,10 +1,21 @@
-# Premium Stylized Low-Poly Anime Racing
+# True Low-Poly, Game-Ready Stylized 3D
 
 This is the authoritative global art direction for **Riff Racers**. It supersedes
 all earlier art targets and production quotas, including instructions in old pass
 reports, Blender recipes, agent prompts and benchmark documents. Technical delivery
 is described in [3d-asset-standard.md](3d-asset-standard.md); the complete gate audit
 is in [art-direction-migration.md](art-direction-migration.md).
+
+> **Direction change, owner decision 2026-11-08.** The direction was previously titled
+> "Premium Stylized Low-Poly Anime Racing" and asked for detail-rich "premium" assets that were
+> explicitly not allowed to read as primitive low-poly. It is now **true low-poly, game-ready
+> stylized 3D, Blender-friendly**: anime influence only in *attitude, silhouette and colour
+> mood, not in complexity*. The roster is **not** rebuilt automatically: Mika Blaze and the Hard
+> Rock Kart (about 5.5k driver triangles, 7.3k body triangles) are the first assets to the new
+> direction, the other eleven drivers and the other karts keep their earlier, denser models until
+> the owner asks for a rework, so the field is deliberately mixed (see
+> [roster.md](roster.md#mixed-art-direction)). Where the text below still says "premium", read it
+> as "polished and readable" and never as a reason to add complexity.
 
 The binding reference-led production process is
 [3d-asset-pipeline.md](3d-asset-pipeline.md), coordinated by `riff-racers-3d` above
@@ -13,15 +24,17 @@ identity within this project direction; generic style skills must not reinterpre
 them. Front/Side/Back guide geometry/proportions; 3/4/Hero validate visual/style
 fidelity through repeated comparison and correction in live Blender MCP.
 
-**Low-poly is a deliberate visual style, NOT an aggressive polygon-reduction target.**
+**Low-poly is a deliberate visual style: true low-poly with faceted, readable forms.**
+It is still not a polygon quota and never a reason to destroy a silhouette to lower a counter.
 
 Riff Racers should look polished, colorful, charming, energetic and intentionally
-stylized. Quality comes from strong silhouettes, appealing proportions, anime
-character design, clean polygonal shapes, good topology, expressive animation,
-bold color blocking, cohesive materials, excellent lighting and attractive
-composition. Primitive low-poly, PS1-like presentation, generic mobile low-poly,
-aggressive decimation and visibly under-modeled assets do not meet this standard.
-Never destroy visual quality merely to lower a counter.
+stylized. Quality comes from strong silhouettes, appealing proportions, clean
+polygonal shapes, good topology, expressive animation, bold color blocking,
+cohesive materials, excellent lighting and attractive composition. The anime
+influence stays in the attitude, the silhouette and the colour mood; it does not
+ask for anime-level complexity (many small facial features, hundreds of hair or
+mechanical parts). PS1-like affine/texture artefacts, automatic decimation of an
+existing model and visibly unfinished primitives still do not meet this standard.
 
 ## One visual world
 
@@ -81,9 +94,9 @@ not source polygons. They are neither ceilings nor minimum acceptance thresholds
 
 | Asset | Initial guidance |
 | --- | --- |
-| Primary driver | Approximately 15k–30k |
-| Hero kart body (separate wheels excluded) | Approximately 20k–40k |
-| Individual close-up wheel | Approximately 2k–6k (8k–24k for four instances) |
+| Primary driver | Approximately 15k–30k for the earlier drivers; the true low-poly Mika Blaze is about 5.5k |
+| Hero kart body (separate wheels excluded) | Approximately 20k–40k for the earlier karts; the true low-poly Hard Rock Kart body is about 7.3k |
+| Individual close-up wheel | Approximately 2k–6k (8k–24k for four instances); the Hard Rock wheels are 320 each |
 | Tiny prop | Approximately 100–2k |
 | Medium prop | Approximately 1k–10k |
 | Hero prop | Approximately 5k–40k |

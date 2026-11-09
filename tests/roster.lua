@@ -91,7 +91,8 @@ for seed=1,25 do check(sorted(field(participants.entries(12,nil,seed)))==OFFICIA
 for _,pick in ipairs(ids) do
     local e=participants.entries(12,{{driver_id=pick,kart_id="ironclad"}},731)
     check(#e==12 and sorted(field(e))==OFFICIAL_SET,pick..": still all twelve, once each")
-    check(e[1].driver==pick and e[1].kart=="ironclad" and e[1].kart_name==data.karts.ironclad.display_name,pick..": the player's choice")
+    local want=definitions.paired_kart(pick,"ironclad")   -- a free pick keeps its kart, the fixed pair (Mika Blaze) always gets hers
+    check(e[1].driver==pick and e[1].kart==want and e[1].kart_name==data.karts[want].display_name,pick..": the player's choice")
     local ai=0;for i=2,12 do if e[i].driver~=pick then ai=ai+1 end end
     check(ai==11,pick..": eleven AI drivers, no second copy")
 end
@@ -153,5 +154,21 @@ for _,id in ipairs(ids) do check(legacy.unlocks.driver[id]==true,id.." is unlock
 local player=roster.default_player()
 check(player.driver=="mika_blaze" and player.kart=="hard_rock_kart" and data.karts[player.kart]~=nil,"the default player is Mika Blaze on the Hard Rock Kart")
 
+-- Mika Blaze and the Hard Rock Kart are a fixed pair (owner decision 2026-11-08): the kart's cockpit and the driver's seated clips are authored together.
+do
+    local definitions=require "game.core.racers.definitions"
+    local d=data.drivers.mika_blaze;local k=data.karts.hard_rock_kart
+    check(d.fixed_kart=="hard_rock_kart" and k.fixed_driver=="mika_blaze","Mika Blaze and the Hard Rock Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("mika_blaze","riff_runner")=="hard_rock_kart","the fixed driver always gets the fixed kart")
+    check(definitions.paired_kart("mika_blaze","hard_rock_kart")=="hard_rock_kart","the fixed pair is unchanged")
+    check(definitions.paired_kart("kira_pulse","hard_rock_kart")~="hard_rock_kart","nobody else may use the fixed kart")
+    check(definitions.paired_kart("kira_pulse","pulse_kart")=="pulse_kart","free pairs are untouched")
+    local field=participants.entries(12,{{driver_id="tex_rivers",kart_id="hard_rock_kart"}},731)
+    check(field[1].driver=="tex_rivers" and field[1].kart~="hard_rock_kart","a human who picks the fixed kart for another driver does not get it")
+    local mika=0;for _,e in ipairs(field) do if e.driver=="mika_blaze" then mika=mika+1;check(e.kart=="hard_rock_kart","Mika Blaze in the AI field drives the Hard Rock Kart") end end
+    check(mika==1,"Mika Blaze is in the field once")
+end
+
 print(string.format("ROSTER PASS: %d assertions: twelve official drivers, stable ids and slots, placeholders, unique fields, AI control and save fallbacks",checks))
 return checks
+

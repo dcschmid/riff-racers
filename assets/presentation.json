@@ -1,1097 +1,1127 @@
 {
- "ambient-worker": {
-  "category": "environment",
-  "model": "assets/processed/metal/ambient-worker.glb",
-  "factory": "env_ambient_worker"
- },
- "crowd-row-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-row-a.glb",
-  "factory": "env_crowd_row_a"
- },
- "crowd-row-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-row-b.glb",
-  "factory": "env_crowd_row_b"
- },
- "fan-rotor": {
-  "category": "environment",
-  "model": "assets/processed/metal/fan-rotor.glb",
-  "factory": "env_fan_rotor"
- },
- "stage-panel": {
-  "category": "environment",
-  "model": "assets/processed/metal/stage-panel.glb",
-  "factory": "env_stage_panel"
- },
- "light-sweep": {
-  "category": "environment",
-  "model": "assets/processed/metal/light-sweep.glb",
-  "factory": "env_light_sweep"
- },
- "smoke-plume": {
-  "category": "environment",
-  "model": "assets/processed/metal/smoke-plume.glb",
-  "factory": "env_smoke_plume"
- },
- "ambient-sparks": {
-  "category": "environment",
-  "model": "assets/processed/metal/ambient-sparks.glb",
-  "factory": "env_ambient_sparks"
- },
- "night-sky": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_night_sky",
-  "sky": true,
-  "track": "showcase"
- },
- "sky-iron-chorus": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_sky_iron_chorus",
-  "sky": true,
-  "track": "iron_chorus",
-  "cubemap": "/game/render/iron-day.cubemap"
- },
- "kira-volt": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/kira-volt.glb",
-  "factory": "drivers_kira_volt",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/kira-volt.glb",
-  "animation_dir": "assets/processed/drivers/kira-volt-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_boost",
-   "drive_airborne",
-   "drive_land"
-  ],
-  "default_animation": "drive_idle"
- },
- "jax-riot": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/jax-riot.glb",
-  "factory": "drivers_jax_riot"
- },
- "nova-pulse": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/nova-pulse.glb",
-  "factory": "drivers_nova_pulse"
- },
- "miles-groove": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/miles-groove.glb",
-  "factory": "drivers_miles_groove"
- },
- "ella-rune": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/ella-rune.glb",
-  "factory": "drivers_ella_rune"
- },
- "mika-blaze": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/mika-blaze.glb",
-  "factory": "drivers_mika_blaze",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/mika-blaze.glb",
-  "animation_dir": "assets/processed/drivers/mika-blaze-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_drift_left",
-   "drive_drift_right",
-   "drive_drift_left_exit",
-   "drive_drift_right_exit",
-   "drive_hit_left",
-   "drive_hit_right",
-   "drive_angry_left",
-   "drive_angry_right",
-   "drive_brake_hard",
-   "drive_handbrake",
-   "victory_small",
-   "victory_stand",
-   "victory_hold",
-   "defeat_hold",
-   "victory_small_hold",
-   "victory_stand_hold"
-  ],
-  "default_animation": "drive_idle"
- },
- "kira-pulse": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/kira-pulse.glb",
-  "factory": "drivers_kira_pulse",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/kira-pulse.glb",
-  "animation_dir": "assets/processed/drivers/kira-pulse-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_drift_left",
-   "drive_drift_right",
-   "drive_drift_left_exit",
-   "drive_drift_right_exit",
-   "drive_hit_left",
-   "drive_hit_right",
-   "drive_angry_left",
-   "drive_angry_right",
-   "drive_brake_hard",
-   "drive_handbrake",
-   "victory_small",
-   "victory_stand",
-   "victory_hold",
-   "defeat_hold",
-   "victory_small_hold",
-   "victory_stand_hold"
-  ],
-  "default_animation": "drive_idle"
- },
- "tex-rivers": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/tex-rivers.glb",
-  "factory": "drivers_tex_rivers",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/tex-rivers.glb",
-  "animation_dir": "assets/processed/drivers/tex-rivers-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_drift_left",
-   "drive_drift_right",
-   "drive_drift_left_exit",
-   "drive_drift_right_exit",
-   "drive_hit_left",
-   "drive_hit_right",
-   "drive_angry_left",
-   "drive_angry_right",
-   "drive_brake_hard",
-   "drive_handbrake",
-   "victory_small",
-   "victory_stand",
-   "victory_hold",
-   "defeat_hold",
-   "victory_small_hold",
-   "victory_stand_hold"
-  ],
-  "default_animation": "drive_idle"
- },
- "nia-solara": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/nia-solara.glb",
-  "factory": "drivers_nia_solara",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/nia-solara.glb",
-  "animation_dir": "assets/processed/drivers/nia-solara-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_drift_left",
-   "drive_drift_right",
-   "drive_drift_left_exit",
-   "drive_drift_right_exit",
-   "drive_hit_left",
-   "drive_hit_right",
-   "drive_angry_left",
-   "drive_angry_right",
-   "drive_brake_hard",
-   "victory_small",
-   "victory_stand",
-   "victory_hold",
-   "defeat_hold",
-   "victory_small_hold",
-   "victory_stand_hold"
-  ],
-  "default_animation": "drive_idle"
- },
- "rhythm-kaur": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/rhythm-kaur.glb",
-  "factory": "drivers_rhythm_kaur",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/rhythm-kaur.glb",
-  "animation_dir": "assets/processed/drivers/rhythm-kaur-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_drift_left",
-   "drive_drift_right",
-   "drive_drift_left_exit",
-   "drive_drift_right_exit",
-   "drive_hit_left",
-   "drive_hit_right",
-   "drive_angry_left",
-   "drive_angry_right",
-   "drive_brake_hard",
-   "drive_handbrake",
-   "victory_small",
-   "victory_stand",
-   "victory_hold",
-   "defeat_hold",
-   "victory_small_hold",
-   "victory_stand_hold"
-  ],
-  "default_animation": "drive_idle"
- },
- "zoe-volt": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/zoe-volt.glb",
-  "factory": "drivers_zoe_volt",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/zoe-volt.glb",
-  "animation_dir": "assets/processed/drivers/zoe-volt-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_hit",
-   "garage_idle",
-   "victory",
-   "defeat",
-   "stand_idle",
-   "start_anticipation",
-   "drive_drift_left",
-   "drive_drift_right",
-   "drive_drift_left_exit",
-   "drive_drift_right_exit",
-   "drive_hit_left",
-   "drive_hit_right",
-   "drive_angry_left",
-   "drive_angry_right",
-   "drive_brake_hard",
-   "victory_small",
-   "victory_stand",
-   "victory_hold",
-   "defeat_hold",
-   "victory_small_hold",
-   "victory_stand_hold"
-  ],
-  "default_animation": "drive_idle"
- },
- "driver-01": {
-  "category": "drivers",
-  "model": "assets/processed/drivers/driver-01.glb",
-  "factory": "drivers_driver_01",
-  "material": "/game/render/mika_skinned.material",
-  "skeleton": "assets/processed/drivers/driver-01.glb",
-  "animation_dir": "assets/processed/drivers/driver-01-animations",
-  "clips": [
-   "drive_idle",
-   "drive_left",
-   "drive_right",
-   "drive_left_hard",
-   "drive_right_hard",
-   "drive_accel",
-   "drive_brake",
-   "drive_boost",
-   "drive_hit",
-   "drive_airborne",
-   "drive_land",
-   "drive_spin",
-   "drive_recover",
-   "start_anticipation",
-   "garage_idle",
-   "stand_idle",
-   "victory",
-   "defeat"
-  ],
-  "default_animation": "drive_idle"
- },
- "riff-runner": {
-  "category": "karts",
-  "model": "assets/processed/karts/riff-runner.glb",
-  "factory": "karts_riff_runner"
- },
- "ironclad": {
-  "category": "karts",
-  "model": "assets/processed/karts/ironclad.glb",
-  "factory": "karts_ironclad"
- },
- "static-spark": {
-  "category": "karts",
-  "model": "assets/processed/karts/static-spark.glb",
-  "factory": "karts_static_spark"
- },
- "groove-machine": {
-  "category": "karts",
-  "model": "assets/processed/karts/groove-machine.glb",
-  "factory": "karts_groove_machine"
- },
- "road-howler": {
-  "category": "karts",
-  "model": "assets/processed/karts/road-howler.glb",
-  "factory": "karts_road_howler"
- },
- "hard-rock-kart": {
-  "category": "karts",
-  "model": "assets/processed/karts/hard-rock-kart.glb",
-  "factory": "karts_hard_rock_kart"
- },
- "kart-wheel": {
-  "category": "wheels",
-  "model": "assets/processed/karts/kart-wheel.glb",
-  "factory": "wheels_kart_wheel"
- },
- "riff-runner-wheel": {
-  "category": "wheels",
-  "model": "assets/processed/karts/riff-runner-wheel.glb",
-  "factory": "wheels_riff_runner_wheel"
- },
- "hard-rock-kart-wheel-front": {
-  "category": "wheels",
-  "model": "assets/processed/karts/hard-rock-kart-wheel-front.glb",
-  "factory": "wheels_hard_rock_kart_wheel_front"
- },
- "hard-rock-kart-wheel-rear": {
-  "category": "wheels",
-  "model": "assets/processed/karts/hard-rock-kart-wheel-rear.glb",
-  "factory": "wheels_hard_rock_kart_wheel_rear"
- },
- "hard-rock-kart-steering": {
-  "category": "wheels",
-  "model": "assets/processed/karts/hard-rock-kart-steering.glb",
-  "factory": "wheels_hard_rock_kart_steering"
- },
- "hard-rock-kart-handbrake": {
-  "category": "wheels",
-  "model": "assets/processed/karts/hard-rock-kart-handbrake.glb",
-  "factory": "wheels_hard_rock_kart_handbrake"
- },
- "pulse-kart": {
-  "category": "karts",
-  "model": "assets/processed/karts/pulse-kart.glb",
-  "factory": "karts_pulse_kart"
- },
- "pulse-kart-wheel-front": {
-  "category": "wheels",
-  "model": "assets/processed/karts/pulse-kart-wheel-front.glb",
-  "factory": "wheels_pulse_kart_wheel_front"
- },
- "pulse-kart-wheel-rear": {
-  "category": "wheels",
-  "model": "assets/processed/karts/pulse-kart-wheel-rear.glb",
-  "factory": "wheels_pulse_kart_wheel_rear"
- },
- "pulse-kart-steering": {
-  "category": "wheels",
-  "model": "assets/processed/karts/pulse-kart-steering.glb",
-  "factory": "wheels_pulse_kart_steering"
- },
- "pulse-kart-handbrake": {
-  "category": "wheels",
-  "model": "assets/processed/karts/pulse-kart-handbrake.glb",
-  "factory": "wheels_pulse_kart_handbrake"
- },
- "pulse-kart-body": {
-  "category": "wheels",
-  "model": "assets/processed/karts/pulse-kart.glb",
-  "factory": "wheels_pulse_kart_body"
- },
- "backroad-kart": {
-  "category": "karts",
-  "model": "assets/processed/karts/backroad-kart.glb",
-  "factory": "karts_backroad_kart"
- },
- "backroad-kart-wheel-front": {
-  "category": "wheels",
-  "model": "assets/processed/karts/backroad-kart-wheel-front.glb",
-  "factory": "wheels_backroad_kart_wheel_front"
- },
- "backroad-kart-wheel-rear": {
-  "category": "wheels",
-  "model": "assets/processed/karts/backroad-kart-wheel-rear.glb",
-  "factory": "wheels_backroad_kart_wheel_rear"
- },
- "backroad-kart-steering": {
-  "category": "wheels",
-  "model": "assets/processed/karts/backroad-kart-steering.glb",
-  "factory": "wheels_backroad_kart_steering"
- },
- "backroad-kart-handbrake": {
-  "category": "wheels",
-  "model": "assets/processed/karts/backroad-kart-handbrake.glb",
-  "factory": "wheels_backroad_kart_handbrake"
- },
- "indie-pop-kart": {
-  "category": "karts",
-  "model": "assets/processed/karts/indie-pop-kart.glb",
-  "factory": "karts_indie_pop_kart"
- },
- "indie-pop-kart-wheel-front": {
-  "category": "wheels",
-  "model": "assets/processed/karts/indie-pop-kart-wheel-front.glb",
-  "factory": "wheels_indie_pop_kart_wheel_front"
- },
- "indie-pop-kart-wheel-rear": {
-  "category": "wheels",
-  "model": "assets/processed/karts/indie-pop-kart-wheel-rear.glb",
-  "factory": "wheels_indie_pop_kart_wheel_rear"
- },
- "indie-pop-kart-steering": {
-  "category": "wheels",
-  "model": "assets/processed/karts/indie-pop-kart-steering.glb",
-  "factory": "wheels_indie_pop_kart_steering"
- },
- "dance-fusion-kart": {
-  "category": "karts",
-  "model": "assets/processed/karts/dance-fusion-kart.glb",
-  "factory": "karts_dance_fusion_kart"
- },
- "dance-fusion-kart-wheel-front": {
-  "category": "wheels",
-  "model": "assets/processed/karts/dance-fusion-kart-wheel-front.glb",
-  "factory": "wheels_dance_fusion_kart_wheel_front"
- },
- "dance-fusion-kart-wheel-rear": {
-  "category": "wheels",
-  "model": "assets/processed/karts/dance-fusion-kart-wheel-rear.glb",
-  "factory": "wheels_dance_fusion_kart_wheel_rear"
- },
- "dance-fusion-kart-steering": {
-  "category": "wheels",
-  "model": "assets/processed/karts/dance-fusion-kart-steering.glb",
-  "factory": "wheels_dance_fusion_kart_steering"
- },
- "dance-fusion-kart-handbrake": {
-  "category": "wheels",
-  "model": "assets/processed/karts/dance-fusion-kart-handbrake.glb",
-  "factory": "wheels_dance_fusion_kart_handbrake"
- },
- "drum-bass-kart": {
-  "category": "karts",
-  "model": "assets/processed/karts/drum-bass-kart.glb",
-  "factory": "karts_drum_bass_kart"
- },
- "drum-bass-kart-wheel-front": {
-  "category": "wheels",
-  "model": "assets/processed/karts/drum-bass-kart-wheel-front.glb",
-  "factory": "wheels_drum_bass_kart_wheel_front"
- },
- "drum-bass-kart-wheel-rear": {
-  "category": "wheels",
-  "model": "assets/processed/karts/drum-bass-kart-wheel-rear.glb",
-  "factory": "wheels_drum_bass_kart_wheel_rear"
- },
- "drum-bass-kart-steering": {
-  "category": "wheels",
-  "model": "assets/processed/karts/drum-bass-kart-steering.glb",
-  "factory": "wheels_drum_bass_kart_steering"
- },
- "backroad-kart-body": {
-  "category": "wheels",
-  "model": "assets/processed/karts/backroad-kart.glb",
-  "factory": "wheels_backroad_kart_body"
- },
- "piston-head": {
-  "category": "environment",
-  "model": "assets/processed/metal/piston-head.glb",
-  "factory": "env_piston_head"
- },
- "lane-lamp": {
-  "category": "environment",
-  "model": "assets/processed/metal/lane-lamp.glb",
-  "factory": "env_lane_lamp"
- },
- "night-sky-razorline": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_sky_razorline",
-  "sky": true,
-  "track": "razorline_riot",
-  "cubemap": "/game/render/razorline-dusk.cubemap"
- },
- "gate-leaf": {
-  "category": "environment",
-  "model": "assets/processed/metal/gate-leaf.glb",
-  "factory": "env_gate_leaf"
- },
- "gate-lamp": {
-  "category": "environment",
-  "model": "assets/processed/metal/gate-lamp.glb",
-  "factory": "env_gate_lamp"
- },
- "press-head": {
-  "category": "environment",
-  "model": "assets/processed/metal/press-head.glb",
-  "factory": "env_press_head"
- },
- "gear-wheel": {
-  "category": "environment",
-  "model": "assets/processed/metal/gear-wheel.glb",
-  "factory": "env_gear_wheel"
- },
- "robot-arm": {
-  "category": "environment",
-  "model": "assets/processed/metal/robot-arm.glb",
-  "factory": "env_robot_arm"
- },
- "night-sky-cathedral": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_sky_cathedral",
-  "sky": true,
-  "track": "cathedral_of_ash",
-  "cubemap": "/game/render/cathedral-vault.cubemap"
- },
- "doom-gate-leaf": {
-  "category": "environment",
-  "model": "assets/processed/metal/doom-gate-leaf.glb",
-  "factory": "env_doom_gate_leaf"
- },
- "night-sky-frostfire": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_sky_frostfire",
-  "sky": true,
-  "track": "frostfire_run",
-  "cubemap": "/game/render/frostfire-dual.cubemap"
- },
- "forge-press-head": {
-  "category": "environment",
-  "model": "assets/processed/metal/forge-press-head.glb",
-  "factory": "env_forge_press_head"
- },
- "flame-big": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-big.glb",
-  "factory": "env_flame_big"
- },
- "blimp": {
-  "category": "environment",
-  "model": "assets/processed/metal/blimp.glb",
-  "factory": "env_blimp"
- },
- "vent-rotor": {
-  "category": "environment",
-  "model": "assets/processed/metal/vent-rotor.glb",
-  "factory": "env_vent_rotor"
- },
- "crowd-block-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-block-a.glb",
-  "factory": "env_crowd_block_a"
- },
- "crowd-block-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-block-b.glb",
-  "factory": "env_crowd_block_b"
- },
- "ferris-wheel": {
-  "category": "environment",
-  "model": "assets/processed/metal/ferris-wheel.glb",
-  "factory": "env_ferris_wheel"
- },
- "forge-gear": {
-  "category": "environment",
-  "model": "assets/processed/metal/forge-gear.glb",
-  "factory": "env_forge_gear"
- },
- "flame-core": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-core.glb",
-  "factory": "env_flame_core"
- },
- "flame-riot": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-riot.glb",
-  "factory": "env_flame_riot",
-  "track": "razorline_riot"
- },
- "flame-riot-core": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-riot-core.glb",
-  "factory": "env_flame_riot_core",
-  "track": "razorline_riot"
- },
- "ember-riot": {
-  "category": "environment",
-  "model": "assets/processed/metal/ember-riot.glb",
-  "factory": "env_ember_riot",
-  "track": "razorline_riot"
- },
- "razor-press-head": {
-  "category": "environment",
-  "model": "assets/processed/metal/razor-press-head.glb",
-  "factory": "env_razor_press_head",
-  "track": "razorline_riot"
- },
- "razor-beacon": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-beacon.glb",
-  "factory": "env_razor_beacon",
-  "track": "razorline_riot"
- },
- "riot-flag-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/riot-banner-a.glb",
-  "factory": "env_riot_flag_a",
-  "track": "razorline_riot"
- },
- "riot-flag-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/riot-banner-b.glb",
-  "factory": "env_riot_flag_b",
-  "track": "razorline_riot"
- },
- "riot-far-crane": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-far-crane.glb",
-  "factory": "env_riot_far_crane",
-  "track": "razorline_riot"
- },
- "riot-pit-crew-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/pit-crew-a.glb",
-  "factory": "env_riot_pit_crew_a",
-  "track": "razorline_riot"
- },
- "riot-pit-crew-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/pit-crew-b.glb",
-  "factory": "env_riot_pit_crew_b",
-  "track": "razorline_riot"
- },
- "riot-fan-rotor": {
-  "category": "environment",
-  "model": "assets/processed/metal/riot-fan-rotor.glb",
-  "factory": "env_riot_fan_rotor",
-  "track": "razorline_riot"
- },
- "riot-core-ingot": {
-  "category": "environment",
-  "model": "assets/processed/metal/riot-core-ingot.glb",
-  "factory": "env_riot_core_ingot",
-  "track": "razorline_riot"
- },
- "flame-nave": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-nave.glb",
-  "factory": "env_flame_nave",
-  "track": "cathedral_of_ash"
- },
- "tf-bolt-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-bolt-a.glb",
-  "factory": "env_tf_bolt_a",
-  "track": "machine_reign"
- },
- "tf-bolt-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-bolt-b.glb",
-  "factory": "env_tf_bolt_b",
-  "track": "machine_reign"
- },
- "tf-bolt-c": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-bolt-c.glb",
-  "factory": "env_tf_bolt_c",
-  "track": "machine_reign"
- },
- "night-sky-thunder": {
-  "category": "environment",
-  "model": "assets/processed/metal/night-sky.glb",
-  "factory": "env_sky_thunder",
-  "sky": true,
-  "track": "machine_reign",
-  "cubemap": "/game/render/thunder-storm.cubemap"
- },
- "crowd-cath-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-cath-a.glb",
-  "factory": "env_crowd_cath_a",
-  "track": "cathedral_of_ash"
- },
- "crowd-cath-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-cath-b.glb",
-  "factory": "env_crowd_cath_b",
-  "track": "cathedral_of_ash"
- },
- "crowd-cath-stand-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-cath-stand-a.glb",
-  "factory": "env_crowd_cath_stand_a",
-  "track": "cathedral_of_ash"
- },
- "crowd-cath-stand-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-cath-stand-b.glb",
-  "factory": "env_crowd_cath_stand_b",
-  "track": "cathedral_of_ash"
- },
- "crowd-tf-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-tf-a.glb",
-  "factory": "env_crowd_tf_a",
-  "track": "machine_reign"
- },
- "crowd-tf-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-tf-b.glb",
-  "factory": "env_crowd_tf_b",
-  "track": "machine_reign"
- },
- "crowd-ff-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-ff-a.glb",
-  "factory": "env_crowd_ff_a",
-  "track": "frostfire_run"
- },
- "crowd-ff-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-ff-b.glb",
-  "factory": "env_crowd_ff_b",
-  "track": "frostfire_run"
- },
- "ff-flag-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-flag-a.glb",
-  "factory": "env_ff_flag_a",
-  "track": "frostfire_run"
- },
- "ff-flag-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-flag-b.glb",
-  "factory": "env_ff_flag_b",
-  "track": "frostfire_run"
- },
- "cath-flag-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-flag-a.glb",
-  "factory": "env_cath_flag_a",
-  "track": "cathedral_of_ash"
- },
- "cath-flag-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-flag-b.glb",
-  "factory": "env_cath_flag_b",
-  "track": "cathedral_of_ash"
- },
- "tf-windsock": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-windsock.glb",
-  "factory": "env_tf_windsock",
-  "track": "machine_reign"
- },
- "crowd-riot-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-riot-a.glb",
-  "factory": "env_crowd_riot_a",
-  "track": "razorline_riot"
- },
- "crowd-riot-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/crowd-riot-b.glb",
-  "factory": "env_crowd_riot_b",
-  "track": "razorline_riot"
- },
- "cath-bell-pendulum": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-bell-pendulum.glb",
-  "factory": "env_cath_bell_pendulum",
-  "track": "cathedral_of_ash"
- },
- "cath-rubble-block": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-rubble-block.glb",
-  "factory": "env_cath_rubble_block",
-  "track": "cathedral_of_ash"
- },
- "cath-rubble-shadow": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-rubble-shadow.glb",
-  "factory": "env_cath_rubble_shadow",
-  "track": "cathedral_of_ash"
- },
- "flame-jet": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-jet.glb",
-  "factory": "env_flame_jet",
-  "track": "cathedral_of_ash"
- },
- "cath-lantern-hang": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-lantern-hang.glb",
-  "factory": "env_cath_lantern_hang",
-  "track": "cathedral_of_ash"
- },
- "cath-bat-flock": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-bat-flock.glb",
-  "factory": "env_cath_bat_flock",
-  "track": "cathedral_of_ash"
- },
- "cath-water-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-water-a.glb",
-  "factory": "env_cath_water_a",
-  "track": "cathedral_of_ash"
- },
- "cath-water-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-water-b.glb",
-  "factory": "env_cath_water_b",
-  "track": "cathedral_of_ash"
- },
- "cath-pit-crew-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/cath-pit-crew-a.glb",
-  "factory": "env_cath_pit_crew_a",
-  "track": "cathedral_of_ash"
- },
- "tf-hammer-head": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-hammer-head.glb",
-  "factory": "env_tf_hammer_head",
-  "track": "machine_reign"
- },
- "tf-vent-grate": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-vent-grate.glb",
-  "factory": "env_tf_vent_grate",
-  "track": "machine_reign"
- },
- "tf-steam-jet": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-steam-jet.glb",
-  "factory": "env_tf_steam_jet",
-  "track": "machine_reign"
- },
- "tf-arc-bolt": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-arc-bolt.glb",
-  "factory": "env_tf_arc_bolt",
-  "track": "machine_reign"
- },
- "tf-rock-fall": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-rock-fall.glb",
-  "factory": "env_tf_rock_fall",
-  "track": "machine_reign"
- },
- "tf-fall-shadow": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-fall-shadow.glb",
-  "factory": "env_tf_fall_shadow",
-  "track": "machine_reign"
- },
- "tf-beacon": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-beacon.glb",
-  "factory": "env_tf_beacon",
-  "track": "machine_reign"
- },
- "tf-far-crane": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-far-crane.glb",
-  "factory": "env_tf_far_crane",
-  "track": "machine_reign"
- },
- "tf-cargo-train": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-cargo-train.glb",
-  "factory": "env_tf_cargo_train",
-  "track": "machine_reign"
- },
- "tf-ingot-cart": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-ingot-cart.glb",
-  "factory": "env_tf_ingot_cart",
-  "track": "machine_reign"
- },
- "tf-pit-crew-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-pit-crew-a.glb",
-  "factory": "env_tf_pit_crew_a",
-  "track": "machine_reign"
- },
- "tf-pit-crew-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-pit-crew-b.glb",
-  "factory": "env_tf_pit_crew_b",
-  "track": "machine_reign"
- },
- "iron-lift-barrier": {
-  "category": "environment",
-  "model": "assets/processed/metal/iron-lift-barrier.glb",
-  "factory": "env_iron_lift_barrier",
-  "track": "iron_chorus"
- },
- "iron-beacon": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-beacon.glb",
-  "factory": "env_iron_beacon",
-  "track": "iron_chorus"
- },
- "forge-crane": {
-  "category": "environment",
-  "model": "assets/processed/metal/forge-crane.glb",
-  "factory": "env_forge_crane",
-  "track": "iron_chorus"
- },
- "forge-ladle": {
-  "category": "environment",
-  "model": "assets/processed/metal/forge-ladle.glb",
-  "factory": "env_forge_ladle",
-  "track": "iron_chorus"
- },
- "pit-crew-a": {
-  "category": "environment",
-  "model": "assets/processed/metal/pit-crew-a.glb",
-  "factory": "env_pit_crew_a",
-  "track": "iron_chorus"
- },
- "pit-crew-b": {
-  "category": "environment",
-  "model": "assets/processed/metal/pit-crew-b.glb",
-  "factory": "env_pit_crew_b",
-  "track": "iron_chorus"
- },
- "tf-cable-car": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-cable-car.glb",
-  "factory": "env_tf_cable_car",
-  "track": "machine_reign"
- },
- "ff-ice-fall": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-ice-fall.glb",
-  "factory": "env_ff_ice_fall",
-  "track": "frostfire_run"
- },
- "ff-ice-shadow": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-ice-shadow.glb",
-  "factory": "env_ff_ice_shadow",
-  "track": "frostfire_run"
- },
- "ff-beacon-lamp": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-beacon.glb",
-  "factory": "env_ff_beacon_lamp",
-  "track": "frostfire_run"
- },
- "ff-flame-jet": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-riot.glb",
-  "factory": "env_ff_flame_jet",
-  "track": "frostfire_run"
- },
- "ff-flame-jet-core": {
-  "category": "environment",
-  "model": "assets/processed/metal/flame-riot-core.glb",
-  "factory": "env_ff_flame_jet_core",
-  "track": "frostfire_run"
- },
- "ff-steam-jet": {
-  "category": "environment",
-  "model": "assets/processed/metal/tf-steam-jet.glb",
-  "factory": "env_ff_steam_jet",
-  "track": "frostfire_run"
- },
- "ff-dragon-eye": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-dragon-eye.glb",
-  "factory": "env_ff_dragon_eye",
-  "track": "frostfire_run"
- },
- "ff-avalanche": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-avalanche.glb",
-  "factory": "env_ff_avalanche",
-  "track": "frostfire_run"
- },
- "ff-chain-bowl": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-chain-bowl.glb",
-  "factory": "env_ff_chain_bowl",
-  "track": "frostfire_run"
- },
- "ff-snowdrift-fang": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-snowdrift-fang.glb",
-  "factory": "env_ff_snowdrift_fang",
-  "track": "frostfire_run"
- },
- "ff-snowdrift-split": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-snowdrift-split.glb",
-  "factory": "env_ff_snowdrift_split",
-  "track": "frostfire_run"
- },
- "ff-snowdrift-valhalla": {
-  "category": "environment",
-  "model": "assets/processed/metal/ff-snowdrift-valhalla.glb",
-  "factory": "env_ff_snowdrift_valhalla",
-  "track": "frostfire_run"
- }
+  "ambient-worker": {
+    "category": "environment",
+    "model": "assets/processed/metal/ambient-worker.glb",
+    "factory": "env_ambient_worker"
+  },
+  "crowd-row-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-row-a.glb",
+    "factory": "env_crowd_row_a"
+  },
+  "crowd-row-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-row-b.glb",
+    "factory": "env_crowd_row_b"
+  },
+  "fan-rotor": {
+    "category": "environment",
+    "model": "assets/processed/metal/fan-rotor.glb",
+    "factory": "env_fan_rotor"
+  },
+  "stage-panel": {
+    "category": "environment",
+    "model": "assets/processed/metal/stage-panel.glb",
+    "factory": "env_stage_panel"
+  },
+  "light-sweep": {
+    "category": "environment",
+    "model": "assets/processed/metal/light-sweep.glb",
+    "factory": "env_light_sweep"
+  },
+  "smoke-plume": {
+    "category": "environment",
+    "model": "assets/processed/metal/smoke-plume.glb",
+    "factory": "env_smoke_plume"
+  },
+  "ambient-sparks": {
+    "category": "environment",
+    "model": "assets/processed/metal/ambient-sparks.glb",
+    "factory": "env_ambient_sparks"
+  },
+  "night-sky": {
+    "category": "environment",
+    "model": "assets/processed/metal/night-sky.glb",
+    "factory": "env_night_sky",
+    "sky": true,
+    "track": "showcase"
+  },
+  "sky-iron-chorus": {
+    "category": "environment",
+    "model": "assets/processed/metal/night-sky.glb",
+    "factory": "env_sky_iron_chorus",
+    "sky": true,
+    "track": "iron_chorus",
+    "cubemap": "/game/render/iron-day.cubemap"
+  },
+  "kira-volt": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/kira-volt.glb",
+    "factory": "drivers_kira_volt",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/kira-volt.glb",
+    "animation_dir": "assets/processed/drivers/kira-volt-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_boost",
+      "drive_airborne",
+      "drive_land"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "jax-riot": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/jax-riot.glb",
+    "factory": "drivers_jax_riot"
+  },
+  "nova-pulse": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/nova-pulse.glb",
+    "factory": "drivers_nova_pulse"
+  },
+  "miles-groove": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/miles-groove.glb",
+    "factory": "drivers_miles_groove"
+  },
+  "ella-rune": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/ella-rune.glb",
+    "factory": "drivers_ella_rune"
+  },
+  "mika-blaze": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/mika-blaze.glb",
+    "factory": "drivers_mika_blaze",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/mika-blaze.glb",
+    "animation_dir": "assets/processed/drivers/mika-blaze-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_drift_left",
+      "drive_drift_right",
+      "drive_drift_left_exit",
+      "drive_drift_right_exit",
+      "drive_hit_left",
+      "drive_hit_right",
+      "drive_angry_left",
+      "drive_angry_right",
+      "drive_brake_hard",
+      "drive_handbrake",
+      "victory_small",
+      "victory_stand",
+      "victory_hold",
+      "defeat_hold",
+      "victory_small_hold",
+      "victory_stand_hold"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "kira-pulse": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/kira-pulse.glb",
+    "factory": "drivers_kira_pulse",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/kira-pulse.glb",
+    "animation_dir": "assets/processed/drivers/kira-pulse-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_drift_left",
+      "drive_drift_right",
+      "drive_drift_left_exit",
+      "drive_drift_right_exit",
+      "drive_hit_left",
+      "drive_hit_right",
+      "drive_angry_left",
+      "drive_angry_right",
+      "drive_brake_hard",
+      "drive_handbrake",
+      "victory_small",
+      "victory_stand",
+      "victory_hold",
+      "defeat_hold",
+      "victory_small_hold",
+      "victory_stand_hold"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "tex-rivers": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/tex-rivers.glb",
+    "factory": "drivers_tex_rivers",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/tex-rivers.glb",
+    "animation_dir": "assets/processed/drivers/tex-rivers-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_drift_left",
+      "drive_drift_right",
+      "drive_drift_left_exit",
+      "drive_drift_right_exit",
+      "drive_hit_left",
+      "drive_hit_right",
+      "drive_angry_left",
+      "drive_angry_right",
+      "drive_brake_hard",
+      "drive_handbrake",
+      "victory_small",
+      "victory_stand",
+      "victory_hold",
+      "defeat_hold",
+      "victory_small_hold",
+      "victory_stand_hold"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "nia-solara": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/nia-solara.glb",
+    "factory": "drivers_nia_solara",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/nia-solara.glb",
+    "animation_dir": "assets/processed/drivers/nia-solara-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_drift_left",
+      "drive_drift_right",
+      "drive_drift_left_exit",
+      "drive_drift_right_exit",
+      "drive_hit_left",
+      "drive_hit_right",
+      "drive_angry_left",
+      "drive_angry_right",
+      "drive_brake_hard",
+      "victory_small",
+      "victory_stand",
+      "victory_hold",
+      "defeat_hold",
+      "victory_small_hold",
+      "victory_stand_hold"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "rhythm-kaur": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/rhythm-kaur.glb",
+    "factory": "drivers_rhythm_kaur",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/rhythm-kaur.glb",
+    "animation_dir": "assets/processed/drivers/rhythm-kaur-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_drift_left",
+      "drive_drift_right",
+      "drive_drift_left_exit",
+      "drive_drift_right_exit",
+      "drive_hit_left",
+      "drive_hit_right",
+      "drive_angry_left",
+      "drive_angry_right",
+      "drive_brake_hard",
+      "drive_handbrake",
+      "victory_small",
+      "victory_stand",
+      "victory_hold",
+      "defeat_hold",
+      "victory_small_hold",
+      "victory_stand_hold"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "zoe-volt": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/zoe-volt.glb",
+    "factory": "drivers_zoe_volt",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/zoe-volt.glb",
+    "animation_dir": "assets/processed/drivers/zoe-volt-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_hit",
+      "garage_idle",
+      "victory",
+      "defeat",
+      "stand_idle",
+      "start_anticipation",
+      "drive_drift_left",
+      "drive_drift_right",
+      "drive_drift_left_exit",
+      "drive_drift_right_exit",
+      "drive_hit_left",
+      "drive_hit_right",
+      "drive_angry_left",
+      "drive_angry_right",
+      "drive_brake_hard",
+      "victory_small",
+      "victory_stand",
+      "victory_hold",
+      "defeat_hold",
+      "victory_small_hold",
+      "victory_stand_hold"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "driver-01": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/driver-01.glb",
+    "factory": "drivers_driver_01",
+    "material": "/game/render/mika_skinned.material",
+    "skeleton": "assets/processed/drivers/driver-01.glb",
+    "animation_dir": "assets/processed/drivers/driver-01-animations",
+    "clips": [
+      "drive_idle",
+      "drive_left",
+      "drive_right",
+      "drive_left_hard",
+      "drive_right_hard",
+      "drive_accel",
+      "drive_brake",
+      "drive_boost",
+      "drive_hit",
+      "drive_airborne",
+      "drive_land",
+      "drive_spin",
+      "drive_recover",
+      "start_anticipation",
+      "garage_idle",
+      "stand_idle",
+      "victory",
+      "defeat"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "riff-runner": {
+    "category": "karts",
+    "model": "assets/processed/karts/riff-runner.glb",
+    "factory": "karts_riff_runner"
+  },
+  "ironclad": {
+    "category": "karts",
+    "model": "assets/processed/karts/ironclad.glb",
+    "factory": "karts_ironclad"
+  },
+  "static-spark": {
+    "category": "karts",
+    "model": "assets/processed/karts/static-spark.glb",
+    "factory": "karts_static_spark"
+  },
+  "groove-machine": {
+    "category": "karts",
+    "model": "assets/processed/karts/groove-machine.glb",
+    "factory": "karts_groove_machine"
+  },
+  "road-howler": {
+    "category": "karts",
+    "model": "assets/processed/karts/road-howler.glb",
+    "factory": "karts_road_howler"
+  },
+  "hard-rock-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/hard-rock-kart.glb",
+    "factory": "karts_hard_rock_kart"
+  },
+  "kart-wheel": {
+    "category": "wheels",
+    "model": "assets/processed/karts/kart-wheel.glb",
+    "factory": "wheels_kart_wheel"
+  },
+  "riff-runner-wheel": {
+    "category": "wheels",
+    "model": "assets/processed/karts/riff-runner-wheel.glb",
+    "factory": "wheels_riff_runner_wheel"
+  },
+  "hard-rock-kart-wheel-front": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-wheel-front.glb",
+    "factory": "wheels_hard_rock_kart_wheel_front"
+  },
+  "hard-rock-kart-wheel-rear": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-wheel-rear.glb",
+    "factory": "wheels_hard_rock_kart_wheel_rear"
+  },
+  "hard-rock-kart-steering": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-steering.glb",
+    "factory": "wheels_hard_rock_kart_steering"
+  },
+  "hard-rock-kart-handbrake": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-handbrake.glb",
+    "factory": "wheels_hard_rock_kart_handbrake"
+  },
+  "hard-rock-kart-pedal": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-pedal.glb",
+    "factory": "wheels_hard_rock_kart_pedal"
+  },
+  "hard-rock-kart-caliper-front-left": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-caliper-front-left.glb",
+    "factory": "wheels_hard_rock_kart_caliper_front_left"
+  },
+  "hard-rock-kart-caliper-front-right": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-caliper-front-right.glb",
+    "factory": "wheels_hard_rock_kart_caliper_front_right"
+  },
+  "hard-rock-kart-pushrod": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-pushrod.glb",
+    "factory": "wheels_hard_rock_kart_pushrod"
+  },
+  "hard-rock-kart-spring-brake": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-spring-brake.glb",
+    "factory": "wheels_hard_rock_kart_spring_brake"
+  },
+  "hard-rock-kart-spring-gas": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-spring-gas.glb",
+    "factory": "wheels_hard_rock_kart_spring_gas"
+  },
+  "pulse-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/pulse-kart.glb",
+    "factory": "karts_pulse_kart"
+  },
+  "pulse-kart-wheel-front": {
+    "category": "wheels",
+    "model": "assets/processed/karts/pulse-kart-wheel-front.glb",
+    "factory": "wheels_pulse_kart_wheel_front"
+  },
+  "pulse-kart-wheel-rear": {
+    "category": "wheels",
+    "model": "assets/processed/karts/pulse-kart-wheel-rear.glb",
+    "factory": "wheels_pulse_kart_wheel_rear"
+  },
+  "pulse-kart-steering": {
+    "category": "wheels",
+    "model": "assets/processed/karts/pulse-kart-steering.glb",
+    "factory": "wheels_pulse_kart_steering"
+  },
+  "pulse-kart-handbrake": {
+    "category": "wheels",
+    "model": "assets/processed/karts/pulse-kart-handbrake.glb",
+    "factory": "wheels_pulse_kart_handbrake"
+  },
+  "pulse-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/pulse-kart.glb",
+    "factory": "wheels_pulse_kart_body"
+  },
+  "backroad-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/backroad-kart.glb",
+    "factory": "karts_backroad_kart"
+  },
+  "backroad-kart-wheel-front": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-wheel-front.glb",
+    "factory": "wheels_backroad_kart_wheel_front"
+  },
+  "backroad-kart-wheel-rear": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-wheel-rear.glb",
+    "factory": "wheels_backroad_kart_wheel_rear"
+  },
+  "backroad-kart-steering": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-steering.glb",
+    "factory": "wheels_backroad_kart_steering"
+  },
+  "backroad-kart-handbrake": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-handbrake.glb",
+    "factory": "wheels_backroad_kart_handbrake"
+  },
+  "indie-pop-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/indie-pop-kart.glb",
+    "factory": "karts_indie_pop_kart"
+  },
+  "indie-pop-kart-wheel-front": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-wheel-front.glb",
+    "factory": "wheels_indie_pop_kart_wheel_front"
+  },
+  "indie-pop-kart-wheel-rear": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-wheel-rear.glb",
+    "factory": "wheels_indie_pop_kart_wheel_rear"
+  },
+  "indie-pop-kart-steering": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-steering.glb",
+    "factory": "wheels_indie_pop_kart_steering"
+  },
+  "dance-fusion-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/dance-fusion-kart.glb",
+    "factory": "karts_dance_fusion_kart"
+  },
+  "dance-fusion-kart-wheel-front": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-wheel-front.glb",
+    "factory": "wheels_dance_fusion_kart_wheel_front"
+  },
+  "dance-fusion-kart-wheel-rear": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-wheel-rear.glb",
+    "factory": "wheels_dance_fusion_kart_wheel_rear"
+  },
+  "dance-fusion-kart-steering": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-steering.glb",
+    "factory": "wheels_dance_fusion_kart_steering"
+  },
+  "dance-fusion-kart-handbrake": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-handbrake.glb",
+    "factory": "wheels_dance_fusion_kart_handbrake"
+  },
+  "drum-bass-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/drum-bass-kart.glb",
+    "factory": "karts_drum_bass_kart"
+  },
+  "drum-bass-kart-wheel-front": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-wheel-front.glb",
+    "factory": "wheels_drum_bass_kart_wheel_front"
+  },
+  "drum-bass-kart-wheel-rear": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-wheel-rear.glb",
+    "factory": "wheels_drum_bass_kart_wheel_rear"
+  },
+  "drum-bass-kart-steering": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-steering.glb",
+    "factory": "wheels_drum_bass_kart_steering"
+  },
+  "backroad-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart.glb",
+    "factory": "wheels_backroad_kart_body"
+  },
+  "piston-head": {
+    "category": "environment",
+    "model": "assets/processed/metal/piston-head.glb",
+    "factory": "env_piston_head"
+  },
+  "lane-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/lane-lamp.glb",
+    "factory": "env_lane_lamp"
+  },
+  "night-sky-razorline": {
+    "category": "environment",
+    "model": "assets/processed/metal/night-sky.glb",
+    "factory": "env_sky_razorline",
+    "sky": true,
+    "track": "razorline_riot",
+    "cubemap": "/game/render/razorline-dusk.cubemap"
+  },
+  "gate-leaf": {
+    "category": "environment",
+    "model": "assets/processed/metal/gate-leaf.glb",
+    "factory": "env_gate_leaf"
+  },
+  "gate-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/gate-lamp.glb",
+    "factory": "env_gate_lamp"
+  },
+  "press-head": {
+    "category": "environment",
+    "model": "assets/processed/metal/press-head.glb",
+    "factory": "env_press_head"
+  },
+  "gear-wheel": {
+    "category": "environment",
+    "model": "assets/processed/metal/gear-wheel.glb",
+    "factory": "env_gear_wheel"
+  },
+  "robot-arm": {
+    "category": "environment",
+    "model": "assets/processed/metal/robot-arm.glb",
+    "factory": "env_robot_arm"
+  },
+  "night-sky-cathedral": {
+    "category": "environment",
+    "model": "assets/processed/metal/night-sky.glb",
+    "factory": "env_sky_cathedral",
+    "sky": true,
+    "track": "cathedral_of_ash",
+    "cubemap": "/game/render/cathedral-vault.cubemap"
+  },
+  "doom-gate-leaf": {
+    "category": "environment",
+    "model": "assets/processed/metal/doom-gate-leaf.glb",
+    "factory": "env_doom_gate_leaf"
+  },
+  "night-sky-frostfire": {
+    "category": "environment",
+    "model": "assets/processed/metal/night-sky.glb",
+    "factory": "env_sky_frostfire",
+    "sky": true,
+    "track": "frostfire_run",
+    "cubemap": "/game/render/frostfire-dual.cubemap"
+  },
+  "forge-press-head": {
+    "category": "environment",
+    "model": "assets/processed/metal/forge-press-head.glb",
+    "factory": "env_forge_press_head"
+  },
+  "flame-big": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-big.glb",
+    "factory": "env_flame_big"
+  },
+  "blimp": {
+    "category": "environment",
+    "model": "assets/processed/metal/blimp.glb",
+    "factory": "env_blimp"
+  },
+  "vent-rotor": {
+    "category": "environment",
+    "model": "assets/processed/metal/vent-rotor.glb",
+    "factory": "env_vent_rotor"
+  },
+  "crowd-block-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-block-a.glb",
+    "factory": "env_crowd_block_a"
+  },
+  "crowd-block-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-block-b.glb",
+    "factory": "env_crowd_block_b"
+  },
+  "ferris-wheel": {
+    "category": "environment",
+    "model": "assets/processed/metal/ferris-wheel.glb",
+    "factory": "env_ferris_wheel"
+  },
+  "forge-gear": {
+    "category": "environment",
+    "model": "assets/processed/metal/forge-gear.glb",
+    "factory": "env_forge_gear"
+  },
+  "flame-core": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-core.glb",
+    "factory": "env_flame_core"
+  },
+  "flame-riot": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-riot.glb",
+    "factory": "env_flame_riot",
+    "track": "razorline_riot"
+  },
+  "flame-riot-core": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-riot-core.glb",
+    "factory": "env_flame_riot_core",
+    "track": "razorline_riot"
+  },
+  "ember-riot": {
+    "category": "environment",
+    "model": "assets/processed/metal/ember-riot.glb",
+    "factory": "env_ember_riot",
+    "track": "razorline_riot"
+  },
+  "razor-press-head": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-press-head.glb",
+    "factory": "env_razor_press_head",
+    "track": "razorline_riot"
+  },
+  "razor-beacon": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_razor_beacon",
+    "track": "razorline_riot"
+  },
+  "riot-flag-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/riot-banner-a.glb",
+    "factory": "env_riot_flag_a",
+    "track": "razorline_riot"
+  },
+  "riot-flag-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/riot-banner-b.glb",
+    "factory": "env_riot_flag_b",
+    "track": "razorline_riot"
+  },
+  "riot-far-crane": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-far-crane.glb",
+    "factory": "env_riot_far_crane",
+    "track": "razorline_riot"
+  },
+  "riot-pit-crew-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/pit-crew-a.glb",
+    "factory": "env_riot_pit_crew_a",
+    "track": "razorline_riot"
+  },
+  "riot-pit-crew-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/pit-crew-b.glb",
+    "factory": "env_riot_pit_crew_b",
+    "track": "razorline_riot"
+  },
+  "riot-fan-rotor": {
+    "category": "environment",
+    "model": "assets/processed/metal/riot-fan-rotor.glb",
+    "factory": "env_riot_fan_rotor",
+    "track": "razorline_riot"
+  },
+  "riot-core-ingot": {
+    "category": "environment",
+    "model": "assets/processed/metal/riot-core-ingot.glb",
+    "factory": "env_riot_core_ingot",
+    "track": "razorline_riot"
+  },
+  "flame-nave": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-nave.glb",
+    "factory": "env_flame_nave",
+    "track": "cathedral_of_ash"
+  },
+  "tf-bolt-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-bolt-a.glb",
+    "factory": "env_tf_bolt_a",
+    "track": "machine_reign"
+  },
+  "tf-bolt-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-bolt-b.glb",
+    "factory": "env_tf_bolt_b",
+    "track": "machine_reign"
+  },
+  "tf-bolt-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-bolt-c.glb",
+    "factory": "env_tf_bolt_c",
+    "track": "machine_reign"
+  },
+  "night-sky-thunder": {
+    "category": "environment",
+    "model": "assets/processed/metal/night-sky.glb",
+    "factory": "env_sky_thunder",
+    "sky": true,
+    "track": "machine_reign",
+    "cubemap": "/game/render/thunder-storm.cubemap"
+  },
+  "crowd-cath-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-a.glb",
+    "factory": "env_crowd_cath_a",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-b.glb",
+    "factory": "env_crowd_cath_b",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a.glb",
+    "factory": "env_crowd_cath_stand_a",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-b.glb",
+    "factory": "env_crowd_cath_stand_b",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-tf-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-a.glb",
+    "factory": "env_crowd_tf_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-b.glb",
+    "factory": "env_crowd_tf_b",
+    "track": "machine_reign"
+  },
+  "crowd-ff-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-a.glb",
+    "factory": "env_crowd_ff_a",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-b.glb",
+    "factory": "env_crowd_ff_b",
+    "track": "frostfire_run"
+  },
+  "ff-flag-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-flag-a.glb",
+    "factory": "env_ff_flag_a",
+    "track": "frostfire_run"
+  },
+  "ff-flag-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-flag-b.glb",
+    "factory": "env_ff_flag_b",
+    "track": "frostfire_run"
+  },
+  "cath-flag-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-flag-a.glb",
+    "factory": "env_cath_flag_a",
+    "track": "cathedral_of_ash"
+  },
+  "cath-flag-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-flag-b.glb",
+    "factory": "env_cath_flag_b",
+    "track": "cathedral_of_ash"
+  },
+  "tf-windsock": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-windsock.glb",
+    "factory": "env_tf_windsock",
+    "track": "machine_reign"
+  },
+  "crowd-riot-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-a.glb",
+    "factory": "env_crowd_riot_a",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-b.glb",
+    "factory": "env_crowd_riot_b",
+    "track": "razorline_riot"
+  },
+  "cath-bell-pendulum": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-bell-pendulum.glb",
+    "factory": "env_cath_bell_pendulum",
+    "track": "cathedral_of_ash"
+  },
+  "cath-rubble-block": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-rubble-block.glb",
+    "factory": "env_cath_rubble_block",
+    "track": "cathedral_of_ash"
+  },
+  "cath-rubble-shadow": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-rubble-shadow.glb",
+    "factory": "env_cath_rubble_shadow",
+    "track": "cathedral_of_ash"
+  },
+  "flame-jet": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-jet.glb",
+    "factory": "env_flame_jet",
+    "track": "cathedral_of_ash"
+  },
+  "cath-lantern-hang": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-lantern-hang.glb",
+    "factory": "env_cath_lantern_hang",
+    "track": "cathedral_of_ash"
+  },
+  "cath-bat-flock": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-bat-flock.glb",
+    "factory": "env_cath_bat_flock",
+    "track": "cathedral_of_ash"
+  },
+  "cath-water-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-water-a.glb",
+    "factory": "env_cath_water_a",
+    "track": "cathedral_of_ash"
+  },
+  "cath-water-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-water-b.glb",
+    "factory": "env_cath_water_b",
+    "track": "cathedral_of_ash"
+  },
+  "cath-pit-crew-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-pit-crew-a.glb",
+    "factory": "env_cath_pit_crew_a",
+    "track": "cathedral_of_ash"
+  },
+  "tf-hammer-head": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-hammer-head.glb",
+    "factory": "env_tf_hammer_head",
+    "track": "machine_reign"
+  },
+  "tf-vent-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-vent-grate.glb",
+    "factory": "env_tf_vent_grate",
+    "track": "machine_reign"
+  },
+  "tf-steam-jet": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-steam-jet.glb",
+    "factory": "env_tf_steam_jet",
+    "track": "machine_reign"
+  },
+  "tf-arc-bolt": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-arc-bolt.glb",
+    "factory": "env_tf_arc_bolt",
+    "track": "machine_reign"
+  },
+  "tf-rock-fall": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-rock-fall.glb",
+    "factory": "env_tf_rock_fall",
+    "track": "machine_reign"
+  },
+  "tf-fall-shadow": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-fall-shadow.glb",
+    "factory": "env_tf_fall_shadow",
+    "track": "machine_reign"
+  },
+  "tf-beacon": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_tf_beacon",
+    "track": "machine_reign"
+  },
+  "tf-far-crane": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-far-crane.glb",
+    "factory": "env_tf_far_crane",
+    "track": "machine_reign"
+  },
+  "tf-cargo-train": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-cargo-train.glb",
+    "factory": "env_tf_cargo_train",
+    "track": "machine_reign"
+  },
+  "tf-ingot-cart": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-ingot-cart.glb",
+    "factory": "env_tf_ingot_cart",
+    "track": "machine_reign"
+  },
+  "tf-pit-crew-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-pit-crew-a.glb",
+    "factory": "env_tf_pit_crew_a",
+    "track": "machine_reign"
+  },
+  "tf-pit-crew-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-pit-crew-b.glb",
+    "factory": "env_tf_pit_crew_b",
+    "track": "machine_reign"
+  },
+  "iron-lift-barrier": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-lift-barrier.glb",
+    "factory": "env_iron_lift_barrier",
+    "track": "iron_chorus"
+  },
+  "iron-beacon": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_iron_beacon",
+    "track": "iron_chorus"
+  },
+  "forge-crane": {
+    "category": "environment",
+    "model": "assets/processed/metal/forge-crane.glb",
+    "factory": "env_forge_crane",
+    "track": "iron_chorus"
+  },
+  "forge-ladle": {
+    "category": "environment",
+    "model": "assets/processed/metal/forge-ladle.glb",
+    "factory": "env_forge_ladle",
+    "track": "iron_chorus"
+  },
+  "pit-crew-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/pit-crew-a.glb",
+    "factory": "env_pit_crew_a",
+    "track": "iron_chorus"
+  },
+  "pit-crew-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/pit-crew-b.glb",
+    "factory": "env_pit_crew_b",
+    "track": "iron_chorus"
+  },
+  "tf-cable-car": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-cable-car.glb",
+    "factory": "env_tf_cable_car",
+    "track": "machine_reign"
+  },
+  "ff-ice-fall": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-ice-fall.glb",
+    "factory": "env_ff_ice_fall",
+    "track": "frostfire_run"
+  },
+  "ff-ice-shadow": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-ice-shadow.glb",
+    "factory": "env_ff_ice_shadow",
+    "track": "frostfire_run"
+  },
+  "ff-beacon-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_ff_beacon_lamp",
+    "track": "frostfire_run"
+  },
+  "ff-flame-jet": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-riot.glb",
+    "factory": "env_ff_flame_jet",
+    "track": "frostfire_run"
+  },
+  "ff-flame-jet-core": {
+    "category": "environment",
+    "model": "assets/processed/metal/flame-riot-core.glb",
+    "factory": "env_ff_flame_jet_core",
+    "track": "frostfire_run"
+  },
+  "ff-steam-jet": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-steam-jet.glb",
+    "factory": "env_ff_steam_jet",
+    "track": "frostfire_run"
+  },
+  "ff-dragon-eye": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-dragon-eye.glb",
+    "factory": "env_ff_dragon_eye",
+    "track": "frostfire_run"
+  },
+  "ff-avalanche": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-avalanche.glb",
+    "factory": "env_ff_avalanche",
+    "track": "frostfire_run"
+  },
+  "ff-chain-bowl": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-chain-bowl.glb",
+    "factory": "env_ff_chain_bowl",
+    "track": "frostfire_run"
+  },
+  "ff-snowdrift-fang": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-snowdrift-fang.glb",
+    "factory": "env_ff_snowdrift_fang",
+    "track": "frostfire_run"
+  },
+  "ff-snowdrift-split": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-snowdrift-split.glb",
+    "factory": "env_ff_snowdrift_split",
+    "track": "frostfire_run"
+  },
+  "ff-snowdrift-valhalla": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-snowdrift-valhalla.glb",
+    "factory": "env_ff_snowdrift_valhalla",
+    "track": "frostfire_run"
+  }
 }

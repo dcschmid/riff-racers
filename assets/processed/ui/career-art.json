@@ -76,7 +76,7 @@
     }
   },
   "inputs": {
-    "assets/processed/drivers/mika-blaze.glb": "2f00227e2bdc709de0f6be9f6a9cc791259653c2bc833e1c2e38813b371fdba1",
+    "assets/processed/drivers/mika-blaze.glb": "ba41f893dcac79d7e30f0cf17089089b81d39d49490626ec2c55719730d991a9",
     "assets/processed/drivers/kira-pulse.glb": "038d721af5dcff0b4ac584413ee669c3aa902709b35bb05fe2190b7700d3c8b0",
     "assets/processed/drivers/tex-rivers.glb": "d5a19f6b6a15e4a03df10118eab1e8eb7e4fba6aaaa6259ae30b60da804f9961",
     "assets/processed/drivers/nia-solara.glb": "e8f0a95855da406c2e6b66c405d850e629d570a4d347bcf37fc17bb39b06b96c",
@@ -100,8 +100,8 @@
     "assets/processed/ui/drivers/leo_cruz_head.png": "d8777119f3bca5d7276b45896a53e38a184ca5014c28626d40ebccc4c9ecce51",
     "assets/processed/ui/drivers/luca_moretti.png": "d035fa9b9025c7455108a3f4bc237eee17a98a98efc139932fedb938f6577df2",
     "assets/processed/ui/drivers/luca_moretti_head.png": "9d9834b3995fc68b9ed2e13d387510f628c60af147f51afb78dc82418a5ba878",
-    "assets/processed/ui/drivers/mika_blaze.png": "04bc570bef0d5672c3c04422dc68979ddf27233a9710e2c742eff4c6e4d691d2",
-    "assets/processed/ui/drivers/mika_blaze_head.png": "dbdb4cae84d43a71bfc568fa6423c4fdad270c32c5dd192e639f04526aac7757",
+    "assets/processed/ui/drivers/mika_blaze.png": "a2e40a47079e72cbdaff73d81078bb0643a1daf800edfe95aaf30967965ca4a0",
+    "assets/processed/ui/drivers/mika_blaze_head.png": "a500478eb68f6d7fd8ce35eda27a4cf8028eb93d00a1faeca17c66f0c48ee9e2",
     "assets/processed/ui/drivers/nia_solara.png": "65b98a611ab0c4214e5348698748e13ae51ef6cfe073e9ad95c909a954acdeab",
     "assets/processed/ui/drivers/nia_solara_head.png": "855e4d797d938702be314e8b41e3c04c6fe40a5e9a95ad5a800814f147db2fd7",
     "assets/processed/ui/drivers/rhythm_kaur.png": "0596830a356f009f95c6655039af6ff585fefe725dd731bc9d91d465279699ad",

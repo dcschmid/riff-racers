@@ -26,7 +26,8 @@ local ok,err=pcall(function()
     -- Official drivers without their own model show a placeholder figure; pick a driver by the clips of the figure it shows.
     local function showing(asset) for _,id in ipairs(definitions.order) do if definitions.driver(id).asset_id==asset then return id end end end
     local view=require "game.core.racers.view"
-    local entry=definitions.data.entries[1]
+    -- Fixture: Mika's figure on the Riff Runner, the hero-wheel kart the first sections check (her own pairing is the Hard Rock Kart, tested below).
+    local entry={driver=definitions.data.entries[1].driver,kart="riff_runner"}
     -- The first sections check the original clip contract (one hit clip, two result clips), so Mika keeps only the hard-steering clips for them;
     -- the registered map is put back after the animated-seat section below.
     local registered_mika=definitions.driver("mika_blaze")
@@ -201,14 +202,35 @@ local ok,err=pcall(function()
         if made[i]==hr.steering_wheel.factory then wheels=wheels+1 end
     end
     assert(fronts==2 and rears==2 and wheels==1,"two front tyres, two rear tyres and one steering wheel are spawned")
+    -- The Hard Rock Kart ships the optional pedals and front calipers (docs/kart-pedals-and-calipers.md): one pedal model per pedal, one caliper per front hub.
+    assert(hr.pedals and hr.front_calipers and #hr.front_calipers==2,"the Hard Rock Kart declares pedals and two front calipers")
+    local pedal_models,caliper_models=0,0
+    for i=first,#made do
+        if made[i]==hr.pedals.factory then pedal_models=pedal_models+1 end
+        for _,c in ipairs(hr.front_calipers) do if made[i]==c.factory then caliper_models=caliper_models+1 end end
+    end
+    assert(pedal_models==2 and caliper_models==2,"two pedals and two front calipers are spawned")
+    local follower_models=0
+    for i=first,#made do for _,f in ipairs(hr.pedals.followers) do if made[i]==f.factory then follower_models=follower_models+1 end end end
+    assert(follower_models==#hr.pedals.followers and follower_models==3,"the pushrod and both pedal springs follow the pedals")
+    local pedal_curve=require "game.core.racers.pedal_curve"
+    assert(pedal_curve.angle(hr.pedals.curves,"drive_brake_hard","brake",.3,hr.pedals.fps)==21.7,"the hard brake curve peaks at 21.7 degrees on the tenth frame")
+    assert(pedal_curve.angle(hr.pedals.curves,"drive_left_hard","brake",.3,hr.pedals.fps)==0,"a clip without a pedal curve leaves the pedal at rest")
     local rv=rock.entries[1]
     assert(rv.radius==hr.wheel_radius and rv.front_radius==hr.front_wheel_radius and rv.steering,"front and rear radii and the steering pivot are kept")
     local rk=session.karts[1];rk.visual_steer=.95;rk.drifting=true;rk.boost_time=0;rk.grounded=true;session.race.phase="racing"
     for _=1,60 do view.step(rock,session,1/60) end
     assert(calls.play[#calls.play].clip=="drive_left_hard","Mika leans into a drift with the hard steering clip")
     assert(rv.front_spin>0 and rv.front_spin<2*math.pi,"front tyres keep their own wrapped spin angle")
+    assert(#rv.calipers==2,"both front calipers are tracked")
+    for _,id in ipairs(rv.calipers) do
+        local q=calls.rot[id]
+        assert(q and q.axis=="y" and math.abs(q.angle-.95*.32)<1e-9,"the front calipers steer with the front wheels and never spin")
+    end
+    assert(rv.pedals.brake.angle==0 and rv.pedals.gas.angle==0,"no pedal tips while the driver plays a clip without a pedal curve")
     view.reset(rock)
     assert(rv.front_spin==0,"reset returns the front tyres to zero")
+    assert(calls.rot[rv.calipers[1]].angle==0,"reset straightens the front calipers")
 
     -- Hard braking on a dry road: the wheels stop turning and smoke, the discs heat up and glow, and a restart cools them down again.
     local tv=view.new({1,1,1,1},{definitions.data.entries[1]},1)

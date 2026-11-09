@@ -124,6 +124,21 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
                      and isinstance(h.get('fps',30),(float,int)) and 10<=h.get('fps',30)<=60
                      and isinstance(h.get('curve'),list) and 2<=len(h['curve'])<=240
                      and all(isinstance(x,(float,int)) and math.isfinite(x) and abs(x)<=90 for x in h['curve'])),'invalid handbrake lever')
+                # Optional pedals (docs/kart-pedals-and-calipers.md): one symmetric pedal model, a hinge per pedal and the pedal angle in degrees per
+                # frame of the driver clip that presses it.
+                pd=item.get('pedals')
+                need(pd is None or (isinstance(pd,dict) and pd.get('factory') in refs
+                     and isinstance(pd.get('fps',30),(float,int)) and 10<=pd.get('fps',30)<=60
+                     and all(n in pd and vector(pd[n].get('position')) for n in ('brake','gas'))
+                     and all(isinstance(f,dict) and f.get('factory') in refs and vector(f.get('position')) and f.get('pedal') in ('brake','gas')
+                             and all(isinstance(f.get(n,0),(float,int)) and math.isfinite(f.get(n,0)) and abs(f.get(n,0))<=2 for n in ('rotate','compress'))
+                             for f in pd.get('followers',[]))
+                     and isinstance(pd.get('curves',{}),dict)
+                     and all(isinstance(c,dict) and all(isinstance(c.get(n,[]),list) and all(isinstance(x,(float,int)) and math.isfinite(x) and abs(x)<=45 for x in c.get(n,[]))
+                                 for n in ('brake','gas')) for c in pd.get('curves',{}).values())),'invalid pedals')
+                # Optional front brake calipers: each on the hub of one of the two front wheels (wheels 1-2), steered with the wheel, never spun.
+                fc=item.get('front_calipers')
+                need(fc is None or (isinstance(fc,list) and len(fc)<=2 and all(isinstance(c,dict) and c.get('factory') in refs and c.get('wheel') in (1,2) for c in fc)),'invalid front calipers')
     for e in roster.get('entries',[]):
         need(e.get('driver') in roster.get('drivers',{}) and e.get('kart') in roster.get('karts',{}),'unknown race combination')
     placeholders=roster.get('placeholders',{}).get('driver_assets',[])
@@ -132,8 +147,14 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
     # A full official field plus the two most expensive legal local-player swaps.
     # AI drivers keep their own kart; two humans can choose any validated kart.
     karts=roster.get('karts',{})
-    def assembly(k): return 6+bool(k.get('steering_wheel'))+bool(k.get('handbrake_lever'))
-    maximum=max((assembly(k) for k in karts.values()),default=8)
+    def assembly(k): return 6+bool(k.get('steering_wheel'))+bool(k.get('handbrake_lever'))+(2+len(k['pedals'].get('followers',[])) if k.get('pedals') else 0)+len(k.get('front_calipers',[]))
+    # A fixed driver/kart pair (`fixed_kart` on the driver, `fixed_driver` on the kart; owner decision 2026-11-08, docs/roster.md) is validated both ways.
+    # game/core/racers/definitions.lua (paired_kart) enforces it, so a fixed kart is never part of another driver's swap, and the fixed driver never swaps.
+    for did,d in roster.get('drivers',{}).items():
+        if 'fixed_kart' in d: need(karts.get(d['fixed_kart'],{}).get('fixed_driver')==did,'fixed kart pairing is not mutual: '+did)
+    for kid,k in karts.items():
+        if 'fixed_driver' in k: need(roster.get('drivers',{}).get(k['fixed_driver'],{}).get('fixed_kart')==kid,'fixed driver pairing is not mutual: '+kid)
+    maximum=max((assembly(k) for k in karts.values() if 'fixed_driver' not in k),default=8)
     pairings={e['driver']:e['kart'] for e in roster.get('race_entries',roster.get('entries',[]))}
     own=[assembly(karts[d.get('kart_asset') or pairings.get(id,next(iter(karts)))])
          for id,d in roster.get('drivers',{}).items() if d.get('available',True)]

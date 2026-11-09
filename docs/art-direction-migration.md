@@ -1,5 +1,8 @@
 # Art direction and automated quality-gate migration
 
+> **Update 2026-11-08.** The authority [art-style.md](art-style.md) was retitled **True Low-Poly, Game-Ready Stylized 3D** by owner decision; "premium" no longer asks for added complexity and the roster is not rebuilt automatically (mixed field, see [roster.md](roster.md#mixed-art-direction)). The audit below describes the 2026-10-06 state and its gates; polygon guidance stays advisory.
+
+
 2026-10-06. The authority is [art-style.md](art-style.md): **Premium Stylized
 Low-Poly Anime Racing**. Low-poly is a deliberate visual language, not a target
 for aggressive polygon reduction. [3d-asset-standard.md](3d-asset-standard.md)

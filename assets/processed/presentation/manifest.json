@@ -11,8 +11,8 @@
     "imani_reed"
   ],
   "source_sha256": {
-    "assets/processed/drivers/mika-blaze.glb": "2f00227e2bdc709de0f6be9f6a9cc791259653c2bc833e1c2e38813b371fdba1",
-    "assets/processed/drivers/mika-blaze-animations/stand_idle.glb": "9be0eae11d0a9bb3d5b6160c0d67c040fcc05b48cb264069c958877434634b38",
+    "assets/processed/drivers/mika-blaze.glb": "ba41f893dcac79d7e30f0cf17089089b81d39d49490626ec2c55719730d991a9",
+    "assets/processed/drivers/mika-blaze-animations/stand_idle.glb": "1362f000524df9b2a060b41188362316466f4c8d13121921744bd89dfede69b7",
     "assets/processed/drivers/kira-pulse.glb": "038d721af5dcff0b4ac584413ee669c3aa902709b35bb05fe2190b7700d3c8b0",
     "assets/processed/drivers/kira-pulse-animations/stand_idle.glb": "ebd617c4c9a042c38eb45c4f49e1557c5206d214105d4e64330cc9ab6664fd65",
     "assets/processed/drivers/tex-rivers.glb": "d5a19f6b6a15e4a03df10118eab1e8eb7e4fba6aaaa6259ae30b60da804f9961",
@@ -35,8 +35,8 @@
     "assets/processed/presentation/jax_monroe_live_head.png": "7f304b2505201c9f6294dd27307dd55e21502d60465dcbe2007b5f0e0424c073",
     "assets/processed/presentation/kira-pulse/trophy_hold.glb": "83b44f15d17b58b5e1457f1664327d8efd90d57b327c03ffedf930351360502f",
     "assets/processed/presentation/kira-pulse/trophy_raise.glb": "ea10acd83a19ae7552cb15b43f0b6d5c9f3cd2c36fdd093d904d0dd7990f0a00",
-    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "41cb1b6c5e0e8aa7758709a568aa2f5b709fe8370f98315704a05938498f016b",
-    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "ceff445eb9fa86eba54873eb8c43d5d1b79def5b2bfa370abeac7eea55166277",
+    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "f14906aabaef67408165b4744668f8c2e72ea2fd2e4e5d8d463f3b249728d842",
+    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "5ae40106388232c5d1540d65ebb7e51d491ba2223a34316a6606d037dd829579",
     "assets/processed/presentation/nia-solara/trophy_hold.glb": "b38033479417257ae4448cede3f12aaee4143318a8a83a4030103616bb4eed21",
     "assets/processed/presentation/nia-solara/trophy_raise.glb": "d50ae2b515040c553e6ba9beb700d4d8f713e46af02167719c03c610f40b3bfe",
     "assets/processed/presentation/rhythm-kaur/trophy_hold.glb": "5eded3a20ba248a8396a757dc0cca385b33fcfce90112b3ee03135a6326c6ad3",

@@ -6,7 +6,8 @@
       "display_name": "Mika Blaze",
       "available": true,
       "driver_asset": "mika_blaze",
-      "kart_asset": "hard_rock_kart"
+      "kart_asset": "hard_rock_kart",
+      "fixed_kart": "hard_rock_kart"
     },
     "kira_pulse": {
       "id": "kira_pulse",
@@ -630,47 +631,47 @@
       ],
       "wheels": [
         [
-          -0.655,
-          0.223,
-          0.698
+          -0.78,
+          0.234,
+          0.72
         ],
         [
-          0.655,
-          0.223,
-          0.698
+          0.78,
+          0.234,
+          0.72
         ],
         [
-          -0.625,
-          0.27,
-          -0.979
+          -0.76,
+          0.274,
+          -0.74
         ],
         [
-          0.625,
-          0.27,
-          -0.979
+          0.76,
+          0.274,
+          -0.74
         ]
       ],
       "wheel_factory": "#wheels_hard_rock_kart_wheel_rear",
-      "wheel_radius": 0.27,
+      "wheel_radius": 0.272,
       "front_wheel_factory": "#wheels_hard_rock_kart_wheel_front",
-      "front_wheel_radius": 0.223,
+      "front_wheel_radius": 0.234,
       "steering_wheel": {
         "factory": "#wheels_hard_rock_kart_steering",
         "position": [
           0,
-          0.82,
-          0.41
+          0.721,
+          0.116
         ],
-        "tilt": -74,
+        "tilt": -33.4,
         "max_angle": 92
       },
       "audio_profile": "riff_runner",
       "handbrake_lever": {
         "factory": "#wheels_hard_rock_kart_handbrake",
         "position": [
-          -0.272,
-          0.29,
-          -0.03
+          0.315,
+          0.254,
+          -0.16
         ],
         "fps": 30,
         "curve": [
@@ -713,7 +714,176 @@
           0.0,
           0.0
         ]
-      }
+      },
+      "pedals": {
+        "factory": "#wheels_hard_rock_kart_pedal",
+        "fps": 30,
+        "brake": {
+          "position": [
+            0.123,
+            0.209,
+            0.44
+          ]
+        },
+        "gas": {
+          "position": [
+            -0.123,
+            0.209,
+            0.44
+          ]
+        },
+        "curves": {
+          "drive_accel": {
+            "gas": [
+              0.0,
+              0.5,
+              1.8,
+              3.7,
+              5.8,
+              8.0,
+              9.9,
+              11.2,
+              11.7,
+              11.7,
+              11.7,
+              11.7,
+              11.4,
+              10.7,
+              9.6,
+              8.2,
+              6.6,
+              5.1,
+              3.5,
+              2.1,
+              1.0,
+              0.3,
+              0.0,
+              0.0
+            ]
+          },
+          "drive_brake": {
+            "brake": [
+              0.0,
+              1.0,
+              3.6,
+              7.0,
+              10.4,
+              13.0,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              13.7,
+              12.8,
+              11.4,
+              9.8,
+              8.0,
+              6.0,
+              4.2,
+              2.6,
+              1.2,
+              0.3,
+              0.0,
+              0.0
+            ]
+          },
+          "drive_brake_hard": {
+            "brake": [
+              0.0,
+              1.6,
+              5.6,
+              10.8,
+              16.1,
+              20.1,
+              21.7,
+              21.7,
+              21.7,
+              21.7,
+              21.7,
+              21.7,
+              21.2,
+              19.8,
+              17.7,
+              15.2,
+              12.3,
+              9.4,
+              6.5,
+              4.0,
+              1.9,
+              0.5,
+              0.0,
+              0.0
+            ]
+          },
+          "start_anticipation": {
+            "gas": [
+              0.0,
+              0.3,
+              1.2,
+              2.5,
+              4.0,
+              5.5,
+              6.8,
+              7.7,
+              8.0,
+              7.7,
+              6.8,
+              5.5,
+              4.0,
+              2.5,
+              1.2,
+              0.3,
+              0.0
+            ],
+            "loop": true
+          }
+        },
+        "followers": [
+          {
+            "factory": "#wheels_hard_rock_kart_pushrod",
+            "position": [
+              0.222,
+              0.1672,
+              0.407
+            ],
+            "pedal": "brake",
+            "rotate": 0.5
+          },
+          {
+            "factory": "#wheels_hard_rock_kart_spring_brake",
+            "position": [
+              0.044,
+              0.1042,
+              0.477
+            ],
+            "pedal": "brake",
+            "compress": 0.0072
+          },
+          {
+            "factory": "#wheels_hard_rock_kart_spring_gas",
+            "position": [
+              -0.06,
+              0.1042,
+              0.475
+            ],
+            "pedal": "gas",
+            "compress": 0.00694
+          }
+        ]
+      },
+      "front_calipers": [
+        {
+          "factory": "#wheels_hard_rock_kart_caliper_front_right",
+          "wheel": 1
+        },
+        {
+          "factory": "#wheels_hard_rock_kart_caliper_front_left",
+          "wheel": 2
+        }
+      ],
+      "fixed_driver": "mika_blaze"
     },
     "pulse_kart": {
       "id": "pulse_kart",
@@ -1043,7 +1213,55 @@
         "tilt": -48.0,
         "max_angle": 92
       },
-      "handbrake_lever": {"factory": "#wheels_dance_fusion_kart_handbrake", "position": [-0.45, 0.315, 0.267], "fps": 30, "curve": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.33, -8.33, -16.53, -25.47, -33.67, -39.67, -42.00, -42.00, -42.00, -42.00, -42.00, -42.00, -42.00, -39.67, -33.67, -25.47, -16.53, -8.33, -2.33, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]},
+      "handbrake_lever": {
+        "factory": "#wheels_dance_fusion_kart_handbrake",
+        "position": [
+          -0.45,
+          0.315,
+          0.267
+        ],
+        "fps": 30,
+        "curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.33,
+          -8.33,
+          -16.53,
+          -25.47,
+          -33.67,
+          -39.67,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -42.0,
+          -39.67,
+          -33.67,
+          -25.47,
+          -16.53,
+          -8.33,
+          -2.33,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
       "audio_profile": "riff_runner"
     },
     "drum_bass_kart": {
@@ -1107,7 +1325,7 @@
   "entries": [
     {
       "driver": "mika_blaze",
-      "kart": "riff_runner"
+      "kart": "hard_rock_kart"
     },
     {
       "driver": "kira_pulse",
@@ -1130,7 +1348,7 @@
   "race_entries": [
     {
       "driver": "mika_blaze",
-      "kart": "road_howler"
+      "kart": "hard_rock_kart"
     },
     {
       "driver": "kira_pulse",

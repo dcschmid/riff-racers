@@ -353,5 +353,55 @@
     "path": "assets/blender/references/zoe-volt/design-spec.json",
     "sha256": "8640cb9c88eab1a9995c2ccbf5f9ca312ca32f64befa01ad9d0b6810d6349792",
     "provenance": "Zoe Volt (driver 06) reference design-spec.json, from ~/Pictures/AI-Generated/drivers/zoe-volt/design-spec.json (roster build 2026-10-23, hero art frozen by SHA-256 in design-spec.json, views carry the delegated sign-off of 2026-10-23); AI-generated, not geometrically exact; visual source of truth for the 2026-10-29 production; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-character-hero": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/character-hero.png",
+    "sha256": "aaa2f17ce1f1fccf2d7177975b667354f3d324e46c7bebdbf1258b5e2e8a18c4",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (character/hero.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-character-front": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/character-front.png",
+    "sha256": "0df88178b8970c8cfa9c27e20271b90788be5421c7057250f1ef9c7c66e03e38",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (character/front.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-character-side": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/character-side.png",
+    "sha256": "3535802e7d019eecf24563614792df87bd970ce83052a2b1e429fd286e527100",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (character/side.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-character-back": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/character-back.png",
+    "sha256": "fa53df8e4a2fa5a70cfcdbc67c108fdc740747eb73ab22dc8f0e91e26315c57e",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (character/back.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-character-three-quarter": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/character-three-quarter.png",
+    "sha256": "81b2157ec53dd965cf994a32cb99c5979eca621b3b1495b920c1410f3784cf67",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (character/three-quarter.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/vehicle-hero.png",
+    "sha256": "25908f11343232b6def4bff43218d80d178a3d160a8933dfd7a85bbb0f3b24f5",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/vehicle-front.png",
+    "sha256": "542798eafc83bba639e8e6fee4d2513cf23e052b2c86bd6e3a76b198c9291981",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/vehicle-side.png",
+    "sha256": "3c69221d8f5c672d3ee7286a562bb84c0195320c9400e0e50cf7f91b14748384",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/vehicle-back.png",
+    "sha256": "fc8048ef246388e2c67bad5eca5e4c243905dff8ff127fde410ba94ef2cfc09d",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "mika-blaze-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/mika-blaze-lowpoly/vehicle-top.png",
+    "sha256": "96fc45719e7b921c9e5a8be889f41d1945679d273e554f17b9c17db0fa4cfe8b",
+    "provenance": "Owner-requested Mika Blaze true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
   }
 }

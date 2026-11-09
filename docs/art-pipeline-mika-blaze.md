@@ -522,3 +522,52 @@ Safe mode rejects lambdas, functions passed as arguments and `__import__`. New b
 `scene.camera` persists in the work file; the helper cameras are `CAM_v3_head` and `CAM_v3_body`. Import aliasing (`import math as m`)
 is rejected as well. `Object.ray_cast` returns `(False, (0,0,0), ...)` on a miss: check the flag, otherwise projected strips get a vertex at
 the world origin (thin wires across the model).
+
+## True low-poly integration (2026-11-08)
+
+Owner decision 2026-11-08: the true low-poly Mika Blaze and Hard Rock Kart modelled in Blender from
+`~/Downloads/Drivers/mika-blaze/` (handoff `HANDOVER-game-integration.md`) **replace** the earlier 47k-triangle driver and 20k-triangle kart
+in the game (ids and file names unchanged; the earlier masters stay in git history). The art direction changed globally
+([art-style.md](art-style.md)); the field is deliberately mixed until other drivers are reworked ([roster.md](roster.md#mixed-art-direction)).
+References: `assets/blender/references/mika-blaze-lowpoly/` (registered in `golden-sample.json`; AI-generated, formal sign-off open).
+**Status: `INTEGRATED, NOT APPROVED`.** Nothing below is an owner sign-off; own estimate from the handoff is about 78/100 (driver) and 81/100 (kart).
+
+| Item | Value |
+| --- | --- |
+| Driver mesh | one skinned primitive, 5,493 triangles, 10,742 GLB vertices, one opaque `Surface`, `COLOR_0` alpha codes 1 / .75 / .625 / .5 only (no hair .25 or emissive 0 part), <= 2 normalized influences |
+| Skeleton | the 55 joints of the shipped GLB under one `root` (`pelvis`, `spine`, `chest`, `neck`, `head`, `clavicle/upper_arm/forearm/hand`, `idx/mid/rng/pnk 1-3`, `thumb0-2`, `thigh/calf/foot`, face bones `brow.L/R`, `eye.L/R`, `mouth`); the older docs' `spine_01/02` and `face_eye_*` names were never in the shipped file |
+| Frame | the driver is exported **in the kart's frame** (origin on the ground below the kart centre, `seat = [0,0,0]`), bind pose = the seated pose, so a finished one-shot falls back to a seated driver |
+| Clips | all 29 ids of `driver_assets.mika_blaze.motion_clips` + the base clips, 30 fps, baked (`export_force_sampling`, no optimisation), times start at 0, frame counts equal the shipped clips (24 loops, 61 idle/garage, 91 stand/holds, 41 drifts, 22 exits, 95 angry, 38 handbrake, 104 victory, 80 defeat, 54/111 small/stand victory) so `driver_motion.DURATION` / `RESULT_LENGTH` hold |
+| Kart parts | body 7,332 triangles (shape key `press` of the throttle cable removed; dash, cable, pedal mounts and seats static), wheels 320 each (front r 0.234, rear r 0.272), steering 184, hand brake 212, pedal 324 (one symmetric model), two front calipers 208 each |
+
+**Cockpit and anchors (kart glTF frame, Y up, +Z forward).** Wheels FL/FR `(+-0.78, 0.234, 0.72)`, RL/RR `(+-0.76, 0.274, -0.74)` (track 1.56 / 1.52 m,
+wheelbase 1.46 m, earlier kart 1.31 / 1.25 / 1.68 m: bigger track, shorter wheelbase). Steering wheel `(0, 0.721, 0.116)`, tilt -33.4 degrees,
+max angle 92. Hand brake hinge `(+0.315, 0.254, -0.16)` on the **left** of the driver (the earlier kart had it on the right), pull curve
+unchanged. Pedal hinges `(+-0.123, 0.209, 0.44)`, brake on the left foot (+X), gas on the right. Handling factors stay 1.0; the visual
+footprint grew, so check the contact shadow and Bullet footprint before judging the kart's racing line.
+
+**Rig lesson (do not repeat).** The first rig of this asset had its arm joints one segment too low (upper arm at the elbow, fingers and ankle off the
+geometry); the rest pose looked fine, the seated pose exploded. The joints were re-measured from the geometry (shoulder (0.27, -0.005, 1.425),
+elbow (0.325, -0.017, 1.165), wrist (0.385, -0.03, 0.965), hip (0.125, 0, 0.875), knee (0.15, -0.02, 0.566), ankle (0.19, -0.005, 0.14) in the
+feet-at-zero rig frame) and all weights were rebuilt by rule per source part. A rig is only checked once it is posed (here: a seated and an
+arms-forward test pose), never from the rest pose.
+
+**Authoring and export recipe (Blender 5.2, safe mode).** Poses come from one IK function (two-bone arms to the steering rim, two-bone legs to the
+pedals that tip with the clip, torso/head as world-axis rotations about the bone heads, face bones: blink = `eye` scale Y, brows move/rotate, mouth
+scales); every clip is baked frame by frame with all channels of all 55 bones keyed and continuous quaternions. The mesh GLB is exported from an
+independent copy: evaluated mesh + a copy of the rig with the seated pose applied as rest (`pose.armature_apply`), rig object at the origin.
+Clips are exported from the master rig (`ACTIVE_ACTIONS`, rig only), because glTF clips carry absolute local transforms. Safe mode forbids
+`__import__`, `time`, lambdas and functions as parameters, so the helper `def`s travel with every call and clips are passed as precomputed lists.
+Candidates are written to `build/scratch/art-candidates/mika-new/` before they are copied to `assets/processed/`.
+
+**Pedals, followers, calipers, dash.** `racers.json` carries `pedals` (curves sampled from the clips: `drive_accel` gas 11.7 degrees, `drive_brake` 14, `drive_brake_hard` 21.7, looping `start_anticipation` gas 8), three `followers` and `front_calipers`; `game/core/racers/view.lua` drives them ([kart-pedals-and-calipers.md](kart-pedals-and-calipers.md)). The Blender prototype animated exactly three more parts with the pedals: the brake push rod (7 degrees at 14 degrees of pedal, rotation ratio 0.5) and the two pedal springs (compressed to 0.90 / 0.92 of their length); they are separate follower models (48 / 632 / 632 triangles). The only other animated thing, the throttle cable, was a shape key and stays static in the body. **The dash itself (`KART_dash`) never had an animation**, so there is nothing to split off; an earlier note of this document that blamed the dash was wrong (the shape key belongs to the throttle cable). The body now also contains the pedal mounts, pedal seats and dash cable that the first export had left out.
+
+**Open / not verified.**
+- The fixed pair (decision 6.2) is enforced when a field is built (`roster.lua`, `definitions.paired_kart`), not in a selection screen, because solo has none and co-op slots are fixed pairings; if a kart-selection screen is ever added it must honour `fixed_kart` / `fixed_driver`.
+- The model-component budget (`[model] max_count`) was raised from 288 to 304 (owner go-ahead 2026-11-09): the Hard Rock Kart carries 15 models (body, 4 wheels, steering, lever, 2 pedals, 3 followers, 2 calipers) plus the driver, which needed 290 on `frostfire_run`.
+- Pedal timing (numeric, Blender): the foot follows the pedal rigidly, so the ball of the foot stays 0.4-1.6 mm above the plate in every frame of the four pedal clips (the heel meets the hinge boss and sinks up to 1.7 cm into it, hidden inside the boot). The game starts the pedal curve with the clip while the driver pose cross-fades in (`driver_motion.BLEND`), so for the first 2-3 frames the plate leads the foot by at most the curve value there: 1.6 cm (accel), 3.0 cm (brake), 2.4 cm (hard brake), 2.9 cm (start) at the pad tip. Not captured frame by frame in the engine.
+- Clip motion was checked numerically (per-frame joint speed, loop closure) and in Blender stills, not yet frame by frame in the engine; pedal timing against
+  the clip cross-fade (`driver_motion.BLEND`) and foot-to-pedal contact are unverified in the engine.
+- Expressions: blink/wink, brow raise and tilt, mouth width/height. A closed eye is a switch part: a 5 mm lash arc (16 quads, head-weighted, 2 mm above the skin, behind the 6 mm raised eye) that shows when the `eye` bone squashes the open eye; the grin is the existing mouth part scaled by the `mouth` bone. All five face joints are the shipped ones; there are no extra joints.
+- Interpenetration (BVH triangle overlap, driver vs. the 26 body parts of the kart without wheels, steering, pedals, lever and cables; 18 clips sampled at five frames each): ten clips (idle, both hard steers, both drifts, handbrake, start, garage, defeat, small victory) never touch the kart; the rest overlap the seat by at most 27 triangle pairs (acceleration lean-back, both hits, the victory hold) and the frame by at most 6 (acceleration, hard brake). Hands and feet touch the steering wheel and pedals by design. Not swept: the other 11 clips and every frame in between.
+- No GPU measurement with twelve drivers and karts was made.

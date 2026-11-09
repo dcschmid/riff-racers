@@ -46,6 +46,7 @@ function M.resolve(count,humans)
         if not id then id=free(ids) or free(definitions.order);taken[id]=true end
         assert(id,"Not enough available drivers for the field")
         local kart_id=humans[i] and humans[i].kart_id or kart_of(id,source)
+        if data.karts[kart_id] then kart_id=definitions.paired_kart(id,kart_id) end   -- fixed pairs; an unknown kart still fails loudly in resolve
         local driver,kart=definitions.resolve({driver=id,kart=kart_id})
         entries[i]={driver=id,kart=kart_id,entrant_id="entrant_"..i,
             driver_name=driver.display_name,kart_name=kart.display_name,display_name=driver.display_name}
