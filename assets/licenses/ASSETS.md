@@ -98,14 +98,18 @@ concept sheet `assets/blender/references/driver-01.png` (registered in `golden-s
 embedded in runtime assets). No external mesh, texture, font or generated model was used.
 
 Kira Pulse (`kira_pulse`, `assets/processed/drivers/kira-pulse*.glb`) and the Pulse Kart (`pulse_kart`, `assets/processed/karts/pulse-kart*.glb`) are original CC0 project
-geometry authored interactively in Blender through MCP (see `docs/kira-pulse-production.md`) from the user-supplied reference art registered as `kira-pulse-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). No external mesh,
-texture, font or downloaded model was used.
+geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-09: see `docs/kira-pulse-lowpoly-rebuild.md`; the first dense pass is in
+`docs/kira-pulse-production.md`) from the user-supplied reference art registered as `kira-pulse-*` (first pass) and `kira-pulse-lowpoly-*` (rebuild) in
+`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
+`assets/blender/drivers/kira-pulse.blend` and `assets/blender/karts/pulse-kart.blend` (full snapshots of the one work file). The career portraits `assets/processed/ui/drivers/kira_pulse*.png`
+are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
 
 Tex Rivers (`tex_rivers`, `assets/processed/drivers/tex-rivers*.glb`) and the Backroad Kart (`backroad_kart`, `assets/processed/karts/backroad-kart*.glb`) are original CC0 project
-geometry authored interactively in Blender through MCP (see `docs/tex-rivers-production.md`) from the user-supplied reference art registered as `tex-rivers-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). No external mesh,
-texture, font or downloaded model was used.
+geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-09: see `docs/tex-rivers-lowpoly-rebuild.md`; the first dense pass is in
+`docs/tex-rivers-production.md`) from the user-supplied reference art registered as `tex-rivers-*` (first pass) and `tex-rivers-lowpoly-*` (rebuild) in
+`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
+`assets/blender/drivers/tex-rivers.blend` and `assets/blender/karts/backroad-kart.blend` (full snapshots of the one work file). The career portraits
+`assets/processed/ui/drivers/tex_rivers*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
 
 Nia Solara (`nia_solara`, `assets/processed/drivers/nia-solara*.glb`) and the Indie Pop Kart (`indie_pop_kart`, `assets/processed/karts/indie-pop-kart*.glb`) are original CC0 project
 geometry authored interactively in Blender through MCP (see `docs/nia-solara-production.md`) from the user-supplied reference art registered as `nia-solara-*` in

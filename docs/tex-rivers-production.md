@@ -1,5 +1,7 @@
 # Tex Rivers + Backroad Kart: production record (Driver 03)
 
+> **Superseded on 2026-11-09:** the driver and the kart of this record were replaced by the true low-poly rebuild (new Blender model, new rig, all clips, a fixed pair with its own cockpit). The current state is [tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md); this file stays as the history of the first dense pass and its mistakes.
+
 Binding workflow: [3d-asset-pipeline.md](3d-asset-pipeline.md). Art authority: [art-style.md](art-style.md). Method and mistakes to avoid come from the two earlier sets:
 [art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md) and [kira-pulse-production.md](kira-pulse-production.md).
 

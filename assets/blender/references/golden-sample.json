@@ -403,5 +403,95 @@
     "path": "assets/blender/references/mika-blaze-lowpoly/vehicle-top.png",
     "sha256": "96fc45719e7b921c9e5a8be889f41d1945679d273e554f17b9c17db0fa4cfe8b",
     "provenance": "Owner-requested Mika Blaze true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/mika-blaze, generated 2026-11-01 with the local MOSS roster-style preset, seeds 4701-5101); AI-generated, not geometrically exact, formal reference sign-off still open (reference-manifest.json: NOT APPROVED, validator REVIEW_REQUIRED); visual source of truth for the 2026-11-08 true low-poly rebuild; no license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-character-hero": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/character-hero.png",
+    "sha256": "c4a75ca72a5b9bfaade597666f80a91623d63543984a71ef2a20841242da653e",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (character/hero.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-character-front": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/character-front.png",
+    "sha256": "c395eea1dd9c6a0dff14a4849f159258c2ef04924180d234ff7fe98a10a93f75",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (character/front.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-character-side": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/character-side.png",
+    "sha256": "c78b2a17ee71fdaaec2e8f939600c5d880f7c0b74e3eb29d6156b3204104b2f9",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (character/side.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-character-back": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/character-back.png",
+    "sha256": "49a2264e8328a3e482b054a1d9dc063243a927aca6eb02b7c18b29b68c0eda50",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (character/back.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-character-three-quarter": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/character-three-quarter.png",
+    "sha256": "86f08b8eedb579597d65c6181fa94e84680f45363354479d604cb6cd7a7abdc1",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (character/three-quarter.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/vehicle-hero.png",
+    "sha256": "aee239f0b222e04e0f9825088fb6b7c7127a3552f299805dc546a1abebc7c0f4",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view (the side/top/front views show no rear wing). No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/vehicle-front.png",
+    "sha256": "10d89a5ced4eccb3269a997c2d5136e1d6441935417ddb466b800724c11f125c",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view (the side/top/front views show no rear wing). No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/vehicle-side.png",
+    "sha256": "45a277bc8927cbd69b84c4954d9017b4c66b9248ac9bc56006759062db17eebc",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view (the side/top/front views show no rear wing). No license assertion; not embedded in runtime assets"
+  },
+  "kira-pulse-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/kira-pulse-lowpoly/vehicle-top.png",
+    "sha256": "00337b0c5603670709374fbe847e605d1ef1cb378e96d314c5bd4bbdb888be06",
+    "provenance": "Owner-requested Kira Pulse true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/kira-pulse, generated 2026-11-01 with the local MOSS roster-style preset, seed 4802); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view (the side/top/front views show no rear wing). No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-character-hero": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/character-hero.png",
+    "sha256": "36b33cf43b1018e3b4f3d88d878474cef1bb3bde285b9583e26433126d84a87c",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (character/hero.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-character-front": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/character-front.png",
+    "sha256": "0ee421a41af9defffe30ecd84bf69280507c8a662410c3e6d8a231ab16a53e26",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (character/front.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-character-side": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/character-side.png",
+    "sha256": "882066043fbb11ec12972ec6955988af3aab487451b17a2bff38608a0c30d281",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (character/side.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-character-back": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/character-back.png",
+    "sha256": "fad0aa789b1ba7b0c33359ba1d90af8bd2f521c8cd707e55bc25a1dfa7a0c2d2",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (character/back.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-character-three-quarter": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/character-three-quarter.png",
+    "sha256": "7d7a0e979300381079b09ef4563367a278ab62d71cc4be0237f8d86e29f239f9",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (character/three-quarter.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/vehicle-hero.png",
+    "sha256": "c741d4e682e11ef98f082716ebe7b2d82ac66e45393f35b641d4a073c023a7fc",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view; the side view fixes the length, the width was decided by the owner (track 1.36 m front / 1.46 m rear, one exhaust pipe; the vehicle back view shows two pipes and is not registered). No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/vehicle-front.png",
+    "sha256": "71aedcf03d307b61388818867556f7ef8951aaeb2f547d1d4abe3f87cd1d0d7c",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view; the side view fixes the length, the width was decided by the owner (track 1.36 m front / 1.46 m rear, one exhaust pipe; the vehicle back view shows two pipes and is not registered). No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/vehicle-side.png",
+    "sha256": "8aa7a438ac35121facdce7750700df235e480e308e4d30475536c69f229126d1",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view; the side view fixes the length, the width was decided by the owner (track 1.36 m front / 1.46 m rear, one exhaust pipe; the vehicle back view shows two pipes and is not registered). No license assertion; not embedded in runtime assets"
+  },
+  "tex-rivers-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/tex-rivers-lowpoly/vehicle-top.png",
+    "sha256": "7a7dc61337132149b24f7216419cb584860249407621d09e4aa505e4a987bd4c",
+    "provenance": "Owner-requested Tex Rivers true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view; the side view fixes the length, the width was decided by the owner (track 1.36 m front / 1.46 m rear, one exhaust pipe; the vehicle back view shows two pipes and is not registered). No license assertion; not embedded in runtime assets"
   }
 }

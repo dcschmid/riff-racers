@@ -1,2 +1,2 @@
-mesh: "/assets/processed/karts/backroad-kart.glb"
+mesh: "/assets/processed/karts/pulse-kart-pedal.glb"
 materials { name: "Surface" material: "/game/render/lowpoly.material" }

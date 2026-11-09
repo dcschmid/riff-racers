@@ -1,7 +1,7 @@
 # Optional kart parts: animated pedals and steering brake calipers
 
 Two optional kart fields in `game/content/racers.json`, both read by `game/core/racers/view.lua`. A kart without them behaves exactly as before
-(`tests/racers_view.lua` pins this). The Hard Rock Kart (Mika Blaze, 2026-11-08) is the first kart that ships both (`pedals` with brake and gas curves, `front_calipers` on wheels 1 and 2); the Latin Pop Kart's export (`~/Downloads/Drivers/leo-cruz/exports/kart/pedals-racers-fragment.json`) can use the same fields.
+(`tests/racers_view.lua` pins this). The Pulse Kart (Kira Pulse, 2026-11-09) ships `pedals` without followers or calipers. The Hard Rock Kart (Mika Blaze, 2026-11-08) is the first kart that ships both (`pedals` with brake and gas curves, `front_calipers` on wheels 1 and 2); the Latin Pop Kart's export (`~/Downloads/Drivers/leo-cruz/exports/kart/pedals-racers-fragment.json`) can use the same fields.
 `game/core/racers/view.lua` reads them (pedals follow the clip through `pedal_curve.lua`, calipers steer with the front wheels and never spin), `tools/asset_import/presentation_assets.py` validates them and counts their models (2 pedals + the calipers) in the model-component budget.
 
 ## Why

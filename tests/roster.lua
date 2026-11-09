@@ -55,11 +55,12 @@ check(data.drivers.rhythm_kaur.driver_asset=="rhythm_kaur" and not definitions.d
 check(data.drivers.zoe_volt.driver_asset=="zoe_volt" and not definitions.driver("zoe_volt").placeholder,"Zoe Volt keeps her model")
 check(definitions.driver("nobody")==nil,"unknown ids resolve to nothing")
 -- A defined kart asset wins over the placeholder pairing; a driver without any pairing gets the default kart.
-local own_kart=data.drivers.tex_rivers.kart_asset
-data.drivers.tex_rivers.kart_asset="static_spark"
-local with_kart=roster.resolve(12)[3]
-data.drivers.tex_rivers.kart_asset=own_kart
-check(with_kart.driver=="tex_rivers" and with_kart.kart=="static_spark","a driver's own kart asset is used")
+-- (Mika Blaze, Kira Pulse and Tex Rivers are fixed pairs, so a free driver is used for this check)
+local own_kart=data.drivers.nia_solara.kart_asset
+data.drivers.nia_solara.kart_asset="static_spark"
+local with_kart=roster.resolve(12)[4]
+data.drivers.nia_solara.kart_asset=own_kart
+check(with_kart.driver=="nia_solara" and with_kart.kart=="static_spark","a driver's own kart asset is used")
 
 -- The field: every driver exactly once, official names, calibrated kart pairing, human slots first.
 local function field(entries)
@@ -163,6 +164,10 @@ do
     check(definitions.paired_kart("mika_blaze","hard_rock_kart")=="hard_rock_kart","the fixed pair is unchanged")
     check(definitions.paired_kart("kira_pulse","hard_rock_kart")~="hard_rock_kart","nobody else may use the fixed kart")
     check(definitions.paired_kart("kira_pulse","pulse_kart")=="pulse_kart","free pairs are untouched")
+    -- Tex Rivers and the Backroad Kart are the third fixed pair (true low-poly rebuild 2026-11-09)
+    check(data.drivers.tex_rivers.fixed_kart=="backroad_kart" and data.karts.backroad_kart.fixed_driver=="tex_rivers","Tex Rivers and the Backroad Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("tex_rivers","ironclad")=="backroad_kart","Tex Rivers always gets the Backroad Kart")
+    check(definitions.paired_kart("nia_solara","backroad_kart")~="backroad_kart","nobody else may use the Backroad Kart")
     local field=participants.entries(12,{{driver_id="tex_rivers",kart_id="hard_rock_kart"}},731)
     check(field[1].driver=="tex_rivers" and field[1].kart~="hard_rock_kart","a human who picks the fixed kart for another driver does not get it")
     local mika=0;for _,e in ipairs(field) do if e.driver=="mika_blaze" then mika=mika+1;check(e.kart=="hard_rock_kart","Mika Blaze in the AI field drives the Hard Rock Kart") end end

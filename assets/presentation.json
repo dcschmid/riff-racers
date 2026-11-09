@@ -481,11 +481,6 @@
     "model": "assets/processed/karts/pulse-kart-handbrake.glb",
     "factory": "wheels_pulse_kart_handbrake"
   },
-  "pulse-kart-body": {
-    "category": "wheels",
-    "model": "assets/processed/karts/pulse-kart.glb",
-    "factory": "wheels_pulse_kart_body"
-  },
   "backroad-kart": {
     "category": "karts",
     "model": "assets/processed/karts/backroad-kart.glb",
@@ -575,11 +570,6 @@
     "category": "wheels",
     "model": "assets/processed/karts/drum-bass-kart-steering.glb",
     "factory": "wheels_drum_bass_kart_steering"
-  },
-  "backroad-kart-body": {
-    "category": "wheels",
-    "model": "assets/processed/karts/backroad-kart.glb",
-    "factory": "wheels_backroad_kart_body"
   },
   "piston-head": {
     "category": "environment",
@@ -1123,5 +1113,10 @@
     "model": "assets/processed/metal/ff-snowdrift-valhalla.glb",
     "factory": "env_ff_snowdrift_valhalla",
     "track": "frostfire_run"
+  },
+  "pulse-kart-pedal": {
+    "category": "wheels",
+    "model": "assets/processed/karts/pulse-kart-pedal.glb",
+    "factory": "wheels_pulse_kart_pedal"
   }
 }

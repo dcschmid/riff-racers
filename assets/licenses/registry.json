@@ -583,7 +583,7 @@
       "license": "CC0-1.0",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/career-art.json",
-      "sha256": "9d7c43dc13cf7d49810512f86f73b524db42bb59fa08a101692adb1229a35375",
+      "sha256": "de1d28397e2b820b51f31bc05dca8c20cae1bde8f133987e26c71d80eac1dc8a",
       "output": "assets/processed/ui/drivers/*.png; assets/processed/ui/career-trophy.svg; assets/processed/ui/career-trophy.png",
       "modifications": "UI-only renders of the canonical registered meshes through the live Blender MCP in isolated scenes; original scene restored. Manifest records canonical IDs, registered placeholder mappings and all input/output hashes. Original vector trophy. No source model or gameplay changes."
     },

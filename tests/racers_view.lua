@@ -43,7 +43,8 @@ local ok,err=pcall(function()
     assert(kart.wheel_factory=="#wheels_riff_runner_wheel" and visual.radius==kart.wheel_radius,"the hero kart uses its own wheel and radius")
     local hero=0;for _,proto in ipairs(made) do if proto==kart.wheel_factory then hero=hero+1 end end
     assert(hero==4,"four hero wheels are spawned, got "..hero)
-    local other=view.new({1,1,1,1},{definitions.data.entries[2]},1)
+    -- entries[4] (Nia Solara on the Groove Machine) is a kart without its own wheel; entries[1] to [3] are the fixed pairs Mika/Hard Rock, Kira/Pulse and Tex/Backroad
+    local other=view.new({1,1,1,1},{definitions.data.entries[4]},1)
     assert(other.entries[1].radius==.33 and made[#made]==definitions.data.wheel_factory,"other karts keep the shared wheel and radius")
     -- a kart shown at another size (racers.json `scale`) has its anchors and tyre radii multiplied, the ground stays at -.28
     local scaled_kart=definitions.data.karts["hard_rock_kart"]       -- has a steering wheel and a hand brake lever

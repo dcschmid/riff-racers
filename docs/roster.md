@@ -74,12 +74,33 @@ The cockpit is therefore data per kart: the steering wheel, hand brake, pedal hi
 kart's `racers.json` entry (`steering_wheel`, `handbrake_lever`, `pedals`, `front_calipers`, `wheels`, `seat`) and the driver's
 model is exported in that kart's frame. Mika Blaze must be shown with the Hard Rock Kart; the Hard Rock Kart is built for Mika Blaze. The rule is data: `fixed_kart` on the driver and `fixed_driver` on the kart (`game/content/racers.json`), validated both ways by `tools/asset_import/presentation_assets.py`, and applied by `definitions.paired_kart` to every field `game/core/racers/roster.lua` builds: a human or AI pairing that names another kart for Mika, or the Hard Rock Kart for another driver, is replaced by the fixed pair or the driver's own `kart_asset`. `entries[1]` and `race_entries[1]` list Mika on the Hard Rock Kart. `definitions.resolve` stays a plain lookup, so a unit test can still build any combination by hand. Because the fixed kart is never part of another driver's swap, the model-component budget in the validator counts it once, for Mika.
 
+### Kira Pulse and the Pulse Kart are a second fixed pair (owner decision 2026-11-09)
+
+Same rule, same data (`fixed_kart` on `kira_pulse`, `fixed_driver` on `pulse_kart`, `definitions.paired_kart`, both starter fields `entries[2]` and `race_entries[2]`
+list Kira on the Pulse Kart). The true low-poly Pulse Kart is a formula-style open kart with a tall rear wing, outstretched legs and a steep, low steering wheel
+(rim centre 0.68 m up and 0.204 m ahead of the kart origin, rim tilted 50 degrees); Kira's seated pose, hands, feet and clips are authored against **this kart's** cockpit,
+which differs from the shared one, so the Pulse Kart is no longer offered to other drivers and Kira never swaps karts. The kart ships `steering_wheel`, `handbrake_lever`
+and `pedals` (gas on the left foot to match the model's pedal naming; no followers, no calipers); it is shown at scale 1.0 and its anchors are glTF metres
+(wheels at +-0.691 / 0.64 m front and +-0.80 / -0.84 m rear, all four tyres radius 0.25 m, one symmetric wheel model for every wheel).
+See [kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md).
+
+### Tex Rivers and the Backroad Kart are a third fixed pair (2026-11-09)
+
+Same rule, same data (`fixed_kart` on `tex_rivers`, `fixed_driver` on `backroad_kart`, `definitions.paired_kart`; `entries[3]` and `race_entries[3]` list Tex on the Backroad Kart
+instead of the Static Spark and the Ironclad). The true low-poly Backroad Kart is a vintage open kart with a red nose (ivory top stage), side pods, a single arch roll bar, one
+exhaust pipe and an engine behind the seat; Tex sits leaning back with almost straight legs (helmet 1.36 m above the ground), and his seated pose, hands, feet and clips are authored
+against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.80 m up and 0.49 m ahead of the origin, tilt -53.13 degrees) and `handbrake_lever` (hinge at -0.37 / 0.41 / -0.03,
+travel 36 degrees); its pedals are static parts of the body (no `pedals` entry, the feet do not move). It is shown at scale 1.0 (it was 1.2); its anchors are glTF metres (front wheels
++-0.68 / 0.79 m, radius 0.24; rear wheels +-0.73 / -0.68 m, radius 0.26). Both wheel models are symmetric because the game rotates one model on both sides. With this pair no shipped
+racer is scaled any more. See [tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md).
+
 ### Mixed art direction
 
 The art direction changed on 2026-11-08 to true low-poly ([art-style.md](art-style.md)). Mika Blaze (about 5.5k triangles) and the
-Hard Rock Kart (7.3k body) are the first assets to it; the other eleven drivers (about 41k-47k triangles each) and the other karts
-(20k+ body) keep their earlier denser models. A field of twelve is therefore stylistically mixed on purpose until the owner orders
-a rework of a given driver or kart; no roster rebuild is automatic.
+Hard Rock Kart (7.3k body) are the first assets to it, Kira Pulse (7.2k triangles) and the Pulse Kart (2.2k body, 0.5k per wheel) the second pair,
+Tex Rivers (2.9k triangles) and the Backroad Kart (4.6k body, 1.2k per wheel) the third; the other nine drivers (about 41k-47k triangles each) and the other karts (20k+ body)
+keep their earlier denser models. A field of twelve is
+therefore stylistically mixed on purpose until the owner orders a rework of a given driver or kart; no roster rebuild is automatic.
 
 ### Placeholder figures per slot
 

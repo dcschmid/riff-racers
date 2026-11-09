@@ -15,7 +15,8 @@
       "display_name": "Kira Pulse",
       "available": true,
       "driver_asset": "kira_pulse",
-      "kart_asset": "pulse_kart"
+      "kart_asset": "pulse_kart",
+      "fixed_kart": "pulse_kart"
     },
     "tex_rivers": {
       "id": "tex_rivers",
@@ -23,7 +24,8 @@
       "display_name": "Tex Rivers",
       "available": true,
       "driver_asset": "tex_rivers",
-      "kart_asset": "backroad_kart"
+      "kart_asset": "backroad_kart",
+      "fixed_kart": "backroad_kart"
     },
     "nia_solara": {
       "id": "nia_solara",
@@ -215,7 +217,6 @@
       "id": "kira_pulse",
       "model": "assets/processed/drivers/kira-pulse.glb",
       "factory": "#drivers_kira_pulse",
-      "scale": 1.3,
       "colors": {
         "accent": [
           0.1,
@@ -250,7 +251,6 @@
       "id": "tex_rivers",
       "model": "assets/processed/drivers/tex-rivers.glb",
       "factory": "#drivers_tex_rivers",
-      "scale": 1.2,
       "colors": {
         "accent": [
           0.23,
@@ -890,8 +890,6 @@
       "display_name": "Pulse Kart",
       "model": "assets/processed/karts/pulse-kart.glb",
       "factory": "#karts_pulse_kart",
-      "scale": 1.3,
-      "body_factory": "#wheels_pulse_kart_body",
       "handling": {
         "speed": 1,
         "acceleration": 1,
@@ -908,154 +906,46 @@
       ],
       "wheels": [
         [
-          -0.4725,
-          0.166,
-          0.5058
+          -0.691,
+          0.25,
+          0.64
         ],
         [
-          0.4725,
-          0.166,
-          0.5058
+          0.691,
+          0.25,
+          0.64
         ],
         [
-          -0.54,
-          0.18,
-          -0.9118
+          -0.8,
+          0.25,
+          -0.84
         ],
         [
-          0.54,
-          0.18,
-          -0.9118
+          0.8,
+          0.25,
+          -0.84
         ]
       ],
       "wheel_factory": "#wheels_pulse_kart_wheel_rear",
-      "wheel_radius": 0.18,
+      "wheel_radius": 0.25,
       "front_wheel_factory": "#wheels_pulse_kart_wheel_front",
-      "front_wheel_radius": 0.166,
+      "front_wheel_radius": 0.25,
       "steering_wheel": {
         "factory": "#wheels_pulse_kart_steering",
         "position": [
           0,
-          0.56,
-          0.05
+          0.68,
+          0.204
         ],
-        "tilt": -53.13,
+        "tilt": -50.0,
         "max_angle": 92
       },
       "audio_profile": "riff_runner",
       "handbrake_lever": {
         "factory": "#wheels_pulse_kart_handbrake",
         "position": [
-          -0.272,
-          0.3,
-          0.0
-        ],
-        "fps": 30,
-        "curve": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          -4.87,
-          -17.2,
-          -31.11,
-          -38.89,
-          -42.0,
-          -42.0,
-          -42.0,
-          -42.0,
-          -42.0,
-          -42.0,
-          -42.0,
-          -38.89,
-          -31.11,
-          -21.0,
-          -10.89,
-          -3.11,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      }
-    },
-    "backroad_kart": {
-      "id": "backroad_kart",
-      "display_name": "Backroad Kart",
-      "model": "assets/processed/karts/backroad-kart.glb",
-      "factory": "#karts_backroad_kart",
-      "scale": 1.2,
-      "body_factory": "#wheels_backroad_kart_body",
-      "handling": {
-        "speed": 1,
-        "acceleration": 1,
-        "grip": 1,
-        "drift": 1,
-        "steering": 1,
-        "weight": 1,
-        "boost_retention": 1
-      },
-      "seat": [
-        0,
-        0,
-        0
-      ],
-      "wheels": [
-        [
-          -0.55,
-          0.2275,
-          0.58
-        ],
-        [
-          0.55,
-          0.2275,
-          0.58
-        ],
-        [
-          -0.572,
-          0.2485,
-          -0.907
-        ],
-        [
-          0.572,
-          0.2485,
-          -0.907
-        ]
-      ],
-      "wheel_factory": "#wheels_backroad_kart_wheel_rear",
-      "wheel_radius": 0.2485,
-      "front_wheel_factory": "#wheels_backroad_kart_wheel_front",
-      "front_wheel_radius": 0.2275,
-      "steering_wheel": {
-        "factory": "#wheels_backroad_kart_steering",
-        "position": [
-          0,
-          0.745,
-          0.22
-        ],
-        "tilt": -55.0,
-        "max_angle": 92
-      },
-      "audio_profile": "riff_runner",
-      "handbrake_lever": {
-        "factory": "#wheels_backroad_kart_handbrake",
-        "position": [
-          -0.3,
-          0.3,
+          -0.25,
+          0.352,
           -0.1
         ],
         "fps": 30,
@@ -1099,7 +989,385 @@
           0.0,
           0.0
         ]
-      }
+      },
+      "pedals": {
+        "factory": "#wheels_pulse_kart_pedal",
+        "fps": 30,
+        "brake": {
+          "position": [
+            -0.099,
+            0.17,
+            0.555
+          ]
+        },
+        "gas": {
+          "position": [
+            0.099,
+            0.17,
+            0.555
+          ]
+        },
+        "curves": {
+          "drive_accel": {
+            "gas": [
+              0.0,
+              0.5,
+              1.81,
+              3.66,
+              5.8,
+              7.93,
+              9.81,
+              11.15,
+              11.7,
+              11.7,
+              11.7,
+              11.7,
+              11.64,
+              11.15,
+              10.28,
+              9.11,
+              7.73,
+              6.23,
+              4.71,
+              3.26,
+              1.97,
+              0.94,
+              0.25,
+              0.0
+            ]
+          },
+          "drive_brake": {
+            "brake": [
+              0.0,
+              0.8,
+              2.85,
+              5.64,
+              8.66,
+              11.4,
+              13.35,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              13.95,
+              13.35,
+              12.16,
+              10.55,
+              8.66,
+              6.65,
+              4.66,
+              2.85,
+              1.37,
+              0.37,
+              0.0
+            ]
+          },
+          "drive_brake_hard": {
+            "brake": [
+              0.0,
+              1.24,
+              4.41,
+              8.74,
+              13.42,
+              17.67,
+              20.69,
+              21.7,
+              21.7,
+              21.7,
+              21.7,
+              21.7,
+              21.7,
+              21.63,
+              20.69,
+              18.85,
+              16.35,
+              13.42,
+              10.3,
+              7.22,
+              4.41,
+              2.12,
+              0.57,
+              0.0
+            ]
+          },
+          "start_anticipation": {
+            "gas": [
+              0.0,
+              0.34,
+              1.32,
+              2.78,
+              4.5,
+              6.22,
+              7.68,
+              8.66,
+              9.0,
+              8.66,
+              7.68,
+              6.22,
+              4.5,
+              2.78,
+              1.32,
+              0.34,
+              0.0
+            ],
+            "loop": true
+          },
+          "drive_drift_left": {
+            "gas": [
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0
+            ],
+            "loop": true
+          },
+          "drive_drift_right": {
+            "gas": [
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0,
+              8.0
+            ],
+            "loop": true
+          },
+          "drive_drift_left_exit": {
+            "gas": [
+              8.0,
+              7.88,
+              7.56,
+              7.06,
+              6.41,
+              5.67,
+              4.85,
+              4.0,
+              3.15,
+              2.33,
+              1.59,
+              0.94,
+              0.44,
+              0.12,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "drive_drift_right_exit": {
+            "gas": [
+              8.0,
+              7.88,
+              7.56,
+              7.06,
+              6.41,
+              5.67,
+              4.85,
+              4.0,
+              3.15,
+              2.33,
+              1.59,
+              0.94,
+              0.44,
+              0.12,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "fixed_driver": "kira_pulse"
+    },
+    "backroad_kart": {
+      "id": "backroad_kart",
+      "display_name": "Backroad Kart",
+      "model": "assets/processed/karts/backroad-kart.glb",
+      "factory": "#karts_backroad_kart",
+      "handling": {
+        "speed": 1,
+        "acceleration": 1,
+        "grip": 1,
+        "drift": 1,
+        "steering": 1,
+        "weight": 1,
+        "boost_retention": 1
+      },
+      "seat": [
+        0,
+        0,
+        0
+      ],
+      "wheels": [
+        [
+          -0.68,
+          0.24,
+          0.79
+        ],
+        [
+          0.68,
+          0.24,
+          0.79
+        ],
+        [
+          -0.73,
+          0.26,
+          -0.68
+        ],
+        [
+          0.73,
+          0.26,
+          -0.68
+        ]
+      ],
+      "wheel_factory": "#wheels_backroad_kart_wheel_rear",
+      "wheel_radius": 0.26,
+      "front_wheel_factory": "#wheels_backroad_kart_wheel_front",
+      "front_wheel_radius": 0.24,
+      "steering_wheel": {
+        "factory": "#wheels_backroad_kart_steering",
+        "position": [
+          0,
+          0.8,
+          0.49
+        ],
+        "tilt": -53.13,
+        "max_angle": 92
+      },
+      "audio_profile": "riff_runner",
+      "handbrake_lever": {
+        "factory": "#wheels_backroad_kart_handbrake",
+        "position": [
+          -0.37,
+          0.41,
+          -0.03
+        ],
+        "fps": 30,
+        "curve": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -3.74,
+          -12.67,
+          -23.33,
+          -32.26,
+          -36.0,
+          -36.0,
+          -36.0,
+          -36.0,
+          -36.0,
+          -36.0,
+          -32.26,
+          -23.33,
+          -12.67,
+          -3.74,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "fixed_driver": "tex_rivers"
     },
     "indie_pop_kart": {
       "id": "indie_pop_kart",
@@ -1329,11 +1597,11 @@
     },
     {
       "driver": "kira_pulse",
-      "kart": "road_howler"
+      "kart": "pulse_kart"
     },
     {
       "driver": "tex_rivers",
-      "kart": "static_spark"
+      "kart": "backroad_kart"
     },
     {
       "driver": "nia_solara",
@@ -1352,11 +1620,11 @@
     },
     {
       "driver": "kira_pulse",
-      "kart": "riff_runner"
+      "kart": "pulse_kart"
     },
     {
       "driver": "tex_rivers",
-      "kart": "ironclad"
+      "kart": "backroad_kart"
     },
     {
       "driver": "nia_solara",

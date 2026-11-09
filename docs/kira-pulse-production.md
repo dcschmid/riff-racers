@@ -1,5 +1,7 @@
 # Kira Pulse + Pulse Kart: production record (Driver 02)
 
+> **Superseded on 2026-11-09:** the driver and the kart of this record were replaced by the true low-poly rebuild (new Blender model, new rig, all clips, a fixed pair with its own cockpit). The current state is [kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md); this file stays as the history of the first dense pass and its mistakes.
+
 Binding workflow: [3d-asset-pipeline.md](3d-asset-pipeline.md). Art authority: [art-style.md](art-style.md). The earlier Mika Blaze pass is the model for method and
 for the mistakes to avoid: [art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md).
 
