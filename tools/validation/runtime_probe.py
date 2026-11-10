@@ -4,7 +4,7 @@ import json, os, subprocess, sys, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 os.chdir(ROOT)
-sys.path.insert(0,str(ROOT/'tools/validation')); sys.path.insert(0,str(ROOT/'tools/asset_import'))
+sys.path.insert(0,str(ROOT/'tools/validation')); sys.path.insert(0,str(ROOT/'tools/asset_import')); sys.path.insert(0,str(ROOT/'tools'))
 import engine_args, track_paths
 OUTPUT=Path(os.environ.get('RIFF_SMOKE_EVIDENCE',str(engine_args.evidence_dir(ROOT))))
 OUTPUT.mkdir(parents=True,exist_ok=True)
@@ -55,7 +55,9 @@ with log.open('w') as stream:
                 capture('finish')
                 shots.add('finish')
             output=log.read_text()
-            if 'ERROR:SCRIPT:' in output or 'ERROR:RESOURCE:' in output: raise RuntimeError('Engine resource/script error; inspect '+str(log))
+            if 'ERROR:SCRIPT:' in output or 'ERROR:RESOURCE:' in output or 'buffer is full' in output:
+                from riff_capacity.gate import explain_log      # maps "buffer is full" style messages to the game.project limit
+                raise RuntimeError('Engine resource/script error; inspect '+str(log)+''.join('\n  '+line for line in explain_log(output)))
             if elapsed>TIMEOUT: raise RuntimeError('Engine smoke exceeded '+str(TIMEOUT)+' seconds')
             time.sleep(.2)
         if process.returncode!=0 or 'RUNTIME_SMOKE_PASS' not in log.read_text():

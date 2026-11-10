@@ -19,7 +19,16 @@ VARIANT='debug'
 def setup():
     defold_build.setup(CACHE)
 
+def capacity_gate():
+    """Defold capacity check (docs/DEFOLD_CAPACITY_MANAGEMENT.md): a proven overrun of a game.project limit would only show up as a failed race start, so stop here."""
+    if '--skip-capacity' in sys.argv or os.environ.get('RIFF_CAPACITY')=='off': return
+    from riff_capacity import gate
+    errors,warnings,unknown=gate.evaluate(ROOT)
+    for line in warnings: print('WARN: '+line,flush=True)
+    if errors: raise RuntimeError('capacity check failed (use --skip-capacity to build anyway):\n'+'\n'.join(errors))
+
 def build(*commands):
+    capacity_gate()
     binary_output=None
     if '--output' in sys.argv:
         output=Path(sys.argv[sys.argv.index('--output')+1]).resolve()

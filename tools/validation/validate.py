@@ -151,6 +151,11 @@ def main():
     sys.path.insert(0,str(ROOT/"tools"))
     from audio_pipeline.content import check as check_audio
     errors.extend(check_audio(ROOT))
+    # Defold capacity gate (docs/DEFOLD_CAPACITY_MANAGEMENT.md): a proven overrun of a game.project limit is an error, 80 % and more is printed as a warning.
+    from riff_capacity import gate as capacity_gate
+    capacity_errors,capacity_warnings,_=capacity_gate.evaluate(ROOT)
+    errors.extend(capacity_errors)
+    for line in capacity_warnings: print('WARN: '+line)
     from presentation_assets import artifacts as presentation_artifacts
     for relative,text in presentation_artifacts().items():
         if not (ROOT/relative).is_file() or (ROOT/relative).read_text()!=text:

@@ -1,0 +1,27 @@
+{
+  "_comment": "Defold 1.14.0 capacity keys the project depends on. Defaults and help come from com/dynamo/bob/meta.properties of the pinned bob.jar; `riff-capacity verify-keys` re-checks every entry against bob.jar and the engine binary. scope: world = one pool per loaded collection (Bob writes per-collection component counts and the engine takes the smaller of that and the project value), global = one pool for the whole engine. policy picks the headroom class used for recommendations (see docs/DEFOLD_CAPACITY_MANAGEMENT.md).",
+  "engine_version": "1.14.0",
+  "limits": {
+    "collection.max_instances":           {"scope": "world",  "unit": "game objects", "default": 1024, "demand": "instances",  "policy": "dynamic", "meta": true},
+    "model.max_count":                    {"scope": "world",  "unit": "components",   "default": 128,  "demand": "model",      "policy": "dynamic", "meta": true},
+    "mesh.max_count":                     {"scope": "world",  "unit": "components",   "default": 128,  "demand": "mesh",       "policy": "static",  "meta": true},
+    "factory.max_count":                  {"scope": "world",  "unit": "components",   "default": 128,  "demand": "factory",    "policy": "static",  "meta": true},
+    "collectionfactory.max_count":        {"scope": "world",  "unit": "components",   "default": 128,  "demand": "collectionfactory", "policy": "static", "meta": true},
+    "collection_proxy.max_count":         {"scope": "world",  "unit": "components",   "default": 8,    "demand": "collection_proxy",  "policy": "static", "meta": true},
+    "sprite.max_count":                   {"scope": "world",  "unit": "components",   "default": 128,  "demand": "sprite",     "policy": "static",  "meta": true},
+    "label.max_count":                    {"scope": "world",  "unit": "components",   "default": 64,   "demand": "label",      "policy": "static",  "meta": true},
+    "light.max_count":                    {"scope": "world",  "unit": "components",   "default": 64,   "demand": "light",      "policy": "static",  "meta": true},
+    "tilemap.max_count":                  {"scope": "world",  "unit": "components",   "default": 16,   "demand": "tilemap",    "policy": "static",  "meta": true},
+    "gui.max_count":                      {"scope": "world",  "unit": "components",   "default": 64,   "demand": "gui",        "policy": "static",  "meta": true},
+    "particle_fx.max_count":              {"scope": "world",  "unit": "components",   "default": 64,   "demand": "particlefx", "policy": "dynamic", "meta": true},
+    "sound.max_component_count":          {"scope": "world",  "unit": "components",   "default": 32,   "demand": "sound",      "policy": "dynamic", "meta": true},
+    "physics.max_collision_object_count": {"scope": "world",  "unit": "collision objects", "default": 128, "demand": "collisionobject", "policy": "dynamic", "meta": true},
+    "physics.world_count":                {"scope": "global", "unit": "physics worlds", "default": 4,  "demand": "physics_worlds",  "policy": "static", "meta": true},
+    "particle_fx.max_emitter_count":      {"scope": "global", "unit": "emitters",     "default": 64,   "demand": "emitters",   "policy": "budget",  "meta": true},
+    "particle_fx.max_particle_count":     {"scope": "global", "unit": "particles",    "default": 1024, "demand": "particles",  "policy": "unknown", "meta": true},
+    "sound.max_sound_data":               {"scope": "global", "unit": "distinct sounds", "default": 128, "demand": "sound_data", "policy": "static", "meta": true},
+    "sound.max_sound_instances":          {"scope": "global", "unit": "voices",       "default": 256,  "demand": "voices",     "policy": "unknown", "meta": true},
+    "resource.max_resources":             {"scope": "global", "unit": "resources",    "default": 1024, "demand": "resources",  "policy": "static",  "meta": true},
+    "rig.max_instance_count":             {"scope": "global", "unit": "rig instances", "default": null, "demand": "rigs",      "policy": "unknown", "meta": false}
+  }
+}
