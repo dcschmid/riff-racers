@@ -1,0 +1,5 @@
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/stand_idle.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/victory_stand.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/victory_stand_hold.glb" }
+animations { animation: "/assets/processed/presentation/leo-cruz/trophy_raise.glb" }
+animations { animation: "/assets/processed/presentation/leo-cruz/trophy_hold.glb" }

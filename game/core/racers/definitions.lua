@@ -1,14 +1,13 @@
 local data=require "game.content.racers"
 local M={data=data,order={}}
 -- The official roster (docs/roster.md). `drivers` holds identities only: the permanent id, the roster slot (01..12) and
--- the display name. Models live in `driver_assets`; a driver without its own `driver_asset` shows a placeholder figure.
+-- the display name. Models live in `driver_assets`; every official driver has its own `driver_asset` (the placeholder pool was removed once the twelfth model was in).
 for id,d in pairs(data.drivers) do M.order[d.roster_index]=id end       -- order[slot] = driver id
 function M.available(id) local d=data.drivers[id];return d~=nil and d.available~=false end
--- Model asset in use for a driver and whether it is a placeholder (several drivers may share one).
+-- Model asset in use for a driver; the second value is the old placeholder flag and is always false now (kept so callers keep working).
 function M.asset_id(driver)
-    if driver.driver_asset then return driver.driver_asset,false end
-    local pool=data.placeholders.driver_assets
-    return pool[(driver.roster_index-1)%#pool+1],true
+    assert(driver.driver_asset,"driver "..tostring(driver.id).." has no driver_asset")
+    return driver.driver_asset,false
 end
 local views={}
 -- Identity merged with the visual definition of its asset: id, roster_index, display_name, available + model, factory,
@@ -44,7 +43,7 @@ end
 -- The AI field's performance kart. Every AI driver is shown on its own kart (race_entries) but performs like the starter kart. Since the 19 October 2026
 -- owner decision every kart's handling is the starter kart's anyway (tests/racers.lua), so this is the guard that keeps it so if a kart table ever differs again.
 -- (Before that a field whose karts differed by 3% split into a fast and a slow class: four fast-kart drivers won 17 of 17 Legendary races.)
-M.performance_kart="riff_runner"
+M.performance_kart=data.entries[1].kart       -- the starter kart (the old Riff Runner reference kart was removed on 2026-11-10)
 function M.profile(entry,base,world,neutral)
     if neutral and entry.kart~=M.performance_kart then
         local own=M.profile(entry,base,world)

@@ -1,4 +1,4 @@
-import copy,json,sys,unittest
+import copy,json,re,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools/asset_import'))
@@ -8,32 +8,34 @@ class PresentationTests(unittest.TestCase):
         self.catalog=json.loads((ROOT/'assets/presentation.json').read_text())
         self.roster=json.loads((ROOT/'game/content/racers.json').read_text())
         self.life=json.loads((ROOT/'game/worlds/metal/life.json').read_text())
-    def errors(self): return validate_content(self.catalog,self.roster,self.life)
+    # The real [model] max_count (validate.py passes it too); the function's built-in default is an old floor that every new own-kart driver outgrows.
+    LIMIT=int(re.search(r'\[model\]\s*max_count\s*=\s*(\d+)',(ROOT/'game.project').read_text()).group(1))
+    def errors(self): return validate_content(self.catalog,self.roster,self.life,model_limit=self.LIMIT)
     def test_combinations_valid(self): self.assertEqual(self.errors(),[])
     def test_roster_extension_is_not_rejected_by_starter_count(self):
-        self.roster['driver_assets']['hero']=dict(self.roster['driver_assets']['kira_volt'],id='hero')
+        self.roster['driver_assets']['hero']=dict(self.roster['driver_assets']['kira_pulse'],id='hero')
         self.assertEqual(self.errors(),[])
     def test_unknown_driver_rejected(self):
         self.roster['entries'][0]['driver']='ghost'; self.assertIn('unknown race combination',self.errors())
     def test_extreme_handling_rejected(self):
-        self.roster['karts']['ironclad']['handling']['weight']=9
+        self.roster['karts']['hard_rock_kart']['handling']['weight']=9
         self.assertIn('kart profile outside starter bounds',self.errors())
     def test_missing_wheel_rejected(self):
-        self.roster['karts']['riff_runner']['wheels'].pop(); self.assertIn('invalid wheel anchors',self.errors())
+        self.roster['karts']['hard_rock_kart']['wheels'].pop(); self.assertIn('invalid wheel anchors',self.errors())
     def test_hero_kart_wheel_is_registered_and_validated(self):
-        kart=self.roster['karts']['riff_runner']
-        self.assertEqual(kart['wheel_factory'],'#wheels_riff_runner_wheel')
-        self.assertEqual(self.catalog['riff-runner-wheel']['category'],'wheels')
-        self.roster['karts']['riff_runner']['wheel_factory']='#wheels_missing'
+        kart=self.roster['karts']['hard_rock_kart']
+        self.assertEqual(kart['wheel_factory'],'#wheels_hard_rock_kart_wheel_rear')
+        self.assertEqual(self.catalog['hard-rock-kart-wheel-rear']['category'],'wheels')
+        self.roster['karts']['hard_rock_kart']['wheel_factory']='#wheels_missing'
         self.assertIn('missing kart wheel factory',self.errors())
     def test_hero_kart_wheel_radius_bounds(self):
-        self.roster['karts']['riff_runner']['wheel_radius']=2
+        self.roster['karts']['hard_rock_kart']['wheel_radius']=2
         self.assertIn('invalid wheel radius',self.errors())
     def test_racer_scale_is_bounded(self):
         # no shipped racer is scaled any more (the Backroad Kart went to scale 1 with the true low-poly rebuild of 2026-11-09): the bound is checked on a fixture
-        self.roster['karts']['riff_runner']['scale']=4
+        self.roster['karts']['hard_rock_kart']['scale']=4
         self.assertIn('invalid racer scale',self.errors())
-        self.roster['karts']['riff_runner']['scale']=1.2
+        self.roster['karts']['hard_rock_kart']['scale']=1.2
         self.roster['driver_assets']['tex_rivers']['scale']=.1
         self.assertIn('invalid racer scale',self.errors())
     def test_no_racer_is_scaled_and_every_kart_carries_its_body_model(self):
@@ -51,7 +53,7 @@ class PresentationTests(unittest.TestCase):
             self.assertNotIn('scale',kart); self.assertNotIn('body_factory',kart)
         for asset in self.roster['driver_assets'].values(): self.assertNotIn('scale',asset)
     def test_scaled_kart_without_body_factory_is_rejected(self):
-        self.roster['karts']['riff_runner']['scale']=1.2
+        self.roster['karts']['hard_rock_kart']['scale']=1.2
         self.assertIn('a scaled kart needs a body factory',self.errors())
     def test_duplicate_prop_rejected(self):
         self.life.append(copy.deepcopy(self.life[0])); self.assertIn('duplicate environment id',self.errors())

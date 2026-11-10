@@ -24,7 +24,43 @@ local ok,err=pcall(function()
     local definitions=require "game.core.racers.definitions"
     local events=require "game.core.audio.events"
     -- Official drivers without their own model show a placeholder figure; pick a driver by the clips of the figure it shows.
-    local function showing(asset) for _,id in ipairs(definitions.order) do if definitions.driver(id).asset_id==asset then return id end end end
+    local borrowed={}
+    -- Fixture assets with the two optional clip sets that the engine view must support (the placeholder drivers that used to carry them were removed):
+    -- one with start/boost/airborne/land, one that adds hard steering, spin-out and recover. Registered for this test only (removed again at its end).
+    local fixture_assets={
+        kira_volt={id="kira_volt",model="assets/processed/drivers/fixture-a.glb",factory="#drivers_fixture_a",colors={accent={.015,.69,.93}},animated=true,
+            motion_clips={start="start_anticipation",boost="drive_boost",airborne="drive_airborne",land="drive_land"}},
+        driver_01={id="driver_01",model="assets/processed/drivers/fixture-b.glb",factory="#drivers_fixture_b",colors={accent={.64,.38,.83}},animated=true,
+            motion_clips={start="start_anticipation",boost="drive_boost",airborne="drive_airborne",land="drive_land",left_hard="drive_left_hard",right_hard="drive_right_hard",spin="drive_spin",recover="drive_recover"}},
+    }
+    for id,asset in pairs(fixture_assets) do definitions.data.driver_assets[id]=asset end
+    -- Fixture karts (the old Riff Runner and Ironclad were removed on 2026-11-10): the plain hero-wheel kart the first sections check (own wheel, no steering wheel, no lever)
+    -- and a kart without its own wheel, which the view must now reject. Registered for this test only (removed again at its end).
+    local fixture_karts={
+        riff_runner={id="riff_runner",display_name="Riff Runner",model="assets/processed/karts/riff-runner.glb",factory="#karts_riff_runner",
+            handling={speed=1,acceleration=1,grip=1,drift=1,steering=1,weight=1,boost_retention=1},seat={0,.66,-.12},
+            wheels={{-.77,.355,.78},{.77,.355,.78},{-.77,.355,-.78},{.77,.355,-.78}},wheel_factory="#wheels_riff_runner_wheel",wheel_radius=.355,audio_profile="standard"},
+        plain_fixture={id="plain_fixture",display_name="Plain Fixture",model="assets/processed/karts/plain-fixture.glb",factory="#karts_plain_fixture",
+            handling={speed=1,acceleration=1,grip=1,drift=1,steering=1,weight=1,boost_retention=1},seat={0,.66,-.12},
+            wheels={{-.75,.33,.65},{.75,.33,.65},{-.75,.33,-.65},{.75,.33,-.65}},audio_profile="standard"},
+    }
+    for id,kart in pairs(fixture_karts) do definitions.data.karts[id]=kart end
+    local function showing(asset)
+        for _,id in ipairs(definitions.order) do if definitions.driver(id).asset_id==asset then return id end end
+        -- Every official slot that maps to this placeholder figure has its own model by now (the pool repeats every six slots): borrow the
+        -- first driver that still shows a placeholder and put the asset on its cached view; the originals are restored at the end of the test.
+        -- Since the twelfth driver got her model no official driver shows a placeholder any more: the last slot is borrowed then.
+        local pick
+        for _,id in ipairs(definitions.order) do
+            if definitions.driver(id).placeholder then pick=id;break end
+        end
+        pick=pick or definitions.order[#definitions.order]
+        local view=definitions.driver(pick)
+        if not borrowed[pick] then borrowed[pick]={};for k,v in pairs(view) do borrowed[pick][k]=v end end
+        for k,v in pairs(definitions.data.driver_assets[asset]) do view[k]=v end
+        view.asset_id=asset
+        return pick
+    end
     local view=require "game.core.racers.view"
     -- Fixture: Mika's figure on the Riff Runner, the hero-wheel kart the first sections check (her own pairing is the Hard Rock Kart, tested below).
     local entry={driver=definitions.data.entries[1].driver,kart="riff_runner"}
@@ -38,14 +74,14 @@ local ok,err=pcall(function()
     local state=view.new({1,1,1,1},{entry},1)
     local visual=state.entries[1]
     assert(visual.motion,"an animated driver gets a motion state")
-    -- the hero kart brings its own wheel model and tyre radius; every other kart keeps the shared wheel
+    -- every kart brings its own wheel model and tyre radius
     local kart=definitions.data.karts[entry.kart]
     assert(kart.wheel_factory=="#wheels_riff_runner_wheel" and visual.radius==kart.wheel_radius,"the hero kart uses its own wheel and radius")
     local hero=0;for _,proto in ipairs(made) do if proto==kart.wheel_factory then hero=hero+1 end end
     assert(hero==4,"four hero wheels are spawned, got "..hero)
-    -- entries[4] (Nia Solara on the Groove Machine) is a kart without its own wheel; entries[1] to [3] are the fixed pairs Mika/Hard Rock, Kira/Pulse and Tex/Backroad
-    local other=view.new({1,1,1,1},{definitions.data.entries[4]},1)
-    assert(other.entries[1].radius==.33 and made[#made]==definitions.data.wheel_factory,"other karts keep the shared wheel and radius")
+    -- every kart has its own wheel now (the shared wheel went with the old karts on 2026-11-10): a kart without one fails loudly instead of borrowing another model
+    local plain={driver=definitions.data.entries[1].driver,kart="plain_fixture"}
+    assert(not definitions.data.karts[plain.kart].wheel_factory and not pcall(view.new,{1,1,1,1},{plain},1),"a kart without its own wheel is rejected")
     -- a kart shown at another size (racers.json `scale`) has its anchors and tyre radii multiplied, the ground stays at -.28
     local scaled_kart=definitions.data.karts["hard_rock_kart"]       -- has a steering wheel and a hand brake lever
     local registered_scale=scaled_kart.scale
@@ -408,6 +444,9 @@ local ok,err=pcall(function()
     assert(#calls.play==seek_count,"seeking a clip never restarts it per frame")
     session.karts[1].rewind_clip="removed_animation";view.step(state,session,1/60)
     assert(calls.play[#calls.play].clip=="drive_idle","missing replay animation has a safe idle fallback")
+    for id,original in pairs(borrowed) do local view=definitions.driver(id);for k in pairs(view) do view[k]=nil end;for k,v in pairs(original) do view[k]=v end end
+    for id in pairs(fixture_assets) do definitions.data.driver_assets[id]=nil end
+    for id in pairs(fixture_karts) do definitions.data.karts[id]=nil end
 end)
 for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil

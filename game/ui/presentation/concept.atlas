@@ -1,12 +1,4 @@
 images { image: "/assets/processed/presentation/concept/imani_reed.png" }
 images { image: "/assets/processed/presentation/concept/imani_reed_head.png" }
-images { image: "/assets/processed/presentation/concept/leo_cruz.png" }
-images { image: "/assets/processed/presentation/concept/leo_cruz_head.png" }
-images { image: "/assets/processed/presentation/concept/luca_moretti.png" }
-images { image: "/assets/processed/presentation/concept/luca_moretti_head.png" }
-images { image: "/assets/processed/presentation/concept/sage_chen.png" }
-images { image: "/assets/processed/presentation/concept/sage_chen_head.png" }
-images { image: "/assets/processed/presentation/concept/valen_koa.png" }
-images { image: "/assets/processed/presentation/concept/valen_koa_head.png" }
 margin: 2
 extrude_borders: 2

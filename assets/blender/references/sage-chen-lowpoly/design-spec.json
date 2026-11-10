@@ -1,0 +1,62 @@
+{
+ "driver": "Sage Chen",
+ "production_id": "10",
+ "roster_id": "sage_chen",
+ "genre": "Lo-fi / Chillwave / Ambient Electronica",
+ "kart_id_planned": "lofi_kart",
+ "status": "Blender-Phase abgeschlossen 2026-11-06 (Lieferstand blender/sage-chen-clips-v9.blend, Runde 9); Fahrer ca. 71, Kart ca. 68 von 100 (geschaetzt, nicht freigegeben); nichts in Defold; Uebergabe HANDOVER-game-integration.md",
+ "palette": {
+  "muted_sage": "#779A8A",
+  "dusk_lavender": "#948AAE",
+  "slate_blue": "#4C617A",
+  "soft_sand": "#DDD3BF",
+  "ink": "#293139"
+ },
+ "hero": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 10001,
+   "candidate": "10001 Pebble",
+   "sha256": "eb4615cb98dded09e3969c382cd3273a0715d29b506cf1f9aeedd19e397581b2"
+  },
+  "kart": {
+   "file": "vehicle/hero.png",
+   "seed": 10101,
+   "candidate": "10101 Pebble-Nose",
+   "sha256": "4c9ae5f8df35d62f0aacfecde6d73b3337ddaccbd43bbed779a2b54372268eb5"
+  }
+ },
+ "character_hero_facts": {
+  "_source": "gemessen/gesichtet am eingefrorenen Hero 2026-11-06",
+  "height_in_heads_incl_helmet": "Maske: Figurhoehe 983 px (y 5-987), Helmoberkante bis Hals-Minimum 150 px = 6,55 Koepfe (gleiche Messmethode wie Leo: Hero 6,49 -> Front 6,28/Ruecken 6,20); Richtwert Blender ca. 6,4-6,5; der Auftragsprompt (6,75) lag darueber",
+  "helmet": "offene niedrige Kiesel-Halbschale, Dusk Lavender, glatt; schmale Soft-Sand-Zierlinie rundum die Gesichtsoeffnung; Ink-Kinnriemen; kein Visier/Schirm; die Schale deckt die Ohren (Auftrag wollte sichtbare Ohren -> in Blender entscheidbar)",
+  "face": "ruhig, symmetrisch, schmale Mandelaugen mit stetigem Blick, gerade dunkle Brauen, kleine gerade Nase, entspannter geschlossener Mund; warme hellbraune Haut (leicht orange); kurzes dunkles Haar, mittig gescheitelter Pony unter dem Helmrand",
+  "suit": "Muted-Sage Torso + Aermel mit Ink-Stehkragen; auf der Brust zwei Gruppen sanft gebogener waagerechter Baender (Dusk-Lavender mit duenner Sand-Linie); zwei kantige Ink-Schulterschalen mit Sand-Rand; breiter Ink-Guertel mit Slate-Endlasche; Ink-Handschuhe (Faeustling-Optik, Finger nur angedeutet) und Ink-Manschetten; Slate-Blue-Hose (beide Beine gleich) mit gerafften Knoechelbuendchen; Sand-Kniescheiben mit Lavendel-Rand; niedrige Ink-Knoechelstiefel mit Sand-Sohle",
+  "pose": "frontale A-Pose, Arme leicht abgespreizt, Haende offen, Fuesse schulterbreit",
+  "symmetry": "Anzug, Helm und Gesicht links/rechts gleich",
+  "back_decision": "Hero zeigt den Ruecken nicht -> eigene Festlegung: die Horizontbaender setzen sich ueber den Oberruecken fort, keine Kniescheiben, Ink-Kragen/-Guertel/-Schulterschalen wie vorn"
+ },
+ "kart_hero_facts": {
+  "_source": "gesichtet am eingefrorenen Hero 2026-11-06",
+  "nose": "langes schmales Muted-Sage-Hauben-Blatt, das von der Front flach nach hinten bis zur Lenksaeule ansteigt; breite flache Dusk-Lavender-Frontlippe/-Fluegel mit hochgezogener Spitze; Lavendel-Nasenseitenteile",
+  "side_guards": "niedrige Seitenteile zwischen den Raedern, VIER duenne gestapelte Platten (oben Lavendel-Block, darunter zwei duenne Lavendel-Streifen, unten ein Sand-Streifen)",
+  "chassis": "aufgeraeumtes Slate-Blue-Rohrgestell mit wenigen Quer-/Laengsrohren, Lenkgestaenge mit Achsschenkeln, Lenksaeule silbern",
+  "seat": "ergonomischer Schalensitz, im Hero Lavendel (Violett-Verlauf)",
+  "wheels": "schwarze Reifen, feine zehnspeichige Sand-Felgen, hinten groesser als vorn",
+  "rear": "Ink-Motorblock ueber der Hinterachse, Kette, EIN kurzes Ink-Auspuffrohr nach hinten, flaches Heck ohne Fluegel",
+  "decisions_beyond_hero": "(mit Daniels Option 10101 inkl. meiner im Bericht genannten Folgekorrekturen) Nase breiter und flacher; Sitz Slate Blue mit Lavendel-Rand statt Lavendel; Seitenteile beidseitig; Koerper in den Ansichten 6,5 Koepfe"
+ },
+ "known_deviations": [
+  "Ohren vom Helm verdeckt (Auftrag: sichtbar)",
+  "Handschuhe als Faeustlinge gezeichnet, Blender baut fuenf Finger",
+  "Geschlecht: maennlich lesbar (Daniel bestaetigt)",
+  "Phase 8 Defold NICHT GETESTET (Integration erst nach allen Fahrern)"
+ ],
+ "deliverables": {
+  "blend": "blender/sage-chen-clips-v9.blend",
+  "rigtest": "exports/sage-chen-rigtest.glb",
+  "clips": "exports/animations/ (29 GLB)",
+  "kart": "exports/kart/ (8 GLB + kart-anchors.json + pedal-curves.json + pedals-racers-fragment.json)",
+  "handover": "HANDOVER-game-integration.md"
+ }
+}

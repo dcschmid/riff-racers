@@ -1,0 +1,63 @@
+{
+ "driver": "Luca Moretti",
+ "id": "luca_moretti",
+ "roster_index": 8,
+ "kart_id_planned": "italo_disco_kart",
+ "genre": "Italo Disco / Electro Groove",
+ "status": "HERO + ANSICHTEN von Daniel ABGENOMMEN (2026-11-05); Blender-Phase beginnt (luca-moretti-work.blend); nichts im Spiel",
+ "style": "true low-poly, game-ready stylized 3D, Blender-friendly; anime influence only in attitude, silhouette and color mood",
+ "palette": {
+  "midnight_blue": "#243061",
+  "disco_tangerine": "#F48A3E",
+  "pearl_white": "#F4F0E8",
+  "turquoise": "#2FBEBD",
+  "champagne_gold": "#CDAA71"
+ },
+ "frozen_heroes": {
+  "character/hero.png": {
+   "seed": 8001,
+   "name": "Sunset-Sweep",
+   "sha256": "a754ebde907e357609d1faa7db85166ec40f347bb7eb3b975aa419b803bbb7d9"
+  },
+  "vehicle/hero.png": {
+   "seed": 8103,
+   "name": "Crescent-Pod",
+   "sha256": "ffc9e7305da0660109f48c3c4c5aba0564acac0bb8f0056eded83cb71c4496f4"
+  }
+ },
+ "character_hero_facts": {
+  "pose": "A-Pose, leichte Dreiviertel-Drehung, ca. 7,5 Kopfhoehen inkl. Helm, schlank mit breiten Schultern und schmaler Taille",
+  "face": "schlank-ovales Gesicht, hohe Wangenknochen, gerade feine Nase, kraeftige dunkle Brauen, Laecheln mit geschlossenem Mund, olive Haut; Haar unter dem Helm im Hero fast verdeckt (dunkel)",
+  "helmet": "offener Jethelm: Tangerine-Kuppel, darunter drei gewoelbte Baender (Tuerkis, duenne Perlweiss-Linie, Midnight) quer ueber die Stirn, unterer Schalenteil Perlweiss mit kleinen Tangerine/Midnight-Streifen hinten, duenner Champagne-Gold-Ring um die Gesichtsoeffnung, schwarzer Kinnriemen, kein Visier, kein Schirm",
+  "suit": "Midnight-Overall mit Stehkragen (kleine Tangerine-Paspel); breite Diagonale ueber die Brust von SEINER LINKEN Schulter zu SEINER RECHTEN Huefte: obere Haelfte Tangerine, untere Perlweiss; Gold-Schulterkappen beidseits, Gold-Guertel mit eckiger Schnalle",
+  "arms": "SEIN LINKER Aermel: breiter Tuerkis-Streifen aussen; SEIN RECHTER Aermel: duenner Tangerine-Streifen aussen; Tangerine-Manschetten; Perlweiss-Handschuhe mit Midnight-Manschettenrand, fuenf Finger",
+  "legs": "SEIN LINKES Hosenbein: breiter Tuerkis-Streifen aussen; SEIN RECHTES: duenner Tuerkis-Streifen; je ein Tangerine-Sechseck-Knieschutz; Perlweiss-Stiefel mit Midnight-Sohle",
+  "note": "Seiten (links/rechts) hat MOSS im Prompt vertauscht (Prompt: Schaerpe rechte Schulter -> linke Huefte); der HERO gilt, die Faktenliste beschreibt das Bild. ENTSCHEIDUNG Daniel: Streifen beidseitig breit (symmetrisch)."
+ },
+ "kart_hero_facts": {
+  "nose": "separate Perlweiss-Tropfennase (hoch, loeffelfoermig) vor der Lenksaeule auf dem Rahmen montiert",
+  "front": "breite gebogene Perlweiss-Sichel-Stossstange vor den Vorderraedern, Enden hochgezogen",
+  "pods": "zwei gleiche sichelfoermige Seitenkaesten zwischen den Raedern: Tuerkis-Oberseite mit geschwungener Tangerine-Aussenplatte, Spitze hinten hochgezogen (im Bild der ferne Kasten nur als Tangerine-Spitze sichtbar -> Symmetrie als Regel)",
+  "frame": "offener Midnight-Rohrrahmen mit vielen Quer- und Laengsverbindungen",
+  "steering": "Champagne-Gold-Lenksaeule und Gestaenge, Achsschenkel sichtbar, dunkles Lenkrad mit Gold-Nabe",
+  "seat": "Midnight-Hochschalensitz, massstabsgerecht",
+  "rear": "silberner Viertaktmotor ueber der Hinterachse, Kettenantrieb, zwei Auspuffrohre nach hinten; ein grosser gewoelbter Perlweiss-Heckfluegel mit geschwungenen Endplatten auf zwei Midnight-Streben",
+  "wheels": "schwarze Reifen normaler Kartbreite, hinten etwas groesser; graue/silberne Felgen mit ca. zehn Speichen und Gold-Naben",
+  "note": "Hero ist detailreicher als true low-poly (Motorrippen, Kettenglieder, zehn Speichen) -> in Blender vereinfachen."
+ },
+ "views": {
+  "character/hero.png": "a754ebde907e357609d1faa7db85166ec40f347bb7eb3b975aa419b803bbb7d9",
+  "vehicle/hero.png": "ffc9e7305da0660109f48c3c4c5aba0564acac0bb8f0056eded83cb71c4496f4",
+  "character/front.png": "69d9195920b60c41f6b50d81848d1ce8778ee0b8ee6e2b100c5a80b57ca35ae4",
+  "character/side.png": "9c82e4b0c8f6685801ed894b20f674a658565238e91be28a2c1b00a876719b19",
+  "character/back.png": "9a792388f52b292e8d26c446ccd466172d58206cd51bf7e5b07834493f0669ba",
+  "vehicle/front.png": "e8578b7683cf0ad6d23a1c3cb1f01bb2b510d90a6868088b8236f6d76fd65f8d",
+  "vehicle/side.png": "73d43b242ff4fd70b81df679c2229186a2c8e291b2f27c9f2768e17c87503bc4",
+  "vehicle/back.png": "cd2ba60180c6aff5d3fabc5105879ce98700fb55b654d0dbe8d07a3abb4b4a72",
+  "vehicle/top.png": "62a2973d3892177faa8f587c54ab3ff12a0d8cd07627728f33d19a9fdc4298e6"
+ },
+ "decisions": {
+  "views": "Ja, so starten",
+  "stripes": "beidseitig breite Tuerkis-Streifen an beiden Aermeln und beiden Hosenbeinen (symmetrisch)"
+ }
+}

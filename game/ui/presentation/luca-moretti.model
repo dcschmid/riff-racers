@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/luca-moretti.glb"
+skeleton: "/assets/processed/drivers/luca-moretti.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+animations: "/game/ui/presentation/luca-moretti.animationset"
+default_animation: "stand_idle"

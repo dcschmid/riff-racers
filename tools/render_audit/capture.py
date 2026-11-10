@@ -18,7 +18,7 @@ p.add_argument('--engine',default=str(next((e for e in (ROOT/'.cache/defold/dmen
 p.add_argument('--project-file',default='build/default/game.projectc',help='Optional isolated build archive for before/after reviews')
 p.add_argument('--config',action='append',default=[])
 p.add_argument('--driver',help='Development-only player driver id, e.g. kira_pulse')
-p.add_argument('--kart',help='Development-only player kart id, e.g. static_spark')
+p.add_argument('--kart',help='Development-only player kart id, e.g. pulse_kart')
 p.add_argument('--views',default='grid,racing,furnace,jump,stage,final_riff')
 p.add_argument('--node',action='append',default=[],help='NAME=NODE[:SPEED[:LANE[:DELAY]]] opt-in review start (racing.review_node) captured after DELAY s')
 p.add_argument('--route',action='append',default=[],help='NAME=ROUTE:METRES[:SPEED[:DELAY]] opt-in review start on a shortcut deck (racing.review_route) captured after DELAY s')

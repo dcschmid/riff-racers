@@ -34,11 +34,12 @@ for i,d in ipairs(difficulty.data) do
     check(styles['zoe_volt'].boost_skill>=styles['tex_rivers'].boost_skill,"Zoe stays the sharper boost user")
     check(styles['nia_solara'].drift_exec>styles['rhythm_kaur'].drift_exec,"Nia stays the smoother drifter")
 end
-local changed=participants.entries(12,{{driver_id='rhythm_kaur',kart_id='ironclad'}},731)
-check(changed[1].driver=='rhythm_kaur' and changed[1].kart=='ironclad',"human selection retains its own driver and kart")
-local copies=0;for _,e in ipairs(changed) do if e.driver=='rhythm_kaur' then copies=copies+1 end end
+-- (Nia Solara, Rhythm Kaur, Zoe Volt, Jax Monroe, Luca Moretti, Leo Cruz, Sage Chen, Valen Koa and Imani Reed are fixed pairs with their own karts, so the human selection ends up in the fixed kart)
+local changed=participants.entries(12,{{driver_id='imani_reed',kart_id='pulse_kart'}},731)
+check(changed[1].driver=='imani_reed' and changed[1].kart=='neo_soul_kart',"human selection retains its own driver and a fixed pair always gets its own kart")
+local copies=0;for _,e in ipairs(changed) do if e.driver=='imani_reed' then copies=copies+1 end end
 check(copies==1 and #changed==12,"a chosen driver is not spawned a second time as AI")
-check(quality.config(world.ai,difficulty.data[1],changed,731).personalities[1].identity=='rhythm_kaur',"the chosen driver keeps their own AI profile")
+check(quality.config(world.ai,difficulty.data[1],changed,731).personalities[1].identity=='imani_reed',"the chosen driver keeps their own AI profile")
 -- A clear destination does not make a lane change through an overlapping kart fair.
 local track=fixtures.loop();query.prepare(track);path.prepare(track)
 track.points[1].x,track.points[1].z,track.points[1].dx,track.points[1].dz,track.points[1].yaw=0,0,0,50,0

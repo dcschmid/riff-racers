@@ -493,5 +493,465 @@
     "path": "assets/blender/references/tex-rivers-lowpoly/vehicle-top.png",
     "sha256": "7a7dc61337132149b24f7216419cb584860249407621d09e4aa505e4a987bd4c",
     "provenance": "Owner-requested Tex Rivers true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/tex-rivers, generated 2026-11-01 with the local MOSS roster-style preset, seed 4907); AI-generated, not geometrically exact, formal reference sign-off still open (validator REVIEW_REQUIRED for vehicle front/back); visual source of truth for the 2026-11-09 true low-poly rebuild. Kart design authority is the hero view; the side view fixes the length, the width was decided by the owner (track 1.36 m front / 1.46 m rear, one exhaust pipe; the vehicle back view shows two pipes and is not registered). No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-character-hero": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/character-hero.png",
+    "sha256": "7718c1a53143b32eaecfa91a9d58f73be1abcae080f7ff974bb470bb6504de3a",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (character/hero.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-character-front": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/character-front.png",
+    "sha256": "5338e68b64f0ffd4099195cd2f536e62e9b5432a6ced5ef5b1724d859b833182",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (character/front.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. The front and side views were generated separately and are not pose-consistent with the hero (documented in the hand-over). No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-character-side": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/character-side.png",
+    "sha256": "d663d1a4aa61458edd42fc4d99bb002b5d829b88c0333d444a63fa6745157a14",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (character/side.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. The side view shows a stride and a strong S-curve the hero does not have. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-character-back": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/character-back.png",
+    "sha256": "c0223e8d9c4a5f9a61a621bd6a6778c0fb9de771c07351cea6ac664e38a874e9",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (character/back.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-character-three-quarter": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/character-three-quarter.png",
+    "sha256": "7718c1a53143b32eaecfa91a9d58f73be1abcae080f7ff974bb470bb6504de3a",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (character/three-quarter.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. Byte-identical to the hero view (the set has no separate three-quarter render). No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/vehicle-hero.png",
+    "sha256": "9e9bb9770c1e117f933a0e37e3a51473b5fa2332d0fe4abc40c5e0f2dbc23a7c",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/vehicle-front.png",
+    "sha256": "6fec3f1398c3b9ae8167f07cef8713dcf6993389d2537438cf53c3929cc34cc6",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/vehicle-side.png",
+    "sha256": "359b819b1a3581c42b44f1970461251a278672186869ad321385dc2f83a838b9",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/vehicle-back.png",
+    "sha256": "607ebd047093d8768d8fc3c065cd509a2236f376c745bf373521b3bbbb9958e3",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. Perspective view; the modelled kart has one exhaust on the right. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/vehicle-top.png",
+    "sha256": "c8de190337c130aad6bde78409e341ff1ca2029f7b4bf89cba1d759f52427ebd",
+    "provenance": "Owner-requested Rhythm Kaur true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/rhythm-kaur, generated 2026-11-03 with the local MOSS preset, hero seeds 6304 (driver) / 6404 (kart), round 2 chosen by the modeller on the owner's request); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "rhythm-kaur-lowpoly-design-spec": {
+    "path": "assets/blender/references/rhythm-kaur-lowpoly/design-spec.json",
+    "sha256": "9e83a84d020c2491ef5b650291674ed6ba880cb97b4c6394c8e4719631c374bc",
+    "provenance": "Design spec of the Rhythm Kaur true low-poly rebuild (palette, frozen hero hashes, approved changes to the hero), ~/Downloads/Drivers/rhythm-kaur/design-spec.json, 2026-11-03. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-character-hero": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/character-hero.png",
+    "sha256": "7175f8a5fa512d40b667cdec7d9bd7f2c9612b7cc8e9f840634fd3acb4e8ba15",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (character/hero.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-character-front": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/character-front.png",
+    "sha256": "abc7979411caeaa610fd6dac55045379bd94568b71a1d3d2dff7c62044975d9c",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (character/front.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-character-side": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/character-side.png",
+    "sha256": "b612e11bb64adb3a575e2e72ac97e57ebd6c2e3f45cf71bb868872538f34e3a7",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (character/side.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-character-back": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/character-back.png",
+    "sha256": "aadea12aa50611bcf4dfb223c5fa1e5cd1709e1872100b64305bfd5decc659b2",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (character/back.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/vehicle-hero.png",
+    "sha256": "ff6095e962f277c09e68c109add9b52297d902161c90eaa494f4724ff03f1c57",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/vehicle-front.png",
+    "sha256": "42cc7606e85aacc26f65e83847a7d6623d6e455eba8be71d700d9422ca0a6978",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/vehicle-side.png",
+    "sha256": "31cba454f2138ca9dbde2c590afc8b53109131f33da6a25d95e3dcab68fd54a7",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/vehicle-back.png",
+    "sha256": "a4357265037763ab73d9727436eabfe4e86851004b9a03b3cd83a2c78fb8d016",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/vehicle-top.png",
+    "sha256": "35b20dda2b55ef7f655668b79dc27ee4b23530258af674dca612fbb32e645b3b",
+    "provenance": "Owner-chosen Zoe Volt true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/zoe-volt, generated 2026-11-04 with the local MOSS preset, hero seeds 6501 (driver, 'Lime-Slice') / 6604 (kart, 'Equalizer-Pods'), chosen by the owner on 2026-11-04 from round 1); AI-generated, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "zoe-volt-lowpoly-design-spec": {
+    "path": "assets/blender/references/zoe-volt-lowpoly/design-spec.json",
+    "sha256": "dd53a2c0795a88ebe954a12bba8e875673474f0697b6cbbb625e37b65b1c8137",
+    "provenance": "Design spec of the Zoe Volt true low-poly rebuild (palette, frozen hero hashes, approved changes to the hero), ~/Downloads/Drivers/zoe-volt/design-spec.json, 2026-11-04. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-character-hero": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/character-hero.png",
+    "sha256": "a754ebde907e357609d1faa7db85166ec40f347bb7eb3b975aa419b803bbb7d9",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (character/hero.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-character-front": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/character-front.png",
+    "sha256": "69d9195920b60c41f6b50d81848d1ce8778ee0b8ee6e2b100c5a80b57ca35ae4",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (character/front.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Second-round view (seed 8011); the first round was too heavy. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-character-side": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/character-side.png",
+    "sha256": "9c82e4b0c8f6685801ed894b20f674a658565238e91be28a2c1b00a876719b19",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (character/side.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Horizontally mirrored (the model drew the figure facing right), so it shows his left side with the broad turquoise stripes. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-character-back": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/character-back.png",
+    "sha256": "9a792388f52b292e8d26c446ccd466172d58206cd51bf7e5b07834493f0669ba",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (character/back.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/vehicle-hero.png",
+    "sha256": "ffc9e7305da0660109f48c3c4c5aba0564acac0bb8f0056eded83cb71c4496f4",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/vehicle-front.png",
+    "sha256": "e8578b7683cf0ad6d23a1c3cb1f01bb2b510d90a6868088b8236f6d76fd65f8d",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/vehicle-side.png",
+    "sha256": "73d43b242ff4fd70b81df679c2229186a2c8e291b2f27c9f2768e17c87503bc4",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/vehicle-back.png",
+    "sha256": "cd2ba60180c6aff5d3fabc5105879ce98700fb55b654d0dbe8d07a3abb4b4a72",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Second-round view (seed 8113); the first round had a camera from above and a second arch. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/vehicle-top.png",
+    "sha256": "62a2973d3892177faa8f587c54ab3ff12a0d8cd07627728f33d19a9fdc4298e6",
+    "provenance": "Owner-chosen Luca Moretti true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/luca-moretti, generated 2026-11-05 with the local MOSS preset, hero seeds 8001 (driver 'Sunset-Sweep') / 8103 (kart 'Crescent-Pod'); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "luca-moretti-lowpoly-design-spec": {
+    "path": "assets/blender/references/luca-moretti-lowpoly/design-spec.json",
+    "sha256": "12e46a936e66b05c34eed967dbdd45eaef2b4223eb82ed770041e8998dfe4e62",
+    "provenance": "Design spec of the Luca Moretti true low-poly build (palette, frozen hero hashes, decisions), ~/Downloads/Drivers/luca-moretti/design-spec.json, 2026-11-05. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-character-hero": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/character-hero.png",
+    "sha256": "83fbf596d272021422c4479dcaa3f29c79ffec6b5fd007e433d040de58ef9ea6",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (character/hero.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-character-front": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/character-front.png",
+    "sha256": "b69b378e984bcbf50ffce572d4a8a808b62f84ac9e3c658ea427d475546e2f61",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (character/front.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-character-side": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/character-side.png",
+    "sha256": "1dfbb31f0ade7c5e7870e54db60d2725ab32a7886569bbb67e381faf3b88b8b0",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (character/side.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-character-back": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/character-back.png",
+    "sha256": "d6fd342bc9f1b7a4e5fd93361a56d474756c56af187273b07ee4ebd46ab5e027",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (character/back.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Cropped from a two-figure sheet (the prompt wording made the model draw two figures). No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/vehicle-hero.png",
+    "sha256": "0b812aae36178af4682e6d45deb808c5252e89a98eb051f503e9133372ae4168",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/vehicle-front.png",
+    "sha256": "9afa6642c56976ee9936ed65f66194048dc03ba3d42e943b88ed3eae563c7043",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Perspective view, mirrored; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/vehicle-side.png",
+    "sha256": "51f22912136f4f234c51087a5ac9020aaa4a8a072ca4fbd1f614f409d4db7382",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/vehicle-back.png",
+    "sha256": "008d3acb60eac227f0821fbbc1b39b2b6ce4c970737ace6379decb2ff569ade2",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/vehicle-top.png",
+    "sha256": "545ac480de9118fc55b2cf4a0ab368d539dfb429d4e78f636e6cf3a69bdbf278",
+    "provenance": "Owner-chosen Jax Monroe true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/jax-monroe, generated 2026-11-05 with the local MOSS preset, hero seeds 7001 (driver, the owner's choice over the modeller's recommendation 7003) / 7102 (kart); AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-09 integration. Perspective view, mirrored; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "jax-monroe-lowpoly-design-spec": {
+    "path": "assets/blender/references/jax-monroe-lowpoly/design-spec.json",
+    "sha256": "655995cc619ef04fe96a484b1762e2d217f663e77e8d27249ab126447cf700f8",
+    "provenance": "Design spec of the Jax Monroe true low-poly build (palette, frozen hero hashes, decisions), ~/Downloads/Drivers/jax-monroe/design-spec.json, 2026-11-05. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-character-hero": {
+    "path": "assets/blender/references/nia-solara-lowpoly/character-hero.png",
+    "sha256": "f8489f932f612b2991e31326578bf683397c2edf0dff957f41953d99a17d1724",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (character/hero.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-character-front": {
+    "path": "assets/blender/references/nia-solara-lowpoly/character-front.png",
+    "sha256": "2d131ae594204d25186374c04a17069ca61ae1b711714c8bed56f3b5f6f1a9d7",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (character/front.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-character-side": {
+    "path": "assets/blender/references/nia-solara-lowpoly/character-side.png",
+    "sha256": "4dbcb1b78a72adefaa4c27afe7078d32142ba4a78dfce9433c772361db0fe807",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (character/side.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-character-back": {
+    "path": "assets/blender/references/nia-solara-lowpoly/character-back.png",
+    "sha256": "6df5a202c28e0c593138d3503851107f6dcaf2d6b03b352be141962c87397fa7",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (character/back.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-character-three-quarter": {
+    "path": "assets/blender/references/nia-solara-lowpoly/character-three-quarter.png",
+    "sha256": "f8489f932f612b2991e31326578bf683397c2edf0dff957f41953d99a17d1724",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (character/three-quarter.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/nia-solara-lowpoly/vehicle-hero.png",
+    "sha256": "ff59ad5726e34c338ab9853e36ee23392bb9912dd5a3b16ae26e2bec42dc65d0",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/nia-solara-lowpoly/vehicle-front.png",
+    "sha256": "68334250cc1b4a938d86083f5a2f35142c4313fd1d7ca2c1084ddf81ff629e5a",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/nia-solara-lowpoly/vehicle-side.png",
+    "sha256": "3ce6a4d4ce5b3fad8ce74cb5b38b843183d8067b8af46977ba5c6946ac834173",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/nia-solara-lowpoly/vehicle-back.png",
+    "sha256": "178ecf15632100a60563f281077af7deb76b073a0767513c9cad97cde6eeb70e",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/nia-solara-lowpoly/vehicle-top.png",
+    "sha256": "7d6d0540c6cef64187c7d11ed638b6ec1623abf067c9eba8cbf3f5fdc3bbe28c",
+    "provenance": "Owner-approved Nia Solara true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/nia-solara, generated 2026-11-02 with the local MOSS preset (local-image-ai recipes lowpoly-character / lowpoly-vehicle), hero seeds 5101 (driver) / 5202 (kart), approved by the owner on 2026-11-02; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 true low-poly integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "nia-solara-lowpoly-design-spec": {
+    "path": "assets/blender/references/nia-solara-lowpoly/design-spec.json",
+    "sha256": "84231234afb65adbcb9646018e66934fa3cd7cb78014486dd9b213d291cd6fbd",
+    "provenance": "Design spec of the Nia Solara true low-poly build (palette, frozen hero hashes, approved changes to the hero), ~/Downloads/Drivers/nia-solara/design-spec.json, 2026-11-02. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-character-hero": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/character-hero.png",
+    "sha256": "487a60f6e35a8b33b2db3743ff7642d1af49102dde8fee157139c53db8e964c9",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (character/hero.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-character-front": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/character-front.png",
+    "sha256": "0329137f3f3a472e8a5faa9c0f91ba579ae10c47a84d3ee7f901d0f17569f259",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (character/front.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-character-side": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/character-side.png",
+    "sha256": "83049edecb34d25339b2c286bb82c5c3953937f58e240894019d0a4c6b0f0b54",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (character/side.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Horizontally mirrored (the model drew the figure facing the other way), so it shows his left side. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-character-back": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/character-back.png",
+    "sha256": "6ca9bcc0c2609396d03534f9807fcb386cb63d28baef30552fff4acc110c097a",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (character/back.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/vehicle-hero.png",
+    "sha256": "32fac586d5057fed9ffcdeedec84b6adfc798f427c9c9897eab1b41cb36da35d",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/vehicle-front.png",
+    "sha256": "bc8bbf933acaedfb8d0a97d4e8c7bcdb79715ccd358368a3b2bf6adafb62961b",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/vehicle-side.png",
+    "sha256": "9069087e1ecd11ddc704f274348cb542bb8c390ff22742b8268e817e04569951",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/vehicle-back.png",
+    "sha256": "9d381056feebbe5b1263f46fd6e5a5847fde55d26338060232cfb39aec08e28a",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/vehicle-top.png",
+    "sha256": "43374422a538282745e335856918d6b8e189db880788da15fba131938e5d8a2a",
+    "provenance": "Owner-chosen Leo Cruz true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/leo-cruz, generated 2026-11-06 with the local MOSS preset, hero seeds 9002 (driver 'Disc-Ears') / 9103 (kart 'Ring-Bumper'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Rotated by 180 degrees and perspective-distorted; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "leo-cruz-lowpoly-design-spec": {
+    "path": "assets/blender/references/leo-cruz-lowpoly/design-spec.json",
+    "sha256": "0372783d1c5c6568f4da315d016b668aefcb3312db025b943a731a30245cf3f9",
+    "provenance": "Design spec of the Leo Cruz true low-poly build (palette, frozen hero hashes, decisions), ~/Downloads/Drivers/leo-cruz/design-spec.json, 2026-11-06. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-character-hero": {
+    "path": "assets/blender/references/sage-chen-lowpoly/character-hero.png",
+    "sha256": "eb4615cb98dded09e3969c382cd3273a0715d29b506cf1f9aeedd19e397581b2",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (character/hero.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-character-front": {
+    "path": "assets/blender/references/sage-chen-lowpoly/character-front.png",
+    "sha256": "f2c2947f85a1c34c58c233fb8fef25bffbae3bffb5bdc19313f6eb657207a65b",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (character/front.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-character-side": {
+    "path": "assets/blender/references/sage-chen-lowpoly/character-side.png",
+    "sha256": "da0b9a5a52ac03f8532ab41d02d3915317561a1696c0e3006b756638bc05bb0c",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (character/side.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Horizontally mirrored (the model drew the figure facing the other way), so it shows the left side. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-character-back": {
+    "path": "assets/blender/references/sage-chen-lowpoly/character-back.png",
+    "sha256": "0e377c8d0cb0e63bb184d7fb49d02cca813bdeac447e8d20301e2a9d1554ab3d",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (character/back.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/sage-chen-lowpoly/vehicle-hero.png",
+    "sha256": "4c9ae5f8df35d62f0aacfecde6d73b3337ddaccbd43bbed779a2b54372268eb5",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/sage-chen-lowpoly/vehicle-front.png",
+    "sha256": "aa3ac266c62156a67865fb4a761ab2e564b6a0812585ba43a485684fba4304bb",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/sage-chen-lowpoly/vehicle-side.png",
+    "sha256": "e3f9e4f6d50c6e5984768a98e27daecc357b9dd768e0ee9b51bc58dd630e15ac",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/sage-chen-lowpoly/vehicle-back.png",
+    "sha256": "dc8957adc167d2d646baff457418da6ed20d254e00ff30b3cd67e0f1fe6beb5e",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/sage-chen-lowpoly/vehicle-top.png",
+    "sha256": "707b99f5fbcca612c04752a4838e282fc7210d40b7194a7f2c9d5d7866d4982a",
+    "provenance": "Owner-chosen Sage Chen true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/sage-chen, generated 2026-11-06 with the local MOSS preset, hero seeds 10001 (driver 'Pebble') / 10101 (kart 'Pebble-Nose'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Nearly orthographic; the hand-over measured wheel sizes on a labelled grid. No license assertion; not embedded in runtime assets"
+  },
+  "sage-chen-lowpoly-design-spec": {
+    "path": "assets/blender/references/sage-chen-lowpoly/design-spec.json",
+    "sha256": "5ba18787fe2399b450f7ff5a7fd057d9f2b631f037fcc548cb29f9602553085d",
+    "provenance": "Design spec of the Sage Chen true low-poly build (palette, frozen hero hashes, decisions), ~/Downloads/Drivers/sage-chen/design-spec.json, 2026-11-06. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-character-hero": {
+    "path": "assets/blender/references/valen-koa-lowpoly/character-hero.png",
+    "sha256": "b44a2f4d436b88f80d57c60a60f940822b2454bd7eb5e59878ce6ba65ce6e752",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (character/hero.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-character-front": {
+    "path": "assets/blender/references/valen-koa-lowpoly/character-front.png",
+    "sha256": "7b36f7fa96521540d942f1d98b67a113027742d6917593bf1236106cfe3af99b",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (character/front.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-character-side": {
+    "path": "assets/blender/references/valen-koa-lowpoly/character-side.png",
+    "sha256": "e81ce94b44db03b1c1f5fcbf13f7b36541f0adabb981a840261523491959e2d4",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (character/side.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Horizontally mirrored (the model drew the figure facing the other way), so it shows the left side. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-character-back": {
+    "path": "assets/blender/references/valen-koa-lowpoly/character-back.png",
+    "sha256": "cd033ab7cddee5e0aa999a2b64bb70e316fbf8f704291e429c8dea96afae0044",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (character/back.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/valen-koa-lowpoly/vehicle-hero.png",
+    "sha256": "0534e9ec1e0ac08d6c5c5fed3c8bbf8613f0b24f3dbf8f4f6bb158471fcb4b1e",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/valen-koa-lowpoly/vehicle-front.png",
+    "sha256": "d924bd5ba84c30e70267ad3121c87aefe8bec8afef59cc7858af649b274d28a2",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/valen-koa-lowpoly/vehicle-side.png",
+    "sha256": "c08473122d2574ad32fa694d15b683afd4c7c3c0e3ea1fb0426bf3cee09875de",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/valen-koa-lowpoly/vehicle-back.png",
+    "sha256": "a429f483fd74b8e6975a8c78a670b2e390e0c71a515d854915db5b08b1a2c612",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/valen-koa-lowpoly/vehicle-top.png",
+    "sha256": "998f347b1b3b34cbb3c7bc9e7979f0bf962bae8962f7fba1b2c9f4265161fd15",
+    "provenance": "Owner-chosen Valen Koa true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/valen-koa, generated 2026-11-06 with the local MOSS preset, hero seeds 11202 (driver 'Anvil') / 11304 (kart 'Terrace Tail'), hero frozen 2026-11-06; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view (wheel sizes look larger than in the side view); silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "valen-koa-lowpoly-design-spec": {
+    "path": "assets/blender/references/valen-koa-lowpoly/design-spec.json",
+    "sha256": "cc6ba88ef3029ffbd3baf6c0244c4dca909c301a7f8865fef75579a964ccfbe0",
+    "provenance": "Design spec of the Valen Koa true low-poly build (palette, frozen hero hashes, decisions), ~/Downloads/Drivers/valen-koa/design-spec.json, 2026-11-07. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-character-hero": {
+    "path": "assets/blender/references/imani-reed-lowpoly/character-hero.png",
+    "sha256": "a06ed69e0e56bc4451f03f32a775a7612a72ccf62aa419b15feb3cc629ba96fe",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (character/hero.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-character-front": {
+    "path": "assets/blender/references/imani-reed-lowpoly/character-front.png",
+    "sha256": "d51834f88b2b066d8bef19d3c50d007df39249fae16f9aa5e13e2425f6003dd1",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (character/front.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-character-side": {
+    "path": "assets/blender/references/imani-reed-lowpoly/character-side.png",
+    "sha256": "91ccede344e14bddab325aa0b669f17a0e1e94c48589aa340e70eadefaaaa570",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (character/side.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Horizontally mirrored (the model drew the figure facing the other way), so it shows the left side. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-character-back": {
+    "path": "assets/blender/references/imani-reed-lowpoly/character-back.png",
+    "sha256": "2d8d8edae6ea25fbe3eea19c086f550ee02374b596c0b1150012d5e498dd00e7",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (character/back.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-vehicle-hero": {
+    "path": "assets/blender/references/imani-reed-lowpoly/vehicle-hero.png",
+    "sha256": "977b8653aab4d7b648b102c795b92feae316a14b24670cdb28a903bee4407f7c",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (vehicle/hero.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-vehicle-front": {
+    "path": "assets/blender/references/imani-reed-lowpoly/vehicle-front.png",
+    "sha256": "65c1f262266c60e3aff59cdec6b650e801b779ea45c1e100a4e8ab4abc681881",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (vehicle/front.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-vehicle-side": {
+    "path": "assets/blender/references/imani-reed-lowpoly/vehicle-side.png",
+    "sha256": "f78acb9a5d306c702615025568252912b87ef25642917acfda5a38ff24c5a1c9",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (vehicle/side.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-vehicle-back": {
+    "path": "assets/blender/references/imani-reed-lowpoly/vehicle-back.png",
+    "sha256": "5c1382e49861dd002ea918f73f0739c552c0f2d08ea5ed115b0198474b540428",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (vehicle/back.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view; silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-vehicle-top": {
+    "path": "assets/blender/references/imani-reed-lowpoly/vehicle-top.png",
+    "sha256": "d8586df8cca65be89947bad7c930905c68dec6c8ca1763729f48134d956fd674",
+    "provenance": "Owner-chosen Imani Reed true low-poly reference (vehicle/top.png, ~/Downloads/Drivers/imani-reed, generated 2026-11-07 with the local MOSS preset, hero seeds 12001 (driver 'Halo') / 12103 (kart 'Fin'), hero frozen 2026-11-07; AI-generated concept art, not geometrically exact, formal reference sign-off still open; visual source of truth for the 2026-11-10 integration. Perspective view (wheel sizes look larger than in the side view); silhouette comparisons against it are not reliable. No license assertion; not embedded in runtime assets"
+  },
+  "imani-reed-lowpoly-design-spec": {
+    "path": "assets/blender/references/imani-reed-lowpoly/design-spec.json",
+    "sha256": "21f6b18ddc11b5caf8d75460cc63b44d6cc06f4330da8e54d8c57e3da8f1d62f",
+    "provenance": "Design spec of the Imani Reed true low-poly build (palette, frozen hero hashes, decisions), ~/Downloads/Drivers/imani-reed/design-spec.json, 2026-11-07. No license assertion; not embedded in runtime assets"
   }
 }

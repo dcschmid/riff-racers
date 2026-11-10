@@ -1,0 +1,172 @@
+{
+  "schema": "riff-racers.design-spec/1",
+  "id": "jax-monroe",
+  "name": "Jax Monroe",
+  "driver_slot": 7,
+  "game_id": "jax_monroe",
+  "kart_id_planned": "punk_rock_kart",
+  "genre": "Punk Rock",
+  "status": "BLENDER_PHASE_COMPLETE_NOT_APPROVED",
+  "status_note": "Hero (Daniel-Wahl 2026-11-05) + Ansichten-Set 'Ja, so starten'; Kart d2 + Fahrer + Haut/Rig + 29 Clips in Blender gebaut (Lieferstand blender/jax-monroe-polish-v7.blend), GLB-Kandidaten in exports/. Keine formale Freigabe, nichts in Defold getestet. Siehe HANDOVER-game-integration.md.",
+  "decisions": {
+    "2026-11-05": "Daniel waehlt CHAR 7001 (nicht die Empfehlung 7003) und KART 7102 (Empfehlung); alter Jax im Spiel-Repo bleibt ungenutzt."
+  },
+  "frozen": {
+    "frozen": "2026-11-05T08:26",
+    "heroes": {
+      "character": {
+        "file": "character/hero.png",
+        "sha256": "83fbf596d272021422c4479dcaa3f29c79ffec6b5fd007e433d040de58ef9ea6",
+        "size": [
+          768,
+          1024
+        ],
+        "seed": 7001,
+        "source": "_archive/hero-candidates-r1/20261105T070358915263Z_moss_7001_f5fffb2ea5f3.png"
+      },
+      "vehicle": {
+        "file": "vehicle/hero.png",
+        "sha256": "0b812aae36178af4682e6d45deb808c5252e89a98eb051f503e9133372ae4168",
+        "size": [
+          1024,
+          768
+        ],
+        "seed": 7102,
+        "source": "_archive/hero-candidates-r1/20261105T071606606383Z_moss_7102_fe8653ab0c2e.png"
+      }
+    }
+  },
+  "palette": {
+    "charcoal": "#1B2026",
+    "safety orange": "#F05A32",
+    "dirty ivory": "#E9E4D7",
+    "petrol teal": "#237E83",
+    "worn nickel": "#8F979E"
+  },
+  "palette_note": "Auftragspalette, weil keine freigegebene Palette vorliegt. Gemessene Hero-Farben werden beim Modellieren gegen diese Werte gemappt.",
+  "character_hero_facts": {
+    "_how": "Aus dem Hero-Bild gelesen (Sichtung Claude, nicht gemessen). Figur blickt zur BILDRECHTEN Seite, Dreiviertel von vorn-rechts: sichtbar ist mehr von der Figur-RECHTEN Seite. Seitenangaben unten = Seite der FIGUR, Bildlage in Klammern.",
+    "head": "Retro-Jethelm Dirty Ivory, auf der Kalotte orange dreieckige Segmente (Windrad-Anmutung, zwei Ivory-Stege), schwarze Gummikante um die Gesichtsoeffnung, kleine Silbernieten seitlich, schwarzer Kinnriemen mit Silberschnalle unter dem Kinn. KEIN Peak, KEIN Visier. Kalotte reicht seitlich ueber die Ohren.",
+    "face": "schmal-kantig, helle Haut, schraeg nach innen abfallende kraeftige schwarze Brauen, Blick seitlich, breites schiefes Grinsen mit Zaehnen. Keine Braue-Kerbe sichtbar (aus Konzept gestrichen).",
+    "hair": "braun; Figur-RECHTE Schlaefe kurz rasiert (graue Stoppeln), Figur-LINKS laengere Fransen vor dem Ohr. Asymmetrisch.",
+    "suit": "Charcoal-Overall, hoher Stehkragen, mittiger Reissverschluss, breiter schwarzer Guertel mit kleiner oranger Schlaufe.",
+    "arms": "Figur-RECHTER Aermel (Bild links) Dirty Ivory von der Schulter bis zur schwarzen Manschette; Figur-LINKER Aermel (Bild rechts) Charcoal mit breitem Safety-Orange-Streifen aussen von der Schulter bis zur Manschette, dazu orange Kante vorn an der linken Brustnaht.",
+    "shoulders": "grosse gerundete verwitterte Worn-Nickel-Schulterkappen, rechts groesser als links.",
+    "legs": "Figur-LINKES Bein (Bild rechts) Petrol Teal ab Mitte Oberschenkel bis zum Saum (grosser Block), rechtes Bein Charcoal; schwarze umgeschlagene Hosenbundaufschlaege ueber den Stiefeln.",
+    "hands": "schwarze fingerlose Rennhandschuhe mit offenen Fingerkuppen und fuenf Fingern, kleine Nickelplatte auf dem Handruecken (Figur-rechts).",
+    "boots": "schwarze Knoechelstiefel mit Dirty-Ivory-Schnuersenkeln und Dirty-Ivory-Sohle (flache Absatzsohle).",
+    "proportions": "ca. 6 Koepfe inkl. Helm, schlank, lange Arme, Schulter nicht uebermaessig breit (schmaler als Mika)."
+  },
+  "kart_hero_facts": {
+    "_how": "Kart zeigt in der Dreiviertelansicht die Fahrzeug-RECHTE Seite, Nase zeigt nach vorn-bildrechts. Linke Seite im Hero nicht sichtbar.",
+    "nose": "klobige hohe Keilnase Safety Orange, schraeg nach vorn abfallend, schwarze (Charcoal) sechseckige Deckplatte oben vorn, verschraubte Kanten (Nietenkoepfe an den Seitenkanten).",
+    "spoiler": "dreiteilig: breite schwarze Mittelplatte/Lippe mit Stufe und zwei getrennte dreieckige orange Aussenplatten mit je ca. 3 sichtbaren Schrauben.",
+    "pods": "flache, kantige Seitenkaesten, rechts Dirty Ivory mit einer schraegen Safety-Orange-Binde, an Rahmenstuetzen angeschraubt. LINKER Pod im Hero nicht sichtbar (Regel fuer die Ansichten: Petrol Teal mit einer Ivory-Binde, gleiche Geometrie).",
+    "frame": "offener Rohrrahmen in Worn Nickel mit Ueberrollbuegel hinter dem Sitz, Quer- und Laengsstreben, Lenksaeule.",
+    "cockpit": "schwarzer hoher Schalensitz, schwarzes rundes Lenkrad auf Saeule, Vorderachse mit Achsstummeln sichtbar.",
+    "rear": "Silbermotor (Viertakt mit Zylinderkopf) ueber der Hinterachse, Kettenantrieb rechts, Heckfluegel Petrol Teal auf Rohrgestell mit zwei Endplatten (nicht im Auftrag, vom Hero vorgegeben); Auspuff im Hero nicht sichtbar (Auftrag: ehrlicher Auspuff -> in Ansichten abfragen).",
+    "wheels": "schwarze Reifen in normaler Kartbreite (keine Monsterreifen), Worn-Nickel-Felgen mit ca. 6 Speichen, hintere Reifen etwas groesser/breiter als vordere.",
+    "proportions": "kurz-breit-kantig laut Auftrag; Radstand im Hero eher lang -> in Ansichten gegen den Auftrag pruefen."
+  },
+  "modeling_translations": [
+    "Foto-/Verschleisstextur, Schmutz, Kratzer, Rost: nicht modellieren (true low-poly, Flaechenfarben).",
+    "Helm: Ohrfreischnitt und Wangenfreiheit als echte Geometrie festlegen (Hero verdeckt die Ohren; Auftrag verlangt Ohren-/Wangenfreiheit).",
+    "Schulterkappen: gerundet, aber facettiert, rechts groesser als links.",
+    "Handschuhe: fuenf getrennte Finger, fingerlose Kappen als Farbwechsel, nicht als Loch im Mesh.",
+    "Motor/Rohre: stark vereinfachen (wenige Facetten), Kette als einfacher Band-Ring.",
+    "Keine Stacheln, Ketten-Requisiten, Schals oder Nietenwuest (Auftrag)."
+  ],
+  "open_questions": [
+    "Teal-Heckfluegel des Karts behalten (Hero) oder fuer 'ehrlichen Heckabschluss' ersetzen?",
+    "Radstand des Karts im Verhaeltnis zu 'kurz' pruefen (Ansichten).",
+    "Fahrerhoehe: Hero-Massstab ca. 6 Koepfe inkl. Helm -> reale Groesse aus dem Hero-Massstab ableiten, nicht aus dem Kart."
+  ],
+  "views": {
+    "character/front.png": {
+      "sha256": "b69b378e984bcbf50ffce572d4a8a808b62f84ac9e3c658ea427d475546e2f61",
+      "size": [
+        768,
+        1024
+      ],
+      "source": "_archive/views-r2/char-front-s2/20261105T075126372870Z_moss_7012_01d1be178c15.png",
+      "operation": "copy"
+    },
+    "character/side.png": {
+      "sha256": "1dfbb31f0ade7c5e7870e54db60d2725ab32a7886569bbb67e381faf3b88b8b0",
+      "size": [
+        768,
+        1024
+      ],
+      "source": "_archive/views-r1/char-side/20261105T073248993351Z_moss_7001_1bd63f17b26a.png",
+      "operation": "copy"
+    },
+    "character/back.png": {
+      "sha256": "d6fd342bc9f1b7a4e5fd93361a56d474756c56af187273b07ee4ebd46ab5e027",
+      "size": [
+        382,
+        1024
+      ],
+      "source": "_archive/views-r1/char-back/20261105T073523996222Z_moss_7001_6ff56379c4eb.png",
+      "operation": "crop 0,0,382,1024"
+    },
+    "vehicle/front.png": {
+      "sha256": "9afa6642c56976ee9936ed65f66194048dc03ba3d42e943b88ed3eae563c7043",
+      "size": [
+        1024,
+        768
+      ],
+      "source": "_archive/views-final/kart-front.png",
+      "operation": "copy"
+    },
+    "vehicle/side.png": {
+      "sha256": "51f22912136f4f234c51087a5ac9020aaa4a8a072ca4fbd1f614f409d4db7382",
+      "size": [
+        1024,
+        768
+      ],
+      "source": "_archive/views-r2/kart-side/20261105T075835050628Z_moss_7102_76c8513dd2b3.png",
+      "operation": "copy"
+    },
+    "vehicle/back.png": {
+      "sha256": "008d3acb60eac227f0821fbbc1b39b2b6ce4c970737ace6379decb2ff569ade2",
+      "size": [
+        1024,
+        768
+      ],
+      "source": "_archive/views-r2/kart-back/20261105T080059083826Z_moss_7102_6e7697593431.png",
+      "operation": "copy"
+    },
+    "vehicle/top.png": {
+      "sha256": "545ac480de9118fc55b2cf4a0ab368d539dfb429d4e78f636e6cf3a69bdbf278",
+      "size": [
+        1024,
+        768
+      ],
+      "source": "_archive/views-final/kart-top.png",
+      "operation": "copy"
+    }
+  },
+  "view_rules": {
+    "figure": [
+      "F1 nur linkes Bein Teal, diagonaler Schnitt",
+      "F2 kleine orange Guertelschlaufe",
+      "F3 Helmsegmente wie Hero",
+      "F4 Schulterkappe rechts ~1,25x links",
+      "F5 Ohrfreischnitt",
+      "F6 Nickelplatte nur rechter Handschuh",
+      "F7 vorn Reissverschluss, hinten Mittelnaht",
+      "F8 keine Braue-Kerbe",
+      "F9 Haare wie Hero"
+    ],
+    "kart": [
+      "K1 linker Pod Teal+Ivory-Binde, rechter Ivory+Orange-Binde",
+      "K2 Heck nur Rohr-Stossstange",
+      "K3 kurzer Schalldaempfer rechts hinten",
+      "K4 6 Speichen",
+      "K5 Hinterreifen leicht groesser",
+      "K6 Teal-Heckfluegel (Hero)",
+      "K7 Radstand offen",
+      "K8 true low-poly"
+    ]
+  }
+}

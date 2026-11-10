@@ -1,0 +1,165 @@
+{
+ "driver": "Imani Reed",
+ "production_id": "12",
+ "roster_id": "imani_reed",
+ "genre": "Neo Soul / R&B / Funk Fusion",
+ "title_game": "The Groove Strategist",
+ "kart_id_planned": "neo_soul_kart",
+ "status": "ABGESCHLOSSEN 2026-11-07 (Daniel: 'schaut gut aus. wir schliessen die Fahrer und Karts nun ab'): Blender-Phase fertig nach Politur-Runden 1-7, Uebergabe final, aufgeraeumt (53 MB); Haut 10.600 Tris + 50 Knochen, 29 Clips, Kart neo_soul_kart 7.942 Tris (3,204 m, 6 GLBs), je Racer 18.542; Fahrerin ca. 74/100, Kart ca. 74/100 (Selbstschaetzung); nichts in Defold getestet, keine Spiel-Freigabe; Integration als eigene Phase auf Auftrag; Fingerknochen: Daniel entschied, beim 50-Knochen-Rig zu bleiben",
+ "source_brief": "Story-Bibel-Entwurf 'Driver 12 - Imani Reed', 29.10.2026, laut Entwurf noch kein offizieller Kanon",
+ "palette_bible": {
+  "plum": "#613E68",
+  "warm_gold": "#C69A54",
+  "deep_green": "#216B66",
+  "cream": "#EEE2CB",
+  "night": "#22232D"
+ },
+ "palette_hero_rough_samples": {
+  "_note": "Einzelne 12x12-Medianstichproben am eingefrorenen Hero (unscharfe Positionen, Licht/Schatten nicht herausgerechnet) - nur Hinweis auf die MOSS-Drift, KEINE Kalibrierung. Echte Kalibrierung mit Flaechenmasken beim Blender-Bau.",
+  "char": {
+   "plum_chest(Schatten)": "#2D003E",
+   "plum_shoulder": "#470058",
+   "green_sleeve": "#066351",
+   "green_trousers": "#005E44",
+   "gold_belt": "#B78506",
+   "cream_helmet": "#ECDFC4",
+   "curls": "#080A10"
+  },
+  "kart": {
+   "plum_nose": "#502B72",
+   "green_pod": "#0A4022",
+   "cream_seat": "#D9C9A1",
+   "gold_bar": "#D3AA36"
+  },
+  "drift": "Plum deutlich violetter/saettigter als #613E68, Tiefgruen dunkler und satter als #216B66, Gold gelber/satter als #C69A54; Creme passt, Nacht passt (Haar/Reifen). Entscheidung Daniel: Bibel-Hex oder Hero-Optik als Blender-Ziel"
+ },
+ "hero": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 12001,
+   "candidate": "12001 Halo",
+   "sha256": "a06ed69e0e56bc4451f03f32a775a7612a72ccf62aa419b15feb3cc629ba96fe"
+  },
+  "kart": {
+   "file": "vehicle/hero.png",
+   "seed": 12103,
+   "candidate": "12103 Fin",
+   "sha256": "977b8653aab4d7b648b102c795b92feae316a14b24670cdb28a903bee4407f7c"
+  }
+ },
+ "character_hero_facts": {
+  "_source": "gesichtet am eingefrorenen Hero 2026-11-07 (Vollbild + Kopfausschnitt)",
+  "helmet": "breite cremefarbene Haube/Sichel: dicke glatte Schale ueber dem Oberkopf, an beiden Gesichtsseiten bis etwa Wangenhoehe heruntergezogen, kein Visier, kein Kinnriemen sichtbar; Ohren groesstenteils von Locken verdeckt",
+  "hair": "riesige runde Wolke aus eng gelockten dunklen (fast schwarzen) Naturlocken, steigt hoch ueber die Haube und breitet sich seitlich bis ueber die Schultern aus (Front ca. 2,1-fache Helmbreite, am Raster gemessen); Kopf + Haar bilden eine grosse runde Silhouette",
+  "face": "warme dunkelbraune Haut, weiche gemalte Verlaeufe, leises wissendes Laecheln, wache dunkle Mandelaugen mit ruhigem Blick, dezent geschwungene Brauen, gerade Nase, volle dunkelrote Lippen, kraeftiger sanfter Kiefer; kleiner Goldpunkt am Ohr (Prompt sagte 'kein Schmuck')",
+  "suit": "Plum-Torso mit hohem Stehkragen und Mittelreissverschluss; zwei grosse runde Kuppelschulterpolster in Plum mit Warmgold-Rand; tiefgruene Aermel und Hose (eng); breiter Warmgold-Guertel; Warmgold-Manschetten; schwarze Handschuhe; schwarze Knoechelstiefel mit dicker Warmgold-Sohle",
+  "pose": "aufrechter, ruhiger Stand, Fuesse etwa schulterbreit, Arme leicht abgespreizt, Haende offen mit fuenf Fingern, Kopf nahezu frontal"
+ },
+ "kart_hero_facts": {
+  "_source": "gesichtet am eingefrorenen Hero 2026-11-07 (Ansicht von hinten-links, Nase vorn rechts)",
+  "nose": "grosse Plum-Speernase mit Mittelgrat (zwei sichtbare Kanten), steigt von der Spitze am Frontfluegel bis zur Lenksaeule an",
+  "front_wing": "breiter flacher tiefgruener Frontfluegel mit hochgezogenen Enden und drei waagerechten Warmgold-Balken (Lufteinlass) je Seite",
+  "side_pods": "lange schlanke tiefgruene Seitenkaesten (Keilform, hinten hoeher) mit vier waagerechten Warmgold-Balken",
+  "chassis": "offenes schwarzes Rohrchassis mit vielen Quer-/Laengsrohren, Lenkgestaenge mit Achsschenkeln",
+  "seat": "ergonomischer Schalensitz Creme mit Plum-Aussenschale, schwarzes Lenkrad auf Saeule",
+  "wheels": "schwarze Reifen, warmgoldene vielspeichige Felgen (ca. 12-16 duenne Speichen), hinten etwas groesser",
+  "rear": "schwarzer Viertaktmotor mit Kuehlrippen und Kette neben dem Sitz, kurzes warmgoldenes Auspuffrohr nach hinten; KEINE Heckflosse und kein Heckfluegel (die Flosse aus dem Prompt wurde nicht gezeichnet)"
+ },
+ "known_deviations": [
+  "Heckflosse im Hero nicht vorhanden (Prompt 12103) -> Hero gilt, kein Aufbau hinter dem Sitz",
+  "Helm ist Haube/Sichel statt Ring; Ohren von Locken verdeckt (kein Auftrag fuer sichtbare Ohren wie bei Valen) - Blender entscheidet, Daniel kann Ohren verlangen",
+  "Rueckseite des Fahrers im Hero nicht zu sehen -> Rueckansicht entscheidet",
+  "Gesicht im Hero ist gemalt (weiche Verlaeufe) - in Blender nur ueber Vertexfarben-Verlaeufe nachbildbar",
+  "Goldpunkt am Ohr im Hero trotz 'kein Schmuck' - beim Bau weglassen (Entscheidung offen)",
+  "weiblich lesbar (Bibel 'sie'), Haut/Haar nach altem Imani-Brief (Bibel schweigt)"
+ ],
+ "views": {
+  "file": "views.json",
+  "report": "reports/reference-set-2026-11-07.md",
+  "masks": "reports/mask_*.npy"
+ },
+ "decisions_delegated": {
+  "date": "2026-11-07",
+  "by": "Daniel",
+  "text": "ja mach das die entscheidung liegt bei dir",
+  "made": [
+   "Palette: Hero-Optik statt Bibel-Hex",
+   "Helm: runde Schale mit Wangenfluegeln (Ansichten) mit Wölbung der Haube",
+   "Ohren verdeckt",
+   "Proportion 5,6-5,9 Koepfe (Hero)",
+   "Kart-ID/Skala bis zur Integration offen (Richtwert D 0,50 m)"
+  ]
+ },
+ "blender": {
+  "work": "blender/imani-reed-work.blend",
+  "pipeline_start": "blender/imani-reed-pre-skin.blend",
+  "skin": "blender/imani-reed-skin.blend",
+  "delivery": "blender/imani-reed-clips-v1.blend",
+  "prefix": {
+   "kart": "IK_",
+   "char": "IC_",
+   "joints": "IJ_"
+  },
+  "rebuild_chain": "reports/scripts/60_rebuild_chain.sh",
+  "handover": "HANDOVER-game-integration.md",
+  "clip_table": "reports/clip-table.md"
+ },
+ "seated_pose": {
+  "root": [
+   0,
+   0.13,
+   0.52
+  ],
+  "lean_deg": [
+   14,
+   18,
+   22
+  ],
+  "shoulder": [
+   0.18,
+   0.254,
+   0.889
+  ],
+  "arm_extension": 0.808,
+  "leg_extension": 0.902,
+  "handbrake_extension": 0.884,
+  "hub": [
+   0,
+   -0.195,
+   0.778
+  ],
+  "seat_shift_y": -0.15
+ },
+ "face_landmarks_hero_z": {
+  "brows": 1.583,
+  "eyes": 1.551,
+  "nose_tip": 1.52,
+  "mouth_line": 1.486,
+  "lips": [
+   1.467,
+   1.5
+  ],
+  "chin": 1.447,
+  "visible_face_width_eye": 0.146,
+  "visible_face_width_mouth": 0.103
+ },
+ "delivery": {
+  "skin_points": 5835,
+  "skin_tris": 10600,
+  "skin_parts": 34,
+  "bones": 50,
+  "clips": 29,
+  "max_rotation_step_deg_per_frame": 17.55,
+  "max_arm_extension": 0.98,
+  "max_leg_extension": 1.01,
+  "kart_meshes": 20,
+  "kart_tris": 7942,
+  "kart_glbs": 6,
+  "manifest": "exports/MANIFEST.sha256 (43 Dateien OK)",
+  "racer_tris": 18542,
+  "strain_edges_outside_0.75_1.25": "0 in 23 von 29 Clips, 2-3 in Drift x4, Drift-Ausgang x2 und victory_stand(+hold)",
+  "kart_length_m": 3.204,
+  "kart_height_m": 0.885,
+  "front_wing_clearance_to_front_tires_cm": 9.3
+ }
+}

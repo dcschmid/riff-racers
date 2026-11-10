@@ -1,22 +1,34 @@
 {
-  "purpose": "Local co-op roster preview sprites, rendered through live Blender MCP; original meshes unchanged",
+  "purpose": "Local co-op roster preview sprites (one per player number, the two starter entries `entries[1]` and `entries[2]` of racers.json), rendered through live Blender MCP from the registered true low-poly meshes; original meshes unchanged",
   "license": "CC0-1.0",
   "upstream_registry": [
     "riff-racers-street-roster",
     "lato-blackitalic"
   ],
   "inputs": {
-    "assets/processed/karts/riff-runner.glb": "7659d0012f137c52d59cdfb8af72b5c092625c7c7fc6ea1ba9cdaaa36e5b0efa",
-    "assets/processed/karts/riff-runner-wheel.glb": "f765a47526b941df2b26ce21875e61225871103f03d1a738e9c583cda498aefc",
-    "assets/processed/drivers/mika-blaze.glb": "493f195e98c2800660d2258eb8482b5b021124461fbd8dd4dec169668115c2e5",
-    "assets/processed/drivers/mika-blaze-animations/drive_idle.glb": "b8074edc43ffd257ab5e9dccc2efd52c5526a00c2e1ddfe2087eb38c938508d4",
-    "assets/processed/karts/road-howler.glb": "5e688a883d420e99bb4f551437f1bf842d3f57cc941534e61856a5b00073df24",
-    "assets/processed/karts/kart-wheel.glb": "f5bab8ec0e87dcaf5690048059470a1cabbf164287e5c657e1fefb180c2f7cf8",
-    "assets/processed/drivers/jax-riot.glb": "440b4cc5fdfc4472be31f88959642fb6194012b8eeca5a1947ad1caf9d5d3c8b"
+    "assets/processed/drivers/mika-blaze.glb": "ba41f893dcac79d7e30f0cf17089089b81d39d49490626ec2c55719730d991a9",
+    "assets/processed/karts/hard-rock-kart.glb": "119aaffb258c9a6f38031683c81c3572f56972760256d432164ca9c9f934ee6e",
+    "assets/processed/karts/hard-rock-kart-wheel-front.glb": "be4cc1c4a670fae2545857bac28b73f2bc600fb4993bec56293cc797be78103d",
+    "assets/processed/karts/hard-rock-kart-wheel-rear.glb": "5b7e17d910ea22d47c90d16dc8b0775f80dfad4cd010f6c6a9138b6dbc39c31e",
+    "assets/processed/karts/hard-rock-kart-steering.glb": "843713d8579cc47f094ca8bbc462f446b6286bbdd7a8f1eaee7e676775ddd0da",
+    "assets/processed/karts/hard-rock-kart-handbrake.glb": "a792fcafa0ac441cbb1bf86d766530f48bd09e7668abd9206e23d54ecf11a5ea",
+    "assets/processed/karts/hard-rock-kart-pedal.glb": "ba37adf5817d9a39062428a1e7d078464faf76187b20fb81b4775130f535feb1",
+    "assets/processed/karts/hard-rock-kart-pushrod.glb": "92bde2ac3fd325c9a09f93557b58aed51dc25267fd2a66072753551a86a6a91a",
+    "assets/processed/karts/hard-rock-kart-spring-brake.glb": "e6774b346862f4ecbc3156379c981e55783bfa5ac481efca6a4ff01c77846519",
+    "assets/processed/karts/hard-rock-kart-spring-gas.glb": "2a897d70ec9e6f8c481abdd52c75047a09230e081984ac3076e79246b1f138e3",
+    "assets/processed/karts/hard-rock-kart-caliper-front-left.glb": "cbe1b91a656f2f65c4c1bd5a0003b19072035cc2f152762a73a3b449624d0594",
+    "assets/processed/karts/hard-rock-kart-caliper-front-right.glb": "b8a2ec737c47b9e1d3420a4c50170ba163e0e9aa222fd48e96865ba818fb107f",
+    "assets/processed/drivers/kira-pulse.glb": "72bb6054785dea9c79902be9e1f98707d82ad396bd5e5a89b9b6ef1fdda00975",
+    "assets/processed/karts/pulse-kart.glb": "60499afb96edcb979db1cbc20c3d5c23f82d20f1266c269bce63393064e701fa",
+    "assets/processed/karts/pulse-kart-wheel-front.glb": "e373af27f4dbb3f7e1b9fe51c44ea0ad3fe01d4fe1559077305307ee012ac0c6",
+    "assets/processed/karts/pulse-kart-wheel-rear.glb": "e373af27f4dbb3f7e1b9fe51c44ea0ad3fe01d4fe1559077305307ee012ac0c6",
+    "assets/processed/karts/pulse-kart-steering.glb": "1a7193476df8d2c36e683e07d5da13411feffc7342f7568e4615823170d1b442",
+    "assets/processed/karts/pulse-kart-handbrake.glb": "6a5d3910699b74201f7b0aa5d9396e0d53c57d97853f122ae59792b325935275",
+    "assets/processed/karts/pulse-kart-pedal.glb": "ce96454aba6b260998bf0b5eb037259879c64de88e5a7d4cac6773a03548d0da"
   },
   "outputs": {
-    "assets/processed/ui/coop-player-1.png": "72f90374d5f3be254f68d246c4637f3bd7ae3c160958c95aa8f9565e1a9b8d51",
-    "assets/processed/ui/coop-player-2.png": "2453c252e6cb2a59fe8f5675b162f8d9c159663140bef7708e11f3e3b0f20e02"
+    "assets/processed/ui/coop-player-1.png": "46adc5675d7589240403644c041b036767d83b0687abf5fbc6ebf1cb9f722e3c",
+    "assets/processed/ui/coop-player-2.png": "c158500642cff6d35ba612780bb2f26ecb9d6f8f0b4a3f9c9d6a6c7a878ad30f"
   },
   "render": {
     "blender": "5.2",
@@ -44,7 +56,7 @@
       "target": [
         0,
         0,
-        0.25
+        0.53
       ],
       "scale": 5.2
     },
@@ -70,7 +82,12 @@
           3
         ],
         "energy": 650,
-        "size": 3
+        "size": 3,
+        "color": [
+          1,
+          1,
+          1
+        ]
       },
       "fill": {
         "location": [
@@ -89,51 +106,25 @@
     },
     "preview_material": {
       "roughness": 0.42,
-      "metallic": 0.12
+      "metallic": 0.12,
+      "base_color": "colour attribute `Color` through a Gamma 2.2 node (the vertex values are read raw by the engine)"
     },
-    "body_z": -0.28,
-    "driver_seat": [
-      0,
-      0.12,
-      0.38
-    ],
+    "body_z": 0,
     "p1": {
       "driver": "mika-blaze",
-      "kart": "riff-runner",
-      "animation": "drive_idle",
-      "frame": 1,
-      "wheel_x": [
-        -0.77,
-        0.77
-      ],
-      "wheel_y": [
-        -0.78,
-        0.76
-      ],
-      "wheel_z": 0.075,
-      "rim_color": [
-        0.035,
-        0.8,
-        1
-      ]
+      "kart": "hard-rock-kart",
+      "driver_id": "mika_blaze",
+      "kart_id": "hard_rock_kart",
+      "pose": "bind pose (seated)"
     },
     "p2": {
-      "driver": "jax-riot",
-      "kart": "road-howler",
-      "wheel_x": [
-        -0.66,
-        0.66
-      ],
-      "wheel_y": [
-        -0.75,
-        0.75
-      ],
-      "wheel_z": 0.05,
-      "rim_color": [
-        1,
-        0.48,
-        0.08
-      ]
-    }
+      "driver": "kira-pulse",
+      "kart": "pulse-kart",
+      "driver_id": "kira_pulse",
+      "kart_id": "pulse_kart",
+      "pose": "bind pose (seated)"
+    },
+    "master": "assets/blender/coop-roster-previews.blend",
+    "assembly": "each part is imported from its GLB and placed from racers.json (glTF x,y,z -> Blender x,-z,y): kart body at the origin, wheels at kart.wheels (front model on wheels 1-2), steering wheel at its position with rotation_x(tilt), hand brake lever and pedals at their hinges in rest angle, pedal followers, front calipers on wheels 1-2, the driver mesh at the seat in its seated bind pose (the anchors are read from racers.json at render time; it is not pinned here because it changes with every roster edit)"
   }
 }

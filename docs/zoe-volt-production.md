@@ -1,5 +1,7 @@
 # Zoe Volt + Drum & Bass Kart: production record (Driver 06)
 
+> **Superseded on 2026-11-09:** the driver and the kart of this record were replaced by the true low-poly rebuild (new Blender model, new 48-joint rig, 29 clips plus the podium clips, a fixed pair with its own cockpit). The current state is [zoe-volt-lowpoly-rebuild.md](zoe-volt-lowpoly-rebuild.md); this file stays as the history of the first dense pass.
+
 Binding workflow: [3d-asset-pipeline.md](3d-asset-pipeline.md). Art authority: [art-style.md](art-style.md). Method and traps come from the earlier sets
 ([rhythm-kaur-production.md](rhythm-kaur-production.md), [nia-solara-production.md](nia-solara-production.md), [tex-rivers-production.md](tex-rivers-production.md),
 [kira-pulse-production.md](kira-pulse-production.md), [art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)); the rubric is the `riff-racers-reference-to-3d` skill.

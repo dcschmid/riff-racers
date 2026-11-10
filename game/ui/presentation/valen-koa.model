@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/valen-koa.glb"
+skeleton: "/assets/processed/drivers/valen-koa.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+animations: "/game/ui/presentation/valen-koa.animationset"
+default_animation: "stand_idle"

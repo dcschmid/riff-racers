@@ -1,0 +1,66 @@
+{
+ "schema": "rhythm-kaur.design-spec/1",
+ "id": "rhythm-kaur",
+ "name": "Rhythm Kaur",
+ "slot": "05",
+ "game_id": "rhythm_kaur",
+ "kart_id": "dance_fusion_kart",
+ "approved_by": "Daniel (Chat 2026-11-03: 'Die entscheidung überlasse ich dir :-)'); Wahl durch Claude: CHAR 6304, KART 6404 (Begründung in reports/hero-round2-review-2026-11-03.md)",
+ "frozen": "2026-11-03",
+ "heroes": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 6304,
+   "sha256": "7718c1a53143b32eaecfa91a9d58f73be1abcae080f7ff974bb470bb6504de3a",
+   "source": "_archive/hero-candidates-r2 (MOSS lowpoly-character, three-quarter, standard)"
+  },
+  "vehicle": {
+   "file": "vehicle/hero.png",
+   "seed": 6404,
+   "sha256": "9e9bb9770c1e117f933a0e37e3a51473b5fa2332d0fe4abc40c5e0f2dbc23a7c",
+   "source": "_archive/hero-candidates-r2 (MOSS lowpoly-vehicle, three-quarter, standard)"
+  }
+ },
+ "history": "Runde 1 (6101-6104 / 6201-6204) von Daniel verworfen (zu aehnlich zu Nia); Runde 2 (6301-6304 / 6401-6404) gewaehlt. Alter Spiel-Stand a3bc05a nicht beteiligt (Daniel: komplett neu).",
+ "hero_facts_character": {
+  "view": "Figur blickt/dreht nach Bildlinks, gezeigt wird Vorderseite + LINKE Figurseite; Figur-links = Bildrechts",
+  "helmet": "polierter Saffron-Gold-Helm, Teal-Visierband (oben), kleine Kamera/Linse an der Schlaefe auf Bildrechts, gestufte Teal/Gold-Heckflosse; Kinnbuegel im Hero geschlossen (Mund verdeckt) -> siehe approved_changes",
+  "face": "warme braune Haut, dramatischer gefluegelter Lidstrich, kraeftige Brauen, selbstbewusst",
+  "hair": "schwarzer dicker Zopf, haengt hinter der Figur-RECHTEN Schulter (Bildlinks) bis ca. Taille/Hueft, in der Rueckansicht mittig bis leicht rechts",
+  "chest": "facettierte Saffron-Goldbrustplatte mit gestuften Kanten; Figur-links Indigo-Paneel mit Coral-Linie schraeg an der Brust",
+  "shoulders": "gewoelbte Indigo-Schulterprotektoren mit Ivory-Kante (auf Bildrechts gross sichtbar)",
+  "sleeves": "Teal-Aermel mit duenner Goldlinie, Coral-Manschetten, Indigo-Handschuhe",
+  "belt": "Teal-Guertel mit Ivory-Paspel",
+  "legs": "Wellen-Naehte (Coral/Indigo/Saffron) NUR am Figur-LINKEN Bein (Bildrechts), Coral-Seitenstreifen am linken Unterschenkel; Figur-RECHTES Bein: Goldene Reissverschlusslinie an der Aussenseite",
+  "knees": "Figur-rechts Coral-Sechseck mit Ivory-Rand, Figur-links Indigo-Sechseck mit Ivory-Rand",
+  "boots": "Indigo-Schnuerstiefel, Blockabsatz, Saffron-Sohle/-Absatz, Unterschenkel Indigo mit Ivory-Linie",
+  "proportion_note": "grob gemessen ca. 5,8 Helm-Koepfe bzw. ca. 6,7 Kopfhoehen ohne Helm, lange Beine, Pose gedreht -> im Modell 6,5 Koepfe (Kopf ohne Helm) aus dem Hero-Massstab ableiten, nie aus dem Kart"
+ },
+ "hero_facts_vehicle": {
+  "view": "Nase zeigt nach Bildrechts, gezeigt wird Vorderseite + Fahrzeug-RECHTE Seite (Rezept verlangte links); Asymmetrie nur ueber Farben, Front/Heck klaeren Links/Rechts",
+  "body": "Deep-Indigo-Keil, lange Nasenzunge mit Coral- und Saffron-Baendern, die zur Spitze zusammenlaufen",
+  "front_wing": "Teal-Grundplatte, darauf Indigo/Coral-Elemente mit Endplatten, zwei bis drei Ebenen",
+  "side_pods": "niedrige Indigo-Seitenkaesten mit Coral-/Saffron-Diagonalbaendern und Teal-Schweller",
+  "rear": "grosser Heckfluegel mit Teal-Endplatten und Coral/Saffron-Akzenten, Heckmotor mit vier verchromten Zylindern, ein verchromtes Auspuffrohr an der Fahrzeug-RECHTEN Seite",
+  "frame": "Indigo-Rohrrahmen sichtbar, Indigo-Ueberrollbuegel hinter dem Sitz, Indigo-Schalensitz mit schwarzem Einsatz",
+  "wheels": "vier Raeder, schwarze Reifen, goldene Mehrspeichen-Felgen (ca. 10 Speichen)",
+  "cockpit": "schwarzes rundes Lenkrad, sichtbares Lenkgestaenge, grau-metallische Spurstangen"
+ },
+ "approved_changes_to_hero": [
+  "Charakter: Helm als Open-Face-/Jet-Form mit offener Mund-/Kinnpartie (Kinnbuegel weg, nur Wangenteile + Kinnriemen), damit Mund und Kinn in Focused/Happy/Angry/Disappointed sichtbar bleiben (Auftrag: sichtbares Gesicht im Helm, Gesichtsform wiedererkennbar)",
+  "Charakter: im Modell echte, getrennte Finger (Hero-Handschuhe fäustlingshaft)",
+  "Charakter: Zopf ist ein Hair-Teil mit Skin-Gewichten, endet in der Sitzposition vor der Lehne (Sitzprobe entscheidet Laenge/Lage)",
+  "Kart: groessere, gestaffelte Teal-/Saffron-Seitenpaneele (Auftrag: geschichtete Teal-/Saffron-Seitenpaneele; Hero-Pods zu klein/niedrig)",
+  "Kart: breiterer Stand (Spurweite groesser als im Hero, Auftrag: breiter Stand), Radstand eher kuerzer (Hero wirkt formelartig lang)",
+  "Kart: fliessende Frontnase beibehalten, Frontfluegel zweiteilig/gestuft; Auspuff und Heckfluegel als eigene Formen auslegen"
+ ],
+ "palette": {
+  "peacock_teal": "#146C71",
+  "warm_saffron": "#F2A93B",
+  "hibiscus_coral": "#D94968",
+  "deep_indigo": "#282746",
+  "ivory": "#F5E8CD",
+  "note": "Auftragspalette, im Hero stark gesaettigt gerendert (Indigo wirkt blauer, Teal heller); Blender-Farben aus dem Hero-Bild abnehmen, Auftragshex als Richtwert"
+ },
+ "rule": "Hash nicht ersetzen; Aenderungen nur als dokumentierte Abweichung"
+}

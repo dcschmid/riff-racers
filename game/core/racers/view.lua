@@ -115,9 +115,9 @@ function M.new(fog,entries,human_count)
         if driver.scale and driver.scale~=1 then go.set_scale(driver.scale,body) end
         go.set(model(shell or root),"fog_color",fog); go.set(model(body),"fog_color",fog)
         local wheels={}
-        -- A hero kart may bring its own wheel model and radius; every other kart keeps the shared wheel.
+        -- Every kart brings its own wheel model and radius (the shared wheel went with the old karts on 2026-11-10).
         -- A kart with smaller front tyres also names `front_wheel_factory` / `front_wheel_radius` (wheels 1-2 are the front pair).
-        local wheel_factory=kart.wheel_factory or definitions.data.wheel_factory
+        local wheel_factory=assert(kart.wheel_factory,"a kart needs its own wheel_factory")
         for j,p in ipairs(kart.wheels) do
             local wheel=factory.create(j<=2 and kart.front_wheel_factory or wheel_factory)
             go.set_parent(wheel,root,false)

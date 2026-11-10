@@ -1,0 +1,139 @@
+{
+ "schema": "zoe-volt.design-spec/1",
+ "id": "zoe-volt",
+ "name": "Zoe Volt",
+ "genre": "Drum & Bass / EDM",
+ "slot": "06",
+ "game_id": "zoe_volt",
+ "kart_id": "drum_bass_kart",
+ "approved_by": "Daniel (Chat 2026-11-04, Auswahl per Rueckfrage: CHAR 6501 Lime-Slice + KART 6604 Equalizer-Pods, beide die Empfehlung aus reports/hero-round1-review-2026-11-04.md)",
+ "frozen": "2026-11-04",
+ "heroes": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 6501,
+   "job": "908a41e67a6248e0a00de700744240ff",
+   "sha256": "7175f8a5fa512d40b667cdec7d9bd7f2c9612b7cc8e9f840634fd3acb4e8ba15",
+   "source": "_archive/hero-candidates-r1/20261104T144759401835Z_moss_6501_68f9b2c37ff5.png (MOSS lowpoly-character, three-quarter, standard, 832x1216)"
+  },
+  "vehicle": {
+   "file": "vehicle/hero.png",
+   "seed": 6604,
+   "job": "072ab41e70584ea6a8be182d472442bb",
+   "sha256": "ff6095e962f277c09e68c109add9b52297d902161c90eaa494f4724ff03f1c57",
+   "source": "_archive/hero-candidates-r1/20261104T151230975984Z_moss_6604_5fe5dce0177a.png (MOSS lowpoly-vehicle, three-quarter, standard, 1216x832)"
+  }
+ },
+ "history": "Hero-Runde 1 (CHAR 6501-6504, KART 6601-6604) mit vier echten Richtungen, Auswahl durch Daniel. Alter Spiel-Stand df681fc und alle frueheren Zoe-Dateien nicht beteiligt (Daniel: komplett neu, von den anderen abheben, passend zum Thema).",
+ "hero_facts_character": {
+  "view": "Figur blickt nach Bildlinks, Koerper leicht nach Bildlinks gedreht; gezeigt werden Vorderseite + LINKE Figurseite; Figur-links = Bildrechts (nahe Seite), Figur-rechts = Bildlinks (ferne Seite). Aus dem Bild gemessen, bei Widerspruch gelten Front-/Rueckansicht",
+  "helmet": "OFFENER Facettenhelm in Acid Lime: harte flache Stirnkante/Schirm ueber den Brauen (dunkle Schirmkante), hintere Kalotte Carbon-Schwarz (nur flache Paneele, Gewebemuster nicht modellieren) mit Lime-Seitenstreifen, schwarzer Lueftungsschlitz/Hutze oben, schwarzer eckiger Wangen-/Kinnschutz, EINE spitze Lime-Heckfinne nach hinten-aussen auf Bildrechts (Figur-links). Gesicht voll sichtbar, Ohren/Wangen frei",
+  "face": "scharf und entschlossen: kraeftiger Kiefer, markante Wangenknochen, blaue Augen mit kraeftigem gefluegeltem Lidstrich, BLAUE Brauen, helle Haut, pflaumenfarbene Lippen, fokussierter Seitenblick",
+  "hair": "asymmetrisch: Figur-RECHTS (Bildlinks, fern) langer elektrisch-blauer Schwung/Bob unter dem Schirm bis Kinnhoehe; Figur-LINKS (Bildrechts, nah) kurz geschnitten, dunkel Navy/Violett an der Schlaefe",
+  "suit": "enger technischer Rennanzug, hoher schwarzer Stehkragen; **laengs geteilt**: Figur-LINKE Haelfte Acid Lime mit DREI schwarzen diagonalen 'Stutter'-Schnitten quer ueber Brust/Bauch und einem schwarzen Chevron oben, Figur-RECHTE Haelfte Carbon-Schwarz; zwei blaue Diagonalstreifen ueber Figur-linke Schulter/Oberarm",
+  "belt": "breiter Electric-Blue-Guertel mit Lime-Lasche, grosses blaues Diagonalpaneel an der Figur-linken Huefte",
+  "shoulders": "kleine flache, eckige Titan-Schulterplatten beidseitig",
+  "sleeves": "Figur-links Lime mit blauem Streifen + Titan-Ellbogenplatte + Titan-Unterarmstreifen; Figur-rechts Carbon-Schwarz mit kleiner Titan-Ellbogenplatte; beidseitig helle Lime-Manschetten am Handgelenk",
+  "legs": "Figur-LINKES Bein Lime mit schwarzen Diagonalschnitten am Oberschenkel und schwarzer Innen-/Unterschenkelkante; Figur-RECHTES Bein Carbon-Schwarz mit Lime-Streifen an der Aussenseite (unterer Oberschenkel bis Wade); Hosenbund schwarz gerippt ueber den Stiefeln",
+  "knees": "grosse facettierte Titan-Kniekappen beidseitig (sechseckig-eckig)",
+  "gloves": "Midnight-Navy-Handschuhe, Figur-links mit weissem/silbernem Streifen auf dem Handruecken; im Hero faeustlingshaft -> im Modell fuenf echte Finger",
+  "boots": "schlichte Midnight-Navy-Knoechelstiefel, flache Sohle, schwarz gerippte Hosenbuende darueber",
+  "pose": "neutrale A-Pose, Arme ca. 15-20 Grad vom Koerper, Fuesse leicht auseinander",
+  "proportion_note": "grob gemessen ca. 5,4 Helm-Koepfe bzw. ca. 7 Kopfhoehen ohne Helm, schlank, lange Beine -> im Modell Groesse aus dem Hero-Massstab ableiten, nie aus dem Kart"
+ },
+ "hero_facts_vehicle": {
+  "view": "Nase zeigt nach Bildlinks-vorn, gezeigt werden Vorderseite + Fahrzeug-LINKE Seite (Rezept 'Front + linke Seite'); Fahrzeug-links = die dem Betrachter zugewandte Seite",
+  "body": "Carbon-schwarze Karosserie aus scharfkantigen Facetten; Electric-Blue-Kanten/Akzente; keine Leuchtkoerper, kein Schwebeeffekt",
+  "nose": "flache, zweistufige Keilnase: unten eine breite flache Electric-Blue-Splitterlippe, deren Enden als kleine Endplatten nach oben schwingen; darueber eine schwarze Mittelspange (Spine) mit Lamellen-Schlitzen (8-9 Lime/Blau-Balken, nach vorn kleiner werdend) bis zur Lenksaeule, kleine Lime-Keile an der Spitze und seitlich, blauer Balken oben an der Lenksaeule",
+  "side_pods": "tiefe schwarze Seitenkaesten mit abgeschraegter Vorderkante und breiter Lamellen-Flaeche: ca. 14 senkrechte Schlitze, Hinterkante Lime-Balken steigender Hoehe (ca. 6-7 Balken) vor blauem Grund = Equalizer",
+  "frame": "sichtbarer Titan-Rohrrahmen: untere Laengsholme mit Querstreben, diagonale Stuetze Nase-Lenksaeule, Ueberrollbuegel hinter dem Sitz, Rohre zum Heckfluegel",
+  "seat_cockpit": "Midnight-Navy-Schalensitz mit hoher Lehne und segmentierten Paneelen, rundes schwarzes Lenkrad mit Navy-Kranz auf Lenksaeule mit sichtbarem Lenkgestaenge",
+  "rear": "Heckmotor mit ZWEI senkrechten Auspuffrohren (Metall), Kette/Kupplung sichtbar, Hinterachse; grosser Heckfluegel auf vier Streben: Electric-Blue-Oberseite mit ca. 8 versetzten Lime-Balken (Equalizer), schwarze Unterseite und schwarze Endplatten",
+  "wheels": "vier freiliegende Raeder, schwarze Reifen mit facettierter Flanke, Titan/Gunmetal-Mehrspeichenfelgen (ca. 10 Speichen); Hinterraeder breiter/hoeher als vorn",
+  "colors": "Carbon-Schwarz Basis, Electric Blue Kanten/Splitter/Flugel, Acid Lime ausschliesslich als Balken-/Keil-Akzent, Titan Rahmen/Felgen, Midnight Navy Sitz"
+ },
+ "modeling_translations": [
+  "Charakter: im Modell echte, getrennte Finger je Handschuh (Hero faeustlingshaft; Lehre Nia/Rhythm)",
+  "Charakter: Carbon-Gewebe, Chrom und Verlaeufe werden als flache Vollfarb-Paneele (true low-poly, Vertex-Farben) umgesetzt, keine Textur-Details",
+  "Charakter: Helm als scharf facettierte offene Schale mit Gesichtsausschnitt, Ohren/Wangen frei; Schirm so, dass Augen und Helmabstand zum Ueberrollbuegel in der Sitzprobe passen (Sitzprobe entscheidet endgueltige Hoehe)",
+  "Kart: Lamellen (Nase, Pods, Heckfluegel-Balken) als echte vertiefte Geometrie bzw. Farbbalken, wie im Hero; alle Teile sicher am Rahmen befestigt, keine schwebenden Teile",
+  "Kart: Radstand/Spurweite/Raddurchmesser und Fahrer-Sitzmasse aus Seite/Draufsicht und Sitzprobe, nicht aus dem perspektivischen Hero"
+ ],
+ "open_points_for_daniel": [
+  "Helmlesung: Schirm + Kalotte lesen eher Enduro/Motocross als D&B-Performance; im Modell mit flacher Keilstirn und hartem Heckfinne schaerfen? (Hero bleibt Autoritaet, daher Frage)",
+  "Haarasymmetrie: Hero zeigt langen blauen Schwung Figur-RECHTS und kurz Figur-LINKS (gegenueber dem Prompt vertauscht); Front-/Rueckansicht entscheiden, falls sie widersprechen"
+ ],
+ "palette": {
+  "electric_blue": "#1678E8",
+  "acid_lime": "#B8F13C",
+  "carbon_black": "#15191F",
+  "titanium": "#929BA8",
+  "midnight_navy": "#101D35",
+  "note": "Auftragspalette (keine formal freigegebene vorhanden); im Hero gerendert Lime ca. #A8F020, Blau ca. #1E78E8, Navy der Handschuhe/Stiefel ca. #17243E; Blender-Farben aus dem Hero-Bild abnehmen, Auftragshex als Richtwert"
+ },
+ "views": {
+  "status": "KI-Vorschlaege (Text-zu-Bild, keine gemeinsame Geometrie, perspektivisch/gestaucht), Konstruktionsebene unter dem Hero; Freigabe durch Daniel steht aus",
+  "character": {
+   "front": {
+    "file": "character/front.png",
+    "seed": 6501,
+    "job": "76a45d75af174184ada2d1bcaccabb06",
+    "sha256": "abc7979411caeaa610fd6dac55045379bd94568b71a1d3d2dff7c62044975d9c"
+   },
+   "side": {
+    "file": "character/side.png",
+    "seed": 6512,
+    "job": "43bae040841d425390a898f15cf5a1fb",
+    "sha256": "b612e11bb64adb3a575e2e72ac97e57ebd6c2e3f45cf71bb868872538f34e3a7",
+    "note": "echtes Profil (Figur blickt Bildrechts, zeigt ihre LINKE Seite); Seed 6511 (Job 9ee14b5a...) verworfen: Helm ueberwiegend schwarz"
+   },
+   "back": {
+    "file": "character/back.png",
+    "seed": 6501,
+    "job": "e69bc8a0fde04fa38a127d0954e9711b",
+    "sha256": "aadea12aa50611bcf4dfb223c5fa1e5cd1709e1872100b64305bfd5decc659b2"
+   }
+  },
+  "vehicle": {
+   "front": {
+    "file": "vehicle/front.png",
+    "seed": 6604,
+    "job": "b2afa733fbce420497c3981378c2f1d7",
+    "sha256": "42cc7606e85aacc26f65e83847a7d6623d6e455eba8be71d700d9422ca0a6978"
+   },
+   "side": {
+    "file": "vehicle/side.png",
+    "seed": 6604,
+    "job": "e412c824b4114b42940edfa5ecb8483b",
+    "sha256": "31cba454f2138ca9dbde2c590afc8b53109131f33da6a25d95e3dcab68fd54a7",
+    "note": "Nase Bildrechts (Fahrzeug-RECHTE Seite)"
+   },
+   "back": {
+    "file": "vehicle/back.png",
+    "seed": 6604,
+    "job": "b16811d3e4e447fa88e380a7f2f13c23",
+    "sha256": "a4357265037763ab73d9727436eabfe4e86851004b9a03b3cd83a2c78fb8d016"
+   },
+   "top": {
+    "file": "vehicle/top.png",
+    "seed": 6604,
+    "job": "1d3bdb38e1fd4e598fd668147e83f575",
+    "sha256": "35b20dda2b55ef7f655668b79dc27ee4b23530258af674dca612fbb32e645b3b",
+    "note": "vertikal gestaucht, Nase nach UNTEN"
+   }
+  },
+  "rejected": {
+   "character_r1_sheets": "_archive/views-r1/char-front|char-side|char-back: Mehrfigurenblaetter (zwei/drei Figuren), Ursache Prompt-Formulierung \"split lengthwise\"",
+   "character_side_a": "_archive/views-r3/char-side-a (Seed 6511)"
+  }
+ },
+ "scale_decisions": {
+  "character_height_m": 1.74,
+  "character_m_per_px": {
+   "front": 0.001439,
+   "side": 0.001522,
+   "back": 0.001472
+  },
+  "kart": "siehe reports/kart-reference-measurements.json (Radstand 1,74, R 0,24/0,255, Spur 1,50/1,58, Laenge 3,21 mit Fluegel)"
+ }
+}

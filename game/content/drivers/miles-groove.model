@@ -1,2 +1,0 @@
-mesh: "/assets/processed/drivers/miles-groove.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

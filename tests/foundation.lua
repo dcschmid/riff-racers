@@ -75,7 +75,7 @@ local rows=standings.snapshot(s,true)
 check(#rows==12 and rows[2].status=="dnf" and rows[2].total_time==nil,"honest DNF table")
 check(rows[1].championship_points==25 and rows[2].championship_points==0,"finished-only championship points")
 check(standings.time(144.811)=="2:24.811","millisecond formatting")
-local launch={race_id="fixture_1",track_id="iron_chorus",world_id="metal",driver_id="mika_blaze",kart_id="riff_runner"}
+local launch={race_id="fixture_1",track_id="iron_chorus",world_id="metal",driver_id="mika_blaze",kart_id="hard_rock_kart"}
 local result=complete.result(s,launch,p)
 check(result.race_score==result.position_reward+result.riff_score+result.bonus_score,"separate score components")
 check(result.position_reward==1000 and result.rating and result.progression_earned>0,"result foundation")

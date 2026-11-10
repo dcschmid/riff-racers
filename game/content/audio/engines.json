@@ -1,42 +1,10 @@
 {
-  "riff_runner": {
+  "standard": {
     "base_pitch": 0.92,
     "high_speed_pitch": 1.58,
     "low_balance": 1,
     "throttle_response": 0.08,
     "boost_pitch": 1,
-    "exhaust_gain": 0.04
-  },
-  "ironclad": {
-    "base_pitch": 0.72,
-    "high_speed_pitch": 1.25,
-    "low_balance": 1.2,
-    "throttle_response": 0.13,
-    "boost_pitch": 0.88,
-    "exhaust_gain": 0.04
-  },
-  "static_spark": {
-    "base_pitch": 1.15,
-    "high_speed_pitch": 1.8,
-    "low_balance": 0.78,
-    "throttle_response": 0.06,
-    "boost_pitch": 1.14,
-    "exhaust_gain": 0.04
-  },
-  "groove_machine": {
-    "base_pitch": 0.81,
-    "high_speed_pitch": 1.4,
-    "low_balance": 1.15,
-    "throttle_response": 0.15,
-    "boost_pitch": 0.94,
-    "exhaust_gain": 0.04
-  },
-  "road_howler": {
-    "base_pitch": 1.04,
-    "high_speed_pitch": 1.86,
-    "low_balance": 0.85,
-    "throttle_response": 0.055,
-    "boost_pitch": 1.08,
     "exhaust_gain": 0.04
   }
 }

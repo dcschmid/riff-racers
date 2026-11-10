@@ -1,0 +1,44 @@
+{
+ "schema": "nia-solara.design-spec/1",
+ "id": "nia-solara",
+ "name": "Nia Solara",
+ "slot": "04",
+ "game_id": "nia_solara",
+ "kart_id": "indie_pop_kart",
+ "approved_by": "Daniel (Chat 2026-11-02: 'ja mach das dann weiter' auf meine Empfehlung)",
+ "frozen": "2026-11-02T10:24:04",
+ "heroes": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 5101,
+   "sha256": "f8489f932f612b2991e31326578bf683397c2edf0dff957f41953d99a17d1724",
+   "source": "_archive/hero-candidates-r1 (MOSS lowpoly-character, three-quarter, standard)"
+  },
+  "vehicle": {
+   "file": "vehicle/hero.png",
+   "seed": 5202,
+   "sha256": "ff59ad5726e34c338ab9853e36ee23392bb9912dd5a3b16ae26e2bec42dc65d0",
+   "source": "_archive/hero-candidates-r1 (MOSS lowpoly-vehicle, three-quarter, standard)"
+  }
+ },
+ "approved_changes_to_hero": [
+  "Kart: Rohrrahmen Petrol statt Coral-Rot",
+  "Kart: kein Rundlogo auf der Nase (Hero-Artefakt)",
+  "Kart: Seitenteile mit strukturierter Mint-Fläche (aus Kandidat 5203)"
+ ],
+ "hero_facts_character": {
+  "right_arm_of_figure": "Mint-Aermel, Cream-Handschuh mit Sun-Yellow-Manschette",
+  "left_arm_of_figure": "Petrol-Aermel mit einem kleinen Sun-Yellow-Streifen am Oberarm, Cream-Handschuh mit Sun-Yellow-Manschette",
+  "hip": "kleines Mint-Paneel an der LINKEN Figurenhueft (Briefing sagte rechts, Hero gilt)",
+  "head": "Cream-Open-Face-Helm, Coral-Stirnband, Mint-Ohrenschalen, welliger brauner Bob an Schlaefen/Nacken, braune Augen, offenes Laecheln",
+  "known_deviations": "Hero wirkt ca. 7 Koepfe hoch statt 6,5; Haende fäustlingshaft -> im Modell 6,5 Koepfe und echte Finger"
+ },
+ "palette": {
+  "coral": "#EF7267",
+  "mint": "#76CDB7",
+  "cream": "#F3EBDD",
+  "sun_yellow": "#E9BB59",
+  "petrol": "#263D47"
+ },
+ "rule": "Hash nicht ersetzen; Aenderungen nur als dokumentierte Abweichung"
+}

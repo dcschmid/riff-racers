@@ -23,8 +23,8 @@ for _,d in ipairs(m.drivers) do
     check(d.has_model~=d.has_concept,d.id.." is shown by exactly one of own 3D rig or concept art")
     check(type(d.accent)=="table" and #d.accent==3,d.id.." has a show colour")
 end
--- Own karts only for the drivers that have them.
-check(info.info("mika_blaze").own_kart and not info.info("imani_reed").own_kart,"only drivers with a registered kart claim one")
+-- Own karts only for the drivers that have them (all twelve have one since the last pair, Imani Reed, was integrated).
+for _,d in ipairs(m.drivers) do check(info.info(d.id).own_kart,d.id.." claims its registered kart") end
 -- Navigation rows.
 local rows=hub.rows(m)
 check(#rows==3 and rows[1].kind=="driver" and rows[2].kind=="difficulty" and rows[3].kind=="primary" or #rows==4,"a fresh hub: driver, difficulty, primary, secondary")

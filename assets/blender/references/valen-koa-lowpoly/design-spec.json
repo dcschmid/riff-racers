@@ -1,0 +1,84 @@
+{
+ "driver": "Valen Koa",
+ "production_id": "11",
+ "roster_id": "valen_koa",
+ "genre": "Percussion / World Fusion",
+ "kart_id_planned": "percussion_kart",
+ "status": "Blender-Phase ABGESCHLOSSEN 2026-11-07 (Abschluss durch Daniel: \"wir lassen das so\"); Politur Fahrer 1-6, Kart 1-7, Schlusspolitur (Hebel, Lenken, Ausdruecke, Stehpose); Haut + Rig 50 Knochen, 29 Clips, Gesichter, GLB-Export, Uebergabe, aufgeraeumt; nichts in Defold getestet, nichts von Daniel freigegeben; Integration erst nach allen Fahrern",
+ "palette": {
+  "deep_turquoise": "#247D80",
+  "burnt_amber": "#BC6B36",
+  "stone": "#B9AA91",
+  "volcanic_charcoal": "#292C2C",
+  "copper": "#BE8C58"
+ },
+ "hero": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 11202,
+   "candidate": "11202 Anvil",
+   "sha256": "b44a2f4d436b88f80d57c60a60f940822b2454bd7eb5e59878ce6ba65ce6e752"
+  },
+  "kart": {
+   "file": "vehicle/hero.png",
+   "seed": 11304,
+   "candidate": "11304 Terrace Tail",
+   "sha256": "0534e9ec1e0ac08d6c5c5fed3c8bbf8613f0b24f3dbf8f4f6bb158471fcb4b1e"
+  }
+ },
+ "character_hero_facts": {
+  "_source": "gesichtet am eingefrorenen Hero 2026-11-06",
+  "helmet": "Stein-Halbschale (facettierte Kuppel) mit breitem Charcoal-Stirnband, Stein-Wangenplatte mit Kinnriemen, Ohren verdeckt; Hero 3/4 nach rechts gedreht",
+  "face": "schwere gerade Brauen, tiefliegende dunkelbraune Augen, breite Nasenwurzel, kantiger Kiefer, kurzer gestutzter dunkler Bart mit Kinnbart, warme mittelbraune Haut, kurzes dunkles Haar/Koteletten",
+  "suit": "matter Charcoal-Rumpf/Huefte/Oberschenkel mit Charcoal-Kragen; tuerkise Aermel; Kupfer: zwei ueberlappende Schulterplatten je Seite, grosse Brustplatte, breiter Guertel; grosse kastige Amber-Unterarmschalen + Amber-Handschuhe; graue Knieschalen; tuerkise Unterschenkel; Stein-Stiefel mit dicker gestufter Sohle und Charcoal-Kappe",
+  "pose": "erdender Stand (Fuesse breiter als Schultern, Knie minimal gebeugt), Arme leicht abgespreizt, Haende halb geschlossen",
+  "decisions_beyond_hero": "Daniels Wahl 'Empfehlung uebernehmen' = Korrekturen aus hero-round2-review: Kopf frontal; Helm breiter/facettierter (breites Charcoal-Stirnband, niedriger Mittelgrat, breite Wangenplatten, Schale endet ueber den Ohren); Kupferplatten als wenige grosse glatte Facetten (keine Fleckentextur); Brustplatte kleiner (Schluesselbein bis untere Rippen); Farbgrenze Charcoal-Oberschenkel/Tuerkis-Unterschenkel als Treppen-Rechteckwelle (aus 11201); Rueckenplatte (Hero zeigt den Ruecken nicht) kleiner als die Brustplatte; fuenf Finger statt Faeustlinge"
+ },
+ "kart_hero_facts": {
+  "_source": "gesichtet am eingefrorenen Hero 2026-11-06",
+  "nose": "breiter flacher Burnt-Amber-Frontfluegel mit hochgezogener Spitze links und langer Speerspitzen-Nase, die bis zur Lenksaeule ansteigt",
+  "side_guards": "lange kastige Burnt-Amber-Seitensegmente zwischen den Raedern mit Charcoal-Boden/Tuerkis-Enden",
+  "chassis": "offenes schwarzes Rohrchassis mit vielen Quer-/Laengsrohren, Rohrbogen hinter dem Lenkrad, Lenkgestaenge mit Achsschenkeln und Messingnaben",
+  "seat": "ergonomischer Schalensitz Deep Turquoise, Lenkrad ebenfalls Tuerkis",
+  "wheels": "schwarze Reifen, feine zehnspeichige Stein-/Silberfelgen mit Messingnabe, hinten groesser als vorn",
+  "rear": "grauer Motorblock mit Kette neben dem Sitz, chromfarbenes Auspuffrohr, hinter dem Motor ein gestufter Amber-Block mit gestaffelten flachen aufrechten Rippen",
+  "decisions_beyond_hero": "Daniels Wahl 'Empfehlung uebernehmen': gestufte BREITERE Nase (zwei gestapelte Bloecke) statt langer Spitznase; Kupfer-Oberkanten an Nase/Seiten/Heck"
+ },
+ "known_deviations": [
+  "Ohren im Hero vom Helm verdeckt (Auftrag: sichtbar) - Ansichten fordern Schale ueber den Ohren, Blender entscheidet",
+  "Handschuhe im Hero als dicke Faeustlinge, Blender baut fuenf Finger",
+  "Geschlecht: maennlich lesbar als Default (Spiel-Doku 'his'), Daniel kann umstellen",
+  "Kupferplatten im Hero mit Fleckentextur -> in Blender grosse glatte Facetten",
+  "Hero-Kopf 3/4 gedreht, Koerper fast frontal",
+  "Phase 8 Defold NICHT GETESTET (Integration erst nach allen Fahrern)"
+ ],
+ "deliverables": {
+  "handover": "HANDOVER-game-integration.md",
+  "blender": "blender/valen-koa-clips-v1.blend (Lieferstand), valen-koa-skin.blend, valen-koa-d4-pre-skin.blend (Pipeline-Ausgang), valen-koa-d4-pre-skin-r3.blend (Rueckfall: Kart 9.236 Tris)",
+  "exports": "exports/ (29 Clip-GLBs, valen-koa-rigtest.glb, kart/ 8 GLBs + 3 JSON, MANIFEST.sha256)",
+  "estimate": "Fahrer ca. 77, Kart ca. 73 von 100 (geschaetzt, nicht freigegeben)"
+ },
+ "views": {
+  "file": "views.json",
+  "report": "reports/reference-set-2026-11-06.md",
+  "sheets": [
+   "reports/views-r1-char.png",
+   "reports/views-r1-kart.png"
+  ],
+  "validator": "imgai asset review NICHT ausgefuehrt (nur auf Daniels Anweisung); manuelle Sicht + Masken + Messung"
+ },
+ "rig": {
+  "bones": 50,
+  "skin_tris": 7804,
+  "kart_tris": 11304,
+  "racer_tris": 19108,
+  "clips": 29,
+  "driver_skin": "VALEN_skin",
+  "armature": "VALEN_RIG",
+  "handbrake_lever_hinge_blender": [
+   -0.54,
+   0.06,
+   0.4
+  ]
+ }
+}

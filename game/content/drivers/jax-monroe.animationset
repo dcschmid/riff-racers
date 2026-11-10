@@ -20,6 +20,7 @@ animations { animation: "/assets/processed/drivers/jax-monroe-animations/drive_h
 animations { animation: "/assets/processed/drivers/jax-monroe-animations/drive_angry_left.glb" }
 animations { animation: "/assets/processed/drivers/jax-monroe-animations/drive_angry_right.glb" }
 animations { animation: "/assets/processed/drivers/jax-monroe-animations/drive_brake_hard.glb" }
+animations { animation: "/assets/processed/drivers/jax-monroe-animations/drive_handbrake.glb" }
 animations { animation: "/assets/processed/drivers/jax-monroe-animations/victory_small.glb" }
 animations { animation: "/assets/processed/drivers/jax-monroe-animations/victory_stand.glb" }
 animations { animation: "/assets/processed/drivers/jax-monroe-animations/victory_hold.glb" }

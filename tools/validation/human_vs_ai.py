@@ -21,7 +21,7 @@ _cache = {}
 def ghost(track, laps, kart):
     key = (track, laps, kart)
     if key not in _cache:
-        options = 'ghost,solo' if kart in (None, 'riff_runner') else f'ghost:nia_solara:{kart},solo'
+        options = 'ghost,solo' if kart in (None, 'hard_rock_kart') else f'ghost:nia_solara:{kart},solo'
         out = subprocess.run([sys.executable, str(ROOT / 'tools/validation/run_luajit.py'), 'tests/ai_race.lua', track, 'legendary_set', '731', str(laps), options],
                              cwd=ROOT, capture_output=True, text=True).stdout
         m = re.search(r'AIRACE (.*)', out)

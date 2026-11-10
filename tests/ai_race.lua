@@ -30,7 +30,7 @@ local id,level,seed=args[1] or "iron_chorus",args[2] or "legendary_set",tonumber
 local laps=tonumber(args[4])
 local presets={}
 local want_report=false
-local opts={};local ghost,ghost_driver,ghost_kart,ghost_loss,ghost_scale,solo,segments=false,"nia_solara","riff_runner",0,1,false,8
+local opts={};local ghost,ghost_driver,ghost_kart,ghost_loss,ghost_scale,solo,segments=false,"nia_solara","hard_rock_kart",0,1,false,8
 for item in tostring(args[5] or ""):gmatch("[^,]+") do
     local name,rest=item:match("^([%w_]+)[:=]?(.*)$")
     if item:match("^set:") then local key,value=item:match("^set:([%w_]+)=([%-%d%.]+)$");if key then C[key]=tonumber(value) end

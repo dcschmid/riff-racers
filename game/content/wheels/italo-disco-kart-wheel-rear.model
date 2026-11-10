@@ -1,0 +1,2 @@
+mesh: "/assets/processed/karts/italo-disco-kart-wheel-rear.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

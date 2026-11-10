@@ -20,10 +20,10 @@ for driver in pairs(definitions.data.drivers) do
         combinations=combinations+1
     end
 end
-local base=definitions.profile({driver='mika_blaze',kart='riff_runner'},tuning,world.handling)
+local base=definitions.profile({driver='mika_blaze',kart='hard_rock_kart'},tuning,world.handling)
 for key,value in pairs(tuning) do assert(base.tuning[key]==value) end
 assert(tuning.acceleration==17 and world.handling.speed_multiplier==1)
-assert(not pcall(definitions.resolve,{driver='missing',kart='riff_runner'}))
+assert(not pcall(definitions.resolve,{driver='missing',kart='hard_rock_kart'}))
 -- Retired placeholder names are no longer drivers; their figures survive only as model assets.
-assert(not pcall(definitions.resolve,{driver='kira_volt',kart='riff_runner'}))
+assert(not pcall(definitions.resolve,{driver='kira_volt',kart='hard_rock_kart'}))
 print('RACERS PASS: five unique starter entries, '..combinations..' free driver/kart combinations, unchanged baseline, bounded profiles')

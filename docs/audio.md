@@ -95,6 +95,13 @@ content, then validate. Add engine profiles by configuration and reference their
 ID from the kart's audio_profile. New worlds supply an audio profile and bank
 through the established collection generator; only the active world loads.
 
+Engine profiles: `engines.json` holds one profile, `standard`, which all twelve karts name in their
+`audio_profile` (`tests/audio.lua` checks that every kart names an existing profile). Until 2026-11-10 it
+was called `riff_runner` and four more profiles (`ironclad`, `static_spark`, `groove_machine`,
+`road_howler`) belonged to the generic karts that were removed with the placeholder clean-up; their
+pitch and response values are in the git history. Giving the true low-poly karts their own engine
+voices is a sound-design task: add a profile per kart and point its `audio_profile` at it.
+
 ## Source and processing policy
 
 External sampled SFX must be CC0-1.0. Local project-generated ACE-Step/SA3 outputs use the narrowly validated LicenseRef-Project-Generated provenance exception; see AUDIO_SOUNDTRACK_INTEGRATION.md and audio-production/licenses/GENERATED_OUTPUTS.md. No attribution-only, NC, GPL-linked, unclear royalty-free

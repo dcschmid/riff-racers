@@ -53,7 +53,7 @@ local state=contact.new();local count=played
 contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},0)
 for i=1,60 do contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},i/60) end
 assert(played==count+1,'sustained contact repeats impact')
-local p={profile=require('game.content.audio.engines').riff_runner,speed=0,throttle=0}
+local p={profile=require('game.content.audio.engines').standard,speed=0,throttle=0}
 local k={speed=45,throttle=1,boost_time=0,grounded=true}
 local prev=0
 for i=1,60 do
@@ -88,7 +88,9 @@ for id,profile in pairs(samples) do
     assert(model.pitch>=.5 and model.pitch<=2.5 and model.low>=0 and model.high>=0)
     pitches[id]=model.pitch
 end
-assert(pitches.ironclad<pitches.riff_runner and pitches.road_howler>pitches.riff_runner)
+-- every kart names an existing engine profile (all twelve share `standard` since the old karts' profiles were removed on 2026-11-10)
+for id,kart in pairs(require('game.content.racers').karts) do assert(samples[kart.audio_profile],id..' names an unknown engine profile') end
+assert(pitches.standard)
 assert(voices.count()==0)
 -- Two human engines keep separate voices, while race and music hooks remain shared.
 local runtime=require 'game.main.runtime'

@@ -1,5 +1,7 @@
 # Nia Solara + Indie Pop Kart: production record (Driver 04)
 
+> **Superseded on 2026-11-10:** the driver and the kart of this record were replaced by the true low-poly rebuild (new Blender model, new 34-joint rig, 29 clips plus a hand brake clip and the podium clips, a fixed pair with its own cockpit). The current state is [nia-solara-lowpoly-rebuild.md](nia-solara-lowpoly-rebuild.md).
+
 Binding workflow: [3d-asset-pipeline.md](3d-asset-pipeline.md). Art authority: [art-style.md](art-style.md). Method and mistakes to avoid come from the earlier sets:
 [art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md), [kira-pulse-production.md](kira-pulse-production.md), [tex-rivers-production.md](tex-rivers-production.md).
 

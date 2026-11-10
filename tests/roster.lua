@@ -36,7 +36,7 @@ for slot,row in ipairs(OFFICIAL) do
     check(definitions.driver(row[1]).display_name==row[2],"the merged view keeps the identity")
 end
 
--- Assets are optional references. Mika Blaze, Kira Pulse, Tex Rivers, Nia Solara, Rhythm Kaur and Zoe Volt have their own figures; everyone else shows a generic placeholder that exists.
+-- Assets are optional references. Mika Blaze, Kira Pulse, Tex Rivers, Nia Solara, Rhythm Kaur, Zoe Volt, Jax Monroe, Luca Moretti, Leo Cruz, Sage Chen, Valen Koa and Imani Reed have their own figures (all twelve); the placeholder pool was removed.
 local own=0
 for _,id in ipairs(definitions.order) do
     local driver=definitions.driver(id)
@@ -47,20 +47,28 @@ for _,id in ipairs(definitions.order) do
     check(driver.placeholder==(data.drivers[id].driver_asset==nil),id.." placeholder flag")
 end
 check(definitions.driver("mika_blaze").asset_id=="mika_blaze" and not definitions.driver("mika_blaze").placeholder,"Mika Blaze keeps her model")
-check(own>=6 and definitions.driver("jax_monroe").placeholder,"a driver without an asset falls back to the placeholder pool")
+check(own==12,"all twelve drivers have their own model")
+check(data.placeholders==nil,"the placeholder driver pool is gone")
+check(not pcall(definitions.asset_id,{id="nobody",roster_index=3}),"a driver without an asset fails loudly instead of showing another character")
 check(data.drivers.kira_pulse.driver_asset=="kira_pulse" and not definitions.driver("kira_pulse").placeholder,"Kira Pulse keeps her model")
 check(data.drivers.tex_rivers.driver_asset=="tex_rivers" and not definitions.driver("tex_rivers").placeholder,"Tex Rivers keeps his model")
 check(data.drivers.nia_solara.driver_asset=="nia_solara" and not definitions.driver("nia_solara").placeholder,"Nia Solara keeps her model")
 check(data.drivers.rhythm_kaur.driver_asset=="rhythm_kaur" and not definitions.driver("rhythm_kaur").placeholder,"Rhythm Kaur keeps her model")
 check(data.drivers.zoe_volt.driver_asset=="zoe_volt" and not definitions.driver("zoe_volt").placeholder,"Zoe Volt keeps her model")
+check(data.drivers.jax_monroe.driver_asset=="jax_monroe" and not definitions.driver("jax_monroe").placeholder,"Jax Monroe keeps his model")
+check(data.drivers.luca_moretti.driver_asset=="luca_moretti" and not definitions.driver("luca_moretti").placeholder,"Luca Moretti keeps his model")
+check(data.drivers.leo_cruz.driver_asset=="leo_cruz" and not definitions.driver("leo_cruz").placeholder,"Leo Cruz keeps his model")
+check(data.drivers.sage_chen.driver_asset=="sage_chen" and not definitions.driver("sage_chen").placeholder,"Sage Chen keeps their model")
+check(data.drivers.valen_koa.driver_asset=="valen_koa" and not definitions.driver("valen_koa").placeholder,"Valen Koa keeps his model")
+check(data.drivers.imani_reed.driver_asset=="imani_reed" and not definitions.driver("imani_reed").placeholder,"Imani Reed keeps her model")
 check(definitions.driver("nobody")==nil,"unknown ids resolve to nothing")
 -- A defined kart asset wins over the placeholder pairing; a driver without any pairing gets the default kart.
--- (Mika Blaze, Kira Pulse and Tex Rivers are fixed pairs, so a free driver is used for this check)
-local own_kart=data.drivers.nia_solara.kart_asset
-data.drivers.nia_solara.kart_asset="static_spark"
-local with_kart=roster.resolve(12)[4]
-data.drivers.nia_solara.kart_asset=own_kart
-check(with_kart.driver=="nia_solara" and with_kart.kart=="static_spark","a driver's own kart asset is used")
+-- (All twelve drivers are fixed pairs now: no free driver is left, so the check is that the fixed kart wins over a differing kart asset)
+local own_kart=data.drivers.imani_reed.kart_asset
+data.drivers.imani_reed.kart_asset="pulse_kart"
+local with_kart=roster.resolve(12)[12]
+data.drivers.imani_reed.kart_asset=own_kart
+check(with_kart.driver=="imani_reed" and with_kart.kart=="neo_soul_kart","a fixed pair keeps its own kart whatever the kart asset says")
 
 -- The field: every driver exactly once, official names, calibrated kart pairing, human slots first.
 local function field(entries)
@@ -90,9 +98,9 @@ for seed=1,25 do check(sorted(field(participants.entries(12,nil,seed)))==OFFICIA
 
 -- Whoever the player picks races once, in slot 1, and leaves the AI pool.
 for _,pick in ipairs(ids) do
-    local e=participants.entries(12,{{driver_id=pick,kart_id="ironclad"}},731)
+    local e=participants.entries(12,{{driver_id=pick,kart_id="pulse_kart"}},731)
     check(#e==12 and sorted(field(e))==OFFICIAL_SET,pick..": still all twelve, once each")
-    local want=definitions.paired_kart(pick,"ironclad")   -- a free pick keeps its kart, the fixed pair (Mika Blaze) always gets hers
+    local want=definitions.paired_kart(pick,"pulse_kart")   -- every driver is a fixed pair now: the pick always gets the fixed kart
     check(e[1].driver==pick and e[1].kart==want and e[1].kart_name==data.karts[want].display_name,pick..": the player's choice")
     local ai=0;for i=2,12 do if e[i].driver~=pick then ai=ai+1 end end
     check(ai==11,pick..": eleven AI drivers, no second copy")
@@ -130,7 +138,7 @@ local identities={}
 for i,p in ipairs(config.personalities) do check(p.identity==entries[i].driver and not identities[p.identity],"AI profile follows the driver id");identities[p.identity]=true end
 
 -- A race: twelve racers, the player on the chosen driver, eleven AI drivers that actually drive.
-local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="headliner",seed=731,humans={{player_slot=1,driver_id="sage_chen",kart_id="riff_runner"}}})
+local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="headliner",seed=731,humans={{player_slot=1,driver_id="sage_chen",kart_id="pulse_kart"}}})
 check(#session.karts==12 and #session.entries==12 and #session.race.drivers==12,"twelve racers")
 check(sorted(field(session.entries))==OFFICIAL_SET and session.entries[1].driver=="sage_chen","no second Sage Chen")
 local ai=0;for _,p in ipairs(session.participants) do if p.type=="ai" then ai=ai+1 end end
@@ -160,14 +168,56 @@ do
     local definitions=require "game.core.racers.definitions"
     local d=data.drivers.mika_blaze;local k=data.karts.hard_rock_kart
     check(d.fixed_kart=="hard_rock_kart" and k.fixed_driver=="mika_blaze","Mika Blaze and the Hard Rock Kart declare each other as a fixed pair")
-    check(definitions.paired_kart("mika_blaze","riff_runner")=="hard_rock_kart","the fixed driver always gets the fixed kart")
+    check(definitions.paired_kart("mika_blaze","pulse_kart")=="hard_rock_kart","the fixed driver always gets the fixed kart")
     check(definitions.paired_kart("mika_blaze","hard_rock_kart")=="hard_rock_kart","the fixed pair is unchanged")
     check(definitions.paired_kart("kira_pulse","hard_rock_kart")~="hard_rock_kart","nobody else may use the fixed kart")
     check(definitions.paired_kart("kira_pulse","pulse_kart")=="pulse_kart","free pairs are untouched")
     -- Tex Rivers and the Backroad Kart are the third fixed pair (true low-poly rebuild 2026-11-09)
     check(data.drivers.tex_rivers.fixed_kart=="backroad_kart" and data.karts.backroad_kart.fixed_driver=="tex_rivers","Tex Rivers and the Backroad Kart declare each other as a fixed pair")
-    check(definitions.paired_kart("tex_rivers","ironclad")=="backroad_kart","Tex Rivers always gets the Backroad Kart")
+    check(definitions.paired_kart("tex_rivers","pulse_kart")=="backroad_kart","Tex Rivers always gets the Backroad Kart")
     check(definitions.paired_kart("nia_solara","backroad_kart")~="backroad_kart","nobody else may use the Backroad Kart")
+    -- Rhythm Kaur and the Dance Fusion Kart are another fixed pair (true low-poly rebuild 2026-11-09)
+    check(data.drivers.rhythm_kaur.fixed_kart=="dance_fusion_kart" and data.karts.dance_fusion_kart.fixed_driver=="rhythm_kaur","Rhythm Kaur and the Dance Fusion Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("rhythm_kaur","pulse_kart")=="dance_fusion_kart","Rhythm Kaur always gets the Dance Fusion Kart")
+    check(definitions.paired_kart("tex_rivers","dance_fusion_kart")~="dance_fusion_kart","nobody else may use the Dance Fusion Kart")
+    local rhythm_field=participants.entries(12,{{driver_id="rhythm_kaur",kart_id="hard_rock_kart"}},731)
+    check(rhythm_field[1].driver=="rhythm_kaur" and rhythm_field[1].kart=="dance_fusion_kart","a human Rhythm Kaur always drives the Dance Fusion Kart")
+    -- Zoe Volt and the Drum & Bass Kart are the fifth fixed pair (true low-poly rebuild 2026-11-09)
+    check(data.drivers.zoe_volt.fixed_kart=="drum_bass_kart" and data.karts.drum_bass_kart.fixed_driver=="zoe_volt","Zoe Volt and the Drum & Bass Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("zoe_volt","pulse_kart")=="drum_bass_kart","Zoe Volt always gets the Drum & Bass Kart")
+    check(definitions.paired_kart("tex_rivers","drum_bass_kart")~="drum_bass_kart","nobody else may use the Drum & Bass Kart")
+    local zoe_field=participants.entries(12,{{driver_id="zoe_volt",kart_id="hard_rock_kart"}},731)
+    check(zoe_field[1].driver=="zoe_volt" and zoe_field[1].kart=="drum_bass_kart","a human Zoe Volt always drives the Drum & Bass Kart")
+    -- Luca Moretti and the Italo Disco Kart are the sixth fixed pair (first build of this driver and kart, 2026-11-09)
+    check(data.drivers.luca_moretti.fixed_kart=="italo_disco_kart" and data.karts.italo_disco_kart.fixed_driver=="luca_moretti","Luca Moretti and the Italo Disco Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("luca_moretti","pulse_kart")=="italo_disco_kart","Luca Moretti always gets the Italo Disco Kart")
+    check(definitions.paired_kart("tex_rivers","italo_disco_kart")~="italo_disco_kart","nobody else may use the Italo Disco Kart")
+    local luca_field=participants.entries(12,{{driver_id="luca_moretti",kart_id="hard_rock_kart"}},731)
+    check(luca_field[1].driver=="luca_moretti" and luca_field[1].kart=="italo_disco_kart","a human Luca Moretti always drives the Italo Disco Kart")
+    -- Leo Cruz and the Latin Pop Kart are the ninth fixed pair (first build of this driver and kart, 2026-11-10)
+    check(data.drivers.leo_cruz.fixed_kart=="latin_pop_kart" and data.karts.latin_pop_kart.fixed_driver=="leo_cruz","Leo Cruz and the Latin Pop Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("leo_cruz","pulse_kart")=="latin_pop_kart","Leo Cruz always gets the Latin Pop Kart")
+    check(definitions.paired_kart("tex_rivers","latin_pop_kart")~="latin_pop_kart","nobody else may use the Latin Pop Kart")
+    local leo_field=participants.entries(12,{{driver_id="leo_cruz",kart_id="hard_rock_kart"}},731)
+    check(leo_field[1].driver=="leo_cruz" and leo_field[1].kart=="latin_pop_kart","a human Leo Cruz always drives the Latin Pop Kart")
+    -- Sage Chen and the Lo-fi Kart are the tenth fixed pair (first build of this driver and kart, 2026-11-10)
+    check(data.drivers.sage_chen.fixed_kart=="lofi_kart" and data.karts.lofi_kart.fixed_driver=="sage_chen","Sage Chen and the Lo-fi Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("sage_chen","pulse_kart")=="lofi_kart","Sage Chen always gets the Lo-fi Kart")
+    check(definitions.paired_kart("tex_rivers","lofi_kart")~="lofi_kart","nobody else may use the Lo-fi Kart")
+    local sage_field=participants.entries(12,{{driver_id="sage_chen",kart_id="hard_rock_kart"}},731)
+    check(sage_field[1].driver=="sage_chen" and sage_field[1].kart=="lofi_kart","a human Sage Chen always drives the Lo-fi Kart")
+    -- Valen Koa and the Percussion Kart are the eleventh fixed pair (first build of this driver and kart, 2026-11-10)
+    check(data.drivers.valen_koa.fixed_kart=="percussion_kart" and data.karts.percussion_kart.fixed_driver=="valen_koa","Valen Koa and the Percussion Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("valen_koa","pulse_kart")=="percussion_kart","Valen Koa always gets the Percussion Kart")
+    check(definitions.paired_kart("tex_rivers","percussion_kart")~="percussion_kart","nobody else may use the Percussion Kart")
+    local valen_field=participants.entries(12,{{driver_id="valen_koa",kart_id="hard_rock_kart"}},731)
+    check(valen_field[1].driver=="valen_koa" and valen_field[1].kart=="percussion_kart","a human Valen Koa always drives the Percussion Kart")
+    -- Imani Reed and the Neo Soul Kart are the twelfth and last fixed pair (first build of this driver and kart, 2026-11-10)
+    check(data.drivers.imani_reed.fixed_kart=="neo_soul_kart" and data.karts.neo_soul_kart.fixed_driver=="imani_reed","Imani Reed and the Neo Soul Kart declare each other as a fixed pair")
+    check(definitions.paired_kart("imani_reed","pulse_kart")=="neo_soul_kart","Imani Reed always gets the Neo Soul Kart")
+    check(definitions.paired_kart("tex_rivers","neo_soul_kart")~="neo_soul_kart","nobody else may use the Neo Soul Kart")
+    local imani_field=participants.entries(12,{{driver_id="imani_reed",kart_id="hard_rock_kart"}},731)
+    check(imani_field[1].driver=="imani_reed" and imani_field[1].kart=="neo_soul_kart","a human Imani Reed always drives the Neo Soul Kart")
     local field=participants.entries(12,{{driver_id="tex_rivers",kart_id="hard_rock_kart"}},731)
     check(field[1].driver=="tex_rivers" and field[1].kart~="hard_rock_kart","a human who picks the fixed kart for another driver does not get it")
     local mika=0;for _,e in ipairs(field) do if e.driver=="mika_blaze" then mika=mika+1;check(e.kart=="hard_rock_kart","Mika Blaze in the AI field drives the Hard Rock Kart") end end

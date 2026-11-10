@@ -1,5 +1,0 @@
-mesh: "/assets/processed/drivers/driver-01.glb"
-materials { name: "Surface" material: "/game/render/mika_skinned.material" }
-skeleton: "/assets/processed/drivers/driver-01.glb"
-animations: "/game/content/drivers/driver-01.animationset"
-default_animation: "drive_idle"

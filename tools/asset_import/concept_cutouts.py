@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transparent cut-outs of the approved hero concept art for the five drivers that have no own 3D model yet.
+"""Transparent cut-outs of the approved hero concept art for drivers that have no own 3D model (kept as a fallback: since Imani Reed got her rig, no driver uses it).
 
 Input: ~/Downloads/Drivers/<slug>/character/hero.png (the owner's approved hero views, plain light-grey backdrop).
 Output: assets/processed/presentation/concept/<id>.png (full body, 384x512) and <id>_head.png (square head crop, 192x192).
@@ -14,10 +14,10 @@ import numpy as np
 from PIL import Image,ImageFilter
 
 ROOT=Path(__file__).resolve().parents[2]
-DRIVERS={'luca_moretti':'luca-moretti','leo_cruz':'leo-cruz','sage_chen':'sage-chen','valen_koa':'valen-koa','imani_reed':'imani-reed'}
+DRIVERS={'imani_reed':'imani-reed'}
 TOLERANCE=26.0
 # Backdrop slivers that survive both automatic passes (source pixels x0,y0,x1,y1): only light, low-saturation pixels inside are cleared.
-EXTRA_CLEAR={'leo_cruz':[(340,560,440,820)]}
+EXTRA_CLEAR={}
 
 def backdrop(rgb):
     """Per-pixel backdrop estimate: a plane fitted to the border ring (the backdrop is a soft grey gradient)."""

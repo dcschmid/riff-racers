@@ -30,15 +30,15 @@ local used,seen={},{}
 for _,e in ipairs(definitions.data.race_entries) do
     used[e.kart]=(used[e.kart] or 0)+1
     check(not seen[e.driver],"each roster entry is a distinct driver profile");seen[e.driver]=true
-    check(e.kart~="static_spark","no AI entrant is handicapped by the slowest kart; it stays a kart choice")
+    check(definitions.data.karts[e.kart].handling.speed==1,"no AI entrant is handicapped by a slower kart")
 end
 local distinct=0;for _,n in pairs(used) do distinct=distinct+1;check(n<=4,"no kart carries more than a third of the field") end
 check(distinct>=4,"the AI field still shows several kart bodies")
 
 -- Every kart performs like the starter kart (data: tests/racers.lua), for the human and for the AI field; the AI never gets more than the starter kart whatever it is shown on.
 do
-    local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="legendary_set",seed=731,humans={{player_slot=1,driver_id="rhythm_kaur",kart_id="ironclad"}}})
-    local starter=definitions.profile({driver="mika_blaze",kart="riff_runner"},tuning,world.handling)
+    local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="legendary_set",seed=731,humans={{player_slot=1,driver_id="rhythm_kaur",kart_id="pulse_kart"}}})
+    local starter=definitions.profile({driver="mika_blaze",kart="hard_rock_kart"},tuning,world.handling)
     check(session.profiles[1].handling.speed_multiplier==starter.handling.speed_multiplier and session.profiles[1].handling.grip_multiplier==starter.handling.grip_multiplier,"a human on any kart performs like the starter kart")
     check(session.profiles[1].tuning.acceleration==starter.tuning.acceleration and session.profiles[1].tuning.steering_strength==starter.tuning.steering_strength and session.profiles[1].weight==starter.weight,"and so do its acceleration, steering and weight")
     local shown={}

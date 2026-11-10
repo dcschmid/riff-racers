@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/leo-cruz.glb"
+skeleton: "/assets/processed/drivers/leo-cruz.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+animations: "/game/ui/presentation/leo-cruz.animationset"
+default_animation: "stand_idle"

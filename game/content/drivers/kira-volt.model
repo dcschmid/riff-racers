@@ -1,5 +1,0 @@
-mesh: "/assets/processed/drivers/kira-volt.glb"
-materials { name: "Surface" material: "/game/render/mika_skinned.material" }
-skeleton: "/assets/processed/drivers/kira-volt.glb"
-animations: "/game/content/drivers/kira-volt.animationset"
-default_animation: "drive_idle"

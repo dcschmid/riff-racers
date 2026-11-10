@@ -108,7 +108,7 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
                 need(vector(item.get('seat')),'invalid driver seat')
                 need(len(item.get('wheels',[]))==4 and all(vector(v) for v in item['wheels']),'invalid wheel anchors')
                 # Optional hero wheel: its own factory and tyre radius (visual spin rate; the Pulse Kart's small rear tyres are 0.18 m, so the floor is the same .15 as for front tyres); other karts share the roster wheel.
-                need(item.get('wheel_factory',roster.get('wheel_factory')) in refs,'missing kart wheel factory')
+                need(item.get('wheel_factory') in refs,'missing kart wheel factory')
                 need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .15<=item['wheel_radius']<=.6),'invalid wheel radius')
                 # Optional smaller front tyres (wheels 1-2): their own factory and radius, always together.
                 need(('front_wheel_factory' in item)==('front_wheel_radius' in item),'front wheel factory and radius go together')
@@ -144,7 +144,6 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
         need(e.get('driver') in roster.get('drivers',{}) and e.get('kart') in roster.get('karts',{}),'unknown race combination')
     placeholders=roster.get('placeholders',{}).get('driver_assets',[])
     need(all(a in roster.get('driver_assets',{}) for a in placeholders) and all(d.get('driver_asset') in (None,*roster.get('driver_assets',{})) for d in roster.get('drivers',{}).values()),'driver references an unknown driver asset')
-    need(roster.get('wheel_factory') in refs,'missing wheel factory')
     # A full official field plus the two most expensive legal local-player swaps.
     # AI drivers keep their own kart; two humans can choose any validated kart.
     karts=roster.get('karts',{})

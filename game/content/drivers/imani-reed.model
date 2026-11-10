@@ -1,0 +1,5 @@
+mesh: "/assets/processed/drivers/imani-reed.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+skeleton: "/assets/processed/drivers/imani-reed.glb"
+animations: "/game/content/drivers/imani-reed.animationset"
+default_animation: "drive_idle"

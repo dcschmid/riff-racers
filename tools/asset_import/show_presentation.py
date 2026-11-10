@@ -2,7 +2,7 @@
 import json
 
 STAND_CLIPS=('stand_idle','victory_stand','victory_stand_hold')
-DRIVERS=('mika-blaze','kira-pulse','tex-rivers','nia-solara','rhythm-kaur','zoe-volt','jax-monroe')
+DRIVERS=('mika-blaze','kira-pulse','tex-rivers','nia-solara','rhythm-kaur','zoe-volt','jax-monroe','luca-moretti','leo-cruz','sage-chen','valen-koa','imani-reed')
 
 ROOT=__import__('pathlib').Path(__file__).resolve().parents[2]
 

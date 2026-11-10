@@ -1,2 +1,0 @@
-mesh: "/assets/processed/drivers/nova-pulse.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

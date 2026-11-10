@@ -1,5 +1,7 @@
 # Jax Monroe + Punk Rock Kart: production record (Driver 07)
 
+> **Superseded on 2026-11-09:** the driver and the kart of this record were replaced in place by the true low-poly build (new Blender model, new 50-joint rig, 29 clips plus the podium clips, a fixed pair with its own cockpit), which is registered in `racers.json`. The current state is [jax-monroe-lowpoly-rebuild.md](jax-monroe-lowpoly-rebuild.md); the text below describes the first, unregistered pass.
+
 Repository snapshot, 2026-11-05: these reference files, exported assets and component resources are retained as production work in progress. The current canonical `game/content/racers.json` keeps Jax on its registered placeholder mapping; it does not assign these Jax/Punk Rock exports. Registration and capture notes below describe the earlier production sessions. Versioning these files does not activate a new driver or kart, or close the documented quality gates.
 
 Binding workflow: [3d-asset-pipeline.md](3d-asset-pipeline.md). Art authority: [art-style.md](art-style.md). Method and traps come from the earlier sets

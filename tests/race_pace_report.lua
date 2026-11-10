@@ -3,9 +3,9 @@
 --       One roster profile driving alone: isolates pace from traffic. KART overrides the roster kart (kart ladder, pairing search).
 --   python3 tools/validation/run_lua.py tests/race_pace_report.lua bench TRACK DIFFICULTY SEED VARIANT [KART]
 --       Entrant 1 is a benchmark driver (mistake-free Legendary-quality Miles profile, aggression 0.7) inside the difficulty's field.
---       VARIANT: clean | stall30 (one forced 4 s loss of control at 30% of the race). KART: riff_runner (default) or road_howler;
+--       VARIANT: clean | stall30 (one forced 4 s loss of control at 30% of the race). KART: hard_rock_kart (default, the starter kart) or any other registered kart;
 --       SHARE (optional 7th argument) overrides ai.json kart_speed_share for the field to test how much of a fast kart's top speed the AI may use;
---       the Road Howler benchmark may use the kart's full top-speed margin, as a human can (the AI paces to the baseline top speed).
+--       a benchmark on a kart other than the default may use the kart's full top-speed margin, as a human can (the AI paces to the baseline top speed).
 -- The benchmark is an AI controller on the shared kart controller, not a human: it brackets what the field allows, nothing more.
 local harness=require "tests.lap_harness"
 local runtime=require "game.main.runtime"
@@ -51,7 +51,7 @@ local function solo()
 end
 
 local function bench()
-    local variant,kart_id=args[5] or "clean",args[6] or "riff_runner"
+    local variant,kart_id=args[5] or "clean",args[6] or "hard_rock_kart"
     if args[7] then require("game.content.foundation.ai").kart_speed_share=tonumber(args[7]) end
     local session=runtime.new(world,track,harness.environment(track),{difficulty=level,seed=seed,telemetry=true})
     local reference=quality.config(world.ai,difficulty.get("legendary_set"),{{driver="nia_solara"}},seed,session.track).personalities[1]
@@ -59,7 +59,7 @@ local function bench()
     session.ai_config.personalities[1]=reference
     session.entries[1].driver="benchmark";session.entries[1].kart=kart_id
     session.profiles[1]=definitions.profile({driver="nia_solara",kart=kart_id},tuning,world.handling)
-    if kart_id~="riff_runner" then
+    if kart_id~="hard_rock_kart" then
         local speed=require "game.core.ai.speed"
         local C=require "game.content.foundation.ai"
         local plan=speed.plan

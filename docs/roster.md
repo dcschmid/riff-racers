@@ -35,10 +35,9 @@ names come from the one definition in `game/content/racers.json` (`drivers`).
 | --- | --- |
 | `drivers` | Identities: `id`, `roster_index`, `display_name`, `available`, optional `driver_asset`, `kart_asset`, `portrait_asset`, `fixed_kart` (the kart this driver must drive, see "fixed pair" below). |
 | `driver_assets` | Driver figures (`model`, `factory`, `colors.accent`, `animated`, `motion_clips`). Keys are file-name slugs of the existing figures, **not** driver identities. |
-| `placeholders.driver_assets` | Ordered pool of figures shown by drivers that have no `driver_asset` of their own. |
 | `karts` | Kart bodies, handling and anchors. Handling factors are all 1.00 since 19 October 2026 (all karts drive alike; `tests/racers.lua`). |
 | `entries` | Five starter combinations: defaults for Garage, co-op slots and the five-racer fixture/smoke field. |
-| `race_entries` | The calibrated placeholder kart pairing of the 12-racer field, one per driver. |
+| `race_entries` | The 12-racer field: one entry per driver, each on its fixed kart. |
 
 `tools/validation/foundation.py` rejects unknown driver fields, non-dense slots, duplicate names, a driver missing from
 `personalities.json`, a repeated driver in `race_entries` and dangling asset references. Add a new field to its list **and**
@@ -56,8 +55,8 @@ wet-weather behaviour, preferred lines, victory/defeat/idle animation. Each is a
 
 | Missing | Fallback |
 | --- | --- |
-| `driver_asset` | `placeholders.driver_assets[(roster_index - 1) % pool + 1]` via `definitions.driver(id)` (`placeholder = true`). Today only Mika Blaze has her own model. |
-| `kart_asset` | The placeholder kart pairing in `entries` / `race_entries`, else `entries[1].kart`. The player still picks a kart freely in the Garage, **except Mika Blaze** (next section). |
+| `driver_asset` | The driver's own model, via `definitions.driver(id)`; all twelve drivers have one. The placeholder pool was removed on 2026-11-10: `definitions.asset_id` fails loudly for a driver without a `driver_asset`, and `placeholder` is always `false` (kept for callers). |
+| `kart_asset` | The driver's own kart; every driver is a fixed pair (`fixed_kart`, next section), so nobody can be put on another kart. The old placeholder karts and the shared wheel were removed on 2026-11-10. |
 | `portrait_asset` | Nothing reads portraits yet; the Garage uses the figure's accent colour and the 3D model. |
 
 A defined `driver_asset` / `kart_asset` must exist in `driver_assets` / `karts` (validated). Missing final art can therefore
@@ -94,36 +93,129 @@ travel 36 degrees); its pedals are static parts of the body (no `pedals` entry, 
 +-0.68 / 0.79 m, radius 0.24; rear wheels +-0.73 / -0.68 m, radius 0.26). Both wheel models are symmetric because the game rotates one model on both sides. With this pair no shipped
 racer is scaled any more. See [tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md).
 
+### Rhythm Kaur and the Dance Fusion Kart are a fourth fixed pair (2026-11-09)
+
+Same rule, same data (`fixed_kart` on `rhythm_kaur`, `fixed_driver` on `dance_fusion_kart`, `definitions.paired_kart`; `entries[4]` and `race_entries[4]` list Rhythm on the Dance Fusion Kart
+instead of the Ironclad and the Riff Runner). The true low-poly Dance Fusion Kart is an open formula-style kart (indigo body with coral and saffron stripes, ribbed nose with scoop, closed rear
+wheel shrouds, front arches, a single exhaust, a finned engine behind the seat, two wings); Rhythm sits upright with her hands at 3 and 9 o'clock and a braid that hangs through a notch in the seat
+back, and her seated pose, hands, feet and clips are authored against **this kart's** cockpit (elbows 2.2 cm from the tub wall). The kart ships `steering_wheel` (rim centre 0.682 m up and 0.298 m
+ahead of the origin, tilt -46 degrees) and `handbrake_lever` (hinge at -0.255 / 0.16 / -0.02, travel 16 degrees); its pedals are static parts of the body. It is shown at scale 1.0; its anchors are
+glTF metres (front wheels +-0.72 / 0.85 m, radius 0.24; rear wheels +-0.76 / -0.85 m, radius 0.27). Both wheel models are symmetric and the brake disc glows. See
+[rhythm-kaur-lowpoly-rebuild.md](rhythm-kaur-lowpoly-rebuild.md).
+
+### Zoe Volt and the Drum & Bass Kart are a fifth fixed pair (2026-11-09)
+
+Same rule, same data (`fixed_kart` on `zoe_volt`, `fixed_driver` on `drum_bass_kart`, `definitions.paired_kart`; `race_entries[6]` lists Zoe on the Drum & Bass Kart instead of the Road Howler; the five
+starter `entries` do not contain her). The true low-poly Drum & Bass Kart is a black formula kart with an "equalizer" look (a ramp nose with nine blue-framed lime louvres and a blue splitter lip, side pods
+with vertical lime slots, an open tube frame, a navy bucket seat, a finned engine with two exhaust pipes and a wide rear wing with lime bars); Zoe sits in the bucket seat with her hands at 3 and 9 o'clock, and her seated
+pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.835 m up and 0.24 m ahead of the origin, tilt -43 degrees) and `handbrake_lever`
+(hinge at -0.33 / 0.47 / -0.06 on the right pod, a pull of 24 degrees from the 22 degree rest); its pedals are static parts of the body. It is shown at scale 1.0 and is the longest kart of the roster
+(3.21 m with the rear wing, 1.84 m wide, wheelbase 1.74 m); its anchors are glTF metres (front wheels +-0.75 / 0.87 m, radius 0.24; rear wheels +-0.79 / -0.87 m, radius 0.255). Both wheel models are
+symmetric and only the brake disc (surface code .375) glows. See [zoe-volt-lowpoly-rebuild.md](zoe-volt-lowpoly-rebuild.md).
+
+### Luca Moretti and the Italo Disco Kart are a sixth fixed pair (2026-11-09)
+
+Same rule, same data (`fixed_kart` on `luca_moretti`, `fixed_driver` on `italo_disco_kart`, `definitions.paired_kart`; `race_entries[8]` lists Luca on the Italo Disco Kart instead of the `ironclad` placeholder; the five
+starter `entries` do not contain him). Unlike the other pairs this is the first model of the pair, not a replacement: Luca had no rig before and was shown from concept art
+(`game/ui/presentation/concept.lua`; he is no longer in that list, Leo Cruz, Sage Chen, Valen Koa and Imani Reed still are). The Italo Disco Kart is a white and tangerine formula kart with a drop-shaped nose, a crescent
+bumper, turquoise-edged side pods, an open tube frame with a front truss, a navy bucket seat with side wings, a silver finned engine with a case and brass exhaust bells and a wide rear wing; Luca sits laid
+back with his hands at 3 and 9 o'clock, and his seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.88 m up and 0.40 m ahead of the
+origin, tilt -40.7 degrees) and `handbrake_lever` (hinge at -0.36 / 0.40 / 0.12 on the right side, a pull of 41.85 degrees from the 24 degree rest); its pedals are static parts of the body. It is shown at
+scale 1.0 and is the longest kart of the roster (3.31 m with the rear wing, 1.80 m wide, wheelbase 1.898 m); its anchors are glTF metres (front wheels +-0.62 / 0.949 m, radius 0.247; rear wheels
++-0.63 / -0.949 m, radius 0.26). Both wheel models are symmetric and only the front brake disc (surface code .375) glows. See [luca-moretti-lowpoly-build.md](luca-moretti-lowpoly-build.md).
+
+### Leo Cruz and the Latin Pop Kart are a ninth fixed pair (2026-11-10)
+
+Same rule, same data (`fixed_kart` on `leo_cruz`, `fixed_driver` on `latin_pop_kart`, `definitions.paired_kart`; `race_entries[8]` lists Leo on the Latin Pop Kart instead of the `riff_runner` placeholder; the five
+starter `entries` do not contain him). Like Luca this is the first model of the pair, not a replacement: Leo had no rig before and was shown from concept art
+(`game/ui/presentation/concept.lua`; he is no longer in that list, Sage Chen, Valen Koa and Imani Reed still are). The Latin Pop Kart is a cobalt formula kart with a two-part V nose carrying two cream discs,
+two jade side boxes, a roll hoop 1.08 m high, an open tube frame, a two-cylinder engine behind the seat with brass exhaust bells and no rear wing; Leo sits with bent legs and his arms reaching forward (short limbs: the seat
+is 0.17 m further forward than in the hero), and his seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.86 m up and 0.36 m ahead of the
+origin, tilt -39.09 degrees), `handbrake_lever` (hinge at -0.31 / 0.34 / 0.02, a pull of 42 degrees from the 27 degree rest) and animated `pedals` (one model, brake at +0.09 and gas at -0.09, 0.65 m ahead of the origin,
+curves for 10 clips). It is shown at scale 1.0 (3.23 m long, 1.88 m wide, wheelbase 1.86 m); its anchors are glTF metres (front wheels +-0.63 / 0.93 m, radius 0.245; rear wheels +-0.64 / -0.93 m, radius 0.26). Both wheel
+models are symmetric (spokes and cap mirrored to the inner face) and only the front brake disc (surface code .375) glows; the hero's front brake calipers are left out. See
+[leo-cruz-lowpoly-build.md](leo-cruz-lowpoly-build.md).
+
+### Sage Chen and the Lo-fi Kart are a tenth fixed pair (2026-11-10)
+
+Same rule, same data (`fixed_kart` on `sage_chen`, `fixed_driver` on `lofi_kart`, `definitions.paired_kart`; `race_entries[9]` lists Sage on the Lo-fi Kart instead of the `ironclad` placeholder; the five
+starter `entries` do not contain them). Like Luca and Leo this is the first model of the pair, not a replacement: Sage had no rig before and was shown from a generic portrait
+(`game/ui/presentation/concept.lua`; Sage is no longer in that list, Valen Koa and Imani Reed still are). The Lo-fi Kart is a Slate Blue tube-frame kart with a long narrow Muted Sage hood blade, a wide flat Dusk Lavender
+front wing, four stacked side pieces per side, a shell seat, a roll hoop, an ink engine block with chain and one short exhaust and a flat tail without wing; Sage sits with bent legs and arms reaching forward
+(short limbs: the seat is 0.145 m further forward than in the hero), and the seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.88 m up and
+0.25 m ahead of the origin, tilt -51.1 degrees), `handbrake_lever` (hinge at -0.45 / 0.36 / -0.12, a pull of 42 degrees) and animated `pedals` (one model, brake at +0.14 and gas at -0.14, 0.58 m ahead of the origin,
+curves for 9 clips). It is shown at scale 1.0 (3.13 m long, **2.10 m wide**, wheelbase 1.943 m); its anchors are glTF metres (front wheels +-0.79 / 0.9715 m, radius 0.26; rear wheels +-0.84 / -0.9715 m, radius
+0.292). Both wheel models are symmetric (spokes and cap mirrored to the inner face) and only the front brake disc (surface code .375) glows; the hero's front brake calipers are left out. See
+[sage-chen-lowpoly-build.md](sage-chen-lowpoly-build.md).
+
+### Valen Koa and the Percussion Kart are an eleventh fixed pair (2026-11-10)
+
+Same rule, same data (`fixed_kart` on `valen_koa`, `fixed_driver` on `percussion_kart`, `definitions.paired_kart`; `race_entries[10]` lists Valen on the Percussion Kart instead of the `road_howler` placeholder; the five
+starter `entries` do not contain them). Like Luca, Leo and Sage this is the first model of the pair, not a replacement: Valen had no rig before and was shown from a generic portrait
+(`game/ui/presentation/concept.lua`; Valen is no longer in that list, Imani Reed still is). The Percussion Kart is a Deep Turquoise and Burnt Amber tube-frame kart with a thin blade nose and front wing, a stepped
+tail tower with ribs, wedge-box side pieces, a floor of tube lattice, a bucket seat with rolled sides, a roll hoop, an engine with a chain of links and one thick exhaust and a rear disc brake; Valen sits with
+bent legs and arms reaching forward, and the seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.85 m up and 0.44 m ahead of the
+origin, tilt -30 degrees), `handbrake_lever` (hinge at -0.54 / 0.40 / -0.06 outside the seat, a pull of 42 degrees) and animated `pedals` (one model, brake at +0.15 and gas at -0.15, 0.58 m ahead of the origin,
+curves for 9 clips). It is shown at scale 1.0 (3.48 m long, 1.72 m wide, wheelbase 2.038 m); its anchors are glTF metres (front wheels +-0.6076 / 1.019 m, radius 0.23; rear wheels +-0.6746 / -1.019 m, radius
+0.262). Both wheel models are symmetric (spokes, nuts and cap mirrored to the inner face) and only the front brake disc (surface code .375) glows; the hero's front brake calipers are left out. See
+[valen-koa-lowpoly-build.md](valen-koa-lowpoly-build.md).
+
+### Imani Reed and the Neo Soul Kart are a twelfth and last fixed pair (2026-11-10)
+
+Same rule, same data (`fixed_kart` on `imani_reed`, `fixed_driver` on `neo_soul_kart`, `definitions.paired_kart`; `race_entries[11]` lists Imani on the Neo Soul Kart instead of the `road_howler` placeholder; the five
+starter `entries` do not contain them). Like Luca, Leo, Sage and Valen this is the first model of the pair, not a replacement: Imani had no rig before and was shown from a generic portrait. **With this pair all twelve
+drivers have their own model and kart, and `game/ui/presentation/concept.lua` is empty** (the concept cut-outs and their atlas are kept as an unused fallback). The Neo Soul Kart is a plum and deep-green kart with a
+horn-shaped nose, a wing, two side pods, a shallow seat and an engine with a chain, and no tail fin; Imani sits with bent legs and reaching arms (the seat is 0.15 m further forward and the wheel 0.136 m further back than in
+the hero kart), and the seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.778 m up and 0.195 m ahead of the origin, tilt -26.64 degrees),
+`handbrake_lever` (hinge at -0.345 / 0.22 / -0.17, a pull of 42 degrees) and animated `pedals` (one model, brake at +0.13 and gas at -0.13, 0.50 m ahead of the origin, curves for 9 clips). It is shown at scale 1.0
+(3.204 m long, 1.84 m wide, wheelbase 1.974 m); its anchors are glTF metres (front wheels +-0.692 / 0.987 m, radius 0.25; rear wheels +-0.72 / -0.987 m, radius 0.2775). Both wheel models are symmetric (spokes and cap
+mirrored to the inner face); there are no brake discs or calipers. See [imani-reed-lowpoly-build.md](imani-reed-lowpoly-build.md).
+
+### Jax Monroe and the Punk Rock Kart are a seventh fixed pair (2026-11-09)
+
+Same rule, same data (`fixed_kart` on `jax_monroe`, `fixed_driver` on `punk_rock_kart`, `definitions.paired_kart`; `race_entries[6]` lists Jax on the Punk Rock Kart instead of the Groove Machine; the five
+starter `entries` do not contain him). Jax is the first driver whose model and kart did not exist in the roster before: until this change he showed a placeholder figure. The true low-poly Punk Rock Kart is an
+open wedge kart (red bolted nose, teal side pods and rear wing, an exposed tube frame, a black bucket seat, a finned engine behind the seat); Jax sits upright with his hands on a steeply inclined wheel, and his
+seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.80 m up and 0.19 m ahead of the origin, tilt -60 degrees) and `handbrake_lever`
+(hinge at -0.344 / 0.40 / -0.02, the standard 42 degree curve); its pedals are static parts of the body. It is shown at scale 1.0 (2.88 m long, 1.82 m wide, wheelbase 1.67 m); its anchors are glTF metres
+(front wheels +-0.79 / 0.835 m, radius 0.247; rear wheels +-0.76 / -0.835 m, radius 0.26). Both wheel models are symmetric and only the brake disc (surface code .375) glows. See
+[jax-monroe-lowpoly-rebuild.md](jax-monroe-lowpoly-rebuild.md).
+
+### Nia Solara and the Indie Pop Kart are an eighth fixed pair (2026-11-10)
+
+Same rule, same data (`fixed_kart` on `nia_solara`, `fixed_driver` on `indie_pop_kart`, `definitions.paired_kart`; `entries[4]` and `race_entries[4]` list Nia on the Indie Pop Kart instead of the Groove
+Machine). The true low-poly Indie Pop Kart is an open formula-style kart (coral body parts, a petrol tube frame, a bucket seat with side cheeks, an engine with exhaust behind the seat and a wide rear wing); Nia sits
+with her hands on the wheel, and her seated pose, hands, feet and clips are authored against **this kart's** cockpit. The kart ships `steering_wheel` (rim centre 0.742 m
+up and 0.218 m ahead of the origin, tilt -46 degrees) and, new for Nia, a `handbrake_lever` (hinge at -0.375 / 0.18 / -0.06, a pull of 34 degrees from the 22 degree rest) with the new `drive_handbrake` clip;
+its pedals are static parts of the body. It is shown at scale 1.0 (2.86 m long, 1.72 m wide, wheelbase 1.58 m); its anchors are glTF metres (front wheels +-0.68 / 0.79 m, radius 0.24; rear wheels +-0.72 / -0.79 m,
+radius 0.25). Both wheel models are symmetric. See [nia-solara-lowpoly-rebuild.md](nia-solara-lowpoly-rebuild.md).
+
 ### Mixed art direction
 
 The art direction changed on 2026-11-08 to true low-poly ([art-style.md](art-style.md)). Mika Blaze (about 5.5k triangles) and the
 Hard Rock Kart (7.3k body) are the first assets to it, Kira Pulse (7.2k triangles) and the Pulse Kart (2.2k body, 0.5k per wheel) the second pair,
-Tex Rivers (2.9k triangles) and the Backroad Kart (4.6k body, 1.2k per wheel) the third; the other nine drivers (about 41k-47k triangles each) and the other karts (20k+ body)
-keep their earlier denser models. A field of twelve is
+Tex Rivers (2.9k triangles) and the Backroad Kart (4.6k body, 1.2k per wheel) the third, Rhythm Kaur (9.1k triangles, 53 joints) and the Dance Fusion Kart (8.3k body, 1.3k per wheel) the fourth,
+Zoe Volt (5.4k triangles, 48 joints) and the Drum & Bass Kart (6.1k body, 1.7k per wheel) the fifth, Luca Moretti (6.6k triangles, 50 joints) and the Italo Disco Kart (7.8k body, 1.4k per wheel) the sixth, Jax Monroe (6.0k triangles, 50 joints) and the Punk Rock Kart (5.7k body, 1.5k / 1.3k per wheel) the seventh, Nia Solara (8.8k triangles, 34 joints) and the Indie Pop Kart (6.4k body, 0.8k per wheel) the eighth, Leo Cruz (11.1k triangles, 50 joints) and the Latin Pop Kart (5.2k body, 0.8k / 0.5k per wheel) the ninth, Sage Chen (11.1k triangles, 50 joints) and the Lo-fi Kart (3.7k body, 1.2k / 1.1k per wheel) the tenth, Valen Koa (7.8k triangles, 50 joints) and the Percussion Kart (5.7k body, 1.8k / 1.6k per wheel) the eleventh, Imani Reed (10.6k triangles, 50 joints) and the Neo Soul Kart (4.7k body, 0.9k per wheel) the twelfth; all twelve drivers have their own model now, the older karts (20k+ body) stay registered for the garage and the other karts (20k+ body) keep their earlier denser models. A field of twelve is
 therefore stylistically mixed on purpose until the owner orders a rework of a given driver or kart; no roster rebuild is automatic.
 
-### Placeholder figures per slot
+### Former placeholder figures and karts (removed 2026-11-10)
 
-The pool is the five generic figures of the earlier roster plus the `driver_01` figure. Slots 2-6 and 8-12 show the same
-figure they showed before the roster was fixed; slots 1 and 7 swapped (Mika Blaze now shows her own model).
+Until the twelve true low-poly drivers were in, every driver without a model showed one of six generic figures from a pool (`placeholders.driver_assets`): `driver_01`, `jax_riot`, `nova_pulse`,
+`miles_groove`, `ella_rune`, `kira_volt`, and the drivers without their own kart raced on five generic karts: `riff_runner`, `ironclad`, `static_spark`, `groove_machine`, `road_howler`. None of them was an
+official character or kart. With the twelfth pair (Imani Reed and the Neo Soul Kart) every driver has his or her own model and a fixed kart, nobody can drive the old karts any more and **nothing is unlockable**,
+so the figures, the pool and the karts **were removed with their assets**:
 
-| Slot | Figure | Placeholder kart (look and weight only; AI performance is the starter kart's) | AI profile (calibration pass, see below) |
-| ---: | --- | --- | --- |
-| 01 | `mika_blaze` (own) | `hard_rock_kart` (own, fixed pair) | aggressive front-runner |
-| 02 | `jax_riot` | `riff_runner` | technical precision |
-| 03 | `nova_pulse` | `ironclad` | tough defender |
-| 04 | `miles_groove` | `groove_machine` | smooth momentum racer |
-| 05 | `ella_rune` | `riff_runner` | opportunistic strategist |
-| 06 | `kira_volt` | `road_howler` | high-energy attacker |
-| 07 | `driver_01` | `groove_machine` | wild risk-taker |
-| 08 | `jax_riot` | `ironclad` | tactical racecraft specialist |
-| 09 | `nova_pulse` | `riff_runner` | balanced all-rounder |
-| 10 | `miles_groove` | `ironclad` | analytical strategist |
-| 11 | `ella_rune` | `road_howler` | resilient comeback racer |
-| 12 | `kira_volt` | `groove_machine` | pressure-proof closer |
+* the six `driver_assets` entries and the pool, the five `karts` entries and the shared `wheel_factory` of `racers.json`, their meshes and clips under `assets/processed/drivers/` and `assets/processed/karts/`
+  (including the shared `kart-wheel.glb` and `riff-runner-wheel.glb`), the factories under `game/content/drivers/`, `karts/` and `wheels/`, their `assets/presentation.json` entries and their `career-art.json`
+  inputs (86 files, 16.4 MB; the race collections carry 12 factory components less);
+* `definitions.asset_id` fails loudly for a driver without a `driver_asset`, `view.lua` requires every kart to name its own `wheel_factory`, `definitions.performance_kart` is the starter kart's id (all handling
+  factors are 1.00 anyway), and `progression.json` `initial_unlocks.kart` now lists the twelve fixed karts (nothing in the game reads kart unlocks; the list only seeds the profile);
+* the foundation validator demands that every driver has its own `driver_asset`, that no unused driver asset is registered and that no placeholder pool exists; `presentation_assets` demands a wheel factory on
+  every kart.
 
-None of the placeholder figures is an official character, and the `driver_01` figure is deliberately **not assigned** to
-any official driver. Which driver it becomes (if any) is a content decision: set `driver_asset` on that driver.
+Kept as history: the Blender masters (`assets/blender/drivers/*.blend`, `assets/blender/karts/*.blend`), the production notes (`docs/driver-01.md`, `docs/kira-volt-production.md`, ...) and the provenance
+references. **Done afterwards (2026-11-10):** the engine sound profiles of the old karts were removed from `game/content/audio/engines.json` and the remaining shared profile was renamed `standard` (see [audio.md](audio.md)). The two co-op preview sprites (`assets/processed/ui/coop-player-1.png` / `-2.png`, which still showed the retired Jax Riot figure and the removed Riff Runner / Road Howler karts) were re-rendered from the registered meshes of the two co-op starter entries, Mika Blaze on the Hard Rock Kart and Kira Pulse on the Pulse Kart (`assets/processed/ui/coop-previews.json`, editable master `assets/blender/coop-roster-previews.blend`, assembled from the GLBs at the anchors of `racers.json`; they show the seated bind pose, not the `drive_idle` clip). **Also removed:** the orphan Pulsefire GT-1 hero kart and its wheel (`game/content/karts/pulsefire-gt-1.*`, `game/content/wheels/pulsefire-wheel.*`, their two GLBs under `assets/processed/karts/`), which no data referenced; their Blender masters under `assets/blender/karts/` and the golden-sample notes stay as history. **Nothing is open from this clean-up any more.**
+is an orphan factory that no data references (it predates this clean-up).
 
 ## The field (`game/core/racers/roster.lua`, `participants.lua`)
 
@@ -134,7 +226,7 @@ any official driver. Which driver it becomes (if any) is a content decision: set
 3. `participants.entries` then shuffles the AI among the AI slots and the physical grid slots with the race seed, as before.
 
 If the player picks another driver, the field is the other eleven; which AI profile is absent then differs by choice.
-A human keeps the kart chosen in the Garage; every AI driver is shown on its placeholder kart above but **performs like the starter kart**
+A human always gets the fixed kart of the chosen driver (every driver is a fixed pair); every AI driver is shown on its own kart but **performs like the starter kart** (`definitions.performance_kart`, the first starter entry's kart)
 (see [competitive-calibration.md](competitive-calibration.md) section 6), so no kart tier decides the AI field.
 
 ## AI profiles
@@ -168,7 +260,6 @@ stage caption, the co-op lobby cards and the dev review tooling read `display_na
 
 ## Known limits
 
-- Every non-Mika driver shows a placeholder figure and the placeholder kart pairing (see above); a field of twelve therefore
-  repeats figures.
+- All twelve drivers have their own model and kart (fixed pairs); the old placeholder figures are gone, the five old karts remain registered but unused (see above).
 - The Garage driver rows show a neutral line ("Riff Racers roster driver NN.") because no official bio or style exists.
 - `portrait_asset` and `kart_asset` have no art yet; `kart_asset` is wired into the field, `portrait_asset` is reserved.

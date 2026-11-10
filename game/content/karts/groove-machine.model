@@ -1,2 +1,0 @@
-mesh: "/assets/processed/karts/groove-machine.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

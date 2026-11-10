@@ -119,8 +119,9 @@ def validate(root):
         need(d.get('kart_asset') is None or d['kart_asset'] in roster['karts'],'driver '+id+' references an unknown kart asset')
         need(d.get('fixed_kart') is None or d['fixed_kart'] in roster['karts'],'driver '+id+' references an unknown fixed kart')
         need(d.get('portrait_asset') is None or isinstance(d['portrait_asset'],str),'driver '+id+' has an invalid portrait asset')
-    pool=roster.get('placeholders',{}).get('driver_assets',[])
-    need(bool(pool) and all(a in roster['driver_assets'] for a in pool),'invalid placeholder driver pool')
+    need(all(d.get('driver_asset') for d in drivers.values()),'a driver without its own model (the placeholder pool was removed)')
+    need(not roster.get('placeholders'),'the placeholder driver pool was removed')
+    need(set(roster['driver_assets'])=={d['driver_asset'] for d in drivers.values()},'unused or missing driver assets')
     for id,p in data['personalities'].items():
         need(id in drivers,'unknown AI personality driver')
         for key in traits:need(number(p.get(key),-1 if key=='closer' else 0,1),'invalid personality '+key)        # closer: -1 opener .. 0 .. 1 closer

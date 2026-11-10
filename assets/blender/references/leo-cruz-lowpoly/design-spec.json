@@ -1,0 +1,55 @@
+{
+ "driver": "Leo Cruz",
+ "production_id": "09",
+ "roster_id": "leo_cruz",
+ "genre": "Latin Pop / Reggaeton Fusion",
+ "kart_id_planned": "latin_pop_kart",
+ "status": "hero frozen 2026-11-06 (Daniels Wahl per Rueckfrage), Ansichten Runde 1 erzeugt (Seite gespiegelt, Draufsicht 180 Grad gedreht), zur Abnahme, nicht formal freigegeben",
+ "palette": {
+  "cobalt": "#2461B9",
+  "sunset_orange": "#EF743F",
+  "tropical_jade": "#20A88D",
+  "warm_cream": "#F2E8D5",
+  "graphite": "#262D35"
+ },
+ "hero": {
+  "character": {
+   "file": "character/hero.png",
+   "seed": 9002,
+   "candidate": "9002 Disc-Ears",
+   "sha256": "487a60f6e35a8b33b2db3743ff7642d1af49102dde8fee157139c53db8e964c9"
+  },
+  "kart": {
+   "file": "vehicle/hero.png",
+   "seed": 9103,
+   "candidate": "9103 Ring-Bumper",
+   "sha256": "32fac586d5057fed9ffcdeedec84b6adfc798f427c9c9897eab1b41cb36da35d"
+  }
+ },
+ "character_hero_facts": {
+  "_source": "gemessen/gesichtet am eingefrorenen Hero 2026-11-06",
+  "height_in_heads_incl_helmet": "gemessen an der Maske: Helmoberkante bis Hals-Minimum 148 von 960 px = 6,49 (Hero), Front 6,28, Rücken 6,20; Richtwert für Blender ca. 6,3 (kompakter Körper, grosser Kopf); frühere Schätzung 'ca. 6,0' war Augenmass am Kinn",
+  "helmet": "offene Halbschale, Graphit, niedrige runde Kuppel; EINE runde orange Scheibe auf dem Scheitel; schmale Cream-Zierlinie rundum die Gesichtsoeffnung; ZWEI runde Jade-Ohrscheiben (kapselfoermig) decken die Ohren (Kinnriemen-Anker); kein Visier, kein Schirm",
+  "face": "breites offenes Grinsen mit Zaehnen, kraeftige Brauen, markanter gerader Nasenruecken, leichter Kinn-/Wangenbart, warme Karamell-Haut, dunkle Locken an Stirn/Schlaefe unter dem Helmrand",
+  "suit": "Orange (#EF743F) Torso + Aermel, Stehkragen orange; EINE grosse runde Cream-Scheibe mittig auf der Brust (ca. 40 % der Brustbreite); schmale Cobalt-Flankenpaneele unter den Armen; grosse runde graphitfarbene Schulterschalen (nicht schlank); breiter Graphit-Guertel mit eckiger Schnalle; Jade-Manschetten; Cobalt-Hose (beide Beine gleich); Cream-Kniescheiben mit Graphit-Rand und Gurt; hohe Jade-Stiefel mit Riemen/Schnalle am Schaft, Graphit-Sohle und -Absatz; Graphit-Handschuhe (fingerlos gezeichnet, Finger sichtbar)",
+  "pose": "frontale A-Pose, Arme leicht abgespreizt, Haende offen, Fuesse schulterbreit",
+  "symmetry": "Anzug, Helm und Gesicht links/rechts gleich (bewusst symmetrisch)",
+  "back_decision": "Hero zeigt den Ruecken nicht -> eigene Festlegung: EINE grosse runde Cream-Scheibe zwischen den Schulterblaettern (etwas kleiner als die Brustscheibe), damit der Fahrer aus der Verfolgerkamera erkennbar ist; Helm von hinten: Graphit-Kuppel mit orangem Scheitelfleck, beide Jade-Ohrscheiben seitlich, Locken im Nacken"
+ },
+ "kart_hero_facts": {
+  "_source": "gesichtet am eingefrorenen Hero 2026-11-06",
+  "bumper_ring": "dicke runde Jade-Rohr-Stossstange, umlaeuft das ganze Kart auf Radhoehe ausserhalb der Raeder; vorn mit V-Knick in der Mitte, zwei gerade Seitenrohre, gerader Heckbuegel",
+  "nose": "angehobene orange V-Haube (Dreieckskeil) vom Frontblech bis zur Lenksaeule, davor breites niedriges orange Frontblech (V-foermige Unterkante) mit je EINEM runden Cream-Scheibenemblem an den Enden",
+  "side_pods": "zwei niedrige abgerundete Seitenkaesten zwischen den Raedern, im Hero ORANGE mit je einer Cream-Scheibe",
+  "frame": "offener Cobalt-Rohrrahmen mit Quer- und Laengsrohren, Cobalt-Schalensitz (hohe Lehne), grosses Cobalt-Lenkrad auf Chromsaeule mit Gestaenge, Graphit-Boden",
+  "rear": "Graphit-Motorblock mit Kette hinter dem Sitz, zwei kurze Auspuffrohre, KEIN Heckfluegel, gerader Jade-Heckbuegel",
+  "wheels": "vier schwarze Reifen normaler Kartbreite, graue Mehrspeichenfelgen, Cream-Naben",
+  "view": "Dreiviertel von vorn links, leicht erhoeht"
+ },
+ "decisions_beyond_hero": [
+  "Kart-Seitenkaesten: JADE (statt Hero-Orange) mit Cream-Scheibe -> Option, die Daniel mit der Wahl 'KART 9103 Ring-Bumper (Recommended)' bestaetigt hat (Auftrag: schwungvolle jadefarbene Seitenelemente)",
+  "Kart-Nase zweiteilig: orange V-Haube ueber einem Cream-V-Unterblatt (mehrteilige V-Nase laut Auftrag; Vorbild Chevrons aus Kandidat 9104)",
+  "Fahrer-Ruecken: Cream-Scheibe zwischen den Schulterblaettern (siehe back_decision)",
+  "Handschuhe im Blender mit fuenf Fingern (Hero zeichnet fingerlos)"
+ ]
+}

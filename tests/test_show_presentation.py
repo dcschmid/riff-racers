@@ -29,7 +29,7 @@ class ChampionshipShow(unittest.TestCase):
     def test_clips_match_each_original_skeleton_and_raise_hand(self):
         # Rig folders hold the trophy clips; `concept/` holds the cut-out concept art of drivers without a rig and is checked below.
         folders=[f for f in sorted((ROOT/'assets/processed/presentation').iterdir()) if f.is_dir() and (f/'trophy_raise.glb').exists()]
-        self.assertEqual(len(folders),7,'every integrated driver rig keeps its trophy clips')
+        self.assertEqual(len(folders),12,'every integrated driver rig keeps its trophy clips')
         for folder in folders:
             with self.subTest(driver=folder.name):
                 mesh=ROOT/'assets/processed/drivers'/(folder.name+'.glb')
@@ -41,10 +41,10 @@ class ChampionshipShow(unittest.TestCase):
                 self.assertGreater(end[1][3],head[1][3]+.12)
                 for axis in range(3):self.assertAlmostEqual(end[axis][3],world(hold,89,'hand.R')[axis][3],places=4)
     def test_concept_art_cutouts_are_registered_and_transparent(self):
-        # The five drivers without a rig are shown from approved hero art with the backdrop removed (tools/asset_import/concept_cutouts.py).
+        # The fallback cut-outs (no driver is shown from them any more) are kept; they are shown from approved hero art with the backdrop removed (tools/asset_import/concept_cutouts.py).
         from PIL import Image
         m=json.loads((ROOT/'assets/processed/presentation/manifest.json').read_text())['concept_art']
-        for driver in ('luca_moretti','leo_cruz','sage_chen','valen_koa','imani_reed'):
+        for driver in ('imani_reed',):
             for suffix in ('','_head'):
                 path='assets/processed/presentation/concept/'+driver+suffix+'.png'
                 with self.subTest(path=path):

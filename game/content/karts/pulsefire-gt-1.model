@@ -1,2 +1,0 @@
-mesh: "/assets/processed/karts/pulsefire-gt-1.glb"
-materials { name: "Surface" material: "/game/render/hero.material" }

@@ -1,2 +1,0 @@
-mesh: "/assets/processed/drivers/ella-rune.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

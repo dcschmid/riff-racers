@@ -41,7 +41,10 @@ max_count = 256
 max_particle_count = 4096
 
 [model]
-max_count = 304
+max_count = 320
+
+[factory]
+max_count = 256
 
 [engine]
 fixed_update_frequency = 60

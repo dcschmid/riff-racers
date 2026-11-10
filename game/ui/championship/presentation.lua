@@ -9,7 +9,6 @@ local hud=require "game.ui.title.hud"
 local M={white={.96,.97,1},muted={.64,.70,.83},cyan={.15,.88,1},gold={1,.79,.39},ink={.018,.024,.061}}
 M.text=skin.text;M.display=skin.display
 function M.art(self,x,y,w,h,id,alpha)
-    id=id=="jax_monroe_head" and "jax_monroe_live_head" or id=="jax_monroe" and "jax_monroe_live" or id
     local driver=id:match("^(.-)_head$") or id
     if require("game.content.racers").drivers[driver] and not require("game.ui.presentation.catalog")[driver] then
         if require("game.ui.presentation.concept")[driver] then

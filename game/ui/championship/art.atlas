@@ -25,6 +25,4 @@ images { image: "/assets/processed/ui/drivers/zoe_volt_head.png" }
 images { image: "/assets/processed/ui/career-trophy.png" }
 images { image: "/assets/processed/ui/metal-career-banner.png" }
 margin: 2
-images { image: "/assets/processed/presentation/jax_monroe_live.png" }
-images { image: "/assets/processed/presentation/jax_monroe_live_head.png" }
 extrude_borders: 2

@@ -14,10 +14,9 @@ class CareerArt(unittest.TestCase):
         art = json.loads((ROOT / "assets/processed/ui/career-art.json").read_text())
         self.assertEqual(set(art["drivers"]), set(roster["drivers"]))
         self.assertEqual(len(art["drivers"]), 12)
-        pool = roster["placeholders"]["driver_assets"]
         for driver_id, driver in roster["drivers"].items():
             with self.subTest(driver=driver_id):
-                expected = driver.get("driver_asset") or pool[(driver["roster_index"] - 1) % len(pool)]
+                expected = driver["driver_asset"]
                 record = art["drivers"][driver_id]
                 self.assertEqual(record["asset_id"], expected)
                 source = roster["driver_assets"][expected]["model"]

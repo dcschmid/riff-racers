@@ -277,9 +277,9 @@ do
         return rivalry.get(rv,2,1).v,rivalry.get(rv,4,3).v
     end
     local a,b=run({})
-    local c,d=run({humans={{player_slot=1,driver_id="mika_blaze",kart_id="riff_runner"}}})
+    local c,d=run({humans={{player_slot=1,driver_id="mika_blaze",kart_id="hard_rock_kart"}}})
     check(math.abs(a-c)<1e-9 and math.abs(b-d)<1e-9,"the same incident gives the same grudge whether the racer is controlled by a person or the AI")
-    local h=scene("headliner",{humans={{player_slot=1,driver_id="kira_pulse",kart_id="riff_runner"}}});local rv=h.session.rivalry
+    local h=scene("headliner",{humans={{player_slot=1,driver_id="kira_pulse",kart_id="pulse_kart"}}});local rv=h.session.rivalry
     approach(h,3,1,2.4);h.setpos{[1]=2,[3]=3};h.contact(3,1,8,6);h.setpos{[1]=5,[3]=2};h.run(4)
     check(rivalry.get(rv,1,3)~=nil and rivalry.get(rv,1,3).v>=C.levels[1],"a person's racer is blamed and holds grudges under the same rules as any other")
     for _,name in ipairs({"rivalry","revenge"}) do

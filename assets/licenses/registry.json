@@ -817,9 +817,9 @@
       "license": "CC0-1.0",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/coop-previews.json",
-      "sha256": "2748850a21fff2affab5b0e50ea6943e7a29234f212247dcee1288252c63bf68",
+      "sha256": "68d577ebd5187b63ba8fa2e7aadb66dedec059a7031bae3f96db842a23f0436a",
       "output": "assets/processed/ui/coop-player-1.png, assets/processed/ui/coop-player-2.png",
-      "modifications": "Transparent 768x432 renders of the existing fixed co-op roster, captured in the live Blender MCP session. Camera, lighting, assembly offsets and every input/output checksum are recorded in the manifest. Source GLBs, Blender masters and assets/source are unchanged."
+      "modifications": "Transparent 768x432 renders of the two starter roster assemblies of the co-op lobby (Mika Blaze on the Hard Rock Kart, Kira Pulse on the Pulse Kart), assembled from the registered true low-poly GLBs in the live Blender MCP session (editable master assets/blender/coop-roster-previews.blend). Camera, lighting, assembly rule and every input/output checksum are recorded in the manifest; no third-party geometry, assets/source unchanged."
     },
     {
       "id": "iron-chorus-pit-lane-kit",
@@ -923,7 +923,7 @@
       "license": "CC0-1.0",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/career-art.json",
-      "sha256": "de1d28397e2b820b51f31bc05dca8c20cae1bde8f133987e26c71d80eac1dc8a",
+      "sha256": "f4f897324edc07a4bea60a45b6bd41a856900ee31278f9f59fe52c6244735bc6",
       "output": "assets/processed/ui/drivers/*.png; assets/processed/ui/career-trophy.svg; assets/processed/ui/career-trophy.png",
       "modifications": "UI-only renders of the canonical registered meshes through the live Blender MCP in isolated scenes; original scene restored. Manifest records canonical IDs, registered placeholder mappings and all input/output hashes. Original vector trophy. No source model or gameplay changes."
     },
