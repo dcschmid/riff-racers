@@ -1,0 +1,27 @@
+{
+  "label": "resprofile_141_frostfire",
+  "track": "frostfire_run",
+  "runs": [
+    {
+      "t_first_line": 0.18,
+      "t_scripts": 0.62,
+      "t_racing": 7.27,
+      "t_exit": 11.49,
+      "exit_code": 0,
+      "to_scripts_s": 0.44,
+      "to_racing_s": 7.09
+    }
+  ],
+  "resource_profile": true,
+  "median_to_scripts_s": 0.44,
+  "range_to_scripts_s": [
+    0.44,
+    0.44
+  ],
+  "median_to_racing_s": 7.09,
+  "range_to_racing_s": [
+    7.09,
+    7.09
+  ],
+  "resource_profile_lines": 400
+}

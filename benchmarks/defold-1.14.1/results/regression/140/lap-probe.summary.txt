@@ -1,0 +1,4 @@
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+LAP novice       flying  86.29s laps [86.75, 86.38, 86.2] groove 66 hits 0 recov 0 routes  (265.7s wall)
+LAP normal       flying  78.53s laps [79.2, 78.62, 78.43] groove 66 hits 0 recov 0 routes  (242.7s wall)
+LAP expert       flying  69.31s laps [70.32, 69.03, 69.58] groove 100 hits 0 recov 0 routes backstage_cut=2/1 amp_cut=3/0 (215.1s wall)

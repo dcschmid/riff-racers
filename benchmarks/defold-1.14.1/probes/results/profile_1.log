@@ -1,0 +1,49 @@
+INFO:DLIB: Log server started on port 46109
+INFO:ENGINE: Target listening with name: fedora.fritz.box - fe80::314a:a2c3:fa33:edb0 - Linux
+INFO:ENGINE: Engine service started on port 39551
+INFO:ENGINE: OpenAPI: http://localhost:39551/openapi.json
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)
+INFO:ENGINE: Loading data from: archive:/tmp/claude-1000/-home-danielschmid-dev-github-riff-racers/9ce14775-d1d0-4aee-91a1-deb1aadcf147/scratchpad/probe/work/project/build/profile/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Box2D v2.2.1
+INFO:RESOURCE: /shader_-9206323705328570164.spc took 0.068ms (pre: 0.026ms, read: 0.010ms, create: 0.018ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.009ms, result: OK)
+INFO:RESOURCE: /builtins/fonts/debug/always_on_top_font.materialc took 0.109ms (pre: 0.007ms, read: 0.004ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.083ms, result: OK)
+INFO:RESOURCE: /builtins/fonts/debug/always_on_top.glyph_bankc took 0.149ms (pre: 0.120ms, read: 0.017ms, create: 0.001ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.006ms, result: OK)
+INFO:RESOURCE: /builtins/fonts/debug/always_on_top.fontc took 0.835ms (pre: 0.022ms, read: 0.013ms, create: 0.658ms, post: 0.000ms [1 calls], queue: 0.020ms, wait: 0.122ms, result: OK)
+INFO:RESOURCE: /builtins/input/default.gamepadsc took 10.082ms (pre: 0.000ms, read: 0.239ms, create: 9.831ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.006ms, result: OK)
+INFO:RESOURCE: /input/game.input_bindingc took 0.018ms (pre: 0.000ms, read: 0.004ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.004ms, result: OK)
+INFO:RESOURCE: /builtins/render/default.render_scriptc took 0.178ms (pre: 0.000ms, read: 0.096ms, create: 0.073ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.004ms, result: OK)
+INFO:RESOURCE: /builtins/render/default.renderc took 0.214ms (pre: 0.000ms, read: 0.008ms, create: 0.198ms, post: 0.000ms [0 calls], queue: 0.004ms, wait: 0.004ms, result: OK)
+INFO:RESOURCE: /builtins/render/default.display_profilesc took 0.019ms (pre: 0.000ms, read: 0.003ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.004ms, result: OK)
+INFO:RESOURCE: /probe.scriptc took 0.164ms (pre: 0.004ms, read: 0.059ms, create: 0.034ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.061ms, result: OK)
+INFO:RESOURCE: /tone.wavc took 0.036ms (pre: 0.000ms, read: 0.014ms, create: 0.014ms, post: 0.000ms [0 calls], queue: 0.003ms, wait: 0.005ms, result: OK)
+INFO:RESOURCE: /_generated_7465450675a172d8.soundc took 0.229ms (pre: 0.004ms, read: 0.003ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.177ms, wait: 0.042ms, result: OK)
+INFO:RESOURCE: /probe.gui_scriptc took 0.066ms (pre: 0.004ms, read: 0.009ms, create: 0.011ms, post: 0.000ms [0 calls], queue: 0.036ms, wait: 0.006ms, result: OK)
+INFO:RESOURCE: /shader_2713870051161532414.spc took 0.159ms (pre: 0.024ms, read: 0.006ms, create: 0.024ms, post: 0.000ms [0 calls], queue: 0.098ms, wait: 0.007ms, result: OK)
+INFO:RESOURCE: /builtins/materials/gui.materialc took 0.222ms (pre: 0.009ms, read: 0.008ms, create: 0.011ms, post: 0.000ms [0 calls], queue: 0.028ms, wait: 0.166ms, result: OK)
+INFO:RESOURCE: /shader_6592067761991147028.spc took 0.236ms (pre: 0.064ms, read: 0.047ms, create: 0.047ms, post: 0.000ms [0 calls], queue: 0.022ms, wait: 0.056ms, result: OK)
+INFO:RESOURCE: /shader_-6822166513060166957.spc took 0.282ms (pre: 0.046ms, read: 0.104ms, create: 0.057ms, post: 0.000ms [0 calls], queue: 0.016ms, wait: 0.059ms, result: OK)
+INFO:RESOURCE: /builtins/fonts/font-df.materialc took 0.417ms (pre: 0.008ms, read: 0.003ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.094ms, wait: 0.306ms, result: OK)
+INFO:RESOURCE: /builtins/fonts/font-vector.materialc took 0.396ms (pre: 0.010ms, read: 0.002ms, create: 0.005ms, post: 0.000ms [0 calls], queue: 0.078ms, wait: 0.301ms, result: OK)
+INFO:RESOURCE: /_generated_Lato-BlackItalic_d95a156f8d471fc.glyph_bankc took 0.177ms (pre: 0.150ms, read: 0.016ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.006ms, result: OK)
+INFO:RESOURCE: /_generated_Lato-Bold_8a96a5c412af6e86.glyph_bankc took 0.149ms (pre: 0.126ms, read: 0.013ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.005ms, result: OK)
+INFO:RESOURCE: /_generated_Lato-BlackItalic_4c9a1ad3110eb84d.glyph_bankc took 0.244ms (pre: 0.138ms, read: 0.095ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.006ms, result: OK)
+INFO:RESOURCE: /_generated_Lato-Bold_3176cdf887298d13.glyph_bankc took 0.252ms (pre: 0.146ms, read: 0.085ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.012ms, wait: 0.007ms, result: OK)
+INFO:RESOURCE: /probe.guic took 14.502ms (pre: 0.123ms, read: 0.022ms, create: 0.017ms, post: 0.000ms [0 calls], queue: 0.150ms, wait: 14.190ms, result: OK)
+INFO:RESOURCE: /_generated_295f0879a74d9191.goc took 14.544ms (pre: 0.013ms, read: 0.003ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 14.515ms, result: OK)
+INFO:RESOURCE: /probe.collectionc took 14.851ms (pre: 0.014ms, read: 0.003ms, create: 0.275ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 14.552ms, result: OK)
+INFO:RESOURCE: /fonts/sdf56.fontc took 14.531ms (pre: 0.018ms, read: 0.004ms, create: 0.644ms, post: 0.000ms [1 calls], queue: 0.063ms, wait: 13.802ms, result: OK)
+INFO:RESOURCE: /fonts/sdf22.fontc took 14.537ms (pre: 0.022ms, read: 0.004ms, create: 0.291ms, post: 0.000ms [1 calls], queue: 0.052ms, wait: 14.168ms, result: OK)
+INFO:RESOURCE: /fonts/vec56.fontc took 14.533ms (pre: 0.011ms, read: 0.003ms, create: 10.361ms, post: 0.000ms [1 calls], queue: 0.107ms, wait: 4.051ms, result: OK)
+INFO:RESOURCE: /fonts/vec22.fontc took 14.537ms (pre: 0.014ms, read: 0.002ms, create: 2.346ms, post: 0.000ms [1 calls], queue: 0.088ms, wait: 12.087ms, result: OK)
+DEBUG:SCRIPT: PROBE_BOOT {"config_debugger":"0","engine":"1.14.1","phase":"idle","debug":true,"recorder":true}
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: PROBE_IDLE_DONE {}

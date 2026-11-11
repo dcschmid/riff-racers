@@ -1,0 +1,4 @@
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+    if time.monotonic()>deadline:raise RuntimeError('Timeout '+marker+' in '+str(self.log)+'\n'+text[-1800:])
+RuntimeError: Timeout SHELL_STATE PAUSE in /home/danielschmid/dev/github/riff-racers-141/build/evidence/shell/journey.log
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/menu_probe.py', '/home/danielschmid/dev/github/riff-racers-141/build/engines/debug/combined/x86_64-linux/dmengine']' returned non-zero exit status 1.

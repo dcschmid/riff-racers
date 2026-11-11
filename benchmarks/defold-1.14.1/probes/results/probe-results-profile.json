@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "profile_0": {
+      "exit": 0,
+      "matching_lines": [
+        "INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)",
+        "INFO:ENGINE: Loading data from: archive:/tmp/claude-1000/-home-danielschmid-dev-github-riff-racers/9ce14775-d1d0-4aee-91a1-deb1aadcf147/scratchpad/probe/work/project/build/profile/game.dmanifest"
+      ],
+      "total_lines": 19
+    },
+    "profile_1": {
+      "exit": 0,
+      "matching_lines": [
+        "INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)",
+        "INFO:ENGINE: Loading data from: archive:/tmp/claude-1000/-home-danielschmid-dev-github-riff-racers/9ce14775-d1d0-4aee-91a1-deb1aadcf147/scratchpad/probe/work/project/build/profile/game.dmanifest",
+        "INFO:RESOURCE: /builtins/render/default.display_profilesc took 0.019ms (pre: 0.000ms, read: 0.003ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.004ms, result: OK)"
+      ],
+      "total_lines": 49
+    }
+  }
+}

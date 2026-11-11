@@ -1,0 +1,9 @@
+{"action":"smoke","exit":0,"seconds":279}
+{"action":"input-smoke","exit":0,"seconds":24}
+{"action":"lap-probe","exit":0,"seconds":737}
+{"action":"pit-probe","exit":0,"seconds":230}
+{"action":"collision-probe","exit":0,"seconds":863}
+{"action":"cut-probe","exit":1,"seconds":288}
+{"action":"menu-smoke","exit":1,"seconds":122}
+{"action":"menu-gamepad-smoke","exit":0,"seconds":45}
+{"action":"polish-smoke","exit":0,"seconds":27}

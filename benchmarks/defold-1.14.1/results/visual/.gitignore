@@ -1,0 +1,6 @@
+# Full-size screenshots stay local; the diffs, the JSON and a few reference pairs are committed.
+*/baseline.png
+*/baseline_2.png
+*/candidate.png
+!track_iron_chorus/*.png
+!driver_mika_blaze/*.png

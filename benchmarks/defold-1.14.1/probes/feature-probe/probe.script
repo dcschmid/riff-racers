@@ -1,0 +1,94 @@
+-- Feature probe for Defold 1.14.1 (benchmarks/defold-1.14.1/probes). Phase comes from --config=probe.phase=...
+-- Every result is one PROBE_* line in the engine log; driver.py parses them. Nothing here is part of the game.
+local function cfg(key, default) return sys.get_config_string(key, default) end
+local function emit(tag, t) print("PROBE_" .. tag .. " " .. json.encode(t or {})) end
+
+local function phase_audio(self)
+    -- D5: per-voice gain/pan through play_id. Three segments of the same 440 Hz tone (3 s, mono):
+    --   1: voice B alone  (gain 1.00, pan +1 given to sound.play)
+    --   2: voice A alone  (gain 0.25, pan -1 given to sound.play)
+    --   3: A and B together, both started with defaults and then set by play_id
+    -- If play_id addressing works, segment 3 must show A's level on the left and B's level on the right.
+    timer.delay(0.5, false, function()
+        local b = sound.play("#tone", { gain = 1.0, pan = 1.0 })
+        emit("AUDIO", { segment = 1, play_id = b })
+    end)
+    timer.delay(4.5, false, function()
+        local a = sound.play("#tone", { gain = 0.25, pan = -1.0 })
+        emit("AUDIO", { segment = 2, play_id = a })
+    end)
+    timer.delay(8.5, false, function()
+        local a = sound.play("#tone")
+        local b = sound.play("#tone")
+        local ok1, e1 = pcall(sound.set_gain, "#tone", 0.25, { play_id = a })
+        local ok2, e2 = pcall(sound.set_pan, "#tone", -1.0, { play_id = a })
+        local ok3, e3 = pcall(sound.set_gain, "#tone", 1.0, { play_id = b })
+        local ok4, e4 = pcall(sound.set_pan, "#tone", 1.0, { play_id = b })
+        emit("AUDIO", { segment = 3, a = a, b = b, calls_ok = ok1 and ok2 and ok3 and ok4, errors = { e1, e2, e3, e4 } })
+    end)
+    timer.delay(12.8, false, function() emit("AUDIO_DONE"); sys.exit(0) end)
+end
+
+local function phase_recorder(self)
+    -- D8: MP4 recording of the game window (debug engines only).
+    emit("RECORDER_API", { present = recorder ~= nil })
+    if not recorder then
+        timer.delay(0.5, false, function() sys.exit(0) end)
+        return
+    end
+    local path = cfg("probe.record_path", "/tmp/probe.mp4")
+    local ok, err = recorder.start({ path = path, fps = 30, audio = false }, function(_, event, result)
+        local name = (event == recorder.EVENT_STARTED and "started") or (event == recorder.EVENT_STOPPED and "stopped")
+            or (event == recorder.EVENT_ERROR and "error") or tostring(event)
+        emit("RECORDER_EVENT", { event = name, result = result })
+        if event == recorder.EVENT_STARTED then
+            timer.delay(3.0, false, function()
+                local stopped, why = recorder.stop()
+                emit("RECORDER_STOP_CALL", { accepted = stopped, err = why })
+            end)
+        elseif event == recorder.EVENT_STOPPED or event == recorder.EVENT_ERROR then
+            timer.delay(0.3, false, function() sys.exit(event == recorder.EVENT_ERROR and 1 or 0) end)
+        end
+    end)
+    emit("RECORDER_START_CALL", { accepted = ok, err = err })
+    if not ok then timer.delay(0.5, false, function() sys.exit(1) end) end
+end
+
+-- D6 targets: plain function, coroutine body, and a second (gui) script context. The driver finds the lines by marker.
+local function probe_target(n)
+    local doubled = n * 2 -- BREAKPOINT_HERE
+    return doubled
+end
+
+local function coroutine_body()
+    local step = 0
+    while true do
+        step = step + 1
+        local inside = step * 10 -- COROUTINE_BREAKPOINT
+        coroutine.yield(inside)
+    end
+end
+
+function init(self)
+    self.phase = cfg("probe.phase", "idle")
+    self.counter = 0
+    self.co = coroutine.create(coroutine_body)
+    emit("BOOT", { phase = self.phase, engine = sys.get_engine_info().version, debug = sys.get_engine_info().is_debug,
+        recorder = recorder ~= nil, config_debugger = cfg("debugger.enabled", "0") })
+    if self.phase == "audio" then phase_audio(self)
+    elseif self.phase == "recorder" then phase_recorder(self)
+    elseif self.phase == "idle" or self.phase == "debugger" then
+        local hold = tonumber(cfg("probe.hold", "4")) or 4
+        if self.phase == "idle" then timer.delay(hold, false, function() emit("IDLE_DONE"); sys.exit(0) end) end
+    end
+end
+
+function update(self, dt)
+    if self.phase == "debugger" then
+        self.counter = self.counter + 1
+        local value = probe_target(self.counter)
+        coroutine.resume(self.co)
+        if self.counter % 600 == 0 then emit("DEBUGGER_ALIVE", { frame = self.counter, value = value }) end
+        if self.counter > 36000 then sys.exit(0) end
+    end
+end

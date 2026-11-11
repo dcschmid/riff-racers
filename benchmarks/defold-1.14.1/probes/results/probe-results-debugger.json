@@ -1,0 +1,389 @@
+{
+  "debugger_debug": {
+    "port": 56903,
+    "lines": {
+      "probe": 59,
+      "coroutine": 67,
+      "gui": 10
+    },
+    "variant": "debug",
+    "steps": {
+      "initialize": true,
+      "initialized_event": true,
+      "setBreakpoints": {
+        "/probe.script": {
+          "success": true,
+          "message": null,
+          "body": {
+            "breakpoints": [
+              {
+                "id": 2,
+                "verified": false,
+                "line": 59,
+                "message": "Pending an executable Lua line"
+              },
+              {
+                "id": 3,
+                "verified": false,
+                "line": 67,
+                "message": "Pending an executable Lua line"
+              }
+            ]
+          }
+        },
+        "/probe.gui_script": {
+          "success": true,
+          "message": null,
+          "body": {
+            "breakpoints": [
+              {
+                "id": 4,
+                "verified": false,
+                "line": 10,
+                "message": "Pending an executable Lua line"
+              }
+            ]
+          }
+        }
+      },
+      "configurationDone": true
+    },
+    "engine_says_listening": true,
+    "listening_socket": "LISTEN 0      1      127.0.0.1:56903 0.0.0.0:*",
+    "capabilities": {
+      "supportsConfigurationDoneRequest": true,
+      "supportsConditionalBreakpoints": true,
+      "supportsHitConditionalBreakpoints": true,
+      "supportsLogPoints": true,
+      "supportsEvaluateForHovers": true,
+      "supportsSetVariable": true,
+      "supportsExceptionInfoRequest": true,
+      "supportsDelayedStackTraceLoading": true,
+      "supportsSetExpression": true,
+      "supportsCompletionsRequest": true,
+      "completionTriggerCharacters": [
+        ".",
+        ":"
+      ],
+      "supportsBreakpointLocationsRequest": true,
+      "exceptionBreakpointFilters": [
+        {
+          "filter": "uncaught",
+          "label": "Uncaught Lua errors",
+          "default": false
+        }
+      ]
+    },
+    "breakpoint_hits": [
+      {
+        "reason": "breakpoint",
+        "thread": 1,
+        "top_frame": {
+          "name": "probe_target",
+          "line": 59,
+          "source": "probe.script"
+        },
+        "frames": [
+          [
+            "probe_target",
+            59
+          ],
+          [
+            "Lua",
+            89
+          ]
+        ],
+        "variables": {
+          "Locals": [
+            [
+              "n",
+              "1"
+            ]
+          ],
+          "Upvalues": [],
+          "Globals": [
+            [
+              "RenderScriptPredicate",
+              "table: 0x7fdaab35cde0"
+            ],
+            [
+              "table",
+              "table: 0x7fdaab365ab0"
+            ],
+            [
+              "render",
+              "table: 0x7fdaab35d230"
+            ],
+            [
+              "type",
+              "function: 0x7fdaab363f50"
+            ],
+            [
+              "next",
+              "function: 0x7fdaab364030"
+            ],
+            [
+              "pairs",
+              "function: 0x7fdaab3640a0"
+            ],
+            [
+              "ipairs",
+              "function: 0x7fdaab364150"
+            ],
+            [
+              "getmetatable",
+              "function: 0x7fdaab3641c0"
+            ],
+            [
+              "setmetatable",
+              "function: 0x7fdaab364230"
+            ],
+            [
+              "getfenv",
+              "function: 0x7fdaab3642a0"
+            ],
+            [
+              "setfenv",
+              "function: 0x7fdaab364310"
+            ],
+            [
+              "rawget",
+              "function: 0x7fdaab364380"
+            ]
+          ]
+        }
+      },
+      {
+        "reason": "breakpoint",
+        "thread": 5,
+        "top_frame": {
+          "name": "Lua",
+          "line": 67,
+          "source": "probe.script"
+        },
+        "frames": [
+          [
+            "Lua",
+            67
+          ]
+        ],
+        "variables": {
+          "Locals": [
+            [
+              "step",
+              "1"
+            ]
+          ],
+          "Upvalues": [],
+          "Globals": [
+            [
+              "RenderScriptPredicate",
+              "table: 0x7fdaab35cde0"
+            ],
+            [
+              "table",
+              "table: 0x7fdaab365ab0"
+            ],
+            [
+              "render",
+              "table: 0x7fdaab35d230"
+            ],
+            [
+              "type",
+              "function: 0x7fdaab363f50"
+            ],
+            [
+              "next",
+              "function: 0x7fdaab364030"
+            ],
+            [
+              "pairs",
+              "function: 0x7fdaab3640a0"
+            ],
+            [
+              "ipairs",
+              "function: 0x7fdaab364150"
+            ],
+            [
+              "getmetatable",
+              "function: 0x7fdaab3641c0"
+            ],
+            [
+              "setmetatable",
+              "function: 0x7fdaab364230"
+            ],
+            [
+              "getfenv",
+              "function: 0x7fdaab3642a0"
+            ],
+            [
+              "setfenv",
+              "function: 0x7fdaab364310"
+            ],
+            [
+              "rawget",
+              "function: 0x7fdaab364380"
+            ]
+          ]
+        }
+      },
+      {
+        "reason": "breakpoint",
+        "thread": 1,
+        "top_frame": {
+          "name": "Lua",
+          "line": 10,
+          "source": "probe.gui_script"
+        },
+        "frames": [
+          [
+            "Lua",
+            10
+          ]
+        ],
+        "variables": {
+          "Locals": [
+            [
+              "self",
+              "GuiScriptInstance: 0x7fdaab20c690"
+            ],
+            [
+              "dt",
+              "0.00011899999663000926"
+            ]
+          ],
+          "Upvalues": [],
+          "Globals": [
+            [
+              "RenderScriptPredicate",
+              "table: 0x7fdaab35cde0"
+            ],
+            [
+              "table",
+              "table: 0x7fdaab365ab0"
+            ],
+            [
+              "render",
+              "table: 0x7fdaab35d230"
+            ],
+            [
+              "type",
+              "function: 0x7fdaab363f50"
+            ],
+            [
+              "next",
+              "function: 0x7fdaab364030"
+            ],
+            [
+              "pairs",
+              "function: 0x7fdaab3640a0"
+            ],
+            [
+              "ipairs",
+              "function: 0x7fdaab364150"
+            ],
+            [
+              "getmetatable",
+              "function: 0x7fdaab3641c0"
+            ],
+            [
+              "setmetatable",
+              "function: 0x7fdaab364230"
+            ],
+            [
+              "getfenv",
+              "function: 0x7fdaab3642a0"
+            ],
+            [
+              "setfenv",
+              "function: 0x7fdaab364310"
+            ],
+            [
+              "rawget",
+              "function: 0x7fdaab364380"
+            ]
+          ]
+        }
+      },
+      {
+        "reason": "breakpoint",
+        "thread": 1,
+        "top_frame": {
+          "name": "probe_target",
+          "line": 59,
+          "source": "probe.script"
+        },
+        "frames": [
+          [
+            "probe_target",
+            59
+          ],
+          [
+            "Lua",
+            89
+          ]
+        ],
+        "variables": {
+          "Locals": [
+            [
+              "n",
+              "2"
+            ]
+          ],
+          "Upvalues": [],
+          "Globals": [
+            [
+              "RenderScriptPredicate",
+              "table: 0x7fdaab35cde0"
+            ],
+            [
+              "table",
+              "table: 0x7fdaab365ab0"
+            ],
+            [
+              "render",
+              "table: 0x7fdaab35d230"
+            ],
+            [
+              "type",
+              "function: 0x7fdaab363f50"
+            ],
+            [
+              "next",
+              "function: 0x7fdaab364030"
+            ],
+            [
+              "pairs",
+              "function: 0x7fdaab3640a0"
+            ],
+            [
+              "ipairs",
+              "function: 0x7fdaab364150"
+            ],
+            [
+              "getmetatable",
+              "function: 0x7fdaab3641c0"
+            ],
+            [
+              "setmetatable",
+              "function: 0x7fdaab364230"
+            ],
+            [
+              "getfenv",
+              "function: 0x7fdaab3642a0"
+            ],
+            [
+              "setfenv",
+              "function: 0x7fdaab364310"
+            ],
+            [
+              "rawget",
+              "function: 0x7fdaab364380"
+            ]
+          ]
+        }
+      }
+    ],
+    "evaluate": null
+  }
+}

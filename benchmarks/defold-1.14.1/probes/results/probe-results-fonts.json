@@ -1,0 +1,74 @@
+{
+  "fonts": {
+    "compiled_font_resources_bytes": {
+      "_generated_Lato-BlackItalic_4c9a1ad3110eb84d.glyph_bankc": 278083,
+      "_generated_Lato-BlackItalic_d95a156f8d471fc.glyph_bankc": 76617,
+      "_generated_Lato-Bold_3176cdf887298d13.glyph_bankc": 168794,
+      "_generated_Lato-Bold_8a96a5c412af6e86.glyph_bankc": 37600,
+      "fonts/sdf22.fontc": 678,
+      "fonts/sdf56.fontc": 684,
+      "fonts/vec22.fontc": 682,
+      "fonts/vec56.fontc": 689
+    },
+    "runs": {
+      "1280x800": {
+        "memory": {
+          "rss_kb": 121236,
+          "pss_kb": 77583,
+          "drm_vram_kib": 34092,
+          "drm_gtt_kib": 31856
+        },
+        "screenshot": "fonts_1280x800.png",
+        "exit": 0,
+        "sdf": {
+          "ink_pixels": 26740,
+          "mean_luma_on_ink": 199.47,
+          "mean_edge_gradient": 77.05,
+          "edge_pixels": 30484
+        },
+        "vector": {
+          "ink_pixels": 24223,
+          "mean_luma_on_ink": 223.4,
+          "mean_edge_gradient": 99.96,
+          "edge_pixels": 25370
+        }
+      },
+      "1280x720": {
+        "memory": {
+          "rss_kb": 121016,
+          "pss_kb": 75821,
+          "drm_vram_kib": 30584,
+          "drm_gtt_kib": 31856
+        },
+        "screenshot": "fonts_1280x720.png",
+        "exit": 0,
+        "sdf": {
+          "ink_pixels": 23362,
+          "mean_luma_on_ink": 203.53,
+          "mean_edge_gradient": 76.69,
+          "edge_pixels": 25077
+        },
+        "vector": {
+          "ink_pixels": 21313,
+          "mean_luma_on_ink": 226.06,
+          "mean_edge_gradient": 99.9,
+          "edge_pixels": 20667
+        }
+      }
+    },
+    "opengl_rescue_path": {
+      "exit": 0,
+      "screenshot": "fonts_opengl_1280x800.png",
+      "error_lines": [],
+      "adapter_line": "INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_OPENGL'",
+      "vector": {
+        "ink_pixels": 24228,
+        "mean_edge_gradient": 99.93
+      },
+      "sdf": {
+        "ink_pixels": 26739,
+        "mean_edge_gradient": 77.04
+      }
+    }
+  }
+}

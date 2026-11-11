@@ -1,0 +1,6 @@
+name: "probe"
+scale_along_z: 0
+embedded_instances {
+  id: "go"
+  data: "components {\n  id: \"script\"\n  component: \"/probe.script\"\n}\ncomponents {\n  id: \"gui\"\n  component: \"/probe.gui\"\n}\nembedded_components {\n  id: \"tone\"\n  type: \"sound\"\n  data: \"sound: \\\"/tone.wav\\\"\\nlooping: 0\\ngroup: \\\"master\\\"\\ngain: 1.0\\npan: 0.0\\nspeed: 1.0\\n\"\n}\n"
+}

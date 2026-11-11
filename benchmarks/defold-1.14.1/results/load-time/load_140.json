@@ -1,0 +1,44 @@
+{
+  "label": "load_140",
+  "track": "iron_chorus",
+  "runs": [
+    {
+      "t_first_line": 0.16,
+      "t_scripts": 0.54,
+      "t_racing": 8.05,
+      "t_exit": 12.29,
+      "exit_code": 0,
+      "to_scripts_s": 0.38,
+      "to_racing_s": 7.89
+    },
+    {
+      "t_first_line": 0.16,
+      "t_scripts": 0.51,
+      "t_racing": 8.07,
+      "t_exit": 12.29,
+      "exit_code": 0,
+      "to_scripts_s": 0.35,
+      "to_racing_s": 7.91
+    },
+    {
+      "t_first_line": 0.16,
+      "t_scripts": 0.55,
+      "t_racing": 8.05,
+      "t_exit": 12.24,
+      "exit_code": 0,
+      "to_scripts_s": 0.39,
+      "to_racing_s": 7.89
+    }
+  ],
+  "resource_profile": false,
+  "median_to_scripts_s": 0.38,
+  "range_to_scripts_s": [
+    0.35,
+    0.39
+  ],
+  "median_to_racing_s": 7.89,
+  "range_to_racing_s": [
+    7.89,
+    7.91
+  ]
+}

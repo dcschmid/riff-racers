@@ -1,0 +1,22 @@
+[project]
+title = Riff Racers Defold 1.14.1 feature probes
+version = 1.0
+
+[native_extension]
+app_manifest = /desktop.appmanifest
+
+[bootstrap]
+main_collection = /probe.collectionc
+
+[display]
+width = 1280
+height = 800
+high_dpi = 0
+fullscreen = 0
+vsync = 0
+
+[sound]
+max_component_count = 8
+
+[input]
+game_binding = /input/game.input_bindingc

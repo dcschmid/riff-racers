@@ -1,0 +1,14 @@
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+PIT PASS lane       credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=15.98 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=26.0 
+PIT PASS lane_slow  credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=17.05 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=31.5 
+PIT PASS noisy      credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=16.18 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=26.4 
+PIT PASS main       credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.87 end_lane=0 end_road=1 end_held=1 min_speed=19.0 time=16.7 
+PIT PASS late       credited=17-18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.00 end_lane=0 end_road=1 end_held=1 min_speed=25.0 time=16.0 
+PIT PASS reverse    credited=none laps=0 recov=0 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=12.0 time=22.3 
+PIT PASS pocket     credited=none laps=0 recov=1 walls=4 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS garage     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS corner     credited=none laps=0 recov=1 walls=5 maxwall=17.7 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=0.0 time=5.0 
+PIT PASS convoy     credited=17-18-1-2 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=15.98 end_lane=0 end_road=1 end_held=1 min_speed=1.8 time=23.7 arrived=4/4 contacts=0 recov_all=0 in_lane=16.3 
+PIT PASS recover    credited=none laps=0 recov=1 walls=2 maxwall=5.4 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 
+PIT PASS lane_vs_main lane 15.98 s, racing line 7.87 s over gates 18 -> 2: the lane loses 8.11 s (expected 3-14 s)
+PIT PROBE PASS: 11 scenarios

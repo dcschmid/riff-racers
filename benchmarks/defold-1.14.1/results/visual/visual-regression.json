@@ -1,0 +1,260 @@
+{
+  "track_iron_chorus": {
+    "baseline_capture": "ok (10 shots, stable frame seen 3 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 3 times)",
+    "baseline_2_capture": "ok (10 shots, stable frame seen 2 times) (2nd attempt)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0503,
+      "max_diff": 164,
+      "pct_pixels_nonzero": 2.2138,
+      "pct_pixels_over_8": 0.1434,
+      "pct_pixels_over_32": 0.0381
+    },
+    "noise_floor_aa": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0561,
+      "max_diff": 229,
+      "pct_pixels_nonzero": 0.7629,
+      "pct_pixels_over_8": 0.2104,
+      "pct_pixels_over_32": 0.0809
+    }
+  },
+  "track_razorline_riot": {
+    "baseline_capture": "ok (11 shots, stable frame seen 3 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times)",
+    "baseline_2_capture": "ok (10 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.1048,
+      "max_diff": 246,
+      "pct_pixels_nonzero": 2.8307,
+      "pct_pixels_over_8": 0.4565,
+      "pct_pixels_over_32": 0.1141
+    },
+    "noise_floor_aa": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0581,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 0.9417,
+      "pct_pixels_over_8": 0.1837,
+      "pct_pixels_over_32": 0.0794
+    }
+  },
+  "track_cathedral_of_ash": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times)",
+    "baseline_2_capture": "ok (10 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.1238,
+      "max_diff": 252,
+      "pct_pixels_nonzero": 2.9013,
+      "pct_pixels_over_8": 0.362,
+      "pct_pixels_over_32": 0.1347
+    },
+    "noise_floor_aa": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0525,
+      "max_diff": 244,
+      "pct_pixels_nonzero": 0.9891,
+      "pct_pixels_over_8": 0.1794,
+      "pct_pixels_over_32": 0.0623
+    }
+  },
+  "track_machine_reign": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times)",
+    "baseline_2_capture": "ok (10 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 1.8355,
+      "max_diff": 250,
+      "pct_pixels_nonzero": 22.915,
+      "pct_pixels_over_8": 3.6076,
+      "pct_pixels_over_32": 2.0612
+    },
+    "noise_floor_aa": {
+      "size": "1280x720",
+      "mean_abs_diff": 1.9824,
+      "max_diff": 253,
+      "pct_pixels_nonzero": 21.3692,
+      "pct_pixels_over_8": 3.7846,
+      "pct_pixels_over_32": 2.2887
+    }
+  },
+  "track_frostfire_run": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 4 times)",
+    "baseline_2_capture": "ok (10 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 5.0136,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 34.7679,
+      "pct_pixels_over_8": 8.2344,
+      "pct_pixels_over_32": 4.5531
+    },
+    "noise_floor_aa": {
+      "size": "1280x720",
+      "mean_abs_diff": 4.5641,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 39.4298,
+      "pct_pixels_over_8": 10.606,
+      "pct_pixels_over_32": 4.0839
+    }
+  },
+  "driver_mika_blaze": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times) (2nd attempt)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.076,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 2.2215,
+      "pct_pixels_over_8": 0.2069,
+      "pct_pixels_over_32": 0.0794
+    }
+  },
+  "driver_kira_pulse": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times) (2nd attempt)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0809,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 2.4019,
+      "pct_pixels_over_8": 0.2327,
+      "pct_pixels_over_32": 0.0832
+    }
+  },
+  "driver_tex_rivers": {
+    "baseline_capture": "ok (11 shots, stable frame seen 3 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0967,
+      "max_diff": 253,
+      "pct_pixels_nonzero": 2.4393,
+      "pct_pixels_over_8": 0.2974,
+      "pct_pixels_over_32": 0.1062
+    }
+  },
+  "driver_nia_solara": {
+    "baseline_capture": "ok (10 shots, stable frame seen 3 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0913,
+      "max_diff": 254,
+      "pct_pixels_nonzero": 2.2843,
+      "pct_pixels_over_8": 0.2822,
+      "pct_pixels_over_32": 0.1046
+    }
+  },
+  "driver_rhythm_kaur": {
+    "baseline_capture": "ok (10 shots, stable frame seen 3 times) (2nd attempt)",
+    "candidate_capture": "ok (10 shots, stable frame seen 2 times)",
+    "baseline_2_capture": "ok (10 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0919,
+      "max_diff": 234,
+      "pct_pixels_nonzero": 2.2993,
+      "pct_pixels_over_8": 0.2911,
+      "pct_pixels_over_32": 0.1055
+    },
+    "noise_floor_aa": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0779,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 0.8541,
+      "pct_pixels_over_8": 0.2841,
+      "pct_pixels_over_32": 0.1037
+    }
+  },
+  "driver_zoe_volt": {
+    "baseline_capture": "ok (11 shots, stable frame seen 3 times) (2nd attempt)",
+    "candidate_capture": "ok (7 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0895,
+      "max_diff": 255,
+      "pct_pixels_nonzero": 2.2984,
+      "pct_pixels_over_8": 0.2401,
+      "pct_pixels_over_32": 0.0885
+    }
+  },
+  "driver_jax_monroe": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (11 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0889,
+      "max_diff": 220,
+      "pct_pixels_nonzero": 2.3826,
+      "pct_pixels_over_8": 0.2803,
+      "pct_pixels_over_32": 0.0942
+    }
+  },
+  "driver_luca_moretti": {
+    "baseline_capture": "ok (11 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (10 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.1103,
+      "max_diff": 219,
+      "pct_pixels_nonzero": 2.5578,
+      "pct_pixels_over_8": 0.2859,
+      "pct_pixels_over_32": 0.1186
+    }
+  },
+  "driver_leo_cruz": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (11 shots, stable frame seen 4 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0899,
+      "max_diff": 210,
+      "pct_pixels_nonzero": 2.4799,
+      "pct_pixels_over_8": 0.3094,
+      "pct_pixels_over_32": 0.0946
+    }
+  },
+  "driver_sage_chen": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (11 shots, stable frame seen 2 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.1002,
+      "max_diff": 227,
+      "pct_pixels_nonzero": 2.4273,
+      "pct_pixels_over_8": 0.3226,
+      "pct_pixels_over_32": 0.107
+    }
+  },
+  "driver_valen_koa": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times) (2nd attempt)",
+    "candidate_capture": "ok (11 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0824,
+      "max_diff": 168,
+      "pct_pixels_nonzero": 2.4284,
+      "pct_pixels_over_8": 0.2673,
+      "pct_pixels_over_32": 0.0818
+    }
+  },
+  "driver_imani_reed": {
+    "baseline_capture": "ok (10 shots, stable frame seen 2 times)",
+    "candidate_capture": "ok (11 shots, stable frame seen 3 times)",
+    "engine_diff": {
+      "size": "1280x720",
+      "mean_abs_diff": 0.0928,
+      "max_diff": 217,
+      "pct_pixels_nonzero": 2.4757,
+      "pct_pixels_over_8": 0.2926,
+      "pct_pixels_over_32": 0.0879
+    }
+  }
+}

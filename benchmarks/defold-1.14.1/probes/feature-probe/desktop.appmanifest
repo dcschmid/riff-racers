@@ -1,0 +1,29 @@
+# Generated from the graphics choices in Defold 1.13.2's app_manifest.clj.
+# Keep the default OpenGL adapter; add Vulkan on Linux/Windows.
+platforms:
+  x86_64-linux:
+    context:
+      libs: [platform_vulkan, graphics_vulkan, X11-xcb]
+      dynamicLibs: [vulkan]
+      symbols: [GraphicsAdapterVulkan]
+  x86_64-win32:
+    context:
+      excludeLibs: [libplatform]
+      libs: [libplatform_vulkan, libgraphics_vulkan, vulkan-1]
+      symbols: [GraphicsAdapterVulkan]
+  x86_64-osx:
+    context:
+      libs: [graphics, platform, graphics_metal]
+      engineLibs: [platform]
+      symbols: [GraphicsAdapterOpenGL, GraphicsAdapterMetal]
+      frameworks: [OpenGL, Metal, IOSurface, QuartzCore]
+      excludeLibs: [graphics_vulkan, platform_vulkan, MoltenVK]
+      excludeSymbols: [GraphicsAdapterVulkan]
+  arm64-osx:
+    context:
+      libs: [graphics, platform, graphics_metal]
+      engineLibs: [platform]
+      symbols: [GraphicsAdapterOpenGL, GraphicsAdapterMetal]
+      frameworks: [OpenGL, Metal, IOSurface, QuartzCore]
+      excludeLibs: [graphics_vulkan, platform_vulkan, MoltenVK]
+      excludeSymbols: [GraphicsAdapterVulkan]

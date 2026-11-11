@@ -1,0 +1,136 @@
+{
+  "audio_1.14.1": {
+    "label": "141",
+    "engine_exit": 0,
+    "boot": {
+      "config_debugger": "0",
+      "engine": "1.14.1",
+      "phase": "audio",
+      "recorder": true,
+      "debug": true
+    },
+    "calls": [
+      {
+        "segment": 1,
+        "play_id": 0
+      },
+      {
+        "segment": 2,
+        "play_id": 1
+      },
+      {
+        "errors": {},
+        "calls_ok": true,
+        "b": 3,
+        "a": 2,
+        "segment": 3
+      }
+    ],
+    "done": true,
+    "analysis": {
+      "rate": 48000,
+      "channels": 2,
+      "duration_s": 12.82,
+      "segments": [
+        {
+          "start_s": 0.5,
+          "end_s": 3.55,
+          "left_rms": 0.0,
+          "right_rms": 0.35399,
+          "left_db": -161.2,
+          "right_db": -9.02
+        },
+        {
+          "start_s": 4.5,
+          "end_s": 7.55,
+          "left_rms": 0.0885,
+          "right_rms": 0.0,
+          "left_db": -21.06,
+          "right_db": -173.13
+        },
+        {
+          "start_s": 8.5,
+          "end_s": 11.55,
+          "left_rms": 0.0885,
+          "right_rms": 0.35399,
+          "left_db": -21.06,
+          "right_db": -9.02
+        }
+      ]
+    },
+    "checks": {
+      "seg1_right_only": true,
+      "seg2_left_only": true,
+      "seg3_left_matches_voice_a_db_diff": 0.0,
+      "seg3_right_matches_voice_b_db_diff": 0.0,
+      "voices_independent": true
+    }
+  },
+  "audio_1.14.0": {
+    "label": "140",
+    "engine_exit": 0,
+    "boot": {
+      "engine": "1.14.0",
+      "phase": "audio",
+      "debug": true,
+      "recorder": false,
+      "config_debugger": "0"
+    },
+    "calls": [
+      {
+        "play_id": 0,
+        "segment": 1
+      },
+      {
+        "play_id": 1,
+        "segment": 2
+      },
+      {
+        "errors": {},
+        "calls_ok": true,
+        "b": 3,
+        "a": 2,
+        "segment": 3
+      }
+    ],
+    "done": true,
+    "analysis": {
+      "rate": 48000,
+      "channels": 2,
+      "duration_s": 12.82,
+      "segments": [
+        {
+          "start_s": 0.5,
+          "end_s": 3.55,
+          "left_rms": 0.0,
+          "right_rms": 0.35399,
+          "left_db": -161.2,
+          "right_db": -9.02
+        },
+        {
+          "start_s": 4.5,
+          "end_s": 7.5,
+          "left_rms": 0.08848,
+          "right_rms": 0.0,
+          "left_db": -21.06,
+          "right_db": -173.13
+        },
+        {
+          "start_s": 8.5,
+          "end_s": 11.55,
+          "left_rms": 0.0,
+          "right_rms": 0.70794,
+          "left_db": -155.17,
+          "right_db": -3.0
+        }
+      ]
+    },
+    "checks": {
+      "seg1_right_only": true,
+      "seg2_left_only": true,
+      "seg3_left_matches_voice_a_db_diff": -134.11,
+      "seg3_right_matches_voice_b_db_diff": 6.02,
+      "voices_independent": false
+    }
+  }
+}

@@ -1,48 +1,104 @@
 {
-  "collected_at": "2026-11-10T22:20+01:00",
+  "collected_at": "2026-11-11T10:28:51+0100",
   "os": {
+    "distro": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
     "kernel": "7.2.15-200.fc44.x86_64",
-    "distro": "Fedora 44",
-    "session": "GNOME/Wayland (wayland-1)"
+    "session_type": "wayland",
+    "desktop": "KDE",
+    "compositor_processes": "/usr/bin/kwin_wayland_wrapper"
   },
   "cpu": {
-    "model": "AMD Ryzen AI 9 HX 370",
-    "threads": 24,
+    "model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
     "governor": "powersave",
-    "cpu_freq_current_khz": null
+    "energy_performance_preference": "power",
+    "amd_pstate": "active",
+    "boost": "1",
+    "scaling_max_khz": "2000000"
   },
   "igpu": {
-    "name": "AMD Radeon Graphics (RADV STRIX1)",
-    "gl_renderer": "AMD Radeon 890M Graphics (radeonsi, strix1, ACO, DRM 3.64, 7.2.15-200.fc44.x86_64)",
-    "gl_vendor": "AMD",
-    "vulkan_device": "AMD Radeon Graphics (RADV STRIX1) via Vulkan 1.4.354 (vulkaninfo), Mesa 26.2.5",
-    "kernel_driver": "amdgpu DRM 3.64",
-    "shared_system_memory": true
+    "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "driver_info": "Mesa 26.2.5",
+    "vulkan_api": "1.4.354",
+    "dpm_level": "auto",
+    "sclk_levels": "0: 600Mhz \n1: 2379Mhz *\n2: 2900Mhz",
+    "vram_total_bytes": "17179869184",
+    "gtt_total_bytes": "25135370240",
+    "note": "APU: the driver \"VRAM\" is the BIOS carve-out of system DRAM and GTT is mapped system DRAM; neither is dedicated video memory and they are never added to RSS."
   },
   "dgpu": {
-    "present": "NVIDIA RTX 5070 Laptop (nvidia 580.119.02)",
-    "used_by_game": false,
-    "proof": "engine log line 'Vulkan device selected: AMD Radeon Graphics (RADV STRIX1)' in both smoke logs"
+    "nvidia_smi": "NVIDIA GeForce RTX 5070 Laptop GPU, 0 %, 178 MiB, P8, 615.78.08",
+    "note": "engine log line \"Vulkan device selected\" in every run proves which GPU the game used"
   },
   "ram": {
-    "total_kib": 49092524,
-    "game_metric": "VmRSS only (shared-memory iGPU: no trustworthy dedicated VRAM number; never summed)"
+    "mem_total_kib": "49092524",
+    "mem_available_kib": "28623488",
+    "swap_used_kib": "8375180"
   },
   "display": {
-    "monitor": "2560x1600@164.97Hz eDP-1",
-    "benchmark": "1280x720 windowed (display.width/height), vsync off, frame_limit off — harness defaults"
+    "kscreen_doctor": [
+      "Output: 1 eDP-1 20a1444c-67d0-406a-842c-69c64abe3a92",
+      "Modes:  1:2560x1600@165.00*!  2:2560x1600@60.00  3:1920x1200@165.00  4:1920x1080@165.00  5:1600x1200@165.00  6:1680x1050@165.00  7:1280x1024@165.00  8:1440x900@165.00  9:1280x800@165.00  10:1280x720@165.00  11:1024x768@165.00  12:800x600@165.00  13:640x480@165.00  14:1600x1200@59.87  15:1280x1024@59.90  16:1024x768@59.92  17:1920x1200@59.88  18:1280x800@59.81  19:2560x1440@59.96  20:2560x1440@164.90  21:1920x1080@59.96  22:1600x900@59.95  23:1600x900@164.77  24:1368x768@59.88  25:1368x768@164.98  26:1280x720@59.85",
+      "Geometry: 0,0 1707x1067",
+      "Scale: 1.5"
+    ],
+    "note": "desktop scale 1.5 turns a 1280x800 request into 1920x1200 render pixels; benchmarks therefore use a nested Xwayland"
   },
-  "game_backend": "Vulkan",
-  "thermal_at_capture": {
-    "gpu_temp_c": "unavailable",
-    "throttle_events": "n/a"
+  "load_before": {
+    "loadavg": "6.91 6.72 5.06 7/4024 3265714",
+    "top_cpu_processes": [
+      " 200 ps",
+      " 105 Main",
+      " 100 Main",
+      "18.0 kitty",
+      "10.1 python3"
+    ]
   },
   "tools": {
-    "glxinfo": "mesa-utils",
-    "vulkaninfo": "vulkan-tools",
-    "mangohud": "present",
-    "amdgpu_top": "missing (RSS via /proc instead)",
-    "wmctrl": "missing -> session-local /tmp/benchbin/wmctrl shim; window size asserted from RENDER_BENCHMARK payload instead"
+    "amdgpu_top": "missing",
+    "wmctrl": "missing",
+    "mangohud": "/usr/bin/mangohud",
+    "vulkaninfo": "/usr/bin/vulkaninfo",
+    "glxinfo": "/usr/bin/glxinfo",
+    "Xwayland": "/usr/bin/Xwayland",
+    "xvfb-run": "missing",
+    "ffprobe": "/usr/bin/ffprobe",
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "java": "/usr/bin/java"
   },
-  "notes": "Level-1 runs: identical project content/config; engine pin differs only. iGPU metrics: GTT/shared reported separately, never summed with RAM."
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18",
+  "trees": {
+    "baseline": {
+      "root": "/home/danielschmid/dev/github/riff-racers-140",
+      "head": "70ed8cf1988b79e83fe063e42e7cfea1e9971faf",
+      "pin": {
+        "version": "1.14.0",
+        "sha1": "a81dbb0478e8b73931dc2d671563204f6ac0ef82",
+        "bob_sha256": "90da834167c21be956af2be5a2a64b2ee1e16ad980dfa99f35a6b26516958d0f"
+      },
+      "uncommitted_paths": [
+        "M  assets/licenses/defold/sources.json",
+        "M  game/content/credits.lua",
+        "M  game/render/lowpoly.fp",
+        "M  game/render/riff_stylized.fp",
+        "M  tools/defold-version.json"
+      ]
+    },
+    "candidate": {
+      "root": "/home/danielschmid/dev/github/riff-racers-141",
+      "head": "70ed8cf1988b79e83fe063e42e7cfea1e9971faf",
+      "pin": {
+        "version": "1.14.1",
+        "sha1": "ee283d4dad9fa451dd6399d83602e1dc25133681",
+        "bob_sha256": "f47e0d21fee84c3c1f56adfe5feb1c328f83df9e4fe26f2616a5392b9b710b45"
+      },
+      "uncommitted_paths": [
+        "M benchmarks/defold-1.14.1/environment.json",
+        " M benchmarks/defold-1.14.1/run-benchmark.py",
+        " M tools/render_audit/benchmark.py",
+        "?? benchmarks/defold-1.14.1/collect-environment.py",
+        "?? benchmarks/defold-1.14.1/run-series.py"
+      ]
+    }
+  }
 }

@@ -1,0 +1,22 @@
+script: "/probe.gui_script"
+fonts {
+  name: "sdf22"
+  font: "/fonts/sdf22.font"
+}
+fonts {
+  name: "sdf56"
+  font: "/fonts/sdf56.font"
+}
+fonts {
+  name: "vec22"
+  font: "/fonts/vec22.font"
+
+}
+fonts {
+  name: "vec56"
+  font: "/fonts/vec56.font"
+
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
+max_nodes: 128

@@ -1,0 +1,24 @@
+{
+  "recorder_release": {
+    "label": "release",
+    "engine_exit": 0,
+    "api": null,
+    "start_call": null,
+    "events": null,
+    "stop_call": null
+  },
+  "debugger_release": {
+    "port": 55981,
+    "lines": {
+      "probe": 59,
+      "coroutine": 67,
+      "gui": 10
+    },
+    "variant": "release",
+    "steps": {
+      "note": "no DAP listener (expected for the release engine)"
+    },
+    "engine_says_listening": false,
+    "listening_socket": ""
+  }
+}

@@ -1,0 +1,2 @@
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+INPUT PASS: actual keyboard start, acceleration, charged drift/release boost, pause/resume with frozen native scenery, recovery, restart

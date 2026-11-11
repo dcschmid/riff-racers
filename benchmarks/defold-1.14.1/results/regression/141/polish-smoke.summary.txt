@@ -1,0 +1,2 @@
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+POLISH PASS: real Bullet Solo traversal and paid Amplify; evidence in build/evidence

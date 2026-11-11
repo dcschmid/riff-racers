@@ -1,0 +1,3823 @@
+[
+ [
+  ">>",
+  {
+   "seq": 1,
+   "type": "request",
+   "command": "initialize",
+   "arguments": {
+    "clientID": "riff-probe",
+    "adapterID": "defold",
+    "linesStartAt1": true,
+    "columnsStartAt1": true,
+    "pathFormat": "path"
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 1,
+   "type": "response",
+   "request_seq": 1,
+   "command": "initialize",
+   "success": true,
+   "body": {
+    "supportsConfigurationDoneRequest": true,
+    "supportsConditionalBreakpoints": true,
+    "supportsHitConditionalBreakpoints": true,
+    "supportsLogPoints": true,
+    "supportsEvaluateForHovers": true,
+    "supportsSetVariable": true,
+    "supportsExceptionInfoRequest": true,
+    "supportsDelayedStackTraceLoading": true,
+    "supportsSetExpression": true,
+    "supportsCompletionsRequest": true,
+    "completionTriggerCharacters": [
+     ".",
+     ":"
+    ],
+    "supportsBreakpointLocationsRequest": true,
+    "exceptionBreakpointFilters": [
+     {
+      "filter": "uncaught",
+      "label": "Uncaught Lua errors",
+      "default": false
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 2,
+   "type": "request",
+   "command": "attach",
+   "arguments": {}
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 2,
+   "type": "event",
+   "event": "initialized"
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 3,
+   "type": "request",
+   "command": "setBreakpoints",
+   "arguments": {
+    "source": {
+     "path": "/probe.script"
+    },
+    "breakpoints": [
+     {
+      "line": 59
+     },
+     {
+      "line": 67
+     }
+    ]
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 3,
+   "type": "response",
+   "request_seq": 3,
+   "command": "setBreakpoints",
+   "success": true,
+   "body": {
+    "breakpoints": [
+     {
+      "id": 2,
+      "verified": false,
+      "line": 59,
+      "message": "Pending an executable Lua line"
+     },
+     {
+      "id": 3,
+      "verified": false,
+      "line": 67,
+      "message": "Pending an executable Lua line"
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 4,
+   "type": "request",
+   "command": "setBreakpoints",
+   "arguments": {
+    "source": {
+     "path": "/probe.gui_script"
+    },
+    "breakpoints": [
+     {
+      "line": 10
+     }
+    ]
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 4,
+   "type": "response",
+   "request_seq": 4,
+   "command": "setBreakpoints",
+   "success": true,
+   "body": {
+    "breakpoints": [
+     {
+      "id": 4,
+      "verified": false,
+      "line": 10,
+      "message": "Pending an executable Lua line"
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 5,
+   "type": "request",
+   "command": "configurationDone",
+   "arguments": {}
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 5,
+   "type": "response",
+   "request_seq": 5,
+   "command": "configurationDone",
+   "success": true
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 6,
+   "type": "response",
+   "request_seq": 2,
+   "command": "attach",
+   "success": true
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 7,
+   "type": "event",
+   "event": "thread",
+   "body": {
+    "reason": "started",
+    "threadId": 5
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 8,
+   "type": "event",
+   "event": "breakpoint",
+   "body": {
+    "reason": "changed",
+    "breakpoint": {
+     "id": 2,
+     "verified": true,
+     "line": 59
+    }
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 9,
+   "type": "event",
+   "event": "stopped",
+   "body": {
+    "reason": "breakpoint",
+    "threadId": 1,
+    "allThreadsStopped": true,
+    "hitBreakpointIds": [
+     2
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 6,
+   "type": "request",
+   "command": "stackTrace",
+   "arguments": {
+    "threadId": 1,
+    "startFrame": 0,
+    "levels": 8
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 10,
+   "type": "response",
+   "request_seq": 6,
+   "command": "stackTrace",
+   "success": true,
+   "body": {
+    "stackFrames": [
+     {
+      "id": 6,
+      "name": "probe_target",
+      "line": 59,
+      "column": 1,
+      "source": {
+       "path": "probe.script",
+       "name": "probe.script",
+       "sourceReference": 0
+      }
+     },
+     {
+      "id": 7,
+      "name": "Lua",
+      "line": 89,
+      "column": 1,
+      "source": {
+       "path": "probe.script",
+       "name": "probe.script",
+       "sourceReference": 0
+      }
+     }
+    ],
+    "totalFrames": 2
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 7,
+   "type": "request",
+   "command": "scopes",
+   "arguments": {
+    "frameId": 6
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 11,
+   "type": "response",
+   "request_seq": 7,
+   "command": "scopes",
+   "success": true,
+   "body": {
+    "scopes": [
+     {
+      "name": "Locals",
+      "variablesReference": 8,
+      "expensive": false
+     },
+     {
+      "name": "Upvalues",
+      "variablesReference": 9,
+      "expensive": false
+     },
+     {
+      "name": "Globals",
+      "variablesReference": 10,
+      "expensive": true
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 8,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 8
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 12,
+   "type": "response",
+   "request_seq": 8,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "n",
+      "value": "1",
+      "evaluateName": "n",
+      "variablesReference": 0
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 9,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 9
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 13,
+   "type": "response",
+   "request_seq": 9,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": []
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 10,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 10
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 14,
+   "type": "response",
+   "request_seq": 10,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "RenderScriptPredicate",
+      "value": "table: 0x7fdaab35cde0",
+      "evaluateName": "RenderScriptPredicate",
+      "variablesReference": 11
+     },
+     {
+      "name": "table",
+      "value": "table: 0x7fdaab365ab0",
+      "evaluateName": "table",
+      "variablesReference": 12
+     },
+     {
+      "name": "render",
+      "value": "table: 0x7fdaab35d230",
+      "evaluateName": "render",
+      "variablesReference": 13
+     },
+     {
+      "name": "type",
+      "value": "function: 0x7fdaab363f50",
+      "evaluateName": "type",
+      "variablesReference": 0
+     },
+     {
+      "name": "next",
+      "value": "function: 0x7fdaab364030",
+      "evaluateName": "next",
+      "variablesReference": 0
+     },
+     {
+      "name": "pairs",
+      "value": "function: 0x7fdaab3640a0",
+      "evaluateName": "pairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "ipairs",
+      "value": "function: 0x7fdaab364150",
+      "evaluateName": "ipairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "getmetatable",
+      "value": "function: 0x7fdaab3641c0",
+      "evaluateName": "getmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "setmetatable",
+      "value": "function: 0x7fdaab364230",
+      "evaluateName": "setmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "getfenv",
+      "value": "function: 0x7fdaab3642a0",
+      "evaluateName": "getfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "setfenv",
+      "value": "function: 0x7fdaab364310",
+      "evaluateName": "setfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawget",
+      "value": "function: 0x7fdaab364380",
+      "evaluateName": "rawget",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawset",
+      "value": "function: 0x7fdaab3643f0",
+      "evaluateName": "rawset",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawequal",
+      "value": "function: 0x7fdaab364460",
+      "evaluateName": "rawequal",
+      "variablesReference": 0
+     },
+     {
+      "name": "unpack",
+      "value": "function: 0x7fdaab3644d0",
+      "evaluateName": "unpack",
+      "variablesReference": 0
+     },
+     {
+      "name": "select",
+      "value": "function: 0x7fdaab364540",
+      "evaluateName": "select",
+      "variablesReference": 0
+     },
+     {
+      "name": "tonumber",
+      "value": "function: 0x7fdaab3645b0",
+      "evaluateName": "tonumber",
+      "variablesReference": 0
+     },
+     {
+      "name": "tostring",
+      "value": "function: 0x7fdaab364620",
+      "evaluateName": "tostring",
+      "variablesReference": 0
+     },
+     {
+      "name": "error",
+      "value": "function: 0x7fdaab364690",
+      "evaluateName": "error",
+      "variablesReference": 0
+     },
+     {
+      "name": "pcall",
+      "value": "function: 0x7fdaab364700",
+      "evaluateName": "pcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "xpcall",
+      "value": "function: 0x7fdaab364770",
+      "evaluateName": "xpcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadfile",
+      "value": "function: 0x7fdaab3647e0",
+      "evaluateName": "loadfile",
+      "variablesReference": 0
+     },
+     {
+      "name": "load",
+      "value": "function: 0x7fdaab364850",
+      "evaluateName": "load",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadstring",
+      "value": "function: 0x7fdaab3648c0",
+      "evaluateName": "loadstring",
+      "variablesReference": 0
+     },
+     {
+      "name": "dofile",
+      "value": "function: 0x7fdaab364930",
+      "evaluateName": "dofile",
+      "variablesReference": 0
+     },
+     {
+      "name": "gcinfo",
+      "value": "function: 0x7fdaab3649a0",
+      "evaluateName": "gcinfo",
+      "variablesReference": 0
+     },
+     {
+      "name": "collectgarbage",
+      "value": "function: 0x7fdaab364a10",
+      "evaluateName": "collectgarbage",
+      "variablesReference": 0
+     },
+     {
+      "name": "newproxy",
+      "value": "function: 0x7fdaab364a80",
+      "evaluateName": "newproxy",
+      "variablesReference": 0
+     },
+     {
+      "name": "print",
+      "value": "function: 0x7fdaab376150",
+      "evaluateName": "print",
+      "variablesReference": 0
+     },
+     {
+      "name": "_VERSION",
+      "value": "\"Lua 5.1\"",
+      "evaluateName": "_VERSION",
+      "variablesReference": 0
+     },
+     {
+      "name": "coroutine",
+      "value": "table: 0x7fdaab364bc0",
+      "evaluateName": "coroutine",
+      "variablesReference": 14
+     },
+     {
+      "name": "model",
+      "value": "table: 0x7fdaab345a30",
+      "evaluateName": "model",
+      "variablesReference": 15
+     },
+     {
+      "name": "GOScript",
+      "value": "table: 0x7fdaab35f290",
+      "evaluateName": "GOScript",
+      "variablesReference": 16
+     },
+     {
+      "name": "GOScriptInstance",
+      "value": "table: 0x7fdaab35f500",
+      "evaluateName": "GOScriptInstance",
+      "variablesReference": 17
+     },
+     {
+      "name": "go",
+      "value": "table: 0x7fdaab35fc10",
+      "evaluateName": "go",
+      "variablesReference": 18
+     },
+     {
+      "name": "jit",
+      "value": "table: 0x7fdaab36a610",
+      "evaluateName": "jit",
+      "variablesReference": 19
+     },
+     {
+      "name": "module",
+      "value": "function: 0x7fdaab365600",
+      "evaluateName": "module",
+      "variablesReference": 0
+     },
+     {
+      "name": "require",
+      "value": "function: 0x7fdaab365670",
+      "evaluateName": "require",
+      "variablesReference": 0
+     },
+     {
+      "name": "b2body",
+      "value": "table: 0x7fdaab352990",
+      "evaluateName": "b2body",
+      "variablesReference": 20
+     },
+     {
+      "name": "profiler",
+      "value": "table: 0x7fdaab356c10",
+      "evaluateName": "profiler",
+      "variablesReference": 21
+     },
+     {
+      "name": "collectionproxy",
+      "value": "table: 0x7fdaab2079b0",
+      "evaluateName": "collectionproxy",
+      "variablesReference": 22
+     },
+     {
+      "name": "window",
+      "value": "table: 0x7fdaab207860",
+      "evaluateName": "window",
+      "variablesReference": 23
+     },
+     {
+      "name": "buffer",
+      "value": "table: 0x7fdaab203c30",
+      "evaluateName": "buffer",
+      "variablesReference": 24
+     },
+     {
+      "name": "bufferstream",
+      "value": "table: 0x7fdaab203ed0",
+      "evaluateName": "bufferstream",
+      "variablesReference": 25
+     },
+     {
+      "name": "hash",
+      "value": "function: 0x7fdaab36b140",
+      "evaluateName": "hash",
+      "variablesReference": 0
+     },
+     {
+      "name": "io",
+      "value": "table: 0x7fdaab362460",
+      "evaluateName": "io",
+      "variablesReference": 26
+     },
+     {
+      "name": "hash_to_hex",
+      "value": "function: 0x7fdaab36b180",
+      "evaluateName": "hash_to_hex",
+      "variablesReference": 0
+     },
+     {
+      "name": "hashmd5",
+      "value": "function: 0x7fdaab36b1c0",
+      "evaluateName": "hashmd5",
+      "variablesReference": 0
+     },
+     {
+      "name": "url",
+      "value": "table: 0x7fdaab36b260",
+      "evaluateName": "url",
+      "variablesReference": 27
+     },
+     {
+      "name": "msg",
+      "value": "table: 0x7fdaab36b540",
+      "evaluateName": "msg",
+      "variablesReference": 28
+     },
+     {
+      "name": "particlefx",
+      "value": "table: 0x7fdaab343670",
+      "evaluateName": "particlefx",
+      "variablesReference": 29
+     },
+     {
+      "name": "vector",
+      "value": "table: 0x7fdaab36b6b0",
+      "evaluateName": "vector",
+      "variablesReference": 30
+     },
+     {
+      "name": "vector3",
+      "value": "table: 0x7fdaab36b990",
+      "evaluateName": "vector3",
+      "variablesReference": 31
+     },
+     {
+      "name": "vector4",
+      "value": "table: 0x7fdaab36bf40",
+      "evaluateName": "vector4",
+      "variablesReference": 32
+     },
+     {
+      "name": "quat",
+      "value": "table: 0x7fdaab36c5c0",
+      "evaluateName": "quat",
+      "variablesReference": 33
+     },
+     {
+      "name": "matrix4",
+      "value": "table: 0x7fdaab36c790",
+      "evaluateName": "matrix4",
+      "variablesReference": 34
+     },
+     {
+      "name": "vmath",
+      "value": "table: 0x7fdaab36cba0",
+      "evaluateName": "vmath",
+      "variablesReference": 35
+     },
+     {
+      "name": "liveupdate",
+      "value": "table: 0x7fdaab357450",
+      "evaluateName": "liveupdate",
+      "variablesReference": 36
+     },
+     {
+      "name": "sound",
+      "value": "table: 0x7fdaab206650",
+      "evaluateName": "sound",
+      "variablesReference": 37
+     },
+     {
+      "name": "label",
+      "value": "table: 0x7fdaab204830",
+      "evaluateName": "label",
+      "variablesReference": 38
+     },
+     {
+      "name": "physics",
+      "value": "table: 0x7fdaab348ff0",
+      "evaluateName": "physics",
+      "variablesReference": 39
+     },
+     {
+      "name": "bullet3d_shape",
+      "value": "table: 0x7fdaab34eb00",
+      "evaluateName": "bullet3d_shape",
+      "variablesReference": 40
+     },
+     {
+      "name": "os",
+      "value": "table: 0x7fdaab367310",
+      "evaluateName": "os",
+      "variablesReference": 41
+     },
+     {
+      "name": "pprint",
+      "value": "function: 0x7fdaab364ff0",
+      "evaluateName": "pprint",
+      "variablesReference": 0
+     },
+     {
+      "name": "__random_seed",
+      "value": "userdata: 0x5626788da5f0",
+      "evaluateName": "__random_seed",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_context",
+      "value": "userdata: 0x5626783ea9a0",
+      "evaluateName": "__script_context",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_main_thread",
+      "value": "userdata: 0x7fdaab360380",
+      "evaluateName": "__script_main_thread",
+      "variablesReference": 0
+     },
+     {
+      "name": "bullet3d_constraint",
+      "value": "table: 0x7fdaab34f320",
+      "evaluateName": "bullet3d_constraint",
+      "variablesReference": 42
+     },
+     {
+      "name": "timer",
+      "value": "table: 0x7fdaab376340",
+      "evaluateName": "timer",
+      "variablesReference": 43
+     },
+     {
+      "name": "[3700146495]",
+      "value": "GOScriptInstance: 0x7fdaab20c540",
+      "variablesReference": 44
+     },
+     {
+      "name": "RenderScriptConstantBufferArray",
+      "value": "table: 0x7fdaab35d010",
+      "evaluateName": "RenderScriptConstantBufferArray",
+      "variablesReference": 45
+     },
+     {
+      "name": "b2joint",
+      "value": "table: 0x7fdaab3542e0",
+      "evaluateName": "b2joint",
+      "variablesReference": 46
+     },
+     {
+      "name": "[2552646553]",
+      "value": "userdata: 0x562678eeb8c0",
+      "variablesReference": 0
+     },
+     {
+      "name": "camera",
+      "value": "table: 0x7fdaab35e680",
+      "evaluateName": "camera",
+      "variablesReference": 47
+     },
+     {
+      "name": "compute",
+      "value": "table: 0x7fdaab376600",
+      "evaluateName": "compute",
+      "variablesReference": 48
+     },
+     {
+      "name": "crash",
+      "value": "table: 0x7fdaab357a30",
+      "evaluateName": "crash",
+      "variablesReference": 49
+     },
+     {
+      "name": "bullet3d",
+      "value": "table: 0x7fdaab349b60",
+      "evaluateName": "bullet3d",
+      "variablesReference": 50
+     },
+     {
+      "name": "bullet3d_world",
+      "value": "table: 0x7fdaab349f00",
+      "evaluateName": "bullet3d_world",
+      "variablesReference": 51
+     },
+     {
+      "name": "bullet3d_collision_object",
+      "value": "table: 0x7fdaab34ab70",
+      "evaluateName": "bullet3d_collision_object",
+      "variablesReference": 52
+     },
+     {
+      "name": "GuiScript",
+      "value": "table: 0x7fdaab348830",
+      "evaluateName": "GuiScript",
+      "variablesReference": 53
+     },
+     {
+      "name": "graphics",
+      "value": "table: 0x7fdaab374690",
+      "evaluateName": "graphics",
+      "variablesReference": 54
+     },
+     {
+      "name": "__PhysicsContext",
+      "value": "userdata: 0x562678eeb8c0",
+      "evaluateName": "__PhysicsContext",
+      "variablesReference": 0
+     },
+     {
+      "name": "factory",
+      "value": "table: 0x7fdaab205d70",
+      "evaluateName": "factory",
+      "variablesReference": 55
+     },
+     {
+      "name": "RenderScriptConstantBuffer",
+      "value": "table: 0x7fdaab35cc00",
+      "evaluateName": "RenderScriptConstantBuffer",
+      "variablesReference": 56
+     },
+     {
+      "name": "RenderScriptInstance",
+      "value": "table: 0x7fdaab35c740",
+      "evaluateName": "RenderScriptInstance",
+      "variablesReference": 57
+     },
+     {
+      "name": "debugger",
+      "value": "table: 0x7fdaab36ce80",
+      "evaluateName": "debugger",
+      "variablesReference": 58
+     },
+     {
+      "name": "types",
+      "value": "table: 0x7fdaab3456d0",
+      "evaluateName": "types",
+      "variablesReference": 59
+     },
+     {
+      "name": "math",
+      "value": "table: 0x7fdaab368410",
+      "evaluateName": "math",
+      "variablesReference": 60
+     },
+     {
+      "name": "b2d",
+      "value": "table: 0x7fdaab352840",
+      "evaluateName": "b2d",
+      "variablesReference": 61
+     },
+     {
+      "name": "collectionfactory",
+      "value": "table: 0x7fdaab206130",
+      "evaluateName": "collectionfactory",
+      "variablesReference": 62
+     },
+     {
+      "name": "sprite",
+      "value": "table: 0x7fdaab2063c0",
+      "evaluateName": "sprite",
+      "variablesReference": 63
+     },
+     {
+      "name": "sys",
+      "value": "table: 0x7fdaab36ecf0",
+      "evaluateName": "sys",
+      "variablesReference": 64
+     },
+     {
+      "name": "GuiScriptInstance",
+      "value": "table: 0x7fdaab348b10",
+      "evaluateName": "GuiScriptInstance",
+      "variablesReference": 65
+     },
+     {
+      "name": "NodeProxy",
+      "value": "table: 0x7fdaab348c70",
+      "evaluateName": "NodeProxy",
+      "variablesReference": 66
+     },
+     {
+      "name": "gui",
+      "value": "table: 0x7fdaab340120",
+      "evaluateName": "gui",
+      "variablesReference": 67
+     },
+     {
+      "name": "tilemap",
+      "value": "table: 0x7fdaab362380",
+      "evaluateName": "tilemap",
+      "variablesReference": 68
+     },
+     {
+      "name": "font",
+      "value": "table: 0x7fdaab349810",
+      "evaluateName": "font",
+      "variablesReference": 69
+     },
+     {
+      "name": "socket",
+      "value": "table: 0x7fdaab3700d0",
+      "evaluateName": "socket",
+      "variablesReference": 70
+     },
+     {
+      "name": "image",
+      "value": "table: 0x7fdaab36bf90",
+      "evaluateName": "image",
+      "variablesReference": 71
+     },
+     {
+      "name": "[2744634527]",
+      "value": "userdata: 0x5626783ea9a0",
+      "variablesReference": 0
+     },
+     {
+      "name": "recorder",
+      "value": "table: 0x7fdaab3582a0",
+      "evaluateName": "recorder",
+      "variablesReference": 72
+     },
+     {
+      "name": "_G",
+      "value": "table: 0x7fdaab361db0",
+      "evaluateName": "_G",
+      "variablesReference": 73
+     },
+     {
+      "name": "material",
+      "value": "table: 0x7fdaab3439f0",
+      "evaluateName": "material",
+      "variablesReference": 74
+     },
+     {
+      "name": "resource",
+      "value": "table: 0x7fdaab206dd0",
+      "evaluateName": "resource",
+      "variablesReference": 75
+     },
+     {
+      "name": "RenderScript",
+      "value": "table: 0x7fdaab358470",
+      "evaluateName": "RenderScript",
+      "variablesReference": 76
+     },
+     {
+      "name": "assert",
+      "value": "function: 0x7fdaab363d00",
+      "evaluateName": "assert",
+      "variablesReference": 0
+     },
+     {
+      "name": "bit",
+      "value": "table: 0x7fdaab369de0",
+      "evaluateName": "bit",
+      "variablesReference": 77
+     },
+     {
+      "name": "debug",
+      "value": "table: 0x7fdaab369580",
+      "evaluateName": "debug",
+      "variablesReference": 78
+     },
+     {
+      "name": "string",
+      "value": "table: 0x7fdaab3679d0",
+      "evaluateName": "string",
+      "variablesReference": 79
+     },
+     {
+      "name": "package",
+      "value": "table: 0x7fdaab365160",
+      "evaluateName": "package",
+      "variablesReference": 80
+     },
+     {
+      "name": "json",
+      "value": "table: 0x7fdaab36fd00",
+      "evaluateName": "json",
+      "variablesReference": 81
+     },
+     {
+      "name": "zlib",
+      "value": "table: 0x7fdaab36ff30",
+      "evaluateName": "zlib",
+      "variablesReference": 82
+     },
+     {
+      "name": "http",
+      "value": "table: 0x7fdaab3496e0",
+      "evaluateName": "http",
+      "variablesReference": 83
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 11,
+   "type": "request",
+   "command": "continue",
+   "arguments": {
+    "threadId": 1
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 15,
+   "type": "response",
+   "request_seq": 11,
+   "command": "continue",
+   "success": true,
+   "body": {
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 16,
+   "type": "event",
+   "event": "continued",
+   "body": {
+    "threadId": 1,
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 17,
+   "type": "event",
+   "event": "breakpoint",
+   "body": {
+    "reason": "changed",
+    "breakpoint": {
+     "id": 3,
+     "verified": true,
+     "line": 67
+    }
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 18,
+   "type": "event",
+   "event": "stopped",
+   "body": {
+    "reason": "breakpoint",
+    "threadId": 5,
+    "allThreadsStopped": true,
+    "hitBreakpointIds": [
+     3
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 12,
+   "type": "request",
+   "command": "stackTrace",
+   "arguments": {
+    "threadId": 5,
+    "startFrame": 0,
+    "levels": 8
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 19,
+   "type": "response",
+   "request_seq": 12,
+   "command": "stackTrace",
+   "success": true,
+   "body": {
+    "stackFrames": [
+     {
+      "id": 85,
+      "name": "Lua",
+      "line": 67,
+      "column": 1,
+      "source": {
+       "path": "probe.script",
+       "name": "probe.script",
+       "sourceReference": 0
+      }
+     }
+    ],
+    "totalFrames": 1
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 13,
+   "type": "request",
+   "command": "scopes",
+   "arguments": {
+    "frameId": 85
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 20,
+   "type": "response",
+   "request_seq": 13,
+   "command": "scopes",
+   "success": true,
+   "body": {
+    "scopes": [
+     {
+      "name": "Locals",
+      "variablesReference": 86,
+      "expensive": false
+     },
+     {
+      "name": "Upvalues",
+      "variablesReference": 87,
+      "expensive": false
+     },
+     {
+      "name": "Globals",
+      "variablesReference": 88,
+      "expensive": true
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 14,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 86
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 21,
+   "type": "response",
+   "request_seq": 14,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "step",
+      "value": "1",
+      "evaluateName": "step",
+      "variablesReference": 0
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 15,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 87
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 22,
+   "type": "response",
+   "request_seq": 15,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": []
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 16,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 88
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 23,
+   "type": "response",
+   "request_seq": 16,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "RenderScriptPredicate",
+      "value": "table: 0x7fdaab35cde0",
+      "evaluateName": "RenderScriptPredicate",
+      "variablesReference": 89
+     },
+     {
+      "name": "table",
+      "value": "table: 0x7fdaab365ab0",
+      "evaluateName": "table",
+      "variablesReference": 90
+     },
+     {
+      "name": "render",
+      "value": "table: 0x7fdaab35d230",
+      "evaluateName": "render",
+      "variablesReference": 91
+     },
+     {
+      "name": "type",
+      "value": "function: 0x7fdaab363f50",
+      "evaluateName": "type",
+      "variablesReference": 0
+     },
+     {
+      "name": "next",
+      "value": "function: 0x7fdaab364030",
+      "evaluateName": "next",
+      "variablesReference": 0
+     },
+     {
+      "name": "pairs",
+      "value": "function: 0x7fdaab3640a0",
+      "evaluateName": "pairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "ipairs",
+      "value": "function: 0x7fdaab364150",
+      "evaluateName": "ipairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "getmetatable",
+      "value": "function: 0x7fdaab3641c0",
+      "evaluateName": "getmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "setmetatable",
+      "value": "function: 0x7fdaab364230",
+      "evaluateName": "setmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "getfenv",
+      "value": "function: 0x7fdaab3642a0",
+      "evaluateName": "getfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "setfenv",
+      "value": "function: 0x7fdaab364310",
+      "evaluateName": "setfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawget",
+      "value": "function: 0x7fdaab364380",
+      "evaluateName": "rawget",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawset",
+      "value": "function: 0x7fdaab3643f0",
+      "evaluateName": "rawset",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawequal",
+      "value": "function: 0x7fdaab364460",
+      "evaluateName": "rawequal",
+      "variablesReference": 0
+     },
+     {
+      "name": "unpack",
+      "value": "function: 0x7fdaab3644d0",
+      "evaluateName": "unpack",
+      "variablesReference": 0
+     },
+     {
+      "name": "select",
+      "value": "function: 0x7fdaab364540",
+      "evaluateName": "select",
+      "variablesReference": 0
+     },
+     {
+      "name": "tonumber",
+      "value": "function: 0x7fdaab3645b0",
+      "evaluateName": "tonumber",
+      "variablesReference": 0
+     },
+     {
+      "name": "tostring",
+      "value": "function: 0x7fdaab364620",
+      "evaluateName": "tostring",
+      "variablesReference": 0
+     },
+     {
+      "name": "error",
+      "value": "function: 0x7fdaab364690",
+      "evaluateName": "error",
+      "variablesReference": 0
+     },
+     {
+      "name": "pcall",
+      "value": "function: 0x7fdaab364700",
+      "evaluateName": "pcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "xpcall",
+      "value": "function: 0x7fdaab364770",
+      "evaluateName": "xpcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadfile",
+      "value": "function: 0x7fdaab3647e0",
+      "evaluateName": "loadfile",
+      "variablesReference": 0
+     },
+     {
+      "name": "load",
+      "value": "function: 0x7fdaab364850",
+      "evaluateName": "load",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadstring",
+      "value": "function: 0x7fdaab3648c0",
+      "evaluateName": "loadstring",
+      "variablesReference": 0
+     },
+     {
+      "name": "dofile",
+      "value": "function: 0x7fdaab364930",
+      "evaluateName": "dofile",
+      "variablesReference": 0
+     },
+     {
+      "name": "gcinfo",
+      "value": "function: 0x7fdaab3649a0",
+      "evaluateName": "gcinfo",
+      "variablesReference": 0
+     },
+     {
+      "name": "collectgarbage",
+      "value": "function: 0x7fdaab364a10",
+      "evaluateName": "collectgarbage",
+      "variablesReference": 0
+     },
+     {
+      "name": "newproxy",
+      "value": "function: 0x7fdaab364a80",
+      "evaluateName": "newproxy",
+      "variablesReference": 0
+     },
+     {
+      "name": "print",
+      "value": "function: 0x7fdaab376150",
+      "evaluateName": "print",
+      "variablesReference": 0
+     },
+     {
+      "name": "_VERSION",
+      "value": "\"Lua 5.1\"",
+      "evaluateName": "_VERSION",
+      "variablesReference": 0
+     },
+     {
+      "name": "coroutine",
+      "value": "table: 0x7fdaab364bc0",
+      "evaluateName": "coroutine",
+      "variablesReference": 92
+     },
+     {
+      "name": "model",
+      "value": "table: 0x7fdaab345a30",
+      "evaluateName": "model",
+      "variablesReference": 93
+     },
+     {
+      "name": "GOScript",
+      "value": "table: 0x7fdaab35f290",
+      "evaluateName": "GOScript",
+      "variablesReference": 94
+     },
+     {
+      "name": "GOScriptInstance",
+      "value": "table: 0x7fdaab35f500",
+      "evaluateName": "GOScriptInstance",
+      "variablesReference": 95
+     },
+     {
+      "name": "go",
+      "value": "table: 0x7fdaab35fc10",
+      "evaluateName": "go",
+      "variablesReference": 96
+     },
+     {
+      "name": "jit",
+      "value": "table: 0x7fdaab36a610",
+      "evaluateName": "jit",
+      "variablesReference": 97
+     },
+     {
+      "name": "module",
+      "value": "function: 0x7fdaab365600",
+      "evaluateName": "module",
+      "variablesReference": 0
+     },
+     {
+      "name": "require",
+      "value": "function: 0x7fdaab365670",
+      "evaluateName": "require",
+      "variablesReference": 0
+     },
+     {
+      "name": "b2body",
+      "value": "table: 0x7fdaab352990",
+      "evaluateName": "b2body",
+      "variablesReference": 98
+     },
+     {
+      "name": "profiler",
+      "value": "table: 0x7fdaab356c10",
+      "evaluateName": "profiler",
+      "variablesReference": 99
+     },
+     {
+      "name": "collectionproxy",
+      "value": "table: 0x7fdaab2079b0",
+      "evaluateName": "collectionproxy",
+      "variablesReference": 100
+     },
+     {
+      "name": "window",
+      "value": "table: 0x7fdaab207860",
+      "evaluateName": "window",
+      "variablesReference": 101
+     },
+     {
+      "name": "buffer",
+      "value": "table: 0x7fdaab203c30",
+      "evaluateName": "buffer",
+      "variablesReference": 102
+     },
+     {
+      "name": "bufferstream",
+      "value": "table: 0x7fdaab203ed0",
+      "evaluateName": "bufferstream",
+      "variablesReference": 103
+     },
+     {
+      "name": "hash",
+      "value": "function: 0x7fdaab36b140",
+      "evaluateName": "hash",
+      "variablesReference": 0
+     },
+     {
+      "name": "io",
+      "value": "table: 0x7fdaab362460",
+      "evaluateName": "io",
+      "variablesReference": 104
+     },
+     {
+      "name": "hash_to_hex",
+      "value": "function: 0x7fdaab36b180",
+      "evaluateName": "hash_to_hex",
+      "variablesReference": 0
+     },
+     {
+      "name": "hashmd5",
+      "value": "function: 0x7fdaab36b1c0",
+      "evaluateName": "hashmd5",
+      "variablesReference": 0
+     },
+     {
+      "name": "url",
+      "value": "table: 0x7fdaab36b260",
+      "evaluateName": "url",
+      "variablesReference": 105
+     },
+     {
+      "name": "msg",
+      "value": "table: 0x7fdaab36b540",
+      "evaluateName": "msg",
+      "variablesReference": 106
+     },
+     {
+      "name": "particlefx",
+      "value": "table: 0x7fdaab343670",
+      "evaluateName": "particlefx",
+      "variablesReference": 107
+     },
+     {
+      "name": "vector",
+      "value": "table: 0x7fdaab36b6b0",
+      "evaluateName": "vector",
+      "variablesReference": 108
+     },
+     {
+      "name": "vector3",
+      "value": "table: 0x7fdaab36b990",
+      "evaluateName": "vector3",
+      "variablesReference": 109
+     },
+     {
+      "name": "vector4",
+      "value": "table: 0x7fdaab36bf40",
+      "evaluateName": "vector4",
+      "variablesReference": 110
+     },
+     {
+      "name": "quat",
+      "value": "table: 0x7fdaab36c5c0",
+      "evaluateName": "quat",
+      "variablesReference": 111
+     },
+     {
+      "name": "matrix4",
+      "value": "table: 0x7fdaab36c790",
+      "evaluateName": "matrix4",
+      "variablesReference": 112
+     },
+     {
+      "name": "vmath",
+      "value": "table: 0x7fdaab36cba0",
+      "evaluateName": "vmath",
+      "variablesReference": 113
+     },
+     {
+      "name": "liveupdate",
+      "value": "table: 0x7fdaab357450",
+      "evaluateName": "liveupdate",
+      "variablesReference": 114
+     },
+     {
+      "name": "sound",
+      "value": "table: 0x7fdaab206650",
+      "evaluateName": "sound",
+      "variablesReference": 115
+     },
+     {
+      "name": "label",
+      "value": "table: 0x7fdaab204830",
+      "evaluateName": "label",
+      "variablesReference": 116
+     },
+     {
+      "name": "physics",
+      "value": "table: 0x7fdaab348ff0",
+      "evaluateName": "physics",
+      "variablesReference": 117
+     },
+     {
+      "name": "bullet3d_shape",
+      "value": "table: 0x7fdaab34eb00",
+      "evaluateName": "bullet3d_shape",
+      "variablesReference": 118
+     },
+     {
+      "name": "os",
+      "value": "table: 0x7fdaab367310",
+      "evaluateName": "os",
+      "variablesReference": 119
+     },
+     {
+      "name": "pprint",
+      "value": "function: 0x7fdaab364ff0",
+      "evaluateName": "pprint",
+      "variablesReference": 0
+     },
+     {
+      "name": "__random_seed",
+      "value": "userdata: 0x5626788da5f0",
+      "evaluateName": "__random_seed",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_context",
+      "value": "userdata: 0x5626783ea9a0",
+      "evaluateName": "__script_context",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_main_thread",
+      "value": "userdata: 0x7fdaab360380",
+      "evaluateName": "__script_main_thread",
+      "variablesReference": 0
+     },
+     {
+      "name": "bullet3d_constraint",
+      "value": "table: 0x7fdaab34f320",
+      "evaluateName": "bullet3d_constraint",
+      "variablesReference": 120
+     },
+     {
+      "name": "timer",
+      "value": "table: 0x7fdaab376340",
+      "evaluateName": "timer",
+      "variablesReference": 121
+     },
+     {
+      "name": "[3700146495]",
+      "value": "GOScriptInstance: 0x7fdaab20c540",
+      "variablesReference": 122
+     },
+     {
+      "name": "RenderScriptConstantBufferArray",
+      "value": "table: 0x7fdaab35d010",
+      "evaluateName": "RenderScriptConstantBufferArray",
+      "variablesReference": 123
+     },
+     {
+      "name": "b2joint",
+      "value": "table: 0x7fdaab3542e0",
+      "evaluateName": "b2joint",
+      "variablesReference": 124
+     },
+     {
+      "name": "[2552646553]",
+      "value": "userdata: 0x562678eeb8c0",
+      "variablesReference": 0
+     },
+     {
+      "name": "camera",
+      "value": "table: 0x7fdaab35e680",
+      "evaluateName": "camera",
+      "variablesReference": 125
+     },
+     {
+      "name": "compute",
+      "value": "table: 0x7fdaab376600",
+      "evaluateName": "compute",
+      "variablesReference": 126
+     },
+     {
+      "name": "crash",
+      "value": "table: 0x7fdaab357a30",
+      "evaluateName": "crash",
+      "variablesReference": 127
+     },
+     {
+      "name": "bullet3d",
+      "value": "table: 0x7fdaab349b60",
+      "evaluateName": "bullet3d",
+      "variablesReference": 128
+     },
+     {
+      "name": "bullet3d_world",
+      "value": "table: 0x7fdaab349f00",
+      "evaluateName": "bullet3d_world",
+      "variablesReference": 129
+     },
+     {
+      "name": "bullet3d_collision_object",
+      "value": "table: 0x7fdaab34ab70",
+      "evaluateName": "bullet3d_collision_object",
+      "variablesReference": 130
+     },
+     {
+      "name": "GuiScript",
+      "value": "table: 0x7fdaab348830",
+      "evaluateName": "GuiScript",
+      "variablesReference": 131
+     },
+     {
+      "name": "graphics",
+      "value": "table: 0x7fdaab374690",
+      "evaluateName": "graphics",
+      "variablesReference": 132
+     },
+     {
+      "name": "__PhysicsContext",
+      "value": "userdata: 0x562678eeb8c0",
+      "evaluateName": "__PhysicsContext",
+      "variablesReference": 0
+     },
+     {
+      "name": "factory",
+      "value": "table: 0x7fdaab205d70",
+      "evaluateName": "factory",
+      "variablesReference": 133
+     },
+     {
+      "name": "RenderScriptConstantBuffer",
+      "value": "table: 0x7fdaab35cc00",
+      "evaluateName": "RenderScriptConstantBuffer",
+      "variablesReference": 134
+     },
+     {
+      "name": "RenderScriptInstance",
+      "value": "table: 0x7fdaab35c740",
+      "evaluateName": "RenderScriptInstance",
+      "variablesReference": 135
+     },
+     {
+      "name": "debugger",
+      "value": "table: 0x7fdaab36ce80",
+      "evaluateName": "debugger",
+      "variablesReference": 136
+     },
+     {
+      "name": "types",
+      "value": "table: 0x7fdaab3456d0",
+      "evaluateName": "types",
+      "variablesReference": 137
+     },
+     {
+      "name": "math",
+      "value": "table: 0x7fdaab368410",
+      "evaluateName": "math",
+      "variablesReference": 138
+     },
+     {
+      "name": "b2d",
+      "value": "table: 0x7fdaab352840",
+      "evaluateName": "b2d",
+      "variablesReference": 139
+     },
+     {
+      "name": "collectionfactory",
+      "value": "table: 0x7fdaab206130",
+      "evaluateName": "collectionfactory",
+      "variablesReference": 140
+     },
+     {
+      "name": "sprite",
+      "value": "table: 0x7fdaab2063c0",
+      "evaluateName": "sprite",
+      "variablesReference": 141
+     },
+     {
+      "name": "sys",
+      "value": "table: 0x7fdaab36ecf0",
+      "evaluateName": "sys",
+      "variablesReference": 142
+     },
+     {
+      "name": "GuiScriptInstance",
+      "value": "table: 0x7fdaab348b10",
+      "evaluateName": "GuiScriptInstance",
+      "variablesReference": 143
+     },
+     {
+      "name": "NodeProxy",
+      "value": "table: 0x7fdaab348c70",
+      "evaluateName": "NodeProxy",
+      "variablesReference": 144
+     },
+     {
+      "name": "gui",
+      "value": "table: 0x7fdaab340120",
+      "evaluateName": "gui",
+      "variablesReference": 145
+     },
+     {
+      "name": "tilemap",
+      "value": "table: 0x7fdaab362380",
+      "evaluateName": "tilemap",
+      "variablesReference": 146
+     },
+     {
+      "name": "font",
+      "value": "table: 0x7fdaab349810",
+      "evaluateName": "font",
+      "variablesReference": 147
+     },
+     {
+      "name": "socket",
+      "value": "table: 0x7fdaab3700d0",
+      "evaluateName": "socket",
+      "variablesReference": 148
+     },
+     {
+      "name": "image",
+      "value": "table: 0x7fdaab36bf90",
+      "evaluateName": "image",
+      "variablesReference": 149
+     },
+     {
+      "name": "[2744634527]",
+      "value": "userdata: 0x5626783ea9a0",
+      "variablesReference": 0
+     },
+     {
+      "name": "recorder",
+      "value": "table: 0x7fdaab3582a0",
+      "evaluateName": "recorder",
+      "variablesReference": 150
+     },
+     {
+      "name": "_G",
+      "value": "table: 0x7fdaab361db0",
+      "evaluateName": "_G",
+      "variablesReference": 151
+     },
+     {
+      "name": "material",
+      "value": "table: 0x7fdaab3439f0",
+      "evaluateName": "material",
+      "variablesReference": 152
+     },
+     {
+      "name": "resource",
+      "value": "table: 0x7fdaab206dd0",
+      "evaluateName": "resource",
+      "variablesReference": 153
+     },
+     {
+      "name": "RenderScript",
+      "value": "table: 0x7fdaab358470",
+      "evaluateName": "RenderScript",
+      "variablesReference": 154
+     },
+     {
+      "name": "assert",
+      "value": "function: 0x7fdaab363d00",
+      "evaluateName": "assert",
+      "variablesReference": 0
+     },
+     {
+      "name": "bit",
+      "value": "table: 0x7fdaab369de0",
+      "evaluateName": "bit",
+      "variablesReference": 155
+     },
+     {
+      "name": "debug",
+      "value": "table: 0x7fdaab369580",
+      "evaluateName": "debug",
+      "variablesReference": 156
+     },
+     {
+      "name": "string",
+      "value": "table: 0x7fdaab3679d0",
+      "evaluateName": "string",
+      "variablesReference": 157
+     },
+     {
+      "name": "package",
+      "value": "table: 0x7fdaab365160",
+      "evaluateName": "package",
+      "variablesReference": 158
+     },
+     {
+      "name": "json",
+      "value": "table: 0x7fdaab36fd00",
+      "evaluateName": "json",
+      "variablesReference": 159
+     },
+     {
+      "name": "zlib",
+      "value": "table: 0x7fdaab36ff30",
+      "evaluateName": "zlib",
+      "variablesReference": 160
+     },
+     {
+      "name": "http",
+      "value": "table: 0x7fdaab3496e0",
+      "evaluateName": "http",
+      "variablesReference": 161
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 17,
+   "type": "request",
+   "command": "continue",
+   "arguments": {
+    "threadId": 5
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 24,
+   "type": "response",
+   "request_seq": 17,
+   "command": "continue",
+   "success": true,
+   "body": {
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 25,
+   "type": "event",
+   "event": "continued",
+   "body": {
+    "threadId": 5,
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 26,
+   "type": "event",
+   "event": "breakpoint",
+   "body": {
+    "reason": "changed",
+    "breakpoint": {
+     "id": 4,
+     "verified": true,
+     "line": 10
+    }
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 27,
+   "type": "event",
+   "event": "stopped",
+   "body": {
+    "reason": "breakpoint",
+    "threadId": 1,
+    "allThreadsStopped": true,
+    "hitBreakpointIds": [
+     4
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 18,
+   "type": "request",
+   "command": "stackTrace",
+   "arguments": {
+    "threadId": 1,
+    "startFrame": 0,
+    "levels": 8
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 28,
+   "type": "response",
+   "request_seq": 18,
+   "command": "stackTrace",
+   "success": true,
+   "body": {
+    "stackFrames": [
+     {
+      "id": 162,
+      "name": "Lua",
+      "line": 10,
+      "column": 1,
+      "source": {
+       "path": "probe.gui_script",
+       "name": "probe.gui_script",
+       "sourceReference": 0
+      }
+     }
+    ],
+    "totalFrames": 1
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 19,
+   "type": "request",
+   "command": "scopes",
+   "arguments": {
+    "frameId": 162
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 29,
+   "type": "response",
+   "request_seq": 19,
+   "command": "scopes",
+   "success": true,
+   "body": {
+    "scopes": [
+     {
+      "name": "Locals",
+      "variablesReference": 164,
+      "expensive": false
+     },
+     {
+      "name": "Upvalues",
+      "variablesReference": 165,
+      "expensive": false
+     },
+     {
+      "name": "Globals",
+      "variablesReference": 166,
+      "expensive": true
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 20,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 164
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 30,
+   "type": "response",
+   "request_seq": 20,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "self",
+      "value": "GuiScriptInstance: 0x7fdaab20c690",
+      "evaluateName": "self",
+      "variablesReference": 167
+     },
+     {
+      "name": "dt",
+      "value": "0.00011899999663000926",
+      "evaluateName": "dt",
+      "variablesReference": 0
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 21,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 165
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 31,
+   "type": "response",
+   "request_seq": 21,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": []
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 22,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 166
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 32,
+   "type": "response",
+   "request_seq": 22,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "RenderScriptPredicate",
+      "value": "table: 0x7fdaab35cde0",
+      "evaluateName": "RenderScriptPredicate",
+      "variablesReference": 168
+     },
+     {
+      "name": "table",
+      "value": "table: 0x7fdaab365ab0",
+      "evaluateName": "table",
+      "variablesReference": 169
+     },
+     {
+      "name": "render",
+      "value": "table: 0x7fdaab35d230",
+      "evaluateName": "render",
+      "variablesReference": 170
+     },
+     {
+      "name": "type",
+      "value": "function: 0x7fdaab363f50",
+      "evaluateName": "type",
+      "variablesReference": 0
+     },
+     {
+      "name": "next",
+      "value": "function: 0x7fdaab364030",
+      "evaluateName": "next",
+      "variablesReference": 0
+     },
+     {
+      "name": "pairs",
+      "value": "function: 0x7fdaab3640a0",
+      "evaluateName": "pairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "ipairs",
+      "value": "function: 0x7fdaab364150",
+      "evaluateName": "ipairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "getmetatable",
+      "value": "function: 0x7fdaab3641c0",
+      "evaluateName": "getmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "setmetatable",
+      "value": "function: 0x7fdaab364230",
+      "evaluateName": "setmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "getfenv",
+      "value": "function: 0x7fdaab3642a0",
+      "evaluateName": "getfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "setfenv",
+      "value": "function: 0x7fdaab364310",
+      "evaluateName": "setfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawget",
+      "value": "function: 0x7fdaab364380",
+      "evaluateName": "rawget",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawset",
+      "value": "function: 0x7fdaab3643f0",
+      "evaluateName": "rawset",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawequal",
+      "value": "function: 0x7fdaab364460",
+      "evaluateName": "rawequal",
+      "variablesReference": 0
+     },
+     {
+      "name": "unpack",
+      "value": "function: 0x7fdaab3644d0",
+      "evaluateName": "unpack",
+      "variablesReference": 0
+     },
+     {
+      "name": "select",
+      "value": "function: 0x7fdaab364540",
+      "evaluateName": "select",
+      "variablesReference": 0
+     },
+     {
+      "name": "tonumber",
+      "value": "function: 0x7fdaab3645b0",
+      "evaluateName": "tonumber",
+      "variablesReference": 0
+     },
+     {
+      "name": "tostring",
+      "value": "function: 0x7fdaab364620",
+      "evaluateName": "tostring",
+      "variablesReference": 0
+     },
+     {
+      "name": "error",
+      "value": "function: 0x7fdaab364690",
+      "evaluateName": "error",
+      "variablesReference": 0
+     },
+     {
+      "name": "pcall",
+      "value": "function: 0x7fdaab364700",
+      "evaluateName": "pcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "xpcall",
+      "value": "function: 0x7fdaab364770",
+      "evaluateName": "xpcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadfile",
+      "value": "function: 0x7fdaab3647e0",
+      "evaluateName": "loadfile",
+      "variablesReference": 0
+     },
+     {
+      "name": "load",
+      "value": "function: 0x7fdaab364850",
+      "evaluateName": "load",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadstring",
+      "value": "function: 0x7fdaab3648c0",
+      "evaluateName": "loadstring",
+      "variablesReference": 0
+     },
+     {
+      "name": "dofile",
+      "value": "function: 0x7fdaab364930",
+      "evaluateName": "dofile",
+      "variablesReference": 0
+     },
+     {
+      "name": "gcinfo",
+      "value": "function: 0x7fdaab3649a0",
+      "evaluateName": "gcinfo",
+      "variablesReference": 0
+     },
+     {
+      "name": "collectgarbage",
+      "value": "function: 0x7fdaab364a10",
+      "evaluateName": "collectgarbage",
+      "variablesReference": 0
+     },
+     {
+      "name": "newproxy",
+      "value": "function: 0x7fdaab364a80",
+      "evaluateName": "newproxy",
+      "variablesReference": 0
+     },
+     {
+      "name": "print",
+      "value": "function: 0x7fdaab376150",
+      "evaluateName": "print",
+      "variablesReference": 0
+     },
+     {
+      "name": "_VERSION",
+      "value": "\"Lua 5.1\"",
+      "evaluateName": "_VERSION",
+      "variablesReference": 0
+     },
+     {
+      "name": "coroutine",
+      "value": "table: 0x7fdaab364bc0",
+      "evaluateName": "coroutine",
+      "variablesReference": 171
+     },
+     {
+      "name": "model",
+      "value": "table: 0x7fdaab345a30",
+      "evaluateName": "model",
+      "variablesReference": 172
+     },
+     {
+      "name": "GOScript",
+      "value": "table: 0x7fdaab35f290",
+      "evaluateName": "GOScript",
+      "variablesReference": 173
+     },
+     {
+      "name": "GOScriptInstance",
+      "value": "table: 0x7fdaab35f500",
+      "evaluateName": "GOScriptInstance",
+      "variablesReference": 174
+     },
+     {
+      "name": "go",
+      "value": "table: 0x7fdaab35fc10",
+      "evaluateName": "go",
+      "variablesReference": 175
+     },
+     {
+      "name": "jit",
+      "value": "table: 0x7fdaab36a610",
+      "evaluateName": "jit",
+      "variablesReference": 176
+     },
+     {
+      "name": "module",
+      "value": "function: 0x7fdaab365600",
+      "evaluateName": "module",
+      "variablesReference": 0
+     },
+     {
+      "name": "require",
+      "value": "function: 0x7fdaab365670",
+      "evaluateName": "require",
+      "variablesReference": 0
+     },
+     {
+      "name": "b2body",
+      "value": "table: 0x7fdaab352990",
+      "evaluateName": "b2body",
+      "variablesReference": 177
+     },
+     {
+      "name": "profiler",
+      "value": "table: 0x7fdaab356c10",
+      "evaluateName": "profiler",
+      "variablesReference": 178
+     },
+     {
+      "name": "collectionproxy",
+      "value": "table: 0x7fdaab2079b0",
+      "evaluateName": "collectionproxy",
+      "variablesReference": 179
+     },
+     {
+      "name": "window",
+      "value": "table: 0x7fdaab207860",
+      "evaluateName": "window",
+      "variablesReference": 180
+     },
+     {
+      "name": "buffer",
+      "value": "table: 0x7fdaab203c30",
+      "evaluateName": "buffer",
+      "variablesReference": 181
+     },
+     {
+      "name": "bufferstream",
+      "value": "table: 0x7fdaab203ed0",
+      "evaluateName": "bufferstream",
+      "variablesReference": 182
+     },
+     {
+      "name": "hash",
+      "value": "function: 0x7fdaab36b140",
+      "evaluateName": "hash",
+      "variablesReference": 0
+     },
+     {
+      "name": "io",
+      "value": "table: 0x7fdaab362460",
+      "evaluateName": "io",
+      "variablesReference": 183
+     },
+     {
+      "name": "hash_to_hex",
+      "value": "function: 0x7fdaab36b180",
+      "evaluateName": "hash_to_hex",
+      "variablesReference": 0
+     },
+     {
+      "name": "hashmd5",
+      "value": "function: 0x7fdaab36b1c0",
+      "evaluateName": "hashmd5",
+      "variablesReference": 0
+     },
+     {
+      "name": "url",
+      "value": "table: 0x7fdaab36b260",
+      "evaluateName": "url",
+      "variablesReference": 184
+     },
+     {
+      "name": "msg",
+      "value": "table: 0x7fdaab36b540",
+      "evaluateName": "msg",
+      "variablesReference": 185
+     },
+     {
+      "name": "particlefx",
+      "value": "table: 0x7fdaab343670",
+      "evaluateName": "particlefx",
+      "variablesReference": 186
+     },
+     {
+      "name": "vector",
+      "value": "table: 0x7fdaab36b6b0",
+      "evaluateName": "vector",
+      "variablesReference": 187
+     },
+     {
+      "name": "vector3",
+      "value": "table: 0x7fdaab36b990",
+      "evaluateName": "vector3",
+      "variablesReference": 188
+     },
+     {
+      "name": "vector4",
+      "value": "table: 0x7fdaab36bf40",
+      "evaluateName": "vector4",
+      "variablesReference": 189
+     },
+     {
+      "name": "quat",
+      "value": "table: 0x7fdaab36c5c0",
+      "evaluateName": "quat",
+      "variablesReference": 190
+     },
+     {
+      "name": "matrix4",
+      "value": "table: 0x7fdaab36c790",
+      "evaluateName": "matrix4",
+      "variablesReference": 191
+     },
+     {
+      "name": "vmath",
+      "value": "table: 0x7fdaab36cba0",
+      "evaluateName": "vmath",
+      "variablesReference": 192
+     },
+     {
+      "name": "liveupdate",
+      "value": "table: 0x7fdaab357450",
+      "evaluateName": "liveupdate",
+      "variablesReference": 193
+     },
+     {
+      "name": "sound",
+      "value": "table: 0x7fdaab206650",
+      "evaluateName": "sound",
+      "variablesReference": 194
+     },
+     {
+      "name": "label",
+      "value": "table: 0x7fdaab204830",
+      "evaluateName": "label",
+      "variablesReference": 195
+     },
+     {
+      "name": "physics",
+      "value": "table: 0x7fdaab348ff0",
+      "evaluateName": "physics",
+      "variablesReference": 196
+     },
+     {
+      "name": "bullet3d_shape",
+      "value": "table: 0x7fdaab34eb00",
+      "evaluateName": "bullet3d_shape",
+      "variablesReference": 197
+     },
+     {
+      "name": "os",
+      "value": "table: 0x7fdaab367310",
+      "evaluateName": "os",
+      "variablesReference": 198
+     },
+     {
+      "name": "pprint",
+      "value": "function: 0x7fdaab364ff0",
+      "evaluateName": "pprint",
+      "variablesReference": 0
+     },
+     {
+      "name": "__random_seed",
+      "value": "userdata: 0x5626788da5f0",
+      "evaluateName": "__random_seed",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_context",
+      "value": "userdata: 0x5626783ea9a0",
+      "evaluateName": "__script_context",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_main_thread",
+      "value": "userdata: 0x7fdaab360380",
+      "evaluateName": "__script_main_thread",
+      "variablesReference": 0
+     },
+     {
+      "name": "bullet3d_constraint",
+      "value": "table: 0x7fdaab34f320",
+      "evaluateName": "bullet3d_constraint",
+      "variablesReference": 199
+     },
+     {
+      "name": "timer",
+      "value": "table: 0x7fdaab376340",
+      "evaluateName": "timer",
+      "variablesReference": 200
+     },
+     {
+      "name": "[3700146495]",
+      "value": "GuiScriptInstance: 0x7fdaab20c690",
+      "variablesReference": 167
+     },
+     {
+      "name": "RenderScriptConstantBufferArray",
+      "value": "table: 0x7fdaab35d010",
+      "evaluateName": "RenderScriptConstantBufferArray",
+      "variablesReference": 201
+     },
+     {
+      "name": "b2joint",
+      "value": "table: 0x7fdaab3542e0",
+      "evaluateName": "b2joint",
+      "variablesReference": 202
+     },
+     {
+      "name": "[2552646553]",
+      "value": "userdata: 0x562678eeb8c0",
+      "variablesReference": 0
+     },
+     {
+      "name": "camera",
+      "value": "table: 0x7fdaab35e680",
+      "evaluateName": "camera",
+      "variablesReference": 203
+     },
+     {
+      "name": "compute",
+      "value": "table: 0x7fdaab376600",
+      "evaluateName": "compute",
+      "variablesReference": 204
+     },
+     {
+      "name": "crash",
+      "value": "table: 0x7fdaab357a30",
+      "evaluateName": "crash",
+      "variablesReference": 205
+     },
+     {
+      "name": "bullet3d",
+      "value": "table: 0x7fdaab349b60",
+      "evaluateName": "bullet3d",
+      "variablesReference": 206
+     },
+     {
+      "name": "bullet3d_world",
+      "value": "table: 0x7fdaab349f00",
+      "evaluateName": "bullet3d_world",
+      "variablesReference": 207
+     },
+     {
+      "name": "bullet3d_collision_object",
+      "value": "table: 0x7fdaab34ab70",
+      "evaluateName": "bullet3d_collision_object",
+      "variablesReference": 208
+     },
+     {
+      "name": "GuiScript",
+      "value": "table: 0x7fdaab348830",
+      "evaluateName": "GuiScript",
+      "variablesReference": 209
+     },
+     {
+      "name": "graphics",
+      "value": "table: 0x7fdaab374690",
+      "evaluateName": "graphics",
+      "variablesReference": 210
+     },
+     {
+      "name": "__PhysicsContext",
+      "value": "userdata: 0x562678eeb8c0",
+      "evaluateName": "__PhysicsContext",
+      "variablesReference": 0
+     },
+     {
+      "name": "factory",
+      "value": "table: 0x7fdaab205d70",
+      "evaluateName": "factory",
+      "variablesReference": 211
+     },
+     {
+      "name": "RenderScriptConstantBuffer",
+      "value": "table: 0x7fdaab35cc00",
+      "evaluateName": "RenderScriptConstantBuffer",
+      "variablesReference": 212
+     },
+     {
+      "name": "RenderScriptInstance",
+      "value": "table: 0x7fdaab35c740",
+      "evaluateName": "RenderScriptInstance",
+      "variablesReference": 213
+     },
+     {
+      "name": "debugger",
+      "value": "table: 0x7fdaab36ce80",
+      "evaluateName": "debugger",
+      "variablesReference": 214
+     },
+     {
+      "name": "types",
+      "value": "table: 0x7fdaab3456d0",
+      "evaluateName": "types",
+      "variablesReference": 215
+     },
+     {
+      "name": "math",
+      "value": "table: 0x7fdaab368410",
+      "evaluateName": "math",
+      "variablesReference": 216
+     },
+     {
+      "name": "b2d",
+      "value": "table: 0x7fdaab352840",
+      "evaluateName": "b2d",
+      "variablesReference": 217
+     },
+     {
+      "name": "collectionfactory",
+      "value": "table: 0x7fdaab206130",
+      "evaluateName": "collectionfactory",
+      "variablesReference": 218
+     },
+     {
+      "name": "sprite",
+      "value": "table: 0x7fdaab2063c0",
+      "evaluateName": "sprite",
+      "variablesReference": 219
+     },
+     {
+      "name": "sys",
+      "value": "table: 0x7fdaab36ecf0",
+      "evaluateName": "sys",
+      "variablesReference": 220
+     },
+     {
+      "name": "GuiScriptInstance",
+      "value": "table: 0x7fdaab348b10",
+      "evaluateName": "GuiScriptInstance",
+      "variablesReference": 221
+     },
+     {
+      "name": "NodeProxy",
+      "value": "table: 0x7fdaab348c70",
+      "evaluateName": "NodeProxy",
+      "variablesReference": 222
+     },
+     {
+      "name": "gui",
+      "value": "table: 0x7fdaab340120",
+      "evaluateName": "gui",
+      "variablesReference": 223
+     },
+     {
+      "name": "tilemap",
+      "value": "table: 0x7fdaab362380",
+      "evaluateName": "tilemap",
+      "variablesReference": 224
+     },
+     {
+      "name": "font",
+      "value": "table: 0x7fdaab349810",
+      "evaluateName": "font",
+      "variablesReference": 225
+     },
+     {
+      "name": "socket",
+      "value": "table: 0x7fdaab3700d0",
+      "evaluateName": "socket",
+      "variablesReference": 226
+     },
+     {
+      "name": "image",
+      "value": "table: 0x7fdaab36bf90",
+      "evaluateName": "image",
+      "variablesReference": 227
+     },
+     {
+      "name": "[2744634527]",
+      "value": "userdata: 0x5626783ea9a0",
+      "variablesReference": 0
+     },
+     {
+      "name": "recorder",
+      "value": "table: 0x7fdaab3582a0",
+      "evaluateName": "recorder",
+      "variablesReference": 228
+     },
+     {
+      "name": "_G",
+      "value": "table: 0x7fdaab361db0",
+      "evaluateName": "_G",
+      "variablesReference": 229
+     },
+     {
+      "name": "material",
+      "value": "table: 0x7fdaab3439f0",
+      "evaluateName": "material",
+      "variablesReference": 230
+     },
+     {
+      "name": "resource",
+      "value": "table: 0x7fdaab206dd0",
+      "evaluateName": "resource",
+      "variablesReference": 231
+     },
+     {
+      "name": "RenderScript",
+      "value": "table: 0x7fdaab358470",
+      "evaluateName": "RenderScript",
+      "variablesReference": 232
+     },
+     {
+      "name": "assert",
+      "value": "function: 0x7fdaab363d00",
+      "evaluateName": "assert",
+      "variablesReference": 0
+     },
+     {
+      "name": "bit",
+      "value": "table: 0x7fdaab369de0",
+      "evaluateName": "bit",
+      "variablesReference": 233
+     },
+     {
+      "name": "debug",
+      "value": "table: 0x7fdaab369580",
+      "evaluateName": "debug",
+      "variablesReference": 234
+     },
+     {
+      "name": "string",
+      "value": "table: 0x7fdaab3679d0",
+      "evaluateName": "string",
+      "variablesReference": 235
+     },
+     {
+      "name": "package",
+      "value": "table: 0x7fdaab365160",
+      "evaluateName": "package",
+      "variablesReference": 236
+     },
+     {
+      "name": "json",
+      "value": "table: 0x7fdaab36fd00",
+      "evaluateName": "json",
+      "variablesReference": 237
+     },
+     {
+      "name": "zlib",
+      "value": "table: 0x7fdaab36ff30",
+      "evaluateName": "zlib",
+      "variablesReference": 238
+     },
+     {
+      "name": "http",
+      "value": "table: 0x7fdaab3496e0",
+      "evaluateName": "http",
+      "variablesReference": 239
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 23,
+   "type": "request",
+   "command": "continue",
+   "arguments": {
+    "threadId": 1
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 33,
+   "type": "response",
+   "request_seq": 23,
+   "command": "continue",
+   "success": true,
+   "body": {
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 34,
+   "type": "event",
+   "event": "continued",
+   "body": {
+    "threadId": 1,
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 35,
+   "type": "event",
+   "event": "stopped",
+   "body": {
+    "reason": "breakpoint",
+    "threadId": 1,
+    "allThreadsStopped": true,
+    "hitBreakpointIds": [
+     2
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 24,
+   "type": "request",
+   "command": "stackTrace",
+   "arguments": {
+    "threadId": 1,
+    "startFrame": 0,
+    "levels": 8
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 36,
+   "type": "response",
+   "request_seq": 24,
+   "command": "stackTrace",
+   "success": true,
+   "body": {
+    "stackFrames": [
+     {
+      "id": 240,
+      "name": "probe_target",
+      "line": 59,
+      "column": 1,
+      "source": {
+       "path": "probe.script",
+       "name": "probe.script",
+       "sourceReference": 0
+      }
+     },
+     {
+      "id": 241,
+      "name": "Lua",
+      "line": 89,
+      "column": 1,
+      "source": {
+       "path": "probe.script",
+       "name": "probe.script",
+       "sourceReference": 0
+      }
+     }
+    ],
+    "totalFrames": 2
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 25,
+   "type": "request",
+   "command": "scopes",
+   "arguments": {
+    "frameId": 240
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 37,
+   "type": "response",
+   "request_seq": 25,
+   "command": "scopes",
+   "success": true,
+   "body": {
+    "scopes": [
+     {
+      "name": "Locals",
+      "variablesReference": 243,
+      "expensive": false
+     },
+     {
+      "name": "Upvalues",
+      "variablesReference": 244,
+      "expensive": false
+     },
+     {
+      "name": "Globals",
+      "variablesReference": 245,
+      "expensive": true
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 26,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 243
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 38,
+   "type": "response",
+   "request_seq": 26,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "n",
+      "value": "2",
+      "evaluateName": "n",
+      "variablesReference": 0
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 27,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 244
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 39,
+   "type": "response",
+   "request_seq": 27,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": []
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 28,
+   "type": "request",
+   "command": "variables",
+   "arguments": {
+    "variablesReference": 245
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 40,
+   "type": "response",
+   "request_seq": 28,
+   "command": "variables",
+   "success": true,
+   "body": {
+    "variables": [
+     {
+      "name": "RenderScriptPredicate",
+      "value": "table: 0x7fdaab35cde0",
+      "evaluateName": "RenderScriptPredicate",
+      "variablesReference": 246
+     },
+     {
+      "name": "table",
+      "value": "table: 0x7fdaab365ab0",
+      "evaluateName": "table",
+      "variablesReference": 247
+     },
+     {
+      "name": "render",
+      "value": "table: 0x7fdaab35d230",
+      "evaluateName": "render",
+      "variablesReference": 248
+     },
+     {
+      "name": "type",
+      "value": "function: 0x7fdaab363f50",
+      "evaluateName": "type",
+      "variablesReference": 0
+     },
+     {
+      "name": "next",
+      "value": "function: 0x7fdaab364030",
+      "evaluateName": "next",
+      "variablesReference": 0
+     },
+     {
+      "name": "pairs",
+      "value": "function: 0x7fdaab3640a0",
+      "evaluateName": "pairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "ipairs",
+      "value": "function: 0x7fdaab364150",
+      "evaluateName": "ipairs",
+      "variablesReference": 0
+     },
+     {
+      "name": "getmetatable",
+      "value": "function: 0x7fdaab3641c0",
+      "evaluateName": "getmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "setmetatable",
+      "value": "function: 0x7fdaab364230",
+      "evaluateName": "setmetatable",
+      "variablesReference": 0
+     },
+     {
+      "name": "getfenv",
+      "value": "function: 0x7fdaab3642a0",
+      "evaluateName": "getfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "setfenv",
+      "value": "function: 0x7fdaab364310",
+      "evaluateName": "setfenv",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawget",
+      "value": "function: 0x7fdaab364380",
+      "evaluateName": "rawget",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawset",
+      "value": "function: 0x7fdaab3643f0",
+      "evaluateName": "rawset",
+      "variablesReference": 0
+     },
+     {
+      "name": "rawequal",
+      "value": "function: 0x7fdaab364460",
+      "evaluateName": "rawequal",
+      "variablesReference": 0
+     },
+     {
+      "name": "unpack",
+      "value": "function: 0x7fdaab3644d0",
+      "evaluateName": "unpack",
+      "variablesReference": 0
+     },
+     {
+      "name": "select",
+      "value": "function: 0x7fdaab364540",
+      "evaluateName": "select",
+      "variablesReference": 0
+     },
+     {
+      "name": "tonumber",
+      "value": "function: 0x7fdaab3645b0",
+      "evaluateName": "tonumber",
+      "variablesReference": 0
+     },
+     {
+      "name": "tostring",
+      "value": "function: 0x7fdaab364620",
+      "evaluateName": "tostring",
+      "variablesReference": 0
+     },
+     {
+      "name": "error",
+      "value": "function: 0x7fdaab364690",
+      "evaluateName": "error",
+      "variablesReference": 0
+     },
+     {
+      "name": "pcall",
+      "value": "function: 0x7fdaab364700",
+      "evaluateName": "pcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "xpcall",
+      "value": "function: 0x7fdaab364770",
+      "evaluateName": "xpcall",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadfile",
+      "value": "function: 0x7fdaab3647e0",
+      "evaluateName": "loadfile",
+      "variablesReference": 0
+     },
+     {
+      "name": "load",
+      "value": "function: 0x7fdaab364850",
+      "evaluateName": "load",
+      "variablesReference": 0
+     },
+     {
+      "name": "loadstring",
+      "value": "function: 0x7fdaab3648c0",
+      "evaluateName": "loadstring",
+      "variablesReference": 0
+     },
+     {
+      "name": "dofile",
+      "value": "function: 0x7fdaab364930",
+      "evaluateName": "dofile",
+      "variablesReference": 0
+     },
+     {
+      "name": "gcinfo",
+      "value": "function: 0x7fdaab3649a0",
+      "evaluateName": "gcinfo",
+      "variablesReference": 0
+     },
+     {
+      "name": "collectgarbage",
+      "value": "function: 0x7fdaab364a10",
+      "evaluateName": "collectgarbage",
+      "variablesReference": 0
+     },
+     {
+      "name": "newproxy",
+      "value": "function: 0x7fdaab364a80",
+      "evaluateName": "newproxy",
+      "variablesReference": 0
+     },
+     {
+      "name": "print",
+      "value": "function: 0x7fdaab376150",
+      "evaluateName": "print",
+      "variablesReference": 0
+     },
+     {
+      "name": "_VERSION",
+      "value": "\"Lua 5.1\"",
+      "evaluateName": "_VERSION",
+      "variablesReference": 0
+     },
+     {
+      "name": "coroutine",
+      "value": "table: 0x7fdaab364bc0",
+      "evaluateName": "coroutine",
+      "variablesReference": 249
+     },
+     {
+      "name": "model",
+      "value": "table: 0x7fdaab345a30",
+      "evaluateName": "model",
+      "variablesReference": 250
+     },
+     {
+      "name": "GOScript",
+      "value": "table: 0x7fdaab35f290",
+      "evaluateName": "GOScript",
+      "variablesReference": 251
+     },
+     {
+      "name": "GOScriptInstance",
+      "value": "table: 0x7fdaab35f500",
+      "evaluateName": "GOScriptInstance",
+      "variablesReference": 252
+     },
+     {
+      "name": "go",
+      "value": "table: 0x7fdaab35fc10",
+      "evaluateName": "go",
+      "variablesReference": 253
+     },
+     {
+      "name": "jit",
+      "value": "table: 0x7fdaab36a610",
+      "evaluateName": "jit",
+      "variablesReference": 254
+     },
+     {
+      "name": "module",
+      "value": "function: 0x7fdaab365600",
+      "evaluateName": "module",
+      "variablesReference": 0
+     },
+     {
+      "name": "require",
+      "value": "function: 0x7fdaab365670",
+      "evaluateName": "require",
+      "variablesReference": 0
+     },
+     {
+      "name": "b2body",
+      "value": "table: 0x7fdaab352990",
+      "evaluateName": "b2body",
+      "variablesReference": 255
+     },
+     {
+      "name": "profiler",
+      "value": "table: 0x7fdaab356c10",
+      "evaluateName": "profiler",
+      "variablesReference": 256
+     },
+     {
+      "name": "collectionproxy",
+      "value": "table: 0x7fdaab2079b0",
+      "evaluateName": "collectionproxy",
+      "variablesReference": 257
+     },
+     {
+      "name": "window",
+      "value": "table: 0x7fdaab207860",
+      "evaluateName": "window",
+      "variablesReference": 258
+     },
+     {
+      "name": "buffer",
+      "value": "table: 0x7fdaab203c30",
+      "evaluateName": "buffer",
+      "variablesReference": 259
+     },
+     {
+      "name": "bufferstream",
+      "value": "table: 0x7fdaab203ed0",
+      "evaluateName": "bufferstream",
+      "variablesReference": 260
+     },
+     {
+      "name": "hash",
+      "value": "function: 0x7fdaab36b140",
+      "evaluateName": "hash",
+      "variablesReference": 0
+     },
+     {
+      "name": "io",
+      "value": "table: 0x7fdaab362460",
+      "evaluateName": "io",
+      "variablesReference": 261
+     },
+     {
+      "name": "hash_to_hex",
+      "value": "function: 0x7fdaab36b180",
+      "evaluateName": "hash_to_hex",
+      "variablesReference": 0
+     },
+     {
+      "name": "hashmd5",
+      "value": "function: 0x7fdaab36b1c0",
+      "evaluateName": "hashmd5",
+      "variablesReference": 0
+     },
+     {
+      "name": "url",
+      "value": "table: 0x7fdaab36b260",
+      "evaluateName": "url",
+      "variablesReference": 262
+     },
+     {
+      "name": "msg",
+      "value": "table: 0x7fdaab36b540",
+      "evaluateName": "msg",
+      "variablesReference": 263
+     },
+     {
+      "name": "particlefx",
+      "value": "table: 0x7fdaab343670",
+      "evaluateName": "particlefx",
+      "variablesReference": 264
+     },
+     {
+      "name": "vector",
+      "value": "table: 0x7fdaab36b6b0",
+      "evaluateName": "vector",
+      "variablesReference": 265
+     },
+     {
+      "name": "vector3",
+      "value": "table: 0x7fdaab36b990",
+      "evaluateName": "vector3",
+      "variablesReference": 266
+     },
+     {
+      "name": "vector4",
+      "value": "table: 0x7fdaab36bf40",
+      "evaluateName": "vector4",
+      "variablesReference": 267
+     },
+     {
+      "name": "quat",
+      "value": "table: 0x7fdaab36c5c0",
+      "evaluateName": "quat",
+      "variablesReference": 268
+     },
+     {
+      "name": "matrix4",
+      "value": "table: 0x7fdaab36c790",
+      "evaluateName": "matrix4",
+      "variablesReference": 269
+     },
+     {
+      "name": "vmath",
+      "value": "table: 0x7fdaab36cba0",
+      "evaluateName": "vmath",
+      "variablesReference": 270
+     },
+     {
+      "name": "liveupdate",
+      "value": "table: 0x7fdaab357450",
+      "evaluateName": "liveupdate",
+      "variablesReference": 271
+     },
+     {
+      "name": "sound",
+      "value": "table: 0x7fdaab206650",
+      "evaluateName": "sound",
+      "variablesReference": 272
+     },
+     {
+      "name": "label",
+      "value": "table: 0x7fdaab204830",
+      "evaluateName": "label",
+      "variablesReference": 273
+     },
+     {
+      "name": "physics",
+      "value": "table: 0x7fdaab348ff0",
+      "evaluateName": "physics",
+      "variablesReference": 274
+     },
+     {
+      "name": "bullet3d_shape",
+      "value": "table: 0x7fdaab34eb00",
+      "evaluateName": "bullet3d_shape",
+      "variablesReference": 275
+     },
+     {
+      "name": "os",
+      "value": "table: 0x7fdaab367310",
+      "evaluateName": "os",
+      "variablesReference": 276
+     },
+     {
+      "name": "pprint",
+      "value": "function: 0x7fdaab364ff0",
+      "evaluateName": "pprint",
+      "variablesReference": 0
+     },
+     {
+      "name": "__random_seed",
+      "value": "userdata: 0x5626788da5f0",
+      "evaluateName": "__random_seed",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_context",
+      "value": "userdata: 0x5626783ea9a0",
+      "evaluateName": "__script_context",
+      "variablesReference": 0
+     },
+     {
+      "name": "__script_main_thread",
+      "value": "userdata: 0x7fdaab360380",
+      "evaluateName": "__script_main_thread",
+      "variablesReference": 0
+     },
+     {
+      "name": "bullet3d_constraint",
+      "value": "table: 0x7fdaab34f320",
+      "evaluateName": "bullet3d_constraint",
+      "variablesReference": 277
+     },
+     {
+      "name": "timer",
+      "value": "table: 0x7fdaab376340",
+      "evaluateName": "timer",
+      "variablesReference": 278
+     },
+     {
+      "name": "[3700146495]",
+      "value": "GOScriptInstance: 0x7fdaab20c540",
+      "variablesReference": 279
+     },
+     {
+      "name": "RenderScriptConstantBufferArray",
+      "value": "table: 0x7fdaab35d010",
+      "evaluateName": "RenderScriptConstantBufferArray",
+      "variablesReference": 280
+     },
+     {
+      "name": "b2joint",
+      "value": "table: 0x7fdaab3542e0",
+      "evaluateName": "b2joint",
+      "variablesReference": 281
+     },
+     {
+      "name": "[2552646553]",
+      "value": "userdata: 0x562678eeb8c0",
+      "variablesReference": 0
+     },
+     {
+      "name": "camera",
+      "value": "table: 0x7fdaab35e680",
+      "evaluateName": "camera",
+      "variablesReference": 282
+     },
+     {
+      "name": "compute",
+      "value": "table: 0x7fdaab376600",
+      "evaluateName": "compute",
+      "variablesReference": 283
+     },
+     {
+      "name": "crash",
+      "value": "table: 0x7fdaab357a30",
+      "evaluateName": "crash",
+      "variablesReference": 284
+     },
+     {
+      "name": "bullet3d",
+      "value": "table: 0x7fdaab349b60",
+      "evaluateName": "bullet3d",
+      "variablesReference": 285
+     },
+     {
+      "name": "bullet3d_world",
+      "value": "table: 0x7fdaab349f00",
+      "evaluateName": "bullet3d_world",
+      "variablesReference": 286
+     },
+     {
+      "name": "bullet3d_collision_object",
+      "value": "table: 0x7fdaab34ab70",
+      "evaluateName": "bullet3d_collision_object",
+      "variablesReference": 287
+     },
+     {
+      "name": "GuiScript",
+      "value": "table: 0x7fdaab348830",
+      "evaluateName": "GuiScript",
+      "variablesReference": 288
+     },
+     {
+      "name": "graphics",
+      "value": "table: 0x7fdaab374690",
+      "evaluateName": "graphics",
+      "variablesReference": 289
+     },
+     {
+      "name": "__PhysicsContext",
+      "value": "userdata: 0x562678eeb8c0",
+      "evaluateName": "__PhysicsContext",
+      "variablesReference": 0
+     },
+     {
+      "name": "factory",
+      "value": "table: 0x7fdaab205d70",
+      "evaluateName": "factory",
+      "variablesReference": 290
+     },
+     {
+      "name": "RenderScriptConstantBuffer",
+      "value": "table: 0x7fdaab35cc00",
+      "evaluateName": "RenderScriptConstantBuffer",
+      "variablesReference": 291
+     },
+     {
+      "name": "RenderScriptInstance",
+      "value": "table: 0x7fdaab35c740",
+      "evaluateName": "RenderScriptInstance",
+      "variablesReference": 292
+     },
+     {
+      "name": "debugger",
+      "value": "table: 0x7fdaab36ce80",
+      "evaluateName": "debugger",
+      "variablesReference": 293
+     },
+     {
+      "name": "types",
+      "value": "table: 0x7fdaab3456d0",
+      "evaluateName": "types",
+      "variablesReference": 294
+     },
+     {
+      "name": "math",
+      "value": "table: 0x7fdaab368410",
+      "evaluateName": "math",
+      "variablesReference": 295
+     },
+     {
+      "name": "b2d",
+      "value": "table: 0x7fdaab352840",
+      "evaluateName": "b2d",
+      "variablesReference": 296
+     },
+     {
+      "name": "collectionfactory",
+      "value": "table: 0x7fdaab206130",
+      "evaluateName": "collectionfactory",
+      "variablesReference": 297
+     },
+     {
+      "name": "sprite",
+      "value": "table: 0x7fdaab2063c0",
+      "evaluateName": "sprite",
+      "variablesReference": 298
+     },
+     {
+      "name": "sys",
+      "value": "table: 0x7fdaab36ecf0",
+      "evaluateName": "sys",
+      "variablesReference": 299
+     },
+     {
+      "name": "GuiScriptInstance",
+      "value": "table: 0x7fdaab348b10",
+      "evaluateName": "GuiScriptInstance",
+      "variablesReference": 300
+     },
+     {
+      "name": "NodeProxy",
+      "value": "table: 0x7fdaab348c70",
+      "evaluateName": "NodeProxy",
+      "variablesReference": 301
+     },
+     {
+      "name": "gui",
+      "value": "table: 0x7fdaab340120",
+      "evaluateName": "gui",
+      "variablesReference": 302
+     },
+     {
+      "name": "tilemap",
+      "value": "table: 0x7fdaab362380",
+      "evaluateName": "tilemap",
+      "variablesReference": 303
+     },
+     {
+      "name": "font",
+      "value": "table: 0x7fdaab349810",
+      "evaluateName": "font",
+      "variablesReference": 304
+     },
+     {
+      "name": "socket",
+      "value": "table: 0x7fdaab3700d0",
+      "evaluateName": "socket",
+      "variablesReference": 305
+     },
+     {
+      "name": "image",
+      "value": "table: 0x7fdaab36bf90",
+      "evaluateName": "image",
+      "variablesReference": 306
+     },
+     {
+      "name": "[2744634527]",
+      "value": "userdata: 0x5626783ea9a0",
+      "variablesReference": 0
+     },
+     {
+      "name": "recorder",
+      "value": "table: 0x7fdaab3582a0",
+      "evaluateName": "recorder",
+      "variablesReference": 307
+     },
+     {
+      "name": "_G",
+      "value": "table: 0x7fdaab361db0",
+      "evaluateName": "_G",
+      "variablesReference": 308
+     },
+     {
+      "name": "material",
+      "value": "table: 0x7fdaab3439f0",
+      "evaluateName": "material",
+      "variablesReference": 309
+     },
+     {
+      "name": "resource",
+      "value": "table: 0x7fdaab206dd0",
+      "evaluateName": "resource",
+      "variablesReference": 310
+     },
+     {
+      "name": "RenderScript",
+      "value": "table: 0x7fdaab358470",
+      "evaluateName": "RenderScript",
+      "variablesReference": 311
+     },
+     {
+      "name": "assert",
+      "value": "function: 0x7fdaab363d00",
+      "evaluateName": "assert",
+      "variablesReference": 0
+     },
+     {
+      "name": "bit",
+      "value": "table: 0x7fdaab369de0",
+      "evaluateName": "bit",
+      "variablesReference": 312
+     },
+     {
+      "name": "debug",
+      "value": "table: 0x7fdaab369580",
+      "evaluateName": "debug",
+      "variablesReference": 313
+     },
+     {
+      "name": "string",
+      "value": "table: 0x7fdaab3679d0",
+      "evaluateName": "string",
+      "variablesReference": 314
+     },
+     {
+      "name": "package",
+      "value": "table: 0x7fdaab365160",
+      "evaluateName": "package",
+      "variablesReference": 315
+     },
+     {
+      "name": "json",
+      "value": "table: 0x7fdaab36fd00",
+      "evaluateName": "json",
+      "variablesReference": 316
+     },
+     {
+      "name": "zlib",
+      "value": "table: 0x7fdaab36ff30",
+      "evaluateName": "zlib",
+      "variablesReference": 317
+     },
+     {
+      "name": "http",
+      "value": "table: 0x7fdaab3496e0",
+      "evaluateName": "http",
+      "variablesReference": 318
+     }
+    ]
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 29,
+   "type": "request",
+   "command": "continue",
+   "arguments": {
+    "threadId": 1
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 41,
+   "type": "response",
+   "request_seq": 29,
+   "command": "continue",
+   "success": true,
+   "body": {
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  "<<",
+  {
+   "seq": 42,
+   "type": "event",
+   "event": "continued",
+   "body": {
+    "threadId": 1,
+    "allThreadsContinued": true
+   }
+  }
+ ],
+ [
+  ">>",
+  {
+   "seq": 30,
+   "type": "request",
+   "command": "disconnect",
+   "arguments": {}
+  }
+ ]
+]

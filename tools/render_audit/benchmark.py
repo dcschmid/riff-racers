@@ -17,7 +17,7 @@ def main():
     p.add_argument('--project-file',default='build/default/game.projectc')
     p.add_argument('--label',required=True);p.add_argument('--output',default=str(ROOT/'build/evidence/graphics'))
     p.add_argument('--backend',choices=['auto','vulkan','opengl'],default='auto')
-    p.add_argument('--resolution',choices=['1280x720','1920x1080','2560x1440','3072x1920'],default='1280x720')
+    p.add_argument('--resolution',choices=['1280x720','1280x800','1920x1080','2560x1440','3072x1920'],default='1280x720')
     p.add_argument('--quality',choices=['AUTO','PERFORMANCE','LOW','MEDIUM','HIGH','ULTRA'],default='HIGH')
     p.add_argument('--dynamic',choices=['AUTO','OFF'],default='OFF',help='dynamic resolution (OFF keeps a fixed scale for comparable measurements)')
     p.add_argument('--software-diagnostic',action='store_true');p.add_argument('--config',action='append',default=[])

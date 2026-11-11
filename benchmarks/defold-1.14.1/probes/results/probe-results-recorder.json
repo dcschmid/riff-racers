@@ -1,0 +1,67 @@
+{
+  "recorder_debug": {
+    "label": "debug",
+    "engine_exit": 0,
+    "api": [
+      {
+        "present": true
+      }
+    ],
+    "start_call": [
+      {
+        "accepted": true
+      }
+    ],
+    "events": [
+      {
+        "result": {
+          "width": 1280,
+          "audio": false,
+          "fps": 30,
+          "path": "/tmp/claude-1000/-home-danielschmid-dev-github-riff-racers/9ce14775-d1d0-4aee-91a1-deb1aadcf147/scratchpad/probe/out/record_debug.mp4",
+          "height": 800
+        },
+        "event": "started"
+      },
+      {
+        "result": {
+          "width": 1280,
+          "audio": false,
+          "fps": 30,
+          "path": "/tmp/claude-1000/-home-danielschmid-dev-github-riff-racers/9ce14775-d1d0-4aee-91a1-deb1aadcf147/scratchpad/probe/out/record_debug.mp4",
+          "height": 800
+        },
+        "event": "stopped"
+      }
+    ],
+    "stop_call": [
+      {
+        "accepted": true
+      }
+    ],
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 800,
+          "r_frame_rate": "120/1",
+          "duration": "3.024822",
+          "nb_frames": "91"
+        }
+      ],
+      "format": {
+        "duration": "3.024822",
+        "size": "77586"
+      }
+    },
+    "mp4_bytes": 77586,
+    "frame": {
+      "mean_luma": 10.6,
+      "non_black_fraction": 0.0521,
+      "file": "record_debug_frame.png"
+    }
+  }
+}
