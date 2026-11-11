@@ -4,6 +4,7 @@ local actors=require "game.ui.presentation.driver_preview"
 local camera=require "game.ui.presentation.camera"
 local podium=require "game.ui.presentation.podium"
 local bridge=require "game.core.session"
+local reactions_podium=require "game.core.reactions.podium"
 local M={}
 local ENTER={[3]=.9,[2]=1.5,[1]=2.2}      -- the winner is revealed last
 local function dev(key) return require("game.core.build_info").dev_config(key,"") end
@@ -38,6 +39,10 @@ function M.build(self,data)
         print("SHOW_OUTSIDE "..out.driver_id.." place="..tostring(out.place).." model="..tostring(a~=nil))
     end
     self.podium.override=override~="" and override or nil
+    -- Character reactions: who reacts to the winner is planned from the real result, once (pure plan, played by the scene clock; docs/character-reactions.md).
+    local level=require("game.core.reactions.level").current()
+    self.podium.beats=reactions_podium.plan(data,{reveal=(final and podium.FINAL.enter[1] or ENTER[1]),level=level})
+    self.podium.next_beat=1
 end
 -- Staged reveal: stand still, then each occupant performs. The champion of a final keeps the trophy-lift sequence.
 function M.update(self,dt)
@@ -58,6 +63,18 @@ function M.update(self,dt)
                 self.raised=true;actors.raise(a,self.theme.trophy);print("SHOW_TROPHY_ATTACH "..a.id.." hand.R")
             elseif p.override then actors.perform(a,p.override,p.override)
             else actors.perform(a,podium.clips(kind)) end
+        end
+    end
+    -- Reactions to the winner. Skipping the ceremony skips them too: every actor then simply holds its final performance.
+    local beats=p.beats
+    if beats and not skipped and not p.override then
+        while p.next_beat<=#beats and self.time>=beats[p.next_beat].at do
+            local b=beats[p.next_beat];p.next_beat=p.next_beat+1
+            local a=p.actors[b.place]
+            if a and p.started[b.place] and not a.hidden then
+                local ok=actors.react(a,b.clip,b.rate,b.after,b.event=="podium_follow" and .25 or .35)
+                print(string.format("SHOW_REACTION %d %s %s -> %s (%s) rate=%.2f at=%.2f t=%.2f played=%s",b.place,b.driver,b.event,b.reaction,b.clip,b.rate,b.at,self.time,tostring(ok)))
+            end
         end
     end
     local o=p.outside

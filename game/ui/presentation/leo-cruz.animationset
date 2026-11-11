@@ -1,5 +1,12 @@
 animations { animation: "/assets/processed/drivers/leo-cruz-animations/stand_idle.glb" }
 animations { animation: "/assets/processed/drivers/leo-cruz-animations/victory_stand.glb" }
 animations { animation: "/assets/processed/drivers/leo-cruz-animations/victory_stand_hold.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/podium_gaze_left.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/podium_gaze_right.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/podium_nod.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/podium_shake.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/podium_confident.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/podium_disappointed.glb" }
+animations { animation: "/assets/processed/drivers/leo-cruz-animations/select_idle.glb" }
 animations { animation: "/assets/processed/presentation/leo-cruz/trophy_raise.glb" }
 animations { animation: "/assets/processed/presentation/leo-cruz/trophy_hold.glb" }

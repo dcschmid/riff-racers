@@ -131,3 +131,7 @@ It also logs CPU time of playback presentation. These measurements include the
 host renderer and do not establish Steam Deck hardware acceptance.
 
 See [the implementation report](riff-rewind-verification.md) for measured results and remaining limitations.
+
+## Character reactions
+
+When [character reactions](character-reactions.md) are on, `recorder.finish` adds a descriptive `reaction` tag (`"event:gesture"`, e.g. `collision_received:shake`) to each selected clip: what the highlighted driver's head and face did inside the clip window. It changes neither what is recorded, selected, saved nor the storage format; replays seek the captured clip and cursor, which already includes the `react_*` clips.

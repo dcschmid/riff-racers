@@ -27,3 +27,10 @@ animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory
 animations { animation: "/assets/processed/drivers/tex-rivers-animations/defeat_hold.glb" }
 animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_small_hold.glb" }
 animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_stand_hold.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_gaze_left.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_gaze_right.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_nod.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_shake.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_surprise.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_confident.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/react_disappointed.glb" }

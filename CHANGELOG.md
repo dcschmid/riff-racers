@@ -7,6 +7,14 @@ are documented separately. No release has been published by this preparation.
 
 ### Added
 
+- **Character reactions and rivalries** ([docs/character-reactions.md](docs/character-reactions.md)): the twelve drivers show who they are through head, face and upper-body gestures that
+  come out of real race events (passes, clean passes, duels, near misses, blamed contacts, hard collisions, the start, the finish) and the podium. Purely visual and **without speech**: nothing
+  reads or writes physics, AI, grudges, scoring or timing; the controller only reads the session and has its own seeded random streams. Twelve driver profiles and the six relationship drafts
+  (Mika/Jax, Kira/Zoe, Rhythm/Leo, Nia/Imani, Tex/Valen, Luca/Sage; **creative drafts, not story canon**, validated against the rivalry seeds) live in `foundation/reactions.json`; every other
+  pair of the 66 uses the two profiles. Because Defold plays one model animation per model, each gesture is a pre-combined clip derived from the driver's own `drive_idle` / `stand_idle`
+  (head chain and face bones only; `tools/asset_import/reaction_clips.py`, 14 clips per driver) and `driver_motion` lets steering, drifting, braking, hits and jumps always win. Podium
+  beats are planned from the actual result, finish clips read lead changes and photo finishes, Riff Rewind clips carry a descriptive reaction tag. New setting `gameplay.character_reactions`
+  (FULL / REDUCED / OFF), one new graphics-tier field `reactions`, tests in `tests/reactions.lua` and `tests/test_reactions.py`.
 - **Tactical pit stop and racing strategy system** ([docs/pit-strategy.md](docs/pit-strategy.md)): a tyre choice panel on the grid (SPEED / RAIN / FROST, uncertain forecast
   marked as an estimate, the recommendation pre-selected, no extra wait); a local road state with separate numbers for the racing line and the side of the road (dries with traffic,
   puddles/marks/HUD read the same numbers as the grip); a strategy model for all twelve drivers (wear, damage, believed weather, gaps, measured lane loss, undercut, cover, overcut,

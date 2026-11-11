@@ -263,3 +263,7 @@ stage caption, the co-op lobby cards and the dev review tooling read `display_na
 - All twelve drivers have their own model and kart (fixed pairs); the old placeholder figures are gone, the five old karts remain registered but unused (see above).
 - The Garage driver rows show a neutral line ("Riff Racers roster driver NN.") because no official bio or style exists.
 - `portrait_asset` and `kart_asset` have no art yet; `kart_asset` is wired into the field, `portrait_asset` is reserved.
+
+## Reaction profiles
+
+Every roster driver has a visual reaction profile and 14 derived clips (seven seated, six standing, one select idle); see [character-reactions.md](character-reactions.md). A new driver needs a profile in `foundation/reactions.json`, the `react_*` entries in its `motion_clips`, and `python3 tools/asset_import/reaction_clips.py --driver <id>` after its idle clips are final.

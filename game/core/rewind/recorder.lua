@@ -93,6 +93,11 @@ function M.finish(r,session)
         if af~=bf then return bf end
         return a.score<b.score
     end)
+    -- descriptive only: what the driver's head and face did in the window (game/core/reactions), when the feature is on
+    if session and session.reactions then
+        local controller=require "game.core.reactions.controller"
+        for _,c in ipairs(valid) do c.reaction=controller.metadata(session,c.driver,c.time-r.config.pre,c.time+r.config.post) end
+    end
     r.clips=valid;cost(r);return valid
 end
 function M.discard(r) r.ring={};r.clips={};r.count=0;r.bytes=0;r.closed=true end

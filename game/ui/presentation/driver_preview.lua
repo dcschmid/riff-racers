@@ -18,6 +18,15 @@ function M.perform(actor,intro,hold,rate)
         if go.exists(actor.root) then model.play_anim(actor.url,hold,go.PLAYBACK_LOOP_FORWARD,{blend_duration=.2}) end
     end)
 end
+-- Character reaction on a podium actor: a standing gesture clip once (at `rate`), then back to `after` (default: the standing idle) as a loop.
+-- Does nothing when the actor does not carry the clip, so a rig without it keeps its current performance.
+function M.react(actor,clip,rate,after,blend)
+    if not actor or not go.exists(actor.root) then return false end
+    model.play_anim(actor.url,clip,go.PLAYBACK_ONCE_FORWARD,{blend_duration=blend or .25,playback_rate=rate or 1},function()
+        if go.exists(actor.root) then model.play_anim(actor.url,after or "stand_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3,playback_rate=1}) end
+    end)
+    return true
+end
 function M.delete(actor) if actor then go.delete(actor.root,true) end end
 function M.raise(actor,trophy_factory)
     if not actor then return end

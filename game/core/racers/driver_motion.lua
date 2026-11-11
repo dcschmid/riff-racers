@@ -13,11 +13,16 @@ M.CLIP={idle="drive_idle",left="drive_left",right="drive_right",accel="drive_acc
     hit_left="drive_hit_left",hit_right="drive_hit_right",angry_left="drive_angry_left",angry_right="drive_angry_right",
     brake_hard="drive_brake_hard",handbrake="drive_handbrake",small_victory="victory_small",stand_victory="victory_stand",
     -- Defold shows the model's bind pose as soon as a once-played clip ends. A result clip therefore hands over to a looping hold of its last pose.
-    victory_hold="victory_hold",defeat_hold="defeat_hold",small_victory_hold="victory_small_hold",stand_victory_hold="victory_stand_hold"}
+    victory_hold="victory_hold",defeat_hold="defeat_hold",small_victory_hold="victory_small_hold",stand_victory_hold="victory_stand_hold",
+    -- Character reactions (game/core/reactions, docs/character-reactions.md): head, neck, chest and face gestures baked onto the seated idle pose. Optional per driver
+    -- (`motion_clips` keys of the same names); they are the lowest-priority one-shots and only play while the hands are calm on the wheel.
+    react_gaze_left="react_gaze_left",react_gaze_right="react_gaze_right",react_nod="react_nod",react_shake="react_shake",
+    react_surprise="react_surprise",react_confident="react_confident",react_disappointed="react_disappointed"}
 -- Seconds of the one-shot clips (frames - 1 at the clip's frame rate: 24 fps for the older clips, 30 fps for the optional ones).
 M.DURATION={drive_accel=19/24,drive_brake=19/24,drive_hit=17/24,victory=59/24,defeat=59/24,drive_boost=19/24,drive_land=19/24,drive_recover=23/24,
     drive_drift_left_exit=21/30,drive_drift_right_exit=21/30,drive_hit_left=23/30,drive_hit_right=23/30,drive_angry_left=94/30,drive_angry_right=94/30,
-    drive_brake_hard=23/30,drive_handbrake=37/30,victory_small=53/30,victory_stand=110/30}
+    drive_brake_hard=23/30,drive_handbrake=37/30,victory_small=53/30,victory_stand=110/30,
+    react_gaze_left=39/30,react_gaze_right=39/30,react_nod=31/30,react_shake=37/30,react_surprise=33/30,react_confident=45/30,react_disappointed=57/30}
 -- Length of the result clips of a driver that ships the hold clips (30 fps: frames - 1); the hold starts when the result clip has played out.
 M.RESULT_LENGTH={victory=103/30,defeat=79/30,victory_small=53/30,victory_stand=110/30}
 M.LOOPING={drive_idle=true,drive_left=true,drive_right=true,garage_idle=true,stand_idle=true,start_anticipation=true,drive_airborne=true,
@@ -29,7 +34,8 @@ M.BLEND={drive_idle=.25,drive_left=.18,drive_right=.18,drive_accel=.10,drive_bra
     drive_left_hard=.16,drive_right_hard=.16,drive_spin=.08,drive_recover=.22,
     drive_drift_left=.15,drive_drift_right=.15,drive_drift_left_exit=.20,drive_drift_right_exit=.20,drive_hit_left=.06,drive_hit_right=.06,
     drive_angry_left=.12,drive_angry_right=.12,drive_brake_hard=.08,drive_handbrake=.12,victory_small=.25,victory_stand=.25,
-    victory_hold=.15,defeat_hold=.15,victory_small_hold=.15,victory_stand_hold=.15}
+    victory_hold=.15,defeat_hold=.15,victory_small_hold=.15,victory_stand_hold=.15,
+    react_gaze_left=.14,react_gaze_right=.14,react_nod=.12,react_shake=.10,react_surprise=.07,react_confident=.16,react_disappointed=.18}
 M.STEER_ON,M.STEER_OFF,M.STEER_HOLD=.35,.18,.30   -- steering hysteresis and the minimum time in a steering clip
 M.HARD_ON,M.HARD_OFF,M.DRIFT_HARD=.78,.55,.50    -- hard steering (optional clips): full lock, back to normal, and the lower limit while drifting
 M.ACCEL_RATE,M.BRAKE_RATE=7.0,-9.0                -- smoothed m/s^2 that start the acceleration / braking one-shot
@@ -45,11 +51,15 @@ M.HARD_BRAKE_RATE=-16.0                           -- smoothed m/s^2 for the opti
 -- The hand brake is the drift button: the lever is pulled when a drift starts. A request waits this long behind a hit or an outburst before it is dropped,
 -- and the next pull is ignored for HANDBRAKE_WAIT seconds (the clip is 1.2 s), so a chain of short drifts does not keep the hand off the wheel.
 M.HANDBRAKE_WINDOW,M.HANDBRAKE_WAIT=.3,2.5
+-- Character reactions never compete with the driving: one only starts while the steering pose is the calm idle and the stick is almost centred, and it ends at
+-- once (a short cross-fade back to the hands-on-wheel pose) when the player steers harder, drifts, leaves the ground, brakes or accelerates hard, or is hit.
+-- A request waits at most REACT_WINDOW seconds (its own `window`) for such a moment and is dropped otherwise.
+M.REACT_STEER_START,M.REACT_STEER_BREAK,M.REACT_WINDOW=.22,.5,1.5
 
 function M.new(extra_clips)
     return {clip=M.CLIP.idle,steady=M.CLIP.idle,steady_since=0,time=0,speed=nil,accel=0,cooldown=0,oneshot=nil,left=0,hit=false,retrigger=false,
         spin=false,spin_left=0,extra_clips=extra_clips or {},result=nil,result_time=0,hit_side=nil,angry=nil,angry_window=0,angry_cooldown=0,drifting=false,drift_dir=1,
-        drift_exit=nil,handbrake=false,handbrake_window=0,handbrake_wait=0}
+        drift_exit=nil,handbrake=false,handbrake_window=0,handbrake_wait=0,react=nil,react_active=nil,react_priority=0,play_rate=1}
 end
 
 -- Which side a rival is on: 1 = left of `own`'s heading, -1 = right, 0 = unknown. A kart faces (sin yaw, cos yaw); steering > 0 is a left turn,
@@ -63,6 +73,10 @@ end
 
 local function is_hit(clip) return clip==M.CLIP.hit or clip==M.CLIP.hit_left or clip==M.CLIP.hit_right end
 local function is_angry(clip) return clip~=nil and (clip==M.CLIP.angry_left or clip==M.CLIP.angry_right) end
+local REACTION_CLIP={}
+for _,name in ipairs({"react_gaze_left","react_gaze_right","react_nod","react_shake","react_surprise","react_confident","react_disappointed"}) do REACTION_CLIP[name]=true end
+local function is_reaction(clip) return clip~=nil and REACTION_CLIP[clip]==true end
+M.is_reaction=is_reaction
 
 -- Event inputs. `hit` interrupts every other one-shot; a heavy impact is a spin-out for drivers that ship the spin clip.
 -- `side` (optional, from M.side_of) picks the impact clip that leans away from the other kart.
@@ -98,8 +112,21 @@ function M.handbrake(state)
     return true
 end
 
+-- Queue a character reaction (see game/core/reactions). req = {clip = a CLIP name or the optional-clip key, rate, priority, window}. The driver must ship the clip;
+-- a queued or playing reaction is only replaced by a higher priority. Returns accepted, seconds it will take at its playback rate.
+function M.react(state,req)
+    local clip=req and req.clip and (state.extra_clips[req.clip])
+    if not clip or not M.DURATION[clip] then return false,0 end
+    local priority=req.priority or 1
+    if state.react and priority<=state.react.priority then return false,0 end
+    if state.react_active and priority<=state.react_priority then return false,0 end
+    local rate=math.max(.5,math.min(1.6,req.rate or 1))
+    state.react={clip=clip,rate=rate,priority=priority,window=req.window or M.REACT_WINDOW}
+    return true,M.DURATION[clip]/rate
+end
+
 local function start(state,clip)
-    state.oneshot,state.left=clip,M.DURATION[clip]
+    state.oneshot,state.left,state.play_rate=clip,M.DURATION[clip],1
     if not is_hit(clip) then state.cooldown=M.COOLDOWN end
     state.retrigger=true
 end
@@ -171,6 +198,14 @@ function M.step(state,dt,speed,steer,context)
         state.drift_exit=(state.drift_dir>0 and extra.drift_end_left or extra.drift_end_right) or extra.drift_end_left or extra.drift_end_right
     end
     state.drifting=drifting
+    -- A character reaction gives way to the driving at once: harder steering, a drift, leaving the ground, hard acceleration or braking, a hit or a spin.
+    if state.react_active then
+        if state.oneshot~=state.react_active then state.react_active=nil
+        elseif math.abs(steer or 0)>M.REACT_STEER_BREAK or context.grounded==false or drifting or state.hit or state.spin or state.angry or state.handbrake
+            or state.accel>M.ACCEL_RATE or state.accel<M.BRAKE_RATE then
+            state.oneshot,state.react_active,state.left=nil,nil,0
+        end
+    end
     -- A spin-out (heavy impact, optional clip) owns the driver until it ends, then the recover one-shot plays.
     if state.spin then state.spin=false;state.hit=false;state.oneshot=nil;state.spin_left=M.SPIN_TIME end
     local spinning=state.spin_left>0
@@ -192,7 +227,7 @@ function M.step(state,dt,speed,steer,context)
         if side and side>0 and extra.hit_left then clip=extra.hit_left elseif side and side<0 and extra.hit_right then clip=extra.hit_right end
         state.hit,state.hit_side,state.handbrake=false,nil,false
         start(state,clip)
-    elseif starting and not is_hit(state.oneshot) then
+    elseif starting and not is_hit(state.oneshot) and not is_reaction(state.oneshot) then
         state.oneshot=nil
     elseif state.angry and not is_hit(state.oneshot) then
         -- A queued outburst starts as soon as no hit is playing; the cooldown starts with it.
@@ -220,6 +255,18 @@ function M.step(state,dt,speed,steer,context)
             start(state,(extra.brake_hard and (state.rate or 0)<M.HARD_BRAKE_RATE) and extra.brake_hard or M.CLIP.brake)
         end
     end
+    if state.react then
+        local r=state.react
+        r.window=r.window-dt
+        if r.window<=0 then state.react=nil
+        elseif not state.oneshot and not spinning and not drifting and not state.hit and not state.angry and not state.handbrake and not state.drift_exit
+            and context.grounded~=false and math.abs(steer or 0)<M.REACT_STEER_START and (starting or state.steady==M.CLIP.idle)
+            and state.accel<=M.ACCEL_RATE and state.accel>=M.BRAKE_RATE then
+            state.react=nil
+            start(state,r.clip)
+            state.left,state.play_rate,state.react_active,state.react_priority=M.DURATION[r.clip]/r.rate,r.rate,r.clip,r.priority
+        end
+    end
     local steady=starting and extra.start or (extra.airborne and context.grounded==false and extra.airborne) or drift_steady or steady_clip(state,steer or 0,context.drifting)
     local clip=(spinning and extra.spin) or state.oneshot or steady
     local restart=clip~=state.clip or state.retrigger
@@ -230,7 +277,7 @@ end
 -- Fixed presentation clips (Garage idle, result clips): requested once, then left alone.
 function M.present(state,clip)
     if state.clip==clip then return clip,false end
-    state.clip,state.oneshot,state.retrigger=clip,nil,false
+    state.clip,state.oneshot,state.retrigger,state.play_rate=clip,nil,false,1
     return clip,true
 end
 
@@ -245,6 +292,8 @@ function M.present_result(state,dt,clip)
     elseif clip==extra.small_victory then hold=extra.small_victory_hold
     elseif clip==extra.stand_victory then hold=extra.stand_victory_hold end
     local length=M.RESULT_LENGTH[clip]
+    -- a finish reaction (head-only gesture on the idle pose) plays once and hands over to the idle loop
+    if is_reaction(clip) then hold,length=M.CLIP.idle,M.DURATION[clip] end
     if hold and length and state.result_time>=length then return M.present(state,hold) end
     return M.present(state,clip)
 end

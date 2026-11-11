@@ -90,7 +90,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -130,7 +137,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -170,7 +184,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -210,7 +231,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -250,7 +278,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -290,7 +325,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -330,7 +372,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -370,7 +419,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -410,7 +466,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -450,7 +513,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -490,7 +560,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },
@@ -530,7 +607,14 @@
       "victory_hold",
       "defeat_hold",
       "victory_small_hold",
-      "victory_stand_hold"
+      "victory_stand_hold",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
     ],
     "default_animation": "drive_idle"
   },

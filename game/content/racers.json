@@ -141,7 +141,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "kira_pulse": {
@@ -175,7 +182,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "tex_rivers": {
@@ -209,7 +223,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "nia_solara": {
@@ -243,7 +264,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "rhythm_kaur": {
@@ -277,7 +305,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "zoe_volt": {
@@ -311,7 +346,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "jax_monroe": {
@@ -345,7 +387,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "luca_moretti": {
@@ -379,7 +428,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "leo_cruz": {
@@ -413,7 +469,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "sage_chen": {
@@ -447,7 +510,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "valen_koa": {
@@ -481,7 +551,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     },
     "imani_reed": {
@@ -515,7 +592,14 @@
         "victory_hold": "victory_hold",
         "defeat_hold": "defeat_hold",
         "small_victory_hold": "victory_small_hold",
-        "stand_victory_hold": "victory_stand_hold"
+        "stand_victory_hold": "victory_stand_hold",
+        "react_gaze_left": "react_gaze_left",
+        "react_gaze_right": "react_gaze_right",
+        "react_nod": "react_nod",
+        "react_shake": "react_shake",
+        "react_surprise": "react_surprise",
+        "react_confident": "react_confident",
+        "react_disappointed": "react_disappointed"
       }
     }
   },

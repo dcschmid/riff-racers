@@ -10,9 +10,30 @@ local REPLAY_BASE={drive_idle=true,drive_left=true,drive_right=true,drive_accel=
     garage_idle=true,victory=true,defeat=true,stand_idle=true}
 local function model(id) return msg.url(nil,id,"model") end
 -- Animated drivers (`animated` in racers.json) play their baked clips; `driver_motion` decides when a clip (re)starts.
-local function play(id,clip,review_loop)
+-- The rate is always passed: the model property would otherwise keep a character reaction's rate for the next clip.
+local function play(id,clip,review_loop,rate)
     local mode=(review_loop or driver_motion.LOOPING[clip]) and go.PLAYBACK_LOOP_FORWARD or go.PLAYBACK_ONCE_FORWARD
-    _G.model.play_anim(model(id),clip,mode,{blend_duration=driver_motion.BLEND[clip]})
+    _G.model.play_anim(model(id),clip,mode,{blend_duration=driver_motion.BLEND[clip],playback_rate=rate or 1})
+end
+-- Character reactions (game/core/reactions): created on the first step of a race (so headless races never load them), fed to the driver clips through one sink.
+local function reactions_sink(state)
+    -- Development only (racing.reaction_dry=1): the controller decides and books every reaction but no clip is ever requested, to separate
+    -- what the decision logic costs from what playing a clip costs (docs/character-reactions.md, Performance).
+    local dry=require("game.core.build_info").dev_config("racing.reaction_dry","")=="1"
+    return function(i,req)
+        local visual=state.entries[i]
+        if not (visual and visual.motion) then return false,0 end
+        if dry then return true,(driver_motion.DURATION[req.clip] or 1)/math.max(.5,math.min(1.6,req.rate or 1)) end
+        return driver_motion.react(visual.motion,req)
+    end
+end
+local function sync_reactions(state,session,dt)
+    if session.rewind_playback or not (session.entries and session.karts and session.race and session.track and session.bus) then return end
+    state.rx_check=(state.rx_check or 0)-dt
+    if state.rx_check>0 and state.rx_session==session then return end
+    state.rx_check,state.rx_session=2,session
+    local level=require("game.core.reactions.level").current()
+    require("game.core.reactions.controller").configure(session,level,session.seed,reactions_sink(state))
 end
 -- Hits come from the race's own bus; a restarted race brings a new bus, so the listeners follow it.
 local function listen(state,session)
@@ -35,18 +56,19 @@ local function listen(state,session)
         driver_motion.rival_bump(m,data,side)
     end)
 end
-local function animate(visual,race_driver,kart,dt,phase,field)
+local function animate(visual,race_driver,kart,dt,phase,field,session,index)
     local clip,restart
     if visual.review_clip then
         clip,restart=driver_motion.present(visual.motion,visual.review_clip)
     elseif race_driver and race_driver.finished then
-        clip,restart=driver_motion.present_result(visual.motion,dt,driver_motion.result_clip(race_driver.position,nil,visual.motion.extra_clips,field))
+        local reacted=session and require("game.core.reactions.controller").finish_clip(session,index,visual.motion.extra_clips,field)
+        clip,restart=driver_motion.present_result(visual.motion,dt,reacted or driver_motion.result_clip(race_driver.position,nil,visual.motion.extra_clips,field))
     else
         clip,restart=driver_motion.step(visual.motion,dt,kart.speed or 0,kart.visual_steer or 0,
             {phase=phase,grounded=kart.grounded,boosted=(kart.boost_time or 0)>0,drifting=kart.drifting})
     end
     if restart then
-        play(visual.driver,clip,visual.review_loop)
+        play(visual.driver,clip,visual.review_loop,visual.motion.play_rate)
         -- the optional pedals follow the clip from the frame it (re)starts (docs/kart-pedals-and-calipers.md)
         if visual.pedals then visual.pedals.time=0 end
     end
@@ -242,11 +264,13 @@ function M.step(state,session,dt)
         -- freeze or resume clip playback without restarting anything
         state.paused=paused
         for _,visual in ipairs(state.entries) do
-            if visual.motion then go.set(model(visual.driver),"playback_rate",paused and 0 or 1) end
+            if visual.motion then go.set(model(visual.driver),"playback_rate",paused and 0 or visual.motion.play_rate or 1) end
         end
     end
     if paused then return end
     listen(state,session)
+    sync_reactions(state,session,dt)
+    if session.reactions then require("game.core.reactions.controller").step(session,dt) end
     local dry=tyres.dry(session)
     session.tyres=session.tyres or {}
     for i,k in ipairs(session.karts) do
@@ -291,7 +315,7 @@ function M.step(state,session,dt)
                 go.set(model(visual.driver),"cursor",math.min(.9999,known and (k.rewind_cursor or 0) or 0))
             else
                 visual.rewind_clip=nil
-                animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts)
+                animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts,session,i)
                 if session.rewind and not session.rewind.closed then
                     k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(model(visual.driver),"cursor")
                 end

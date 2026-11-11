@@ -21,14 +21,23 @@ local function set_driver(self,id)
     local s=self.sel;s.id=id
     for _,a in ipairs(self.actors) do a.leaving=.16 end
     if s.kart then karts.delete(s.kart);s.kart=nil end
-    local a=actors.create(id,vmath.vector3(ACTOR.x,0,ACTOR.z),vmath.quat_rotation_y(ACTOR.yaw))
+    -- Each driver's own idle (docs/character-reactions.md): a small, calm loop that fits the personality; plain stand_idle when reactions are off or reduced.
+    local personal=require("game.core.reactions.level").current()>=2 and "select_idle" or nil
+    local a=actors.create(id,vmath.vector3(ACTOR.x,0,ACTOR.z),vmath.quat_rotation_y(ACTOR.yaw),personal)
     if a then a.appearing=0;self.actors[#self.actors+1]=a;s.height=a.height else s.height=1.85 end
     if karts.has(id) then s.kart=karts.create(id,vmath.vector3(KART.x,0,KART.z),KART.yaw);s.kart_t=0;go.set_scale(.001,s.kart.root) end
     s.accent=accent(id)
-    print("SHOW_DRIVER "..id.." model="..tostring(a~=nil).." kart="..tostring(s.kart~=nil))
+    s.idle_clip,s.idle_at,s.idle_logged=a and personal or nil,self.time,false
+    print("SHOW_DRIVER "..id.." model="..tostring(a~=nil).." kart="..tostring(s.kart~=nil).." idle="..tostring(a and personal or "stand_idle"))
 end
 function M.update(self,dt,reduced)
     local s=self.sel
+    -- Probe evidence: one second after a driver appears, which clip is really playing (docs/character-reactions.md).
+    if s.idle_clip and not s.idle_logged and self.time-s.idle_at>1.2 then
+        local a=self.actors[#self.actors]
+        s.idle_logged=true
+        if a then print(string.format("SHOW_IDLE %s requested=%s playing=%s cursor=%.2f",tostring(s.id),s.idle_clip,tostring(go.get(a.url,"animation")==hash(s.idle_clip)),go.get(a.url,"cursor"))) end
+    end
     local id=state.champ_driver or "mika_blaze"
     if s.id~=id then set_driver(self,id) end
     local hub=state.champ_step~="driver"

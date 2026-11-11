@@ -157,6 +157,48 @@ def validate(root):
         need(number(row.get('gain'),.1,2) and number(row.get('effect'),0,1) and number(row.get('hazard'),0,1) and number(row.get('cap'),10,100),'invalid rivalry difficulty row '+mode['id'])
         need(last is None or row.get('effect',0)>=last,'rivalry intensity must not fall with the difficulty');last=row.get('effect',0)
     need(rows.get('warm_up',{}).get('hazard')==0 and rows.get('opening_act',{}).get('hazard')==0,'no hazard-side pressure on the forgiving difficulties')
+    # Character reactions (docs/character-reactions.md): twelve visual profiles, six drafted relationships that mirror the rivalry seeds, registered clips. Visual only.
+    rx=data.get('reactions',{})
+    names=rx.get('reactions',[])
+    need(rx.get('enabled') in (0,1) and rx.get('status')=='creative_draft' and 'no speech' in str(rx.get('note','')),'reactions need enabled 0/1, the creative_draft status and the no-speech note')
+    need(names==['focus','gaze','nod','shake','surprise','confident','disappointed'],'reactions list must be the eight-gesture vocabulary without the seated variants')
+    clips=rx.get('clips',{});frames=clips.get('frames',{})
+    flat=list(clips.get('seated',{}).values())+list(clips.get('standing',{}).values())+[clips.get('select')]
+    need(all(isinstance(c,str) and c in frames and type(frames[c]) is int and 10<=frames[c]<=130 for c in flat),'every reaction clip needs a frame count')
+    for key,name in clips.get('seated',{}).items():
+        for driver_id,asset in (( id,d.get('driver_asset')) for id,d in drivers.items()):
+            need(roster['driver_assets'][asset].get('motion_clips',{}).get('react_'+key)==name,'driver '+driver_id+' must register seated reaction clip '+name)
+    events=rx.get('events',{})
+    need(all(type(e.get('priority')) is int and 1<=e['priority']<=5 and number(e.get('chance'),.01,1) and number(e.get('cooldown'),0,600) and e.get('level') in (1,2,3) and number(e.get('window'),0,10) for e in events.values()),'invalid reaction event configuration')
+    need({'pre_race','race_start','overtake_completed','position_lost','close_duel','clean_pass','collision_received','collision_caused','hard_collision','near_miss','race_finished','podium_entered','championship_result'}<=set(events),'missing reaction events')
+    def weights_ok(w):return isinstance(w,dict) and bool(w) and all(k in names and type(v) is int and 0<v<=20 for k,v in w.items())
+    need(all(weights_ok(w) and e in events for e,w in rx.get('defaults',{}).items()),'invalid default reaction weights')
+    profiles=rx.get('profiles',{})
+    need(set(profiles)==set(drivers),'every driver needs exactly one reaction profile')
+    for id,pr in profiles.items():
+        need(number(pr.get('frequency'),.1,1.2) and number(pr.get('cooldown'),.5,2) and pr.get('face') in ('open','closed'),'invalid reaction profile '+id)
+        need(isinstance(pr.get('latency'),list) and len(pr['latency'])==2 and 0<=pr['latency'][0]<pr['latency'][1]<=1.5,'invalid reaction latency '+id)
+        need(isinstance(pr.get('rate'),list) and len(pr['rate'])==2 and .6<=pr['rate'][0]<pr['rate'][1]<=1.5,'invalid reaction rate range '+id)
+        need(all(weights_ok(w) and e in events or e in rx.get('defaults',{}) and weights_ok(w) for e,w in pr.get('weights',{}).items()),'invalid reaction weights '+id)
+        style=pr.get('style',{})
+        need(all(number(style.get(k),lo,hi) for k,lo,hi in (('amp',.4,1.5),('snap',0,1),('tilt',-8,8),('chest',.4,1.6),('brow',.4,1.6),('mouth',.4,1.6),('eyes',.4,1.6)) ) and style.get('asym') in (-1,1),'invalid reaction style '+id)
+        need(pr.get('idle',{}).get('kind') in ('sway','scan','relax','groove','bounce','elegant','breathe','steady') and number(pr.get('idle',{}).get('amp'),.2,1.5),'invalid select idle '+id)
+        need(set(pr.get('finish',{}))=={'win','lost_lead','comeback'} and all(v in ('victory','victory_small','defeat','idle') for v in pr['finish'].values()),'invalid reaction finish table '+id)
+    seed_pairs={(min(p[0],p[1]),max(p[0],p[1])):p[2] for p in rv.get('seeds',[])}
+    rels=rx.get('relationships',[])
+    need(len(rels)==6 and {(min(r.get('a'),r.get('b')),max(r.get('a'),r.get('b'))) for r in rels}==set(seed_pairs),'the six reaction relationships must be the six rivalry seed pairs')
+    for r in rels:
+        need(r.get('status')=='creative_draft' and r.get('bond')==seed_pairs.get((min(r.get('a'),r.get('b')),max(r.get('a'),r.get('b')))),'relationship '+str(r.get('a'))+'/'+str(r.get('b'))+' must stay a creative draft with the seed bond')
+        need(number(r.get('chance'),0,.5) and isinstance(r.get('events'),dict),'invalid relationship '+str(r.get('a')))
+        for event,sides in r.get('events',{}).items():
+            need((event in events or event in rx.get('defaults',{})) and set(sides)<={r['a'],r['b']} and all(weights_ok(w) for w in sides.values()),'invalid relationship event '+event)
+    lim=rx.get('limits',{})
+    need(number(lim.get('sample_hz'),1,30) and len(lim.get('radius',[]))==3 and len(lim.get('active_max',[]))==3 and lim.get('modes')=={'FULL':3,'REDUCED':1,'OFF':0},'invalid reaction limits')
+    from pathlib import Path as _P
+    for id in drivers:
+        folder=root/'assets/processed/drivers'/(id.replace('_','-')+'-animations')
+        for clip in flat:
+            need((folder/(clip+'.glb')).is_file(),'missing reaction clip '+id+'/'+clip+' (run tools/asset_import/reaction_clips.py)')
     race_entries=roster.get('race_entries',[])
     need(len(race_entries)==field,'competitive roster must fill the field')
     seen=set()

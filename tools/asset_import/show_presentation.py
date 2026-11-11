@@ -2,6 +2,8 @@
 import json
 
 STAND_CLIPS=('stand_idle','victory_stand','victory_stand_hold')
+# Character reactions for the podium and the selection screen (docs/character-reactions.md): standing gestures and the personal select idle, per rig.
+REACTION_CLIPS=('podium_gaze_left','podium_gaze_right','podium_nod','podium_shake','podium_confident','podium_disappointed','select_idle')
 DRIVERS=('mika-blaze','kira-pulse','tex-rivers','nia-solara','rhythm-kaur','zoe-volt','jax-monroe','luca-moretti','leo-cruz','sage-chen','valen-koa','imani-reed')
 
 ROOT=__import__('pathlib').Path(__file__).resolve().parents[2]
@@ -46,7 +48,7 @@ def artifacts():
         mesh='/assets/processed/drivers/'+slug+'.glb'
         out[stem+'.model']=f'mesh: "{mesh}"\nskeleton: "{mesh}"\nmaterials {{ name: "Surface" material: "/game/render/mika_skinned.material" }}\nanimations: "/{stem}.animationset"\ndefault_animation: "stand_idle"\n'
         # Original per-rig clips (no retargeting): standing celebrations / defeat for the podium, plus the supplementary trophy lift.
-        clips=[f'/assets/processed/drivers/{slug}-animations/{clip}.glb' for clip in STAND_CLIPS]
+        clips=[f'/assets/processed/drivers/{slug}-animations/{clip}.glb' for clip in STAND_CLIPS+REACTION_CLIPS]
         clips += [f'/assets/processed/presentation/{slug}/{clip}.glb' for clip in ('trophy_raise','trophy_hold')]
         out[stem+'.animationset']=''.join(f'animations {{ animation: "{p}" }}\n' for p in clips)
         out[stem+'.go']=f'components {{ id: "model" component: "/{stem}.model" }}\n'

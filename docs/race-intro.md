@@ -34,3 +34,7 @@ Every second anchor aims at `(0,3,-4)`. The repository's cathedral is currently 
 - `racing.intro_probe=1`: development-only read-only transition/grid assertions and frame/memory observations. Normal play does not collect measurements.
 
 Native evidence and execution outcomes are recorded in `docs/race-intro-verification.md`.
+
+## Driver reactions at the start
+
+The grid phase (or the countdown when the opening is skipped or off) is where the `pre_race` character reactions fire ([character-reactions.md](character-reactions.md)): one short head/face gesture for drivers near the player, with a glance toward a related rival on the next grid slot. Reactions are one-shot clips on the idle pose, survive the start pose cancel in `driver_motion`, never outlive the countdown by more than their own length and are skipped with the opening like everything else.

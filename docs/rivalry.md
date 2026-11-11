@@ -453,3 +453,7 @@ CAL_OUT=build/evidence/rivalry python3 tools/validation/ai_matrix.py summary min
 ./tools/defold build --output build/qa-rivalry
 RIFF_PROJECT_FILE=$PWD/build/qa-rivalry/game.projectc xvfb-run -a python3 tools/validation/race_polish.py build/qa-rivalry/engine/x86_64-linux/dmengine --seeds 731 --workers 5 --output build/evidence/rivalry-native/full
 ```
+
+## Visual reactions (read only)
+
+[Character reactions](character-reactions.md) read this module's output (`race_incident` with its conservative blame, and the grudge level of a pair) to choose a gesture for a driver: a blamed contact, a hard collision, a duel. They never write a grudge value, a bond, a decision parameter or a kart state. The six reaction relationships are the same six pairs as `rivalry.json -> seeds` (a validator keeps them identical) and are creative drafts.
