@@ -1,0 +1,48 @@
+{
+  "collected_at": "2026-11-10T22:20+01:00",
+  "os": {
+    "kernel": "7.2.15-200.fc44.x86_64",
+    "distro": "Fedora 44",
+    "session": "GNOME/Wayland (wayland-1)"
+  },
+  "cpu": {
+    "model": "AMD Ryzen AI 9 HX 370",
+    "threads": 24,
+    "governor": "powersave",
+    "cpu_freq_current_khz": null
+  },
+  "igpu": {
+    "name": "AMD Radeon Graphics (RADV STRIX1)",
+    "gl_renderer": "AMD Radeon 890M Graphics (radeonsi, strix1, ACO, DRM 3.64, 7.2.15-200.fc44.x86_64)",
+    "gl_vendor": "AMD",
+    "vulkan_device": "AMD Radeon Graphics (RADV STRIX1) via Vulkan 1.4.354 (vulkaninfo), Mesa 26.2.5",
+    "kernel_driver": "amdgpu DRM 3.64",
+    "shared_system_memory": true
+  },
+  "dgpu": {
+    "present": "NVIDIA RTX 5070 Laptop (nvidia 580.119.02)",
+    "used_by_game": false,
+    "proof": "engine log line 'Vulkan device selected: AMD Radeon Graphics (RADV STRIX1)' in both smoke logs"
+  },
+  "ram": {
+    "total_kib": 49092524,
+    "game_metric": "VmRSS only (shared-memory iGPU: no trustworthy dedicated VRAM number; never summed)"
+  },
+  "display": {
+    "monitor": "2560x1600@164.97Hz eDP-1",
+    "benchmark": "1280x720 windowed (display.width/height), vsync off, frame_limit off — harness defaults"
+  },
+  "game_backend": "Vulkan",
+  "thermal_at_capture": {
+    "gpu_temp_c": "unavailable",
+    "throttle_events": "n/a"
+  },
+  "tools": {
+    "glxinfo": "mesa-utils",
+    "vulkaninfo": "vulkan-tools",
+    "mangohud": "present",
+    "amdgpu_top": "missing (RSS via /proc instead)",
+    "wmctrl": "missing -> session-local /tmp/benchbin/wmctrl shim; window size asserted from RENDER_BENCHMARK payload instead"
+  },
+  "notes": "Level-1 runs: identical project content/config; engine pin differs only. iGPU metrics: GTT/shared reported separately, never summed with RAM."
+}

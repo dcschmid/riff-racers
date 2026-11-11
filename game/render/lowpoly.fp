@@ -293,7 +293,7 @@ void main() {
     if (native_lighting.x > 0.5) {
         vec3 view_position = (mtx_view * vec4(var_world, 1.0)).xyz;
         vec3 view_normal = normalize(mat3(mtx_view) * n);
-        vec3 native_color = ambient_light() + diffuse_lambert(view_normal, view_position);
+        vec3 native_color = ambient_light() + diffuse_lambert(view_normal, view_position, mtx_view);
         illumination *= clamp(native_color, vec3(.65), vec3(1.2));
     }
 

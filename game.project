@@ -31,7 +31,7 @@ max_fixed_timesteps = 2
 max_collision_object_count = 1600
 
 [collection]
-max_instances = 2048
+max_instances = 4096
 
 [resource]
 max_resources = 8192

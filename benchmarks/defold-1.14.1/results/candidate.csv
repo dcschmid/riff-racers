@@ -1,0 +1,13 @@
+metric,value
+fps,74.190055866998
+frames,891
+max_ms,33.820867538452
+median_ms,13.557910919189
+p95_ms,18.10097694397
+p99_ms,22.433042526245
+render_height,1080
+render_scale,1
+render_width,1920
+rss_peak_kb,
+runs,3
+tier,HIGH

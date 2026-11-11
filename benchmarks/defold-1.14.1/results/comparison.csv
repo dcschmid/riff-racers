@@ -1,0 +1,7 @@
+metric,baseline_1140,candidate_1141,delta_pct,verdict
+fps,72.154,74.19,2.82,PASS
+median_ms,13.997,13.558,-3.14,PASS
+p95_ms,17.602,18.101,2.83,PASS
+p99_ms,22.166,22.433,1.2,PASS
+max_ms,30.537,33.821,10.75,REGRESSION
+rss_peak_kb,,,,NOT MEASURED
