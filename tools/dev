@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Riff Racers developer tools (Sprint 6): Lua DAP tests, native MP4 recording, bug report packages.
+
+Debug engines only. Every command that starts an engine runs it inside a private network namespace (loopback only), because the
+engine service of a Defold debug engine listens on every interface. Outputs: build/dev/<kind>/<timestamp>-<name>/ and bugreports/
+(both git-ignored). Docs: docs/engineering/sprint-6/.
+
+  ./tools/dev dap-test [--case race|late-start|ai|pit-state|rewind|pit-stop|all]   native Lua DAP against the real game
+  ./tools/dev record [--seconds 20] [--fps 30] [--track ...]    HTTP-driven MP4 of a real race, verified with ffprobe
+  ./tools/dev lua-record --case basic|resize|unwritable|conflict|race-end|all      Lua recorder state machine against the real engine
+  ./tools/dev bugreport --title T [--seconds 15] ...            run a scenario, record it and assemble bugreports/RR-BUG-NNNN
+  ./tools/dev capture [CAP-01..CAP-08] [--fps 60] [--audio]     capture studio (x11grab, optional game audio)
+  ./tools/dev perf --groups A0,A,B30,B60,C0,C1,C2,S0[,D]        performance groups on the Radeon 890M
+  ./tools/dev release-check                                     release engine carries no developer service
+  ./tools/dev verify-mp4 FILE [--fps N]                         ffprobe/ffmpeg evidence for any MP4
+  ./tools/dev verify-bugreport DIR                              completeness and checksum check of a package
+
+One engine at a time (build/dev/.engine.lock). Exit codes: 0 ok, 1 failed, 2 BLOCKED (missing prerequisite, never a pass).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dev_lib.common import ROOT, Blocked, ensure_private_netns, utc_stamp  # noqa: E402
+
+BASE_RACE = ['racing.boot_mode=race', 'racing.autoplay=1', 'racing.race_seed=731', 'racing.difficulty=warm_up', 'racing.weather=off']
+
+
+def run_dir(kind, name):
+    path = ROOT / 'build/dev' / kind / (utc_stamp() + '-' + name)
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def race_configs(args):
+    configs = [c for c in BASE_RACE if not c.startswith('racing.difficulty=')] + ['racing.difficulty=' + args.difficulty, 'racing.track=' + args.track,
+                                                                                   'racing.preferences=dev-' + args.command, 'racing.devtools=1']
+    return configs + list(args.config or [])
+
+
+def add_race_options(p):
+    p.add_argument('--track', default='iron_chorus', choices=['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'])
+    p.add_argument('--difficulty', default='warm_up')
+    p.add_argument('--size', default='1280x720')
+    p.add_argument('--config', action='append', help='extra --config=KEY=VALUE for the engine (repeatable)')
+    p.add_argument('--display', choices=['nested', 'real'], default='nested', help='nested = private Xwayland (default); real = the desktop')
+
+
+def cmd_record(args, bug=False):
+    from dev_lib import bugreport, capture
+    from dev_lib.common import Engine
+    size = tuple(int(v) for v in args.size.split('x'))
+    out = run_dir('record', args.name or args.track)
+    configs = race_configs(args)
+    with Engine(out, configs=configs, size=size, display=args.display) as engine:
+        engine.wait_for(r'RR_DEVTOOLS \{"event":"ready"', 120, 'race start (devtools ready)')
+        engine.wait_for(r'RR_EV \{[^}]*"event":"phase"[^}]*"phase":"racing"', 180, 'racing phase')
+        from dev_lib.xkeys import XSession
+        keys, marked = XSession(engine.x.display), []
+
+        def during(elapsed):          # one numbered bug-report marker (Delete key) in the middle of the take: the report then carries an RR_CTX snapshot
+            if elapsed > args.seconds * 0.4 and not marked:
+                marked.append(elapsed)
+                keys.key('Delete')
+
+        receipt = capture.record(engine, args.seconds, args.fps, out, args.name or ('RR_%s_%s' % (utc_stamp(), args.track)), during=during, expect_size=size)
+        log = engine.log()
+    print(json.dumps({'verdict': receipt['media']['verdict'], 'file': receipt['download']['path'], 'effective_fps': receipt['media']['timing'].get('effective_fps'),
+                      'finalize_s': receipt['finalize_s'], 'size': receipt['download']['size']}, indent=1))
+    if bug:
+        m = receipt['media']
+        info = '%sx%s %s, %.1f s, %s fps effective (%d requested), decode %s, sha256 %s' % (m['probe']['width'], m['probe']['height'], m['probe']['codec'], m['probe']['duration'],
+                                                                                       m['timing'].get('effective_fps'), args.fps, m['checks']['decodes_without_errors'], receipt['sha256_local'][:12])
+        package = bugreport.create(args.title, log, recording=receipt['download']['path'], recording_info=info, launch_configs=configs, steps=args.step or [], expected=args.expected,
+                                   actual=args.actual, classification=args.classification, seed=731, affected=args.affected or [], profile='bug (%d fps)' % args.fps, window=args.size)
+        verdict = bugreport.verify(package)
+        print('bug report:', package, verdict['verdict'], verdict['problems'])
+        return 0 if verdict['verdict'] == 'PASS' else 1
+    return 0 if receipt['media']['verdict'] == 'PASS' else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest='command', required=True)
+    d = sub.add_parser('dap-test')
+    d.add_argument('--case', choices=['race', 'late-start', 'ai', 'pit-state', 'rewind', 'pit-stop', 'all'], default='race')
+    for name in ('record', 'bugreport'):
+        p = sub.add_parser(name)
+        add_race_options(p)
+        p.add_argument('--seconds', type=float, default=15)
+        p.add_argument('--fps', type=int, default=30)
+        p.add_argument('--name')
+        if name == 'bugreport':
+            p.add_argument('--title', required=True)
+            p.add_argument('--step', action='append')
+            p.add_argument('--expected', default='')
+            p.add_argument('--actual', default='')
+            p.add_argument('--affected', action='append')
+            p.add_argument('--classification', choices=['reproducible', 'single observation'], default='single observation')
+    lr = sub.add_parser('lua-record')
+    lr.add_argument('--case', choices=['basic', 'resize', 'unwritable', 'conflict', 'race-end', 'all'], default='basic')
+    pf = sub.add_parser('perf')
+    pf.add_argument('--groups', default='A0,A,B30,B60,C0,C1,C2')
+    pf.add_argument('--seconds', type=float, default=60)
+    pf.add_argument('--track', default='iron_chorus')
+    pf.add_argument('--release-dir', help='build/<dir> of ./tools/defold build --variant release --output build/<dir>: adds group D')
+    cp = sub.add_parser('capture')
+    cp.add_argument('ids', nargs='*', help='CAP-01 .. CAP-08 (default: all)')
+    cp.add_argument('--fps', type=int, default=60)
+    cp.add_argument('--size', default='1280x720')
+    cp.add_argument('--audio', action='store_true', help='record game audio from a temporary virtual sink (default sink untouched)')
+    cp.add_argument('--seconds', type=float)
+    rc = sub.add_parser('release-check')
+    rc.add_argument('--release-dir', default='build/release-check', help='output of ./tools/defold build --variant release --output build/release-check')
+    v = sub.add_parser('verify-mp4')
+    v.add_argument('file')
+    v.add_argument('--fps', type=int)
+    b = sub.add_parser('verify-bugreport')
+    b.add_argument('directory')
+    args = parser.parse_args()
+    if args.command in ('dap-test', 'record', 'bugreport', 'lua-record', 'perf', 'capture', 'release-check'):
+        ensure_private_netns([sys.executable, __file__, *sys.argv[1:]])
+    try:
+        if args.command == 'dap-test':
+            from dev_lib import dap_scenarios
+            out = run_dir('dap', args.case)
+            failed = 0
+            for case in (['race', 'late-start', 'ai', 'pit-state', 'rewind'] if args.case == 'all' else [args.case]):
+                result = {'race': dap_scenarios.race_start, 'pit-stop': dap_scenarios.pit_stop, 'late-start': dap_scenarios.late_start,
+                          'ai': lambda o: dap_scenarios.inspect_case(o, 'ai'), 'pit-state': lambda o: dap_scenarios.inspect_case(o, 'pit-state'),
+                          'rewind': lambda o: dap_scenarios.inspect_case(o, 'rewind')}[case](out)
+                failed += 'error' in result
+                print(case, 'ERROR: ' + result['error'] if 'error' in result else 'OK', '->', out)
+            return 1 if failed else 0
+        if args.command == 'release-check':
+            from dev_lib import release_check
+            from dev_lib.common import engine_path
+            base = ROOT / args.release_dir
+            out = run_dir('release', 'check')
+            rel_bin, rel_proj = base / 'engine/x86_64-linux/dmengine', base / 'game.projectc'
+            report = {'static_strings': release_check.static_report(engine_path('debug'), rel_bin)}
+            report['release_runtime'] = release_check.release_runtime(out, rel_bin, rel_proj)
+            report['debug_inert'] = release_check.debug_inert(out)
+            from dev_lib.common import write_json
+            write_json(out / 'release-check.json', report)
+            bad = [p for p, v in report['static_strings'].items() if v['release']]
+            rt, di = report['release_runtime'], report['debug_inert']
+            ok = (not bad and rt['alive_after_keys'] and not rt['tcp_listeners'] and not rt['forbidden_log_lines'] and not rt['recordings_created'] and not rt['script_errors']
+                  and not di['rr_lines'] and not di['dap_listening_line'] and di['alive'])
+            print('release-check', 'PASS' if ok else 'FAIL', '->', out / 'release-check.json')
+            return 0 if ok else 1
+        if args.command == 'capture':
+            from dev_lib import capture_studio
+            out = run_dir('capture', 'studio')
+            size = tuple(int(v) for v in args.size.split('x'))
+            failed = 0
+            for cap_id in args.ids or sorted(capture_studio.SCENARIOS):
+                result = capture_studio.capture(out, cap_id, fps=args.fps, size=size, audio=args.audio, seconds=args.seconds)
+                verdict = result.get('media', {}).get('verdict', result.get('status'))
+                failed += verdict == 'FAIL'
+                print(cap_id, verdict, result.get('file', ''))
+            print('->', out)
+            return 1 if failed else 0
+        if args.command == 'perf':
+            from dev_lib import perf_groups
+            release = None
+            if args.release_dir:
+                base = ROOT / args.release_dir
+                release = {'engine': base / 'engine/x86_64-linux/dmengine', 'project': base / 'game.projectc'}
+            out = run_dir('perf', args.track)
+            perf_groups.run(out, args.groups.split(','), seconds=args.seconds, track=args.track, release=release)
+            print('results ->', out / 'perf-results.json')
+            return 0
+        if args.command == 'lua-record':
+            from dev_lib import lua_scenarios
+            out = run_dir('lua-record', args.case)
+            failed = 0
+            for case in (['basic', 'resize', 'unwritable', 'conflict', 'race-end'] if args.case == 'all' else [args.case.replace('-', '_')]):
+                result = getattr(lua_scenarios, case.replace('-', '_'))(out)
+                failed += 'error' in result
+                print(case, 'ERROR: ' + result['error'] if 'error' in result else 'OK', '->', out)
+            return 1 if failed else 0
+        if args.command in ('record', 'bugreport'):
+            return cmd_record(args, bug=args.command == 'bugreport')
+        if args.command == 'verify-mp4':
+            from dev_lib import media
+            report = media.verify(args.file, expect_fps=args.fps)
+            print(json.dumps(report, indent=1))
+            return 0 if report['verdict'] == 'PASS' else 1
+        if args.command == 'verify-bugreport':
+            from dev_lib import bugreport
+            result = bugreport.verify(args.directory)
+            print(json.dumps(result, indent=1))
+            return 0 if result['verdict'] == 'PASS' else 1
+    except Blocked as error:
+        print('BLOCKED:', error, file=sys.stderr)
+        return 2
+    return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -89,3 +89,7 @@ key_trigger { input: KEY_BACKSPACE action: "key_backspace" }
 key_trigger { input: KEY_LSHIFT action: "key_lshift" }
 key_trigger { input: KEY_LCTRL action: "key_lctrl" }
 gamepad_trigger { input: GAMEPAD_RPAD_LEFT action: "pad_west" }
+
+# Sprint 6 developer tools (docs/engineering/sprint-6): handled only by development engines started with racing.devtools=1; inert everywhere else.
+key_trigger { input: KEY_END action: "dev_record" }
+key_trigger { input: KEY_DEL action: "dev_marker" }

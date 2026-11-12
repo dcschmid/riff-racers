@@ -4,6 +4,10 @@
 /.internal/
 /.cache/
 
+# Sprint 6 developer tools: bug report packages and captures (videos stay local; build/dev is already under /build/)
+/bugreports/
+/captures/
+
 # Python caches
 __pycache__/
 *.py[cod]

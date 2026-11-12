@@ -19,6 +19,9 @@ after edits stop, rebuild, rerun: `defold_hot_reload` reports success but a game
 `defold_clean` (deletes `build/`) and `defold_bundle` are disabled; ask before `game.project` or dependency changes.
 `./tools/validate` and `./tools/defold` stay authoritative; never run them concurrently with an MCP build.
 See `docs/handoff.md` for safe Qwen tasks and tasks requiring stronger-model judgment.
+Developer tools (Sprint 6, `docs/engineering/sprint-6/`): `./tools/dev` runs Lua DAP tests, native MP4 recording (HTTP), bug report packages, capture scenarios, perf groups and release checks
+against a DEBUG engine inside a private network namespace (the engine service listens on every interface). An attached DAP client slows the race scene ~28x: attach, read, detach.
+In-game tools exist only with `--config=racing.devtools=1` (End = record, Delete = marker); `game.project` is untouched.
 Recall TinyContext before rediscovering prior project decisions. Prefer srcwalk for
 structural navigation. Codex is the explicit stronger worker/planner; Claude review
 is optional. Do not delegate automatically.
