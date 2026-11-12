@@ -1,3 +1,6 @@
+> **LEGACY (2026-11-11):** the Flatpak `org.blender.Blender` is not installed on this machine any more; Blender is a native tarball install (`~/.local/opt/blender-<ver>-linux-x64`, launchers `blender-5.2`, `blender-5.3`).
+> Read `docs/blender-mcp.md`. This note is kept for machines that still use the Flatpak (sandbox `/tmp`, `--filesystem` rules).
+
 # Blender Flatpak Notes
 
 Riff Racers currently uses the Flathub Blender package:

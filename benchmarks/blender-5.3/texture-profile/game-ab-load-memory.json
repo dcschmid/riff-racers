@@ -1,0 +1,577 @@
+{
+ "base": {
+  "iron_chorus": {
+   "start_to_race_s": [
+    7.61,
+    7.8,
+    7.85
+   ],
+   "start_to_race_median_s": 7.8,
+   "total_self_ms": 2589.5,
+   "texture_self_ms": 87.1,
+   "cubemap_texturec": [],
+   "rss_mib": [
+    431.7,
+    430.7,
+    431.1
+   ],
+   "pss_mib": [
+    380.0,
+    379.0,
+    379.4
+   ],
+   "vram_mib": [
+    180.3,
+    180.2,
+    180.2
+   ],
+   "gtt_mib": [
+    252.7,
+    252.7,
+    252.6
+   ]
+  },
+  "razorline_riot": {
+   "start_to_race_s": [
+    8.8,
+    8.55,
+    8.83
+   ],
+   "start_to_race_median_s": 8.8,
+   "total_self_ms": 3660.5,
+   "texture_self_ms": 87.7,
+   "cubemap_texturec": [],
+   "rss_mib": [
+    509.0,
+    510.0,
+    510.4
+   ],
+   "pss_mib": [
+    457.4,
+    458.3,
+    458.8
+   ],
+   "vram_mib": [
+    180.2,
+    180.2,
+    180.2
+   ],
+   "gtt_mib": [
+    368.0,
+    367.6,
+    366.7
+   ]
+  },
+  "cathedral_of_ash": {
+   "start_to_race_s": [
+    6.91,
+    6.76,
+    6.87
+   ],
+   "start_to_race_median_s": 6.87,
+   "total_self_ms": 1623.4,
+   "texture_self_ms": 77.4,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/cathedral-vault.texturec",
+     "self_ms": 19.239,
+     "took_ms": 53.19,
+     "pre_ms": 0.014,
+     "create_ms": 0.122
+    }
+   ],
+   "rss_mib": [
+    319.1,
+    320.6,
+    317.6
+   ],
+   "pss_mib": [
+    267.4,
+    268.9,
+    266.0
+   ],
+   "vram_mib": [
+    180.2,
+    180.2,
+    180.2
+   ],
+   "gtt_mib": [
+    134.5,
+    134.0,
+    134.4
+   ]
+  },
+  "machine_reign": {
+   "start_to_race_s": [
+    7.04,
+    6.97,
+    7.06
+   ],
+   "start_to_race_median_s": 7.04,
+   "total_self_ms": 1795.5,
+   "texture_self_ms": 77.6,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/thunder-storm.texturec",
+     "self_ms": 19.949,
+     "took_ms": 53.049,
+     "pre_ms": 0.023,
+     "create_ms": 0.095
+    }
+   ],
+   "rss_mib": [
+    334.4,
+    335.1,
+    335.0
+   ],
+   "pss_mib": [
+    282.7,
+    283.4,
+    283.3
+   ],
+   "vram_mib": [
+    180.2,
+    180.2,
+    180.2
+   ],
+   "gtt_mib": [
+    160.5,
+    158.7,
+    159.8
+   ]
+  },
+  "frostfire_run": {
+   "start_to_race_s": [
+    7.03,
+    7.01,
+    7.0
+   ],
+   "start_to_race_median_s": 7.01,
+   "total_self_ms": 1813.3,
+   "texture_self_ms": 85.2,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/frostfire-dual.texturec",
+     "self_ms": 20.45,
+     "took_ms": 52.97,
+     "pre_ms": 0.013,
+     "create_ms": 0.083
+    }
+   ],
+   "rss_mib": [
+    333.2,
+    331.6,
+    331.4
+   ],
+   "pss_mib": [
+    281.5,
+    280.1,
+    279.8
+   ],
+   "vram_mib": [
+    180.2,
+    180.2,
+    180.2
+   ],
+   "gtt_mib": [
+    155.3,
+    158.6,
+    158.4
+   ]
+  }
+ },
+ "profile": {
+  "iron_chorus": {
+   "start_to_race_s": [
+    7.97,
+    7.95,
+    7.99
+   ],
+   "start_to_race_median_s": 7.97,
+   "total_self_ms": 2787.3,
+   "texture_self_ms": 231.0,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/iron-day.texturec",
+     "self_ms": 170.092,
+     "took_ms": 180.192,
+     "pre_ms": 167.692,
+     "create_ms": 0.106
+    }
+   ],
+   "rss_mib": [
+    428.3,
+    430.0,
+    430.7
+   ],
+   "pss_mib": [
+    376.7,
+    378.4,
+    379.0
+   ],
+   "vram_mib": [
+    159.1,
+    159.1,
+    159.1
+   ],
+   "gtt_mib": [
+    252.8,
+    253.9,
+    252.5
+   ]
+  },
+  "razorline_riot": {
+   "start_to_race_s": [
+    9.03,
+    8.87,
+    8.92
+   ],
+   "start_to_race_median_s": 8.92,
+   "total_self_ms": 3871.4,
+   "texture_self_ms": 160.0,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/razorline-dusk.texturec",
+     "self_ms": 104.188,
+     "took_ms": 114.153,
+     "pre_ms": 101.155,
+     "create_ms": 0.112
+    }
+   ],
+   "rss_mib": [
+    508.7,
+    508.8,
+    509.5
+   ],
+   "pss_mib": [
+    457.0,
+    457.2,
+    457.9
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    367.8,
+    367.9,
+    366.8
+   ]
+  },
+  "cathedral_of_ash": {
+   "start_to_race_s": [
+    6.97,
+    6.9,
+    6.96
+   ],
+   "start_to_race_median_s": 6.96,
+   "total_self_ms": 1725.3,
+   "texture_self_ms": 136.3,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/cathedral-vault.texturec",
+     "self_ms": 80.797,
+     "took_ms": 89.367,
+     "pre_ms": 76.702,
+     "create_ms": 0.094
+    }
+   ],
+   "rss_mib": [
+    320.5,
+    318.9,
+    319.0
+   ],
+   "pss_mib": [
+    268.8,
+    267.4,
+    267.5
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    134.5,
+    134.0,
+    133.8
+   ]
+  },
+  "machine_reign": {
+   "start_to_race_s": [
+    7.09,
+    7.15,
+    7.05
+   ],
+   "start_to_race_median_s": 7.09,
+   "total_self_ms": 1871.5,
+   "texture_self_ms": 148.0,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/thunder-storm.texturec",
+     "self_ms": 85.897,
+     "took_ms": 94.648,
+     "pre_ms": 81.525,
+     "create_ms": 0.103
+    }
+   ],
+   "rss_mib": [
+    335.1,
+    335.2,
+    333.5
+   ],
+   "pss_mib": [
+    283.5,
+    283.5,
+    281.9
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    160.3,
+    158.8,
+    158.7
+   ]
+  },
+  "frostfire_run": {
+   "start_to_race_s": [
+    7.08,
+    7.11,
+    7.05
+   ],
+   "start_to_race_median_s": 7.08,
+   "total_self_ms": 1859.6,
+   "texture_self_ms": 151.9,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/frostfire-dual.texturec",
+     "self_ms": 94.613,
+     "took_ms": 103.101,
+     "pre_ms": 90.182,
+     "create_ms": 0.103
+    }
+   ],
+   "rss_mib": [
+    332.3,
+    331.5,
+    332.0
+   ],
+   "pss_mib": [
+    280.6,
+    279.8,
+    280.4
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    155.9,
+    155.0,
+    155.8
+   ]
+  }
+ },
+ "profile_rgba": {
+  "iron_chorus": {
+   "start_to_race_s": [
+    8.05,
+    7.97,
+    7.84
+   ],
+   "start_to_race_median_s": 7.97,
+   "total_self_ms": 2811.1,
+   "texture_self_ms": 227.5,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/iron-day.texturec",
+     "self_ms": 170.536,
+     "took_ms": 179.568,
+     "pre_ms": 168.083,
+     "create_ms": 0.096
+    }
+   ],
+   "rss_mib": [
+    429.7,
+    429.0,
+    428.1
+   ],
+   "pss_mib": [
+    375.0,
+    374.5,
+    373.6
+   ],
+   "vram_mib": [
+    159.1,
+    159.1,
+    159.1
+   ],
+   "gtt_mib": [
+    253.7,
+    253.7,
+    253.2
+   ]
+  },
+  "razorline_riot": {
+   "start_to_race_s": [
+    8.88,
+    8.95,
+    8.87
+   ],
+   "start_to_race_median_s": 8.88,
+   "total_self_ms": 3790.7,
+   "texture_self_ms": 163.2,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/razorline-dusk.texturec",
+     "self_ms": 104.616,
+     "took_ms": 115.079,
+     "pre_ms": 100.671,
+     "create_ms": 0.109
+    }
+   ],
+   "rss_mib": [
+    510.6,
+    509.8,
+    510.6
+   ],
+   "pss_mib": [
+    455.9,
+    455.2,
+    455.9
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    366.6,
+    367.9,
+    366.4
+   ]
+  },
+  "cathedral_of_ash": {
+   "start_to_race_s": [
+    6.97,
+    6.93,
+    6.93
+   ],
+   "start_to_race_median_s": 6.93,
+   "total_self_ms": 1692.8,
+   "texture_self_ms": 141.1,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/cathedral-vault.texturec",
+     "self_ms": 79.171,
+     "took_ms": 88.128,
+     "pre_ms": 76.65,
+     "create_ms": 0.1
+    }
+   ],
+   "rss_mib": [
+    319.8,
+    319.9,
+    319.4
+   ],
+   "pss_mib": [
+    265.2,
+    265.3,
+    264.7
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    134.1,
+    134.5,
+    134.0
+   ]
+  },
+  "machine_reign": {
+   "start_to_race_s": [
+    7.07,
+    7.0,
+    7.03
+   ],
+   "start_to_race_median_s": 7.03,
+   "total_self_ms": 1828.3,
+   "texture_self_ms": 144.9,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/thunder-storm.texturec",
+     "self_ms": 86.647,
+     "took_ms": 95.401,
+     "pre_ms": 82.506,
+     "create_ms": 0.104
+    }
+   ],
+   "rss_mib": [
+    335.2,
+    336.5,
+    336.0
+   ],
+   "pss_mib": [
+    280.6,
+    281.9,
+    281.3
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    158.5,
+    160.1,
+    158.5
+   ]
+  },
+  "frostfire_run": {
+   "start_to_race_s": [
+    7.07,
+    7.03,
+    7.06
+   ],
+   "start_to_race_median_s": 7.06,
+   "total_self_ms": 1850.8,
+   "texture_self_ms": 144.1,
+   "cubemap_texturec": [
+    {
+     "path": "/game/render/frostfire-dual.texturec",
+     "self_ms": 92.893,
+     "took_ms": 101.229,
+     "pre_ms": 89.333,
+     "create_ms": 0.104
+    }
+   ],
+   "rss_mib": [
+    333.1,
+    332.3,
+    332.9
+   ],
+   "pss_mib": [
+    278.5,
+    277.8,
+    278.2
+   ],
+   "vram_mib": [
+    159.2,
+    159.2,
+    159.2
+   ],
+   "gtt_mib": [
+    155.2,
+    158.4,
+    158.8
+   ]
+  }
+ }
+}

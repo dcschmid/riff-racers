@@ -46,5 +46,5 @@ signing and Lua/code compatibility need stronger-model review.
 Official references: [Live Update manual](https://defold.com/manuals/live-update/),
 [Live Update API](https://defold.com/ref/stable/liveupdate-lua/),
 [collection proxies](https://defold.com/manuals/collection-proxy/).
-Use the pinned 1.14.0 API when implementation begins; do not disable its manifest
+Use the pinned 1.14.1 API when implementation begins; do not disable its manifest
 verification to work around incompatibility.

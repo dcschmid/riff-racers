@@ -1,0 +1,14 @@
+{
+ "name": "tc",
+ "profile": true,
+ "bob_seconds": 13.7,
+ "texturec_bytes": {
+  "iron-night.texturec": 6292309,
+  "thunder-storm.texturec": 6292309,
+  "iron-day.texturec": 6292309,
+  "frostfire-dual.texturec": 6292309,
+  "razorline-dusk.texturec": 6292309,
+  "cathedral-vault.texturec": 6292309
+ },
+ "archive_bytes": 3695289
+}

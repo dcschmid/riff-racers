@@ -1,0 +1,59 @@
+[
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "kart_body",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.161,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/mesh/hard-rock-kart.glb",
+   "bytes": 470224,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "kart_body",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.12,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/hard-rock-kart.glb",
+   "bytes": 470224,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "kart_body",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.14,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/mesh/hard-rock-kart.glb",
+   "bytes": 470224,
+   "opts": {}
+  },
+  "fail": []
+ }
+]

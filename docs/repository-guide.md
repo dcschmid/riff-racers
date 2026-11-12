@@ -66,7 +66,7 @@ engine capacities and explicit separate LOD preservation remain valid.
 
 ## Build, verification and distribution
 
-`tools/defold` and `tools/defold_build.py` use pinned Defold 1.14.0. `tools/validate`
+`tools/defold` and `tools/defold_build.py` use pinned Defold 1.14.1. `tools/validate`
 runs content/license/source checks, Lua suites and Python discovery. Native runtime
 probes under `tools/validation` exercise the game through the same wrapper.
 `tools/render_audit/{capture,benchmark,skybox,skyboxes}.py` remain current visual,

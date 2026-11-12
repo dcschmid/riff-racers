@@ -1,0 +1,58 @@
+{
+ "variants": {
+  "Crate_png52": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.2/crate_png.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "tex": {
+    "tex0": "/assets/Crate_png52.glb/images/src_crate_basecolor_0.png"
+   }
+  },
+  "Crate_png53": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_png.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "tex": {
+    "tex0": "/assets/Crate_png53.glb/images/src_crate_basecolor_0.png"
+   }
+  },
+  "Crate_webp53": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_webp.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "tex": {
+    "tex0": "/assets/Crate_webp53.glb/images/src_crate_basecolor_1.png"
+   }
+  },
+  "Crate_ktx2": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_ktx2.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "tex": {
+    "tex0": "/assets/Crate_ktx2.glb/images/src_crate_basecolor_0.ktx2"
+   }
+  },
+  "Crate_ktx2fb": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_ktx2.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "tex": {
+    "tex0": "/assets/Crate_ktx2fb.glb/images/src_crate_basecolor_1.png"
+   }
+  },
+  "Crate_ktx2z": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_ktx2_zstd.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "tex": {
+    "tex0": "/assets/Crate_ktx2z.glb/images/src_crate_basecolor_0.ktx2"
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "Mika_P": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface"
+  },
+  "Mika_Mo": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Mo_noq/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface"
+  },
+  "Mika_Moq": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Mo_q/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface"
+  },
+  "Kart_P": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  },
+  "Kart_Mo": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Mo_noq/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  },
+  "Kart_Moq": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Mo_q/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  }
+ }
+}

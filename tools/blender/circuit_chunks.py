@@ -55,7 +55,12 @@ def export_chunks(track, out_dir, only=None):
     vertex = nodes.get('Color Attribute') or next((n for n in nodes if n.type in ('VERTEX_COLOR', 'ATTRIBUTE')), None)
     if vertex is None:
         vertex = nodes.new('ShaderNodeVertexColor')
-    vertex.layer_name = 'Color'
+    # Blender 5.3's glTF importer creates a generic Attribute node (attribute_name) where 5.2 created the Color Attribute node (layer_name).
+    if vertex.type == 'ATTRIBUTE':
+        vertex.attribute_type = 'GEOMETRY'
+        vertex.attribute_name = 'Color'
+    else:
+        vertex.layer_name = 'Color'
     mat.node_tree.links.new(vertex.outputs['Color'], nodes.get('Principled BSDF').inputs['Base Color'])
     for cid, members in groups.items():
         if not members:

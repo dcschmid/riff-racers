@@ -2,7 +2,7 @@
 
 These are project defaults. If the existing Riff Racers repository already defines stricter conventions, the repository wins.
 Use `.claude/skills/riff-racers-3d/references/defold-export.md` and
-`docs/3d-asset-standard.md` for the confirmed Defold 1.14.0 binding; this helper
+`docs/3d-asset-standard.md` for the confirmed Defold 1.14.1 binding; this helper
 does not establish a new material, collision naming or external-engine contract.
 
 ## Units and scale

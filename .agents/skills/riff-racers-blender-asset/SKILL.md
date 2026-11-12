@@ -1,6 +1,6 @@
 ---
 name: riff-racers-blender-asset
-description: Technical delivery helper for the riff-racers-3d coordinator, with established Riff Racers Blender templates, provenance, collision and GLB export guidance for Defold 1.14.0.
+description: Technical delivery helper for the riff-racers-3d coordinator, with established Riff Racers Blender templates, provenance, collision and GLB export guidance for Defold 1.14.1.
 ---
 
 # Riff Racers Blender Asset Creator
@@ -30,6 +30,8 @@ Prefer the bundled launcher:
 ```
 
 It detects a native Blender executable first and falls back to the Flatpak installation. Set `RIFF_BLENDER_MODE=flatpak` to force Flatpak.
+
+**State on this machine (2026-11-11):** Blender is a native build, there is no Flatpak, and **Blender 5.3.0 is the only installed version** (launchers `blender` and `blender-5.3`; 5.2.x removed at the owner's request). `./tools/assets build` fails on 5.3 until the owner approves the pipeline patch FR-7 (`docs/engineering/blender-5.3/patches/`), because the 5.3 glTF importer creates an Attribute node instead of a Color Attribute node. Facts, exporter-option changes and the measured equivalence between 5.2.x and 5.3: `.claude/skills/riff-racers-3d/references/blender-versions-and-compression.md`. The MCP setup is `docs/blender-mcp.md`.
 
 Do not rewrite the asset pipeline to depend on host-installed Blender Python packages. The scripts in this skill are deliberately self-contained and use `bpy`.
 
@@ -208,8 +210,8 @@ Examples for Iron Chorus:
 
 ## Blender MCP behavior
 
-The one Blender surface is MCP for Blender (`ahujasid/mcp-for-blender`, pinned 2.1.9; MCP server `blender`; add-on on `localhost:9876` in the
-Flatpak Blender). Setup, safe mode and traps: `docs/blender-mcp.md`. When the server is available:
+The one Blender surface is MCP for Blender (`ahujasid/mcp-for-blender`, pinned 2.2.7; MCP server `blender`; add-on on `localhost:9876` in the
+native Blender 5.3.0). Setup, safe mode and traps: `docs/blender-mcp.md`. When the server is available:
 - start with `get_addon_status`, then `get_scene_info`; inspect the current scene before modifying it
 - query objects, dimensions, bounding boxes, transforms, triangle counts, materials and collections with small `execute_blender_code` calls
 - build and fix through `execute_blender_code`: deliberate bpy operations in the live session, not hundreds of fragile UI-like actions, and never

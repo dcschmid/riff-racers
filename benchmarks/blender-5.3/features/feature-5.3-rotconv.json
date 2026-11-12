@@ -1,0 +1,1 @@
+{"blender": "5.3.0", "mode": "rotconv", "op_props": {"mode": ["QUATERNION", "XYZ", "XZY", "YXZ", "YZX", "ZXY", "ZYX", "AXIS_ANGLE"], "bake": "BOOLEAN"}, "to_euler": [0.004, ["FINISHED"]], "rotation_modes_after": ["XYZ"], "to_quat": [0.0044, ["FINISHED"]], "max_pose_matrix_deviation_after_euler": 1e-05, "max_pose_matrix_deviation_roundtrip": 1e-05}

@@ -196,7 +196,7 @@ Original source ZIPs are immutable and hashed. The existing starter-pack importe
 extracts into temporary storage and explicitly converts its legacy palette.
 New/reference-based assets follow [3d-asset-pipeline.md](3d-asset-pipeline.md):
 `riff-racers-3d → blender-director → selected specialists → live Blender MCP`,
-direct modeling with iterative reference correction, then QA and Defold 1.14.0.
+direct modeling with iterative reference correction, then QA and Defold 1.14.1.
 `Surface` / `COLOR_0` mapped to shader `color` are current import bindings, not
 permission to bake arbitrary authored textures away. New runtime materials or
 textures require explicit integration; see [3d-asset-standard.md](3d-asset-standard.md).
@@ -213,7 +213,7 @@ trades away fine-grained culling; split static zones only when measured necessar
 ## Build and evidence
 
 Desktop engines use `game/render/desktop.appmanifest`: Vulkan + OpenGL on Linux
-and Windows x86-64, native Metal + OpenGL on macOS. Defold 1.14.0 is pinned;
+and Windows x86-64, native Metal + OpenGL on macOS. Defold 1.14.1 is pinned;
 Android/iOS/web defaults are retained. `tools/defold` executes the built custom
 engine, rather than the stock cached OpenGL engine. Linux bundles include a
 separate OpenGL engine with the same resource archive and a startup rescue launcher.

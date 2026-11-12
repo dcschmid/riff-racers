@@ -1,0 +1,20 @@
+{
+ "what": "Defold 1.14.1 build output (tools/defold_build.py build(), debug, archive) of the final sprint tree versus the baseline built before the five track GLBs were rebuilt with Blender 5.3.0",
+ "baseline_build": "main @ 34d8069 state (5.2.0 LTS generated chunk GLBs), 20:59",
+ "final_build": "sprint branch after 98f5a5d (5.3.0 generated chunk GLBs), 43.3 s",
+ "files_compared": 29256,
+ "files_only_in_one_build": 0,
+ "files_changed": 6,
+ "changed_files": [
+  "_BobBuildState_ (build state)",
+  "digest_cache (build state)",
+  "game.arcd (same size; also differs between two identical baseline builds)",
+  "game.arci (same size; ditto)",
+  "game.dmanifest (same size; ditto)",
+  "game.projectc (same size; ditto)"
+ ],
+ "model_data_files_changed": 0,
+ "shader_files_changed": 0,
+ "texture_files_changed": 0,
+ "control": "two baseline builds ('base' and 'base2') differ in the same six files and nothing else"
+}

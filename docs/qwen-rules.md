@@ -28,7 +28,7 @@
 21. Read the relevant module, its callers and docs before editing. Avoid repository-wide
     rewrites or dependencies to solve a small change.
 22. Do not claim a graphical/hardware test passed if it was only a pure Lua test.
-23. Defold is pinned to 1.14.0. Consult current official docs before an intentional upgrade;
+23. Defold is pinned to 1.14.1. Consult current official docs before an intentional upgrade;
     typed sys config getters, graphics color-buffer constants and vertex color semantics
     have already caused compatibility failures. Do not reintroduce legacy APIs.
 24. Preserve source/processed/licensing separation and the GLB `Surface`/`color` contract.

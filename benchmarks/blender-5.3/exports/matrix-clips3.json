@@ -1,0 +1,401 @@
+[
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:drive_idle",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:drive_idle",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.511,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/drive_idle.glb",
+   "bytes": 174396,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:drive_left",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:drive_left",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.334,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/drive_left.glb",
+   "bytes": 97396,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:drive_accel",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:drive_accel",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.333,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/drive_accel.glb",
+   "bytes": 90140,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:defeat",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:defeat",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.569,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/defeat.glb",
+   "bytes": 215408,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "chief_clip:chief_ready",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "chief_clip:chief_ready",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.223,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/chief_ready.glb",
+   "bytes": 45636,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "chief_clip:chief_check",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "chief_clip:chief_check",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.228,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/chief_check.glb",
+   "bytes": 52132,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "tech_clip:pit_service",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "tech_clip:pit_service",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.327,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/pit_service.glb",
+   "bytes": 82216,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:drive_idle",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:drive_idle",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.479,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_idle.glb",
+   "bytes": 174396,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:drive_left",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:drive_left",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.274,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_left.glb",
+   "bytes": 97396,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:drive_accel",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:drive_accel",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.332,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_accel.glb",
+   "bytes": 90140,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:defeat",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:defeat",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.506,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/defeat.glb",
+   "bytes": 215408,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "chief_clip:chief_ready",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "chief_clip:chief_ready",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.224,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/chief_ready.glb",
+   "bytes": 45636,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "chief_clip:chief_check",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "chief_clip:chief_check",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.233,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/chief_check.glb",
+   "bytes": 52132,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "tech_clip:pit_service",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "tech_clip:pit_service",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.273,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/pit_service.glb",
+   "bytes": 82216,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:drive_idle",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:drive_idle",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.494,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/drive_idle.glb",
+   "bytes": 174396,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:drive_left",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:drive_left",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.332,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/drive_left.glb",
+   "bytes": 97396,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:drive_accel",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:drive_accel",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.265,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/drive_accel.glb",
+   "bytes": 90140,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:defeat",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:defeat",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.589,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/defeat.glb",
+   "bytes": 215408,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "chief_clip:chief_ready",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "chief_clip:chief_ready",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.219,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/chief_ready.glb",
+   "bytes": 45636,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "chief_clip:chief_check",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "chief_clip:chief_check",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.208,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/chief_check.glb",
+   "bytes": 52132,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "tech_clip:pit_service",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "tech_clip:pit_service",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.274,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/pit_service.glb",
+   "bytes": 82216,
+   "opts": {}
+  },
+  "fail": []
+ }
+]

@@ -1,0 +1,70 @@
+{
+ "tool": "gltfpack 1.3 (meshoptimizer), from the vendor release zip gltfpack-ubuntu.zip, sha256 0666d9dc40d60fe5b9a45f3fc24f8e6ca87112974bd5de9ca57152aa13d06017",
+ "variants": {
+  "A": "plain glTF from the Blender 5.3 exporter",
+  "Mo_noq": "gltfpack, Meshopt compression, no quantization (lossless)",
+  "Mo_q": "gltfpack, Meshopt + KHR_mesh_quantization (lossy)",
+  "Mo_cc_noq": "gltfpack -cc variant, no quantization"
+ },
+ "source_bytes": {
+  "mika-blaze": {
+   "A": 609648,
+   "Mo_noq": 180640,
+   "Mo_q": 92028,
+   "Mo_cc_noq": 180612
+  },
+  "hard-rock-kart": {
+   "A": 470224,
+   "Mo_noq": 173908,
+   "Mo_q": 76940,
+   "Mo_cc_noq": 173960
+  },
+  "pit-chief": {
+   "A": 148432,
+   "Mo_noq": 41456,
+   "Mo_q": 23940,
+   "Mo_cc_noq": 40404
+  },
+  "pit-technician": {
+   "A": 161296,
+   "Mo_noq": 43996,
+   "Mo_q": 24404,
+   "Mo_cc_noq": 42588
+  }
+ },
+ "defold_meshsetc_bytes": {
+  "Mika_P": 980064,
+  "Mika_Mo": 977968,
+  "Mika_Moq": 975417,
+  "Kart_P": 841435,
+  "Kart_Mo": 841362,
+  "Kart_Moq": 839923
+ },
+ "defold_frame_diff_vs_plain": {
+  "Mika_Mo": {
+   "max": 0,
+   "pct_gt2": 0.0
+  },
+  "Mika_Moq": {
+   "max": 78,
+   "pct_gt2": 1.2816
+  },
+  "Kart_Mo": {
+   "max": 0,
+   "pct_gt2": 0.0
+  },
+  "Kart_Moq": {
+   "max": 206,
+   "pct_gt2": 1.5515
+  }
+ },
+ "defold_loaded_seconds": {
+  "Mika_P": 0.0136,
+  "Mika_Mo": 0.0153,
+  "Mika_Moq": 0.013,
+  "Kart_P": 0.0132,
+  "Kart_Mo": 0.012,
+  "Kart_Moq": 0.0099
+ },
+ "notes": "Frames are 1280x800 MP4 stills of the nested-Xwayland probe (Vulkan, Radeon 890M); bob 1.14.1 imports EXT_meshopt_compression at build time, 0 warnings."
+}

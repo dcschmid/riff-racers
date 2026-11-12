@@ -1,4 +1,4 @@
-# Confirmed Riff Racers delivery contract — Defold 1.14.0
+# Confirmed Riff Racers delivery contract — Defold 1.14.1
 
 This reference records project bindings, not generic glTF or engine ceilings.
 Authority: [3d-asset-standard.md](../../../../docs/3d-asset-standard.md),
@@ -8,7 +8,7 @@ Authority: [3d-asset-standard.md](../../../../docs/3d-asset-standard.md),
 
 | Area | Confirmed project rule |
 | --- | --- |
-| Engine | Defold **1.14.0**, pin in `tools/defold-version.json`; Lua/custom arcade handling/Bullet 3D. No new engine. |
+| Engine | Defold **1.14.1**, pin in `tools/defold-version.json`; Lua/custom arcade handling/Bullet 3D. No new engine. |
 | Format | Current runtime delivery is GLB (glTF 2.0). Validate other glTF layouts against actual importer/runtime before adopting them. |
 | Units / axes | Metres; Blender Z-up / -Y forward becomes glTF Y-up / +Z forward. Compare a working asset and engine placement. |
 | Transforms | Preserve authored master transforms; apply required export transforms on independent evaluated copies. Check scale, rotation, location, orientation and footprint in Defold. |
@@ -28,7 +28,7 @@ For confirmed animation delivery see
 `game/render/mika_skinned.vp`, `game/render/mika_skinned.material` and the relevant
 `.model` / `.animationset` / Lua callers before changing a contract.
 
-For engine uncertainties use the existing Defold MCP, version **1.14.0** on every
+For engine uncertainties use the existing Defold MCP, version **1.14.1** on every
 versioned tool, plus [official model documentation](https://defold.com/manuals/model/).
 Record unverified capabilities as unknown, never as requirements. Changes to
 `game.project` or dependencies retain their existing owner-approval rule.

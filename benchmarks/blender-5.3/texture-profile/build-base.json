@@ -1,0 +1,14 @@
+{
+ "name": "base",
+ "profile": false,
+ "bob_seconds": 13.8,
+ "texturec_bytes": {
+  "cathedral-vault.texturec": 18874442,
+  "razorline-dusk.texturec": 18874442,
+  "iron-night.texturec": 18874442,
+  "thunder-storm.texturec": 18874442,
+  "frostfire-dual.texturec": 18874442,
+  "iron-day.texturec": 18874442
+ },
+ "archive_bytes": 8535300
+}

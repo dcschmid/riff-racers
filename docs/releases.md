@@ -1,6 +1,6 @@
 # Release builds
 
-Start here. Linux builds all first-demo targets using the pinned Defold 1.14.0 Bob;
+Start here. Linux builds all first-demo targets using the pinned Defold 1.14.1 Bob;
 Windows development tools are unnecessary. Nothing in the build script publishes,
 tags, pushes, or modifies player data.
 

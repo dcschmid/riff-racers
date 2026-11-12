@@ -8,7 +8,7 @@ art direction.
 
 The binding production process is [3d-asset-pipeline.md](3d-asset-pipeline.md):
 supplied reference art → direct live Blender MCP modeling → iterative comparison
-and correction → QA → Defold 1.14.0. Use `riff-racers-3d` above external specialists.
+and correction → QA → Defold 1.14.1. Use `riff-racers-3d` above external specialists.
 The confirmed engine handoff is also indexed in its
 [Defold export reference](../.claude/skills/riff-racers-3d/references/defold-export.md).
 
@@ -77,7 +77,7 @@ runtime distance switching remains future work. Do not pretend absent LODs exist
 
 ## Technical limits and performance
 
-Keep the pinned Defold 1.14.0 engine and Lua/Bullet pipeline. There is no justified
+Keep the pinned Defold 1.14.1 engine and Lua/Bullet pipeline. There is no justified
 project triangle, vertex, bone, animation-count or GLB-byte ceiling. GLB buffer
 bounds, finite data, valid indices, nonempty surfaces, skin indices/weights and
 positive-duration animation are hard structural checks. One skeleton root and

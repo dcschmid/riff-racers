@@ -1,0 +1,78 @@
+diff --git a/game.project b/game.project
+index bcf44d7..ad16dd5 100644
+--- a/game.project
++++ b/game.project
+@@ -17,6 +17,9 @@ vsync = 1
+ swap_interval = 1
+ samples = 0
+ 
++[graphics]
++texture_profiles = /game/render/skybox.texture_profiles
++
+ [input]
+ game_binding = /game/main/controls.input_bindingc
+ gamepads = /game/main/gamepads.gamepadsc
+diff --git a/game/render/skybox.texture_profiles b/game/render/skybox.texture_profiles
+new file mode 100644
+index 0000000..b98a5d4
+--- /dev/null
++++ b/game/render/skybox.texture_profiles
+@@ -0,0 +1,35 @@
++path_settings {
++  path: "/assets/processed/metal/skybox/**"
++  profile: "Skybox"
++}
++path_settings {
++  path: "/game/render/*.cubemap"
++  profile: "Skybox"
++}
++path_settings {
++  path: "**"
++  profile: "Default"
++}
++profiles {
++  name: "Skybox"
++  platforms {
++    os: OS_ID_LINUX
++    formats {
++      format: TEXTURE_FORMAT_RGB
++      compressor: "BasisU"
++      compressor_preset: "BASISU_HIGHEST"
++    }
++    mipmaps: false
++  }
++}
++profiles {
++  name: "Default"
++  platforms {
++    os: OS_ID_GENERIC
++    formats {
++      format: TEXTURE_FORMAT_RGBA
++      compression_level: BEST
++    }
++    mipmaps: false
++  }
++}
+diff --git a/tools/defold_build.py b/tools/defold_build.py
+index 451d5d7..bdf4516 100644
+--- a/tools/defold_build.py
++++ b/tools/defold_build.py
+@@ -40,7 +40,7 @@ def engine(variant, compatibility=False):
+ 
+ 
+ def build(cache, variant='debug', commands=(), compatibility=False, binary_output=None,
+-          platform='x86_64-linux', data_output=None, settings_paths=(), report=None, log=None, bridge=False):
++          platform='x86_64-linux', data_output=None, settings_paths=(), report=None, log=None, bridge=False, texture_compression=True):
+     # bridge=True adds the Automation Bridge (debug-only native extension, tools/automation-bridge.settings) to a Linux debug build. It is opt-in, never the default:
+     # `./tools/defold build --bridge` builds it into build/bridge, apart from the engine every other probe uses. Release, bundle and web builds never see it.
+     if bridge and (variant != 'debug' or platform != 'x86_64-linux' or compatibility):
+@@ -61,6 +61,9 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
+         args = ['java', '-jar', str(cache / 'bob.jar'), '--platform', platform,
+                 '--variant', variant, '--archive', '--binary-output', str(binary_output or binary_dir(variant, compatibility)), *settings]
+         if platform == 'wasm-web': args += ['--architectures', 'wasm-web', '--with-sha1']
++        # Bob applies the texture profile named by [graphics] texture_profiles (game.project) only with --texture-compression. The project's single
++        # profile covers the Linux skyboxes and nothing else, so every other texture keeps its uncompressed default (docs/engineering/blender-5.3/texture-profile.md).
++        if texture_compression and platform == 'x86_64-linux': args += ['--texture-compression', 'true']
+         if data_output:
+             output_path = Path(data_output)
+             if output_path.is_absolute(): output_path = output_path.relative_to(ROOT)

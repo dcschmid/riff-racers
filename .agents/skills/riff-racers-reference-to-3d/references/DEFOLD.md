@@ -1,4 +1,4 @@
-# Defold 1.14.0 integration contract
+# Defold 1.14.1 integration contract
 
 - Only after Blender visual acceptance. Keep original game asset in place and use staging/version-control; user approval before destructive replacement.
 - Export GLB/glTF from LOD0 game geometry, with Blender reference planes/annotations excluded. Ensure proper units, applied transforms, coordinate conversion, normalized weights, materials/UVs and compatible shading.

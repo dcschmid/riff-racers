@@ -1,6 +1,6 @@
 # Riff Racers
 
-A desktop arcade kart racer built with Defold 1.14.0, Lua and Bullet 3D.
+A desktop arcade kart racer built with Defold 1.14.1, Lua and Bullet 3D.
 Metal World 1 has five tracks, interchangeable drivers and karts, difficulty tiers,
 scoring, unlocks and two-player local co-op. The native Rust + Slint
 launcher supports signed updates, Stable/Beta channels, recovery and offline play.
@@ -15,11 +15,11 @@ The [3D production pipeline](docs/3d-asset-pipeline.md) starts with supplied
 reference artwork and direct modeling in the existing Blender MCP. Use
 [riff-racers-3d](.claude/skills/riff-racers-3d/SKILL.md) above Blender Director and
 the 94 installed specialists; compare references iteratively and deliver to
-Defold 1.14.0. Pipeline setup does not rebuild existing assets.
+Defold 1.14.1. Pipeline setup does not rebuild existing assets.
 
 ## Linux quick start
 
-Open `game.project` in **Defold 1.14.0** and choose **Project → Build** (Ctrl+B).
+Open `game.project` in **Defold 1.14.1** and choose **Project → Build** (Ctrl+B).
 The processed assets are included; Blender is only needed when rebuilding assets.
 The Defold editor is available from https://defold.com/download/.
 

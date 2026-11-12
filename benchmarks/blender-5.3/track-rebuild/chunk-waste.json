@@ -1,0 +1,1113 @@
+{
+ "total": {
+  "bytes": 389650164,
+  "triangles": 4863182,
+  "vertices": 10539111,
+  "unused_vertices": 0,
+  "degenerate_triangles": 8790,
+  "duplicate_triangles": 2939,
+  "vertices_freed_by_removal": 27075
+ },
+ "files": [
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c01_nave.glb",
+   "bytes": 2189000,
+   "triangles": 29946,
+   "vertices": 62754,
+   "unused_vertices": 0,
+   "degenerate_triangles": 478,
+   "duplicate_triangles": 12,
+   "vertices_freed_by_removal": 1252
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c02_nave.glb",
+   "bytes": 1641872,
+   "triangles": 21286,
+   "vertices": 47280,
+   "unused_vertices": 0,
+   "degenerate_triangles": 1000,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 2536
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c03_north_transept.glb",
+   "bytes": 2476416,
+   "triangles": 27970,
+   "vertices": 66862,
+   "unused_vertices": 0,
+   "degenerate_triangles": 252,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 683
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c04_north_transept.glb",
+   "bytes": 1982424,
+   "triangles": 23518,
+   "vertices": 57504,
+   "unused_vertices": 0,
+   "degenerate_triangles": 230,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 640
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c05_grand_apse.glb",
+   "bytes": 1668552,
+   "triangles": 19884,
+   "vertices": 48377,
+   "unused_vertices": 0,
+   "degenerate_triangles": 208,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 589
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c06_grand_apse.glb",
+   "bytes": 999984,
+   "triangles": 11980,
+   "vertices": 28966,
+   "unused_vertices": 0,
+   "degenerate_triangles": 72,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 204
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c07_south_transept.glb",
+   "bytes": 2039336,
+   "triangles": 24714,
+   "vertices": 59058,
+   "unused_vertices": 0,
+   "degenerate_triangles": 120,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 323
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c08_cloister.glb",
+   "bytes": 2893420,
+   "triangles": 34136,
+   "vertices": 77581,
+   "unused_vertices": 0,
+   "degenerate_triangles": 44,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 126
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c09_ruined_gallery.glb",
+   "bytes": 1696324,
+   "triangles": 21472,
+   "vertices": 48947,
+   "unused_vertices": 0,
+   "degenerate_triangles": 138,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 379
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c10_ruined_gallery.glb",
+   "bytes": 1486788,
+   "triangles": 18086,
+   "vertices": 43034,
+   "unused_vertices": 0,
+   "degenerate_triangles": 162,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 448
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c11_ruined_gallery.glb",
+   "bytes": 1794388,
+   "triangles": 22998,
+   "vertices": 51725,
+   "unused_vertices": 0,
+   "degenerate_triangles": 158,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 439
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c12_ruined_gallery.glb",
+   "bytes": 1765980,
+   "triangles": 21602,
+   "vertices": 51099,
+   "unused_vertices": 0,
+   "degenerate_triangles": 100,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 279
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c13_ruined_gallery.glb",
+   "bytes": 1952452,
+   "triangles": 24388,
+   "vertices": 56404,
+   "unused_vertices": 0,
+   "degenerate_triangles": 162,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 466
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c14_ruined_gallery.glb",
+   "bytes": 609656,
+   "triangles": 7892,
+   "vertices": 17535,
+   "unused_vertices": 0,
+   "degenerate_triangles": 48,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 134
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c15_bell_tower.glb",
+   "bytes": 1939508,
+   "triangles": 23486,
+   "vertices": 56169,
+   "unused_vertices": 0,
+   "degenerate_triangles": 148,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 417
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c16_bell_tower.glb",
+   "bytes": 1438640,
+   "triangles": 18358,
+   "vertices": 41478,
+   "unused_vertices": 0,
+   "degenerate_triangles": 162,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 448
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c17_final_nave.glb",
+   "bytes": 2057636,
+   "triangles": 24590,
+   "vertices": 59653,
+   "unused_vertices": 0,
+   "degenerate_triangles": 184,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 509
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c18_final_nave.glb",
+   "bytes": 1823088,
+   "triangles": 23093,
+   "vertices": 52604,
+   "unused_vertices": 0,
+   "degenerate_triangles": 44,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 125
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-c19_final_nave.glb",
+   "bytes": 1863512,
+   "triangles": 25788,
+   "vertices": 53362,
+   "unused_vertices": 0,
+   "degenerate_triangles": 52,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 156
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-far_ne.glb",
+   "bytes": 616036,
+   "triangles": 7954,
+   "vertices": 17723,
+   "unused_vertices": 0,
+   "degenerate_triangles": 112,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 299
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-far_nw.glb",
+   "bytes": 605088,
+   "triangles": 7776,
+   "vertices": 17414,
+   "unused_vertices": 0,
+   "degenerate_triangles": 264,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 706
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-far_se.glb",
+   "bytes": 602544,
+   "triangles": 7784,
+   "vertices": 17333,
+   "unused_vertices": 0,
+   "degenerate_triangles": 164,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 437
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-far_sw.glb",
+   "bytes": 526132,
+   "triangles": 6992,
+   "vertices": 15094,
+   "unused_vertices": 0,
+   "degenerate_triangles": 76,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 186
+  },
+  {
+   "file": "assets/processed/metal/cathedral_of_ash/metal-circuit-ground.glb",
+   "bytes": 2000,
+   "triangles": 12,
+   "vertices": 24,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c01_arena.glb",
+   "bytes": 19324320,
+   "triangles": 294868,
+   "vertices": 493272,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 6,
+   "vertices_freed_by_removal": 12
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c02_arena.glb",
+   "bytes": 5947644,
+   "triangles": 88322,
+   "vertices": 152706,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 112,
+   "vertices_freed_by_removal": 196
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c03_canyon.glb",
+   "bytes": 8455100,
+   "triangles": 110320,
+   "vertices": 222814,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 4,
+   "vertices_freed_by_removal": 10
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c04_canyon.glb",
+   "bytes": 9953208,
+   "triangles": 126536,
+   "vertices": 263549,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 2,
+   "vertices_freed_by_removal": 4
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c05_canyon.glb",
+   "bytes": 5058844,
+   "triangles": 65456,
+   "vertices": 133505,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c06_guitar.glb",
+   "bytes": 3695272,
+   "triangles": 52356,
+   "vertices": 95806,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c07_guitar.glb",
+   "bytes": 2237772,
+   "triangles": 40884,
+   "vertices": 62227,
+   "unused_vertices": 0,
+   "degenerate_triangles": 28,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 18
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c08_guitar.glb",
+   "bytes": 4623148,
+   "triangles": 64932,
+   "vertices": 120086,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c09_guitar.glb",
+   "bytes": 3623852,
+   "triangles": 49837,
+   "vertices": 94519,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c10_forge.glb",
+   "bytes": 3008708,
+   "triangles": 47780,
+   "vertices": 76067,
+   "unused_vertices": 0,
+   "degenerate_triangles": 32,
+   "duplicate_triangles": 14,
+   "vertices_freed_by_removal": 108
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c11_backstage.glb",
+   "bytes": 3959560,
+   "triangles": 60124,
+   "vertices": 101152,
+   "unused_vertices": 0,
+   "degenerate_triangles": 48,
+   "duplicate_triangles": 14,
+   "vertices_freed_by_removal": 148
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c12_backstage.glb",
+   "bytes": 4676468,
+   "triangles": 69848,
+   "vertices": 119909,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c13_jump.glb",
+   "bytes": 2701060,
+   "triangles": 42884,
+   "vertices": 68289,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 8,
+   "vertices_freed_by_removal": 18
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c14_jump.glb",
+   "bytes": 6765484,
+   "triangles": 98124,
+   "vertices": 174587,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-c15_finale.glb",
+   "bytes": 16852248,
+   "triangles": 232482,
+   "vertices": 439414,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 26,
+   "vertices_freed_by_removal": 52
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-far_ne.glb",
+   "bytes": 103812,
+   "triangles": 1833,
+   "vertices": 2864,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-far_nw.glb",
+   "bytes": 148972,
+   "triangles": 2673,
+   "vertices": 4117,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-far_se.glb",
+   "bytes": 174520,
+   "triangles": 3043,
+   "vertices": 4846,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-far_sw.glb",
+   "bytes": 195944,
+   "triangles": 3413,
+   "vertices": 5446,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/circuit/metal-circuit-ground.glb",
+   "bytes": 1972,
+   "triangles": 12,
+   "vertices": 24,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c01_start.glb",
+   "bytes": 3898268,
+   "triangles": 51125,
+   "vertices": 102612,
+   "unused_vertices": 0,
+   "degenerate_triangles": 8,
+   "duplicate_triangles": 133,
+   "vertices_freed_by_removal": 303
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c02_fang.glb",
+   "bytes": 1626512,
+   "triangles": 21027,
+   "vertices": 46849,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 32,
+   "vertices_freed_by_removal": 88
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c03_fang.glb",
+   "bytes": 1750644,
+   "triangles": 20955,
+   "vertices": 50741,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 30,
+   "vertices_freed_by_removal": 74
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c04_fang.glb",
+   "bytes": 1991116,
+   "triangles": 23890,
+   "vertices": 57706,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 8,
+   "vertices_freed_by_removal": 8
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c05_split.glb",
+   "bytes": 3057904,
+   "triangles": 32944,
+   "vertices": 83168,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 38,
+   "vertices_freed_by_removal": 82
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c06_split.glb",
+   "bytes": 2594220,
+   "triangles": 28616,
+   "vertices": 70301,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 40,
+   "vertices_freed_by_removal": 80
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c07_split.glb",
+   "bytes": 1358608,
+   "triangles": 16924,
+   "vertices": 39246,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 24,
+   "vertices_freed_by_removal": 68
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c08_maw.glb",
+   "bytes": 1474828,
+   "triangles": 18890,
+   "vertices": 42509,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c09_rift.glb",
+   "bytes": 2586700,
+   "triangles": 29296,
+   "vertices": 69811,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 27,
+   "vertices_freed_by_removal": 71
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c10_rift.glb",
+   "bytes": 1853496,
+   "triangles": 23569,
+   "vertices": 53465,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 7,
+   "vertices_freed_by_removal": 7
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c11_rift.glb",
+   "bytes": 2127904,
+   "triangles": 26895,
+   "vertices": 61417,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 12,
+   "vertices_freed_by_removal": 12
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c12_collapse.glb",
+   "bytes": 2170976,
+   "triangles": 24580,
+   "vertices": 63197,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 8,
+   "vertices_freed_by_removal": 8
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c13_collapse.glb",
+   "bytes": 3145932,
+   "triangles": 36265,
+   "vertices": 84674,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 8,
+   "vertices_freed_by_removal": 8
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c14_collapse.glb",
+   "bytes": 3036384,
+   "triangles": 34436,
+   "vertices": 81936,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 6,
+   "vertices_freed_by_removal": 6
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c15_collapse.glb",
+   "bytes": 1890884,
+   "triangles": 22595,
+   "vertices": 54816,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 44,
+   "vertices_freed_by_removal": 120
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c16_valhalla.glb",
+   "bytes": 2186496,
+   "triangles": 26466,
+   "vertices": 63328,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 81,
+   "vertices_freed_by_removal": 213
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c17_valhalla.glb",
+   "bytes": 2259612,
+   "triangles": 28161,
+   "vertices": 65295,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 144,
+   "vertices_freed_by_removal": 404
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c18_valhalla.glb",
+   "bytes": 2502280,
+   "triangles": 30298,
+   "vertices": 66797,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 34,
+   "vertices_freed_by_removal": 98
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-c19_pit.glb",
+   "bytes": 1245616,
+   "triangles": 17585,
+   "vertices": 35591,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 6,
+   "vertices_freed_by_removal": 18
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-far_ne.glb",
+   "bytes": 358540,
+   "triangles": 4282,
+   "vertices": 10364,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-far_nw.glb",
+   "bytes": 693644,
+   "triangles": 8873,
+   "vertices": 19975,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-far_se.glb",
+   "bytes": 954548,
+   "triangles": 12547,
+   "vertices": 27440,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-far_sw.glb",
+   "bytes": 1064044,
+   "triangles": 14133,
+   "vertices": 30564,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/frostfire_run/metal-circuit-ground.glb",
+   "bytes": 1996,
+   "triangles": 12,
+   "vertices": 24,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c01_start.glb",
+   "bytes": 5227292,
+   "triangles": 69278,
+   "vertices": 137336,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 310,
+   "vertices_freed_by_removal": 470
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c02_climb.glb",
+   "bytes": 1957780,
+   "triangles": 24412,
+   "vertices": 56566,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c03_climb.glb",
+   "bytes": 2668924,
+   "triangles": 27956,
+   "vertices": 72883,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c04_bridge.glb",
+   "bytes": 2622048,
+   "triangles": 28860,
+   "vertices": 71079,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c05_bridge.glb",
+   "bytes": 2575488,
+   "triangles": 29612,
+   "vertices": 69342,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c06_cliff.glb",
+   "bytes": 1974912,
+   "triangles": 22248,
+   "vertices": 57507,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c07_cliff.glb",
+   "bytes": 1510868,
+   "triangles": 17324,
+   "vertices": 43929,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c08_forge.glb",
+   "bytes": 5239804,
+   "triangles": 61644,
+   "vertices": 140590,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c09_drop.glb",
+   "bytes": 2123600,
+   "triangles": 24560,
+   "vertices": 61720,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c10_drop.glb",
+   "bytes": 1974352,
+   "triangles": 21824,
+   "vertices": 57569,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c11_hammer.glb",
+   "bytes": 2886980,
+   "triangles": 33668,
+   "vertices": 77555,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c12_hammer.glb",
+   "bytes": 2504592,
+   "triangles": 30784,
+   "vertices": 66687,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c13_tunnel.glb",
+   "bytes": 3603388,
+   "triangles": 42800,
+   "vertices": 96518,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c14_tunnel.glb",
+   "bytes": 1325840,
+   "triangles": 16752,
+   "vertices": 38254,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c15_thunder.glb",
+   "bytes": 2553460,
+   "triangles": 26848,
+   "vertices": 69690,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c16_thunder.glb",
+   "bytes": 2051768,
+   "triangles": 24524,
+   "vertices": 59482,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c17_pit.glb",
+   "bytes": 1187980,
+   "triangles": 16864,
+   "vertices": 33925,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-c18_pit.glb",
+   "bytes": 3280652,
+   "triangles": 42462,
+   "vertices": 86560,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-far_ne.glb",
+   "bytes": 520440,
+   "triangles": 7345,
+   "vertices": 14849,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-far_nw.glb",
+   "bytes": 1024872,
+   "triangles": 14147,
+   "vertices": 29337,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 8,
+   "vertices_freed_by_removal": 8
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-far_se.glb",
+   "bytes": 559292,
+   "triangles": 7804,
+   "vertices": 15977,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-far_sw.glb",
+   "bytes": 615820,
+   "triangles": 8632,
+   "vertices": 17589,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 16,
+   "vertices_freed_by_removal": 16
+  },
+  {
+   "file": "assets/processed/metal/machine_reign/metal-circuit-ground.glb",
+   "bytes": 1968,
+   "triangles": 12,
+   "vertices": 24,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c01_arena.glb",
+   "bytes": 21493460,
+   "triangles": 265112,
+   "vertices": 572213,
+   "unused_vertices": 0,
+   "degenerate_triangles": 324,
+   "duplicate_triangles": 88,
+   "vertices_freed_by_removal": 845
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c02_alley.glb",
+   "bytes": 15547688,
+   "triangles": 183436,
+   "vertices": 417036,
+   "unused_vertices": 0,
+   "degenerate_triangles": 480,
+   "duplicate_triangles": 34,
+   "vertices_freed_by_removal": 931
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c03_alley.glb",
+   "bytes": 5873164,
+   "triangles": 69514,
+   "vertices": 157428,
+   "unused_vertices": 0,
+   "degenerate_triangles": 280,
+   "duplicate_triangles": 26,
+   "vertices_freed_by_removal": 583
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c04_bridge.glb",
+   "bytes": 7479800,
+   "triangles": 84460,
+   "vertices": 202031,
+   "unused_vertices": 0,
+   "degenerate_triangles": 208,
+   "duplicate_triangles": 40,
+   "vertices_freed_by_removal": 568
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c05_bridge.glb",
+   "bytes": 6230276,
+   "triangles": 69108,
+   "vertices": 168740,
+   "unused_vertices": 0,
+   "degenerate_triangles": 224,
+   "duplicate_triangles": 144,
+   "vertices_freed_by_removal": 895
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c06_bridge.glb",
+   "bytes": 4969252,
+   "triangles": 55052,
+   "vertices": 134604,
+   "unused_vertices": 0,
+   "degenerate_triangles": 192,
+   "duplicate_triangles": 24,
+   "vertices_freed_by_removal": 510
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c07_core.glb",
+   "bytes": 6001892,
+   "triangles": 64192,
+   "vertices": 163447,
+   "unused_vertices": 0,
+   "degenerate_triangles": 212,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 530
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c08_core.glb",
+   "bytes": 5394436,
+   "triangles": 58396,
+   "vertices": 146637,
+   "unused_vertices": 0,
+   "degenerate_triangles": 264,
+   "duplicate_triangles": 8,
+   "vertices_freed_by_removal": 664
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c09_core.glb",
+   "bytes": 4157124,
+   "triangles": 47368,
+   "vertices": 112107,
+   "unused_vertices": 0,
+   "degenerate_triangles": 160,
+   "duplicate_triangles": 4,
+   "vertices_freed_by_removal": 404
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c10_detour.glb",
+   "bytes": 6376420,
+   "triangles": 71924,
+   "vertices": 172251,
+   "unused_vertices": 0,
+   "degenerate_triangles": 396,
+   "duplicate_triangles": 52,
+   "vertices_freed_by_removal": 843
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c11_ring.glb",
+   "bytes": 9706296,
+   "triangles": 105888,
+   "vertices": 263573,
+   "unused_vertices": 0,
+   "degenerate_triangles": 368,
+   "duplicate_triangles": 72,
+   "vertices_freed_by_removal": 841
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c12_ring.glb",
+   "bytes": 9889548,
+   "triangles": 108210,
+   "vertices": 268429,
+   "unused_vertices": 0,
+   "degenerate_triangles": 364,
+   "duplicate_triangles": 56,
+   "vertices_freed_by_removal": 819
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c13_finale.glb",
+   "bytes": 18459276,
+   "triangles": 205188,
+   "vertices": 499866,
+   "unused_vertices": 0,
+   "degenerate_triangles": 424,
+   "duplicate_triangles": 64,
+   "vertices_freed_by_removal": 889
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-c14_finale.glb",
+   "bytes": 23792376,
+   "triangles": 282538,
+   "vertices": 637519,
+   "unused_vertices": 0,
+   "degenerate_triangles": 400,
+   "duplicate_triangles": 24,
+   "vertices_freed_by_removal": 923
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-far_ne.glb",
+   "bytes": 1954216,
+   "triangles": 23984,
+   "vertices": 56532,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 288,
+   "vertices_freed_by_removal": 636
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-far_nw.glb",
+   "bytes": 2082704,
+   "triangles": 28192,
+   "vertices": 59758,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 165,
+   "vertices_freed_by_removal": 349
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-far_se.glb",
+   "bytes": 2742684,
+   "triangles": 31092,
+   "vertices": 74009,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 288,
+   "vertices_freed_by_removal": 654
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-far_sw.glb",
+   "bytes": 3495504,
+   "triangles": 43360,
+   "vertices": 92934,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 348,
+   "vertices_freed_by_removal": 682
+  },
+  {
+   "file": "assets/processed/metal/razorline_riot/metal-circuit-ground.glb",
+   "bytes": 2092,
+   "triangles": 12,
+   "vertices": 24,
+   "unused_vertices": 0,
+   "degenerate_triangles": 0,
+   "duplicate_triangles": 0,
+   "vertices_freed_by_removal": 0
+  }
+ ]
+}

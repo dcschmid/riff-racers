@@ -7,7 +7,9 @@ Bullet 3D. No physics, race rules, saves, assets or rendering framework were rep
 
 ## Engine and manifest
 
-Defold is pinned to stable **1.14.0**, SHA `a81dbb0478e8b73931dc2d671563204f6ac0ef82`.
+Defold is pinned to stable **1.14.1**, SHA `ee283d4dad9fa451dd6399d83602e1dc25133681`
+(`tools/defold-version.json`). The manifest contexts below were derived from the 1.14.0
+editor sources; the 1.14.1 migration left the manifest unchanged.
 `native_extension.app_manifest` in `game.project` points to
 `/game/render/desktop.appmanifest`. Its contexts follow the pinned editor's
 [official graphics choices](https://github.com/defold/defold/blob/1.14.0/editor/src/clj/editor/app_manifest.clj):

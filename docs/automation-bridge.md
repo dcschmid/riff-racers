@@ -17,7 +17,7 @@ licence question is recorded rather than ignored.
 | --- | --- |
 | Extension | `https://github.com/defold/extension-automation-bridge/archive/refs/tags/2.6.0.zip` (a tag, never a branch) |
 | Pin | `tools/automation-bridge.json` (version, URL, SHA-256 `549da35decee08c530c38dd9fd60c2de4e1e0e9d3177bfaec4dcc82015bc755e`); `automation-smoke` fails if the archive Defold fetched into `.internal/lib` is not these bytes |
-| Defold | needs 1.13.1 or newer; the project is on 1.14.0 (engine built by the Defold extender, like the existing custom engine) |
+| Defold | needs 1.13.1 or newer; the project is on 1.14.1 (engine built by the Defold extender, like the existing custom engine) |
 | Overlay | `tools/automation-bridge.settings`: the dependency and `[automation_bridge] application_api = 1` (the Lua channel) |
 | Build | `./tools/defold build --bridge` → `build/bridge/` (own archive **and** engine). Every other build, probe and `smoke` keeps using the bridge-free engine |
 | Licence | **the repository declares none** (GitHub reports no licence, the archive has no LICENSE file; only the bundled `fpng` is marked unlicense). It is an official Defold-organisation repository and is used here for development only, never shipped. Decide before ever putting it in `game.project` |

@@ -1,0 +1,581 @@
+[
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "mika_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "mika_mesh",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.166,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/mesh/mika-blaze.glb",
+   "bytes": 609648,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "kart_body",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.127,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/mesh/hard-rock-kart.glb",
+   "bytes": 140,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:drive_idle",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:drive_idle",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.519,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/drive_idle.glb",
+   "bytes": 178252,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:drive_left",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:drive_left",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.278,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/drive_left.glb",
+   "bytes": 101252,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:drive_accel",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:drive_accel",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.26,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/drive_accel.glb",
+   "bytes": 94000,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "clip:defeat",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "clip:defeat",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.568,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/defeat.glb",
+   "bytes": 219268,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "chief_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "chief_mesh",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.145,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/mesh/pit-chief.glb",
+   "bytes": 148432,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "chief_clip:chief_ready",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "chief_clip:chief_ready",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.218,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/chief_ready.glb",
+   "bytes": 46880,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "chief_clip:chief_check",
+  "rc": 0,
+  "result": {
+   "tag": "A0",
+   "asset": "chief_clip:chief_check",
+   "blender": "5.2.2 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.189,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A0/clips/chief_check.glb",
+   "bytes": 53376,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "tech_mesh",
+  "rc": 0,
+  "result": null,
+  "fail": [
+   "Traceback (most recent call last):",
+   "KeyError: 'bpy_prop_collection[key]: key \"PitTechnicianRig\" not found'"
+  ]
+ },
+ {
+  "tag": "A0",
+  "binary": "blender-5.2.2",
+  "asset": "tech_clip:pit_service",
+  "rc": 0,
+  "result": null,
+  "fail": [
+   "Traceback (most recent call last):",
+   "KeyError: 'bpy_prop_collection[key]: key \"PitTechnicianRig\" not found'"
+  ]
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "mika_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "mika_mesh",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.676,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/mika-blaze.glb",
+   "bytes": 609648,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "kart_body",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.088,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/hard-rock-kart.glb",
+   "bytes": 140,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:drive_idle",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:drive_idle",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.421,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_idle.glb",
+   "bytes": 178252,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:drive_left",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:drive_left",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.259,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_left.glb",
+   "bytes": 101252,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:drive_accel",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:drive_accel",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.294,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_accel.glb",
+   "bytes": 94000,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "clip:defeat",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "clip:defeat",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.64,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/defeat.glb",
+   "bytes": 219268,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "chief_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "chief_mesh",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.112,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/pit-chief.glb",
+   "bytes": 148432,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "chief_clip:chief_ready",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "chief_clip:chief_ready",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.218,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/chief_ready.glb",
+   "bytes": 46880,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "chief_clip:chief_check",
+  "rc": 0,
+  "result": {
+   "tag": "A",
+   "asset": "chief_clip:chief_check",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.239,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/chief_check.glb",
+   "bytes": 53376,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "tech_mesh",
+  "rc": 0,
+  "result": null,
+  "fail": [
+   "Traceback (most recent call last):",
+   "KeyError: 'bpy_prop_collection[key]: key \"PitTechnicianRig\" not found'"
+  ]
+ },
+ {
+  "tag": "A",
+  "binary": "blender-5.2",
+  "asset": "tech_clip:pit_service",
+  "rc": 0,
+  "result": null,
+  "fail": [
+   "Traceback (most recent call last):",
+   "KeyError: 'bpy_prop_collection[key]: key \"PitTechnicianRig\" not found'"
+  ]
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "mika_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "mika_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.777,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/mesh/mika-blaze.glb",
+   "bytes": 609648,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "kart_body",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.097,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/mesh/hard-rock-kart.glb",
+   "bytes": 140,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:drive_idle",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:drive_idle",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.462,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/drive_idle.glb",
+   "bytes": 178252,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:drive_left",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:drive_left",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.261,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/drive_left.glb",
+   "bytes": 101252,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:drive_accel",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:drive_accel",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.266,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/drive_accel.glb",
+   "bytes": 94000,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "clip:defeat",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "clip:defeat",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.513,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/defeat.glb",
+   "bytes": 219268,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "chief_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "chief_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.125,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/mesh/pit-chief.glb",
+   "bytes": 148432,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "chief_clip:chief_ready",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "chief_clip:chief_ready",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.208,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/chief_ready.glb",
+   "bytes": 46880,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "chief_clip:chief_check",
+  "rc": 0,
+  "result": {
+   "tag": "B",
+   "asset": "chief_clip:chief_check",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.209,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/clips/chief_check.glb",
+   "bytes": 53376,
+   "opts": {}
+  },
+  "fail": []
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "tech_mesh",
+  "rc": 0,
+  "result": null,
+  "fail": [
+   "Traceback (most recent call last):",
+   "KeyError: 'bpy_prop_collection[key]: key \"PitTechnicianRig\" not found'"
+  ]
+ },
+ {
+  "tag": "B",
+  "binary": "blender-5.3",
+  "asset": "tech_clip:pit_service",
+  "rc": 0,
+  "result": null,
+  "fail": [
+   "Traceback (most recent call last):",
+   "KeyError: 'bpy_prop_collection[key]: key \"PitTechnicianRig\" not found'"
+  ]
+ }
+]

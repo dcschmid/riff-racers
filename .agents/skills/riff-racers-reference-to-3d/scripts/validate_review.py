@@ -4,7 +4,11 @@ import argparse
 import datetime
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import view_geometry  # noqa: E402  objective camera-direction checks (no image analysis)
 
 MAIN_WEIGHTS = {
     "silhouette_proportions": .25,
@@ -29,8 +33,9 @@ REQUIRED = {
 }
 
 
-def evaluate(doc, base):
+def evaluate(doc, base, require_camera=False):
     problems, notes = [], []
+    camera_verified = []
     kind = doc.get("asset_type")
     if kind not in REQUIRED:
         problems.append(f"Invalid asset_type: {kind!r}")
@@ -108,6 +113,19 @@ def evaluate(doc, base):
                 problems.append(f"Camera matching not confirmed: {label}.{name}")
             if v.get("orientation_confirmed") is not True:
                 problems.append(f"Reference view orientation not confirmed: {label}.{name}")
+            # Objective check: the recorded render camera must match the declared view; file names are only a hint.
+            cam = v.get("camera")
+            if cam is not None:
+                res = view_geometry.check_view(str(name), cam, v.get("reference_front_in_image"))
+                problems.extend(f"{label}.{p}" for p in res["problems"])
+                notes.extend(f"{label}.{n}" for n in res["notes"])
+                if not res["problems"]:
+                    camera_verified.append(f"{label}.{name}")
+            elif require_camera:
+                problems.append(f"No recorded render camera (camera) for {label}.{name}; see references/CAMERA_CAPTURE.md")
+            else:
+                notes.append(f"{label}.{name}: camera direction NOT objectively verified (no camera record); only the self-declared confirmations apply")
+            notes.extend(f"{label}.{n}" for n in view_geometry.filename_conflicts(str(name), {"reference": v.get("reference"), "render": v.get("render"), "overlay": v.get("overlay")}))
             if not isinstance(v.get("rationale"), str) or len(v["rationale"].strip()) < 12:
                 problems.append(f"No useful review rationale: {label}.{name}")
             value = score(v.get("score"), f"{label}.{name}.score")
@@ -181,6 +199,7 @@ def evaluate(doc, base):
         "reviewer_type": kind_reviewer,
         "score_method": "Human- or AI-supplied assessment supported by actual view files; NOT measured likeness",
         "metrics_are_nonidentity": True, "technical_evidence": ready,
+        "camera_verified_views": camera_verified,
         "problems": problems, "notes": notes,
     }
 
@@ -189,10 +208,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--manifest", type=Path, required=True)
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--require-camera-data", action="store_true", help="every view must carry a recorded render camera (objective direction check)")
     args = ap.parse_args()
     try:
         path = args.manifest.resolve()
-        data = evaluate(json.loads(path.read_text(encoding="utf-8")), path.parent)
+        data = evaluate(json.loads(path.read_text(encoding="utf-8")), path.parent, require_camera=args.require_camera_data)
     except (OSError, TypeError, ValueError, KeyError) as exc:
         ap.error(str(exc))
     result = json.dumps(data, indent=2, ensure_ascii=False)

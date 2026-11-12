@@ -1,19 +1,19 @@
 # Project instructions
 
 Read `docs/qwen-rules.md` and the relevant architecture section before changing systems.
-Defold 1.14.0, Lua, custom arcade handling, built-in Bullet 3D. No additional game engine.
+Defold 1.14.1, Lua, custom arcade handling, built-in Bullet 3D. No additional game engine.
 Never modify `assets/source`. Register legal assets and preserve license/source checksums.
 Edit track JSON; rebuild assets before claiming geometry/collision consistency.
 Preserve working APIs. Extend existing modules instead of duplicating systems.
 Run `./tools/validate` and `./tools/defold build` after code/content changes.
 Run `./tools/defold smoke` after rendering/physics/gameplay changes.
 Run `./tools/defold input-smoke` after input/controller changes.
-Blender work: read `docs/blender-mcp.md` first. The only Blender surface is MCP for Blender (`ahujasid/mcp-for-blender` 2.1.9, MCP server `blender`, Flatpak add-on); bpy code goes through `execute_blender_code` into the live session, never into script files or headless probes.
+Blender work: read `docs/blender-mcp.md` first. The only Blender surface is MCP for Blender (`ahujasid/mcp-for-blender` 2.2.7, MCP server `blender`, add-on in the native Blender 5.3.0 install); bpy code goes through `execute_blender_code` into the live session, never into script files or headless probes.
 Defold MCP (server `defold`, `127.0.0.1:9810`, setup and caveats in `docs/defold-mcp.md`; start it with
 `tools/defold-mcp/start.sh`): for Defold API/engine behavior, project settings, collection/game object/script/GUI/atlas
 structure, dependencies, builds and structured build errors, runtime logs, running-engine state, hot reload and profiler,
-check the MCP and the real project instead of model memory (`defold_api_search`/`defold_api_doc` give the 1.14.0 reference).
-Ordinary file edits stay ordinary edits. Always pass `version: "1.14.0"` (the tool default is `stable`). Iterate with
+check the MCP and the real project instead of model memory (`defold_api_search`/`defold_api_doc` give the 1.14.1 reference).
+Ordinary file edits stay ordinary edits. Always pass `version: "1.14.1"` (the tool default is `stable`). Iterate with
 `defold_build {archive:true}` then `defold_run {build_first:false, extra_engine_args:["--config=display.fullscreen=0","--config=sound.device=null"]}`;
 after edits stop, rebuild, rerun: `defold_hot_reload` reports success but a game started from the archive ignores edits.
 `defold_clean` (deletes `build/`) and `defold_bundle` are disabled; ask before `game.project` or dependency changes.

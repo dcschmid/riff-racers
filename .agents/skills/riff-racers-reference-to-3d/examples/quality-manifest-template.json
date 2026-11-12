@@ -9,17 +9,17 @@
     "geometry_accuracy": null, "materials_colors": null, "identity": null
   },
   "views": [
-    {"name":"front","reference":"ref/imani_front.png","render":"review/front_render.png","overlay":"review/front_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"rationale":""},
-    {"name":"side","reference":"ref/imani_side.png","render":"review/side_render.png","overlay":"review/side_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"rationale":""},
-    {"name":"back","reference":"ref/imani_back.png","render":"review/back_render.png","overlay":"review/back_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"rationale":""},
-    {"name":"threequarter","reference":"ref/imani_threequarter.png","render":"review/threequarter_render.png","overlay":"review/threequarter_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"rationale":""}
+    {"name":"front","reference":"ref/imani_front.png","render":"review/front_render.png","overlay":"review/front_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"camera":null,"reference_front_in_image":null,"rationale":""},
+    {"name":"side","reference":"ref/imani_side.png","render":"review/side_render.png","overlay":"review/side_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"camera":null,"reference_front_in_image":null,"rationale":""},
+    {"name":"back","reference":"ref/imani_back.png","render":"review/back_render.png","overlay":"review/back_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"camera":null,"reference_front_in_image":null,"rationale":""},
+    {"name":"threequarter","reference":"ref/imani_threequarter.png","render":"review/threequarter_render.png","overlay":"review/threequarter_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"camera":null,"reference_front_in_image":null,"rationale":""}
   ],
   "face": {
     "neutral_expression_checked": false,
     "scores": {"head_shape":null,"eyes_brows":null,"nose_mouth":null,"hair_hairline":null,"skin_surface":null},
     "views": [
-      {"name":"face_front","reference":"ref/imani_face_front.png","render":"review/face_front_render.png","overlay":"review/face_front_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"rationale":""},
-      {"name":"face_threequarter","reference":"ref/imani_face_threequarter.png","render":"review/face_threequarter_render.png","overlay":"review/face_threequarter_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"rationale":""}
+      {"name":"face_front","reference":"ref/imani_face_front.png","render":"review/face_front_render.png","overlay":"review/face_front_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"camera":null,"reference_front_in_image":null,"rationale":""},
+      {"name":"face_threequarter","reference":"ref/imani_face_threequarter.png","render":"review/face_threequarter_render.png","overlay":"review/face_threequarter_compare.png","score":null,"camera_match_confirmed":false,"orientation_confirmed":false,"camera":null,"reference_front_in_image":null,"rationale":""}
     ],
     "blocking_issues": []
   },

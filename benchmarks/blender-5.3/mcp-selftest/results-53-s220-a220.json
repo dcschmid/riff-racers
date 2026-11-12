@@ -1,0 +1,112 @@
+{
+ "server": "2.2.0",
+ "port": "9877",
+ "safe_mode": "1",
+ "results": [
+  {
+   "step": "01 connect + list tools",
+   "ok": true,
+   "detail": "server MCP for Blender 1.30.0, 9 tools, 0.9s"
+  },
+  {
+   "step": "01b addon status",
+   "ok": true,
+   "detail": "{\"blender_version\": \"5.3.0\", \"protocol_version\": 13, \"expected_protocol_version\": 13, \"up_to_date\": true, \"addon_version\": [1, 8], \"telemetry_consent\": false, \"warning\": null}"
+  },
+  {
+   "step": "02 inspect scene",
+   "ok": true,
+   "detail": "Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT | (unsaved) | engine BLENDER_EEVEE | frames 1-250 (now 1) at 24 fps | 1920x1080 | camera Camera | HDRI none | unit"
+  },
+  {
+   "step": "03/04 create + transform object",
+   "ok": true,
+   "detail": "Code executed successfully: CUBE SprintTestCube (1.0, 2.0, 0.5) (1.0, 2.0, 0.5) "
+  },
+  {
+   "step": "05 create material",
+   "ok": true,
+   "detail": "Code executed successfully: MAT SprintMat [0.9, 0.1, 0.1, 1.0] "
+  },
+  {
+   "step": "06 read mesh properties",
+   "ok": true,
+   "detail": "Code executed successfully: MESH 8 6 12 [1.0, 2.0, 0.5] 1 "
+  },
+  {
+   "step": "07 position camera",
+   "ok": true,
+   "detail": "Code executed successfully: CAM SprintCam (5.0, -4.0, 3.0) SprintCam "
+  },
+  {
+   "step": "08 look (angles, material shading)",
+   "ok": true,
+   "detail": "1 image(s), 143 KiB b64"
+  },
+  {
+   "step": "08b look (camera, rendered/EEVEE)",
+   "ok": true,
+   "detail": "1 image(s)"
+  },
+  {
+   "step": "09 test render",
+   "ok": true,
+   "detail": "50659 bytes; 'Code executed successfully: RENDERED /home/danielschmid/dev/github/riff-racers-blender53/build/scrat'"
+  },
+  {
+   "step": "10 python API (bmesh/data)",
+   "ok": true,
+   "detail": "Code executed successfully: BM 8 12 6 ['CAMERA', 'MESH', 'LIGHT', 'CAMERA', 'LIGHT', 'MESH'] 5.3.0 "
+  },
+  {
+   "step": "11a save .blend",
+   "ok": true,
+   "detail": "100876 bytes"
+  },
+  {
+   "step": "11b export GLB",
+   "ok": true,
+   "detail": "2100 bytes, magic=b'glTF'"
+  },
+  {
+   "step": "12a safe mode rejects `import os`",
+   "ok": true,
+   "detail": "Rejected by safe mode - line 1: import of 'os' is not allowed  BLENDER_MCP_SAFE_MODE is enabled: scripts may only import bpy, bmesh, mathutils, and pure-python stdlib mod"
+  },
+  {
+   "step": "12b runtime error is reported, not swallowed",
+   "ok": true,
+   "detail": "Error executing code: Communication error with Blender: {\"exception_type\": \"ZeroDivisionError\", \"message\": \"division by zero\", \"traceback\": \"Traceback (most recent call l"
+  },
+  {
+   "step": "12c syntax error is reported",
+   "ok": true,
+   "detail": "Rejected by safe mode - line 1: syntax error: invalid syntax  BLENDER_MCP_SAFE_MODE is enabled: scripts may only import bpy, bmesh, mathutils, and pure-python stdlib modu"
+  },
+  {
+   "step": "12d invalid tool argument rejected",
+   "ok": true,
+   "detail": "Error executing tool get_scene_info: 1 validation error for get_scene_infoArguments\nlimit\n  Input should be a valid integer, unable to parse string as an integer [type=in"
+  },
+  {
+   "step": "12e server healthy after errors",
+   "ok": true,
+   "detail": "Scene 'Scene' | 2 camera, 2 light, 2 mesh | active SprintTestCube | selected SprintTestCube | mode OBJECT |  | Showing 3"
+  },
+  {
+   "step": "13a call while Blender is down gives a clear error",
+   "ok": true,
+   "detail": "Error getting scene info: Not connected to Blender"
+  },
+  {
+   "step": "13b same session reconnects after Blender restart",
+   "ok": true,
+   "detail": "attempt 1: Scene 'Scene' | 1 camera, 1 light, 1 mesh | active Cube | selected Cube | mode OBJECT |  | Showing 3"
+  },
+  {
+   "step": "13c new instance is a clean scene",
+   "ok": true,
+   "detail": "Code executed successfully: OBJS ['Camera', 'Cube', 'Light'] "
+  }
+ ]
+}

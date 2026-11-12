@@ -116,7 +116,7 @@
   "generator_sha256": "9a39d93aab9b7e49f78dc3bbd8be4891cfdd83da2385d56af49517fafaf7a305",
   "modules_sha256": {
     "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
-    "circuit_chunks": "f3356bbe56725f84689cb4c3e425b1c97f776a4f886bf34423e1e8ad305bdfef",
+    "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "ee9e37eadf6038182ae4d0b6467d5f842f52bb5591e0832a69ef5b1bdb0e644e",
     "track_geometry": "784a5b2207e317c7f694479193170aebfef8b412a92df88d6d5d56ce26b0ec4c"
@@ -146,5 +146,5 @@
     "far_se": 7804,
     "far_sw": 8632
   },
-  "blender_version": "5.2.0 LTS"
+  "blender_version": "5.3.0"
 }

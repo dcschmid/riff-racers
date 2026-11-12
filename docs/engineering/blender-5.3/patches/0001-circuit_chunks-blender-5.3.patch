@@ -1,0 +1,42 @@
+From c55a3b53ce89392b48a19c78451691f4132701d5 Mon Sep 17 00:00:00 2001
+From: dcschmid <dcschmid@murena.io>
+Date: Wed, 11 Nov 2026 18:06:16 +0100
+Subject: [PATCH] tools/blender: circuit_chunks handles the Attribute node that
+ Blender 5.3's glTF importer creates
+
+Blender 5.3's glTF importer makes a ShaderNodeAttribute (attribute_name) for COLOR_0 where 5.2 made a
+ShaderNodeVertexColor (layer_name). circuit_chunks.export_chunks found the node by type and set
+layer_name, so ./tools/assets build failed under 5.3 with
+AttributeError: 'ShaderNodeAttribute' object has no attribute 'layer_name' (exit 1).
+
+Set attribute_type/attribute_name for ATTRIBUTE nodes, layer_name for VERTEX_COLOR nodes. 5.2 behaviour is
+unchanged (that branch never ran there). Verified: frostfire_run chunk c01_start rebuilt with 5.2.4 and
+5.3.0 is bit-identical (BIN chunk) to the committed GLB; the circuit assembly of the other four tracks
+runs clean under 5.3.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ tools/blender/circuit_chunks.py | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/tools/blender/circuit_chunks.py b/tools/blender/circuit_chunks.py
+index 672e4d4..e524fc9 100644
+--- a/tools/blender/circuit_chunks.py
++++ b/tools/blender/circuit_chunks.py
+@@ -55,7 +55,12 @@ def export_chunks(track, out_dir, only=None):
+     vertex = nodes.get('Color Attribute') or next((n for n in nodes if n.type in ('VERTEX_COLOR', 'ATTRIBUTE')), None)
+     if vertex is None:
+         vertex = nodes.new('ShaderNodeVertexColor')
+-    vertex.layer_name = 'Color'
++    # Blender 5.3's glTF importer creates a generic Attribute node (attribute_name) where 5.2 created the Color Attribute node (layer_name).
++    if vertex.type == 'ATTRIBUTE':
++        vertex.attribute_type = 'GEOMETRY'
++        vertex.attribute_name = 'Color'
++    else:
++        vertex.layer_name = 'Color'
+     mat.node_tree.links.new(vertex.outputs['Color'], nodes.get('Principled BSDF').inputs['Base Color'])
+     for cid, members in groups.items():
+         if not members:
+-- 
+2.56.0
+

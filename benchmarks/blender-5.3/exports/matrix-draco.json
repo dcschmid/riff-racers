@@ -1,0 +1,274 @@
+[
+ {
+  "tag": "Cd_52",
+  "binary": "blender-5.2",
+  "asset": "mika_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_52",
+   "asset": "mika_mesh",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.203,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_52/mesh/mika-blaze.glb",
+   "bytes": 81912,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_52",
+  "binary": "blender-5.2",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_52",
+   "asset": "kart_body",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.129,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_52/mesh/hard-rock-kart.glb",
+   "bytes": 49224,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_52",
+  "binary": "blender-5.2",
+  "asset": "chief_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_52",
+   "asset": "chief_mesh",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.17,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_52/mesh/pit-chief.glb",
+   "bytes": 16804,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_52",
+  "binary": "blender-5.2",
+  "asset": "tech_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_52",
+   "asset": "tech_mesh",
+   "blender": "5.2.4 LTS",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.132,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_52/mesh/pit-technician.glb",
+   "bytes": 17928,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_53",
+  "binary": "blender-5.3",
+  "asset": "mika_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_53",
+   "asset": "mika_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.173,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_53/mesh/mika-blaze.glb",
+   "bytes": 81912,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_53",
+  "binary": "blender-5.3",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_53",
+   "asset": "kart_body",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.173,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_53/mesh/hard-rock-kart.glb",
+   "bytes": 49224,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_53",
+  "binary": "blender-5.3",
+  "asset": "chief_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_53",
+   "asset": "chief_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.137,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_53/mesh/pit-chief.glb",
+   "bytes": 16804,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cd_53",
+  "binary": "blender-5.3",
+  "asset": "tech_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cd_53",
+   "asset": "tech_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.145,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_53/mesh/pit-technician.glb",
+   "bytes": 17928,
+   "opts": {
+    "export_draco_mesh_compression_enable": true
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cdhi_53",
+  "binary": "blender-5.3",
+  "asset": "mika_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cdhi_53",
+   "asset": "mika_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.249,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cdhi_53/mesh/mika-blaze.glb",
+   "bytes": 103748,
+   "opts": {
+    "export_draco_mesh_compression_enable": true,
+    "export_draco_position_quantization": 18,
+    "export_draco_normal_quantization": 12,
+    "export_draco_texcoord_quantization": 14,
+    "export_draco_color_quantization": 10,
+    "export_draco_generic_quantization": 14
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cdhi_53",
+  "binary": "blender-5.3",
+  "asset": "kart_body",
+  "rc": 0,
+  "result": {
+   "tag": "Cdhi_53",
+   "asset": "kart_body",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.158,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cdhi_53/mesh/hard-rock-kart.glb",
+   "bytes": 68648,
+   "opts": {
+    "export_draco_mesh_compression_enable": true,
+    "export_draco_position_quantization": 18,
+    "export_draco_normal_quantization": 12,
+    "export_draco_texcoord_quantization": 14,
+    "export_draco_color_quantization": 10,
+    "export_draco_generic_quantization": 14
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cdhi_53",
+  "binary": "blender-5.3",
+  "asset": "chief_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cdhi_53",
+   "asset": "chief_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.14,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cdhi_53/mesh/pit-chief.glb",
+   "bytes": 20016,
+   "opts": {
+    "export_draco_mesh_compression_enable": true,
+    "export_draco_position_quantization": 18,
+    "export_draco_normal_quantization": 12,
+    "export_draco_texcoord_quantization": 14,
+    "export_draco_color_quantization": 10,
+    "export_draco_generic_quantization": 14
+   }
+  },
+  "fail": []
+ },
+ {
+  "tag": "Cdhi_53",
+  "binary": "blender-5.3",
+  "asset": "tech_mesh",
+  "rc": 0,
+  "result": {
+   "tag": "Cdhi_53",
+   "asset": "tech_mesh",
+   "blender": "5.3.0",
+   "result": [
+    "FINISHED"
+   ],
+   "seconds": 0.138,
+   "path": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cdhi_53/mesh/pit-technician.glb",
+   "bytes": 21840,
+   "opts": {
+    "export_draco_mesh_compression_enable": true,
+    "export_draco_position_quantization": 18,
+    "export_draco_normal_quantization": 12,
+    "export_draco_texcoord_quantization": 14,
+    "export_draco_color_quantization": 10,
+    "export_draco_generic_quantization": 14
+   }
+  },
+  "fail": []
+ }
+]

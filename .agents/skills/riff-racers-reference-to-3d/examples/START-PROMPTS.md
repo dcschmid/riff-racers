@@ -5,7 +5,7 @@
 ```
 Use $riff-racers-reference-to-3d (Codex) or /riff-racers-reference-to-3d (Claude Code).
 Inspect the approved Imani Reed Hero image and all blueprint sheets. Work exclusively
-through the existing Private-profile Blender MCP in Blender 5.2.2. First reconstruct
+through the existing Private-profile Blender MCP in Blender 5.3.0. First reconstruct
 her individual NEUTRAL head and face (cranial volume, eyes/lids, nose, lips, cheekbones,
 jaw, hairline and recognizable curls), keeping the approved identity and palette locked.
 Use aligned front, profile and 3/4 camera renders; show real comparison sheets and
@@ -30,7 +30,7 @@ not only camera framing. Follow the 90/100 human-review target. No Defold replac
 
 ```
 Use the riff-racers-reference-to-3d skill to reconstruct the attached Iron Chorus
-concept faithfully, while reading and preserving the existing Defold 1.14.0 track
+concept faithfully, while reading and preserving the existing Defold 1.14.1 track
 route, pitlane, 12-driver access and gameplay collision first. Identify all risky
 jumps, shortcuts, bridge crossings and traps; produce a topological driveability
 map before detailed art. In Blender MCP, establish the blockout and compare calibrated

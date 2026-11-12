@@ -1,0 +1,572 @@
+{
+ "bob_seconds": 13.7,
+ "bob_warnings": [],
+ "sizes": {
+  ".goc": [
+   [
+    "_generated_abf74f5d34165867.goc",
+    421
+   ],
+   [
+    "main/ctrl.goc",
+    32
+   ],
+   [
+    "main/cam.goc",
+    31
+   ],
+   [
+    "v/Crate_ktx2.goc",
+    60
+   ],
+   [
+    "v/Crate_ktx2z.goc",
+    61
+   ],
+   [
+    "v/Crate_webp53.goc",
+    62
+   ],
+   [
+    "v/Crate_png53.goc",
+    61
+   ],
+   [
+    "v/Crate_ktx2fb.goc",
+    62
+   ],
+   [
+    "v/Crate_png52.goc",
+    61
+   ]
+  ],
+  ".collectionc": [
+   [
+    "main/main.collectionc",
+    162
+   ],
+   [
+    "v/Crate_png53.collectionc",
+    203
+   ],
+   [
+    "v/Crate_png52.collectionc",
+    203
+   ],
+   [
+    "v/Crate_webp53.collectionc",
+    205
+   ],
+   [
+    "v/Crate_ktx2fb.collectionc",
+    205
+   ],
+   [
+    "v/Crate_ktx2.collectionc",
+    201
+   ],
+   [
+    "v/Crate_ktx2z.collectionc",
+    203
+   ]
+  ],
+  ".modelc": [
+   [
+    "v/Crate_png52.modelc",
+    150
+   ],
+   [
+    "v/Crate_ktx2fb.modelc",
+    152
+   ],
+   [
+    "v/Crate_webp53.modelc",
+    152
+   ],
+   [
+    "v/Crate_png53.modelc",
+    150
+   ],
+   [
+    "v/Crate_ktx2z.modelc",
+    150
+   ],
+   [
+    "v/Crate_ktx2.modelc",
+    148
+   ]
+  ],
+  ".meshsetc": [
+   [
+    "assets/Crate_ktx2.meshsetc",
+    1679
+   ],
+   [
+    "assets/Crate_webp53.meshsetc",
+    1679
+   ],
+   [
+    "assets/Crate_png52.meshsetc",
+    1679
+   ],
+   [
+    "assets/Crate_png53.meshsetc",
+    1679
+   ],
+   [
+    "assets/Crate_ktx2z.meshsetc",
+    1679
+   ],
+   [
+    "assets/Crate_ktx2fb.meshsetc",
+    1679
+   ]
+  ],
+  ".skeletonc": [
+   [
+    "assets/Crate_ktx2.skeletonc",
+    0
+   ],
+   [
+    "assets/Crate_png53.skeletonc",
+    0
+   ],
+   [
+    "assets/Crate_png52.skeletonc",
+    0
+   ],
+   [
+    "assets/Crate_ktx2fb.skeletonc",
+    0
+   ],
+   [
+    "assets/Crate_webp53.skeletonc",
+    0
+   ],
+   [
+    "assets/Crate_ktx2z.skeletonc",
+    0
+   ]
+  ],
+  ".animationsetc": [
+   [
+    "assets/Crate_ktx2z_generated_0.animationsetc",
+    0
+   ],
+   [
+    "assets/Crate_png52_generated_0.animationsetc",
+    0
+   ],
+   [
+    "assets/Crate_ktx2fb_generated_0.animationsetc",
+    0
+   ],
+   [
+    "assets/Crate_webp53_generated_0.animationsetc",
+    0
+   ],
+   [
+    "assets/Crate_ktx2_generated_0.animationsetc",
+    0
+   ],
+   [
+    "assets/Crate_png53_generated_0.animationsetc",
+    0
+   ]
+  ],
+  ".texturec": [
+   [
+    "assets/Crate_ktx2z.glb/images/src_crate_basecolor_0.texturec",
+    786478
+   ],
+   [
+    "assets/Crate_ktx2.glb/images/src_crate_basecolor_0.texturec",
+    786478
+   ],
+   [
+    "assets/Crate_png52.glb/images/src_crate_basecolor_0.texturec",
+    1048622
+   ],
+   [
+    "assets/Crate_webp53.glb/images/src_crate_basecolor_1.texturec",
+    1048622
+   ],
+   [
+    "assets/Crate_ktx2fb.glb/images/src_crate_basecolor_1.texturec",
+    1048622
+   ],
+   [
+    "assets/Crate_png53.glb/images/src_crate_basecolor_0.texturec",
+    1048622
+   ]
+  ],
+  ".materialc": [
+   [
+    "builtins/materials/model.materialc",
+    216
+   ]
+  ]
+ },
+ "variants": {
+  "Crate_png52": {
+   "name": "Crate_png52",
+   "exit": 0,
+   "seconds": 3.57,
+   "mem_at_2.4s": {
+    "rss_mib": 129.4,
+    "pss_mib": 92.2,
+    "pss_anon_mib": 44.5,
+    "pss_file_mib": 46.7,
+    "pss_shmem_mib": 1.0,
+    "drm-memory-vram": 15.8,
+    "drm-memory-gtt": 5.4,
+    "drm-resident-vram": 15.8,
+    "drm-resident-gtt": 5.4
+   },
+   "errors": [
+    "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+   ],
+   "loaded_s": 0.0037,
+   "resource_lines": [
+    "/shader_-9206323705328570164.spc took 0.095ms (pre: 0.037ms, read: 0.015ms, create: 0.025ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.013ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top_font.materialc took 0.154ms (pre: 0.011ms, read: 0.007ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.010ms, wait: 0.116ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.glyph_bankc took 0.208ms (pre: 0.174ms, read: 0.019ms, create: 0.001ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.008ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.fontc took 1.136ms (pre: 0.027ms, read: 0.013ms, create: 0.899ms, post: 0.000ms [1 calls], queue: 0.023ms, wait: 0.174ms, result: OK)",
+    "/builtins/input/default.gamepadsc took 14.718ms (pre: 0.000ms, read: 0.320ms, create: 14.381ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.008ms, result: OK)",
+    "/input/game.input_bindingc took 0.024ms (pre: 0.000ms, read: 0.004ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.005ms, result: OK)",
+    "/builtins/render/default.render_scriptc took 0.239ms (pre: 0.000ms, read: 0.129ms, create: 0.098ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.renderc took 0.283ms (pre: 0.000ms, read: 0.004ms, create: 0.265ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.display_profilesc took 0.023ms (pre: 0.000ms, read: 0.004ms, create: 0.009ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.005ms, result: OK)",
+    "/main/ctrl.scriptc took 0.205ms (pre: 0.006ms, read: 0.045ms, create: 0.025ms, post: 0.000ms [0 calls], queue: 0.045ms, wait: 0.084ms, result: OK)",
+    "/main/ctrl.goc took 0.258ms (pre: 0.009ms, read: 0.004ms, create: 0.005ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.231ms, result: OK)",
+    "/_generated_e4d6fc3ca1b13717.collectionproxyc took 0.225ms (pre: 0.000ms, read: 0.013ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.167ms, wait: 0.039ms, result: OK)",
+    "/_generated_9ecad8190885afbb.collectionproxyc took 0.273ms (pre: 0.000ms, read: 0.029ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.189ms, wait: 0.053ms, result: OK)",
+    "/_generated_718c2022ea0a84a2.collectionproxyc took 0.286ms (pre: 0.000ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.232ms, wait: 0.048ms, result: OK)",
+    "/_generated_36c18a182e794c79.collectionproxyc took 0.319ms (pre: 0.000ms, read: 0.008ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.257ms, wait: 0.052ms, result: OK)",
+    "/_generated_1fab0c0390420375.collectionproxyc took 0.327ms (pre: 0.000ms, read: 0.015ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.270ms, wait: 0.040ms, result: OK)",
+    "/_generated_cfe57c557c7b4029.collectionproxyc took 0.334ms (pre: 0.000ms, read: 0.006ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.301ms, wait: 0.025ms, result: OK)",
+    "/_generated_abf74f5d34165867.goc took 0.406ms (pre: 0.028ms, read: 0.004ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.027ms, wait: 0.340ms, result: OK)",
+    "/main/main.collectionc took 0.963ms (pre: 0.022ms, read: 0.005ms, create: 0.512ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.415ms, result: OK)",
+    "/main/cam.camerac took 0.074ms (pre: 0.000ms, read: 0.003ms, create: 0.019ms, post: 0.000ms [0 calls], queue: 0.024ms, wait: 0.028ms, result: OK)",
+    "/main/cam.goc took 0.125ms (pre: 0.008ms, read: 0.004ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.103ms, result: OK)",
+    "/v/anim.scriptc took 0.148ms (pre: 0.007ms, read: 0.030ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.079ms, wait: 0.024ms, result: OK)",
+    "/shader_-5953843931195109071.spc took 1.722ms (pre: 0.050ms, read: 0.012ms, create: 0.041ms, post: 0.000ms [0 calls], queue: 1.536ms, wait: 0.083ms, result: OK)",
+    "/assets/Crate_png52.meshsetc took 0.204ms (pre: 0.072ms, read: 0.012ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.086ms, wait: 0.034ms, result: OK)",
+    "/builtins/materials/model.materialc took 1.829ms (pre: 0.023ms, read: 0.007ms, create: 0.025ms, post: 0.000ms [0 calls], queue: 0.034ms, wait: 1.740ms, result: OK)",
+    "/v/Crate_png52.rigscenec took 1.832ms (pre: 0.006ms, read: 1.493ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.087ms, wait: 0.244ms, result: OK)",
+    "/v/Crate_png52.modelc took 2.022ms (pre: 0.031ms, read: 0.008ms, create: 0.111ms, post: 0.000ms [0 calls], queue: 0.031ms, wait: 1.841ms, result: OK)",
+    "/v/Crate_png52.goc took 2.068ms (pre: 0.009ms, read: 0.003ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.024ms, wait: 2.029ms, result: OK)",
+    "/v/Crate_png52.collectionc took 2.454ms (pre: 0.018ms, read: 0.006ms, create: 0.344ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 2.078ms, result: OK)",
+    "/assets/Crate_png52.glb/images/src_crate_basecolor_0.texturec took 3.396ms (pre: 0.013ms, read: 1.497ms, create: 0.068ms, post: 0.001ms [2 calls], queue: 0.078ms, wait: 1.739ms, result: OK)"
+   ],
+   "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+   "mp4_bytes": 6948,
+   "frame": "Crate_png52.png",
+   "loaded_s_all": [
+    0.0033,
+    0.004,
+    0.0037
+   ]
+  },
+  "Crate_png53": {
+   "name": "Crate_png53",
+   "exit": 0,
+   "seconds": 3.57,
+   "mem_at_2.4s": {
+    "rss_mib": 128.9,
+    "pss_mib": 91.8,
+    "pss_anon_mib": 44.0,
+    "pss_file_mib": 46.8,
+    "pss_shmem_mib": 1.0,
+    "drm-memory-vram": 15.8,
+    "drm-memory-gtt": 7.4,
+    "drm-resident-vram": 15.8,
+    "drm-resident-gtt": 7.4
+   },
+   "errors": [
+    "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+   ],
+   "loaded_s": 0.0023,
+   "resource_lines": [
+    "/shader_-9206323705328570164.spc took 0.096ms (pre: 0.038ms, read: 0.015ms, create: 0.025ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.011ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top_font.materialc took 0.156ms (pre: 0.014ms, read: 0.004ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.013ms, wait: 0.115ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.glyph_bankc took 0.206ms (pre: 0.171ms, read: 0.019ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.007ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.fontc took 1.186ms (pre: 0.027ms, read: 0.017ms, create: 0.947ms, post: 0.001ms [1 calls], queue: 0.019ms, wait: 0.175ms, result: OK)",
+    "/builtins/input/default.gamepadsc took 14.451ms (pre: 0.000ms, read: 0.346ms, create: 14.086ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.010ms, result: OK)",
+    "/input/game.input_bindingc took 0.063ms (pre: 0.000ms, read: 0.005ms, create: 0.009ms, post: 0.000ms [0 calls], queue: 0.039ms, wait: 0.010ms, result: OK)",
+    "/builtins/render/default.render_scriptc took 0.247ms (pre: 0.000ms, read: 0.123ms, create: 0.109ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.renderc took 0.289ms (pre: 0.000ms, read: 0.004ms, create: 0.273ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.display_profilesc took 0.023ms (pre: 0.000ms, read: 0.004ms, create: 0.009ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.005ms, result: OK)",
+    "/main/ctrl.scriptc took 0.191ms (pre: 0.006ms, read: 0.045ms, create: 0.027ms, post: 0.000ms [0 calls], queue: 0.045ms, wait: 0.068ms, result: OK)",
+    "/main/ctrl.goc took 0.248ms (pre: 0.010ms, read: 0.004ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.220ms, result: OK)",
+    "/_generated_e4d6fc3ca1b13717.collectionproxyc took 0.233ms (pre: 0.000ms, read: 0.013ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.152ms, wait: 0.058ms, result: OK)",
+    "/_generated_9ecad8190885afbb.collectionproxyc took 0.254ms (pre: 0.000ms, read: 0.023ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.182ms, wait: 0.047ms, result: OK)",
+    "/_generated_718c2022ea0a84a2.collectionproxyc took 0.273ms (pre: 0.000ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.217ms, wait: 0.050ms, result: OK)",
+    "/_generated_36c18a182e794c79.collectionproxyc took 0.303ms (pre: 0.000ms, read: 0.005ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.246ms, wait: 0.049ms, result: OK)",
+    "/_generated_1fab0c0390420375.collectionproxyc took 0.313ms (pre: 0.000ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.265ms, wait: 0.042ms, result: OK)",
+    "/_generated_cfe57c557c7b4029.collectionproxyc took 0.324ms (pre: 0.000ms, read: 0.012ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.274ms, wait: 0.036ms, result: OK)",
+    "/_generated_abf74f5d34165867.goc took 0.413ms (pre: 0.027ms, read: 0.005ms, create: 0.022ms, post: 0.000ms [0 calls], queue: 0.026ms, wait: 0.333ms, result: OK)",
+    "/main/main.collectionc took 0.963ms (pre: 0.022ms, read: 0.006ms, create: 0.498ms, post: 0.000ms [0 calls], queue: 0.010ms, wait: 0.427ms, result: OK)",
+    "/main/cam.camerac took 0.042ms (pre: 0.000ms, read: 0.003ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.025ms, wait: 0.007ms, result: OK)",
+    "/main/cam.goc took 0.094ms (pre: 0.010ms, read: 0.005ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.068ms, result: OK)",
+    "/v/anim.scriptc took 0.113ms (pre: 0.005ms, read: 0.015ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.074ms, wait: 0.009ms, result: OK)",
+    "/shader_-5953843931195109071.spc took 1.283ms (pre: 0.057ms, read: 0.015ms, create: 0.042ms, post: 0.000ms [0 calls], queue: 1.106ms, wait: 0.063ms, result: OK)",
+    "/assets/Crate_png53.meshsetc took 0.193ms (pre: 0.071ms, read: 0.006ms, create: 0.001ms, post: 0.000ms [0 calls], queue: 0.055ms, wait: 0.060ms, result: OK)",
+    "/builtins/materials/model.materialc took 1.404ms (pre: 0.020ms, read: 0.004ms, create: 0.026ms, post: 0.000ms [0 calls], queue: 0.051ms, wait: 1.303ms, result: OK)",
+    "/v/Crate_png53.rigscenec took 1.407ms (pre: 0.004ms, read: 0.005ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 1.159ms, wait: 0.237ms, result: OK)",
+    "/v/Crate_png53.modelc took 1.623ms (pre: 0.025ms, read: 0.014ms, create: 0.141ms, post: 0.000ms [0 calls], queue: 0.027ms, wait: 1.416ms, result: OK)",
+    "/v/Crate_png53.goc took 1.673ms (pre: 0.010ms, read: 0.004ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.027ms, wait: 1.628ms, result: OK)",
+    "/v/Crate_png53.collectionc took 2.090ms (pre: 0.020ms, read: 0.009ms, create: 0.368ms, post: 0.000ms [0 calls], queue: 0.010ms, wait: 1.683ms, result: OK)",
+    "/assets/Crate_png53.glb/images/src_crate_basecolor_0.texturec took 1.962ms (pre: 0.011ms, read: 1.072ms, create: 0.071ms, post: 0.002ms [1 calls], queue: 0.058ms, wait: 0.748ms, result: OK)"
+   ],
+   "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+   "mp4_bytes": 6948,
+   "frame": "Crate_png53.png",
+   "loaded_s_all": [
+    0.0037,
+    0.004,
+    0.0023
+   ]
+  },
+  "Crate_webp53": {
+   "name": "Crate_webp53",
+   "exit": 0,
+   "seconds": 3.57,
+   "mem_at_2.4s": {
+    "rss_mib": 128.8,
+    "pss_mib": 91.7,
+    "pss_anon_mib": 44.0,
+    "pss_file_mib": 46.7,
+    "pss_shmem_mib": 1.0,
+    "drm-memory-vram": 15.8,
+    "drm-memory-gtt": 5.4,
+    "drm-resident-vram": 15.8,
+    "drm-resident-gtt": 5.4
+   },
+   "errors": [
+    "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+   ],
+   "loaded_s": 0.0036,
+   "resource_lines": [
+    "/shader_-9206323705328570164.spc took 0.102ms (pre: 0.041ms, read: 0.017ms, create: 0.026ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.012ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top_font.materialc took 0.163ms (pre: 0.013ms, read: 0.008ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.011ms, wait: 0.121ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.glyph_bankc took 0.210ms (pre: 0.176ms, read: 0.019ms, create: 0.001ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.008ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.fontc took 1.162ms (pre: 0.028ms, read: 0.014ms, create: 0.914ms, post: 0.000ms [1 calls], queue: 0.022ms, wait: 0.184ms, result: OK)",
+    "/builtins/input/default.gamepadsc took 14.232ms (pre: 0.000ms, read: 0.325ms, create: 13.890ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.008ms, result: OK)",
+    "/input/game.input_bindingc took 0.029ms (pre: 0.000ms, read: 0.004ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.013ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.render_scriptc took 0.233ms (pre: 0.000ms, read: 0.128ms, create: 0.093ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.renderc took 0.276ms (pre: 0.000ms, read: 0.004ms, create: 0.259ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.007ms, result: OK)",
+    "/builtins/render/default.display_profilesc took 0.023ms (pre: 0.000ms, read: 0.004ms, create: 0.009ms, post: 0.000ms [0 calls], queue: 0.005ms, wait: 0.005ms, result: OK)",
+    "/main/ctrl.scriptc took 0.197ms (pre: 0.007ms, read: 0.045ms, create: 0.034ms, post: 0.000ms [0 calls], queue: 0.044ms, wait: 0.067ms, result: OK)",
+    "/main/ctrl.goc took 0.262ms (pre: 0.009ms, read: 0.004ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.234ms, result: OK)",
+    "/_generated_e4d6fc3ca1b13717.collectionproxyc took 0.245ms (pre: 0.000ms, read: 0.012ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.158ms, wait: 0.065ms, result: OK)",
+    "/_generated_9ecad8190885afbb.collectionproxyc took 0.258ms (pre: 0.000ms, read: 0.010ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.177ms, wait: 0.068ms, result: OK)",
+    "/_generated_718c2022ea0a84a2.collectionproxyc took 0.284ms (pre: 0.000ms, read: 0.006ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.212ms, wait: 0.064ms, result: OK)",
+    "/_generated_36c18a182e794c79.collectionproxyc took 0.301ms (pre: 0.000ms, read: 0.023ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.236ms, wait: 0.040ms, result: OK)",
+    "/_generated_1fab0c0390420375.collectionproxyc took 0.321ms (pre: 0.000ms, read: 0.012ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.271ms, wait: 0.036ms, result: OK)",
+    "/_generated_cfe57c557c7b4029.collectionproxyc took 0.330ms (pre: 0.000ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.315ms, wait: 0.009ms, result: OK)",
+    "/_generated_abf74f5d34165867.goc took 0.400ms (pre: 0.027ms, read: 0.005ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.026ms, wait: 0.335ms, result: OK)",
+    "/main/main.collectionc took 0.869ms (pre: 0.025ms, read: 0.006ms, create: 0.411ms, post: 0.000ms [0 calls], queue: 0.015ms, wait: 0.412ms, result: OK)",
+    "/main/cam.camerac took 0.049ms (pre: 0.000ms, read: 0.003ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.026ms, wait: 0.016ms, result: OK)",
+    "/main/cam.goc took 0.085ms (pre: 0.008ms, read: 0.003ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.063ms, result: OK)",
+    "/v/anim.scriptc took 0.109ms (pre: 0.005ms, read: 0.013ms, create: 0.009ms, post: 0.000ms [0 calls], queue: 0.054ms, wait: 0.028ms, result: OK)",
+    "/shader_-5953843931195109071.spc took 1.318ms (pre: 0.055ms, read: 0.013ms, create: 0.047ms, post: 0.000ms [0 calls], queue: 1.127ms, wait: 0.076ms, result: OK)",
+    "/assets/Crate_webp53.meshsetc took 0.208ms (pre: 0.077ms, read: 0.006ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.059ms, wait: 0.066ms, result: OK)",
+    "/builtins/materials/model.materialc took 1.442ms (pre: 0.020ms, read: 0.019ms, create: 0.029ms, post: 0.000ms [0 calls], queue: 0.037ms, wait: 1.337ms, result: OK)",
+    "/v/Crate_webp53.rigscenec took 1.446ms (pre: 0.009ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 1.178ms, wait: 0.253ms, result: OK)",
+    "/v/Crate_webp53.modelc took 1.706ms (pre: 0.039ms, read: 0.011ms, create: 0.175ms, post: 0.000ms [0 calls], queue: 0.027ms, wait: 1.454ms, result: OK)",
+    "/v/Crate_webp53.goc took 1.753ms (pre: 0.009ms, read: 0.003ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.023ms, wait: 1.714ms, result: OK)",
+    "/v/Crate_webp53.collectionc took 2.283ms (pre: 0.019ms, read: 0.006ms, create: 0.487ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 1.763ms, result: OK)",
+    "/assets/Crate_webp53.glb/images/src_crate_basecolor_1.texturec took 3.231ms (pre: 0.012ms, read: 1.068ms, create: 0.109ms, post: 0.004ms [2 calls], queue: 0.047ms, wait: 1.991ms, result: OK)"
+   ],
+   "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+   "mp4_bytes": 6968,
+   "frame": "Crate_webp53.png",
+   "loaded_s_all": [
+    0.003,
+    0.0033,
+    0.0036
+   ]
+  },
+  "Crate_ktx2": {
+   "name": "Crate_ktx2",
+   "exit": 0,
+   "seconds": 3.57,
+   "mem_at_2.4s": {
+    "rss_mib": 129.5,
+    "pss_mib": 92.3,
+    "pss_anon_mib": 45.2,
+    "pss_file_mib": 46.1,
+    "pss_shmem_mib": 1.0,
+    "drm-memory-vram": 15.8,
+    "drm-memory-gtt": 7.4,
+    "drm-resident-vram": 15.8,
+    "drm-resident-gtt": 7.4
+   },
+   "errors": [
+    "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+   ],
+   "loaded_s": 0.0049,
+   "resource_lines": [
+    "/shader_-9206323705328570164.spc took 0.101ms (pre: 0.042ms, read: 0.016ms, create: 0.025ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.012ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top_font.materialc took 0.158ms (pre: 0.012ms, read: 0.005ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.011ms, wait: 0.120ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.glyph_bankc took 0.205ms (pre: 0.171ms, read: 0.019ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.007ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.fontc took 1.093ms (pre: 0.027ms, read: 0.017ms, create: 0.850ms, post: 0.001ms [1 calls], queue: 0.020ms, wait: 0.178ms, result: OK)",
+    "/builtins/input/default.gamepadsc took 14.452ms (pre: 0.000ms, read: 0.322ms, create: 14.113ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.008ms, result: OK)",
+    "/input/game.input_bindingc took 0.027ms (pre: 0.000ms, read: 0.004ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.010ms, wait: 0.007ms, result: OK)",
+    "/builtins/render/default.render_scriptc took 0.245ms (pre: 0.000ms, read: 0.123ms, create: 0.109ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.renderc took 0.288ms (pre: 0.000ms, read: 0.004ms, create: 0.272ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.display_profilesc took 0.024ms (pre: 0.000ms, read: 0.004ms, create: 0.009ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.005ms, result: OK)",
+    "/main/ctrl.scriptc took 0.223ms (pre: 0.005ms, read: 0.045ms, create: 0.031ms, post: 0.000ms [0 calls], queue: 0.046ms, wait: 0.096ms, result: OK)",
+    "/main/ctrl.goc took 0.285ms (pre: 0.010ms, read: 0.005ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.256ms, result: OK)",
+    "/_generated_e4d6fc3ca1b13717.collectionproxyc took 0.287ms (pre: 0.000ms, read: 0.014ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.184ms, wait: 0.083ms, result: OK)",
+    "/_generated_9ecad8190885afbb.collectionproxyc took 0.315ms (pre: 0.000ms, read: 0.008ms, create: 0.014ms, post: 0.000ms [0 calls], queue: 0.209ms, wait: 0.084ms, result: OK)",
+    "/_generated_718c2022ea0a84a2.collectionproxyc took 0.324ms (pre: 0.000ms, read: 0.022ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.222ms, wait: 0.078ms, result: OK)",
+    "/_generated_36c18a182e794c79.collectionproxyc took 0.334ms (pre: 0.000ms, read: 0.011ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.249ms, wait: 0.071ms, result: OK)",
+    "/_generated_1fab0c0390420375.collectionproxyc took 0.342ms (pre: 0.000ms, read: 0.005ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.272ms, wait: 0.063ms, result: OK)",
+    "/_generated_cfe57c557c7b4029.collectionproxyc took 0.349ms (pre: 0.000ms, read: 0.020ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.281ms, wait: 0.046ms, result: OK)",
+    "/_generated_abf74f5d34165867.goc took 0.422ms (pre: 0.028ms, read: 0.005ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.027ms, wait: 0.355ms, result: OK)",
+    "/main/main.collectionc took 0.891ms (pre: 0.023ms, read: 0.006ms, create: 0.421ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.432ms, result: OK)",
+    "/main/cam.camerac took 0.059ms (pre: 0.000ms, read: 0.003ms, create: 0.020ms, post: 0.000ms [0 calls], queue: 0.027ms, wait: 0.009ms, result: OK)",
+    "/main/cam.goc took 0.119ms (pre: 0.007ms, read: 0.003ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.099ms, result: OK)",
+    "/v/anim.scriptc took 0.143ms (pre: 0.007ms, read: 0.020ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.084ms, wait: 0.024ms, result: OK)",
+    "/shader_-5953843931195109071.spc took 0.164ms (pre: 0.050ms, read: 0.012ms, create: 0.045ms, post: 0.000ms [0 calls], queue: 0.050ms, wait: 0.007ms, result: OK)",
+    "/builtins/materials/model.materialc took 0.261ms (pre: 0.018ms, read: 0.013ms, create: 0.029ms, post: 0.000ms [0 calls], queue: 0.028ms, wait: 0.173ms, result: OK)",
+    "/assets/Crate_ktx2.meshsetc took 1.754ms (pre: 0.085ms, read: 1.397ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.163ms, wait: 0.109ms, result: OK)",
+    "/v/Crate_ktx2.rigscenec took 1.864ms (pre: 0.006ms, read: 0.010ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.081ms, wait: 1.765ms, result: OK)",
+    "/v/Crate_ktx2.modelc took 2.118ms (pre: 0.037ms, read: 0.007ms, create: 0.170ms, post: 0.000ms [0 calls], queue: 0.033ms, wait: 1.871ms, result: OK)",
+    "/v/Crate_ktx2.goc took 2.165ms (pre: 0.010ms, read: 0.004ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.022ms, wait: 2.125ms, result: OK)",
+    "/v/Crate_ktx2.collectionc took 2.523ms (pre: 0.017ms, read: 0.005ms, create: 0.316ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 2.176ms, result: OK)",
+    "/assets/Crate_ktx2.glb/images/src_crate_basecolor_0.texturec took 4.523ms (pre: 0.015ms, read: 1.561ms, create: 0.086ms, post: 0.003ms [3 calls], queue: 0.089ms, wait: 2.769ms, result: OK)"
+   ],
+   "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+   "mp4_bytes": 7101,
+   "frame": "Crate_ktx2.png",
+   "loaded_s_all": [
+    0.0038,
+    0.0036,
+    0.0049
+   ]
+  },
+  "Crate_ktx2fb": {
+   "name": "Crate_ktx2fb",
+   "exit": 0,
+   "seconds": 3.57,
+   "mem_at_2.4s": {
+    "rss_mib": 128.6,
+    "pss_mib": 91.5,
+    "pss_anon_mib": 44.0,
+    "pss_file_mib": 46.5,
+    "pss_shmem_mib": 1.0,
+    "drm-memory-vram": 15.8,
+    "drm-memory-gtt": 5.4,
+    "drm-resident-vram": 15.8,
+    "drm-resident-gtt": 5.4
+   },
+   "errors": [
+    "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+   ],
+   "loaded_s": 0.0033,
+   "resource_lines": [
+    "/shader_-9206323705328570164.spc took 0.097ms (pre: 0.036ms, read: 0.016ms, create: 0.026ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.012ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top_font.materialc took 0.155ms (pre: 0.012ms, read: 0.004ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.012ms, wait: 0.117ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.glyph_bankc took 0.216ms (pre: 0.177ms, read: 0.024ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.007ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.fontc took 1.172ms (pre: 0.029ms, read: 0.017ms, create: 0.929ms, post: 0.000ms [1 calls], queue: 0.021ms, wait: 0.176ms, result: OK)",
+    "/builtins/input/default.gamepadsc took 14.253ms (pre: 0.000ms, read: 0.410ms, create: 13.824ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.010ms, result: OK)",
+    "/input/game.input_bindingc took 0.025ms (pre: 0.000ms, read: 0.004ms, create: 0.005ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.007ms, result: OK)",
+    "/builtins/render/default.render_scriptc took 0.239ms (pre: 0.000ms, read: 0.129ms, create: 0.097ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.renderc took 0.279ms (pre: 0.000ms, read: 0.004ms, create: 0.265ms, post: 0.000ms [0 calls], queue: 0.004ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.display_profilesc took 0.023ms (pre: 0.000ms, read: 0.004ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.005ms, result: OK)",
+    "/main/ctrl.scriptc took 0.194ms (pre: 0.008ms, read: 0.052ms, create: 0.030ms, post: 0.000ms [0 calls], queue: 0.045ms, wait: 0.059ms, result: OK)",
+    "/main/ctrl.goc took 0.266ms (pre: 0.010ms, read: 0.004ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.012ms, wait: 0.233ms, result: OK)",
+    "/_generated_e4d6fc3ca1b13717.collectionproxyc took 0.239ms (pre: 0.000ms, read: 0.012ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.154ms, wait: 0.069ms, result: OK)",
+    "/_generated_9ecad8190885afbb.collectionproxyc took 0.254ms (pre: 0.000ms, read: 0.012ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.174ms, wait: 0.066ms, result: OK)",
+    "/_generated_718c2022ea0a84a2.collectionproxyc took 0.271ms (pre: 0.000ms, read: 0.010ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.203ms, wait: 0.056ms, result: OK)",
+    "/_generated_36c18a182e794c79.collectionproxyc took 0.295ms (pre: 0.000ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.232ms, wait: 0.057ms, result: OK)",
+    "/_generated_1fab0c0390420375.collectionproxyc took 0.307ms (pre: 0.000ms, read: 0.019ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.250ms, wait: 0.036ms, result: OK)",
+    "/_generated_cfe57c557c7b4029.collectionproxyc took 0.315ms (pre: 0.000ms, read: 0.004ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.285ms, wait: 0.024ms, result: OK)",
+    "/_generated_abf74f5d34165867.goc took 0.391ms (pre: 0.027ms, read: 0.005ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.029ms, wait: 0.322ms, result: OK)",
+    "/main/main.collectionc took 0.878ms (pre: 0.028ms, read: 0.007ms, create: 0.430ms, post: 0.000ms [0 calls], queue: 0.013ms, wait: 0.400ms, result: OK)",
+    "/main/cam.camerac took 0.045ms (pre: 0.000ms, read: 0.004ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.025ms, wait: 0.009ms, result: OK)",
+    "/main/cam.goc took 0.080ms (pre: 0.008ms, read: 0.003ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.058ms, result: OK)",
+    "/v/anim.scriptc took 0.119ms (pre: 0.005ms, read: 0.012ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.053ms, wait: 0.039ms, result: OK)",
+    "/shader_-5953843931195109071.spc took 1.277ms (pre: 0.055ms, read: 0.015ms, create: 0.050ms, post: 0.000ms [0 calls], queue: 1.103ms, wait: 0.054ms, result: OK)",
+    "/assets/Crate_ktx2fb.meshsetc took 0.191ms (pre: 0.070ms, read: 0.006ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.046ms, wait: 0.069ms, result: OK)",
+    "/builtins/materials/model.materialc took 1.380ms (pre: 0.027ms, read: 0.004ms, create: 0.027ms, post: 0.000ms [0 calls], queue: 0.024ms, wait: 1.298ms, result: OK)",
+    "/v/Crate_ktx2fb.rigscenec took 1.378ms (pre: 0.005ms, read: 0.004ms, create: 0.001ms, post: 0.000ms [0 calls], queue: 1.133ms, wait: 0.235ms, result: OK)",
+    "/v/Crate_ktx2fb.modelc took 1.641ms (pre: 0.032ms, read: 0.029ms, create: 0.162ms, post: 0.000ms [0 calls], queue: 0.030ms, wait: 1.388ms, result: OK)",
+    "/v/Crate_ktx2fb.goc took 1.688ms (pre: 0.009ms, read: 0.004ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.024ms, wait: 1.647ms, result: OK)",
+    "/v/Crate_ktx2fb.collectionc took 2.066ms (pre: 0.020ms, read: 0.005ms, create: 0.334ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 1.698ms, result: OK)",
+    "/assets/Crate_ktx2fb.glb/images/src_crate_basecolor_1.texturec took 2.985ms (pre: 0.010ms, read: 1.067ms, create: 0.062ms, post: 0.004ms [2 calls], queue: 0.038ms, wait: 1.804ms, result: OK)"
+   ],
+   "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+   "mp4_bytes": 6948,
+   "frame": "Crate_ktx2fb.png",
+   "loaded_s_all": [
+    0.0022,
+    0.0038,
+    0.0033
+   ]
+  },
+  "Crate_ktx2z": {
+   "name": "Crate_ktx2z",
+   "exit": 0,
+   "seconds": 3.57,
+   "mem_at_2.4s": {
+    "rss_mib": 129.2,
+    "pss_mib": 92.0,
+    "pss_anon_mib": 44.8,
+    "pss_file_mib": 46.2,
+    "pss_shmem_mib": 1.0,
+    "drm-memory-vram": 15.8,
+    "drm-memory-gtt": 7.4,
+    "drm-resident-vram": 15.8,
+    "drm-resident-gtt": 7.4
+   },
+   "errors": [
+    "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+   ],
+   "loaded_s": 0.0039,
+   "resource_lines": [
+    "/shader_-9206323705328570164.spc took 0.111ms (pre: 0.037ms, read: 0.026ms, create: 0.030ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.011ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top_font.materialc took 0.168ms (pre: 0.012ms, read: 0.005ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.011ms, wait: 0.130ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.glyph_bankc took 0.211ms (pre: 0.176ms, read: 0.019ms, create: 0.001ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.008ms, result: OK)",
+    "/builtins/fonts/debug/always_on_top.fontc took 1.130ms (pre: 0.026ms, read: 0.016ms, create: 0.863ms, post: 0.000ms [1 calls], queue: 0.020ms, wait: 0.205ms, result: OK)",
+    "/builtins/input/default.gamepadsc took 14.503ms (pre: 0.000ms, read: 0.322ms, create: 14.164ms, post: 0.000ms [0 calls], queue: 0.008ms, wait: 0.009ms, result: OK)",
+    "/input/game.input_bindingc took 0.026ms (pre: 0.000ms, read: 0.005ms, create: 0.006ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.render_scriptc took 0.243ms (pre: 0.000ms, read: 0.123ms, create: 0.107ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.006ms, result: OK)",
+    "/builtins/render/default.renderc took 0.288ms (pre: 0.000ms, read: 0.004ms, create: 0.273ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.005ms, result: OK)",
+    "/builtins/render/default.display_profilesc took 0.025ms (pre: 0.000ms, read: 0.004ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.006ms, wait: 0.005ms, result: OK)",
+    "/main/ctrl.scriptc took 0.152ms (pre: 0.007ms, read: 0.046ms, create: 0.035ms, post: 0.000ms [0 calls], queue: 0.046ms, wait: 0.018ms, result: OK)",
+    "/main/ctrl.goc took 0.323ms (pre: 0.011ms, read: 0.004ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.291ms, result: OK)",
+    "/_generated_e4d6fc3ca1b13717.collectionproxyc took 0.312ms (pre: 0.000ms, read: 0.024ms, create: 0.007ms, post: 0.000ms [0 calls], queue: 0.229ms, wait: 0.052ms, result: OK)",
+    "/_generated_9ecad8190885afbb.collectionproxyc took 0.325ms (pre: 0.000ms, read: 0.011ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.264ms, wait: 0.046ms, result: OK)",
+    "/_generated_718c2022ea0a84a2.collectionproxyc took 0.340ms (pre: 0.000ms, read: 0.004ms, create: 0.005ms, post: 0.000ms [0 calls], queue: 0.298ms, wait: 0.033ms, result: OK)",
+    "/_generated_36c18a182e794c79.collectionproxyc took 0.365ms (pre: 0.000ms, read: 0.009ms, create: 0.005ms, post: 0.000ms [0 calls], queue: 0.324ms, wait: 0.027ms, result: OK)",
+    "/_generated_1fab0c0390420375.collectionproxyc took 0.383ms (pre: 0.000ms, read: 0.010ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.343ms, wait: 0.028ms, result: OK)",
+    "/_generated_cfe57c557c7b4029.collectionproxyc took 0.409ms (pre: 0.000ms, read: 0.020ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.372ms, wait: 0.015ms, result: OK)",
+    "/_generated_abf74f5d34165867.goc took 0.486ms (pre: 0.028ms, read: 0.004ms, create: 0.008ms, post: 0.000ms [0 calls], queue: 0.028ms, wait: 0.418ms, result: OK)",
+    "/main/main.collectionc took 1.033ms (pre: 0.024ms, read: 0.007ms, create: 0.496ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 0.497ms, result: OK)",
+    "/main/cam.camerac took 0.041ms (pre: 0.000ms, read: 0.004ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.026ms, wait: 0.008ms, result: OK)",
+    "/main/cam.goc took 0.100ms (pre: 0.007ms, read: 0.004ms, create: 0.003ms, post: 0.000ms [0 calls], queue: 0.007ms, wait: 0.079ms, result: OK)",
+    "/v/anim.scriptc took 0.111ms (pre: 0.012ms, read: 0.013ms, create: 0.010ms, post: 0.000ms [0 calls], queue: 0.068ms, wait: 0.008ms, result: OK)",
+    "/shader_-5953843931195109071.spc took 0.784ms (pre: 0.057ms, read: 0.016ms, create: 0.049ms, post: 0.000ms [0 calls], queue: 0.602ms, wait: 0.060ms, result: OK)",
+    "/assets/Crate_ktx2z.meshsetc took 0.200ms (pre: 0.075ms, read: 0.006ms, create: 0.000ms, post: 0.000ms [0 calls], queue: 0.052ms, wait: 0.067ms, result: OK)",
+    "/builtins/materials/model.materialc took 0.906ms (pre: 0.023ms, read: 0.009ms, create: 0.026ms, post: 0.000ms [0 calls], queue: 0.043ms, wait: 0.805ms, result: OK)",
+    "/v/Crate_ktx2z.rigscenec took 0.909ms (pre: 0.006ms, read: 0.005ms, create: 0.002ms, post: 0.000ms [0 calls], queue: 0.654ms, wait: 0.242ms, result: OK)",
+    "/v/Crate_ktx2z.modelc took 1.104ms (pre: 0.033ms, read: 0.015ms, create: 0.099ms, post: 0.000ms [0 calls], queue: 0.038ms, wait: 0.919ms, result: OK)",
+    "/v/Crate_ktx2z.goc took 1.152ms (pre: 0.010ms, read: 0.004ms, create: 0.004ms, post: 0.000ms [0 calls], queue: 0.024ms, wait: 1.110ms, result: OK)",
+    "/v/Crate_ktx2z.collectionc took 1.528ms (pre: 0.019ms, read: 0.005ms, create: 0.331ms, post: 0.000ms [0 calls], queue: 0.009ms, wait: 1.164ms, result: OK)",
+    "/assets/Crate_ktx2z.glb/images/src_crate_basecolor_0.texturec took 3.515ms (pre: 0.011ms, read: 0.545ms, create: 0.069ms, post: 0.003ms [3 calls], queue: 0.078ms, wait: 2.809ms, result: OK)"
+   ],
+   "vulkan_device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+   "mp4_bytes": 7081,
+   "frame": "Crate_ktx2z.png",
+   "loaded_s_all": [
+    0.0039,
+    0.004,
+    0.0039
+   ]
+  }
+ }
+}

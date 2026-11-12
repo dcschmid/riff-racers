@@ -11,7 +11,7 @@ Riff Racers 3D assets are modeled directly in Blender through the existing
 Blender MCP using supplied reference artwork. Reference artwork is the visual
 source of truth. Front / Side / Back primarily define geometry and proportions;
 3/4 and Hero primarily validate visual identity and style. Compare and correct
-iteratively throughout production. Target engine: **Defold 1.14.0**.
+iteratively throughout production. Target engine: **Defold 1.14.1**.
 
 Do not use Local 3D Forge or TripoSR unless the project owner explicitly requests
 them again. Installed external skills are subordinate to project/reference/Defold

@@ -1,0 +1,2 @@
+Traceback (most recent call last):
+KeyError: 'get_rna_type("ANIM_OT_rotation_mode_convert") not found'

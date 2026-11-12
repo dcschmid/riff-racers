@@ -1,6 +1,6 @@
 ---
 name: riff-racers-3d
-description: Coordinate reference-based Riff Racers 3D production for drivers, karts, track assets, props, buildings, vegetation and animated environments, using installed Blender specialists and the existing Blender MCP with Defold 1.14.0 delivery.
+description: Coordinate reference-based Riff Racers 3D production for drivers, karts, track assets, props, buildings, vegetation and animated environments, using installed Blender specialists and the existing Blender MCP with Defold 1.14.1 delivery.
 ---
 
 # Riff Racers 3D production
@@ -93,7 +93,9 @@ templates and established tooling; it is not a competing coordinator.
   saved bpy scripts/headless modeling. Keep safe mode and telemetry settings.
 - Do not apply transforms destructively to masters or replace authored materials
   with a palette to satisfy an exporter. Prepare independent export copies.
-  Confirm delivery against [Defold export](references/defold-export.md).
+  Confirm delivery against [Defold export](references/defold-export.md). Blender builds, exporter options and the Draco/KTX2/Meshopt evidence are in
+  [blender-versions-and-compression.md](references/blender-versions-and-compression.md); review cameras are recorded per
+  [CAMERA_CAPTURE](../../../.agents/skills/riff-racers-reference-to-3d/references/CAMERA_CAPTURE.md).
 
 ## Game-ready gate
 

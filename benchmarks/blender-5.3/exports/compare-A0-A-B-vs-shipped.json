@@ -1,0 +1,572 @@
+[
+ {
+  "file": "clips/chief_check.glb",
+  "base_bytes": 53376,
+  "base_sha": "bd90d5376ff2",
+  "A": {
+   "byte_identical": false,
+   "bytes": 53376,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 53376,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  }
+ },
+ {
+  "file": "clips/chief_ready.glb",
+  "base_bytes": 46880,
+  "base_sha": "eaf4a7fced4a",
+  "A": {
+   "byte_identical": false,
+   "bytes": 46880,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 46880,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  }
+ },
+ {
+  "file": "clips/defeat.glb",
+  "base_bytes": 219268,
+  "base_sha": "c30d83241fd0",
+  "A": {
+   "byte_identical": false,
+   "bytes": 219268,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 219268,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "bufferViews",
+     158,
+     159
+    ],
+    [
+     "joints",
+     0,
+     55
+    ],
+    [
+     "scenes",
+     2,
+     1
+    ],
+    [
+     "skins",
+     0,
+     1
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "clips/drive_accel.glb",
+  "base_bytes": 94000,
+  "base_sha": "58dd642d075e",
+  "A": {
+   "byte_identical": false,
+   "bytes": 94000,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 94000,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "bufferViews",
+     139,
+     140
+    ],
+    [
+     "joints",
+     0,
+     55
+    ],
+    [
+     "scenes",
+     2,
+     1
+    ],
+    [
+     "skins",
+     0,
+     1
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "clips/drive_idle.glb",
+  "base_bytes": 178252,
+  "base_sha": "fce39625b904",
+  "A": {
+   "byte_identical": false,
+   "bytes": 178252,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 178252,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "bufferViews",
+     157,
+     158
+    ],
+    [
+     "joints",
+     0,
+     55
+    ],
+    [
+     "scenes",
+     2,
+     1
+    ],
+    [
+     "skins",
+     0,
+     1
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "clips/drive_left.glb",
+  "base_bytes": 101252,
+  "base_sha": "a0abd8186e97",
+  "A": {
+   "byte_identical": false,
+   "bytes": 101252,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 101252,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "bufferViews",
+     157,
+     158
+    ],
+    [
+     "joints",
+     0,
+     55
+    ],
+    [
+     "scenes",
+     2,
+     1
+    ],
+    [
+     "skins",
+     0,
+     1
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "clips/pit_service.glb",
+  "base_bytes": 83464,
+  "base_sha": "ed4867747127",
+  "A": {
+   "byte_identical": false,
+   "bytes": 83464,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 83464,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  }
+ },
+ {
+  "file": "mesh/hard-rock-kart.glb",
+  "base_bytes": 470224,
+  "base_sha": "1376ef304252",
+  "A": {
+   "byte_identical": false,
+   "bytes": 470224,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 470224,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "nodes",
+     57,
+     1
+    ],
+    [
+     "scenes",
+     5,
+     1
+    ]
+   ],
+   "soft": [
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "mesh/mika-blaze.glb",
+  "base_bytes": 609648,
+  "base_sha": "90bf423ccbef",
+  "A": {
+   "byte_identical": false,
+   "bytes": 609648,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 609648,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "bbox_max",
+     [
+      0.40747,
+      1.33569,
+      0.70466
+     ],
+     [
+      0.46696,
+      1.87491,
+      0.27003
+     ]
+    ],
+    [
+     "bbox_min",
+     [
+      -0.40747,
+      0.18921,
+      -0.48783
+     ],
+     [
+      -0.46696,
+      0.01581,
+      -0.16158
+     ]
+    ],
+    [
+     "nodes",
+     113,
+     57
+    ],
+    [
+     "scenes",
+     5,
+     1
+    ],
+    [
+     "vertices",
+     10742,
+     10750
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "mesh/pit-chief.glb",
+  "base_bytes": 148432,
+  "base_sha": "79d17f7cde7b",
+  "A": {
+   "byte_identical": false,
+   "bytes": 148432,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 148432,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "animations",
+     [
+      {
+       "name": "chief_ready",
+       "channels": 48,
+       "duration_s": 2.03333,
+       "targets": [
+        "rotation",
+        "scale",
+        "translation"
+       ]
+      },
+      {
+       "name": "chief_check",
+       "channels": 48,
+       "duration_s": 2.43333,
+       "targets": [
+        "rotation",
+        "scale",
+        "translation"
+       ]
+      },
+      {
+       "name": "chief_release",
+       "channels": 48,
+       "duration_s": 2.03333,
+       "targets": [
+        "rotation",
+        "scale",
+        "translation"
+       ]
+      }
+     ],
+     []
+    ],
+    [
+     "bbox_max",
+     [
+      0.37,
+      2.01,
+      0.49
+     ],
+     [
+      1.97,
+      2.01,
+      0.49
+     ]
+    ],
+    [
+     "bbox_min",
+     [
+      -0.36627,
+      0,
+      -0.15
+     ],
+     [
+      1.23373,
+      0,
+      -0.15
+     ]
+    ],
+    [
+     "bufferViews",
+     60,
+     8
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ },
+ {
+  "file": "mesh/pit-technician.glb",
+  "base_bytes": 161296,
+  "base_sha": "4b89bbf2fe1d",
+  "A": {
+   "byte_identical": false,
+   "bytes": 161296,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "B": {
+   "byte_identical": false,
+   "bytes": 161296,
+   "bin_identical": true,
+   "hard": [],
+   "soft": [
+    "generator"
+   ]
+  },
+  "vs_shipped": {
+   "hard": [
+    [
+     "animations",
+     [
+      {
+       "name": "pit_service_low",
+       "channels": 48,
+       "duration_s": 4.03333,
+       "targets": [
+        "rotation",
+        "scale",
+        "translation"
+       ]
+      },
+      {
+       "name": "pit_service_mid",
+       "channels": 48,
+       "duration_s": 4.03333,
+       "targets": [
+        "rotation",
+        "scale",
+        "translation"
+       ]
+      },
+      {
+       "name": "pit_service",
+       "channels": 48,
+       "duration_s": 4.03333,
+       "targets": [
+        "rotation",
+        "scale",
+        "translation"
+       ]
+      }
+     ],
+     []
+    ],
+    [
+     "bufferViews",
+     77,
+     8
+    ]
+   ],
+   "soft": [
+    "bin_bytes",
+    "bin_sha256",
+    "bytes",
+    "file"
+   ]
+  }
+ }
+]

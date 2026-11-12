@@ -1,0 +1,60 @@
+{
+ "variants": {
+  "Mika_A": {
+   "kind": "skinned",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface",
+   "clip": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_idle.glb",
+   "clip_name": "drive_idle"
+  },
+  "Mika_B": {
+   "kind": "skinned",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface",
+   "clip": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_idle.glb",
+   "clip_name": "drive_idle"
+  },
+  "Mika_Dr": {
+   "kind": "skinned",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_53/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface",
+   "clip": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_idle.glb",
+   "clip_name": "drive_idle"
+  },
+  "Mika_Drhi": {
+   "kind": "skinned",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cdhi_53/mesh/mika-blaze.glb",
+   "cam": "driver",
+   "mat": "Surface",
+   "clip": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/clips/drive_idle.glb",
+   "clip_name": "drive_idle"
+  },
+  "Kart_A": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/A/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  },
+  "Kart_B": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/B/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  },
+  "Kart_Dr": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cd_53/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  },
+  "Kart_Drhi": {
+   "kind": "mesh",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/exports/Cdhi_53/mesh/hard-rock-kart.glb",
+   "cam": "kart",
+   "mat": "Surface"
+  }
+ }
+}

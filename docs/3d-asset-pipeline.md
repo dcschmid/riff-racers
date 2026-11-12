@@ -28,7 +28,7 @@ STYLIZED LOW-POLY GAME-READY ASSET
       ↓
 OPTIMIZATION + QA
       ↓
-DEFOLD 1.14.0
+DEFOLD 1.14.1
 ```
 
 Claude models assets directly in Blender through the existing Blender MCP using
@@ -186,8 +186,8 @@ automatically create Defold collision.
 
 ## MCP and engine boundary
 
-Use the existing [Blender MCP](blender-mcp.md), `ahujasid/mcp-for-blender` **2.1.9**,
-server `blender`, live Flatpak Blender, loopback port 9876. Start with
+Use the existing [Blender MCP](blender-mcp.md), `ahujasid/mcp-for-blender` **2.2.7**,
+server `blender`, live native Blender 5.3.0, loopback port 9876. Start with
 `get_addon_status → get_scene_info`; inspect actual tool schemas. Map external
 `get_viewport_screenshot` examples to **`look`**, object/mesh queries and changes to
 **`execute_blender_code`**. No second Blender TCP server/add-on or upstream config
@@ -199,13 +199,13 @@ asset rebuild pipeline is the existing headless exception. If MCP is unavailable
 diagnose its existing setup; do not install a competing server or use the external
 script-file fallback.
 
-Target is **Defold 1.14.0**, regardless of installed Unity/Unreal/Godot specialists.
+Target is **Defold 1.14.1**, regardless of installed Unity/Unreal/Godot specialists.
 Use generic production knowledge, then the project-specific
 [Defold export reference](../.claude/skills/riff-racers-3d/references/defold-export.md).
 Check GLB/glTF, metres/axes/forward, transforms, meshes, armatures/clips, materials,
 textures, normals, hierarchy, pivots, collision and runtime cost. Read actual
 model/material/shader/caller contracts and use existing [Defold MCP](defold-mcp.md)
-or official Defold documentation for uncertain facts; pass `version: "1.14.0"`
+or official Defold documentation for uncertain facts; pass `version: "1.14.1"` (see `docs/defold-mcp.md`)
 to versioned tools. Do not guess engine support or change game.project/dependencies
 without the existing required owner approval.
 

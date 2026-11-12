@@ -198,7 +198,7 @@ nsenter --target <owned-engine-pid> --user --net --preserve-credentials \
 
 Alternatively run the official Python wrapper in that same namespace. Do not
 expect the host-side MCP/editor client to reach a private namespace's loopback.
-Use the existing MCP for project/API/resource inspection (`version: "1.14.0"`)
+Use the existing MCP for project/API/resource inspection (`version: "1.14.1"`)
 and follow [defold-mcp.md](defold-mcp.md) for its build/archive restart caveats.
 
 ## Debug and release boundaries

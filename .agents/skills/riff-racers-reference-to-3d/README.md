@@ -1,6 +1,6 @@
 # Riff Racers · Reference-to-3D v2.0.0
 
-**Ein eigener, auf Vorlagen-Treue optimierter Skill für Claude Code und Codex.** Builds no geometry by itself: agents model **directly through your existing Blender MCP** with Blender 5.2.2 LTS, evidence gates, and staged Defold 1.14.0 handoff. Especially designed to prevent generic, poorly matched driver faces and incorrect blueprints.
+**Ein eigener, auf Vorlagen-Treue optimierter Skill für Claude Code und Codex.** Builds no geometry by itself: agents model **directly through your existing Blender MCP** with Blender 5.2.4 LTS (5.3.0 qualified), evidence gates, and staged Defold 1.14.1 handoff. Especially designed to prevent generic, poorly matched driver faces and incorrect blueprints.
 
 ## Selected, not blindly copied
 
@@ -11,6 +11,8 @@ Three open-source sources inform the methodology, with clear license credit and 
 - [majidmanzarpour/blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) (MIT): measured gates, silhouette/width profiles, evidence and GLB clean-reimport tests.
 
 None is required to install our standalone skill. If other skills are already installed, the agent may read/use relevant ones. **No third-party Blender MCP servers will be installed or activated by this package.** The existing Blender MCP stays in Private and never Working.
+
+> **Single source (2026-11-11):** `.agents/skills/riff-racers-reference-to-3d/` is the only real copy. `.claude/skills/riff-racers-reference-to-3d` is a **symlink** to it (like `riff-racers-blender-asset`), so Claude Code and Codex always read the same files. Do not re-run `install.sh --agent claude`/`--agent all`: it would replace the symlink by a second copy that drifts. Use `--agent codex` or restore the symlink afterwards (`ln -s ../../.agents/skills/riff-racers-reference-to-3d .claude/skills/riff-racers-reference-to-3d`).
 
 ## Install or upgrade on Fedora
 

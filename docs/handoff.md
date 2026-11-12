@@ -35,7 +35,7 @@ Read [3d-asset-pipeline.md](3d-asset-pipeline.md) and load
 The project skill governs `blender-director` and the installed Blender specialists.
 Claude models directly in the existing live Blender MCP from the owner's reference
 art: Front/Side/Back govern geometry and proportions; 3/4/Hero validate visual
-identity and style through repeated comparison and correction. Target Defold 1.14.0.
+identity and style through repeated comparison and correction. Target Defold 1.14.1.
 Do not use Local 3D Forge or TripoSR unless the owner explicitly requests them again.
 The integration itself authorizes no driver, kart, environment or track rework.
 

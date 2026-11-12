@@ -2,7 +2,7 @@
 
 Run the relevant checks before calling an asset done.
 Apply `docs/3d-asset-pipeline.md` and the `riff-racers-3d` coordinator first.
-Target: Defold 1.14.0. A structural pass does not replace visual/reference review.
+Target: Defold 1.14.1. A structural pass does not replace visual/reference review.
 
 ## Scene
 - [ ] Source originals were not modified.

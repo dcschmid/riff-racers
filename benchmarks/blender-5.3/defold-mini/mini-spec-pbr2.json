@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "PBR_png": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_png.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "material_path": "/assets/PBR_png.glb/materials/CrateMat_0.material",
+   "texmap": {
+    "PbrMetallicRoughness_baseColorTexture": "/assets/PBR_png.glb/images/src_crate_basecolor_0.png",
+    "PbrMetallicRoughness_metallicRoughnessTexture": "/assets/PBR_png.glb/images/src_crate_orm_0.png",
+    "MaterialNormalTexture": "/assets/PBR_png.glb/images/src_crate_normal_0.png"
+   }
+  },
+  "PBR_ktx2": {
+   "kind": "crate",
+   "glb": "/home/danielschmid/dev/github/riff-racers-blender53/build/scratch/blender53/fixture/blender-5.3/crate_ktx2.glb",
+   "cam": "crate",
+   "mat": "CrateMat",
+   "material_path": "/assets/PBR_ktx2.glb/materials/CrateMat_0.material",
+   "texmap": {
+    "PbrMetallicRoughness_baseColorTexture": "/assets/PBR_ktx2.glb/images/src_crate_basecolor_0.ktx2",
+    "PbrMetallicRoughness_metallicRoughnessTexture": "/assets/PBR_ktx2.glb/images/src_crate_orm_0.ktx2",
+    "MaterialNormalTexture": "/assets/PBR_ktx2.glb/images/src_crate_normal_0.ktx2"
+   }
+  }
+ }
+}

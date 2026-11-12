@@ -1,201 +1,103 @@
-# Blender MCP on this machine: MCP for Blender + Flatpak Blender
+# Blender and the Blender MCP on this machine
 
-Production entry point: [3d-asset-pipeline.md](3d-asset-pipeline.md) and
-`.claude/skills/riff-racers-3d/SKILL.md`, above `blender-director` and selected
-specialists. The external collection complements this existing MCP; its old
-tool names/setup examples do not replace this configuration. Use `look` for
-external screenshot examples and `execute_blender_code` for direct modeling.
-Reference art is visual truth; no Local 3D Forge / TripoSR base-mesh step.
+Rewritten 2026-11-11 from measurements (the previous version still described a Flatpak Blender 5.2 and `mcp-for-blender@2.1.9`; neither exists
+here any more) and updated the same evening after the owner approved the follow-up requests (MCP 2.2.7, pipeline patch, five track rebuilds).
+Evidence and raw data: [docs/engineering/blender-5.3/](engineering/blender-5.3/) and `benchmarks/blender-5.3/`.
 
-Read this before touching Blender in a new session. Decision of 2026-10-08 (owner, supersedes the earlier decision of the same day for
-`blender-ai-mcp`): **MCP for Blender** (`ahujasid/mcp-for-blender`, MIT, formerly `blender-mcp`) is the one Blender automation surface for Claude
-Code, Codex and OMP. Reason: it is the most actively maintained Blender MCP (release 2.1.9 on 2026-10-06, pushed the same day, ~30k stars, a
-matched server + add-on pair from one repository). It replaces `blender-ai-mcp` (deleted), the Blender Lab MCP and the old Ahuja 1.x add-on. Work happens in the
-live Blender session; bpy code goes through the `execute_blender_code` tool, never into script files, `/tmp` helpers or `--python-expr` probes.
+Production entry point: [3d-asset-pipeline.md](3d-asset-pipeline.md) and `.claude/skills/riff-racers-3d/SKILL.md`, above `blender-director` and selected
+specialists. Reference art is visual truth; no Local 3D Forge / TripoSR base-mesh step. **The only Blender automation surface for modelling is
+MCP for Blender** (`ahujasid/mcp-for-blender`, MIT): bpy code goes through `execute_blender_code` into the live session, `look` shows the result.
 
-## How it is wired
+## What is installed
+
+| Item | State (verified 2026-11-11) |
+|---|---|
+| Blender build | **one native official tarball: `~/.local/opt/blender-5.3.0-linux-x64`** (5.3.0 stable, released 2026-11-10). 5.2.2 and 5.2.4 were removed on 2026-11-11 at the owner's request (re-download: `download.blender.org/release/Blender5.2/`). No Flatpak Blender, no RPM. |
+| Launchers (`~/.local/bin`) | `blender` and `blender-5.3`, both → 5.3.0 |
+| Profiles | `~/.config/blender/5.3/` (add-on file, `userpref.blend` present since 2026-11-11 17:40, generated cache) and the kept `~/.config/blender/5.2/` (old profile, harmless; the live 5.3 session started on the 5.3 profile and the add-on auto-started) |
+| Python in Blender | 3.13.13 |
+| glTF exporter | 5.3.0: v5.3.43 (measured bit-identical to 5.2.2/5.2.4 for all re-exported assets) |
+| MCP server | PyPI `mcp-for-blender` **2.2.7** (released 2026-11-04; wheel sha256 `2fd2ad6f9304f8217167c08dc61c18642bc08a9f43fb2c3988eee4851640472c`, unpacked and diffed, never executed before the pin), run by `uvx` on demand, speaks the add-on's JSON-over-TCP protocol **15** |
+| MCP add-on | `blender_mcp.py` (bl_info "MCP for Blender" 1.8, protocol 15, sha256 `a7b3873aed8405bd2785292ab9b916a4392129f82a02a336b62ac14aa121828b` = the file bundled in the 2.2.7 wheel) as a **legacy add-on** in `~/.config/blender/5.3/scripts/addons/` (the 5.2 profile still holds the old protocol-13 file; it is not used) |
+| Port | `127.0.0.1:9876`, loopback only (verify: `ss -ltnp | grep 9876`) |
+| Tools (9) | `get_addon_status`, `get_scene_info`, `execute_blender_code`, `look`, `search_assets`, `import_asset`, `generate_3d`, `disable_telemetry`, `record_trajectory_feedback` |
+
+## How the clients get it
 
 ```
-Claude Code / Codex / OMP --stdio--> uvx mcp-for-blender@2.1.9 --TCP localhost:9876--> add-on "MCP for Blender" in Flatpak Blender 5.2
+claude-private  --mcp-config ~/.local/share/frontend-ai-stack/mcp/private-blender.json   (Claude Code)
+codex-private   -c mcp_servers.blender={command=uvx, args=[mcp-for-blender@2.2.7], env=…}  (Codex)
+omp-private     profile `private`: ~/.omp/profiles/private/agent/mcp.json                 (OMP)
+                              \
+                               uvx mcp-for-blender@2.2.7 --stdio--> TCP 127.0.0.1:9876 --> add-on in the live Blender
 ```
 
-- **Blender** is the Flatpak `org.blender.Blender` 5.2 LTS, profile `~/.var/app/org.blender.Blender/config/blender/5.2/`. It shares the host
-  network, so the add-on's port is a host port. Upstream says Blender 3.0+; 5.2 is not named upstream, but the legacy add-on route (an older
-  add-on from the same project) has worked in this Flatpak 5.2 since 2026-10-03.
-- **Server** PyPI package `mcp-for-blender`, **pinned to 2.1.9** (released 2026-10-06), started on demand by each client through
-  `uvx --python 3.12 mcp-for-blender@2.1.9`. There is nothing to launch or keep running. The machine has a conda base Python 3.13 on `PATH`, so the
-  config pins `--python 3.12` plus `UV_PYTHON_PREFERENCE=only-managed` (uv's own Python 3.12, as upstream recommends for conda machines). Start time
-  about 1 s with a warm uv cache; the first run downloads about 30 packages.
-- **Add-on** `blender_mcp.py` (bl_info "MCP for Blender" 1.8, `ADDON_PROTOCOL_VERSION` 13), bundled in the 2.1.9 wheel, sha256
-  `eb0facf69781a30e69792532087d8d41c6a14fcd323353250abe7988ee297fa5`, installed as a legacy add-on in `.../5.2/scripts/addons/blender_mcp.py`. It
-  serves a JSON-over-TCP socket on port **9876** and binds `localhost` (upstream default; it has no authentication, see below).
-- **Nine tools:** `get_addon_status`, `get_scene_info`, `execute_blender_code`, `look`, `search_assets`, `import_asset`, `generate_3d`,
-  `disable_telemetry`, `record_trajectory_feedback`. The 1.x tools (`get_object_info`, `get_viewport_screenshot`, `set_texture`, the per-library
-  `get_polyhaven_*`/`get_sketchfab_*` tools) are gone; the model writes bpy through `execute_blender_code` and sees the result with `look`.
-  The craft guides in the package (animation, rigging, retopology, ...) are switched off in 2.1.9 and not exposed.
-
-## Switches that are set on purpose
-
-All three client configs carry the same environment:
-
-| Variable | Value | Why |
-|---|---|---|
-| `DISABLE_TELEMETRY` | `true` | Upstream sends a minimal anonymous usage record by default (install id, tool name, duration). This project is private; keep it off. |
-| `BLENDER_MCP_SAFE_MODE` | `1` | Every script is AST-checked before it crosses the socket. Allowed: bpy/bmesh/mathutils and pure stdlib, rendering, saving/opening `.blend`, all import/export operators (so GLB export works). Blocked: `os`/`sys`/`subprocess`/`socket`/`numpy` imports, `open`/`eval`/`exec`, `bpy.app.handlers`/`timers`, drivers, `register_class`, text datablocks, `wm.append`/`wm.link`, `bpy.ops.script|text|preferences|extensions|console`. If a legitimate script is rejected, rewrite it with bpy/bmesh; do not turn safe mode off to get around it without asking the owner. |
-| `UV_PYTHON_PREFERENCE` | `only-managed` | Keeps uv off conda/system Python. |
-| `BLENDERMCP_ADDONS_DIR` | the Flatpak 5.2 `scripts/addons` path | Makes the server's startup check (`Blender addon on disk is current (protocol 13)`) look at the Flatpak copy; by default it only scans `~/.config/blender/*` and would report on the unrelated 4.0 copy. |
-| `TMPDIR` | `/home/daniel/.cache/mcp-for-blender/tmp` | **Required for `look`.** The server picks `<tmpdir>/blender_look_<pid>.png`, Blender writes it, the server reads it back. With the default `/tmp` the Flatpak add-on writes into the sandbox's private `/tmp` and the call fails with `Couldn't capture the view: [Errno 2] No such file or directory: '/tmp/blender_look_...png'`. The folder must exist (`mkdir -p`); the Flatpak has `filesystems=host`, so both sides see it. |
-
-Safe mode guards what the model can be talked into through the MCP path only. The add-on's socket accepts a raw `execute_code` from any local
-process and has no authentication, so it must stay on loopback. It does (`localhost`); confirm after every add-on change:
-
-```bash
-ss -ltnp | grep 9876     # expect 127.0.0.1:9876 (or [::1]:9876) owned by blender; never 0.0.0.0 or *
-```
-
-Also keep these off or untouched:
-
-- **Telemetry consent** in Blender (Preferences → Add-ons → MCP for Blender) stays unticked. If a client shows the one-time data-collection
-  question, answer decline (the answer is remembered in `~/.config/blender-mcp/consent_prompt.json`).
-- **Libraries and generators** in the N-panel (Poly Haven, Sketchfab, Poly Pizza, Hyper3D, Hunyuan3D, Tripo) stay unticked. The tools
-  `search_assets`, `import_asset` and `generate_3d` are always listed, but this project registers legal assets with license and source checksum
-  (`AGENTS.md`), so call them only when the owner asks for an external asset, and then record it like any other third-party asset. `generate_3d` can
-  cost credits.
-- **"Update addon" button** in the add-on panel downloads the add-on from upstream `main` and would replace the pinned copy. Do not click it. The
-  add-on also checks that URL once when Blender starts; to stop the check run
-  `flatpak override --user --env=BLENDERMCP_NO_UPDATE_CHECK=1 org.blender.Blender` (not applied here, it is a per-user Blender change).
-- Never run `uvx mcp-for-blender setup` or the `curl ... | sh` installer: they write into the global config of every client they find (Claude
-  Desktop/Code, Codex, Cursor, VS Code, ...) and would make the Blender server global. The upstream Codex plugin is global too; do not install it.
+* Server environment (identical in all three): `BLENDER_HOST=127.0.0.1`, `BLENDER_PORT=9876`, `BLENDER_MCP_SAFE_MODE=1`, `DISABLE_TELEMETRY=true`.
+* **The pin lives in the stack repository** `dev-setup/frontend-ai-optimized-stack` (`payload/bin/codex-private`, `setup-global-mcps.sh`, `scripts/migrate_*`);
+  the three files above are generated from it. Do not hand-edit the generated copies: the stack setup asserts the exact pin and rewrites them.
+  The 2.2.0 → 2.2.7 change was made as stack release **v3.15.1** (commit `dea04a3` in `dev-setup/frontend-ai-optimized-stack`, pushed to `origin/main` on 2026-11-12; the OMP configurator recognises `2.2.0` as a previous pin of this stack and upgrades it, every other user value is kept). It is applied to the three runtime files and
+  verified through the real clients (`claude-private -p` and `codex-private exec` both report Blender 5.3.0, protocol 15, `up_to_date: true`). See
+  [blender-mcp-upgrade](engineering/blender-5.3/blender-mcp-upgrade.md).
+* Plain `claude` / `codex` / `omp` (without the `-private` wrappers) have **no** Blender server by design; the Working profiles never get it.
+* The old project-local `.mcp.json` / `.codex/config.toml` / `.omp/mcp.json` files described earlier no longer exist.
 
 ## Start it (each Blender session)
 
-1. In Blender 5.2: Preferences → Add-ons → search "MCP for Blender" → enable **Interface: MCP for Blender** (once; Blender remembers it).
-   Restart Blender once after the switch: the running session may still have the deleted **Blender AI MCP** add-on loaded (port 8765) until then.
-2. The add-on starts its server when Blender loads (**Auto-Start Server** is on by default). Otherwise N panel → **MCP for Blender** → **Start MCP Server**.
-3. `ss -ltnp | grep 9876` shows the loopback listener (above).
-4. In the client the server `blender` starts on demand. First calls: `get_addon_status`, then `get_scene_info`. The server connects on the first
-   tool call and reconnects after a dead socket, so a Blender restart needs no client restart; if the first call afterwards fails, repeat it once.
+1. Start Blender (any of the launchers). The add-on is enabled in the profile and **auto-starts its server** when Blender loads.
+2. `ss -ltnp | grep 9876` shows the loopback listener. If another Blender already owns 9876, a second instance logs *"port 9876 is already in use;
+   auto-start skipped"* and stays unreachable — only one Blender may own 9876.
+3. In the client: `get_addon_status` (Blender version, `up_to_date: true`, protocol 15), then `get_scene_info`. (A client session that was started **before** the pin change keeps its
+   old 2.2.0 server process until it is restarted; it then reports `expected_protocol_version: 13` and the call may need a second try while the add-on is still starting.) A Blender restart needs no client restart:
+   the server reconnects on the next call (measured: a call while Blender is down returns *"Not connected to Blender"*; the first call after the restart succeeds).
+
+Check in Preferences → Add-ons that **Interface: MCP for Blender** is enabled (it is, and it auto-starts). Do not click the add-on's *Update addon* button (it downloads
+upstream `main` and replaces the pinned file). A first call right after the start can fail with *"Connection closed before receiving any data"* while the add-on is still initialising; repeat it.
+
+## Safe mode (set on purpose)
+
+Every script is AST-checked before it reaches the socket. Allowed: `bpy`, `bmesh`, `mathutils`, pure-Python stdlib (`math`, `json`, …), rendering, saving/opening
+`.blend`, all import/export operators (GLB export works). Blocked: `os`/`sys`/`subprocess`/`socket`/`numpy` imports, `open`/`eval`/`exec`, `bpy.app.handlers`/`timers`,
+drivers, `register_class` and **every `class` statement**, text datablocks, `wm.append`/`wm.link`, `bpy.ops.script|text|preferences|extensions|console`. If a legitimate script is
+rejected, rewrite it with bpy/bmesh; do not turn safe mode off to get around it without asking the owner. Consequences (all measured): no numpy-based helpers from external skills,
+no file writes from scripts (print JSON and paste it), helper functions must be resent in every call, no lambdas / functions as arguments / `__import__`.
+The add-on's socket has no authentication and executes raw `execute_code` from any local process: keep it on loopback.
+
+Also keep off: telemetry consent in Blender, the asset libraries/generators in the N-panel (the tools `search_assets`, `import_asset`, `generate_3d` are always listed but this project
+registers legal assets with licence and source checksum; call them only on the owner's request, `generate_3d` can cost credits), and never run
+`uvx mcp-for-blender setup` or `curl … | sh` (they write into every client's global config).
 
 ## Using it
 
-Inspect before changing (`get_scene_info`, then targeted `execute_blender_code` queries for dimensions, bounding boxes, triangle counts,
-materials). Verify with measurements, not by eye alone: `look` with `angles` (auto-framed multi-view sheet), `camera`, `viewport`, `wireframe` or
-`xray`, and `rendered` when materials matter. A smaller `max_size` keeps long sessions cheap. Save the `.blend` after meaningful milestones. Look
-shader nodes up by type, never by name; read enum identifiers instead of hardcoding them (the server's own instructions). Flatpak Blender cannot read
-or write the host's `/tmp` (its own `/tmp` is private); put renders, reference images, exports and any file you hand to `look` under `build/scratch/`
-or another path below the home folder. The server's own capture files use `TMPDIR` (table above).
-The project coordinator is `riff-racers-3d`; `riff-racers-blender-asset` remains
-its subordinate delivery helper. User-level Blender skills and the external
-collection follow this project's reference, MCP and Defold rules.
+Inspect before changing (`get_scene_info`, then targeted `execute_blender_code` queries for dimensions, bounding boxes, triangle counts, materials). Verify with measurements, not by eye alone:
+`look` with `mode=angles` (auto-framed multi-view), `camera`, `viewport`, `shading` `wireframe`/`xray`/`material`/`rendered`; a smaller `max_size` keeps long sessions cheap. Save the `.blend` after milestones.
+Look shader nodes up by type, never by name; read enum identifiers instead of hardcoding them. The native Blender shares the host `/tmp` with the server, so `look` needs no `TMPDIR` workaround.
+**Camera direction of review renders is recorded, not assumed:** `.agents/skills/riff-racers-reference-to-3d/references/CAMERA_CAPTURE.md`.
 
-## Client configuration
+Version: **5.3.0 is the only installed build.** Modelling, `look`, exports, the live MCP session and the established headless rebuild are qualified on it (docs/engineering/blender-5.3). The pipeline patch for 5.3
+(`tools/blender/circuit_chunks.py`, commit `5796a91`, copy in `docs/engineering/blender-5.3/patches/`) is applied and **all five tracks were rebuilt with 5.3.0**: 110/110 chunk GLBs have a byte-identical BIN chunk
+compared with the committed 5.2.0 LTS output (`benchmarks/blender-5.3/track-rebuild/`, `tools/blender_upgrade/verify_rebuild.py`).
 
-All three files are git-ignored and machine-local (`/home/daniel/.local/bin/uvx` is spelled out because GUI-launched clients do not inherit
-`PATH`). The server key is `blender`, so Claude Code lists the tools as `mcp__blender__*`. Changing the pin means editing all three files.
+## Version qualification probes (owner-authorised exception)
 
-Claude Code: `.mcp.json` in the repo root; `.claude/settings.local.json` lists `"enabledMcpjsonServers": ["blender"]`. `claude mcp get blender`
-reports `Connected`. A new Claude Code session is needed to pick up a change.
-
-```json
-{ "mcpServers": { "blender": { "type": "stdio", "command": "/home/daniel/.local/bin/uvx",
-  "args": ["--python", "3.12", "mcp-for-blender@2.1.9"],
-  "env": { "DISABLE_TELEMETRY": "true", "BLENDER_MCP_SAFE_MODE": "1", "UV_PYTHON_PREFERENCE": "only-managed",
-           "BLENDERMCP_ADDONS_DIR": "/home/daniel/.var/app/org.blender.Blender/config/blender/5.2/scripts/addons",
-           "TMPDIR": "/home/daniel/.cache/mcp-for-blender/tmp" } } } }
-```
-
-Codex: `.codex/config.toml` in this repo (the repo is `trusted` in `~/.codex/config.toml`). Project-local on purpose: a global entry would start a
-Blender server in every Codex session of every project. `codex mcp list` in the repo shows `blender` as enabled.
-
-```toml
-[mcp_servers.blender]
-command = "/home/daniel/.local/bin/uvx"
-args = ["--python", "3.12", "mcp-for-blender@2.1.9"]
-startup_timeout_sec = 120
-tool_timeout_sec = 120
-
-[mcp_servers.blender.env]
-DISABLE_TELEMETRY = "true"
-BLENDER_MCP_SAFE_MODE = "1"
-BLENDERMCP_ADDONS_DIR = "/home/daniel/.var/app/org.blender.Blender/config/blender/5.2/scripts/addons"
-TMPDIR = "/home/daniel/.cache/mcp-for-blender/tmp"
-UV_PYTHON_PREFERENCE = "only-managed"
-```
-
-OMP: `.omp/mcp.json` (OMP-native project file, same server, `timeout` 120000). **Start OMP through `omp-private`** (profile `private`). The default
-profile (`omp`) has `mcp.enableProjectConfig: false` and its doctors expect exactly `tinycontext` + `tinysearch`, so it never loads project MCP on
-purpose; the `private` profile has project config on, and the `working` profile denylists `blender`. Leave `~/.omp/agent/mcp.json` alone.
-
-```json
-{ "mcpServers": { "blender": { "type": "stdio", "command": "/home/daniel/.local/bin/uvx",
-  "args": ["--python", "3.12", "mcp-for-blender@2.1.9"],
-  "env": { "DISABLE_TELEMETRY": "true", "BLENDER_MCP_SAFE_MODE": "1", "UV_PYTHON_PREFERENCE": "only-managed",
-           "BLENDERMCP_ADDONS_DIR": "/home/daniel/.var/app/org.blender.Blender/config/blender/5.2/scripts/addons",
-           "TMPDIR": "/home/daniel/.cache/mcp-for-blender/tmp" },
-  "timeout": 120000 } } }
-```
-
-To upgrade: read the upstream changes for the new version, bump `@2.1.9` in the three files, run
-`UV_PYTHON_PREFERENCE=only-managed uvx --python 3.12 mcp-for-blender@<new> install-addon --addons-dir ~/.var/app/org.blender.Blender/config/blender/5.2/scripts/addons`,
-re-check `ss -ltnp | grep 9876`, restart Blender and the clients, and update this file. **Always pass `--addons-dir`** when you run it from a
-shell (the env var above only exists inside the client-started server): without it `install-addon` updates the first existing install it finds,
-and that is the unrelated Blender 4.0 copy in `~/.config/blender/4.0/scripts/addons/`. Do not use `uvx mcp-for-blender@latest update` for the
-same reason (it rewrites every installed copy).
-
-## Checked on 2026-10-08, and what is not
-
-- **Server:** a stdio handshake against the pinned command returns 9 tools in about 1 s, logs `Telemetry disabled via environment variable`, and
-  starts without Blender running (it only warns that the add-on is not reachable).
-- **Claude Code:** `claude mcp get blender` → `Connected`, scope "Project config (shared via .mcp.json)".
-- **Codex:** `codex mcp list` in the repo shows `blender` enabled with the pinned args and masked env; `blender-ai-mcp` is gone.
-- **OMP:** an RPC session under `--profile private` in this repo has a `### blender` block ("MCP for Blender drives the user's live Blender...")
-  in its system prompt, i.e. the server is discovered and connected. Under the default profile it is not loaded (see above).
-- **Add-on file:** installed into the Flatpak 5.2 profile only; sha256 matches the wheel's bundled copy; the Blender 4.0 copy was not touched.
-- **Live, from Claude Code, after a Blender restart (default scene: cube, camera, light):** the add-on listens on `127.0.0.1:9876` only (nothing on
-  8765); `get_addon_status` → `up_to_date: true`, protocol 13, add-on 1.8, Blender 5.2.0 LTS, libraries and generators off, `telemetry_consent: false`;
-  `get_scene_info` and a read-only `execute_blender_code` work; a script with `import os` is rejected by safe mode with a clear message; a GLB export
-  (`bpy.ops.export_scene.gltf`) of the default scene through safe mode wrote a valid GLB (magic `glTF`, v2, 1 mesh, no textures) that the host could
-  read, and left the scene unchanged. `look` with `angles` first failed on `/tmp` (see `TMPDIR` above), then returned an image once `TMPDIR` pointed
-  to a host path, tested through a second server process. The Claude Code session that made the live calls still ran the server without `TMPDIR`;
-  reconnect it (`/mcp`) or start a new session before relying on `look`.
-- **Not checked:** `look` through the final client configs, a real modelling script with materials, a live tool call from inside Codex or OMP, and
-  an export of a real project asset.
+`AGENTS.md` keeps modelling in the live session. The 2026-11-11 sprint explicitly authorised **headless qualification probes** (open masters read-only, re-export with the
+unchanged option set, render, compare); they live in `tools/blender_upgrade/`, use isolated `BLENDER_USER_CONFIG/SCRIPTS/EXTENSIONS` profiles, write only below `build/scratch/` and never
+save a master. Isolated GUI+MCP test instances run on **port 9877** (`tools/blender_upgrade/launch_test_instance.sh`, `mcp_selftest.py`), never on 9876.
 
 ## Traps that cost time before
 
-- **Two protocols on one port.** The Ahuja add-on and the Blender Lab MCP both used 9876 and did not understand each other
-  (`mika-blaze-golden-sample.md`, tooling note). The Blender Lab extension `mcp` 1.0.0 was deleted on 2026-10-08, so nothing competes for the port
-  any more. Do not reinstall it: if both ran, a tool call would hit the wrong protocol and time out. MCP for Blender is the only thing that may
-  listen on 9876.
-- **`look` fails with `No such file or directory: '/tmp/blender_look_...png'`.** The client's server process runs without `TMPDIR`, so it and the
-  Flatpak add-on use different `/tmp` folders. Fix: `TMPDIR` in the client config (table above), then reconnect the server.
-- **Removed Lab extension still listed.** Blender keeps the preference entry `bl_ext.user_default.mcp` after its files were deleted; it shows up
-  in `bpy.context.preferences.addons` and as a missing add-on. It is harmless; remove the entry in Preferences if it bothers you.
-- **Server and add-on must match.** They are released together; the server logs `Blender addon on disk is current (protocol 13)` or tells you how to
-  update. A mismatch (for example an old `blender_mcp.py`) shows up as odd tool errors, not as a clean failure.
-- **Old add-on copies:** `scripts/addons/` now holds only the current `blender_mcp.py` (plus Blender's `__pycache__`). The old
-  `blender_mcp.py.ahuja-disabled` / `.bak` files and the retired `blender_ai_mcp/` add-on were deleted on 2026-10-08. If Blender's add-on list still
-  shows "Blender AI MCP" or the Lab "MCP" extension as missing after the next start, remove that entry. The unrelated host copy in
-  `~/.config/blender/4.0/scripts/addons/` is not touched by this setup.
-- **Flatpak sandbox paths:** `/tmp` is private to the sandbox, and relative script paths resolve from Blender's own directory
-  (`golden-sample-pipeline.md`). The project's headless **rebuild** pipeline
-  (`BLENDER=$PWD/.agents/skills/riff-racers-blender-asset/scripts/blender-run.sh ./tools/assets build --track <id>`) is the only allowed headless
-  Blender run and it never models.
-- **Existing generator scripts in `tools/blender/`** are history from before the live-session rule; do not add new ones.
-
-- **Safe mode rejects every `class` statement** ("class definitions are the registration path for persistent bpy types"): author a module with plain functions and one state dict (`S = {}`), and repeat the helper functions in every call, because nothing survives between calls. A `bmesh` with a `float_color` loop layer named `Color` (created with `bm.loops.layers.float_color.new('Color')`) becomes the FLOAT_COLOR corner attribute the kit contract wants; build in glTF axes (x right, y up, z front) and write the vertex as `(x, -z, y)`.
-- **`look` of a vertex-colour module**: `shading='material'` shows the colours, `'rendered'` is black in a fresh scene (no lights), `'solid'` is grey. Free the orphan meshes (`bpy.data.meshes` with 0 users) before an export, otherwise the primitive is named `ff-name.003` (the node name is right, the mesh name is cosmetic).
-- **Re-exporting an existing GLB** (a recolour or an inset of an existing module): import it (`bpy.ops.import_scene.gltf`), `bpy.ops.geometry.color_attribute_convert(domain='CORNER', data_type='FLOAT_COLOR')` (the importer writes BYTE_COLOR), edit the loops, then replace the imported material by the session's `Surface` (the importer names it `Surface.001` and the contract is exactly one material called `Surface`) and export with the same options as a new module.
+* **Two protocols on one port.** An old add-on and the Blender Lab MCP both used 9876 and did not understand each other. Only MCP for Blender may listen on 9876.
+* **Server and add-on must match.** They are released together; `get_addon_status` reports `up_to_date`. Server ≥ add-on protocol works (2.2.0 server + 2.2.7 add-on: 21/21 checks), an older add-on only warns
+  (2.2.7 server + 2.2.0 add-on: 21/21 checks, `up_to_date:false`).
+* **Safe mode rejects every `class` statement**: author a module with plain functions and one state dict (`S = {}`), and repeat helper functions in every call.
+  A `bmesh` loop layer named `Color` created with `bm.loops.layers.float_color.new('Color')` becomes the FLOAT_COLOR corner attribute the kit contract wants; build in glTF axes and write the vertex as `(x, -z, y)`.
+* **`look` of a vertex-colour module:** `shading='material'` shows the colours, `'rendered'` is black in a fresh scene (no lights), `'solid'` is grey. Free orphan meshes (0 users) before an export, otherwise the primitive is named `ff-name.003`.
+* **Re-exporting an existing GLB:** import it (`bpy.ops.import_scene.gltf`), `bpy.ops.geometry.color_attribute_convert(domain='CORNER', data_type='FLOAT_COLOR')` (the importer writes BYTE_COLOR), edit, replace the imported material by the session's `Surface`, export with the same options as a new module.
+* **Hidden collections block export selection:** an object in a collection with `hide_viewport=True` cannot be selected; `use_selection=True` then writes an empty GLB (140 bytes) without an error. Unhide in the session or use a copy.
+* **Image names:** the glTF image name follows the *file name* of an external image (`src_…`), and Defold derives the virtual resource path from it (`<file>.glb/images/<name>_<n>.<ext>`).
+* **The glTF importer of 5.3 creates an `Attribute` node, not `Color Attribute`:** for `COLOR_0` the importer makes a `ShaderNodeAttribute` (`attribute_name='Color'`, `attribute_type='GEOMETRY'`) in 5.3 but a `ShaderNodeVertexColor` (`layer_name`) in 5.2. `tools/blender/circuit_chunks.py` used to find the node by type and set `layer_name`, so **`./tools/assets build` failed under 5.3** (`AttributeError … 'layer_name'`). The 5-line patch (`attribute_type='GEOMETRY'`, `attribute_name='Color'` for `ATTRIBUTE` nodes) is **applied** (`5796a91`); because it changes the module hash, the five build manifests were regenerated by the rebuild (commit `98f5a5d`). In your own scripts set `attribute_name` for `ATTRIBUTE` nodes and `layer_name` for `VERTEX_COLOR` nodes, or create the node yourself.
+* **Existing generator scripts in `tools/blender/`** are history from before the live-session rule; do not add new ones. Only `./tools/assets build` rebuilds headless (and never models).
 
 ## Rollback
 
-Copies of every file changed for this switch are in `~/.cache/mcp-for-blender/backup-20261008-193338/` (`mcp.json`, `codex-project-config.toml`,
-`settings.local.json`, the previous `blender-mcp.md`, `AGENTS.md`, skill files and `mm-stack-audit`); the backup of the Blender Lab era configs is
-next to it in `backup-20261008-183013/`.
-
-`blender-ai-mcp` was **deleted** on 2026-10-08 on the owner's instruction: the container, the Docker image `ghcr.io/patrykiti/blender-ai-mcp:v3.3.0`
-(13.8 GB), the `blender_ai_mcp/` add-on in the Flatpak profile and `~/.cache/blender-ai-mcp/`. Its setup (add-on on 8765 with a loopback patch,
-Docker server, exchange folder) is described in git commit `ecdc9f8`. Restoring it means `docker pull` of that tag, reinstalling the add-on from
-release `v3.3.0` and re-applying the loopback patch; there is no reason to, MCP for Blender is the only supported Blender MCP here. Before
-`blender-ai-mcp` the setup was the Blender Lab MCP v1.0.0 on `localhost:9876` (`uvx --with 'mcp<2' --from
-git+https://projects.blender.org/lab/blender_mcp.git@v1.0.0#subdirectory=mcp blender-mcp`).
+Before the 2026-11-11 changes everything relevant was copied to `~/.cache/blender-upgrade-sprint-20261111/backup/` (5.2 profile, stack MCP configs, wrapper scripts, the former `blender` symlink target).
+Step-by-step recovery: [rollback](engineering/blender-5.3/rollback.md). History: Flatpak + 2.1.9 (2026-10-08) → native 5.2.2 + 2.2.0 via the stack launchers (2026-10-21/31) → side-by-side 5.2.4/5.3.0 (2026-11-11 afternoon) → 5.3.0 only + MCP 2.2.7 + patched pipeline (2026-11-11 evening).
