@@ -1,0 +1,32 @@
+Package 16, finding P16-01 (F-09) AFTER the fix: engine log of the same step, build with the router change (branch ui-ux-sprint-2-package-16-settings), 2026-11-16 14:53, 1280x800
+(build/evidence/shell/settings-1280x800.log, contiguous excerpt). The same S press arrives as `brake` + `key_s`; the swap dialog opens with focus 20 = KEEP BINDINGS and
+the focus STAYS there while the key is released (compare before-swap-dialog-focus.txt: `SHELL_FOCUS SETTINGS 21` there, with no key press logged). Only the probe's own Left moves
+the focus to 21 = SWAP BINDINGS, its Return confirms, `save_settings` runs and SHELL_PREFERENCES shows the swapped binding (the line is cut here at 140 characters).
+
+DEBUG:SCRIPT: SHELL_SETTINGS_SAVE_STATE SAVES_AUTOMATICALLY
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [start]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [brake]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [key_s]
+DEBUG:SCRIPT: SHELL_SETTINGS_DIALOG swap default=dialog_no lines=2
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 20
+DEBUG:SCRIPT: SHELL_SETTINGS_TEXT_LINES 3
+DEBUG:SCRIPT: SHELL_SETTINGS_CONTROLLER 0:false:1
+DEBUG:SCRIPT: SHELL_SETTINGS controls tab=3 rows=9
+DEBUG:SCRIPT: SHELL_VIEW SETTINGS world
+DEBUG:SCRIPT: SHELL_NODES SETTINGS 221
+DEBUG:SCRIPT: SHELL_SETTINGS_SAVE_STATE SAVES_AUTOMATICALLY
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [brake]
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [key_s]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [key_left]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [left]
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 21
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [key_left]
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [left]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [start]
+DEBUG:SCRIPT: SHELL_CONFIRM_GAP 14.191 false
+DEBUG:SCRIPT: SHELL_SEND save_settings
+DEBUG:SCRIPT: SHELL_PREFERENCES {"ambience":0.95,"assists":{"auto_recovery":true,"track_guidance":true},"preferences":{"accessibility":{"red
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 10
+DEBUG:SCRIPT: SHELL_SETTINGS_TEXT_LINES 4
+DEBUG:SCRIPT: SHELL_SETTINGS_CONTROLLER 0:false:1
+DEBUG:SCRIPT: SHELL_SETTINGS controls tab=3 rows=9

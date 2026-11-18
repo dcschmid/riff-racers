@@ -1,0 +1,68 @@
+{
+ "result": {
+  "tag": "fuafter",
+  "size": "1280x720",
+  "case": "pause-rain",
+  "sel_sequence": {
+   "start": "wet",
+   "changed": "dry",
+   "after_pause": "dry",
+   "lock_before": "AUTO START 10 S",
+   "lock_after": "AUTO START 9 S"
+  }
+ },
+ "checks": [
+  {
+   "id": "A01",
+   "description": "Esc on the grid opens Pause",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "A02",
+   "description": "after Pause and resume the selection is unchanged",
+   "status": "PASS",
+   "detail": {
+    "changed": "dry",
+    "now": "dry"
+   }
+  },
+  {
+   "id": "A03",
+   "description": "the grid is still waiting after resume (Pause did not start the race)",
+   "status": "PASS",
+   "detail": {
+    "phase": "ready"
+   }
+  },
+  {
+   "id": "A04",
+   "description": "the paused race did not count the wait down (the counter is within 1 s of where it was)",
+   "status": "PASS",
+   "detail": {
+    "before": "AUTO START 10 S",
+    "after": "AUTO START 9 S"
+   }
+  },
+  {
+   "id": "A05",
+   "description": "the race starts once, on that selection",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "dry",
+      "grid": "dry",
+      "pick": "dry"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

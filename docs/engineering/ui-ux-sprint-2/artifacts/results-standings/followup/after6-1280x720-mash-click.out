@@ -1,0 +1,3 @@
+RESULT loads=1
+CHECK PASS  M-04 a burst of five clicks on NEXT RACE loads exactly one race [{"loads": 1}]
+RESULTS STANDINGS after6 1280x720 mash-click: 1 checks, 0 failed

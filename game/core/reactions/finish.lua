@@ -1,5 +1,5 @@
 -- Result clip of a driver who has crossed the line (Zielinszenierung). Pure: same inputs, same clip. It extends driver_motion.result_clip's graded rule with
--- what the race actually showed: a lead lost on the final lap or a photo finish reads as disappointment, a big climb from the grid is satisfaction, and a quiet driver
+-- what the race actually showed: a lead lost on the final lap or a close finish (under 0.4 s) reads as disappointment, a big climb from the grid is satisfaction, and a quiet driver
 -- (profile.finish) celebrates a win more softly. A driver whose rig lacks the graded clips keeps the legacy choice. Seated clips only: the podium has its own plan.
 local data=require "game.content.foundation.reactions"
 local driver_motion=require "game.core.racers.driver_motion"
@@ -11,7 +11,7 @@ local function named(extra,name)
     elseif name=="defeat" then return CLIP.defeat elseif name=="idle" then return CLIP.idle end
     return extra.small_victory
 end
--- ctx: id, position, field, podium (default 3), start_position, led_final_lap (bool), photo (finished within LIMITS.photo_gap of the winner), extra (motion_clips),
+-- ctx: id, position, field, podium (default 3), start_position, led_final_lap (bool), close (finished within LIMITS.close_gap = Riff Rewind's close_finish_seconds of the winner; a *photo* finish in the Riff Rewind sense is under 0.05 s, see ui/championship/close_finish.lua), extra (motion_clips),
 --      partner/side/level/stream (optional: a related driver finished beside this one -> a calm finisher glances or nods at them).
 -- Returns clip, why.
 function M.clip(ctx)
@@ -22,7 +22,7 @@ function M.clip(ctx)
     local fin=profile and profile.finish or {}
     if position==1 then return named(extra,fin.win or "victory"),"win" end
     if position<=podium then
-        if (ctx.led_final_lap or ctx.photo) and fin.lost_lead then return named(extra,fin.lost_lead),"lost_lead" end
+        if (ctx.led_final_lap or ctx.close) and fin.lost_lead then return named(extra,fin.lost_lead),"lost_lead" end
         return extra.small_victory,"podium"
     end
     local half=math.ceil(field/2)

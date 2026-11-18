@@ -1,0 +1,72 @@
+{
+ "tag": "final2",
+ "size": "1280x800",
+ "case": "champ-photo",
+ "facts": {
+  "title": "MIKA_BLAZE_WINS",
+  "primary": "champ_next",
+  "footer": "ENTER_/_A__NEXT_RACE____Y_/_TAB__FULL_RESULTS",
+  "card": "YOUR_RACE~1ST~3:44.500~+25_SERIES_POINTS~SERIES_#1_/_70_PTS~LEADING_BY_13_PTS",
+  "series": "1/70/25/13/LEADING_BY_13_PTS/-",
+  "rival": "none",
+  "call": "PHOTO_FINISH/WIN_BY_0.031_S"
+ },
+ "flashes": [
+  [
+   1,
+   "photo",
+   2.2
+  ]
+ ],
+ "plate_pixels": 2899,
+ "actions": [
+  "champ_next",
+  "tables",
+  "results_next"
+ ],
+ "checks": [
+  {
+   "id": "C-01",
+   "description": "the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S",
+   "status": "PASS",
+   "detail": {
+    "expected": "PHOTO_FINISH/WIN_BY_0.031_S",
+    "got": "PHOTO_FINISH/WIN_BY_0.031_S"
+   }
+  },
+  {
+   "id": "C-02",
+   "description": "exactly one stage flash, when the better of the two appears (scene 2.2 s)",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     "photo",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "C-03",
+   "description": "the plate is on screen after the reveal (2899 accent pixels in its rectangle)",
+   "status": "PASS",
+   "detail": 2899
+  },
+  {
+   "id": "C-04",
+   "description": "the finish keeps its exits (the plate adds no control)",
+   "status": "PASS",
+   "detail": [
+    "champ_next",
+    "tables",
+    "results_next"
+   ]
+  },
+  {
+   "id": "C-05",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

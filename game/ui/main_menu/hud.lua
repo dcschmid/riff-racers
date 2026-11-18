@@ -58,13 +58,13 @@ function M.update(self,leave)
     local T,l=self.time,self.layout
     local fade=1-leave
     local enter=motion.seg(T,.06,.38,motion.outcubic)
-    hud.place(self.brand,l.left-8*(1-enter)-14*leave,l.kicker_y)
+    hud.place(self.brand,l.left-motion.travel(8*(1-enter)+14*leave),l.kicker_y)
     hud.tint(self.brand,{1,1,1},enter*fade)
-    hud.tint(self.logo_glow,hud.pink,.06+.012*motion.pulse(T,.16))
+    hud.tint(self.logo_glow,hud.pink,.06+.012*(require("game.ui.common.calm").flashes() and .5 or motion.pulse(T,.16)))
     local k=motion.seg(T,.17,.46,motion.outcubic)
-    hud.tint(self.tagline,core.text.secondary,k*fade);hud.place(self.tagline,l.left-6*(1-k)-14*leave,l.tagline_y)
+    hud.tint(self.tagline,core.text.secondary,k*fade);hud.place(self.tagline,l.left-motion.travel(6*(1-k)+14*leave),l.tagline_y)
     k=motion.seg(T,.38,.75,motion.outcubic)
-    hud.tint(self.theme,{1,1,1},k*fade);hud.place(self.theme,l.theme_x+10*(1-k)+12*leave,l.theme_y)
+    hud.tint(self.theme,{1,1,1},k*fade);hud.place(self.theme,l.theme_x+motion.travel(10*(1-k)+12*leave),l.theme_y)
     hud.tint(self.help_group,{1,1,1},motion.seg(T,.18,.48)*fade)
     local kind=view.input_kind(self)
     if kind~=self.kind then self.help.set(kind);self.kind=kind end

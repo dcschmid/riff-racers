@@ -445,6 +445,30 @@ check(flags.digit and flags.go and resets>=2,"start scenario counts down, says G
 kinds=play("nonsense",1)
 check(preview.new("nonsense").name=="race","unknown scenario falls back to the race scenario")
 
+-- the core values at their widest (UI sprint 2, package 09: racing.hud_preview=core_long | core_final | core_first, hud/preview.lua CORE) ------------------------------
+local function core(name)
+    local p=preview.new(name)
+    local m=model.new()
+    local v
+    for _=1,40 do v=model.step(m,preview.step(p,DT),ctx({records=preview.records,screen="RACE"})) end       -- two seconds: past the intro and the position debounce
+    return v,p.s
+end
+local vl,sl=core("core_long")
+check(#sl.race.drivers==12 and sl.track.laps==11,"core_long: twelve racers on an eleven-lap race")
+check(vl.position.n==12 and vl.position.suffix=="TH" and vl.position.total==12 and not vl.position.p1,"core_long: last of twelve reads 12TH / 12")
+check(vl.lap.n==10 and vl.lap.laps==11 and not vl.lap.final,"core_long: lap 10 / 11")
+check(vl.times.time.whole:match("^10:%d%d$") and vl.times.time.frac:match("^%.%d%d$"),"core_long: the race clock is past ten minutes ("..vl.times.time.whole..vl.times.time.frac..")")
+check(vl.speed.kmh==137 and vl.speed.boosted and not vl.speed.off_track,"core_long: 137 km/h, boosting, on the road")
+check(vl.rivals.ahead.show and not vl.rivals.behind.show,"core_long: the last of the field has a rival ahead and none behind")
+local vf,sf=core("core_final")
+check(vf.position.n==10 and vf.position.suffix=="TH" and vf.lap.n==11 and vf.lap.laps==11 and vf.lap.final,"core_final: 10th on the final lap of eleven")
+check(vf.times.time.whole:match("^11:%d%d$"),"core_final: the race clock reads "..vf.times.time.whole)
+check(vf.speed.kmh==118 and vf.speed.off_track and not vf.speed.boosted,"core_final: 118 km/h off the road (three digits and the OFF TRACK hint)")
+check(vf.rivals.ahead.show and vf.rivals.behind.show,"core_final: rivals ahead and behind")
+local v1=core("core_first")
+check(v1.position.n==1 and v1.position.p1 and v1.position.suffix=="ST" and v1.lap.n==1 and v1.lap.laps==3 and v1.times.time.whole=="1:06","core_first: first of twelve, lap 1 / 3, 1:06")
+check(not v1.rivals.ahead.show and v1.rivals.behind.show,"core_first: the leader has a rival behind and none ahead")
+
 -- real races ---------------------------------------------------------------------------------------------------
 local content=require "game.content.catalog"
 local overlay=require "game.core.overlay"

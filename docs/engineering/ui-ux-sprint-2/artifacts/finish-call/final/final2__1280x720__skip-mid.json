@@ -1,0 +1,57 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "skip-mid",
+ "performs": [
+  [
+   3,
+   "tex_rivers",
+   false,
+   0.9
+  ],
+  [
+   2,
+   "kira_pulse",
+   false,
+   1.5
+  ],
+  [
+   1,
+   "mika_blaze",
+   false,
+   2.2
+  ]
+ ],
+ "checks": [
+  {
+   "id": "K-05",
+   "description": "Esc right after the flash: no podium reaction starts afterwards",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "K-06",
+   "description": "the flash happened once, before the skip",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     "photo",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "K-07",
+   "description": "the plate is on screen after the skip (2889 accent pixels)",
+   "status": "PASS",
+   "detail": 2889
+  },
+  {
+   "id": "K-08",
+   "description": "no script error, nothing started",
+   "status": "PASS",
+   "detail": []
+  }
+ ]
+}

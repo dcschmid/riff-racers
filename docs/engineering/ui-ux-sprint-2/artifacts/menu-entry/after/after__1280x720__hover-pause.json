@@ -1,0 +1,16 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "hover-pause",
+ "hover_pause": {
+  "screen": "PAUSE",
+  "target": 4,
+  "target_command": "track_select",
+  "focus_before": 1,
+  "focus_after": 4,
+  "moved": true,
+  "hover_events": 3,
+  "state_changed": false
+ },
+ "engine_errors": []
+}

@@ -1,6 +1,6 @@
 -- Driver select: all twelve drivers in a 4 x 3 grid, the highlighted driver live on the 3D stage (own rig + own kart, or approved
 -- concept art), colour-matched lights, genre and a few key facts. Moving the focus switches the driver at once; A confirms and
--- returns to the hub, B returns with the previous driver. No dialogs.
+-- returns to the hub, B or the BACK button returns with the previous driver. No dialogs.
 local view=require "game.ui.common.view"
 local P=require "game.ui.championship.presentation"
 local state=require "game.app.state"
@@ -34,19 +34,23 @@ function M.enter(self)
         local bar=view.box(self,x+CW/2,y-CH/2+3,CW-6,4,{d.accent[1],d.accent[2],d.accent[3],1})
         self.cards[i]={button=b,bar=bar,driver=d}
     end
-    -- Detail column over the stage.
+    -- Detail column over the stage. A dark plate keeps title, genre, kart and style legible where the stage's gold halo and spots run behind them.
+    self.plate=view.box(self,961,567,542,94,{.03,.04,.09,.8})
+    self.plate_bar=view.box(self,692,567,4,94,{1,1,1,1})
     self.name=P.display(self,704,640,"",54,P.white,520)
     self.title=P.text(self,706,596,"",24,P.gold,500)
     self.genre=P.text(self,706,568,"",18,P.muted,500)
     self.kart=P.text(self,706,538,"",18,P.white,300)
     self.style=P.text(self,1216,538,"",18,P.cyan,260);gui.set_pivot(self.style,gui.PIVOT_E)
     self.select=P.button(self,704,92,516,"SELECT DRIVER","champ_driver_pick",true,{h=64,size=26,pad=44})
+    -- BACK keeps the driver that was chosen before browsing (the label names him or her while another one is on stage), so a mouse can leave without picking.
+    self.back=P.button(self,60,170,390,"BACK","champ_driver_cancel",false,{h=50,size=20,pad=22,nudge=false})
     self.standee=view.box(self,0,0,192,256,{1,1,1,1});gui.set_texture(self.standee,"concept_art");gui.set_pivot(self.standee,gui.PIVOT_S)
     self.standee_tag=P.text(self,0,0,"CONCEPT ART  /  3D MODEL IN PRODUCTION",18,P.muted);gui.set_pivot(self.standee_tag,gui.PIVOT_CENTER)
     self.focus=1
     for i,d in ipairs(m.drivers) do if d.id==m.driver_id then self.focus=i end end
     self.shown=nil
-    P.finish(self,"ARROWS / D-PAD  BROWSE DRIVERS    ENTER / A  SELECT    ESC / B  CANCEL")
+    P.finish(self,"ARROWS / D-PAD  BROWSE DRIVERS    ENTER / A  SELECT    ESC / B  BACK")
     M.refresh(self)
 end
 function M.refresh(self)
@@ -65,7 +69,16 @@ function M.refresh(self)
         gui.set_color(c.bar,vmath.vector4(c.driver.accent[1],c.driver.accent[2],c.driver.accent[3],on and 1 or .35))
     end
     gui.set_text(self.select.label,"SELECT "..string.upper(info.name));self.select.text=gui.get_text(self.select.label)
+    local kept=state.champ_driver_prev or self.m.driver_id
+    local keep=kept~=id and require("game.ui.championship.driver_info").info(kept)
+    gui.set_text(self.back.label,keep and "BACK  /  KEEP "..string.upper(keep.name) or "BACK");self.back.text=gui.get_text(self.back.label)
     for _,c in ipairs(self.beams) do local a=info.accent;gui.set_color(c.node,vmath.vector4(a[1],a[2],a[3],.18)) end
+    gui.set_color(self.plate_bar,vmath.vector4(info.accent[1],info.accent[2],info.accent[3],1))
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        print(string.format("SHELL_DRIVER_SELECT id=%s name=%s number=%02d title=%s genre=%s kart=%s style=%s prev=%s back=%s back_w=%.0f",id,gui.get_text(self.name),info.number,
+            gui.get_text(self.title),gui.get_text(self.genre),gui.get_text(self.kart),gui.get_text(self.style),tostring(state.champ_driver_prev),
+            gui.get_text(self.back.label),view.text_width(self.back.label,gui.get_scale(self.back.label).x)))
+    end
 end
 function M.update(self,dt)
     if not self.m then return end
@@ -86,13 +99,14 @@ function M.action(self,name,action)
     if not self.m then return end
     if name=="left" or name=="right" or name=="up" or name=="down" then
         local to=model.grid_move(self.focus,name)
-        if self.focus==13 and name=="up" then for i,c in ipairs(self.cards) do if c.driver.id==(state.champ_driver or self.m.driver_id) then to=i end end end
+        if self.focus>12 and name=="up" then for i,c in ipairs(self.cards) do if c.driver.id==(state.champ_driver or self.m.driver_id) then to=i end end end
         view.focus(self,to)
         if to<=12 then view.send("champ_driver:"..self.cards[to].driver.id,true) end
         return
     end
     if name=="back" then view.send("champ_driver_cancel");return end
     if name=="confirm" then
+        if view.carried(action) then return end      -- the second half of a double tap on the driver button
         local command=view.target(self,action)
         if not command then return end
         local id=command:match("^champ_driver:(.+)$")

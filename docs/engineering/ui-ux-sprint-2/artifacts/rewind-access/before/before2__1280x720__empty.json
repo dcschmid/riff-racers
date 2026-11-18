@@ -1,0 +1,51 @@
+{
+  "tag": "before2",
+  "size": "1280x720",
+  "case": "empty",
+  "states": [
+    "RACE_FINISH",
+    "RESULTS"
+  ],
+  "trace": {
+    "state": "RESULTS",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "checks": [
+    {
+      "id": "E-01",
+      "description": "a quiet race has no offer: the finish goes straight to the results",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS"
+      ]
+    },
+    {
+      "id": "E-02",
+      "description": "nothing is pending after the finish",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "pending": "false",
+        "clips": "-1",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

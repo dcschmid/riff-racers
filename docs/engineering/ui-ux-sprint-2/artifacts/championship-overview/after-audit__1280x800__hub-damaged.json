@@ -1,0 +1,273 @@
+{
+ "tag": "after-audit",
+ "size": "1280x800",
+ "case": "hub-damaged",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START CHAMPIONSHIP",
+  "sub": "ASKS BEFORE IT REPLACES THE DAMAGED SERIES",
+  "error": "",
+  "secondary": [
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "next",
+    "label": "NEXT RACE",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "notice",
+   "texts": [
+    "THE SAVED SERIES CAN'T BE READ",
+    "YOUR CAREER AND TROPHIES ARE SAFE.",
+    "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."
+   ]
+  },
+  "has_card_field": true
+ },
+ "commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_back"
+ ],
+ "focus": 3,
+ "series_spec": "damaged",
+ "layout_audit": {
+  "window": "1280x800",
+  "u": "1.000",
+  "items": "35",
+  "boxes": "4",
+  "surfaces": "28",
+  "min_cap": "13.01",
+  "clipped": "0",
+  "edge": "0",
+  "margin": "13",
+  "small": "0",
+  "tight": "0",
+  "overlaps": "0",
+  "spill": "0",
+  "low_contrast": "0",
+  "unlocated": "0",
+  "min_contrast": "5.18",
+  "min_contrast_worst": "3.85",
+  "faded": "0"
+ },
+ "layout_findings": [
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"WORLD CHAMPIONSHIP\" cap=13.0px rect=60,709,272,722",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"METAL CHAMPIONSHIP\" cap=35.0px rect=58,648,576,683",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"5 RACES  /  12 DRIVERS  /  125 POINTS\" cap=13.0px rect=62,599,386,612",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"ARROWS / D-PAD  MOVE    LEFT / RIGHT  DIFFICULTY    ENTER / A  SELECT    ESC / B  BACK\" cap=13.0px rect=60,63,829,76",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[Mika Blaze]\" cap=0.0px rect=60,472,620,588",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[HEADLINER]\" cap=0.0px rect=60,396,620,468",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[START CHAMPIONSHIP]\" cap=0.0px rect=60,294,620,378",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[BACK]\" cap=0.0px rect=60,227,160,277",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,294,620,378",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,101,284,227",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,101,284,227",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,101,284,227",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=64,198,280,224"
+ ],
+ "smallest_cap_px": 13.01,
+ "audit_text_items": 35,
+ "min_contrast": "5.18",
+ "low_contrast_items": "0",
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "L01",
+   "description": "the shell's layout audit of the hub: no clipped, edge, small, overlapping or spilling text",
+   "status": "PASS",
+   "detail": {
+    "clipped": 0,
+    "edge": 0,
+    "margin": 13,
+    "small": 0,
+    "overlaps": 0,
+    "spill": 0,
+    "tight": 0
+   }
+  },
+  {
+   "id": "L03",
+   "description": "no text of the hub is below the audit's contrast floor",
+   "status": "PASS",
+   "detail": {
+    "low": "0",
+    "min": "5.18"
+   }
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 0 done, then the next race, then later ones",
+   "status": "PASS",
+   "detail": [
+    "next",
+    "later",
+    "later",
+    "later",
+    "later"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "PASS",
+   "detail": {
+    "seen": [
+     "NEXT RACE",
+     "LATER",
+     "LATER",
+     "LATER",
+     "LATER"
+    ],
+    "want": [
+     "NEXT RACE",
+     "LATER",
+     "LATER",
+     "LATER",
+     "LATER"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "PASS",
+   "detail": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "N01",
+   "description": "the hub says the saved series can't be read, and that career and trophies are safe",
+   "status": "PASS",
+   "detail": {
+    "kind": "notice",
+    "texts": [
+     "THE SAVED SERIES CAN'T BE READ",
+     "YOUR CAREER AND TROPHIES ARE SAFE.",
+     "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."
+    ]
+   }
+  },
+  {
+   "id": "N02",
+   "description": "it says starting a new one replaces the damaged series",
+   "status": "PASS",
+   "detail": [
+    "THE SAVED SERIES CAN'T BE READ",
+    "YOUR CAREER AND TROPHIES ARE SAFE.",
+    "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."
+   ]
+  },
+  {
+   "id": "N03",
+   "description": "the action stays START CHAMPIONSHIP, focused, and asks before it replaces",
+   "status": "PASS",
+   "detail": {
+    "primary": "START CHAMPIONSHIP",
+    "sub": "ASKS BEFORE IT REPLACES THE DAMAGED SERIES"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

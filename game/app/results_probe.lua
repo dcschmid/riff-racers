@@ -1,7 +1,8 @@
 -- Probe-only fixture (racing.boot_mode=results, racing.menu_probe=1): commits one synthetic race through the real
 -- complete.commit / campaign rules and opens the real RESULTS screen, so the reveal can be driven and photographed
 -- without a three-minute race. Never active in normal play.
--- racing.menu_results="track=iron_chorus,pos=1,grid=8,difficulty=headliner,fans=1250,record=1,challenges=2"
+-- racing.menu_results="track=iron_chorus,pos=1,grid=8,difficulty=headliner,fans=1250,record=1,challenges=2,rival=jax_monroe,gap=31,gap2=240"
+-- gap / gap2 (milliseconds): the margin of 1st to 2nd and of 2nd to 3rd, for a close finish on the finish screen (UI sprint 2, package 13); absent: 1.7 s apart.
 -- Earlier progress comes from racing.menu_campaign (see campaign_probe.lua).
 local state=require "game.app.state"
 local catalog=require "game.content.catalog"
@@ -13,6 +14,15 @@ local function parse(spec)
     local o={}
     for key,value in (spec or ""):gmatch("([%w_]+)=([%w_]+)") do o[key]=value end
     return o
+end
+-- Finishing time of the synthetic field: 1.7 s apart. With gap/gap2 (milliseconds) the top three finish that close and the rest follows 1.7 s apart.
+function M.finish_time(position,o)
+    local g1,g2=tonumber(o and o.gap),tonumber(o and o.gap2)
+    if not g1 and not g2 then return 222.8+position*1.7 end
+    local t=224.5
+    if position>=2 then t=t+(g1 or 1700)/1000 end
+    if position>=3 then t=t+(g2 or 1700)/1000 end
+    return t+math.max(0,position-3)*1.7
 end
 function M.result(o,profile)
     local track=catalog.track(o.track or catalog.tracks[1].id)
@@ -28,7 +38,7 @@ function M.result(o,profile)
         local e=entries[entry]
         field[place]={entrant_id=e.entrant_id,driver_id=e.driver,kart_id=e.kart,driver_name=e.display_name,kart_name=e.kart_name,position=place,
             is_player=place==position,participant_type=place==position and "human" or "ai",riff_score=1000+place*37,status="finished",
-            total_time=222.8+place*1.7,best_lap=69.4+place*.3,laps=laps,progress=laps,championship_points=0}
+            total_time=M.finish_time(place,o),best_lap=69.4+place*.3,laps=laps,progress=laps,championship_points=0}
     end
     local challenges,bonuses,bonus_score={},{},0
     for i=1,tonumber(o.challenges) or 0 do challenges[i]={id="probe_challenge_"..i,name="Probe challenge "..i,reward={fans=150}} end
@@ -36,10 +46,12 @@ function M.result(o,profile)
     for i=1,tonumber(o.bonuses) or 2 do bonuses[i]={name="Probe bonus "..i,points=100};bonus_score=bonus_score+100 end
     local r={race_id=string.format("probe_%d_%d",os.time(),math.floor(socket.gettime()*1000)%100000),track_id=track.id,world_id=track.world_id,mode="solo",
         driver_id=entries[1].driver,kart_id=entries[1].kart,difficulty=o.difficulty or "headliner",assists={},grid_size=grid,lap_count=laps,player_position=position,
-        total_time=222.816,best_lap=69.442,riff_score=4200,telemetry={respawns=0,collisions=0,routes={}},standings=field,
+        total_time=field[position].total_time,best_lap=field[position].best_lap,riff_score=4200,telemetry={respawns=0,collisions=0,routes={}},standings=field,
         challenges_completed=challenges,challenge_qualifying={},bonuses=bonuses,bonus_score=bonus_score,position_reward=750,race_score=4950+bonus_score,
         rating="electric",rating_name="Electric",rating_score=4200,progression_earned=tonumber(o.fans) or 1250,
         record_broken=o.record=="1"}
+    -- rival=<driver id>: a synthetic rival for the finish card (the real one is read from the live rivalry record, app/result.lua). Never saved.
+    if o.rival and o.rival~="" then r.rival={driver_id=o.rival,peak=70,incidents=3} end
     return r
 end
 function M.boot(self,flow)

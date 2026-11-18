@@ -1,0 +1,12 @@
+CHECK PASS  SP-01 one set saved (Esc ended the edit early, then Save) [{"state": "RESULTS", "files": ["rewind-access-1844211-rewind-v1-1.json"]}]
+CHECK PASS  SP-02 SAVED HIGHLIGHTS opens the library [["REWIND_LIBRARY"]]
+RESULT saved_play_trace={"state": "REWIND_PLAY", "pending": "true", "clips": "5", "player": "true", "library_play": "true", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  SP-03 Enter on the saved set plays it: the same playback screen, library play on, no new race result [{"trace": {"state": "REWIND_PLAY", "pending": "true", "clips": "5", "player": "true", "library_play": "true", "library_return": "nil", "resume": "false", "error": "nil"}, "results_final": 1, "before": 1}]
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "8", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "7", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  SP-04 NEXT HIGHLIGHT works on a saved set [[[1, 2, false]]]
+CHECK PASS  SP-05 Space pauses a saved replay [["PAUSE"]]
+CHECK PASS  SP-06 and resumes it [["REWIND_PLAY"]]
+RESULT saved_end_trace={"state": "TRACK_SELECT", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  SP-07 END HIGHLIGHTS ends a saved replay on the track select (no save question, no results), library play off, nothing pending, the set still saved [{"state": "TRACK_SELECT", "trace": {"state": "TRACK_SELECT", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}, "files": ["rewind-access-1844211-rewind-v1-1.json"]}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final2 1280x720 saved-play: 8 checks, 0 failed

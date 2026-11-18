@@ -13,6 +13,12 @@ local function refresh(self)
     local row=self.m.rows[self.m.committed]
     cards.mark(self,self.m.committed);detail.show(self,self.m.committed)
     if self.context and not self.m.tour then gui.set_text(self.context[2],string.upper(self.world_name).."  -  "..row.laps.." LAPS") end
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        local cards_text={}
+        for i,c in ipairs(self.cards) do cards_text[i]=c.row.id..":"..c.button.text:gsub(" ","_")..":"..gui.get_text(c.caption):gsub(" ","_")..":"..(c.feel and gui.get_text(c.feel):gsub(" ","_") or "-") end
+        print(string.format("SHELL_DIFFICULTY_SCREEN committed=%d id=%s laps=%d stats=%s context=%s cards=%s",self.m.committed,row.id,row.laps,gui.get_text(self.d.stats):gsub(" ","_"),
+            self.context and gui.get_text(self.context[2]):gsub(" ","_") or "none",table.concat(cards_text,"|")))
+    end
 end
 local function select(self,index)
     if index==self.m.committed then return end
@@ -68,6 +74,7 @@ function M.action(self,name,action)
     end
     if name=="back" then setup.leave(self,"setup_back",true)
     elseif name=="confirm" then
+        if view.carried(action) then return end      -- the second half of a double tap on RACE SETUP must not start the race unseen
         local command=view.target(self,action)
         local id=command and command:match("^difficulty:(.+)")
         if id then

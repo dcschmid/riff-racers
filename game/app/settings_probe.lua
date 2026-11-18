@@ -7,4 +7,33 @@ function M.report(p)
         progress={difficulty=p.difficulty,records=p.records,unlocks=p.unlocks,campaign=p.campaign,
             awarded=p.awarded,coop_records=p.coop_records,coop_tours=p.coop_tours}}))
 end
+
+-- Development only (racing.settings_probe=1 racing.settings_save=hostile|old|partial): before the profile is loaded, writes a damaged or historical save for
+-- the profile named by racing.preferences, so the real engine loads it through the real migration and validation (UI sprint 2, package 16). A restart keeps the
+-- file the first run left: nothing is written when a save already exists.
+local function hostile()
+    return {version=5,fans=1234,intro_seen=true,difficulty="headliner",
+        master=7,music=-3,sfx="loud",ambience=0/0,ui=math.huge,
+        preferences={version=1,
+            audio={menu_music="yes",dynamic_music=0,mute_unfocused={}},
+            controls={steering_deadzone=99,throttle_deadzone="x",brake_deadzone=-1,sensitivity=0/0,response="TURBO",bindings="broken"},
+            graphics={quality="MAXIMUM",display_mode=7,dynamic_resolution=false,vsync="on",frame_limit=1000,render_scale=-5},
+            gameplay={race_intro=1,speed_effects="HUGE",character_reactions={}},
+            accessibility={hud_scale=500,high_contrast="true",reduced_flashing=1,reduced_fog="x",reduced_motion=2,hud_detail="TINY"}}}
+end
+local SAMPLES={
+    hostile=hostile,
+    -- A schema 1 save from before progression existed: only the five mixer levels and the intro flag (no `version` key at all).
+    old=function() return {master=.42,music=.5,sfx=.25,ambience=.9,ui=.1,deadzone=.15,intro_seen=true} end,
+    -- Current schema, a few real choices, retired and unknown keys, and no other category at all.
+    partial=function() return {version=5,fans=77,preferences={graphics={quality="HIGH",render_scale=75,bloom=true,particles="LOW"},
+        accessibility={reduced_motion=true,unknown_future_option=3},audio={menu_music=false}}} end,
+}
+function M.seed_save(spec)
+    if spec=="" or require("game.core.build_info").dev_config("racing.settings_probe","0")~="1" or not SAMPLES[spec] then return end
+    local path=require("game.core.progression.profile").path()
+    if next(sys.load(path) or {})~=nil then return end
+    print("SHELL_SETTINGS_SEED "..spec)
+    sys.save(path,SAMPLES[spec]())
+end
 return M

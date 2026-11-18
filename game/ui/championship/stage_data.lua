@@ -16,7 +16,10 @@ function M.race(result,player_id)
     end
     local mine
     for _,row in ipairs(result.standings or {}) do if row.driver_id==player_id then mine=row end end
-    local data={kind="race",slots=slots,player=mine and {driver_id=player_id,place=mine.position,status=mine.status}}
+    -- call: a photo or close finish of the podium (close_finish.lua), played as one soft flash of the stage light when the winner appears.
+    local data={kind="race",slots=slots,player=mine and {driver_id=player_id,place=mine.position,status=mine.status},call=require("game.ui.championship.close_finish").of(result)}
+    -- rival: the quarrel of this race (result.rival, display-only; app/result.lua), for the podium's gestures. Only with a player in the result.
+    if mine and type(result.rival)=="table" and result.rival.driver_id then data.rival={player=player_id,driver_id=result.rival.driver_id,peak=result.rival.peak} end
     if mine and not (mine.status=="finished" and mine.position<=3) then data.outside=data.player end
     return data
 end

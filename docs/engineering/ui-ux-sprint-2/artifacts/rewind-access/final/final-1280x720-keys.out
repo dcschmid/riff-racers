@@ -1,0 +1,32 @@
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT audit=null
+RESULT nodes=50
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+CHECK PASS  O-02 the offer holds five highlights, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  O-04 the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented [["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"]]
+CHECK PASS  O-05 in the order the edit plays them: it builds toward the strongest moment (scores never fall) [{"labels": ["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"], "scores": [70, 75, 80, 80, 90]}]
+CHECK PASS  O-06 the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one [{"total": 33.5, "estimate": 36.1}]
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  O-07 the layout audit finds no clipped, overlapping or edge-crossing text on the offer [{"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  O-08 focus starts on WATCH HIGHLIGHTS [1]
+CHECK PASS  K-01 Enter starts the replay; the second half of the double tap does not skip the first highlight [{"nexts": [], "states": ["REWIND_PLAY"]}]
+RESULT play_view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT play_nodes=33
+RESULT play_audit={"window": "1280x720", "u": "1.000", "items": "8", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "7", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  K-02 the layout audit finds no clipped, overlapping or edge-crossing text on the playback bars [{"window": "1280x720", "u": "1.000", "items": "8", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "7", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+RESULT next_1=[[1, 2, false]]
+CHECK PASS  K-03 Enter on the playback bar is NEXT HIGHLIGHT: exactly the next clip, the replay goes on [{"nexts": [[1, 2, false]], "states": []}]
+CHECK PASS  K-04 Left / Right move the focus along NEXT - PAUSE - END [{"after_right": 3, "after_left": 2}]
+CHECK PASS  K-05 Space pauses the replay (the keyboard had no pause key) [["PAUSE"]]
+CHECK PASS  K-06 Space again resumes the replay, on the same highlight [["REWIND_PLAY"]]
+RESULT all_next=[[1, 2, false], [2, 3, false], [3, 4, false], [4, 5, false], [5, 6, true]]
+CHECK PASS  K-07 NEXT clip by clip to the last highlight: the last NEXT ends the edit (clip 5 to 6, done), the save question follows [[[1, 2, false], [2, 3, false], [3, 4, false], [4, 5, false], [5, 6, true]]]
+RESULT save_view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT save_audit={"window": "1280x720", "u": "1.000", "items": "30", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  K-08 the layout audit finds no clipped, overlapping or edge-crossing text on the save question [{"window": "1280x720", "u": "1.000", "items": "30", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  K-09 nothing is written before the player decides [[]]
+RESULT after={"state": "RESULTS", "pending": "false", "clips": "0", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  K-11 a deliberate Esc discards: results, nothing pending, nothing kept, no file [{"state": "RESULTS", "trace": {"state": "RESULTS", "pending": "false", "clips": "0", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final 1280x720 keys: 18 checks, 0 failed

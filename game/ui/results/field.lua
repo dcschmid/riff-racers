@@ -12,8 +12,10 @@ function M.build(self,m)
     L.right(view.text(self,F.x+F.w,F.title_y,m.field_size.." RACERS",18,view.muted))
     self.into=nil
     local n=math.max(1,#m.field)
-    local rh=math.max(22,math.min(34,math.floor((F.top-F.bottom)/n)))
-    local size=rh>=30 and 22 or 18
+    -- A small field gets taller rows so the table fills the column instead of leaving the lower right empty; 12 racers keep 34.
+    local rh=math.max(22,math.min(F.max_row,math.floor((F.top-F.bottom)/n)))
+    local size=rh>=40 and 24 or rh>=30 and 22 or 18
+    local gapw=rh>=30 and 96 or 0      -- the GAP column rides along with every regular row height (5 to 12 racers)
     local tiers={"gold","silver","bronze"}
     for i,row in ipairs(m.field) do
         local g=view.group(self);self.into=g
@@ -23,8 +25,11 @@ function M.build(self,m)
         local tc=icons.colors[tiers[row.position]] or view.muted
         view.text(self,F.x+16,y,row.label,size,row.player and view.white or {tc[1],tc[2],tc[3],1})
         local name=view.text(self,F.x+66,y,row.name..(row.player and "  /  YOU" or ""),size,row.player and view.white or view.muted)
-        L.fit(name,F.w-66-130)
-        L.fit(L.right(view.text(self,F.x+F.w-14,y,row.time,size-2,row.player and view.white or view.muted)),120)
+        L.fit(name,F.w-66-130-gapw)
+        L.fit(L.right(view.text(self,F.x+F.w-14,y,row.time,size-2,row.player and view.white or view.muted)),gapw>0 and 100 or 120)
+        if gapw>0 and row.gap then   -- the gap sits left of the time: its right edge at x+386, never wider than the column
+            L.fit(L.right(view.text(self,F.x+F.w-124,y,row.gap,18,row.player and view.white or view.muted)),gapw)
+        end
         self.into=nil;P.rows[i]=g
     end
     return P
@@ -35,7 +40,7 @@ function M.update(P,e,tl)
     for i,g in ipairs(P.rows) do
         local t0=tl.field[1]+(i-1)*.03
         local k=motion.seg(e,t0,t0+.25,motion.outcubic)
-        gui.set_position(g,vmath.vector3((1-k)*30,0,0));gui.set_color(g,vmath.vector4(1,1,1,k))
+        gui.set_position(g,vmath.vector3(motion.travel((1-k)*30),0,0));gui.set_color(g,vmath.vector4(1,1,1,k))
     end
 end
 return M

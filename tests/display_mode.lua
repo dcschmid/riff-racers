@@ -72,6 +72,69 @@ check(math.abs(math.min(target.mode_w/target.w,target.mode_h/target.h)-.625)<1e-
 check(display.fit_target(outputs,640,480)==nil or display.fit_target(outputs,640,480).name=="HDMI-A-0" and display.fit_target(outputs,640,480).w==1280,"the window is matched to the monitor whose mode it has")
 check(display.fit_target(display.parse_xrandr("eDP connected primary 1920x1200+0+0 (normal)\n   1920x1200     60.00*+\n"),1920,1200)==nil,"an unscaled desktop is left alone")
 check(display.fit_target(outputs,1234,567)==nil and #display.parse_xrandr("")==0 and #display.parse_xrandr(nil)==0,"unknown sizes and empty text change nothing")
+
+-- Window-manager fullscreen (UI sprint 2): FULLSCREEN asks the window manager (Linux/X11 native extension riff_window); BORDERLESS and
+-- WINDOWED never do; a missing extension, window manager or window is harmless and retried a bounded number of times.
+local borderless=profile_module.sanitize({preferences={graphics={display_mode="BORDERLESS"}}})
+check(schema.get(borderless,"graphics.display_mode")=="BORDERLESS","a saved BORDERLESS choice survives sanitize")
+local saved_timer,saved_ext=timer,rawget(_G,"riff_window")
+local function fake_ext(o)
+    local e={calls={}}
+    local fullscreen,requests=o.start or false,0
+    e.available=function() return o.available~=false end
+    e.set_fullscreen=function(on)
+        requests=requests+1;e.calls[#e.calls+1]=on
+        if requests<(o.after or 1) then return false,"game window not found" end
+        fullscreen=on;return true,"pid"
+    end
+    e.is_fullscreen=function() if o.after and requests<o.after then return nil end return fullscreen end
+    return e
+end
+local function wm_stub(ext,fullscreen,system,config)
+    local pending={}
+    timer={delay=function(_,_,callback) pending[#pending+1]=callback;return #pending end,cancel=function() end}
+    _G.riff_window=ext
+    local module=stub(fullscreen,system or "Linux",config)
+    package.loaded["game.core.preferences.wm_fullscreen"]=nil   -- the module caches `available`
+    package.loaded["game.core.preferences.display"]=nil
+    return require("game.core.preferences.display"),pending
+end
+local function drain(pending) local n=0;while #pending>0 do local cb=table.remove(pending,1);cb();n=n+1 end return n end
+local display_wm,pending
+display_wm=wm_stub(nil,1)
+check(not display_wm.wm_listed() and not display_wm.start_wm(fresh),"without the extension nothing is offered or attempted")
+display_wm=wm_stub(fake_ext{available=false},1)
+check(not display_wm.wm_listed() and not display_wm.start_wm(fresh),"no fullscreen-capable window manager: nothing is offered or attempted")
+local ext=fake_ext{}
+display_wm,pending=wm_stub(ext,1)
+check(display_wm.wm_listed(),"a fullscreen-capable window manager lists BORDERLESS")
+check(display_wm.wants_wm(fresh) and not display_wm.wants_wm(borderless) and not display_wm.wants_wm(windowed),"only FULLSCREEN asks the window manager")
+check(display_wm.wanted_fullscreen(fresh) and display_wm.wanted_fullscreen(borderless) and not display_wm.wanted_fullscreen(windowed),"FULLSCREEN and BORDERLESS are both fullscreen windows")
+check(not display_wm.mismatch(borderless) and display_wm.mismatch(windowed),"BORDERLESS needs no restart on a fullscreen engine; WINDOWED does")
+check(display_wm.start_wm(fresh) and #ext.calls==1 and ext.calls[1]==true,"FULLSCREEN requests the state once")
+check(drain(pending)==1 and #pending==0 and display_wm.wm_timer==nil,"the request is verified on the next tick and the retry loop ends")
+ext=fake_ext{after=3}
+display_wm,pending=wm_stub(ext,1)
+display_wm.start_wm(fresh)
+local ticks=drain(pending)
+check(#ext.calls==3 and ticks==3 and display_wm.wm_timer==nil,"a window that is mapped late is found on the third request")
+ext=fake_ext{after=1e9}
+display_wm,pending=wm_stub(ext,1,"Linux",{["racing.display_fit"]="0"})   -- the borderless fit fallback is switched off here
+display_wm.start_wm(fresh)
+drain(pending)
+check(#ext.calls==20 and display_wm.wm_timer==nil,"a window that never appears stops after 20 attempts")
+ext=fake_ext{start=true}
+display_wm,pending=wm_stub(ext,1)
+check(display_wm.start_wm(borderless) and ext.calls[1]==false,"switching to BORDERLESS removes the fullscreen state")
+drain(pending)
+ext=fake_ext{start=true}
+display_wm,pending=wm_stub(ext,1)
+check(display_wm.start_wm(fresh) and #ext.calls==0 and #pending==0,"an already fullscreen window is left alone")
+ext=fake_ext{}
+display_wm,pending=wm_stub(ext,0)
+check(not display_wm.start_wm(fresh) and #ext.calls==0,"a windowed engine is never asked for fullscreen")
+timer,_G.riff_window=saved_timer,saved_ext
+package.loaded["game.core.preferences.wm_fullscreen"]=nil
 sys,msg,graphics=saved_sys,saved_msg,saved_graphics
 package.loaded["game.core.preferences.display"]=nil;package.loaded["game.core.build_info"]=nil
-print("DISPLAY MODE PASS: "..count.." first launch, persistence and restart assertions")
+print("DISPLAY MODE PASS: "..count.." first launch, persistence, restart and window-manager fullscreen assertions")

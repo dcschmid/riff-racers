@@ -1,0 +1,114 @@
+WAIT display became OK again at 1794532209
+STEP SMOKE-b attempt=1 start 1794532209 display=ok
+STEP SMOKE-b attempt=1 end 1794532280 exit=0 display_bad=0
+STEP R-iron-1280x800-a attempt=1 start 1794532300 display=ok
+STEP R-iron-1280x800-a attempt=1 end 1794532383 exit=0 display_bad=0
+STEP R-iron-1280x720-a attempt=1 start 1794532405 display=ok
+STEP R-iron-1280x720-a attempt=1 end 1794532489 exit=0 display_bad=0
+STEP R-iron-1920x1080-a attempt=1 start 1794532511 display=ok
+STEP R-iron-1920x1080-a attempt=1 end 1794532595 exit=0 display_bad=0
+STEP M-1280x800-a attempt=1 start 1794532617 display=ok
+STEP M-1280x800-a attempt=1 end 1794532800 exit=1 display_bad=0
+STEP select-1280x800 attempt=1 start 1794532822 display=ok
+STEP select-1280x800 attempt=1 end 1794532944 exit=1 display_bad=1
+STEP select-1280x800 attempt=1 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794542963
+STEP select-1280x800 attempt=2 start 1794542963 display=ok
+STEP select-1280x800 attempt=2 end 1794543084 exit=0 display_bad=0
+STEP select-1280x720 attempt=1 start 1794543106 display=ok
+STEP select-1280x720 attempt=1 end 1794543226 exit=0 display_bad=0
+STEP select-1920x1080 attempt=1 start 1794543248 display=ok
+STEP select-1920x1080 attempt=1 end 1794543369 exit=0 display_bad=0
+STEP results-1280x800 attempt=1 start 1794543391 display=ok
+STEP results-1280x800 attempt=1 end 1794543530 exit=1 display_bad=1
+STEP results-1280x800 attempt=1 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794543751
+STEP results-1280x800 attempt=2 start 1794543751 display=ok
+STEP results-1280x800 attempt=2 end 1794544100 exit=1 display_bad=1
+STEP results-1280x800 attempt=2 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794544694
+STEP results-1280x800 attempt=3 start 1794544694 display=ok
+STEP results-1280x800 attempt=3 end 1794545495 exit=0 display_bad=1
+STEP results-1280x800 attempt=3 INVALID (display off or locked during the run)
+STEP results-1280x800 attempt=4 start 1794545525 display=ok
+STEP results-1280x800 attempt=4 end 1794546322 exit=0 display_bad=0
+STEP shell-1280x800 attempt=1 start 1794546344 display=ok
+STEP shell-1280x800 attempt=1 end 1794546691 exit=0 display_bad=0
+STEP shell-1280x720 attempt=1 start 1794546713 display=ok
+STEP shell-1280x720 attempt=1 end 1794547070 exit=1 display_bad=1
+STEP shell-1280x720 attempt=1 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794548320
+STEP shell-1280x720 attempt=2 start 1794548320 display=ok
+STEP shell-1280x720 attempt=2 end 1794548666 exit=0 display_bad=0
+STEP shell-1920x1080 attempt=1 start 1794548686 display=ok
+STEP shell-1920x1080 attempt=1 end 1794549037 exit=0 display_bad=0
+STEP coop-1280x800 attempt=1 start 1794549059 display=ok
+STEP coop-1280x800 attempt=1 end 1794549179 exit=1 display_bad=0
+STEP coop-1280x720 attempt=1 start 1794549201 display=ok
+STEP coop-1280x720 attempt=1 end 1794549322 exit=1 display_bad=0
+STEP coop-1920x1080 attempt=1 start 1794549344 display=ok
+STEP coop-1920x1080 attempt=1 end 1794549486 exit=1 display_bad=1
+STEP coop-1920x1080 attempt=1 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794549864
+STEP coop-1920x1080 attempt=2 start 1794549864 display=ok
+STEP coop-1920x1080 attempt=2 end 1794549984 exit=1 display_bad=0
+STEP show-1280x800 attempt=1 start 1794550006 display=ok
+STEP show-1280x800 attempt=1 end 1794550255 exit=1 display_bad=0
+STEP show-1280x720 attempt=1 start 1794550277 display=ok
+STEP show-1280x720 attempt=1 end 1794550524 exit=1 display_bad=0
+STEP show-1920x1080 attempt=1 start 1794550546 display=ok
+STEP show-1920x1080 attempt=1 end 1794550813 exit=1 display_bad=0
+STEP setup-1280x800 attempt=1 start 1794550836 display=ok
+STEP setup-1280x800 attempt=1 end 1794551001 exit=0 display_bad=0
+STEP setup-1280x720 attempt=1 start 1794551023 display=ok
+STEP setup-1280x720 attempt=1 end 1794551196 exit=1 display_bad=1
+STEP setup-1280x720 attempt=1 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794551700
+STEP setup-1280x720 attempt=2 start 1794551700 display=ok
+STEP setup-1280x720 attempt=2 end 1794551865 exit=0 display_bad=0
+STEP setup-1920x1080 attempt=1 start 1794551888 display=ok
+STEP setup-1920x1080 attempt=1 end 1794552059 exit=0 display_bad=0
+STEP title-1280x800 attempt=1 start 1794552081 display=ok
+STEP title-1280x800 attempt=1 end 1794552147 exit=0 display_bad=0
+STEP title-1280x720 attempt=1 start 1794552169 display=ok
+STEP title-1280x720 attempt=1 end 1794552224 exit=0 display_bad=0
+STEP title-1920x1080 attempt=1 start 1794552246 display=ok
+STEP title-1920x1080 attempt=1 end 1794552303 exit=0 display_bad=0
+STEP results-other attempt=1 start 1794552325 display=ok
+STEP results-other attempt=1 end 1794552403 exit=1 display_bad=1
+STEP results-other attempt=1 INVALID (display off or locked during the run)
+WAIT display became OK again at 1794556813
+STEP results-other attempt=2 start 1794556813 display=ok
+STEP results-other attempt=2 end 1794556960 exit=0 display_bad=0
+STEP hud-1280x800 attempt=1 start 1794556982 display=ok
+STEP hud-1280x800 attempt=1 end 1794557312 exit=1 display_bad=0
+STEP hud-1280x720 attempt=1 start 1794557334 display=ok
+STEP hud-1280x720 attempt=1 end 1794558214 exit=0 display_bad=1
+STEP hud-1280x720 attempt=1 INVALID (display off or locked during the run)
+STEP hud-1280x720 attempt=2 start 1794558246 display=ok
+STEP hud-1280x720 attempt=2 end 1794558658 exit=0 display_bad=0
+STEP hud-1920x1080 attempt=1 start 1794558680 display=ok
+STEP hud-1920x1080 attempt=1 end 1794559099 exit=0 display_bad=0
+STEP pit-1280x800 attempt=1 start 1794559121 display=ok
+STEP pit-1280x800 attempt=1 end 1794559270 exit=0 display_bad=0
+STEP M-1280x720-a attempt=1 start 1794559292 display=ok
+STEP M-1280x720-a attempt=1 end 1794559539 exit=0 display_bad=0
+STEP M-1920x1080-a attempt=1 start 1794559561 display=ok
+STEP M-1920x1080-a attempt=1 end 1794559808 exit=0 display_bad=0
+STEP R-iron-1280x800-b attempt=1 start 1794559828 display=ok
+STEP R-iron-1280x800-b attempt=1 end 1794559911 exit=0 display_bad=0
+STEP R-iron-1280x720-b attempt=1 start 1794559933 display=ok
+STEP R-iron-1280x720-b attempt=1 end 1794560015 exit=0 display_bad=0
+STEP R-iron-1280x800-c attempt=1 start 1794560037 display=ok
+STEP R-iron-1280x800-c attempt=1 end 1794560121 exit=0 display_bad=0
+STEP M-1280x800-b attempt=1 start 1794560143 display=ok
+STEP M-1280x800-b attempt=1 end 1794560172 exit=1 display_bad=0
+STEP R-frostfire_run-1280x800 attempt=1 start 1794560194 display=ok
+STEP R-frostfire_run-1280x800 attempt=1 end 1794560275 exit=0 display_bad=0
+STEP R-cathedral_of_ash-1280x800 attempt=1 start 1794560297 display=ok
+STEP R-cathedral_of_ash-1280x800 attempt=1 end 1794560379 exit=0 display_bad=0
+STEP R-machine_reign-1280x800 attempt=1 start 1794560401 display=ok
+STEP R-machine_reign-1280x800 attempt=1 end 1794560483 exit=0 display_bad=0
+STEP R-razorline_riot-1280x800 attempt=1 start 1794560505 display=ok
+STEP R-razorline_riot-1280x800 attempt=1 end 1794560589 exit=0 display_bad=0
+CHAIN5 DONE 1794560599

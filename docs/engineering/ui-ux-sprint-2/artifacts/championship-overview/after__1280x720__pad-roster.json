@@ -1,0 +1,164 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "pad-roster",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START NEW CHAMPIONSHIP",
+  "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "notice",
+   "texts": [
+    "THIS SERIES CAN'T BE CONTINUED",
+    "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+    "YOUR SERIES: NO RACE FINISHED YET"
+   ]
+  },
+  "has_card_field": true
+ },
+ "inputs": [
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "A"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "Q01",
+   "description": "A on the focused primary action opens the replacement question",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "Q02",
+   "description": "the save is untouched while it is open",
+   "status": "PASS",
+   "detail": "f2d7ab17bb3ee9b9304a97dfb7028b9e"
+  },
+  {
+   "id": "Q03",
+   "description": "B keeps everything: back on the hub with the same notice",
+   "status": "PASS",
+   "detail": {
+    "card": {
+     "kind": "notice",
+     "texts": [
+      "THIS SERIES CAN'T BE CONTINUED",
+      "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+      "YOUR SERIES: NO RACE FINISHED YET"
+     ]
+    }
+   }
+  },
+  {
+   "id": "Q04",
+   "description": "D-pad Right + A on Start New starts race 1 of a new series",
+   "status": "PASS",
+   "detail": {
+    "mode": "solo",
+    "championship": "true",
+    "driver": "mika_blaze",
+    "difficulty": "headliner",
+    "track": "iron_chorus",
+    "race_index": "1"
+   }
+  },
+  {
+   "id": "Q05",
+   "description": "the pad needed no keyboard anywhere on the way",
+   "status": "PASS",
+   "detail": [
+    [
+     "pad",
+     "A"
+    ],
+    [
+     "pad",
+     "B"
+    ],
+    [
+     "pad",
+     "A"
+    ],
+    [
+     "pad",
+     "RIGHT"
+    ],
+    [
+     "pad",
+     "A"
+    ]
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

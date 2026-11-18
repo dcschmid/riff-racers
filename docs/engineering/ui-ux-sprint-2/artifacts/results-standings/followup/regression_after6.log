@@ -1,0 +1,11 @@
+== results-shots attempt 1 06:37:39
+exit 0, 0 locked samples
+RESULTS SHOTS 1280x720 gold max nodes 155
+RESULTS SHOTS 1280x720 last12 max nodes 166
+RESULTS SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/results/1280x720
+== championship-smoke attempt 1 06:39:34
+exit 0, 0 locked samples
+100% Building
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+CHAMPIONSHIP NATIVE PASS: five full races, twelve real results each, restart after race two, ceremony and career
+REGRESS2 DONE 06:48:31

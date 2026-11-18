@@ -1,0 +1,206 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "hub-tracks",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #6 0 PTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 1 OF 5 / IRON CHORUS",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "next",
+    "label": "UP NEXT",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": false
+ },
+ "commands": [
+  "champ_resume:metal",
+  "champ_table",
+  "champ_start",
+  "champ_back"
+ ],
+ "focus": 1,
+ "series_spec": "tracks",
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "FAIL",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 0 done, then the next race, then later ones",
+   "status": "FAIL",
+   "detail": [
+    "next",
+    "later",
+    "later",
+    "later",
+    "later"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "FAIL",
+   "detail": {
+    "seen": [
+     "UP NEXT",
+     "IN SEQUENCE",
+     "IN SEQUENCE",
+     "IN SEQUENCE",
+     "IN SEQUENCE"
+    ],
+    "want": [
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "PASS",
+   "detail": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "N01",
+   "description": "the hub says the series can't be continued and why",
+   "status": "FAIL",
+   "detail": {
+    "kind": "none",
+    "texts": []
+   }
+  },
+  {
+   "id": "N02",
+   "description": "CONTINUE is not offered (it would be refused); the offered action is a new series, focused",
+   "status": "FAIL",
+   "detail": {
+    "commands": [
+     "champ_resume:metal",
+     "champ_table",
+     "champ_start",
+     "champ_back"
+    ],
+    "primary": "CONTINUE CHAMPIONSHIP"
+   }
+  },
+  {
+   "id": "N03",
+   "description": "the series number of a series that never ran is not printed",
+   "status": "FAIL",
+   "detail": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #6 0 PTS"
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

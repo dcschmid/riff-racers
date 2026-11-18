@@ -1,0 +1,79 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "skip-early",
+ "performs": [
+  [
+   1,
+   "mika_blaze",
+   true,
+   0.01
+  ],
+  [
+   2,
+   "kira_pulse",
+   true,
+   0.01
+  ],
+  [
+   3,
+   "tex_rivers",
+   true,
+   0.01
+  ]
+ ],
+ "checks": [
+  {
+   "id": "K-01",
+   "description": "an early Esc: no stage flash, no podium reaction afterwards",
+   "status": "PASS",
+   "detail": {
+    "flashes": [],
+    "reactions": []
+   }
+  },
+  {
+   "id": "K-02",
+   "description": "the call is on the card, the plate shows at once",
+   "status": "PASS",
+   "detail": "PHOTO_FINISH/WIN_BY_0.031_S"
+  },
+  {
+   "id": "K-03",
+   "description": "the plate is fully drawn (2889 accent pixels)",
+   "status": "PASS",
+   "detail": 2889
+  },
+  {
+   "id": "K-04",
+   "description": "no script error, and nothing was started",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "K-09",
+   "description": "every occupant holds its final performance at once (no entry clip after the skip)",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     "mika_blaze",
+     true,
+     0.01
+    ],
+    [
+     2,
+     "kira_pulse",
+     true,
+     0.01
+    ],
+    [
+     3,
+     "tex_rivers",
+     true,
+     0.01
+    ]
+   ]
+  }
+ ]
+}

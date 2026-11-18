@@ -1,0 +1,993 @@
+{
+ "tag": "followup-after",
+ "size": "1280x800",
+ "case": "walk-mixed",
+ "entry_facts": {
+  "id": "cathedral_of_ash",
+  "name": "Cathedral Circuit",
+  "index": "3",
+  "count": "5",
+  "status": "unlocked",
+  "best": "5",
+  "trophy": "nil",
+  "laps": "HEADLINER  /  7 LAPS",
+  "texture": "cathedral-of-ash",
+  "focus": "1",
+  "hint": "BEST FINISH 5TH",
+  "buttons": [
+   [
+    "start_race",
+    "RACE_SETUP",
+    ""
+   ],
+   [
+    "change_world",
+    "CHANGE_WORLD",
+    ""
+   ],
+   [
+    "rewind_library",
+    "SAVED_HIGHLIGHTS",
+    ""
+   ],
+   [
+    "main_menu",
+    "BACK",
+    ""
+   ]
+  ]
+ },
+ "walk": [
+  {
+   "id": "cathedral_of_ash",
+   "name": "Cathedral Circuit",
+   "index": "3",
+   "count": "5",
+   "status": "unlocked",
+   "best": "5",
+   "trophy": "nil",
+   "laps": "HEADLINER  /  7 LAPS",
+   "texture": "cathedral-of-ash",
+   "focus": "1",
+   "hint": "BEST FINISH 5TH",
+   "buttons": [
+    [
+     "start_race",
+     "RACE_SETUP",
+     ""
+    ],
+    [
+     "change_world",
+     "CHANGE_WORLD",
+     ""
+    ],
+    [
+     "rewind_library",
+     "SAVED_HIGHLIGHTS",
+     ""
+    ],
+    [
+     "main_menu",
+     "BACK",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "machine_reign",
+   "name": "Thunderforge",
+   "index": "4",
+   "count": "5",
+   "status": "locked",
+   "best": "nil",
+   "trophy": "nil",
+   "laps": "HEADLINER  /  7 LAPS",
+   "texture": "machine-reign",
+   "focus": "1",
+   "hint": "Finish Cathedral Circuit in the top 3 to unlock",
+   "buttons": [
+    [
+     "start_race",
+     "LOCKED",
+     ""
+    ],
+    [
+     "change_world",
+     "CHANGE_WORLD",
+     ""
+    ],
+    [
+     "rewind_library",
+     "SAVED_HIGHLIGHTS",
+     ""
+    ],
+    [
+     "main_menu",
+     "BACK",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "frostfire_run",
+   "name": "Frostfire Run",
+   "index": "5",
+   "count": "5",
+   "status": "locked",
+   "best": "nil",
+   "trophy": "nil",
+   "laps": "HEADLINER  /  7 LAPS",
+   "texture": "frostfire-run",
+   "focus": "1",
+   "hint": "Unlock Thunderforge first: finish Cathedral Circuit in the top 3.",
+   "buttons": [
+    [
+     "start_race",
+     "LOCKED",
+     ""
+    ],
+    [
+     "change_world",
+     "CHANGE_WORLD",
+     ""
+    ],
+    [
+     "rewind_library",
+     "SAVED_HIGHLIGHTS",
+     ""
+    ],
+    [
+     "main_menu",
+     "BACK",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "iron_chorus",
+   "name": "Iron Chorus",
+   "index": "1",
+   "count": "5",
+   "status": "completed",
+   "best": "1",
+   "trophy": "gold",
+   "laps": "HEADLINER  /  7 LAPS",
+   "texture": "iron-chorus",
+   "focus": "1",
+   "hint": "BEST FINISH 1ST  -  GOLD",
+   "buttons": [
+    [
+     "start_race",
+     "RACE_SETUP",
+     ""
+    ],
+    [
+     "change_world",
+     "CHANGE_WORLD",
+     ""
+    ],
+    [
+     "rewind_library",
+     "SAVED_HIGHLIGHTS",
+     ""
+    ],
+    [
+     "main_menu",
+     "BACK",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "razorline_riot",
+   "name": "Razorline Riot",
+   "index": "2",
+   "count": "5",
+   "status": "completed",
+   "best": "3",
+   "trophy": "bronze",
+   "laps": "HEADLINER  /  7 LAPS",
+   "texture": "razorline-riot",
+   "focus": "1",
+   "hint": "BEST FINISH 3RD  -  BRONZE",
+   "buttons": [
+    [
+     "start_race",
+     "RACE_SETUP",
+     ""
+    ],
+    [
+     "change_world",
+     "CHANGE_WORLD",
+     ""
+    ],
+    [
+     "rewind_library",
+     "SAVED_HIGHLIGHTS",
+     ""
+    ],
+    [
+     "main_menu",
+     "BACK",
+     ""
+    ]
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "W00",
+   "description": "the data behind the screen: five Metal tracks in the catalog order of the brief (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run)",
+   "status": "PASS",
+   "detail": [
+    "Iron Chorus",
+    "Razorline Riot",
+    "Cathedral Circuit",
+    "Thunderforge",
+    "Frostfire Run"
+   ]
+  },
+  {
+   "id": "W01",
+   "description": "QUICK RACE lands on the track stage with five tracks",
+   "status": "PASS",
+   "detail": {
+    "count": "5"
+   }
+  },
+  {
+   "id": "W02",
+   "description": "the screen opens on the campaign's suggested track (3)",
+   "status": "PASS",
+   "detail": {
+    "index": "3"
+   }
+  },
+  {
+   "id": "T03-id",
+   "description": "track 3 shows Cathedral Circuit (cathedral_of_ash)",
+   "status": "PASS",
+   "detail": {
+    "shown": [
+     "cathedral_of_ash",
+     "Cathedral Circuit"
+    ]
+   }
+  },
+  {
+   "id": "T03-state",
+   "description": "track 3 status unlocked, best 5",
+   "status": "PASS",
+   "detail": {
+    "status": "unlocked",
+    "best": "5",
+    "trophy": "nil"
+   }
+  },
+  {
+   "id": "T03-img",
+   "description": "track 3 shows its own preview image (cathedral-of-ash)",
+   "status": "PASS",
+   "detail": {
+    "texture": "cathedral-of-ash"
+   }
+  },
+  {
+   "id": "T03-laps",
+   "description": "track 3 names the saved difficulty with its lap count (HEADLINER  /  7 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "laps": "HEADLINER  /  7 LAPS"
+   }
+  },
+  {
+   "id": "T03-rail",
+   "description": "the strip shows all five tracks with their own pictures (locked ones marked), track 3 selected",
+   "status": "PASS",
+   "detail": {
+    "tiles": [
+     [
+      "iron_chorus",
+      "iron-chorus",
+      "open"
+     ],
+     [
+      "razorline_riot",
+      "razorline-riot",
+      "open"
+     ],
+     [
+      "cathedral_of_ash",
+      "cathedral-of-ash",
+      "open"
+     ],
+     [
+      "machine_reign",
+      "machine-reign",
+      "locked"
+     ],
+     [
+      "frostfire_run",
+      "frostfire-run",
+      "locked"
+     ]
+    ],
+    "selected": "3"
+   }
+  },
+  {
+   "id": "T03-btn",
+   "description": "track 3 offers RACE SETUP",
+   "status": "PASS",
+   "detail": {
+    "buttons": [
+     [
+      "start_race",
+      "RACE_SETUP",
+      ""
+     ],
+     [
+      "change_world",
+      "CHANGE_WORLD",
+      ""
+     ],
+     [
+      "rewind_library",
+      "SAVED_HIGHLIGHTS",
+      ""
+     ],
+     [
+      "main_menu",
+      "BACK",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T03-names",
+   "description": "all five track names are on screen at once, in order (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run)",
+   "status": "PASS",
+   "detail": {
+    "names": [
+     "IRON CHORUS",
+     "RAZORLINE RIOT",
+     "CATHEDRAL CIRCUIT",
+     "THUNDERFORGE",
+     "FROSTFIRE RUN"
+    ]
+   }
+  },
+  {
+   "id": "T04-id",
+   "description": "track 4 shows Thunderforge (machine_reign)",
+   "status": "PASS",
+   "detail": {
+    "shown": [
+     "machine_reign",
+     "Thunderforge"
+    ]
+   }
+  },
+  {
+   "id": "T04-state",
+   "description": "track 4 status locked, best nil",
+   "status": "PASS",
+   "detail": {
+    "status": "locked",
+    "best": "nil",
+    "trophy": "nil"
+   }
+  },
+  {
+   "id": "T04-img",
+   "description": "track 4 shows its own preview image (machine-reign)",
+   "status": "PASS",
+   "detail": {
+    "texture": "machine-reign"
+   }
+  },
+  {
+   "id": "T04-laps",
+   "description": "track 4 names the saved difficulty with its lap count (HEADLINER  /  7 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "laps": "HEADLINER  /  7 LAPS"
+   }
+  },
+  {
+   "id": "T04-hint",
+   "description": "track 4 says what to do to unlock it, never asks for a track that is itself locked",
+   "status": "PASS",
+   "detail": {
+    "shown": "Finish Cathedral Circuit in the top 3 to unlock",
+    "expected": "Finish Cathedral Circuit in the top 3 to unlock"
+   }
+  },
+  {
+   "id": "T04-rail",
+   "description": "the strip shows all five tracks with their own pictures (locked ones marked), track 4 selected",
+   "status": "PASS",
+   "detail": {
+    "tiles": [
+     [
+      "iron_chorus",
+      "iron-chorus",
+      "open"
+     ],
+     [
+      "razorline_riot",
+      "razorline-riot",
+      "open"
+     ],
+     [
+      "cathedral_of_ash",
+      "cathedral-of-ash",
+      "open"
+     ],
+     [
+      "machine_reign",
+      "machine-reign",
+      "locked"
+     ],
+     [
+      "frostfire_run",
+      "frostfire-run",
+      "locked"
+     ]
+    ],
+    "selected": "4"
+   }
+  },
+  {
+   "id": "T04-btn",
+   "description": "track 4 offers LOCKED",
+   "status": "PASS",
+   "detail": {
+    "buttons": [
+     [
+      "start_race",
+      "LOCKED",
+      ""
+     ],
+     [
+      "change_world",
+      "CHANGE_WORLD",
+      ""
+     ],
+     [
+      "rewind_library",
+      "SAVED_HIGHLIGHTS",
+      ""
+     ],
+     [
+      "main_menu",
+      "BACK",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T04-names",
+   "description": "all five track names are on screen at once, in order (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run)",
+   "status": "PASS",
+   "detail": {
+    "names": [
+     "IRON CHORUS",
+     "RAZORLINE RIOT",
+     "CATHEDRAL CIRCUIT",
+     "THUNDERFORGE",
+     "FROSTFIRE RUN"
+    ]
+   }
+  },
+  {
+   "id": "T05-id",
+   "description": "track 5 shows Frostfire Run (frostfire_run)",
+   "status": "PASS",
+   "detail": {
+    "shown": [
+     "frostfire_run",
+     "Frostfire Run"
+    ]
+   }
+  },
+  {
+   "id": "T05-state",
+   "description": "track 5 status locked, best nil",
+   "status": "PASS",
+   "detail": {
+    "status": "locked",
+    "best": "nil",
+    "trophy": "nil"
+   }
+  },
+  {
+   "id": "T05-img",
+   "description": "track 5 shows its own preview image (frostfire-run)",
+   "status": "PASS",
+   "detail": {
+    "texture": "frostfire-run"
+   }
+  },
+  {
+   "id": "T05-laps",
+   "description": "track 5 names the saved difficulty with its lap count (HEADLINER  /  7 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "laps": "HEADLINER  /  7 LAPS"
+   }
+  },
+  {
+   "id": "T05-hint",
+   "description": "track 5 says what to do to unlock it, never asks for a track that is itself locked",
+   "status": "PASS",
+   "detail": {
+    "shown": "Unlock Thunderforge first: finish Cathedral Circuit in the top 3.",
+    "expected": "Unlock Thunderforge first: finish Cathedral Circuit in the top 3."
+   }
+  },
+  {
+   "id": "T05-rail",
+   "description": "the strip shows all five tracks with their own pictures (locked ones marked), track 5 selected",
+   "status": "PASS",
+   "detail": {
+    "tiles": [
+     [
+      "iron_chorus",
+      "iron-chorus",
+      "open"
+     ],
+     [
+      "razorline_riot",
+      "razorline-riot",
+      "open"
+     ],
+     [
+      "cathedral_of_ash",
+      "cathedral-of-ash",
+      "open"
+     ],
+     [
+      "machine_reign",
+      "machine-reign",
+      "locked"
+     ],
+     [
+      "frostfire_run",
+      "frostfire-run",
+      "locked"
+     ]
+    ],
+    "selected": "5"
+   }
+  },
+  {
+   "id": "T05-btn",
+   "description": "track 5 offers LOCKED",
+   "status": "PASS",
+   "detail": {
+    "buttons": [
+     [
+      "start_race",
+      "LOCKED",
+      ""
+     ],
+     [
+      "change_world",
+      "CHANGE_WORLD",
+      ""
+     ],
+     [
+      "rewind_library",
+      "SAVED_HIGHLIGHTS",
+      ""
+     ],
+     [
+      "main_menu",
+      "BACK",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T05-names",
+   "description": "all five track names are on screen at once, in order (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run)",
+   "status": "PASS",
+   "detail": {
+    "names": [
+     "IRON CHORUS",
+     "RAZORLINE RIOT",
+     "CATHEDRAL CIRCUIT",
+     "THUNDERFORGE",
+     "FROSTFIRE RUN"
+    ]
+   }
+  },
+  {
+   "id": "T01-id",
+   "description": "track 1 shows Iron Chorus (iron_chorus)",
+   "status": "PASS",
+   "detail": {
+    "shown": [
+     "iron_chorus",
+     "Iron Chorus"
+    ]
+   }
+  },
+  {
+   "id": "T01-state",
+   "description": "track 1 status completed, best 1",
+   "status": "PASS",
+   "detail": {
+    "status": "completed",
+    "best": "1",
+    "trophy": "gold"
+   }
+  },
+  {
+   "id": "T01-img",
+   "description": "track 1 shows its own preview image (iron-chorus)",
+   "status": "PASS",
+   "detail": {
+    "texture": "iron-chorus"
+   }
+  },
+  {
+   "id": "T01-laps",
+   "description": "track 1 names the saved difficulty with its lap count (HEADLINER  /  7 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "laps": "HEADLINER  /  7 LAPS"
+   }
+  },
+  {
+   "id": "T01-rail",
+   "description": "the strip shows all five tracks with their own pictures (locked ones marked), track 1 selected",
+   "status": "PASS",
+   "detail": {
+    "tiles": [
+     [
+      "iron_chorus",
+      "iron-chorus",
+      "open"
+     ],
+     [
+      "razorline_riot",
+      "razorline-riot",
+      "open"
+     ],
+     [
+      "cathedral_of_ash",
+      "cathedral-of-ash",
+      "open"
+     ],
+     [
+      "machine_reign",
+      "machine-reign",
+      "locked"
+     ],
+     [
+      "frostfire_run",
+      "frostfire-run",
+      "locked"
+     ]
+    ],
+    "selected": "1"
+   }
+  },
+  {
+   "id": "T01-btn",
+   "description": "track 1 offers RACE SETUP",
+   "status": "PASS",
+   "detail": {
+    "buttons": [
+     [
+      "start_race",
+      "RACE_SETUP",
+      ""
+     ],
+     [
+      "change_world",
+      "CHANGE_WORLD",
+      ""
+     ],
+     [
+      "rewind_library",
+      "SAVED_HIGHLIGHTS",
+      ""
+     ],
+     [
+      "main_menu",
+      "BACK",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T01-names",
+   "description": "all five track names are on screen at once, in order (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run)",
+   "status": "PASS",
+   "detail": {
+    "names": [
+     "IRON CHORUS",
+     "RAZORLINE RIOT",
+     "CATHEDRAL CIRCUIT",
+     "THUNDERFORGE",
+     "FROSTFIRE RUN"
+    ]
+   }
+  },
+  {
+   "id": "T02-id",
+   "description": "track 2 shows Razorline Riot (razorline_riot)",
+   "status": "PASS",
+   "detail": {
+    "shown": [
+     "razorline_riot",
+     "Razorline Riot"
+    ]
+   }
+  },
+  {
+   "id": "T02-state",
+   "description": "track 2 status completed, best 3",
+   "status": "PASS",
+   "detail": {
+    "status": "completed",
+    "best": "3",
+    "trophy": "bronze"
+   }
+  },
+  {
+   "id": "T02-img",
+   "description": "track 2 shows its own preview image (razorline-riot)",
+   "status": "PASS",
+   "detail": {
+    "texture": "razorline-riot"
+   }
+  },
+  {
+   "id": "T02-laps",
+   "description": "track 2 names the saved difficulty with its lap count (HEADLINER  /  7 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "laps": "HEADLINER  /  7 LAPS"
+   }
+  },
+  {
+   "id": "T02-rail",
+   "description": "the strip shows all five tracks with their own pictures (locked ones marked), track 2 selected",
+   "status": "PASS",
+   "detail": {
+    "tiles": [
+     [
+      "iron_chorus",
+      "iron-chorus",
+      "open"
+     ],
+     [
+      "razorline_riot",
+      "razorline-riot",
+      "open"
+     ],
+     [
+      "cathedral_of_ash",
+      "cathedral-of-ash",
+      "open"
+     ],
+     [
+      "machine_reign",
+      "machine-reign",
+      "locked"
+     ],
+     [
+      "frostfire_run",
+      "frostfire-run",
+      "locked"
+     ]
+    ],
+    "selected": "2"
+   }
+  },
+  {
+   "id": "T02-btn",
+   "description": "track 2 offers RACE SETUP",
+   "status": "PASS",
+   "detail": {
+    "buttons": [
+     [
+      "start_race",
+      "RACE_SETUP",
+      ""
+     ],
+     [
+      "change_world",
+      "CHANGE_WORLD",
+      ""
+     ],
+     [
+      "rewind_library",
+      "SAVED_HIGHLIGHTS",
+      ""
+     ],
+     [
+      "main_menu",
+      "BACK",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "T02-names",
+   "description": "all five track names are on screen at once, in order (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run)",
+   "status": "PASS",
+   "detail": {
+    "names": [
+     "IRON CHORUS",
+     "RAZORLINE RIOT",
+     "CATHEDRAL CIRCUIT",
+     "THUNDERFORGE",
+     "FROSTFIRE RUN"
+    ]
+   }
+  },
+  {
+   "id": "W03",
+   "description": "every track is reachable from its neighbour with exactly one arrow press",
+   "status": "PASS",
+   "detail": [
+    "cathedral_of_ash",
+    "machine_reign",
+    "frostfire_run",
+    "iron_chorus",
+    "razorline_riot"
+   ]
+  },
+  {
+   "id": "W04",
+   "description": "Right from the last track of the walk leads back to the first one with one press (full circle of five)",
+   "status": "PASS",
+   "detail": {
+    "walk": [
+     "3",
+     "4",
+     "5",
+     "1",
+     "2"
+    ],
+    "back_at": "3"
+   }
+  },
+  {
+   "id": "W05",
+   "description": "Left on the first track wraps to the fifth with one press",
+   "status": "PASS",
+   "detail": {
+    "to": "5"
+   }
+  },
+  {
+   "id": "L04",
+   "description": "Enter on locked track 4 stays on TRACK_SELECT and says why",
+   "status": "PASS",
+   "detail": {
+    "states": [],
+    "locked_line": true
+   }
+  },
+  {
+   "id": "L03",
+   "description": "Enter on open track 3 opens race setup",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "DIFFICULTY"
+    ]
+   }
+  },
+  {
+   "id": "B03",
+   "description": "Esc in race setup returns to TRACK_SELECT on the same track (3)",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "TRACK_SELECT"
+    ],
+    "track": "3"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Left"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

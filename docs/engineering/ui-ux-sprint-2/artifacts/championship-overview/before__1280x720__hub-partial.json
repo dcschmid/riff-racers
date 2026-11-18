@@ -1,0 +1,252 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "hub-partial",
+ "main_actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #3 33 PTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "next",
+    "label": "UP NEXT",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": false
+ },
+ "commands": [
+  "champ_resume:metal",
+  "champ_table",
+  "champ_start",
+  "champ_back"
+ ],
+ "focus": 1,
+ "series_spec": "partial:2",
+ "oracle": {
+  "place": 3,
+  "points": 33,
+  "leader": "TEX RIVERS",
+  "leader_points": 41
+ },
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 2 done, then the next race, then later ones",
+   "status": "PASS",
+   "detail": [
+    "done",
+    "done",
+    "next",
+    "later",
+    "later"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "FAIL",
+   "detail": {
+    "seen": [
+     "2ND / +20 PTS",
+     "4TH / +13 PTS",
+     "UP NEXT",
+     "IN SEQUENCE",
+     "IN SEQUENCE"
+    ],
+    "want": [
+     "2ND / +20 PTS",
+     "4TH / +13 PTS",
+     "NEXT RACE",
+     "LATER",
+     "LATER"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "FAIL",
+   "detail": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "S01",
+   "description": "a card shows the series standing",
+   "status": "FAIL",
+   "detail": "none"
+  },
+  {
+   "id": "S02",
+   "description": "the place is the one the championship table gives (3RD)",
+   "status": "FAIL",
+   "detail": ""
+  },
+  {
+   "id": "S03",
+   "description": "the points are the player's own sum (33)",
+   "status": "FAIL",
+   "detail": ""
+  },
+  {
+   "id": "S04",
+   "description": "the card says how far the series is",
+   "status": "FAIL",
+   "detail": ""
+  },
+  {
+   "id": "S05",
+   "description": "leader and gap (or the lead, or the champion) are named",
+   "status": "FAIL",
+   "detail": {
+    "seen": "",
+    "want": "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+   }
+  },
+  {
+   "id": "S06",
+   "description": "the small meta line carries no second copy of the series number",
+   "status": "FAIL",
+   "detail": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #3 33 PTS"
+  },
+  {
+   "id": "A01",
+   "description": "CONTINUE CHAMPIONSHIP is the primary action and holds the focus",
+   "status": "PASS",
+   "detail": {
+    "primary": "CONTINUE CHAMPIONSHIP",
+    "focused": "champ_resume:metal"
+   }
+  },
+  {
+   "id": "A02",
+   "description": "the primary line names the next race and its track",
+   "status": "PASS",
+   "detail": "RACE 3 OF 5 / CATHEDRAL CIRCUIT"
+  },
+  {
+   "id": "A03",
+   "description": "standings and a confirmed new series stay one step away",
+   "status": "PASS",
+   "detail": [
+    "STANDINGS",
+    "NEW CHAMPIONSHIP",
+    "BACK"
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

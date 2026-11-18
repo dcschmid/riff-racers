@@ -5,6 +5,8 @@
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local motion=require "game.ui.common.motion"
+local calm=require "game.ui.common.calm"
+local layout=require "game.ui.hud.layout"
 local M={}
 local BASE=2.0
 local NUM_X,NUM_Y=6,-50
@@ -15,7 +17,7 @@ function M.build(scene,g)
     local w={last={}}
     w.num=ui.text(scene,g,NUM_X,NUM_Y,{font="display",scale=BASE,shadow=true,depth=3})
     w.suffix=ui.text(scene,g,70,-26,{font="display",scale=.62,shadow=true,depth=2})
-    w.total=ui.text(scene,g,70,-68,{scale=20/22})
+    w.total=ui.text(scene,g,70,-68,{scale=layout.scale("value")})
     w.stripes={
         ui.shape(scene,g,"bar",2,-100,100,10),
         ui.shape(scene,g,"bar",108,-100,44,10),
@@ -26,7 +28,7 @@ function M.build(scene,g)
     w.lap_tag=ui.shape(scene,g,"tag",0,LAP_Y,54,26)
     w.lap_label=ui.text(scene,g,27,LAP_Y,{scale=18/22,pivot=gui.PIVOT_CENTER})
     w.lap_value=ui.text(scene,g,LAP_X,LAP_Y,{font="display",scale=.8,shadow=true,depth=1})
-    w.lap_of=ui.text(scene,g,LAP_X+34,LAP_Y,{scale=20/22})
+    w.lap_of=ui.text(scene,g,LAP_X+34,LAP_Y,{scale=layout.scale("value")})
     ui.put(w.lap_label,tokens.copy.lap)
     ui.tint(w.lap_label,tokens.ink);ui.tint(w.total,tokens.muted);ui.tint(w.lap_of,tokens.muted)
     ui.tint(w.suffix,tokens.white)
@@ -48,8 +50,9 @@ function M.apply(w,v,t)
     if p.pulse>0 then ui.tint(w.num,ui.mix(tmp,rest,p.gain and tokens.cyan or tokens.warn,p.pulse*.85)) else ui.tint(w.num,rest) end
     ui.extrude(w.num,accent);ui.extrude(w.suffix,accent);ui.extrude(w.lap_value,accent)
     ui.tint(w.stripes[1],accent);ui.tint(w.stripes[2],accent,.6);ui.tint(w.stripes[3],accent,.32)
+    local still=calm()      -- REDUCED STAGE FLASHES / MOTION: the ticks beside the place hold one height
     for i,bar in ipairs(w.eq) do
-        ui.size(bar,3,4+10*motion.pulse(t,.7+i*.19,i*1.37))
+        ui.size(bar,3,4+10*(still and .5 or motion.pulse(t,.7+i*.19,i*1.37)))
         ui.tint(bar,accent,.7)
     end
     -- Lap row: "LAP 2 / 3", or FINAL in warn on the last lap.

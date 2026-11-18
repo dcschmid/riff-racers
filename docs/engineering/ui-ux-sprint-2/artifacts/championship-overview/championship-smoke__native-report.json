@@ -1,0 +1,505 @@
+{
+  "starts": [
+    {
+      "index": "1",
+      "track": "iron_chorus",
+      "grid": "12",
+      "laps": "3",
+      "difficulty": "warm_up"
+    },
+    {
+      "index": "2",
+      "track": "razorline_riot",
+      "grid": "12",
+      "laps": "3",
+      "difficulty": "warm_up"
+    },
+    {
+      "index": "3",
+      "track": "cathedral_of_ash",
+      "grid": "12",
+      "laps": "3",
+      "difficulty": "warm_up"
+    },
+    {
+      "index": "4",
+      "track": "machine_reign",
+      "grid": "12",
+      "laps": "3",
+      "difficulty": "warm_up"
+    },
+    {
+      "index": "5",
+      "track": "frostfire_run",
+      "grid": "12",
+      "laps": "3",
+      "difficulty": "warm_up"
+    }
+  ],
+  "results": [
+    {
+      "index": 1,
+      "rows": [
+        {
+          "position": 1,
+          "driver_id": "leo_cruz",
+          "total_time": 231.47775507679,
+          "points": 25,
+          "status": "finished"
+        },
+        {
+          "position": 2,
+          "driver_id": "rhythm_kaur",
+          "total_time": 231.67469857297,
+          "points": 20,
+          "status": "finished"
+        },
+        {
+          "position": 3,
+          "driver_id": "valen_koa",
+          "total_time": 231.99535168246,
+          "points": 16,
+          "status": "finished"
+        },
+        {
+          "position": 4,
+          "driver_id": "zoe_volt",
+          "total_time": 232.77974609625,
+          "points": 13,
+          "status": "finished"
+        },
+        {
+          "position": 5,
+          "driver_id": "kira_pulse",
+          "total_time": 233.6599142889,
+          "points": 11,
+          "status": "finished"
+        },
+        {
+          "position": 6,
+          "driver_id": "imani_reed",
+          "total_time": 234.13797944123,
+          "points": 9,
+          "status": "finished"
+        },
+        {
+          "position": 7,
+          "driver_id": "nia_solara",
+          "total_time": 234.61798804885,
+          "points": 7,
+          "status": "finished"
+        },
+        {
+          "position": 8,
+          "driver_id": "tex_rivers",
+          "total_time": 235.43008028655,
+          "points": 5,
+          "status": "finished"
+        },
+        {
+          "position": 9,
+          "driver_id": "luca_moretti",
+          "total_time": 235.72761733397,
+          "points": 4,
+          "status": "finished"
+        },
+        {
+          "position": 10,
+          "driver_id": "sage_chen",
+          "total_time": 236.54150051372,
+          "points": 3,
+          "status": "finished"
+        },
+        {
+          "position": 11,
+          "driver_id": "jax_monroe",
+          "total_time": 237.69013602036,
+          "points": 2,
+          "status": "finished"
+        },
+        {
+          "position": 12,
+          "driver_id": "mika_blaze",
+          "total_time": 240.01183273884,
+          "points": 1,
+          "status": "finished"
+        }
+      ],
+      "track": "iron_chorus"
+    },
+    {
+      "index": 2,
+      "rows": [
+        {
+          "position": 1,
+          "driver_id": "rhythm_kaur",
+          "total_time": 236.12016637203,
+          "points": 25,
+          "status": "finished"
+        },
+        {
+          "position": 2,
+          "driver_id": "nia_solara",
+          "total_time": 236.73416646802,
+          "points": 20,
+          "status": "finished"
+        },
+        {
+          "position": 3,
+          "driver_id": "mika_blaze",
+          "total_time": 238.12869064885,
+          "points": 16,
+          "status": "finished"
+        },
+        {
+          "position": 4,
+          "driver_id": "imani_reed",
+          "total_time": 239.5173272291,
+          "points": 13,
+          "status": "finished"
+        },
+        {
+          "position": 5,
+          "driver_id": "valen_koa",
+          "total_time": 240.4337145805,
+          "points": 11,
+          "status": "finished"
+        },
+        {
+          "position": 6,
+          "driver_id": "luca_moretti",
+          "total_time": 241.22633278484,
+          "points": 9,
+          "status": "finished"
+        },
+        {
+          "position": 7,
+          "driver_id": "kira_pulse",
+          "total_time": 241.33379794217,
+          "points": 7,
+          "status": "finished"
+        },
+        {
+          "position": 8,
+          "driver_id": "leo_cruz",
+          "total_time": 242.03334310875,
+          "points": 5,
+          "status": "finished"
+        },
+        {
+          "position": 9,
+          "driver_id": "zoe_volt",
+          "total_time": 242.64327736414,
+          "points": 4,
+          "status": "finished"
+        },
+        {
+          "position": 10,
+          "driver_id": "sage_chen",
+          "total_time": 243.08923611751,
+          "points": 3,
+          "status": "finished"
+        },
+        {
+          "position": 11,
+          "driver_id": "tex_rivers",
+          "total_time": 243.47454758607,
+          "points": 2,
+          "status": "finished"
+        },
+        {
+          "position": 12,
+          "driver_id": "jax_monroe",
+          "total_time": 243.64025027502,
+          "points": 1,
+          "status": "finished"
+        }
+      ],
+      "track": "razorline_riot"
+    },
+    {
+      "index": 3,
+      "rows": [
+        {
+          "status": "finished",
+          "position": 1,
+          "driver_id": "kira_pulse",
+          "points": 25,
+          "total_time": 296.43230132827
+        },
+        {
+          "status": "finished",
+          "position": 2,
+          "driver_id": "leo_cruz",
+          "points": 20,
+          "total_time": 297.88231356071
+        },
+        {
+          "status": "finished",
+          "position": 3,
+          "driver_id": "mika_blaze",
+          "points": 16,
+          "total_time": 298.25260656434
+        },
+        {
+          "status": "finished",
+          "position": 4,
+          "driver_id": "imani_reed",
+          "points": 13,
+          "total_time": 298.92406919298
+        },
+        {
+          "status": "finished",
+          "position": 5,
+          "driver_id": "jax_monroe",
+          "points": 11,
+          "total_time": 299.49198596862
+        },
+        {
+          "status": "finished",
+          "position": 6,
+          "driver_id": "luca_moretti",
+          "points": 9,
+          "total_time": 301.30985303746
+        },
+        {
+          "status": "finished",
+          "position": 7,
+          "driver_id": "sage_chen",
+          "points": 7,
+          "total_time": 302.26994615374
+        },
+        {
+          "status": "finished",
+          "position": 8,
+          "driver_id": "zoe_volt",
+          "points": 5,
+          "total_time": 302.96288494291
+        },
+        {
+          "status": "finished",
+          "position": 9,
+          "driver_id": "nia_solara",
+          "points": 4,
+          "total_time": 303.19276365867
+        },
+        {
+          "status": "finished",
+          "position": 10,
+          "driver_id": "tex_rivers",
+          "points": 3,
+          "total_time": 303.59724033351
+        },
+        {
+          "status": "finished",
+          "position": 11,
+          "driver_id": "valen_koa",
+          "points": 2,
+          "total_time": 306.44827723711
+        },
+        {
+          "status": "finished",
+          "position": 12,
+          "driver_id": "rhythm_kaur",
+          "points": 1,
+          "total_time": 306.89922611231
+        }
+      ],
+      "track": "cathedral_of_ash"
+    },
+    {
+      "index": 4,
+      "rows": [
+        {
+          "status": "finished",
+          "position": 1,
+          "driver_id": "luca_moretti",
+          "points": 25,
+          "total_time": 295.66371014349
+        },
+        {
+          "status": "finished",
+          "position": 2,
+          "driver_id": "sage_chen",
+          "points": 20,
+          "total_time": 296.38069040352
+        },
+        {
+          "status": "finished",
+          "position": 3,
+          "driver_id": "kira_pulse",
+          "points": 16,
+          "total_time": 297.97468955058
+        },
+        {
+          "status": "finished",
+          "position": 4,
+          "driver_id": "imani_reed",
+          "points": 13,
+          "total_time": 298.29622530024
+        },
+        {
+          "status": "finished",
+          "position": 5,
+          "driver_id": "leo_cruz",
+          "points": 11,
+          "total_time": 298.8166535224
+        },
+        {
+          "status": "finished",
+          "position": 6,
+          "driver_id": "zoe_volt",
+          "points": 9,
+          "total_time": 299.05738411519
+        },
+        {
+          "status": "finished",
+          "position": 7,
+          "driver_id": "nia_solara",
+          "points": 7,
+          "total_time": 299.16539235798
+        },
+        {
+          "status": "finished",
+          "position": 8,
+          "driver_id": "mika_blaze",
+          "points": 5,
+          "total_time": 299.26135110091
+        },
+        {
+          "status": "finished",
+          "position": 9,
+          "driver_id": "jax_monroe",
+          "points": 4,
+          "total_time": 299.39933938949
+        },
+        {
+          "status": "finished",
+          "position": 10,
+          "driver_id": "valen_koa",
+          "points": 3,
+          "total_time": 300.24968821909
+        },
+        {
+          "status": "finished",
+          "position": 11,
+          "driver_id": "tex_rivers",
+          "points": 2,
+          "total_time": 300.50343818771
+        },
+        {
+          "status": "finished",
+          "position": 12,
+          "driver_id": "rhythm_kaur",
+          "points": 1,
+          "total_time": 301.03002449894
+        }
+      ],
+      "track": "machine_reign"
+    },
+    {
+      "index": 5,
+      "rows": [
+        {
+          "status": "finished",
+          "position": 1,
+          "driver_id": "luca_moretti",
+          "points": 25,
+          "total_time": 292.91588764498
+        },
+        {
+          "status": "finished",
+          "position": 2,
+          "driver_id": "leo_cruz",
+          "points": 20,
+          "total_time": 294.19248173571
+        },
+        {
+          "status": "finished",
+          "position": 3,
+          "driver_id": "mika_blaze",
+          "points": 16,
+          "total_time": 294.40394856406
+        },
+        {
+          "status": "finished",
+          "position": 4,
+          "driver_id": "rhythm_kaur",
+          "points": 13,
+          "total_time": 295.54145876633
+        },
+        {
+          "status": "finished",
+          "position": 5,
+          "driver_id": "kira_pulse",
+          "points": 11,
+          "total_time": 295.61493187677
+        },
+        {
+          "status": "finished",
+          "position": 6,
+          "driver_id": "nia_solara",
+          "points": 9,
+          "total_time": 297.19203731053
+        },
+        {
+          "status": "finished",
+          "position": 7,
+          "driver_id": "sage_chen",
+          "points": 7,
+          "total_time": 298.25256639732
+        },
+        {
+          "status": "finished",
+          "position": 8,
+          "driver_id": "valen_koa",
+          "points": 5,
+          "total_time": 298.81458926293
+        },
+        {
+          "status": "finished",
+          "position": 9,
+          "driver_id": "zoe_volt",
+          "points": 4,
+          "total_time": 302.04006479807
+        },
+        {
+          "status": "finished",
+          "position": 10,
+          "driver_id": "jax_monroe",
+          "points": 3,
+          "total_time": 302.81592422509
+        },
+        {
+          "status": "finished",
+          "position": 11,
+          "driver_id": "imani_reed",
+          "points": 2,
+          "total_time": 303.12863440508
+        },
+        {
+          "status": "finished",
+          "position": 12,
+          "driver_id": "tex_rivers",
+          "points": 1,
+          "total_time": 303.47557230517
+        }
+      ],
+      "track": "frostfire_run"
+    }
+  ],
+  "restart_after_race": 2,
+  "save_path": "/home/danielschmid/.local/share/riff_racers/championship-probe-957431",
+  "summary": {
+    "podiums": 0,
+    "attempts": 1,
+    "race_wins": 0,
+    "points": 50,
+    "best_finish": 6,
+    "completed": 1,
+    "worlds_won": 0,
+    "titles": 0,
+    "races": 5
+  },
+  "completion_reload": true
+}

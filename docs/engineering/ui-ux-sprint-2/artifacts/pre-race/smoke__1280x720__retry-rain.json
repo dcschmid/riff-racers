@@ -1,0 +1,46 @@
+{
+ "result": {
+  "tag": "smoke",
+  "size": "1280x720",
+  "case": "retry-rain",
+  "first_run": {
+   "default": "wet",
+   "changed": "dry"
+  },
+  "second_run": {
+   "selection_on_grid": "wet",
+   "go": [
+    {
+     "compound": "wet",
+     "grid": "wet",
+     "pick": "wet"
+    }
+   ]
+  },
+  "retry_keeps_pick": false,
+  "retry_resets_to_recommendation": true
+ },
+ "checks": [
+  {
+   "id": "R01",
+   "description": "the new grid shows a selection and the kart starts on exactly that compound",
+   "status": "PASS",
+   "detail": {
+    "again": "wet",
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

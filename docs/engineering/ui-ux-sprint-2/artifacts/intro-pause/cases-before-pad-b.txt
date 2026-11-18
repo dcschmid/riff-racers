@@ -1,0 +1,7 @@
+CASE C1-pause-in-countdown-back [pad 1280x720] PASS {"note": "pad: B is not a pause key in the race (Start is, C2)"}
+CASE C4-confirm-ignored-in-countdown [pad 1280x720] PASS {"countdown": 1, "pause": 0, "racing": 1, "states": "RACE"}
+CASE C6-pad-reconnect-in-countdown [pad 1280x720] PASS {"countdown": 1, "end": "RACE", "live": true, "pause": 1, "presses": 2, "racing": 1, "reconnect_screen": true, "returned": true, "states": "RACE>PAUSE>RECONNECT>RACE"}
+CASE P1-pause-start-resume-primary [pad 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.24, "opened": true, "resume_s": 0.23, "states": "PAUSE>RACE"}
+CASE P2c-pause-click-resume [pad 1280x720] PASS {"note": "pad: the pause belongs to the controller that opened it, a pointer cannot act in it (input_router pause owner)"}
+ENGINE ERRORS 0 0
+INTRO PAUSE PASS [pad 1280x720]: 5 cases

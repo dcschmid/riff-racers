@@ -35,7 +35,8 @@ The script never creates or pushes tags. Remote CI/publication configuration is
 future explicit work, not an implicit upload in this foundation.
 
 Use ephemeral workers and adequate disk/time for all platform engines, packaged
-runtime sources and full track validation. Defold remote engine compilation and
+runtime sources and full track validation (`docs/validation.md`: the release builder runs the full gate once per
+source tree and reuses the pass for the other platforms; `--revalidate` forces a run). Defold remote engine compilation and
 the initial verified runtime downloads need network access. ZIP metadata uses the
 Git commit epoch, or an explicit `SOURCE_DATE_EPOCH`.
 

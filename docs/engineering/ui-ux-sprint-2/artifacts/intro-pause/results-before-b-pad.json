@@ -1,0 +1,63 @@
+[
+  {
+    "case": "C1-pause-in-countdown-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "note": "pad: B is not a pause key in the race (Start is, C2)"
+    }
+  },
+  {
+    "case": "C4-confirm-ignored-in-countdown",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE"
+    }
+  },
+  {
+    "case": "C6-pad-reconnect-in-countdown",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "reconnect_screen": true,
+      "countdown": 1,
+      "racing": 1,
+      "pause": 1,
+      "states": "RACE>PAUSE>RECONNECT>RACE",
+      "returned": true,
+      "live": true,
+      "end": "RACE",
+      "presses": 2
+    }
+  },
+  {
+    "case": "P1-pause-start-resume-primary",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "open_s": 0.24,
+      "first_focus": "1",
+      "resume_s": 0.23,
+      "inputs": 1,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P2c-pause-click-resume",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "note": "pad: the pause belongs to the controller that opened it, a pointer cannot act in it (input_router pause owner)"
+    }
+  }
+]

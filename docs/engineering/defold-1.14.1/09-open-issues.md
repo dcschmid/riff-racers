@@ -8,7 +8,7 @@ Stand: 2026-11-11. Bereits vorhandene Fehler sind **[vorbestehend]**, Messgrenze
 |---|---|---|
 | F1 | `[particle_fx] max_emitter_count = 64` explizit setzen (`game.project`) | `[particle_fx]` um die Zeile `max_emitter_count = 64` ergänzen. Das Emitter-Budget des Spiels (52 + 12 = 64) hängt heute am Engine-Default und ist zu 100 % ausgelastet; Verhalten unverändert, die Kopplung wird sichtbar (`08`) |
 | F2 | `create_go_bones: false` für die Renn-Fahrer-Modelle | spart 553 Bone-Game-Objects je Rennwelt (≈ 25–27 %) und deren Transform-Arbeit; ändert generierte Model-Dateien, braucht Skin-/Optik-Sichtvergleich — **kein** `game.project`-Eingriff, aber eine Asset-Änderung |
-| F3 | HUD auf Vektor-Fonts umstellen | optional; schärfer, Build-Daten 447 → 114 KB, aber kein Auto-Rückfall auf SDF, `RGBA16F`/`R32UI` nötig, Knoten-„Font Size" je Szene (`03`, D4). Nicht empfohlen ohne eigenen Auftrag |
+| F3 | HUD auf Vektor-Fonts umstellen | optional; schärfer, Build-Daten 114 → 447 KB (Vector mit Outline-Daten; ursprünglich vertauscht berichtet, korrigiert in Paket 18), aber kein Auto-Rückfall auf SDF, `RGBA16F`/`R32UI` nötig, Knoten-„Font Size" je Szene (`03`, D4). Nicht empfohlen ohne eigenen Auftrag |
 | F4 | Texture Profile für die 170 MiB `.texturec` (Himmels-Cubemaps, UI-Atlanten) | würde über `[graphics] texture_profiles` in `game.project` laufen; Sichtprüfung nötig (`03`, D2). Nicht Teil der Migration |
 
 Keine Freigabe nötig für: Limits (kein Diff, `08`), Shader-/Plattformkonfiguration (unverändert), App-Manifest (unverändert).

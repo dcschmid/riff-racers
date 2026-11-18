@@ -1,0 +1,30 @@
+{
+ "tag": "after",
+ "size": "1920x1080",
+ "case": "savefail",
+ "actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "first_row_confirm": {
+  "command": "champ_resume:metal",
+  "new_states": [],
+  "stayed_on_menu": true
+ },
+ "input_after_refusal": {
+  "focus_before": 1,
+  "focus_after_down": 2,
+  "moved": true
+ },
+ "notice": [
+  "Saving unavailable. Retry before continuing."
+ ],
+ "engine_errors": []
+}

@@ -9,11 +9,16 @@ function M.ordinal(n)
     return n..((teen and "TH") or (last==1 and "ST") or (last==2 and "ND") or (last==3 and "RD") or "TH")
 end
 local function title(name) return (name or ""):upper() end
-local function row_text(row,threshold)
+-- first_locked: the first locked row of the world (nil when none), goal: the track in front of it. A track behind that one cannot be unlocked by finishing its own
+-- predecessor (that one is locked too), so its hint names the first step the player can take now (UI sprint 2, package 06).
+local function row_text(row,threshold,first_locked,goal)
     local next_name=row.next and row.next.name
     if row.status=="locked" then
         row.label="LOCKED"
-        row.detail=row.previous and ("Finish "..row.previous.name.." in the top "..threshold.." to unlock") or "Not available yet"
+        if not row.previous then row.detail="Not available yet"
+        elseif first_locked and first_locked.index<row.index and goal then
+            row.detail="Unlock "..first_locked.track.name.." first: finish "..goal.name.." in the top "..threshold.."."
+        else row.detail="Finish "..row.previous.name.." in the top "..threshold.." to unlock" end
     elseif row.status=="completed" then
         row.label="COMPLETED"
         row.detail="BEST FINISH "..M.ordinal(row.best).."  -  "..title(row.trophy)
@@ -21,7 +26,8 @@ local function row_text(row,threshold)
     else
         row.label="UNLOCKED"
         row.detail=row.best and ("BEST FINISH "..M.ordinal(row.best)) or "NOT RACED YET"
-        row.next_step=next_name and ("Top "..threshold.." earns a trophy and unlocks "..next_name..".") or ("Top "..threshold.." earns a trophy.")
+        -- one line of 311 units: "Top 3 earns a trophy and unlocks Cathedral of Ash." was 410 and ended in "..." (layout audit, docs 02 C8); the trophy is the icon beside it
+        row.next_step=next_name and ("Top "..threshold.." unlocks "..next_name..".") or ("Top "..threshold.." earns a trophy.")
     end
 end
 -- state: {world_index,track_index}; catalog: content/catalog.lua; profile: the canonical profile.
@@ -30,15 +36,16 @@ function M.build(state,profile,catalog,unlock_all)
     local tracks=catalog.for_world(world.id)
     local ids={};for i,t in ipairs(tracks) do ids[i]=t.id end
     local threshold=campaign.config.unlock_position
-    local rows={}
+    local rows,first_locked={}
     for i,t in ipairs(tracks) do
         local best,trophy=campaign.best(profile,t.id)
         local status=campaign.status(profile,ids,i)
         if unlock_all and status=="locked" then status="unlocked" end
         rows[i]={index=i,track=t,status=status,locked=status=="locked",best=best,trophy=trophy,
             previous=tracks[i-1],next=tracks[i+1]}
-        row_text(rows[i],threshold)
+        if rows[i].locked and not first_locked then first_locked=rows[i] end
     end
+    for _,row in ipairs(rows) do row_text(row,threshold,first_locked,first_locked and first_locked.previous) end
     local summary=campaign.summary(profile,ids,world.id)
     if unlock_all then summary.unlocked=summary.total end
     local index=math.max(1,math.min(state.track_index or 1,#tracks))

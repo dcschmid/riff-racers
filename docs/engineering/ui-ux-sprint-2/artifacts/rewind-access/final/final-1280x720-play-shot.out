@@ -1,0 +1,8 @@
+CHECK PASS  P-00 offer reached [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+RESULT nodes=null
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "8", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "7", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+RESULT states=[]
+RESULT trace=null
+RESULT nexts=[]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final 1280x720 play-shot: 2 checks, 0 failed

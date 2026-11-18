@@ -1,0 +1,307 @@
+{
+  "after": {
+    "fan_rpm": [
+      2614,
+      2656,
+      2614
+    ],
+    "governor": "powersave",
+    "loadavg": [
+      "3.32",
+      "2.27",
+      "1.61"
+    ],
+    "max_khz": "2000000",
+    "tctl_c": 69.8
+  },
+  "before": {
+    "fan_rpm": [
+      2415,
+      2397,
+      2415
+    ],
+    "governor": "powersave",
+    "loadavg": [
+      "4.31",
+      "2.01",
+      "1.38"
+    ],
+    "max_khz": "2000000",
+    "tctl_c": 59.9
+  },
+  "boot_to_intro_s": 0.72,
+  "configs": [
+    "racing.preferences=dev-ui-baseline-menu-B-1920x1080-r1-2049602",
+    "racing.menu_probe=1",
+    "engine.max_time_step=0.05",
+    "racing.devtools=1",
+    "racing.devtools_perf=1"
+  ],
+  "errors_in_log": {
+    "ERROR:RESOURCE": 0,
+    "ERROR:SCRIPT": 0,
+    "WARNING": 1
+  },
+  "host": {
+    "engine_version": "1.14.1",
+    "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "graphics_backend": "vulkan"
+  },
+  "hud_nodes_at_race_start": 564,
+  "latency_ms": {
+    "difficulty_to_track_select": {
+      "max_ms": 219.5,
+      "median_ms": 212.0,
+      "min_ms": 205.9,
+      "n": 5,
+      "p90_ms": 219.5
+    },
+    "focus_move_main_menu": {
+      "max_ms": 12.9,
+      "median_ms": 12.6,
+      "min_ms": 6.3,
+      "n": 14,
+      "p90_ms": 12.9
+    },
+    "intro_skip": {
+      "max_ms": 8.6,
+      "median_ms": 8.6,
+      "min_ms": 8.6,
+      "n": 1,
+      "p90_ms": 8.6
+    },
+    "main_menu_to_settings": {
+      "max_ms": 237.1,
+      "median_ms": 235.7,
+      "min_ms": 234.1,
+      "n": 5,
+      "p90_ms": 237.1
+    },
+    "main_menu_to_track_select": {
+      "max_ms": 738.7,
+      "median_ms": 242.7,
+      "min_ms": 240.2,
+      "n": 5,
+      "p90_ms": 738.7
+    },
+    "pause_to_race": {
+      "max_ms": 152.6,
+      "median_ms": 152.6,
+      "min_ms": 152.6,
+      "n": 1,
+      "p90_ms": 152.6
+    },
+    "race_to_pause": {
+      "max_ms": 18.8,
+      "median_ms": 18.8,
+      "min_ms": 18.8,
+      "n": 1,
+      "p90_ms": 18.8
+    },
+    "settings_to_main_menu": {
+      "max_ms": 208.1,
+      "median_ms": 206.3,
+      "min_ms": 204.9,
+      "n": 5,
+      "p90_ms": 208.1
+    },
+    "title_to_main_menu": {
+      "max_ms": 287.2,
+      "median_ms": 287.2,
+      "min_ms": 287.2,
+      "n": 1,
+      "p90_ms": 287.2
+    },
+    "track_select_to_difficulty": {
+      "max_ms": 212.2,
+      "median_ms": 210.3,
+      "min_ms": 201.2,
+      "n": 5,
+      "p90_ms": 212.2
+    },
+    "track_select_to_main_menu": {
+      "max_ms": 208.4,
+      "median_ms": 205.5,
+      "min_ms": 205.2,
+      "n": 5,
+      "p90_ms": 208.4
+    }
+  },
+  "main_menu_actions": [
+    "play",
+    "championship",
+    "career",
+    "coop_lobby",
+    "settings",
+    "credits",
+    "quit"
+  ],
+  "mode": "menu",
+  "notes": [],
+  "race_start": {
+    "confirm_to_RACE_INTRO_s": 2.792,
+    "confirm_to_RACE_LOADING_ms": 208.2,
+    "confirm_to_racing_s": 16.602,
+    "intro_skip_to_racing_s": 13.009,
+    "note": "RACE_LOADING -> RACE_INTRO is the race collection load (proxy load + world build)"
+  },
+  "scenes": [
+    {
+      "cpu_cores_main_thread": 0.0,
+      "cpu_cores_total": 0.0,
+      "dwell_s": 0.0,
+      "frames": {
+        "note": "NOT MEASURED (no RR_PERF windows)",
+        "windows": 0
+      },
+      "gpu_gfx_busy_pct": 0.0,
+      "rss_mib": 150.8,
+      "scene": "INTRO (first 6 s)"
+    },
+    {
+      "cpu_cores_main_thread": 0.376,
+      "cpu_cores_total": 0.411,
+      "dwell_s": 22.0,
+      "frames": {
+        "avg_fps": 164.97,
+        "frames": 3301,
+        "max_frame_ms": 16.38,
+        "median_frametime_ms": 6.04,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 6.64,
+        "p99_ms_median_of_windows": 7.29,
+        "windows": 4,
+        "worst_window_p99_ms": 7.4
+      },
+      "gpu_gfx_busy_pct": 14.9,
+      "rss_mib": 158.7,
+      "scene": "TITLE (3D showcase behind the logo)"
+    },
+    {
+      "cpu_cores_main_thread": 0.305,
+      "cpu_cores_total": 0.333,
+      "dwell_s": 22.0,
+      "frames": {
+        "avg_fps": 164.97,
+        "frames": 3301,
+        "max_frame_ms": 10.52,
+        "median_frametime_ms": 6.05,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 6.44,
+        "p99_ms_median_of_windows": 6.78,
+        "windows": 4,
+        "worst_window_p99_ms": 7.16
+      },
+      "gpu_gfx_busy_pct": 17.6,
+      "rss_mib": 159.5,
+      "scene": "MAIN_MENU"
+    },
+    {
+      "cpu_cores_main_thread": 0.353,
+      "cpu_cores_total": 0.383,
+      "dwell_s": 22.0,
+      "frames": {
+        "avg_fps": 164.94,
+        "frames": 3302,
+        "max_frame_ms": 11.42,
+        "median_frametime_ms": 6.05,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 6.51,
+        "p99_ms_median_of_windows": 6.79,
+        "windows": 4,
+        "worst_window_p99_ms": 6.84
+      },
+      "gpu_gfx_busy_pct": 22.5,
+      "rss_mib": 170.4,
+      "scene": "TRACK_SELECT (stage track)"
+    },
+    {
+      "cpu_cores_main_thread": 0.427,
+      "cpu_cores_total": 0.463,
+      "dwell_s": 22.0,
+      "frames": {
+        "avg_fps": 165.07,
+        "frames": 2476,
+        "max_frame_ms": 12.44,
+        "median_frametime_ms": 6.05,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 6.6,
+        "p99_ms_median_of_windows": 7.16,
+        "windows": 3,
+        "worst_window_p99_ms": 7.76
+      },
+      "gpu_gfx_busy_pct": 17.4,
+      "rss_mib": 170.0,
+      "scene": "DIFFICULTY"
+    },
+    {
+      "cpu_cores_main_thread": 0.609,
+      "cpu_cores_total": 0.646,
+      "dwell_s": 22.0,
+      "frames": {
+        "avg_fps": 164.87,
+        "frames": 2478,
+        "max_frame_ms": 12.44,
+        "median_frametime_ms": 6.04,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 6.53,
+        "p99_ms_median_of_windows": 7.25,
+        "windows": 3,
+        "worst_window_p99_ms": 7.35
+      },
+      "gpu_gfx_busy_pct": 16.9,
+      "rss_mib": 173.2,
+      "scene": "SETTINGS"
+    },
+    {
+      "cpu_cores_main_thread": 0.964,
+      "cpu_cores_total": 1.014,
+      "dwell_s": 22.1,
+      "frames": {
+        "avg_fps": 79.41,
+        "frames": 1192,
+        "max_frame_ms": 34.09,
+        "median_frametime_ms": 12.58,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 18.33,
+        "p99_ms_median_of_windows": 23.24,
+        "windows": 3,
+        "worst_window_p99_ms": 28.46
+      },
+      "gpu_gfx_busy_pct": 51.0,
+      "rss_mib": 451.8,
+      "scene": "RACE (HUD, player kart idle on the grid, 12 racers)"
+    },
+    {
+      "cpu_cores_main_thread": 0.832,
+      "cpu_cores_total": 0.862,
+      "dwell_s": 22.0,
+      "frames": {
+        "avg_fps": 105.84,
+        "frames": 2119,
+        "max_frame_ms": 21.98,
+        "median_frametime_ms": 8.93,
+        "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+        "p95_ms_median_of_windows": 11.57,
+        "p99_ms_median_of_windows": 12.47,
+        "windows": 4,
+        "worst_window_p99_ms": 14.74
+      },
+      "gpu_gfx_busy_pct": 66.9,
+      "rss_mib": 452.7,
+      "scene": "PAUSE (over the paused race)"
+    }
+  ],
+  "shell_nodes_max": {
+    "DIFFICULTY": 114,
+    "INTRO": 102,
+    "MAIN_MENU": 95,
+    "PAUSE": 76,
+    "RACE_INTRO": 12,
+    "RACE_LOADING": 18,
+    "SETTINGS": 270,
+    "TITLE": 111,
+    "TRACK_SELECT": 167
+  },
+  "size": "1920x1080"
+}

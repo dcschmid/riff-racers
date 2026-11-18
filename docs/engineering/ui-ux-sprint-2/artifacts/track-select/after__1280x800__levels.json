@@ -1,0 +1,451 @@
+{
+ "tag": "after",
+ "size": "1280x800",
+ "case": "levels",
+ "entry_facts": {
+  "id": "frostfire_run",
+  "name": "Frostfire Run",
+  "index": "5",
+  "count": "5",
+  "status": "completed",
+  "best": "1",
+  "trophy": "gold",
+  "laps": "HEADLINER  /  7 LAPS",
+  "texture": "frostfire-run",
+  "focus": "1",
+  "hint": "BEST FINISH 1ST  -  GOLD",
+  "buttons": [
+   [
+    "start_race",
+    "RACE_SETUP",
+    ""
+   ],
+   [
+    "change_world",
+    "CHANGE_WORLD",
+    ""
+   ],
+   [
+    "rewind_library",
+    "SAVED_HIGHLIGHTS",
+    ""
+   ]
+  ]
+ },
+ "entry_screen": {
+  "committed": "3",
+  "id": "headliner",
+  "laps": "7",
+  "stats": "12 RACERS  /  7 LAPS",
+  "context": "HEAVY METAL  -  7 LAPS",
+  "cards": [
+   {
+    "id": "warm_up",
+    "label": "WARM-UP",
+    "caption": "3 LAPS",
+    "feel": "FORGIVING"
+   },
+   {
+    "id": "opening_act",
+    "label": "OPENING_ACT",
+    "caption": "5 LAPS",
+    "feel": "CASUAL"
+   },
+   {
+    "id": "headliner",
+    "label": "HEADLINER",
+    "caption": "7 LAPS  /  SELECTED",
+    "feel": "RECOMMENDED"
+   },
+   {
+    "id": "encore",
+    "label": "ENCORE",
+    "caption": "9 LAPS",
+    "feel": "SHARP"
+   },
+   {
+    "id": "legendary_set",
+    "label": "LEGENDARY_SET",
+    "caption": "11 LAPS",
+    "feel": "RELENTLESS"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "D00",
+   "description": "the data behind the screen: five difficulties, laps 3 / 5 / 7 / 9 / 11 exactly as in the brief",
+   "status": "PASS",
+   "detail": {
+    "warm_up": 3,
+    "opening_act": 5,
+    "headliner": 7,
+    "encore": 9,
+    "legendary_set": 11
+   }
+  },
+  {
+   "id": "D01",
+   "description": "race setup opens on the saved difficulty (Headliner) with all five cards on screen",
+   "status": "PASS",
+   "detail": {
+    "id": "headliner",
+    "cards": 5
+   }
+  },
+  {
+   "id": "D1-laps",
+   "description": "Warm-Up: card caption, detail line and header all say 3 LAPS",
+   "status": "PASS",
+   "detail": {
+    "caption": "3 LAPS  /  SELECTED",
+    "stats": "12 RACERS  /  3 LAPS",
+    "context": "HEAVY METAL  -  3 LAPS"
+   }
+  },
+  {
+   "id": "D1-sel",
+   "description": "Warm-Up: exactly this card is marked SELECTED",
+   "status": "PASS",
+   "detail": {
+    "cards": [
+     [
+      "warm_up",
+      "3 LAPS  /  SELECTED"
+     ],
+     [
+      "opening_act",
+      "5 LAPS"
+     ],
+     [
+      "headliner",
+      "7 LAPS"
+     ],
+     [
+      "encore",
+      "9 LAPS"
+     ],
+     [
+      "legendary_set",
+      "11 LAPS"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D1-feel",
+   "description": "Warm-Up: the card carries the tier's character word (FORGIVING)",
+   "status": "PASS",
+   "detail": {
+    "feel": "FORGIVING"
+   }
+  },
+  {
+   "id": "D1-name",
+   "description": "Warm-Up: card carries the tier name",
+   "status": "PASS",
+   "detail": {
+    "label": "WARM-UP"
+   }
+  },
+  {
+   "id": "D2-laps",
+   "description": "Opening Act: card caption, detail line and header all say 5 LAPS",
+   "status": "PASS",
+   "detail": {
+    "caption": "5 LAPS  /  SELECTED",
+    "stats": "12 RACERS  /  5 LAPS",
+    "context": "HEAVY METAL  -  5 LAPS"
+   }
+  },
+  {
+   "id": "D2-sel",
+   "description": "Opening Act: exactly this card is marked SELECTED",
+   "status": "PASS",
+   "detail": {
+    "cards": [
+     [
+      "warm_up",
+      "3 LAPS"
+     ],
+     [
+      "opening_act",
+      "5 LAPS  /  SELECTED"
+     ],
+     [
+      "headliner",
+      "7 LAPS"
+     ],
+     [
+      "encore",
+      "9 LAPS"
+     ],
+     [
+      "legendary_set",
+      "11 LAPS"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D2-feel",
+   "description": "Opening Act: the card carries the tier's character word (CASUAL)",
+   "status": "PASS",
+   "detail": {
+    "feel": "CASUAL"
+   }
+  },
+  {
+   "id": "D2-name",
+   "description": "Opening Act: card carries the tier name",
+   "status": "PASS",
+   "detail": {
+    "label": "OPENING_ACT"
+   }
+  },
+  {
+   "id": "D3-laps",
+   "description": "Headliner: card caption, detail line and header all say 7 LAPS",
+   "status": "PASS",
+   "detail": {
+    "caption": "7 LAPS  /  SELECTED",
+    "stats": "12 RACERS  /  7 LAPS",
+    "context": "HEAVY METAL  -  7 LAPS"
+   }
+  },
+  {
+   "id": "D3-sel",
+   "description": "Headliner: exactly this card is marked SELECTED",
+   "status": "PASS",
+   "detail": {
+    "cards": [
+     [
+      "warm_up",
+      "3 LAPS"
+     ],
+     [
+      "opening_act",
+      "5 LAPS"
+     ],
+     [
+      "headliner",
+      "7 LAPS  /  SELECTED"
+     ],
+     [
+      "encore",
+      "9 LAPS"
+     ],
+     [
+      "legendary_set",
+      "11 LAPS"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D3-feel",
+   "description": "Headliner: the card carries the tier's character word (RECOMMENDED)",
+   "status": "PASS",
+   "detail": {
+    "feel": "RECOMMENDED"
+   }
+  },
+  {
+   "id": "D3-name",
+   "description": "Headliner: card carries the tier name",
+   "status": "PASS",
+   "detail": {
+    "label": "HEADLINER"
+   }
+  },
+  {
+   "id": "D4-laps",
+   "description": "Encore: card caption, detail line and header all say 9 LAPS",
+   "status": "PASS",
+   "detail": {
+    "caption": "9 LAPS  /  SELECTED",
+    "stats": "12 RACERS  /  9 LAPS",
+    "context": "HEAVY METAL  -  9 LAPS"
+   }
+  },
+  {
+   "id": "D4-sel",
+   "description": "Encore: exactly this card is marked SELECTED",
+   "status": "PASS",
+   "detail": {
+    "cards": [
+     [
+      "warm_up",
+      "3 LAPS"
+     ],
+     [
+      "opening_act",
+      "5 LAPS"
+     ],
+     [
+      "headliner",
+      "7 LAPS"
+     ],
+     [
+      "encore",
+      "9 LAPS  /  SELECTED"
+     ],
+     [
+      "legendary_set",
+      "11 LAPS"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D4-feel",
+   "description": "Encore: the card carries the tier's character word (SHARP)",
+   "status": "PASS",
+   "detail": {
+    "feel": "SHARP"
+   }
+  },
+  {
+   "id": "D4-name",
+   "description": "Encore: card carries the tier name",
+   "status": "PASS",
+   "detail": {
+    "label": "ENCORE"
+   }
+  },
+  {
+   "id": "D5-laps",
+   "description": "Legendary Set: card caption, detail line and header all say 11 LAPS",
+   "status": "PASS",
+   "detail": {
+    "caption": "11 LAPS  /  SELECTED",
+    "stats": "12 RACERS  /  11 LAPS",
+    "context": "HEAVY METAL  -  11 LAPS"
+   }
+  },
+  {
+   "id": "D5-sel",
+   "description": "Legendary Set: exactly this card is marked SELECTED",
+   "status": "PASS",
+   "detail": {
+    "cards": [
+     [
+      "warm_up",
+      "3 LAPS"
+     ],
+     [
+      "opening_act",
+      "5 LAPS"
+     ],
+     [
+      "headliner",
+      "7 LAPS"
+     ],
+     [
+      "encore",
+      "9 LAPS"
+     ],
+     [
+      "legendary_set",
+      "11 LAPS  /  SELECTED"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D5-feel",
+   "description": "Legendary Set: the card carries the tier's character word (RELENTLESS)",
+   "status": "PASS",
+   "detail": {
+    "feel": "RELENTLESS"
+   }
+  },
+  {
+   "id": "D5-name",
+   "description": "Legendary Set: card carries the tier name",
+   "status": "PASS",
+   "detail": {
+    "label": "LEGENDARY_SET"
+   }
+  },
+  {
+   "id": "D06",
+   "description": "the tier row stops at its ends (no wrap): after Right past Legendary Set the choice is still Legendary Set",
+   "status": "PASS",
+   "detail": {
+    "id": "legendary_set"
+   }
+  },
+  {
+   "id": "D07",
+   "description": "Esc leaves race setup for the track select, which shows the chosen tier with its laps (LEGENDARY SET  /  11 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "TRACK_SELECT"
+    ],
+    "laps": "LEGENDARY SET  /  11 LAPS"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Left"
+  ],
+  [
+   "key",
+   "Left"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Left"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

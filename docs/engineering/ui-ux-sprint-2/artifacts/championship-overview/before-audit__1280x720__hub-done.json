@@ -1,0 +1,307 @@
+{
+ "tag": "before-audit",
+ "size": "1280x720",
+ "case": "hub-done",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #1 83 PTS",
+  "primary": "START NEW CHAMPIONSHIP",
+  "sub": "5 RACES / HEADLINER / 7 LAPS",
+  "error": "",
+  "secondary": [
+   "WATCH THE FINALE",
+   "FINAL STANDINGS",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "done",
+    "label": "1ST / +25 PTS",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "done",
+    "label": "6TH / +9 PTS",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "done",
+    "label": "3RD / +16 PTS",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": false
+ },
+ "commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_ceremony",
+  "champ_table",
+  "champ_back"
+ ],
+ "focus": 3,
+ "series_spec": "done",
+ "layout_audit": {
+  "window": "1280x720",
+  "u": "1.000",
+  "items": "34",
+  "boxes": "6",
+  "surfaces": "17",
+  "min_cap": "13.01",
+  "clipped": "0",
+  "edge": "0",
+  "margin": "12",
+  "small": "0",
+  "tight": "0",
+  "overlaps": "0",
+  "spill": "0",
+  "low_contrast": "1",
+  "unlocated": "0",
+  "min_contrast": "2.61",
+  "min_contrast_worst": "1.10",
+  "faded": "0"
+ },
+ "layout_findings": [
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"WORLD CHAMPIONSHIP\" cap=13.0px rect=60,669,272,682",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"METAL CHAMPIONSHIP\" cap=35.0px rect=58,608,576,643",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"5 RACES  /  12 DRIVERS  /  125 POINTS   /   SERIES #1  83 PTS\" cap=13.0px rect=62,559,569,572",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"ARROWS / D-PAD  MOVE    LEFT / RIGHT  DIFFICULTY    ENTER / A  SELECT    ESC / B  BACK\" cap=13.0px rect=60,23,829,36",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[Mika Blaze]\" cap=0.0px rect=60,432,620,548",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[HEADLINER]\" cap=0.0px rect=60,356,620,428",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[START NEW CHAMPIONSHIP]\" cap=0.0px rect=60,254,620,338",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[WATCH THE FINALE]\" cap=0.0px rect=60,187,280,237",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,254,620,338",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,61,284,187",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,61,284,187",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=60,61,284,187"
+ ],
+ "smallest_cap_px": 13.01,
+ "audit_text_items": 34,
+ "min_contrast": "2.61",
+ "low_contrast_items": "1",
+ "oracle": {
+  "place": 1,
+  "points": 83,
+  "leader": "MIKA BLAZE",
+  "leader_points": 83
+ },
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "L01",
+   "description": "the shell's layout audit of the hub: no clipped, edge, small, overlapping or spilling text",
+   "status": "PASS",
+   "detail": {
+    "clipped": 0,
+    "edge": 0,
+    "margin": 12,
+    "small": 0,
+    "overlaps": 0,
+    "spill": 0,
+    "tight": 0
+   }
+  },
+  {
+   "id": "L03",
+   "description": "no text of the hub is below the audit's contrast floor",
+   "status": "FAIL",
+   "detail": {
+    "low": "1",
+    "min": "2.61"
+   }
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 5 done, then the next race, then later ones",
+   "status": "PASS",
+   "detail": [
+    "done",
+    "done",
+    "done",
+    "done",
+    "done"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "PASS",
+   "detail": {
+    "seen": [
+     "2ND / +20 PTS",
+     "4TH / +13 PTS",
+     "1ST / +25 PTS",
+     "6TH / +9 PTS",
+     "3RD / +16 PTS"
+    ],
+    "want": [
+     "2ND / +20 PTS",
+     "4TH / +13 PTS",
+     "1ST / +25 PTS",
+     "6TH / +9 PTS",
+     "3RD / +16 PTS"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "FAIL",
+   "detail": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "S01",
+   "description": "a card shows the series standing",
+   "status": "FAIL",
+   "detail": "none"
+  },
+  {
+   "id": "S02",
+   "description": "the place is the one the championship table gives (1ST)",
+   "status": "FAIL",
+   "detail": ""
+  },
+  {
+   "id": "S03",
+   "description": "the points are the player's own sum (83)",
+   "status": "FAIL",
+   "detail": ""
+  },
+  {
+   "id": "S04",
+   "description": "the card says how far the series is",
+   "status": "FAIL",
+   "detail": ""
+  },
+  {
+   "id": "S05",
+   "description": "leader and gap (or the lead, or the champion) are named",
+   "status": "FAIL",
+   "detail": {
+    "seen": "",
+    "want": "YOU ARE THE CHAMPION"
+   }
+  },
+  {
+   "id": "S06",
+   "description": "the small meta line carries no second copy of the series number",
+   "status": "FAIL",
+   "detail": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #1 83 PTS"
+  },
+  {
+   "id": "A01",
+   "description": "a finished series whose finale was never watched offers THE FINALE first, focused",
+   "status": "FAIL",
+   "detail": {
+    "primary": "START NEW CHAMPIONSHIP",
+    "focused": "champ_start"
+   }
+  },
+  {
+   "id": "A02",
+   "description": "the new series is behind it, not the focused action",
+   "status": "FAIL",
+   "detail": {
+    "primary": "START NEW CHAMPIONSHIP",
+    "secondary": [
+     "WATCH THE FINALE",
+     "FINAL STANDINGS",
+     "BACK"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

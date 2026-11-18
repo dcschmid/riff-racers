@@ -130,4 +130,21 @@ send("pad_start",1)
 check(#calls==enter_count,"another held confirm alias cannot also resume the race")
 bridge.current=prior_session;state.pause_ui=prior_pause;state.reconnect_exit_confirm=nil
 devices.clock=function() return socket and socket.gettime and socket.gettime() or os.clock() end
+-- Footer warning about an unmapped controller (UI sprint 2, A-04): connecting alone is silent, a deliberate button press raises it,
+-- axis jitter and releases do not, and using a mapped device (or the keyboard) clears it again.
+reset("MAIN_MENU");state.controller_error=nil
+router.handle(self,"pad_connected",{gamepad=3,gamepad_unknown=true,gamepad_name="Keyboard Module System Control"},flow,dispatch)
+check(state.controller_error==nil,"connecting an unmapped HID raises no warning")
+router.handle(self,"pad_up",{gamepad=3,gamepad_unknown=true,pressed=false,value=.9},flow,dispatch)
+router.handle(self,"pad_confirm",{gamepad=3,gamepad_unknown=true,released=true},flow,dispatch)
+check(state.controller_error==nil,"axis jitter and releases of an unmapped HID raise no warning")
+router.handle(self,"pad_confirm",{gamepad=3,gamepad_unknown=true,pressed=true},flow,dispatch)
+check(state.controller_error and state.controller_error:find("Keyboard Module System Control",1,true),"a deliberate press of the unmapped HID raises the warning")
+local before=state.revision
+router.handle(self,"menu_down",{pressed=true},flow,dispatch)
+check(state.controller_error==nil and state.revision>before,"using the keyboard clears the warning and rebuilds the view once")
+local after=state.revision
+router.handle(self,"menu_down",{pressed=true},flow,dispatch)
+check(state.revision==after,"a clean state does not rebuild on every keyboard press")
+state.controller_error=nil
 print("LOBBY ROUTER PASS: "..count.." lobby input assertions")

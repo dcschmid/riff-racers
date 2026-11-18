@@ -1,0 +1,193 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "pad",
+ "entry_facts": {
+  "id": "frostfire_run",
+  "name": "Frostfire Run",
+  "index": "5",
+  "count": "5",
+  "status": "completed",
+  "best": "1",
+  "trophy": "gold",
+  "laps": "7 LAPS",
+  "texture": "frostfire-run",
+  "focus": "1",
+  "buttons": [
+   [
+    "start_race",
+    "RACE_SETUP",
+    ""
+   ],
+   [
+    "change_world",
+    "CHANGE_WORLD",
+    ""
+   ],
+   [
+    "rewind_library",
+    "SAVED_HIGHLIGHTS",
+    ""
+   ]
+  ],
+  "hint": null
+ },
+ "inputs": [
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "LEFT"
+  ],
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "RIGHT"
+  ],
+  [
+   "pad",
+   "LEFT"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "UP"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "B"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "P00",
+   "description": "QUICK RACE by A lands on the track stage",
+   "status": "PASS",
+   "detail": {
+    "entry": "5"
+   }
+  },
+  {
+   "id": "P01",
+   "description": "the D-pad Right moves from track to track, one press each (indices follow)",
+   "status": "PASS",
+   "detail": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "id": "P02",
+   "description": "D-pad Left moves back one track",
+   "status": "PASS",
+   "detail": {
+    "from": "4",
+    "to": "3"
+   }
+  },
+  {
+   "id": "P03",
+   "description": "one A on the focused track opens race setup (no second confirmation) on the saved difficulty",
+   "status": "PASS",
+   "detail": {
+    "id": "headliner",
+    "states": [
+     "DIFFICULTY"
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "description": "D-pad Right twice goes Headliner -> Encore -> Legendary Set, each press selecting",
+   "status": "PASS",
+   "detail": [
+    "encore",
+    "legendary_set"
+   ]
+  },
+  {
+   "id": "P05",
+   "description": "D-pad Left goes back to Encore: 9 LAPS on card, detail and header",
+   "status": "PASS",
+   "detail": {
+    "id": "encore",
+    "stats": "12 RACERS  /  9 LAPS",
+    "context": "HEAVY METAL  -  9 LAPS"
+   }
+  },
+  {
+   "id": "P06",
+   "description": "B in race setup returns to the track select, which shows the chosen tier with its laps (ENCORE  /  9 LAPS)",
+   "status": "FAIL",
+   "detail": {
+    "states": [
+     "TRACK_SELECT"
+    ],
+    "laps": "9 LAPS",
+    "track": "3"
+   }
+  },
+  {
+   "id": "P07",
+   "description": "coming back in by A keeps the choice (Encore) without another selection",
+   "status": "PASS",
+   "detail": {
+    "id": "encore"
+   }
+  },
+  {
+   "id": "P08",
+   "description": "B in the track select returns to the main menu",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "MAIN_MENU"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

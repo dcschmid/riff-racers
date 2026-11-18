@@ -1,10 +1,59 @@
 """Small fail-fast release checks; canonical asset validation remains tools/validate."""
 import configparser
+import hashlib
 import json
 import re
 import shutil
 import subprocess
+import time
+from pathlib import Path
 from release.versioning import ROOT, validate_request
+
+STAMP = ROOT / 'build/validation-stamp.json'
+STAMP_LOG = ROOT / 'build/validation-stamp.log'
+
+
+def tree_key():
+    """sha256 over the path and content of every tracked or untracked, not ignored file: what `tools/validate` can see, tests and docs included."""
+    listing = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    digest = hashlib.sha256()
+    for relative in sorted(p for p in listing.split('\0') if p):
+        path = ROOT / relative
+        if not path.is_file(): continue
+        digest.update(relative.encode() + b'\0' + hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def full_gate(log, force=False, echo=False):
+    """Runs the full `tools/validate` gate into the open file `log` (and to the terminal when `echo`), unless this exact tree already
+    passed it (build/validation-stamp.json).
+
+    A release always uses the full gate (never --quick). Linux and Windows packages of one tree are built by separate invocations of the
+    builder; the second one reuses the first one's PASS instead of repeating the same checks. Any change to any file of the tree changes
+    the key, so a stamp can never vouch for different content. Returns True when the gate ran, False when a stamp was reused.
+    """
+    key = tree_key()
+    if not force and STAMP.is_file() and STAMP_LOG.is_file():
+        try: stamp = json.loads(STAMP.read_text())
+        except ValueError: stamp = {}
+        if stamp.get('key') == key:
+            header = 'VALIDATION REUSED: this exact tree (%s) passed the full gate at %s in %d s; the log of that run follows.\n\n' % (key[:12], stamp.get('finished_at'), stamp.get('seconds', 0))
+            log.write(header + STAMP_LOG.read_text())
+            log.flush()
+            print(header.strip(), flush=True)
+            return False
+    started = time.monotonic()
+    process = subprocess.Popen([str(ROOT / 'tools/validate')], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for line in process.stdout:
+        log.write(line)
+        if echo: print(line, end='', flush=True)
+    if process.wait() != 0: raise subprocess.CalledProcessError(process.returncode, 'tools/validate')
+    seconds = int(time.monotonic() - started)
+    log.flush()
+    STAMP.parent.mkdir(parents=True, exist_ok=True)
+    STAMP_LOG.write_text(Path(log.name).read_text())
+    STAMP.write_text(json.dumps(dict(key=key, seconds=seconds, finished_at=time.strftime('%Y-%m-%dT%H:%M:%S%z')), indent=1) + '\n')
+    return True
 
 
 def preflight(version, channel, platforms):

@@ -1,0 +1,114 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "pad",
+ "checks": [
+  {
+   "id": "P01",
+   "description": "A in the show skips it (one skip, the finale stays)",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_CEREMONY"
+   ]
+  },
+  {
+   "id": "P02",
+   "description": "Y opens the recap",
+   "status": "PASS",
+   "detail": [
+    "true"
+   ]
+  },
+  {
+   "id": "P03",
+   "description": "B closes only the recap",
+   "status": "PASS",
+   "detail": {
+    "views": [
+     "false"
+    ],
+    "states": []
+   }
+  },
+  {
+   "id": "P04",
+   "description": "RB opens it and LB closes it",
+   "status": "PASS",
+   "detail": [
+    "true",
+    "false"
+   ]
+  },
+  {
+   "id": "P05",
+   "description": "A on CELEBRATE & CONTINUE leaves for the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "P06",
+   "description": "the pad needed no keyboard",
+   "status": "PASS",
+   "detail": [
+    [
+     "pad",
+     "A"
+    ],
+    [
+     "pad",
+     "Y"
+    ],
+    [
+     "pad",
+     "B"
+    ],
+    [
+     "pad",
+     "RB"
+    ],
+    [
+     "pad",
+     "LB"
+    ],
+    [
+     "pad",
+     "A"
+    ]
+   ]
+  },
+  {
+   "id": "P07",
+   "description": "no script or resource error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "Y"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "RB"
+  ],
+  [
+   "pad",
+   "LB"
+  ],
+  [
+   "pad",
+   "A"
+  ]
+ ]
+}

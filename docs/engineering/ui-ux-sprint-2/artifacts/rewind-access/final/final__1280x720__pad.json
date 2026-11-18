@@ -1,0 +1,210 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "pad",
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "view": {
+    "rows": "5",
+    "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+    "estimate": "36.1",
+    "total": "33.5"
+  },
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "32",
+    "boxes": "2",
+    "surfaces": "1",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "nodes": 50,
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds five highlights, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "O-04",
+      "description": "the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented",
+      "status": "PASS",
+      "detail": [
+        "PERFECT LANDING",
+        "HEAVY CONTACT",
+        "SHORTCUT SURPRISE",
+        "SHORTCUT SURPRISE",
+        "RACE TO THE LINE"
+      ]
+    },
+    {
+      "id": "O-05",
+      "description": "in the order the edit plays them: it builds toward the strongest moment (scores never fall)",
+      "status": "PASS",
+      "detail": {
+        "labels": [
+          "PERFECT LANDING",
+          "HEAVY CONTACT",
+          "SHORTCUT SURPRISE",
+          "SHORTCUT SURPRISE",
+          "RACE TO THE LINE"
+        ],
+        "scores": [
+          70,
+          75,
+          80,
+          80,
+          90
+        ]
+      }
+    },
+    {
+      "id": "O-06",
+      "description": "the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",
+      "status": "PASS",
+      "detail": {
+        "total": 33.5,
+        "estimate": 36.1
+      }
+    },
+    {
+      "id": "O-07",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text on the offer",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "32",
+        "boxes": "2",
+        "surfaces": "1",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "O-08",
+      "description": "focus starts on WATCH HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "id": "PD-01",
+      "description": "A starts the replay; the second half of the double tap does not skip the first highlight",
+      "status": "PASS",
+      "detail": {
+        "nexts": []
+      }
+    },
+    {
+      "id": "PD-02",
+      "description": "A is NEXT HIGHLIGHT",
+      "status": "PASS",
+      "detail": [
+        [
+          1,
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "PD-03",
+      "description": "D-pad left / right move the focus along the playback bar",
+      "status": "PASS",
+      "detail": {
+        "right": 2,
+        "left": 1
+      }
+    },
+    {
+      "id": "PD-04",
+      "description": "Start pauses the replay",
+      "status": "PASS",
+      "detail": [
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "PD-05",
+      "description": "Start resumes it",
+      "status": "PASS",
+      "detail": [
+        "REWIND_PLAY"
+      ]
+    },
+    {
+      "id": "PD-06",
+      "description": "B ends the edit and the B hammered right after it does not answer the save question (nothing discarded, nothing saved)",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_SAVE",
+        "files": []
+      }
+    },
+    {
+      "id": "PD-08",
+      "description": "a deliberate B discards: results, nothing kept, no file",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "0",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

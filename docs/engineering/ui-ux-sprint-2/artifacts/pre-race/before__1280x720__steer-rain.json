@@ -1,0 +1,71 @@
+{
+ "result": {
+  "tag": "before",
+  "size": "1280x720",
+  "case": "steer-rain",
+  "sel_start": "wet",
+  "sel_sequence": [
+   "wet",
+   "wet",
+   "wet",
+   "wet"
+  ],
+  "go_line": [
+   {
+    "compound": "wet",
+    "grid": "wet",
+    "pick": "wet"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "S01",
+   "description": "a push to the right changes the selection by one step",
+   "status": "FAIL",
+   "detail": {
+    "first": "wet",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "S02",
+   "description": "two compounds on offer: the second push to the right toggles back",
+   "status": "PASS",
+   "detail": {
+    "first": "wet",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "S03",
+   "description": "a push to the left steps again",
+   "status": "FAIL",
+   "detail": {
+    "before": "wet",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "S05",
+   "description": "the kart starts on the last selection",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ],
+    "last": "wet"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

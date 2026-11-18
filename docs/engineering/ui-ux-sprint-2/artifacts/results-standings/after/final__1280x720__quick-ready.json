@@ -1,0 +1,20 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "quick-ready",
+ "loads": 1,
+ "checks": [
+  {
+   "id": "Q-02",
+   "description": "a burst of five Enter taps after the reveal starts exactly one new race (RACE AGAIN)",
+   "status": "PASS",
+   "detail": {
+    "loads": 1,
+    "states": [
+     "RACE_LOADING",
+     "TRACK_SELECT"
+    ]
+   }
+  }
+ ]
+}

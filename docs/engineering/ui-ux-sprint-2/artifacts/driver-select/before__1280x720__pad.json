@@ -1,0 +1,93 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "pad",
+ "pad_hold": {
+  "driver_changes": 12,
+  "karts_live_max": 1,
+  "actors_max": 12
+ },
+ "checks": [
+  {
+   "id": "D01",
+   "description": "the D-pad moves from card to card and switches the driver each time",
+   "status": "PASS",
+   "detail": [
+    "kira_pulse",
+    "tex_rivers",
+    "nia_solara"
+   ]
+  },
+  {
+   "id": "D02",
+   "description": "a held D-pad direction browses several drivers with one kart and at most two rigs alive",
+   "status": "FAIL",
+   "detail": {
+    "changes": 12,
+    "karts": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "actors": [
+     "2",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12"
+    ]
+   }
+  },
+  {
+   "id": "D03",
+   "description": "B cancels back to the hub with the previous driver on the stage",
+   "status": "PASS",
+   "detail": {
+    "stage": [
+     "mika_blaze"
+    ],
+    "previous": "mika_blaze"
+   }
+  },
+  {
+   "id": "D04",
+   "description": "re-entry focuses the previous driver's card",
+   "status": "PASS",
+   "detail": {
+    "focus": 1,
+    "expected": 1
+   }
+  },
+  {
+   "id": "D05",
+   "description": "A on a card picks it and the hub shows that driver",
+   "status": "PASS",
+   "detail": {
+    "stage": [],
+    "picked": "kira_pulse"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

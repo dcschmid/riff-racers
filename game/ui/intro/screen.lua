@@ -12,6 +12,8 @@ local N,BAR_W,H_MAX=40,5,150
 local CY,LABEL_Y,UNDERLINE_Y,TAG_Y=372,520,300,262
 local BG={.012,.016,.035,1}
 local LOGO_SIZE=92
+local PROBE
+local function probe() if PROBE==nil then PROBE=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" end return PROBE end     -- development only: SHELL_INTRO_LIGHT
 local function place(node,x,y) gui.set_position(node,vmath.vector3(x-640,y-360,0)) end
 local function tint(node,c,a) gui.set_color(node,vmath.vector4(c[1],c[2],c[3],a)) end
 local function hint_text(kind) return kind=="gamepad" and "B" or (kind=="both" and "ESC / B" or "ESC") end
@@ -92,10 +94,11 @@ end
 function M.update(self)
     local f=frame.get()
     if f.rev~=self.f.rev then M.layout(self,f) end
-    local s=timeline.sample(self.time)
+    local calm=require("game.ui.common.calm").flashes()
+    local s=timeline.sample(self.time,calm)
     local c=s.color
     wave(self,s)
-    tint(self.center_glow,c,s.glow*.8*(.85+.15*math.sin(self.time*5)))
+    tint(self.center_glow,c,s.glow*.8*(calm and .92 or .85+.15*math.sin(self.time*5)))
     local def=s.genre and genres.list[s.genre]
     if def then
         if self.genre~=s.genre then self.genre=s.genre;gui.set_text(self.label,def.name);tint(self.label_line,def.color,1) end
@@ -110,14 +113,21 @@ function M.update(self)
     place(self.logo,640,CY+s.logo_kick);local k=self.logo_scale0*s.logo_scale
     gui.set_scale(self.logo,vmath.vector3(k,k,1));tint(self.logo,view.white,s.logo_alpha)
     place(self.underline,640-self.logo_w/2,UNDERLINE_Y);gui.set_size(self.underline,vmath.vector3(self.logo_w*s.underline,4,0))
-    place(self.tag,640,TAG_Y-(1-s.tag)*8);tint(self.tag,view.muted,s.tag)
+    place(self.tag,640,TAG_Y-motion.travel((1-s.tag)*8));tint(self.tag,view.muted,s.tag)
     for i,line in ipairs(self.lines) do
         gui.set_rotation(line,vmath.vector3(0,0,-23));tint(line,{.22,.32,.5},.08+.04*math.sin(self.time*.4+i))
         local x=self.f.x1-30-(i-1)*70+math.sin(self.time*.2+i*1.3)*12;place(line,x,390)
     end
     gui.set_color(self.hint,vmath.vector4(1,1,1,s.hint))
     tint(self.flash,{.85,.95,1},math.min(1,s.flash*2.0));tint(self.fade,BG,s.fade)
-    if self.time>=timeline.TOTAL then finish(self,true) end
+    if probe() then
+        local light=self.light or {flash=0,sweep=0,scale=0};self.light=light
+        light.flash=math.max(light.flash,math.min(1,s.flash*2.0));light.sweep=light.sweep+(s.sweep and 1 or 0);if s.logo_alpha>0 then light.scale=math.max(light.scale,s.logo_scale) end
+    end
+    if self.time>=timeline.TOTAL then
+        if probe() then print(string.format("SHELL_INTRO_LIGHT duration=%.2f flash_max=%.3f sweep_frames=%d logo_scale_max=%.3f flashes=%s motion=%s",self.time,self.light.flash,self.light.sweep,self.light.scale,tostring(calm),tostring(motion.reduced))) end
+        finish(self,true)
+    end
 end
 -- Any press skips (confirm, back/ESC/B, direction, click); the hint advertises ESC / B.
 function M.action(self) finish(self,false) end

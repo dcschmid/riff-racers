@@ -1,0 +1,50 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "mash-early",
+ "loads": 1,
+ "taps": [
+  [
+   0.0,
+   0
+  ],
+  [
+   0.12,
+   1
+  ],
+  [
+   0.24,
+   1
+  ],
+  [
+   0.36,
+   1
+  ],
+  [
+   0.48,
+   1
+  ]
+ ],
+ "checks": [
+  {
+   "id": "M-01",
+   "description": "a burst of five Enter taps from the first frame loads at most one race",
+   "status": "PASS",
+   "detail": {
+    "loads": 1
+   }
+  },
+  {
+   "id": "M-02",
+   "description": "the burst does not start the next race before the result has been seen (no load)",
+   "status": "FAIL",
+   "detail": {
+    "loads": 1,
+    "states": [
+     "RACE_LOADING",
+     "TRACK_SELECT"
+    ]
+   }
+  }
+ ]
+}

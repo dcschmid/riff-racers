@@ -6,6 +6,7 @@ local data=require "game.content.foundation.reactions"
 local choice=require "game.core.reactions.choice"
 local relationships=require "game.core.reactions.relationships"
 local rng=require "game.core.weather.rng"
+local rivalry=require "game.core.ai.rivalry"
 local L=data.limits
 local M={}
 local X={[1]=0,[2]=-2.1,[3]=2.1}          -- podium step centres (game/ui/presentation/podium.lua SLOT); a driver faces +Z, whose left is +X
@@ -20,7 +21,21 @@ local function seed_of(podium)
     end
     return rng.hash((unpack or table.unpack)(parts))
 end
--- podium: {kind="race"|"final", slots={[place]={driver_id=..}}}; opts: reveal (scene second at which the winner appears), level (0..3, default 3), seed.
+-- The real quarrel of the race (podium.rival = {player=driver id, driver_id=rival id, peak=0..100}: a read of the rivalry record that the finish already shows as
+-- "RIVAL: ..."; ui/championship/stage_data.lua). When both of the pair stand on the podium, each one's beat is aimed at the other (not at the winner) and the choice
+-- is given the quarrel's level as `grudge`, which the choice already knows (sharper, no cheerful answers). Visual only: nothing is written back.
+-- Returns the other driver's id, their place and the level, or nil.
+local function quarrel(podium,id)
+    local r=podium.rival
+    if type(r)~="table" or not r.player or not r.driver_id then return nil end
+    local other=id==r.player and r.driver_id or id==r.driver_id and r.player or nil
+    if not other or other==id then return nil end
+    for place=1,3 do
+        local s=podium.slots[place]
+        if s and s.driver_id==other then return other,place,rivalry.level(tonumber(r.peak) or 0) end
+    end
+end
+-- podium: {kind="race"|"final", slots={[place]={driver_id=..}}, rival=optional}; opts: reveal (scene second at which the winner appears), level (0..3, default 3), seed.
 -- Returns beats sorted by time: {place, driver, at, clip, reaction, rate, event, source, partner, relation, seconds, after}
 function M.plan(podium,opts)
     opts=opts or {}
@@ -39,9 +54,11 @@ function M.plan(podium,opts)
             local partner,partner_place=winner,1
             local other=podium.slots[5-place]
             if other and other.driver_id and not relationships.get(id,winner) and relationships.get(id,other.driver_id) then partner,partner_place=other.driver_id,5-place end
+            local feud,feud_place,grudge=quarrel(podium,id)
+            if feud then partner,partner_place=feud,feud_place end
             local stream=choice.stream(seed,id)
             local side=X[partner_place]>X[place] and 1 or -1
-            local ctx={partner=partner,side=side,level=math.max(1,level),standing=true}
+            local ctx={partner=partner,side=side,level=math.max(1,level),standing=true,grudge=grudge}
             local event=partner_place<place and "podium_below" or "podium_above"
             local first=choice.choose(stream,id,event,ctx)
             local memory={}

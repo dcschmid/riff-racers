@@ -1,0 +1,29 @@
+# ./tools/defold calm-smoke, 2026-11-16, Folgeauftrag (vier Modi: 0 keine Option, 1 REDUCED MOTION, 2 REDUCED STAGE FLASHES, 3 beide); Build-Ausgabe entfernt; Anzeigewächter 82 Proben, 0 schlechte
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+INTRO mode=0 motion=False flashes=False {'duration': '7.81', 'flash_max': '0.672', 'sweep_frames': '16', 'logo_scale_max': '1.339', 'flashes': 'false', 'motion': 'false'}
+INTRO mode=1 motion=True flashes=False {'duration': '7.81', 'flash_max': '0.623', 'sweep_frames': '0', 'logo_scale_max': '1.000', 'flashes': 'false', 'motion': 'true'}
+INTRO mode=2 motion=False flashes=True {'duration': '7.81', 'flash_max': '0.000', 'sweep_frames': '0', 'logo_scale_max': '1.319', 'flashes': 'true', 'motion': 'false'}
+INTRO mode=3 motion=True flashes=True {'duration': '7.82', 'flash_max': '0.000', 'sweep_frames': '0', 'logo_scale_max': '1.000', 'flashes': 'true', 'motion': 'true'}
+CREDITS mode=0 motion=False frames=7 max_offset=11.52 final_alpha=1.00 swap=0.209 s
+CREDITS mode=1 motion=True frames=3 max_offset=0.00 final_alpha=1.00 swap=0.092 s
+CREDITS mode=2 motion=False frames=7 max_offset=11.35 final_alpha=1.00 swap=0.203 s
+CREDITS mode=3 motion=True frames=3 max_offset=0.00 final_alpha=1.00 swap=0.094 s
+CALM PASS: REDUCED MOTION and REDUCED STAGE FLASHES act separately on the opening intro and the Credits swap in the real engine at 1280x800
+GUARD exit=0 samples=82 bad=0
+
+# --- Stand davor (Paket 17, eine ODER-Schaltung für beide Optionen; zwei Modi) ---
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+INTRO reduced=0 {'duration': '7.83', 'flash_max': '0.631', 'sweep_frames': '17', 'logo_scale_max': '1.385', 'calm': 'false'}
+INTRO reduced=1 {'duration': '7.82', 'flash_max': '0.000', 'sweep_frames': '0', 'logo_scale_max': '1.000', 'calm': 'true'}
+CREDITS reduced=0 frames=7 max_offset=11.80 final_alpha=1.00 swap=0.187 s
+CREDITS reduced=1 frames=3 max_offset=0.00 final_alpha=1.00 swap=0.097 s
+CALM PASS: the opening intro and the Credits swap obey REDUCED MOTION in the real engine at 1280x800
+GUARD exit=0 samples=65 bad=0
+
+# Lauf davor (vor dem letzten Commit, gleiche Aussage): Blitz 0,651, 15 Sweep-Bilder, Logo 1,400, Credits 11,38 Einheiten, 0,188 s; mit REDUCED MOTION 0 / 0 / 1,000 / 0,00 Einheiten, 0,093 s.
+# Die Werte ohne Option schwanken mit der Bildzeit des verschachtelten Displays (Blitz 0,631-0,665, Sweep 15-17 Bilder, erstes Credits-Bild 11,4-11,8 Einheiten); mit der Option sind sie in jedem Lauf exakt 0.
+
+# erster Lauf (Messfehler der Probe, behoben): der unsichtbare Logo-Knoten startet mit Skalierung 1,4 bei Alpha 0 und wurde mitgezählt
+INTRO reduced=0 {'duration': '7.81', 'flash_max': '0.665', 'sweep_frames': '15', 'logo_scale_max': '1.400', 'calm': 'false'}
+AssertionError: REDUCED MOTION: the logo still slams in from 1.40
+GUARD exit=1 samples=66 bad=0

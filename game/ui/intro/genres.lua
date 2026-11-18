@@ -32,6 +32,6 @@ function M.label(def,lt)
     local e=def.enter
     local a=motion.seg(lt,0,e.dur,e.ease)
     local out=motion.seg(lt,.73,.93,motion.inquad)
-    return (1-a)*e.dx+out*def.leave.dx,(1-a)*e.dy+out*def.leave.dy,motion.lerp(e.scale,1,a),motion.seg(lt,0,.08)*(1-out)
+    return motion.travel((1-a)*e.dx+out*def.leave.dx),motion.travel((1-a)*e.dy+out*def.leave.dy),motion.lerp(1+motion.travel(e.scale-1),1,a),motion.seg(lt,0,.08)*(1-out)
 end
 return M

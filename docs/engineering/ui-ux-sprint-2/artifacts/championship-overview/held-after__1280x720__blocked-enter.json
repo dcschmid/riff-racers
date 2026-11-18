@@ -1,0 +1,75 @@
+{
+ "tag": "held-after",
+ "size": "1280x720",
+ "case": "blocked-enter",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "standings_actions": [
+  "championship",
+  "career"
+ ],
+ "after_enter_states": [
+  "CHAMPIONSHIP_SETUP"
+ ],
+ "checks": [
+  {
+   "id": "T08",
+   "description": "Enter on the standings page starts no race (the series can't be continued)",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "T09",
+   "description": "...it leads somewhere: the hub, where the notice says why",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+RESULT loads=0
+RESULT taps=[[0.0, 0], [0.12, 0], [0.24, 0], [0.36, 0], [0.48, 0]]
+CHECK PASS  M-01 a burst of five Enter taps from the first frame loads at most one race [{"loads": 0}]
+CHECK PASS  M-02 the burst does not start the next race before the result has been seen (no load) [{"loads": 0, "states": []}]
+RESULTS STANDINGS after6 1280x720 mash-early: 2 checks, 0 failed

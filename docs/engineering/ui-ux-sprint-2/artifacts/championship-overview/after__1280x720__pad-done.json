@@ -1,0 +1,148 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "pad-done",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "WATCH THE FINALE",
+  "sub": "YOU ARE THE CHAMPION",
+  "error": "",
+  "secondary": [
+   "FINAL STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "done",
+    "label": "1ST / +25 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "done",
+    "label": "6TH / +9 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "done",
+    "label": "3RD / +16 PTS",
+    "chip": "DONE"
+   }
+  ],
+  "card": {
+   "kind": "standing",
+   "texts": [
+    "FINAL STANDING / 5 RACES",
+    "1ST",
+    "83 PTS",
+    "YOU ARE THE CHAMPION"
+   ]
+  },
+  "has_card_field": true
+ },
+ "ceremony_back_presses": 2,
+ "inputs": [
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "B"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "D01",
+   "description": "the pad lands on WATCH THE FINALE",
+   "status": "PASS",
+   "detail": {
+    "primary": "WATCH THE FINALE",
+    "focused": "champ_ceremony"
+   }
+  },
+  {
+   "id": "D02",
+   "description": "A opens the ceremony",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_CEREMONY"
+   ]
+  },
+  {
+   "id": "D03",
+   "description": "B leaves the ceremony for the hub (the first B may skip the reveal), where START NEW CHAMPIONSHIP now comes first",
+   "status": "PASS",
+   "detail": "START NEW CHAMPIONSHIP"
+  },
+  {
+   "id": "D04",
+   "description": "B in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "D05",
+   "description": "the pad needed no keyboard anywhere on the way",
+   "status": "PASS",
+   "detail": [
+    [
+     "pad",
+     "A"
+    ],
+    [
+     "pad",
+     "B"
+    ],
+    [
+     "pad",
+     "B"
+    ],
+    [
+     "pad",
+     "B"
+    ]
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

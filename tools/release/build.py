@@ -76,6 +76,7 @@ def main():
     parser.add_argument('version');parser.add_argument('channel', choices=CHANNELS)
     parser.add_argument('platform', nargs='?', choices=PLATFORMS)
     parser.add_argument('--validate-only', action='store_true')
+    parser.add_argument('--revalidate', action='store_true', help='run the full validation even if this exact tree already passed it')
     parser.add_argument('--distribution', choices=('standalone', 'steam', 'itch', 'web'), default='standalone')
     parser.add_argument('--with-launcher', action='store_true')
     parser.add_argument('--offline-launcher', action='store_true')
@@ -85,7 +86,8 @@ def main():
     if args.with_launcher and args.distribution != 'standalone': raise ValueError('Launcher packages require standalone distribution')
     source = validation.preflight(args.version, args.channel, platforms)
     if args.validate_only:
-        subprocess.run([str(ROOT / 'tools/validate')], cwd=ROOT, check=True)
+        (ROOT / 'build').mkdir(exist_ok=True)
+        with (ROOT / 'build/validation-last.log').open('w') as log: validation.full_gate(log, force=args.revalidate, echo=True)
         print('Validation complete; no release outputs or downloads created.');return
     if args.with_launcher:
         standalone.build_launchers(platforms, args.launcher_config, args.offline_launcher)
@@ -116,7 +118,7 @@ def main():
         previous.unlink(missing_ok=True);(output / 'checksums/SHA256SUMS.txt').unlink(missing_ok=True)
         work = work_parent / (args.channel + '-' + args.version);clean(work, work_parent)
         with (output / 'reports/validation.log').open('w') as log:
-            subprocess.run([str(ROOT / 'tools/validate')], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+            validation.full_gate(log, force=args.revalidate)
         bundles = {k: output / k / 'RiffRacers' if k != 'html5' else output / k for k in artifacts}
         cache = ROOT / '.cache/defold'
         for platform in platforms:

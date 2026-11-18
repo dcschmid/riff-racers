@@ -12,6 +12,15 @@ local foundation=require 'game.content.foundation.tracks'
 local checks=0
 local function check(v,m) assert(v,m); checks=checks+1 end
 local PERSONALITY={speed=1.2}
+-- Sharding for ./tools/validate (tools/validation/lua_suite.py runs one process per track): RIFF_TRACKS_ONLY=<track id> runs that track
+-- only, RIFF_TRACKS_ONLY='cups' runs only the championship configuration checks at the end. Unset (the default) runs everything.
+local shard=rawget(_G,'RIFF_TRACKS_ONLY')
+-- RIFF_TRACKS_DEPTH='smoke' (what ./tools/validate sets unless --deep is given): the 12-kart AI field drives ONE lap instead of the track's
+-- production length. The field race was 80 % of this module's run time (527 of 668 s on cathedral_of_ash); one lap still proves the whole
+-- grid leaves, uses the road and the gates, finishes and needs few recoveries. 'deep' or unset: production length, as before.
+local smoke=rawget(_G,'RIFF_TRACKS_DEPTH')=='smoke'
+local selected={}
+for _,entry in ipairs(content.tracks) do if shard==nil or shard==entry.id then selected[#selected+1]=entry end end
 
 local function world_for(entry)
     return overlay.apply(content.world(entry.world_id).config,entry.overlay)
@@ -26,7 +35,7 @@ local function lap(world,track,personality,laps)
     return harness.flying(r),r
 end
 
-for _,entry in ipairs(content.tracks) do
+for _,entry in ipairs(selected) do
     local track,world=entry.runtime,world_for(entry)
     local id=entry.id
     query.prepare(track)
@@ -50,6 +59,8 @@ for _,entry in ipairs(content.tracks) do
     end
     -- AI field race: a full production Legendary grid/length (walls mimicked for every kart).
     local session=runtime.new(world,track,harness.environment(track),{difficulty='legendary_set',seed=7})
+    -- The difficulty owns the race length (difficulty.track copies the track and sets laps), so shorten the session's own copy.
+    if smoke then session.track.laps=1; session.race.track.laps=1 end
     manager.start(session.race)
     local recoveries=0
     events.on(session.bus,'recovery',function() recoveries=recoveries+1 end)
@@ -107,7 +118,7 @@ end
 -- Championship configuration can reference every track of its world (data only; no championship mode yet).
 local championship=require 'game.core.race.championship'
 local cups=require 'game.content.foundation.championships'
-for cid,cup in pairs(cups) do
+for cid,cup in pairs((shard==nil or shard=='cups') and cups or {}) do
     local c=championship.new(cid)
     check(#cup.races==#content.for_world(cup.world_id),cid..': the cup lists every track of its world')
     for i,rid in ipairs(cup.races) do
@@ -115,5 +126,5 @@ for cid,cup in pairs(cups) do
         check(championship.add(c,{race_id=cid..'_'..i,track_id=rid,standings={{entrant_id=1,driver_id='mika_blaze',status='finished',position=1,championship_points=25}}}),cid..': cup accepts '..rid)
     end
 end
-print(string.format('TRACKS PASS: %d registry-wide gate, grid, AI field, route, recovery and pace assertions over %d tracks',checks,#content.tracks))
+print(string.format('TRACKS PASS: %d registry-wide gate, grid, AI field, route, recovery and pace assertions over %d tracks',checks,#selected))
 return checks

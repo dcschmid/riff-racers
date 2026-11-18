@@ -1,0 +1,23 @@
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT audit=null
+RESULT nodes=50
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+CHECK PASS  O-02 the offer holds five highlights, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  O-04 the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented [["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"]]
+CHECK PASS  O-05 in the order the edit plays them: it builds toward the strongest moment (scores never fall) [{"labels": ["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"], "scores": [70, 75, 80, 80, 90]}]
+CHECK PASS  O-06 the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one [{"total": 33.5, "estimate": 36.1}]
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  O-07 the layout audit finds no clipped, overlapping or edge-crossing text on the offer [{"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  O-08 focus starts on WATCH HIGHLIGHTS [1]
+RESULT after_first={"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  F-01 the first offer was skipped: nothing pending, nothing saved [{"state": "RESULTS", "trace": {"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  F-02 RACE AGAIN loads a second race [["RACE_LOADING"]]
+RESULT second_race_start={"state": "RACE_LOADING", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  F-03 nothing of the first edit is left at the start of the second race (no pending flag, no error, no replay, no library return) [{"state": "RACE_LOADING", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+RESULT second_offer={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT second_trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  F-04 the second race offers its own highlights, with the same screen: five rows, pending, focus on WATCH [{"first": {"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}, "second": {"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}, "trace": {"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  F-05 the second offer skipped too: results, nothing pending, nothing saved [{"state": "RESULTS", "trace": {"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final 1280x720 followup: 13 checks, 0 failed

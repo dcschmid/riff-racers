@@ -92,7 +92,7 @@ Die Details und die Probe-Ergebnisse stehen in `docs/engineering/defold-1.14.1/0
 
 | Funktion | Befund (Vorgängersprint + hier) | Priorität |
 |---|---|---|
-| Runtime-Vektor-Fonts | schärfer (+30 % Kantengradient), Glyph-Banks 447→114 KB, **aber** kein SDF-Rückfall, Outline/Schatten bleiben SDF; jede HUD-Szene müsste angepasst werden | niedrig — Owner-Auftrag, wenn gewünscht |
+| Runtime-Vektor-Fonts | schärfer (+30 % Kantengradient), Glyph-Banks 114→447 KB (Vector mit Outline-Daten, 198 KB ohne; ursprünglich vertauscht berichtet, korrigiert in Paket 18), **aber** kein SDF-Rückfall, Outline/Schatten bleiben SDF; jede HUD-Szene müsste angepasst werden | niedrig — Owner-Auftrag, wenn gewünscht |
 | Gain/Pan pro Play-ID | funktioniert unabhängig (A/B belegt); nützlich für räumliche Motorgeräusche | mittel — Feature für später, nicht in diesem Sprint |
 | Lua-DAP-Debugging | Breakpoints in Funktion/Koroutine/GUI belegt, nur loopback, nur Debug-Engine | Entwicklerwerkzeug — nutzbar sofort |
 | Desktop-MP4-Aufnahme | H.264, hier als Frame-Quelle für die Mini-Tests verwendet (zuverlässig, nur Debug-Engine) | Entwicklerwerkzeug — nutzbar |

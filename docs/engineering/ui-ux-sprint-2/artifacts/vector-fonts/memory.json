@@ -1,0 +1,147 @@
+{
+ "compiled_bytes": {
+  "sdf": {
+   "_generated_Lato-BlackItalic_48336df7b7bd46bd.glyph_bankc": 76617,
+   "_generated_Lato-Bold_624f0e05a617dd6b.glyph_bankc": 37600,
+   "fonts/display.fontc": 685,
+   "fonts/label.fontc": 678,
+   "game.arcd": 173577,
+   "game.arci": 1408,
+   "game.dmanifest": 1445,
+   "game.projectc": 5030,
+   "probe.guic": 98164
+  },
+  "vec": {
+   "_generated_Lato-BlackItalic_3fed6d5b62f033ef.glyph_bankc": 95876,
+   "_generated_Lato-Bold_bc037c95223eb404.glyph_bankc": 102092,
+   "fonts/display.fontc": 688,
+   "fonts/label.fontc": 681,
+   "game.arcd": 226841,
+   "game.arci": 1408,
+   "game.dmanifest": 1446,
+   "game.projectc": 5030,
+   "probe.guic": 100618
+  },
+  "vecfx": {
+   "_generated_Lato-BlackItalic_a6062675698b01c8.glyph_bankc": 278083,
+   "_generated_Lato-Bold_bc88ac813037f3ef.glyph_bankc": 168794,
+   "fonts/display.fontc": 689,
+   "fonts/label.fontc": 682,
+   "game.arcd": 475925,
+   "game.arci": 1408,
+   "game.dmanifest": 1446,
+   "game.projectc": 5030,
+   "probe.guic": 100618
+  }
+ },
+ "runs": [
+  {
+   "family": "sdf",
+   "rep": 0,
+   "memory": {
+    "rss_kb": 111772,
+    "pss_kb": 70086,
+    "drm_vram_kib": 26680,
+    "drm_gtt_kib": 5456
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "vec",
+   "rep": 0,
+   "memory": {
+    "rss_kb": 112212,
+    "pss_kb": 70708,
+    "drm_vram_kib": 27472,
+    "drm_gtt_kib": 6212
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "vecfx",
+   "rep": 0,
+   "memory": {
+    "rss_kb": 120032,
+    "pss_kb": 78446,
+    "drm_vram_kib": 32588,
+    "drm_gtt_kib": 6228
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "vecfx",
+   "rep": 1,
+   "memory": {
+    "rss_kb": 119888,
+    "pss_kb": 78275,
+    "drm_vram_kib": 32588,
+    "drm_gtt_kib": 6228
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "vec",
+   "rep": 1,
+   "memory": {
+    "rss_kb": 111972,
+    "pss_kb": 70422,
+    "drm_vram_kib": 27472,
+    "drm_gtt_kib": 6216
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "sdf",
+   "rep": 1,
+   "memory": {
+    "rss_kb": 111568,
+    "pss_kb": 70009,
+    "drm_vram_kib": 26680,
+    "drm_gtt_kib": 5460
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "sdf",
+   "rep": 2,
+   "memory": {
+    "rss_kb": 111616,
+    "pss_kb": 69968,
+    "drm_vram_kib": 26680,
+    "drm_gtt_kib": 5460
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "vec",
+   "rep": 2,
+   "memory": {
+    "rss_kb": 112120,
+    "pss_kb": 70514,
+    "drm_vram_kib": 27472,
+    "drm_gtt_kib": 6216
+   },
+   "errors": [],
+   "exit": 0
+  },
+  {
+   "family": "vecfx",
+   "rep": 2,
+   "memory": {
+    "rss_kb": 118500,
+    "pss_kb": 76940,
+    "drm_vram_kib": 32592,
+    "drm_gtt_kib": 6228
+   },
+   "errors": [],
+   "exit": 0
+  }
+ ]
+}

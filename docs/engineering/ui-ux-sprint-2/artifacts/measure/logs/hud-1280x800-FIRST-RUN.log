@@ -1,0 +1,61 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 33% Working
+ 33% Reading classes
+2026-11-13 09:03:13 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-13 09:03:16 INFO    Engine build took 1,644000 s 
+ 95% Building engine
+ 95% Building
+2026-11-13 09:03:20 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-13 09:03:20 INFO    Build tasks 
+2026-11-13 09:03:20 INFO    Build tasks took 0,494000 s 
+100% Building
+HUD SHOTS 1280x800 live ok, HUD nodes 535
+Traceback (most recent call last):
+  File "<repo>/tools/validation/hud_shots_probe.py", line 218, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "<repo>/tools/validation/hud_shots_probe.py", line 217, in main
+    for name in names:CASES[name](size,out)
+                      ~~~~~~~~~~~^^^^^^^^^^
+  File "<repo>/tools/validation/hud_shots_probe.py", line 145, in preview
+    run.wait('SHELL_STATE RACE')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tools/validation/menu_probe.py", line 85, in wait
+    if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text or self.process.poll() is not None: raise RuntimeError('Engine failure: '+text[-2200:])
+                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Engine failure: ERROR:ENGINE: Unable to create engine web-server (-1)
+INFO:DLIB: Log server started on port 40805
+dmengine: /home/runner/work/defold/defold/engine/profiler/src/basic/profiler_basic.cpp:718: ProfileResult ScopeEnd(void *, const char *, uint64_t): Assertion `td->m_CurrentSample != 0' failed.
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+ERROR:CRASH: CALL STACK:
+
+
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x61bf17) [0x55ecc1071f17]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x61c0d3) [0x55ecc10720d3]
+ERROR:CRASH: /lib64/libc.so.6(+0x19fb0) [0x7fc12ec20fb0]
+ERROR:CRASH: /lib64/libc.so.6(+0x74d0c) [0x7fc12ec7bd0c]
+ERROR:CRASH: /lib64/libc.so.6(gsignal+0x1e) [0x7fc12ec20e8e]
+ERROR:CRASH: /lib64/libc.so.6(abort+0x26) [0x7fc12ec087b3]
+ERROR:CRASH: /lib64/libc.so.6(+0x2804) [0x7fc12ec09804]
+ERROR:CRASH: /lib64/libc.so.6(__assert_fail+0xb5) [0x7fc12ec18d45]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x1de742) [0x55ecc0c34742]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x1d5a19) [0x55ecc0c2ba19]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x53c3eb) [0x55ecc0f923eb]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x55a4bd) [0x55ecc0fb04bd]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x5a8ed4) [0x55ecc0ffeed4]
+ERROR:CRASH: /lib64/libc.so.6(+0x72c42) [0x7fc12ec79c42]
+ERROR:CRASH: /lib64/libc.so.6(+0xf65ac) [0x7fc12ecfd5ac]
+ERROR:CRASH: 
+
+
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x800x24', 'python3', 'tools/validation/hud_shots_probe.py', '<repo>/build/engines/debug/combined/x86_64-linux/dmengine', '1280x800', 'live', 'preview']' returned non-zero exit status 1.

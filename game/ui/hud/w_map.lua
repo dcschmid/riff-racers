@@ -1,16 +1,17 @@
--- The mini-map (cluster MM, left edge, vertical middle): the track as a continuous ribbon (a dark under-stroke with a light core, so
+-- The mini-map (cluster MM, right edge, vertical middle; left edge until UI sprint 2, package 09, when the line audit found it under the road ahead in 8 % of the frames): the track as a continuous ribbon (a dark under-stroke with a light core, so
 -- it reads over any sky), the start line, every rival as a round dot and the player as a ring with a pulsing halo in the world
 -- accent. North-up and static: the map never rotates, so it never competes with the chase view. The outline is sampled once per
--- track (game.ui.hud.present `map`); only the kart dots move. Local origin: the cluster anchor (left edge, vertical middle), y up.
+-- track (game.ui.hud.present `map`); only the kart dots move. Local origin: the cluster anchor (right edge, vertical middle), y up.
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local present=require "game.ui.hud.present"
+local calm=require "game.ui.common.calm"
 local M={}
-local CX=86                                    -- map centre inside the cluster
+local CX=-86                                   -- map centre inside the cluster (left of the anchor at the right edge)
 local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 function M.build(scene,g)
     local w={last={},under={},core={},rivals={},rival_rims={}}
-    w.pool=ui.shape(scene,g,"soft",CX,0,236,220,{pivot=gui.PIVOT_CENTER});ui.tint(w.pool,tokens.scrim,.3)
+    w.pool=ui.shape(scene,g,"soft",CX,0,180,166,{pivot=gui.PIVOT_CENTER});ui.tint(w.pool,tokens.scrim,.3)
     for i=1,present.MAP.dots do w.under[i]=ui.box(scene,g,CX,0,6,7.5,{pivot=gui.PIVOT_CENTER});ui.tint(w.under[i],tokens.scrim,.82) end
     for i=1,present.MAP.dots do w.core[i]=ui.box(scene,g,CX,0,6,3.6,{pivot=gui.PIVOT_CENTER});ui.tint(w.core[i],tokens.white,.95) end
     w.start=ui.box(scene,g,CX,0,4,16,{pivot=gui.PIVOT_CENTER})
@@ -38,7 +39,7 @@ function M.apply(w,v,t)
         for _,n in ipairs(singles(w)) do ui.show(n,true) end
     end
     ui.tint(w.start,v.accent);ui.tint(w.ring,v.accent)
-    ui.tint(w.halo,v.accent,.5+.25*math.sin((t or 0)*5))
+    ui.tint(w.halo,v.accent,.5+(calm.flashes() and 0 or .25*math.sin((t or 0)*5)))
     if last.key~=map.key then
         last.key=map.key
         local n=#map.points

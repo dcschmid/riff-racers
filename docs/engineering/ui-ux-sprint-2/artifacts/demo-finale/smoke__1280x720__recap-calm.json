@@ -1,0 +1,176 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "recap-calm",
+ "recap": {
+  "stages": "iron_chorus:mika_blaze:1ST:25|razorline_riot:tex_rivers:2ND:20|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:mika_blaze:1ST:25|frostfire_run:mika_blaze:1ST:25",
+  "season": "4/5/120",
+  "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+ },
+ "oracle": {
+  "stages": "iron_chorus:mika_blaze:1ST:25|razorline_riot:tex_rivers:2ND:20|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:mika_blaze:1ST:25|frostfire_run:mika_blaze:1ST:25",
+  "season": "4/5/120",
+  "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+ },
+ "footers": [
+  [
+   "show",
+   "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_SKIP_SHOW"
+  ]
+ ],
+ "nodes": 323,
+ "footers_after_skip": [
+  [
+   "show",
+   "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_SKIP_SHOW"
+  ],
+  [
+   "calm",
+   "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_CONTINUE"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "R01",
+   "description": "the recap's stages (track : winner : the player's finish : points), season (wins / podiums / points) and trophy equal the oracle: a title winner, five synthetic races through the production rules",
+   "status": "PASS",
+   "detail": {
+    "got": {
+     "stages": "iron_chorus:mika_blaze:1ST:25|razorline_riot:tex_rivers:2ND:20|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:mika_blaze:1ST:25|frostfire_run:mika_blaze:1ST:25",
+     "season": "4/5/120",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    },
+    "want": {
+     "stages": "iron_chorus:mika_blaze:1ST:25|razorline_riot:tex_rivers:2ND:20|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:mika_blaze:1ST:25|frostfire_run:mika_blaze:1ST:25",
+     "season": "4/5/120",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    }
+   }
+  },
+  {
+   "id": "R02",
+   "description": "five stages, one per track of the championship, in route order",
+   "status": "PASS",
+   "detail": "iron_chorus:mika_blaze:1ST:25|razorline_riot:tex_rivers:2ND:20|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:mika_blaze:1ST:25|frostfire_run:mika_blaze:1ST:25"
+  },
+  {
+   "id": "R03",
+   "description": "with REDUCED MOTION the show still starts on its first state and the footer says SKIP SHOW",
+   "status": "PASS",
+   "detail": [
+    [
+     "show",
+     "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_SKIP_SHOW"
+    ]
+   ]
+  },
+  {
+   "id": "R04",
+   "description": "the finale stays inside the audit's guide value for stage screens (500 GUI nodes; 429 before the recap at 1280x800, the hard limit of shell.gui is 1024)",
+   "status": "PASS",
+   "detail": 323
+  },
+  {
+   "id": "R05",
+   "description": "one Esc skips the show once",
+   "status": "PASS",
+   "detail": 1
+  },
+  {
+   "id": "R06",
+   "description": "after the show the footer says ESC / B CONTINUE (it said SKIP SHOW)",
+   "status": "PASS",
+   "detail": [
+    [
+     "calm",
+     "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_CONTINUE"
+    ]
+   ]
+  },
+  {
+   "id": "R07",
+   "description": "the recap does not open by itself",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "R08",
+   "description": "Tab opens the recap",
+   "status": "PASS",
+   "detail": [
+    "true"
+   ]
+  },
+  {
+   "id": "R09",
+   "description": "with the recap open the footer names what closes it",
+   "status": "PASS",
+   "detail": [
+    [
+     "open",
+     "ENTER_/_A_CONTINUE_Y_/_TAB_CLOSE_RECAP_ESC_/_B_CLOSE_RECAP"
+    ]
+   ]
+  },
+  {
+   "id": "R10",
+   "description": "Esc with the recap open closes only the recap (the finale stays, nothing is saved or left)",
+   "status": "PASS",
+   "detail": {
+    "views": [
+     "false"
+    ],
+    "states": []
+   }
+  },
+  {
+   "id": "R11",
+   "description": "Tab opens it and Tab closes it again",
+   "status": "PASS",
+   "detail": [
+    "true",
+    "false"
+   ]
+  },
+  {
+   "id": "R12",
+   "description": "Enter on CELEBRATE & CONTINUE leaves for the hub (one confirmation)",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "R13",
+   "description": "no script or resource error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Tab"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Tab"
+  ],
+  [
+   "key",
+   "Tab"
+  ],
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

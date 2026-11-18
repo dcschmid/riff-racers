@@ -30,6 +30,28 @@ local function mix(a,b,k) return {a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[
 M.REST={pos={-.45,2.3,9.4},target={-.45,1.15,0}}
 -- Final show timeline (scene seconds): the giant trophy leaves at `trophy_out`, occupants appear in order, the champion lifts at `lift`.
 M.FINAL={crane=2.5,trophy_out=2.7,push=6.0,enter={[3]=3.1,[2]=3.7,[1]=4.4},lift=4.6,done=9.5}
+-- Race podium timeline (scene seconds): the occupants appear third, second, winner. The GUI of the finish screen follows the same numbers.
+M.RACE_ENTER={[3]=.9,[2]=1.5,[1]=2.2}
+-- A close finish (ui/championship/close_finish.lua) is a camera flash: one soft pulse of white light on the stage when the better of the two drivers appears.
+-- A single event of well under a second, never repeated, never a strobe, and absent with REDUCED STAGE FLASHES / REDUCED MOTION. Returns the extra light intensity.
+M.FLASH={rise=.07,fall=.38,gain=2.6,length=1.6}
+function M.flash(call,t,reduced)
+    if not call or reduced or not M.RACE_ENTER[call.place or 0] then return 0 end
+    local d=t-M.RACE_ENTER[call.place]
+    if d<=0 or d>=M.FLASH.length then return 0 end
+    return M.FLASH.gain*math.min(1,d/M.FLASH.rise)*math.exp(-d/M.FLASH.fall)
+end
+-- The champion's trophy reaches its final pose about 3 s into the trophy_raise clip (every rig's clip is the same 5.97 s; the forearm stops moving at 3.5 s, the upper arm
+-- at 2.9 s). Then the gold key light swells once, warm and slow, and settles: the cup catches the light. Present only in the finale, once, never repeated, and absent with
+-- REDUCED STAGE FLASHES / REDUCED MOTION and after a skip (the trophy is then held up from the start). Returns the extra intensity of the gold key.
+M.GLINT={at=M.FINAL.enter[1]+3.0,rise=.4,fall=1.1,gain=3.2,length=4.0}
+function M.glint(t,reduced)
+    if reduced then return 0 end
+    local d=t-M.GLINT.at
+    if d<=0 or d>=M.GLINT.length then return 0 end
+    local up=math.min(1,d/M.GLINT.rise)
+    return M.GLINT.gain*up*up*math.exp(-d/M.GLINT.fall)
+end
 -- Camera rigs. Returns position, target, vertical fov (radians) for a scene time t.
 -- race: sweep in from low left, settle on a front shot, breathe. final: a longer crane-and-orbit for the champion.
 function M.camera(kind,t,reduced)
@@ -76,21 +98,35 @@ function M.plate(i,kind,t,reduced,y)
     if not sx then return nil end
     return sx,y+(sy-ry)
 end
+-- Plate centres on the canvas never closer than one plate and a gap (package 13). The finale's wide shot puts the camera so far away that the three steps are about
+-- as little as 175 units apart (t = 5.3 s; closer than a plate and a gap from 0.7 s to 8.3 s) while a name plate is 250 wide: the champion's plate was covered by the
+-- other two. Anchored on the winner's plate, the second goes left and the third right when they are closer than that; at the resting framing the steps are already
+-- 287 apart, so nothing moves there. xs: {[1]=x,[2]=x,[3]=x} (any may be missing).
+M.PLATE={w=250,gap=8}
+function M.spread(xs)
+    local min=M.PLATE.w+M.PLATE.gap
+    local out={xs[1],xs[2],xs[3]}
+    if out[1] and out[2] then out[2]=math.min(out[2],out[1]-min) end
+    if out[1] and out[3] then out[3]=math.max(out[3],out[1]+min) end
+    return out
+end
 -- Giant trophy of the finale: where it stands and how it leaves (scale, height) at scene time t.
 function M.trophy(t)
     local out=M.FINAL.trophy_out
     local k=smooth((t-out)/.7)
     return {x=0,y=1.75+1.2*k,z=0.2,scale=4.6*(1-k)+.001,spin=t*.6}
 end
-function M.pools(theme,mode,t)
+function M.pools(theme,mode,t,call,reduced)
     local pulse=1+.05*math.sin(t*2.1)
     local gold={1,.78,.34}
     local out={
-        {position={0,4.2,3.4},radius=7.5,color=gold,intensity=(mode=="final" and 1.35 or 1.0)*pulse},
+        {position={0,4.2,3.4},radius=7.5,color=gold,intensity=(mode=="final" and 1.35 or 1.0)*pulse+(mode=="final" and M.glint(t,reduced) or 0)},
         {position={-3.4,3.2,2.4},radius=6.2,color=theme.accent,intensity=.85},
         {position={3.4,3.2,2.4},radius=6.2,color=theme.secondary,intensity=.85},
         {position={0,2.5,-3},radius=9,color={.35,.2,.8},intensity=.6},
     }
+    local flash=mode=="race" and M.flash(call,t,reduced) or 0
+    if flash>0 then out[#out+1]={position={0,3.4,4.6},radius=8.5,color={1,.95,.82},intensity=flash} end
     if mode=="final" then
         -- Searchlights sweeping the crowd side to side while the champion is crowned.
         out[5]={position={math.sin(t*.9)*4.5,3.6,4.2},radius=5.5,color=theme.accent,intensity=.7}

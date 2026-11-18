@@ -1,0 +1,14 @@
+[
+  {
+    "case": "C4-confirm-ignored-in-countdown",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE"
+    }
+  }
+]

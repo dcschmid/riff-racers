@@ -13,8 +13,8 @@ local M={}
 local COPY={
  audio="Adjust the five volume levels now. Choose a preset for your mix.",
  graphics="Quality adapts scene detail and 3D resolution. Menus and HUD stay sharp.",
- gameplay="Keep racing comfortable. Assists keep their own setup and race snapshot.",
- accessibility="Clear feedback, steadier lights and comfortable race information.",
+ gameplay="Race intro, camera and driver reactions. Assists keep their own setup and race snapshot.",
+ accessibility="HUD size and detail, steadier lights, calmer motion and clearer menus.",
  credits="People, tools and registered licences. Credits open outside a race.",
 }
 local function paragraph(self,text,x,y,width,size)

@@ -1,0 +1,54 @@
+{
+ "tag": "after",
+ "size": "1280x800",
+ "case": "quick-p7",
+ "facts": {
+  "title": "KIRA PULSE WINS",
+  "primary": "retry",
+  "footer": "ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS",
+  "card": "YOUR RACE | 7TH | 3:54.700   +10.200 | NEW BEST | +1,250 FANS",
+  "series": "none"
+ },
+ "actions": [
+  "retry",
+  "results_difficulty",
+  "results_tracks",
+  "results_next",
+  "main_menu",
+  "tables"
+ ],
+ "focus": 1,
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers its one next step first, FULL RESULTS and the details page",
+   "status": "PASS",
+   "detail": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "results_next",
+    "main_menu",
+    "tables"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F-03",
+   "description": "the card names the player's place and the gap to the winner",
+   "status": "PASS",
+   "detail": "YOUR RACE | 7TH | 3:54.700   +10.200 | NEW BEST | +1,250 FANS"
+  },
+  {
+   "id": "F-06",
+   "description": "the footer names no key that does nothing (no CLOSE TABLES while closed)",
+   "status": "PASS",
+   "detail": "ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS"
+  }
+ ]
+}

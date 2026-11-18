@@ -97,12 +97,13 @@ function M.update(self,dt)
     local k=motion.seg(T-c.changed,0,.2,motion.outcubic)
     for id,g in pairs(self.previews) do
         local on=id==c.shown
-        gui.set_position(g,vmath.vector3(on and (1-k)*18 or 0,0,0));gui.set_color(g,vmath.vector4(1,1,1,on and k or 0))
+        gui.set_position(g,vmath.vector3(on and motion.travel((1-k)*18) or 0,0,0));gui.set_color(g,vmath.vector4(1,1,1,on and k or 0))
     end
 end
 function M.action(self,name,action)
     if view.move(self,name) then return end
     if name=="confirm" then
+        if view.carried(action) then return end      -- the second half of a double tap on CONTINUE in the lobby must not choose a mode unseen
         local command,why=view.target(self,action)
         if command then view.send(command) elseif why=="disabled" then audio.play("disabled") end
     elseif name=="back" then view.send("coop_back") end

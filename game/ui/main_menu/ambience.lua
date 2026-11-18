@@ -24,6 +24,7 @@ function M.update(self,T,fade)
     local f,a=self.f,self.amb
     local colors=self.ui_theme and self.ui_theme.colors or COLORS
     fade=fade*(self.ui_theme and self.ui_theme.ambience or 1)
+    if require("game.core.preferences.runtime").get("accessibility.reduced_brightness") then fade=fade*.5 end      -- REDUCED BRIGHT EFFECTS: half the haze, beams and dust (Credits alone had this)
     local cx=f.x0+f.vw*.73
     local haze={{cx-130,492,610,450,colors[2],.18},{cx+150,405,530,420,colors[1],.15},
         {cx,220,760,165,self.ui_theme and colors[3] or {.3,.14,.65},.20}}

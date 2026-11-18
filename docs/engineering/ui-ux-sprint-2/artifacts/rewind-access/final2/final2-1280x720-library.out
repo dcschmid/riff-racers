@@ -1,0 +1,28 @@
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+RESULT nodes=50
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+CHECK PASS  O-02 the offer holds five highlights, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  O-04 the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented [["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"]]
+CHECK PASS  O-05 in the order the edit plays them: it builds toward the strongest moment (scores never fall) [{"labels": ["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"], "scores": [70, 75, 80, 80, 90]}]
+CHECK PASS  O-06 the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one [{"total": 33.5, "estimate": 36.1}]
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  O-07 the layout audit finds no clipped, overlapping or edge-crossing text on the offer [{"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  O-08 focus starts on WATCH HIGHLIGHTS [1]
+CHECK PASS  L-01 Esc during the replay ends the edit early and the Esc hammered right after it does not answer the question: the save question stays (every highlight is still kept) [["REWIND_SAVE"]]
+CHECK PASS  L-02 the question's default is DISCARD, the focus moves to SAVE HIGHLIGHTS [2]
+CHECK PASS  L-03 Save: one file, results [{"state": "RESULTS", "files": ["rewind-access-1844505-rewind-v1-1.json"]}]
+RESULT result_actions=["retry", "results_difficulty", "results_tracks", "next_track", "results_next", "main_menu", "tables", "rewind_library"]
+CHECK PASS  L-04 SAVED HIGHLIGHTS opens the library [["REWIND_LIBRARY"]]
+RESULT library_audit={"window": "1280x720", "u": "1.000", "items": "7", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  L-05 the layout audit finds no clipped, overlapping or edge-crossing text in the library [{"window": "1280x720", "u": "1.000", "items": "7", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+RESULT library_focus={"right": 2, "down": 3, "up": 1}
+CHECK PASS  L-06 one saved set: Right reaches its DELETE, Down reaches BACK, Up returns to the set [{"right": 2, "down": 3, "up": 1}]
+CHECK PASS  L-07 the first press on DELETE only arms it (CONFIRM DELETE), the file stays [{"armed": "rewind_delete_1", "files": ["rewind-access-1844505-rewind-v1-1.json"]}]
+CHECK PASS  L-08 Esc disarms and stays in the library [{"armed": "none", "state": "REWIND_LIBRARY"}]
+CHECK PASS  L-09 an armed DELETE disarms by itself after four seconds [{"armed": "none", "state": "REWIND_LIBRARY"}]
+CHECK PASS  L-10 pressing DELETE twice deletes the set [[]]
+CHECK PASS  L-11 BACK TO RESULTS returns to the finish [["RESULTS"]]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final2 1280x720 library: 19 checks, 0 failed

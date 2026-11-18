@@ -1,0 +1,351 @@
+[
+  {
+    "case": "I1-skip-confirm",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.01,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I2-skip-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.0,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I3-skip-start",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.01,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I4-skip-at-grid",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.01,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I5-skip-at-rev",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.23,
+      "to_racing": 3.01,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I6-skip-spam-confirm",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "inputs": 8
+    }
+  },
+  {
+    "case": "I6b-skip-spam-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "inputs": 8
+    }
+  },
+  {
+    "case": "I7-natural-end",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 6.94,
+      "seen": true
+    }
+  },
+  {
+    "case": "I8-held-throttle",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "samples_held": 2,
+      "max_throttle_held": 0.0,
+      "max_speed_held": 0.0,
+      "max_speed_after_press": 25.0,
+      "max_throttle_after_press": 1.0
+    }
+  },
+  {
+    "case": "I9-skip-click",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "clicked": true,
+      "to_countdown": 0.48
+    }
+  },
+  {
+    "case": "C1-pause-in-countdown-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "after_countdown_start": 0.5,
+      "countdown": 1,
+      "racing": 1,
+      "pause": 1,
+      "states": "RACE>PAUSE>RACE",
+      "resume_s": 0.23,
+      "active_countdown": 2.93
+    }
+  },
+  {
+    "case": "C2-pause-in-countdown-start",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "note": "keyboard: Enter is Confirm, swallowed in the countdown (C4); the keyboard pauses with Esc (C1)"
+    }
+  },
+  {
+    "case": "C3-pause-burst-countdown",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 3,
+      "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE",
+      "inputs": 6,
+      "end": "RACE"
+    }
+  },
+  {
+    "case": "C4-confirm-ignored-in-countdown",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE"
+    }
+  },
+  {
+    "case": "C5-pause-around-go",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 6,
+      "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE",
+      "end": "RACE",
+      "live": true,
+      "toggles": 6
+    }
+  },
+  {
+    "case": "C6-pad-reconnect-in-countdown",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "note": "pad only"
+    }
+  },
+  {
+    "case": "P1-pause-start-resume-primary",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "open_s": 0.23,
+      "first_focus": "1",
+      "resume_s": 0.23,
+      "inputs": 1,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P2-pause-resume-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "open_s": 0.24,
+      "first_focus": "1",
+      "resume_s": 0.23,
+      "inputs": 1,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P2b-pause-resume-start",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "open_s": 0.24,
+      "first_focus": "1",
+      "resume_s": 0.25,
+      "inputs": 1,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P2c-pause-click-resume",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "clicked": true,
+      "resume_s": 0.46,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P3-toggle-burst",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "toggles": 10,
+      "states": "PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE",
+      "end": "RACE",
+      "alternates": true,
+      "pause_ui_ok": true
+    }
+  },
+  {
+    "case": "P4-retry-cancel-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "dialog": true,
+      "default_focus": "?",
+      "closed": true,
+      "focus_after": "3",
+      "paused": true,
+      "resumes": true
+    }
+  },
+  {
+    "case": "P5-retry-cancel-no",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "dialog": true,
+      "default_focus": "?",
+      "closed": true,
+      "focus_after": "3",
+      "paused": true,
+      "resumes": true
+    }
+  },
+  {
+    "case": "P6-exit-cancel-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "dialog": true,
+      "default_focus": "?",
+      "closed": true,
+      "focus_after": "6",
+      "paused": true,
+      "resumes": true
+    }
+  },
+  {
+    "case": "P7-retry-double-confirm",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 0,
+      "racing": 0,
+      "pause": 0,
+      "states": "RACE_INTRO",
+      "intro_survived": true,
+      "state": "RACE_INTRO"
+    }
+  },
+  {
+    "case": "P8-exit-yes",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "main_menu": true,
+      "errors": false
+    }
+  }
+]

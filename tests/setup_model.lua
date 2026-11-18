@@ -33,7 +33,7 @@ for i,d in ipairs(difficulty.data) do
     check(model.PRESENT[d.id] and row.feel==d.character and #row.feel>0,"tier "..d.id.." uses its configured character")
     check(row.laps==2*i+1,"tier "..d.id.." exposes its selected lap count")
     check(#row.name<=14,"tier name fits the card and the display title: "..row.name)
-    check(#widgets.wrap(row.description,44)<=3,"tier description fits the panel: "..d.id)
+    check(#row.description>0,"tier has a description: "..d.id)      -- fit: measured in tests/ui_text_fit.lua
     if row.recommended then recommended=recommended+1;check(row.id==difficulty.default_id and row.tone=="core","recommended tier is the default core tier") end
 end
 check(recommended==1,"exactly one recommended tier")
@@ -121,7 +121,7 @@ check(assists.build(settings,{tour=true}).tour,"tour flag passes through")
 for _,id in ipairs({"auto_recovery","track_guidance"}) do
     for _,on in ipairs({true,false}) do
         local text=assists.effect(id,on)
-        check(#text>0 and #widgets.wrap(text,44)<=3,"effect copy fits: "..id.." "..tostring(on))
+        check(#text>0,"effect copy exists: "..id.." "..tostring(on))      -- fit: measured in tests/ui_text_fit.lua
     end
     check(assists.effect(id,true)~=assists.effect(id,false),"effect copy differs per state: "..id)
 end
@@ -135,7 +135,7 @@ check(assists.set(nil,"auto_recovery",true)==false,"missing settings are rejecte
 check(assists.kicker("DIFFICULTY")=="03 / SET YOUR STAGE  -  YOUR DRIVE" and assists.kicker("SETTINGS")=="YOUR DRIVE" and assists.kicker(nil)=="YOUR DRIVE","kicker follows the origin")
 for _,row in ipairs(a.rows) do
     check(row.alt_effect==assists.effect(row.id,not row.on) and row.alt_effect~=row.effect,"the alternative state is previewed: "..row.id)
-    check(#widgets.wrap(row.alt_effect,56)<=2,"alternative copy fits the panel: "..row.id)
+    check(#row.alt_effect>0,"alternative copy exists: "..row.id)      -- fit: measured in tests/ui_text_fit.lua
 end
 check(a.rows[1].alt_label=="IF YOU SWITCH IT OFF" and a.rows[2].alt_label=="IF YOU SWITCH IT ON","alternative label follows the state")
 for _,kind in ipairs({"keyboard","gamepad","both"}) do check(#assists.ROW_HELP[kind]==3,"row help keeps the three keycaps") end

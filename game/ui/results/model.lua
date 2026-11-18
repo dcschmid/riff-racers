@@ -24,15 +24,46 @@ function M.window(list,max)
     local first=math.max(1,math.min(n-max+1,player-math.floor(max/2)))
     return first,first+max-1
 end
+-- Seconds behind the winner as "+1.700" (under a minute) or "+1:02.300"; nil for a tie or a missing time. Derived from the
+-- committed total times only, never recomputed from the race.
+local function gap_text(d)
+    if not d or d<=0 then return nil end
+    return d<60 and string.format("+%.3f",d) or "+"..standings.time(d)
+end
+M.gap_text=gap_text
+local function leader_time(list)
+    for _,x in ipairs(list) do if x.position==1 and x.status=="finished" then return x.total_time end end
+end
 local function field(list)
     local rows={}
     local first,last=M.window(list)
+    local lead=leader_time(list)
     for i=first,last do
         local r=list[i]
+        local finished=r.status=="finished"
         rows[#rows+1]={position=r.position,label=string.format("%02d",r.position),name=r.driver_name or "",player=r.is_player==true,
-            time=r.status=="finished" and standings.time(r.total_time) or r.status=="dnf" and "DNF" or "RACING"}
+            time=finished and standings.time(r.total_time) or r.status=="dnf" and "DNF" or "RACING",
+            gap=finished and r.position>1 and lead and r.total_time and gap_text(r.total_time-lead) or nil}
     end
     return rows,#list
+end
+-- The one extra line of the RESULTS statistics: WIN MARGIN (to the runner-up) for the winner, GAP TO 1ST for everyone else.
+-- Only finished rows count; a missing time or a dead heat leaves the row out instead of inventing a number.
+function M.margin_row(r)
+    local winner,second,player
+    for _,x in ipairs(r.standings or {}) do
+        if x.status=="finished" and x.total_time then
+            if x.position==1 then winner=x elseif x.position==2 then second=x end
+        end
+        if x.is_player then player=x end
+    end
+    if not winner or not player or player.status~="finished" or not player.total_time then return end
+    if player.position==1 then
+        local g=second and gap_text(second.total_time-winner.total_time)
+        return g and {"WIN MARGIN",g} or nil
+    end
+    local g=gap_text(player.total_time-winner.total_time)
+    return g and {"GAP TO 1ST",g} or nil
 end
 local function badges(cp)
     local list={}
@@ -120,10 +151,6 @@ local function cue_list(m,t,page)
 end
 -- Podium: places 1-3 of the finalized field. Only a finished row can stand on it (a DNF or unfinished racer never does,
 -- so a small or thinned field leaves slots empty instead of inventing a result); gaps are measured to the winner.
-local function gap_text(d)
-    if not d or d<=0 then return nil end
-    return d<60 and string.format("+%.3f",d) or "+"..standings.time(d)
-end
 function M.podium(r)
     local list,slots,winner=r.standings or {},{},nil
     for place=1,3 do
@@ -186,6 +213,8 @@ function M.build(r,ctx,page)
     -- Page 1 shows only what the finish card did not: the clock, laps and standings. Score and difficulty are page 2.
     m.stats={{"RACE TIME",standings.time(r.total_time)},{"BEST LAP",standings.time(r.best_lap)},
         {"LAPS",tostring(r.lap_count or require("game.core.race.difficulty").get(r.difficulty).lap_count)}}
+    local margin=M.margin_row(r)
+    if margin then m.stats[#m.stats+1]=margin end
     if not r.already_awarded then
         m.fans={amount=r.progression_earned or 0,text="+"..M.thousands(r.progression_earned),
             total=ctx.profile and ctx.profile.fans and M.thousands(ctx.profile.fans) or nil}

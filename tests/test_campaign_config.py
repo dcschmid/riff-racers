@@ -3,6 +3,7 @@ import json,shutil,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools/validation'))
+sys.path.insert(0,str(ROOT/'tools/asset_import'))   # track_paths: the file used to rely on another test having added this path
 from foundation import validate
 class CampaignConfig(unittest.TestCase):
     def invalid(self,change,message):

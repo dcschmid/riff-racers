@@ -1,0 +1,83 @@
+{
+  "tag": "before2",
+  "size": "1280x720",
+  "case": "offer",
+  "states": [
+    "RACE_FINISH",
+    "RESULTS",
+    "REWIND_OFFER"
+  ],
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "nodes": 19,
+  "view": null,
+  "after": {
+    "state": "RESULTS",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds the five labelled moments, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "O-03",
+      "description": "Esc on the offer skips: results next, pending cleared, no clip kept, nothing saved",
+      "status": "FAIL",
+      "detail": {
+        "state": "RESULTS",
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "-1",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

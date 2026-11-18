@@ -1,0 +1,3478 @@
+{
+ "runs": {
+  "1280x800/sdf": {
+   "log": "build/vector-font-ab/sdf/run_strings_1280x800_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1280x800__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "node": {
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1,
+       "scale": 1.0908999443054,
+       "rw": 106.99700164795,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2,
+       "scale": 1.0908999443054,
+       "rw": 97.669006347656,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3,
+       "scale": 1.0908999443054,
+       "rw": 102.1129989624,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4,
+       "scale": 1.0908999443054,
+       "rw": 98.615005493164,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5,
+       "scale": 1.0908999443054,
+       "rw": 129.37100219727,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6,
+       "scale": 1.0908999443054,
+       "rw": 84.568000793457,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7,
+       "scale": 1.0908999443054,
+       "rw": 115.24700164795,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8,
+       "scale": 1.0908999443054,
+       "rw": 125.30100250244,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9,
+       "scale": 1.0908999443054,
+       "rw": 85.84400177002,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10,
+       "scale": 1.0908999443054,
+       "rw": 101.8929977417,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11,
+       "scale": 1.0908999443054,
+       "rw": 99.154006958008,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12,
+       "scale": 1.0908999443054,
+       "rw": 108.30599975586,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13,
+       "scale": 1.0908999443054,
+       "rw": 114.36699676514,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14,
+       "scale": 1.0908999443054,
+       "rw": 137.32400512695,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15,
+       "scale": 1.0908999443054,
+       "rw": 165.8030090332,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16,
+       "scale": 1.0908999443054,
+       "rw": 134.33200073242,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17,
+       "scale": 1.0908999443054,
+       "rw": 127.72099304199,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18,
+       "scale": 1,
+       "rw": 455.48809814453,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19,
+       "scale": 1,
+       "rw": 198.47297668457,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20,
+       "scale": 1,
+       "rw": 367.77395629883,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21,
+       "scale": 1.0908999443054,
+       "rw": 476.57498168945,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22,
+       "scale": 1,
+       "rw": 534.21203613281,
+       "rh": 67.200004577637
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23,
+       "scale": 1.4285999536514,
+       "rw": 310.32400512695,
+       "rh": 67.200004577637
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24,
+       "scale": 0.78570002317429,
+       "rw": 309.28802490234,
+       "rh": 67.200004577637
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25,
+       "scale": 0.64289999008179,
+       "rw": 320.79598999023,
+       "rh": 67.200004577637
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26,
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27,
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28,
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29,
+       "scale": 0.78570002317429,
+       "rw": 1231.8039550781,
+       "rh": 67.200004577637
+      },
+      "family": "sdf",
+      "scene": "strings"
+     }
+    ],
+    "READY": [
+     {
+      "scene": "strings",
+      "family": "sdf"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x800/vec": {
+   "log": "build/vector-font-ab/vec/run_strings_1280x800_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1280x800__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1,
+       "rw": 77.81600189209,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2,
+       "rw": 71.031997680664,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3,
+       "rw": 74.264007568359,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4,
+       "rw": 71.720008850098,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5,
+       "rw": 94.088012695312,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6,
+       "rw": 61.504005432129,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7,
+       "rw": 83.816009521484,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8,
+       "rw": 91.12801361084,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9,
+       "rw": 62.431999206543,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10,
+       "rw": 74.10400390625,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11,
+       "rw": 72.112007141113,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12,
+       "rw": 78.767997741699,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13,
+       "rw": 83.176010131836,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14,
+       "rw": 99.872016906738,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15,
+       "rw": 120.58401489258,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16,
+       "rw": 97.696006774902,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17,
+       "rw": 92.888008117676,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18,
+       "rw": 331.26397705078,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19,
+       "rw": 144.34400939941,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20,
+       "rw": 267.47201538086,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21,
+       "rw": 346.60000610352,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22,
+       "rw": 152.63201904297,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23,
+       "rw": 88.663993835449,
+       "scale": 1.4285999536514
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24,
+       "rw": 88.368003845215,
+       "scale": 0.78570002317429
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25,
+       "rw": 91.65599822998,
+       "scale": 0.64289999008179
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26,
+       "rw": 1506.6868896484,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27,
+       "rw": 1506.6868896484,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28,
+       "rw": 1506.6868896484,
+       "scale": 1
+      }
+     },
+     {
+      "family": "vec",
+      "scene": "strings",
+      "node": {
+       "rh": 19.200000762939,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29,
+       "rw": 351.94400024414,
+       "scale": 0.78570002317429
+      }
+     }
+    ],
+    "READY": [
+     {
+      "family": "vec",
+      "scene": "strings"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x800/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_strings_1280x800_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1280x800__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 1,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 106.99700164795,
+       "text": "Mika Blaze"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 2,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 97.669006347656,
+       "text": "Kira Pulse"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 3,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 102.1129989624,
+       "text": "Tex Rivers"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 4,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 98.615005493164,
+       "text": "Nia Solara"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 5,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 129.37100219727,
+       "text": "Rhythm Kaur"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 6,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 84.568000793457,
+       "text": "Zoe Volt"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 7,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 115.24700164795,
+       "text": "Jax Monroe"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 8,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 125.30100250244,
+       "text": "Luca Moretti"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 9,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 85.84400177002,
+       "text": "Leo Cruz"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 10,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 101.8929977417,
+       "text": "Sage Chen"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 11,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 99.154006958008,
+       "text": "Valen Koa"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 12,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 108.30599975586,
+       "text": "Imani Reed"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 13,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 114.36699676514,
+       "text": "Iron Chorus"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 14,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 137.32400512695,
+       "text": "Razorline Riot"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 15,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 165.8030090332,
+       "text": "Cathedral Circuit"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 16,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 134.33200073242,
+       "text": "Thunderforge"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 17,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 127.72099304199,
+       "text": "Frostfire Run"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 18,
+       "rh": 26.400001525879,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 455.48809814453,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 19,
+       "rh": 26.400001525879,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 198.47297668457,
+       "text": "● ○ × — • – “ ” § © ™"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 20,
+       "rh": 26.400001525879,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 367.77395629883,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 21,
+       "rh": 26.400001525879,
+       "scale": 1.0908999443054,
+       "node_error": "attempt to call a nil value",
+       "rw": 476.57498168945,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 22,
+       "rh": 67.200004577637,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 534.21203613281,
+       "text": "CATHEDRAL CIRCUIT"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 23,
+       "rh": 67.200004577637,
+       "scale": 1.4285999536514,
+       "node_error": "attempt to call a nil value",
+       "rw": 310.32400512695,
+       "text": "P4  1:23.456"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 24,
+       "rh": 67.200004577637,
+       "scale": 0.78570002317429,
+       "node_error": "attempt to call a nil value",
+       "rw": 309.28802490234,
+       "text": "Luca Moretti"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 25,
+       "rh": 67.200004577637,
+       "scale": 0.64289999008179,
+       "node_error": "attempt to call a nil value",
+       "rw": 320.79598999023,
+       "text": "1234567890"
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 26,
+       "rh": 26.400001525879,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 2071.6948242188,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens."
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 27,
+       "rh": 26.400001525879,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 2071.6948242188,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens."
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 28,
+       "rh": 26.400001525879,
+       "scale": 1,
+       "node_error": "attempt to call a nil value",
+       "rw": 2071.6948242188,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens."
+      }
+     },
+     {
+      "family": "vecfx",
+      "scene": "strings",
+      "node": {
+       "id": 29,
+       "rh": 67.200004577637,
+       "scale": 0.78570002317429,
+       "node_error": "attempt to call a nil value",
+       "rw": 1231.8039550781,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE"
+      }
+     }
+    ],
+    "READY": [
+     {
+      "family": "vecfx",
+      "scene": "strings"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x800/diff_sdf_vec": {
+   "ink_px": 65779,
+   "mean_abs_diff_on_ink": 0.0662,
+   "frac_ink_px_differing_over_16_255": 0.41,
+   "max_abs_diff": 0.451
+  },
+  "1280x800/diff_sdf_vecfx": {
+   "ink_px": 66872,
+   "mean_abs_diff_on_ink": 0.0703,
+   "frac_ink_px_differing_over_16_255": 0.4315,
+   "max_abs_diff": 0.486
+  },
+  "1280x800/diff_vec_vecfx": {
+   "ink_px": 58376,
+   "mean_abs_diff_on_ink": 0.0075,
+   "frac_ink_px_differing_over_16_255": 0.0,
+   "max_abs_diff": 0.043
+  },
+  "1280x720/sdf": {
+   "log": "build/vector-font-ab/sdf/run_strings_1280x720_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1280x720__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 106.99700164795,
+       "rh": 26.400001525879,
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 97.669006347656,
+       "rh": 26.400001525879,
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 102.1129989624,
+       "rh": 26.400001525879,
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 98.615005493164,
+       "rh": 26.400001525879,
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 129.37100219727,
+       "rh": 26.400001525879,
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 84.568000793457,
+       "rh": 26.400001525879,
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 115.24700164795,
+       "rh": 26.400001525879,
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 125.30100250244,
+       "rh": 26.400001525879,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 85.84400177002,
+       "rh": 26.400001525879,
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 101.8929977417,
+       "rh": 26.400001525879,
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 99.154006958008,
+       "rh": 26.400001525879,
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 108.30599975586,
+       "rh": 26.400001525879,
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 114.36699676514,
+       "rh": 26.400001525879,
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 137.32400512695,
+       "rh": 26.400001525879,
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 165.8030090332,
+       "rh": 26.400001525879,
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 134.33200073242,
+       "rh": 26.400001525879,
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 127.72099304199,
+       "rh": 26.400001525879,
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 455.48809814453,
+       "rh": 26.400001525879,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 198.47297668457,
+       "rh": 26.400001525879,
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 367.77395629883,
+       "rh": 26.400001525879,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rw": 476.57498168945,
+       "rh": 26.400001525879,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 534.21203613281,
+       "rh": 67.200004577637,
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.4285999536514,
+       "rw": 310.32400512695,
+       "rh": 67.200004577637,
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 0.78570002317429,
+       "rw": 309.28802490234,
+       "rh": 67.200004577637,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 0.64289999008179,
+       "rw": 320.79598999023,
+       "rh": 67.200004577637,
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28
+      },
+      "family": "sdf",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 0.78570002317429,
+       "rw": 1231.8039550781,
+       "rh": 67.200004577637,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29
+      },
+      "family": "sdf",
+      "scene": "strings"
+     }
+    ],
+    "READY": [
+     {
+      "family": "sdf",
+      "scene": "strings"
+     }
+    ],
+    "API": [
+     {
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x720/vec": {
+   "log": "build/vector-font-ab/vec/run_strings_1280x720_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1280x720__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "node": {
+       "id": 1,
+       "rh": 19.200000762939,
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 77.81600189209
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 2,
+       "rh": 19.200000762939,
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 71.031997680664
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 3,
+       "rh": 19.200000762939,
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 74.264007568359
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 4,
+       "rh": 19.200000762939,
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 71.720008850098
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 5,
+       "rh": 19.200000762939,
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 94.088012695312
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 6,
+       "rh": 19.200000762939,
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 61.504005432129
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 7,
+       "rh": 19.200000762939,
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 83.816009521484
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 8,
+       "rh": 19.200000762939,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 91.12801361084
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 9,
+       "rh": 19.200000762939,
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 62.431999206543
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 10,
+       "rh": 19.200000762939,
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 74.10400390625
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 11,
+       "rh": 19.200000762939,
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 72.112007141113
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 12,
+       "rh": 19.200000762939,
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 78.767997741699
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 13,
+       "rh": 19.200000762939,
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 83.176010131836
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 14,
+       "rh": 19.200000762939,
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 99.872016906738
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 15,
+       "rh": 19.200000762939,
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 120.58401489258
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 16,
+       "rh": 19.200000762939,
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 97.696006774902
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 17,
+       "rh": 19.200000762939,
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 92.888008117676
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 18,
+       "rh": 19.200000762939,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 331.26397705078
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 19,
+       "rh": 19.200000762939,
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 144.34400939941
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 20,
+       "rh": 19.200000762939,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 267.47201538086
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 21,
+       "rh": 19.200000762939,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.0908999443054,
+       "rw": 346.60000610352
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 22,
+       "rh": 19.200000762939,
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 152.63201904297
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 23,
+       "rh": 19.200000762939,
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "scale": 1.4285999536514,
+       "rw": 88.663993835449
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 24,
+       "rh": 19.200000762939,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "scale": 0.78570002317429,
+       "rw": 88.368003845215
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 25,
+       "rh": 19.200000762939,
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "scale": 0.64289999008179,
+       "rw": 91.65599822998
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 26,
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 1506.6868896484
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 27,
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 1506.6868896484
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 28,
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "scale": 1,
+       "rw": 1506.6868896484
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "id": 29,
+       "rh": 19.200000762939,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "scale": 0.78570002317429,
+       "rw": 351.94400024414
+      },
+      "family": "vec",
+      "scene": "strings"
+     }
+    ],
+    "READY": [
+     {
+      "scene": "strings",
+      "family": "vec"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x720/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_strings_1280x720_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1280x720__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "node": {
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1,
+       "scale": 1.0908999443054,
+       "rw": 106.99700164795,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2,
+       "scale": 1.0908999443054,
+       "rw": 97.669006347656,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3,
+       "scale": 1.0908999443054,
+       "rw": 102.1129989624,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4,
+       "scale": 1.0908999443054,
+       "rw": 98.615005493164,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5,
+       "scale": 1.0908999443054,
+       "rw": 129.37100219727,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6,
+       "scale": 1.0908999443054,
+       "rw": 84.568000793457,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7,
+       "scale": 1.0908999443054,
+       "rw": 115.24700164795,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8,
+       "scale": 1.0908999443054,
+       "rw": 125.30100250244,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9,
+       "scale": 1.0908999443054,
+       "rw": 85.84400177002,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10,
+       "scale": 1.0908999443054,
+       "rw": 101.8929977417,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11,
+       "scale": 1.0908999443054,
+       "rw": 99.154006958008,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12,
+       "scale": 1.0908999443054,
+       "rw": 108.30599975586,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13,
+       "scale": 1.0908999443054,
+       "rw": 114.36699676514,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14,
+       "scale": 1.0908999443054,
+       "rw": 137.32400512695,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15,
+       "scale": 1.0908999443054,
+       "rw": 165.8030090332,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16,
+       "scale": 1.0908999443054,
+       "rw": 134.33200073242,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17,
+       "scale": 1.0908999443054,
+       "rw": 127.72099304199,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18,
+       "scale": 1,
+       "rw": 455.48809814453,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19,
+       "scale": 1,
+       "rw": 198.47297668457,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20,
+       "scale": 1,
+       "rw": 367.77395629883,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21,
+       "scale": 1.0908999443054,
+       "rw": 476.57498168945,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22,
+       "scale": 1,
+       "rw": 534.21203613281,
+       "rh": 67.200004577637
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23,
+       "scale": 1.4285999536514,
+       "rw": 310.32400512695,
+       "rh": 67.200004577637
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24,
+       "scale": 0.78570002317429,
+       "rw": 309.28802490234,
+       "rh": 67.200004577637
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25,
+       "scale": 0.64289999008179,
+       "rw": 320.79598999023,
+       "rh": 67.200004577637
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26,
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27,
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28,
+       "scale": 1,
+       "rw": 2071.6948242188,
+       "rh": 26.400001525879
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29,
+       "scale": 0.78570002317429,
+       "rw": 1231.8039550781,
+       "rh": 67.200004577637
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     }
+    ],
+    "READY": [
+     {
+      "scene": "strings",
+      "family": "vecfx"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x720/diff_sdf_vec": {
+   "ink_px": 65779,
+   "mean_abs_diff_on_ink": 0.0662,
+   "frac_ink_px_differing_over_16_255": 0.41,
+   "max_abs_diff": 0.451
+  },
+  "1280x720/diff_sdf_vecfx": {
+   "ink_px": 66872,
+   "mean_abs_diff_on_ink": 0.0703,
+   "frac_ink_px_differing_over_16_255": 0.4315,
+   "max_abs_diff": 0.486
+  },
+  "1280x720/diff_vec_vecfx": {
+   "ink_px": 58376,
+   "mean_abs_diff_on_ink": 0.0075,
+   "frac_ink_px_differing_over_16_255": 0.0,
+   "max_abs_diff": 0.043
+  },
+  "1920x1080/sdf": {
+   "log": "build/vector-font-ab/sdf/run_strings_1920x1080_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1920x1080__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1,
+       "rw": 106.99700164795,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2,
+       "rw": 97.669006347656,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3,
+       "rw": 102.1129989624,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4,
+       "rw": 98.615005493164,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5,
+       "rw": 129.37100219727,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6,
+       "rw": 84.568000793457,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7,
+       "rw": 115.24700164795,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8,
+       "rw": 125.30100250244,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9,
+       "rw": 85.84400177002,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10,
+       "rw": 101.8929977417,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11,
+       "rw": 99.154006958008,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12,
+       "rw": 108.30599975586,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13,
+       "rw": 114.36699676514,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14,
+       "rw": 137.32400512695,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15,
+       "rw": 165.8030090332,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16,
+       "rw": 134.33200073242,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17,
+       "rw": 127.72099304199,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18,
+       "rw": 455.48809814453,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19,
+       "rw": 198.47297668457,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20,
+       "rw": 367.77395629883,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21,
+       "rw": 476.57498168945,
+       "scale": 1.0908999443054
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 67.200004577637,
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22,
+       "rw": 534.21203613281,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 67.200004577637,
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23,
+       "rw": 310.32400512695,
+       "scale": 1.4285999536514
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 67.200004577637,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24,
+       "rw": 309.28802490234,
+       "scale": 0.78570002317429
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 67.200004577637,
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25,
+       "rw": 320.79598999023,
+       "scale": 0.64289999008179
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26,
+       "rw": 2071.6948242188,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27,
+       "rw": 2071.6948242188,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28,
+       "rw": 2071.6948242188,
+       "scale": 1
+      }
+     },
+     {
+      "family": "sdf",
+      "scene": "strings",
+      "node": {
+       "rh": 67.200004577637,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29,
+       "rw": 1231.8039550781,
+       "scale": 0.78570002317429
+      }
+     }
+    ],
+    "READY": [
+     {
+      "family": "sdf",
+      "scene": "strings"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1920x1080/vec": {
+   "log": "build/vector-font-ab/vec/run_strings_1920x1080_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1920x1080__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1,
+       "rw": 77.81600189209,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2,
+       "rw": 71.031997680664,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3,
+       "rw": 74.264007568359,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4,
+       "rw": 71.720008850098,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5,
+       "rw": 94.088012695312,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6,
+       "rw": 61.504005432129,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7,
+       "rw": 83.816009521484,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8,
+       "rw": 91.12801361084,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9,
+       "rw": 62.431999206543,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10,
+       "rw": 74.10400390625,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11,
+       "rw": 72.112007141113,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12,
+       "rw": 78.767997741699,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13,
+       "rw": 83.176010131836,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14,
+       "rw": 99.872016906738,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15,
+       "rw": 120.58401489258,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16,
+       "rw": 97.696006774902,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17,
+       "rw": 92.888008117676,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18,
+       "rw": 331.26397705078,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19,
+       "rw": 144.34400939941,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20,
+       "rw": 267.47201538086,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21,
+       "rw": 346.60000610352,
+       "scale": 1.0908999443054
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22,
+       "rw": 152.63201904297,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23,
+       "rw": 88.663993835449,
+       "scale": 1.4285999536514
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24,
+       "rw": 88.368003845215,
+       "scale": 0.78570002317429
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25,
+       "rw": 91.65599822998,
+       "scale": 0.64289999008179
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26,
+       "rw": 1506.6868896484,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27,
+       "rw": 1506.6868896484,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28,
+       "rw": 1506.6868896484,
+       "scale": 1
+      },
+      "family": "vec",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "rh": 19.200000762939,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29,
+       "rw": 351.94400024414,
+       "scale": 0.78570002317429
+      },
+      "family": "vec",
+      "scene": "strings"
+     }
+    ],
+    "READY": [
+     {
+      "family": "vec",
+      "scene": "strings"
+     }
+    ],
+    "API": [
+     {
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1920x1080/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_strings_1920x1080_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/strings__1920x1080__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "LAYOUT_NODE": [
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Mika Blaze",
+       "node_error": "attempt to call a nil value",
+       "id": 1,
+       "rw": 106.99700164795
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Kira Pulse",
+       "node_error": "attempt to call a nil value",
+       "id": 2,
+       "rw": 97.669006347656
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Tex Rivers",
+       "node_error": "attempt to call a nil value",
+       "id": 3,
+       "rw": 102.1129989624
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Nia Solara",
+       "node_error": "attempt to call a nil value",
+       "id": 4,
+       "rw": 98.615005493164
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Rhythm Kaur",
+       "node_error": "attempt to call a nil value",
+       "id": 5,
+       "rw": 129.37100219727
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Zoe Volt",
+       "node_error": "attempt to call a nil value",
+       "id": 6,
+       "rw": 84.568000793457
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Jax Monroe",
+       "node_error": "attempt to call a nil value",
+       "id": 7,
+       "rw": 115.24700164795
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 8,
+       "rw": 125.30100250244
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Leo Cruz",
+       "node_error": "attempt to call a nil value",
+       "id": 9,
+       "rw": 85.84400177002
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Sage Chen",
+       "node_error": "attempt to call a nil value",
+       "id": 10,
+       "rw": 101.8929977417
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Valen Koa",
+       "node_error": "attempt to call a nil value",
+       "id": 11,
+       "rw": 99.154006958008
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Imani Reed",
+       "node_error": "attempt to call a nil value",
+       "id": 12,
+       "rw": 108.30599975586
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Iron Chorus",
+       "node_error": "attempt to call a nil value",
+       "id": 13,
+       "rw": 114.36699676514
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Razorline Riot",
+       "node_error": "attempt to call a nil value",
+       "id": 14,
+       "rw": 137.32400512695
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Cathedral Circuit",
+       "node_error": "attempt to call a nil value",
+       "id": 15,
+       "rw": 165.8030090332
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Thunderforge",
+       "node_error": "attempt to call a nil value",
+       "id": 16,
+       "rw": 134.33200073242
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Frostfire Run",
+       "node_error": "attempt to call a nil value",
+       "id": 17,
+       "rw": 127.72099304199
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 26.400001525879,
+       "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 18,
+       "rw": 455.48809814453
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 26.400001525879,
+       "text": "● ○ × — • – “ ” § © ™",
+       "node_error": "attempt to call a nil value",
+       "id": 19,
+       "rw": 198.47297668457
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 26.400001525879,
+       "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+       "node_error": "attempt to call a nil value",
+       "id": 20,
+       "rw": 367.77395629883
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.0908999443054,
+       "rh": 26.400001525879,
+       "text": "Maximilian Featherstonehaugh-Cholmondeley III",
+       "node_error": "attempt to call a nil value",
+       "id": 21,
+       "rw": 476.57498168945
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 67.200004577637,
+       "text": "CATHEDRAL CIRCUIT",
+       "node_error": "attempt to call a nil value",
+       "id": 22,
+       "rw": 534.21203613281
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1.4285999536514,
+       "rh": 67.200004577637,
+       "text": "P4  1:23.456",
+       "node_error": "attempt to call a nil value",
+       "id": 23,
+       "rw": 310.32400512695
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 0.78570002317429,
+       "rh": 67.200004577637,
+       "text": "Luca Moretti",
+       "node_error": "attempt to call a nil value",
+       "id": 24,
+       "rw": 309.28802490234
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 0.64289999008179,
+       "rh": 67.200004577637,
+       "text": "1234567890",
+       "node_error": "attempt to call a nil value",
+       "id": 25,
+       "rw": 320.79598999023
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 26,
+       "rw": 2071.6948242188
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 27,
+       "rw": 2071.6948242188
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 1,
+       "rh": 26.400001525879,
+       "text": "The Metal Gauntlet opens with a long flat-out run into Hairpin Alpha, where late braking and a clean line decide the whole lap. Mind the kerbs, stay off the grass and keep the tyres alive until the pit window opens.",
+       "node_error": "attempt to call a nil value",
+       "id": 28,
+       "rw": 2071.6948242188
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     },
+     {
+      "node": {
+       "scale": 0.78570002317429,
+       "rh": 67.200004577637,
+       "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+       "node_error": "attempt to call a nil value",
+       "id": 29,
+       "rw": 1231.8039550781
+      },
+      "family": "vecfx",
+      "scene": "strings"
+     }
+    ],
+    "READY": [
+     {
+      "scene": "strings",
+      "family": "vecfx"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1920x1080/diff_sdf_vec": {
+   "ink_px": 137155,
+   "mean_abs_diff_on_ink": 0.0463,
+   "frac_ink_px_differing_over_16_255": 0.2764,
+   "max_abs_diff": 0.608
+  },
+  "1920x1080/diff_sdf_vecfx": {
+   "ink_px": 138324,
+   "mean_abs_diff_on_ink": 0.0476,
+   "frac_ink_px_differing_over_16_255": 0.296,
+   "max_abs_diff": 0.647
+  },
+  "1920x1080/diff_vec_vecfx": {
+   "ink_px": 127735,
+   "mean_abs_diff_on_ink": 0.0062,
+   "frac_ink_px_differing_over_16_255": 0.0,
+   "max_abs_diff": 0.043
+  }
+ }
+}

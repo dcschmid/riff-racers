@@ -1,0 +1,82 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "close-win",
+ "facts": {
+  "title": "MIKA_BLAZE_WINS",
+  "primary": "retry",
+  "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS",
+  "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT",
+  "series": "none",
+  "rival": "none",
+  "call": "RACE_TO_THE_LINE/WIN_BY_0.240_S"
+ },
+ "flashes": [
+  [
+   1,
+   "close",
+   2.2
+  ]
+ ],
+ "plate_pixels": 3133,
+ "actions": [
+  "retry",
+  "results_difficulty",
+  "results_tracks",
+  "next_track",
+  "results_next",
+  "main_menu",
+  "tables",
+  "rewind_library"
+ ],
+ "checks": [
+  {
+   "id": "C-01",
+   "description": "the card facts name the call of the race: RACE_TO_THE_LINE/WIN_BY_0.240_S",
+   "status": "PASS",
+   "detail": {
+    "expected": "RACE_TO_THE_LINE/WIN_BY_0.240_S",
+    "got": "RACE_TO_THE_LINE/WIN_BY_0.240_S"
+   }
+  },
+  {
+   "id": "C-02",
+   "description": "exactly one stage flash, when the better of the two appears (scene 2.2 s)",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     "close",
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "C-03",
+   "description": "the plate is on screen after the reveal (3133 accent pixels in its rectangle)",
+   "status": "PASS",
+   "detail": 3133
+  },
+  {
+   "id": "C-04",
+   "description": "the finish keeps its exits (the plate adds no control)",
+   "status": "PASS",
+   "detail": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "next_track",
+    "results_next",
+    "main_menu",
+    "tables",
+    "rewind_library"
+   ]
+  },
+  {
+   "id": "C-05",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

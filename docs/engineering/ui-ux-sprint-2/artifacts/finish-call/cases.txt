@@ -1,0 +1,249 @@
+# Package 13 (UI sprint 2): photo finish and podium show, finish_call_probe.py, 1280x720 unless the size says otherwise.
+# before = main @ 7ae4741 plus only the fixture switches (racing.show_gap and racing.show_gap2); FAIL lines of the before runs are what the unchanged game lacks (no call= in SHELL_FINISH_FACTS,
+# no stage flash, no plate; plain/C-03 ran with an older, stricter pixel threshold: 112 accent pixels of background noise), not defects of the measurement.
+# final = the build of this branch. Case descriptions: tools/validation/finish_call_probe.py.
+
+== before 1280x720 champ-photo: 2 PASS, 3 FAIL, 0 N/A
+   FAIL C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   FAIL C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   FAIL C-03 the plate is on screen after the reveal (112 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts=null
+   RESULT flashes=[]
+== before 1280x720 finale-deliberate: 2 PASS, 0 FAIL, 0 N/A
+   PASS F-03 an Esc after a pause continues (CELEBRATE & CONTINUE)
+   PASS F-02 no script error
+   RESULT states=["CHAMPIONSHIP_SETUP"]
+== before 1280x720 finale-enter: 1 PASS, 1 FAIL, 0 N/A
+   FAIL F-01 five Return taps in a burst skip the show once and leave nothing (no hub, no continue)
+   PASS F-02 no script error
+   RESULT states=["CHAMPIONSHIP_SETUP"]
+   RESULT skips=1
+== before 1280x720 finale-mash: 1 PASS, 1 FAIL, 0 N/A
+   FAIL F-01 five Escape taps in a burst skip the show once and leave nothing (no hub, no continue)
+   PASS F-02 no script error
+   RESULT states=["CHAMPIONSHIP_SETUP", "MAIN_MENU", "TITLE"]
+   RESULT skips=1
+== before 1280x720 finale-plates: 1 PASS, 0 FAIL, 0 N/A
+   PASS F-04 no script error
+== before 1280x720 photo-second: 2 PASS, 3 FAIL, 0 N/A
+   FAIL C-01 the card facts name the call of the race: PHOTO_FINISH/2ND_PLACE_BY_0.020_S
+   FAIL C-02 exactly one stage flash, when the better of the two appears (scene 1.5 s)
+   FAIL C-03 the plate is on screen after the reveal (114 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts=null
+   RESULT flashes=[]
+== before 1280x720 photo-win: 2 PASS, 3 FAIL, 0 N/A
+   FAIL C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   FAIL C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   FAIL C-03 the plate is on screen after the reveal (113 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts=null
+   RESULT flashes=[]
+== before 1280x720 plain: 3 PASS, 2 FAIL, 0 N/A
+   FAIL C-01 the card facts name the call of the race: none
+   PASS C-02 an ordinary finish has no stage flash
+   FAIL C-03 an ordinary finish shows no plate (112 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts=null
+   RESULT flashes=[]
+== final 1280x720 calm: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 REDUCED MOTION / REDUCED STAGE FLASHES: no stage flash, the plate is still there
+   PASS C-03 the plate is on screen after the reveal (2898 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[]
+== final 1280x720 champ-photo: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (3008 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "champ_next", "footer": "ENTER_/_A__NEXT_RACE____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~+25_SERIES_POINTS~SERIES_#1_/_70_PTS~LEADING_BY_13_PTS", "series": "1/70/25/13/LEADING_BY_13_PTS/-", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+== final 1280x720 close-win: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: RACE_TO_THE_LINE/WIN_BY_0.240_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (3133 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "RACE_TO_THE_LINE/WIN_BY_0.240_S"}
+   RESULT flashes=[[1, "close", 2.2]]
+== final 1280x720 edge-close: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: RACE_TO_THE_LINE/WIN_BY_0.051_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (3126 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "RACE_TO_THE_LINE/WIN_BY_0.051_S"}
+   RESULT flashes=[[1, "close", 2.2]]
+== final 1280x720 edge-photo: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.049_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (3011 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.049_S"}
+   RESULT flashes=[[1, "photo", 2.21]]
+== final 1280x720 finale-deliberate: 2 PASS, 0 FAIL, 0 N/A
+   PASS F-03 an Esc after a pause continues (CELEBRATE & CONTINUE)
+   PASS F-02 no script error
+   RESULT states=["CHAMPIONSHIP_SETUP"]
+== final 1280x720 finale-enter: 2 PASS, 0 FAIL, 0 N/A
+   PASS F-01 five Return taps in a burst skip the show once and leave nothing (no hub, no continue)
+   PASS F-02 no script error
+   RESULT states=[]
+   RESULT skips=1
+== final 1280x720 finale-glint-calm: 2 PASS, 0 FAIL, 0 N/A
+   PASS G-02 REDUCED MOTION / REDUCED STAGE FLASHES: no glint
+   PASS G-04 no script error
+== final 1280x720 finale-glint-skip: 2 PASS, 0 FAIL, 0 N/A
+   PASS G-03 a skipped finale has no glint
+   PASS G-04 no script error
+== final 1280x720 finale-glint: 2 PASS, 0 FAIL, 0 N/A
+   PASS G-01 exactly one glint, when the cup is up (scene 7.4 s)
+   PASS G-04 no script error
+== final 1280x720 finale-mash: 2 PASS, 0 FAIL, 0 N/A
+   PASS F-01 five Escape taps in a burst skip the show once and leave nothing (no hub, no continue)
+   PASS F-02 no script error
+   RESULT states=[]
+   RESULT skips=1
+== final 1280x720 finale-plates: 1 PASS, 0 FAIL, 0 N/A
+   PASS F-04 no script error
+== final 1280x720 late-esc: 4 PASS, 0 FAIL, 0 N/A
+   PASS L-01 Esc after the reveal changes nothing on the screen: no state change, no load
+   PASS L-05 Esc ends the show's gestures: one SHOW_HUSH, and no reaction starts after it (the follow-up beats are planned for up to about 10 s)
+   PASS L-03 the plate and the controls are unchanged (2953 accent pixels)
+   PASS L-04 no script error
+== final 1280x720 pad: 2 PASS, 0 FAIL, 0 N/A
+   PASS P-01 A skips the reveal: no flash, no reaction afterwards, nothing started
+   PASS P-02 no script error
+== final 1280x720 photo-lose: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (3009 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "KIRA_PULSE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~2ND~3:44.531___+0.031~SILVER_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+== final 1280x720 photo-second: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/2ND_PLACE_BY_0.020_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 1.5 s)
+   PASS C-03 the plate is on screen after the reveal (3011 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "KIRA_PULSE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~3RD~3:46.220___+1.720~BRONZE_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/2ND_PLACE_BY_0.020_S"}
+   RESULT flashes=[[2, "photo", 1.5]]
+== final 1280x720 photo-win: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (3009 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+== final 1280x720 plain: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: none
+   PASS C-02 an ordinary finish has no stage flash
+   PASS C-03 an ordinary finish shows no plate (112 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "none"}
+   RESULT flashes=[]
+== final 1280x720 repeat: 5 PASS, 0 FAIL, 0 N/A
+   PASS R-01 every round reaches PERFORMANCE and returns to the finish, and starts no race
+   PASS R-02 a returned finish replays no flash
+   PASS R-04 a rebuilt show holds the final performance at once: after the first visit every occupant starts skipped
+   PASS R-05 the plate is on screen after the last return (2888 accent pixels)
+   PASS R-03 no script error
+   RESULT performs=[[3, "tex_rivers", false, 0.9], [2, "kira_pulse", false, 1.5], [1, "mika_blaze", false, 2.2]]
+   RESULT rounds=[{"round": 1, "focus_out": true, "focus_back": true, "states_out": ["RESULTS"], "states_back": ["RESULTS"]}, {"round": 2, "focus_out": true, "focus_back": true, "states_out": ["RESULTS"], "states_back": ["RESULTS"]}, {"round": 3, "focus_out": true, "focus_back": true, "states_out": ["RESULTS"], "states_back": ["RESULTS"]}, {"round": 4, "focus_out": true, "focus_back": true, "states_out": ["RESULTS"], "states_back": ["RESULTS"]}]
+   RESULT first_visit={"flashes": 1, "reactions": 1}
+== final 1280x720 replay: 7 PASS, 0 FAIL, 0 N/A
+   PASS Y-01 every round opens the library and returns to the same finish, and starts no race
+   PASS Y-02 every return rebuilds the show once and shows the finish ready at once (no second reveal)
+   PASS Y-03 a re-entered show holds the final performance at once (every occupant of a rebuilt show starts skipped)
+   PASS Y-04 no second flash and no second reaction after the first visit
+   PASS Y-05 the stage leaves no kart or actor behind (karts_live of every rebuild is 0)
+   PASS Y-06 the plate is on screen after the last return (2889 accent pixels)
+   PASS Y-07 no script error
+   RESULT performs=[[3, "tex_rivers", false, 0.9], [2, "kira_pulse", false, 1.5], [1, "mika_blaze", false, 2.2], [1, "mika_blaze", true, 0.01], [2, "kira_pulse", true, 0.01], [3, "tex_rivers", true, 0.01], [1, "mika_blaze", true, 0.01], [2, "kira_pulse", true, 0.01], [3, "tex_rivers", true, 0.01], [1, "mika_blaze", true, 0.01], [2, "kira_pulse", true, 0.01], [3, "tex_rivers", true, 0.01]]
+   RESULT rounds=[{"round": 1, "focused": true, "out": ["REWIND_LIBRARY"], "back": ["RESULTS"], "ready": true, "shows": 1, "loads": 0}, {"round": 2, "focused": true, "out": ["REWIND_LIBRARY"], "back": ["RESULTS"], "ready": true, "shows": 1, "loads": 0}, {"round": 3, "focused": true, "out": ["REWIND_LIBRARY"], "back": ["RESULTS"], "ready": true, "shows": 1, "loads": 0}]
+   RESULT first_visit={"flashes": 1, "performs": 3}
+== final 1280x720 rival-third: 4 PASS, 0 FAIL, 0 N/A
+   PASS V-01 the podium plays reactions for the runners-up
+   PASS V-02 the beats of the two who quarrelled are aimed at each other
+   PASS V-03 the third place gestures at the player, not at the winner
+   PASS V-04 no script error
+   RESULT beats=[["2", "mika_blaze", "podium_above", "tex_rivers"], ["3", "tex_rivers", "podium_below", "mika_blaze"]]
+== final 1280x720 rival-winner: 3 PASS, 0 FAIL, 0 N/A
+   PASS V-01 the podium plays reactions for the runners-up
+   PASS V-02 the beats of the two who quarrelled are aimed at each other
+   PASS V-04 no script error
+   RESULT beats=[["2", "mika_blaze", "podium_below", "kira_pulse"], ["3", "tex_rivers", "podium_below", "kira_pulse"]]
+== final 1280x720 skip-early: 5 PASS, 0 FAIL, 0 N/A
+   PASS K-01 an early Esc: no stage flash, no podium reaction afterwards
+   PASS K-02 the call is on the card, the plate shows at once
+   PASS K-03 the plate is fully drawn (2889 accent pixels)
+   PASS K-04 no script error, and nothing was started
+   PASS K-09 every occupant holds its final performance at once (no entry clip after the skip)
+   RESULT performs=[[1, "mika_blaze", true, 0.01], [2, "kira_pulse", true, 0.01], [3, "tex_rivers", true, 0.01]]
+== final 1280x720 skip-mid: 4 PASS, 0 FAIL, 0 N/A
+   PASS K-05 Esc right after the flash: no podium reaction starts afterwards
+   PASS K-06 the flash happened once, before the skip
+   PASS K-07 the plate is on screen after the skip (2889 accent pixels)
+   PASS K-08 no script error, nothing started
+   RESULT performs=[[3, "tex_rivers", false, 0.9], [2, "kira_pulse", false, 1.5], [1, "mika_blaze", false, 2.2]]
+== final 1280x800 champ-photo: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (2899 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "champ_next", "footer": "ENTER_/_A__NEXT_RACE____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~+25_SERIES_POINTS~SERIES_#1_/_70_PTS~LEADING_BY_13_PTS", "series": "1/70/25/13/LEADING_BY_13_PTS/-", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+== final 1280x800 finale-plates: 1 PASS, 0 FAIL, 0 N/A
+   PASS F-04 no script error
+== final 1280x800 photo-second: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/2ND_PLACE_BY_0.020_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 1.5 s)
+   PASS C-03 the plate is on screen after the reveal (2898 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "KIRA_PULSE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~3RD~3:46.220___+1.720~BRONZE_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/2ND_PLACE_BY_0.020_S"}
+   RESULT flashes=[[2, "photo", 1.5]]
+== final 1280x800 photo-win: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (2899 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+== final 1920x1080 champ-photo: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (6730 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "champ_next", "footer": "ENTER_/_A__NEXT_RACE____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~+25_SERIES_POINTS~SERIES_#1_/_70_PTS~LEADING_BY_13_PTS", "series": "1/70/25/13/LEADING_BY_13_PTS/-", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+== final 1920x1080 finale-plates: 1 PASS, 0 FAIL, 0 N/A
+   PASS F-04 no script error
+== final 1920x1080 photo-win: 5 PASS, 0 FAIL, 0 N/A
+   PASS C-01 the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S
+   PASS C-02 exactly one stage flash, when the better of the two appears (scene 2.2 s)
+   PASS C-03 the plate is on screen after the reveal (6729 accent pixels in its rectangle)
+   PASS C-04 the finish keeps its exits (the plate adds no control)
+   PASS C-05 no script error
+   RESULT facts={"title": "MIKA_BLAZE_WINS", "primary": "retry", "footer": "ENTER_/_A__RACE_AGAIN____Y_/_TAB__FULL_RESULTS", "card": "YOUR_RACE~1ST~3:44.500~GOLD_TROPHY~NEW:_RAZORLINE_RIOT", "series": "none", "rival": "none", "call": "PHOTO_FINISH/WIN_BY_0.031_S"}
+   RESULT flashes=[[1, "photo", 2.2]]
+
+TOTAL before: 14 PASS, 13 FAIL, 0 N/A
+TOTAL final: 119 PASS, 0 FAIL, 0 N/A

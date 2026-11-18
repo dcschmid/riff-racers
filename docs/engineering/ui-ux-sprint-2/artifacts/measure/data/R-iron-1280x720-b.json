@@ -1,0 +1,87 @@
+{
+  "after": {
+    "fan_rpm": [
+      2600,
+      2580,
+      2600
+    ],
+    "governor": "powersave",
+    "loadavg": [
+      "5.27",
+      "3.95",
+      "3.48"
+    ],
+    "max_khz": "2000000",
+    "tctl_c": 68.9
+  },
+  "before": {
+    "fan_rpm": [
+      2421,
+      2386,
+      2421
+    ],
+    "governor": "powersave",
+    "loadavg": [
+      "2.78",
+      "3.40",
+      "3.29"
+    ],
+    "max_khz": "2000000",
+    "tctl_c": 56.9
+  },
+  "mode": "race",
+  "run": {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.race_seed=731",
+      "racing.weather=off",
+      "racing.preferences=dev-perf",
+      "racing.track=iron_chorus",
+      "racing.difficulty=warm_up",
+      "racing.devtools=1",
+      "racing.devtools_perf=1"
+    ],
+    "cpu_cores_main_thread": 0.927,
+    "cpu_cores_total": 1.0,
+    "frames": {
+      "avg_fps": 117.07,
+      "frames": 6447,
+      "max_frame_ms": 152.64,
+      "median_frametime_ms": 8.14,
+      "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+      "p95_ms_median_of_windows": 13.48,
+      "p99_ms_median_of_windows": 16.67,
+      "windows": 11,
+      "worst_window_p99_ms": 89.49
+    },
+    "gpu": {
+      "driver": "amdgpu",
+      "engine_gfx_busy_pct": 36.9,
+      "gtt_mib": 253.2,
+      "note": "process engine time and memory from amdgpu fdinfo; APU memory is shared DRAM, never add it to RSS",
+      "vram_mib": 174.5
+    },
+    "handle": null,
+    "host": {
+      "engine_version": "1.14.1",
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "name": "R-iron-1280x720-b",
+    "rr_lines": {
+      "bytes": 17781,
+      "count": 131,
+      "log_bytes_total": 22088
+    },
+    "rss_mib_start_end": [
+      434.4,
+      445.8
+    ],
+    "seconds": 60,
+    "track": "iron_chorus",
+    "variant": "debug"
+  },
+  "size": "1280x720",
+  "track": "iron_chorus"
+}

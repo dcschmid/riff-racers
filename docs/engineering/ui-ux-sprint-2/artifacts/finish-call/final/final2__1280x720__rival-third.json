@@ -1,0 +1,84 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "rival-third",
+ "beats": [
+  [
+   "2",
+   "mika_blaze",
+   "podium_above",
+   "tex_rivers"
+  ],
+  [
+   "3",
+   "tex_rivers",
+   "podium_below",
+   "mika_blaze"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "V-01",
+   "description": "the podium plays reactions for the runners-up",
+   "status": "PASS",
+   "detail": [
+    [
+     "2",
+     "mika_blaze",
+     "podium_above",
+     "tex_rivers"
+    ],
+    [
+     "3",
+     "tex_rivers",
+     "podium_below",
+     "mika_blaze"
+    ]
+   ]
+  },
+  {
+   "id": "V-02",
+   "description": "the beats of the two who quarrelled are aimed at each other",
+   "status": "PASS",
+   "detail": [
+    [
+     "2",
+     "mika_blaze",
+     "podium_above",
+     "tex_rivers"
+    ],
+    [
+     "3",
+     "tex_rivers",
+     "podium_below",
+     "mika_blaze"
+    ]
+   ]
+  },
+  {
+   "id": "V-03",
+   "description": "the third place gestures at the player, not at the winner",
+   "status": "PASS",
+   "detail": [
+    [
+     "2",
+     "mika_blaze",
+     "podium_above",
+     "tex_rivers"
+    ],
+    [
+     "3",
+     "tex_rivers",
+     "podium_below",
+     "mika_blaze"
+    ]
+   ]
+  },
+  {
+   "id": "V-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 -- Small native GUI construction helpers, all coordinates in a 1280 x 720 canvas.
 local motion=require "game.ui.common.motion"
+local focus=require "game.ui.common.focus"
 local palette=require("game.ui.common.tokens").view
 local M={white=palette.white,muted=palette.muted,accent=palette.accent,ink=palette.ink}
 local function color(c) return vmath.vector4(c[1],c[2],c[3],c[4] or 1) end
@@ -93,7 +94,8 @@ function M.device(self,device)
     if self.footer and not self.footer_extra then gui.set_text(self.footer,prompt(device)) end
     if self.on_device then self.on_device(self,device) end
 end
--- opts.disabled: shown dimmed, focusable, never returns a command. Optional look: h (54), size (28), pad (24),
+-- opts.disabled: shown dimmed, focusable (so the player can read why), never returns a command; opts.skip=true makes a disabled button
+-- unfocusable too, opts.hidden=true makes any button unfocusable (focus.lua owns the rules). Optional look: h (54), size (28), pad (24),
 -- dy label y offset, marker=false (no ">" prefix), nudge=false (no focus shift), palette={box,label={idle,focus},bar};
 -- nodes that must follow a nudge (a card's dot, caption, value) are registered with M.extra(button,node,x,y).
 function M.button(self,x,y,w,label,command,opts)
@@ -101,8 +103,10 @@ function M.button(self,x,y,w,label,command,opts)
     local h,pad,dy=opts.h or 54,opts.pad or 24,opts.dy or 0
     local button={box=M.box(self,x+w/2,y,w,h,{.1,.13,.21,.9}),bar=M.box(self,x+3,y,6,h,opts.palette and opts.palette.bar or self.accent),
         label=M.text(self,x+pad,y+dy,label,opts.size or 28),command=command,bx=x,by=y,bw=w,bh=h,pad=pad,dy=dy,k=0,
-        disabled=opts.disabled or nil,marker=opts.marker,nudge=opts.nudge,palette=opts.palette,extra={},contrast_label=opts.contrast_label}
+        disabled=opts.disabled or nil,hidden=opts.hidden or nil,skip=opts.skip or nil,
+        marker=opts.marker,nudge=opts.nudge,palette=opts.palette,extra={},contrast_label=opts.contrast_label}
     self.buttons[#self.buttons+1]=button
+    if button.hidden then for _,node in ipairs({button.box,button.bar,button.label}) do gui.set_enabled(node,false) end end
     return button
 end
 function M.extra(button,node,x,y) button.extra[#button.extra+1]={node=node,x=x,y=y};return node end
@@ -126,7 +130,11 @@ end
 -- custom_footer: the screen draws its own help bar. no_pop: skip the 0.2 s entrance scale.
 function M.finish(self,device)
     for _,b in ipairs(self.buttons) do b.text=gui.get_text(b.label) end
-    M.focus(self,self.focus)
+    -- A carried or default focus never rests on a button that cannot take it (hidden, or disabled and skipped).
+    local items=M.items(self)
+    local at=(self.focus-1)%math.max(1,#items)+1
+    if items[at] and not focus.focusable(items[at]) then at=focus.nearest(items,at) or at end
+    M.focus(self,at)
     if self.animated then for i,b in ipairs(self.buttons) do b.k=i==self.focus and 1 or 0 end;style(self) end
     if not self.custom_footer then M.footer(self,device) end
     if not self.no_pop and not motion.reduced then
@@ -134,16 +142,51 @@ function M.finish(self,device)
         gui.animate(self.root,"scale",vmath.vector3(1,1,1),gui.EASING_OUTCUBIC,.2)
     end
 end
+-- The buttons as focus items (focus.lua): a disabled button explains itself (stays focusable) unless it was built with skip=true.
+function M.items(self)
+    local items={}
+    for i,b in ipairs(self.buttons) do items[i]={id=b.command,disabled=b.disabled,hidden=b.hidden,explain=not b.skip} end
+    return items
+end
+-- Up/down with wrap over the buttons that can take focus; true when the key was a vertical move.
 function M.move(self,name)
     if name=="up" or name=="down" then
-        M.focus(self,self.focus+(name=="up" and -1 or 1));return true
+        local to=focus.step(M.items(self),self.focus,name=="up" and -1 or 1)
+        if to then M.focus(self,to) end
+        return true
     end
 end
 -- Left/right inside buttons [first,last] (no wrap); true when the key belongs to the run, even at its edge.
 function M.move_row(self,name,first,last)
-    if (name~="left" and name~="right") or self.focus<first or self.focus>last then return end
-    local to=self.focus+(name=="left" and -1 or 1);if to>=first and to<=last then M.focus(self,to) end
+    if name~="left" and name~="right" then return end
+    local to=focus.row(M.items(self),self.focus,name=="left" and -1 or 1,first,last)
+    if not to then return end
+    if to~=self.focus then M.focus(self,to) end
     return true
+end
+-- What outlives one build of a screen: the modal stack (focus.lua). It lives in carry, so a same-screen rebuild keeps it.
+function M.context(self)
+    local c=self.carry
+    c.focus_ctx=c.focus_ctx or focus.new()
+    return c.focus_ctx
+end
+-- True when this Confirm is the second half of a double tap (nav field `double`, set by the router) and the screen was entered a moment ago: the
+-- tap that brought the player here must not also choose something on a screen they have not seen yet. Mouse clicks are never judged this way.
+function M.carried(action)
+    if not (action and action.double) then return false end
+    return focus.carried(true,require("game.app.state").entered_at,require("game.core.input.devices").clock())
+end
+-- The pointer moved to (x,y): the focus follows it onto the button under it (focus.hover), without choosing. True when the focus moved.
+function M.hover(self,x,y)
+    if not x or not y then return end
+    for i,b in ipairs(self.buttons) do
+        if not b.hidden and gui.pick_node(b.box,x,y) then
+            local to=focus.hover(M.items(self),self.focus,i)
+            if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_HOVER %d %d row %d focus %d -> %s",x,y,i,self.focus,tostring(to))) end
+            if to then M.focus(self,to);return true end
+            return
+        end
+    end
 end
 -- Both return nil, "disabled" for a disabled button so a screen can give feedback instead of acting.
 function M.hit(self,x,y)
@@ -176,6 +219,7 @@ function M.input_kind(self)
 end
 function M.send(command,silent)
     if command then
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_SEND "..command) end
         if not silent then require("game.ui.common.audio").play(require("game.ui.common.commands").sound(command)) end
         msg.post("app:/app#controller","ui_command",{command=command})
     end

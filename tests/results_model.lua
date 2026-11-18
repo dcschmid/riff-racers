@@ -160,7 +160,19 @@ profile.read_only=false;profile.current=nil;sys=real_sys
 -- Stats and Fans (only values the game tracks; multipliers come from the difficulty table).
 local s=profile.sanitize({fans=12450});r,m=finish(s,1,1,{fans=1250})
 check(m.stats[1][1]=="RACE TIME" and m.stats[1][2]=="3:42.816" and m.stats[2][1]=="BEST LAP" and m.stats[2][2]=="1:09.442","race time and best lap")
-check(#m.stats==3 and m.stats[3][1]=="LAPS" and m.stats[3][2]==tostring(r.lap_count),"page 1 keeps the clock, race laps and standings; score and difficulty live on page 2")
+check(m.stats[3][1]=="LAPS" and m.stats[3][2]==tostring(r.lap_count),"page 1 keeps the clock, race laps and standings; score and difficulty live on page 2")
+-- The fourth line is derived from the committed standings only: WIN MARGIN for the winner, GAP TO 1ST for the others.
+check(#m.stats==4 and m.stats[4][1]=="WIN MARGIN" and m.stats[4][2]=="+1.000","a winner sees the margin to the runner-up")
+local _,third=finish(profile.sanitize({}),1,3)
+check(#third.stats==4 and third.stats[4][1]=="GAP TO 1ST" and third.stats[4][2]=="+2.000","a podium finisher sees the gap to the winner")
+check(third.field[1].gap==nil and third.field[2].gap=="+1.000" and third.field[3].gap=="+2.000" and third.field[8].gap=="+7.000","each standings row carries its gap to the winner, the winner none")
+local lost=result(1,4);lost.standings[4].status="dnf";lost.standings[4].total_time=nil
+local lm=model.build(lost,{catalog=catalog,difficulty=difficulty,profile=profile.sanitize({})})
+check(#lm.stats==3 and lm.field[4].gap==nil,"a player who did not finish gets no gap line and no gap value")
+local tie=result(1,2);tie.standings[2].total_time=tie.standings[1].total_time
+check(#model.build(tie,{catalog=catalog,difficulty=difficulty,profile=profile.sanitize({})}).stats==3,"a dead heat invents no margin")
+check(model.gap_text(0)==nil and model.gap_text(nil)==nil and model.gap_text(.5)=="+0.500" and model.gap_text(62.3)=="+1:02.300","gap wording: seconds below a minute, then m:ss.ms")
+check(#model.build({standings={},player_position=1,track_id=world[1],difficulty="headliner"},{catalog=catalog,difficulty=difficulty,profile=profile.sanitize({})}).stats==3,"an empty field is safe")
 check(m.fans.text=="+1,250" and m.perf.multiplier=="×1.25" and m.fans.amount==1250 and m.fans.total=="13,700","Fans earned, the difficulty multiplier and the committed total")
 check(page(r,s,"next").next.earned=="+1,250" and page(r,s,"next").next.total=="13,700","WHAT'S NEXT repeats the Fans total")
 for id,label in pairs({warm_up="×0.75",opening_act="×1.00",headliner="×1.25",encore="×1.50",legendary_set="×2.00"}) do
@@ -309,4 +321,12 @@ check(not nav.difficulty({},flow) and #entered==0,"a locked tour cannot change d
 rr.tour=nil;rr.mode="coop"
 check(not nav.difficulty({},flow),"co-op results retain their separate flow")
 state.result=nil;state.settings=nil;sys=real
+-- Package 12 (R-01 of package 00): Back on the race screens. The finish coast has no Back: the result is committed while the state is RACE_FINISH or RESULTS,
+-- and leaving for the main menu there lost the race (0 Fans, no record, a championship race not counted).
+do
+    local race_screen=require "game.ui.race.screen"
+    check(race_screen.back_command("RACE_FINISH")==nil,"Back during the finish coast leaves nothing (the result is not committed yet)")
+    check(race_screen.back_command("RACE_INTRO")=="skip_reveal" and race_screen.back_command("RACE_LOADING")=="track_select","Back still skips the opening and leaves loading")
+    check(race_screen.back_command("SOMETHING_ELSE")=="main_menu","every other race screen keeps its way out")
+end
 print("RESULTS MODEL PASS: "..count.." trophy, upgrade, unlock-once, world complete, perfect set, persistence, stats, standings, timeline, audio and navigation assertions")

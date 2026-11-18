@@ -1,0 +1,96 @@
+DISPLAY BAD, waiting 13:48:26
+DISPLAY BAD, waiting 13:48:36
+DISPLAY BAD, waiting 13:48:46
+DISPLAY BAD, waiting 13:48:56
+DISPLAY BAD, waiting 13:49:06
+DISPLAY BAD, waiting 13:49:17
+DISPLAY BAD, waiting 13:49:27
+DISPLAY BAD, waiting 13:49:37
+DISPLAY BAD, waiting 13:49:47
+DISPLAY BAD, waiting 13:49:57
+DISPLAY BAD, waiting 13:50:07
+DISPLAY BAD, waiting 13:50:17
+DISPLAY BAD, waiting 13:50:27
+DISPLAY BAD, waiting 13:50:37
+DISPLAY BAD, waiting 13:50:47
+DISPLAY BAD, waiting 13:50:57
+DISPLAY BAD, waiting 13:51:07
+DISPLAY BAD, waiting 13:51:17
+DISPLAY BAD, waiting 13:51:27
+DISPLAY BAD, waiting 13:51:37
+DISPLAY BAD, waiting 13:51:47
+DISPLAY BAD, waiting 13:51:57
+DISPLAY BAD, waiting 13:52:07
+DISPLAY BAD, waiting 13:52:17
+DISPLAY BAD, waiting 13:52:27
+DISPLAY BAD, waiting 13:52:37
+DISPLAY BAD, waiting 13:52:47
+DISPLAY BAD, waiting 13:52:57
+DISPLAY BAD, waiting 13:53:07
+DISPLAY BAD, waiting 13:53:17
+DISPLAY BAD, waiting 13:53:28
+DISPLAY BAD, waiting 13:53:38
+DISPLAY BAD, waiting 13:53:48
+DISPLAY BAD, waiting 13:53:58
+DISPLAY BAD, waiting 13:54:08
+DISPLAY BAD, waiting 13:54:18
+DISPLAY BAD, waiting 13:54:28
+DISPLAY BAD, waiting 13:54:38
+DISPLAY BAD, waiting 13:54:48
+DISPLAY BAD, waiting 13:54:58
+DISPLAY BAD, waiting 13:55:08
+DISPLAY BAD, waiting 13:55:18
+DISPLAY BAD, waiting 13:55:28
+DISPLAY BAD, waiting 13:55:38
+DISPLAY BAD, waiting 13:55:48
+DISPLAY BAD, waiting 13:55:58
+DISPLAY BAD, waiting 13:56:08
+DISPLAY BAD, waiting 13:56:18
+DISPLAY BAD, waiting 13:56:28
+DISPLAY BAD, waiting 13:56:38
+DISPLAY BAD, waiting 13:56:48
+DISPLAY BAD, waiting 13:56:58
+DISPLAY BAD, waiting 13:57:08
+DISPLAY BAD, waiting 13:57:18
+DISPLAY BAD, waiting 13:57:28
+DISPLAY BAD, waiting 13:57:39
+DISPLAY BAD, waiting 13:57:49
+DISPLAY BAD, waiting 13:57:59
+DISPLAY BAD, waiting 13:58:09
+DISPLAY BAD, waiting 13:58:19
+DISPLAY BAD, waiting 13:58:29
+DISPLAY BAD, waiting 13:58:39
+DISPLAY BAD, waiting 13:58:49
+DISPLAY BAD, waiting 13:58:59
+DISPLAY BAD, waiting 13:59:09
+DISPLAY BAD, waiting 13:59:19
+DISPLAY BAD, waiting 13:59:29
+DISPLAY BAD, waiting 13:59:39
+DISPLAY BAD, waiting 13:59:49
+DISPLAY BAD, waiting 13:59:59
+DISPLAY BAD, waiting 14:00:09
+DISPLAY BAD, waiting 14:00:19
+DISPLAY BAD, waiting 14:00:29
+DISPLAY BAD, waiting 14:00:39
+DISPLAY BAD, waiting 14:00:49
+DISPLAY BAD, waiting 14:00:59
+DISPLAY BAD, waiting 14:01:09
+DISPLAY BAD, waiting 14:01:19
+DISPLAY BAD, waiting 14:01:29
+DISPLAY BAD, waiting 14:01:39
+DISPLAY BAD, waiting 14:01:50
+DISPLAY BAD, waiting 14:02:00
+DISPLAY BAD, waiting 14:02:10
+{"variant": "after", "round": 1, "attempt": 1, "valid": true, "avg_fps": 134.31, "p50_ms": 6.95, "p95_ms": 12.33, "p99_ms": 15.14, "max_ms": 27.51, "windows": 11, "cpu_cores_total": 0.998, "cpu_cores_main": 0.929, "window_max_ms": [17.5, 21.42, 19.89, 16.57, 19.8, 15.97, 24.02, 27.51, 27.31, 24.9, 24.71, 27.49], "gfx_busy_pct": 41.1}
+{"variant": "core_long", "round": 1, "attempt": 1, "valid": true, "avg_fps": 132.29, "p50_ms": 7.09, "p95_ms": 12.21, "p99_ms": 15.63, "max_ms": 27.09, "windows": 11, "cpu_cores_total": 1.002, "cpu_cores_main": 0.932, "window_max_ms": [16.99, 19.57, 19.56, 19.12, 22.15, 18.03, 18.71, 19.28, 20.36, 19.22, 27.09, 20.7], "gfx_busy_pct": 40.8}
+{"variant": "after2", "round": 1, "attempt": 1, "valid": true, "avg_fps": 115.8, "p50_ms": 10.85, "p95_ms": 15.47, "p99_ms": 18.73, "max_ms": 28.37, "windows": 11, "cpu_cores_total": 1.005, "cpu_cores_main": 0.936, "window_max_ms": [18.13, 20.4, 18.36, 20.22, 20.08, 23.5, 26.79, 23.59, 25.22, 20.97, 28.37, 23.76], "gfx_busy_pct": 35.2}
+{"variant": "core_long2", "round": 1, "attempt": 1, "valid": true, "avg_fps": 103.34, "p50_ms": 9.37, "p95_ms": 15.25, "p99_ms": 18.51, "max_ms": 26.67, "windows": 11, "cpu_cores_total": 1.036, "cpu_cores_main": 0.965, "window_max_ms": [27.01, 20.54, 20.17, 22.01, 19.49, 22.63, 25.28, 22.54, 26.67, 23.27, 24.42, 22.27], "gfx_busy_pct": 32.4}
+{"variant": "after", "round": 2, "attempt": 1, "valid": true, "avg_fps": 102.02, "p50_ms": 9.36, "p95_ms": 15.6, "p99_ms": 19.18, "max_ms": 32.5, "windows": 11, "cpu_cores_total": 1.03, "cpu_cores_main": 0.967, "window_max_ms": [21.42, 22.53, 25.93, 27.8, 20.5, 20.7, 21.78, 24.96, 27.82, 32.5, 28.7, 22.27], "gfx_busy_pct": 31.9}
+{"variant": "core_long", "round": 2, "attempt": 1, "valid": true, "avg_fps": 109.88, "p50_ms": 9.14, "p95_ms": 14.86, "p99_ms": 18.82, "max_ms": 29.74, "windows": 11, "cpu_cores_total": 1.03, "cpu_cores_main": 0.965, "window_max_ms": [20.33, 18.36, 29.74, 21.7, 18.3, 21.18, 20.32, 23.06, 20.19, 28.67, 20.18, 27.44], "gfx_busy_pct": 34.4}
+{"variant": "after2", "round": 2, "attempt": 1, "valid": true, "avg_fps": 89.34, "p50_ms": 12.42, "p95_ms": 18.77, "p99_ms": 23.76, "max_ms": 38.84, "windows": 11, "cpu_cores_total": 1.038, "cpu_cores_main": 0.966, "window_max_ms": [18.03, 22.29, 23.95, 22.08, 21.68, 22.23, 38.84, 32.6, 34.71, 31.59, 31.13, 32.95], "gfx_busy_pct": 27.9}
+{"variant": "core_long2", "round": 2, "attempt": 1, "valid": true, "avg_fps": 138.58, "p50_ms": 6.41, "p95_ms": 11.84, "p99_ms": 14.29, "max_ms": 25.93, "windows": 11, "cpu_cores_total": 0.99, "cpu_cores_main": 0.923, "window_max_ms": [19.7, 17.15, 17.44, 20.59, 17.67, 21.36, 20, 24.83, 24.61, 25.93, 19.89, 21.21], "gfx_busy_pct": 42.5}
+{"variant": "after", "round": 3, "attempt": 1, "valid": true, "avg_fps": 104.94, "p50_ms": 9.3, "p95_ms": 15.56, "p99_ms": 18.87, "max_ms": 32.25, "windows": 11, "cpu_cores_total": 1.028, "cpu_cores_main": 0.961, "window_max_ms": [27.17, 20.18, 23.76, 23.68, 19.24, 29.81, 25.8, 21.55, 32.25, 22.86, 27.52, 20.34], "gfx_busy_pct": 32.5}
+{"variant": "core_long", "round": 3, "attempt": 1, "valid": true, "avg_fps": 133.38, "p50_ms": 7.31, "p95_ms": 12.9, "p99_ms": 16.2, "max_ms": 23.51, "windows": 11, "cpu_cores_total": 0.988, "cpu_cores_main": 0.919, "window_max_ms": [18.39, 16.38, 18.55, 23.51, 19.24, 19.36, 20.39, 19.75, 22.11, 18.33, 23.34, 19.45], "gfx_busy_pct": 41.1}
+{"variant": "after2", "round": 3, "attempt": 1, "valid": true, "avg_fps": 100.53, "p50_ms": 9.39, "p95_ms": 14.41, "p99_ms": 17.62, "max_ms": 32.12, "windows": 11, "cpu_cores_total": 1.033, "cpu_cores_main": 0.961, "window_max_ms": [24.44, 22.83, 20.26, 19.82, 18.09, 24.73, 32.12, 28.83, 23.41, 24.26, 23.67, 25.11], "gfx_busy_pct": 31.7}
+{"variant": "core_long2", "round": 3, "attempt": 1, "valid": true, "avg_fps": 109.74, "p50_ms": 8.33, "p95_ms": 13.71, "p99_ms": 18.31, "max_ms": 33.11, "windows": 11, "cpu_cores_total": 1.033, "cpu_cores_main": 0.964, "window_max_ms": [20.53, 33.11, 21.29, 18.1, 18.07, 15.79, 22.46, 24.31, 26.01, 25.18, 19.98, 23.29], "gfx_busy_pct": 34.6}
+AB DONE 12 valid runs

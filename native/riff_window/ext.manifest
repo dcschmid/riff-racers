@@ -1,0 +1,3 @@
+name: "RiffWindow"
+
+# No `libs`: the engine already links libX11 dynamically on Linux (a static libX11.a pulled in here would need xcb as well).

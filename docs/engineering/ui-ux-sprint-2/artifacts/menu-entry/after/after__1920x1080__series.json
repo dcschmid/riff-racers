@@ -1,0 +1,22 @@
+{
+ "tag": "after",
+ "size": "1920x1080",
+ "case": "series",
+ "actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "confirm_to_race_loading": {
+  "inputs": 1,
+  "first_action": "champ_resume:metal",
+  "seconds": 0.224
+ },
+ "engine_errors": []
+}

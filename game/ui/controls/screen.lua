@@ -2,8 +2,13 @@
 -- the device last used leads and is shown at full strength; the other is dimmed, and the two crossfade into place when
 -- the player switches device. Reached from Pause (the only focusable control is BACK, which returns to Pause).
 -- Data and bindings live in controls/model.lua (cross-checked against controls.input_binding by tests/controls_model.lua).
+-- Pilot of the shared UI kit (UI sprint 2, package 01): BACK is the kit's back button, panel fills come from the Core tokens, and an
+-- unmapped controller is shown as the kit's warning banner instead of a plain text line (docs/engineering/ui-ux-sprint-2/02-design-system.md).
 local view=require "game.ui.common.view"
 local chrome=require "game.ui.common.chrome"
+local buttons=require "game.ui.common.buttons"
+local banner=require "game.ui.common.banner"
+local status=require "game.ui.common.status"
 local motion=require "game.ui.common.motion"
 local transition=require "game.ui.common.transition"
 local state=require "game.app.state"
@@ -12,8 +17,10 @@ local model=require "game.ui.controls.model"
 local table_=require "game.ui.controls.table"
 local M={}
 local BACK={x=1116,w=120}
+local STATUS={y=60,w=1020}      -- under the tip strip, left of BACK: the same width as the strip
 function M.enter(self)
     local c=self.carry
+    self.core_style=true
     local launch=state.launch or {}
     local world=launch.world_id and content.world(launch.world_id) or content.worlds[state.world_index]
     c.kind=c.kind or view.input_kind(self)
@@ -23,10 +30,12 @@ function M.enter(self)
     local body=chrome.layer(self,"body",{dx=transition.OFFSET.x,dy=transition.OFFSET.y})
     self.into=body.node
     table_.frame(self);table_.tips(self)
-    view.button(self,BACK.x,chrome.bar_y,BACK.w,"BACK","help_back",{size=24,pad=22,nudge=false})
+    buttons.back(self,BACK.x,chrome.bar_y,BACK.w,"BACK","help_back")
     self.into=nil
     self.cols={keyboard=table_.column(self,"keyboard"),gamepad=table_.column(self,"gamepad")}
-    chrome.finish(self,model.HELP)
+    local unmapped=state.controller_error
+    if unmapped then self.status=banner.build(self,chrome.col,STATUS.y,STATUS.w,"warning",status.device_error(unmapped)) end
+    chrome.finish(self,model.HELP,nil,{error=false})
 end
 function M.update(self,dt)
     local c=self.carry
@@ -49,6 +58,7 @@ function M.update(self,dt)
         local on=use.active==device
         gui.set_enabled(layer.chip.box,on);gui.set_enabled(layer.chip.text,on)
     end
+    if self.status then banner.update(self.status,self.time) end
     chrome.update(self,dt)
 end
 function M.action(self,name,action)

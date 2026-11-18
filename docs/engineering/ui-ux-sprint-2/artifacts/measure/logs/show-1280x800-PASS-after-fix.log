@@ -1,0 +1,28 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 33% Working
+ 33% Reading classes
+2026-11-13 10:29:20 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-13 10:29:23 INFO    Engine build took 1,565000 s 
+ 95% Building engine
+ 95% Building
+2026-11-13 10:29:26 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-13 10:29:27 INFO    Build tasks 
+2026-11-13 10:29:27 INFO    Build tasks took 0,515000 s 
+100% Building
+SHOW REVIEW PASS selection 1280x800
+SHOW REVIEW PASS world 1280x800
+SHOW REVIEW PASS standings 1280x800
+SHOW REVIEW PASS results 1280x800
+SHOW REVIEW PASS ceremony 1280x800
+SHOW REVIEW PASS career 1280x800
+SHOW REVIEW PASS trophy 1280x800
+SHOW REVIEW PASS ai-ceremony 1280x800
+SHOW REVIEW PASS missing-ceremony 1280x800

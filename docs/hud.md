@@ -73,10 +73,10 @@ At enlarged scale, centre callouts and the finish card shift slightly apart to r
 | Group | Contents |
 |---|---|
 | TL top-left | Position numeral (big, accent extrusion, scale spring + colour pulse on a change), ordinal, "/ N", three leaning accent stripes with a small equalizer stub, **LAP n / N** (a leaning LAP tag, FINAL in warn on the last lap), rival strip (name + approximate gap ahead/behind) |
-| MM left, middle | Mini-map: the track as a ribbon with a dark under-stroke, start bar, rivals as round dots, the player as an accent ring with a pulsing halo (north-up, outline sampled once per track) |
-| TR top-right | Weather and road state, plus **TIME / LAP / BEST**: the race time is the hero (accent extrusion), whole part right-aligned, ".cc" pinned so the decimal point never moves; NEW tag on a new best; three leaning stripes |
+| MM right, middle | Mini-map (105 units; at the left edge and 140 units until UI sprint 2, package 09; on the grid it stands above the tyre panel (`layout.map_grid_dy`) or is hidden until GO where there is no room, 110 % and more in 16:9 windows): the track as a ribbon with a dark under-stroke, start bar, rivals as round dots, the player as an accent ring with a pulsing halo (north-up, outline sampled once per track) |
+| TR top-right | Weather and road state, plus **TIME / LAP / BEST**: the race time is the hero (accent extrusion), whole part right-aligned, ".cc" pinned so the decimal point never moves; from 10:00 on the label column (TIME / LAP / BEST) slides left by what the extra digit needs (`layout.times_label_x`, at most to `layout.TIMES.reach`; the numerals keep their size); NEW tag on a new best; three leaning stripes |
 | BL bottom-left | Groove meter (ten ascending, leaning segments that glow while lit, Amplify cost marker at `cost/max`, time bar for Amplify or boost), RIFF score in big numerals + STYLE, drift pips + label, Groove feed |
-| BR bottom-right | Speed numeral (accent extrusion, cyan while boosting), unit beside a 16-segment rising speed bar (accent, amber, red; cyan when boosted; lit segments glow), OFF TRACK, the pit/assistant lines on a leaning dark band |
+| BR bottom-right | Speed numeral (accent extrusion, cyan while boosting), unit beside a 16-segment rising speed bar (accent, amber, red; cyan when boosted; lit segments glow), OFF TRACK (left of the numerals, `layout.OFF_GAP` = 8 units away, so it stays inside the cluster at 100 km/h and more), the pit/assistant lines on a leaning dark band: up to three rows (UI sprint 2, package 10) - a kicker row (`OPTIONAL` / `ADVICE` and the pit button's own word, only while a recommendation or a request is up), the message (or the rubber line `SPEED 84%` with a six-segment gauge beside it), and the second line (the rejoin estimate with the rubber gauge and percentage at its left end); the plain rubber line stands on its own one-row dark backing (`layout.PIT_ROW_BAND`) |
 | TC top-centre | Main callout lane (tag, title, sub, optional progress bar, flank bars with equalizer ticks), info lane (sections, checkpoints), the start card |
 | BC | Guidance arrow + distance (only with the track-guidance assist), route captions; sits just above the player's kart |
 | C centre | Countdown digit, GO!, three start lights, ready/paused prompt, finish card |
@@ -104,6 +104,9 @@ Callout titles, subtitles and flank decorations have explicit width limits.
 | Guidance | next gate position vs `kart.yaw`; positive bearing = target to the left (steer left increases yaw); arrow rotates counter-clockwise for a positive bearing |
 | Wrong way | forward velocity against `track.points[d.node].yaw`, the same test as `score.valid` |
 | Recovery | `recovery` event on the session bus (counter per entrant), `kart.stuck` for the auto-recovery countdown |
+| Rubber (gauge, percentage, DAMAGED / SERIOUS) | `kart.tyres.condition` (1 = new, 0 = spent), `kart.tyres.damage`; the gauge changes colour at `pitstop.assistant.plan_condition` (amber) and `recommend_condition` (red), the lit count and the number carry it without the colour |
+| Pit recommendation (OPTIONAL / ADVICE, the button) | `core/pit/advisor.lua` `assist`; the button word is the person's own binding for the device in use (`hud/keys.lua`, `ctx.pit_key` from `kart.input_preferences.binding_map()` and the first racer's device slot) |
+| Weather change | `session.banners` (`weather.announcement`: `RAIN STARTING`, `SNOW STARTING`, `CLEARING`, ...) in the info lane, the weather line's state word and a short pulse; unchanged by package 10 |
 | Accent | Shared `common/theme.lua` profile by `session.world.id`; existing per-track `environment.accent` only when the profile enables `track_accents` |
 
 ## Callouts
@@ -121,6 +124,7 @@ a displaced sticky returns when the interrupter leaves; the finish locks both la
 | POSITION GAINED / LOST (+ rival name) | main | 50 | 1.5 s, after a 0.35 s stable change, never in the first 3 s, never after the finish |
 | AMPLIFY READY | main | 45 | 1.4 s, 3 s cooldown |
 | RIVALRY (`<NAME>` + `IS NOW A RIVAL` / `HOLDS A GRUDGE` / `WANTS PAYBACK`) | main | 48 | 2.2 s, 3 s cooldown; only when an AI racer's memory of the player escalates to level 3-5 (`rivalry_change` on the race bus, read-only) |
+| TYRE DAMAGE (tag `TYRES`, title = the cause: `WALL HIT`, `COLLISION`, `HEAVY LANDING`, `TRACK HAZARD`, `FAILED SHORTCUT`, `ROUGH GROUND`, `WORN OUT`; sub = `DAMAGED` / `SERIOUS`) | main | 58 | 2.0 s, once when the set crosses the DAMAGED or the SERIOUS level (`tyre_damage` event of `core/pit/damage.lua`, this racer only); never for a hit below DAMAGED, never twice for a level, never while paused or after the finish. It says what happened, with none of the assistant's words; the state and the advice (`TYRE DAMAGE`, `TYRE DAMAGE - PIT ADVISED`) stay in the pit corner |
 | STUCK / AUTO RECOVERY (progress bar) | main | 40 | sticky, only with the auto-recovery assist |
 | Section name | info | 20 | up to 2.2 s |
 | `<NAME> CALMS DOWN` | info | 18 | 1.8 s; a quarrel with the player ended (`rivalry_resolved`) |
@@ -156,7 +160,10 @@ special route.
   HUD diffs state instead), and no accurate boost fraction (only the remaining
   `boost_time`; the bar normalises against the largest value seen since it last rose).
 * The recovery event carries no reason, so its copy is neutral.
-* There is no minimap; guidance is the arrow and distance. (Not added: the brief asked for one only if it exists.)
+* The game computes no stop window and has no mandatory stop (a recommendation comes from the rubber, the damage and the road; `docs/pit-strategy.md`), so the HUD shows none: `OPTIONAL` is the truth, not a softening. There is no side or blind-spot warning for opponents in the game, so the HUD has none either.
+* The mini-map (MM, `w_map.lua`) is north-up and static, with the track as a ribbon and the karts as dots; guidance (the arrow and the distance) is separate. Where the map stands relative to the road
+  ahead is measured, not assumed: `./tools/defold hud-line-audit` (below) found its old place (left edge, 140 units) under the centre line of the next 70 m in 8-9 % of the sampled frames at 1280 x 800 and its present one in 1.8 %
+  (docs/engineering/ui-ux-sprint-2/08-hud-improvements.md Teil B).
 * HUD labels never render below 18 units: `hud/ui.put` floors the shrink-to-fit factor and truncates with `...` (see [ui-design-system.md](ui-design-system.md)).
 * Co-op uses `derive.guidance` and `derive.direction_label`; positive bearing reads `< LEFT`, matching the solo arrow.
 
@@ -201,6 +208,14 @@ screenshots in `build/evidence/hud/<size>/`):
 * `drive`: autoplay laps with a shot every ~3 HUD seconds (guidance arrow vs the corner).
 * `finish`: a full autoplay race; asserts one RACE_FINISH, the HUD finish card before
   RESULTS and no script error.
+
+Development switches of package 09 (UI sprint 2): `racing.hud_preview=core_long | core_final | core_first` (twelve racers, up to eleven laps, a clock past ten minutes, a three-digit
+speed with the OFF TRACK hint: the widest values the core HUD can show, from the live model and widgets, `hud/preview.lua` `CORE`), `racing.hud_off=1` (the HUD is built and never stepped or drawn: the
+frame-time A/B of `docs/engineering/ui-ux-sprint-2/artifacts/hud-core/hud_ab.py`), `racing.hud_cost=1` (prints `HUD_COST frames=… mean_us=… max_us=…` every 5 s: the Lua time of model and widgets per frame, not the GUI drawing), `racing.hud_line_audit=1` with `racing.menu_probe=1` (`hud/line_audit.lua`: the road ahead of the player is projected through the real
+race camera into the HUD canvas and counted against the content boxes of the corner clusters and the map; `./tools/defold hud-line-audit [--sizes ...] [--tracks ...] [--seconds N]` runs autoplay laps on
+every track and prints the share of frames in which the centre line or either road edge of the next 70 m lies under each box, overall and in curves; marker `HUD_LINE t=... centre=... edge=... kart=x,y`,
+the last field is the projected position of the player's own kart, the control of the projection; `RIFF_LINE_DRIVER=lap:novice|normal|main_fast|expert` drives the player with the lap-probe AI profiles instead of autoplay). `./tools/defold layout-shots --cases hud_core_long,hud_core_final,hud_core_first` audits the widest values in
+the engine (text rectangles, overlaps, glyph heights).
 
 Probe markers (printed when `racing.menu_probe=1`): `HUD_NODES n`, `HUD_RESET`, `HUD_CLOCK s`,
 `HUD_START`, `HUD_DIGIT n`, `HUD_GO`, `HUD_CALLOUT kind`, `HUD_HOLD kind`, `HUD_FINISH`,

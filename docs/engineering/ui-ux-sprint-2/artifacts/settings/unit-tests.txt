@@ -1,0 +1,22 @@
+Lua unit tests, plain Lua runner (tools/validation/run_lua.py), 2026-11-16, after the changes:
+settings_persistence   SETTINGS PERSISTENCE PASS: 1930 default, damaged-value, old-save, restart, recovery and reachability assertions
+settings_model         SETTINGS MODEL PASS: 66 migration, reset, presets, remapping and analog-effect assertions
+ui_focus               UI FOCUS 179
+ui_text_fit            UI TEXT FIT 21061 checks passed
+ui_accessibility       UI ACCESSIBILITY PASS: 22 type-scale, reduced-motion and preference assertions
+ui_motion              UI_FEEDBACK 51 checks passed
+ui_contrast            UI CONTRAST PASS: 58 WCAG contrast assertions
+ui_layout              UI LAYOUT 159 checks passed
+ui_kit                 UI KIT 185 checks passed
+ui_main_menu           UI MAIN MENU 114
+pause_model            PAUSE MODEL PASS: 71 assertions
+controls_model         CONTROLS MODEL PASS: 100 assertions
+credits_ui             CREDITS UI PASS: 52 assertions, six sections and lazy reader
+grid_tyre_input        GRID TYRE INPUT PASS: 15 assertions
+grid_hold              GRID HOLD PASS: 74 assertions
+display_mode           DISPLAY MODE PASS: 35 first launch, persistence, restart and window-manager fullscreen assertions
+lobby_router           LOBBY ROUTER PASS: 50 lobby input assertions
+(lobby_router needs the suite's hash prelude; shown with it)
+Ran 7 tests in 0.136s
+
+OK

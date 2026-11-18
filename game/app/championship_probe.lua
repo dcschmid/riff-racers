@@ -3,6 +3,25 @@
 local state=require "game.app.state"
 local manager=require "game.core.championship.manager"
 local M={}
+-- The classification of the race that just finished, cross-checked against the real session once (no synthetic result is accepted).
+local function cross_check(self,run)
+    local r=state.result
+    self.champ_result_for=r.race_id
+    assert(r.finalized and not r.championship_error and not r.save_pending and #r.standings==12)
+    local session=require("game.core.session").current
+    assert(session,"the race session must still exist when the finished race is cross-checked")
+    for _,row in ipairs(r.standings) do
+        for i,e in ipairs(session.entries) do if row.driver_id==e.driver then
+            local d=session.race.drivers[i]
+            assert(row.position==d.position and (row.status~="finished" or row.total_time==d.finish_time and d.finished))
+        end end
+    end
+    local rows={}
+    for i,row in ipairs(r.standings) do
+        rows[i]={driver_id=row.driver_id,position=row.position,status=row.status,points=row.championship_points,total_time=row.total_time}
+    end
+    print("CHAMP_NATIVE_RESULT "..json.encode({index=#run.results,track=r.track_id,rows=rows}))
+end
 function M.update(self,flow)
     local config=require("game.core.build_info").dev_config
     if config("racing.championship_probe","0")~="1" then return end
@@ -24,26 +43,18 @@ function M.update(self,flow)
         print(string.format("CHAMP_NATIVE_START index=%d track=%s grid=12 laps=%d difficulty=%s",#run.results+1,state.launch.track_id,session.track.laps,run.difficulty))
         -- Accelerate the entire native collection, retaining its fixed simulation/physics steps.
         msg.post(self.loader.loaded.proxy,"set_time_step",{factor=4,mode=0})
+    elseif current=="REWIND_OFFER" and state.results_final and state.result and self.champ_result_for~=state.result.race_id then
+        -- Riff Rewind (2026-11-09) shows its highlights offer between the finish and RESULTS, and the race session is already gone when RESULTS opens: the
+        -- classification is cross-checked against the real session here, on the first frame of the offer (the result is final, the race proxy still alive).
+        cross_check(self,run)
+    elseif current=="REWIND_OFFER" and self.state_time>1 then
+        -- This journey is about the championship, so the player takes SKIP (the offer's own command, as tools/validation/menu_finish_probe.py does with Esc).
+        -- Without it the probe waited here forever.
+        flow.command(self,"rewind_skip")
     elseif current=="RESULTS" and state.results_final then
         local r=state.result
         if self.champ_result_for~=r.race_id then
-            -- First frame of the finish screen: the race proxy is still alive (it is released for the 3D podium afterwards), so the
-            -- classification is cross-checked against the real session once.
-            self.champ_result_for=r.race_id
-            assert(r.finalized and not r.championship_error and not r.save_pending and #r.standings==12)
-            local session=require("game.core.session").current
-            assert(session,"the race session must still exist on the first finish-screen frame")
-            for _,row in ipairs(r.standings) do
-                for i,e in ipairs(session.entries) do if row.driver_id==e.driver then
-                    local d=session.race.drivers[i]
-                    assert(row.position==d.position and (row.status~="finished" or row.total_time==d.finish_time and d.finished))
-                end end
-            end
-            local rows={}
-            for i,row in ipairs(r.standings) do
-                rows[i]={driver_id=row.driver_id,position=row.position,status=row.status,points=row.championship_points,total_time=row.total_time}
-            end
-            print("CHAMP_NATIVE_RESULT "..json.encode({index=#run.results,track=r.track_id,rows=rows}))
+            cross_check(self,run)       -- a race without highlights goes straight to RESULTS: the race proxy is still alive on this first frame
         elseif self.state_time>4 then
             -- The player's one press on the podium screen: NEXT RACE, or the FINALE after race five.
             assert(run and #require("game.core.championship.rules").table(run)==12)

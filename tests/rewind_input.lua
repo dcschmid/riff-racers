@@ -30,3 +30,16 @@ assert(dispatched=='back','keyboard/controller Back remains a replay Skip')
 router.handle(self,'pad_start',{pressed=true},flow,dispatch)
 assert(state.current=='PAUSE','controller Start pauses playback')
 print('Rewind input: disconnect, explicit reclaim, replay resume, Skip and Start pause passed')
+
+-- Package 14: the keyboard pauses the replay with Space; Enter and A stay Confirm (NEXT HIGHLIGHT on the playback bar), Esc and B stay Back (END HIGHLIGHTS).
+state.current='REWIND_PLAY'
+router.handle(self,'drift',{pressed=true},flow,dispatch)
+assert(state.current=='PAUSE','Space pauses the replay')
+state.current='REWIND_PLAY';dispatched=nil
+router.handle(self,'drift',{released=true},flow,dispatch)
+assert(state.current=='REWIND_PLAY' and dispatched==nil,'releasing Space does nothing')
+router.handle(self,'start',{pressed=true},flow,dispatch)
+assert(dispatched=='confirm','Enter is Confirm in the replay')
+dispatched=nil;router.handle(self,'click',{pressed=true,x=10,y=10},flow,dispatch)
+assert(dispatched=='confirm','a click reaches the screen as Confirm with its position, the screen decides what it hit')
+print('Rewind input: Space pauses, Enter and a click stay Confirm for the playback bar')

@@ -263,7 +263,7 @@
   "podium_beat": 1.0,
   "podium_follow": 3.0,
   "podium_ceiling": 3,
-  "photo_gap": 0.4,
+  "close_gap": 0.4,
   "comeback_places": 4,
   "modes": {
    "FULL": 3,

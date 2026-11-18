@@ -1,0 +1,152 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "confirm-damaged",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START CHAMPIONSHIP",
+  "sub": "ASKS BEFORE IT REPLACES THE DAMAGED SERIES",
+  "error": "",
+  "secondary": [
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "next",
+    "label": "NEXT RACE",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "notice",
+   "texts": [
+    "THE SAVED SERIES CAN'T BE READ",
+    "YOUR CAREER AND TROPHIES ARE SAFE.",
+    "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."
+   ]
+  },
+  "has_card_field": true
+ },
+ "enter_outcome": "confirm:Replace damaged progress?",
+ "checks": [
+  {
+   "id": "C01",
+   "description": "the first Enter on the focused primary action asks the replacement question, and names what is replaced (no refusal message)",
+   "status": "PASS",
+   "detail": "confirm:Replace damaged progress?"
+  },
+  {
+   "id": "C02",
+   "description": "the question names what is replaced and the save is untouched while it is open",
+   "status": "PASS",
+   "detail": "c2a8a95affca834eddbe052ac5153c8d"
+  },
+  {
+   "id": "C03",
+   "description": "Esc keeps everything: back on the hub with the same notice, the save unchanged",
+   "status": "PASS",
+   "detail": {
+    "card": {
+     "kind": "notice",
+     "texts": [
+      "THE SAVED SERIES CAN'T BE READ",
+      "YOUR CAREER AND TROPHIES ARE SAFE.",
+      "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."
+     ]
+    },
+    "digest": "c2a8a95affca834eddbe052ac5153c8d"
+   }
+  },
+  {
+   "id": "C04",
+   "description": "Start New (the second button) starts race 1 of a new series",
+   "status": "PASS",
+   "detail": {
+    "mode": "solo",
+    "championship": "true",
+    "driver": "mika_blaze",
+    "difficulty": "headliner",
+    "track": "iron_chorus",
+    "race_index": "1"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

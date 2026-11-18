@@ -35,7 +35,7 @@ function M.reset(m,s,ctx)
     m.gain_t0,m.ready_t0,m.use_t0,m.full_t0=nil,nil,nil,nil
     m.boost_peak=k.boost_time or 0
     m.ww,m.ww_since,m.ww_clear,m.g_angle=false,nil,nil,nil
-    m.recoveries,m.rivalry_events=0,{}
+    m.recoveries,m.rivalry_events,m.damage_events=0,{},{}
     if m.bus~=s.bus then   -- one listener per race bus; a same-session reset keeps the existing one
         local bus=s.bus
         m.bus=bus
@@ -47,6 +47,10 @@ function M.reset(m,s,ctx)
             if m.bus~=bus or data.target~=m.id or data.holder==m.id or #m.rivalry_events>=4 then return end
             m.rivalry_events[#m.rivalry_events+1]={holder=data.holder,level=data.to,kind=kind}
         end
+        -- This racer's own tyre damage (core/pit/damage.lua), one entry per event; the trigger decides what is news (a level crossed).
+        events.on(bus,"tyre_damage",function(data)
+            if m.bus==bus and data.driver_id==m.id and #m.damage_events<4 then m.damage_events[#m.damage_events+1]=data end
+        end)
         events.on(bus,"rivalry_change",function(data) if (data.to or 0)>=3 then rival(data,"escalated") end end)
         events.on(bus,"rivalry_resolved",function(data) rival(data,"resolved") end)
     end

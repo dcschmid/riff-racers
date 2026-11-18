@@ -51,6 +51,10 @@ function M.enter(self)
         local revisited=c.cues_by_page[page]~=nil and page~="podium"
         c.page,c.rt,c.done,c.guard,c.skipped=page,revisited and m.timeline.total+SETTLE or 0,revisited,0,revisited
         c.played=revisited and c.cues_by_page[page] or {};c.cues_by_page[page]=c.played
+        -- A championship race has two pages with different buttons (the finish's NEXT RACE / FULL RESULTS / PERFORMANCE, then CHAMPIONSHIP STANDINGS / RESULTS /
+        -- MAIN MENU). The focus index the finish left (3 = PERFORMANCE) landed on MAIN MENU here (measured on the unchanged build): a new page opens on its first action.
+        -- The Quick Race pages keep the carried index on purpose: their page-turn button sits at the same place on every page.
+        if r.championship then self.focus=1 end
     end
     if c.done then log("static") end
     self.m,self.reveal,self.accent,self.f,self.page=m,true,core.action.primary,frame.get(),PAGE[page]
@@ -78,7 +82,7 @@ function M.enter(self)
     end
     self.into=nil
     self.custom_footer,self.animated,self.no_pop=true,true,true
-    self.help=widgets.help(self,L.left,self.f.y0+30)
+    self.help=widgets.help(self,L.left,self.f.y0+frame.FOOTER)
     self.on_device=function(v) v.help.set(view.input_kind(v)) end
     self.help.set(view.input_kind(self));self.help.mode(widgets.SKIP)
     view.finish(self,self.device)
@@ -93,7 +97,7 @@ end
 function M.update(self,dt)
     local c,tl=self.carry,self.m.timeline
     local f=frame.get()
-    if f.rev~=self.f.rev then self.f=f;view.layout_background(self,f);self.help.move(f.y0+30) end
+    if f.rev~=self.f.rev then self.f=f;view.layout_background(self,f);self.help.move(f.y0+frame.FOOTER) end
     c.t=(c.t or 0)+dt
     c.rt=(c.rt or 0)+dt
     local e=c.rt

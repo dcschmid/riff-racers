@@ -1,0 +1,20 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "tables",
+ "checks": [
+  {
+   "id": "T-01",
+   "description": "Tab then Esc leaves the actions unchanged and starts nothing",
+   "status": "PASS",
+   "detail": {
+    "actions": [
+     "champ_next",
+     "tables",
+     "results_next"
+    ],
+    "loads": 0
+   }
+  }
+ ]
+}

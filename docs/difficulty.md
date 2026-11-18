@@ -23,8 +23,11 @@ panel. Track selection, reveal, HUD, pause, results, retry and championship laun
 use the selected format. Total-time records are keyed by lap count; legacy records
 are treated as three-lap records rather than compared with a longer race.
 
-Track Select's dots still describe track intensity. Focus previews a difficulty;
-Enter commits it. Driving Assists persist independently. Neither assist changes
+Track Select's meter still describes track intensity; its second line names the saved tier and
+its laps ("HEADLINER  /  7 LAPS"). On Race Setup the arrow keys / D-pad select a tier and save it at
+once (cards, detail block and header follow; Back keeps it); Enter / A starts the race with the focused
+tier, a click only selects. Each card carries the tier's character word (`character` in
+`difficulties.json`: FORGIVING, CASUAL, RECOMMENDED, SHARP, RELENTLESS). Driving Assists persist independently. Neither assist changes
 AI capability or the Fans multiplier. Auto Recovery OFF disables the human stuck
 timeout; mandatory out-of-world safety and AI recovery remain active. Guidance
 shows the next validated checkpoint or active route.

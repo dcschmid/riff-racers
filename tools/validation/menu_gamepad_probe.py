@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real engine controller journey via a temporary Linux Xbox-compatible device."""
-import os,re,time
+import os,re,subprocess,time
 from pathlib import Path
 from virtual_gamepad import Gamepad
 from menu_probe import Run,shot,main_focus
@@ -37,8 +37,9 @@ try:
     press(3,16,1,'menu_right');run.wait('SHELL_VIEW TRACK_SELECT track')
     button(304,'pad_confirm');run.wait('SHELL_LOCKED razorline_riot');time.sleep(.6);shot('gamepad-track-locked')
     press(3,16,-1,'menu_left');run.wait('SHELL_VIEW TRACK_SELECT track')
-    down();button(304,'pad_confirm');run.wait('SHELL_VIEW TRACK_SELECT world')
+    down();button(304,'pad_confirm');run.wait('SHELL_VIEW TRACK_SELECT world');time.sleep(.6)      # package 02: quick Confirms within 0.6 s of the screen's entry would be a double tap
     button(304,'pad_confirm');button(304,'pad_confirm');run.wait('SHELL_STATE DIFFICULTY')
+    time.sleep(.6)      # a Confirm within 0.4 s of the previous one on a screen entered less than 0.6 s ago is a double tap (UI sprint 2, package 02)
     button(304,'pad_confirm');run.wait('SHELL_STATE RACE_INTRO')
     button(304,'pad_confirm');run.wait('SHELL_STATE RACE')
     run.wait('SHELL_RACE_PHASE racing',30)
@@ -83,7 +84,19 @@ try:
     text=run.log.read_text()[run.cursor:]
     focus=re.findall(r'SHELL_FOCUS MAIN_MENU (\d+)',text)
     assert all(value=='2' for value in focus),'Navigation changed focus after gamepad disconnected'
-    print('GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers and disconnect')
+    # Quit by controller (UI sprint 2, package 19; the keyboard and pointer paths are menu-entry-smoke's `quit` case). The pad is plugged in again as a new
+    # device. QUIT asks first: A on it opens the question with NO focused, B closes it and the game keeps running, only D-pad right + A on YES ends the engine.
+    pad.close();pad=Gamepad();time.sleep(.6)
+    main_focus(run,'quit',pause_move)
+    quit_row=int(re.findall(r'SHELL_FOCUS MAIN_MENU (\d+)',run.log.read_text()[run.cursor:])[-1])
+    button(304,'pad_confirm');run.wait('SHELL_MAIN_DIALOG quit');assert run.process.poll() is None,'QUIT must ask before it ends the game'
+    button(305,'pad_back');time.sleep(.5);assert run.process.poll() is None,'B on the QUIT question must keep the game running'
+    button(304,'pad_confirm');run.wait('SHELL_MAIN_DIALOG quit');assert run.process.poll() is None
+    press(3,16,1,'menu_right');button(304,'pad_confirm')
+    try:run.process.wait(timeout=8)
+    except subprocess.TimeoutExpired:raise RuntimeError('YES on the QUIT question did not end the game (focus row %d)'%quit_row)
+    assert run.process.returncode==0,'the game ended with exit code %s, not 0'%run.process.returncode
+    print('GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers, disconnect and QUIT by controller (asks first, B keeps, YES exits 0)')
 finally:
     pad.close()
     if run:

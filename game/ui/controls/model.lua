@@ -65,11 +65,13 @@ function M.rows(profile)
 end
 M.HELP={keyboard={{"ESC / ENTER","BACK"}},gamepad={{"B / A","BACK"}},both={{"ESC / ENTER / B / A","BACK"}}}
 -- Which device column leads and how strongly each is shown. `both` (no input seen yet, a pad is connected) keeps
--- the keyboard first and neither dimmed.
+-- the keyboard first and neither dimmed. The other device's column is dimmed to DIM, not further: its words are information (the controller bindings while the keyboard
+-- is in use) and must stay at 4.5:1; at 0.55 the muted words measured 3.7:1, at 0.72 they measure 5.4:1 (UI sprint 2, package 03 follow-up; active column 9.2:1).
+M.DIM=.72
 function M.layout(kind)
-    if kind=="gamepad" then return {first="gamepad",second="keyboard",alpha={gamepad=1,keyboard=.55},active="gamepad"} end
+    if kind=="gamepad" then return {first="gamepad",second="keyboard",alpha={gamepad=1,keyboard=M.DIM},active="gamepad"} end
     if kind=="both" then return {first="keyboard",second="gamepad",alpha={keyboard=1,gamepad=1},active=nil} end
-    return {first="keyboard",second="gamepad",alpha={keyboard=1,gamepad=.55},active="keyboard"}
+    return {first="keyboard",second="gamepad",alpha={keyboard=1,gamepad=M.DIM},active="keyboard"}
 end
 -- Crossfade swap: progress p 0..1 -> alpha (dips to 0 at the midpoint) and whether the columns have flipped yet.
 function M.swap(p)

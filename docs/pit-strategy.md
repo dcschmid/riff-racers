@@ -31,10 +31,10 @@ Reset of rubber or damage happens in exactly one place (`manager.service` → `t
 
 ## Feature 1 – tyre choice before the race
 
-`pit/forecast.lua`, `pit/choice.lua`, HUD `w_tyres.lua` (cluster `GP`).
+`pit/forecast.lua`, `pit/choice.lua`, HUD `w_tyres.lua` (clusters `GL` and `GR`, the two bottom corners; until UI sprint 2 package 07 one band `GP` across the middle that hid the player's own kart).
 
-- The panel is shown during the opening and the countdown, **no extra wait**: the recommendation is already selected.
-  The human changes it by steering left/right (one step per push). The choice locks at GO.
+- The panel is shown on the grid (the HUD is covered during the opening cinematic) with the recommendation already selected, so doing nothing is a valid choice. **Since the package 07 follow-up the grid also waits** when the forecast asks for a weather call (the recommendation is not SPEED or a stretch is not DRY, `choice.needs_call`): up to 10 s (`choice.HOLD`, game time; a pause does not count it), then the countdown starts by itself; Enter / A / Start or a click on START RACE ends the wait at once. A plainly dry forecast and co-op do not wait; `racing.grid_hold=0` (development) keeps the old automatic start. A compound card can be clicked, and a retry of the same race (same seed) keeps the pick (`race_options.remember_tyres`). Co-op draws a slim strip per viewport instead (`ui/coop/tyres.lua`).
+  The human changes it by steering left/right (one step per push; keyboard, D-pad or left stick - since package 07 the input router hands the steering of the one event to the choice before the countdown clears the devices). The choice locks at GO. Each compound row also says what it is for (DRY / WET / SNOW ROAD) and what the forecast makes of its grip next to the best compound on offer (`BEST GRIP` / `-N% GRIP`, the tyre model's own fit, `forecast.recommend` scores).
 - Content: sky and track condition now (exact), a three-stretch forecast EARLY/MID/LATE with a believed chance in percent,
   marked `(EST.)`, `UNSURE` when the error is large, and the compounds the track offers (rain tracks: SPEED/RAIN, snow track:
   SPEED/FROST) with exactly one RECOMMENDED.
@@ -111,10 +111,13 @@ the chief stands at a fixed spot beside the bay and may overlap the pit-wall dre
 
 `pit/advisor.lua` (`advise` for the message, `assist` adds the entry notice and the estimate), HUD `present.lua` + `w_pit.lua`.
 
-Messages: `TYRE DAMAGE - PIT RECOMMENDED`, `RAIN|FROST|SPEED TYRES RECOMMENDED`, `PIT RECOMMENDED`, `TYRES WORN`, `PIT ENTRY APPROACHING`
-(with metres), `STAY OUT - FINAL LAP`. Second line: `EST. REJOIN P7-8` and the rubber line. The rejoin range comes from `rejoin.estimate` (real gaps,
+Messages: `TYRE DAMAGE - PIT ADVISED`, `RAIN|FROST|SPEED TYRES RECOMMENDED`, `PIT RECOMMENDED`, `TYRES WORN`, `PIT ENTRY APPROACHING`
+(with metres), `STAY OUT - FINAL LAP`. Second line: `EST. REJOIN P7-8` and, since UI sprint 2, package 10, the rubber as a gauge (six segments and the percentage) at its left end. The rejoin range comes from `rejoin.estimate` (real gaps,
 measured lane loss ±15 %, racers already in the lane counted with the time they still owe). A message is shown for `assistant.hold`
 seconds, then the plain rubber line returns; it comes back once per lap while it holds. Text is at least 18 px (HUD token floor).
+**A message is a recommendation, never an obligation**: the game has no mandatory stop. Since package 10 the HUD says so in words: a kicker row above every message that is about a stop reads `OPTIONAL` and names the button that
+answers it in the person's own binding (`T: PIT`, `LEFT FACE: PIT`); `STAY OUT - FINAL LAP` is `ADVICE` and names no button. A stop that was asked for (`PIT_REQUESTED`) shows `PIT ENTRY APPROACHING` with the metres and the estimate (the assistant computed this
+state all along, but the corner never read it) and `T: CANCEL`. Details: `docs/engineering/ui-ux-sprint-2/08-hud-improvements.md` Teil C.
 
 ## Feature 6 – tyre damage
 
@@ -127,7 +130,7 @@ service. The AI sees `kart.tyres.damage` and pits at `pit_threshold`; nothing is
 ### Next set chosen by a human (added after the first report)
 
 Once the lane has the racer (before the stop) a press of the existing pit button no longer cancels: it picks the **next compound the track offers** (`manager.cycle_pick`, rain track
-SPEED -> RAIN, snow track SPEED -> FROST). The HUD second line reads `NEXT SET RAIN - PIT KEY: CHANGE` (default: the call the service would make, refreshed once a second); the service fits
+SPEED -> RAIN, snow track SPEED -> FROST). The HUD second line reads `NEXT SET RAIN` and the kicker row above the lane line names the person's own button (`T: CHANGE SET`, `LEFT FACE: CHANGE SET` on a controller; since UI sprint 2, package 10 - it said the placeholder `(PIT KEY)` before) (default: the call the service would make, refreshed once a second); the service fits
 the pick (`p.pick`), otherwise the racer's own call. Before the lane mouth the second press still cancels. AI drivers have no such button. `tests/pitstop.lua` (165) covers cancel-before-lane,
 cycling, the fitted compound and the AI case; the HUD line was not captured in an engine run.
 
@@ -237,7 +240,7 @@ What was looked at, and what it found (all fixed):
   hint `~ ESTIMATE - STEER < >` (or `~ UNSURE`). Hidden together with the Groove meter and speed numeral (exclusive clusters), so it never overlaps them. Screenshots: `docs/images/pit-strategy/tyres-*-grid.png` (frozen scripted grid sessions `grid_rain|dry|snow`, deterministic).
 - **Pit assistant** - the first real-race look showed **no message at all**: the 5 s hold started on the grid (where the corner is hidden) and later ran on the session clock, which jumps at the start (it follows the music). Now the hold starts at GO and runs on the HUD's own steady clock;
   a message that flickers away keeps its remaining hold. The text also stood outside the dark backing of the corner (unreadable over a bright road): the corner now gets its own, larger backing while the assistant speaks (`layout.scrim` BR, extent 240 x 140), PLAN is amber instead of red, the second line carries only the estimate (`EST. REJOIN P6-12`). Screenshots: `hud-assist-rain.png`, `hud-assist-dry.png` (scripted racing sessions `assist_*`; the real-race path is logged by the new `HUD_PIT` marker).
-- **Lane lines** (real stop with the HUD on, `pit-service-hud.png`, `pit-approach-hud.png`): `BOX 01 / SERVICE 44%` with `FITTING SPEED` below, `BOX 01 / MIKA BLAZE` with `NEXT SET SPEED (PIT KEY)` on the approach. The long `SERVICE .. / SPEED 100%` line was split into two short lines.
+- **Lane lines** (real stop with the HUD on, `pit-service-hud.png`, `pit-approach-hud.png`): `BOX 01 / SERVICE 44%` with `FITTING SPEED` below, `BOX 01 / MIKA BLAZE` with `NEXT SET SPEED (PIT KEY)` on the approach (since package 10: `NEXT SET SPEED` and the kicker `T: CHANGE SET`). The long `SERVICE .. / SPEED 100%` line was split into two short lines.
 - **HUD node budget**: the probe's budget of < 200 GUI nodes was exceeded (200) by the extra lines; the shadow duplicates were removed (the backing gives the contrast). Later the owner lifted the GUI node budgets altogether: `hud.gui` `max_nodes` is now 1024 and the probes assert < 1000 (a safety net, not a design limit); the shadow duplicates were not brought back. Other budgets (FX particles, replay memory, crew cap) are untouched.
 - **Replay labels**: `TYRE DAMAGE COST PLACES` (23 characters) was longer than every existing label (max 19) and is now `DAMAGE COST PLACES`; a test keeps all new labels at 19 characters or fewer.
 - **Game-like HUD pass (2026-11-09, owner: "not hidden in boxes, really game-like")**: the navy corner plates are gone. Instead (all in `game/ui/hud`, documented in `docs/hud.md`): big italic numerals with a dark outline and a stack of accent-coloured layers behind them (position, race time, speed, riff score; `ui.text` `depth` + `ui.extrude`), **leaning tags, stripes and segments** (the `LAP` tag, three accent stripes under the position and the times, the 16 speed segments that rise and glow when lit, the ten Groove segments with a halo), a **mini-map ribbon** with round dots and a pulsing player ring, a **very soft pool of shadow** instead of a plate (`tokens.pool_alpha` .34) and a **leaning dark band** only where information must stay readable (the tyre choice panel, the assistant and lane lines). New `game/ui/hud/shapes.lua` generates the textures at runtime (no assets, nothing to register); `tests/hud_shapes.lua` (53 assertions) checks borders, premultiplication, coverage and the lean. Captures: `build/evidence/hud/1280x800/{weather-*,assist-*,tyres-*-grid}.png`. Found while doing it: the first soft pool read as a grey box on bright snow (alpha .58 and a narrow feather) - it is now much fainter and wider; the probe's `HUD_NODES` check raced the engine's log (`SHELL_STATE RACE` also matches `RACE_LOADING`) and now waits for `HUD_NODES` itself.

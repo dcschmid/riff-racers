@@ -1,0 +1,99 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "confirm-roster",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #5 0 PTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 1 OF 5 / IRON CHORUS",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "next",
+    "label": "UP NEXT",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": false
+ },
+ "enter_outcome": "error:This series requires its original driver roster. Start a new championship.",
+ "checks": [
+  {
+   "id": "C01",
+   "description": "the first Enter on the focused primary action asks the replacement question, and names what is replaced (no refusal message)",
+   "status": "FAIL",
+   "detail": "error:This series requires its original driver roster. Start a new championship."
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

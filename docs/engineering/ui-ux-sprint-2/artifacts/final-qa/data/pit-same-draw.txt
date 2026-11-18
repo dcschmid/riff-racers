@@ -1,0 +1,163 @@
+# pit-shots U-05: the same draw on the baseline (9c41263) and the final build (2026-11-18)
+# Per run: RIFF_PIT lines of the engine log (grep), seed, race over (SHELL_STATE RACE_FINISH). Engine: build/pkg19-clean-engine/dmengine for both; only game.projectc differs.
+# Counts: grep -c 'RIFF_PIT state=PIT_REQUESTED' / 'state=PIT_ENTRY' / 'state=RACING released' on the engine log. The draws are dry (autoplay) except rain731.
+
+== A-4711  (baseline 9c41263)  requests=0 entries=0 released=0 race_finish=1
+
+== B-4711  (final)  requests=0 entries=0 released=0 race_finish=1
+
+== A-31  (baseline 9c41263)  requests=2 entries=1 released=1 race_finish=1
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=105.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.2 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=2 damage=0.37
+RIFF_PIT state=PIT_RELEASE s=105.2 bay=1
+RIFF_PIT state=PIT_EXIT s=111.8 bay=1
+RIFF_PIT state=PIT_MERGE s=206.7 bay=1
+RIFF_PIT state=RACING released lap=3
+
+== B-31  (final)  requests=2 entries=1 released=1 race_finish=1
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=105.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.2 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=2 damage=0.37
+RIFF_PIT state=PIT_RELEASE s=105.2 bay=1
+RIFF_PIT state=PIT_EXIT s=111.8 bay=1
+RIFF_PIT state=PIT_MERGE s=206.7 bay=1
+RIFF_PIT state=RACING released lap=3
+
+== A-2029  (baseline 9c41263)  requests=0 entries=0 released=0 race_finish=1
+
+== B-2029  (final)  requests=0 entries=0 released=0 race_finish=1
+
+== A-rain731  (baseline 9c41263)  requests=18 entries=8 released=8 race_finish=1
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=105.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.2 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=0 damage=0.50
+RIFF_PIT state=PIT_RELEASE s=105.2 bay=1
+RIFF_PIT state=PIT_EXIT s=111.5 bay=1
+RIFF_PIT state=PIT_MERGE s=206.6 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.4 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.4 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.4 bay=3
+RIFF_PIT state=PIT_STOPPED s=105.1 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.2 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=1 damage=0.39
+RIFF_PIT state=PIT_RELEASE s=105.1 bay=1
+RIFF_PIT state=PIT_STOPPED s=115.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=115.1 bay=2
+RIFF_PIT state=PIT_EXIT s=111.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=125.1 bay=3
+RIFF_PIT state=PIT_SERVICING s=125.1 bay=3
+RIFF_PIT service=tyres compound=wet from=wet lap=1 damage=0.18
+RIFF_PIT state=PIT_RELEASE s=115.1 bay=2
+RIFF_PIT service=tyres compound=wet from=wet lap=1 damage=0.45
+RIFF_PIT state=PIT_EXIT s=121.6 bay=2
+RIFF_PIT state=PIT_RELEASE s=125.1 bay=3
+RIFF_PIT state=PIT_EXIT s=131.6 bay=3
+RIFF_PIT state=PIT_MERGE s=206.5 bay=1
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=206.5 bay=2
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=206.6 bay=3
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=105.1 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.1 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=2 damage=0.47
+RIFF_PIT state=PIT_RELEASE s=105.1 bay=1
+RIFF_PIT state=PIT_EXIT s=111.4 bay=1
+
+== B-rain731  (final)  requests=12 entries=6 released=6 race_finish=1
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=105.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.2 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=0 damage=0.50
+RIFF_PIT state=PIT_RELEASE s=105.2 bay=1
+RIFF_PIT state=PIT_EXIT s=111.5 bay=1
+RIFF_PIT state=PIT_MERGE s=206.6 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.3 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.3 bay=2
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.3 bay=3
+RIFF_PIT state=PIT_STOPPED s=105.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.2 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=2 damage=0.11
+RIFF_PIT state=PIT_RELEASE s=105.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=125.0 bay=3
+RIFF_PIT state=PIT_SERVICING s=125.0 bay=3
+RIFF_PIT state=PIT_EXIT s=111.9 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=2 damage=0.18
+RIFF_PIT state=PIT_STOPPED s=115.0 bay=2
+RIFF_PIT state=PIT_SERVICING s=115.0 bay=2
+RIFF_PIT state=PIT_RELEASE s=125.0 bay=3
+RIFF_PIT service=tyres compound=wet from=wet lap=2 damage=0.26
+RIFF_PIT state=PIT_EXIT s=131.6 bay=3
+RIFF_PIT state=PIT_RELEASE s=115.0 bay=2
+RIFF_PIT state=PIT_EXIT s=121.5 bay=2
+RIFF_PIT state=PIT_MERGE s=206.5 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=206.7 bay=3
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=206.6 bay=2
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.5 bay=1
+RIFF_PIT state=PIT_STOPPED s=105.1 bay=1
+RIFF_PIT state=PIT_SERVICING s=105.1 bay=1
+RIFF_PIT service=tyres compound=wet from=wet lap=3 damage=0.34
+RIFF_PIT state=PIT_RELEASE s=105.1 bay=1
+RIFF_PIT state=PIT_EXIT s=111.4 bay=1
+RIFF_PIT state=PIT_MERGE s=206.7 bay=1
+RIFF_PIT state=RACING released lap=4

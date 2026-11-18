@@ -88,9 +88,11 @@ difficulty summary and a consequence-focused detail card.
 
 All values come from the existing pure models and runtime catalog. The repository
 currently registers one world containing five tracks. World Select therefore
-labels its five slots **TRACKS IN THIS WORLD** and disables world arrows while
-only one world exists. It does not invent four locked worlds. Track Select's rail
-is interactive and may browse locked tracks, but confirmation remains blocked.
+shows its five slots as tiles with each track's preview, number and name (they replace
+the earlier caption **TRACKS IN THIS WORLD**) and disables world arrows while
+only one world exists. It does not invent four locked worlds. Track Select's tile strip
+is interactive and may browse locked tracks, but confirmation remains blocked; BACK
+(header row, also reachable by the D-pad) returns to the main menu or Co-op Select like Esc / B.
 Multiple-world selection still uses the existing catalog/model wrapping logic.
 
 Keyboard WASD/arrows, Enter/Space and Escape retain their existing bindings.

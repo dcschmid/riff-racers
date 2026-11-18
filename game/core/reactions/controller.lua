@@ -129,7 +129,7 @@ function M.finish_clip(session,i,extra,field)
     local id=session.entries[i].driver
     local winner=race.finish_order[1]
     local wd=winner and race.drivers[winner]
-    local photo=d.position>1 and d.position<=3 and wd~=nil and wd.finish_time~=nil and d.finish_time~=nil and d.finish_time-wd.finish_time<LIMITS.photo_gap
+    local close=d.position>1 and d.position<=3 and wd~=nil and wd.finish_time~=nil and d.finish_time~=nil and d.finish_time-wd.finish_time<LIMITS.close_gap
     local partner,side
     for j=1,rc.n do
         local o=race.drivers[j]
@@ -138,7 +138,7 @@ function M.finish_clip(session,i,extra,field)
         end
     end
     local clip,why=finish.clip{id=id,position=d.position,field=field,extra=extra,start_position=rc.start_pos and rc.start_pos[i],
-        led_final_lap=rc.final_lap and rc.final_lap[i] and rc.final_lap[i].leader and d.position>1,photo=photo,partner=partner,side=side,level=rc.level,stream=rc.streams[i]}
+        led_final_lap=rc.final_lap and rc.final_lap[i] and rc.final_lap[i].leader and d.position>1,close=close,partner=partner,side=side,level=rc.level,stream=rc.streams[i]}
     rc.finish[i]=clip
     log(rc,{event="race_finished",driver=id,index=i,reaction=why,clip=clip,partner=partner,outcome="played",played_at=rc.t,time=rc.t})
     rc.stats.by_event.race_finished=(rc.stats.by_event.race_finished or 0)+1

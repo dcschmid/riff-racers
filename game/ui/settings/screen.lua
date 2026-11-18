@@ -3,6 +3,7 @@ local view=require "game.ui.common.view"
 local flow=require "game.ui.common.setup.flow"
 local skin=require "game.ui.common.setup.skin"
 local audio=require "game.ui.common.audio"
+local motion=require "game.ui.common.motion"
 local state=require "game.app.state"
 local schema=require "game.core.preferences.schema"
 local runtime=require "game.core.preferences.runtime"
@@ -28,6 +29,8 @@ function M.enter(self)
  flow.begin(self,{identity="settings",paused=state.pause_ui,core=true})
  self.settings_skin=true
  gui.set_color(self.atmosphere.base,vmath.vector4(.012,.017,.045,state.pause_ui and .84 or .62))
+ -- The save status is drawn where the scene's decorative level bars are: hide them here so no text sits over moving bars (UI sprint 2, A-07).
+ for _,node in ipairs(self.atmosphere.eq) do gui.set_enabled(node,false) end
  skin.header(self,"YOUR MIX","SETTINGS")
  self.status=skin.text(self,850,671,"",18,T.cyan,378)
  self.status_detail=skin.text(self,850,648,"",18,T.pale,378)
@@ -58,7 +61,8 @@ function M.update(self,dt)
   self.carry.switch=nil;self.carry.panel_at=self.time;rebuild(self)
  end
  local k=pending and math.max(0,1-(self.time-pending.at)/.08) or math.min(1,(self.time-(self.carry.panel_at or self.enter_at))/.12)
- gui.set_color(self.panel,vmath.vector4(1,1,1,k));gui.set_position(self.panel,vmath.vector3((1-k)*12,0,0))
+ gui.set_color(self.panel,vmath.vector4(1,1,1,k));-- The 12 unit slide of a category change is the "slides" that REDUCED MOTION removes (it stays a fade); this screen holds the switch itself.
+ gui.set_position(self.panel,vmath.vector3(motion.travel((1-k)*12),0,0))
  local saved=self.carry.saved_at and self.time-self.carry.saved_at<1
  local title,body,tone=status.save(store,saved)
  gui.set_text(self.status,title);gui.set_text(self.status_detail,body)
@@ -112,6 +116,8 @@ local function change(self,d,dir)
   if d.id=="graphics.display_mode" and not state.pause_ui and require("game.core.preferences.display").mismatch(state.settings) then
    dialogs.open(self,"display",{mode=value});return
   end
+  -- FULLSCREEN <-> BORDERLESS needs no restart: the window manager's fullscreen state is switched at once (Linux/X11).
+  if d.id=="graphics.display_mode" then require("game.core.preferences.display").start_wm(state.settings) end
   if d.category=="audio" and d.type=="slider" then
    view.send("audio_preview:"..d.key..":"..(dir>0 and "up" or "down"),true)
    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_VOLUME %s %.2f",d.key,value)) end
@@ -139,7 +145,9 @@ function M.action(self,name,action)
  if name=="up" or name=="down" then move(self,name=="up" and -1 or 1);return end
  if name=="back" then flow.leave(self,state.settings_return=="PAUSE" and "settings_back" or "main_menu",true);return end
  local command,why
- if name=="confirm" then command,why=view.target(self,action);remember(self)
+ if name=="confirm" then
+  if view.carried(action) then return end      -- the second half of a double tap that opened Settings (no effect measured, kept uniform with the other screens)
+  command,why=view.target(self,action);remember(self)
  elseif name=="left" or name=="right" then command=view.command(self) else return end
  if why=="disabled" then audio.play("disabled");return end
  local cat=command and command:match("^category:(%d+)")

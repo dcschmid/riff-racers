@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<scratch>/ui_baseline.py", line 335, in <module>
+    main()
+    ~~~~^^
+  File "<scratch>/ui_baseline.py", line 331, in main
+    race(args) if args.command == 'race' else menu(args)
+                                              ~~~~^^^^^^
+  File "<scratch>/ui_baseline.py", line 219, in menu
+    latency, _ = j.press('Escape', r'SHELL_STATE TITLE')
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/ui_baseline.py", line 137, in press
+    raise TimeoutError('%s: no marker %s' % (key, pattern))
+TimeoutError: Escape: no marker SHELL_STATE TITLE

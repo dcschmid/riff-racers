@@ -1,0 +1,11 @@
+STEP coop-1280x720-r2 attempt=1 start 1794563581 display=ok
+STEP coop-1280x720-r2 attempt=1 end 1794563787 exit=0 display_bad=0
+STEP coop-1920x1080-r2 attempt=1 start 1794563814 display=ok
+STEP coop-1920x1080-r2 attempt=1 end 1794564022 exit=0 display_bad=0
+STEP show-1280x720-r2 attempt=1 start 1794564049 display=ok
+STEP show-1280x720-r2 attempt=1 end 1794564416 exit=0 display_bad=1
+STEP show-1280x720-r2 attempt=2 start 1794564777 display=ok
+STEP show-1280x720-r2 attempt=2 end 1794564997 exit=0 display_bad=0
+STEP show-1920x1080-r2 attempt=1 start 1794565024 display=ok
+STEP show-1920x1080-r2 attempt=1 end 1794565267 exit=0 display_bad=0
+CHAIN11 DONE 1794565282

@@ -1,0 +1,53 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "mash-esc",
+  "states": [
+    "RACE_FINISH",
+    "RESULTS",
+    "REWIND_OFFER"
+  ],
+  "late_trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "offered": true,
+  "watched_unrequested": false,
+  "discarded_unseen": false,
+  "checks": [
+    {
+      "id": "M-01",
+      "description": "a Escape hammered from the moment the offer appears neither starts the replay nor throws the highlights away unseen: the offer is still there, waiting",
+      "status": "PASS",
+      "detail": {
+        "states": [
+          "RACE_FINISH",
+          "RESULTS",
+          "REWIND_OFFER"
+        ],
+        "trace": {
+          "state": "REWIND_OFFER",
+          "pending": "true",
+          "clips": "5",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

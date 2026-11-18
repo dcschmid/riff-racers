@@ -13,7 +13,8 @@ for _,size in ipairs({{1024,768},{1280,720},{1366,768},{1920,1080},{2560,1440},{
     local f=frame.compute(size[1],size[2]);local c=select_layout.card
     inside(f,c.x,c.y,c.w,c.h)
     inside(f,select_layout.col+select_layout.panel_w/2,323,select_layout.panel_w,230)
-    inside(f,c.x,select_layout.rail_y,select_layout.rail_w,46)
+    inside(f,select_layout.rail_x,(select_layout.rail_top+select_layout.rail_bottom)/2,select_layout.rail_w,select_layout.rail_top-select_layout.rail_bottom)
+    inside(f,select_layout.back.x+select_layout.back.w/2,select_layout.back.y,select_layout.back.w,select_layout.back.h)
     for _,y in ipairs({167,105}) do inside(f,select_layout.col+select_layout.panel_w/2,y,select_layout.panel_w,T.button_h) end
     local p=difficulty_layout.panel
     inside(f,p.x+p.w/2,p.y+p.h/2,p.w,p.h)

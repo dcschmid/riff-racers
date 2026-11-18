@@ -1,0 +1,4 @@
+FINISH_BACK control: states after RACE_FINISH = ['RACE_FINISH', 'REWIND_OFFER']
+FINISH_BACK control: SHELL_RESULTS_FINAL lines = ['SHELL_RESULTS_FINAL fans=692 rows=12']
+FINISH_BACK control: persisted SHELL_PROFILE fans=692 difficulty=warm_up version=5
+FINISH_BACK control: persisted SHELL_CAMPAIGN_PROFILE iron_chorus=unlocked:11:- razorline_riot=locked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open

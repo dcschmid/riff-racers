@@ -1,0 +1,11 @@
+LAYOUT hud_grid-clock2        1280x800  items=37  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.01 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 4.01<4.5 'PRESS ENTER / START TO RACE'
+LAYOUT hud_grid_s90-clock2    1280x800  items=37  min_cap=11.71px clipped=0 edge=0 margin=0 small=0 tight=21 overlaps=0 spill=0 contrast_min=3.62 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.62<4.5 'PRESS ENTER / START TO RACE'
+LAYOUT hud_grid_s110-clock2   1280x800  items=37  min_cap=14.32px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.95 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid_s120-clock2   1280x800  items=37  min_cap=15.62px clipped=0 edge=0 margin=1 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.08 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_MARGIN HUD:clock2 "HEAVY METAL" cap=15.6px rect=565,748,715,764
+   LAYOUT_CONTRAST HUD:clock2 4.08<4.5 'HEAVY METAL'
+LAYOUT SHOTS PASS 1280x800 hud_grid,hud_grid_s90,hud_grid_s110,hud_grid_s120
+SIZE_DONE 1280x800 rc=0 display_ok=yes 15:03:33
+ALL_DONE

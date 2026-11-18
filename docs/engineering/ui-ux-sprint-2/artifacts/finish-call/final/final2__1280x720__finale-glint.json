@@ -1,0 +1,24 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "finale-glint",
+ "glints": [
+  7.4
+ ],
+ "checks": [
+  {
+   "id": "G-01",
+   "description": "exactly one glint, when the cup is up (scene 7.4 s)",
+   "status": "PASS",
+   "detail": [
+    7.4
+   ]
+  },
+  {
+   "id": "G-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

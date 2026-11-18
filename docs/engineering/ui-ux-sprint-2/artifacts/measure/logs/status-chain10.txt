@@ -1,0 +1,7 @@
+STEP settings-hud-smoke-r2 attempt=1 start 1794562871 display=ok
+STEP settings-hud-smoke-r2 attempt=1 end 1794562965 exit=0 display_bad=0
+STEP M-1280x800-b2 attempt=1 start 1794562992 display=ok
+STEP M-1280x800-b2 attempt=1 end 1794563096 exit=1 display_bad=1
+STEP M-1280x800-b2 attempt=2 start 1794563177 display=ok
+STEP M-1280x800-b2 attempt=2 end 1794563424 exit=0 display_bad=0
+CHAIN10 DONE 1794563424

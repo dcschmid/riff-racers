@@ -1,0 +1,42 @@
+{
+ "tag": "before",
+ "size": "1920x1080",
+ "case": "quick-p7",
+ "facts": null,
+ "actions": [
+  "retry",
+  "results_difficulty",
+  "results_tracks",
+  "results_next",
+  "main_menu",
+  "tables"
+ ],
+ "focus": 1,
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers its one next step first, FULL RESULTS and the details page",
+   "status": "PASS",
+   "detail": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "results_next",
+    "main_menu",
+    "tables"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F-03",
+   "description": "the card facts are printed (a build before package 12 does not)",
+   "status": "N/A",
+   "detail": ""
+  }
+ ]
+}

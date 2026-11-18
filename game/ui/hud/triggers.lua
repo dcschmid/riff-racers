@@ -139,6 +139,27 @@ local function rivalry(m,s,racing,finished)
         list[i]=nil
     end
 end
+-- Tyre damage (the "tyre_damage" event of core/pit/damage.lua: a hit with its cause): one callout when the set CROSSES the DAMAGED or the SERIOUS level, never for a hit below it and never
+-- twice for the same level (a new set resets the damage, so the next crossing is news again). A continuing contact is already one event (the core's cooldown); the corner's rubber line and the
+-- assistant keep the state and the advice ("TYRE DAMAGE", "PIT ADVISED"), so this callout says only what happened (the cause is the title) and how bad it is, with none of the assistant's words:
+-- tag TYRES, title WALL HIT, sub SERIOUS.
+local pit_damage=require("game.content.foundation.pitstop").damage
+local function tyre_damage(m,s,racing,finished)
+    local list=m.damage_events
+    if not list or #list==0 then return end
+    for i=1,#list do
+        local e=list[i]
+        if racing and not finished then
+            local total,before=e.total or 0,(e.total or 0)-(e.amount or 0)
+            local level=total>=pit_damage.serious and before<pit_damage.serious and "SERIOUS" or total>=pit_damage.warn and before<pit_damage.warn and "DAMAGED" or nil
+            if level then
+                local color=level=="SERIOUS" and tokens.warn or tokens.warm
+                callouts.push(m.q,{kind="tyre_damage",priority=58,ttl=2.0,tag=copy.tyre_damage,title=string.upper(e.cause or "HIT"),sub=level,color=color})
+            end
+        end
+        list[i]=nil
+    end
+end
 local function section(m,s,id)
     local b=banner_of(s,id)
     if b and b~=m.prev.banner and b.time>0 and b.text then
@@ -156,6 +177,7 @@ function M.detect(m,s,id,d,k)
     if racing and not d.finished then wrong_way(m,s,id) elseif m.ww then m.ww,m.ww_since,m.ww_clear=false,nil,nil;callouts.clear(m.q,"wrong_way") end
     recovery(m,s,k,racing,d.finished)
     rivalry(m,s,racing,d.finished)
+    tyre_damage(m,s,racing,d.finished)
     section(m,s,id)
     M.snapshot(m,s,id,d,k)
 end

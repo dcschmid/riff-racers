@@ -35,6 +35,7 @@ try:
     press(run,'Escape');run.wait('SHELL_STATE PAUSE');focus(run,'retry',lambda name:press(run,name));press(run,'Return')
     run.wait('SHELL_CONFIRM retry');press(run,'Right');press(run,'Return')
     run.wait('SHELL_STATE RACE_INTRO');run.wait('RACE_INTRO phase=fly')
+    time.sleep(.5)      # a Confirm within 0.4 s of the one that answered YES is a double tap and does not skip the intro (UI sprint 2, package 02)
     press(run,'Return');run.wait('SHELL_RACE_PHASE countdown');run.wait('SHELL_RACE_PHASE racing')
     text=run.log.read_text();assert text.count('RACE_INTRO phase=racing')==2
     press(run,'Escape');run.wait('SHELL_STATE PAUSE');focus(run,'main_menu',lambda name:press(run,name));press(run,'Return')

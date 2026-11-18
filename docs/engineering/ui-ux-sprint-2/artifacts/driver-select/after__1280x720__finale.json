@@ -1,0 +1,42 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "finale",
+ "hub_commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_ceremony",
+  "champ_table",
+  "champ_back"
+ ],
+ "reset_into_finale": [
+  [
+   "CHAMPIONSHIP_CEREMONY",
+   "ceremony",
+   "0"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "L02",
+   "description": "the hub's show kart is gone when the finale is built from it (no kart left standing in front of the podium)",
+   "status": "PASS",
+   "detail": {
+    "karts_live_in_finale": [
+     [
+      "CHAMPIONSHIP_CEREMONY",
+      "ceremony",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

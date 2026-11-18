@@ -1,0 +1,193 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "hub-new",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START CHAMPIONSHIP",
+  "sub": "RACE 1 OF 5 / IRON CHORUS",
+  "error": "",
+  "secondary": [
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "next",
+    "label": "NEXT RACE",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": true
+ },
+ "commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_back"
+ ],
+ "focus": 3,
+ "series_spec": "",
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 0 done, then the next race, then later ones",
+   "status": "PASS",
+   "detail": [
+    "next",
+    "later",
+    "later",
+    "later",
+    "later"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "PASS",
+   "detail": {
+    "seen": [
+     "NEXT RACE",
+     "LATER",
+     "LATER",
+     "LATER",
+     "LATER"
+    ],
+    "want": [
+     "NEXT RACE",
+     "LATER",
+     "LATER",
+     "LATER",
+     "LATER"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "PASS",
+   "detail": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "A01",
+   "description": "START CHAMPIONSHIP is the primary action and holds the focus",
+   "status": "PASS",
+   "detail": {
+    "primary": "START CHAMPIONSHIP",
+    "focused": "champ_start"
+   }
+  },
+  {
+   "id": "S00",
+   "description": "a fresh championship shows no standing card",
+   "status": "PASS",
+   "detail": {
+    "card": "none",
+    "meta": "5 RACES / 12 DRIVERS / 125 POINTS"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

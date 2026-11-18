@@ -5,11 +5,17 @@ local motion=require "game.ui.common.motion"
 local audio=require "game.ui.common.audio"
 local layout=require "game.ui.main_menu.layout"
 local panels=require "game.ui.main_menu.panels"
+local model=require "game.ui.main_menu.model"
+local focus=require "game.ui.common.focus"
 local hud=require "game.ui.main_menu.hud"
 local ambience=require "game.ui.main_menu.ambience"
 local title_hud=require "game.ui.title.hud"
+local banner=require "game.ui.common.banner"
 local M={}
 local LEAVE=.23
+-- A command that was sent while this screen is still here was refused by the flow (it keeps the screen and writes state.error): the menu comes back
+-- (model.returns) instead of staying faded out and deaf to input, and the flow's message shows in a banner (package 04).
+local NOTICE_TTL,NOTICE_W=6,420
 function M.layout(self,f)
     self.f=f;self.layout=layout.get(f)
     gui.set_size(self.back,vmath.vector3(f.vw+80,f.vh+80,0))
@@ -36,18 +42,61 @@ function M.update(self,dt)
     local leave=c.leave_at and motion.seg(self.time-c.leave_at,0,LEAVE,motion.inquad) or 0
     panels.update(self,dt,leave);hud.update(self,leave)
     ambience.update(self,self.time,1-.45*leave)
-    if c.leave_at and self.time-c.leave_at>=LEAVE and not c.sent then
-        c.sent=true;view.send(c.command,true)
+    -- REDUCED MOTION shortens the leave to its short fade (motion.seg collapses every window to it), so the command is not held back 230 ms for a slide that is not drawn.
+    if c.leave_at and self.time-c.leave_at>=(motion.reduced and motion.REDUCED_FADE or LEAVE) and not c.sent then
+        -- Anything in state.error after this point was written by this command.
+        local app=require "game.app.state"
+        app.error=nil;c.sent=true;c.sent_at=self.time;view.send(c.command,true)
     end
+    if c.sent then
+        local text=require("game.app.state").error
+        if model.returns(self.time-c.sent_at,text~=nil) then M.give_back(self,text) end
+    end
+    if self.notice then banner.update(self.notice,self.time) end
+end
+-- The flow kept this screen: undo the leave, tell the player why (the flow's own message, in the shared warning banner) and play the refusal cue.
+function M.give_back(self,text)
+    local c=self.carry
+    c.leave_at,c.sent,c.sent_at,c.command=nil,nil,nil,nil
+    require("game.app.state").menu_return=nil
+    require("game.core.audio.service").play_ui("disabled")
+    if text then
+        local l=self.layout
+        -- A probe screenshot takes seconds in the nested display, so under racing.menu_probe the banner stays 40 s (development builds only; the log line is the evidence).
+        local probing=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1"
+        if probing then print("SHELL_MENU_NOTICE "..text) end
+        self.notice=banner.build(self,l.right-NOTICE_W-8,l.notice_y,NOTICE_W,"warning","CANNOT CONTINUE",text,{ttl=probing and 40 or NOTICE_TTL})
+    end
+end
+-- Opens or closes the QUIT question: the screen is rebuilt with carry.confirm set (the pause menu swaps its dialog the same way); closing returns the
+-- focus to the row that opened it (the opener id is on the focus model's modal stack).
+local function ask(self,confirm,focus_to)
+    local c=self.carry
+    c.confirm,c.focus_to=confirm,focus_to
+    local app=require "game.app.state"
+    app.revision=app.revision+1
 end
 function M.action(self,name,action)
     local c=self.carry
     if c.leave_at then return end
-    if view.move(self,name) then return end
-    local command=name=="back" and "title" or name=="confirm" and view.target(self,action)
-    if command then
-        c.command=command;c.leave_at=self.time
-        audio.play(require("game.ui.common.commands").sound(command))
+    -- A pointer moving over a row focuses it (never activates: that is a click); keys and the pad keep the focus where they put it while the pointer rests.
+    if name=="hover" then view.hover(self,action.x,action.y);return end
+    if c.confirm then
+        if view.move_row(self,name,model.NO,model.YES) or view.move(self,name) then return end
+    elseif view.move(self,name) then return end
+    -- The second half of a double tap (YES in the Pause dialog, A on the title) must not choose a row of a menu that has only just appeared.
+    if name=="confirm" and view.carried(action) then return end
+    local command=name=="confirm" and view.target(self,action) or nil
+    local act,arg=model.act(c.confirm,name,command)
+    if act=="ask" then
+        focus.open(view.context(self),command);audio.play("confirm");ask(self,"quit")
+    elseif act=="close" then
+        audio.play("back");ask(self,nil,focus.close(view.context(self)) or "quit")
+    elseif act=="leave" then
+        c.command=arg;c.leave_at=self.time
+        -- Back (to the title) is no choice of a row; a chosen row is where focus returns to when the player comes back to this menu.
+        if name=="confirm" then require("game.app.state").menu_return=arg end
+        audio.play(require("game.ui.common.commands").sound(arg))
     end
 end
 return M

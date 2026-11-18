@@ -34,6 +34,15 @@ function M.stop(self,s)
     require("game.core.feedback.effects").bind(self.effects,s)
     cameras.reset(self,s);cameras.publish(self,s)
 end
+-- NEXT HIGHLIGHT: leave the running highlight for the next one; the last one ends the edit (the flow then moves on exactly as at the natural end).
+-- Only the presentation cursor moves (playback.advance, the same call the player makes when a clip ends); nothing is recorded, changed or saved.
+function M.next(self,s)
+    local p=s and s.rewind_player
+    if not p or p.done or p.index<1 then return end
+    local from=p.index
+    playback.advance(p)
+    require("game.main.rewind_probe").skipped(p,from)
+end
 function M.step(self,s,dt)
     local p=s.rewind_player
     local qa_start=p.before and socket.gettime()

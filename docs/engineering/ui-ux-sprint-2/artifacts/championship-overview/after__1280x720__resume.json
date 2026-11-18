@@ -1,0 +1,60 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "resume",
+ "main_actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "inputs_from_hub": 1,
+ "checks": [
+  {
+   "id": "U1",
+   "description": "the race that loads is the series' own: championship, Mika, the saved Headliner tier",
+   "status": "PASS",
+   "detail": {
+    "mode": "solo",
+    "championship": "true",
+    "driver": "mika_blaze",
+    "difficulty": "headliner",
+    "track": "cathedral_of_ash",
+    "race_index": "3"
+   }
+  },
+  {
+   "id": "U2",
+   "description": "...and it is race 3 on Cathedral Circuit",
+   "status": "PASS",
+   "detail": {
+    "race_index": "3",
+    "track": "cathedral_of_ash"
+   }
+  },
+  {
+   "id": "U03",
+   "description": "one Enter on the hub starts the race (no question between the hub and the race)",
+   "status": "PASS",
+   "detail": {
+    "inputs": 1
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

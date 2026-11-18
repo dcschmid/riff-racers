@@ -1,0 +1,8 @@
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "7", "boxes": "1", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+RESULT nodes=17
+CHECK PASS  LE-01 the library opens from the track select and is empty (no saved set in this profile) [["REWIND_LIBRARY"]]
+CHECK PASS  LE-02 the layout audit finds no clipped, overlapping or edge-crossing text on the empty library [{"window": "1280x720", "u": "1.000", "items": "7", "boxes": "1", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  LE-03 with no saved set the focus rests on BACK whatever is pressed [[]]
+CHECK PASS  LE-04 Esc leaves for the track select [["TRACK_SELECT"]]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final 1280x720 library-empty: 5 checks, 0 failed

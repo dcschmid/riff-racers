@@ -26,7 +26,8 @@ try:
     assert 'SHELL_RESULTS_FINAL' not in text,'Saved replay awarded progress'
     # Button focus is restored at the first action after changing screens.
     press(run,'Down');press(run,'Down');press(run,'Return');run.wait('SHELL_STATE REWIND_LIBRARY',30)
-    press(run,'Down');press(run,'Return');time.sleep(.4);capture(out,'deleted')
+    # since package 14: the focus is a grid (Right reaches DELETE) and DELETE needs a second press
+    press(run,'Right');press(run,'Return');press(run,'Return');time.sleep(.4);capture(out,'deleted')
     text=run.log.read_text();assert not list((Path.home()/'.local/share/riff-racers').glob(profile+'-rewind-v1-*.json')),'Delete left replay files'
     assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text
     (out/'engine.log').write_text(text)

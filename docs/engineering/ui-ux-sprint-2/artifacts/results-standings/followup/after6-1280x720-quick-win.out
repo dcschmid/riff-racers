@@ -1,0 +1,10 @@
+RESULT facts={"title": "MIKA BLAZE WINS", "primary": "retry", "footer": "ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS", "card": "YOUR RACE | 1ST | 3:44.500 | GOLD TROPHY | NEW: RAZORLINE RIOT", "series": "none", "rival": "none"}
+RESULT actions=["retry", "results_difficulty", "results_tracks", "next_track", "results_next", "main_menu", "tables", "rewind_library"]
+RESULT focus=1
+CHECK PASS  F-01 the screen offers its one next step first, FULL RESULTS and the details page [["retry", "results_difficulty", "results_tracks", "next_track", "results_next", "main_menu", "tables", "rewind_library"]]
+CHECK PASS  F-02 no script error 
+CHECK PASS  F-03 the card names the player's place ["YOUR RACE | 1ST | 3:44.500 | GOLD TROPHY | NEW: RAZORLINE RIOT"]
+CHECK PASS  F-08 without a rival the card has no rival lines [{"card": "YOUR RACE | 1ST | 3:44.500 | GOLD TROPHY | NEW: RAZORLINE RIOT", "rival": "none"}]
+CHECK PASS  F-09 only a Quick Race offers the saved highlights (a championship race has no track select to land on) [["retry", "results_difficulty", "results_tracks", "next_track", "results_next", "main_menu", "tables", "rewind_library"]]
+CHECK PASS  F-06 the footer names no key that does nothing (no CLOSE TABLES while closed) ["ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS"]
+RESULTS STANDINGS after6 1280x720 quick-win: 6 checks, 0 failed

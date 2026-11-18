@@ -12,9 +12,26 @@ focus bar and bright readable text. Focus does not move the click target or chan
 The official Riff Racers logo, existing concert showcase, brand artwork and ambient modules remain.
 World-specific content does not determine button colour or navigation.
 
+## Package 04 (UI sprint 2): what the menu offers, and what it does when a command is refused
+
+- The seven core rows are the modes and places the game really has (`ui/main_menu/model.lua` `CORE`; `tests/ui_main_menu.lua` pins that each command has a
+  handler in `game/app`). There is no time trial, driver or kart select state in the menu: those states are reserved in `flow.lua` and never entered.
+- CONTINUE CHAMPIONSHIP is the first, pre-focused row only for a series that `championship_flow.continue()` would really resume
+  (`model.resumable`: world installed, track list unchanged, every driver still in the roster). A series it would refuse is not offered; the World
+  Championship hub still shows it and explains the refusal. The test runs both against the same series.
+- A command the flow refuses (for example a failing save) keeps the screen. The menu used to stay faded out and ignore all input; it now comes back
+  (`model.returns`: 0.2 s after a message, 1.5 s without) with the refusal cue and the flow's own message in the shared warning banner.
+- A pointer moving over a button focuses it on the main menu, in the pause menu (list and dialog) and in Driving Assists (`input_router` sends `hover` only for the screens in
+  `ui/common/hover.lua`, `view.hover`, `focus.hover`); a click still chooses. Keys and the pad keep the focus where they put it while the pointer rests. The other screens ignore
+  pointer motion on purpose (their focus drives the 3D showcase, the shown tier, scrolling or a category: `hover.lua` names the reasons).
+- QUIT asks first: Enter, a click, a drifted pointer or Up from the first row (the list wraps) open the pause menu's confirmation card (`QUIT RIFF RACERS?`, STAY focused, `YES, QUIT`);
+  Back and STAY close it and return the focus to QUIT; only YES quits (`model.act`).
+- REDUCED MOTION: the rows, logo, tagline and theme panel no longer slide (`motion.travel`), and the leave sends its command after the short fade instead of 230 ms.
+
 ## Implementation
 
-- `game/ui/main_menu/screen.lua`: composition, lifecycle, input and guarded 230 ms leave.
+- `game/ui/main_menu/screen.lua`: composition, lifecycle, input, guarded 230 ms leave, hover and the return after a refused command.
+- `model.lua`: pure action list, `resumable`, `returns` (Lua test `tests/ui_main_menu.lua`).
 - `panels.lua`: seven/eight `common/buttons.lua` buttons, focus damping and clock-based entrance.
 - `layout.lua`: FIT bounds, 40-unit buttons and 46-unit spacing; visible-edge logo/help placement.
 - `hud.lua`: existing official logo, genre-neutral tagline, larger music-mechanic subtitle and Fans.

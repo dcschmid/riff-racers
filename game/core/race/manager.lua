@@ -10,11 +10,21 @@ function M.new(track, count)
     end
     return race
 end
-function M.start(race)
+-- The grid can wait (UI sprint 2, package 07 follow-up): race.hold is the seconds left before the countdown starts by itself, race.hold_total the whole wait
+-- (nil = no wait, the old behaviour). The shell sets it for a race in which the person at the controls has a weather call to make (pit/choice.lua hold_seconds);
+-- a start key (M.release) ends the wait at once, and a paused race does not count it down. The countdown, GO and the race clock are not touched.
+function M.start(race,force)
     if race.phase ~= "ready" then return false end
     if race.intro and not race.intro.finished then return false end
+    if race.hold and not force then return false end
+    race.hold,race.hold_total=nil,nil
     race.phase = "countdown"
     return true
+end
+-- Ends the wait on the grid now (a start key or a click on START RACE); false when the race is not waiting.
+function M.release(race)
+    if race.phase~="ready" or not race.hold then return false end
+    return M.start(race,true)
 end
 function M.skip_intro(race)
     if race.phase~="ready" or not race.intro or race.intro.finished then return false end
@@ -25,7 +35,12 @@ end
 function M.step(race, dt)
     if race.paused then return end
     if race.phase=="ready" and race.intro and race.intro.active then
-        if require("game.core.race.intro").step(race.intro,dt) then M.start(race) end
+        if not require("game.core.race.intro").step(race.intro,dt) then return end
+        if not race.hold then M.start(race);return end      -- the opening is over and nothing waits: the countdown starts, as it always did
+    end
+    if race.phase=="ready" and race.hold then
+        race.hold = race.hold-dt
+        if race.hold <= 0 then M.start(race,true) end
         return
     end
     if race.phase == "countdown" then

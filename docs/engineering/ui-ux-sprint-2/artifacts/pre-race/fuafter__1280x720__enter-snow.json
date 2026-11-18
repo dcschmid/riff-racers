@@ -1,0 +1,38 @@
+{
+ "result": {
+  "tag": "fuafter",
+  "size": "1280x720",
+  "case": "enter-snow",
+  "game_seconds_waited": 1.58
+ },
+ "checks": [
+  {
+   "id": "N00",
+   "description": "this forecast asks for a call, so the grid waits",
+   "status": "PASS",
+   "detail": {
+    "waiting": true
+   }
+  },
+  {
+   "id": "N01",
+   "description": "Enter ends the wait at once: the countdown began well before the ten seconds (under 4 s of game time)",
+   "status": "PASS",
+   "detail": {
+    "waited": 1.58
+   }
+  },
+  {
+   "id": "N02",
+   "description": "one countdown, one GO even after a second Enter",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

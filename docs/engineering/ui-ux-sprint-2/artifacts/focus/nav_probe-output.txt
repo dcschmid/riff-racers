@@ -1,0 +1,17 @@
+nav_probe.lua, 2026-11-13, LuaJIT via tools/validation/run_lua.py. "tick:x" = a repeat after the initial step. The order of `pairs` is not fixed, so the old output varies between runs;
+both captured runs of the unchanged navigation.lua (main @ edeedcc) are shown.
+
+BEFORE (unchanged navigation.lua, run 1)
+rollover up+down:	0.00:up 0.00:down tick:up tick:down tick:up tick:up tick:down tick:up tick:up tick:down tick:up tick:up tick:down
+diagonal stick:	0.00:up 0.00:right tick:right tick:up tick:right tick:right tick:up tick:right tick:right tick:up tick:right tick:right tick:up
+up then down (release first):	0.00:up tick:up 0.00:down tick:down tick:down
+
+BEFORE (unchanged navigation.lua, run 2, same code, different pairs order)
+rollover up+down:	0.00:up 0.00:down tick:down tick:up tick:down tick:down tick:up tick:down tick:down tick:up tick:down tick:down tick:up
+diagonal stick:	0.00:up 0.00:right tick:up tick:right tick:up tick:up tick:right tick:up tick:up tick:right tick:up tick:up tick:right
+up then down (release first):	0.00:up tick:up 0.00:down tick:down tick:down
+
+AFTER (newest direction repeats)
+rollover up+down:	0.00:up 0.00:down tick:down tick:down tick:down tick:down tick:down tick:down tick:down
+diagonal stick:	0.00:up 0.00:right tick:right tick:right tick:right tick:right tick:right tick:right tick:right
+up then down (release first):	0.00:up tick:up 0.00:down tick:down tick:down

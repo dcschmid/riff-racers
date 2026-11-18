@@ -1,0 +1,21 @@
+LAYOUT hud_race-clock2        1280x800  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.84 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_race-racing        1280x800  items=26  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.17 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_start-digit3       1280x800  items=16  min_cap=13.01px clipped=0 edge=0 margin=3 small=0 tight=0 overlaps=0 spill=0 contrast_min=2.57 low=1 unlocated=0 faded=3 stale=0
+LAYOUT hud_start-digit1       1280x800  items=26  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.30 low=1 unlocated=0 faded=0 stale=0
+LAYOUT hud_start-go           1280x800  items=29  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.24 low=2 unlocated=0 faded=0 stale=0
+LAYOUT hud_callouts-lap       1280x800  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=1.77 low=2 unlocated=1 faded=0 stale=0
+LAYOUT hud_callouts-checkpoint 1280x800  items=28  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.03 low=1 unlocated=0 faded=0 stale=0
+LAYOUT hud_callouts-gained    1280x800  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=1.30 low=3 unlocated=1 faded=0 stale=0
+LAYOUT hud_callouts-lost      1280x800  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=1.32 low=2 unlocated=1 faded=0 stale=0
+LAYOUT hud_callouts-amplify_ready 1280x800  items=29  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=1.30 low=3 unlocated=0 faded=0 stale=0
+LAYOUT hud_callouts-section   1280x800  items=29  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.64 low=0 unlocated=3 faded=0 stale=0
+LAYOUT hud_callouts-final_lap 1280x800  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=2.71 low=3 unlocated=0 faded=0 stale=0
+LAYOUT hud_rivalry-rivalry    1280x800  items=29  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=1.09 low=3 unlocated=0 faded=0 stale=0
+LAYOUT hud_wrongway-wrong_way 1280x800  items=28  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.09 low=1 unlocated=0 faded=0 stale=0
+LAYOUT hud_finish-finish      1280x800  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.84 low=0 unlocated=0 faded=22 stale=0
+LAYOUT hud_pit-clock2         1280x800  items=31  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.38 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid-clock2        1280x800  items=37  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.64 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long-racing   1280x800  items=25  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.34 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_final-racing  1280x800  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.31 low=2 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_first-racing  1280x800  items=24  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.48 low=0 unlocated=0 faded=0 stale=0
+LAYOUT SHOTS PASS 1280x800 hud_race,hud_start,hud_callouts,hud_rivalry,hud_wrongway,hud_finish,hud_pit,hud_grid,hud_core_long,hud_core_final,hud_core_first

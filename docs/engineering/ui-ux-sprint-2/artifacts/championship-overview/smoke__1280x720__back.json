@@ -1,0 +1,289 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "back",
+ "main_actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "hub_before": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "next",
+    "label": "NEXT RACE",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "standing",
+   "texts": [
+    "SERIES STANDING / 2 OF 5 RACES DONE",
+    "3RD",
+    "33 PTS",
+    "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+   ]
+  },
+  "has_card_field": true
+ },
+ "standings_actions": [
+  "champ_continue",
+  "career",
+  "championship"
+ ],
+ "checks": [
+  {
+   "id": "K01",
+   "description": "STANDINGS opens the standings of the series",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_STANDINGS"
+   ]
+  },
+  {
+   "id": "K07",
+   "description": "a running series keeps NEXT RACE first on its standings page",
+   "status": "PASS",
+   "detail": [
+    "champ_continue",
+    "career",
+    "championship"
+   ]
+  },
+  {
+   "id": "K02",
+   "description": "Esc in the standings returns to the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "K03",
+   "description": "the hub is unchanged on the way (route, card, primary, secondary)",
+   "status": "PASS",
+   "detail": {
+    "first": {
+     "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+     "primary": "CONTINUE CHAMPIONSHIP",
+     "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+     "error": "",
+     "secondary": [
+      "STANDINGS",
+      "NEW CHAMPIONSHIP",
+      "BACK"
+     ],
+     "route": [
+      {
+       "name": "IRON CHORUS",
+       "state": "done",
+       "label": "2ND / +20 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "RAZORLINE RIOT",
+       "state": "done",
+       "label": "4TH / +13 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "CATHEDRAL CIRCUIT",
+       "state": "next",
+       "label": "NEXT RACE",
+       "chip": ""
+      },
+      {
+       "name": "THUNDERFORGE",
+       "state": "later",
+       "label": "LATER",
+       "chip": ""
+      },
+      {
+       "name": "FROSTFIRE RUN",
+       "state": "later",
+       "label": "LATER",
+       "chip": ""
+      }
+     ],
+     "card": {
+      "kind": "standing",
+      "texts": [
+       "SERIES STANDING / 2 OF 5 RACES DONE",
+       "3RD",
+       "33 PTS",
+       "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+      ]
+     },
+     "has_card_field": true
+    },
+    "again": {
+     "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+     "primary": "CONTINUE CHAMPIONSHIP",
+     "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+     "error": "",
+     "secondary": [
+      "STANDINGS",
+      "NEW CHAMPIONSHIP",
+      "BACK"
+     ],
+     "route": [
+      {
+       "name": "IRON CHORUS",
+       "state": "done",
+       "label": "2ND / +20 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "RAZORLINE RIOT",
+       "state": "done",
+       "label": "4TH / +13 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "CATHEDRAL CIRCUIT",
+       "state": "next",
+       "label": "NEXT RACE",
+       "chip": ""
+      },
+      {
+       "name": "THUNDERFORGE",
+       "state": "later",
+       "label": "LATER",
+       "chip": ""
+      },
+      {
+       "name": "FROSTFIRE RUN",
+       "state": "later",
+       "label": "LATER",
+       "chip": ""
+      }
+     ],
+     "card": {
+      "kind": "standing",
+      "texts": [
+       "SERIES STANDING / 2 OF 5 RACES DONE",
+       "3RD",
+       "33 PTS",
+       "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+      ]
+     },
+     "has_card_field": true
+    }
+   }
+  },
+  {
+   "id": "K04",
+   "description": "the focus returns to the primary action",
+   "status": "PASS",
+   "detail": {
+    "focus": 1,
+    "commands": [
+     "champ_resume:metal",
+     "champ_table",
+     "champ_start",
+     "champ_back"
+    ]
+   }
+  },
+  {
+   "id": "K05",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "K06",
+   "description": "nothing on the way touched the saved profile",
+   "status": "PASS",
+   "detail": {
+    "before": "8f9c777a8c537104caffda9e15c7fadd",
+    "after": "8f9c777a8c537104caffda9e15c7fadd"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

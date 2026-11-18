@@ -1,0 +1,26 @@
+{
+ "tag": "before",
+ "size": "1280x800",
+ "case": "path-champ",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "world_championship_to_race_loading": {
+  "inputs": 3,
+  "keys": [
+   "Down",
+   "Return",
+   "Return"
+  ],
+  "reached": true,
+  "first_action": "play",
+  "final_state": "RACE_LOADING"
+ },
+ "engine_errors": []
+}

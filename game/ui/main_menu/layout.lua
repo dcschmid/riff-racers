@@ -7,6 +7,8 @@ function M.get(f)
     local width=math.min(500,f.vw*.40)
     return {left=left,width=width,logo_h=width/M.LOGO_RATIO,logo_y=563,
         kicker_y=662,tagline_y=461,panel_w=418,first_y=408,
-        bottom=s.bottom+2,right=s.right,theme_x=s.right-248,theme_y=135}
+        bottom=s.bottom+2,right=s.right,theme_x=s.right-248,theme_y=135,notice_y=250,
+        -- the QUIT question takes the place of the list: its card spans the first row down to 228 units below it
+        dialog_top=428,dialog_bottom=200,dialog_w=470}
 end
 return M

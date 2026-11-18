@@ -1,0 +1,24 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "timing",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "reduced": false,
+ "confirm_to_settings_seconds": [
+  0.225,
+  0.224,
+  0.224,
+  0.224,
+  0.223
+ ],
+ "median": 0.224,
+ "engine_errors": []
+}

@@ -1,0 +1,10 @@
+RESULT states=["RACE_FINISH", "RESULTS", "REWIND_OFFER"]
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT nodes=19
+RESULT view=null
+CHECK PASS  O-02 the offer holds the five labelled moments, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+RESULT after={"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK FAIL  O-03 Esc on the offer skips: results next, pending cleared, no clip kept, nothing saved [{"state": "RESULTS", "trace": {"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS before2 1280x720 offer: 4 checks, 1 failed

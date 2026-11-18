@@ -1,0 +1,30 @@
+RESULT main_actions=["play", "championship", "career", "coop_lobby", "settings", "credits", "quit"]
+RESULT facts={"meta": "5 RACES / 12 DRIVERS / 125 POINTS", "primary": "START CHAMPIONSHIP", "sub": "ASKS BEFORE IT REPLACES THE DAMAGED SERIES", "error": "", "secondary": ["BACK"], "route": [{"name": "IRON CHORUS", "state": "next", "label": "NEXT RACE", "chip": ""}, {"name": "RAZORLINE RIOT", "state": "later", "label": "LATER", "chip": ""}, {"name": "CATHEDRAL CIRCUIT", "state": "later", "label": "LATER", "chip": ""}, {"name": "THUNDERFORGE", "state": "later", "label": "LATER", "chip": ""}, {"name": "FROSTFIRE RUN", "state": "later", "label": "LATER", "chip": ""}], "card": {"kind": "notice", "texts": ["THE SAVED SERIES CAN'T BE READ", "YOUR CAREER AND TROPHIES ARE SAFE.", "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."]}, "has_card_field": true}
+RESULT enter_outcome="confirm:Replace damaged progress?"
+CHECK PASS  C01  the first Enter on the focused primary action asks the replacement question, and names what is replaced (no refusal message) ["confirm:Replace damaged progress?"]
+CHECK PASS  C02  the question names what is replaced and the save is untouched while it is open ["b76efa64fe6a01059f3f3c57370989a6"]
+CHECK PASS  C03  Esc keeps everything: back on the hub with the same notice, the save unchanged [{"card": {"kind": "notice", "texts": ["THE SAVED SERIES CAN'T BE READ", "YOUR CAREER AND TROPHIES ARE SAFE.", "A NEW CHAMPIONSHIP REPLACES THE DAMAGED SERIES."]}, "digest": "b76efa64fe6a01059f3f3c57370989a6"}]
+CHECK PASS  C04  Start New (the second button) starts race 1 of a new series [{"mode": "solo", "championship": "true", "driver": "mika_blaze", "difficulty": "headliner", "track": "iron_chorus", "race_index": "1"}]
+CHECK PASS  E01  no engine script or resource error in the whole run 
+CHAMPIONSHIP OVERVIEW smoke 1280x720 confirm-damaged: 5 PASS, 0 FAIL, 0 N/A
+RESULT main_actions=["play", "championship", "career", "coop_lobby", "settings", "credits", "quit"]
+RESULT facts={"meta": "5 RACES / 12 DRIVERS / 125 POINTS", "primary": "START NEW CHAMPIONSHIP", "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION", "error": "", "secondary": ["STANDINGS", "BACK"], "route": [{"name": "IRON CHORUS", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "RAZORLINE RIOT", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "CATHEDRAL CIRCUIT", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "THUNDERFORGE", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "FROSTFIRE RUN", "state": "later", "label": "ON HOLD", "chip": ""}], "card": {"kind": "notice", "texts": ["THIS SERIES CAN'T BE CONTINUED", "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.", "YOUR SERIES: NO RACE FINISHED YET"]}, "has_card_field": true}
+RESULT enter_outcome="confirm:Replace saved progress?"
+CHECK PASS  C01  the first Enter on the focused primary action asks the replacement question, and names what is replaced (no refusal message) ["confirm:Replace saved progress?"]
+CHECK PASS  C02  the question names what is replaced and the save is untouched while it is open ["d7467ddb182660dfe86ec703b9b132bf"]
+CHECK PASS  C03  Esc keeps everything: back on the hub with the same notice, the save unchanged [{"card": {"kind": "notice", "texts": ["THIS SERIES CAN'T BE CONTINUED", "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.", "YOUR SERIES: NO RACE FINISHED YET"]}, "digest": "d7467ddb182660dfe86ec703b9b132bf"}]
+CHECK PASS  C04  Start New (the second button) starts race 1 of a new series [{"mode": "solo", "championship": "true", "driver": "mika_blaze", "difficulty": "headliner", "track": "iron_chorus", "race_index": "1"}]
+CHECK PASS  E01  no engine script or resource error in the whole run 
+CHAMPIONSHIP OVERVIEW smoke 1280x720 confirm-roster: 5 PASS, 0 FAIL, 0 N/A
+RESULT main_actions=["play", "championship", "career", "coop_lobby", "settings", "credits", "quit"]
+RESULT facts={"meta": "5 RACES / 12 DRIVERS / 125 POINTS", "primary": "START NEW CHAMPIONSHIP", "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION", "error": "", "secondary": ["STANDINGS", "BACK"], "route": [{"name": "IRON CHORUS", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "RAZORLINE RIOT", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "CATHEDRAL CIRCUIT", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "THUNDERFORGE", "state": "later", "label": "ON HOLD", "chip": ""}, {"name": "FROSTFIRE RUN", "state": "later", "label": "ON HOLD", "chip": ""}], "card": {"kind": "notice", "texts": ["THIS SERIES CAN'T BE CONTINUED", "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.", "YOUR SERIES: NO RACE FINISHED YET"]}, "has_card_field": true}
+CHECK PASS  Q01  A on the focused primary action opens the replacement question [["CHAMPIONSHIP_SETUP"]]
+CHECK PASS  Q02  the save is untouched while it is open ["8b10b27a6d469ebbf0a239ae23317fbd"]
+CHECK PASS  Q03  B keeps everything: back on the hub with the same notice [{"card": {"kind": "notice", "texts": ["THIS SERIES CAN'T BE CONTINUED", "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.", "YOUR SERIES: NO RACE FINISHED YET"]}}]
+CHECK PASS  Q04  D-pad Right + A on Start New starts race 1 of a new series [{"mode": "solo", "championship": "true", "driver": "mika_blaze", "difficulty": "headliner", "track": "iron_chorus", "race_index": "1"}]
+CHECK PASS  Q05  the pad needed no keyboard anywhere on the way [[["pad", "A"], ["pad", "B"], ["pad", "A"], ["pad", "RIGHT"], ["pad", "A"]]]
+RESULT inputs=[["pad", "A"], ["pad", "B"], ["pad", "A"], ["pad", "RIGHT"], ["pad", "A"]]
+CHECK PASS  E01  no engine script or resource error in the whole run 
+CHAMPIONSHIP OVERVIEW smoke 1280x720 pad-roster: 6 PASS, 0 FAIL, 0 N/A
+championship-overview-smoke PASS: confirm-damaged, confirm-roster, pad-roster at 1280x720
+GUARD exit=0 samples=83 bad=0

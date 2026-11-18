@@ -1,0 +1,38 @@
+{
+  "tag": "before2",
+  "size": "1280x720",
+  "case": "play-escesc",
+  "states": [
+    "REWIND_SAVE",
+    "RESULTS"
+  ],
+  "trace": {
+    "state": "RESULTS",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "nexts": [],
+  "checks": [
+    {
+      "id": "P-00",
+      "description": "offer reached",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

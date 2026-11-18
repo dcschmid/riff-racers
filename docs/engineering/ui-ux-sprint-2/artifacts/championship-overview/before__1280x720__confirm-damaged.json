@@ -1,0 +1,142 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "confirm-damaged",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START CHAMPIONSHIP",
+  "sub": "RACE 1 OF 5 / IRON CHORUS",
+  "error": "",
+  "secondary": [
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "next",
+    "label": "UP NEXT",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": false
+ },
+ "enter_outcome": "confirm:(title not logged)",
+ "checks": [
+  {
+   "id": "C01",
+   "description": "the first Enter on the focused primary action asks the replacement question, and names what is replaced (no refusal message)",
+   "status": "N/A",
+   "detail": "confirm:(title not logged)"
+  },
+  {
+   "id": "C02",
+   "description": "the question names what is replaced and the save is untouched while it is open",
+   "status": "PASS",
+   "detail": "5eef4126c0e0fcfd8061b3e342d8b582"
+  },
+  {
+   "id": "C03",
+   "description": "Esc keeps everything: back on the hub with the same notice, the save unchanged",
+   "status": "PASS",
+   "detail": {
+    "card": {
+     "kind": "none",
+     "texts": []
+    },
+    "digest": "5eef4126c0e0fcfd8061b3e342d8b582"
+   }
+  },
+  {
+   "id": "C04",
+   "description": "Start New (the second button) starts race 1 of a new series",
+   "status": "PASS",
+   "detail": {
+    "mode": "solo",
+    "championship": "true",
+    "driver": "mika_blaze",
+    "difficulty": "headliner"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

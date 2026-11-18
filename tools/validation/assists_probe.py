@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Toggle accessibility settings, retain difficulty, reload, then launch a real race."""
-import os
+import os,time
 from pathlib import Path
 import menu_probe as fixture
 
@@ -21,7 +21,7 @@ try:
     fixture.run=run;runs.append(run)
     run.wait('difficulty=opening_act version=5')
     run.wait('SHELL_ASSISTS auto_recovery=false track_guidance=false')
-    run.wait('SHELL_STATE TRACK_SELECT');fixture.tap('Return');fixture.tap('Return');run.wait('SHELL_STATE DIFFICULTY')
+    run.wait('SHELL_STATE TRACK_SELECT');fixture.tap('Return');fixture.tap('Return');run.wait('SHELL_STATE DIFFICULTY');time.sleep(.6)      # a Confirm <0.4 s after the previous one on a fresh screen is a double tap (package 02)
     fixture.tap('Return');run.wait('RIFF_GRID selected=12 requested=12 difficulty=opening_act')
     run.wait('SHELL_RACE_PHASE racing');fixture.shot('assists-off-race')
     print('ASSISTS PASS: both toggles persisted independently of Opening Act; selected difficulty launches twelve racers')

@@ -1,0 +1,28 @@
+# results_standings_probe.py, 1280x720: vorher = main @ 4298507 (build/results-pkg12-before-frozen), nachher = Paket 12 (build/results-pkg12-after3-frozen)
+# Jede Zeile: Fall, Pruefungen vorher, Pruefungen nachher. N/A = der Stand vor dem Paket druckt die Diagnose nicht. '-' = nicht gemessen.
+back-keys       vorher: B-01:PASS B-02:PASS B-03:PASS                 nachher: B-01:PASS B-02:PASS B-03:PASS
+finish-dnf      vorher: -                                             nachher: F-01:PASS F-02:PASS F-03:PASS F-04:PASS F-05:PASS F-06:PASS
+finish-dsq      vorher: -                                             nachher: F-01:PASS F-02:PASS F-03:PASS F-04:PASS F-05:PASS F-06:PASS
+finish-final    vorher: -                                             nachher: F-01:PASS F-02:PASS F-03:PASS F-04:PASS F-05:PASS F-06:PASS
+finish-p7       vorher: F-01:PASS F-02:PASS                           nachher: F-01:PASS F-02:PASS F-03:PASS F-04:PASS F-05:PASS F-06:PASS
+finish-win      vorher: F-01:PASS F-02:PASS                           nachher: F-01:PASS F-02:PASS F-03:PASS F-04:PASS F-05:PASS F-06:PASS
+mash-click      vorher: M-04:PASS                                     nachher: M-04:PASS
+mash-early      vorher: M-01:PASS M-02:FAIL                           nachher: M-01:PASS M-02:PASS
+mash-ready      vorher: M-03:PASS                                     nachher: M-03:PASS
+pad-win         vorher: P-01:PASS P-02:PASS P-03:PASS                 nachher: P-01:PASS P-02:PASS P-03:PASS
+quick-mash      vorher: Q-01:FAIL                                     nachher: Q-01:PASS
+quick-p7        vorher: F-01:PASS F-02:PASS F-03:N/A                  nachher: F-01:PASS F-02:PASS F-03:PASS F-06:PASS
+quick-ready     vorher: Q-02:PASS                                     nachher: Q-02:PASS
+quick-win       vorher: -                                             nachher: F-01:PASS F-02:PASS F-03:PASS F-06:PASS
+standings-path  vorher: S-01:PASS S-03:FAIL S-02:PASS                 nachher: S-01:PASS S-03:PASS S-02:PASS
+tables          vorher: -                                             nachher: T-01:PASS
+
+# Messwerte der Mash-Faelle (Sekunden seit dem ersten Tipp, Ladevorgaenge nach dem Tipp):
+mash-early  vorher   taps=[[0.0, 0], [0.12, 1], [0.24, 1], [0.36, 1], [0.48, 1]] loads=1
+mash-early  nachher  taps=[[0.0, 0], [0.12, 0], [0.24, 0], [0.36, 0], [0.48, 0]] loads=0
+quick-mash  vorher   taps=[[0.0, 0], [0.12, 1], [0.24, 1], [0.36, 1], [0.48, 1]] loads=1
+quick-mash  nachher  taps=[[0.0, 0], [0.12, 0], [0.24, 0], [0.36, 0], [0.48, 0]] loads=0
+
+# Fokus beim Oeffnen der PERFORMANCE-Seite (standings-path):
+vorher   focus=3 actions=['champ_standings', 'results_next', 'main_menu']
+nachher  focus=1 actions=['champ_standings', 'results_next', 'main_menu']

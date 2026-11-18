@@ -1,0 +1,24 @@
+{
+ "tag": "after-reduced",
+ "size": "1920x1080",
+ "case": "timing",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "reduced": true,
+ "confirm_to_settings_seconds": [
+  0.079,
+  0.078,
+  0.078,
+  0.078,
+  0.077
+ ],
+ "median": 0.078,
+ "engine_errors": []
+}

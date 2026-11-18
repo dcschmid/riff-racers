@@ -1,0 +1,51 @@
+# Kontrast der Designtokens (Paket 17; WCAG-2-Formel, gleiche Mathematik wie tests/ui_contrast.lua)
+# normaler Text 4.5:1 (auch deaktivierte Knöpfe seit C-04), Nicht-Text (Markerbalken) 3:1; Prüfwert = Quotient
+core text.primary auf surface.base                          17.45:1  need 4.5  PASS
+core text.secondary auf surface.base                        10.81:1  need 4.5  PASS
+core text.disabled auf surface.base                          6.94:1  need 4.5  PASS
+core action.danger auf surface.base                          8.31:1  need 4.5  PASS
+core action.primary auf surface.base                        12.45:1  need 4.5  PASS
+core action.focus auf surface.base                          12.94:1  need 4.5  PASS
+core text.primary auf surface.panel                         14.52:1  need 4.5  PASS
+core text.secondary auf surface.panel                        8.99:1  need 4.5  PASS
+core text.disabled auf surface.panel                         5.77:1  need 4.5  PASS
+core action.danger auf surface.panel                         6.92:1  need 4.5  PASS
+core action.primary auf surface.panel                       10.36:1  need 4.5  PASS
+core action.focus auf surface.panel                         10.77:1  need 4.5  PASS
+core text.primary auf surface.raised                        11.73:1  need 4.5  PASS
+core text.secondary auf surface.raised                       7.27:1  need 4.5  PASS
+core text.disabled auf surface.raised                        4.66:1  need 4.5  PASS
+core action.danger auf surface.raised                        5.59:1  need 4.5  PASS
+core action.primary auf surface.raised                       8.37:1  need 4.5  PASS
+core action.focus auf surface.raised                         8.70:1  need 4.5  PASS
+status.info (Wort NOTICE) auf surface.panel                 10.36:1  need 4.5  PASS
+status.success (Wort DONE) auf surface.panel                11.23:1  need 4.5  PASS
+status.warning (Wort WARNING) auf surface.panel              5.96:1  need 4.5  PASS
+status.danger (Wort PROBLEM) auf surface.panel               6.92:1  need 4.5  PASS
+Knopf idle: Beschriftung muted auf Fläche                   9.49:1  need 4.5  PASS
+Knopf fokussiert: Beschriftung weiss auf Fläche             8.22:1  need 4.5  PASS
+STRONG UI FOCUS: weisse Beschriftung auf Idle-Fläche       16.38:1  need 4.5  PASS
+STRONG UI FOCUS: weisse Beschriftung auf fokussierter Fläche   8.22:1  need 4.5  PASS
+Knopf deaktiviert (idle): Beschriftung auf Fläche (C-04, seit Paket 17 4.5)   4.70:1  need 4.5  PASS
+Knopf deaktiviert (fokussiert): Beschriftung auf Fläche     4.62:1  need 4.5  PASS
+Knopf deaktiviert: Markerbalken auf Fläche (3:1 Nicht-Text)   3.79:1  need 3.0  PASS
+setup.white auf navy                                        19.18:1  need 4.5  PASS
+setup.pale auf navy                                         14.62:1  need 4.5  PASS
+setup.muted auf navy                                         9.35:1  need 4.5  PASS
+setup.locked auf navy                                        6.33:1  need 4.5  PASS
+setup.gold auf navy                                         15.71:1  need 4.5  PASS
+setup.white auf ink                                         19.44:1  need 4.5  PASS
+setup.pale auf ink                                          14.82:1  need 4.5  PASS
+setup.muted auf ink                                          9.48:1  need 4.5  PASS
+setup.locked auf ink                                         6.42:1  need 4.5  PASS
+setup.gold auf ink                                          15.93:1  need 4.5  PASS
+hud.white auf Scrim                                         17.45:1  need 4.5  PASS
+hud.muted auf Scrim                                         10.81:1  need 4.5  PASS
+hud.soft auf Scrim                                          13.87:1  need 4.5  PASS
+hud.cyan auf Scrim                                          12.45:1  need 4.5  PASS
+hud.gold auf Scrim                                          12.94:1  need 4.5  PASS
+hud.warn auf Scrim                                           8.31:1  need 4.5  PASS
+hud.good auf Scrim                                          13.50:1  need 4.5  PASS
+hud.warm auf Scrim                                           8.04:1  need 4.5  PASS
+hud.ready auf Scrim                                         11.35:1  need 4.5  PASS
+hud.amplify auf Scrim                                        6.49:1  need 4.5  PASS

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Actual-engine first-player shell journey under Xvfb; isolated save profile."""
+import threading
 import ctypes,ctypes.util,os,re,socket,subprocess,sys,time
 from pathlib import Path
 from pause_probe import focus as pause_focus
@@ -62,7 +63,7 @@ class Run:
         with socket.socket() as free_port:
             free_port.bind(("127.0.0.1",0));port=free_port.getsockname()[1]
         self.process=subprocess.Popen([sys.argv[1],'--config=racing.menu_probe=1','--config=racing.preferences='+profile,
-            '--config=sound.device=null','--config=engine.max_time_step=0.2','--config=physics.max_fixed_timesteps=8','--config=engine.webserver_port='+str(port),*extra,*__import__('engine_args').track_config(),__import__('engine_args').project_file()],
+            '--config=sound.device=null','--config=engine.max_time_step=0.2','--config=physics.max_fixed_timesteps=8','--config=engine.webserver_port='+str(port),*([] if any(a.startswith('--config=racing.grid_hold=') for a in extra) else ['--config=racing.grid_hold=0']),*extra,*__import__('engine_args').track_config(),__import__('engine_args').project_file()],
             stdout=self.stream,stderr=subprocess.STDOUT,env={**os.environ,'LP_NUM_THREADS':'2'})
     def focus(self):
         # Explicit opt-in for real-desktop QA: XTest sends keys to the focused window.
@@ -91,15 +92,39 @@ class Run:
         try:self.process.wait(timeout=5)
         except subprocess.TimeoutExpired:self.process.kill();self.process.wait()
         self.stream.close()
+def reach_live_race(run,timeout=90):
+    """After a start or a retry: skip the race intro when it plays, then wait for the live race. `SHELL_STATE RACE` is also the prefix of
+    `SHELL_STATE RACE_INTRO` and `RACE_LOADING`, so the exact line (with its newline) is waited for, then the racing phase (pad Start and the
+    pause key are only honoured once the countdown is over)."""
+    deadline=time.monotonic()+timeout;skipped=False
+    while time.monotonic()<deadline:
+        text=run.log.read_text()
+        if text.find('SHELL_STATE RACE\n',run.cursor)>=0:break
+        if not skipped and text.find('SHELL_STATE RACE_INTRO',run.cursor)>=0:
+            time.sleep(.6);tap('Escape');skipped=True
+        time.sleep(.1)
+    run.wait('SHELL_STATE RACE\n');run.wait('SHELL_RACE_PHASE racing',60);time.sleep(.5)
 def main():
     global run
     profile='shell-probe-'+str(os.getpid());runs=[];save=None
     try:
         # Let the complete ~8 s intro finish (wall-clock timeline), checking its length, then skip with a fresh profile.
-        run=Run('full-intro',profile+'full');runs.append(run)
-        run.wait('SHELL_STATE INTRO');started=time.monotonic()
-        time.sleep(1.5);shot('intro-metal');time.sleep(1.9);shot('intro-worlds');time.sleep(3.2);shot('intro-logo')
-        run.wait('SHELL_STATE TITLE',25);intro_seconds=time.monotonic()-started
+        # The intro length is the time until the engine prints SHELL_STATE TITLE. It is watched on its own thread: the three screenshots below
+        # take several seconds each in a nested X server and must not count as intro time. On a machine whose laptop keyboard module registers as a
+        # joystick any stray event skips the intro (TITLE within about a second of INTRO); that attempt is discarded and repeated with a new profile.
+        for attempt in range(3):
+            run=Run('full-intro' if attempt==0 else 'full-intro-%d'%attempt,profile+'full%d'%attempt);runs.append(run)
+            run.wait('SHELL_STATE INTRO');started=time.monotonic()
+            seen={}
+            def watch_title(run=run,seen=seen):
+                while 'title' not in seen and run.process.poll() is None:
+                    if 'SHELL_STATE TITLE' in run.log.read_text():seen['title']=time.monotonic();return
+                    time.sleep(.05)
+            watcher=threading.Thread(target=watch_title,daemon=True);watcher.start()
+            time.sleep(1.5);shot('intro-metal');time.sleep(1.9);shot('intro-worlds');time.sleep(3.2);shot('intro-logo')
+            run.wait('SHELL_STATE TITLE',25);watcher.join(5);intro_seconds=seen.get('title',time.monotonic())-started
+            if intro_seconds>=2 or attempt==2:break
+            print('QA note: the intro was skipped after %.1f s by a stray input event; repeating the intro check'%intro_seconds,flush=True);run.close()
         assert 7<=intro_seconds<=11,'Intro should last about 8 s, took %.1f s'%intro_seconds
         time.sleep(2.2);shot('title');run.close()
         # ESC skips the intro; the title leaves into the menu with a short transition, exactly once.
@@ -113,7 +138,9 @@ def main():
         assert all(int(line.split()[-1])<400 for line in text.splitlines() if line.startswith('SHELL_NODES')),'Node budget exceeded'
         # MAIN_MENU -> ESC -> TITLE must show the title again (leave flag reset) and leave again.
         tap('Escape');run.wait('SHELL_STATE TITLE');time.sleep(1.8);tap('Return');run.wait('SHELL_STATE MAIN_MENU');run.close()
-        run=Run('journey',profile);runs.append(run)
+        # engine.max_time_step 0.05 (default for probes: 0.2): a key held while two slow frames pass reaches the menu's .32 s repeat delay in engine
+        # time and steps the focus twice; with the smaller cap a tap acknowledged a few frames late stays a single step.
+        run=Run('journey',profile,('--config=engine.max_time_step=0.05',));runs.append(run)
         run.wait('SHELL_STATE INTRO');time.sleep(.5);tap('space');run.wait('SHELL_STATE TITLE')
         save=Path(next(line.split('SHELL_SAVE_PATH ',1)[1] for line in run.log.read_text().splitlines() if 'SHELL_SAVE_PATH ' in line))
         tap('Return');run.wait('SHELL_STATE MAIN_MENU');time.sleep(.3);shot('main-menu')
@@ -143,14 +170,15 @@ def main():
         # Retry asks first: NO (the default) returns to the list, YES restarts.
         pause_focus(run,'retry',tap);tap('Return');run.wait('SHELL_CONFIRM retry');shot('pause-confirm')
         tap('Return');run.wait('SHELL_CONFIRM none');tap('Return');run.wait('SHELL_CONFIRM retry')
-        tap('Right');tap('Return');run.wait('SHELL_STATE RACE');time.sleep(4)
+        tap('Right');tap('Return');reach_live_race(run)
         tap('Escape');run.wait('SHELL_STATE PAUSE');pause_focus(run,'track_select',tap);tap('Return');run.wait('SHELL_CONFIRM track_select')
         tap('Right');tap('Return');run.wait('SHELL_STATE TRACK_SELECT')
         run.wait('SHELL_SCENE showcase');tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
         # Settings save, replay intro returns to Settings, credits are navigable.
         main_focus(run,'settings',tap);tap('Return');run.wait('SHELL_STATE SETTINGS')
         settings_categories('accessibility','credits','audio');tap('Left');shot('settings')
-        settings_categories('controls','graphics','gameplay');tap('Down');tap('Down')
+        # Gameplay rows: DRIVING ASSISTS, RACE INTRO, SPEED CAMERA, DRIVER REACTIONS, REPLAY INTRO (four Downs from the first row).
+        settings_categories('controls','graphics','gameplay');tap('Down');tap('Down');tap('Down');tap('Down')
         tap('Return');run.wait('SHELL_STATE INTRO');tap('Return');run.wait('SHELL_STATE SETTINGS')
         time.sleep(.5);assert 'SHELL_STATE TITLE' not in run.log.read_text()[run.cursor:],'Replay skip fired intro_done twice'
         tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
@@ -165,8 +193,9 @@ def main():
         assert all(int(p[2])==0 for p in sections),'Credits text overflowed its column: %s'%[p for p in sections if int(p[2])]
         assert all(int(p[1])<=1000 for p in sections),'Credits node budget'
         tap('Escape');run.wait('SHELL_STATE MAIN_MENU')
-        # Second race load and return: detect stale callbacks/resources/input.
-        tap('Return');run.wait('SHELL_VIEW TRACK_SELECT track');tap('Return');run.wait('SHELL_STATE DIFFICULTY')
+        # Second race load and return: detect stale callbacks/resources/input. The menu focuses the row the player came back from (CREDITS), so QUICK RACE is focused first.
+        main_focus(run,'play',tap);tap('Return');run.wait('SHELL_VIEW TRACK_SELECT track');time.sleep(.6);tap('Return');run.wait('SHELL_STATE DIFFICULTY');time.sleep(.6)
+        # (a Confirm within 0.4 s of the previous one, on a screen entered less than 0.6 s ago, is a double tap and is dropped: UI sprint 2, package 02)
         tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_STATE RACE')
         time.sleep(.4);tap('Escape');run.wait('SHELL_STATE PAUSE');start=run.log.stat().st_size
         pause_focus(run,'main_menu',tap)
@@ -175,7 +204,9 @@ def main():
         run=Run('persistent-settings',profile);runs.append(run)
         run.wait('SHELL_SETTINGS 0.95 true');run.wait('SHELL_STATE TITLE');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
         main_focus(run,'quit',tap)
-        tap('Return');run.process.wait(timeout=15)
+        # QUIT asks first (UI sprint 2, package 04): Enter opens the question with STAY focused and the game keeps running; only YES (Right, Enter) quits.
+        tap('Return');run.wait('SHELL_MAIN_DIALOG quit');time.sleep(.5);assert run.process.poll() is None,'Enter on QUIT must ask, not exit'
+        tap('Right');tap('Return');run.process.wait(timeout=15)
         assert run.process.returncode==0;run.stream.close()
         run=Run('direct-track-select',profile,('--config=racing.boot_mode=track_select',));runs.append(run)
         run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');run.close()

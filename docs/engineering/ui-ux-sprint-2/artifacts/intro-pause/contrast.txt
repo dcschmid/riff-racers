@@ -1,0 +1,20 @@
+# Kontrast des Skip-Hinweises (weißer Text), Streifen neben der Textzeile bzw. innerhalb der Platte
+
+1280x720-keyboard/intro-fly.png before p50=0.150 p90=0.175 max=0.948  white text: p50 5.3:1  p90 4.7:1  worst 1.1:1
+1280x720-keyboard/intro-grid.png before p50=0.176 p90=0.748 max=0.848  white text: p50 4.6:1  p90 1.3:1  worst 1.2:1
+1280x720-keyboard/intro-rev.png before p50=0.105 p90=0.110 max=0.404  white text: p50 6.8:1  p90 6.6:1  worst 2.3:1
+1280x800-keyboard/intro-fly.png before p50=0.091 p90=0.118 max=0.989  white text: p50 7.5:1  p90 6.3:1  worst 1.0:1
+1280x800-keyboard/intro-grid.png before p50=0.038 p90=0.045 max=0.069  white text: p50 12.0:1  p90 11.1:1  worst 8.8:1
+1280x800-keyboard/intro-rev.png before p50=0.019 p90=0.020 max=0.774  white text: p50 15.3:1  p90 14.9:1  worst 1.3:1
+1920x1080-keyboard/intro-fly.png before p50=0.123 p90=0.132 max=0.999  white text: p50 6.1:1  p90 5.8:1  worst 1.0:1
+1920x1080-keyboard/intro-grid.png before p50=0.089 p90=0.198 max=0.273  white text: p50 7.6:1  p90 4.2:1  worst 3.3:1
+1920x1080-keyboard/intro-rev.png before p50=0.090 p90=0.201 max=0.715  white text: p50 7.5:1  p90 4.2:1  worst 1.4:1
+1280x720-keyboard/intro-fly.png after p50=0.005 p90=0.025 max=0.025  white text: p50 19.0:1  p90 14.0:1  worst 14.0:1
+1280x720-keyboard/intro-grid.png after p50=0.005 p90=0.025 max=0.025  white text: p50 18.9:1  p90 14.0:1  worst 14.0:1
+1280x720-keyboard/intro-rev.png after p50=0.005 p90=0.025 max=0.025  white text: p50 19.1:1  p90 14.0:1  worst 14.0:1
+1280x800-keyboard/intro-fly.png after p50=0.005 p90=0.025 max=0.025  white text: p50 19.1:1  p90 14.0:1  worst 14.0:1
+1280x800-keyboard/intro-grid.png after p50=0.011 p90=0.025 max=0.025  white text: p50 17.1:1  p90 14.0:1  worst 14.0:1
+1280x800-keyboard/intro-rev.png after p50=0.005 p90=0.025 max=0.025  white text: p50 19.1:1  p90 14.0:1  worst 14.0:1
+1920x1080-keyboard/intro-fly.png after p50=0.006 p90=0.025 max=0.025  white text: p50 18.9:1  p90 14.0:1  worst 14.0:1
+1920x1080-keyboard/intro-grid.png after p50=0.005 p90=0.025 max=0.025  white text: p50 19.0:1  p90 14.0:1  worst 14.0:1
+1920x1080-keyboard/intro-rev.png after p50=0.005 p90=0.025 max=0.025  white text: p50 19.1:1  p90 14.0:1  worst 14.0:1

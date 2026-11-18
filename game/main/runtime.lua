@@ -138,6 +138,7 @@ function M.new(world,track,environment,options)
     end
     session.rewind=require("game.core.rewind.recorder").new()
     require("game.core.rewind.detect").bind(session)
+    require("game.main.rewind_probe").bind(session)       -- development fixture only (racing.rewind_fixture), a no-op otherwise
     return session
 end
 function M.respawn(session,id,reason)
@@ -297,6 +298,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
     score.tick(session)
     require("game.core.rewind.recorder").step(session.rewind,session)
     require("game.core.rewind.detect").step(session,dt)
+    if session.rewind_fixture then require("game.main.rewind_probe").step(session) end
     for i,d in ipairs(race.drivers) do
         session.karts[i].race_progress=d.progress;session.karts[i].race_finished=d.finished
         local zone=session.track.zone_of and session.track.zone_of[d.node]

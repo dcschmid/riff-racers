@@ -1,0 +1,77 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "finish-dsq",
+ "facts": {
+  "title": "MIKA BLAZE WINS",
+  "primary": "champ_next",
+  "footer": "ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS",
+  "card": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST",
+  "series": "12/0/0/70/70_PTS_BEHIND_1ST/-"
+ },
+ "actions": [
+  "champ_next",
+  "tables",
+  "results_next"
+ ],
+ "focus": 1,
+ "oracle": {
+  "place": 12,
+  "points": 0,
+  "gained": 0,
+  "lead": 70
+ },
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers its one next step first, FULL RESULTS and the details page",
+   "status": "PASS",
+   "detail": [
+    "champ_next",
+    "tables",
+    "results_next"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F-03",
+   "description": "series place, points and points gained equal the points table (independent oracle)",
+   "status": "PASS",
+   "detail": {
+    "series": "12/0/0/70/70_PTS_BEHIND_1ST/-",
+    "oracle": {
+     "place": 12,
+     "points": 0,
+     "gained": 0,
+     "lead": 70
+    }
+   }
+  },
+  {
+   "id": "F-04",
+   "description": "the card says the margin to the runner-up / leader in points",
+   "status": "PASS",
+   "detail": {
+    "expected": "70 PTS BEHIND 1ST",
+    "card": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST"
+   }
+  },
+  {
+   "id": "F-05",
+   "description": "the result line is not cut by the long sentence",
+   "status": "PASS",
+   "detail": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST"
+  },
+  {
+   "id": "F-06",
+   "description": "the footer names no key that does nothing (no CLOSE TABLES while closed)",
+   "status": "PASS",
+   "detail": "ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS"
+  }
+ ]
+}

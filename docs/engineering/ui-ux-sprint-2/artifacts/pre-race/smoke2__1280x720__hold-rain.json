@@ -1,0 +1,55 @@
+{
+ "result": {
+  "tag": "smoke",
+  "size": "1280x720",
+  "case": "hold-rain",
+  "sel_sequence": {
+   "start": "wet",
+   "held_1s": "dry",
+   "through_go": "dry",
+   "steps": 1
+  }
+ },
+ "checks": [
+  {
+   "id": "H01",
+   "description": "a key held down is exactly one step",
+   "status": "PASS",
+   "detail": {
+    "steps": 1,
+    "first": "wet",
+    "during": "dry"
+   }
+  },
+  {
+   "id": "H02",
+   "description": "the selection does not move again while the key is held through GO",
+   "status": "PASS",
+   "detail": {
+    "during": "dry",
+    "after": "dry"
+   }
+  },
+  {
+   "id": "H03",
+   "description": "the kart starts on the selection (the held key is not queued up as steering)",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "dry",
+      "grid": "dry",
+      "pick": "dry"
+     }
+    ],
+    "selection": "dry"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

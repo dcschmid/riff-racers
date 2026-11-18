@@ -21,8 +21,23 @@ function M.get()
     end
     return last
 end
--- Safe-area edges in canvas units; the 70 unit left margin matches the other shell screens.
+-- Safe-area margins in canvas units, measured from the visible bounds (x0..x1, y0..y1) inward. Three tiers, all defined here so a screen
+-- never carries its own number (docs/engineering/ui-ux-sprint-2/02-design-system.md part C):
+--   menu   text and controls of the shell screens (main menu, title, Settings, Credits, Controls, Pause): 70 left (the shared editorial margin),
+--          44 right, 40 top, 34 bottom.
+--   setup  the race-setup screens (World/Track, Difficulty, Driving Assists; common/setup): 52 left and right, 40 top, 34 bottom.
+--   hud    the race HUD's corner clusters: 52 left/right, 38 top/bottom.
+-- Rule: mandatory information stays at least 3 % of the canvas height (21.6 units) from every window edge (MIN_MARGIN); every margin below is above
+-- that. Backgrounds and bands ("bleed") may reach the real edge, text and controls may not enter the margin. The one exception inside the margin is the
+-- help bar: its centre sits FOOTER units above the real bottom edge. The key caps are KEYCAP_H high, so they start FOOTER-KEYCAP_H/2 = 22 units above the edge,
+-- above MIN_MARGIN (they were 17 with the old FOOTER of 30, which the surface audit found); the capitals of the words end 28.7 px above it (4 % at 720p).
+M.MARGIN={menu={l=70,r=44,t=40,b=34},setup={l=52,r=52,t=40,b=34},hud={l=52,r=52,t=38,b=38}}
+M.MIN_MARGIN=REF_H*.03
+M.FOOTER=35
+M.KEYCAP_H=26
+-- Safe-area edges in canvas units (menu tier); the 70 unit left margin matches the other shell screens.
 function M.safe(f)
-    return {left=f.x0+70,right=f.x1-44,bottom=f.y0+34,top=f.y1-40}
+    local m=M.MARGIN.menu
+    return {left=f.x0+m.l,right=f.x1-m.r,bottom=f.y0+m.b,top=f.y1-m.t}
 end
 return M

@@ -1,0 +1,49 @@
+{
+ "runs": {
+  "hud/sdf": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__hud__sdf.png",
+   "exit": 0,
+   "errors": []
+  },
+  "hud/vec": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__hud__vec.png",
+   "exit": 0,
+   "errors": []
+  },
+  "hud/vecfx": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__hud__vecfx.png",
+   "exit": 0,
+   "errors": []
+  },
+  "strings/sdf": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__strings__sdf.png",
+   "exit": 0,
+   "errors": []
+  },
+  "strings/vec": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__strings__vec.png",
+   "exit": 0,
+   "errors": []
+  },
+  "strings/vecfx": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__strings__vecfx.png",
+   "exit": 0,
+   "errors": []
+  },
+  "cost/sdf": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__cost__sdf.png",
+   "exit": 0,
+   "errors": []
+  },
+  "cost/vec": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__cost__vec.png",
+   "exit": 0,
+   "errors": []
+  },
+  "cost/vecfx": {
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/drawcalls__cost__vecfx.png",
+   "exit": 0,
+   "errors": []
+  }
+ }
+}

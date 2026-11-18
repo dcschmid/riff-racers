@@ -1,0 +1,11 @@
+LAYOUT type                   1920x1080 items=20  min_cap=19.52px clipped=0 edge=0 margin=10 small=0 tight=0 overlaps=0 spill=0 contrast_min=9.06 low=0 unlocated=0 faded=0 stale=0
+LAYOUT dialog                 1920x1080 items=26  min_cap=19.52px clipped=0 edge=0 margin=10 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.92 low=0 unlocated=0 faded=0 stale=0
+LAYOUT results-results        1920x1080 items=76  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.54 low=0 unlocated=0 faded=0 stale=0
+LAYOUT results-performance    1920x1080 items=50  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=8.85 low=0 unlocated=0 faded=0 stale=0
+LAYOUT results-next           1920x1080 items=22  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=8.85 low=0 unlocated=0 faded=0 stale=0
+LAYOUT tracks-1               1920x1080 items=39  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.81 low=0 unlocated=0 faded=0 stale=0
+LAYOUT tracks-2               1920x1080 items=41  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.68 low=0 unlocated=0 faded=0 stale=0
+LAYOUT tracks-3               1920x1080 items=41  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.68 low=0 unlocated=0 faded=0 stale=0
+LAYOUT tracks-4               1920x1080 items=41  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.68 low=0 unlocated=0 faded=0 stale=0
+LAYOUT tracks-5               1920x1080 items=41  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.68 low=0 unlocated=0 faded=0 stale=0
+LAYOUT SHOTS PASS 1920x1080 type,dialog,results,tracks

@@ -20,6 +20,7 @@ for _,item in ipairs(model.ITEMS) do
     check((model.CONFIRM[item.command]~=nil)==asks,item.command.." confirmation copy")
     check(#item.label<=14,"label fits the button: "..item.label)
 end
+check(model.ITEMS[1].label=="RESUME RACE","the primary action says what it does");check(model.ITEMS[1].command=="resume","the first row resumes")
 check(model.NO==1 and model.YES==2,"NO is the default dialog focus")
 for command,c in pairs(model.CONFIRM) do
     check(#c.title<=26 and #c.lines[1]<=40 and #c.lines[2]<=40 and #c.yes<=14,"confirmation copy fits: "..command)

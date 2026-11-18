@@ -11,16 +11,23 @@ local input_router=require "game.app.input_router"
 local music=require "game.core.audio.music"
 local audio_startup=require "game.app.audio_startup"
 local function dispatch(self,name,action)
-    if name then msg.post("#shell","nav",{name=name,x=action and action.x,y=action and action.y,device=self.nav.device}) end
+    -- double: this Confirm is the second half of a double tap (input_router.lua); screens that were just entered may ignore it.
+    if name then msg.post("#shell","nav",{name=name,x=action and action.x,y=action and action.y,device=self.nav.device,double=name=="confirm" and state.confirm_double or nil}) end
 end
 function init(self)
     require("game.core.build_info").log()
     msg.post(".","acquire_input_focus")
     audio.attach("ui","app:/app#")
+    require("game.app.settings_probe").seed_save(require("game.core.build_info").dev_config("racing.settings_save",""))      -- development: a damaged or old save to load
     state.settings=preferences.load();preferences.apply(state.settings)
     -- A saved WINDOWED choice (game.project starts fullscreen) is applied by one early engine restart.
-    if require("game.core.preferences.display").sync(state.settings) then return end
-    if require("game.core.preferences.display").fit_fullscreen() then require("game.render.quality").set_render_cap(require("game.core.preferences.display").render_cap) end
+    local display=require "game.core.preferences.display"
+    if display.sync(state.settings) then return end
+    -- FULLSCREEN asks the window manager for its real fullscreen state (Linux/X11); the manager then sizes the window. Without it (other
+    -- platforms, BORDERLESS, no EWMH manager) the borderless window is fitted to a scaled desktop as before.
+    local managed=display.wants_wm(state.settings) and display.start_wm(state.settings)
+    display.wm_probe(state.settings)
+    if not managed and display.fit_fullscreen() then require("game.render.quality").set_render_cap(display.render_cap) end
     require("game.core.launcher").profile_ready=true
     local test_music=require("game.core.build_info").dev_config("racing.test_music","0")
     audio_startup.init(self,test_music~="1" and require("game.core.build_info").dev_config("racing.music_enabled","1")~="0")
@@ -42,6 +49,9 @@ function init(self)
         local seeds=require "game.app.campaign_probe"
         seeds.seed(state.settings,require("game.core.build_info").dev_config("racing.menu_campaign",""))
         print("SHELL_CAMPAIGN_PROFILE "..seeds.describe(state.settings))
+        seeds.seed_series(state.settings,require("game.core.build_info").dev_config("racing.menu_series",""))
+        seeds.seed_save_failure(require("game.core.build_info").dev_config("racing.menu_savefail","0"))
+        if seeds.seed_reduced(state.settings,require("game.core.build_info").dev_config("racing.menu_reduced","0")) then preferences.apply(state.settings) end
     end
     if self.probe then require("game.app.campaign_probe").seed_tour(state.settings,require("game.core.build_info").dev_config("racing.menu_coop_tour","")) end
     if self.probe then print("SHELL_ASSISTS auto_recovery="..tostring(state.settings.assists.auto_recovery).." track_guidance="..tostring(state.settings.assists.track_guidance)) end
@@ -63,6 +73,7 @@ function init(self)
     elseif self.boot=="race" then flow.launch(self,true)
     elseif self.boot=="track_select" then flow.showcase(self,"TRACK_SELECT")
     elseif self.boot=="results" and self.probe then require("game.app.results_probe").boot(self,flow)
+    elseif self.probe and (self.boot=="help" or self.boot=="help_warning" or self.boot=="ui_kit" or self.boot=="screen") then require("game.app.ui_kit_probe").boot(self,flow,self.boot)
     else
         if state.settings.intro_seen then flow.showcase(self,"TITLE")
         else flow.enter(self,"INTRO");audio_startup.pulse(self) end
@@ -96,7 +107,10 @@ function update(self,dt)
     self.state_time=math.max(0,socket.gettime()-(self.state_started or socket.gettime()))
     if self.probe and state.current=="RACE" and bridge.current then
         local phase=bridge.current.race.phase
-        if phase~=self.probe_phase then print("SHELL_RACE_PHASE "..phase);self.probe_phase=phase end
+        if phase~=self.probe_phase then
+            print("SHELL_RACE_PHASE "..phase);self.probe_phase=phase
+            print("SHELL_RACE_FORMAT phase="..phase.." laps="..tostring(bridge.current.race.track.laps).." difficulty="..tostring(bridge.current.difficulty and bridge.current.difficulty.id).." grid="..(function() local n=0 for _ in pairs(bridge.current.race.drivers) do n=n+1 end return n end)())
+        end
     end
     if state.current~="RACE" then dispatch(self,navigation.update(self.nav,dt)) end
     if state.current=="RACE_INTRO" and self.state_time>=1.2 and not (bridge.current and bridge.current.intro) then flow.command(self,"skip_reveal") end
@@ -119,7 +133,8 @@ function on_message(self,id,message,sender)
         if loaded=="showcase" then assert(not bridge.current,"Race session behind menu") end
     end
     if id==hash("race_ready") then
-        if self.probe then print("SHELL_RACE_CONTEXT mode="..tostring(state.launch.mode).." championship="..tostring(state.launch.championship~=nil).." driver="..state.launch.driver_id.." difficulty="..state.launch.difficulty) end
+        if self.probe then print("SHELL_RACE_CONTEXT mode="..tostring(state.launch.mode).." championship="..tostring(state.launch.championship~=nil).." driver="..state.launch.driver_id.." difficulty="..state.launch.difficulty
+            .." track="..tostring(state.launch.track_id).." race_index="..tostring(state.launch.championship and state.launch.championship.race_index)) end
         self.waiting_race=false
         if state.rewind_loaded then
             require("game.app.rewind_flow").loaded(self,flow)

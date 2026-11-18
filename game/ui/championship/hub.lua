@@ -66,21 +66,19 @@ function M.enter(self)
     P.display(self,LEFT-2,628,string.upper(m.world.name),48,P.white,W)
     view.box(self,100,594,80,3,P.cyan);view.box(self,162,594,36,3,{1,.32,.46,1})
     local meta=m.total.." RACES  /  12 DRIVERS  /  "..m.points_max.." POINTS"
-    if m.series then meta=meta.."   /   SERIES #"..m.series.position.."  "..m.series.points.." PTS" end
     P.text(self,LEFT+2,566,meta,18,P.muted,W)
     local driver_b=driver_card(self,m,490)
     local diff_b=difficulty_row(self,m,392)
     local primary=P.button(self,LEFT,296,W,m.primary.label,m.primary.command,true,{h=84,size=30,pad=44,dy=16})
     P.text(self,LEFT+44,296-20,m.primary.sub,18,P.muted,W-70)
     self.secondary={}
-    local widths={};local total=0
-    for i,s in ipairs(m.secondary) do widths[i]=math.max(120,#s.label*11+44);total=total+widths[i] end
-    local gap=(#m.secondary>1) and math.min(14,(W-total)/(#m.secondary-1)) or 0
+    local widths,gap=model.secondary_layout(m.secondary,W)
     local x=LEFT
     for i,s in ipairs(m.secondary) do
         self.secondary[i]=P.button(self,x,212,widths[i],s.label,s.command,false,{h=50,size=18,pad=18,nudge=false});x=x+widths[i]+gap
     end
     self.route=route.build(self,m,LEFT,124)
+    self.card=require("game.ui.championship.hub_card").build(self,m)       -- series standing, or what is wrong with a saved series
     -- Concept-art standee for drivers without an own rig (the 3D stage then shows the trophy and kart-less podium only).
     if m.driver.has_concept then
         self.standee=view.box(self,0,0,192,256,{1,1,1,1});gui.set_texture(self.standee,"concept_art");gui.play_flipbook(self.standee,m.driver.id);gui.set_pivot(self.standee,gui.PIVOT_S)
@@ -94,6 +92,13 @@ function M.enter(self)
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         local commands={};for _,b in ipairs(self.buttons) do commands[#commands+1]=b.command end
         print("SHELL_HUB "..table.concat(commands,"|").." focus="..self.focus)
+        -- the texts the hub really draws (package 08 measurement; spaces become underscores so a line splits on blanks)
+        local function enc(text) return (tostring(text or ""):gsub("%s","_")) end
+        local route={};for i,card in ipairs(self.route) do route[i]=m.route[i].name:gsub("%s","_")..":"..card.state..":"..enc(card.label)..":"..enc(card.chip) end
+        local secondary={};for i,s in ipairs(m.secondary) do secondary[i]=enc(s.label) end
+        local card={};for i,t in ipairs(self.card.texts or {}) do card[i]=enc(t) end
+        print("SHELL_HUB_FACTS meta="..enc(meta).." primary="..enc(m.primary.label).." sub="..enc(m.primary.sub).." secondary="..table.concat(secondary,"|")
+            .." route="..table.concat(route,"|").." card="..(self.card.kind or "none")..":"..table.concat(card,"~").." error="..enc(state.error))
     end
 end
 local function button_of(self,row,col)
@@ -153,6 +158,7 @@ function M.action(self,name,action)
     end
     if name=="back" then view.send("champ_back");return end
     if name=="confirm" then
+        if view.carried(action) then return end      -- the second half of a double tap on WORLD CHAMPIONSHIP must not start the series unseen
         local command=view.target(self,action)
         if command=="champ_difficulty_cycle" then view.send("champ_difficulty:"..model.cycle_tier(self.m,"right"),false)
         elseif command then view.send(command) end

@@ -1,0 +1,23 @@
+**1280x800** — 9290 Bilder, davon 5177 in Kurven; Strecken: Iron Chorus, Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run (je 130 s Autoplay, ≈ 2 Runden)
+
+| Box | Mittellinie darunter | davon in Kurven | eine Fahrbahnkante darunter | davon in Kurven |
+| --- | ---: | ---: | ---: | ---: |
+| Position/Runde/Rivalen (`TL`) | 0.0 % | 0.0 % | 0.0 % | 0.0 % |
+| Zeit/Wetter (`TR`) | 0.0 % | 0.0 % | 0.0 % | 0.0 % |
+| Groove/Riff (`BL`) | 1.9 % | 1.7 % | 10.1 % | 10.4 % |
+| Geschwindigkeit/Boxenassistent (`BR`) | 1.1 % | 0.2 % | 2.8 % | 2.1 % |
+| **Minimap neu (`MM`: rechts, 105)** | 1.8 % | 3.2 % | 26.6 % | 34.1 % |
+| Minimap rechts in Originalgröße 140 (`MM_R100`) | 5.3 % | 9.5 % | 39.8 % | 46.3 % |
+| Minimap alt (`MM_OLD`: links, 140) | 8.7 % | 15.3 % | 44.0 % | 44.8 % |
+
+**1280x720** — 10904 Bilder, davon 6093 in Kurven; Strecken: Iron Chorus, Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run (je 130 s Autoplay, ≈ 2 Runden)
+
+| Box | Mittellinie darunter | davon in Kurven | eine Fahrbahnkante darunter | davon in Kurven |
+| --- | ---: | ---: | ---: | ---: |
+| Position/Runde/Rivalen (`TL`) | 0.1 % | 0.2 % | 0.3 % | 0.5 % |
+| Zeit/Wetter (`TR`) | 0.0 % | 0.1 % | 0.1 % | 0.1 % |
+| Groove/Riff (`BL`) | 3.9 % | 1.8 % | 20.3 % | 17.9 % |
+| Geschwindigkeit/Boxenassistent (`BR`) | 0.2 % | 0.3 % | 4.0 % | 3.7 % |
+| **Minimap neu (`MM`: rechts, 105)** | 2.6 % | 4.7 % | 18.4 % | 24.5 % |
+| Minimap rechts in Originalgröße 140 (`MM_R100`) | 7.2 % | 12.9 % | 30.0 % | 35.2 % |
+| Minimap alt (`MM_OLD`: links, 140) | 7.9 % | 14.1 % | 33.9 % | 36.3 % |

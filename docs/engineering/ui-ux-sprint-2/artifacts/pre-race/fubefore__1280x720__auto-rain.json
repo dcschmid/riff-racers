@@ -1,0 +1,63 @@
+{
+ "result": {
+  "tag": "fubefore",
+  "size": "1280x720",
+  "case": "auto-rain",
+  "waiting": false,
+  "game_seconds_waited": 0.0
+ },
+ "checks": [
+  {
+   "id": "T00",
+   "description": "this forecast asks for a call, so the grid waits",
+   "status": "FAIL",
+   "detail": {
+    "waiting": false
+   }
+  },
+  {
+   "id": "T01",
+   "description": "the countdown starts by itself after the wait: ten seconds of game time (9.5 to 10.6)",
+   "status": "FAIL",
+   "detail": {
+    "waited": 0.0
+   }
+  },
+  {
+   "id": "T02",
+   "description": "the counter ran from AUTO START 10 S down (first and last drawn values)",
+   "status": "FAIL",
+   "detail": {
+    "first": [],
+    "last": []
+   }
+  },
+  {
+   "id": "T03",
+   "description": "the kart starts on the recommendation (nothing was touched)",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ],
+    "sel": "wet"
+   }
+  },
+  {
+   "id": "T04",
+   "description": "one countdown and one GO",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

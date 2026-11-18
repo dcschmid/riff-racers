@@ -1,0 +1,13 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "finale-plates",
+ "checks": [
+  {
+   "id": "F-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

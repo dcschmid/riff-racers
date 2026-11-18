@@ -31,7 +31,19 @@ local function done(self,flow)
     msg.post(self.race_url,"shell_control",{command="rewind_stop"})
     flow.enter(self,"REWIND_SAVE")
 end
+-- QA trace (racing.menu_probe=1 only): what the Rewind flow still holds, printed whenever it changes, so a probe can prove that nothing leaks between races.
+local probe
+local function trace(self)
+    if probe==nil then probe=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" end
+    if not probe then return end
+    local s=bridge.current
+    local line=string.format("state=%s pending=%s clips=%d player=%s library_play=%s library_return=%s resume=%s error=%s",state.current,tostring(state.rewind_pending==true),
+        s and s.rewind and #s.rewind.clips or -1,tostring(s~=nil and s.rewind_player~=nil),tostring(state.rewind_library_play==true),tostring(state.rewind_library_return),
+        tostring(self.rewind_resume==true),tostring(state.rewind_error))
+    if line~=self.rewind_trace then self.rewind_trace=line;print("SHELL_REWIND_STATE "..line) end
+end
 function M.update(self,flow)
+    trace(self)
     local s=bridge.current
     if state.current=="REWIND_PLAY" and s and s.rewind_player and s.rewind_player.done then
         if state.rewind_library_play then
@@ -65,8 +77,12 @@ function M.command(self,command,flow)
         flow.enter(self,"REWIND_PLAY");msg.post(self.race_url,"shell_control",{command="rewind_start"})
         return true
     end
-    if command=="rewind_library" and (current=="TRACK_SELECT" or current=="REWIND_SAVE") then
-        state.rewind_library_return=current=="REWIND_SAVE" and "REWIND_SAVE" or nil
+    -- The finish of a Quick Race offers the library too (package 12): Back returns to the finish. A championship race and a co-op race do not (no track select to land on
+    -- after a watched highlight, and a series' next race must not be started from there); a pending offer always comes first.
+    local r=state.result
+    local from_results=current=="RESULTS" and r and not r.championship and r.mode~="coop" and not state.rewind_pending
+    if command=="rewind_library" and (current=="TRACK_SELECT" or current=="REWIND_SAVE" or from_results) then
+        state.rewind_library_return=current=="REWIND_SAVE" and "REWIND_SAVE" or from_results and "RESULTS" or nil
         state.rewind_error=nil;flow.enter(self,"REWIND_LIBRARY");return true
     end
     local slot=command:match("^rewind_load_(%d+)$")
@@ -80,7 +96,7 @@ function M.command(self,command,flow)
         state.rewind_loaded=d
         state.launch={track_id=d.track_id,world_id=track.world_id,difficulty=d.difficulty,seed=d.seed,mode=d.mode or "solo",humans=humans,
             driver_id=d.entries[1].driver,kart_id=d.entries[1].kart,locked=true,race_id="saved_rewind"}
-        state.result=nil;state.podium=nil;state.rewind_library_play=true
+        state.result=nil;state.podium=nil;state.rewind_library_play=true;state.rewind_library_return=nil
         flow.enter(self,"RACE_LOADING")
         require("game.app.loader").request(self.loader,{proxy=track.proxy,camera=track.camera,kind="race"})
         return true
@@ -89,6 +105,14 @@ function M.command(self,command,flow)
     if remove and current=="REWIND_LIBRARY" then storage.delete(tonumber(remove));state.revision=state.revision+1;return true end
     local paused_replay=current=="PAUSE" and bridge.current and bridge.current.rewind_player
     if not states[current] and not paused_replay then return false end
+    -- Playback controls (package 14): NEXT HIGHLIGHT moves the presentation to the next clip (the last one ends the edit), PAUSE opens the replay pause screen.
+    -- Both belong to the running replay only; a press that arrives after it ended is consumed here and starts nothing else.
+    if command=="rewind_next" or command=="rewind_pause" then
+        if current=="REWIND_PLAY" then
+            if command=="rewind_next" then msg.post(self.race_url,"shell_control",{command="rewind_next"}) else flow.pause(self) end
+        end
+        return true
+    end
     if command=="rewind_watch" and current=="REWIND_OFFER" then
         flow.enter(self,"REWIND_PLAY")
         if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=1,mode=0}) end

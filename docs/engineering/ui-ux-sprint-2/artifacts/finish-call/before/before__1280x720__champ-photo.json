@@ -1,0 +1,52 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "champ-photo",
+ "facts": null,
+ "flashes": [],
+ "plate_pixels": 112,
+ "actions": [
+  "champ_next",
+  "tables",
+  "results_next"
+ ],
+ "checks": [
+  {
+   "id": "C-01",
+   "description": "the card facts name the call of the race: PHOTO_FINISH/WIN_BY_0.031_S",
+   "status": "FAIL",
+   "detail": {
+    "expected": "PHOTO_FINISH/WIN_BY_0.031_S",
+    "got": "absent"
+   }
+  },
+  {
+   "id": "C-02",
+   "description": "exactly one stage flash, when the better of the two appears (scene 2.2 s)",
+   "status": "FAIL",
+   "detail": []
+  },
+  {
+   "id": "C-03",
+   "description": "the plate is on screen after the reveal (112 accent pixels in its rectangle)",
+   "status": "FAIL",
+   "detail": 112
+  },
+  {
+   "id": "C-04",
+   "description": "the finish keeps its exits (the plate adds no control)",
+   "status": "PASS",
+   "detail": [
+    "champ_next",
+    "tables",
+    "results_next"
+   ]
+  },
+  {
+   "id": "C-05",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

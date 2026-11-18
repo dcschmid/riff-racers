@@ -1,0 +1,90 @@
+{
+ "result": {
+  "tag": "after",
+  "size": "1280x720",
+  "case": "steer-rain",
+  "sel_start": "wet",
+  "sel_sequence": [
+   "wet",
+   "dry",
+   "wet",
+   "dry"
+  ],
+  "go_line": [
+   {
+    "compound": "dry",
+    "grid": "dry",
+    "pick": "dry"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "S01",
+   "description": "a push to the right changes the selection by one step",
+   "status": "PASS",
+   "detail": {
+    "first": "wet",
+    "after": "dry"
+   }
+  },
+  {
+   "id": "S02",
+   "description": "two compounds on offer: the second push to the right toggles back",
+   "status": "PASS",
+   "detail": {
+    "first": "wet",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "S03",
+   "description": "a push to the left steps again",
+   "status": "PASS",
+   "detail": {
+    "before": "wet",
+    "after": "dry"
+   }
+  },
+  {
+   "id": "S04",
+   "description": "the panel draws exactly one selected card after every change",
+   "status": "PASS",
+   "detail": [
+    [
+     "RAIN"
+    ],
+    [
+     "SPEED"
+    ],
+    [
+     "RAIN"
+    ],
+    [
+     "SPEED"
+    ]
+   ]
+  },
+  {
+   "id": "S05",
+   "description": "the kart starts on the last selection",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "dry",
+      "grid": "dry",
+      "pick": "dry"
+     }
+    ],
+    "last": "dry"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

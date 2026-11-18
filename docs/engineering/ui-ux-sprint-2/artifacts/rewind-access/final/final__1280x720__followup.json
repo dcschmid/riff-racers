@@ -1,0 +1,262 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "followup",
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "view": {
+    "rows": "5",
+    "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+    "estimate": "36.1",
+    "total": "33.5"
+  },
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "32",
+    "boxes": "2",
+    "surfaces": "1",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "nodes": 50,
+  "after_first": {
+    "state": "RESULTS",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "second_race_start": {
+    "state": "RACE_LOADING",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "second_offer": {
+    "rows": "5",
+    "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+    "estimate": "36.1",
+    "total": "33.5"
+  },
+  "second_trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds five highlights, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "O-04",
+      "description": "the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented",
+      "status": "PASS",
+      "detail": [
+        "PERFECT LANDING",
+        "HEAVY CONTACT",
+        "SHORTCUT SURPRISE",
+        "SHORTCUT SURPRISE",
+        "RACE TO THE LINE"
+      ]
+    },
+    {
+      "id": "O-05",
+      "description": "in the order the edit plays them: it builds toward the strongest moment (scores never fall)",
+      "status": "PASS",
+      "detail": {
+        "labels": [
+          "PERFECT LANDING",
+          "HEAVY CONTACT",
+          "SHORTCUT SURPRISE",
+          "SHORTCUT SURPRISE",
+          "RACE TO THE LINE"
+        ],
+        "scores": [
+          70,
+          75,
+          80,
+          80,
+          90
+        ]
+      }
+    },
+    {
+      "id": "O-06",
+      "description": "the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",
+      "status": "PASS",
+      "detail": {
+        "total": 33.5,
+        "estimate": 36.1
+      }
+    },
+    {
+      "id": "O-07",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text on the offer",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "32",
+        "boxes": "2",
+        "surfaces": "1",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "O-08",
+      "description": "focus starts on WATCH HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "id": "F-01",
+      "description": "the first offer was skipped: nothing pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "-1",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "F-02",
+      "description": "RACE AGAIN loads a second race",
+      "status": "PASS",
+      "detail": [
+        "RACE_LOADING"
+      ]
+    },
+    {
+      "id": "F-03",
+      "description": "nothing of the first edit is left at the start of the second race (no pending flag, no error, no replay, no library return)",
+      "status": "PASS",
+      "detail": {
+        "state": "RACE_LOADING",
+        "pending": "false",
+        "clips": "-1",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "F-04",
+      "description": "the second race offers its own highlights, with the same screen: five rows, pending, focus on WATCH",
+      "status": "PASS",
+      "detail": {
+        "first": {
+          "rows": "5",
+          "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+          "estimate": "36.1",
+          "total": "33.5"
+        },
+        "second": {
+          "rows": "5",
+          "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+          "estimate": "36.1",
+          "total": "33.5"
+        },
+        "trace": {
+          "state": "REWIND_OFFER",
+          "pending": "true",
+          "clips": "5",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "F-05",
+      "description": "the second offer skipped too: results, nothing pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "-1",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

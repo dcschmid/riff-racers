@@ -1,0 +1,46 @@
+{
+ "tag": "after",
+ "size": "1280x800",
+ "case": "mouse",
+ "click_retries": [],
+ "checks": [
+  {
+   "id": "M01",
+   "description": "a first click on a card previews that driver and stays on the screen",
+   "status": "PASS",
+   "detail": {
+    "facts": "rhythm_kaur",
+    "stayed": true
+   }
+  },
+  {
+   "id": "M02",
+   "description": "a second click on the same card picks it and returns to the hub",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "M03",
+   "description": "a click on SELECT picks the driver shown",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "M04",
+   "description": "a click on BACK returns to the hub and keeps the previously chosen driver",
+   "status": "PASS",
+   "detail": {
+    "reached": true,
+    "stage": [
+     "luca_moretti"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

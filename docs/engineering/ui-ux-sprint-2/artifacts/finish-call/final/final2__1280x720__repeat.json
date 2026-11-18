@@ -1,0 +1,180 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "repeat",
+ "first_visit": {
+  "flashes": 1,
+  "reactions": 1
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "focus_out": true,
+   "focus_back": true,
+   "states_out": [
+    "RESULTS"
+   ],
+   "states_back": [
+    "RESULTS"
+   ]
+  },
+  {
+   "round": 2,
+   "focus_out": true,
+   "focus_back": true,
+   "states_out": [
+    "RESULTS"
+   ],
+   "states_back": [
+    "RESULTS"
+   ]
+  },
+  {
+   "round": 3,
+   "focus_out": true,
+   "focus_back": true,
+   "states_out": [
+    "RESULTS"
+   ],
+   "states_back": [
+    "RESULTS"
+   ]
+  },
+  {
+   "round": 4,
+   "focus_out": true,
+   "focus_back": true,
+   "states_out": [
+    "RESULTS"
+   ],
+   "states_back": [
+    "RESULTS"
+   ]
+  }
+ ],
+ "scene_resets": 1,
+ "performs": [
+  [
+   3,
+   "tex_rivers",
+   false,
+   0.9
+  ],
+  [
+   2,
+   "kira_pulse",
+   false,
+   1.5
+  ],
+  [
+   1,
+   "mika_blaze",
+   false,
+   2.2
+  ]
+ ],
+ "checks": [
+  {
+   "id": "R-01",
+   "description": "every round reaches PERFORMANCE and returns to the finish, and starts no race",
+   "status": "PASS",
+   "detail": [
+    {
+     "round": 1,
+     "focus_out": true,
+     "focus_back": true,
+     "states_out": [
+      "RESULTS"
+     ],
+     "states_back": [
+      "RESULTS"
+     ]
+    },
+    {
+     "round": 2,
+     "focus_out": true,
+     "focus_back": true,
+     "states_out": [
+      "RESULTS"
+     ],
+     "states_back": [
+      "RESULTS"
+     ]
+    },
+    {
+     "round": 3,
+     "focus_out": true,
+     "focus_back": true,
+     "states_out": [
+      "RESULTS"
+     ],
+     "states_back": [
+      "RESULTS"
+     ]
+    },
+    {
+     "round": 4,
+     "focus_out": true,
+     "focus_back": true,
+     "states_out": [
+      "RESULTS"
+     ],
+     "states_back": [
+      "RESULTS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-02",
+   "description": "a returned finish replays no flash",
+   "status": "PASS",
+   "detail": {
+    "flashes": [
+     [
+      1,
+      "photo",
+      2.2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "R-04",
+   "description": "a rebuilt show holds the final performance at once: after the first visit every occupant starts skipped",
+   "status": "PASS",
+   "detail": [
+    [
+     3,
+     "tex_rivers",
+     false,
+     0.9
+    ],
+    [
+     2,
+     "kira_pulse",
+     false,
+     1.5
+    ],
+    [
+     1,
+     "mika_blaze",
+     false,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "R-05",
+   "description": "the plate is on screen after the last return (2888 accent pixels)",
+   "status": "PASS",
+   "detail": 2888
+  },
+  {
+   "id": "R-03",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

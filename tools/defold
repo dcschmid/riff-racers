@@ -67,6 +67,7 @@ def main():
     if action=='championship-ui-smoke' and not real_display and '--size' in sys.argv:
         width,height=(int(v) for v in sys.argv[sys.argv.index('--size')+1].split('x'))
         display=['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height)]
+    if action=='intro-lifecycle-smoke' and not real_display: display=['xvfb-run','-a','-s','-screen 0 1280x800x24']      # the probe opens a 1280x800 window
     if '--probe-timeout' in sys.argv:
         timeout=int(sys.argv[sys.argv.index('--probe-timeout')+1])
         if not 30<=timeout<=900: raise ValueError('probe timeout must be 30..900 seconds')
@@ -150,6 +151,25 @@ def main():
         for size in sizes:
             width,height=(int(v) for v in size.split('x'))
             subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/shell_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='ui-kit-shots':
+        # Design-system pilot (Controls screen) and the QA sheet: screenshots, node counts, update cost, rebuild leak check; see ui_kit_probe.py.
+        # ./tools/defold ui-kit-shots [--sizes 1280x800,1280x720,1920x1080] [--cases help,warning,sheet,dialog,leak,theme]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x800','1280x720','1920x1080']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/ui_kit_probe.py',engine(),size,*cases],check=True)
+    elif action=='layout-shots':
+        # Responsive-layout audit (package 03): text rectangles, glyph heights, findings and screenshots per window size; see layout_probe.py.
+        # ./tools/defold layout-shots [--sizes 1280x800,1280x720,1920x1080] [--cases main_menu,difficulty,...] [--strict]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x800','1280x720','1920x1080']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else []
+        strict=['--strict'] if '--strict' in sys.argv else []
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/layout_probe.py',engine(),size,*cases,*strict],check=True)
     elif action=='coop-shots':
         # Local co-op lobby and Co-op Mode Select screenshots and input checks per window size; see coop_shots_probe.py.
         # ./tools/defold coop-shots [--sizes 1280x720,1920x1080,2560x1440] [--cases lobby,select]
@@ -177,6 +197,16 @@ def main():
         for size in sizes:
             width,height=(int(v) for v in size.split('x'))
             subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/hud_shots_probe.py',engine(),size,*cases],check=True)
+    elif action=='hud-line-audit':
+        # Does the race HUD stand on the racing line? Autoplay laps, the road ahead projected through the race camera; see hud_line_probe.py (package 09).
+        # ./tools/defold hud-line-audit [--sizes 1280x800,1280x720] [--tracks iron_chorus,frostfire_run] [--seconds 130]
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x800','1280x720']
+        tracks=sys.argv[sys.argv.index('--tracks')+1].split(',') if '--tracks' in sys.argv else []
+        if '--seconds' in sys.argv: os.environ['RIFF_LINE_SECONDS']=sys.argv[sys.argv.index('--seconds')+1]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/hud_line_probe.py',engine(),size,*tracks],check=True)
     elif action=='pit-shots':
         # In-race pit stop screenshots from a real autoplay race; see pit_shots_probe.py.
         build()
@@ -201,11 +231,224 @@ def main():
         if not isolate: raise RuntimeError('Automation smoke BLOCKED: private network namespace unavailable')
         wrap=['unshare','-rn','sh','-c','ip link set lo up && exec "$@"','sh']
         subprocess.run([*wrap,*display,'python3','tools/validation/automation_probe.py',engine()],check=True)
-    elif action=='bundle': defold_build.bundle(CACHE,VARIANT)
-    elif action in ('smoke','input-smoke','polish-smoke','lap-probe','cut-probe','pit-probe','collision-probe','pit-gamepad-probe','menu-smoke','menu-gamepad-smoke','menu-finish-smoke','assists-smoke','foundation-smoke','championship-smoke','championship-ui-smoke','championship-formats','coop-smoke','settings-smoke','settings-gamepad-smoke','settings-hud-smoke'):
+    elif action=='menu-entry-smoke':
+        # Main menu entry (UI sprint 2, package 04): action list, hover/click/keys, refusal recovery, leave timing (normal and REDUCED MOTION), ten re-entries.
+        # ./tools/defold menu-entry-smoke [--sizes 1280x800,1280x720,1920x1080]; every size runs every case (about 8 minutes per size). A pointer moved over the visible nested window disturbs it.
         build()
-        probe={'smoke':'runtime_probe.py','input-smoke':'input_probe.py','polish-smoke':'polish_probe.py','lap-probe':'lap_probe.py','cut-probe':'cut_probe.py','pit-probe':'pit_probe.py','collision-probe':'collision_probe.py','pit-gamepad-probe':'pit_gamepad_probe.py','menu-smoke':'menu_probe.py','menu-gamepad-smoke':'menu_gamepad_probe.py','menu-finish-smoke':'menu_finish_probe.py','assists-smoke':'assists_probe.py','foundation-smoke':'foundation_probe.py','championship-smoke':'championship_probe.py','championship-ui-smoke':'championship_ui_probe.py','championship-formats':'championship_formats_probe.py','coop-smoke':'coop_probe.py','settings-smoke':'settings_probe.py','settings-gamepad-smoke':'settings_gamepad_probe.py','settings-hud-smoke':'settings_hud_probe.py'}[action]
-        extra=['1280x720'] if action.startswith('settings-') else []
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x800']
+        out=os.environ.setdefault('RIFF_SHELL_EVIDENCE',str(ROOT/'build/evidence/menu-entry-smoke'))
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            cases=['fresh','series','roster','tracks','savefail','quit','hover-assists','hover-pause','hover-track_select','hover-settings','timing','timing-reduced']
+            for case in cases:
+                reduced=case=='timing-reduced'
+                env={**os.environ,'RIFF_MENU_REDUCED':'1' if reduced else '0'}
+                # A case is repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion, seen once in 40 runs), and a pointer
+                # over the visible nested window can disturb a case. menu_entry_check.py still fails the whole run when a case never produced its result file.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/menu_entry_probe.py',engine(),size,'timing' if reduced else case,'smoke-reduced' if reduced else 'smoke'],env=env)
+                    if done.returncode==0: break
+                    print('menu-entry-smoke: case %s attempt %d failed'%(case,attempt+1),flush=True)
+            subprocess.run(['python3','tools/validation/menu_entry_check.py',out,'smoke',size],check=True)
+    elif action=='driver-select-smoke':
+        # Driver select (UI sprint 2, package 05): all twelve drivers (facts, own rig, own kart inside the frame), fast browsing (rigs, karts, camera), Back and re-entry,
+        # the pointer, a virtual pad, the scene clean-up between hub and finale. ./tools/defold driver-select-smoke [--sizes 1280x800,1280x720,1920x1080] [--cases browse,mouse,pad,leak,finale]
+        # browse and mouse run at every size; pad, leak and finale are size independent and run at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x800']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['browse','mouse','pad','leak','finale']
+        os.environ.setdefault('RIFF_DRIVER_EVIDENCE',str(ROOT/'build/evidence/driver-select-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if case in ('pad','leak','finale') and size!=sizes[0]: continue
+                # Repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion), and a pointer over the nested window can disturb a case.
+                # A case that fails three times is a failure of the whole command.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/driver_select_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('driver-select-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('driver-select-smoke FAILED: '+', '.join(failed))
+        print('driver-select-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='track-select-smoke':
+        # Track and difficulty selection (UI sprint 2, package 06): the five tracks (name, state, own preview, lock hint) in three campaign states, the five difficulties
+        # (cards, detail, header, saved choice), the race really running 3 / 5 / 7 / 9 / 11 laps, a virtual pad and the pointer, Back paths.
+        # ./tools/defold track-select-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases walk-fresh,walk-mixed,walk-perfect,levels,pad,mouse,commit-<difficulty id>,...]
+        # walk-*, levels and mouse run at every size; pad and the five commit cases (each starts a real race) run at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        tiers=['warm_up','opening_act','headliner','encore','legendary_set']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['walk-fresh','walk-mixed','walk-perfect','levels','pad','mouse']+['commit-'+t for t in tiers]
+        os.environ.setdefault('RIFF_TRACK_EVIDENCE',str(ROOT/'build/evidence/track-select-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if (case=='pad' or case.startswith('commit-')) and size!=sizes[0]: continue
+                # Repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion) and a pointer over the nested window can disturb a case.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/track_select_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('track-select-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('track-select-smoke FAILED: '+', '.join(failed))
+        print('track-select-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='championship-overview-smoke':
+        # The championship overview (UI sprint 2, package 08): the five-race journey, the series standing, the saved-series notices, resuming and going back,
+        # for a new / partly driven / finished / damaged / unresumable championship (fixtures racing.menu_series, see tools/validation/championship_overview_probe.py).
+        # ./tools/defold championship-overview-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases hub-new,hub-partial,hub-dnf,hub-late,hub-done,hub-damaged,hub-roster,hub-tracks,hub-roster-partial,hub-tracks-partial,resume,menu,back,finale,blocked-table,blocked-enter,confirm-damaged,confirm-roster,confirm-tracks,confirm-roster-partial,pad,mouse]
+        # hub-* and back run at every size; the other cases (several start a real race) run at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['hub-new','hub-partial','hub-dnf','hub-late','hub-done','hub-damaged','hub-roster','hub-tracks','hub-roster-partial','hub-tracks-partial','resume','menu','back','finale','blocked-table','blocked-enter','confirm-damaged','confirm-roster','confirm-tracks','confirm-roster-partial','pad','mouse']
+        os.environ.setdefault('RIFF_CHAMP_OVERVIEW_EVIDENCE',str(ROOT/'build/evidence/championship-overview-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if not (case.startswith('hub-') or case=='back') and size!=sizes[0]: continue
+                # Repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion) and a pointer over the nested window can disturb a case.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/championship_overview_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('championship-overview-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('championship-overview-smoke FAILED: '+', '.join(failed))
+        print('championship-overview-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='results-standings-smoke':
+        # The race finish and the series standing (UI sprint 2, package 12): the player's result card, the tables on the same screen, mashed Confirm, focus on the pages,
+        # Back, a virtual pad (fixtures racing.show_review=results|quick, see tools/validation/results_standings_probe.py).
+        # ./tools/defold results-standings-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases finish-win,finish-p7,finish-dnf,finish-dsq,quick-win,quick-p7,quick-mash,tables,tables-quick,mash-early,mash-ready,mash-click,back-keys,standings-path,pad-win]
+        # finish-*/quick-win/quick-p7 run at every size; the others at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['finish-win','finish-p7','finish-dnf','finish-dsq','quick-win','quick-p7','quick-mash','tables','tables-quick','mash-early','mash-ready','mash-click','back-keys','standings-path','pad-win']
+        os.environ.setdefault('RIFF_RESULTS_EVIDENCE',str(ROOT/'build/evidence/results-standings-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if not (case.startswith('finish-') or case in ('quick-win','quick-p7')) and size!=sizes[0]: continue
+                # Repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion) and a pointer over the nested window can disturb a case.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/results_standings_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('results-standings-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('results-standings-smoke FAILED: '+', '.join(failed))
+        print('results-standings-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='finish-call-smoke':
+        # The photo finish and the podium show (UI sprint 2, package 13): the call of a close finish on the card and the plate, the one stage flash, calm mode, skip / late Esc,
+        # PERFORMANCE and back, a virtual pad, the podium gestures of a real quarrel (fixtures racing.show_review=quick|results + racing.show_gap, see tools/validation/finish_call_probe.py).
+        # ./tools/defold finish-call-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases plain,photo-win,photo-lose,close-win,edge-photo,edge-close,photo-second,champ-photo,calm,skip-early,skip-mid,late-esc,repeat,replay,pad,rival-third,rival-winner,finale-mash,finale-enter,finale-deliberate,finale-plates,finale-glint,finale-glint-calm,finale-glint-skip]
+        # plain, photo-win, photo-second, champ-photo and finale-plates run at every size; the others at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['plain','photo-win','photo-lose','close-win','edge-photo','edge-close','photo-second','champ-photo','calm','skip-early','skip-mid','late-esc','repeat','replay','pad','rival-third','rival-winner','finale-mash','finale-enter','finale-deliberate','finale-plates','finale-glint','finale-glint-calm','finale-glint-skip']
+        os.environ.setdefault('RIFF_FINISH_EVIDENCE',str(ROOT/'build/evidence/finish-call-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if case not in ('plain','photo-win','photo-second','champ-photo','finale-plates') and size!=sizes[0]: continue
+                # Repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion) and a pointer over the nested window can disturb a case.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/finish_call_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('finish-call-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('finish-call-smoke FAILED: '+', '.join(failed))
+        print('finish-call-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='demo-finale-smoke':
+        # The Metal World 1 demo finale (UI sprint 2, package 15): the recap of the five stages, skipping, Tab / Y, the pad, the pointer, and a REAL saved series from the main menu and back
+        # (fixtures racing.show_review=ceremony and racing.menu_series=done, see tools/validation/demo_finale_probe.py).
+        # ./tools/defold demo-finale-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases recap,recap-calm,recap-lost,skip,pad,mouse,series]
+        # recap runs at every size; the others at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['recap','recap-calm','recap-lost','skip','pad','mouse','series']
+        os.environ.setdefault('RIFF_FINALE_EVIDENCE',str(ROOT/'build/evidence/demo-finale-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if case!='recap' and size!=sizes[0]: continue
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/demo_finale_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('demo-finale-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('demo-finale-smoke FAILED: '+', '.join(failed))
+        print('demo-finale-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='rewind-access-smoke':
+        # Riff Rewind (UI sprint 2, package 14): the offer with its list of highlights, the playback controls on keyboard / pad / pointer, the save question, the library, the empty list
+        # and a second race, each one a REAL one-lap race of the full field (fixture racing.rewind_fixture labels real recorded moments, see tools/validation/rewind_access_probe.py).
+        # ./tools/defold rewind-access-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases empty,offer,mash-enter,mash-esc,keys,pad,mouse,library,followup]
+        # offer runs at every size; the others at the first one (each case is a race of about two minutes; a pointer moved over the visible nested window disturbs it).
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['empty','offer','mash-enter','mash-esc','keys','pad','mouse','library','followup']
+        os.environ.setdefault('RIFF_REWIND_EVIDENCE',str(ROOT/'build/evidence/rewind-access-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if case!='offer' and size!=sizes[0]: continue
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/rewind_access_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('rewind-access-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('rewind-access-smoke FAILED: '+', '.join(failed))
+        print('rewind-access-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action=='pre-race-view-smoke':
+        # The grid's tyre panels (UI sprint 2, package 07): real route into a race with steered weather, keyboard and a virtual pad, the choice reaching the race.
+        # ./tools/defold pre-race-view-smoke [--sizes 1280x720,1280x800,1920x1080] [--cases grid-rain-skip,grid-rain-show,grid-clear-skip,grid-snow-skip,steer-rain,held-rain,pad-rain,pause-rain,retry-rain,commit-snow,auto-rain,enter-rain,click-rain,...]
+        # grid-* and click-* (the pointer is mapped through the window shape) run at every size; the others at the first one. A pointer moved over the visible nested window disturbs it.
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else ['grid-rain-skip','grid-rain-show','grid-clear-skip','grid-snow-skip','steer-rain','held-rain','pad-rain','pause-rain','retry-rain','commit-snow','auto-rain','enter-rain','click-rain']
+        os.environ.setdefault('RIFF_PRERACE_EVIDENCE',str(ROOT/'build/evidence/pre-race-view-smoke'))
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for case in cases:
+                if not (case.startswith('grid-') or case.startswith('click-')) and size!=sizes[0]: continue
+                # Repeated up to three times: the engine's profiler thread can abort at start (Remotery SampleTree_Pop assertion) and a pointer over the nested window can disturb a case.
+                for attempt in range(3):
+                    done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/pre_race_view_probe.py',engine(),size,case,'smoke'])
+                    if done.returncode==0: break
+                    print('pre-race-view-smoke: case %s %s attempt %d failed'%(case,size,attempt+1),flush=True)
+                else: failed.append(case+'@'+size)
+        if failed: raise SystemExit('pre-race-view-smoke FAILED: '+', '.join(failed))
+        print('pre-race-view-smoke PASS: '+', '.join(cases)+' at '+', '.join(sizes),flush=True)
+    elif action in ('intro-pause-smoke','intro-pause-shots'):
+        # The race opening, the start countdown and Pause on the real engine (UI sprint 2, package 11): skip by every input, Pause in the countdown and in the race,
+        # resume in one action, rapid toggles, cancelled and confirmed RETRY / MAIN MENU; see tools/validation/intro_pause_probe.py (state-transition matrix) and
+        # intro_pause_shots_probe.py (frames of the opening, the countdown and Pause). Keyboard through XTest, the pad through uinput, both in a nested display.
+        # ./tools/defold intro-pause-smoke [--sizes 1280x720] [--devices keyboard,pad] [--cases I1,I2,C,P4,...]   (prefixes; default all)
+        # ./tools/defold intro-pause-shots [--sizes 1280x720,1280x800,1920x1080] [--devices keyboard,pad]
+        # A locked or switched-off screen throttles the nested window: the probe waits for an unlocked display (it never suppresses the lock).
+        build()
+        sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x720']
+        devices=sys.argv[sys.argv.index('--devices')+1].split(',') if '--devices' in sys.argv else ['keyboard','pad']
+        cases=sys.argv[sys.argv.index('--cases')+1] if '--cases' in sys.argv else 'all'
+        script='intro_pause_probe.py' if action=='intro-pause-smoke' else 'intro_pause_shots_probe.py'
+        failed=[]
+        for size in sizes:
+            width,height=(int(v) for v in size.split('x'))
+            for device in devices:
+                done=subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/'+script,engine(),size,device,*([cases] if action=='intro-pause-smoke' else [])])
+                if done.returncode!=0: failed.append(device+'@'+size)
+        if failed: raise SystemExit(action+' FAILED: '+', '.join(failed))
+        print(action+' PASS: '+', '.join(devices)+' at '+', '.join(sizes),flush=True)
+    elif action=='bundle': defold_build.bundle(CACHE,VARIANT)
+    elif action in ('smoke','input-smoke','polish-smoke','lap-probe','cut-probe','pit-probe','collision-probe','pit-gamepad-probe','menu-smoke','menu-gamepad-smoke','menu-finish-smoke','assists-smoke','foundation-smoke','championship-smoke','championship-ui-smoke','championship-formats','coop-smoke','settings-smoke','settings-gamepad-smoke','settings-hud-smoke','settings-save-smoke','focus-gamepad-smoke','intro-lifecycle-smoke','calm-smoke'):
+        build()
+        probe={'smoke':'runtime_probe.py','input-smoke':'input_probe.py','polish-smoke':'polish_probe.py','lap-probe':'lap_probe.py','cut-probe':'cut_probe.py','pit-probe':'pit_probe.py','collision-probe':'collision_probe.py','pit-gamepad-probe':'pit_gamepad_probe.py','menu-smoke':'menu_probe.py','menu-gamepad-smoke':'menu_gamepad_probe.py','menu-finish-smoke':'menu_finish_probe.py','assists-smoke':'assists_probe.py','foundation-smoke':'foundation_probe.py','championship-smoke':'championship_probe.py','championship-ui-smoke':'championship_ui_probe.py','championship-formats':'championship_formats_probe.py','coop-smoke':'coop_probe.py','settings-smoke':'settings_probe.py','settings-gamepad-smoke':'settings_gamepad_probe.py','settings-hud-smoke':'settings_hud_probe.py','settings-save-smoke':'settings_save_probe.py','focus-gamepad-smoke':'focus_gamepad_probe.py','intro-lifecycle-smoke':'intro_lifecycle_probe.py','calm-smoke':'calm_probe.py'}[action]
+        extra=['1280x720'] if action.startswith('settings-') else ['1280x800'] if action=='calm-smoke' else []
         if action=='championship-ui-smoke': extra += [sys.argv[sys.argv.index('--device')+1] if '--device' in sys.argv else 'keyboard', sys.argv[sys.argv.index('--size')+1] if '--size' in sys.argv else '1280x720']
         if action=='foundation-smoke' and '--difficulties' in sys.argv: extra+=sys.argv[sys.argv.index('--difficulties')+1].split(',')
         if action=='foundation-smoke' and '--laps' in sys.argv: extra+=['--laps',sys.argv[sys.argv.index('--laps')+1]]
@@ -218,7 +461,7 @@ def main():
         if not real_display: print('QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.',flush=True)
         subprocess.run([*display,'python3','tools/validation/'+probe,engine(),*extra],check=True)
     else:
-        print('Usage: ./tools/defold setup|build|run|bundle|show-review|show-input|automation-smoke|pre-race-smoke|select-shots|setup-shots|results-shots|hud-shots|pit-shots|shell-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|cut-probe|pit-probe|collision-probe|pit-gamepad-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|championship-smoke|championship-ui-smoke|championship-formats|coop-smoke|settings-smoke|settings-gamepad-smoke|settings-hud-smoke|menu-shots|title-shots [--sizes WxH,...]  [--track <id>]')
+        print('Usage: ./tools/defold setup|build|run|bundle|show-review|show-input|automation-smoke|pre-race-smoke|select-shots|setup-shots|results-shots|hud-shots|hud-line-audit|pit-shots|shell-shots|ui-kit-shots|layout-shots|coop-shots|audio-smoke|smoke|input-smoke|polish-smoke|lap-probe|cut-probe|pit-probe|collision-probe|pit-gamepad-probe|menu-smoke|menu-gamepad-smoke|menu-finish-smoke|assists-smoke|foundation-smoke|championship-smoke|championship-ui-smoke|championship-formats|coop-smoke|settings-smoke|settings-gamepad-smoke|settings-hud-smoke|settings-save-smoke|focus-gamepad-smoke|intro-lifecycle-smoke|calm-smoke|menu-entry-smoke|driver-select-smoke|track-select-smoke|championship-overview-smoke|results-standings-smoke|finish-call-smoke|rewind-access-smoke|demo-finale-smoke|pre-race-view-smoke|intro-pause-smoke|intro-pause-shots|menu-shots|title-shots [--sizes WxH,...]  [--track <id>]')
         print('Requires Java 25+, curl. smoke also requires Xvfb and ImageMagick.')
         print('Options: --backend auto|vulkan|opengl --variant debug|release --display real|xvfb --mute (run: silent; every probe is always silent)')
         print('Isolated QA archive: --output build/<directory>')

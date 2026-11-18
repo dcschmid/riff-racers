@@ -48,7 +48,7 @@ def to_race(run):
     run.wait('SHELL_STATE TRACK_SELECT')
     # The world stage departs through a guarded 0.2 s leave: a second press inside it is ignored, so wait for the track stage.
     press(run,'Return');run.wait('SHELL_VIEW TRACK_SELECT track')
-    press(run,'Return');run.wait('SHELL_STATE DIFFICULTY')
+    press(run,'Return');run.wait('SHELL_STATE DIFFICULTY');time.sleep(.6)      # a Confirm <0.4 s after the previous one on a fresh screen is a double tap (UI sprint 2, package 02)
     press(run,'Down')
     press(run,'Return');run.wait('SHELL_STATE RACE_LOADING')
 def live(size,out):
@@ -126,6 +126,11 @@ PREVIEWS=[
     ('finish','frostfire_run',[('HUD_FINISH_HOLD',.05,'finish-bright')]),
     ('finish_silver','iron_chorus',[('HUD_FINISH_HOLD',.05,'finish-silver')]),
     ('finish_back','iron_chorus',[('HUD_FINISH_HOLD',.05,'finish-fifth')]),
+    # Pit assistant and grid tyre choice (UI sprint 2b): the same frames in FULL and COMPACT (RIFF_EXTRA_CONFIG=racing.hud_detail=COMPACT)
+    # prove that a recommendation is never hidden. The scenario reloads every 3.5 s, so the message is always on screen.
+    ('assist_dry','iron_chorus',[('HUD_CLOCK 2',.3,'pit-assist-dry')]),
+    ('assist_rain','iron_chorus',[('HUD_CLOCK 2',.3,'pit-assist-rain')]),
+    ('grid_dry','iron_chorus',[('HUD_CLOCK 2',.3,'grid-tyres-dry')]),
 ]
 def preview(size,out):
     """Every callout, the start sequence and the finish card from scripted sessions (no real race needed)."""
@@ -204,7 +209,31 @@ def assist(size,out):
             print('HUD ASSIST',size,label,flush=True)
         finally:
             run.close();clean(run)
-CASES={'live':live,'preview':preview,'drive':drive,'finish':finish,'weather':weather,'tactics':tactics,'assist':assist}
+def tactical(size,out):
+    """The tactical states of UI sprint 2, package 10 from scripted racing sessions (see game/ui/hud/preview.lua): a stop asked for with the lane mouth ahead, the next set on the lane, the tyre
+    damage callout beside the corner's advice, the last-lap advice, and the controller word for the same recommendation (racing.hud_input=gamepad). HUD_TACTIC_SCENARIOS=a,b limits the run."""
+    only=set(filter(None,os.environ.get('HUD_TACTIC_SCENARIOS','').split(',')))
+    steps=[('assist_requested','iron_chorus',[],'requested','HUD_PIT PIT ENTRY'),('assist_pick','iron_chorus',[],'pick','HUD_PIT BOX 01'),
+        ('assist_final','iron_chorus',[],'final','HUD_PIT STAY OUT'),('assist_damage','iron_chorus',[],'damage','HUD_HOLD tyre_damage'),
+        ('assist_dry','iron_chorus',['--config=racing.hud_input=gamepad'],'gamepad','HUD_PIT PIT RECOMMENDED'),('assist_snow','frostfire_run',[],'frost','HUD_PIT FROST'),
+        ('assist_steady','iron_chorus',[],'steady','HUD_PIT SPEED 84%'),('assist_steady_wide','iron_chorus',[],'steady-wide','HUD_PIT SPEED 100% / DAMAGED')]
+    for scenario,track,extra,label,marker in steps:
+        if only and label not in only:continue
+        run=Run('hud-tactic-%s-%s'%(label,size),'hud-tactic-%s-%d'%(label,os.getpid()),
+            ('--config=racing.menu_window='+size,'--config=racing.boot_mode=race','--config=racing.track='+track,'--config=racing.hud_preview='+scenario,*extra))
+        menu_probe.run=run
+        try:
+            run.wait('SHELL_STATE RACE',120)
+            # the scenarios reload on a timer and a reload replays the HUD's intro fade: wait for a full HUD second after the state appeared (HUD time, not wall time), and take the
+            # damage shot with the fast grab (the callout is up for 2 s; the slow grab of the other shots came too late)
+            run.wait(marker,60)
+            if label!='damage':run.wait('HUD_CLOCK 1',30)
+            capture_fast(out,'tactic-'+label,size)
+            check_log(run,'tactical '+label)
+            print('HUD TACTICAL',size,label,flush=True)
+        finally:
+            run.close();clean(run)
+CASES={'live':live,'preview':preview,'drive':drive,'finish':finish,'weather':weather,'tactics':tactics,'assist':assist,'tactical':tactical}
 def main():
     engine,size=sys.argv[1],sys.argv[2]
     names=sys.argv[3:] or ['live','preview']

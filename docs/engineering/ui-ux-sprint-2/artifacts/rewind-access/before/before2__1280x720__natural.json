@@ -1,0 +1,62 @@
+{
+  "tag": "before2",
+  "size": "1280x720",
+  "case": "natural",
+  "play_seconds": 36.1,
+  "save_nodes": 18,
+  "save_focus": 1,
+  "trace": {
+    "state": "RESULTS",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "checks": [
+    {
+      "id": "N-01",
+      "description": "the natural end of the edit leads to the save question",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER",
+        "REWIND_PLAY",
+        "REWIND_SAVE"
+      ]
+    },
+    {
+      "id": "N-02",
+      "description": "nothing is written before the player decides",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "N-03",
+      "description": "Discard (the default) keeps nothing: results, pending cleared, no file",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "-1",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

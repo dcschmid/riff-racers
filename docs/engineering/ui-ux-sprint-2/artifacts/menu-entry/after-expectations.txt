@@ -1,0 +1,102 @@
+PASS     seven core rows, no Continue
+PASS     default focus on row 1
+PASS     pointer over row 4 focuses it
+PASS     hover only moves the focus (no screen change, no click)
+PASS     keyboard moves one row after the pointer; a resting pointer keeps the focus
+PASS     pointer motion hands the focus back to its row
+PASS     a click still opens SETTINGS (one screen change)
+PASS     focus returns to SETTINGS after the click
+PASS     ten open/close cycles: same row each time (at least eight undisturbed), one node count, no engine error
+PASS     six Confirms inside the leave cause exactly one screen change
+PASS     no engine error (fresh)
+PASS     a resumable series is the first row, focused
+PASS     one Confirm reaches the race loading screen
+PASS     roster: a series the flow would refuse is not offered
+PASS     roster: the first row works (QUICK RACE opens the track screen)
+PASS     roster: the hub still explains the refusal and stays
+PASS     tracks: a series the flow would refuse is not offered
+PASS     tracks: the first row works (QUICK RACE opens the track screen)
+PASS     tracks: the hub still explains the refusal and stays
+PASS     save failure: CONTINUE is offered and refused, the menu stays
+PASS     save failure: the menu takes input again
+PASS     save failure: the flow's own message is shown in the banner
+PASS     Enter on QUIT opens the question (engine alive, NO focused), it does not exit
+PASS     a second Enter (on NO) closes the question, focus back on QUIT, engine alive
+PASS     Back closes the question, focus back on QUIT, engine alive
+PASS     pointer over YES focuses YES without choosing it, over NO focuses NO
+PASS     only YES ends the engine
+PASS     pointer focuses a button on ASSISTS without choosing it
+PASS     pointer focuses a button on PAUSE without choosing it
+PASS     a screen off the list ignores the pointer: TRACK_SELECT
+PASS     a screen off the list ignores the pointer: SETTINGS
+PASS     leave timing, normal motion: about 0.23 s (no regression)
+PASS     leave timing, REDUCED MOTION: shorter than half of normal
+MENU ENTRY CHECK after 1280x800: 0 failed, 0 not run
+PASS     seven core rows, no Continue
+PASS     default focus on row 1
+PASS     pointer over row 4 focuses it
+PASS     hover only moves the focus (no screen change, no click)
+PASS     keyboard moves one row after the pointer; a resting pointer keeps the focus
+PASS     pointer motion hands the focus back to its row
+PASS     a click still opens SETTINGS (one screen change)
+PASS     focus returns to SETTINGS after the click
+PASS     ten open/close cycles: same row each time (at least eight undisturbed), one node count, no engine error
+PASS     six Confirms inside the leave cause exactly one screen change
+PASS     no engine error (fresh)
+PASS     a resumable series is the first row, focused
+PASS     one Confirm reaches the race loading screen
+PASS     roster: a series the flow would refuse is not offered
+PASS     roster: the first row works (QUICK RACE opens the track screen)
+PASS     roster: the hub still explains the refusal and stays
+PASS     tracks: a series the flow would refuse is not offered
+PASS     tracks: the first row works (QUICK RACE opens the track screen)
+PASS     tracks: the hub still explains the refusal and stays
+PASS     save failure: CONTINUE is offered and refused, the menu stays
+PASS     save failure: the menu takes input again
+PASS     save failure: the flow's own message is shown in the banner
+PASS     Enter on QUIT opens the question (engine alive, NO focused), it does not exit
+PASS     a second Enter (on NO) closes the question, focus back on QUIT, engine alive
+PASS     Back closes the question, focus back on QUIT, engine alive
+PASS     pointer over YES focuses YES without choosing it, over NO focuses NO
+PASS     only YES ends the engine
+PASS     pointer focuses a button on ASSISTS without choosing it
+PASS     pointer focuses a button on PAUSE without choosing it
+PASS     a screen off the list ignores the pointer: TRACK_SELECT
+PASS     a screen off the list ignores the pointer: SETTINGS
+PASS     leave timing, normal motion: about 0.23 s (no regression)
+PASS     leave timing, REDUCED MOTION: shorter than half of normal
+MENU ENTRY CHECK after 1280x720: 0 failed, 0 not run
+PASS     seven core rows, no Continue
+PASS     default focus on row 1
+PASS     pointer over row 4 focuses it
+PASS     hover only moves the focus (no screen change, no click)
+PASS     keyboard moves one row after the pointer; a resting pointer keeps the focus
+PASS     pointer motion hands the focus back to its row
+PASS     a click still opens SETTINGS (one screen change)
+PASS     focus returns to SETTINGS after the click
+PASS     ten open/close cycles: same row each time (at least eight undisturbed), one node count, no engine error
+PASS     six Confirms inside the leave cause exactly one screen change
+PASS     no engine error (fresh)
+PASS     a resumable series is the first row, focused
+PASS     one Confirm reaches the race loading screen
+PASS     roster: a series the flow would refuse is not offered
+PASS     roster: the first row works (QUICK RACE opens the track screen)
+PASS     roster: the hub still explains the refusal and stays
+PASS     tracks: a series the flow would refuse is not offered
+PASS     tracks: the first row works (QUICK RACE opens the track screen)
+PASS     tracks: the hub still explains the refusal and stays
+PASS     save failure: CONTINUE is offered and refused, the menu stays
+PASS     save failure: the menu takes input again
+PASS     save failure: the flow's own message is shown in the banner
+PASS     Enter on QUIT opens the question (engine alive, NO focused), it does not exit
+PASS     a second Enter (on NO) closes the question, focus back on QUIT, engine alive
+PASS     Back closes the question, focus back on QUIT, engine alive
+PASS     pointer over YES focuses YES without choosing it, over NO focuses NO
+PASS     only YES ends the engine
+PASS     pointer focuses a button on ASSISTS without choosing it
+PASS     pointer focuses a button on PAUSE without choosing it
+PASS     a screen off the list ignores the pointer: TRACK_SELECT
+PASS     a screen off the list ignores the pointer: SETTINGS
+PASS     leave timing, normal motion: about 0.23 s (no regression)
+PASS     leave timing, REDUCED MOTION: shorter than half of normal
+MENU ENTRY CHECK after 1920x1080: 0 failed, 0 not run

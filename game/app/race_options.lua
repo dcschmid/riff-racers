@@ -66,12 +66,23 @@ function M.intro_mode()
     if mode=="FIRST TIME PER TRACK" and type(seen)=="table" and seen[launch.track_id] then return "skip" end
     return "show"
 end
+-- What the person picked on the grid, kept for a RETRY of the same race (UI sprint 2, package 07 follow-up). A retry keeps the race seed (refresh(true)), so the
+-- forecast is the same one and the pick still means what it meant; a new race has a new seed and ignores it (pit/choice.lua init compares the seeds).
+function M.remember_tyres(session)
+    local launch=state.launch
+    if not launch then return end
+    launch.tyre_picks=nil
+    if not session or not session.tyre_pick or session.seed~=launch.seed then return end
+    local picks={}
+    for id,compound in pairs(session.tyre_pick) do picks[id]=compound end
+    launch.tyre_picks={seed=launch.seed,picks=picks}
+end
 function M.runtime(probe)
     if probe then local weather=weather_options(true);return weather and {weather=weather} or {} end
     local launch=state.launch or {};local override=require("game.core.build_info").dev_config("racing.difficulty","")
     return {intro=M.intro_mode(),
           difficulty=launch.locked and launch.difficulty or (override~="" and difficulty.get(override).id or launch.difficulty or "headliner"),
-          assists=launch.assists,seed=launch.seed,mode=launch.mode,humans=launch.humans,
+          assists=launch.assists,seed=launch.seed,mode=launch.mode,humans=launch.humans,tyre_picks=launch.tyre_picks,
           telemetry=require("game.core.build_info").dev_config("racing.ai_telemetry","0")=="1" or require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1",
           debug_scoring=require("game.core.build_info").dev_config("racing.scoring_debug","0")=="1",weather=weather_options(false),
           rivalry_preset=require("game.core.build_info").dev_config("racing.rivalry_preset","")}

@@ -1,0 +1,80 @@
+PASS  M1   main menu reached with the controller alone [['play', 'championship', 'career', 'coop_lobby', 'settings', 'credits', 'quit']]
+PASS  M2   a fresh visit focuses the first row [1]
+PASS  M3   B out of Settings returns focus to the SETTINGS row [wanted 5, got 5]
+PASS  M4   a visit through the title starts on the first row again [1]
+PASS  M5   double tap (60 ms) on CREDITS opens it exactly once [['SHELL_STATE CREDITS']]
+PASS  M5b  back from Credits returns to the CREDITS row [wanted 6, got 6]
+PASS  M10  double tap (300 ms) across title -> main menu: the second tap chooses nothing [{'states': ['MAIN_MENU'], 'main_menu_after_first_tap_s': 0.43, 'seen_gap_s': 0.374, 'applies': True}]
+PASS  M6   D-pad held 1.0 s: first step at once, repeats after 0.32 s then every 0.1 s, none after the release [{'steps': 7}]
+PASS  M6b  no step after the release [{'before': 7, 'after': 7}]
+PASS  M7   D-pad down + stick up held together: after the stick press only the newest direction repeats [{'steps': [6, 6, 6, 6, 6, 6, 6, 6], 'rows': 7}]
+PASS  M8   unplugging the controller in the menu does not end the game 
+PASS  M8b  after replugging, the first D-pad press moves focus by one row [{'before': 1, 'events': [2]}]
+PASS  M9   keyboard down, pad down, keyboard up, pad up: four single steps, back where it started [{'start': 2, 'events': [3, 4, 3, 2]}]
+PASS  T1   double tap (300 ms) on QUICK RACE: the second tap does not choose RACE SETUP on the track screen [{'states': ['TRACK_SELECT'], 'seen_gap_s': 0.348}]
+PASS  T2   double tap (300 ms) on RACE SETUP: the second tap does not start the race from the difficulty screen [{'states': ['DIFFICULTY'], 'seen_gap_s': 0.34}]
+PASS  C1   double tap (300 ms) on WORLD CHAMPIONSHIP: the second tap chooses nothing on the screen that appeared [{'sends': ['championship'], 'states': ['CHAMPIONSHIP_SETUP'], 'seen_gap_s': 0.356}]
+PASS  C2   double tap (300 ms) on MY RACING CAREER: the second tap chooses nothing on the screen that appeared [{'sends': ['career'], 'states': ['CAREER'], 'seen_gap_s': 0.362}]
+PASS  C3   double tap (300 ms) on CO-OP: the second tap joins nobody in the lobby that appeared [{'last_lobby': ['p1=empty:- p2=empty:-'], 'states': ['COOP_LOBBY'], 'seen_gap_s': 0.365}]
+PASS  C4   double tap (300 ms) on CONTINUE in the lobby: the second tap does not choose a mode on the select screen [{'states': ['COOP_SELECT'], 'sends': [], 'seen_gap_s': 0.366}]
+PASS  C5   double tap (300 ms) on SETTINGS: the second tap changes nothing on the settings screen [{'sends': ['settings'], 'rebuilds': 1, 'focus_events': 1, 'acted': False, 'seen_gap_s': 0.356}]
+FAIL  C6   double tap (300 ms) on CREDITS: the second tap does not act on the credits screen [{'sends': ['credits'], 'rebuilds': 2, 'seen_gap_s': 0.363}]
+FAIL  C7   double tap (300 ms) on SAVED HIGHLIGHTS: the second tap does not act in the highlights library [{'sends': ['rewind_library', 'rewind_back'], 'states': ['REWIND_LIBRARY', 'TRACK_SELECT'], 'seen_gap_s': 0.345}]
+PASS  P1   Pause opens with Start and the menu focuses RESUME [1]
+PASS  P2   the dialog opens on NO (its first button) [1]
+PASS  P2b  the dialog is one level deep [['1']]
+PASS  P3   B cancels the dialog and focus returns to the RETRY row [wanted 3, got 3]
+PASS  P3b  the dialog stack is empty again [['0']]
+PASS  P4   A on the default NO cancels and returns to the RETRY row [3]
+PASS  P5   three rapid taps on RETRY never send the restart (the dialog defaults to NO) [[]]
+PASS  P9   double tap (60 ms) on YES, RETRY: the second tap does not skip the race intro [['SHELL_STATE RACE_INTRO']]
+PASS  T3   double tap (60 ms) on YES, TRACK SELECT: the second tap does not choose RACE SETUP [{'states': ['TRACK_SELECT'], 'seen_gap_s': 0.18}]
+PASS  P6   D-pad right moves to YES [2]
+PASS  P7   double tap (60 ms) on YES, MAIN MENU: the command is sent once [{'main_menu_states': 1, 'showcase': 1, 'switch_s': 0.25}]
+PASS  P8   the second tap did not act on the main menu behind it [['SHELL_STATE MAIN_MENU']]
+INFO  YES to MAIN_MENU took 0.25 s
+Traceback (most recent call last):
+  File "/home/danielschmid/dev/github/riff-racers/tools/validation/focus_gamepad_probe.py", line 421, in <module>
+    if __name__=='__main__':sys.exit(main())
+                                     ~~~~^^
+  File "/home/danielschmid/dev/github/riff-racers/tools/validation/focus_gamepad_probe.py", line 384, in main
+    recover_to_main();reach_pause(by_keyboard=True)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/danielschmid/dev/github/riff-racers/tools/validation/focus_gamepad_probe.py", line 159, in reach_pause
+    confirm();run.wait('SHELL_STATE RACE_INTRO');confirm();run.wait('SHELL_STATE RACE')
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/danielschmid/dev/github/riff-racers/tools/validation/menu_probe.py", line 85, in wait
+    if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text or self.process.poll() is not None: raise RuntimeError('Engine failure: '+text[-2200:])
+                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Engine failure: : [start]
+DEBUG:SCRIPT: SHELL_CONFIRM_GAP 0.896 false
+DEBUG:SCRIPT: SHELL_RELEASE DIFFICULTY hash: [start]
+DEBUG:SCRIPT: SHELL_SEND launch_race
+DEBUG:SCRIPT: SHELL_STATE RACE_LOADING
+DEBUG:SCRIPT: SHELL_FOCUS RACE_LOADING 1
+DEBUG:SCRIPT: SHELL_VIEW RACE_LOADING track
+DEBUG:SCRIPT: SHELL_NODES RACE_LOADING 18
+ERROR:GRAPHICS: Vulkan Error (/home/runner/work/defold/defold/engine/graphics/src/vulkan/graphics_vulkan.cpp:2057) VK_ERROR_DEVICE_LOST
+dmengine: /home/runner/work/defold/defold/engine/graphics/src/vulkan/graphics_vulkan.cpp:2057: void dmGraphics::VulkanFlip(HContext): Assertion `0' failed.
+ERROR:CRASH: CALL STACK:
+
+
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x61bf17) [0x55899113af17]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x61c0d3) [0x55899113b0d3]
+ERROR:CRASH: /lib64/libc.so.6(+0x19fb0) [0x7f1938a20fb0]
+ERROR:CRASH: /lib64/libc.so.6(+0x74d0c) [0x7f1938a7bd0c]
+ERROR:CRASH: /lib64/libc.so.6(gsignal+0x1e) [0x7f1938a20e8e]
+ERROR:CRASH: /lib64/libc.so.6(abort+0x26) [0x7f1938a087b3]
+ERROR:CRASH: /lib64/libc.so.6(+0x2804) [0x7f1938a09804]
+ERROR:CRASH: /lib64/libc.so.6(__assert_fail+0xb5) [0x7f1938a18d45]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x6595b1) [0x5589911785b1]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x1d1643) [0x558990cf0643]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x1d1962) [0x558990cf0962]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x1d29f6) [0x558990cf19f6]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x1cce51) [0x558990cebe51]
+ERROR:CRASH: /lib64/libc.so.6(+0x3681) [0x7f1938a0a681]
+ERROR:CRASH: /lib64/libc.so.6(__libc_start_main+0x88) [0x7f1938a0a798]
+ERROR:CRASH: /home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine(+0x1bd005) [0x558990cdc005]
+ERROR:CRASH: 
+
+

@@ -1,0 +1,118 @@
+{
+ "tag": "after6",
+ "size": "1280x800",
+ "case": "quick-library",
+ "actions": [
+  "retry",
+  "results_difficulty",
+  "results_tracks",
+  "results_next",
+  "main_menu",
+  "tables",
+  "rewind_library"
+ ],
+ "focus_path": [
+  1,
+  7
+ ],
+ "states_open": [
+  "REWIND_LIBRARY"
+ ],
+ "states_back": [
+  "RESULTS"
+ ],
+ "actions_back": [
+  "retry",
+  "results_difficulty",
+  "results_tracks",
+  "results_next",
+  "main_menu",
+  "tables",
+  "rewind_library"
+ ],
+ "checks": [
+  {
+   "id": "L-01",
+   "description": "the Quick Race finish offers SAVED HIGHLIGHTS",
+   "status": "PASS",
+   "detail": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "results_next",
+    "main_menu",
+    "tables",
+    "rewind_library"
+   ]
+  },
+  {
+   "id": "L-02",
+   "description": "SAVED HIGHLIGHTS can be focused with the keyboard",
+   "status": "PASS",
+   "detail": {
+    "path": [
+     1,
+     7
+    ],
+    "target": 7
+   }
+  },
+  {
+   "id": "L-03",
+   "description": "Enter on SAVED HIGHLIGHTS opens the library and starts no race",
+   "status": "PASS",
+   "detail": [
+    "REWIND_LIBRARY"
+   ]
+  },
+  {
+   "id": "L-04",
+   "description": "Back from the library returns to the same finish, and it is not revealed again",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "RESULTS"
+    ]
+   }
+  },
+  {
+   "id": "L-05",
+   "description": "the finish after Back offers the same actions, RACE AGAIN first",
+   "status": "PASS",
+   "detail": {
+    "before": [
+     "retry",
+     "results_difficulty",
+     "results_tracks",
+     "results_next",
+     "main_menu",
+     "tables",
+     "rewind_library"
+    ],
+    "after": [
+     "retry",
+     "results_difficulty",
+     "results_tracks",
+     "results_next",
+     "main_menu",
+     "tables",
+     "rewind_library"
+    ]
+   }
+  },
+  {
+   "id": "L-06",
+   "description": "after the detour Enter still repeats the race (one load)",
+   "status": "PASS",
+   "detail": {
+    "loads": 1
+   }
+  },
+  {
+   "id": "L-07",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+Package 16, finding P16-01 (F-09): engine log of `./tools/defold settings-smoke` on the UNCHANGED build (main @ e9e9c43), 2026-11-16 14:23-14:24, 1280x720.
+Excerpt of build/evidence/shell/settings-1280x720.log (the lines are shown as the engine printed them; "..." marks nothing, the excerpt is contiguous).
+The probe pressed S in "BIND ... capture" (S belongs to BRAKE / REVERSE), the conflict dialog "SWAP BINDINGS?" opened with its safe default (focus 20 = KEEP BINDINGS,
+`default=dialog_no`), and then, WITHOUT any key press being logged, the focus moved to 21 = SWAP BINDINGS while the S key was still down (its release is logged afterwards).
+The probe's Left then moved the focus back to KEEP BINDINGS and its Return cancelled: "Preference did not apply: Return" (settings_probe.py:61).
+
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [start]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [brake]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [key_s]
+DEBUG:SCRIPT: SHELL_SETTINGS_DIALOG swap default=dialog_no lines=2
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 20
+DEBUG:SCRIPT: SHELL_SETTINGS_TEXT_LINES 3
+DEBUG:SCRIPT: SHELL_SETTINGS_CONTROLLER 0:false:1
+DEBUG:SCRIPT: SHELL_SETTINGS controls tab=3 rows=9
+DEBUG:SCRIPT: SHELL_VIEW SETTINGS world
+DEBUG:SCRIPT: SHELL_NODES SETTINGS 221
+DEBUG:SCRIPT: SHELL_SETTINGS_SAVE_STATE SAVES_AUTOMATICALLY
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 21
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [brake]
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [key_s]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [key_left]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [left]
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 20
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [key_left]
+DEBUG:SCRIPT: SHELL_RELEASE SETTINGS hash: [left]
+DEBUG:SCRIPT: SHELL_INPUT SETTINGS hash: [start]
+DEBUG:SCRIPT: SHELL_CONFIRM_GAP 14.188 false
+DEBUG:SCRIPT: SHELL_FOCUS SETTINGS 10
+
+Reading: one key press of S arrives as two actions, `brake` (menu direction DOWN) and `key_s` (the physical key the capture takes). The capture ends on `key_s`; the key is still down,
+and its repeat is no longer swallowed (the capture mode only cleared the navigation state, it did not remember the held direction), so it counts as a NEW "down" press for the dialog.
+A real player holding W / A / S / D or an arrow a moment too long (the keys that are most often rebound, hence the most often in conflict) sees the same: the dialog opens with
+SWAP BINDINGS focused instead of KEEP BINDINGS.

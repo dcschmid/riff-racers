@@ -26,7 +26,7 @@ function M.advise(session,id,kart)
     local left=math.max(0,laps-1-lap)                          -- the laps still to drive
     local gameplay=kart.road_gameplay or (session.weather and session.weather.gameplay)
     local wet,snow=tyres.road(gameplay)
-    if (t.damage or 0)>=D.serious and left>0 then return {status="NOW",text="TYRE DAMAGE - PIT RECOMMENDED",key="damage",pit=true} end
+    if (t.damage or 0)>=D.serious and left>0 then return {status="NOW",text="TYRE DAMAGE - PIT ADVISED",key="damage",pit=true} end
     -- the road (or the believed weather) wants another compound, by a margin worth a stop - and there is time to change it
     local fit=tyres.fit(t.compound,wet,snow)
     local best,gain=t.compound,0

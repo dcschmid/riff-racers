@@ -1,0 +1,45 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "standings-path",
+ "performance_actions": [
+  "champ_standings",
+  "results_next",
+  "main_menu"
+ ],
+ "performance_focus": 1,
+ "loads": 1,
+ "checks": [
+  {
+   "id": "S-01",
+   "description": "PERFORMANCE offers CHAMPIONSHIP STANDINGS",
+   "status": "PASS",
+   "detail": [
+    "champ_standings",
+    "results_next",
+    "main_menu"
+   ]
+  },
+  {
+   "id": "S-03",
+   "description": "the page the player has just opened is not entered with MAIN MENU focused",
+   "status": "PASS",
+   "detail": {
+    "focus": 1,
+    "actions": [
+     "champ_standings",
+     "results_next",
+     "main_menu"
+    ]
+   }
+  },
+  {
+   "id": "S-02",
+   "description": "a burst of five Enter taps on the standings page loads exactly one race",
+   "status": "PASS",
+   "detail": {
+    "loads": 1
+   }
+  }
+ ]
+}

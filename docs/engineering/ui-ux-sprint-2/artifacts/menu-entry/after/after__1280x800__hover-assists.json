@@ -1,0 +1,17 @@
+{
+ "tag": "after",
+ "size": "1280x800",
+ "case": "hover-assists",
+ "hover_assists": {
+  "screen": "ASSISTS",
+  "buttons": 3,
+  "target": 2,
+  "target_label": "[TRACK GUIDANCE]",
+  "focus_before": 1,
+  "focus_after": 2,
+  "moved": true,
+  "hover_events": 3,
+  "state_changed": false
+ },
+ "engine_errors": []
+}

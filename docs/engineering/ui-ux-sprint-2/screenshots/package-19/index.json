@@ -1,0 +1,595 @@
+{
+ "since_epoch": 1794938100.0,
+ "sheets": {
+  "title-menu-1280x800.jpg": {
+   "tiles": [
+    "intro-1-open",
+    "intro-8-logo",
+    "title",
+    "title-leaving",
+    "main-menu"
+   ],
+   "bytes": 41444
+  },
+  "title-menu-1280x720.jpg": {
+   "tiles": [
+    "intro-1-open",
+    "intro-8-logo",
+    "title",
+    "title-leaving",
+    "main-menu"
+   ],
+   "bytes": 40165
+  },
+  "title-menu-1920x1080.jpg": {
+   "tiles": [
+    "intro-1-open",
+    "intro-8-logo",
+    "title",
+    "title-leaving",
+    "main-menu"
+   ],
+   "bytes": 39583
+  },
+  "main-menu-1280x800.jpg": {
+   "tiles": [
+    "co-op-selected",
+    "main-menu",
+    "returned"
+   ],
+   "bytes": 27941
+  },
+  "main-menu-1280x720.jpg": {
+   "tiles": [
+    "co-op-selected",
+    "main-menu",
+    "returned"
+   ],
+   "bytes": 27040
+  },
+  "main-menu-1920x1080.jpg": {
+   "tiles": [
+    "co-op-selected",
+    "main-menu",
+    "returned"
+   ],
+   "bytes": 26820
+  },
+  "select-1280x800.jpg": {
+   "tiles": [
+    "fresh-world",
+    "fresh-track-1-unlocked",
+    "fresh-track-2-locked",
+    "fresh-locked-confirm-shake",
+    "fresh-track-2-focus-change-world",
+    "mixed-world",
+    "mixed-track-1-bronze",
+    "mixed-track-2-silver",
+    "mixed-track-3-best-5th",
+    "mixed-track-4-locked",
+    "perfect-world-all-gold",
+    "perfect-track-5-gold"
+   ],
+   "bytes": 148475
+  },
+  "select-1280x720.jpg": {
+   "tiles": [
+    "fresh-world",
+    "fresh-track-1-unlocked",
+    "fresh-track-2-locked",
+    "fresh-locked-confirm-shake",
+    "fresh-track-2-focus-change-world",
+    "mixed-world",
+    "mixed-track-1-bronze",
+    "mixed-track-2-silver",
+    "mixed-track-3-best-5th",
+    "mixed-track-4-locked",
+    "perfect-world-all-gold",
+    "perfect-track-5-gold"
+   ],
+   "bytes": 142505
+  },
+  "select-1920x1080.jpg": {
+   "tiles": [
+    "fresh-world",
+    "fresh-track-1-unlocked",
+    "fresh-track-2-locked",
+    "fresh-locked-confirm-shake",
+    "fresh-track-2-focus-change-world",
+    "mixed-world",
+    "mixed-track-1-bronze",
+    "mixed-track-2-silver",
+    "mixed-track-3-best-5th",
+    "mixed-track-4-locked",
+    "perfect-world-all-gold",
+    "perfect-track-5-gold"
+   ],
+   "bytes": 143700
+  },
+  "setup-1280x800.jpg": {
+   "tiles": [
+    "difficulty-default",
+    "difficulty-focus-start-race",
+    "difficulty-focus-back",
+    "difficulty-focus-driving-assists",
+    "difficulty-selected-warm-up",
+    "difficulty-selected-opening-act",
+    "difficulty-selected-legendary-set",
+    "difficulty-assists-from-setup",
+    "assists-default",
+    "assists-recovery-off",
+    "assists-both-off",
+    "assists-focus-back",
+    "settings-from-settings",
+    "rebuild-save-failed"
+   ],
+   "bytes": 160559
+  },
+  "setup-1280x720.jpg": {
+   "tiles": [
+    "difficulty-default",
+    "difficulty-focus-start-race",
+    "difficulty-focus-back",
+    "difficulty-focus-driving-assists",
+    "difficulty-selected-warm-up",
+    "difficulty-selected-opening-act",
+    "difficulty-selected-legendary-set",
+    "difficulty-assists-from-setup",
+    "assists-default",
+    "assists-recovery-off",
+    "assists-both-off",
+    "assists-focus-back",
+    "settings-from-settings",
+    "rebuild-save-failed"
+   ],
+   "bytes": 161349
+  },
+  "setup-1920x1080.jpg": {
+   "tiles": [
+    "difficulty-default",
+    "difficulty-focus-start-race",
+    "difficulty-focus-back",
+    "difficulty-focus-driving-assists",
+    "difficulty-selected-warm-up",
+    "difficulty-selected-opening-act",
+    "difficulty-selected-legendary-set",
+    "difficulty-assists-from-setup",
+    "assists-default",
+    "assists-recovery-off",
+    "assists-both-off",
+    "assists-focus-back",
+    "settings-from-settings",
+    "rebuild-save-failed"
+   ],
+   "bytes": 160708
+  },
+  "shell-pause-credits-1280x800.jpg": {
+   "tiles": [
+    "pause-menu",
+    "pause-confirm-retry",
+    "pause-confirm-track-select",
+    "pause-confirm-main-menu",
+    "pause-confirm-main-menu-yes-focus",
+    "pause-controls-keyboard",
+    "pause-settings",
+    "pause-settings-assists-focus",
+    "credits-01",
+    "credits-third-party-list",
+    "credits-detail-01",
+    "credits-license-01-01"
+   ],
+   "bytes": 146157
+  },
+  "shell-pause-credits-1280x720.jpg": {
+   "tiles": [
+    "pause-menu",
+    "pause-confirm-retry",
+    "pause-confirm-track-select",
+    "pause-confirm-main-menu",
+    "pause-confirm-main-menu-yes-focus",
+    "pause-controls-keyboard",
+    "pause-settings",
+    "pause-settings-assists-focus",
+    "credits-01",
+    "credits-third-party-list",
+    "credits-detail-01",
+    "credits-license-01-01"
+   ],
+   "bytes": 142021
+  },
+  "shell-pause-credits-1920x1080.jpg": {
+   "tiles": [
+    "pause-menu",
+    "pause-confirm-retry",
+    "pause-confirm-track-select",
+    "pause-confirm-main-menu",
+    "pause-confirm-main-menu-yes-focus",
+    "pause-controls-keyboard",
+    "pause-settings",
+    "pause-settings-assists-focus",
+    "credits-01",
+    "credits-third-party-list",
+    "credits-detail-01",
+    "credits-license-01-01"
+   ],
+   "bytes": 140810
+  },
+  "settings-1280x800.jpg": {
+   "tiles": [
+    "audio",
+    "audio-scrolled",
+    "controls-general",
+    "keyboard-bindings",
+    "controller-bindings",
+    "graphics-auto",
+    "gameplay",
+    "accessibility",
+    "credits-action"
+   ],
+   "bytes": 96478
+  },
+  "settings-1280x720.jpg": {
+   "tiles": [
+    "audio",
+    "audio-scrolled",
+    "controls-general",
+    "keyboard-bindings",
+    "controller-bindings",
+    "graphics-auto",
+    "gameplay",
+    "accessibility",
+    "credits-action"
+   ],
+   "bytes": 94308
+  },
+  "settings-1920x1080.jpg": {
+   "tiles": [
+    "audio",
+    "audio-scrolled",
+    "controls-general",
+    "keyboard-bindings",
+    "controller-bindings",
+    "graphics-auto",
+    "gameplay",
+    "accessibility",
+    "credits-action"
+   ],
+   "bytes": 94030
+  },
+  "results-1280x800.jpg": {
+   "tiles": [
+    "gold-p1-t1",
+    "gold-p1-final",
+    "gold-p2-final",
+    "gold-p3-final",
+    "silver-p1-final",
+    "bronze-p1-final",
+    "fail12-p1-final",
+    "last12-p1-final",
+    "gold-next-track-setup",
+    "gold-back-in-track-select",
+    "fail12-track-select-after-fail"
+   ],
+   "bytes": 112936
+  },
+  "results-1280x720.jpg": {
+   "tiles": [
+    "gold-p1-t1",
+    "gold-p1-final",
+    "gold-p2-final",
+    "gold-p3-final",
+    "gold-next-track-setup",
+    "gold-back-in-track-select"
+   ],
+   "bytes": 59153
+  },
+  "results-1920x1080.jpg": {
+   "tiles": [
+    "gold-p1-t1",
+    "gold-p1-final",
+    "gold-p2-final",
+    "gold-p3-final",
+    "gold-next-track-setup",
+    "gold-back-in-track-select"
+   ],
+   "bytes": 59047
+  },
+  "hud-live-1280x800.jpg": {
+   "tiles": [
+    "live-countdown-a",
+    "live-go",
+    "live-racing-a",
+    "live-racing-b",
+    "live-pause",
+    "live-resume",
+    "live-intro-covered",
+    "live-retry-countdown"
+   ],
+   "bytes": 114789
+  },
+  "hud-live-1280x720.jpg": {
+   "tiles": [
+    "live-countdown-a",
+    "live-go",
+    "live-racing-a",
+    "live-racing-b",
+    "live-pause",
+    "live-resume",
+    "live-intro-covered",
+    "live-retry-countdown"
+   ],
+   "bytes": 114041
+  },
+  "hud-live-1920x1080.jpg": {
+   "tiles": [
+    "live-countdown-a",
+    "live-go",
+    "live-racing-a",
+    "live-racing-b",
+    "live-pause",
+    "live-resume",
+    "live-intro-covered",
+    "live-retry-countdown"
+   ],
+   "bytes": 119842
+  },
+  "coop-1280x800.jpg": {
+   "tiles": [
+    "lobby-empty",
+    "lobby-p1-joined",
+    "lobby-p1-ready",
+    "lobby-p1-unready",
+    "lobby-p1-left",
+    "lobby-controller-connected"
+   ],
+   "bytes": 72746
+  },
+  "coop-1280x720.jpg": {
+   "tiles": [
+    "lobby-empty",
+    "lobby-p1-joined",
+    "lobby-p1-ready",
+    "lobby-p1-unready",
+    "lobby-p1-left",
+    "lobby-controller-connected"
+   ],
+   "bytes": 70614
+  },
+  "coop-1920x1080.jpg": {
+   "tiles": [
+    "lobby-empty",
+    "lobby-p1-joined",
+    "lobby-p1-ready",
+    "lobby-p1-unready",
+    "lobby-p1-left",
+    "lobby-controller-connected"
+   ],
+   "bytes": 69670
+  },
+  "ui-kit-1280x800.jpg": {
+   "tiles": [
+    "dialog-no-focus",
+    "dialog-yes-focus",
+    "help-focus",
+    "leak-after-60-rebuilds",
+    "sheet-focus-danger",
+    "sheet-focus-disabled",
+    "sheet-focus-primary",
+    "sheet-focus-secondary",
+    "sheet-focus-selected",
+    "theme-focus-danger",
+    "theme-focus-disabled",
+    "theme-focus-primary",
+    "theme-focus-secondary",
+    "theme-focus-selected",
+    "warning-focus"
+   ],
+   "bytes": 129856
+  },
+  "ui-kit-1280x720.jpg": {
+   "tiles": [
+    "dialog-no-focus",
+    "dialog-yes-focus",
+    "help-focus",
+    "leak-after-60-rebuilds",
+    "sheet-focus-danger",
+    "sheet-focus-disabled",
+    "sheet-focus-primary",
+    "sheet-focus-secondary",
+    "sheet-focus-selected",
+    "theme-focus-danger",
+    "theme-focus-disabled",
+    "theme-focus-primary",
+    "theme-focus-secondary",
+    "theme-focus-selected",
+    "warning-focus"
+   ],
+   "bytes": 126593
+  },
+  "ui-kit-1920x1080.jpg": {
+   "tiles": [
+    "dialog-no-focus",
+    "dialog-yes-focus",
+    "help-focus",
+    "leak-after-60-rebuilds",
+    "sheet-focus-danger",
+    "sheet-focus-disabled",
+    "sheet-focus-primary",
+    "sheet-focus-secondary",
+    "sheet-focus-selected",
+    "theme-focus-danger",
+    "theme-focus-disabled",
+    "theme-focus-primary",
+    "theme-focus-secondary",
+    "theme-focus-selected",
+    "warning-focus"
+   ],
+   "bytes": 126893
+  },
+  "hud-preview-1-1280x800.jpg": {
+   "tiles": [
+    "preview-callout-amplify-ready",
+    "preview-callout-checkpoint",
+    "preview-callout-final-lap",
+    "preview-callout-gained-bright",
+    "preview-callout-gained",
+    "preview-callout-lap-best",
+    "preview-callout-lap-bright",
+    "preview-callout-lost",
+    "preview-callout-rivalry-b",
+    "preview-callout-rivalry-c",
+    "preview-callout-rivalry-d",
+    "preview-callout-rivalry",
+    "preview-callout-section",
+    "preview-finish-bright",
+    "preview-finish-card",
+    "preview-finish-fifth",
+    "preview-finish-silver",
+    "preview-grid-tyres-dry"
+   ],
+   "bytes": 332447
+  },
+  "hud-preview-2-1280x800.jpg": {
+   "tiles": [
+    "preview-groove-amplify",
+    "preview-groove-building",
+    "preview-groove-ready",
+    "preview-pit-assist-dry",
+    "preview-pit-assist-rain",
+    "preview-race-frostfire-bright",
+    "preview-race-iron-chorus",
+    "preview-race-razorline-red",
+    "preview-recovered",
+    "preview-start-1",
+    "preview-start-2",
+    "preview-start-3",
+    "preview-start-go",
+    "preview-stuck-a",
+    "preview-stuck-b",
+    "preview-wrong-way"
+   ],
+   "bytes": 292281
+  },
+  "hud-preview-1-1280x720.jpg": {
+   "tiles": [
+    "preview-callout-amplify-ready",
+    "preview-callout-checkpoint",
+    "preview-callout-final-lap",
+    "preview-callout-gained-bright",
+    "preview-callout-gained",
+    "preview-callout-lap-best",
+    "preview-callout-lap-bright",
+    "preview-callout-lost",
+    "preview-callout-rivalry-b",
+    "preview-callout-rivalry-c",
+    "preview-callout-rivalry-d",
+    "preview-callout-rivalry",
+    "preview-callout-section",
+    "preview-finish-bright",
+    "preview-finish-card",
+    "preview-finish-fifth",
+    "preview-finish-silver",
+    "preview-grid-tyres-dry"
+   ],
+   "bytes": 311706
+  },
+  "hud-preview-2-1280x720.jpg": {
+   "tiles": [
+    "preview-groove-amplify",
+    "preview-groove-building",
+    "preview-groove-ready",
+    "preview-pit-assist-dry",
+    "preview-pit-assist-rain",
+    "preview-race-frostfire-bright",
+    "preview-race-iron-chorus",
+    "preview-race-razorline-red",
+    "preview-recovered",
+    "preview-start-1",
+    "preview-start-2",
+    "preview-start-3",
+    "preview-start-go",
+    "preview-stuck-a",
+    "preview-stuck-b",
+    "preview-wrong-way"
+   ],
+   "bytes": 274022
+  },
+  "hud-preview-1-1920x1080.jpg": {
+   "tiles": [
+    "preview-callout-amplify-ready",
+    "preview-callout-checkpoint",
+    "preview-callout-final-lap",
+    "preview-callout-gained-bright",
+    "preview-callout-gained",
+    "preview-callout-lap-best",
+    "preview-callout-lap-bright",
+    "preview-callout-lost",
+    "preview-callout-rivalry-b",
+    "preview-callout-rivalry-c",
+    "preview-callout-rivalry-d",
+    "preview-callout-rivalry",
+    "preview-callout-section",
+    "preview-finish-bright",
+    "preview-finish-card",
+    "preview-finish-fifth",
+    "preview-finish-silver",
+    "preview-grid-tyres-dry"
+   ],
+   "bytes": 309088
+  },
+  "hud-preview-2-1920x1080.jpg": {
+   "tiles": [
+    "preview-groove-amplify",
+    "preview-groove-building",
+    "preview-groove-ready",
+    "preview-pit-assist-dry",
+    "preview-pit-assist-rain",
+    "preview-race-frostfire-bright",
+    "preview-race-iron-chorus",
+    "preview-race-razorline-red",
+    "preview-recovered",
+    "preview-start-1",
+    "preview-start-2",
+    "preview-start-3",
+    "preview-start-go",
+    "preview-stuck-a",
+    "preview-stuck-b",
+    "preview-wrong-way"
+   ],
+   "bytes": 276079
+  },
+  "pit-shots-rain-1280x800.jpg": {
+   "tiles": [
+    "01-racing",
+    "02-requested",
+    "03-entry",
+    "04-speed-zone",
+    "05-service",
+    "06-release",
+    "07-released"
+   ],
+   "bytes": 254053
+  }
+ },
+ "compare": [
+  "compare-main-menu-1280x800.jpg",
+  "compare-main-menu-1280x720.jpg",
+  "compare-main-menu-1920x1080.jpg",
+  "compare-results-1280x800.jpg",
+  "compare-results-1280x720.jpg",
+  "compare-results-1920x1080.jpg",
+  "compare-select-1280x800.jpg",
+  "compare-select-1280x720.jpg",
+  "compare-select-1920x1080.jpg",
+  "compare-setup-1280x800.jpg",
+  "compare-setup-1280x720.jpg",
+  "compare-setup-1920x1080.jpg",
+  "compare-pause-1280x800.jpg",
+  "compare-pause-1280x720.jpg",
+  "compare-pause-1920x1080.jpg",
+  "compare-hud-1280x800.jpg",
+  "compare-hud-1280x720.jpg",
+  "compare-hud-1920x1080.jpg"
+ ],
+ "missing": []
+}

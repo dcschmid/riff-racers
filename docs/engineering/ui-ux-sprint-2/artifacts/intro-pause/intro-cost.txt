@@ -1,0 +1,11 @@
+# Messwerte der Eröffnung (RACE_INTRO_PERF, nested Xwayland, Debug-Engine, ein natürlicher Durchlauf I7-natural-end)
+## before
+RACE_INTRO_PERF phase=fly frames=479 mean_ms=7.275 peak_ms=18.864 lua_kb=20020.0
+RACE_INTRO_PERF phase=grid frames=441 mean_ms=6.352 peak_ms=14.452 lua_kb=17699.9
+RACE_INTRO_PERF phase=rev frames=206 mean_ms=7.264 peak_ms=14.802 lua_kb=9944.8
+     25 SHELL_NODES RACE_INTRO 8
+## after
+RACE_INTRO_PERF phase=fly frames=424 mean_ms=8.211 peak_ms=17.445 lua_kb=13609.0
+RACE_INTRO_PERF phase=grid frames=373 mean_ms=7.508 peak_ms=17.266 lua_kb=17706.7
+RACE_INTRO_PERF phase=rev frames=181 mean_ms=8.287 peak_ms=17.814 lua_kb=20076.7
+     28 SHELL_NODES RACE_INTRO 12

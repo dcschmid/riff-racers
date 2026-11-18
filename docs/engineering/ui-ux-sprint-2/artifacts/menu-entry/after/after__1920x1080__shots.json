@@ -1,0 +1,17 @@
+{
+ "tag": "after",
+ "size": "1920x1080",
+ "case": "shots",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "focus_while_hovering": 7,
+ "engine_errors": []
+}

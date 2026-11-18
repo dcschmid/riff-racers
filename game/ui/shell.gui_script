@@ -11,6 +11,8 @@ local screens={REWIND_OFFER=require "game.ui.rewind.screen",REWIND_PLAY=require 
       ASSISTS=require "game.ui.assists.screen",SETTINGS=require "game.ui.settings.screen",CREDITS=require "game.ui.credits.screen",
       COOP_LOBBY=require "game.ui.coop.screen",COOP_SELECT=require "game.ui.coop.screen",
       PAUSE=require "game.ui.pause.screen",HELP=require "game.ui.controls.screen"}
+-- QA sheet of the shared UI kit (package 01): registered only in development builds, entered only through racing.boot_mode=ui_kit.
+if require("game.core.build_info").is_development() then screens.UI_KIT=require "game.ui.common.kit_sheet" end
 local overlays=require "game.ui.race.screen"
 local function refresh(self)
     local old=self.view
@@ -45,6 +47,9 @@ end
 function init(self)
     -- Unknown until the first input; prompts then show both keyboard and controller wording.
     self.revision=-1;self.device=nil
+    -- Development only: print the measured text rectangles of every screen (common/layout_audit.lua, tools/validation/layout_probe.py).
+    local build=require "game.core.build_info"
+    self.audit=build.dev_config("racing.menu_probe","0")=="1" and build.dev_config("racing.layout_audit","0")=="1"
     gui.set_render_order(10)
     self.graphics_panel=graphics_panel.new()
 end
@@ -54,6 +59,19 @@ function update(self,dt)
     if self.view then
         self.view.time=math.max(0,socket.gettime()-self.view.started)
         if self.module.update then self.module.update(self.view,dt) end
+        -- once per build, when the text rectangles have stopped moving (entrances, slides and eased scrolls are over: the layout is judged at rest); after 9 s whatever is there.
+        -- The age is the age of THIS build, not view.time: views that keep their clock (Settings, the setup screens) would otherwise start far beyond 9 s and be measured mid-slide.
+        if self.audit and self.audited~=self.revision then
+            local probe=require("game.ui.common.layout_audit")
+            if self.audit_probe_revision~=self.revision then self.audit_probe={born=socket.gettime()};self.audit_probe_revision=self.revision end
+            local age=socket.gettime()-self.audit_probe.born
+            if age>1 and (probe.settled(self.view.nodes,self.audit_probe) or age>9) then
+                self.audited=self.revision
+                -- the race-setup screens (common/setup) keep the setup tier, every other shell screen the menu tier (common/frame.lua)
+                local tier=(state.current=="TRACK_SELECT" or state.current=="DIFFICULTY" or state.current=="ASSISTS") and "setup" or "menu"
+                probe.report(state.current,self.view.nodes,{margin=require("game.ui.common.frame").MARGIN[tier],buttons=self.view.buttons})
+            end
+        end
     end
 end
 function on_message(self,id,message)

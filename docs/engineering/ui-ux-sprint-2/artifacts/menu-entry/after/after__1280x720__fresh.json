@@ -1,0 +1,64 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "fresh",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "hover_row4": {
+  "focus_before": 1,
+  "focus_after": 4,
+  "moved": true,
+  "state_changed": false,
+  "click_events": 0
+ },
+ "keyboard_after_hover": {
+  "from": 4,
+  "after_up": 3,
+  "after_rest": 3,
+  "one_row_up": true
+ },
+ "pointer_moves_again": 4,
+ "click_settings": {
+  "opened": true,
+  "click_events": 2,
+  "state_changes": 1
+ },
+ "focus_after_click_return": 5,
+ "cycles": {
+  "count": 10,
+  "focus_returns": [
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "node_counts": [
+   95
+  ],
+  "all_returned_to_credits": true,
+  "disturbed_by_pointer": [],
+  "errors": false
+ },
+ "confirm_mash": {
+  "presses": 6,
+  "new_states": [
+   "SETTINGS"
+  ]
+ },
+ "errors": false,
+ "engine_errors": []
+}

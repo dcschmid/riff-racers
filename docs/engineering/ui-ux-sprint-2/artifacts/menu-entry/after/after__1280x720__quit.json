@@ -1,0 +1,32 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "quit",
+ "enter_on_quit": {
+  "alive": true,
+  "dialog_shown": true,
+  "focus": 1,
+  "default_is_no": true
+ },
+ "stray_enter_closes": {
+  "alive": true,
+  "list_back": true,
+  "focus": 7,
+  "on_quit_row": true
+ },
+ "back_closes": {
+  "alive": true,
+  "list_back": true,
+  "on_quit_row": true
+ },
+ "pointer_in_question": {
+  "over_yes_focus": 2,
+  "alive_over_yes": true,
+  "over_no_focus": 1
+ },
+ "yes_quits": {
+  "exited": true,
+  "seconds": 0.35
+ },
+ "engine_errors": []
+}

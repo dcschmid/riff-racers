@@ -1,0 +1,41 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "quick-mash",
+ "taps": [
+  [
+   0.0,
+   0
+  ],
+  [
+   0.12,
+   1
+  ],
+  [
+   0.24,
+   1
+  ],
+  [
+   0.36,
+   1
+  ],
+  [
+   0.48,
+   1
+  ]
+ ],
+ "loads": 1,
+ "checks": [
+  {
+   "id": "Q-01",
+   "description": "five Enter taps from the first frame on a Quick Race finish start nothing",
+   "status": "FAIL",
+   "detail": {
+    "states": [
+     "RACE_LOADING",
+     "TRACK_SELECT"
+    ]
+   }
+  }
+ ]
+}

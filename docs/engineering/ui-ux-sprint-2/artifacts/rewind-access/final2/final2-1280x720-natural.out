@@ -1,0 +1,9 @@
+RESULT play_seconds=36.2
+RESULT save_nodes=48
+RESULT save_focus=1
+CHECK PASS  N-01 the natural end of the edit leads to the save question [["RACE_FINISH", "RESULTS", "REWIND_OFFER", "REWIND_PLAY", "REWIND_SAVE"]]
+CHECK PASS  N-02 nothing is written before the player decides [[]]
+RESULT trace={"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  N-03 Discard (the default) keeps nothing: results, pending cleared, no file [{"state": "RESULTS", "trace": {"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final2 1280x720 natural: 4 checks, 0 failed

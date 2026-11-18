@@ -1,11 +1,13 @@
 -- One selected value block. No independent hover/focus preview can disagree with Start.
 local view=require "game.ui.common.view"
-local widgets=require "game.ui.common.widgets"
 local controls=require "game.ui.common.controls"
 local core=require "game.ui.common.tokens"
 local L=require "game.ui.difficulty.layout"
+local layout=require "game.ui.common.layout"
+local words=require "game.ui.credits.wrap"
 local M={}
 function M.build(self,track)
+    self.measure=self.measure or require("game.ui.credits.measure").new()
     local p=L.detail
     view.box(self,p.x+p.w/2,p.y+p.h/2,p.w,p.h,core.surface.panel)
     local x=p.x+24
@@ -25,7 +27,7 @@ function M.show(self,index)
     gui.set_scale(d.name,vmath.vector3(46/56,46/56,1));controls.fit(d.name,L.detail.w-48)
     gui.set_text(d.stats,row.racers.." RACERS  /  "..row.laps.." LAPS")
     gui.set_text(d.reward,"FANS "..row.fans.."   /   "..row.reward_note)
-    local lines=widgets.wrap(row.description,58)
+    local lines=layout.paragraph(words.lines,row.description,22,L.detail.w-48,#d.lines,self.measure)
     for i,node in ipairs(d.lines) do gui.set_text(node,lines[i] or "") end
 end
 return M

@@ -5,6 +5,7 @@ local skin=require "game.ui.common.setup.skin"
 local T=require "game.ui.common.setup.tokens"
 local prefs=require "game.core.preferences.runtime"
 local audio=require "game.ui.common.audio"
+local motion=require "game.ui.common.motion"
 local icons=require "game.ui.credits.icons"
 local content=require "game.ui.credits.content"
 local measure=require "game.ui.credits.measure"
@@ -56,20 +57,21 @@ function M.enter(self)
     elseif c.mode=="list" then content.list(self,data.third_party,s)
     else
         local e=data.third_party[c.item]
+        local files=e.files or {}
         content.header(self,s,e.name,c.mode=="license" and "EXACT LICENSE / NOTICE" or e.type)
-        self.reader_lines=c.mode=="license" and content.legal_lines(self,e.files[c.file].path) or content.detail_lines(self,e)
+        self.reader_lines=c.mode=="license" and files[c.file] and content.legal_lines(self,files[c.file].path) or content.detail_lines(self,e)
         c.scroll=model.clamp(#self.reader_lines-L.visible+1,c.scroll)
         content.scrollbar(self,#self.reader_lines);content.populate(self)
         if c.mode=="detail" then
-            skin.button(self,L.x,104,276,"READ LICENSE / NOTICES","license",{h=39,size=20})
-            skin.text(self,386,104,#e.files.." file"..(#e.files==1 and "" or "s"),18,T.pale)
+            skin.button(self,L.x,104,276,"READ LICENSE / NOTICES","license",{h=39,size=20,disabled=#files==0})
+            skin.text(self,386,104,#files.." file"..(#files==1 and "" or "s"),18,T.pale)
         else
             skin.button(self,L.x,104,59,"<","file_prev",{row=true,h=39,size=20,pad=24,disabled=c.file==1})
-            skin.button(self,146,104,59,">","file_next",{row=true,h=39,size=20,pad=24,disabled=c.file==#e.files})
-            local file=e.files[c.file].path:match("[^/]+$")
-            skin.text(self,220,104,c.file.." / "..#e.files.."   "..file,18,T.pale,480)
+            skin.button(self,146,104,59,">","file_next",{row=true,h=39,size=20,pad=24,disabled=c.file>=#files})
+            local file=files[c.file] and files[c.file].path:match("[^/]+$") or ""
+            skin.text(self,220,104,c.file.." / "..#files.."   "..file,18,T.pale,480)
         end
-        self.focus=c.mode=="license" and #e.files>1 and 9 or 8
+        self.focus=c.mode=="license" and #files>1 and 9 or 8
     end
     local content_last=#self.nodes
     flow.finish(self,c.mode=="license" and READER or HELP,nil,3)
@@ -90,12 +92,13 @@ function M.update(self,dt)
     local command=flow.update(self,dt);if command then view.send(command,true) end
     local c=self.carry
     if c.changed_at then
-        local k=math.min(1,(self.time-c.changed_at)/.18)
-        gui.set_position(self.content_group,vmath.vector3((1-k)*14,0,0));gui.set_color(self.content_group,vmath.vector4(1,1,1,k))
+        local k=motion.seg(self.time-c.changed_at,0,.18)       -- REDUCED MOTION: an 80 ms fade without the slide
+        gui.set_position(self.content_group,vmath.vector3(motion.travel((1-k)*14),0,0));gui.set_color(self.content_group,vmath.vector4(1,1,1,k))
+        if probe() then print(string.format("SHELL_CREDITS_SLIDE age=%.3f x=%.2f a=%.2f",self.time-c.changed_at,motion.travel((1-k)*14),k)) end
         if k>=1 then c.changed_at=nil end
     end
     local reduced=require("game.ui.common.calm")()
-    require("game.ui.main_menu.ambience").update(self,reduced and 0 or self.time,prefs.get("accessibility.reduced_brightness") and .18 or .35)
+    require("game.ui.main_menu.ambience").update(self,reduced and 0 or self.time,.35)       -- REDUCED BRIGHT EFFECTS is applied inside ambience.update for every screen (.35 * .5 = the .18 Credits used to pass)
     if reduced then
         for _,node in ipairs(self.atmosphere.eq) do gui.set_size(node,vmath.vector3(2,16,0)) end
     end
@@ -123,7 +126,7 @@ function M.action(self,name,action)
         scroll(self,(name=="up" or name=="page_prev" or name=="wheel_up") and -(name=="page_prev" and L.visible or 1) or (name=="page_next" and L.visible or 1));return
     end
     if c.mode=="license" and (name=="left" or name=="right") then
-        c.file=model.clamp(#data.third_party[c.item].files,c.file+(name=="left" and -1 or 1));c.scroll=1;rebuild(self);return
+        c.file=model.clamp(#(data.third_party[c.item].files or {}),c.file+(name=="left" and -1 or 1));c.scroll=1;rebuild(self);return
     end
     if c.mode=="list" then
         if name=="left" then c.mode="sections";rebuild(self);return end
@@ -140,6 +143,7 @@ function M.action(self,name,action)
         if name=="left" or name=="right" or name=="page_prev" or name=="page_next" then section(self,(name=="left" or name=="page_prev") and -1 or 1);return end
     end
     if name~="confirm" then return end
+    if view.carried(action) then return end      -- the second half of a double tap on CREDITS re-selected the first section
     local command=view.target(self,action)
     if not command then return end
     local index=command:match("^section:(%d+)$")
@@ -153,7 +157,7 @@ function M.action(self,name,action)
     if item then c.item=tonumber(item);c.mode,c.scroll,c.file="detail",1,1;rebuild(self);audio.cue()
     elseif command=="license" then c.mode,c.scroll="license",1;rebuild(self);audio.cue()
     elseif command=="file_prev" or command=="file_next" then
-        c.file=model.clamp(#data.third_party[c.item].files,c.file+(command=="file_prev" and -1 or 1));c.scroll=1;rebuild(self)
+        c.file=model.clamp(#(data.third_party[c.item].files or {}),c.file+(command=="file_prev" and -1 or 1));c.scroll=1;rebuild(self)
     elseif command=="back" then back(self) end
 end
 return M

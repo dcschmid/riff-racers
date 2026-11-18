@@ -1,0 +1,57 @@
+"""The Lua test modules of ./tools/validate and how they are grouped.
+
+Until UI sprint 2 these lists were two long `require` strings inside validate.py and all modules ran one after another in two shared Lua
+states. Every module also passes on its own (measured 2026-11-12, 106 of 106), so they now run in separate Lua states in parallel
+(lua_suite.py); the lists below are exactly the old ones (tests/test_validate_suite.py pins that against the files in tests/).
+
+CORE modules ran in the old gameplay chunk (after tests/gameplay.lua), UI modules in the old shell chunk (after tests/shell.lua and
+tests/input_devices.lua). 'gameplay' in SLOW is tests/gameplay.lua itself. SLOW is what a module needs 30 s or more for (isolated run, 6 in parallel, nice 19): the simulation soak tests.
+`./tools/validate --quick` skips them; the full gate and every release run them.
+"""
+CORE=(
+    'polish', 'world_life', 'racers', 'roster', 'track_features', 'lap_budget', 'foundation', 'championship',
+    'championship_commit', 'competitive_ai', 'final_polish', 'race_polish', 'race_intro', 'race_intro_shell',
+    'ai_random', 'ai_calibration', 'rivalry', 'pitstop', 'surface_lines', 'forecast', 'tyre_damage', 'tyre_choice',
+    'strategy', 'tactics_highlights', 'revenge', 'human_benchmark', 'automation_bridge', 'devtools', 'audio',
+    'elevation', 'hazards', 'zones', 'tracks', 'razorline_cut', 'razorline_circuit', 'razorline_pit',
+    'razorline_exploit', 'cathedral_circuit', 'cathedral_cuts', 'cathedral_pit', 'cathedral_exploit',
+    'thunderforge_circuit', 'thunderforge_cuts', 'thunderforge_pit', 'thunderforge_exploit', 'frostfire_circuit',
+    'frostfire_cuts', 'frostfire_pit', 'frostfire_exploit', 'frostfire_world', 'iron_chorus', 'iron_chorus_pit',
+    'iron_chorus_exploit', 'offtrack', 'coop', 'campaign', 'releases', 'driver_motion', 'reactions',
+    'reactions_isolation', 'racers_view', 'racers_tyres', 'audio_tyres', 'graphics_quality', 'display_mode', 'look',
+    'weather_model', 'weather_timeline', 'weather_gameplay', 'weather_isolation', 'weather_ai', 'weather_fx',
+    'weather_gpu', 'weather_audio', 'weather_dry_identity', 'weather_puddle_ai', 'weather_snow_kinds',
+    'weather_hydro', 'weather_look', 'weather_perf', 'weather_progression', 'weather_scenarios', 'weather_debug',
+    'weather_atmosphere',
+)
+UI=(
+    'championship_navigation', 'championship_setup', 'championship_hub', 'championship_finish', 'ui_motion',
+    'ui_accessibility', 'ui_contrast', 'select_model', 'setup_model', 'results_model', 'hud_ui', 'hud_model',
+    'hud_map', 'hud_shapes', 'hud_detail', 'hud_tactics', 'pause_model', 'settings_model', 'settings_persistence', 'controls_model', 'credits_ui', 'lobby_model',
+    'lobby_router', 'ui_kit', 'ui_focus', 'ui_layout', 'ui_text_fit', 'ui_main_menu',
+    'ui_driver_select', 'grid_tyre_input', 'grid_hold', 'ui_calm',
+)
+# Seconds measured on 2026-11-12 (isolated run, 6 modules in parallel at nice 19, Radeon 890M host capped at 2 GHz).
+SLOW={
+    'tracks': 2903,
+    'lap_budget': 231,
+    'reactions_isolation': 179,
+    'weather_dry_identity': 140,
+    'cathedral_pit': 119,
+    'frostfire_pit': 103,
+    'iron_chorus_pit': 96,
+    'revenge': 96,
+    'razorline_pit': 96,
+    'thunderforge_pit': 82,
+    'frostfire_world': 70,
+    'hud_model': 70,
+    'frostfire_circuit': 63,
+    'cathedral_circuit': 51,
+    'thunderforge_circuit': 49,
+    'gameplay': 47,
+    'frostfire_cuts': 31,
+}
+# tests/tracks.lua alone is 2903 s of simulation (five tracks, each a full AI field plus a dozen lap runs), longer than everything else
+# together. It reads the global RIFF_TRACKS_ONLY: one process per track and one for the championship configuration checks ('cups').
+# tests/test_validate_suite.py pins this list against the track registry, so a new track cannot silently go unchecked.
+TRACK_SHARDS=('iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run', 'cups')

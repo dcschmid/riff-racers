@@ -1,0 +1,57 @@
+{
+ "method": "engine profiler overlay (@system:toggle_profile) in the isolated scenes, 1280x800, values READ BY EYE from screenshots/package-18/drawcalls__<scene>__<family>.png (no repository tool reads them, see 10-performance.md A5); the overlay's own draw calls are a constant in every picture",
+ "values": {
+  "hud": {
+   "sdf": {
+    "DrawCalls": 5,
+    "FontVertexSize": 1915200,
+    "FontCharacterCount": 1995
+   },
+   "vec": {
+    "DrawCalls": 5,
+    "FontVertexSize": 1678080,
+    "FontCharacterCount": 1748
+   },
+   "vecfx": {
+    "DrawCalls": 5,
+    "FontVertexSize": 1915200,
+    "FontCharacterCount": 1995
+   }
+  },
+  "strings": {
+   "sdf": {
+    "DrawCalls": 5,
+    "FontVertexSize": 2075520,
+    "FontCharacterCount": 2162
+   },
+   "vec": {
+    "DrawCalls": 5,
+    "FontVertexSize": 1759680,
+    "FontCharacterCount": 1833
+   },
+   "vecfx": {
+    "DrawCalls": 5,
+    "FontVertexSize": 2077440,
+    "FontCharacterCount": 2164
+   }
+  },
+  "cost": {
+   "sdf": {
+    "DrawCalls": 4,
+    "FontVertexSize": 9305280,
+    "FontCharacterCount": 9693
+   },
+   "vec": {
+    "DrawCalls": 5,
+    "FontVertexSize": 6677760,
+    "FontCharacterCount": 6956
+   },
+   "vecfx": {
+    "DrawCalls": 4,
+    "FontVertexSize": 9305280,
+    "FontCharacterCount": 9693
+   }
+  }
+ },
+ "note": "vec (no effect data) draws fewer characters because the outline layer does not exist there; the fair pair is sdf against vecfx"
+}

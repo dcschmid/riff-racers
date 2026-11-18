@@ -1,5 +1,5 @@
 -- FIT-canvas positions for the two real split-screen viewports. Pure geometry, no engine state.
-local M={left_w=320,right_w=276,top_h=112,bottom_h=68}
+local M={left_w=320,right_w=276,top_h=112,bottom_h=68,tyre_lift=8,tyre_w=540}
 function M.get(f)
     local left,right=f.x0+32,f.x1-32
     local out={}

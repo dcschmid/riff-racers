@@ -4,13 +4,27 @@
 local bridge=require "game.core.session"
 local state=require "game.app.state"
 local hud=require "game.ui.hud.hud"
+local keys=require "game.ui.hud.keys"
 -- Screens that cover or replace the race view. Solo stays visible in RACE_FINISH: the HUD owns the finish card
 -- (game.ui.race.screen draws nothing there for solo); co-op still hides it.
 local HIDDEN={REWIND_OFFER=true,REWIND_PLAY=true,REWIND_SAVE=true,REWIND_LIBRARY=true,PAUSE=true,HELP=true,RECONNECT=true,RESULTS=true,RACE_LOADING=true,RACE_INTRO=true}
 local ctx={dt=0}
+-- The word of the pit button for the device in use and the person's own binding (the table the kart input reads). racing.hud_input=gamepad|keyboard (development) forces the device for captures.
+local forced_input
+local function pit_key()
+    if forced_input==nil then
+        forced_input=require("game.core.build_info").dev_config("racing.hud_input","")
+        if forced_input~="gamepad" and forced_input~="keyboard" then forced_input=false end
+    end
+    return keys.pit_word(forced_input or keys.device_kind(),require("game.core.kart.input_preferences").binding_map())
+end
 function init(self)
     -- Opt-in art review captures (racing.showcase) frame the characters without HUD.
     if require("game.core.build_info").dev_config("racing.showcase","0")~="0" or require("game.core.build_info").dev_config("racing.preview_capture","0")=="1" then msg.post("#","disable") end
+    -- racing.hud_off=1 (development, frame-time A/B of the HUD, UI sprint 2 package 09): the HUD is built but never drawn or stepped
+    if require("game.core.build_info").dev_config("racing.hud_off","0")=="1" then msg.post("#","disable") end
+    -- racing.hud_cost=1 (development, UI sprint 2 package 09): the Lua time of the HUD per frame (model + widgets, not the GUI drawing), printed as HUD_COST every 5 s
+    if require("game.core.build_info").dev_config("racing.hud_cost","0")=="1" then self.cost={n=0,sum=0,max=0,t0=socket.gettime()} end
     self.hud=hud.new()
     ctx.theme_definitions=require("game.ui.theme_probe").definitions()
     -- racing.hud_preview=<scenario>: draw the HUD from a scripted synthetic session (probes, art review).
@@ -18,6 +32,19 @@ function init(self)
     if scenario~="" then self.preview_mod=require "game.ui.hud.preview";self.preview=self.preview_mod.new(scenario) end
     -- Animation runs on the wall clock: the race proxy time step is 0 while the finish hands over to results.
     self.last=socket.gettime()
+end
+local function timed(self,session)
+    local c=self.cost
+    if not c then return hud.step(self.hud,session,ctx) end
+    local t=socket.gettime()
+    local drawn=hud.step(self.hud,session,ctx)
+    local d=socket.gettime()-t
+    c.n,c.sum,c.max=c.n+1,c.sum+d,math.max(c.max,d)
+    if t-c.t0>=5 then
+        print(string.format("HUD_COST frames=%d mean_us=%.1f max_us=%.0f",c.n,c.sum/c.n*1e6,c.max*1e6))
+        c.n,c.sum,c.max,c.t0=0,0,0,t
+    end
+    return drawn
 end
 function update(self,dt)
     local now=socket.gettime()
@@ -30,8 +57,9 @@ function update(self,dt)
         local difficulty_id=bridge.current and bridge.current.difficulty.id
         if difficulty_id and self.preview.difficulty_id~=difficulty_id then self.preview=mod.new(self.preview.name,difficulty_id) end
         ctx.dt,ctx.screen,ctx.records,ctx.profile,ctx.track_id=wall,"RACE",mod.records,mod.profile,"sample_ring"
+        ctx.pit_key=pit_key()
         hud.visible(self.hud,true)
-        hud.step(self.hud,mod.step(self.preview,wall),ctx)
+        timed(self,mod.step(self.preview,wall))
         return
     end
     local session=bridge.current
@@ -61,5 +89,6 @@ function update(self,dt)
     ctx.records=state.settings and state.settings.records
     ctx.profile=state.settings
     ctx.track_id=state.launch and state.launch.track_id
-    hud.step(self.hud,session,ctx)
+    ctx.pit_key=pit_key()
+    timed(self,session)
 end

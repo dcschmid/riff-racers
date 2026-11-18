@@ -1,0 +1,29 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 33% Working
+ 33% Reading classes
+2026-11-13 10:13:39 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-13 10:13:42 INFO    Engine build took 1,428000 s 
+ 95% Building engine
+ 95% Building
+2026-11-13 10:13:45 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-13 10:13:45 INFO    Build tasks 
+2026-11-13 10:13:46 INFO    Build tasks took 0,514000 s 
+100% Building
+QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test.
+Traceback (most recent call last):
+  File "<repo>/tools/validation/settings_hud_probe.py", line 76, in <module>
+    if __name__=='__main__':main(sys.argv[2])
+                            ~~~~^^^^^^^^^^^^^
+  File "<repo>/tools/validation/settings_hud_probe.py", line 70, in main
+    assert combined and max(combined)<=256,('combined Solo/Co-op GUI node budget',combined)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('combined Solo/Co-op GUI node budget', [580])
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', 'python3', 'tools/validation/settings_hud_probe.py', '<repo>/build/engines/debug/combined/x86_64-linux/dmengine', '1280x720']' returned non-zero exit status 1.

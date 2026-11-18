@@ -1,0 +1,227 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "pad",
+ "main_actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "next",
+    "label": "NEXT RACE",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "standing",
+   "texts": [
+    "SERIES STANDING / 2 OF 5 RACES DONE",
+    "3RD",
+    "33 PTS",
+    "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+   ]
+  },
+  "has_card_field": true
+ },
+ "inputs": [
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "A"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "B"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "DOWN"
+  ],
+  [
+   "pad",
+   "A"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "P01",
+   "description": "on the hub the focus is the primary CONTINUE CHAMPIONSHIP",
+   "status": "PASS",
+   "detail": {
+    "focus": "champ_resume:metal"
+   }
+  },
+  {
+   "id": "P02",
+   "description": "D-pad Down + A on STANDINGS opens the standings",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_STANDINGS"
+   ]
+  },
+  {
+   "id": "P03",
+   "description": "B in the standings returns to the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "P04",
+   "description": "B in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "P01",
+   "description": "the race that loads is the series' own: championship, Mika, the saved Headliner tier",
+   "status": "PASS",
+   "detail": {
+    "mode": "solo",
+    "championship": "true",
+    "driver": "mika_blaze",
+    "difficulty": "headliner",
+    "track": "cathedral_of_ash",
+    "race_index": "3"
+   }
+  },
+  {
+   "id": "P02",
+   "description": "...and it is race 3 on Cathedral Circuit",
+   "status": "PASS",
+   "detail": {
+    "race_index": "3",
+    "track": "cathedral_of_ash"
+   }
+  },
+  {
+   "id": "P07",
+   "description": "the pad needed no keyboard anywhere on the way",
+   "status": "PASS",
+   "detail": [
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "A"
+    ],
+    [
+     "pad",
+     "B"
+    ],
+    [
+     "pad",
+     "B"
+    ],
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "DOWN"
+    ],
+    [
+     "pad",
+     "A"
+    ]
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

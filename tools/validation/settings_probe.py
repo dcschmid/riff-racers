@@ -27,7 +27,17 @@ def enter(run):
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
     main_focus(run,'settings',lambda name:press(run,name))
     press(run,'Return');run.wait('SHELL_STATE SETTINGS');time.sleep(.5)
-def shot(name):time.sleep(.35);capture(OUT,name)
+LAST={}
+def shot(name,wait=.35,tries=4):
+    """A capture that differs from the previous one. The `import` shim of the nested display often hands back the PREVIOUS frame (byte-identical), which made
+    different pages look alike (package 16: accessibility == gameplay, capture == list, ...). A retry that is identical again is accepted after `tries`."""
+    import hashlib
+    time.sleep(wait)
+    for _ in range(tries):
+        capture(OUT,name);digest=hashlib.md5((OUT/(name+'.png')).read_bytes()).hexdigest()
+        if digest!=LAST.get('md5'):break
+        time.sleep(.5)
+    LAST['md5']=digest
 def check(run):
     text=run.log.read_text()
     # Xvfb lacks DRI3: a physical-device rejection followed by llvmpipe selection is expected.
@@ -95,6 +105,9 @@ def keyboard(size,full):
             press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return');press(run,'Down');change(run,'Return')
             press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['accessibility']['reduced_fog']
             press(run,'Down');change(run,'Return');assert prefs(run)['preferences']['accessibility']['reduced_motion']
+            # HUD DETAIL (selector, last row of the page): FULL -> COMPACT, kept across the restart below.
+            assert prefs(run)['preferences']['accessibility']['hud_detail']=='FULL'
+            press(run,'Down');change(run,'Right');assert prefs(run)['preferences']['accessibility']['hud_detail']=='COMPACT'
             shot('accessibility-reduced')
         switch(run,'credits');shot('credits-action')
         press(run,'Return');run.wait('SHELL_STATE CREDITS');press(run,'Escape');run.wait('SHELL_STATE SETTINGS');time.sleep(.3)
@@ -113,6 +126,7 @@ def keyboard(size,full):
             assert all(final[key]==1 for key in ('master','music','sfx','ambience','ui')) and final['preferences']['controls']['steering_deadzone']==.2
             assert final['preferences']['graphics']['render_scale']==0 and final['preferences']['accessibility']['hud_scale']==100
             assert not final['preferences']['accessibility']['reduced_fog'] and not final['preferences']['accessibility']['reduced_motion']
+            assert final['preferences']['accessibility']['hud_detail']=='FULL'
             assert final['fans']==saved['fans'] and final['progress']==saved['progress'] and final['intro_seen']==saved['intro_seen']
         print('SETTINGS PASS',size,'full' if full else 'shots','nodes',max(check(r) for r in runs),flush=True)
     finally:

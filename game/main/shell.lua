@@ -7,6 +7,13 @@ local chase=require "game.core.camera.chase"
 local race_manager=require "game.core.race.manager"
 local M={}
 function M.selected() return app.launch and content.track(app.launch.track_id) end
+-- The grid waits for the person when the forecast asks for a weather call (pit/choice.lua hold_seconds; core/race/manager.lua hold): set before the opening
+-- plays or the countdown would start. Development: racing.grid_hold=0 keeps the old automatic start (the shell probes that do not look at the grid use it).
+local function grid_hold(session)
+    if require("game.core.build_info").dev_config("racing.grid_hold","1")=="0" or session.race.phase~="ready" then return end
+    local seconds=require("game.core.pit.choice").hold_seconds(session)
+    if seconds then session.race.hold,session.race.hold_total=seconds,seconds end
+end
 function M.camera(self)
     local selected=M.selected();local shot=selected and selected.intro
     if not shot then return end
@@ -35,7 +42,10 @@ function M.message(self,id,message,restart)
         require("game.main.rewind").start(self,session)
     elseif command=="rewind_stop" then
         require("game.main.rewind").stop(self,session)
+    elseif command=="rewind_next" then
+        require("game.main.rewind").next(self,session)
     elseif command=="present" then
+        grid_hold(session)
         if session.intro and not session.intro.finished then
             self.reveal=true;session.shell_reveal=true;session.intro.active=true;require("game.main.cameras").publish(self,session)
         else
@@ -48,11 +58,14 @@ function M.message(self,id,message,restart)
               self.reveal=false;session.shell_reveal=false;require("game.main.cameras").reset(self,session);race_manager.start(session.race)
               msg.post("app:/app#controller","race_intro_done",{seen=false})
           end
+    elseif command=="release_grid" then
+        race_manager.release(session.race)        -- false when nothing waits (a second press, a click after the countdown began)
     elseif command=="pause" then session.race.paused=true;sound.pause("#music",true)
     elseif command=="resume" then session.race.paused=session.rewind_player and true or false;sound.pause("#music",false)
     elseif command=="retry" then
         self.reveal=false;self.race_options=require("game.app.race_options").runtime(false);restart(self);session=bridge.current
         session.track_name=M.selected().name
+        grid_hold(session)
         if session.intro then self.reveal=true;session.shell_reveal=true;session.intro.active=true;require("game.main.cameras").publish(self,session)
         else
             race_manager.start(session.race)

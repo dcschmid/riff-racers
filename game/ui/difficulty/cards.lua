@@ -1,4 +1,5 @@
--- Five compact choices. Selection is persistent; the focus bar remains a separate cue.
+-- Five compact choices. Selection is persistent; the focus bar remains a separate cue. Each card carries three lines (UI sprint 2, package 06): the
+-- tier name, its lap count (with SELECTED) and the tier's own character word from difficulties.json (FORGIVING ... RELENTLESS; the default tier says RECOMMENDED).
 local view=require "game.ui.common.view"
 local core=require "game.ui.common.tokens"
 local L=require "game.ui.difficulty.layout"
@@ -13,10 +14,11 @@ function M.build(self,m)
     for i,row in ipairs(m.rows) do
         local x=L.tier_x(i)
         local b=view.button(self,x,c.y,c.w,row.name,"difficulty:"..row.id,
-            {h=c.h,size=23,pad=16,dy=16,marker=false,nudge=false,palette=palette(i==m.committed)})
-        local label=view.extra(b,view.text(self,x+16,c.y-19,"",18,core.text.secondary),x+16,c.y-19)
+            {h=c.h,size=23,pad=16,dy=25,marker=false,nudge=false,palette=palette(i==m.committed)})
+        local label=view.extra(b,view.text(self,x+16,c.y-4,"",18,core.text.secondary),x+16,c.y-4)
+        local feel=view.extra(b,view.text(self,x+16,c.y-29,row.feel,18,row.recommended and core.action.primary or core.text.secondary),x+16,c.y-29)
         local line=view.extra(b,view.box(self,x+c.w/2,c.y-c.h/2+3,c.w,3,core.action.focus),x+c.w/2,c.y-c.h/2+3)
-        self.cards[i]={button=b,caption=label,line=line,row=row}
+        self.cards[i]={button=b,caption=label,feel=feel,line=line,row=row}
     end
 end
 function M.mark(self,selected)

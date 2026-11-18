@@ -1,0 +1,20 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "mash-ready",
+ "loads": 1,
+ "checks": [
+  {
+   "id": "M-03",
+   "description": "a burst of five Enter taps after the reveal loads exactly one race",
+   "status": "PASS",
+   "detail": {
+    "loads": 1,
+    "states": [
+     "RACE_LOADING",
+     "TRACK_SELECT"
+    ]
+   }
+  }
+ ]
+}

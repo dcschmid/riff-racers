@@ -4,7 +4,7 @@ local motion=require "game.ui.common.motion"
 local M={
     left=70,hero_y=572,kicker_y=450,badge_y=412,best_y=360,
     stats={x=70,y=244,w=330,h=130},
-    field={x=700,w=510,top=640,bottom=210,title_y=668},
+    field={x=700,w=510,top=640,bottom=210,title_y=668,max_row=46},
     -- Page 2: the score card on the left, the stacked sections (Fans, challenges, unlock) on the right.
     perf={x=70,y=392,w=380,h=500},
     side={x=480,w=730,top=640,gap=12},

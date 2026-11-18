@@ -13,6 +13,7 @@ local content=require "game.content.catalog"
 local model=require "game.ui.pause.model"
 local info=require "game.ui.pause.info"
 local buttons=require "game.ui.common.buttons"
+local focus=require "game.ui.common.focus"
 local core=require "game.ui.common.tokens"
 local M={}
 local MENU={x=70,w=440,y=488,pitch=64}
@@ -35,22 +36,28 @@ function M.enter(self)
     local tint=theme.background
     chrome.begin(self,{theme=theme,accent=accent,scrim={tint=tint,dim=.26,ramp=.72},kicker="TAKE A BREATH",title="PAUSED"})
     self.m=model.info(launch,track,world)
-    -- Back from Controls / Settings: land on the row that opened them. Cancelling a dialog: land on the row that opened it.
-    if state.pause_focus and not c.confirm then self.focus=state.pause_focus;state.pause_focus=nil end
-    if c.focus_to then self.focus=c.focus_to;c.focus_to=nil end
+    view.context(self)
     self.body=chrome.layer(self,"body",{dx=transition.OFFSET.x,dy=transition.OFFSET.y})
     self.into=self.body.node
     if c.confirm then
         local copy=model.confirm_copy(c.confirm,launch.tour)
         dialog.build(self,copy,"confirm_no","confirm_yes")
-        self.focus=model.NO
-    else menu(self) end
+        -- A dialog always opens on its safe first button (NO), whatever the list behind it had focused.
+        self.focus=focus.resolve(view.items(self),"confirm_no")
+    else
+        menu(self)
+        -- Back from Controls / Settings: land on the row that opened them (an index, state.pause_focus). Cancelling a dialog: land on the
+        -- row that opened it (its command id, remembered by the focus model); a rebuilt list that no longer offers it falls back to the first row.
+        local want=state.pause_focus or c.focus_to
+        if want then self.focus=focus.resolve(view.items(self),c.focus_to or want) end
+        state.pause_focus,c.focus_to=nil,nil
+    end
     self.into=nil
     local panel=chrome.layer(self,"panel",{delay=transition.PANEL_DELAY,dx=transition.PANEL_DX})
     self.into=panel.node;info.build(self,self.m);self.into=nil
     chrome.finish(self,c.confirm and model.DIALOG_HELP or model.HELP)
     if probe() then
-        print("SHELL_CONFIRM "..(c.confirm or "none"))
+        print("SHELL_CONFIRM "..(c.confirm or "none").." depth="..focus.depth(view.context(self)))
         local commands={};for _,item in ipairs(model.ITEMS) do commands[#commands+1]=item.command end
         print("SHELL_PAUSE_ACTIONS "..table.concat(commands,"|"))
     end
@@ -62,7 +69,7 @@ function M.update(self,dt)
     if c.swap_at then
         -- The body (menu or dialog) fades and slides in when it was swapped; the entrance does not replay.
         local k=motion.seg(self.time-c.swap_at,0,transition.SWAP,motion.outcubic)
-        self.body.a,self.body.x=k,(1-k)*14
+        self.body.a,self.body.x=k,motion.travel((1-k)*14)
     end
     if c.leave_at and leave>=1 and not c.sent then c.sent=true;view.send("resume",true) end
 end
@@ -72,6 +79,11 @@ local function swap(self,confirm,focus_to)
     state.revision=state.revision+1
 end
 function M.action(self,name,action)
+    -- Pointer motion focuses the button under it, in the list and in the dialog (the Rewind pause has its own screen and takes no hover).
+    if name=="hover" then
+        if not self.rewind_pause and not self.carry.leave_at then view.hover(self,action.x,action.y) end
+        return
+    end
     if self.rewind_pause then return require("game.ui.rewind.pause").action(self,name,action) end
     local c=self.carry
     if c.leave_at then return end
@@ -84,9 +96,10 @@ function M.action(self,name,action)
     if act=="leave" then
         c.leave_at=self.time;audio.play("back")
     elseif act=="open" then
-        c.return_focus=self.focus;audio.play("confirm");swap(self,arg,nil)
+        focus.open(view.context(self),self.buttons[self.focus].command);audio.play("confirm");swap(self,arg,nil)
     elseif act=="cancel" then
-        audio.play("back");swap(self,nil,c.return_focus or model.INDEX[c.confirm] or 1)
+        -- The dialog closes onto the row that opened it; without a remembered opener the command itself names the row.
+        audio.play("back");swap(self,nil,focus.close(view.context(self)) or c.confirm)
     elseif act=="send" then
         if arg=="help" or arg=="pause_settings" then state.pause_focus=self.focus end
         view.send(arg)

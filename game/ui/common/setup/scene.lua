@@ -24,6 +24,7 @@ function M.layout(self,f)
 end
 function M.update(self,Tm)
     ambience.update(self,Tm,.60)
+    if require("game.ui.common.calm")() then Tm=0 end      -- REDUCED STAGE FLASHES / MOTION: the backdrop bars stand still
     for i,n in ipairs(self.atmosphere.eq) do
         local wave=self.ui_theme.motif=="stage" and math.abs(math.sin(i*.4)) or 1
         gui.set_size(n,vmath.vector3(2,10+22*wave*math.sin(i*.75+Tm*.55)^2,0))

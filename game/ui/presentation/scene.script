@@ -8,6 +8,8 @@ local stage_data=require "game.ui.championship.stage_data"
 local select_scene=require "game.ui.presentation.select_scene"
 local function clear(self)
     for _,a in ipairs(self.actors) do actors.delete(a) end
+    -- The hub / driver-select kart belongs to the scene too: when the same 3D scene is rebuilt for another screen (hub -> finale) it must not stay behind.
+    if self.sel and self.sel.kart then require("game.ui.presentation.kart_preview").delete(self.sel.kart);self.sel.kart=nil end
     for _,id in ipairs(self.props) do go.delete(id,true) end
     self.actors,self.props,self.podium={}, {},nil
 end
@@ -29,12 +31,15 @@ end
 local function reset(self)
     clear(self);self.sel=nil;self.champion=nil;self.raised=nil;self.skipped=nil;self.time=0
     self.mode=mode_for();self.screen=state.current;self.podium_key=state.podium
+    if self.probe_clock then print(string.format("SHOW_RESET %s mode=%s karts_live=%d",tostring(state.current),self.mode,require("game.ui.presentation.kart_preview").live())) end
     if self.mode=="ceremony" or self.mode=="podium" then stage(self)
     elseif self.mode=="select" then select_scene.build(self)
     else self.props[1]=factory.create(self.theme.trophy,vmath.vector3(0,.65,0),nil,nil,3) end
 end
 function init(self)
     self.actors,self.props,self.time={}, {},0
+    self.probe_clock=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1"
+    require("game.ui.presentation.kart_preview").forget()      -- a fresh collection owns no kart yet; roots of an earlier one are gone with it
     self.theme=themes.get(state.champ_world)
     bridge.showcase={rig=self.theme,time=0,pools={
         {position={-3,3,3},radius=9,color=self.theme.accent,intensity=.65},
@@ -50,7 +55,6 @@ function update(self,dt)
     if self.hold then self.time=math.min(self.time,self.hold) end
     bridge.showcase.time=self.time
     -- Probes read the scene clock instead of guessing wall time (software rendering stretches it).
-    if self.probe_clock==nil then self.probe_clock=require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" end
     if self.probe_clock then
         local half=math.floor(self.time*2)
         if half~=self.last_half then self.last_half=half;print(string.format("SHOW_T %.1f",half/2)) end

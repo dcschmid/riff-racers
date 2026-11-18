@@ -1,0 +1,10 @@
+DEBUG:SCRIPT: SHOW_FINALE champion=leo_cruz player_place=4 player_champion=false
+DEBUG:SCRIPT: SHOW_RECAP stages=iron_chorus:leo_cruz:6TH:9|razorline_riot:rhythm_kaur:4TH:13|cathedral_of_ash:imani_reed:1ST:25|machine_reign:luca_moretti:4TH:13|frostfire_run:luca_moretti:11TH:2 season=1/1/62 trophy=open/METAL_CHAMPION_TROPHY/WIN_THE_TITLE_ON_WARM-UP_TO_EARN_IT
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_CEREMONY 480
+DEBUG:SCRIPT: CHAMP_NATIVE_CHAMPION leo_cruz
+DEBUG:SCRIPT: CHAMP_NATIVE_PASS {"attempts":1,"races":5,"points":62,"race_wins":1,"titles":0,"best_finish":4,"completed":1,"worlds_won":0,"podiums":1}
+DEBUG:SCRIPT: SHOW_FINALE champion=leo_cruz player_place=4 player_champion=false
+DEBUG:SCRIPT: SHOW_RECAP stages=iron_chorus:leo_cruz:6TH:9|razorline_riot:rhythm_kaur:4TH:13|cathedral_of_ash:imani_reed:1ST:25|machine_reign:luca_moretti:4TH:13|frostfire_run:luca_moretti:11TH:2 season=1/1/62 trophy=open/METAL_CHAMPION_TROPHY/WIN_THE_TITLE_ON_WARM-UP_TO_EARN_IT
+DEBUG:SCRIPT: SHELL_NODES CHAMPIONSHIP_CEREMONY 480
+DEBUG:SCRIPT: CHAMP_NATIVE_CHAMPION leo_cruz
+DEBUG:SCRIPT: CHAMP_NATIVE_PASS {"attempts":1,"completed":1,"titles":0,"best_finish":4,"podiums":1,"worlds_won":0,"points":62,"race_wins":1,"races":5}

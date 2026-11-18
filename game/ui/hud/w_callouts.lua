@@ -5,6 +5,7 @@
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local motion=require "game.ui.common.motion"
+local calm=require "game.ui.common.calm"
 local M={}
 local MAIN_Y=-66
 local FLANK=90
@@ -58,8 +59,9 @@ local function main(w,s,t,accent)
     ui.at(w.fl,-half,0);ui.at(w.fr,half,0)
     ui.size(w.fl,len,3);ui.size(w.fr,len,3)
     ui.tint(w.fl,c,s.alpha*.9);ui.tint(w.fr,c,s.alpha*.9)
+    local still=calm()      -- REDUCED STAGE FLASHES / MOTION: the flank ticks hold one height
     for i=1,TICKS do
-        local h=4+9*motion.pulse(t,1.3+i*.37,i*1.9)
+        local h=4+9*(still and .5 or motion.pulse(t,1.3+i*.37,i*1.9))
         local dx=len+5+(i-1)*6
         ui.at(w.lt[i],-half-dx,-1);ui.at(w.rt[i],half+dx,-1)
         ui.size(w.lt[i],3,h);ui.size(w.rt[i],3,h)

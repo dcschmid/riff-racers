@@ -3,6 +3,28 @@ local build=require "game.core.build_info"
 local snapshot=require "game.core.rewind.snapshot"
 local M={}
 function M.enabled() return build.dev_config("racing.rewind_probe","0")=="1" end
+-- Development fixture for the UI packages (never in normal play): racing.rewind_fixture="12:pass:2;24:close:3;36:shortcut" labels REAL recorded
+-- moments of a real race. At race time <t> seconds the production emitter (core/rewind/detect.lua emit: score, cooldown, recorder.event) is called for the
+-- human racer (kind, optional second racer). The snapshots, the ring buffer, the selection and the playback are the real ones; only the label of the
+-- moment is injected, so a one-lap race with the expert bot reaches the offer in about 100 s instead of a three-lap race in 285 s.
+-- It needs racing.menu_probe=1 (a QA profile), like every other fixture, and prints REWIND_FIXTURE lines.
+function M.bind(s)
+    local spec=build.dev_config("racing.rewind_fixture","")
+    if spec=="" or build.dev_config("racing.menu_probe","0")~="1" then return end
+    -- "none": a quiet race. The recorder is closed from the start, so the race ends with no highlight (the natural empty list, forced).
+    if spec=="none" then s.rewind.closed=true;return end
+    local list={}
+    for t,kind,other in spec:gmatch("([%d%.]+):([%a_]+):?(%d*)") do list[#list+1]={time=tonumber(t),kind=kind,other=tonumber(other)} end
+    s.rewind_fixture=list
+end
+function M.step(s)
+    local list=s.rewind_fixture
+    while list and list[1] and s.race.elapsed>=list[1].time do
+        local e=table.remove(list,1)
+        local taken=require("game.core.rewind.detect").emit(s,e.kind,1,e.other,0,nil)
+        print(string.format("REWIND_FIXTURE kind=%s at=%.2f other=%s accepted=%s",e.kind,s.race.elapsed,tostring(e.other),tostring(taken)))
+    end
+end
 local function evidence(s)
     local values={snapshot.capture(s),{}, {},{}, {},{}}
     for i,d in ipairs(s.race.drivers) do values[2][i]={d.laps,d.finish_time,d.position,d.passed} end
@@ -26,6 +48,11 @@ function M.start(p,s)
         print(string.format("REWIND_NATIVE clip=%d kind=%s score=%.1f samples=%d moment=%.3f",i,c.kind,c.score,#c.frames,c.time))
     end
     print(string.format("REWIND_NATIVE start track=%s laps=%d racers=%d clips=%d accounted_peak_KiB=%.2f",s.track.id,s.track.laps,#s.karts,#s.rewind.clips,s.rewind.peak/1024))
+end
+-- NEXT HIGHLIGHT (game/main/rewind.lua next): which clip the cursor left and where it went. Printed only while the QA evidence is on.
+function M.skipped(p,from)
+    if not p.before then return end
+    print(string.format("REWIND_NATIVE next from=%d to=%d done=%s",from,p.index,tostring(p.done==true)))
 end
 function M.frame(p,seconds)
     if not p.before then return end

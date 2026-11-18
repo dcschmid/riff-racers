@@ -11,6 +11,8 @@ local BARS,STEP,SIZE=36,16,150
 local function tone(tier) local c=icons.colors[tier];return c and {c[1],c[2],c[3],1} or view.accent end
 function M.build(self,m)
     local a,P=self.accent,{accent=self.accent,wave_accent=self.ui_theme.accent,tone=tone(m.trophy and m.trophy.tier)}
+    P.calm=require("game.ui.common.calm")()        -- either option: the waveform stops beating (it moves and lights)
+    P.flashes=require("game.ui.common.calm").flashes()      -- REDUCED STAGE FLASHES: the trophy shine holds a steady level
     -- Waveform behind the position: static at rest, rising on entry and reacting to each reward.
     P.bars={}
     for i=1,BARS do
@@ -57,7 +59,7 @@ function M.update(P,e,tl)
     local a,b=P.accent,burst(e,tl)
     for i,bar in ipairs(P.bars) do
         local rise=motion.seg(e,tl.position[1]+.012*i,tl.position[1]+.012*i+.3,motion.outcubic)
-        local wob=1+.55*b*(.5+.5*math.sin(e*17+i*1.37))
+        local wob=1+.55*b*(P.calm and .5 or .5+.5*math.sin(e*17+i*1.37))
         gui.set_size(bar.node,vmath.vector3(7,math.max(2,bar.base*rise*wob),0))
         L.alpha(bar.node,P.wave_accent,.1+.2*b*rise)
     end
@@ -75,10 +77,10 @@ function M.update(P,e,tl)
         gui.set_scale(P.tg,vmath.vector3(sc,sc,1));gui.set_color(P.tg,vmath.vector4(1,1,1,g))
         -- Glow and shine peak during the reveal and settle to a steady, low value.
         L.alpha(P.glow,P.tone,g*(.14+.36*env))
-        gui.set_color(P.shine,vmath.vector4(1,1,1,.35+.45*env*(.5+.5*math.sin(e*14))))
+        gui.set_color(P.shine,vmath.vector4(1,1,1,.35+.45*env*(P.flashes and .5 or .5+.5*math.sin(e*14))))
         L.alpha(P.label,P.tone,g)
     end
     local f=L.stage(e,tl.badges or tl.stats,motion.outcubic)
-    gui.set_position(P.bg,vmath.vector3((1-f)*-26,0,0));gui.set_color(P.bg,vmath.vector4(1,1,1,f))
+    gui.set_position(P.bg,vmath.vector3(motion.travel((1-f)*-26),0,0));gui.set_color(P.bg,vmath.vector4(1,1,1,f))
 end
 return M

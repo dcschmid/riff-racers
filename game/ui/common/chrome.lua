@@ -4,7 +4,7 @@
 -- pure function of view.time (see transition.lua), so a rebuilt view leaves nothing running.
 --   chrome.begin(self,o)   o: accent, kicker, title, subtitle, context, opacity/tint/motif or scrim={dim,ramp,tint}
 --   chrome.layer(self,name,{delay,dx,dy})  -> {node,x,y,a}; build into it with self.into=layer.node
---   chrome.finish(self,words,hook)         help bar + view.finish (call after every button exists)
+--   chrome.finish(self,words,hook,o)       help bar + view.finish (call after every button exists); o.error=false: no plain-text device warning
 --   chrome.update(self,dt)                 call from the screen's update; returns entrance k, leave progress
 local view=require "game.ui.common.view"
 local frame=require "game.ui.common.frame"
@@ -47,10 +47,10 @@ function M.begin(self,o)
     if o.context then self.context=controls.context(self,1236,590,o.context) end
     self.into=nil
 end
-function M.finish(self,words,hook)
+function M.finish(self,words,hook,o)
     local help=M.layer(self,"help")
     self.into=help.node
-    self.help=widgets.help(self,M.col,self.f.y0+30,words and #(words.keyboard or {}))
+    self.help=widgets.help(self,M.col,self.f.y0+frame.FOOTER,words and #(words.keyboard or {}),o)
     self.into=nil
     self.help.mode(words)
     self.help.set(view.input_kind(self))
@@ -65,7 +65,7 @@ function M.update(self,dt)
     local f=frame.get()
     if f.rev~=self.f.rev then
         self.f=f;view.layout_background(self,f);scrim.layout(self,f)
-        self.help.move(f.y0+30)
+        self.help.move(f.y0+frame.FOOTER)
         if self.on_layout then self.on_layout(self,f) end
     end
     local T,leave=self.time,transition.leave(self.time,self.carry.leave_at)

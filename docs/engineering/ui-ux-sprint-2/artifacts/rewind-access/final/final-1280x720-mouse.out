@@ -1,0 +1,23 @@
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT audit=null
+RESULT nodes=50
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+CHECK PASS  O-02 the offer holds five highlights, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  O-04 the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented [["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"]]
+CHECK PASS  O-05 in the order the edit plays them: it builds toward the strongest moment (scores never fall) [{"labels": ["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"], "scores": [70, 75, 80, 80, 90]}]
+CHECK PASS  O-06 the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one [{"total": 33.5, "estimate": 36.1}]
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  O-07 the layout audit finds no clipped, overlapping or edge-crossing text on the offer [{"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  O-08 focus starts on WATCH HIGHLIGHTS [1]
+CHECK PASS  MS-01 the pointer over SKIP focuses it (hover), without choosing [{"focus": 2}]
+CHECK PASS  MS-02 a click on the picture itself does nothing (it used to end the whole edit) [{"states": [], "nexts": []}]
+CHECK PASS  MS-03 a click on NEXT HIGHLIGHT shows the next one [[[1, 2, false]]]
+CHECK PASS  MS-04 the pointer over PAUSE focuses it [2]
+CHECK PASS  MS-05 a click on PAUSE opens the replay pause screen [["PAUSE"]]
+CHECK PASS  MS-06 RESUME there returns to the replay [["REWIND_PLAY"]]
+CHECK PASS  MS-07 a click on END HIGHLIGHTS ends the edit: the save question [{"state": "REWIND_SAVE"}]
+CHECK PASS  MS-08 the pointer over SAVE HIGHLIGHTS focuses it [2]
+CHECK PASS  MS-09 a click on SAVE HIGHLIGHTS saves exactly one set and leaves for the results [{"state": "RESULTS", "files": ["rewind-access-1834375-rewind-v1-1.json"], "trace": {"state": "RESULTS", "pending": "false", "clips": "0", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final 1280x720 mouse: 17 checks, 0 failed

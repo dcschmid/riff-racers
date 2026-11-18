@@ -7,6 +7,7 @@ local schema=require "game.core.preferences.schema"
 local bindings=require "game.core.preferences.bindings"
 local state=require "game.app.state"
 local T=require("game.ui.common.setup.tokens").neutral
+local core=require "game.ui.common.tokens"
 local M={}
 local HELP={keyboard={{"ARROWS","CHOOSE"},{"ENTER","CONFIRM"},{"ESC","CANCEL"}},
  gamepad={{"D-PAD / STICK","CHOOSE"},{"A","CONFIRM"},{"B","CANCEL"}},
@@ -20,14 +21,19 @@ end
 function M.close(self)
  self.carry.dialog=nil;state.settings_binding=nil;state.revision=state.revision+1
 end
+-- The same card as every other confirmation (common/dialog.lua): Core panel, accent edge, kicker, title, body, buttons; wider because the body wraps (package 17, C-05).
+local CARD={x=300,w=680,top=500,bottom=208}
 function M.build(self)
  local d=self.carry.dialog;if not d then return end
  self.into=nil;self.modal_veil=view.box(self,640,360,self.f.vw+4,self.f.vh+4,{.005,.008,.025,.85})
- skin.panel(self,300,367,680,306)
+ local cy=(CARD.top+CARD.bottom)/2
+ skin.panel(self,CARD.x,cy,CARD.w,CARD.top-CARD.bottom)
+ view.box(self,CARD.x+core.line.edge/2,cy,core.line.edge,CARD.top-CARD.bottom,core.action.primary)
  local c=copy.get(d.kind,d.options,state.settings_binding)
- skin.display(self,324,481,c.title,32,T.white,632)
- local lines=words.lines(c.body,20,632,self.measure)
- for i,line in ipairs(lines) do skin.text(self,324,435-(i-1)*24,line,20,T.pale) end
+ skin.text(self,CARD.x+24,CARD.top-28,c.kicker,18,core.action.primary)
+ skin.display(self,CARD.x+24,CARD.top-75,c.title,32,T.white,CARD.w-48)
+ local lines=words.lines(c.body,20,CARD.w-48,self.measure)
+ for i,line in ipairs(lines) do skin.text(self,CARD.x+24,CARD.top-123-(i-1)*24,line,20,T.pale) end
  self.modal_start=#self.buttons+1
  skin.button(self,c.capture and 488 or 324,260,304,c.no,"dialog_no",{h=56,size=22,primary=true})
  if not c.capture then skin.button(self,652,260,304,c.yes,"dialog_yes",{h=56,size=22,danger=c.danger}) end

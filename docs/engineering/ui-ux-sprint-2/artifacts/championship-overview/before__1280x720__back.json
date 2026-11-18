@@ -1,0 +1,259 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "back",
+ "main_actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "hub_before": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #3 33 PTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "next",
+    "label": "UP NEXT",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "IN SEQUENCE",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "none",
+   "texts": []
+  },
+  "has_card_field": false
+ },
+ "checks": [
+  {
+   "id": "K01",
+   "description": "STANDINGS opens the standings of the series",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_STANDINGS"
+   ]
+  },
+  {
+   "id": "K02",
+   "description": "Esc in the standings returns to the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "K03",
+   "description": "the hub is unchanged on the way (route, card, primary, secondary)",
+   "status": "PASS",
+   "detail": {
+    "first": {
+     "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #3 33 PTS",
+     "primary": "CONTINUE CHAMPIONSHIP",
+     "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+     "error": "",
+     "secondary": [
+      "STANDINGS",
+      "NEW CHAMPIONSHIP",
+      "BACK"
+     ],
+     "route": [
+      {
+       "name": "IRON CHORUS",
+       "state": "done",
+       "label": "2ND / +20 PTS",
+       "chip": ""
+      },
+      {
+       "name": "RAZORLINE RIOT",
+       "state": "done",
+       "label": "4TH / +13 PTS",
+       "chip": ""
+      },
+      {
+       "name": "CATHEDRAL CIRCUIT",
+       "state": "next",
+       "label": "UP NEXT",
+       "chip": ""
+      },
+      {
+       "name": "THUNDERFORGE",
+       "state": "later",
+       "label": "IN SEQUENCE",
+       "chip": ""
+      },
+      {
+       "name": "FROSTFIRE RUN",
+       "state": "later",
+       "label": "IN SEQUENCE",
+       "chip": ""
+      }
+     ],
+     "card": {
+      "kind": "none",
+      "texts": []
+     },
+     "has_card_field": false
+    },
+    "again": {
+     "meta": "5 RACES / 12 DRIVERS / 125 POINTS / SERIES #3 33 PTS",
+     "primary": "CONTINUE CHAMPIONSHIP",
+     "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+     "error": "",
+     "secondary": [
+      "STANDINGS",
+      "NEW CHAMPIONSHIP",
+      "BACK"
+     ],
+     "route": [
+      {
+       "name": "IRON CHORUS",
+       "state": "done",
+       "label": "2ND / +20 PTS",
+       "chip": ""
+      },
+      {
+       "name": "RAZORLINE RIOT",
+       "state": "done",
+       "label": "4TH / +13 PTS",
+       "chip": ""
+      },
+      {
+       "name": "CATHEDRAL CIRCUIT",
+       "state": "next",
+       "label": "UP NEXT",
+       "chip": ""
+      },
+      {
+       "name": "THUNDERFORGE",
+       "state": "later",
+       "label": "IN SEQUENCE",
+       "chip": ""
+      },
+      {
+       "name": "FROSTFIRE RUN",
+       "state": "later",
+       "label": "IN SEQUENCE",
+       "chip": ""
+      }
+     ],
+     "card": {
+      "kind": "none",
+      "texts": []
+     },
+     "has_card_field": false
+    }
+   }
+  },
+  {
+   "id": "K04",
+   "description": "the focus returns to the primary action",
+   "status": "PASS",
+   "detail": {
+    "focus": 1,
+    "commands": [
+     "champ_resume:metal",
+     "champ_table",
+     "champ_start",
+     "champ_back"
+    ]
+   }
+  },
+  {
+   "id": "K05",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "K06",
+   "description": "nothing on the way touched the saved profile",
+   "status": "PASS",
+   "detail": {
+    "before": "a5ac2222777bf77f035bf94d6074b154",
+    "after": "a5ac2222777bf77f035bf94d6074b154"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

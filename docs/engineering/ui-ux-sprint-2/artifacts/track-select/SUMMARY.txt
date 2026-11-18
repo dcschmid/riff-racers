@@ -1,0 +1,132 @@
+Prüfungen je Probe-Lauf (Quelle: die JSON-Dateien dieses Ordners; followup-* = Folgeauftrag D7)
+after-reduced__1280x720__levels.json                           PASS 25 FAIL 0 N/A 0
+after-reduced__1280x720__walk-mixed.json                       PASS 42 FAIL 0 N/A 0
+after__1280x720__commit-encore.json                            PASS  3 FAIL 0 N/A 0
+after__1280x720__commit-headliner.json                         PASS  3 FAIL 0 N/A 0
+after__1280x720__commit-legendary_set.json                     PASS  3 FAIL 0 N/A 0
+after__1280x720__commit-opening_act.json                       PASS  3 FAIL 0 N/A 0
+after__1280x720__commit-warm_up.json                           PASS  3 FAIL 0 N/A 0
+after__1280x720__levels.json                                   PASS 25 FAIL 0 N/A 0
+after__1280x720__mouse.json                                    PASS  8 FAIL 0 N/A 0
+after__1280x720__pad.json                                      PASS 10 FAIL 0 N/A 0
+after__1280x720__walk-fresh.json                               PASS 44 FAIL 0 N/A 0
+after__1280x720__walk-mixed.json                               PASS 42 FAIL 0 N/A 0
+after__1280x720__walk-perfect.json                             PASS 39 FAIL 0 N/A 0
+after__1280x800__levels.json                                   PASS 25 FAIL 0 N/A 0
+after__1280x800__mouse.json                                    PASS  8 FAIL 0 N/A 0
+after__1280x800__walk-mixed.json                               PASS 42 FAIL 0 N/A 0
+after__1920x1080__levels.json                                  PASS 25 FAIL 0 N/A 0
+after__1920x1080__mouse.json                                   PASS  8 FAIL 0 N/A 0
+after__1920x1080__walk-mixed.json                              PASS 42 FAIL 0 N/A 0
+before__1280x720__commit-encore.json                           PASS  3 FAIL 0 N/A 0
+before__1280x720__commit-headliner.json                        PASS  3 FAIL 0 N/A 0
+before__1280x720__commit-legendary_set.json                    PASS  3 FAIL 0 N/A 0
+before__1280x720__commit-opening_act.json                      PASS  3 FAIL 0 N/A 0
+before__1280x720__commit-warm_up.json                          PASS  3 FAIL 0 N/A 0
+before__1280x720__levels.json                                  PASS 19 FAIL 6 N/A 0
+before__1280x720__mouse.json                                   PASS  7 FAIL 1 N/A 0
+before__1280x720__pad.json                                     PASS  9 FAIL 1 N/A 0
+before__1280x720__walk-fresh.json                              PASS 30 FAIL 5 N/A 9
+before__1280x720__walk-mixed.json                              PASS 30 FAIL 5 N/A 7
+before__1280x720__walk-perfect.json                            PASS 29 FAIL 5 N/A 5
+followup-after-reduced__1280x720__walk-mixed.json              PASS 47 FAIL 0 N/A 0
+followup-after__1280x720__levels.json                          PASS 25 FAIL 0 N/A 0
+followup-after__1280x720__mouse-back.json                      PASS  3 FAIL 0 N/A 0
+followup-after__1280x720__mouse.json                           PASS  8 FAIL 0 N/A 0
+followup-after__1280x720__pad.json                             PASS 11 FAIL 0 N/A 0
+followup-after__1280x720__walk-fresh.json                      PASS 49 FAIL 0 N/A 0
+followup-after__1280x720__walk-mixed.json                      PASS 47 FAIL 0 N/A 0
+followup-after__1280x720__walk-perfect.json                    PASS 44 FAIL 0 N/A 0
+followup-after__1280x800__mouse-back.json                      PASS  3 FAIL 0 N/A 0
+followup-after__1280x800__mouse.json                           PASS  8 FAIL 0 N/A 0
+followup-after__1280x800__walk-mixed.json                      PASS 47 FAIL 0 N/A 0
+followup-after__1920x1080__mouse-back.json                     PASS  3 FAIL 0 N/A 0
+followup-after__1920x1080__mouse.json                          PASS  8 FAIL 0 N/A 0
+followup-after__1920x1080__walk-mixed.json                     PASS 47 FAIL 0 N/A 0
+followup-before__1280x720__mouse-back.json                     PASS  1 FAIL 2 N/A 0
+
+Layout-Audit (layout_probe.py, build/evidence/layout/pkg06-*; before/after = D1-D6, followup-before/-after = D7)
+before           1280x720  difficulty     items=29 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.70
+before           1280x720  track_select   items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=5.77
+before           1280x720  tracks-1       items=32 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.77
+before           1280x720  tracks-2       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x720  tracks-3       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x720  tracks-4       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x720  tracks-5       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x800  difficulty     items=29 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.70
+before           1280x800  track_select   items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=5.77
+before           1280x800  tracks-1       items=32 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.77
+before           1280x800  tracks-2       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x800  tracks-3       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x800  tracks-4       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1280x800  tracks-5       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1920x1080 difficulty     items=29 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.85
+before           1920x1080 track_select   items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=5.77
+before           1920x1080 tracks-1       items=32 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.83
+before           1920x1080 tracks-2       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1920x1080 tracks-3       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1920x1080 tracks-4       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+before           1920x1080 tracks-5       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x720  difficulty     items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.37
+after            1280x720  track_select   items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+after            1280x720  tracks-1       items=32 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.77
+after            1280x720  tracks-2       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x720  tracks-3       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x720  tracks-4       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x720  tracks-5       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x800  difficulty     items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.37
+after            1280x800  track_select   items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+after            1280x800  tracks-1       items=32 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.77
+after            1280x800  tracks-2       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x800  tracks-3       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x800  tracks-4       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1280x800  tracks-5       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1920x1080 difficulty     items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.75
+after            1920x1080 track_select   items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+after            1920x1080 tracks-1       items=32 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.83
+after            1920x1080 tracks-2       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1920x1080 tracks-3       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1920x1080 tracks-4       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+after            1920x1080 tracks-5       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x720  difficulty     items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.37
+followup-before  1280x720  track_select   items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+followup-before  1280x720  tracks-1       items=32 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.77
+followup-before  1280x720  tracks-2       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x720  tracks-3       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x720  tracks-4       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x720  tracks-5       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x800  difficulty     items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.37
+followup-before  1280x800  track_select   items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+followup-before  1280x800  tracks-1       items=32 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.77
+followup-before  1280x800  tracks-2       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x800  tracks-3       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x800  tracks-4       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1280x800  tracks-5       items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1920x1080 difficulty     items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.75
+followup-before  1920x1080 track_select   items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+followup-before  1920x1080 tracks-1       items=32 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.83
+followup-before  1920x1080 tracks-2       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1920x1080 tracks-3       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1920x1080 tracks-4       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-before  1920x1080 tracks-5       items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x720  difficulty     items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.37
+followup-after   1280x720  track_select   items=39 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+followup-after   1280x720  tracks-1       items=39 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.73
+followup-after   1280x720  tracks-2       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x720  tracks-3       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x720  tracks-4       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x720  tracks-5       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x800  difficulty     items=34 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.37
+followup-after   1280x800  track_select   items=39 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+followup-after   1280x800  tracks-1       items=39 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.73
+followup-after   1280x800  tracks-2       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x800  tracks-3       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x800  tracks-4       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1280x800  tracks-5       items=41 min_cap=13.01 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1920x1080 difficulty     items=34 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.75
+followup-after   1920x1080 track_select   items=39 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=8.74
+followup-after   1920x1080 tracks-1       items=39 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.81
+followup-after   1920x1080 tracks-2       items=41 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1920x1080 tracks-3       items=41 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1920x1080 tracks-4       items=41 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68
+followup-after   1920x1080 tracks-5       items=41 min_cap=19.52 clipped=0 edge=0 small=0 overlaps=0 spill=0 contrast_min=4.68

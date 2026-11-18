@@ -1,0 +1,370 @@
+{
+ "runs": {
+  "1280x800/sdf": {
+   "log": "build/vector-font-ab/sdf/run_hud_1280x800_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1280x800__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "sdf"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x800/vec": {
+   "log": "build/vector-font-ab/vec/run_hud_1280x800_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1280x800__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "vec"
+     }
+    ],
+    "API": [
+     {
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x800/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_hud_1280x800_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1280x800__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "vecfx"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x800/diff_sdf_vec": {
+   "ink_px": 130852,
+   "mean_abs_diff_on_ink": 0.2732,
+   "frac_ink_px_differing_over_16_255": 0.647,
+   "max_abs_diff": 0.729
+  },
+  "1280x800/diff_sdf_vecfx": {
+   "ink_px": 132159,
+   "mean_abs_diff_on_ink": 0.0221,
+   "frac_ink_px_differing_over_16_255": 0.1133,
+   "max_abs_diff": 0.584
+  },
+  "1280x800/diff_vec_vecfx": {
+   "ink_px": 130162,
+   "mean_abs_diff_on_ink": 0.2767,
+   "frac_ink_px_differing_over_16_255": 0.603,
+   "max_abs_diff": 0.729
+  },
+  "1280x800/stray_pixels": {
+   "sdf": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vec": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vecfx": {
+    "stray_pixels": 189,
+    "max_deviation_of_255": 15.4
+   }
+  },
+  "1280x720/sdf": {
+   "log": "build/vector-font-ab/sdf/run_hud_1280x720_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1280x720__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "sdf",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_font": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x720/vec": {
+   "log": "build/vector-font-ab/vec/run_hud_1280x720_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1280x720__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "vec",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x720/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_hud_1280x720_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1280x720__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "vecfx",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1280x720/diff_sdf_vec": {
+   "ink_px": 130852,
+   "mean_abs_diff_on_ink": 0.2732,
+   "frac_ink_px_differing_over_16_255": 0.647,
+   "max_abs_diff": 0.729
+  },
+  "1280x720/diff_sdf_vecfx": {
+   "ink_px": 132159,
+   "mean_abs_diff_on_ink": 0.0221,
+   "frac_ink_px_differing_over_16_255": 0.1133,
+   "max_abs_diff": 0.584
+  },
+  "1280x720/diff_vec_vecfx": {
+   "ink_px": 130162,
+   "mean_abs_diff_on_ink": 0.2767,
+   "frac_ink_px_differing_over_16_255": 0.603,
+   "max_abs_diff": 0.729
+  },
+  "1280x720/stray_pixels": {
+   "sdf": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vec": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vecfx": {
+    "stray_pixels": 189,
+    "max_deviation_of_255": 15.4
+   }
+  },
+  "1920x1080/sdf": {
+   "log": "build/vector-font-ab/sdf/run_hud_1920x1080_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1920x1080__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "sdf",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1920x1080/vec": {
+   "log": "build/vector-font-ab/vec/run_hud_1920x1080_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1920x1080__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "vec",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1920x1080/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_hud_1920x1080_vulkan.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud__1920x1080__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "vecfx"
+     }
+    ],
+    "API": [
+     {
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "1920x1080/diff_sdf_vec": {
+   "ink_px": 289990,
+   "mean_abs_diff_on_ink": 0.2785,
+   "frac_ink_px_differing_over_16_255": 0.6194,
+   "max_abs_diff": 0.8
+  },
+  "1920x1080/diff_sdf_vecfx": {
+   "ink_px": 289938,
+   "mean_abs_diff_on_ink": 0.0141,
+   "frac_ink_px_differing_over_16_255": 0.0689,
+   "max_abs_diff": 0.8
+  },
+  "1920x1080/diff_vec_vecfx": {
+   "ink_px": 287577,
+   "mean_abs_diff_on_ink": 0.2799,
+   "frac_ink_px_differing_over_16_255": 0.592,
+   "max_abs_diff": 0.729
+  },
+  "1920x1080/stray_pixels": {
+   "sdf": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vec": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vecfx": {
+    "stray_pixels": 612,
+    "max_deviation_of_255": 17.4
+   }
+  }
+ }
+}

@@ -6,7 +6,7 @@ local podium=require "game.ui.presentation.podium"
 local bridge=require "game.core.session"
 local reactions_podium=require "game.core.reactions.podium"
 local M={}
-local ENTER={[3]=.9,[2]=1.5,[1]=2.2}      -- the winner is revealed last
+local ENTER=podium.RACE_ENTER      -- the winner is revealed last
 local function dev(key) return require("game.core.build_info").dev_config(key,"") end
 -- Spawn the stage and the real occupants. A driver without an own approved model leaves the slot to the GUI standee.
 function M.build(self,data)
@@ -62,18 +62,32 @@ function M.update(self,dt)
             if final and i==1 then
                 self.raised=true;actors.raise(a,self.theme.trophy);print("SHOW_TROPHY_ATTACH "..a.id.." hand.R")
             elseif p.override then actors.perform(a,p.override,p.override)
-            else actors.perform(a,podium.clips(kind)) end
+            else
+                -- A skipped (or repeated) show holds the final performance at once: the winner does not cheer through its entry clip a second time.
+                local intro,hold=podium.clips(kind)
+                actors.perform(a,skipped and hold or intro,hold)
+            end
+            if self.probe_clock then print(string.format("SHOW_PERFORM place=%d id=%s skipped=%s t=%.2f",i,a.id,tostring(skipped==true),self.time)) end
         end
     end
-    -- Reactions to the winner. Skipping the ceremony skips them too: every actor then simply holds its final performance.
+    -- Reactions to the winner. Skipping the ceremony skips them too: every actor then simply holds its final performance. Esc / B on the finish after the reveal
+    -- (state.podium_hush, finish.lua) ends the gestures that are still to come and settles the one that is playing, the same way.
+    local quiet=skipped or require("game.app.state").podium_hush
+    if not quiet then p.settled=nil end
+    if quiet and not p.settled then
+        p.settled=true
+        local settled=0
+        for _,a in pairs(p.actors) do if actors.settle(a) then settled=settled+1 end end
+        if self.probe_clock and (settled>0 or require("game.app.state").podium_hush) then print(string.format("SHOW_HUSH settled=%d next_beat=%d of %d",settled,p.next_beat,#(p.beats or {}))) end
+    end
     local beats=p.beats
-    if beats and not skipped and not p.override then
+    if beats and not quiet and not p.override then
         while p.next_beat<=#beats and self.time>=beats[p.next_beat].at do
             local b=beats[p.next_beat];p.next_beat=p.next_beat+1
             local a=p.actors[b.place]
             if a and p.started[b.place] and not a.hidden then
                 local ok=actors.react(a,b.clip,b.rate,b.after,b.event=="podium_follow" and .25 or .35)
-                print(string.format("SHOW_REACTION %d %s %s -> %s (%s) rate=%.2f at=%.2f t=%.2f played=%s",b.place,b.driver,b.event,b.reaction,b.clip,b.rate,b.at,self.time,tostring(ok)))
+                print(string.format("SHOW_REACTION %d %s %s -> %s (%s) rate=%.2f at=%.2f t=%.2f played=%s partner=%s",b.place,b.driver,b.event,b.reaction,b.clip,b.rate,b.at,self.time,tostring(ok),tostring(b.partner)))
             end
         end
     end
@@ -86,14 +100,21 @@ function M.update(self,dt)
             local s=podium.OUTSIDE
             go.set_rotation(vmath.quat_rotation_y(-s.turn*1.6)*vmath.quat_rotation_x(.12),o.root)
             actors.perform(o,intro,hold,.5)
-        else actors.perform(o,intro,hold) end
+        else actors.perform(o,skipped and hold or intro,hold) end
     end
 end
 function M.camera(self,reduced)
     local p=self.podium;if not p then return end
+    if self.probe_clock and p.data.call and not p.flash_logged and podium.flash(p.data.call,require("game.app.state").ceremony_skip and 99 or self.time,reduced)>0 then
+        p.flash_logged=true;print(string.format("SHOW_FLASH place=%d kind=%s t=%.2f",p.data.call.place,p.data.call.kind,self.time))
+    end
+    if self.probe_clock and p.data.kind=="final" and not p.glint_logged and podium.glint(require("game.app.state").ceremony_skip and 99 or self.time,reduced)>0 then
+        p.glint_logged=true;print(string.format("SHOW_GLINT t=%.2f",self.time))
+    end
     local pos,target,fov=podium.camera(p.data.kind,require("game.app.state").ceremony_skip and 99 or self.time,reduced)
     camera.set(pos,target,fov)
     -- Light pools follow the show: gold on the winner, world colours left/right, a violet back wash.
-    bridge.showcase.pools=podium.pools(self.theme,p.data.kind,self.time)
+    local skipped=require("game.app.state").ceremony_skip
+    bridge.showcase.pools=podium.pools(self.theme,p.data.kind,skipped and 99 or self.time,p.data.call,reduced)
 end
 return M

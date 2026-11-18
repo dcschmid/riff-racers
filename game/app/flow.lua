@@ -18,6 +18,7 @@ function M.enter(self,name)
     -- Every other destination (main menu, track select, results, the race itself) ends the stack and its state.
     local keep=pause_flow.keeps(state.pause_ui,name)
     if state.current~=name then
+        state.entered_at=devices.clock()
         local service=require "game.core.audio.service"
         service.play_ui("screen_transition",{gain=.4})
         local menus={TITLE=true,MAIN_MENU=true,TRACK_SELECT=true,DIFFICULTY=true,SETTINGS=true,CREDITS=true,COOP_LOBBY=true,COOP_SELECT=true,ASSISTS=true,CHAMPIONSHIP_SETUP=true,CHAMPIONSHIP_STANDINGS=true,CHAMPIONSHIP_CEREMONY=true,CAREER=true}
@@ -57,7 +58,7 @@ function M.showcase(self,name)
 end
 -- Swap the finished race proxy for the 3D podium (championship races have no in-place retry, so the race is not needed any more).
 function M.podium(self,data)
-    state.podium=data;state.scene_ready=false;state.ceremony_skip=false
+    state.podium=data;state.scene_ready=false;state.ceremony_skip=false;state.podium_hush=false
     if loader.request(self.loader,{proxy="#presentation",camera="presentation:/camera#camera",kind="presentation"})=="ready" then state.scene_ready=true end
 end
 function M.selected()
@@ -165,6 +166,10 @@ function M.command(self,command)
     elseif command=="skip_reveal" then
         if current~="RACE_INTRO" then return end
         msg.post(self.race_url,"shell_control",{command="start"})
+    elseif command=="grid_start" then
+        -- the grid waits for the person (pit/choice.lua hold_seconds): Enter / A / Start or a click on START RACE ends the wait
+        if current~="RACE" then return end
+        msg.post(self.race_url,"shell_control",{command="release_grid"})
     elseif command=="resume" then
           M.resume(self)
     elseif command=="retry" then
@@ -177,6 +182,7 @@ function M.command(self,command)
             if not track then return end
             require("game.app.results_nav").point_at(track);state.mode="solo";M.launch(self,false);return
         end
+        require("game.app.race_options").remember_tyres(require("game.core.session").current)      -- the grid pick survives a retry of the same race
         require("game.app.race_options").refresh(true);state.result=nil
           if self.loader.loaded then msg.post(self.loader.loaded.proxy,"set_time_step",{factor=1,mode=0}) end
           require("game.core.audio.session").pause(false)

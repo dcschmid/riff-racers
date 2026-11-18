@@ -1,0 +1,115 @@
+{
+ "non_ascii_in_game_sources": {
+  "U+00D7 ×": [
+   "game/ui/difficulty/model.lua",
+   "game/ui/results/pages.lua",
+   "game/ui/track_select/world.lua"
+  ],
+  "U+2014 —": [
+   "game/content/audio/music.json",
+   "game/content/audio/music.lua",
+   "game/content/driver_bios.lua",
+   "... 12 files"
+  ],
+  "U+2022 •": [
+   "game/ui/results/model.lua",
+   "game/ui/results/pages.lua"
+  ]
+ },
+ "roles": {
+  "label": {
+   "baked_characters": 107,
+   "ttf_glyphs": 2164,
+   "ascii_32_126_in_ttf": true,
+   "used_not_baked": [],
+   "used_not_in_ttf": [],
+   "specials_in_ttf": {
+    "●": true,
+    "○": true,
+    "×": true,
+    "Ł": true,
+    "—": true,
+    "•": true,
+    "–": true,
+    "“": true,
+    "”": true,
+    "§": true,
+    "©": true,
+    "™": true
+   },
+   "latin_stress_in_ttf": {
+    "Ł": true,
+    "Ż": true,
+    "ó": true,
+    "ł": true,
+    "ć": true,
+    "Ñ": true,
+    "ú": true,
+    "Å": true,
+    "ü": true,
+    "ß": true
+   },
+   "latin_stress_baked": {
+    "Ł": true,
+    "Ż": false,
+    "ó": false,
+    "ł": false,
+    "ć": false,
+    "Ñ": false,
+    "ú": false,
+    "Å": false,
+    "ü": false,
+    "ß": false
+   }
+  },
+  "display": {
+   "baked_characters": 101,
+   "ttf_glyphs": 2164,
+   "ascii_32_126_in_ttf": true,
+   "used_not_baked": [],
+   "used_not_in_ttf": [],
+   "specials_in_ttf": {
+    "●": true,
+    "○": true,
+    "×": true,
+    "Ł": true,
+    "—": true,
+    "•": true,
+    "–": true,
+    "“": true,
+    "”": true,
+    "§": true,
+    "©": true,
+    "™": true
+   },
+   "latin_stress_in_ttf": {
+    "Ł": true,
+    "Ż": true,
+    "ó": true,
+    "ł": true,
+    "ć": true,
+    "Ñ": true,
+    "ú": true,
+    "Å": true,
+    "ü": true,
+    "ß": true
+   },
+   "latin_stress_baked": {
+    "Ł": true,
+    "Ż": false,
+    "ó": false,
+    "ł": false,
+    "ć": false,
+    "Ñ": false,
+    "ú": false,
+    "Å": false,
+    "ü": false,
+    "ß": false
+   }
+  }
+ },
+ "pilot_font_characters": " 0123456789STNDRH",
+ "pilot_covers_place_strings": true,
+ "driver_and_track_names_ascii_only": true,
+ "longest_name": "Cathedral Circuit"
+}

@@ -94,16 +94,23 @@ def boot(label,profile,extra=()):
 def lobby():
     fixture.main_focus(run,'coop_lobby',tap);tap('Return');run.wait('SHELL_STATE COOP_LOBBY')
 def select(tour=False):
-    run.wait('SHELL_STATE COOP_SELECT')
+    run.wait('SHELL_STATE COOP_SELECT');time.sleep(.6)      # package 02: a Confirm <0.4 s after the CONTINUE that opened this screen is a double tap
     if tour:tap('Down')
     tap('Return')
     if not tour:
-        run.wait('SHELL_STATE TRACK_SELECT');tap('Return');tap('Return')
+        run.wait('SHELL_STATE TRACK_SELECT');time.sleep(.6);tap('Return');tap('Return')      # package 02: a Confirm <0.4 s after the previous one on a fresh screen is a double tap
     run.wait('SHELL_STATE DIFFICULTY')
     tap('Down')
     tap('Return');run.wait('SHELL_STATE RACE_INTRO');tap('Return');run.wait('SHELL_STATE RACE');run.wait('SHELL_RACE_PHASE racing',30)
 def finish():
     key('F8');run.wait('COOP_FIXTURE_ALL_FINISHED');run.wait('SHELL_RESULTS_FINAL',30)
+    # After the finish the Riff Rewind offer comes before the results: Esc is its SKIP (same as menu_finish_probe.py).
+    deadline=time.monotonic()+30
+    while time.monotonic()<deadline:
+        text=run.log.read_text();cut=text.rfind('COOP_FIXTURE_ALL_FINISHED')
+        if text.find('SHELL_RESULT_PAGE standings',cut)>=0:break
+        if text.find('SHELL_STATE REWIND_OFFER',cut)>=0:time.sleep(.6);tap('Escape');break
+        time.sleep(.1)
     run.wait('SHELL_RESULT_PAGE standings')
     fixture.shot('coop-standings')
     fixture.continue_result('performance');fixture.shot('coop-performance')
@@ -176,9 +183,10 @@ try:
     b.event(3,5,0);a.event(3,0,-16384);t=trace();b.event(3,5,-32768);a.event(3,0,0)
     assert .2<float(t['throttle1'])<.8 and float(t['throttle2'])==0 and .2<float(t['steer2'])<.8,t
     button(a,315,'pad_start');run.wait('SHELL_STATE PAUSE');button(a,315,'pad_start');run.wait('SHELL_STATE RACE')
-    finish();tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE MAIN_MENU')
-    # Solo after co-op uses one assigned controller and the direct Track entry.
-    button(b);run.wait('SHELL_STATE TRACK_SELECT');button(b);run.wait('SHELL_STATE DIFFICULTY')
+    finish();tap('Down');tap('Down');tap('Return');run.wait('SHELL_STATE MAIN_MENU');time.sleep(.6)      # package 02: a Confirm <0.4 s after the one that entered the menu is a double tap
+    # Solo after co-op uses one assigned controller and the direct Track entry. The menu focuses CO-OP again (the row left from), so QUICK RACE is focused first.
+    fixture.main_focus(run,'play',tap)
+    button(b);run.wait('SHELL_STATE TRACK_SELECT');time.sleep(.6);button(b);run.wait('SHELL_STATE DIFFICULTY')
     tap('Down')
     solo_start=run.log.stat().st_size
     button(b);run.wait('SHELL_STATE RACE_INTRO');button(b);run.wait('SHELL_RACE_PHASE racing',30)

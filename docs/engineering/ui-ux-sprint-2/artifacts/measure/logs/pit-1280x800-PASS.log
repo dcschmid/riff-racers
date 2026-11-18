@@ -1,0 +1,20 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 33% Working
+ 33% Reading classes
+2026-11-13 09:38:54 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-13 09:38:57 INFO    Engine build took 1,623000 s 
+ 95% Building engine
+ 95% Building
+2026-11-13 09:39:00 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-13 09:39:00 INFO    Build tasks 
+2026-11-13 09:39:01 INFO    Build tasks took 0,446000 s 
+100% Building
+PIT SHOTS 1280x800 ok: request=True entry=True released=True states=9/9 shots=7 lanes driven=2

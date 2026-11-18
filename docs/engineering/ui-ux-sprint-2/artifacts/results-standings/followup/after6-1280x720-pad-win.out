@@ -1,0 +1,4 @@
+CHECK PASS  P-01 A during the reveal only skips it [[]]
+CHECK PASS  P-02 B on the plain screen changes nothing [[]]
+CHECK PASS  P-03 A on NEXT RACE loads exactly one race [{"loads": 1}]
+RESULTS STANDINGS after6 1280x720 pad-win: 3 checks, 0 failed

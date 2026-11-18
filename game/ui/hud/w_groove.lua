@@ -4,6 +4,8 @@
 -- Local coordinates: origin at the bottom-left safe corner, y positive upward.
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
+local motion=require "game.ui.common.motion"
+local calm=require "game.ui.common.calm"
 local M={}
 local SEG_W,GAP=24,4
 local PITCH=SEG_W+GAP
@@ -38,17 +40,19 @@ end
 function M.apply(w,v,t)
     local gr,dr,last=v.groove,v.drift,w.last
     local base=gr.state=="amplify" and tokens.amplify or gr.state=="ready" and tokens.ready or tokens.warm
-    ui.fade(w.meter,1,gr.use_k>0 and 3*gr.use_k*math.sin(t*90) or 0,0)   -- a short shake when Amplify fires
+    local still=calm.flashes()      -- REDUCED STAGE FLASHES: no shimmer, no pulse: the state shows as the word and its colour
+    local either=calm()             -- the beat ripple moves the segments and lights their halos: either option stills it
+    ui.fade(w.meter,1,gr.use_k>0 and motion.travel(3)*gr.use_k*math.sin(t*90) or 0,0)   -- a short shake when Amplify fires
     local amp=AMP[gr.state]
     for i,seg in ipairs(w.segs) do
         local f=math.min(1,math.max(0,gr.fill*10-(i-1)))
         local c=tokens.dim
         if f>=1 then c=base elseif f>0 then c=ui.mix(tmp,tokens.dim,base,f) end
         if f>0 and gr.gain_k>0 then c=ui.mix(tmp2,c,white,gr.gain_k*.55) end   -- gain flash
-        if f>0 and gr.full then c=ui.mix(tmp2,c,white,.18*(.5+.5*math.sin(t*6))) end
+        if f>0 and gr.full then c=ui.mix(tmp2,c,white,.18*(still and .5 or .5+.5*math.sin(t*6))) end
         ui.tint(seg,c)
         local bounce=0
-        if f>0 and gr.beat then bounce=(1-(gr.beat+(i-1)*.05)%1)^3*amp end   -- ripple travelling along the meter
+        if f>0 and gr.beat and not either then bounce=(1-(gr.beat+(i-1)*.05)%1)^3*amp end   -- ripple travelling along the meter, on the music's beat; calm: none
         local h=seg_h(i)*(1+bounce)
         ui.size(seg,SEG_W,h)
         -- a lit segment glows in its own colour, a little brighter on the beat
@@ -71,7 +75,7 @@ function M.apply(w,v,t)
     ui.show(w.bar_bg,frac>0);ui.show(w.bar,frac>0)
     if frac>0 then ui.size(w.bar,WIDTH*frac,3);ui.tint(w.bar,color);ui.tint(w.bar_bg,tokens.dim) end
     if last.label~=gr.label then last.label=gr.label;ui.put(w.state,gr.label) end
-    ui.tint(w.state,base,gr.state=="ready" and (.75+.25*math.sin(t*12.5)) or 1)   -- ready pulses at 2 Hz
+    ui.tint(w.state,base,gr.state=="ready" and (still and 1 or .75+.25*math.sin(t*12.5)) or 1)   -- ready pulses at 2 Hz
     ui.scale(w.label,(18/22)*gr.pulse)
     ui.tint(w.riff_word,ui.mix(tmp,tokens.white,v.accent,.55))
     ui.extrude(w.riff,v.accent)

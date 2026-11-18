@@ -1,0 +1,97 @@
+[
+  {
+    "case": "I6-skip-spam-confirm",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "inputs": 8
+    }
+  },
+  {
+    "case": "I6b-skip-spam-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "countdown": 1,
+      "racing": 0,
+      "pause": 3,
+      "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE",
+      "inputs": 8
+    }
+  },
+  {
+    "case": "I8-held-throttle",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "samples_held": 2,
+      "max_throttle_held": 0.0,
+      "max_speed_held": 0.0,
+      "max_speed_after_press": 25.0,
+      "max_throttle_after_press": 1.0
+    }
+  },
+  {
+    "case": "I9-skip-click",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "clicked": true,
+      "to_countdown": null
+    }
+  },
+  {
+    "case": "C1-pause-in-countdown-back",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "after_countdown_start": 0.5,
+      "countdown": 1,
+      "racing": 1,
+      "pause": 1,
+      "states": "RACE>PAUSE>RACE",
+      "resume_s": 0.23,
+      "active_countdown": 2.92
+    }
+  },
+  {
+    "case": "C5-pause-around-go",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 6,
+      "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE",
+      "end": "RACE",
+      "live": true,
+      "toggles": 6
+    }
+  },
+  {
+    "case": "P2c-pause-click-resume",
+    "device": "keyboard",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "clicked": true,
+      "resume_s": 0.47,
+      "states": "PAUSE>RACE"
+    }
+  }
+]

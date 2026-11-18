@@ -9,7 +9,17 @@ local hud=require "game.ui.title.hud"
 local M={white={.96,.97,1},muted={.64,.70,.83},cyan={.15,.88,1},gold={1,.79,.39},ink={.018,.024,.061}}
 M.text=skin.text;M.display=skin.display
 function M.art(self,x,y,w,h,id,alpha)
-    local driver=id:match("^(.-)_head$") or id
+    local head=id:match("^(.-)_head$")
+    local driver=head or id
+    if head and not require("game.content.racers").drivers[head] then
+        -- A driver who is saved in a series but no longer in the game (a roster change): there is no portrait to play (play_flipbook would raise
+        -- "Animation ... invalid"), so the neutral tile with a dash stands in. It claims nothing about the driver (unlike "3D PENDING").
+        local n=view.box(self,x,y,w,h,{.06,.09,.16,alpha or 1})
+        surface.apply(n,"panel");gui.set_color(n,vmath.vector4(1,1,1,alpha or 1))
+        local label=M.text(self,x,y,"—",w>=70 and 24 or 18,M.muted)
+        gui.set_pivot(label,gui.PIVOT_CENTER)
+        return n
+    end
     if require("game.content.racers").drivers[driver] and not require("game.ui.presentation.catalog")[driver] then
         if require("game.ui.presentation.concept")[driver] then
             local n=view.box(self,x,y,w,h,{1,1,1,alpha or 1});gui.set_texture(n,"concept_art");gui.play_flipbook(n,id);return n

@@ -26,9 +26,31 @@ function M.enter(self)
     self.stage_mod.build(self,m)
     self.cardg=setup.layer(self,T.motion.stagger,32);self.into=self.cardg
     self.stage_mod.build_card(self,m)
-    if stage=="track" then view.button(self,900,620,290,"SAVED HIGHLIGHTS","rewind_library",{h=40,size=20}) end
+    if stage=="track" then
+        view.button(self,900,620,290,"SAVED HIGHLIGHTS","rewind_library",{h=40,size=20})
+        -- BACK for the pointer (UI sprint 2, package 06 follow-up): before, the way out with the mouse was CHANGE WORLD and then BACK; Esc / B are unchanged
+        local b=require("game.ui.track_select.layout").back
+        view.button(self,b.x,b.y,b.w,"BACK",model.back_command(state),{h=b.h,size=20})
+    end
     setup.finish(self)
     if stage=="track" then audio.on_track_highlighted(m.row.track) else audio.on_world_highlighted(m.world) end
+    if self.rail and require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        local tiles={}
+        for i,tile in ipairs(self.rail.tiles or {}) do tiles[i]=tile.id..":"..tostring(gui.get_flipbook(tile.image)):gsub("[^%w_%-:%[%]]","")..":"..(tile.locked and "locked" or "open") end
+        local names={}
+        for i,tile in ipairs(self.rail.tiles or {}) do
+            local lines={}
+            for k,node in ipairs(tile.names or {}) do lines[k]=gui.get_text(node):gsub(" ","_") end
+            names[i]=table.concat(lines,"~")
+        end
+        print(string.format("SHELL_TRACK_RAIL stage=%s selected=%s tiles=%s names=%s",stage,tostring(self.rail.selected),table.concat(tiles,"|"),table.concat(names,"|")))
+    end
+    if stage=="track" and require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
+        local row=m.row
+        print(string.format("SHELL_TRACK id=%s name=%s index=%d count=%d status=%s best=%s trophy=%s laps=%s texture=%s focus=%d hint=%s buttons=%s",row.track.id,row.track.name:gsub(" ","_"),
+            m.index,#m.tracks,row.status,tostring(row.best),tostring(row.trophy),gui.get_text(self.laps_line):gsub(" ","_"),row.track.texture,self.focus,row.detail:gsub(" ","_"),
+            table.concat((function() local t={} for i,b in ipairs(self.buttons) do t[i]=tostring(b.command)..":"..b.text:gsub(" ","_") end return t end)(),"|")))
+    end
 end
 local function complete(self,command)
     if command=="select_world" or command=="change_world" then
@@ -45,7 +67,7 @@ function M.update(self,dt)
     if c.shake_at then
         local e=self.time-c.shake_at
         local pos=gui.get_position(self.ui)
-        pos.x=pos.x+math.sin(e*60)*5*(1-motion.seg(e,0,.3));gui.set_position(self.ui,pos)
+        pos.x=pos.x+require("game.ui.common.transition").shake(e,5,.3);gui.set_position(self.ui,pos)
         if e>=.3 then c.shake_at=nil end
     end
     if command then complete(self,command) end
@@ -80,6 +102,7 @@ function M.action(self,name,action)
         setup.swap(self,delta);state.revision=state.revision+1
     elseif view.move(self,name) then return
     elseif name=="confirm" then
+        if view.carried(action) then return end      -- the second half of a double tap that brought the player here (QUICK RACE, YES in Pause)
         local command,why=view.target(self,action)
         if why=="disabled" then
             audio.play("disabled");c.shake_at=self.time

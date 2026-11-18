@@ -1,0 +1,4 @@
+CHECK PASS  B-01 Esc during the reveal starts nothing and leaves the screen [[]]
+CHECK PASS  B-02 Esc with the tables open closes them only [[]]
+CHECK PASS  B-03 Esc on the plain screen does nothing [[]]
+RESULTS STANDINGS after6 1280x720 back-keys: 3 checks, 0 failed

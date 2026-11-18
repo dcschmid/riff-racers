@@ -1,0 +1,108 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "finale",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "ceremony_back_presses": 2,
+ "checks": [
+  {
+   "id": "F00",
+   "description": "the finished series offers THE FINALE first",
+   "status": "PASS",
+   "detail": {
+    "primary": "WATCH THE FINALE",
+    "focused": "champ_ceremony"
+   }
+  },
+  {
+   "id": "F01",
+   "description": "Enter on the focused primary action opens the ceremony",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_CEREMONY"
+   ]
+  },
+  {
+   "id": "F02",
+   "description": "leaving the ceremony returns to the hub, where the finale is now behind the new series",
+   "status": "PASS",
+   "detail": {
+    "primary": "START NEW CHAMPIONSHIP",
+    "secondary": [
+     "WATCH THE FINALE",
+     "FINAL STANDINGS",
+     "BACK"
+    ]
+   }
+  },
+  {
+   "id": "F03",
+   "description": "the finished series is still shown (route and card unchanged)",
+   "status": "PASS",
+   "detail": {
+    "first": {
+     "kind": "standing",
+     "texts": [
+      "FINAL STANDING / 5 RACES",
+      "1ST",
+      "83 PTS",
+      "YOU ARE THE CHAMPION"
+     ]
+    },
+    "again": {
+     "kind": "standing",
+     "texts": [
+      "FINAL STANDING / 5 RACES",
+      "1ST",
+      "83 PTS",
+      "YOU ARE THE CHAMPION"
+     ]
+    }
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

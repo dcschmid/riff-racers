@@ -1,0 +1,224 @@
+{
+ "runs": {
+  "opengl_radeonsi/sdf": {
+   "log": "build/vector-font-ab/sdf/run_hud_1280x800_opengl.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud_opengl_radeonsi__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "sdf",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "opengl_radeonsi/vec": {
+   "log": "build/vector-font-ab/vec/run_hud_1280x800_opengl.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud_opengl_radeonsi__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "family": "vec",
+      "scene": "hud"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "opengl_radeonsi/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_hud_1280x800_opengl.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud_opengl_radeonsi__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "vecfx"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "opengl_radeonsi/stray_pixels": {
+   "sdf": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vec": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vecfx": {
+    "stray_pixels": 189,
+    "max_deviation_of_255": 15.4
+   }
+  },
+  "opengl_radeonsi/diff_sdf_vecfx": {
+   "ink_px": 132164,
+   "mean_abs_diff_on_ink": 0.0221,
+   "frac_ink_px_differing_over_16_255": 0.1133,
+   "max_abs_diff": 0.584
+  },
+  "opengl_llvmpipe_software/sdf": {
+   "log": "build/vector-font-ab/sdf/run_hud_1280x800_opengl.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud_opengl_llvmpipe_software__sdf.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "sdf"
+     }
+    ],
+    "API": [
+     {
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "opengl_llvmpipe_software/vec": {
+   "log": "build/vector-font-ab/vec/run_hud_1280x800_opengl.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud_opengl_llvmpipe_software__vec.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "vec"
+     }
+    ],
+    "API": [
+     {
+      "gui_set_text_leading": false,
+      "font_prewarm_text": true,
+      "font_table": true,
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "opengl_llvmpipe_software/vecfx": {
+   "log": "build/vector-font-ab/vecfx/run_hud_1280x800_opengl.log",
+   "ready": true,
+   "shot": "/home/danielschmid/dev/github/riff-racers/docs/engineering/ui-ux-sprint-2/screenshots/package-18/hud_opengl_llvmpipe_software__vecfx.png",
+   "exit": 0,
+   "errors": [],
+   "probe": {
+    "READY": [
+     {
+      "scene": "hud",
+      "family": "vecfx"
+     }
+    ],
+    "API": [
+     {
+      "resource_get_text_metrics": true,
+      "gui_get_font_resource": true,
+      "gui_set_font": true,
+      "gui_get_text_metrics_from_node": false,
+      "gui_set_text_leading": false,
+      "gui_get_text_metrics": false,
+      "gui_get_font_size": false,
+      "gui_set_font_size": false,
+      "font_prewarm_text": true,
+      "font_table": true
+     }
+    ]
+   },
+   "display_ok_after": true
+  },
+  "opengl_llvmpipe_software/stray_pixels": {
+   "sdf": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vec": {
+    "stray_pixels": 0,
+    "max_deviation_of_255": 0.0
+   },
+   "vecfx": {
+    "stray_pixels": 165,
+    "max_deviation_of_255": 19.4
+   }
+  },
+  "opengl_llvmpipe_software/diff_sdf_vecfx": {
+   "ink_px": 132119,
+   "mean_abs_diff_on_ink": 0.0228,
+   "frac_ink_px_differing_over_16_255": 0.1157,
+   "max_abs_diff": 0.569
+  }
+ }
+}

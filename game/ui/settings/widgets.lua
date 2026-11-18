@@ -36,13 +36,14 @@ function M.row(self,d,y)
 end
 function M.update(w,dt)
  local d=w.definition
- if w.toggle then controls.toggle_set(w.toggle,schema.get(state.settings,d.id),dt);w.cache.toggle=w.toggle.k else
+ -- REDUCED MOTION: the switch knob and the volume bars jump to their value instead of gliding.
+ if w.toggle then controls.toggle_set(w.toggle,schema.get(state.settings,d.id),not motion.reduced and dt or nil);w.cache.toggle=w.toggle.k else
   gui.set_text(w.value,model.value(state.settings,d));local s=d.type=="slider" and 1 or 20/22
   gui.set_scale(w.value,vmath.vector3(s,s,1));controls.fit(w.value,d.type=="slider" and 80 or 205)
  end
  if w.bars then
   local goal=(schema.get(state.settings,d.id)-d.min)/(d.max-d.min)
-  w.fill=motion.damp(w.fill,goal,dt,.055)
+  w.fill=motion.reduced and goal or motion.damp(w.fill,goal,dt,.055)
   w.cache.fill=w.fill
   for i,n in ipairs(w.bars) do local k=math.max(0,math.min(1,w.fill*10-(i-1)))
    gui.set_color(n,vmath.vector4(.1+.05*k,.2+.67*k,.32+.68*k,1))

@@ -1,0 +1,17 @@
+{
+ "tag": "before",
+ "size": "1280x800",
+ "case": "path-quick",
+ "quick_race_to_race_loading": {
+  "inputs": 3,
+  "keys": [
+   "Return",
+   "Return",
+   "Return"
+  ],
+  "reached": true,
+  "first_action": "play",
+  "final_state": "RACE_LOADING"
+ },
+ "engine_errors": []
+}

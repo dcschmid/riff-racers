@@ -1,0 +1,22 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "pad",
+ "checks": [
+  {
+   "id": "P-01",
+   "description": "A skips the reveal: no flash, no reaction afterwards, nothing started",
+   "status": "PASS",
+   "detail": {
+    "flashes": [],
+    "reactions": []
+   }
+  },
+  {
+   "id": "P-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

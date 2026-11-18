@@ -1,0 +1,54 @@
+Package 16 - engine runs (RAN), 2026-11-16, Linux, debug engine, nested display (Xvfb shim), Radeon 890M via Vulkan. Times are local (CET).
+
+== BASELINE (unchanged build, main @ e9e9c43), before any change
+settings-smoke exit=1
+settings-gamepad-smoke exit=0
+settings-hud-smoke exit=0
+DONE
+settings-smoke: Preference did not apply: Return (settings_probe.py:61) = F-09
+settings-gamepad-smoke: SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse and wheel; nodes 281
+settings-hud-smoke:     SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 564
+
+== INVALID ATTEMPT (not evidence): 14:32 settings-smoke with the fix failed in the MAIN MENU (every Down moved the focus twice). The desktop screen had LOCKED at 14:31:38 (kscreenlocker_greet running):
+a locked screen throttles the nested game window to 1 frame per second (see project note screen-lock-throttles-nested-xwayland). The engine runs were repeated by a guard script that starts a step only while the desktop is awake and unlocked (5 good samples in a row) and repeats it if a sample was bad.
+
+== AFTER (branch ui-ux-sprint-2-package-16-settings, commits 56140bc + 2f3af66 + the probe edits below), guarded runs
+14:46:04 build exit=0 (attempt 1)
+14:50:42 settings-720 exit=0 (attempt 1)
+14:53:35 settings-800 exit=0 (attempt 1)
+14:56:30 settings-1080 exit=0 (attempt 1)
+14:58:36 save-720 exit=1 (attempt 1)
+15:02:14 gamepad exit=0 (attempt 1)
+15:05:25 hud exit=0 (attempt 1)
+DONE
+15:09:35 save-720 exit=0 (attempt 1)
+15:10:50 failures exit=0 (attempt 1)
+DONE
+
+-- settings-720: SETTINGS PASS 1280x720 full nodes 270
+-- settings-800: SETTINGS PASS 1280x800 full nodes 270
+-- settings-1080: SETTINGS PASS 1920x1080 full nodes 270
+-- gamepad: SETTINGS GAMEPAD PASS: native Xbox mapping, axes, capture/conflict, reset, disconnect/reconnect, device prompts, mouse and wheel; nodes 281
+-- hud: SETTINGS HUD PASS 1280x720 Solo 100/120% live apply, co-op 120%, 67% scene/native HUD, strong focus, native analog throttle; nodes 564
+-- save-720 (second run, corrected oracle):
+SETTINGS SAVE PASS hostile 1280x720
+SETTINGS SAVE PASS old 1280x720
+SETTINGS SAVE PASS partial 1280x720
+SETTINGS SAVE ALL PASS 1280x720 hostile,old,partial
+-- failures probe (settings_failures_probe.py, 1280x720):
+SETTINGS SAVE RETRY PASS: failed write, reentry warning, explicit retry and restarted profile
+SETTINGS PROTECTED PASS: existing unreadable profile retained, session values work, accurate persistent status
+SETTINGS DISPLAY LATER PASS: explicit restart copy, safe default after native resize and unchanged saved mode
+SETTINGS RESTART PASS: real engine reboot to fullscreen once, original profile and preferences preserved
+
+First attempt of save-720 (14:58): FAIL in the probe's own oracle (hostile steering_deadzone=99 expected the default 0.2; the schema presses an out-of-range slider value to its edge, 0.4, as tests/settings_model.lua always asserted). Probe corrected, game unchanged.
+
+== FINAL RUNS with the final probe (settings_probe.shot() hardened against stale duplicate frames; game code unchanged since the 14:46 build)
+15:17:57 final-720 exit=0 (attempt 1)
+15:20:15 final-1080 attempt 1 INVALID (screen locked or off during the run), repeating
+15:24:05 final-1080 exit=0 (attempt 2)
+DONE
+-- final-720:  SETTINGS PASS 1280x720 full nodes 270
+-- final-1080: SETTINGS PASS 1920x1080 full nodes 270
+Screenshots of both final runs: no two files are byte-identical (md5 check).
+The first three settings-smoke runs above (720/800/1080) used the previous shot() helper: several of their screenshots are stale duplicates; the evidence images in screenshots/package-16 were chosen and checked one by one.

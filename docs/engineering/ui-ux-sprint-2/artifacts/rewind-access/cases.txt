@@ -1,0 +1,47 @@
+Riff Rewind (UI sprint 2, package 14): engine matrix of tools/validation/rewind_access_probe.py
+before = main @ e253d1d + dev-only fixture and trace (before2), final = e7ed721 tree, final2 = 954c04b, final3 = 70899a7; real one-lap races of the full field, throwaway profile per case
+
+== before
+empty          1280x720    3 checks  3 PASS  FAIL: -
+library        1280x720   10 checks 10 PASS  FAIL: -
+mash-enter     1280x720    2 checks  1 PASS  FAIL: M-01
+mash-esc       1280x720    2 checks  1 PASS  FAIL: M-01
+natural        1280x720    4 checks  4 PASS  FAIL: -
+offer          1280x720    4 checks  3 PASS  FAIL: O-03
+play-click     1280x720    2 checks  2 PASS  FAIL: -
+play-enter     1280x720    2 checks  2 PASS  FAIL: -
+play-escesc    1280x720    2 checks  2 PASS  FAIL: -
+play-shot      1280x720    2 checks  2 PASS  FAIL: -
+play-space     1280x720    2 checks  2 PASS  FAIL: -
+offer          1280x800    4 checks  4 PASS  FAIL: -
+offer          1920x1080   4 checks  4 PASS  FAIL: -
+
+== final
+empty          1280x720    4 checks  4 PASS  FAIL: -
+followup       1280x720   13 checks 13 PASS  FAIL: -
+keys           1280x720   18 checks 18 PASS  FAIL: -
+library-empty  1280x720    5 checks  5 PASS  FAIL: -
+library        1280x720   19 checks 19 PASS  FAIL: -
+mash-enter     1280x720    2 checks  2 PASS  FAIL: -
+mash-esc       1280x720    2 checks  2 PASS  FAIL: -
+mouse          1280x720   17 checks 17 PASS  FAIL: -
+offer          1280x720    9 checks  9 PASS  FAIL: -
+pad            1280x720   15 checks 15 PASS  FAIL: -
+pause          1280x720   15 checks 15 PASS  FAIL: -
+play-shot      1280x720    2 checks  2 PASS  FAIL: -
+keys           1280x800   18 checks 18 PASS  FAIL: -
+offer          1280x800    9 checks  9 PASS  FAIL: -
+keys           1920x1080  18 checks 18 PASS  FAIL: -
+offer          1920x1080   9 checks  9 PASS  FAIL: -
+
+== final2
+keys           1280x720   18 checks 18 PASS  FAIL: -
+library        1280x720   19 checks 19 PASS  FAIL: -
+natural        1280x720    4 checks  4 PASS  FAIL: -
+saved-play     1280x720    8 checks  8 PASS  FAIL: -
+
+== final3
+library        1280x720   20 checks 20 PASS  FAIL: -
+
+after-change totals (final, final2, final3): 244 checks, 0 failed
+"before" rows use RIFF_REWIND_NEW=0 and RIFF_REWIND_STRICT=0: FAIL there is what the unchanged build does (see 07-menu-improvements.md Teil J1.2), not a defect of the probe.

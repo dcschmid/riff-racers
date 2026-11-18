@@ -1,0 +1,42 @@
+{
+  "tag": "before2",
+  "size": "1280x720",
+  "case": "play-shot",
+  "nodes": null,
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "5",
+    "boxes": "0",
+    "surfaces": "0",
+    "min_cap": "14.46",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "5",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "states": [],
+  "trace": null,
+  "nexts": [],
+  "checks": [
+    {
+      "id": "P-00",
+      "description": "offer reached",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

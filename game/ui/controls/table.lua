@@ -5,13 +5,14 @@ local chrome=require "game.ui.common.chrome"
 local widgets=require "game.ui.common.widgets"
 local glyphs=require "game.ui.common.glyphs"
 local transition=require "game.ui.common.transition"
+local core=require "game.ui.common.tokens"
 local model=require "game.ui.controls.model"
 local M={slot={keyboard=262,gamepad=756},w=480,pitch=494,top=546,bottom=152,head_y=528,row_y=484,row_pitch=40,label_x=94}
 -- Static frame, stripes and row labels (the `body` layer).
 function M.frame(self)
     local cy=(M.top+M.bottom)/2
-    view.box(self,160,cy,180,M.top-M.bottom,{.05,.065,.11,.9})
-    for _,x in pairs(M.slot) do view.box(self,x+M.w/2,cy,M.w,M.top-M.bottom,{.05,.065,.11,.9}) end
+    view.box(self,160,cy,180,M.top-M.bottom,core.fill.glass)
+    for _,x in pairs(M.slot) do view.box(self,x+M.w/2,cy,M.w,M.top-M.bottom,core.fill.glass) end
     for i,row in ipairs(model.ROWS) do
         local y=M.row_y-(i-1)*M.row_pitch
         if i%2==1 then view.box(self,653,y,1166,36,{1,1,1,.035}) end
@@ -34,8 +35,8 @@ function M.column(self,device)
 end
 -- Gameplay tip strip along the bottom, left of BACK (the `body` layer).
 function M.tips(self)
-    view.box(self,580,112,1020,54,{.06,.1,.14,.92})
-    view.box(self,72,112,4,54,self.accent)
+    view.box(self,580,112,1020,54,core.fill.strip)
+    view.box(self,70+core.line.edge/2,112,core.line.edge,54,self.accent)
     view.text(self,94,128,"GAMEPLAY TIP",18,self.accent)
     view.text(self,94,104,model.TIPS[1],18,view.muted)
     view.text(self,590,104,model.TIPS[2],18,view.muted)

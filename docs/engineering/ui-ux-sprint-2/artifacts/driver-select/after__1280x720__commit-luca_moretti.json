@@ -1,0 +1,22 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "commit-luca_moretti",
+ "race_context": "mode=solo championship=true driver=luca_moretti difficulty=headliner",
+ "checks": [
+  {
+   "id": "C01",
+   "description": "the series starts with the driver that was picked (luca_moretti)",
+   "status": "PASS",
+   "detail": [
+    "mode=solo championship=true driver=luca_moretti difficulty=headliner"
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

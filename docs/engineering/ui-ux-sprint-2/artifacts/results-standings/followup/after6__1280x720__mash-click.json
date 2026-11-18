@@ -1,0 +1,16 @@
+{
+ "tag": "after6",
+ "size": "1280x720",
+ "case": "mash-click",
+ "loads": 1,
+ "checks": [
+  {
+   "id": "M-04",
+   "description": "a burst of five clicks on NEXT RACE loads exactly one race",
+   "status": "PASS",
+   "detail": {
+    "loads": 1
+   }
+  }
+ ]
+}

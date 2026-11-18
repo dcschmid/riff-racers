@@ -1,0 +1,275 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "library",
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "view": {
+    "rows": "5",
+    "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+    "estimate": "36.1",
+    "total": "33.5"
+  },
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "32",
+    "boxes": "2",
+    "surfaces": "1",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "nodes": 50,
+  "result_actions": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "next_track",
+    "results_next",
+    "main_menu",
+    "tables",
+    "rewind_library"
+  ],
+  "library_audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "7",
+    "boxes": "3",
+    "surfaces": "0",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "library_focus": {
+    "right": 2,
+    "down": 3,
+    "up": 1
+  },
+  "stale_armed": true,
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds five highlights, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "O-04",
+      "description": "the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented",
+      "status": "PASS",
+      "detail": [
+        "PERFECT LANDING",
+        "HEAVY CONTACT",
+        "SHORTCUT SURPRISE",
+        "SHORTCUT SURPRISE",
+        "RACE TO THE LINE"
+      ]
+    },
+    {
+      "id": "O-05",
+      "description": "in the order the edit plays them: it builds toward the strongest moment (scores never fall)",
+      "status": "PASS",
+      "detail": {
+        "labels": [
+          "PERFECT LANDING",
+          "HEAVY CONTACT",
+          "SHORTCUT SURPRISE",
+          "SHORTCUT SURPRISE",
+          "RACE TO THE LINE"
+        ],
+        "scores": [
+          70,
+          75,
+          80,
+          80,
+          90
+        ]
+      }
+    },
+    {
+      "id": "O-06",
+      "description": "the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",
+      "status": "PASS",
+      "detail": {
+        "total": 33.5,
+        "estimate": 36.1
+      }
+    },
+    {
+      "id": "O-07",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text on the offer",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "32",
+        "boxes": "2",
+        "surfaces": "1",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "O-08",
+      "description": "focus starts on WATCH HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "id": "L-01",
+      "description": "Esc during the replay ends the edit early and the Esc hammered right after it does not answer the question: the save question stays (every highlight is still kept)",
+      "status": "PASS",
+      "detail": [
+        "REWIND_SAVE"
+      ]
+    },
+    {
+      "id": "L-02",
+      "description": "the question's default is DISCARD, the focus moves to SAVE HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 2
+    },
+    {
+      "id": "L-03",
+      "description": "Save: one file, results",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "files": [
+          "rewind-access-1834740-rewind-v1-1.json"
+        ]
+      }
+    },
+    {
+      "id": "L-04",
+      "description": "SAVED HIGHLIGHTS opens the library",
+      "status": "PASS",
+      "detail": [
+        "REWIND_LIBRARY"
+      ]
+    },
+    {
+      "id": "L-05",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text in the library",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "7",
+        "boxes": "3",
+        "surfaces": "0",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "L-06",
+      "description": "one saved set: Right reaches its DELETE, Down reaches BACK, Up returns to the set",
+      "status": "PASS",
+      "detail": {
+        "right": 2,
+        "down": 3,
+        "up": 1
+      }
+    },
+    {
+      "id": "L-07",
+      "description": "the first press on DELETE only arms it (CONFIRM DELETE), the file stays",
+      "status": "PASS",
+      "detail": {
+        "armed": "rewind_delete_1",
+        "files": [
+          "rewind-access-1834740-rewind-v1-1.json"
+        ]
+      }
+    },
+    {
+      "id": "L-08",
+      "description": "Esc disarms and stays in the library",
+      "status": "PASS",
+      "detail": {
+        "armed": "none",
+        "state": "REWIND_LIBRARY"
+      }
+    },
+    {
+      "id": "L-09",
+      "description": "an armed DELETE disarms by itself after four seconds",
+      "status": "PASS",
+      "detail": {
+        "armed": "none",
+        "state": "REWIND_LIBRARY"
+      }
+    },
+    {
+      "id": "L-10",
+      "description": "pressing DELETE twice deletes the set",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "L-11",
+      "description": "BACK TO RESULTS returns to the finish",
+      "status": "PASS",
+      "detail": [
+        "RESULTS"
+      ]
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

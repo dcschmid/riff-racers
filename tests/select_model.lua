@@ -22,9 +22,18 @@ check(m.rows[1].status=="unlocked" and not m.rows[1].locked and m.rows[1].detail
 for i=2,#ids do
     local row=m.rows[i]
     check(row.locked and row.label=="LOCKED" and row.trophy==nil and row.best==nil,"track "..i.." locked")
-    check(row.detail=="Finish "..names(i-1).." in the top 3 to unlock","locked hint names the previous track")
+    if i==2 then check(row.detail=="Finish "..names(1).." in the top 3 to unlock","the first locked track names the track in front of it")
+    else check(row.detail=="Unlock "..names(2).." first: finish "..names(1).." in the top 3.","a track behind a locked one names the first step that can be taken (package 06)") end
+    check(not row.detail:find("Finish "..names(i-1),1,true) or i==2,"no hint asks for a track the player cannot race yet")
 end
 check(m.summary.total==#ids and m.summary.unlocked==1 and m.summary.completed==0 and m.threshold==3,"fresh summary")
+-- First track raced but not in the top 3: nothing new opens, and every hint still points at what to do (replay the first track), never at a locked track.
+do
+    local late=profile.sanitize({});campaign.apply(late,{track_id=ids[1],player_position=5},ids)
+    local r=build(late).rows
+    check(r[1].status=="unlocked" and r[1].best==5 and r[2].locked and r[2].detail=="Finish "..names(1).." in the top 3 to unlock","a 5th place keeps the second track locked and says why")
+    check(r[3].detail=="Unlock "..names(2).." first: finish "..names(1).." in the top 3.","...and the third one names the same first step")
+end
 check(model.selected_locked({world_index=1,track_index=1},p,content)==false,"track 1 is raceable")
 check(model.selected_locked({world_index=1,track_index=2},p,content)==true,"track 2 is locked")
 check(m.row==m.rows[1] and build(p,99).index==#ids and build(p,0).index==1,"selection is clamped")
@@ -39,7 +48,7 @@ check(m.rows[2].status=="unlocked" and m.suggested==2 and m.summary.unlocked==2 
 check(model.entry_index(m,nil)==2,"first visit follows campaign progress")
 check(model.entry_index(m,1)==1 and model.entry_index(m,2)==2,"return visits preserve either unlocked track")
 check(model.entry_index(m,3)==2,"a locked remembered track never becomes the start target")
-check(m.rows[2].next_step=="Top 3 earns a trophy and unlocks "..names(3)..".","unlocked copy names the next track")
+check(m.rows[2].next_step=="Top 3 unlocks "..names(3)..".","unlocked copy names the next track")
 campaign.apply(p,{track_id=ids[2],player_position=4},ids)
 m=build(p,2)
 check(m.rows[2].status=="unlocked" and m.rows[2].detail=="BEST FINISH 4TH" and m.rows[2].trophy==nil and m.rows[3].locked,"4th place stays unlocked and keeps the next one locked")
@@ -67,13 +76,11 @@ flag="0";check(model.selected_locked({world_index=1,track_index=3},fresh,content
 for n,text in pairs({[1]="1ST",[2]="2ND",[3]="3RD",[4]="4TH",[11]="11TH",[12]="12TH",[13]="13TH",[21]="21ST",[22]="22ND",[101]="101ST",[111]="111TH"}) do
     check(model.ordinal(n)==text,"ordinal "..n)
 end
-local lines=widgets.wrap("Thread the Wall of Sound, ride the Solo bridge and race into the amber glow of the main stage.",34)
-check(#lines==3 and #lines[1]<=34 and #lines[2]<=34 and table.concat(lines," ")=="Thread the Wall of Sound, ride the Solo bridge and race into the amber glow of the main stage.","wrap keeps every word")
-check(#widgets.wrap("",34)==0 and #widgets.wrap(nil,34)==0 and widgets.wrap("Supercalifragilistic word",5)[1]=="Supercalifragilistic","wrap edge cases")
+-- (Whether a description fits its box is measured on the real font metrics in tests/ui_text_fit.lua; the old character-count wrap is gone.)
 for _,track in ipairs(content.tracks) do
-    check(#widgets.wrap(track.description,34)<=4,track.id.." description fits four lines")
+    check(#track.description>0,track.id.." has a description")
 end
-check(#widgets.wrap(content.worlds[1].description,34)<=3 and #content.worlds[1].tagline<=40,"world copy fits the card")
+check(#content.worlds[1].description>0 and #content.worlds[1].tagline<=40,"world copy is there and the tagline fits the card")
 
 -- Probe seeding goes through the real rules.
 local seeded=profile.sanitize({});probe.seed(seeded,ids[1]..":1,"..ids[2]..":4,unknown:1,"..ids[3]..":x")

@@ -1,0 +1,87 @@
+{
+ "tag": "followup-after",
+ "size": "1280x800",
+ "case": "mouse-back",
+ "entry_facts": {
+  "id": "frostfire_run",
+  "name": "Frostfire Run",
+  "index": "5",
+  "count": "5",
+  "status": "completed",
+  "best": "1",
+  "trophy": "gold",
+  "laps": "HEADLINER  /  7 LAPS",
+  "texture": "frostfire-run",
+  "focus": "1",
+  "hint": "BEST FINISH 1ST  -  GOLD",
+  "buttons": [
+   [
+    "start_race",
+    "RACE_SETUP",
+    ""
+   ],
+   [
+    "change_world",
+    "CHANGE_WORLD",
+    ""
+   ],
+   [
+    "rewind_library",
+    "SAVED_HIGHLIGHTS",
+    ""
+   ],
+   [
+    "main_menu",
+    "BACK",
+    ""
+   ]
+  ]
+ },
+ "click_retries": [],
+ "clicks_to_main_menu": 1,
+ "buttons_on_track_stage": [
+  "start_race",
+  "change_world",
+  "rewind_library",
+  "main_menu"
+ ],
+ "inputs": [
+  [
+   "click",
+   "805,620"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "K01",
+   "description": "the track stage offers a BACK button (main_menu) to the pointer",
+   "status": "PASS",
+   "detail": {
+    "buttons": [
+     "start_race",
+     "change_world",
+     "rewind_library",
+     "main_menu"
+    ]
+   }
+  },
+  {
+   "id": "K02",
+   "description": "one click on the track stage leads to the main menu",
+   "status": "PASS",
+   "detail": {
+    "clicks": 1,
+    "reached": true,
+    "states": [
+     "MAIN_MENU"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

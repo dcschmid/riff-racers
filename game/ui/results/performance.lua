@@ -79,7 +79,7 @@ function M.build(self,m)
 end
 local function enter(group,k,dx,dy)
     if not group then return end
-    gui.set_position(group,vmath.vector3((1-k)*(dx or 0),(1-k)*(dy or 0),0));gui.set_color(group,vmath.vector4(1,1,1,k))
+    gui.set_position(group,vmath.vector3(motion.travel((1-k)*(dx or 0)),motion.travel((1-k)*(dy or 0)),0));gui.set_color(group,vmath.vector4(1,1,1,k))
 end
 function M.update(P,m,e,tl)
     local score=L.stage(e,tl.score,motion.outcubic)

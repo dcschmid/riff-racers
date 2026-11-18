@@ -1,0 +1,15 @@
+RESULT facts={"title": "MIKA BLAZE WINS", "primary": "champ_next", "footer": "ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS", "card": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 70 PTS | LEADING BY 13 PTS | RIVAL: JAX MONROE | 6 PLACES BEHIND", "series": "1/70/25/13/LEADING_BY_13_PTS/-", "rival": "RIVAL:_JAX_MONROE/6_PLACES_BEHIND"}
+RESULT actions=["champ_next", "tables", "results_next"]
+RESULT focus=1
+CHECK PASS  F-01 the screen offers its one next step first, FULL RESULTS and the details page [["champ_next", "tables", "results_next"]]
+CHECK PASS  F-02 no script error 
+RESULT oracle={"place": 1, "points": 70, "gained": 25, "lead": 13}
+CHECK PASS  F-03 series place, points and points gained equal the points table (independent oracle) [{"series": "1/70/25/13/LEADING_BY_13_PTS/-", "oracle": {"place": 1, "points": 70, "gained": 25, "lead": 13}}]
+CHECK PASS  F-04 the card says the margin to the runner-up / leader in points [{"expected": "LEADING BY 13 PTS", "card": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 70 PTS | LEADING BY 13 PTS | RIVAL: JAX MONROE | 6 PLACES BEHIND"}]
+CHECK PASS  F-05 the result line is not cut by the long sentence ["YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 70 PTS | LEADING BY 13 PTS | RIVAL: JAX MONROE | 6 PLACES BEHIND"]
+RESULT expected_move=null
+CHECK PASS  F-07 an unchanged series place has no movement line [{"expected": null, "card": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 70 PTS | LEADING BY 13 PTS | RIVAL: JAX MONROE | 6 PLACES BEHIND"}]
+CHECK PASS  F-08 the card names the rival and where that driver finished relative to the player, equal to the classification [{"expected": ["RIVAL: JAX MONROE", "6 PLACES BEHIND"], "card": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 70 PTS | LEADING BY 13 PTS | RIVAL: JAX MONROE | 6 PLACES BEHIND", "rival": "RIVAL:_JAX_MONROE/6_PLACES_BEHIND"}]
+CHECK PASS  F-09 only a Quick Race offers the saved highlights (a championship race has no track select to land on) [["champ_next", "tables", "results_next"]]
+CHECK PASS  F-06 the footer names no key that does nothing (no CLOSE TABLES while closed) ["ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS"]
+RESULTS STANDINGS after6 1280x720 finish-rival: 9 checks, 0 failed

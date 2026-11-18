@@ -1,0 +1,24 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "finale-deliberate",
+ "states": [
+  "CHAMPIONSHIP_SETUP"
+ ],
+ "checks": [
+  {
+   "id": "F-03",
+   "description": "an Esc after a pause continues (CELEBRATE & CONTINUE)",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -22,7 +22,8 @@ function M.build(scene,g,groups)
     w.track=ui.text(scene,w.card,0,-58,{font="display",scale=.8,pivot=gui.PIVOT_CENTER,maxw=420,shadow=true})
     w.rule=ui.box(scene,w.card,0,-84,120,3,{pivot=gui.PIVOT_CENTER})
     w.grid=ui.text(scene,w.card,0,-104,{scale=18/22,pivot=gui.PIVOT_CENTER})
-    ui.tint(w.track,tokens.white);ui.tint(w.grid,tokens.white)
+    w.who=ui.text(scene,w.card,0,-128,{scale=18/22,pivot=gui.PIVOT_CENTER,maxw=420})
+    ui.tint(w.track,tokens.white);ui.tint(w.grid,tokens.white);ui.tint(w.who,tokens.soft)
     for _,item in ipairs({w.digit,w.go,w.prompt,w.prompt_sub}) do ui.show(item,false) end
     for i=1,3 do ui.show(w.lights[i],false) end
     return w
@@ -57,6 +58,8 @@ function M.apply(w,v)
         if last.track~=st.track then last.track=st.track;ui.put(w.track,st.track) end
         if last.world~=st.world then last.world=st.world;ui.put(w.kicker,st.world) end
         if last.grid~=st.grid then last.grid=st.grid;ui.put(w.grid,st.grid) end
+        if last.who~=st.who then last.who=st.who;ui.put(w.who,st.who) end
+        ui.show(w.who,st.who~="")
         ui.tint(w.kicker,tokens.accent_text(v.accent));ui.tint(w.rule,v.accent)
     end
 end

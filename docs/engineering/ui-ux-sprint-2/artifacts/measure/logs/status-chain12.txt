@@ -1,0 +1,7 @@
+STEP menu-shots-1280x800 attempt=1 start 1794565321 display=ok
+STEP menu-shots-1280x800 attempt=1 end 1794565364 exit=0 display_bad=0
+STEP menu-shots-1280x720 attempt=1 start 1794565391 display=ok
+STEP menu-shots-1280x720 attempt=1 end 1794565434 exit=0 display_bad=0
+STEP menu-shots-1920x1080 attempt=1 start 1794565686 display=ok
+STEP menu-shots-1920x1080 attempt=1 end 1794565729 exit=0 display_bad=0
+CHAIN12 DONE 1794565744

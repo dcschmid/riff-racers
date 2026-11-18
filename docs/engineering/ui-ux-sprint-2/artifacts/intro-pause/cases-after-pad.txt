@@ -1,0 +1,28 @@
+CASE I1-skip-confirm [pad 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.22, "to_racing": 3.0}
+CASE I2-skip-back [pad 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.0}
+CASE I3-skip-start [pad 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.01}
+CASE I4-skip-at-grid [pad 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.23, "to_racing": 3.01}
+CASE I5-skip-at-rev [pad 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.0}
+CASE I6-skip-spam-confirm [pad 1280x720] PASS {"countdown": 1, "inputs": 8, "pause": 0, "racing": 1, "states": "RACE"}
+CASE I6b-skip-spam-back [pad 1280x720] PASS {"countdown": 1, "inputs": 8, "pause": 0, "racing": 1, "states": "RACE"}
+CASE I7-natural-end [pad 1280x720] PASS {"countdown": 1, "pause": 0, "racing": 1, "seen": true, "states": "RACE", "to_countdown": 6.96}
+CASE I8-held-throttle [pad 1280x720] PASS {"note": "keyboard only (a pad trigger is an axis; the blocking is the input layer's, identical)"}
+CASE I9-skip-click [pad 1280x720] PASS {"clicked": true, "countdown": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.47}
+CASE C1-pause-in-countdown-back [pad 1280x720] PASS {"note": "pad: B is not a pause key in the race (Start is, C2)"}
+CASE C2-pause-in-countdown-start [pad 1280x720] PASS {"active_countdown": 2.93, "after_countdown_start": 0.5, "countdown": 1, "opened": true, "pause": 1, "racing": 1, "resume_s": 0.23, "states": "RACE>PAUSE>RACE"}
+CASE C3-pause-burst-countdown [pad 1280x720] PASS {"countdown": 1, "end": "RACE", "inputs": 6, "pause": 3, "racing": 1, "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE"}
+CASE C4-confirm-ignored-in-countdown [pad 1280x720] FAIL {"countdown": 1, "pause": 1, "racing": 1, "states": "RACE>PAUSE>RACE"}
+CASE C5-pause-around-go [pad 1280x720] PASS {"countdown": 1, "end": "RACE", "live": true, "pause": 6, "racing": 1, "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE", "toggles": 6}
+CASE C6-pad-reconnect-in-countdown [pad 1280x720] PASS {"countdown": 1, "end": "RACE", "live": true, "pause": 1, "presses": 2, "racing": 1, "reconnect_screen": true, "returned": true, "states": "RACE>PAUSE>RECONNECT>RACE"}
+CASE P1-pause-start-resume-primary [pad 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.23, "opened": true, "resume_s": 0.23, "states": "PAUSE>RACE"}
+CASE P2-pause-resume-back [pad 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.24, "opened": true, "resume_s": 0.23, "states": "PAUSE>RACE"}
+CASE P2b-pause-resume-start [pad 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.25, "opened": true, "resume_s": 0.23, "states": "PAUSE>RACE"}
+CASE P2c-pause-click-resume [pad 1280x720] PASS {"note": "pad: the pause belongs to the controller that opened it, a pointer cannot act in it (input_router pause owner)"}
+CASE P3-toggle-burst [pad 1280x720] PASS {"alternates": true, "end": "RACE", "pause_ui_ok": true, "states": "PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE", "toggles": 10}
+CASE P4-retry-cancel-back [pad 1280x720] PASS {"closed": true, "default_focus": "?", "dialog": true, "focus_after": "3", "paused": true, "resumes": true}
+CASE P5-retry-cancel-no [pad 1280x720] PASS {"closed": true, "default_focus": "?", "dialog": true, "focus_after": "3", "paused": true, "resumes": true}
+CASE P6-exit-cancel-back [pad 1280x720] PASS {"closed": true, "default_focus": "?", "dialog": true, "focus_after": "6", "paused": true, "resumes": true}
+CASE P7-retry-double-confirm [pad 1280x720] PASS {"countdown": 0, "intro_survived": true, "pause": 0, "racing": 0, "state": "RACE_INTRO", "states": "RACE_INTRO"}
+CASE P8-exit-yes [pad 1280x720] PASS {"errors": false, "main_menu": true}
+ENGINE ERRORS 0 0
+INTRO PAUSE FAIL [pad 1280x720]: 26 cases, failing: C4-confirm-ignored-in-countdown

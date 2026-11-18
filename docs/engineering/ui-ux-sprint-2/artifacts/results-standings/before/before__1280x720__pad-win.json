@@ -1,0 +1,27 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "pad-win",
+ "checks": [
+  {
+   "id": "P-01",
+   "description": "A during the reveal only skips it",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "P-02",
+   "description": "B on the plain screen changes nothing",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "P-03",
+   "description": "A on NEXT RACE loads exactly one race",
+   "status": "PASS",
+   "detail": {
+    "loads": 1
+   }
+  }
+ ]
+}

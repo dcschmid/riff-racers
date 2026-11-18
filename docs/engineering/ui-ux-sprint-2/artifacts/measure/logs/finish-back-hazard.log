@@ -1,0 +1,5 @@
+FINISH_BACK pressed Esc 0.31 s after RACE_FINISH was logged
+FINISH_BACK hazard: states after RACE_FINISH = ['RACE_FINISH', 'MAIN_MENU']
+FINISH_BACK hazard: SHELL_RESULTS_FINAL lines = []
+FINISH_BACK hazard: persisted SHELL_PROFILE fans=0 difficulty=warm_up version=5
+FINISH_BACK hazard: persisted SHELL_CAMPAIGN_PROFILE iron_chorus=unlocked:-:- razorline_riot=locked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open

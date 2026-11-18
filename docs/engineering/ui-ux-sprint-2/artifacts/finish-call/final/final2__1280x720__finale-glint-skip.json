@@ -1,0 +1,19 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "finale-glint-skip",
+ "checks": [
+  {
+   "id": "G-03",
+   "description": "a skipped finale has no glint",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "G-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

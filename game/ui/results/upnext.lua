@@ -6,6 +6,8 @@ local widgets=require "game.ui.common.widgets"
 local icons=require "game.ui.common.icons"
 local motion=require "game.ui.common.motion"
 local L=require "game.ui.results.layout"
+local layout=require "game.ui.common.layout"
+local words=require "game.ui.credits.wrap"
 local M={}
 local gold={1,.79,.38,1}
 local function track_card(self,t,C)
@@ -28,10 +30,11 @@ end
 local function hint_card(self,n,C)
     local cx,cy=C.x+70,C.y
     if n.hint==require("game.ui.results.pages").copy.cleared then icons.trophy(self,cx,cy,96,"gold") else icons.lock(self,cx,cy,64,L.dim) end
-    for i,line in ipairs(widgets.wrap(n.hint,26)) do view.text(self,C.x+140,cy+22-(i-1)*34,line,26,L.bright) end
+    for i,line in ipairs(layout.paragraph(words.lines,n.hint,26,C.w-140-18,3,self.measure)) do view.text(self,C.x+140,cy+22-(i-1)*34,line,26,L.bright) end
 end
 function M.build(self,m)
     local P,n,C={},m.next,L.next_card
+    self.measure=self.measure or require("game.ui.credits.measure").new()
     P.fans=view.group(self);self.into=P.fans
     view.text(self,L.left,598,"TOTAL FANS",18,view.muted)
     if n.total then
@@ -46,7 +49,7 @@ function M.build(self,m)
         if n.track then
             track_card(self,n.track,C)
             if n.hint then
-                for i,line in ipairs(widgets.wrap(n.hint,40)) do view.text(self,C.x+18,C.y-C.h/2-24-(i-1)*22,line,17,gold) end
+                for i,line in ipairs(layout.paragraph(words.lines,n.hint,18,C.w-36,2,self.measure)) do view.text(self,C.x+18,C.y-C.h/2-24-(i-1)*22,line,18,gold) end
             end
         else hint_card(self,n,C) end
     end
@@ -55,8 +58,8 @@ function M.build(self,m)
 end
 function M.update(P,m,e,tl)
     local f=L.stage(e,tl.fans,motion.outcubic)
-    gui.set_position(P.fans,vmath.vector3(0,(1-f)*-14,0));gui.set_color(P.fans,vmath.vector4(1,1,1,f))
+    gui.set_position(P.fans,vmath.vector3(0,motion.travel((1-f)*-14),0));gui.set_color(P.fans,vmath.vector4(1,1,1,f))
     local t=L.stage(e,tl.track,motion.outcubic)
-    gui.set_position(P.track,vmath.vector3((1-t)*-24,0,0));gui.set_color(P.track,vmath.vector4(1,1,1,t))
+    gui.set_position(P.track,vmath.vector3(motion.travel((1-t)*-24),0,0));gui.set_color(P.track,vmath.vector4(1,1,1,t))
 end
 return M

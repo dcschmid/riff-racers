@@ -110,8 +110,9 @@ The suites use fixed simulation steps/seeds; synthetic geometry tests are not
 presented as Bullet/hardware tests. Existing native `smoke`, `input-smoke`,
 `pit-probe` and `pit-shots` remain available for their established scenarios.
 
-The complete content/gameplay validator includes full twelve-driver Legendary
-races on all five tracks and can take a long time. The engine-compatible lane
+The complete content/gameplay validator runs in parallel (about 6 minutes; `--quick` for the
+everyday loop, `--deep` for the production-length AI races): see `docs/validation.md`.
+It includes twelve-driver Legendary races on all five tracks. The engine-compatible lane
 used for this integration is `RIFF_QA_LUA='luajit -joff' ./tools/validate`;
 it runs every assertion and preserves the default portable Lua lane. Use
 `LP_NUM_THREADS=2 ./tools/defold smoke` to limit Mesa worker threads on a software

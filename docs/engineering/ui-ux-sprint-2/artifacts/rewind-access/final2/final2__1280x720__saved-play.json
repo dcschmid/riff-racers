@@ -1,0 +1,135 @@
+{
+  "tag": "final2",
+  "size": "1280x720",
+  "case": "saved-play",
+  "saved_play_trace": {
+    "state": "REWIND_PLAY",
+    "pending": "true",
+    "clips": "5",
+    "player": "true",
+    "library_play": "true",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "8",
+    "boxes": "3",
+    "surfaces": "0",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "7",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "saved_end_trace": {
+    "state": "TRACK_SELECT",
+    "pending": "false",
+    "clips": "-1",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "checks": [
+    {
+      "id": "SP-01",
+      "description": "one set saved (Esc ended the edit early, then Save)",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "files": [
+          "rewind-access-1844211-rewind-v1-1.json"
+        ]
+      }
+    },
+    {
+      "id": "SP-02",
+      "description": "SAVED HIGHLIGHTS opens the library",
+      "status": "PASS",
+      "detail": [
+        "REWIND_LIBRARY"
+      ]
+    },
+    {
+      "id": "SP-03",
+      "description": "Enter on the saved set plays it: the same playback screen, library play on, no new race result",
+      "status": "PASS",
+      "detail": {
+        "trace": {
+          "state": "REWIND_PLAY",
+          "pending": "true",
+          "clips": "5",
+          "player": "true",
+          "library_play": "true",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        },
+        "results_final": 1,
+        "before": 1
+      }
+    },
+    {
+      "id": "SP-04",
+      "description": "NEXT HIGHLIGHT works on a saved set",
+      "status": "PASS",
+      "detail": [
+        [
+          1,
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "SP-05",
+      "description": "Space pauses a saved replay",
+      "status": "PASS",
+      "detail": [
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "SP-06",
+      "description": "and resumes it",
+      "status": "PASS",
+      "detail": [
+        "REWIND_PLAY"
+      ]
+    },
+    {
+      "id": "SP-07",
+      "description": "END HIGHLIGHTS ends a saved replay on the track select (no save question, no results), library play off, nothing pending, the set still saved",
+      "status": "PASS",
+      "detail": {
+        "state": "TRACK_SELECT",
+        "trace": {
+          "state": "TRACK_SELECT",
+          "pending": "false",
+          "clips": "-1",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        },
+        "files": [
+          "rewind-access-1844211-rewind-v1-1.json"
+        ]
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

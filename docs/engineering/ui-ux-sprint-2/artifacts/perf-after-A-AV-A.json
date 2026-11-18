@@ -1,0 +1,109 @@
+{
+  "A": {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.race_seed=731",
+      "racing.weather=off",
+      "racing.preferences=dev-perf",
+      "racing.track=iron_chorus",
+      "racing.difficulty=warm_up",
+      "racing.devtools=1",
+      "racing.devtools_perf=1"
+    ],
+    "cpu_cores_main_thread": 0.944,
+    "cpu_cores_total": 1.014,
+    "description": "A normal gameplay: tools loaded, no recording, no debugger",
+    "frames": {
+      "avg_fps": 125.83,
+      "frames": 6928,
+      "max_frame_ms": 28.73,
+      "median_frametime_ms": 7.99,
+      "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+      "p95_ms_median_of_windows": 13.53,
+      "p99_ms_median_of_windows": 16.09,
+      "windows": 11,
+      "worst_window_p99_ms": 21.27
+    },
+    "gpu": {
+      "driver": "amdgpu",
+      "engine_gfx_busy_pct": 38.6,
+      "gtt_mib": 253.5,
+      "note": "process engine time and memory from amdgpu fdinfo; APU memory is shared DRAM, never add it to RSS",
+      "vram_mib": 174.5
+    },
+    "handle": null,
+    "host": {
+      "engine_version": "1.14.1",
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "name": "A",
+    "rr_lines": {
+      "bytes": 18295,
+      "count": 135,
+      "log_bytes_total": 22606
+    },
+    "rss_mib_start_end": [
+      435.0,
+      445.3
+    ],
+    "seconds": 60,
+    "track": "iron_chorus",
+    "variant": "debug"
+  },
+  "AV": {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.race_seed=731",
+      "racing.weather=off",
+      "racing.preferences=dev-perf",
+      "racing.track=iron_chorus",
+      "racing.difficulty=warm_up",
+      "racing.devtools=1",
+      "racing.devtools_perf=1",
+      "racing.hud_vector_font=1"
+    ],
+    "cpu_cores_main_thread": 0.935,
+    "cpu_cores_total": 1.005,
+    "description": "AV like A, with the HUD place numeral drawn in the runtime vector font (UI sprint 2 pilot, docs/engineering/ui-ux-sprint-2/06-vector-fonts.md)",
+    "frames": {
+      "avg_fps": 132.09,
+      "frames": 7273,
+      "max_frame_ms": 23.73,
+      "median_frametime_ms": 7.53,
+      "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+      "p95_ms_median_of_windows": 12.96,
+      "p99_ms_median_of_windows": 16.4,
+      "windows": 11,
+      "worst_window_p99_ms": 18.25
+    },
+    "gpu": {
+      "driver": "amdgpu",
+      "engine_gfx_busy_pct": 40.8,
+      "gtt_mib": 252.4,
+      "note": "process engine time and memory from amdgpu fdinfo; APU memory is shared DRAM, never add it to RSS",
+      "vram_mib": 174.5
+    },
+    "handle": null,
+    "host": {
+      "engine_version": "1.14.1",
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "name": "AV",
+    "rr_lines": {
+      "bytes": 18291,
+      "count": 135,
+      "log_bytes_total": 22602
+    },
+    "rss_mib_start_end": [
+      434.9,
+      399.8
+    ],
+    "seconds": 60,
+    "track": "iron_chorus",
+    "variant": "debug"
+  }
+}

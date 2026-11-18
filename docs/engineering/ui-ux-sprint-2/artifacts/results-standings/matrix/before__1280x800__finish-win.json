@@ -1,0 +1,36 @@
+{
+ "tag": "before",
+ "size": "1280x800",
+ "case": "finish-win",
+ "facts": null,
+ "actions": [
+  "champ_next",
+  "tables",
+  "results_next"
+ ],
+ "focus": 1,
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers its one next step first, FULL RESULTS and the details page",
+   "status": "PASS",
+   "detail": [
+    "champ_next",
+    "tables",
+    "results_next"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F-03",
+   "description": "the card facts are printed (a build before package 12 does not)",
+   "status": "N/A",
+   "detail": ""
+  }
+ ]
+}

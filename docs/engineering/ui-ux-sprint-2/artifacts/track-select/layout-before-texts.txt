@@ -1,0 +1,6 @@
+Sperrtexte der Streckenwahl auf dem unveränderten Stand (1280x720, frisches Profil, Layout-Audit, Quelle build/evidence/layout/pkg06-before):
+tracks-1.json: 
+tracks-2.json: Finish Iron Chorus in the top 3 | Finish Iron Chorus in the top 3 to unlock
+tracks-3.json: Finish Razorline Riot in the top 3 | Finish Razorline Riot in the top 3 to unlock
+tracks-4.json: Finish Cathedral Circuit in the top 3 | Finish Cathedral Circuit in the top 3 to unlock
+tracks-5.json: Finish Thunderforge in the top 3 | Finish Thunderforge in the top 3 to unlock

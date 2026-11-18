@@ -1,7 +1,6 @@
 -- The profile API and Settings/Pause origins are preserved; only presentation and departures are shared.
 local view=require "game.ui.common.view"
 local motion=require "game.ui.common.motion"
-local widgets=require "game.ui.common.widgets"
 local controls=require "game.ui.common.controls"
 local icons=require "game.ui.common.icons"
 local state=require "game.app.state"
@@ -11,6 +10,9 @@ local T=require "game.ui.common.setup.tokens"
 local model=require "game.ui.assists.model"
 local panel=require "game.ui.assists.panel"
 local dmodel=require "game.ui.difficulty.model"
+local core=require "game.ui.common.tokens"
+local layout=require "game.ui.common.layout"
+local words=require "game.ui.credits.wrap"
 local L=require "game.ui.difficulty.layout"
 local M={}
 local CARD={x=L.col,w=512,h=104,y=479,pitch=122}
@@ -19,10 +21,12 @@ local function build_cards(self)
     for i,row in ipairs(self.m.rows) do
         local y=CARD.y-(i-1)*CARD.pitch
         skin.button(self,CARD.x,y,CARD.w,row.name,row.id,{h=CARD.h,size=29,pad=25,dy=27,row=true,nudge=false})
-        for j,line in ipairs(widgets.wrap(row.description,43)) do
-            if j<=2 then skin.text(self,CARD.x+25,y-5-(j-1)*22,line,18,T.pale,CARD.w-50) end
-        end
-        self.toggles[i]=controls.toggle(self,CARD.x+CARD.w-72,y+27,108,43,row.on,{size=21,round=true,tau=T.motion.switch,on_color=T.orange})
+        -- measured wrap on the real font (credits/wrap.lua), two lines; a longer copy ends in "..." instead of losing its tail
+        local lines=layout.paragraph(words.lines,row.description,panel.BOX.card.size,CARD.w-50,panel.BOX.card.lines,self.measure)
+        for j,line in ipairs(lines) do skin.text(self,CARD.x+25,y-5-(j-1)*22,line,18,T.pale,CARD.w-50) end
+        -- ON is dark ink on the orange track (white on orange measured 2.5:1), OFF is white on the dark track; the word and the knob side say it too
+        self.toggles[i]=controls.toggle(self,CARD.x+CARD.w-72,y+27,108,43,row.on,{size=21,round=true,tau=T.motion.switch,on_color=T.orange,
+            label_on=core.surface.base,label_off=core.text.primary})
     end
 end
 local function build_promise(self)
@@ -62,6 +66,7 @@ function M.enter(self)
     end
     self.opts={origin=state.assists_return,tour=state.tour_pending,paused=paused,locked=paused and launch and launch.locked}
     self.m=model.build(state.settings,self.opts)
+    self.measure=require("game.ui.credits.measure").new()
     self.dm=dmodel.build{track=track.runtime,mode=state.mode,committed=state.settings.difficulty,tour=state.tour_pending}
     self.changed=-10;self.shown=math.max(1,math.min(self.focus,self.m.count))
     setup.begin(self,{identity="assists",paused=paused,world=(self.m.from_setup or paused) and world or nil,
@@ -80,7 +85,7 @@ function M.update(self,dt)
     local preview=self.focus<=self.m.count and self.focus or self.shown
     if preview~=self.shown then self.shown=preview;panel.show(self,preview);self.changed=self.time end
     local kp=motion.seg(self.time-self.changed,0,T.motion.swap,motion.outcubic)
-    local pos=gui.get_position(self.detailg);pos.x=pos.x+(1-kp)*12;gui.set_position(self.detailg,pos)
+    local pos=gui.get_position(self.detailg);pos.x=pos.x+motion.travel((1-kp)*12);gui.set_position(self.detailg,pos)
     local col=gui.get_color(self.detailg);col.w=col.w*kp;gui.set_color(self.detailg,col)
     for i,row in ipairs(self.m.rows) do controls.toggle_set(self.toggles[i],row.on,dt) end
     controls.toggle_set(self.d.big,self.m.rows[self.shown].on,dt);help_words(self)
@@ -88,6 +93,7 @@ function M.update(self,dt)
 end
 function M.action(self,name,action)
     if setup.blocked(self) then return end
+    if name=="hover" then view.hover(self,action.x,action.y);return end
     if view.move(self,name) then return end
     if name=="back" then setup.leave(self,"assists_back",true)
     elseif name=="left" or name=="right" then

@@ -1,0 +1,27 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "tracks",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "first_row_confirm": {
+  "command": "play",
+  "new_states": [
+   "TRACK_SELECT"
+  ],
+  "stayed_on_menu": false
+ },
+ "hub_confirm": {
+  "new_states": [],
+  "state_after": "CHAMPIONSHIP_SETUP"
+ },
+ "engine_errors": []
+}

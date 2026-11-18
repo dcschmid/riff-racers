@@ -3,9 +3,10 @@
 -- Only RESUME ever resumes the race; RETRY, TRACK SELECT and MAIN MENU can destroy it, so they ask first.
 local difficulty=require "game.core.race.difficulty"
 local dmodel=require "game.ui.difficulty.model"
+local hints=require "game.ui.common.hints"
 local M={}
 M.ITEMS={
-    {label="RESUME",command="resume"},
+    {label="RESUME RACE",command="resume"},
     {label="SETTINGS",command="pause_settings"},
     {label="RETRY",command="retry",confirm=true},
     {label="TRACK SELECT",command="track_select",confirm=true},
@@ -61,15 +62,7 @@ function M.act(c,name,command)
     if item then return "send",command end
     return nil
 end
--- Keycap words (three cells max).
-M.HELP={
-    keyboard={{"ARROWS / WASD","MOVE"},{"ENTER","SELECT"},{"ESC","RESUME"}},
-    gamepad={{"D-PAD / STICK","MOVE"},{"A","SELECT"},{"B / START","RESUME"}},
-    both={{"ARROWS / WASD / D-PAD","MOVE"},{"ENTER / A","SELECT"},{"ESC / B / START","RESUME"}},
-}
-M.DIALOG_HELP={
-    keyboard={{"ARROWS / WASD","MOVE"},{"ENTER","CONFIRM"},{"ESC","CANCEL"}},
-    gamepad={{"D-PAD / STICK","MOVE"},{"A","CONFIRM"},{"B","CANCEL"}},
-    both={{"ARROWS / WASD / D-PAD","MOVE"},{"ENTER / A","CONFIRM"},{"ESC / B","CANCEL"}},
-}
+-- Keycap words (three cells max), derived from the navigation roles (common/hints.lua; tests/ui_focus.lua pins them to the old wording).
+M.HELP=hints.words({{"move","MOVE"},{"confirm","SELECT"},{"resume","RESUME"}})
+M.DIALOG_HELP=hints.words({{"move","MOVE"},{"confirm","CONFIRM"},{"back","CANCEL"}})
 return M

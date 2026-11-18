@@ -1,0 +1,168 @@
+{
+ "tag": "final2-nov08",
+ "size": "1280x720",
+ "case": "legacy",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START NEW CHAMPIONSHIP",
+  "sub": "5 RACES / WARM-UP / 3 LAPS",
+  "error": "",
+  "secondary": [
+   "WATCH THE FINALE",
+   "FINAL STANDINGS",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "done",
+    "label": "5TH / +11 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "done",
+    "label": "1ST / +25 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "done",
+    "label": "6TH / +9 PTS",
+    "chip": "DONE"
+   }
+  ],
+  "card": {
+   "kind": "standing",
+   "texts": [
+    "FINAL STANDING / 5 RACES",
+    "1ST",
+    "78 PTS",
+    "YOU ARE THE CHAMPION"
+   ]
+  },
+  "has_card_field": true
+ },
+ "commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_ceremony",
+  "champ_table",
+  "champ_back"
+ ],
+ "focus": 3,
+ "standings_actions": [
+  "champ_ceremony",
+  "career",
+  "championship"
+ ],
+ "checks": [
+  {
+   "id": "G01",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "G02",
+   "description": "the old series is shown as a series (a standing card or a continue notice), not as unreadable",
+   "status": "PASS",
+   "detail": {
+    "kind": "standing",
+    "texts": [
+     "FINAL STANDING / 5 RACES",
+     "1ST",
+     "78 PTS",
+     "YOU ARE THE CHAMPION"
+    ]
+   }
+  },
+  {
+   "id": "G03",
+   "description": "the route shows five cards",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "G04",
+   "description": "STANDINGS opens the standings of the old series",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_STANDINGS"
+   ]
+  },
+  {
+   "id": "G05",
+   "description": "nothing on the way rewrote the old save (byte-identical)",
+   "status": "PASS",
+   "detail": {
+    "before": "a21ea0bdef2a97f57f537d89d0bbecad",
+    "after": "a21ea0bdef2a97f57f537d89d0bbecad"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

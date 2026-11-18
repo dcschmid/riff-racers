@@ -1,0 +1,10 @@
+demo_finale_probe.py, final code (UI sprint 2, package 15). 104 checks, 0 failed.
+recap        1280x720 13 PASS | 1280x800 13 PASS | 1920x1080 13 PASS
+recap-calm   1280x720 13 PASS
+recap-lost   1280x720 14 PASS
+skip         1280x720  4 PASS
+pad          1280x720  7 PASS
+mouse        1280x720  5 PASS
+series       1280x720 22 PASS (real saved series, restart of the engine on the same profile)
+GUI nodes CHAMPIONSHIP_CEREMONY: 485 (recap, three sizes) | 481 (title lost) | 482 (saved series) | 323 (REDUCED MOTION); before: 429
+The series case needed a second attempt in two of four first attempts (key of the intro skip lost, "no engine acknowledgement of Escape"); the probe repeats that key now and the case passed at the first attempt.

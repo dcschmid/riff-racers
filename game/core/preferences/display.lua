@@ -7,14 +7,21 @@
 -- The reboot accepts only six arguments: the display mode and loop guard always, then the graphics adapter, the
 -- standalone launcher session, the status file, the save profile name and the development project file in that priority.
 local schema=require "game.core.preferences.schema"
-local M={pending=false,render_cap=1}
+local wm=require "game.core.preferences.wm_fullscreen"
+local M={pending=false,render_cap=1,wm=wm}
 local function config(key,default) return sys.get_config_string(key,default) end
 function M.supported()
     local name=sys.get_sys_info().system_name
     return name=="Linux" or name=="Windows" or name=="Darwin"
 end
 function M.running_fullscreen() return sys.get_config_int("display.fullscreen",0)==1 end
-function M.wanted_fullscreen(profile) return schema.get(profile,"graphics.display_mode")=="FULLSCREEN" end
+-- FULLSCREEN and BORDERLESS both run as a fullscreen engine window; WINDOWED is the only window mode.
+function M.wanted_fullscreen(profile) return schema.get(profile,"graphics.display_mode")~="WINDOWED" end
+-- FULLSCREEN additionally asks the window manager for its real fullscreen state (Linux/X11, native extension riff_window);
+-- BORDERLESS keeps the plain borderless window Defold 1.13.1+ creates.
+function M.wants_wm(profile) return schema.get(profile,"graphics.display_mode")=="FULLSCREEN" end
+-- Whether the window-manager fullscreen can be offered at all (Settings lists BORDERLESS only then).
+function M.wm_listed() return M.supported() and wm.available() end
 function M.mismatch(profile) return M.supported() and M.wanted_fullscreen(profile)~=M.running_fullscreen() end
 -- Probes and review tools start windowed engines on purpose and must never restart themselves.
 function M.sync_enabled()
@@ -79,6 +86,58 @@ function M.fit_fullscreen()
     window.set_size(target.w,target.h);window.set_position(target.x,target.y)
     M.render_cap=math.min(target.mode_w/target.w,target.mode_h/target.h)
     if require("game.core.build_info").is_development() then print(string.format("RIFF_DISPLAY fitted %dx%d -> %dx%d at %d,%d (%s)",width,height,target.w,target.h,target.x,target.y,target.name)) end
+    return true
+end
+-- Brings the window manager's fullscreen state in line with the profile. true = nothing left to do (state verified, or not applicable).
+-- A request is verified on the next call, because the window manager answers asynchronously.
+function M.apply_wm(profile)
+    if not M.supported() or not M.running_fullscreen() or not wm.available() then return true end
+    local want=M.wants_wm(profile)
+    local active=wm.active()
+    if active==want then return true end
+    local ok,info=wm.request(want)
+    if require("game.core.build_info").is_development() then
+        print(string.format("RIFF_DISPLAY wm_fullscreen want=%s was=%s requested=%s (%s)",tostring(want),tostring(active),tostring(ok),tostring(info)))
+    end
+    return false
+end
+-- Applies the window-manager fullscreen with a few retries (the window may not be mapped yet at start-up, and the manager needs a moment to
+-- answer). When it never takes effect the borderless window is fitted to the screen as before. Returns true when an attempt was started.
+function M.start_wm(profile)
+    if not M.supported() or not M.running_fullscreen() or not M.sync_enabled() or not wm.available() then return false end
+    local tries=0
+    local step
+    step=function()
+        tries=tries+1
+        if M.apply_wm(profile) then M.wm_timer=nil;return end
+        if tries>=20 then
+            M.wm_timer=nil
+            if M.wants_wm(profile) and M.fit_fullscreen() then require("game.render.quality").set_render_cap(M.render_cap) end
+            return
+        end
+        M.wm_timer=timer.delay(.3,false,step)
+    end
+    if M.wm_timer then timer.cancel(M.wm_timer);M.wm_timer=nil end
+    step()
+    return true
+end
+-- Development probe (racing.wm_probe=1, debug engines only): switches the window-manager fullscreen on, off and on again and prints the
+-- state the window manager reports after each step (RIFF_WM_PROBE lines); used by the real-display check in docs/engineering/ui-ux-sprint-2.
+function M.wm_probe(profile)
+    local build=require "game.core.build_info"
+    if not build.is_development() or build.dev_config("racing.wm_probe","0")~="1" or not wm.available() then return false end
+    local steps={true,false,true}
+    local index=0
+    local function step()
+        index=index+1
+        if index>#steps then print("RIFF_WM_PROBE done");return end
+        local ok,info=wm.request(steps[index])
+        timer.delay(1.2,false,function()
+            print(string.format("RIFF_WM_PROBE step=%d want=%s sent=%s via=%s reported=%s",index,tostring(steps[index]),tostring(ok),tostring(info),tostring(wm.active())))
+            step()
+        end)
+    end
+    timer.delay(2,false,step)
     return true
 end
 function M.restart(profile)

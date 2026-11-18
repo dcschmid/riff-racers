@@ -6,8 +6,8 @@ M.categories={
  {id="audio",label="AUDIO",sub="Sound and music",icon="speaker"},
  {id="controls",label="CONTROLS",sub="Controller and keyboard",icon="gamepad"},
  {id="graphics",label="GRAPHICS",sub="Visual quality",icon="monitor"},
- {id="gameplay",label="GAMEPLAY",sub="Your race experience",icon="wheel"},
- {id="accessibility",label="ACCESSIBILITY",sub="Comfort and clarity",icon="accessibility"},
+ {id="gameplay",label="GAMEPLAY",sub="Race, camera and drivers",icon="wheel"},
+ {id="accessibility",label="ACCESSIBILITY",sub="HUD, motion and clarity",icon="accessibility"},
  {id="credits",label="CREDITS",sub="People and attributions",icon="list"},
 }
 M.tabs={"GENERAL","CONTROLLER","KEYBOARD"}
@@ -32,10 +32,21 @@ function M.rows(category,tab,available,paused,locked)
    description="Open Driving Assists to change auto recovery and track guidance. An active race keeps its starting assists."})
   out[#out+1]={id="replay_intro",type="button",label="REPLAY INTRO",sub=paused and "Available after this race" or "Watch the opening again",disabled=paused,description="Replays the opening sequence and returns here. Available outside a race."}
  elseif category=="credits" then
-  out[#out+1]={id="settings_credits",type="button",label="VIEW CREDITS",sub="People, tools and asset licences",disabled=paused,description="Read the project credits and registered third-party asset notices. Available outside a race."}
+  out[#out+1]={id="settings_credits",type="button",label="VIEW CREDITS",sub="People, tools and licences",disabled=paused,description="Read the project credits and registered third-party asset notices. Available outside a race."}
   if require("game.core.launcher").available() then out[#out+1]={id="check_updates",type="button",label="CHECK FOR UPDATES",sub="Open the update launcher",description="Opens the installed launcher. Close the game before installing an update."} end
  end
  return out
+end
+-- The values a selector offers on this machine. BORDERLESS only exists next to the window manager's real fullscreen (Linux/X11).
+function M.values(d)
+ if d.id=="graphics.display_mode" then
+  local ok,display=pcall(require,"game.core.preferences.display")
+  local wm=ok and type(display)=="table" and display.wm_listed and select(2,pcall(display.wm_listed))
+  local list={}
+  for _,v in ipairs(d.values) do if v~="BORDERLESS" or wm==true then list[#list+1]=v end end
+  return list
+ end
+ return d.values
 end
 function M.adjust(d,value,dir)
  if d.type=="toggle" then return not value end
@@ -44,7 +55,13 @@ function M.adjust(d,value,dir)
   local n=dir>0 and math.floor(grid+1e-7)+1 or math.ceil(grid-1e-7)-1
   return math.floor(math.max(d.min,math.min(d.max,d.min+n*d.step))*10000+.5)/10000
  end
- if d.values then for i,v in ipairs(d.values) do if v==value then return d.values[(i-1+dir)%#d.values+1] end end end
+ if d.values then
+  local list=M.values(d)
+  -- A stored value that is not offered here (BORDERLESS on a machine without a fullscreen-capable window manager) steps from the first entry.
+  local at=1
+  for i,v in ipairs(list) do if v==value then at=i;break end end
+  return list[(at-1+dir)%#list+1]
+ end
  return value
 end
 function M.preset(profile,category)
@@ -76,9 +93,11 @@ end
 -- Presentation timing, separate from schema defaults and actual preference application.
 function M.effect(d,paused,locked)
  if d.disabled then return "AVAILABLE AFTER THIS RACE" end
+ -- The opening cinematic is chosen when a race starts (app/race_options.lua), never in the middle of one.
+ if d.id=="gameplay.race_intro" then return "APPLIES FROM YOUR NEXT RACE" end
  if d.type=="binding" then return "APPLIES WHEN ASSIGNED" end
  if d.id=="assists" then return paused and (locked and "AFTER THIS TOUR" or "APPLIES FROM YOUR NEXT RACE") or "CHOOSE IN RACE SETUP" end
- if d.id=="graphics.display_mode" then return paused and "APPLIES ON NEXT LAUNCH" or "RESTART TO APPLY" end
+ if d.id=="graphics.display_mode" then return paused and "APPLIES ON NEXT LAUNCH" or "WINDOWED RESTARTS ONCE" end
  if d.id=="settings_credits" then return "OPENS CREDITS" end
  if d.id=="check_updates" then return "OPENS UPDATE LAUNCHER" end
  if d.id=="replay_intro" then return "PLAYS THE INTRO" end

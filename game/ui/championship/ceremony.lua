@@ -14,9 +14,12 @@ local crowd=require "game.ui.stage.crowd"
 local confetti=require "game.ui.stage.confetti"
 local fireworks=require "game.ui.stage.fireworks"
 local motion=require "game.ui.common.motion"
+local focus_model=require "game.ui.common.focus"
+local devices=require "game.core.input.devices"
 local M={}
 local TIER={{1,.79,.38},{.78,.84,.95},{.9,.55,.32}}
 local PLATE_Y=250
+local function probe() return require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" end
 local function catalog() return require "game.ui.presentation.catalog" end
 local function plate(self,slot,i)
     local g=view.group(self);self.into=g
@@ -26,7 +29,7 @@ local function plate(self,slot,i)
     view.box(self,517,360,5,96,{c[1],c[2],c[3],1})
     P.display(self,530,378,tostring(i),50,c,36)
     P.display(self,562,388,slot.name,22,P.white,own and 130 or 176)
-    P.text(self,562,360,slot.points.." PTS / "..slot.wins.." WINS",18,own and P.cyan or P.muted,176)
+    P.text(self,562,360,slot.points.." PTS / "..model.wins(slot.wins),18,own and P.cyan or P.muted,176)
     if not catalog()[slot.driver_id] then P.text(self,562,334,"CONCEPT ART",18,P.gold,176) end
     if own then view.box(self,735,394,44,20,P.cyan);local you=P.text(self,735,394,"YOU",18,P.ink,40);gui.set_pivot(you,gui.PIVOT_CENTER) end
     self.into=nil
@@ -41,8 +44,8 @@ function M.enter(self)
     local run=manager.active(state.settings,state.champ_world)
     if not run or not run.completed then C.begin(self,"WORLD CHAMPIONSHIP","RESULTS UNAVAILABLE");C.button(self,60,88,350,"Back to Career","career");C.finish(self);return end
     local world=require("game.core.championship.worlds").get(run.world_id)
-    local m=model.build(run,world)
-    self.run,self.m=run,m;self.carry.keep_clock=true;self.no_pop=true;self.animated=true;self.custom_footer=true
+    local m=model.build(run,world,state.settings)
+    state.podium_hush=false;self.run,self.m=run,m;self.carry.keep_clock=true;self.no_pop=true;self.animated=true;self.custom_footer=true
     self.accent=P.cyan;self.ui_theme=require("game.ui.common.theme").resolve(run.world_id,nil,self.theme_definitions)
     require("game.ui.common.setup.surface").ensure();require("game.ui.common.glow").ensure()
     local reduced=require("game.ui.common.calm")()
@@ -74,21 +77,21 @@ function M.enter(self)
         view.box(self,64,432,4,164,m.player_is_champion and gold or cyan)
         P.text(self,82,500,"YOUR CHAMPIONSHIP",18,cyan)
         P.display(self,80,462,m.you.ordinal,50,m.player_is_champion and gold or P.white,160)
-        P.text(self,82,420,m.you.points.." PTS / "..m.you.wins.." WINS",18,P.white,232)
+        P.text(self,82,420,m.you.points.." PTS / "..model.wins(m.you.wins),18,P.white,232)
         P.text(self,82,394,m.verdict,18,m.player_is_champion and gold or cyan,236)
     end
     self.into=nil
-    self.tables=tables.build(self,{table_rows=m.rows},run.driver_id)
+    self.tables=tables.build(self,{table_rows=m.rows,stages=m.stages,you=m.you,trophy=m.trophy},run.driver_id)
     local c={gold,cyan,pink,{1,1,1}}
     self.confetti=confetti.build(self,{count=reduced and 0 or 90,colors=c,x0=frame.x0,x1=frame.x1,top=frame.y1+20,bottom=frame.y0,start=podium.FINAL.enter[1]})
     self.confetti.o.enabled=true
     local bursts={};for i=1,6 do bursts[i]={x=250+i*130+(i%2)*40,y=470+(i*53)%170,at=podium.FINAL.enter[1]+.3+i*.42,color=c[i%3+1]} end
     self.fireworks=reduced and {} or fireworks.build(self,bursts,12)
     P.button(self,60,88,430,m.player_is_champion and "CELEBRATE & CONTINUE" or "CONTINUE","champ_done",true,{size=24,h=54})
-    self.table_button=P.button(self,515,88,330,"FULL STANDINGS","tables",false,{size=20})
+    self.table_button=P.button(self,515,88,330,model.WORDS.recap,"tables",false,{size=20})
     P.button(self,870,88,350,"MY RACING CAREER","champ_finish",false,{size=20})
     self.tables_open=require("game.core.build_info").dev_config("racing.show_tables","")=="1"   -- development captures only
-    P.finish(self,"ENTER / A  CONTINUE    Y / TAB  FULL STANDINGS    ESC / B  SKIP SHOW")
+    P.finish(self,model.footer(self.tables_open,true))
     if not self.carry.cue then
         local audio=require "game.ui.championship.audio"
         audio.play("championship_victory");self.carry.cue=true
@@ -98,6 +101,11 @@ function M.enter(self)
     end
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         print("SHOW_FINALE champion="..m.champion.driver_id.." player_place="..tostring(m.you and m.you.place).." player_champion="..tostring(m.player_is_champion))
+        -- What the recap says, for the probe, which compares it with the saved series: stage (track id : winner id : the player's result : points), season, trophy.
+        local stages={}
+        for i,s in ipairs(m.stages) do stages[i]=table.concat({s.track_id,tostring(s.winner_id),tostring(s.result),tostring(s.points)},":") end
+        print(string.format("SHOW_RECAP stages=%s season=%s trophy=%s",table.concat(stages,"|"),
+            m.you and (m.you.wins.."/"..m.you.podiums.."/"..m.you.points) or "none",m.trophy and (m.trophy.kind.."/"..m.trophy.title:gsub("%s","_").."/"..m.trophy.line:gsub("%s","_")) or "none"))
     end
 end
 local function stage_time(self)
@@ -131,19 +139,36 @@ function M.update(self,dt)
     local hide=1-math.min(1,self.table_k*1.4)
     local a=motion.seg(t,F.enter[1],F.enter[1]+.6,motion.outquad)*hide
     for _,n in pairs(self.head) do gui.set_color(n,vmath.vector4(1,1,1,a)) end
+    -- The plates hang under the real steps. In the wide shot of the finale the steps are closer than a plate is wide, and the champion's plate was covered by the two
+    -- others (measured: "MIKA BLAZE 120 PTS / 4 WINS" cut from 4.7 s, when it appears, to 8.3 s): podium.spread keeps them one plate apart, anchored on the winner's.
+    local at_x,at_y={},{}
+    for i in pairs(self.plates) do
+        local sx,sy=podium.plate(i,"final",t,reduced,PLATE_Y)
+        at_x[i],at_y[i]=sx or 640,sy or PLATE_Y
+    end
+    at_x=podium.spread(at_x)
     for i,p in pairs(self.plates) do
         local k=motion.seg(t,F.enter[i]+.3,F.enter[i]+.9,motion.outcubic)*hide
-        local sx,sy=podium.plate(i,"final",t,reduced,PLATE_Y)
-        gui.set_position(p.node,vmath.vector3((sx or 640)-640,(sy or PLATE_Y)-360-(1-k)*28,0));gui.set_color(p.node,vmath.vector4(1,1,1,k))
+        gui.set_position(p.node,vmath.vector3(at_x[i]-640,at_y[i]-360-motion.travel((1-k)*28),0));gui.set_color(p.node,vmath.vector4(1,1,1,k))
     end
     local k=motion.seg(t,F.enter[1]+1,F.enter[1]+1.7,motion.outquad)*hide
     gui.set_color(self.card,vmath.vector4(1,1,1,k));gui.set_position(self.card,vmath.vector3(motion.travel(-26)*(1-k),0,0))
     for _,s in pairs(self.standees) do place_standee(self,s,t,reduced);if self.table_k>.3 then gui.set_enabled(s.node,false) end end
     gui.set_enabled(self.tables,self.table_k>.02);gui.set_color(self.tables,vmath.vector4(1,1,1,self.table_k))
-    self.table_button.text=self.tables_open and "CLOSE STANDINGS" or "FULL STANDINGS"
+    self.table_button.text=self.tables_open and model.WORDS.close or model.WORDS.recap
     gui.set_text(self.table_button.label,self.table_button.text)
+    -- Esc / B means a different thing in each state (skip the show, close the recap, leave); the help line says which.
+    local running=t<F.done
+    local mode=self.tables_open and "open" or running and "show" or "calm"
+    if self.footer_mode~=mode then
+        self.footer_mode=mode;gui.set_text(self.footer,model.footer(self.tables_open,running))
+        if probe() then print("SHOW_FOOTER mode="..mode.." text="..model.footer(self.tables_open,running):gsub("%s+","_")) end
+    end
 end
-local function toggle(self) self.tables_open=not self.tables_open end
+local function toggle(self)
+    self.tables_open=not self.tables_open
+    if probe() then print("SHOW_RECAP_VIEW open="..tostring(self.tables_open)) end
+end
 local function skip(self)
     if state.ceremony_skip or (self.t0 and (self.time or 0)-self.t0>podium.FINAL.done) then return false end
     state.ceremony_skip=true
@@ -153,13 +178,27 @@ end
 function M.action(self,name,action)
     if not self.m then return C.action(self,name,action,"career") end
     if name=="page_next" or name=="page_prev" then toggle(self);return end
+    -- The press that skips the show and the presses that follow it in the same rhythm (each within the double-tap window of the last one swallowed) are one intention:
+    -- measured on the unchanged build, five Esc taps in 0.6 s took the player from the finale through the hub and the main menu to the title screen (the second tap
+    -- already left for the hub: champ_done also marks the ceremony seen), and five Enter taps left for the hub after the skip, before the final state was on screen:
+    -- the same defect as package 12's mashed Enter on the race finish. A press after a pause is deliberate. Clicks are never judged this way.
+    local function swallowed(skipped)
+        local now=devices.clock()
+        if skipped then self.mash_at=now;return true end
+        if focus_model.double_tap(self.mash_at,now) then self.mash_at=now;return true end
+        return false
+    end
     if name=="back" then
-        if skip(self) then return end
+        if swallowed(skip(self)) then return end
         if self.tables_open then toggle(self) else view.send("champ_done") end
         return
     end
     if name=="confirm" then
-        if skip(self) and not (action and action.x) then return end
+        if view.carried(action) then return end      -- the second half of a double tap that opened the ceremony must not skip its reveal
+        local pointer=action and action.x
+        local skipped=skip(self)
+        if pointer then if skipped then self.mash_at=devices.clock() end
+        elseif swallowed(skipped) then return end
         local command=view.target(self,action)
         if command=="tables" then toggle(self) elseif command then view.send(command) end
         return

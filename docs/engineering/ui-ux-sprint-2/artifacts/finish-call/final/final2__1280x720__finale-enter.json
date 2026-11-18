@@ -1,0 +1,24 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "finale-enter",
+ "states": [],
+ "skips": 1,
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "five Return taps in a burst skip the show once and leave nothing (no hub, no continue)",
+   "status": "PASS",
+   "detail": {
+    "states": [],
+    "skips": 1
+   }
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "pause",
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "view": {
+    "rows": "5",
+    "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+    "estimate": "36.1",
+    "total": "33.5"
+  },
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "32",
+    "boxes": "2",
+    "surfaces": "1",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "nodes": 50,
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds five highlights, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "O-04",
+      "description": "the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented",
+      "status": "PASS",
+      "detail": [
+        "PERFECT LANDING",
+        "HEAVY CONTACT",
+        "SHORTCUT SURPRISE",
+        "SHORTCUT SURPRISE",
+        "RACE TO THE LINE"
+      ]
+    },
+    {
+      "id": "O-05",
+      "description": "in the order the edit plays them: it builds toward the strongest moment (scores never fall)",
+      "status": "PASS",
+      "detail": {
+        "labels": [
+          "PERFECT LANDING",
+          "HEAVY CONTACT",
+          "SHORTCUT SURPRISE",
+          "SHORTCUT SURPRISE",
+          "RACE TO THE LINE"
+        ],
+        "scores": [
+          70,
+          75,
+          80,
+          80,
+          90
+        ]
+      }
+    },
+    {
+      "id": "O-06",
+      "description": "the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",
+      "status": "PASS",
+      "detail": {
+        "total": 33.5,
+        "estimate": 36.1
+      }
+    },
+    {
+      "id": "O-07",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text on the offer",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "32",
+        "boxes": "2",
+        "surfaces": "1",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "O-08",
+      "description": "focus starts on WATCH HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "id": "PA-01",
+      "description": "Space pauses the replay",
+      "status": "PASS",
+      "detail": [
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "PA-02",
+      "description": "the pause keeps the edit: pending, all five clips, the player alive",
+      "status": "PASS",
+      "detail": {
+        "state": "PAUSE",
+        "pending": "true",
+        "clips": "5",
+        "player": "true",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "true",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "PA-03",
+      "description": "SETTINGS from the replay pause holds the edit (pending, player alive, replay resume owned)",
+      "status": "PASS",
+      "detail": {
+        "state": "SETTINGS",
+        "trace": {
+          "state": "SETTINGS",
+          "pending": "true",
+          "clips": "5",
+          "player": "true",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "true",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "PA-04",
+      "description": "Esc leaves SETTINGS for the replay pause screen again, the focus on SETTINGS",
+      "status": "PASS",
+      "detail": {
+        "state": "PAUSE",
+        "focus": 2
+      }
+    },
+    {
+      "id": "PA-05",
+      "description": "Esc on the pause screen resumes the replay: the same edit, the player alive, nothing lost",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_PLAY",
+        "trace": {
+          "state": "REWIND_PLAY",
+          "pending": "true",
+          "clips": "5",
+          "player": "true",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "PA-06",
+      "description": "END HIGHLIGHTS on the pause screen stops the replay and asks the save question: pending, the player gone, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_SAVE",
+        "trace": {
+          "state": "REWIND_SAVE",
+          "pending": "true",
+          "clips": "5",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        },
+        "files": []
+      }
+    },
+    {
+      "id": "PA-07",
+      "description": "Discard: results, nothing pending, nothing kept, no file",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "0",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

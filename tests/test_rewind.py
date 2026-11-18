@@ -10,6 +10,9 @@ class RewindTests(unittest.TestCase):
     def test_flow_contract(self):
         self.assertEqual(run((ROOT/'tests/rewind_flow.lua').read_text()),0)
 
+    def test_ui_contract(self):
+        self.assertEqual(run((ROOT/'tests/rewind_ui.lua').read_text()),0)
+
     def test_storage_contract(self):
         self.assertEqual(run((ROOT/'tests/rewind_storage.lua').read_text()),0)
 

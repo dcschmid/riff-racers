@@ -1,0 +1,65 @@
+{
+ "result": {
+  "tag": "before",
+  "size": "1280x720",
+  "case": "commit-snow"
+ },
+ "checks": [
+  {
+   "id": "C01",
+   "description": "the selection was changed once before GO",
+   "status": "FAIL",
+   "detail": {
+    "first": "snow",
+    "changed": "snow"
+   }
+  },
+  {
+   "id": "C02",
+   "description": "the kart runs on the changed selection at GO (selection = grid compound = kart compound)",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "snow",
+      "grid": "snow",
+      "pick": "snow"
+     }
+    ],
+    "changed": "snow"
+   }
+  },
+  {
+   "id": "C03",
+   "description": "one countdown, one GO, one start (no second start)",
+   "status": "PASS",
+   "detail": {
+    "countdown": 1,
+    "racing": 1,
+    "go": 1
+   }
+  },
+  {
+   "id": "C04",
+   "description": "after GO the panel is gone and the choice is locked (no panel frame after the racing phase)",
+   "status": "PASS",
+   "detail": [
+    "countdown"
+   ]
+  },
+  {
+   "id": "C05",
+   "description": "a push after GO changes nothing (the compound stays)",
+   "status": "PASS",
+   "detail": {
+    "sel": "snow"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

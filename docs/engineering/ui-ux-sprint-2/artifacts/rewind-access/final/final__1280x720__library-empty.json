@@ -1,0 +1,71 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "library-empty",
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "7",
+    "boxes": "1",
+    "surfaces": "0",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "nodes": 17,
+  "checks": [
+    {
+      "id": "LE-01",
+      "description": "the library opens from the track select and is empty (no saved set in this profile)",
+      "status": "PASS",
+      "detail": [
+        "REWIND_LIBRARY"
+      ]
+    },
+    {
+      "id": "LE-02",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text on the empty library",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "7",
+        "boxes": "1",
+        "surfaces": "0",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "LE-03",
+      "description": "with no saved set the focus rests on BACK whatever is pressed",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "LE-04",
+      "description": "Esc leaves for the track select",
+      "status": "PASS",
+      "detail": [
+        "TRACK_SELECT"
+      ]
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

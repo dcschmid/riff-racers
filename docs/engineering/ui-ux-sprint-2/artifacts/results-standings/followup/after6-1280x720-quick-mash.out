@@ -1,0 +1,4 @@
+RESULT taps=[[0.0, 0], [0.12, 0], [0.24, 0], [0.36, 0], [0.48, 0]]
+RESULT loads=0
+CHECK PASS  Q-01 five Enter taps from the first frame on a Quick Race finish start nothing [{"states": []}]
+RESULTS STANDINGS after6 1280x720 quick-mash: 1 checks, 0 failed

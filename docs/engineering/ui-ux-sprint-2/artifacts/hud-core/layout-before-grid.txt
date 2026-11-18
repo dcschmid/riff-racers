@@ -1,0 +1,5 @@
+LAYOUT hud_grid_s90-clock2    1280x720  items=37  min_cap=11.71px clipped=0 edge=0 margin=0 small=0 tight=21 overlaps=0 spill=0 contrast_min=3.50 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.50<4.5 'PRESS ENTER / START TO RACE'
+LAYOUT SHOTS PASS 1280x720 hud_grid_s90
+SIZE_DONE 1280x720 rc=0 display_ok=yes 14:41:13
+ALL_DONE

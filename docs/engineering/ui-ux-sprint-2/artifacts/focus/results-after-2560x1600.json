@@ -1,0 +1,278 @@
+{
+ "strict": true,
+ "engine": "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+ "results": [
+  {
+   "case": "M1",
+   "description": "main menu reached with the controller alone",
+   "status": "PASS",
+   "detail": [
+    "play",
+    "championship",
+    "career",
+    "coop_lobby",
+    "settings",
+    "credits",
+    "quit"
+   ]
+  },
+  {
+   "case": "M2",
+   "description": "a fresh visit focuses the first row",
+   "status": "PASS",
+   "detail": 1
+  },
+  {
+   "case": "M3",
+   "description": "B out of Settings returns focus to the SETTINGS row",
+   "status": "PASS",
+   "detail": "wanted 5, got 5"
+  },
+  {
+   "case": "M4",
+   "description": "a visit through the title starts on the first row again",
+   "status": "PASS",
+   "detail": 1
+  },
+  {
+   "case": "M5",
+   "description": "double tap (60 ms) on CREDITS opens it exactly once",
+   "status": "PASS",
+   "detail": [
+    "SHELL_STATE CREDITS"
+   ]
+  },
+  {
+   "case": "M5b",
+   "description": "back from Credits returns to the CREDITS row",
+   "status": "PASS",
+   "detail": "wanted 6, got 6"
+  },
+  {
+   "case": "M10",
+   "description": "double tap (300 ms) across title -> main menu: the second tap chooses nothing",
+   "status": "N/A",
+   "detail": {
+    "states": [
+     "MAIN_MENU",
+     "TRACK_SELECT"
+    ],
+    "main_menu_after_first_tap_s": 0.61,
+    "seen_gap_s": 0.488,
+    "applies": false
+   }
+  },
+  {
+   "case": "M6",
+   "description": "D-pad held 1.0 s: first step at once, repeats after 0.32 s then every 0.1 s, none after the release",
+   "status": "PASS",
+   "detail": {
+    "steps": 5
+   }
+  },
+  {
+   "case": "M6b",
+   "description": "no step after the release",
+   "status": "PASS",
+   "detail": {
+    "before": 5,
+    "after": 5
+   }
+  },
+  {
+   "case": "M7",
+   "description": "D-pad down + stick up held together: after the stick press only the newest direction repeats",
+   "status": "PASS",
+   "detail": {
+    "steps": [
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "rows": 7
+   }
+  },
+  {
+   "case": "M8",
+   "description": "unplugging the controller in the menu does not end the game",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "case": "M8b",
+   "description": "after replugging, the first D-pad press moves focus by one row",
+   "status": "PASS",
+   "detail": {
+    "before": 2,
+    "events": [
+     3
+    ]
+   }
+  },
+  {
+   "case": "M9",
+   "description": "keyboard down, pad down, keyboard up, pad up: four single steps, back where it started",
+   "status": "PASS",
+   "detail": {
+    "start": 3,
+    "events": [
+     4,
+     5,
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "case": "T1",
+   "description": "double tap (300 ms) on QUICK RACE: the second tap does not choose RACE SETUP on the track screen",
+   "status": "N/A",
+   "detail": {
+    "states": [
+     "TRACK_SELECT",
+     "DIFFICULTY"
+    ],
+    "seen_gap_s": 0.48
+   }
+  },
+  {
+   "case": "T2",
+   "description": "double tap (300 ms) on RACE SETUP: the second tap does not start the race from the difficulty screen",
+   "status": "N/A",
+   "detail": {
+    "states": [
+     "DIFFICULTY",
+     "RACE_LOADING"
+    ],
+    "seen_gap_s": 0.488
+   }
+  },
+  {
+   "case": "P1",
+   "description": "Pause opens with Start and the menu focuses RESUME",
+   "status": "PASS",
+   "detail": 1
+  },
+  {
+   "case": "P2",
+   "description": "the dialog opens on NO (its first button)",
+   "status": "PASS",
+   "detail": 1
+  },
+  {
+   "case": "P2b",
+   "description": "the dialog is one level deep",
+   "status": "PASS",
+   "detail": [
+    "1"
+   ]
+  },
+  {
+   "case": "P3",
+   "description": "B cancels the dialog and focus returns to the RETRY row",
+   "status": "PASS",
+   "detail": "wanted 3, got 3"
+  },
+  {
+   "case": "P3b",
+   "description": "the dialog stack is empty again",
+   "status": "PASS",
+   "detail": [
+    "0"
+   ]
+  },
+  {
+   "case": "P4",
+   "description": "A on the default NO cancels and returns to the RETRY row",
+   "status": "PASS",
+   "detail": 3
+  },
+  {
+   "case": "P5",
+   "description": "three rapid taps on RETRY never send the restart (the dialog defaults to NO)",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "case": "P9",
+   "description": "double tap (60 ms) on YES, RETRY: the second tap does not skip the race intro",
+   "status": "PASS",
+   "detail": [
+    "SHELL_STATE RACE_INTRO"
+   ]
+  },
+  {
+   "case": "T3",
+   "description": "double tap (60 ms) on YES, TRACK SELECT: the second tap does not choose RACE SETUP",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "TRACK_SELECT"
+    ],
+    "seen_gap_s": 0.245
+   }
+  },
+  {
+   "case": "P6",
+   "description": "D-pad right moves to YES",
+   "status": "PASS",
+   "detail": 2
+  },
+  {
+   "case": "P7",
+   "description": "double tap (60 ms) on YES, MAIN MENU: the command is sent once",
+   "status": "PASS",
+   "detail": {
+    "main_menu_states": 1,
+    "showcase": 1,
+    "switch_s": 0.48
+   }
+  },
+  {
+   "case": "P8",
+   "description": "the second tap did not act on the main menu behind it",
+   "status": "PASS",
+   "detail": [
+    "SHELL_STATE MAIN_MENU"
+   ]
+  },
+  {
+   "case": "P10",
+   "description": "double click on YES (pixel position fixed for 1280x720)",
+   "status": "N/A",
+   "detail": "window size"
+  },
+  {
+   "case": "K1",
+   "description": "focus page: the first focus is NORMAL",
+   "status": "PASS",
+   "detail": [
+    1
+   ]
+  },
+  {
+   "case": "K2",
+   "description": "focus page, D-pad down x5: 2 (EXPLAINS, readable), then 5, 1, 2, 5: never the SKIPPED (3) or HIDDEN (4) button",
+   "status": "PASS",
+   "detail": [
+    2,
+    5,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "case": "K3",
+   "description": "focus page, D-pad up x3: 2, 1, 5",
+   "status": "PASS",
+   "detail": [
+    2,
+    1,
+    5
+   ]
+  }
+ ]
+}

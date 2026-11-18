@@ -11,7 +11,7 @@ controllers: one pad claiming P1, then two pads joining in reverse connection or
 Shots go to build/evidence/coop/<size>/ and are inspected by eye; there is no pixel diff. The window is resized with
 racing.menu_window, so run under Xvfb sized to at least the requested window (./tools/defold does).
 Set COOP_SHOTS_DIR to capture outside the repository. Fixture saves and pads are always removed."""
-import os,sys,time
+import os,re,sys,time
 from pathlib import Path
 import menu_probe
 from menu_probe import Run,ROOT,key
@@ -20,6 +20,14 @@ from virtual_gamepad import Gamepad
 from engine_args import evidence_dir
 
 BUDGET=1000
+# The lobby labels a controller "CONTROLLER <engine gamepad index + 1>" (game/core/input/devices.lua). The fixture's uinput pads are not
+# CONTROLLER 1 and 2 when the host already has a gamepad: this laptop's keyboard module registers one (Gamepad 0), so the first fixture pad
+# is Gamepad 1 = CONTROLLER 2. PAD[n] is the label of the n-th fixture pad; set_pads() derives it from the engine's own device log.
+PAD={1:'CONTROLLER 1',2:'CONTROLLER 2'}
+def set_pads(run):
+    host={int(i) for i in re.findall(r"INFO:INPUT: Gamepad (\d+) '(?!Microsoft X-Box 360 pad)",run.log.read_text())}
+    PAD[1]='CONTROLLER %d'%(len(host)+1);PAD[2]='CONTROLLER %d'%(len(host)+2)
+    if host:print('COOP SHOTS: %d host gamepad(s) present before the fixture pads, fixture pads are %s and %s'%(len(host),PAD[1],PAD[2]),flush=True)
 def session(size,label,extra=()):
     args=['--config=racing.menu_window='+size,'--config=racing.boot_mode=track_select',*extra]
     run=Run('coop-%s-%s'%(label,size),'coop-shots-%s-%s-%d'%(label,size,os.getpid()),args)
@@ -48,6 +56,8 @@ def to_lobby(run):
     run.wait('SHELL_STATE TRACK_SELECT');run.wait('SHELL_SCENE showcase');time.sleep(1)
     press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU')
     menu_probe.main_focus(run,'coop_lobby',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
+    time.sleep(.6)      # package 02: a Confirm <0.4 s after the one that entered the lobby is a double tap and joins nobody
+    set_pads(run)
 def latest_lobby(run):
     return [line for line in run.log.read_text().splitlines() if 'SHELL_LOBBY ' in line][-1]
 def held_join(run):
@@ -73,20 +83,20 @@ def lobby(size,out):
         press(run,'Escape');assert 'p1=empty:-' in latest_lobby(run),'Back again must leave P1';shot('p1-left')
         press(run,'Return');press(run,'Return')
         pad=Gamepad();pads.append(pad);time.sleep(1.2);shot('controller-connected',.3)
-        button(run,pad);run.wait('p2=joined:CONTROLLER 1');shot('p2-joined')
+        button(run,pad);run.wait('p2=joined:'+PAD[1]);shot('p2-joined')
         button(run,pad);run.wait('level=band');shot('band-ready',1.0)
         # Unplug: the card says DISCONNECTED, Continue is withdrawn and nobody else's slot moves.
-        pad.close();run.wait('SHELL_DISCONNECTED COOP_LOBBY');run.wait('p2=lost:CONTROLLER 1 level=lost');shot('disconnected')
+        pad.close();run.wait('SHELL_DISCONNECTED COOP_LOBBY');run.wait('p2=lost:'+PAD[1]+' level=lost');shot('disconnected')
         pad=Gamepad();pads.append(pad);time.sleep(1.2);shot('replugged-available',.3)
-        button(run,pad);run.wait('p2=ready:CONTROLLER 1 level=band');shot('reclaimed')
+        button(run,pad);run.wait('p2=ready:'+PAD[1]+' level=band');shot('reclaimed')
         press(run,'Return');run.wait('SHELL_STATE COOP_SELECT');time.sleep(.8);capture(out,'select-single')
         press(run,'Down');time.sleep(.6);capture(out,'select-tour')
         press(run,'Escape');run.wait('SHELL_STATE COOP_LOBBY')
-        run.wait('SHELL_LOBBY p1=ready:KEYBOARD p2=ready:CONTROLLER 1 level=band');shot('back-keeps-band')
+        run.wait('SHELL_LOBBY p1=ready:KEYBOARD p2=ready:'+PAD[1]+' level=band');shot('back-keeps-band')
         # Unplug while Co-op Select is open: the modes are blocked and focus moves to BACK TO LOBBY.
         press(run,'Return');run.wait('SHELL_STATE COOP_SELECT');time.sleep(.6)
         pad.close();run.wait('SHELL_DISCONNECTED COOP_SELECT');run.wait('SHELL_FOCUS COOP_SELECT 3');shot('select-disconnected')
-        press(run,'Escape');run.wait('SHELL_STATE COOP_LOBBY');run.wait('p2=lost:CONTROLLER 1 level=lost')
+        press(run,'Escape');run.wait('SHELL_STATE COOP_LOBBY');run.wait('p2=lost:'+PAD[1]+' level=lost')
         # Leaving and reopening from Main Menu discards the old band, retaining real device detection.
         for _ in range(4):press(run,'Escape')
         run.wait('SHELL_STATE MAIN_MENU');menu_probe.main_focus(run,'coop_lobby',lambda name:press(run,name));press(run,'Return');run.wait('SHELL_STATE COOP_LOBBY')
@@ -103,20 +113,20 @@ def controllers(size,out):
     try:
         to_lobby(run)
         pads.append(Gamepad());time.sleep(1.2)
-        button(run,pads[0]);assert 'p1=joined:CONTROLLER 1 p2=empty:-' in latest_lobby(run),'one controller can join P1 without keyboard'
-        button(run,pads[0]);assert 'p1=ready:CONTROLLER 1 p2=empty:-' in latest_lobby(run),'one controller can ready P1'
-        button(run,pads[0],305,'pad_back');assert 'p1=joined:CONTROLLER 1 p2=empty:-' in latest_lobby(run),'one controller can unready P1'
+        button(run,pads[0]);assert 'p1=joined:'+PAD[1]+' p2=empty:-' in latest_lobby(run),'one controller can join P1 without keyboard'
+        button(run,pads[0]);assert 'p1=ready:'+PAD[1]+' p2=empty:-' in latest_lobby(run),'one controller can ready P1'
+        button(run,pads[0],305,'pad_back');assert 'p1=joined:'+PAD[1]+' p2=empty:-' in latest_lobby(run),'one controller can unready P1'
         button(run,pads[0],305,'pad_back');assert 'p1=empty:- p2=empty:-' in latest_lobby(run),'one controller can leave P1'
         pads.append(Gamepad());time.sleep(1.2)
-        button(run,pads[1]);assert 'p1=joined:CONTROLLER 2 p2=empty:-' in latest_lobby(run),'second controller can join P1 first'
-        button(run,pads[0]);assert 'p2=joined:CONTROLLER 1' in latest_lobby(run),'first controller then owns P2'
-        button(run,pads[1]);assert 'p1=ready:CONTROLLER 2 p2=joined:CONTROLLER 1' in latest_lobby(run),'P1 input cannot ready P2'
+        button(run,pads[1]);assert 'p1=joined:'+PAD[2]+' p2=empty:-' in latest_lobby(run),'second controller can join P1 first'
+        button(run,pads[0]);assert 'p2=joined:'+PAD[1] in latest_lobby(run),'first controller then owns P2'
+        button(run,pads[1]);assert 'p1=ready:'+PAD[2]+' p2=joined:'+PAD[1] in latest_lobby(run),'P1 input cannot ready P2'
         button(run,pads[0]);assert 'level=band' in latest_lobby(run),'both controllers ready'
         time.sleep(1);capture(out,'lobby-two-controllers-ready')
-        button(run,pads[1],305,'pad_back');assert 'p1=joined:CONTROLLER 2 p2=ready:CONTROLLER 1' in latest_lobby(run),'controller Back only unreadies owner'
-        button(run,pads[1],305,'pad_back');assert 'p1=empty:- p2=ready:CONTROLLER 1' in latest_lobby(run),'controller Back leaves owner'
+        button(run,pads[1],305,'pad_back');assert 'p1=joined:'+PAD[2]+' p2=ready:'+PAD[1] in latest_lobby(run),'controller Back only unreadies owner'
+        button(run,pads[1],305,'pad_back');assert 'p1=empty:- p2=ready:'+PAD[1] in latest_lobby(run),'controller Back leaves owner'
         button(run,pads[1]);button(run,pads[1]);assert 'level=band' in latest_lobby(run),'controller can rejoin and ready'
-        pads[0].close();run.wait('p2=lost:CONTROLLER 1 level=lost')
+        pads[0].close();run.wait('p2=lost:'+PAD[1]+' level=lost')
         time.sleep(.8);capture(out,'lobby-two-controllers-disconnected')
         print('COOP SHOTS',size,'controllers ok, max nodes',check_log(run,'controllers',('COOP_LOBBY',)))
     finally:

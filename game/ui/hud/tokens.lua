@@ -13,7 +13,7 @@ M.warm={1,.55,.16,1}      -- Groove building
 M.ready={.35,.85,1,1}     -- Amplify ready
 M.amplify={1,.3,.85,1}    -- Amplify active
 M.warn=core.action.danger       -- lost place, wrong way, final lap
-M.good={.5,.95,.65,1}     -- improved time
+M.good=core.status.success.color     -- improved time (the shared status green)
 M.dim={.34,.36,.5,.55}    -- empty meter segment
 M.pip_off={.22,.24,.3,.8}
 M.tiers={{1,.72,.2,1},{.3,.85,1,1},{1,.25,.85,1}}
@@ -24,6 +24,9 @@ M.pool_alpha=.34          -- the soft pool of shadow behind a corner cluster (it
 M.fallback_accent=core.action.primary
 local function mix(a,b,t) return {a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t,a[4] or 1} end
 M.mix=mix
+-- Halfway between the muted and the primary text role: for names and units that sit over the live 3D scene (the rival names, the speed unit). The muted role measured
+-- 4.4:1 against the median background around them in the layout audit (docs/engineering/ui-ux-sprint-2/02-design-system.md C8); this one is above 5.
+M.soft=mix(M.muted,M.white,.5)
 -- Compatibility helpers use the same contrast-safe derivation as the shell theme.
 local theme=require "game.ui.common.theme"
 function M.accent(env) return theme.accent(env and env.accent,M.fallback_accent) end
@@ -41,6 +44,7 @@ M.copy={
     trophy={gold="GOLD TROPHY",silver="SILVER TROPHY",bronze="BRONZE TROPHY"},
     crowd={gold="THE CROWD GOES WILD",silver="THE CROWD IS ROARING",bronze="THE CROWD IS WITH YOU",none="KEEP THE RIFF GOING"},
     -- Rivalry (docs/rivalry.md): shown only when an AI racer's memory of YOU escalates to rival or beyond (level 3-5), or cools down.
+    tyre_damage="TYRES",      -- the tag of the tyre damage callout (the cause is its title, the level its sub line)
     rivalry="RIVALRY",rivalry_sub={[3]="IS NOW A RIVAL",[4]="HOLDS A GRUDGE",[5]="WANTS PAYBACK"},calms=" CALMS DOWN",
 }
 return M

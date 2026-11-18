@@ -3,8 +3,9 @@
 -- at the top-left safe corner, y negative downward.
 local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
+local layout=require "game.ui.hud.layout"
 local M={}
-local ROW_Y={ahead=-153,behind=-171}
+local ROW_Y={ahead=-153,behind=-175}      -- 22 unit pitch: the gap is a value-tier number (layout.TEXT)
 local ARM=8
 local function chevron(scene,g,y,up)
     local a=ui.box(scene,g,5,y,2.5,ARM,{pivot=gui.PIVOT_CENTER})
@@ -17,7 +18,7 @@ function M.build(scene,g)
     for _,key in ipairs({"ahead","behind"}) do
         local y=ROW_Y[key]
         w.rows[key]={mark=chevron(scene,g,y,key=="ahead"),
-            name=ui.text(scene,g,22,y,{scale=18/22,maxw=130}),gap=ui.text(scene,g,226,y,{scale=18/22,pivot=gui.PIVOT_E})}
+            name=ui.text(scene,g,22,y,{scale=18/22,maxw=130}),gap=ui.text(scene,g,226,y,{scale=layout.scale("value"),pivot=gui.PIVOT_E})}
         w.last[key]={}
     end
     return w
@@ -33,7 +34,7 @@ function M.apply(w,v)
             if last.text~=r.text then last.text=r.text;ui.put(row.gap,r.text) end
             local c=key=="ahead" and tokens.cyan or tokens.muted
             for _,box in ipairs(row.mark) do ui.tint(box,c) end
-            ui.tint(row.name,tokens.muted);ui.tint(row.gap,r.fin and tokens.gold or key=="ahead" and tokens.white or tokens.muted)
+            ui.tint(row.name,tokens.soft);ui.tint(row.gap,r.fin and tokens.gold or key=="ahead" and tokens.white or tokens.muted)
         end
     end
 end

@@ -1,0 +1,55 @@
+{
+ "result": {
+  "tag": "before",
+  "size": "1280x720",
+  "case": "hold-rain",
+  "sel_sequence": {
+   "start": "wet",
+   "held_1s": "wet",
+   "through_go": "wet",
+   "steps": 0
+  }
+ },
+ "checks": [
+  {
+   "id": "H01",
+   "description": "a key held down is exactly one step",
+   "status": "FAIL",
+   "detail": {
+    "steps": 0,
+    "first": "wet",
+    "during": "wet"
+   }
+  },
+  {
+   "id": "H02",
+   "description": "the selection does not move again while the key is held through GO",
+   "status": "PASS",
+   "detail": {
+    "during": "wet",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "H03",
+   "description": "the kart starts on the selection (the held key is not queued up as steering)",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ],
+    "selection": "wet"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

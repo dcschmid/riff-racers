@@ -1,0 +1,291 @@
+{
+ "result": {
+  "tag": "smoke",
+  "size": "1280x720",
+  "case": "grid-clear-skip",
+  "scenario": {
+   "track": "razorline_riot",
+   "state": "clear",
+   "seed": "731",
+   "intro": "skip"
+  },
+  "waiting": true,
+  "t_intro_to_first_panel_s": 0.69,
+  "panel_lines": [
+   {
+    "t": "0.01",
+    "show": "1",
+    "phase": "ready",
+    "cd": "3.00",
+    "sel": "dry",
+    "cards": "2",
+    "hint": "STEER < > TO CHANGE",
+    "now": "NOW  CLEAR",
+    "road": "ROAD  DRY",
+    "sure": "~ UNSURE",
+    "head": "TYRES",
+    "lock": "AUTO START 10 S",
+    "detail": "SPEED~DRY_ROAD~BEST_GRIP~RECOMMENDED~sel|RAIN~WET_ROAD~-9%_GRIP~~-",
+    "chips": [
+     "EARLY DRY",
+     "MID DRY",
+     "LATE RAIN? ~45%"
+    ],
+    "who": "MIKA BLAZE  /  HARD ROCK KART",
+    "start": "START_RACE/ENTER_/_A",
+    "card_detail": [
+     {
+      "label": "SPEED",
+      "suits": "DRY ROAD",
+      "grip": "BEST GRIP",
+      "tag": "RECOMMENDED",
+      "selected": true
+     },
+     {
+      "label": "RAIN",
+      "suits": "WET ROAD",
+      "grip": "-9% GRIP",
+      "tag": "",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "t": "0.56",
+    "show": "1",
+    "phase": "countdown",
+    "cd": "2.98",
+    "sel": "dry",
+    "cards": "2",
+    "hint": "STEER < > TO CHANGE",
+    "now": "NOW  CLEAR",
+    "road": "ROAD  DRY",
+    "sure": "~ UNSURE",
+    "head": "TYRES",
+    "lock": "LOCKS AT GO",
+    "detail": "SPEED~DRY_ROAD~BEST_GRIP~RECOMMENDED~sel|RAIN~WET_ROAD~-9%_GRIP~~-",
+    "chips": [
+     "EARLY DRY",
+     "MID DRY",
+     "LATE RAIN? ~45%"
+    ],
+    "who": "MIKA BLAZE  /  HARD ROCK KART",
+    "start": "-",
+    "card_detail": [
+     {
+      "label": "SPEED",
+      "suits": "DRY ROAD",
+      "grip": "BEST GRIP",
+      "tag": "RECOMMENDED",
+      "selected": true
+     },
+     {
+      "label": "RAIN",
+      "suits": "WET ROAD",
+      "grip": "-9% GRIP",
+      "tag": "",
+      "selected": false
+     }
+    ]
+   },
+   {
+    "t": "3.53",
+    "show": "0",
+    "chips": [],
+    "card_detail": []
+   }
+  ],
+  "panel_shown_frames": 2,
+  "hud_clock_first_panel": "0.01",
+  "hud_clock_panel_hidden": "3.53",
+  "go_line": [
+   {
+    "compound": "dry",
+    "grid": "dry",
+    "pick": "dry"
+   }
+  ],
+  "kart_zone_changed_percent": 0.4
+ },
+ "checks": [
+  {
+   "id": "G01",
+   "description": "the panel is drawn before GO (a HUD_TYRES show=1 line exists)",
+   "status": "PASS",
+   "detail": {
+    "lines": 3
+   }
+  },
+  {
+   "id": "G02",
+   "description": "the panel appears when the opening is over (the HUD is covered during the cinematic): HUD clock of the first frame < 0.3 s",
+   "status": "PASS",
+   "detail": {
+    "t": "0.01",
+    "phase": "ready"
+   }
+  },
+  {
+   "id": "G03",
+   "description": "the conditions name the real sky (CLEAR) and the road",
+   "status": "PASS",
+   "detail": {
+    "now": "NOW  CLEAR",
+    "road": "ROAD  DRY"
+   }
+  },
+  {
+   "id": "G04",
+   "description": "the hint says how to choose (STEER < >)",
+   "status": "PASS",
+   "detail": {
+    "hint": "STEER < > TO CHANGE"
+   }
+  },
+  {
+   "id": "G05",
+   "description": "three forecast stretches (EARLY / MID / LATE) are listed",
+   "status": "PASS",
+   "detail": {
+    "chips": [
+     "EARLY DRY",
+     "MID DRY",
+     "LATE RAIN? ~45%"
+    ]
+   }
+  },
+  {
+   "id": "G06",
+   "description": "the compounds on offer are exactly the real ones (SPEED + RAIN)",
+   "status": "PASS",
+   "detail": [
+    "SPEED",
+    "RAIN"
+   ]
+  },
+  {
+   "id": "G07",
+   "description": "the grip line is the forecast's own number: at least one BEST GRIP, any other -N% GRIP with N between 1 and 22 (the model's cap)",
+   "status": "PASS",
+   "detail": [
+    "BEST GRIP",
+    "-9% GRIP"
+   ]
+  },
+  {
+   "id": "G08",
+   "description": "exactly one compound is marked RECOMMENDED and it is selected by default",
+   "status": "PASS",
+   "detail": [
+    [
+     "SPEED",
+     "RECOMMENDED",
+     true
+    ],
+    [
+     "RAIN",
+     "",
+     false
+    ]
+   ]
+  },
+  {
+   "id": "G09",
+   "description": "each compound says what it is for (DRY ROAD / WET ROAD / SNOW ROAD)",
+   "status": "PASS",
+   "detail": [
+    "DRY ROAD",
+    "WET ROAD"
+   ]
+  },
+  {
+   "id": "G10",
+   "description": "the recommendation is preselected: doing nothing is a valid choice (dry)",
+   "status": "PASS",
+   "detail": {
+    "sel": "dry"
+   }
+  },
+  {
+   "id": "G11",
+   "description": "the start card names driver and kart of the player (MIKA BLAZE  /  HARD ROCK KART)",
+   "status": "PASS",
+   "detail": {
+    "who": "MIKA BLAZE  /  HARD ROCK KART"
+   }
+  },
+  {
+   "id": "G12",
+   "description": "the kart starts on the compound the panel had selected",
+   "status": "PASS",
+   "detail": {
+    "compound": "dry",
+    "grid": "dry",
+    "pick": "dry"
+   }
+  },
+  {
+   "id": "G13",
+   "description": "one countdown and one GO: each phase marker appears exactly once",
+   "status": "PASS",
+   "detail": {
+    "countdown": 1,
+    "racing": 1,
+    "go_lines": 1
+   }
+  },
+  {
+   "id": "G14",
+   "description": "the panel leaves the player's own kart visible (changed share of its zone is small)",
+   "status": "PASS",
+   "detail": {
+    "percent": 0.4,
+    "zone": [
+     540,
+     480,
+     740,
+     620
+    ]
+   }
+  },
+  {
+   "id": "W01",
+   "description": "the grid waits exactly when the forecast asks for a call (a stretch that is not DRY, or a compound other than SPEED recommended)",
+   "status": "PASS",
+   "detail": {
+    "waiting": true,
+    "chips": [
+     "EARLY DRY",
+     "MID DRY",
+     "LATE RAIN? ~45%"
+    ],
+    "sel": "dry"
+   }
+  },
+  {
+   "id": "W02",
+   "description": "while it waits the right panel carries START RACE with its key (ENTER / A) and counts the wait (AUTO START 10 S)",
+   "status": "PASS",
+   "detail": {
+    "start": "START_RACE/ENTER_/_A",
+    "lock": "AUTO START 10 S"
+   }
+  },
+  {
+   "id": "W04",
+   "description": "Enter ends the wait: the countdown began and no wait is drawn any more",
+   "status": "PASS",
+   "detail": {
+    "countdown_lines_with_start": [
+     "-"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

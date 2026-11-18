@@ -1,0 +1,1678 @@
+[
+  {
+    "screen": "main-menu/1280x720/co-op-selected.png",
+    "status": "changed",
+    "changed": 0.00704,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "main-menu__1280x720__co-op-selected-compare.png"
+  },
+  {
+    "screen": "main-menu/1280x720/main-menu.png",
+    "status": "changed",
+    "changed": 0.00375,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "main-menu__1280x720__main-menu-compare.png"
+  },
+  {
+    "screen": "main-menu/1280x720/returned.png",
+    "status": "changed",
+    "changed": 0.00705,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "main-menu__1280x720__returned-compare.png"
+  },
+  {
+    "screen": "main-menu/1280x800/co-op-selected.png",
+    "status": "changed",
+    "changed": 0.00636,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "main-menu__1280x800__co-op-selected-compare.png"
+  },
+  {
+    "screen": "main-menu/1280x800/main-menu.png",
+    "status": "changed",
+    "changed": 0.00338,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "main-menu__1280x800__main-menu-compare.png"
+  },
+  {
+    "screen": "main-menu/1280x800/returned.png",
+    "status": "changed",
+    "changed": 0.00338,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "main-menu__1280x800__returned-compare.png"
+  },
+  {
+    "screen": "main-menu/1920x1080/co-op-selected.png",
+    "status": "changed",
+    "changed": 0.00322,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "main-menu__1920x1080__co-op-selected-compare.png"
+  },
+  {
+    "screen": "main-menu/1920x1080/main-menu.png",
+    "status": "changed",
+    "changed": 0.00322,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "main-menu__1920x1080__main-menu-compare.png"
+  },
+  {
+    "screen": "main-menu/1920x1080/returned.png",
+    "status": "changed",
+    "changed": 0.0063,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "main-menu__1920x1080__returned-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-back-in-track-select.png",
+    "status": "changed",
+    "changed": 0.27182,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-back-in-track-select-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-next-track-setup.png",
+    "status": "changed",
+    "changed": 0.18917,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-next-track-setup-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p1-final.png",
+    "status": "changed",
+    "changed": 0.00315,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p1-final-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p1-t1.png",
+    "status": "changed",
+    "changed": 0.00315,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p1-t1-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p1-t2.png",
+    "status": "changed",
+    "changed": 0.00315,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p1-t2-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p1-t3.png",
+    "status": "changed",
+    "changed": 0.00315,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p1-t3-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p2-final.png",
+    "status": "changed",
+    "changed": 0.00315,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p2-final-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p2-t1.png",
+    "status": "changed",
+    "changed": 0.11469,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p2-t1-compare.png"
+  },
+  {
+    "screen": "results/1280x800/gold-p3-final.png",
+    "status": "changed",
+    "changed": 0.00315,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "results__1280x800__gold-p3-final-compare.png"
+  },
+  {
+    "screen": "select/1280x720/fresh-locked-confirm-shake.png",
+    "status": "changed",
+    "changed": 0.0039,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__fresh-locked-confirm-shake-compare.png"
+  },
+  {
+    "screen": "select/1280x720/fresh-track-1-unlocked.png",
+    "status": "changed",
+    "changed": 0.00362,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__fresh-track-1-unlocked-compare.png"
+  },
+  {
+    "screen": "select/1280x720/fresh-track-2-focus-change-world.png",
+    "status": "changed",
+    "changed": 0.00362,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__fresh-track-2-focus-change-world-compare.png"
+  },
+  {
+    "screen": "select/1280x720/fresh-track-2-locked.png",
+    "status": "changed",
+    "changed": 0.00363,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__fresh-track-2-locked-compare.png"
+  },
+  {
+    "screen": "select/1280x720/fresh-world.png",
+    "status": "changed",
+    "changed": 0.02931,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__fresh-world-compare.png"
+  },
+  {
+    "screen": "select/1280x720/mixed-track-1-bronze.png",
+    "status": "changed",
+    "changed": 0.24793,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__mixed-track-1-bronze-compare.png"
+  },
+  {
+    "screen": "select/1280x720/mixed-track-2-silver.png",
+    "status": "changed",
+    "changed": 0.27337,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__mixed-track-2-silver-compare.png"
+  },
+  {
+    "screen": "select/1280x720/mixed-track-3-best-5th.png",
+    "status": "changed",
+    "changed": 0.27818,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__mixed-track-3-best-5th-compare.png"
+  },
+  {
+    "screen": "select/1280x720/mixed-track-4-locked.png",
+    "status": "changed",
+    "changed": 0.20406,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__mixed-track-4-locked-compare.png"
+  },
+  {
+    "screen": "select/1280x720/mixed-world.png",
+    "status": "changed",
+    "changed": 0.02986,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__mixed-world-compare.png"
+  },
+  {
+    "screen": "select/1280x720/perfect-track-5-gold.png",
+    "status": "changed",
+    "changed": 0.00364,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__perfect-track-5-gold-compare.png"
+  },
+  {
+    "screen": "select/1280x720/perfect-world-all-gold.png",
+    "status": "changed",
+    "changed": 0.02836,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "select__1280x720__perfect-world-all-gold-compare.png"
+  },
+  {
+    "screen": "select/1280x800/fresh-locked-confirm-shake.png",
+    "status": "changed",
+    "changed": 0.00327,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__fresh-locked-confirm-shake-compare.png"
+  },
+  {
+    "screen": "select/1280x800/fresh-track-1-unlocked.png",
+    "status": "changed",
+    "changed": 0.00327,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__fresh-track-1-unlocked-compare.png"
+  },
+  {
+    "screen": "select/1280x800/fresh-track-2-focus-change-world.png",
+    "status": "changed",
+    "changed": 0.00614,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__fresh-track-2-focus-change-world-compare.png"
+  },
+  {
+    "screen": "select/1280x800/fresh-track-2-locked.png",
+    "status": "changed",
+    "changed": 0.00327,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__fresh-track-2-locked-compare.png"
+  },
+  {
+    "screen": "select/1280x800/fresh-world.png",
+    "status": "changed",
+    "changed": 0.02638,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__fresh-world-compare.png"
+  },
+  {
+    "screen": "select/1280x800/mixed-track-1-bronze.png",
+    "status": "changed",
+    "changed": 0.00328,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__mixed-track-1-bronze-compare.png"
+  },
+  {
+    "screen": "select/1280x800/mixed-track-2-silver.png",
+    "status": "changed",
+    "changed": 0.00328,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__mixed-track-2-silver-compare.png"
+  },
+  {
+    "screen": "select/1280x800/mixed-track-3-best-5th.png",
+    "status": "changed",
+    "changed": 0.00328,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__mixed-track-3-best-5th-compare.png"
+  },
+  {
+    "screen": "select/1280x800/mixed-track-4-locked.png",
+    "status": "changed",
+    "changed": 0.00328,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__mixed-track-4-locked-compare.png"
+  },
+  {
+    "screen": "select/1280x800/mixed-world.png",
+    "status": "changed",
+    "changed": 0.02684,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__mixed-world-compare.png"
+  },
+  {
+    "screen": "select/1280x800/perfect-track-5-gold.png",
+    "status": "changed",
+    "changed": 0.25807,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__perfect-track-5-gold-compare.png"
+  },
+  {
+    "screen": "select/1280x800/perfect-world-all-gold.png",
+    "status": "changed",
+    "changed": 0.02553,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "select__1280x800__perfect-world-all-gold-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/fresh-locked-confirm-shake.png",
+    "status": "changed",
+    "changed": 0.00323,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__fresh-locked-confirm-shake-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/fresh-track-1-unlocked.png",
+    "status": "changed",
+    "changed": 0.00322,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__fresh-track-1-unlocked-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/fresh-track-2-focus-change-world.png",
+    "status": "changed",
+    "changed": 0.00323,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__fresh-track-2-focus-change-world-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/fresh-track-2-locked.png",
+    "status": "changed",
+    "changed": 0.00323,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__fresh-track-2-locked-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/fresh-world.png",
+    "status": "changed",
+    "changed": 0.02875,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__fresh-world-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/mixed-track-1-bronze.png",
+    "status": "changed",
+    "changed": 0.11698,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__mixed-track-1-bronze-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/mixed-track-2-silver.png",
+    "status": "changed",
+    "changed": 0.26881,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__mixed-track-2-silver-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/mixed-track-3-best-5th.png",
+    "status": "changed",
+    "changed": 0.27272,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__mixed-track-3-best-5th-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/mixed-track-4-locked.png",
+    "status": "changed",
+    "changed": 0.29395,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__mixed-track-4-locked-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/mixed-world.png",
+    "status": "changed",
+    "changed": 0.0292,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__mixed-world-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/perfect-track-5-gold.png",
+    "status": "changed",
+    "changed": 0.00318,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__perfect-track-5-gold-compare.png"
+  },
+  {
+    "screen": "select/1920x1080/perfect-world-all-gold.png",
+    "status": "changed",
+    "changed": 0.02771,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "select__1920x1080__perfect-world-all-gold-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/accessibility-reduced.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/accessibility.png",
+    "status": "changed",
+    "changed": 0.06967,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__accessibility-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/after-restart.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/audio-scrolled.png",
+    "status": "changed",
+    "changed": 0.00448,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__audio-scrolled-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/audio.png",
+    "status": "changed",
+    "changed": 0.00451,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__audio-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/binding-capture.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/binding-conflict.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/binding-swapped.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/controller-bindings.png",
+    "status": "changed",
+    "changed": 0.04672,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__controller-bindings-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/controls-general.png",
+    "status": "changed",
+    "changed": 0.00451,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__controls-general-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/credits-action.png",
+    "status": "changed",
+    "changed": 0.00448,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__credits-action-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/difficulty-strong-focus.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/display-dialog-resized.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      980,
+      650
+    ],
+    "after_size": [
+      980,
+      650
+    ]
+  },
+  {
+    "screen": "settings/1280x720/display-restart-later.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/gameplay.png",
+    "status": "changed",
+    "changed": 0.06779,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__gameplay-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/graphics-auto.png",
+    "status": "changed",
+    "changed": 0.00449,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__graphics-auto-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/graphics-performance.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/graphics-scaled.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/graphics-ultra.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/hud-coop-120.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/hud-solo-100.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/hud-solo-120.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/keyboard-bindings.png",
+    "status": "changed",
+    "changed": 0.00448,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ],
+    "sheet": "settings__1280x720__keyboard-bindings-compare.png"
+  },
+  {
+    "screen": "settings/1280x720/keyboard-scrolled.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-binding-capture.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-binding-conflict.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-binding-remapped.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-disconnected.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-keyboard-footer.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-live-axes.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-mouse-reset-dialog.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-mouse-reset.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-mouse-wheel-last-row.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/pad-reconnected.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/profile-protected.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/reset-all-default-keep.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/reset-confirm.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/save-failure-after-reentry.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/save-retry-success.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/save-write-failed.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x720/settings-strong-focus.png",
+    "status": "unchanged",
+    "changed": 0.0,
+    "before_size": [
+      1280,
+      720
+    ],
+    "after_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "screen": "settings/1280x800/accessibility.png",
+    "status": "changed",
+    "changed": 0.0531,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__accessibility-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/audio-scrolled.png",
+    "status": "changed",
+    "changed": 0.04234,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__audio-scrolled-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/audio.png",
+    "status": "changed",
+    "changed": 0.00406,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__audio-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/controller-bindings.png",
+    "status": "changed",
+    "changed": 0.04206,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__controller-bindings-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/controls-general.png",
+    "status": "changed",
+    "changed": 0.00406,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__controls-general-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/credits-action.png",
+    "status": "changed",
+    "changed": 0.05169,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__credits-action-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/gameplay.png",
+    "status": "changed",
+    "changed": 0.00405,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__gameplay-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/graphics-auto.png",
+    "status": "changed",
+    "changed": 0.00405,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__graphics-auto-compare.png"
+  },
+  {
+    "screen": "settings/1280x800/keyboard-bindings.png",
+    "status": "changed",
+    "changed": 0.00404,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "settings__1280x800__keyboard-bindings-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/accessibility.png",
+    "status": "changed",
+    "changed": 0.00397,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__accessibility-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/audio-scrolled.png",
+    "status": "changed",
+    "changed": 0.00397,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__audio-scrolled-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/audio.png",
+    "status": "changed",
+    "changed": 0.00399,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__audio-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/controller-bindings.png",
+    "status": "changed",
+    "changed": 0.0435,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__controller-bindings-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/controls-general.png",
+    "status": "changed",
+    "changed": 0.07201,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__controls-general-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/credits-action.png",
+    "status": "changed",
+    "changed": 0.00395,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__credits-action-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/gameplay.png",
+    "status": "changed",
+    "changed": 0.06289,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__gameplay-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/graphics-auto.png",
+    "status": "changed",
+    "changed": 0.00398,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__graphics-auto-compare.png"
+  },
+  {
+    "screen": "settings/1920x1080/keyboard-bindings.png",
+    "status": "changed",
+    "changed": 0.02832,
+    "before_size": [
+      1920,
+      1080
+    ],
+    "after_size": [
+      1920,
+      1080
+    ],
+    "sheet": "settings__1920x1080__keyboard-bindings-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-after-assists.png",
+    "status": "changed",
+    "changed": 0.00326,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-after-assists-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-assists-from-setup.png",
+    "status": "changed",
+    "changed": 0.00326,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-assists-from-setup-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-default.png",
+    "status": "changed",
+    "changed": 0.00326,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-default-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-focus-back.png",
+    "status": "changed",
+    "changed": 0.00327,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-focus-back-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-focus-driving-assists.png",
+    "status": "changed",
+    "changed": 0.00328,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-focus-driving-assists-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-focus-start-race.png",
+    "status": "changed",
+    "changed": 0.00948,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-focus-start-race-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-selected-legendary-set.png",
+    "status": "changed",
+    "changed": 0.02641,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-selected-legendary-set-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-selected-opening-act.png",
+    "status": "changed",
+    "changed": 0.02058,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-selected-opening-act-compare.png"
+  },
+  {
+    "screen": "setup/1280x800/difficulty-selected-warm-up.png",
+    "status": "changed",
+    "changed": 0.00327,
+    "before_size": [
+      1280,
+      800
+    ],
+    "after_size": [
+      1280,
+      800
+    ],
+    "sheet": "setup__1280x800__difficulty-selected-warm-up-compare.png"
+  }
+]

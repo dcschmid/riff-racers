@@ -80,7 +80,7 @@ function M.update(self,dt)
     if self.m.status.can_continue then
         local age=tm-led.band_at
         local sweep=1-motion.seg(age,0,.3,motion.outcubic)
-        hud.tint(self.continue_glow,T.orange,.10+.04*motion.pulse(tm,.65)+.12*sweep)
+        hud.tint(self.continue_glow,T.orange,.10+.04*(require("game.ui.common.calm").flashes() and .5 or motion.pulse(tm,.65))+.12*sweep)
         ambience.update(self,tm,.68)
     else
         hud.tint(self.continue.skin.arrow,T.locked,.4)

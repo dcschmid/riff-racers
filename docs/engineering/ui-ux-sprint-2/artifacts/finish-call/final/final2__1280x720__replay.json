@@ -1,0 +1,331 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "replay",
+ "first_visit": {
+  "flashes": 1,
+  "performs": 3
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "focused": true,
+   "out": [
+    "REWIND_LIBRARY"
+   ],
+   "back": [
+    "RESULTS"
+   ],
+   "ready": true,
+   "shows": 1,
+   "loads": 0
+  },
+  {
+   "round": 2,
+   "focused": true,
+   "out": [
+    "REWIND_LIBRARY"
+   ],
+   "back": [
+    "RESULTS"
+   ],
+   "ready": true,
+   "shows": 1,
+   "loads": 0
+  },
+  {
+   "round": 3,
+   "focused": true,
+   "out": [
+    "REWIND_LIBRARY"
+   ],
+   "back": [
+    "RESULTS"
+   ],
+   "ready": true,
+   "shows": 1,
+   "loads": 0
+  }
+ ],
+ "performs": [
+  [
+   3,
+   "tex_rivers",
+   false,
+   0.9
+  ],
+  [
+   2,
+   "kira_pulse",
+   false,
+   1.5
+  ],
+  [
+   1,
+   "mika_blaze",
+   false,
+   2.2
+  ],
+  [
+   1,
+   "mika_blaze",
+   true,
+   0.01
+  ],
+  [
+   2,
+   "kira_pulse",
+   true,
+   0.01
+  ],
+  [
+   3,
+   "tex_rivers",
+   true,
+   0.01
+  ],
+  [
+   1,
+   "mika_blaze",
+   true,
+   0.01
+  ],
+  [
+   2,
+   "kira_pulse",
+   true,
+   0.01
+  ],
+  [
+   3,
+   "tex_rivers",
+   true,
+   0.01
+  ],
+  [
+   1,
+   "mika_blaze",
+   true,
+   0.01
+  ],
+  [
+   2,
+   "kira_pulse",
+   true,
+   0.01
+  ],
+  [
+   3,
+   "tex_rivers",
+   true,
+   0.01
+  ]
+ ],
+ "resets": [
+  "SHOW_RESET RESULTS mode=podium karts_live=0",
+  "SHOW_RESET REWIND_LIBRARY mode=select karts_live=0",
+  "SHOW_RESET RESULTS mode=podium karts_live=0",
+  "SHOW_RESET REWIND_LIBRARY mode=select karts_live=0",
+  "SHOW_RESET RESULTS mode=podium karts_live=0",
+  "SHOW_RESET REWIND_LIBRARY mode=select karts_live=0",
+  "SHOW_RESET RESULTS mode=podium karts_live=0"
+ ],
+ "checks": [
+  {
+   "id": "Y-01",
+   "description": "every round opens the library and returns to the same finish, and starts no race",
+   "status": "PASS",
+   "detail": [
+    {
+     "round": 1,
+     "focused": true,
+     "out": [
+      "REWIND_LIBRARY"
+     ],
+     "back": [
+      "RESULTS"
+     ],
+     "ready": true,
+     "shows": 1,
+     "loads": 0
+    },
+    {
+     "round": 2,
+     "focused": true,
+     "out": [
+      "REWIND_LIBRARY"
+     ],
+     "back": [
+      "RESULTS"
+     ],
+     "ready": true,
+     "shows": 1,
+     "loads": 0
+    },
+    {
+     "round": 3,
+     "focused": true,
+     "out": [
+      "REWIND_LIBRARY"
+     ],
+     "back": [
+      "RESULTS"
+     ],
+     "ready": true,
+     "shows": 1,
+     "loads": 0
+    }
+   ]
+  },
+  {
+   "id": "Y-02",
+   "description": "every return rebuilds the show once and shows the finish ready at once (no second reveal)",
+   "status": "PASS",
+   "detail": [
+    {
+     "round": 1,
+     "focused": true,
+     "out": [
+      "REWIND_LIBRARY"
+     ],
+     "back": [
+      "RESULTS"
+     ],
+     "ready": true,
+     "shows": 1,
+     "loads": 0
+    },
+    {
+     "round": 2,
+     "focused": true,
+     "out": [
+      "REWIND_LIBRARY"
+     ],
+     "back": [
+      "RESULTS"
+     ],
+     "ready": true,
+     "shows": 1,
+     "loads": 0
+    },
+    {
+     "round": 3,
+     "focused": true,
+     "out": [
+      "REWIND_LIBRARY"
+     ],
+     "back": [
+      "RESULTS"
+     ],
+     "ready": true,
+     "shows": 1,
+     "loads": 0
+    }
+   ]
+  },
+  {
+   "id": "Y-03",
+   "description": "a re-entered show holds the final performance at once (every occupant of a rebuilt show starts skipped)",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     "mika_blaze",
+     true,
+     0.01
+    ],
+    [
+     2,
+     "kira_pulse",
+     true,
+     0.01
+    ],
+    [
+     3,
+     "tex_rivers",
+     true,
+     0.01
+    ],
+    [
+     1,
+     "mika_blaze",
+     true,
+     0.01
+    ],
+    [
+     2,
+     "kira_pulse",
+     true,
+     0.01
+    ],
+    [
+     3,
+     "tex_rivers",
+     true,
+     0.01
+    ],
+    [
+     1,
+     "mika_blaze",
+     true,
+     0.01
+    ],
+    [
+     2,
+     "kira_pulse",
+     true,
+     0.01
+    ],
+    [
+     3,
+     "tex_rivers",
+     true,
+     0.01
+    ]
+   ]
+  },
+  {
+   "id": "Y-04",
+   "description": "no second flash and no second reaction after the first visit",
+   "status": "PASS",
+   "detail": {
+    "flashes": [
+     [
+      1,
+      "photo",
+      2.2
+     ]
+    ],
+    "reactions": [
+     [
+      3.7,
+      3.71
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Y-05",
+   "description": "the stage leaves no kart or actor behind (karts_live of every rebuild is 0)",
+   "status": "PASS",
+   "detail": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "Y-06",
+   "description": "the plate is on screen after the last return (2889 accent pixels)",
+   "status": "PASS",
+   "detail": 2889
+  },
+  {
+   "id": "Y-07",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

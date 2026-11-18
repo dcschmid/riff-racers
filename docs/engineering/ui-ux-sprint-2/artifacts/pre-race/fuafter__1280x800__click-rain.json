@@ -1,0 +1,72 @@
+{
+ "result": {
+  "tag": "fuafter",
+  "size": "1280x800",
+  "case": "click-rain",
+  "clicked": {
+   "card": 1,
+   "pixel": [
+    1089,
+    595
+   ],
+   "before": "wet",
+   "after": "dry"
+  },
+  "start_pixel": [
+   1089,
+   728
+  ]
+ },
+ "checks": [
+  {
+   "id": "K00",
+   "description": "this forecast asks for a call, so the grid waits",
+   "status": "PASS",
+   "detail": {
+    "waiting": true
+   }
+  },
+  {
+   "id": "K01",
+   "description": "a click on a compound's card selects it (SPEED)",
+   "status": "PASS",
+   "detail": {
+    "first": "wet",
+    "after": "dry"
+   }
+  },
+  {
+   "id": "K02",
+   "description": "a second click on the same card keeps it selected",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "K03",
+   "description": "a click on START RACE ends the wait: the countdown begins",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "K04",
+   "description": "the kart starts on the compound that was clicked",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "dry",
+      "grid": "dry",
+      "pick": "dry"
+     }
+    ],
+    "clicked": "dry"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

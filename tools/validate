@@ -1,9 +1,24 @@
 #!/usr/bin/env bash
-set -euo pipefail
+# ./tools/validate            full gate (every check; Lua modules, GLB inspection and Python tests run in parallel)
+# ./tools/validate --quick    development loop (skips the slow simulation modules, the GLB pass and the long test files; NOT a release gate)
+# ./tools/validate --deep     full gate with the AI field races over the production race length (3 laps) instead of one lap per track
+# Options: --jobs N (parallel workers; default RIFF_VALIDATE_JOBS or a third of the cores, max 8, 1 = one after another), --no-cache (inspect every GLB again)
+set -uo pipefail
 cd "$(dirname "$0")/.."
 qa_python="${RIFF_QA_PYTHON:-python3}"
 if [[ -z "${RIFF_QA_PYTHON:-}${VIRTUAL_ENV:-}" && -x .cache/ui-qa/bin/python ]]; then
     qa_python=.cache/ui-qa/bin/python
 fi
-"$qa_python" tools/validation/validate.py
-"$qa_python" -m unittest discover -s tests -p 'test_*.py'
+started=$SECONDS
+tests_log=$(mktemp)
+trap 'rm -f "$tests_log"' EXIT
+# The Python tests are independent of the content and Lua checks: start them first and let them run alongside.
+"$qa_python" tools/validation/run_unittests.py "$@" >"$tests_log" 2>&1 &
+tests_pid=$!
+"$qa_python" tools/validation/validate.py "$@"
+content_status=$?
+wait "$tests_pid"
+tests_status=$?
+cat "$tests_log"
+echo "VALIDATE: $((SECONDS - started)) s wall; content/Lua exit $content_status, Python tests exit $tests_status"
+exit $(( content_status != 0 || tests_status != 0 ))

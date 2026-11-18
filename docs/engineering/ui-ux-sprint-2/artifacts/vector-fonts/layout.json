@@ -1,0 +1,2371 @@
+{
+ "windows": {
+  "1280x800": {
+   "strings": [
+    {
+     "text": "Mika Blaze",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 115.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 115.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 115.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Kira Pulse",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 105.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 104.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 104.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Tex Rivers",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 111.0,
+      "h": 19.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 111.0,
+      "h": 18.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 111.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Nia Solara",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 106.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 106.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 106.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Rhythm Kaur",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 139.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 139.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 139.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Zoe Volt",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 92.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 92.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 92.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Jax Monroe",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 126.0,
+      "h": 18.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 126.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 126.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Luca Moretti",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 135.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 135.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 135.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Leo Cruz",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 92.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 92.0,
+      "h": 17.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 92.0,
+      "h": 17.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Sage Chen",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 110.0,
+      "h": 23.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 110.0,
+      "h": 23.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 110.0,
+      "h": 23.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Valen Koa",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 108.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 108.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 108.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Imani Reed",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 116.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Iron Chorus",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 123.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 123.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 123.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Razorline Riot",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 148.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 148.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 148.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Cathedral Circuit",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 180.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Thunderforge",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 147.0,
+      "h": 23.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 146.0,
+      "h": 23.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 146.0,
+      "h": 23.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Frostfire Run",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 137.0,
+      "h": 30.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 137.0,
+      "h": 29.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 137.0,
+      "h": 29.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 454.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 453.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 453.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "● ○ × — • – “ ” § © ™",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 198.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 197.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 197.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 368.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 368.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 368.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Maximilian Featherstonehaugh-Cholmondele",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 518.0,
+      "h": 23.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 518.0,
+      "h": 23.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 518.0,
+      "h": 23.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "CATHEDRAL CIRCUIT",
+     "role": "display",
+     "size": 56,
+     "width": null,
+     "sdf": {
+      "w": 532.0,
+      "h": 42.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 532.0,
+      "h": 42.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 532.0,
+      "h": 42.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "P4  1:23.456",
+     "role": "display",
+     "size": 80,
+     "width": null,
+     "sdf": {
+      "w": 959.0,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 959.0,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 959.0,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Luca Moretti",
+     "role": "display",
+     "size": 44,
+     "width": null,
+     "sdf": {
+      "w": 242.0,
+      "h": 33.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 242.0,
+      "h": 33.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 242.0,
+      "h": 33.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "1234567890",
+     "role": "display",
+     "size": 36,
+     "width": null,
+     "sdf": {
+      "w": 203.0,
+      "h": 27.0,
+      "left": 9.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 203.0,
+      "h": 27.0,
+      "left": 9.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 203.0,
+      "h": 27.0,
+      "left": 9.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    }
+   ],
+   "wrap": [
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 260,
+     "sdf": {
+      "w": 255.0,
+      "h": 228.0,
+      "left": 4.0,
+      "lines": 9,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 255.0,
+      "h": 228.0,
+      "left": 4.0,
+      "lines": 9,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 255.0,
+      "h": 228.0,
+      "left": 4.0,
+      "lines": 9,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 380,
+     "sdf": {
+      "w": 377.0,
+      "h": 152.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 377.0,
+      "h": 152.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 377.0,
+      "h": 152.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 520,
+     "sdf": {
+      "w": 524.0,
+      "h": 126.0,
+      "left": 4.0,
+      "lines": 4,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 524.0,
+      "h": 126.0,
+      "left": 4.0,
+      "lines": 4,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 524.0,
+      "h": 126.0,
+      "left": 4.0,
+      "lines": 4,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+     "role": "display",
+     "size": 44,
+     "width": 700,
+     "sdf": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    }
+   ]
+  },
+  "1280x720": {
+   "strings": [
+    {
+     "text": "Mika Blaze",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 115.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 115.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 115.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Kira Pulse",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 105.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 104.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 104.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Tex Rivers",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 111.0,
+      "h": 19.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 111.0,
+      "h": 18.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 111.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Nia Solara",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 106.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 106.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 106.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Rhythm Kaur",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 139.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 139.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 139.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Zoe Volt",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 92.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 92.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 92.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Jax Monroe",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 126.0,
+      "h": 18.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 126.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 126.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Luca Moretti",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 135.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 135.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 135.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Leo Cruz",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 92.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 92.0,
+      "h": 17.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 92.0,
+      "h": 17.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Sage Chen",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 110.0,
+      "h": 23.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 110.0,
+      "h": 23.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 110.0,
+      "h": 23.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Valen Koa",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 108.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 108.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 108.0,
+      "h": 29.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Imani Reed",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 116.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Iron Chorus",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 123.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 123.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 123.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Razorline Riot",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 148.0,
+      "h": 19.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 148.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 148.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Cathedral Circuit",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 180.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Thunderforge",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 147.0,
+      "h": 23.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 146.0,
+      "h": 23.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 146.0,
+      "h": 23.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Frostfire Run",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 137.0,
+      "h": 30.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 137.0,
+      "h": 29.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 137.0,
+      "h": 29.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 454.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 453.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 453.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "● ○ × — • – “ ” § © ™",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 198.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 197.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 197.0,
+      "h": 19.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 368.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 368.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 368.0,
+      "h": 17.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Maximilian Featherstonehaugh-Cholmondele",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 518.0,
+      "h": 23.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 518.0,
+      "h": 23.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 518.0,
+      "h": 23.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "CATHEDRAL CIRCUIT",
+     "role": "display",
+     "size": 56,
+     "width": null,
+     "sdf": {
+      "w": 532.0,
+      "h": 42.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 532.0,
+      "h": 42.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 532.0,
+      "h": 42.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "P4  1:23.456",
+     "role": "display",
+     "size": 80,
+     "width": null,
+     "sdf": {
+      "w": 959.0,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 959.0,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 959.0,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Luca Moretti",
+     "role": "display",
+     "size": 44,
+     "width": null,
+     "sdf": {
+      "w": 242.0,
+      "h": 33.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 242.0,
+      "h": 33.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 242.0,
+      "h": 33.0,
+      "left": 7.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "1234567890",
+     "role": "display",
+     "size": 36,
+     "width": null,
+     "sdf": {
+      "w": 203.0,
+      "h": 27.0,
+      "left": 9.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 203.0,
+      "h": 27.0,
+      "left": 9.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 203.0,
+      "h": 27.0,
+      "left": 9.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    }
+   ],
+   "wrap": [
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 260,
+     "sdf": {
+      "w": 247.0,
+      "h": 148.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 247.0,
+      "h": 148.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 247.0,
+      "h": 148.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 380,
+     "sdf": {
+      "w": 377.0,
+      "h": 108.0,
+      "left": 4.0,
+      "lines": 5,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 377.0,
+      "h": 108.0,
+      "left": 4.0,
+      "lines": 5,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 377.0,
+      "h": 108.0,
+      "left": 4.0,
+      "lines": 5,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 520,
+     "sdf": {
+      "w": 524.0,
+      "h": 95.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 524.0,
+      "h": 95.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 524.0,
+      "h": 95.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+     "role": "display",
+     "size": 44,
+     "width": 700,
+     "sdf": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    }
+   ]
+  },
+  "1920x1080": {
+   "strings": [
+    {
+     "text": "Mika Blaze",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 114.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 114.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 114.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Kira Pulse",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 104.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 104.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 104.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Tex Rivers",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 111.33,
+      "h": 18.0,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 110.67,
+      "h": 18.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 110.67,
+      "h": 18.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Nia Solara",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 105.33,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 105.33,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 105.33,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Rhythm Kaur",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 139.33,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 139.33,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 139.33,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Zoe Volt",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 91.33,
+      "h": 30.0,
+      "left": 6.67,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 91.33,
+      "h": 30.0,
+      "left": 6.67,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 91.33,
+      "h": 30.0,
+      "left": 6.67,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Jax Monroe",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 126.0,
+      "h": 17.33,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 125.33,
+      "h": 17.33,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 125.33,
+      "h": 17.33,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Luca Moretti",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 134.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 134.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 134.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Leo Cruz",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 91.33,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 91.33,
+      "h": 17.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 91.33,
+      "h": 17.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Sage Chen",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 110.67,
+      "h": 22.67,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 110.67,
+      "h": 22.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 110.67,
+      "h": 22.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Valen Koa",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 108.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 108.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 108.0,
+      "h": 30.0,
+      "left": 6.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Imani Reed",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 116.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Iron Chorus",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 122.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 122.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 122.67,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Razorline Riot",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 147.33,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 148.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 148.0,
+      "h": 18.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Cathedral Circuit",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 180.0,
+      "h": 18.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Thunderforge",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 146.67,
+      "h": 22.67,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 146.0,
+      "h": 22.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 146.0,
+      "h": 22.0,
+      "left": 6.67,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Frostfire Run",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 137.33,
+      "h": 30.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 137.33,
+      "h": 30.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 137.33,
+      "h": 30.0,
+      "left": 8.0,
+      "lines": 2,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "LAP 3/5   P4/12   GAP +0.482   BEST 1:23",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 454.0,
+      "h": 17.33,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 453.33,
+      "h": 17.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 453.33,
+      "h": 17.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "● ○ × — • – “ ” § © ™",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 197.33,
+      "h": 18.67,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 197.33,
+      "h": 18.67,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 197.33,
+      "h": 18.67,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Łukasz Żółć Ñandú Åsa Müller Straße",
+     "role": "label",
+     "size": 22,
+     "width": null,
+     "sdf": {
+      "w": 368.0,
+      "h": 16.67,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 368.0,
+      "h": 16.67,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 368.0,
+      "h": 16.67,
+      "left": 6.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Maximilian Featherstonehaugh-Cholmondele",
+     "role": "label",
+     "size": 24,
+     "width": null,
+     "sdf": {
+      "w": 518.0,
+      "h": 22.67,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 518.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 518.0,
+      "h": 22.0,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "CATHEDRAL CIRCUIT",
+     "role": "display",
+     "size": 56,
+     "width": null,
+     "sdf": {
+      "w": 532.0,
+      "h": 41.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 532.0,
+      "h": 41.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 532.0,
+      "h": 41.33,
+      "left": 8.0,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "P4  1:23.456",
+     "role": "display",
+     "size": 80,
+     "width": null,
+     "sdf": {
+      "w": 958.67,
+      "h": 136.0,
+      "left": 8.67,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 959.33,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 958.67,
+      "h": 136.0,
+      "left": 8.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "Luca Moretti",
+     "role": "display",
+     "size": 44,
+     "width": null,
+     "sdf": {
+      "w": 241.33,
+      "h": 33.33,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 241.33,
+      "h": 33.33,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 241.33,
+      "h": 33.33,
+      "left": 7.33,
+      "lines": 1,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "1234567890",
+     "role": "display",
+     "size": 36,
+     "width": null,
+     "sdf": {
+      "w": 202.67,
+      "h": 26.67,
+      "left": 9.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 202.67,
+      "h": 26.67,
+      "left": 9.33,
+      "lines": 1,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 202.67,
+      "h": 26.67,
+      "left": 9.33,
+      "lines": 1,
+      "line_widths": null
+     }
+    }
+   ],
+   "wrap": [
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 260,
+     "sdf": {
+      "w": 246.67,
+      "h": 148.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 246.67,
+      "h": 148.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 246.67,
+      "h": 148.0,
+      "left": 4.0,
+      "lines": 6,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 380,
+     "sdf": {
+      "w": 376.67,
+      "h": 108.0,
+      "left": 4.67,
+      "lines": 5,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 377.33,
+      "h": 108.0,
+      "left": 4.0,
+      "lines": 5,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 376.67,
+      "h": 108.0,
+      "left": 4.67,
+      "lines": 5,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "The Metal Gauntlet opens with a long fla",
+     "role": "label",
+     "size": 22,
+     "width": 520,
+     "sdf": {
+      "w": 524.0,
+      "h": 95.33,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 524.0,
+      "h": 94.67,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 524.0,
+      "h": 94.67,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    },
+    {
+     "text": "CHAMPIONSHIP STANDINGS AFTER RACE THREE",
+     "role": "display",
+     "size": 44,
+     "width": 700,
+     "sdf": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vec": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     },
+     "vecfx": {
+      "w": 492.0,
+      "h": 138.0,
+      "left": 4.0,
+      "lines": 3,
+      "line_widths": null
+     }
+    }
+   ]
+  }
+ }
+}

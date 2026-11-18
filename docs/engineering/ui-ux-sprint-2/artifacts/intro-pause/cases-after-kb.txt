@@ -1,0 +1,28 @@
+CASE I1-skip-confirm [keyboard 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.01}
+CASE I2-skip-back [keyboard 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.0}
+CASE I3-skip-start [keyboard 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.01}
+CASE I4-skip-at-grid [keyboard 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.24, "to_racing": 3.01}
+CASE I5-skip-at-rev [keyboard 1280x720] PASS {"countdown": 1, "inputs": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.23, "to_racing": 3.01}
+CASE I6-skip-spam-confirm [keyboard 1280x720] PASS {"countdown": 1, "inputs": 8, "pause": 0, "racing": 1, "states": "RACE"}
+CASE I6b-skip-spam-back [keyboard 1280x720] PASS {"countdown": 1, "inputs": 8, "pause": 0, "racing": 1, "states": "RACE"}
+CASE I7-natural-end [keyboard 1280x720] PASS {"countdown": 1, "pause": 0, "racing": 1, "seen": true, "states": "RACE", "to_countdown": 6.94}
+CASE I8-held-throttle [keyboard 1280x720] PASS {"max_speed_after_press": 25.0, "max_speed_held": 0.0, "max_throttle_after_press": 1.0, "max_throttle_held": 0.0, "samples_held": 2}
+CASE I9-skip-click [keyboard 1280x720] PASS {"clicked": true, "countdown": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": 0.48}
+CASE C1-pause-in-countdown-back [keyboard 1280x720] PASS {"active_countdown": 2.93, "after_countdown_start": 0.5, "countdown": 1, "opened": true, "pause": 1, "racing": 1, "resume_s": 0.23, "states": "RACE>PAUSE>RACE"}
+CASE C2-pause-in-countdown-start [keyboard 1280x720] PASS {"note": "keyboard: Enter is Confirm, swallowed in the countdown (C4); the keyboard pauses with Esc (C1)"}
+CASE C3-pause-burst-countdown [keyboard 1280x720] PASS {"countdown": 1, "end": "RACE", "inputs": 6, "pause": 3, "racing": 1, "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE"}
+CASE C4-confirm-ignored-in-countdown [keyboard 1280x720] PASS {"countdown": 1, "pause": 0, "racing": 1, "states": "RACE"}
+CASE C5-pause-around-go [keyboard 1280x720] PASS {"countdown": 1, "end": "RACE", "live": true, "pause": 6, "racing": 1, "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE", "toggles": 6}
+CASE C6-pad-reconnect-in-countdown [keyboard 1280x720] PASS {"note": "pad only"}
+CASE P1-pause-start-resume-primary [keyboard 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.23, "opened": true, "resume_s": 0.23, "states": "PAUSE>RACE"}
+CASE P2-pause-resume-back [keyboard 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.24, "opened": true, "resume_s": 0.23, "states": "PAUSE>RACE"}
+CASE P2b-pause-resume-start [keyboard 1280x720] PASS {"first_focus": "1", "inputs": 1, "open_s": 0.24, "opened": true, "resume_s": 0.25, "states": "PAUSE>RACE"}
+CASE P2c-pause-click-resume [keyboard 1280x720] PASS {"clicked": true, "resume_s": 0.46, "states": "PAUSE>RACE"}
+CASE P3-toggle-burst [keyboard 1280x720] PASS {"alternates": true, "end": "RACE", "pause_ui_ok": true, "states": "PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE", "toggles": 10}
+CASE P4-retry-cancel-back [keyboard 1280x720] PASS {"closed": true, "default_focus": "?", "dialog": true, "focus_after": "3", "paused": true, "resumes": true}
+CASE P5-retry-cancel-no [keyboard 1280x720] PASS {"closed": true, "default_focus": "?", "dialog": true, "focus_after": "3", "paused": true, "resumes": true}
+CASE P6-exit-cancel-back [keyboard 1280x720] PASS {"closed": true, "default_focus": "?", "dialog": true, "focus_after": "6", "paused": true, "resumes": true}
+CASE P7-retry-double-confirm [keyboard 1280x720] PASS {"countdown": 0, "intro_survived": true, "pause": 0, "racing": 0, "state": "RACE_INTRO", "states": "RACE_INTRO"}
+CASE P8-exit-yes [keyboard 1280x720] PASS {"errors": false, "main_menu": true}
+ENGINE ERRORS 0 0
+INTRO PAUSE PASS [keyboard 1280x720]: 26 cases

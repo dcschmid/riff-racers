@@ -11,6 +11,10 @@ function M.enter(self)
     local w=require("game.core.championship.worlds").get(run.world_id)
     P.begin(self,string.upper(w.world_name).." / "..require("game.core.race.difficulty").get(run.difficulty).name,"CHAMPIONSHIP STANDINGS",run.world_id)
     P.text(self,935,659,#run.results.." / 5 RACES COMPLETE",18,P.cyan)
+    -- The same verdict as the hub's notice and the main menu's CONTINUE row (main_menu.resumable, pinned against the flow's continue()): a series the flow would
+    -- refuse is on hold, so this page does not offer NEXT RACE (it would end in an error line); the hub explains and offers the new series.
+    local ok=require("game.ui.main_menu.model").resumable(run,w,require("game.core.racers.definitions").available)
+    local held=not run.completed and ok==false
     local movements=rules.movements(run);self.rank_rows={}
     P.text(self,76,542,"POS    DRIVER",18,P.muted)
     P.text(self,562,542,"LAST",18,P.muted);P.text(self,662,542,"TOTAL",18,P.muted);P.text(self,755,542,"MOVE",18,P.muted)
@@ -27,8 +31,8 @@ function M.enter(self)
         self.rank_rows[i]={node=group,from=-delta*30,points=points,total=row.points,last=row.last_points}
     end
     local next_id=manager.next(run);local next_index=math.min(#run.results+1,5)
-    P.text(self,856,542,run.completed and "THE SET IS COMPLETE" or "YOUR NEXT STAGE",18,P.cyan)
-    require("game.ui.championship.track_card").build(self,run,next_index,856,417,364,200)
+    P.text(self,856,542,run.completed and "THE SET IS COMPLETE" or held and "SERIES ON HOLD" or "YOUR NEXT STAGE",18,P.cyan)
+    require("game.ui.championship.track_card").build(self,run,next_index,856,417,364,200,held)
     P.text(self,856,287,"THE CHAMPIONSHIP ROUTE",18,P.muted)
     for i=1,5 do
         local x=856+(i-1)*74
@@ -36,10 +40,11 @@ function M.enter(self)
         P.text(self,x+10,254,string.format("%02d",i)..(i<=#run.results and "  OK" or ""),13,i<=#run.results and P.gold or P.muted)
     end
     P.text(self,856,210,C.driver(run.driver_id),21,P.white,355)
-    P.text(self,856,180,run.completed and "FINAL CLASSIFICATION" or "All five races stay in their fixed order.",18,P.muted,360)
-    P.button(self,60,88,390,run.completed and "WATCH THE PODIUM" or "NEXT RACE",""..(run.completed and "champ_ceremony" or "champ_continue"),true)
+    P.text(self,856,180,run.completed and "FINAL CLASSIFICATION" or held and "THE HUB SAYS WHY AND WHAT TO DO." or "All five races stay in their fixed order.",18,P.muted,360)
+    if held then P.button(self,60,88,390,"CHAMPIONSHIP HUB","championship",true)
+    else P.button(self,60,88,390,run.completed and "WATCH THE PODIUM" or "NEXT RACE",""..(run.completed and "champ_ceremony" or "champ_continue"),true) end
     P.button(self,475,88,340,"MY RACING CAREER","career")
-    P.button(self,950,88,270,"CHAMPIONSHIP HUB","championship",false,{size=20})
+    if not held then P.button(self,950,88,270,"CHAMPIONSHIP HUB","championship",false,{size=20}) end
     self.carry.keep_clock=true
     P.finish(self)
 end

@@ -1,0 +1,74 @@
+{
+ "result": {
+  "tag": "fubefore",
+  "size": "1280x720",
+  "case": "retry-rain",
+  "first_run": {
+   "default": "wet",
+   "changed": "dry",
+   "recommended": [
+    "RAIN"
+   ]
+  },
+  "second_run": {
+   "selection_on_grid": "wet",
+   "recommended": [
+    "RAIN"
+   ],
+   "go": [
+    {
+     "compound": "wet",
+     "grid": "wet",
+     "pick": "wet"
+    }
+   ],
+   "waiting": false
+  }
+ },
+ "checks": [
+  {
+   "id": "R01",
+   "description": "the new grid shows a selection and the kart starts on exactly that compound",
+   "status": "PASS",
+   "detail": {
+    "again": "wet",
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R02",
+   "description": "a retry of the same race keeps what was picked (it is selected again)",
+   "status": "FAIL",
+   "detail": {
+    "first": "wet",
+    "changed": "dry",
+    "again": "wet"
+   }
+  },
+  {
+   "id": "R03",
+   "description": "the recommendation is still the forecast's own (the same compound is marked RECOMMENDED), only the selection is carried",
+   "status": "PASS",
+   "detail": {
+    "before": [
+     "RAIN"
+    ],
+    "after": [
+     "RAIN"
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

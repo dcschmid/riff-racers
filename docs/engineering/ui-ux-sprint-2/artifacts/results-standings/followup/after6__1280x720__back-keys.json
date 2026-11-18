@@ -1,0 +1,25 @@
+{
+ "tag": "after6",
+ "size": "1280x720",
+ "case": "back-keys",
+ "checks": [
+  {
+   "id": "B-01",
+   "description": "Esc during the reveal starts nothing and leaves the screen",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "B-02",
+   "description": "Esc with the tables open closes them only",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "B-03",
+   "description": "Esc on the plain screen does nothing",
+   "status": "PASS",
+   "detail": []
+  }
+ ]
+}

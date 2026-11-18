@@ -38,16 +38,23 @@ it, so they read as one show.
   flood fill, nothing redrawn), registered with source hashes in `assets/processed/presentation/manifest.json`, shown as a standee on the stage
   and labelled `CONCEPT ART / 3D MODEL IN PRODUCTION`. They also replace the old `3D PENDING` boxes in every portrait slot (standings, tables, plates).
 
-### 2.3 Championship hub (`championship/hub.lua`, `hub_model.lua`)
+### 2.3 Championship hub (`championship/hub.lua`, `hub_model.lua`, `hub_card.lua`, `hub_route.lua`)
 One screen: world title, the chosen driver (card with portrait, role, genre, kart, style), difficulty as **one** left/right control, the five-race route
-(real track pictures, your real result per race, the next race highlighted), series standing, and one big primary action.
+(real track pictures, a DONE word and your real place and points per driven race, `NEXT RACE` highlighted, `LATER` dimmed), the series standing
+(UI sprint 2, package 08: a card top right with your place of twelve, your points, the leader and the gap, one pip per race driven), and one big primary action.
 The 3D stage shows the giant trophy on the winner's step, your driver and your kart.
 
-| State | Primary action | Secondary |
-|---|---|---|
-| No series | `START CHAMPIONSHIP` (focus starts here; one press) | Back |
-| Series running | `CONTINUE CHAMPIONSHIP` (`RACE 3 OF 5 / CATHEDRAL CIRCUIT`); driver and difficulty are shown as locked | Standings, New championship (asks first), Back |
-| Series complete | `START NEW CHAMPIONSHIP` | Watch the finale, Final standings, Back |
+| State | Card (top right) | Primary action | Secondary |
+|---|---|---|---|
+| No series | none | `START CHAMPIONSHIP` (focus starts here; one press) | Back |
+| Series running | `SERIES STANDING / 2 OF 5 RACES DONE`, `3RD  33 PTS`, `LEADER TEX RIVERS / 41 PTS / 8 BEHIND` (none before the first race is finished) | `CONTINUE CHAMPIONSHIP` (`RACE 3 OF 5 / CATHEDRAL CIRCUIT`); driver and difficulty are shown as locked | Standings, New championship (asks first), Back |
+| Series complete, finale not watched yet | `FINAL STANDING / 5 RACES`, place, points, `YOU ARE THE CHAMPION` or the champion | `WATCH THE FINALE` | Final standings, New championship, Back |
+| Series complete, finale watched | the same | `START NEW CHAMPIONSHIP` | Watch the finale, Final standings, Back |
+| Saved series that cannot be continued (track list changed, a driver gone) | warning: `THIS SERIES CAN'T BE CONTINUED`, the reason, your standing kept; the route shows the series as driven and puts the rest `ON HOLD` | `START NEW CHAMPIONSHIP` (asks first: `Replace saved progress?`), driver and difficulty free | Standings (its page says `SERIES ON HOLD`, the stage card `ON HOLD`, and the primary action is `CHAMPIONSHIP HUB`, not `NEXT RACE`), Back |
+| Saved series that cannot be read (kept as recovery data by the loader) | warning: `THE SAVED SERIES CAN'T BE READ`, career and trophies are safe | `START CHAMPIONSHIP` (asks first: `Replace damaged progress?`) | Back |
+
+Nothing on the hub writes the profile: the notices and the card read `rules.table`, `rules.movements` and `championships.recovery` as they are (`tests/championship_hub.lua`
+compares the whole profile before and after building every state). Details and measurements: [engineering/ui-ux-sprint-2/07-menu-improvements.md](engineering/ui-ux-sprint-2/07-menu-improvements.md) Part F.
 
 There is no separate driver page in the way: the driver is already chosen (last used, or the running series' driver) and the select is an optional detour.
 The route order and the points rules are read from the existing championship configuration (`foundation/championships`, `core/championship/rules`);
@@ -59,17 +66,22 @@ stand on gold/silver/bronze steps (own rigs; concept-art standees for the five w
 audience, confetti when you are on the podium. Left column: who won the race, then **your** race (place, time, points gained, series position and movement).
 Plates hang on the real step fronts. Buttons: **NEXT RACE** (focus), `FULL RESULTS` (a same-screen overlay with the race classification and the championship table
 side by side), `PERFORMANCE`. After race five the primary action is `CHAMPIONSHIP FINALE`. Confirm/Back skip the reveal once; everything stays reachable.
+UI sprint 2, package 12: the card says in three lines what the race did to the series (points of the race, `SERIES #7 / 21 PTS`, and the distance `LEADING BY 13 PTS` /
+`49 PTS BEHIND 1ST` / `TIED …`, read from the series table), a change of place has its own line (`UP 2 FROM #6`), the footer names only keys that act, and a mashed Confirm
+(taps closer than 0.4 s) can no longer start the next race before the card is visible (`focus.mashed`); a championship page opens on its first action.
+The strongest falling-out the player had in the race hangs under the card as `RIVAL: JAX MONROE` / `2 PLACES AHEAD` (read from the live rivalry record when the result is frozen, display only: it is not part of the saved result).
+UI sprint 2, package 13: a close finish of the podium is named on a plate above it - `PHOTO FINISH` (the two finishers less than 0.05 s apart) or `RACE TO THE LINE` (less than 0.4 s) with the margin (`WIN BY 0.031 S`, `2ND PLACE BY 0.020 S`) - using the limits and words of the Riff Rewind highlight, and one soft stage-light flash when the better of the two appears (none with REDUCED STAGE FLASHES / REDUCED MOTION or after a skip). Coming back from `SAVED HIGHLIGHTS` is a replay: the show is not played again. In the finale the three name plates keep one plate of distance in the wide shot, and mashed Esc / Enter skips the show once.
 Race winner and series champion are never mixed: the race view reads `result.standings`, the finale reads `rules.table(run)`.
 
 ### 2.4b Quick Race finish (same screen, quick mode)
 A Quick Race ends on the same 3D podium: real top three, your own race, trophy/new best/unlocked track/Fans from the results model, and the unchanged exit row
-(`RACE AGAIN`, `DIFFICULTY`, `TRACK SELECT`, `NEXT TRACK`, `RESULTS` details, `MAIN MENU`). `FULL RESULTS` shows the classification only.
+(`RACE AGAIN`, `DIFFICULTY`, `TRACK SELECT`, `NEXT TRACK`, `RESULTS` details, `MAIN MENU`). `FULL RESULTS` shows the classification only. `SAVED HIGHLIGHTS` below it opens the Riff Rewind library; Back returns to the same finish (a championship race and co-op do not offer it).
 
 ### 2.5 Championship finale (`championship/ceremony.lua`, `ceremony_model.lua`, `presentation/podium_scene.lua`)
 Three acts: (1) a giant rotating trophy under searchlights with `AND THE WORLD CHAMPION IS...`; (2) the trophy leaves, the camera cranes out, third and second place
 appear, then the champion; (3) the champion lifts the trophy, push-in, confetti, six firework bursts, audience. Title, name, points and wins come from the series table.
 If you did not win: the same show with the real champion plus your own verdict card (`4TH / 65 PTS / 55 PTS BEHIND`), and if you are outside the podium
-your driver stands apart in front of the stage. `FULL STANDINGS` overlays the 12-row table; `CONTINUE` returns to the hub, `MY RACING CAREER` opens the trophy room.
+your driver stands apart in front of the stage. `RECAP & STANDINGS` (Tab / Y / RB, UI sprint 2 package 15) overlays the 12-row table beside the recap of the five stages (winner of each race, your own finish and points, your season, the state of the world's trophy; `ceremony_model.stages` / `trophy`); `CONTINUE` returns to the hub, `MY RACING CAREER` opens the trophy room.
 
 ### 2.6 Steps (the numbers the brief asks for)
 | Path | Before | Now |
@@ -136,14 +148,14 @@ Number of required inputs, measured by the probes: hub with chosen driver -> rac
   * five drivers still have no rig (Luca, Leo, Sage, Valen, Imani) and six have no own kart (those five and Jax): concept-art standees and `(placeholder)` kart labels document this honestly;
   * the winner-of-the-race animation uses the original `victory_stand` clips only.
 * The *won championship* and the Quick Race podium at 1280 x 800 were captured from synthetic fixtures (real modules, constructed results); the real runs verified the *lost* case at full length and the Quick Race flow at 640 x 360.
-* Rough edges seen in the captures: confetti can overlap the left card; the halo ring of the stage backdrop passes behind the name block of the driver select (a scrim keeps the text legible). Fixed in the follow-up: the kart is no longer cut by the frame edge and `CONCEPT ART` has its own line on the plates.
+* Rough edges seen in the captures: confetti can overlap the left card; the halo ring of the stage backdrop passes behind the name block of the driver select (a scrim keeps the text legible). Fixed in the follow-up: the kart is no longer cut by the frame edge and `CONCEPT ART` has its own line on the plates. **Correction (UI sprint 2, package 05, 2026-11-14):** with the twelve own karts the kart *was* cut by the right edge again (-16 to -73 px at 1280 x 720, measured); each kart is now placed from its own model bounds (`select_view.fit`), see `docs/engineering/ui-ux-sprint-2/07-menu-improvements.md` Part C.
 * Not re-run in this pass: `coop-shots`, `settings-smoke` (known failure from before this pass, see ui-overhaul-2026-11-07.md), `hud-shots`. Co-op results keep their GUI pages and were not touched.
 * Quick Race still has no driver selection (product decision, unchanged). Only the Metal world exists, so per-world accents beyond Metal are untested.
 
 ## 6. Files
 
 New: `game/ui/stage/*`, `game/ui/presentation/{podium,podium_scene,select_scene,select_view,kart_preview,kart_catalog,palette,concept}.lua`, `presentation/concept.atlas`,
-`presentation/karts/*`, `game/ui/championship/{hub,hub_model,hub_route,driver_select,driver_info,finish,finish_model,finish_card,finish_tables,ceremony_model,stage_data}.lua`,
+`presentation/karts/*`, `game/ui/championship/{hub,hub_model,hub_card,hub_route,driver_select,driver_info,finish,finish_model,finish_card,finish_tables,ceremony_model,stage_data}.lua`,
 `tools/asset_import/concept_cutouts.py`, `assets/processed/presentation/concept/*`, `tests/championship_{hub,finish}.lua`.
 Rewritten: `championship/{setup,ceremony}.lua`, `presentation/scene.script`. Removed: `championship/{race_results,ceremony_final,setup_cards,setup_hero,setup_model}.lua`.
 Changed: `app/{flow,championship_flow,results_flow,results_nav,championship_probe,show_review_probe,results_probe}.lua`, `ui/results/screen.lua`, `ui/shell.gui`,

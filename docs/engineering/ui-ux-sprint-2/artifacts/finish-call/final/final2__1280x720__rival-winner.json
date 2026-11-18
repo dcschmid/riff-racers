@@ -1,0 +1,65 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "rival-winner",
+ "beats": [
+  [
+   "2",
+   "mika_blaze",
+   "podium_below",
+   "kira_pulse"
+  ],
+  [
+   "3",
+   "tex_rivers",
+   "podium_below",
+   "kira_pulse"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "V-01",
+   "description": "the podium plays reactions for the runners-up",
+   "status": "PASS",
+   "detail": [
+    [
+     "2",
+     "mika_blaze",
+     "podium_below",
+     "kira_pulse"
+    ],
+    [
+     "3",
+     "tex_rivers",
+     "podium_below",
+     "kira_pulse"
+    ]
+   ]
+  },
+  {
+   "id": "V-02",
+   "description": "the beats of the two who quarrelled are aimed at each other",
+   "status": "PASS",
+   "detail": [
+    [
+     "2",
+     "mika_blaze",
+     "podium_below",
+     "kira_pulse"
+    ],
+    [
+     "3",
+     "tex_rivers",
+     "podium_below",
+     "kira_pulse"
+    ]
+   ]
+  },
+  {
+   "id": "V-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

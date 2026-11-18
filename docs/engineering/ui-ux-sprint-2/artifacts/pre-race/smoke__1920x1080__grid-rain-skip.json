@@ -1,0 +1,211 @@
+{
+ "result": {
+  "tag": "smoke",
+  "size": "1920x1080",
+  "case": "grid-rain-skip",
+  "scenario": {
+   "track": "iron_chorus",
+   "state": "heavy_rain",
+   "seed": "731",
+   "intro": "skip"
+  },
+  "panel_lines": [
+   {
+    "t": "0.01",
+    "show": "1",
+    "phase": "countdown",
+    "cd": "2.98",
+    "sel": "wet",
+    "cards": "2",
+    "hint": "STEER < > TO CHANGE",
+    "now": "NOW  HEAVY RAIN",
+    "road": "ROAD  WET",
+    "sure": "~ UNSURE",
+    "head": "TYRES",
+    "lock": "LOCKS AT GO",
+    "detail": "SPEED~DRY_ROAD~-12%_GRIP~~-|RAIN~WET_ROAD~BEST_GRIP~RECOMMENDED~sel",
+    "chips": [
+     "EARLY RAIN ~95%",
+     "MID RAIN ~95%",
+     "LATE RAIN ~95%"
+    ],
+    "who": "MIKA BLAZE  /  HARD ROCK KART",
+    "card_detail": [
+     {
+      "label": "SPEED",
+      "suits": "DRY ROAD",
+      "grip": "-12% GRIP",
+      "tag": "",
+      "selected": false
+     },
+     {
+      "label": "RAIN",
+      "suits": "WET ROAD",
+      "grip": "BEST GRIP",
+      "tag": "RECOMMENDED",
+      "selected": true
+     }
+    ]
+   },
+   {
+    "t": "3.00",
+    "show": "0",
+    "chips": [],
+    "card_detail": []
+   }
+  ],
+  "panel_shown_frames": 1,
+  "panel_frames_before_countdown": 1,
+  "t_intro_to_countdown_s": 0.69,
+  "hud_clock_first_panel": "0.01",
+  "hud_clock_panel_hidden": "3.00",
+  "countdown_left_at_first_panel_s": 2.98,
+  "go_line": [
+   {
+    "compound": "wet",
+    "grid": "wet",
+    "pick": "wet"
+   }
+  ],
+  "kart_zone_changed_percent": 0.4
+ },
+ "checks": [
+  {
+   "id": "G01",
+   "description": "the panel is drawn before GO (a HUD_TYRES show=1 line exists)",
+   "status": "PASS",
+   "detail": {
+    "lines": 2
+   }
+  },
+  {
+   "id": "G03",
+   "description": "the conditions name the real sky (HEAVY RAIN) and the road",
+   "status": "PASS",
+   "detail": {
+    "now": "NOW  HEAVY RAIN",
+    "road": "ROAD  WET"
+   }
+  },
+  {
+   "id": "G04",
+   "description": "the hint says how to choose (STEER < >)",
+   "status": "PASS",
+   "detail": {
+    "hint": "STEER < > TO CHANGE"
+   }
+  },
+  {
+   "id": "G05",
+   "description": "three forecast stretches (EARLY / MID / LATE) are listed",
+   "status": "PASS",
+   "detail": {
+    "chips": [
+     "EARLY RAIN ~95%",
+     "MID RAIN ~95%",
+     "LATE RAIN ~95%"
+    ]
+   }
+  },
+  {
+   "id": "G06",
+   "description": "the compounds on offer are exactly the real ones (SPEED + RAIN)",
+   "status": "PASS",
+   "detail": [
+    "SPEED",
+    "RAIN"
+   ]
+  },
+  {
+   "id": "G07",
+   "description": "the grip line is the forecast's own number: at least one BEST GRIP, any other -N% GRIP with N between 1 and 22 (the model's cap)",
+   "status": "PASS",
+   "detail": [
+    "-12% GRIP",
+    "BEST GRIP"
+   ]
+  },
+  {
+   "id": "G08",
+   "description": "exactly one compound is marked RECOMMENDED and it is selected by default",
+   "status": "PASS",
+   "detail": [
+    [
+     "SPEED",
+     "",
+     false
+    ],
+    [
+     "RAIN",
+     "RECOMMENDED",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "G09",
+   "description": "each compound says what it is for (DRY ROAD / WET ROAD / SNOW ROAD)",
+   "status": "PASS",
+   "detail": [
+    "DRY ROAD",
+    "WET ROAD"
+   ]
+  },
+  {
+   "id": "G10",
+   "description": "the recommendation is preselected: doing nothing is a valid choice (wet)",
+   "status": "PASS",
+   "detail": {
+    "sel": "wet"
+   }
+  },
+  {
+   "id": "G11",
+   "description": "the start card names driver and kart of the player (MIKA BLAZE  /  HARD ROCK KART)",
+   "status": "PASS",
+   "detail": {
+    "who": "MIKA BLAZE  /  HARD ROCK KART"
+   }
+  },
+  {
+   "id": "G12",
+   "description": "the kart starts on the compound the panel had selected",
+   "status": "PASS",
+   "detail": {
+    "compound": "wet",
+    "grid": "wet",
+    "pick": "wet"
+   }
+  },
+  {
+   "id": "G13",
+   "description": "one countdown and one GO: each phase marker appears exactly once",
+   "status": "PASS",
+   "detail": {
+    "countdown": 1,
+    "racing": 1,
+    "go_lines": 1
+   }
+  },
+  {
+   "id": "G14",
+   "description": "the panel leaves the player's own kart visible (changed share of its zone is small)",
+   "status": "PASS",
+   "detail": {
+    "percent": 0.4,
+    "zone": [
+     810,
+     720,
+     1110,
+     930
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

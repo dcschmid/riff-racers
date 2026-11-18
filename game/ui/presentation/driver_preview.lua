@@ -22,9 +22,18 @@ end
 -- Does nothing when the actor does not carry the clip, so a rig without it keeps its current performance.
 function M.react(actor,clip,rate,after,blend)
     if not actor or not go.exists(actor.root) then return false end
+    actor.reacting=after or "stand_idle"
     model.play_anim(actor.url,clip,go.PLAYBACK_ONCE_FORWARD,{blend_duration=blend or .25,playback_rate=rate or 1},function()
+        actor.reacting=nil
         if go.exists(actor.root) then model.play_anim(actor.url,after or "stand_idle",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3,playback_rate=1}) end
     end)
+    return true
+end
+-- Ends a gesture that is still playing: the actor goes back to its hold loop at once (a skip or Esc after the reveal). Nothing to do for an actor that is not mid-gesture.
+function M.settle(actor)
+    if not actor or not actor.reacting or not go.exists(actor.root) then return false end
+    local hold=actor.reacting;actor.reacting=nil
+    model.play_anim(actor.url,hold,go.PLAYBACK_LOOP_FORWARD,{blend_duration=.3,playback_rate=1})
     return true
 end
 function M.delete(actor) if actor then go.delete(actor.root,true) end end

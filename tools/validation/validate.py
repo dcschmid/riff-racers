@@ -5,8 +5,13 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/asset_import'))
 sys.path.insert(0,str(ROOT/'tools'))
 from generate import lua, artifacts, signature, landmark_source_hashes
-from lua import run
+import time
 import expanded
+import asset_checks
+import lua_suite
+from lua import run  # kept: tests/test_validation.py runs Lua snippets through validator.run
+QUICK='--quick' in sys.argv
+JOBS=int(sys.argv[sys.argv.index('--jobs')+1]) if '--jobs' in sys.argv else lua_suite.default_jobs()
 # Avoid module name collision with generate.lua function; explicit imported aliases above are local.
 
 def validate(track, registry, root=ROOT, collider_count=None):
@@ -112,13 +117,18 @@ def validate(track, registry, root=ROOT, collider_count=None):
     for archive in archives: need(str(archive.relative_to(root)) in registered,f'unregistered source pack: {archive.name}')
     return errors
 
+def check_track_errors(paths,registry):
+    found=[]
+    check_track(paths,registry,found)
+    return found
+
 def check_track(paths,registry,errors):
     """Per-track content, generated-file freshness and Blender manifest checks."""
     tag='' if paths.legacy else paths.id+': '
     track=json.loads((ROOT/paths.track_json).read_text())
     config,scene=artifacts(track,paths)
     errors.extend(tag+e for e in validate(track,registry,collider_count=scene.count('embedded_instances')))
-    errors.extend(tag+e for e in expanded.layout_sync(track,paths))
+    if not QUICK: errors.extend(tag+e for e in expanded.layout_sync(track,paths))   # regenerates the whole layout: skipped by --quick
     from presentation_assets import validate_content
     catalog=json.loads((ROOT/'assets/presentation.json').read_text())
     errors.extend(tag+e for e in validate_content(catalog,json.loads((ROOT/'game/content/racers.json').read_text()),json.loads((ROOT/paths.life_json).read_text()),chunk_count=len(track.get('chunks',[])),model_limit=int(re.search(r'\[model\]\s*max_count\s*=\s*(\d+)',(ROOT/'game.project').read_text()).group(1))))
@@ -147,7 +157,9 @@ def main():
     import track_paths
     registry=json.loads((ROOT/'assets/licenses/registry.json').read_text())
     errors=[]
-    for paths in track_paths.tracks(ROOT): check_track(paths,registry,errors)
+    started=time.monotonic()
+    for found in asset_checks.pmap(lambda paths:check_track_errors(paths,registry),list(track_paths.tracks(ROOT)),JOBS): errors.extend(found)
+    print('TRACK CHECK: %.0f s (%d at a time)'%(time.monotonic()-started,JOBS))
     sys.path.insert(0,str(ROOT/"tools"))
     from audio_pipeline.content import check as check_audio
     errors.extend(check_audio(ROOT))
@@ -172,24 +184,28 @@ def main():
         if item['factory'] in factories: errors.append('duplicate presentation factory: '+name)
         factories.add(item['factory'])
         if not (ROOT/item['model']).is_file(): errors.append('missing presentation mesh: '+name)
-    from art_quality import inspect, check_lods
+    from art_quality import check_lods
     reports=[]
     by_model={item['model']:item for item in catalog.values()}
-    for path in (ROOT/'assets/processed').rglob('*.glb'):
+    # Every processed GLB is inspected in a process pool; results are cached by the file's sha256 (asset_checks.py). `--quick` skips the pass.
+    tasks=[]
+    for path in sorted((ROOT/'assets/processed').rglob('*.glb')):
         if path.parent==ROOT/'assets/processed/weather':
             # GPU-driven weather meshes (tools/asset_import/weather_volumes.py): COLOR_0 / TEXCOORD_0 carry per-quad random numbers and indices for the
             # wx_* vertex programs, not the opaque Surface contract of visible art; tests/test_weather_assets.py pins their layout.
             continue
-        try:
-            category='wheels' if 'wheel' in path.stem else next((c for c in ('drivers','karts') if c in path.parts),'environment')
-            item=by_model.get(str(path.relative_to(ROOT)),{})
-            reports.append(inspect(path,category,require_rig=bool(item.get('skeleton'))))
-            if item.get('skeleton'):
-                from art_quality import check_driver_clips
-                clips={n:ROOT/item['animation_dir']/(n+'.glb') for n in item['clips']}
-                check_driver_clips(path,clips,item['clips'])
-        except (ValueError,KeyError,IndexError,TypeError,struct.error,OSError) as exc:
-            errors.append('invalid asset '+str(path.relative_to(ROOT))+': '+str(exc))
+        category='wheels' if 'wheel' in path.stem else next((c for c in ('drivers','karts') if c in path.parts),'environment')
+        item=by_model.get(str(path.relative_to(ROOT)),{})
+        clips={n:str(ROOT/item['animation_dir']/(n+'.glb')) for n in item['clips']} if item.get('skeleton') else None
+        tasks.append((str(path),category,bool(item.get('skeleton')),clips,list(item['clips']) if clips else None))
+    if QUICK:
+        print('QUICK: GLB inspection of %d assets skipped (the full run inspects all of them)'%len(tasks))
+    else:
+        results,stats=asset_checks.inspect_all(tasks,JOBS,use_cache='--no-cache' not in sys.argv)
+        for status,value,cached in results:
+            if status=='ok': reports.append(value)
+            else: errors.append(value)
+        print('GLB CHECK: %(assets)d assets, %(cached)d from the cache, %(inspected)d inspected, %(jobs)d at a time, %(seconds).0f s'%stats)
     for path in (ROOT/'assets/blender').rglob('*.lods.json'):
         try: check_lods(json.loads(path.read_text()))
         except (ValueError,KeyError,OSError) as exc: errors.append('invalid LOD manifest: '+str(exc))
@@ -201,10 +217,8 @@ def main():
     if errors:
         print('\n'.join('FAIL: '+e for e in errors)); return 1
     sources=[p for p in (ROOT/'game').rglob('*') if p.suffix in ('.lua','.script','.gui_script','.render_script')]
-    syntax='\n'.join('assert(loadfile('+json.dumps(str(p.relative_to(ROOT)))+'))' for p in sources)
     world_check='''local w=require 'game.worlds.metal.world'; assert(w.id and w.name and w.handling and w.music and w.environment and w.remix,'missing required world config'); assert(w.handling.speed_multiplier>0 and w.handling.grip_multiplier>0); assert(w.music.bpm>0 and #w.music.sections>0 and w.music.beats_per_section>0)'''
-    if run(syntax+'\n'+world_check+'\n'+(ROOT/'tests/gameplay.lua').read_text()+"\nrequire 'tests.polish'\nrequire 'tests.world_life'\nrequire 'tests.racers'\nrequire 'tests.roster'\nrequire 'tests.track_features'\nrequire 'tests.lap_budget'\nrequire 'tests.foundation'\nrequire 'tests.championship'\nrequire 'tests.championship_commit'\nrequire 'tests.competitive_ai'\nrequire 'tests.final_polish'\nrequire 'tests.race_polish'\nrequire 'tests.race_intro'\nrequire 'tests.race_intro_shell'\nrequire 'tests.ai_random'\nrequire 'tests.ai_calibration'\nrequire 'tests.rivalry'\nrequire 'tests.pitstop'\nrequire 'tests.surface_lines'\nrequire 'tests.forecast'\nrequire 'tests.tyre_damage'\nrequire 'tests.tyre_choice'\nrequire 'tests.strategy'\nrequire 'tests.tactics_highlights'\nrequire 'tests.revenge'\nrequire 'tests.human_benchmark'\nrequire 'tests.automation_bridge'\nrequire 'tests.devtools'\nrequire 'tests.audio'\nrequire 'tests.elevation'\nrequire 'tests.hazards'\nrequire 'tests.zones'\nrequire 'tests.tracks'\nrequire 'tests.razorline_cut'\nrequire 'tests.razorline_circuit'\nrequire 'tests.razorline_pit'\nrequire 'tests.razorline_exploit'\nrequire 'tests.cathedral_circuit'\nrequire 'tests.cathedral_cuts'\nrequire 'tests.cathedral_pit'\nrequire 'tests.cathedral_exploit'\nrequire 'tests.thunderforge_circuit'\nrequire 'tests.thunderforge_cuts'\nrequire 'tests.thunderforge_pit'\nrequire 'tests.thunderforge_exploit'\nrequire 'tests.frostfire_circuit'\nrequire 'tests.frostfire_cuts'\nrequire 'tests.frostfire_pit'\nrequire 'tests.frostfire_exploit'\nrequire 'tests.frostfire_world'\nrequire 'tests.iron_chorus'\nrequire 'tests.iron_chorus_pit'\nrequire 'tests.iron_chorus_exploit'\nrequire 'tests.offtrack'\nrequire 'tests.coop'\nrequire 'tests.campaign'\nrequire 'tests.releases'\nrequire 'tests.driver_motion'\nrequire 'tests.reactions'\nrequire 'tests.reactions_isolation'\nrequire 'tests.racers_view'\nrequire 'tests.racers_tyres'\nrequire 'tests.audio_tyres'\nrequire 'tests.graphics_quality'\nrequire 'tests.display_mode'\nrequire 'tests.look'\nrequire 'tests.weather_model'\nrequire 'tests.weather_timeline'\nrequire 'tests.weather_gameplay'\nrequire 'tests.weather_isolation'\nrequire 'tests.weather_ai'\nrequire 'tests.weather_fx'\nrequire 'tests.weather_gpu'\nrequire 'tests.weather_audio'\nrequire 'tests.weather_dry_identity'\nrequire 'tests.weather_puddle_ai'\nrequire 'tests.weather_snow_kinds'\nrequire 'tests.weather_hydro'\nrequire 'tests.weather_look'\nrequire 'tests.weather_perf'\nrequire 'tests.weather_progression'\nrequire 'tests.weather_scenarios'\nrequire 'tests.weather_debug'\nrequire 'tests.weather_atmosphere'"): return 1
-    if run((ROOT/"tests/shell.lua").read_text()+"\n"+(ROOT/"tests/input_devices.lua").read_text()+"\nrequire 'tests.championship_navigation'\nrequire 'tests.championship_setup'\nrequire 'tests.championship_hub'\nrequire 'tests.championship_finish'\nrequire 'tests.ui_motion'\nrequire 'tests.ui_accessibility'\nrequire 'tests.select_model'\nrequire 'tests.setup_model'\nrequire 'tests.results_model'\nrequire 'tests.hud_ui'\nrequire 'tests.hud_model'\nrequire 'tests.hud_map'\nrequire 'tests.hud_shapes'\nrequire 'tests.pause_model'\nrequire 'tests.settings_model'\nrequire 'tests.controls_model'\nrequire 'tests.credits_ui'\nrequire 'tests.lobby_model'\nrequire 'tests.lobby_router'"): return 1
-    print(f'VALIDATION PASS: track, licenses, source hashes, {len(sources)} Lua files, world config and gameplay')
+    if lua_suite.run(sources,world_check,quick=QUICK,jobs=JOBS,deep='--deep' in sys.argv): return 1
+    print(f'VALIDATION PASS{" (QUICK, not a release gate)" if QUICK else ""}: track, licenses, source hashes, {len(sources)} Lua files, world config and gameplay')
     return 0
 if __name__=='__main__': sys.exit(main())

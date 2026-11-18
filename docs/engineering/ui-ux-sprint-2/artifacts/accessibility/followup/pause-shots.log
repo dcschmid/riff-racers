@@ -1,0 +1,5 @@
+SHELL SHOTS 1280x800 pause ok, max nodes 270
+SHELL SHOTS 1280x800 -> /home/danielschmid/dev/github/riff-racers/build/evidence/shell/1280x800
+SHELL SHOTS 1280x720 pause ok, max nodes 270
+SHELL SHOTS 1280x720 -> /home/danielschmid/dev/github/riff-racers/build/evidence/shell/1280x720
+GUARD exit=0 samples=108 bad=0

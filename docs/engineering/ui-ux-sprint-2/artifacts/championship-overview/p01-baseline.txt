@@ -1,0 +1,6 @@
+start 09:14:39; archive /home/danielschmid/dev/github/riff-racers/build/champ-pkg08-before-frozen/game.projectc
+offer: 1 at 09:15:54
+log mtime 09:15:52, now 09:17:34
+last states: RACE RACE_FINISH REWIND_OFFER 
+errors: 0
+end 09:17:38

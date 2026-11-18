@@ -1,0 +1,215 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "hub-roster",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START NEW CHAMPIONSHIP",
+  "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "notice",
+   "texts": [
+    "THIS SERIES CAN'T BE CONTINUED",
+    "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+    "YOUR SERIES: NO RACE FINISHED YET"
+   ]
+  },
+  "has_card_field": true
+ },
+ "commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_table",
+  "champ_back"
+ ],
+ "focus": 3,
+ "series_spec": "roster",
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 0 done, then the next race, then later ones",
+   "status": "PASS",
+   "detail": [
+    "later",
+    "later",
+    "later",
+    "later",
+    "later"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "PASS",
+   "detail": {
+    "seen": [
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD"
+    ],
+    "want": [
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD",
+     "ON HOLD"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "PASS",
+   "detail": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "N01",
+   "description": "the hub says the series can't be continued and why",
+   "status": "PASS",
+   "detail": {
+    "kind": "notice",
+    "texts": [
+     "THIS SERIES CAN'T BE CONTINUED",
+     "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+     "YOUR SERIES: NO RACE FINISHED YET"
+    ]
+   }
+  },
+  {
+   "id": "N02",
+   "description": "CONTINUE is not offered (it would be refused); the offered action is a new series, focused",
+   "status": "PASS",
+   "detail": {
+    "commands": [
+     "champ_driver_select",
+     "champ_difficulty_cycle",
+     "champ_start",
+     "champ_table",
+     "champ_back"
+    ],
+    "primary": "START NEW CHAMPIONSHIP"
+   }
+  },
+  {
+   "id": "N03",
+   "description": "the series number of a series that never ran is not printed",
+   "status": "PASS",
+   "detail": "5 RACES / 12 DRIVERS / 125 POINTS"
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

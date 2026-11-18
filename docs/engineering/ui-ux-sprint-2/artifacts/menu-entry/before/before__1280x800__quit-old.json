@@ -1,0 +1,10 @@
+{
+ "tag": "before",
+ "size": "1280x800",
+ "case": "quit-old",
+ "enter_on_quit_old": {
+  "exited": true,
+  "seconds": 0.35
+ },
+ "engine_errors": []
+}

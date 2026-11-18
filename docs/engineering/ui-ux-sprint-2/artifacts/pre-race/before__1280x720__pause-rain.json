@@ -1,0 +1,49 @@
+{
+ "result": {
+  "tag": "before",
+  "size": "1280x720",
+  "case": "pause-rain",
+  "sel_sequence": {
+   "start": "wet",
+   "changed": "wet",
+   "after_pause": "wet"
+  }
+ },
+ "checks": [
+  {
+   "id": "A01",
+   "description": "Esc during the countdown opens Pause",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "A02",
+   "description": "after Pause and resume the selection is unchanged",
+   "status": "FAIL",
+   "detail": {
+    "changed": "wet",
+    "now": "wet"
+   }
+  },
+  {
+   "id": "A03",
+   "description": "the race starts once, on that selection",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

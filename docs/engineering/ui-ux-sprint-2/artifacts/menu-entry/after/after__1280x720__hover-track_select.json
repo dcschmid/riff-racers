@@ -1,0 +1,17 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "hover-track_select",
+ "hover_track_select": {
+  "screen": "TRACK_SELECT",
+  "buttons": 2,
+  "target": 2,
+  "target_label": "[BACK]",
+  "focus_before": 1,
+  "focus_after": 1,
+  "moved": false,
+  "hover_events": 0,
+  "state_changed": false
+ },
+ "engine_errors": []
+}

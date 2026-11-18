@@ -1,0 +1,352 @@
+[
+  {
+    "case": "I1-skip-confirm",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.02,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I2-skip-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.0,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I3-skip-start",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.0,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I4-skip-at-grid",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.25,
+      "to_racing": 3.0,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I5-skip-at-rev",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 0.24,
+      "to_racing": 3.02,
+      "inputs": 1
+    }
+  },
+  {
+    "case": "I6-skip-spam-confirm",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "inputs": 8
+    }
+  },
+  {
+    "case": "I6b-skip-spam-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "inputs": 8
+    }
+  },
+  {
+    "case": "I7-natural-end",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "to_countdown": 6.96,
+      "seen": true
+    }
+  },
+  {
+    "case": "I8-held-throttle",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "note": "keyboard only (a pad trigger is an axis; the blocking is the input layer's, identical)"
+    }
+  },
+  {
+    "case": "I9-skip-click",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "clicked": true,
+      "to_countdown": null
+    }
+  },
+  {
+    "case": "C1-pause-in-countdown-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "opened": false,
+      "after_countdown_start": 0.5,
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE"
+    }
+  },
+  {
+    "case": "C2-pause-in-countdown-start",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "opened": false,
+      "after_countdown_start": 0.5,
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE"
+    }
+  },
+  {
+    "case": "C3-pause-burst-countdown",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE",
+      "inputs": 6,
+      "end": "RACE"
+    }
+  },
+  {
+    "case": "C4-confirm-ignored-in-countdown",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 0,
+      "states": "RACE"
+    }
+  },
+  {
+    "case": "C5-pause-around-go",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 1,
+      "racing": 1,
+      "pause": 4,
+      "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE",
+      "end": "RACE",
+      "live": true,
+      "toggles": 4
+    }
+  },
+  {
+    "case": "C6-pad-reconnect-in-countdown",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "reconnect_screen": true,
+      "countdown": 1,
+      "racing": 0,
+      "pause": 1,
+      "states": "RACE>PAUSE>RECONNECT",
+      "returned": false,
+      "live": false,
+      "end": "RECONNECT"
+    }
+  },
+  {
+    "case": "P1-pause-start-resume-primary",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "error": "Pause did not open for the reset (state RACE)"
+    }
+  },
+  {
+    "case": "P2-pause-resume-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "open_s": 0.23,
+      "first_focus": "1",
+      "resume_s": 0.23,
+      "inputs": 1,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P2b-pause-resume-start",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "opened": true,
+      "open_s": 0.23,
+      "first_focus": "1",
+      "resume_s": 0.23,
+      "inputs": 1,
+      "states": "PAUSE>RACE"
+    }
+  },
+  {
+    "case": "P2c-pause-click-resume",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "FAIL",
+    "facts": {
+      "clicked": true,
+      "resume_s": null,
+      "states": "PAUSE"
+    }
+  },
+  {
+    "case": "P3-toggle-burst",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "toggles": 10,
+      "states": "PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE",
+      "end": "RACE",
+      "alternates": true,
+      "pause_ui_ok": true
+    }
+  },
+  {
+    "case": "P4-retry-cancel-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "dialog": true,
+      "default_focus": "?",
+      "closed": true,
+      "focus_after": "3",
+      "paused": true,
+      "resumes": true
+    }
+  },
+  {
+    "case": "P5-retry-cancel-no",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "dialog": true,
+      "default_focus": "?",
+      "closed": true,
+      "focus_after": "3",
+      "paused": true,
+      "resumes": true
+    }
+  },
+  {
+    "case": "P6-exit-cancel-back",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "dialog": true,
+      "default_focus": "?",
+      "closed": true,
+      "focus_after": "6",
+      "paused": true,
+      "resumes": true
+    }
+  },
+  {
+    "case": "P7-retry-double-confirm",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "countdown": 0,
+      "racing": 0,
+      "pause": 0,
+      "states": "RACE_INTRO",
+      "intro_survived": true,
+      "state": "RACE_INTRO"
+    }
+  },
+  {
+    "case": "P8-exit-yes",
+    "device": "pad",
+    "size": "1280x720",
+    "result": "PASS",
+    "facts": {
+      "main_menu": true,
+      "errors": false
+    }
+  }
+]

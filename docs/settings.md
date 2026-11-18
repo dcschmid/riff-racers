@@ -64,7 +64,7 @@ until the stick crosses the opposite direction.
 ## Graphics (Rendering 2.0)
 
 The Graphics category (see [RENDERING_2_0.md](RENDERING_2_0.md)) has six rows: **Graphics Quality** (AUTO, Performance, Low, Medium, High,
-Ultra), **Display Mode** (Fullscreen / Windowed, desktop only), **Dynamic Resolution** (AUTO / OFF), **V-Sync** and **Frame Limit** (desktop
+Ultra), **Display Mode** (Fullscreen / Borderless / Windowed, desktop only; Borderless is listed only where the window manager's real fullscreen exists, see below), **Dynamic Resolution** (AUTO / OFF), **V-Sync** and **Frame Limit** (desktop
 only) and **Render Scale** (PRESET or 50-100 %). The detail panel shows the active level and the live 3D resolution. Only the 3D viewport
 is scaled; the HUD and all menus render afterwards at native resolution. Quality never changes physics, AI, race timing or handling.
 
@@ -73,6 +73,13 @@ document); the last stable level is stored in the hidden `graphics.auto_level` p
 (RESTART GAME / LATER): the pinned Defold 1.14.0 window API has no run-time fullscreen call, so the choice is applied by one `reboot` of the engine with
 `display.fullscreen=0|1`. The first launch is always fullscreen because `game.project` starts fullscreen; a saved WINDOWED choice is
 re-applied by one restart at start-up, never more than once (loop guard `racing.display_applied`). HTML5 ignores the option.
+
+**Real fullscreen on Linux (UI sprint 2).** Since Defold 1.13.1 `display.fullscreen` creates a borderless window of monitor size and never sets the window manager's
+fullscreen state (no run-time API, no exclusive mode). The native extension `native/riff_window` sends the standard EWMH request (`_NET_WM_STATE_FULLSCREEN`), so **FULLSCREEN**
+now means the window manager's own fullscreen on Linux/X11 (panels and task bars stay out of the way, the manager sizes the window on scaled desktops). **BORDERLESS** keeps the plain borderless
+window and is offered only when such a window manager runs. FULLSCREEN <-> BORDERLESS switches at once without a restart; only WINDOWED still restarts once. Every failure (no extension, no X server,
+no EWMH manager, window not found) leaves the borderless window and the previous fit logic untouched. `game.project` is unchanged. Details and checks:
+[ui-ux-sprint-2/07-menu-improvements.md](engineering/ui-ux-sprint-2/07-menu-improvements.md).
 
 Old profiles keep working: `render_scale` and `vsync` / `frame_limit` carry over, the retired `bloom`, `particles`, `surface_detail` and
 `color_grade` values are dropped, and every new value gets its default (quality AUTO, fullscreen, dynamic resolution AUTO, render scale PRESET).
@@ -158,6 +165,8 @@ it supplies no release UI or automatic debug output.
 
 **Reduced motion (2026-11-07):** `accessibility.reduced_motion` (REDUCED MOTION, off by default, last accessibility row) collapses every UI/HUD transition to an 80 ms fade, removes slides, springs, shakes and count-ups, freezes the title/menu ambience and the podium camera sweep. Gameplay, timing, audio and the information shown are unchanged. See [ui-design-system.md](ui-design-system.md).
 
+**Reduction contract of the screens (UI sprint 2, package 17, 2026-11-16):** The two options act separately (follow-up of 2026-11-16): `common/calm.lua` offers `calm.flashes()` (REDUCED STAGE FLASHES: effects that only change in brightness - the full-screen flash of the opening intro, the trophy shine, breathing glows and the focus halo's breath, the wrong-way warning's pulse), `calm.motion()` / `motion.reduced` (REDUCED MOTION: effects that only move - every slide through `motion.travel`, wobble through `transition.shake`, the focus halo jumps instead of gliding) and `calm()` (either option, for effects that move and light: the intro's light sweep, backdrop equalizers, the groove meter's beat ripple, the results waveform, ambience, confetti, spotlights). REDUCED BRIGHT EFFECTS halves the menu light (haze, beams, dust, arcs) on every screen that draws it, not only on Credits. Table of what each option does where, with the measured proof: [05-accessibility.md](engineering/ui-ux-sprint-2/05-accessibility.md) section 7; guards: `tests/ui_calm.lua`, `tests/test_ui_reduced_motion.py`, `./tools/defold calm-smoke`.
+
 The November 4 UI uses native review sizes **1280×720, 1024×768, 1280×800, 1920×1080 and 2560×1080**.
 An open dialog was additionally resized through its verified X11 engine window to 980×650, then cancelled safely.
 Current pictures/provenance, node counts, final test results and limits are retained in the
@@ -173,7 +182,11 @@ Required project gates: `./tools/validate`, `./tools/defold build`,
 `./tools/defold smoke`, `./tools/defold input-smoke`. Additional native gates:
 `./tools/defold menu-smoke`, `./tools/defold menu-gamepad-smoke`,
 `./tools/defold coop-smoke`, `./tools/defold settings-smoke`,
-`./tools/defold settings-gamepad-smoke`, `./tools/defold settings-hud-smoke`.
+`./tools/defold settings-gamepad-smoke`, `./tools/defold settings-hud-smoke`,
+`./tools/defold settings-save-smoke` (old, partial and damaged saves loaded by the real engine, then a restart on the same profile; development fixture
+`racing.settings_save=hostile|old|partial`, only with `racing.settings_probe=1` and a throw-away `racing.preferences` name). The reachability, default, damaged-value and
+restart rules of every option are also a pure test, `tests/settings_persistence.lua`; the state of every option is listed in
+`docs/engineering/ui-ux-sprint-2/05-accessibility.md` section 6.
 Settings/HUD probes run under Xvfb with the pinned debug engine; additional layout
 sizes use `tools/validation/settings_probe.py <engine> <WxH> shots` under a matching
 Xvfb screen. Run native pad probes sequentially: uinput

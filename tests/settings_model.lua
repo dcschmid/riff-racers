@@ -79,10 +79,11 @@ local help=require('game.ui.controls.model').rows(saved)
 check(help[2].keyboard[1].cap=='S' and help[3].keyboard[1].cap=='W',"help reflects the actual remapped controls")
 runtime.use(old)
 -- UI explains timing without changing application/default ownership.
-check(model.effect(schema.by_id['graphics.display_mode'],false)=="RESTART TO APPLY" and model.effect(schema.by_id['graphics.display_mode'],true)=="APPLIES ON NEXT LAUNCH","display restart versus a paused race")
+check(model.effect(schema.by_id["graphics.display_mode"],false)=="WINDOWED RESTARTS ONCE" and model.effect(schema.by_id['graphics.display_mode'],true)=="APPLIES ON NEXT LAUNCH","display restart versus a paused race")
 check(model.effect(paused[1],true)=="APPLIES FROM YOUR NEXT RACE" and model.effect(paused[#paused],true)=="AVAILABLE AFTER THIS RACE","assist snapshots and disabled actions explain their timing")
 check(model.effect(paused[1],true,true)=="AFTER THIS TOUR" and model.effect(paused[1],false,true)=="CHOOSE IN RACE SETUP","an active tour keeps its snapshot and stale launch metadata does not lock the main menu")
 check(model.effect(schema.by_id['audio.master'])=="APPLIES NOW","normal values keep immediate application")
+check(model.effect(schema.by_id['gameplay.race_intro'])=="APPLIES FROM YOUR NEXT RACE" and model.effect(schema.by_id['gameplay.race_intro'],true)=="APPLIES FROM YOUR NEXT RACE","the opening cinematic is chosen at the next race start and says so")
 local unknown={index=0,connected=true,unknown=true,name="Unmapped HID"}
 local mapped={index=4,connected=true,unknown=false,name="Actual controller"}
 local chosen,n=model.controller({unknown,mapped})
@@ -103,9 +104,30 @@ check(copy.get('category',{category='audio'}).yes=="RESET AUDIO","category reset
 check(copy.get('bindings',{kind='gamepad'}).title=="RESET CONTROLLER BINDINGS?","device reset is explicit")
 check(copy.get('swap',{label='S',conflict='brake',action='throttle'}).no=="KEEP BINDINGS","swap defaults to keeping the existing map")
 check(copy.get('display',{mode='WINDOWED'}).no=="LATER" and copy.get('capture',{}, {action='throttle'}).capture,"restart/capture preserve their safe exit")
+-- Every dialog carries a kicker, like every other confirmation card (UI sprint 2, package 17, C-05).
+for _,c in ipairs({copy.get('all'),copy.get('category',{category='audio'}),copy.get('bindings',{kind='gamepad'}),copy.get('swap',{label='S',conflict='brake',action='throttle'}),
+        copy.get('display',{mode='WINDOWED'}),copy.get('capture',{},{action='throttle'})}) do
+    check(type(c.kicker)=="string" and #c.kicker>=1 and c.kicker==c.kicker:upper(),"dialog kicker is a short capitalised word: "..tostring(c.title))
+    -- The card (settings/dialogs.lua CARD) holds four 20-unit body lines of 632 units above its buttons; 0.6 em per character is a cautious average width.
+    check(math.ceil(#c.body*20*.6/632)<=4,"dialog body fits the card's four lines: "..tostring(c.title))
+end
+-- No option description may need more than the 7 lines of the detail panel (settings/detail.lua: 7 nodes, 338 units wide, 18 units; a longer text would lose its tail
+-- silently). A cautious width model: 0.52 em per character on average, plus a quarter line of slack for word breaks.
+for _,d in ipairs(schema.definitions) do
+    check(math.ceil(#d.description*18*.52/338+.25)<=7,"description of "..d.id.." fits the seven detail lines")
+end
 local navigation=require "game.ui.common.navigation"
 local nav=navigation.new();nav.settings=true
 check(navigation.event(nav,'wheel_down',{pressed=true})=='wheel_down' and navigation.event(nav,'wheel_up',{pressed=true})=='wheel_up',"Settings can reach hidden rows using a real mouse wheel")
 nav.settings=false
 check(navigation.event(nav,'wheel_down',{pressed=true})=='any',"wheel routing is opt-in and leaves other screens unchanged")
+-- DISPLAY MODE offers BORDERLESS only next to a fullscreen-capable window manager (UI sprint 2); a stored value that is not offered still steps on.
+local mode=schema.by_id["graphics.display_mode"]
+local saved_display=package.loaded["game.core.preferences.display"]
+package.loaded["game.core.preferences.display"]={wm_listed=function() return false end}
+check(#model.values(mode)==2 and model.adjust(mode,"FULLSCREEN",1)=="WINDOWED" and model.adjust(mode,"WINDOWED",1)=="FULLSCREEN","without a fullscreen-capable window manager only FULLSCREEN and WINDOWED are offered")
+check(model.adjust(mode,"BORDERLESS",1)=="WINDOWED" and model.adjust(mode,"BORDERLESS",-1)=="WINDOWED","a stored BORDERLESS that is not offered here steps from FULLSCREEN")
+package.loaded["game.core.preferences.display"]={wm_listed=function() return true end}
+check(#model.values(mode)==3 and model.adjust(mode,"FULLSCREEN",1)=="BORDERLESS" and model.adjust(mode,"BORDERLESS",1)=="WINDOWED" and model.adjust(mode,"WINDOWED",1)=="FULLSCREEN" and model.adjust(mode,"FULLSCREEN",-1)=="WINDOWED","with a fullscreen-capable window manager the three modes cycle")
+package.loaded["game.core.preferences.display"]=saved_display
 print('SETTINGS MODEL PASS: '..count..' migration, reset, presets, remapping and analog-effect assertions')

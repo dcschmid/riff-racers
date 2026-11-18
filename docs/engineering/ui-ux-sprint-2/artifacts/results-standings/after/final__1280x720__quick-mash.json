@@ -1,0 +1,38 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "quick-mash",
+ "taps": [
+  [
+   0.0,
+   0
+  ],
+  [
+   0.12,
+   0
+  ],
+  [
+   0.24,
+   0
+  ],
+  [
+   0.36,
+   0
+  ],
+  [
+   0.48,
+   0
+  ]
+ ],
+ "loads": 0,
+ "checks": [
+  {
+   "id": "Q-01",
+   "description": "five Enter taps from the first frame on a Quick Race finish start nothing",
+   "status": "PASS",
+   "detail": {
+    "states": []
+   }
+  }
+ ]
+}

@@ -23,7 +23,7 @@ function M.new()
     local h={scene=scene,players={},rev=-1,weather={},on=false}
     for slot=1,2 do
         local p={groups={}}
-        for _,name in ipairs({"TL","TR","BL","BR","C"}) do p.groups[name]=ui.group(scene,nil,0,0) end
+        for _,name in ipairs({"TL","TR","BL","BR","C","T"}) do p.groups[name]=ui.group(scene,nil,0,0) end
         local g=p.groups
         panel(scene,g.TL,-12,10,layout.left_w,layout.top_h)
         p.weather_back=panel(scene,g.TR,-layout.right_w+12,10,layout.right_w,86)
@@ -41,6 +41,7 @@ function M.new()
         p.feedback=text(scene,g.BL,0,38,18,292)
         p.speed=text(scene,g.BR,0,8,28,250,true,true)
         p.guidance=text(scene,g.BR,0,38,18,250,true)
+        p.tyres=require("game.ui.coop.tyres").build(scene,g.T,slot)
         p.banner=text(scene,g.C,0,0,26,520,false,true)
         gui.set_pivot(p.banner.node,gui.PIVOT_CENTER)
         ui.tint(p.energy,tokens.cyan);ui.tint(p.score,tokens.muted);ui.tint(p.road,tokens.muted)
@@ -63,6 +64,7 @@ local function relayout(h,f,scale)
         ui.place(g.TL,v.left-640,v.top-360);ui.place(g.TR,v.right-640,v.top-360)
         ui.place(g.BL,v.left-640,v.bottom-360);ui.place(g.BR,v.right-640,v.bottom-360)
         ui.place(g.C,0,v.mid-360)
+        ui.place(g.T,0,v.bottom-360+layout.tyre_lift)
         for _,group in pairs(g) do ui.gscale(group,scale) end
     end
     ui.size(h.divider,f.vw,2)
@@ -97,6 +99,7 @@ function M.step(h,session)
         local angle=derive.guidance(session,id)
         ui.put(p.guidance,session.assists.track_guidance and not d.finished and
             (route and (route.label or "ROUTE") or derive.direction_label(angle).." / CHECKPOINT") or "")
+        require("game.ui.coop.tyres").apply(p.tyres,session,id)
         local banner=session.banners[id]
         ui.put(p.banner,d.finished and string.format("P%d FINISHED / PLACE %d",slot,d.position) or banner and banner.time>0 and banner.text or "")
     end

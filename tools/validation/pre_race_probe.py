@@ -118,7 +118,7 @@ try:
         # World selection remains an explicit optional action.
         key('Down');key('Return');wait('SHELL_VIEW TRACK_SELECT world')
         key('Return');wait('SHELL_VIEW TRACK_SELECT track')
-        key('Return');wait('SHELL_STATE DIFFICULTY')
+        key('Return');wait('SHELL_STATE DIFFICULTY');time.sleep(.6)      # a Confirm <0.4 s after the previous one on a fresh screen is a double tap (UI sprint 2, package 02)
         key('Return');wait('RIFF_GRID selected=12 requested=12 difficulty=legendary_set')
         wait('SHELL_RACE_PHASE racing')
     run.close()

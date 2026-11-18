@@ -115,7 +115,7 @@ local function fill(q,lane)
     local k_in=motion.seg(age,0,M.IN,motion.outback)
     local alpha=motion.seg(age,0,M.IN)
     local out=c.t_leave and motion.seg(q.clock,c.t_leave,c.t_leave+M.OUT) or 0
-    if c.pulse then alpha=alpha*(1-.35*(1-motion.pulse(q.clock,c.pulse))) end
+    if c.pulse and not require("game.ui.common.calm").flashes() then alpha=alpha*(1-.35*(1-motion.pulse(q.clock,c.pulse))) end
     local s=lane.slot
     s.kind,s.tag,s.title,s.sub,s.color,s.progress=c.kind,c.tag,c.title,c.sub,c.color,c.progress
     s.alpha=alpha*(1-out)

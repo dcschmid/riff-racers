@@ -1,0 +1,3 @@
+RESULT loads=1
+CHECK PASS  M-03 a burst of five Enter taps after the reveal loads exactly one race [{"loads": 1, "states": ["RACE_LOADING", "TRACK_SELECT"]}]
+RESULTS STANDINGS after6 1280x720 mash-ready: 1 checks, 0 failed

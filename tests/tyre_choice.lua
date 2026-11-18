@@ -67,6 +67,47 @@ local plain=session("iron_chorus",1,5);plain.weather=weather.disabled();choice.i
 check(plain.tyre_panel==nil and choice.view(plain,1)==nil,"a dry race without weather has no panel")
 local lane_less=session("iron_chorus",1,5);lane_less.pit=nil;choice.init(lane_less,{})
 check(lane_less.tyre_panel==nil,"no pit lane, no rubber, no panel")
+-- 7. the wheel's two sides are two separate edges (the game's steering value is positive to the LEFT: core/kart/input.lua), one step per push each
+do
+    local e=session("iron_chorus",wet_seed,7);choice.init(e,{})
+    choice.input(e,1,{steer=1})
+    check(e.tyre_edge[1]=="left","a push to the left (positive steering) is the left edge")
+    local after_left=e.tyre_pick[1]
+    choice.input(e,1,{steer=1})
+    check(e.tyre_pick[1]==after_left,"a held push is one step")
+    choice.input(e,1,{steer=-1})
+    check(e.tyre_edge[1]=="right" and e.tyre_pick[1]~=after_left,"a push to the right (negative steering) is the other edge and steps again")
+    choice.input(e,1,{steer=0})
+    check(e.tyre_edge[1]=="neutral","the stick back in the middle re-arms both edges")
+end
+-- 8. the expected grip next to each compound is the forecast's own number: every option carries it, the best one sits at 0 points, none is negative or above 100
+for seed=1,60 do
+    for _,track in ipairs({"iron_chorus","frostfire_run"}) do
+        local g=session(track,seed,7);choice.init(g,{})
+        local v=choice.view(g,1)
+        local best_loss,count=math.huge,0
+        for _,o in ipairs(v.options) do
+            count=count+1
+            check(type(o.score)=="number" and o.score>0 and o.score<=1 and math.floor(o.loss)==o.loss and o.loss>=0 and o.loss<=100,"every option carries a grip score and a whole-number loss")
+            best_loss=math.min(best_loss,o.loss)
+        end
+        check(best_loss==0 and count==2,"the best compound on offer is at 0 points; two compounds are on offer")
+        -- the score IS the forecast's: it equals the tyre model's fit averaged over the believed stint
+        local _,scores=require("game.core.pit.forecast").recommend(g.weather,seed,"human:1",.5,0)
+        for _,o in ipairs(v.options) do check(o.score==scores[o.id],"the option's score is the forecast's score") end
+    end
+end
+-- a panel without scores (nothing computed) shows no number: the view says nil, never a guess
+local blank=session("iron_chorus",wet_seed,7);choice.init(blank,{});blank.tyre_panel[1].scores=nil
+for _,o in ipairs(choice.view(blank,1).options) do check(o.score==nil and o.loss==nil,"no scores, no grip numbers") end
+-- the selection is what the race gets: grid_tyres always equals tyre_pick for the human, whatever was pressed
+do
+    local f=session("iron_chorus",wet_seed,7);choice.init(f,{})
+    for step=1,9 do
+        choice.input(f,1,{steer=step%2==0 and 1 or -1});choice.input(f,1,{steer=0})
+        check(f.grid_tyres[1]==f.tyre_pick[1],"the grid compound always follows the selection")
+    end
+end
 -- 6. the forecast is labelled uncertain
 check(type(view.confident)=="boolean","the panel says whether the forecast is confident")
 print(string.format("TYRE CHOICE PASS: %d assertions",count))

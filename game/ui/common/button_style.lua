@@ -1,11 +1,13 @@
 -- Private rendering of existing button nodes; hit boxes and commands stay in view.lua.
-local palette=require("game.ui.common.tokens").view
+local core=require "game.ui.common.tokens"
+local palette=core.view
 local feedback=require "game.ui.common.feedback"
 local M={}
 local function color(c) return vmath.vector4(c[1],c[2],c[3],c[4] or 1) end
 local function lerp_color(a,b,k) return vmath.vector4(a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k,(a[4] or 1)+((b[4] or 1)-(a[4] or 1))*k) end
-local STYLE={box={{.07,.09,.15,.86},{.2,.29,.43,1}},label={palette.muted,palette.white},
-    off_box={{.06,.07,.11,.8},{.11,.13,.19,.95}},off_label={{.4,.44,.54,1},{.5,.54,.64,1}},off_bar={.4,.44,.54,1}}
+-- The look of an idle and a disabled button is the Core state token (tokens.state); only the colour roles are named here.
+local STYLE={box=core.state.idle.box,label=core.state.idle.label,
+    off_box=core.state.disabled.box,off_label=core.state.disabled.label,off_bar=core.state.disabled.bar}
 -- Applies the look for each button's easing value b.k (0 = idle, 1 = focused); animate_buttons moves it.
 function M.apply(self)
     for _,b in ipairs(self.buttons) do

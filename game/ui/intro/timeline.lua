@@ -9,7 +9,9 @@ local M={
 }
 M.GENRE_END=M.GENRE_START+M.GENRE_LEN*#genres.list
 local function mix(a,b,t) return {lerp(a[1],b[1],t),lerp(a[2],b[2],t),lerp(a[3],b[3],t)} end
-function M.sample(t)
+-- flashes (REDUCED STAGE FLASHES): no full-screen flash and no light sweep. REDUCED MOTION (motion.reduced) removes the sweep too, and the slam of the logo and the
+-- sideways entry of the genre label; it leaves the flash, which is a brightness change and not a movement.
+function M.sample(t,flashes)
     local s={t=t,reveal=1,span=1,logo_mix=0,amp=1,alpha=1,color=genres.cyan,glow=0,flash=0,sweep=nil,
         logo_alpha=0,logo_scale=1.4,logo_kick=0,underline=0,tag=0,fade=seg(t,M.FADE_AT,M.TOTAL),hint=seg(t,M.HINT_AT,M.HINT_AT+.4)}
     if t<M.GENRE_START then
@@ -36,14 +38,14 @@ function M.sample(t)
         s.span=seg(t,5.5,6.3,motion.outcubic);s.amp=.6;s.alpha=.38*seg(t,5.5,5.9);s.glow=.3
     end
     -- Flash and sweep when the collapsed waveform hits the centre.
-    s.flash=.35*seg(t,5.28,5.34)*(1-seg(t,5.34,5.62,motion.outquad))
-    if t>=5.3 and t<5.75 then s.sweep=seg(t,5.3,5.75,motion.outcubic) end
+    if not flashes then s.flash=.35*seg(t,5.28,5.34)*(1-seg(t,5.34,5.62,motion.outquad)) end
+    if not flashes and not motion.reduced and t>=5.3 and t<5.75 then s.sweep=seg(t,5.3,5.75,motion.outcubic) end
     -- Logo: scale slams in from 1.4 with overshoot, then a small damped kick.
     if t>=M.LOGO_AT then
         s.logo_alpha=seg(t,M.LOGO_AT,M.LOGO_AT+.12)
-        s.logo_scale=lerp(1.4,1,motion.outback(seg(t,M.LOGO_AT,M.LOGO_AT+.5)))
+        s.logo_scale=lerp(1+motion.travel(.4),1,motion.outback(seg(t,M.LOGO_AT,M.LOGO_AT+.5)))
         local kt=math.max(0,t-M.LOGO_AT-.1)
-        s.logo_kick=-6*math.exp(-kt*9)*math.cos(kt*28)
+        s.logo_kick=motion.travel(-6)*math.exp(-kt*9)*math.cos(kt*28)
     end
     s.underline=seg(t,M.UNDERLINE_AT,M.UNDERLINE_AT+.6,motion.outcubic)
     s.tag=seg(t,M.TAG_AT,M.TAG_AT+.6,motion.outcubic)

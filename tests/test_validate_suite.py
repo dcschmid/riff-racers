@@ -1,0 +1,67 @@
+"""Guards the parallel Lua suite of ./tools/validate (tools/validation/lua_modules.py, lua_suite.py).
+
+The module lists used to be two long `require` strings; they are plain tuples now and one Lua state per module runs in a process pool. These
+tests make sure the split keeps the old coverage: every listed module exists, nothing is listed twice, the slow set only names real modules,
+and the per-track shards of tests/tracks.lua cover exactly the tracks of the registry.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools/validation"))
+import lua_modules
+import lua_suite
+
+
+class LuaSuiteLists(unittest.TestCase):
+    def test_every_listed_module_exists_once(self):
+        listed = list(lua_modules.CORE) + list(lua_modules.UI)
+        self.assertEqual(len(listed), len(set(listed)), "a module is listed twice")
+        for name in listed:
+            self.assertTrue((ROOT / "tests" / (name + ".lua")).is_file(), "tests/%s.lua is listed but missing" % name)
+
+    def test_slow_set_names_real_modules(self):
+        known = set(lua_modules.CORE) | set(lua_modules.UI) | {"gameplay"}
+        self.assertEqual(set(lua_modules.SLOW) - known, set())
+
+    def test_old_coverage_is_kept(self):
+        # 104 modules + tests/gameplay.lua + the two shell contract files made the old 106-module gate; hud_detail (UI sprint 2b) is the 105th, ui_kit (UI sprint 2, package 01) the 106th, ui_focus (package 02) the 107th and ui_layout (package 03) the 108th and ui_text_fit (package 03 follow-up) the 109th and ui_main_menu (package 04) the 110th and ui_driver_select (package 05) the 111th and grid_tyre_input (package 07) the 112th and grid_hold (package 07 follow-up) the 113th and hud_tactics (package 10) the 114th and settings_persistence (package 16) the 115th and ui_calm (package 17) the 116th.
+        self.assertEqual(len(lua_modules.CORE) + len(lua_modules.UI), 116)
+        labels = [job[0] for job in lua_suite.build_jobs([], "", quick=False)]
+        self.assertIn("gameplay", labels)
+        self.assertIn("shell", labels)
+        # syntax+world, gameplay, shell and 116 modules, of which `tracks` is the six shard jobs instead of one.
+        self.assertEqual(len(labels), 3 + 116 - 1 + len(lua_modules.TRACK_SHARDS))
+
+    def test_quick_leaves_out_only_the_slow_set(self):
+        full = {job[0].split(":")[0] for job in lua_suite.build_jobs([], "", quick=False)}
+        quick = {job[0].split(":")[0] for job in lua_suite.build_jobs([], "", quick=True)}
+        self.assertEqual(full - quick, set(lua_modules.SLOW))
+        self.assertEqual(quick - full, set())
+
+    def test_track_shards_cover_the_registry(self):
+        code, output, _ = lua_suite.run_source(
+            lua_suite.PRELUDE + "package.path='./?.lua;'..package.path\n"
+            "for _,e in ipairs(require('game.content.catalog').tracks) do print('TRACK_ID', e.id) end")
+        self.assertEqual(code, 0, output)
+        ids = [line.split("\t")[1] for line in output.splitlines() if line.startswith("TRACK_ID")]
+        self.assertTrue(ids)
+        self.assertEqual(sorted(lua_modules.TRACK_SHARDS), sorted(ids + ["cups"]),
+                         "add the new track id to lua_modules.TRACK_SHARDS, or the full gate skips its simulation checks")
+
+    def test_every_shard_job_selects_its_track(self):
+        jobs = dict(lua_suite.build_jobs([], "", quick=False))
+        for shard in lua_modules.TRACK_SHARDS:
+            self.assertIn('RIFF_TRACKS_ONLY="%s"' % shard, jobs["tracks:" + shard])
+        self.assertNotIn("tracks", jobs)
+
+    def test_depth_is_one_lap_unless_deep(self):
+        smoke = dict(lua_suite.build_jobs([], "", quick=False))["tracks:iron_chorus"]
+        deep = dict(lua_suite.build_jobs([], "", quick=False, deep=True))["tracks:iron_chorus"]
+        self.assertIn('RIFF_TRACKS_DEPTH="smoke"', smoke)
+        self.assertIn('RIFF_TRACKS_DEPTH="deep"', deep)
+
+
+if __name__ == "__main__":
+    unittest.main()

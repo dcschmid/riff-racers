@@ -1,0 +1,17 @@
+{
+ "tag": "before",
+ "size": "1280x800",
+ "case": "hover-settings",
+ "hover_settings": {
+  "screen": "SETTINGS",
+  "buttons": 19,
+  "target": 1,
+  "target_label": "[AUDIO]",
+  "focus_before": 7,
+  "focus_after": 7,
+  "moved": false,
+  "hover_events": 0,
+  "state_changed": false
+ },
+ "engine_errors": []
+}

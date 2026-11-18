@@ -1,0 +1,98 @@
+{
+ "tag": "after",
+ "size": "1280x720",
+ "case": "commit-encore",
+ "entry_facts": {
+  "id": "frostfire_run",
+  "name": "Frostfire Run",
+  "index": "5",
+  "count": "5",
+  "status": "completed",
+  "best": "1",
+  "trophy": "gold",
+  "laps": "HEADLINER  /  7 LAPS",
+  "texture": "frostfire-run",
+  "focus": "1",
+  "hint": "BEST FINISH 1ST  -  GOLD",
+  "buttons": [
+   [
+    "start_race",
+    "RACE_SETUP",
+    ""
+   ],
+   [
+    "change_world",
+    "CHANGE_WORLD",
+    ""
+   ],
+   [
+    "rewind_library",
+    "SAVED_HIGHLIGHTS",
+    ""
+   ]
+  ]
+ },
+ "race_format": {
+  "phase": "countdown",
+  "laps": "9",
+  "difficulty": "encore",
+  "grid": "12"
+ },
+ "checks": [
+  {
+   "id": "C01",
+   "description": "the launch carries difficulty encore",
+   "status": "PASS",
+   "detail": [
+    "mode=solo championship=false driver=mika_blaze difficulty=encore"
+   ]
+  },
+  {
+   "id": "C02",
+   "description": "the race runs 9 laps (brief mapping) with 12 racers",
+   "status": "PASS",
+   "detail": {
+    "phase": "countdown",
+    "laps": "9",
+    "difficulty": "encore",
+    "grid": "12"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Right"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

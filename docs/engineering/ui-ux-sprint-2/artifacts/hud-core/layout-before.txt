@@ -1,0 +1,45 @@
+LAYOUT hud_race-clock2        1280x800  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.10 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_race-racing        1280x800  items=26  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.00 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long-racing   1280x800  items=25  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=6.78 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=245 | "TIME" cap=13.0px rect=1000,723,1043,736 | "10:56" cap=40.0px rect=1024,709,1164,749
+LAYOUT hud_core_final-racing  1280x800  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=3.70 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=206 | "TIME" cap=13.0px rect=1000,723,1043,736 | "12:01" cap=40.0px rect=1027,709,1164,749
+   LAYOUT_CONTRAST HUD:racing 4.10<4.5 '~20s'
+   LAYOUT_CONTRAST HUD:racing 3.70<4.5 'CHECKPOINT 6 / 7'
+LAYOUT hud_core_first-racing  1280x800  items=24  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.32 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long_s120-racing 1280x800  items=25  min_cap=15.62px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=5.88 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=352 | "TIME" cap=15.6px rect=954,715,1006,730 | "10:56" cap=48.0px rect=983,699,1151,747
+LAYOUT SHOTS PASS 1280x800 hud_race,hud_core_long,hud_core_final,hud_core_first,hud_core_long_s120
+SIZE_DONE 1280x800 rc=0 display_ok=yes 10:36:51
+LAYOUT hud_race-clock2        1280x720  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.17 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 4.17<4.5 'RIFF 2  RELEASE'
+LAYOUT hud_race-racing        1280x720  items=26  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.32 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long-racing   1280x720  items=25  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=4.84 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=245 | "TIME" cap=13.0px rect=1000,643,1043,656 | "10:56" cap=40.0px rect=1024,629,1164,669
+LAYOUT hud_core_final-racing  1280x720  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=3.15 low=3 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=206 | "TIME" cap=13.0px rect=1000,643,1043,656 | "12:01" cap=40.0px rect=1027,629,1164,669
+   LAYOUT_CONTRAST HUD:racing 4.48<4.5 'TIME'
+   LAYOUT_CONTRAST HUD:racing 3.94<4.5 'OFF TRACK'
+   LAYOUT_CONTRAST HUD:racing 3.15<4.5 'CHECKPOINT 6 / 7'
+LAYOUT hud_core_first-racing  1280x720  items=24  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.91 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long_s120-racing 1280x720  items=25  min_cap=15.62px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=3.32 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=352 | "TIME" cap=15.6px rect=954,635,1006,650 | "10:56" cap=48.0px rect=983,619,1151,667
+   LAYOUT_CONTRAST HUD:racing 3.32<4.5 'GROOVE'
+   LAYOUT_CONTRAST HUD:racing 3.76<4.5 'RIFF'
+LAYOUT SHOTS PASS 1280x720 hud_race,hud_core_long,hud_core_final,hud_core_first,hud_core_long_s120
+SIZE_DONE 1280x720 rc=0 display_ok=yes 10:38:24
+LAYOUT hud_race-clock2        1920x1080 items=27  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.49 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_race-racing        1920x1080 items=26  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.95 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long-racing   1920x1080 items=25  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=5.41 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=551 | "TIME" cap=19.5px rect=1500,964,1564,983 | "10:56" cap=60.0px rect=1536,944,1746,1004
+LAYOUT hud_core_final-racing  1920x1080 items=27  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=3.32 low=3 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=463 | "TIME" cap=19.5px rect=1500,964,1564,983 | "12:01" cap=60.0px rect=1541,944,1746,1004
+   LAYOUT_CONTRAST HUD:racing 4.33<4.5 '~20s'
+   LAYOUT_CONTRAST HUD:racing 3.46<4.5 'OFF TRACK'
+   LAYOUT_CONTRAST HUD:racing 3.32<4.5 'CHECKPOINT 6 / 7'
+LAYOUT hud_core_first-racing  1920x1080 items=24  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.97 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long_s120-racing 1920x1080 items=25  min_cap=23.43px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=1 spill=0 contrast_min=3.76 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_OVERLAP HUD:racing area=793 | "TIME" cap=23.4px rect=1432,952,1509,975 | "10:56" cap=72.0px rect=1475,928,1727,1000
+LAYOUT SHOTS PASS 1920x1080 hud_race,hud_core_long,hud_core_final,hud_core_first,hud_core_long_s120
+SIZE_DONE 1920x1080 rc=0 display_ok=yes 10:40:12
+ALL_DONE

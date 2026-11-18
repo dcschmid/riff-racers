@@ -1,0 +1,13 @@
+LAYOUT main_menu              1920x1080 items=18  min_cap=18.58px clipped=0 edge=0 margin=19 small=0 tight=0 overlaps=0 spill=0 contrast_min=8.99 low=0 unlocated=0 faded=0 stale=0
+LAYOUT track_select           1920x1080 items=39  min_cap=19.52px clipped=0 edge=0 margin=11 small=0 tight=0 overlaps=0 spill=0 contrast_min=8.74 low=0 unlocated=0 faded=2 stale=0
+LAYOUT difficulty             1920x1080 items=34  min_cap=19.52px clipped=0 edge=0 margin=10 small=0 tight=0 overlaps=0 spill=0 contrast_min=8.75 low=0 unlocated=0 faded=0 stale=0
+LAYOUT assists                1920x1080 items=31  min_cap=19.52px clipped=0 edge=0 margin=10 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.58 low=0 unlocated=0 faded=0 stale=0
+LAYOUT settings-audio         1920x1080 items=70  min_cap=19.52px clipped=0 edge=0 margin=21 small=0 tight=0 overlaps=0 spill=0 contrast_min=7.81 low=0 unlocated=0 faded=0 stale=0
+LAYOUT settings-controls      1920x1080 items=65  min_cap=19.52px clipped=0 edge=0 margin=21 small=0 tight=0 overlaps=0 spill=0 contrast_min=7.81 low=0 unlocated=0 faded=0 stale=0
+LAYOUT settings-graphics      1920x1080 items=66  min_cap=19.52px clipped=0 edge=0 margin=21 small=0 tight=0 overlaps=0 spill=0 contrast_min=8.03 low=0 unlocated=0 faded=0 stale=0
+LAYOUT settings-gameplay      1920x1080 items=57  min_cap=19.52px clipped=0 edge=0 margin=21 small=0 tight=0 overlaps=0 spill=0 contrast_min=7.92 low=0 unlocated=0 faded=0 stale=0
+LAYOUT settings-accessibility 1920x1080 items=61  min_cap=19.52px clipped=0 edge=0 margin=21 small=0 tight=0 overlaps=0 spill=0 contrast_min=7.27 low=0 unlocated=0 faded=0 stale=0
+LAYOUT settings-credits       1920x1080 items=37  min_cap=19.52px clipped=0 edge=0 margin=21 small=0 tight=0 overlaps=0 spill=0 contrast_min=7.92 low=0 unlocated=0 faded=0 stale=0
+LAYOUT credits                1920x1080 items=37  min_cap=19.52px clipped=0 edge=0 margin=12 small=0 tight=0 overlaps=0 spill=0 contrast_min=7.72 low=0 unlocated=0 faded=0 stale=0
+LAYOUT help                   1920x1080 items=56  min_cap=19.52px clipped=0 edge=0 margin=4 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.39 low=0 unlocated=0 faded=0 stale=0
+LAYOUT SHOTS PASS 1920x1080 main_menu,track_select,difficulty,assists,settings_all,credits,help

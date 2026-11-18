@@ -1,0 +1,2 @@
+CHECK PASS  T-01 Tab then Esc leaves the actions unchanged and starts nothing [{"actions": ["champ_next", "tables", "results_next"], "loads": 0}]
+RESULTS STANDINGS after6 1280x720 tables: 1 checks, 0 failed

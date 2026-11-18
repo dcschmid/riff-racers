@@ -1,0 +1,87 @@
+{
+  "after": {
+    "fan_rpm": [
+      2614,
+      2580,
+      2614
+    ],
+    "governor": "powersave",
+    "loadavg": [
+      "3.52",
+      "3.42",
+      "3.36"
+    ],
+    "max_khz": "2000000",
+    "tctl_c": 70.8
+  },
+  "before": {
+    "fan_rpm": [
+      2415,
+      2224,
+      2415
+    ],
+    "governor": "powersave",
+    "loadavg": [
+      "2.79",
+      "3.25",
+      "3.30"
+    ],
+    "max_khz": "2000000",
+    "tctl_c": 60.5
+  },
+  "mode": "race",
+  "run": {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.race_seed=731",
+      "racing.weather=off",
+      "racing.preferences=dev-perf",
+      "racing.track=cathedral_of_ash",
+      "racing.difficulty=warm_up",
+      "racing.devtools=1",
+      "racing.devtools_perf=1"
+    ],
+    "cpu_cores_main_thread": 0.967,
+    "cpu_cores_total": 1.053,
+    "frames": {
+      "avg_fps": 102.91,
+      "frames": 5664,
+      "max_frame_ms": 29.47,
+      "median_frametime_ms": 9.52,
+      "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+      "p95_ms_median_of_windows": 13.6,
+      "p99_ms_median_of_windows": 16.86,
+      "windows": 11,
+      "worst_window_p99_ms": 19.73
+    },
+    "gpu": {
+      "driver": "amdgpu",
+      "engine_gfx_busy_pct": 28.6,
+      "gtt_mib": 135.4,
+      "note": "process engine time and memory from amdgpu fdinfo; APU memory is shared DRAM, never add it to RSS",
+      "vram_mib": 181.5
+    },
+    "handle": null,
+    "host": {
+      "engine_version": "1.14.1",
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "name": "R-cathedral_of_ash-1280x800",
+    "rr_lines": {
+      "bytes": 38192,
+      "count": 245,
+      "log_bytes_total": 42492
+    },
+    "rss_mib_start_end": [
+      327.3,
+      339.5
+    ],
+    "seconds": 60,
+    "track": "cathedral_of_ash",
+    "variant": "debug"
+  },
+  "size": "1280x800",
+  "track": "cathedral_of_ash"
+}

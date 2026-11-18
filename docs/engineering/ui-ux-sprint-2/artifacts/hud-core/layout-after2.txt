@@ -1,0 +1,86 @@
+LAYOUT hud_race-clock2        1280x800  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=2.19 low=9 unlocated=1 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.66<4.5 '/ 12'
+   LAYOUT_CONTRAST HUD:clock2 2.32<4.5 '/ 7'
+   LAYOUT_CONTRAST HUD:clock2 4.34<4.5 'KIRA PULSE'
+   LAYOUT_CONTRAST HUD:clock2 3.67<4.5 'NIA SOLARA'
+   LAYOUT_CONTRAST HUD:clock2 4.09<4.5 '~5.7s'
+   LAYOUT_CONTRAST HUD:clock2 3.61<4.5 'TIME'
+   LAYOUT_CONTRAST HUD:clock2 3.95<4.5 'LAP'
+   LAYOUT_CONTRAST HUD:clock2 2.96<3.0 '.04'
+   LAYOUT_CONTRAST HUD:clock2 2.19<3.0 '.00'
+LAYOUT hud_race-racing        1280x800  items=26  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.84 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 4.45<4.5 'GROOVE'
+LAYOUT hud_core_long-racing   1280x800  items=25  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.12 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 4.12<4.5 'GROOVE'
+   LAYOUT_CONTRAST HUD:racing 4.41<4.5 'BOOST'
+LAYOUT hud_core_final-racing  1280x800  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.47 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 4.29<4.5 'OFF TRACK'
+   LAYOUT_CONTRAST HUD:racing 3.47<4.5 'CHECKPOINT 6 / 7'
+LAYOUT hud_core_first-racing  1280x800  items=24  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.58 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long_s120-racing 1280x800  items=25  min_cap=15.62px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.83 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid-clock2        1280x800  items=37  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.32 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.32<4.5 'PRESS ENTER / START TO RACE'
+   LAYOUT_CONTRAST HUD:clock2 4.38<4.5 'STARTING 3RD / 12   7 LAPS'
+LAYOUT hud_grid_s90-clock2    1280x800  items=37  min_cap=11.71px clipped=0 edge=0 margin=0 small=0 tight=21 overlaps=0 spill=0 contrast_min=1.61 low=8 unlocated=4 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 1.61<4.5 'LAP'
+   LAYOUT_CONTRAST HUD:clock2 4.30<4.5 'LOCKS AT GO'
+   LAYOUT_CONTRAST HUD:clock2 1.95<4.5 'RECOMMENDED'
+   LAYOUT_CONTRAST HUD:clock2 2.12<4.5 'DRY ROAD'
+   LAYOUT_CONTRAST HUD:clock2 1.78<4.5 'BEST GRIP'
+   LAYOUT_CONTRAST HUD:clock2 3.69<4.5 'RAIN'
+   LAYOUT_CONTRAST HUD:clock2 2.34<4.5 'PRESS ENTER / START TO RACE'
+   LAYOUT_CONTRAST HUD:clock2 3.64<4.5 'STARTING 3RD / 12   7 LAPS'
+LAYOUT hud_grid_s110-clock2   1280x800  items=37  min_cap=14.32px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.12 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 4.16<4.5 'PRESS ENTER / START TO RACE'
+   LAYOUT_CONTRAST HUD:clock2 4.12<4.5 'MIKA BLAZE'
+LAYOUT hud_grid_s120-clock2   1280x800  items=37  min_cap=15.62px clipped=0 edge=0 margin=1 small=0 tight=0 overlaps=0 spill=0 contrast_min=1.07 low=1 unlocated=26 faded=0 stale=0
+   LAYOUT_MARGIN HUD:clock2 "HEAVY METAL" cap=15.6px rect=565,748,715,764
+   LAYOUT_CONTRAST HUD:clock2 1.07<4.5 'LAP'
+LAYOUT hud_pit-clock2         1280x800  items=28  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.10 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_finish-finish      1280x800  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.52 low=0 unlocated=0 faded=22 stale=0
+LAYOUT SHOTS PASS 1280x800 hud_race,hud_core_long,hud_core_final,hud_core_first,hud_core_long_s120,hud_grid,hud_grid_s90,hud_grid_s110,hud_grid_s120,hud_pit,hud_finish
+SIZE_DONE 1280x800 rc=0 display_ok=NO 14:21:42
+LAYOUT hud_race-clock2        1280x720  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.74 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_race-racing        1280x720  items=26  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.18 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 4.18<4.5 '/ 7'
+LAYOUT hud_core_long-racing   1280x720  items=25  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.87 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_final-racing  1280x720  items=27  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.11 low=4 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 3.11<4.5 '~20s'
+   LAYOUT_CONTRAST HUD:racing 4.18<4.5 'GROOVE'
+   LAYOUT_CONTRAST HUD:racing 3.95<4.5 'OFF TRACK'
+   LAYOUT_CONTRAST HUD:racing 3.27<4.5 'CHECKPOINT 6 / 7'
+LAYOUT hud_core_first-racing  1280x720  items=24  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.01 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 4.01<4.5 'GROOVE'
+   LAYOUT_CONTRAST HUD:racing 4.28<4.5 'RIFF'
+LAYOUT hud_core_long_s120-racing 1280x720  items=25  min_cap=15.62px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.68 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid-clock2        1280x720  items=37  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.95 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.95<4.5 'PRESS ENTER / START TO RACE'
+LAYOUT hud_grid_s90-clock2    1280x720  items=37  min_cap=11.71px clipped=0 edge=0 margin=0 small=0 tight=21 overlaps=0 spill=0 contrast_min=4.56 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid_s110-clock2   1280x720  items=37  min_cap=14.32px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.36 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 4.36<4.5 'MIKA BLAZE'
+LAYOUT hud_grid_s120-clock2   1280x720  items=37  min_cap=15.62px clipped=0 edge=0 margin=1 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.38 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_MARGIN HUD:clock2 "HEAVY METAL" cap=15.6px rect=565,668,715,684
+LAYOUT hud_pit-clock2         1280x720  items=28  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.64 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_finish-finish      1280x720  items=30  min_cap=13.01px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.77 low=0 unlocated=0 faded=22 stale=0
+LAYOUT SHOTS PASS 1280x720 hud_race,hud_core_long,hud_core_final,hud_core_first,hud_core_long_s120,hud_grid,hud_grid_s90,hud_grid_s110,hud_grid_s120,hud_pit,hud_finish
+SIZE_DONE 1280x720 rc=0 display_ok=yes 14:33:38
+LAYOUT hud_race-clock2        1920x1080 items=27  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.43 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_race-racing        1920x1080 items=26  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=5.40 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long-racing   1920x1080 items=25  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.62 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_final-racing  1920x1080 items=27  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.86 low=2 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:racing 4.20<4.5 'OFF TRACK'
+   LAYOUT_CONTRAST HUD:racing 3.86<4.5 'CHECKPOINT 6 / 7'
+LAYOUT hud_core_first-racing  1920x1080 items=24  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.73 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_core_long_s120-racing 1920x1080 items=25  min_cap=23.43px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.05 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid-clock2        1920x1080 items=37  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.87 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid_s90-clock2    1920x1080 items=37  min_cap=17.57px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.95 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.95<4.5 'PRESS ENTER / START TO RACE'
+LAYOUT hud_grid_s110-clock2   1920x1080 items=37  min_cap=21.47px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.53 low=0 unlocated=0 faded=0 stale=0
+LAYOUT hud_grid_s120-clock2   1920x1080 items=37  min_cap=23.43px clipped=0 edge=0 margin=1 small=0 tight=0 overlaps=0 spill=0 contrast_min=6.07 low=0 unlocated=0 faded=0 stale=0
+   LAYOUT_MARGIN HUD:clock2 "HEAVY METAL" cap=23.4px rect=847,1002,1073,1026
+LAYOUT hud_pit-clock2         1920x1080 items=28  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=3.98 low=1 unlocated=0 faded=0 stale=0
+   LAYOUT_CONTRAST HUD:clock2 3.98<4.5 '~355s'
+LAYOUT hud_finish-finish      1920x1080 items=30  min_cap=19.52px clipped=0 edge=0 margin=0 small=0 tight=0 overlaps=0 spill=0 contrast_min=4.46 low=0 unlocated=0 faded=22 stale=0
+LAYOUT SHOTS PASS 1920x1080 hud_race,hud_core_long,hud_core_final,hud_core_first,hud_core_long_s120,hud_grid,hud_grid_s90,hud_grid_s110,hud_grid_s120,hud_pit,hud_finish
+SIZE_DONE 1920x1080 rc=0 display_ok=yes 14:36:25
+ALL_DONE

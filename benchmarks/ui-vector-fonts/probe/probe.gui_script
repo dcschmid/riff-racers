@@ -1,0 +1,117 @@
+-- UI/UX sprint 2, package 18: isolated A/B probe of the shipped distance-field fonts against Defold 1.14.1 runtime vector fonts.
+-- Nothing here is part of the game. vector_font_ab.py generates the .gui of each font family (sdf / vec / vecfx), starts this script
+-- with --config=probe.scene=<scene> and reads the PROBE_* lines from the engine log. Pictures are taken from outside (X11).
+local function cfg(key, default) return sys.get_config_string(key, default) end
+local function emit(tag, t) print("PROBE_" .. tag .. " " .. json.encode(t or {})) end
+
+local SCENES = { "fid_label", "fid_display", "hud", "strings", "wrap", "cost", "idle" }
+
+local function node(id)
+    local ok, n = pcall(gui.get_node, id)
+    return ok and n or nil
+end
+
+local function metrics_of(n)
+    local out = { text = gui.get_text(n), scale = gui.get_scale(n).x }
+    local ok, m = pcall(gui.get_text_metrics_from_node, n)
+    if ok and m then out.w, out.h, out.asc, out.desc = m.width, m.height, m.max_ascent, m.max_descent else out.node_error = tostring(m) end
+    -- what game/ui/common/view.lua text_width() calls: the font RESOURCE with the font's own baked/declared size
+    local ok2, m2 = pcall(function()
+        return resource.get_text_metrics(gui.get_font_resource(gui.get_font(n)), gui.get_text(n))
+    end)
+    if ok2 and m2 then out.rw, out.rh = m2.width, m2.height else out.res_error = tostring(m2) end
+    return out
+end
+
+-- cost scene: the HUD/menu worst case. LABELS label nodes plus BIGS display nodes; the first CHANGING of each change their text every frame.
+local function cost_setup(self)
+    self.cost = { labels = {}, bigs = {} }
+    for i = 1, 400 do
+        local n = node("c_label_" .. i)
+        if not n then break end
+        self.cost.labels[#self.cost.labels + 1] = n
+    end
+    for i = 1, 400 do
+        local n = node("c_big_" .. i)
+        if not n then break end
+        self.cost.bigs[#self.cost.bigs + 1] = n
+    end
+    self.changing = tonumber(cfg("probe.changing", "60"))
+    self.frame_dt, self.frame_cpu = {}, {}
+    self.last_clock = os.clock()
+end
+
+local function cost_step(self, dt)
+    local f = self.frames
+    for i = 1, math.min(self.changing, #self.cost.labels) do
+        gui.set_text(self.cost.labels[i], string.format("LAP %d/5  P%d/12  GAP +%0.3f  BEST 1:%02d.%03d", f % 5 + 1, (f + i) % 12 + 1, (f % 997) / 1000, (f + i) % 60, (f * 7 + i) % 1000))
+    end
+    for i = 1, math.min(math.floor(self.changing / 4), #self.cost.bigs) do
+        gui.set_text(self.cost.bigs[i], string.format("%d:%02d.%03d", f % 3, (f + i) % 60, (f * 13) % 1000))
+    end
+end
+
+function init(self)
+    self.scene = cfg("probe.scene", "hud")
+    self.family = cfg("probe.family", "sdf")
+    self.hold = tonumber(cfg("probe.hold", "6"))
+    self.warm = tonumber(cfg("probe.warm", "240"))
+    self.measure = tonumber(cfg("probe.frames", "1500"))
+    self.frames, self.elapsed = 0, 0
+    for _, name in ipairs(SCENES) do
+        local g = node("g_" .. name)
+        if g then gui.set_enabled(g, name == self.scene) end
+    end
+    -- A window larger than the project display does not rescale a FIT canvas when display.width is overridden (the reference follows it),
+    -- so the driver passes the scale the game's FIT root would have (min(w/1280, h/720)) and the root carries it as a transform.
+    local k = tonumber(cfg("probe.canvas_scale", "1"))
+    if k ~= 1 then
+        local root = node("root")
+        gui.set_scale(root, vmath.vector3(k, k, 1))
+        gui.set_position(root, vmath.vector3(640 * k, 360 * k, 0))
+    end
+    if cfg("probe.profile", "0") == "1" then msg.post("@system:", "toggle_profile") end
+    if self.scene == "strings" or self.scene == "wrap" then
+        for i = 1, 400 do
+            local n = node("s_" .. i)
+            if not n then break end
+            local m = metrics_of(n)
+            m.id = i
+            emit("LAYOUT_NODE", { scene = self.scene, family = self.family, node = m })      -- one short line per node: the engine log cuts long lines
+        end
+    end
+    if self.scene == "cost" then cost_setup(self) end
+    emit("READY", { scene = self.scene, family = self.family })
+    emit("API", { -- what this engine build offers to Lua, asked at run time (1.14.1)
+        gui_set_font_size = gui.set_font_size ~= nil, gui_get_font_size = gui.get_font_size ~= nil,
+        gui_get_text_metrics = gui.get_text_metrics ~= nil, gui_get_text_metrics_from_node = gui.get_text_metrics_from_node ~= nil,
+        gui_set_font = gui.set_font ~= nil, gui_get_font_resource = gui.get_font_resource ~= nil,
+        resource_get_text_metrics = resource.get_text_metrics ~= nil, font_table = font ~= nil, font_prewarm_text = (font ~= nil and font.prewarm_text ~= nil),
+        gui_set_text_leading = gui.set_text_leading ~= nil })
+    if self.scene ~= "cost" then
+        timer.delay(self.hold, false, function() sys.exit(0) end)
+    end
+end
+
+function update(self, dt)
+    if self.scene ~= "cost" then return end
+    self.frames = self.frames + 1
+    local now = os.clock()
+    if self.frames > self.warm then
+        self.frame_dt[#self.frame_dt + 1] = dt * 1000
+        self.frame_cpu[#self.frame_cpu + 1] = (now - self.last_clock) * 1000
+    end
+    self.last_clock = now
+    cost_step(self, dt)
+    if self.frames >= self.warm + self.measure then
+        local function stats(a)
+            table.sort(a)
+            local sum = 0
+            for _, v in ipairs(a) do sum = sum + v end
+            local n = #a
+            return { mean = sum / n, p50 = a[math.ceil(n * .5)], p95 = a[math.ceil(n * .95)], p99 = a[math.ceil(n * .99)], max = a[n], n = n }
+        end
+        emit("COST", { family = self.family, nodes = #self.cost.labels + #self.cost.bigs, changing = self.changing, dt_ms = stats(self.frame_dt), cpu_ms = stats(self.frame_cpu) })
+        sys.exit(0)
+    end
+end

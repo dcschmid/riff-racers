@@ -1,0 +1,8 @@
+CASE I6-skip-spam-confirm [keyboard 1280x720] PASS {"countdown": 1, "inputs": 8, "pause": 0, "racing": 1, "states": "RACE"}
+CASE I6b-skip-spam-back [keyboard 1280x720] FAIL {"countdown": 1, "inputs": 8, "pause": 3, "racing": 0, "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE"}
+CASE I8-held-throttle [keyboard 1280x720] PASS {"max_speed_after_press": 25.0, "max_speed_held": 0.0, "max_throttle_after_press": 1.0, "max_throttle_held": 0.0, "samples_held": 2}
+CASE I9-skip-click [keyboard 1280x720] FAIL {"clicked": true, "countdown": 1, "pause": 0, "racing": 1, "states": "RACE", "to_countdown": null}
+CASE C1-pause-in-countdown-back [keyboard 1280x720] PASS {"active_countdown": 2.92, "after_countdown_start": 0.5, "countdown": 1, "opened": true, "pause": 1, "racing": 1, "resume_s": 0.23, "states": "RACE>PAUSE>RACE"}
+CASE C5-pause-around-go [keyboard 1280x720] PASS {"countdown": 1, "end": "RACE", "live": true, "pause": 6, "racing": 1, "states": "RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE>PAUSE>RACE", "toggles": 6}
+CASE P2c-pause-click-resume [keyboard 1280x720] PASS {"clicked": true, "resume_s": 0.47, "states": "PAUSE>RACE"}
+ENGINE ERRORS 0 0

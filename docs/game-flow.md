@@ -130,3 +130,7 @@ A solo race (Quick Race or championship) opens on the 3D podium finish (real top
 Results, Performance and What's Next are optional detail pages (podium -> results -> performance -> next -> podium). The race proxy is released for the podium, so Race Again loads the track again.
 The World Championship hub (`CHAMPIONSHIP_SETUP`, step `setup`) replaces the old driver-first setup: Start/Continue is one press, the driver select (`step=driver`) is an optional detour. Co-op retains its performance, challenges/rewards and exit chain.
 Retry starts a fresh race ID; rewards are committed before presentation. See [results.md](results.md).
+The hub also says where the series stands (a card with place, points, leader and gap once a race is finished), marks each of the five races DONE / NEXT RACE / LATER, offers
+`WATCH THE FINALE` first for a finished series whose finale was never watched, and names a saved series that cannot be continued or read instead of offering a Continue that would
+be refused (UI sprint 2, package 08; [ui-rework-2-0.md](ui-rework-2-0.md) 2.3). Replacing a running, unreadable or unresumable series still asks first.
+The standings page of a series that cannot be continued offers the hub instead of NEXT RACE (the same `main_menu.resumable` verdict), and a driver who is no longer in the game is drawn with a neutral tile.

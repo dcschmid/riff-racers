@@ -1,0 +1,28 @@
+{
+ "tag": "before",
+ "size": "1920x1080",
+ "case": "tracks",
+ "actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "first_row_confirm": {
+  "command": "champ_resume:metal",
+  "new_states": [],
+  "stayed_on_menu": true
+ },
+ "input_after_refusal": {
+  "focus_before": 1,
+  "focus_after_down": 1,
+  "moved": false
+ },
+ "notice": [],
+ "engine_errors": []
+}

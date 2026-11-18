@@ -1,0 +1,7 @@
+RESULT performance_actions=["champ_standings", "results_next", "main_menu"]
+RESULT performance_focus=1
+CHECK PASS  S-01 PERFORMANCE offers CHAMPIONSHIP STANDINGS [["champ_standings", "results_next", "main_menu"]]
+CHECK PASS  S-03 the page the player has just opened is not entered with MAIN MENU focused [{"focus": 1, "actions": ["champ_standings", "results_next", "main_menu"]}]
+RESULT loads=1
+CHECK PASS  S-02 a burst of five Enter taps on the standings page loads exactly one race [{"loads": 1}]
+RESULTS STANDINGS after6 1280x720 standings-path: 3 checks, 0 failed

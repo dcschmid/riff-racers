@@ -32,8 +32,11 @@ for case in sys.argv[2:] or ['selection','world','standings','results','ceremony
         elif mode=='ceremony':
             recorder=subprocess.Popen(['ffmpeg','-nostdin','-y','-loglevel','error','-f','x11grab','-video_size',size,'-framerate','30','-i',os.environ['DISPLAY'],'-t','17','-c:v','mpeg4','-q:v','3','-pix_fmt','yuv420p',str(OUT/(case+'-'+size+'.mp4'))])
             def shot(label):subprocess.run(['import','-window','root',str(OUT/(case+'-'+label+'-'+size+'.png'))],check=True)
+            # SHOW_PODIUM is logged when the podium scene is built, before SHOW_T 1.5; Run.wait only searches forward from the last match,
+            # so waiting for it after SHOW_T 3.5 can never succeed. Wait for it first; this case still does not wait for the trophy hand-over (as before).
+            if case=='missing-ceremony':run.wait('SHOW_PODIUM')
             run.wait('SHOW_T 1.5');shot('act1');run.wait('SHOW_T 3.5');shot('crane')
-            run.wait('SHOW_TROPHY_ATTACH' if case!='missing-ceremony' else 'SHOW_PODIUM')
+            if case!='missing-ceremony':run.wait('SHOW_TROPHY_ATTACH')
             for label,marker in [('lift','SHOW_T 6.0'),('hold','SHOW_T 8.5'),('final','SHOW_T 12.0')]:
                 run.wait(marker);shot(label)
         elif mode=='results':

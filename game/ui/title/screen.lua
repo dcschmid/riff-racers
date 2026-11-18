@@ -5,6 +5,7 @@ local glow=require "game.ui.common.glow"
 local motion=require "game.ui.common.motion"
 local audio=require "game.ui.common.audio"
 local state=require "game.app.state"
+local calm=require "game.ui.common.calm"
 local ambience=require "game.ui.title.ambience"
 local layout=require "game.ui.title.layout"
 local hud=require "game.ui.title.hud"
@@ -44,20 +45,21 @@ function M.update(self)
     local fade=1-leave
     local kind=view.input_kind(self)
     if kind~=self.kind then hud.prompt(self,kind) end
-    gui.set_color(self.ui,vmath.vector4(1,1,1,fade));gui.set_position(self.ui,vmath.vector3(-14*leave,0,0))
+    gui.set_color(self.ui,vmath.vector4(1,1,1,fade));gui.set_position(self.ui,vmath.vector3(motion.travel(-14*leave),0,0))
     local k=motion.seg(e,.2,.7,motion.outcubic)
     hud.tint(self.logo,{1,1,1},k)
     local s=.97+.03*k;gui.set_scale(self.logo,vmath.vector3(s,s,1))
-    hud.tint(self.logo_glow,hud.pink,(.045+.012*motion.pulse(T,.18))*k)
+    local still=calm.flashes()      -- REDUCED STAGE FLASHES: the glow and the prompt hold one level instead of breathing
+    hud.tint(self.logo_glow,hud.pink,(.045+.012*(still and .5 or motion.pulse(T,.18)))*k)
     k=motion.seg(e,.5,1,motion.outcubic)
-    hud.place(self.head,l.left-(1-k)*12,l.headline_y);hud.tint(self.head,{1,1,1},k*fade)
+    hud.place(self.head,l.left-motion.travel((1-k)*12),l.headline_y);hud.tint(self.head,{1,1,1},k*fade)
     for i,n in ipairs(self.head_words) do
         hud.tint(n,i==1 and hud.cyan or i==2 and hud.pale or hud.pink,motion.seg(e,.5+(i-1)*.07,.9+(i-1)*.07))
     end
     k=motion.seg(e,.8,1.3,motion.outcubic);hud.tint(self.subtitle,{1,1,1},k*fade)
-    hud.place(self.subtitle,l.left-(1-k)*8,l.subtitle_y)
+    hud.place(self.subtitle,l.left-motion.travel((1-k)*8),l.subtitle_y)
     k=motion.seg(e,1.1,1.6,motion.outcubic)
-    local pulse=motion.pulse(T,.3)
+    local pulse=still and .5 or motion.pulse(T,.3)
     hud.tint(self.cta,{1,1,1},k*fade)
     hud.tint(self.prompt,view.white,.86+.14*pulse)
     hud.tint(self.prompt_glow,hud.pink,.12+.06*pulse)

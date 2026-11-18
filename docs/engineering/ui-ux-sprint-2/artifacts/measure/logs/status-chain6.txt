@@ -1,0 +1,7 @@
+STEP finish-back-hazard attempt=1 start 1794560643 display=ok
+STEP finish-back-hazard attempt=1 end 1794560898 exit=0 display_bad=0
+STEP finish-back-control attempt=1 start 1794560923 display=ok
+STEP finish-back-control attempt=1 end 1794561180 exit=0 display_bad=0
+STEP settings-hud-smoke attempt=1 start 1794561207 display=ok
+STEP settings-hud-smoke attempt=1 end 1794561301 exit=1 display_bad=0
+CHAIN6 DONE 1794561301

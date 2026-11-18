@@ -18,6 +18,8 @@ def track_config():
     # They are also always silent: the null sound device keeps QA runs off the developer's speakers.
     args = ['--config=display.display_device_info=1', '--config=display.fullscreen=0', '--config=racing.display_sync=0', '--config=sound.device=null']
     if os.environ.get('RIFF_TRACK'): args.append('--config=racing.track=' + os.environ['RIFF_TRACK'])
+    # RIFF_EXTRA_CONFIG=key=value[,key=value...]: development switches for A/B captures (e.g. racing.hud_detail=FULL), never set by validate.
+    for item in filter(None, os.environ.get('RIFF_EXTRA_CONFIG', '').split(',')): args.append('--config=' + item)
     backend = os.environ.get('RIFF_BACKEND', 'auto')
     if backend != 'auto': args.append('--graphics-adapter=' + backend)
     return args

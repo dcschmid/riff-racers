@@ -1,0 +1,73 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "leak",
+ "hub_commands": [
+  "champ_resume:metal",
+  "champ_table",
+  "champ_start",
+  "champ_back"
+ ],
+ "trips": [
+  {
+   "trip": 0,
+   "reset_to_standings": [],
+   "reset_to_hub": [
+    [
+     "CHAMPIONSHIP_SETUP",
+     "select",
+     "0"
+    ]
+   ]
+  },
+  {
+   "trip": 1,
+   "reset_to_standings": [],
+   "reset_to_hub": [
+    [
+     "CHAMPIONSHIP_SETUP",
+     "select",
+     "0"
+    ]
+   ]
+  },
+  {
+   "trip": 2,
+   "reset_to_standings": [],
+   "reset_to_hub": [
+    [
+     "CHAMPIONSHIP_SETUP",
+     "select",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "L01",
+   "description": "three hub -> standings -> hub round trips leave at most one show kart in the engine",
+   "status": "PASS",
+   "detail": {
+    "live_after_resets": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "live_at_create": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

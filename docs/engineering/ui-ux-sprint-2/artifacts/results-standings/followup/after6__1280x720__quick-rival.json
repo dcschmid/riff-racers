@@ -1,0 +1,84 @@
+{
+ "tag": "after6",
+ "size": "1280x720",
+ "case": "quick-rival",
+ "facts": {
+  "title": "KIRA PULSE WINS",
+  "primary": "retry",
+  "footer": "ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS",
+  "card": "YOUR RACE | 7TH | 3:54.700   +10.200 | NEW BEST | +1,250 FANS | RIVAL: JAX MONROE | 1 PLACE AHEAD",
+  "series": "none",
+  "rival": "RIVAL:_JAX_MONROE/1_PLACE_AHEAD"
+ },
+ "actions": [
+  "retry",
+  "results_difficulty",
+  "results_tracks",
+  "results_next",
+  "main_menu",
+  "tables",
+  "rewind_library"
+ ],
+ "focus": 1,
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers its one next step first, FULL RESULTS and the details page",
+   "status": "PASS",
+   "detail": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "results_next",
+    "main_menu",
+    "tables",
+    "rewind_library"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F-03",
+   "description": "the card names the player's place and the gap to the winner",
+   "status": "PASS",
+   "detail": "YOUR RACE | 7TH | 3:54.700   +10.200 | NEW BEST | +1,250 FANS | RIVAL: JAX MONROE | 1 PLACE AHEAD"
+  },
+  {
+   "id": "F-08",
+   "description": "the card names the rival and where that driver finished relative to the player, equal to the classification",
+   "status": "PASS",
+   "detail": {
+    "expected": [
+     "RIVAL: JAX MONROE",
+     "1 PLACE AHEAD"
+    ],
+    "card": "YOUR RACE | 7TH | 3:54.700   +10.200 | NEW BEST | +1,250 FANS | RIVAL: JAX MONROE | 1 PLACE AHEAD",
+    "rival": "RIVAL:_JAX_MONROE/1_PLACE_AHEAD"
+   }
+  },
+  {
+   "id": "F-09",
+   "description": "only a Quick Race offers the saved highlights (a championship race has no track select to land on)",
+   "status": "PASS",
+   "detail": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "results_next",
+    "main_menu",
+    "tables",
+    "rewind_library"
+   ]
+  },
+  {
+   "id": "F-06",
+   "description": "the footer names no key that does nothing (no CLOSE TABLES while closed)",
+   "status": "PASS",
+   "detail": "ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS"
+  }
+ ]
+}

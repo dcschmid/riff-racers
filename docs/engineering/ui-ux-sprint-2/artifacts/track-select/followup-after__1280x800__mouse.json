@@ -1,0 +1,144 @@
+{
+ "tag": "followup-after",
+ "size": "1280x800",
+ "case": "mouse",
+ "entry_facts": {
+  "id": "frostfire_run",
+  "name": "Frostfire Run",
+  "index": "5",
+  "count": "5",
+  "status": "completed",
+  "best": "1",
+  "trophy": "gold",
+  "laps": "HEADLINER  /  7 LAPS",
+  "texture": "frostfire-run",
+  "focus": "1",
+  "hint": "BEST FINISH 1ST  -  GOLD",
+  "buttons": [
+   [
+    "start_race",
+    "RACE_SETUP",
+    ""
+   ],
+   [
+    "change_world",
+    "CHANGE_WORLD",
+    ""
+   ],
+   [
+    "rewind_library",
+    "SAVED_HIGHLIGHTS",
+    ""
+   ],
+   [
+    "main_menu",
+    "BACK",
+    ""
+   ]
+  ]
+ },
+ "click_retries": [],
+ "inputs": [
+  [
+   "click",
+   "1175,375"
+  ],
+  [
+   "click",
+   "1156,151"
+  ],
+  [
+   "click",
+   "702,151"
+  ],
+  [
+   "click",
+   "259,167"
+  ],
+  [
+   "click",
+   "878,484"
+  ],
+  [
+   "click",
+   "164,484"
+  ],
+  [
+   "click",
+   "151,112"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "M01",
+   "description": "a click on the right chevron shows the next track",
+   "status": "PASS",
+   "detail": {
+    "from": "5",
+    "to": "1"
+   }
+  },
+  {
+   "id": "M02",
+   "description": "a click on rail chip 5 shows track 5",
+   "status": "PASS",
+   "detail": {
+    "index": "5"
+   }
+  },
+  {
+   "id": "M03",
+   "description": "a click on rail chip 2 shows track 2",
+   "status": "PASS",
+   "detail": {
+    "index": "2"
+   }
+  },
+  {
+   "id": "M04",
+   "description": "a click on RACE SETUP opens race setup",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "DIFFICULTY"
+    ]
+   }
+  },
+  {
+   "id": "M05",
+   "description": "a click on a tier card selects it and does not start the race (Encore, 9 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "id": "encore",
+    "states": []
+   }
+  },
+  {
+   "id": "M06",
+   "description": "a click on the Warm-Up card selects it (3 LAPS everywhere)",
+   "status": "PASS",
+   "detail": {
+    "id": "warm_up",
+    "stats": "12 RACERS  /  3 LAPS",
+    "context": "HEAVY METAL  -  3 LAPS"
+   }
+  },
+  {
+   "id": "M07",
+   "description": "a click on BACK returns to the track select with the chosen tier and laps (WARM-UP  /  3 LAPS)",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "TRACK_SELECT"
+    ],
+    "laps": "WARM-UP  /  3 LAPS"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+  "tag": "final",
+  "size": "1280x720",
+  "case": "mouse",
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "view": {
+    "rows": "5",
+    "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE",
+    "estimate": "36.1",
+    "total": "33.5"
+  },
+  "audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "32",
+    "boxes": "2",
+    "surfaces": "1",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "2",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "0",
+    "spill": "0"
+  },
+  "nodes": 50,
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds five highlights, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "O-04",
+      "description": "the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented",
+      "status": "PASS",
+      "detail": [
+        "PERFECT LANDING",
+        "HEAVY CONTACT",
+        "SHORTCUT SURPRISE",
+        "SHORTCUT SURPRISE",
+        "RACE TO THE LINE"
+      ]
+    },
+    {
+      "id": "O-05",
+      "description": "in the order the edit plays them: it builds toward the strongest moment (scores never fall)",
+      "status": "PASS",
+      "detail": {
+        "labels": [
+          "PERFECT LANDING",
+          "HEAVY CONTACT",
+          "SHORTCUT SURPRISE",
+          "SHORTCUT SURPRISE",
+          "RACE TO THE LINE"
+        ],
+        "scores": [
+          70,
+          75,
+          80,
+          80,
+          90
+        ]
+      }
+    },
+    {
+      "id": "O-06",
+      "description": "the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",
+      "status": "PASS",
+      "detail": {
+        "total": 33.5,
+        "estimate": 36.1
+      }
+    },
+    {
+      "id": "O-07",
+      "description": "the layout audit finds no clipped, overlapping or edge-crossing text on the offer",
+      "status": "PASS",
+      "detail": {
+        "window": "1280x720",
+        "u": "1.000",
+        "items": "32",
+        "boxes": "2",
+        "surfaces": "1",
+        "min_cap": "13.01",
+        "clipped": "0",
+        "edge": "0",
+        "margin": "2",
+        "small": "0",
+        "tight": "0",
+        "overlaps": "0",
+        "spill": "0"
+      }
+    },
+    {
+      "id": "O-08",
+      "description": "focus starts on WATCH HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "id": "MS-01",
+      "description": "the pointer over SKIP focuses it (hover), without choosing",
+      "status": "PASS",
+      "detail": {
+        "focus": 2
+      }
+    },
+    {
+      "id": "MS-02",
+      "description": "a click on the picture itself does nothing (it used to end the whole edit)",
+      "status": "PASS",
+      "detail": {
+        "states": [],
+        "nexts": []
+      }
+    },
+    {
+      "id": "MS-03",
+      "description": "a click on NEXT HIGHLIGHT shows the next one",
+      "status": "PASS",
+      "detail": [
+        [
+          1,
+          2,
+          false
+        ]
+      ]
+    },
+    {
+      "id": "MS-04",
+      "description": "the pointer over PAUSE focuses it",
+      "status": "PASS",
+      "detail": 2
+    },
+    {
+      "id": "MS-05",
+      "description": "a click on PAUSE opens the replay pause screen",
+      "status": "PASS",
+      "detail": [
+        "PAUSE"
+      ]
+    },
+    {
+      "id": "MS-06",
+      "description": "RESUME there returns to the replay",
+      "status": "PASS",
+      "detail": [
+        "REWIND_PLAY"
+      ]
+    },
+    {
+      "id": "MS-07",
+      "description": "a click on END HIGHLIGHTS ends the edit: the save question",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_SAVE"
+      }
+    },
+    {
+      "id": "MS-08",
+      "description": "the pointer over SAVE HIGHLIGHTS focuses it",
+      "status": "PASS",
+      "detail": 2
+    },
+    {
+      "id": "MS-09",
+      "description": "a click on SAVE HIGHLIGHTS saves exactly one set and leaves for the results",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "files": [
+          "rewind-access-1834375-rewind-v1-1.json"
+        ],
+        "trace": {
+          "state": "RESULTS",
+          "pending": "false",
+          "clips": "0",
+          "player": "false",
+          "library_play": "false",
+          "library_return": "nil",
+          "resume": "false",
+          "error": "nil"
+        }
+      }
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

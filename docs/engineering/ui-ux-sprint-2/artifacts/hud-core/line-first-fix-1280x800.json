@@ -1,0 +1,217 @@
+[
+ {
+  "t": 130,
+  "frames": 1213,
+  "curve_frames": 764,
+  "centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 25,
+   "BR": 0,
+   "MM": 24,
+   "MM_R100": 76,
+   "MM_OLD": 220
+  },
+  "edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 58,
+   "BR": 14,
+   "MM": 228,
+   "MM_R100": 322,
+   "MM_OLD": 498
+  },
+  "curve_centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 12,
+   "BR": 0,
+   "MM": 24,
+   "MM_R100": 76,
+   "MM_OLD": 220
+  },
+  "curve_edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 39,
+   "BR": 2,
+   "MM": 203,
+   "MM_R100": 294,
+   "MM_OLD": 317
+  },
+  "track": "iron_chorus",
+  "size": "1280x800"
+ },
+ {
+  "t": 130,
+  "frames": 1580,
+  "curve_frames": 928,
+  "centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 15,
+   "BR": 0,
+   "MM": 23,
+   "MM_R100": 43,
+   "MM_OLD": 172
+  },
+  "edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 103,
+   "BR": 18,
+   "MM": 122,
+   "MM_R100": 157,
+   "MM_OLD": 459
+  },
+  "curve_centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 0,
+   "BR": 0,
+   "MM": 23,
+   "MM_R100": 43,
+   "MM_OLD": 172
+  },
+  "curve_edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 70,
+   "BR": 15,
+   "MM": 117,
+   "MM_R100": 152,
+   "MM_OLD": 308
+  },
+  "track": "razorline_riot",
+  "size": "1280x800"
+ },
+ {
+  "t": 130,
+  "frames": 2224,
+  "curve_frames": 1317,
+  "centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 4,
+   "BR": 31,
+   "MM": 24,
+   "MM_R100": 97,
+   "MM_OLD": 138
+  },
+  "edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 406,
+   "BR": 51,
+   "MM": 705,
+   "MM_R100": 1109,
+   "MM_OLD": 338
+  },
+  "curve_centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 4,
+   "BR": 5,
+   "MM": 24,
+   "MM_R100": 97,
+   "MM_OLD": 138
+  },
+  "curve_edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 256,
+   "BR": 6,
+   "MM": 488,
+   "MM_R100": 724,
+   "MM_OLD": 326
+  },
+  "track": "cathedral_of_ash",
+  "size": "1280x800"
+ },
+ {
+  "t": 130,
+  "frames": 2277,
+  "curve_frames": 1341,
+  "centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 77,
+   "BR": 70,
+   "MM": 81,
+   "MM_R100": 200,
+   "MM_OLD": 195
+  },
+  "edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 314,
+   "BR": 148,
+   "MM": 1083,
+   "MM_R100": 1362,
+   "MM_OLD": 1053
+  },
+  "curve_centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 47,
+   "BR": 7,
+   "MM": 81,
+   "MM_R100": 200,
+   "MM_OLD": 174
+  },
+  "curve_edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 148,
+   "BR": 69,
+   "MM": 733,
+   "MM_R100": 902,
+   "MM_OLD": 652
+  },
+  "track": "machine_reign",
+  "size": "1280x800"
+ },
+ {
+  "t": 130,
+  "frames": 1996,
+  "curve_frames": 827,
+  "centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 51,
+   "BR": 0,
+   "MM": 14,
+   "MM_R100": 78,
+   "MM_OLD": 87
+  },
+  "edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 53,
+   "BR": 25,
+   "MM": 335,
+   "MM_R100": 746,
+   "MM_OLD": 1735
+  },
+  "curve_centre": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 24,
+   "BR": 0,
+   "MM": 14,
+   "MM_R100": 78,
+   "MM_OLD": 87
+  },
+  "curve_edge": {
+   "TL": 0,
+   "TR": 0,
+   "BL": 26,
+   "BR": 17,
+   "MM": 222,
+   "MM_R100": 325,
+   "MM_OLD": 717
+  },
+  "track": "frostfire_run",
+  "size": "1280x800"
+ }
+]

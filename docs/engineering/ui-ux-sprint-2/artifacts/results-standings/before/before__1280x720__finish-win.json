@@ -1,0 +1,30 @@
+{
+ "tag": "before",
+ "size": "1280x720",
+ "case": "finish-win",
+ "facts": null,
+ "actions": [
+  "champ_next",
+  "tables",
+  "results_next"
+ ],
+ "focus": 1,
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers NEXT RACE first, FULL RESULTS and PERFORMANCE",
+   "status": "PASS",
+   "detail": [
+    "champ_next",
+    "tables",
+    "results_next"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

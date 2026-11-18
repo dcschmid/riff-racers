@@ -16,16 +16,17 @@ end
 -- Shrinks a text node so its string is at most maxw canvas units wide, but never below core.type.min canvas
 -- units of text height. If it still does not fit, the string is cut and ends in "..." (ASCII; always in the font).
 local MIN_TEXT=require("game.ui.common.tokens").type.min
+local EPS=1+1e-6      -- a string shrunk to exactly maxw measures maxw*(1+rounding): it fits (UI sprint 2, package 03: "REDUCED BRIGHT EFFECTS" lost its last letters to this)
 function M.fit(node,maxw)
     local s=gui.get_scale(node)
     local w=view.text_width(node,s.x)
-    if w<=maxw then return end
+    if w<=maxw*EPS then return end
     local base=gui.get_font(node)==hash("display") and 56 or 22
     local floor=MIN_TEXT/base
     local k=math.max(maxw/w,floor/s.x)
     if k<1 then s=vmath.vector3(s.x*k,s.y*k,1);gui.set_scale(node,s) end
     w=view.text_width(node,s.x)
-    if w<=maxw then return end
+    if w<=maxw*EPS then return end
     local text=gui.get_text(node)
     while #text>1 and w>maxw do
         text=text:gsub("[%z\1-\127\194-\244][\128-\191]*$","");gui.set_text(node,text.."...");w=view.text_width(node,s.x)
@@ -36,6 +37,10 @@ end
 -- self.eq_kick (a view time) starts one stronger sweep on demand, e.g. when the co-op lobby turns BAND READY.
 function M.eq_update(self,T)
     if not self.eq then return end
+    if require("game.ui.common.calm")() then        -- REDUCED STAGE FLASHES / MOTION: the backdrop bars stand still
+        for _,bar in ipairs(self.eq) do gui.set_size(bar.node,vmath.vector3(3,bar.h,0)) end
+        return
+    end
     local period=4.4
     local phase=(T%period)/period
     local wave=phase<.55 and phase/.55*1.5-.25 or nil
@@ -97,7 +102,7 @@ function M.stat_tile(self,x,y,w,h,opts)
     opts=opts or {}
     local left=x-w/2+16
     local tile={x=x,y=y,w=w,h=h,size=opts.size or 40,bar_w=w-32}
-    tile.panel=view.box(self,x,y,w,h,{.07,.09,.15,.92})
+    tile.panel=view.box(self,x,y,w,h,require("game.ui.common.tokens").fill.card)
     tile.value=view.text(self,left,y+h/2-38,"",tile.size,opts.color or view.white)
     tile.caption=view.text(self,left,y+h/2-70,"",18,view.muted)
     tile.back=view.box(self,x,y-h/2+14,tile.bar_w,5,{.12,.16,.26,1})
@@ -135,12 +140,12 @@ end
 function M.cursor_update(c,b,dt,T,alpha)
     if not b then gui.set_color(c.node,vmath.vector4(0,0,0,0));return end
     local tx,ty,tw,th=b.bx+b.bw/2,b.by,b.bw+90,b.bh+70
-    if c.ready then
+    if c.ready and not motion.reduced then       -- REDUCED MOTION: the halo jumps to the focused button instead of gliding
         c.x,c.y=motion.damp(c.x,tx,dt,.05),motion.damp(c.y,ty,dt,.05)
         c.w,c.h=motion.damp(c.w,tw,dt,.05),motion.damp(c.h,th,dt,.05)
     else c.x,c.y,c.w,c.h,c.ready=tx,ty,tw,th,true end
     gui.set_position(c.node,vec(c.x,c.y));gui.set_size(c.node,vmath.vector3(c.w,c.h,0))
-    local pulse=.16+.07*motion.pulse(T,.6)
+    local pulse=.16+.07*(require("game.ui.common.calm").flashes() and .5 or motion.pulse(T,.6))      -- REDUCED STAGE FLASHES: the halo does not breathe
     gui.set_color(c.node,vmath.vector4(c.a[1],c.a[2],c.a[3],pulse*(alpha or 1)))
 end
 return M

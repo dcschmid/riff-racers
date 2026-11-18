@@ -1,0 +1,15 @@
+RESULT facts={"title": "MIKA BLAZE WINS", "primary": "champ_next", "footer": "ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS", "card": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST", "series": "12/0/0/70/70_PTS_BEHIND_1ST/-", "rival": "none"}
+RESULT actions=["champ_next", "tables", "results_next"]
+RESULT focus=1
+CHECK PASS  F-01 the screen offers its one next step first, FULL RESULTS and the details page [["champ_next", "tables", "results_next"]]
+CHECK PASS  F-02 no script error 
+RESULT oracle={"place": 12, "points": 0, "gained": 0, "lead": 70}
+CHECK PASS  F-03 series place, points and points gained equal the points table (independent oracle) [{"series": "12/0/0/70/70_PTS_BEHIND_1ST/-", "oracle": {"place": 12, "points": 0, "gained": 0, "lead": 70}}]
+CHECK PASS  F-04 the card says the margin to the runner-up / leader in points [{"expected": "70 PTS BEHIND 1ST", "card": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST"}]
+CHECK PASS  F-05 the result line is not cut by the long sentence ["YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST"]
+RESULT expected_move=null
+CHECK PASS  F-07 an unchanged series place has no movement line [{"expected": null, "card": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST"}]
+CHECK PASS  F-08 without a rival the card has no rival lines [{"card": "YOUR RACE | DSQ | YOU DID NOT FINISH | +0 SERIES POINTS | SERIES #12 / 0 PTS | 70 PTS BEHIND 1ST", "rival": "none"}]
+CHECK PASS  F-09 only a Quick Race offers the saved highlights (a championship race has no track select to land on) [["champ_next", "tables", "results_next"]]
+CHECK PASS  F-06 the footer names no key that does nothing (no CLOSE TABLES while closed) ["ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS"]
+RESULTS STANDINGS after6 1280x720 finish-dsq: 9 checks, 0 failed

@@ -39,5 +39,5 @@ Ein „dedizierter VRAM-Verbrauch" wird nicht angegeben, weil keiner existiert. 
 |---|---|
 | Langzeitverlauf (Minuten bis Stunden), Streckenwechsel, Leak-Verdacht | **NOT MEASURED**. Vorbereitet: `benchmarks/defold-1.14.1/rss-watch.py` + `./tools/defold championship-smoke` (mehrere Rennwelten in einer Engine-Sitzung); ein erster passiver Mitschnitt wurde abgebrochen, ohne Auswertung |
 | Speicher von Draco/Meshopt/KTX2 | nicht anwendbar – keine solchen Assets (`03-feature-review.md`, D2) |
-| Vektor- gegen SDF-Fonts, RAM | nur Prozess-Gesamtwert der Probe (121 MB, nicht trennbar); Build-Daten 447 → 114 KB |
+| Vektor- gegen SDF-Fonts, RAM | nur Prozess-Gesamtwert der Probe (121 MB, nicht trennbar); Build-Daten SDF 114 KB, Vector 447 KB mit Outline-Daten (198 KB ohne; ursprünglich vertauscht berichtet, korrigiert in Paket 18) |
 | Release-Engine | NOT MEASURED |

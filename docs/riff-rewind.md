@@ -83,13 +83,29 @@ assets, encoder, background recording or upload path is added.
 
 The finalized result is committed once through the unchanged complete.commit path.
 Before the race proxy is traded for the existing podium, `rewind_flow.lua` presents
-the result/place/time and WATCH RACE HIGHLIGHTS. Watch starts the edit; Skip discards
-it immediately. Back/Confirm during playback skips to SAVE THESE HIGHLIGHTS, where
-Discard is the default. Save is explicit. Both paths continue to the existing
-results/podium/championship screens. Empty selections bypass Rewind altogether.
-The existing native shell navigation supports keyboard, mouse and gamepad.
-Controller Start pauses playback; focus loss and reconnect use the existing pause
-stack. A dedicated replay pause screen offers Resume, Settings, End Highlights and Controls. Returning from it resumes the replay without unpausing the completed race.
+the result/place/time and WATCH RACE HIGHLIGHTS. The offer lists the highlights the
+recorder kept (label from `config.lua`, the racer or racers, the lap, the seconds, and
+an estimate of the whole watch: title card + recorded seconds + the slow-motion
+extra) and says that Skip discards them for good and that nothing is saved unless
+the player chooses it. Watch starts the edit; Skip discards it immediately.
+During playback a lower bar offers NEXT HIGHLIGHT (Enter / A / click), PAUSE
+(Space / Start / click) and END HIGHLIGHTS (Esc / B / click); Left/Right move the
+focus along the bar, the pointer focuses and clicks, a click beside the buttons does
+nothing. NEXT is the presentation cursor `playback.advance` (the call the player
+itself makes at the end of every clip); on the last highlight it ends the edit like
+the natural end. Ending the edit leads to SAVE THESE HIGHLIGHTS, where Discard is
+the default and the question names how many of the eight slots are taken. Save is
+explicit. The offer, the playback's Confirm and the save question swallow a key
+that is still being hammered from the finish (the first 0.5 s and a chain of presses
+less than 0.4 s apart); clicks are never swallowed. Both paths continue to the
+existing results/podium/championship screens. Empty selections bypass Rewind
+altogether. The existing native shell navigation supports keyboard, mouse and gamepad.
+Controller Start and the keyboard's Space pause playback; focus loss and reconnect use
+the existing pause stack. A dedicated replay pause screen offers Resume, Settings,
+End Highlights and Controls. Returning from it resumes the replay without unpausing
+the completed race. The library lays its rows out as a grid (a set and its DELETE
+side by side, up/down keep the column) and DELETE needs a second press
+(CONFIRM DELETE; Esc, moving on or four seconds disarm it).
 
 ## Explicit storage
 
@@ -111,6 +127,14 @@ until a tested persistent virtual-filesystem path exists; desktop storage is the
 implemented path.
 
 ## Validation commands and evidence
+
+UI package 14 (offer list, playback controls, entry guard, library grid): `tests/rewind_ui.lua`
+(through `test_rewind.py`), the Rewind block of `tests/ui_text_fit.lua` and the native
+`tools/validation/rewind_access_probe.py` (`./tools/defold rewind-access-smoke`): real
+one-lap races of the full field. `racing.rewind_fixture` (development only, with
+`racing.menu_probe=1`) can label real recorded moments or, with `none`, keep the recorder
+closed for a race without highlights. See
+[docs/engineering/ui-ux-sprint-2/07-menu-improvements.md](engineering/ui-ux-sprint-2/07-menu-improvements.md) Part J.
 
 Pure contracts: `RIFF_QA_LUA='luajit -joff' python -m unittest discover -s tests -p test_rewind.py`.
 The six contract tests also cover all 25 track/difficulty lifecycle formats;

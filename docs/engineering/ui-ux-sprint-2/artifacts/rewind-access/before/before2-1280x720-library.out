@@ -1,0 +1,18 @@
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT view=null
+RESULT audit=null
+RESULT nodes=19
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+CHECK PASS  O-02 the offer holds five highlights, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  L-01 Esc during the replay ends the edit early and the Esc hammered right after it does not answer the question: the save question stays (every highlight is still kept) [["REWIND_SAVE"]]
+CHECK PASS  L-02 the question's default is DISCARD, the focus moves to SAVE HIGHLIGHTS [2]
+CHECK PASS  L-03 Save: one file, results [{"state": "RESULTS", "files": ["rewind-access-1792381-rewind-v1-1.json"]}]
+RESULT result_actions=["retry", "results_difficulty", "results_tracks", "next_track", "results_next", "main_menu", "tables", "rewind_library"]
+CHECK PASS  L-04 SAVED HIGHLIGHTS opens the library [["REWIND_LIBRARY"]]
+RESULT library_audit={"window": "1280x720", "u": "1.000", "items": "6", "boxes": "3", "surfaces": "0", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "1", "small": "0", "tight": "0", "overlaps": "1", "spill": "0"}
+RESULT library_focus={"right": null, "down": 2, "up": 1}
+CHECK PASS  L-06 (before the change) the focus order is a single column: Right does nothing, Down moves to DELETE [{"right": null, "down": 2, "up": 1}]
+CHECK PASS  L-07 (before the change) one press on DELETE deletes the saved set at once, with no question [[]]
+CHECK PASS  L-11 BACK TO RESULTS returns to the finish [["RESULTS"]]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS before2 1280x720 library: 10 checks, 0 failed

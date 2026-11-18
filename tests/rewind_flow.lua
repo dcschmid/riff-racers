@@ -50,3 +50,52 @@ print('Rewind flow: Watch, Skip, natural end, explicit Save, Discard, duplicate 
 state.current="RESULTS";bridge.current.rewind.clips={};state.rewind_pending=nil
 M.finish(self,bridge.current,flow.enter)
 assert(state.current=="RESULTS" and not M.pending(),'empty selections bypass Rewind')
+-- Package 12 follow-up: the finish of a Quick Race reaches the library and comes back to the same finish; no other results page does.
+do
+    local function results(result) state.current="RESULTS";state.rewind_pending=nil;state.rewind_library_return=nil;state.result=result end
+    results({mode="solo",race_id="q1"})
+    assert(M.command(self,"rewind_library",flow) and state.current=="REWIND_LIBRARY" and state.rewind_library_return=="RESULTS",'a Quick Race finish opens the library')
+    assert(M.command(self,"rewind_back",flow) and state.current=="RESULTS" and not state.rewind_library_return,'Back returns to the finish it came from, not to the track select')
+    assert(state.result and state.result.race_id=="q1",'the finish result is untouched by the detour')
+    results({mode="solo",championship={instance_id="c"}})
+    assert(not M.command(self,"rewind_library",flow) and state.current=="RESULTS",'a championship finish does not open the library (no track select to land on)')
+    results({mode="coop"})
+    assert(not M.command(self,"rewind_library",flow) and state.current=="RESULTS",'a co-op result does not open the library')
+    results(nil)
+    assert(not M.command(self,"rewind_library",flow) and state.current=="RESULTS",'without a result there is nothing to return to')
+    results({mode="solo"});state.rewind_pending=true
+    assert(not M.command(self,"rewind_library",flow) and state.current=="RESULTS",'a pending Rewind offer comes first')
+    state.rewind_pending=nil;state.result=nil
+    -- Playing a saved highlight from the library drops the return target: the replay ends on the track select like it always did.
+    state.current="TRACK_SELECT";state.rewind_library_return=nil
+    M.command(self,"rewind_library",flow);assert(state.current=="REWIND_LIBRARY" and state.rewind_library_return==nil,'the track select path is unchanged')
+    M.command(self,"rewind_back",flow);assert(state.current=="TRACK_SELECT",'Back from the library of the track select is unchanged')
+    print('Rewind flow: the Quick Race finish reaches the library and returns; championship, co-op and a pending offer do not')
+end
+
+-- Package 14: the playback controls. NEXT HIGHLIGHT and PAUSE belong to the running replay; at any other moment the press is consumed and starts nothing.
+do
+    local sent={};local paused=0
+    local old_post=msg.post
+    msg.post=function(url,id,data) sent[#sent+1]=data and data.command or id end
+    local pausing={enter=flow.enter,showcase=flow.showcase,pause=function() paused=paused+1;state.current="PAUSE" end}
+    reset();M.command(self,"rewind_watch",pausing)
+    assert(state.current=="REWIND_PLAY")
+    local before=#sent
+    assert(M.command(self,"rewind_next",pausing)==true and sent[#sent]=="rewind_next" and #sent==before+1,'NEXT HIGHLIGHT is passed to the presentation')
+    assert(state.current=="REWIND_PLAY" and M.pending(),'NEXT leaves the flow where it is: the edit goes on')
+    assert(M.command(self,"rewind_pause",pausing)==true and paused==1 and state.current=="PAUSE",'PAUSE opens the replay pause screen')
+    state.current="REWIND_PLAY"
+    -- not while the offer or the question is on screen: consumed, nothing posted, nothing paused
+    state.current="REWIND_OFFER";local n=#sent
+    assert(M.command(self,"rewind_next",pausing)==true and M.command(self,"rewind_pause",pausing)==true and #sent==n and paused==1 and state.current=="REWIND_OFFER",'controls do nothing outside the replay')
+    state.current="REWIND_SAVE"
+    assert(M.command(self,"rewind_next",pausing)==true and #sent==n and state.current=="REWIND_SAVE",'and not on the save question')
+    -- the replay ends through NEXT on its last clip: the player marks it done, the flow moves to the question exactly as at the natural end
+    state.current="REWIND_PLAY";bridge.current.rewind_player={done=true};M.update(self,flow)
+    assert(state.current=="REWIND_SAVE",'the end of the edit asks the save question')
+    bridge.current.rewind_player=nil
+    M.command(self,"rewind_discard",flow);state.current="RESULTS"
+    msg.post=old_post
+    print('Rewind flow: NEXT HIGHLIGHT and PAUSE belong to the running replay and to nothing else')
+end

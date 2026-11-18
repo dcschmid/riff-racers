@@ -18,7 +18,7 @@ function M.build(self,m,rect)
     local B=rect
     local strong=b.kind=="world" or b.kind=="perfect"
     local tone=b.kind=="perfect" and icons.colors.gold or self.accent
-    local P={kind=b.kind,strong=strong,h=B.h,tone={tone[1],tone[2],tone[3],1},bars={}}
+    local P={kind=b.kind,strong=strong,h=B.h,tone={tone[1],tone[2],tone[3],1},bars={},calm=require("game.ui.common.calm")()}
     local cx,cy=B.x+B.w/2,B.y
     local lx=-B.w/2
     P.glow=glow.node(self,"glow",cx,cy,B.w*1.15,B.h*1.9,{tone[1],tone[2],tone[3],0},true)
@@ -61,7 +61,7 @@ function M.update(P,e,tl)
     local peak=P.strong and .45 or .28
     L.alpha(P.glow,P.tone,g*(.08+peak*env))
     for i,bar in ipairs(P.bars) do
-        local k=.25+.75*env*(.5+.5*math.sin(e*13+i*.9))
+        local k=.25+.75*env*(P.calm and .5 or .5+.5*math.sin(e*13+i*.9))
         local hh=bar.base*k
         gui.set_size(bar.node,vmath.vector3(8,hh,0))
         local x,y=gui.get_position(bar.node).x,-P.h/2+10+hh/2

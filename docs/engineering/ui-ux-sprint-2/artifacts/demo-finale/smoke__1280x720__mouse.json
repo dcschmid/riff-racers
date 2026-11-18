@@ -1,0 +1,66 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "mouse",
+ "checks": [
+  {
+   "id": "M01",
+   "description": "a click on RECAP & STANDINGS opens the recap",
+   "status": "PASS",
+   "detail": [
+    "true"
+   ]
+  },
+  {
+   "id": "M02",
+   "description": "the button now reads CLOSE RECAP and the footer follows",
+   "status": "PASS",
+   "detail": [
+    [
+     "open",
+     "ENTER_/_A_CONTINUE_Y_/_TAB_CLOSE_RECAP_ESC_/_B_CLOSE_RECAP"
+    ]
+   ]
+  },
+  {
+   "id": "M03",
+   "description": "a click on CLOSE RECAP closes it",
+   "status": "PASS",
+   "detail": [
+    "false"
+   ]
+  },
+  {
+   "id": "M04",
+   "description": "a click on CELEBRATE & CONTINUE leaves for the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "M05",
+   "description": "no script or resource error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "click",
+   "680,88"
+  ],
+  [
+   "click",
+   "680,88"
+  ],
+  [
+   "click",
+   "275,88"
+  ]
+ ]
+}

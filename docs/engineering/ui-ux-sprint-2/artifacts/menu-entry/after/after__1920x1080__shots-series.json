@@ -1,0 +1,18 @@
+{
+ "tag": "after",
+ "size": "1920x1080",
+ "case": "shots-series",
+ "actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "focus_while_hovering": 4,
+ "engine_errors": []
+}

@@ -1,0 +1,282 @@
+{
+ "tag": "held-before",
+ "size": "1280x720",
+ "case": "blocked-table",
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "hub_before": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "START NEW CHAMPIONSHIP",
+  "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "ON HOLD",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "notice",
+   "texts": [
+    "THIS SERIES CAN'T BE CONTINUED",
+    "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+    "YOUR SERIES: 3RD / 33 PTS AFTER 2 OF 5 RACES"
+   ]
+  },
+  "has_card_field": true
+ },
+ "commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_table",
+  "champ_back"
+ ],
+ "standings_actions": [],
+ "checks": [
+  {
+   "id": "T01",
+   "description": "the hub offers STANDINGS (and no CONTINUE) for the kept series",
+   "status": "PASS",
+   "detail": [
+    "champ_driver_select",
+    "champ_difficulty_cycle",
+    "champ_start",
+    "champ_table",
+    "champ_back"
+   ]
+  },
+  {
+   "id": "T02",
+   "description": "STANDINGS opens the standings of the kept series",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_STANDINGS"
+   ]
+  },
+  {
+   "id": "T07",
+   "description": "the standings page offers the hub first and the career, not NEXT RACE (the flow would refuse it)",
+   "status": "FAIL",
+   "detail": []
+  },
+  {
+   "id": "T03",
+   "description": "Esc returns to the hub, unchanged (route, card, primary, secondary, meta)",
+   "status": "PASS",
+   "detail": {
+    "first": {
+     "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+     "primary": "START NEW CHAMPIONSHIP",
+     "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION",
+     "error": "",
+     "secondary": [
+      "STANDINGS",
+      "BACK"
+     ],
+     "route": [
+      {
+       "name": "IRON CHORUS",
+       "state": "done",
+       "label": "2ND / +20 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "RAZORLINE RIOT",
+       "state": "done",
+       "label": "4TH / +13 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "CATHEDRAL CIRCUIT",
+       "state": "later",
+       "label": "ON HOLD",
+       "chip": ""
+      },
+      {
+       "name": "THUNDERFORGE",
+       "state": "later",
+       "label": "ON HOLD",
+       "chip": ""
+      },
+      {
+       "name": "FROSTFIRE RUN",
+       "state": "later",
+       "label": "ON HOLD",
+       "chip": ""
+      }
+     ],
+     "card": {
+      "kind": "notice",
+      "texts": [
+       "THIS SERIES CAN'T BE CONTINUED",
+       "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+       "YOUR SERIES: 3RD / 33 PTS AFTER 2 OF 5 RACES"
+      ]
+     },
+     "has_card_field": true
+    },
+    "again": {
+     "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+     "primary": "START NEW CHAMPIONSHIP",
+     "sub": "REPLACES THE SAVED SERIES AFTER A QUESTION",
+     "error": "",
+     "secondary": [
+      "STANDINGS",
+      "BACK"
+     ],
+     "route": [
+      {
+       "name": "IRON CHORUS",
+       "state": "done",
+       "label": "2ND / +20 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "RAZORLINE RIOT",
+       "state": "done",
+       "label": "4TH / +13 PTS",
+       "chip": "DONE"
+      },
+      {
+       "name": "CATHEDRAL CIRCUIT",
+       "state": "later",
+       "label": "ON HOLD",
+       "chip": ""
+      },
+      {
+       "name": "THUNDERFORGE",
+       "state": "later",
+       "label": "ON HOLD",
+       "chip": ""
+      },
+      {
+       "name": "FROSTFIRE RUN",
+       "state": "later",
+       "label": "ON HOLD",
+       "chip": ""
+      }
+     ],
+     "card": {
+      "kind": "notice",
+      "texts": [
+       "THIS SERIES CAN'T BE CONTINUED",
+       "A DRIVER OF THIS SERIES IS NO LONGER IN THE GAME.",
+       "YOUR SERIES: 3RD / 33 PTS AFTER 2 OF 5 RACES"
+      ]
+     },
+     "has_card_field": true
+    }
+   }
+  },
+  {
+   "id": "T04",
+   "description": "the focus returns to the offered action, START NEW CHAMPIONSHIP",
+   "status": "PASS",
+   "detail": {
+    "focus": 3,
+    "commands": [
+     "champ_driver_select",
+     "champ_difficulty_cycle",
+     "champ_start",
+     "champ_table",
+     "champ_back"
+    ]
+   }
+  },
+  {
+   "id": "T05",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "T06",
+   "description": "nothing on the way touched the saved profile",
+   "status": "PASS",
+   "detail": {
+    "before": "5dc0b869216a12fd080c0e7c46340adc",
+    "after": "5dc0b869216a12fd080c0e7c46340adc"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "FAIL",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

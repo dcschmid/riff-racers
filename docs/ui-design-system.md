@@ -63,9 +63,39 @@ Consequences for layouts: leave about 22 units of line pitch for 18-unit text, s
     light drift freeze, confetti is not spawned, spotlights stop breathing, the championship podium camera cuts instead of sweeping.
   * Unchanged by design: gameplay, race timing, input, audio, and the information that animations carry (the values still change).
 
+## Shared kit (UI sprint 2, package 01)
+
+Small reusable pieces on top of the tokens; details, measurements and the pilot are in
+[docs/engineering/ui-ux-sprint-2/02-design-system.md](engineering/ui-ux-sprint-2/02-design-system.md) Part B.
+
+* **Tokens** (`common/tokens.lua`, pure data): `state` (idle / disabled look of every button), `status` (info, success, warning, danger; each with its own
+  kicker word, so colour is never the only cue), `fill` (translucent panel fills) and `line.edge`. Hierarchy stays `type` + `text` + `surface`.
+* **Buttons** (`common/buttons.lua`): primary, secondary (selected, danger, disabled) and `buttons.back`. A disabled button stays focusable and never returns a command.
+* **Banner / toast** (`common/banner.lua`): `banner.build(self,x,y,w,kind,title,line,{ttl=}) ` then `banner.update(b,self.time)` from the screen's update. The fade is a pure
+  function of the screen clock and follows REDUCED MOTION; there is no timer to cancel.
+* **Dialog** (`common/dialog.lua`): unchanged contract (NO is the default); an optional last argument places the card.
+* **Worlds** decorate through `game/content/ui_themes.lua` only. A world cannot set a state, status, fill, line, type or action role (`theme.validate` rejects it);
+  the kit names no world.
+* **QA sheet** (`common/kit_sheet.lua`): every component in every state, development builds only, opened with `racing.menu_probe=1 racing.boot_mode=ui_kit`
+  (`./tools/defold ui-kit-shots`). It is a test fixture, not a game screen.
+
+## Layout, safe areas and measurement (UI sprint 2, package 03)
+
+Details, tables and measurements: [docs/engineering/ui-ux-sprint-2/02-design-system.md](engineering/ui-ux-sprint-2/02-design-system.md) part C.
+
+* **Safe areas** are three named tiers in `common/frame.lua` (`MARGIN.menu` 70/44/40/34, `MARGIN.setup` 52/52/40/34, `MARGIN.hud` 52/52/38/38; left/right/top/bottom canvas units, measured from the
+  visible bounds). No screen carries its own margin number. Hard rule: text and controls stay at least `frame.MIN_MARGIN` (3 % of the canvas height, 21.6 units) from every window edge; backgrounds may bleed.
+  The help bar's centre sits `frame.FOOTER` (35) above the real bottom edge, so its key caps (`frame.KEYCAP_H` 26) start 22 units above it.
+* **Glyph size** is judged on the rendered capitals (`layout.cap_px`): at least 9 px, preferably 12 px; the 18 unit floor gives 13.0 px at 1280 x 800 and 1280 x 720. The HUD has a *value* tier of 22 units
+  (`hud/layout.lua` `TEXT`) for what a driver reads while driving.
+* **Fitting text**: shorter copy, then `controls.fit` (never below 18 units), then "..."; multi-line copy goes through `layout.paragraph(words.lines,text,size,width,max,measure)` (measured wrap on `credits/wrap.lua`, widow control, at most `max` lines, "..." instead of lost lines) - never by character count (`widgets.wrap` is gone). `tests/ui_text_fit.lua` measures every real description, Settings row and pit assistant line against the shipped fonts.
+* **Contrast**: 4.5:1 for text, 3:1 from 24 units and for controls; text on an accent surface takes ink or white, whichever reaches 4.5:1 on that surface (toggle `label_on`). The audit computes it from the **exact** text colour and alpha the engine reports against the background of the screenshot; a dimmed column keeps its words at 4.5:1 (Controls: 0.72). The HUD has a `soft` text token (between secondary and primary) for names and units over the live scene.
+* **Measure, do not guess**: `./tools/defold layout-shots [--sizes ...] [--cases ...] [--strict]` boots real screens and HUD scenarios, prints the measured text, button and surface rectangles and findings (clip, edge, margin, small, overlap, text sticking out of its surface, contrast) and keeps
+  screenshots under `build/evidence/layout/<label>/<size>/`; `python3 tools/validation/layout_report.py before after` turns two label sets into tables. Development builds only (`racing.layout_audit=1`).
+
 ## Adding or changing a screen
 
-1. Build text with `view.text` / `skin.text` / `P.text`; never set a scale smaller than 18/22 on a label node by hand.
+1. Build text with `view.text` / `skin.text` / `P.text`; never set a scale smaller than 18/22 on a label node by hand. Take margins from `frame.MARGIN`, wrap with `credits/wrap.lua` + `layout.clamp`.
 2. Derive motion from the screen clock with `motion.seg`; offsets go through `motion.travel`.
 3. Take colours from `common/tokens.lua` or the resolved theme; take geometry from `common/frame.lua` for anything that must reach a
    screen edge.

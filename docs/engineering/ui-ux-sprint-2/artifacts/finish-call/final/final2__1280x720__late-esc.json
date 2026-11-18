@@ -1,0 +1,52 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "late-esc",
+ "hush": [
+  [
+   "1",
+   "2",
+   "2"
+  ]
+ ],
+ "reactions": [
+  1,
+  1
+ ],
+ "checks": [
+  {
+   "id": "L-01",
+   "description": "Esc after the reveal changes nothing on the screen: no state change, no load",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "L-05",
+   "description": "Esc ends the show's gestures: one SHOW_HUSH, and no reaction starts after it (the follow-up beats are planned for up to about 10 s)",
+   "status": "PASS",
+   "detail": {
+    "hush": [
+     [
+      "1",
+      "2",
+      "2"
+     ]
+    ],
+    "before": 1,
+    "after": 1
+   }
+  },
+  {
+   "id": "L-03",
+   "description": "the plate and the controls are unchanged (2953 accent pixels)",
+   "status": "PASS",
+   "detail": 2953
+  },
+  {
+   "id": "L-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

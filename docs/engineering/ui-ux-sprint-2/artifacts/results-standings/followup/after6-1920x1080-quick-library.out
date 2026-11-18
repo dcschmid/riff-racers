@@ -1,0 +1,13 @@
+RESULT actions=["retry", "results_difficulty", "results_tracks", "results_next", "main_menu", "tables", "rewind_library"]
+CHECK PASS  L-01 the Quick Race finish offers SAVED HIGHLIGHTS [["retry", "results_difficulty", "results_tracks", "results_next", "main_menu", "tables", "rewind_library"]]
+RESULT focus_path=[1, 7]
+CHECK PASS  L-02 SAVED HIGHLIGHTS can be focused with the keyboard [{"path": [1, 7], "target": 7}]
+RESULT states_open=["REWIND_LIBRARY"]
+CHECK PASS  L-03 Enter on SAVED HIGHLIGHTS opens the library and starts no race [["REWIND_LIBRARY"]]
+RESULT states_back=["RESULTS"]
+CHECK PASS  L-04 Back from the library returns to the same finish, and it is not revealed again [{"states": ["RESULTS"]}]
+RESULT actions_back=["retry", "results_difficulty", "results_tracks", "results_next", "main_menu", "tables", "rewind_library"]
+CHECK PASS  L-05 the finish after Back offers the same actions, RACE AGAIN first [{"before": ["retry", "results_difficulty", "results_tracks", "results_next", "main_menu", "tables", "rewind_library"], "after": ["retry", "results_difficulty", "results_tracks", "results_next", "main_menu", "tables", "rewind_library"]}]
+CHECK PASS  L-06 after the detour Enter still repeats the race (one load) [{"loads": 1}]
+CHECK PASS  L-07 no script error 
+RESULTS STANDINGS after6 1920x1080 quick-library: 7 checks, 0 failed

@@ -38,17 +38,18 @@ function M.blocked(s,T) s.shake_at=T;s.nudge_dir=0 end
 function M.update(s,T,focus,accent)
     local o=s.o
     local shake=transition.shake(T-s.shake_at,6)
+    local still=require("game.ui.common.calm").flashes()       -- REDUCED STAGE FLASHES: no breathing, no white flash on a changed bar
     for i,b in ipairs(s.bars) do
         local c=UNLIT
         if i<=s.level then
-            local k=(.7+.3*focus)*(focus>.5 and 1+.06*math.sin(T*5+i) or 1)
+            local k=(.7+.3*focus)*(focus>.5 and not still and 1+.06*math.sin(T*5+i) or 1)
             c={accent[1]*k,accent[2]*k,accent[3]*k,1}
         end
         local h,f=b.h,s.flash
         local color
         if f and f.index==i then
             local k=motion.seg(T-f.at,0,.28,motion.outcubic)
-            color=mix(WHITE,c,k);h=h*(1+.18*(1-k))
+            color=still and mix(c,c,1) or mix(WHITE,c,k);h=h*(1+motion.travel(.18)*(1-k))
         else color=vmath.vector4(c[1],c[2],c[3],c[4] or 1) end
         gui.set_color(b.node,color)
         gui.set_size(b.node,vmath.vector3(11,h,0))

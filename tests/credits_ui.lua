@@ -75,4 +75,21 @@ nav.paging=true;nav.credits=true
 check(navigation.event(nav,"pad_drift",{pressed=true,gamepad=0})=="section_next","bumper switches section")
 check(navigation.event(nav,"page_down",{pressed=true})=="page_next","PageDown scrolls a page")
 check(navigation.event(nav,"wheel_down",{pressed=true})=="wheel_down","wheel routed in Credits")
+
+-- Notes sit clear of the panel's lower frame line (package 17: the Music & Audio note's second line and the list note were struck through by it).
+-- A text line is 18 units, so its centre must stay 9 + 4 units above the line; the layout audit sees text against text only, this pins text against the frame.
+local half=9
+check(L.note_y-L.pitch-half>=L.border+4,"a two-line note keeps 4 units above the frame line")
+check(L.list_note_y-half>=L.border+4,"the list note keeps 4 units above the frame line")
+check(L.list_counter_y-half>=L.list_note_y+half,"the list counter does not touch the list note below it")
+local sixth_row_bottom=441-(L.list_visible-1)*51-23
+check(L.list_counter_y+half<=sixth_row_bottom-8,"the list counter stays 8 units under the sixth row")
+check(L.border>=L.panel.y-L.panel.h/2,"the frame line is not below the panel's own bottom")
+-- Every real note fits in two lines on the reading column with the test metrics, so the reserved room is enough.
+local data=require "game.content.credits"
+local longest=0
+for _,s in ipairs(data.sections) do
+    if s.note then longest=math.max(longest,#wrap.lines(s.note,18,L.w,measure)) end
+end
+check(longest<=2,"no section note needs more than the two reserved lines (longest: "..longest..")")
 print(string.format("CREDITS UI PASS: %d assertions, six sections and lazy reader",count))

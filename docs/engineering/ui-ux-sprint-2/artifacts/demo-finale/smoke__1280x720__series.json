@@ -1,0 +1,460 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "series",
+ "hub": [
+  [
+   "champ_driver_select",
+   "champ_difficulty_cycle",
+   "champ_ceremony",
+   "champ_table",
+   "champ_start",
+   "champ_back"
+  ],
+  3
+ ],
+ "recap": {
+  "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+  "season": "1/3/83",
+  "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+ },
+ "oracle": {
+  "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+  "season": "1/3/83",
+  "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER",
+  "champion": "mika_blaze"
+ },
+ "table": {
+  "mika_blaze": 83,
+  "kira_pulse": 35,
+  "tex_rivers": 47,
+  "nia_solara": 56,
+  "rhythm_kaur": 69,
+  "zoe_volt": 78,
+  "jax_monroe": 63,
+  "luca_moretti": 47,
+  "leo_cruz": 38,
+  "sage_chen": 28,
+  "valen_koa": 21,
+  "imani_reed": 15
+ },
+ "hub_after": [
+  [
+   "champ_driver_select",
+   "champ_difficulty_cycle",
+   "champ_start",
+   "champ_ceremony",
+   "champ_table",
+   "champ_back"
+  ],
+  3
+ ],
+ "main_actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "hub_W": [
+  [
+   "champ_driver_select",
+   "champ_difficulty_cycle",
+   "champ_start",
+   "champ_ceremony",
+   "champ_table",
+   "champ_back"
+  ],
+  3
+ ],
+ "footers_W": [
+  [
+   "calm",
+   "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_CONTINUE"
+  ]
+ ],
+ "main_actions_reload": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "hub_L": [
+  [
+   "champ_driver_select",
+   "champ_difficulty_cycle",
+   "champ_start",
+   "champ_ceremony",
+   "champ_table",
+   "champ_back"
+  ],
+  3
+ ],
+ "footers_L": [
+  [
+   "calm",
+   "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_CONTINUE"
+  ]
+ ],
+ "checks": [
+  {
+   "id": "V01",
+   "description": "the finished series offers WATCH THE FINALE first, focused",
+   "status": "PASS",
+   "detail": {
+    "commands": [
+     "champ_driver_select",
+     "champ_difficulty_cycle",
+     "champ_ceremony",
+     "champ_table",
+     "champ_start",
+     "champ_back"
+    ],
+    "focus": 3
+   }
+  },
+  {
+   "id": "V02",
+   "description": "the finale opened from the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_CEREMONY"
+   ]
+  },
+  {
+   "id": "V03",
+   "description": "the recap's stages (track : winner : the player's finish : points), season (wins / podiums / points) and trophy equal the oracle: a REAL saved series (finale not yet watched); the trophy follows the oracle's champion (mika_blaze)",
+   "status": "PASS",
+   "detail": {
+    "got": {
+     "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+     "season": "1/3/83",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    },
+    "want": {
+     "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+     "season": "1/3/83",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER",
+     "champion": "mika_blaze",
+     "points": {
+      "mika_blaze": 83,
+      "kira_pulse": 35,
+      "tex_rivers": 47,
+      "nia_solara": 56,
+      "rhythm_kaur": 69,
+      "zoe_volt": 78,
+      "jax_monroe": 63,
+      "luca_moretti": 47,
+      "leo_cruz": 38,
+      "sage_chen": 28,
+      "valen_koa": 21,
+      "imani_reed": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "V05",
+   "description": "Tab opens the recap of the saved series",
+   "status": "PASS",
+   "detail": [
+    "true"
+   ]
+  },
+  {
+   "id": "V06",
+   "description": "Esc closes only the recap",
+   "status": "PASS",
+   "detail": {
+    "views": [
+     "false"
+    ],
+    "states": []
+   }
+  },
+  {
+   "id": "V07",
+   "description": "Enter on the primary button leaves for the hub",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "V08",
+   "description": "the hub now offers a new championship first and the finale as a secondary action",
+   "status": "PASS",
+   "detail": [
+    "champ_driver_select",
+    "champ_difficulty_cycle",
+    "champ_start",
+    "champ_ceremony",
+    "champ_table",
+    "champ_back"
+   ]
+  },
+  {
+   "id": "V10",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "V11",
+   "description": "the main menu offers no CONTINUE CHAMPIONSHIP for a finished series",
+   "status": "PASS",
+   "detail": [
+    "play",
+    "championship",
+    "career",
+    "coop_lobby",
+    "settings",
+    "credits",
+    "quit"
+   ]
+  },
+  {
+   "id": "W1",
+   "description": "the hub offers a new championship first and the finale as a secondary action (the finale was seen)",
+   "status": "PASS",
+   "detail": {
+    "commands": [
+     "champ_driver_select",
+     "champ_difficulty_cycle",
+     "champ_start",
+     "champ_ceremony",
+     "champ_table",
+     "champ_back"
+    ],
+    "focus": 3
+   }
+  },
+  {
+   "id": "W2",
+   "description": "WATCH THE FINALE (one row down, one Enter) opens the finale; its recap is the same as the first time, from the saved series",
+   "status": "PASS",
+   "detail": {
+    "first": {
+     "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+     "season": "1/3/83",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    },
+    "again": {
+     "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+     "season": "1/3/83",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    }
+   }
+  },
+  {
+   "id": "W3",
+   "description": "the seen show is not replayed: it stands on its final state at once (footer CONTINUE, never SKIP SHOW)",
+   "status": "PASS",
+   "detail": [
+    [
+     "calm",
+     "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_CONTINUE"
+    ]
+   ]
+  },
+  {
+   "id": "W4",
+   "description": "Esc leaves the finale for the hub (one press, nothing to skip)",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "W5",
+   "description": "Esc returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "V18",
+   "description": "no script or resource error in the first run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V19",
+   "description": "after a restart the main menu still offers no CONTINUE CHAMPIONSHIP for the finished series (it was loaded from the save)",
+   "status": "PASS",
+   "detail": [
+    "play",
+    "championship",
+    "career",
+    "coop_lobby",
+    "settings",
+    "credits",
+    "quit"
+   ]
+  },
+  {
+   "id": "L1",
+   "description": "the hub offers a new championship first and the finale as a secondary action (the finale was seen)",
+   "status": "PASS",
+   "detail": {
+    "commands": [
+     "champ_driver_select",
+     "champ_difficulty_cycle",
+     "champ_start",
+     "champ_ceremony",
+     "champ_table",
+     "champ_back"
+    ],
+    "focus": 3
+   }
+  },
+  {
+   "id": "L2",
+   "description": "WATCH THE FINALE (one row down, one Enter) opens the finale; its recap is the same as the first time, from the saved series",
+   "status": "PASS",
+   "detail": {
+    "first": {
+     "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+     "season": "1/3/83",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    },
+    "again": {
+     "stages": "iron_chorus:kira_pulse:2ND:20|razorline_riot:tex_rivers:4TH:13|cathedral_of_ash:mika_blaze:1ST:25|machine_reign:rhythm_kaur:6TH:9|frostfire_run:zoe_volt:3RD:16",
+     "season": "1/3/83",
+     "trophy": "earned/METAL_CHAMPION_TROPHY_EARNED/HEADLINER"
+    }
+   }
+  },
+  {
+   "id": "L3",
+   "description": "the seen show is not replayed: it stands on its final state at once (footer CONTINUE, never SKIP SHOW)",
+   "status": "PASS",
+   "detail": [
+    [
+     "calm",
+     "ENTER_/_A_CONTINUE_Y_/_TAB_RECAP_&_STANDINGS_ESC_/_B_CONTINUE"
+    ]
+   ]
+  },
+  {
+   "id": "L4",
+   "description": "Esc leaves the finale for the hub (one press, nothing to skip)",
+   "status": "PASS",
+   "detail": [
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "L5",
+   "description": "Esc returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  },
+  {
+   "id": "V28",
+   "description": "no script or resource error after the restart",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Tab"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

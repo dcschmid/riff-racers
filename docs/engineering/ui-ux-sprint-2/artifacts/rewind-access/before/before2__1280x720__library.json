@@ -1,0 +1,138 @@
+{
+  "tag": "before2",
+  "size": "1280x720",
+  "case": "library",
+  "trace": {
+    "state": "REWIND_OFFER",
+    "pending": "true",
+    "clips": "5",
+    "player": "false",
+    "library_play": "false",
+    "library_return": "nil",
+    "resume": "false",
+    "error": "nil"
+  },
+  "view": null,
+  "audit": null,
+  "nodes": 19,
+  "result_actions": [
+    "retry",
+    "results_difficulty",
+    "results_tracks",
+    "next_track",
+    "results_next",
+    "main_menu",
+    "tables",
+    "rewind_library"
+  ],
+  "library_audit": {
+    "window": "1280x720",
+    "u": "1.000",
+    "items": "6",
+    "boxes": "3",
+    "surfaces": "0",
+    "min_cap": "13.01",
+    "clipped": "0",
+    "edge": "0",
+    "margin": "1",
+    "small": "0",
+    "tight": "0",
+    "overlaps": "1",
+    "spill": "0"
+  },
+  "library_focus": {
+    "right": null,
+    "down": 2,
+    "up": 1
+  },
+  "checks": [
+    {
+      "id": "O-01",
+      "description": "the real fixture race reaches the offer",
+      "status": "PASS",
+      "detail": [
+        "RACE_FINISH",
+        "RESULTS",
+        "REWIND_OFFER"
+      ]
+    },
+    {
+      "id": "O-02",
+      "description": "the offer holds five highlights, pending, nothing saved",
+      "status": "PASS",
+      "detail": {
+        "state": "REWIND_OFFER",
+        "pending": "true",
+        "clips": "5",
+        "player": "false",
+        "library_play": "false",
+        "library_return": "nil",
+        "resume": "false",
+        "error": "nil"
+      }
+    },
+    {
+      "id": "L-01",
+      "description": "Esc during the replay ends the edit early and the Esc hammered right after it does not answer the question: the save question stays (every highlight is still kept)",
+      "status": "PASS",
+      "detail": [
+        "REWIND_SAVE"
+      ]
+    },
+    {
+      "id": "L-02",
+      "description": "the question's default is DISCARD, the focus moves to SAVE HIGHLIGHTS",
+      "status": "PASS",
+      "detail": 2
+    },
+    {
+      "id": "L-03",
+      "description": "Save: one file, results",
+      "status": "PASS",
+      "detail": {
+        "state": "RESULTS",
+        "files": [
+          "rewind-access-1792381-rewind-v1-1.json"
+        ]
+      }
+    },
+    {
+      "id": "L-04",
+      "description": "SAVED HIGHLIGHTS opens the library",
+      "status": "PASS",
+      "detail": [
+        "REWIND_LIBRARY"
+      ]
+    },
+    {
+      "id": "L-06",
+      "description": "(before the change) the focus order is a single column: Right does nothing, Down moves to DELETE",
+      "status": "PASS",
+      "detail": {
+        "right": null,
+        "down": 2,
+        "up": 1
+      }
+    },
+    {
+      "id": "L-07",
+      "description": "(before the change) one press on DELETE deletes the saved set at once, with no question",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "L-11",
+      "description": "BACK TO RESULTS returns to the finish",
+      "status": "PASS",
+      "detail": [
+        "RESULTS"
+      ]
+    },
+    {
+      "id": "Z-01",
+      "description": "no script or resource error in the engine log",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

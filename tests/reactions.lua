@@ -403,7 +403,7 @@ do
     check(clip({id="mika_blaze",position=1})=="victory" and clip({id="sage_chen",position=1})=="victory_small","loud winners cheer, quiet ones keep it small")
     check(clip({id="kira_pulse",position=2})=="victory_small","a podium finish is a fist")
     local c,why=clip({id="mika_blaze",position=2,led_final_lap=true});check(c=="defeat" and why=="lost_lead","a lost lead reads as disappointment")
-    c,why=clip({id="tex_rivers",position=2,photo=true});check(c=="drive_idle" and why=="lost_lead","a calm driver keeps composed after a photo finish")
+    c,why=clip({id="tex_rivers",position=2,close=true});check(c=="drive_idle" and why=="lost_lead","a calm driver keeps composed after a close finish")
     c,why=clip({id="leo_cruz",position=5,start_position=11});check(c=="victory" and why=="comeback","a climb through the field is satisfaction")
     check(clip({id="leo_cruz",position=5,start_position=6})=="drive_idle" and clip({id="leo_cruz",position=9})=="defeat","calm upper half, disappointed lower half")
     c,why=clip({id="rhythm_kaur",position=5,partner="leo_cruz",side=1,stream=choice.stream(8,"rhythm_kaur"),level=3})
@@ -437,6 +437,57 @@ do
     -- the bases: the winner differs between results
     local first={};for seed=1,40 do for _,b in ipairs(plan({"mika_blaze","jax_monroe","tex_rivers"},"race",seed)) do first[b.driver]=true end end
     check(first.jax_monroe and first.tex_rivers,"both podium places react over many results")
+    -- Package 13: the real quarrel of the race (podium.rival) aims the two drivers at each other and gives their choice the quarrel's level.
+    local function plan_rival(ids,rival,seed)
+        local slots={};for i,id in ipairs(ids) do slots[i]={place=i,driver_id=id,time=100+i} end
+        return podium.plan({kind="race",slots=slots,rival=rival},{seed=seed or 5,reveal=2.2})
+    end
+    local function same(a,b)
+        if #a~=#b then return false end
+        for i=1,#a do if a[i].clip~=b[i].clip or a[i].at~=b[i].at or a[i].partner~=b[i].partner or a[i].rate~=b[i].rate then return false end end
+        return true
+    end
+    local ids3={"mika_blaze","kira_pulse","tex_rivers"}
+    -- a quarrel that is not on the podium, or has no player, changes nothing
+    for seed=1,30 do
+        check(same(plan_rival(ids3,nil,seed),plan(ids3,"race",seed)),"no quarrel: the plan is the plan of the result alone")
+        check(same(plan_rival(ids3,{player="kira_pulse",driver_id="jax_monroe",peak=70},seed),plan(ids3,"race",seed)),"a rival who is not on the podium changes nothing")
+        check(same(plan_rival(ids3,{player="jax_monroe",driver_id="kira_pulse",peak=70},seed),plan(ids3,"race",seed)),"a player who is not on the podium changes nothing")
+        check(same(plan_rival(ids3,{driver_id="tex_rivers",peak=70},seed),plan(ids3,"race",seed)) and same(plan_rival(ids3,"x",seed),plan(ids3,"race",seed)),"a malformed quarrel is ignored")
+    end
+    -- the quarrel between the second and the third: each one's beat is aimed at the other
+    local aimed={}
+    for seed=1,40 do
+        for _,b in ipairs(plan_rival(ids3,{player="kira_pulse",driver_id="tex_rivers",peak=70},seed)) do
+            check(b.partner==(b.driver=="kira_pulse" and "tex_rivers" or "kira_pulse"),"the two of a quarrel gesture at each other, not at the winner: "..b.driver.."->"..tostring(b.partner))
+            check(b.event==(b.driver=="kira_pulse" and "podium_above" or "podium_below") or b.event=="podium_follow","the event follows who stands above whom: "..b.event)
+            check(b.place>=2 and b.at>2.2+1 and b.clip and b.seconds>0,"the quarrel's beats are ordinary beats after the reveal")
+            aimed[b.driver]=true
+        end
+    end
+    check(aimed.kira_pulse or aimed.tex_rivers,"the quarrel produces beats")
+    -- the player's quarrel with the winner: the partner stays the winner, the choice gets the grudge
+    local plain_shake,feud_shake=0,0
+    for seed=1,300 do
+        for _,b in ipairs(plan(ids3,"race",seed)) do if b.driver=="kira_pulse" and b.reaction=="shake" then plain_shake=plain_shake+1 end end
+        for _,b in ipairs(plan_rival(ids3,{player="kira_pulse",driver_id="mika_blaze",peak=70},seed)) do
+            if b.driver=="kira_pulse" then
+                check(b.partner=="mika_blaze","a quarrel with the winner is aimed at the winner")
+                if b.reaction=="shake" then feud_shake=feud_shake+1 end
+            end
+        end
+    end
+    check(feud_shake>plain_shake,"a real grudge shakes the head more often than the plain profile ("..feud_shake.." against "..plain_shake.." in 300 results)")
+    -- the third driver of a quarrel between the winner and the second is not part of it
+    for seed=1,30 do
+        local with=plan_rival(ids3,{player="mika_blaze",driver_id="kira_pulse",peak=70},seed)
+        local base=plan(ids3,"race",seed)
+        local a,b={},{}
+        for _,x in ipairs(with) do if x.driver=="tex_rivers" then a[#a+1]=x end end
+        for _,x in ipairs(base) do if x.driver=="tex_rivers" then b[#b+1]=x end end
+        check(same(a,b),"the third driver is not part of a quarrel between the winner and the second")
+    end
+    check(same(plan_rival(ids3,{player="kira_pulse",driver_id="tex_rivers",peak=70},7),plan_rival(ids3,{player="kira_pulse",driver_id="tex_rivers",peak=70},7)),"the quarrel's plan is deterministic")
 end
 -- ---------------------------------------------------------------------------------------------------------------------------------------------
 -- Riff Rewind: highlights carry a descriptive reaction tag; nothing else about the recording changes.

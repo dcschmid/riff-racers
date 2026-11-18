@@ -8,15 +8,18 @@ local state=require "game.app.state"
 local model=require "game.ui.championship.finish_model"
 local tables=require "game.ui.championship.finish_tables"
 local card=require "game.ui.championship.finish_card"
+local finish_call=require "game.ui.championship.finish_call"
 local podium=require "game.ui.presentation.podium"
 local shade=require "game.ui.stage.shade"
 local beams=require "game.ui.stage.beams"
 local crowd=require "game.ui.stage.crowd"
 local confetti=require "game.ui.stage.confetti"
 local motion=require "game.ui.common.motion"
+local focus_model=require "game.ui.common.focus"
+local devices=require "game.core.input.devices"
 local M={}
 local TIER={{1,.79,.38},{.78,.84,.95},{.9,.55,.32}}
-local ENTER={[3]=.9,[2]=1.5,[1]=2.2}
+local ENTER=podium.RACE_ENTER
 local PLATE_Y=250
 local function catalog() return require "game.ui.presentation.catalog" end
 -- Built around the canvas centre (640,360) so the group can be moved onto its podium step with one position.
@@ -55,8 +58,11 @@ function M.enter(self)
         m=model.build(r,run,catalog_.track(r.track_id),following)
     end
     self.champ_results=true;self.m=m;self.run=run;self.carry.keep_clock=true;self.animated=true;self.no_pop=true;self.custom_footer=true
-    self.replay=self.carry.result_id==r.race_id;self.carry.result_id=r.race_id
+    -- Back from the PERFORMANCE page (same race): the primary action is focused again, not the button whose index the other page left behind.
+    if self.carry.page then self.focus=1;self.carry.page=nil end
+    self.replay=model.replay(self.carry.result_id,state.finish_seen,r.race_id);self.carry.result_id=r.race_id;state.finish_seen=r.race_id
     state.ceremony_skip=self.replay or false
+    state.podium_hush=false         -- Esc / B on the calm page ends the podium's gestures (below); a new finish starts with them on
     self.accent=P.cyan
     require("game.ui.common.setup.surface").ensure();require("game.ui.common.glow").ensure()
     local reduced=require("game.ui.common.calm")()
@@ -79,18 +85,24 @@ function M.enter(self)
     if m.you and (m.you.position>3 or m.you.status~="finished") and not catalog()[player] then
         self.standees.out={node=standee(self,player),slot=podium.OUTSIDE}
     end
-    card.build(self,m,frame)
+    local card_texts=card.build(self,m,frame)
+    local call_texts=finish_call.build(self,m)       -- PHOTO FINISH / RACE TO THE LINE of the podium, nothing after an ordinary finish (package 13)
     self.tables=tables.build(self,m,player)   -- m.table_rows is absent for a Quick Race: its classification alone
     self.confetti=confetti.build(self,{count=reduced and 0 or 54,colors={P.gold,P.cyan,{1,.28,.5},{1,1,1}},x0=frame.x0,x1=frame.x1,top=frame.y1+20,bottom=frame.y0,start=2.4})
     self.confetti.o.enabled=m.you and (m.you.tone=="win" or m.you.tone=="podium")
     if quick then
         -- Same exits as every solo results page (results model): Race Again first, then the rest in a row.
-        local gap,first=10,250;local count=#m.buttons;local width=(1160-first-gap*(count-1))/(count-1);local x=60
-        for i,b in ipairs(m.buttons) do
-            local w=i==1 and first or width
-            P.button(self,x,88,w,b.label,b.command,i==1,{size=i==1 and 24 or 19,h=54,pad=16,nudge=false});x=x+w+gap
+        for i,g in ipairs(model.exit_row(#m.buttons)) do
+            local b=m.buttons[i]
+            P.button(self,g.x,88,g.w,b.label,b.command,i==1,{size=g.size,h=model.EXIT.h,pad=g.pad,nudge=false})
         end
-        self.table_button=P.button(self,60,330,262,"FULL RESULTS","tables",false,{h=40,size=18,pad=18,nudge=false})
+        -- Under the card (and its rival lines): FULL RESULTS, then the saved highlights. Both stay left of the podium's second step (model.SIDE).
+        local side=model.SIDE
+        local y=self.side_bottom-24
+        self.table_button=P.button(self,side.x,y,side.w,"FULL RESULTS","tables",false,{h=side.h,size=side.size,pad=side.pad,nudge=false})
+        if m.library then
+            P.button(self,side.x,y-side.h-side.gap,side.w,m.library.label,m.library.command,false,{h=side.h,size=side.size,pad=side.pad,nudge=false})
+        end
     else
         P.button(self,60,88,430,m.primary.label,m.primary.command,true,{size=24,h=54})
         self.table_button=P.button(self,515,88,330,"FULL RESULTS","tables",false,{size=20})
@@ -98,13 +110,20 @@ function M.enter(self)
         if m.primary.hint~="" then self.hint=P.text(self,62,134,m.primary.hint,18,P.muted,430) end
     end
     self.tables_open=require("game.core.build_info").dev_config("racing.show_tables","")=="1"   -- development captures only
-    P.finish(self,"ENTER / A  "..m.primary.label.."    Y / TAB  FULL RESULTS    ESC / B  CLOSE TABLES")
+    P.finish(self,model.footer(m.primary.label,self.tables_open))
     -- A quick race's title/kicker come from its own model.
     if not self.carry.results_cue then require("game.ui.championship.audio").play("race_results");self.carry.results_cue=true;require("game.core.audio.service").music_hook("menu",{world_id=r.world_id,scene="podium"}) end
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         local commands={};for _,b in ipairs(self.buttons) do commands[#commands+1]=b.command end
         print("SHELL_RESULT_ACTIONS "..table.concat(commands,"|"))
         print("SHELL_FINISH "..m.title.." you="..tostring(m.you and m.you.position))
+        -- What the card says, for the probe (spaces become "_", the lines of the card are joined with "~").
+        local function flat(text) return (tostring(text):gsub("%s","_")) end
+        local lines={};for i,t in ipairs(card_texts) do lines[i]=flat(t) end
+        local s=m.series
+        print(string.format("SHELL_FINISH_FACTS title=%s primary=%s footer=%s card=%s series=%s rival=%s call=%s",flat(m.title),m.primary.command,flat(model.footer(m.primary.label,self.tables_open)),
+            table.concat(lines,"~"),s and string.format("%d/%d/%d/%s/%s/%s",s.position,s.points,s.gained,tostring(s.lead),flat(s.line or "-"),flat(s.move or "-")) or "none",
+            m.rival and (flat(m.rival.title).."/"..flat(m.rival.detail)) or "none",call_texts and (flat(call_texts[1]).."/"..flat(call_texts[2])) or "none"))
     end
 end
 local function stage_time(self)
@@ -139,17 +158,25 @@ function M.update(self,dt)
     self.table_k=motion.damp(self.table_k or 0,self.tables_open and 1 or 0,dt,.06)
     local hide=1-math.min(1,self.table_k*1.4)      -- the tables are a full panel: the layer beneath steps back
     card.update(self,t,hide)
+    finish_call.update(self,t,ENTER[1]+.35,hide)
     for i,p in pairs(self.plates) do
         local k=motion.seg(t,ENTER[i]+.3,ENTER[i]+.8,motion.outcubic)*hide
         local sx,sy=podium.plate(i,"race",t,reduced,PLATE_Y)
-        gui.set_position(p.node,vmath.vector3((sx or 640)-640,(sy or PLATE_Y)-360-(1-k)*28,0));gui.set_color(p.node,vmath.vector4(1,1,1,k))
+        gui.set_position(p.node,vmath.vector3((sx or 640)-640,(sy or PLATE_Y)-360-motion.travel((1-k)*28),0));gui.set_color(p.node,vmath.vector4(1,1,1,k))
     end
     for _,s in pairs(self.standees) do place_standee(self,s,t,reduced);if self.table_k>.3 then gui.set_enabled(s.node,false) end end
     gui.set_enabled(self.tables,self.table_k>.02);gui.set_color(self.tables,vmath.vector4(1,1,1,self.table_k))
     self.table_button.text=self.tables_open and "CLOSE TABLES" or "FULL RESULTS"
     gui.set_text(self.table_button.label,self.table_button.text)
+    if self.footer_open~=self.tables_open then
+        self.footer_open=self.tables_open
+        gui.set_text(self.footer,model.footer(self.m.primary.label,self.tables_open))
+    end
 end
-local function toggle(self) self.tables_open=not self.tables_open end
+local function toggle(self)
+    self.tables_open=not self.tables_open
+    if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_FINISH_TABLES open="..tostring(self.tables_open)) end
+end
 -- The reveal is skippable once; after it every press does what its button says.
 local function skip(self)
     if state.ceremony_skip or (self.t0 and (self.time or 0)-self.t0>3.4) then return false end
@@ -159,11 +186,23 @@ function M.action(self,name,action)
     if name=="page_next" or name=="page_prev" then toggle(self);return end
     if name=="back" then
         if skip(self) then return end
-        if self.tables_open then toggle(self) end
+        -- The reveal is over but the runners-up may still be reacting (their gestures start at 3.3 s and plan up to about 10 s): Esc / B on the calm page ends them, as
+        -- a skip would have. Enter / A keep what their button says. With the tables open Esc only closes them.
+        if self.tables_open then toggle(self) else state.podium_hush=true end
         return
     end
     if name=="confirm" then
-        if skip(self) and not (action and action.x) then return end
+        local pointer=action and action.x
+        local skipped=skip(self)
+        -- A mashed Confirm: the press that skipped the reveal, and the presses that follow it in the same rhythm (each within the double-tap window of the
+        -- last), are all one intention. Measured on the unchanged build: the second Enter, 0.12 s after the first, started the next race before the result card
+        -- was on screen. The window follows the last swallowed press, so a steady mash is swallowed whole; a press after a pause is deliberate. A press on a
+        -- screen that was only just entered (the double tap that brought the player here) is swallowed the same way. Clicks are never judged this way.
+        if skipped then self.mash_at=devices.clock() end
+        if not pointer then
+            if skipped then return end
+            if focus_model.mashed(action and action.double,view.carried(action),self.mash_at,devices.clock()) then self.mash_at=devices.clock();return end
+        end
         local command=view.target(self,action)
         if command=="tables" then toggle(self) elseif command then view.send(command) end
         return

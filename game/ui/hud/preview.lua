@@ -66,6 +66,43 @@ function SCRIPTS.race(p,dt)
     k.charge=k.drift_tier>0 and ({.7,1.6,2.6})[k.drift_tier] or 0
     place(p.s,1,1500+p.t*19)
 end
+-- The core values at their widest (UI sprint 2, package 09; docs/engineering/ui-ux-sprint-2/08-hud-improvements.md Teil B): twelve racers, up to eleven laps, a race
+-- that has run past ten minutes, a three-digit speed. `core_long`: last of twelve on lap 10 of 11, boosting at the kart's top boost speed, 10:47 into the race;
+-- `core_final`: tenth of twelve on the final lap of eleven, off the road at 118 km/h; `core_first`: first of twelve early in a three-lap race (the narrow case).
+-- The session is the sample one with a different field order, lap and clock; the model and the widgets are the live ones.
+local CORE={
+    core_long={position=12,laps=11,lap=10,elapsed=647.3,speed=38,boost=true},
+    core_final={position=10,laps=11,lap=11,elapsed=712.4,speed=32.8,off=true},
+    core_first={position=1,laps=3,lap=1,elapsed=64.2,speed=25},
+}
+local function core_session(def)
+    local s=sample.session({phase="racing",elapsed=def.elapsed,laps=def.laps,drivers=12})
+    local base=(def.lap-1)*s.track.length+900
+    -- the player is driver 1; every other driver takes the next free place, 70 m apart, so the neighbours are real ones with a real gap
+    for i=1,12 do
+        local rank=i==1 and def.position or (i-1<def.position and i-1 or i)
+        s.race.drivers[i].position=rank
+        place(s,i,base+(def.position-rank)*70)
+    end
+    local d,k=s.race.drivers[1],s.karts[1]
+    d.lap_start=def.elapsed-61.4
+    k.speed=def.speed
+    k.vx,k.vz=def.speed*math.sin(k.yaw),def.speed*math.cos(k.yaw)
+    k.boost_time=def.boost and 2.4 or 0
+    k.surface=def.off and "offroad" or "road"
+    s.scoring[1].total,s.scoring[1].multiplier=1250,1.5
+    return s
+end
+for name,def in pairs(CORE) do
+    SCRIPTS[name]=function(p,dt)
+        local s,k=p.s,p.s.karts[1]
+        s.race.elapsed=s.race.elapsed+dt
+        s.clock.time=s.clock.time+dt
+        k.boost_time=def.boost and 2.4 or 0        -- held: the capture shows the same state whenever it is taken
+        place(s,1,(def.lap-1)*s.track.length+900+p.t*def.speed)
+        k.speed=def.speed
+    end
+end
 function SCRIPTS.groove(p,dt)
     drive(p,dt)
     local k=p.s.karts[1]
@@ -146,12 +183,13 @@ function SCRIPTS.rivalry(p,dt)
     if p.t>40 then p.restart=true end
 end
 -- The tyre panel on a frozen grid (grid_rain / grid_dry / grid_snow): the race never leaves "ready", so a screenshot is deterministic.
+-- `scores` are the grip fits the forecast computed for each compound (forecast.recommend), here sample values of the same kind.
 local GRIDS={
-    grid_rain={sky="HEAVY RAIN",road="WET",ladder="rain",pick="wet",confident=false,
+    grid_rain={sky="HEAVY RAIN",road="WET",ladder="rain",pick="wet",confident=false,scores={dry=.89,wet=1,snow=.84},
         stretch={{"EARLY","RAIN",95},{"MID","RAIN",95},{"LATE","RAIN LIKELY",70}}},
-    grid_dry={sky="CLEAR",road="DRY",ladder="rain",pick="dry",confident=false,
+    grid_dry={sky="CLEAR",road="DRY",ladder="rain",pick="dry",confident=false,scores={dry=1,wet=.93,snow=.9},
         stretch={{"EARLY","DRY",0},{"MID","RAIN POSSIBLE",25},{"LATE","RAIN LIKELY",60}}},
-    grid_snow={sky="HEAVY SNOW",road="SNOW",ladder="snow",pick="snow",confident=true,
+    grid_snow={sky="HEAVY SNOW",road="SNOW",ladder="snow",pick="snow",confident=true,scores={dry=.86,wet=.8,snow=1},
         stretch={{"EARLY","SNOW",95},{"MID","SNOW",95},{"LATE","SNOW LIKELY",65}}},
 }
 local function grid_session(def,difficulty_id)
@@ -159,7 +197,9 @@ local function grid_session(def,difficulty_id)
     s.pit={busy={}};s.weather={profile={ladder=def.ladder},enabled=true}
     local stretch={}
     for i,row in ipairs(def.stretch) do stretch[i]={name=row[1],text=row[2],percent=row[3]} end
-    s.tyre_panel={[1]={now={sky=def.sky,road=def.road},stretch=stretch,pick=def.pick,confident=def.confident,reason=""}}
+    s.tyre_panel={[1]={now={sky=def.sky,road=def.road},stretch=stretch,pick=def.pick,confident=def.confident,reason="",scores=def.scores}}
+    s.entries=s.entries or {}
+    s.entries[1]=s.entries[1] or {display_name="Kira Pulse",kart_name="Synthwave Kart"}
     s.tyre_pick={[1]=def.pick};s.grid_tyres={[1]=def.pick}
     return s
 end
@@ -182,11 +222,70 @@ local function assist_session(def,difficulty_id)
     return s
 end
 for name in pairs(ASSISTS) do SCRIPTS[name]=function(p,dt) drive(p,dt);if p.t>3.5 then p.restart=true end end end
+-- The tactical states of UI sprint 2, package 10 (docs/engineering/ui-ux-sprint-2/08-hud-improvements.md Teil C), on the same racing session as the assistant:
+--   assist_requested  the stop was asked for, the lane mouth 180 m ahead: PIT ENTRY APPROACHING, the distance, the estimate, and the button that cancels
+--   assist_pick       the racer is on the lane before the stop: the next set and the button that changes it
+--   assist_damage     a healthy set, then a wall hit at 1.5 s that takes the set past SERIOUS: the callout (cause and level) and the corner's own advice, side by side
+--   assist_final      worn rubber on the last lap: STAY OUT - FINAL LAP with the ADVICE kicker (no pit button named)
+--   assist_steady / assist_steady_wide   no message: the plain rubber line with its gauge (a healthy set; the widest line, a damaged new set on the last lap)
+-- Each one reloads on a timer, so a capture is deterministic.
+local manager=require "game.core.pit.manager"
+local TACTICS={}
+function TACTICS.assist_requested(difficulty_id)
+    local s=assist_session(ASSISTS.assist_dry,difficulty_id)
+    local k=s.karts[1]
+    s.track.pitlane={entry_node=6}
+    k.track_distance=s.track.points[6].distance-180
+    k.pit=manager.new();k.pit.state="PIT_REQUESTED"
+    return s
+end
+function TACTICS.assist_pick(difficulty_id)
+    local s=assist_session(ASSISTS.assist_rain,difficulty_id)
+    local k=s.karts[1]
+    s.participants={{type="human"}}
+    s.entries[1]=s.entries[1] or {display_name="Kira Pulse"}
+    s.entries[1].driver_name=s.entries[1].driver_name or "Kira Pulse"
+    k.pit=manager.new();k.pit.state="PIT_APPROACH";k.pit.bay=1;k.pit.pick="wet"      -- the racer's own pick (the next set RAIN)
+    return s
+end
+function TACTICS.assist_damage(difficulty_id)
+    local s=assist_session(ASSISTS.assist_dry,difficulty_id)
+    s.karts[1].tyres.condition=.82
+    return s
+end
+function TACTICS.assist_steady(difficulty_id)            -- a healthy set mid-race: only the plain rubber line, with its gauge
+    local s=assist_session(ASSISTS.assist_dry,difficulty_id)
+    s.karts[1].tyres.condition=.84
+    return s
+end
+function TACTICS.assist_steady_wide(difficulty_id)       -- the widest plain line: a damaged, otherwise new set on the final lap (the assistant has nothing to say then): "SPEED 100% / DAMAGED"
+    local s=assist_session(ASSISTS.assist_dry,difficulty_id)
+    s.karts[1].tyres.condition=1;s.karts[1].tyres.damage=.2
+    s.race.drivers[1].laps=s.race.track.laps-1
+    return s
+end
+function TACTICS.assist_final(difficulty_id)
+    local s=assist_session(ASSISTS.assist_dry,difficulty_id)
+    s.race.drivers[1].laps=s.race.track.laps-1
+    return s
+end
+for name in pairs(TACTICS) do
+    SCRIPTS[name]=function(p,dt)
+        drive(p,dt)
+        if name=="assist_damage" and p.t>1.5 and not p.sent then
+            p.sent=true
+            local t=p.s.karts[1].tyres
+            t.damage,t.damage_cause=.46,"wall hit"
+            events.emit(p.s.bus,"tyre_damage",{driver_id=1,amount=.46,total=.46,cause="wall hit",serious=true,lap=4,position=3})
+        end
+        if p.t>(name=="assist_damage" and 9 or 6.5) then p.restart=true end      -- a reload replays the HUD's intro fade: long enough for a quick grab after the state appeared
+    end
+end
 function M.new(name,difficulty_id)
     local p={name=SCRIPTS[name] and name or "race",difficulty_id=difficulty_id,t=0,index=0}
     p.script=SCRIPTS[p.name]
     local function build()
-        p.s=GRIDS[p.name] and grid_session(GRIDS[p.name],difficulty_id) or ASSISTS[p.name] and assist_session(ASSISTS[p.name],difficulty_id) or p.name=="start" and fresh("countdown",0,3,difficulty_id) or fresh("racing",52,nil,difficulty_id)
+        p.s=GRIDS[p.name] and grid_session(GRIDS[p.name],difficulty_id) or ASSISTS[p.name] and assist_session(ASSISTS[p.name],difficulty_id) or TACTICS[p.name] and TACTICS[p.name](difficulty_id) or CORE[p.name] and core_session(CORE[p.name]) or p.name=="start" and fresh("countdown",0,3,difficulty_id) or fresh("racing",52,nil,difficulty_id)
         p.t,p.index,p.restart,p.flipped,p.sent=0,0,false,false,false
         if p.name=="start" then p.s.race.drivers[1].position=1 end
     end

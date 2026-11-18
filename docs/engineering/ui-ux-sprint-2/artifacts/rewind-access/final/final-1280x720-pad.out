@@ -1,0 +1,21 @@
+RESULT trace={"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT view={"rows": "5", "labels": "PERFECT LANDING,HEAVY CONTACT,SHORTCUT SURPRISE,SHORTCUT SURPRISE,RACE TO THE LINE", "estimate": "36.1", "total": "33.5"}
+RESULT audit=null
+RESULT nodes=50
+CHECK PASS  O-01 the real fixture race reaches the offer [["RACE_FINISH", "RESULTS", "REWIND_OFFER"]]
+CHECK PASS  O-02 the offer holds five highlights, pending, nothing saved [{"state": "REWIND_OFFER", "pending": "true", "clips": "5", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  O-04 the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented [["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"]]
+CHECK PASS  O-05 in the order the edit plays them: it builds toward the strongest moment (scores never fall) [{"labels": ["PERFECT LANDING", "HEAVY CONTACT", "SHORTCUT SURPRISE", "SHORTCUT SURPRISE", "RACE TO THE LINE"], "scores": [70, 75, 80, 80, 90]}]
+CHECK PASS  O-06 the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one [{"total": 33.5, "estimate": 36.1}]
+RESULT audit={"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}
+CHECK PASS  O-07 the layout audit finds no clipped, overlapping or edge-crossing text on the offer [{"window": "1280x720", "u": "1.000", "items": "32", "boxes": "2", "surfaces": "1", "min_cap": "13.01", "clipped": "0", "edge": "0", "margin": "2", "small": "0", "tight": "0", "overlaps": "0", "spill": "0"}]
+CHECK PASS  O-08 focus starts on WATCH HIGHLIGHTS [1]
+CHECK PASS  PD-01 A starts the replay; the second half of the double tap does not skip the first highlight [{"nexts": []}]
+CHECK PASS  PD-02 A is NEXT HIGHLIGHT [[[1, 2, false]]]
+CHECK PASS  PD-03 D-pad left / right move the focus along the playback bar [{"right": 2, "left": 1}]
+CHECK PASS  PD-04 Start pauses the replay [["PAUSE"]]
+CHECK PASS  PD-05 Start resumes it [["REWIND_PLAY"]]
+CHECK PASS  PD-06 B ends the edit and the B hammered right after it does not answer the save question (nothing discarded, nothing saved) [{"state": "REWIND_SAVE", "files": []}]
+CHECK PASS  PD-08 a deliberate B discards: results, nothing kept, no file [{"state": "RESULTS", "trace": {"state": "RESULTS", "pending": "false", "clips": "0", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS final 1280x720 pad: 15 checks, 0 failed

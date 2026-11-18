@@ -1,0 +1,8 @@
+RESULT states=["RACE_FINISH", "RESULTS", "REWIND_OFFER", "RESULTS"]
+RESULT late_trace={"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+RESULT offered=true
+RESULT watched_unrequested=false
+RESULT discarded_unseen=true
+CHECK FAIL  M-01 a Escape hammered from the moment the offer appears neither starts the replay nor throws the highlights away unseen: the offer is still there, waiting [{"states": ["RACE_FINISH", "RESULTS", "REWIND_OFFER", "RESULTS"], "trace": {"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS before2 1280x720 mash-esc: 2 checks, 1 failed

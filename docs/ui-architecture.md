@@ -17,6 +17,9 @@ its core systems and existing factory/HUD/sound interfaces are preserved.
   fonts, layout, input and timing cannot be themed. Setup/chrome/results/HUD resolve at build/session reset, and reuse existing nodes/textures.
   Global Main Menu/Settings/Credits stay Default. Registered showcase selection is a separate catalog/loader concern, refreshed on World Confirm.
   See [World-Theming](ui-fourth-iteration.md) for extension instructions, contrast limits, atlas budget and native verification.
+- `common/tokens.lua` additionally holds the interaction `state` look (idle / disabled), `status` roles, panel `fill`s and `line.edge`; `common/banner.lua` is the
+  status / warning / toast strip (UI sprint 2, package 01; clock-derived fade, REDUCED MOTION aware) and `common/kit_sheet.lua` a development-only QA sheet of every component
+  state. See [docs/ui-design-system.md](ui-design-system.md) "Shared kit". The Controls screen is the pilot that uses them.
 - `common/button_style.lua`: private rendering extracted from `view.lua`; Core focus uses the shared 55-ms constant.
   `common/feedback.lua` supplies a clock-derived 120-ms marker response, with no new nodes, timers or hit-box/label transforms.
   `view.target` marks real confirmation/disabled attempts; `view.command` remains a read-only query. Difficulty's selected underline

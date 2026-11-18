@@ -1,0 +1,77 @@
+{
+ "tag": "final",
+ "size": "1280x720",
+ "case": "finish-final",
+ "facts": {
+  "title": "MIKA BLAZE WINS",
+  "primary": "champ_ceremony",
+  "footer": "ENTER / A  CHAMPIONSHIP FINALE    Y / TAB  FULL RESULTS",
+  "card": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 120 PTS | LEADING BY 24 PTS",
+  "series": "1/120/25/24/LEADING_BY_24_PTS/-"
+ },
+ "actions": [
+  "champ_ceremony",
+  "tables",
+  "results_next"
+ ],
+ "focus": 1,
+ "oracle": {
+  "place": 1,
+  "points": 120,
+  "gained": 25,
+  "lead": 24
+ },
+ "checks": [
+  {
+   "id": "F-01",
+   "description": "the screen offers its one next step first, FULL RESULTS and the details page",
+   "status": "PASS",
+   "detail": [
+    "champ_ceremony",
+    "tables",
+    "results_next"
+   ]
+  },
+  {
+   "id": "F-02",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F-03",
+   "description": "series place, points and points gained equal the points table (independent oracle)",
+   "status": "PASS",
+   "detail": {
+    "series": "1/120/25/24/LEADING_BY_24_PTS/-",
+    "oracle": {
+     "place": 1,
+     "points": 120,
+     "gained": 25,
+     "lead": 24
+    }
+   }
+  },
+  {
+   "id": "F-04",
+   "description": "the card says the margin to the runner-up / leader in points",
+   "status": "PASS",
+   "detail": {
+    "expected": "LEADING BY 24 PTS",
+    "card": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 120 PTS | LEADING BY 24 PTS"
+   }
+  },
+  {
+   "id": "F-05",
+   "description": "the result line is not cut by the long sentence",
+   "status": "PASS",
+   "detail": "YOUR RACE | 1ST | 3:44.500 | +25 SERIES POINTS | SERIES #1 / 120 PTS | LEADING BY 24 PTS"
+  },
+  {
+   "id": "F-06",
+   "description": "the footer names no key that does nothing (no CLOSE TABLES while closed)",
+   "status": "PASS",
+   "detail": "ENTER / A  CHAMPIONSHIP FINALE    Y / TAB  FULL RESULTS"
+  }
+ ]
+}

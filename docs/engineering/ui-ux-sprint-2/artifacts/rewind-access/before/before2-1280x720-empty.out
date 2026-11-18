@@ -1,0 +1,6 @@
+RESULT states=["RACE_FINISH", "RESULTS"]
+RESULT trace={"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}
+CHECK PASS  E-01 a quiet race has no offer: the finish goes straight to the results [["RACE_FINISH", "RESULTS"]]
+CHECK PASS  E-02 nothing is pending after the finish [{"state": "RESULTS", "pending": "false", "clips": "-1", "player": "false", "library_play": "false", "library_return": "nil", "resume": "false", "error": "nil"}]
+CHECK PASS  Z-01 no script or resource error in the engine log 
+REWIND ACCESS before2 1280x720 empty: 3 checks, 0 failed

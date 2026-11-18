@@ -11,7 +11,11 @@ if driver!='imani_reed':OUT=OUT/driver
 OUT.mkdir(parents=True,exist_ok=True)
 engine=str(ROOT/'build/engines/debug/combined/x86_64-linux/dmengine')
 if len(sys.argv)>1:
-    assert Path(sys.argv[1]).resolve()==Path(engine).resolve(), 'Use the project debug engine'
+    # ./tools/defold --engine <path> hands the engine over (every other probe takes it): a Debug engine of this project, from build/ (UI sprint 2, package 19: the
+    # standard engine of 2026-11-17 carried extra extensions whose output garbles log lines, so a clean copy has to be usable)
+    given=Path(sys.argv[1]).resolve()
+    assert given==Path(engine).resolve() or (given.name=='dmengine' and given.is_relative_to(ROOT/'build')), 'Use a project debug engine below build/'
+    engine=str(given)
 profile='championship-probe-'+str(os.getpid())
 save=None
 for label,stop in [('first-two',2),('resume-final',0),('verify-completed',0)]:

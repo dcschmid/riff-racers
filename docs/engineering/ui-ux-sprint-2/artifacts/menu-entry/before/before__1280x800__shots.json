@@ -1,0 +1,17 @@
+{
+ "tag": "before",
+ "size": "1280x800",
+ "case": "shots",
+ "actions": [
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "default_focus": 1,
+ "focus_while_hovering": 1,
+ "engine_errors": []
+}

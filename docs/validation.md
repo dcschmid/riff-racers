@@ -1,0 +1,74 @@
+# Validation: `./tools/validate`
+
+One command, three speeds. Nothing is skipped in the default run except the length of the AI field race (see "Track depth").
+
+| Command | Use | Wall time (24-core dev machine) |
+|---|---|---|
+| `./tools/validate --quick` | everyday loop while editing | 39 s |
+| `./tools/validate` | before a commit that touches gameplay, content or tools; what a release runs | 379 s (cold GLB cache) |
+| `./tools/validate --deep` | after changing AI, physics, tyres, pit or race rules | not measured end to end; each track needs about 3.6 times the CPU time of the default |
+
+Options: `--jobs N` (parallel workers; default `RIFF_VALIDATE_JOBS` or a third of the cores, at most 8; `1` runs everything one after another),
+`--no-cache` (inspect every GLB again). `RIFF_QA_LUA='luajit -joff'` still selects the other Lua interpreter.
+
+## What runs
+
+1. **Content stage** (`tools/validation/validate.py`): track JSON and registry, licences and source hashes, audio manifest, Defold capacity gate,
+   every processed GLB (`art_quality.inspect`), build freshness.
+2. **Lua suite** (`tools/validation/lua_suite.py`, lists in `lua_modules.py`): one Lua state per test module, several modules at a time. The
+   modules are independent (each passes on its own); the old gate concatenated them into two long chunks and ran them one after another.
+3. **Python tests** (`tools/validation/run_unittests.py`): one process per `tests/test_*.py`, four at a time, alongside the stages above.
+
+## What is faster and why nothing is lost
+
+* **Parallel.** Lua modules, track checks, GLB inspection and Python test files run in process pools. The longest modules start first.
+* **GLB cache.** An inspection result is stored under `build/validate-cache/assets/`, keyed by the sha256 of the GLB (and of the clips it is
+  checked against), the check parameters and the sha256 of the checker code itself. An unchanged asset is only inspected again after the checker
+  changed. Only passes are cached: a failing asset is re-checked on every run.
+* **`tests/tracks.lua` is sharded.** It alone was 2903 s of simulation (five tracks, a 12-kart AI race and about a dozen bot laps each).
+  `RIFF_TRACKS_ONLY=<track id>` runs one track; `lua_modules.TRACK_SHARDS` lists the shards plus `cups` (the championship configuration
+  checks). The shards' assertion counts add up to exactly the old total. `tests/test_validate_suite.py` fails when a registered track has no shard.
+* **Guards.** `tests/test_validate_suite.py` pins the module lists, the quick set and the shards.
+
+## Track depth
+
+The AI field race (all 12 karts, Legendary grid) was 79 % of a track's time (527 of 668 s on `cathedral_of_ash`). The default run lets the field
+drive **one lap**: the whole grid still leaves, uses the road and gates, finishes and needs few recoveries. `--deep` runs the production length
+(three laps on most tracks), as the gate did before. The bot laps (pace bands, route laps, recovery) are unchanged in both modes.
+
+Cost grows with the number of tracks: a track is about 184 s of CPU in the default run (about 668 s with `--deep`). With many more tracks the
+next levers are listed in "Scaling".
+
+## `--quick` is not a release gate
+
+It skips what takes 30 s or more per module (`lua_modules.SLOW`: the track simulations and a few soak tests), the GLB pass and the two long Python
+test files (`QUICK_SKIP` in `run_unittests.py`). It says so in its last lines and ends with `VALIDATION PASS (QUICK, not a release gate)`.
+
+## Releases validate once per tree
+
+`tools/release/build.py` always runs the full gate (never `--quick`) and records `build/validation-stamp.json` after a pass. The key is the
+sha256 over the path and content of every tracked or untracked, not ignored file of the tree. A second invocation for another platform of the same
+tree (Linux, then Windows) reuses the stamp and copies the log of the passing run into its `reports/validation.log` with a
+`VALIDATION REUSED` header. Any changed file changes the key. `--revalidate` forces a new run.
+
+## Scaling
+
+* Raise `--jobs` on a bigger machine (the default stops at 8).
+* Per track the remaining cost is the bot laps (about 13 s per lap): the clean, expert and novice runs and one run per route. A stricter smoke
+  tier could drop the novice/expert band checks for tracks that did not change.
+* A per-shard result cache keyed by the hash of `game/` and the track's data would make adding a track cost one shard; any change to shared game
+  code correctly invalidates every shard.
+
+## Measured
+
+2026-11-12, 24-core Radeon 890M dev machine, 8 workers, cold GLB cache:
+
+| Run | Result | Wall time |
+|---|---|---|
+| `./tools/validate` | `VALIDATION PASS`; 112 Lua jobs (2547 s of CPU time), 1380 GLBs inspected (31 s), 394 Python tests (99 s) | 379 s |
+| `./tools/validate --quick` | `VALIDATION PASS (QUICK ...)`; 90 Lua jobs (30 s), 343 Python tests (39 s) | 39 s |
+
+The old serial gate was not re-timed end to end. Its 106 Lua modules sum to 4612 s when run in isolation (2903 s of that `tests/tracks.lua`),
+and the Python tests alone took 249 s. The PASS lines of the serial and of the parallel full run were compared: the same lines appear except
+`TRACKS PASS` (one line of 2163 assertions before, six shard lines of 425+427+432+434+434+11 = 2163 now) and the lines Python tests print from
+the Lua subprocesses they start, which the new runner shows only when a test fails. 380 Python tests plus the 14 new ones are 394, all OK.

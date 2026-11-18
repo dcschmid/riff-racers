@@ -1,0 +1,87 @@
+{
+ "result": {
+  "tag": "smoke",
+  "size": "1280x720",
+  "case": "pad-rain",
+  "sel_sequence": {
+   "start": "wet",
+   "dpad_right": "dry",
+   "dpad_left": "wet",
+   "stick_right": "dry",
+   "stick_left": "wet",
+   "waiting": true
+  },
+  "go_line": [
+   {
+    "compound": "wet",
+    "grid": "wet",
+    "pick": "wet"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "P01",
+   "description": "D-pad right changes the selection by one step",
+   "status": "PASS",
+   "detail": {
+    "first": "wet",
+    "after": "dry"
+   }
+  },
+  {
+   "id": "P02",
+   "description": "D-pad left steps back",
+   "status": "PASS",
+   "detail": {
+    "first": "wet",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "P03",
+   "description": "the left stick pushed to the right changes it by one step",
+   "status": "PASS",
+   "detail": {
+    "before": "wet",
+    "after": "dry"
+   }
+  },
+  {
+   "id": "P04",
+   "description": "the left stick pushed to the left steps back",
+   "status": "PASS",
+   "detail": {
+    "before": "dry",
+    "after": "wet"
+   }
+  },
+  {
+   "id": "P05",
+   "description": "A on the pad ends the wait: the countdown begins",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "P06",
+   "description": "the kart starts on the last selection",
+   "status": "PASS",
+   "detail": {
+    "go": [
+     {
+      "compound": "wet",
+      "grid": "wet",
+      "pick": "wet"
+     }
+    ],
+    "last": "wet"
+   }
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -147,8 +147,42 @@ check(tall.t>720 and tall.b<0,"4:3 pins to the taller window")
 local e=layout.edges(frame.compute(1280,720))
 check(e.l==52 and e.r==1228 and e.t==682 and e.b==38,"reference edges")
 check(layout.exclusive_pair("BC","C") and layout.exclusive_pair("C","BC") and not layout.exclusive_pair("TL","TR"),"only the declared clusters may share space")
+-- UI sprint 2, package 09: the mini-map moved from the left to the right safe edge (the line audit, hud/line_audit.lua, found the left place under the centre line of the next 70 m in 8 % of
+-- the sampled frames and the right place in about half of that); it gives way to the tyre choice (GR) on the grid and to nothing else.
+check(layout.exclusive_pair("MM","GR") and layout.exclusive_pair("GR","MM") and not layout.exclusive_pair("MM","TR") and not layout.exclusive_pair("MM","BR") and not layout.exclusive_pair("MM","TL"),"the map gives way to the tyre choice only")
+for _,scale in ipairs({.9,1,1.2}) do
+    local rm=layout.rects(frame.compute(1280,720),scale)
+    check(near(rm.MM[3],1228,1e-6) and near(rm.MM[1],1228-146*scale,1e-6),"the map hangs from the right safe edge at HUD scale "..scale)
+    check(rm.MM[2]>rm.BR[4] and rm.MM[4]<rm.TR[2],"the map stands between the time block and the speed numerals at HUD scale "..scale)
+end
+-- The map on the grid (UI sprint 2, package 09 follow-up): it stands above the tyre panel (GR, widest state) and under the time block (TR), or is hidden where there is no room (HUD SCALE 110 and 120 %).
+for _,s in ipairs(sizes) do
+    local f=frame.compute(s[1],s[2])
+    for _,scale in ipairs({.9,1,1.1,1.2}) do
+        local dy=layout.map_grid_dy(f,scale)
+        local r=layout.rects(f,scale)
+        if dy then
+            check(dy>=0 and r.MM[2]+dy>=r.GR[4]+layout.MAP_GAP-1e-6,string.format("the dodged map clears the tyre panel at %dx%d, HUD scale %.1f",s[1],s[2],scale))
+            check(r.MM[4]+dy+layout.MAP_GAP<=r.TR[2]+1e-6,string.format("the dodged map stays under the time block at %dx%d, HUD scale %.1f",s[1],s[2],scale))
+        end
+        if scale<=1 then check(dy~=nil,string.format("the map is shown on the grid at %dx%d, HUD scale %.1f",s[1],s[2],scale)) end
+    end
+end
+check(layout.map_grid_dy(frame.compute(1280,720),1.2)==nil and layout.map_grid_dy(frame.compute(1280,720),1.1)==nil,"no room for the map above the tyre panel at HUD scale 110 and 120 % (1280x720): hidden until GO")
+-- The time block's backing grows to the left with the label column once the minutes have two digits.
+do
+    local v={weather={show=false,road=""},times={time={whole="9:59"}}}
+    local x4,_,w4=layout.scrim("TR",0,v)
+    v.times.time.whole="10:00"
+    local x5,_,w5=layout.scrim("TR",0,v)
+    check(near(w5-w4,layout.scrim_box.TR[1]-(layout.TIMES.reach+4),1e-6) and w5>w4 and x5<x4,"the time block's backing is wider by the slide of the label column")
+end
 local sx,sy,sw,sh=layout.scrim("TL")
-check(sw==248 and sh==204 and sx==110 and sy==-88,"scrim covers the padded cluster")
+-- Package 03: the top-left content box grew from 176 to 186 units for the two 22 unit rival rows (pitch 22), so the pinned backing is 10 units taller.
+check(sw==248 and sh==214 and sx==110 and sy==-93,"scrim covers the padded cluster")
+-- The value tier (22 units) of the HUD: the rival rows sit inside the cluster extent and the scrim content box, one 22 unit row apart.
+check(layout.TEXT.value==22 and layout.TEXT.label==18 and layout.scale("value")==1 and math.abs(layout.scale("label")-18/22)<1e-9,"HUD text tiers")
+check(layout.extent.TL[2]<=-186-4 and layout.scrim_box.TL[2]==-186,"the second rival row (centre -175, 22 units high) is inside the TL extent and backing")
 for name,box in pairs(layout.scrim_box) do
     local ext=layout.extent[name]
     check(box[1]>=ext[1] and box[2]>=ext[2] and box[3]<=ext[3] and box[4]<=ext[4],name.." scrim content box fits its extent")

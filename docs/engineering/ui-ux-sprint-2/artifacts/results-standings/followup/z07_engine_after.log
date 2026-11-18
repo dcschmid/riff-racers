@@ -1,0 +1,10 @@
+== after4 attempt 1 waiting for an unlocked display 05:58:11
+== after4 run 05:58:22
+FINISH_MASH 8 Esc presses in 1.20 s from the first RACE_FINISH line
+FINISH_MASH states after RACE_FINISH = ['RACE_FINISH', 'REWIND_OFFER', 'RESULTS']
+FINISH_MASH SHELL_RESULTS_FINAL lines = ['SHELL_RESULTS_FINAL fans=741 rows=12']
+FINISH_MASH persisted SHELL_PROFILE fans=741 difficulty=warm_up version=5
+FINISH_MASH persisted SHELL_CAMPAIGN_PROFILE iron_chorus=unlocked:11:- razorline_riot=locked:-:- cathedral_of_ash=locked:-:- machine_reign=locked:-:- frostfire_run=locked:-:- world:metal=open
+FINISH_MASH VERDICT PASS: the race was committed (741 Fans) and nothing left the finish
+VALID run (0 locked samples)
+R01C DONE 06:02:37

@@ -1,0 +1,19 @@
+{
+ "tag": "final2",
+ "size": "1280x720",
+ "case": "finale-glint-calm",
+ "checks": [
+  {
+   "id": "G-02",
+   "description": "REDUCED MOTION / REDUCED STAGE FLASHES: no glint",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "G-04",
+   "description": "no script error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

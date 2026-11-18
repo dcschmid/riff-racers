@@ -45,17 +45,27 @@ def main():
         event(3,17,-1,'menu_up');right();button(304,'pad_confirm');run.wait('SHELL_SETTINGS controls tab=2')
         button(304,'pad_confirm');shot('binding-capture');button(304,'pad_confirm');shot('binding-conflict')
         assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift'][0]=='pad_drift'
-        button(305,'pad_back');button(304,'pad_confirm');button(307,'pad_west')
-        assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift']==['pad_west'];shot('binding-remapped')
+        # pad_west (X) is PIT's default button, so assigning it to DRIFT opens the explicit swap dialog (NO is focused): Right moves to YES, A confirms.
+        button(305,'pad_back');button(304,'pad_confirm');button(307,'pad_west');time.sleep(.6);shot('binding-swap')
+        right();button(304,'pad_confirm')
+        deadline=time.monotonic()+8
+        while prefs(run)['preferences']['controls']['bindings']['gamepad']['drift']!=['pad_west'] and time.monotonic()<deadline:time.sleep(.2)
+        gamepad_bindings=prefs(run)['preferences']['controls']['bindings']['gamepad']
+        assert gamepad_bindings['drift']==['pad_west'] and gamepad_bindings['pit']==['pad_drift'],'swap result (DRIFT takes X, PIT takes the old DRIFT button): %s'%gamepad_bindings;shot('binding-remapped')
         # Disconnect while capturing clears the modal and input repeat state.
         button(304,'pad_confirm');pad.close();run.wait('SHELL_DISCONNECTED SETTINGS');shot('disconnected')
         snapshot=run.log.stat().st_size;time.sleep(.8)
         assert 'SHELL_FOCUS SETTINGS' not in run.log.read_text()[snapshot:],'Disconnected menu input repeated'
         pad=Gamepad();time.sleep(.8);shot('reconnected')
         # The reset-bindings row is reachable using only D-pad and A.
-        for _ in range(3):down()
+        # The Gamepad tab lists every binding row and then RESET BINDINGS; focus is back on the first row, so rows-1 Downs reach the reset row.
+        rows=int(re.findall(r'SHELL_SETTINGS controls tab=2 rows=(\d+)',run.log.read_text())[-1])
+        for _ in range(rows-1):down()
         button(304,'pad_confirm');left();button(304,'pad_confirm')
-        assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift'][0]=='pad_drift'
+        # The reset is saved asynchronously (view.send('save_settings')): poll the profile instead of reading it at once.
+        deadline=time.monotonic()+8
+        while prefs(run)['preferences']['controls']['bindings']['gamepad']['drift'][0]!='pad_drift' and time.monotonic()<deadline:time.sleep(.2)
+        assert prefs(run)['preferences']['controls']['bindings']['gamepad']['drift'][0]=='pad_drift','reset bindings did not restore the defaults: %s'%prefs(run)['preferences']['controls']['bindings']['gamepad']
         press(run,'Up');shot('keyboard-footer')
         # Mouse category, slider arrows and modal must share the same focus model.
         click(160,205);run.wait('SHELL_SETTINGS audio');click(575,256)

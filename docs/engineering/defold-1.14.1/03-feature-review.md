@@ -64,11 +64,11 @@ Aufbau: dieselben zwei Fonts (Lato-Bold 22, Lato-BlackItalic 56, identische Zeic
 | mittlerer Kantengradient, 1280×800 / 1280×720 | 77,05 / 76,69 | **99,96 / 99,90** (≈ +30 %, schärfer) |
 | Layout/Zeilenlänge | Referenz | gleich (Sichtprüfung, 4×-Zoom `fonts_zoom_1280x800.png`) |
 | Glyphen (`● ○ × — •`, Umlaute-Satz des Spiels) | vollständig | vollständig |
-| Build-Größe der Glyph-Banks | 447 KB (168 794 + 278 083) | **114 KB** (37 600 + 76 617) |
+| Build-Größe der Glyph-Banks | **114 KB** (37 600 + 76 617; das sind die Banks der ausgelieferten SDF-Schriften, im Spielbuild `build/default/_generated_Lato-*.glyph_bankc` nachprüfbar) | 447 KB (168 794 + 278 083) mit Outline-Daten wie im Spiel; 198 KB (102 092 + 95 876) ohne Effekt-Daten *(Korrektur 2026-11-16, Paket 18: die Spalten waren vertauscht; Vector ist größer, nicht kleiner)* |
 | OpenGL-Rettungspfad (radeonsi) | — | **funktioniert**, 0 Fehler, identische Werte |
 | Prozess-RSS der Probe (beide Fonts zusammen geladen) | 121 MB (nicht trennbar) | |
 
-Ergebnis: Qualität bei kleinen HUD-Größen klar besser, Build-Daten kleiner. **Aber:** (1) Vector braucht `RGBA16F` + `R32UI`-Texturen
+Ergebnis: Qualität bei kleinen HUD-Größen klar besser, Build-Daten **größer** (Korrektur 2026-11-16: ursprünglich als kleiner berichtet, weil die Banks vertauscht zugeordnet waren). **Aber:** (1) Vector braucht `RGBA16F` + `R32UI`-Texturen
 und hat *keinen* automatischen SDF-Rückfall — auf Hardware ohne diese Formate fiele der Text aus; (2) die Größe kommt aus der Knoten-Eigenschaft
 „Font Size" der `.gui`-Szene (nicht aus der `.font`-Größe) – jede HUD-Szene müsste angepasst werden; (3) das HUD nutzt SDF-Outline-/Schatten-Stile,
 deren Aussehen unter Vector (Bitmap-Effekte) separat zu prüfen wäre; (4) *Dynamic* braucht eine Änderung am App-Manifest. Es gibt keinen belegten

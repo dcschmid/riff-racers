@@ -1,0 +1,71 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 33% Working
+ 33% Reading classes
+2026-11-13 06:51:10 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Reading tasks
+ 85% Building engine
+ 93% Building engine
+2026-11-13 06:51:13 INFO    Engine build took 1,444000 s 
+ 95% Building engine
+ 95% Building
+2026-11-13 06:51:17 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-13 06:51:17 INFO    Build tasks 
+2026-11-13 06:51:17 INFO    Build tasks took 0,552000 s 
+100% Building
+Traceback (most recent call last):
+  File "<repo>/tools/validation/coop_shots_probe.py", line 148, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "<repo>/tools/validation/coop_shots_probe.py", line 146, in main
+    for label in only:CASES[label](size,out)
+                      ~~~~~~~~~~~~^^^^^^^^^^
+  File "<repo>/tools/validation/coop_shots_probe.py", line 76, in lobby
+    button(run,pad);run.wait('p2=joined:CONTROLLER 1');shot('p2-joined')
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tools/validation/menu_probe.py", line 88, in wait
+    if time.monotonic()>deadline:raise RuntimeError('Timeout '+marker+' in '+str(self.log)+'\n'+text[-1800:])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Timeout p2=joined:CONTROLLER 1 in <repo>/build/evidence/shell/coop-lobby-1280x800.log
+ELEASE COOP_LOBBY hash: [start]
+DEBUG:SCRIPT: SHELL_INPUT COOP_LOBBY hash: [back]
+DEBUG:SCRIPT: SHELL_FOCUS COOP_LOBBY 1
+DEBUG:SCRIPT: SHELL_LOBBY p1=joined:KEYBOARD p2=empty:- level=waiting
+DEBUG:SCRIPT: SHELL_VIEW COOP_LOBBY world
+DEBUG:SCRIPT: SHELL_NODES COOP_LOBBY 166
+DEBUG:SCRIPT: SHELL_RELEASE COOP_LOBBY hash: [back]
+DEBUG:SCRIPT: SHELL_INPUT COOP_LOBBY hash: [back]
+DEBUG:SCRIPT: SHELL_FOCUS COOP_LOBBY 1
+DEBUG:SCRIPT: SHELL_LOBBY p1=empty:- p2=empty:- level=waiting
+DEBUG:SCRIPT: SHELL_VIEW COOP_LOBBY world
+DEBUG:SCRIPT: SHELL_NODES COOP_LOBBY 175
+DEBUG:SCRIPT: SHELL_RELEASE COOP_LOBBY hash: [back]
+DEBUG:SCRIPT: SHELL_INPUT COOP_LOBBY hash: [start]
+DEBUG:SCRIPT: SHELL_FOCUS COOP_LOBBY 1
+DEBUG:SCRIPT: SHELL_LOBBY p1=joined:KEYBOARD p2=empty:- level=waiting
+DEBUG:SCRIPT: SHELL_VIEW COOP_LOBBY world
+DEBUG:SCRIPT: SHELL_NODES COOP_LOBBY 166
+DEBUG:SCRIPT: SHELL_RELEASE COOP_LOBBY hash: [start]
+DEBUG:SCRIPT: SHELL_INPUT COOP_LOBBY hash: [start]
+DEBUG:SCRIPT: SHELL_FOCUS COOP_LOBBY 1
+DEBUG:SCRIPT: SHELL_LOBBY p1=ready:KEYBOARD p2=empty:- level=waiting
+DEBUG:SCRIPT: SHELL_VIEW COOP_LOBBY world
+DEBUG:SCRIPT: SHELL_NODES COOP_LOBBY 169
+DEBUG:SCRIPT: SHELL_RELEASE COOP_LOBBY hash: [start]
+INFO:INPUT: Gamepad 1 'Microsoft X-Box 360 pad' guid=030000005e0400008e02000004010000
+DEBUG:SCRIPT: SHELL_FOCUS COOP_LOBBY 1
+DEBUG:SCRIPT: SHELL_LOBBY p1=ready:KEYBOARD p2=empty:- level=waiting
+DEBUG:SCRIPT: SHELL_VIEW COOP_LOBBY world
+DEBUG:SCRIPT: SHELL_NODES COOP_LOBBY 179
+DEBUG:SCRIPT: SHELL_INPUT COOP_LOBBY hash: [pad_confirm]
+DEBUG:SCRIPT: SHELL_FOCUS COOP_LOBBY 1
+DEBUG:SCRIPT: SHELL_LOBBY p1=ready:KEYBOARD p2=joined:CONTROLLER 2 level=ready_up
+DEBUG:SCRIPT: SHELL_VIEW COOP_LOBBY world
+DEBUG:SCRIPT: SHELL_NODES COOP_LOBBY 180
+DEBUG:SCRIPT: SHELL_RELEASE COOP_LOBBY hash: [pad_confirm]
+
+DEFOLD FAILED: Command '['xvfb-run', '-a', '-s', '-screen 0 1280x800x24', 'python3', 'tools/validation/coop_shots_probe.py', '<repo>/build/engines/debug/combined/x86_64-linux/dmengine', '1280x800']' returned non-zero exit status 1.

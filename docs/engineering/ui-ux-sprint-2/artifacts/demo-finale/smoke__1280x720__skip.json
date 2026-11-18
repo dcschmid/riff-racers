@@ -1,0 +1,56 @@
+{
+ "tag": "smoke",
+ "size": "1280x720",
+ "case": "skip",
+ "checks": [
+  {
+   "id": "S01",
+   "description": "Esc (skip) and Enter (continue): two presses reach the hub",
+   "status": "PASS",
+   "detail": {
+    "states": [
+     "CHAMPIONSHIP_CEREMONY",
+     "CHAMPIONSHIP_SETUP"
+    ],
+    "inputs": [
+     [
+      "key",
+      "Escape"
+     ],
+     [
+      "key",
+      "Return"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S02",
+   "description": "the recap was never opened on the way",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "id": "S03",
+   "description": "the show was skipped once",
+   "status": "PASS",
+   "detail": 1
+  },
+  {
+   "id": "S04",
+   "description": "no script or resource error",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ]
+ ]
+}

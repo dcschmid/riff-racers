@@ -14,7 +14,12 @@ local credits={pad_remix="section_prev",pad_drift="section_next",wheel_up="wheel
 local credits_ids={};for key,value in pairs(credits) do credits_ids[hash(key)]=value end
 local function source(action) return action.gamepad~=nil and "gamepad:"..action.gamepad or "keyboard" end
 local function key(id,action) return source(action)..":"..tostring(id) end
-function M.new() return {held={},down={},blocked={},presses={},device="keyboard",source="keyboard"} end
+-- What an action means in a menu (names given as the string they have in game/main/controls.input_binding; ids are hashes in the engine).
+-- role: "confirm" | "back" for a button action, nil for anything else. direction: "up"|"down"|"left"|"right" for a direction action.
+function M.role(action) local id=hash(action);return name_ids[id]=="confirm" and "confirm" or name_ids[id]=="back" and "back" or nil end
+function M.direction(action) return direction_ids[hash(action)] end
+-- seq orders the held directions by when they were pressed: the newest one owns the repeat.
+function M.new() return {held={},down={},blocked={},presses={},device="keyboard",source="keyboard",seq=0} end
 function M.clear(self,reset)
     self.held={};self.blocked={}
     if reset then self.down={};self.presses={} else for id in pairs(self.down) do self.blocked[id]=true end end
@@ -61,25 +66,43 @@ function M.event(self,id,action)
               if self.blocked[k] then return end
               if active and not held then
                   self.source=source(action);self.device=action.gamepad~=nil and "gamepad" or "keyboard"
-                  self.held[k]={direction=direction,time=0,next=.32,source=self.source};return direction
+                  self.seq=self.seq+1
+                  self.held[k]={direction=direction,time=0,next=.32,source=self.source,seq=self.seq};return direction
               end
-              if not active then self.held[k]=nil end
+              if not active and held then
+                  local was_owner=M.owner(self)==held
+                  self.held[k]=nil
+                  -- The repeat goes back to the direction still held (keyboard rollover, diagonal stick), after a fresh initial delay:
+                  -- releasing one key must not fire the other at once.
+                  local owner=was_owner and M.owner(self)
+                  if owner then owner.next=owner.time+.32 end
+              end
               return
     end
     if action.pressed then
           self.source=source(action);self.device=action.gamepad~=nil and "gamepad" or "keyboard"
           if name_ids[id] then return name_ids[id] end
         if (self.settings or self.groups) and id==hash("menu_tab") then return "page_next" end
+        -- tabs: a screen whose footer names Y / TAB for its optional panel (the championship finale's recap). Y is the controller's TOP FACE button (pad_recover).
+        if self.tabs and (id==hash("menu_tab") or id==hash("pad_recover")) then return "page_next" end
         if self.credits and credits_ids[id] then return credits_ids[id] end
         if self.settings and (id==hash("wheel_up") or id==hash("wheel_down")) then return id==hash("wheel_up") and "wheel_up" or "wheel_down" end
         if self.paging and paging_ids[id] then return paging_ids[id] end
         return "any"
     end
 end
-function M.update(self,dt)
+-- The held direction that repeats: the newest one on the source in use. Two directions held at once (W and S, a diagonal stick) used to
+-- repeat in turn, so focus jittered up and down; now only the newest repeats and the older one resumes when it is released.
+function M.owner(self)
+    local owner
     for _,held in pairs(self.held) do
-        held.time=held.time+dt
-          if held.source==self.source and held.time>=held.next then held.next=held.time+.1;return held.direction end
+        if held.source==self.source and (not owner or held.seq>owner.seq) then owner=held end
     end
+    return owner
+end
+function M.update(self,dt)
+    for _,held in pairs(self.held) do held.time=held.time+dt end
+    local owner=M.owner(self)
+    if owner and owner.time>=owner.next then owner.next=owner.time+.1;return owner.direction end
 end
 return M

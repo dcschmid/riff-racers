@@ -21,13 +21,13 @@ try:
     run.wait('REWIND_NATIVE session track='+track,90)
     run.wait('SHELL_STATE RACE',90)
     run.wait('SHELL_STATE REWIND_OFFER',max(900,laps*360))
-    time.sleep(.35);capture(out,'offer')
+    time.sleep(.8);capture(out,'offer')      # the offer swallows a key in its first half second (package 14)
     press(run,'Return');run.wait('REWIND_NATIVE start',30)
     time.sleep(.2);capture(out,'intro')
     run.wait('REWIND_NATIVE playing',30);run.wait('REWIND_NATIVE peak=',30);time.sleep(.1);capture(out,'play')
     # Finish playback naturally; verifies ordinary completion, not only Skip.
     run.wait('SHELL_STATE REWIND_SAVE',100);run.wait('REWIND_NATIVE isolation=PASS',30)
-    time.sleep(.35);capture(out,'save')
+    time.sleep(.8);capture(out,'save')
     # Discard is default; select the explicit Save action.
     press(run,'Down');press(run,'Return');run.wait('SHELL_STATE RESULTS',30)
     run.wait('SHELL_SCENE presentation',60);time.sleep(1);capture(out,'podium')

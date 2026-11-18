@@ -1,0 +1,1074 @@
+{
+ "tag": "after",
+ "size": "1920x1080",
+ "case": "browse",
+ "hub_commands": [
+  "champ_driver_select",
+  "champ_difficulty_cycle",
+  "champ_start",
+  "champ_back"
+ ],
+ "entry_seconds": 0.0,
+ "entry_facts": {
+  "id": "mika_blaze",
+  "name": "MIKA BLAZE",
+  "number": "01",
+  "title": "The Headliner",
+  "genre": "Hard Rock / Arena Rock",
+  "kart": "Hard Rock Kart",
+  "style": "FRONT RUNNER",
+  "prev": "mika_blaze",
+  "back": "BACK",
+  "back_w": "52"
+ },
+ "walk": [
+  {
+   "id": "mika_blaze",
+   "focus": 1,
+   "facts": {
+    "id": "mika_blaze",
+    "name": "MIKA BLAZE",
+    "number": "01",
+    "title": "The Headliner",
+    "genre": "Hard Rock / Arena Rock",
+    "kart": "Hard Rock Kart",
+    "style": "FRONT RUNNER",
+    "prev": "mika_blaze",
+    "back": "BACK",
+    "back_w": "52"
+   },
+   "stage": [
+    "mika_blaze",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 820,
+    "x1": 1217,
+    "y0": 146,
+    "y1": 375,
+    "margin_right": 63,
+    "body_len": 2.84
+   }
+  },
+  {
+   "id": "kira_pulse",
+   "focus": 2,
+   "facts": {
+    "id": "kira_pulse",
+    "name": "KIRA PULSE",
+    "number": "02",
+    "title": "The Timekeeper",
+    "genre": "Synthwave / Electro Pop",
+    "kart": "Pulse Kart",
+    "style": "PRECISION",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "kira_pulse",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 795,
+    "x1": 1238,
+    "y0": 109,
+    "y1": 317,
+    "margin_right": 42,
+    "body_len": 2.8
+   }
+  },
+  {
+   "id": "tex_rivers",
+   "focus": 3,
+   "facts": {
+    "id": "tex_rivers",
+    "name": "TEX RIVERS",
+    "number": "03",
+    "title": "The Long-Haul Fox",
+    "genre": "Country Rock / Americana",
+    "kart": "Backroad Kart",
+    "style": "DEFENDER",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "tex_rivers",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 832,
+    "x1": 1207,
+    "y0": 111,
+    "y1": 356,
+    "margin_right": 73,
+    "body_len": 2.86
+   }
+  },
+  {
+   "id": "nia_solara",
+   "focus": 4,
+   "facts": {
+    "id": "nia_solara",
+    "name": "NIA SOLARA",
+    "number": "04",
+    "title": "The Corner Artist",
+    "genre": "Indie Pop",
+    "kart": "Indie Pop Kart",
+    "style": "SMOOTH",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "nia_solara",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 819,
+    "x1": 1223,
+    "y0": 151,
+    "y1": 390,
+    "margin_right": 57,
+    "body_len": 2.86
+   }
+  },
+  {
+   "id": "rhythm_kaur",
+   "focus": 5,
+   "facts": {
+    "id": "rhythm_kaur",
+    "name": "RHYTHM KAUR",
+    "number": "05",
+    "title": "The Choreographer",
+    "genre": "Bollywood Pop / Dance Fusion",
+    "kart": "Dance Fusion Kart",
+    "style": "STRATEGIST",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "rhythm_kaur",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 802,
+    "x1": 1229,
+    "y0": 146,
+    "y1": 407,
+    "margin_right": 51,
+    "body_len": 3.08
+   }
+  },
+  {
+   "id": "zoe_volt",
+   "focus": 6,
+   "facts": {
+    "id": "zoe_volt",
+    "name": "ZOE VOLT",
+    "number": "06",
+    "title": "The Bassline",
+    "genre": "Drum & Bass / EDM",
+    "kart": "Drum & Bass Kart",
+    "style": "ATTACKER",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "zoe_volt",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 795,
+    "x1": 1220,
+    "y0": 142,
+    "y1": 402,
+    "margin_right": 60,
+    "body_len": 3.22
+   }
+  },
+  {
+   "id": "jax_monroe",
+   "focus": 7,
+   "facts": {
+    "id": "jax_monroe",
+    "name": "JAX MONROE",
+    "number": "07",
+    "title": "The Rebel",
+    "genre": "Punk Rock",
+    "kart": "Punk Rock Kart",
+    "style": "RISK TAKER",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "jax_monroe",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 793,
+    "x1": 1230,
+    "y0": 149,
+    "y1": 361,
+    "margin_right": 50,
+    "body_len": 2.88
+   }
+  },
+  {
+   "id": "luca_moretti",
+   "focus": 8,
+   "facts": {
+    "id": "luca_moretti",
+    "name": "LUCA MORETTI",
+    "number": "08",
+    "title": "The Stylist",
+    "genre": "Italo Disco / Electro Groove",
+    "kart": "Italo Disco Kart",
+    "style": "TACTICIAN",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "luca_moretti",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 784,
+    "x1": 1246,
+    "y0": 132,
+    "y1": 385,
+    "margin_right": 34,
+    "body_len": 3.31
+   }
+  },
+  {
+   "id": "leo_cruz",
+   "focus": 9,
+   "facts": {
+    "id": "leo_cruz",
+    "name": "LEO CRUZ",
+    "number": "09",
+    "title": "The Crowd Favorite",
+    "genre": "Latin Pop / Reggaeton Fusion",
+    "kart": "Latin Pop Kart",
+    "style": "ALL ROUNDER",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "leo_cruz",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 791,
+    "x1": 1238,
+    "y0": 149,
+    "y1": 380,
+    "margin_right": 42,
+    "body_len": 3.23
+   }
+  },
+  {
+   "id": "sage_chen",
+   "focus": 10,
+   "facts": {
+    "id": "sage_chen",
+    "name": "SAGE CHEN",
+    "number": "10",
+    "title": "The Quiet Line",
+    "genre": "Lo-fi / Chillwave / Ambient Electronica",
+    "kart": "Lo-fi Kart",
+    "style": "ANALYST",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "sage_chen",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 778,
+    "x1": 1219,
+    "y0": 140,
+    "y1": 377,
+    "margin_right": 61,
+    "body_len": 3.13
+   }
+  },
+  {
+   "id": "valen_koa",
+   "focus": 11,
+   "facts": {
+    "id": "valen_koa",
+    "name": "VALEN KOA",
+    "number": "11",
+    "title": "The Heartbeat",
+    "genre": "Percussion / World Fusion",
+    "kart": "Percussion Kart",
+    "style": "COMEBACK",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "valen_koa",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 799,
+    "x1": 1226,
+    "y0": 142,
+    "y1": 401,
+    "margin_right": 54,
+    "body_len": 3.48
+   }
+  },
+  {
+   "id": "imani_reed",
+   "focus": 12,
+   "facts": {
+    "id": "imani_reed",
+    "name": "IMANI REED",
+    "number": "12",
+    "title": "The Groove Strategist",
+    "genre": "Neo Soul / R&B / Funk Fusion",
+    "kart": "Neo Soul Kart",
+    "style": "CLOSER",
+    "prev": "mika_blaze",
+    "back": "BACK  /  KEEP MIKA BLAZE",
+    "back_w": "240"
+   },
+   "stage": [
+    "imani_reed",
+    "true",
+    "true"
+   ],
+   "kart_frame": {
+    "x0": 810,
+    "x1": 1220,
+    "y0": 128,
+    "y1": 344,
+    "margin_right": 60,
+    "body_len": 3.2
+   }
+  }
+ ],
+ "driver_select_actions": [
+  "champ_driver:mika_blaze",
+  "champ_driver:kira_pulse",
+  "champ_driver:tex_rivers",
+  "champ_driver:nia_solara",
+  "champ_driver:rhythm_kaur",
+  "champ_driver:zoe_volt",
+  "champ_driver:jax_monroe",
+  "champ_driver:luca_moretti",
+  "champ_driver:leo_cruz",
+  "champ_driver:sage_chen",
+  "champ_driver:valen_koa",
+  "champ_driver:imani_reed",
+  "champ_driver_pick",
+  "champ_driver_cancel"
+ ],
+ "back_labels": [
+  [
+   "BACK",
+   "52"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ],
+  [
+   "BACK  /  KEEP MIKA BLAZE",
+   "240"
+  ]
+ ],
+ "fast_hold": {
+  "driver_changes": 12,
+  "switches": 12,
+  "cpu_ms_max": 0.59,
+  "cpu_ms_median": 0.41000000000000003,
+  "actors_max": 2,
+  "karts_live_max": 1,
+  "cam_jump_px_max": 1.9,
+  "cam_jump_px": [
+   1.7,
+   0.3,
+   1.9,
+   0.3,
+   1.6,
+   0.3,
+   1.7,
+   0.2,
+   1.6,
+   0.3,
+   1.7,
+   0.2
+  ],
+  "cam_full_px": [
+   33.9,
+   4.9,
+   38.0,
+   6.4,
+   31.2,
+   5.7,
+   33.6,
+   4.6,
+   32.0,
+   6.0,
+   33.5,
+   4.5
+  ],
+  "cam_first_frame_share_max": 0.05263157894736842
+ },
+ "cycles": [
+  {
+   "cycle": 0,
+   "after_back_stage": "mika_blaze",
+   "expected_prev": "mika_blaze",
+   "reentry_focus": 1,
+   "reentry_card": 1,
+   "reentry_seconds": 0.0,
+   "karts_live": 1
+  },
+  {
+   "cycle": 1,
+   "after_back_stage": "mika_blaze",
+   "expected_prev": "mika_blaze",
+   "reentry_focus": 1,
+   "reentry_card": 1,
+   "reentry_seconds": 0.0,
+   "karts_live": 1
+  },
+  {
+   "cycle": 2,
+   "after_back_stage": "mika_blaze",
+   "expected_prev": "mika_blaze",
+   "reentry_focus": 1,
+   "reentry_card": 1,
+   "reentry_seconds": 0.0,
+   "karts_live": 1
+  },
+  {
+   "cycle": 3,
+   "after_back_stage": "mika_blaze",
+   "expected_prev": "mika_blaze",
+   "reentry_focus": 1,
+   "reentry_card": 1,
+   "reentry_seconds": 0.0,
+   "karts_live": 1
+  }
+ ],
+ "race_context": "mode=solo championship=true driver=kira_pulse difficulty=headliner",
+ "checks": [
+  {
+   "id": "B01",
+   "description": "card 1 shows mika_blaze with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "MIKA BLAZE",
+     "number": 1,
+     "kart": "Hard Rock Kart"
+    },
+    "shown": {
+     "name": "MIKA BLAZE",
+     "number": "01",
+     "kart": "Hard Rock Kart",
+     "title": "The Headliner",
+     "genre": "Hard Rock / Arena Rock",
+     "style": "FRONT RUNNER"
+    }
+   }
+  },
+  {
+   "id": "B02",
+   "description": "card 2 shows kira_pulse with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "KIRA PULSE",
+     "number": 2,
+     "kart": "Pulse Kart"
+    },
+    "shown": {
+     "name": "KIRA PULSE",
+     "number": "02",
+     "kart": "Pulse Kart",
+     "title": "The Timekeeper",
+     "genre": "Synthwave / Electro Pop",
+     "style": "PRECISION"
+    }
+   }
+  },
+  {
+   "id": "B03",
+   "description": "card 3 shows tex_rivers with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "TEX RIVERS",
+     "number": 3,
+     "kart": "Backroad Kart"
+    },
+    "shown": {
+     "name": "TEX RIVERS",
+     "number": "03",
+     "kart": "Backroad Kart",
+     "title": "The Long-Haul Fox",
+     "genre": "Country Rock / Americana",
+     "style": "DEFENDER"
+    }
+   }
+  },
+  {
+   "id": "B04",
+   "description": "card 4 shows nia_solara with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "NIA SOLARA",
+     "number": 4,
+     "kart": "Indie Pop Kart"
+    },
+    "shown": {
+     "name": "NIA SOLARA",
+     "number": "04",
+     "kart": "Indie Pop Kart",
+     "title": "The Corner Artist",
+     "genre": "Indie Pop",
+     "style": "SMOOTH"
+    }
+   }
+  },
+  {
+   "id": "B05",
+   "description": "card 5 shows rhythm_kaur with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "RHYTHM KAUR",
+     "number": 5,
+     "kart": "Dance Fusion Kart"
+    },
+    "shown": {
+     "name": "RHYTHM KAUR",
+     "number": "05",
+     "kart": "Dance Fusion Kart",
+     "title": "The Choreographer",
+     "genre": "Bollywood Pop / Dance Fusion",
+     "style": "STRATEGIST"
+    }
+   }
+  },
+  {
+   "id": "B06",
+   "description": "card 6 shows zoe_volt with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "ZOE VOLT",
+     "number": 6,
+     "kart": "Drum & Bass Kart"
+    },
+    "shown": {
+     "name": "ZOE VOLT",
+     "number": "06",
+     "kart": "Drum & Bass Kart",
+     "title": "The Bassline",
+     "genre": "Drum & Bass / EDM",
+     "style": "ATTACKER"
+    }
+   }
+  },
+  {
+   "id": "B07",
+   "description": "card 7 shows jax_monroe with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "JAX MONROE",
+     "number": 7,
+     "kart": "Punk Rock Kart"
+    },
+    "shown": {
+     "name": "JAX MONROE",
+     "number": "07",
+     "kart": "Punk Rock Kart",
+     "title": "The Rebel",
+     "genre": "Punk Rock",
+     "style": "RISK TAKER"
+    }
+   }
+  },
+  {
+   "id": "B08",
+   "description": "card 8 shows luca_moretti with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "LUCA MORETTI",
+     "number": 8,
+     "kart": "Italo Disco Kart"
+    },
+    "shown": {
+     "name": "LUCA MORETTI",
+     "number": "08",
+     "kart": "Italo Disco Kart",
+     "title": "The Stylist",
+     "genre": "Italo Disco / Electro Groove",
+     "style": "TACTICIAN"
+    }
+   }
+  },
+  {
+   "id": "B09",
+   "description": "card 9 shows leo_cruz with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "LEO CRUZ",
+     "number": 9,
+     "kart": "Latin Pop Kart"
+    },
+    "shown": {
+     "name": "LEO CRUZ",
+     "number": "09",
+     "kart": "Latin Pop Kart",
+     "title": "The Crowd Favorite",
+     "genre": "Latin Pop / Reggaeton Fusion",
+     "style": "ALL ROUNDER"
+    }
+   }
+  },
+  {
+   "id": "B10",
+   "description": "card 10 shows sage_chen with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "SAGE CHEN",
+     "number": 10,
+     "kart": "Lo-fi Kart"
+    },
+    "shown": {
+     "name": "SAGE CHEN",
+     "number": "10",
+     "kart": "Lo-fi Kart",
+     "title": "The Quiet Line",
+     "genre": "Lo-fi / Chillwave / Ambient Electronica",
+     "style": "ANALYST"
+    }
+   }
+  },
+  {
+   "id": "B11",
+   "description": "card 11 shows valen_koa with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "VALEN KOA",
+     "number": 11,
+     "kart": "Percussion Kart"
+    },
+    "shown": {
+     "name": "VALEN KOA",
+     "number": "11",
+     "kart": "Percussion Kart",
+     "title": "The Heartbeat",
+     "genre": "Percussion / World Fusion",
+     "style": "COMEBACK"
+    }
+   }
+  },
+  {
+   "id": "B12",
+   "description": "card 12 shows imani_reed with the right name, number and own kart",
+   "status": "PASS",
+   "detail": {
+    "want": {
+     "name": "IMANI REED",
+     "number": 12,
+     "kart": "Neo Soul Kart"
+    },
+    "shown": {
+     "name": "IMANI REED",
+     "number": "12",
+     "kart": "Neo Soul Kart",
+     "title": "The Groove Strategist",
+     "genre": "Neo Soul / R&B / Funk Fusion",
+     "style": "CLOSER"
+    }
+   }
+  },
+  {
+   "id": "B13",
+   "description": "every driver's own rig and own kart are on the stage",
+   "status": "PASS",
+   "detail": [
+    [
+     "mika_blaze",
+     "true",
+     "true"
+    ],
+    [
+     "kira_pulse",
+     "true",
+     "true"
+    ],
+    [
+     "tex_rivers",
+     "true",
+     "true"
+    ],
+    [
+     "nia_solara",
+     "true",
+     "true"
+    ],
+    [
+     "rhythm_kaur",
+     "true",
+     "true"
+    ],
+    [
+     "zoe_volt",
+     "true",
+     "true"
+    ],
+    [
+     "jax_monroe",
+     "true",
+     "true"
+    ],
+    [
+     "luca_moretti",
+     "true",
+     "true"
+    ],
+    [
+     "leo_cruz",
+     "true",
+     "true"
+    ],
+    [
+     "sage_chen",
+     "true",
+     "true"
+    ],
+    [
+     "valen_koa",
+     "true",
+     "true"
+    ],
+    [
+     "imani_reed",
+     "true",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "B14",
+   "description": "every settled kart stays inside the frame with a 24 px margin at the right edge (1280 x 720 canvas)",
+   "status": "PASS",
+   "detail": {
+    "margins": {
+     "mika_blaze": 63,
+     "kira_pulse": 42,
+     "tex_rivers": 73,
+     "nia_solara": 57,
+     "rhythm_kaur": 51,
+     "zoe_volt": 60,
+     "jax_monroe": 50,
+     "luca_moretti": 34,
+     "leo_cruz": 42,
+     "sage_chen": 61,
+     "valen_koa": 54,
+     "imani_reed": 60
+    },
+    "too_close": []
+   }
+  },
+  {
+   "id": "B16",
+   "description": "the screen offers a BACK button as the last focus node (mouse, keyboard and pad can all leave without picking)",
+   "status": "PASS",
+   "detail": [
+    "champ_driver:imani_reed",
+    "champ_driver_pick",
+    "champ_driver_cancel"
+   ]
+  },
+  {
+   "id": "B17",
+   "description": "BACK names the driver it keeps while another one is on stage, plain BACK when it is the same one, and the text fits the button",
+   "status": "PASS",
+   "detail": [
+    [
+     "BACK",
+     "52"
+    ],
+    [
+     "BACK  /  KEEP MIKA BLAZE",
+     "240"
+    ],
+    [
+     "BACK  /  KEEP MIKA BLAZE",
+     "240"
+    ],
+    [
+     "BACK  /  KEEP MIKA BLAZE",
+     "240"
+    ]
+   ]
+  },
+  {
+   "id": "B15",
+   "description": "the walk opened no dialog and left no screen",
+   "status": "PASS",
+   "detail": [
+    "TITLE",
+    "MAIN_MENU",
+    "CHAMPIONSHIP_SETUP",
+    "CHAMPIONSHIP_SETUP"
+   ]
+  },
+  {
+   "id": "F01",
+   "description": "a held direction switches the driver several times without a dialog or screen change",
+   "status": "PASS",
+   "detail": {
+    "changes": 12,
+    "last_state": "CHAMPIONSHIP_SETUP"
+   }
+  },
+  {
+   "id": "F02",
+   "description": "the screen and the stage agree after a fast hold (focused card = shown driver = stage driver)",
+   "status": "PASS",
+   "detail": {
+    "focus": 1,
+    "shown": "mika_blaze",
+    "stage": [
+     "mika_blaze"
+    ]
+   }
+  },
+  {
+   "id": "F03",
+   "description": "never more than one show kart exists while browsing fast",
+   "status": "PASS",
+   "detail": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ]
+  },
+  {
+   "id": "F04",
+   "description": "never more than two rigs exist while browsing fast (one leaving, one arriving)",
+   "status": "PASS",
+   "detail": [
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "id": "F05",
+   "description": "switching a driver costs under 3 ms of script time",
+   "status": "PASS",
+   "detail": {
+    "max": 0.59
+   }
+  },
+  {
+   "id": "F06",
+   "description": "the camera eases when the driver changes: the first frame takes at most half of a move of 5 px or more (a cut takes all of it)",
+   "status": "PASS",
+   "detail": {
+    "first_frame_px": [
+     1.7,
+     0.3,
+     1.9,
+     0.3,
+     1.6,
+     0.3,
+     1.7,
+     0.2,
+     1.6,
+     0.3,
+     1.7,
+     0.2
+    ],
+    "whole_move_px": [
+     33.9,
+     4.9,
+     38.0,
+     6.4,
+     31.2,
+     5.7,
+     33.6,
+     4.6,
+     32.0,
+     6.0,
+     33.5,
+     4.5
+    ],
+    "max_share": 0.05263157894736842
+   }
+  },
+  {
+   "id": "R01",
+   "description": "Back puts the previously chosen driver back on the stage",
+   "status": "PASS",
+   "detail": [
+    [
+     "mika_blaze",
+     "mika_blaze"
+    ],
+    [
+     "mika_blaze",
+     "mika_blaze"
+    ],
+    [
+     "mika_blaze",
+     "mika_blaze"
+    ],
+    [
+     "mika_blaze",
+     "mika_blaze"
+    ]
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "re-entry focuses the card of the chosen driver",
+   "status": "PASS",
+   "detail": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "four enter/back cycles keep exactly one show kart and raise no engine error",
+   "status": "PASS",
+   "detail": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "P01",
+   "description": "picking a card returns to the hub with that driver on the stage",
+   "status": "PASS",
+   "detail": {
+    "stage": []
+   }
+  },
+  {
+   "id": "P02",
+   "description": "the series starts with the driver that was picked",
+   "status": "PASS",
+   "detail": [
+    "mode=solo championship=true driver=kira_pulse difficulty=headliner"
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

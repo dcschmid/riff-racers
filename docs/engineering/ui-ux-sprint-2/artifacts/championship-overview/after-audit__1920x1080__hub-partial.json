@@ -1,0 +1,322 @@
+{
+ "tag": "after-audit",
+ "size": "1920x1080",
+ "case": "hub-partial",
+ "main_actions": [
+  "champ_resume:metal",
+  "play",
+  "championship",
+  "career",
+  "coop_lobby",
+  "settings",
+  "credits",
+  "quit"
+ ],
+ "facts": {
+  "meta": "5 RACES / 12 DRIVERS / 125 POINTS",
+  "primary": "CONTINUE CHAMPIONSHIP",
+  "sub": "RACE 3 OF 5 / CATHEDRAL CIRCUIT",
+  "error": "",
+  "secondary": [
+   "STANDINGS",
+   "NEW CHAMPIONSHIP",
+   "BACK"
+  ],
+  "route": [
+   {
+    "name": "IRON CHORUS",
+    "state": "done",
+    "label": "2ND / +20 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "RAZORLINE RIOT",
+    "state": "done",
+    "label": "4TH / +13 PTS",
+    "chip": "DONE"
+   },
+   {
+    "name": "CATHEDRAL CIRCUIT",
+    "state": "next",
+    "label": "NEXT RACE",
+    "chip": ""
+   },
+   {
+    "name": "THUNDERFORGE",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   },
+   {
+    "name": "FROSTFIRE RUN",
+    "state": "later",
+    "label": "LATER",
+    "chip": ""
+   }
+  ],
+  "card": {
+   "kind": "standing",
+   "texts": [
+    "SERIES STANDING / 2 OF 5 RACES DONE",
+    "3RD",
+    "33 PTS",
+    "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+   ]
+  },
+  "has_card_field": true
+ },
+ "commands": [
+  "champ_resume:metal",
+  "champ_table",
+  "champ_start",
+  "champ_back"
+ ],
+ "focus": 1,
+ "series_spec": "partial:2",
+ "layout_audit": {
+  "window": "1920x1080",
+  "u": "1.500",
+  "items": "40",
+  "boxes": "4",
+  "surfaces": "28",
+  "min_cap": "19.52",
+  "clipped": "0",
+  "edge": "0",
+  "margin": "16",
+  "small": "0",
+  "tight": "0",
+  "overlaps": "0",
+  "spill": "0",
+  "low_contrast": "0",
+  "unlocated": "0",
+  "min_contrast": "5.18",
+  "min_contrast_worst": "3.28",
+  "faded": "0"
+ },
+ "layout_findings": [
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"WORLD CHAMPIONSHIP\" cap=19.5px rect=90,1003,409,1022",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"METAL CHAMPIONSHIP\" cap=52.5px rect=87,912,864,965",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"5 RACES  /  12 DRIVERS  /  125 POINTS\" cap=19.5px rect=93,838,578,857",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"SERIES STANDING  /  2 OF 5 RACES DONE\" cap=19.5px rect=1020,1009,1548,1028",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"ARROWS / D-PAD  MOVE    LEFT / RIGHT  DIFFICULTY    ENTER / A  SELECT    ESC / B  BACK\" cap=19.5px rect=90,34,1244,53",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[CONTINUE CHAMPIONSHIP]\" cap=0.0px rect=90,381,930,507",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[STANDINGS]\" cap=0.0px rect=90,281,305,356",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=90,648,930,822",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=90,534,930,642",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=90,381,930,507",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=90,92,426,281",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=90,92,426,281",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=90,92,426,281",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=96,237,420,276",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=990,906,1830,1044",
+  "LAYOUT_MARGIN CHAMPIONSHIP_SETUP \"[surface]\" cap=0.0px rect=990,906,1830,1044"
+ ],
+ "smallest_cap_px": 19.52,
+ "audit_text_items": 40,
+ "min_contrast": "5.18",
+ "low_contrast_items": "0",
+ "oracle": {
+  "place": 3,
+  "points": 33,
+  "leader": "TEX RIVERS",
+  "leader_points": 41
+ },
+ "checks": [
+  {
+   "id": "H00",
+   "description": "the hub reports what it draws (SHELL_HUB_FACTS)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "description": "the hub names no error line before anything was pressed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "L01",
+   "description": "the shell's layout audit of the hub: no clipped, edge, small, overlapping or spilling text",
+   "status": "PASS",
+   "detail": {
+    "clipped": 0,
+    "edge": 0,
+    "margin": 16,
+    "small": 0,
+    "overlaps": 0,
+    "spill": 0,
+    "tight": 0
+   }
+  },
+  {
+   "id": "L03",
+   "description": "no text of the hub is below the audit's contrast floor",
+   "status": "PASS",
+   "detail": {
+    "low": "0",
+    "min": "5.18"
+   }
+  },
+  {
+   "id": "R01",
+   "description": "five route cards in the series' order",
+   "status": "PASS",
+   "detail": [
+    "IRON CHORUS",
+    "RAZORLINE RIOT",
+    "CATHEDRAL CIRCUIT",
+    "THUNDERFORGE",
+    "FROSTFIRE RUN"
+   ]
+  },
+  {
+   "id": "R02",
+   "description": "card states: 2 done, then the next race, then later ones",
+   "status": "PASS",
+   "detail": [
+    "done",
+    "done",
+    "next",
+    "later",
+    "later"
+   ]
+  },
+  {
+   "id": "R03",
+   "description": "the line under each name: the player's own place and points when driven, else NEXT RACE / LATER",
+   "status": "PASS",
+   "detail": {
+    "seen": [
+     "2ND / +20 PTS",
+     "4TH / +13 PTS",
+     "NEXT RACE",
+     "LATER",
+     "LATER"
+    ],
+    "want": [
+     "2ND / +20 PTS",
+     "4TH / +13 PTS",
+     "NEXT RACE",
+     "LATER",
+     "LATER"
+    ]
+   }
+  },
+  {
+   "id": "R04",
+   "description": "every driven card says DONE in its corner",
+   "status": "PASS",
+   "detail": [
+    "DONE",
+    "DONE",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "S01",
+   "description": "a card shows the series standing",
+   "status": "PASS",
+   "detail": "standing"
+  },
+  {
+   "id": "S02",
+   "description": "the place is the one the championship table gives (3RD)",
+   "status": "PASS",
+   "detail": "3RD"
+  },
+  {
+   "id": "S03",
+   "description": "the points are the player's own sum (33)",
+   "status": "PASS",
+   "detail": "33 PTS"
+  },
+  {
+   "id": "S04",
+   "description": "the card says how far the series is",
+   "status": "PASS",
+   "detail": "SERIES STANDING / 2 OF 5 RACES DONE"
+  },
+  {
+   "id": "S05",
+   "description": "leader and gap (or the lead, or the champion) are named",
+   "status": "PASS",
+   "detail": {
+    "seen": "LEADER TEX RIVERS / 41 PTS / 8 BEHIND",
+    "want": "LEADER TEX RIVERS / 41 PTS / 8 BEHIND"
+   }
+  },
+  {
+   "id": "S06",
+   "description": "the small meta line carries no second copy of the series number",
+   "status": "PASS",
+   "detail": "5 RACES / 12 DRIVERS / 125 POINTS"
+  },
+  {
+   "id": "A01",
+   "description": "CONTINUE CHAMPIONSHIP is the primary action and holds the focus",
+   "status": "PASS",
+   "detail": {
+    "primary": "CONTINUE CHAMPIONSHIP",
+    "focused": "champ_resume:metal"
+   }
+  },
+  {
+   "id": "A02",
+   "description": "the primary line names the next race and its track",
+   "status": "PASS",
+   "detail": "RACE 3 OF 5 / CATHEDRAL CIRCUIT"
+  },
+  {
+   "id": "A03",
+   "description": "standings and a confirmed new series stay one step away",
+   "status": "PASS",
+   "detail": [
+    "STANDINGS",
+    "NEW CHAMPIONSHIP",
+    "BACK"
+   ]
+  },
+  {
+   "id": "E01",
+   "description": "no engine script or resource error in the whole run",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "description": "Esc in the hub returns to the main menu",
+   "status": "PASS",
+   "detail": [
+    "MAIN_MENU"
+   ]
+  }
+ ],
+ "inputs": [
+  [
+   "key",
+   "Escape"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Down"
+  ],
+  [
+   "key",
+   "Return"
+  ],
+  [
+   "key",
+   "Escape"
+  ]
+ ]
+}

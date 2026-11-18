@@ -15,7 +15,7 @@ Stand: 2026-11-11. Zweiter, unabhängiger Durchlauf; alle Zahlen aus Läufen die
 |---|---|---|
 | Schnellere Transform-/Model-Updates | automatisch wirksam | Iron Chorus reproduzierbar besser (+7,8 % FPS, −6,2 % P99); sonst im Rauschen; Ursache nicht bewiesen |
 | Partikelformat | automatisch (Wirkung auf Eigenmaterialien unbelegt) | alle 6 Effekte nutzen eigene Materialien; Herstellerangabe gilt für Standardmaterialien |
-| Vektor-Fonts | nur als Test | schärfer (+30 % Kantengradient), Build-Daten 447 → 114 KB; kein SDF-Rückfall, `RGBA16F`/`R32UI` nötig → nicht übernommen |
+| Vektor-Fonts | nur als Test | schärfer (+30 % Kantengradient), Build-Daten 114 → 447 KB (ursprünglich vertauscht berichtet, korrigiert in Paket 18); kein SDF-Rückfall, `RGBA16F`/`R32UI` nötig → nicht übernommen |
 | Gain/Pan pro Play-ID | nur als Test | A/B belegt: 1.14.1 unabhängig, 1.14.0 ignoriert `play_id`; keine Spiellogik geändert |
 | Lua-Debugger (DAP) | nur als Test, Standard aus | Breakpoints in Funktion/Koroutine/GUI-Script belegt; nur 127.0.0.1; Release-Engine enthält ihn nicht |
 | Ressourcen-Ladeprofil | nur als Test (Engine-Override) | Format belegt; Rennwelt-Ladephase nicht ausgewertet |

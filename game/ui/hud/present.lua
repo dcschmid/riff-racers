@@ -17,7 +17,7 @@ function M.new()
         start={lit={false,false,false}},finish={},debug={},weather={},pit={},tyres={},map={}}
 end
 -- The mini-map: the outline of the track sampled once (`dots` points, scaled to `size` units), every kart as a dot, all in cluster units (y up).
-M.MAP={size=140,dots=120}
+M.MAP={size=105,dots=120}     -- 105 units (140 until UI sprint 2, package 09: at 75 % and at the right edge the map is under the road ahead in about 2 % of the frames instead of 9 %)
 local function map(m,v,s,id)
     local out=v.map
     local track=s.track
@@ -146,8 +146,11 @@ local function start(m,v,s,d,ctx)
     st.track=string.upper(s.track_name or s.track.id or "")
     st.world=string.upper((s.world and s.world.name) or "")
     st.grid=string.format("STARTING %d%s / %d   %d LAPS",d.position,derive.ordinal(d.position),#race.drivers,s.track.laps)
+    -- who drives what: the driver and the kart of the person at the controls (the roster's own display names; nothing when the entry has none)
+    local entry=s.entries and s.entries[m.id]
+    st.who=entry and entry.display_name and string.upper(entry.display_name..(entry.kart_name and "  /  "..entry.kart_name or "")) or ""
     st.prompt,st.prompt_sub=nil,nil
-    if race.phase=="ready" then st.prompt,st.prompt_sub=st.track,copy.start
+    if race.phase=="ready" and not race.hold then st.prompt,st.prompt_sub=st.track,copy.start
     elseif race.paused and ctx.screen~="RACE_FINISH" and not d.finished then st.prompt,st.prompt_sub=copy.paused,copy.resume end
 end
 -- One authoritative finish reveal: FINISH, the place, its trophy and (when the stored best changes) a chip, the crowd line,
@@ -175,10 +178,13 @@ end
 -- machine as one plain line while it runs (a request, the lane, the bay, the service). No lane: no line.
 local pit_state=require "game.core.pit.manager"
 local advisor=require "game.core.pit.advisor"
-local assist_hold=require("game.content.foundation.pitstop").assistant.hold
+local assist_data=require("game.content.foundation.pitstop").assistant
+local assist_hold=assist_data.hold
+local keys=require "game.ui.hud.keys"
 local PIT_WORDS={PIT_REQUESTED="PIT STOP ASKED",PIT_ENTRY="PIT IN",PIT_SPEED_LIMITED="SLOW DOWN",
     PIT_APPROACH="TO THE BAY",PIT_WAITING="IN QUEUE",PIT_STOPPED="STOPPED",PIT_RELEASE="SERVICE COMPLETE",
     PIT_EXIT="PIT OUT",PIT_MERGE="MERGE"}
+M.PIT_WORDS=PIT_WORDS     -- read by tests/ui_text_fit.lua: every machine line must fit the pit band
 local tyres_core=require "game.core.pit.tyres"
 local choice=require "game.core.pit.choice"
 local damage_core=require "game.core.pit.damage"
@@ -189,13 +195,33 @@ local function rubber(k)
     local level=damage_core.level(k.tyres)
     return level and text.." / "..level or text
 end
-local function pit(v,s,k,id,now)
+-- The rubber gauge (UI sprint 2, package 10): six leaning segments that empty as the set wears, next to the percentage. The number is what the tyre model holds (`condition`: 100 % = new,
+-- 0 % = spent), so a full gauge is a fresh set and the gauge reads like a fuel gauge. The segments change colour at the advisor's own thresholds (`assistant.plan_condition` amber,
+-- `assistant.recommend_condition` red), but the lit count and the number carry the same information without the colour.
+M.GAUGE_N=require("game.ui.hud.layout").PIT_GAUGE.n
+local function gauge(out,k)
+    local t=out.tyre
+    local c=math.max(0,math.min(1,k.tyres.condition or 1))
+    t.label,t.frac,t.percent=tyres_core.label(k.tyres.compound),c,math.floor(c*100+.5)
+    t.lit=c<=0 and 0 or math.max(1,math.floor(c*M.GAUGE_N+.5))       -- rounded: 84 % reads 5 of 6, a full gauge needs 92 % or more; a thread of rubber is still one segment
+    t.tone=c<=assist_data.recommend_condition and "low" or c<=assist_data.plan_condition and "worn" or "ok"
+    t.level=damage_core.level(k.tyres)
+end
+-- The words of the pit corner's kicker row. OPTIONAL stands on every message that is about a stop: the game has no mandatory stop (docs/pit-strategy.md), so a recommendation is
+-- always the person's call, and the button that answers it is named. ADVICE is the one message that is not about a stop (STAY OUT - FINAL LAP).
+M.PIT_HINTS={optional="OPTIONAL",advice="ADVICE",pit="PIT",cancel="CANCEL",change="CHANGE SET"}
+-- The advisor message keys that are not about a stop; every other key is a recommendation to stop (tests/hud_tactics.lua reads the keys from the advisor's source).
+M.ADVICE_ONLY={final=true,info=true}
+local function pit(v,s,k,id,now,key)
     local out=v.pit
-    out.show=false;out.line="";out.sub="";out.warn=false;out.hot=false;out.advice=false
+    out.show=false;out.line="";out.sub="";out.warn=false;out.hot=false;out.advice=false;out.machine=false
+    out.kicker="";out.hint="";out.gauge=nil
+    out.tyre=out.tyre or {}
+    key=key or keys.FALLBACK
     if not s.pit then return end
     local read=pit_state.readout(s,k,id)
     if read then
-        out.show=true
+        out.show,out.machine=true,true
         out.line=read.state=="PIT_SERVICING" and (read.held and "HOLD - LANE BUSY" or (read.service or 0)>=1 and "CHIEF CHECK" or string.format("SERVICE %d%%",math.floor((read.service or 0)*100+.5)))
             or read.service_done and "SERVICE COMPLETE"
             or PIT_WORDS[read.state] or ""
@@ -207,8 +233,19 @@ local function pit(v,s,k,id,now)
         elseif read.state=="PIT_SERVICING" and k.tyres then
             out.sub="FITTING "..tyres_core.label(k.tyres.compound)..(read.held and "" or "")      -- the compound goes on at 74 % of the service
         end
-        -- the next set (a human's own stop): the compound that will be fitted, and the way to change it
-        if read.pick then out.sub="NEXT SET "..tyres_core.label(read.pick).." (PIT KEY)" end
+        -- the stop was asked for and the lane has not taken the racer yet: the advisor's entry notice (the lane mouth within `entry_distance`, with the metres) and the estimate of
+        -- where the racer rejoins, which it computes for exactly this state; the same button cancels it. Until package 10 this state never reached the advisor (the readout is
+        -- non-nil from PIT_REQUESTED on), so PIT ENTRY APPROACHING, the distance and the estimate could not show.
+        if read.state=="PIT_REQUESTED" then
+            local word=advisor.assist(s,id,k)
+            if word then
+                if word.key=="entry" then out.line=word.text end
+                out.sub=word.sub or ""
+            end
+            out.hint=key..": "..M.PIT_HINTS.cancel
+        end
+        -- the next set (a human's own stop): the compound that will be fitted, and the word of the button that changes it
+        if read.pick then out.sub="NEXT SET "..tyres_core.label(read.pick);out.hint=key..": "..M.PIT_HINTS.change end
         out.warn=read.state=="PIT_WAITING"
         out.hot=read.state=="PIT_SERVICING" or read.service_done and true or false
     elseif k.tyres then
@@ -231,44 +268,75 @@ local function pit(v,s,k,id,now)
         end
         local live=word and now-mem.since<=assist_hold
         local text=rubber(k)
+        gauge(out,k)
         if live and word.text~="" then
-            out.line=word.text;out.sub=(word.sub and word.sub~="") and word.sub or text      -- the estimate; the rubber when there is none
+            -- the message, the estimate under it (when the message is about a stop), the rubber as a gauge beside the estimate (it used to be replaced by the estimate, so the wear
+            -- was invisible exactly while the game recommended a stop) and the kicker row: OPTIONAL and the pit button's word, or ADVICE when the message is not about a stop
+            out.line=word.text;out.sub=word.sub or ""
+            out.gauge="sub"
+            local stop=not M.ADVICE_ONLY[word.key]
+            out.kicker=stop and M.PIT_HINTS.optional or M.PIT_HINTS.advice
+            out.hint=stop and (key..": "..M.PIT_HINTS.pit) or ""
             out.advice=true
             out.warn=word.status=="PLAN"
             out.hot=word.status=="NOW"
         else
             out.line=text;out.sub=live and word.sub or ""
+            out.gauge="line"
             out.warn=(k.tyres.condition or 1)<.3 or (k.tyres.damage or 0)>=damage_data.warn
         end
     end
 end
--- The tyre choice on the grid: sky, track, a three-stretch forecast (marked as an estimate) and the compounds on offer.
+-- The tyre choice on the grid (two panels, w_tyres.lua): the left one says what the sky and the road do now and what the forecast believes for the three
+-- stretches of the race (an estimate, marked), the right one lists the compounds on offer with what each is for and what the forecast makes of its grip next to the
+-- best compound on offer. Every value is the game's own (pit/choice.lua view); a value the game did not compute is left out, never replaced by a guess.
+-- The fixed words are exported for tests/ui_text_fit.lua: each must fit its column at 18 units.
+local TYRE_SUITS={dry="DRY ROAD",wet="WET ROAD",snow="SNOW ROAD"}
+M.TYRE_WORDS={head="TYRES",lock="LOCKS AT GO",hint="STEER < > TO CHANGE",sure="~ ESTIMATE",unsure="~ UNSURE",best="BEST GRIP",
+    recommended="RECOMMENDED",selected="SELECTED",suits=TYRE_SUITS,start="START RACE",start_key="ENTER / A"}
+-- The word that counts the wait on the grid (right of the title while the START RACE button is up).
+function M.tyre_auto(seconds) return string.format("AUTO START %d S",math.max(0,math.ceil(seconds))) end
+function M.tyre_grip(option)
+    if option.loss==nil then return "" end
+    return option.loss<=0 and M.TYRE_WORDS.best or string.format("-%d%% GRIP",option.loss)
+end
 local function grid(v,s,id)
     local t=v.tyres
     t.show=false
     local view=choice.view(s,id)
     if not view then return end
+    local words=M.TYRE_WORDS
     t.show=true
-    t.title="TYRES  "..view.sky.."  -  TRACK "..view.road
+    t.now,t.road="NOW  "..view.sky,"ROAD  "..view.road
     t.chips=t.chips or {}
     for i,stretch in ipairs(view.stretch) do
-        -- short words so the line fits 1280 x 800: "RAIN?" = possible, "RAIN" = likely; "~" marks the believed chance (an estimate)
+        -- short words so the line fits the column: "RAIN?" = possible, "RAIN" = likely; "~" marks the believed chance (an estimate)
         local word=stretch.text:gsub(" POSSIBLE","?"):gsub(" LIKELY","")
         local chip=t.chips[i] or {}
         chip.text=stretch.name.." "..word..(stretch.percent>0 and " ~"..stretch.percent.."%" or "")
         chip.kind=word:find("^SNOW") and "snow" or word:find("^RAIN") and "rain" or "dry"
         t.chips[i]=chip
     end
+    t.sure=view.confident and words.sure or words.unsure
+    t.head,t.lock,t.hint=words.head,words.lock,words.hint
+    -- the grid waits for the person: a START RACE button, the key, the seconds left (a bar and the word right of the title)
+    if view.hold then
+        t.hold=t.hold or {}
+        t.hold.k=view.hold.total>0 and math.min(1,view.hold.left/view.hold.total) or 0
+        t.lock=M.tyre_auto(view.hold.left)
+        t.start,t.start_key=words.start,words.start_key
+    else t.hold=nil end
     t.cards=t.cards or {}
     for i=#t.cards,#view.options+1,-1 do t.cards[i]=nil end
     for i,option in ipairs(view.options) do
         local card=t.cards[i] or {}
         card.id,card.label=option.id,option.label
         card.selected=option.selected;card.recommended=option.recommended
-        card.tag=option.recommended and "RECOMMENDED" or (option.selected and "SELECTED" or "")
+        card.tag=option.recommended and words.recommended or (option.selected and words.selected or "")
+        card.suits=TYRE_SUITS[option.id] or ""
+        card.grip=M.tyre_grip(option)
         t.cards[i]=card
     end
-    t.hint=(view.confident and "~ ESTIMATE" or "~ UNSURE").." - STEER < >"
 end
 function M.build(m,s,id,d,k,ctx)
     local v,race=m.v,s.race
@@ -290,9 +358,10 @@ function M.build(m,s,id,d,k,ctx)
     v.speed.kmh=math.floor(math.max(0,k.speed or 0)*3.6+.5)
     v.speed.boosted=((k.boost_time or 0)>0 or (k.remix_time or 0)>0) and true or false
     v.speed.off_track=(racing and not d.finished and k.surface=="offroad") and true or false
-    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s,k);pit(v,s,k,id,m.clock);grid(v,s,id);map(m,v,s,id)
+    guidance(m,v,s,id,d,racing,dt);start(m,v,s,d,ctx);finish(m,v,d);weather(m,v,s,k);pit(v,s,k,id,m.clock,ctx.pit_key);grid(v,s,id);map(m,v,s,id)
     v.accent=m.accent
     v.callouts=callouts.view(m.q)
+    require("game.ui.hud.detail").apply(v,ctx.compact)
     v.debug.on=s.debug and true or false
     v.debug.line=s.debug and string.format("CP %d -> %d / %s / v %.1f %.1f %.1f / %s",d.last_gate,d.next_gate,
         tostring(k.surface),k.vx or 0,k.vy or 0,k.vz or 0,string.upper(s.section or "")) or ""
