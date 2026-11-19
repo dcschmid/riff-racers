@@ -2,6 +2,7 @@
 -- Visual only: the racer view feeds it the kart once per frame and reads the result, the handling never sees it (no tyre physics, rule 8).
 -- On a dry road a hard brake locks all four wheels and the hand brake (the drift button, `k.drifting`) locks the rear pair: they stop turning and
 -- smoke, and the discs take heat. The discs cool while the kart rolls and glow (surface code .375 in lowpoly.fp, constant `heat`) once they are hot.
+local trail=require "game.core.racers.trail"
 local M={}
 M.BRAKE_LOCK=.7                     -- brake input (0..1) from which the wheels lock
 M.LOCK_SPEED,M.RELEASE_SPEED=7,3.5  -- m/s: the wheels lock above the first and turn again below the second (a stopping kart does not flicker)
@@ -17,25 +18,28 @@ M.DRIFT_FLOOR=.45                   -- the share of the drift smoke the locked r
 M.DRIFT_TIER={[0]=.7,.85,1,1}       -- gain by boost tier (k.drift_tier 0..3): the longer a drift is held, the thicker its smoke; from tier 2 on it is as dense as before AP-07 (HAND_SMOKE), never denser
 M.DRIFT_ON,M.DRIFT_OFF=5,3.5        -- 1/s: the drift smoke thickens over about .4 s and thins out over about .3 s (time based, not frame based)
 M.HAND_HOLD=.15                     -- s: a drift that flickers off and on again (the census saw gaps of .1 s) keeps its smoke
--- The smoke of a puff is decided when the puff is emitted (wx_smoke.vp): the kart keeps the last 1.75 s of its smoke values, sampled every .25 s, and the shader looks a puff's value up at its age.
-M.TRAIL_N,M.TRAIL_STEP=8,.25
+-- The smoke of a puff is decided when the puff is emitted (wx_smoke.vp): the kart keeps the last 1.75 s of its smoke values, sampled every .25 s (game/core/racers/trail.lua), and the shader looks a
+-- puff's value up at its age.
+M.TRAIL_N,M.TRAIL_STEP=trail.N,trail.STEP
 M.JUMP=7                            -- m: a kart that moves further than this in one step (respawn, replay cut) has not smoked on the way: the trail is cleared
+-- Dust (AP-08): the only ground the game tells apart is road and offroad (track/query.lua `surface`), so a kart on the grass, the gravel or whatever lies beside the road throws a GENERIC dust:
+-- from the same wheels and the same GPU field as the smoke, tan instead of grey. Nothing on a wet or snowy road (the game has no mud, and a snow bank is not dust), nothing in the air.
+M.DUST_FROM,M.DUST_FULL=4,16        -- m/s: no dust below the first, the full amount from the second
+M.DUST_SLIDE=.35                    -- a kart that slides sideways on loose ground throws up to this much more
+M.DUST_PEAK=.8                      -- the densest dust (the tyre smoke goes to .85)
+M.DUST_ON,M.DUST_OFF=4.5,3.5        -- 1/s: the dust thickens over about .3 s and settles over about .4 s
 M.HEAT_GAIN=.035                    -- heat per metre braked at full brake: a stop from top speed (about 12 m under full brake) takes the front discs to about .45
 M.REAR_SHARE=.6                     -- the rear discs take this share of a brake's heat
 M.HAND_HEAT=.09                     -- rear heat power per m/s of a hand brake drift (as metres braked per second): a drift alone stays below the glow
 M.COOL_REST,M.COOL_AIR=.2,.012      -- cooling in 1/s: at rest, and per m/s of airflow
 M.GLOW_FROM=.3                      -- the heat from which a disc starts to glow (ordinary braking and drifting stay under it)
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
-local REC,CAP=1/40,72                -- the trail's ring: one entry per 1/40 s, 72 of them cover the 1.75 s
 local function smooth01(x) x=x<0 and 0 or x>1 and 1 or x return x*x*(3-2*x) end
-local function new_trail() local a={} for i=1,M.TRAIL_N do a[i]=0 end return a end
-local function new_ring() local r={} for i=1,CAP do r[i]=0 end return r end
 -- `wheels` are the kart's wheel positions (racers.json: two front, then two rear, game axes); the smoke is emitted where the tyres touch the road.
 function M.new(wheels)
     local t={lock_front=0,lock_rear=0,smoke_front=0,smoke_rear=0,heat_front=0,heat_rear=0,hard=false,hand=false,hold=0,
-        brake_rear=0,drift_smoke=0,drift_hold=0,tier=0,
-        trail_front=new_trail(),trail_rear=new_trail(),trail_peak=0,ring_front=new_ring(),ring_rear=new_ring(),head=0,acc=0,quiet=2,
-        track=.7,front_x=.7,rear_x=.7,front_z=.8,rear_z=-.85}
+        brake_rear=0,drift_smoke=0,drift_hold=0,tier=0,dust=0,
+        trail_peak=0,track=.7,front_x=.7,rear_x=.7,front_z=.8,rear_z=-.85}
     if wheels and #wheels>=4 then
         t.front_x=(math.abs(wheels[1][1])+math.abs(wheels[2][1]))/2
         t.rear_x=(math.abs(wheels[3][1])+math.abs(wheels[4][1]))/2
@@ -43,17 +47,18 @@ function M.new(wheels)
         t.front_z=(wheels[1][3]+wheels[2][3])/2
         t.rear_z=(wheels[3][3]+wheels[4][3])/2
     end
+    t.tf,t.tr,t.td,t.tg=trail.new(),trail.new(),trail.new(),trail.new(true)          -- front smoke, rear smoke, dust, ground height: the renderer reads the samples
+    t.trail_front,t.trail_rear,t.trail_dust,t.trail_ground=t.tf.samples,t.tr.samples,t.td.samples,t.tg.samples
     return t
 end
 -- Forgets the smoke of the last 1.75 s (a restart, a respawn, a replay cut): nothing is left to trail behind a kart that did not smoke where it is now.
 function M.clear_trail(t)
-    for i=1,M.TRAIL_N do t.trail_front[i],t.trail_rear[i]=0,0 end
-    for i=1,CAP do t.ring_front[i],t.ring_rear[i]=0,0 end
-    t.trail_peak,t.head,t.acc,t.quiet=0,0,0,2
+    trail.clear(t.tf);trail.clear(t.tr);trail.clear(t.td);trail.clear(t.tg)
+    t.trail_peak=0
 end
 function M.reset(t)
     t.lock_front,t.lock_rear,t.smoke_front,t.smoke_rear,t.heat_front,t.heat_rear,t.hard,t.hand,t.hold=0,0,0,0,0,0,false,false,0
-    t.brake_rear,t.drift_smoke,t.drift_hold,t.tier,t.px,t.pz=0,0,0,0,nil,nil
+    t.brake_rear,t.drift_smoke,t.drift_hold,t.tier,t.dust,t.px,t.pz=0,0,0,0,0,nil,nil
     M.clear_trail(t)
 end
 -- How dry the road is, 0..1 (1 = dry, also with the weather system off). A wet or snowy road locks no wheel and makes no tyre smoke:
@@ -73,49 +78,22 @@ local function slip(k,speed)
     if speed<3.5 or not (k.vx and k.vz and k.yaw) then return 0 end
     return math.abs(k.vx*math.cos(k.yaw)-k.vz*math.sin(k.yaw))/speed
 end
--- Value of a ring `age` seconds ago (age >= the time since the newest entry), linear between the two entries around it; older than the ring: nothing.
-local function ring_at(ring,head,acc,age)
-    local pos=(age-acc)/REC
-    local m=math.floor(pos)
-    local frac=pos-m
-    local a,b=0,0
-    if m<CAP then local i=head-m if i<1 then i=i+CAP end a=ring[i] end
-    if m+1<CAP then local i=head-m-1 if i<1 then i=i+CAP end b=ring[i] end
-    return a+(b-a)*frac
-end
--- Keeps the last 1.75 s of the smoke values and hands the renderer eight samples of them, `age 0` (now) first and then every TRAIL_STEP seconds back.
--- A kart that has not smoked for the whole ring costs one comparison.
-local function trail(t,k,dt,speed)
+-- Keeps the last 1.75 s of the smoke and dust values (game/core/racers/trail.lua) for the renderer; a kart that has not thrown anything for the whole ring costs three comparisons.
+local function keep_trail(t,k,dt,speed)
     if k.x and k.z then
         if t.px and math.abs(k.x-t.px)+math.abs(k.z-t.pz)>M.JUMP+speed*dt*2 then
             M.clear_trail(t)
-            t.smoke_front,t.smoke_rear,t.brake_rear,t.drift_smoke=0,0,0,0      -- the kart is somewhere else now: it has not been smoking there
+            t.smoke_front,t.smoke_rear,t.brake_rear,t.drift_smoke,t.dust=0,0,0,0,0      -- the kart is somewhere else now: it has not been smoking there
         end
         t.px,t.pz=k.x,k.z
     end
-    local f,r=t.smoke_front,t.smoke_rear
-    if f<.003 and r<.003 then
-        t.quiet=t.quiet+dt
-        if t.quiet>2 then return end
-    else t.quiet=0 end
-    t.acc=t.acc+dt
-    local pushed=0
-    while t.acc>=REC do
-        t.acc=t.acc-REC
-        t.head=t.head%CAP+1
-        t.ring_front[t.head],t.ring_rear[t.head]=f,r
-        pushed=pushed+1
-        if pushed>=CAP then t.acc=0 break end
-    end
-    local peak=f>r and f or r
-    t.trail_front[1],t.trail_rear[1]=f,r
-    for j=2,M.TRAIL_N do
-        local age=(j-1)*M.TRAIL_STEP
-        local a,b=ring_at(t.ring_front,t.head,t.acc,age),ring_at(t.ring_rear,t.head,t.acc,age)
-        t.trail_front[j],t.trail_rear[j]=a,b
-        if a>peak then peak=a end
-        if b>peak then peak=b end
-    end
+    trail.push(t.tf,dt,t.smoke_front)
+    trail.push(t.tr,dt,t.smoke_rear)
+    trail.push(t.td,dt,t.dust)
+    trail.push(t.tg,dt,k.y and k.y-(k.ride or .28) or 0)          -- the ground under the kart: a puff of the past stands on the ground of its time (a slope, a crest, a ramp)
+    local peak=t.tf.peak
+    if t.tr.peak>peak then peak=t.tr.peak end
+    if t.td.peak>peak then peak=t.td.peak end
     t.trail_peak=peak
 end
 function M.step(t,k,dt,dry)
@@ -156,6 +134,11 @@ function M.step(t,k,dt,dry)
     local rate=drift>t.drift_smoke and M.DRIFT_ON or k.grounded and M.DRIFT_OFF or M.SMOKE_OFF
     t.drift_smoke=t.drift_smoke+(drift-t.drift_smoke)*(1-math.exp(-rate*dt))
     t.smoke_rear=math.max(t.brake_rear,t.drift_smoke)
-    trail(t,k,dt,speed)
+    -- dust: a kart rolling on the ground beside the road, on dry ground (a wet or snowy road locks no wheel and makes no smoke, and here no dust either)
+    local loose=k.grounded and rolling and k.surface=="offroad" and (dry or 1)>=.5 and speed>M.DUST_FROM
+    local dust=0
+    if loose then dust=M.DUST_PEAK*clamp((speed-M.DUST_FROM)/(M.DUST_FULL-M.DUST_FROM),0,1)*(1+M.DUST_SLIDE*clamp(slip(k,speed)/M.DRIFT_SLIP_FULL,0,1))/(1+M.DUST_SLIDE) end
+    t.dust=t.dust+(dust-t.dust)*(1-math.exp(-(dust>t.dust and M.DUST_ON or M.DUST_OFF)*dt))
+    keep_trail(t,k,dt,speed)
 end
 return M

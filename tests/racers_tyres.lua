@@ -257,3 +257,77 @@ for i=1,12 do
     if i<=6 then assert(own.smoke_rear>.2,"kart "..i.." drifts and smokes") else assert(own.smoke_rear==0 and own.trail_peak==0,"kart "..i.." rolls and makes nothing") end
 end
 print("RACERS TYRES DRIFT PASS: soft start, tier and slide intensity, run-out, flicker, standstill, air/grass/wet, trail time base and frame rate, respawn and restart, twelve karts")
+
+-- ---- AP-08: dust beside the road (the one ground the game tells apart from the road is "offroad"), and the ground height of the trail ----
+local function ground_kart(over)       -- 20 m/s straight, on the ground, beside the road
+    local k=kart({speed=20,vx=0,vz=20,surface="offroad",x=0,y=.28,z=0})
+    for key,value in pairs(over or {}) do k[key]=value end
+    return k
+end
+local function step_n(t,k,seconds,dry)
+    for _=1,math.floor(seconds/DT) do k.z=k.z+k.vz*DT;tyres.step(t,k,DT,dry or 1) end
+end
+-- a kart beside the road throws dust, no smoke; the dust grows over a few tenths of a second and thins out again after the road is back
+local td,kd2=tyres.new(),ground_kart()
+local rise,prev=0,0
+for _=1,60 do
+    kd2.z=kd2.z+kd2.vz*DT;tyres.step(td,kd2,DT,1)
+    rise=math.max(rise,td.dust-prev);prev=td.dust
+end
+assert(td.dust>.45 and td.dust<=tyres.DUST_PEAK+1e-6,"a kart at 20 m/s beside the road throws a dust of its own: "..td.dust)
+assert(td.smoke_front==0 and td.smoke_rear==0 and td.lock_front==0,"dust is no tyre smoke and locks nothing")
+assert(rise<.06,"the dust starts as a ramp, no frame adds more than 8 % of the full dust (the old smoke added 25 %): "..rise)
+assert(td.trail_peak>.3 and td.trail_dust[1]==td.dust,"the trail of the renderer carries the dust")
+kd2.surface="road"
+local full=td.dust
+local worst_fall=0
+prev=td.dust
+for _=1,90 do kd2.z=kd2.z+kd2.vz*DT;tyres.step(td,kd2,DT,1);worst_fall=math.max(worst_fall,prev-td.dust);prev=td.dust end
+assert(td.dust<full*.05,"back on the road the dust settles within about a second: "..td.dust)
+assert(worst_fall<.05,"no frame takes more than 5 % of the full dust away: "..worst_fall)
+-- not at a standstill or crawling, not in the air, not on the road, not on a wet or snowy ground, not backwards
+for name,change in pairs({slow={speed=3.5,vz=3.5},still={speed=0,vz=0},air={grounded=false},road={surface="road"},reverse={vz=-20,vx=0,speed=20}}) do
+    local ts,ks=tyres.new(),ground_kart(change)
+    step_n(ts,ks,2)
+    assert(ts.dust==0 and ts.trail_peak==0,name..": no dust")
+end
+local tw2,kw2=tyres.new(),ground_kart()
+step_n(tw2,kw2,2,.2)
+assert(tw2.dust==0,"beside a wet or snowy road the game has no mud and no dust: the spray takes over only on the road")
+-- slide on loose ground: a little more dust
+local straight,sliding=tyres.new(),tyres.new()
+local ks1,ks2=ground_kart(),ground_kart({vx=20*.08,vz=20*math.sqrt(1-.08*.08)})
+step_n(straight,ks1,2);step_n(sliding,ks2,2)
+assert(sliding.dust>straight.dust*1.15 and sliding.dust<=tyres.DUST_PEAK+1e-6,"a sliding kart throws more dust: "..sliding.dust.." / "..straight.dust)
+-- a respawn clears the dust and its trail; a restart too
+local tr2,kr2=tyres.new(),ground_kart()
+step_n(tr2,kr2,1.5)
+assert(tr2.trail_dust[3]>.2,"dust of half a second ago is in the trail")
+kr2.x,kr2.z=kr2.x+90,kr2.z+90;tyres.step(tr2,kr2,DT,1)
+assert(tr2.dust==0 and tr2.trail_peak==0 and tr2.trail_dust[3]==0,"a respawn leaves no dust behind")
+step_n(tr2,kr2,1);tyres.reset(tr2)
+assert(tr2.dust==0 and tr2.trail_peak==0,"a restart clears the dust")
+
+-- the ground height of the trail: a puff of the past stands on the ground of its time (a ramp or a hill), not at the height under the kart now
+local tg,kg=tyres.new(),kart({speed=20,vx=0,vz=20,x=0,z=0,y=.28,ride=.28,surface="road"})
+local heights={}
+for i=1,150 do
+    kg.z=kg.z+kg.vz*DT
+    kg.y=.28+math.min(2.4,i/60)*1.0       -- 1 m rise per second for 2.4 s, then level
+    heights[i]=kg.y-.28
+    tyres.step(tg,kg,DT,1)
+end
+for j=1,tyres.TRAIL_N do
+    local frame=150-math.floor((j-1)*tyres.TRAIL_STEP*60+.5)
+    if frame>=1 then assert(math.abs(tg.trail_ground[j]-heights[frame])<.04,string.format("ground sample %d (%.2f s ago) is the ground of that moment: %.3f / %.3f",j,(j-1)*tyres.TRAIL_STEP,tg.trail_ground[j],heights[frame])) end
+end
+assert(tg.trail_ground[1]==kg.y-.28,"ground sample 0 is the ground now")
+-- a new kart (or after a restart) starts with one ground, not with a hole at zero
+local tn=tyres.new();local kn=kart({y=3.1,ride=.28,x=5,z=5})
+tyres.step(tn,kn,DT,1)
+for j=1,tyres.TRAIL_N do assert(math.abs(tn.trail_ground[j]-2.82)<1e-9,"the first ground height fills the whole past: sample "..j) end
+tyres.reset(tn)
+assert(tn.trail_ground[4]==0,"a reset forgets the ground")
+tyres.step(tn,kn,DT,1)
+assert(math.abs(tn.trail_ground[8]-2.82)<1e-9,"and fills it again from the first value")
+print("RACERS TYRES DUST PASS: dust beside the road, ramps, no dust standing, flying, reversing, on road or wet, slide, respawn, restart, ground height of the trail")
