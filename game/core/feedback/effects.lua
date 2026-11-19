@@ -5,7 +5,7 @@ local data=require "game.content.foundation.vfx"
 local M={}
 -- Shared human feedback: fixed 18-object opaque pool, no physics, no transparency.
 function M.new(size)
-    local state={pool={},cursor=0,interval=0,burst=0,players={},seed=20261119,bursts=0,denied={0,0,0}}
+    local state={pool={},cursor=0,interval=0,burst=0,players={},seed=20261119,bursts=0,denied={0,0,0},celebrated={}}
     for i=1,size or 18 do
         local id=factory.create("#spark_factory",vmath.vector3(0,-100,0))
         go.set(msg.url(nil,id,"model"),"concert",vmath.vector4(.5,0,1,0))
@@ -14,7 +14,7 @@ function M.new(size)
     return state
 end
 function M.bind(state,session)
-    state.burst=0;state.players={}
+    state.burst=0;state.players={};state.celebrated={}
     for id=1,(session.mode=="coop" and 2 or 1) do state.players[id]={interval=0,burst=0} end
     for _,p in ipairs(state.pool) do p.time=0; go.set_position(vmath.vector3(0,-100,0),p.id) end
     -- One listener set per bus and state (the idiom of the racers view and the reaction controller): a Riff Rewind playback binds at its start, at every cut and again on the LIVE
@@ -57,6 +57,7 @@ function M.spawn(state,k,color,side)
 end
 function M.step(state,session,dt)
     if session.race.paused then return end
+    M.celebrate(state,session)
     -- A Riff Rewind playback has no events: the contacts are derived from the recorded kart states (hits.derive)
     if session.rewind_playback and state.hits then hits.derive(state.hits,session,dt) end
     -- Decorative spark spawn interval follows the quality spark density (1 = .055 s); drift tiers, boost and cues are unchanged.
@@ -204,6 +205,63 @@ function M.burst(state,request)
         go.set(p.url,"tint",p.tint)
         go.set_position(vmath.vector3(p.x,p.y,p.z),p.id)
         go.set_scale(p.scale,p.id)
+    end
+end
+-- Confetti over a human kart that takes the flag (Sprint 3, AP-12): flakes in the arena's palette rise and float down over the kart, as many as `count` of the track's profile (vfx.json
+-- `tracks.<id>.atmosphere.confetti`). The same pool and the same flat tumbling piece as the chips of a stone wall; the rank is the player's own (a burst of a far kart can never take them) and they leave the
+-- scene (they shrink away) before they land. A track without the profile has none. `request`: x, y, z, yaw, vx, vz of the kart, floor = the ground under it, profile.
+function M.confetti(state,request)
+    local c=request.profile
+    local quality=require("game.render.quality").current().particles or 1
+    local count=math.max(1,math.floor(c.count*math.min(1,quality)+.5))
+    state.bursts=state.bursts+1
+    local fx,fz=math.sin(request.yaw),math.cos(request.yaw)
+    local sx,sz=fz,-fx                                          -- across the kart
+    for n=1,count do
+        local p=claim(state,3,state.bursts)
+        if not p then state.denied[3]=state.denied[3]+(count-n+1);break end
+        p.rank,p.stamp=3,state.bursts
+        -- to both sides of the line the kart drives and never over it: the middle of the picture belongs to the finish banner and the kart
+        local lateral=(c.gap+random(state)*(c.spread-c.gap))*(random(state)<.5 and -1 or 1)
+        local ahead=c.ahead+(random(state)-.5)*3
+        local height=c.height[1]+(c.height[2]-c.height[1])*random(state)
+        p.x,p.y,p.z=request.x+fx*ahead+sx*lateral,request.y+height,request.z+fz*ahead+sz*lateral
+        local sp=c.speed[1]+(c.speed[2]-c.speed[1])*random(state)
+        local a=random(state)*2*math.pi
+        p.vx,p.vz=request.vx*c.inherit+math.cos(a)*sp,request.vz*c.inherit+math.sin(a)*sp
+        p.vy=c.up[1]+(c.up[2]-c.up[1])*random(state)
+        p.g,p.streak,p.kind=c.gravity,true,"chip"
+        p.life=c.life[1]+(c.life[2]-c.life[1])*random(state)
+        p.time=p.life
+        p.size=c.size[1]+(c.size[2]-c.size[1])*random(state)
+        p.width,p.length=c.width,c.length
+        p.floor=request.floor
+        p.yaw0=random(state)*2*math.pi
+        p.phase=random(state)*math.pi*2
+        p.spin=(c.tumble[1]+(c.tumble[2]-c.tumble[1])*random(state))*(random(state)<.5 and -1 or 1)
+        local color=c.palette[math.floor(random(state)*#c.palette)+1]
+        local shade=c.shade[1]+(c.shade[2]-c.shade[1])*random(state)
+        p.tint.x,p.tint.y,p.tint.z=math.min(1,color[1]*shade),math.min(1,color[2]*shade),math.min(1,color[3]*shade)
+        p.scale.x,p.scale.y,p.scale.z=p.size*p.width*.4,p.size*p.length*.4,p.size*p.width*.4
+        go.set(p.url,"tint",p.tint)
+        go.set_position(vmath.vector3(p.x,p.y,p.z),p.id)
+        go.set_scale(p.scale,p.id)
+    end
+end
+-- Once per frame: a human kart that has taken the flag gets its confetti (once). Read from the race state, no listener; nothing is written to the race.
+function M.celebrate(state,session)
+    local track=session.track and data.tracks[session.track.id or ""]
+    local profile=track and track.atmosphere and track.atmosphere.confetti
+    local humans=session.humans
+    if not profile or not humans or session.rewind_playback then return end
+    for _,h in pairs(humans) do
+        local id=h.entrant_id or 1
+        local d=session.race.drivers[id]
+        local k=session.karts[id]
+        if d and k and d.finished and not state.celebrated[id] then
+            state.celebrated[id]=true
+            M.confetti(state,{profile=profile,x=k.x,y=k.y or 0,z=k.z,yaw=k.yaw or 0,vx=k.vx or 0,vz=k.vz or 0,floor=(k.y or 0)-(k.ride or .28)})
+        end
     end
 end
 return M

@@ -3,6 +3,7 @@ local motion=require "game.core.environment.motion"
 local presentation=require "game.core.audio.presentation"
 local gimmicks=require "game.core.track.gimmicks"
 local fx=require "game.core.environment.fx"
+local cheer=require "game.core.environment.cheer"
 local quality=require "game.render.quality"
 local visual=require("game.content.foundation.weather").visual
 local M={}
@@ -26,7 +27,7 @@ function M.class(asset)
     if asset and asset:find("^crowd%-") then return "crowd" end
 end
 function M.new(config,fog,weather)
-    local state={objects={},time=0,fx=fx.new(config,nil,weather)}
+    local state={objects={},time=0,fx=fx.new(config,nil,weather),cheer=cheer.new()}
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
@@ -58,6 +59,7 @@ function M.new(config,fog,weather)
 end
 function M.reset(state)
     state.time=0
+    cheer.reset(state.cheer)
     fx.reset(state.fx)
     for _,item in ipairs(state.objects) do
         item.angle=nil;native.reset(item)
@@ -69,6 +71,7 @@ function M.step(state,session,dt)
     local paused=session.race.paused
     if not paused then state.time=state.time+dt end
     fx.step(state.fx,session,dt)
+    cheer.step(state.cheer,session,dt)         -- the arena's swell (AP-12), before anything reads the energy
     local energy,solo,pulse,beat=presentation.values(session)
     local q=quality.current()
     local focus=session.karts[session.devcap_target or 1]
@@ -220,6 +223,12 @@ function M.step(state,session,dt)
             go.set_position(vmath.vector3(p[1]+ox,p[2]+oy,p[3]+oz),item.id)
             local size=(entry.scale or 1)*scale
             if intensity<=0 then size=.001 end
+            -- the arena's swell (AP-12): the flame towers flare, the crowd jumps higher; 1 on every other track and without a swell
+            local boost=cheer.boost(session,item.class)
+            if boost~=1 then
+                if c.type=="flicker" then size=size*boost end
+                if c.type=="oscillate" and item.class=="crowd" then go.set_position(vmath.vector3(p[1]+ox,p[2]+oy*boost,p[3]+oz),item.id) end
+            end
             if c.type=="flicker" then go.set_scale(vmath.vector3(size*squash,size,size*squash),item.id) else go.set_scale(size,item.id) end
             local color=entry.tint or {1,1,1}
             go.set(item.model,"tint",vmath.vector4(color[1]*intensity,color[2]*intensity,color[3]*intensity,1))

@@ -1,0 +1,73 @@
+-- The arena answers the race (Sprint 3, AP-12; docs/engineering/vfx-sprint-3/04-metal-world-effects.md, Iron Chorus): a swell of the music energy that the crowd, the flame towers, the emissive accents and the
+-- stage light pools already read (game/core/audio/presentation.lua), started by three events of the race and by nothing else: the race starts (GO), a human kart starts its last lap, a human kart takes the flag.
+-- NOT a beat: the audible music of the track has its own tempo and phase, nothing here claims a rhythm (the profile in vfx.json `tracks.<id>.atmosphere` says why). A track without that profile has no cheer:
+-- `session.cheer` stays nil and everything reads what it read before.
+-- State, not events: the edges are found by reading the race (`race.go_serial`, `drivers[i].laps`, `drivers[i].finished`) once per frame; no listener, nothing is written to the race. Visual only.
+local data=require "game.content.foundation.vfx"
+local M={}
+function M.new() return {value=0,target=0,go=nil,final={},finished={}} end
+-- A restart or a cut: the arena forgets what it was cheering.
+function M.reset(state)
+    state.value,state.target,state.go=0,0,nil
+    state.final,state.finished={}, {}
+end
+local function profile(session)
+    local track=session.track and data.tracks[session.track.id or ""]
+    return track and track.atmosphere and track.atmosphere.cheer or nil
+end
+local function calm()
+    local ok,prefs=pcall(require,"game.core.preferences.runtime")
+    if not ok then return false end
+    return prefs.get("accessibility.reduced_flashing")==true or prefs.get("accessibility.reduced_motion")==true
+end
+local function kick(state,gain) if gain and gain>state.target then state.target=gain end end
+-- Once per frame. Sets `session.cheer` (0..cap) and returns it; nil without a profile.
+function M.step(state,session,dt)
+    local p=profile(session)
+    if not p then session.cheer=nil;return nil end
+    local race=session.race
+    if race.paused then return session.cheer or 0 end
+    -- the three events, found as edges of the race state
+    if race.phase=="racing" and race.go_serial and state.go~=race.go_serial then state.go=race.go_serial;kick(state,p.go) end
+    local humans=session.humans
+    if humans then
+        for _,h in pairs(humans) do
+            local id=h.entrant_id or 1
+            local d=race.drivers[id]
+            if d then
+                if d.finished then
+                    if not state.finished[id] then state.finished[id]=true;kick(state,p.finish) end
+                elseif d.laps>=(session.track.laps or 0)-1 and (session.track.laps or 0)>1 and not state.final[id] then
+                    state.final[id]=true;kick(state,p.final_lap)
+                end
+            end
+        end
+    end
+    -- the swell follows its target, the target dies away
+    state.target=state.target*math.exp(-dt/p.decay)
+    if state.target<.004 then state.target=0 end
+    state.value=state.value+(state.target-state.value)*(1-math.exp(-p.attack*dt))
+    if state.value<.004 and state.target==0 then state.value=0 end
+    local v=state.value
+    if v>0 and calm() then v=v*p.calm end
+    session.cheer=v
+    return v
+end
+-- The energy the arena shows: the music's own energy plus the swell, never more than the profile's cap (`cap` is also the most the shader and the light pools take: lighting.lua clamps at 1.4).
+function M.energy(session,energy)
+    local c=session.cheer
+    if not c or c<=0 then return energy end
+    local p=profile(session)
+    local cap=p and p.cap or 1.6
+    local total=energy+c
+    return total>cap and (energy>cap and energy or cap) or total
+end
+-- How much bigger a prop of this class is while the arena cheers: the flame towers flare (`flame` of the profile) and the crowd jumps higher (`crowd`): 1 without a swell, on every other track, for any other class.
+function M.boost(session,class)
+    local c=session.cheer
+    if not c or c<=0 or (class~="fire" and class~="crowd") then return 1 end
+    local p=profile(session)
+    local gain=p and (class=="fire" and p.flame or p.crowd)
+    return 1+(gain or 0)*c
+end
+return M

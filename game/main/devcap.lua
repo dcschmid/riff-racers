@@ -81,6 +81,12 @@ function M.attach(self,session)
     st.target=1
     st.log=st.active or cfg("cap_log","0")=="1"
     st.fx=cfg("cap_fx","0")=="1";st.next_fx=0
+    if cfg("cap_fx_arena_off","0")=="1" then
+        -- (AP-12 A/B) the same build without the arena atmosphere of the track: the profile is taken away before anything reads it. Development only.
+        local data=require "game.content.foundation.vfx"
+        for _,track in pairs(data.tracks) do track.atmosphere=nil end
+        print("CAPFIXTURE arena atmosphere off (racing.cap_fx_arena_off): A/B")
+    end
     if cfg("cap_fx_unbounded","0")=="1" then
         -- (AP-11 measurement) take every limit of the cue gate away, so that the census sees the real demand: the most cues of each kind that are alive at once. Development only.
         local data=require "game.content.foundation.vfx"
@@ -171,7 +177,7 @@ local function fx_sample(st,self,session)
         return out
     end
     local quality=require("game.render.quality").current()
-    emit(nil,st,"CAPFX",{q={particles=quality.particles,smoke=quality.smoke,sparks=quality.sparks},denied=self.effects and self.effects.denied,n=total,vis=vis,near25=near25,near60=near60,smoking=smoking,smoking_vis=smoking_vis,pool=live,pool_contact=contact,
+    emit(nil,st,"CAPFX",{cheer=session.cheer,celebrated=self.effects and self.effects.celebrated,q={particles=quality.particles,smoke=quality.smoke,sparks=quality.sparks},denied=self.effects and self.effects.denied,n=total,vis=vis,near25=near25,near60=near60,smoking=smoking,smoking_vis=smoking_vis,pool=live,pool_contact=contact,
         hits=gate_totals(self.effects and self.effects.hits),jumps=gate_totals(self.effects and self.effects.jumps)})
 end
 local function sample(st,session)

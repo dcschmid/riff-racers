@@ -10,7 +10,15 @@
   },
   "tracks": {
     "default": {"intensity": 1.0, "max_active_scale": 1.0},
-    "iron_chorus": {"intensity": 1.0, "max_active_scale": 1.0},
+    "iron_chorus": {"intensity": 1.0, "max_active_scale": 1.0,
+      "atmosphere": {
+        "note": "Iron Chorus arena atmosphere (Sprint 3, AP-12), a design choice, not a measurement. Events, never a beat: the game has a visual beat clock of 148 BPM (the metal world's music.bpm) but the audible music of this track runs at a stable 110 BPM (onset autocorrelation of the shipped loop, every 20 s window; no periodicity at 148: tools/vfx_music_tempo.py) and starts at its first play, not at the race start: nothing here is locked to a rhythm. cheer: the arena answers three race events with a swell of the music energy that the crowd, the flame towers, the emissive accents and the stage light pools already read (game/core/audio/presentation.lua), and the flame towers grow by `flame` and the crowd jumps `crowd` higher while it lasts: go (the race starts), final_lap (a human kart starts its last lap), finish (a human kart takes the flag); the swell rises at `attack` per second, falls with a time constant of `decay` seconds and the total energy never exceeds `cap`; with reduced flashing or reduced motion it is multiplied by `calm`. confetti: when a human kart takes the flag, `count` flakes in the arena palette (ember orange, gold, brushed steel, electric blue, violet) rise and float down over the kart: they reuse the 18-object spark pool (rank: the player's own), live `life` seconds, leave the scene before they land and tumble at `tumble` rad/s.",
+        "cheer": {"go": 0.8, "final_lap": 0.45, "finish": 1.1, "attack": 6.0, "decay": 2.0, "cap": 1.6, "calm": 0.4, "flame": 0.45, "crowd": 0.9},
+        "confetti": {"count": 14, "palette": [[1.00, 0.40, 0.08], [1.00, 0.78, 0.20], [0.75, 0.78, 0.85], [0.25, 0.50, 1.00], [0.55, 0.35, 1.00]],
+                     "ahead": 5.5, "height": [2.5, 6.0], "gap": 3.5, "spread": 11.0, "inherit": 0.85, "speed": [0.5, 2.5], "up": [1.5, 4.0], "gravity": 3.0, "life": [1.3, 1.7],
+                     "size": [2.0, 2.8], "width": 1.7, "length": 0.6, "tumble": [4.0, 9.0], "shade": [0.8, 1.15]}
+      }
+    },
     "razorline_riot": {"intensity": 1.0, "max_active_scale": 1.0},
     "cathedral_of_ash": {"intensity": 1.0, "max_active_scale": 1.0},
     "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0},
