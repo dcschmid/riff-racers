@@ -73,6 +73,21 @@ SCENARIOS = {
         track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
         review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=8', 'racing.review_input=throttle:0-60,left:1.0-1.5'], spark=True,
         offsets=[-0.1, 0.0, 0.1, 0.25, 0.5], episodes=2),
+    'spark_razor': dict(
+        title='wall hit on Razorline Riot: the metal barrier (flat straight, node 366, 22 m/s, left from 1.0 s)',
+        track='razorline_riot', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=366', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-2.6'], spark=True,
+        offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=1),
+    'spark_forge': dict(
+        title='wall hit on Thunderforge: the metal barrier (flat straight, node 261, 22 m/s, left from 1.0 s)',
+        track='machine_reign', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=261', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-2.6'], spark=True,
+        offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=1),
+    'spark_coop': dict(
+        title='wall hit in local co-op (split screen, two human karts; Iron Chorus flat straight, node 362, kart 1 steers into the barrier)',
+        track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-2.2', 'racing.review_coop=1'], spark=True, coop=True,
+        offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=1),
     'spark_field': dict(
         title='twelve AI karts, dry (Razorline Riot, camera on kart 1): the contact sparks of the field',
         track='razorline_riot', seconds=90, kart=1, rig='rear34', weather=['racing.weather=off'],
@@ -139,7 +154,7 @@ def capture(args):
         t0, log = old['ffmpeg']['grab_started'], (out / (stem + '-engine.log')).read_text(errors='replace')
         result['ffmpeg'] = old['ffmpeg']
     else:
-        with Engine(out, configs=configs, size=size) as engine:
+        with Engine(out, configs=configs, size=size, backend=args.backend) as engine:
             engine.wait_for(r'RR_EV \{[^}]*"event":"phase"[^}]*"phase":"racing"', 240, 'racing phase')
             time.sleep(.2 if not spec.get('field') else 1)
             t0 = time.time()
@@ -147,7 +162,8 @@ def capture(args):
             result['ffmpeg'] = {'returncode': run.returncode, 'stderr': run.stderr[:300], 'wall_s': round(time.time() - t0, 2), 'grab_started': round(t0, 3)}
             log = engine.log()
         (out / (stem + '-engine.log')).write_text(log)
-        result['gpu_line'] = next((line for line in log.splitlines() if 'Vulkan device selected' in line), 'NOT FOUND')
+        result['backend'] = args.backend
+        result['gpu_line'] = next((line for line in log.splitlines() if 'Vulkan device selected' in line or 'GL_RENDERER' in line or 'OpenGL' in line and 'INFO' in line), 'NOT FOUND')
     events, cams, samples = parse(log, spec['kart'])
     wides = [c['w'] for c in cams if str(c.get('mode', '')).endswith(('wide', 'v7'))]
     cut_w = wides[-1] if wides else None
@@ -157,22 +173,32 @@ def capture(args):
             break
         cuts = cut_times(video, threshold)
     result['scene_cuts_s'] = cuts
-    if cut_w is None or not cuts:
+    if (cut_w is None or not cuts) and not spec.get('coop'):
         result['status'] = 'BLOCKED: no camera cut found'
         write_json(out / (stem + '.json'), result)
         raise Blocked(result['status'])
-    # every calibration cut: the scene cut nearest to where the wall clock says it should be
-    pairs = []
-    for w in wides:
-        near = min(cuts, key=lambda c: abs(c - (w - t0)))
-        if abs(near - (w - t0)) < 3:
-            pairs.append((w, near))
-    cut_v = pairs[-1][1] if pairs else min(cuts, key=lambda c: abs(c - (cut_w - t0)))
-    slope = 1.0
-    if len(pairs) >= 2 and pairs[-1][0] - pairs[0][0] > 20:
-        slope = (pairs[-1][1] - pairs[0][1]) / (pairs[-1][0] - pairs[0][0])
-    offset = cut_v - slope * (cut_w - t0)             # video time = slope * (wall time - grab start) + offset
-    result['sync'] = {'cut_wall': cut_w, 'cut_video_s': cut_v, 'offset': round(offset, 4), 'slope': round(slope, 6), 'calibration_cuts': len(pairs), 'grab_latency_s': round(cut_v - (cut_w - t0), 3)}
+    if not cuts:
+        # split screen: the camera plan cuts only kart 1's half of the window, which no whole-frame cut detector sees. The wall clock is used with the typical grab latency of the single-screen takes of
+        # the same engine (measured: -0.11 to -0.12 s); a 12 s take does not drift measurably (slope 1.0 in every take of this tool)
+        slope, offset, pairs = 1.0, -0.115, []
+        result['sync'] = {'offset': offset, 'slope': slope, 'calibration_cuts': 0, 'note': 'ASSUMED: typical grab latency of the single-screen takes (no full-frame cut in split screen)'}
+    else:
+        # every calibration cut: the scene cut nearest to where the wall clock says it should be
+        pairs = []
+        for w in wides:
+            near = min(cuts, key=lambda c: abs(c - (w - t0)))
+            if abs(near - (w - t0)) < 3:
+                pairs.append((w, near))
+        cut_v = pairs[-1][1] if pairs else min(cuts, key=lambda c: abs(c - (cut_w - t0)))
+        slope = 1.0
+        if len(pairs) >= 2 and pairs[-1][0] - pairs[0][0] > 20:
+            slope = (pairs[-1][1] - pairs[0][1]) / (pairs[-1][0] - pairs[0][0])
+        offset = cut_v - slope * (cut_w - t0)             # video time = slope * (wall time - grab start) + offset
+        result['sync'] = {'cut_wall': cut_w, 'cut_video_s': cut_v, 'offset': round(offset, 4), 'slope': round(slope, 6), 'calibration_cuts': len(pairs), 'grab_latency_s': round(cut_v - (cut_w - t0), 3)}
+        if args.latency is not None:             # the scene-cut detector can latch on another cut (seen once: +0.36 s against -0.11 s in every other take): a latency measured in the same engine and setup overrides it
+            result['sync']['detected_offset'] = result['sync']['offset']
+            offset, slope = args.latency, 1.0
+            result['sync'].update({'offset': offset, 'slope': slope, 'note': 'OVERRIDDEN with --latency (the detected cut gave %.3f s)' % result['sync']['detected_offset']})
     result['events'] = {e: sum(1 for x in events if x['e'] == e) for e in sorted({x['e'] for x in events})}
     jobs = []
     if spec.get('spark'):             # frames around the moments a contact really threw sparks (the CAPSPARK lines of game/main/devcap.lua)
@@ -246,6 +272,8 @@ def main():
     c.add_argument('--label', required=True)
     c.add_argument('--out', required=True)
     c.add_argument('--reuse', action='store_true')
+    c.add_argument('--backend', choices=('vulkan', 'opengl'), default='vulkan', help='graphics adapter of the engine (the combined engine carries both)')
+    c.add_argument('--latency', type=float, default=None, help='video time = wall time - grab start + LATENCY, instead of the detected camera cut (typical here: -0.115)')
     c.add_argument('--kart', type=int, default=0, help='the kart the camera follows (default: the scenario\'s)')
     s = sub.add_parser('sheet')
     s.add_argument('--scenario', required=True, choices=sorted(SCENARIOS))

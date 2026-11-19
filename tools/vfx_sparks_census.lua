@@ -66,5 +66,5 @@ for _,id in ipairs(wanted) do
     local why={};for k,n in pairs(state.refused) do why[#why+1]=k.."="..n end;table.sort(why)
     print(string.format("%-18s %5.0f %7d %6d %8d %8d %8d %9d | %-26s | %s",id,session.race.elapsed,#episodes,medium_plus,landings,hard,state.requests,peak,table.concat(kinds," "),table.concat(why," ")))
     print(string.format("   contact impact speeds m/s: median %.1f  p90 %.1f  max %.1f   first 10 s (mass start): %d spark requests   objects created beyond the pool: %d",q(episodes,.5),q(episodes,.9),q(episodes,1),start_requests,made-18))
-    made=18
+    made=0
 end
