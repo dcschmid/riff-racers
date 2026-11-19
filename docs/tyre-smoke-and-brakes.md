@@ -8,9 +8,12 @@ glow once they get too hot. It applies to every kart (all six models, human and 
 
 - **Hard brake** (brake input at least 0.7, rolling forward faster than 7 m/s, dry road, kart on the ground): all four wheels lock within about a
   twentieth of a second, stand still while the kart slides on, and smoke. They turn again below 3.5 m/s. A light brake locks nothing.
-- **Hand brake** (the drift button, `k.drifting`): the rear pair locks and smokes with a thinner veil (85 %); the front pair keeps rolling.
+- **Hand brake** (the drift button, `k.drifting`): the rear pair locks and smokes with a thinner veil (at most 85 %); the front pair keeps rolling. Since Sprint 3 / AP-07 the
+  drift smoke follows the **slide** of the kart and its **boost tier**, starts as a thin veil at the wheels and runs out behind the kart (details, measurements and parameters:
+  `docs/engineering/vfx-sprint-3/03-driving-effects.md`, section Drift).
 - **Smoke**: soft grey-white puffs from the contact patch of every locked wheel. They trail behind at the kart's speed, rise slowly, spread
-  (a drift flings them sideways) and fade over about 1.3 s. More speed, more smoke; nothing below 3 m/s.
+  (a drift flings them sideways) and fade over about 1.3 s. More speed, more smoke; nothing below 3 m/s. A puff is born with the smoke its wheel made at the moment it was
+  emitted (the kart hands the shader the smoke of the last 1.75 s), so a cloud grows from the wheels backwards and thins out behind the kart.
 - **Brake discs**: each wheel has a slotted disc between its spokes (steel when cold). Braking puts heat in (the front pair 100 %, the rear 60 %), the hand brake adds a little
   to the rear, airflow and time take it out (a standing kart keeps its discs hot for seconds). Past a threshold the disc glows dull red, then orange,
   then yellow-white, and feeds the bloom like a lamp. One full stop from top speed only just lights the front discs; two or three in a row make them

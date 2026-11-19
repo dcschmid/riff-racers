@@ -189,7 +189,7 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 
 | Paket | Nutzt | Hinweis |
 |---|---|---|
-| AP-07 Driftqualm | Zustand `grip_loss` (`drifting`, `session.tyres`), `drift_start`/`drift_boost` | Drift-Ende aus der Zustandskante; in der Wiedergabe nur Zustand |
+| AP-07 Driftqualm | Zustand `grip_loss` (`drifting`, `session.tyres`), `drift_start`/`drift_boost` | **Umgesetzt (`03-driving-effects.md`)**: nur Zustand (`drifting`, `drift_tier`, Schlupf aus `vx/vz/yaw`), **kein** Ereignis und **nicht** der Helfer: so gibt es keinen Doppeltrigger, und die Wiedergabe funktioniert; Drift-Ende = Kante des Zustands samt Auslauf |
 | AP-08 Oberflächenkontakte | `grip_loss`, `kart.surface`, Wetterzustand | |
 | AP-09 Kollisions- und Metallfunken | `collision_kart`, `collision_wall`, `wall_scrape` | **erster Verbraucher des Helfers**; Entprellung und Klassen sind schon da |
 | AP-10 Sprung/Flug/Landung | `jump_takeoff`, `landing`, `landing_bonus` | Flug = `grounded` falsch |

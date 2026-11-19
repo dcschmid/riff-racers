@@ -1,0 +1,203 @@
+# Sprint 3 — Fahrdynamik-Effekte
+
+Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**. Bremsen, Boost und Landung folgen in eigenen Abschnitten (AP-08 ff.).
+Nichts hier verändert Fahrphysik, Driftmechanik, KI, Boxenstrategie, Wetter, Rewind oder Audio; die Effekte lesen den Kartzustand und schreiben nichts zurück (Test: `tests/test_vfx_events.py`, „Effektmodule schreiben nie ins Rennen“).
+
+# Drift (AP-07)
+
+## 1. Ergebnis in Kürze
+
+* Der Driftqualm war ein **Schalter**: ab dem ersten Driftbild stand eine gleichbleibende Wolke (85 % der Tempo-Stärke), und der Shader blendete die **ganze Rauchspur auf einmal** ein, rund 29 m hinter dem Kart schon nach 0,1 s. Beim Loslassen verschwand sie ebenso hart.
+* Jetzt folgt der Qualm dem **Querrutschen** des Karts und der **Boost-Stufe**, beginnt als dünner Schleier an den Hinterrädern, wächst über etwa 0,4 s und läuft nach dem Loslassen über rund 0,5 s hinter dem Kart aus. Ab Stufe 2 ist er genau so dicht wie vorher, **nie dichter** (Gegner und Strecke werden nicht stärker verdeckt).
+* Gemessen an 40 Drift-Anfängen und 64 Drift-Enden echter KI-Rennen: größte Dichteänderung pro Bild **−83 % (Start) und −77 % (Ende)**, Spurlänge 0,1 s nach dem Start **29 m → 0,5 m**, Restdichte 0,5 s nach dem Ende **1 % → 60 %** (Abschnitt 6).
+* Engine-Bilder von einem echten Rennen (gleiche Rennzeit im HUD) liegen bei: `drift/drift-before-after-start.jpg`, `drift/drift-before-after-end.jpg`.
+* Skalierung auf zwölf Fahrer: die **Gesamtdichte aller Wolken sinkt** (Mittel −15 bis −26 %), die CPU-Kosten steigen im schlechtesten Fall auf 53 µs je Bild (Lua 5.4; 0,3 % des 60-Hz-Budgets) (Abschnitt 8).
+* Nicht angefasst: Drift-Physik, Driftereignisse, Funken (`feedback/effects.lua`), Reifenspuren, Gischt, Bremsqualm-Logik.
+
+## 2. Ist-Befund: welche Signale es wirklich gibt
+
+Spieler und KI fahren über **denselben Controller** (`game/core/kart/controller.lua`, Schritt in `game/main/runtime.lua`); die KI liefert nur andere Eingaben (`ai_driver.step` → `controls`, `game/main/runtime.lua:192`; die Driftentscheidung `ai.drift` in `game/core/ai/driver.lua:74,189`), die in dasselbe `controller.step` gehen (`runtime.lua:239`). `game/core/racers/view.lua:279` ruft `tyres.step` für **jedes** Kart jedes Bild auf. Es gibt keinen Spieler-Sonderweg.
+
+| Signal | Feld / Ereignis | Quelle | Spieler | KI | Replay (Riff Rewind) | Genutzt |
+|---|---|---|:-:|:-:|:-:|---|
+| Drift aktiv | `k.drifting` | `controller.lua:38-40,60` (Taste, am Boden, Straße, > 8 m/s, Lenkung > 0,18) | ja | ja | ja (`snapshot.lua:11`) | ja |
+| Boost-Stufe | `k.drift_tier` 0..3 | `controller.lua:54-58` (Schwellen 0,65 / 1,5 / 2,5 s Ladung) | ja | ja | ja (`snapshot.lua:15`) | ja |
+| Ladung | `k.charge` | `controller.lua:53` | ja | ja | nein | nein (die Stufe genügt) |
+| Auslaufzeit | `k.drift_exit` | `controller.lua:50,62` (0,22 s erhöhter Grip nach dem Loslassen) | ja | ja | nein | nein (der Schlupf bricht danach schon nach 0,05 s zusammen, Abschnitt 4) |
+| Tempo, Richtung | `k.speed`, `k.vx`, `k.vz`, `k.yaw` | Controller | ja | ja | ja | ja |
+| Gripverlust / Querrutschen | **abgeleitet**: `|vx·cos(yaw) − vz·sin(yaw)| / speed` | kein eigenes Feld | ja | ja | ja | ja |
+| Boden, Untergrund | `k.grounded`, `k.surface`, `tyres.dry(session)` | Controller, Wetter | ja | ja | ja | ja (kein Qualm in der Luft, auf Gras, nass: unverändert) |
+| Bus-Ereignisse | `drift_start` (`controller.lua:56`), `drift_charge` (:57), `drift_boost` (:48) | Rennbus | ja | ja | **nein** (leerer Bus, `06-vfx-architecture.md` §1) | **nein** |
+
+**Entscheidung: der Qualm hört auf keine Ereignisse.** Er liest nur Zustand. Damit gibt es **keinen doppelten Trigger** (der Bus kennt `drift_start` bis 0,117 s Abstand zum Flackern, `06-vfx-architecture.md` §3), und er funktioniert im Replay. Die AP-06-Profile `drift_start/_charge/_boost` bleiben für Funken, Töne und spätere Pakete.
+
+## 3. Ist-Befund: was der Qualm vorher tat
+
+Alter Stand `cd2cbc5` (`game/core/racers/tyres.lua:64-72`, `game/render/wx_smoke.vp`):
+
+| Nr | Befund | Beleg |
+|---|---|---|
+| D-1 | Handbremse = Schalter: Ziel `amount × 0,85`, unabhängig von Querrutschen und Stufe | `tyres.lua:70` |
+| D-2 | Anstieg mit 14/s: ein Bild fügt bis zu 20 % der vollen Stärke hinzu | Rechnung: `0,85 × min(1, 14 / 60)` = 0,20 je Bild (`SMOKE_ON`) |
+| D-3 | Der Shader entscheidet über das Dasein eines Qualmstücks am **jetzigen** Wert: steigt der Wert, erscheinen die Stücke **entlang der ganzen Spur** (Alter bis 1,7 s, 0,8 × Tempo hinter dem Rad) auf einmal | `wx_smoke.vp` (`exist` aus `power`) |
+| D-4 | Beim Loslassen dasselbe rückwärts: die Spur verschwindet in ≈ 0,2 s | Simulation, Abschnitt 6 |
+| D-5 | Kein Halten: flackert der Drift (14 von 182 Drifts starten < 0,5 s nach einem Ende neu), flackert der Qualm mit | Zensus, Abschnitt 4 |
+| D-6 | `tyre_smoke.sample` setzt den Qualm in der Luft sofort auf 0 | `tyre_smoke.lua` (alter `sample`) |
+
+D-3 ist die Hauptursache des „harten Pop-ins“: Er ist in der Geometrie des GPU-Feldes angelegt (die Position eines Stücks folgt aus Alter und aktueller Kartlage, nicht aus einem Verlauf), nicht in den Parametern.
+
+## 4. Messung: wie echte Drifts aussehen
+
+`tools/vfx_drift_census.lua` (analytischer Rennaufbau, zwölf KI-Karts, Headliner, Seed 731, 100 s je Strecke). **182 Drifts** auf fünf Strecken:
+
+| Strecke | Drifts | Dauer Median | größter Schlupf im Drift (Median) | Stufe 3 erreicht | Neustart < 0,5 s |
+|---|---:|---:|---:|---:|---:|
+| Iron Chorus | 30 | 1,25 s | 0,14 | 10 | 3 |
+| Razorline Riot | 40 | 0,82 s | 0,11 | 5 | 3 |
+| Into the Cathedral | 32 | 1,50 s | 0,13 | 6 | 4 |
+| Thunderforge | 57 | 1,48 s | 0,11 | 16 | 2 |
+| Frostfire Run | 23 | 1,23 s | 0,10 | 5 | 2 |
+| **alle** | **182** | 0,8 bis 1,5 s | 0,10 bis 0,14 | **42** | **14** |
+
+Schlupf (Quer-Tempo ÷ Tempo), Mittel über die fünf Strecken: **+0,00 s: 0,03 · +0,05 s: 0,05 · +0,1 s: 0,06 bis 0,08 · +0,3 s: 0,08 bis 0,11 · +0,8 s: 0,11 bis 0,17**. Nach dem Loslassen: **−0,1 s: 0,07 bis 0,10 → +0,05 s: 0,013 bis 0,018 → +0,1 s: 0,008 bis 0,012**. Anfangstempo im Median 25 m/s (Minimum 14,7). Höchste erreichte Stufe: 0 in 55, 1 in 50, 2 in 35, 3 in 42 Drifts. Ein Zehntel der Drifts bleibt unter 0,04 bis 0,07 Schlupf (je nach Strecke), die Hälfte erreicht 0,10 bis 0,14.
+
+Folgen für den Entwurf: (a) Der Schlupf wächst über etwa 0,8 s, ein Qualm, der dem Schlupf folgt, beginnt von selbst sanft. (b) Er bricht nach dem Loslassen innerhalb von 0,05 s zusammen, **nur** am Schlupf gemessen würde der Qualm also genauso hart enden: das Auslaufen muss aus dem Verlauf kommen (Abschnitt 5). (c) Die Skala muss bei 0,08 voll sein, nicht bei 0,12; mit 0,12 war der Qualm bei einem Drift mit kleinem Schlupf auf den Engine-Bildern kaum zu sehen (erster Versuch, verworfen).
+
+## 5. Umsetzung
+
+### Signalfluss
+
+```
+Controller (Spieler und KI)  →  tyres.step (view.lua, je Bild, je Kart)  →  session.tyres[i]
+     k.drifting, k.drift_tier,        Hüllkurve  drift_smoke / brake_rear / smoke_front        │
+     vx, vz, yaw, speed, grounded     Verlauf    trail_front[1..8], trail_rear[1..8]           ▼
+                                                                         render/tyre_smoke.lua
+                                                                         (48 Vektoren wx_hist) → wx_smoke.vp
+```
+
+* **`game/core/racers/tyres.lua`** (reine Lua-Funktionen, getestet): zwei Hüllkurven für die Hinterachse, die Bremse (wie vorher) und der Drift (neu); der Renderer sieht die dickere. Dazu der **Verlauf**: ein Ring der letzten 1,75 s (ein Eintrag je 1/40 s, 72 Einträge), aus dem acht Werte im Abstand von 0,25 s an den Renderer gehen. Ein Kart ohne Qualm kostet einen Vergleich.
+* **`game/render/tyre_smoke.lua`** kopiert den Verlauf von zwölf Karts in 48 wiederverwendete Vektoren (Vorderachse 0 bis 3 und 4 bis 7, Hinterachse ebenso). Der Verlauf läuft in der Luft weiter (bereits ausgestoßene Stücke bleiben), der eines Zielfahrers wird verworfen. Ein Kart zählt als aktiv, solange sein Verlauf sichtbar ist, nicht nur sein Jetzt-Wert.
+* **`game/render/wx_smoke.vp`**: ein Stück existiert mit dem Qualm, den sein Rad **bei der Emission** (jetzt − Alter) hatte, nicht mit dem von jetzt. Der Wert wird aus dem Verlauf des Karts bei `Alter / 0,25 s` linear gelesen. Sonst unverändert (Geometrie, Größen, Alpha, Dunst).
+* **`game/render/wx_smoke.material`**: eine neue Konstante `wx_hist[48]` (`tests/test_weather_assets.py` prüft, dass Shader und Material übereinstimmen). Kein neues Asset, keine neue Textur, kein neues Material, **`game.project` unberührt**.
+
+### Parameter (`game/core/racers/tyres.lua`, oben im Kopf)
+
+| Konstante | Wert | Wirkung |
+|---|---|---|
+| `DRIFT_SLIP_FROM` / `DRIFT_SLIP_FULL` | 0,01 / 0,08 | Schlupf, ab dem der Qualm wächst, und bei dem er voll ist (geglättet) |
+| `DRIFT_FLOOR` | 0,45 | Anteil des Qualms ohne Schlupf (der gesperrte Hinterradsatz macht einen Schleier schon am Anfang) |
+| `DRIFT_TIER` | 0,7 / 0,85 / 1 / 1 | Verstärkung je Stufe 0..3; ab Stufe 2 gleich dem alten Wert |
+| `HAND_SMOKE` | 0,85 | **unverändert**: Höchstwert, nie dichter als vorher |
+| `DRIFT_ON` / `DRIFT_OFF` | 5 / 3,5 je s | Anstieg über ≈ 0,4 s, Abnahme über ≈ 0,3 s, zeitbasiert (`1 − e^(−rate·dt)`), nicht bildbasiert |
+| `HAND_HOLD` | 0,15 s | ein Drift, der kurz aus- und wieder anspringt, behält seinen Qualm |
+| `TRAIL_N` / `TRAIL_STEP` | 8 / 0,25 s | Verlauf bis 1,75 s (ein Stück lebt höchstens 1,7 s) |
+| `JUMP` | 7 m | springt ein Kart weiter in einem Schritt (Respawn, Replay-Schnitt), wird der Verlauf gelöscht |
+
+Unverändert und getestet: kein Qualm unter 3 m/s, in der Luft, auf Gras, auf nasser oder verschneiter Straße (dort übernimmt die Gischt); Bremse und Sperren (`LOCK_*`, `SMOKE_ON/OFF`, Hitze) bleiben in jedem vorhandenen Testfall gleich.
+
+### Nebenwirkung, offen genannt
+
+Der Bremsqualm teilt Hinterachse, Vorderachse und Shader. Er bekommt denselben Verlauf, also **denselben weichen Anfang und Auslauf** (die Dichte im Stand der Sperre ist unverändert, durch die vorhandenen Tests belegt). Ein Bildvergleich der Bremse ist **NOT TESTED** (gehört zu AP-08). In beiden Engine-Aufnahmen steht nach dem Drift-Ende bei +1,0 s ein Bremsqualm (die KI bremst vor der Kurve); er sieht in alt und neu ähnlich aus.
+
+## 6. Vorher / Nachher
+
+### Bilder (Engine, echtes Rennen)
+
+Razorline Riot, Seed 731, zwölf KI-Karts, Kamera `rear34` am Kart 12, Vulkan auf AMD Radeon 890M (`INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)`), 1280×720, 60 fps `x11grab`. Beide Läufe fahren **dasselbe Rennen** (die Zahl der Drift-Anfänge stimmt für alle zwölf Karts überein, die von Kart 12 liegen in beiden Läufen bei 21,40 / 22,42 / 39,62 / 61,52 s); die Bilder sind über das Drift-Ereignis (`CAPEV drift_start`, Wanduhr) und einen Kameraschnitt im Video auf ein bis zwei Bilder genau ausgerichtet, die Rennzeit im HUD ist identisch.
+
+* `drift/drift-before-after-start.jpg`: Drift von Kart 12 bei 22,42 s, +0,05 / +0,15 / +0,3 / +0,8 s. **Alt** (links): schon bei +0,05 s steht eine dichte Spur beidseitig des Karts, bei +0,15 s die volle Wolke. **Neu** (rechts): bei +0,05 s kaum ein Schleier an den Rädern, bei +0,3 s ein erster Ballen, bei +0,8 s eine sichtbare, wachsende Wolke.
+* `drift/drift-before-after-end.jpg`: dasselbe Ende. Bei +0,0 s sind beide Bilder praktisch gleich dicht (Plateau = alter Wert); bei +0,3 s ist der alte Qualm **vollständig weg**, der neue läuft noch als schwacher Schleier aus. Bei +0,6 s und +1,0 s zeigen beide Bremsqualm (die KI bremst nach dem Boost), der Vergleich dort ist nicht aussagekräftig.
+* Grenze: der zweite Drift (39,62 s) liegt in einer Kurve, in der die Kamera am Außenrand steht; er ist als Bild nicht aussagekräftig und nicht beigelegt.
+
+### Zahlen (Simulation des Shaders auf echten Drifts)
+
+`tools/vfx_drift_sim.lua`: dieselben Kartzustände gehen durch die alte Tyre-Logik (Commit `cd2cbc5`) und durch die jetzige; das Vertex-Programm von `wx_smoke.vp` (Alter, Existenzschwelle, Alpha) wird auf der CPU für die Hinterräder jedes Karts nachgerechnet (2 Räder × 40 Stücke). **W** = Summe der Alpha-Werte aller Stücke (die Dichte der Wolke), **Reichweite** = Entfernung des am weitesten entfernten sichtbaren Stücks hinter dem Rad. Der Shader selbst läuft dabei **nicht**; die Engine-Bilder oben sind der Gegenbeleg. 5 Strecken × 100 s, 12 Karts.
+
+Start (40 Drifts ≥ 1,4 s mit sauberem Start, ohne Bremsqualm davor):
+
+| Maß | alt | neu |
+|---|---:|---:|
+| größte Änderung von W in einem Bild, erste 0,6 s | 2,73 | 0,48 (**−83 %**) |
+| W bei +0,1 s als Anteil von W bei +1,2 s | 76 % | 1,3 % |
+| Reichweite der Spur bei +0,1 s | 28,8 m | 0,5 m |
+
+Ende (64 Drifts ≥ 0,8 s, nach denen eine Sekunde lang weder Drift noch Bremssperre folgt):
+
+| Maß | alt | neu |
+|---|---:|---:|
+| größte Änderung von W in einem Bild, erste 1,0 s | 2,44 | 0,57 (**−77 %**) |
+| W bei +0,2 s als Anteil von W beim Ende | 18 % | 92 % |
+| W bei +0,5 s als Anteil von W beim Ende | 1 % | 60 % |
+
+Die Dichte ist im Mittel kleiner als vorher (W bei +1,2 s: 17,8 → 10,1), weil Drifts der Stufe 0 und 1 und mit wenig Schlupf dünner sind. **Ab Stufe 2 und Schlupf ≥ 0,08 ist sie genau der alte Wert** (Test `racers_tyres.lua`: „tier 2 with a real slide smokes as thick as the hand brake always did“).
+
+## 7. Testfälle: Start, Ende, Stillstand, Restart
+
+Alle in `tests/racers_tyres.lua` (reine Lua-Funktionen, Teil von `./tools/validate`), Ergebnis **PASS**:
+
+| Fall | Prüft |
+|---|---|
+| Start | die ersten 50 ms < 0,12; nach 0,2 s dicker, aber < 0,35; nach 0,8 s > 0,45; nie dünner, solange der Drift aufbaut; kein Bild fügt mehr als 3 % der vollen Stärke hinzu (alt 20 %); nie über `HAND_SMOKE` |
+| Stufe und Schlupf | Stufe 3 > 1,3 × Stufe 0; kein Schlupf = nur der Schleier (0,35 bis 0,55 des vollen Werts); Stufe 2 mit Schlupf 0,08 = **exakt der alte Wert** |
+| Ende | nach dem Loslassen nur abnehmend; nach 0,1 s > 60 % übrig, nach 0,5 s 10 bis 50 %, nach 1,5 s < 3 %; kein Bild nimmt mehr als 5 % weg (alt 7 %) |
+| Flackern | eine 0,1-s-Lücke senkt den Qualm um höchstens ein Fünftel |
+| Stillstand | bei 0, 1,5 und 3,4 m/s mit gesetzten Drift-Flags: Qualm 0, Verlauf 0 |
+| Luft, Gras, nass | Qualm 0 |
+| Verlauf | Muster `n × 0,25 s zurück` stimmt auf ein Bild genau mit dem Qualm von damals überein; nach 1,75 s ohne Qualm ist der Verlauf leer; gleiche Werte bei 30, 60 und 144 Bildern pro Sekunde |
+| Respawn, Restart | ein Sprung > 7 m und `tyres.reset` löschen Qualm und Verlauf; danach zieht nichts hinter dem Kart her |
+| Zwölf Karts | sechs driften, sechs rollen: nur die sechs qualmen, die anderen kosten nichts |
+
+Dazu die alten Fälle (Sperren, Haltezeit, Hysterese, Hitze, Glühen, Abkühlen, nass, Gras, Rückwärts) **unverändert**. Ergänzend: `tests/racers_view.lua` (Anbindung an den Renderer, Pause, Restart) und `tests/test_weather_assets.py` (Shader ↔ Material).
+
+## 8. Skalierung mit zwölf Fahrern
+
+Aus denselben 5 × 100 s Rennen (zwölf KI-Karts), Hinterräder:
+
+| Strecke | Karts mit Qualm, alt (Mittel / p95 / max) | Karts mit Qualm im Verlauf, neu | Gesamt-W alt (Mittel / p95 / max) | Gesamt-W neu |
+|---|---|---|---|---|
+| Iron Chorus | 2,0 / 6 / 9 | 3,7 / 9 / 12 | 19,1 / 68,1 / 102,9 | 16,2 / 55,6 / 73,5 |
+| Razorline Riot | 2,1 / 5 / 8 | 4,1 / 9 / 11 | 18,2 / 53,3 / 92,1 | 13,8 / 36,9 / 66,0 |
+| Into the Cathedral | 2,1 / 6 / 10 | 3,9 / 9 / 12 | 18,9 / 68,0 / 114,7 | 14,6 / 45,5 / 74,1 |
+| Thunderforge | 2,6 / 7 / 10 | 4,2 / 9 / 12 | 27,0 / 87,8 / 118,9 | 20,1 / 60,4 / 80,1 |
+| Frostfire Run | 1,7 / 6 / 9 | 3,1 / 10 / 12 | 14,7 / 56,1 / 85,1 | 12,3 / 42,0 / 74,3 |
+
+* **Kartanzahl**: durch den Auslauf haben im Mittel 1,6 bis 1,9 × so viele Karts gleichzeitig sichtbaren Qualm (alle zwölf im Höchstfall; vorher waren es höchstens 8 bis 10). Das kostet im Shader nichts: die 1 920 Vierecke werden ohnehin jedes Bild verarbeitet, ein Kart ohne Qualm lässt seine Vierecke zusammenfallen.
+* **Füllrate** (die Summe der Alpha-Werte ist das Maß dessen, was die GPU mischen muss): **Mittel −15 bis −26 %, p95 −18 bis −33 %, Maximum −13 bis −35 %** gegenüber vorher. Die zwölf Wolken zusammen sind also nie dichter als vorher.
+* **CPU** (`tools/vfx_drift_bench.lua`, Lua 5.4 des Testläufers, **nicht** LuaJIT des Spiels: Obergrenze), zwölf Karts je Bild:
+
+  | Zustand | alt | neu |
+  |---|---:|---:|
+  | alle rollen | 13,5 µs | 17,7 µs (1,3×) |
+  | sechs driften (Stufe 2) | 13,8 µs | 36,3 µs |
+  | zwölf driften (Stufe 3) | 13,0 µs | 52,8 µs (4,1×) |
+  | zwölf, Taste 1 s an / 1 s aus (Verlauf nie leer) | 13,2 µs | 51,9 µs |
+
+  Schlechtester Fall 53 µs von 16 667 µs (**0,3 %**).
+* **Bildrate in der Engine** (zwei Aufnahmen à 100 s, 12 Karts, 1280×720, Vulkan auf der Radeon 890M): alt und neu je **6 000 von 6 000 Bildern einzigartig, 0 Duplikate, größte Lücke 16,67 ms** (`dev_lib.media.verify`). Das zeigt, dass es in diesem Rennen keinen Einbruch unter 60 fps gab, **nicht** wie viel Luft darüber bleibt.
+* **GPU-Zeit in ms**: `NOT MEASURED`. Die Änderung am Shader ist ein Verlaufszugriff (zwei Vektor-Lesezugriffe, eine Mischung) je Eckpunkt der 7 680 Eckpunkte; eine Messung der GPU-Auslastung mit und ohne ist nicht durchgeführt.
+
+## 9. Grenzen, nicht geprüft, Übergabe
+
+* **OpenGL-Pfad**: das Shader-Programm wurde mit dem gepinnten `bob.jar` beider Backends gebaut (Build ohne Fehler), zur Laufzeit nur mit **Vulkan** gesehen. OpenGL: `NOT TESTED`.
+* **Koop-Splitscreen** (zwei Ansichten zeichnen das Feld doppelt, `fade` je Ansicht): `NOT TESTED`; der Verlauf ist kartweit, nicht ansichtsweit.
+* **Riff-Rewind-Wiedergabe**: die Wiedergabe füttert `tyres.step` mit Kartzuständen samt `drift_tier` (`snapshot.lua:45`); in der Engine `NOT TESTED` (Fokus-Sprünge sind durch `JUMP` abgesichert, getestet nur in Lua).
+* **Eine Strecke, ein Kart** als Engine-Bild (Razorline Riot, Kart 12, `rear34`). Die anderen vier Strecken sind nur in der Simulation belegt.
+* **Funken** (`game/core/feedback/effects.lua`, M-01) bleiben unverändert: sie tragen die Stufenfarbe, ein Signal des Spiels, und werden nicht abgeschwächt. Ein sanfterer Funkenstart ist keine Frage des Qualms und wäre eine eigene Entscheidung.
+* **Reduzierte Darstellung** (`accessibility.reduced_*`) ändert den Qualm nicht (er blinkt nicht, bewegt keine Kamera); der Schalter `particles` der Qualitätsstufe skaliert die Dichte wie bisher (`cfg.x`).
+* Übergabe an **AP-08** (Bremsen und Sperren): derselbe Verlauf gilt dort schon; die Hüllkurve `brake_rear`/`smoke_front` ist dort der Ansatzpunkt, ihre Konstanten sind im Kopf von `tyres.lua`.
+
+## 10. Dateien und Befehle
+
+Geändert: `game/core/racers/tyres.lua`, `game/render/tyre_smoke.lua`, `game/render/wx_smoke.vp`, `game/render/wx_smoke.material`, `game/main/devcap.lua` (nur Entwickler-Protokoll: `drift_start` in der Ereignisliste), `tests/racers_tyres.lua`, `docs/tyre-smoke-and-brakes.md`.
+Neu: `tools/vfx_drift_census.lua`, `tools/vfx_drift_sim.lua`, `tools/vfx_drift_bench.lua`, `tools/vfx_drift_capture.py`, dieses Dokument, `drift/`.
+
+```
+python3 tools/validation/run_lua.py tests/racers_tyres.lua                      # Testfälle (Abschnitt 7)
+python3 tools/validation/run_lua.py tools/vfx_drift_census.lua 100 razorline_riot # echte Drifts (Abschnitt 4)
+python3 tools/validation/run_lua.py tools/vfx_drift_sim.lua 100 razorline_riot   # Simulation alt/neu (Basis cd2cbc5, 3. Argument: anderer Stand)
+python3 tools/validation/run_lua.py tools/vfx_drift_bench.lua                    # CPU-Kosten, zwölf Karts
+tools/vfx_drift_capture.py capture --label new --out DIR --track razorline_riot --seconds 100 --kart 12 --episodes 2
+tools/vfx_drift_capture.py sheet --old DIR_OLD --new DIR_NEW --out FILE.jpg --episode 1 --rows start:0.15,start:0.8
+```
+
+Für die alte Aufnahme wurden die vier Dateien `tyres.lua`, `tyre_smoke.lua`, `wx_smoke.vp`, `wx_smoke.material` auf `cd2cbc5` zurückgesetzt, gebaut, aufgenommen und wieder auf den neuen Stand gebracht; `devcap.lua` blieb in beiden Läufen gleich.
