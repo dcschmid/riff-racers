@@ -61,8 +61,8 @@ Stand: 2026-11-19 (bis AP-08). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | AP-08 | `./tools/defold build`, `./tools/defold smoke` | **PASS** (0 Fehler; `RUNTIME PASS`, drei gültige Runden, fünf Fahrer) |
 | AP-08 | `./tools/validate` | **PASS** (345 s, 483 Lua-Dateien, 124 Lua-Module, 417 Python-Tests) |
 | AP-08 (Material) | `tests/track_material.lua` (18 959 Prüfungen, Entkopplungs-Rennen), `tests/test_track_material.py` (6), Material-Fälle in `tests/racers_tyres.lua` und `tests/racers_view.lua` | **PASS** |
-| AP-08 (Material) | Engine-Proben Boden / Deck / Frostfire Run alt gegen neu (Vulkan auf der Radeon 890M), `material.of` für zwölf Karts 2,3 µs (Lua 5.4) | **PASS** (Bilder `surface/surface-material-*.jpg`); der Staub auf Frostfire Run ist **kaum sichtbar** (Grenze, `03-driving-effects.md` §5) |
-| AP-08 (Material) | `./tools/defold build`, `./tools/defold smoke`, `./tools/validate` | **PASS** (Build 0 Fehler, `RUNTIME PASS`; Validate 358 s, 484 Lua-Dateien, 125 Lua-Module, 423 Python-Tests). Der erste Lauf scheiterte **nur** an dem festgenagelten Modulzähler in `tests/test_validate_suite.py` (117 statt 116), der Zähler ist angepasst und der Lauf wiederholt |
+| AP-08 (Material) | Engine-Proben Boden / Deck / Frostfire Run alt gegen neu (Vulkan auf der Radeon 890M), `material.of` für zwölf Karts 2,3 µs (Lua 5.4) | **PASS** (Bilder `surface/surface-material-*.jpg`); Entscheidungen: Deck wirft 45 % des Staubs, Staubfarbe = angehobene Bodenfarbe (auch Frostfire Run, drei Farben verglichen, `03-driving-effects.md` §3a, §5) |
+| AP-08 (Material, Entscheidungen Deck/Farbe) | `./tools/defold build`, `./tools/defold smoke`, `./tools/validate` | **PASS** (Build 0 Fehler, `RUNTIME PASS`; Validate 353 s, 484 Lua-Dateien, 125 Lua-Module, 423 Python-Tests) |
 
 ## Nicht abgedeckt (offen)
 

@@ -45,10 +45,14 @@ SCENARIOS = {
         title='shoulder deck of an elevated run: hard, no dust (Iron Chorus elevated straight, node 156, 9.4 m from the centre line)',
         track='iron_chorus', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
         review=['racing.review_node=156', 'racing.review_speed=22', 'racing.review_lane=9.4', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
+    'dust_cathedral': dict(
+        title='shoulder deck of Into the Cathedral: a light grit (elevated straight, node 1, 13.2 m from the centre line, 2.2 m beyond the road edge)',
+        track='cathedral_of_ash', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=1', 'racing.review_speed=22', 'racing.review_lane=13.2', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4]),
     'dust_snow': dict(
-        title='the floor of Frostfire Run is snow-blue: the dust takes its colour (flat straight, node 327, 15.9 m from the centre line)',
+        title='the floor of Frostfire Run is pale snow: its dust colour (flat straight, node 327, 17.5 m from the centre line: on the ground, 2.5 to 3 m beyond the road edge; the kerb ends 0.5 m beyond it)',
         track='frostfire_run', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
-        review=['racing.review_node=327', 'racing.review_speed=22', 'racing.review_lane=15.9', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
+        review=['racing.review_node=327', 'racing.review_speed=22', 'racing.review_lane=17.5', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
     'wet_field': dict(
         title='wet road, twelve AI karts (Razorline Riot, wet_road preset, camera on kart 2): landings', track='razorline_riot', seconds=90, kart=2, rig='rear34', weather=['racing.weather_preset=wet_road'],
         field=True, event='land', offsets=[0.0, 0.1, 0.25, 0.5, 1.0], episodes=3),
@@ -156,8 +160,8 @@ def capture(args):
 
 def sheet(args):
     from PIL import Image, ImageDraw
-    old = json.loads((Path(args.old) / ('%s_old.json' % args.scenario)).read_text())
-    new = json.loads((Path(args.new) / ('%s_new.json' % args.scenario)).read_text())
+    old = json.loads((Path(args.old) / ('%s_%s.json' % (args.scenario, args.old_label))).read_text())
+    new = json.loads((Path(args.new) / ('%s_%s.json' % (args.scenario, args.new_label))).read_text())
     names = args.rows.split(',') if args.rows else [f['name'] for f in new['frames'] if f['ok']]
     w, h = args.width, int(args.width * 9 / 16)
     canvas = Image.new('RGB', (2 * w + 3 * 8, len(names) * (h + 22) + 8), (18, 18, 20))
@@ -194,6 +198,8 @@ def main():
     s.add_argument('--new', required=True)
     s.add_argument('--out', required=True)
     s.add_argument('--rows', default='')
+    s.add_argument('--old-label', default='old')
+    s.add_argument('--new-label', default='new')
     s.add_argument('--width', type=int, default=620)
     args = ap.parse_args()
     try:
