@@ -49,7 +49,9 @@ local cath=track_of("cathedral_of_ash")
 check(material.wall_style(cath,30)=="stone" and material.wall_style(cath,70)=="rail" and material.wall_style(cath,150)=="rail" and material.wall_style(cath,340)=="stone","the Cathedral's named stretches")
 check(material.wall_style(cath,35)=="heavy" and material.wall_style(cath,50)=="heavy","the later zone wins where they overlap")
 check(material.wall_style(cath,10)=="metal","outside every zone: the kit's metal")
-for _,id in ipairs({"iron_chorus","razorline_riot","machine_reign","frostfire_run"}) do check(material.wall_style(track_of(id),10)=="metal",id..": metal barrier") end
+for _,id in ipairs({"iron_chorus","razorline_riot","machine_reign"}) do check(material.wall_style(track_of(id),10)=="metal",id..": metal barrier") end
+check(material.wall_style(track_of("frostfire_run"),10)=="ice","Frostfire Run: snow and ice blocks, not steel (vfx.json sparks.walls.tracks)")
+for style,look in pairs(cfg.walls.styles) do check(look.effect=="sparks" or (look.effect=="chips" and #look.color==3),"wall style "..style.." has an effect") end
 for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","frostfire_run"}) do
     local track=track_of(id)
     local checked=0
@@ -201,17 +203,78 @@ do
     check(#outm==1,"a hit with no roadside wall nearby still sparks")
     close(outm[1].x,mid.karts[1].x,1e-9,"at the kart (fallback)")
     check(outm[1].dx*mid.karts[1].vx+outm[1].dz*mid.karts[1].vz>0,"along its travel")
-    -- stone: the Cathedral's stone stretch throws none (NOT IMPLEMENTED: stone chips), its rail stretch does
-    for _,case in ipairs({{30,0},{70,1}}) do
-        local s=session_on("cathedral_of_ash",{{node=case[1],lateral=0,speed=20}})
-        local p2=s.track.points[case[1]]
+    -- the barrier decides the effect: a stone stretch of the Cathedral throws chips of stone (no sparks), its rail and heavy stretches and the metal tracks throw sparks, Frostfire Run's snow and ice blocks chips of ice
+    local function wall_case(id,node,style)
+        local s=session_on(id,{{node=node,lateral=0,speed=20}})
+        local p2=s.track.points[node]
         local half2=(p2.width or s.track.width)/2+(p2.shoulder or s.track.shoulder)-.25
         local kk=s.karts[1];kk.track_lateral=half2-.5;kk.x,kk.z=p2.x+math.cos(p2.yaw)*kk.track_lateral,p2.z-math.sin(p2.yaw)*kk.track_lateral
-        local o,st=recorder(s)
+        local o=recorder(s)
         events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9})
-        check(#o==case[2],"cathedral node "..case[1]..": "..(case[2]==0 and "stone throws no sparks" or "a rail does"))
-        if case[2]==0 then check(st.refused.stone==1,"and says why") end
+        check(#o==1,id.." node "..node..": a hard hit throws something ("..style..")")
+        return o[1]
     end
+    local stone=wall_case("cathedral_of_ash",30,"stone")
+    check(stone.debris and stone.color[1]==cfg.walls.styles.stone.color[1],"stone: chips of stone, not sparks")
+    for _,case in ipairs({{70,"rail"},{35,"heavy"},{10,"metal"}}) do
+        local r=wall_case("cathedral_of_ash",case[1],case[2])
+        check(not r.debris and r.color[1]>=r.color[3],"cathedral "..case[2]..": warm sparks")
+    end
+    local ice=wall_case("frostfire_run",60,"ice")
+    check(ice.debris and ice.color[3]>=ice.color[1],"Frostfire Run: pale chips of ice")
+    check(ice.count<=math.floor(cfg.kinds.collision_wall.max_count*cfg.debris.share+.5),"chips are fewer than sparks")
+    check(ice.speed<cfg.speed_base+cfg.speed_gain*ice.intensity,"and slower")
+    check(not wall_case("iron_chorus",50,"metal").debris,"a metal barrier throws sparks")
+end
+
+-- 4b. The real contact: the Bullet script's events carry the contact point and the normal (px, pz, nx, nz). The burst uses them: it starts a hand's breadth out from the contact along the normal, runs along
+-- the wall in the kart's direction of travel, inherits only the speed along the wall; a kart on a metal route throws white-blue sparks where it hits.
+do
+    local session=session_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local k=session.karts[1]
+    local out=recorder(session)
+    -- a wall whose normal points along -x (the kart is on its -x side, driving +z at 22 m/s and moving slightly into the wall): the real contact is at x = 12.4
+    k.x,k.z=11.5,100;k.vx,k.vz=3,22
+    events.emit(session.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=3,severity=3,px=12.4,py=.3,pz=100.2,nx=-1,nz=0})
+    check(#out==0,"a harmless real contact (3 m/s into the wall) throws nothing")
+    events.emit(session.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=12.4,py=.3,pz=100.2,nx=-1,nz=0})
+    check(#out==1,"a hard real contact throws a burst")
+    local r=out[1]
+    close(r.x,11.5+.85-.1,1e-9,"on the kart's side of the contact, one radius from its centre and a hand's breadth out (x)")
+    close(r.z,100.2,1e-9,"at the contact's z")
+    check(r.dz>.9 and r.dx<0 and r.dx>-.5,"along the wall in the direction of travel and a little away from it ("..r.dx..", "..r.dz..")")
+    check(r.vx==0 and r.vz>10,"it inherits only the speed along the wall (none into it)")
+    check(r.dx*(-1)>0,"and away from the wall, never into it")
+    -- the same contact with the normal turned around (a wall on the other side): the burst follows the normal, not a guess
+    local s2=session_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o2=recorder(s2)
+    s2.karts[1].x,s2.karts[1].z=-11.5,100;s2.karts[1].vx,s2.karts[1].vz=-3,22
+    events.emit(s2.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=-12.4,py=.3,pz=100.2,nx=1,nz=0})
+    check(#o2==1 and o2[1].x>-12.4 and o2[1].x<-11.5 and o2[1].dx>0,"the other side: away from the wall again, between the kart and the wall")
+    -- a contact point deep inside the wall (Bullet reports it in the barrier's thickness): the start stays on the kart's side
+    local s2b=session_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o2b=recorder(s2b)
+    s2b.karts[1].x,s2b.karts[1].z=11.9,100;s2b.karts[1].vx,s2b.karts[1].vz=3,22
+    events.emit(s2b.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=13.02,py=.3,pz=100.4,nx=-1,nz=0})
+    check(#o2b==1 and o2b[1].x<12.75 and o2b[1].x>11.9,"a contact point 1.1 m from the kart's centre (inside the wall): the burst still starts on the kart's side of the wall face (x "..o2b[1].x..")")
+    -- a kart driving backwards along the wall: the sparks follow its travel
+    local s3=session_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o3=recorder(s3)
+    s3.karts[1].vx,s3.karts[1].vz=3,-12
+    events.emit(s3.bus,"wall_contact",{driver_id=1,kind="barrier",impact_speed=1,tangent_speed=12,px=12.4,py=.3,pz=100,nx=-1,nz=0})
+    check(#o3==1 and o3[1].dz<-.9,"scraping backwards: along the wall the way the kart goes")
+    -- a kart on a metal route: white-blue where it hits the wall; off the route the ordinary warm sparks
+    local s4=session_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    s4.tyres[1]={material="metal"}
+    local o4=recorder(s4)
+    events.emit(s4.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=12.4,py=.3,pz=100.2,nx=-1,nz=0})
+    check(#o4==1 and o4[1].metal and o4[1].color[3]>=o4[1].color[1],"on a metal route a wall hit throws white-blue sparks")
+    -- ... but a stone or an ice wall throws chips of its own colour even on a metal route
+    local s5=session_on("frostfire_run",{{node=60,lateral=0,speed=22}})
+    s5.tyres[1]={material="metal"}
+    local o5=recorder(s5)
+    events.emit(s5.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=12.4,py=.3,pz=100.2,nx=-1,nz=0})
+    check(#o5==1 and o5[1].debris and not o5[1].metal,"ice chips stay ice chips")
 end
 
 -- 5. A hard landing: from a hard impact, sideways from the rear wheels; a metal route lowers the bar and whitens the sparks; a tiny hop throws nothing.
@@ -324,6 +387,12 @@ do
     local y0=d.y
     effects.advance(s3,.1)
     close(d.y-y0,.09,1e-9,"and still rises .9 m/s")
+    -- chips (a stone or ice barrier): slower, heavier, smaller than sparks, their own colour
+    local sd=effects.new(18)
+    effects.burst(sd,request({debris=true,speed=3,count=6,color={.86,.93,1}}))
+    local chip=nil;for _,q in ipairs(sd.pool) do if q.time>0 then chip=q;break end end
+    check(chip and chip.g==cfg.debris.gravity and chip.life>=cfg.debris.life[1]*.7 and chip.life<=cfg.debris.life[2]+1e-9 and chip.size>=cfg.debris.size[1] and chip.size<=cfg.debris.size[2],"a chip: its own gravity, life and size")
+    check(calls.tint[chip.id].x==.86 and calls.tint[chip.id].z==1,"in the wall's own colour")
     -- a drift or boost spark never takes the place of a live contact spark; a full pool of contact sparks just skips the drift spark
     local s4=effects.new(18)
     effects.burst(s4,request({count=12}))
@@ -382,6 +451,100 @@ do
     check(state.hits~=nil,"the state keeps its hits")
 end
 
+-- 8b. Riff Rewind playback: the bus is empty, hits.derive recognises the contacts from the recorded kart states (a facade scene like game/core/rewind/playback.lua builds) and feeds the same handlers.
+do
+    local function scene_on(id,specs)
+        local s=session_on(id,specs)
+        s.bus=events.new();s.rewind_playback=true
+        return s
+    end
+    local function frame(s,state,dt,fn) fn(s);hits.derive(state,s,dt) end
+    -- landing: a kart falls at 13 m/s and the ground is found again
+    local s=scene_on("iron_chorus",{{node=50,lateral=0,speed=22}})
+    local out,state=recorder(s)
+    local k=s.karts[1];k.grounded=false;k.y=2;k.airtime=1
+    local DT=1/60
+    for i=1,30 do k.y=k.y-13*DT;hits.derive(state,s,DT) end
+    k.grounded=true;k.y=.28;hits.derive(state,s,DT)
+    check(#out==2 and out[1].kind=="landing","a recorded hard landing: sparks at both rear wheels ("..#out..")")
+    -- a soft landing: nothing
+    local s2=scene_on("iron_chorus",{{node=50,lateral=0,speed=22}})
+    local o2,st2=recorder(s2)
+    local k2=s2.karts[1];k2.grounded=false;k2.y=1
+    for i=1,10 do k2.y=k2.y-4*DT;hits.derive(st2,s2,DT) end
+    k2.grounded=true;hits.derive(st2,s2,DT)
+    check(#o2==0,"a 4 m/s landing: nothing")
+    -- a cut (a jump of more than 7 m between frames) is no contact, and a frozen playback (dt = 0) looks at nothing
+    local s3=scene_on("iron_chorus",{{node=50,lateral=0,speed=22},{node=50,lateral=1.2,speed=0}})
+    local o3,st3=recorder(s3)
+    hits.derive(st3,s3,DT)
+    s3.karts[1].x=s3.karts[1].x+300;s3.karts[1].grounded=false
+    hits.derive(st3,s3,DT);s3.karts[1].grounded=true;hits.derive(st3,s3,DT)
+    hits.derive(st3,s3,0)
+    check(#o3==0,"a cut and a frozen frame throw nothing")
+    -- the roadside wall: a kart drives into it at 22 m/s and loses its speed toward it in one frame
+    local s4=scene_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o4,st4=recorder(s4)
+    local k4=s4.karts[1];local p4=s4.track.points[60]
+    local half=(p4.width or s4.track.width)/2+(p4.shoulder or s4.track.shoulder)-.25
+    local ux,uz=math.cos(p4.yaw),-math.sin(p4.yaw)                       -- toward the + side wall
+    local tx,tz=p4.dx/p4.length,p4.dz/p4.length
+    local function place(lat,speed_in,speed_along)
+        k4.x,k4.z=p4.x+ux*lat+tx*0,p4.z+uz*lat
+        k4.vx,k4.vz=ux*speed_in+tx*speed_along,uz*speed_in+tz*speed_along
+        k4.track_node=60
+    end
+    place(half-4,6,18);hits.derive(st4,s4,DT)
+    place(half-1.0,6,18);hits.derive(st4,s4,DT)                          -- 0.15 m out of touch: nothing yet
+    check(#o4==0,"a kart that does not touch the wall throws nothing")
+    place(half-.9,6,18);hits.derive(st4,s4,DT)                           -- touching, still closing at 6
+    place(half-.85,0,18);hits.derive(st4,s4,DT)                          -- the speed toward the wall is gone
+    check(#o4>=1,"a recorded hit: the speed toward the wall lost at the wall throws a burst ("..#o4..")")
+    check(o4[1].kind=="collision_wall" or o4[1].kind=="wall_scrape","wall kind")
+    local lat=(o4[1].x-p4.x)*math.cos(p4.yaw)-(o4[1].z-p4.z)*math.sin(p4.yaw)
+    check(lat<half and lat>half-1.5,"at the wall, on the road side ("..lat..")")
+    -- a kart that drives along the road close to the wall without touching: nothing
+    local s5=scene_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o5,st5=recorder(s5)
+    local k5=s5.karts[1]
+    for i=1,60 do
+        k5.x,k5.z=p4.x+ux*(half-1.6),p4.z+uz*(half-1.6)+i*.3
+        k5.vx,k5.vz=tx*22,tz*22
+        hits.derive(st5,s5,DT)
+    end
+    check(#o5==0,"driving close along the wall, a body width away: nothing")
+    -- two karts: they overlap and close at 9 m/s: one burst; they touch but do not close: nothing
+    local s6=scene_on("razorline_riot",{{node=60,lateral=0,speed=22},{node=60,lateral=1.2,speed=22}})
+    local o6,st6=recorder(s6)
+    local a,b=s6.karts[1],s6.karts[2]
+    b.x,b.z=a.x+1.5,a.z
+    for i=1,30 do a.vx,a.vz,b.vx,b.vz=9,0,0,0;hits.derive(st6,s6,DT) end
+    check(#o6==1 and o6[1].kind=="collision_kart","a recorded kart contact: one burst for the whole overlap ("..#o6..")")
+    local s7=scene_on("razorline_riot",{{node=60,lateral=0,speed=22},{node=60,lateral=1.2,speed=22}})
+    local o7,st7=recorder(s7)
+    s7.karts[2].x,s7.karts[2].z=s7.karts[1].x+1.5,s7.karts[1].z
+    for i=1,30 do s7.karts[1].vx,s7.karts[1].vz,s7.karts[2].vx,s7.karts[2].vz=22,0,22,0;hits.derive(st7,s7,DT) end
+    check(#o7==0,"overlapping at the same speed (a pass, a draft): nothing")
+    -- far from the followed kart nothing is looked at
+    local s8=scene_on("razorline_riot",{{node=10,lateral=0,speed=22},{node=200,lateral=0,speed=22},{node=200,lateral=1.2,speed=0}})
+    local o8,st8=recorder(s8)
+    s8.karts[3].x,s8.karts[3].z=s8.karts[2].x+1.5,s8.karts[2].z
+    for i=1,30 do s8.karts[2].vx,s8.karts[2].vz=9,0;hits.derive(st8,s8,DT) end
+    check(#o8==0,"a contact 100 m from the followed kart throws nothing")
+    -- through the effects: a playback bind and step feeds the pool; a cut (bind) forgets the previous frame
+    local state=effects.new(18)
+    local pb=scene_on("iron_chorus",{{node=50,lateral=0,speed=22}})
+    pb.race.paused=false;pb.race.phase="racing"
+    effects.bind(state,pb)
+    local kp=pb.karts[1];kp.grounded=false;kp.y=2;kp.airtime=1;kp.drift_tier=0;kp.remix_time=0;kp.boost_time=0
+    for i=1,30 do kp.y=kp.y-13*DT;effects.step(state,pb,DT) end
+    kp.grounded=true;kp.y=.28;effects.step(state,pb,DT)
+    local live=0;for _,q in ipairs(state.pool) do if q.time>0 and q.streak then live=live+1 end end
+    check(live==12,"a playback landing sparks through effects.step ("..live..")")
+    effects.bind(state,pb)
+    check(state.hits.prev==nil,"a cut forgets the frame before it")
+end
+
 -- 9. Nothing of the race changes: the same twelve-kart race, 14 s, seed 731, with the spark listeners bound and drawing into a pool and without them. (Kart contacts are real; walls need Bullet and are
 -- covered above.) The payloads are the ones the other listeners read: unchanged.
 do
@@ -416,6 +579,44 @@ do
     check(a==b,"the race is identical with the spark listeners ("..a.." / "..b..")")
     check(pa==pb,"and the contact payloads are the same")
     print(string.format("   twelve karts, 14 s: %d spark requests, payload sum %.1f",requests,pb))
+end
+
+
+-- 10. The playback derivation against the live events: the same twelve-kart race (Razorline Riot, 60 s, seed 731) is recorded state by state and replayed through hits.derive as a playback would show it;
+-- the live listeners and the derivation must find the same kart contacts and the same hard landings (the analytic harness has no Bullet walls: wall hits are not compared).
+do
+    local harness=require "tests.lap_harness"
+    local runtime=require "game.main.runtime"
+    local manager=require "game.core.race.manager"
+    local item=catalog.track("razorline_riot")
+    local world=catalog.world(item.world_id).config
+    local track=require(item.runtime_module)
+    local session=runtime.new(world,track,harness.environment(track),{difficulty="headliner",seed=731})
+    manager.start(session.race)
+    local live={kind={},count=0}
+    hits.bind(session,function(r) live.kind[r.kind]=(live.kind[r.kind] or 0)+1 end)
+    local frames={}
+    local DT=1/60
+    for tick=1,60*60 do
+        runtime.step(session,nil,DT,true)
+        for i,k in ipairs(session.karts) do harness.clamp_walls(session.track,k,session,i);harness.clamp_corridor(session,k,i) end
+        local f={}
+        for i,k in ipairs(session.karts) do f[i]={x=k.x,y=k.y,z=k.z,yaw=k.yaw,vx=k.vx,vz=k.vz,speed=k.speed,grounded=k.grounded,airtime=k.airtime or 0,surface=k.surface,ride=k.ride} end
+        frames[tick]=f
+    end
+    local scene={bus=events.new(),karts={},track=session.track,race={drivers={},elapsed=0},humans={[1]={entrant_id=1}},tyres={},rewind_playback=true,mode="solo"}
+    for i=1,#session.karts do scene.karts[i]={x=0,y=0,z=0,yaw=0,vx=0,vz=0,speed=0,grounded=true,airtime=0,surface="road",ride=.28};scene.race.drivers[i]={finished=false} end
+    local derived={}
+    local state=hits.bind(scene,function(r) derived[r.kind]=(derived[r.kind] or 0)+1 end)
+    for tick,f in ipairs(frames) do
+        scene.race.elapsed=tick*DT
+        for i,s in ipairs(f) do for key,value in pairs(s) do scene.karts[i][key]=value end end
+        hits.derive(state,scene,DT)
+    end
+    print(string.format("   live: kart %d landing %d wall %d | derived from the recorded states: kart %d landing %d wall %d (clamped corridor of the harness)",live.kind.collision_kart or 0,live.kind.landing or 0,(live.kind.collision_wall or 0)+(live.kind.wall_scrape or 0),derived.collision_kart or 0,derived.landing or 0,(derived.collision_wall or 0)+(derived.wall_scrape or 0)))
+    check(math.abs((live.kind.landing or 0)-(derived.landing or 0))<=2,"the derivation finds the same hard landings as the live events ("..(live.kind.landing or 0).." / "..(derived.landing or 0)..")")
+    check(math.abs((live.kind.collision_kart or 0)-(derived.collision_kart or 0))<=1,"and the same kart contacts ("..(live.kind.collision_kart or 0).." / "..(derived.collision_kart or 0)..")")
+    check((live.kind.landing or 0)>=2,"the race really had hard landings to compare")
 end
 
 print("VFX SPARKS PASS: "..checks.." checks: wall style and wall point on five tracks, kart contact (one burst per episode, midpoint, sliding direction), light touch / overtake / finished / far throw nothing, wall hit and scrape, stone, hard landing and metal, quality and reduced flashing, the pool (no new object, short life, arc, parked), pause / restart / playback, the race unchanged")

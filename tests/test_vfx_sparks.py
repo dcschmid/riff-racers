@@ -50,6 +50,24 @@ class VfxSparks(unittest.TestCase):
                 text = path.read_text(errors='replace')
                 self.assertNotIn('core.feedback', text, '%s reads the feedback modules' % path.relative_to(ROOT))
 
+    def test_the_physics_script_only_gained_payload_fields(self):
+        """game/core/kart/body.script (the Bullet response) carries the contact point and normal on its events for the sparks: the response itself is untouched. Every use of the new values is inside an
+        emit payload, and the lines of the response are still there word for word."""
+        source = (ROOT / 'game/core/kart/body.script').read_text()
+        for line in ('local projection=vmath.dot(self.correction or vmath.vector3(),message.normal)',
+                     'local depth=math.max(0,message.distance-projection)',
+                     'local impact=math.max(0,-kart.vx*message.normal.x-kart.vz*message.normal.z)',
+                     'local correction=message.normal*depth',
+                     'self.correction=(self.correction or vmath.vector3())+correction',
+                     'controller.contact(kart,message.normal.x,message.normal.z,depth,tuning)',
+                     'go.set_position(vmath.vector3(kart.x,kart.y,kart.z))'):
+            self.assertIn(line, source)
+        uses = [n for n, line in enumerate(source.splitlines(), 1) if re.search(r'\bat\.[xyz]|\bn\.[xz]', line)]
+        emits = [n for n, line in enumerate(source.splitlines(), 1) if 'px=at.x' in line]
+        self.assertEqual(len(emits), 2, 'exactly the two wall events carry the contact data')
+        self.assertEqual(sorted(set(uses) - set(emits)), [], 'the contact data is used nowhere else')
+        self.assertIn('message.position or kart', source, 'a missing position can never break the response')
+
     def test_the_barrier_rule_is_the_builders(self):
         """wall_hit stands the wall at width/2 + shoulder, minus half its 0.5 m: the builder's numbers."""
         geometry = (ROOT / 'tools/asset_import/track_geometry.py').read_text()
