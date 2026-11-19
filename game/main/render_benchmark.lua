@@ -8,6 +8,10 @@ function M.new()
     if config('racing.profile_dump','0')=='1' then
         return {profile=true,started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20}
     end
+    -- Opt-in census (development only, Sprint 3 AP-05): every `racing.profile_census` seconds, whatever the race is doing, one FX_CENSUS line and one profiler dump
+    -- (rmtp_ParticleFx = particle effects the engine is running right now, rmtp_GOInstances, component counts). Read-only; the race, its restarts and the menus are untouched.
+    local census=tonumber(config('racing.profile_census','0')) or 0
+    if census>0 then return {census=math.max(.5,census),started=socket.gettime(),dumps=0} end
     if config('racing.benchmark','0')~='1' then return nil end
     return {started=socket.gettime(),last=nil,samples={},seconds=tonumber(config('racing.benchmark_seconds','15')) or 15,
         warmup=math.max(0,math.min(60,tonumber(config('racing.benchmark_warmup','3')) or 3)),
@@ -36,8 +40,19 @@ local function profile_step(state)
     end
     if not state.full_race and state.dumps>=4 and elapsed>16 then sys.exit(0) end
 end
+local function census_step(state)
+    local now=socket.gettime()
+    if not state.enabled then profiler.enable(true);state.enabled=true;state.next=now+1;return end
+    if now<state.next then return end
+    state.next=now+state.census;state.dumps=state.dumps+1
+    local session=require("game.core.session").current
+    local race=session and session.race
+    print(string.format("FX_CENSUS %d wall=%.2f phase=%s elapsed=%.2f paused=%s",state.dumps,now,race and race.phase or "none",race and race.elapsed or 0,tostring(race and race.paused)))
+    profiler.dump_frame()
+end
 function M.step(state)
     if not state then return end
+    if state.census then return census_step(state) end
     if state.profile then return profile_step(state) end
     local now=socket.gettime()
     local session=require("game.core.session").current or {}
