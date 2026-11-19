@@ -1,6 +1,6 @@
 # Sprint 3 — Regressionstests der VFX-Arbeit
 
-Stand: 2026-11-19 (bis AP-07). Diese Datei wächst mit den Paketen; AP-23 fasst sie zur vollständigen VFX-Regression zusammen. Hier steht, **was gegen welchen Fehler absichert**, wie es läuft und was es gemessen hat. Messwerte stehen in den Paketdokumenten.
+Stand: 2026-11-19 (bis AP-08). Diese Datei wächst mit den Paketen; AP-23 fasst sie zur vollständigen VFX-Regression zusammen. Hier steht, **was gegen welchen Fehler absichert**, wie es läuft und was es gemessen hat. Messwerte stehen in den Paketdokumenten.
 
 ## Automatisch in `./tools/validate`
 
@@ -12,6 +12,7 @@ Stand: 2026-11-19 (bis AP-07). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | **Ereignis-Anbindung (AP-06)** | `tests/vfx_events.lua` | 19 Effektprofile gültig und auf echte Zustandsfelder gestützt; der Helfer `gate.lua` gegen den **echten** `contact.step` (Dauerberührung → eine Wirkung je Episode, Fass-Berührung, `land`/`jump_landing` als zwei Arten, Raster gleich `landing_class`/`impact_class` des Audios); Vorrang und Budget (5/8/10 von 10); Qualität, reduzierte Darstellung, Oberfläche, Streckenfaktor; fehlende Daten werden abgewiesen; **ein Zuhörersatz je Bus** (scheitert auf dem Stand vor AP-06: „land: 2 listeners on the live bus“); **Entkopplung**: 12 Karts, Seed 731, 14 s Rennen mit und ohne lauschenden Helfer bit-gleich, Nutzlast unverändert | `tests/test_vfx_events.py` |
 | **Ereignisquellen-Wächter (AP-06)** | `tests/test_vfx_events.py` | jedes Bus-Profil nennt ein Ereignis, das irgendwo gesendet wird (keine erfundene Quelle); `overtake`, `drift_end`, `final_lap`, `finish`, `race_start`, `lap` bleiben als fehlend markiert, bis Code sie sendet; die zwei Doppelquellen (`jump`, `significant_collision`) sind festgehalten; Effektmodule (`game/core/feedback`, `environment/fx.lua`, `game/render`) senden nie auf dem Rennbus und schreiben nie in `session.race`/Karts | `tools/validation/run_unittests.py` |
 | **Driftqualm (AP-07)** | `tests/racers_tyres.lua` | weicher Start (kein Bild über 3 % der vollen Stärke, alt 20 %), Stufe und Schlupf als Intensität, Stufe 2 = alter Wert (nie dichter), Auslauf (nur abnehmend, ≤ 5 % je Bild), Flackern, Stillstand, Luft/Gras/nass, Verlauf auf ein Bild genau und bildratenunabhängig (30/60/144), Respawn und Restart löschen den Verlauf, zwölf Karts; die alten Sperr-, Hitze- und Hysteresefälle bleiben | Lua-Suite |
+| **Staub, Bodenhöhe, Gischt-Verlauf (AP-08)** | `tests/racers_tyres.lua`, `tests/weather_gpu.lua` | Staub nur neben der Straße, trocken, am Boden, vorwärts, > 4 m/s (sonst 0); Anstieg als Rampe (≤ 8 % je Bild), Abfall ≤ 5 % je Bild; Respawn/Restart löschen; Stützstelle n der Bodenhöhe = Höhe vor n × 0,25 s; Gischt: Landung, Absprung, Straßenrand, Pause, Neustart, Respawn, Wetter aus, Bodenhöhe (mit und ohne Reifenzustand), Dauerzustand = Wert von jetzt, zwölf Karts | Lua-Suite |
 | GPU-Wetter und Gischt | `tests/weather_fx.lua`, `tests/weather_gpu.lua` | Wetter-Konstanten, Emitter-Annahmen des Wetters | Lua-Suite |
 | Welt-Leben | `tests/world_life.lua` | Bewegungsarten, Inhalt der Lebensdaten | Lua-Suite |
 | Capacity-Gate | `tests/test_riff_capacity.py`, `./tools/defold build` | neue `factory.create` ohne Modell, Überlauf von `game.project`-Grenzen | Python-Tests, Build |
@@ -27,6 +28,8 @@ Stand: 2026-11-19 (bis AP-07). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | `tools/vfx_event_census.lua` (AP-06) | was der Bus wirklich sendet: Ereignisse je Minute, Dichte je Fahrer, Berührungen je Episode, Landungen, und was der Helfer daraus macht (roh → angenommen, Abweisungsgründe), zwölf KI-Karts, `[SEKUNDEN] [STRECKEN] [STUFE] [SEED]` | ≈ 1 Min je Strecke und 200 s | `python3 tools/validation/run_lua.py tools/vfx_event_census.lua` |
 | `tools/vfx_drift_census.lua`, `tools/vfx_drift_sim.lua`, `tools/vfx_drift_bench.lua` (AP-07) | echte Drifts (Schlupf, Dauer, Stufen, Flackern), Vorher/Nachher des Shaders auf der CPU nachgerechnet (Start, Ende, Füllrate, Karts mit Qualm), CPU-Kosten für zwölf Karts | ≈ 2 Min je Strecke und 100 s (parallel), Bench 1 Min | `python3 tools/validation/run_lua.py tools/vfx_drift_*.lua`, Basis-Commit per Argument |
 | `tools/vfx_drift_capture.py` (AP-07) | Standbilder aus dem echten Rennen zu exakten Drift-Zeitpunkten (Seed 731, zwölf Karts, Ausrichtung über `CAPEV drift_start` und einen Kameraschnitt), Vorher/Nachher-Tafel | ≈ 6 Min je Aufnahme (100 s + Auswertung) | **entsperrtes Display**, privates Xwayland, `x11grab` |
+| `tools/vfx_surface_census.lua`, `tools/vfx_weather_local_census.lua`, `tools/vfx_surface_bench.lua` (AP-08) | Gischt an Kontaktkanten (Landung, Absprung, Straßenrand, Drift) und Spurfehler (Höhe, waagerecht), lokale gegen globale Wetterzahl, CPU-Kosten für zwölf Karts | ≈ 2 Min je Strecke, Bench 1 Min | `python3 tools/validation/run_lua.py tools/vfx_*census.lua / vfx_surface_bench.lua` |
+| `tools/vfx_surface_capture.py` (AP-08) | Standbilder aus echten Rennen: trockene Bremse, Gischt nass/Schnee, Staub, Landung im vollen Feld (Seed 731, Ausrichtung über `CAPEV` und einen Kameraschnitt), Vorher/Nachher-Tafeln | ≈ 40 s je Szenario, Feld-Szenarien 3 Min | **entsperrtes Display**, privates Xwayland, `x11grab` |
 | `tools/vfx_baseline.py` (AP-03) | Bilder, Profilzähler, Ladezeit, Frame-Zeiten | Stunden | Ruhe, entsperrtes Display |
 
 ## Ergebnisse
@@ -50,6 +53,12 @@ Stand: 2026-11-19 (bis AP-07). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | AP-07 | Engine-Aufnahmen alt und neu, Razorline Riot, 100 s, 1280×720, Vulkan (Radeon 890M) | **PASS**: je 6 000 von 6 000 Bildern einzigartig, 0 Duplikate, größte Lücke 16,67 ms |
 | AP-07 | `./tools/defold build`, `./tools/defold smoke` | **PASS** (0 Fehler; `RUNTIME PASS`, drei gültige Runden, fünf Fahrer) |
 | AP-07 | `./tools/validate` | **PASS** (350 s, 482 Lua-Dateien, 124 Lua-Module, 417 Python-Tests) |
+| AP-08 | `tests/racers_tyres.lua` (Staub, Bodenhöhe, alle AP-07-Fälle), `tests/weather_gpu.lua` (727 Prüfungen, davon der Gischt-Verlauf), `tests/racers_view.lua`, `tests/test_weather_assets.py` | **PASS** |
+| AP-08 | Kontaktkanten- und Spurfehler-Zählung (`tools/vfx_surface_census.lua`), 4 Läufe × 100 s, 12 Karts; CPU-Bench (`tools/vfx_surface_bench.lua`) | **PASS** (läuft durch; Zahlen in `03-driving-effects.md` §3, §7) |
+| AP-08 | Engine-Aufnahmen alt und neu: trockene Bremse, Gischt nass und Schnee, Staub, Landung nass und Schnee im vollen Feld (zwölf Aufnahmen, Vulkan auf der Radeon 890M) | **PASS** (Bilder in `surface/`); die vier 90-s-Feldaufnahmen je 5 400 von 5 400 Bildern einzigartig, 0 Duplikate, größte Lücke 16,67 ms |
+| AP-08 | Engine: Start → Drift → Pause → 2 × Neustart → Streckenwechsel (`tools/vfx_lifecycle_run.py`), Iron Chorus und Frostfire Run | **PASS** (0 Fehler, 0 Log-Probleme, 73 Zählerzeilen) |
+| AP-08 | `./tools/defold build`, `./tools/defold smoke` | **PASS** (0 Fehler; `RUNTIME PASS`, drei gültige Runden, fünf Fahrer) |
+| AP-08 | `./tools/validate` | **PASS** (345 s, 483 Lua-Dateien, 124 Lua-Module, 417 Python-Tests) |
 
 ## Nicht abgedeckt (offen)
 
@@ -60,3 +69,4 @@ Stand: 2026-11-19 (bis AP-07). Diese Datei wächst mit den Paketen; AP-23 fasst 
 * Ereignisse der Riff-Rewind-Wiedergabe: der Bus ist dort leer (`playback.lua:15`), ereignisgetriebene Effekte erscheinen nicht; `NOT TESTED` in der Engine, nur aus dem Quelltext belegt (`06-vfx-architecture.md` §1).
 * Überholen, Start, letzte Runde, Ziel, Gripverlust als **Ereignisse**: nicht vorhanden (`BLOCKED`/Zustand); Tests halten das fest, bis ein Paket sie liefert.
 * Driftqualm (AP-07) auf **OpenGL**, im **Koop-Splitscreen** und in der **Riff-Rewind-Wiedergabe** in der Engine: `NOT TESTED`; GPU-Zeit in ms: `NOT MEASURED` (`03-driving-effects.md` §8, §9).
+* Oberflächen (AP-08): Gras, Kies, Kerb, Beton, Sand und Metall als Material: **`BLOCKED`** (die Spielschicht kennt nur `road`/`offroad`); Staub/Gischt nach einem Neustart als Bild, OpenGL, Koop-Splitscreen, Rewind-Wiedergabe in der Engine: `NOT TESTED`; GPU-Zeit: `NOT MEASURED`; Wetterzahl unter Dach und zwischen Ideallinie und Rand: `NOT MEASURED` (`03-driving-effects.md` Abschnitt 8).

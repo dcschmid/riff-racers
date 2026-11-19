@@ -1,6 +1,6 @@
 # Sprint 3 — Fahrdynamik-Effekte
 
-Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**. Bremsen, Boost und Landung folgen in eigenen Abschnitten (AP-08 ff.).
+Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**, **Oberflächen und Reifenpartikel (AP-08)**. Boost und Landung folgen in eigenen Abschnitten (AP-09 ff.).
 Nichts hier verändert Fahrphysik, Driftmechanik, KI, Boxenstrategie, Wetter, Rewind oder Audio; die Effekte lesen den Kartzustand und schreiben nichts zurück (Test: `tests/test_vfx_events.py`, „Effektmodule schreiben nie ins Rennen“).
 
 # Drift (AP-07)
@@ -201,3 +201,154 @@ tools/vfx_drift_capture.py sheet --old DIR_OLD --new DIR_NEW --out FILE.jpg --ep
 ```
 
 Für die alte Aufnahme wurden die vier Dateien `tyres.lua`, `tyre_smoke.lua`, `wx_smoke.vp`, `wx_smoke.material` auf `cd2cbc5` zurückgesetzt, gebaut, aufgenommen und wieder auf den neuen Stand gebracht; `devcap.lua` blieb in beiden Läufen gleich.
+
+
+# Oberflächen und Reifenpartikel (AP-08)
+
+## 1. Ergebnis in Kürze
+
+* **Was das Spiel an Oberflächen wirklich unterscheidet, ist wenig:** `road` und `offroad` (`game/core/track/query.lua:105`), dazu Wetterzahlen (Nässe, Schnee, gepackter Schnee, Matsch als Mischung, Pfützentiefe) und ob das Kart am Boden ist. Gras, Kies, Kerb, Sand oder Metall sind **nicht unterscheidbar** (Abschnitt 2). Es wurden keine Bodenmaterialien erfunden.
+* **Drei belegte Lücken, drei Änderungen** (Abschnitt 3 und 4):
+  1. **Neben der Straße geschah nichts.** Jetzt wirft ein Kart auf trockenem Boden neben der Fahrbahn einen **generischen Staub** (getönte Wolke aus demselben GPU-Feld wie der Reifenqualm, ohne zusätzlichen Zeichenaufruf).
+  2. **Die Gischt (nass, Schnee) hatte an jeder Kontaktgrenze denselben harten Pop-in wie vorher der Qualm.** Bei Landungen ändert sich die Wolke im alten Verfahren um bis zu 27 Dichte-Einheiten je Bild (Spur 16 m lang schon 0,1 s nach der Landung, mitten in der Luft angelegt), jetzt um 2,6 (**−91 %**), Spur 2 m. Absprung und Straßenrand −95 %.
+  3. **Spurpunkte standen auf der Bodenhöhe von jetzt**, nicht auf der, auf der sie entstanden: auf Hängen und Rampen bis 1 bis 2 m daneben (Abschnitt 3). Qualm, Staub und Gischt stehen jetzt auf der Bodenhöhe ihres Entstehungsmoments.
+* Engine-Bilder von echten Rennen (Gegner im Bild) liegen bei: Staub, Nass- und Schnee-Landung, trockene Bremse, Gischt im Dauerlauf (`surface/*.jpg`).
+* Skalierung auf zwölf Fahrer: CPU im schlechtesten Fall **≈ 100 µs je Bild in Lua 5.4** (0,6 % des 60-Hz-Budgets), kein neuer Zeichenaufruf, Füllrate im Dauerlauf unverändert (Abschnitt 7).
+* Nicht angefasst: Reifenphysik, Wetter, Verschleiß, Grip, Straßenzustand, Reifenspuren, Pfützen-Spritzer, Drift- und Sperrlogik, Funken.
+
+## 2. Ist-Befund: welche Oberflächen-Signale es wirklich gibt
+
+| Signal | Quelle | Werte | unterscheidbar? |
+|---|---|---|---|
+| Untergrund | `k.surface` = `env.surface(x, z, y)`; `game/core/track/query.lua:105-123` (`road` = Fahrbahnbreite, Abkürzungsdecks und Boxengasse, sonst `offroad`) | **`"road"`, `"offroad"`** | **zwei Werte.** Was neben der Straße liegt (Gras, Kies, Beton, Kerb), ist im Kartzustand **nicht** erkennbar |
+| Geometrieebenen der Strecke | `game/worlds/metal/*/track.json`, Schlüssel `asphalt`, `curb_a/b`, `kerb_a/b` (z. B. `razorline_riot/track.json:5544,5549,5630`) | Polylinien für Modell und Kollision | **kommen in der Spielschicht nicht an** (keine Abfrage, kein Feld am Kart): `BLOCKED` für Kerb-/Kies-Effekte |
+| Metall | nur Audio: `game/core/audio/feedback.lua:68-71` (Routen-Kennung `metal_routes` der Welt) | Zustand des Tons, nicht des Karts | kein Kartfeld: gehört zu AP-09 (Funken), nicht zu Reifenpartikeln |
+| Kontakt | `k.grounded`, `k.airtime`, `k.ride` (`controller.lua`); Riff-Rewind: `snapshot.lua:13,21` | bool, s, m | ja |
+| Nässe | `session.weather.road_wetness` 0..1 (`weather/manager.lua:17-19`, Fortschreibung `weather/surface.lua`) | global | ja |
+| Schnee | `snow_amount`, `snow_packed` 0..1; Matsch = Mischung aus beidem (`slush_of`, `render/weather_spray.lua`) | global | ja (Pulver, gepackt, Matsch) |
+| Lokale Straße unter dem Kart | `k.road_local` (`runtime.lua:220`: Dach, Ideallinie, Randband; `weather/lines.lua:144,158`); in der Wiedergabe `snapshot.lua:16,55` | Wetterzahlen des Streifens | ja, gelesen **nur** von den Reifenspuren (siehe unten) |
+| Pfütze | `session.puddle_state[i].depth`; Ereignisse `puddle_splash`, `hydroplane` | 0..1 | ja |
+| Reifenzustand | `session.tyres[i]` (`lock_*`, `smoke_*`, `hard`, `hand`), `k.tyres.compound` | | ja |
+| Überdachung | `weather/shelter.lua` (nur Iron Chorus: 46×18 m, Into the Cathedral: 112×40 m) | Faktor 0..1 | ja |
+
+**Nicht-Befund, gemessen:** Die Gischt liest die globale Wetterzahl, die Reifenspuren die lokale (`k.road_local`). In vier 100-s-Rennen mit zwölf KI-Karts in Starkregen (Iron Chorus, Razorline Riot, Thunderforge) und Schnee (Frostfire Run) war die Gischtstärke mit beiden Zahlen **identisch** (|Differenz| > 0,15 in 0,0 % der Kart-Zeitpunkte; `tools/vfx_weather_local_census.lua`). Unterschiede unter einem Dach oder zwischen Ideallinie und Rand wurden **nicht** gemessen (Into the Cathedral lässt Regen nicht zu, die Wetterstufe fiel auf bewölkt zurück). Deshalb **keine Änderung**; der Bruch ist offen (Abschnitt 8).
+
+## 3. Ist-Befund: was vorher falsch lief
+
+| Nr | Befund | Beleg |
+|---|---|---|
+| S-1 | **Offroad ohne jeden Effekt.** Gischt: `power()` gibt neben der Straße 0 zurück (`weather_spray.lua`), Reifenspuren: `decide()` gibt nil, Reifenqualm: Sperren und Drift brauchen `surface == "road"`. Ein Kart im Gras wirft nichts | Quelltext, Bild `surface-dust.jpg` (links) |
+| S-2 | **Gischt: harter Pop-in an Kontaktgrenzen.** `wx_spray.vp` entscheidet das Dasein eines Stücks am Wert von jetzt (derselbe Aufbau wie vorher der Qualm, AP-07 D-3): ändert sich die Stärke schlagartig (Landung 0 → voll, Absprung voll → 0, Straßenrand), erscheint oder verschwindet die Wolke **entlang des ganzen Pfades auf einmal**, nach einer Landung also auch dort, wo das Kart in der Luft war | Zahlen unten, Bilder `surface-wet-landing.jpg`, `surface-snow-landing.jpg` |
+| S-3 | **Spurhöhe**: ein Stück steht auf `ground now` (`p.y = max(p.y, ka.y + .03)`), nicht auf der Bodenhöhe seines Entstehens. Auf einer Steigung hängt die Spur hinter dem Kart in der Luft, im Gefälle steckt sie im Boden | Zahlen unten |
+| S-4 | **Spurverlauf waagerecht**: die Spur ist die gerade Rückverlängerung der Geschwindigkeit von jetzt, nicht der echte Weg | Zahlen unten (nicht geändert) |
+
+Gemessen mit `tools/vfx_surface_census.lua` (analytischer Rennaufbau, zwölf KI-Karts, 4 Läufe à 100 s: Razorline Riot, Iron Chorus, Thunderforge im Starkregen, Frostfire Run im Schnee; das Vertex-Programm von `wx_spray.vp` wird auf der CPU nachgerechnet, **W** = Summe der Alpha-Werte der Stücke, `now` = wie das Spiel vorher rechnete, `emit` = mit der Stärke des Entstehungsmoments):
+
+| Kontaktkante | n | größte Änderung von W je Bild, 0,5 s danach: `now` | `emit` | Reichweite der Spur 0,1 s danach: `now` | `emit` |
+|---|---:|---:|---:|---:|---:|
+| Landung (≥ 0,15 s Flug) | 72 | 27,3 | 2,6 (**−91 %**) | 15,9 m | 2,1 m |
+| Absprung | 74 | 27,9 | 1,4 (−95 %) | Wolke weg | bleibt hinter dem Kart |
+| Straßenrand verlassen | 22 | 31,9 | 1,7 (−95 %) | Wolke weg | bleibt hinter dem Kart |
+| Drift beginnt | 138 | 3,8 | 1,8 (−52 %) | 15,7 m | 15,4 m |
+| Drift endet | 135 | 3,6 | 1,8 (−51 %) | 15,9 m | 15,9 m |
+
+Spurpunkte gegen den echten Weg des Karts (Gischt werfende Karts, > 10 m/s, Spanne über die vier Läufe): **Höhe** (Bodenhöhe jetzt gegen damals) bei Alter 0,5 s: Median 0 bis 0,2 m, **p90 0,5 bis 1,1 m**, p99 1,3 bis 2,0 m, Maximum 5,0 bis 6,5 m; bei 1,0 s: **p90 1,2 bis 2,1 m**, p99 2,6 bis 4,2 m, Maximum 5,7 bis 8,4 m. **Waagerecht** bei 0,5 s: Median 0,2 bis 0,4 m, p90 0,7 bis 0,9 m, Maximum 4,3 bis 4,9 m; bei 1,0 s: p90 3,2 bis 4,0 m, Maximum 9,8 bis 13,2 m.
+
+## 4. Umsetzung
+
+Gemeinsamer Baustein: **`game/core/racers/trail.lua`** (reine Lua-Funktionen, getestet) hält die letzten 1,75 s eines Werts (acht Stützstellen im Abstand von 0,25 s, ein Ringpuffer mit 1/40 s Auflösung, zeitbasiert, bildratenunabhängig). Das ist der Verlauf aus AP-07, nur herausgelöst, damit Qualm, Staub, Gischt und Bodenhöhe ihn **teilen** statt zu verdoppeln. Ein Verlauf ohne Inhalt kostet einen Vergleich; `trail.new(true)` ist die Form für einen Wert, der nie „nichts“ ist (Bodenhöhe: gefüllt mit dem ersten Wert).
+
+| Wirkung | Datei | Änderung |
+|---|---|---|
+| Staub | `game/core/racers/tyres.lua` | Hüllkurve `dust` (Straße-Gegenstück `offroad`, trocken `tyres.dry ≥ 0,5`, am Boden, vorwärts, > 4 m/s, bis 16 m/s voll, bis 35 % mehr bei Querrutschen, Höchstwert 0,8), Anstieg 4,5/s, Abfall 3,5/s; eigener Verlauf `trail_dust` |
+| Bodenhöhe | `tyres.lua` | Verlauf `trail_ground` der Höhe unter dem Kart (`k.y − k.ride`); ein Sprung des Karts > 7 m, `tyres.reset` und ein neues Kart löschen ihn |
+| Qualm und Staub zeichnen | `game/render/tyre_smoke.lua`, `wx_smoke.vp`, `wx_smoke.fp`, `wx_smoke.material` | neue Konstanten `wx_dust[24]`, `wx_gy[24]`, Fragmentkonstante `wx_dust_tint` (sandfarben 0,74 / 0,63 / 0,48, Verstärkung 0,85); ein Stück ist Qualm **oder** Staub, je nachdem, was das Rad bei der Emission warf (`dshare`); Staub steigt weniger, ist 25 % größer und 20 % durchsichtiger; Stücke stehen auf der Bodenhöhe ihres Moments |
+| Gischt | `game/render/weather_spray.lua`, `wx_spray.vp`, `wx_spray.material` | je Kart ein Verlauf der Gischtstärke (`wx_hist_s[24]`) und die Bodenhöhe aus dem Reifenzustand (`wx_gy_s[24]`, ohne Reifenzustand die Höhe von jetzt); `sample` zeichnet die Uhr des Wetters mit (Pause: steht, neue Strecke/Neustart: Uhr zurück = löschen, Wetter aus: löschen, Sprung des Karts > 7 m: löschen); das Programm liest die Stärke und die Höhe bei `Alter / 0,25 s` |
+
+Die Gischt-Formel selbst (`power()`: Tempo, Nässe, Schnee, Drift, Querrutschen, Pfütze, Matsch) ist **unverändert** und jetzt als `M.power` exportiert (Test und Werkzeug rufen dieselbe Funktion). `game.project` ist unberührt; es gibt kein neues Asset, keine neue Textur und kein neues Material, **keinen zusätzlichen Zeichenaufruf** (Staub nutzt die 1 920 Vierecke des Qualms).
+
+### Zuordnung Oberfläche → Effekt
+
+| Zustand | Erkennung | Effekt | Stand |
+|---|---|---|---|
+| Straße, trocken, Sperren / Handbremse | `surface == "road"`, `tyres.dry`, `session.tyres[i].smoke_*` | grauer Reifenqualm (`wx_smoke`), Verlauf (AP-07) | unverändert in der Dichte |
+| Straße, trocken, Abrieb | `weather_marks` Art 0 | schwarze Gummispuren | unverändert |
+| Straße nass | `road_wetness` | Wassergischt (`wx_spray`), Spuren Art 1 | Gischt jetzt mit Verlauf und Bodenhöhe |
+| Pfütze | `puddle_state[i].depth`, Ereignisse `puddle_splash`, `hydroplane` | Spritzer (`wx_burst`) | unverändert |
+| Straße Schnee, gepackt, Matsch | `snow_amount`, `snow_packed`, `slush_of` | Pulver / Matsch (`wx_spray`), Spuren Art 2 | wie nass |
+| **Offroad, trocken** | `surface == "offroad"`, am Boden, > 4 m/s | **generischer Staub** (`wx_smoke`, sandfarben) | **neu** |
+| Offroad, nass oder Schnee | | nichts (das Spiel hat keinen Matsch, eine Schneewehe ist kein Staub) | ehrlicher Default |
+| Luft | `grounded == false` | nichts Neues; die Wolke läuft hinter dem Kart aus | jetzt ohne Abbruch |
+| Gras, Kies, Kerb, Beton, Sand, Metall | **nicht unterscheidbar** | Staub gilt für alle gleich | **BLOCKED**, Abschnitt 8 |
+
+## 5. Vorher / Nachher (Engine, echte Rennen)
+
+Vulkan auf AMD Radeon 890M (`INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)`, in allen zwölf Aufnahmen), 1280×720, 60 fps `x11grab`, Seed 731. Verfahren und Ausrichtung wie in Abschnitt 6 von AP-07 (Wanduhr der `CAPEV`-Ereignisse und ein Kameraschnitt, ein bis zwei Bilder genau; die Rennzeit im HUD ist in jedem Bildpaar gleich). Werkzeug: `tools/vfx_surface_capture.py`. Alt = Stand `9093a1c` (Commit vor AP-08), neu = Arbeitsbaum.
+
+* **`surface/surface-dust.jpg`** (Iron Chorus, Kart 1 allein, startet 9,4 m neben der Mittellinie auf dem Boden neben der Fahrbahn, HUD „OFF TRACK“, 56 und 88 km/h): alt **kein Effekt**, neu ein sandfarbener Staub an den Hinterrädern. Das Kart prallt bei 2,5 s an eine Absperrung (das ist die Breite des Streifens, 1,4 m bis zum Zaun); im dritten Bildpaar steht es und der Staub löst sich noch auf.
+* **`surface/surface-wet-landing.jpg`** (Razorline Riot, `wet_road`, zwölf KI-Karts, Kamera auf Kart 2, Landung bei 7,38 s nach 1,0 s Flug, ein Gegner daneben): alt liegt **bei +0,0 und +0,1 s schon eine dichte Gischtspur auf der Straße**, neu beginnt sie an den Rädern (+0,1 s Schleier, +0,25 s Fahne) und gleicht sich bis +0,5 s dem Dauerzustand an.
+* **`surface/surface-snow-landing.jpg`** (Frostfire Run, `snow_road`, zwölf KI-Karts, Kamera auf Kart 10, Landung bei 54,65 s nach 1,45 s Flug): alt eine Pulverwolke im Bild schon in der Landung (hinter einem Kart, das eben noch in der Luft war), neu sauber, die Fahne baut sich auf.
+* **`surface/surface-wet-steady.jpg`**, **`surface-snow-steady.jpg`**: Dauerzustand auf der Geraden (22 m/s): gleiche Dichte alt und neu (im Dauerzustand ist der Verlauf der Wert von jetzt: Test in `weather_gpu.lua`, alle acht Stützstellen gleich der Stärke von jetzt und die Bodenhöhe gleich der Höhe unter dem Kart bei einem Kart auf 12,3 m).
+* **`surface/surface-dry-brake.jpg`**: trockene Straße, harte Bremse bei 5 bis 6,5 s: der graue Reifenqualm ist in alt und neu da; Unterschiede nur in Anfang und Auslauf. (Das schließt den in AP-07 offenen Bremsqualm-Bildvergleich im Rahmen dieser einen Bremsung.)
+* Die Einzelbilder im Schnee schwanken von Lauf zu Lauf in der Pulverdichte, weil die Stücke zufällige Phasen haben; die Aussage tragen die Zahlen in Abschnitt 3 und das Steady-State-Beispiel.
+
+## 6. Testfälle: trocken, nass, Schnee, Gegner, Neustart
+
+| Fall | Prüfung | Ergebnis |
+|---|---|---|
+| Staub: Aufbau und Ende | Kart bei 20 m/s neben der Straße: Staub 0,45 bis 0,8, **kein** Qualm, kein Sperren; Anstieg ≤ 8 % der Stärke je Bild (der alte Qualm 25 %); zurück auf der Straße sinkt er binnen 1 s auf < 5 %, ≤ 5 % je Bild | `tests/racers_tyres.lua` **PASS** |
+| Staub: keiner, wo keiner sein darf | bei 3,5 und 0 m/s, in der Luft, auf der Straße, rückwärts, bei Nässe oder Schnee (`dry` 0,2): Staub 0 und Verlauf 0 | PASS |
+| Staub: Querrutschen | rutschendes Kart wirft mehr (≥ 1,15 ×), nie über `DUST_PEAK` | PASS |
+| Staub: Respawn, Restart | Sprung > 7 m löscht Staub und Verlauf; `tyres.reset` ebenso | PASS |
+| Bodenhöhe | Stützstelle n = Höhe vor n × 0,25 s (Rampe 1 m/s) auf 4 cm; Stützstelle 0 = jetzt; erster Wert füllt die ganze Vergangenheit; `reset` vergisst | PASS |
+| Gischt: Landung | nach 1 s in der Luft: Verlauf leer; nach der Landung zählt nur die Stärke von jetzt, die 0,5 s davor sind 0 | `tests/weather_gpu.lua` **PASS** (727 Prüfungen) |
+| Gischt: Absprung, Straßenrand | der Verlauf von vor dem Ereignis bleibt (± 0,05), die Stärke von jetzt ist 0 | PASS |
+| Gischt: Pause, Neustart, Respawn, Wetter aus | angehaltene Uhr ändert nichts; Rücklauf der Uhr, `reset`, Sprung > 7 m, `enabled = false` löschen | PASS |
+| Gischt: Bodenhöhe | ohne Reifenzustand die Höhe von jetzt, mit ihm sein Verlauf; die Puffer tragen `wx_hist_s` und `wx_gy_s` | PASS |
+| Gischt: zwölf Karts | sechs sprühen, sechs rollen: nur sechs haben einen Verlauf | PASS |
+| Bestand | alle AP-07-Fälle in `racers_tyres.lua`, `racers_view.lua`, `test_weather_assets.py` (Shader ↔ Material: `wx_dust`, `wx_gy`, `wx_dust_tint`, `wx_hist_s`, `wx_gy_s`) | PASS |
+| Gegner | alle Engine-Aufnahmen von Landungen (Nass, Schnee) sind das volle Feld aus zwölf KI-Karts mit einem Gegner im Bild | Bilder |
+| Neustart, Streckenwechsel in der Engine | `tools/vfx_lifecycle_run.py` (echte Pause → Retry → Ja, Pause → Streckenwahl) auf Iron Chorus und Frostfire Run mit den neuen Shadern | **PASS**: Start → Drift → Pause → 2 × Neustart → Streckenwechsel auf Iron Chorus und Frostfire Run, 73 Zählerzeilen, 0 Fehler, 0 Log-Probleme, Szenenzähler nach jedem Neustart gleich; das Standbild nach dem zweiten Neustart auf Frostfire Run zeigt vier Karts ohne Rest von Qualm oder Gischt |
+| Neustart, Staub/Gischt als Bild | `NOT TESTED` (nur die Zustände sind per Lua getestet) | `NOT TESTED` |
+
+## 7. Skalierung mit zwölf Fahrern
+
+* **CPU** (`tools/vfx_surface_bench.lua`, Lua 5.4 des Testläufers, nicht LuaJIT: Obergrenze), zwölf Karts je Bild, Stand `9093a1c` gegen Arbeitsbaum:
+
+  | Zustand | vorher | jetzt |
+  |---|---:|---:|
+  | `tyres.step`, alle rollen auf der Straße | 17,6 µs | 38,5 µs (2,2 ×) |
+  | `tyres.step`, alle neben der Straße (Staub) | 17,2 µs | 59,7 µs (3,5 ×) |
+  | `tyres.step`, sechs driften | 36,4 µs | 49,9 µs (1,4 ×) |
+  | `spray.sample`, trockene Straße | 1,0 µs | 8,0 µs |
+  | `spray.sample`, nass, alle zwölf sprühen | 13,2 µs | 35,6 µs (2,7 ×) |
+  | `spray.sample`, Schnee, alle zwölf sprühen | 17,1 µs | 39,9 µs (2,3 ×) |
+
+  Schlechtester Fall zusammen (Staub plus Gischt) etwa **100 µs von 16 667 µs (0,6 %)**. Der Zuwachs kommt von den zusätzlichen Verläufen (Bodenhöhe läuft immer mit, damit die Höhe im ersten Bild einer Wolke stimmt).
+* **GPU/Speicher**: ein Zeichenaufruf mehr als vorher gibt es nicht (Staub teilt die Vierecke des Qualms, Gischt ändert nur ihr Programm). Neue Shader-Konstanten: Qualm `wx_dust[24]`, `wx_gy[24]` (zusammen 48 Vektoren, 768 B), Gischt `wx_hist_s[24]`, `wx_gy_s[24]` (768 B). GPU-Zeit in ms: **`NOT MEASURED`**.
+* **Bildrate in der Engine** (vier Aufnahmen à 90 s mit zwölf Karts, 1280×720, Vulkan auf der Radeon 890M): Nass-Feld und Schnee-Feld, je alt und neu: **5 400 von 5 400 Bildern einzigartig, 0 Duplikate, größte Lücke 16,67 ms** (`dev_lib.media.verify`). Das zeigt, dass es in diesen Rennen keinen Einbruch unter 60 fps gab, **nicht** wie viel Luft darüber bleibt.
+* Füllrate: im Dauerlauf unverändert (Verlauf = Wert von jetzt); an den Kontaktkanten **kleiner** (Wolke entsteht an den Rädern statt entlang des Pfades, Abschnitt 3).
+
+## 8. Grenzen, Integrationsbedarf, Übergabe
+
+* **`BLOCKED` (Integrationsbedarf):** Gras, Kies, Kerb, Beton, Sand und Metall sind im Kartzustand nicht unterscheidbar. Dafür bräuchte `query.surface` (Gameplay-/Track-Schicht, **nicht** VFX) einen Materialwert je Position, etwa aus den vorhandenen Ebenen `kerb_*`, `curb_*`, `asphalt` der `track.json`. Das ist eine Änderung der Spielschicht (Freigabe nötig, eingefroren). Bis dahin gilt der **generische Staub** für alles neben der Fahrbahn; seine Farbe ist ein Wert (`wx_dust_tint`), kein Bodenmaterial.
+* **Offen (S-4):** die waagerechte Spur ist weiterhin die gerade Rückverlängerung der Geschwindigkeit von jetzt (Fehler bei Alter 0,5 s: p90 0,7 bis 0,9 m; bei 1,0 s: p90 3,2 bis 4,0 m). Ein Kart, das **anhält**, zieht seine Wolke auf sich zusammen (zu sehen im dritten Bildpaar von `surface-dust.jpg`: ein Staubschleier um das stehende Kart). Abhilfe wäre ein Verlauf der Weltposition (acht Vektoren je Kart, in beiden Shadern); gemessen, nicht gebaut.
+* **Offen:** Gischt liest die globale Wetterzahl, die Reifenspuren die lokale (`k.road_local`). Gemessen kein Unterschied im Starkregen; unter Dach und zwischen Ideallinie und Rand `NOT MEASURED`.
+* **`NOT TESTED`:** OpenGL (nur gebaut), Koop-Splitscreen, Riff-Rewind-Wiedergabe in der Engine (die Wiedergabe stellt `surface` und `road_local` aus dem Snapshot her, `snapshot.lua:21,55`), die Welten außer Metal (nicht Teil des Sprints), Staub- und Gischt-Bild nach einem Neustart.
+* **Ehrlicher Default:** Staub ist sandfarben und trocken; auf nassem oder verschneitem Boden neben der Straße gibt es **keinen** Effekt (Gischt und Pulver sind auf die Fahrbahn begrenzt, das Spiel kennt dort kein Material). Das ist eine Entscheidung für „kein erfundenes Material“, kein Fehler.
+* Übergabe: AP-09 (Funken, Kollisionen, Metall) braucht für Metall dieselbe Materialkennung wie der Staub; die Hüllkurven und Verläufe in `tyres.lua` sind der Ansatzpunkt, der Verlauf ist `game/core/racers/trail.lua`.
+
+## 9. Dateien und Befehle
+
+Geändert: `game/core/racers/tyres.lua`, `game/render/tyre_smoke.lua`, `wx_smoke.vp`, `wx_smoke.fp`, `wx_smoke.material`, `game/render/weather_spray.lua`, `wx_spray.vp`, `wx_spray.material`, `tests/racers_tyres.lua`, `tests/weather_gpu.lua`, `docs/tyre-smoke-and-brakes.md`, `docs/engineering/vfx-sprint-3/10-regression-tests.md`.
+Neu: `game/core/racers/trail.lua`, `tools/vfx_surface_census.lua`, `tools/vfx_weather_local_census.lua`, `tools/vfx_surface_bench.lua`, `tools/vfx_surface_capture.py`, `surface/`.
+
+```
+python3 tools/validation/run_lua.py tests/racers_tyres.lua                                  # Staub, Bodenhöhe, Qualm (AP-07)
+tools/validation/lua_suite.py (Modul weather_gpu)                                          # Gischt-Verlauf, Wetter-GPU
+python3 tools/validation/run_lua.py tools/vfx_surface_census.lua 100 heavy_rain razorline_riot   # Kontaktkanten, Spurfehler (Schnee nur auf frostfire_run)
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD                        # CPU, zwölf Karts (Basis = Commit davor)
+tools/vfx_surface_capture.py list | capture --scenario dust --label new --out DIR | sheet --scenario dust --old DIR_OLD --new DIR_NEW --out F.jpg
+```
+
+Für die alten Aufnahmen wurden die acht Dateien (`tyres.lua`, `tyre_smoke.lua`, `wx_smoke.*`, `weather_spray.lua`, `wx_spray.*`) auf `9093a1c` zurückgesetzt, gebaut, aufgenommen und aus einer Sicherung byte-genau wiederhergestellt (`cmp`), danach neu gebaut.
