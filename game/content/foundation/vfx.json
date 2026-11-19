@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "status": "starting_values_not_measured",
+  "note": "Visual effect profiles (Sprint 3, AP-06). Decoration only: nothing here is read by physics, AI, scoring, pit, weather, rewind or audio. A profile says WHERE a cue comes from (a bus event that really exists, a state field, or nothing yet), how to de-duplicate it, how strong it is, how many may be alive, which quality tier thins it, which surface it needs and how it behaves with reduced effects. The classes of impact and landing mirror game/core/audio/contact.lua on purpose (a spark and its crunch agree). All numbers are STARTING VALUES, not measurements: the effect packages tune them with measurements. Every neutral number (track intensity 1.0) reproduces the current look.",
+  "global": {
+    "max_active": 24,
+    "feedback_share": 0.8,
+    "decoration_share": 0.5
+  },
+  "tracks": {
+    "default": {"intensity": 1.0, "max_active_scale": 1.0},
+    "iron_chorus": {"intensity": 1.0, "max_active_scale": 1.0},
+    "razorline_riot": {"intensity": 1.0, "max_active_scale": 1.0},
+    "cathedral_of_ash": {"intensity": 1.0, "max_active_scale": 1.0},
+    "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0},
+    "frostfire_run": {"intensity": 1.0, "max_active_scale": 1.0}
+  },
+  "profiles": {
+    "drift_start": {
+      "source": {"type": "bus", "event": "drift_start", "payload": ["driver_id"]},
+      "priority": "feedback", "key": "driver", "gap": 0.0, "cooldown": 0.35,
+      "life": 0.8, "max_active": 6, "quality": "smoke", "surfaces": ["road"],
+      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.5}
+    },
+    "drift_charge": {
+      "source": {"type": "bus", "event": "drift_charge", "payload": ["driver_id", "tier"]},
+      "priority": "feedback", "key": "driver", "gap": 0.0, "cooldown": 0.2,
+      "metric": "tier",
+      "classes": [
+        {"name": "tier1", "from": 1, "intensity": 0.4},
+        {"name": "tier2", "from": 2, "intensity": 0.7},
+        {"name": "tier3", "from": 3, "intensity": 1.0}
+      ],
+      "life": 0.6, "max_active": 6, "quality": "sparks", "surfaces": ["road"],
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.4}
+    },
+    "drift_boost": {
+      "source": {"type": "bus", "event": "drift_boost", "payload": ["driver_id", "tier"]},
+      "priority": "feedback", "key": "driver", "gap": 0.0, "cooldown": 0.5,
+      "metric": "tier",
+      "classes": [
+        {"name": "tier1", "from": 1, "intensity": 0.4},
+        {"name": "tier2", "from": 2, "intensity": 0.7},
+        {"name": "tier3", "from": 3, "intensity": 1.0}
+      ],
+      "life": 1.2, "max_active": 6, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.4}
+    },
+    "drift_end": {
+      "source": {"type": "none", "status": "NOT_IMPLEMENTED", "reason": "The kart controller emits drift_start, drift_charge and drift_boost but no event when a drift ends without a boost. The end is the falling edge of kart.drifting, which is also what a Riff Rewind clip records (snapshot field `drifting`)."}
+    },
+    "grip_loss": {
+      "source": {"type": "state", "reads": ["kart.drifting", "kart.lat_capped", "tyres.lock_front", "tyres.lock_rear", "tyres.smoke_front", "tyres.smoke_rear"], "note": "Grip loss is not an event. The race publishes it as state: the drift flag, the weather's cornering cap and the cosmetic tyre state (game/core/racers/tyres.lua, session.tyres[i]). Effects poll it every frame."}
+    },
+    "collision_kart": {
+      "source": {"type": "bus", "event": "significant_collision", "kind": "kart", "payload": ["driver_id", "other_id", "contact_id", "impact_speed"]},
+      "priority": "feedback", "key": "pair", "gap": 0.12, "cooldown": 0.25,
+      "metric": "impact_speed",
+      "classes": [
+        {"name": "light", "from": 2, "intensity": 0.4},
+        {"name": "medium", "from": 5, "intensity": 0.7},
+        {"name": "heavy", "from": 10, "intensity": 1.0}
+      ],
+      "life": 0.8, "max_active": 6, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.4}
+    },
+    "collision_wall": {
+      "source": {"type": "bus", "event": "significant_collision", "kind": "barrier", "payload": ["driver_id", "impact_speed"]},
+      "priority": "feedback", "key": "driver", "gap": 0.12, "cooldown": 0.25,
+      "metric": "impact_speed",
+      "classes": [
+        {"name": "light", "from": 2, "intensity": 0.4},
+        {"name": "medium", "from": 5, "intensity": 0.7},
+        {"name": "heavy", "from": 10, "intensity": 1.0}
+      ],
+      "life": 0.8, "max_active": 6, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.4}
+    },
+    "wall_scrape": {
+      "source": {"type": "bus", "event": "wall_contact", "kind": "barrier", "payload": ["driver_id", "tangent_speed"]},
+      "priority": "feedback", "key": "driver", "gap": 0.12, "cooldown": 0.12,
+      "metric": "tangent_speed",
+      "classes": [
+        {"name": "scrape", "from": 4, "intensity": 0.6},
+        {"name": "grind", "from": 10, "intensity": 1.0}
+      ],
+      "life": 0.3, "max_active": 4, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.4}
+    },
+    "jump_takeoff": {
+      "source": {"type": "bus", "event": "jump", "payload": ["driver_id"], "note": "Only ramps emit it (game/main/runtime.lua, with ramp_id). The jump input of the controller is never true in the game (input.lua sets jump=false), so the controller's own emit never fires."},
+      "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.5,
+      "life": 0.8, "max_active": 6, "quality": "particles",
+      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
+    },
+    "landing": {
+      "source": {"type": "bus", "event": "land", "payload": ["driver_id", "airtime", "impact_speed"]},
+      "priority": "feedback", "key": "driver", "gap": 0.0, "cooldown": 0.3,
+      "metric": "impact_speed",
+      "floor": {"airtime": 0.08, "impact_speed": 2},
+      "classes": [
+        {"name": "light", "from": 0, "intensity": 0.4},
+        {"name": "medium", "from": 4, "intensity": 0.7},
+        {"name": "heavy", "from": 7, "intensity": 1.0}
+      ],
+      "life": 1.0, "max_active": 6, "quality": "particles",
+      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
+    },
+    "landing_bonus": {
+      "source": {"type": "bus", "event": "jump_landing", "payload": ["driver_id", "zone_id", "quality"], "note": "Emitted in addition to `land` when a ramp landing hits an authored zone (game/core/track/landings.lua): one landing, two events, so the bonus is a separate effect kind and never a second dust cloud."},
+      "priority": "feedback", "key": "driver", "gap": 0.0, "cooldown": 0.5,
+      "life": 1.0, "max_active": 4, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.4}
+    },
+    "boost_pad": {
+      "source": {"type": "bus", "event": "boost_pad", "payload": ["driver_id", "pad_id"]},
+      "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.3,
+      "life": 0.8, "max_active": 6, "quality": "particles",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.5}
+    },
+    "hazard_hit": {
+      "source": {"type": "bus", "event": "hazard_hit", "payload": ["driver_id"]},
+      "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.3,
+      "life": 0.8, "max_active": 6, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.5}
+    },
+    "overtake": {
+      "source": {"type": "none", "status": "BLOCKED", "reason": "No overtake event exists on the race bus. The only detector is game/core/reactions/detect.lua (overtake_completed), which belongs to the driver reaction controller: it runs only for drivers near a human player and not at all when the reactions are off. A reliable overtake source would have to live in the race code (rank change with a stability window), which is gameplay and frozen in Sprint 3. Owner decision needed."}
+    },
+    "race_start": {
+      "source": {"type": "state", "reads": ["race.phase", "race.go_serial"], "note": "No bus event: the phase turns from countdown to racing. Audio and the reaction detector poll it the same way."}
+    },
+    "pit_release": {
+      "source": {"type": "bus", "event": "pit_release", "payload": ["driver_id", "bay"]},
+      "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 1.0,
+      "life": 1.5, "max_active": 4, "quality": "particles",
+      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
+    },
+    "pit_stop_done": {
+      "source": {"type": "bus", "event": "pit_stop_done", "payload": ["driver_id"]},
+      "priority": "feedback", "key": "driver", "gap": 0.0, "cooldown": 1.0,
+      "life": 1.5, "max_active": 4, "quality": "particles",
+      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
+    },
+    "final_lap": {
+      "source": {"type": "state", "reads": ["race.drivers.laps", "track.laps"], "note": "No bus event: a driver is on the final lap when laps >= track.laps - 1. Audio and the reaction detector poll it."}
+    },
+    "finish": {
+      "source": {"type": "state", "reads": ["race.drivers.finished", "race.phase"], "note": "No bus event: a driver has finished when race.drivers[i].finished turns true."}
+    }
+  }
+}
