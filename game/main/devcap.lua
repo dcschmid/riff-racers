@@ -44,7 +44,7 @@ local function parse_mode(text)
     error("devcap: unknown camera mode "..text)
 end
 local LOGGED={"jump","jump_landing","boost_pad","special_route_enter","special_route_complete","special_route_failed","race_incident","rivalry_change",
-    "rivalry_resolved","hazard_hit","recovery","drift_boost","land"}
+    "rivalry_resolved","hazard_hit","recovery","drift_start","drift_boost","land"}
 local function flat(data)
     local out={}
     for k,v in pairs(data or {}) do
