@@ -1,0 +1,93 @@
+-- Particle lifecycle probe: what play / stop / stop{clear=true} / a second play / go.delete do to live particles in the pinned Defold 1.14.1 engine.
+-- Each LC_DUMP marker is followed by a profiler dump (rmtp_ParticleVertexCount = vertices of the particles drawn in the frame, 6 per particle).
+-- The steps mirror the project's own patterns: factory.create + stop (fx.new), play/stop (fx.set), stop{clear=false}, stop{clear=true} (fx.reset), go.delete.
+STEPS={
+    {.5,"create_then_stop"},{1.5,"dump","D1_after_create_stop"},
+    {1.6,"play"},{3.8,"dump","D2_playing_steady"},
+    {3.9,"play"},{4.4,"dump","D3_after_second_play"},
+    {4.5,"stop"},{4.8,"dump","D4_just_after_stop"},{7.0,"dump","D5_stop_life_over"},
+    {7.1,"play"},{9.3,"dump","D6_playing_again"},
+    {9.4,"stop_clear"},{9.7,"dump","D7_after_clear"},
+    {9.8,"play"},{12.0,"dump","D8_playing_before_delete"},
+    {12.1,"delete"},{12.6,"dump","D9_after_delete"},
+    -- (the same-frame create + play + stop{clear} case lives in probe.mode=create: it leaves a ghost emitter that would distort every later number of this sequence)
+    -- a second emitter: the restart while it is still dying (what fx.step does when a source in its tail comes back into range), with state callbacks
+    {13.4,"create2"},{13.5,"play2"},{15.6,"dump","D11_second_playing_steady"},
+    {15.7,"stop2"},{16.2,"play2"},{16.5,"dump","D12_replay_0_5s_after_stop"},
+    {16.6,"stop2"},{17.0,"play2"},{17.3,"dump","D13_replay_0_4s_after_second_stop"},
+    {17.4,"stop2"},{20.0,"dump","D14_all_stopped_life_over"},
+    {20.1,"quit"},
+}
+-- probe.mode=delete: go.delete of an object whose emitter is playing, on an otherwise empty scene (A), then the same after stop (B) and after stop{clear=true} (C), each on a fresh object
+local DELETE_STEPS={
+    {.3,"dump","E0_empty"},
+    {.5,"dA_create"},{2.7,"dump","E1_A_playing"},{2.8,"dA_delete"},{3.0,"dump","E2_A_0_2s_after_delete"},{4.0,"dump","E3_A_1_2s_after_delete"},{6.0,"dump","E4_A_3_2s_after_delete"},{9.0,"dump","E5_A_6_2s_after_delete"},
+    {9.2,"dB_create"},{11.4,"dump","E6_B_playing"},{11.5,"dB_stop"},{11.6,"dB_delete"},{11.8,"dump","E7_B_0_2s_after_stop_delete"},{14.5,"dump","E8_B_3_0s_after"},
+    {14.7,"dC_create"},{16.9,"dump","E9_C_playing"},{17.0,"dC_clear"},{17.1,"dC_delete"},{17.3,"dump","E10_C_0_3s_after_clear_delete"},
+    {17.8,"quit"},
+}
+-- probe.mode=create: the three same-frame patterns the game uses right after factory.create, each on a fresh object with a quiet scene between them. X1 = create + stop{clear=true}
+-- (game/core/racers/start_fx.lua new), X2 = create + stop (game/core/environment/fx.lua new), X3 = create + play + stop{clear=true}, X4 = create + play + stop (no clear).
+local CREATE_STEPS={
+    {.3,"dump","F0_empty"},
+    {.5,"x1"},{3.5,"dump","F1_after_create_stop_clear"},
+    {4.0,"x2"},{7.0,"dump","F2_after_create_stop"},
+    {7.5,"x3"},{10.5,"dump","F3_after_create_play_stop_clear"},
+    {11.0,"x4"},{14.0,"dump","F4_after_create_play_stop"},
+    {18.0,"dump","F5_four_seconds_later"},
+    -- play + stop in ONE frame on an object that already exists (created and stopped frames earlier): is the trap tied to factory.create?
+    {18.2,"x5a"},{19.2,"x5b"},{22.2,"dump","F6_existing_object_play_stop_same_frame"},
+    {22.4,"x6a"},{23.4,"x6b"},{26.4,"dump","F7_existing_object_play_stop_clear_same_frame"},
+    -- play, then stop one frame later (the normal order, separate frames)
+    {26.6,"x7a"},{27.6,"x7b"},{27.7,"x7c"},{30.0,"dump","F8_play_then_stop_next_frames"},
+    {30.4,"quit"},
+}
+function init(self)
+    if sys.get_config_string("probe.mode","all")=="delete" then STEPS=DELETE_STEPS end
+    if sys.get_config_string("probe.mode","all")=="create" then STEPS=CREATE_STEPS end
+    self.t,self.i=0,1
+    profiler.enable(true)
+    print("LC_CONST sleeping="..tostring(particlefx.EMITTER_STATE_SLEEPING).." prespawn="..tostring(particlefx.EMITTER_STATE_PRESPAWN).." spawning="..tostring(particlefx.EMITTER_STATE_SPAWNING).." postspawn="..tostring(particlefx.EMITTER_STATE_POSTSPAWN))
+end
+function update(self,dt)
+    self.t=self.t+dt
+    while true do
+        local s=STEPS[self.i]
+        if not s or self.t<s[1] then break end
+        self.i=self.i+1
+        local op=s[2]
+        if op=="create_then_stop" then self.id=factory.create("#factory",vmath.vector3(0,0,-8));self.url=msg.url(nil,self.id,"fx");particlefx.stop(self.url)
+        elseif op=="play" then particlefx.play(self.url)
+        elseif op=="stop" then particlefx.stop(self.url)
+        elseif op=="stop_clear" then particlefx.stop(self.url,{clear=true})
+        elseif op=="delete" then go.delete(self.id)
+        elseif op=="create_play_clear" then
+            local id=factory.create("#factory",vmath.vector3(0,0,-8));local url=msg.url(nil,id,"fx")
+            particlefx.play(url);particlefx.stop(url,{clear=true})
+        elseif op=="create2" then self.id2=factory.create("#factory",vmath.vector3(1,0,-8));self.url2=msg.url(nil,self.id2,"fx");particlefx.stop(self.url2)
+        elseif op=="play2" then
+            particlefx.play(self.url2,function(me,id,emitter,state) print(string.format("LC_CB t=%.2f state=%s",me.t,tostring(state))) end)
+        elseif op=="stop2" then particlefx.stop(self.url2)
+        elseif op=="x1" then local id=factory.create("#factory",vmath.vector3(-2,0,-8));particlefx.stop(msg.url(nil,id,"fx"),{clear=true})
+        elseif op=="x2" then local id=factory.create("#factory",vmath.vector3(-1,0,-8));particlefx.stop(msg.url(nil,id,"fx"))
+        elseif op=="x3" then local id=factory.create("#factory",vmath.vector3(0,0,-8));local u=msg.url(nil,id,"fx");particlefx.play(u);particlefx.stop(u,{clear=true})
+        elseif op=="x4" then local id=factory.create("#factory",vmath.vector3(1,0,-8));local u=msg.url(nil,id,"fx");particlefx.play(u);particlefx.stop(u)
+        elseif op=="x5a" then local id=factory.create("#factory",vmath.vector3(2,0,-8));self.u5=msg.url(nil,id,"fx");particlefx.stop(self.u5)
+        elseif op=="x5b" then particlefx.play(self.u5);particlefx.stop(self.u5)
+        elseif op=="x6a" then local id=factory.create("#factory",vmath.vector3(3,0,-8));self.u6=msg.url(nil,id,"fx");particlefx.stop(self.u6)
+        elseif op=="x6b" then particlefx.play(self.u6);particlefx.stop(self.u6,{clear=true})
+        elseif op=="x7a" then local id=factory.create("#factory",vmath.vector3(-3,0,-8));self.u7=msg.url(nil,id,"fx");particlefx.stop(self.u7)
+        elseif op=="x7b" then particlefx.play(self.u7)
+        elseif op=="x7c" then particlefx.stop(self.u7)
+        elseif op=="dB_create" then self.idB=factory.create("#factory",vmath.vector3(0,0,-8));self.urlB=msg.url(nil,self.idB,"fx");particlefx.play(self.urlB)
+        elseif op=="dB_stop" then particlefx.stop(self.urlB)
+        elseif op=="dB_delete" then go.delete(self.idB)
+        elseif op=="dC_create" then self.idC=factory.create("#factory",vmath.vector3(1,0,-8));self.urlC=msg.url(nil,self.idC,"fx");particlefx.play(self.urlC)
+        elseif op=="dC_clear" then particlefx.stop(self.urlC,{clear=true})
+        elseif op=="dC_delete" then go.delete(self.idC)
+        elseif op=="dA_create" then self.idA=factory.create("#factory",vmath.vector3(-1,0,-8));self.urlA=msg.url(nil,self.idA,"fx");particlefx.play(self.urlA)
+        elseif op=="dA_delete" then go.delete(self.idA)
+        elseif op=="dump" then print("LC_DUMP "..s[3]);profiler.dump_frame()
+        elseif op=="quit" then print("LC_DONE");sys.exit(0) end
+    end
+end

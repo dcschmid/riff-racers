@@ -1,0 +1,5 @@
+name: "main"
+embedded_instances {
+  id: "main"
+  data: "components {\n  id: \"script\"\n  component: \"/lc.script\"\n}\ncomponents {\n  id: \"factory\"\n  component: \"/lc.factory\"\n}\n"
+}
