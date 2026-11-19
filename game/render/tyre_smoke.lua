@@ -3,6 +3,8 @@
 -- (the cosmetic state of game/core/racers/tyres.lua, published by the racer view as session.tyres) into a few reused vectors; the vertex program does the rest.
 -- AP-07: the smoke of a puff is decided when the puff is emitted, so each kart also hands over the last 1.75 s of its smoke values (tyres.lua `trail_*`, eight samples .25 s apart,
 -- front and rear pair): a drift's smoke grows from the wheels backwards and runs out behind the kart instead of appearing and vanishing along the whole trail at once.
+-- AP-08: the same field throws DUST for a kart on the ground beside the road (a tan puff, the trail `trail_dust`), and every puff stands on the ground height of the moment it was emitted
+-- (`trail_ground`), so a trail follows a slope or a crest instead of hanging at the height under the kart now.
 -- Karts that are far away or behind the camera get a thinner smoke or none. It works on a dry road with the weather system on or off.
 -- Visual only: it reads the karts and their tyre state and changes nothing in the simulation.
 local quality=require "game.render.quality"
@@ -11,8 +13,9 @@ local FADE_NEAR,FADE_FAR=34,78           -- metres from the followed kart: full 
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(low,high,x) local t=clamp((x-low)/(high-low),0,1) return t*t*(3-2*t) end
 function M.new()
-    local state={cfg=vmath.vector4(1,1,0,0),cam=vmath.vector4(0,0,0,0),time=0,active=false,a={},b={},skid={},wheels={},front={},rear={},slide={},hist={},tail={},hist_live={}}
+    local state={cfg=vmath.vector4(1,1,0,0),cam=vmath.vector4(0,0,0,0),time=0,active=false,a={},b={},skid={},wheels={},front={},rear={},slide={},hist={},tail={},hist_live={},dust={},gy={}}
     for i=1,M.KARTS*4 do state.hist[i]=vmath.vector4(0,0,0,0) end         -- per kart: front samples 0-3, front 4-7, rear 0-3, rear 4-7
+    for i=1,M.KARTS*2 do state.dust[i]=vmath.vector4(0,0,0,0);state.gy[i]=vmath.vector4(0,0,0,0) end      -- per kart: the dust (AP-08) and the ground height of the same eight moments, samples 0-3 and 4-7
     for i=1,M.KARTS do
         state.a[i]=vmath.vector4(0,-1000,0,0);state.b[i]=vmath.vector4(0,0,0,0)
         state.skid[i]=vmath.vector4(0,0,0,0);state.wheels[i]=vmath.vector4(.7,.8,-.85,0)
@@ -28,6 +31,7 @@ end
 local function clear_hist(state,i)
     local base=(i-1)*4
     for n=1,4 do local v=state.hist[base+n];v.x,v.y,v.z,v.w=0,0,0,0 end
+    for n=1,2 do local v=state.dust[(i-1)*2+n];v.x,v.y,v.z,v.w=0,0,0,0 end
     state.hist_live[i]=false;state.tail[i]=0
 end
 -- Once per frame, for every view alike: the kart data (the view dependent fade is applied in `apply`). The clock stops while the game is paused.
@@ -48,6 +52,7 @@ function M.sample(state,session,dt)
         -- the trail goes on while the kart is airborne (the puffs already in the air stay); a finished racer's smoke is dropped
         if t and t.trail_peak and t.trail_peak>.003 and not (drv and drv.finished) then
             put(state.hist,(i-1)*4,t.trail_front);put(state.hist,(i-1)*4+2,t.trail_rear)
+            put(state.dust,(i-1)*2,t.trail_dust);put(state.gy,(i-1)*2,t.trail_ground)
             state.hist_live[i]=true;state.tail[i]=t.trail_peak
         elseif state.hist_live[i] then clear_hist(state,i) else state.tail[i]=0 end
         local sx,sz=math.sin(k.yaw),math.cos(k.yaw)
@@ -88,7 +93,7 @@ function M.apply(state,buffer,cam,focus,session)
         end
     end
     state.cam.x,state.cam.y,state.cam.z,state.cam.w=cam.x,cam.y,cam.z,state.time
-    buffer.wx_cam=state.cam;buffer.wx_cfg=state.cfg;buffer.wx_kart_a=state.a;buffer.wx_kart_b=state.b;buffer.wx_skid=state.skid;buffer.wx_wheels=state.wheels;buffer.wx_hist=state.hist
+    buffer.wx_cam=state.cam;buffer.wx_cfg=state.cfg;buffer.wx_kart_a=state.a;buffer.wx_kart_b=state.b;buffer.wx_skid=state.skid;buffer.wx_wheels=state.wheels;buffer.wx_hist=state.hist;buffer.wx_dust=state.dust;buffer.wx_gy=state.gy
     return drawn
 end
 return M

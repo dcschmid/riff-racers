@@ -4,6 +4,8 @@
 // moves, which way it slides and how hard it drifts. The spray follows the kart's real motion (it trails behind the wheel at the kart's speed,
 // is thrown out sideways by a drift) instead of playing a loop behind a point. Water is thin and fast with a fine mist; powder is slow, big
 // and lingers. Karts that are far away, behind the camera or dry cost nothing: their power is 0 and the quads collapse.
+// AP-08: a puff exists with the spray its wheel threw when the puff was EMITTED (now - its age), looked up in the kart's trail `wx_hist_s` (eight samples .25 s apart, render/weather_spray.lua), and
+// stands on the ground height of that moment (`wx_gy_s`): a kart that lands, takes off or leaves the road no longer shows a trail that appears (or vanishes) along the whole path at once.
 //   position  xy: corner sign, z: r5          texcoord0  x: kart (0..11), y: wheel (0 rear left, 1 rear right, 2 front left, 3 front right)
 //   color     r1..r4: random numbers of the particle
 in highp vec4 position;
@@ -19,7 +21,9 @@ uniform vs_uniforms {
     highp vec4 wx_cfg;           // x snow factor 0 (water) .. 1 (powder), y quality density 0..1, z opacity gain, w slush 0..1 (snow and water together: heavy, low, grey)
     highp vec4 wx_kart_a[12];    // xyz: ground point under the kart centre, w: yaw
     highp vec4 wx_kart_b[12];    // xyz: velocity (m/s), w: signed slide (+ to the right) 0..1
-    highp vec4 wx_kart_c[12];    // x spray power 0..1, y drift 0..1, z fade by distance / view 0..1, w standing water under the kart 0..1
+    highp vec4 wx_kart_c[12];    // x spray power now 0..1 (the trail below is what the shader reads), y drift 0..1, z fade by distance / view 0..1, w standing water under the kart 0..1
+    highp vec4 wx_hist_s[24];    // per kart two vectors: the spray power of the eight moments, samples 0-3 and 4-7
+    highp vec4 wx_gy_s[24];      // per kart two vectors: the ground height under the kart at the same eight moments (metres)
 };
 out highp vec3 atm_world;
 void main() {
@@ -34,13 +38,20 @@ void main() {
     float rear = (wi < 2) ? 1.0 : 0.0;
     float slide = kb.w;
     float loaded = mix(1.0, step(0.0, side * slide) * 1.7 + .45, kc.y);        // the wheels on the side the kart slides toward carry the load and throw most
-    float power = kc.x * kc.z * loaded * mix(.5, 1.0, rear) * (1.0 + .5 * kc.w);
-    float exist = smoothstep(r3 * .9, r3 * .9 + .14, power * wx_cfg.y);
-    if (exist < .01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); var_uv = vec2(0.0); var_a = vec4(0.0); var_slush = 0.0; return; }
     float droplet = step(mix(.68, .60, snow) - .10 * slush, r4);                              // about a third are droplets / chunks, the rest is mist
     float life = mix(.50, .95, r2) * mix(1.0, 1.55, snow) * mix(1.0, .8, droplet);
     float age = fract(wx_cam.w / life + r1) * life;
+    float u = min(age * 4.0, 6.999);                                                           // .25 s per sample: the trail covers every age a puff reaches (1.5 s)
+    int j0 = int(u);
+    int j1 = j0 + 1;
+    vec4 h0 = wx_hist_s[ki * 2 + j0 / 4], h1 = wx_hist_s[ki * 2 + j1 / 4];
+    float pw = mix(h0[j0 - (j0 / 4) * 4], h1[j1 - (j1 / 4) * 4], u - float(j0));              // the spray power when this puff left the wheel
+    float power = pw * kc.z * loaded * mix(.5, 1.0, rear) * (1.0 + .5 * kc.w);
+    float exist = smoothstep(r3 * .9, r3 * .9 + .14, power * wx_cfg.y);
+    if (exist < .01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); var_uv = vec2(0.0); var_a = vec4(0.0); var_slush = 0.0; return; }
     float k = clamp(age / life, 0.0, 1.0);
+    vec4 g0 = wx_gy_s[ki * 2 + j0 / 4], g1 = wx_gy_s[ki * 2 + j1 / 4];
+    float ground = mix(g0[j0 - (j0 / 4) * 4], g1[j1 - (j1 / 4) * 4], u - float(j0));          // the ground under the kart when this puff left the wheel
     vec3 fwd = vec3(sin(ka.w), 0.0, cos(ka.w));
     vec3 right = vec3(cos(ka.w), 0.0, -sin(ka.w));
     vec3 wheel = ka.xyz + right * (side * .68) + fwd * (rear > .5 ? -.86 : .86) + vec3(0.0, .08, 0.0);
@@ -54,7 +65,8 @@ void main() {
     vec3 v0 = vel * inherit + vec3(0.0, rise, 0.0) + right * (spread + flung);
     float g = mix(mix(11.0, 5.5, snow), 15.0, slush);
     vec3 p = wheel - vel * age + v0 * age + vec3(0.0, -.5 * g * age * age, 0.0);
-    p.y = max(p.y, ka.y + .03);
+    p.y += ground - ka.y;                                                                      // on the slope, crest or ramp it was thrown from
+    p.y = max(p.y, ground + .03);
     vec3 vw = v0 + vec3(0.0, -g * age, 0.0);
     vec3 to_p = p - wx_cam.xyz;
     float dist = length(to_p);
@@ -78,9 +90,9 @@ void main() {
         float spin = r1 * 6.2831 + k * mix(-1.5, 1.5, r2);
         float cs = cos(spin), sn = sin(spin);
         corner = vec2(corner.x * cs - corner.y * sn, corner.x * sn + corner.y * cs);
-        float size = (mix(.30, .52, r5) + k * mix(.80, 1.65, r2) * (.5 + .9 * s01 + .4 * kc.x)) * mix(1.0, 1.7, snow) * (1.0 + .35 * slush);
+        float size = (mix(.30, .52, r5) + k * mix(.80, 1.65, r2) * (.5 + .9 * s01 + .4 * pw)) * mix(1.0, 1.7, snow) * (1.0 + .35 * slush);
         world = p + (cr * corner.x + cu * corner.y) * .5 * size;
-        alpha = pow(1.0 - k, 1.3) * smoothstep(.0, .10, k) * mix(.38, .62, kc.x) * mix(1.0, 1.25, snow);
+        alpha = pow(1.0 - k, 1.3) * smoothstep(.0, .10, k) * mix(.38, .62, pw) * mix(1.0, 1.25, snow);
     }
     atm_world=world;
     gl_Position = view_proj * vec4(world, 1.0);
