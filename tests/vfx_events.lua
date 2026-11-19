@@ -223,9 +223,11 @@ do
     effects.bind(state,live)
     effects.bind(state,scene);effects.bind(state,scene);effects.bind(state,scene)      -- the playback binds again at every cut
     effects.bind(state,live)                                                           -- and once more when it stops
-    for _,event in ipairs({"land","drift_boost","remix_activated","special_route_complete"}) do
-        assert(#live.bus.listeners[event]==1,event..": "..#live.bus.listeners[event].." listeners on the live bus")
-        assert(#scene.bus.listeners[event]==1,event..": "..#scene.bus.listeners[event].." listeners on the playback bus")
+    -- the effects' own four, plus the spark listeners of hits.lua (AP-09: land, significant_collision, wall_contact), each once per bus however often it is bound
+    local expected={land=2,drift_boost=1,remix_activated=1,special_route_complete=1,significant_collision=1,wall_contact=1}
+    for event,n in pairs(expected) do
+        assert(#live.bus.listeners[event]==n,event..": "..#live.bus.listeners[event].." listeners on the live bus (expected "..n..")")
+        assert(#scene.bus.listeners[event]==n,event..": "..#scene.bus.listeners[event].." listeners on the playback bus (expected "..n..")")
     end
     -- still alive after the re-binds: an event queues a burst for the human
     events.emit(live.bus,"land",{driver_id=1})

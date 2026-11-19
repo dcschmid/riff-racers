@@ -26,13 +26,13 @@ class LuaSuiteLists(unittest.TestCase):
         self.assertEqual(set(lua_modules.SLOW) - known, set())
 
     def test_old_coverage_is_kept(self):
-        # 104 modules + tests/gameplay.lua + the two shell contract files made the old 106-module gate; hud_detail (UI sprint 2b) is the 105th, ui_kit (UI sprint 2, package 01) the 106th, ui_focus (package 02) the 107th and ui_layout (package 03) the 108th and ui_text_fit (package 03 follow-up) the 109th and ui_main_menu (package 04) the 110th and ui_driver_select (package 05) the 111th and grid_tyre_input (package 07) the 112th and grid_hold (package 07 follow-up) the 113th and hud_tactics (package 10) the 114th and settings_persistence (package 16) the 115th and ui_calm (package 17) the 116th and track_material (Sprint 3 / AP-08) the 117th.
-        self.assertEqual(len(lua_modules.CORE) + len(lua_modules.UI), 117)
+        # 104 modules + tests/gameplay.lua + the two shell contract files made the old 106-module gate; hud_detail (UI sprint 2b) is the 105th, ui_kit (UI sprint 2, package 01) the 106th, ui_focus (package 02) the 107th and ui_layout (package 03) the 108th and ui_text_fit (package 03 follow-up) the 109th and ui_main_menu (package 04) the 110th and ui_driver_select (package 05) the 111th and grid_tyre_input (package 07) the 112th and grid_hold (package 07 follow-up) the 113th and hud_tactics (package 10) the 114th and settings_persistence (package 16) the 115th and ui_calm (package 17) the 116th and track_material (Sprint 3 / AP-08) the 117th and vfx_sparks (Sprint 3 / AP-09) the 118th.
+        self.assertEqual(len(lua_modules.CORE) + len(lua_modules.UI), 118)
         labels = [job[0] for job in lua_suite.build_jobs([], "", quick=False)]
         self.assertIn("gameplay", labels)
         self.assertIn("shell", labels)
-        # syntax+world, gameplay, shell and 117 modules, of which `tracks` is the six shard jobs instead of one.
-        self.assertEqual(len(labels), 3 + 117 - 1 + len(lua_modules.TRACK_SHARDS))
+        # syntax+world, gameplay, shell and 118 modules, of which `tracks` is the six shard jobs instead of one.
+        self.assertEqual(len(labels), 3 + 118 - 1 + len(lua_modules.TRACK_SHARDS))
 
     def test_quick_leaves_out_only_the_slow_set(self):
         full = {job[0].split(":")[0] for job in lua_suite.build_jobs([], "", quick=False)}
