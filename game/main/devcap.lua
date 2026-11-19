@@ -90,6 +90,10 @@ function M.attach(self,session)
     for _,name in ipairs(LOGGED) do
         events.on(session.bus,name,function(data) local p=flat(data);p.e=name;emit(nil,st,"CAPEV",p) end)
     end
+    -- the contact sparks (AP-09, game/core/feedback/hits.lua): one CAPSPARK line per spark request, so a frame can be cut at the moment a contact really threw sparks
+    require("game.core.feedback.hits").log=function(kind,cue,req)
+        emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,x=round(req.x,1),z=round(req.z,1)})
+    end
 end
 local function sample(st,session)
     local race=session.race

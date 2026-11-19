@@ -15,6 +15,18 @@
     "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0},
     "frostfire_run": {"intensity": 1.0, "max_active_scale": 1.0}
   },
+  "sparks": {
+    "note": "Collision, scrape and hard-landing sparks (Sprint 3, AP-09), a design choice, not a measurement. They reuse the 18-object spark pool of the feedback effects (the model components are the tightest capacity: no new object is created). `min` is the smallest metric value that throws sparks at all (contacts: the audio's impact grid, 5 m/s is its `medium`; landings: impact_speed is the vertical speed, every designed ramp landing measures 9 to 15 m/s (median 9 to 11, measured on five tracks), so only the hardest ones, from 12 m/s, throw sparks, from 9 m/s on a metal route), so a harmless touch never reaches the cue gate; `max_count` sparks at intensity 1 (the gate's class intensity scales it); `near`: contacts farther than this from the followed kart (m) spawn nothing; launch speed = speed_base + speed_gain * intensity (m/s), life in seconds (between `life[1]` and `life[2]`, shorter for lighter hits), `gravity` m/s^2. `metal_min`: a landing on a metal route throws sparks from this impact speed instead of `min`.",
+    "near": 60,
+    "speed_base": 4.0, "speed_gain": 5.0, "life": [0.22, 0.45], "gravity": 14.0, "size": [0.7, 1.1],
+    "kinds": {
+      "collision_kart": {"min": 5.0, "max_count": 10},
+      "collision_wall": {"min": 5.0, "max_count": 12},
+      "wall_scrape": {"min": 4.0, "max_count": 8},
+      "landing": {"min": 12.0, "metal_min": 9.0, "max_count": 12}
+    },
+    "colors": {"warm": [1.0, 0.78, 0.35], "hot": [1.0, 0.93, 0.72], "metal": [0.82, 0.93, 1.0]}
+  },
   "dust": {
     "note": "Tyre dust (Sprint 3, AP-08), a design choice, not a measurement. The colour of a track's dust is its floor colour (palette.ground) lifted: ground * blend + lift (on the pale snow floor of Frostfire Run this reads as a light powder haze; a darker colour was tried and looked like dirt on snow). share: how much of the full dust each material throws; ground is full, the hard shoulder deck throws a light grit, everything else none.",
     "blend": 0.5,

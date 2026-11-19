@@ -60,4 +60,30 @@ function M.dust_color(track)
     end
     return out
 end
+-- The barrier along the road at `node`, as far as the track data says: the Cathedral names stretches (`barrier_zones`: stone, rail, heavy; the later zone wins, like the builder
+-- tools/blender/metal_props.py modular_barriers); every other track has the metal barrier kit. Nothing says more than that (Frostfire Run's kit is named metal in its data like the others).
+function M.wall_style(track,node)
+    local style
+    for _,zone in ipairs(track and track.barrier_zones or {}) do
+        if node and zone.nodes and zone.nodes[1]<=node and node<=zone.nodes[2] then style=zone.style end
+    end
+    return style or "metal"
+end
+-- Where a kart that touches the barrier touches it, derived from the road geometry the builders use (walls stand at width/2 + shoulder, 0.5 m thick: tools/asset_import/track_geometry.py geometry()):
+-- returns x, z (the face of the wall nearest the kart), the unit direction along the road in the kart's direction of travel (tx, tz) and the side (+1/-1), or nil when the kart is not within
+-- `reach` metres of that wall line (a wall that is not the roadside barrier: a route wall, a pit wall, a ramp cheek: no point is invented).
+function M.wall_hit(track,k,reach)
+    local node,lateral=k.track_node,k.track_lateral
+    local p=node and track.points[node]
+    if not (p and lateral and p.length and p.length>0) then return end
+    local side=lateral>=0 and 1 or -1
+    local face=side*((p.width or track.width)/2+(p.shoulder or track.shoulder)-.25)
+    if math.abs(face-lateral)>(reach or 2.2) then return end
+    local sin,cos=math.sin(p.yaw),math.cos(p.yaw)
+    local tx,tz=p.dx/p.length,p.dz/p.length
+    if (k.vx or 0)*tx+(k.vz or 0)*tz<0 then tx,tz=-tx,-tz end
+    -- the road's lateral axis is (cos yaw, -sin yaw), the one track_lateral is measured on (race/manager.lua)
+    local move=face-lateral
+    return k.x+cos*move,k.z-sin*move,tx,tz,side
+end
 return M
