@@ -236,7 +236,8 @@ do
     local asked=0;for i=1,12 do if s.tyres[i].puff_in>0 then asked=asked+1 end end
     local profile=data.profiles.landing
     check(asked>=1 and asked<=profile.max_active,"twelve landings at once: "..asked.." puffs, never more than the profile's "..profile.max_active)
-    check((st.refused.far or 0)+(st.refused.kind_full or 0)+(st.refused.budget or 0)==12-asked,"every refused one has a reason")
+    check(s.tyres[1].puff_in>0,"the human kart's own landing is among them (AP-11)")
+    check((st.refused.far or 0)+(st.refused.kind_full or 0)+(st.refused.budget or 0)+(st.refused.reserved or 0)==12-asked,"every refused one has a reason")
     local near_ones=0;for i=1,6 do if s.tyres[i].puff_in>0 then near_ones=near_ones+1 end end
     check(near_ones>=1,"the karts next to the followed one are served first")
     print(string.format("   twelve karts landing at once: %d puffs asked for, refused: %s",asked,(function() local out={};for k,v in pairs(st.refused) do out[#out+1]=k.."="..v end;table.sort(out);return table.concat(out," ") end)()))

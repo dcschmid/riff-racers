@@ -47,7 +47,8 @@ class VfxJumps(unittest.TestCase):
         field = re.compile(r'puff_(front|rear|dust|hold|in|air)\b|tyres\.puff\b|\bM\.puff\b')
         readers = [p for p in (ROOT / 'game').rglob('*.lua') if field.search(p.read_text())]
         names = sorted(str(p.relative_to(ROOT)) for p in readers)
-        self.assertEqual(names, ['game/core/feedback/jumps.lua', 'game/core/racers/tyres.lua', 'game/render/tyre_smoke.lua'], 'only the tyre state, its renderer and the consumer know a puff field')
+        self.assertEqual(names, ['game/core/feedback/jumps.lua', 'game/core/racers/tyres.lua', 'game/main/devcap.lua', 'game/render/tyre_smoke.lua'],
+                         'only the tyre state, its renderer, the consumer and the development census (read only, tests/test_vfx_priority.py) know a puff field')
         smoke = read('game/render/tyre_smoke.lua')
         self.assertIn('puff_hold', smoke)
 
