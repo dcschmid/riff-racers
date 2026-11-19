@@ -12,6 +12,7 @@ benchmarks/defold-1.14.1/run-benchmark.py (RENDER_BENCHMARK frame times, RSS/PSS
   tools/vfx_baseline.py loadtime --out DIR [--reps 3]              process start -> world built -> racing
   tools/vfx_baseline.py perf     --out DIR [--only BL-P01,...] [--reps N]   frame-time scenarios (waits for a quiet machine)
   tools/vfx_baseline.py report   --out DIR --csv FILE              one CSV row per valid perf run
+  tools/vfx_baseline.py assemble --out DIR --images DIR            JPEG reference images + manifest (PNG originals stay under build/)
 
 Every engine command runs inside `unshare -rn` (a debug engine's service listens on every interface). Exit 2 = BLOCKED.
 """
@@ -37,7 +38,9 @@ BENCH = ROOT / 'benchmarks/defold-1.14.1/run-benchmark.py'
 SEED = '731'
 TRACKS = ['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run']
 TRACK_NAMES = {'iron_chorus': 'Iron Chorus', 'razorline_riot': 'Razorline Riot', 'cathedral_of_ash': 'Into the Cathedral', 'machine_reign': 'Thunderforge', 'frostfire_run': 'Frostfire Run'}
-WEATHER = {'iron_chorus': 'heavy_rain', 'razorline_riot': 'heavy_rain', 'cathedral_of_ash': 'heavy_rain', 'machine_reign': 'heavy_rain', 'frostfire_run': 'heavy_snow'}
+# strongest precipitation each track allows (its weather profile has no heavy_rain on Cathedral): a preset, or a weather state where no preset exists
+WEATHER = {'iron_chorus': 'racing.weather_preset=heavy_rain', 'razorline_riot': 'racing.weather_preset=heavy_rain', 'cathedral_of_ash': 'racing.weather_state=rain',
+           'machine_reign': 'racing.weather_preset=heavy_rain', 'frostfire_run': 'racing.weather_preset=heavy_snow'}
 COMMON = ['racing.race_seed=' + SEED, 'racing.difficulty=headliner']          # 12 drivers; the same seed makes the grid and the AI field identical in every run
 # Frame-time scenarios. BL = baseline. 5 runs for the representative reference scene, 3 for the rest (AP-03: at least 3, preferably 5).
 PERF = [
@@ -141,11 +144,13 @@ def pick_nodes(track):
             'machine_reign': 'game/worlds/metal/machine_reign', 'frostfire_run': 'game/worlds/metal/frostfire_run'}[track]
     points = json.loads((ROOT / base / 'track.json').read_text())['points']
     life = json.loads((ROOT / base / 'life.json').read_text())
-    crowd = next((e for e in life if e['asset'].startswith('crowd-')), None)
-    node = None
-    if crowd:
-        cx, cz = crowd['position'][0], crowd['position'][2]
-        node = min(range(len(points)), key=lambda i: (points[i]['x'] - cx) ** 2 + (points[i]['z'] - cz) ** 2)
+    node, best = None, None
+    for e in life:                                  # the crowd entry that stands closest to the racing line: its stands are the ones the camera can see
+        if e['asset'].startswith('crowd-'):
+            for i, p in enumerate(points):
+                d = (p['x'] - e['position'][0]) ** 2 + (p['z'] - e['position'][2]) ** 2
+                if best is None or d < best:
+                    best, node = d, i
     return dict(crowd_node=node, finish_node=len(points) - 7, nodes=len(points))
 
 
@@ -161,7 +166,8 @@ class Taker:
 
     def feed(self):
         log = self.engine.log()
-        chunk, self.pos = log[self.pos:], len(log)
+        end = log.rfind('\n') + 1                    # only complete lines: a half-written line is read on the next call
+        chunk, self.pos = log[self.pos:end], max(self.pos, end)
         for line in chunk.splitlines():
             if 'RR_EV {' in line:
                 try:
@@ -169,10 +175,11 @@ class Taker:
                 except ValueError:
                     continue
                 yield event
-            elif 'SCRIPT: CAP {' in line:
-                match = re.search(r'"t":([\d.]+),"ph":"(\w+)"', line)
-                if match:
-                    self.race_t = float(match[1])
+            elif 'SCRIPT: CAP {' in line:             # the keys of a CAP sample come in no fixed order: parse it
+                try:
+                    self.race_t = float(json.loads(line[line.index('CAP {') + 4:]).get('t', self.race_t))
+                except ValueError:
+                    pass
 
     def run(self, shots, limit_s, name):
         """shots: dict name -> ('phase', phase, delay) | ('event', kind, delay) | ('race_t', seconds)."""
@@ -211,6 +218,7 @@ def session(out, track, label, extra, shots, limit_s, size=(1280, 720)):
     folder = Path(out) / track / label
     folder.mkdir(parents=True, exist_ok=True)
     configs = ['racing.boot_mode=race', 'racing.autoplay=1', 'racing.devtools=1', 'racing.preferences=dev-baseline', 'racing.track=' + track, 'racing.cap_log=1', *COMMON, *extra]
+    configs = ['%s=%s' % kv for kv in dict(c.split('=', 1) for c in configs).items()]       # Defold takes the first occurrence: let a scene override a default
     result = dict(session=label, track=track, configs=configs)
     wall0 = time.time()
     with Engine(folder, configs=configs, size=size) as engine:
@@ -230,32 +238,46 @@ def stills(args):
     out = Path(args.out) / 'stills'
     wanted = set(args.scenes.split(',')) if args.scenes else None
     tracks = args.tracks.split(',') if args.tracks else TRACKS
-    manifest = []
+    manifest_path = Path(args.out) / 'stills-manifest.json'
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else []       # resume: sessions that ran to their end are kept (a trigger that never came is a result)
+    redo = set(args.redo.split(',')) if args.redo else set()                                  # sessions to take again although they ran
+    rerun = lambda m: m['track'] in tracks and m['session'] in redo                            # only the selected tracks are touched
+    done = {(m['track'], m['session']) for m in manifest if m.get('shots') and not m.get('error') and not rerun(m)}
+    manifest = [m for m in manifest if (m['track'], m['session']) in done or m['track'] not in tracks]
     for track in tracks:
         nodes = pick_nodes(track)
         plans = [
             ('dry', [], {'grid': ('phase', 'countdown', 2.2), 'launch': ('phase', 'racing', 1.4), 'drive': ('race_t', 20.0), 'drift': ('event', 'drift_start', .7),
                          'jump': ('event', 'jump', .35), 'landing': ('event', 'jump_landing', .1)}, 130),
-            ('weather', ['racing.weather_preset=' + WEATHER[track], 'racing.weather_log=1', 'racing.cap_plan=0:chase;24:low'], {'weather_chase': ('race_t', 18.0), 'weather_low': ('race_t', 32.0)}, 70),
+            ('weather', [WEATHER[track], 'racing.weather_log=1', 'racing.cap_plan=0:chase;24:low'], {'weather_chase': ('race_t', 18.0), 'weather_low': ('race_t', 32.0)}, 70),
             ('finish', ['racing.review_node=%d' % nodes['finish_node'], 'racing.review_speed=20'], {'finish_line': ('race_t', 1.5)}, 40),
         ]
-        if nodes['crowd_node'] is not None:
-            plans.append(('crowd', ['racing.review_node=%d' % nodes['crowd_node'], 'racing.review_speed=8', 'racing.cap_plan=0:wide'], {'crowd': ('race_t', 2.5)}, 40))
-        plans.append(('pit', ['racing.review_pit=30', 'racing.review_speed=6', 'racing.cap_plan=0:pit_high'], {'pit_lane': ('race_t', 2.5)}, 40))
+        if nodes['crowd_node'] is not None:       # 8 nodes before the crowd, high chase camera: the stands are ahead and in view
+            plans.append(('crowd', ['racing.review_node=%d' % ((nodes['crowd_node'] - 8) % nodes['nodes']), 'racing.review_speed=8', 'racing.cap_plan=0:high'], {'crowd': ('race_t', 2.5)}, 40))
+        # pit lane: no autoplay (the pilot steered the parked-field review start into the wall), the kart rolls straight along the lane; weather off like every dry scene
+        plans.append(('pit', ['racing.autoplay=0', 'racing.weather=off', 'racing.review_pit=40', 'racing.review_speed=5', 'racing.cap_plan=0:pit;3:pit_high'],
+                      {'pit_lane': ('race_t', 1.5), 'pit_lane_high': ('race_t', 4.5)}, 40))
         for label, extra, shots, limit in plans:
             shots = {k: v for k, v in shots.items() if not wanted or k in wanted}
-            if not shots:
+            if not shots or (track, label) in done:
                 continue
-            state = machine_state()
-            if not state['screen_ok']:
-                raise Blocked('screen locked or lock greeter running: nested Xwayland would be throttled (%s)' % state)
-            try:
-                result = session(out, track, label, extra, shots, limit)
-            except Exception as error:  # noqa: BLE001 - a scene that cannot be taken is a result, not a crash
-                result = dict(session=label, track=track, error=repr(error), shots={k: dict(file=None, ok=False, reason=repr(error)) for k in shots})
+            attempts = []
+            for attempt in range(1, 4):         # the debug engine sometimes aborts while starting (profiler assertion, see 09-performance-baseline.md): start again
+                state = machine_state()
+                if not state['screen_ok']:
+                    raise Blocked('screen locked or lock greeter running: nested Xwayland would be throttled (%s)' % state)
+                try:
+                    result = session(out, track, label, extra, shots, limit)
+                except Exception as error:  # noqa: BLE001 - a scene that cannot be taken is a result, not a crash
+                    result = dict(session=label, track=track, error=repr(error), shots={k: dict(file=None, ok=False, reason=repr(error)) for k in shots})
+                attempts.append(result.get('error'))
+                if not result.get('error'):
+                    break
+            result['attempts'] = len(attempts)
+            result['attempt_errors'] = [e for e in attempts if e]
             manifest.append(result)
-            print(track, label, {k: v.get('ok') for k, v in result['shots'].items()}, flush=True)
-            write_json(Path(args.out) / 'stills-manifest.json', manifest)
+            print(track, label, {k: v.get('ok') for k, v in result['shots'].items()}, 'attempts', len(attempts), flush=True)
+            write_json(manifest_path, manifest)
 
 
 # --- engine profiler frames -------------------------------------------------------------------------------------------------------------------
@@ -383,6 +405,24 @@ def gpu_proof(data):
                 size_ok=(data.get('width'), data.get('height')) == tuple(int(v) for v in data.get('requested_resolution', '0x0').split('x')))
 
 
+def recompute_gpu_busy(csv_path, data):
+    """run-benchmark.py divides the engine's drm-engine-gfx delta between the first and LAST alive sample, but the last sample is taken while the engine
+    tears down and has no DRM files any more (190 of 193 rows carry the value). Use the first and last row of the measured window that have it."""
+    try:
+        rows = list(csv.DictReader(open(csv_path)))
+        alive = [r for r in rows if r.get('proc_ticks')]
+        t_end = float(alive[-1]['t'])
+        window = [r for r in rows if r.get('drm_gfx_ns') and t_end - data['seconds'] <= float(r['t']) <= t_end]
+        if len(window) < 3:
+            return False
+        span = float(window[-1]['t']) - float(window[0]['t'])
+        data.setdefault('host', {})['gpu_engine_gfx_busy_pct'] = round((int(window[-1]['drm_gfx_ns']) - int(window[0]['drm_gfx_ns'])) / (span * 1e9) * 100, 2)
+        data['host']['gpu_busy_source'] = 'amdgpu fdinfo drm-engine-gfx of the engine process, first/last sample row of the window that carries it (%d rows, %.1f s)' % (len(window), span)
+        return True
+    except (OSError, KeyError, ValueError, IndexError, TypeError):
+        return False
+
+
 def perf(args):
     out = Path(args.out) / 'perf'
     out.mkdir(parents=True, exist_ok=True)
@@ -424,6 +464,7 @@ def perf(args):
                     t0 = time.time()
                     result = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
                     data = json.loads(done.read_text()) if done.exists() else {}
+                    recompute_gpu_busy(out / (label + '.samples.csv'), data)
                     after = machine_state()
                     host = data.get('host') or {}
                     proof = gpu_proof(data)
@@ -481,15 +522,39 @@ def report(args):
         print(scenario, 'n=%d' % len(group), 'fps', med('fps'), 'median_ms', med('median_ms'), 'p95', med('p95_ms'), 'p99', med('p99_ms'), 'rss', med('rss_mean_mib'))
 
 
+def assemble(args):
+    """Committable reference images: the PNG originals stay under build/ (ignored, SHA-256 in the manifest), 1280x720 JPEGs go next to the docs."""
+    src, dest = (Path(args.out) / 'stills').resolve(), Path(args.images).resolve()
+    manifest = []
+    for sess in json.loads((Path(args.out) / 'stills-manifest.json').read_text()):
+        for scene, info in sess.get('shots', {}).items():
+            entry = dict(track=sess['track'], session=sess['session'], scene=scene, ok=bool(info.get('ok')), race_t=info.get('race_t'), reason=info.get('reason'),
+                         configs=sess.get('configs'), weather=sess.get('weather_effective'))
+            png = src / sess['track'] / sess['session'] / (info.get('file') or '')
+            if info.get('ok') and png.is_file():
+                target = dest / sess['track'] / ('%s_%s.jpg' % (sess['track'], scene))
+                target.parent.mkdir(parents=True, exist_ok=True)
+                done = subprocess.run(['convert', str(png), '-quality', '90', str(target)], capture_output=True, text=True)
+                if done.returncode == 0:
+                    entry.update(image=str(target.relative_to(dest.parent)), png_sha256=sha256_file(png), png_path=str(png.relative_to(ROOT)), jpg_sha256=sha256_file(target),
+                                 jpg_bytes=target.stat().st_size)
+                else:
+                    entry.update(ok=False, reason='convert failed: ' + done.stderr[:120])
+            manifest.append(entry)
+    write_json(dest / 'manifest.json', manifest)
+    print(sum(1 for m in manifest if m['ok']), 'of', len(manifest), 'images ->', dest)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('facts', 'stills', 'profile', 'loadtime', 'perf', 'report'):
+    for name in ('facts', 'stills', 'profile', 'loadtime', 'perf', 'report', 'assemble'):
         p = sub.add_parser(name)
         p.add_argument('--out', required=True)
         if name == 'stills':
             p.add_argument('--tracks')
             p.add_argument('--scenes')
+            p.add_argument('--redo', help='session names to take again, e.g. pit,crowd')
         if name in ('profile', 'loadtime'):
             p.add_argument('--reps', type=int, default=2 if name == 'profile' else 3)
         if name == 'perf':
@@ -501,11 +566,13 @@ def main():
             p.add_argument('--max-other-cpu', type=float, default=8.0)
         if name == 'report':
             p.add_argument('--csv', required=True)
+        if name == 'assemble':
+            p.add_argument('--images', required=True, help='target folder for the JPEGs, e.g. docs/engineering/vfx-sprint-3/baseline/images')
     args = parser.parse_args()
     try:
-        if args.command not in ('facts', 'report'):
+        if args.command not in ('facts', 'report', 'assemble'):
             ensure_private_netns([sys.executable, *sys.argv])
-        {'facts': facts, 'stills': stills, 'profile': profile, 'loadtime': loadtime, 'perf': perf, 'report': report}[args.command](args)
+        {'facts': facts, 'stills': stills, 'profile': profile, 'loadtime': loadtime, 'perf': perf, 'report': report, 'assemble': assemble}[args.command](args)
     except Blocked as blocked:
         print('BLOCKED:', blocked)
         sys.exit(2)
