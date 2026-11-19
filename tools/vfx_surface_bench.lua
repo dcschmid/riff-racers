@@ -98,3 +98,48 @@ do
     end)
     print(string.format("%-44s %10s %10.2f","material.of, twelve karts (Iron Chorus)","-",cost))
 end
+-- AP-09: what the contact sparks cost per frame: the event listeners when nothing sparks (twelve karts, contacts every frame), a burst (12 sparks), and the pool's advance with a full pool of 18 flying sparks.
+do
+    local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
+    local function quat(a) return setmetatable({a=a},{__mul=function(x,y) return x end}) end
+    vmath.quat_rotation_y=function(a) return quat(a) end;vmath.quat_rotation_x=function(a) return quat(a) end
+    go=go or {};go.set_rotation=function() end;go.set_scale=function() end;go.set_position=function() end;go.set=function() end
+    msg=msg or {url=function(_,id) return id end}
+    factory=factory or {create=function() return "g" end}
+    package.loaded["game.render.quality"]={current=function() return {sparks=1,particles=1,rain=1} end}
+    local effects=require "game.core.feedback.effects"
+    local hits=require "game.core.feedback.hits"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local track=require(catalog.track("iron_chorus").runtime_module);query.prepare(track)
+    local karts={}
+    for i=1,12 do local p=track.points[20+i*10];karts[i]={x=p.x,y=0,z=p.z,vx=20,vz=0,yaw=p.yaw,speed=20,grounded=true,surface="road",track_node=20+i*10,track_lateral=0,ride=.28} end
+    local session={bus=events.new(),karts=karts,track=track,race={drivers={},elapsed=1},humans={[1]={entrant_id=1}},tyres={},mode="solo"}
+    for i=1,12 do session.race.drivers[i]={finished=false} end
+    local state=effects.new(18)
+    effects.bind(state,session)
+    -- listeners: twelve light touches per frame (below every threshold): the cost of the filter
+    local light=median(function()
+        local clock=os.clock()
+        for _=1,FRAMES do for i=1,12 do events.emit(session.bus,"significant_collision",{driver_id=i,other_id=i%12+1,kind="kart",contact_id="k",impact_speed=3,severity=3}) end end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","sparks: 12 light-touch events (filtered)","-",light))
+    local req={x=0,y=1,z=0,dx=0,dz=1,vx=0,vz=0,up=3,speed=7,intensity=1,count=12,color={1,.8,.4},kind="collision_wall",metal=false}
+    local burst=median(function()
+        local clock=os.clock()
+        for _=1,FRAMES do effects.burst(state,req) end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","sparks: one burst of 12 sparks","-",burst))
+    local adv=median(function()
+        for _=1,FRAMES do effects.burst(state,req);effects.burst(state,req) end
+        local clock=os.clock()
+        for i=1,FRAMES do
+            effects.advance(state,1/60)
+            if i%12==0 then effects.burst(state,req) end            -- keeps the pool full of flying sparks
+        end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","sparks: advance of a pool full of sparks","-",adv))
+end

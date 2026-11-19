@@ -25,7 +25,7 @@ from dev_lib.common import Blocked, Engine, ensure_private_netns, host_facts, wr
 from dev_lib.capture_studio import BASE, grab_command, sh  # noqa: E402
 
 FPS = 60
-LINE = re.compile(r'\b(CAPEV|CAPCAM|CAP) (\{.*\})\s*$')      # the engine prefixes every print with `DEBUG:SCRIPT: `
+LINE = re.compile(r'\b(CAPEV|CAPCAM|CAPSPARK|CAP) (\{.*\})\s*$')      # the engine prefixes every print with `DEBUG:SCRIPT: `
 START_OFFSETS = (0.05, 0.15, 0.30, 0.50, 0.80, 1.50)      # seconds after the drift started
 END_OFFSETS = (0.0, 0.30, 0.60, 1.00)         # seconds after the drift ended
 

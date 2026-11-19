@@ -53,6 +53,20 @@ SCENARIOS = {
         title='the floor of Frostfire Run is pale snow: its dust colour (flat straight, node 327, 17.5 m from the centre line: on the ground, 2.5 to 3 m beyond the road edge; the kerb ends 0.5 m beyond it)',
         track='frostfire_run', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
         review=['racing.review_node=327', 'racing.review_speed=22', 'racing.review_lane=17.5', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
+    'spark_wall': dict(
+        title='wall hit: the kart steers into the roadside barrier (Iron Chorus flat straight, node 362, 22 m/s, left from 1.0 s)',
+        track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-2.2'], spark=True,
+        offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=2),
+    'spark_graze': dict(
+        title='graze along the barrier: a short steer, then straight on (Iron Chorus flat straight, node 362)',
+        track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=8', 'racing.review_input=throttle:0-60,left:1.0-1.5'], spark=True,
+        offsets=[-0.1, 0.0, 0.1, 0.25, 0.5], episodes=2),
+    'spark_field': dict(
+        title='twelve AI karts, dry (Razorline Riot, camera on kart 1): the contact sparks of the field',
+        track='razorline_riot', seconds=90, kart=1, rig='rear34', weather=['racing.weather=off'],
+        field=True, spark=True, offsets=[0.0, 0.1, 0.25, 0.5], episodes=3),
     'wet_field': dict(
         title='wet road, twelve AI karts (Razorline Riot, wet_road preset, camera on kart 2): landings', track='razorline_riot', seconds=90, kart=2, rig='rear34', weather=['racing.weather_preset=wet_road'],
         field=True, event='land', offsets=[0.0, 0.1, 0.25, 0.5, 1.0], episodes=3),
@@ -75,6 +89,8 @@ def parse(text, kart):
         tag = found.group(1)
         if tag == 'CAPEV':
             events.append({'e': data.get('e'), 'driver': data.get('driver_id'), 't': data.get('t'), 'w': data.get('w'), 'airtime': data.get('airtime')})
+        elif tag == 'CAPSPARK':
+            events.append({'e': 'spark_' + data.get('k', ''), 'driver': data.get('d'), 't': data.get('t'), 'w': data.get('w'), 'airtime': None, 'n': data.get('n'), 'metal': data.get('metal'), 'i': data.get('i')})
         elif tag == 'CAPCAM':
             cams.append(data)
         elif tag == 'CAP':
@@ -91,12 +107,16 @@ def race_to_wall(samples, t):
 
 
 def capture(args):
-    spec = SCENARIOS[args.scenario]
+    spec = dict(SCENARIOS[args.scenario])
+    if args.kart:
+        spec['kart'] = args.kart
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     stem = '%s_%s' % (args.scenario, args.label)
     cut_at = spec['seconds'] - 6 if spec.get('field') else spec['seconds'] - 5
     plan = '0:@%d:%s;%d:@%d:wide;%d:@%d:%s' % (spec['kart'], spec['rig'], cut_at, spec['kart'], cut_at + 1.5, spec['kart'], spec['rig'])
+    if spec.get('field'):             # a long take drifts between the game's wall clock and the video: one calibration cut at the start, one at the end, and a line through both
+        plan = '0:@%d:%s;3:@%d:v7;3.6:@%d:%s;%d:@%d:wide;%d:@%d:%s' % (spec['kart'], spec['rig'], spec['kart'], spec['kart'], spec['rig'], cut_at, spec['kart'], cut_at + 1.5, spec['kart'], spec['rig'])
     if spec.get('field'):
         configs = [*BASE, 'racing.track=' + spec['track'], 'racing.difficulty=headliner', 'racing.cap_plan=' + plan, 'racing.cap_log=1', *spec['weather']]
     else:
@@ -119,7 +139,8 @@ def capture(args):
         (out / (stem + '-engine.log')).write_text(log)
         result['gpu_line'] = next((line for line in log.splitlines() if 'Vulkan device selected' in line), 'NOT FOUND')
     events, cams, samples = parse(log, spec['kart'])
-    cut_w = next((c['w'] for c in cams if str(c.get('mode', '')).endswith('wide')), None)
+    wides = [c['w'] for c in cams if str(c.get('mode', '')).endswith(('wide', 'v7'))]
+    cut_w = wides[-1] if wides else None
     cuts = cut_times(video)
     for threshold in (0.12, 0.06):            # a snow scene hardly changes in a cut: look again with a lower threshold
         if any(abs(c - (cut_w - t0)) < 2 for c in cuts) if cut_w else True:
@@ -130,12 +151,35 @@ def capture(args):
         result['status'] = 'BLOCKED: no camera cut found'
         write_json(out / (stem + '.json'), result)
         raise Blocked(result['status'])
-    cut_v = min(cuts, key=lambda c: abs(c - (cut_w - t0)))
-    offset = cut_v - cut_w
-    result['sync'] = {'cut_wall': cut_w, 'cut_video_s': cut_v, 'offset': round(offset, 4), 'grab_latency_s': round(cut_v - (cut_w - t0), 3)}
+    # every calibration cut: the scene cut nearest to where the wall clock says it should be
+    pairs = []
+    for w in wides:
+        near = min(cuts, key=lambda c: abs(c - (w - t0)))
+        if abs(near - (w - t0)) < 3:
+            pairs.append((w, near))
+    cut_v = pairs[-1][1] if pairs else min(cuts, key=lambda c: abs(c - (cut_w - t0)))
+    slope = 1.0
+    if len(pairs) >= 2 and pairs[-1][0] - pairs[0][0] > 20:
+        slope = (pairs[-1][1] - pairs[0][1]) / (pairs[-1][0] - pairs[0][0])
+    offset = cut_v - slope * (cut_w - t0)             # video time = slope * (wall time - grab start) + offset
+    result['sync'] = {'cut_wall': cut_w, 'cut_video_s': cut_v, 'offset': round(offset, 4), 'slope': round(slope, 6), 'calibration_cuts': len(pairs), 'grab_latency_s': round(cut_v - (cut_w - t0), 3)}
     result['events'] = {e: sum(1 for x in events if x['e'] == e) for e in sorted({x['e'] for x in events})}
     jobs = []
-    if spec.get('field'):
+    if spec.get('spark'):             # frames around the moments a contact really threw sparks (the CAPSPARK lines of game/main/devcap.lua)
+        mine = [x for x in events if x['e'].startswith('spark_') and x['driver'] == spec['kart'] and x['t'] < cut_at - 1]
+        # one anchor per burst: sparks of the same kind within .5 s are one moment
+        anchors = []
+        for x in mine:
+            if not anchors or x['w'] - anchors[-1]['w'] > .5:
+                anchors.append(dict(x, kinds=[x['e']]))
+            elif x['e'] not in anchors[-1]['kinds']:
+                anchors[-1]['kinds'].append(x['e'])
+        result['anchor_events'] = anchors
+        result['spark_events'] = {e: sum(1 for x in mine if x['e'] == e) for e in sorted({x['e'] for x in mine})}
+        for index, ev in enumerate(anchors[:spec['episodes']]):
+            for off in spec['offsets']:
+                jobs.append(('e%d_%04d' % (index + 1, int(round((off + 1) * 1000))), ev['w'] + off, '%s +%.2f s (race %.2f s)' % ('+'.join(k.replace('spark_', '') for k in ev['kinds']), off, ev['t'])))
+    elif spec.get('field'):
         mine = [x for x in events if x['e'] == spec['event'] and x['driver'] == spec['kart'] and x['t'] < cut_at - 2 and (x.get('airtime') or 1) >= .2]
         result['anchor_events'] = mine
         for index, ev in enumerate(mine[:spec['episodes']]):
@@ -148,7 +192,7 @@ def capture(args):
                 jobs.append(('t%05d' % int(round(t * 1000)), wall, 'race second %.2f' % t))
     result['frames'] = []
     for name, wall, note in jobs:
-        vt = wall + offset
+        vt = slope * (wall - t0) + offset
         png = out / ('%s_%s.png' % (stem, name))
         ok = cut_frame(video, vt, png) if 0 <= vt <= spec['seconds'] else False
         result['frames'].append({'name': name, 'video_s': round(vt, 3), 'note': note, 'file': png.name, 'ok': ok})
@@ -192,6 +236,7 @@ def main():
     c.add_argument('--label', required=True)
     c.add_argument('--out', required=True)
     c.add_argument('--reuse', action='store_true')
+    c.add_argument('--kart', type=int, default=0, help='the kart the camera follows (default: the scenario\'s)')
     s = sub.add_parser('sheet')
     s.add_argument('--scenario', required=True, choices=sorted(SCENARIOS))
     s.add_argument('--old', required=True)
