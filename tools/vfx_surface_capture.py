@@ -58,6 +58,16 @@ SCENARIOS = {
         track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
         review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-2.2'], spark=True,
         offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=2),
+    'spark_ice': dict(
+        title='wall hit on Frostfire Run: the barrier is snow and ice blocks, the chips are pale ice (flat straight, node 327, 22 m/s, left from 1.0 s)',
+        track='frostfire_run', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=327', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-3.2'], spark=True,
+        offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=1),
+    'spark_stone': dict(
+        title='wall hit on the stone stretch of the Cathedral: chips of stone (node 125, nodes 98 to 147 are stone, 22 m/s, left from 1.0 s)',
+        track='cathedral_of_ash', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=125', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-3.0'], spark=True,
+        offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=1),
     'spark_graze': dict(
         title='graze along the barrier: a short steer, then straight on (Iron Chorus flat straight, node 362)',
         track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
