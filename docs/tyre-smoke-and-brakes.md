@@ -99,6 +99,13 @@ Evidence of the first pass: `build/evidence/art-benchmark/tyres2` (smoke), `tyre
 `tests/test_weather_assets.py` (the smoke model, material, predicate and collection components). Engine evidence: `build/evidence/art-benchmark/skid1` (skids and smoke after a hard stop),
 `ai1`, `ai2` (the AI kart braking into the corner at node 129: smoke, then skids), `audio2` (the debug line shows `tyre_loops=2` while the scripted kart brakes).
 
+## Take-off and touch-down puffs (Sprint 3, AP-10)
+
+The same smoke field also throws a short puff from all four wheels when a kart leaves a ramp (a small kick) and when it touches down (strength from the vertical impact speed). They have their own
+envelopes in the tyre state (`puff_front`, `puff_rear`, `puff_dust`): the tyre squeal reads `smoke_front` / `smoke_rear` and must not hear a landing. The puff is smoke on a hard surface, dust on the
+ground beside the road, nothing on a metal route (its contact is the sparks) and nothing on a wet or snowy road (its contact is the spray). In the air the puff is cut at once after a 0.2 s hold:
+a flying kart has no trail. Details, data and evidence: `docs/engineering/vfx-sprint-3/03-driving-effects.md` (Sprung, Flug und Landung).
+
 ## Open
 
 - Whether the three sounds sound right (see Sound: not judged by ear).

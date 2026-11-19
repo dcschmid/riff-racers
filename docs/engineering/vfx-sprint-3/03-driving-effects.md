@@ -1,6 +1,6 @@
 # Sprint 3 — Fahrdynamik-Effekte
 
-Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**, **Oberflächen und Reifenpartikel (AP-08)**, **Kollisions- und Metallfunken (AP-09)**. Boost und Landung folgen in eigenen Abschnitten (AP-10 ff.).
+Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**, **Oberflächen und Reifenpartikel (AP-08)**, **Kollisions- und Metallfunken (AP-09)**, **Sprung, Flug und Landung (AP-10)**. Boost folgt in einem eigenen Abschnitt (AP-11 ff.).
 Nichts hier verändert Fahrphysik, Driftmechanik, KI, Boxenstrategie, Wetter, Rewind oder Audio; die Effekte lesen den Kartzustand und schreiben nichts zurück (Test: `tests/test_vfx_events.py`, „Effektmodule schreiben nie ins Rennen“).
 
 # Drift (AP-07)
@@ -562,4 +562,166 @@ python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD
 tools/vfx_surface_capture.py capture --scenario spark_wall|spark_razor|spark_forge|spark_stone|spark_ice|spark_coop|spark_graze|spark_field --label new --out DIR [--kart N] [--backend vulkan|opengl] [--latency S]
 tools/vfx_rewind_capture.py run --track razorline_riot --out DIR [--backend vulkan|opengl]     # Riff Rewind playback in the real engine: live vs derived sparks, filmed
 tools/vfx_spark_cost.py run --out DIR [--repeats 3] [--seconds 45]                             # GPU/CPU/frame time with the pool kept full (racing.spark_load)
+```
+
+
+# Sprung, Flug und Landung (AP-10)
+
+## 1. Ergebnis in Kürze
+
+* **Es gibt zwei Sprungereignisse und ein Landeereignis, alle echt:** `jump` (nur Rampen, `game/main/runtime.lua`), `land` (jedes Wiederaufsetzen, `game/core/kart/controller.lua`) und `jump_landing` (Landezone, `game/core/track/landings.lua`). Das Ereignis `jump` der Kartsteuerung selbst wird **nie** gesendet (die Sprungtaste ist im Spiel immer falsch, `vfx.json` Anmerkung zu `jump_takeoff`).
+* **Die geplanten „zwei Sprünge je Strecke“ gibt es so nicht:** die Strecken haben **16 Rampen**, aber nur **zehn Sprungstellen**: Iron Chorus **eine** (zwei Spuren), Razorline Riot zwei, Into the Cathedral drei, Thunderforge zwei, Frostfire Run zwei (Abschnitt 2). Nichts wurde dazugedichtet.
+* **Neu (Landung, vorher gab es auf trockenem Asphalt gar keinen Bodenkontakt):** ein **Staubpuff aus den vier Rädern**, in der Farbe des Reifenqualms auf hartem Boden (Asphalt, Boxengasse, Abkürzung, Kerb), in der Staubfarbe der Strecke auf dem Boden neben der Straße (auf dem Schulterdeck leichter), **keiner** auf einer Metall-Abkürzung (dort sind die Funken aus AP-09 der Kontakt) und **keiner** auf nasser oder verschneiter Straße (dort ist die Gischt aus AP-08 der Kontakt). Die Stärke folgt dem **senkrechten Aufprall** (`impact_speed`): 3 m/s nichts, bis 15 m/s linear zum vollen Wert; die normale Spur (9 bis 12 m/s) bekommt weniger als die Risiko-Spur (12,5 bis 16 m/s).
+* **Neu (Absprung):** ein kurzer **Tritt** aus den Rädern an der Rampenkante (0,2 s nach dem Verlassen des Bodens), Stärke aus dem Tempo (24 bis 25 m/s an allen Rampen).
+* **Flug: nichts.** Ein Kart in der Luft wirft nichts; die Puff-Hüllkurve wird nach dem Absprung-Halt in 0,1 s abgeschnitten (`tyres.PUFF_AIR_OFF`), sonst bliebe sie hängen. Die Landefunken (AP-09) und die stehenden Funken des eigenen Karts (Rückmeldung, `effects.lua`) bleiben **unverändert**.
+* **Flugbahn und Zeiten unverändert, in der echten Engine belegt:** in sechs kontrollierten Sprüngen (fünf Strecken) und einem 90-s-Rennen mit zwölf Karts (48 Ereignisse) sind Zeitpunkt, Flugzeit, Aufprallgeschwindigkeit und Rampe von `jump` und `land` **vorher und nachher Wert für Wert gleich** (Abschnitt 5).
+* **Kein neues Modellobjekt, kein neues Asset, kein neues Material, `game.project` unberührt:** der Puff ist **dasselbe GPU-Qualmfeld** (`wx_smoke`, 1 920 Vierecke) wie der Reifenqualm; geändert wurden nur der Zustand der Reifen (eigene Hüllkurven), ein Zeilenpaar im Renderer-Hook und ein neuer Verbraucher des Cue-Gates.
+* **Der Ton hört den Puff nicht:** das Reifenquietschen liest `smoke_front`/`smoke_rear` (`game/core/audio/tyres.lua`); der Puff hat **eigene** Hüllkurven (`puff_front`, `puff_rear`, `puff_dust`), ein Quelltext-Wächter prüft, dass nichts unter `game/core/audio` das Wort kennt.
+
+## 2. Ist-Befund: Ereignisse, Sprungstellen je Strecke, bestehende Wirkung
+
+### Ereignisse
+
+| Ereignis | Nutzlast | Gesendet von | Gehört von (vor AP-10) |
+|---|---|---|---|
+| `jump` | `{driver_id, ramp_id}` | `game/main/runtime.lua`: ein Kart am Ende einer Rampe (Vorwärtsstück ± 1 m um die halbe Länge, Höhe über 45 % der Rampe), schneller als 5 m/s, dann `vy = ramp.impulse` | Ton (`feedback.lua`), Wertung (`scoring/events.lua`, nur mit `ramp_id`), Telemetrie, Probe-Werkzeuge |
+| `land` | `{driver_id, airtime, impact_speed, ramp_id}` | `game/core/kart/controller.lua`, bei **jedem** Wiederaufsetzen; `impact_speed` = senkrechtes Tempo (`-vy`), `ramp_id` = die Rampe des Absprungs (oder `nil`) | Ton, Wertung, Schaden (`pit/damage.lua`), Groove, Telemetrie, Riff Rewind (`detect.lua`), die stehenden Funken des Karts (`effects.lua`), die Landefunken (AP-09) |
+| `jump_landing` | `{driver_id, ramp_id, zone_id, quality}` | `game/core/track/landings.lua`: `land` einer Rampe **innerhalb** einer Landezone; `quality` `perfect` (Risiko-Spur, `boost_strength` 8 bis 9) oder `clean` | Groove, Wertung, Riff Rewind, Telemetrie |
+
+Der Absprung trägt **keine** Position, keine Rampenhöhe und kein Material; als „Kontaktinformation“ gibt es das Kart (Position, Geschwindigkeit, Tempo) und das Material unter ihm (`session.tyres[i].material`, AP-08). Das reicht für einen Tritt aus den Rädern, nicht für einen Ort an der Rampenkante: der Ort ist der des Karts beim Verlassen des Bodens.
+
+### Die Sprungstellen (aus den Streckendaten, `tools/vfx_jump_census.lua`)
+
+| Strecke | Rampe | Ort (x / z, m) | Impuls | Spur (Versatz) | Landezone | Anmerkung |
+|---|---|---|---|---|---|---|
+| Iron Chorus | `speaker_normal` / `speaker_risk` | 134 / −24 | 8,0 / 10,8 | −5,0 / +6,5 | `clean` / `perfect` | **eine** Sprungstelle, zwei Spuren |
+| Razorline Riot | `kicker_normal` / `kicker_risk` | 0 / 119 | 7,0 / 9,5 | −5,0 / +4,9 | `clean` / `perfect` | Start-/Zielgerade |
+| | `cut_kicker` | 442 / 171 | 9,0 | Mitte | keine | auf der Abkürzung (Metall-Abkürzung `catwalk_cut`) |
+| Into the Cathedral | `gap_normal` / `gap_risk` | 317 / 317 | 7,8 / 10,8 | −5,0 / +5,5 | `clean` / `perfect` | |
+| | `bell_normal` / `bell_risk` | 324 / 73 | 8,0 / 11,2 | +5,0 / −5,5 | `clean` / `perfect` | |
+| | `gallery_kicker` | 214 / 239 | 9,2 | Mitte | keine | Abkürzung |
+| Thunderforge | `hammer_normal` / `hammer_risk` | −297 / −233 | 8,2 / 11,6 | −5,5 / +6,0 | `clean` / `perfect` | |
+| | `bridge_kicker` | −282 / 220 | 9,2 | Mitte | keine | Abkürzung |
+| Frostfire Run | `valhalla_normal` / `valhalla_risk` | −10 / −536 | 7,0 / 9,6 | −5,5 / +6,0 | `clean` / `perfect` | |
+| | `leap_kicker` | 377 / −328 | 10,5 | Mitte | keine | Abkürzung |
+
+### Gemessen: was in einem Rennen passiert
+
+Zwölf KI-Karts, 200 s, Seed 731, Stufe `headliner`, analytischer Rennaufbau (`tools/vfx_jump_census.lua`; die Karts fahren mit etwa 24 bis 25 m/s auf die Rampe). Die Engine bestätigt die Zahlen für Razorline Riot im 90-s-Rennen (Spalte rechts: **echter Bullet-Boden**).
+
+| Rampe | Sprünge (Karts) | Flugzeit s | Aufprall m/s (senkrecht) | Boden | Landezone | Engine (Razorline, 90 s) |
+|---|---|---|---|---|---|---|
+| Iron Chorus `speaker_normal` | 18 (12) | 1,17 | 10,9 | Asphalt | `clean` 18 | |
+| `speaker_risk` | 6 (6) | 1,57 | 14,6 | Asphalt | `perfect` 6 | |
+| Razorline `kicker_normal` | 25 (11) | 0,98 bis 1,00 | 8,9 bis 9,2 | Asphalt | `clean` 24 | 11 Landungen, 8,92 bis 9,19 m/s |
+| `kicker_risk` | 11 (6) | 1,37 | 12,6 bis 12,9 | Asphalt | `perfect` 11 | 8 Landungen, 12,62 bis 12,89 m/s |
+| `cut_kicker` | 13 (10) | 1,20 | 10,4 | Abkürzung | keine | 5 Landungen, 10,42 m/s; 3 davon im Nahbereich mit Metall-Material |
+| Cathedral `gap_normal` | 16 (11) | 1,12 bis 1,13 | 10,3 bis 10,5 | Asphalt | `clean` 16 | |
+| `gap_risk` | 8 (7) | 1,57 | 14,6 bis 14,8 | Asphalt | `perfect` 5 | |
+| `bell_normal` | 20 (12) | 1,15 bis 1,17 | 10,6 bis 10,9 | Asphalt | `clean` 20 | |
+| `bell_risk` | 1 (1) | 1,65 | 15,5 | Asphalt | `perfect` 1 | |
+| `gallery_kicker` | 12 (7) | 1,23 | 10,8 | Abkürzung | keine | |
+| Thunderforge `hammer_normal` | 16 (11) | 1,18 bis 1,20 | 10,9 bis 11,2 | Asphalt | `clean` 16 | |
+| `hammer_risk` | 8 (7) | 1,68 bis 1,70 | 15,7 bis 15,9 | Asphalt | `perfect` 7 | |
+| `bridge_kicker` | 9 (8) | 1,23 bis 1,25 | 10,8 bis 11,0 | Abkürzung | keine | |
+| Frostfire `valhalla_normal` | 18 (12) | 1,07 bis 1,18 | 10,3 bis 12,2 | Asphalt | `clean` 17 | |
+| `valhalla_risk` | 3 (3) | 1,52 bis 1,58 | 15,0 bis 16,0 | Asphalt | `perfect` 3 | |
+| `leap_kicker` | 13 (10) | 1,45 | 13,0 | Abkürzung | keine | |
+
+**Zwei Sorten Landung:** die normale Spur kommt mit **9 bis 12 m/s** auf, die Risiko-Spur mit **12,5 bis 16 m/s**; der Abstand ist so groß, dass `impact_speed` ein **belastbares** Signal für „leicht“ und „stark“ ist (Abschnitt 4). Alle Rampenlandungen sind für den Ton „heavy“ (ab 7 m/s) und über der Funkenschwelle der AP-09 nur die Risiko-Landungen (ab 12 m/s). Landungen **ohne** Rampe (Bodenwellen): im Census 5 auf Frostfire Run mit 0,02 s Flug und 0,54 m/s, in den Engine-Läufen **keine** (alle 24 `land` der Razorline-Läufe sind Rampenlandungen); das Gate hat dafür die Untergrenze `airtime` 0,08 s / `impact_speed` 2 m/s.
+
+### Was es vorher gab
+
+* **Wetter:** nass und Schnee werfen bei der Landung die Gischt-Wolke (AP-08).
+* **Funken:** Landungen ab 12 m/s (Metall-Abkürzung ab 9 m/s) werfen je Hinterrad eine Garbe (AP-09).
+* **Rückmeldung des eigenen Karts:** sechs stehende Funken in der Farbe der Driftstufe bei **jedem** `land` des Menschen (`effects.lua`, unverändert).
+* **Trockener Asphalt, Boden neben der Straße, Absprung:** nichts. Die Landung auf der normalen Spur (9 bis 11 m/s, unter der Funkenschwelle) hatte nur die sechs stehenden Funken, aber **keinen Bodenkontakt**.
+
+## 3. Auslöser, Rückfälle, Material
+
+| Ereignis | Quelle | Schwelle | Wirkung | Rückfall / nichts |
+|---|---|---|---|---|
+| Absprung | `jump` | Tempo ≥ 8 m/s (`vfx.json jumps.takeoff.speed_from`) | Tritt aus den vier Rädern, Stärke `0,6 · (0,7 + 0,3 · Tempoanteil)`, die Räder werfen 0,2 s weiter (Halt) | langsamer: `slow`; weiter als 80 m vom verfolgten Kart: `far`; Wiederholung in 0,5 s: `cooldown`; ohne Reifenzustand: `no_tyres` |
+| Landung | `land` | `impact_speed` ≥ 3 m/s und über der Gate-Untergrenze | Puff aus allen vier Rädern, Stärke `1,0 · Klasse · (0,55 + 0,45 · Aufprallanteil)` mit Aufprallanteil = (v − 3) / 12, Klasse 0,4 / 0,7 / 1,0 (Audio-Raster 0 / 4 / 7 m/s) | Bodenwelle (`airtime` < 0,08 s und < 2 m/s): `below_floor`; Pause von 0,3 s je Kart; Qualitätsstufe 0: `lod_off`; „reduzierte Bewegung“: Stärke × 0,6 |
+| Riff-Rewind-Wiedergabe | leerer Bus, also **abgeleitet** (`hits.derive`) | Absprung: der Boden wird nach oben verlassen (> 1,5 m/s); Landung: wie AP-09 | dieselben zwei Handler | eine Kuppe ohne Steigen und ein Schnitt sind kein Absprung |
+
+Material (`vfx.json jumps.contact`, Quelle `game/core/track/material.lua`):
+
+| Material | Puff | Anmerkung |
+|---|---|---|
+| `asphalt`, `pit`, `route`, `kerb` | grauer Reifenqualm | die Wolke des Reifenqualms, Rad für Rad |
+| `ground` | Staub in der Bodenfarbe der Strecke (`dust_color`) | ganze Stärke |
+| `deck` | derselbe Staub, **45 %** (`dust.share`) | Schulterdeck erhöhter Läufe |
+| `metal` | **nichts** | Metall-Abkürzung: der Kontakt sind die Funken (AP-09) |
+| nasse oder verschneite Straße (`tyres.dry` < 0,5) | **nichts** | die Gischt (AP-08) ist der Kontakt |
+
+## 4. Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/feedback/jumps.lua` (neu) | der zweite Verbraucher des Cue-Gates (nach `hits.lua`): zwei Hörer (`jump`, `land`) am Rennbus, ein Gate je Bus, Schwellen, Entfernung zum verfolgten Kart (`hits.near`), Anfrage `tyres.puff`. Schreibt **nur** in den kosmetischen Reifenzustand (`session.tyres`), kein Ereignis, kein Kartfeld, kein Rennzustand. `attach` hängt die zwei Handler an die Ableitung der Wiedergabe |
+| `game/core/racers/tyres.lua` | `M.puff(t, Menge, in_der_Luft)` und eigene Hüllkurven `puff_front`, `puff_rear`, `puff_dust` (**nicht** `smoke_*`: der Ton), Zerfall 3/s am Boden, **30/s in der Luft** (nach dem Halt), die Trails nehmen das Größere von Qualm und Puff; `reset` und ein Sprung des Karts (> 7 m) löschen sie |
+| `game/render/tyre_smoke.lua` | die Räder **werfen auch in der Luft** weiter, solange `puff_hold` läuft (0,2 s nach dem Absprung); die Quelle am Rad nimmt das Größere von Qualm und Puff |
+| `game/core/feedback/hits.lua` | `M.near` (herausgeführt), `M.on_derived` und die Absprung-Erkennung der Ableitung; die Landung ruft jetzt auch die Handler der Wiedergabe |
+| `game/core/feedback/effects.lua` | bindet `jumps` wie `hits` (ein Hörersatz je Bus, `reset` bei jedem Binden) |
+| `game/content/foundation/vfx.json`, `vfx.lua` | Abschnitt `jumps`: Schwellen, Stärken, Haltezeit, Materialtabelle, Reichweite (Wahlen, mit Anmerkung) |
+| `game/main/devcap.lua` | **nur Entwicklerprotokoll** (`racing.cap_log`): je Puff eine Zeile `CAPJUMP` |
+| `tests/vfx_jumps.lua` (neu), `tests/test_vfx_jumps.py` (neu), angepasst `tests/vfx_sparks.lua`, `tests/vfx_events.lua` (Hörerzählung: `land` 3, `jump` 1), `tools/validation/lua_modules.py`, `tests/test_validate_suite.py` (119 Module) | Abschnitt 6 |
+| `tools/vfx_jump_census.lua` (neu), `tools/vfx_surface_capture.py` (Szenarien `jump_*`), `tools/vfx_surface_bench.lua`, `tools/vfx_rewind_capture.py` | Abschnitt 5 und 7 |
+
+**Warum ein Puff im Qualmfeld und kein neues Teilchensystem:** das Qualmfeld (`wx_smoke`) trägt schon Material (Qualm oder Staub je Rad), Farbe, Ausblendung nach Entfernung und Kameraansicht und kostet je Bild gleich viel, ob er raucht oder nicht (jedes Rad besitzt seine Vierecke dauerhaft; ob eines „existiert“, entscheidet der Wert im Verlauf). Ein Funkenpool aus undurchsichtigen Modellen kann keinen weichen Puff zeichnen, ein neues `.particlefx` wäre ein neues Objekt (Modell-/Komponenten-Kapazität ist die engste Stelle). **Der Ton:** das Quietschen liest `smoke_front`/`smoke_rear`; deshalb eigene Hüllkurven.
+
+**Gefunden beim Bauen (jeder Punkt im Test):** (1) eine erste Fassung schrieb den Puff in `smoke_front`/`smoke_rear` und hätte bei jeder Landung **quietschen** lassen; (2) die Räder werfen nur am Boden, ein Absprung-Tritt braucht deshalb den Halt; (3) ein Puff, der in der Luft weiter langsam zerfällt, würde **ein Stück Spur** hinter dem fliegenden Kart ziehen (der Verlauf erzeugt neue Stücke aus dem Wert „jetzt“): nach dem Halt wird er mit 30/s abgeschnitten.
+
+## 5. Bild- und Zahlenbelege
+
+Vulkan auf AMD Radeon 890M, 1280×720, 60 fps `x11grab`, Seed 731, kontrollierter Start vor der Rampe (`racing.review_node`, `review_lane`, 22 m/s, nur Gas), Ausrichtung über die Ereignis-Zeilen `CAPEV jump|land` und die HUD-Uhr. Werkzeug: `tools/vfx_surface_capture.py capture --scenario jump_razor_normal|jump_razor_risk|jump_iron|jump_ice|jump_cath|jump_forge|jump_field`.
+
+* **Flugbahn und Zeiten, Wert für Wert** (jeweils der Lauf vor AP-10 gegen den Lauf mit AP-10, **dieselbe Engine, derselbe Seed**): `jump` und `land` nach Fahrer, Rennzeit, Flugzeit, Aufprallgeschwindigkeit und Rampe: Razorline normal (Landung bei 3,27 s, 1,000 s, 9,187 m/s), Razorline Risiko (3,67 s, 1,367 s, 12,622 m/s), Iron Chorus (3,58 s, 1,167 s, 10,884 m/s), Frostfire (2,47 s, 1,100 s, 10,805 m/s), Cathedral (3,45 s, 1,133 s, 10,545 m/s), Thunderforge (2,97 s, 1,200 s, 11,224 m/s) und das **90-s-Rennen mit zwölf Karts** auf Razorline Riot (**48 Ereignisse, alle identisch**): kein Wert weicht ab.
+* **`sparks/jump-razorline-normal.jpg`**: Razorline Riot, normale Spur, Landung bei 3,27 s (Flug 1,00 s, 9,2 m/s; Puff-Stärke 0,78): bei +0,10 s und +0,25 s **graue Wolken aus den Rädern**, nach +0,5 s weg; vorher an derselben Stelle nur die sechs stehenden Funken.
+* **`sparks/jump-razorline-takeoff.jpg`**: derselbe Sprung, Absprung bei 2,27 s (Stärke 0,59): bei +0,00 und +0,10 s **graue Puffs an der Rampenkante** hinter dem Kart; bei +0,25 und +0,50 s **nichts in der Luft** und keine Spur.
+* **`sparks/jump-razorline-risk.jpg`**: Risiko-Spur (12,6 m/s, Stärke 0,91): der Puff steht neben den Landefunken (AP-09), den stehenden Boost-Funken und der blauen Landezone und ist dort **leise**; das ist die vollste Landung des Spiels, der Puff ist ihr schwächster Teil.
+* **`sparks/jump-ice.jpg`, `jump-cathedral.jpg`, `jump-thunderforge.jpg`, `jump-iron.jpg`**: vorher / nachher je Strecke bei +0,10 und +0,25 s: hellgrauer Puff auf Frostfire Run, Staubwolke auf der Cathedral, Puff im Regen auf Thunderforge, Puff auf Iron Chorus.
+* **`sparks/jump-field.jpg`**: das 90-s-Rennen mit zwölf Karts, Kamera auf dem Spielerkart: dieselben Landefunken und Puffs im vollen Feld, kein Gegner und kein Warnsignal wird verdeckt (der Puff liegt am Boden hinter den Rädern). Im Lauf: **20 Puff-Anfragen** für 48 Ereignisse (7 Absprünge und 7 Landungen auf Asphalt, je 3 auf der Metall-Abkürzung: dort entsteht **kein** Puff, die Anfrage wird im Reifenzustand zu nichts); die übrigen waren weiter als 80 m vom Spielerkart.
+* **Riff-Rewind-Wiedergabe in der Engine** (`tools/vfx_rewind_capture.py`, Razorline Riot, Einrunden-Rennen mit dem Experten-Bot, sechs echte aufgezeichnete Höhepunkte, Wiedergabe „SHORTCUT SURPRISE“ der Metall-Abkürzung): im Rennen fragte Kart 1 **einen Absprung-Tritt (Stärke 0,59) und eine Landung (0,83)** an, beide auf **Metall** (dort entsteht kein Puff). Die Wiedergabe leitete aus den aufgezeichneten Zuständen **denselben Absprung und dieselbe Landung** ab (Stärke 0,59 und 1,0; `sparks/` hat dafür kein Bild: die Kamera der Wiedergabe steht weit, ein Puff ist darin **nicht zu erkennen**, belegt ist die Anfrage im Protokoll `CAPJUMP`). Zwei Abweichungen von live: **(1)** die Wiedergabe kennt die Abkürzung nicht (kein Routenfeld im Aufnahmezustand), das Material ist dort „Asphalt“: sie fragt einen Puff an, wo live keiner entstand; **(2)** die abgeleitete Landestärke (1,0) liegt über der echten (0,83), weil das senkrechte Tempo aus den 20-Hz-Zuständen geschätzt wird. Beides sind Feinheiten einer Wiedergabe, kein Fehler im Rennen.
+
+## 6. Testfälle
+
+`tests/vfx_jumps.lua` (reine Lua-Logik, gegen die **echten** Quellen: die echten Strecken, den echten Rennablauf mit seinen Rampen), **PASS**, 276 Prüfungen; `tests/test_vfx_jumps.py` (6): Quelltext-Wächter.
+
+| Fall | Prüft |
+|---|---|
+| Daten | jede Materialklasse hat eine Puff-Art; Metall: nichts; Profile `jump_takeoff` / `landing` im Gate; Aufprallbereich deckt 9 bis 16 m/s; Absprungbereich enthält 24 bis 25 m/s; Absprung leiser als Landung, keiner dichter als ein blockierendes Rad |
+| Puff im Reifenzustand | Asphalt: Qualm aus allen vier Rädern, hinten stärker; **`smoke_front/rear/brake_rear/drift_smoke` unberührt, Quietschen genau 0**; die Trails tragen den Puff; Boxengasse, Abkürzung, Kerb: Qualm; Schulterdeck: Staub mit 45 % des Bodens; Boden: Staub; **Metall: nichts**; nasse Straße: nichts; ohne Material: Qualm; Zerfall (nach 1,2 s unter 5 %, danach 0); zwei Anfragen in einem Bild: die stärkere; Absprung: Halt, Landung: kein Halt, Halt endet; Metall: kein Halt; `reset` und Sprung des Karts löschen alles |
+| **Flug** | ein Kart in der Luft wirft **nichts** (Emission 0 nach dem Halt von 0,2 s), die Hüllkurve ist **0,5 s nach dem Halt weg**, der Verlauf nach 2,8 s leer (er erinnert 1,75 s); zehn Sekunden in der Luft: kein Verlauf |
+| Verbraucher | Absprung mit 25 m/s: Tritt, Stärke zwischen Boden und Spitze; zweiter Absprung in 0,1 s: `cooldown`, später wieder; zu langsam: nichts; 100 m vom verfolgten Kart: nichts; Landungen: 1,5 m/s und 0,03 s Flug: nichts; Stärke wächst mit dem senkrechten Tempo (4 < 9,2 < 11,2 < 12,6 < 15,5 m/s), ab 15 m/s die Spitze, darüber nicht mehr; Qualitätsstufe 0: nichts; „reduzierte Bewegung“: ruhiger; ein Aufsetzer gleich nach einer Landung: dieselbe Wolke; ohne Reifenzustand: übersprungen, kein Fehler; Zurücksetzen: die erste Anfrage kommt sofort |
+| **Zwölf Karts** | zwölf Landungen gleichzeitig (sechs bei Knoten 15, sechs bei Knoten 75): **genau sechs Puffs** (die Obergrenze des Profils), die sechs fernen mit Grund `far` |
+| Wiedergabe | Boden verlassen und steigen: **ein** Tritt; Luft: nichts; Landung mit dem senkrechten Tempo des Bildes davor: ein Puff; eine Kuppe (Boden verlassen ohne zu steigen) und ein Schnitt: nichts |
+| **Echte Rampen, Flugbahn unverändert** | zwölf-Fahrer-Rennen Razorline Riot, 60 s, durch den echten Rennablauf: **17 Sprünge, 16 Landungen (alle auf einer Rampe), 25 Puff-Anfragen** (7 abgewiesen als `far`, 1 `slow`); **das Rennen ist mit und ohne die Hörer identisch** (Summe aller Kartzustände) und **jedes `jump`/`land` hat dieselbe Zeit, Flugzeit und denselben Aufprall** |
+
+Dazu `tests/vfx_events.lua` (Hörerzählung: `land` 3, `jump` 1 je Bus, auch nach mehrfachem Binden), `tests/vfx_sparks.lua`, `tests/racers_tyres.lua`, `tests/audio_tyres.lua` (das Quietschen unverändert), `tests/test_validate_suite.py` (119 Module).
+
+## 7. Skalierung mit zwölf Fahrern, Kosten
+
+* **Puff-Anfragen:** im 90-s-Rennen mit zwölf Karts **20 für 48 Ereignisse**; höchstens sechs Landungs-Puffs gleichzeitig (Profil `landing.max_active`), Karts weiter als 80 m vom Spielerkart fragen nichts an. **Kein zusätzliches Objekt.**
+* **CPU** (`tools/vfx_surface_bench.lua`, Lua 5.4 des Testläufers, **nicht** LuaJIT: Obergrenze): zwölf Bodenwellen-Landungen je Bild (alle abgewiesen) **6 µs**, eine angenommene Landung (Gate und Puff) **1,2 µs**; `tyres.step` für zwölf Karts mit einem Puff in **jedem** Bild (der nie vorkommende ungünstigste Fall) 41 gegen 76 µs, also +35 µs je Bild; im echten Rennen fällt es höchstens in einzelnen Bildern an. Zusammen unter 0,3 % des 60-Hz-Budgets.
+* **GPU:** `NOT MEASURED` für den Puff allein. Der Puff nutzt dasselbe GPU-Feld wie der Reifenqualm; die Zahl der Vierecke und der Zeichenaufrufe ändert sich **nicht**, nur wie viele davon in einem Bild sichtbar sind. Die 90-s-Aufnahme mit zwölf Karts: siehe Abschnitt 8.
+
+## 8. Grenzen, Integrationsbedarf, Übergabe
+
+* **Gebaut ist ein ruhiger Puff, kein Spektakel.** Auf der Risiko-Spur steht er im Schatten der Funken und der Landezone; auf Asphalt und Boden ist er klar zu sehen, auf Frostfire Run hell auf hellem Grund.
+* **Der Absprung ist ein Tritt, keine Spur:** er sitzt dort, wo das Kart den Boden verlässt, nicht an der Rampenkante selbst (das Ereignis trägt keinen Ort).
+* **`jump_landing` (Landezone, `perfect` / `clean`):** keine eigene Wirkung (`NOT IMPLEMENTED` mit Absicht): die Risiko-Landung hat schon die Funken (AP-09), die Boost-Funken des Karts und die Anzeige „PERFECT LANDING“; ein vierter Effekt wäre zu viel.
+* **Die stehenden Funken des eigenen Karts** (sechs Striche in einer Reihe bei jedem `land`, `effects.lua`) sind **unverändert**; sie sind eine eigene Rückmeldung, auch für Drift-Boost, Remix und Abkürzungsende, und stehen als Reihe neben dem Kart. Ein Vorschlag für ein späteres Paket: aus der Reihe einen niedrigen Fächer nach hinten machen (nicht Teil von AP-10: die Funken teilen sich den Auslöser mit anderen Ereignissen).
+* **`NOT MEASURED`:** die GPU-Zeit des Puffs allein; **`NOT TESTED`:** OpenGL, Koop-Splitscreen, Schneefall auf Frostfire Run (die Aufnahmen sind trocken; bei Schnee ist die Gischt der Kontakt), Puff auf Staub-Boden und Schulterdeck **in der Engine** (nur im Test; auf allen zehn Sprungstellen landet das Kart auf Asphalt oder der Abkürzung), ein Absprung von einer Metall-Abkürzung in der Wiedergabe.
+* Übergabe: AP-11 (Zwölf-Fahrer-Prioritäten) bekommt mit `jump_takeoff` und `landing` zwei weitere Verbraucher des Gates; `max_active` und `priority` der Profile sind dort die Stellschrauben.
+
+## 9. Dateien und Befehle
+
+```
+python3 tools/validation/run_lua.py tests/vfx_jumps.lua                # (mit dem Prelude des Suite-Läufers; ./tools/validate führt es)
+python3 tools/validation/run_lua.py tools/vfx_jump_census.lua 200       # Sprünge je Rampe, Flugzeit, Aufprall (analytisch, zwölf KI-Karts)
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD
+tools/vfx_surface_capture.py capture --scenario jump_razor_normal|jump_razor_risk|jump_iron|jump_ice|jump_cath|jump_forge|jump_field --label new --out DIR
+tools/vfx_rewind_capture.py run --track razorline_riot --out DIR        # die Wiedergabe in der Engine: abgeleitete Funken und Puffs
 ```

@@ -192,7 +192,7 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 | AP-07 Driftqualm | Zustand `grip_loss` (`drifting`, `session.tyres`), `drift_start`/`drift_boost` | **Umgesetzt (`03-driving-effects.md`)**: nur Zustand (`drifting`, `drift_tier`, Schlupf aus `vx/vz/yaw`), **kein** Ereignis und **nicht** der Helfer: so gibt es keinen Doppeltrigger, und die Wiedergabe funktioniert; Drift-Ende = Kante des Zustands samt Auslauf |
 | AP-08 Oberflächenkontakte | `grip_loss`, `kart.surface`, Wetterzustand | |
 | AP-09 Kollisions- und Metallfunken | `collision_kart`, `collision_wall`, `wall_scrape` | **erster Verbraucher des Helfers**; Entprellung und Klassen sind schon da |
-| AP-10 Sprung/Flug/Landung | `jump_takeoff`, `landing`, `landing_bonus` | Flug = `grounded` falsch |
+| AP-10 Sprung/Flug/Landung | `jump_takeoff`, `landing`, `landing_bonus` | **Umgesetzt (`03-driving-effects.md`, Sprung)**: zweiter Verbraucher des Helfers (`game/core/feedback/jumps.lua`), Puff im Reifenqualm-Feld; `landing_bonus` hat bewusst keine eigene Wirkung; Flug = `grounded` falsch (nichts wird geworfen) |
 | AP-11 Zwölf-Fahrer-Prioritäten | `priority`, `global`, `max_active` | nur sichtbare Karts anfragen lassen |
 | AP-12 bis AP-16 | `tracks.<id>` | Streckenfaktoren messen und setzen |
 | AP-17/18 | `decoration` | erste echte Dekorationsprofile |
