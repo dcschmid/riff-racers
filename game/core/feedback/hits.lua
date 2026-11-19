@@ -34,6 +34,30 @@ local function near(session,k,reach)
     return f==nil or dist2(k,f)<=limit
 end
 M.near=near           -- jumps.lua asks the same question
+-- How much the effect of kart `k` matters to the player (Sprint 3, AP-11): 3 = it IS one of the human karts, 2 = it is within `relevance.near_radius` of one (a contact the player sees up close), 1 = any other
+-- kart within `reach` (a contact farther away), nil = beyond `reach` (asks for nothing). Visual priority only: nothing of the race reads it.
+function M.relevance(session,k,reach)
+    local limit=reach*reach
+    local near_limit=((data.global.relevance and data.global.relevance.near_radius) or 25)^2
+    local humans=session.humans
+    if humans and next(humans) then
+        local best
+        for _,h in pairs(humans) do
+            local f=session.karts[h.entrant_id or 1]
+            if f then
+                if f==k then return 3 end
+                local d=dist2(k,f)
+                if d<=near_limit then best=2 elseif d<=limit and not best then best=1 end
+            end
+        end
+        return best
+    end
+    local f=session.karts[1]
+    if f==nil then return 1 end
+    if f==k then return 3 end
+    local d=dist2(k,f)
+    return d<=near_limit and 2 or d<=limit and 1 or nil
+end
 -- Other consumers of the playback derivation (jumps.lua): `fn(d)` is called with what the live event would have carried, for kind = "takeoff" or "landing".
 function M.on_derived(state,kind,fn)
     state.hooks=state.hooks or {}
@@ -60,8 +84,10 @@ end
 -- One set of listeners per bus (the idiom of effects.lua): `emit(request)` is called for every spark request. Returns the state (gate, counters, handlers) for the tests and tools.
 function M.bind(session,emit)
     local cfg=data.sparks
-    local state={gate=gate.new{track=session.track and session.track.id},refused={},requests=0,spawned=0,session=session}
+    local state={gate=gate.new{track=session.track and session.track.id},refused={},requests=0,spawned=0,session=session,lost={0,0,0}}
     local function skip(why) state.refused[why]=(state.refused[why] or 0)+1 end
+    -- a cue that the gate refused for lack of room (its kind is full, or the global budget): counted by how much the kart matters (state.lost[rank]), for the development census
+    local function lose(why,rank) if why=="kind_full" or why=="budget" or why=="reserved" then state.lost[rank]=state.lost[rank]+1 end end
     local function done(kind,cue,req)
         state.requests=state.requests+1
         if M.log then M.log(kind,cue,req) end
@@ -74,9 +100,10 @@ function M.bind(session,emit)
         local track=session.track
         local style=material.wall_style(track,k.track_node)
         local look=cfg.walls.styles[style] or cfg.walls.styles.metal
-        if not near(session,k,cfg.near) then return skip("far") end
-        local cue,why=gate.accept(state.gate,kind,d,session.race.elapsed,k.surface)
-        if not cue then return skip(why) end
+        local rank=M.relevance(session,k,cfg.near)
+        if not rank then return skip("far") end
+        local cue,why=gate.accept(state.gate,kind,d,session.race.elapsed,k.surface,rank)
+        if not cue then lose(why,rank);return skip(why) end
         local debris=look.effect=="chips"
         local tyre=session.tyres and session.tyres[d.driver_id]
         local metal=(not debris) and tyre and tyre.material=="metal" or false
@@ -116,6 +143,7 @@ function M.bind(session,emit)
         end
         local req=request(cfg,cue,x,(k.y or 0)-(k.ride or .28)+.35,z,dx,dz,kx,kz,2.2+1.5*cue.intensity,color,kind,metal,debris)
         if debris then req.accent,req.accent_share=look.accent,look.accent_share end
+        req.rank=rank
         state.spawned=state.spawned+req.count
         done(kind,cue,req)
     end
@@ -123,9 +151,10 @@ function M.bind(session,emit)
         if (d.impact_speed or 0)<cfg.kinds.collision_kart.min then return skip("small") end
         local a,b=session.karts[d.driver_id],session.karts[d.other_id]
         if not (a and b) then return skip("no_kart") end
-        if not near(session,a,cfg.near) then return skip("far") end
-        local cue,why=gate.accept(state.gate,"collision_kart",d,session.race.elapsed,a.surface)
-        if not cue then return skip(why) end
+        local rank=math.max(M.relevance(session,a,cfg.near) or 0,M.relevance(session,b,cfg.near) or 0)      -- the contact matters as much as the kart in it that matters most
+        if rank==0 then return skip("far") end
+        local cue,why=gate.accept(state.gate,"collision_kart",d,session.race.elapsed,a.surface,rank)
+        if not cue then lose(why,rank);return skip(why) end
         local dx,dz=a.x-b.x,a.z-b.z
         local dist=math.sqrt(dx*dx+dz*dz)
         local nx,nz=1,0
@@ -137,6 +166,7 @@ function M.bind(session,emit)
         if tx*tx+tz*tz<1 then tx,tz=-nz,nx end
         local y=((a.y or 0)+(b.y or 0))/2-(a.ride or .28)+.6               -- above the two bodies, so the burst is not hidden between them
         local req=request(cfg,cue,(a.x+b.x)/2,y,(a.z+b.z)/2,tx,tz,((a.vx or 0)+(b.vx or 0))*.25,((a.vz or 0)+(b.vz or 0))*.25,3.5+2*cue.intensity,cue.intensity>=1 and cfg.colors.hot or cfg.colors.warm,"collision_kart",false)
+        req.rank=rank
         state.spawned=state.spawned+req.count
         done("collision_kart",cue,req)
     end
@@ -147,15 +177,17 @@ function M.bind(session,emit)
         local metal=tyre and tyre.material=="metal" or false
         local spec=cfg.kinds.landing
         if (d.impact_speed or 0)<(metal and spec.metal_min or spec.min) then return skip("small") end
-        if not near(session,k,cfg.near) then return skip("far") end
-        local cue,why=gate.accept(state.gate,"landing",d,session.race.elapsed,k.surface)
-        if not cue then return skip(why) end
+        local rank=M.relevance(session,k,cfg.near)
+        if not rank then return skip("far") end
+        local cue,why=gate.accept(state.gate,"landing",d,session.race.elapsed,k.surface,rank)
+        if not cue then lose(why,rank);return skip(why) end
         local sin,cos=math.sin(k.yaw or 0),math.cos(k.yaw or 0)
         local color=metal and cfg.colors.metal or (cue.intensity>=1 and cfg.colors.hot or cfg.colors.warm)
         -- the rear wheels throw them sideways, one burst on each side
         for _,side in ipairs({-1,1}) do
             local req=request(cfg,cue,k.x-sin*.8+cos*side*.65,(k.y or 0)-(k.ride or .28)+.15,k.z-cos*.8-sin*side*.65,cos*side*.8+sin*.4,-sin*side*.8+cos*.4,(k.vx or 0)*.5,(k.vz or 0)*.5,1.6+1.2*cue.intensity,color,"landing",metal)
             req.count=math.max(1,math.floor(req.count/2))
+            req.rank=rank
             state.spawned=state.spawned+req.count
             done("landing",cue,req)
         end
@@ -173,7 +205,7 @@ function M.bind(session,emit)
     return state
 end
 -- A restart or a cut: nothing of the old race may delay a cue of the new one.
-function M.reset(state) gate.reset(state.gate);state.refused,state.requests,state.spawned={}, 0,0;state.prev=nil end
+function M.reset(state) gate.reset(state.gate);state.refused,state.requests,state.spawned={}, 0,0;state.prev=nil;state.lost={0,0,0} end
 
 -- ---- Riff Rewind playback: the contacts a recording no longer sends ------------------------------------------------------------------------------------------------------------------------------
 -- The playback scene (game/core/rewind/playback.lua) holds the recorded karts (position, speed, velocity, grounded, airtime) but its bus is empty. Called once per frame from effects.step with the

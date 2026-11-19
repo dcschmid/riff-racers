@@ -17,8 +17,9 @@ local function clamp(v,low,high) return v<low and low or v>high and high or v en
 -- One set of listeners per bus (the idiom of effects.lua / hits.lua). Returns the state (gate, counters, handlers) for the tests and tools.
 function M.bind(session)
     local cfg=data.jumps
-    local state={gate=gate.new{track=session.track and session.track.id},refused={},requests=0,session=session}
+    local state={gate=gate.new{track=session.track and session.track.id},refused={},requests=0,session=session,lost={0,0,0}}
     local function skip(why) state.refused[why]=(state.refused[why] or 0)+1 end
+    local function lose(why,rank) if why=="kind_full" or why=="budget" or why=="reserved" then state.lost[rank]=state.lost[rank]+1 end end
     local function puff(kind,cue,amount,airborne,d)
         local t=session.tyres and session.tyres[d.driver_id]
         if not t then return skip("no_tyres") end
@@ -32,9 +33,10 @@ function M.bind(session)
         local spec=cfg.takeoff
         local speed=k.speed or 0
         if speed<spec.speed_from then return skip("slow") end
-        if not hits.near(session,k,cfg.near) then return skip("far") end
-        local cue,why=gate.accept(state.gate,"jump_takeoff",d,session.race.elapsed,k.surface)
-        if not cue then return skip(why) end
+        local rank=hits.relevance(session,k,cfg.near)
+        if not rank then return skip("far") end
+        local cue,why=gate.accept(state.gate,"jump_takeoff",d,session.race.elapsed,k.surface,rank)
+        if not cue then lose(why,rank);return skip(why) end
         local strength=clamp((speed-spec.speed_from)/(spec.speed_full-spec.speed_from),0,1)
         puff("takeoff",cue,cfg.takeoff.peak*cue.intensity*(spec.floor+(1-spec.floor)*strength),true,d)
     end
@@ -44,9 +46,10 @@ function M.bind(session)
         local spec=cfg.landing
         local impact=d.impact_speed or 0
         if impact<spec.impact_from then return skip("small") end
-        if not hits.near(session,k,cfg.near) then return skip("far") end
-        local cue,why=gate.accept(state.gate,"landing",d,session.race.elapsed,k.surface)
-        if not cue then return skip(why) end
+        local rank=hits.relevance(session,k,cfg.near)
+        if not rank then return skip("far") end
+        local cue,why=gate.accept(state.gate,"landing",d,session.race.elapsed,k.surface,rank)
+        if not cue then lose(why,rank);return skip(why) end
         local strength=clamp((impact-spec.impact_from)/(spec.impact_full-spec.impact_from),0,1)
         puff("landing",cue,spec.peak*cue.intensity*(spec.floor+(1-spec.floor)*strength),false,d)
     end
@@ -56,7 +59,7 @@ function M.bind(session)
     return state
 end
 -- A restart or a cut: nothing of the old race may delay a cue of the new one.
-function M.reset(state) gate.reset(state.gate);state.refused,state.requests={},0 end
+function M.reset(state) gate.reset(state.gate);state.refused,state.requests,state.lost={}, 0,{0,0,0} end
 -- A Riff Rewind playback: the derivation of hits.lua calls these two handlers for what the recorded states show.
 function M.attach(state,hit_state)
     hits.on_derived(hit_state,"takeoff",state.on_takeoff)

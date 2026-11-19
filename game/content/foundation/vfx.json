@@ -5,7 +5,8 @@
   "global": {
     "max_active": 24,
     "feedback_share": 0.8,
-    "decoration_share": 0.5
+    "decoration_share": 0.5,
+    "relevance": {"note": "Who matters to the player (Sprint 3, AP-11), a design choice, not a measurement. The consumers of the cue gate rank every cue by its kart: 3 = a human kart, 2 = a kart within near_radius (m) of one, 1 = any other kart in range. The ranks are only used when room runs out: the gate lets a cue of rank 2 take at most `near` and a cue of rank 1 at most `far` of a kind's slots (the share of the limit, rounded, never the last slot), so the player's own cue always finds a slot, and the spark pool never lets a burst evict the sparks of a kart that matters more. Nothing changes while there is room. Capacity (AP-11 measurement, twelve karts, default quality tier 0.7): the most take-off cues and landing cues alive at once were 6 (Razorline Riot), 5 (Thunderforge) and 4 (Frostfire Run), the limit at the tier was 4; jump_takeoff and landing therefore have max_active 8 (a limit of 6 at the default tier).", "near_radius": 25.0, "near": 0.85, "far": 0.65}
   },
   "tracks": {
     "default": {"intensity": 1.0, "max_active_scale": 1.0},
@@ -130,7 +131,7 @@
     "jump_takeoff": {
       "source": {"type": "bus", "event": "jump", "payload": ["driver_id"], "note": "Only ramps emit it (game/main/runtime.lua, with ramp_id). The jump input of the controller is never true in the game (input.lua sets jump=false), so the controller's own emit never fires."},
       "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.5,
-      "life": 0.8, "max_active": 6, "quality": "particles",
+      "life": 0.8, "max_active": 8, "quality": "particles",
       "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
     },
     "landing": {
@@ -143,7 +144,7 @@
         {"name": "medium", "from": 4, "intensity": 0.7},
         {"name": "heavy", "from": 7, "intensity": 1.0}
       ],
-      "life": 1.0, "max_active": 6, "quality": "particles",
+      "life": 1.0, "max_active": 8, "quality": "particles",
       "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
     },
     "landing_bonus": {

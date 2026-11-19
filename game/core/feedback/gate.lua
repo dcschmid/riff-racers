@@ -23,7 +23,7 @@ function M.new(opts)
     local data=require "game.content.foundation.vfx"
     local tracks=opts.tracks or data.tracks
     return {profiles=opts.profiles or data.profiles,global=opts.global or data.global,track=tracks[opts.track or ""] or tracks.default or {intensity=1,max_active_scale=1},
-        quality=opts.quality or default_quality,prefs=opts.prefs or default_prefs(),seen={},sent={},slots={},stats={}}
+        quality=opts.quality or default_quality,prefs=opts.prefs or default_prefs(),seen={},sent={},slots={},stats={},peak={}}
 end
 -- A restart or a cut of the focus: nothing of the old race may delay a cue of the new one.
 function M.reset(state)
@@ -75,10 +75,21 @@ local function class_of(profile,payload)
     if not chosen then return nil,"below_threshold" end
     return chosen
 end
+-- The slots of a kind that a cue of a kart that matters less may take (AP-11): of `limit` slots a kart of rank 2 (near a human kart) may fill `near` of them, a kart of rank 1 (farther away) `far` of them
+-- (vfx.json global.relevance), never the last one: a human kart's own cue always finds a slot. A kind with a single slot cannot hold one back: it is first come, first served, as before.
+local function share_of(rel,relevance) return relevance==2 and rel.near or rel.far end
+local function reserved_cap(state,limit,relevance)
+    local rel=state.global.relevance
+    if not rel or limit<=1 then return limit end
+    local cap=math.floor(limit*share_of(rel,relevance)+.5)
+    if cap>limit-1 then cap=limit-1 end
+    return cap<1 and 1 or cap
+end
 -- Ask for one cue. kind = profile name, payload = the event's data (read only), now = race time (any monotonic clock that the caller uses consistently), surface = the kart's surface
--- ("road" / "offroad", kart.surface: no event carries it, so the caller passes it; optional, a profile without a surface list never asks).
+-- ("road" / "offroad", kart.surface: no event carries it, so the caller passes it; optional, a profile without a surface list never asks). relevance = how much the kart matters to the player (3 a human
+-- kart, 2 near one, 1 farther away; see hits.lua `relevance`): a cue of lower relevance leaves room for the ones above it. Without it (nil) a cue is unrestricted, as before AP-11.
 -- Returns a cue {kind,key,class,intensity,priority,driver_id} or nil plus the reason (never raises on missing data: a missing field is a refusal, not an error).
-function M.accept(state,kind,payload,now,surface)
+function M.accept(state,kind,payload,now,surface,relevance)
     local profile=state.profiles[kind]
     if not profile then return refuse(state,kind,"unknown_kind") end
     if not profile.priority then return refuse(state,kind,"blocked") end      -- a profile of a source that does not exist (type none) or is state, not an event
@@ -128,10 +139,14 @@ function M.accept(state,kind,payload,now,surface)
     if limit<1 then return refuse(state,kind,"lod_off") end
     local live=active(slots,now)
     if live>=limit then return refuse(state,kind,"kind_full") end
+    local lesser=relevance and relevance<3
+    if lesser and live>=reserved_cap(state,limit,relevance) then return refuse(state,kind,"reserved") end
     -- the global budget: decoration yields first, then feedback, signals last
     local g=state.global
     local rank=PRIORITY[profile.priority] or 1
     local ceiling=g.max_active*(rank==3 and 1 or rank==2 and (g.feedback_share or .8) or (g.decoration_share or .5))
+    local rel=g.relevance
+    if lesser and rel then ceiling=ceiling*share_of(rel,relevance) end
     if total_active(state,now)>=ceiling then return refuse(state,kind,"budget") end
     -- take a free slot (an expired one, else a new one)
     local life=now+(profile.life or .5)
@@ -139,6 +154,8 @@ function M.accept(state,kind,payload,now,surface)
     for i=1,#slots do if slots[i]<=now then slots[i]=life;taken=true;break end end
     if not taken then slots[#slots+1]=life end
     sent[key]=now
+    local alive=live+1
+    if alive>(state.peak[kind] or 0) then state.peak[kind]=alive end        -- the most cues of this kind that were alive at once (the census reads it)
     count(state,kind,"accepted")
     return {kind=kind,key=key,class=class.name,intensity=intensity,priority=profile.priority,driver_id=payload.driver_id}
 end

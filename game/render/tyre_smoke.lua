@@ -11,6 +11,7 @@ local quality=require "game.render.quality"
 local material=require "game.core.track.material"
 local M={KARTS=12}
 local FADE_NEAR,FADE_FAR=34,78           -- metres from the followed kart: full density, none
+M.FADE_NEAR,M.FADE_FAR=FADE_NEAR,FADE_FAR   -- (read by the development census, game/main/devcap.lua)
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(low,high,x) local t=clamp((x-low)/(high-low),0,1) return t*t*(3-2*t) end
 function M.new()

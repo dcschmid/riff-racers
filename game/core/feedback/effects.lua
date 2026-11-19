@@ -5,7 +5,7 @@ local data=require "game.content.foundation.vfx"
 local M={}
 -- Shared human feedback: fixed 18-object opaque pool, no physics, no transparency.
 function M.new(size)
-    local state={pool={},cursor=0,interval=0,burst=0,players={},seed=20261119,bursts=0}
+    local state={pool={},cursor=0,interval=0,burst=0,players={},seed=20261119,bursts=0,denied={0,0,0}}
     for i=1,size or 18 do
         local id=factory.create("#spark_factory",vmath.vector3(0,-100,0))
         go.set(msg.url(nil,id,"model"),"concert",vmath.vector4(.5,0,1,0))
@@ -133,15 +133,21 @@ function M.advance(state,dt)
         end
     end
 end
--- A free pool entry; else a drift or boost spark (decoration) with the least time left; else a contact spark with the least time left (a burst takes what is about to die, decoration first).
-local function claim(state)
-    local drift,drift_left,hit,hit_left=nil,1e9,nil,1e9
+-- A free pool entry; else a drift or boost spark (decoration) with the least time left (not for a burst of a kart far from the player: it never takes the player's own decoration); else a contact spark of the
+-- LEAST relevant kart (a burst never takes a spark of a kart that matters more, AP-11), the one with the least time left among those. nil: nothing to take, the spark is not drawn.
+local function claim(state,rank,stamp)
+    local drift,drift_left,hit,hit_rank,hit_left=nil,1e9,nil,4,1e9
     for _,p in ipairs(state.pool) do
         if p.time<=0 then return p end
-        if p.streak then if p.time<hit_left then hit,hit_left=p,p.time end
+        if p.stamp==stamp then
+            -- a spark of this very burst: not taken back by the burst that threw it
+        elseif p.streak then
+            local r=p.rank or 3
+            if r<=rank and (r<hit_rank or (r==hit_rank and p.time<hit_left)) then hit,hit_rank,hit_left=p,r,p.time end
         elseif p.time<drift_left then drift,drift_left=p,p.time end
     end
-    return drift or hit
+    if rank>=2 and drift then return drift end
+    return hit
 end
 local function random(state)
     state.seed=(state.seed*1103515245+12345)%2147483648
@@ -159,8 +165,11 @@ function M.burst(state,request)
     local sparks=require("game.render.quality").current().sparks or 1
     local count=math.max(1,math.floor(request.count*math.min(1,sparks)+.5))
     state.bursts=state.bursts+1
-    for _=1,count do
-        local p=claim(state)
+    for n=1,count do
+        local rank=request.rank or 3
+        local p=claim(state,rank,state.bursts)
+        if not p then state.denied[rank]=state.denied[rank]+(count-n+1);break end        -- every entry holds a spark of a kart that matters more (or of this burst)
+        p.rank,p.stamp=rank,state.bursts
         local spread=(random(state)*2-1)*.9                 -- radians either side of the direction
         local c,s=math.cos(spread),math.sin(spread)
         local dx,dz=request.dx*c-request.dz*s,request.dx*s+request.dz*c

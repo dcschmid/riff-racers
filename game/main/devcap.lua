@@ -80,6 +80,14 @@ function M.attach(self,session)
     st.active=#st.plan>0 and session.mode~="coop"
     st.target=1
     st.log=st.active or cfg("cap_log","0")=="1"
+    st.fx=cfg("cap_fx","0")=="1";st.next_fx=0
+    if cfg("cap_fx_unbounded","0")=="1" then
+        -- (AP-11 measurement) take every limit of the cue gate away, so that the census sees the real demand: the most cues of each kind that are alive at once. Development only.
+        local data=require "game.content.foundation.vfx"
+        for _,profile in pairs(data.profiles) do if profile.max_active then profile.max_active=64 end end
+        data.global.max_active=999;data.global.relevance=nil
+        print("CAPFIXTURE cue gate unbounded (racing.cap_fx_unbounded): demand measurement")
+    end
     self.devcap=st
     if not st.log then return end
     print("CAPINFO "..json.encode({track=session.track.id,difficulty=session.difficulty and session.difficulty.id,seed=session.seed,laps=session.track.laps,
@@ -120,6 +128,51 @@ function M.spark_load(st,effects,session,dt)
     require("game.core.feedback.effects").burst(effects,{x=k.x+cos*1.2,y=(k.y or 0)+.1,z=k.z-sin*1.2,dx=cos,dz=-sin,vx=(k.vx or 0)*.4,vz=(k.vz or 0)*.4,up=3.5,speed=8,intensity=1,count=6,
         color=chips and data.sparks.walls.styles.stone.color or data.sparks.colors.warm,accent=chips and data.sparks.walls.styles.stone.accent or nil,accent_share=chips and .45 or nil,
         kind="collision_wall",metal=false,debris=chips,cool=(not chips) and look.cooling.warm or nil})
+end
+-- Development only (racing.cap_fx=1 with racing.cap_log=1): once per 0.5 s of race time one CAPFX line with what the effects of a dense field really use (Sprint 3, AP-11): how many karts are inside the
+-- range of the GPU effect fields (the rule of render/tyre_smoke.lua `apply`: nearer than 78 m to the followed kart and not more than 9 m behind it), how many of all karts and of those carry smoke, dust or a
+-- puff, how many of the 18 spark pool entries are alive (contact sparks and decoration), and the running totals of the two cue gates (accepted and refused, by reason). Read-only.
+local function fx_sample(st,self,session)
+    local tyre_smoke=require "game.render.tyre_smoke"
+    local humans=session.humans
+    local focus_id=1
+    if humans and next(humans) then for _,h in pairs(humans) do focus_id=h.entrant_id or 1;break end end
+    local f=session.karts[focus_id]
+    if not f then return end
+    local fwx,fwz=math.sin(f.yaw),math.cos(f.yaw)
+    local vis,smoking,smoking_vis,total=0,0,0,#session.karts
+    local near25,near60=0,0
+    for i,k in ipairs(session.karts) do
+        local dx,dz=k.x-f.x,k.z-f.z
+        local d=math.sqrt(dx*dx+dz*dz)
+        local inside=i==focus_id or (d<tyre_smoke.FADE_FAR and dx*fwx+dz*fwz>=-9)
+        if inside then vis=vis+1 end
+        if i~=focus_id then if d<25 then near25=near25+1 end;if d<60 then near60=near60+1 end end
+        local t=session.tyres and session.tyres[i]
+        if t then
+            local strength=math.max(t.smoke_front or 0,t.smoke_rear or 0,t.dust or 0,t.puff_front or 0,t.puff_rear or 0,t.puff_dust or 0)
+            if strength>.01 or (t.trail_peak or 0)>.01 then
+                smoking=smoking+1
+                if inside then smoking_vis=smoking_vis+1 end
+            end
+        end
+    end
+    local live,contact=0,0
+    local pool=self.effects and self.effects.pool or {}
+    for _,p in ipairs(pool) do if p.time>0 then live=live+1;if p.streak then contact=contact+1 end end end
+    local function gate_totals(state)
+        if not state then return nil end
+        local out={req=state.requests,ref=state.refused}
+        local kinds={}
+        for kind,row in pairs(state.gate.stats) do kinds[kind]=row end
+        out.gate=kinds
+        out.lost=state.lost
+        out.peak=state.gate.peak
+        return out
+    end
+    local quality=require("game.render.quality").current()
+    emit(nil,st,"CAPFX",{q={particles=quality.particles,smoke=quality.smoke,sparks=quality.sparks},denied=self.effects and self.effects.denied,n=total,vis=vis,near25=near25,near60=near60,smoking=smoking,smoking_vis=smoking_vis,pool=live,pool_contact=contact,
+        hits=gate_totals(self.effects and self.effects.hits),jumps=gate_totals(self.effects and self.effects.jumps)})
 end
 local function sample(st,session)
     local race=session.race
@@ -162,6 +215,10 @@ function M.step(self,session,dt)
     if st.log and race.phase~="ready" and race.phase~="countdown" and race.elapsed>=st.next_sample then
         st.next_sample=race.elapsed+.1
         sample(st,session)
+    end
+    if st.fx and race.phase=="racing" and not race.paused and race.elapsed>=st.next_fx then
+        st.next_fx=race.elapsed+.5
+        fx_sample(st,self,session)
     end
     if not st.active then return false end
     local now=race.phase=="racing" and race.elapsed or race.phase=="finished" and 1e9 or 0
