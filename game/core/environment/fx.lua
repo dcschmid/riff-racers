@@ -10,6 +10,7 @@ local RANGE=110
 local INTERVAL=.35
 local EMITTER_BUDGET,EMITTERS_PER_EFFECT=52,2        -- of the 64 emitters the engine allows in the scene; embers, smoke and sparks have two emitters each
 local TAIL=7                                          -- seconds a stopped effect keeps its emitters until its last particle has died (smoke lives longest)
+local JUMP=60                                         -- metres the focus kart may move between two evaluations (INTERVAL, at most ~50 m/s): more is a cut (rewind clip, playback start/stop, respawn)
 -- life asset -> effects spawned at its position (offset in metres above it)
 local RULES={
     ["flame-big"]={embers={lift=.8},smoke={lift=2.2}},
@@ -63,10 +64,15 @@ local function set(source,on)
     source.playing=on
     if on then particlefx.play(source.url) else particlefx.stop(source.url,{clear=false}) end
 end
+-- A hard boundary (a restart, a cut of the focus to another place): every effect, playing or dying out, is cleared at once and its emitters are free again.
+local function flush(state)
+    for _,source in ipairs(state.sources) do set(source,false);particlefx.stop(source.url,{clear=true});source.tail=nil end
+end
 function M.reset(state)
     for _,drop in ipairs(state.rain and state.rain.copies or {}) do drop.playing=false;drop.strength=-1;particlefx.stop(drop.url,{clear=true}) end
     for _,drop in ipairs(state.snow and state.snow.copies or {}) do drop.playing=false;drop.strength=-1;particlefx.stop(drop.url,{clear=true}) end
-    for _,source in ipairs(state.sources) do set(source,false);particlefx.stop(source.url,{clear=true});source.tail=nil end
+    flush(state)
+    state.focus_x,state.focus_z=nil,nil
     state.clock=INTERVAL
 end
 -- Rain and snow follow the focus kart every frame (the emitter is small, the drops stay in the world); how many copies run is the quality tier's `rain` share.
@@ -100,6 +106,10 @@ function M.step(state,session,dt)
     state.clock=0
     local q=quality.current()
     local k=session.karts[1]
+    -- A cut of the focus (a Riff Rewind clip, the start or end of a playback, a long respawn): the effects of the place left behind would keep their emitters counted for the whole TAIL
+    -- while nobody sees them, and the new place would get none for up to seven seconds. They are cleared (like on a restart) and the new place starts at once.
+    if state.focus_x and (k.x-state.focus_x)^2+(k.z-state.focus_z)^2>JUMP*JUMP then flush(state) end
+    state.focus_x,state.focus_z=k.x,k.z
     local range=RANGE*q.prop_distance
     local limit=range*range
     -- The engine plays at most particle_fx.max_emitter_count (64) emitters in the whole scene and drops the rest with a warning every frame. Every effect here has two, and a stopped effect keeps
@@ -120,10 +130,11 @@ function M.step(state,session,dt)
     local budget=EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)
     for _,w in ipairs(wanted) do
         local source=w.source
-        if not source.playing then
-            local counted=source.tail and source.tail>state.time           -- its emitters are still alive: starting it again costs nothing more
-            if counted or used+EMITTERS_PER_EFFECT<=budget then
-                if not counted then used=used+EMITTERS_PER_EFFECT end
+        -- A source that is still dying out waits until its last particle is gone: particlefx.play on it would not reuse the dying instance but start a second one beside it (measured in the
+        -- pinned 1.14.1 engine, tools/vfx_lifecycle_probe.py: one instance, then two, then three on the same object), which doubles its emitters and is not in the budget.
+        if not source.playing and not (source.tail and source.tail>state.time) then
+            if used+EMITTERS_PER_EFFECT<=budget then
+                used=used+EMITTERS_PER_EFFECT
                 source.tail=nil;set(source,true)
             end
         end
