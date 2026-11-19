@@ -1,0 +1,155 @@
+{
+  "backend": "vulkan",
+  "callbacks": [
+    {
+      "state": "1",
+      "t": 13.5
+    },
+    {
+      "state": "2",
+      "t": 13.5
+    },
+    {
+      "state": "3",
+      "t": 15.7
+    },
+    {
+      "state": "1",
+      "t": 16.2
+    },
+    {
+      "state": "2",
+      "t": 16.2
+    },
+    {
+      "state": "3",
+      "t": 16.6
+    },
+    {
+      "state": "1",
+      "t": 17.0
+    },
+    {
+      "state": "2",
+      "t": 17.0
+    },
+    {
+      "state": "3",
+      "t": 17.4
+    },
+    {
+      "state": "0",
+      "t": 17.6
+    },
+    {
+      "state": "0",
+      "t": 18.5
+    },
+    {
+      "state": "0",
+      "t": 19.3
+    }
+  ],
+  "constants": [
+    "sleeping=0 prespawn=1 spawning=2 postspawn=3"
+  ],
+  "dumps": [
+    {
+      "expected": "factory.create + particlefx.stop(url): no particle is ever emitted (the pattern of fx.new / start_fx.new)",
+      "label": "D1_after_create_stop",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "play: a steady stream (rate 10/s, life 2 s: about 20 particles = 120 vertices)",
+      "label": "D2_playing_steady",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "a second play() of a playing emitter: not doubled",
+      "label": "D3_after_second_play",
+      "particlefx": 2.0,
+      "particles": 25.0,
+      "vertices": 150.0
+    },
+    {
+      "expected": "stop(url) without clear: emission ends, particles alive stay (natural fade-out)",
+      "label": "D4_just_after_stop",
+      "particlefx": 2.0,
+      "particles": 21.0,
+      "vertices": 126.0
+    },
+    {
+      "expected": "stop(url) without clear, after the particle life: nothing left",
+      "label": "D5_stop_life_over",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "play after stop: emission resumes (a stopped emitter can be restarted)",
+      "label": "D6_playing_again",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "stop(url, {clear=true}): all particles gone at once",
+      "label": "D7_after_clear",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "play again after clear",
+      "label": "D8_playing_before_delete",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "go.delete of the object that owns a playing emitter: particles gone, no error",
+      "label": "D9_after_delete",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "a second emitter, one instance playing",
+      "label": "D11_second_playing_steady",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "play() 0.5 s after stop() while its particles are still alive: if play makes a new instance, ParticleFx shows 2",
+      "label": "D12_replay_0_5s_after_stop",
+      "particlefx": 2.0,
+      "particles": 14.0,
+      "vertices": 84.0
+    },
+    {
+      "expected": "the same once more: instances pile up while earlier ones die out?",
+      "label": "D13_replay_0_4s_after_second_stop",
+      "particlefx": 3.0,
+      "particles": 9.0,
+      "vertices": 54.0
+    },
+    {
+      "expected": "everything stopped, life over: nothing left",
+      "label": "D14_all_stopped_life_over",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    }
+  ],
+  "errors": [],
+  "host": {
+    "engine_version": "1.14.1",
+    "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "graphics_backend": "vulkan"
+  }
+}

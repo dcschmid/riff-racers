@@ -1,0 +1,92 @@
+{
+  "backend": "vulkan",
+  "callbacks": [],
+  "constants": [
+    "sleeping=0 prespawn=1 spawning=2 postspawn=3"
+  ],
+  "dumps": [
+    {
+      "expected": "empty scene",
+      "label": "E0_empty",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "A: one playing emitter",
+      "label": "E1_A_playing",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "A: go.delete while playing: particles gone at once?",
+      "label": "E2_A_0_2s_after_delete",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "A: fading out (life 2 s) or still emitting?",
+      "label": "E3_A_1_2s_after_delete",
+      "particlefx": 1.0,
+      "particles": 16.0,
+      "vertices": 96.0
+    },
+    {
+      "expected": "A: after the particle life",
+      "label": "E4_A_3_2s_after_delete",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "A: long after",
+      "label": "E5_A_6_2s_after_delete",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "B: one playing emitter",
+      "label": "E6_B_playing",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "B: stop then go.delete",
+      "label": "E7_B_0_2s_after_stop_delete",
+      "particlefx": 1.0,
+      "particles": 17.0,
+      "vertices": 102.0
+    },
+    {
+      "expected": "B: after the particle life",
+      "label": "E8_B_3_0s_after",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "C: one playing emitter",
+      "label": "E9_C_playing",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "C: stop{clear=true} then go.delete",
+      "label": "E10_C_0_3s_after_clear_delete",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    }
+  ],
+  "errors": [],
+  "host": {
+    "engine_version": "1.14.1",
+    "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "graphics_backend": "vulkan"
+  }
+}
