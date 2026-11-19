@@ -68,6 +68,20 @@ class VfxSparks(unittest.TestCase):
         self.assertEqual(sorted(set(uses) - set(emits)), [], 'the contact data is used nowhere else')
         self.assertIn('message.position or kart', source, 'a missing position can never break the response')
 
+    def test_the_spark_load_for_the_cost_measurement_is_development_only(self):
+        """racing.spark_load (game/main/devcap.lua) keeps the pool full for tools/vfx_spark_cost.py: it exists only behind a development switch, is nil in normal play, and only calls effects.burst."""
+        devcap = (ROOT / 'game/main/devcap.lua').read_text()
+        self.assertIn('cfg("spark_load","")', devcap)
+        self.assertIn('if mode~="sparks" and mode~="chips" then return nil end', devcap)
+        body = devcap[devcap.index('function M.spark_load('):devcap.index('local function sample(')]
+        self.assertEqual(re.findall(r'feedback\.effects"\)\.(\w+)\(', body), ['burst'], 'the load only draws bursts, it reads and writes no race state')
+        self.assertNotRegex(body, r'\b(step|bind|advance|spawn)\(')
+        for forbidden in ('session.race.', 'karts[1].x=', 'events.emit', 'session.karts[1].v'):
+            self.assertNotIn(forbidden + '=', body.replace(' ', ''), forbidden)
+        boot = (ROOT / 'game/main/bootstrap.script').read_text()
+        self.assertIn('self.spark_load=require("game.main.devcap").spark_load_new()', boot)
+        self.assertIn('if self.spark_load then', boot)
+
     def test_the_barrier_rule_is_the_builders(self):
         """wall_hit stands the wall at width/2 + shoulder, minus half its 0.5 m: the builder's numbers."""
         geometry = (ROOT / 'tools/asset_import/track_geometry.py').read_text()

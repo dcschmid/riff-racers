@@ -218,10 +218,12 @@ do
     check(stone.debris and stone.color[1]==cfg.walls.styles.stone.color[1],"stone: chips of stone, not sparks")
     for _,case in ipairs({{70,"rail"},{35,"heavy"},{10,"metal"}}) do
         local r=wall_case("cathedral_of_ash",case[1],case[2])
-        check(not r.debris and r.color[1]>=r.color[3],"cathedral "..case[2]..": warm sparks")
+        check(not r.debris and r.color[1]>=r.color[3] and r.cool==cfg.look.cooling.warm,"cathedral "..case[2]..": warm sparks that cool to dark orange")
     end
     local ice=wall_case("frostfire_run",60,"ice")
     check(ice.debris and ice.color[3]>=ice.color[1],"Frostfire Run: pale chips of ice")
+    check(ice.cool==nil and ice.accent and ice.accent_share==cfg.walls.styles.ice.accent_share,"chips do not cool; they carry the style's accent")
+    check(stone.cool==nil and stone.accent[1]==cfg.walls.styles.stone.accent[1],"the stone's accent is a darker stone")
     check(ice.count<=math.floor(cfg.kinds.collision_wall.max_count*cfg.debris.share+.5),"chips are fewer than sparks")
     check(ice.speed<cfg.speed_base+cfg.speed_gain*ice.intensity,"and slower")
     check(not wall_case("iron_chorus",50,"metal").debris,"a metal barrier throws sparks")
@@ -269,12 +271,62 @@ do
     local o4=recorder(s4)
     events.emit(s4.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=12.4,py=.3,pz=100.2,nx=-1,nz=0})
     check(#o4==1 and o4[1].metal and o4[1].color[3]>=o4[1].color[1],"on a metal route a wall hit throws white-blue sparks")
+    check(o4[1].cool==cfg.look.cooling.metal,"white-blue sparks cool to a blue ember")
     -- ... but a stone or an ice wall throws chips of its own colour even on a metal route
     local s5=session_on("frostfire_run",{{node=60,lateral=0,speed=22}})
     s5.tyres[1]={material="metal"}
     local o5=recorder(s5)
     events.emit(s5.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=12.4,py=.3,pz=100.2,nx=-1,nz=0})
     check(#o5==1 and o5[1].debris and not o5[1].metal,"ice chips stay ice chips")
+end
+
+-- 4b. A wall that is not the roadside barrier (a pit wall, a route wall, a ramp cheek): the real contact point is used wherever it lies, only an event WITHOUT contact data falls back to the kart's own position.
+do
+    local session=session_on("iron_chorus",{{node=60,lateral=0,speed=22}})
+    local out,state=recorder(session)
+    local k=session.karts[1]
+    -- the kart is in the middle of the road, the contact is 2.4 m to its right (x+): no roadside wall within 2.2 m of the kart, so the geometry knows nothing of it
+    events.emit(session.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9,px=k.x+2.4,py=.3,pz=k.z+.4,nx=-1,nz=0})
+    check(#out==1 and out[1].x>k.x+.5 and out[1].x<k.x+tuning.radius+.2,"a pit or route wall: the burst starts on the contact side of the kart (x "..(out[1] and out[1].x-k.x or "none")..")")
+    close(out[1].z,k.z+.4,1e-9,"at the contact's own place along the wall")
+    local session2=session_on("iron_chorus",{{node=60,lateral=0,speed=22}})
+    local out2=recorder(session2)
+    local k2=session2.karts[1]
+    events.emit(session2.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=9,severity=9})
+    check(#out2==1 and out2[1].x==k2.x and out2[1].z==k2.z,"the same event without contact data: the kart's own position, as ever")
+end
+
+-- 4c. More than two karts: a pile-up of four through the real resolver. Every pair makes its own burst (a pair is one episode), the pool stays at its 18 objects and never holds more than 18 live sparks.
+do
+    local session=session_on("iron_chorus",{{node=40,lateral=0,speed=0},{node=40,lateral=0,speed=0},{node=40,lateral=0,speed=0},{node=40,lateral=0,speed=0}})
+    local pool=effects.new(18)
+    local created=calls.create
+    local out={}
+    hits.bind(session,function(r) out[#out+1]=r;effects.burst(pool,r) end)
+    local ks=session.karts
+    local x0,z0=ks[1].x,ks[1].z
+    local r=tuning.radius
+    ks[2].x,ks[2].z=x0+r*1.6,z0
+    ks[3].x,ks[3].z=x0-r*1.6,z0
+    ks[4].x,ks[4].z=x0,z0-r*1.6
+    local peak=0
+    for tick=1,90 do
+        at(session,10+tick/60)
+        ks[1].vx,ks[1].vz=0,0
+        ks[2].vx,ks[2].vz=-8,0
+        ks[3].vx,ks[3].vz=8,0
+        ks[4].vx,ks[4].vz=0,14
+        contacts.step(session)
+        effects.advance(pool,1/60)
+        local live=0;for _,p in ipairs(pool.pool) do if p.time>0 then live=live+1 end end
+        if live>peak then peak=live end
+    end
+    local pairs_hit={}
+    for _,req in ipairs(out) do pairs_hit[#pairs_hit+1]=req.kind end
+    check(#out==3,"three karts against the one in the middle: one burst for each of the three pairs in contact ("..#out..")")
+    check(#out<=9,"and never a burst per tick: "..#out.." bursts in 1.5 s for four karts")
+    check(peak<=18 and peak>=6,"the pool holds the pile-up ("..peak.." live at the most)")
+    check(calls.create==created,"no new object for it")
 end
 
 -- 5. A hard landing: from a hard impact, sideways from the rear wheels; a metal route lowers the bar and whitens the sparks; a tiny hop throws nothing.
@@ -392,7 +444,51 @@ do
     effects.burst(sd,request({debris=true,speed=3,count=6,color={.86,.93,1}}))
     local chip=nil;for _,q in ipairs(sd.pool) do if q.time>0 then chip=q;break end end
     check(chip and chip.g==cfg.debris.gravity and chip.life>=cfg.debris.life[1]*.7 and chip.life<=cfg.debris.life[2]+1e-9 and chip.size>=cfg.debris.size[1] and chip.size<=cfg.debris.size[2],"a chip: its own gravity, life and size")
-    check(calls.tint[chip.id].x==.86 and calls.tint[chip.id].z==1,"in the wall's own colour")
+    local shade=cfg.debris.shade
+    check(calls.tint[chip.id].x>=.86*shade[1]-1e-9 and calls.tint[chip.id].x<=math.min(1,.86*shade[2])+1e-9 and calls.tint[chip.id].z>=shade[1]-1e-9,"in the wall's own colour, every piece in its own tone ("..calls.tint[chip.id].x..")")
+    -- the look (vfx.json sparks.look): a chip is squat and tumbles; a spark stretches along its flight and cools
+    local look=cfg.look
+    check(chip.kind=="chip" and chip.width==cfg.debris.width and chip.length==cfg.debris.length and chip.spin~=0 and math.abs(chip.spin)>=cfg.debris.tumble[1] and math.abs(chip.spin)<=cfg.debris.tumble[2],"a chip: squat, with a turn rate in the data's range")
+    effects.advance(sd,1/60)
+    local r1=calls.rot[chip.id].ax
+    effects.advance(sd,1/60)
+    local r2=calls.rot[chip.id].ax
+    close(math.abs(r2-r1),math.abs(chip.spin)/60,1e-9,"a chip tumbles at its turn rate")
+    local sc=calls.scale[chip.id]
+    check(sc.y<sc.x and sc.x/sc.y>1.5,"and is a wider piece than a long one (squat), unlike a streak")
+    -- chips take the style's accent colour in the share the data names
+    local ac=effects.new(18)
+    effects.burst(ac,request({debris=true,speed=3,count=12,color={.7,.6,.5},accent={.4,.3,.2},accent_share=1}))
+    for _,q in ipairs(ac.pool) do if q.time>0 then check(calls.tint[q.id].x<=.4*shade[2]+1e-9,"accent_share 1: every chip is the accent") end end
+    local no=effects.new(18)
+    effects.burst(no,request({debris=true,speed=3,count=12,color={.7,.6,.5},accent={.4,.3,.2},accent_share=0}))
+    for _,q in ipairs(no.pool) do if q.time>0 then check(calls.tint[q.id].x>=.7*shade[1]-1e-9,"accent_share 0: none is") end end
+    -- a spark: white-hot at the start, its colour a little later, an ember at the end; it stretches with its speed and is thinner than long
+    local sp=effects.new(18)
+    effects.burst(sp,request({count=1,color={1,.78,.35},cool=look.cooling.warm,speed=12}))
+    local s=sp.pool[1]
+    local start=calls.tint[s.id]
+    check(start.y>.78+.1 and start.z>.35+.2,"a new spark is white-hot (its core is the colour mixed toward white: "..start.y..")")
+    local sums={}
+    local dtick=s.life/20
+    for i=1,20 do
+        effects.advance(sp,dtick)
+        if s.time>0 then sums[#sums+1]={t=1-s.time/s.life,y=calls.tint[s.id].y,z=calls.tint[s.id].z,scale=calls.scale[s.id]} end
+    end
+    check(#sums>=15,"it lives for most of its life ("..#sums..")")
+    local mid
+    for _,m in ipairs(sums) do if m.t>=look.hot_until then mid=mid or m end end
+    close(mid.y,.78,.12,"at the end of the hot phase it has its own colour (green channel)")
+    local last=sums[#sums]
+    check(last.y<.78*look.cooling.warm[2]+.12 and last.z<.35,"and at the end it is an ember (dark orange)")
+    for i=2,#sums do if sums[i].t>look.hot_until then check(sums[i].y<=sums[i-1].y+1e-9,"after the core it only cools") end end
+    check(mid.scale.y>mid.scale.x*1.5,"a spark is a streak: much longer than wide")
+    local slow=effects.new(18);effects.burst(slow,request({count=1,speed=3}))
+    local fast=effects.new(18);effects.burst(fast,request({count=1,speed=14}))
+    effects.advance(slow,1/60);effects.advance(fast,1/60)
+    check(calls.scale[fast.pool[1].id].y>calls.scale[slow.pool[1].id].y,"a faster spark is a longer streak")
+    check(calls.scale[fast.pool[1].id].y<=fast.pool[1].size*look.stretch.max+1e-9,"but never longer than the data's maximum")
+    -- the request knows what its sparks cool to: warm ones to a dark orange, white-blue ones (a metal route) to a blue, chips do not cool
     -- a drift or boost spark never takes the place of a live contact spark; a full pool of contact sparks just skips the drift spark
     local s4=effects.new(18)
     effects.burst(s4,request({count=12}))
@@ -513,6 +609,27 @@ do
         hits.derive(st5,s5,DT)
     end
     check(#o5==0,"driving close along the wall, a body width away: nothing")
+    -- a kart on a shortcut route far beside the road (found in the engine: a catwalk 31 m from the road threw wall scrapes all along it): beyond the wall, no contact
+    local s5b=scene_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o5b,st5b=recorder(s5b)
+    local k5b=s5b.karts[1]
+    for i=1,60 do
+        k5b.x,k5b.z=p4.x+ux*(half+22),p4.z+uz*(half+22)+i*.3
+        k5b.vx,k5b.vz=tx*25,tz*25
+        hits.derive(st5b,s5b,DT)
+    end
+    check(#o5b==0,"a kart 22 m beyond the wall (a shortcut route): no wall contact")
+    -- a kart that merely CROSSES the wall band at speed (a route entrance): moving through it, not along it
+    local s5c=scene_on("razorline_riot",{{node=60,lateral=0,speed=22}})
+    local o5c,st5c=recorder(s5c)
+    local k5c=s5c.karts[1]
+    for i=1,40 do
+        local lat=half-4+i*.25                                           -- 15 m/s sideways at 60 Hz: through the band in a few frames
+        k5c.x,k5c.z=p4.x+ux*lat,p4.z+uz*lat+i*.3
+        k5c.vx,k5c.vz=ux*15+tx*22,uz*15+tz*22
+        hits.derive(st5c,s5c,DT)
+    end
+    check(#o5c==0,"a kart that crosses the band without losing its speed toward the wall is no scrape")
     -- two karts: they overlap and close at 9 m/s: one burst; they touch but do not close: nothing
     local s6=scene_on("razorline_riot",{{node=60,lateral=0,speed=22},{node=60,lateral=1.2,speed=22}})
     local o6,st6=recorder(s6)
