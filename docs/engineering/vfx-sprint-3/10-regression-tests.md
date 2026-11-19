@@ -1,6 +1,6 @@
 # Sprint 3 — Regressionstests der VFX-Arbeit
 
-Stand: 2026-11-19 (bis AP-05). Diese Datei wächst mit den Paketen; AP-23 fasst sie zur vollständigen VFX-Regression zusammen. Hier steht, **was gegen welchen Fehler absichert**, wie es läuft und was es gemessen hat. Messwerte stehen in den Paketdokumenten.
+Stand: 2026-11-19 (bis AP-06). Diese Datei wächst mit den Paketen; AP-23 fasst sie zur vollständigen VFX-Regression zusammen. Hier steht, **was gegen welchen Fehler absichert**, wie es läuft und was es gemessen hat. Messwerte stehen in den Paketdokumenten.
 
 ## Automatisch in `./tools/validate`
 
@@ -9,6 +9,8 @@ Stand: 2026-11-19 (bis AP-05). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | Emitter-Budget | `tests/fx_budget.lua` | Welt-Effekte überschreiten 52 von 64 Emittern nie; nächste Quellen zuerst; sterbende Effekte zählen; keine Glut an ruhenden Gefahren | `tests/test_presentation.py` |
 | **Effekt-Lebenszyklus (AP-05)** | `tests/fx_lifecycle.lua` | 20 Neustarts erzeugen nichts und lassen nichts stehen; ein Fokus-Sprung (> 60 m) leert den alten Ort und füllt den neuen innerhalb einer Auswertung, Fahrt leert nichts; **nie `play` über einer sterbenden Instanz**; drei Runden auf den echten Lebensdaten aller fünf Strecken (≤ 52 Emitter); Startrauch wird bei jedem Stopp geleert. Die Defold-API ist mit der in 1.14.1 **gemessenen** Semantik nachgebildet (`02-defold-particle-optimizations.md` B1). **Scheitert auf dem Stand vor AP-05** | `tests/test_fx_lifecycle.py` |
 | **Quelltext-Wächter (AP-05)** | `tests/test_fx_lifecycle.py` | kein `particlefx.play` in den drei Zeilen nach einem `factory.create` in Dateien mit ParticleFX (Geister-Emitter, B1 F3/F4); der Wächter sieht die sechs echten Stellen in `fx.lua`, `life.lua`, `start_fx.lua` | `tools/validation/run_unittests.py` |
+| **Ereignis-Anbindung (AP-06)** | `tests/vfx_events.lua` | 19 Effektprofile gültig und auf echte Zustandsfelder gestützt; der Helfer `gate.lua` gegen den **echten** `contact.step` (Dauerberührung → eine Wirkung je Episode, Fass-Berührung, `land`/`jump_landing` als zwei Arten, Raster gleich `landing_class`/`impact_class` des Audios); Vorrang und Budget (5/8/10 von 10); Qualität, reduzierte Darstellung, Oberfläche, Streckenfaktor; fehlende Daten werden abgewiesen; **ein Zuhörersatz je Bus** (scheitert auf dem Stand vor AP-06: „land: 2 listeners on the live bus“); **Entkopplung**: 12 Karts, Seed 731, 14 s Rennen mit und ohne lauschenden Helfer bit-gleich, Nutzlast unverändert | `tests/test_vfx_events.py` |
+| **Ereignisquellen-Wächter (AP-06)** | `tests/test_vfx_events.py` | jedes Bus-Profil nennt ein Ereignis, das irgendwo gesendet wird (keine erfundene Quelle); `overtake`, `drift_end`, `final_lap`, `finish`, `race_start`, `lap` bleiben als fehlend markiert, bis Code sie sendet; die zwei Doppelquellen (`jump`, `significant_collision`) sind festgehalten; Effektmodule (`game/core/feedback`, `environment/fx.lua`, `game/render`) senden nie auf dem Rennbus und schreiben nie in `session.race`/Karts | `tools/validation/run_unittests.py` |
 | GPU-Wetter und Gischt | `tests/weather_fx.lua`, `tests/weather_gpu.lua` | Wetter-Konstanten, Emitter-Annahmen des Wetters | Lua-Suite |
 | Welt-Leben | `tests/world_life.lua` | Bewegungsarten, Inhalt der Lebensdaten | Lua-Suite |
 | Capacity-Gate | `tests/test_riff_capacity.py`, `./tools/defold build` | neue `factory.create` ohne Modell, Überlauf von `game.project`-Grenzen | Python-Tests, Build |
@@ -21,6 +23,7 @@ Stand: 2026-11-19 (bis AP-05). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | `tools/vfx_lifecycle_probe.py` (AP-05) | Verhalten von `play`, `stop`, `stop{clear}`, `go.delete`, `create`-Muster, Rückrufe in der gepinnten Engine (`--mode all/delete/create`) | ≈ 1 Min je Modus | wie oben |
 | `tools/vfx_lifecycle_run.py` + `vfx_lifecycle_report.py` (AP-05) | echte Spielfolge Start → Drift → Pause → Neustart → Streckenwechsel auf allen fünf Strecken mit Engine-Zählern | ≈ 9 Min | **entsperrtes Display**, `racing.profile_census` |
 | `tools/vfx_lifecycle_sim.lua` (AP-05) | drei Runden und Fokus-Sprung auf den echten Daten, alt gegen neu (`git stash` von `fx.lua`) | ≈ 1 Min | — |
+| `tools/vfx_event_census.lua` (AP-06) | was der Bus wirklich sendet: Ereignisse je Minute, Dichte je Fahrer, Berührungen je Episode, Landungen, und was der Helfer daraus macht (roh → angenommen, Abweisungsgründe), zwölf KI-Karts, `[SEKUNDEN] [STRECKEN] [STUFE] [SEED]` | ≈ 1 Min je Strecke und 200 s | `python3 tools/validation/run_lua.py tools/vfx_event_census.lua` |
 | `tools/vfx_baseline.py` (AP-03) | Bilder, Profilzähler, Ladezeit, Frame-Zeiten | Stunden | Ruhe, entsperrtes Display |
 
 ## Ergebnisse
@@ -34,6 +37,11 @@ Stand: 2026-11-19 (bis AP-05). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | AP-05 | `./tools/defold build`, `./tools/defold smoke` | **PASS** (`RUNTIME PASS`, drei gültige Runden, fünf Fahrer) |
 | AP-05 | `./tools/validate` | **PASS** (348 s, 124 Lua-Module, 412 Python-Tests) |
 | AP-05 | Engine-Folge Start → Drift → Pause → 3× Neustart → Wechsel, 5 Strecken, alt und neu | **PASS**: 0 Fehler, Zähler konstant, Mediane der Effekte am Gitter gleich (`02-defold-particle-optimizations.md` B4) |
+| AP-06 | `tests/vfx_events.lua` auf dem alten `effects.lua` (ohne Zuhörer-Wächter) | **FAIL** (erwartet: „land: 2 listeners on the live bus“) |
+| AP-06 | `tests/vfx_events.lua`, `tests/test_vfx_events.py` mit der Korrektur | **PASS** (5 Python-Tests, Lua-Suite ≈ 15 s) |
+| AP-06 | Ereignis-Zählung `tools/vfx_event_census.lua`, 5 Strecken × 200 s, 12 KI-Karts | **PASS**: 190 Berührungsmeldungen → 35 Wirkungen (+ 2 zu schwach = 37 unabhängig gezählte Berührungen) |
+| AP-06 | `./tools/defold build`, `./tools/defold smoke` | **PASS** (`RUNTIME PASS`, drei gültige Runden, fünf Fahrer) |
+| AP-06 | `./tools/validate` | **PASS** (347 s, 482 Lua-Dateien, 124 Lua-Module, 417 Python-Tests) |
 
 ## Nicht abgedeckt (offen)
 
@@ -41,3 +49,5 @@ Stand: 2026-11-19 (bis AP-05). Diese Datei wächst mit den Paketen; AP-23 fasst 
 * Rennende, Podium, Rückkehr ins Menü nach dem Zieleinlauf in der Engine: `NOT TESTED`.
 * Spitzen der Effekte über volle Runden in der Engine: `NOT MEASURED`.
 * Bildvergleich in der echten HDR-Pipeline (Bloom, Nebel): `NOT TESTED` (AP-04, B).
+* Ereignisse der Riff-Rewind-Wiedergabe: der Bus ist dort leer (`playback.lua:15`), ereignisgetriebene Effekte erscheinen nicht; `NOT TESTED` in der Engine, nur aus dem Quelltext belegt (`06-vfx-architecture.md` §1).
+* Überholen, Start, letzte Runde, Ziel, Gripverlust als **Ereignisse**: nicht vorhanden (`BLOCKED`/Zustand); Tests halten das fest, bis ein Paket sie liefert.
