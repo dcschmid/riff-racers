@@ -8,12 +8,13 @@
 -- Karts that are far away or behind the camera get a thinner smoke or none. It works on a dry road with the weather system on or off.
 -- Visual only: it reads the karts and their tyre state and changes nothing in the simulation.
 local quality=require "game.render.quality"
+local material=require "game.core.track.material"
 local M={KARTS=12}
 local FADE_NEAR,FADE_FAR=34,78           -- metres from the followed kart: full density, none
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(low,high,x) local t=clamp((x-low)/(high-low),0,1) return t*t*(3-2*t) end
 function M.new()
-    local state={cfg=vmath.vector4(1,1,0,0),cam=vmath.vector4(0,0,0,0),time=0,active=false,a={},b={},skid={},wheels={},front={},rear={},slide={},hist={},tail={},hist_live={},dust={},gy={}}
+    local state={cfg=vmath.vector4(1,1,0,0),cam=vmath.vector4(0,0,0,0),time=0,active=false,a={},b={},skid={},wheels={},front={},rear={},slide={},hist={},tail={},hist_live={},dust={},gy={},dust_tint=vmath.vector4(.74,.63,.48,.85),tint_track=nil}
     for i=1,M.KARTS*4 do state.hist[i]=vmath.vector4(0,0,0,0) end         -- per kart: front samples 0-3, front 4-7, rear 0-3, rear 4-7
     for i=1,M.KARTS*2 do state.dust[i]=vmath.vector4(0,0,0,0);state.gy[i]=vmath.vector4(0,0,0,0) end      -- per kart: the dust (AP-08) and the ground height of the same eight moments, samples 0-3 and 4-7
     for i=1,M.KARTS do
@@ -41,6 +42,11 @@ function M.sample(state,session,dt)
     elseif not paused then state.time=(state.time+dt)%20000 end
     state.active=false
     if not (session and session.tyres) then return end
+    if session.track and state.tint_track~=session.track then       -- the dust of this track: the colour of its floor (game/core/track/material.lua dust_color)
+        local c=material.dust_color(session.track)
+        state.dust_tint.x,state.dust_tint.y,state.dust_tint.z=c[1],c[2],c[3]
+        state.tint_track=session.track
+    end
     state.cfg.x=clamp(math.max(.45,quality.current().particles or 1),.45,1.25)
     for i,k in ipairs(session.karts) do
         if i>M.KARTS then break end
@@ -93,7 +99,7 @@ function M.apply(state,buffer,cam,focus,session)
         end
     end
     state.cam.x,state.cam.y,state.cam.z,state.cam.w=cam.x,cam.y,cam.z,state.time
-    buffer.wx_cam=state.cam;buffer.wx_cfg=state.cfg;buffer.wx_kart_a=state.a;buffer.wx_kart_b=state.b;buffer.wx_skid=state.skid;buffer.wx_wheels=state.wheels;buffer.wx_hist=state.hist;buffer.wx_dust=state.dust;buffer.wx_gy=state.gy
+    buffer.wx_cam=state.cam;buffer.wx_cfg=state.cfg;buffer.wx_kart_a=state.a;buffer.wx_kart_b=state.b;buffer.wx_skid=state.skid;buffer.wx_wheels=state.wheels;buffer.wx_hist=state.hist;buffer.wx_dust=state.dust;buffer.wx_gy=state.gy;buffer.wx_dust_tint=state.dust_tint
     return drawn
 end
 return M

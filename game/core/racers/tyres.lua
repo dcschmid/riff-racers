@@ -22,8 +22,8 @@ M.HAND_HOLD=.15                     -- s: a drift that flickers off and on again
 -- puff's value up at its age.
 M.TRAIL_N,M.TRAIL_STEP=trail.N,trail.STEP
 M.JUMP=7                            -- m: a kart that moves further than this in one step (respawn, replay cut) has not smoked on the way: the trail is cleared
--- Dust (AP-08): the only ground the game tells apart is road and offroad (track/query.lua `surface`), so a kart on the grass, the gravel or whatever lies beside the road throws a GENERIC dust:
--- from the same wheels and the same GPU field as the smoke, tan instead of grey. Nothing on a wet or snowy road (the game has no mud, and a snow bank is not dust), nothing in the air.
+-- Dust (AP-08): a kart on the GROUND (the arena floor beside the road: game/core/track/material.lua; not on the kerb, not on a shoulder deck) throws dust from the same wheels and the same GPU field
+-- as the smoke, in the colour of that track's floor. Nothing on a wet or snowy ground (the game has no mud, and a snow bank is not dust), nothing in the air.
 M.DUST_FROM,M.DUST_FULL=4,16        -- m/s: no dust below the first, the full amount from the second
 M.DUST_SLIDE=.35                    -- a kart that slides sideways on loose ground throws up to this much more
 M.DUST_PEAK=.8                      -- the densest dust (the tyre smoke goes to .85)
@@ -96,7 +96,8 @@ local function keep_trail(t,k,dt,speed)
     if t.td.peak>peak then peak=t.td.peak end
     t.trail_peak=peak
 end
-function M.step(t,k,dt,dry)
+-- `material` (optional, game/core/track/material.lua) is what lies under the kart; dust needs the ground. Without it any off-road kart counts as on the ground (the generic default of AP-08).
+function M.step(t,k,dt,dry,material)
     local speed=k.speed or 0
     local forward=speed
     if k.vx and k.vz and k.yaw then forward=k.vx*math.sin(k.yaw)+k.vz*math.cos(k.yaw) end
@@ -135,7 +136,8 @@ function M.step(t,k,dt,dry)
     t.drift_smoke=t.drift_smoke+(drift-t.drift_smoke)*(1-math.exp(-rate*dt))
     t.smoke_rear=math.max(t.brake_rear,t.drift_smoke)
     -- dust: a kart rolling on the ground beside the road, on dry ground (a wet or snowy road locks no wheel and makes no smoke, and here no dust either)
-    local loose=k.grounded and rolling and k.surface=="offroad" and (dry or 1)>=.5 and speed>M.DUST_FROM
+    local ground=material==nil and k.surface=="offroad" or material=="ground"
+    local loose=k.grounded and rolling and ground and (dry or 1)>=.5 and speed>M.DUST_FROM
     local dust=0
     if loose then dust=M.DUST_PEAK*clamp((speed-M.DUST_FROM)/(M.DUST_FULL-M.DUST_FROM),0,1)*(1+M.DUST_SLIDE*clamp(slip(k,speed)/M.DRIFT_SLIP_FULL,0,1))/(1+M.DUST_SLIDE) end
     t.dust=t.dust+(dust-t.dust)*(1-math.exp(-(dust>t.dust and M.DUST_ON or M.DUST_OFF)*dt))

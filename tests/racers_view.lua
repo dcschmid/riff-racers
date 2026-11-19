@@ -444,6 +444,33 @@ local ok,err=pcall(function()
     assert(#calls.play==seek_count,"seeking a clip never restarts it per frame")
     session.karts[1].rewind_clip="removed_animation";view.step(state,session,1/60)
     assert(calls.play[#calls.play].clip=="drive_idle","missing replay animation has a safe idle fallback")
+    -- The material under the kart (game/core/track/material.lua) reaches the tyre state: dust on the ground beside the road, none on the kerb, none on a shoulder deck.
+    do
+        math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
+        local catalog=require "game.content.catalog"
+        local query=require "game.core.track.query"
+        local track=require(catalog.track("iron_chorus").runtime_module);query.prepare(track)
+        local flat,high
+        for n=6,#track.points do
+            local p,q=track.points[n],track.points[n%#track.points+1]
+            if not flat and (p.y or 0)==0 and (q.y or 0)==0 then flat=n end
+            if not high and ((p.y or 0)~=0 or (q.y or 0)~=0) then high=n end
+        end
+        assert(flat and high,"the track has flat and elevated segments")
+        local function run(node,out)
+            local v=view.new({1,1,1,1},{definitions.data.entries[1]},1)
+            local k={speed=20,vx=0,vz=20,yaw=0,grounded=true,surface="offroad",brake=0,visual_steer=0,roll=0,boost_time=0,x=0,y=0,z=0,track_node=node,track_lateral=(track.points[node].width or track.width)/2+out}
+            local s={race={paused=false,drivers={{finished=false,position=1}}},karts={k},bus=events.new(),track=track,world={audio={metal_routes={}}}}
+            for _=1,90 do k.z=k.z+20/60;view.step(v,s,1/60) end
+            return s.tyres[1]
+        end
+        local g=run(flat,2.5)
+        assert(g.material=="ground" and g.dust>.3,"the ground beside a flat run throws dust: "..tostring(g.material).." "..g.dust)
+        local kerb=run(flat,.3)
+        assert(kerb.material=="kerb" and kerb.dust==0,"the kerb is hard: no dust ("..tostring(kerb.material)..")")
+        local deck=run(high,2.5)
+        assert(deck.material=="deck" and deck.dust==0,"the shoulder deck of an elevated run is hard: no dust ("..tostring(deck.material)..")")
+    end
     for id,original in pairs(borrowed) do local view=definitions.driver(id);for k in pairs(view) do view[k]=nil end;for k,v in pairs(original) do view[k]=v end end
     for id in pairs(fixture_assets) do definitions.data.driver_assets[id]=nil end
     for id in pairs(fixture_karts) do definitions.data.karts[id]=nil end
@@ -451,4 +478,5 @@ end)
 for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil
 assert(ok,err)
+
 print("RACERS VIEW PASS: hero wheel, scaled kart, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart")

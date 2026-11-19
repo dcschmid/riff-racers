@@ -331,3 +331,14 @@ assert(tn.trail_ground[4]==0,"a reset forgets the ground")
 tyres.step(tn,kn,DT,1)
 assert(math.abs(tn.trail_ground[8]-2.82)<1e-9,"and fills it again from the first value")
 print("RACERS TYRES DUST PASS: dust beside the road, ramps, no dust standing, flying, reversing, on road or wet, slide, respawn, restart, ground height of the trail")
+
+-- the material decides where dust is thrown: only on the ground; any other material (kerb, deck, asphalt ...) is hard, whatever the handling's surface says; without a material the generic default holds
+for material,expected in pairs({ground=true,kerb=false,deck=false,asphalt=false,pit=false,metal=false}) do
+    local tm,km=tyres.new(),ground_kart()
+    for _=1,120 do km.z=km.z+km.vz*DT;tyres.step(tm,km,DT,1,material) end
+    assert((tm.dust>.3)==expected,material..": dust "..tm.dust.." (expected "..tostring(expected)..")")
+end
+local tg2,kg2=tyres.new(),ground_kart({surface="road"})
+for _=1,120 do kg2.z=kg2.z+kg2.vz*DT;tyres.step(tg2,kg2,DT,1,"ground") end
+assert(tg2.dust>.3,"a material of ground is trusted even when the handling's surface says road (the material is the finer source)")
+print("RACERS TYRES MATERIAL PASS: dust only on the ground material, none on kerb, deck, asphalt, pit, metal; the generic default without a material")
