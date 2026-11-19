@@ -193,7 +193,7 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 | AP-08 Oberflächenkontakte | `grip_loss`, `kart.surface`, Wetterzustand | |
 | AP-09 Kollisions- und Metallfunken | `collision_kart`, `collision_wall`, `wall_scrape` | **erster Verbraucher des Helfers**; Entprellung und Klassen sind schon da |
 | AP-10 Sprung/Flug/Landung | `jump_takeoff`, `landing`, `landing_bonus` | **Umgesetzt (`03-driving-effects.md`, Sprung)**: zweiter Verbraucher des Helfers (`game/core/feedback/jumps.lua`), Puff im Reifenqualm-Feld; `landing_bonus` hat bewusst keine eigene Wirkung; Flug = `grounded` falsch (nichts wird geworfen) |
-| AP-11 Zwölf-Fahrer-Prioritäten | `priority`, `global`, `max_active` | nur sichtbare Karts anfragen lassen |
+| AP-11 Zwölf-Fahrer-Prioritäten | `priority`, `global`, `max_active` | **Umgesetzt (Abschnitte 13 bis 21)**: Rang je Kart, Platzreserve im Gate, rangbewusster Funkenpool, Kapazität der Sprung-Cues aus dem gemessenen Bedarf |
 | AP-12 bis AP-16 | `tracks.<id>` | Streckenfaktoren messen und setzen |
 | AP-17/18 | `decoration` | erste echte Dekorationsprofile |
 | AP-19 | Budgets, `quality` | Startwerte messen |
@@ -210,3 +210,115 @@ python3 -m unittest tests.test_vfx_events
 ```
 
 **Rollback:** `git revert` der AP-06-Commits. Wirkung auf das Spiel hat nur die Korrektur in `game/core/feedback/effects.lua` (fünf Zeilen, ein Zuhörer-Satz je Bus); `gate.lua`, `vfx.json`, `vfx.lua`, Tests, Zähler und Doku haben im Spiel keinen Verbraucher.
+
+
+---
+
+# AP-11: Zwölf-Fahrer-Prioritäten und Kapazität
+
+Stand: 2026-11-19. Paket AP-11 (Phase F, Größe S). Alle Zahlen stammen aus Läufen dieses Pakets (`tools/vfx_field_census.py`, die Zähler des Spiels `CAPFX` und der Profiler der Engine, Tests) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
+
+## 13. Kurzfassung
+
+* **Es gab schon Prioritäten, nur keine, die nach dem Spieler fragten.** Umgebungs-Emitter spielen nächster-zuerst (52 von 64 Emittern, AP-05), die GPU-Felder blenden nach der Entfernung zum verfolgten Kart aus (34 bis 78 m, hinter der Kamera nichts), der Funkenpool hat 18 Einträge, das Cue-Gate staffelt Signal vor Rückmeldung vor Dekoration. **Was fehlte:** welches Kart die Platzgrenzen füllt, entschied die Reihenfolge der Ereignisse.
+* **Gemessen in dichten Rennen (12 KI-Karts, fünf Strecken × 100 s, plus ein Paket aus zwölf Karts vor einer Rampe):** höchstens 6 bis 11 der 12 Karts liegen im Bereich der GPU-Felder, höchstens 3 bis 5 davon rauchen; der Funkenpool war auf **drei von fünf Strecken voll (18 von 18)**; die Partikel-Effekte der Engine erreichten 8 bis 26 (Razorline Riot und Iron Chorus **am Budget**: 26 Effekte = 52 Emitter); Spielobjekte 1 821 bis 2 119 (**konstant**); Zeichenaufrufe 306 bis 350.
+* **Zwei echte Engpässe, beide nur bei dichtem Feld:** (1) im Funkenpool nahm auf Razorline Riot ein Funkenstoß eines anderen Karts dem **Spielerkart zwei seiner Funken** weg; (2) die Absprung- und Landungs-Cues hatten bei der Standardqualität (0,7) **vier** Plätze, der gemessene Bedarf ist **sechs** gleichzeitig (Razorline Riot): vier Cues gingen verloren, **alle von Karts innerhalb von 25 m um den Spieler**.
+* **Kleinster Mechanismus (keine neue Architektur, kein neuer Hörer, kein neues Objekt):** (a) jedes Kart bekommt einen **Rang** (3 = ein Menschen-Kart, 2 = innerhalb von 25 m um eines, 1 = sonst im Wirkbereich); (b) das Gate hält **den letzten Platz** einer Art für den Rang 3 frei und lässt Rang 2 höchstens 85 %, Rang 1 höchstens 65 % der Plätze (`vfx.json global.relevance`); (c) der Funkenpool lässt einen Stoß **nie** einem Funken eines wichtigeren Karts den Platz nehmen; (d) die Kapazität der beiden Sprung-Arten steigt von 6 auf 8 (bei Standardqualität 6 Plätze: der gemessene Bedarf).
+* **Nachgewiesener Nutzen (Engine, dasselbe Rennen vorher und nachher):** Razorline Riot: **0 statt 2** Funken des Spielers genommen, 22 statt 20 angenommene Sprung-Cues, **2 statt 4** verlorene Cues naher Karts; Thunderforge: **0 statt 2** verlorene Cues; die übrigen Strecken unverändert (kein Engpass). **Zwölf Fahrer bleiben aktiv**, keine Gegner-KI, kein Spielzustand berührt.
+* **Keine Runtime-Limits geändert:** `game.project` unberührt; die Engine-Grenzen (64 Emitter, 18 Funken, die GPU-Felder) bleiben, geändert sind nur Daten der eigenen Cue-Budgets in `vfx.json`.
+
+## 14. Was es schon gab (Bestand, Quelltext geprüft)
+
+| Ebene | Regel | Quelle |
+|---|---|---|
+| Umgebungs-Emitter (Glut, Rauch, Funken der Strecke) | nächster-zuerst innerhalb von 110 m (× Qualität) um das Spielerkart, höchstens 26 Effekte (52 von 64 Emittern), ein Effekt behält seinen Platz, bis er außer Reichweite ist, ausklingende zählen mit (7 s) | `game/core/environment/fx.lua` |
+| GPU-Felder (Reifenqualm und Staub, Gischt, Spuren) | je Kart feste Vierecke (zwölf Karts), Ausblendung 34 bis 78 m vom verfolgten Kart, hinter der Kamera (9 m hinter dem Kart) nichts, ein Feld ohne Quelle wird nicht gezeichnet | `game/render/tyre_smoke.lua`, `weather_spray.lua` |
+| Funkenpool | 18 Einträge; frei, dann Dekoration, dann Kontaktfunken mit der kürzesten Restzeit | `game/core/feedback/effects.lua` |
+| Cue-Gate (Funken, Puffs) | je Art `max_active` × Qualitätsanteil, Gesamtbudget 24 (Signal 100 %, Rückmeldung 80 %, Dekoration 50 %), Entprellung, reduzierte Darstellung | `game/core/feedback/gate.lua` |
+| Reichweite der Cues | nur Karts näher als 60 m (Funken) und 80 m (Puffs) an einem **Menschen-Kart** | `hits.lua`, `jumps.lua` |
+| Last | die automatische Qualität (`game/render/auto_quality.lua`) und die Qualitätsanteile `particles`, `sparks`, `smoke` (Standard 0,7 / 0,7 / 0,65) skalieren Dichte und Budgets | `game/render/quality*.lua` |
+
+## 15. Gemessen: Kapazität im dichten Feld
+
+Methode: **eine Engine je Strecke** (Vulkan, Radeon 890M, 1280×720), das KI-Feld fährt (`racing.autoplay`, Seed 731, Stufe `headliner`, trocken), 100 s Renndauer; die Zähler der Engine (`racing.profile_census`, jede Sekunde: `rmtp_ParticleFx`, `rmtp_ParticleVertexCount`, `rmtp_GOInstances`, `rmtp_DrawCalls`) und die des Spiels (`racing.cap_fx`, `CAPFX` alle 0,5 s: Karts im Feldbereich, Karts mit Qualm, Staub oder Puff, lebende Einträge des Funkenpools, Summen beider Gates). Dazu ein **Paket auf Anweisung**: alle zwölf Karts auf der Geraden vor der Razorline-Rampe (30 s), der dichteste Augenblick, den ein Rennen bringen kann. „Im Feldbereich“ = die Regel des GPU-Feldes (näher als 78 m am Menschen-Kart und höchstens 9 m hinter ihm).
+
+| Strecke | Karts im Feldbereich (max / p95) | davon mit Qualm, Staub oder Puff | Funkenpool lebend (max / p95) | davon Kontaktfunken | Partikel-Effekte der Engine (max) | Partikel-Eckpunkte (max) | Spielobjekte | Zeichenaufrufe (max) |
+|---|---|---|---|---|---|---|---|---|
+| Iron Chorus | 8 / 7 | 5 | 12 / 8 | 3 | 24 | 948 | 2 025 | 306 |
+| Razorline Riot | 8 / 6 | 4 | **18** / 8 | 18 | **26** | 2 220 | 2 092 | 330 |
+| Into the Cathedral | 8 / 8 | 4 | **18** / 8 | 14 | 15 | 408 | 2 107 | 309 |
+| Thunderforge | 6 / 5 | 5 | **18** / 10 | 14 | 8 | 4 116 | 1 821 | 331 |
+| Frostfire Run | 11 / 6 | 3 | 14 / 8 | 8 | 21 | 11 088 | 2 119 | 342 |
+| Zwölfer-Paket (Razorline) | **12** / 4 | **11** | 8 / 6 | 3 | 20 | 1 992 | 2 092 | 350 |
+
+**Lesen:** die Spielobjekte sind **statisch** (jeder Effekt ist beim Laden angelegt, der Verlauf ändert sie nicht: 1 821 bis 2 119 je Strecke, Abschnitt 19), die GPU-Felder kosten je Bild gleich viel, ob zwölf oder ein Kart raucht (feste Vierecke, nur Ausblendung). Wirklich **veränderlich** sind der Funkenpool (bis 18), die Partikel-Effekte der Umgebung (bis 26 am Budget), die Cue-Plätze und die Zahl der Karts mit sichtbarem Qualm (bis 11 im Paket, 3 bis 5 im Rennen). Eckpunkte von Frostfire Run: der Schnee (Rückfall-Niederschlag, vier Kopien).
+
+**Der Bedarf der Cues** (dieselben Läufe mit **aufgehobenen Grenzen**, `racing.cap_fx_unbounded`: wie viele Cues einer Art waren gleichzeitig am Leben): Landung (Puff) 6 Razorline Riot / 5 Thunderforge / 4 Frostfire Run / 3 Paket / 2 Cathedral / 1 Iron Chorus; Absprung 6 / 5 / 3 / 3 / 1 / 1; Landefunken höchstens 3; Kart-Kontakt höchstens 3 (Thunderforge); Wand 1. Die Standardqualität (0,7) gibt von sechs Plätzen **vier** (`⌊6 · 0,7 + 0,5⌋`): bei Landung und Absprung ist der Bedarf **größer als die Grenze**, bei allen anderen Arten nicht.
+
+## 16. Befunde und Mechanismus
+
+| Nr. | Befund (Engine, Vorher-Lauf) | Wirkung |
+|---|---|---|
+| P-1 | Razorline Riot: **zwei Funken des Spielerkarts** wurden von Stößen anderer Karts übernommen (Pool voll, der neue Stoß nimmt den mit der kürzesten Restzeit, gleich wessen) | der Spieler verliert Sicht auf **seinen** Kontakt zugunsten eines Gegner-Kontakts |
+| P-2 | Absprung- und Landungs-Cues: Grenze 4, Bedarf 6; auf Razorline Riot **vier** Cues verloren (alle Karts innerhalb von 25 m), auf Thunderforge zwei (weiter weg) | sichtbare Nachbarn ohne Puff, während ein Kart weiter weg ihn hat (wer zuerst kam) |
+| P-3 | die Nähe zählt nur zum **Menschen-Kart** (`session.humans`), nicht danach, ob der Kontakt dem Spieler **gehört** | kein Fehler, aber ohne Rang ist kein Vorrang möglich |
+
+**Mechanismus (`hits.relevance`, `gate.accept(..., relevance)`, `effects.claim(state, rank, stamp)`):**
+
+| Teil | Regel | Datei |
+|---|---|---|
+| Rang | 3 = das Kart **ist** ein Menschen-Kart (Co-op: beide), 2 = innerhalb `relevance.near_radius` (25 m) um eines, 1 = sonst innerhalb der Reichweite (60 / 80 m), nichts darüber; ein Kart-Kontakt hat den **höheren** Rang seiner beiden Karts | `hits.lua` |
+| Gate | ein Cue vom Rang 2 darf höchstens `near` (0,85), vom Rang 1 höchstens `far` (0,65) der Plätze einer Art füllen, **nie den letzten** (der gehört dem Rang 3); eine Art mit **einem** Platz bleibt „wer zuerst kommt“; das Gesamtbudget wird mit denselben Anteilen gekürzt; Grund der Ablehnung `reserved` (gezählt wie `kind_full`) | `gate.lua` |
+| Pool | ein Stoß nimmt **nie** einen Funken eines wichtigeren Karts und **nie** einen seines eigenen Stoßes; weit entfernte Stöße (Rang 1) nehmen auch nicht die stehenden Funken des Spielers; kein Platz: die Funken werden nicht gezeichnet (`denied`, gezählt) | `effects.lua` |
+| Kapazität | `jump_takeoff` und `landing`: `max_active` 6 → 8 (6 Plätze bei Qualität 0,7 = gemessener Bedarf) | `vfx.json` |
+| Entwicklerwerkzeuge | `CAPFX`-Zeile, `racing.cap_fx`, `racing.cap_fx_unbounded` (nur Entwicklung, schreibt nichts ins Rennen) | `game/main/devcap.lua`, `tools/vfx_field_census.py` |
+
+**Warum klein:** kein Manager, keine Warteschlange, kein neuer Zuhörer, kein neues Objekt; der Rang kostet **6 µs** für zwölf Karts je Aufruf (`tools/vfx_surface_bench.lua`, Lua 5.4: Obergrenze), das Gate mit Rang so viel wie ohne. Ohne Rang (nil) verhält sich das Gate **wie vor AP-11** (Tests aller früheren Pakete laufen unverändert).
+
+## 17. Vorher / nachher (Engine, dasselbe Rennen: Seed 731, 100 s je Strecke)
+
+| Strecke | Funken des Spielers genommen (Rang 3) | Cues verloren: Spieler / nah / fern | Sprung-Cues angenommen | Ablehnungen der Sprung-Cues | nicht gezeichnete Funken (ferne Stöße, Pool voll) |
+|---|---|---|---|---|---|
+| Iron Chorus | 0 → 0 | 0 / 0 / 0 → 0 / 0 / 0 | 4 → 4 | — → — | 0 → 0 |
+| Razorline Riot | **2 → 0** | 0 / 4 / 0 → 0 / **2** / 0 | **20 → 22** | `kind_full` 4 → `reserved` 2 | — → 0 |
+| Into the Cathedral | 0 → 0 | 0 / 0 / 0 → 0 / 0 / 0 | 15 → 15 | — → — | 0 → 0 |
+| Thunderforge | 0 → 0 | 0 / 0 / **2** → 0 / 0 / **0** | **22 → 24** | `kind_full` 2 → — | — → 6 |
+| Frostfire Run | 0 → 0 | 0 / 0 / 0 → 0 / 0 / 0 | 18 → 18 | — → — | 0 → 0 |
+| Zwölfer-Paket | 0 → 0 | 0 / 0 / 0 → 0 / 0 / 0 | 10 → 10 | — → — | 0 → 0 |
+
+**Lesen:** (1) der Spieler verliert **keine** Funken und **keine** Cues mehr an andere (P-1, P-2); (2) die **zwei** verbleibenden Verluste auf Razorline Riot sind Cues naher Karts, die der gehaltene letzte Platz kostet (`reserved`): der Preis des Vorrangs, kleiner als die vier vorher; (3) die sechs Funken auf Thunderforge sind **ferne** Stöße (Rang 1), die nicht gezeichnet wurden, weil der Pool von näheren Funken belegt war: so gewollt; (4) in einem Rennen **ohne** Engpass ändert sich nichts. Die Bildzeiten dieser Läufe (Profiler an) schwanken je Lauf stärker als jede Wirkung des Mechanismus (Frostfire Run 76 → 112 Bilder/s zwischen **gleichen** Läufen): **nicht vergleichbar**, der Beleg für die Kosten ist die CPU-Messung (Abschnitt 16) und die unveränderte Zahl der Objekte, Emitter und Zeichenaufrufe.
+
+## 18. Sichtbarkeitswechsel, Auslauf, Konsistenz der zwölf Karts
+
+Geprüft in `tests/vfx_priority.lua` gegen den echten Renderer-Code (`tyre_smoke.sample`/`apply`) und die Reifenzustände:
+
+* **Stetig:** die Ausblendung eines Karts sinkt mit der Entfernung von 1 auf 0 **ohne Stufe** (größte Änderung je 2 m: unter 0,2); ein Kart, das den Bereich verlässt und wiederkommt, hat **dieselbe** Ausblendung wie vorher, seine Verlaufsdaten bleiben erhalten (nichts springt ins Bild).
+* **Konsistent:** zwölf rauchende Karts um das verfolgte: genau die Karts im Feldbereich werden gezeichnet; spiegelbildlich gestellte Karts haben dieselbe Ausblendung; jedes Kart hat seine eigenen Hüllkurven.
+* **Auslauf:** raucht kein Kart mehr, läuft die Zeichnung noch **unter 2,1 s** (der Verlauf reicht 1,75 s zurück) und wird dann **übersprungen** (`active` falsch); ein Kart hinter der Kamera (mehr als 9 m hinter dem verfolgten) wird nicht gezeichnet, 8,5 m dahinter schon (die einzige Stufe im Bild liegt hinter der Linse).
+* **Pool:** nie mehr als 18 lebende Funken, kein neues Objekt (18 Objekte bei `effects.new`), deterministisch bei gleicher Reihenfolge.
+
+## 19. Leck-Prüfung (Ereignisse, Emitter, Objekte)
+
+* **Hörer:** AP-11 fügt **keinen** Hörer und kein Ereignis hinzu; die Zählung je Bus bleibt (`tests/vfx_events.lua`: `land` 3, `jump` 1, `significant_collision` 1, `wall_contact` 1; auch nach mehrfachem Binden und in der Wiedergabe).
+* **Objekte:** der Pool bleibt die einzige Quelle (`tests/test_vfx_sparks.py`, `tests/test_vfx_priority.py`: ein `factory.create`); die Spielobjekte sind in allen Läufen **konstant** (Tabelle in Abschnitt 15).
+* **Emitter und Komponenten über Neustarts, in der Engine** (`tools/vfx_lifecycle_run.py`, wie AP-05: je Strecke Rennen, Drift, Pause, Weiter, **zwei Neustarts** mit Pause → NEUSTART, Wechsel der Strecke; Engine-Zähler und `/scene_graph`): die Szene hat auf **allen fünf Strecken** vor, nach dem ersten und nach dem zweiten Neustart **dieselben** Zahlen an Spielobjekten, Modellen, Fabriken, Partikel-Komponenten und Kollisionsobjekten, und sie sind **gleich denen des Laufs von AP-05** (Iron Chorus 2 025 / 270 / 127 / 87 / 1 093; Razorline Riot 2 092 / 290 / 135 / 104 / 1 113; Cathedral 2 107 / 283 / 137 / 81 / 1 147; Thunderforge 1 821 / 278 / 140 / 32 / 925; Frostfire Run 2 119 / 292 / 137 / 95 / 1 160). Der Spitzenwert der laufenden Partikel-Effekte ist wie dort 24; 203 Zählerzeilen, 0 Fehler, 0 Protokollauffälligkeiten. Der Engine-Zähler `rmtp_Resource` liegt um **konstant 6** über dem Lauf von AP-05 (3 646 / 3 696 / 3 758 gegen 3 640 / 3 690 / 3 752: die Lua-Module der Pakete AP-07 bis AP-11 sind Ressourcen), wächst aber im Lauf nicht. Rohdaten: `lifecycle/ap11-run.json`.
+
+## 20. Grenzen, offene Punkte, Übergabe
+
+* **Der Rang kennt nur Menschen-Karts und Entfernung.** Ob ein Kart **im Bild** ist, ist nicht bekannt (die Reichweite ist eine Kugel um den Spieler, keine Sichtpyramide); `NOT IMPLEMENTED` (bräuchte die Kameramatrix im Verbraucher).
+* **Last:** eine zusätzliche Lastregel gibt es **nicht**: die gemessenen Spitzen liegen unter allen Grenzen oder am bewussten Budget (Emitter 26 von 26, Pool 18 von 18, Cues bis zum gemessenen Bedarf). Reicht ein Gerät nicht, übernimmt die automatische Qualität (Anteile `particles`, `sparks`, `smoke`); **auf Hardware unter der Radeon 890M `NOT MEASURED`**.
+* **Frostfire Run bei Schnee, Regen auf Thunderforge, Co-op-Splitscreen:** die Läufe sind trocken (Wetter aus) und Einzelspieler; Co-op ist im Rang (zwei Menschen-Karts) getestet, in der Engine `NOT TESTED`.
+* **GPU-Zeit:** `NOT MEASURED` für den Mechanismus (er ändert keine Zeichenaufrufe; die Zahlen der Engine sind unverändert).
+* **Übergabe:** AP-12 bis AP-16 setzen `tracks.<id>.intensity` und `max_active_scale` mit den Zahlen aus Abschnitt 15 (Bedarf je Strecke); AP-19 (Budgets) kann `relevance.near` und `far` je Qualitätsstufe verfeinern.
+
+## 21. Dateien, Befehle, Rollback
+
+```sh
+python3 tools/validation/run_lua.py tests/vfx_priority.lua                                    # Rang, Gate, Pool, GPU-Feld, Paket
+python3 -m unittest tests.test_vfx_priority
+tools/vfx_field_census.py run --out DIR [--tracks razor_pack,iron_chorus,...] [--seconds 100] [--label before|after] [--extra racing.cap_fx_unbounded=1]
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD                          # CPU des Rangs
+./tools/assets data                                                                           # vfx.lua aus vfx.json
+```
+
+Geändert: `game/core/feedback/{hits,gate,jumps,effects}.lua`, `game/render/tyre_smoke.lua` (nur zwei Konstanten herausgeführt), `game/content/foundation/vfx.json`, `vfx.lua`, `game/main/devcap.lua` (nur Entwicklung); neu: `tests/vfx_priority.lua`, `tests/test_vfx_priority.py`, `tools/vfx_field_census.py`. **Rollback:** `git revert` der AP-11-Commits; ohne sie gilt „wer zuerst kommt“ wie vorher, das Gate ohne Rang ist unverändert.
