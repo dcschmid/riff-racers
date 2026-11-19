@@ -14,6 +14,11 @@ function M.bind(state,session)
     state.burst=0;state.players={}
     for id=1,(session.mode=="coop" and 2 or 1) do state.players[id]={interval=0,burst=0} end
     for _,p in ipairs(state.pool) do p.time=0; go.set_position(vmath.vector3(0,-100,0),p.id) end
+    -- One listener set per bus and state (the idiom of the racers view and the reaction controller): a Riff Rewind playback binds at its start, at every cut and again on the LIVE
+    -- bus when it ends, and each of those calls used to add four more listeners to a bus that already had them. The reset above still runs every time.
+    session.bus.bound=session.bus.bound or {}
+    if session.bus.bound[state] then return end
+    session.bus.bound[state]=true
     for _,event in ipairs({"land","drift_boost","remix_activated","special_route_complete"}) do
         events.on(session.bus,event,function(data)
             if state.players[data.driver_id] then state.players[data.driver_id].burst=6 end
