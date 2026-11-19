@@ -33,6 +33,18 @@ local function near(session,k,reach)
     local f=session.karts[1]
     return f==nil or dist2(k,f)<=limit
 end
+M.near=near           -- jumps.lua asks the same question
+-- Other consumers of the playback derivation (jumps.lua): `fn(d)` is called with what the live event would have carried, for kind = "takeoff" or "landing".
+function M.on_derived(state,kind,fn)
+    state.hooks=state.hooks or {}
+    local list=state.hooks[kind]
+    if not list then list={};state.hooks[kind]=list end
+    list[#list+1]=fn
+end
+local function fire(state,kind,d)
+    local list=state.hooks and state.hooks[kind]
+    if list then for i=1,#list do list[i](d) end end
+end
 local function request(cfg,cue,x,y,z,dx,dz,kx,kz,up,color,kind,metal,debris)
     local spec=cfg.kinds[cue.kind]
     local count=math.floor(spec.max_count*cue.intensity*(debris and cfg.debris.share or 1)+.5)
@@ -186,8 +198,12 @@ function M.derive(state,session,dt)
         if seen and not jumped and near(session,k,reach) then
             -- landing: the vertical speed of the frame before the ground was found again
             if k.grounded and not p.grounded and (p.vy or 0)<-1 then
-                state.on_landing({driver_id=i,airtime=p.air or 0,impact_speed=-p.vy})
+                local d={driver_id=i,airtime=p.air or 0,impact_speed=-p.vy}
+                state.on_landing(d)
+                fire(state,"landing",d)
             end
+            -- take-off: the ground is left upward (a kart that merely stops touching a crest does not rise)
+            if p.grounded and not k.grounded and (k.y-p.y)/dt>1.5 then fire(state,"takeoff",{driver_id=i}) end
             -- the roadside wall
             local track=session.track
             local node,along=query.nearest_local(track,k.x,k.z,k.y,k.track_node)

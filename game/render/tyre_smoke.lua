@@ -53,7 +53,12 @@ function M.sample(state,session,dt)
         local t=session.tyres[i]
         local drv=session.race.drivers[i]
         local front,rear=0,0
-        if t and not (drv and drv.finished) and k.grounded then front,rear=t.smoke_front,t.smoke_rear end
+        -- (AP-10: the puff of a take-off or touch-down is its own envelope, so the audio's squeal never hears it; a kart that has just left a ramp keeps emitting for a moment: the kick is seen at the lip)
+        if t and not (drv and drv.finished) and (k.grounded or (t.puff_hold or 0)>0) then
+            front,rear=t.smoke_front,t.smoke_rear
+            if (t.puff_front or 0)>front then front=t.puff_front end
+            if (t.puff_rear or 0)>rear then rear=t.puff_rear end
+        end
         state.front[i],state.rear[i]=front,rear
         -- the trail goes on while the kart is airborne (the puffs already in the air stay); a finished racer's smoke is dropped
         if t and t.trail_peak and t.trail_peak>.003 and not (drv and drv.finished) then

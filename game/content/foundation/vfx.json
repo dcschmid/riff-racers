@@ -41,6 +41,14 @@
       "hot_until": 0.4, "core_mix": 0.6, "glow": 1.5, "cooling": {"warm": [0.85, 0.42, 0.14], "metal": [0.42, 0.62, 1.0]},
       "stretch": {"base": 0.6, "per_speed": 0.12, "max": 2.0, "width": 1.25}}
   },
+  "jumps": {
+    "note": "Take-off and touch-down puffs of the ramp jumps (Sprint 3, AP-10), a design choice, not a measurement. A puff is a short burst of the SAME GPU smoke field as the tyre smoke (render/wx_smoke), thrown from the four wheels: in the colour of tyre smoke on a hard surface (asphalt, pit lane, route, kerb), in the track's dust colour on the ground beside the road and a lighter one on the shoulder deck, none on a metal route (the sparks of AP-09 are its contact) and none on a wet or snowy road (the spray of AP-08 is). near: karts farther than this from the followed kart ask for nothing (m). takeoff: a kart that leaves a ramp faster than speed_from (m/s) kicks a puff from its wheels, as strong as peak at speed_full (the ramps are taken at 24 to 25 m/s in the census, so the strength rarely varies); hold: the wheels still smoke this long (s) after they have left the ground, so the kick is seen at the lip. landing: impact_speed is the VERTICAL speed at touch-down (the census measures 9 to 12 m/s on the normal lanes and 12.5 to 16 on the risk lanes), a landing below impact_from throws nothing, from impact_full on the full peak; the strength between is linear, never below floor of the peak. contact: what a puff is on each material of game/core/track/material.lua (smoke, dust or none). front_share: the front pair's share of the rear pair's puff.",
+    "near": 80,
+    "takeoff": {"speed_from": 8.0, "speed_full": 26.0, "peak": 0.6, "floor": 0.7, "hold": 0.2},
+    "landing": {"impact_from": 3.0, "impact_full": 15.0, "peak": 1.0, "floor": 0.55},
+    "front_share": 0.8,
+    "contact": {"asphalt": "smoke", "pit": "smoke", "route": "smoke", "kerb": "smoke", "deck": "dust", "ground": "dust", "metal": "none"}
+  },
   "dust": {
     "note": "Tyre dust (Sprint 3, AP-08), a design choice, not a measurement. The colour of a track's dust is its floor colour (palette.ground) lifted: ground * blend + lift (on the pale snow floor of Frostfire Run this reads as a light powder haze; a darker colour was tried and looked like dirt on snow). share: how much of the full dust each material throws; ground is full, the hard shoulder deck throws a light grit, everything else none.",
     "blend": 0.5,

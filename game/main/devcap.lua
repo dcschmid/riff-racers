@@ -91,6 +91,10 @@ function M.attach(self,session)
         events.on(session.bus,name,function(data) local p=flat(data);p.e=name;emit(nil,st,"CAPEV",p) end)
     end
     -- the contact sparks (AP-09, game/core/feedback/hits.lua): one CAPSPARK line per spark request, so a frame can be cut at the moment a contact really threw sparks
+    -- the take-off and touch-down puffs (AP-10, game/core/feedback/jumps.lua): one CAPJUMP line per puff asked for
+    require("game.core.feedback.jumps").log=function(kind,cue,amount,material)
+        emit(nil,st,"CAPJUMP",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),a=round(amount,3),m=material})
+    end
     require("game.core.feedback.hits").log=function(kind,cue,req)
         emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,debris=req.debris,x=round(req.x,1),z=round(req.z,1)})
     end

@@ -1,5 +1,6 @@
 local events=require "game.core.audio.events"
 local hits=require "game.core.feedback.hits"
+local jumps=require "game.core.feedback.jumps"
 local data=require "game.content.foundation.vfx"
 local M={}
 -- Shared human feedback: fixed 18-object opaque pool, no physics, no transparency.
@@ -19,11 +20,15 @@ function M.bind(state,session)
     -- One listener set per bus and state (the idiom of the racers view and the reaction controller): a Riff Rewind playback binds at its start, at every cut and again on the LIVE
     -- bus when it ends, and each of those calls used to add four more listeners to a bus that already had them. The reset above still runs every time.
     if state.hits then hits.reset(state.hits) end             -- every bind is a start or a cut: no cooldown and no previous frame of the old moment
+    if state.jumps then jumps.reset(state.jumps) end
     session.bus.bound=session.bus.bound or {}
     if session.bus.bound[state] then return end
     session.bus.bound[state]=true
     -- Sparks of hard contacts (AP-09): one set of listeners per bus like the four below; a restart or a Riff Rewind playback (an empty bus) never adds a second one.
     state.hits=hits.bind(session,function(request) M.burst(state,request) end)
+    -- Take-off and touch-down puffs (AP-10): the same idiom; a playback's derivation reaches them through the hooks of its hit state
+    state.jumps=jumps.bind(session)
+    jumps.attach(state.jumps,state.hits)
     for _,event in ipairs({"land","drift_boost","remix_activated","special_route_complete"}) do
         events.on(session.bus,event,function(data)
             if state.players[data.driver_id] then state.players[data.driver_id].burst=6 end
