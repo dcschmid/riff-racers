@@ -32,11 +32,14 @@
       "tracks": {"frostfire_run": "ice"},
       "styles": {
         "metal": {"effect": "sparks"}, "rail": {"effect": "sparks"}, "heavy": {"effect": "sparks"},
-        "stone": {"effect": "chips", "color": [0.70, 0.62, 0.50]},
-        "ice": {"effect": "chips", "color": [0.30, 0.62, 1.0]}
+        "stone": {"effect": "chips", "color": [0.24, 0.21, 0.18], "accent": [0.13, 0.12, 0.11], "accent_share": 0.45},
+        "ice": {"effect": "chips", "color": [0.30, 0.62, 1.0], "accent": [0.92, 0.97, 1.0], "accent_share": 0.4}
       }
     },
-    "debris": {"share": 0.8, "speed_base": 3.5, "speed_gain": 4.5, "life": [0.3, 0.55], "gravity": 18.0, "size": [0.8, 1.3]}
+    "debris": {"share": 1.0, "speed_base": 3.5, "speed_gain": 4.5, "life": [0.35, 0.6], "gravity": 18.0, "size": [0.75, 1.25], "width": 1.8, "length": 0.9, "tumble": [7.0, 16.0], "shade": [0.78, 1.12]},
+    "look": {"note": "How a contact spark is drawn (the same mesh as ever, a long thin diamond, only scaled, tinted and turned per frame). A spark starts at its hot core (glow: how much brighter than its colour, fading to 1 by hot_until), cools to its colour by hot_until of its life and then to its ember (cooling.warm / cooling.metal multiply the colour), and stretches along its flight with its speed: length = size * clamp(stretch.base + stretch.per_speed * speed, stretch.base, stretch.max), width = size * stretch.width. Chips (debris) are squat (width, length of the mesh) and tumble end over end at a random turn rate (rad/s, debris.tumble); every chip has its own shade (debris.shade) and some take the style's accent colour (styles.<style>.accent, accent_share).",
+      "hot_until": 0.4, "core_mix": 0.6, "glow": 1.5, "cooling": {"warm": [0.85, 0.42, 0.14], "metal": [0.42, 0.62, 1.0]},
+      "stretch": {"base": 0.6, "per_speed": 0.12, "max": 2.0, "width": 1.25}}
   },
   "dust": {
     "note": "Tyre dust (Sprint 3, AP-08), a design choice, not a measurement. The colour of a track's dust is its floor colour (palette.ground) lifted: ground * blend + lift (on the pale snow floor of Frostfire Run this reads as a light powder haze; a darker colour was tried and looked like dirt on snow). share: how much of the full dust each material throws; ground is full, the hard shoulder deck throws a light grit, everything else none.",

@@ -41,7 +41,9 @@ local function request(cfg,cue,x,y,z,dx,dz,kx,kz,up,color,kind,metal,debris)
     if len<1e-6 then dx,dz,len=0,1,1 end
     local base,gain=cfg.speed_base,cfg.speed_gain
     if debris then base,gain=cfg.debris.speed_base,cfg.debris.speed_gain end
-    return {x=x,y=y,z=z,dx=dx/len,dz=dz/len,vx=kx,vz=kz,up=up,speed=base+gain*cue.intensity,intensity=cue.intensity,count=count,color=color,kind=kind,metal=metal,debris=debris or false}
+    -- `cool`: what a spark's colour is multiplied by as it cools to an ember (vfx.json sparks.look.cooling); chips do not cool
+    return {x=x,y=y,z=z,dx=dx/len,dz=dz/len,vx=kx,vz=kz,up=up,speed=base+gain*cue.intensity,intensity=cue.intensity,count=count,color=color,kind=kind,metal=metal,debris=debris or false,
+        cool=(not debris) and (metal and cfg.look.cooling.metal or cfg.look.cooling.warm) or nil}
 end
 -- One set of listeners per bus (the idiom of effects.lua): `emit(request)` is called for every spark request. Returns the state (gate, counters, handlers) for the tests and tools.
 function M.bind(session,emit)
@@ -101,6 +103,7 @@ function M.bind(session,emit)
             end
         end
         local req=request(cfg,cue,x,(k.y or 0)-(k.ride or .28)+.35,z,dx,dz,kx,kz,2.2+1.5*cue.intensity,color,kind,metal,debris)
+        if debris then req.accent,req.accent_share=look.accent,look.accent_share end
         state.spawned=state.spawned+req.count
         done(kind,cue,req)
     end
@@ -194,7 +197,9 @@ function M.derive(state,session,dt)
             if k.grounded then
                 local face=(pt.width or track.width)/2+(pt.shoulder or track.shoulder)-.25
                 local side=lateral>=0 and 1 or -1
-                if math.abs(lateral)>=face-M.RADIUS-.12 then        -- the kart's side touches the wall (the response keeps its centre one radius from the face)
+                -- The kart's side touches the wall: its centre is one radius from the face (the response keeps it there), give or take a hand's breadth. NOT beyond it: a kart 30 m to the side is on a shortcut
+                -- route (found in the engine: a catwalk 31 m from the road threw "wall scrapes" all along), and a kart that merely crosses the band (a route entrance) is not scraping a wall either.
+                if math.abs(math.abs(lateral)-face)<=M.RADIUS+.12 then
                     local ux,uz=math.cos(pt.yaw)*side,-math.sin(pt.yaw)*side        -- toward the wall
                     local before=(p.vx or 0)*ux+(p.vz or 0)*uz
                     local now=(k.vx or 0)*ux+(k.vz or 0)*uz
@@ -202,7 +207,7 @@ function M.derive(state,session,dt)
                     local tangent=math.abs((k.vx or 0)*uz-(k.vz or 0)*ux)
                     local d={driver_id=i,kind="barrier",impact_speed=lost>0 and lost or 0,tangent_speed=tangent}
                     if lost>0 then state.on_wall("collision_wall",d,"impact_speed") end
-                    if tangent>=cfg.kinds.wall_scrape.min and before>-1 then state.on_wall("wall_scrape",d,"tangent_speed") end
+                    if tangent>=cfg.kinds.wall_scrape.min and before>-1 and now<3 then state.on_wall("wall_scrape",d,"tangent_speed") end     -- a scrape does not press into the wall: the speed toward it is gone
                 end
             end
         end

@@ -117,6 +117,7 @@ function init(self)
     self.objects=self.racer_view.objects
     self.start_fx=start_fx.new(self.racer_view)
     self.effects=effects.new()
+    self.spark_load=require("game.main.devcap").spark_load_new()       -- development only (racing.spark_load): nil in normal play
     -- Precipitation emitters: only the track's own always-on weather (environment.weather) of a race without the weather system (probes, menus).
     -- With the weather system on, rain and snow are GPU volumes drawn by the render script's weather pass (game/render/weather_fx.lua).
     local precipitation=not self.race_options.weather and world.environment.weather or nil
@@ -195,6 +196,7 @@ function update(self,dt)
         else showcase.step(self.showcase,session.karts[1],session.track) end
         presentation.step(session)
         effects.step(self.effects,session,dt)
+        if self.spark_load then require("game.main.devcap").spark_load(self.spark_load,self.effects,session,dt) end
         if self.marks then weather_marks.step(self.marks,session,weather_fx.shared and weather_fx.shared.time or 0) end
         if self.smoke and not self.motion_checked then
             for _,item in ipairs(self.life.objects) do

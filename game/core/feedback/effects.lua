@@ -8,7 +8,7 @@ function M.new(size)
     for i=1,size or 18 do
         local id=factory.create("#spark_factory",vmath.vector3(0,-100,0))
         go.set(msg.url(nil,id,"model"),"concert",vmath.vector4(.5,0,1,0))
-        state.pool[i]={id=id,time=0,vx=0,vz=0,vy=.9,g=0,streak=false}
+        state.pool[i]={id=id,url=msg.url(nil,id,"model"),time=0,vx=0,vz=0,vy=.9,g=0,streak=false,tint=vmath.vector4(1,1,1,1),scale=vmath.vector3(1,1,1)}
     end
     return state
 end
@@ -40,7 +40,8 @@ function M.spawn(state,k,color,side)
     end
     if not p then return end
     p.time,p.life=state.life or .32,state.life or .32
-    p.vy,p.g,p.streak=.9,0,false
+    p.vy,p.g,p.streak,p.kind=.9,0,false,nil
+    go.set_scale(1,p.id)
     p.x=k.x-math.sin(k.yaw)*.8+math.cos(k.yaw)*side
     p.z=k.z-math.cos(k.yaw)*.8-math.sin(k.yaw)*side
     p.y=k.y+.3
@@ -74,27 +75,56 @@ function M.step(state,session,dt)
     end
     M.advance(state,dt)
 end
--- Moves and shrinks the live sparks; a spent spark is parked below the world. A drift or boost spark rises slowly and stands upright (as ever); a contact spark (AP-09) flies on a ballistic arc,
--- lies along its direction of flight like a streak and is gone when it reaches the ground it was thrown from.
+-- Moves and shrinks the live sparks; a spent spark is parked below the world. A drift or boost spark rises slowly and stands upright (as ever); a contact spark (AP-09) flies on a ballistic arc and is gone when
+-- it reaches the ground it was thrown from. How it is drawn (vfx.json sparks.look): a SPARK lies along its direction of flight, stretches with its speed and cools from its white-hot core through its colour
+-- to an ember; a CHIP of stone or ice is a squat piece that tumbles end over end and keeps its colour.
 local HALF_PI=math.pi/2
+local function lerp(a,b,t) return a+(b-a)*t end
 function M.advance(state,dt)
+    local look=data.sparks.look
     for _,p in ipairs(state.pool) do
         if p.time>0 then
             p.time=math.max(0,p.time-dt)
             p.x,p.z,p.y=p.x+p.vx*dt,p.z+p.vz*dt,p.y+p.vy*dt
+            local fade=1
             if p.streak then
                 p.vy=p.vy-p.g*dt
                 if p.y<p.floor then p.time=0 end
                 local speed=math.sqrt(p.vx*p.vx+p.vz*p.vz+p.vy*p.vy)
+                fade=math.max(.01,math.min(1,p.time/p.life*2.5))
                 if p.time>0 and speed>.01 then
-                    local horizontal=math.sqrt(p.vx*p.vx+p.vz*p.vz)
-                    local yaw=horizontal>.01 and (math.atan2 and math.atan2(p.vx,p.vz) or math.atan(p.vx,p.vz)) or 0
-                    local elevation=math.atan2 and math.atan2(p.vy,horizontal) or math.atan(p.vy,horizontal)
-                    go.set_rotation(vmath.quat_rotation_y(yaw)*vmath.quat_rotation_x(HALF_PI-elevation),p.id)
+                    if p.kind=="chip" then
+                        go.set_rotation(vmath.quat_rotation_y(p.yaw0)*vmath.quat_rotation_x(p.phase+p.spin*(p.life-p.time)),p.id)
+                        p.scale.x,p.scale.y,p.scale.z=p.size*p.width*fade,p.size*p.length*fade,p.size*p.width*fade
+                    else
+                        local horizontal=math.sqrt(p.vx*p.vx+p.vz*p.vz)
+                        local yaw=horizontal>.01 and (math.atan2 and math.atan2(p.vx,p.vz) or math.atan(p.vx,p.vz)) or 0
+                        local elevation=math.atan2 and math.atan2(p.vy,horizontal) or math.atan(p.vy,horizontal)
+                        go.set_rotation(vmath.quat_rotation_y(yaw)*vmath.quat_rotation_x(HALF_PI-elevation),p.id)
+                        local s=look.stretch
+                        local long=math.max(s.base,math.min(s.max,s.base+s.per_speed*speed))
+                        p.scale.x,p.scale.y,p.scale.z=p.size*s.width*fade,p.size*long*fade,p.size*s.width*fade
+                        -- white-hot at the start, its own colour a little later, an ember at the end
+                        local f=1-p.time/p.life
+                        local c,core,m=p.color,p.core,p.cool
+                        local t=f<look.hot_until and f/look.hot_until or (f-look.hot_until)/(1-look.hot_until)
+                        local tint=p.tint
+                        if f<look.hot_until then
+                            local g=lerp(look.glow,1,t)
+                            tint.x,tint.y,tint.z=lerp(core[1],c[1],t)*g,lerp(core[2],c[2],t)*g,lerp(core[3],c[3],t)*g
+                        else
+                            t=t*t
+                            tint.x,tint.y,tint.z=lerp(c[1],c[1]*m[1],t),lerp(c[2],c[2]*m[2],t),lerp(c[3],c[3]*m[3],t)
+                        end
+                        go.set(p.url,"tint",tint)
+                    end
+                    go.set_scale(p.scale,p.id)
                 end
+            else
+                fade=math.max(.01,p.time/p.life)
+                go.set_scale(fade,p.id)
             end
             go.set_position(vmath.vector3(p.x,p.time>0 and p.y or -100,p.z),p.id)
-            go.set_scale(p.streak and math.max(.01,p.size*math.min(1,p.time/p.life*2.5)) or math.max(.01,p.time/p.life),p.id)
         end
     end
 end
@@ -115,7 +145,9 @@ end
 -- A burst of contact sparks (AP-09): `request` comes from game/core/feedback/hits.lua. Deterministic (its own seed, never the race's random numbers: the race never sees it). The quality tier's `sparks` share thins the count.
 function M.burst(state,request)
     local cfg=data.sparks
-    if request.debris then                       -- chips of a stone or ice barrier: slower, heavier, a little longer lived, smaller
+    local look=cfg.look
+    local debris=request.debris
+    if debris then                       -- chips of a stone or ice barrier: slower, heavier, a little longer lived, squat and tumbling
         local d=cfg.debris
         cfg={gravity=d.gravity,life=d.life,size=d.size}
     end
@@ -137,9 +169,27 @@ function M.burst(state,request)
         p.x,p.y,p.z=request.x+(random(state)-.5)*.3,request.y,request.z+(random(state)-.5)*.3
         p.floor=request.y-.45
         local color=request.color
-        go.set(msg.url(nil,p.id,"model"),"tint",vmath.vector4(color[1],color[2],color[3],1))
+        if debris then
+            local d=data.sparks.debris
+            if request.accent and random(state)<(request.accent_share or 0) then color=request.accent end
+            local shade=d.shade[1]+(d.shade[2]-d.shade[1])*random(state)       -- every piece has its own tone
+            p.kind,p.width,p.length=("chip"),d.width,d.length
+            p.yaw0=math.atan2 and math.atan2(p.vx,p.vz) or math.atan(p.vx,p.vz)
+            p.phase=random(state)*math.pi*2
+            p.spin=(d.tumble[1]+(d.tumble[2]-d.tumble[1])*random(state))*(random(state)<.5 and -1 or 1)
+            p.tint.x,p.tint.y,p.tint.z=math.min(1,color[1]*shade),math.min(1,color[2]*shade),math.min(1,color[3]*shade)
+            p.scale.x,p.scale.y,p.scale.z=p.size*p.width*.4,p.size*p.length*.4,p.size*p.width*.4
+        else
+            p.kind,p.color,p.cool=("spark"),color,request.cool or look.cooling.warm
+            local mix=look.core_mix
+            p.core=p.core or {}
+            p.core[1],p.core[2],p.core[3]=color[1]+(1-color[1])*mix,color[2]+(1-color[2])*mix,color[3]+(1-color[3])*mix
+            p.tint.x,p.tint.y,p.tint.z=p.core[1],p.core[2],p.core[3]
+            p.scale.x,p.scale.y,p.scale.z=p.size*.4,p.size*.4,p.size*.4
+        end
+        go.set(p.url,"tint",p.tint)
         go.set_position(vmath.vector3(p.x,p.y,p.z),p.id)
-        go.set_scale(p.size*.4,p.id)
+        go.set_scale(p.scale,p.id)
     end
 end
 return M

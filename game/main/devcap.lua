@@ -95,6 +95,28 @@ function M.attach(self,session)
         emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,debris=req.debris,x=round(req.x,1),z=round(req.z,1)})
     end
 end
+-- Development only (racing.spark_load=sparks|chips): keeps the contact-spark pool of game/core/feedback/effects.lua full of flying sparks (or chips) at the followed kart, so that the cost of the pool
+-- can be measured against a run without it (tools/vfx_spark_cost.py). It only calls effects.burst (the same drawing the real contacts use, its own random numbers) and writes nothing to the race.
+function M.spark_load_new()
+    local mode=cfg("spark_load","")
+    if mode~="sparks" and mode~="chips" then return nil end
+    return {mode=mode,clock=0}
+end
+function M.spark_load(st,effects,session,dt)
+    if session.race.paused or session.race.phase~="racing" then return end
+    st.clock=st.clock+dt
+    if st.clock<.1 then return end
+    st.clock=st.clock-.1
+    local k=session.karts[1]
+    if not k then return end
+    local data=require "game.content.foundation.vfx"
+    local chips=st.mode=="chips"
+    local look=data.sparks.look
+    local sin,cos=math.sin(k.yaw or 0),math.cos(k.yaw or 0)
+    require("game.core.feedback.effects").burst(effects,{x=k.x+cos*1.2,y=(k.y or 0)+.1,z=k.z-sin*1.2,dx=cos,dz=-sin,vx=(k.vx or 0)*.4,vz=(k.vz or 0)*.4,up=3.5,speed=8,intensity=1,count=6,
+        color=chips and data.sparks.walls.styles.stone.color or data.sparks.colors.warm,accent=chips and data.sparks.walls.styles.stone.accent or nil,accent_share=chips and .45 or nil,
+        kind="collision_wall",metal=false,debris=chips,cool=(not chips) and look.cooling.warm or nil})
+end
 local function sample(st,session)
     local race=session.race
     local rows,ais={},{}
