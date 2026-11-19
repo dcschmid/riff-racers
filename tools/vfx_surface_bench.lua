@@ -77,3 +77,24 @@ for _,case in ipairs({{"spray.sample: dry road",0,0},{"spray.sample: wet road, a
     print(string.format("%-44s %10.2f %10.2f %7.2fx",case[1],o,n,n/o))
 end
 print(string.format("frame budget at 60 Hz: 16667 us; Lua 5.4 runner, %d frames per run, median of 5 runs; BASE_REF %s",FRAMES,base_ref))
+-- AP-08 material: what the track material (game/core/track/material.lua) costs for twelve karts per frame, on a real track (Iron Chorus: elevated runs, a pit lane, no metal route)
+do
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local material=require "game.core.track.material"
+    local track=require(catalog.track("iron_chorus").runtime_module);query.prepare(track)
+    local metal={}
+    local karts={}
+    for i=1,12 do
+        local node=20+i*25
+        local p=track.points[node]
+        local lateral=({0,3,8.2,9.5,12})[i%5+1]
+        karts[i]={x=p.x+math.cos(p.yaw)*lateral,z=p.z-math.sin(p.yaw)*lateral,y=p.y or 0,grounded=true,track_node=node,track_lateral=lateral,surface=lateral>(p.width or track.width)/2 and "offroad" or "road"}
+    end
+    local cost=median(function()
+        local clock=os.clock()
+        for _=1,FRAMES do for i=1,12 do material.of(track,karts[i],nil,metal) end end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","material.of, twelve karts (Iron Chorus)","-",cost))
+end

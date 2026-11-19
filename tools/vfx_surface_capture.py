@@ -38,9 +38,17 @@ SCENARIOS = {
         title='snow: powder (Frostfire Run straight, snow_road preset)', track='frostfire_run', seconds=16, kart=1, rig='rear34', weather=['racing.weather_preset=snow_road'],
         review=['racing.review_node=329', 'racing.review_speed=22', 'racing.review_input=throttle:0-60'], frames=[1.0, 2.0, 3.0, 4.0]),
     'dust': dict(
-        title='beside the road: generic dust (Iron Chorus straight, the kart starts 9.4 m from the centre line: on the ground beside the road, 1.4 m from the barrier, then steers back onto it)',
-        track='iron_chorus', seconds=16, kart=1, rig='rear34', weather=['racing.weather=off'],
-        review=['racing.review_node=156', 'racing.review_speed=22', 'racing.review_lane=9.4', 'racing.review_input=throttle:0-60,right:3.4-3.65'], frames=[1.0, 1.8, 2.6, 3.3, 3.8, 4.3, 4.8, 5.6]),
+        title='ground beside a flat run: the dust of the track (Iron Chorus flat straight, node 362, the kart runs 11 m from the centre line: 2 m beside the road edge, 2 m from the barrier)',
+        track='iron_chorus', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=11', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
+    'dust_deck': dict(
+        title='shoulder deck of an elevated run: hard, no dust (Iron Chorus elevated straight, node 156, 9.4 m from the centre line)',
+        track='iron_chorus', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=156', 'racing.review_speed=22', 'racing.review_lane=9.4', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
+    'dust_snow': dict(
+        title='the floor of Frostfire Run is snow-blue: the dust takes its colour (flat straight, node 327, 15.9 m from the centre line)',
+        track='frostfire_run', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=327', 'racing.review_speed=22', 'racing.review_lane=15.9', 'racing.review_input=throttle:0-60'], frames=[1.0, 1.8, 2.6, 3.4, 4.2, 5.0]),
     'wet_field': dict(
         title='wet road, twelve AI karts (Razorline Riot, wet_road preset, camera on kart 2): landings', track='razorline_riot', seconds=90, kart=2, rig='rear34', weather=['racing.weather_preset=wet_road'],
         field=True, event='land', offsets=[0.0, 0.1, 0.25, 0.5, 1.0], episodes=3),
@@ -109,6 +117,10 @@ def capture(args):
     events, cams, samples = parse(log, spec['kart'])
     cut_w = next((c['w'] for c in cams if str(c.get('mode', '')).endswith('wide')), None)
     cuts = cut_times(video)
+    for threshold in (0.12, 0.06):            # a snow scene hardly changes in a cut: look again with a lower threshold
+        if any(abs(c - (cut_w - t0)) < 2 for c in cuts) if cut_w else True:
+            break
+        cuts = cut_times(video, threshold)
     result['scene_cuts_s'] = cuts
     if cut_w is None or not cuts:
         result['status'] = 'BLOCKED: no camera cut found'

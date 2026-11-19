@@ -18,9 +18,10 @@ glow once they get too hot. It applies to every kart (all six models, human and 
   to the rear, airflow and time take it out (a standing kart keeps its discs hot for seconds). Past a threshold the disc glows dull red, then orange,
   then yellow-white, and feeds the bloom like a lamp. One full stop from top speed only just lights the front discs; two or three in a row make them
   clearly orange. Ordinary braking and a long drift stay below the glow.
-- **Dust (Sprint 3 / AP-08)**: a kart on the ground beside the road (the only other ground the game tells apart: `k.surface == "offroad"`) throws a generic tan dust from the same wheels and the same GPU
-  field, above 4 m/s on dry ground; none on a wet or snowy ground, in the air or standing still. Gras, gravel and kerb are not told apart (no data in the game layer), so the dust is the same for all of them.
-  Every puff also stands on the ground height of the moment it was thrown (`trail_ground`). Details and measurements: `docs/engineering/vfx-sprint-3/03-driving-effects.md`, section Surfaces.
+- **Dust (Sprint 3 / AP-08)**: a kart on the GROUND beside the road throws dust from the same wheels and the same GPU field, in the colour of that track's floor, above 4 m/s on dry ground. What lies
+  under a kart comes from `game/core/track/material.lua` (asphalt, pit, route, metal, kerb, deck, ground; read-only, `query.surface` is unchanged): the kerb and the shoulder deck of elevated runs are hard and
+  throw no dust; there is no grass, gravel or sand in these tracks. Every puff also stands on the ground height of the moment it was thrown (`trail_ground`). Details and measurements:
+  `docs/engineering/vfx-sprint-3/03-driving-effects.md`, section Surfaces.
 - **Dry only**: a wet or snowy road (weather system on) locks no wheel and makes no tyre smoke, the wheel spray (`docs/weather.md`) takes over. A damp road
   fades the effect (`tyres.dry`). Grass and the air lock nothing either; the discs still heat while braking on grass.
 
