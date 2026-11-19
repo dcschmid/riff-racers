@@ -1,6 +1,6 @@
 # Sprint 3 — Fahrdynamik-Effekte
 
-Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**, **Oberflächen und Reifenpartikel (AP-08)**. Boost und Landung folgen in eigenen Abschnitten (AP-09 ff.).
+Stand: 2026-11-19. Dieses Dokument wächst mit den Paketen der Phase C. Bisher: **Drift (AP-07)**, **Oberflächen und Reifenpartikel (AP-08)**, **Kollisions- und Metallfunken (AP-09)**. Boost und Landung folgen in eigenen Abschnitten (AP-10 ff.).
 Nichts hier verändert Fahrphysik, Driftmechanik, KI, Boxenstrategie, Wetter, Rewind oder Audio; die Effekte lesen den Kartzustand und schreiben nichts zurück (Test: `tests/test_vfx_events.py`, „Effektmodule schreiben nie ins Rennen“).
 
 # Drift (AP-07)
@@ -405,3 +405,125 @@ tools/vfx_surface_capture.py list | capture --scenario dust --label new --out DI
 ```
 
 Für die alten Aufnahmen wurden die acht Dateien (`tyres.lua`, `tyre_smoke.lua`, `wx_smoke.*`, `weather_spray.lua`, `wx_spray.*`) auf `9093a1c` zurückgesetzt, gebaut, aufgenommen und aus einer Sicherung byte-genau wiederhergestellt (`cmp`), danach neu gebaut.
+
+# Kollisions- und Metallfunken (AP-09)
+
+## 1. Ergebnis in Kürze
+
+* **Funken nur bei belegten Ereignissen:** Kart gegen Kart (`significant_collision` kind `kart`), Kart gegen die Bande (`significant_collision` kind `barrier`), Schleifen an der Bande (`wall_contact`) und die **härtesten** Landungen (`land`). Jedes Ereignis wird in der Engine tatsächlich gesendet (Quelltext-Wächter `tests/test_vfx_sparks.py`). Kein neues Ereignis, keine neue Datenquelle.
+* **Kleinkontakte werden vorher abgefangen:** unter 5 m/s Annäherung (Kart und Bande), 4 m/s Tangentialtempo (Schleifen) und 12 m/s Aufsetztempo (Landung) kommt gar keine Anfrage am Gate an. Ein **Überholen** berührt nichts und erzeugt nichts, ein Kart im Ziel nimmt an keinem Kontakt mehr teil.
+* **Ort und Richtung aus belegten Daten:** Kart gegen Kart am Mittelpunkt der beiden Karts, in der Gleitrichtung der beiden Oberflächen; Bande an der Wandfläche, die die Streckenbauer bei Breite/2 + Schulter stellen, entlang der Fahrbahn in Fahrtrichtung; Landung an den Hinterrädern, seitlich. Wo es keine Bande gibt (Routen- und Boxenwände), gilt der **ehrliche Rückfall**: der Ort des Karts, in Fahrtrichtung.
+* **Metall:** auf einer Metall-Abkürzung (`material == "metal"`, AP-08) senkt sich die Landeschwelle von 12 auf 9 m/s und die Funken sind **weiß-blau**; die Wandfunken zeigen **keine** Metallfarbe (die Bande ist, soweit die Daten es sagen, überall Metall außer in den Stein-Abschnitten der Cathedral, die **keine** Funken werfen).
+* **Kein neues Modellobjekt, kein neues Asset, `game.project` unberührt:** die Funken benutzen den vorhandenen **Pool aus 18 Funkenobjekten**. Modell-Komponenten sind die engste Kapazität (Frostfire Run 310 von 400, `01-repository-guardrails.md`); der Zähler bleibt gleich.
+* **Kollision, Schaden und Regeln unverändert:** der Funkenbaustein liest Ereignisse und Kartzustand und schreibt nichts zurück; ein Zwölf-Fahrer-Rennen ist mit und ohne ihn **identisch** (Abschnitt 6).
+
+## 2. Ist-Befund: welche Kollisionsdaten es wirklich gibt
+
+| Quelle | Ereignis, Nutzlast | Wo gesendet | Kontaktposition? | Härte? |
+|---|---|---|---|---|
+| Kart gegen Kart | `significant_collision` `{driver_id, other_id, kind="kart", contact_id, impact_speed, severity}`, **jeden Physiktick, je Kart** | `game/core/race/contact.lua` | nicht im Ereignis; aus den zwei Kartpositionen | `impact_speed` = Annäherungstempo |
+| Kart gegen Bande | `significant_collision` `{driver_id, kind="barrier", impact_speed, severity}` (nur bei Eindringtiefe > 0) und `wall_contact` `{driver_id, kind="barrier", contact_id, impact_speed, tangent_speed}` (je Bullet-Kontaktantwort, mehrfach je Bild) | `game/core/kart/body.script` (Bullet) | **nicht im Ereignis**, keine Normale | `impact_speed`, `tangent_speed` |
+| Landung | `land` `{driver_id, airtime, impact_speed, ramp_id}`, bei **jedem** Wiederaufsetzen | `game/core/kart/controller.lua` | Kartposition | `impact_speed` = **senkrechtes** Tempo |
+| Material | `session.tyres[i].material` (AP-08) | `game/core/racers/view.lua` | Kart | `metal`, `kerb`, ... |
+| Boden-Aufsetzer (Kart ohne Rampe) | `land` mit `airtime < 0,08 s` | wie oben | | unter dem Hörschwellenwert |
+
+**Nicht vorhanden:** eine Kontaktposition und eine Wandnormale (`BLOCKED` für einen exakten Funkenort an der Bande). Das Ereignis stammt aus dem Bullet-Skript der Physik, und es dort zu erweitern wäre eine Änderung an der Physikdatei. Stattdessen wird der Ort **aus der Streckengeometrie abgeleitet**: die Wand steht bei Breite/2 + Schulter (`tools/asset_import/track_geometry.py geometry()`), 0,5 m dick; liegt das Kart näher als 2,2 m an dieser Linie, ist der Kontaktpunkt die Wandfläche auf seiner Seite (`material.wall_hit`). Sonst gibt es **keinen** Punkt (Rückfall).
+
+**Gemessen** (`tools/vfx_sparks_census.lua`, 5 Strecken × 100 s, zwölf KI-Karts, analytischer Rennaufbau; **Banden gibt es dort nicht**, Bandenfunken sind darin `NOT MEASURED`, nur im Engine-Lauf belegt): 
+
+| Strecke | Kart-Kontakte (Episoden) | davon ≥ 5 m/s | Landungen | Funken-Anfragen | davon Kart / Landung (je Hinterrad) | Spitze lebender Funken | abgewiesen: klein / fern / doppelt |
+|---|---:|---:|---:|---:|---|---:|---|
+| Iron Chorus | 6 | 5 | 12 | 1 | 1 / 0 | 7 | 31 / 11 / 1 |
+| Razorline Riot | 6 | 4 | 29 | 17 | 3 / 14 | 18 | 25 / 3 / 3 |
+| Into the Cathedral | 9 | 7 | 28 | 7 | 3 / 4 | 18 | 106 / 10 / 3 |
+| Thunderforge | 4 | 3 | 14 | 5 | 3 / 2 | 18 | 14 / 3 / 3 |
+| Frostfire Run | 4 | 3 | 19 | 14 | 2 / 12 | 18 | 20 / 6 / 2 |
+
+(100 s Rennzeit, zwölf KI-Karts, Seed 731; „fern“: mehr als 60 m vom verfolgten Kart; „doppelt“: derselbe Kontakt im Ruhefenster des Gates.) Die Anfragen sind **selten**: ein bis drei Kart-Kontakte und null bis sieben Landungen im Bild je 100 s. Kontakt-Annäherungstempo im Median 5,5 bis 10,8 m/s, p90 8,6 bis 18,1 m/s.
+
+**Landungen:** `impact_speed` ist das senkrechte Tempo; jede gebaute Rampe landet mit 8,9 bis 14,9 m/s (Median 9,2 auf Razorline Riot, 10,8 auf Frostfire Run). Für das Audio sind das alle „heavy“. Funken für **jede** Rampenlandung wären Dauerfeuer (22 von 29 Landungen auf Razorline Riot in 100 s liegen im Bild); deshalb nur **ab 12 m/s** (etwa das härteste Viertel bis Fünftel), auf einer Metall-Abkürzung ab 9 m/s.
+
+## 3. Auslöser und Rückfälle
+
+| Fall | Auslöser | Schwelle (`vfx.json sparks.kinds`) | Wirkung | Rückfall / Filter |
+|---|---|---|---|---|
+| Kart gegen Kart | `significant_collision`, kind `kart` | `impact_speed` ≥ 5 | Funkengarbe am Mittelpunkt, 7 bis 10 Funken | unter 5: keine Anfrage; ein Berührungspaar ist **eine** Episode (Gate-Schlüssel `pair`, Ruhezeit 0,12 s, Abstand 0,25 s); der Kart weit weg vom verfolgten Kart (> 60 m): nichts; Kart im Ziel: kein Kontakt |
+| Wand, hart | `significant_collision`, kind `barrier` | `impact_speed` ≥ 5 | bis 12 Funken an der Wandfläche, längs der Wand | kein Wand-Punkt in 2,2 m: Ort des Karts; Stein-Abschnitt der Cathedral: **keine** Funken (`NOT IMPLEMENTED`: Steinsplitter) |
+| Wand, Schleifen | `wall_contact`, kind `barrier` | `tangent_speed` ≥ 4 | bis 8 Funken, Abstand 0,12 s | wie oben; Gate-Schlüssel `driver` |
+| Harte Landung | `land` | `impact_speed` ≥ 12 (Metall: ≥ 9) | je Hinterrad eine Garbe, zusammen 12 Funken; **Metall weiß-blau** | `airtime` < 0,08 s und < 2 m/s: Gate-Untergrenze; Kleinhüpfer unter der Schwelle: nichts |
+| Überholen | – | – | **nichts** (keine Berührung, kein Ereignis) | – |
+| Wiederholungen | Bullet sendet mehrfach je Bild | – | eine Garbe | Gate: `duplicate`, `cooldown` |
+| Qualitätsstufe | `quality.current().sparks` | 0 bis 1,25 | Gate-Budget und Anzahl der Funken skaliert | 0: keine |
+| Reduzierte Darstellung | `accessibility.reduced_flashing` | – | Intensität ×0,4, damit 4 bis 5 Funken statt 12 | – |
+| Riff-Rewind-Wiedergabe | leerer Bus (`06-vfx-architecture.md` §1) | – | **keine Funken** | `NOT IMPLEMENTED` (Kollisionen sind in der Wiedergabe nicht rekonstruierbar) |
+
+## 4. Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/feedback/hits.lua` (neu) | der Verbraucher des Cue-Gates aus AP-06: drei Hörer am Rennbus (je Bus einer, Schutz in `effects.bind`), Schwelle, Entfernung zum verfolgten Kart, Gate, Ort und Richtung, Anfrage an `effects.burst`. Schreibt nichts zurück (kein Ereignis, kein Kartfeld) |
+| `game/core/feedback/effects.lua` | `M.burst(state, request)`: eine Garbe aus dem **vorhandenen** Pool; ballistische Funken (Schwerkraft 14 m/s², Lebensdauer 0,22 bis 0,45 s, kürzer bei leichten Treffern), der Stab (0,54 m lang) liegt **längs seiner Flugrichtung**, ein Funken ist weg, wenn er den Boden erreicht, von dem er flog; eigener Zufallsgenerator mit festem Samen (nie die Zufallszahlen des Rennens). Ein Funken nimmt zuerst einen freien Eintrag, dann einen Drift-/Boost-Funken, dann den kürzesten Rest eines Kontaktfunkens. **Drift- und Boost-Funken überschreiben keinen lebenden Kontaktfunken mehr** (`M.spawn`): Signal vor Dekoration |
+| `game/core/track/material.lua` | `wall_style` (die Cathedral nennt ihre Abschnitte `stone`, `rail`, `heavy`; sonst Metall-Bausatz) und `wall_hit` (Kontaktpunkt auf der Wandfläche aus der Geometrie, Richtung längs der Fahrbahn in Fahrtrichtung) |
+| `game/content/foundation/vfx.json`, `vfx.lua` | Abschnitt `sparks`: Schwellen, Anzahl, Tempo, Lebensdauer, Schwerkraft, Größe, Farben (Wahlen, mit Anmerkung) |
+| `game/main/devcap.lua` | **nur Entwicklerprotokoll** (`racing.cap_log`): je Funkenanfrage eine Zeile `CAPSPARK`, damit Bilder zum echten Zeitpunkt geschnitten werden können |
+| `tests/vfx_sparks.lua`, `tests/test_vfx_sparks.py`, `tests/vfx_events.lua` (Hörerzählung angepasst) | Abschnitt 6 |
+| `tools/vfx_sparks_census.lua`, `tools/vfx_surface_capture.py` (Funken-Szenarien, Zwei-Punkt-Kalibrierung), `tools/vfx_surface_bench.lua` | Abschnitt 5 und 7 |
+
+Spawnregeln gegen „schwebende oder falsch verdeckte“ Funken: Wandfunken beginnen **0,2 m auf der Fahrbahnseite der Wandfläche** und erben nur das Tempo **längs** der Wand (eine erste Fassung erbte das volle Tempo, die Funken flogen **in** die Bande und waren hinter ihr unsichtbar: im Engine-Bild gefunden); Garben zwischen zwei Karts beginnen **über den beiden Karosserien** (0,6 m), Landungsfunken am Boden hinter dem Rad, seitlich aus dem Kart heraus (nicht im Rumpf).
+
+## 5. Bild- und Zahlenbelege
+
+Vulkan auf AMD Radeon 890M, 1280×720, 60 fps `x11grab`, Seed 731, Ausrichtung über `CAPSPARK` (Wanduhr des Funkens) und Kameraschnitte (zwei Kalibrierschnitte bei langen Aufnahmen). Werkzeug: `tools/vfx_surface_capture.py capture --scenario spark_wall|spark_graze|spark_field`.
+
+* **`sparks/spark-wall-hit.jpg`**: Iron Chorus, flacher Lauf, Kart 1 allein steuert bei 22 m/s in die Bande (HUD „OFF TRACK“, das Kart steht danach). `CAPSPARK`: `wall_scrape` (5 Funken) und `collision_wall` (12) bei 1,93 s. Die Funken beginnen an der Wandfläche, laufen **längs der Bande in Fahrtrichtung** (gelbe Striche vor dem Kart, +0,08 und +0,2 s) und sind bei +0,4 s weg.
+* **`sparks/spark-wall-graze.jpg`**: derselbe Ort, flacherer Einlauf (`spark_graze`, Anfangsquerlage 8 m, kurze Lenkung): kleine Garbe am Kartbug, das Kart wird an der Bande langsam bis zum Stillstand.
+* **`sparks/spark-kart-contact.jpg`**: Razorline Riot, zwölf KI-Karts, Kamera auf Kart 7, Berührung zweier Karts bei 11,07 s (`collision_kart`, 7 Funken, Intensität 0,7): **orange Striche über den beiden Karosserien** bei +0,10 s, danach verteilt; der Reifenqualm der Karts bleibt davon getrennt.
+* **`sparks/spark-hard-landing.jpg`**: Razorline Riot, Kamera auf Kart 1, harte Landung der Rampe bei 7,6 s (`landing`, je Hinterrad 6 Funken): **orange Funken seitlich der Hinterräder**, nach etwa 0,3 s weg. Die blauen stehenden Stäbe sind die bestehenden Boost- und Landungsfunken des eigenen Karts.
+* **`sparks/spark-metal-landing.jpg`**: dieselbe Strecke, Landung auf der Metall-Abkürzung `catwalk_cut` bei 53,58 s (`metal: true`): **weiß-blaue Funken** hinter und neben dem Kart (+0,10 bis +0,50 s), daneben die orangen Stäbe des bestehenden Landungsfeedbacks.
+* **Harmloser Kontakt, Überholen, Massenstart:** als Bild gibt es dafür nichts zu zeigen, weil nichts entsteht; belegt durch die Zählung oben (31, 25, 106, 14, 20 abgewiesene kleine Ereignisse) und den Test (3 m/s und ein Überholen: keine Anfrage).
+* Grenze der Bilder: die Funken sind klein (Abschnitt 8); die Bildzeit ist über `CAPSPARK` und Kameraschnitte auf etwa 0,1 s ausgerichtet (die Landungsbilder der langen Aufnahme brauchten eine Zeitkorrektur von 0,6 s, im Bild an der HUD-Zeit abgelesen).
+
+## 6. Testfälle
+
+`tests/vfx_sparks.lua` (reine Lua-Logik mit nachgebauter Engine-API, gegen die **echten** Quellen: den Kontaktauflöser `race/contact.lua`, die echten Strecken, den echten Pool-Code), **PASS**, 1 483 Prüfungen:
+
+| Fall | Prüft |
+|---|---|
+| Daten | jeder Funkentyp hat ein Gate-Profil; Schwellen liegen auf dem Raster des Audios (5 m/s = `medium`); Landeschwelle 12 m/s liegt über dem Audio-`heavy`; Farben im Bereich |
+| Wandstil, Wandpunkt (fünf Strecken, alle Knoten im Abstand 17, beide Seiten) | der Punkt liegt **auf der Wandfläche** (Querkoordinate auf 1e-6), die Richtung ist ein Einheitsvektor in Fahrtrichtung und dreht sich mit ihr, ein Kart in der Straßenmitte hat **keinen** Wandpunkt; Cathedral: `stone` auf 24 bis 63, `rail` auf 64 bis 97, `heavy` überstimmt, sonst Metall |
+| Kart gegen Kart (echter Auflöser, 40 Ticks Überlappung) | **eine** Garbe je Episode (nicht eine je Tick), am Mittelpunkt, in Gleitrichtung, in Karthöhe; Berührung mit 3 m/s: **nichts**; ein **Überholen** nebeneinander (24 gegen 22 m/s, 120 Ticks): **nichts**; ein Kart im Ziel: nichts; ein Kontakt 100 m vom verfolgten Kart: nichts, Grund `far` |
+| Wand | harter Treffer: eine Garbe, 0,2 m auf der Straßenseite der Wandfläche, längs der Wand, **kein Tempo in die Wand**, etwas von der Wand weg; fünf Wiederholungen: eine Garbe; später ein neuer, härterer Treffer: neue, nicht kleinere Garbe; harmlose Berührung (3 m/s, Tangential 2 m/s): nichts; Schleifen ab 4 m/s: kleine Garbe, Wiederholungen gefaltet, nach der Ruhezeit ein stärkeres Schleifen; Rückfall ohne Wand in 2,2 m; Cathedral-Stein: nichts (Grund `stone`), Cathedral-Schiene: Funken |
+| Landung | 13 m/s: je Hinterrad eine Garbe hinter der Mitte, am Rad, am Boden, warme Farbe, zusammen höchstens 12; 10 m/s ohne Metall: nichts; Kleinhüpfer und weiche Landung: nichts; Metall mit 10 m/s: Funken, weiß-blau; Metall mit 5 m/s: nichts; zwei gleichzeitige `land`: eine Landung |
+| Qualität, reduzierte Darstellung | volle Garbe bei einem harten Treffer; Stufe ohne Funken: keine; reduzierte Blitze: ≤ 5 Funken |
+| Pool | eine Garbe legt **kein neues Objekt** an; zehn Funken für eine Garbe von zehn; kurze Lebensdauer; freie Einträge zuerst; voller Pool bleibt bei 18; Funken bewegen sich, **liegen längs der Flugrichtung**, nie unter dem Boden, nach einer Sekunde alle weg und unter die Welt geparkt; Drift-Funken unverändert (steigend, aufrecht); **Drift-Funken überschreiben keinen Kontaktfunken**, ein Pool voller Kontaktfunken bleibt ihrer; deterministisch; Qualität 0,5 halbiert die Garbe |
+| Pause, Neustart, Wiedergabe | Pause hält die Funken an; Neustart leert alle Funken, die erste Garbe des neuen Rennens funkt sofort (kein Rest des Abstands); Wiedergabe-Bus: ein Hörersatz je Bus, keine Funken |
+| **Entkopplung** | dasselbe 14-s-Rennen mit zwölf Karts (Seed 731) mit und ohne die Funkenhörer: **die Summe der Kartzustände ist identisch**, die Kontaktdaten sind dieselben |
+
+`tests/test_vfx_sparks.py` (6): die drei gehörten Ereignisse haben je eine Sendestelle; jeder Typ hat Profil und Schwelle; **nur `effects.new` erzeugt Objekte** (ein `factory.create`, Pool 18) und `hits.lua` keines; kein `math.random` in `hits`, `effects`, `gate`, `material`; **kein Spielmodul der Simulation** (kart, race, ai, pit, weather, rewind, track) bindet `core.feedback` ein; die Wandregel steht wörtlich in den Streckenbauern.
+Dazu `tests/vfx_events.lua` (Hörerzählung: `land` 2, `significant_collision` und `wall_contact` je 1 je Bus, auch nach mehrfachem Binden), `tests/track_material.lua`, `tests/test_validate_suite.py` (118 Lua-Module).
+
+## 7. Skalierung mit zwölf Fahrern, Kosten
+
+* **Massenstart:** in den ersten 10 s eines zwölfköpfigen Starts sind es 7 Funkenanfragen (Razorline Riot, Rampe nahe dem Start).
+* **Pool:** nie mehr als 18 lebende Funken, auch wenn mehrere Garben zusammenfallen (Spitzenwert in der Zählung: 18 = der Pool voll, danach nimmt eine neue Garbe die ältesten). **Kein zusätzliches Objekt.**
+* **CPU** (`tools/vfx_surface_bench.lua`, Lua 5.4 des Testläufers, **nicht** LuaJIT: Obergrenze): zwölf harmlose Berührungsereignisse je Bild (alle unter jeder Schwelle) **9 µs**; eine Garbe aus zwölf Funken **36 µs** (einmal je Treffer); die Bewegung eines vollen Pools **44 µs je Bild** (18 Funken mit Position, Drehung und Maßstab; in der Engine kommen die `go.*`-Aufrufe dazu, nicht gemessen). Zusammen im ungünstigsten Fall unter 0,5 % des 60-Hz-Budgets.
+* **Bildrate in der Engine:** Aufnahmen à 90 s (Landungen) und à 12 s (Wand) mit zwölf Karts, 1280×720, Vulkan auf der Radeon 890M: **5 400 von 5 400 (bzw. 720 von 720) Bildern einzigartig, 0 Duplikate, größte Lücke 16,67 ms** (`dev_lib.media.verify`). Das zeigt, dass es in diesen Rennen keinen Einbruch unter 60 fps gab, **nicht** wie viel Luft darüber bleibt. GPU-Zeit: **`NOT MEASURED`** (die Funken sind undurchsichtige Modelle im vorhandenen Pool, keine Überblendung).
+
+## 8. Grenzen, Integrationsbedarf, Übergabe
+
+* **`BLOCKED`:** eine echte Kontaktposition und Wandnormale an der Bande (das Bullet-Skript sendet beide nicht); der Ort ist aus der Streckengeometrie abgeleitet (genau für die Straßenrandbande, Rückfall sonst). Eine exakte Lösung wäre ein zusätzliches Feld in `body.script` (Physikdatei, Freigabe nötig).
+* **Offen:** die Funken sind **klein** (Stäbe von 0,4 bis 0,6 m, 0,2 bis 0,45 s) und aus einigem Abstand ein Aufblitzen, keine Wolke. Das ist bewusst (nichts verdeckt Gegner, Kerb oder Warnsignale), kann aber über `sparks.size`, `max_count`, `life` in einer Zeile größer gemacht werden.
+* **Wandfunken auf Frostfire Run:** die Daten nennen dort denselben „metal-barrier“-Bausatz wie auf den anderen Strecken; im Bild stehen dort Holzzäune und Schneeblöcke. Das Wandmaterial ist **nicht belegt**; die Funken gelten dort wie auf den Metallstrecken (`NOT TESTED` im Bild auf Frostfire Run).
+* **`NOT IMPLEMENTED`:** Steinsplitter an den Stein-Abschnitten der Cathedral, Funken in der Riff-Rewind-Wiedergabe, Metall-Funkenfarbe an der Bande, Funken bei Boxen- und Routenwänden mit eigenem Ort.
+* **`NOT TESTED`:** OpenGL, Koop-Splitscreen, die Wand auf den anderen vier Strecken im Bild (nur Iron Chorus), ein Kart-Kontakt mit **mehr als zwei** Karts.
+* Die bestehenden Landungsfunken (sechs aufrechte Stäbe, `effects.lua`) bleiben als „Rückmeldung“ des eigenen Karts erhalten; die harten Landungen bekommen **zusätzlich** die Kontaktfunken.
+* Übergabe: AP-10 (Sprung, Flug, Landung) nutzt dieselben `land`-Daten; die Schwelle 12 m/s ist dort die Grenze für „Aufsetzer“.
+
+## 9. Dateien und Befehle
+
+```
+python3 tools/validation/run_lua.py tests/vfx_sparks.lua           # (mit dem Prelude des Suite-Läufers; ./tools/validate führt es)
+python3 tools/validation/run_lua.py tools/vfx_sparks_census.lua 100 razorline_riot
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD
+tools/vfx_surface_capture.py capture --scenario spark_wall|spark_graze|spark_field --label new --out DIR [--kart N]
+```
