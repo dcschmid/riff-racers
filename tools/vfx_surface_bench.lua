@@ -143,3 +143,47 @@ do
     end)
     print(string.format("%-44s %10s %10.2f","sparks: advance of a pool full of sparks","-",adv))
 end
+-- AP-10: what the take-off and touch-down puffs cost the CPU per frame: tyres.step with a puff pending in every step against none (the worst case: twelve karts, every frame), and the listener of a landing
+-- that the gate refuses (the usual one) against one it accepts.
+do
+    local effects_events=require "game.core.audio.events"
+    local tyres=new_tyres
+    local jumps=require "game.core.feedback.jumps"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local track=require(catalog.track("razorline_riot").runtime_module);query.prepare(track)
+    local function bench_step(puff)
+        return median(function()
+            local karts=karts_of("road",0)
+            local states={};for i=1,12 do states[i]=tyres.new() end
+            local clock=os.clock()
+            for _=1,FRAMES do
+                for i=1,12 do
+                    local k=karts[i];k.z=k.z+k.vz*DT
+                    if puff then tyres.puff(states[i],.8) end
+                    tyres.step(states[i],k,DT,1,"asphalt")
+                end
+            end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+    end
+    local base,with=bench_step(false),bench_step(true)
+    print(string.format("%-44s %10.2f %10.2f %7.2fx","tyres.step: a puff in every step (12 karts)",base,with,with/base))
+    local karts={}
+    for i=1,12 do local p=track.points[20+i*10];karts[i]={x=p.x,y=0,z=p.z,vx=20,vz=0,yaw=p.yaw,speed=20,grounded=true,surface="road",track_node=20+i*10,track_lateral=0,ride=.28} end
+    local session={bus=effects_events.new(),karts=karts,track=track,race={drivers={},elapsed=1},humans={[1]={entrant_id=1}},tyres={},mode="solo"}
+    for i=1,12 do session.race.drivers[i]={finished=false};session.tyres[i]=tyres.new() end
+    jumps.bind(session)
+    local refused=median(function()
+        local clock=os.clock()
+        for _=1,FRAMES do for i=1,12 do effects_events.emit(session.bus,"land",{driver_id=i,airtime=.02,impact_speed=.5}) end end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","jumps: 12 bump landings per frame (refused)","-",refused))
+    local accepted=median(function()
+        local clock=os.clock()
+        for n=1,FRAMES do session.race.elapsed=n*.5;effects_events.emit(session.bus,"land",{driver_id=1,airtime=1.2,impact_speed=10,ramp_id="x"}) end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","jumps: one accepted landing (gate + puff)","-",accepted))
+end

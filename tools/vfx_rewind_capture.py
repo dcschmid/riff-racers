@@ -29,7 +29,7 @@ from vfx_drift_capture import cut_frame  # noqa: E402
 from vfx_lifecycle_run import Driver  # noqa: E402
 
 FIXTURE = '8:pass:2;18:close:3;28:shortcut;38:pass:4;48:close:5;58:shortcut'
-CAPSPARK = re.compile(r'CAPSPARK (\{.*\})')
+CAPSPARK = re.compile(r'CAP(?:SPARK|JUMP) (\{.*\})')       # the contact sparks (AP-09) and the take-off / touch-down puffs (AP-10)
 
 
 def sparks_in(text):
@@ -89,9 +89,9 @@ def run(args):
     derived = sparks_in(log[start:])
     result['ffmpeg'] = {'returncode': grab.returncode, 'stderr': err_text[:300], 'grab_started': round(t0, 3), 'playback_wall_s': round((end or time.time()) - t0, 2)}
     result['clips'] = [l.split('REWIND_NATIVE ')[1] for l in log.splitlines() if 'REWIND_NATIVE clip=' in l]
-    result['live_sparks_kart1'] = [{k: s.get(k) for k in ('t', 'k', 'n', 'x', 'z', 'debris', 'metal')} for s in live if s.get('d') == 1]
+    result['live_sparks_kart1'] = [{k: s.get(k) for k in ('t', 'k', 'n', 'x', 'z', 'debris', 'metal', 'a', 'm')} for s in live if s.get('d') == 1]
     result['live_sparks_all'] = len(live)
-    result['derived_sparks'] = [{k: s.get(k) for k in ('d', 'k', 'n', 'x', 'z', 'w', 'debris', 'metal')} for s in derived]
+    result['derived_sparks'] = [{k: s.get(k) for k in ('d', 'k', 'n', 'x', 'z', 'w', 'debris', 'metal', 'a', 'm')} for s in derived]
     result['errors'] = [l for l in log.splitlines() if 'ERROR:SCRIPT:' in l or 'ERROR:RESOURCE:' in l][:5]
     result['media'] = media.verify(video, expect_fps=60, expect_size=size) if video.is_file() else 'NO VIDEO'
     result['frames'] = []
@@ -102,7 +102,7 @@ def run(args):
             anchors.append(dict(s, kinds=[s['k']]))
         elif s['k'] not in anchors[-1]['kinds']:
             anchors[-1]['kinds'].append(s['k'])
-    result['anchors'] = [{'w': a['w'], 'd': a['d'], 'kinds': a['kinds'], 'x': a['x'], 'z': a['z']} for a in anchors]
+    result['anchors'] = [{'w': a['w'], 'd': a['d'], 'kinds': a['kinds'], 'x': a.get('x'), 'z': a.get('z')} for a in anchors]
     for index, a in enumerate(anchors[:args.episodes]):
         for off in args.offsets:
             vt = a['w'] - t0 + off

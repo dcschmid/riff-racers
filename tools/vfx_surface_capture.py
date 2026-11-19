@@ -88,10 +88,45 @@ SCENARIOS = {
         track='iron_chorus', seconds=12, kart=1, rig='rear34', weather=['racing.weather=off'],
         review=['racing.review_node=362', 'racing.review_speed=22', 'racing.review_lane=0', 'racing.review_input=throttle:0-60,left:1.0-2.2', 'racing.review_coop=1'], spark=True, coop=True,
         offsets=[-0.1, 0.0, 0.08, 0.2, 0.4], episodes=1),
+    # AP-10: a controlled jump: the player's kart is put on the racing line before a ramp (racing.review_node / review_lane) and drives straight at it. `events` names the game events whose moments are cut
+    # (jump = take-off, land = touch-down) with the offsets (s) around each; the lane picks the ramp (the normal lane lands at 9 to 11 m/s, the risk lane at 12.5 to 16).
+    'jump_razor_normal': dict(
+        title='jump: Razorline Riot, kicker normal lane (node 21, lane -5), 22 m/s, throttle only',
+        track='razorline_riot', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=12', 'racing.review_speed=22', 'racing.review_lane=-5', 'racing.review_input=throttle:0-60'],
+        events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
+    'jump_razor_risk': dict(
+        title='jump: Razorline Riot, kicker risk lane (node 21, lane 4.9), 22 m/s, throttle only',
+        track='razorline_riot', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=12', 'racing.review_speed=22', 'racing.review_lane=4.9', 'racing.review_input=throttle:0-60'],
+        events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
+    'jump_iron': dict(
+        title='jump: Iron Chorus, speaker ramp normal lane (node 329, lane -5), 22 m/s, throttle only',
+        track='iron_chorus', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=320', 'racing.review_speed=22', 'racing.review_lane=-5', 'racing.review_input=throttle:0-60'],
+        events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
+    'jump_ice': dict(
+        title='jump: Frostfire Run, valhalla ramp normal lane (node 283, lane -5.5), 22 m/s, throttle only, dry',
+        track='frostfire_run', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=280', 'racing.review_speed=22', 'racing.review_lane=-5.5', 'racing.review_input=throttle:0-60'],
+        events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
+    'jump_cath': dict(
+        title='jump: Into the Cathedral, gap ramp normal lane (node 274, lane -5), 22 m/s, throttle only',
+        track='cathedral_of_ash', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=265', 'racing.review_speed=22', 'racing.review_lane=-5', 'racing.review_input=throttle:0-60'],
+        events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
+    'jump_forge': dict(
+        title='jump: Thunderforge, hammer ramp normal lane (node 188, lane -5.5), 22 m/s, throttle only',
+        track='machine_reign', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
+        review=['racing.review_node=184', 'racing.review_speed=22', 'racing.review_lane=-5.5', 'racing.review_input=throttle:0-60'],
+        events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
     'spark_field': dict(
         title='twelve AI karts, dry (Razorline Riot, camera on kart 1): the contact sparks of the field',
         track='razorline_riot', seconds=90, kart=1, rig='rear34', weather=['racing.weather=off'],
         field=True, spark=True, offsets=[0.0, 0.1, 0.25, 0.5], episodes=3),
+    'jump_field': dict(
+        title='twelve AI karts, dry (Razorline Riot, camera on kart 1: the followed kart decides which landings ask for a puff): the touch-down puffs of the field', track='razorline_riot', seconds=90, kart=1, rig='rear34', weather=['racing.weather=off'],
+        field=True, event='land', offsets=[-0.1, 0.0, 0.1, 0.25, 0.5, 1.0], episodes=2),
     'wet_field': dict(
         title='wet road, twelve AI karts (Razorline Riot, wet_road preset, camera on kart 2): landings', track='razorline_riot', seconds=90, kart=2, rig='rear34', weather=['racing.weather_preset=wet_road'],
         field=True, event='land', offsets=[0.0, 0.1, 0.25, 0.5, 1.0], episodes=3),
@@ -116,6 +151,8 @@ def parse(text, kart):
             events.append({'e': data.get('e'), 'driver': data.get('driver_id'), 't': data.get('t'), 'w': data.get('w'), 'airtime': data.get('airtime')})
         elif tag == 'CAPSPARK':
             events.append({'e': 'spark_' + data.get('k', ''), 'driver': data.get('d'), 't': data.get('t'), 'w': data.get('w'), 'airtime': None, 'n': data.get('n'), 'metal': data.get('metal'), 'i': data.get('i')})
+        elif tag == 'CAPJUMP':
+            events.append({'e': 'puff_' + data.get('k', ''), 'driver': data.get('d'), 't': data.get('t'), 'w': data.get('w'), 'airtime': None, 'a': data.get('a'), 'm': data.get('m')})
         elif tag == 'CAPCAM':
             cams.append(data)
         elif tag == 'CAP':
@@ -215,6 +252,16 @@ def capture(args):
         for index, ev in enumerate(anchors[:spec['episodes']]):
             for off in spec['offsets']:
                 jobs.append(('e%d_%04d' % (index + 1, int(round((off + 1) * 1000))), ev['w'] + off, '%s +%.2f s (race %.2f s)' % ('+'.join(k.replace('spark_', '') for k in ev['kinds']), off, ev['t'])))
+    elif spec.get('events'):          # a controlled jump: the first take-off and the first touch-down of the camera's kart
+        anchors = []
+        for name, offsets in spec['events'].items():
+            hit = next((x for x in events if x['e'] == name and x['driver'] == spec['kart'] and x['t'] < cut_at - 1), None)
+            if hit:
+                anchors.append(dict(hit, offsets=offsets))
+        result['anchor_events'] = anchors
+        for index, ev in enumerate(anchors):
+            for off in ev['offsets']:
+                jobs.append(('%s_%+04d' % (ev['e'], int(round(off * 100))), ev['w'] + off, '%s %+.2f s (race %.2f s%s)' % (ev['e'], off, ev['t'], ', flight %.2f s' % ev['airtime'] if ev.get('airtime') else '')))
     elif spec.get('field'):
         mine = [x for x in events if x['e'] == spec['event'] and x['driver'] == spec['kart'] and x['t'] < cut_at - 2 and (x.get('airtime') or 1) >= .2]
         result['anchor_events'] = mine
