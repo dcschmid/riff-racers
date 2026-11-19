@@ -15,6 +15,12 @@
     "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0},
     "frostfire_run": {"intensity": 1.0, "max_active_scale": 1.0}
   },
+  "dust": {
+    "note": "Tyre dust (Sprint 3, AP-08), a design choice, not a measurement. The colour of a track's dust is its floor colour (palette.ground) lifted: ground * blend + lift (on the pale snow floor of Frostfire Run this reads as a light powder haze; a darker colour was tried and looked like dirt on snow). share: how much of the full dust each material throws; ground is full, the hard shoulder deck throws a light grit, everything else none.",
+    "blend": 0.5,
+    "lift": 0.42,
+    "share": {"ground": 1.0, "deck": 0.45}
+  },
   "profiles": {
     "drift_start": {
       "source": {"type": "bus", "event": "drift_start", "payload": ["driver_id"]},

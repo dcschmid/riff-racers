@@ -78,13 +78,16 @@ for _,id in ipairs(ids) do
         local k=kart_at(track,10,0)
         check(material.of(track,k,route.id,metal)==(metal[route.id] and "metal" or "route"),id..": route "..route.id.." is "..(metal[route.id] and "metal" or "route"))
     end
-    -- dust: the floor colour of the track, lifted, never darker than the floor, inside 0..1
+    -- dust: the floor colour lifted (lighter than the floor it comes from, inside 0..1)
     local dust=material.dust_color(track)
     for i=1,3 do check(dust[i]>=track.palette.ground[i] and dust[i]<=1,id..": the dust is lighter than the floor it comes from") end
     print(string.format("%-18s asphalt %5d kerb %5d deck %5d ground %5d  metal routes %d  dust %.2f %.2f %.2f",id,seen.asphalt or 0,seen.kerb or 0,seen.deck or 0,seen.ground or 0,(function() local n=0 for _ in pairs(metal) do n=n+1 end return n end)(),dust[1],dust[2],dust[3]))
 end
 -- no off-road kart without a position (before the race manager has stepped) falls to the generic ground, and a track without palette gets the default dust
 check(material.of({points={{x=0,z=0,yaw=0,dx=0,dz=1,length=1}},width=10,shoulder=3},{surface="offroad",x=0,z=0},nil,nil)=="ground","an off-road kart without a track position is on the ground")
+-- the dust share per material: ground full, deck light, the rest none
+check(material.dust_share("ground")==1 and material.dust_share("deck")>0 and material.dust_share("deck")<1,"ground full, deck a light grit")
+for _,m in ipairs({"kerb","asphalt","pit","route","metal","nothing"}) do check(material.dust_share(m)==0,m..": no dust") end
 check(material.dust_color({})[1]==material.DUST_DEFAULT[1] and material.dust_color(nil)[3]==material.DUST_DEFAULT[3],"a track without palette gets the default dust")
 
 -- Isolation: the material is a pure read. The same twelve-kart race, seed 731, 14 s, is identical with and without the material being asked for every kart on every step.

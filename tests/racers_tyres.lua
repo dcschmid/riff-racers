@@ -332,13 +332,19 @@ tyres.step(tn,kn,DT,1)
 assert(math.abs(tn.trail_ground[8]-2.82)<1e-9,"and fills it again from the first value")
 print("RACERS TYRES DUST PASS: dust beside the road, ramps, no dust standing, flying, reversing, on road or wet, slide, respawn, restart, ground height of the trail")
 
--- the material decides where dust is thrown: only on the ground; any other material (kerb, deck, asphalt ...) is hard, whatever the handling's surface says; without a material the generic default holds
-for material,expected in pairs({ground=true,kerb=false,deck=false,asphalt=false,pit=false,metal=false}) do
+-- the material decides how much dust is thrown (vfx.json dust.share): the ground all of it, the shoulder deck a light grit, the kerb, asphalt, pit and metal none; without a material the generic default holds
+local function dust_on(material)
     local tm,km=tyres.new(),ground_kart()
     for _=1,120 do km.z=km.z+km.vz*DT;tyres.step(tm,km,DT,1,material) end
-    assert((tm.dust>.3)==expected,material..": dust "..tm.dust.." (expected "..tostring(expected)..")")
+    return tm.dust
 end
+local full=dust_on("ground")
+local grit=dust_on("deck")
+assert(full>.55 and full<=tyres.DUST_PEAK+1e-6,"the ground throws the full dust (at 20 m/s, not slid): "..full)
+assert(grit>.15*full and grit<.6*full,"the shoulder deck throws a lighter grit, about the deck share of the ground: "..grit.." / "..full)
+for _,material in ipairs({"kerb","asphalt","pit","metal","route"}) do assert(dust_on(material)==0,material..": hard, no dust") end
+assert(math.abs(dust_on(nil)-full)<1e-9,"without a material an off-road kart counts as ground (the generic default)")
 local tg2,kg2=tyres.new(),ground_kart({surface="road"})
 for _=1,120 do kg2.z=kg2.z+kg2.vz*DT;tyres.step(tg2,kg2,DT,1,"ground") end
 assert(tg2.dust>.3,"a material of ground is trusted even when the handling's surface says road (the material is the finer source)")
-print("RACERS TYRES MATERIAL PASS: dust only on the ground material, none on kerb, deck, asphalt, pit, metal; the generic default without a material")
+print("RACERS TYRES MATERIAL PASS: full dust on the ground, a light grit on the shoulder deck, none on kerb, asphalt, pit, metal, route; the generic default without a material")

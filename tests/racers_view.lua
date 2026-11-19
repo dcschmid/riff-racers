@@ -469,7 +469,7 @@ local ok,err=pcall(function()
         local kerb=run(flat,.3)
         assert(kerb.material=="kerb" and kerb.dust==0,"the kerb is hard: no dust ("..tostring(kerb.material)..")")
         local deck=run(high,2.5)
-        assert(deck.material=="deck" and deck.dust==0,"the shoulder deck of an elevated run is hard: no dust ("..tostring(deck.material)..")")
+        assert(deck.material=="deck" and deck.dust>0 and deck.dust<.6*g.dust,"the shoulder deck of an elevated run throws a light grit, less than the ground ("..tostring(deck.material).." "..deck.dust.." / "..g.dust..")")
     end
     for id,original in pairs(borrowed) do local view=definitions.driver(id);for k in pairs(view) do view[k]=nil end;for k,v in pairs(original) do view[k]=v end end
     for id in pairs(fixture_assets) do definitions.data.driver_assets[id]=nil end

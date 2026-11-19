@@ -6,15 +6,15 @@
 --   route     a shortcut route the kart is on                                                                     game/core/track/routes.lua (state.active)
 --   metal     a shortcut route the audio world lists as metal (`metal_routes`: catwalk_cut, furnace_cut, ...)    game/content/audio/worlds/*.json, game/core/audio/feedback.lua
 --   kerb      the kerb ribbon: from the road edge to .525 m beyond it (the ribbon is built at +.075 .. +.525)     tools/blender/build.py `road_edges`
---   deck      beside the kerb, on an ELEVATED run: the shoulder deck under the shoulders (to shoulder + .5 m)    tools/asset_import/track_geometry.py `deck_geometry`
+--   deck      beside the kerb, on an ELEVATED run: the shoulder deck under the shoulders (to shoulder + .5 m)    tools/asset_import/track_geometry.py `deck_geometry` (a light grit of dust, see dust_share)
 --   ground    beside the kerb on a flat run, and everywhere else off the road: the arena floor, one colour per track (palette.ground)
 -- Gras, gravel and sand do not exist in these tracks: nothing in the track data tells them from the floor, so they are not classes. The kerb is 0.45 m wide: a kart is on the kerb only while its
 -- centre is. tests/track_material.lua pins every class against `query.surface`; tests/test_track_material.py pins the constants against the builders' source.
 local pitlane=require "game.core.track.pitlane"
+local vfx=require "game.content.foundation.vfx"       -- the dust design data (foundation/vfx.json "dust": blend, lift, share)
 local M={}
 M.ASPHALT,M.PIT,M.ROUTE,M.METAL,M.KERB,M.DECK,M.GROUND="asphalt","pit","route","metal","kerb","deck","ground"
 M.KERB_OUTER=.525            -- m beyond the road half width where the kerb ribbon ends (tools/blender/build.py road_edges: width/2 + .075 .. width/2 + .525)
-M.DUST_BLEND,M.DUST_LIFT=.5,.42     -- dust = ground * BLEND + LIFT: lighter than the floor it comes from (the only numbers of this module that are a choice, not a rule of the builders; .6/.32 was invisible on the pale floor of Frostfire Run)
 M.DUST_DEFAULT={.74,.63,.48}        -- a track without a palette
 -- A segment (1-based node) is elevated when it carries a height or a change of height: the rule of track_geometry.py `elevated` for one segment.
 function M.elevated(track,node)
@@ -45,13 +45,17 @@ function M.of(track,k,route,metal)
     if out<=M.KERB_OUTER then return M.KERB end
     return M.elevated(track,node) and M.DECK or M.GROUND
 end
--- The colour of the dust a kart throws on this track's ground: its palette ground colour, lifted so that it reads against the floor it came from. {r,g,b}
+-- How much of the full dust a kart on this material throws (0..1): the ground all of it, the shoulder deck a light grit (a hard slab, but on Into the Cathedral, Thunderforge and Frostfire Run nearly
+-- everything a kart can reach beside the kerb is deck, so without it leaving the road would be silent there), the kerb, the asphalt, the pit lane and the routes none. Data: vfx.json "dust.share".
+function M.dust_share(material) return vfx.dust.share[material] or 0 end
+-- The colour of the dust on this track, {r,g,b}: its palette ground colour lifted (ground * blend + lift, vfx.json "dust") so that it reads against the floor it comes from.
 function M.dust_color(track)
     local ground=track and track.palette and track.palette.ground
     if not ground then return M.DUST_DEFAULT end
     local out={}
+    local blend,lift=vfx.dust.blend,vfx.dust.lift
     for i=1,3 do
-        local v=ground[i]*M.DUST_BLEND+M.DUST_LIFT
+        local v=ground[i]*blend+lift
         out[i]=v>1 and 1 or v
     end
     return out
