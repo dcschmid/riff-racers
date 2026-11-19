@@ -92,7 +92,7 @@ function M.attach(self,session)
     end
     -- the contact sparks (AP-09, game/core/feedback/hits.lua): one CAPSPARK line per spark request, so a frame can be cut at the moment a contact really threw sparks
     require("game.core.feedback.hits").log=function(kind,cue,req)
-        emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,x=round(req.x,1),z=round(req.z,1)})
+        emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,debris=req.debris,x=round(req.x,1),z=round(req.z,1)})
     end
 end
 local function sample(st,session)

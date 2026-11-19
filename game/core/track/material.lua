@@ -61,13 +61,13 @@ function M.dust_color(track)
     return out
 end
 -- The barrier along the road at `node`, as far as the track data says: the Cathedral names stretches (`barrier_zones`: stone, rail, heavy; the later zone wins, like the builder
--- tools/blender/metal_props.py modular_barriers); every other track has the metal barrier kit. Nothing says more than that (Frostfire Run's kit is named metal in its data like the others).
+-- tools/blender/metal_props.py modular_barriers); every other track has the metal barrier kit unless vfx.json says otherwise (sparks.walls.tracks: Frostfire Run's blocks are snow and ice, not steel).
 function M.wall_style(track,node)
     local style
     for _,zone in ipairs(track and track.barrier_zones or {}) do
         if node and zone.nodes and zone.nodes[1]<=node and node<=zone.nodes[2] then style=zone.style end
     end
-    return style or "metal"
+    return style or vfx.sparks.walls.tracks[track and track.id or ""] or vfx.sparks.walls.default
 end
 -- Where a kart that touches the barrier touches it, derived from the road geometry the builders use (walls stand at width/2 + shoulder, 0.5 m thick: tools/asset_import/track_geometry.py geometry()):
 -- returns x, z (the face of the wall nearest the kart), the unit direction along the road in the kart's direction of travel (tx, tz) and the side (+1/-1), or nil when the kart is not within

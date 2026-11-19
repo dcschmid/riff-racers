@@ -18,6 +18,7 @@ function M.bind(state,session)
     for _,p in ipairs(state.pool) do p.time=0; go.set_position(vmath.vector3(0,-100,0),p.id) end
     -- One listener set per bus and state (the idiom of the racers view and the reaction controller): a Riff Rewind playback binds at its start, at every cut and again on the LIVE
     -- bus when it ends, and each of those calls used to add four more listeners to a bus that already had them. The reset above still runs every time.
+    if state.hits then hits.reset(state.hits) end             -- every bind is a start or a cut: no cooldown and no previous frame of the old moment
     session.bus.bound=session.bus.bound or {}
     if session.bus.bound[state] then return end
     session.bus.bound[state]=true
@@ -50,6 +51,8 @@ function M.spawn(state,k,color,side)
 end
 function M.step(state,session,dt)
     if session.race.paused then return end
+    -- A Riff Rewind playback has no events: the contacts are derived from the recorded kart states (hits.derive)
+    if session.rewind_playback and state.hits then hits.derive(state.hits,session,dt) end
     -- Decorative spark spawn interval follows the quality spark density (1 = .055 s); drift tiers, boost and cues are unchanged.
     local interval=.055/math.max(.25,require("game.render.quality").current().sparks)
     for id,p in ipairs(state.players) do
@@ -112,6 +115,10 @@ end
 -- A burst of contact sparks (AP-09): `request` comes from game/core/feedback/hits.lua. Deterministic (its own seed, never the race's random numbers: the race never sees it). The quality tier's `sparks` share thins the count.
 function M.burst(state,request)
     local cfg=data.sparks
+    if request.debris then                       -- chips of a stone or ice barrier: slower, heavier, a little longer lived, smaller
+        local d=cfg.debris
+        cfg={gravity=d.gravity,life=d.life,size=d.size}
+    end
     local sparks=require("game.render.quality").current().sparks or 1
     local count=math.max(1,math.floor(request.count*math.min(1,sparks)+.5))
     state.bursts=state.bursts+1

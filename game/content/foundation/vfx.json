@@ -25,7 +25,18 @@
       "wall_scrape": {"min": 4.0, "max_count": 8},
       "landing": {"min": 12.0, "metal_min": 9.0, "max_count": 12}
     },
-    "colors": {"warm": [1.0, 0.78, 0.35], "hot": [1.0, 0.93, 0.72], "metal": [0.82, 0.93, 1.0]}
+    "colors": {"warm": [1.0, 0.78, 0.35], "hot": [1.0, 0.93, 0.72], "metal": [0.82, 0.93, 1.0]},
+    "walls": {
+      "note": "What the roadside barrier is made of decides the effect. The Cathedral names its stretches in its track data (barrier_zones: stone, rail, heavy); every other track has the metal kit. Frostfire Run's data names the same kit, but the model (assets/processed/metal/ff-barrier-a/b.glb) is snow-capped blocks in snow white, ice blue, brown and dark blue-grey with orange panels, and the picture shows no steel: a design decision, it throws ice chips, not sparks. effect: sparks (the warm sparks, white-blue for a kart on a metal route) or chips (pieces of the wall's own colour).",
+      "default": "metal",
+      "tracks": {"frostfire_run": "ice"},
+      "styles": {
+        "metal": {"effect": "sparks"}, "rail": {"effect": "sparks"}, "heavy": {"effect": "sparks"},
+        "stone": {"effect": "chips", "color": [0.70, 0.62, 0.50]},
+        "ice": {"effect": "chips", "color": [0.30, 0.62, 1.0]}
+      }
+    },
+    "debris": {"share": 0.8, "speed_base": 3.5, "speed_gain": 4.5, "life": [0.3, 0.55], "gravity": 18.0, "size": [0.8, 1.3]}
   },
   "dust": {
     "note": "Tyre dust (Sprint 3, AP-08), a design choice, not a measurement. The colour of a track's dust is its floor colour (palette.ground) lifted: ground * blend + lift (on the pale snow floor of Frostfire Run this reads as a light powder haze; a darker colour was tried and looked like dirt on snow). share: how much of the full dust each material throws; ground is full, the hard shoulder deck throws a light grit, everything else none.",
