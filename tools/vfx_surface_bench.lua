@@ -187,3 +187,35 @@ do
     end)
     print(string.format("%-44s %10s %10.2f","jumps: one accepted landing (gate + puff)","-",accepted))
 end
+-- AP-11: what the relevance rank costs the CPU per call: hits.relevance for twelve karts, and gate.accept with a rank against without (an accepted cue and a refused one).
+do
+    local gate=require "game.core.feedback.gate"
+    local hits=require "game.core.feedback.hits"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local track=require(catalog.track("razorline_riot").runtime_module);query.prepare(track)
+    local karts={}
+    for i=1,12 do local p=track.points[20+i*4];karts[i]={x=p.x,y=0,z=p.z} end
+    local session={karts=karts,humans={[1]={entrant_id=1}}}
+    local rel=median(function()
+        local clock=os.clock()
+        for _=1,FRAMES do for i=1,12 do hits.relevance(session,karts[i],60) end end
+        return (os.clock()-clock)/FRAMES*1e6
+    end)
+    print(string.format("%-44s %10s %10.2f","hits.relevance, twelve karts","-",rel))
+    local function accept_cost(rank,refuse)
+        return median(function()
+            local g=gate.new{track="razorline_riot"}
+            local clock=os.clock()
+            for n=1,FRAMES do
+                local now=refuse and 10 or n*2
+                gate.accept(g,"landing",{driver_id=(n%12)+1,airtime=1,impact_speed=10},now,"road",rank)
+            end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+    end
+    for _,case in ipairs({{"gate.accept: accepted cue",false},{"gate.accept: refused cue (kind full)",true}}) do
+        local plain,ranked=accept_cost(nil,case[2]),accept_cost(2,case[2])
+        print(string.format("%-44s %10.2f %10.2f %7.2fx",case[1].." (no rank / rank 2)",plain,ranked,ranked/plain))
+    end
+end
