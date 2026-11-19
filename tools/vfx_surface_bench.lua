@@ -219,3 +219,30 @@ do
         print(string.format("%-44s %10.2f %10.2f %7.2fx",case[1].." (no rank / rank 2)",plain,ranked,ranked/plain))
     end
 end
+-- AP-12: what the Iron Chorus arena atmosphere costs the CPU per frame: the swell's step (an edge check of the race state and one decay), the energy read of presentation.values with and without a swell,
+-- and the frame that throws the confetti (once per human finish).
+do
+    local cheer=require "game.core.environment.cheer"
+    local presentation=require "game.core.audio.presentation"
+    local function session_of(id)
+        local drivers={};for i=1,12 do drivers[i]={laps=1,finished=false} end
+        return {track={id=id,laps=3},race={phase="racing",paused=false,go_serial=1,drivers=drivers},humans={[1]={entrant_id=1}},
+            world={environment={section_energy={chorus=.82},solo_energy={chorus=.7}},music={bpm=148}},section="chorus",karts={{remix_time=0}},clock={time=10}}
+    end
+    for _,id in ipairs({"razorline_riot","iron_chorus"}) do
+        local s=session_of(id)
+        local st=cheer.new()
+        cheer.step(st,s,1/60)
+        local cost=median(function()
+            local clock=os.clock()
+            for _=1,FRAMES*4 do cheer.step(st,s,1/60) end
+            return (os.clock()-clock)/(FRAMES*4)*1e6
+        end)
+        print(string.format("%-44s %10s %10.3f","cheer.step ("..id..")","-",cost))
+    end
+    local s=session_of("iron_chorus");s.cheer=.5
+    local plain=session_of("razorline_riot")
+    local read=median(function() local clock=os.clock();for _=1,FRAMES*4 do presentation.values(s) end return (os.clock()-clock)/(FRAMES*4)*1e6 end)
+    local base=median(function() local clock=os.clock();for _=1,FRAMES*4 do presentation.values(plain) end return (os.clock()-clock)/(FRAMES*4)*1e6 end)
+    print(string.format("%-44s %10.3f %10.3f %7.2fx","presentation.values (no swell / swell)",base,read,read/base))
+end
