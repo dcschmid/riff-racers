@@ -542,7 +542,7 @@ do
     -- a Riff Rewind playback: its bus is empty, nothing is emitted, nothing is thrown; binding it again adds no listener
     local playback={bus=events.new(),karts=again.karts,mode="solo",race=again.race,track=again.track}
     effects.bind(state,playback);effects.bind(state,playback)
-    check(#playback.bus.listeners.significant_collision==1 and #playback.bus.listeners.land==2,"one listener set per bus, however often it is bound")
+    check(#playback.bus.listeners.significant_collision==1 and #playback.bus.listeners.land==3 and #playback.bus.listeners.jump==1,"one listener set per bus, however often it is bound")
     -- and the hits state of this bus is the one effects keeps
     check(state.hits~=nil,"the state keeps its hits")
 end
