@@ -1,6 +1,6 @@
-# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus, Arena-Atmosphäre
+# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität)
 
-Stand: 2026-11-19. Paket AP-12 (Phase D, Größe S). Dieses Dokument wächst mit den Streckenpaketen AP-13 bis AP-16 (je ein Abschnitt je Strecke); AP-12 ist der erste. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
+Stand: 2026-11-20. Pakete AP-12 und AP-13 (Phase D, Größe S). Dieses Dokument wächst mit den Streckenpaketen AP-14 bis AP-16 (je ein Abschnitt je Strecke); Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
 
 # 1. Iron Chorus
 
@@ -156,3 +156,153 @@ Geändert oder neu: `game/core/environment/cheer.lua` (neu), `game/core/audio/pr
 * **`NOT TESTED`:** OpenGL, Co-op-Splitscreen in der Engine (im Test: jede Flagge wirft ihr Konfetti), Regen auf Iron Chorus, die Auflösung 1280×800 (aufgenommen: 1280×720), ein Mensch, der **nicht** als Erster oder Letzter einläuft (der Lauf zeigt Platz 4; die Wirkung hängt nicht vom Platz ab), eine Wiedergabe (Riff Rewind) des Zieleinlaufs: bewusst **keine** Wirkung (die Wiedergabe hat keine Ereignisse).
 * **`NOT MEASURED`:** die Bildzeit um GO und Ziel.
 * **Übergabe an AP-13 bis AP-16:** dasselbe Muster, ein Profil je Strecke unter `tracks.<id>.atmosphere` in `vfx.json` (die Felder `cheer` und `confetti` sind für jede Strecke lesbar; Palette und Verstärkungen je Track-Bibel), und die Messung des Taktes (`tools/vfx_music_tempo.py`) **vor** jeder Beat-Wirkung; die Umgebungs-Emitter stehen auf Iron Chorus und Razorline Riot **am Budget**, neue Strecken-Emitter brauchen Plätze aus AP-05/AP-11.
+
+
+# 2. Razorline Riot (AP-13)
+
+Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 2.10, Bilder in `razorline/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
+
+## 2.1 Kurzfassung
+
+* **Gebaut sind zwei Dinge, beide aus dem Rennzustand gelesen, keines an einen Takt gebunden:** (1) **Funken, wo ein Pressstempel aufschlägt** (Core Pit, die sechs hängenden Pressen): im Moment, in dem der Stempel die Straße erreicht, fliegen zwölf Funken an der Innenseite des Stempels entlang der Straße (`game/core/feedback/strikes.lua`); (2) **die Antwort der Riot-Tribünen** auf GO, die letzte Runde, die Flagge und die **Landung eines Menschen-Karts auf der Abkürzung** (derselbe Schwall wie in Iron Chorus, `game/core/environment/cheer.lua`, mit **eigenen, kleineren** Zahlen: die Flammenpylonen blühen auf, die vier animierten Riot-Terrassen springen höher, ein halber Anteil des Schwalls hebt die Energie, die Lichtinseln und emissiven Akzente lesen).
+* **Sichtbar ist vor allem (1):** im Film (Vulkan, Radeon 890M, 1280×720, dasselbe Rennen mit und ohne) stehen gelbe Funkenstreifen am Fuß der Presse auf dem Fußabdruck, 25 m vor dem Kart noch gut zu sehen, die Straße und die Gegner bleiben lesbar (`razorline/ab-press-strike-*.jpg`). **Eine erste Fassung mit der Größe eines Kontaktfunkens war im Film ab 25 m Abstand nicht zu sehen** (gemessen, 2.7); die Größe der Funken ist deshalb das Vierfache des Kontaktfunkens (`scale` 3,0) und sie leben 1,5-mal so lang.
+* **(2) ist bewusst klein:** Flammenfläche im Film +19 bis +37 % für etwa eine Sekunde nach der Flagge, Helligkeit des Bildes +1 bis +3,6 % in der ersten Sekunde nach GO und Flagge, beim Landen auf der Abkürzung im Rahmen der Streuung der beiden Läufe (±1,2 %). Es wird **kein roter Flächenanteil** hinzugefügt (2.7).
+* **Nichts Neues an Emittern, Objekten, Shadern, Streckendaten:** die Funken sind der Funkenpool (18 Einträge) und seine Rangregeln aus AP-11; der Schwall ist eine Zahl; die Strecke, ihre Hindernisse, Rampen, Fallen und Abkürzungen sind unverändert (`git diff` leer für alles unter `game/worlds`, `game/core/track`, `game/core/kart`, `game.project`).
+* **Nicht verändert wurden bewusst:** der Driftstaub und die Reifenspuren (im dichten Feld in Knife Alley gemessen und gelesen, 2.3), die Metallfunken der Wände und Landungen (AP-09; Landung auf der Abkürzung liefert sie schon), die Riot-Pyro-Strahlen (die Flammensäule ist selbst das Warnsignal).
+
+## 2.2 Quellen gelesen
+
+| Quelle | Inhalt für dieses Paket |
+|---|---|
+| `docs/worlds/razorline-riot.md` (V2, Polish 3, **eingefroren**, Korrekturdurchgang 2026-10-13) | 1,9-km-Thrash-Rund, sieben Abschnitte (Riot Arena, Knife Alley, Razor Bridge, Core Pit, Catwalk Cut, Driftwall Ring, Riot Finale), Magenta-Dämmerung mit Karmesin und Anthrazit; **Riot Kicker** (zwei Rampen auf der Startgeraden), **Catwalk Cut** mit Risikosprung über eine 22-m-Lücke, **sechs Pressen** im Core Pit (Zyklus 4,09 s = 12 Schläge zu 176 BPM), **zwei Pyro-Strahlen** in Knife Alley, Boxengasse |
+| `docs/razorline-riot-corrective-pass.md` | Fußabdrücke der Gefahren sind auf die Straße gemalt, die Uhr der Gefahr treibt Spiel, Optik und Ton zugleich, die KI weicht nur aus, wenn die Gefahr bei der Ankunft scharf ist; die Pressen: **eine Hälfte der Straße ist immer frei** |
+| `audio-handoff/references/WORLD-01_metal-world-1_BIBLE_DE.md` (Ordner „ audio-handoff“ mit führendem Leerzeichen; Entwurf vom 31.10., ausdrücklich **neue Vorschläge**) | Palette **Black / Hazard Yellow / Crimson / Cold Steel**; der Entwurf nennt andere Fallen (Shutters, Cargo Sliders) und Sprünge (Riot Gap, Container Kick) als die gebaute Strecke: **gefolgt wurde der gebauten Strecke**, nicht dem Entwurf (keine Umdeutung freigegebener Strecken); „kurze Schotter- und Metallstaub-Zonen am Kurvenrand“ gibt es in den Streckendaten nicht |
+| Concept Art | **im Repository nicht gefunden** (`NOT FOUND`): die Track-Doku nennt das „Razorline Riot overview“-Bild als Vorlage, es liegt nicht im Repository; vorhanden sind die Streckenkarte `assets/processed/ui/razorline-riot.png`, `docs/rendering-2-0/riot-after-*.jpg` und die Fahrbilder dieses Pakets |
+| `game/worlds/metal/razorline_riot/track.json`, `life.json`, `overlay.lua` | Gefahren (`timed_hazards`), Rampen, Landezonen, Abkürzung, 24 Lichtinseln, 134 Lebenseinträge (44 flackernde Flammenpylonen, 12 Lüfter, 10 Leuchtfeuer, 10 Glutströme, 5 Fahnen, 4 Riot-Terrassen, 6 Pressenköpfe an der Gefahrenuhr) |
+| AP-05, AP-09, AP-10, AP-11 (diese Dokumente) | Emitter am Budget (26 von 26 Effekten), Funkenpool auf Razorline im dichten Feld voll (18 von 18), Sprungstellen, Rangregeln |
+
+## 2.3 Bestand und die Problemstellen der Strecke
+
+Die Strecke ist schon **dicht und rau**: Flammenpylonen mit Glut, Neon, Banner, Riot-Terrassen, gemalte Fußabdrücke der Gefahren. Die Umgebungs-Emitter stehen am Budget, der Funkenpool war im dichten Feld voll (AP-11). Die Frage dieses Pakets ist deshalb **nicht „mehr“, sondern „was fehlt und was darf nicht verdeckt werden“**. Die Problemstellen (Meter ab der Ziellinie aus den Knoten von `track.json`; Bilder: `build/ap13/old` gegen `look_new` und `look_dense`, vom selben Werkzeug):
+
+| Stelle (Meter) | Was dort ist | Was nicht verdeckt werden darf | Was AP-13 dort tut | Befund im Bild |
+|---|---|---|---|---|
+| Start, **Riot Kicker** (0 bis 180; Rampen bei 119) | zwei Rampen auf der Startgeraden, blauer Landestreifen 149 bis 167 m, Terrassen und Flammenpylonen beiderseits | Rampenkanten, Landestreifen, Gegner an der Startlinie | der Schwall bei GO (kurz, ≤ 1,5 s) | Rampen und Landestreifen unverändert lesbar (`ab-go.jpg`) |
+| **Knife Alley** (182 bis 369; sechs Wechselkurven, 14 bis 16 m, zwei Pyro-Strahlen bei 246 m und 322 m) | enge Wechselkurven, Riot-Mauern, Chevrons, dichtestes Feld des Rennens | Kurvenscheitel, Gegner, Chevrons, das Pyro-Telegraph | **nichts** (kein Ereignis, kein Schwall mehr zu dieser Zeit) | zwölf Karts, Kamera auf Kart 9: Scheitel, Gegner, Reifenqualm, Spuren gut lesbar (`dense-field-kart9.jpg`) |
+| **Razor Bridge**, Hals (374 bis 771; Hals 11 m bei etwa 560 m) | erhöhtes Deck, 11 m breit, Wegweiser | Deckkante, Gegner | nichts | gelesen (`dense_d_560`): Kante, Gegner und Qualm lesbar |
+| **Core Pit**, Pressenreihen A, B, C (776 bis 1172; Reihen bei 998, 1096, 1139 m) | überdachter Tunnel, sechs Pressen auf den Fußabdrücken, Lampen, Rampenköpfe | **Telegraph-Lampe, Fußabdruck, die freie Straßenhälfte, Gegner** | **die Funken beim Aufschlag** (Effekt 1) | Funken am Fuß des Stempels, die freie Hälfte und der Gegner bleiben frei (`ab-press-strike-*.jpg`) |
+| **Catwalk Cut**: Gabelung 1172, Mund, Rampe, 22-m-Lücke, Landeplatte (1176 bis 1326) | gelbe Fahrbahnmarken, SHORTCUT-Tafel, orange Deckleuchten, Maschinengrube mit Feuer | Mund, Deckkante, Landeplatte, die Marken | der Schwall **nach** der Landung (Effekt 2); die Landefunken liefert AP-09 | Deck, Marken und Landeplatte unverändert (`ab-route-landing.jpg`) |
+| **Driftwall Ring** (1331 bis 1638) | drei schnelle Bögen an der gemalten Mauer | Mauerkante, Fahrlinie | nichts | unverändert |
+| **Riot Finale** und Ziel (1644 bis 1900) | Schikane, letzte Kurve, Ziellinie unter dem RIFF-RACERS-Portal | Linie, Banner „FINISH“ | der Schwall bei der Flagge (≤ 1 s, dann deckt die Ergebnisanzeige das Bild) | `ab-finish.jpg` |
+
+## 2.4 Entscheidung: was gebaut wird und was nicht
+
+| Kandidat | Entscheidung | Grund |
+|---|---|---|
+| **A. Funken beim Aufschlag der Pressen** (Metallfunken, Rennereignis aus der Gefahrenuhr) | **gebaut** | die Pressen sind das Kennzeichen des Core Pit und hatten keine Wirkung beim Aufschlag; die Uhr ist dieselbe reine Funktion, die Stempel, Lampe und Kollision lesen: kein neuer Takt, kein neues Ereignis auf dem Bus; der Funkenpool trägt sie; der Aufschlag ist ein Signal der Gefahr (die Funken markieren den Moment, in dem der Fußabdruck fest ist) |
+| **B. Antwort der Riot-Tribünen** (Flammen, Terrassen, Rotlicht-Akzente über die Energie) auf GO / letzte Runde / Flagge / Landung auf der Abkürzung | **gebaut, klein** | dasselbe Muster wie Iron Chorus (AP-12): ein Zahlenwert aus dem Rennzustand; die Landung auf einer Abkürzung ist der Höhepunkt des Risikos der Strecke und hatte keine Tribünenantwort; **eigene kleinere Zahlen**, nur ein halber Anteil auf der Energie, weil das Neon dieser Strecke rot ist |
+| Funken-/Staubwolke am Fahrbahnrand von Knife Alley, mehr Driftstaub | **nein** | im dichten Feld gemessen und gelesen: Scheitel, Gegner und Chevrons sind lesbar, der Funkenpool war schon voll (AP-11); mehr wäre „Überhöhung sämtlicher Partikellasten“ |
+| roter Dunst oder Bodennebel in der Presshalle | **nein** | die Aufgabe verbietet rote Flächen und zusätzlichen Nebel, die Rand, Abkürzung oder Gegner verdecken; die Halle ist schon rot |
+| Beat-Wirkung (Licht, Banner im Takt) | **nein** | kein Taktsignal, das zur Musik passt (1.4); die Gefahrenuhr (176 BPM) gehört zu den Gefahren, nicht zur Musik |
+| Funken oder Glut beim Pyro-Strahl (Knife Alley) | **nein** | die Flammensäule ist selbst das Warnsignal der Gefahr; eine zweite Wolke an der Scheitelkurve würde genau das verdecken, was sie anzeigt |
+| ein neuer Emitter je Presse | **nein** | Emitter stehen am Budget (26 von 26), die Aufgabe verlangt wiederverwendbare Ressourcen |
+| Änderung an `lighting.lua`, Shadern, `life.json`, Streckendaten | **nein** | eingefrorene Strecke, keine globalen Renderänderungen |
+
+## 2.5 Das Razorline-Effektprofil (`game/content/foundation/vfx.json`, `tracks.razorline_riot.atmosphere`)
+
+| Feld | Wert | Bedeutung |
+|---|---|---|
+| `strikes.kinds` | `["press"]` | welche Gefahren schlagen auf (die zwei Pyro-Strahlen sind `burst` und bleiben ohne Funken) |
+| `strikes.near` | 60 m | nur Pressen innerhalb dieses Abstands von einem Menschen-Kart fragen nach Funken (wie die Kontaktfunken, AP-09) |
+| `strikes.count` / `speed` / `up` / `height` | 12 / 8 m/s / 3,2 m/s / 0,12 m | Funken je Aufschlag (zur Hälfte in jede Richtung der Straße), Startgeschwindigkeit, Aufwärtsanteil, Höhe über der Straße |
+| `strikes.scale` / `life` | 3,0 / 1,5 | Größe und Lebensdauer im Verhältnis zum Kontaktfunken (gemessen nötig, 2.7) |
+| `strikes.color` | (1,0 / 0,72 / 0,3) | warmes Orange-Gelb; **nie eine rote Fläche** |
+| `cheer.go` / `final_lap` / `finish` / `route_landing` | 0,5 / 0,35 / 0,8 / 0,9 | Ziel des Schwalls je Ereignis (der erreichte Höchstwert liegt bei etwa vier Fünfteln davon) |
+| `cheer.attack` / `decay` / `cap` / `calm` | 6 / s, 1,6 s, 1,3, 0,4 | Anstieg, Zeitkonstante, Gesamtdeckel der Energie (Iron Chorus: 2,0 s und 1,6), Faktor bei reduziertem Blitzen oder reduzierter Bewegung |
+| `cheer.flame` / `crowd` / `energy` | 0,5 / 0,8 / 0,5 | Flammen wachsen um `0,5 · Schwall`, die Terrassen springen um `0,8 · Schwall` höher, **die Energie nimmt nur die Hälfte** (Neon und Lichtinseln lesen sie; Iron Chorus: alles) |
+| Gate-Profil `press_strike` | `polled`, Signal, `max_active` 3, Qualitätsanteil `sparks`, reduziertes Blitzen: ruhig, halb | die Funken gehen durch dasselbe Gate wie alle Cues (Budget, Qualitätsstufe, Zugänglichkeit) |
+
+Eine Strecke ohne `strikes` und `cheer` hat **nichts davon**.
+
+## 2.6 Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/feedback/strikes.lua` (neu) | findet den Aufschlag als **Kante des Zyklus** (`floor((t − Versatz − Landezeit) / Periode)`, die Landezeit ist das Ende der Schlagstufe nach derselben Buchführung wie `gimmicks.piston`/`stage`), fragt Rang (`hits.relevance`) und Gate, wirft zwei Büschel an der Innenseite des Stempels (nach vorn und nach hinten entlang der Straße); liest nur `session.clock.time`, `track.timed_hazards`, `track.points`; kein Hörer, nichts wird in Rennen, Karts oder Gefahr geschrieben, kein Objekt |
+| `game/core/feedback/effects.lua` | erzeugt den Zustand mit dem Bus, ruft `strikes.step` nach `celebrate`, **nicht** bei Pause, **nicht** in der Riff-Rewind-Wiedergabe; `burst` kennt die optionalen Felder `scale` und `life` einer Anfrage (Standard 1: alle bisherigen Anfragen sind unverändert) |
+| `game/core/environment/cheer.lua` | **neu:** der Auslöser `route_landing` (ein Menschen-Kart landet nach mindestens 0,35 s Flug, während `routes[id].active` gesetzt ist; ein Fall in die Grube hat die Route im selben Takt beendet und zählt nicht; nie in der Wiedergabe) und der Anteil `energy` der Energie |
+| `game/content/foundation/vfx.json`, `vfx.lua` | das Profil `tracks.razorline_riot.atmosphere`, das Gate-Profil `press_strike` (neuer Quellentyp `polled`) |
+| `game/main/devcap.lua` | **nur Entwicklung:** `CAPSTRIKE`-Zeilen, `strikes` in `CAPFX`, `racing.cap_fx_arena_off=strikes\|cheer\|1` (A/B je Effekt im selben Build) |
+| Tests, Werkzeuge | 2.8, 2.10 |
+
+Nicht berührt: `game.project`, Shader, Renderdateien, Streckendaten, Hindernisse, Fallen, Rampen, Abkürzung, KI, HUD, Audio und Musik, Riff Rewind, Wetter, Boxenstrategie.
+
+## 2.7 Belege
+
+**Methode.** Dasselbe Rennen (Seed 731, zwölf Karts, Stufe „Warm-Up“, KI-Feld, die Kamera folgt dem Spielerkart) **einmal mit und einmal ohne** den Effekt im **selben Build** (`racing.cap_fx_arena_off=strikes` bzw. `cheer`: nimmt nur diesen Teil des Profils weg), 60-fps-Film von `x11grab` auf dem privaten verschachtelten Fenster (Vulkan, Radeon 890M, 1280×720, `tools/vfx_razor_ab.py`). Die **Uhr des Spiels steht in jedem Bild der HUD**: zwei Ablesungen je Film legen die Gerade Bild ↔ Rennsekunde fest (60,0 Bilder je Sekunde, vom Medientest belegt); die Spielprotokolle (`CAPSTRIKE`, `CAP`, `CAPFX`) sagen, was das Spiel tat, die Filme, was der Spieler sah. Die Rennen sind in den ersten Sekunden Bild für Bild gleich und laufen danach um wenige Zehntelsekunden auseinander (Aus- und Ein-Lauf haben dieselbe Uhr im selben Bild auf 0,02 bis 0,08 s), die Karts stehen dann nicht mehr an derselben Stelle: **Unterschiede nach der ersten Sekunde sind Streuung der Läufe**, nicht Wirkung; ihre Größe steht jeweils dabei.
+
+**Effekt 1, Funken beim Aufschlag (Core Pit).**
+
+| Messgröße | Wert |
+|---|---|
+| Aufschläge im 12-s-Fenster (Rennsekunden 45,85 bis 56,75) | **9** angenommen, Rang 1 (fern): 6, Rang 2 (nah): 3; 108 Funken angefordert; 74 Aufschläge der Strecke wurden bis dahin als zu fern abgewiesen |
+| Funkenpool lebend (Höchstwert) / nicht gezeichnete Funken | 18 / **0** (kein Funke eines Menschen-Karts genommen, kein Aufschlag ohne Platz) |
+| im Bild | gelbe Funkenstreifen am Fuß des Stempels, entlang der Straße, 0,05 bis 0,6 s nach dem Aufschlag; die freie Hälfte, die Lampe, der Gegner bleiben frei (`razorline/ab-press-strike-b2.jpg`: Reihe B, 25 m vor dem Kart, Aufschlag bei 50,95 s; `ab-press-strike-c1.jpg`: Reihe C bei 52,67 s) |
+| Befund der **ersten Fassung** (Größe eines Kontaktfunkens, 0,7 bis 1,1) | im Film (`build/ap13/ab_v1`, `ab_v2`) **nicht sichtbar ab 25 m**, mit 2,6-facher Größe gerade sichtbar, mit 3,0 klar: deshalb `scale` 3,0, `life` 1,5; die Pressen sieht der Spieler 20 bis 50 m voraus |
+
+**Effekt 2, Antwort der Tribünen.**
+
+| Ereignis | Protokoll (`CAPFX.cheer`) | Bild (mit gegen ohne) |
+|---|---|---|
+| GO | Höchstwert **0,38** bei 0,5 s (Ziel 0,5), 0,12 bei 1,5 s, weg nach 3 s | Helligkeit **+2,6 bis +3,6 %** bei 0,15 bis 0,7 s, +1,0 % bei 2 s; Flammenfläche mit gegen ohne 0,82 bis 1,32 (wenige Pixel, streut) (`razorline/ab-go.jpg`) |
+| Flagge (Rennsekunde 86,52) | Höchstwert **0,60** bei 87,0 s (Ziel 0,8) | Helligkeit **+0,8 bis +3,2 %** in der ersten Sekunde; Flammenfläche **+19 bis +37 %** von 0,2 bis 0,95 s nach der Flagge (davor 1,0); nach etwa 1,1 s deckt die Ergebnisanzeige das Bild (`razorline/ab-finish.jpg`) |
+| Landung auf der Abkürzung (Review-Start auf der Route; Einfahrt 1,25 s, Absprung 2,83 s, Landung 4,03 s nach 1,2 s Flug mit 10,4 m/s, Ende der Route 6,0 s) | Höchstwert **0,69** bei 4,5 s, 0,05 bei 9 s | Helligkeit +0,1 bis +2,4 % (**im Rahmen der Streuung**: vor der Landung −1,2 %); Anteil gesättigt roter Bildpunkte mit gegen ohne: höchstens **0,5 Prozentpunkte** Unterschied, vor der Landung −0,1 Punkte: **kein roter Flächenanteil hinzugefügt**, der Rest ist Streuung (`razorline/ab-route-landing.jpg`) |
+
+Die **Landung auf der Abkürzung** war mit dem Experten-Bot im Zwölferfeld **nicht zu filmen**: er fuhr in beiden Runden nicht in die Abkürzung (er kommt im Verkehr aus der Reihe oder neben den 9-m-Mund; fünf KI-Karts nahmen sie), das Spiel hat dafür seinen Review-Start (`racing.review_route`, `game/main/review.lua`: der Spieler 6 m auf der Route, 22 m/s, das übrige Feld parkt); Rampe, Lücke, Landeplatte und Grube sind die echten. Der Kart des Streckenfilms fliegt **1,2 s und landet auf der Platte** (kein Fall in die Grube).
+
+**Sichtbarkeit an den Problemstellen (Zwölferfeld).** `razorline/dense-field-kart9.jpg`: die Kamera folgt Kart 9 durch Knife Alley (Meter 210, 266, 338) und über den Hals der Brücke (572), jeweils in der ersten Runde mit dem vollen Feld. Scheitel, Chevrons, die Gegner vor und neben dem Kart, Reifenqualm und Spuren sind lesbar; AP-13 fügt dort **nichts** hinzu. Der Streckenfilm der Pressen (`ab-press-strike-b2.jpg`) zeigt zugleich zwei Gegner auf der Straße vor dem Aufschlag: sie bleiben erkennbar.
+
+**Nicht der Effekt, aber im Film zu sehen:** (a) in „Aus“-Filmen steht in der HUD zuweilen „BEST 1:26.46“ statt „-:--.--“: das **Profil `dev-capture` speichert die Rundenbestzeit** des vorherigen Laufs, ein Unterschied der Läufe, nicht der Effekte; (b) der Film der Abkürzung kommt aus dem Review-Start, dessen HUD „12TH“ zeigt (der Spieler steht auf dem Startplatz 12 des geparkten Feldes).
+
+## 2.8 Tests
+
+`tests/vfx_razor.lua` (reine Lua-Logik, gegen die **echten** Quellen: die echten Streckendaten, den echten Gefahrenzyklus, den echten Pool und das echte Gate, das echte Zwölf-Kart-Rennen): **PASS**, 422 Prüfungen (≈ 63 s); `tests/test_vfx_razor.py` (6): Quelltext-Wächter; angepasst: `tests/vfx_events.lua` (20 Profile, davon eines `polled`), `tests/vfx_arena.lua` und `tests/test_vfx_arena.py` (Razorline hat jetzt ein eigenes Profil: die Prüfungen „keine Wirkung auf anderen Strecken“ nehmen Into the Cathedral), `tests/test_validate_suite.py` (122 Module).
+
+| Fall | Prüft |
+|---|---|
+| Daten | nur Razorline hat `strikes`; **das Profil nennt weder Takt noch BPM**; jede Zahl im vorgesehenen Raum; **eine Strecke mit eigenem Schwall hat kleinere Zahlen als Iron Chorus** (Ziel, letzte Runde, Flagge, Terrassen, Deckel; die stärkste Flammenaufblähung nicht darüber); nur ein Teil des Schwalls hebt die Energie; das Gate-Profil ist ein `polled`-Signal |
+| Zyklus | für **alle sechs Pressen** über 60 s: genau **ein** Aufschlag je Zyklus, gefunden **in dem Bild, in dem der Stempel die Straße erreicht** (Ende der Schlagstufe nach `gimmicks.stage`), **nie vor dem Moment, in dem der Fußabdruck fest ist** (`gimmicks.extent`), erste Zeit wie authored (auch eine Presse mit halbem Versatz schlägt früh im Rennen) |
+| Ort | der Startpunkt liegt auf der Innenseite des Stempels, auf der getroffenen Hälfte, in Höhe der Straße; die Richtung folgt der Straße |
+| Funken in Pool und Gate | erster Frame nur „sehen“; **ein** Aufschlag je Zyklus; genau `count` Funken, zur Hälfte nach jeder Seite, im Kegel der Streuung um die Straßenachse (keiner quer über die Straße), Größe und Lebensdauer des Profils; Rang 2 nahe, Rang 1 fern, **120 m: nichts** (gezählt); **die Funken eines Menschen-Karts werden nie genommen**; Qualitätsstufe 0,5: halb, 0: keine; reduziertes Blitzen: halb; **Pause: nichts, und der Aufschlag kommt, wenn die Uhr den Moment erreicht (weder verloren noch doppelt)**; Wiedergabe: nichts; Strecke ohne Profil: nichts; **Uhr, die zurückspringt oder mehr als 0,5 s vorspringt: ein neuer Blick, kein Aufschlag**; Neustart; fünf Pressen im selben Bild: höchstens `max_active`, der Rest als Platzmangel gezählt; **kein Objekt wird angelegt** |
+| Schwall | GO auf dem eigenen kleineren Ziel; **Landung nach Flug auf aktiver Route: der große Schwall**; ein Hüpfer von 0,2 s ist kein Flug; **ein Fall in die Grube (Route im selben Takt beendet): kein Jubel**; ein Sprung abseits der Route (Riot Kicker): nichts; ein KI-Kart: nichts; Wiedergabe: nichts; Iron Chorus kennt den Auslöser nicht; Ruhe bei reduziertem Blitzen; die Energie nimmt nur den Anteil des Profils (Iron Chorus weiter alles), **nie über dem Deckel, der Taktpuls unverändert**; Flammen und Terrassen nehmen den ganzen Schwall |
+| **Das echte Rennen** | zwölf Karts, Razorline Riot, 75 s durch den echten Rennablauf: **das Rennen ist mit und ohne die Effekte Zustand für Zustand identisch**; **8 Aufschläge angenommen** (alle höchstens 60 m vom Menschen-Kart), 97 als zu fern abgewiesen; **jeder Aufschlag fällt auf den Moment des Zyklus** (innerhalb eines Bildes); der Pool nie über 18; GO-Schwall 0,38 unter dem Deckel |
+
+Quelltext-Wächter (`tests/test_vfx_razor.py`): `strikes.lua` kennt keinen Bus, keine Musik, keinen Takt, keine Uhr außer der Rennuhr, kein `factory.create`, kein `go.*`, schreibt nichts außerhalb seines Zustands, liest nur `clock` und `track` der Sitzung; die Buchführung der Landezeit ist **dieselbe Formel** wie in `gimmicks.lua`; `effects.lua` erzeugt den Zustand mit dem Bus, ruft ihn nur außerhalb von Pause und Wiedergabe und bleibt der einzige Objekt-Macher; der Auslöser `route_landing` liest nur `grounded` und `routes.active` und schreibt nichts; das Profil enthält keine Taktwörter, nur Razorline hat `strikes`, kein Konfetti.
+
+## 2.9 Last
+
+CPU (`tools/vfx_surface_bench.lua`, Lua 5.4, also eine Obergrenze; Maschine ruhig): `strikes.step` **2,39 µs je Bild** auf Razorline (sechs Pressen, im Mittel über Bilder mit und ohne Aufschlag), 0,14 µs auf einer Strecke ohne Profil; **das Bild mit einem Aufschlag 8,2 µs** (Gate, Rang, zwei Anfragen; gezeichnet wird vom Pool); `cheer.step` 0,64 µs mit der Landungsprüfung (Iron Chorus 0,56). Engine: **kein neuer Emitter, kein neues Objekt, keine Zeichenaufrufe mehr** (die Funken sind der Pool); Komponenten, Fabriken, Modelle und Partikel-Effekte der Szene gleich dem Stand von AP-05 (`tools/vfx_lifecycle_run.py`, Razorline Riot: Rennen, Drift, Pause, Weiter und zwei Neustarts, 41 Zählerzeilen: Spielobjekte **2092**, Modelle **290**, Fabriken **135**, Partikel-Effekte der Szene **104**, Kollisionsobjekte **1113** in jeder Zeile, 0 Fehler, 0 Log-Probleme; Rohdaten `build/ap13/lifecycle/lifecycle-run.json`; der Lauf erreicht das Ziel und keine Presse nicht: die Funken sind Einträge des Funkenpools und legen keine Objekte an). Die **Bildzeit** wurde **nicht** verglichen (`NOT MEASURED`: kein Messfenster um die Pressen; die Ursachen einer Spitze wären Emitter oder Objekte, beide ändern sich nicht).
+
+## 2.10 Dateien und Befehle
+
+```sh
+python3 tools/validation/run_lua.py tests/vfx_razor.lua                  # ≈ 63 s (zwei 75-s-Rennen mit zwölf Karts im Rechenmodell)
+python3 -m unittest tests.test_vfx_razor
+tools/vfx_razor_ab.py run --scene core|cut|start|finish --label on|off --out DIR        # derselbe Build mit und ohne den Effekt, Film
+tools/vfx_razor_ab.py hud --scene SCENE --dir DIR                                       # die HUD-Uhr des ersten und letzten Bildes (ablesen)
+tools/vfx_razor_ab.py frames --scene SCENE --dir DIR --on A,B --off A,B --times T,...   # Bilderstreifen aus | an
+tools/vfx_razor_look.py run --out DIR --label old|new [--kart 9] [--plan "d:200,d:985"]  # Standbilder an den Problemstellen nach Rundenmeter
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD                      # CPU
+```
+
+Geändert oder neu: `game/core/feedback/strikes.lua` (neu), `game/core/feedback/effects.lua`, `game/core/environment/cheer.lua`, `game/content/foundation/vfx.json`, `vfx.lua`, `game/main/devcap.lua` (nur Entwicklung), `tests/vfx_razor.lua`, `tests/test_vfx_razor.py`, `tests/vfx_events.lua`, `tests/vfx_arena.lua`, `tests/test_vfx_arena.py`, `tests/test_validate_suite.py`, `tools/validation/lua_modules.py`, `tools/vfx_razor_ab.py`, `tools/vfx_razor_look.py`, `tools/vfx_surface_bench.lua`. **Rollback:** `git revert` der AP-13-Commits; nur die Funken abschalten: den Schlüssel `strikes` unter `tracks.razorline_riot.atmosphere` in `vfx.json` löschen und `./tools/assets data` ausführen (genauso `cheer` für den Schwall); für einen A/B im selben Build gibt es `racing.cap_fx_arena_off=strikes|cheer|1`.
+
+## 2.11 Grenzen und offene Entscheidungen
+
+* **Der Schwall ist klein** (2.7): wo die Flammen und Terrassen nicht im Bild stehen, sieht der Spieler fast nichts davon; die Helligkeit steigt um wenige Prozent. Wer ihn **deutlicher** will, hat die Zahlen `flame`, `crowd` und `go`/`finish`/`route_landing` im Profil (eine Zeile je Zahl, kein Code); die Grenze, ab der er rote Flächen auf Fahrbahnrand und Abkürzung liest, wurde **nicht** gemessen (`NOT MEASURED`).
+* **Die Funken stehen am Fuß des Stempels**, nicht auf der freien Hälfte; ein Kart, das neben dem Stempel durch die freie Hälfte fährt, sieht sie am Rand des Bildes und über der getroffenen Hälfte. Sie sind klein im Verhältnis zur Presse (ein Büschel von 3 m Länge); eine größere Wolke (Staub, Rauch) wurde **nicht** gebaut (Aufgabe: kein zusätzlicher Nebel).
+* **Landung auf der Abkürzung im Zwölferfeld mit dem Experten-Bot:** nicht gefilmt (er nahm die Abkürzung nicht); Beleg aus dem Review-Start (2.7). Die KI-Karts auf der Abkürzung lösen nichts aus (nur Menschen-Karts).
+* **Riff-Rewind-Wiedergabe:** die Funken und der Schwall kommen **bewusst nicht** in der Wiedergabe (`NOT TESTED` in der Engine; im Test belegt: kein Aufschlag, kein Jubel).
+* **`NOT TESTED`:** OpenGL, Co-op-Splitscreen in der Engine (im Test: Rang über beide Menschen-Karts), Regen und Schnee auf Razorline, die Auflösung 1280×800 (aufgenommen: 1280×720), ein zweiter Mensch auf der Abkürzung.
+* **`NOT MEASURED`:** die Bildzeit um die Pressen, die GPU-Zeit der Funken allein.
+* **Übergabe an AP-14 bis AP-16:** der Quellentyp `polled` (ein Zustand, der ein Modul je Bild abfragt und der trotzdem durch das Gate geht), `strikes` ist für jede Gefahr mit dem Zyklus von `gimmicks.lua` benutzbar (Thunderforge hat Pressen und Stempel: nur ein Profil, kein Code), und der Auslöser `route_landing` in `cheer.lua` gilt für jede Strecke mit Abkürzung.
