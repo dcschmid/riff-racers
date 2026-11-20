@@ -6,6 +6,7 @@ local fx=require "game.core.environment.fx"
 local cheer=require "game.core.environment.cheer"
 local crowd=require "game.core.environment.crowd"
 local viewers=require "game.core.environment.viewers"
+local comfort=require "game.core.environment.comfort"
 local quality=require "game.render.quality"
 local visual=require("game.content.foundation.weather").visual
 local M={}
@@ -51,6 +52,7 @@ local function flutter_sway(item,flutter,time)
         item.fluttering=false
     end
 end
+M.comfort_probe=nil    -- development only (game/main/devcap.lua, racing.cap_comfort=1): function(state, session, dt) once per frame, to see what the accessibility settings really do to the decorative effects
 M.lod_probe=nil         -- development only (game/main/devcap.lua, racing.cap_lod=1): function(state, session, dt) once per frame, to count how the classed props change size
 M.sway_probe=nil        -- development only (game/main/devcap.lua, racing.cap_sway=1): function(state, session) once per frame, to sample how the banners really move
 function M.new(config,fog,weather,extras)
@@ -108,6 +110,7 @@ function M.step(state,session,dt)
     cheer.step(state.cheer,session,dt)         -- the arena's swell (AP-12), before anything reads the energy
     if not paused then crowd.step(state.crowd,session,dt,state.time) end
     local energy,solo,pulse,beat=presentation.values(session)
+    local flash=comfort.flash_scale()               -- (AP-20) 1, or the share of a decorative flash that REDUCED STAGE FLASHES leaves
     local flutter=cheer.flutter(session)            -- how much wider the banners sweep while the arena cheers (AP-18): 0 on a track without the profile
     -- the crowd does not take the swell with the rest of the arena: it has its own group reactions (AP-17)
     local crowd_energy,crowd_solo=energy,solo
@@ -173,7 +176,9 @@ function M.step(state,session,dt)
             -- (AP-17/AP-18) a crowd terrace that sweeps by itself does not take the arena's swell either: the tribunes answer the events by groups (crowd.lua)
             local e
             if item.class=="crowd" then e=entry.group=="solo" and crowd_solo or crowd_energy else e=entry.group=="solo" and solo or energy end
-            native.step(item,paused,e,session.world.music.bpm)
+            -- only DECORATION is ever dimmed: the lightning bolts (class storm) and the beat-pulsing flames (class fire); a lamp, a beacon or any warning has no class and gets 1
+            local decorative=item.class=="storm" or item.class=="fire" and c.type=="pulse"
+            native.step(item,paused,e,session.world.music.bpm,decorative and flash or 1)
             if item.banner and item.pivot then flutter_sway(item,flutter,state.time) end          -- (a paused race has no clock and no swell moving: the same rotation again)
             if not paused then go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo)) end
         elseif c and c.type=="timed" then
@@ -312,5 +317,6 @@ function M.step(state,session,dt)
     end
     if M.sway_probe then M.sway_probe(state,session) end
     if M.lod_probe then M.lod_probe(state,session,dt) end
+    if M.comfort_probe then M.comfort_probe(state,session,dt) end
 end
 return M

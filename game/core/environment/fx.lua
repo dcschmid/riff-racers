@@ -7,6 +7,7 @@
 local quality=require "game.render.quality"
 local steam=require "game.core.environment.steam"
 local viewers=require "game.core.environment.viewers"
+local comfort=require "game.core.environment.comfort"
 local M={}
 local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 M.puff_log=nil                                    -- development only (game/main/devcap.lua): function(hazard, race time, x, z) for every steam puff that plays
@@ -120,11 +121,8 @@ end
 local function budget_of(state)
     return EMITTER_BUDGET-(state.rain and RAIN_COPIES+1 or 0)-(state.snow and RAIN_COPIES+1 or 0)
 end
-local function calm()
-    -- the profile's extra sources are ambient motion: with reduced motion they are not played (the world's own flames keep burning)
-    local ok,prefs=pcall(require,"game.core.preferences.runtime")
-    return ok and prefs.get("accessibility.reduced_motion")==true
-end
+-- the profile's extra sources are ambient motion: with reduced motion they are not played (the world's own flames keep burning); (AP-20: read through game/core/environment/comfort.lua)
+local calm=comfort.motion
 -- (AP-15) A puff plays once when its hazard's burst begins: the edge of the hazard's cycle count (steam.cycle, the same race-clock cycle as the jets and the collision), found every frame because the
 -- burst lasts 1.2 s and the sources are only evaluated every INTERVAL. A clock that went back or jumped (a restart, a cut) is a new look, not a burst. Nothing here reads or changes simulation state.
 local function puffs(state,session)
@@ -205,9 +203,11 @@ function M.step(state,session,dt)
     -- (no churn at the edge of the range on a fast straight); new sources take a free slot, the nearest first. What the weather rides on is kept back.
     local wanted,want={},{}
     local calm=calm()
+    -- (AP-20) the decorative embers, smoke and sparks thin out under REDUCED MOTION by the same rank rule as the quality tiers: a source goes at its rank and its particles die out (TAIL), nothing stops dead
+    local share=comfort.particle_share()
     for _,source in ipairs(state.sources) do
         local d2=viewers.d2(views,nviews,source.x,source.z)           -- the nearest viewer decides (AP-19: both players in co-op)
-        if d2<limit and source.rank<=(q[DENSITY[source.kind]] or 1) and not (source.extra and calm) then wanted[#wanted+1]={source=source,d2=d2};want[source]=true end
+        if d2<limit and source.rank<=(q[DENSITY[source.kind]] or 1)*share and not (source.extra and calm) then wanted[#wanted+1]={source=source,d2=d2};want[source]=true end
     end
     table.sort(wanted,function(a,b) return a.d2<b.d2 end)
     local used=0

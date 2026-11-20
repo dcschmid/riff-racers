@@ -13,6 +13,7 @@
 -- (development only) leaves it out. Visual only.
 local depth=require "game.core.environment.depth"
 local passes=require "game.core.environment.passes"
+local comfort=require "game.core.environment.comfort"
 local M={}
 M.log=nil           -- development only (game/main/devcap.lua): function(kind, x, z, blocks, areas) for every event that reaches at least one block
 local JUMP=30       -- metres the followed kart may move in one frame: more is a cut (a respawn, a Riff Rewind clip, a camera that changed hands): the reactions of the place left behind are dropped
@@ -23,11 +24,7 @@ local function hash(id,k)
     return h/2147483648
 end
 local function dist(ax,az,bx,bz) local dx,dz=ax-bx,az-bz;return math.sqrt(dx*dx+dz*dz) end
-local prefs
-local function calm()
-    if prefs==nil then local ok,m=pcall(require,"game.core.preferences.runtime");prefs=ok and m or false end      -- looked up once, not every frame
-    return prefs and prefs.get("accessibility.reduced_motion")==true
-end
+local calm=comfort.motion          -- (AP-20: the settings are read in one place, game/core/environment/comfort.lua)
 -- `items` are the life state's objects: the ones of class `crowd` that jump (`oscillate`) are the blocks.
 function M.new(items)
     local state={blocks={},by_item={},areas={},gap=nil,calm=1,hop=0,hop_rate=2,passes=passes.new()}

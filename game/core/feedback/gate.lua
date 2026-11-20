@@ -5,7 +5,7 @@
 --   * intensity: the class of the event (a metric such as impact_speed against thresholds), scaled by the track's neutral-by-default factor; tiny events fall below a floor.
 --   * budget: at most `max_active` live cues per kind (a cue lives `life` seconds) and a global budget in which decoration gives way before feedback and feedback before signals
 --     (gameplay-relevant cues: a hazard, a boost pad, a jump, the pit release).
---   * quality and reduced effects: the quality tier's share of the profile's key thins the budget (0 = off); a reduced-effects preference turns the cue off or calms it.
+--   * quality and reduced effects: the quality tier's share of the profile's key thins the budget (0 = off); a reduced-effects preference calms the cue (AP-20: never a signal, never below the weakest class of feedback) or, for decoration, turns it off.
 -- Visual only. It reads the event payload and writes nothing back: no event data, no kart, no race state. A refused cue costs no allocation.
 local M={}
 local PRIORITY={signal=3,feedback=2,decoration=1}
@@ -115,12 +115,19 @@ function M.accept(state,kind,payload,now,surface,relevance)
     local class,why=class_of(profile,payload)
     if not class then return refuse(state,kind,why) end
     local intensity=class.intensity*(state.track.intensity or 1)
+    -- (Sprint 3, AP-20) A reduced-effects preference calms a cue; it never takes away what the player needs to see. The SIGNALS (priority `signal`: a hazard, a boost pad, a jump, the pit release) ignore it
+    -- altogether; FEEDBACK (a collision, a scrape, a landing) is calmed but never below the weakest standard class of its profile, so an obstacle always answers; only decoration may be switched off (`off`).
     local reduced=profile.reduced
-    if reduced then
+    if reduced and profile.priority~="signal" then
         for _,pref in ipairs(reduced.by or {}) do
             if state.prefs(pref) then
-                if reduced.mode=="off" then return refuse(state,kind,"reduced") end
-                intensity=intensity*(reduced.scale or .5);break
+                if reduced.mode=="off" and profile.priority~="feedback" then return refuse(state,kind,"reduced") end
+                local weakest                                 -- the weakest standard class: a profile without classes has no floor
+                for _,c in ipairs(profile.classes or {}) do
+                    local value=c.intensity*(state.track.intensity or 1)
+                    if not weakest or value<weakest then weakest=value end
+                end
+                intensity=math.max(intensity*(reduced.scale or .5),math.min(intensity,weakest or 0));break
             end
         end
     end

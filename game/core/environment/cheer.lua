@@ -8,6 +8,7 @@
 -- State, not events: the edges are found by reading the race (`race.go_serial`, `drivers[i].laps`, `drivers[i].finished`) once per frame; no listener, nothing is written to the race. Visual only.
 local data=require "game.content.foundation.vfx"
 local passes=require "game.core.environment.passes"
+local comfort=require "game.core.environment.comfort"
 local M={}
 function M.new() return {value=0,target=0,go=nil,final={},finished={},air={},age=0,last_pass=-1e9,passes=passes.new()} end
 -- A restart or a cut: the arena forgets what it was cheering.
@@ -27,16 +28,9 @@ local function profile(session)
     local track=session.track and data.tracks[session.track.id or ""]
     return track and track.atmosphere and track.atmosphere.cheer or nil
 end
-local function calm()
-    local ok,prefs=pcall(require,"game.core.preferences.runtime")
-    if not ok then return false end
-    return prefs.get("accessibility.reduced_flashing")==true or prefs.get("accessibility.reduced_motion")==true
-end
+local calm=comfort.calm                  -- (AP-20: the settings are read in one place, game/core/environment/comfort.lua)
 -- Reduced motion takes the banners' extra sweep away altogether (the cloth keeps its own gentle sway); reduced flashing only calms the swell (`calm` below), which the banners follow.
-local function still()
-    local ok,prefs=pcall(require,"game.core.preferences.runtime")
-    return ok and prefs.get("accessibility.reduced_motion")==true
-end
+local still=comfort.motion
 local function kick(state,gain) if gain and gain>state.target then state.target=gain end end
 -- Once per frame. Sets `session.cheer` (0..cap) and returns it; nil without a profile.
 function M.step(state,session,dt)

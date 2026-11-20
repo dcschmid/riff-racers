@@ -183,8 +183,7 @@
     "jump_takeoff": {
       "source": {"type": "bus", "event": "jump", "payload": ["driver_id"], "note": "Only ramps emit it (game/main/runtime.lua, with ramp_id). The jump input of the controller is never true in the game (input.lua sets jump=false), so the controller's own emit never fires."},
       "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.5,
-      "life": 0.8, "max_active": 8, "quality": "particles",
-      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
+      "life": 0.8, "max_active": 8, "quality": "particles"
     },
     "landing": {
       "source": {"type": "bus", "event": "land", "payload": ["driver_id", "airtime", "impact_speed"]},
@@ -208,14 +207,12 @@
     "boost_pad": {
       "source": {"type": "bus", "event": "boost_pad", "payload": ["driver_id", "pad_id"]},
       "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.3,
-      "life": 0.8, "max_active": 6, "quality": "particles",
-      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.5}
+      "life": 0.8, "max_active": 6, "quality": "particles"
     },
     "hazard_hit": {
       "source": {"type": "bus", "event": "hazard_hit", "payload": ["driver_id"]},
       "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 0.3,
-      "life": 0.8, "max_active": 6, "quality": "sparks",
-      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.5}
+      "life": 0.8, "max_active": 6, "quality": "sparks"
     },
     "overtake": {
       "source": {"type": "none", "status": "BLOCKED", "reason": "No overtake event exists on the race bus. The only detector is game/core/reactions/detect.lua (overtake_completed), which belongs to the driver reaction controller: it runs only for drivers near a human player and not at all when the reactions are off. A reliable overtake source would have to live in the race code (rank change with a stability window), which is gameplay and frozen in Sprint 3. Owner decision needed."}
@@ -226,8 +223,7 @@
     "pit_release": {
       "source": {"type": "bus", "event": "pit_release", "payload": ["driver_id", "bay"]},
       "priority": "signal", "key": "driver", "gap": 0.0, "cooldown": 1.0,
-      "life": 1.5, "max_active": 4, "quality": "particles",
-      "reduced": {"by": ["accessibility.reduced_motion"], "mode": "calm", "scale": 0.6}
+      "life": 1.5, "max_active": 4, "quality": "particles"
     },
     "pit_stop_done": {
       "source": {"type": "bus", "event": "pit_stop_done", "payload": ["driver_id"]},
@@ -243,8 +239,7 @@
     },
     "press_strike": {
       "source": {"type": "polled", "reads": ["clock.time", "track.timed_hazards"], "note": "No bus event, a module polls the race clock once per frame and asks the gate like a bus event would: a press ram lands when the end of its strike stage passes (game/core/track/gimmicks.lua, the same cycle as the ram and its collision). Only a track whose atmosphere profile has `strikes` asks for it (Sprint 3, AP-13)."},
-      "priority": "signal", "key": "contact", "gap": 0.0, "cooldown": 0.5, "life": 0.5, "max_active": 3, "quality": "sparks",
-      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.5}
+      "priority": "signal", "key": "contact", "gap": 0.0, "cooldown": 0.5, "life": 0.5, "max_active": 3, "quality": "sparks"
     }
   }
 }

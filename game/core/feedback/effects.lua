@@ -3,6 +3,7 @@ local hits=require "game.core.feedback.hits"
 local jumps=require "game.core.feedback.jumps"
 local strikes=require "game.core.feedback.strikes"
 local data=require "game.content.foundation.vfx"
+local comfort=require "game.core.environment.comfort"
 local M={}
 -- Shared human feedback: fixed 18-object opaque pool, no physics, no transparency.
 function M.new(size)
@@ -219,7 +220,8 @@ end
 function M.confetti(state,request)
     local c=request.profile
     local quality=require("game.render.quality").current().particles or 1
-    local count=math.max(1,math.floor(c.count*math.min(1,quality)+.5))
+    -- (AP-20) REDUCED MOTION keeps half of the confetti: it is decoration, the finish banner and the result are unchanged
+    local count=math.max(1,math.floor(c.count*math.min(1,quality)*comfort.particle_share()+.5))
     state.bursts=state.bursts+1
     local fx,fz=math.sin(request.yaw),math.cos(request.yaw)
     local sx,sz=fz,-fx                                          -- across the kart
