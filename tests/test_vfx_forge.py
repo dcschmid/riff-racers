@@ -76,7 +76,7 @@ class VfxForge(unittest.TestCase):
         self.assertIn('steam.cycle(h,t)', puffs, 'the hazard cycle of the jets and the collision, not a timer of its own')
         self.assertIn('n>before', puffs, 'the edge of the cycle count')
         self.assertIn('jumped', puffs, 'a clock that went back or jumped is a new look, not a burst')
-        self.assertIn('accessibility.reduced_motion', fx)
+        self.assertIn('comfort.motion', fx, 'reduced motion is read through the adapter (AP-20)')
         self.assertIn('not calm()', puffs, 'reduced motion leaves the puff out')
         self.assertIn('q.smoke', puffs, 'the lowest quality tier leaves the puffs out')
         self.assertIn('min_smoke', puffs)

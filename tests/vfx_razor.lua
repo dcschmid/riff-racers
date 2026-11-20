@@ -58,7 +58,7 @@ check(C.flame>0 and C.flame<=.8 and C.crowd==nil,"the flame flare is moderate; t
 check(not (atmosphere.beat or C.bpm or C.beat or S.bpm or S.beat),"the profile names no tempo and no beat")
 check(atmosphere.confetti==nil,"no confetti on Razorline Riot")
 local gate_profile=data.profiles.press_strike
-check(gate_profile and gate_profile.source.type=="polled" and gate_profile.priority=="signal" and gate_profile.max_active>=2 and gate_profile.quality=="sparks" and gate_profile.reduced.mode=="calm","the cue gate profile of the strikes: a polled signal, limited, thinned by the spark tier, calm with reduced flashing")
+check(gate_profile and gate_profile.source.type=="polled" and gate_profile.priority=="signal" and gate_profile.max_active>=2 and gate_profile.quality=="sparks" and gate_profile.reduced==nil,"the cue gate profile of the strikes: a polled signal, limited, thinned by the spark tier, calm with reduced flashing")
 
 -- 2. The cycle: one strike per hazard cycle, found exactly where the ram reaches the road (the end of the strike stage), and never before the footprint is solid.
 do
@@ -222,9 +222,10 @@ do
     local st,s=fresh(px,pz);advance(st,s,land_a1-.4);advance(st,s,land_a1+.01)
     check(live(st)==2*math.floor(S.count/2*.5+.5),"spark tier .5: about half the sparks ("..live(st)..")")
     tier.sparks=1
+    local st0,s0=fresh(px,pz);advance(st0,s0,land_a1-.4);advance(st0,s0,land_a1+.01)
     prefs["accessibility.reduced_flashing"]=true
     local st2,s2=fresh(px,pz);advance(st2,s2,land_a1-.4);advance(st2,s2,land_a1+.01)
-    check(live(st2)>=S.count/2-1 and live(st2)<=S.count/2+1,"reduced flashing: calm, half ("..live(st2)..")")
+    check(live(st2)==live(st0),"reduced flashing (AP-20): the strike is a hazard's own feedback, a signal: its sparks are NOT thinned ("..live(st2).." against "..live(st0)..")")
     prefs={}
     tier.sparks=0
     local st3,s3=fresh(px,pz);advance(st3,s3,land_a1-.4);advance(st3,s3,land_a1+.01)

@@ -54,7 +54,7 @@ class VfxStage(unittest.TestCase):
 
     def test_only_banners_get_the_flutter_and_nothing_new_is_spawned(self):
         life = code('game/core/environment/life.lua').replace(' ', '')
-        self.assertIn('native.step(item,paused,e,session.world.music.bpm)', life)
+        self.assertIn('native.step(item,paused,e,session.world.music.bpm,decorativeandflashor1)', life)
         self.assertIn('ifitem.banneranditem.pivotthenflutter_sway(item,flutter,state.time)end', life)
         self.assertIn('functionM.banner(asset)returnasset~=nilandasset:find("%-flag%-")~=nilend', life)
         self.assertIn('banner=M.banner(entry.asset)', life)

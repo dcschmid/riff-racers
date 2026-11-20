@@ -45,7 +45,7 @@ class VfxDepth(unittest.TestCase):
         setter = setter[:setter.index('\nend')]
         self.assertLess(setter.index('particlefx.play'), setter.index('set_constant'), 'the tint is set right after the play')
         self.assertEqual(setter.count('set_constant'), 2, 'both emitters of the ember effect')
-        self.assertIn('accessibility.reduced_motion', fx, 'reduced motion leaves the extra embers out')
+        self.assertIn('comfort.motion', fx, 'reduced motion (read through the adapter, AP-20) leaves the extra embers out')
         self.assertIn('not (source.extra and calm)', fx)
 
     def test_the_budget_is_untouched_and_shared(self):

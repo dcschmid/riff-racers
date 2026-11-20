@@ -35,7 +35,7 @@ class VfxRazor(unittest.TestCase):
         self.assertEqual(p['source']['type'], 'polled')
         self.assertEqual(p['priority'], 'signal')
         self.assertEqual(p['quality'], 'sparks')
-        self.assertEqual(p['reduced'], {'by': ['accessibility.reduced_flashing'], 'mode': 'calm', 'scale': 0.5})
+        self.assertNotIn('reduced', p, 'a hazard cue is a signal: AP-20 never reduces it (the press telegraph is the warning, the sparks are its feedback)')
         self.assertGreaterEqual(p['max_active'], 2)
 
     def test_the_strikes_use_the_cycle_of_the_hazard_and_nothing_else_of_the_race(self):
