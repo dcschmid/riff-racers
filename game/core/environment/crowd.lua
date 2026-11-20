@@ -12,6 +12,7 @@
 -- The numbers are a track's profile in game/content/foundation/vfx.json `tracks.<id>.atmosphere.crowd` (a design choice, not a measurement); a track without it has no group reaction, and `racing.cap_fx_arena_off=1|crowd`
 -- (development only) leaves it out. Visual only.
 local depth=require "game.core.environment.depth"
+local passes=require "game.core.environment.passes"
 local M={}
 M.log=nil           -- development only (game/main/devcap.lua): function(kind, x, z, blocks, areas) for every event that reaches at least one block
 local JUMP=30       -- metres the followed kart may move in one frame: more is a cut (a respawn, a Riff Rewind clip, a camera that changed hands): the reactions of the place left behind are dropped
@@ -22,7 +23,6 @@ local function hash(id,k)
     return h/2147483648
 end
 local function dist(ax,az,bx,bz) local dx,dz=ax-bx,az-bz;return math.sqrt(dx*dx+dz*dz) end
-local function in_pit(k) return k.pit~=nil and k.pit.state~=nil and k.pit.state~="RACING" end
 local prefs
 local function calm()
     if prefs==nil then local ok,m=pcall(require,"game.core.preferences.runtime");prefs=ok and m or false end      -- looked up once, not every frame
@@ -30,7 +30,7 @@ local function calm()
 end
 -- `items` are the life state's objects: the ones of class `crowd` that jump (`oscillate`) are the blocks.
 function M.new(items)
-    local state={blocks={},by_item={},areas={},gap=nil,calm=1,hop=0,hop_rate=2}
+    local state={blocks={},by_item={},areas={},gap=nil,calm=1,hop=0,hop_rate=2,passes=passes.new()}
     for _,item in ipairs(items or {}) do
         -- only the blocks that jump (`oscillate`): a crowd entry with a native `sweep` (the cathedral's swaying terraces) has nothing a reaction could lift
         local anim=item.config.environment_animation
@@ -73,7 +73,8 @@ end
 function M.reset(state)
     clear_levels(state)
     for _,a in ipairs(state.areas) do a.last={} end
-    state.final,state.finished,state.air,state.stable,state.cand={}, {}, {}, {}, {}
+    state.final,state.finished,state.air={}, {}, {}
+    passes.reset(state.passes)
     state.go=nil
     state.fx,state.fz,state.playback=nil,nil,nil
 end
@@ -145,44 +146,6 @@ local function trigger(state,p,kind,x,z,now,focus)
     return blocks
 end
 M.trigger=trigger
--- The places of the field as they were when the human kart's rank last changed: who was ahead of it.
-local function snapshot(state,id,race)
-    local pos={}
-    for j,d in ipairs(race.drivers) do pos[j]=d.position end
-    state.stable[id]={rank=race.drivers[id].position,pos=pos}
-end
--- A pass of a human kart: its rank improved and held for `pass_hold` seconds, and at least one kart that was ahead of it is now behind it, close, on the road and not in the pit lane. Returns true once per pass.
-local function pass(state,p,session,id,dt)
-    local race=session.race
-    local d=race.drivers[id]
-    if (race.elapsed or 0)<p.pass_after or not d.position then state.stable[id]=nil;state.cand[id]=nil;return false end
-    local st=state.stable[id]
-    if not st then snapshot(state,id,race);return false end
-    local rank=d.position
-    if rank<st.rank then
-        local c=state.cand[id]
-        if not c or c.rank~=rank then c={rank=rank,age=0};state.cand[id]=c end
-        c.age=c.age+dt
-        if c.age>=p.pass_hold then
-            local k=session.karts[id]
-            local passed=false
-            for j,dj in ipairs(race.drivers) do
-                local before=st.pos[j]
-                if j~=id and before and before<st.rank and dj.position>rank then
-                    local kj=session.karts[j]
-                    if kj and k and not in_pit(kj) and dist(kj.x,kj.z,k.x,k.z)<=p.pass_distance then passed=true end
-                end
-            end
-            state.cand[id]=nil
-            snapshot(state,id,race)
-            return passed
-        end
-    else
-        state.cand[id]=nil
-        if rank~=st.rank then snapshot(state,id,race) end
-    end
-    return false
-end
 -- Once per frame, not paused. `now` is the life clock.
 function M.step(state,session,dt,now)
     -- the profile of the track (and the development switch) is looked up once per track, not every frame
@@ -218,7 +181,7 @@ function M.step(state,session,dt,now)
             else
                 local laps=session.track.laps or 0
                 if laps>1 and d.laps>=laps-1 and not state.final[id] then state.final[id]=true;trigger(state,p,"final_lap",k.x,k.z,now,focus) end
-                if race.phase=="racing" and pass(state,p,session,id,dt) then trigger(state,p,"pass",k.x,k.z,now,focus) end
+                if race.phase=="racing" and passes.step(state.passes,p.pass_after,p.pass_hold,p.pass_distance,session,id,dt) then trigger(state,p,"pass",k.x,k.z,now,focus) end
             end
             if k.grounded==false then state.air[id]=(state.air[id] or 0)+dt
             else

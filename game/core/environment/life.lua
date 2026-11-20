@@ -28,6 +28,25 @@ function M.class(asset)
     if asset and asset:find("^tf%-bolt") then return "storm" end
     if asset and asset:find("^crowd%-") then return "crowd" end
 end
+-- The banners (Sprint 3, AP-18): the cloth on a pole that sweeps (`riot-flag-*`, `cath-flag-*`, `ff-flag-*`); they answer the arena's swell with a wider, quicker sweep (cheer.lua `flutter`). Not a class: they are never
+-- thinned, hidden or put to a quality share, only their native sweep is told how wide to go.
+function M.banner(asset) return asset~=nil and asset:find("%-flag%-")~=nil end
+-- A banner's flutter (cheer.lua `flutter`): a second, quicker sway ON TOP of its own native sweep, turned on the banner's stationary pivot. The sweep's animation is never restarted or touched (a first version that
+-- widened it restarted the native animation at every step and reversed a banner that was on its way up: the engine's CAPSWAY probe showed the kink), so the sum of the two is smooth by construction.
+-- The extra sway runs at 2.3 times the banner's own rate (never above ~2 Hz) and its size is the flutter times the banner's own amplitude; with no flutter the pivot is put back once.
+local FLUTTER_RATE=2.3
+local function flutter_sway(item,flutter,time)
+    local c=item.config.environment_animation
+    if flutter>0 then
+        local extra=flutter*(c.amplitude or .4)*math.sin(((c.speed or 1)*FLUTTER_RATE*time+(c.phase or 0))*math.pi*2)
+        go.set_rotation(item.base*vmath.quat_rotation_y(extra),item.pivot)
+        item.fluttering=true
+    elseif item.fluttering then
+        go.set_rotation(item.base,item.pivot)
+        item.fluttering=false
+    end
+end
+M.sway_probe=nil        -- development only (game/main/devcap.lua, racing.cap_sway=1): function(state, session) once per frame, to sample how the banners really move
 function M.new(config,fog,weather,extras)
     local state={objects={},time=0,fx=fx.new(config,nil,weather,extras),cheer=cheer.new()}
     for _,entry in ipairs(config or {}) do
@@ -40,7 +59,7 @@ function M.new(config,fog,weather,extras)
         -- `deco_rank` (0..1) fixes where an entry sits in the quality tier's `deco` share: the big motions (cranes) have a low rank and run from the lowest tier that has any, the small ones a high one
         local c=entry.environment_animation
         -- A hazard's own parts (a flame jet, a lamp, a press ram) follow its timeline and are never thinned out by the quality tier: the trap must look the same on every tier.
-        local item={id=id,model=model,config=entry,base=base,class=not (c and c.type=="timed") and M.class(entry.asset) or nil,rank=entry.deco_rank or ((p[1]*7.13+p[3]*3.71)%1)}
+        local item={id=id,model=model,config=entry,base=base,class=not (c and c.type=="timed") and M.class(entry.asset) or nil,banner=M.banner(entry.asset),rank=entry.deco_rank or ((p[1]*7.13+p[3]*3.71)%1)}
         if c and native.types[c.type] and sys.get_config_string("racing.native_animation","1")=="1" then
             item.native={running=false}
             if c.type=="rotate" or c.type=="sweep" then
@@ -68,6 +87,8 @@ function M.reset(state)
     for _,item in ipairs(state.objects) do
         item.angle=nil;native.reset(item)
         item.stage=nil;item.clock=nil
+        if item.fluttering and item.pivot then go.set_rotation(item.base,item.pivot) end
+        item.fluttering=nil
         if item.dust_high then particlefx.stop(item.dust_high,{clear=true});particlefx.stop(item.dust_low,{clear=true}) end
     end
 end
@@ -78,6 +99,7 @@ function M.step(state,session,dt)
     cheer.step(state.cheer,session,dt)         -- the arena's swell (AP-12), before anything reads the energy
     if not paused then crowd.step(state.crowd,session,dt,state.time) end
     local energy,solo,pulse,beat=presentation.values(session)
+    local flutter=cheer.flutter(session)            -- how much wider the banners sweep while the arena cheers (AP-18): 0 on a track without the profile
     -- the crowd does not take the swell with the rest of the arena: it has its own group reactions (AP-17)
     local crowd_energy,crowd_solo=energy,solo
     if session.cheer and session.cheer>0 then crowd_energy,crowd_solo=presentation.values(session,true) end
@@ -119,8 +141,11 @@ function M.step(state,session,dt)
         -- A paused race must still reach native animations (they are cancelled by native.step), so only running frames may skip them.
         if skip and not (item.native and paused) then
         elseif item.native then
-            local e=entry.group=="solo" and solo or energy
+            -- (AP-17/AP-18) a crowd terrace that sweeps by itself does not take the arena's swell either: the tribunes answer the events by groups (crowd.lua)
+            local e
+            if item.class=="crowd" then e=entry.group=="solo" and crowd_solo or crowd_energy else e=entry.group=="solo" and solo or energy end
             native.step(item,paused,e,session.world.music.bpm)
+            if item.banner and item.pivot then flutter_sway(item,flutter,state.time) end          -- (a paused race has no clock and no swell moving: the same rotation again)
             if not paused then go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo)) end
         elseif c and c.type=="timed" then
             -- Visuals sample the same pure race-clock functions as the gameplay gimmicks.
@@ -256,5 +281,6 @@ function M.step(state,session,dt)
             go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo))
         elseif entry.scale then go.set_scale(entry.scale,item.id) end
     end
+    if M.sway_probe then M.sway_probe(state,session) end
 end
 return M

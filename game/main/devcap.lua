@@ -148,6 +148,37 @@ function M.attach(self,session)
     require("game.core.environment.crowd").log=function(kind,x,z,blocks,areas)
         emit(nil,st,"CAPCROWD",{k=kind,x=round(x,1),z=round(z,1),n=blocks,a=areas})
     end
+    -- how the banners really move (AP-18, game/core/environment/life.lua `sway_probe`, racing.cap_sway=1): three banners nearest to the followed kart at the first frame, their sweep angle (euler.y of the object,
+    -- degrees) once per frame, plus the swell and the quantized flutter of the first one: the proof that the wider sweep has no jump (tools/vfx_stage_sway.py reads it)
+    if cfg("cap_sway","0")=="1" then
+        local picked
+        require("game.core.environment.life").sway_probe=function(state,session)
+            local focus=session.karts[session.devcap_target or 1]
+            if not picked and focus then
+                local list={}
+                for _,item in ipairs(state.objects) do
+                    if item.banner and item.native then
+                        local p=item.config.position
+                        list[#list+1]={item=item,d=(p[1]-focus.x)^2+(p[3]-focus.z)^2}
+                    end
+                end
+                table.sort(list,function(a,b) return a.d<b.d end)
+                picked={}
+                for i=1,math.min(3,#list) do picked[i]=list[i].item end
+            end
+            if not picked or #picked==0 then return end
+            -- a = the banner's total sway: its own native sweep (the object) plus the extra sway on its pivot (the pivot's yaw minus the banner's own yaw), x = the extra alone
+            local angles,extra={}, {}
+            for i,item in ipairs(picked) do
+                local own=go.get(item.id,"euler.y")
+                local e=item.pivot and (go.get(item.pivot,"euler.y")-math.deg(item.config.yaw or 0)) or 0
+                e=(e+180)%360-180
+                angles[i]=round(own+e,3);extra[i]=round(e,3)
+            end
+            emit(nil,st,"CAPSWAY",{a=angles,x=extra,c=round(session.cheer or 0,3),f=picked[1].fluttering and 1 or 0,r=picked[1].native.running and 1 or 0})
+        end
+        print("CAPFIXTURE banner sway probe (racing.cap_sway)")
+    end
     -- the steam puffs at the vent stacks (AP-15, game/core/environment/fx.lua): one CAPPUFF line per puff that plays
     require("game.core.environment.fx").puff_log=function(hazard,t,x,z)
         emit(nil,st,"CAPPUFF",{h=hazard,t=round(t,2),x=round(x,1),z=round(z,1)})
