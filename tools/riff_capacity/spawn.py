@@ -115,25 +115,37 @@ def profile_motes(root, track_id):
 
 
 def profile_puffs(root, track_id):
-    """How many steam puffs the track's atmosphere profile asks for (vfx.json `tracks.<id>.atmosphere.steam.hazards`, game/core/environment/steam.lua -> fx.lua `extras` of kind `puff`; Sprint 3, AP-15):
-    one dust one-shot per hazard that has a stack of the profile's landmark beside its node, so only the hazards that do (the runtime resolver skips the others) are counted."""
+    """How many steam / ash puffs the track's atmosphere profile asks for (vfx.json `tracks.<id>.atmosphere.steam` and `.ash`, `hazards`, game/core/environment/steam.lua -> fx.lua `extras` of kind `puff`;
+    Sprint 3, AP-15, AP-16): one dust one-shot per hazard that has a stack of the part's landmark beside its node on its own side of the road, so only the hazards that do (the runtime resolver skips the
+    others) are counted."""
+    import math
     root = Path(root)
     data = json.loads((root / 'game/content/foundation/vfx.json').read_text())
-    steam = (data.get('tracks', {}).get(track_id, {}).get('atmosphere') or {}).get('steam') or {}
-    if not steam.get('hazards'):
+    atmosphere = data.get('tracks', {}).get(track_id, {}).get('atmosphere') or {}
+    parts = [atmosphere[name] for name in ('steam', 'ash') if atmosphere.get(name, {}).get('hazards')]
+    if not parts:
         return 0
     world_dir = next((root / 'game/worlds').glob('*/%s' % track_id), None)
     if world_dir is None:
-        return len(steam['hazards'])
+        return sum(len(part['hazards']) for part in parts)
     track = json.loads((world_dir / 'track.json').read_text())
     points = track['points']
-    stacks = [l for l in track.get('landmarks', []) if steam.get('landmark', '') in l.get('asset', '')]
     count = 0
-    for hazard in track.get('timed_hazards', []):
-        if hazard['id'] in steam['hazards'] and hazard.get('kind') == steam.get('kind', 'burst'):
-            p = points[hazard['node'] - 1]
-            if any(((l['position']['x'] - p['x']) ** 2 + (l['position']['z'] - p['z']) ** 2) ** .5 <= steam.get('within', 16) for l in stacks):
-                count += 1
+    for part in parts:
+        stacks = [l for l in track.get('landmarks', []) if part.get('landmark', '') in l.get('asset', '')]
+        for hazard in track.get('timed_hazards', []):
+            if hazard['id'] not in part['hazards'] or hazard.get('kind') != part.get('kind', 'burst'):
+                continue
+            node = hazard['node']
+            p = points[node - 1]
+            n = points[node] if node < len(points) else points[0]
+            yaw = math.atan2(n['x'] - p['x'], n['z'] - p['z'])
+            for l in stacks:
+                dx, dz = l['position']['x'] - p['x'], l['position']['z'] - p['z']
+                lateral = dx * math.cos(yaw) - dz * math.sin(yaw)
+                if (dx * dx + dz * dz) ** .5 <= part.get('within', 16) and lateral * hazard.get('side', 1) > 0:
+                    count += 1
+                    break
     return count
 
 

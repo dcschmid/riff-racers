@@ -52,6 +52,7 @@ function M.step(state,session,emit)
     for _,h in ipairs(track.timed_hazards) do
         local wanted=false
         for i=1,#kinds do if kinds[i]==h.kind then wanted=true;break end end
+        -- (AP-16: Frostfire Run's two falling shelves of ice use this module too, with `debris`: chips instead of sparks.)
         -- `ids` (AP-15, optional): only these hazards of that kind. A track with a steel hammer and a falling rock among its presses (Thunderforge) asks for sparks where the hammer lands, not the rock.
         if wanted and cfg.ids then
             wanted=false
@@ -80,10 +81,13 @@ function M.step(state,session,emit)
                         local speed=cfg.speed*(.6+.4*cue.intensity)
                         local color=cfg.color or data.sparks.colors.warm
                         local cool=data.sparks.look.cooling.warm
+                        -- (AP-16) `debris`: not sparks but chips of the thing that landed (a shelf of ice: the flat tumbling pieces of the roadside ice wall, `accent` in a share of them)
+                        local chips=cfg.debris==true
                         -- one fan along the road ahead of the face and one behind it
                         for _,dir in ipairs({1,-1}) do
                             local req={x=x,y=y+(cfg.height or .12),z=z,dx=sin*dir,dz=cos*dir,vx=0,vz=0,up=cfg.up,speed=speed,intensity=cue.intensity,
-                                count=dir==1 and count-half or half,color=color,kind="press_strike",metal=true,debris=false,cool=cool,rank=rank,scale=cfg.scale,life=cfg.life}
+                                count=dir==1 and count-half or half,color=color,kind="press_strike",metal=not chips,debris=chips,cool=(not chips) and cool or nil,rank=rank,scale=cfg.scale,life=cfg.life,
+                                accent=chips and cfg.accent or nil,accent_share=chips and cfg.accent_share or nil}
                             state.spawned=state.spawned+req.count
                             emit(req)
                         end
