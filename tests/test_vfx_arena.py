@@ -18,9 +18,11 @@ def code(path):
 
 
 class VfxArena(unittest.TestCase):
-    def test_only_iron_chorus_has_a_profile_and_it_names_no_tempo(self):
+    def test_iron_chorus_and_razorline_have_a_profile_and_none_names_a_tempo(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
-        self.assertEqual(sorted(k for k, v in tracks.items() if 'atmosphere' in v), ['iron_chorus'])
+        self.assertEqual(sorted(k for k, v in tracks.items() if 'atmosphere' in v), ['iron_chorus', 'razorline_riot'])      # Razorline Riot: AP-13, its own tests in tests/test_vfx_razor.py
+        razor = {k: v for k, v in tracks['razorline_riot']['atmosphere'].items() if k != 'note'}
+        self.assertNotRegex(json.dumps(razor), r'bpm|beat|tempo|rhythm')
         profile = tracks['iron_chorus']['atmosphere']
         text = json.dumps({k: v for k, v in profile.items() if k != 'note'})
         self.assertNotRegex(text, r'bpm|beat|tempo|rhythm')

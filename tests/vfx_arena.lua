@@ -30,7 +30,8 @@ local query=require "game.core.track.query"
 local profile=data.tracks.iron_chorus.atmosphere
 
 -- 1. The data: only Iron Chorus has a profile; it asks for events, not a rhythm.
-for _,id in ipairs({"razorline_riot","cathedral_of_ash","machine_reign","frostfire_run","default"}) do check(data.tracks[id].atmosphere==nil,id..": no atmosphere profile (unchanged)") end
+for _,id in ipairs({"cathedral_of_ash","machine_reign","frostfire_run","default"}) do check(data.tracks[id].atmosphere==nil,id..": no atmosphere profile (unchanged)") end
+check(data.tracks.razorline_riot.atmosphere and data.tracks.razorline_riot.atmosphere.confetti==nil,"Razorline Riot (AP-13) has its own profile but no confetti: its tests are in tests/vfx_razor.lua")
 local c=profile.cheer
 check(c.finish>c.go and c.go>c.final_lap and c.final_lap>0,"the finish is the biggest swell, the last lap the smallest ("..c.finish.."/"..c.go.."/"..c.final_lap..")")
 check(c.cap>=1.2 and c.cap<=1.8 and c.attack>1 and c.decay>.5 and c.decay<5 and c.calm<1 and c.calm>0,"cap, rise, fall and calm factor are sane")
@@ -121,7 +122,7 @@ do
     local sp2=session_of("iron_chorus");sp2.race.phase="racing";sp2.race.go_serial=1
     check(run(stp,sp2,.3)>.1,"after a reset the new race's GO cheers again")
     -- another track: nothing, ever
-    local so=session_of("razorline_riot");so.race.phase="racing";so.race.go_serial=1;so.race.drivers[1].finished=true
+    local so=session_of("cathedral_of_ash");so.race.phase="racing";so.race.go_serial=1;so.race.drivers[1].finished=true
     local sto=cheer.new()
     check(cheer.step(sto,so,1/60)==nil and so.cheer==nil,"a track without the profile has no swell (session.cheer stays nil)")
 end
@@ -146,7 +147,7 @@ do
     close(cap_e,c.cap,1e-9,"never above the cap ("..cap_e..")")
     local high=presentation.values(values_session("iron_chorus","final_chorus",0))
     close(high,1,1e-9,"a swell of 0 changes nothing")
-    local other_e=presentation.values(values_session("razorline_riot","intro",nil))
+    local other_e=presentation.values(values_session("cathedral_of_ash","intro",nil))
     close(other_e,base_e,1e-12,"without a swell the energy is what it was (any track)")
     -- the crowd jumps higher: the real motion sampler, the Iron Chorus crowd's own numbers
     local crowd={type="oscillate",axis="y",speed=.9,bpm_sync=true,amplitude=.09,music_gain=1.6,phase=0}
@@ -159,7 +160,7 @@ do
     close(cheer.boost(with,"crowd"),1+c.crowd*.5,1e-9,"crowd blocks: higher by the swell")
     check(cheer.boost(with,"deco")==1 and cheer.boost(with,nil)==1,"every other class: 1")
     check(cheer.boost(values_session("iron_chorus","intro",nil),"fire")==1 and cheer.boost(values_session("iron_chorus","intro",0),"crowd")==1,"no swell: 1")
-    check(cheer.boost(values_session("razorline_riot","intro",nil),"fire")==1,"another track: 1")
+    check(cheer.boost(values_session("cathedral_of_ash","intro",nil),"fire")==1,"another track: 1")
     local flame={type="flicker",speed=1,amplitude=.16,music_gain=.6}
     local _,_,_,s_quiet=motion.sample(flame,3.1,1,base_e)
     local _,_,_,s_cheer=motion.sample(flame,3.1,1,up_e)
@@ -246,7 +247,7 @@ do
     s3.race.drivers[1].finished=true;effects.step(st3,s3,1/60)
     check(n2==f.count and live(st3)==math.min(18,2*f.count),"co-op: the second human's flag throws its own ("..n2.." then "..live(st3)..")")
     -- another track: none; a Riff Rewind playback: none; a restart: the flag can be taken again
-    local st4=effects.new(18);local s4=confetti_session("razorline_riot",1)
+    local st4=effects.new(18);local s4=confetti_session("cathedral_of_ash",1)
     effects.bind(st4,{bus=events.new(),karts=s4.karts,mode="solo",race=s4.race,track=s4.track,humans=s4.humans})
     effects.step(st4,s4,1/60)
     check(live(st4)==0,"a track without the profile: none")
@@ -328,4 +329,4 @@ do
     check(peak<=c.cap+1e-9,"the swell never exceeded the cap")
 end
 
-print("VFX ARENA PASS: "..checks.." checks: only Iron Chorus has the profile, the swell on GO / last lap / flag (rise, fall, cap, calm, pause, restart, once), what the arena reads (energy, crowd, flames, no beat pulse change), the confetti (finish, palette, leaves before landing, tier, co-op, other tracks, playback), the real twelve-kart race")
+print("VFX ARENA PASS: "..checks.." checks: Iron Chorus has the profile (and Razorline Riot its own, AP-13), the swell on GO / last lap / flag (rise, fall, cap, calm, pause, restart, once), what the arena reads (energy, crowd, flames, no beat pulse change), the confetti (finish, palette, leaves before landing, tier, co-op, other tracks, playback), the real twelve-kart race")

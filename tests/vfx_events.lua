@@ -18,7 +18,7 @@ local audio_contact=require "game.core.audio.contact"
 local function new_gate(track,prefs) return gate.new{track=track,prefs=prefs or function() return false end} end
 
 -- 1. The profiles are well formed, and a profile of a source that does not exist says so instead of pretending.
-local kinds,real=0,0
+local kinds,real,polled=0,0,0
 local ORDER={signal=true,feedback=true,decoration=true}
 local KEYS={driver=true,pair=true,contact=true,none=true}
 assert(data.version==1 and type(data.global)=="table" and data.global.max_active>=1)
@@ -28,10 +28,16 @@ for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","machine_r
 for name,p in pairs(data.profiles) do
     kinds=kinds+1
     local t=p.source and p.source.type
-    assert(t=="bus" or t=="state" or t=="none",name..": source type")
-    if t=="bus" then
-        real=real+1
-        assert(type(p.source.event)=="string" and #p.source.event>0,name..": a bus source names its event")
+    assert(t=="bus" or t=="polled" or t=="state" or t=="none",name..": source type")
+    if t=="bus" or t=="polled" then
+        if t=="bus" then
+            real=real+1
+            assert(type(p.source.event)=="string" and #p.source.event>0,name..": a bus source names its event")
+        else
+            -- a state edge that a module polls once per frame (Sprint 3, AP-13) but that asks the gate like an event: it names the fields it reads and has a full gate profile
+            polled=polled+1
+            assert(type(p.source.reads)=="table" and #p.source.reads>0,name..": a polled source names the fields it reads")
+        end
         assert(ORDER[p.priority],name..": priority")
         assert(KEYS[p.key],name..": key")
         assert((p.gap or 0)>=0 and (p.cooldown or 0)>=0 and p.life>0 and p.max_active>=1,name..": timing and budget")
@@ -55,7 +61,7 @@ for name,p in pairs(data.profiles) do
         assert(#(p.source.reason or "")>20,name..": and says why")
     end
 end
-assert(kinds==19 and real==13,"profile count "..kinds.." / bus "..real)
+assert(kinds==20 and real==13 and polled==1,"profile count "..kinds.." / bus "..real.." / polled "..polled)
 
 -- 2. Every state field a profile reads exists in the real state (a profile never invents a data source).
 local controller=require "game.core.kart.controller"
@@ -66,12 +72,12 @@ local tyre=tyres.new()
 local recorded={};for _,f in ipairs(snapshot.fields) do recorded[f]=true end
 recorded.grounded,recorded.drifting=true,true
 for name,p in pairs(data.profiles) do
-    if p.source.type=="state" then
+    if p.source.type=="state" or p.source.type=="polled" then
         for _,path in ipairs(p.source.reads) do
             local scope,field=path:match("^(%a+)%.(.+)$")
             if scope=="kart" then assert(kart[field]~=nil or field=="lat_capped",name..": kart field "..field.." does not exist")
             elseif scope=="tyres" then assert(tyre[field]~=nil,name..": tyre field "..field.." does not exist")
-            else assert(path:match("^race%.") or path:match("^track%."),name..": unknown scope "..path) end
+            else assert(path:match("^race%.") or path:match("^track%.") or path:match("^clock%."),name..": unknown scope "..path) end
         end
     end
 end
