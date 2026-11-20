@@ -26,9 +26,9 @@ class VfxRazor(unittest.TestCase):
         self.assertIn('ids', tracks['frostfire_run']['atmosphere']['strikes'])
         profile = {k: v for k, v in tracks['razorline_riot']['atmosphere'].items() if k != 'note'}
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm')
-        self.assertEqual(sorted(profile), ['cheer', 'strikes'], 'no confetti and nothing else on Razorline Riot')
+        self.assertEqual(sorted(profile), ['cheer', 'crowd', 'strikes'], 'no confetti and nothing else on Razorline Riot (AP-17: the crowd profile on every track)')
         self.assertEqual(profile['strikes']['kinds'], ['press'])
-        self.assertEqual(sorted(profile['cheer']), ['attack', 'calm', 'cap', 'crowd', 'decay', 'energy', 'final_lap', 'finish', 'flame', 'go', 'route_landing'])
+        self.assertEqual(sorted(profile['cheer']), ['attack', 'calm', 'cap', 'decay', 'energy', 'final_lap', 'finish', 'flame', 'go', 'route_landing'])
 
     def test_the_gate_profile_is_a_polled_signal_that_the_quality_and_reduced_flashing_thin(self):
         p = json.loads(read('game/content/foundation/vfx.json'))['profiles']['press_strike']

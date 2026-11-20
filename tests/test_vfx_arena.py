@@ -26,7 +26,7 @@ class VfxArena(unittest.TestCase):
         profile = tracks['iron_chorus']['atmosphere']
         text = json.dumps({k: v for k, v in profile.items() if k != 'note'})
         self.assertNotRegex(text, r'bpm|beat|tempo|rhythm')
-        self.assertEqual(sorted(profile['cheer']), ['attack', 'calm', 'cap', 'crowd', 'decay', 'final_lap', 'finish', 'flame', 'go'])
+        self.assertEqual(sorted(profile['cheer']), ['attack', 'calm', 'cap', 'decay', 'final_lap', 'finish', 'flame', 'go'])
 
     def test_the_swell_reads_no_clock_and_no_beat_and_writes_only_session_cheer(self):
         source = code('game/core/environment/cheer.lua')

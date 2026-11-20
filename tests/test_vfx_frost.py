@@ -22,7 +22,7 @@ class VfxFrost(unittest.TestCase):
     def test_the_profile_has_three_parts_and_names_no_rhythm(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
         profile = {k: v for k, v in tracks['frostfire_run']['atmosphere'].items() if k != 'note'}
-        self.assertEqual(sorted(profile), ['ash', 'steam', 'strikes'], 'the steam puff was first judged invisible and removed; the cause was the sprite orientation: it is back')
+        self.assertEqual(sorted(profile), ['ash', 'crowd', 'steam', 'strikes'], 'the steam puff was first judged invisible and removed; the cause was the sprite orientation: it is back')
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm|music|pulse|flicker')
         self.assertEqual(sorted(k for k, v in tracks.items() if 'ash' in v.get('atmosphere', {})), ['frostfire_run'])
         self.assertTrue(profile['strikes']['debris'])

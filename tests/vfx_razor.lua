@@ -48,13 +48,13 @@ check(S.near>=30 and S.near<=80 and S.count>=6 and S.count<=14 and S.speed>=4 an
 check(S.scale>=1 and S.scale<=3.5 and S.life>=1 and S.life<=2,"bigger and longer than a contact spark, in a moderate room (measured: at contact size the strike was not visible beyond 25 m)")
 check(#S.color==3 and S.color[1]>=S.color[2] and S.color[2]>=S.color[3],"warm: orange/yellow, never a red surface")
 check(C.go>0 and C.final_lap>0 and C.finish>C.final_lap and C.route_landing>=C.go,"the landing on the Catwalk Cut and the flag are the big moments, the last lap the smallest")
-for _,key in ipairs({"go","final_lap","finish","crowd","cap"}) do check(C[key]<=IRON[key],"controlled: the "..key.." number is not above Iron Chorus ("..C[key].." / "..IRON[key]..")") end
+for _,key in ipairs({"go","final_lap","finish","cap"}) do check(C[key]<=IRON[key],"controlled: the "..key.." number is not above Iron Chorus ("..C[key].." / "..IRON[key]..")") end
 -- the flame pylons are this track's main show, so their gain is higher per unit of swell: what counts is the strongest flare a swell can cause
 local function strongest(cfg) return math.max(cfg.go,cfg.final_lap,cfg.finish,cfg.route_landing or 0)*cfg.flame end
 check(strongest(C)<=strongest(IRON),"controlled: the strongest flare of the flame pylons is not above Iron Chorus's ("..string.format("%.2f / %.2f",strongest(C),strongest(IRON))..")")
 check(C.energy>0 and C.energy<=.6,"only a share of the swell lifts the music energy that the red neon and the light pools read ("..C.energy..")")
 check(C.cap>=1.1 and C.cap<=1.4 and C.attack>1 and C.decay>.5 and C.decay<5 and C.calm>0 and C.calm<1,"cap, rise, fall and calm factor are sane")
-check(C.flame>0 and C.flame<=.8 and C.crowd>0 and C.crowd<=1.5,"flame flare and crowd jump are moderate")
+check(C.flame>0 and C.flame<=.8 and C.crowd==nil,"the flame flare is moderate; the riot terraces answer by groups since AP-17 (tests/vfx_crowd.lua)")
 check(not (atmosphere.beat or C.bpm or C.beat or S.bpm or S.beat),"the profile names no tempo and no beat")
 check(atmosphere.confetti==nil,"no confetti on Razorline Riot")
 local gate_profile=data.profiles.press_strike
@@ -367,7 +367,7 @@ do
     local iron_e1=presentation.values(values_session("iron_chorus","intro",.8))
     close(iron_e1-iron_e0,.8,1e-9,"Iron Chorus still adds the whole swell (the energy share is Razorline's own)")
     close(cheer.boost(values_session("razorline_riot","intro",.5),"fire")-1,C.flame*.5,1e-9,"the flame pylons take the whole swell")
-    close(cheer.boost(values_session("razorline_riot","intro",.5),"crowd")-1,C.crowd*.5,1e-9,"and the riot terraces")
+    check(cheer.boost(values_session("razorline_riot","intro",.5),"crowd")==1,"the riot terraces take none of it: they answer by groups (AP-17)")
     check(cheer.boost(values_session("razorline_riot","intro",.5),"deco")==1,"nothing else")
 end
 

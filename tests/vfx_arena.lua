@@ -35,7 +35,7 @@ check(data.tracks.razorline_riot.atmosphere and data.tracks.razorline_riot.atmos
 local c=profile.cheer
 check(c.finish>c.go and c.go>c.final_lap and c.final_lap>0,"the finish is the biggest swell, the last lap the smallest ("..c.finish.."/"..c.go.."/"..c.final_lap..")")
 check(c.cap>=1.2 and c.cap<=1.8 and c.attack>1 and c.decay>.5 and c.decay<5 and c.calm<1 and c.calm>0,"cap, rise, fall and calm factor are sane")
-check(c.flame>0 and c.flame<=.8 and c.crowd>0 and c.crowd<=2,"the flame flare and the crowd jump are moderate")
+check(c.flame>0 and c.flame<=.8 and c.crowd==nil,"the flame flare is moderate; the crowd is not lifted by the swell any more (AP-17: group reactions, tests/vfx_crowd.lua)")
 check(not (profile.beat or c.bpm or c.beat),"the profile names no tempo and no beat")
 local f=profile.confetti
 check(f.gap>0 and f.spread>f.gap and f.ahead>=4,"the flakes keep to both sides of the line")
@@ -149,15 +149,17 @@ do
     close(high,1,1e-9,"a swell of 0 changes nothing")
     local other_e=presentation.values(values_session("cathedral_of_ash","intro",nil))
     close(other_e,base_e,1e-12,"without a swell the energy is what it was (any track)")
-    -- the crowd jumps higher: the real motion sampler, the Iron Chorus crowd's own numbers
-    local crowd={type="oscillate",axis="y",speed=.9,bpm_sync=true,amplitude=.09,music_gain=1.6,phase=0}
-    local _,off_quiet=motion.sample(crowd,5,3.25,base_e)
-    local _,off_cheer=motion.sample(crowd,5,3.25,up_e)
-    check(math.abs(off_cheer)>math.abs(off_quiet)*1.8,string.format("the crowd jumps %.1fx higher at the swell",math.abs(off_cheer)/math.max(1e-9,math.abs(off_quiet))))
-    -- the props that cheer: flame towers and crowd blocks (by class), nothing else, nothing on another track
+    -- (AP-17) the crowd does NOT take the swell: its energy is the plain one, the swell is only for the flames, the accents and the light pools
+    do
+        local plain_e,plain_s=presentation.values(values_session("iron_chorus","intro",.8),true)
+        close(plain_e,base_e,1e-12,"`plain`: the energy without the swell, whatever the swell is")
+        local swell_e=presentation.values(values_session("iron_chorus","intro",.8))
+        check(swell_e>plain_e,"and the energy with the swell is higher (the flames and the pools read it)")
+    end
+    -- the props that cheer: the flame towers (by class), nothing else, nothing on another track
     local with=values_session("iron_chorus","intro",.5)
     close(cheer.boost(with,"fire"),1+c.flame*.5,1e-9,"flame towers: bigger by the swell")
-    close(cheer.boost(with,"crowd"),1+c.crowd*.5,1e-9,"crowd blocks: higher by the swell")
+    check(cheer.boost(with,"crowd")==1,"crowd blocks: not by the swell (their group reaction is crowd.lua)")
     check(cheer.boost(with,"deco")==1 and cheer.boost(with,nil)==1,"every other class: 1")
     check(cheer.boost(values_session("iron_chorus","intro",nil),"fire")==1 and cheer.boost(values_session("iron_chorus","intro",0),"crowd")==1,"no swell: 1")
     check(cheer.boost(values_session("cathedral_of_ash","intro",nil),"fire")==1,"another track: 1")

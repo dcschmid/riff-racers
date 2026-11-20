@@ -23,7 +23,7 @@ class VfxForge(unittest.TestCase):
         # Thunderforge's steam vents (AP-15) and Frostfire Run's (AP-16); no other track has the pale puff
         self.assertEqual(sorted(k for k, v in tracks.items() if 'steam' in v.get('atmosphere', {})), ['frostfire_run', 'machine_reign'])
         profile = {k: v for k, v in tracks['machine_reign']['atmosphere'].items() if k != 'note'}
-        self.assertEqual(sorted(profile), ['steam', 'strikes'])
+        self.assertEqual(sorted(profile), ['crowd', 'steam', 'strikes'])
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm|music|pulse|flicker')
         self.assertEqual(profile['strikes']['ids'], ['hammer_1', 'hammer_2'], 'the steel hammers, not the falling rocks')
         self.assertIsNone(tracks['razorline_riot']['atmosphere']['strikes'].get('ids'), 'Razorline Riot keeps every press')
