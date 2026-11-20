@@ -1,6 +1,6 @@
-# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität)
+# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität), AP-14 Into the Cathedral (monumentale Tiefe)
 
-Stand: 2026-11-20. Pakete AP-12 und AP-13 (Phase D, Größe S). Dieses Dokument wächst mit den Streckenpaketen AP-14 bis AP-16 (je ein Abschnitt je Strecke); Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
+Stand: 2026-11-20. Pakete AP-12 bis AP-14 (Phase D, Größe S). Dieses Dokument wächst mit den Streckenpaketen AP-15 und AP-16 (je ein Abschnitt je Strecke); Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
 
 # 1. Iron Chorus
 
@@ -306,3 +306,145 @@ Geändert oder neu: `game/core/feedback/strikes.lua` (neu), `game/core/feedback/
 * **`NOT TESTED`:** OpenGL, Co-op-Splitscreen in der Engine (im Test: Rang über beide Menschen-Karts), Regen und Schnee auf Razorline, die Auflösung 1280×800 (aufgenommen: 1280×720), ein zweiter Mensch auf der Abkürzung.
 * **`NOT MEASURED`:** die Bildzeit um die Pressen, die GPU-Zeit der Funken allein.
 * **Übergabe an AP-14 bis AP-16:** der Quellentyp `polled` (ein Zustand, der ein Modul je Bild abfragt und der trotzdem durch das Gate geht), `strikes` ist für jede Gefahr mit dem Zyklus von `gimmicks.lua` benutzbar (Thunderforge hat Pressen und Stempel: nur ein Profil, kein Code), und der Auslöser `route_landing` in `cheer.lua` gilt für jede Strecke mit Abkürzung.
+
+# 3. Into the Cathedral (AP-14)
+
+Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 3.10, Bilder und Rohdaten in `cathedral/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
+
+## 3.1 Kurzfassung
+
+* **Gebaut sind zwei kleine Dinge, beide aus den Knoten der Strecke aufgelöst, ohne Nebelwand, ohne Geometrie, ohne Takt:** (1) **warme Ember-Schwebeteilchen** (`motes`): 14 Quellen 3,5 bis 6 m über der Fahrbahn im Schiff, im Nordquerschiff, an der Apsis, im Kreuzgang und im letzten Schiff; sie benutzen den **vorhandenen Ember-Effekt** (keine neue Datei, keine neue Fabrik), nur kleiner getönt und größer skaliert, und laufen **durch dieselben Regeln wie die Flammen der Welt** (Reichweite 110 m, Dichteanteil, **dasselbe** Emitter-Budget von 52); (2) **Lichtflecken für das Buntglas** (`accents`): fünf Lichtinseln (Amethyst, Blau, Kerzengold) auf der Fahrbahn vor den verglasten Bögen von Apsis und Schiff, vom vorhandenen Lichtsystem (sechs Inseln je Bild, nur Shader) mit allen anderen eingereiht.
+* **Gemessen, mit und ohne im selben Build, dieselben Kamerasituationen, beide Auflösungen:** die Lichtflecken heben die Helligkeit der Fahrbahn **dort, wo sie fallen**, um **8 bis 23 %** (Apsis +8 bis +12 %, Schiff +15 bis +23 %, im Moment des Starts neben einer Insel +43 bis +47 %) und **nirgends sonst** (−0,1 bis +0,5 %); die Teilchen sind im Bild als warme Orbs gegen das kalte Blau zu sehen (`cathedral/motes-closeup.jpg`); das Zählmaß für sie streut (+3 bis +7 runde warme Flecken je Bild bei 1280×720, −3 bis +3 bei 1280×800) und trägt allein keinen Beleg.
+* **Tiefenverhalten in der Engine belegt:** eine Ember-Quelle **14 m unter** der Fahrbahn ist im Bild **nicht** zu sehen, dieselbe Quelle **1,5 m über** der Fahrbahn ist zu sehen (`cathedral/probe-depth.jpg`): der Partikelpass hat den Tiefentest an und schreibt keine Tiefe (`world_pass.lua`; ein Quelltext-Wächter hält das fest).
+* **Last:** kein neues Modell, keine neue Fabrik, kein neuer Shader; die 14 Quellen kosten 14 Spielobjekte und 14 Partikel-Komponenten (Cathedral, Engine-Zählung: Spielobjekte 2107 → 2121 von 4 096; Partikel-Komponenten im Kapazitätsmodell 81 → 95 von 256), gleichzeitig laufen im Lebenslauf-Lauf 4 bis 17 Partikel-Effekte (die Emitter der Welt bleiben im Budget von 52 von 64); **CPU** +5,8 µs je Auswertung von `fx.step` (alle 0,35 s).
+* **Keine Beat-Wirkung:** die hörbare Musik der Strecke läuft mit **95,5 BPM** (Fenster 20 s: 95,5 und 191,5), der sichtbare Takt der Welt steht auf 74 BPM, die Periodizität bei 74 ist **−0,006**: kein Taktsignal, das zur Musik passt (`cathedral/music-tempo.json`); nichts hier pulsiert.
+* **Nicht verändert:** Streckenlayout, Hindernisse, Fallen, Rampen, Abkürzungen, Boxengasse, Modelle, Himmel, Nebel (`haze`), Shader, `game.project`.
+
+## 3.2 Quellen gelesen
+
+| Quelle | Inhalt für dieses Paket |
+|---|---|
+| `docs/worlds/cathedral-of-ash.md` (Track-Doku, **frozen**, Umbau 2026-10-11, Spiel-/Kollisionsdurchgang 2026-10-12, Integrationsdurchgang 2026-10-14) | Mondlichtruine bei Nacht, 2521 m über vier Ebenen, 394 Knoten; **Stimmung:** blau-violetter Stein, warme Fackel- und Kohlebecken-Inseln, Buntglas als farbige Leuchtflächen, hoher Mond, Nebel und Bloom; **Feuer** ist Modell plus Flackern plus Glut und Rauch; zwei Abkürzungen (Cloister Cut, Broken Gallery), zwei Sprungpaare, fünf Fallen (Schuttfall ×2, Wasserspeier ×2, Glockenpendel), Boxengasse; der Spielfluss lebt davon, dass die **Kamera die Wahrzeichen sieht** |
+| `audio-handoff/references/WORLD-01_metal-world-1_BIBLE_DE.md` (Ordner „ audio-handoff“ mit führendem Leerzeichen; Entwurf vom 31.10., **neue Vorschläge**) | Palette **Indigo / Amethyst / Cold Silver / Candle Gold**; „Zweite Gefahr: Bühnennebelinseln … nie unsichtbare Hindernisse oder vollständige Sichtblockade“ (gebaut wurde das **nicht**); der Entwurf nennt andere Abkürzungen und Sprünge als die gebaute Strecke: **gefolgt wurde der gebauten Strecke** |
+| `game/worlds/metal/cathedral_of_ash/overlay.lua`, `life.json`, `track.json` | `look` (Belichtung 1,13, Bloom, Hemisphäre 0,40), Dunst `haze` 45 bis 340 m (höchstens 0,62), **Lichtregeln** (Kohlebecken, Fackel, Bogen mit Kronleuchter, Startportal, Rosenwand, Statue, Glockenturm, Kreuzgangtor, Brunnen, Boxen), 11 Lichtinseln in den Streckendaten, 943 Landmarken, 122 Lebenseinträge (34 Flammen mit Glut und Rauch, 6 Rauchfahnen, 35 Fahnen, 8 Laternen, 2 Fledermausschwärme), `music.bpm` 74 |
+| Concept Art | **im Repository nicht gefunden** (`NOT FOUND`): es gibt die Streckenkarte, Engine-Bilder in `docs/` und die Fahrbilder dieses Pakets; die Identität ist die der Track-Doku |
+| AP-05, AP-11 (diese Dokumente) | Emitter-Budget 52 von 64, Cathedral läuft mit höchstens 15 von 26 Effekten (**Spielraum**), Komponenten-Grenzen |
+
+## 3.3 Bestand und Befund
+
+Die Strecke ist **monumental gebaut** (Arkaden, Rippenbögen mit Kronleuchtern, Rosenwand, die Apsiswand mit ihren Buntglasfenstern, Glockenturm, Mond) und **kalt**: Blau und Violett überall, warm nur an Fackeln und Kronleuchtern. Was im Bild fehlt, sind **Tiefenhinweise**:
+
+| Befund (Standbilder des unveränderten Standes, `old720` der Läufe, Kamera auf dem Spielerkart und auf Kart 9) | Folge |
+|---|---|
+| Die Luft im Schiff ist **leer**: keine einzige Partikel zwischen den Bögen, obwohl Glut von 34 Flammen aufsteigt (sie steht an den Fackeln, nicht im Raum) | der Raum hat keine Tiefe in der Mitte |
+| Das **Buntglas** (Schiff, Apsis, Kreuzgang) leuchtet nur als Fläche; es wirft **kein Licht auf die Straße**, die Fahrbahn ist einfarbig blauviolett | die Glaswand ist Kulisse, nicht Lichtquelle |
+| Die Warm-Kalt-Spannung gibt es nur an Fackeln und Kronleuchtern | wenig Kontrast in der Fahrbahnebene |
+| Die Fahrbahn und die Gegner sind überall **gut lesbar** | **nichts davon darf verloren gehen** |
+
+## 3.4 Entscheidung: was gebaut wird und was nicht
+
+| Kandidat | Entscheidung | Grund |
+|---|---|---|
+| **A. warme Schwebeteilchen** (der vorhandene Ember-Effekt, wenige Quellen) | **gebaut** | der Raum bekommt Tiefe in der Mitte; warm gegen kalt; keine neue Datei, kein neuer Emitter-Typ, das vorhandene Budget und die vorhandenen Regeln (Reichweite, Dichteanteil, Ruhe bei reduzierter Bewegung) |
+| **B. Lichtflecken des Buntglases** (Lichtinseln auf der Fahrbahn) | **gebaut** | das Glas wird zur Lichtquelle; Amethyst, Blau und Kerzengold sind die Palette der Bibel; vorhandenes Shader-System, keine Transparenz, keine Geometrie, kein Takt |
+| flächiger Nebel / Bühnennebelinseln | **nein** | die Aufgabe verbietet Nebelwände; der Dunst der Strecke (`haze`) besteht schon |
+| Lichtkegel als durchscheinende Kegel (Geometrie) | **nein** | wäre ein neues Modell mit transparenter Fläche (Occlusion-Risiko, Sprint 1); die Lichtinsel auf der Fahrbahn ist der Kegel im Bild, der gelesen werden darf |
+| Lichtpuls im Takt | **nein** | kein Taktsignal (3.1) |
+| Änderungen an `overlay.lua`, `life.json`, `track.json`, Shadern, `lighting`-Regeln der Landmarken | **nein** | eingefrorene Strecke, erzeugte Daten, keine globalen Renderänderungen; das Profil liegt in `vfx.json` |
+| eigene Partikel-Datei „Asche“ (blasser, langsamer) | **nein** | bräuchte eine neue Fabrik in allen fünf Rennkollektionen (erzeugte Dateien) |
+
+## 3.5 Das Cathedral-Effektprofil (`game/content/foundation/vfx.json`, `tracks.cathedral_of_ash.atmosphere`)
+
+`node` = ein Knoten der Runde, `lateral` = Meter rechts der Mittellinie, `height` = Meter über dem Knoten; aufgelöst von `game/core/environment/depth.lua` (auch bevor die Rennsitzung die Strecke vorbereitet hat: die Richtung kommt dann vom nächsten Knoten, höchstens 0,5 m Abweichung).
+
+| Feld | Wert | Bedeutung |
+|---|---|---|
+| `motes.sources` | 14 Quellen: Schiff 3, 11, 17, 19, 22; Nordquerschiff 32, 55; Apsis 68, 84; Kreuzgang 132; letztes Schiff 328, 342, 351, 370 | 3,5 bis 6 m über der Fahrbahn, 5 bis 7 m neben der Mittellinie, **in der Fahrbahn**, nie hinter einer Wand; jede Quelle **mindestens 30 m** von jeder Falle, Rampe, jedem Abkürzungsmund und jeder Boxengassen-Marke entfernt (der Test hält das fest) |
+| `motes.scale` / `tint` | 2,6 / (1,0 / 0,9 / 0,75), Stärke 0,75 | Größe des Ember-Effekts (bei 1,2 waren die Teilchen aus 60 m nur 1 bis 3 Bildpunkte groß: gemessen, kein Schwebeteilchen), Tönung nach unten (Kerzengold) |
+| `accents.pools` | fünf: Apsis Knoten 69 (Amethyst), 74 (Kerzengold), 79 (Blau), jeweils 8 m links der Mittellinie auf der Straße; Schiff Knoten 12 (rechts) und 20 (links) in Blauviolett | auf der Straße vor den Fenstern, deren Farbe sie tragen (die Apsisbögen stehen 26 bis 31 m **links**, die Schiffsbögen 18 m beiderseits) |
+| `accents.radius` / `intensity` / `priority` | 20 m / 2,4 / 1,6 (Apsis), 14 m / 2,0 / 2,0 (Schiff) | Lichtinsel wie die der Streckendaten; **kein** `music`-Eintrag, kein Puls, kein Flackern; Rang ≥ dem der Fackeln, damit sie unter den sechs Inseln je Bild vorkommen |
+
+Eine Strecke ohne diese Teile hat **nichts davon**; `racing.cap_fx_arena_off=1|motes|accents` (nur Entwicklung) lässt sie weg.
+
+## 3.6 Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/environment/depth.lua` (neu) | reine Funktionen: `motes(track)` (Quellen für `fx.new`), `accents(track)` (Lichtinseln im Format der Streckendaten), `place` (Knoten, seitlich, Höhe); liest nur Daten, schreibt nichts, kein Hörer, kein Objekt |
+| `game/core/environment/fx.lua` | `fx.new(config, rules, weather, extras)`: Extra-Quellen sind **Quellen wie die anderen** (derselbe Bereich, derselbe Dichteanteil, **dasselbe** Budget, dieselbe Auslauf-Regel); die Tönung wird **nach jedem `play`** gesetzt (eine Konstante lässt sich nur auf einem laufenden Effekt setzen: die Engine warnte 20-mal, bevor das so war); bei **reduzierter Bewegung** laufen die Extra-Quellen nicht |
+| `game/core/environment/life.lua`, `game/main/bootstrap.script` | reichen die Quellen von `depth.motes(track)` an `fx.new` weiter (je eine Zeile) |
+| `game/render/lighting.lua` | die Lichtinseln aus `depth.accents` werden wie die `light_pools` der Streckendaten eingereiht (sechs je Bild, Rang nach Abstand und Priorität) |
+| `game/content/foundation/vfx.json`, `vfx.lua` | das Profil |
+| `game/main/devcap.lua` | **nur Entwicklung:** `racing.cap_fx_arena_off` kennt die Teile `motes` und `accents`; `racing.cap_mote_probe=above\|below` mit `racing.cap_mote_node` (eine Ember-Quelle 1,5 m über bzw. 14 m unter der Fahrbahn, bei Rennsekunde 2,0 gespielt: der Tiefenbeleg; die eine zusätzliche Spawn-Stelle steht im Registrar des Kapazitätsmodells) |
+| `tools/riff_capacity/spawn.py`, `demand.py` | das Kapazitätsmodell kennt die neue Spawn-Stelle in `fx.lua` und zählt die Quellen des Profils (vorher: „UNBEKANNT“, jetzt gezählt) |
+| Tests, Werkzeuge | 3.8, 3.10 |
+
+Nicht berührt: `game.project`, Shader, Renderdateien (`world_pass.lua` wird nur gelesen), Streckendaten, Hindernisse, Fallen, Rampen, Abkürzungen, KI, HUD, Audio und Musik, Riff Rewind, Wetter, Boxenstrategie.
+
+## 3.7 Belege
+
+**Methode.** Dieselben Kamerasituationen **einmal ohne und einmal mit** die Teile im **selben Build** (`racing.cap_fx_arena_off=1` lässt das ganze Profil weg, `motes` oder `accents` je einen Teil), Vulkan auf der Radeon 890M, **beide Zielauflösungen 1280×720 und 1280×800**, `tools/vfx_razor_look.py` (Standbilder nach Rundenmeter der ersten Runde mit dem vollen Feld von zwölf Karts; die Kamera auf dem Spielerkart und auf Kart 9, einem Kart aus der Mitte des Feldes). Das Rennen ist deterministisch (Seed 731); die Bilder eines Paars liegen auf wenige Hundertstelsekunden **am selben Augenblick** (die Rennuhr der HUD steht im Bild; Paare, deren Uhr um mehr als eine Zehntelsekunde abweicht, sind für Messwerte nicht benutzt). **Zwei Zwischenstände stehen im Verlauf:** die erste Fassung der Teilchen (Maßstab 1,2) war aus 60 m nicht zu sehen (1 bis 3 Bildpunkte), die zweite (Maßstab 2,6, Tönung nicht gesetzt) lief mit voller Stärke, weil die Tönung auf einem **gestoppten** Effekt nicht gesetzt werden kann (20 Warnungen der Engine im Lebenslauf-Lauf, danach behoben: Tönung nach dem `play`, 0 Log-Probleme).
+
+**Lichtflecken (`accents`) und Teilchen (`motes`) getrennt, mit gegen ohne** (Helligkeit des Fahrbahnstreifens in der Bildmitte unten; „Flecken“ = die Zahl runder, warmer, leuchtender Flecken von 20 bis 1 600 Bildpunkten im oberen Teil des Bildes ohne die HUD-Felder, ohne den Effekt / mit ihm):
+
+| Stelle (Rennsekunde / Rundenmeter) | Lichtflecken allein: Fahrbahn 720 | 800 | Teilchen allein: Flecken 720 | 800 |
+|---|---|---|---|---|
+| Schiff, kurz nach dem Start (3,5 s) | **+43,4 %** | **+47,0 %** | 4 → 7 | 5 → 7 |
+| Schiff, geradeaus (6 s) | +0,5 % | +0,3 % | 4 → 9 | 7 → 10 |
+| Schiff, Meter 150 | **+14,9 %** | **+21,6 %** | 5 → 11 | 16 → 13 |
+| Apsis, Meter 520 | **+8,0 %** | **+10,0 %** | 14 → 21 | 17 → 20 |
+
+Gleicher Augenblick, Kamera auf dem Spielerkart, 1280×720, das ganze Profil (`cathedral/ab-zones-720.jpg`): Schiff (Meter 66) **+22,8 %**, Nordquerschiff (Meter 282) **−0,1 %**, Apsis (Meter 520) **+11,8 %**, Kreuzgang (Meter 984) **+0,4 %**: das Licht fällt **nur** dort, wo die Inseln stehen. Die Karts in der Insel werden amethyst überstrahlt, sind aber klar zu lesen; Fahrbahnrand, Gegner, Boostfeld und die Zeiger der HUD bleiben frei (`cathedral/ab-nave-720.jpg`, `ab-zones-720.jpg`, `ab-zones-800.jpg`).
+
+**Die Teilchen** sind im Bild warme Orbs zwischen den Bögen gegen das kalte Blau (`cathedral/motes-closeup.jpg`: Vergrößerung des Schiffs 3,5 s nach dem Start); das Zählmaß streut (Flammenflackern und Fenster sind in beiden Bildern gleich, aber nicht Bild für Bild: bei 1280×800 war es an einer Stelle kleiner als ohne), belegt sind die Teilchen deshalb durch die Bilder und den Tiefenbeleg.
+
+**Tiefenverhalten und Occlusion in der Engine** (`racing.cap_mote_probe`, nur Entwicklung; `cathedral/probe-depth.jpg`): eine Ember-Quelle (Maßstab 2, 2 m links der Mittellinie) am Knoten 9, bei Rennsekunde 2,0 gespielt und etwa 1,2 s später aus der Kamera `high` (von oben auf die Fahrbahn; die Embers steigen schnell und wären mit der Verfolgerkamera aus dem Bild) fotografiert; drei Läufe, sonst gleich: **ohne** Quelle (oben im Bild): keine Embers auf der Fahrbahn; **1,5 m über der Fahrbahn** (Mitte): die orangen Embers stehen auf der Fahrbahn vor dem Kart, **sie sind zu sehen**; **14 m unter der Fahrbahn** (unten): **nichts ist zu sehen**, das Bild gleicht dem ohne Quelle (zwei frühere Sonden mit 3 bis 12 m unter der Fahrbahn waren nicht aussagekräftig: die Embers lagen außerhalb des Bildes, die Quelle hinter der Kamera). Der Partikelpass zeichnet mit **eingeschaltetem Tiefentest und ohne Tiefenschreiben** nach der undurchsichtigen Welt (`game/render/world_pass.lua`, ein Quelltext-Wächter hält das fest): ein Ember hinter einem Pfeiler, einer Wand oder unter der Fahrbahn wird nicht gezeichnet; es gibt **keine** transparente Fläche, die etwas verdeckt (keine Geometrie, kein Nebel).
+
+**Engstellen und Kurven mit Gegnern** (`cathedral/dense-field-kart9.jpg`, 1280×720, Kamera auf Kart 9 in der ersten Runde mit dem vollen Feld von zwölf Karts, ein Bild je Abschnitt der Runde, zeilenweise: Schiff, Nordquerschiff, Apsis, Südquerschiff, Kreuzgang, Galerie, Glockenturm, letztes Schiff; ein Bild (Südquerschiff) war veraltet, seine HUD-Uhr zeigte die Zeit des Vorbildes, und wurde neu aufgenommen): Fahrbahn, Gegner vor und neben dem Kart (auch in der Kurve der Apsis und im vollen Feld nach dem Start), Kerben, Boostfelder und die Zeiger der HUD sind überall lesbar; die Teilchen stehen über der Fahrbahn zwischen den Bögen, nicht auf ihr; **die beiden Abkürzungen und die Sprünge** liegen mindestens 30 m von jeder Ember-Quelle entfernt (der Test hält das fest) und die Lichtinseln liegen weder an den Fallen noch an den Mündern der Abkürzungen noch an der Boxengasse.
+
+**Beide Zielauflösungen:** die Vorher-nachher-Bilder (`cathedral/ab-zones-720.jpg`, `ab-zones-800.jpg`, Kamera auf dem Spielerkart) und alle Messwerte der Tabelle liegen in 1280×720 **und** 1280×800 vor; das Dichtefeld mit der Kamera auf Kart 9 ist in 1280×720 eingecheckt (die Läufe in 1280×800 liegen als Rohdaten unter `build/`, nicht im Repository).
+
+
+## 3.8 Tests
+
+`tests/vfx_depth.lua` (reine Lua-Logik gegen die **echten** Streckendaten und den **echten** Code von `fx.lua` mit der Defold-Schnittstelle nach den gemessenen Regeln): **PASS**, 247 Prüfungen (≈ 1 s); `tests/test_vfx_depth.py` (7): Quelltext-Wächter; angepasst: `tests/vfx_arena.lua`, `tests/test_vfx_arena.py` (Cathedral hat jetzt Tiefenteile, aber weder Schwall noch Funken), `tests/test_validate_suite.py` (123 Module); unverändert, aber maßgeblich: `tests/test_riff_capacity.py` (jede `factory.create`-Stelle muss im Registrar des Kapazitätsmodells stehen: die Sonde in `devcap.lua` und die Extra-Quellen in `fx.lua` brachen ihn, bevor sie eingetragen waren).
+
+| Fall | Prüft |
+|---|---|
+| Daten | nur die Cathedral hat `motes` und `accents`; kein Takt, keine Musik, kein Puls, kein Flackern; 8 bis 16 Quellen, **niedrig** (2,5 bis 8 m), **in der Fahrbahn**, in den fünf monumentalen Abschnitten (im Schiff die meisten); fünf Lichtinseln, **kühl oder bernsteinfarben, nie rot**, Radius und Stärke im Raum; die Apsis-Inseln liegen auf der **Seite des Glases**; **jede Quelle mindestens 30 m, jede Insel mindestens 20 m von jeder Falle, Rampe, jedem Abkürzungsmund und jeder Boxen-Marke** |
+| Auflösen | Position = Knoten, seitlich rechts, Höhe darüber (gegen `landings.frame`); **vor und nach dem Vorbereiten der Strecke** dieselbe Stelle (≤ 0,5 m); andere Strecke, keine Strecke: nichts; der Entwicklungsschalter lässt je einen Teil weg, ein fremder Schalter ändert nichts, im Release ist er wirkungslos; **die Strecke wird nicht verändert** |
+| Extra-Quellen in `fx.lua` | je Quelle ein Objekt, gestoppt; **nichts wird beim Anlegen getönt** (die Engine warnt sonst), **nach dem `play` beide Emitter**; nur die Quellen in 110 m laufen; ein niedrigerer Feueranteil dünnt sie aus; **reduzierte Bewegung: keine, und kein Aufruf auf einem gestoppten Effekt**; nach dem Auslauf kommen sie zurück; Neustart: alle gestoppt; **40 Flammen und die Quellen um einen Kart verlangen nie mehr als 52 Emitter** |
+
+Quelltext-Wächter (`tests/test_vfx_depth.py`): das Profil nennt keinen Takt; `depth.lua` kennt keinen Bus, keine Musik, kein `factory`/`go`/`particlefx` und schreibt nichts in Strecke oder Sitzung; `fx.lua` hat **drei** Spawn-Stellen und benutzt **die vorhandene** Ember-Fabrik, setzt die Tönung nur nach `play`, lässt Extra-Quellen bei reduzierter Bewegung weg und behält das Budget (52, zwei Emitter je Effekt, derselbe Prüfsatz für alle Quellen); `lighting.lua` reiht die Inseln **ohne** `music` ein und hat weiter sechs Inseln je Bild; **`world_pass.lua` zeichnet die additiven Partikel mit eingeschaltetem Tiefentest und ohne Tiefenschreiben** (der Beleg dafür, dass ein Ember hinter einem Pfeiler oder unter der Straße nicht gezeichnet wird); das Kapazitätsmodell kennt die Spawn-Stelle.
+
+**Gesamtlauf:** `./tools/defold build` 0 Fehler; `./tools/defold smoke`: `RUNTIME PASS` (fünf Fahrer, Bullet-Rampen, drei gültige Runden); `./tools/validate`: **PASS** in 664 s (131 Lua-Module, 489 Lua-Dateien, 461 Python-Tests).
+
+## 3.9 Last
+
+CPU (`tools/vfx_surface_bench.lua`, Lua 5.4, also eine Obergrenze; Maschine ruhig): `fx.step` je Auswertung (alle 0,35 s) **10,7 µs** mit den 34 Flammen, **16,5 µs** mit den 14 Quellen dazu (**+5,8 µs** je Auswertung, etwa 0,3 µs je Bild); das Auflösen von Teilchen und Lichtinseln **16,6 µs einmal je Rennen**. Engine (`tools/vfx_lifecycle_run.py`, Cathedral, Rennen, Drift, Pause, Weiter und zwei Neustarts; 44 Zählungen; Lauf nach dem letzten Stand des Profils, danach wurde nur die Entwicklungssonde in `devcap.lua` geändert): Spielobjekte **2121** (bei allen 44 Zählungen gleich, vorher 2107), Modelle 283 und Fabriken 137 (unverändert), laufende Partikel-Effekte 4 bis 17, Zeichenaufrufe 110 bis 349 (Streuung des Rennens, kein Vergleichslauf), **0 Fehler, 0 Probleme im Log**; die Zahl der Spielobjekte steigt über die Neustarts nicht. Die **Bildzeit** wurde **nicht** verglichen (`NOT MEASURED`: kein Messfenster; die Wirkung der Teilchen auf die Zeichenaufrufe ist null, es gibt keine neue Zeichenart; die Lichtinseln ändern die Zahl der Inseln je Bild nicht, sie ändern ihre Auswahl). **Capacity-Gate** (`./tools/riff-capacity check --all`): Cathedral Spielobjekte 2 137 von 4 096 (52,2 %, Szenario „pit“), Partikel-Komponenten 95 von 256 (37,1 %, „grid“; die Quellen sind eingerechnet), Fabriken 137 von 256, Modelle 301 von 400, Kollisionsobjekte 1 147 von 1 600; das Gesamturteil bleibt „UNKNOWN“ **wie vor diesem Paket** (vier Einstellungen ohne Beweis: `particle_fx.max_particle_count`, `resource.max_resources`, `rig.max_instance_count`, `sound.max_sound_instances`).
+
+## 3.10 Dateien und Befehle
+
+```sh
+python3 tools/validation/run_lua.py tests/vfx_depth.lua                                   # ≈ 1 s
+python3 -m unittest tests.test_vfx_depth tests.test_riff_capacity
+tools/vfx_razor_look.py run --out DIR --label off|on --track cathedral_of_ash --plan zones [--size 1280x800] [--kart 9] [--extra racing.cap_fx_arena_off=1|motes|accents]
+python3 tools/vfx_depth_compare.py --off DIR --on DIR --shots d_66,d_520 --out FILE.jpg   # Streifen aus | an mit Messwerten
+tools/vfx_razor_look.py run ... --extra racing.cap_mote_probe=above|below|none racing.cap_fx_arena_off=1   # der Tiefenbeleg
+python3 tools/vfx_music_tempo.py assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg --clock-bpm 74
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD                        # CPU
+```
+
+Geändert oder neu: `game/core/environment/depth.lua` (neu), `fx.lua`, `life.lua`, `game/main/bootstrap.script`, `game/render/lighting.lua`, `game/content/foundation/vfx.json`, `vfx.lua`, `game/main/devcap.lua` (nur Entwicklung), `tools/riff_capacity/spawn.py`, `demand.py`, `tests/vfx_depth.lua`, `tests/test_vfx_depth.py`, `tests/vfx_arena.lua`, `tests/test_vfx_arena.py`, `tests/test_validate_suite.py`, `tools/validation/lua_modules.py`, `tools/vfx_razor_look.py` (jede Strecke, Auflösung, Zonenplan), `tools/vfx_depth_compare.py` (neu), `tools/vfx_surface_bench.lua`. **Rollback:** `git revert` der AP-14-Commits; nur die Wirkung abschalten: den Schlüssel `motes` und/oder `accents` unter `tracks.cathedral_of_ash.atmosphere` in `vfx.json` löschen und `./tools/assets data` ausführen (eine Strecke ohne Profil verhält sich wie vorher, das Kapazitätsmodell zählt dann keine Quellen).
+
+## 3.11 Grenzen und offene Entscheidungen
+
+* **Nicht gebaut:** Lichtkegel als durchscheinende Geometrie, Bühnennebelinseln, eine eigene blasse „Asche“-Partikel (bräuchte eine neue Fabrik in allen fünf Rennkollektionen, erzeugte Dateien): die Aufgabe und die Sprint-Regeln (kein Nebel, keine Pipeline-Änderung) sagen nein; **Entscheidung für Sie**, ob eine eigene Aschen-Partikel (blasser, langsamer, ein neuer Effekt in `game/content/fx/`) in einem späteren Paket gewünscht ist.
+* **Die Teilchen sind warm-orange** (der Ember-Effekt hat die Farbe im Effekt, die Tönung kann sie nur dämpfen, nicht umfärben): sie lesen sich als Kerzenglut im kalten Stein, nicht als Mondstaub.
+* **Das Zählmaß für die Teilchen streut** (runde warme Flecken im Bild: Flammenflackern und Fenster sind in beiden Bildern gleich, aber nicht Bild für Bild; bei 1280×800 war die Zählung an zwei Stellen **kleiner** als ohne): belegt sind die Teilchen durch die Bilder und den Tiefenbeleg, nicht durch die Zählung.
+* **Die Lichtflecken im Schiff sind kräftig** (Helligkeit der Fahrbahn bis +43 % in der Nähe einer Insel, im Mittel der Schiffstrecke +15 bis +19 %): sie färben Karts in der Insel (Amethyst); Gegner und Fahrbahn bleiben lesbar; wer sie ruhiger will, senkt `intensity` im Profil (eine Zahl je Insel, kein Code).
+* **Verglasung des Kreuzgangs** (Bögen 14 m neben der Straße) hat **keine** Lichtinsel (nicht gebaut: Rang und Platz unter den sechs Inseln des Brunnens und des Tors).
+* **Riff-Rewind-Wiedergabe:** nicht getestet in der Engine (`NOT TESTED`); die Quellen gehören der Welt, nicht dem Rennen: ein Schnitt des Fokus leert sie wie die Flammen (`fx.lua` flush).
+* **`NOT TESTED`:** OpenGL, Co-op-Splitscreen (die Quellen folgen dem ersten Kart, wie die Glut der Flammen), Regen auf Into the Cathedral (Zustand `rain`), reduzierte Bewegung in der Engine (im Test belegt), ein vollständiges Rennen mit zwölf Karts über mehrere Runden in der Engine mit den Effekten (belegt: die erste Runde mit dem vollen Feld, Kamera auf dem Spielerkart und auf Kart 9).
+* **`NOT MEASURED`:** die Bildzeit; die GPU-Zeit der Teilchen und Lichtinseln allein.
+* **Übergabe an AP-15 und AP-16:** `depth.lua` und der Quellentyp „Extra-Quellen“ sind für jede Strecke mit Profil benutzbar (Thunderforge, Frostfire Run): ein Profil, kein Code; die Abstandsregel (30 m zu Fallen, Rampen, Abkürzungsmündern, Boxengasse) steht als Test, der auf die Strecke angepasst werden kann.
