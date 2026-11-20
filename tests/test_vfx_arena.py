@@ -20,7 +20,7 @@ def code(path):
 class VfxArena(unittest.TestCase):
     def test_iron_chorus_and_razorline_have_a_profile_and_none_names_a_tempo(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
-        self.assertEqual(sorted(k for k, v in tracks.items() if 'atmosphere' in v), ['iron_chorus', 'razorline_riot'])      # Razorline Riot: AP-13, its own tests in tests/test_vfx_razor.py
+        self.assertEqual(sorted(k for k, v in tracks.items() if 'cheer' in v.get('atmosphere', {})), ['iron_chorus', 'razorline_riot'])      # Razorline Riot: AP-13, its own tests in tests/test_vfx_razor.py; Into the Cathedral has depth parts only (AP-14)
         razor = {k: v for k, v in tracks['razorline_riot']['atmosphere'].items() if k != 'note'}
         self.assertNotRegex(json.dumps(razor), r'bpm|beat|tempo|rhythm')
         profile = tracks['iron_chorus']['atmosphere']
