@@ -1,6 +1,6 @@
-# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität), AP-14 Into the Cathedral (monumentale Tiefe), AP-15 Thunderforge (Schmiede, Funken, Dampf)
+# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität), AP-14 Into the Cathedral (monumentale Tiefe), AP-15 Thunderforge (Schmiede, Funken, Dampf), AP-16 Frostfire Run (Frost ohne Limitüberschreitung)
 
-Stand: 2026-11-20. Pakete AP-12 bis AP-15 (Phase D, Größe S). Dieses Dokument wächst mit dem Streckenpaket AP-16 (ein Abschnitt je Strecke); Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`), Abschnitt 4 Thunderforge (AP-15; Bilder in `thunderforge/`). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
+Stand: 2026-11-20. Pakete AP-12 bis AP-16 (Phase D, Größe S bzw. M). Dieses Dokument hat einen Abschnitt je Strecke: Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`), Abschnitt 4 Thunderforge (AP-15; Bilder in `thunderforge/`), Abschnitt 5 Frostfire Run (AP-16; Bilder und Rohdaten in `frostfire/`, mit der Limit-Tabelle in 5.3). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
 
 # 1. Iron Chorus
 
@@ -618,3 +618,191 @@ Geändert oder neu: `game/core/feedback/strikes.lua`, `game/core/environment/ste
 * **`NOT MEASURED`:** Bildzeit; GPU-Zeit der Puffs und Funken allein; die Zahl der Schichten über einem Bildpunkt (die Engine-Zählung der Ecken ist die Annäherung).
 * **`NOT IMPLEMENTED`:** Funken beim Felsfall, ein dritter Effekt, Dampf an Kühltürmen (4.4).
 * **Übergabe an AP-16 (Frostfire Run):** `strikes` mit `ids` und der Quellentyp `puff` (ein Einmaleffekt an einer Landmarke einer Gefahr, auf dem Zykluszähler) sind für jede Strecke mit Profil benutzbar; die Frostfire-Gefahren (`ff-flame-jet`, `ff-ice-fa…`) sind Modelle auf dem gleichen Zyklus.
+
+
+# 5. Frostfire Run (AP-16)
+
+Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 5.10, Bilder und Rohdaten in `frostfire/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
+
+## 5.1 Kurzfassung
+
+* **Frostfire Run mit Imani Reed und zwölf Fahrern startet und läuft unter den freigegebenen Limits: kein `BLOCKED`.** `game.project` wurde nur gelesen und ist unverändert; **kein Limit liegt über 78 %** (`model.max_count` 310 von 400 mit zwei Boxendiensten, der engste Wert). **Die Änderungen dieses Pakets brauchen +2 Spielobjekte und +2 Partikel-Komponenten, keine Modell-Komponente und keine Fabrik** (5.3).
+* **Gebaut sind zwei Effekte, beide an echten Quellen der Gefahren der Strecke, keiner frei schwebend, keiner an einen Takt gebunden, ohne neues Asset, ohne neues Modell, ohne neue Fabrik:** (1) **Eissplitter, wo ein fallendes Eisschelf die Straße trifft** (`strikes` mit `debris`, die zwei Gefahren `ice_fall_1` und `ice_fall_2`): dieselbe Funktion und derselbe 18-Eintrag-Pool wie die Funken der Pressen (AP-13) und der Hämmer (AP-15), nur dass die Teile **flache, trudelnde Eisstücke** sind, wie die der Eisbande der Strecke (AP-09); (2) **ein Puff heißer Asche aus dem Schlot eines Lavaschlots, wenn dessen Ausstoß beginnt** (`ash`, `lava_vent_1`, `lava_vent_2`): der vorhandene Einmal-Staubeffekt (`#fx_dust`), heiß getönt, aus der Spitze des `ff-vent-stack`, der an der Bande neben dem Lavaschlot steht: **der warme Akzent gegen das kalte Violettblau** am Anfang des Infernoschlunds.
+* **Der freigegebene Frost-/Hitze-Kontrast bleibt, wie er gebaut ist:** keine Lichtinsel, kein Nebel, keine Farbe der Strecke wurde geändert; der Aschepuff ist die einzige warme Zutat, er steht über der Bande neben der Flamme des Lavaschlots, nicht auf der Straße.
+* **Ein dritter Effekt wurde gebaut, gemessen und wieder entfernt:** derselbe blasse Dampfpuff wie auf Thunderforge (AP-15) für die zwei Dampfventile der Frostfire-Collapse-Steigung ist im Bild **nicht zu sehen**: er steht blass gegen die weißen Strahl-Modelle der Ventile und den helleren Polarlicht-Himmel; die Bilder mit und ohne gleichen sich (`frostfire/steam-tried-720.jpg`, `-800.jpg`). Ein unsichtbarer Effekt kostet zwei Objekte und zwei Komponenten ohne Gegenwert: er ist **nicht** im Profil.
+* **Gemessen, mit und ohne im selben Build, 60-Bilder-Filme mit der HUD-Uhr als Kalibrierung, beide Zielauflösungen:** die Eissplitter sind als blauweiße Stücke am Fuß des Schelfs zu sehen (`ab-icefall-720.jpg`, `-800.jpg`), der Aschepuff als warme Wolke über dem Schlot neben der Flamme (`ab-ash-720.jpg`, `-800.jpg`); Fläche: Splitter 0,13 bis 0,27 % des Bildes, Aschepuff 0,17 bis 0,28 % bei 1280×720 (bis 1,1 % bei 1280×800, obere Schranke mit Messstreuung), beides **oberhalb** des Straßenbands vor dem Kart. **Mit dem echten Schneewetter** (`racing.weather_preset=heavy_snow`, Kartgischt, Schnee auf der Straße) laufen beide ohne Fehler, sind aber auf die Entfernung, in der der Fahrer die Gefahren dort sieht (60 bis 100 m), im Schneetreiben **nicht mehr zu erkennen** (`snow-icefall.jpg`, `snow-ash.jpg`): sie sind Zusatz, nie Information.
+* **Last (zwölf Karts, 100 s, Engine):** Spielobjekte 2119 → 2121 von 4096, Partikel-Komponenten 95 → 97 von 256 (Szenenzählung), Modelle 292 und Fabriken 137 und Kollisionsobjekte 1160 **unverändert**; laufende Partikeleffekte im Maximum 27 gegen 27 ohne, Partikelecken im Maximum 16 152 gegen 16 140; **CPU** +0,62 µs je Bild (die zwei Puffs) und +1,26 µs je Bild (die Eisprüfung) in Lua 5.4 (Obergrenze). Bildzeit und GPU-Zeit: `NOT MEASURED`.
+* **Gemessen: die hörbare Musik hat 156,5 BPM (Periodizität 0,803), der sichtbare Takt der Strecke 140 BPM (−0,103): kein Gleichklang**; die Gefahren laufen auf der Rennuhr im 140-BPM-Raster, kein Effekt hier ist auf einen Schlag gelegt (`frostfire/music-tempo.json`).
+* **Nicht verändert:** Streckenlayout, Hindernisse, Gefahren (Zyklus, Fußabdruck, Kollision), Eiszonen, Rampen, Abkürzungen, Boxengasse, Modelle, Himmel, Wetter, Shader, `game.project`.
+
+## 5.2 Quellen gelesen
+
+| Quelle | Inhalt für dieses Paket |
+|---|---|
+| `docs/worlds/frostfire-run.md` (Track-Doku, Umbau 2026-10-11, Rettungsdurchgang 2026-10-14/15) | Dämmerung, kaltes Violettblau mit Polarlicht im Nordwesten, Vulkanglut im Südosten; 2571 m über 27 m Höhe, 344 Knoten, drei Routen (High Road, Hellfire Leap, Glacier Cut), Boxengasse, zwei kleine Sprünge (Valhalla); **sechs Gefahren im 140-BPM-Raster** (jede Periode eine ganze Zahl von Schlägen, mehr als 4,4 m freie Straße): zwei fallende Eisschelfe (`press`), zwei Lavaschlote (`burst`, Flamme), zwei Dampfventile (`burst`, Dampf); Schnee um das Kart (`environment.weather = {snow = 1.0}`); drei Eiszonen (Griff 0,70 bis 0,74) |
+| `game.project` (nur gelesen), `docs/engineering/vfx-sprint-3/baseline/capacity-overview.md`, `./tools/riff-capacity check --all`, `check --driver imani_reed` | die Limits und der Ausgangsstand, 5.3 |
+| `docs/engineering/vfx-sprint-3/03-driving-effects.md` (AP-07, 08, 10) | Schulterstaub in der Bodenfarbe (auf Frostfire der Schnee der Strecke), Gischt und Pulver im Wettersystem, Absprung-/Landepuffs, Eisbande wirft Eissplitter |
+| `audio-handoff/references/WORLD-01_metal-world-1_BIBLE_DE.md` (Entwurf vom 31.10., **neue Vorschläge**) | Frostfire Run als Finale, Frost-/Feuer-Kontrast; die gebaute Strecke weicht in Einzelheiten ab: **gefolgt wurde der gebauten Strecke** |
+| Concept Art | **im Repository nicht gefunden** (`NOT FOUND`): die Identität ist die der Track-Doku |
+| AP-05, AP-11, AP-13, AP-15 (diese Dokumente) | Emitter-Budget 52 von 64, `strikes` mit `ids`, die `extras` von `fx.lua` mit der Art `puff`, die Abstandsregel |
+
+## 5.3 Kapazität vor jeder Änderung und danach (Imani Reed, zwölf Fahrer)
+
+`game.project` wurde **nur gelesen** (die Werte stehen in `tests/test_vfx_frost.py` als Wächter: kein Limit erhöht, keine Überschreibung, `max_emitter_count` nicht gesetzt). Modell = `./tools/riff-capacity check --all` (Szenario „pit“ = zwei Boxendienste, das vom Code erzwungene Maximum; „grid“ = Startaufstellung), Engine = Szenenzählung des Lebenslauf-Laufs (`tools/vfx_lifecycle_run.py`, Rennen, Drift, Pause, Weiter, zwei Neustarts).
+
+| Limit (`game.project`) | Wert | vorher: Modell / Engine | nachher: Modell / Engine | Anteil nachher |
+|---|---:|---|---|---:|
+| `collection.max_instances` (Spielobjekte) | 4096 | 2131 / 2119 | **2133 / 2121** | 52,1 % |
+| `model.max_count` | 400 | 310 / 292 | **310 / 292** | **77,5 %** (Warnschwelle des Werkzeugs 80 % = 320) |
+| `factory.max_count` | 256 | 137 / 137 | **137 / 137** | 53,5 % |
+| `particle_fx.max_count` | 256 | 91 / 95 | **93 / 97** | 36,3 % (Modell) |
+| `physics.max_collision_object_count` | 1600 | 1160 / 1160 | **1160 / 1160** | 72,5 % |
+| `light.max_count` / `sound.max_component_count` | 8 / 192 | 2 / 128 | 2 / 128 | 25,0 % / 66,7 % |
+| `particle_fx.max_particle_count` | 4096 | `UNKNOWN` (nur zur Laufzeit) | `UNKNOWN`; Partikelecken je Bild im Maximum 16 152 (nicht vergleichbar mit Teilchen) | — |
+| Emitter-Budget der Szene | 64 (Engine-Vorgabe, nicht gesetzt); 52 von `fx.lua` | kein Zähler | die zwei Puffs zählen im Budget von 52 (Einzeltest) | — |
+
+**Imani Reed** (`neo_soul_kart`): 60 Spielobjekte (50 Knochenobjekte) und 10 Modell-Komponenten, auf allen Strecken gleich; **ohne Imani** wären es 300 Modell-Komponenten mit Boxen. Der **engste Wert** ist `model.max_count`: **10 Komponenten bis zur Warnschwelle, 90 bis zum Limit**; jeder modellbasierte Effekt wäre hier der teuerste, deshalb sind beide Effekte dieses Pakets **keine Modelle**: die Splitter sind Einträge des vorhandenen Funkenpools (18 Modelle, seit AP-09 in jeder Welt), die Puffs Staubeffekte (Partikel, keine Modelle). **Die Modell-Komponenten sind vor und nach dem Paket gleich (292 in der Engine, 310 mit Boxen im Modell).** Das Modell stimmt bei Modellen, Fabriken und Kollisionsobjekten mit der Engine überein; die Spielobjekte liegen in der Engine **6 über dem Modell ohne Boxendienste** (Modell 2115, Engine 2121; die Ursache blieb schon in AP-03 unaufgeklärt).
+
+Es gibt **keinen neuen Überlauf** und **keine Freigabe, die zu beantragen wäre**: ein `game.project`-Diff wird nicht vorgeschlagen.
+
+## 5.4 Bestand und Befund
+
+**Wo Frostfire Run arbeitet** (reale Quellen der Strecke, Rundenmeter = Bogenlänge der Knoten, 2563 m):
+
+| Anlage | Stelle | Was schon an ihr passiert |
+|---|---|---|
+| Fallende Eisschelfe `ice_fall_1`, `_2` (`ff-ice-ledge`, Eisblock `ff-ice-fall`, Schatten, Warnlampe) | Frozen Fang, Meter 496 und 523, rechts innen in der Kurve nach dem gefrorenen See | der Block hängt 9 m hoch, zittert in der Warnung, fällt, liegt und zerbröselt (`life.lua`); **ein weißer Staubpuff** oben und beim Aufprall; sonst nichts |
+| Lavaschlote `lava_vent_1`, `_2` (`ff-vent-grate`, `ff-vent-stack`, Flammenstrahl-Modelle `ff-flame-jet`) | Infernoschlund, Meter 1107 und 1118, rechts und links an der Bande | Gitter, Warnlampe, orange Flammenstrahl-Modelle im Ausstoß (1,1 s von 5,1 s); **der Schlot steht still** |
+| Dampfventile `steam_vent_1`, `_2` (`ff-steam-grate`, `ff-vent-stack`, Strahl-Modelle `ff-steam-jet`) | Frostfire Collapse, Meter 1592 und 1641 | weiße Strahl-Modelle im Ausstoß |
+| Flammen (22), Funkenquellen (20), Rauchfahnen (20), Fahnen, Zuschauer | verteilt | Glut, Rauch, Funken (`fx.lua`); Wetter: Schnee um das Kart |
+
+**Befund (Standbilder des unveränderten Standes, `frostfire/baseline-zones-720.jpg`, zwölf Karts, Imani im Feld):**
+
+| Befund | Folge |
+|---|---|
+| Der **Frost-/Hitze-Kontrast ist stark und gebaut** (violette Eiswände, Polarlicht, orange Rift und Maw) | er bleibt unverändert, jeder Zusatz muss ihm folgen |
+| Das fallende Eis trifft die Straße **mit weißem Staub, aber ohne Eisstücke**; ein Eisschelf ist die eine Anlage der Strecke, deren Aufprall Stücke werfen würde | Eissplitter (5.4/A) |
+| Der **Lavaschlot** speit eine Flamme aus einem stillen Schlot | ein warmer Aschepuff aus dem Schlot gibt der Flamme eine Quelle und der kalten Szene ihren heißen Akzent (B) |
+| **Schneekontakt gibt es:** die Gischt (Pulver, gepackt, Matsch) im Wettersystem, der Schulterstaub in der Schneefarbe der Strecke, die Eisbande wirft Eissplitter bei Wandberührung, die Absprung-/Landepuffs | **nicht verdoppelt**; kein neuer Schneekontakt-Effekt (AP-07 bis AP-10) |
+| Eine **Verwehung** (Schnee, der über die Straße weht) hat keine Quelle in den Daten: die drei `ff-snowdrift-*`-Einträge sind große Schneedecken-Modelle, keine Quelle für bewegten Schnee | nicht gebaut: ein Emitter ohne Quelle wäre frei schwebend |
+
+## 5.5 Entscheidung: was gebaut wird und was nicht
+
+| Kandidat | Entscheidung | Grund |
+|---|---|---|
+| **A. Eissplitter am fallenden Eis** (`strikes`, `ids` = beide Eisfälle, `debris`) | **gebaut** | echte Quelle (das Schelf trifft das Pflaster), echter Zyklus, vorhandener Pool: kein neues Objekt, **keine** Modell-Komponente |
+| **B. Aschepuff am Lavaschlot** (`ash`, vorhandener Staubeffekt, heiß getönt) | **gebaut** | echte Quelle (der Schlot neben dem Lavaschlot), echter Zyklus (Beginn des Ausstoßes), ein Emitter je Puff im gemeinsamen Budget; der **Kontrastakzent**, den die Aufgabe nennt |
+| Dampfpuff an den Dampfventilen (`steam`) | **gebaut, gemessen, entfernt** | im Bild nicht zu sehen (blass gegen weiße Strahlen und hellen Himmel): ein Effekt ohne Wirkung ist keiner |
+| Schneekontakt am Kart | **nein** | gibt es (AP-07 bis AP-10): Gischt, Staub in der Schneefarbe, Eissplitter an der Bande |
+| Verwehung (Schnee über die Straße) | **nein** | keine Quelle in den Daten; ein freier Emitter über der Fahrbahn verdeckt Gegner und Fahrbahnrand |
+| Lichtinseln, Nebel, Eisglanz, Farbänderungen | **nein** | der Kontrast ist freigegeben; die Aufgabe verbietet Nebelwände |
+| Änderung der Strahl-Modelle, der Eisblöcke, der Lichtregeln, `life.json` | **nein** | Gefahrenbild und Modelle (Sprint 1), erzeugte Daten |
+| `game.project`, Fabriken, Modelle | **nein** | kein Bedarf: 5.3 |
+| Effekt im Takt der Musik | **nein** | Musik 156,5 BPM gegen 140 (5.1) |
+
+## 5.6 Das Frostfire-Effektprofil (`game/content/foundation/vfx.json`, `tracks.frostfire_run.atmosphere`)
+
+| Teil | Feld | Wert | Bedeutung |
+|---|---|---|---|
+| `strikes` | `kinds` / `ids` | `["press"]` / `["ice_fall_1","ice_fall_2"]` | die zwei fallenden Eisschelfe (die einzigen Pressen der Strecke) |
+| `strikes` | `count`, `speed`, `up`, `height`, `scale`, `life`, `near` | 10, 7 m/s, 3 m/s, 0,12 m, 3,0, 1,5, 60 m | wie die Pressen und Hämmer, ein wenig weniger Stücke |
+| `strikes` | `debris` / `color` / `accent` / `accent_share` | `true` / (0,30 / 0,62 / 1,0) / (0,92 / 0,97 / 1,0) / 0,4 | flache trudelnde Stücke in Eisblau, 40 % davon fast weiß: die Farben der Eisbande (AP-09) |
+| `ash` | `kind` / `hazards` | `burst` / `["lava_vent_1","lava_vent_2"]` | die zwei Lavaschlote |
+| `ash` | `landmark` / `within` | `ff-vent-stack` / 17 m | der Schlot innerhalb von 17 m vom Knoten der Gefahr **auf der Seite der Gefahr** (`steam.stack` prüft die Seite: ein Schlot gegenüber gehört einem anderen Ventil); **ohne Schlot kein Puff** |
+| `ash` | `height` / `scale` | 6,8 m / 2,4 | Spitze des Schlots (6,6 m hoch); 2,4-mal die Größe des Staubeffekts |
+| `ash` | `tint` / `min_smoke` | (2,0 / 1,1 / 0,45 / 1,0) / 0,4 | heiß: rot und orange vor blau; die niedrigste Qualitätsstufe lässt den Puff weg |
+
+**Quellpositionen** (aus den Daten der Strecke aufgelöst):
+
+| Gefahr | Knoten / Meter | Takt (Rennuhr, 140 BPM-Raster: 12 Schläge = 5,143 s) | Quelle (x, y, z) |
+|---|---|---|---|
+| `ice_fall_1` | 47 / 496 | Aufschlag bei 3,543 s + 5,143 s·n (Warnung 1,71 s, Fall 0,5 s) | Innenseite des Schelfs (243,8 / Straßenhöhe / 317,1), Seite +1, Reichweite 8 m |
+| `ice_fall_2` | 50 / 523 | 6,114 s + 5,143 s·n (Versatz 2,571 s) | (270,0 / Straßenhöhe / 319,3) |
+| `lava_vent_1` | 131 / 1107 | Ausstoß beginnt bei 3,593 s + 5,143 s·n (Warnung 1,29 s, Strahl 0,25 + 0,85 s, Rückzug 0,45 s) | Schlot (342,8 / 11,2 / −170,1) |
+| `lava_vent_2` | 132 / 1118 | 6,164 s + 5,143 s·n (Versatz 2,571 s) | Schlot (373,8 / 11,4 / −178,9) |
+
+Abstand zu allem, was der Spieler lesen muss (gemessen an den realen Daten; der Test fordert **mindestens 25 m**, für Boostfelder **15 m**, weil ein Schlot die Straße von der Bande aus säumt): Eisschelf 1 → Mund der High Road **125 m**, Schelf 2 → **113 m**, Boostfeld `fang_boost` 127 und 153 m; Aschepuff 1 → Mund des Hellfire Leap **91 m**, Puff 2 → **78 m**, Boostfeld `maw_boost` **19 m** und **27 m** (der Puff steht 6,8 m hoch über der Bande, das Feld liegt auf der Straße: kein Überlapp im Bild); Boxengasse mehr als 1 300 m.
+
+## 5.7 Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/feedback/strikes.lua` | `cfg.debris` (optional): die Stücke sind Eisstücke des Funkenpools (`debris=true`, `accent`, `accent_share`) statt Funken; ohne `debris` verhalten sich Razorline Riot und Thunderforge wie vorher |
+| `game/core/environment/steam.lua` | zwei Teile mit derselben Form (`steam` für Thunderforge, `ash` für Frostfire: `PARTS`), der Schlot muss **auf der Seite der Gefahr** stehen (`stack` prüft die Seite, weil auf Frostfire zwei Schlote 11 m auseinander an gegenüberliegenden Seiten stehen) |
+| `game/content/foundation/vfx.json`, `vfx.lua` | das Profil |
+| `tools/riff_capacity/spawn.py` | `profile_puffs` zählt beide Teile und prüft die Seite wie der Code; das Kapazitätsmodell zählt die zwei Puffs |
+| Tests, Werkzeuge | 5.8, 5.10 |
+
+`fx.lua`, `bootstrap.script` und `devcap.lua` sind **unverändert** (die Puff-Quelle und das Budget aus AP-15 tragen auch diese Strecke). Nicht berührt: `game.project`, Shader, Renderdateien, Streckendaten, `life.json`, Hindernisse, Gefahren, Eiszonen, Rampen, Abkürzungen, KI, HUD, Audio und Musik, Riff Rewind, Wetter, Boxenstrategie.
+
+## 5.8 Belege
+
+**Methode.** Wie AP-15: dieselben Rennen einmal ohne und einmal mit die Teile im selben Build (`racing.cap_fx_arena_off=strikes` bzw. `=ash`, `=steam` für den Versuch), Vulkan auf der Radeon 890M, **1280×720 und 1280×800**, zwölf Karts (Imani Reed im Feld: er steht in der HUD-Zeile des Schneelaufs), der Autoplay-Fahrer fährt das Kart des Spielers; Filme mit 60 Bildern je Sekunde (`tools/vfx_razor_ab.py`, neue Szenen `icefall`, `frostsvents`, `lava`), die HUD-Uhr jedes Films an zwei Stellen abgelesen (Eisfall 720: an 17,30 → 27,28, aus 17,30 → 27,26; 800: an 17,31 → 27,30, aus 17,30 → 27,26; Lava 720: an 44,55 → 52,51, aus 44,45 → 52,43; 800: an 44,53 → 52,51, aus 44,58 → 52,55). Qualitätsstufe der Capture-Läufe (MEDIUM). **Zwei Fehlgriffe stehen im Verlauf:** (a) die ersten Bilder der **Dampfventile** und der **Lavaschlote** zeigten die Ereignisse zu früh oder zu spät (das Kart war an den Schloten schon vorbei oder noch 150 m entfernt): die Szenen wurden auf die Ausstöße gelegt, bei denen das Kart 50 bis 70 m davor ist; (b) der erste Schnee-Lauf war **keiner**: `racing.weather=off` der Capture-Läufe gewinnt gegen eine spätere Einstellung desselben Schlüssels, das Bild war das trockene mit dem Schnee des Streckenprofils; das Werkzeug lässt das `off` jetzt weg, wenn ein Wetter-Preset verlangt wird.
+
+**Eissplitter** (`ab-icefall-720.jpg`, `-800.jpg`; Zeilen 0,10 / 0,25 / 0,45 s nach dem Aufschlag von `ice_fall_2` bei Rennsekunde 21,55 s, links aus, rechts an): `CAPSTRIKE` meldet den Aufschlag mit 10 Stücken (Rang 2: ein Kart in 25 m). Im Bild: **blauweiße, leuchtende Stücke fliegen vom Fuß des Schelfs über die Straße**, nach 0,45 s verglüht; im „aus“-Bild ist der Block mit seinem Staub allein. Größter heller Zuwachs im Ausschnitt: **1 300 bis 2 700 Bildpunkte = 0,13 bis 0,27 % des Bildes** (720 und 800; ohne das strenge HUD-Uhr-Tor von `vfx_diff_compare.py`, das Paare mit 0,02 bis 0,04 s Versatz verwirft: obere Schranken), bei 45 bis 63 % der Bildhöhe links neben dem Straßenband vor dem Kart. Der Eisblock, seine Warnlampe, der Schatten und die Straße bleiben frei.
+
+**Aschepuff** (`ab-ash-720.jpg`, `-800.jpg`; Zeilen 0,3 / 0,6 / 0,9 s nach dem Ausstoß von `lava_vent_1` bei 44,75 s): `CAPPUFF` meldet je einen Puff bei 44,75, 47,32, 49,88 s ... (`lava_vent_1` ab 3,593 s, `lava_vent_2` ab 6,164 s, nur solange das Kart im Bereich ist). Im Bild: **eine orangebraune Aschewolke über dem Schlot links, neben und über der Flamme**, nach 0,6 s am größten, nach 0,9 s verflogen; die Flammenstrahl-Modelle, das Boostfeld, die Straße und die Fahne über der Straße sind unverändert. Fläche: 0,17 bis 0,28 % bei 1280×720, bei 1280×800 0,28 bis 1,14 % (obere Schranke: die Flammen flackern mit der Musikenergie, die Läufe unterscheiden sich in den fernen Flammen auch ohne den Effekt); Lage bei 15 bis 35 % der Bildhöhe, also **über der Bande, nicht auf der Straße**.
+
+**Der entfernte Dampfpuff** (`steam-tried-720.jpg`, `-800.jpg`): die Wolke über dem Schlot der Dampfventile ist gegen die weißen Strahlen und den hellen Himmel nicht zu erkennen, nach 0,6 und 0,9 s sind die Bilder mit und ohne gleich. Entscheidung: nicht ins Profil.
+
+**Mit Schneewetter** (`snow-icefall.jpg`, `snow-ash.jpg`; `racing.weather_preset=heavy_snow`, die HUD zeigt „HEAVY SNOW“ und „SNOW ON ROAD“, Kartgischt und Pulver sind da, Imani fährt im Feld mit; Aufschlag bei 21,55 s und Ausstoß bei 52,47 s): beide Effekte **laufen ohne Fehler** (`CAPSTRIKE` und `CAPPUFF` melden sie), sind aber in 60 bis 100 m im Schneetreiben **nicht mehr zu sehen**. Das ist die Rolle der Effekte: **Zusatz**, die Gefahren selbst (Block, Schatten, Lampe, Strahl-Modelle) bleiben das Warnsignal.
+
+**Kritische Anlagen und die Lesbarkeit:**
+
+| Anlage / Information | Prüfung | Ergebnis |
+|---|---|---|
+| Fallendes Eis (Block, Schatten, Warnlampe) | Filme 720 und 800 | unverändert; die Splitter fliegen **nach** dem Aufschlag, die Warnung (1,7 s) bleibt allein |
+| Lavaschlote (Flammenstrahl-Modelle, Lampe, Gitter) | Filme 720 und 800 | unverändert; der Puff steht über der Bande, nicht über dem Gefahrenfeld |
+| Mündern und Enden der drei Routen (High Road, Hellfire Leap, Glacier Cut), Rampen (Valhalla), Hellfire-Absprung | Abstand der neuen Quellen (Test, ≥ 25 m) | **PASS**, kleinster Abstand 78 m (Puff 2 → Mund des Hellfire Leap) |
+| Boostfelder, Warnsignale, HUD, Gegner im Feld von zwölf Karts | Bilder und Abstand (Test, Boostfelder ≥ 15 m) | **PASS**, HUD, Pfeil, Abstandsanzeige, Boostfelder und Gegner in allen Bildern frei |
+| Boxengasse (Ein-/Ausfahrt, Buchten, Schilder) | Abstand (Test) | **PASS**, mehr als 1 300 m |
+| Eiszonen (`ice_lake`, `ice_shelf`, `ice_glaze`) | unverändert; keine neue Fläche, kein Glanz | **PASS** |
+
+**Overdraw (Obergrenzen; GPU-Zeit `NOT MEASURED`):** ein Puff = **ein Emitter** (`dust_0`, höchstens 14 Teilchen = 14 Flächen), 1,7 s lang, höchstens zwei zugleich (die Schlote sind um 2,6 s versetzt); die Eissplitter sind **undurchsichtige Modelle** des Funkenpools (kein additives Überzeichnen, kein neues Objekt, höchstens 10 je Aufschlag). Engine-Zählung (12 Karts, 100 s, einmal je Sekunde, `frostfire/census-on-off.json`): **laufende Partikeleffekte im Maximum 27 mit, 27 ohne, Mittel 9,31 gegen 8,98; Partikelecken im Maximum 16 152 gegen 16 140, Mittel 7 882 gegen 7 523; Spielobjekte 2 121 gegen 2 119; Zeichenaufrufe im Mittel 167,6 gegen 167,5** (die Spitzen der Zeichenaufrufe streuen von Sekunde zu Sekunde in beide Richtungen um mehr als 100: 344 gegen 227 und 177 gegen 293 für dieselbe Rennsekunde, sie sind **kein** Beleg). Beide Läufe sehen dieselben **neun Absprünge und neun Landungen** des Feldes (`jumps_gate`), nichts wurde abgewiesen.
+
+**Gesamtlauf:** `./tools/defold build` 0 Fehler; `./tools/defold smoke`: `RUNTIME PASS` (fünf Fahrer, Bullet-Rampen, drei gültige Runden); `./tools/validate`: **PASS** in 709 s (133 Lua-Module, 490 Lua-Dateien, 476 Python-Tests).
+
+## 5.9 Tests
+
+`tests/vfx_frost.lua` (reine Lua-Logik gegen die **echten** Streckendaten, den **echten** Gefahrenzyklus und den **echten** Code von `strikes.lua`, `effects.lua`, `fx.lua`, `steam.lua`; Defold-Schnittstelle nach den gemessenen Regeln): **PASS**, 37 849 Prüfungen (≈ 0,2 s); `tests/test_vfx_frost.py` (6): Quelltext-Wächter **und die Limits von `game.project`** (nur gelesen); angepasst: `tests/vfx_forge.lua`, `tests/vfx_razor.lua`, `tests/vfx_arena.lua`, `tests/test_vfx_forge.py`, `tests/test_vfx_razor.py`, `tests/test_validate_suite.py` (125 Module).
+
+| Fall | Prüft |
+|---|---|
+| Daten | nur Frostfire hat `ash`, kein `steam` (der Versuch ist nicht im Profil); die Eisfälle sind die **zwei** Pressen der Strecke; die Lavaschlote sind `burst`-Gefahren mit dem Flammen-Cue; Zahlen im vorgesehenen Raum; **Stücke kalt (blau vor rot), ein Teil fast weiß; Asche heiß (rot vor blau)**; kein Takt, kein Puls |
+| Zyklus | der Zykluszähler wächst genau mit der Stufe `strike` für **alle vier** Schlote und Ventile; ein Schlag je Periode |
+| Auflösen | zwei Quellen, je an der Spitze **des eigenen Schlots auf der Seite der Gefahr** (je Ventil ein anderer, Querlage mit dem Vorzeichen der Seite und außerhalb der Fahrbahn); vor und nach dem Vorbereiten der Strecke dieselbe Stelle; kein Schlot, kein Puff; die Schalter `steam`/`strikes` ändern nichts, `ash` und `1` lassen ihn weg, im Release unwirksam |
+| Abstand | jede Quelle und jeder Eisfall mindestens 25 m (Boostfelder 15 m) von Rampen, Mündern und Enden der Routen, Boxen-Marken |
+| Puff in `fx.lua` | zwei Staubobjekte, gestoppt angelegt, die Tönung (die Aschefarbe) nach dem `play`, ein Puff je Ausstoß beider Schlote (vier Ausstöße, vier Puffs); weit entfernt nichts; reduzierte Bewegung nichts; niedrigste Stufe nichts; Sprung der Uhr: neuer Blick |
+| Eisfall durch den echten Funkenpool | der Aufschlag auf dem Bild, in dem das Schelf die Straße erreicht, 10 Stücke, **alle vom Typ „Stück“, nie ein Funke, alle kalt**, auf der Innenseite des Schelfs; ein Aufschlag je Periode; **nichts für die Schlote**; kein Objekt wird angelegt; Razorline und Thunderforge werfen weiter Funken |
+
+Quelltext-Wächter (`tests/test_vfx_frost.py`): das Profil hat genau zwei Teile und nennt keinen Takt; die Gefahren und die vier Schlote sind die der Strecke; `strikes.lua` legt weiter nichts an (kein `factory`, `particlefx`, `go`), die Stücke kommen aus `debris`; `steam.lua` hat die zwei Teile und prüft die Seite; das Kapazitätsmodell zählt zwei Puffs für Frostfire und zwei für Thunderforge; **`game.project` hält die Limits, gegen die gemessen wurde** (Spielobjekte 4096, Partikeleffekte 256, Modelle 400, Fabriken 256, Kollisionsobjekte 1600, `max_emitter_count` nicht gesetzt).
+
+## 5.10 Last, Dateien und Befehle
+
+CPU (`tools/vfx_surface_bench.lua`, Lua 5.4, also eine Obergrenze; die echten Lebenseinträge der Strecke): `fx.step` je **Bild** 0,79 µs, mit den zwei Puffs 1,41 µs (**+0,62 µs**); `strikes.step` je Bild 0,13 µs ohne Profil, 1,39 µs mit dem `ids`-Profil (**+1,26 µs**, sechs Zeitgefahren); das Auflösen der Quellen 0,3 ms einmal je Rennen (die Landmarken werden zweimal durchsucht). Engine (`tools/vfx_lifecycle_run.py`, Frostfire Run, Rennen, Drift, Pause, Weiter, zwei Neustarts; 37 Zählungen, **Rohdaten `lifecycle-before.json`/`-after.json`**): vorher Spielobjekte 2119, Partikel-Komponenten 95; **nachher 2121 und 97**, Modelle 292, Fabriken 137, Kollisionsobjekte 1160 **gleich**, laufende Partikeleffekte 2 bis 7, **0 Fehler, 0 Probleme im Log**; nichts steigt über die Neustarts. **Streckenwechsel** (zweiter Lauf, `--tracks frostfire_run,machine_reign,frostfire_run`: Pause → Streckenwahl → Thunderforge → Streckenwahl → Frostfire Run, je mit Rennen, Pause, Weiter und zwei Neustarts; 118 Zählungen): Frostfire Run zeigt **bei jeder Rückkehr dieselbe Szene** (2121 Spielobjekte, 97 Partikel-Komponenten, 292 Modelle, 137 Fabriken, 1160 Kollisionsobjekte), Thunderforge dazwischen seine (1823 / 34 / 278 / 140 / 925); **0 Fehler, 0 Probleme im Log** (Rohdaten `lifecycle-switch.json`).
+
+```sh
+python3 tools/validation/run_lua.py tests/vfx_frost.lua                                     # ≈ 0,2 s
+python3 -m unittest tests.test_vfx_frost tests.test_vfx_forge tests.test_vfx_razor tests.test_riff_capacity
+python3 tools/vfx_razor_ab.py run --scene icefall|frostsvents|lava --label on|off --out DIR [--size 1280x800] [--extra racing.weather_preset=heavy_snow]
+python3 tools/vfx_razor_ab.py hud --scene SCENE --dir DIR       # dann: frames --scene SCENE --dir DIR --on A,B --off A,B --times T --dts=...
+python3 tools/vfx_field_census.py run --out DIR --tracks frostfire_run --label on|off [--extra racing.cap_fx_arena_off=1]
+python3 tools/vfx_lifecycle_run.py run --out DIR --tracks frostfire_run --retries 2 --census 2
+python3 tools/vfx_music_tempo.py assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg --clock-bpm 140
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD                        # CPU
+./tools/riff-capacity check --all ; ./tools/riff-capacity check --driver imani_reed         # nur gelesen
+```
+
+Geändert oder neu: `game/core/feedback/strikes.lua`, `game/core/environment/steam.lua`, `game/content/foundation/vfx.json`, `vfx.lua`, `tools/riff_capacity/spawn.py`, `tests/vfx_frost.lua` (neu), `tests/test_vfx_frost.py` (neu), `tests/vfx_forge.lua`, `tests/vfx_razor.lua`, `tests/vfx_arena.lua`, `tests/test_vfx_forge.py`, `tests/test_vfx_razor.py`, `tests/test_validate_suite.py`, `tools/validation/lua_modules.py`, `tools/vfx_razor_ab.py` (drei Frostfire-Szenen, `--extra`), `tools/vfx_surface_bench.lua`. **Rollback:** `git revert` der AP-16-Commits; nur die Wirkung abschalten: den Schlüssel `strikes` und/oder `ash` unter `tracks.frostfire_run.atmosphere` in `vfx.json` löschen und `./tools/assets data` ausführen (eine Strecke ohne Profil verhält sich wie vorher, das Kapazitätsmodell zählt dann keine Puffs).
+
+## 5.11 Grenzen, Blocker und offene Entscheidungen
+
+* **Bestätigte Blocker: keine.** Frostfire Run mit Imani und zwölf Fahrern startet, läuft (Start, Drift, Pause, Weiter, zwei Neustarts, Streckenwechsel in der Engine) und bleibt unter allen freigegebenen Limits; es ist **kein `game.project`-Diff nötig** und keiner wird vorgeschlagen. Die Grenze, die ein späterer Effekt zuerst trifft, ist `model.max_count` (10 Komponenten bis zur Warnschwelle): jeder **modellbasierte** Effekt auf dieser Strecke braucht dort eine Freigabe, ein Partikel- oder Poolbasierter nicht.
+* **Im Schneetreiben des Wettersystems sind beide Effekte auf Entfernung nicht zu sehen** (5.8): sie sind Zusatz; ob die Splitter dort größer sein sollen, ist eine Zahl im Profil (`scale`).
+* **Der entfernte Dampfpuff:** die Dampfventile bleiben ohne Zutat; das Bild der Gefahr (die weißen Strahl-Modelle) ist so hell, dass eine blasse Wolke daneben nicht zählt. Ein weicheres Modell wäre eine Entscheidung in der Asset-Pipeline (Sprint 1), wie auf Thunderforge.
+* **Die Musik** (156,5 BPM) hat mit dem sichtbaren Takt (140 BPM) **keinen** Gleichklang; die Gefahren laufen im 140-BPM-Raster der Rennuhr: kein Effekt liegt auf einem Schlag.
+* **Die Aschewolke hat eine eigene Farbe** (orangebraun, alpha-gemischt): der Staubeffekt ist kein additiver Funke; sie liest sich als heiße Asche im Glutlicht, nicht als Funkenflug. Farbe und Größe sind zwei Zahlen im Profil.
+* **`NOT TESTED`:** OpenGL, Co-op-Splitscreen, Riff-Rewind-Wiedergabe in der Engine (die Splitter sind dort bewusst aus, der Puff folgt der Weltuhr), reduzierte Bewegung in der Engine (im Test belegt), die Qualitätsstufen außer MEDIUM in der Engine (im Test belegt), ein volles Dreirundenrennen mit den Effekten (belegt: die ersten 100 s mit dem vollen Feld von zwölf Karts), die Eiszonen mit den Effekten im Bild.
+* **`NOT MEASURED`:** Bildzeit; GPU-Zeit der Splitter und Puffs allein; die Schichten über einem Bildpunkt; `particle_fx.max_particle_count` zur Laufzeit.
+* **`NOT IMPLEMENTED`:** Schneeverwehung, ein neuer Schneekontakt, Dampf an den Ventilen (entfernt, 5.5).
+* **Übergabe an AP-17:** die drei Streckenpakete (AP-12 bis AP-16) haben je ein Profil in `vfx.json` (`atmosphere`) und gemeinsame, getestete Bausteine (`strikes` mit `ids`/`debris`, `steam.lua` mit den Teilen, die `extras` von `fx.lua`); alle Schalter `racing.cap_fx_arena_off=1|<Teil>` sind nur Entwicklung.
