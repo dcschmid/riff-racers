@@ -334,3 +334,58 @@ do
     for _=1,2000 do depth.motes(track);depth.accents(track) end
     print(string.format("%-44s %10s %10.3f","depth.motes + depth.accents (once per race)","-",(os.clock()-clock)/2000*1e6))
 end
+-- AP-15: what Thunderforge's steam puffs (game/core/environment/steam.lua -> fx.lua `extras` of kind `puff`, checked EVERY frame against the vent hazards' cycle) and its hammer sparks (game/core/feedback/strikes.lua
+-- with the profile's `ids`, polled every frame against the track's seven timed hazards) cost the CPU per FRAME: the real life entries of the track, a kart beside the vents, the race clock running across
+-- the vents' bursts. Mocked Defold API (nothing is drawn); the hammer part runs the real strikes module with a no-op emit.
+do
+    local objects=0
+    vmath.vector3=vmath.vector3 or function(x,y,z) return {x=x,y=y,z=z} end
+    vmath.vector4=vmath.vector4 or function(x,y,z,w) return {x=x,y=y,z=z,w=w} end
+    vmath.quat_rotation_y=vmath.quat_rotation_y or function(a) return {a=a} end
+    msg=msg or {url=function(_,id) return id end}
+    factory={create=function() objects=objects+1;return {} end}
+    particlefx={play=function() end,stop=function() end,set_constant=function() end}
+    package.loaded["game.render.quality"]={current=function() return {prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1} end}
+    package.loaded["game.core.preferences.runtime"]={get=function() return false end}
+    package.loaded["game.core.environment.fx"]=nil
+    local fx=require "game.core.environment.fx"
+    local steam=require "game.core.environment.steam"
+    local strikes=require "game.core.feedback.strikes"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local data=require "game.content.foundation.vfx"
+    local item=catalog.track("machine_reign")
+    local track=require(item.runtime_module);query.prepare(track)
+    local life=require "game.worlds.metal.machine_reign.life"
+    local vent=track.points[118]
+    local function bench_fx(extras)
+        return median(function()
+            local state=fx.new(life,nil,nil,extras)
+            local session={track=track,clock={time=30},karts={{x=vent.x,y=0,z=vent.z}}}
+            local clock=os.clock()
+            for i=1,FRAMES do session.clock.time=30+i*DT;fx.step(state,session,DT) end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+    end
+    local puffs=steam.puffs(track)
+    print(string.format("%-44s %10s %10.3f","fx.step per frame (the track's life)","-",bench_fx({})))
+    print(string.format("%-44s %10s %10.3f","fx.step per frame (+ "..#puffs.." steam puffs)","-",bench_fx(puffs)))
+    local function bench_strikes(profile)
+        local saved=data.tracks.machine_reign.atmosphere
+        if not profile then data.tracks.machine_reign.atmosphere=nil end
+        local result=median(function()
+            local state=strikes.new({track=track})
+            local session={track=track,clock={time=50},karts={{x=0,z=0}},humans={},race={},mode="solo"}
+            local clock=os.clock()
+            for i=1,FRAMES do session.clock.time=50+i*DT;strikes.step(state,session,function() end) end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+        data.tracks.machine_reign.atmosphere=saved
+        return result
+    end
+    print(string.format("%-44s %10s %10.3f","strikes.step per frame (no profile)","-",bench_strikes(false)))
+    print(string.format("%-44s %10s %10.3f","strikes.step per frame (the hammers' ids)","-",bench_strikes(true)))
+    local clock=os.clock()
+    for _=1,2000 do steam.puffs(track) end
+    print(string.format("%-44s %10s %10.3f","steam.puffs (once per race)","-",(os.clock()-clock)/2000*1e6))
+end

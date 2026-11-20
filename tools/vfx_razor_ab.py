@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sprint 3 / AP-13: Razorline Riot, the SAME build with an effect (on) and without it (off), on the same deterministic race (seed 731, twelve karts, one lap, the expert bot drives the player's kart,
+"""Sprint 3 / AP-13 (and AP-15: Thunderforge's `hammer` and `vents` scenes): Razorline Riot, the SAME build with an effect (on) and without it (off), on the same deterministic race (seed 731, twelve karts, one lap, the expert bot drives the player's kart,
 the AI field races). One stretch is filmed at 60 fps with x11grab on the private nested display, once per label; `analyze` then aligns the two films on their own frames and shows where they differ.
 
   tools/vfx_razor_ab.py run --scene core|cut|start|finish --label on|off --out DIR
@@ -11,6 +11,9 @@ Scenes (what is switched off in `off`, with racing.cap_fx_arena_off=<what>; ever
   cut     the Catwalk Cut from the game's review start on the route (6 m along it, 22 m/s): ramp, 22 m gap, landing, 12 s (cheer: the riot's swell for a human kart's landing on a route)
   start   the grid to 6 s after GO (cheer: the riot's swell at GO)
   finish  the last 330 m of the lap to 14 s after the flag (cheer: the swell at the flag)
+  Thunderforge (Sprint 3, AP-15; `track` of the scene is machine_reign):
+  hammer  the Hammer's two steel heads from 85 m before the first one (strikes: the sparks where a hammer's head lands), 8 s
+  vents   the Forge's two steam vents from 70 m before the first one (steam: the puffs at the vent stacks), 9 s
 
 Both films carry the game's own race clock in the HUD, so a race second maps to a frame of each film (two HUD reads per film fix the line, 60.0 frames per second to within a frame);
 the logs (CAPSTRIKE, CAP rows, CAPFX with the swell) tell what the game did, the films tell what the player saw. Every still is exactly what the player sees (HUD included).
@@ -41,6 +44,9 @@ SCENES = {
     'cut': dict(off='cheer', start_distance=None, seconds=12, laps=1, lap=0, review=['racing.review_route=catwalk_cut:6', 'racing.review_speed=22']),
     'start': dict(off='cheer', start_distance=None, seconds=9, laps=1, lap=0),
     'finish': dict(off='cheer', start_distance=None, seconds=24, laps=1, lap=0),
+    'hammer': dict(track='machine_reign', off='strikes', start_distance=1350.0, seconds=8, laps=1, lap=0),
+    # (the expert bot of the lap probe takes the Furnace Cut, which bypasses the vents on the main loop: the autoplay AI drives the player's kart here, as in the stills of tools/vfx_razor_look.py)
+    'vents': dict(track='machine_reign', off='steam', start_distance=958.0, seconds=9, laps=1, lap=0, drive=[]),
 }
 
 
@@ -55,14 +61,16 @@ def newest(log, pattern, tail=30000):
 
 
 def run(args):
+    global SIZE
+    SIZE = tuple(int(x) for x in args.size.split('x'))
     scene = SCENES[args.scene]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    configs = [*BASE, 'racing.track=razorline_riot', 'racing.difficulty=warm_up', 'racing.weather=off', 'racing.cap_log=1', 'racing.cap_plan=0:chase', 'racing.cap_fx=1',
-               *(scene['review'] if scene.get('review') else ['racing.lap_probe=expert', 'racing.lap_probe_laps=%d' % scene['laps'], 'racing.rewind_probe=1'])]
+    configs = [*BASE, 'racing.track=' + scene.get('track', 'razorline_riot'), 'racing.difficulty=warm_up', 'racing.weather=off', 'racing.cap_log=1', 'racing.cap_plan=0:chase', 'racing.cap_fx=1',
+               *(scene['review'] if scene.get('review') else scene['drive'] if 'drive' in scene else ['racing.lap_probe=expert', 'racing.lap_probe_laps=%d' % scene['laps'], 'racing.rewind_probe=1'])]
     if args.label == 'off':
         configs.append('racing.cap_fx_arena_off=' + scene['off'])
-    result = {'scene': args.scene, 'label': args.label, 'configs': configs, 'host': host_facts()}
+    result = {'scene': args.scene, 'label': args.label, 'configs': configs, 'host': host_facts(), 'size': list(SIZE)}
     film = out / ('%s_%s.mp4' % (args.scene, args.label))
     with Engine(out, configs=configs, size=SIZE) as engine:
         # (a review start has no countdown: the race is running when the scene starts)
@@ -97,6 +105,7 @@ def run(args):
     result['errors'] = [l for l in log.splitlines() if l.startswith('ERROR:') and 'SOCKET: Unknown result code 19' not in l][:5]
     result['media'] = media.verify(film, expect_fps=60, expect_size=SIZE)
     result['strikes'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPSTRIKE (\{.*\})', log)]
+    result['puffs'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPPUFF (\{.*\})', log)]
     # what the player's kart did on the route (the route events of kart 1 and the swell the game logged)
     events = [json.loads(m.group(1)) for m in re.finditer(r'CAPEV (\{.*\})', log)]
     result['player_route_events'] = [{k: e[k] for k in ('e', 't', 'route_id') if k in e} for e in events if e.get('driver_id') == 1 and str(e.get('e', '')).startswith('special_route')]
@@ -147,7 +156,8 @@ def frames_at(args):
             calib[label] = (reads[0], (reads[1] - reads[0]) / (frames - 1), frames)
     dts = [float(x) for x in args.dts.split(',')]
     crop = [int(x) for x in args.crop.split(',')] if args.crop else None
-    w, h = (640, 360) if not crop else (crop[2], crop[3])
+    size = json.load(open(d / ('%s_on.json' % args.scene))).get('size', [1280, 720])
+    w, h = (640, 640 * size[1] // size[0]) if not crop else (crop[2], crop[3])
     for stamp in [float(x) for x in args.times.split(',')]:
         sheet = Image.new('RGB', (w * 2, h * len(dts)))
         for i, dt in enumerate(dts):
@@ -173,6 +183,7 @@ def main():
     r.add_argument('--scene', required=True, choices=sorted(SCENES))
     r.add_argument('--label', required=True, choices=('on', 'off'))
     r.add_argument('--out', required=True)
+    r.add_argument('--size', default='1280x720', help='the window and the film: 1280x720 (default) or 1280x800, the two target resolutions (AP-15)')
     c = sub.add_parser('hud')
     c.add_argument('--scene', required=True, choices=sorted(SCENES))
     c.add_argument('--dir', required=True)
