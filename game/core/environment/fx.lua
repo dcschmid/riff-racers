@@ -6,6 +6,7 @@
 -- on the GPU instead (game/render/weather_fx.lua). Visual only: nothing here reads or changes simulation state.
 local quality=require "game.render.quality"
 local steam=require "game.core.environment.steam"
+local viewers=require "game.core.environment.viewers"
 local M={}
 local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 M.puff_log=nil                                    -- development only (game/main/devcap.lua): function(hazard, race time, x, z) for every steam puff that plays
@@ -132,7 +133,8 @@ local function puffs(state,session)
     if type(t)~="number" then return end
     local jumped=state.puff_clock~=nil and (t<state.puff_clock or t-state.puff_clock>.5)
     state.puff_clock=t
-    local k=session.karts[1]
+    local views,nviews=viewers.list(session,state.viewers)           -- (AP-19) the karts a camera looks at: both in co-op, kart 1 in single player
+    state.viewers=views
     for _,puff in ipairs(state.puffs) do
         if puff.hazard_row==nil then puff.hazard_row=steam.hazard(session.track,puff.hazard) or false end
         local h=puff.hazard_row
@@ -142,9 +144,9 @@ local function puffs(state,session)
             puff.cycle=n
             if before~=nil and n>before and not jumped then
                 local q=quality.current()
-                local dx,dz=puff.x-k.x,puff.z-k.z
+                local k,d2=viewers.nearest(views,nviews,puff.x,puff.z)
                 local range=RANGE*q.prop_distance
-                if dx*dx+dz*dz<range*range and (q.smoke or 1)>=puff.min_smoke and not calm() and emitters_in_use(state)+PUFF_EMITTERS<=budget_of(state) then
+                if k and d2<range*range and (q.smoke or 1)>=puff.min_smoke and not calm() and emitters_in_use(state)+PUFF_EMITTERS<=budget_of(state) then
                     puff.plays=puff.plays+1
                     puff.live_until=state.time+PUFF_LIFE
                     -- the dust effect has ONE emitter whose sprites face along the object's +Z (PARTICLE_ORIENTATION_DEFAULT; the smoke and ember effects have a second one crossed by 90 degrees for this reason): from the
@@ -189,7 +191,9 @@ function M.step(state,session,dt)
     if state.clock<INTERVAL then return end
     state.clock=0
     local q=quality.current()
-    local k=session.karts[1]
+    local views,nviews=viewers.list(session,state.viewers)
+    state.viewers=views
+    local k=views[1] or session.karts[1]
     -- A cut of the focus (a Riff Rewind clip, the start or end of a playback, a long respawn): the effects of the place left behind would keep their emitters counted for the whole TAIL
     -- while nobody sees them, and the new place would get none for up to seven seconds. They are cleared (like on a restart) and the new place starts at once.
     if state.focus_x and (k.x-state.focus_x)^2+(k.z-state.focus_z)^2>JUMP*JUMP then flush(state) end
@@ -202,8 +206,7 @@ function M.step(state,session,dt)
     local wanted,want={},{}
     local calm=calm()
     for _,source in ipairs(state.sources) do
-        local dx,dz=source.x-k.x,source.z-k.z
-        local d2=dx*dx+dz*dz
+        local d2=viewers.d2(views,nviews,source.x,source.z)           -- the nearest viewer decides (AP-19: both players in co-op)
         if d2<limit and source.rank<=(q[DENSITY[source.kind]] or 1) and not (source.extra and calm) then wanted[#wanted+1]={source=source,d2=d2};want[source]=true end
     end
     table.sort(wanted,function(a,b) return a.d2<b.d2 end)

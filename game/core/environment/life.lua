@@ -5,6 +5,7 @@ local gimmicks=require "game.core.track.gimmicks"
 local fx=require "game.core.environment.fx"
 local cheer=require "game.core.environment.cheer"
 local crowd=require "game.core.environment.crowd"
+local viewers=require "game.core.environment.viewers"
 local quality=require "game.render.quality"
 local visual=require("game.content.foundation.weather").visual
 local M={}
@@ -30,6 +31,10 @@ function M.class(asset)
 end
 -- The banners (Sprint 3, AP-18): the cloth on a pole that sweeps (`riot-flag-*`, `cath-flag-*`, `ff-flag-*`); they answer the arena's swell with a wider, quicker sweep (cheer.lua `flutter`). Not a class: they are never
 -- thinned, hidden or put to a quality share, only their native sweep is told how wide to go.
+-- The reach of the classed props (fire, deco, storm, crowd) is 280 m times the tier's `prop_distance`. Sprint 3 AP-19: a prop does not pop out at that distance any more: its size runs from 1 to 0 over the last
+-- LOD_BAND metres (smoothstep), and the size it shows moves toward that target by at most LOD_RATE per second (a quality tier or an AUTO pressure step changes the reach of a whole ring of props at once:
+-- they shrink away in a quarter of a second instead of vanishing in one frame). A prop below LOD_OFF is hidden as before (scale .001). The distance is the one to the NEAREST human kart (viewers.lua).
+local LOD_BAND,LOD_RATE,LOD_OFF=30,4,.02
 function M.banner(asset) return asset~=nil and asset:find("%-flag%-")~=nil end
 -- A banner's flutter (cheer.lua `flutter`): a second, quicker sway ON TOP of its own native sweep, turned on the banner's stationary pivot. The sweep's animation is never restarted or touched (a first version that
 -- widened it restarted the native animation at every step and reversed a banner that was on its way up: the engine's CAPSWAY probe showed the kink), so the sum of the two is smooth by construction.
@@ -46,9 +51,12 @@ local function flutter_sway(item,flutter,time)
         item.fluttering=false
     end
 end
+M.lod_probe=nil         -- development only (game/main/devcap.lua, racing.cap_lod=1): function(state, session, dt) once per frame, to count how the classed props change size
 M.sway_probe=nil        -- development only (game/main/devcap.lua, racing.cap_sway=1): function(state, session) once per frame, to sample how the banners really move
 function M.new(config,fog,weather,extras)
     local state={objects={},time=0,fx=fx.new(config,nil,weather,extras),cheer=cheer.new()}
+    -- development only (racing.cap_lod_hard=1, inert in a release): the hard pop of before AP-19 in the SAME build, for A/B runs of the LOD (tools/vfx_lod_probe.py)
+    state.hard_lod=require("game.core.build_info").dev_config("racing.cap_lod_hard","0")=="1"
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
@@ -87,6 +95,7 @@ function M.reset(state)
     for _,item in ipairs(state.objects) do
         item.angle=nil;native.reset(item)
         item.stage=nil;item.clock=nil
+        item.lod=nil;item.banded=nil              -- (AP-19) a restart takes the distance as it is: no prop shrinks or grows into place
         if item.fluttering and item.pivot then go.set_rotation(item.base,item.pivot) end
         item.fluttering=nil
         if item.dust_high then particlefx.stop(item.dust_high,{clear=true});particlefx.stop(item.dust_low,{clear=true}) end
@@ -104,12 +113,18 @@ function M.step(state,session,dt)
     local crowd_energy,crowd_solo=energy,solo
     if session.cheer and session.cheer>0 then crowd_energy,crowd_solo=presentation.values(session,true) end
     local q=quality.current()
-    local focus=session.karts[session.devcap_target or 1]
+    local views,nviews=viewers.list(session,state.viewers)           -- the karts a camera looks at: one in single player, both in co-op (AP-19)
+    state.viewers=views
+    local focus=views[1] or session.karts[1]
     -- Crowd animation runs at the quality's update rate (a beat of the crowd needs no more than 30 Hz).
     state.crowd_clock=(state.crowd_clock or 0)+dt
     local crowd_due=state.crowd_clock>=1/q.crowd_rate
     if crowd_due then state.crowd_clock=0 end
-    local reach=(280*q.prop_distance)^2
+    local reach_d=280*q.prop_distance
+    local reach=reach_d*reach_d
+    local band=state.hard_lod and 1e-3 or math.min(LOD_BAND,reach_d*.2)
+    local inner=(reach_d-band)^2
+    local ease=state.hard_lod and 1 or math.min(1,dt*LOD_RATE)
     -- The pit crew is a crew, not a statue: while a kart sits at a bay under service, the crew props near
     -- that bay work faster (the same sway, the same place, quicker hands - pit/manager.lua's service clock
     -- is the only truth; a missing prop never delays a service).
@@ -125,15 +140,29 @@ function M.step(state,session,dt)
     for _,item in ipairs(state.objects) do
         local entry=item.config; local p=entry.position; local c=entry.environment_animation
         local skip=false
+        local lod=1                                   -- how big the prop shows right now, 0..1 (only the classed props are ever below 1)
         if item.class then
-            local dx,dz=p[1]-focus.x,p[3]-focus.z
+            local d2
+            if nviews==1 then local dx,dz=p[1]-focus.x,p[3]-focus.z;d2=dx*dx+dz*dz      -- (the common case, one human: no call)
+            else d2=viewers.d2(views,nviews,p[1],p[3]) end
             local density=item.class=="crowd" and q.crowd or item.class=="deco" and (q.deco or 1) or item.class=="storm" and (q.storm or 1)*storm or q.fire
-            local shown=dx*dx+dz*dz<reach and item.rank<=density
-            if not shown then
+            local target=0
+            if item.rank<=density then
+                if d2<=inner then target=1
+                elseif d2<reach then local t=(reach_d-math.sqrt(d2))/band;target=t*t*(3-2*t) end
+            end
+            local current=item.lod or target            -- the first frame takes the target as it is: a prop that starts far away never "appears"
+            if current<target then current=math.min(target,current+ease) elseif current>target then current=math.max(target,current-ease) end
+            item.lod=current
+            lod=current
+            if current<=LOD_OFF then
                 skip=true
+                lod=0
                 if not item.hidden then item.hidden=true;go.set_scale(.001,item.id) end
             else
-                if item.hidden then go.set_scale(entry.scale or 1,item.id) end          -- a prop that was thinned out or out of reach comes back at its own size (native animations never set it)
+                -- (native animations never set the scale: a prop that is in the band, or has just left it or come back, gets its size here; the others multiply their own size by `lod` below)
+                if item.hidden or current<1 or item.banded then go.set_scale((entry.scale or 1)*current,item.id) end
+                item.banded=current<1
                 item.hidden=false
                 skip=item.class=="crowd" and not crowd_due
             end
@@ -236,7 +265,7 @@ function M.step(state,session,dt)
         elseif c and not paused then
             local e=entry.group=="solo" and solo or energy
             if item.class=="crowd" then e=entry.group=="solo" and crowd_solo or crowd_energy end
-            if c.cheer then e=e+motion.cheer(c,math.sqrt((p[1]-focus.x)^2+(p[3]-focus.z)^2)) end          -- crowds jump and flames flare as the kart passes
+            if c.cheer then e=e+motion.cheer(c,math.sqrt(viewers.d2(views,nviews,p[1],p[3]))) end          -- crowds jump and flames flare as the kart passes
             -- The pit crew works while a bay serves: the same sway, quicker hands (item's own clock, so a
             -- rate change never snaps the phase; the machine, not the prop, owns the service).
             local clock=state.time
@@ -266,7 +295,7 @@ function M.step(state,session,dt)
                 if axis=="z" then ox,oz=math.sin(yaw)*offset,math.cos(yaw)*offset else ox,oz=math.cos(yaw)*offset,-math.sin(yaw)*offset end
             elseif axis=="x" then ox=offset else oz=offset end
             go.set_position(vmath.vector3(p[1]+ox,p[2]+oy,p[3]+oz),item.id)
-            local size=(entry.scale or 1)*scale
+            local size=(entry.scale or 1)*scale*lod
             if intensity<=0 then size=.001 end
             -- the flame towers flare with the arena's swell (AP-12) and the crowd blocks jump higher by their group reaction (AP-17); 1 on every other class and without a reaction
             local boost,hop
@@ -279,8 +308,9 @@ function M.step(state,session,dt)
             local color=entry.tint or {1,1,1}
             go.set(item.model,"tint",vmath.vector4(color[1]*intensity,color[2]*intensity,color[3]*intensity,1))
             go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo))
-        elseif entry.scale then go.set_scale(entry.scale,item.id) end
+        elseif entry.scale then go.set_scale(entry.scale*lod,item.id) end
     end
     if M.sway_probe then M.sway_probe(state,session) end
+    if M.lod_probe then M.lod_probe(state,session,dt) end
 end
 return M
