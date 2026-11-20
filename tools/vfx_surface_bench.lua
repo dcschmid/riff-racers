@@ -441,3 +441,50 @@ do
     for _=1,2000 do steam.puffs(track) end
     print(string.format("%-44s %10s %10.3f","steam.puffs (once per race)","-",(os.clock()-clock)/2000*1e6))
 end
+
+-- AP-17: what the crowd's group reactions (game/core/environment/crowd.lua, applied by life.lua) cost the CPU: `crowd.step` per frame with no event (twelve karts, one human), per frame while an event goes on, the cost
+-- of an event that reaches a tribune (`trigger`), and `crowd.boost` per block and frame (what life.lua calls for every crowd block). The real blocks of the Cathedral (19, the most) and of Iron Chorus (11, one tribune).
+-- Mocked Defold API (nothing is drawn).
+do
+    package.loaded["game.core.preferences.runtime"]={get=function() return false end}
+    local crowd=require "game.core.environment.crowd"
+    local life=require "game.core.environment.life"
+    local catalog=require "game.content.catalog"
+    local data=require "game.content.foundation.vfx"
+    local WORLD={cathedral_of_ash="game.worlds.metal.cathedral_of_ash.life",iron_chorus="game.worlds.metal.life"}
+    for _,id in ipairs({"cathedral_of_ash","iron_chorus"}) do
+        local items={}
+        for _,e in ipairs(require(WORLD[id])) do if life.class(e.asset)=="crowd" then items[#items+1]={class="crowd",config=e,hidden=false} end end
+        local track=require(catalog.track(id).runtime_module)
+        local p=data.tracks[id].atmosphere.crowd
+        local b=items[1].config.position
+        local drivers={}
+        for i=1,12 do drivers[i]={position=i,laps=0,finished=false} end
+        local karts={}
+        for i=1,12 do karts[i]={x=b[1]+i*6,z=b[3]+20,y=0,grounded=true} end
+        local session={track=track,race={phase="racing",elapsed=30,paused=false,drivers=drivers},humans={{entrant_id=1}},karts=karts}
+        local state=crowd.new(items)
+        crowd.step(state,session,DT,0)
+        local function step_cost(label,prepare)
+            return median(function()
+                local st=crowd.new(items);crowd.step(st,session,DT,0)
+                if prepare then prepare(st) end
+                local clock=os.clock()
+                for i=1,FRAMES do crowd.step(st,session,DT,i*DT) end
+                return (os.clock()-clock)/FRAMES*1e6
+            end)
+        end
+        print(string.format("%-44s %10s %10.3f","crowd.step per frame, no event ("..#items.." blocks, "..id..")","-",step_cost()))
+        print(string.format("%-44s %10s %10.3f","crowd.step per frame, a reaction going on","-",step_cost(nil,function(st) crowd.trigger(st,p,"finish",karts[1].x,karts[1].z,0,karts[1]) end)))
+        local trig=median(function()
+            local clock=os.clock()
+            for i=1,2000 do local st=crowd.new(items);crowd.step(st,session,DT,0);crowd.trigger(st,p,"finish",karts[1].x,karts[1].z,5,karts[1]) end
+            return (os.clock()-clock)/2000*1e6
+        end)
+        print(string.format("%-44s %10s %10.3f","crowd.new + one event that reaches a tribune","-",trig))
+        local st=crowd.new(items);crowd.step(st,session,DT,0);crowd.trigger(st,p,"finish",karts[1].x,karts[1].z,5,karts[1])
+        local clock=os.clock()
+        for i=1,200000 do crowd.boost(st,items[(i%#items)+1],5+(i%300)*.01) end
+        print(string.format("%-44s %10s %10.3f","crowd.boost per block and frame","-",(os.clock()-clock)/200000*1e6))
+    end
+end

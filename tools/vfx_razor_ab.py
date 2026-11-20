@@ -56,6 +56,10 @@ SCENES = {
     'frostsvents': dict(track='frostfire_run', off='steam', start_distance=1495.0, seconds=9, laps=1, lap=0, drive=[]),
     'lava': dict(track='frostfire_run', off='ash', start_distance=1040.0, seconds=8, laps=1, lap=0, drive=[]),
     # (AP-16 follow-up) the dust of the falling blocks (game/core/environment/life.lua): `off` is the same build with racing.cap_dust_face=0 (the dust objects are not turned to face the kart)
+    # (AP-17) the group reactions of the crowd; `off` = racing.cap_fx_arena_off=crowd (the blocks keep their own motion, nothing answers the event). The pass scene is placed from a CAPCROWD log (see 05-crowd-and-event-reactions.md).
+    'crowd_go': dict(track='cathedral_of_ash', off='crowd', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
+    'crowd_pass': dict(track='cathedral_of_ash', off='crowd', start_distance=1640.0, seconds=9, laps=1, lap=0, drive=[]),      # the autoplay AI passes a kart at lap metre ~1715 (CAPCROWD pass, 3 blocks)
+    'crowd_finish': dict(track='cathedral_of_ash', off='crowd', start_distance=None, seconds=24, laps=1, lap=0, finish=True),
     'fall_ice': dict(track='frostfire_run', off_config='racing.cap_dust_face=0', start_distance=395.0, seconds=10, laps=1, lap=0, drive=[]),
     'fall_rock': dict(track='machine_reign', off_config='racing.cap_dust_face=0', start_distance=760.0, seconds=10, laps=1, lap=0, drive=[]),
     'fall_ruin': dict(track='cathedral_of_ash', off_config='racing.cap_dust_face=0', start_distance=235.0, seconds=10, laps=1, lap=0, drive=[]),
@@ -91,7 +95,7 @@ def run(args):
         # (a review start has no countdown: the race is running when the scene starts)
         engine.wait_for(r'RR_EV \{[^}]*"event":"phase"[^}]*"phase":"%s"' % ('racing' if scene.get('review') else 'countdown'), 240, 'the start')
         started = None
-        if args.scene == 'start' or scene.get('review'):
+        if args.scene == 'start' or scene.get('review') or scene.get('at_start'):
             started = time.time()
         else:
             info = None
@@ -100,7 +104,7 @@ def run(args):
                 info = newest(engine.log(), INFO, tail=None)
                 time.sleep(.2)
             length = info['length']
-            trigger = scene['start_distance'] if args.scene != 'finish' else length - 330.0
+            trigger = scene['start_distance'] if not (args.scene == 'finish' or scene.get('finish')) else length - 330.0
             deadline = time.time() + 400
             while time.time() < deadline:
                 cap = newest(engine.log(), CAP)
@@ -120,6 +124,7 @@ def run(args):
     result['errors'] = [l for l in log.splitlines() if l.startswith('ERROR:') and 'SOCKET: Unknown result code 19' not in l][:5]
     result['media'] = media.verify(film, expect_fps=60, expect_size=SIZE)
     result['strikes'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPSTRIKE (\{.*\})', log)]
+    result['crowd'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPCROWD (\{.*\})', log)]
     result['puffs'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPPUFF (\{.*\})', log)]
     # what the player's kart did on the route (the route events of kart 1 and the swell the game logged)
     events = [json.loads(m.group(1)) for m in re.finditer(r'CAPEV (\{.*\})', log)]
