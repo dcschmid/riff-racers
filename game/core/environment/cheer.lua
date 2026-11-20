@@ -1,15 +1,16 @@
 -- The arena answers the race (Sprint 3, AP-12; docs/engineering/vfx-sprint-3/04-metal-world-effects.md, Iron Chorus): a swell of the music energy that the crowd, the flame towers, the emissive accents and the
--- stage light pools already read (game/core/audio/presentation.lua), started by three events of the race and by nothing else: the race starts (GO), a human kart starts its last lap, a human kart takes the flag.
+-- stage light pools already read (game/core/audio/presentation.lua), started by events of the race and by nothing else: the race starts (GO), a human kart starts its last lap, a human kart takes the flag and,
+-- on a track whose profile asks for it (AP-13), a human kart lands a jump while it is on a shortcut route.
 -- NOT a beat: the audible music of the track has its own tempo and phase, nothing here claims a rhythm (the profile in vfx.json `tracks.<id>.atmosphere` says why). A track without that profile has no cheer:
 -- `session.cheer` stays nil and everything reads what it read before.
 -- State, not events: the edges are found by reading the race (`race.go_serial`, `drivers[i].laps`, `drivers[i].finished`) once per frame; no listener, nothing is written to the race. Visual only.
 local data=require "game.content.foundation.vfx"
 local M={}
-function M.new() return {value=0,target=0,go=nil,final={},finished={}} end
+function M.new() return {value=0,target=0,go=nil,final={},finished={},air={}} end
 -- A restart or a cut: the arena forgets what it was cheering.
 function M.reset(state)
     state.value,state.target,state.go=0,0,nil
-    state.final,state.finished={}, {}
+    state.final,state.finished,state.air={}, {}, {}
 end
 local function profile(session)
     local track=session.track and data.tracks[session.track.id or ""]
@@ -41,6 +42,20 @@ function M.step(state,session,dt)
                     state.final[id]=true;kick(state,p.final_lap)
                 end
             end
+            -- (AP-13) a human kart that lands a jump while it is on a shortcut route: the flight is timed from the kart's own `grounded`, the route is the race's own `routes[id].active` (it is cleared the same tick a
+            -- jump falls short of the deck, so a fall into the pit is not cheered). A track whose profile has no `route_landing` never looks.
+            if p.route_landing and not session.rewind_playback then
+                local k=session.karts and session.karts[id]
+                if k then
+                    if k.grounded==false then state.air[id]=(state.air[id] or 0)+dt
+                    else
+                        local air=state.air[id] or 0
+                        state.air[id]=0
+                        local routes=session.routes and session.routes[id]
+                        if air>=(p.route_air or .35) and routes and routes.active then kick(state,p.route_landing) end
+                    end
+                end
+            end
         end
     end
     -- the swell follows its target, the target dies away
@@ -59,7 +74,7 @@ function M.energy(session,energy)
     if not c or c<=0 then return energy end
     local p=profile(session)
     local cap=p and p.cap or 1.6
-    local total=energy+c
+    local total=energy+c*(p and p.energy or 1)             -- `energy` of the profile: the share of the swell that the music energy takes (the light pools and the emissive accents read it); flames and crowd take the whole swell
     return total>cap and (energy>cap and energy or cap) or total
 end
 -- How much bigger a prop of this class is while the arena cheers: the flame towers flare (`flame` of the profile) and the crowd jumps higher (`crowd`): 1 without a swell, on every other track, for any other class.

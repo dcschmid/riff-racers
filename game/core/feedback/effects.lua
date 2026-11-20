@@ -1,6 +1,7 @@
 local events=require "game.core.audio.events"
 local hits=require "game.core.feedback.hits"
 local jumps=require "game.core.feedback.jumps"
+local strikes=require "game.core.feedback.strikes"
 local data=require "game.content.foundation.vfx"
 local M={}
 -- Shared human feedback: fixed 18-object opaque pool, no physics, no transparency.
@@ -21,6 +22,7 @@ function M.bind(state,session)
     -- bus when it ends, and each of those calls used to add four more listeners to a bus that already had them. The reset above still runs every time.
     if state.hits then hits.reset(state.hits) end             -- every bind is a start or a cut: no cooldown and no previous frame of the old moment
     if state.jumps then jumps.reset(state.jumps) end
+    if state.strikes then strikes.reset(state.strikes) end
     session.bus.bound=session.bus.bound or {}
     if session.bus.bound[state] then return end
     session.bus.bound[state]=true
@@ -29,6 +31,9 @@ function M.bind(state,session)
     -- Take-off and touch-down puffs (AP-10): the same idiom; a playback's derivation reaches them through the hooks of its hit state
     state.jumps=jumps.bind(session)
     jumps.attach(state.jumps,state.hits)
+    -- Sparks where a press ram lands (AP-13): polled from the race clock, no listener of its own; the bind of a bus is the only place that creates it
+    state.strikes=strikes.new(session)
+    state.strike_emit=function(request) M.burst(state,request) end
     for _,event in ipairs({"land","drift_boost","remix_activated","special_route_complete"}) do
         events.on(session.bus,event,function(data)
             if state.players[data.driver_id] then state.players[data.driver_id].burst=6 end
@@ -58,6 +63,7 @@ end
 function M.step(state,session,dt)
     if session.race.paused then return end
     M.celebrate(state,session)
+    if state.strikes and not session.rewind_playback then strikes.step(state.strikes,session,state.strike_emit) end
     -- A Riff Rewind playback has no events: the contacts are derived from the recorded kart states (hits.derive)
     if session.rewind_playback and state.hits then hits.derive(state.hits,session,dt) end
     -- Decorative spark spawn interval follows the quality spark density (1 = .055 s); drift tiers, boost and cues are unchanged.
@@ -178,9 +184,9 @@ function M.burst(state,request)
         p.vx,p.vz=dx*speed+request.vx,dz*speed+request.vz
         p.vy=request.up*(.5+random(state))
         p.g,p.streak=cfg.gravity,true
-        p.life=(cfg.life[1]+(cfg.life[2]-cfg.life[1])*random(state))*(.7+.3*request.intensity)
+        p.life=(cfg.life[1]+(cfg.life[2]-cfg.life[1])*random(state))*(.7+.3*request.intensity)*(request.life or 1)       -- `life` and `scale` of a request (AP-13: a press strike is seen from far down the road) default to 1
         p.time=p.life
-        p.size=cfg.size[1]+(cfg.size[2]-cfg.size[1])*random(state)
+        p.size=(cfg.size[1]+(cfg.size[2]-cfg.size[1])*random(state))*(request.scale or 1)
         p.x,p.y,p.z=request.x+(random(state)-.5)*.3,request.y,request.z+(random(state)-.5)*.3
         p.floor=request.y-.45
         local color=request.color

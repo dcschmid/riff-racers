@@ -19,7 +19,12 @@
                      "size": [2.0, 2.8], "width": 1.7, "length": 0.6, "tumble": [4.0, 9.0], "shade": [0.8, 1.15]}
       }
     },
-    "razorline_riot": {"intensity": 1.0, "max_active_scale": 1.0},
+    "razorline_riot": {"intensity": 1.0, "max_active_scale": 1.0,
+      "atmosphere": {
+        "note": "Razorline Riot (Sprint 3, AP-13), a design choice, not a measurement: a rougher track that stays drivable. Two effects, both read from the race state and neither tied to a beat (the track's own hazards run on the race clock, the audible music has its own tempo and phase: docs/engineering/vfx-sprint-3/04-metal-world-effects.md). strikes: when a press ram of a kind in `kinds` lands (the end of the hazard's strike stage, computed from the same pure cycle function the ram's animation and its collision use: game/core/track/gimmicks.lua), `count` sparks fly along the ram's inner face, along the road axis and up (`speed` m/s, `up` m/s, `height` m above the road), `scale` times the size of a contact spark and living `life` times as long, because the presses are seen from 20 to 50 m down the road (the first version, at the size of a contact spark, was measured in the engine and was not visible beyond 25 m), only when the press is within `near` metres of a human kart; they use the 18-object spark pool at the rank of their distance (never a spark of the player's own kart), and the cue gate profile `press_strike` limits them. cheer: the riot answers go, the last lap, the flag and a human kart that lands a jump while it is on a shortcut route (`route_landing`) with the same swell as Iron Chorus, smaller: the flame pylons flare by `flame`, the four animated riot terraces jump `crowd` higher, and `energy` of the swell lifts the music energy that the light pools and the emissive accents read (half of it, because the neon of this track is red and must not take the road edge); `cap` limits the total energy.",
+        "cheer": {"go": 0.5, "final_lap": 0.35, "finish": 0.8, "route_landing": 0.9, "attack": 6.0, "decay": 1.6, "cap": 1.3, "calm": 0.4, "flame": 0.5, "crowd": 0.8, "energy": 0.5},
+        "strikes": {"kinds": ["press"], "near": 60.0, "count": 12, "speed": 8.0, "up": 3.2, "height": 0.12, "scale": 3.0, "life": 1.5, "color": [1.0, 0.72, 0.3]}
+      }},
     "cathedral_of_ash": {"intensity": 1.0, "max_active_scale": 1.0},
     "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0},
     "frostfire_run": {"intensity": 1.0, "max_active_scale": 1.0}
@@ -196,6 +201,11 @@
     },
     "finish": {
       "source": {"type": "state", "reads": ["race.drivers.finished", "race.phase"], "note": "No bus event: a driver has finished when race.drivers[i].finished turns true."}
+    },
+    "press_strike": {
+      "source": {"type": "polled", "reads": ["clock.time", "track.timed_hazards"], "note": "No bus event, a module polls the race clock once per frame and asks the gate like a bus event would: a press ram lands when the end of its strike stage passes (game/core/track/gimmicks.lua, the same cycle as the ram and its collision). Only a track whose atmosphere profile has `strikes` asks for it (Sprint 3, AP-13)."},
+      "priority": "signal", "key": "contact", "gap": 0.0, "cooldown": 0.5, "life": 0.5, "max_active": 3, "quality": "sparks",
+      "reduced": {"by": ["accessibility.reduced_flashing"], "mode": "calm", "scale": 0.5}
     }
   }
 }
