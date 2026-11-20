@@ -26,8 +26,8 @@ function M.class(asset)
     if asset and asset:find("^tf%-bolt") then return "storm" end
     if asset and asset:find("^crowd%-") then return "crowd" end
 end
-function M.new(config,fog,weather)
-    local state={objects={},time=0,fx=fx.new(config,nil,weather),cheer=cheer.new()}
+function M.new(config,fog,weather,extras)
+    local state={objects={},time=0,fx=fx.new(config,nil,weather,extras),cheer=cheer.new()}
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)

@@ -59,7 +59,31 @@ local function emit(line,st,tag,payload)
     payload.w=round(socket.gettime(),3)
     print(tag.." "..json.encode(payload))
 end
+-- Development only (racing.cap_mote_probe=above|below, Sprint 3 AP-14): the depth behaviour of the particle pass in the real engine, seen from above (racing.cap_plan camera `high`, which looks down at the road).
+-- An ember source at a node of the track (racing.cap_mote_node, default 12; 2 m left of the centre line), played at race second 2.0 and photographed about a second later: `above` stands 1.5 m above the road (it must be
+-- drawn), `below` 14 m under it (the embers rise 3 to 4 m in that time: they stay under the road; the opaque road is between them and the camera, so they must NOT be drawn). Nothing is written to the race.
+local function mote_probe(session,which)
+    local probe={}
+    local track=session.track
+    local p=track.points[tonumber(cfg("cap_mote_node","12")) or 12]
+    local yaw=p.yaw or 0
+    local specs={}
+    if which=="above" then specs[#specs+1]={lat=-2,y=1.5,name="above"} end
+    if which=="below" then specs[#specs+1]={lat=-2,y=-14,name="below"} end
+    for _,spec in ipairs(specs) do
+        local pos=vmath.vector3(p.x+spec.lat*math.cos(yaw),(p.y or 0)+spec.y,p.z-spec.lat*math.sin(yaw))
+        -- created and stopped here, played a moment later in `M.step`: a play in the frame of the factory.create leaves a ghost emitter (docs/engineering/vfx-sprint-3/02-defold-particle-optimizations.md L-08)
+        local id=factory.create("#fx_embers",pos,nil,nil,2)
+        local url=msg.url(nil,id,"fx")
+        particlefx.stop(url)
+        probe[#probe+1]=url
+        print("CAPPROBE mote "..spec.name.." x="..round(pos.x,1).." y="..round(pos.y,1).." z="..round(pos.z,1))
+    end
+    return probe
+end
 function M.attach(self,session)
+    local probe=cfg("cap_mote_probe","0")
+    if probe=="above" or probe=="below" then M.mote_urls=mote_probe(session,probe) end
     if cfg("cap_sfx_only","0")=="1" then require("game.core.audio.service").set_category_volume("music",0) end
     if cfg("cap_stint","0")=="1" then
         for i,k in ipairs(session.karts) do
@@ -84,12 +108,12 @@ function M.attach(self,session)
     local off=cfg("cap_fx_arena_off","0")
     if off~="0" then
         -- (AP-12 A/B) the same build without the atmosphere of the track: the profile is taken away before anything reads it. Development only.
-        -- 1 = the whole profile; `strikes` or `cheer` (AP-13) takes away only that part, so each effect can be filmed alone.
+        -- 1 = the whole profile; a part's name (`strikes`, `cheer` AP-13; `motes`, `accents` AP-14) takes away only that part, so each effect can be filmed alone. (`motes` and `accents` are also read
+        -- by game/core/environment/depth.lua at the start of the race, before this runs; the switch there is the one that counts.)
         local data=require "game.content.foundation.vfx"
         for _,track in pairs(data.tracks) do
-            if off=="strikes" or off=="cheer" then
-                if track.atmosphere then track.atmosphere[off]=nil end
-            else track.atmosphere=nil end
+            if off=="1" then track.atmosphere=nil
+            elseif track.atmosphere then track.atmosphere[off]=nil end
         end
         print("CAPFIXTURE atmosphere off ("..off..") (racing.cap_fx_arena_off): A/B")
     end
@@ -227,6 +251,10 @@ local function rig_world(kart,o)
 end
 function M.step(self,session,dt)
     local st=self.devcap
+    if M.mote_urls and session.race.phase=="racing" and session.race.elapsed>=2.0 then
+        for _,url in ipairs(M.mote_urls) do particlefx.play(url) end
+        M.mote_urls=nil
+    end
     if not st or st.session~=session then return false end
     st.frame=(st.frame or 0)+1
     local race=session.race

@@ -42,7 +42,7 @@ class TrackDemand:
         self.terms = [spawn.Term('static scene (%s)' % self.scene.rsplit('/', 1)[-1], 'resource graph', base, 'static')]
         self.terms += spawn.racer_terms(self.world, racers, count)
         self.terms += spawn.life_terms(self.world, life, catalog, native_animation)
-        self.terms += spawn.fx_terms(self.world, life)
+        self.terms += spawn.fx_terms(self.world, life, spawn.profile_motes(root, track_id))
         self.terms += spawn.misc_terms(self.world, count)
         self.terms.append(spawn.pit_wheels(self.world, racers, count))
 

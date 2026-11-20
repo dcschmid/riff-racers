@@ -11,10 +11,11 @@ from pathlib import Path
 
 EMITTER_BUDGET = (52, 12)       # game/core/environment/fx.lua EMITTER_BUDGET, and the twelve slots start_fx.lua leaves free
 SPAWN_SITES = {                 # file -> number of factory.create / collectionfactory.create calls (modelled)
-    'game/core/racers/view.lua': 9, 'game/core/environment/life.lua': 3, 'game/core/environment/fx.lua': 2,
+    'game/core/racers/view.lua': 9, 'game/core/environment/life.lua': 3, 'game/core/environment/fx.lua': 3,
     'game/core/racers/start_fx.lua': 1, 'game/core/feedback/effects.lua': 1, 'game/core/racers/pit_service.lua': 3,
     'game/main/cameras.lua': 1,
     # not part of a race world (own worlds or the always-loaded app world), counted by their own scenarios
+    'game/main/devcap.lua': 1,          # development only: the depth probe of the particle pass (racing.cap_mote_probe), never in normal play
     'game/core/audio/music_banks.lua': 1, 'game/ui/presentation/select_scene.lua': 2, 'game/ui/presentation/podium_scene.lua': 2,
     'game/ui/presentation/kart_preview.lua': 2, 'game/ui/presentation/driver_preview.lua': 2, 'game/ui/presentation/scene.script': 1,
 }
@@ -106,8 +107,16 @@ def life_terms(world, life, catalog, native_animation=True):
     return terms
 
 
-def fx_terms(world, life):
+def profile_motes(root, track_id):
+    """How many extra ember sources the track's atmosphere profile asks for (vfx.json `tracks.<id>.atmosphere.motes.sources`, game/core/environment/depth.lua -> fx.lua `extras`; Sprint 3, AP-14)."""
+    data = json.loads((Path(root) / 'game/content/foundation/vfx.json').read_text())
+    motes = (data.get('tracks', {}).get(track_id, {}).get('atmosphere') or {}).get('motes') or {}
+    return len(motes.get('sources') or [])
+
+
+def fx_terms(world, life, extra_embers=0):
     kinds = Counter()
+    kinds.update({'embers': extra_embers} if extra_embers else {})
     for entry in life:
         anim = entry.get('environment_animation') or {}
         if entry['asset'] in FX_RULES and entry.get('position') and anim.get('type') != 'timed':

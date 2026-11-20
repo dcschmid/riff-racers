@@ -40,7 +40,9 @@ local function precipitation(kind,density,height)
     end
     return state
 end
-function M.new(config,rules,weather)
+-- `extras` (Sprint 3, AP-14): ember sources that are not life entries but come from a track's atmosphere profile (game/core/environment/motes.lua): {x,y,z,scale,tint}. They are sources like the others:
+-- the same range, the same density share, the same emitter budget, the same stop and clear rules; their embers are tinted down once at creation (the emitter constant `tint`).
+function M.new(config,rules,weather,extras)
     local state={sources={},clock=0,rules=rules or RULES,rain=nil,snow=nil}
     if weather and (weather.rain or 0)>0 then state.rain=precipitation("rain",weather.rain,weather.height) end
     if weather and (weather.snow or 0)>0 then state.snow=precipitation("snow",weather.snow,weather.snow_height) end
@@ -57,12 +59,26 @@ function M.new(config,rules,weather)
             end
         end
     end
+    for index,extra in ipairs(extras or {}) do
+        local id=factory.create(FACTORY.embers,vmath.vector3(extra.x,extra.y,extra.z),nil,nil,extra.scale or 1)
+        local url=msg.url(nil,id,"fx")
+        particlefx.stop(url)
+        -- the tint is set after every play: a constant can only be set on a PLAYING effect ("You need to start playing it before setting constants", measured in 1.14.1), and every play is a new instance
+        local tint=extra.tint and vmath.vector4(extra.tint[1],extra.tint[2],extra.tint[3],extra.tint[4] or 1) or nil
+        state.sources[#state.sources+1]={id=id,url=url,kind="embers",x=extra.x,y=extra.y,z=extra.z,rank=rank(1000+index*3),playing=false,extra=true,tint=tint}
+    end
     return state
 end
 local function set(source,on)
     if on==source.playing then return end
     source.playing=on
-    if on then particlefx.play(source.url) else particlefx.stop(source.url,{clear=false}) end
+    if on then
+        particlefx.play(source.url)
+        if source.tint then
+            particlefx.set_constant(source.url,"embers_0","tint",source.tint)
+            particlefx.set_constant(source.url,"embers_1","tint",source.tint)
+        end
+    else particlefx.stop(source.url,{clear=false}) end
 end
 -- A hard boundary (a restart, a cut of the focus to another place): every effect, playing or dying out, is cleared at once and its emitters are free again.
 local function flush(state)
@@ -116,10 +132,13 @@ function M.step(state,session,dt)
     -- its emitters until its last particle has died (TAIL), so the budget counts the effects that play and those that are dying out. Running effects keep their place while they stay in range
     -- (no churn at the edge of the range on a fast straight); new sources take a free slot, the nearest first. What the weather rides on is kept back.
     local wanted,want={},{}
+    -- the profile's extra embers are ambient motion: with reduced motion they are not played (the world's own flames keep burning)
+    local ok,prefs=pcall(require,"game.core.preferences.runtime")
+    local calm=ok and prefs.get("accessibility.reduced_motion")==true
     for _,source in ipairs(state.sources) do
         local dx,dz=source.x-k.x,source.z-k.z
         local d2=dx*dx+dz*dz
-        if d2<limit and source.rank<=(q[DENSITY[source.kind]] or 1) then wanted[#wanted+1]={source=source,d2=d2};want[source]=true end
+        if d2<limit and source.rank<=(q[DENSITY[source.kind]] or 1) and not (source.extra and calm) then wanted[#wanted+1]={source=source,d2=d2};want[source]=true end
     end
     table.sort(wanted,function(a,b) return a.d2<b.d2 end)
     local used=0
