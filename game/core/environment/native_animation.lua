@@ -55,7 +55,10 @@ function M.step(item,paused,energy,bpm)
     if not a then return false end
     -- Quantize event strength; don't cancel/restart native animations on every beat.
     local level=math.floor(energy*4+.5)/4
-    local changed=a.energy~=level or a.bpm~=bpm
+    -- (Sprint 3, AP-18) An entry without `music_gain` ignores the energy (start() reads it only through the gain): a change of the energy level must not cancel and restart it. A restart resumes from the frozen pose
+    -- towards the LOW end, so a banner on its way up reversed at every step of the arena's swell (seen in the engine with the CAPSWAY probe: a 3 degree step, then a near stop).
+    local follows_energy=(item.config.environment_animation.music_gain or 0)~=0
+    local changed=(follows_energy and a.energy~=level) or a.bpm~=bpm
     if paused then
         if a.running then go.cancel_animations(a.target,a.property);a.running=false;a.resuming=true end
     elseif not a.running or changed then
