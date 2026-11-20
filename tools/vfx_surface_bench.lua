@@ -246,3 +246,53 @@ do
     local base=median(function() local clock=os.clock();for _=1,FRAMES*4 do presentation.values(plain) end return (os.clock()-clock)/(FRAMES*4)*1e6 end)
     print(string.format("%-44s %10.3f %10.3f %7.2fx","presentation.values (no swell / swell)",base,read,read/base))
 end
+
+-- AP-13: what Razorline Riot's press strikes and the route landing cost the CPU per frame: strikes.step (six press hazards, the cycle count of each, the relevance of a strike that happens, the gate), against a track
+-- without the profile (nothing to do), and cheer.step with the route landing watch on Razorline Riot. The clock runs, so every cycle edge of the six presses really happens (about 1.5 per second): the
+-- figure is the mean over many frames including the frames with a strike; `strike frame` is the cost of a frame that does find one (gate, rank, two requests, no drawing).
+do
+    local strikes=require "game.core.feedback.strikes"
+    local cheer=require "game.core.environment.cheer"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local item=catalog.track("razorline_riot")
+    local track=require(item.runtime_module);query.prepare(track)
+    local function session_of(tr,x,z)
+        local karts={};for i=1,12 do karts[i]={x=5000+i*30,y=0,z=5000,grounded=true} end
+        karts[1].x,karts[1].z=x,z
+        local drivers={};for i=1,12 do drivers[i]={laps=0,finished=false} end
+        return {track=tr,race={phase="racing",paused=false,drivers=drivers,go_serial=1},humans={[1]={entrant_id=1}},karts=karts,clock={time=0},routes={{}}}
+    end
+    local fx,fz=strikes.face(track,track.timed_hazards[1])
+    local other={};for k,v in pairs(track) do other[k]=v end;other.id="cathedral_of_ash"
+    local function bench(tr,x,z)
+        return median(function()
+            local s=session_of(tr,x,z)
+            local st=strikes.new(s)
+            local found=0
+            local clock=os.clock()
+            for i=1,FRAMES*4 do s.clock.time=i*DT;found=found+strikes.step(st,s,function() end) end
+            return (os.clock()-clock)/(FRAMES*4)*1e6,found
+        end)
+    end
+    print(string.format("%-44s %10s %10.3f","strikes.step (no profile: Cathedral)","-",bench(other,fx,fz)))
+    print(string.format("%-44s %10s %10.3f","strikes.step (Razorline, human near)","-",bench(track,fx+10,fz)))
+    print(string.format("%-44s %10s %10.3f","strikes.step (Razorline, human far)","-",bench(track,fx+400,fz)))
+    local one=session_of(track,fx+10,fz);local st1=strikes.new(one)
+    one.clock.time=2.4;strikes.step(st1,one,function() end)
+    local clock=os.clock();local n=0
+    for r=1,2000 do
+        strikes.reset(st1);one.clock.time=2.4;strikes.step(st1,one,function() end)
+        one.clock.time=2.9;n=n+strikes.step(st1,one,function() end)
+    end
+    print(string.format("%-44s %10s %10.3f","strike frame (gate, rank, two requests)","-",(os.clock()-clock)/2000*1e6/2))
+    -- the route landing watch of the swell (a human on the ground: the common frame)
+    local s=session_of(track,0,0);local c=cheer.new()
+    cheer.step(c,s,DT)
+    local cost=median(function()
+        local clock=os.clock()
+        for _=1,FRAMES*4 do cheer.step(c,s,DT) end
+        return (os.clock()-clock)/(FRAMES*4)*1e6
+    end)
+    print(string.format("%-44s %10s %10.3f","cheer.step (Razorline, with route landing)","-",cost))
+end
