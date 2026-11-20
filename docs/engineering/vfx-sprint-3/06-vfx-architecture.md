@@ -172,7 +172,7 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 | Position und Oberfläche im Ereignis | nicht vorhanden | Effekt liest `session.karts[driver_id]`, reicht `surface` an den Helfer |
 | Kollisionen, Box, Gefahr in der Wiedergabe | `NOT IMPLEMENTED` | die Aufnahme hält sie nicht fest |
 | Wand-Ereignisse in der Simulation | `NOT MEASURED` | nur der Motor (Bullet) sendet sie; Zählung nur aus dem Quelltext |
-| Startwerte der Profile | `NOT MEASURED` | Budgets, Lebensdauern und Schwellen sind Startwerte; AP-19 misst |
+| Startwerte der Profile | gemessen in AP-19 (`08-lod-and-budgets.md`) | Budgets, Lebensdauern und Schwellen sind Startwerte; AP-19 hat die Last je Gruppe gemessen und sie nicht verändert |
 | `max_active` im Spiel gegen die Engine-Emitter | `NOT MEASURED` | der Helfer zählt Wirkungen, nicht Emitter; der Zusammenhang mit dem 64er-Budget (AP-05) wird bei der Anbindung gemessen |
 
 ## 10. Tests
@@ -202,7 +202,7 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 | AP-17 Gruppenbasierte Zuschauerreaktionen | `tracks.<id>.atmosphere.crowd` (neu), `cheer.crowd` (entfernt) | **Umgesetzt (`05-crowd-and-event-reactions.md`)**: ein Zustandsleser (`game/core/environment/crowd.lua`, wie `cheer.lua`: Kanten von `race.go_serial`, `laps`, `finished`, `position`, `grounded`; kein Hörer, nichts ins Rennen geschrieben) fasst die springenden Blöcke zu Flächen zusammen und lässt sie auf Start, letzte Runde, Ziel, Überholen und Landung antworten, mit eigener Verzögerung, Stärke und Sprungphase je Block (Hash der Kennung), Priorität, Abklingzeit und höchstens vier Flächen zugleich; kein neues Objekt, keine neue Fabrik; Meisterschaft `NOT IMPLEMENTED` |
 | AP-18 Bühnenlicht, Banner und Dekoration | `tracks.<id>.atmosphere.cheer` (jetzt auf allen fünf Strecken; neu: `pass`, `pass_cooldown`, `banner`) | **Umgesetzt (`05-crowd-and-event-reactions.md`, Kapitel 13)**: der Schwall von AP-12/13 auf Cathedral, Thunderforge und Frostfire, das Überholen als kleiner Auslöser (`game/core/environment/passes.lua`, die Definition der Tribünen), das Flattern der Banner als zweites Schwingen auf dem Drehpunkt (`life.lua`, ohne Neustart der nativen Animation) und die Korrektur, dass native Animationen ohne `music_gain` bei jedem Energiewechsel neu starteten; kein neues Objekt, kein Shader, keine Änderung an `lighting.lua` |
 | (geplant, nicht umgesetzt) | `decoration` | erste echte Dekorationsprofile (der frühere Plan „AP-17/18“) |
-| AP-19 | Budgets, `quality` | Startwerte messen |
+| AP-19 Sichtbarkeits-LOD und Effektbudgets | `quality`-Schlüssel (unverändert), `life.lua`/`fx.lua` (Entfernung) | **Umgesetzt (`08-lod-and-budgets.md`)**: die Last jeder Effektgruppe im Profiler der Engine gemessen (keine Dekorationsgruppe belastet eindeutig), die harte Kante der Klassen-Requisiten durch ein 30-m-Band und eine Ratenbegrenzung ersetzt (A/B in der Engine: Sprünge in 49 bis 98 von 125 s gegen 0), die Entfernung auf den nächsten Menschen-Kart (Koop); kein neues Objekt; Budgets und Prioritäten in Abschnitt 9 |
 | AP-20 | `reduced` | Anbindung an die Einstellungen, ohne neue Option (Sprint-2-Schnittstelle) |
 | Überholen | `BLOCKED` | Entscheidung des Inhabers (AP-17: die Zuschauer leiten es allein aus dem Rang ab, ohne Bus-Ereignis und ohne den Rennablauf zu berühren; `05-crowd-and-event-reactions.md` Abschnitt 6) |
 

@@ -1,0 +1,5093 @@
+[
+  {
+    "arm": "base",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 274.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 17403.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4958931.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.751,
+          "FontRenderBatch": 0.252,
+          "Frame": 11.607,
+          "ModelRenderBatch": 0.404,
+          "Render": 1.8399999999999996,
+          "RenderScript": 0.47600000000000003,
+          "RigAnimate": 0.138,
+          "RigUpdate": 0.17,
+          "Sim": 11.465,
+          "Step": 11.672,
+          "UpdateRSI": 3.299,
+          "VulkanDraw": 0.123,
+          "VulkanDrawElements": 0.51,
+          "collisionobjectc": 0.297,
+          "guic": 1.357,
+          "modelc": 0.6920000000000001,
+          "particlefxc": 0.20900000000000002,
+          "scriptc": 4.443,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 2.785,
+          "update@@game/app/controller.script": 0.065,
+          "update@@game/core/kart/body.script": 0.029,
+          "update@@game/main/bootstrap.script": 1.486,
+          "update@@game/render/racing.render_script": 0.452,
+          "update@@game/ui/hud.gui_script": 0.426
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 257.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16922.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4122534.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.735,
+          "FontRenderBatch": 0.25,
+          "Frame": 8.51,
+          "ModelRenderBatch": 0.359,
+          "Render": 0.885,
+          "RenderScript": 0.392,
+          "RigAnimate": 0.083,
+          "RigUpdate": 0.11,
+          "Sim": 8.385,
+          "Step": 8.573,
+          "UpdateRSI": 3.192,
+          "VulkanDraw": 0.121,
+          "VulkanDrawElements": 0.476,
+          "collisionobjectc": 0.006,
+          "guic": 0.8530000000000001,
+          "modelc": 0.492,
+          "particlefxc": 0.222,
+          "scriptc": 2.549,
+          "soundc": 0.007
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.061,
+          "update@@game/main/bootstrap.script": 2.425,
+          "update@@game/render/racing.render_script": 0.369,
+          "update@@game/ui/hud.gui_script": 0.4
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 274.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16683.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465025.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.964,
+          "FontRenderBatch": 0.291,
+          "Frame": 15.193,
+          "ModelRenderBatch": 0.473,
+          "Render": 0.9269999999999999,
+          "RenderScript": 0.385,
+          "RigAnimate": 0.095,
+          "RigUpdate": 0.121,
+          "Sim": 15.003,
+          "Step": 15.31,
+          "UpdateRSI": 3.4,
+          "VulkanDraw": 0.119,
+          "VulkanDrawElements": 0.566,
+          "collisionobjectc": 0.715,
+          "guic": 0.769,
+          "modelc": 0.5670000000000001,
+          "particlefxc": 0.232,
+          "scriptc": 7.963,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 6.115,
+          "update@@game/app/controller.script": 0.139,
+          "update@@game/main/bootstrap.script": 1.559,
+          "update@@game/render/racing.render_script": 0.358,
+          "update@@game/ui/hud.gui_script": 0.294
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 238.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15787.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3229017.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.912,
+          "FontRenderBatch": 0.363,
+          "Frame": 7.982,
+          "ModelRenderBatch": 0.325,
+          "Render": 0.928,
+          "RenderScript": 0.36000000000000004,
+          "RigAnimate": 0.141,
+          "RigUpdate": 0.181,
+          "Sim": 7.809,
+          "Step": 8.261,
+          "UpdateRSI": 3.326,
+          "VulkanDraw": 0.207,
+          "VulkanDrawElements": 0.497,
+          "collisionobjectc": 0.008,
+          "guic": 1.132,
+          "modelc": 0.672,
+          "particlefxc": 0.22,
+          "scriptc": 1.2730000000000001,
+          "soundc": 0.016
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.101,
+          "update@@game/main/bootstrap.script": 1.102,
+          "update@@game/render/racing.render_script": 0.338,
+          "update@@game/ui/hud.gui_script": 0.61
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.03,
+      "top": [
+        "825 llama-server",
+        "85.7 python3",
+        "16.8 pi"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_crowd",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 128.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 21983.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1810239.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.824,
+          "FontRenderBatch": 0.403,
+          "Frame": 10.369,
+          "ModelRenderBatch": 0.168,
+          "Render": 1.5189999999999997,
+          "RenderScript": 0.6130000000000001,
+          "RigAnimate": 0.16,
+          "RigUpdate": 0.228,
+          "Sim": 10.112,
+          "Step": 10.595,
+          "UpdateRSI": 3.455,
+          "VulkanDraw": 0.151,
+          "VulkanDrawElements": 0.456,
+          "collisionobjectc": 0.014000000000000002,
+          "guic": 1.2029999999999998,
+          "modelc": 0.8,
+          "particlefxc": 0.5690000000000001,
+          "scriptc": 2.27,
+          "soundc": 0.027999999999999997
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.131,
+          "update@@game/core/kart/body.script": 0.023,
+          "update@@game/main/bootstrap.script": 2.028,
+          "update@@game/render/racing.render_script": 0.555,
+          "update@@game/ui/hud.gui_script": 0.401
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 256.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20321.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4105560.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.041,
+          "FontRenderBatch": 0.309,
+          "Frame": 13.704,
+          "ModelRenderBatch": 0.374,
+          "Render": 1.0319999999999998,
+          "RenderScript": 0.42000000000000004,
+          "RigAnimate": 0.084,
+          "RigUpdate": 0.113,
+          "Sim": 13.506,
+          "Step": 13.779,
+          "UpdateRSI": 3.538,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.568,
+          "collisionobjectc": 0.445,
+          "guic": 1.4799999999999998,
+          "modelc": 0.524,
+          "particlefxc": 0.228,
+          "scriptc": 6.295,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.791,
+          "update@@game/app/controller.script": 0.078,
+          "update@@game/main/bootstrap.script": 1.341,
+          "update@@game/render/racing.render_script": 0.398,
+          "update@@game/ui/hud.gui_script": 0.943
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 277.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19311.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5448051.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.961,
+          "FontRenderBatch": 0.345,
+          "Frame": 12.75,
+          "ModelRenderBatch": 0.391,
+          "Render": 0.981,
+          "RenderScript": 0.41300000000000003,
+          "RigAnimate": 0.092,
+          "RigUpdate": 0.11800000000000001,
+          "Sim": 12.608,
+          "Step": 12.848,
+          "UpdateRSI": 3.432,
+          "VulkanDraw": 0.129,
+          "VulkanDrawElements": 0.508,
+          "collisionobjectc": 0.377,
+          "guic": 1.338,
+          "modelc": 0.542,
+          "particlefxc": 0.22000000000000003,
+          "scriptc": 5.529,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.76,
+          "update@@game/app/controller.script": 0.057,
+          "update@@game/core/kart/body.script": 0.02,
+          "update@@game/main/bootstrap.script": 1.613,
+          "update@@game/render/racing.render_script": 0.388,
+          "update@@game/ui/hud.gui_script": 0.826
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15933.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.415,
+          "FontRenderBatch": 0.312,
+          "Frame": 14.198,
+          "ModelRenderBatch": 0.199,
+          "Render": 1.6319999999999997,
+          "RenderScript": 0.5780000000000001,
+          "RigAnimate": 0.112,
+          "RigUpdate": 0.14,
+          "Sim": 13.933,
+          "Step": 14.303,
+          "UpdateRSI": 3.018,
+          "VulkanDraw": 0.172,
+          "VulkanDrawElements": 0.329,
+          "collisionobjectc": 0.61,
+          "guic": 1.373,
+          "modelc": 0.932,
+          "particlefxc": 0.406,
+          "scriptc": 4.805000000000001,
+          "soundc": 0.745
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.394,
+          "update@@game/app/controller.script": 0.064,
+          "update@@game/main/bootstrap.script": 1.238,
+          "update@@game/render/racing.render_script": 0.533,
+          "update@@game/ui/hud.gui_script": 0.56
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.21,
+      "top": [
+        "825 llama-server",
+        "100 ps",
+        "16.8 pi"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_deco",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 129.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19766.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1827213.0,
+          "rmtp_ParticleFx": 16.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.265,
+          "FontRenderBatch": 0.885,
+          "Frame": 11.151,
+          "ModelRenderBatch": 0.155,
+          "Render": 1.0879999999999999,
+          "RenderScript": 0.538,
+          "RigAnimate": 0.162,
+          "RigUpdate": 0.217,
+          "Sim": 10.926,
+          "Step": 11.309,
+          "UpdateRSI": 3.861,
+          "VulkanDraw": 0.199,
+          "VulkanDrawElements": 0.382,
+          "collisionobjectc": 0.008,
+          "guic": 1.8199999999999998,
+          "modelc": 0.9,
+          "particlefxc": 0.21700000000000003,
+          "scriptc": 2.704,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.123,
+          "update@@game/main/bootstrap.script": 2.498,
+          "update@@game/render/racing.render_script": 0.512,
+          "update@@game/ui/hud.gui_script": 1.225
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 257.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19676.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4122534.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.95,
+          "FontRenderBatch": 0.309,
+          "Frame": 14.223,
+          "ModelRenderBatch": 0.409,
+          "Render": 2.1959999999999993,
+          "RenderScript": 0.45799999999999996,
+          "RigAnimate": 0.11,
+          "RigUpdate": 0.14100000000000001,
+          "Sim": 14.052,
+          "Step": 14.315,
+          "UpdateRSI": 3.504,
+          "VulkanDraw": 0.136,
+          "VulkanDrawElements": 0.499,
+          "collisionobjectc": 0.333,
+          "guic": 1.484,
+          "modelc": 0.656,
+          "particlefxc": 0.27,
+          "scriptc": 6.337000000000001,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.902,
+          "update@@game/app/controller.script": 0.119,
+          "update@@game/main/bootstrap.script": 2.219,
+          "update@@game/render/racing.render_script": 0.405,
+          "update@@game/ui/hud.gui_script": 0.427
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 33.0,
+          "rmtp_DrawCalls": 278.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18848.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465025.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.795,
+          "FontRenderBatch": 0.27,
+          "Frame": 13.62,
+          "ModelRenderBatch": 0.397,
+          "Render": 1.9579999999999995,
+          "RenderScript": 0.388,
+          "RigAnimate": 0.094,
+          "RigUpdate": 0.121,
+          "Sim": 13.463,
+          "Step": 13.702,
+          "UpdateRSI": 3.239,
+          "VulkanDraw": 0.123,
+          "VulkanDrawElements": 0.473,
+          "collisionobjectc": 0.386,
+          "guic": 1.852,
+          "modelc": 0.637,
+          "particlefxc": 0.248,
+          "scriptc": 5.885000000000001,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.464,
+          "update@@game/app/controller.script": 0.08,
+          "update@@game/main/bootstrap.script": 1.241,
+          "update@@game/render/racing.render_script": 0.363,
+          "update@@game/ui/hud.gui_script": 0.864
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 17540.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.044,
+          "FontRenderBatch": 0.269,
+          "Frame": 11.92,
+          "ModelRenderBatch": 0.136,
+          "Render": 1.0379999999999996,
+          "RenderScript": 0.394,
+          "RigAnimate": 0.104,
+          "RigUpdate": 0.133,
+          "Sim": 11.46,
+          "Step": 12.037,
+          "UpdateRSI": 2.467,
+          "VulkanDraw": 0.156,
+          "VulkanDrawElements": 0.262,
+          "collisionobjectc": 0.312,
+          "guic": 1.392,
+          "modelc": 0.555,
+          "particlefxc": 0.20500000000000002,
+          "scriptc": 4.991,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.555,
+          "update@@game/app/controller.script": 0.062,
+          "update@@game/core/kart/body.script": 0.027,
+          "update@@game/main/bootstrap.script": 1.238,
+          "update@@game/render/racing.render_script": 0.37,
+          "update@@game/ui/hud.gui_script": 0.848
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.5,
+      "top": [
+        "826 llama-server",
+        "16.8 pi",
+        "12.5 Isolated Web Co"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fire",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 273.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 27705.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4957803.0,
+          "rmtp_ParticleFx": 15.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.875,
+          "FontRenderBatch": 0.296,
+          "Frame": 13.046,
+          "ModelRenderBatch": 0.419,
+          "Render": 1.0,
+          "RenderScript": 0.896,
+          "RigAnimate": 0.104,
+          "RigUpdate": 0.131,
+          "Sim": 12.877,
+          "Step": 13.147,
+          "UpdateRSI": 3.803,
+          "VulkanDraw": 0.151,
+          "VulkanDrawElements": 0.533,
+          "collisionobjectc": 0.445,
+          "guic": 1.3159999999999998,
+          "modelc": 0.585,
+          "particlefxc": 0.18200000000000002,
+          "scriptc": 5.485,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.044,
+          "update@@game/app/controller.script": 0.09,
+          "update@@game/core/kart/body.script": 0.06,
+          "update@@game/main/bootstrap.script": 2.208,
+          "update@@game/render/racing.render_script": 0.849,
+          "update@@game/ui/hud.gui_script": 0.795
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24775.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 14.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 1.895,
+          "FontRenderBatch": 0.286,
+          "Frame": 12.731,
+          "ModelRenderBatch": 0.159,
+          "Render": 2.2789999999999995,
+          "RenderScript": 0.508,
+          "RigAnimate": 0.112,
+          "RigUpdate": 0.152,
+          "Sim": 12.569,
+          "Step": 12.842,
+          "UpdateRSI": 2.431,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.27,
+          "collisionobjectc": 0.461,
+          "guic": 1.6179999999999999,
+          "modelc": 1.0119999999999998,
+          "particlefxc": 0.233,
+          "scriptc": 5.512,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.054,
+          "update@@game/app/controller.script": 0.2,
+          "update@@game/main/bootstrap.script": 1.153,
+          "update@@game/render/racing.render_script": 0.484,
+          "update@@game/ui/hud.gui_script": 0.459
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 12.0,
+          "rmtp_DrawCalls": 150.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20295.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2921607.0,
+          "rmtp_ParticleFx": 13.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.296,
+          "FontRenderBatch": 0.274,
+          "Frame": 11.993,
+          "ModelRenderBatch": 0.253,
+          "Render": 0.883,
+          "RenderScript": 0.378,
+          "RigAnimate": 0.09,
+          "RigUpdate": 0.115,
+          "Sim": 11.87,
+          "Step": 12.085,
+          "UpdateRSI": 2.701,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.448,
+          "collisionobjectc": 0.474,
+          "guic": 0.908,
+          "modelc": 0.451,
+          "particlefxc": 0.14300000000000002,
+          "scriptc": 6.146,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.639,
+          "update@@game/app/controller.script": 0.052,
+          "update@@game/core/kart/body.script": 0.029,
+          "update@@game/main/bootstrap.script": 1.354,
+          "update@@game/render/racing.render_script": 0.356,
+          "update@@game/ui/hud.gui_script": 0.445
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16184.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 9.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.464,
+          "FontRenderBatch": 0.348,
+          "Frame": 15.177,
+          "ModelRenderBatch": 0.473,
+          "Render": 1.1689999999999996,
+          "RenderScript": 0.5930000000000001,
+          "RigAnimate": 0.137,
+          "RigUpdate": 0.174,
+          "Sim": 14.901,
+          "Step": 15.323,
+          "UpdateRSI": 3.077,
+          "VulkanDraw": 0.156,
+          "VulkanDrawElements": 0.323,
+          "collisionobjectc": 0.603,
+          "guic": 2.2870000000000004,
+          "modelc": 0.895,
+          "particlefxc": 0.135,
+          "scriptc": 5.238,
+          "soundc": 1.106
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.046,
+          "update@@game/app/controller.script": 0.076,
+          "update@@game/main/bootstrap.script": 1.005,
+          "update@@game/render/racing.render_script": 0.555,
+          "update@@game/ui/hud.gui_script": 1.663
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 15.38,
+      "top": [
+        "826 llama-server",
+        "16.8 pi",
+        "12.5 Isolated Web Co"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fx",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 273.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20881.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4942827.0,
+          "rmtp_ParticleFx": 14.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.25,
+          "FontRenderBatch": 0.494,
+          "Frame": 16.537,
+          "ModelRenderBatch": 0.447,
+          "Render": 1.4059999999999995,
+          "RenderScript": 0.648,
+          "RigAnimate": 0.106,
+          "RigUpdate": 0.174,
+          "Sim": 16.351,
+          "Step": 16.603,
+          "UpdateRSI": 3.971,
+          "VulkanDraw": 0.148,
+          "VulkanDrawElements": 0.557,
+          "collisionobjectc": 0.342,
+          "guic": 1.66,
+          "modelc": 0.937,
+          "particlefxc": 0.262,
+          "scriptc": 7.989,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 6.054,
+          "update@@game/app/controller.script": 0.343,
+          "update@@game/main/bootstrap.script": 1.487,
+          "update@@game/render/racing.render_script": 0.622,
+          "update@@game/ui/hud.gui_script": 0.946
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19574.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 12.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.647,
+          "FontRenderBatch": 0.358,
+          "Frame": 15.264,
+          "ModelRenderBatch": 0.276,
+          "Render": 1.1519999999999995,
+          "RenderScript": 0.552,
+          "RigAnimate": 0.091,
+          "RigUpdate": 0.122,
+          "Sim": 15.121,
+          "Step": 15.36,
+          "UpdateRSI": 3.248,
+          "VulkanDraw": 0.127,
+          "VulkanDrawElements": 0.411,
+          "collisionobjectc": 0.297,
+          "guic": 2.455,
+          "modelc": 0.605,
+          "particlefxc": 0.17500000000000002,
+          "scriptc": 7.01,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.492,
+          "update@@game/app/controller.script": 0.068,
+          "update@@game/main/bootstrap.script": 2.357,
+          "update@@game/render/racing.render_script": 0.528,
+          "update@@game/ui/hud.gui_script": 1.842
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 160.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16077.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2924061.0,
+          "rmtp_ParticleFx": 10.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 4.099,
+          "FontRenderBatch": 0.324,
+          "Frame": 20.531,
+          "ModelRenderBatch": 0.884,
+          "Render": 1.2429999999999997,
+          "RenderScript": 0.531,
+          "RigAnimate": 0.118,
+          "RigUpdate": 0.149,
+          "Sim": 20.339,
+          "Step": 20.645,
+          "UpdateRSI": 4.707,
+          "VulkanDraw": 0.163,
+          "VulkanDrawElements": 0.615,
+          "collisionobjectc": 0.361,
+          "guic": 1.44,
+          "modelc": 0.666,
+          "particlefxc": 0.137,
+          "scriptc": 10.440999999999999,
+          "soundc": 1.279
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 7.928,
+          "update@@game/app/controller.script": 0.119,
+          "update@@game/core/kart/body.script": 0.026,
+          "update@@game/main/bootstrap.script": 2.27,
+          "update@@game/render/racing.render_script": 0.503,
+          "update@@game/ui/hud.gui_script": 0.729
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 238.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15369.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3229017.0,
+          "rmtp_ParticleFx": 8.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.801,
+          "FontRenderBatch": 0.317,
+          "Frame": 8.91,
+          "ModelRenderBatch": 0.392,
+          "Render": 1.6729999999999994,
+          "RenderScript": 0.667,
+          "RigAnimate": 0.109,
+          "RigUpdate": 0.14100000000000001,
+          "Sim": 8.581,
+          "Step": 9.043,
+          "UpdateRSI": 3.507,
+          "VulkanDraw": 0.18,
+          "VulkanDrawElements": 0.477,
+          "collisionobjectc": 0.011,
+          "guic": 1.48,
+          "modelc": 0.478,
+          "particlefxc": 0.123,
+          "scriptc": 1.673,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.077,
+          "update@@game/main/bootstrap.script": 1.496,
+          "update@@game/render/racing.render_script": 0.608,
+          "update@@game/ui/hud.gui_script": 0.595
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.48,
+      "top": [
+        "827 llama-server",
+        "16.8 pi",
+        "12.5 Isolated Web Co"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_rain",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 131.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20842.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1876665.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.33,
+          "FontRenderBatch": 0.255,
+          "Frame": 11.954,
+          "ModelRenderBatch": 0.183,
+          "Render": 1.0249999999999997,
+          "RenderScript": 0.47600000000000003,
+          "RigAnimate": 0.084,
+          "RigUpdate": 0.113,
+          "Sim": 11.816,
+          "Step": 12.02,
+          "UpdateRSI": 2.84,
+          "VulkanDraw": 0.121,
+          "VulkanDrawElements": 0.34,
+          "collisionobjectc": 0.6,
+          "guic": 0.884,
+          "modelc": 0.549,
+          "particlefxc": 0.20700000000000002,
+          "scriptc": 5.598999999999999,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.265,
+          "update@@game/app/controller.script": 0.059,
+          "update@@game/main/bootstrap.script": 1.166,
+          "update@@game/render/racing.render_script": 0.453,
+          "update@@game/ui/hud.gui_script": 0.364
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19438.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.578,
+          "FontRenderBatch": 0.311,
+          "Frame": 12.415,
+          "ModelRenderBatch": 0.286,
+          "Render": 1.3119999999999996,
+          "RenderScript": 0.498,
+          "RigAnimate": 0.088,
+          "RigUpdate": 0.121,
+          "Sim": 12.241,
+          "Step": 12.531,
+          "UpdateRSI": 3.097,
+          "VulkanDraw": 0.15,
+          "VulkanDrawElements": 0.418,
+          "collisionobjectc": 0.503,
+          "guic": 1.115,
+          "modelc": 0.61,
+          "particlefxc": 0.23099999999999998,
+          "scriptc": 5.364000000000001,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.603,
+          "update@@game/app/controller.script": 0.066,
+          "update@@game/main/bootstrap.script": 1.595,
+          "update@@game/render/racing.render_script": 0.465,
+          "update@@game/ui/hud.gui_script": 0.456
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 278.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16876.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465025.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 4.69,
+          "FontRenderBatch": 1.01,
+          "Frame": 17.287,
+          "ModelRenderBatch": 0.526,
+          "Render": 1.1279999999999994,
+          "RenderScript": 0.561,
+          "RigAnimate": 0.115,
+          "RigUpdate": 0.146,
+          "Sim": 17.11,
+          "Step": 17.366,
+          "UpdateRSI": 5.346,
+          "VulkanDraw": 0.129,
+          "VulkanDrawElements": 0.758,
+          "collisionobjectc": 0.381,
+          "guic": 1.07,
+          "modelc": 0.6950000000000001,
+          "particlefxc": 0.257,
+          "scriptc": 6.752999999999999,
+          "soundc": 1.2149999999999999
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.313,
+          "update@@game/app/controller.script": 0.131,
+          "update@@game/main/bootstrap.script": 1.182,
+          "update@@game/render/racing.render_script": 0.527,
+          "update@@game/ui/hud.gui_script": 0.494
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15923.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 1.94,
+          "FontRenderBatch": 0.268,
+          "Frame": 12.982,
+          "ModelRenderBatch": 0.142,
+          "Render": 1.0329999999999997,
+          "RenderScript": 0.614,
+          "RigAnimate": 0.09,
+          "RigUpdate": 0.12,
+          "Sim": 12.85,
+          "Step": 13.048,
+          "UpdateRSI": 2.57,
+          "VulkanDraw": 0.124,
+          "VulkanDrawElements": 0.261,
+          "collisionobjectc": 0.29000000000000004,
+          "guic": 1.6239999999999999,
+          "modelc": 0.5680000000000001,
+          "particlefxc": 0.195,
+          "scriptc": 6.173,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.889,
+          "update@@game/app/controller.script": 0.102,
+          "update@@game/main/bootstrap.script": 1.092,
+          "update@@game/render/racing.render_script": 0.573,
+          "update@@game/ui/hud.gui_script": 1.104
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.42,
+      "top": [
+        "827 llama-server",
+        "200 ps",
+        "16.9 pi"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "weather",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 275.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20787.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4780068.0,
+          "rmtp_ParticleFx": 16.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.368,
+          "FontRenderBatch": 0.309,
+          "Frame": 26.128,
+          "ModelRenderBatch": 0.46,
+          "ParticleRenderBatch": 0.008,
+          "Render": 1.4679999999999995,
+          "RenderScript": 0.785,
+          "RigAnimate": 0.098,
+          "RigUpdate": 0.127,
+          "Sim": 25.952,
+          "Step": 26.202,
+          "UpdateRSI": 4.222,
+          "VulkanDraw": 0.168,
+          "VulkanDrawElements": 0.52,
+          "collisionobjectc": 0.751,
+          "guic": 1.448,
+          "modelc": 0.641,
+          "particlefxc": 0.25,
+          "scriptc": 16.766,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 13.548,
+          "update@@game/app/controller.script": 0.441,
+          "update@@game/main/bootstrap.script": 2.61,
+          "update@@game/render/racing.render_script": 0.756,
+          "update@@game/ui/hud.gui_script": 0.704
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 256.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18891.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4126251.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.124,
+          "FontRenderBatch": 0.402,
+          "Frame": 14.733,
+          "ModelRenderBatch": 0.38,
+          "Render": 0.958,
+          "RenderScript": 0.643,
+          "RigAnimate": 0.088,
+          "RigUpdate": 0.117,
+          "Sim": 14.538,
+          "Step": 14.8,
+          "UpdateRSI": 3.837,
+          "VulkanDraw": 0.217,
+          "VulkanDrawElements": 0.445,
+          "collisionobjectc": 0.428,
+          "guic": 1.9709999999999999,
+          "modelc": 0.545,
+          "particlefxc": 0.22000000000000003,
+          "scriptc": 6.177,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.028,
+          "update@@game/app/controller.script": 0.193,
+          "update@@game/main/bootstrap.script": 1.875,
+          "update@@game/render/racing.render_script": 0.619,
+          "update@@game/ui/hud.gui_script": 1.462
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 263.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18163.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5133579.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.317,
+          "FontRenderBatch": 0.381,
+          "Frame": 19.738,
+          "ModelRenderBatch": 0.366,
+          "Render": 1.3509999999999998,
+          "RenderScript": 1.008,
+          "RigAnimate": 0.09,
+          "RigUpdate": 0.11800000000000001,
+          "Sim": 19.461,
+          "Step": 19.813,
+          "UpdateRSI": 4.4,
+          "VulkanDraw": 0.186,
+          "VulkanDrawElements": 0.536,
+          "collisionobjectc": 0.305,
+          "guic": 1.5839999999999996,
+          "modelc": 0.542,
+          "particlefxc": 0.262,
+          "scriptc": 10.396,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 8.677,
+          "update@@game/app/controller.script": 0.096,
+          "update@@game/main/bootstrap.script": 1.534,
+          "update@@game/render/racing.render_script": 0.958,
+          "update@@game/ui/hud.gui_script": 0.954
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 263.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16782.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4892949.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.165,
+          "FontRenderBatch": 0.326,
+          "Frame": 21.442,
+          "ModelRenderBatch": 0.39,
+          "Render": 1.0409999999999997,
+          "RenderScript": 0.89,
+          "RigAnimate": 0.152,
+          "RigUpdate": 0.183,
+          "Sim": 21.29,
+          "Step": 21.517,
+          "UpdateRSI": 4.117,
+          "VulkanDraw": 0.191,
+          "VulkanDrawElements": 0.499,
+          "collisionobjectc": 0.342,
+          "guic": 1.404,
+          "modelc": 0.792,
+          "particlefxc": 0.315,
+          "scriptc": 12.607,
+          "soundc": 0.019999999999999997
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 9.382,
+          "update@@game/app/controller.script": 0.096,
+          "update@@game/core/kart/body.script": 0.042,
+          "update@@game/main/bootstrap.script": 2.944,
+          "update@@game/render/racing.render_script": 0.862,
+          "update@@game/ui/hud.gui_script": 0.843
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.33,
+      "top": [
+        "828 llama-server",
+        "16.9 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 1,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "base",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 272.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16669.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4909479.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.999,
+          "FontRenderBatch": 0.309,
+          "Frame": 9.302,
+          "ModelRenderBatch": 0.423,
+          "Render": 0.986,
+          "RenderScript": 0.525,
+          "RigAnimate": 0.112,
+          "RigUpdate": 0.155,
+          "Sim": 9.159,
+          "Step": 9.383,
+          "UpdateRSI": 3.573,
+          "VulkanDraw": 0.148,
+          "VulkanDrawElements": 0.562,
+          "collisionobjectc": 0.006,
+          "guic": 1.4899999999999998,
+          "modelc": 0.723,
+          "particlefxc": 0.28900000000000003,
+          "scriptc": 2.042,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.154,
+          "update@@game/main/bootstrap.script": 1.806,
+          "update@@game/render/racing.render_script": 0.499,
+          "update@@game/ui/hud.gui_script": 0.961
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16786.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.275,
+          "FontRenderBatch": 0.272,
+          "Frame": 8.651,
+          "ModelRenderBatch": 0.215,
+          "Render": 0.873,
+          "RenderScript": 0.398,
+          "RigAnimate": 0.123,
+          "RigUpdate": 0.174,
+          "Sim": 8.535,
+          "Step": 8.749,
+          "UpdateRSI": 2.709,
+          "VulkanDraw": 0.134,
+          "VulkanDrawElements": 0.358,
+          "collisionobjectc": 0.008,
+          "guic": 0.9520000000000001,
+          "modelc": 0.903,
+          "particlefxc": 0.34500000000000003,
+          "scriptc": 2.478,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.092,
+          "update@@game/main/bootstrap.script": 2.312,
+          "update@@game/render/racing.render_script": 0.374,
+          "update@@game/ui/hud.gui_script": 0.486
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 278.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15749.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465025.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.822,
+          "FontRenderBatch": 0.278,
+          "Frame": 14.193,
+          "ModelRenderBatch": 0.405,
+          "Render": 1.5569999999999997,
+          "RenderScript": 0.472,
+          "RigAnimate": 0.117,
+          "RigUpdate": 0.149,
+          "Sim": 13.945,
+          "Step": 14.283,
+          "UpdateRSI": 3.352,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.499,
+          "collisionobjectc": 0.34800000000000003,
+          "guic": 2.3019999999999996,
+          "modelc": 0.661,
+          "particlefxc": 0.28200000000000003,
+          "scriptc": 5.7330000000000005,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.93,
+          "update@@game/app/controller.script": 0.105,
+          "update@@game/main/bootstrap.script": 1.601,
+          "update@@game/render/racing.render_script": 0.433,
+          "update@@game/ui/hud.gui_script": 1.484
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 240.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15876.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3232053.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.099,
+          "FontRenderBatch": 0.315,
+          "Frame": 14.73,
+          "ModelRenderBatch": 0.378,
+          "Render": 1.1999999999999997,
+          "RenderScript": 0.428,
+          "RigAnimate": 0.108,
+          "RigUpdate": 0.139,
+          "Sim": 14.568,
+          "Step": 14.872,
+          "UpdateRSI": 3.606,
+          "VulkanDraw": 0.133,
+          "VulkanDrawElements": 0.51,
+          "collisionobjectc": 0.34500000000000003,
+          "guic": 1.8679999999999999,
+          "modelc": 0.512,
+          "particlefxc": 0.248,
+          "scriptc": 6.7860000000000005,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.681,
+          "update@@game/app/controller.script": 0.157,
+          "update@@game/main/bootstrap.script": 1.857,
+          "update@@game/render/racing.render_script": 0.406,
+          "update@@game/ui/hud.gui_script": 1.279
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.46,
+      "top": [
+        "829 llama-server",
+        "16.9 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_crowd",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 270.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18023.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4875531.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.822,
+          "FontRenderBatch": 0.288,
+          "Frame": 9.361,
+          "ModelRenderBatch": 0.356,
+          "Render": 1.5769999999999997,
+          "RenderScript": 0.535,
+          "RigAnimate": 0.094,
+          "RigUpdate": 0.124,
+          "Sim": 9.219,
+          "Step": 9.447,
+          "UpdateRSI": 3.381,
+          "VulkanDraw": 0.148,
+          "VulkanDrawElements": 0.498,
+          "collisionobjectc": 0.006,
+          "guic": 1.101,
+          "modelc": 0.55,
+          "particlefxc": 0.249,
+          "scriptc": 2.914,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.06,
+          "update@@game/main/bootstrap.script": 2.791,
+          "update@@game/render/racing.render_script": 0.487,
+          "update@@game/ui/hud.gui_script": 0.309
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 256.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19158.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4105560.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.293,
+          "FontRenderBatch": 0.317,
+          "Frame": 8.674,
+          "ModelRenderBatch": 0.557,
+          "Render": 1.1299999999999997,
+          "RenderScript": 0.438,
+          "RigAnimate": 0.107,
+          "RigUpdate": 0.139,
+          "Sim": 8.451,
+          "Step": 8.758,
+          "UpdateRSI": 3.793,
+          "VulkanDraw": 0.145,
+          "VulkanDrawElements": 0.62,
+          "collisionobjectc": 0.007,
+          "guic": 1.214,
+          "modelc": 0.508,
+          "particlefxc": 0.24900000000000003,
+          "scriptc": 1.482,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.059,
+          "update@@game/main/bootstrap.script": 1.354,
+          "update@@game/render/racing.render_script": 0.413,
+          "update@@game/ui/hud.gui_script": 0.627
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 277.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16855.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5448051.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.919,
+          "FontRenderBatch": 0.48,
+          "Frame": 16.77,
+          "ModelRenderBatch": 0.517,
+          "Render": 1.5369999999999997,
+          "RenderScript": 0.781,
+          "RigAnimate": 0.12,
+          "RigUpdate": 0.152,
+          "Sim": 16.58,
+          "Step": 16.937,
+          "UpdateRSI": 4.772,
+          "VulkanDraw": 0.178,
+          "VulkanDrawElements": 0.631,
+          "collisionobjectc": 0.341,
+          "guic": 2.012,
+          "modelc": 0.645,
+          "particlefxc": 0.303,
+          "scriptc": 7.140000000000001,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.717,
+          "update@@game/app/controller.script": 0.092,
+          "update@@game/core/kart/body.script": 0.021,
+          "update@@game/main/bootstrap.script": 2.217,
+          "update@@game/render/racing.render_script": 0.751,
+          "update@@game/ui/hud.gui_script": 1.227
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 14964.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.088,
+          "FontRenderBatch": 0.6,
+          "Frame": 15.702,
+          "ModelRenderBatch": 0.165,
+          "Render": 1.6139999999999997,
+          "RenderScript": 0.674,
+          "RigAnimate": 0.09,
+          "RigUpdate": 0.11800000000000001,
+          "Sim": 15.443,
+          "Step": 15.778,
+          "UpdateRSI": 3.771,
+          "VulkanDraw": 0.211,
+          "VulkanDrawElements": 0.327,
+          "collisionobjectc": 0.338,
+          "guic": 1.542,
+          "modelc": 0.58,
+          "particlefxc": 0.231,
+          "scriptc": 7.535,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.271,
+          "update@@game/app/controller.script": 0.085,
+          "update@@game/core/kart/body.script": 0.033,
+          "update@@game/main/bootstrap.script": 2.071,
+          "update@@game/render/racing.render_script": 0.623,
+          "update@@game/ui/hud.gui_script": 0.723
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.17,
+      "top": [
+        "829 llama-server",
+        "16.9 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_deco",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 272.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 21422.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4909479.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.763,
+          "FontRenderBatch": 0.259,
+          "Frame": 17.926,
+          "ModelRenderBatch": 0.397,
+          "Render": 2.522,
+          "RenderScript": 0.773,
+          "RigAnimate": 0.109,
+          "RigUpdate": 0.14200000000000002,
+          "Sim": 17.765,
+          "Step": 18.004,
+          "UpdateRSI": 3.621,
+          "VulkanDraw": 0.12,
+          "VulkanDrawElements": 0.496,
+          "collisionobjectc": 0.739,
+          "guic": 2.6489999999999996,
+          "modelc": 0.675,
+          "particlefxc": 0.261,
+          "scriptc": 8.395999999999999,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 6.012,
+          "update@@game/app/controller.script": 0.212,
+          "update@@game/main/bootstrap.script": 2.07,
+          "update@@game/render/racing.render_script": 0.72,
+          "update@@game/ui/hud.gui_script": 1.424
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20405.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.955,
+          "FontRenderBatch": 0.393,
+          "Frame": 16.081,
+          "ModelRenderBatch": 0.269,
+          "Render": 1.1029999999999998,
+          "RenderScript": 0.736,
+          "RigAnimate": 0.1,
+          "RigUpdate": 0.13,
+          "Sim": 15.904,
+          "Step": 16.153,
+          "UpdateRSI": 4.815,
+          "VulkanDraw": 0.184,
+          "VulkanDrawElements": 0.648,
+          "collisionobjectc": 0.791,
+          "guic": 1.152,
+          "modelc": 0.608,
+          "particlefxc": 0.22899999999999998,
+          "scriptc": 6.897,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.156,
+          "update@@game/app/controller.script": 0.061,
+          "update@@game/main/bootstrap.script": 1.569,
+          "update@@game/render/racing.render_script": 0.712,
+          "update@@game/ui/hud.gui_script": 0.588
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 280.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18853.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465217.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.548,
+          "FontRenderBatch": 0.267,
+          "Frame": 13.49,
+          "ModelRenderBatch": 0.548,
+          "Render": 1.0339999999999998,
+          "RenderScript": 0.46900000000000003,
+          "RigAnimate": 0.097,
+          "RigUpdate": 0.124,
+          "Sim": 13.201,
+          "Step": 13.585,
+          "UpdateRSI": 4.098,
+          "VulkanDraw": 0.13,
+          "VulkanDrawElements": 0.691,
+          "collisionobjectc": 0.289,
+          "guic": 0.872,
+          "modelc": 0.56,
+          "particlefxc": 0.219,
+          "scriptc": 6.104,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.164,
+          "update@@game/app/controller.script": 0.056,
+          "update@@game/main/bootstrap.script": 1.798,
+          "update@@game/render/racing.render_script": 0.443,
+          "update@@game/ui/hud.gui_script": 0.346
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 17690.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 1.935,
+          "FontRenderBatch": 0.265,
+          "Frame": 13.296,
+          "ModelRenderBatch": 0.127,
+          "Render": 1.0299999999999996,
+          "RenderScript": 0.42000000000000004,
+          "RigAnimate": 0.265,
+          "RigUpdate": 0.359,
+          "Sim": 13.089,
+          "Step": 13.41,
+          "UpdateRSI": 2.38,
+          "VulkanDraw": 0.123,
+          "VulkanDrawElements": 0.26,
+          "collisionobjectc": 0.552,
+          "guic": 1.3309999999999997,
+          "modelc": 1.1159999999999999,
+          "particlefxc": 0.3,
+          "scriptc": 5.674,
+          "soundc": 0.069
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.129,
+          "update@@game/app/controller.script": 0.083,
+          "update@@game/core/kart/body.script": 0.032,
+          "update@@game/main/bootstrap.script": 2.32,
+          "update@@game/render/racing.render_script": 0.397,
+          "update@@game/ui/hud.gui_script": 0.671
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.41,
+      "top": [
+        "829 llama-server",
+        "200 ps",
+        "16.9 pi"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fire",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 271.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 28579.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4908351.0,
+          "rmtp_ParticleFx": 15.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.843,
+          "FontRenderBatch": 0.447,
+          "Frame": 17.384,
+          "ModelRenderBatch": 0.462,
+          "Render": 1.3309999999999997,
+          "RenderScript": 0.76,
+          "RigAnimate": 0.155,
+          "RigUpdate": 0.188,
+          "Sim": 17.214,
+          "Step": 17.451,
+          "UpdateRSI": 4.72,
+          "VulkanDraw": 0.16,
+          "VulkanDrawElements": 0.661,
+          "collisionobjectc": 0.299,
+          "guic": 2.6980000000000004,
+          "modelc": 0.729,
+          "particlefxc": 0.17300000000000001,
+          "scriptc": 7.335000000000001,
+          "soundc": 0.018000000000000002
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.812,
+          "update@@game/app/controller.script": 0.099,
+          "update@@game/core/kart/body.script": 0.022,
+          "update@@game/main/bootstrap.script": 1.325,
+          "update@@game/render/racing.render_script": 0.73,
+          "update@@game/ui/hud.gui_script": 1.98
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 258.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 23939.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4131240.0,
+          "rmtp_ParticleFx": 13.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.4,
+          "FontRenderBatch": 0.627,
+          "Frame": 11.085,
+          "ModelRenderBatch": 0.421,
+          "Render": 0.982,
+          "RenderScript": 0.398,
+          "RigAnimate": 0.12,
+          "RigUpdate": 0.167,
+          "Sim": 10.89,
+          "Step": 11.192,
+          "UpdateRSI": 3.856,
+          "VulkanDraw": 0.156,
+          "VulkanDrawElements": 0.509,
+          "collisionobjectc": 0.28500000000000003,
+          "guic": 1.0699999999999998,
+          "modelc": 0.956,
+          "particlefxc": 0.163,
+          "scriptc": 3.3449999999999998,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 2.571,
+          "update@@game/app/controller.script": 0.054,
+          "update@@game/main/bootstrap.script": 0.642,
+          "update@@game/render/racing.render_script": 0.375,
+          "update@@game/ui/hud.gui_script": 0.532
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 152.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18096.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2921799.0,
+          "rmtp_ParticleFx": 13.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.861,
+          "FontRenderBatch": 0.502,
+          "Frame": 14.464,
+          "ModelRenderBatch": 0.204,
+          "Render": 1.4069999999999998,
+          "RenderScript": 0.5670000000000001,
+          "RigAnimate": 0.095,
+          "RigUpdate": 0.122,
+          "Sim": 14.304,
+          "Step": 14.622,
+          "UpdateRSI": 3.482,
+          "VulkanDraw": 0.132,
+          "VulkanDrawElements": 0.446,
+          "collisionobjectc": 0.292,
+          "guic": 1.137,
+          "modelc": 0.529,
+          "particlefxc": 0.192,
+          "scriptc": 6.4030000000000005,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.108,
+          "update@@game/app/controller.script": 0.051,
+          "update@@game/core/kart/body.script": 0.024,
+          "update@@game/main/bootstrap.script": 1.13,
+          "update@@game/render/racing.render_script": 0.536,
+          "update@@game/ui/hud.gui_script": 0.497
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15861.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 10.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.794,
+          "FontRenderBatch": 0.359,
+          "Frame": 13.195,
+          "ModelRenderBatch": 0.167,
+          "Render": 1.093,
+          "RenderScript": 0.547,
+          "RigAnimate": 0.109,
+          "RigUpdate": 0.138,
+          "Sim": 12.969,
+          "Step": 13.312,
+          "UpdateRSI": 3.384,
+          "VulkanDraw": 0.202,
+          "VulkanDrawElements": 0.495,
+          "collisionobjectc": 0.329,
+          "guic": 0.89,
+          "modelc": 0.652,
+          "particlefxc": 0.222,
+          "scriptc": 5.23,
+          "soundc": 0.847
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.098,
+          "update@@game/app/controller.script": 0.112,
+          "update@@game/main/bootstrap.script": 0.936,
+          "update@@game/render/racing.render_script": 0.522,
+          "update@@game/ui/hud.gui_script": 0.326
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.69,
+      "top": [
+        "830 llama-server",
+        "17.0 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fx",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 273.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 25871.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4942827.0,
+          "rmtp_ParticleFx": 14.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.813,
+          "FontRenderBatch": 0.259,
+          "Frame": 17.495,
+          "ModelRenderBatch": 0.41,
+          "Render": 1.1559999999999995,
+          "RenderScript": 0.537,
+          "RigAnimate": 0.084,
+          "RigUpdate": 0.111,
+          "Sim": 17.331,
+          "Step": 17.554,
+          "UpdateRSI": 3.416,
+          "VulkanDraw": 0.123,
+          "VulkanDrawElements": 0.528,
+          "collisionobjectc": 0.307,
+          "guic": 0.848,
+          "modelc": 0.5630000000000001,
+          "particlefxc": 0.17600000000000002,
+          "scriptc": 10.724,
+          "soundc": 0.351
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 9.165,
+          "update@@game/app/controller.script": 0.139,
+          "update@@game/main/bootstrap.script": 1.338,
+          "update@@game/render/racing.render_script": 0.503,
+          "update@@game/ui/hud.gui_script": 0.266
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20837.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 12.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.899,
+          "FontRenderBatch": 0.358,
+          "Frame": 18.894,
+          "ModelRenderBatch": 0.213,
+          "Render": 1.265,
+          "RenderScript": 0.845,
+          "RigAnimate": 0.114,
+          "RigUpdate": 0.149,
+          "Sim": 18.633,
+          "Step": 19.033,
+          "UpdateRSI": 4.826,
+          "VulkanDraw": 0.143,
+          "VulkanDrawElements": 0.707,
+          "collisionobjectc": 0.38,
+          "guic": 1.15,
+          "modelc": 0.656,
+          "particlefxc": 0.213,
+          "scriptc": 9.295,
+          "soundc": 0.148
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.811,
+          "update@@game/app/controller.script": 0.083,
+          "update@@game/core/kart/body.script": 0.069,
+          "update@@game/main/bootstrap.script": 3.232,
+          "update@@game/render/racing.render_script": 0.757,
+          "update@@game/ui/hud.gui_script": 0.536
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 286.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24575.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465505.0,
+          "rmtp_ParticleFx": 10.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.891,
+          "FontRenderBatch": 0.539,
+          "Frame": 17.192,
+          "ModelRenderBatch": 0.488,
+          "Render": 1.2439999999999998,
+          "RenderScript": 0.5820000000000001,
+          "RigAnimate": 0.13,
+          "RigUpdate": 0.161,
+          "Sim": 16.912,
+          "Step": 17.336,
+          "UpdateRSI": 4.515,
+          "VulkanDraw": 0.204,
+          "VulkanDrawElements": 0.666,
+          "collisionobjectc": 0.43,
+          "guic": 1.552,
+          "modelc": 0.716,
+          "particlefxc": 0.158,
+          "scriptc": 8.125,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.324,
+          "update@@game/app/controller.script": 0.182,
+          "update@@game/core/kart/body.script": 0.028,
+          "update@@game/main/bootstrap.script": 2.496,
+          "update@@game/render/racing.render_script": 0.532,
+          "update@@game/ui/hud.gui_script": 0.91
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 237.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24972.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3226749.0,
+          "rmtp_ParticleFx": 8.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.692,
+          "FontRenderBatch": 0.363,
+          "Frame": 11.457,
+          "ModelRenderBatch": 0.604,
+          "Render": 1.674,
+          "RenderScript": 0.8360000000000001,
+          "RigAnimate": 0.261,
+          "RigUpdate": 0.302,
+          "Sim": 11.279,
+          "Step": 11.542,
+          "UpdateRSI": 4.605,
+          "VulkanDraw": 0.175,
+          "VulkanDrawElements": 0.704,
+          "collisionobjectc": 0.008,
+          "guic": 1.9639999999999997,
+          "modelc": 0.837,
+          "particlefxc": 0.14800000000000002,
+          "scriptc": 2.526,
+          "soundc": 0.013999999999999999
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.177,
+          "update@@game/core/kart/body.script": 0.02,
+          "update@@game/main/bootstrap.script": 2.269,
+          "update@@game/render/racing.render_script": 0.798,
+          "update@@game/ui/hud.gui_script": 1.116
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.76,
+      "top": [
+        "830 llama-server",
+        "17.0 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_rain",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 131.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 23003.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1876665.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.357,
+          "FontRenderBatch": 0.272,
+          "Frame": 11.881,
+          "ModelRenderBatch": 0.221,
+          "Render": 1.0819999999999996,
+          "RenderScript": 0.371,
+          "RigAnimate": 0.08,
+          "RigUpdate": 0.107,
+          "Sim": 11.731,
+          "Step": 12.043,
+          "UpdateRSI": 2.783,
+          "VulkanDraw": 0.124,
+          "VulkanDrawElements": 0.376,
+          "collisionobjectc": 0.389,
+          "guic": 0.864,
+          "modelc": 0.553,
+          "particlefxc": 0.194,
+          "scriptc": 5.274,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.189,
+          "update@@game/app/controller.script": 0.079,
+          "update@@game/main/bootstrap.script": 0.912,
+          "update@@game/render/racing.render_script": 0.348,
+          "update@@game/ui/hud.gui_script": 0.314
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 22145.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.211,
+          "FontRenderBatch": 0.356,
+          "Frame": 10.991,
+          "ModelRenderBatch": 0.226,
+          "Render": 1.5399999999999996,
+          "RenderScript": 0.627,
+          "RigAnimate": 0.126,
+          "RigUpdate": 0.174,
+          "Sim": 10.646,
+          "Step": 11.143,
+          "UpdateRSI": 3.881,
+          "VulkanDraw": 0.212,
+          "VulkanDrawElements": 0.433,
+          "collisionobjectc": 0.013999999999999999,
+          "guic": 1.4949999999999999,
+          "modelc": 0.801,
+          "particlefxc": 0.68,
+          "scriptc": 2.159,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.09,
+          "update@@game/main/bootstrap.script": 1.955,
+          "update@@game/render/racing.render_script": 0.596,
+          "update@@game/ui/hud.gui_script": 0.684
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 278.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 21463.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465025.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.765,
+          "FontRenderBatch": 0.54,
+          "Frame": 16.178,
+          "ModelRenderBatch": 0.487,
+          "Render": 1.3729999999999998,
+          "RenderScript": 0.631,
+          "RigAnimate": 0.111,
+          "RigUpdate": 0.14,
+          "Sim": 15.972,
+          "Step": 16.277,
+          "UpdateRSI": 4.465,
+          "VulkanDraw": 0.155,
+          "VulkanDrawElements": 0.657,
+          "collisionobjectc": 0.338,
+          "guic": 1.4979999999999998,
+          "modelc": 0.719,
+          "particlefxc": 0.387,
+          "scriptc": 6.97,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.181,
+          "update@@game/app/controller.script": 0.321,
+          "update@@game/main/bootstrap.script": 1.379,
+          "update@@game/render/racing.render_script": 0.589,
+          "update@@game/ui/hud.gui_script": 0.815
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 237.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18968.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3226749.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.806,
+          "FontRenderBatch": 0.42,
+          "Frame": 11.064,
+          "ModelRenderBatch": 0.306,
+          "Render": 0.984,
+          "RenderScript": 0.509,
+          "RigAnimate": 0.099,
+          "RigUpdate": 0.135,
+          "Sim": 10.877,
+          "Step": 11.164,
+          "UpdateRSI": 3.369,
+          "VulkanDraw": 0.159,
+          "VulkanDrawElements": 0.433,
+          "collisionobjectc": 0.011000000000000001,
+          "guic": 2.178,
+          "modelc": 0.99,
+          "particlefxc": 0.562,
+          "scriptc": 2.085,
+          "soundc": 0.635
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.076,
+          "update@@game/main/bootstrap.script": 1.947,
+          "update@@game/render/racing.render_script": 0.485,
+          "update@@game/ui/hud.gui_script": 1.652
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 15.74,
+      "top": [
+        "831 llama-server",
+        "17.0 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "weather",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 135.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18238.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1903551.0,
+          "rmtp_ParticleFx": 11.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 9.9,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.792,
+          "FontRenderBatch": 0.418,
+          "Frame": 24.423,
+          "ModelRenderBatch": 0.154,
+          "Render": 1.0919999999999996,
+          "RenderScript": 0.669,
+          "RigAnimate": 0.169,
+          "RigUpdate": 0.236,
+          "Sim": 24.246,
+          "Step": 24.52,
+          "UpdateRSI": 3.51,
+          "VulkanDraw": 0.184,
+          "VulkanDrawElements": 0.307,
+          "collisionobjectc": 0.642,
+          "guic": 1.4460000000000002,
+          "modelc": 1.1619999999999997,
+          "particlefxc": 0.14200000000000002,
+          "scriptc": 15.533,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 13.705,
+          "update@@game/app/controller.script": 0.161,
+          "update@@game/main/bootstrap.script": 1.557,
+          "update@@game/render/racing.render_script": 0.644,
+          "update@@game/ui/hud.gui_script": 0.876
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 257.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16603.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4248903.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.4,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.59,
+          "FontRenderBatch": 0.258,
+          "Frame": 14.127,
+          "ModelRenderBatch": 0.382,
+          "Render": 1.561,
+          "RenderScript": 0.493,
+          "RigAnimate": 0.11,
+          "RigUpdate": 0.14200000000000002,
+          "Sim": 13.873,
+          "Step": 14.236,
+          "UpdateRSI": 3.131,
+          "VulkanDraw": 0.128,
+          "VulkanDrawElements": 0.435,
+          "collisionobjectc": 0.327,
+          "guic": 1.1479999999999997,
+          "modelc": 0.793,
+          "particlefxc": 0.222,
+          "scriptc": 5.936999999999999,
+          "soundc": 0.6900000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.929,
+          "update@@game/app/controller.script": 0.132,
+          "update@@game/main/bootstrap.script": 1.791,
+          "update@@game/render/racing.render_script": 0.468,
+          "update@@game/ui/hud.gui_script": 0.375
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 262.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15386.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5147871.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 12.9,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.53,
+          "FontRenderBatch": 0.492,
+          "Frame": 13.512,
+          "ModelRenderBatch": 0.347,
+          "Render": 0.941,
+          "RenderScript": 0.601,
+          "RigAnimate": 0.088,
+          "RigUpdate": 0.115,
+          "Sim": 13.34,
+          "Step": 13.586,
+          "UpdateRSI": 4.205,
+          "VulkanDraw": 0.203,
+          "VulkanDrawElements": 0.538,
+          "collisionobjectc": 0.495,
+          "guic": 1.394,
+          "modelc": 0.508,
+          "particlefxc": 0.225,
+          "scriptc": 5.214,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.655,
+          "update@@game/app/controller.script": 0.117,
+          "update@@game/core/kart/body.script": 0.042,
+          "update@@game/main/bootstrap.script": 1.329,
+          "update@@game/render/racing.render_script": 0.577,
+          "update@@game/ui/hud.gui_script": 0.899
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 266.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 29719.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5381319.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.367,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 4.14,
+          "FontRenderBatch": 0.423,
+          "Frame": 16.129,
+          "ModelRenderBatch": 0.402,
+          "Render": 1.0419999999999996,
+          "RenderScript": 0.7120000000000001,
+          "RigAnimate": 0.09,
+          "RigUpdate": 0.116,
+          "Sim": 15.933,
+          "Step": 16.21,
+          "UpdateRSI": 4.943,
+          "VulkanDraw": 0.186,
+          "VulkanDrawElements": 0.684,
+          "collisionobjectc": 0.294,
+          "guic": 1.2979999999999998,
+          "modelc": 0.527,
+          "particlefxc": 0.21000000000000002,
+          "scriptc": 7.287,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.678,
+          "update@@game/app/controller.script": 0.069,
+          "update@@game/main/bootstrap.script": 1.45,
+          "update@@game/render/racing.render_script": 0.675,
+          "update@@game/ui/hud.gui_script": 0.766
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 15.36,
+      "top": [
+        "831 llama-server",
+        "17.0 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 2,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "base",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 272.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 22151.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4909479.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.143,
+          "FontRenderBatch": 0.25,
+          "Frame": 13.56,
+          "ModelRenderBatch": 0.516,
+          "Render": 2.002,
+          "RenderScript": 0.551,
+          "RigAnimate": 0.082,
+          "RigUpdate": 0.11,
+          "Sim": 13.405,
+          "Step": 13.621,
+          "UpdateRSI": 3.766,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.541,
+          "collisionobjectc": 0.28700000000000003,
+          "guic": 1.7539999999999998,
+          "modelc": 0.533,
+          "particlefxc": 0.202,
+          "scriptc": 5.803,
+          "soundc": 0.007
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.527,
+          "update@@game/app/controller.script": 0.057,
+          "update@@game/main/bootstrap.script": 1.142,
+          "update@@game/render/racing.render_script": 0.521,
+          "update@@game/ui/hud.gui_script": 0.749
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 257.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 21459.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4122534.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.165,
+          "FontRenderBatch": 0.359,
+          "Frame": 10.409,
+          "ModelRenderBatch": 0.543,
+          "Render": 0.988,
+          "RenderScript": 0.444,
+          "RigAnimate": 0.084,
+          "RigUpdate": 0.112,
+          "Sim": 10.237,
+          "Step": 10.51,
+          "UpdateRSI": 3.67,
+          "VulkanDraw": 0.148,
+          "VulkanDrawElements": 0.563,
+          "collisionobjectc": 0.006,
+          "guic": 1.3719999999999999,
+          "modelc": 0.535,
+          "particlefxc": 0.29000000000000004,
+          "scriptc": 3.152,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.105,
+          "update@@game/core/kart/body.script": 0.022,
+          "update@@game/main/bootstrap.script": 2.968,
+          "update@@game/render/racing.render_script": 0.421,
+          "update@@game/ui/hud.gui_script": 0.873
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 154.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19086.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2923773.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.369,
+          "FontRenderBatch": 0.266,
+          "Frame": 15.426,
+          "ModelRenderBatch": 0.306,
+          "Render": 1.0099999999999998,
+          "RenderScript": 0.41600000000000004,
+          "RigAnimate": 0.101,
+          "RigUpdate": 0.131,
+          "Sim": 15.293,
+          "Step": 15.507,
+          "UpdateRSI": 2.814,
+          "VulkanDraw": 0.13,
+          "VulkanDrawElements": 0.364,
+          "collisionobjectc": 0.352,
+          "guic": 0.985,
+          "modelc": 0.558,
+          "particlefxc": 0.227,
+          "scriptc": 9.113999999999999,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 6.641,
+          "update@@game/app/controller.script": 0.118,
+          "update@@game/main/bootstrap.script": 2.184,
+          "update@@game/render/racing.render_script": 0.394,
+          "update@@game/ui/hud.gui_script": 0.452,
+          "update@@game/ui/shell.gui_script": 0.022
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 240.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16581.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3232053.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.371,
+          "FontRenderBatch": 0.354,
+          "Frame": 13.792,
+          "ModelRenderBatch": 0.545,
+          "Render": 1.0169999999999997,
+          "RenderScript": 0.634,
+          "RigAnimate": 0.09,
+          "RigUpdate": 0.11800000000000001,
+          "Sim": 13.63,
+          "Step": 13.872,
+          "UpdateRSI": 4.088,
+          "VulkanDraw": 0.127,
+          "VulkanDrawElements": 0.578,
+          "collisionobjectc": 0.6880000000000001,
+          "guic": 0.9810000000000001,
+          "modelc": 0.5650000000000001,
+          "particlefxc": 0.20500000000000002,
+          "scriptc": 6.055,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.913,
+          "update@@game/app/controller.script": 0.071,
+          "update@@game/main/bootstrap.script": 1.977,
+          "update@@game/render/racing.render_script": 0.607,
+          "update@@game/ui/hud.gui_script": 0.463
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 15.16,
+      "top": [
+        "832 llama-server",
+        "17.0 pi",
+        "12.4 Isolated Web Co"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_crowd",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 270.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16646.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4875531.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.843,
+          "FontRenderBatch": 0.253,
+          "Frame": 9.638,
+          "ModelRenderBatch": 0.411,
+          "Render": 2.5179999999999993,
+          "RenderScript": 0.526,
+          "RigAnimate": 0.106,
+          "RigUpdate": 0.138,
+          "Sim": 9.473,
+          "Step": 9.701,
+          "UpdateRSI": 3.414,
+          "VulkanDraw": 0.137,
+          "VulkanDrawElements": 0.515,
+          "collisionobjectc": 0.006,
+          "guic": 1.66,
+          "modelc": 0.5700000000000001,
+          "particlefxc": 0.255,
+          "scriptc": 2.437,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.106,
+          "update@@game/main/bootstrap.script": 2.257,
+          "update@@game/render/racing.render_script": 0.483,
+          "update@@game/ui/hud.gui_script": 0.456
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15304.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.517,
+          "FontRenderBatch": 0.314,
+          "Frame": 11.95,
+          "ModelRenderBatch": 0.152,
+          "Render": 0.96,
+          "RenderScript": 0.35800000000000004,
+          "RigAnimate": 0.079,
+          "RigUpdate": 0.106,
+          "Sim": 11.659,
+          "Step": 12.016,
+          "UpdateRSI": 2.928,
+          "VulkanDraw": 0.135,
+          "VulkanDrawElements": 0.345,
+          "collisionobjectc": 0.629,
+          "guic": 0.856,
+          "modelc": 0.515,
+          "particlefxc": 0.21500000000000002,
+          "scriptc": 5.386,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.392,
+          "update@@game/app/controller.script": 0.051,
+          "update@@game/main/bootstrap.script": 0.86,
+          "update@@game/render/racing.render_script": 0.335,
+          "update@@game/ui/hud.gui_script": 0.365
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 154.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 22902.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2923773.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.266,
+          "FontRenderBatch": 0.275,
+          "Frame": 18.838,
+          "ModelRenderBatch": 0.191,
+          "Render": 0.973,
+          "RenderScript": 0.448,
+          "RigAnimate": 0.105,
+          "RigUpdate": 0.13,
+          "Sim": 18.699,
+          "Step": 18.91,
+          "UpdateRSI": 2.746,
+          "VulkanDraw": 0.124,
+          "VulkanDrawElements": 0.381,
+          "collisionobjectc": 0.47200000000000003,
+          "guic": 0.892,
+          "modelc": 0.5690000000000001,
+          "particlefxc": 0.21400000000000002,
+          "scriptc": 12.251999999999999,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 8.406,
+          "update@@game/app/controller.script": 0.08,
+          "update@@game/core/kart/body.script": 0.034,
+          "update@@game/main/bootstrap.script": 3.639,
+          "update@@game/render/racing.render_script": 0.425,
+          "update@@game/ui/hud.gui_script": 0.391
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 123.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 27356.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 961704.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.539,
+          "FontRenderBatch": 0.447,
+          "Frame": 13.343,
+          "ModelRenderBatch": 0.149,
+          "Render": 1.2049999999999998,
+          "RenderScript": 0.45,
+          "RigAnimate": 0.16,
+          "RigUpdate": 0.229,
+          "Sim": 13.182,
+          "Step": 13.451,
+          "UpdateRSI": 3.032,
+          "VulkanDraw": 0.153,
+          "VulkanDrawElements": 0.328,
+          "collisionobjectc": 0.34500000000000003,
+          "guic": 1.1010000000000002,
+          "modelc": 1.0479999999999998,
+          "particlefxc": 0.264,
+          "scriptc": 6.091,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.672,
+          "update@@game/app/controller.script": 0.099,
+          "update@@game/core/kart/body.script": 0.025,
+          "update@@game/main/bootstrap.script": 2.222,
+          "update@@game/render/racing.render_script": 0.421,
+          "update@@game/ui/hud.gui_script": 0.475
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.32,
+      "top": [
+        "832 llama-server",
+        "17.0 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_deco",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 272.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 22391.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4909479.0,
+          "rmtp_ParticleFx": 16.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.63,
+          "FontRenderBatch": 0.254,
+          "Frame": 12.042,
+          "ModelRenderBatch": 0.379,
+          "Render": 2.1009999999999995,
+          "RenderScript": 0.557,
+          "RigAnimate": 0.088,
+          "RigUpdate": 0.116,
+          "Sim": 11.891,
+          "Step": 12.114,
+          "UpdateRSI": 3.243,
+          "VulkanDraw": 0.123,
+          "VulkanDrawElements": 0.474,
+          "collisionobjectc": 0.366,
+          "guic": 1.775,
+          "modelc": 0.788,
+          "particlefxc": 0.383,
+          "scriptc": 4.259,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.179,
+          "update@@game/app/controller.script": 0.114,
+          "update@@game/main/bootstrap.script": 0.876,
+          "update@@game/render/racing.render_script": 0.524,
+          "update@@game/ui/hud.gui_script": 0.708
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 257.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 21759.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4122534.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.483,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.395,
+          "FontRenderBatch": 0.252,
+          "Frame": 10.503,
+          "ModelRenderBatch": 0.589,
+          "Render": 1.2119999999999995,
+          "RenderScript": 0.5880000000000001,
+          "RigAnimate": 0.175,
+          "RigUpdate": 0.23,
+          "Sim": 10.313,
+          "Step": 10.626,
+          "UpdateRSI": 4.087,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.653,
+          "collisionobjectc": 0.009000000000000001,
+          "guic": 2.046,
+          "modelc": 0.837,
+          "particlefxc": 0.305,
+          "scriptc": 1.8599999999999999,
+          "soundc": 0.017
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.108,
+          "update@@game/main/bootstrap.script": 1.675,
+          "update@@game/render/racing.render_script": 0.555,
+          "update@@game/ui/hud.gui_script": 1.406
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 277.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 19407.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5464179.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 12.983,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.957,
+          "FontRenderBatch": 0.392,
+          "Frame": 10.702,
+          "ModelRenderBatch": 0.542,
+          "Render": 1.2949999999999997,
+          "RenderScript": 0.5750000000000001,
+          "RigAnimate": 0.118,
+          "RigUpdate": 0.147,
+          "Sim": 10.523,
+          "Step": 10.789,
+          "UpdateRSI": 4.615,
+          "VulkanDraw": 0.163,
+          "VulkanDrawElements": 0.749,
+          "collisionobjectc": 0.007,
+          "guic": 1.311,
+          "modelc": 0.528,
+          "particlefxc": 0.339,
+          "scriptc": 2.454,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.111,
+          "update@@game/main/bootstrap.script": 2.267,
+          "update@@game/render/racing.render_script": 0.539,
+          "update@@game/ui/hud.gui_script": 0.648
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18540.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.148,
+          "FontRenderBatch": 0.298,
+          "Frame": 12.611,
+          "ModelRenderBatch": 0.137,
+          "Render": 1.303,
+          "RenderScript": 0.625,
+          "RigAnimate": 0.119,
+          "RigUpdate": 0.148,
+          "Sim": 12.468,
+          "Step": 12.694,
+          "UpdateRSI": 2.789,
+          "VulkanDraw": 0.159,
+          "VulkanDrawElements": 0.281,
+          "collisionobjectc": 0.479,
+          "guic": 1.5949999999999998,
+          "modelc": 0.588,
+          "particlefxc": 0.217,
+          "scriptc": 5.077,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.797,
+          "update@@game/app/controller.script": 0.117,
+          "update@@game/main/bootstrap.script": 1.065,
+          "update@@game/render/racing.render_script": 0.587,
+          "update@@game/ui/hud.gui_script": 0.949
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.54,
+      "top": [
+        "833 llama-server",
+        "17.0 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fire",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 273.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16367.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4957803.0,
+          "rmtp_ParticleFx": 15.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.511,
+          "FontRenderBatch": 0.25,
+          "Frame": 12.702,
+          "ModelRenderBatch": 0.376,
+          "Render": 1.5639999999999998,
+          "RenderScript": 0.893,
+          "RigAnimate": 0.087,
+          "RigUpdate": 0.121,
+          "Sim": 12.559,
+          "Step": 12.763,
+          "UpdateRSI": 3.396,
+          "VulkanDraw": 0.122,
+          "VulkanDrawElements": 0.497,
+          "collisionobjectc": 0.336,
+          "guic": 1.0979999999999999,
+          "modelc": 0.581,
+          "particlefxc": 0.20400000000000001,
+          "scriptc": 5.742,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.079,
+          "update@@game/app/controller.script": 0.077,
+          "update@@game/core/kart/body.script": 0.034,
+          "update@@game/main/bootstrap.script": 1.482,
+          "update@@game/render/racing.render_script": 0.802,
+          "update@@game/ui/hud.gui_script": 0.347
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 25917.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 13.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.569,
+          "FontRenderBatch": 0.358,
+          "Frame": 14.441,
+          "ModelRenderBatch": 0.198,
+          "Render": 1.7569999999999997,
+          "RenderScript": 0.544,
+          "RigAnimate": 0.115,
+          "RigUpdate": 0.159,
+          "Sim": 14.231,
+          "Step": 14.572,
+          "UpdateRSI": 3.138,
+          "VulkanDraw": 0.219,
+          "VulkanDrawElements": 0.371,
+          "collisionobjectc": 0.41500000000000004,
+          "guic": 1.347,
+          "modelc": 0.781,
+          "particlefxc": 0.20400000000000001,
+          "scriptc": 6.343999999999999,
+          "soundc": 0.016
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.38,
+          "update@@game/app/controller.script": 0.61,
+          "update@@game/main/bootstrap.script": 1.244,
+          "update@@game/render/racing.render_script": 0.503,
+          "update@@game/ui/hud.gui_script": 0.432
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 278.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 21556.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5463243.0,
+          "rmtp_ParticleFx": 13.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.747,
+          "FontRenderBatch": 0.564,
+          "Frame": 13.227,
+          "ModelRenderBatch": 0.397,
+          "Render": 1.1699999999999997,
+          "RenderScript": 0.436,
+          "RigAnimate": 0.117,
+          "RigUpdate": 0.143,
+          "Sim": 13.067,
+          "Step": 13.351,
+          "UpdateRSI": 4.254,
+          "VulkanDraw": 0.194,
+          "VulkanDrawElements": 0.687,
+          "collisionobjectc": 0.67,
+          "guic": 1.382,
+          "modelc": 0.538,
+          "particlefxc": 0.176,
+          "scriptc": 4.798,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.383,
+          "update@@game/app/controller.script": 0.056,
+          "update@@game/core/kart/body.script": 0.02,
+          "update@@game/main/bootstrap.script": 1.254,
+          "update@@game/render/racing.render_script": 0.408,
+          "update@@game/ui/hud.gui_script": 0.79
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 240.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 16781.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3232053.0,
+          "rmtp_ParticleFx": 11.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.513,
+          "FontRenderBatch": 0.326,
+          "Frame": 12.769,
+          "ModelRenderBatch": 0.351,
+          "Render": 1.1719999999999997,
+          "RenderScript": 0.405,
+          "RigAnimate": 0.088,
+          "RigUpdate": 0.115,
+          "Sim": 10.4,
+          "Step": 12.935,
+          "UpdateRSI": 2.969,
+          "VulkanDraw": 0.153,
+          "VulkanDrawElements": 0.433,
+          "collisionobjectc": 0.549,
+          "guic": 0.868,
+          "modelc": 0.509,
+          "particlefxc": 0.127,
+          "scriptc": 4.362,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 2.094,
+          "update@@game/app/controller.script": 0.058,
+          "update@@game/main/bootstrap.script": 2.088,
+          "update@@game/render/racing.render_script": 0.378,
+          "update@@game/ui/hud.gui_script": 0.271
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.2,
+      "top": [
+        "833 llama-server",
+        "17.0 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fx",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 130.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 26587.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1860561.0,
+          "rmtp_ParticleFx": 13.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.013,
+          "FontRenderBatch": 0.376,
+          "Frame": 15.15,
+          "ModelRenderBatch": 0.227,
+          "Render": 1.3559999999999997,
+          "RenderScript": 0.561,
+          "RigAnimate": 0.102,
+          "RigUpdate": 0.134,
+          "Sim": 14.965,
+          "Step": 15.247,
+          "UpdateRSI": 3.63,
+          "VulkanDraw": 0.161,
+          "VulkanDrawElements": 0.496,
+          "collisionobjectc": 0.359,
+          "guic": 1.6849999999999998,
+          "modelc": 0.774,
+          "particlefxc": 0.21600000000000003,
+          "scriptc": 7.181,
+          "soundc": 0.007
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.424,
+          "update@@game/app/controller.script": 0.073,
+          "update@@game/main/bootstrap.script": 1.595,
+          "update@@game/render/racing.render_script": 0.536,
+          "update@@game/ui/hud.gui_script": 0.989
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 257.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 25301.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4122534.0,
+          "rmtp_ParticleFx": 12.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.854,
+          "FontRenderBatch": 0.253,
+          "Frame": 8.253,
+          "ModelRenderBatch": 0.677,
+          "Render": 0.8049999999999999,
+          "RenderScript": 0.402,
+          "RigAnimate": 0.08,
+          "RigUpdate": 0.109,
+          "Sim": 8.079,
+          "Step": 8.321,
+          "UpdateRSI": 3.308,
+          "VulkanDraw": 0.131,
+          "VulkanDrawElements": 0.504,
+          "collisionobjectc": 0.008,
+          "guic": 1.0530000000000002,
+          "modelc": 0.458,
+          "particlefxc": 0.14600000000000002,
+          "scriptc": 2.066,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.05,
+          "update@@game/main/bootstrap.script": 1.956,
+          "update@@game/render/racing.render_script": 0.38,
+          "update@@game/ui/hud.gui_script": 0.639
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 286.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24758.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465505.0,
+          "rmtp_ParticleFx": 10.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.709,
+          "FontRenderBatch": 0.365,
+          "Frame": 17.55,
+          "ModelRenderBatch": 0.623,
+          "Render": 1.1189999999999998,
+          "RenderScript": 0.5790000000000001,
+          "RigAnimate": 0.242,
+          "RigUpdate": 0.321,
+          "Sim": 17.348,
+          "Step": 17.671,
+          "UpdateRSI": 4.344,
+          "VulkanDraw": 0.165,
+          "VulkanDrawElements": 0.714,
+          "collisionobjectc": 0.356,
+          "guic": 2.21,
+          "modelc": 1.0889999999999997,
+          "particlefxc": 0.155,
+          "scriptc": 7.6370000000000005,
+          "soundc": 0.014
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.555,
+          "update@@game/app/controller.script": 0.065,
+          "update@@game/main/bootstrap.script": 1.923,
+          "update@@game/render/racing.render_script": 0.522,
+          "update@@game/ui/hud.gui_script": 1.608
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 122.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24337.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 959436.0,
+          "rmtp_ParticleFx": 8.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.043,
+          "FontRenderBatch": 0.26,
+          "Frame": 9.153,
+          "ModelRenderBatch": 0.172,
+          "Render": 0.963,
+          "RenderScript": 0.675,
+          "RigAnimate": 0.117,
+          "RigUpdate": 0.148,
+          "Sim": 9.013,
+          "Step": 9.297,
+          "UpdateRSI": 2.749,
+          "VulkanDraw": 0.139,
+          "VulkanDrawElements": 0.359,
+          "collisionobjectc": 0.006,
+          "guic": 1.097,
+          "modelc": 0.572,
+          "particlefxc": 0.11000000000000001,
+          "scriptc": 3.1670000000000003,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "update@@game/app/controller.script": 0.055,
+          "update@@game/main/bootstrap.script": 3.01,
+          "update@@game/render/racing.render_script": 0.645,
+          "update@@game/ui/hud.gui_script": 0.576
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 13.71,
+      "top": [
+        "834 llama-server",
+        "200 ps",
+        "17.0 pi"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_rain",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 129.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 14022.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1827213.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.103,
+          "FontRenderBatch": 0.259,
+          "Frame": 13.298,
+          "ModelRenderBatch": 0.147,
+          "Render": 1.0659999999999996,
+          "RenderScript": 0.512,
+          "RigAnimate": 0.108,
+          "RigUpdate": 0.136,
+          "Sim": 13.05,
+          "Step": 13.593,
+          "UpdateRSI": 2.641,
+          "VulkanDraw": 0.141,
+          "VulkanDrawElements": 0.303,
+          "collisionobjectc": 0.365,
+          "guic": 0.981,
+          "modelc": 0.597,
+          "particlefxc": 0.199,
+          "scriptc": 6.74,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.16,
+          "update@@game/app/controller.script": 0.06,
+          "update@@game/core/kart/body.script": 0.021,
+          "update@@game/main/bootstrap.script": 1.423,
+          "update@@game/render/racing.render_script": 0.489,
+          "update@@game/ui/hud.gui_script": 0.423
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 127.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 27139.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1364550.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.355,
+          "FontRenderBatch": 0.31,
+          "Frame": 18.909,
+          "ModelRenderBatch": 0.278,
+          "Render": 1.1149999999999995,
+          "RenderScript": 0.743,
+          "RigAnimate": 0.142,
+          "RigUpdate": 0.209,
+          "Sim": 18.702,
+          "Step": 19.007,
+          "UpdateRSI": 4.121,
+          "VulkanDraw": 0.147,
+          "VulkanDrawElements": 0.484,
+          "collisionobjectc": 1.216,
+          "guic": 0.9820000000000001,
+          "modelc": 1.2129999999999999,
+          "particlefxc": 0.23800000000000002,
+          "scriptc": 9.392999999999999,
+          "soundc": 0.016
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 6.538,
+          "update@@game/app/controller.script": 0.087,
+          "update@@game/core/kart/body.script": 0.037,
+          "update@@game/main/bootstrap.script": 2.633,
+          "update@@game/render/racing.render_script": 0.687,
+          "update@@game/ui/hud.gui_script": 0.359
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 280.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 26880.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465217.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.675,
+          "FontRenderBatch": 0.353,
+          "Frame": 13.121,
+          "ModelRenderBatch": 0.638,
+          "Render": 1.1389999999999996,
+          "RenderScript": 0.498,
+          "RigAnimate": 0.114,
+          "RigUpdate": 0.14100000000000001,
+          "Sim": 12.893,
+          "Step": 13.194,
+          "UpdateRSI": 4.244,
+          "VulkanDraw": 0.194,
+          "VulkanDrawElements": 0.651,
+          "collisionobjectc": 0.423,
+          "guic": 0.902,
+          "modelc": 0.603,
+          "particlefxc": 0.242,
+          "scriptc": 4.816,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.389,
+          "update@@game/app/controller.script": 0.062,
+          "update@@game/main/bootstrap.script": 1.277,
+          "update@@game/render/racing.render_script": 0.458,
+          "update@@game/ui/hud.gui_script": 0.318
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 240.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24992.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3232053.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.007,
+          "FontRenderBatch": 0.43,
+          "Frame": 11.718,
+          "ModelRenderBatch": 0.336,
+          "Render": 1.5169999999999997,
+          "RenderScript": 0.437,
+          "RigAnimate": 0.11,
+          "RigUpdate": 0.14200000000000002,
+          "Sim": 11.516,
+          "Step": 11.836,
+          "UpdateRSI": 3.495,
+          "VulkanDraw": 0.189,
+          "VulkanDrawElements": 0.461,
+          "collisionobjectc": 0.327,
+          "guic": 1.123,
+          "modelc": 0.5730000000000001,
+          "particlefxc": 0.21900000000000003,
+          "scriptc": 4.402,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.162,
+          "update@@game/app/controller.script": 0.112,
+          "update@@game/main/bootstrap.script": 1.046,
+          "update@@game/render/racing.render_script": 0.411,
+          "update@@game/ui/hud.gui_script": 0.34
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 13.86,
+      "top": [
+        "834 llama-server",
+        "17.0 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "weather",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 134.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 30373.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1886577.0,
+          "rmtp_ParticleFx": 15.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.383,
+          "FontRenderBatch": 0.266,
+          "Frame": 14.744,
+          "ModelRenderBatch": 0.178,
+          "ParticleRenderBatch": 0.009,
+          "Render": 1.0599999999999998,
+          "RenderScript": 0.8140000000000001,
+          "RigAnimate": 0.087,
+          "RigUpdate": 0.117,
+          "Sim": 14.585,
+          "Step": 14.82,
+          "UpdateRSI": 3.217,
+          "VulkanDraw": 0.197,
+          "VulkanDrawElements": 0.25,
+          "collisionobjectc": 0.291,
+          "guic": 1.0999999999999999,
+          "modelc": 0.509,
+          "particlefxc": 0.17300000000000001,
+          "scriptc": 6.8340000000000005,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.027,
+          "update@@game/app/controller.script": 0.193,
+          "update@@game/main/bootstrap.script": 1.531,
+          "update@@game/render/racing.render_script": 0.769,
+          "update@@game/ui/hud.gui_script": 0.551
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 255.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 28845.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4109277.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.357,
+          "FontRenderBatch": 0.326,
+          "Frame": 18.742,
+          "ModelRenderBatch": 0.447,
+          "Render": 1.4109999999999996,
+          "RenderScript": 0.876,
+          "RigAnimate": 0.095,
+          "RigUpdate": 0.122,
+          "Sim": 18.452,
+          "Step": 18.847,
+          "UpdateRSI": 4.326,
+          "VulkanDraw": 0.18,
+          "VulkanDrawElements": 0.531,
+          "collisionobjectc": 0.297,
+          "guic": 1.2449999999999999,
+          "modelc": 0.715,
+          "particlefxc": 0.24,
+          "scriptc": 9.870000000000001,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 8.097,
+          "update@@game/app/controller.script": 0.116,
+          "update@@game/core/kart/body.script": 0.039,
+          "update@@game/main/bootstrap.script": 1.552,
+          "update@@game/render/racing.render_script": 0.835,
+          "update@@game/ui/hud.gui_script": 0.536
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 37.0,
+          "rmtp_DrawCalls": 136.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 26855.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2575161.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.56,
+          "FontRenderBatch": 0.484,
+          "Frame": 20.973,
+          "ModelRenderBatch": 0.141,
+          "Render": 1.0859999999999996,
+          "RenderScript": 0.615,
+          "RigAnimate": 0.092,
+          "RigUpdate": 0.128,
+          "Sim": 20.839,
+          "Step": 21.045,
+          "UpdateRSI": 3.209,
+          "VulkanDraw": 0.22,
+          "VulkanDrawElements": 0.244,
+          "collisionobjectc": 0.377,
+          "guic": 2.4130000000000003,
+          "modelc": 0.708,
+          "particlefxc": 0.228,
+          "scriptc": 12.334000000000001,
+          "soundc": 0.013
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 8.909,
+          "update@@game/app/controller.script": 0.157,
+          "update@@game/main/bootstrap.script": 3.143,
+          "update@@game/render/racing.render_script": 0.59,
+          "update@@game/ui/hud.gui_script": 1.83,
+          "update@@game/ui/shell.gui_script": 0.02
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 141.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 22659.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2598795.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.558,
+          "FontRenderBatch": 0.45,
+          "Frame": 13.811,
+          "ModelRenderBatch": 0.397,
+          "Render": 1.0869999999999997,
+          "RenderScript": 0.442,
+          "RigAnimate": 0.091,
+          "RigUpdate": 0.116,
+          "Sim": 13.638,
+          "Step": 13.928,
+          "UpdateRSI": 4.069,
+          "VulkanDraw": 0.241,
+          "VulkanDrawElements": 0.524,
+          "collisionobjectc": 0.596,
+          "guic": 0.901,
+          "modelc": 0.521,
+          "particlefxc": 0.203,
+          "scriptc": 6.042,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.77,
+          "update@@game/app/controller.script": 0.054,
+          "update@@game/main/bootstrap.script": 1.118,
+          "update@@game/render/racing.render_script": 0.421,
+          "update@@game/ui/hud.gui_script": 0.341
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 13.61,
+      "top": [
+        "835 llama-server",
+        "17.0 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 3,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "base",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 131.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 26914.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1876665.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 1.973,
+          "FontRenderBatch": 0.252,
+          "Frame": 12.997,
+          "ModelRenderBatch": 0.155,
+          "Render": 2.9,
+          "RenderScript": 0.551,
+          "RigAnimate": 0.101,
+          "RigUpdate": 0.131,
+          "Sim": 12.852,
+          "Step": 13.089,
+          "UpdateRSI": 2.536,
+          "VulkanDraw": 0.125,
+          "VulkanDrawElements": 0.294,
+          "collisionobjectc": 0.62,
+          "guic": 1.937,
+          "modelc": 0.608,
+          "particlefxc": 0.22299999999999998,
+          "scriptc": 4.929,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.444,
+          "update@@game/app/controller.script": 0.155,
+          "update@@game/main/bootstrap.script": 1.225,
+          "update@@game/render/racing.render_script": 0.511,
+          "update@@game/ui/hud.gui_script": 0.48
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24232.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.89,
+          "FontRenderBatch": 0.506,
+          "Frame": 17.455,
+          "ModelRenderBatch": 0.221,
+          "Render": 1.6749999999999998,
+          "RenderScript": 0.5840000000000001,
+          "RigAnimate": 0.334,
+          "RigUpdate": 0.381,
+          "Sim": 17.272,
+          "Step": 17.601,
+          "UpdateRSI": 3.497,
+          "VulkanDraw": 0.181,
+          "VulkanDrawElements": 0.37,
+          "collisionobjectc": 0.366,
+          "guic": 1.377,
+          "modelc": 1.101,
+          "particlefxc": 0.627,
+          "scriptc": 8.661,
+          "soundc": 0.01
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 6.156,
+          "update@@game/app/controller.script": 0.177,
+          "update@@game/main/bootstrap.script": 2.226,
+          "update@@game/render/racing.render_script": 0.54,
+          "update@@game/ui/hud.gui_script": 0.553
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 278.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 23719.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 5465025.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.875,
+          "FontRenderBatch": 0.276,
+          "Frame": 12.786,
+          "ModelRenderBatch": 0.415,
+          "Render": 1.5059999999999998,
+          "RenderScript": 0.597,
+          "RigAnimate": 0.125,
+          "RigUpdate": 0.171,
+          "Sim": 12.637,
+          "Step": 12.862,
+          "UpdateRSI": 3.527,
+          "VulkanDraw": 0.123,
+          "VulkanDrawElements": 0.524,
+          "collisionobjectc": 0.507,
+          "guic": 1.266,
+          "modelc": 0.715,
+          "particlefxc": 0.23299999999999998,
+          "scriptc": 5.007,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 2.991,
+          "update@@game/app/controller.script": 0.066,
+          "update@@game/core/kart/body.script": 0.023,
+          "update@@game/main/bootstrap.script": 1.834,
+          "update@@game/render/racing.render_script": 0.567,
+          "update@@game/ui/hud.gui_script": 0.51
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 240.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 20473.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3232053.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.831,
+          "FontRenderBatch": 0.38,
+          "Frame": 12.92,
+          "ModelRenderBatch": 0.332,
+          "Render": 1.5289999999999997,
+          "RenderScript": 0.561,
+          "RigAnimate": 0.089,
+          "RigUpdate": 0.12,
+          "Sim": 12.645,
+          "Step": 13.001,
+          "UpdateRSI": 3.451,
+          "VulkanDraw": 0.126,
+          "VulkanDrawElements": 0.41,
+          "collisionobjectc": 0.343,
+          "guic": 1.405,
+          "modelc": 0.599,
+          "particlefxc": 0.228,
+          "scriptc": 5.587000000000001,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 4.317,
+          "update@@game/app/controller.script": 0.121,
+          "update@@game/main/bootstrap.script": 1.053,
+          "update@@game/render/racing.render_script": 0.538,
+          "update@@game/ui/hud.gui_script": 0.628
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.15,
+      "top": [
+        "835 llama-server",
+        "17.0 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 4,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_crowd",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 272.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 15623.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4924983.0,
+          "rmtp_ParticleFx": 16.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.982,
+          "FontRenderBatch": 0.355,
+          "Frame": 14.408,
+          "ModelRenderBatch": 0.578,
+          "Render": 1.3319999999999996,
+          "RenderScript": 0.5900000000000001,
+          "RigAnimate": 0.118,
+          "RigUpdate": 0.17,
+          "Sim": 14.213,
+          "Step": 14.511,
+          "UpdateRSI": 4.665,
+          "VulkanDraw": 0.177,
+          "VulkanDrawElements": 0.702,
+          "collisionobjectc": 0.388,
+          "guic": 1.15,
+          "modelc": 0.807,
+          "particlefxc": 0.28700000000000003,
+          "scriptc": 5.757,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.517,
+          "update@@game/app/controller.script": 0.085,
+          "update@@game/core/kart/body.script": 0.026,
+          "update@@game/main/bootstrap.script": 2.032,
+          "update@@game/render/racing.render_script": 0.56,
+          "update@@game/ui/hud.gui_script": 0.452
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 256.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 14531.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4105560.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.036,
+          "FontRenderBatch": 0.32,
+          "Frame": 11.259,
+          "ModelRenderBatch": 0.389,
+          "Render": 0.848,
+          "RenderScript": 0.394,
+          "RigAnimate": 0.079,
+          "RigUpdate": 0.103,
+          "Sim": 11.05,
+          "Step": 11.355,
+          "UpdateRSI": 3.485,
+          "VulkanDraw": 0.207,
+          "VulkanDrawElements": 0.494,
+          "collisionobjectc": 0.526,
+          "guic": 0.776,
+          "modelc": 0.478,
+          "particlefxc": 0.20900000000000002,
+          "scriptc": 4.6290000000000004,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.487,
+          "update@@game/app/controller.script": 0.056,
+          "update@@game/main/bootstrap.script": 0.992,
+          "update@@game/render/racing.render_script": 0.374,
+          "update@@game/ui/hud.gui_script": 0.338
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 150.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 29518.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2923773.0,
+          "rmtp_ParticleFx": 19.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.628,
+          "FontRenderBatch": 0.253,
+          "Frame": 21.897,
+          "ModelRenderBatch": 0.21,
+          "Render": 1.0079999999999998,
+          "RenderScript": 1.702,
+          "RigAnimate": 0.111,
+          "RigUpdate": 0.14100000000000001,
+          "Sim": 21.682,
+          "Step": 22.036,
+          "UpdateRSI": 4.423,
+          "VulkanDraw": 0.144,
+          "VulkanDrawElements": 0.446,
+          "collisionobjectc": 0.487,
+          "guic": 0.917,
+          "modelc": 0.606,
+          "particlefxc": 0.225,
+          "scriptc": 13.74,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.758,
+          "update@@game/app/controller.script": 0.08,
+          "update@@game/core/kart/body.script": 0.023,
+          "update@@game/main/bootstrap.script": 9.78,
+          "update@@game/render/racing.render_script": 1.657,
+          "update@@game/ui/hud.gui_script": 0.399
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 34.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 25781.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.98,
+          "FontRenderBatch": 0.315,
+          "Frame": 12.452,
+          "ModelRenderBatch": 0.398,
+          "Render": 0.912,
+          "RenderScript": 0.496,
+          "RigAnimate": 0.091,
+          "RigUpdate": 0.117,
+          "Sim": 12.245,
+          "Step": 12.572,
+          "UpdateRSI": 3.517,
+          "VulkanDraw": 0.154,
+          "VulkanDrawElements": 0.358,
+          "collisionobjectc": 0.29,
+          "guic": 0.9580000000000001,
+          "modelc": 0.553,
+          "particlefxc": 0.301,
+          "scriptc": 4.891,
+          "soundc": 0.355
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.718,
+          "update@@game/app/controller.script": 0.066,
+          "update@@game/main/bootstrap.script": 0.995,
+          "update@@game/render/racing.render_script": 0.47,
+          "update@@game/ui/hud.gui_script": 0.479
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.14,
+      "top": [
+        "836 llama-server",
+        "17.1 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 4,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_deco",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 272.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 14748.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4909479.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.059,
+          "FontRenderBatch": 0.3,
+          "Frame": 11.793,
+          "ModelRenderBatch": 0.416,
+          "Render": 1.0249999999999997,
+          "RenderScript": 0.47300000000000003,
+          "RigAnimate": 0.097,
+          "RigUpdate": 0.126,
+          "Sim": 11.646,
+          "Step": 11.866,
+          "UpdateRSI": 3.589,
+          "VulkanDraw": 0.152,
+          "VulkanDrawElements": 0.61,
+          "collisionobjectc": 0.299,
+          "guic": 0.99,
+          "modelc": 0.576,
+          "particlefxc": 0.198,
+          "scriptc": 5.074,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.222,
+          "update@@game/app/controller.script": 0.057,
+          "update@@game/main/bootstrap.script": 1.707,
+          "update@@game/render/racing.render_script": 0.448,
+          "update@@game/ui/hud.gui_script": 0.465
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 126.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 12878.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1355844.0,
+          "rmtp_ParticleFx": 20.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.499,
+          "FontRenderBatch": 0.302,
+          "Frame": 17.84,
+          "ModelRenderBatch": 0.161,
+          "Render": 0.9309999999999999,
+          "RenderScript": 0.36200000000000004,
+          "RigAnimate": 0.085,
+          "RigUpdate": 0.113,
+          "Sim": 17.627,
+          "Step": 17.921,
+          "UpdateRSI": 2.899,
+          "VulkanDraw": 0.176,
+          "VulkanDrawElements": 0.299,
+          "collisionobjectc": 0.426,
+          "guic": 1.695,
+          "modelc": 0.541,
+          "particlefxc": 0.231,
+          "scriptc": 10.256,
+          "soundc": 0.266
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.798,
+          "update@@game/app/controller.script": 0.068,
+          "update@@game/core/kart/body.script": 0.027,
+          "update@@game/main/bootstrap.script": 4.289,
+          "update@@game/render/racing.render_script": 0.339,
+          "update@@game/ui/hud.gui_script": 1.216
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 33.0,
+          "rmtp_DrawCalls": 154.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18639.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2923773.0,
+          "rmtp_ParticleFx": 18.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.584,
+          "FontRenderBatch": 0.888,
+          "Frame": 16.016,
+          "ModelRenderBatch": 0.189,
+          "Render": 0.9339999999999999,
+          "RenderScript": 0.45999999999999996,
+          "RigAnimate": 0.118,
+          "RigUpdate": 0.151,
+          "Sim": 15.797,
+          "Step": 16.162,
+          "UpdateRSI": 4.067,
+          "VulkanDraw": 0.169,
+          "VulkanDrawElements": 0.34,
+          "collisionobjectc": 0.651,
+          "guic": 1.227,
+          "modelc": 0.6910000000000001,
+          "particlefxc": 0.21000000000000002,
+          "scriptc": 7.609,
+          "soundc": 0.016
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.249,
+          "update@@game/app/controller.script": 0.063,
+          "update@@game/core/kart/body.script": 0.04,
+          "update@@game/main/bootstrap.script": 2.161,
+          "update@@game/render/racing.render_script": 0.427,
+          "update@@game/ui/hud.gui_script": 0.689
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 32.0,
+          "rmtp_DrawCalls": 125.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 27816.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 964740.0,
+          "rmtp_ParticleFx": 17.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.977,
+          "FontRenderBatch": 0.326,
+          "Frame": 22.282,
+          "ModelRenderBatch": 0.168,
+          "Render": 1.7169999999999996,
+          "RenderScript": 0.827,
+          "RigAnimate": 0.168,
+          "RigUpdate": 0.223,
+          "Sim": 22.105,
+          "Step": 22.381,
+          "UpdateRSI": 3.76,
+          "VulkanDraw": 0.157,
+          "VulkanDrawElements": 0.332,
+          "collisionobjectc": 0.34800000000000003,
+          "guic": 1.651,
+          "modelc": 0.912,
+          "particlefxc": 0.274,
+          "scriptc": 13.596,
+          "soundc": 0.012
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 11.607,
+          "update@@game/app/controller.script": 0.144,
+          "update@@game/main/bootstrap.script": 1.728,
+          "update@@game/render/racing.render_script": 0.703,
+          "update@@game/ui/hud.gui_script": 0.778
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.33,
+      "top": [
+        "836 llama-server",
+        "17.1 pi",
+        "12.3 Isolated Web Co"
+      ]
+    },
+    "rep": 4,
+    "track": "iron_chorus"
+  },
+  {
+    "arm": "no_fire",
+    "frames": [
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 131.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 18258.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 1876665.0,
+          "rmtp_ParticleFx": 16.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 1,
+        "phase": "racing",
+        "race_time": 10.017,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.79,
+          "FontRenderBatch": 0.304,
+          "Frame": 15.601,
+          "ModelRenderBatch": 0.258,
+          "Render": 1.3019999999999996,
+          "RenderScript": 0.773,
+          "RigAnimate": 0.102,
+          "RigUpdate": 0.131,
+          "Sim": 15.404,
+          "Step": 15.679,
+          "UpdateRSI": 4.618,
+          "VulkanDraw": 0.148,
+          "VulkanDrawElements": 0.483,
+          "collisionobjectc": 0.618,
+          "guic": 1.032,
+          "modelc": 0.542,
+          "particlefxc": 0.20299999999999999,
+          "scriptc": 6.978,
+          "soundc": 0.011
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 5.949,
+          "update@@game/app/controller.script": 0.06,
+          "update@@game/main/bootstrap.script": 0.869,
+          "update@@game/render/racing.render_script": 0.744,
+          "update@@game/ui/hud.gui_script": 0.389
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 258.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 14124.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 4131240.0,
+          "rmtp_ParticleFx": 14.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 2,
+        "phase": "racing",
+        "race_time": 11.5,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 3.381,
+          "FontRenderBatch": 0.257,
+          "Frame": 11.994,
+          "ModelRenderBatch": 0.654,
+          "Render": 1.1109999999999998,
+          "RenderScript": 0.615,
+          "RigAnimate": 0.085,
+          "RigUpdate": 0.119,
+          "Sim": 11.83,
+          "Step": 12.073,
+          "UpdateRSI": 4.315,
+          "VulkanDraw": 0.126,
+          "VulkanDrawElements": 0.583,
+          "collisionobjectc": 0.272,
+          "guic": 1.068,
+          "modelc": 0.512,
+          "particlefxc": 0.17,
+          "scriptc": 4.464,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.334,
+          "update@@game/app/controller.script": 0.094,
+          "update@@game/main/bootstrap.script": 0.962,
+          "update@@game/render/racing.render_script": 0.577,
+          "update@@game/ui/hud.gui_script": 0.503
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 12.0,
+          "rmtp_DrawCalls": 150.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 26712.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 2921607.0,
+          "rmtp_ParticleFx": 11.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 3,
+        "phase": "racing",
+        "race_time": 13.0,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.647,
+          "FontRenderBatch": 0.372,
+          "Frame": 16.688,
+          "ModelRenderBatch": 0.208,
+          "Render": 1.0309999999999997,
+          "RenderScript": 0.544,
+          "RigAnimate": 0.118,
+          "RigUpdate": 0.157,
+          "Sim": 16.497,
+          "Step": 16.914,
+          "UpdateRSI": 3.231,
+          "VulkanDraw": 0.218,
+          "VulkanDrawElements": 0.373,
+          "collisionobjectc": 0.339,
+          "guic": 1.4649999999999999,
+          "modelc": 1.0199999999999998,
+          "particlefxc": 0.234,
+          "scriptc": 8.941,
+          "soundc": 0.009000000000000001
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 7.339,
+          "update@@game/app/controller.script": 0.153,
+          "update@@game/main/bootstrap.script": 1.359,
+          "update@@game/render/racing.render_script": 0.516,
+          "update@@game/ui/hud.gui_script": 0.93
+        }
+      },
+      {
+        "counters": {
+          "rmtp_ComponentsAnim": 9.0,
+          "rmtp_DrawCalls": 240.0,
+          "rmtp_Factory": 127.0,
+          "rmtp_GOInstances": 2025.0,
+          "rmtp_LuaMem": 24739.0,
+          "rmtp_Model": 270.0,
+          "rmtp_ModelVertexCount": 3232053.0,
+          "rmtp_ParticleFx": 10.0,
+          "rmtp_ParticleVertexCount": 0.0,
+          "rmtp_ScriptCount": 14.0
+        },
+        "n": 4,
+        "phase": "racing",
+        "race_time": 14.517,
+        "racers": 12,
+        "scopes": {
+          "DrawRenderList": 2.853,
+          "FontRenderBatch": 0.438,
+          "Frame": 12.207,
+          "ModelRenderBatch": 0.337,
+          "Render": 0.994,
+          "RenderScript": 0.508,
+          "RigAnimate": 0.113,
+          "RigUpdate": 0.144,
+          "Sim": 12.057,
+          "Step": 12.276,
+          "UpdateRSI": 3.428,
+          "VulkanDraw": 0.194,
+          "VulkanDrawElements": 0.477,
+          "collisionobjectc": 0.414,
+          "guic": 1.0819999999999999,
+          "modelc": 0.582,
+          "particlefxc": 0.131,
+          "scriptc": 5.3950000000000005,
+          "soundc": 0.008
+        },
+        "scripts": {
+          "fixed_update@@game/main/bootstrap.script": 3.56,
+          "update@@game/app/controller.script": 0.064,
+          "update@@game/main/bootstrap.script": 1.677,
+          "update@@game/render/racing.render_script": 0.483,
+          "update@@game/ui/hud.gui_script": 0.565
+        }
+      }
+    ],
+    "host": {
+      "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+      "graphics_backend": "vulkan"
+    },
+    "machine": {
+      "load1": 14.95,
+      "top": [
+        "837 llama-server",
+        "200 ps",
+        "17.1 pi"
+      ]
+    },
+    "rep": 4,
+    "track": "iron_chorus"
+  }
+]
