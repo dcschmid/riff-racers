@@ -213,7 +213,8 @@ do
     while t<burst_time(v1,2)+.5 do t=t+1/60;fx.step(state2,session_at(t,far.x,far.z),1/60) end
     check(plays==0,"a kart far away: no puff ("..plays..")")
     -- the quality tier: PERFORMANCE (smoke share .30) leaves the puffs out, LOW (.45), MEDIUM (.65), HIGH and ULTRA show every one of them (a random share of two sources would take both out at MEDIUM)
-    for _,share in ipairs({0,.30}) do
+    -- .30 = PERFORMANCE; .39 = MEDIUM (.65) under AUTO's first pressure step, which sheds distant particles by x.6 (game/render/quality_presets.lua): a decoration puff is shed first under load
+    for _,share in ipairs({0,.30,.39}) do
         local state3=fx.new({},nil,nil,extras)
         tier.smoke=share
         t=burst_time(v1,0)-1

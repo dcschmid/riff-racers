@@ -225,12 +225,16 @@ do
     while t<burst_time(l1,2)+.5 do t=t+1/60;fx.step(state3,session_at(t,q1.x,q1.z),1/60) end
     check(next(per_vent)==nil,"reduced motion: no puff")
     prefs["accessibility.reduced_motion"]=nil
-    tier.smoke=.30
-    local state4=fx.new({},nil,nil,extras)
-    t=burst_time(l1,0)-1
-    fx.step(state4,session_at(t,q1.x,q1.z),1/60)
-    while t<burst_time(l1,2)+.5 do t=t+1/60;fx.step(state4,session_at(t,q1.x,q1.z),1/60) end
-    check(next(per_vent)==nil,"the lowest tier: no puff")
+    -- .30 = PERFORMANCE; .39 = MEDIUM (.65) under AUTO's first pressure step (distant particles x.6, game/render/quality_presets.lua): a decoration puff is shed first under load (measured in a heavy-snow run
+    -- with AUTO quality: the share fell to .39 and no puff played; with a fixed MEDIUM tier it did)
+    for _,share in ipairs({.30,.39}) do
+        tier.smoke=share
+        local state4=fx.new({},nil,nil,extras)
+        t=burst_time(l1,0)-1
+        fx.step(state4,session_at(t,q1.x,q1.z),1/60)
+        while t<burst_time(l1,2)+.5 do t=t+1/60;fx.step(state4,session_at(t,q1.x,q1.z),1/60) end
+        check(next(per_vent)==nil,"smoke share "..share..": no puff")
+    end
     tier.smoke=1
     local state5=fx.new({},nil,nil,extras)
     t=burst_time(l1,1)-.5
