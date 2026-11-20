@@ -109,7 +109,7 @@ function M.attach(self,session)
     if off~="0" then
         -- (AP-12 A/B) the same build without the atmosphere of the track: the profile is taken away before anything reads it. Development only.
         -- 1 = the whole profile; a part's name (`strikes`, `cheer` AP-13; `motes`, `accents` AP-14) takes away only that part, so each effect can be filmed alone. (`motes` and `accents` are also read
-        -- by game/core/environment/depth.lua at the start of the race, before this runs; the switch there is the one that counts.)
+        -- by game/core/environment/depth.lua at the start of the race, before this runs; the switch there is the one that counts. AP-15: `steam` is read the same way by steam.lua; `strikes` also covers Thunderforge's hammers.)
         local data=require "game.content.foundation.vfx"
         for _,track in pairs(data.tracks) do
             if off=="1" then track.atmosphere=nil
@@ -143,6 +143,10 @@ function M.attach(self,session)
     require("game.core.feedback.strikes").log=function(kind,h,what)
         if type(what)=="table" then emit(nil,st,"CAPSTRIKE",{h=h.id,n=what.count,rank=what.rank,x=round(what.x,1),z=round(what.z,1)})
         else emit(nil,st,"CAPSTRIKE",{h=h.id,refused=what}) end
+    end
+    -- the steam puffs at the vent stacks (AP-15, game/core/environment/fx.lua): one CAPPUFF line per puff that plays
+    require("game.core.environment.fx").puff_log=function(hazard,t,x,z)
+        emit(nil,st,"CAPPUFF",{h=hazard,t=round(t,2),x=round(x,1),z=round(z,1)})
     end
     require("game.core.feedback.hits").log=function(kind,cue,req)
         emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,debris=req.debris,x=round(req.x,1),z=round(req.z,1)})

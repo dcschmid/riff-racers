@@ -52,6 +52,11 @@ function M.step(state,session,emit)
     for _,h in ipairs(track.timed_hazards) do
         local wanted=false
         for i=1,#kinds do if kinds[i]==h.kind then wanted=true;break end end
+        -- `ids` (AP-15, optional): only these hazards of that kind. A track with a steel hammer and a falling rock among its presses (Thunderforge) asks for sparks where the hammer lands, not the rock.
+        if wanted and cfg.ids then
+            wanted=false
+            for i=1,#cfg.ids do if cfg.ids[i]==h.id then wanted=true;break end end
+        end
         if wanted then
             local n=M.cycle(h,t)
             local before=state.last[h.id]

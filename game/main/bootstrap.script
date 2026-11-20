@@ -121,7 +121,10 @@ function init(self)
     -- Precipitation emitters: only the track's own always-on weather (environment.weather) of a race without the weather system (probes, menus).
     -- With the weather system on, rain and snow are GPU volumes drawn by the render script's weather pass (game/render/weather_fx.lua).
     local precipitation=not self.race_options.weather and world.environment.weather or nil
-    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1),precipitation,require("game.core.environment.depth").motes(track))
+    -- The track's atmosphere profile may add extra sources to the world's own: warm motes high over the road (AP-14, depth.lua) and steam puffs at the vent stacks of its steam hazards (AP-15, steam.lua)
+    local extras=require("game.core.environment.depth").motes(track)
+    for _,puff in ipairs(require("game.core.environment.steam").puffs(track)) do extras[#extras+1]=puff end
+    self.life=life.new(world.environment.life,vmath.vector4(sky[1],sky[2],sky[3],1),precipitation,extras)
     restart(self)
     self.audio_probe=require("game.core.build_info").dev_config("racing.audio_probe","")=="fixture" and require("game.main.audio_probe").new() or nil
     self.foundation=require("game.core.build_info").dev_config("racing.foundation_probe","0")=="1" and require("game.main.foundation_probe").new(bridge.current) or nil

@@ -41,7 +41,12 @@
           {"node": 12, "lateral": 6, "height": 0.8, "color": [0.5, 0.55, 1.0], "radius": 14, "intensity": 2.0, "priority": 2.0},
           {"node": 20, "lateral": -6, "height": 0.8, "color": [0.55, 0.5, 1.0], "radius": 14, "intensity": 2.0, "priority": 2.0}]}
       }},
-    "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0},
+    "machine_reign": {"intensity": 1.0, "max_active_scale": 1.0,
+      "atmosphere": {
+        "note": "Thunderforge (Sprint 3, AP-15), a design choice, not a measurement: the forge's machines show where they work. Two effects, both on real sources of the track's own hazards, never as free-floating emitters, and neither tied to a beat (the hazards run on the race clock, the audible music has its own tempo and phase: docs/engineering/vfx-sprint-3/04-metal-world-effects.md). strikes: when the steel head of a hammer lands (hazards `hammer_1` and `hammer_2`, kind press; the falling rocks of the Cliff Run are presses too and are not listed: a rock throws no sparks) `count` sparks fly along the head's inner face, along the road axis and up: the module and the numbers of Razorline Riot's presses (game/core/feedback/strikes.lua; `ids` picks the hazards). steam: when the burst of a steam vent begins (hazards `steam_vent_1` and `steam_vent_2`, kind burst, the same race-clock cycle as their jets and their collision) the vent's stack, the `landmark` that stands within `within` metres of the hazard's node, gives off one puff: the existing one-shot dust effect (game/content/fx/dust.particlefx), tinted pale (`tint`), `scale` times its size, from the stack's top (`height` m above its base); the lowest quality tier (smoke share below `min_smoke`) leaves the puffs out, the others show them. A hazard without a stack beside it gets no puff.",
+        "strikes": {"kinds": ["press"], "ids": ["hammer_1", "hammer_2"], "near": 60.0, "count": 12, "speed": 8.0, "up": 3.2, "height": 0.12, "scale": 3.0, "life": 1.5, "color": [1.0, 0.8, 0.42]},
+        "steam": {"kind": "burst", "hazards": ["steam_vent_1", "steam_vent_2"], "landmark": "tf-vent-stack", "within": 16.0, "height": 6.6, "scale": 2.4, "tint": [1.7, 1.8, 2.0, 1.0], "min_smoke": 0.4}
+      }},
     "frostfire_run": {"intensity": 1.0, "max_active_scale": 1.0}
   },
   "sparks": {

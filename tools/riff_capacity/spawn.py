@@ -114,9 +114,33 @@ def profile_motes(root, track_id):
     return len(motes.get('sources') or [])
 
 
-def fx_terms(world, life, extra_embers=0):
+def profile_puffs(root, track_id):
+    """How many steam puffs the track's atmosphere profile asks for (vfx.json `tracks.<id>.atmosphere.steam.hazards`, game/core/environment/steam.lua -> fx.lua `extras` of kind `puff`; Sprint 3, AP-15):
+    one dust one-shot per hazard that has a stack of the profile's landmark beside its node, so only the hazards that do (the runtime resolver skips the others) are counted."""
+    root = Path(root)
+    data = json.loads((root / 'game/content/foundation/vfx.json').read_text())
+    steam = (data.get('tracks', {}).get(track_id, {}).get('atmosphere') or {}).get('steam') or {}
+    if not steam.get('hazards'):
+        return 0
+    world_dir = next((root / 'game/worlds').glob('*/%s' % track_id), None)
+    if world_dir is None:
+        return len(steam['hazards'])
+    track = json.loads((world_dir / 'track.json').read_text())
+    points = track['points']
+    stacks = [l for l in track.get('landmarks', []) if steam.get('landmark', '') in l.get('asset', '')]
+    count = 0
+    for hazard in track.get('timed_hazards', []):
+        if hazard['id'] in steam['hazards'] and hazard.get('kind') == steam.get('kind', 'burst'):
+            p = points[hazard['node'] - 1]
+            if any(((l['position']['x'] - p['x']) ** 2 + (l['position']['z'] - p['z']) ** 2) ** .5 <= steam.get('within', 16) for l in stacks):
+                count += 1
+    return count
+
+
+def fx_terms(world, life, extra_embers=0, extra_puffs=0):
     kinds = Counter()
     kinds.update({'embers': extra_embers} if extra_embers else {})
+    kinds.update({'dust': extra_puffs} if extra_puffs else {})
     for entry in life:
         anim = entry.get('environment_animation') or {}
         if entry['asset'] in FX_RULES and entry.get('position') and anim.get('type') != 'timed':
