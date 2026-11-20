@@ -7,6 +7,7 @@ local cheer=require "game.core.environment.cheer"
 local quality=require "game.render.quality"
 local visual=require("game.content.foundation.weather").visual
 local M={}
+local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local function rotation(axis,angle)
     if axis=="x" then return vmath.quat_rotation_x(angle) end
     if axis=="z" then return vmath.quat_rotation_z(angle) end
@@ -49,9 +50,9 @@ function M.new(config,fog,weather,extras)
         end
         if c and c.fall then
             -- a falling block sheds dust where it hangs when it starts to shake and bursts it on the road when it lands (one-shot emitters, played on the stage changes)
-            local function emitter(x,y,z,scale) local e=factory.create("#fx_dust",vmath.vector3(x,y,z),nil,nil,scale);local url=msg.url(nil,e,"fx");particlefx.stop(url);return url end
-            item.dust_high=emitter(p[1],p[2]+(c.travel or 8)-1.5,p[3],.7)
-            item.dust_low=emitter(p[1],p[2]+.4,p[3],1.5)
+            local function emitter(x,y,z,scale) local e=factory.create("#fx_dust",vmath.vector3(x,y,z),nil,nil,scale);local url=msg.url(nil,e,"fx");particlefx.stop(url);return url,e end
+            item.dust_high,item.dust_high_id=emitter(p[1],p[2]+(c.travel or 8)-1.5,p[3],.7)
+            item.dust_low,item.dust_low_id=emitter(p[1],p[2]+.4,p[3],1.5)
         end
         state.objects[#state.objects+1]=item
     end
@@ -144,7 +145,18 @@ function M.step(state,session,dt)
                                     item.stage=stage
                                     local dx,dz=p[1]-focus.x,p[3]-focus.z
                                     if dx*dx+dz*dz<160*160 then
-                                        if stage=="telegraph" then particlefx.play(item.dust_high) elseif stage=="extended" then particlefx.play(item.dust_low) end
+                                        -- (Sprint 3, AP-16 follow-up) the dust effect has ONE emitter whose sprites face along the object's +Z (fx_dust: PARTICLE_ORIENTATION_DEFAULT): from the side they are edge-on lines, so the
+                                        -- object is turned to face the followed kart before the play (the same turn as the steam puffs of game/core/environment/fx.lua)
+                                        -- (development only: racing.cap_dust_face=0 leaves the turn out, for same-build A/B films; inert in a release build)
+                                        local face=require("game.core.build_info").dev_config("racing.cap_dust_face","1")~="0"
+                                        local yaw=vmath.quat_rotation_y(atan2(focus.x-p[1],focus.z-p[3]))
+                                        if stage=="telegraph" then
+                                            if face then go.set_rotation(yaw,item.dust_high_id) end
+                                            particlefx.play(item.dust_high)
+                                        elseif stage=="extended" then
+                                            if face then go.set_rotation(yaw,item.dust_low_id) end
+                                            particlefx.play(item.dust_low)
+                                        end
                                     end
                                 end
                                 local top=p[2]+(c.travel or 8)
