@@ -296,3 +296,41 @@ do
     end)
     print(string.format("%-44s %10s %10.3f","cheer.step (Razorline, with route landing)","-",cost))
 end
+
+-- AP-14: what the Cathedral's extra ember sources (game/core/environment/depth.lua -> fx.lua `extras`) cost the CPU per evaluation of fx.step: the world's 34 flames, with and without the 15 motes, a kart
+-- inside the range (the evaluation runs every 0.35 s, so per frame it is a 21st of the figure), and the one-time resolving of the sources and pools. Mocked Defold API (nothing is drawn).
+do
+    local objects=0
+    vmath.vector3=vmath.vector3 or function(x,y,z) return {x=x,y=y,z=z} end
+    vmath.vector4=vmath.vector4 or function(x,y,z,w) return {x=x,y=y,z=z,w=w} end
+    vmath.quat_rotation_y=vmath.quat_rotation_y or function(a) return {a=a} end
+    msg=msg or {url=function(_,id) return id end}
+    factory={create=function() objects=objects+1;return {} end}
+    particlefx={play=function() end,stop=function() end,set_constant=function() end}
+    package.loaded["game.render.quality"]={current=function() return {prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1} end}
+    package.loaded["game.core.preferences.runtime"]={get=function() return false end}
+    local fx=require "game.core.environment.fx"
+    local depth=require "game.core.environment.depth"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local item=catalog.track("cathedral_of_ash")
+    local track=require(item.runtime_module);query.prepare(track)
+    local life={}
+    for i=1,34 do local p=track.points[(i*11)%#track.points+1];life[#life+1]={asset="flame-nave",position={p.x+8,p.y or 0,p.z},scale=1} end
+    local function bench(extras)
+        return median(function()
+            local state=fx.new(life,nil,nil,extras)
+            local p=track.points[8]
+            local session={karts={{x=p.x,y=0,z=p.z}}}
+            local clock=os.clock()
+            for _=1,FRAMES do fx.step(state,session,.35) end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+    end
+    local extras=depth.motes(track)
+    print(string.format("%-44s %10s %10.3f","fx.step per evaluation (34 flames)","-",bench({})))
+    print(string.format("%-44s %10s %10.3f","fx.step per evaluation (34 flames + "..#extras.." motes)","-",bench(extras)))
+    local clock=os.clock()
+    for _=1,2000 do depth.motes(track);depth.accents(track) end
+    print(string.format("%-44s %10s %10.3f","depth.motes + depth.accents (once per race)","-",(os.clock()-clock)/2000*1e6))
+end
