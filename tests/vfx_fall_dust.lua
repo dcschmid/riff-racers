@@ -21,7 +21,7 @@ particlefx={play=function(o) o.playing=true;o.plays=o.plays+1;o.rot_at_play=o.ro
 package.loaded["game.render.quality"]={current=function() return {prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1,crowd=1,crowd_rate=30,deco=1,storm=1} end}
 package.loaded["game.core.preferences.runtime"]={get=function() return false end}
 package.loaded["game.core.audio.presentation"]={values=function() return .3,.3,0,0 end}
-package.loaded["game.core.environment.cheer"]={new=function() return {} end,reset=function() end,step=function() end,energy=function(_,e) return e end}
+package.loaded["game.core.environment.cheer"]={new=function() return {} end,reset=function() end,step=function() end,energy=function(_,e) return e end,flutter=function() return 0 end}
 local life=require "game.core.environment.life"
 local gimmicks=require "game.core.track.gimmicks"
 local catalog=require "game.content.catalog"

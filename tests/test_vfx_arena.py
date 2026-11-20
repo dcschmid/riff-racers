@@ -18,15 +18,15 @@ def code(path):
 
 
 class VfxArena(unittest.TestCase):
-    def test_iron_chorus_and_razorline_have_a_profile_and_none_names_a_tempo(self):
+    def test_every_race_track_has_a_swell_profile_and_none_names_a_tempo(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
-        self.assertEqual(sorted(k for k, v in tracks.items() if 'cheer' in v.get('atmosphere', {})), ['iron_chorus', 'razorline_riot'])      # Razorline Riot: AP-13, its own tests in tests/test_vfx_razor.py; Into the Cathedral has depth parts only (AP-14)
+        self.assertEqual(sorted(k for k, v in tracks.items() if 'cheer' in v.get('atmosphere', {})), ['cathedral_of_ash', 'frostfire_run', 'iron_chorus', 'machine_reign', 'razorline_riot'])      # AP-18: the three other tracks got their own smaller profile (tests/vfx_stage.lua); Razorline Riot: AP-13 (tests/test_vfx_razor.py); the rest of this line is the old comment (AP-14)
         razor = {k: v for k, v in tracks['razorline_riot']['atmosphere'].items() if k != 'note'}
         self.assertNotRegex(json.dumps(razor), r'bpm|beat|tempo|rhythm')
         profile = tracks['iron_chorus']['atmosphere']
         text = json.dumps({k: v for k, v in profile.items() if k != 'note'})
         self.assertNotRegex(text, r'bpm|beat|tempo|rhythm')
-        self.assertEqual(sorted(profile['cheer']), ['attack', 'calm', 'cap', 'decay', 'final_lap', 'finish', 'flame', 'go'])
+        self.assertEqual(sorted(profile['cheer']), ['attack', 'calm', 'cap', 'decay', 'final_lap', 'finish', 'flame', 'go', 'pass', 'pass_cooldown'])
 
     def test_the_swell_reads_no_clock_and_no_beat_and_writes_only_session_cheer(self):
         source = code('game/core/environment/cheer.lua')

@@ -22,7 +22,7 @@ class VfxDepth(unittest.TestCase):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
         self.assertEqual(sorted(k for k, v in tracks.items() if 'motes' in v.get('atmosphere', {}) or 'accents' in v.get('atmosphere', {})), ['cathedral_of_ash'])
         profile = {k: v for k, v in tracks['cathedral_of_ash']['atmosphere'].items() if k != 'note'}
-        self.assertEqual(sorted(profile), ['accents', 'crowd', 'motes'])
+        self.assertEqual(sorted(profile), ['accents', 'cheer', 'crowd', 'motes'])
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm|music|pulse|flicker')
         for pool in profile['accents']['pools']:
             self.assertNotIn('music', pool)

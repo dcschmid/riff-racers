@@ -423,7 +423,7 @@ do
     for i=1,12 do dr2[i].position=i end
     dr2[1].position=5;dr2[5].position=1                  -- before: kart 1 fifth (kart 5 first), kart 4 fourth
     run(st2,s2,.1,0)
-    check(st2.stable[1] and st2.stable[1].rank==5,"the rank is remembered")
+    check(st2.passes.stable[1] and st2.passes.stable[1].rank==5,"the rank is remembered")
     dr2[1].position=4;dr2[4].position=5                  -- kart 1 passes kart 4
     s2.karts[4].x,s2.karts[4].z=s2.karts[1].x-8,s2.karts[1].z
     run(st2,s2,.3,.1)

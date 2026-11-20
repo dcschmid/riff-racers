@@ -75,7 +75,7 @@ for _,part in ipairs({V,A}) do
 end
 check(A.tint[1]>A.tint[3]*2 and A.tint[1]>=A.tint[2],"ash is hot: red and orange before blue")
 check(not (atmosphere.beat or S.bpm or S.beat or A.bpm or A.beat),"the profile names no tempo and no beat")
-check(not (atmosphere.motes or atmosphere.accents or atmosphere.cheer),"the other parts are not on Frostfire Run")
+check(not (atmosphere.motes or atmosphere.accents or atmosphere.confetti),"the other parts are not on Frostfire Run (its swell is AP-18: tests/vfx_stage.lua)")
 
 -- 2. The burst cycle (the four vents): the puff comes with the first frame of the burst, once per cycle, on the same pure cycle as the jets: the count grows exactly when the stage becomes `strike`.
 do

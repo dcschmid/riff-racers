@@ -76,7 +76,7 @@ check(V.min_smoke>=.35 and V.min_smoke<=.5,"only the lowest quality tier (smoke 
 check(#V.tint==4 and V.tint[4]>0 and V.tint[4]<=1 and V.tint[1]<=2.2 and V.tint[3]<=2.4,"a pale tint, in a moderate room")
 check(V.tint[3]>=V.tint[1],"steam is white or cool, never warm")
 check(not (atmosphere.beat or S.bpm or S.beat or V.bpm or V.beat),"the profile names no tempo and no beat")
-check(not (atmosphere.motes or atmosphere.accents or atmosphere.cheer),"the other parts are not on Thunderforge")
+check(not (atmosphere.motes or atmosphere.accents or atmosphere.confetti),"the other parts are not on Thunderforge (its swell is AP-18: tests/vfx_stage.lua)")
 
 -- 2. The burst cycle: the puff comes with the first frame of the burst, once per cycle, on the same pure cycle as the jets (gimmicks.stage): the stage becomes `strike` exactly when the cycle count grows.
 do
