@@ -77,12 +77,12 @@ function M.energy(session,energy)
     local total=energy+c*(p and p.energy or 1)             -- `energy` of the profile: the share of the swell that the music energy takes (the light pools and the emissive accents read it); flames and crowd take the whole swell
     return total>cap and (energy>cap and energy or cap) or total
 end
--- How much bigger a prop of this class is while the arena cheers: the flame towers flare (`flame` of the profile) and the crowd jumps higher (`crowd`): 1 without a swell, on every other track, for any other class.
+-- How much bigger a prop of this class is while the arena cheers: the flame towers flare (`flame` of the profile): 1 without a swell, on every other track, for any other class. (Sprint 3, AP-17: the crowd is not
+-- lifted by the swell any more: it answers the same events by groups, game/core/environment/crowd.lua, with delay, spread and priorities.)
 function M.boost(session,class)
     local c=session.cheer
-    if not c or c<=0 or (class~="fire" and class~="crowd") then return 1 end
+    if not c or c<=0 or class~="fire" then return 1 end
     local p=profile(session)
-    local gain=p and (class=="fire" and p.flame or p.crowd)
-    return 1+(gain or 0)*c
+    return 1+((p and p.flame) or 0)*c
 end
 return M

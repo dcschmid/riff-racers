@@ -2,7 +2,8 @@ local scene=require "game.core.environment.scene"
 local cheer=require "game.core.environment.cheer"
 local M={}
 -- Configuration drives the shader's cheap emissive concert palette. No real lights.
-function M.values(session)
+-- `plain` (Sprint 3, AP-17): the energy WITHOUT the arena's swell of an event of the race (the crowd answers events by groups now, game/core/environment/crowd.lua, not with the swell that lifts everything at once)
+function M.values(session,plain)
     local env=session.world.environment
     local energy=(env.section_energy or {})[session.section] or .3
     local solo=(env.solo_energy or {})[session.section] or energy
@@ -10,7 +11,7 @@ function M.values(session)
         if session.karts[id].remix_time>0 then energy=env.remix_energy or 1;solo=energy;break end
     end
     -- the arena's answer to a race event (AP-12): a swell added to the energy, only on a track whose profile asks for it (session.cheer is nil elsewhere)
-    energy,solo=cheer.energy(session,energy),cheer.energy(session,solo)
+    if not plain then energy,solo=cheer.energy(session,energy),cheer.energy(session,solo) end
     local beat=session.clock.time*session.world.music.bpm/60
     local pulse=require("game.core.preferences.runtime").get("accessibility.reduced_flashing") and 0 or math.exp(-(beat%1)*7)
     return energy,solo,pulse,beat

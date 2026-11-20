@@ -144,6 +144,10 @@ function M.attach(self,session)
         if type(what)=="table" then emit(nil,st,"CAPSTRIKE",{h=h.id,n=what.count,rank=what.rank,x=round(what.x,1),z=round(what.z,1)})
         else emit(nil,st,"CAPSTRIKE",{h=h.id,refused=what}) end
     end
+    -- the group reactions of the crowd (AP-17, game/core/environment/crowd.lua): one CAPCROWD line per event that reaches at least one block
+    require("game.core.environment.crowd").log=function(kind,x,z,blocks,areas)
+        emit(nil,st,"CAPCROWD",{k=kind,x=round(x,1),z=round(z,1),n=blocks,a=areas})
+    end
     -- the steam puffs at the vent stacks (AP-15, game/core/environment/fx.lua): one CAPPUFF line per puff that plays
     require("game.core.environment.fx").puff_log=function(hazard,t,x,z)
         emit(nil,st,"CAPPUFF",{h=hazard,t=round(t,2),x=round(x,1),z=round(z,1)})

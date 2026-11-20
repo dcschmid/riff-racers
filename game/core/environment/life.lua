@@ -4,6 +4,7 @@ local presentation=require "game.core.audio.presentation"
 local gimmicks=require "game.core.track.gimmicks"
 local fx=require "game.core.environment.fx"
 local cheer=require "game.core.environment.cheer"
+local crowd=require "game.core.environment.crowd"
 local quality=require "game.render.quality"
 local visual=require("game.content.foundation.weather").visual
 local M={}
@@ -56,11 +57,13 @@ function M.new(config,fog,weather,extras)
         end
         state.objects[#state.objects+1]=item
     end
+    state.crowd=crowd.new(state.objects)        -- the crowd blocks answer a few events by groups (Sprint 3, AP-17)
     return state
 end
 function M.reset(state)
     state.time=0
     cheer.reset(state.cheer)
+    crowd.reset(state.crowd)
     fx.reset(state.fx)
     for _,item in ipairs(state.objects) do
         item.angle=nil;native.reset(item)
@@ -73,7 +76,11 @@ function M.step(state,session,dt)
     if not paused then state.time=state.time+dt end
     fx.step(state.fx,session,dt)
     cheer.step(state.cheer,session,dt)         -- the arena's swell (AP-12), before anything reads the energy
+    if not paused then crowd.step(state.crowd,session,dt,state.time) end
     local energy,solo,pulse,beat=presentation.values(session)
+    -- the crowd does not take the swell with the rest of the arena: it has its own group reactions (AP-17)
+    local crowd_energy,crowd_solo=energy,solo
+    if session.cheer and session.cheer>0 then crowd_energy,crowd_solo=presentation.values(session,true) end
     local q=quality.current()
     local focus=session.karts[session.devcap_target or 1]
     -- Crowd animation runs at the quality's update rate (a beat of the crowd needs no more than 30 Hz).
@@ -203,6 +210,7 @@ function M.step(state,session,dt)
             end
         elseif c and not paused then
             local e=entry.group=="solo" and solo or energy
+            if item.class=="crowd" then e=entry.group=="solo" and crowd_solo or crowd_energy end
             if c.cheer then e=e+motion.cheer(c,math.sqrt((p[1]-focus.x)^2+(p[3]-focus.z)^2)) end          -- crowds jump and flames flare as the kart passes
             -- The pit crew works while a bay serves: the same sway, quicker hands (item's own clock, so a
             -- rate change never snaps the phase; the machine, not the prop, owns the service).
@@ -235,11 +243,12 @@ function M.step(state,session,dt)
             go.set_position(vmath.vector3(p[1]+ox,p[2]+oy,p[3]+oz),item.id)
             local size=(entry.scale or 1)*scale
             if intensity<=0 then size=.001 end
-            -- the arena's swell (AP-12): the flame towers flare, the crowd jumps higher; 1 on every other track and without a swell
-            local boost=cheer.boost(session,item.class)
+            -- the flame towers flare with the arena's swell (AP-12) and the crowd blocks jump higher by their group reaction (AP-17); 1 on every other class and without a reaction
+            local boost,hop
+            if item.class=="crowd" then boost,hop=crowd.boost(state.crowd,item,state.time) else boost=cheer.boost(session,item.class) end
             if boost~=1 then
                 if c.type=="flicker" then size=size*boost end
-                if c.type=="oscillate" and item.class=="crowd" then go.set_position(vmath.vector3(p[1]+ox,p[2]+oy*boost,p[3]+oz),item.id) end
+                if c.type=="oscillate" and item.class=="crowd" then go.set_position(vmath.vector3(p[1]+ox,p[2]+oy*boost+(hop or 0),p[3]+oz),item.id) end
             end
             if c.type=="flicker" then go.set_scale(vmath.vector3(size*squash,size,size*squash),item.id) else go.set_scale(size,item.id) end
             local color=entry.tint or {1,1,1}
