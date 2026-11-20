@@ -7,6 +7,7 @@
 local quality=require "game.render.quality"
 local steam=require "game.core.environment.steam"
 local M={}
+local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 M.puff_log=nil                                    -- development only (game/main/devcap.lua): function(hazard, race time, x, z) for every steam puff that plays
 local RANGE=110
 local INTERVAL=.35
@@ -146,6 +147,9 @@ local function puffs(state,session)
                 if dx*dx+dz*dz<range*range and (q.smoke or 1)>=puff.min_smoke and not calm() and emitters_in_use(state)+PUFF_EMITTERS<=budget_of(state) then
                     puff.plays=puff.plays+1
                     puff.live_until=state.time+PUFF_LIFE
+                    -- the dust effect has ONE emitter whose sprites face along the object's +Z (PARTICLE_ORIENTATION_DEFAULT; the smoke and ember effects have a second one crossed by 90 degrees for this reason): from the
+                    -- side its quads are edge-on lines (measured on Frostfire Run, where the road runs across the view). The object is turned to face the kart before the play, so the puff is a cloud, not a streak.
+                    go.set_rotation(vmath.quat_rotation_y(atan2(k.x-puff.x,k.z-puff.z)),puff.id)
                     particlefx.play(puff.url)
                     if puff.tint then particlefx.set_constant(puff.url,"dust_0","tint",puff.tint) end
                     if M.puff_log then M.puff_log(puff.hazard,t,puff.x,puff.z) end
