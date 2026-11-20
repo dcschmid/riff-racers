@@ -131,6 +131,7 @@ Stand: 2026-11-20 (bis AP-16). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | AP-16 | CPU (`tools/vfx_surface_bench.lua`): `fx.step` mit und ohne Puffs, `strikes.step` mit und ohne `ids`-Profil | **PASS** (+0,62 µs und +1,26 µs je Bild, 0,3 ms einmal je Rennen; Lua 5.4: Obergrenze) |
 | AP-16 | Tempo der hörbaren Musik (`tools/vfx_music_tempo.py`) | **gemessen**: 156,5 BPM (0,803), bei dem sichtbaren Takt 140 BPM −0,103: **kein** Gleichklang, **keine** Beat-Wirkung |
 | AP-16 | `./tools/defold build`, `./tools/defold smoke`, `./tools/validate` | **PASS** (Build 0 Fehler; `RUNTIME PASS` mit echten Bullet-Rampen, drei gültige Runden, fünf Fahrer; Validate 709 s, 490 Lua-Dateien, 133 Lua-Module, 476 Python-Tests; kein Fehlschlag) |
+| Nachtrag AP-15/16 | Dampfstrahl-Modell `tf-steam-jet` weicher (Modell, 380 Dreiecke, Blender MCP; Freigabe des Auftraggebers), Film ohne und mit, **1280×720 und 1280×800**, Thunderforge und Frostfire Run | **PASS (Bild)** und `./tools/defold build` 0 Fehler, `smoke` `RUNTIME PASS`, `./tools/validate` **PASS** (726 s, 133 Lua-Module, 490 Lua-Dateien, 476 Python-Tests): Wolke mit Struktur statt Zahn, Gefahrenfeld, Lampe, HUD, Gegner unverändert; der Dampfimpuls neben dem Strahl auf Thunderforge sichtbar; **keine neue Komponente, Fabrik, kein neues Spielobjekt**; die erste Fassung wurde im Spiel reinweiß (Emissiv-Gewinn und Bloom), die Farbe wurde zweimal gedämpft |
 
 ## Nicht abgedeckt (offen)
 

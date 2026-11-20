@@ -493,7 +493,7 @@ Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 4
 |---|---|
 | Der Hammerkopf trifft das Pflaster **ohne jede Spur**: kein Funke, kein Staub | ein Stahlkopf auf Asphalt ist die eine Anlage der Strecke, die Funken werfen müsste |
 | Der **Schlot** des Ventils steht still, während zwei weiße Strahlen aus dem Gitter schießen | der Dampf hat keine sichtbare Quelle am Schlot; ein Impuls dort erklärt, woher der Dampf kommt |
-| Die Dampfstrahlen sind **dicke, rein weiße Modelle** (im Bild „Zähne“), bei Annäherung ein großer heller Fleck | **Gefahrenbild, nicht angefasst**; der Dampfimpuls steht daneben, nicht darüber (4.7); Hinweis in 4.11 |
+| Die Dampfstrahlen sind **dicke, rein weiße Modelle** (im Bild „Zähne“), bei Annäherung ein großer heller Fleck | war **Gefahrenbild, nicht Teil von AP-15**; **nach der Freigabe des Auftraggebers neu modelliert (4.12)**; der Dampfimpuls steht daneben, nicht darüber (4.7) |
 | Der Experten-Bot des Rundenprobe-Werkzeugs nimmt den **Furnace Cut** und fährt an den Ventilen vorbei | die Filme der Ventile nutzen den Autoplay-Fahrer (`tools/vfx_razor_ab.py` Szene `vents`) |
 | Regen (CPU-Emitter), 24 Blitzblätter und die Weltlichter laufen immer | der Diff zweier Läufe zeigt Regen und Blitz, **jeder** Vergleich ist deshalb ein Bildvergleich mit Ausschnitt, kein Pixelvergleich des ganzen Bildes |
 
@@ -609,7 +609,7 @@ Geändert oder neu: `game/core/feedback/strikes.lua`, `game/core/environment/ste
 
 ## 4.11 Grenzen und offene Entscheidungen
 
-* **Die Dampfstrahl-Modelle der Ventile sind dicke, rein weiße Blöcke** (im Bild „Zähne“) und bei Annäherung ein großer heller Fleck: Gefahrenbild und Modell, **nicht** Teil dieses Pakets (Sprint 1, eingefrorene Strecke); die Gefahr bleibt dadurch gut zu lesen, ein weicheres Modell wäre eine **Entscheidung für Sie** (Modellarbeit in der Asset-Pipeline).
+* **Die Dampfstrahl-Modelle der Ventile** waren dicke, rein weiße Blöcke („Zähne“): **erledigt, 4.12** (vom Auftraggeber freigegeben, neu modelliert).
 * **Die Musik hat bei 120 BPM eine starke Periodizität (0,854), und die Gefahren laufen im 4-s-Zyklus (8 Schläge): wären Rennuhr und Musik in der Phase bekannt, könnten Hammer und Dampf auf dem Schlag liegen.** Die Phase (wann der erste Schlag der Musik zur Rennuhr liegt) ist `NOT MEASURED`; wir behaupten keinen Gleichklang. **Entscheidung für Sie**, ob ein späteres Paket die Phase misst.
 * **Der Dampfimpuls ist blassgrau**, kein reines Weiß: er soll neben den weißen Strahlen nicht mit ihnen verschmelzen; Größe (`scale`) und Mindeststufe (`min_smoke`) sind zwei Zahlen im Profil.
 * **Die Hämmer haben Rang 1 bei den Funken, wenn das Kart weiter als 25 m entfernt ist** (der Pool vergibt dann niedrigere Plätze: Funken des eigenen Karts gehen vor, gemessen in AP-11/13).
@@ -619,6 +619,24 @@ Geändert oder neu: `game/core/feedback/strikes.lua`, `game/core/environment/ste
 * **`NOT IMPLEMENTED`:** Funken beim Felsfall, ein dritter Effekt, Dampf an Kühltürmen (4.4).
 * **Übergabe an AP-16 (Frostfire Run):** `strikes` mit `ids` und der Quellentyp `puff` (ein Einmaleffekt an einer Landmarke einer Gefahr, auf dem Zykluszähler) sind für jede Strecke mit Profil benutzbar; die Frostfire-Gefahren (`ff-flame-jet`, `ff-ice-fa…`) sind Modelle auf dem gleichen Zyklus.
 
+## 4.12 Nachtrag: das weichere Dampfstrahl-Modell (vom Auftraggeber freigegeben, 2026-11-20)
+
+Auftrag („mach das bitte, hast meine Freigabe“): die Dampfstrahl-Modelle, die in 4.11 als Entscheidung offen standen, weicher modellieren. Das Modell `tf-steam-jet` ist **eines für beide Strecken** (`presentation.json`: `tf-steam-jet` und `ff-steam-jet` zeigen auf dieselbe GLB-Datei), die Änderung gilt also auf Thunderforge **und** Frostfire Run.
+
+| | vorher | nachher |
+|---|---|---|
+| Form | drei übereinandergesetzte Kegel, 108 Dreiecke, glatte Kanten | **19 flache, facettierte Wölkchen** (Ikosphären der Stufe 1, in der Höhe gestaucht, um die Achse verdreht und versetzt), 380 Dreiecke: ein wallender Dampf statt eines Zahns |
+| Größe, Ursprung | 1,7 × 1,0 × 1,6 m, Ursprung an der Düse | **1,7 × 1,0 × 1,7 m, Ursprung an der Düse**: dieselbe Hülle, dieselbe Auslegung im Spiel (`life.lua`: `timed` + `grow` + `up`, gestreckt auf 6 m) |
+| Farbe (`COLOR_0`) | drei Töne von (0,62 / 0,75 / 0,95) bis (0,86 / 0,93 / 1,0) | **ein Verlauf** von (0,31 / 0,37 / 0,45) am Fuß bis (0,22 / 0,27 / 0,35) am Kopf, dunklere Flächen nach unten; die Oberflächenantwort bleibt `0` (leuchtend) |
+| Datei | 7 588 Byte | 39 924 Byte |
+
+**Wie sie entstand und warum die Farbe so ist.** Modelliert in der laufenden Blender-Sitzung über die vorhandene MCP-Verbindung (Referenz = das alte Modell und die Bilder aus 4.3), ohne Generator und ohne Fremdgeometrie; ausgeliefert mit `use_selection=True`, `use_active_scene=True`, `export_vertex_color='NAME'` und zurückgelesen mit `tools/render_audit/glb_info.py`. **Vier Fassungen wurden im Spiel gesehen:** (1) die Form mit den Farben des alten Modells wurde im Spiel doch **reinweiß** (der leuchtende Anteil wird mit dem Emissiv-Gewinn der Float-Szene und dem Bloom verstärkt: die Farbe des Modells liegt **weit unter** dem, was im Bild ankommt), (2) Faktor 0,55 war grau-blau, aber noch flach, (3) Faktor 0,65 hell, (4) die **Endfassung**: Faktor 0,55 mit einem Verlauf (hell und dicht am Fuß, kühler und dünner am Kopf) und stärkerem Unterschied zwischen den nach oben und den nach unten zeigenden Flächen. Die Filme der Fassungen liegen unter `build/`, die Endfassung als Bilder in `thunderforge/jet-soft-720.jpg`, `-800.jpg` und `frostfire/jet-soft-720.jpg`, `-800.jpg` (links vorher, rechts nachher; Zeilen 0,3 / 0,6 / 0,9 s nach dem Ausstoß; **beide Zielauflösungen**, HUD-Uhr als Kalibrierung: Thunderforge 720 nachher 40,75 → 49,73, vorher 40,68 → 49,65; 800 nachher 40,75 → 49,73, vorher 40,68 → 49,66; Frostfire 720 nachher 61,86 → 70,85, vorher 61,85 → 70,83; 800 nachher 61,83 → 70,81, vorher 61,81 → 70,80).
+
+**Was sich im Bild ändert:** der Strahl ist eine **Wolke mit Binnenstruktur und einem fransigen Rand** statt eines glatten, glühenden Zahns; die Fläche und die Lage der Gefahr bleiben dieselben (gleiche Hülle, gleiche Auslegung), das **Gefahrenfeld auf der Straße, die Warnlampe und die Gitter sind unverändert** und bleiben die Warnung; auf Thunderforge steht der Dampfimpuls (4.5) jetzt **sichtbar neben und über** dem Strahl (Spalte rechts oben), weil der Strahl nicht mehr alles überstrahlt. Kollision, Zyklus und Wirkung der Gefahr sind **nicht berührt** (sie lesen `gimmicks.lua`, nicht das Modell).
+
+**Kosten:** keine neue Datei im Spiel, **keine neue Modell-Komponente, keine neue Fabrik, keine neuen Spielobjekte** (dieselben Einträge in `life.json`: vier Strahlen auf Thunderforge, zwei auf Frostfire); die Dreiecke je Strahl steigen von 108 auf 380 (zusammen 6 Strahlen: 648 → 2 280 Dreiecke, **nur sichtbar, solange ein Strahl im Bild ist**, höchstens zwei Ventile gleichzeitig). Bildzeit `NOT MEASURED`. **Gesamtlauf:** `./tools/defold build` 0 Fehler; `./tools/defold smoke`: `RUNTIME PASS`; `./tools/validate`: **PASS** in 726 s (133 Lua-Module, 490 Lua-Dateien, 476 Python-Tests).
+
+**Offen, Ihre Entscheidung:** (a) auf Frostfire Run war der blasse Dampfpuff (5.5) mit dem alten Strahl nicht zu sehen; mit dem neuen Strahl könnte er sichtbar werden: ein Versuch wäre eine Zeile im Profil (`steam` wie auf Thunderforge) und ein Film, **nicht gemacht**; (b) die Farbe und die Wölkchenzahl sind in der Datei geändert, nicht in einer Zahl: eine weitere Runde wäre wieder eine Modellarbeit.
 
 # 5. Frostfire Run (AP-16)
 
@@ -799,7 +817,7 @@ Geändert oder neu: `game/core/feedback/strikes.lua`, `game/core/environment/ste
 
 * **Bestätigte Blocker: keine.** Frostfire Run mit Imani und zwölf Fahrern startet, läuft (Start, Drift, Pause, Weiter, zwei Neustarts, Streckenwechsel in der Engine) und bleibt unter allen freigegebenen Limits; es ist **kein `game.project`-Diff nötig** und keiner wird vorgeschlagen. Die Grenze, die ein späterer Effekt zuerst trifft, ist `model.max_count` (10 Komponenten bis zur Warnschwelle): jeder **modellbasierte** Effekt auf dieser Strecke braucht dort eine Freigabe, ein Partikel- oder Poolbasierter nicht.
 * **Im Schneetreiben des Wettersystems sind beide Effekte auf Entfernung nicht zu sehen** (5.8): sie sind Zusatz; ob die Splitter dort größer sein sollen, ist eine Zahl im Profil (`scale`).
-* **Der entfernte Dampfpuff:** die Dampfventile bleiben ohne Zutat; das Bild der Gefahr (die weißen Strahl-Modelle) ist so hell, dass eine blasse Wolke daneben nicht zählt. Ein weicheres Modell wäre eine Entscheidung in der Asset-Pipeline (Sprint 1), wie auf Thunderforge.
+* **Der entfernte Dampfpuff:** die Dampfventile blieben ohne Zutat, weil das Bild der Gefahr (die weißen Strahl-Modelle) so hell war, dass eine blasse Wolke daneben nicht zählte. **Das Modell wurde danach vom Auftraggeber freigegeben und weicher gebaut (4.12)**; ob der Puff damit sichtbar wird, ist nicht getestet (4.12, offen (a)).
 * **Die Musik** (156,5 BPM) hat mit dem sichtbaren Takt (140 BPM) **keinen** Gleichklang; die Gefahren laufen im 140-BPM-Raster der Rennuhr: kein Effekt liegt auf einem Schlag.
 * **Die Aschewolke hat eine eigene Farbe** (orangebraun, alpha-gemischt): der Staubeffekt ist kein additiver Funke; sie liest sich als heiße Asche im Glutlicht, nicht als Funkenflug. Farbe und Größe sind zwei Zahlen im Profil.
 * **`NOT TESTED`:** OpenGL, Co-op-Splitscreen, Riff-Rewind-Wiedergabe in der Engine (die Splitter sind dort bewusst aus, der Puff folgt der Weltuhr), reduzierte Bewegung in der Engine (im Test belegt), die Qualitätsstufen außer MEDIUM in der Engine (im Test belegt), ein volles Dreirundenrennen mit den Effekten (belegt: die ersten 100 s mit dem vollen Feld von zwölf Karts), die Eiszonen mit den Effekten im Bild.
