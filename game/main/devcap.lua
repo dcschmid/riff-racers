@@ -148,6 +148,33 @@ function M.attach(self,session)
     require("game.core.environment.crowd").log=function(kind,x,z,blocks,areas)
         emit(nil,st,"CAPCROWD",{k=kind,x=round(x,1),z=round(z,1),n=blocks,a=areas})
     end
+    -- what the accessibility settings really do to the decorative effects (AP-20, game/core/environment/life.lua `comfort_probe`, racing.cap_comfort=1): one CAPCOMFORT line per race second with the adapter's shares, the
+    -- brightest a lightning bolt (class storm) got in that second (the engine's own tint, read back), the swing (largest minus smallest brightness) of the beat-pulsing flames, and how many ember, smoke and spark
+    -- sources play (tools/vfx_comfort_probe.py reads it). Set the settings with racing.menu_reduced=1 (motion), 2 (flashes), 3 (both).
+    if cfg("cap_comfort","0")=="1" then
+        local comfort=require "game.core.environment.comfort"
+        local window={bolt=0,lo=1e9,hi=-1e9,t0=nil}
+        require("game.core.environment.life").comfort_probe=function(state,session)
+            for _,item in ipairs(state.objects) do
+                if item.class=="storm" and item.native and not item.hidden then
+                    local tint=go.get(item.model,"tint")
+                    if tint and tint.x>window.bolt then window.bolt=tint.x end
+                elseif item.class=="fire" and item.native and not item.hidden and item.config.environment_animation.type=="pulse" then
+                    local tint=go.get(item.model,"tint")
+                    if tint then window.lo=math.min(window.lo,tint.x);window.hi=math.max(window.hi,tint.x) end
+                end
+            end
+            local now=session.race.elapsed
+            window.t0=window.t0 or now
+            if now-window.t0>=1 then
+                local sources=0
+                for _,source in ipairs(state.fx.sources) do if source.playing then sources=sources+1 end end
+                emit(nil,st,"CAPCOMFORT",{flash=comfort.flash_scale(),share=comfort.particle_share(),bolt=round(window.bolt,3),swing=window.hi>=window.lo and round(window.hi-window.lo,3) or -1,sources=sources})
+                window={bolt=0,lo=1e9,hi=-1e9,t0=now}
+            end
+        end
+        print("CAPFIXTURE comfort probe (racing.cap_comfort)")
+    end
     -- how the classed props really change size (AP-19, game/core/environment/life.lua `lod_probe`, racing.cap_lod=1): one CAPLOD line per race second with how many classed props are at full size, in the 30 m band and
     -- hidden right now, the largest change of any prop's size from one frame to the next in that second (1.0 = a pop) and how often a prop went from hidden to shown or back (tools/vfx_lod_probe.py)
     if cfg("cap_lod","0")=="1" then
