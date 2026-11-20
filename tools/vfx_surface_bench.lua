@@ -488,3 +488,60 @@ do
         print(string.format("%-44s %10s %10.3f","crowd.boost per block and frame","-",(os.clock()-clock)/200000*1e6))
     end
 end
+
+-- AP-18: what the arena's swell with its pass detection and the banners' extra sway cost the CPU (game/core/environment/cheer.lua, passes.lua, life.lua `flutter_sway`): `cheer.step` per frame (Cathedral's profile, twelve
+-- karts, one human, no pass going on), the same while a swell runs, `cheer.flutter`, and a whole `life.step` of the REAL Cathedral life data (every entry, mocked Defold API, nothing is drawn) with the arena quiet and
+-- during the swell: the difference is what the 35 banners' pivot sway adds per frame. Lua 5.4: an upper bound, not the game's LuaJIT.
+do
+    local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
+    vmath.quat_rotation_y=function(a) return quat(0,a) end;vmath.quat_rotation_x=function(a) return quat(a,0) end;vmath.quat_rotation_z=function(a) return quat(0,a) end
+    vmath.quat=function() return quat(0,0) end;vmath.vector=function(t) return t end
+    msg={url=function(_,id) return id end}
+    go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,get=function() return 0 end,set=function() end,set_position=function() end,set_rotation=function() end,
+        set_scale=function() end,set_parent=function() end,animate=function() end,cancel_animations=function() end}
+    factory={create=function(url,pos) return {url=url} end}
+    particlefx={play=function() end,stop=function() end,set_constant=function() end}
+    sys={get_config_string=function(_,default) return default end,get_engine_info=function() return {is_debug=true} end}
+    -- (life.lua already holds the first quality mock of this file: its `current` is replaced, not the table)
+    package.loaded["game.render.quality"].current=function() return {prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1,crowd=1,crowd_rate=60,deco=1,storm=1} end
+    package.loaded["game.core.preferences.runtime"]={get=function() return false end}
+    local cheer=require "game.core.environment.cheer"
+    local life=require "game.core.environment.life"
+    local catalog=require "game.content.catalog"
+    local id="cathedral_of_ash"
+    local track=require(catalog.track(id).runtime_module)
+    local spawn=track.points[track.spawns[1].node]
+    local function session()
+        local drivers={};for i=1,12 do drivers[i]={position=i,laps=0,finished=false} end
+        local karts={};for i=1,12 do karts[i]={x=spawn.x+i*8,z=spawn.z,y=0,remix_time=0,grounded=true} end
+        karts[1].x,karts[1].z=spawn.x,spawn.z
+        return {track=track,race={phase="racing",elapsed=30,paused=false,drivers=drivers,go_serial=nil},humans={{entrant_id=1}},karts=karts,clock={time=0},
+            world={environment={section_energy={chorus=.5},solo_energy={}},music={bpm=148}},section="chorus"}
+    end
+    local function per_frame(f) return median(function() local c=os.clock();for i=1,FRAMES do f(i) end;return (os.clock()-c)/FRAMES*1e6 end) end
+    local s=session();local st=cheer.new()
+    print(string.format("%-44s %10s %10.3f","cheer.step per frame, quiet (Cathedral)","-",per_frame(function() cheer.step(st,s,DT) end)))
+    local s2=session();local st2=cheer.new()
+    s2.race.go_serial=1;cheer.step(st2,s2,DT)
+    print(string.format("%-44s %10s %10.3f","cheer.step per frame, a swell going on","-",per_frame(function(i) st2.target=1;cheer.step(st2,s2,DT) end)))
+    print(string.format("%-44s %10s %10.3f","cheer.flutter per frame, a swell going on","-",per_frame(function() cheer.flutter(s2) end)))
+    local entries=require("game.worlds.metal.cathedral_of_ash.life")
+    local banners=0;for _,e in ipairs(entries) do if life.banner(e.asset) then banners=banners+1 end end
+    local function life_cost(swell,list)
+        local state=life.new(list or entries,vmath.vector4(.3,.3,.4,1),nil,{})
+        local ss=session()
+        for i=1,30 do ss.clock.time=ss.clock.time+DT;life.step(state,ss,DT) end
+        return per_frame(function(i)
+            ss.clock.time=ss.clock.time+DT
+            if swell then ss.cheer=.5;state.cheer.value=.5;state.cheer.target=.5;ss.race.go_serial=1 end
+            life.step(state,ss,DT)
+        end)
+    end
+    local quiet,loud=life_cost(false),life_cost(true)
+    print(string.format("%-44s %10.3f %10.3f","life.step, all "..#entries.." entries, quiet / a swell ("..banners.." banners)",quiet,loud))
+    -- the banners alone (their entries only): what the extra sway adds per banner and frame
+    local only={};for _,e in ipairs(entries) do if life.banner(e.asset) then only[#only+1]=e end end
+    local bq,bl=life_cost(false,only),life_cost(true,only)
+    print(string.format("%-44s %10.3f %10.3f","life.step, the "..#only.." banners only, quiet / a swell",bq,bl))
+    print(string.format("%-44s %10s %10.3f","the extra sway, per banner and frame","-",(bl-bq)/#only))
+end

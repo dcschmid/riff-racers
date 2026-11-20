@@ -60,6 +60,18 @@ SCENES = {
     'crowd_go': dict(track='cathedral_of_ash', off='crowd', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
     'crowd_pass': dict(track='cathedral_of_ash', off='crowd', start_distance=1640.0, seconds=9, laps=1, lap=0, drive=[]),      # the autoplay AI passes a kart at lap metre ~1715 (CAPCROWD pass, 3 blocks)
     'crowd_finish': dict(track='cathedral_of_ash', off='crowd', start_distance=None, seconds=24, laps=1, lap=0, finish=True),
+    # (AP-18) stage light and banners: the swell on every track, the pass, the banners' flutter. `off` is the same build WITHOUT the swell where the track had none before (Cathedral, Thunderforge, Frostfire:
+    # racing.cap_fx_arena_off=cheer) and without the two AP-18 additions where it had one (Iron Chorus, Razorline: racing.cap_stage_off=1: no pass swell, no flutter); see 05-crowd-and-event-reactions.md, chapter Light and banners.
+    'stage_go_cath': dict(track='cathedral_of_ash', off='cheer', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
+    'stage_pass_cath': dict(track='cathedral_of_ash', off='cheer', start_distance=1640.0, seconds=9, laps=1, lap=0, drive=[]),
+    'stage_finish_cath': dict(track='cathedral_of_ash', off='cheer', start_distance=None, seconds=24, laps=1, lap=0, finish=True),
+    'stage_go_ff': dict(track='frostfire_run', off='cheer', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
+    'stage_finish_ff': dict(track='frostfire_run', off='cheer', start_distance=None, seconds=24, laps=1, lap=0, finish=True),
+    'stage_go_tf': dict(track='machine_reign', off='cheer', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
+    'stage_finish_tf': dict(track='machine_reign', off='cheer', start_distance=None, seconds=24, laps=1, lap=0, finish=True),
+    'stage_go_razor': dict(track='razorline_riot', off_config='racing.cap_stage_off=1', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
+    'stage_finish_razor': dict(track='razorline_riot', off_config='racing.cap_stage_off=1', start_distance=None, seconds=24, laps=1, lap=0, finish=True),
+    'stage_go_iron': dict(track='iron_chorus', off_config='racing.cap_stage_off=1', start_distance=None, at_start=True, seconds=9, laps=1, lap=0, drive=[]),
     'fall_ice': dict(track='frostfire_run', off_config='racing.cap_dust_face=0', start_distance=395.0, seconds=10, laps=1, lap=0, drive=[]),
     'fall_rock': dict(track='machine_reign', off_config='racing.cap_dust_face=0', start_distance=760.0, seconds=10, laps=1, lap=0, drive=[]),
     'fall_ruin': dict(track='cathedral_of_ash', off_config='racing.cap_dust_face=0', start_distance=235.0, seconds=10, laps=1, lap=0, drive=[]),
@@ -126,6 +138,7 @@ def run(args):
     result['strikes'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPSTRIKE (\{.*\})', log)]
     result['crowd'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPCROWD (\{.*\})', log)]
     result['puffs'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPPUFF (\{.*\})', log)]
+    result['sway'] = [json.loads(m.group(1)) for m in re.finditer(r'CAPSWAY (\{.*\})', log)]      # (AP-18, racing.cap_sway=1) the sweep angle of three banners, one line per frame while the arena cheers
     # what the player's kart did on the route (the route events of kart 1 and the swell the game logged)
     events = [json.loads(m.group(1)) for m in re.finditer(r'CAPEV (\{.*\})', log)]
     result['player_route_events'] = [{k: e[k] for k in ('e', 't', 'route_id') if k in e} for e in events if e.get('driver_id') == 1 and str(e.get('e', '')).startswith('special_route')]
