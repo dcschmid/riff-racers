@@ -12,13 +12,13 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end}
 msg={url=function(_,id) return id end}
-go={set_position=function() end,set=function() end,set_rotation=function() end,set_scale=function() end,set_parent=function() end}
+go={set_position=function() end,set=function() end,set_rotation=function(q,id) if type(id)=="table" then id.rot=q end end,set_scale=function() end,set_parent=function() end}
 local objects,constants,refused={},{},0
 factory={create=function(url,pos,_,_,scale)
     local o={kind=url:match("fx_(%a+)") or url:match("spark"),url=url,x=pos.x,y=pos.y,z=pos.z,scale=scale,playing=false,plays=0}
     objects[#objects+1]=o
     return o end}
-particlefx={play=function(o) o.playing=true;o.plays=o.plays+1 end,stop=function(o) o.playing=false end,
+particlefx={play=function(o) o.playing=true;o.plays=o.plays+1;o.rot_at_play=o.rot end,stop=function(o) o.playing=false end,
     set_constant=function(o,emitter,name,value)
         if not o.playing then refused=refused+1;return end
         constants[#constants+1]={o=o,emitter=emitter,name=name,value=value} end}
@@ -42,12 +42,12 @@ local unprepared={id=raw.id,points={},timed_hazards=raw.timed_hazards,landmarks=
 for i,p in ipairs(raw.points) do unprepared.points[i]={x=p.x,y=p.y,z=p.z,width=p.width} end
 local track=raw;query.prepare(track)
 local atmosphere=data.tracks.frostfire_run.atmosphere
-local S,A=atmosphere.strikes,atmosphere.ash
+local S,V,A=atmosphere.strikes,atmosphere.steam,atmosphere.ash
 local function hazard(id) for _,h in ipairs(track.timed_hazards) do if h.id==id then return h end end end
 
--- 1. The data: Frostfire Run has the two parts (the pale steam puff of the steam vents was tried and is not visible against their white jets: it is not in the profile), nothing names a rhythm, the ice falls are
---    presses of the track and the lava vents are bursts of the track with the flame cue, each vent has its own stack on its own side of the road, the numbers are in the intended room, the colours keep the
---    frost / heat contrast (cold chips, hot ash).
+-- 1. The data: Frostfire Run has the three parts (the pale steam puff of the steam vents was first judged not visible and removed; the cause was the sprite's orientation, not its colour: it is back), nothing names a
+--    rhythm, the ice falls are presses of the track and the lava vents and steam vents are bursts of the track with the flame and the steam cue, each vent has its own stack on its own side of the road, the
+--    numbers are in the intended room, the colours keep the frost / heat contrast (cold chips, pale steam, hot ash).
 for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","default"}) do
     local a=data.tracks[id].atmosphere
     check(not (a and a.ash),id..": no ash puffs")
@@ -63,11 +63,12 @@ check(presses==2,"the two presses of Frostfire Run are the two ice falls ("..pre
 check(S.near>=30 and S.near<=80 and S.count>=6 and S.count<=14 and S.speed>=4 and S.speed<=12 and S.up>=1 and S.up<=4 and S.height>=0 and S.height<=.4 and S.scale>=1 and S.scale<=3.5 and S.life>=1 and S.life<=2,"the strike numbers are in the intended room (Razorline's and Thunderforge's)")
 check(#S.color==3 and S.color[3]>=S.color[1] and S.color[3]>=S.color[2],"cold: ice blue, never a warm piece")
 check(#S.accent==3 and S.accent[1]>=.8 and S.accent[3]>=.8 and S.accent_share>0 and S.accent_share<=.6,"a share of the chips is near white")
-check(atmosphere.steam==nil,"no steam puff on Frostfire Run (tried, not visible)")
-check(A.kind=="burst" and #A.hazards==2,"two lava vents")
+check(V.kind=="burst" and #V.hazards==2 and A.kind=="burst" and #A.hazards==2,"two steam vents and two lava vents")
+for _,id in ipairs(V.hazards) do local h=hazard(id);check(h and h.kind=="burst" and h.cue=="steam",id..": a steam burst of the track") end
 for _,id in ipairs(A.hazards) do local h=hazard(id);check(h and h.kind=="burst" and h.cue=="flame",id..": a lava (flame) burst of the track") end
-check(A.landmark=="ff-vent-stack","the stack that every vent of the track has")
-for _,part in ipairs({A}) do
+check(V.landmark=="ff-vent-stack" and A.landmark=="ff-vent-stack","the stack that every vent of the track has")
+check(V.tint[3]>=V.tint[1],"steam is white or cool, never warm")
+for _,part in ipairs({V,A}) do
     check(part.within>=8 and part.within<=20 and part.height>=2 and part.height<=9 and part.scale>=.6 and part.scale<=2.5,"the numbers are in the intended room")
     check(part.min_smoke>=.35 and part.min_smoke<=.5,"only the lowest quality tier leaves the puffs out")
     check(#part.tint==4 and part.tint[4]>0 and part.tint[4]<=1 and part.tint[1]<=2.2 and part.tint[2]<=2.2 and part.tint[3]<=2.4,"a moderate tint")
@@ -99,17 +100,17 @@ do
     end
 end
 
--- 3. Resolving: two sources, each at the top of ITS stack (the stack on the hazard's own side of the road, distinct for every vent); the same place before the session prepares the track; the switches leave the
---    part out.
+-- 3. Resolving: four sources, each at the top of ITS stack (the stack on the hazard's own side of the road, distinct for every vent); the same place before the session prepares the track; the switches leave the
+--    parts out.
 do
     local list=steam.puffs(track)
-    check(#list==2,"two sources ("..#list..")")
+    check(#list==4,"four sources ("..#list..")")
     local used={}
-    local order={"lava_vent_1","lava_vent_2"}
+    local order={"steam_vent_1","steam_vent_2","lava_vent_1","lava_vent_2"}
     for i,e in ipairs(list) do
         local id=order[i]
-        local part=A
-        check(e.kind=="puff" and e.hazard==id and e.part=="ash","source "..i..": a puff of "..id)
+        local part=(i<=2) and V or A
+        check(e.kind=="puff" and e.hazard==id and e.part==((i<=2) and "steam" or "ash"),"source "..i..": a puff of "..id)
         local h=hazard(id)
         local l,d=steam.stack(track,part,h)
         check(l~=nil and d<=part.within,id..": an ff-vent-stack within "..part.within.." m ("..tostring(d)..")")
@@ -121,7 +122,7 @@ do
         local _,lat=landings.frame(track,h.node,l.position.x,l.position.z)
         check(lat*h.side>0 and math.abs(lat)>=(track.points[h.node].width or track.width)/2,id..": beside the road on the hazard's side (lateral "..string.format("%.1f",lat)..")")
     end
-    check(#steam.puffs(unprepared)==2,"the same before the session prepares the track")
+    check(#steam.puffs(unprepared)==4,"the same before the session prepares the track")
     check(#steam.puffs({id="iron_chorus",points=track.points,timed_hazards=track.timed_hazards,landmarks=track.landmarks})==0,"another track: nothing")
     local lonely={id="frostfire_run",points=track.points,timed_hazards=track.timed_hazards,landmarks={}}
     check(#steam.puffs(lonely)==0,"no stack, no puff")
@@ -129,12 +130,12 @@ do
     sys={get_config_string=function(key,default) if key=="release.channel" then return "dev" end if key=="racing.cap_fx_arena_off" then return off end return default end,get_engine_info=function() return {is_debug=true} end}
     package.loaded["game.core.build_info"]=nil
     local function parts() local n={steam=0,ash=0} for _,e in ipairs(steam.puffs(track)) do n[e.part]=n[e.part]+1 end return n end
-    off="steam";check(parts().ash==2,"switch `steam`: another part's switch changes nothing here")
-    off="ash";check(parts().ash==0,"switch `ash`: none")
-    off="1";check(parts().ash==0,"switch 1: none")
-    off="strikes";check(parts().ash==2,"another part's switch changes nothing here")
+    off="steam";check(parts().steam==0 and parts().ash==2,"switch `steam`: the ash stays")
+    off="ash";check(parts().steam==2 and parts().ash==0,"switch `ash`: the steam stays")
+    off="1";check(parts().steam==0 and parts().ash==0,"switch 1: none")
+    off="strikes";check(parts().steam==2 and parts().ash==2,"another part's switch changes nothing here")
     sys=nil;package.loaded["game.core.build_info"]=nil
-    check(parts().ash==2,"in a release build the switch is inert")
+    check(parts().steam==2 and parts().ash==2,"in a release build the switch is inert")
 end
 
 -- Nothing the player must read is covered: the stacks and the ice shelves' faces keep their distance from the ramps and the Hellfire Leap's take-off, the mouths and ends of the three routes, the boost pads and the
@@ -164,28 +165,49 @@ do
     end
 end
 
--- 4. The puffs inside fx.lua: two dust objects made stopped, tinted after the play with the ash tint, one puff per burst of each lava vent, in range only, shared budget.
+-- 4. The puffs inside fx.lua: four dust objects made stopped, tinted after the play with THEIR part's tint, turned to face the kart before the play, one puff per burst of each vent, in range only.
 local function session_at(t,x,z) return {track=track,clock={time=t},karts={{x=x,y=0,z=z}}} end
 local function burst_time(h,n) return (h.offset or 0)+steam.begins(h)+n*h.period end
 do
     objects,constants,refused={}, {},0
     local extras=steam.puffs(track)
     local state=fx.new({},nil,nil,extras)
-    check(#objects==2,"one dust object per source ("..#objects..")")
+    check(#objects==4,"one dust object per source ("..#objects..")")
     for _,o in ipairs(objects) do check(o.kind=="dust" and not o.playing,"made stopped") end
     check(#constants==0,"nothing is tinted at creation")
     local per_vent={}
     fx.puff_log=function(id) per_vent[id]=(per_vent[id] or 0)+1 end
-    -- the lava vents: a kart beside the first one; the second stands 11 m further on, both in range
-    local l1=hazard("lava_vent_1");local q1=track.points[l1.node]
-    local t=burst_time(l1,0)-1
-    fx.step(state,session_at(t,q1.x,q1.z),1/60)
-    while t<burst_time(l1,3)+.5 do t=t+1/60;fx.step(state,session_at(t,q1.x,q1.z),1/60) end
-    check(per_vent.lava_vent_1==4,"one puff per burst: four bursts of lava_vent_1, four puffs ("..tostring(per_vent.lava_vent_1)..")")
-    check(per_vent.lava_vent_2>=3 and per_vent.lava_vent_2<=4,"the second lava vent on its own cycle ("..tostring(per_vent.lava_vent_2)..")")
+    -- the steam vents: a kart beside the first one; the second stands 48 m further on, both in range; the lava vents are far
+    local v1=hazard("steam_vent_1");local p1=track.points[v1.node]
+    local t=burst_time(v1,0)-1
+    fx.step(state,session_at(t,p1.x,p1.z),1/60)
+    while t<burst_time(v1,3)+.5 do t=t+1/60;fx.step(state,session_at(t,p1.x,p1.z),1/60) end
+    check(per_vent.steam_vent_1==4,"one puff per burst: four bursts of steam_vent_1, four puffs ("..tostring(per_vent.steam_vent_1)..")")
+    check(per_vent.steam_vent_2>=3 and per_vent.steam_vent_2<=4,"the second steam vent on its own cycle ("..tostring(per_vent.steam_vent_2)..")")
+    check(per_vent.lava_vent_1==nil and per_vent.lava_vent_2==nil,"the lava vents are far away: no puff")
     check(refused==0,"a constant was never set on a stopped effect ("..refused..")")
-    check(#constants==per_vent.lava_vent_1+per_vent.lava_vent_2,"each play is tinted right after")
-    for _,c in ipairs(constants) do check(c.emitter=="dust_0" and c.name=="tint" and c.value.x==A.tint[1] and c.value.y==A.tint[2] and c.value.z==A.tint[3],"an ash puff is tinted with the ash tint, on the dust emitter") end
+    check(#constants==per_vent.steam_vent_1+per_vent.steam_vent_2,"each play is tinted right after")
+    for _,c in ipairs(constants) do check(c.emitter=="dust_0" and c.name=="tint" and c.value.x==V.tint[1] and c.value.y==V.tint[2] and c.value.z==V.tint[3],"a steam puff is tinted with the steam tint, on the dust emitter") end
+    -- the dust effect has one emitter whose sprites face along the object's +Z: every puff that played was turned to face the kart BEFORE its play (from the side it would be an edge-on line)
+    local turned=0
+    for _,o in ipairs(objects) do
+        if o.plays>0 then
+            turned=turned+1
+            check(o.rot_at_play~=nil,"a puff is turned before its play")
+            close(o.rot_at_play.ay,math.atan2(p1.x-o.x,p1.z-o.z),1e-9,"its +Z faces the kart")
+        end
+    end
+    check(turned==2,"the two steam puffs turned ("..turned..")")
+    -- the lava vents: a kart beside the first one
+    objects,constants,per_vent={}, {},{}
+    local state1=fx.new({},nil,nil,extras)
+    local l1=hazard("lava_vent_1");local q1=track.points[l1.node]
+    t=burst_time(l1,0)-1
+    fx.step(state1,session_at(t,q1.x,q1.z),1/60)
+    while t<burst_time(l1,3)+.5 do t=t+1/60;fx.step(state1,session_at(t,q1.x,q1.z),1/60) end
+    check(per_vent.lava_vent_1==4 and per_vent.lava_vent_2>=3 and per_vent.steam_vent_1==nil,"the lava vents puff on their own cycles, the steam vents are far ("..tostring(per_vent.lava_vent_1)..")")
+    check(refused==0 and #constants==per_vent.lava_vent_1+per_vent.lava_vent_2,"each play is tinted right after")
+    for _,c in ipairs(constants) do check(c.value.x==A.tint[1] and c.value.y==A.tint[2] and c.value.z==A.tint[3],"an ash puff is tinted with the ash tint") end
     -- far from the vents: nothing (the kart at the start line)
     per_vent={}
     local state2=fx.new({},nil,nil,extras)

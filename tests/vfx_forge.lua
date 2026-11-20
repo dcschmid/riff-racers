@@ -12,14 +12,14 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end}
 msg={url=function(_,id) return id end}
-go={set_position=function() end,set=function() end,set_rotation=function() end,set_scale=function() end,set_parent=function() end}
+go={set_position=function() end,set=function() end,set_rotation=function(q,id) if type(id)=="table" then id.rot=q end end,set_scale=function() end,set_parent=function() end}
 -- the Defold particle API with the semantics measured in 1.14.1 (tests/fx_lifecycle.lua): a stopped effect holds nothing, a play is a new instance, a constant can only be set on a PLAYING effect
 local objects,constants,refused={},{},0
 factory={create=function(url,pos,_,_,scale)
     local o={kind=url:match("fx_(%a+)") or url:match("spark"),url=url,x=pos.x,y=pos.y,z=pos.z,scale=scale,playing=false,plays=0}
     objects[#objects+1]=o
     return o end}
-particlefx={play=function(o) o.playing=true;o.plays=o.plays+1 end,stop=function(o) o.playing=false end,
+particlefx={play=function(o) o.playing=true;o.plays=o.plays+1;o.rot_at_play=o.rot end,stop=function(o) o.playing=false end,
     set_constant=function(o,emitter,name,value)
         if not o.playing then refused=refused+1;return end
         constants[#constants+1]={o=o,emitter=emitter,name=name,value=value} end}
@@ -48,7 +48,7 @@ local S,V=atmosphere.strikes,atmosphere.steam
 local function hazard(id) for _,h in ipairs(track.timed_hazards) do if h.id==id then return h end end end
 
 -- 1. The data: Thunderforge has the profile, nothing names a rhythm, the hammers are steel presses and the vents are steam bursts of the track, each vent has a stack beside it, the numbers are in the intended room.
-for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","frostfire_run","default"}) do
+for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","default"}) do
     local a=data.tracks[id].atmosphere
     check(not (a and a.steam),id..": no steam puffs")
 end
@@ -198,6 +198,11 @@ do
     check(per_vent.steam_vent_2==objects[2].plays and objects[2].plays>=3 and objects[2].plays<=4,"the second vent puffs on its own cycle, once per burst ("..objects[2].plays..")")
     check(plays==objects[1].plays+objects[2].plays,"every puff is one play")
     check(refused==0,"a constant was never set on a stopped effect ("..refused..")")
+    -- (AP-16) the dust effect has one emitter whose sprites face along the object's +Z: the object is turned to face the kart BEFORE the play, so the puff is a cloud and not an edge-on line from the side
+    for i,o in ipairs(objects) do
+        check(o.plays==0 or o.rot_at_play~=nil,"puff "..i..": turned before its play")
+        if o.rot_at_play then close(o.rot_at_play.ay,math.atan2(p1.x-o.x,p1.z-o.z),1e-9,"puff "..i..": its +Z faces the kart") end
+    end
     check(#constants==plays and constants[1].emitter=="dust_0" and constants[1].name=="tint" and constants[1].value.x==V.tint[1] and constants[1].o.playing,"each play is tinted right after, on the dust emitter ("..#constants.." for "..plays..")")
     -- far from the vents (and the stack of the second one is 44 m from the first): the kart at the start line sees nothing
     objects[1].plays,objects[2].plays,plays=0,0,0

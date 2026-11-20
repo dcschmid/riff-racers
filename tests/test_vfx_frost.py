@@ -19,10 +19,10 @@ def code(path):
 
 
 class VfxFrost(unittest.TestCase):
-    def test_the_profile_has_two_parts_and_names_no_rhythm(self):
+    def test_the_profile_has_three_parts_and_names_no_rhythm(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
         profile = {k: v for k, v in tracks['frostfire_run']['atmosphere'].items() if k != 'note'}
-        self.assertEqual(sorted(profile), ['ash', 'strikes'], 'the steam puff was tried on Frostfire Run and is not visible: it is not in the profile')
+        self.assertEqual(sorted(profile), ['ash', 'steam', 'strikes'], 'the steam puff was first judged invisible and removed; the cause was the sprite orientation: it is back')
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm|music|pulse|flicker')
         self.assertEqual(sorted(k for k, v in tracks.items() if 'ash' in v.get('atmosphere', {})), ['frostfire_run'])
         self.assertTrue(profile['strikes']['debris'])
@@ -36,6 +36,8 @@ class VfxFrost(unittest.TestCase):
         hazards = {h['id']: h for h in track['timed_hazards']}
         for hazard in profile['strikes']['ids']:
             self.assertEqual(hazards[hazard]['kind'], 'press')
+        for hazard in profile['steam']['hazards']:
+            self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('burst', 'steam'))
         for hazard in profile['ash']['hazards']:
             self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('burst', 'flame'))
         stacks = [l for l in track['landmarks'] if profile['ash']['landmark'] in l['asset']]
@@ -54,10 +56,10 @@ class VfxFrost(unittest.TestCase):
         self.assertIn('depth.part(track,name)', steam)
         self.assertIn('lateral*(h.sideor1)>0', steam, 'a stack across the road is another vent\'s')
 
-    def test_the_capacity_model_counts_the_two_puffs_and_no_new_model(self):
+    def test_the_capacity_model_counts_the_four_puffs_and_no_new_model(self):
         sys.path.insert(0, str(ROOT / 'tools'))
         from riff_capacity import spawn
-        self.assertEqual(spawn.profile_puffs(ROOT, 'frostfire_run'), 2)
+        self.assertEqual(spawn.profile_puffs(ROOT, 'frostfire_run'), 4)
         self.assertEqual(spawn.profile_puffs(ROOT, 'machine_reign'), 2)
         self.assertEqual(spawn.profile_puffs(ROOT, 'iron_chorus'), 0)
         self.assertIn("'game/core/environment/fx.lua': 3", read('tools/riff_capacity/spawn.py'), 'the puffs add no spawn site')

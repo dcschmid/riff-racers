@@ -18,10 +18,10 @@ def code(path):
 
 
 class VfxForge(unittest.TestCase):
-    def test_only_thunderforge_has_the_steam_and_nothing_names_a_rhythm(self):
+    def test_only_thunderforge_and_frostfire_have_the_steam_and_nothing_names_a_rhythm(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
-        # Thunderforge's steam vents (AP-15); Frostfire Run's were tried (AP-16) and are not visible, so no other track has the pale puff
-        self.assertEqual(sorted(k for k, v in tracks.items() if 'steam' in v.get('atmosphere', {})), ['machine_reign'])
+        # Thunderforge's steam vents (AP-15) and Frostfire Run's (AP-16); no other track has the pale puff
+        self.assertEqual(sorted(k for k, v in tracks.items() if 'steam' in v.get('atmosphere', {})), ['frostfire_run', 'machine_reign'])
         profile = {k: v for k, v in tracks['machine_reign']['atmosphere'].items() if k != 'note'}
         self.assertEqual(sorted(profile), ['steam', 'strikes'])
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm|music|pulse|flicker')
@@ -63,6 +63,10 @@ class VfxForge(unittest.TestCase):
         puffs = fx[fx.index('local function puffs('):]
         puffs = puffs[:puffs.index('\nend')]
         self.assertLess(puffs.index('particlefx.play'), puffs.index('set_constant'), 'the tint is set right after the play')
+        # the dust effect has ONE emitter whose sprites face along the object's +Z: the object is turned to face the kart BEFORE the play (edge-on lines from the side otherwise, measured on Frostfire Run)
+        compact = puffs.replace(' ', '')
+        self.assertIn('go.set_rotation(vmath.quat_rotation_y(atan2(k.x-puff.x,k.z-puff.z)),puff.id)', compact)
+        self.assertLess(compact.index('go.set_rotation'), compact.index('particlefx.play'), 'turned before it plays')
         self.assertEqual(puffs.count('set_constant'), 1, 'the dust effect has one emitter')
 
     def test_the_puff_is_found_on_the_hazards_own_cycle_and_is_a_new_look_after_a_cut(self):
