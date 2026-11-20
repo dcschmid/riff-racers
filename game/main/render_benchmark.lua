@@ -6,7 +6,12 @@ function M.new()
     local config=require("game.core.build_info").dev_config
     -- Opt-in engine profile: dumps Defold's own scope timings and counters (draw calls, components, memory) for a few frames.
     if config('racing.profile_dump','0')=='1' then
-        return {profile=true,started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20}
+        -- (Sprint 3, AP-19) racing.profile_static=1: the settled start grid of twelve karts, the race frozen in the countdown (like racing.benchmark_static): the same scene in every run, whatever the machine does.
+        -- racing.profile_at=10,14,18,22: dump at these RACE seconds instead of at wall-clock seconds, so that runs of different speed look at the same moment of the (seeded, deterministic) race.
+        local times={}
+        for v in string.gmatch(config('racing.profile_at',''),"[%d%.]+") do times[#times+1]=tonumber(v) end
+        return {profile=true,started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20,
+            static=config('racing.profile_static','0')=='1',times=#times>0 and times or nil}
     end
     -- Opt-in census (development only, Sprint 3 AP-05): every `racing.profile_census` seconds, whatever the race is doing, one FX_CENSUS line and one profiler dump
     -- (rmtp_ParticleFx = particle effects the engine is running right now, rmtp_GOInstances, component counts). Read-only; the race, its restarts and the menus are untouched.
@@ -23,14 +28,23 @@ local function profile_step(state)
     local race=session and session.race
     -- Software rendering can stretch the countdown beyond the old wall-clock
     -- capture window. Measure twelve driving karts rather than an idle grid.
-    if not state.racing_started then
+    if state.static then
+        if not state.racing_started then
+            if not race or race.phase~="countdown" or race.countdown>1 then return end
+            race.paused=true;state.started=socket.gettime();state.racing_started=true
+        end
+    elseif not state.racing_started then
         if not race or race.phase~="racing" or race.elapsed<2 then return end
         state.started=socket.gettime();state.racing_started=true
     end
     local elapsed=socket.gettime()-state.started
-    if elapsed>6 and not state.enabled then profiler.enable(true);state.enabled=true end
-    local due=state.full_race and race.elapsed>=state.next_race_dump or not state.full_race and elapsed>8+state.dumps*1.5
-    if state.enabled and due and state.dumps<(state.full_race and 12 or 4) then
+    -- (with race-second targets the profiler goes on one race second before the first of them: the race may run faster than the wall clock)
+    if not state.enabled and (state.times and race.elapsed>=state.times[1]-1 or not state.times and elapsed>6) then profiler.enable(true);state.enabled=true end
+    local due
+    local limit=state.full_race and 12 or 4
+    if state.times then limit=#state.times;due=race.elapsed>=(state.times[state.dumps+1] or 1e9)
+    else due=state.full_race and race.elapsed>=state.next_race_dump or not state.full_race and elapsed>8+state.dumps*1.5 end
+    if state.enabled and due and state.dumps<limit then
         state.dumps=state.dumps+1
         state.next_race_dump=race.elapsed+math.max(30,session.track.laps*6)
         print(string.format("PROFILE_FRAME %d phase=%s racers=%d race_time=%.3f",state.dumps,race.phase,#session.karts,race.elapsed))
@@ -38,7 +52,7 @@ local function profile_step(state)
         local memory=profiler.get_memory_usage()
         print("PROFILE_STATS "..json.encode({cpu=profiler.get_cpu_usage(),memory=memory,lua_kb=collectgarbage("count")}))
     end
-    if not state.full_race and state.dumps>=4 and elapsed>16 then sys.exit(0) end
+    if not state.full_race and state.dumps>=(state.times and #state.times or 4) and elapsed>(state.times and 1e9 or 16) then sys.exit(0) end
 end
 local function census_step(state)
     local now=socket.gettime()

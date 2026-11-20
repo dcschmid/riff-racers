@@ -148,6 +148,35 @@ function M.attach(self,session)
     require("game.core.environment.crowd").log=function(kind,x,z,blocks,areas)
         emit(nil,st,"CAPCROWD",{k=kind,x=round(x,1),z=round(z,1),n=blocks,a=areas})
     end
+    -- how the classed props really change size (AP-19, game/core/environment/life.lua `lod_probe`, racing.cap_lod=1): one CAPLOD line per race second with how many classed props are at full size, in the 30 m band and
+    -- hidden right now, the largest change of any prop's size from one frame to the next in that second (1.0 = a pop) and how often a prop went from hidden to shown or back (tools/vfx_lod_probe.py)
+    if cfg("cap_lod","0")=="1" then
+        local prev,window={}, {max_step=0,flips=0,frames=0}
+        require("game.core.environment.life").lod_probe=function(state,session)
+            local full,band,hidden=0,0,0
+            for _,item in ipairs(state.objects) do
+                if item.class then
+                    local v=item.hidden and 0 or (item.lod or 1)
+                    local before=prev[item]
+                    if before~=nil then
+                        local d=math.abs(v-before)
+                        if d>window.max_step then window.max_step=d end
+                        if (before==0)~=(v==0) then window.flips=window.flips+1 end
+                    end
+                    prev[item]=v
+                    if v==0 then hidden=hidden+1 elseif v<1 then band=band+1 else full=full+1 end
+                end
+            end
+            window.frames=window.frames+1
+            local now=session.race.elapsed
+            window.t0=window.t0 or now
+            if now-window.t0>=1 then
+                emit(nil,st,"CAPLOD",{full=full,band=band,hidden=hidden,max_step=round(window.max_step,4),flips=window.flips,frames=window.frames})
+                window={max_step=0,flips=0,frames=0,t0=now}
+            end
+        end
+        print("CAPFIXTURE LOD probe (racing.cap_lod)")
+    end
     -- how the banners really move (AP-18, game/core/environment/life.lua `sway_probe`, racing.cap_sway=1): three banners nearest to the followed kart at the first frame, their sweep angle (euler.y of the object,
     -- degrees) once per frame, plus the swell and the quantized flutter of the first one: the proof that the wider sweep has no jump (tools/vfx_stage_sway.py reads it)
     if cfg("cap_sway","0")=="1" then
