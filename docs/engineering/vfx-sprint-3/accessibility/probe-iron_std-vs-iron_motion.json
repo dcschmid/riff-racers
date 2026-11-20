@@ -1,0 +1,26 @@
+[
+ {
+  "path": "build/ap22/iron_std",
+  "seconds": 125,
+  "flash": 1,
+  "share": 1,
+  "bolt_peak": 0,
+  "bolt_seconds": 0,
+  "swing_max": null,
+  "swing_median": null,
+  "sources_median": 6,
+  "sources_max": 24
+ },
+ {
+  "path": "build/ap22/iron_motion",
+  "seconds": 125,
+  "flash": 1,
+  "share": 0.5,
+  "bolt_peak": 0,
+  "bolt_seconds": 0,
+  "swing_max": null,
+  "swing_median": null,
+  "sources_median": 4,
+  "sources_max": 12
+ }
+]
