@@ -1,6 +1,6 @@
 # Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität), AP-14 Into the Cathedral (monumentale Tiefe), AP-15 Thunderforge (Schmiede, Funken, Dampf), AP-16 Frostfire Run (Frost ohne Limitüberschreitung)
 
-Stand: 2026-11-20. Pakete AP-12 bis AP-16 (Phase D, Größe S bzw. M). Dieses Dokument hat einen Abschnitt je Strecke: Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`), Abschnitt 4 Thunderforge (AP-15; Bilder in `thunderforge/`), Abschnitt 5 Frostfire Run (AP-16; Bilder und Rohdaten in `frostfire/`, mit der Limit-Tabelle in 5.3). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
+Stand: 2026-11-20. Pakete AP-12 bis AP-16 (Phase D, Größe S bzw. M). Dieses Dokument hat einen Abschnitt je Strecke: Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`), Abschnitt 4 Thunderforge (AP-15; Bilder in `thunderforge/`), Abschnitt 5 Frostfire Run (AP-16; Bilder und Rohdaten in `frostfire/`, mit der Limit-Tabelle in 5.3). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`. **Nachtrag AP-17:** der Schwall hebt das Publikum nicht mehr mit (`cheer.crowd` ist entfernt); wo die Abschnitte 1 und 2 vom Springen des Publikums beim Schwall sprechen, beschreiben sie den Stand bis AP-16. Das Publikum antwortet seither gruppenweise auf fünf Ereignisse (`05-crowd-and-event-reactions.md`).
 
 # 1. Iron Chorus
 
@@ -70,7 +70,7 @@ Methode und Zahlen sind mit `python3 tools/vfx_music_tempo.py` wiederholbar (Roh
 | `cheer.attack` / `decay` | 6 / s, 2,0 s | Anstieg (kein Blitz: etwa 0,15 s) und Zeitkonstante des Abklingens |
 | `cheer.cap` | 1,6 | die Gesamtenergie (Musik plus Anstieg) geht nie darüber (die Lichtinseln begrenzen bei 1,4) |
 | `cheer.calm` | 0,4 | Faktor bei **reduziertem Blitzen** oder **reduzierter Bewegung** (nur die zwei bestehenden Schalter) |
-| `cheer.flame` / `crowd` | 0,45 / 0,9 | Flammentürme wachsen um `0,45 · Anstieg`, das Publikum springt um `0,9 · Anstieg` höher |
+| `cheer.flame` / `crowd` | 0,45 / 0,9 | Flammentürme wachsen um `0,45 · Anstieg`, das Publikum springt um `0,9 · Anstieg` höher (**AP-17: der Schlüssel `crowd` ist entfernt**, das Publikum antwortet gruppenweise, `05-crowd-and-event-reactions.md`) |
 | `confetti.count` | 14 | Stücke (der Pool hat 18; Qualitätsstufe `particles` skaliert) |
 | `confetti.palette` | Ember Orange, Gold, Brushed Steel, Elektroblau, Violett | die Palette der Bibel und der Track-Doku |
 | `confetti.ahead / gap / spread / height` | 5,5 m / 3,5 m / 11 m / 2,5 bis 6 m | vor dem Kart, **nie über der Fahrlinie** (die Mitte des Bildes gehört dem Zielbanner und dem Kart), zu beiden Seiten, oberhalb |
@@ -84,7 +84,7 @@ Eine Strecke ohne `atmosphere` hat **nichts davon**: `session.cheer` bleibt nil,
 |---|---|
 | `game/core/environment/cheer.lua` (neu) | der Schwellwert: findet die drei Ereignisse als **Kanten des Rennzustands** (`race.go_serial`, `drivers[i].laps`, `drivers[i].finished`, nur Menschen-Karts), steigt, fällt, schreibt **nur** `session.cheer`; `energy` (Summe mit Deckel), `boost` (Faktor für Flammen und Publikum) |
 | `game/core/audio/presentation.lua` | die Energie, die die Arena zeigt, ist Musik plus Anstieg (`cheer.energy`); der Taktpuls bleibt **unverändert** |
-| `game/core/environment/life.lua` | ruft `cheer.step` vor der Lesung der Energie; die Flammentürme wachsen und das Publikum springt höher (`cheer.boost`), nur mit Anstieg |
+| `game/core/environment/life.lua` | ruft `cheer.step` vor der Lesung der Energie; die Flammentürme wachsen und das Publikum springt höher (`cheer.boost`), nur mit Anstieg (**AP-17:** nur noch die Flammen; das Publikum liest `crowd.boost`) |
 | `game/core/feedback/effects.lua` | `confetti` und `celebrate`: das Konfetti beim Zieleinlauf eines Menschen-Karts, aus dem vorhandenen Pool, Rang des Spielers (AP-11), nie in einer Wiedergabe |
 | `game/content/foundation/vfx.json`, `vfx.lua` | das Profil (nur Iron Chorus) |
 | `game/main/devcap.lua` | **nur Entwicklung**: `CAPFX` zeigt `cheer` und `celebrated`; `racing.cap_fx_arena_off=1` nimmt die Atmosphäre im selben Build weg (A/B) |
@@ -219,7 +219,7 @@ Die Strecke ist schon **dicht und rau**: Flammenpylonen mit Glut, Neon, Banner, 
 | `strikes.color` | (1,0 / 0,72 / 0,3) | warmes Orange-Gelb; **nie eine rote Fläche** |
 | `cheer.go` / `final_lap` / `finish` / `route_landing` | 0,5 / 0,35 / 0,8 / 0,9 | Ziel des Schwalls je Ereignis (der erreichte Höchstwert liegt bei etwa vier Fünfteln davon) |
 | `cheer.attack` / `decay` / `cap` / `calm` | 6 / s, 1,6 s, 1,3, 0,4 | Anstieg, Zeitkonstante, Gesamtdeckel der Energie (Iron Chorus: 2,0 s und 1,6), Faktor bei reduziertem Blitzen oder reduzierter Bewegung |
-| `cheer.flame` / `crowd` / `energy` | 0,5 / 0,8 / 0,5 | Flammen wachsen um `0,5 · Schwall`, die Terrassen springen um `0,8 · Schwall` höher, **die Energie nimmt nur die Hälfte** (Neon und Lichtinseln lesen sie; Iron Chorus: alles) |
+| `cheer.flame` / `crowd` / `energy` | 0,5 / 0,8 / 0,5 | Flammen wachsen um `0,5 · Schwall`, die Terrassen springen um `0,8 · Schwall` höher (**AP-17: entfernt, Gruppenreaktion**), **die Energie nimmt nur die Hälfte** (Neon und Lichtinseln lesen sie; Iron Chorus: alles) |
 | Gate-Profil `press_strike` | `polled`, Signal, `max_active` 3, Qualitätsanteil `sparks`, reduziertes Blitzen: ruhig, halb | die Funken gehen durch dasselbe Gate wie alle Cues (Budget, Qualitätsstufe, Zugänglichkeit) |
 
 Eine Strecke ohne `strikes` und `cheer` hat **nichts davon**.
@@ -299,7 +299,7 @@ Geändert oder neu: `game/core/feedback/strikes.lua` (neu), `game/core/feedback/
 
 ## 2.11 Grenzen und offene Entscheidungen
 
-* **Der Schwall ist klein** (2.7): wo die Flammen und Terrassen nicht im Bild stehen, sieht der Spieler fast nichts davon; die Helligkeit steigt um wenige Prozent. Wer ihn **deutlicher** will, hat die Zahlen `flame`, `crowd` und `go`/`finish`/`route_landing` im Profil (eine Zeile je Zahl, kein Code); die Grenze, ab der er rote Flächen auf Fahrbahnrand und Abkürzung liest, wurde **nicht** gemessen (`NOT MEASURED`).
+* **Der Schwall ist klein** (2.7): wo die Flammen und Terrassen nicht im Bild stehen, sieht der Spieler fast nichts davon; die Helligkeit steigt um wenige Prozent. Wer ihn **deutlicher** will, hat die Zahlen `flame`, `crowd` (seit AP-17 entfernt: das Publikum steht in `05-crowd-and-event-reactions.md`) und `go`/`finish`/`route_landing` im Profil (eine Zeile je Zahl, kein Code); die Grenze, ab der er rote Flächen auf Fahrbahnrand und Abkürzung liest, wurde **nicht** gemessen (`NOT MEASURED`).
 * **Die Funken stehen am Fuß des Stempels**, nicht auf der freien Hälfte; ein Kart, das neben dem Stempel durch die freie Hälfte fährt, sieht sie am Rand des Bildes und über der getroffenen Hälfte. Sie sind klein im Verhältnis zur Presse (ein Büschel von 3 m Länge); eine größere Wolke (Staub, Rauch) wurde **nicht** gebaut (Aufgabe: kein zusätzlicher Nebel).
 * **Landung auf der Abkürzung im Zwölferfeld mit dem Experten-Bot:** nicht gefilmt (er nahm die Abkürzung nicht); Beleg aus dem Review-Start (2.7). Die KI-Karts auf der Abkürzung lösen nichts aus (nur Menschen-Karts).
 * **Riff-Rewind-Wiedergabe:** die Funken und der Schwall kommen **bewusst nicht** in der Wiedergabe (`NOT TESTED` in der Engine; im Test belegt: kein Aufschlag, kein Jubel).

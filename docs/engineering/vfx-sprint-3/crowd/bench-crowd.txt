@@ -1,0 +1,8 @@
+crowd.step per frame, no event (19 blocks, cathedral_of_ash)          -      0.751
+crowd.step per frame, a reaction going on             -      0.755
+crowd.new + one event that reaches a tribune          -    110.238
+crowd.boost per block and frame                       -      0.234
+crowd.step per frame, no event (11 blocks, iron_chorus)          -      0.785
+crowd.step per frame, a reaction going on             -      0.792
+crowd.new + one event that reaches a tribune          -     77.638
+crowd.boost per block and frame                       -      0.413

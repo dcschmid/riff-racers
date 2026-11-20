@@ -167,7 +167,7 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 
 | Punkt | Status | Folge |
 |---|---|---|
-| Überholen als Bus-Ereignis | **`BLOCKED`** | die einzige Erkennung hängt am Reaktions-Controller (nicht verlässlich); eine verlässliche gehört in den Rennablauf (Gameplay, eingefroren). Ohne Freigabe kein Überhol-Effekt |
+| Überholen als Bus-Ereignis | **`BLOCKED`** | die einzige Erkennung hängt am Reaktions-Controller (nicht verlässlich); eine verlässliche gehört in den Rennablauf (Gameplay, eingefroren). Ohne Freigabe kein Überhol-Effekt am Bus (AP-17: nur die Zuschauer-Ableitung aus dem Rang, siehe `05-crowd-and-event-reactions.md`) |
 | Drift-Ende ohne Boost | `NOT_IMPLEMENTED` | aus der fallenden Kante von `kart.drifting` ableiten (live und in der Wiedergabe möglich) |
 | Position und Oberfläche im Ereignis | nicht vorhanden | Effekt liest `session.karts[driver_id]`, reicht `surface` an den Helfer |
 | Kollisionen, Box, Gefahr in der Wiedergabe | `NOT IMPLEMENTED` | die Aufnahme hält sie nicht fest |
@@ -199,10 +199,11 @@ Die Wiedergabe hat einen leeren Bus. **Folge:** Effekte, die nur auf Bus-Ereigni
 | AP-14 Into the Cathedral, monumentale Tiefe | `tracks.<id>.atmosphere.motes` und `accents` (neu) | **Umgesetzt (`04-metal-world-effects.md` Abschnitt 3)**: zwei Teile aus den Knoten der Strecke (`game/core/environment/depth.lua`): Extra-Ember-Quellen für `fx.new` (der vorhandene Effekt, dasselbe Budget und dieselben Regeln wie die Flammen, Tönung nach dem `play`) und Lichtinseln für `lighting.lua`; ein Tiefenbeleg in der Engine (Quelle unter der Fahrbahn unsichtbar); kein Takt, kein Nebel, keine Geometrie |
 | AP-15 Thunderforge, Schmiede, Funken, Dampf | `tracks.<id>.atmosphere.strikes.ids` (neu) und `steam` (neu) | **Umgesetzt (`04-metal-world-effects.md` Abschnitt 4)**: `strikes` benennt die Gefahren (`ids`) und gilt jetzt für die zwei Stahlhämmer; `steam` löst aus den Daten die Schlote der Dampfventile auf (`game/core/environment/steam.lua`) und `fx.lua` spielt dort den vorhandenen Einmal-Staubeffekt (`extras` der Art `puff`) auf der Kante des Zykluszählers der Gefahr, im gemeinsamen Emitter-Budget, getönt nach dem `play`; ohne Schlot kein Puff; kein neues Asset, keine neue Fabrik |
 | AP-16 Frostfire Run, Frost ohne Limitüberschreitung | `tracks.<id>.atmosphere.strikes.debris` (neu) und `ash` (neu) | **Umgesetzt (`04-metal-world-effects.md` Abschnitt 5)**: `strikes` kann statt Funken **Eisstücke** des Funkenpools werfen (`debris`, `accent`), für die zwei fallenden Eisschelfe; `steam.lua` hat die zwei Teile `steam` und `ash` (derselbe Puff-Quellentyp von `fx.lua`, die Quelle muss auf der **Seite der Gefahr** stehen; das Puff-Objekt wird vor dem `play` zum Kart gedreht, weil der Staubeffekt nur einen Emitter hat); Kapazität vor und nach mit Imani und zwölf Fahrern in 5.3: kein Limit überschritten, keine Modell-Komponente, keine Fabrik |
-| AP-17/18 | `decoration` | erste echte Dekorationsprofile |
+| AP-17 Gruppenbasierte Zuschauerreaktionen | `tracks.<id>.atmosphere.crowd` (neu), `cheer.crowd` (entfernt) | **Umgesetzt (`05-crowd-and-event-reactions.md`)**: ein Zustandsleser (`game/core/environment/crowd.lua`, wie `cheer.lua`: Kanten von `race.go_serial`, `laps`, `finished`, `position`, `grounded`; kein Hörer, nichts ins Rennen geschrieben) fasst die springenden Blöcke zu Flächen zusammen und lässt sie auf Start, letzte Runde, Ziel, Überholen und Landung antworten, mit eigener Verzögerung, Stärke und Sprungphase je Block (Hash der Kennung), Priorität, Abklingzeit und höchstens vier Flächen zugleich; kein neues Objekt, keine neue Fabrik; Meisterschaft `NOT IMPLEMENTED` |
+| AP-18 (früher „AP-17/18“) | `decoration` | erste echte Dekorationsprofile |
 | AP-19 | Budgets, `quality` | Startwerte messen |
 | AP-20 | `reduced` | Anbindung an die Einstellungen, ohne neue Option (Sprint-2-Schnittstelle) |
-| Überholen | `BLOCKED` | Entscheidung des Inhabers |
+| Überholen | `BLOCKED` | Entscheidung des Inhabers (AP-17: die Zuschauer leiten es allein aus dem Rang ab, ohne Bus-Ereignis und ohne den Rennablauf zu berühren; `05-crowd-and-event-reactions.md` Abschnitt 6) |
 
 ## 12. Reproduktion und Rollback
 
