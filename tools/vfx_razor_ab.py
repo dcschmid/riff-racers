@@ -18,6 +18,7 @@ Scenes (what is switched off in `off`, with racing.cap_fx_arena_off=<what>; ever
   icefall the two falling shelves of ice of the Frozen Fang from 55 m before the first one (strikes: the chips of ice where a shelf lands), 9 s
   frostsvents the two steam vents of the Frostfire Collapse climb (steam: the pale puffs), 9 s
   lava    the two lava vents of the Inferno Rift run-up (ash: the hot puffs), 8 s
+  fall_ice / fall_rock / fall_ruin   the falling blocks (the dust of their telegraph and their landing) of Frostfire Run, Thunderforge and the Cathedral; `off` = racing.cap_dust_face=0 (not turned to face the kart)
 
 Both films carry the game's own race clock in the HUD, so a race second maps to a frame of each film (two HUD reads per film fix the line, 60.0 frames per second to within a frame);
 the logs (CAPSTRIKE, CAP rows, CAPFX with the swell) tell what the game did, the films tell what the player saw. Every still is exactly what the player sees (HUD included).
@@ -54,6 +55,10 @@ SCENES = {
     'icefall': dict(track='frostfire_run', off='strikes', start_distance=395.0, seconds=10, laps=1, lap=0, drive=[]),
     'frostsvents': dict(track='frostfire_run', off='steam', start_distance=1495.0, seconds=9, laps=1, lap=0, drive=[]),
     'lava': dict(track='frostfire_run', off='ash', start_distance=1040.0, seconds=8, laps=1, lap=0, drive=[]),
+    # (AP-16 follow-up) the dust of the falling blocks (game/core/environment/life.lua): `off` is the same build with racing.cap_dust_face=0 (the dust objects are not turned to face the kart)
+    'fall_ice': dict(track='frostfire_run', off_config='racing.cap_dust_face=0', start_distance=395.0, seconds=10, laps=1, lap=0, drive=[]),
+    'fall_rock': dict(track='machine_reign', off_config='racing.cap_dust_face=0', start_distance=760.0, seconds=10, laps=1, lap=0, drive=[]),
+    'fall_ruin': dict(track='cathedral_of_ash', off_config='racing.cap_dust_face=0', start_distance=235.0, seconds=10, laps=1, lap=0, drive=[]),
 }
 
 
@@ -79,7 +84,7 @@ def run(args):
     if any(c.startswith('racing.weather_preset=') for c in args.extra):
         configs = [c for c in configs if c != 'racing.weather=off']      # (the first of two settings of one key wins: a weather preset needs the `off` of the dry captures gone)
     if args.label == 'off':
-        configs.append('racing.cap_fx_arena_off=' + scene['off'])
+        configs.append(scene['off_config'] if 'off_config' in scene else 'racing.cap_fx_arena_off=' + scene['off'])
     result = {'scene': args.scene, 'label': args.label, 'configs': configs, 'host': host_facts(), 'size': list(SIZE)}
     film = out / ('%s_%s.mp4' % (args.scene, args.label))
     with Engine(out, configs=configs, size=SIZE) as engine:
