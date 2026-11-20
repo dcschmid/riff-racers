@@ -14,6 +14,10 @@ Scenes (what is switched off in `off`, with racing.cap_fx_arena_off=<what>; ever
   Thunderforge (Sprint 3, AP-15; `track` of the scene is machine_reign):
   hammer  the Hammer's two steel heads from 85 m before the first one (strikes: the sparks where a hammer's head lands), 8 s
   vents   the Forge's two steam vents from 70 m before the first one (steam: the puffs at the vent stacks), 9 s
+  Frostfire Run (Sprint 3, AP-16; `track` of the scene is frostfire_run, the autoplay AI drives the player's kart):
+  icefall the two falling shelves of ice of the Frozen Fang from 55 m before the first one (strikes: the chips of ice where a shelf lands), 9 s
+  frostsvents the two steam vents of the Frostfire Collapse climb (steam: the pale puffs), 9 s
+  lava    the two lava vents of the Inferno Rift run-up (ash: the hot puffs), 8 s
 
 Both films carry the game's own race clock in the HUD, so a race second maps to a frame of each film (two HUD reads per film fix the line, 60.0 frames per second to within a frame);
 the logs (CAPSTRIKE, CAP rows, CAPFX with the swell) tell what the game did, the films tell what the player saw. Every still is exactly what the player sees (HUD included).
@@ -47,6 +51,9 @@ SCENES = {
     'hammer': dict(track='machine_reign', off='strikes', start_distance=1350.0, seconds=8, laps=1, lap=0),
     # (the expert bot of the lap probe takes the Furnace Cut, which bypasses the vents on the main loop: the autoplay AI drives the player's kart here, as in the stills of tools/vfx_razor_look.py)
     'vents': dict(track='machine_reign', off='steam', start_distance=958.0, seconds=9, laps=1, lap=0, drive=[]),
+    'icefall': dict(track='frostfire_run', off='strikes', start_distance=395.0, seconds=10, laps=1, lap=0, drive=[]),
+    'frostsvents': dict(track='frostfire_run', off='steam', start_distance=1495.0, seconds=9, laps=1, lap=0, drive=[]),
+    'lava': dict(track='frostfire_run', off='ash', start_distance=1040.0, seconds=8, laps=1, lap=0, drive=[]),
 }
 
 
@@ -68,6 +75,9 @@ def run(args):
     out.mkdir(parents=True, exist_ok=True)
     configs = [*BASE, 'racing.track=' + scene.get('track', 'razorline_riot'), 'racing.difficulty=warm_up', 'racing.weather=off', 'racing.cap_log=1', 'racing.cap_plan=0:chase', 'racing.cap_fx=1',
                *(scene['review'] if scene.get('review') else scene['drive'] if 'drive' in scene else ['racing.lap_probe=expert', 'racing.lap_probe_laps=%d' % scene['laps'], 'racing.rewind_probe=1'])]
+    configs += args.extra
+    if any(c.startswith('racing.weather_preset=') for c in args.extra):
+        configs = [c for c in configs if c != 'racing.weather=off']      # (the first of two settings of one key wins: a weather preset needs the `off` of the dry captures gone)
     if args.label == 'off':
         configs.append('racing.cap_fx_arena_off=' + scene['off'])
     result = {'scene': args.scene, 'label': args.label, 'configs': configs, 'host': host_facts(), 'size': list(SIZE)}
@@ -183,6 +193,7 @@ def main():
     r.add_argument('--scene', required=True, choices=sorted(SCENES))
     r.add_argument('--label', required=True, choices=('on', 'off'))
     r.add_argument('--out', required=True)
+    r.add_argument('--extra', nargs='*', default=[], help='more engine configs, e.g. racing.weather=on racing.weather_preset=heavy_snow (AP-16: the effects with the weather system)')
     r.add_argument('--size', default='1280x720', help='the window and the film: 1280x720 (default) or 1280x800, the two target resolutions (AP-15)')
     c = sub.add_parser('hud')
     c.add_argument('--scene', required=True, choices=sorted(SCENES))

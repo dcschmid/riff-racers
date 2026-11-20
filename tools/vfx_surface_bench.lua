@@ -389,3 +389,55 @@ do
     for _=1,2000 do steam.puffs(track) end
     print(string.format("%-44s %10s %10.3f","steam.puffs (once per race)","-",(os.clock()-clock)/2000*1e6))
 end
+
+-- AP-16: what Frostfire Run's four vent puffs (game/core/environment/steam.lua parts `steam` and `ash` -> fx.lua `extras` of kind `puff`, checked EVERY frame against the vent hazards' cycle) and the chips of its two
+-- falling shelves of ice (game/core/feedback/strikes.lua with `ids` and `debris`) cost the CPU per FRAME: the real life entries of the track (22 flames, 20 sparks, 20 plumes ...), a kart beside the steam vents, the
+-- race clock running across their bursts. Mocked Defold API (nothing is drawn).
+do
+    local objects=0
+    package.loaded["game.core.environment.fx"]=nil
+    factory={create=function() objects=objects+1;return {} end}
+    particlefx={play=function() end,stop=function() end,set_constant=function() end}
+    package.loaded["game.render.quality"]={current=function() return {prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1} end}
+    package.loaded["game.core.preferences.runtime"]={get=function() return false end}
+    local fx=require "game.core.environment.fx"
+    local steam=require "game.core.environment.steam"
+    local strikes=require "game.core.feedback.strikes"
+    local catalog=require "game.content.catalog"
+    local query=require "game.core.track.query"
+    local data=require "game.content.foundation.vfx"
+    local item=catalog.track("frostfire_run")
+    local track=require(item.runtime_module);query.prepare(track)
+    local life=require "game.worlds.metal.frostfire_run.life"
+    local vent=track.points[206]
+    local function bench_fx(extras)
+        return median(function()
+            local state=fx.new(life,nil,nil,extras)
+            local session={track=track,clock={time=30},karts={{x=vent.x,y=0,z=vent.z}}}
+            local clock=os.clock()
+            for i=1,FRAMES do session.clock.time=30+i*DT;fx.step(state,session,DT) end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+    end
+    local puffs=steam.puffs(track)
+    print(string.format("%-44s %10s %10.3f","fx.step per frame (the track's life)","-",bench_fx({})))
+    print(string.format("%-44s %10s %10.3f","fx.step per frame (+ "..#puffs.." vent puffs)","-",bench_fx(puffs)))
+    local function bench_strikes(profile)
+        local saved=data.tracks.frostfire_run.atmosphere
+        if not profile then data.tracks.frostfire_run.atmosphere=nil end
+        local result=median(function()
+            local state=strikes.new({track=track})
+            local session={track=track,clock={time=50},karts={{x=0,z=0}},humans={},race={},mode="solo"}
+            local clock=os.clock()
+            for i=1,FRAMES do session.clock.time=50+i*DT;strikes.step(state,session,function() end) end
+            return (os.clock()-clock)/FRAMES*1e6
+        end)
+        data.tracks.frostfire_run.atmosphere=saved
+        return result
+    end
+    print(string.format("%-44s %10s %10.3f","strikes.step per frame (no profile)","-",bench_strikes(false)))
+    print(string.format("%-44s %10s %10.3f","strikes.step per frame (the ice falls' ids)","-",bench_strikes(true)))
+    local clock=os.clock()
+    for _=1,2000 do steam.puffs(track) end
+    print(string.format("%-44s %10s %10.3f","steam.puffs (once per race)","-",(os.clock()-clock)/2000*1e6))
+end
