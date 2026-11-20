@@ -1,6 +1,6 @@
-# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität), AP-14 Into the Cathedral (monumentale Tiefe)
+# Sprint 3 (Partikel-FX und lebende Strecken) — Metal-Welt-Effekte: AP-12 Iron Chorus (Arena-Atmosphäre), AP-13 Razorline Riot (kontrollierte Intensität), AP-14 Into the Cathedral (monumentale Tiefe), AP-15 Thunderforge (Schmiede, Funken, Dampf)
 
-Stand: 2026-11-20. Pakete AP-12 bis AP-14 (Phase D, Größe S). Dieses Dokument wächst mit den Streckenpaketen AP-15 und AP-16 (je ein Abschnitt je Strecke); Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
+Stand: 2026-11-20. Pakete AP-12 bis AP-15 (Phase D, Größe S). Dieses Dokument wächst mit dem Streckenpaket AP-16 (ein Abschnitt je Strecke); Abschnitt 1 ist Iron Chorus (AP-12), Abschnitt 2 Razorline Riot (AP-13), Abschnitt 3 Into the Cathedral (AP-14; Bilder in `cathedral/`), Abschnitt 4 Thunderforge (AP-15; Bilder in `thunderforge/`). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 11, Rohdaten in `iron-chorus/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED` oder `NOT IMPLEMENTED`.
 
 # 1. Iron Chorus
 
@@ -448,3 +448,173 @@ Geändert oder neu: `game/core/environment/depth.lua` (neu), `fx.lua`, `life.lua
 * **`NOT TESTED`:** OpenGL, Co-op-Splitscreen (die Quellen folgen dem ersten Kart, wie die Glut der Flammen), Regen auf Into the Cathedral (Zustand `rain`), reduzierte Bewegung in der Engine (im Test belegt), ein vollständiges Rennen mit zwölf Karts über mehrere Runden in der Engine mit den Effekten (belegt: die erste Runde mit dem vollen Feld, Kamera auf dem Spielerkart und auf Kart 9).
 * **`NOT MEASURED`:** die Bildzeit; die GPU-Zeit der Teilchen und Lichtinseln allein.
 * **Übergabe an AP-15 und AP-16:** `depth.lua` und der Quellentyp „Extra-Quellen“ sind für jede Strecke mit Profil benutzbar (Thunderforge, Frostfire Run): ein Profil, kein Code; die Abstandsregel (30 m zu Fallen, Rampen, Abkürzungsmündern, Boxengasse) steht als Test, der auf die Strecke angepasst werden kann.
+
+
+# 4. Thunderforge (AP-15)
+
+Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 4.10, Bilder und Rohdaten in `thunderforge/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
+
+## 4.1 Kurzfassung
+
+* **Gebaut sind zwei Effekte, beide an echten Quellen der Gefahren der Strecke, keiner frei schwebend, keiner an einen Takt gebunden:** (1) **Funken, wo der Stahlkopf eines Hammers aufschlägt** (`strikes`, die zwei Hämmer `hammer_1` und `hammer_2` der Kurve „The Hammer“): das Modul und die Zahlen der Pressen von Razorline Riot (AP-13), nur mit einem neuen Feld `ids`, das die Gefahren benennt (die beiden fallenden Felsen der Klippenfahrt sind auch Pressen und werfen **keine** Funken); (2) **ein Dampfimpuls aus dem Schlot eines Dampfventils, wenn dessen Ausstoß beginnt** (`steam`, die zwei Ventile `steam_vent_1` und `steam_vent_2` in der Schmiede): der vorhandene Einmal-Staubeffekt (`#fx_dust`), blass getönt, aus der Spitze des Entlüftungsschlots (`tf-vent-stack`), der an der Bande neben dem Ventil steht.
+* **Beide laufen auf dem reinen Rennuhr-Zyklus der Gefahr** (`game/core/track/gimmicks.lua`), demselben, den der Strahl, der Hammerkopf und die Kollision lesen: der Aufschlag und der Ausstoß werden als **Kante des Zykluszählers** gefunden, nicht als Zeitgeber. Nichts wird in das Rennen, die Karts oder die Gefahr geschrieben.
+* **Nicht gebaut** (4.4): ein dritter Effekt („Hitze-Akzent“): die Hitze der Schmiede tragen schon die Lichtinseln für Tiegel, Lavabecken, Fackelstapel und Kühlturm (`overlay.lua`), ein neuer Effekt hätte dort keine neue Quelle; Dampf an den Kühltürmen und Fackelstapeln (weit von der Straße, die Flammen dort rauchen schon); Funken beim Fels; die weißen Dampfstrahl-**Modelle** der Ventile (Gefahrenbild, nicht angefasst).
+* **Gemessen, mit und ohne im selben Build, 60-Bilder-Filme mit der HUD-Uhr als Kalibrierung, beide Zielauflösungen:** die Funken des Hammers sind im Bild als orangeweißer Fächer am Fuß des Hammers zu sehen (`thunderforge/ab-hammer-720.jpg`, `-800.jpg`); die Dampfimpulse als blassgraue Wolke über dem Schlot neben den Strahlen (`ab-vents-720.jpg`, `-800.jpg`). Fläche: Funken 0,22 bis 0,27 % des Bildes, Dampf bis etwa 0,7 % (im Maximum bis 2,9 %, obere Schranke); beides **oberhalb** des Straßenbands vor dem Kart.
+* **Last (12 Karts, 100 s, Engine):** Spielobjekte 1821 → 1823 von 4096, Partikel-Komponenten 32 → 34 von 256 (+2: ein Staubeffekt je Ventil), Modelle und Fabriken unverändert; Partikelecken je Sekundenmessung höchstens 6120 gegen 6072 ohne (+48 = 8 Bildflächen), Zeichenaufrufe höchstens 337 gegen 334; **CPU** +0,64 µs je Bild (Dampf) und +1,57 µs je Bild (Funkenprüfung) in Lua 5.4 (Obergrenze). Bildzeit und GPU-Zeit: `NOT MEASURED`.
+* **Gemessen: die hörbare Musik hat bei 120 BPM eine starke Periodizität (0,854), genau der sichtbare Takt der Strecke (`music.bpm` 120)**; die Phase ist **nicht gemessen**, und die Gefahren laufen ohnehin auf der Rennuhr, nicht auf der Musik: **kein Effekt hier ist auf einen Schlag gelegt**, und wir behaupten keinen (`thunderforge/music-tempo.json`; Hinweis an Sie in 4.11).
+* **Nicht verändert:** Streckenlayout, Hindernisse, Gefahren (Zyklus, Fußabdruck, Kollision), Rampen, Abkürzungen, Boxengasse, Modelle, Himmel, Wetter, Shader, `game.project`.
+
+## 4.2 Quellen gelesen
+
+| Quelle | Inhalt für dieses Paket |
+|---|---|
+| `docs/worlds/machine-reign.md` (Track-Doku, Umbau 2026-10-11, Spiel-/Kollisionsdurchgang 2026-10-13, Integrationsdurchgang 2026-10-14) | Gewitter über einer Bergschmiede bei Nacht, 2467 m über drei Ebenen, 282 Knoten, drei Abkürzungen (Furnace Cut, Maintenance Tunnel, Broken Bridge), ein Sprung mit Zwillingsrampen (The Hammer), Boxengasse; **Gefahren** (120-BPM-Raster, je mindestens eine Sekunde Warnung, mehr als 4,4 m freie Straße, nie mehr als ein Viertel der Geschwindigkeit): ein Lichtbogen, zwei Felsfälle, **zwei Dampfventile**, **zwei Hämmer**; Stimmung: kaltes Sturmblau, dunkler Stahl, das warme Orange der Schmiede (das einzige Feuer); „Feuer“ sind Flammen auf den Schloten, drehende Zahnräder und Manipulatorarme |
+| `audio-handoff/references/WORLD-01_metal-world-1_BIBLE_DE.md` (Entwurf vom 31.10., **neue Vorschläge**) | Setting „gigantische Gipfelschmiede mit Wolkenfronten, Wettermaschinen, Glühöfen“, Palette **Storm Blue / Molten Orange / Iron Black / Electric White**, „Zweite Gefahr: seitliche Dampfausstöße mit gut sichtbarer, früh einsetzender Warnanimation“; die gebaute Strecke weicht ab (Hämmer statt Thunder Coils): **gefolgt wurde der gebauten Strecke** |
+| `game/worlds/metal/machine_reign/{track.json,life.json,overlay.lua}` | 7 Zeitgefahren, 559 Landmarken, 118 Lebenseinträge (7 Flammen mit Glut und Rauch, 6 Rauchfahnen, 1 Funkenquelle am Tiegel, 24 Blitzblätter, 12 Zahnräder, Rotoren und Arme …), Lichtregeln für Portal, Tiegel, Lavabecken, Fackelstapel, Kühlturm, Hammerportal; Regen immer an (`environment.weather`), `music.bpm` 120 |
+| Concept Art | **im Repository nicht gefunden** (`NOT FOUND`): die Identität ist die der Track-Doku |
+| AP-05, AP-11, AP-13, AP-14 (diese Dokumente) | Emitter-Budget 52 von 64, Thunderforge hat **Spielraum** im Budget (28 Partikel-Komponenten, höchstens 30 von 52 Emittern in Betrieb), `strikes` mit Gate-Profil `press_strike`, die `extras` von `fx.lua`, die Abstandsregel der Tiefenteile |
+
+## 4.3 Bestand und Befund
+
+**Wo die Schmiede arbeitet** (reale Anlagen der Strecke, Rundenmeter = Bogenlänge der Knoten, 2455 m):
+
+| Anlage | Stelle | Was schon an ihr passiert |
+|---|---|---|
+| Tiegel (46 m) mit Lavabecken, Hochofen, Schmiedemaschinen | Schmiede, Meter 967 bis 1140 | Flamme, Glut, Rauch und eine Funkenquelle an der Tiegelspitze, Lichtinseln (Tiegel 46 m Radius, Lava 34 m) |
+| Fackelstapel (3), Schornsteine (3), Kühltürme (2) | 70 bis 90 m neben der Straße | Flammen mit Glut und Rauch (7), Rauchfahnen (6), Lichtinseln |
+| **Dampfventile** `steam_vent_1`, `_2` mit Entlüftungsschlot (`tf-vent-stack`, 6,5 m) | Schmiede, Meter 1027 und 1071, links an der Bande | Gitter + Warnlampe, zwei **weiße Dampfstrahl-Modelle** wachsen im Ausstoß (1,2 s von 4 s); der Schlot steht still |
+| **Hämmer** `hammer_1`, `_2` unter Hammerrahmen (18 m) | The Hammer, Meter 1434 und 1443, auf gegenüberliegenden Seiten | ein Stahlkopf fällt aufs Pflaster (Warnlampe, Schatten, 4 s Zyklus); **der Aufschlag ist stumm** |
+| Felsfälle `rockfall_1`, `_2` | Klippenfahrt, Meter 837 und 867 | fallender Block mit **Staub** oben und beim Aufschlag (`life.lua`) |
+| Lichtbogen `arc_climb` | Blitzanstieg, Meter 397 | Blitz-Modell; keine Funken (der Bogen ist Wetter, keine Anlage) |
+
+**Befund (Standbilder des unveränderten Standes, `ab-*`-Filme „aus“, Kamera auf dem Spielerkart):**
+
+| Befund | Folge |
+|---|---|
+| Der Hammerkopf trifft das Pflaster **ohne jede Spur**: kein Funke, kein Staub | ein Stahlkopf auf Asphalt ist die eine Anlage der Strecke, die Funken werfen müsste |
+| Der **Schlot** des Ventils steht still, während zwei weiße Strahlen aus dem Gitter schießen | der Dampf hat keine sichtbare Quelle am Schlot; ein Impuls dort erklärt, woher der Dampf kommt |
+| Die Dampfstrahlen sind **dicke, rein weiße Modelle** (im Bild „Zähne“), bei Annäherung ein großer heller Fleck | **Gefahrenbild, nicht angefasst**; der Dampfimpuls steht daneben, nicht darüber (4.7); Hinweis in 4.11 |
+| Der Experten-Bot des Rundenprobe-Werkzeugs nimmt den **Furnace Cut** und fährt an den Ventilen vorbei | die Filme der Ventile nutzen den Autoplay-Fahrer (`tools/vfx_razor_ab.py` Szene `vents`) |
+| Regen (CPU-Emitter), 24 Blitzblätter und die Weltlichter laufen immer | der Diff zweier Läufe zeigt Regen und Blitz, **jeder** Vergleich ist deshalb ein Bildvergleich mit Ausschnitt, kein Pixelvergleich des ganzen Bildes |
+
+## 4.4 Entscheidung: was gebaut wird und was nicht
+
+| Kandidat | Entscheidung | Grund |
+|---|---|---|
+| **A. Funken am Hammerkopf** (`strikes`, `ids` = beide Hämmer) | **gebaut** | echte Quelle (Stahl auf Asphalt), echter Zyklus, vorhandenes Modul und der vorhandene 18-Eintrag-Pool: kein neues Objekt, kein neuer Emitter |
+| **B. Dampfimpuls am Schlot** (`steam`, vorhandener Staubeffekt, getönt) | **gebaut** | echte Quelle (der Schlot neben dem Ventil, 6,5 m hoch an der Bande), echter Zyklus (Beginn des Ausstoßes), ein Emitter je Puff, im gemeinsamen Budget; kein neues Asset, keine neue Fabrik (`#fx_dust` steht in jeder Rennkollektion) |
+| Funken beim Felsfall | **nein** | ein Fels wirft Staub, und den hat er schon (`life.lua`); Funken wären ohne Quelle |
+| Dritter Effekt „Hitze-Akzent“ (Embers am Lavabecken, Lichtinsel) | **nein** | die Lichtinseln für Tiegel, Lava, Fackelstapel und Kühlturm gibt es schon, das Lavabecken liegt 30 m **unter** der Straße; ein Effekt dort wäre Dekoration ohne neue Quelle und mit nachgewiesenem Platzbedarf im Budget |
+| Dampf an Kühltürmen und Fackelstapeln | **nein** | 80 bis 90 m von der Straße, die Rauchfahnen dort gibt es schon |
+| flächige Dampfwand, Nebel über der Schmiede, Dauerfeuer | **nein** | die Aufgabe verbietet Wände und frei schwebende Emitter; unklare Gefahrenzonen |
+| Änderung der Dampfstrahl-Modelle, der Hammerköpfe, der Lichtregeln | **nein** | Gefahrenbild und Modelle (Sprint 1), `overlay.lua`/`life.json` sind erzeugt/eingefroren |
+| Effekt im Takt der Musik | **nein** | die Phase der Musik zur Rennuhr ist nicht gemessen (4.1) |
+
+## 4.5 Das Thunderforge-Effektprofil (`game/content/foundation/vfx.json`, `tracks.machine_reign.atmosphere`)
+
+| Teil | Feld | Wert | Bedeutung |
+|---|---|---|---|
+| `strikes` | `kinds` / `ids` | `["press"]` / `["hammer_1","hammer_2"]` | nur die zwei Stahlhämmer, nicht die Felsfälle |
+| `strikes` | `near`, `count`, `speed`, `up`, `height`, `scale`, `life` | 60 m, 12, 8 m/s, 3,2 m/s, 0,12 m, 3,0, 1,5 | die Zahlen von Razorline Riot (dort gemessen: kleiner war ab 25 m nicht zu sehen) |
+| `strikes` | `color` | (1,0 / 0,8 / 0,42) | Stahl auf Asphalt: orangegelb, nie rot |
+| `steam` | `kind` / `hazards` | `burst` / `["steam_vent_1","steam_vent_2"]` | die zwei Dampfventile |
+| `steam` | `landmark` / `within` | `tf-vent-stack` / 16 m | der Schlot, der innerhalb von 16 m vom Knoten der Gefahr steht; **ohne Schlot kein Puff** |
+| `steam` | `height` / `scale` | 6,6 m / 2,4 | Spitze des Schlots (6,5 m hoch); 2,4-mal die Größe des Staubeffekts (bei 1,4 war der Puff aus 60 m nur etwa 25 Bildpunkte groß: gemessen) |
+| `steam` | `tint` / `min_smoke` | (1,7 / 1,8 / 2,0 / 1,0) / 0,4 | blass, kühl, nie warm; die niedrigste Qualitätsstufe (Rauchanteil 0,30) lässt die Puffs weg, alle anderen zeigen beide |
+
+**Quellpositionen** (aus den Daten der Strecke aufgelöst; Rundenmeter = Bogenlänge der Knoten):
+
+| Gefahr | Knoten / Meter | Takt (Rennuhr) | Quelle (x, y, z) |
+|---|---|---|---|
+| `steam_vent_1` | 118 / 1027 | Ausstoß beginnt bei 2,3 s + 4 s·n (Warnung 1,0 s, Strahl 0,3 + 0,9 s, Rückzug 0,5 s) | Schlot (−497,9 / 36,6 / 2,3), Sockel (−498 / 30 / 2) |
+| `steam_vent_2` | 124 / 1071 | 4,3 s + 4 s·n (Versatz 2,0 s) | Schlot (−500,1 / 36,6 / −56,4) |
+| `hammer_1` | 166 / 1434 | Aufschlag bei 2,6 s + 4 s·n | Innenseite des Kopfes (−359,8 / Straßenhöhe / −221,2), Seite +1, Reichweite 8 m |
+| `hammer_2` | 167 / 1443 | 4,6 s + 4 s·n (Versatz 2,0 s) | (−369,3 / Straßenhöhe / −211,9), Seite −1 |
+
+Abstand zu allem, was der Spieler lesen muss (gemessen an den realen Daten, vom Test mit **mindestens 25 m** gefordert): Schlot 1 → Mund des Furnace Cut **52 m**, Schlot 2 → Ende des Furnace Cut **48 m**, Hammer 1 → Zwillingsrampe **64 m**, Hammer 2 → **76 m**; zur Boxengasse mehr als 700 m, zu Boostfeldern und den anderen Mündern der Abkürzungen mehr als der Test fordert. Die Hämmer und die Ventile liegen mehr als 60 m auseinander.
+
+## 4.6 Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/feedback/strikes.lua` | `cfg.ids` (optional): nur diese Gefahren der Art; ohne `ids` verhält sich Razorline Riot wie vorher |
+| `game/core/environment/steam.lua` (neu) | reine Funktionen: `puffs(track)` löst die Quellen aus den Daten auf (Schlot = nächste Landmarke des Profils innerhalb `within` m vom Knoten der Gefahr, sonst keine Quelle), `cycle`/`begins` (der Zykluszähler des Ausstoßes), `stack`, `hazard`; liest nur Daten, schreibt nichts, kein Hörer, kein Objekt; derselbe Entwicklungsschalter wie die anderen Teile |
+| `game/core/environment/fx.lua` | `extras` der Art `puff`: ein Staubobjekt je Quelle (gestoppt angelegt, die Tönung **nach** dem `play`), `puffs(state,session)` je Bild: Kante des Zykluszählers (`steam.cycle`), nur im Bereich (110 m), nur wenn die Qualitätsstufe es zeigt, **nicht** bei reduzierter Bewegung, nur wenn das gemeinsame Budget von 52 Emittern es erlaubt (die lebenden Puffs zählen mit); eine Uhr, die zurückging oder sprang, ist ein neuer Blick, kein Ausstoß; `reset` räumt auf |
+| `game/main/bootstrap.script` | reicht `steam.puffs(track)` zu den Tiefenquellen an `life.new` weiter (3 Zeilen) |
+| `game/content/foundation/vfx.json`, `vfx.lua` | das Profil |
+| `game/main/devcap.lua` | **nur Entwicklung:** eine Zeile `CAPPUFF` je gespielten Puff; `racing.cap_fx_arena_off=steam\|strikes\|1` (die Teile einzeln aus) |
+| `tools/riff_capacity/spawn.py`, `demand.py` | das Kapazitätsmodell zählt die Puffs (`profile_puffs`: nur Ventile mit Schlot), vorher „UNBEKANNT“ für diese Quelle |
+| Tests, Werkzeuge | 4.8, 4.10 |
+
+Nicht berührt: `game.project`, Shader, Renderdateien, `world_pass.lua`, Streckendaten, `life.json`, Hindernisse, Gefahren, Rampen, Abkürzungen, KI, HUD, Audio und Musik, Riff Rewind, Wetter, Boxenstrategie.
+
+## 4.7 Belege
+
+**Methode.** Dieselben Rennen **einmal ohne und einmal mit** die Teile im **selben Build** (`racing.cap_fx_arena_off=strikes` bzw. `=steam` lässt nur den Teil weg), Vulkan auf der Radeon 890M, **beide Zielauflösungen 1280×720 und 1280×800**, zwölf Karts, Regen an, Qualitätsstufe der Capture-Läufe (MEDIUM). Das Rennen ist deterministisch (Seed 731); gefilmt wurde mit `tools/vfx_razor_ab.py` bei 60 Bildern je Sekunde, jeder Film trägt die Rennuhr der HUD, **zwei Ablesungen je Film** (erstes und letztes Bild) legen die Zuordnung Bild ↔ Rennsekunde fest; ein Paar „aus | an“ ist ein Paar **desselben Augenblicks** auf wenige Hundertstelsekunden (die HUD-Uhren stehen in jedem Bild: Hammer 720: an 56,60 → 64,60, aus 56,70 → 64,66; 800: an 56,66 → 64,65, aus 56,68 → 64,65; Ventile 720: an 40,68 → 49,65, aus 40,68 → 49,66; 800: an 40,68 → 49,66, aus 40,70 → 49,68). **Zwei Zwischenstände stehen im Verlauf:** (a) Standbilder des Rundenmeter-Werkzeugs waren für diese Augenblicke unbrauchbar (die Aufnahme liegt 0,25 s hinter dem gemeldeten Rennzeitpunkt, und die Streuung ist ±0,1 s: ein Bild zeigte die Uhr 0:58,46 für einen gemeldeten Augenblick von 58,72, **vor** dem Aufschlag), deshalb der Film; (b) die **erste Fassung des Dampfimpulses lief nie**: das Qualitäts-Preset der Capture-Läufe hat den Rauchanteil 0,65, und der zufällige Rang der beiden Quellen (0,92 und 0,78) schloss beide aus; behoben mit der Mindeststufe `min_smoke` (4.5), die zwei Quellen nicht von einem Zufallsanteil abhängig macht. Die erste Größe (Maßstab 1,4) war aus 60 m nur 25 Bildpunkte groß und wurde auf 2,4 gesetzt.
+
+**Hammerfunken** (`thunderforge/ab-hammer-720.jpg`, `ab-hammer-800.jpg`; Zeilen 0,10 / 0,25 / 0,40 s nach dem Aufschlag von `hammer_1` bei Rennsekunde 58,6, links aus, rechts an): `CAPSTRIKE` meldet den Aufschlag bei 58,6 s (12 Funken, Rang 1: ein menschliches Kart in 60 m, nicht in 25 m) und von `hammer_2` bei 60,6 s (12 Funken, Rang 2). Im Bild: **ein Fächer aus orangeweißen Funken am Fuß des Hammers auf der Fahrbahn**, nach 0,25 s breiter, nach 0,4 s fast verglüht; im „aus“-Bild ist an derselben Stelle nichts. Größter heller Zuwachs im Ausschnitt: **2 000 bis 2 800 Bildpunkte = 0,22 bis 0,27 % des Bildes** (720 und 800; gemessen ohne das strenge HUD-Uhr-Tor von `vfx_diff_compare.py`, das Paare mit 0,02 bis 0,04 s Versatz verwirft: obere Schranken), bei 39 bis 50 % der Bildhöhe, also **oberhalb des Straßenbands vor dem Kart** (das Band beginnt bei 55 %). Der Hammerkopf, seine Warnlampe, der Schatten und die Straßenmarkierung bleiben frei.
+
+**Dampfimpulse** (`ab-vents-720.jpg`, `ab-vents-800.jpg`; Zeilen 0,3 / 0,6 / 0,9 s nach dem Ausstoß von `steam_vent_2` bei 44,3 s): `CAPPUFF` meldet je einen Puff bei 38,3, 42,3, 44,3, 46,3 und 48,3 s (`steam_vent_1` alle 4 s ab 2,3 s, `steam_vent_2` ab 4,3 s, nur solange das Kart im Bereich der Stufe ist: 110 m bei HIGH, 99 m bei MEDIUM). Im Bild: **eine blassgraue Wolke über dem Schlot**, gleichzeitig mit den weißen Strahlen, nach 0,6 s am größten, nach 0,9 s verflogen; die Strahl-Modelle und das Gefahrenfeld auf der Straße sind **unverändert** und bleiben die klare Warnung. Fläche des größten Zuwachses: 0,45 bis 0,73 % des Bildes bei 0,3 s und 0,9 s, **bis 1,8 bis 2,9 % im Maximum bei 0,6 s** (obere Schranke: die Strahlen wachsen in derselben Zeit, die kleine Zeitstreuung der Paare zählt als Zuwachs mit); Straßenband vor dem Kart (nur die durch die HUD-Uhr bestätigten Paare, 800): 0,34 % bei 0,3 s und 0,013 % bei 0,6 s: **die Wolke deckt die Straße nicht**.
+
+**Kritische Anlagen und die Lesbarkeit:**
+
+| Anlage / Information | Prüfung | Ergebnis |
+|---|---|---|
+| Dampfventile (Gefahrenfeld, Warnlampe, Strahl-Modelle) | Filme 720 und 800, aus gegen an | unverändert, Wolke daneben und darüber; der Schlot steht an der Bande, 14 m neben der Mitte |
+| Hämmer (Kopf, Lampe, Schatten) | Filme 720 und 800 | unverändert, Funken am Fuß, klein (≈ 0,25 % des Bildes) |
+| Mündern und Enden der drei Abkürzungen (Furnace Cut, Maintenance Tunnel, Broken Bridge) und die Rampen | Abstand der neuen Quellen (Test, ≥ 25 m) | **PASS**, kleinster Abstand 48 m (Schlot 2 → Ende des Furnace Cut) |
+| Boxengasse (Ein-/Ausfahrt, Buchten, Schilder) | Abstand (Test) | **PASS**, mehr als 700 m |
+| Boostfelder, Warnsignale, HUD | Abstand (Test) und die Bilder | **PASS**, HUD, Pfeil, Abstandsanzeige und Gegner in allen Bildern frei |
+| Gegner im dichten Feld | zwölf Karts in den Filmen (der Gegner vor dem Spielerkart, der Verfolger) | lesbar; Funken und Wolke stehen nicht über ihnen |
+
+**Overdraw (Obergrenzen, nur CPU-/Partikelzahlen und Bildfläche; GPU-Zeit `NOT MEASURED`):** ein Puff = **ein Emitter** (`dust_0`, höchstens 14 Teilchen = 14 Flächen, 84 Ecken), 1,7 s lang, höchstens zwei zugleich (die Ventile sind um 2 s versetzt); die Funken sind **undurchsichtige Modelle** des Funkenpools (kein additives Überzeichnen, kein neues Objekt). Die Engine-Zählung (12 Karts, 100 s, einmal je Sekunde): **Partikelecken im Maximum 6120 mit, 6072 ohne, Mittel 2728 gegen 2600, Zeichenaufrufe im Maximum 337 gegen 334, laufende Partikeleffekte im Maximum 13 gegen 8** (`thunderforge/census-on-off.json`); der Regen (vier Emitter) bleibt der größte Posten.
+
+## 4.8 Tests
+
+`tests/vfx_forge.lua` (reine Lua-Logik gegen die **echten** Streckendaten, den **echten** Gefahrenzyklus und den **echten** Code von `strikes.lua`, `effects.lua`, `fx.lua`, `steam.lua`; die Defold-Schnittstelle nach den gemessenen Regeln): **PASS**, 16 108 Prüfungen (≈ 0,2 s); `tests/test_vfx_forge.py` (9): Quelltext-Wächter; angepasst: `tests/vfx_razor.lua`, `tests/vfx_arena.lua`, `tests/test_vfx_razor.py` (Thunderforge hat jetzt `strikes`, aber nur mit `ids`), `tests/test_vfx_depth.py` (die eine `create`-Stelle für Embers **und** Staub), `tests/test_validate_suite.py` (124 Module).
+
+| Fall | Prüft |
+|---|---|
+| Daten | nur Thunderforge hat `steam`; Razorline Riot behält **alle** Pressen (kein `ids`); die Hämmer sind Pressen der Strecke, die Felsfälle auch und stehen **nicht** in `ids`; die Ventile sind `burst`-Gefahren mit `cue steam`, jedes hat einen Schlot in 16 m; Zahlen im vorgesehenen Raum, blass und kühl, nie warm, kein Takt, kein Puls |
+| Zyklus | der Zykluszähler des Ausstoßes wächst genau dann, wenn die Stufe der Gefahr (`gimmicks.stage`) `strike` wird, vier Kanten in vier Perioden, für beide Ventile |
+| Auflösen | Position = Spitze des Schlots; vor und nach dem Vorbereiten der Strecke dieselbe Stelle; andere Strecke, keine Strecke, **kein Schlot: nichts**; der Entwicklungsschalter (`steam`, `1`) lässt sie weg, ein fremder ändert nichts, im Release ist er wirkungslos |
+| Abstand | jede Quelle und jedes Hammerende mindestens 25 m von Rampen, Mündern und Enden der Abkürzungen, Boostfeldern, Boxen-Marken; Ventile und Hämmer mehr als 60 m auseinander |
+| Puff in `fx.lua` | ein Staubobjekt je Quelle, gestoppt, **nichts wird beim Anlegen getönt**, die Tönung **nach dem `play`** auf `dust_0`; je Ausstoß ein Puff (vier Ausstöße, vier Puffs), auf dem Bild, in dem er beginnt; nie ein Aufruf auf einem gestoppten Effekt; weit entfernt nichts; Stufe 0 und 0,30 nichts, 0,45 bis 1,25 beide; reduzierte Bewegung nichts; ein Sprung der Uhr über den Ausstoß oder zurück: ein neuer Blick; Neustart räumt auf; **das gemeinsame Budget (52 Emitter) wird nie überschritten, ein Puff wartet auf einen freien Emitter** |
+| Hämmer durch den echten Funkenpool | der Aufschlag auf dem Bild, in dem der Kopf die Straße erreicht, 12 Funken, **kein** Funke für den Felsfall, ein Aufschlag je Periode, **kein Objekt wird angelegt** |
+
+Quelltext-Wächter (`tests/test_vfx_forge.py`): das Profil nennt keinen Takt und keine freie Quelle; `steam.lua` kennt keinen Bus, keine Musik, kein `factory`/`go`/`particlefx` und schreibt nichts; `fx.lua` hat weiter **drei** Spawn-Stellen, benutzt die vorhandene Staub-Fabrik (jede Rennkollektion hat sie), setzt die Tönung nur nach `play`, findet den Puff auf `steam.cycle`, behandelt eine Uhr, die sprang, als neuen Blick, lässt Puffs bei reduzierter Bewegung und auf der niedrigsten Stufe weg und rechnet sie in das Budget; `strikes.lua` legt nichts an; das Kapazitätsmodell zählt die Puffs.
+
+**Gesamtlauf:** `./tools/defold build` 0 Fehler; `./tools/defold smoke`: `RUNTIME PASS` (fünf Fahrer, Bullet-Rampen, drei gültige Runden); `./tools/validate`: **PASS** in 679 s (132 Lua-Module, 490 Lua-Dateien, 470 Python-Tests).
+
+## 4.9 Last
+
+CPU (`tools/vfx_surface_bench.lua`, Lua 5.4, also eine Obergrenze; echte Lebenseinträge der Strecke): `fx.step` je **Bild** 0,69 µs, mit den zwei Puffs 1,33 µs (**+0,64 µs** je Bild für die Kantenprüfung); `strikes.step` je Bild 0,14 µs ohne Profil, 1,70 µs mit dem `ids`-Profil der Hämmer (**+1,57 µs**, sieben Zeitgefahren); das Auflösen der Quellen 171 µs **einmal je Rennen** (die Landmarken werden einmal durchsucht). Engine (`tools/vfx_lifecycle_run.py`, Thunderforge, Rennen, Drift, Pause, Weiter, zwei Neustarts; 44 Zählungen): Spielobjekte **1823** (bei allen Zählungen gleich, vorher 1821), Partikel-Komponenten **34** (vorher 32), Modelle 278 und Fabriken 140 unverändert, Kollisionsobjekte 925, laufende Partikeleffekte 2 bis 15, Zeichenaufrufe 97 bis 289, **0 Fehler, 0 Probleme im Log**; nichts steigt über die Neustarts. **Capacity-Gate** (`./tools/riff-capacity check --all`): Thunderforge Spielobjekte 1 835 von 4 096 (Szenario „pit“, +2), Partikel-Komponenten 30 von 256 (Modell, „grid“, +2), Modelle 296 von 400, Fabriken 140 von 256 unverändert; das Gesamturteil bleibt „UNKNOWN“ **wie vor diesem Paket** (vier Einstellungen ohne Beweis). Die **Bildzeit** wurde **nicht** verglichen (`NOT MEASURED`, kein Messfenster); die Engine-Zählung der Partikelecken und Zeichenaufrufe (4.7) ist die Annäherung.
+
+## 4.10 Dateien und Befehle
+
+```sh
+python3 tools/validation/run_lua.py tests/vfx_forge.lua                                     # ≈ 0,2 s
+python3 -m unittest tests.test_vfx_forge tests.test_vfx_razor tests.test_vfx_depth tests.test_riff_capacity
+python3 tools/vfx_razor_ab.py run --scene hammer|vents --label on|off --out DIR [--size 1280x800]   # Film, 60 Bilder/s
+python3 tools/vfx_razor_ab.py hud --scene SCENE --dir DIR                                    # die HUD-Uhr des ersten und letzten Bildes
+python3 tools/vfx_razor_ab.py frames --scene SCENE --dir DIR --on A,B --off A,B --times 58.6 --dts=0.1,0.25,0.4
+python3 tools/vfx_diff_compare.py --pairs OFF.png:ON.png,...                                 # Zuwachs, Fläche, HUD-Uhr-Prüfung
+python3 tools/vfx_field_census.py run --out DIR --tracks machine_reign --label on|off [--extra racing.cap_fx_arena_off=1]
+python3 tools/vfx_lifecycle_run.py run --out DIR --tracks machine_reign --retries 2 --census 2
+python3 tools/vfx_music_tempo.py assets/audio/processed/music/gaf/w01_04_thunderforge.ogg --clock-bpm 120
+python3 tools/validation/run_lua.py tools/vfx_surface_bench.lua HEAD                        # CPU
+```
+
+Geändert oder neu: `game/core/feedback/strikes.lua`, `game/core/environment/steam.lua` (neu), `fx.lua`, `game/main/bootstrap.script`, `game/content/foundation/vfx.json`, `vfx.lua`, `game/main/devcap.lua` (nur Entwicklung), `tools/riff_capacity/spawn.py`, `demand.py`, `tests/vfx_forge.lua` (neu), `tests/test_vfx_forge.py` (neu), `tests/vfx_razor.lua`, `tests/vfx_arena.lua`, `tests/test_vfx_razor.py`, `tests/test_vfx_depth.py`, `tests/test_validate_suite.py`, `tools/validation/lua_modules.py`, `tools/vfx_razor_ab.py` (Szenen `hammer` und `vents`, `--size`), `tools/vfx_diff_compare.py` (neu), `tools/vfx_surface_bench.lua`. **Rollback:** `git revert` der AP-15-Commits; nur die Wirkung abschalten: den Schlüssel `steam` und/oder `strikes` unter `tracks.machine_reign.atmosphere` in `vfx.json` löschen und `./tools/assets data` ausführen (eine Strecke ohne Profil verhält sich wie vorher, das Kapazitätsmodell zählt dann keine Puffs).
+
+## 4.11 Grenzen und offene Entscheidungen
+
+* **Die Dampfstrahl-Modelle der Ventile sind dicke, rein weiße Blöcke** (im Bild „Zähne“) und bei Annäherung ein großer heller Fleck: Gefahrenbild und Modell, **nicht** Teil dieses Pakets (Sprint 1, eingefrorene Strecke); die Gefahr bleibt dadurch gut zu lesen, ein weicheres Modell wäre eine **Entscheidung für Sie** (Modellarbeit in der Asset-Pipeline).
+* **Die Musik hat bei 120 BPM eine starke Periodizität (0,854), und die Gefahren laufen im 4-s-Zyklus (8 Schläge): wären Rennuhr und Musik in der Phase bekannt, könnten Hammer und Dampf auf dem Schlag liegen.** Die Phase (wann der erste Schlag der Musik zur Rennuhr liegt) ist `NOT MEASURED`; wir behaupten keinen Gleichklang. **Entscheidung für Sie**, ob ein späteres Paket die Phase misst.
+* **Der Dampfimpuls ist blassgrau**, kein reines Weiß: er soll neben den weißen Strahlen nicht mit ihnen verschmelzen; Größe (`scale`) und Mindeststufe (`min_smoke`) sind zwei Zahlen im Profil.
+* **Die Hämmer haben Rang 1 bei den Funken, wenn das Kart weiter als 25 m entfernt ist** (der Pool vergibt dann niedrigere Plätze: Funken des eigenen Karts gehen vor, gemessen in AP-11/13).
+* **Nur die Qualitätsstufe MEDIUM** (die der Capture-Läufe) wurde in der Engine gesehen; die anderen Stufen sind durch Tests belegt (4.8).
+* **`NOT TESTED`:** OpenGL, Co-op-Splitscreen, das dynamische Wettersystem (Starkregen, die Läufe hatten es aus; der immer laufende Regen der Strecke war an), Riff-Rewind-Wiedergabe in der Engine (die Funken sind dort bewusst aus, der Puff folgt der Weltuhr), reduzierte Bewegung in der Engine (im Test belegt), ein vollständiges Rennen über drei Runden mit den Effekten in der Engine (belegt: die ersten 65 s mit dem vollen Feld von zwölf Karts, die Ausstöße und Aufschläge in ihnen).
+* **`NOT MEASURED`:** Bildzeit; GPU-Zeit der Puffs und Funken allein; die Zahl der Schichten über einem Bildpunkt (die Engine-Zählung der Ecken ist die Annäherung).
+* **`NOT IMPLEMENTED`:** Funken beim Felsfall, ein dritter Effekt, Dampf an Kühltürmen (4.4).
+* **Übergabe an AP-16 (Frostfire Run):** `strikes` mit `ids` und der Quellentyp `puff` (ein Einmaleffekt an einer Landmarke einer Gefahr, auf dem Zykluszähler) sind für jede Strecke mit Profil benutzbar; die Frostfire-Gefahren (`ff-flame-jet`, `ff-ice-fa…`) sind Modelle auf dem gleichen Zyklus.
