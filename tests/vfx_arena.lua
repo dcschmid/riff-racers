@@ -30,7 +30,7 @@ local query=require "game.core.track.query"
 local profile=data.tracks.iron_chorus.atmosphere
 
 -- 1. The data: only Iron Chorus has a profile; it asks for events, not a rhythm.
-for _,id in ipairs({"cathedral_of_ash","machine_reign","frostfire_run","default"}) do local a=data.tracks[id].atmosphere;check(a==nil or (a.cheer==nil and a.confetti==nil and (a.strikes==nil or id=="machine_reign")),id..": no swell, no confetti, no strikes (Into the Cathedral has its own depth parts since AP-14: tests/vfx_depth.lua; Thunderforge strikes only for its two hammers since AP-15: tests/vfx_forge.lua)") end
+for _,id in ipairs({"cathedral_of_ash","machine_reign","frostfire_run","default"}) do local a=data.tracks[id].atmosphere;check(a==nil or (a.cheer==nil and a.confetti==nil and (a.strikes==nil or id=="machine_reign" or id=="frostfire_run")),id..": no swell, no confetti, no strikes (Into the Cathedral has its own depth parts since AP-14: tests/vfx_depth.lua; Thunderforge strikes only for its two hammers since AP-15: tests/vfx_forge.lua; Frostfire Run for its two falling shelves of ice since AP-16: tests/vfx_frost.lua)") end
 check(data.tracks.razorline_riot.atmosphere and data.tracks.razorline_riot.atmosphere.confetti==nil,"Razorline Riot (AP-13) has its own profile but no confetti: its tests are in tests/vfx_razor.lua")
 local c=profile.cheer
 check(c.finish>c.go and c.go>c.final_lap and c.final_lap>0,"the finish is the biggest swell, the last lap the smallest ("..c.finish.."/"..c.go.."/"..c.final_lap..")")

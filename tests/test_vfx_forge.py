@@ -20,6 +20,7 @@ def code(path):
 class VfxForge(unittest.TestCase):
     def test_only_thunderforge_has_the_steam_and_nothing_names_a_rhythm(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
+        # Thunderforge's steam vents (AP-15); Frostfire Run's were tried (AP-16) and are not visible, so no other track has the pale puff
         self.assertEqual(sorted(k for k, v in tracks.items() if 'steam' in v.get('atmosphere', {})), ['machine_reign'])
         profile = {k: v for k, v in tracks['machine_reign']['atmosphere'].items() if k != 'note'}
         self.assertEqual(sorted(profile), ['steam', 'strikes'])
@@ -46,7 +47,9 @@ class VfxForge(unittest.TestCase):
         self.assertNotRegex(source, r'events\.(on|emit)|\bbus\b|audio|music|bpm|beat|socket|os\.clock|os\.time')
         self.assertNotRegex(source, r'\b(factory|go|particlefx|msg)\.', 'it creates, moves and plays nothing')
         self.assertNotRegex(source, r'\b(track|session|profile|h|l)\.[\w\.\[\]]*\s*=(?!=)', 'it writes nothing into the track or the session')
-        self.assertIn('depth.part(track,"steam")', source.replace(' ', ''), 'the same development switch as the other parts')
+        self.assertIn('depth.part(track,name)', source.replace(' ', ''), 'the same development switch as the other parts, once per part')
+        self.assertIn('PARTS={"steam","ash"}', source.replace(' ', ''))
+        self.assertIn('lateral*(h.sideor1)>0', source.replace(' ', ''), 'the stack stands on the hazard\'s side of the road')
         self.assertIn('if l then', source, 'a hazard without a stack beside it gets no source: no free-floating emitter')
 
     def test_the_puff_uses_the_existing_dust_factory_and_is_tinted_after_its_play(self):
