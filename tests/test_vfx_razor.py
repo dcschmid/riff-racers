@@ -20,7 +20,9 @@ def code(path):
 class VfxRazor(unittest.TestCase):
     def test_only_razorline_asks_for_strikes_and_nothing_names_a_tempo(self):
         tracks = json.loads(read('game/content/foundation/vfx.json'))['tracks']
-        self.assertEqual(sorted(k for k, v in tracks.items() if 'strikes' in v.get('atmosphere', {})), ['razorline_riot'])
+        # Razorline Riot's six presses and (AP-15) Thunderforge's two steel hammers, named by `ids`; no other track asks for strikes
+        self.assertEqual(sorted(k for k, v in tracks.items() if 'strikes' in v.get('atmosphere', {})), ['machine_reign', 'razorline_riot'])
+        self.assertIn('ids', tracks['machine_reign']['atmosphere']['strikes'])
         profile = {k: v for k, v in tracks['razorline_riot']['atmosphere'].items() if k != 'note'}
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm')
         self.assertEqual(sorted(profile), ['cheer', 'strikes'], 'no confetti and nothing else on Razorline Riot')

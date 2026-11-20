@@ -37,7 +37,8 @@ class VfxDepth(unittest.TestCase):
     def test_the_extra_embers_use_the_existing_factory_and_are_tinted_on_a_playing_effect(self):
         fx = code('game/core/environment/fx.lua')
         self.assertEqual(len(re.findall(r'factory\.create', fx)), 3, 'the life sources, the precipitation copies and the extra embers: three spawn sites')
-        self.assertEqual(fx.count('FACTORY.embers'), 1, 'the extra embers use the ember factory that every race collection already has')
+        self.assertEqual(fx.count('FACTORY[puff and "dust" or "embers"]'), 1, 'the extra sources use the ember factory (AP-14) and the dust factory (AP-15) that every race collection already has: one create call')
+        self.assertEqual(fx.count('FACTORY.embers'), 0, 'no second create call for the embers')
         new = fx[fx.index('function M.new('):fx.index('local function set(')]
         self.assertNotIn('set_constant', new, 'a constant can only be set on a playing effect: never at creation')
         setter = fx[fx.index('local function set('):]

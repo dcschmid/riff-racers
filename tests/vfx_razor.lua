@@ -36,7 +36,9 @@ local S,C=atmosphere.strikes,atmosphere.cheer
 local IRON=data.tracks.iron_chorus.atmosphere.cheer
 
 -- 1. The data: Razorline Riot has a profile, none of it names a rhythm, every number is in the intended room, the gate profile exists and is a gated polled source.
-for _,id in ipairs({"iron_chorus","cathedral_of_ash","machine_reign","frostfire_run","default"}) do check(data.tracks[id].atmosphere==nil or data.tracks[id].atmosphere.strikes==nil,id..": no press strikes") end
+for _,id in ipairs({"iron_chorus","cathedral_of_ash","frostfire_run","default"}) do check(data.tracks[id].atmosphere==nil or data.tracks[id].atmosphere.strikes==nil,id..": no press strikes") end
+-- (AP-15) Thunderforge asks for strikes too, but only for its two steel hammers (`ids`: tests/vfx_forge.lua); the falling rocks of its Cliff Run are presses and throw nothing
+check(data.tracks.machine_reign.atmosphere.strikes.ids~=nil,"machine_reign: the strikes name their hazards")
 local presses={}
 for _,h in ipairs(track.timed_hazards) do if h.kind=="press" then presses[#presses+1]=h end end
 check(#presses==6,"the Core Pit has six presses ("..#presses..")")
