@@ -1,0 +1,6 @@
+cheer.step per frame, quiet (Cathedral)               -      1.190
+cheer.step per frame, a swell going on                -      1.544
+cheer.flutter per frame, a swell going on             -      0.550
+life.step, all 122 entries, quiet / a swell (35 banners)    309.123    269.150
+life.step, the 35 banners only, quiet / a swell     29.188     72.676
+the extra sway, per banner and frame                  -      1.243

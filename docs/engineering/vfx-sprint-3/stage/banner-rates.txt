@@ -1,0 +1,3 @@
+razorline_riot    own rate 0.50-0.77 Hz, extra sway 1.15-1.77 Hz (x2.3), amplitude 0.26-0.38 rad = 15-22 deg, extra up to 13 deg
+cathedral_of_ash  own rate 0.55-0.82 Hz, extra sway 1.26-1.89 Hz (x2.3), amplitude 0.30-0.42 rad = 17-24 deg, extra up to 14 deg
+frostfire_run     own rate 0.60-0.87 Hz, extra sway 1.38-2.00 Hz (x2.3), amplitude 0.32-0.44 rad = 18-25 deg, extra up to 15 deg

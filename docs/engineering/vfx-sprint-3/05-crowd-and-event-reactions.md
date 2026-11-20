@@ -1,4 +1,4 @@
-# Sprint 3 (Partikel-FX und lebende Strecken) — AP-17: Gruppenbasierte Zuschauerreaktionen
+# Sprint 3 (Partikel-FX und lebende Strecken) — AP-17: Gruppenbasierte Zuschauerreaktionen und AP-18: Bühnenlicht, Banner und Dekoration (Kapitel 13)
 
 Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 11, Bilder und Rohdaten in `crowd/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
 
@@ -273,3 +273,208 @@ racing.cap_fx_arena_off=crowd        # Entwicklungsschalter (nur Entwicklungsbau
 * **Splitscreen mit zwei Menschen:** die Logik behandelt jeden Menschen-Kart, aber die Engine wurde nicht mit zwei Menschen gefahren (`NOT TESTED`).
 * **Autoplay-Abweichung:** die Szenen sind an Rennsekunden ausgerichtet; ein Pixelvergleich mit/ohne ist nicht belastbar (Abschnitt 9).
 * **`game.project`:** nur gelesen, unverändert; das Capacity-Gate zeigt keine Änderung (höchster Wert 77,5 %).
+
+---
+
+# 13. Licht und Banner (AP-18)
+
+Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 13.12, Bilder und Rohdaten in `stage/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
+
+## 13.1 Kurzfassung
+
+* **Status PASS, mit kleiner Wirkung und benannten Lücken.** Die drei Abnahmepunkte sind erfüllt (verstärkt echte Rennmomente: gemessen; kein neues verdecktes Hindernis und kein Renderproblem: gemessen und getestet; keine globale Render-Konfiguration geändert: Shader, `lighting.lua`, `game.project`, Modelle und Lebensdaten sind unberührt). Die Wirkung ist **bewusst ein Tonwert und kein Blitz**: ≈ +1 bis +3 % Bildhelligkeit auf der Spitze des Start-Schwalls, Banner mit 7 bis 11° zusätzlichem Ausschlag, Flammen bis +24 % größer (errechnet: `flame` · Schwall, nicht in Pixeln gemessen).
+* **Gebaut sind vier Dinge, alle aus vorhandenen Zuständen des Rennens und keines an Takt oder Audio gebunden:** (1) der **Schwall** der Arena (AP-12/13) hat jetzt auf **allen fünf** Strecken ein eigenes, kleineres Profil (Cathedral, Thunderforge, Frostfire Run neu): Lichtinseln, emissive Akzente und Flammen antworten dort auf Start, letzte Runde und Ziel; (2) das **Überholen** ist ein kleiner vierter Auslöser (mit der Erkennung der Tribünen aus AP-17, `passes.lua`, einmal je 6 s); (3) die **Banner** (die `*-flag-*`-Fahnen: 5 auf Razorline Riot, 35 auf Cathedral, 28 auf Frostfire Run) bekommen beim Schwall ein **zweites, schnelleres Schwingen** auf ihrem ruhenden Drehpunkt, das auf ihr eigenes Schwingen addiert wird; (4) ein **Fehler im vorhandenen Schwingen der Banner** ist behoben (B-3).
+* **Der gefundene Fehler (B-3):** `native_animation.lua` hat jede native Animation bei **jedem Wechsel der Energiestufe** abgebrochen und neu gestartet, auch bei Einträgen **ohne** `music_gain`, die die Energie gar nicht lesen. Ein Neustart läuft immer zum **unteren** Ende; ein Banner auf dem Weg nach oben kehrte dadurch mitten im Schwung um. Seit AP-13 passierte das bei den fünf Fahnen von Razorline Riot bei jeder Stufe des Schwalls; mit dem neuen Schwall auf Cathedral und Frostfire Run hätte es 63 Banner getroffen. **Im laufenden Spiel gemessen** (Sonde `CAPSWAY`): der erste Entwurf dieses Pakets (die Fahne breiter schwingen lassen, durch Neustart) zeigte eine Änderung des Schritts von 0,43 auf 3,34 Grad je Bild (das 7,8-fache); der Entwurf ist verworfen, der Fehler an der Wurzel behoben.
+* **Das Flattern ist glatt, im Spiel gemessen:** Änderung des Schritts im Schwall gegenüber dem ruhigen Schwingen der Fahne selbst: **0,9- bis 3,0-fach** (zulässig bis 4,2-fach, errechnet aus der zusätzlichen Rate und Größe), in allen zwölf gemessenen Banner-Reihen ohne Sprung. Der Gesamtwinkel steigt von 20,6° auf bis zu 27,6° (Start Cathedral) bzw. 26,7° (Ziel Cathedral).
+* **Keine Abhängigkeit von einem Audio-Takt (Schritt 5):** die neuen Reaktionen lesen nur Zustände des Rennens (`go_serial`, `laps`, `finished`, `position`, Abstand und `pit.state` der Karts); ein Quelltext-Wächter verbietet `audio`, `beat`, `bpm`, `music`, `clock` in `cheer.lua` und `passes.lua`, kein Profilschlüssel nennt einen Takt. Der vorhandene Puls `concert.y` im Shader (148-BPM-Zähler des Spiels, nicht die Musik: 110 BPM, AP-12) ist **unverändert**.
+* **Sprint-2-Optionen respektiert:** `reduced_flashing` und `reduced_motion` senken den Schwall auf das 0,4-fache; unter `reduced_motion` gibt es **gar kein** zusätzliches Banner-Schwingen.
+* **Last:** kein neues Objekt, keine Fabrik, kein Partikel, kein Draw-Call (`factory.create` in `life.lua` bleibt 3; Capacity-Gate unverändert, höchster Wert 77,5 %). CPU (Lua 5.4, Obergrenze): `cheer.step` 1,2 / 1,5 µs je Bild (ruhig / Schwall), `cheer.flutter` 0,55 µs, das zusätzliche Schwingen **≈ 1,2 µs je Banner und Bild**, nur während eines Schwalls (3 bis 5 s). Bildzeit und GPU: `NOT MEASURED`.
+
+## 13.2 Inventar (Schritt 1)
+
+Aus den echten Lebensdaten der fünf Strecken gelesen (`stage/inventory-life-entries.txt`, `stage/light-pools.txt`, `stage/banner-flame-distances.txt`):
+
+| Strecke | Lichtinseln (alle mit `music`-Eintrag) | Flammen (flackernd / drehend) | Banner (`*-flag-*`) | sonstige Dekoration | Warnlampen (nicht angefasst) |
+|---|---|---|---|---|---|
+| Iron Chorus | 20 | 39 / 25 | 0 | Bühne, Kran, Gebläse | `iron-beacon` 4, `gate-lamp` 5 (zeitgesteuert) |
+| Razorline Riot | 24 | 44 / 20 | **5** (`riot-flag-a/b`) | Embers 10, Kräne | `razor-beacon` 10 blinkend + 2, `gate-lamp` 6 |
+| Cathedral Circuit | 11 (+ 5 Fensterlichter, AP-14, ohne `music`) | 34 | **35** (`cath-flag-a/b`) | 8 Hängelaternen, 4 Wasserbecken | `flame-jet` 2 (Gefahr) |
+| Thunderforge | 17 | 7 | 0 (17 Windsäcke, kein Banner) | Kräne, Zug, Seilbahn | `tf-beacon` 7, Blitze 24 (Wetter) |
+| Frostfire Run | 17 | 10 + 12 pulsierend | **28** (`ff-flag-a/b`) | 2 Drachenaugen, 3 Kettenschalen | `ff-beacon-lamp` 6, Flammenstrahlen (Gefahr) |
+
+* **Lichtinseln** (`game/render/lighting.lua`, höchstens sechs je Bild, kein Echtzeitlicht): jede Insel einer Strecke hat einen `music`-Eintrag und liest die Energie (`1 − e + e · min(1,4, Energie)`): der Schwall hebt sie **ohne Codeänderung**, sobald die Strecke ein Schwall-Profil hat.
+* **Emissive Akzente:** der Shader (`lowpoly.fp`) hebt emittierende Flächen um `1 + Energie · (0,3 + Puls · …)`; auch das liest die Energie.
+* **Flammen:** nur die flackernden (`flicker`) wachsen mit dem Schwall (`cheer.boost`, Klasse `fire`).
+* **Banner:** native `sweep`-Animationen **ohne `music_gain`**, Ausschlag 15 bis 25° (0,26 bis 0,44 rad), Eigenrate 0,50 bis 0,87 Hz (`stage/banner-rates.txt`). Die Stoffbahn ist 2,6 m (Cathedral), 3,7 m (Frostfire) und 3,0 m (Razorline) lang, die Stange 9 m hoch (Modelle: `assets/processed/metal/*.glb`).
+* **Entfernung und Abdeckung** (Anteil der Straßenknoten mit mindestens einem Teil in 60 m): Banner Cathedral **83 %**, Frostfire **94 %**, Thunderforge (Windsäcke) 72 %, Razorline nur **8 %** (nächstes Banner 73 m von der Linie); Flammen Cathedral 86 %, Razorline 74 %, Iron 52 %, Frostfire 31 %, Thunderforge 12 %.
+* **Warnlampen** (`*-beacon*`, `gate-lamp`, Gefahrenflammen) sind an die Zeitlinie der Gefahren gebunden und **werden nicht berührt**: ein Warnsignal darf weder gestört noch verstärkt noch verdeckt werden.
+
+## 13.3 Befunde
+
+* **B-1 Die Banner reagierten auf nichts.** Sie haben kein `music_gain`; auch auf Razorline Riot, wo es seit AP-13 einen Schwall gibt, bewegte er keine Fahne.
+* **B-2 Drei von fünf Strecken hatten keinen Schwall.** Cathedral, Thunderforge und Frostfire Run hatten kein `cheer`-Profil: Lichtinseln, Akzente und Flammen standen bei Start, letzter Runde und Ziel ruhig.
+* **B-3 Native Animationen wurden bei jedem Energiewechsel neu gestartet** (Abschnitt 13.1). Behoben in `native_animation.lua` (`follows_energy`); `tests/native_animation.lua` hält es fest. Das gilt für **alle** nativen Einträge ohne `music_gain` (Fahnen, Schwenkkräne, Boxencrews, Hängelaternen), nicht nur für Banner.
+* **B-4 Die vier nativen Tribünen der Cathedral** (`sweep` mit `music_gain`) hätten den neuen Schwall mitgenommen, obwohl AP-17 das Publikum vom Schwall getrennt hat. Der native Zweig von `life.lua` gibt der Klasse `crowd` jetzt ebenfalls die Energie **ohne** Schwall.
+* **B-5 Zwei Erkennungen von „Überholen“ wären entstanden.** Die der Tribünen (AP-17) wurde deshalb in `passes.lua` herausgezogen; Tribünen und Schwall lesen **dieselbe** Definition (Rang gewonnen und 0,6 s gehalten, überholter Kart ≤ 30 m, nicht in der Boxengasse, nicht in den ersten 8 s).
+* **B-6 Der Takt im Shader ist kein Audio.** `clock.lua` zählt 148 BPM ab Rennstart (und sendet `beat` auf dem Bus), `presentation.lua` leitet daraus den Puls ab; die Musik hat 110 BPM ohne Phasenkopplung (AP-12). Nichts davon ist neu oder verändert; **neu gebaut wurde nichts, was diese Zähler liest.**
+
+## 13.4 Entscheidung: was gebaut wird und was nicht
+
+| Möglichkeit | Entscheidung | Grund |
+|---|---|---|
+| Schwall-Profil auch für Cathedral, Thunderforge, Frostfire (kleinere Zahlen) | **gebaut** | B-2; nutzt den vorhandenen, getesteten Weg; gemessen +1 bis +3 % Helligkeit |
+| Überholen als kleiner Schwall | **gebaut** | vom Paket verlangt; liest nur Zustände; höchstens einer je 6 s, kleinster Wert (0,2) |
+| Banner schwingen beim Schwall stärker | **gebaut**, als **Drehpunkt-Schwingen** | kein Neustart, kein neuer Zustand der Animation; glatt (13.9) |
+| Das native Schwingen der Banner breiter machen (Neustart) | **verworfen** | im Spiel gemessen: Umkehr mitten im Schwung (B-3) |
+| Fehler B-3 beheben | **gebaut** | gefunden, billig, betrifft nur Einträge, die die Energie nie gelesen haben |
+| Echtzeitlicht, Schatten, neue Lichtinseln, Shader- oder `lighting.lua`-Änderung | **nein** | Paket und AP-12 verbieten globale Render-Änderungen; die Lichtinseln reagieren schon |
+| Warnlampen, Gefahrenflammen, Blitze | **nein** | Warnsignale |
+| Windsäcke (Thunderforge), Hängelaternen (Cathedral), Drachenaugen (Frostfire) bewegen | **nein** | keine Banner; Windsack und Laterne sind Wetter- bzw. Raumzeichen, die Drachenaugen pulsieren schon |
+| Lichtpuls im Takt der Musik | **nein** | kein belegtes Taktsignal (AP-12, B-6) |
+| Konfetti, neue Emitter | **nein** | Emitter stehen am Budget (AP-11); Konfetti gibt es seit AP-12 auf Iron Chorus |
+| Meisterschaft | `NOT IMPLEMENTED` | keine Rennwelt in den Meisterschaftsbildern (UI, Sprint 2) |
+
+## 13.5 Die wiederverwendbaren Regler (Controls)
+
+Alles liegt im Profil `tracks.<id>.atmosphere.cheer` in `game/content/foundation/vfx.json`; eine neue Strecke bekommt Licht- und Bannerreaktionen, indem sie dieses Profil bekommt (**kein Code**, `./tools/assets data` erzeugt `vfx.lua`).
+
+| Schlüssel | Bedeutung | Iron | Razorline | Cathedral | Thunderforge | Frostfire |
+|---|---|---|---|---|---|---|
+| `go`, `final_lap`, `finish` | Höhe des Schwalls bei Start, letzter Runde, Ziel | 0,8 / 0,45 / 1,1 | 0,5 / 0,35 / 0,8 | 0,45 / 0,3 / 0,7 | 0,5 / 0,35 / 0,8 | 0,5 / 0,35 / 0,8 |
+| `pass`, `pass_cooldown` | Überholen (**neu**): Höhe, Mindestabstand in s | 0,25 / 6 | 0,2 / 6 | 0,2 / 6 | 0,2 / 6 | 0,2 / 6 |
+| `route_landing` | Landung auf einer Abkürzung (AP-13) | — | 0,9 | — | — | — |
+| `attack`, `decay` | Anstieg und Abfall (Zeitkonstanten) | 6 / 2,0 | 6 / 1,6 | 6 / 1,8 | 6 / 1,6 | 6 / 1,6 |
+| `cap` | Deckel der Energie samt Schwall | 1,6 | 1,3 | 1,25 | 1,3 | 1,3 |
+| `energy` | Anteil des Schwalls, den die Energie (Lichtinseln, Akzente) nimmt | 1 | 0,5 | 0,5 | 0,5 | 0,5 |
+| `flame` | Flackerflammen wachsen um `flame · Schwall` | 0,45 | 0,5 | 0,35 | 0,4 | 0,4 |
+| `banner` (**neu**) | zusätzliches Schwingen der Fahnen als Anteil ihres Ausschlags (Deckel 0,6) | — | 1,0 | 1,0 | — | 1,0 |
+| `calm` | Faktor bei `reduced_flashing` / `reduced_motion` | 0,4 | 0,4 | 0,4 | 0,4 | 0,4 |
+
+Die Höhe des Schwalls steigt nicht sofort: bei GO erreicht er 0,35 bis 0,38, beim Ziel 0,52 bis 0,59 (Engine, `stage/swell-per-scene.json`), bei einem Überholen 0,15.
+
+**Entwicklungsschalter** (nur Entwicklungsbauweise, in einer Auslieferung unwirksam): `racing.cap_fx_arena_off=cheer` nimmt den **ganzen** Schwall einer Strecke weg (Vorher-Stand für Cathedral, Thunderforge, Frostfire); `racing.cap_stage_off=1|pass|banner` nimmt nur die zwei Zutaten dieses Pakets weg (Vorher-Stand für Iron Chorus und Razorline Riot); `racing.cap_sway=1` schaltet die Sonde `CAPSWAY` ein.
+
+## 13.6 Umsetzung
+
+| Datei | Änderung |
+|---|---|
+| `game/core/environment/passes.lua` (neu) | die eine Definition von „Überholen“ (aus `crowd.lua` herausgezogen, Verhalten gleich: 2 005 Prüfungen von `vfx_crowd` bestehen unverändert) |
+| `game/core/environment/cheer.lua` | Auslöser `pass` mit Abklingzeit (nie im Countdown, nie in einer Wiedergabe, nur Menschen), `M.flutter(session)` (Schwall mal `banner`, Deckel `FLUTTER_MAX` = 0,6, 0 unter `reduced_motion`), Schalter `cap_stage_off` |
+| `game/core/environment/life.lua` | `M.banner(asset)` (nur `*-flag-*`, **keine Klasse**: nie ausgedünnt, versteckt oder angehoben), `flutter_sway` (`item.base · Drehung(extra)` auf dem Drehpunkt, Rate 2,3-fach der Eigenrate, höchstens ≈ 2,0 Hz, Größe `flutter · Ausschlag`; mit Schwall 0 wird der Drehpunkt einmal zurückgesetzt), Energie ohne Schwall auch für native Publikumstribünen, Haken `sway_probe` |
+| `game/core/environment/native_animation.lua` | `follows_energy`: ein Eintrag ohne `music_gain` wird bei Energiewechsel **nicht** abgebrochen und neu gestartet (B-3) |
+| `game/content/foundation/vfx.json`, `vfx.lua` | Profile (13.5) |
+| `game/main/devcap.lua` | Sonde `CAPSWAY` (nur Entwicklung, `racing.cap_sway=1`) |
+
+**Warum das Schwingen auf dem Drehpunkt liegt:** jede native `sweep`-Fahne hängt an einem ruhenden Drehpunkt (`item.pivot`, `life.new`). Das Flattern dreht diesen Drehpunkt um `flutter · Ausschlag · sin(2π · 2,3 · Eigenrate · t + Phase)`; die native Animation des Kindobjekts läuft **unberührt** weiter, die Summe beider Schwingungen ist glatt, weil nichts neu gestartet wird.
+
+## 13.7 Stroboskop, Blendung, Durchdringung, harte Animation (Schritt 4)
+
+| Punkt | Maß | Beleg |
+|---|---|---|
+| Stroboskop | kein Blitz: der Schwall steigt mit der Zeitkonstante 1/6 s und fällt in 1,6 bis 2,0 s; Überholen höchstens alle 6 s (0,17 Hz); das Flattern schwingt mit höchstens 2,0 Hz (`banner-rates.txt`), ist Bewegung und kein Hell-Dunkel-Wechsel | Profil, Test 2 und 4 |
+| Blendung | Bildhelligkeit **+1 bis +3 %** auf der Spitze des Start-Schwalls, nach 2 s ≤ +0,8 % (13.9); Energie nie über `cap` (1,25 bis 1,6, die Lichtinseln klemmen bei 1,4) | `stage/luma-*.json` |
+| Durchdringung der Strecke | Stoffbahn 2,6 bis 3,7 m an 9 m hoher Stange; bei der größten Summe (1,6-facher Ausschlag) bleibt die Spitze jedes Banners **≥ 3,7 m** vom Straßenrand entfernt (Razorline 3,7 m, Cathedral 6,7 m, Frostfire 7,1 m; ohne Flattern 4,3 / 7,1 / 7,7 m); höchstens 0,6 m gehen verloren | `stage/banner-clearance.txt`, Test 6 (die Längen sind gegen die GLB-Dateien gepinnt) |
+| harte Animation | kein Sprung, kein Neustart; Änderung des Schritts 0,9- bis 3,0-fach (Grenze 4,2) | 13.9 |
+| `reduced_flashing` / `reduced_motion` | Schwall ×0,4; unter `reduced_motion` kein zusätzliches Banner-Schwingen | Test 3 und 4 (Lua); in der Engine `NOT TESTED` |
+| Rennton | nichts liest oder schreibt Audio, Musik oder die Ereignisse des Audio-Busses | Wächter `test_vfx_stage.py` |
+
+## 13.8 Keine Audio-Beat-Ereignisse (Schritt 5)
+
+* **Was es gibt:** `game/core/audio/clock.lua` zählt Schläge aus `Rennuhr · bpm / 60` (148 BPM, für alle fünf Strecken) und sendet `beat` auf den Bus; `presentation.lua` leitet daraus `pulse = exp(−(Schlag mod 1) · 7)` ab (0 unter `reduced_flashing`). **Das ist keine Analyse der Musik**: sie hat nach AP-12 110 BPM (Autokorrelation), die Phase ist nicht gekoppelt.
+* **Was die neuen Reaktionen lesen:** nur Rennzustände (`race.go_serial`, `race.phase`, `race.elapsed`, `drivers[i].laps/finished/position`, `karts[i].x/z/grounded/pit.state`, `session.rewind_playback`) und Einstellungen (`accessibility.reduced_*`). `cheer.lua` und `passes.lua` enthalten die Wörter `audio`, `beat`, `bpm`, `music`, `clock`, `events.`, `math.random`, `RR_EV` **nicht** (Wächter), das Profil nennt weder Takt noch Rhythmus noch Audio (Wächter und `tests/vfx_stage.lua` 1).
+* **Was unverändert bleibt:** der Puls im Shader und die `music.pulse`-Einträge der Lichtinseln: sie hängen am 148-BPM-Zähler, nicht an einem Audio-Ereignis. Wer das für irreführend hält, entscheidet darüber getrennt (AP-12, Hinweis an den Auftraggeber).
+
+## 13.9 Belege: vorher / nachher je betroffener Strecke
+
+**Methode.** Derselbe Build, dieselbe Saat (731), zwölf Karts, Autoplay, Vulkan auf der Radeon 890M, 60 Bilder je Sekunde, ausgerichtet an der HUD-Uhr (`tools/vfx_razor_ab.py ... hud`), Bildschirmsperre geprüft (`kscreenlocker_` = 0). **Aus** = der Stand vor diesem Paket im selben Build: `racing.cap_fx_arena_off=cheer` auf Cathedral, Thunderforge, Frostfire (dort gab es keinen Schwall); `racing.cap_stage_off=1` auf Razorline Riot (Schwall ja, aber ohne Überholen und Flattern). Szenen: `stage_go_*` (Start, 9 s ab der Zählung), `stage_pass_cath` (Überholen bei 71,5 s), `stage_finish_*` (Zieleinlauf nach einer Runde), 1280×720 je „aus“ und „an“, dazu 1280×800 „an“. Alle 29 vollständigen Läufe (18 Paare der ersten Reihe, 4 Wiederholungen mit der erweiterten Sonde, 7 Filme in 1280×800): 0 Fehler (außer der bekannten Socket-Meldung), alle Medienprüfungen PASS; ein „aus“-Lauf (Frostfire, Start) blieb beim Engine-Start hängen (240 s ohne `countdown`, kein Fehler im Spiel) und wurde wiederholt. Beide Zustände laufen nach dem Start nicht deckungsgleich weiter (die Autoplay-KI weicht ab): **Bildvergleiche nach dem Start sind Bildfolgen, keine Pixeldifferenzen.**
+
+| Szene | Schwall (Spitze, Engine) | Bilder | Bildhelligkeit an gegen aus (Kontrolle im Countdown) |
+|---|---|---|---|
+| Cathedral, Start | 0,35 | `stage/go-cath-off-on-720.jpg`, `go-cath-banner-crop-off-on-720.jpg`, `go-cath-800.jpg` | +1,96 % bei +0,3 s, +1,86 % (+0,6), +1,15 % (+1,0), +0,18 % (+2,0); Kontrolle −0,00 % |
+| Frostfire Run, Start | 0,38 | `go-ff-off-on-720.jpg`, `go-ff-800.jpg` | +2,00 %, +1,25 %, +1,28 %, +0,22 %; Kontrolle −0,09 % |
+| Thunderforge, Start | 0,38 | `go-tf-off-on-720.jpg`, `go-tf-800.jpg` | +2,62 %, +2,84 %, +1,30 %, +0,76 %; Kontrolle +0,29 % |
+| Razorline Riot, Start (Schwall in beiden; nur die Fahnen) | 0,38 | `go-razor-off-on-720.jpg`, `go-razor-800.jpg` | +2,02 %, +0,11 %, +1,48 %, −0,10 % bei **gleichem** Schwall: das ist die Streuung der Methode (Abweichung der KI), also **unter ≈ 2 % nach dem Start kein Befund** |
+| Cathedral, Überholen | 0,15 | `pass-cath-off-on-720.jpg` | `NOT MEASURED` (Wirkung klein: Fahnen ≤ 15 % Zusatz, Helligkeit < 1 %) |
+| Cathedral, Ziel | 0,53 | `finish-cath-off-on-720.jpg`, `finish-cath-800.jpg` | `NOT MEASURED` (siehe unten) |
+| Frostfire, Ziel | 0,59 | `finish-ff-off-on-720.jpg`, `finish-ff-800.jpg` | `NOT MEASURED` |
+| Razorline, Ziel | 0,58 | `finish-razor-off-on-720.jpg`, `finish-razor-800.jpg` | `NOT MEASURED` |
+| Thunderforge, Ziel | 0,59 | `finish-tf-off-on-720.jpg` | `NOT MEASURED` |
+
+**Warum es für das Ziel keine Helligkeitszahl gibt:** beim Durchfahren des Ziel-Bogens ändert sich die Bildhelligkeit in beiden Läufen um das 1,8-fache innerhalb von 1,5 s (138 auf 75); der Lauf „an“ und der Lauf „aus“ liegen auf der Uhr bis zu 0,1 bis 0,3 s auseinander, und bei dieser Steilheit macht das allein bis zu 20 % Unterschied (gemessen: +21 % bei +102,3 s, aber auch +1 % davor und danach). Eine Zahl daraus wäre erfunden. Aus dem Start (dort ist die Ausrichtung auf 0,05 s genau und die Kontrolle im Countdown identisch) folgt linear: bei 0,53 bis 0,59 etwa +3 %, im Bereich der Messung von AP-12 (+3 bis +6 % in der Bühnenzone).
+
+**Was die Bilder zeigen:** die Fahne der Cathedral steht im „an“-Bild stärker gedreht, die Flamme daneben ist größer (`go-cath-banner-crop-off-on-720.jpg`, Zeilen 2 bis 4); auf Frostfire Run schlägt die rote Fahne rechts der Straße im „an“-Bild um einige Grad weiter aus. Der Unterschied ist **klein und ruhig**: ein Zuschauer sieht keinen Sprung, wohl aber, dass die Arena „mitgeht“. HUD, Hinweistexte („GO!“, „FINISH 1ST“), Gegner, Fahrbahn, Warnschilder und Zeiger bleiben in allen Bildern frei.
+
+**Das Flattern im Spiel gemessen** (`stage/sway-banners-total.json`, Sonde `CAPSWAY`, drei Banner je Szene, ein Wert je Bild: Winkel des eigenen Schwingens **plus** Zusatz auf dem Drehpunkt):
+
+| Szene | Banner | Gesamtwinkel ruhig → im Schwall (Grad) | größter Zusatz | Änderung des Schritts im Schwall / ruhig | Sprung |
+|---|---|---|---|---|---|
+| Cathedral, Start | 3 | 17,2 → 21,5 · 20,6 → 27,6 · 20,6 → 24,9 | 7,2° | 1,66 · 1,52 · 1,06 | nein |
+| Frostfire, Start | 3 | 18,3 → 24,3 · 18,3 → 20,6 · 21,8 → 26,3 | 8,3° | 2,93 · 2,08 · 3,04 | nein |
+| Razorline, Start | 3 | 14,9 → 18,2 · 21,8 → 23,7 · 18,3 → 24,2 | 8,3° | 1,98 · 1,55 · 1,80 | nein |
+| Cathedral, ganze Runde (vier Schwälle) | 3 | 17,2 → 21,5 · 20,6 → 27,5 · 20,6 → 26,7 | 11,1° | 0,97 · 0,91 · 0,90 | nein |
+
+Das Urteil `kein Sprung` verlangt höchstens das 3,3-fache des größten Schritts und das 5-fache der größten Änderung des Schritts im ruhigen Schwingen derselben Fahne (errechnet: das Zusatzschwingen hat 2,3-fache Rate und höchstens 0,6 Ausschlag, also höchstens 1 + 0,6 · 2,3² = 4,2-fache Änderung). **Der verworfene erste Entwurf lag bei dem 7,8-fachen** (0,43 auf 3,34 Grad je Bild; die Rohdaten dieses ersten Laufs wurden nicht aufbewahrt, die Werte stehen hier aus der Sitzung).
+
+## 13.10 Tests
+
+`tests/vfx_stage.lua` (reine Lua-Logik gegen den **echten** Code von `cheer`, `passes`, `native_animation`, `life` und die **echten** Banner-Einträge): **PASS, 766 Prüfungen (0,2 s)**; `tests/test_vfx_stage.py`: 6 Wächter; `tests/native_animation.lua` um den Fall „ohne `music_gain` kein Neustart“ erweitert (PASS); `vfx_crowd` (2 005) und `vfx_arena` (88) bestehen nach dem Herausziehen von `passes.lua` unverändert.
+
+| Abschnitt | Prüft |
+|---|---|
+| 1 Daten | jede Strecke hat ein Profil; Ziel ≥ Start ≥ letzte Runde ≥ Überholen > 0; Abklingzeit 4 bis 12 s; Deckel, Anstieg, Abfall, Faktor sinnvoll; **Banner-Anteil genau dort, wo die Strecke Banner hat** (0 / 5 / 35 / 0 / 28 aus den Lebensdaten); kein Wort für Takt, Beat, Audio |
+| 2 Überholen | je Strecke: ein Überholen hebt den Schwall auf etwa seinen Wert und er stirbt ab; ein zweites innerhalb der Abklingzeit zählt nicht, danach wieder; nicht in den ersten 8 s, nicht aus der Boxengasse, nicht aus 120 m, nicht ohne gehaltenen Rang, nicht in einer Wiedergabe, nicht in der Pause, nicht für KI-Karts, nicht im Countdown; Neustart vergisst Ränge und Abklingzeit; Tribünen und Schwall nutzen dieselbe Definition |
+| 3 Flattern | Schwall mal Anteil, Deckel 0,6, 0 ohne Schwall, ohne Anteil, ohne Profil, unter `reduced_motion`; `reduced_flashing` mindert es mit dem Schwall; **der Anteil ist ein Regler** (halber Anteil, halbes Flattern) |
+| 4 Drehpunkt-Schwingen | mit dem **echten** `life.step` und den echten Bannern: Zusatz zwischen einem Zehntel und 0,6 des Ausschlags, **kein Sprung** (< 0,25 Ausschlag je Bild), startet bei null, die native Animation **wird nie abgebrochen**, Drehpunkte anderer Teile bleiben unberührt, nach dem Schwall steht der Drehpunkt wieder auf seiner Drehung; `reduced_motion`, Pause und Neustart; **eine sweepende Publikumstribüne nimmt den Schwall nicht, eine Laterne mit gleichem `music_gain` schon**; Iron Chorus und Thunderforge drehen keinen Drehpunkt |
+| 6 Durchdringung | die Spitze jedes Banners bleibt bei der größten Summe ≥ 3 m vom Straßenrand; das Flattern kostet höchstens 1,5 m Abstand |
+| Wächter (Python) | Quelltext von `cheer.lua`/`passes.lua` ohne Audio, Takt, Uhr, Zufall; `passes.lua` schreibt nur eigene Tabellen; Tribünen und Schwall rufen `passes.step`; nur Banner bekommen das Flattern, `life.lua` behält seine drei `factory.create`; `native_animation.lua` kennt kein `flutter`; **die Stofflängen des Tests sind die der Modelle** (GLB-Köpfe und Generator) |
+
+**Mutationsprüfung.** 21 absichtliche Fehler (Flattern ohne Größe, ohne Deckel, auf jedem Drehpunkt, Drehpunkt nicht zurückgesetzt, Neustart behält Drehung, zu schnelles Flattern, native Animation folgt immer der Energie, kein `reduced_motion`, keine Abklingzeit, Überholen im Countdown und in der Wiedergabe, Publikum nimmt den Schwall, Boxengasse, Abstand, Haltezeit und Startgewühl ignoriert, Windsack als Banner, Anteil ignoriert, Überholen mit der Höhe von GO, Neustart behält Abklingzeit, Überholen für KI-Karts): **alle werden gefangen**. Drei überlebten zuerst (Publikumstribüne, Startgewühl, Anteil) und führten zu schärferen Tests; ein Schutz gegen die Pause (`not paused`) war nicht prüfbar, weil bei Pause weder Uhr noch Schwall laufen: er wurde **entfernt**.
+
+Zusätzlich angepasst, weil sie den neuen Schlüssel oder die fünf Profile kannten: `tests/test_vfx_arena.py`, `test_vfx_razor.py`, `test_vfx_depth.py`, `test_vfx_frost.py`, `tests/vfx_arena.lua`, `tests/test_validate_suite.py` (128 Module).
+
+**Gesamtlauf:** `./tools/defold build` 0 Fehler; `./tools/defold smoke`: `RUNTIME PASS` (fünf Fahrer, Bullet-Rampen, drei gültige Runden; Xvfb, also **kein** GPU-Leistungstest); `./tools/validate`: **PASS** in 695 s (136 Lua-Module, 492 Lua-Dateien, 491 Python-Tests, `vfx_stage PASS: 766 checks` als 128. Modul). Der erste Lauf von `validate` fand **fünf veraltete Festlegungen** in älteren Tests (sie nahmen an, Cathedral, Thunderforge und Frostfire hätten keinen Schwall, und eine Attrappe kannte `cheer.flutter` nicht): angepasst, danach der volle Lauf grün.
+
+**Nicht getestet:** Co-op-Splitscreen mit zwei Menschen in der Engine, `reduced_flashing`/`reduced_motion` in der Engine (im Lua-Test belegt), OpenGL, die Riff-Rewind-Wiedergabe in der Engine, ein Film des Überholens auf Iron Chorus (dort nur die Zutat „Überholen“, im Lua-Test belegt), Helligkeit im Ziel (13.9), Bildzeit und GPU-Zeit.
+
+## 13.11 Last
+
+| Größe | Wert | Herkunft |
+|---|---|---|
+| neue Spielobjekte, Modelle, Fabriken, Partikel, Draw-Calls | **0** | `factory.create` in `life.lua` bleibt 3 (Wächter); Capacity-Gate: alle Status OK, höchster Wert **77,5 %** (wie vor dem Paket) |
+| `cheer.step` je Bild | 1,19 µs ruhig, 1,54 µs im Schwall | `tools/vfx_surface_bench.lua`, Lua 5.4 (Obergrenze), auf einem durch einen fremden Dienst ausgelasteten Rechner (Streuung ≈ ± 30 %) |
+| `cheer.flutter` je Bild | 0,55 µs | dito |
+| zusätzliches Schwingen | ≈ 1,2 µs je Banner und Bild (35 Banner: ≈ 44 µs), nur während eines Schwalls | dito, `life.step` nur der Banner: 29 µs ruhig, 73 µs im Schwall |
+| zusätzliche Engine-Aufrufe | ein `go.set_rotation` je Banner und Bild **nur im Schwall** (3 bis 5 s je Ereignis); `go.cancel_animations` und `go.animate` **weniger** als vorher | `life.lua`, `native_animation.lua`; der Engine-Aufruf selbst ist im Bench ein Platzhalter: `NOT MEASURED` |
+| Bildzeit, GPU-Zeit, Speicher | `NOT MEASURED` | kein neues Objekt, keine Änderung am Renderpfad |
+
+## 13.12 Dateien, Befehle, Rollback
+
+| Datei | Art |
+|---|---|
+| `game/core/environment/passes.lua` | neu |
+| `game/core/environment/{cheer,crowd,life,native_animation}.lua`, `game/main/devcap.lua` | geändert |
+| `game/content/foundation/vfx.json`, `vfx.lua` | geändert (Profile) |
+| `tests/vfx_stage.lua`, `tests/test_vfx_stage.py` | neu; `tests/native_animation.lua`, `tests/vfx_crowd.lua`, `vfx_arena.lua`, `test_vfx_arena/razor/depth/frost.py`, `test_validate_suite.py`, `tools/validation/lua_modules.py` angepasst |
+| `tools/vfx_stage_sway.py`, `tools/vfx_stage_luma.py` | neu (Sonde auswerten, Helligkeit an gegen aus) |
+| `tools/vfx_razor_ab.py`, `tools/vfx_surface_bench.lua` | Szenen `stage_*`, Ergebnisfeld `sway`; CPU-Block am Ende |
+| `docs/engineering/vfx-sprint-3/05-…md` (dieses Kapitel), `stage/` | Dokumentation, Bilder, Rohdaten |
+
+```
+python3 tools/validation/run_lua.py tests/vfx_stage.lua
+python3 tools/vfx_razor_ab.py run --scene stage_go_cath|stage_pass_cath|stage_finish_cath|stage_go_ff|stage_finish_ff|stage_go_tf|stage_finish_tf|stage_go_razor|stage_finish_razor --label on|off --out <dir> [--size 1280x800] [--extra racing.cap_sway=1]
+python3 tools/vfx_razor_ab.py hud --scene <scene> --dir <dir>
+python3 tools/vfx_stage_sway.py <dir>/<scene>_on.json            # Exit 1, wenn ein Banner springt
+python3 tools/vfx_stage_luma.py --on A_on.mp4 --off A_off.mp4 --on-last 6.3 --off-last 6.26 --times=-0.5,0.3,0.6,1,2,4
+```
+
+**Rollback.** `git revert` der Commits dieses Pakets (Code, Tests, Werkzeuge, Dokumentation getrennt). Das nimmt auch die Korrektur B-3 zurück. Ohne Zurücknehmen: `racing.cap_fx_arena_off=cheer` (der ganze Schwall einer Strecke), `racing.cap_stage_off=1|pass|banner` (nur die Zutaten dieses Pakets), oder im Profil `banner`/`pass` entfernen bzw. `pass` auf 0 (der Test pinnt 0 < `pass`).
+
+## 13.13 Grenzen und offene Entscheidungen
+
+* **Die Wirkung ist klein, absichtlich.** Helligkeit ≈ +1 bis +3 %, Fahnen bis 11° zusätzlich, das Überholen kaum sichtbar (Schwall 0,15). Wer es **deutlicher** will, ändert Zahlen im Profil (`finish`, `go`, `banner`, `flame`; Deckel 1,6 Energie, 0,6 Flattern): eine Zeile je Zahl, kein Code. Ich habe es nicht lauter gemacht, weil die Pakete Blendung und harte Animation ausschließen und kein Maßstab für „zu hell“ vorliegt (die Schwelle, ab der die Straßenlichter blenden, ist `NOT MEASURED`).
+* **Thunderforge** hat nur Licht und Flammen (sieben, weit weg): der Effekt liegt bei +2,6 bis +2,8 %, nahe an der Messgrenze; die Windsäcke bewegen sich nicht mit.
+* **Razorline Riot** hat nur fünf Fahnen, die erste 73 m von der Linie; das Flattern ist dort selten im Bild (8 % der Strecke haben eine Fahne in 60 m).
+* **Banner auf Iron Chorus** gibt es nicht; dort wirkt nur das neue Überholen. Ohne Film (`NOT TESTED` in der Engine).
+* **Der Takt im Shader** (148 BPM aus der Rennuhr, nicht Audio) bleibt wie er ist (13.8).
+* **Fremde Last:** die Messungen liefen auf einem Rechner, den ein fremder Dienst (`llama-server`, ≈ 6 Kerne) auslastete; die CPU-Zahlen streuen deshalb um etwa ± 30 %, die Helligkeitsvergleiche und die Winkelreihen sind davon nicht betroffen (sie zählen Bilder, nicht Zeit).
+
