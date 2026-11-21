@@ -1,6 +1,6 @@
-# Sprint 3 (Partikel-FX und lebende Strecken) — AP-20: Anbindung an die Barrierefreiheit, ohne UI-Konflikt
+# Sprint 3 (Partikel-FX und lebende Strecken) — AP-20: Anbindung an die Barrierefreiheit, ohne UI-Konflikt; AP-21: Sichtbarkeit und Abnahme je Strecke (ab Abschnitt 14)
 
-Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 13, Rohdaten in `accessibility/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT IMPLEMENTED`, `NOT TESTED` oder `BLOCKED`.
+Stand: 2026-11-21 (AP-20 vom 2026-11-20, Teil 2 = AP-21 ab Abschnitt 14). Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in Abschnitt 13, Rohdaten in `accessibility/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT IMPLEMENTED`, `NOT TESTED` oder `BLOCKED`.
 
 ## 1. Kurzfassung
 
@@ -210,3 +210,260 @@ python3 tools/validation/run_lua.py tools/vfx_lod_bench.lua [BILDER]     # CPU, 
 **Last** (`life.step`, Lua 5.4 = Obergrenze, 4000 Bilder, Median von 3 Wechseln, Rechner mit fremder Last, HEAD gegen Arbeitsbaum, Rohdaten `accessibility/life-step-bench-before-after.txt`): Iron Chorus 214,5 → 220,7 µs (+2,9 %), Razorline 182,6 → 183,3 (+0,4 %), Cathedral 202,0 → 205,1 (+1,5 %), Thunderforge 117,2 → 123,1 (+5,0 %), Frostfire 146,8 → 148,3 (+1,0 %): **+0,4 bis +5,0 %**, im Rauschen. Das Spiel läuft auf LuaJIT; absolute Zahlen sind eine Obergrenze. Engine-Zeit, Draw-Calls: **NOT MEASURED** (kein neuer Draw-Call, kein neues Objekt; die Faktoren senken nur Quellen und Tint).
 
 **Rollback.** `git revert` der Commits dieses Pakets (Code, Tests, Werkzeuge, Dokumentation getrennt): die Einstellungen werden dann wieder in `cheer.lua`, `crowd.lua` und `fx.lua` einzeln gelesen, die Blitze und das Pulsieren folgen keiner Einstellung, und die fünf Signal-Profile tragen wieder ihre `reduced`-Regel. Ohne Zurücknehmen genügt es, `comfort.lua` zu einem Adapter zu machen, der immer `false` liefert: dann ist jede Wirkung aus.
+
+
+---
+
+# Teil 2 — AP-21: Sichtbarkeit und Accessibility-Abnahme je Strecke
+
+Stand: 2026-11-21. Gilt für Abschnitte 14 bis 25. Alle Bilder liegen in `accessibility/ap21/`, die Rohdaten daneben; die Läufe unter `build/ap23/` (nicht im Repository) sind reproduzierbar mit den Befehlen aus Abschnitt 25.
+
+## 14. Kurzfassung
+
+* **Status PASS, mit benannten Lücken (Abschnitt 24).** Geprüft wurden alle **fünf** Strecken bei **1280×720 und 1280×800**, dazu reduziert (beide Einstellungen an), nass/Schnee, dichtes Feld, die Sprung-Abkürzungen und die Boxengasse: **39 Läufe, 404 Bilder** (jedes ist, was der Spieler sieht, HUD eingeschlossen), **dazu** eine Auswertung der Streckendaten gegen die kritischen Stellen (Census) und **24 Filmläufe zu je 45 s** für die Blitzprüfung.
+* **Jede real vorhandene kritische Renninformation bleibt sichtbar.** Das HUD wird **nach** der Welt und nach der Nachbearbeitung ohne Tiefentest gezeichnet (`racing.render_script`: `render.draw(self.gui)` am Ende des Bildes): kein Welteffekt kann es verdecken. Von den **Weltinformationen** (Fahrbahn und Rand, Rivalen, Boxenmund, Rampe und Landezone, Abkürzungsmund, Warnlampen/Baken/Düsen, Boost-Pads) steht in **keinem der angesehenen Bilder** (Abschnitt 15) ein Effekt auf der Fahrlinie oder auf einem Rivalen; die einzige größere Verdeckung (S-01: eine Dampfwolke am Rand einer Kurve in Thunderforge) trifft den Kurvenaußenrand, nicht die Linie. Die Streckendaten stellen das für **jede** Stelle sicher (Census: nichts Dekoratives über der Fahrbahn in Deckhöhe an einer kritischen Stelle).
+* **Keine unkontrollierten großflächigen Lichtblitze.** Die blinkenden und pulsierenden Strecken-Requisiten ändern ihre Helligkeit höchstens **0,9-mal je Sekunde** (Test über die Daten aller fünf Strecken; die Blitze nur einmal je 8 s und nur 4,5 % davon), die Blitze, die in Reichweite eines Ortes zusammenkommen können, **höchstens 5 Anfänge je Sekunde** (Daten, Obergrenze für eine Rundumsicht; ein Bild sieht weniger). Im Film: **nie mehr als 2 Blitze je Sekunde in einem Bildbereich**, kein Lauf über der Grenze von 3. Einzelne helle Ereignisse (Spitze bis 0,49 der mittleren Leuchtdichte eines Bildneuntels, 1 bis 3 Bilder lang) kommen vor, im Standard **und** im reduzierten Betrieb, in Thunderforge und Frostfire Run (Abschnitt 20).
+* **Keine Spieldatei geändert.** Es gab keine lokal klar begrenzte VFX-Ursache, die eine Änderung rechtfertigt (Abschnitt 22: jeder Befund ist ein gewolltes Spielsignal, ein Requisit, eine HUD-Sache oder nur in Probeläufen vorhanden). Geliefert werden **Werkzeuge, Tests und Dokumentation**.
+* **Übergabe an Sprint 2:** S-02 (der Routentext steht doppelt, übereinander, über dem Kart) und S-08 (Hinweistexte oben in der Mitte auf hellem Himmel, Iron Chorus). Beides ist HUD; hier nichts geändert.
+
+## 15. Methode und Werkzeuge
+
+| Werkzeug | Was es tut |
+|---|---|
+| `tools/vfx_visibility_census.lua` | **liest die echten Daten** (Punkte, Breite und Randstreifen der Strecke, Lebensdaten der Welt, die Glut-, Rauch- und Funkenquellen, die `fx.lua` daraus macht, die Zusatzquellen und Dampfstapel der Atmosphäre) und misst für jede dekorative Sache den **Abstand zum Fahrkorridor** (negativ = steht über der Fahrbahn, Höhe über der Fahrbahn) und für jede **kritische Stelle** (Boxenmund und -ausfahrt, jede Rampe, jede Landezone, jeder Abkürzungsmund samt eigener Route, jedes Boost-Pad, jede Falle) wie viele Quellen in 30 m stehen, über der Fahrbahn und am Rand. Ohne Engine, nur lesend. |
+| `tools/vfx_visibility_matrix.py` | macht aus den Streckendaten die **Orte** (Start, Boxenmund/-ausfahrt, jede Rampe/Landezone/Abkürzung, erste Falle jeder Art, ein Boost-Pad, die schärfsten Kurven, jede Quelle über der Fahrbahn) und fotografiert sie mit dem Aufnahmewerkzeug des Spiels (`tools/vfx_razor_look.py`: Spielerkart von der Autoplay-KI gefahren, Verfolgerkamera, zwölf Karts, Seed 731); Sätze `lap`, `field`, `weather`, `route`, `pit`; Wartet auf einen entsperrten Bildschirm, prüft jede Aufnahme (fehlende Bilder, Uhr rückwärts, Kart nicht am Ort) und **wiederholt** sie; `stale` erkennt Bilder, die das vorige wiederholen (das Fenster wurde nicht neu gezeichnet), und nimmt sie neu auf. |
+| `tools/vfx_flash_scan.py` | filmt 45 s ab dem Countdown mit 60 Bildern/s auf dem **privaten** verschachtelten Bildschirm (ffmpeg x11grab, nichts wird kodiert: Graustufen 192×108 oder 96×54) und misst nach den Blitzregeln der WCAG 2.2 (2.3.1) als **Anhaltspunkt**: Leuchtdichteänderung ≥ 0,10 (relativ, sRGB), 3×3 Bildbereiche (je etwa das Feld von 341×256 Pixeln der Regel), ein Blitz = Aufhellung und Abdunkelung in umgekehrter Reihenfolge, Grenze **drei je Sekunde**, der **schlechteste** Bereich zählt (Bereiche werden nicht addiert). Dazu die Zellenzählung (13×13 px: obere Schranke, bei Kamerafahrt über kontrastreiche Straße nicht die Zahl der Blitze). |
+| `tools/vfx_hud_contrast.py` | die Leuchtdichte **hinter** vier Anzeigen (Platz/Runde, Zeit, Tempo, Hinweistext) in jedem Bild: 25. Perzentil der Zone (die weiße Schrift ist das obere Ende, ihr dunkler Rand das untere); weiße Schrift (L = 1) auf Grund L hat den Kontrast 1,05/(L + 0,05), **3:1 für große Schrift heißt L ≤ 0,30**. |
+
+**Was angesehen und was nur gemessen wurde.** Jede der fünf Strecken wurde in Standard, 720p als Kontaktbogen (je Bild etwa 600 px breit) **angesehen**; außerdem 800p Razorline, nass Iron Chorus und Cathedral, Schnee Frostfire, die vier Routen, die fünf Boxengassen, die Feldbilder und die Paare Standard/reduziert; die Befunde der Matrix gelten für **diese** Bilder in dieser Auflösung. Alle 404 Bilder wurden zusätzlich **gemessen** (Wiederholung, HUD-Zonen); die übrigen Bilder (800p der anderen vier Strecken, reduziert, nass bei Razorline, Thunderforge, Frostfire) wurden nicht einzeln betrachtet.
+
+## 16. Die kritische Renninformation, die es real gibt
+
+| Information | Wo | Warum sie sichtbar bleibt / wie geprüft |
+|---|---|---|
+| Platz, Runde, Abstand zu Rivalen, Zeit, Bestzeit, Tempo, Riff-Anzeige, Karte, Pfeil zum Rivalen, Hinweistexte (Position gewonnen/verloren, Letzte Runde, Falsche Richtung, Reifenschaden, Route) | HUD (Sprint 2) | wird **nach** der Welt gezeichnet, ohne Tiefentest; **Struktur**, nicht Messung. Gemessen wurde nur, wie hell der Grund dahinter ist (Abschnitt 19). |
+| Rivalen, Fahrbahn, Rand und Wand | Welt | in den angesehenen Bildern auf Fahrlinie und Rivalen **kein** Effekt (Abschnitt 18); Census: **keine** Quelle über der Fahrbahn in Höhe des Decks außer den in Abschnitt 18 benannten |
+| Boxenmund und Boxenausfahrt | Welt | Census: je Strecke **keine** Quelle über der Fahrbahn, in 30 m höchstens 10; Bilder `pit-*` (acht je Strecke aus der Boxengasse selbst) |
+| Rampe, Landezone | Welt | Census: nirgends eine Quelle über der Fahrbahn; Landezonen in Iron Chorus 8, Razorline 20, Cathedral 2, Frostfire 3 Quellen in 30 m, **alle** neben der Strecke |
+| Abkürzungsmund und die Abkürzung selbst (Rampe, Lücke, Landung) | Welt | Census (auch gegen die eigenen Punkte und die Breite der Route); Bilder `route-*` (Start der Spiel-Prüfroute 6 m in der Route, 22 m/s) |
+| Warnlampen, Baken, Düsen, Pressen, Boost-Pads | Welt | **keine Klasse**, nie gedimmt, nie ausgedünnt (AP-19/AP-20, Test über alle fünf Strecken); die Razorline-Baken blinken mit 0,9 Hz (Grenze 3) |
+
+**Nicht vorhanden** (kein Befund möglich, nicht erfunden): ein Spielerstopp in der Boxengasse (die KI fährt das Spielerkart, `racing.autoplay`, und kann keinen Stopp anfordern; die Boxengasse wurde über den Prüfstart des Spiels befahren), Koop (zwei Menschen).
+
+## 17. Streckendaten: was steht wo (Census, 30 m)
+
+| Strecke | Länge | dekorative Dinge | nach Art | kritische Stellen |
+|---|---|---|---|---|
+| iron_chorus | 1949 m | 161 | crowd 11, deco 2, embers 39, fire 64, smoke 41, sparks 4 | 28 |
+| razorline_riot | 1906 m | 190 | banner 5, crowd 4, deco 6, embers 54, fire 74, smoke 47 | 23 |
+| cathedral_of_ash | 2521 m | 144 | banner 35, crowd 19, deco 2, embers 34, motes 14, smoke 40 | 28 |
+| machine_reign | 2467 m | 96 | crowd 10, deco 32, embers 7, fire 7, smoke 13, sparks 1, steam 2, storm 24 | 28 |
+| frostfire_run | 2571 m | 152 | banner 28, crowd 14, embers 22, fire 22, smoke 42, sparks 20, steam 4 | 31 |
+
+Der Census zählt die klassierten Requisiten (Flammen, Dekoration, Blitze, Publikum, Fahnen), die Quellen von `fx.lua`, die Zusatzquellen der Atmosphäre und die Dampfstapel; Warnlampen, Baken und die Teile der Fallen sind **nicht** dabei (sie werden nie reduziert). Die Grenzwerte stehen im Test `tests/vfx_visibility.lua` (227 Prüfungen) und brechen bei jeder neuen Quelle über der Fahrbahn, am Rand einer kritischen Stelle oder bei einem schnelleren Blinken.
+
+## 18. Sichtbarkeitsmatrix je Strecke
+
+Spalten: **Ort** (aus den Daten der Strecke, Abschnitt 15), **Rundenmeter**, das Bild (`e_d_<Meter>`), ob es in **720 Standard**, **800 Standard**, **reduziert** (REDUCED STAGE FLASHES und REDUCED MOTION an) und **nass/Schnee** (Entwicklervoreinstellung des Spiels: heavy_rain; Cathedral light_rain, weil es kein heavy_rain erlaubt; Frostfire heavy_snow) vorliegt, und der **Befund** im Standardbild 720. „kein Befund“ heißt: im Kontaktbogen des Standardbildes keine Verdeckung der Fahrlinie, der Rivalen, der Rampe, Landezone, des Abkürzungsmunds, Boxenmunds und der Warnung. Die Läufe der Fahrer-Spalten unterscheiden sich im Feld (die KI fährt, jede Aufnahme ist ein eigenes Rennen); **gleiche Orte, nicht gleiche Bilder**.
+
+### iron_chorus (1949 m, Breite 16 m)
+
+| Ort | Rundenmeter | Bild | 720 Std | 800 Std | reduziert | nass/Schnee | Befund |
+|---|---|---|---|---|---|---|---|
+| `start` — the field of twelve just after the line, the swell of the arena | 20 | `e_d_20` | ja | ja | ja | ja | S-03: warme Aufhellung der Fahrbahn, orangefarbener Rivale kontrastarm; der Schwall ist nicht die Ursache |
+| `pit_exit` — where the pit lane rejoins the track | 96 | `e_d_96` | ja | ja | ja | ja | kein Befund |
+| `hazard_burst_stage_jet_1` — timed hazard stage_jet_1 (its lamp / beacon is a warning) | 182 | `e_d_182` | ja | ja | ja | ja | Düse am rechten Rand sichtbar |
+| `corner_246` — a sharp turn (56 degrees over 80 m) seen from 30 m before its apex | 216 | `e_d_216` | ja | ja | ja | ja | kein Befund |
+| `shortcut_amp_cut` — the mouth of the shortcut AMP CUT | 444 | `e_d_444` | ja | ja | ja | ja | kein Befund |
+| `corner_772` — a sharp turn (88 degrees over 80 m) seen from 30 m before its apex | 742 | `e_d_742` | ja | ja | ja | ja | kein Befund |
+| `boost_fret_pad_1` — a boost pad | 966 | `e_d_966` | ja | ja | ja | ja | S-05: 16 Dinge (Flammen, Glut, Rauch) 2,2 m außerhalb der Kante, 10 m hoch; Fahrbahn und Pad frei |
+| `hazard_press_forge_press_a1` — timed hazard forge_press_a1 (its lamp / beacon is a warning) | 1172 | `e_d_1172` | ja | ja | ja | ja | kein Befund |
+| `shortcut_backstage_cut` — the mouth of the shortcut BACKSTAGE CUT | 1387 | `e_d_1387` | ja | ja | ja | ja | kein Befund |
+| `corner_1494` — a sharp turn (94 degrees over 80 m) seen from 30 m before its apex | 1464 | `e_d_1464` | ja | ja | ja | ja | Backstage-Tunnel dunkel; Routentext doppelt (S-02, Sprint 2) |
+| `ramp_speaker` — take-off of the jump, approach | 1701 | `e_d_1701` | ja | ja | ja | ja | Rampe frei; Quellen erst ab 35 m |
+| `landing_speaker` — landing zone of the jump | 1751 | `e_d_1751` | ja | ja | ja | ja | Landezone frei; 8 Quellen ≤ 30 m, keine über der Fahrbahn |
+| `pit_entry` — the mouth of the pit lane | 1799 | `e_d_1799` | ja | ja | ja | ja | kein Befund |
+
+### razorline_riot (1906 m, Breite 14 m)
+
+| Ort | Rundenmeter | Bild | 720 Std | 800 Std | reduziert | nass/Schnee | Befund |
+|---|---|---|---|---|---|---|---|
+| `start` — the field of twelve just after the line, the swell of the arena | 20 | `e_d_20` | ja | ja | ja | ja | Fahrbahn und Rivalen frei; Flammentürme am Rand |
+| `boost_arena_boost` — a boost pad | 47 | `e_d_47` | ja | ja | ja | ja | Pad sichtbar |
+| `pit_exit+ramp_kicker` — where the pit lane rejoins the track | 87 | `e_d_87` | ja | ja | ja | ja | Pit-Ausfahrt und Kicker sichtbar |
+| `landing_kicker` — landing zone of the jump | 131 | `e_d_131` | ja | ja | ja | ja | blaue Landeplatte sichtbar; 20 Quellen ≤ 30 m, keine über der Fahrbahn |
+| `hazard_burst_alley_jet_1` — timed hazard alley_jet_1 (its lamp / beacon is a warning) | 216 | `e_d_216` | ja | ja | ja | ja | kein Befund |
+| `corner_388` — a sharp turn (58 degrees over 80 m) seen from 30 m before its apex | 358 | `e_d_358` | ja | ja | ja | ja | kein Befund |
+| `hazard_press_core_press_a1` — timed hazard core_press_a1 (its lamp / beacon is a warning) | 968 | `e_d_968` | ja | ja | ja | ja | kein Befund |
+| `corner_1047` — a sharp turn (56 degrees over 80 m) seen from 30 m before its apex | 1017 | `e_d_1017` | ja | ja | ja | ja | kein Befund |
+| `shortcut_catwalk_cut` — the mouth of the shortcut CATWALK CUT | 1144 | `e_d_1144` | ja | ja | ja | ja | SHORTCUT-Tafel und Pfeile sichtbar; keine Quelle ≤ 30 m |
+| `pit_entry` — the mouth of the pit lane | 1667 | `e_d_1667` | ja | ja | ja | ja | Zufahrt sichtbar |
+
+### cathedral_of_ash (2521 m, Breite 16 m)
+
+| Ort | Rundenmeter | Bild | 720 Std | 800 Std | reduziert | nass/Schnee | Befund |
+|---|---|---|---|---|---|---|---|
+| `over_motes_12` — an effect source that stands over the road (depth.motes, 4.0 m up, 4.5 m inside the edge) | 0 | `e_d_0` | ja | ja | ja | ja | S-04: Schwebeglut 4 m über der Fahrbahn; im Bild nicht als Verdecker erkennbar |
+| `start` — the field of twelve just after the line, the swell of the arena | 20 | `e_d_20` | ja | ja | ja | ja | kein Befund |
+| `boost_nave_boost` — a boost pad | 60 | `e_d_60` | ja | ja | ja | ja | kein Befund |
+| `pit_exit` — where the pit lane rejoins the track | 92 | `e_d_92` | ja | ja | ja | ja | kein Befund |
+| `corner_245` — a sharp turn (56 degrees over 80 m) seen from 30 m before its apex | 215 | `e_d_215` | ja | ja | ja | ja | kein Befund |
+| `over_motes_264` — an effect source that stands over the road (depth.motes, 5.0 m up, 3.1 m inside the edge) | 239 | `e_d_239` | ja | ja | ja | ja | S-04 (3,1 m innerhalb der Kante, 5 m hoch); nicht als Verdecker erkennbar |
+| `hazard_press_ruin_fall_1` — timed hazard ruin_fall_1 (its lamp / beacon is a warning) | 269 | `e_d_269` | ja | ja | ja | ja | kein Befund |
+| `over_motes_616` — an effect source that stands over the road (depth.motes, 5.0 m up, 3.0 m inside the edge) | 591 | `e_d_591` | ja | ja | ja | ja | S-04; nicht als Verdecker erkennbar |
+| `hazard_piston_gargoyle_1` — timed hazard gargoyle_1 (its lamp / beacon is a warning) | 835 | `e_d_835` | ja | ja | ja | ja | kein Befund |
+| `shortcut_cloister_cut` — the mouth of the shortcut CLOISTER CUT | 916 | `e_d_916` | ja | ja | ja | ja | kein Befund |
+| `over_motes_992+corner_1002` — an effect source that stands over the road (depth.motes, 3.5 m up, 2.1 m inside the edge) | 967 | `e_d_967` | ja | ja | ja | ja | S-04; nicht als Verdecker erkennbar |
+| `shortcut_broken_gallery` — the mouth of the shortcut BROKEN GALLERY | 1292 | `e_d_1292` | ja | ja | ja | ja | kein Befund |
+| `corner_1427` — a sharp turn (64 degrees over 80 m) seen from 30 m before its apex | 1397 | `e_d_1397` | ja | ja | ja | ja | kein Befund |
+| `ramp_gap` — take-off of the jump, approach | 1738 | `e_d_1738` | ja | ja | ja | ja | Rampe frei |
+| `landing_gap` — landing zone of the jump | 1784 | `e_d_1784` | ja | ja | ja | ja | Landezone frei; 2 Rauchquellen 13 bis 15 m entfernt |
+| `hazard_swing_bell_pendulum` — timed hazard bell_pendulum (its lamp / beacon is a warning) | 1873 | `e_d_1873` | ja | ja | ja | ja | kein Befund |
+| `ramp_bell` — take-off of the jump, approach | 1983 | `e_d_1983` | ja | ja | ja | ja | Rampe frei |
+| `landing_bell` — landing zone of the jump | 2031 | `e_d_2031` | ja | ja | ja | ja | Landezone frei |
+| `over_motes_2140` — an effect source that stands over the road (depth.motes, 4.0 m up, 2.0 m inside the edge) | 2115 | `e_d_2115` | ja | ja | ja | ja | S-04; nicht als Verdecker erkennbar |
+| `pit_entry` — the mouth of the pit lane | 2269 | `e_d_2269` | ja | ja | ja | ja | rosa Bogen der Einfahrt sichtbar |
+| `over_motes_2393` — an effect source that stands over the road (depth.motes, 5.0 m up, 2.0 m inside the edge) | 2368 | `e_d_2368` | ja | ja | ja | ja | S-04; nicht als Verdecker erkennbar |
+
+### machine_reign (2467 m, Breite 20 m)
+
+| Ort | Rundenmeter | Bild | 720 Std | 800 Std | reduziert | nass/Schnee | Befund |
+|---|---|---|---|---|---|---|---|
+| `start` — the field of twelve just after the line, the swell of the arena | 20 | `e_d_20` | ja | ja | ja | ja | kein Befund |
+| `boost_climb_boost` — a boost pad | 134 | `e_d_134` | ja | ja | ja | ja | kein Befund |
+| `pit_exit` — where the pit lane rejoins the track | 151 | `e_d_151` | ja | ja | ja | ja | kein Befund |
+| `hazard_burst_arc_climb` — timed hazard arc_climb (its lamp / beacon is a warning) | 367 | `e_d_367` | ja | ja | ja | ja | kein Befund |
+| `shortcut_broken_bridge` — the mouth of the shortcut BROKEN BRIDGE | 469 | `e_d_469` | ja | ja | ja | ja | kein Befund |
+| `corner_586` — a sharp turn (67 degrees over 80 m) seen from 30 m before its apex | 556 | `e_d_556` | ja | ja | ja | ja | kein Befund |
+| `hazard_press_rockfall_1` — timed hazard rockfall_1 (its lamp / beacon is a warning) | 807 | `e_d_807` | ja | ja | ja | ja | kein Befund |
+| `shortcut_furnace_cut` — the mouth of the shortcut FURNACE CUT | 948 | `e_d_948` | ja | ja | ja | ja | kein Befund |
+| `corner_1049` — a sharp turn (74 degrees over 80 m) seen from 30 m before its apex | 1019 | `e_d_1019` | ja | ja | ja | ja | S-01: Dampfwolke verdeckt den äußeren Teil der Kurve (Wand, Düsenfeld), nicht die Linie |
+| `ramp_hammer` — take-off of the jump, approach | 1579 | `e_d_1579` | ja | ja | ja | ja | S-01 (dieselbe Wolke, 1,4 s später im selben Ausstoß) |
+| `landing_hammer` — landing zone of the jump | 1625 | `e_d_1625` | ja | ja | ja | ja | Tunneltor mit Schild sichtbar; Regen |
+| `shortcut_maintenance_cut` — the mouth of the shortcut MAINTENANCE TUNNEL | 1649 | `e_d_1649` | ja | ja | ja | ja | kein Befund |
+| `corner_1824` — a sharp turn (81 degrees over 80 m) seen from 30 m before its apex | 1794 | `e_d_1794` | ja | ja | ja | ja | kein Befund |
+| `pit_entry` — the mouth of the pit lane | 2311 | `e_d_2311` | ja | ja | ja | ja | Schild THUNDERFORGE und Zufahrt sichtbar |
+
+### frostfire_run (2571 m, Breite 22 m)
+
+| Ort | Rundenmeter | Bild | 720 Std | 800 Std | reduziert | nass/Schnee | Befund |
+|---|---|---|---|---|---|---|---|
+| `start` — the field of twelve just after the line, the swell of the arena | 20 | `e_d_20` | ja | ja | ja | ja | kein Befund |
+| `pit_exit` — where the pit lane rejoins the track | 146 | `e_d_146` | ja | ja | ja | ja | kein Befund |
+| `hazard_press_ice_fall_1` — timed hazard ice_fall_1 (its lamp / beacon is a warning) | 466 | `e_d_466` | ja | ja | ja | ja | kein Befund |
+| `shortcut_high_road` — the mouth of the shortcut HIGH ROAD | 630 | `e_d_630` | ja | ja | ja | ja | kein Befund |
+| `over_fire_992` — an effect source that stands over the road (life:flame-big, 23.5 m up, 5.5 m inside the edge) | 967 | `e_d_967` | ja | ja | ja | ja | S-04: zwei Braziers 23,5 m über der Fahrbahn auf dem Torbogen; Fahrbahn frei |
+| `boost_ember_1+hazard_burst_lava_vent_1` — a boost pad | 1071 | `e_d_1071` | ja | ja | ja | ja | Lava- und Flammenfeld beidseits des Eingangs, Fahrbahn und Rivalen frei; die Fontänen sind die Warnung |
+| `shortcut_hellfire_leap` — the mouth of the shortcut HELLFIRE LEAP | 1167 | `e_d_1167` | ja | ja | ja | ja | S-05: Flammen an der Seite der Route |
+| `corner_1318` — a sharp turn (66 degrees over 80 m) seen from 30 m before its apex | 1288 | `e_d_1288` | ja | ja | ja | ja | kein Befund |
+| `over_sparks_1414` — an effect source that stands over the road (fx source, -2.0 m up, 4.6 m inside the edge) | 1389 | `e_d_1389` | ja | ja | ja | ja | S-04: Funkenquelle 2 m unter der Fahrbahn, 4,6 m innerhalb der Kante; im Bild nicht erkennbar |
+| `shortcut_glacier_cut` — the mouth of the shortcut GLACIER CUT | 1652 | `e_d_1652` | ja | ja | ja | ja | kein Befund |
+| `corner_1755` — a sharp turn (78 degrees over 80 m) seen from 30 m before its apex | 1725 | `e_d_1725` | ja | ja | ja | ja | kein Befund |
+| `ramp_valhalla` — take-off of the jump, approach | 1996 | `e_d_1996` | ja | ja | ja | ja | Rampe sichtbar (blaue und orange Markierung) |
+| `landing_valhalla` — landing zone of the jump | 2038 | `e_d_2038` | ja | ja | ja | ja | S-07: Wimpelketten füllen das obere Bilddrittel (Requisit) |
+| `over_sparks_2254` — an effect source that stands over the road (fx source, 20.0 m up, 11.0 m inside the edge) | 2229 | `e_d_2229` | ja | ja | ja | ja | S-04: Funkenquelle 20 m über der Fahrbahn; S-07 (Wimpelketten) |
+| `pit_entry` — the mouth of the pit lane | 2416 | `e_d_2416` | ja | ja | ja | ja | kein Befund |
+
+### Abkürzungen (Prüfstart der Spiels, `route-*`) und Boxengasse (`pit-*`)
+
+| Strecke | Abkürzung (acht Bilder 0,4 bis 4,2 s nach dem Start) | Boxengasse (acht Bilder 0,4 bis 12 s nach dem Start) |
+|---|---|---|
+| Iron Chorus | keine Rampe auf den Abkürzungen (zwei Korridore): im Lauf `lap` | Lane und Tafel frei; Aufnahme `pit-iron_chorus-720.jpg` |
+| Razorline Riot | Catwalk Cut: Deck, Kicker, 22-m-Lücke, Landeplatte sichtbar; **S-05**: 32 Quellen in 30 m, 10 davon am Rand des 5,8 m breiten Decks (< 3 m), die 22 übrigen stehen 4 m **unter** dem Deck (Feuergrube unter der Lücke); **S-02** | Lane frei |
+| Cathedral | Broken Gallery: Deck, Kicker und Landeplatte frei, keine Quelle in 30 m | Lane frei |
+| Thunderforge | Broken Bridge: Deck, Fachwerkbrücke, Kicker frei; ein Feuerstrahl neben dem Mund (Falle, Warnsignal) | Lane frei |
+| Frostfire Run | Hellfire Leap: 7 Quellen am Rand der Rampe (Census, gewollt, **S-05**), im Bild Deck frei | Lane frei |
+
+## 19. Normal gegen reduziert; trocken, nass, Schnee; dichtes Feld
+
+* **Dichtes Feld** (`field-*`, Kamera auf Kart 8 mitten im Feld, vier Bilder je Strecke: GO, drei Sekunden später, fünf Sekunden später, die erste Kurve): in den fünf angesehenen Paaren (`field-<strecke>-720-std-vs-reduced.jpg`) bleiben Rivalen, Fahrbahn und HUD gleich lesbar; die Paare sind zwei verschiedene Rennen, nicht dieselbe Sekunde (die KI fährt, Positionen weichen ab).
+* **Reduziert gegen Standard** an den Orten mit den stärksten Effekten (`pair-thunderforge-forge-std-vs-reduced.jpg`, `pair-frostfire-std-vs-reduced.jpg`): der Unterschied liegt in Blitzspitze, Pulsieren der Flammen, Quellendichte und Konfetti (Zahlen: Abschnitt 10.1); das **HUD ist in beiden Fassungen dasselbe**.
+* **Nass** (`weather-*`): Iron Chorus, Razorline, Thunderforge heavy_rain; Cathedral light_rain; **Schnee** Frostfire heavy_snow. Die HUD-Anzeigen zeigen das Wetter („HEAVY SNOW / SNOW ON ROAD“, „RAIN TYRES RECOMMENDED“), die Gischt der Karts und der Regen liegen in der Fläche, nichts davon auf einer Fahrlinie; **S-06** betrifft nur die wetterlosen Probeläufe.
+* **Leuchtdichte hinter dem HUD** (404 Bilder, Spalten: größtes 25. Perzentil je Zone und in Klammern wie viele Bilder über 0,30 liegen):
+
+| Strecke | Bilder | Platz/Runde | Zeit | Tempo | Hinweistext |
+|---|---|---|---|---|---|
+| iron_chorus | 68 | 0.24 (0) | 0.13 (0) | 0.22 (0) | 0.45 (13) |
+| razorline_riot | 64 | 0.03 (0) | 0.04 (0) | 0.07 (0) | 0.09 (0) |
+| cathedral_of_ash | 108 | 0.05 (0) | 0.02 (0) | 0.11 (0) | 0.31 (1) |
+| machine_reign | 80 | 0.05 (0) | 0.03 (0) | 0.11 (0) | 0.04 (0) |
+| frostfire_run | 84 | 0.07 (0) | 0.13 (0) | 0.30 (1) | 0.18 (0) |
+
+  Über 0,30 liegen nur **Hinweistext-Zonen**: Iron Chorus in 13 Bildern (der helle Wüstenhimmel am Sprung und an der Boxeneinfahrt, L bis 0,45), je ein Bild in Cathedral (Start der Boxengasse) und die Tempo-Zone in einem Frostfire-Schneebild (L 0,30). Das ist **der Himmel**, kein Effekt (S-08, Sprint 2). Die Zonen der Positionsanzeige und der Zeit liegen in allen 404 Bildern unter 0,25.
+
+## 20. Blitze und große Lichtereignisse (Film, 45 s ab dem Countdown, 1280×720)
+
+| Strecke / Lauf | Läufe | größter Schritt eines Bildbereichs in einem Bild | Blitze je Sekunde im schlechtesten Bereich (Grenze 3) |
+|---|---|---|---|
+| Iron Chorus, Razorline, Cathedral, Standard und reduziert (trocken) | je 1 | 0,03 bis 0,09 | **0** |
+| Iron Chorus heavy_rain, Frostfire heavy_snow, Standard und reduziert | je 1 | 0,08 bis 0,16 | **0** |
+| Thunderforge Standard (trocken) | 5 | 0,08 bis 0,24 | 0 bis **2** (2 von 5 Läufen mit Ereignissen) |
+| Thunderforge reduziert (trocken) | 5 | 0,09 bis 0,39 | 0 bis **2** (4 von 5 Läufen mit Ereignissen) |
+| Frostfire Run Standard / reduziert (trocken, CPU-Schnee) | 2 / 2 | 0,10 bis 0,24 / 0,19 bis 0,49 | 0 bis **1** |
+
+* **Kein Lauf über der Grenze von drei je Sekunde.** Der Schritt von 0,49 ist die Zahl eines einzelnen Ereignisses im Bildbereich, nicht die einer Folge.
+* **Was die hellen Ereignisse sind.** (a) In Thunderforge ein **senkrechter heller Streifen**, 5 bis 15 % der Bildbreite, 1 bis 3 Bilder (0,02 bis 0,05 s) lang (`flash-events-thunderforge-scans.png`): nach Form und Zeit die Blitze (`tf-bolt`, im Test: Blinken mit 4,5 % Tastverhältnis, höchstens einmal je 8 s) und der Lichtbogen der Falle `arc_climb` (`tf-arc-bolt`, Periode 5 s, Schlag 0,2 s); in **einem** Lauf fällt ein Streifen mit der Blitzsekunde der Sonde zusammen, bei den übrigen zeigte die Sonde in der Sekunde keinen Blitz: die **Ursache ist nicht für jedes Ereignis belegt** (`NOT IDENTIFIED`). Standard und reduziert zeigen sie gleich oft; die gemessene Dämpfung der dekorativen Blitze steht in Abschnitt 10.1 (Tint der Engine ×0,40); ein **Bildvergleich** der Blitzstärke ist `NOT MEASURED` (die feste Kamera des Spiels zeigte die Blitze nicht, kein Wert wurde erfunden). (b) In Frostfire Run, trocken, ein **großer heller Schneeklumpen**, der nah an der Kamera vorbeizieht (`snow-blob-frames-frostfire-dry-scans.png`): S-06.
+* **Obergrenze aus den Daten** (`tests/vfx_visibility.lua`, Teil 5): die 24 Blitze der 12 Orte; für die Blitze in 280 m Reichweite eines Punktes der Fahrbahn können **höchstens 5 Anfänge je Sekunde** zusammenfallen (am Start, sechs Blitze aus drei Orten in verschiedenen Richtungen); ein Bild sieht davon weniger. Die Obergrenze ist im Test festgeschrieben: ein neuer Blitz, der sie hebt, fällt auf.
+
+## 21. Dateien dieses Teils
+
+| Datei | Art |
+|---|---|
+| `tools/vfx_visibility_census.lua`, `tools/vfx_visibility_matrix.py`, `tools/vfx_flash_scan.py`, `tools/vfx_hud_contrast.py` | neu: Werkzeuge (Abschnitt 15) |
+| `tests/vfx_visibility.lua` (131. Lua-Modul, 227 Prüfungen), `tests/test_vfx_visibility.py` (10) | neu: Tests; `tests/test_validate_suite.py`, `tools/validation/lua_modules.py` angepasst |
+| `docs/engineering/vfx-sprint-3/accessibility/ap21/` | Belegbilder (34), `census.json`, `flash-scan.json`, `hud-contrast.json` |
+| `game/`, `game.project`, Shader, Modelle, Assets | **nicht geändert** |
+
+## 22. Befunde, Entscheidungen, Fix- und Blocker-Liste
+
+| ID | Befund | Ursache / Zuständigkeit | Entscheidung |
+|---|---|---|---|
+| **S-01** | Thunderforge, Forge-Kurve (Meter 1029, Falle `steam_vent_1`): die Dampfwolke (AP-15) füllt etwa 18 % der Bildbreite und 32 % der Höhe (nach dem Bild geschätzt), deckt den **äußeren** Teil der Kurve (Wand, Düsenfeld), nicht die Linie, keinen Rivalen, nicht das HUD; sie lebt etwa 1,7 s je Ausstoß (`PUFF_LIFE`), die Falle hat die Periode 4 s | gewolltes Gefahrensignal (die Wolke **ist** der Ausstoß, 14 m neben der Fahrbahn) | **nicht geändert**: ein Spielsignal; Vorschlag an den Auftraggeber: Deckkraft oder Größe der Wolke senken (`vfx.json`, Profil `steam`), ohne Messwert hier kein Eingriff |
+| **S-02** | auf allen vier Abkürzungen und im Backstage-Tunnel (Iron Chorus) steht der Routentext **doppelt übereinander** („STRECKE / HOLD THE LINE“ und „STRECKE / FOLLOW THE ROUTE“), rosa, direkt über dem Kart | HUD-Text (`game/ui/hud/tokens.lua`, `hold` und `follow`): **Sprint 2** | übergeben: zwei Zeilen an derselben Stelle, Namen doppelt; Bilder `route-*` |
+| **S-03** | Iron Chorus, Start: die Fahrbahn ist warm aufgehellt (Median L 0,30 → 0,42 in 3 s), der orangefarbene Rivale hat wenig Kontrast; mit abgeschaltetem Schwall ist sie **heller** (0,46), der Schwall ist **nicht** die Ursache | Beleuchtung und Dunst der Arena (Strecken-Optik), kein Effekt | nicht geändert; Vorschlag an Sprint 1 / Strecken-Optik |
+| **S-04** | Quellen **über der Fahrbahn**: Cathedral 14 Schwebeglut-Punkte (3,4 bis 6,1 m hoch, 2 bis 4,5 m innerhalb der Kante), Frostfire 11 Quellen an drei Stellen (zwei Braziers samt Glut und Rauch 23,5 m hoch auf dem Torbogen, ein Funkenfeld mit Rauch 2 m unter dem Deck, Funken 20 m hoch); in keinem Bild als Verdecker erkennbar | gewollte Tiefenwirkung (AP-14) und Dekoration des Torbogens | nicht geändert; **im Test festgeschrieben** (jede neue Quelle über der Fahrbahn fällt auf) |
+| **S-05** | Flammentürme **neben** dem Deck an Stellen, die der Spieler lesen muss: Iron Chorus Fret-Pads (16 Dinge, 2,2 m außerhalb der Kante, 10 m hoch), Razorline Catwalk-Kicker (32 in 30 m, 10 an der Kante des Routendecks, die übrigen 22 als Feuergrube 4 m unter der Lücke), Frostfire Hellfire Leap (7 an der Kante) | gewollt (die Abkürzungen heißen nach den Flammen); Deck, Rampe und Landeplatte in den Bildern frei | nicht geändert; im Test mit Grenzwerten festgeschrieben |
+| **S-06** | Frostfire Run, **nur wetterlose Läufe** (Probeläufe, Menü): das CPU-Schnee-Ersatzverfahren (`fx.lua`, `environment.weather`) zeigt gelegentlich eine einzelne große helle Flocke nah an der Kamera (bis 13 % der Bildbreite) | `fx.lua` benutzt es **nur**, wenn das Wettersystem aus ist; im Rennen läuft der GPU-Schnee (`weather_fx.lua`): in den Schneeläufen (heavy_snow) 0 Blitze und der größte Schritt 0,15 (ein einzelnes Ereignis, nicht eingeordnet) | nicht geändert; kein Spieler-Pfad |
+| **S-07** | Frostfire Run, Valhalla-Abfahrt: Wimpelketten füllen das obere Bilddrittel und stehen hinter dem Hinweistext | Requisit (Strecken-Kunst), kein Effekt | nicht geändert; Vorschlag an Sprint 1 |
+| **S-08** | Iron Chorus: der Himmel hinter der Hinweistext-Zone ist hell (L 0,33 bis 0,45 in 13 Bildern) | Welt-Himmel, HUD-Kontrast: **Sprint 2** | übergeben (Schrift mit eigenem Rand; ein Messwert für den Kontrast gehört zu Sprint 2) |
+| **S-09** | Thunderforge: helle Streifen, deren Ursache nicht für jedes Ereignis belegt ist (Abschnitt 20) | Blitze `tf-bolt` und Lichtbogen `tf-arc-bolt` nach Form und Zeit | nicht geändert; der Lichtbogen ist eine **Falle** (ein Warnsignal, nie zu dimmen); Entscheidung des Auftraggebers, ob er bei REDUCED STAGE FLASHES blasser werden soll, ohne zu verschwinden |
+
+**Fix-Liste:** keine Änderung an `game/` (siehe Spalte „Entscheidung“: jeder Befund ist ein Spielsignal, ein Requisit, eine HUD-Sache oder nur in Probeläufen vorhanden).
+**Blocker-Liste:** `BLOCKED`: keine. Offen: Abschnitt 24.
+
+## 23. Tests
+
+| Test | Was | Ergebnis |
+|---|---|---|
+| `tests/vfx_visibility.lua` (227 Prüfungen, 0,5 s) gegen die **echten** Streckendaten, den **echten** Code von `life` und `fx`, die **echten** Lebensdaten | (1) jede Strecke hat in der Auswertung Boxenmund und -ausfahrt, Rampen, Landezonen, Abkürzungen mit eigenen Routen, Boost-Pads, Fallen; (2) **nichts** Dekoratives über der Fahrbahn oder am Rand (3 m) in Deckhöhe bei Rampe, Landung, Abkürzung (Mund, Rampe, Ausgang), Box (30 m) außer den vier benannten Stellen, mit Grenzwerten; (3) was über der Fahrbahn steht, ist eine kurze benannte Liste je Strecke; (4) kein Blinken oder Pulsieren schneller als 3 je Sekunde, die blinkenden Nicht-Dekorationen sind die Razorline-Baken (≤ 0,9 Hz); (5) die Blitze blinken höchstens einmal je 8 s und nur 5 %, **höchstens 5 Anfänge je Sekunde** in Reichweite eines Ortes | **PASS** |
+| `tests/test_vfx_visibility.py` (10) | die Orte der Matrix enthalten jede kritische Stelle jeder Strecke (60 m) und laufen aufsteigend in der Runde; der Kurvenfinder findet Kurven (und auf der Geraden keine); die Wetter-Voreinstellungen gibt es im Spiel, Cathedral mit einer, die das Profil erlaubt; ein Strobe-Film (5 Hz) zählt mehr als drei Blitze, ein stehendes Bild und eine langsame Rampe keinen, ein einzelner heller Block ein Ereignis aber keinen Blitz, helle Stufen oberhalb der Grenze sind ausgenommen; die Werkzeuge schreiben nur unter ein übergebenes Verzeichnis und nichts nahe `game`, `assets`, `game.project`; die Prüfstarts des Spiels (`review_route`, `review_pit`) gibt es und jede Abkürzung der Matrix hat eine eigene Rampe | **PASS** |
+| Mutationsprüfung am Census und an den Daten (9 absichtliche Fehler: Abstand ohne halbe Breite, Routen gegen die Hauptstrecke, Boxenmund oder Landezonen gestrichen, Zusatzquellen nicht gemacht, Requisiten nicht gezählt, ein schnelleres Blinken und ein schnellerer Blitz in den Daten) | jeder Fehler muss den Test brechen | **9 von 9 gefangen**; ein zehnter (die Höhenschranke des Census auf 100 km) bleibt ohne Wirkung, weil keine Quelle zugleich über der Fahrbahn und höher als 12 m **an einer** kritischen Stelle steht (gleichwertiger Mutant) |
+| `./tools/validate`, `./tools/defold build`, `./tools/defold smoke` | maßgebliche Schranken | **PASS**: Validate 546 s, 139 Lua-Module (`vfx_visibility PASS: 227 checks`), 494 Lua-Dateien, 513 Python-Tests; Build 0 Fehler; `RUNTIME PASS`: fünf Fahrer, Bullet-Rampen, drei gültige Runden (kein Spielcode geändert, die Schranken sichern, dass die neuen Tests und Werkzeuge nichts brechen) |
+
+## 24. Grenzen (`NOT MEASURED` / `NOT TESTED` / `NOT IMPLEMENTED`)
+
+* **Koop** (zwei Menschen, Splitscreen) `NOT TESTED`.
+* **Bildvergleich der Blitzstärke** (dekorativer Blitz, Standard gegen reduziert, im Bild) `NOT MEASURED`: die Dämpfung ist im Tint der Engine gemessen (AP-20); die Kamera des Spiels (`racing.photo`) zeigte in drei Versuchen die Blitze nicht.
+* **Ursache jedes hellen Streifens in Thunderforge** `NOT IDENTIFIED` (Abschnitt 20).
+* **800p** wurde in Standard trocken für alle fünf Strecken aufgenommen und für Razorline angesehen; **800p reduziert, nass, Schnee, Feld, Abkürzung, Boxengasse** `NOT MEASURED` (die Abstände zur Kante sind von der Auflösung unabhängig, die Anordnung des HUD nicht).
+* **Wiederholbarkeit:** jede Aufnahme ist ein eigenes Rennen der KI (`Seed 731` fixiert das Feld nur bis zum Start); Zahlen aus Läufen sind Einzelwerte (Thunderforge dreifach je Modus, die anderen einfach), die Daten-Zahlen sind exakt.
+* **Die Blitzprüfung ist ein Anhaltspunkt**, kein Prüfverfahren (kein Harding/PEAT, ein 60-Hz-Film des Bildschirms in Graustufen und 192×108, 3×3 Bereiche); ein roter Blitz (Sättigung) wird nicht gesondert gewertet.
+* **Boxenstopp des Spielers** `NOT TESTED` (die KI fährt das Spielerkart und fordert keinen an).
+* **GPU-Zeit** `NOT MEASURED` (keine Änderung am Spiel).
+* **Nicht vollständig umgesetzte Strecken-Merkmale** (aus den Paketen davor, hier nicht verändert): Publikumsreaktion nahe der Startlinie (AP-17 `PARTIAL`: die Tribünen stehen 170 bis 230 m von der Linie), Cathedrals unklassierte Flammen und Fahnen (101 Einträge) ohne Entfernungsstufe (AP-19), die Helligkeit der Partikel-Shader unter REDUCED BRIGHT EFFECTS (AP-20 `NOT IMPLEMENTED`), Iron Chorus' Abkürzungen ohne eigene Rampe (Datenlage, kein Mangel).
+
+## 25. Befehle und Rollback
+
+```
+python3 tools/validation/run_lua.py tools/vfx_visibility_census.lua [STRECKE,STRECKE] [RADIUS]          # Census
+python3 tools/vfx_visibility_matrix.py spots STRECKE                                                    # die Orte
+python3 tools/vfx_visibility_matrix.py run --out DIR --tracks a,b --sizes 1280x720,1280x800 --modes std,reduced --set lap|field|weather|route|pit [--resume]
+python3 tools/vfx_visibility_matrix.py stale --root DIR [--retake]                                      # Bilder, die das vorige wiederholen, neu aufnehmen
+python3 tools/vfx_visibility_matrix.py sheet --run DIR --out FILE.jpg                                   # Kontaktbogen
+python3 tools/vfx_flash_scan.py run --track T --mode std|reduced [--weather heavy_rain] --cell 192x108 --out DIR   # 45-s-Film als Graustufen
+python3 tools/vfx_flash_scan.py analyze DIR [DIR ...] [--json FILE]
+python3 tools/vfx_hud_contrast.py DIR [--json FILE]
+python3 tools/validation/run_lua.py tests/vfx_visibility.lua
+```
+
+**Rollback.** `git revert` der Commits dieses Pakets (Werkzeuge, Tests, Dokumentation getrennt); es gibt keine Änderung am Spiel, die zurückzunehmen wäre.
