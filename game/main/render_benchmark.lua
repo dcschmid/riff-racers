@@ -86,15 +86,34 @@ function M.step(state)
         state.race_start=state.race_start or (session.race and session.race.elapsed)
         if state.racing and (not session.race or session.race.phase~="racing" or session.race.paused) then state.invalid_racing=true end
         state.samples[#state.samples+1]=(now-state.last)*1000
+        state.stamps=state.stamps or {};state.stamps[#state.samples]=session.race and session.race.elapsed        -- (Sprint 3, AP-22) the race second of every frame: where the slowest ones are
     end
     state.last=now
     if elapsed>state.seconds then
         local s=state.samples; local sum=0
         for _,v in ipairs(s) do sum=sum+v end
+        -- (Sprint 3, AP-22) additive result fields, development only: how many frames are slow, and WHERE the slowest eight are (race second): a spike that comes back at the same race second in every run
+        -- (seeded, deterministic field) belongs to the scene, one that does not is noise. The existing fields, and the way they are computed, are unchanged.
+        -- the median and the largest frame time of every whole race second of the window (the seeded race is the same moment of the same race in every run: where the cost of a scene lies)
+        local buckets,per={},{}
+        for i=1,#s do
+            local t=state.stamps and state.stamps[i]
+            if t then local k=math.floor(t);buckets[k]=buckets[k] or {};buckets[k][#buckets[k]+1]=s[i] end
+        end
+        for k,list in pairs(buckets) do table.sort(list);per[#per+1]={t=k,n=#list,median=list[math.ceil(#list*.5)],max=list[#list]} end
+        table.sort(per,function(x,y) return x.t<y.t end)
+        local order={}
+        for i=1,#s do order[i]=i end
+        table.sort(order,function(x,y) return s[x]>s[y] end)
+        local worst={}
+        for i=1,math.min(8,#order) do worst[i]={ms=s[order[i]],race_t=state.stamps and state.stamps[order[i]]} end
+        local over20,over25,over33=0,0,0
+        for _,v in ipairs(s) do if v>20 then over20=over20+1 end;if v>25 then over25=over25+1 end;if v>33.4 then over33=over33+1 end end
         table.sort(s)
         assert(#s>10,'Too few benchmark frames')
         print('RENDER_BENCHMARK '..json.encode({frames=#s,seconds=sum/1000,fps=#s*1000/sum,
             median_ms=s[math.ceil(#s*.5)],p95_ms=s[math.ceil(#s*.95)],p99_ms=s[math.ceil(#s*.99)],max_ms=s[#s],
+            p999_ms=s[math.ceil(#s*.999)],over_20_ms=over20,over_25_ms=over25,over_33_ms=over33,worst=worst,
             warmup_seconds=state.warmup,sample_scope=state.racing and "racing" or state.static and "static" or "startup",
             racing_valid=state.racing and not state.invalid_racing or false,
             race_elapsed_start=state.race_start,race_elapsed_end=session.race and session.race.elapsed,
@@ -105,6 +124,9 @@ function M.step(state)
             quality=quality.get(),engine=(diagnostics.engine or {}).version,debug=(diagnostics.engine or {}).is_debug,
             hardware=diagnostics.hardware,mode=session.mode or "solo",racers=#(session.karts or {}),
             views=session.mode=="coop" and 2 or 1,static=state.static}))
+        local first,med,max={},{},{}
+        for i,e in ipairs(per) do med[i]=math.floor(e.median*100+.5)/100;max[i]=math.floor(e.max*100+.5)/100 end
+        print('RENDER_BENCHMARK_SECONDS '..json.encode({first=per[1] and per[1].t,median=med,max=max}))
         sys.exit(0)
     end
 end
