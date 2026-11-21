@@ -1,0 +1,153 @@
+{
+  "after": {
+    "arcd_mtime": "2026-11-21T12:24:12",
+    "arcd_sha256": "bb982a40c0a19c0899a4ae07975ef6f1d8c89108050582581a26f0130c1a2ca4",
+    "benchmark_module_sha256": "f5a3c7f1b6007b7709caa784600ac3b3ef88e6c18420a7bca9f569b2a7869e1b",
+    "commit": "0f7c29234c6306ba5bee44f37a1005f1fdca156b",
+    "commit_date": "2026-11-21T09:43:10+01:00",
+    "dmanifest_sha256": "c502fc71a53a4b998d13af6c0128f791649ebcb62de6a7cff80dbcf884b7085a",
+    "game_project_equals_commit": true,
+    "game_project_sha256": "ce8129984f02d4da6fa7926b4be492596cfdf477d59c45fa14be8f373bcf56ce",
+    "projectc_sha256": "0f00a041cc8efd1504e9862589be6a707728c9a072dbbeb02e687c155eee0879",
+    "root": "/home/danielschmid/dev/github/riff-racers",
+    "subject": "Sprint 3 AP-21: documentation: 07-accessibility.md part 2 (the visibility matrix of the five tracks at 1280x720 and 1280x800, standard against reduced, dry, wet and snow, dense field, shortcut routes, pit lane; the flash scans; the findings S-01..S-09 with their owners; limits), 34 evidence sheets and the raw data in accessibility/ap21/, notes in the regression list",
+    "tracked_changes": [
+      "M game/main/render_benchmark.lua",
+      " M tests/qa/unit/benchmark.lua",
+      " M tools/vfx_baseline.py",
+      "?? tests/test_vfx_perf_compare.py",
+      "?? tools/vfx_perf_isolate.py"
+    ],
+    "working_tree_clean": false
+  },
+  "before": {
+    "arcd_mtime": "2026-11-21T12:24:36",
+    "arcd_sha256": "0d21ee98eabe6ece21ea2a7773d198369e29369aa08408511f5c238d96a2d7df",
+    "benchmark_module_sha256": "f5a3c7f1b6007b7709caa784600ac3b3ef88e6c18420a7bca9f569b2a7869e1b",
+    "commit": "f4e953f",
+    "commit_date": "2026-11-18T14:20:39+01:00",
+    "dmanifest_sha256": "518d61be191bb695c0487bcfa62e8e998c374b5b1245e562ef571df978e60ab3",
+    "game_project_equals_commit": true,
+    "game_project_sha256": "ce8129984f02d4da6fa7926b4be492596cfdf477d59c45fa14be8f373bcf56ce",
+    "projectc_sha256": "7be5af1305d9f086748df3628407920b0f4724cb5b1ead6b6dc6c29a3aaf7ccc",
+    "root": "/home/danielschmid/dev/github/riff-racers/build/ap22/before",
+    "subject": "UI sprint 2: audit, design system, controller, layout, menus, HUD, results, accessibility, final QA"
+  },
+  "before_overlay": {
+    "file": "game/main/render_benchmark.lua",
+    "files_changed_since_baseline": [
+      "assets/blender/metal/README.md",
+      "assets/licenses/registry.json",
+      "assets/processed/metal/tf-steam-jet.glb",
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/audio/presentation.lua",
+      "game/core/environment/cheer.lua",
+      "game/core/environment/comfort.lua",
+      "game/core/environment/crowd.lua",
+      "game/core/environment/depth.lua",
+      "game/core/environment/fx.lua",
+      "game/core/environment/life.lua",
+      "game/core/environment/native_animation.lua",
+      "game/core/environment/passes.lua",
+      "game/core/environment/steam.lua",
+      "game/core/environment/viewers.lua",
+      "game/core/feedback/effects.lua",
+      "game/core/feedback/gate.lua",
+      "game/core/feedback/hits.lua",
+      "game/core/feedback/jumps.lua",
+      "game/core/feedback/strikes.lua",
+      "game/core/kart/body.script",
+      "game/core/racers/trail.lua",
+      "game/core/racers/tyres.lua",
+      "game/core/racers/view.lua",
+      "game/core/track/material.lua",
+      "game/main/bootstrap.script",
+      "game/main/devcap.lua",
+      "game/main/render_benchmark.lua",
+      "game/render/fx.material",
+      "game/render/fx_smoke.material",
+      "game/render/lighting.lua",
+      "game/render/tyre_smoke.lua",
+      "game/render/weather_spray.lua",
+      "game/render/wx_smoke.fp",
+      "game/render/wx_smoke.material",
+      "game/render/wx_smoke.vp",
+      "game/render/wx_spray.material",
+      "game/render/wx_spray.vp"
+    ],
+    "identical_to_after": true,
+    "note": "the baseline tree carries the benchmark module of the after tree (additive result fields over_20_ms, over_25_ms, over_33_ms, p999_ms, worst and the line RENDER_BENCHMARK_SECONDS); the way frame times are collected is unchanged between the two commits (tests/test_vfx_perf_compare.py pins that)"
+  },
+  "cpu": {
+    "energy_performance_preference": "power",
+    "scaling_governor": "powersave",
+    "scaling_max_freq": "2000000"
+  },
+  "defold": {
+    "bob_sha256": "f47e0d21fee84c3c1f56adfe5feb1c328f83df9e4fe26f2616a5392b9b710b45",
+    "sha1": "ee283d4dad9fa451dd6399d83602e1dc25133681",
+    "version": "1.14.1"
+  },
+  "engine": {
+    "note": "one binary for both arms (--engine); the debug engine of build/engines/debug/combined",
+    "path": "build/engines/debug/combined/x86_64-linux/dmengine",
+    "sha256": "62e0d24d3c68767934c4fce160c6dd290a89ead0cf5592b18b960b74dfb84d2a"
+  },
+  "game_project_values": {
+    "collection.max_instances": "4096",
+    "collection_proxy.max_count": "12",
+    "display.fullscreen": "1",
+    "display.height": "720",
+    "display.samples": "0",
+    "display.swap_interval": "1",
+    "display.vsync": "1",
+    "display.width": "1280",
+    "engine.fixed_update_frequency": "60",
+    "factory.max_count": "256",
+    "light.max_count": "8",
+    "model.max_count": "400",
+    "particle_fx.max_count": "256",
+    "particle_fx.max_emitter_count": "not set (engine default 64)",
+    "particle_fx.max_particle_count": "4096",
+    "physics.max_collision_object_count": "1600",
+    "resource.max_resources": "8192",
+    "sound.max_component_count": "192",
+    "sound.max_sound_instances": "48"
+  },
+  "gpus_lspci": [
+    "c1:00.0 VGA compatible controller: NVIDIA Corporation GB206M [GeForce RTX 5070 Max-Q / Mobile] (rev a1)",
+    "c2:00.0 Display controller: Advanced Micro Devices, Inc. [AMD/ATI] Strix [Radeon 880M / 890M] (rev c1)"
+  ],
+  "host": {
+    "build": "unknown",
+    "engine_sha": "unknown",
+    "engine_version": "unknown",
+    "gpu": "NOT MEASURED (not in the engine log)",
+    "graphics_backend": "unknown",
+    "kernel": "7.3.4-200.fc44.x86_64",
+    "machine": "x86_64",
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)"
+  },
+  "mesa_package": "mesa-vulkan-drivers-26.2.7-1.fc44.x86_64",
+  "selected_device_log": [
+    "INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)",
+    "INFO:GRAPHICS: Device: Vulkan 1.4.354  AMD Radeon 890M Graphics (RADV STRIX1)"
+  ],
+  "settings": {
+    "debug_engine": true,
+    "difficulty": "headliner",
+    "drivers": 12,
+    "frame_limit": 0,
+    "graphics_adapter": "vulkan",
+    "loader": "series 1 to 3: the default Vulkan loader (all drivers visible); series 4 on: VK_DRIVER_FILES restricted to the Radeon driver (--radeon-only)",
+    "quality": "HIGH, dynamic resolution off, render scale 1",
+    "seed": "731",
+    "static_scenario": "3 s warm-up, 30 s window",
+    "vsync": "off (display.vsync=0, racing.vsync=0)",
+    "warmup_s": 30,
+    "weather": "off unless named by the scenario",
+    "window_s": 60
+  },
+  "stamp": "20261121T152639Z"
+}
