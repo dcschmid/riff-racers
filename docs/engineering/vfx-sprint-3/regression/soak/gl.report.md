@@ -17,3 +17,4 @@
 | R8 | PASS | frostfire_run cycle 2 paused 1: effects 14.0 while paused, 13.0 before |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 16.0) |
 | R-info | INFO | pit stops logged in the longest race: 0 |
+| R8b | PASS | 2 pauses with two census samples: the effect count never grows inside a pause (samples [[9, 9], [14, 14]]) |

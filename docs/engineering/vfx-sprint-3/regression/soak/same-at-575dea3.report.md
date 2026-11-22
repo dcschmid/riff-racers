@@ -55,3 +55,4 @@
 | R10 | PASS | cathedral_of_ash: process PSS at the race start over 10 visits (visit 1 loads: 289 MiB): trend +0.15 MiB per visit from visit 2 on, +1.2 MiB over 8 visits = +0.4 % of the mean (289, 311, 311, 311, 312, 312, 312, 312, 312, 313) |
 | R6 | INFO | PSS of the menu snapshots: 0.16 MiB per cycle over 10 cycles (new content included) |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 15.0) |
+| R8b | INFO | no pause with two census samples in the engine log: NOT MEASURED |

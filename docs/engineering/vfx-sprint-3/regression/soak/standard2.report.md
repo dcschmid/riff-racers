@@ -72,3 +72,4 @@
 | R8 | PASS | machine_reign cycle 10 paused 1: effects 11.0 while paused, 8.0 before |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 26.0) |
 | R-info | INFO | pit stops logged in the longest race: 0 |
+| R8b | PASS | 14 pauses with two census samples: the effect count never grows inside a pause (samples [[12, 12], [14, 14], [1, 1], [25, 25]]) |

@@ -26,3 +26,4 @@
 | R6 | INFO | PSS of the menu snapshots: 1.11 MiB per cycle over 3 cycles (new content included) |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 14.0) |
 | R-info | INFO | pit stops logged in the longest race: 0 |
+| R8b | INFO | no pause with two census samples in the engine log: NOT MEASURED |

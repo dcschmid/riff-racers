@@ -12,3 +12,4 @@
 | R9 | PASS | cycle 1: 8 snapshots of one race, instances [2025.0, 2026.0], models [270.0], effects [15.0, 14.0, 18.0, 0.0, 14.0, 11.0, 17.0, 2.0] |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 18.0) |
 | R-info | INFO | pit stops logged in the longest race: 13 |
+| R8b | INFO | no pause with two census samples in the engine log: NOT MEASURED |

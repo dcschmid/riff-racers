@@ -30,3 +30,4 @@
 | R8 | PASS | iron_chorus cycle 4 paused 1: effects 12.0 while paused, 12.0 before |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 25.0) |
 | R-info | INFO | pit stops logged in the longest race: 0 |
+| R8b | PASS | 4 pauses with two census samples: the effect count never grows inside a pause (samples [[12, 12], [0, 0], [4, 4], [12, 12]]) |

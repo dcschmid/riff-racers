@@ -92,3 +92,4 @@
 | R8 | PASS | machine_reign cycle 14 paused 1: effects 4.0 while paused, 5.0 before |
 | R8 | PASS | frostfire_run cycle 15 paused 1: effects 3.0 while paused, 4.0 before |
 | R9 | PASS | at no snapshot more than 64 effects alive (peak 20.0) |
+| R8b | PASS | 15 pauses with two census samples: the effect count never grows inside a pause (samples [[0, 0], [2, 2], [13, 13], [5, 5]]) |
