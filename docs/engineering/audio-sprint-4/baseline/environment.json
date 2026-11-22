@@ -6,7 +6,7 @@
     "sha256": "bf145092f6b7f0aad8108529acf216cd61d29b7bb70446790c7b95e8a314d93c"
   },
   "branch": "feat/sprint4-audio-forge",
-  "commit": "51c134ffb6af123aa8c49d36ae2db62ec55aeba9",
+  "commit": "b22a90a3e0c04bad601815eefdd8f132d8bbb19e",
   "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
   "cpu_governor": "powersave",
   "cpu_max_khz_cap": "2000000",
@@ -45,7 +45,7 @@
   "machine_state": {
     "dpms": "On",
     "greeter": false,
-    "load1": 9.95,
+    "load1": 2.3,
     "ok": true
   },
   "mem_total_mib": 47939,
@@ -62,6 +62,6 @@
     "name": "riff_s4_baseline",
     "routing": "PULSE_SINK + pactl move-sink-input of the engine process streams; ALSOFT_DRIVERS=pulse"
   },
-  "time_utc": "2026-11-22T14:38:47Z",
+  "time_utc": "2026-11-22T15:44:13Z",
   "vulkan_loader_for_runs": "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json (the NVIDIA driver is never opened)"
 }

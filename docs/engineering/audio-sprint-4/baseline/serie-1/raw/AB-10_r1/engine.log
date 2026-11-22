@@ -1,0 +1,150 @@
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+INFO:DLIB: Log server started on port 39273
+INFO:ENGINE: Target listening with name: fedora.fritz.box - ::1 - Linux
+INFO:ENGINE: Engine service started on port 36827
+INFO:ENGINE: OpenAPI: http://localhost:36827/openapi.json
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)
+INFO:ENGINE: Loading data from: archive:<repo>/build/default/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Bullet v3.25
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: Riff Racers Graphics
+DEBUG:SCRIPT: Platform: Linux | Defold: 1.14.1 | SHA: ee283d4dad9fa451dd6399d83602e1dc25133681
+DEBUG:SCRIPT: Backend: vulkan | API: 1.4
+DEBUG:SCRIPT: Registered Backends (compiled, not driver availability): vulkan, opengl
+DEBUG:SCRIPT: Max Texture Size 2D: 16384
+DEBUG:SCRIPT: INSTANCING: yes
+DEBUG:SCRIPT: COMPUTE_SHADER: yes
+DEBUG:SCRIPT: STORAGE_BUFFER: yes
+DEBUG:SCRIPT: TEXTURE_ARRAY: yes
+DEBUG:SCRIPT: MULTI_TARGET_RENDERING: yes
+DEBUG:SCRIPT: 3D_TEXTURES: yes
+DEBUG:SCRIPT: VSYNC: yes
+DEBUG:SCRIPT: Physical GPU: unverified by Lua; use native device logs and OS diagnostics
+DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-51c134f-63f56a741ca6 dirty=false
+DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+DEBUG:SCRIPT: RR_DEVTOOLS {"event":"ready","recorder":true,"debugger":true,"profile":"bug","perf":true}
+DEBUG:SCRIPT: MUSIC_PROBE_CLOCK wall
+DEBUG:SCRIPT: MUSIC_PROBE_CUE none at=0.00 banks=0
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=nil amplify=nil groove=false at=0.00
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"fixture_initial_pose","passed":16,"speed":12,"time":0,"aborted":0,"y":0.28,"x":47.551,"ai":"RACE_LINE","condition":0.2,"laps":0,"z":-81.229}
+DEBUG:SCRIPT: RR_EV {"difficulty":"headliner","driver":"mika_blaze","elapsed":0,"event":"session","kart":"hard_rock_kart","lap":1,"laps_total":7,"phase":"racing","pit_state":"none","position":2,"racers":12,"seed":731,"speed":12,"t":0,"track":"iron_chorus","tyre_compound":"dry","tyre_condition":0.2,"tyre_damage":0,"tyre_set":1,"w":1795363820.008,"weather":"clear"}
+DEBUG:SCRIPT: RR_EV {"event":"phase","phase":"racing","t":0,"w":1795363820.008}
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=false groove=false at=2.31
+DEBUG:SCRIPT: RIFF_PIT state=PIT_REQUESTED driver=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_REQUESTED","passed":16,"speed":12.188789205214,"bay":0,"time":0.016666667535901,"aborted":0,"y":0.28,"x":47.358268481865,"pit":"PIT_REQUESTED","ai":"RACE_LINE","condition":0.19999359999967,"laps":0,"station":0,"z":-81.293211068379}
+DEBUG:SCRIPT: RIFF_PIT state=PIT_ENTRY s=0.2 bay=0
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_ENTRY","passed":16,"speed":12.377214429066,"bay":0,"time":0.033333335071802,"aborted":0,"y":0.28003683567047,"x":47.162603344688,"pit":"PIT_ENTRY","ai":"RACE_LINE","condition":0.19998687581675,"laps":0,"station":0.20314649074873,"z":-81.358552070776}
+DEBUG:SCRIPT: MUSIC_PROBE_CUE iron_chorus_continuous at=2.37 banks=1
+DEBUG:SCRIPT: RIFF_PIT state=PIT_SPEED_LIMITED s=37.0 bay=0
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_SPEED_LIMITED","passed":17,"speed":14.986029920872,"bay":0,"time":2.4666667953134,"aborted":0,"y":0.28000011920929,"x":14.866788337938,"pit":"PIT_SPEED_LIMITED","ai":"RACE_LINE","condition":0.19868605112142,"laps":0,"station":37.01331555317,"z":-98.787476837832}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_ENTRY","t":2.467,"to":"PIT_SPEED_LIMITED","w":1795363822.421}
+DEBUG:SCRIPT: RIFF_PIT state=PIT_APPROACH s=37.3 bay=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_APPROACH","passed":17,"speed":15.166414596038,"bay":1,"time":2.4833334628493,"aborted":0,"y":0.28000107288361,"x":14.625292644122,"pit":"PIT_APPROACH","ai":"RACE_LINE","condition":0.19867675283122,"laps":0,"station":37.262738469112,"z":-98.862138190352}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_SPEED_LIMITED","t":2.483,"to":"PIT_APPROACH","w":1795363822.441}
+DEBUG:SCRIPT: RR_PERF {"window":1,"frames":2330,"span_s":5.00,"avg_ms":2.15,"p50_ms":1,"p95_ms":8.98,"p99_ms":12.35,"max_ms":57,"fps":466.14,"w":1795363822.698,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":10,"event":"boost_pad","pad_id":"arena_boost","t":4.267,"w":1795363824.225}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"boost_pad","pad_id":"arena_boost","t":4.317,"w":1795363824.276}
+DEBUG:SCRIPT: RR_EV {"driver_id":2,"event":"boost_pad","pad_id":"arena_boost","t":4.45,"w":1795363824.402}
+DEBUG:SCRIPT: RR_EV {"driver_id":9,"event":"boost_pad","pad_id":"arena_boost","t":4.467,"w":1795363824.424}
+DEBUG:SCRIPT: RR_EV {"driver_id":6,"event":"boost_pad","pad_id":"arena_boost","t":4.683,"w":1795363824.64}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"boost_pad","pad_id":"arena_boost","t":4.733,"w":1795363824.695}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.58 low=0.21 high=0.28 pitch=1.30 surface=road zone=finale voices=7 loops=7 tyre_loops=0 peak=9 update_ms=1.064 mean_ms=0.283 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"clips":1,"event":"rewind_highlight","kind":"multi_pass","t":6.333,"w":1795363826.301}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":3.941,"kind":"kart","other_id":4,"severity":1.433,"t":7.25,"w":1795363827.21}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":3.941,"kind":"kart","other_id":3,"severity":2.508,"t":7.25,"w":1795363827.21}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":0.908,"kind":"kart","other_id":4,"severity":0,"t":7.267,"w":1795363827.226}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":0.908,"kind":"kart","other_id":3,"severity":0.921,"t":7.267,"w":1795363827.226}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":0.611,"kind":"kart","other_id":4,"severity":0,"t":7.283,"w":1795363827.242}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":0.611,"kind":"kart","other_id":3,"severity":1.369,"t":7.283,"w":1795363827.242}
+DEBUG:SCRIPT: RR_PERF {"window":2,"frames":382,"span_s":5.01,"avg_ms":13.11,"p50_ms":12.82,"p95_ms":19.74,"p99_ms":24.96,"max_ms":26.01,"fps":76.27,"w":1795363827.706,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":2.094,"kind":"barrier","nx":1,"nz":0,"px":-31.223,"py":0.28,"pz":-66.417,"severity":2.094,"t":8.667,"w":1795363828.627}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.504,"kind":"barrier","nx":1,"nz":0,"px":-31.208,"py":0.28,"pz":-66.332,"severity":0.504,"t":8.683,"w":1795363828.647}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.469,"kind":"barrier","nx":1,"nz":0,"px":-31.208,"py":0.28,"pz":-66.256,"severity":0.469,"t":8.7,"w":1795363828.661}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.438,"kind":"barrier","nx":1,"nz":0,"px":-31.207,"py":0.28,"pz":-66.186,"severity":0.438,"t":8.717,"w":1795363828.679}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.41,"kind":"barrier","nx":1,"nz":0,"px":-31.207,"py":0.28,"pz":-66.123,"severity":0.41,"t":8.733,"w":1795363828.694}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.386,"kind":"barrier","nx":1,"nz":0,"px":-31.206,"py":0.28,"pz":-66.065,"severity":0.386,"t":8.75,"w":1795363828.708}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.364,"kind":"barrier","nx":1,"nz":0,"px":-31.206,"py":0.28,"pz":-66.012,"severity":0.364,"t":8.767,"w":1795363828.722}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.345,"kind":"barrier","nx":1,"nz":0,"px":-31.206,"py":0.28,"pz":-65.963,"severity":0.345,"t":8.783,"w":1795363828.738}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.329,"kind":"barrier","nx":1,"nz":0,"px":-31.206,"py":0.28,"pz":-65.917,"severity":0.329,"t":8.8,"w":1795363828.754}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.314,"kind":"barrier","nx":1,"nz":0,"px":-31.205,"py":0.28,"pz":-65.875,"severity":0.314,"t":8.817,"w":1795363828.775}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.301,"kind":"barrier","nx":1,"nz":0,"px":-31.205,"py":0.28,"pz":-65.835,"severity":0.301,"t":8.833,"w":1795363828.786}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.289,"kind":"barrier","nx":1,"nz":0,"px":-31.205,"py":0.28,"pz":-65.798,"severity":0.289,"t":8.85,"w":1795363828.808}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.215,"kind":"barrier","nx":1,"nz":0.031,"px":-31.204,"py":0.28,"pz":-65.789,"severity":0.215,"t":8.867,"w":1795363828.82}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.18,"kind":"barrier","nx":0.998,"nz":0.068,"px":-31.204,"py":0.28,"pz":-65.787,"severity":0.18,"t":8.883,"w":1795363828.841}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.16,"kind":"barrier","nx":0.994,"nz":0.105,"px":-31.204,"py":0.28,"pz":-65.786,"severity":0.16,"t":8.9,"w":1795363828.855}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.142,"kind":"barrier","nx":0.99,"nz":0.14,"px":-31.203,"py":0.28,"pz":-65.785,"severity":0.142,"t":8.917,"w":1795363828.879}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.124,"kind":"barrier","nx":0.985,"nz":0.175,"px":-31.203,"py":0.28,"pz":-65.783,"severity":0.124,"t":8.933,"w":1795363828.896}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.106,"kind":"barrier","nx":0.978,"nz":0.209,"px":-31.203,"py":0.28,"pz":-65.782,"severity":0.106,"t":8.95,"w":1795363828.909}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.088,"kind":"barrier","nx":0.97,"nz":0.243,"px":-31.203,"py":0.28,"pz":-65.781,"severity":0.088,"t":8.967,"w":1795363828.924}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.07,"kind":"barrier","nx":0.961,"nz":0.277,"px":-31.203,"py":0.28,"pz":-65.779,"severity":0.07,"t":8.983,"w":1795363828.937}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.051,"kind":"barrier","nx":0.951,"nz":0.31,"px":-31.203,"py":0.28,"pz":-65.778,"severity":0.051,"t":9,"w":1795363828.962}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.032,"kind":"barrier","nx":0.939,"nz":0.343,"px":-31.204,"py":0.28,"pz":-65.776,"severity":0.032,"t":9.017,"w":1795363828.975}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0.012,"kind":"barrier","nx":0.927,"nz":0.376,"px":-31.204,"py":0.28,"pz":-65.775,"severity":0.012,"t":9.033,"w":1795363828.987}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"significant_collision","impact_speed":0,"kind":"barrier","nx":0.913,"nz":0.409,"px":-31.204,"py":0.28,"pz":-65.774,"severity":0,"t":9.05,"w":1795363829.01}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.12 low=0.98 high=0.00 pitch=1.06 surface=road zone=finale voices=7 loops=7 tyre_loops=0 peak=9 update_ms=1.064 mean_ms=0.315 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"a":3,"ambiguous":true,"b":4,"class":"ordinary","confidence":0,"duration":0.033,"event":"race_incident","hazard":false,"lost":0,"off":false,"pass_attempt":false,"peak":3.941,"rank":2,"reason":"mutual","speed_loss":0.069,"swapped":false,"t":7.25,"te":10.25,"w":1795363830.214}
+DEBUG:SCRIPT: RIFF_PIT state=PIT_STOPPED s=105.1 bay=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_STOPPED","passed":17,"speed":0.32504682471242,"bay":1,"time":10.666667222977,"aborted":0,"y":0.28,"x":-32.938210300317,"pit":"PIT_STOPPED","ai":"RACE_LINE","condition":0.19616374239591,"laps":0,"station":105.10683979391,"z":-61.3679402124}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_APPROACH","t":10.667,"to":"PIT_STOPPED","w":1795363830.629}
+DEBUG:SCRIPT: RIFF_PIT state=PIT_SERVICING s=105.1 bay=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_SERVICING","passed":17,"speed":0.00042418608935687,"bay":1,"time":10.683333890513,"aborted":0,"y":0.28000894069672,"x":-32.938204482571,"pit":"PIT_SERVICING","ai":"RACE_LINE","condition":0.19616374239591,"laps":0,"station":105.11130313849,"z":-61.367936195503}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_STOPPED","t":10.683,"to":"PIT_SERVICING","w":1795363830.643}
+DEBUG:SCRIPT: RR_PERF {"window":3,"frames":346,"span_s":5.00,"avg_ms":14.46,"p50_ms":14.48,"p95_ms":20.28,"p99_ms":24.28,"max_ms":28.03,"fps":69.15,"w":1795363832.710,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RIFF_PIT service=tyres compound=dry from=dry lap=0 damage=0.00
+DEBUG:SCRIPT: RR_EV {"compound":"dry","damage":0,"driver_id":1,"event":"tyres_fitted","from":"dry","t":13.2,"w":1795363833.155}
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"tyres_fitted","passed":17,"speed":1.9653530533783e-22,"bay":1,"time":13.200000688434,"aborted":0,"y":0.28,"x":-32.938186387308,"pit":"PIT_SERVICING","ai":"RACE_LINE","condition":1,"laps":0,"station":105.11131964937,"z":-61.367923701521}
+DEBUG:SCRIPT: RIFF_PIT state=PIT_RELEASE s=105.1 bay=1
+DEBUG:SCRIPT: RR_EV {"bay":1,"driver_id":1,"event":"pit_release","t":14.583,"w":1795363834.535}
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_RELEASE","passed":17,"speed":0.28333315873721,"bay":1,"time":14.583334093913,"aborted":0,"y":0.28,"x":-32.940867340903,"pit":"PIT_RELEASE","ai":"RACE_LINE","condition":1,"laps":0,"station":105.11131964937,"z":-61.364036305814}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_SERVICING","t":14.583,"to":"PIT_RELEASE","w":1795363834.548}
+DEBUG:SCRIPT: RR_EV {"clips":2,"event":"rewind_highlight","kind":"pit","t":14.583,"w":1795363834.548}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.20 low=0.65 high=0.00 pitch=1.09 surface=road zone=finale voices=8 loops=7 tyre_loops=0 peak=9 update_ms=6.461 mean_ms=0.328 p95_ms=1.00
+DEBUG:SCRIPT: RIFF_PIT state=PIT_EXIT s=112.0 bay=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_EXIT","passed":17,"speed":6.0637320664261,"bay":1,"time":16.083334172145,"aborted":0,"y":0.28003409385681,"x":-29.963224627282,"pit":"PIT_EXIT","ai":"RACE_LINE","condition":0.99971162948123,"laps":0,"station":112.04156954914,"z":-54.359188344506}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_RELEASE","t":16.083,"to":"PIT_EXIT","w":1795363836.042}
+DEBUG:SCRIPT: RR_PERF {"window":4,"frames":361,"span_s":5.01,"avg_ms":13.87,"p50_ms":13.82,"p95_ms":19.99,"p99_ms":26.44,"max_ms":29.74,"fps":72.11,"w":1795363837.716,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":2.101,"kind":"kart","other_id":4,"severity":0,"t":19.017,"w":1795363838.971}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":2.101,"kind":"kart","other_id":3,"severity":11.625,"t":19.017,"w":1795363838.971}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.50 low=0.32 high=0.28 pitch=1.26 surface=road zone=pit voices=7 loops=7 tyre_loops=0 peak=9 update_ms=6.461 mean_ms=0.324 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"amount":0.2,"cause":"track hazard","driver_id":12,"event":"tyre_damage","lap":0,"position":11,"serious":false,"t":20.717,"total":0.2,"w":1795363840.678}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"hazard_hit","hazard_id":"canyon_lift_2","t":20.717,"w":1795363840.678}
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"special_route_enter","route_id":"amp_cut","t":21.133,"w":1795363841.088}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"special_route_enter","route_id":"amp_cut","t":21.317,"w":1795363841.273}
+DEBUG:SCRIPT: RR_EV {"best":21.651,"driver_id":1,"event":"lap","lap":1,"position":1,"t":21.667,"w":1795363841.631}
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"special_route_enter","route_id":"amp_cut","t":21.983,"w":1795363841.95}
+DEBUG:SCRIPT: RR_EV {"a":3,"ambiguous":false,"b":4,"class":"brush","confidence":0.75,"duration":0,"event":"race_incident","hazard":false,"lost":0,"off":false,"offender":4,"pass_attempt":false,"peak":2.101,"rank":1,"reason":"rear quarter","speed_loss":0.245,"swapped":true,"t":19.017,"te":22.017,"victim":3,"w":1795363841.98}
+DEBUG:SCRIPT: RR_PERF {"window":5,"frames":344,"span_s":5.00,"avg_ms":14.54,"p50_ms":14.24,"p95_ms":20.96,"p99_ms":29.81,"max_ms":31.57,"fps":68.76,"w":1795363842.719,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":3,"event":"special_route_enter","route_id":"amp_cut","t":23.583,"w":1795363843.55}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"special_route_enter","route_id":"amp_cut","t":24.133,"w":1795363844.091}
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":24.633,"w":1795363844.591}
+DEBUG:SCRIPT: RR_EV {"clips":3,"event":"rewind_highlight","kind":"shortcut","t":24.633,"w":1795363844.597}
+DEBUG:SCRIPT: RIFF_PIT state=PIT_MERGE s=206.7 bay=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"PIT_MERGE","passed":18,"speed":16.062220168226,"bay":1,"time":24.733334623277,"aborted":0,"y":0.28,"x":-27.177716200516,"pit":"PIT_MERGE","ai":"RACE_LINE","condition":0.99664003204832,"laps":1,"station":206.74548616003,"z":40.533926071201}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_EXIT","t":24.733,"to":"PIT_MERGE","w":1795363844.693}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":24.817,"w":1795363844.773}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"entry_compound_from":"dry","entry_compound_to":"dry","entry_condition":0.2,"entry_damage":0,"entry_damage_repaired":0,"entry_expected_loss":0,"entry_fitted_at":13.2,"entry_id":1,"entry_lap":0,"entry_merged_at":24.85,"entry_merged_progress":18.458,"entry_place":1,"entry_place_merge":1,"entry_progress":16.744,"entry_reason":"PLAYER","entry_time":0.033,"entry_weather_key":1,"entry_wet":0,"event":"pit_stop_done","t":24.85,"w":1795363844.801}
+DEBUG:SCRIPT: RIFF_PIT state=RACING released lap=1
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"RACING","passed":18,"speed":16.154774568532,"bay":0,"time":24.850001296028,"aborted":0,"y":0.28,"x":-27.140285535096,"pit":"RACING","ai":"RACE_LINE","condition":0.9965767148886,"laps":1,"station":208.62582309165,"z":42.413640469264}
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"completed":0,"event":"pitstop_complete","passed":18,"speed":16.154774568532,"bay":0,"time":24.850001296028,"aborted":0,"y":0.28,"x":-27.140285535096,"pit":"RACING","ai":"RACE_LINE","condition":0.9965767148886,"laps":1,"station":208.62582309165,"z":42.413640469264}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"pit_state","from":"PIT_MERGE","t":24.85,"to":"RACING","w":1795363844.809}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.64 low=0.26 high=0.38 pitch=1.36 surface=road zone=arena voices=7 loops=7 tyre_loops=0 peak=9 update_ms=6.461 mean_ms=0.336 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"boost_pad","pad_id":"canyon_boost","t":25.333,"w":1795363845.288}
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":25.483,"w":1795363845.443}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"boost_pad","pad_id":"canyon_boost","t":25.517,"w":1795363845.479}
+DEBUG:SCRIPT: AUDIO_PIT_NATIVE_PASS services=1 duck_gain=0.5664 restored_gain=0.8000 cue_time=25.75
+DEBUG:SCRIPT: RR_DEVTOOLS {"event":"final"}

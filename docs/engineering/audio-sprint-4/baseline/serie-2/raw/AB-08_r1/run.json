@@ -1,0 +1,161 @@
+{
+  "accepted": true,
+  "audio_debug": null,
+  "audio_streams_routed": 0,
+  "capture": "wave",
+  "checks": {
+    "audio_not_silent": true,
+    "audio_streams": true,
+    "benchmark_valid": true,
+    "exit_zero": true,
+    "gpu_proof": true,
+    "marker": true,
+    "no_script_errors": true,
+    "other_cpu_low": true,
+    "quiet_start": true,
+    "render_size": true,
+    "screen_ok_during": true,
+    "window_measured": true
+  },
+  "configs": [
+    "racing.boot_mode=track_select",
+    "racing.race_seed=731",
+    "racing.difficulty=headliner",
+    "racing.preferences=audio_probe",
+    "racing.devtools=1",
+    "racing.devtools_perf=1",
+    "racing.audio_debug=1",
+    "racing.graphics_quality=HIGH",
+    "racing.dynamic_resolution=OFF",
+    "racing.display_sync=0",
+    "racing.vsync=0",
+    "racing.frame_limit=0",
+    "display.width=1280",
+    "display.height=720",
+    "display.high_dpi=0",
+    "display.vsync=0",
+    "display.swap_interval=0",
+    "display.fullscreen=0",
+    "engine.run_while_iconified=1",
+    "profiler.port=0",
+    "racing.autoplay=0",
+    "physics.max_fixed_timesteps=8",
+    "engine.max_time_step=0.2",
+    "racing.audio_probe=music-menu",
+    "racing.test_music=2",
+    "racing.music_probe=1",
+    "racing.music_menu_probe=1",
+    "racing.track=iron_chorus"
+  ],
+  "ended_by_marker": false,
+  "exit_code": 0,
+  "frames_rr_perf": {
+    "avg_fps": 443.24,
+    "frames": 11081,
+    "max_frame_ms": 8.2,
+    "median_frametime_ms": 2.04,
+    "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+    "p95_ms_median_of_windows": 3.49,
+    "p99_ms_median_of_windows": 4.31,
+    "windows": 5,
+    "worst_window_p99_ms": 4.42
+  },
+  "gate": {
+    "busy_pct": 8.0,
+    "quiet": true,
+    "screen": {
+      "dpms": "On",
+      "greeter": false,
+      "load1": 3.96,
+      "ok": true
+    },
+    "waited_s": 15
+  },
+  "gpu_fdinfo_driver": "amdgpu",
+  "gpu_log": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "gpu_proof": {
+    "amdgpu_fdinfo": true,
+    "radeon_890m": true,
+    "vulkan": true
+  },
+  "host": {
+    "engine_version": "1.14.1",
+    "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "graphics_backend": "vulkan"
+  },
+  "kind": "music-menu",
+  "label": "AB-08_r1",
+  "load_s": {
+    "to_countdown": null,
+    "to_racing": null
+  },
+  "markers": {
+    "AUDIO_FIXTURE_PASS": false,
+    "AUDIO_PIT_NATIVE_PASS": false,
+    "MUSIC_MENU_PASS": true,
+    "MUSIC_PROBE_PASS": false,
+    "RUNTIME_SMOKE_PASS": false
+  },
+  "problem_lines": {
+    "audio_related": 0,
+    "first": [
+      "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+    ],
+    "total": 1
+  },
+  "recording": {
+    "clipped_samples": 0,
+    "longest_silence_s": 1.99,
+    "peak_dbfs": -9.32,
+    "rate": 48000,
+    "recorded_s": 43.2,
+    "rms_dbfs": -29.67,
+    "silent": false,
+    "window_integrated_lufs": -26.6,
+    "window_peak_dbfs": -9.32,
+    "window_rms_dbfs": -29.47,
+    "window_true_peak_dbtp": -9.3
+  },
+  "render_benchmark": null,
+  "scenario": "AB-08",
+  "screen_bad_samples": 0,
+  "screen_before": {
+    "dpms": "On",
+    "greeter": false,
+    "load1": 3.96,
+    "ok": true
+  },
+  "script_errors": 0,
+  "sound_device": {
+    "device": "default",
+    "rate": 48000,
+    "thread": true
+  },
+  "timed_out": false,
+  "track": "iron_chorus",
+  "wall_s": 43.5,
+  "window": {
+    "cpu_cores_audio_threads": 0.01,
+    "cpu_cores_total": 1.005,
+    "cpu_top_threads": {
+      "Main": 0.959,
+      "Remotery": 0.019,
+      "WSI swapchain e": 0.009,
+      "WSI swapchain q": 0.006,
+      "log": 0.0,
+      "sound": 0.01
+    },
+    "gpu_gfx_busy_pct": 46.0,
+    "gpu_gtt_mib": 14.9,
+    "gpu_vram_mib": 145.7,
+    "hwm_mib_end": 145.0,
+    "other_cpu_pct": 8.9,
+    "rss_mib_end": 145.0,
+    "rss_mib_max": 145.5,
+    "rss_mib_start": 138.0,
+    "system_busy_pct": 13.1,
+    "thread_churn": 0,
+    "threads_max": 17,
+    "window_s": 30.8
+  }
+}

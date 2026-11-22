@@ -1,6 +1,6 @@
 # Sprint 4 — Szenarienprotokoll der Audio-Baseline (S4-03)
 
-Gehört zu [`../12-performance.md`](../12-performance.md). Werkzeug: `tools/audio_pipeline/baseline.py`. **Dieses Protokoll ist festgelegt; die Baseline-Messläufe selbst stehen aus** (Grund und Status: `12-performance.md` §1).
+Gehört zu [`../12-performance.md`](../12-performance.md). Werkzeug: `tools/audio_pipeline/baseline.py`. Dieses Protokoll ist festgelegt; die Messergebnisse stehen in `serie-1/`, `serie-2/` und `baseline-summary.csv` (Bericht: `12-performance.md`).
 
 ## 1. Gemeinsame, feste Bedingungen
 
@@ -15,7 +15,7 @@ Gehört zu [`../12-performance.md`](../12-performance.md). Werkzeug: `tools/audi
 | Audio | **echte** Audioausgabe der Engine (OpenAL Soft, Mischthread `sound` läuft, Gerät `default`, 48 kHz); aufgezeichnet wird die Endmischung mit dem `wave`-Treiber von OpenAL Soft (`ALSOFT_DRIVERS=wave`, `ALSOFT_CONF`): nichts erreicht die Lautsprecher, kein PipeWire nötig. Die Stummschaltung (`ALSOFT_DRIVERS=null`) der übrigen QA-Läufe wird für die Baseline **nicht** benutzt |
 | Netz, Sperre | jeder Lauf in `unshare -rn` (nur Loopback), eine Engine zugleich (`build/dev/.engine.lock`) |
 | Messfenster | Rennen: 30 s Aufwärmen, danach 60 s (`racing.benchmark_warmup=30`, `racing.benchmark_seconds=90`); Probes: vom Rennbeginn bis zum Ende des Probes |
-| Läufe | **mindestens 3 gültige** je Szenario; Wiederholungen eines abgelehnten Laufs bis zu 2 |
+| Läufe | **mindestens 3 gültige** je Szenario; Wiederholungen eines abgelehnten Laufs bis zu 2. **Serie 1** (alle 10 Szenarien) und **Serie 2** (AB-01, AB-06, AB-07, AB-08; der Rest scheiterte an Fremdlast) liegen vor; Serie 2 dient als unabhängige Kontrolle der Wiederholbarkeit. Die CPU-Spalten der Serie 1 sind wegen eines Methodenfehlers unbrauchbar (`12-performance.md` B-11) |
 
 ## 2. Wann ein Lauf zählt
 
@@ -56,7 +56,7 @@ Nicht als eigener Fall messbar (kein vorhandener, skriptbarer Weg): ein **Neusta
 |---|---|---|
 | FPS, Median-, P95-, P99-, Max-Frametime | `RENDER_BENCHMARK` des Spiels (`game/main/render_benchmark.lua`): alle Einzelbilder des 60-s-Fensters, Perzentile über Einzelbilder | nur AB-01, AB-02…06; die Probes (AB-07…10) liefern Bildzeiten nur als `RR_PERF`-Fenstermediane (5 s) und sind dort **nicht** mit den Benchmarks vergleichbar |
 | Prozess-RAM | `VmRSS`/`VmHWM` des Engine-Prozesses alle 0,5 s (`/proc/<pid>/status`) | Anfang/Ende/Maximum des Fensters |
-| CPU | Σ(utime+stime) je Thread (`/proc/<pid>/task/*/stat`) / Fensterdauer, auch **je Threadname** (`Main`, `sound`, …) | Audio-Mischthread = Thread `sound` |
+| CPU | Summe der Zuwächse von utime+stime je Thread zwischen **aufeinanderfolgenden** Proben (`/proc/<pid>/task/*/stat`) / Fensterdauer, auch **je Threadname** (`Main`, `sound`, …); ein im Fenster ersetzter Thread wird nicht negativ gezählt (`thread_churn`); die Rohproben liegen je Lauf als `samples.csv.gz` | Audio-Mischthread = Thread `sound` |
 | GPU | amdgpu-fdinfo des Engine-Prozesses (`drm-engine-gfx`, VRAM/GTT) | VRAM/GTT sind geteilter Hauptspeicher, nie zum RSS addieren |
 | aktive Audio-Voices, Audio-Update-Zeit | `AUDIO_DEBUG` (`racing.audio_debug=1`): `voices`, `loops`, `tyre_loops`, kumulativer `peak`, `update_ms` (Spitze), `mean_ms`, `p95_ms`, alle 5 Rennsekunden | verwaltete Stimmen des Audiodienstes (`voices.lua`), **nicht** die Defold-Sound-Instanzen der Engine |
 | Ladezeit | `RR_EV`-Phasen `countdown`/`racing` relativ zum Prozessstart | nur Rennszenarien mit Rennstart |
@@ -70,10 +70,11 @@ Nicht als eigener Fall messbar (kein vorhandener, skriptbarer Weg): ein **Neusta
 
 ```sh
 ./tools/defold build                                                                    # Archiv + Debug-Engine, sauberer Baum
-.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py facts  --out docs/engineering/audio-sprint-4/baseline
-.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py run    --out build/audio-baseline --tier 1 --reps 3     # wartet auf einen ruhigen, entsperrten Rechner
-.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py run    --out build/audio-baseline --tier 2 --reps 3     # die übrigen vier Strecken
-.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py report --out build/audio-baseline                       # runs.csv, summary.csv, summary.json
+.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py facts   --out docs/engineering/audio-sprint-4/baseline
+.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py run     --out build/audio-baseline --tier 1 --reps 3    # wartet auf einen ruhigen, entsperrten Rechner
+.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py run     --out build/audio-baseline --tier 2 --reps 3    # die übrigen vier Strecken
+.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py report  --out build/audio-baseline                      # runs.csv, summary.csv, summary.json
+.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py combine --out docs/engineering/audio-sprint-4/baseline --series serie-1=<Verzeichnis> --series serie-2=build/audio-baseline [--cpu-invalid serie-1]
 ```
 
-Danach `build/audio-baseline/{runs.csv,summary.csv,summary.json}` und `raw/<lauf>/{run.json,engine.log}` nach `docs/engineering/audio-sprint-4/baseline/` übernehmen. Der Test `tests/test_audio_baseline.py` prüft die Auswertung, die Annahmeregeln und die festen Bedingungen mit Daten bekannter Antwort (14 Fälle).
+Die Ergebnisse (`runs.csv`, `summary.*`, `status.jsonl`, `raw/<lauf>/{run.json,engine.log,samples.csv.gz}`) liegen je Serie unter `docs/engineering/audio-sprint-4/baseline/serie-N/`. `tests/test_audio_baseline.py` prüft Auswertung, Annahmeregeln, Serienvergleich und feste Bedingungen mit Daten bekannter Antwort (17 Fälle).

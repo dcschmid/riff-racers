@@ -1,0 +1,67 @@
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+INFO:DLIB: Log server started on port 42705
+INFO:ENGINE: Target listening with name: fedora.fritz.box - ::1 - Linux
+INFO:ENGINE: Engine service started on port 32817
+INFO:ENGINE: OpenAPI: http://localhost:32817/openapi.json
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)
+INFO:ENGINE: Loading data from: archive:<repo>/build/default/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Bullet v3.25
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: Riff Racers Graphics
+DEBUG:SCRIPT: Platform: Linux | Defold: 1.14.1 | SHA: ee283d4dad9fa451dd6399d83602e1dc25133681
+DEBUG:SCRIPT: Backend: vulkan | API: 1.4
+DEBUG:SCRIPT: Registered Backends (compiled, not driver availability): vulkan, opengl
+DEBUG:SCRIPT: Max Texture Size 2D: 16384
+DEBUG:SCRIPT: INSTANCING: yes
+DEBUG:SCRIPT: COMPUTE_SHADER: yes
+DEBUG:SCRIPT: STORAGE_BUFFER: yes
+DEBUG:SCRIPT: TEXTURE_ARRAY: yes
+DEBUG:SCRIPT: MULTI_TARGET_RENDERING: yes
+DEBUG:SCRIPT: 3D_TEXTURES: yes
+DEBUG:SCRIPT: VSYNC: yes
+DEBUG:SCRIPT: Physical GPU: unverified by Lua; use native device logs and OS diagnostics
+DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-51c134f-63f56a741ca6 dirty=false
+DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+DEBUG:SCRIPT: RR_DEVTOOLS {"event":"ready","recorder":true,"debugger":true,"profile":"bug","perf":true}
+DEBUG:SCRIPT: MUSIC_PROBE_CLOCK wall
+DEBUG:SCRIPT: MUSIC_PROBE_CUE none at=0.00 banks=0
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=menu amplify=false groove=false at=0.00
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_PROBE_CUE menu_main at=0.52 banks=1
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=preview amplify=false groove=false at=3.00
+DEBUG:SCRIPT: MUSIC_PROBE_CUE iron_chorus_preview at=3.51 banks=2
+DEBUG:SCRIPT: RR_PERF {"window":1,"frames":1995,"span_s":5.00,"avg_ms":2.51,"p50_ms":2.01,"p95_ms":3.6,"p99_ms":4.25,"max_ms":482.89,"fps":399.04,"w":1795363250.229,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_PROBE_CUE razorline_riot_preview at=7.51 banks=3
+DEBUG:SCRIPT: RR_PERF {"window":2,"frames":2183,"span_s":5.00,"avg_ms":2.29,"p50_ms":2.1,"p95_ms":3.42,"p99_ms":4.45,"max_ms":8.35,"fps":436.48,"w":1795363255.231,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_PROBE_CUE cathedral_of_ash_preview at=11.51 banks=3
+DEBUG:SCRIPT: RR_PERF {"window":3,"frames":2262,"span_s":5.00,"avg_ms":2.21,"p50_ms":2.06,"p95_ms":3.12,"p99_ms":4.08,"max_ms":6.78,"fps":452.06,"w":1795363260.234,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_PROBE_CUE machine_reign_preview at=15.51 banks=3
+DEBUG:SCRIPT: MUSIC_PROBE_CUE frostfire_run_preview at=19.51 banks=3
+DEBUG:SCRIPT: RR_PERF {"window":4,"frames":2115,"span_s":5.00,"avg_ms":2.37,"p50_ms":2.16,"p95_ms":3.65,"p99_ms":4.68,"max_ms":8.51,"fps":422.74,"w":1795363265.238,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_PERF {"window":5,"frames":2141,"span_s":5.00,"avg_ms":2.34,"p50_ms":2.13,"p95_ms":3.57,"p99_ms":4.57,"max_ms":10.04,"fps":428.03,"w":1795363270.240,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_PROBE_CUE menu_main at=26.00 banks=2
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=menu amplify=false groove=false at=26.00
+DEBUG:SCRIPT: RR_PERF {"window":6,"frames":2328,"span_s":5.00,"avg_ms":2.15,"p50_ms":1.98,"p95_ms":3.16,"p99_ms":4.12,"max_ms":6.98,"fps":465.51,"w":1795363275.240,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=false groove=false at=35.00
+DEBUG:SCRIPT: MUSIC_PROBE_CUE iron_chorus_continuous at=35.01 banks=2
+DEBUG:SCRIPT: RR_PERF {"window":7,"frames":2316,"span_s":5.00,"avg_ms":2.16,"p50_ms":2,"p95_ms":2.91,"p99_ms":3.94,"max_ms":6.49,"fps":463.05,"w":1795363280.242,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_PERF {"window":8,"frames":2418,"span_s":5.00,"avg_ms":2.07,"p50_ms":1.95,"p95_ms":2.71,"p99_ms":3.37,"max_ms":5.19,"fps":483.52,"w":1795363285.243,"rec":"IDLE"}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: MUSIC_MENU_PASS banks=3 voices=1 update_mean_ms=0.0119 update_max_ms=0.2780
+DEBUG:SCRIPT: RR_DEVTOOLS {"event":"final"}

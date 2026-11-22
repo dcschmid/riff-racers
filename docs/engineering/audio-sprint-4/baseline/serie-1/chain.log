@@ -1,0 +1,79 @@
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=5% (5 s)
+AB-01_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-01_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=12% (5 s)
+AB-01_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=11% (5 s)
+AB-06_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=7% (5 s)
+AB-06_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=5% (5 s)
+AB-06_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=8% (5 s)
+AB-07_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=5% (5 s)
+AB-07_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=5% (5 s)
+AB-07_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-08_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-08_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-08_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-09_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-09_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-09_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-10_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-10_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-10_r3 attempt 1 ACCEPTED
+AB-01_r1 already accepted
+AB-01_r2 already accepted
+AB-01_r3 already accepted
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-02_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-02_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-02_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-03_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=5% (5 s)
+AB-03_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=9% (5 s)
+AB-03_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-04_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=16% (5 s)
+AB-04_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-04_r3 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=2% (5 s)
+AB-05_r1 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-05_r2 attempt 1 ACCEPTED
+waiting for a quiet unlocked machine: screen_ok=True greeter=False foreign_engines=0 busy=4% (5 s)
+AB-05_r3 attempt 1 ACCEPTED
+AB-06_r1 already accepted
+AB-06_r2 already accepted
+AB-06_r3 already accepted
+AB-07_r1 already accepted
+AB-07_r2 already accepted
+AB-07_r3 already accepted
+AB-08_r1 already accepted
+AB-08_r2 already accepted
+AB-08_r3 already accepted
+AB-09_r1 already accepted
+AB-09_r2 already accepted
+AB-09_r3 already accepted
+AB-10_r1 already accepted
+AB-10_r2 already accepted
+AB-10_r3 already accepted
+{"AB-01": {"valid": 3, "rejected": 0}, "AB-02": {"valid": 3, "rejected": 0}, "AB-03": {"valid": 3, "rejected": 0}, "AB-04": {"valid": 3, "rejected": 0}, "AB-05": {"valid": 3, "rejected": 0}, "AB-06": {"valid": 3, "rejected": 0}, "AB-07": {"valid": 3, "rejected": 0}, "AB-08": {"valid": 3, "rejected": 0}, "AB-09": {"valid": 3, "rejected": 0}, "AB-10": {"valid": 3, "rejected": 0}}
