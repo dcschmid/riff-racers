@@ -1,0 +1,56 @@
+{
+ "schema": "rr-sfx-decisions/1",
+ "decided_by": "assistant triage on 2026-11-22 from the objective early screen and a waveform/spectrogram montage; nobody has listened (listening: pending for every row)",
+ "decisions": {
+  "pit-wheel-off-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): one broadband burst of about 0.6 s with a decay and a clean end, no harmonic ridges; reads as a continuous scrape rather than a single clunk. Active 1.01 s: trim to the 0.9 s budget (S4-09)."
+  },
+  "pit-wheel-laydown-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): a small first hit, the main spike at 0.27 s, then sparse low-level hits to 1.7 s (wobble). Long sparse tail: trim at about 0.9 s (S4-09)."
+  },
+  "pit-wheel-fit-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): a dense broadband burst of about 0.45 s; a separate seating click is NOT visible, mechanical plausibility is doubtful: the listening gate decides. Passes the objective screen."
+  },
+  "con-stone-impact-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): two to three energy islands within 0.9 s, strongest at 0.32 s; a 0.5 s trim keeps the first two and cuts the later hit at about 0.75 s. Check by ear that it reads as ONE stone impact."
+  },
+  "con-ice-impact-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): one crunchy broadband burst of about 0.5 s with a clean decaying tail. Passes the objective screen except 0.05 s over the 0.5 s budget (trim)."
+  },
+  "crowd-start-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): broadband noise bed over the whole 4 s, peak at 0.92 s, no isolated impulse (spike 3.4 dB), no harmonic ridges visible at this resolution. Voices cannot be excluded by a meter: listening gate."
+  },
+  "crowd-last-lap-t1": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): bed rises from 0.2 s and stays up to about 3.9 s, then ends within about 0.1 s (fade needed); no isolated impulse (spike 4.5 dB), no harmonic ridges visible. Voices cannot be excluded by a meter: listening gate."
+  },
+  "crowd-finish-t1": {
+   "decision": "rejected",
+   "reason": "one isolated impulse at 3.71 s of 4.00 s stands 24.2 dB above a quiet bed: not a swell that fades out, and trimming cannot rescue it (the burst is at the end)",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): thin quiet line for 3.7 s, then one loud burst."
+  },
+  "crowd-finish-t2": {
+   "decision": "candidate",
+   "reason": "",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): clean swell body from about 0.9 to 2.7 s and a clean end, BUT an isolated impulse at 0.07 s dominates the peak (spike 10.9 dB, true peak +0.2 dBTP): trim or declick the first ~0.15 s before any normalisation (S4-09). Best of three takes; none is free of an impulse, the piece stays weak."
+  },
+  "crowd-finish-t3": {
+   "decision": "rejected",
+   "reason": "an initial burst over 0.0 to 0.3 s stands 14.3 dB above a very quiet bed (true peak +1.0 dBTP): worse than take 2, which has the usable swell body",
+   "visual_check": "visual (waveform + spectrogram, NOT a listening result): a bright burst, then an almost flat quiet line to 3.5 s."
+  }
+ }
+}

@@ -101,6 +101,15 @@ class Resolve(unittest.TestCase):
         edited['sfx-pit']['_sha256'] = '0' * 64
         self.assertNotEqual(gj.plan_hash(first[1]), gj.plan_hash(gj.resolve(jobs_doc(PIT), edited, rows, stages)[1]))
 
+    def test_piece_and_take_are_carried_only_when_given(self):
+        presets, rows, stages = real()
+        plain = gj.resolve(jobs_doc(PIT), presets, rows, stages)[1][0]
+        self.assertNotIn('piece', plain)
+        self.assertNotIn('take', plain)
+        job = dict(PIT, variants=1, piece='wheel-off', take=2)
+        carried = gj.resolve(jobs_doc(job), presets, rows, stages)[1][0]
+        self.assertEqual(('wheel-off', 2), (carried['piece'], carried['take']))
+
     def test_resolved_command_is_plain_gaf_with_a_seed(self):
         presets, rows, stages = real()
         job = gj.resolve(jobs_doc(PIT), presets, rows, stages)[1][0]
@@ -180,6 +189,7 @@ class Runner(unittest.TestCase):
         folder = self.root / '_test/tooling-test-sfx-v1'
         wav, side = folder / 'tooling-test-sfx-v1.wav', folder / 'tooling-test-sfx-v1.job.json'
         self.assertTrue(wav.is_file() and side.is_file() and (folder / 'tooling-test-sfx-v1.gaf.meta.json').is_file())
+        self.assertTrue((folder / 'tooling-test-sfx-v1.gaf.log').is_file())                # the full gaf output, one file per job
         data = json.loads(side.read_text())
         self.assertEqual('rr-gaf-job/1', data['schema'])
         self.assertEqual(self.plan[0]['prompt'], data['job']['prompt'])
@@ -228,6 +238,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(1, code)
         self.assertEqual(1, len(records))                                                  # stopped after the first failure
         self.assertTrue((self.root / 'failed/tooling-test-sfx-v1.job.json').is_file())
+        self.assertTrue((self.root / 'failed/tooling-test-sfx-v1.gaf.log').is_file())
         self.assertFalse((self.root / '_test').exists())
         code, records = self.run_plan(mode='fail', keep_going=True)
         self.assertEqual(3, len(records))                                                  # TEST + both variants of PIT, all attempted

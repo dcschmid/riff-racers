@@ -1,0 +1,18 @@
+[gaf] generating SFX (sa3): "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk, close single sound event, dry, no reverb tail, no music, no speech, no voices"
+[gaf]   steps=8  duration=2s  cfg=5  seed=173026705
+prompt: "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk, close single sound event, dry, no reverb tail, no music, no speech, no voices"  (39 tokens, ~2.00s)
+  + 6.13s schedule headroom (canvas T=88, truncated back to 22)
+  step 1/8  t=1.0000  (cfg)
+  step 2/8  t=0.9944  (cfg)
+  step 3/8  t=0.9845  (cfg)
+  step 4/8  t=0.9579  (cfg)
+  step 5/8  t=0.8909  (cfg)
+  step 6/8  t=0.7455  (cfg)
+  step 7/8  t=0.5125  (cfg)
+  step 8/8  t=0.2739  (cfg)
+wrote ~/dev/github/game-audio-forge/output/sfx/20261122-223516_a-heavy-racing-wheel-being-pulled-off-a.wav  (audio 2.00s, elapsed 2.16s, seed 173026705)
+[gaf] SFX done: ~/dev/github/game-audio-forge/output/sfx/20261122-223516_a-heavy-racing-wheel-being-pulled-off-a.wav
+[gaf]   metadata: ~/dev/github/game-audio-forge/output/sfx/20261122-223516_a-heavy-racing-wheel-being-pulled-off-a.meta.json
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7767 MiB):
+  Device 0: NVIDIA GeForce RTX 5070 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 7767 MiB
+[sa3] backend: CUDA0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7.6 GB)

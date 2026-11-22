@@ -163,11 +163,15 @@ def resolve(jobs_doc, presets, matrix_rows, stages):
                 argv += ['--duration', num(gaf['duration'])] + (['--steps', num(gaf['steps'])] if 'steps' in gaf else []) + (['--bpm', num(gaf['bpm'])] if 'bpm' in gaf else [])
             argv += ['--seed', str(seed)]
             stage = stages.get(preset['license']['ref'], '?')
-            plan.append({'id': vid, 'purpose': purpose, 'gap_id': job.get('gap_id', ''), 'condition_met': job.get('condition_met', ''), 'pack': preset['pack'],
+            record = {'id': vid, 'purpose': purpose, 'gap_id': job.get('gap_id', ''), 'condition_met': job.get('condition_met', ''), 'pack': preset['pack'],
                          'preset': job['preset'], 'preset_version': preset['version'], 'preset_sha256': preset['_sha256'], 'kind': preset['kind'], 'generator': preset['generator'],
                          'subject': subject, 'prompt': prompt, 'seed': seed, 'duration_s': gaf['duration'], 'gaf_argv': argv, 'license_ref': preset['license']['ref'],
                          'license_stage': stage, 'min_free_mib': preset['vram']['min_free_mib'], 'playback': preset['playback'],
-                         'out_rel': ('_test/%s' % vid) if purpose == 'tooling_test' else 'candidates/%s/%s' % (preset['pack'], vid)})
+                         'out_rel': ('_test/%s' % vid) if purpose == 'tooling_test' else 'candidates/%s/%s' % (preset['pack'], vid)}
+            for key in ('piece', 'take'):                       # S4-07 ledger grouping; absent keys keep every earlier plan hash unchanged
+                if key in job:
+                    record[key] = job[key]
+            plan.append(record)
     if jobs_doc.get('schema') != 'rr-gaf-jobs/1':
         errors.append('jobs file: schema must be rr-gaf-jobs/1')
     return errors, plan
@@ -239,10 +243,16 @@ def listing(directory):
     return {p.name for p in directory.iterdir()} if directory.is_dir() else set()
 
 
-def failed(record, root):
+def clean_log(text):
+    """The full gaf output, readable in a file: no colour codes, no home path."""
+    return re.sub(r'/home/[A-Za-z0-9_.-]+', '~', re.sub(r'\x1b\[[0-9;]*m', '', text))
+
+
+def failed(record, root, log=''):
     """A failed job leaves its diagnosis next to the queue, not in the candidate folders."""
     d = Path(root) / 'failed'
     d.mkdir(parents=True, exist_ok=True)
+    (d / (record['job_id'] + '.gaf.log')).write_text(log, encoding='utf-8')
     (d / (record['job_id'] + '.job.json')).write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + '\n', encoding='utf-8')
     return record
 
@@ -267,6 +277,7 @@ def run_job(job, *, gaf, root, env, smi, quality, timeout=900):
     finally:
         stop.set()
     wall = time.time() - t0
+    full_log = clean_log(proc.stdout + proc.stderr)
     new = sorted(listing(source_dir) - before)
     wavs = [n for n in new if n.endswith('.wav')]
     result = {'status': 'FAILED', 'gaf_exit': proc.returncode, 'wall_seconds': round(wall, 1), 'new_files': new}
@@ -279,21 +290,22 @@ def run_job(job, *, gaf, root, env, smi, quality, timeout=900):
               'log_tail': [re.sub(r'/home/[A-Za-z0-9_.-]+', '~', l) for l in (proc.stdout + proc.stderr).strip().splitlines()[-8:]]}
     if proc.returncode != 0 or len(wavs) != 1:
         result['reason'] = 'gaf exit %d, %d new WAV file(s)' % (proc.returncode, len(wavs))
-        return failed(record, root)
+        return failed(record, root, full_log)
     wav = source_dir / wavs[0]
     gaf_meta = wav.with_suffix('.meta.json')
     meta = json.loads(gaf_meta.read_text(encoding='utf-8')) if gaf_meta.is_file() else {}
     if meta.get('prompt') != job['prompt'] or meta.get('seed') != job['seed']:
         result['reason'] = 'attribution: the new WAV carries another prompt/seed (a manual gaf call during the run?)'
-        return failed(record, root)
+        return failed(record, root, full_log)
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / (job['id'] + '.wav')
     shutil.copy2(wav, target)
     shutil.copy2(gaf_meta, out_dir / (job['id'] + '.gaf.meta.json'))
+    (out_dir / (job['id'] + '.gaf.log')).write_text(full_log, encoding='utf-8')
     measured = gaf_smoke.measure_wav(target)
     if measured['sha256'] != gaf_preflight.sha256(wav):
         result['reason'] = 'copy differs from the gaf output'
-        return failed(record, root)
+        return failed(record, root, full_log)
     measured['silent'] = measured['integrated_lufs'] is None or measured['integrated_lufs'] < -60
     result.update({'status': 'FAILED' if measured['silent'] else 'DONE', 'wav': target.name, 'gaf_original': wav.name, 'measured': measured,
                    'requested_duration_s': job['duration_s']})
@@ -302,7 +314,7 @@ def run_job(job, *, gaf, root, env, smi, quality, timeout=900):
     if quality:
         result['quality'] = quality_metrics(gaf, target)
     if result['status'] != 'DONE':
-        return failed(record, root)
+        return failed(record, root, full_log)
     sidecar_path.write_text(json.dumps(record, indent=1, sort_keys=True, ensure_ascii=False) + '\n', encoding='utf-8')
     return record
 

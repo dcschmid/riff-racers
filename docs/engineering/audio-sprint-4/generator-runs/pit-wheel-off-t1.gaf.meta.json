@@ -1,0 +1,12 @@
+{
+  "prompt": "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk, close single sound event, dry, no reverb tail, no music, no speech, no voices",
+  "seed": 173026705,
+  "generator": "sa3.cpp (Stable Audio 3 Small SFX, q8_0)",
+  "steps": 8,
+  "duration_s": 2,
+  "cfg": 5,
+  "device": "CUDA0",
+  "created": "2026-11-22T22:35:19+01:00",
+  "file": "20261122-223516_a-heavy-racing-wheel-being-pulled-off-a.wav",
+  "note": "Stable Audio 3 Small SFX: native 44.1 kHz stereo. Weights: Stability AI Community License (commercial <USD 1M/yr revenue); runtime sa3.cpp MIT."
+}

@@ -1,0 +1,18 @@
+[gaf] generating SFX (sa3): "an arena crowd noise rising into excited cheering as the final lap begins, a swell that builds and then fades, distant arena crowd, wide stereo, no words, no singing, no intelligible speech, no music, no instruments"
+[gaf]   steps=8  duration=4s  cfg=5  seed=405165789
+prompt: "an arena crowd noise rising into excited cheering as the final lap begins, a swell that builds and then fades, distant arena crowd, wide stereo, no words, no singing, no intelligible speech, no music, no instruments"  (44 tokens, ~4.00s)
+  + 5.94s schedule headroom (canvas T=108, truncated back to 44)
+  step 1/8  t=1.0000  (cfg)
+  step 2/8  t=0.9944  (cfg)
+  step 3/8  t=0.9845  (cfg)
+  step 4/8  t=0.9579  (cfg)
+  step 5/8  t=0.8909  (cfg)
+  step 6/8  t=0.7455  (cfg)
+  step 7/8  t=0.5125  (cfg)
+  step 8/8  t=0.2739  (cfg)
+wrote ~/dev/github/game-audio-forge/output/sfx/20261122-223542_an-arena-crowd-noise-rising-into-excited.wav  (audio 4.00s, elapsed 2.22s, seed 405165789)
+[gaf] SFX done: ~/dev/github/game-audio-forge/output/sfx/20261122-223542_an-arena-crowd-noise-rising-into-excited.wav
+[gaf]   metadata: ~/dev/github/game-audio-forge/output/sfx/20261122-223542_an-arena-crowd-noise-rising-into-excited.meta.json
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7767 MiB):
+  Device 0: NVIDIA GeForce RTX 5070 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 7767 MiB
+[sa3] backend: CUDA0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7.6 GB)

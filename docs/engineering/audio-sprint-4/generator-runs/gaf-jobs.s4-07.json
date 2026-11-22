@@ -1,0 +1,86 @@
+{
+ "schema": "rr-gaf-jobs/1",
+ "note": "S4-07 round 1: one take per planned piece of audio-gap-matrix.csv (candidate = yes). Conditional rows (GM-DRF-08, GM-PIT-03) are NOT produced: their condition (the existing sound does not carry) is not met or tested. Engine, drift, jump and UI rows plan no candidate. Round 2: crowd-finish-t2 is the re-take of crowd-finish-t1, which the early screen rejected (peak in the last fifth: one late burst instead of a swell); same subject, new seed. crowd-finish-t3: last allowed take (3 per piece); t2 has a clean swell but an isolated impulse at 0.07 s (spike 10.9 dB).",
+ "jobs": [
+  {
+   "id": "pit-wheel-off-t1",
+   "piece": "pit-wheel-off",
+   "take": 1,
+   "preset": "sfx-pit",
+   "gap_id": "GM-PIT-05",
+   "subject": "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk"
+  },
+  {
+   "id": "pit-wheel-laydown-t1",
+   "piece": "pit-wheel-laydown",
+   "take": 1,
+   "preset": "sfx-pit",
+   "gap_id": "GM-PIT-05",
+   "subject": "a heavy racing wheel with a rubber tyre being set down on asphalt with a dull thud and a small wobble"
+  },
+  {
+   "id": "pit-wheel-fit-t1",
+   "piece": "pit-wheel-fit",
+   "take": 1,
+   "preset": "sfx-pit",
+   "gap_id": "GM-PIT-06",
+   "subject": "a heavy racing wheel being slid onto a wheel hub and seating with a short metallic click"
+  },
+  {
+   "id": "con-stone-impact-t1",
+   "piece": "con-stone-impact",
+   "take": 1,
+   "preset": "sfx-contact",
+   "gap_id": "GM-CON-04",
+   "subject": "a go-kart bumper hitting a rough stone wall with a dull heavy stone impact and a few small stone chips"
+  },
+  {
+   "id": "con-ice-impact-t1",
+   "piece": "con-ice-impact",
+   "take": 1,
+   "preset": "sfx-contact",
+   "gap_id": "GM-CON-04",
+   "subject": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips"
+  },
+  {
+   "id": "crowd-start-t1",
+   "piece": "crowd-start",
+   "take": 1,
+   "preset": "sfx-crowd",
+   "gap_id": "GM-AMB-06",
+   "subject": "a large arena crowd erupting in a loud roar as a race starts, the roar swells quickly and then fades"
+  },
+  {
+   "id": "crowd-last-lap-t1",
+   "piece": "crowd-last-lap",
+   "take": 1,
+   "preset": "sfx-crowd",
+   "gap_id": "GM-AMB-06",
+   "subject": "an arena crowd noise rising into excited cheering as the final lap begins, a swell that builds and then fades"
+  },
+  {
+   "id": "crowd-finish-t1",
+   "piece": "crowd-finish",
+   "take": 1,
+   "preset": "sfx-crowd",
+   "gap_id": "GM-AMB-06",
+   "subject": "a big arena crowd cheering and clapping loudly as the winner crosses the finish line, a long swell that fades out"
+  },
+  {
+   "id": "crowd-finish-t2",
+   "piece": "crowd-finish",
+   "take": 2,
+   "preset": "sfx-crowd",
+   "gap_id": "GM-AMB-06",
+   "subject": "a big arena crowd cheering and clapping loudly as the winner crosses the finish line, a long swell that fades out"
+  },
+  {
+   "id": "crowd-finish-t3",
+   "piece": "crowd-finish",
+   "take": 3,
+   "preset": "sfx-crowd",
+   "gap_id": "GM-AMB-06",
+   "subject": "a big arena crowd cheering and clapping loudly as the winner crosses the finish line, a long swell that fades out"
+  }
+ ]
+}
