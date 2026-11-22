@@ -42,7 +42,9 @@ function M.step(state,session,dt)
     -- the three events, found as edges of the race state
     if race.phase=="racing" and race.go_serial and state.go~=race.go_serial then state.go=race.go_serial;kick(state,p.go) end
     local humans=session.humans
-    if humans then
+    -- A Riff Rewind playback has no events: its scene is a recorded copy of the karts with `race.drivers[i]={finished=false}` (game/core/rewind/playback.lua), no laps, no places. The swell only dies away there
+    -- (found by the AP-23 soak run, which played a playback in the engine: `d.laps` was nil; crowd.lua has returned early for a playback since AP-17).
+    if humans and not session.rewind_playback then
         for _,h in pairs(humans) do
             local id=h.entrant_id or 1
             local d=race.drivers[id]
