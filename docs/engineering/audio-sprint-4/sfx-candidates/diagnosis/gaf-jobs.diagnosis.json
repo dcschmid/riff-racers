@@ -1,0 +1,75 @@
+{
+ "schema": "rr-gaf-jobs/1",
+ "note": "S4-07 diagnosis after the owner's listening result (all ten candidates sounded like a robot filter). Same subject and SEED as the rejected take, one factor changed at a time: A = cfg 1.0 with the old negation wording, B = cfg 5.0 (as before) with positive wording, C = cfg 1.0 with positive wording (the official setting). The control X is the rejected take itself (cfg 5.0, negations). Tooling tests: never candidates.",
+ "jobs": [
+  {
+   "id": "diag-wheel-a-cfg1-neg",
+   "purpose": "tooling_test",
+   "preset": "sfx-pit",
+   "subject": "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk",
+   "seed": 173026705,
+   "cfg": 1
+  },
+  {
+   "id": "diag-wheel-b-cfg5-pos",
+   "purpose": "tooling_test",
+   "preset": "diag-pit-pos",
+   "subject": "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk",
+   "seed": 173026705,
+   "cfg": 5
+  },
+  {
+   "id": "diag-wheel-c-cfg1-pos",
+   "purpose": "tooling_test",
+   "preset": "diag-pit-pos",
+   "subject": "a heavy racing wheel being pulled off a wheel hub with a short metallic scrape and a clunk",
+   "seed": 173026705
+  },
+  {
+   "id": "diag-ice-a-cfg1-neg",
+   "purpose": "tooling_test",
+   "preset": "sfx-contact",
+   "subject": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips",
+   "seed": 841947604,
+   "cfg": 1
+  },
+  {
+   "id": "diag-ice-b-cfg5-pos",
+   "purpose": "tooling_test",
+   "preset": "diag-contact-pos",
+   "subject": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips",
+   "seed": 841947604,
+   "cfg": 5
+  },
+  {
+   "id": "diag-ice-c-cfg1-pos",
+   "purpose": "tooling_test",
+   "preset": "diag-contact-pos",
+   "subject": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips",
+   "seed": 841947604
+  },
+  {
+   "id": "diag-crowd-a-cfg1-neg",
+   "purpose": "tooling_test",
+   "preset": "sfx-crowd",
+   "subject": "a large arena crowd erupting in a loud roar as a race starts, the roar swells quickly and then fades",
+   "seed": 83615108,
+   "cfg": 1
+  },
+  {
+   "id": "diag-crowd-b-cfg5-pos",
+   "purpose": "tooling_test",
+   "preset": "diag-crowd-pos",
+   "subject": "a large arena crowd erupting in a loud roar as a race starts, the roar swells quickly and then fades",
+   "seed": 83615108,
+   "cfg": 5
+  },
+  {
+   "id": "diag-crowd-c-cfg1-pos",
+   "purpose": "tooling_test",
+   "preset": "diag-crowd-pos",
+   "subject": "a large arena crowd erupting in a loud roar as a race starts, the roar swells quickly and then fades",
+   "seed": 83615108
+  }
+ ]
+}

@@ -10,6 +10,7 @@ The audio itself stays OUTSIDE the game repository (<root>/candidates/<pack>/<jo
   verify   proves the ledger against the files and the project (hash, decode, matrix budget, nothing in the game tree, no approval without a listening release)
 
 The early screen can only see what a meter can see. It cannot hear voices, plausibility of a mechanism or fatigue: those stay `listening: pending` for the quality gate (S4-09).
+A listening result recorded in decisions.json may be `failed` (who heard what goes into `listening_note`; the take is then rejected). `passed` and `approved` are never set here.
 
     python3 -I tools/audio_pipeline/sfx_candidates.py build  [--jobs .../gaf-jobs.s4-07.json] [--decisions .../decisions.json] [--root DIR]
     python3 -I tools/audio_pipeline/sfx_candidates.py verify [--jobs ...] [--root DIR]
@@ -31,7 +32,7 @@ MAX_TAKES = 3                                   # one planned take plus at most 
 AUDIO_EXT = {'.wav', '.ogg', '.mp3', '.flac', '.opus', '.m4a', '.aiff'}
 COLUMNS = ['candidate_id', 'piece', 'take', 'gap_id', 'matrix_use_case', 'preset', 'kind', 'playback', 'subject', 'prompt', 'seed', 'duration_requested_s', 'duration_measured_s',
            'file', 'bytes', 'sha256', 'format', 'integrated_lufs', 'true_peak_dbtp', 'onset_rise', 'attack_ms', 'peak_s', 'spike_db', 'active_s', 'lead_silence_ms', 'tail_db', 'mono_fold_db', 'clip_fraction', 'auto_screen',
-           'auto_flags', 'visual_check', 'decision', 'decision_reason', 'listening', 'license_stage', 'license_ref', 'approved', 'adopt_blocked_by', 'generator', 'gaf_commit',
+           'auto_flags', 'visual_check', 'decision', 'decision_reason', 'listening', 'listening_note', 'license_stage', 'license_ref', 'approved', 'adopt_blocked_by', 'generator', 'gaf_commit',
            'generator_commit', 'gaf_config_sha256', 'job_sidecar_sha256', 'queue_status']
 SMOOTH = 0.005                                  # 5 ms energy frames
 SWELL_PRESETS = {'sfx-crowd'}                   # swells by nature: no onset test, the tail test still applies
@@ -185,7 +186,7 @@ def build_rows(plan, root, decisions, matrix_rows, presets):
             'onset_rise': metrics['onset_rise'], 'attack_ms': metrics['attack_ms'], 'peak_s': metrics['peak_s'], 'spike_db': metrics['spike_db'], 'active_s': metrics['active_s'], 'lead_silence_ms': metrics['lead_silence_ms'], 'tail_db': metrics['tail_db'], 'mono_fold_db': metrics['mono_fold_db'],
             'clip_fraction': metrics['clip_fraction'], 'auto_screen': 'flag' if flags else 'pass', 'auto_flags': ' | '.join(flags),
             'visual_check': dec.get('visual_check', 'not done'), 'decision': dec.get('decision', 'candidate'), 'decision_reason': dec.get('reason', ''),
-            'listening': 'pending', 'license_stage': job['license_stage'], 'license_ref': job['license_ref'], 'approved': 'false',
+            'listening': dec.get('listening', 'pending'), 'listening_note': dec.get('listening_note', ''), 'license_stage': job['license_stage'], 'license_ref': job['license_ref'], 'approved': 'false',
             'adopt_blocked_by': 'listening release (S4-09)' + ('; licence %s (A-10)' % job['license_ref'] if job['license_stage'] != 'CLEAR' else ''),
             'generator': 'gaf sfx --backend sa3 (Stable Audio 3 small-sfx, %s)' % env['gaf_config']['sfx'].get('encoding', '?'), 'gaf_commit': env['gaf_commit'],
             'generator_commit': env['generators']['sa3.cpp']['commit'], 'gaf_config_sha256': env['gaf_config_sha256'],
@@ -250,8 +251,10 @@ def verify(rows, plan, root, matrix_rows, runtime_hashes=None):
             errors.append('%s: sha256 differs from the ledger' % cid)
         if not decodes(wav):
             errors.append('%s: file does not decode cleanly' % cid)
-        if r['approved'] != 'false' or r['listening'] != 'pending':
-            errors.append('%s: a candidate carries an approval or a listening result; only the quality gate S4-09 may set them' % cid)
+        if r['approved'] != 'false' or r['listening'] not in ('pending', 'failed'):
+            errors.append('%s: a candidate carries an approval or a passed listening result; only the quality gate S4-09 may set those (a failed listening is allowed)' % cid)
+        if r['listening'] == 'failed' and (r['decision'] != 'rejected' or not r.get('listening_note', '').strip()):
+            errors.append('%s: a failed listening must reject the take and say who heard what (listening_note)' % cid)
         if r['decision'] not in ('candidate', 'rejected'):
             errors.append('%s: decision must be candidate or rejected' % cid)
         if r['decision'] == 'rejected' and not r['decision_reason'].strip():

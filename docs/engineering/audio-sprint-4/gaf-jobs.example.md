@@ -141,6 +141,8 @@ Ein realistischer Kandidaten-Plan (nur geplant, **nicht** ausgeführt; das ist d
 
 ## 7. Grenzen und Risiken
 
+0. **Korrektur nach dem Hörergebnis zu S4-07 (2026-11-22):** die vier SFX-Presets tragen `gaf.cfg = 5.0`. Das ist der Wert aus `config/gaf.json`, **nicht** der Modellstandard (`cfg_scale = 1.0`, Few-Step-Modell); ich habe ihn in S4-06 ohne Gegenprüfung übernommen. Der Inhaber hat alle damit erzeugten Kandidaten als „Robot-Filter“-Klang verworfen (`sfx-candidates/README.md` §0). **Die SFX-Presets gelten bis zum Ergebnis des A/B-Tests als ungeprüft;** die Reproduzierbarkeits-Aussagen dieses Dokuments (SFX bitgleich) bleiben davon unberührt, die Klangqualität nicht. Ebenso gehören die Verneinungen in den Prompt-Schablonen („no speech, no voices …“) zu den Verdachtsmomenten.
+
 1. **Globale Konfiguration:** Jobs können `lm_temperature`, `solver`, `ffmpeg.target_rate` usw. nicht ändern. Das ist gewollt (keine globale Setupänderung), heißt aber: ändert jemand `config/gaf.json`, ändern sich die Ergebnisse; der Läufer **schreibt** deshalb den Konfigurations-Hash in jeden Sidecar (Abgleich nach der Tat, kein Schutz davor).
 2. **Fremde `gaf`-Aufrufe** während eines Laufs (von Hand) werden über Prompt+Seed-Abgleich erkannt (`FAILED`), nicht verhindert.
 3. **Sperre nur zwischen Läufern dieses Werkzeugs:** ein Handaufruf von `gaf` oder ein anderer GPU-Dienst nimmt sie nicht. Davor schützt nur die VRAM-Prüfung.

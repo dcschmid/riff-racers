@@ -51,11 +51,13 @@ def num(v):
 
 
 def load_presets(directory=PRESET_DIR):
+    """One directory, or a list of them (a later directory adds to or replaces an earlier one: diagnosis presets stay out of the production set)."""
     presets = {}
-    for p in sorted(Path(directory).glob('*.json')):
-        d = json.loads(p.read_text(encoding='utf-8'))
-        d['_sha256'] = hashlib.sha256(p.read_bytes()).hexdigest()
-        presets[d.get('preset', p.stem)] = d
+    for folder in ([directory] if isinstance(directory, (str, Path)) else directory):
+        for p in sorted(Path(folder).glob('*.json')):
+            d = json.loads(p.read_text(encoding='utf-8'))
+            d['_sha256'] = hashlib.sha256(p.read_bytes()).hexdigest()
+            presets[d.get('preset', p.stem)] = d
     return presets
 
 
@@ -153,15 +155,15 @@ def resolve(jobs_doc, presets, matrix_rows, stages):
             if vid in seen_ids:
                 errors.append('%s: duplicate job id %s' % (where, vid))
             seen_ids.add(vid)
-            if (prompt, seed, preset['kind']) in seen_requests:
-                errors.append('%s: identical prompt and seed already planned' % where)
-            seen_requests.add((prompt, seed, preset['kind']))
             argv = [preset['kind'], prompt]
             if preset['kind'] == 'sfx':
                 argv += ['--backend', 'sa3', '--duration', num(gaf['duration']), '--steps', num(gaf['steps']), '--cfg', num(gaf['cfg'])]
             else:
                 argv += ['--duration', num(gaf['duration'])] + (['--steps', num(gaf['steps'])] if 'steps' in gaf else []) + (['--bpm', num(gaf['bpm'])] if 'bpm' in gaf else [])
             argv += ['--seed', str(seed)]
+            if tuple(argv) in seen_requests:                    # the whole command: the same prompt and seed with another cfg is a different request
+                errors.append('%s: identical gaf command already planned' % where)
+            seen_requests.add(tuple(argv))
             stage = stages.get(preset['license']['ref'], '?')
             record = {'id': vid, 'purpose': purpose, 'gap_id': job.get('gap_id', ''), 'condition_met': job.get('condition_met', ''), 'pack': preset['pack'],
                          'preset': job['preset'], 'preset_version': preset['version'], 'preset_sha256': preset['_sha256'], 'kind': preset['kind'], 'generator': preset['generator'],
@@ -347,7 +349,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or '').split('\n')[0])
     ap.add_argument('command', choices=['plan', 'run'])
     ap.add_argument('--jobs', default=str(JOBS_DEFAULT))
-    ap.add_argument('--presets', default=str(PRESET_DIR))
+    ap.add_argument('--presets', action='append', default=None, help='preset folder, repeatable (default: gaf-presets/)')
     ap.add_argument('--gaf', default=str(GAF_DEFAULT))
     ap.add_argument('--root', default=None, help='candidate store (default: <gaf>/output/riff-racers-s4, or $RR_GAF_ROOT)')
     ap.add_argument('--only', default='', help='comma separated job ids')
@@ -358,7 +360,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     gaf = Path(args.gaf).expanduser().resolve()
     jobs_doc = json.loads(Path(args.jobs).read_text(encoding='utf-8'))
-    errors, plan = resolve(jobs_doc, load_presets(args.presets), gap_matrix.read_csv(gap_matrix.CSV_DEFAULT), license_stages())
+    errors, plan = resolve(jobs_doc, load_presets(args.presets or [PRESET_DIR]), gap_matrix.read_csv(gap_matrix.CSV_DEFAULT), license_stages())
     if args.only:
         wanted = set(args.only.split(','))
         unknown = wanted - {j['id'] for j in plan}

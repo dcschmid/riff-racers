@@ -4,6 +4,34 @@ Stand: 2026-11-22, Branch `feat/sprint4-audio-forge`. Dieses Paket erzeugt **Kan
 
 Kennzeichnung: **VERIFIED** = in diesem Paket gemessen oder an Dateien belegt; `NOT TESTED` / `NOT MEASURED` nach den gemeinsamen Regeln.
 
+## 0. Hörergebnis des Inhabers (2026-11-22, nach dem ersten Bericht) — ÄNDERT DEN STATUS
+
+**Der Inhaber hat alle zehn Takes gehört und keinen freigegeben:** sie klängen alle, „als wären sie durch einen Robot-Filter gejagt worden, ganz seltsam“. Das Register trägt das jetzt (`listening: failed`, `decision: rejected`, `listening_note`). **Damit ist S4-07 nicht mehr `PASS`, sondern `PARTIAL`:** die Kandidaten sind erzeugt, beschrieben und ablegbar, aber **keiner ist brauchbar**. Mein Frühtest hat das **nicht** gefunden (er kann es nicht: ein Messgerät hört keinen Robotklang), und meine Sichtprüfung auch nicht. Der Satz „alle bestehen den objektiven Test“ in §1 sagt **nichts** über die Klangqualität aus.
+
+### 0.1 Wahrscheinliche Ursache (VERIFIED: Quelltext, Log und Modellseite; **die Wirkung ist noch nicht gehört**)
+
+| Befund | Beleg | Wirkung |
+|---|---|---|
+| **cfg 5,0 statt 1,0.** Die offizielle Verwendung ist `steps=8, cfg_scale=1.0, sampler "pingpong"` (Modellseite `stabilityai/stable-audio-3-small-sfx`); der Generator-Standard ist `cfg_scale = 1.0` („1.0 = off“, `sa3_pipeline.h`). Das Modell wurde per „adversarial post-training“ auf **wenige Schritte ohne Führung** getrimmt. `gaf` übergibt aus seiner Konfiguration `--cfg-scale 5.0` (im Log steht bei jedem Schritt `(cfg)`), und ich habe `cfg 5.0` **ungeprüft** in die Presets übernommen (S4-06). | `gaf.json` `sfx.cfg`, `generator-runs/*.gaf.log`, Presets `sfx-*` | Führung auf das Fünffache des vorgesehenen Wertes: Übersteuerung der Merkmale, typischerweise metallisch-künstlicher Klang. **Hauptverdacht.** |
+| **Verneinungen im Prompt** („no speech, no voices, no music, no singing, no words“). Textencoder wie T5 verstehen Verneinung schlecht; die Wörter selbst können Stimmen und Vocoder-Klang einziehen. | Prompt-Schablonen der Presets | **Zweitverdacht**, besonders beim Publikum. |
+| **Nachbearbeitung im Generator:** `sa3-generate` normalisiert die Spitze auf **+2 dB** und begrenzt dann mit einem Limiter (`LOUDNESS.md`: `peak_normalize_db 2.0`, `limiter_ceiling_db −0.3`, `knee 0.8`). Die Referenz der Modellseite normalisiert nur auf 0 dBFS. | `docs/LOUDNESS.md` in `sa3.cpp`; gemessene Pegel −9 bis −23 LUFS, bis +1,0 dBTP | Verdichtet Transienten; **dritter** Verdacht, über die `gaf`-Kommandozeile nicht abstellbar. |
+| **Q8_0-Quantisierung** der DiT | Modellkarte: „cosine 0.990 gegen F16“, nahezu verlustfrei | unwahrscheinlich; F16-Gewichte liegen hier nicht vor, **NOT TESTED**. |
+| **Resampling 44,1 → 48 kHz** durch `gaf`/ffmpeg | `finalize_audio` in `scripts/gaf` | unwahrscheinlich (Standard-Resampler); **NOT TESTED**. |
+
+**Folge für Bestehendes (Risiko):** die **fünf SA3-Ambience-Dateien, die schon in jeder Strecke laufen** (`ambient_arena|scrapyard|cathedral|forge|frostfire`), wurden am 2026-11-08 mit **denselben Einstellungen** erzeugt (`cfg 5.0`, 8 Schritte, Prompts mit „No music, no speech, no voices …“; `docs/audio-production/takes.json`, Sidecars). Ob sie denselben Klang tragen, ist **NOT TESTED**; bei Windrauschen fällt es weniger auf als bei Schlägen. Die Frage steht für Sie offen: bitte beim nächsten Rennen darauf hören.
+
+### 0.2 Der A/B-Test zum Anhören (liegt bereit, **Sie** müssen hören)
+
+Dieselben drei Stücke (`wheel` = Rad abziehen, `ice` = Eiswand, `crowd` = Publikum Start) mit **demselben Seed** wie die verworfenen Takes, **ein Faktor je Variante**, in blinder Reihenfolge, nur im Pegel angeglichen (Absenken auf den leisesten Take der Gruppe, sonst unverändert):
+
+* Ordner: `GAF/output/riff-racers-s4/listening/diagnosis-1/` mit `wheel_1…4.wav`, `ice_1…4.wav`, `crowd_1…4.wav` (außerhalb des Repositorys).
+* Zuordnung: `sfx-candidates/diagnosis/key.json` (bitte erst **nach** dem Hören öffnen).
+* Jede Gruppe enthält: **X** = der verworfene Take (cfg 5,0, Verneinungen); **A** = cfg 1,0, alte Verneinungen; **B** = cfg 5,0, positive Formulierung; **C** = cfg 1,0, positive Formulierung (offizielle Einstellung).
+* Gefragt: **welche Dateien klingen am wenigsten nach Robot-Filter?** Daraus folgt, welcher Faktor schuld ist. Klingen **alle** gleich, liegt es nicht an cfg oder Wortwahl, dann kommen Limiter und Autoencoder in Frage (nächster Test, vor allem an der Nachbearbeitung).
+* Werkzeugseitig: die Jobs liefen über dieselbe Queue (`diagnosis/gaf-jobs.diagnosis.json`, Diagnose-Presets in `diagnosis/presets/`, **keine** Produktionspresets).
+
+Bis zu Ihrem Hörergebnis ändere ich **keine** Produktionspresets und erzeuge keine neuen Kandidaten.
+
 | Lieferung | Inhalt |
 |---|---|
 | `sfx-candidates/manifest.csv` | das **Kandidatenregister**: eine Zeile je Take (10), 44 Spalten (Zweck, Auslöser, Prompt, Seed, Modell, GAF-Stand, Hash, Messwerte, Frühtest, Entscheidung, Prüfstand) |
@@ -19,9 +47,9 @@ Kennzeichnung: **VERIFIED** = in diesem Paket gemessen oder an Dateien belegt; `
 2. **8 Kandidaten bleiben, 2 Takes sind verworfen** (`crowd-finish-t1`, `-t3`). Der Frühtest findet `crowd-finish-t1` (ein einzelner Impuls bei 3,71 von 4,00 s statt eines Anschwellens). **Ehrlich dazu:** die beiden Kriterien dafür (später Höhepunkt, Impuls über der Umgebung) habe ich **nach** dem ersten Sichtbefund ergänzt und an den Takes eingestellt; der erste Entwurf des Tests hat diesen Take nur wegen eines unpassenden Merkmals (weicher Anfang, bei Schwellklängen unvermeidlich) markiert.
 3. **Ein Stück bleibt schwach:** `crowd-finish` — alle drei Takes haben einen isolierten Impuls (24,2 / 10,9 / 14,3 dB über der Umgebung). Der beste (`t2`) hat einen brauchbaren Körper, aber den Impuls bei 0,07 s; er wird in S4-09 am Anfang beschnitten. Das Budget von 3 Takes je Stück ist erschöpft.
 4. **Nicht erzeugt, mit Grund:** Motor, Drift, Sprung, UI (die Lückenmatrix plant dort **keinen** Kandidaten: abgedeckt oder zurückgestellt), und die zwei **bedingten** Stücke (`GM-DRF-08` Eis-Rollen, `GM-PIT-03` Halt im Boxenplatz): ihre Bedingung („der Bestand trägt nicht“) ist weder erfüllt noch geprüft. Das Prüfwerkzeug aus S4-06 lässt solche Jobs ohne `condition_met` nicht zu.
-5. **Keine Freigabe, kein Spielbezug:** jede Zeile trägt `approved=false`, `listening=pending`, `license_stage=REVIEW` (Stable Audio 3, L13) und `adopt_blocked_by` (Hörfreigabe S4-09 und Ihre Registrierung A-10). Das Register wird vom Prüfwerkzeug **abgelehnt**, wenn eine Zeile eine Freigabe trägt.
+5. **Keine Freigabe, kein Spielbezug:** jede Zeile trägt `approved=false`, `listening=failed` (Ihr Hörergebnis, §0), `license_stage=REVIEW` (Stable Audio 3, L13) und `adopt_blocked_by` (Hörfreigabe S4-09 und Ihre Registrierung A-10). Das Register wird vom Prüfwerkzeug **abgelehnt**, wenn eine Zeile eine Freigabe trägt.
 
-**Status: PASS** (Abnahmekriterien §8) mit der Einschränkung, dass es **keinen Hörtest** gibt und `crowd-finish` schwach bleibt.
+**Status: PARTIAL** (siehe §0): Metadaten, Register, Ablage und Spielbaum-Trennung sind erfüllt (§8), aber **alle Kandidaten sind beim Hören durchgefallen**.
 
 ## 2. Was erzeugt wurde, nach Matrixzeile (S4-05 §10)
 
@@ -80,7 +108,7 @@ Spalten (Auswahl): `candidate_id, piece, take, gap_id, matrix_use_case, preset, 
 
 ## 7. Risiken und offene Punkte
 
-1. **Kein Hörtest.** Alles Weitere entscheidet S4-09 mit Ihnen: Stimmenreste (Publikum), Plausibilität (Rad ansetzen, Steinaufprall als **ein** Aufprall), Ermüdung.
+1. **Das Hören ist geschehen und negativ (§0).** Offen bleibt, welcher Faktor schuld ist (§0.2). Ursprünglich dachte ich, S4-09 entscheide: Stimmenreste (Publikum), Plausibilität (Rad ansetzen, Steinaufprall als **ein** Aufprall), Ermüdung.
 2. **Lizenz (L13).** Alle 10 Takes sind Stable-Audio-3-Ausgaben, Stufe `REVIEW`. Sie entstanden **außerhalb** des Repositorys als Prüfmaterial; eine Übernahme ins Spiel setzt Ihre Registrierung (A-10) voraus.
 3. **`crowd-finish` ist schwach:** kein Take ohne Impuls; wenn `t2` das Hören nicht besteht, bleiben der vorhandene Publikumston, ein neuer Prompt (neues Budget, Ihre Entscheidung) oder der Verzicht.
 4. **Rohpegel heiß:** 5 von 10 Takes über 0 dBTP (bis +1,0), Lautheit −9,4 bis −23,2 LUFS: Normalisierung vor jeder Übernahme (S4-09).

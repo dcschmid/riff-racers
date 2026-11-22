@@ -101,6 +101,24 @@ class Resolve(unittest.TestCase):
         edited['sfx-pit']['_sha256'] = '0' * 64
         self.assertNotEqual(gj.plan_hash(first[1]), gj.plan_hash(gj.resolve(jobs_doc(PIT), edited, rows, stages)[1]))
 
+    def test_same_prompt_and_seed_with_another_cfg_is_a_different_request(self):
+        presets, rows, stages = real()
+        one = {'id': 'diag-cfg-one', 'purpose': 'tooling_test', 'preset': 'sfx-pit', 'subject': 'a click', 'seed': 5, 'cfg': 1}
+        five = dict(one, id='diag-cfg-five', cfg=5)
+        self.assertEqual([], gj.resolve(jobs_doc(one, five), presets, rows, stages)[0])
+        twin = dict(one, id='diag-cfg-twin')
+        self.assertTrue(any('identical gaf command' in e for e in gj.resolve(jobs_doc(one, twin), presets, rows, stages)[0]))
+
+    def test_presets_can_come_from_several_folders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            extra = json.loads((gj.PRESET_DIR / 'sfx-pit.json').read_text())
+            extra['preset'] = 'diag-extra'
+            (Path(tmp) / 'diag-extra.json').write_text(json.dumps(extra))
+            merged = gj.load_presets([gj.PRESET_DIR, tmp])
+            self.assertEqual(7, len(merged))
+            self.assertIn('diag-extra', merged)
+            self.assertNotIn('diag-extra', gj.load_presets())
+
     def test_piece_and_take_are_carried_only_when_given(self):
         presets, rows, stages = real()
         plain = gj.resolve(jobs_doc(PIT), presets, rows, stages)[1][0]

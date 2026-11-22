@@ -141,6 +141,9 @@ class Verify(unittest.TestCase):
         self.assertTrue(any('file missing' in e for e in self.errors([self.good(file='candidates/pit/nope/nope.wav')])))
         self.assertTrue(any('only the quality gate' in e for e in self.errors([self.good(approved='true')])))
         self.assertTrue(any('only the quality gate' in e for e in self.errors([self.good(listening='passed')])))
+        self.assertTrue(any('must reject the take' in e for e in self.errors([self.good(listening='failed')])))                          # a failed listening cannot stay a candidate
+        self.assertTrue(any('must reject the take' in e for e in self.errors([self.good(listening='failed', decision='rejected', decision_reason='x', listening_note='')])))
+        self.assertEqual([], self.errors([self.good(listening='failed', decision='rejected', decision_reason='robot filter', listening_note='owner heard it')]))
         self.assertTrue(any('needs its reason' in e for e in self.errors([self.good(decision='rejected')])))
         self.assertTrue(any('plans no candidate' in e for e in self.errors([self.good(gap_id='GM-ENG-01')])))
         self.assertTrue(any('queue status' in e for e in self.errors([self.good(queue_status='FAILED')])))
@@ -173,7 +176,10 @@ class CommittedLedger(unittest.TestCase):
         matrix = {r['gap_id']: r for r in gm.read_csv(gm.CSV_DEFAULT)}
         for r in rows:
             self.assertEqual('false', r['approved'], r['candidate_id'])
-            self.assertEqual('pending', r['listening'], r['candidate_id'])
+            self.assertIn(r['listening'], ('pending', 'failed'), r['candidate_id'])                # never 'passed' before the quality gate S4-09
+            if r['listening'] == 'failed':
+                self.assertEqual('rejected', r['decision'], r['candidate_id'])
+                self.assertTrue(r['listening_note'].startswith('owner'), r['candidate_id'])
             self.assertIn(r['decision'], ('candidate', 'rejected'))
             self.assertIn(matrix[r['gap_id']]['candidate'], ('yes', 'conditional'))
             self.assertEqual(64, len(r['sha256']))
