@@ -91,6 +91,32 @@ class Window(unittest.TestCase):
         self.assertEqual((w['rss_mib_start'], w['threads_max']), (round(400000 / 1024, 1), 18))
         self.assertGreater(w['rss_mib_end'], w['rss_mib_start'])
 
+    def test_a_replaced_thread_is_neither_negative_nor_lost(self):
+        # the sound thread (tid 7) is replaced by a new one (tid 9) in the middle of the window; both burn 5 percent of a core while they exist
+        samples = rows(100.0, 30, bl.HZ)
+        for i, r in enumerate(samples):
+            half = len(samples) // 2
+            r['ticks'].pop('sound#7')
+            if i < half:
+                r['ticks']['sound#7'] = int(i * .5 * bl.HZ * .05)
+            else:
+                r['ticks']['sound#9'] = int((i - half) * .5 * bl.HZ * .05)
+        w = bl.window_stats(samples, 100.0, 130.0)
+        self.assertGreater(w['cpu_cores_audio_threads'], 0)
+        self.assertAlmostEqual(w['cpu_cores_audio_threads'], .05, delta=.01)
+        self.assertEqual(w['thread_churn'], 2)                                   # one thread gone, one new
+
+    def test_raw_samples_are_kept_and_readable(self):
+        import gzip
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 's.csv.gz'
+            bl.save_samples(rows(0.0, 2, bl.HZ), path)
+            with gzip.open(path, 'rt', newline='') as f:
+                data = list(csv.DictReader(f))
+        self.assertEqual(len(data), 5)
+        self.assertEqual(json.loads(data[2]['ticks_by_thread'])['Main#1'], bl.HZ // 1)
+        self.assertEqual(data[0]['gpu_gfx_ns'], '0')
+
     def test_too_few_samples(self):
         self.assertIsNone(bl.window_stats(rows(100.0, 0.5, bl.HZ), 100.0, 101.0))
         self.assertIsNone(bl.window_stats([], 0, 1))
@@ -189,6 +215,38 @@ class Report(unittest.TestCase):
             self.assertEqual((summary['fps']['median'], summary['fps']['min'], summary['fps']['max']), (100.0, 90.0, 110.0))      # the 20 fps run of the rejected attempt is not in it
             with open(out / 'runs.csv', newline='') as f:
                 self.assertEqual(len(list(csv.DictReader(f))), 4)
+
+
+class Combine(unittest.TestCase):
+    def series(self, folder, fps_values, cpu):
+        folder.mkdir(parents=True)
+        header = ['run', 'scenario', 'accepted', 'fps', 'median_ms', 'p95_ms', 'p99_ms', 'max_ms', 'rss_mib_end', 'rss_mib_max', 'cpu_cores', 'cpu_cores_audio_threads', 'gpu_gfx_busy_pct',
+                  'voices_median', 'voices_max', 'loops_max', 'voices_managed_peak', 'audio_update_ms_mean', 'audio_update_ms_peak', 'load_to_countdown_s', 'load_to_racing_s',
+                  'rec_window_lufs', 'rec_window_true_peak_dbtp', 'rec_clipped_samples', 'audio_problem_lines']
+        with open(folder / 'runs.csv', 'w', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(header)
+            for i, fps in enumerate(fps_values):
+                w.writerow(['AB-01_r%d' % (i + 1), 'AB-01', 'True', fps, 1000 / fps, 15, 20, 30, 400, 401, cpu, .04, 30, 12, 14, 11, 20, .45, 8, 2.7, 5.7, -22.1, -7.0, 0, 0])
+            w.writerow(['AB-01_r9', 'AB-01', 'False', 5, 200, 0, 0, 0, 0, 0, 9, 9, 9, 99, 99, 99, 99, 9, 9, 9, 9, 0, 0, 0, 0])      # a rejected run must not count
+
+    def test_series_are_compared_and_a_wrong_cpu_series_is_not_used(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            self.series(out / 's1', [80.0, 90.0, 100.0], 1.03)
+            self.series(out / 's2', [72.0, 81.0, 90.0], 1.04)
+            with contextlib.redirect_stdout(io.StringIO()):
+                bl.cmd_combine(type('A', (), {'out': str(out / 'o'), 'series': ['s1=' + str(out / 's1'), 's2=' + str(out / 's2')], 'cpu_invalid': ['s1']}))
+            data = json.loads((out / 'o' / 'baseline-summary.json').read_text())
+            one = data['scenarios']['AB-01']
+        self.assertEqual(one['s1']['valid_runs'], 3)
+        self.assertEqual(one['s1']['fps'], {'median': 90.0, 'min': 80.0, 'max': 100.0, 'n': 3})          # the rejected 5 fps run is not in it
+        self.assertTrue(one['s1']['cpu_cores'].startswith('NOT MEASURED'))                                  # the series with the wrong CPU columns
+        self.assertEqual(one['s2']['cpu_cores']['median'], 1.04)
+        rep = data['repeatability']['AB-01']['fps']
+        self.assertEqual((rep['median_a'], rep['median_b'], rep['difference_pct']), (90.0, 81.0, -10.0))
+        self.assertAlmostEqual(rep['spread_a_pct'], 22.22, places=1)
+        self.assertEqual(data['repeatability']['AB-01']['voices_median']['difference_pct'], 0.0)
 
 
 class SourceGuards(unittest.TestCase):

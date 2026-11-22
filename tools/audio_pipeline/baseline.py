@@ -12,6 +12,7 @@ A value that no measuring path exists for is written as null and reported as NOT
   tools/audio_pipeline/baseline.py facts  --out DIR
   tools/audio_pipeline/baseline.py run    --out DIR [--only AB-01,AB-03] [--reps 3] [--retries 2]     (resumable: accepted runs are kept)
   tools/audio_pipeline/baseline.py report --out DIR                                                   (runs.csv, summary.csv, summary.json)
+  tools/audio_pipeline/baseline.py combine --out DIR --series s1=DIR --series s2=DIR [--cpu-invalid s1]  (one table over several series + repeatability)
 
 Run it with the QA interpreter (numpy + soundfile): .cache/ui-qa/bin/python tools/audio_pipeline/baseline.py ...
 Every engine runs inside `unshare -rn` (a debug engine's service listens on every interface), one engine at a time, in a private nested Xwayland.
@@ -182,22 +183,26 @@ class Sampler(threading.Thread):
 
 
 def window_stats(rows, t0, t1):
+    """Process statistics of the samples between t0 and t1. CPU is the sum of the increments between CONSECUTIVE samples per thread: a thread that is replaced
+    in the window (the sound thread was, in series 1) neither goes negative nor drops out; a thread that exists only in the later sample counts from 0, one that
+    vanished contributes nothing after its last sample. `thread_churn` counts such appearances and disappearances."""
     sel = [r for r in rows if t0 <= r['t'] <= t1 and 'ticks' in r]
     if len(sel) < 3:
         return None
     a, b = sel[0], sel[-1]
     span = b['t'] - a['t']
-    keys = set(a['ticks']) | set(b['ticks'])
-    deltas = {k: (b['ticks'].get(k, 0) - a['ticks'].get(k, 0)) / HZ / span for k in keys}
-    by_name = {}
-    for key, cores in deltas.items():
-        name = key.rsplit('#', 1)[0]
-        by_name[name] = by_name.get(name, 0) + cores
-    total = sum(deltas.values())
+    by_name, churn = {}, 0
+    for prev, cur in zip(sel, sel[1:]):
+        churn += len(set(cur['ticks']) ^ set(prev['ticks']))
+        for key, ticks in cur['ticks'].items():
+            name = key.rsplit('#', 1)[0]
+            by_name[name] = by_name.get(name, 0) + max(0, ticks - prev['ticks'].get(key, 0))
+    by_name = {k: v / HZ / span for k, v in by_name.items()}
+    total = sum(by_name.values())
     engine_share_pct = total / NCPU * 100
     busy = (b['busy'] - a['busy']) / max(1, b['total'] - a['total']) * 100
     out = {'window_s': round(span, 1), 'cpu_cores_total': round(total, 3), 'cpu_cores_audio_threads': round(sum(v for k, v in by_name.items() if AUDIO_THREAD.search(k)), 3),
-           'cpu_top_threads': {k: round(v, 3) for k, v in sorted(by_name.items(), key=lambda kv: -kv[1])[:6]},
+           'cpu_top_threads': {k: round(v, 3) for k, v in sorted(by_name.items(), key=lambda kv: -kv[1])[:6]}, 'thread_churn': churn,
            'rss_mib_start': round(a['rss_kib'] / 1024, 1), 'rss_mib_end': round(b['rss_kib'] / 1024, 1), 'rss_mib_max': round(max(r['rss_kib'] for r in sel) / 1024, 1),
            'hwm_mib_end': round(b['hwm_kib'] / 1024, 1), 'threads_max': max(r['threads'] for r in sel),
            'system_busy_pct': round(busy, 1), 'other_cpu_pct': round(max(0.0, busy - engine_share_pct), 1)}
@@ -205,6 +210,17 @@ def window_stats(rows, t0, t1):
         out['gpu_gfx_busy_pct'] = round((b['drm']['gfx_ns'] - a['drm']['gfx_ns']) / 1e9 / span * 100, 1)
         out['gpu_vram_mib'], out['gpu_gtt_mib'] = round(b['drm']['vram_kib'] / 1024, 1), round(b['drm']['gtt_kib'] / 1024, 1)
     return out
+
+
+def save_samples(rows, path):
+    """The raw 0.5 s samples (gzip CSV): time, RSS, system ticks, GPU engine ns and the CPU ticks per thread NAME, so every statistic can be recomputed."""
+    import gzip
+    with gzip.open(path, 'wt', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['t', 'rss_kib', 'hwm_kib', 'threads', 'sys_busy_ticks', 'sys_total_ticks', 'gpu_gfx_ns', 'ticks_by_thread'])
+        for r in rows:
+            if 'ticks' in r:
+                w.writerow(['%.2f' % r['t'], r['rss_kib'], r['hwm_kib'], r['threads'], r['busy'], r['total'], (r.get('drm') or {}).get('gfx_ns', ''), json.dumps(r['ticks'], sort_keys=True)])
 
 
 # ---- audio plumbing ------------------------------------------------------------------------------------------------------------------
@@ -370,6 +386,8 @@ def run_once(scenario, label, out_dir, sink, max_wait_s, capture='wave'):
             except subprocess.TimeoutExpired:
                 rec.kill()
     (folder / 'engine.log').write_text(log)
+    if sampler:
+        save_samples(sampler.rows, folder / 'samples.csv.gz')
     result.update(parse_log(log, t_start))
     result.update(exit_code=exit_code, timed_out=timed_out, wall_s=round(t_end - t_start, 1), audio_streams_routed=len(routed))
     # window: bench = the last 60 s the benchmark measured; everything else = from the race/probe start to the exit
@@ -531,12 +549,85 @@ def cmd_report(args):
     return 0
 
 
+KEY_METRICS = ('fps', 'median_ms', 'p95_ms', 'p99_ms', 'max_ms', 'rss_mib_end', 'rss_mib_max', 'cpu_cores', 'cpu_cores_audio_threads', 'gpu_gfx_busy_pct', 'voices_median', 'voices_max', 'loops_max',
+               'voices_managed_peak', 'audio_update_ms_mean', 'audio_update_ms_peak', 'load_to_countdown_s', 'load_to_racing_s', 'rec_window_lufs', 'rec_window_true_peak_dbtp', 'rec_clipped_samples',
+               'audio_problem_lines')
+CPU_METRICS = ('cpu_cores', 'cpu_cores_audio_threads')
+REPEAT_METRICS = ('fps', 'median_ms', 'p99_ms', 'rss_mib_end', 'voices_median', 'audio_update_ms_mean', 'rec_window_lufs')
+
+
+def cmd_combine(args):
+    """One table over several measurement series: per scenario the median [min..max] of the accepted runs of each series, and, where a scenario was measured in two series, how far
+    the series medians lie apart (the repeatability of the method). A series whose CPU columns are known to be wrong (`--cpu-invalid`) shows NOT MEASURED there."""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    series = {}
+    for item in args.series:
+        name, path = item.split('=', 1)
+        with open(Path(path) / 'runs.csv', newline='') as f:
+            series[name] = [r for r in csv.DictReader(f) if r['accepted'] == 'True']
+    invalid = set(args.cpu_invalid or [])
+
+    def values(rows, key):
+        out_values = []
+        for r in rows:
+            try:
+                out_values.append(float(r[key]))
+            except (KeyError, TypeError, ValueError):
+                pass
+        return out_values
+
+    summary, repeat = {}, {}
+    for sid in sorted({r['scenario'] for rows in series.values() for r in rows}):
+        entry = {}
+        for name, rows in series.items():
+            mine = [r for r in rows if r['scenario'] == sid]
+            if not mine:
+                continue
+            cell = {'valid_runs': len(mine)}
+            for key in KEY_METRICS:
+                if key in CPU_METRICS and name in invalid:
+                    cell[key] = 'NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)'
+                    continue
+                v = values(mine, key)
+                cell[key] = {'median': round(statistics.median(v), 3), 'min': min(v), 'max': max(v), 'n': len(v)} if v else 'NOT MEASURED'
+            entry[name] = cell
+        summary[sid] = entry
+        if len(entry) >= 2:
+            names = list(entry)
+            a, b = names[0], names[1]
+            repeat[sid] = {'series': [a, b]}
+            for key in REPEAT_METRICS:
+                ca, cb = entry[a][key], entry[b][key]
+                if isinstance(ca, dict) and isinstance(cb, dict) and ca['median']:
+                    repeat[sid][key] = {'median_a': ca['median'], 'median_b': cb['median'], 'difference_pct': round((cb['median'] - ca['median']) / abs(ca['median']) * 100, 2),
+                                        'spread_a_pct': round((ca['max'] - ca['min']) / abs(ca['median']) * 100, 1), 'spread_b_pct': round((cb['max'] - cb['min']) / abs(cb['median']) * 100, 1)}
+    write_json(out / 'baseline-summary.json', {'scenarios': summary, 'repeatability': repeat, 'cpu_invalid_series': sorted(invalid)})
+    with open(out / 'baseline-summary.csv', 'w', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['scenario', 'cases', 'series', 'valid_runs', *KEY_METRICS])
+        for sid, entry in summary.items():
+            for name, cell in entry.items():
+                w.writerow([sid, BY_ID[sid]['cases'], name, cell['valid_runs']] + [('%s [%s..%s]' % (cell[k]['median'], cell[k]['min'], cell[k]['max'])) if isinstance(cell[k], dict) else ('NOT MEASURED' if cell[k].startswith('NOT MEASURED') else cell[k]) for k in KEY_METRICS])
+    with open(out / 'repeatability.csv', 'w', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['scenario', 'metric', 'median_series_a', 'median_series_b', 'difference_pct_b_vs_a', 'spread_a_pct', 'spread_b_pct'])
+        for sid, r in repeat.items():
+            for key in REPEAT_METRICS:
+                if key in r:
+                    w.writerow([sid, key, r[key]['median_a'], r[key]['median_b'], r[key]['difference_pct'], r[key]['spread_a_pct'], r[key]['spread_b_pct']])
+    print(json.dumps({sid: sorted(e) for sid, e in summary.items()}))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=(__doc__ or '').split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for name in ('facts', 'run', 'report'):
+    for name in ('facts', 'run', 'report', 'combine'):
         p = sub.add_parser(name)
         p.add_argument('--out', required=True)
+    sub.choices['combine'].add_argument('--series', action='append', required=True, help='NAME=DIR of a measured series (its runs.csv); the first two are compared')
+    sub.choices['combine'].add_argument('--cpu-invalid', action='append', help='NAME of a series whose CPU columns must not be used')
     sub.choices['run'].add_argument('--only')
     sub.choices['run'].add_argument('--reps', type=int, default=3)
     sub.choices['run'].add_argument('--retries', type=int, default=2)
@@ -547,7 +638,7 @@ def main():
     sub.choices['run'].add_argument('--max-wait-h', type=float, default=3.0, help='how long one run may wait for an unlocked, quiet machine')
     args = ap.parse_args()
     try:
-        return {'facts': cmd_facts, 'run': cmd_run, 'report': cmd_report}[args.cmd](args)
+        return {'facts': cmd_facts, 'run': cmd_run, 'report': cmd_report, 'combine': cmd_combine}[args.cmd](args)
     except Blocked as blocked:
         print('BLOCKED:', blocked, file=sys.stderr)
         return 2
