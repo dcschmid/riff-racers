@@ -406,8 +406,11 @@ class Soak(Driver):
             self.skip_to_race(s2)
             shot = self.out / ('c%02d_%s_restart%d.png' % (index, track, retry))
             time.sleep(3.0)
-            facts = self.picture(shot, track)
-            self.snapshot('restart %d racing +3' % retry, track=track, picture=shot.name, picture_facts=facts)
+            # the engine's counters FIRST: a picture that has to be taken again (an old display buffer, up to three more times) takes up to ten seconds of race time, and R7 compares the restart with the
+            # first start at the same race moment (a repeat run of 2026-11-22 took this snapshot at race second 17 instead of 7: 6 effects against 20 at another moment of the same race)
+            taken = self.snapshot('restart %d racing +3' % retry, track=track)
+            taken['picture'] = shot.name
+            taken['picture_facts'] = self.picture(shot, track)
             self.hold_racing(8)
         self.snapshot('before leaving', track=track)
         self.leave(spec.get('leave') or 'track_select')

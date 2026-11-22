@@ -677,6 +677,15 @@ class SourceGuards(unittest.TestCase):
             self.assertIn("'VK_ICD_FILENAMES': RADEON_ICD", text, name)
             self.assertRegex(text, r"RADEON_ICD[^\n]*import|import[^\n]*RADEON_ICD|RADEON_ICD\s*=", name)
 
+    def test_the_restart_snapshot_takes_the_engine_counters_before_the_picture(self):
+        # the picture can be taken again up to three times (an old display buffer: ten seconds of race time), and R7 compares the restart with the first start at the same race moment
+        text = (ROOT / 'tools/vfx_soak_run.py').read_text()
+        block = text[text.index('self.skip_to_race(s2)'):text.index('self.hold_racing(8)')]
+        self.assertIn("self.snapshot('restart %d racing +3'", block)
+        self.assertIn('self.picture(shot, track)', block)
+        self.assertLess(block.index("self.snapshot('restart %d racing +3'"), block.index('self.picture(shot, track)'))
+        self.assertIn("taken['picture_facts']", block)
+
     def test_the_freeze_script_is_read_only_towards_the_race(self):
         text = (ROOT / 'tools/vfx_freeze_hash.lua').read_text()
         self.assertNotRegex(text, r'session\.(race|karts|ai|weather|pit)[\w\.\[\]]*\s*=[^=]')
