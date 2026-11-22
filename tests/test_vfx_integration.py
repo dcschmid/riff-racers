@@ -107,7 +107,7 @@ class RollbackProbe(unittest.TestCase):
     def run_probe(self):
         scratch = Path(self.tmp.name) / 'scratch'
         scratch.mkdir()
-        return ir.probe('base', 'HEAD', scratch, source=self.repo)
+        return ir.probe('base', 'HEAD', scratch, source=self.repo, runtime_paths=('a.lua', 'b.lua'))
 
     def test_the_full_revert_and_the_merge_revert_give_exactly_the_tree_of_the_base(self):
         result = self.run_probe()
@@ -143,6 +143,46 @@ class RollbackProbe(unittest.TestCase):
         self.assertEqual(packages['AP-02']['takes_along'], [])
         self.assertTrue(packages['AP-03']['applies'])
         self.assertEqual(packages['AP-03']['takes_along'], [])
+
+    def test_the_runtime_part_of_a_package_is_tried_on_its_own(self):
+        packages = self.run_probe()['package']
+        ap1, ap2, ap3 = packages['AP-01']['runtime'], packages['AP-02']['runtime'], packages['AP-03']['runtime']
+        self.assertFalse(ap1['applies'])                              # a later package rewrote the line it changed
+        self.assertEqual(ap1['failed']['files'], ['a.lua'])
+        self.assertEqual(ap1['patches'], 1)
+        self.assertTrue(ap2['applies'])                               # b.lua is nobody else's
+        self.assertEqual((ap2['patches'], ap2['failed']), (1, None))
+        self.assertTrue(ap3['applies'])                               # the newest package always reverses cleanly
+
+    def test_a_package_without_any_runtime_file_has_no_runtime_patch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'source'
+            repo.mkdir()
+            init(repo)
+            commit(repo, 'the base', {'game/a.lua': 'one\n'})
+            sh(repo, 'tag', 'base')
+            commit(repo, 'Sprint 3 AP-01 code', {'tests/t.lua': 'only a test\n'})
+            scratch = Path(tmp) / 'scratch'
+            scratch.mkdir()
+            runtime = ir.probe('base', 'HEAD', scratch, source=repo)['package']['AP-01']['runtime']
+        self.assertEqual((runtime['applies'], runtime['patches'], runtime['failed']), (True, 0, None))
+
+    def test_a_binary_file_of_a_package_reverses_too(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'source'
+            repo.mkdir()
+            init(repo)
+            (repo / 'assets').mkdir()
+            (repo / 'assets' / 'm.bin').write_bytes(bytes(range(200)))
+            commit(repo, 'the base', {})
+            sh(repo, 'tag', 'base')
+            (repo / 'assets' / 'm.bin').write_bytes(bytes(reversed(range(200))))
+            sh(repo, 'add', '-A')
+            sh(repo, 'commit', '-q', '-m', 'Sprint 3 AP-01 code')
+            scratch = Path(tmp) / 'scratch'
+            scratch.mkdir()
+            runtime = ir.probe('base', 'HEAD', scratch, source=repo)['package']['AP-01']['runtime']
+        self.assertEqual((runtime['applies'], runtime['patches']), (True, 1))
 
     def test_a_package_together_with_everything_after_it_gives_exactly_the_state_before_it(self):
         suffix = self.run_probe()['suffix']

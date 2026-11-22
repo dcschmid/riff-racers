@@ -13,7 +13,8 @@ rollback   whether the sprint can be taken back, TRIED in a scratch clone (a sep
              full      revert of every commit, newest first, must give exactly the tree of `base`;
              merge     `--no-ff` merge into `base` and `git revert -m 1` of that merge must give exactly the tree of `base`;
              single    each commit reverted alone on the final tree: applies cleanly, or conflicts (with the files);
-             package   the NON-docs commits of each package reverted together (newest first): `alone` says whether that applies cleanly (or which files conflict), then the later commits that touch the
+             package   the NON-docs commits of each package reverted together (newest first): `alone` says whether that applies cleanly (or which files conflict), `runtime` says whether the parts of
+                       them in game/, assets/ and game.project (what the running game is made of) reverse-apply alone, tests and tools left as they are; then the later commits that touch the
                        conflicting files are added (the closure) until it applies, the packages it had to take along are named.
            suffix    a package together with everything built after it (newest first, docs included) must give exactly the tree of the commit just before the package: the stack ladder.
            Whether the game still passes its tests after a partial revert is NOT tested here; only that the revert applies.
@@ -32,6 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 AP_SUBJECT = re.compile(r'^Sprint 3 AP-(\d+)\b')
 FOLLOW_SUBJECT = re.compile(r'^Sprint 3 follow-up(?: \d+)? to AP-(\d+)(?:/AP-(\d+))?')
+
+RUNTIME_PATHS = ('game', 'assets', 'game.project')      # what the running game is made of: the part of a package a player would notice (tests, tools and documents are not)
 
 # the conflict matrix of AP-01 (section 5): (row, owner, area, patterns). The first row that matches a path wins, so the narrower rows come first.
 MATRIX = [
@@ -168,7 +171,24 @@ def try_revert(shas_newest_first, cwd):
     return ok, conflicts, tree
 
 
-def probe(base, head, scratch, source=None):
+def try_reverse_apply(shas_newest_first, cwd, paths):
+    """Reverse-apply the parts of the commits that touch `paths`, newest first, as plain patches (no 3-way merge: a patch that no longer fits IS the conflict). The working tree is reset afterwards.
+    -> (ok, failed {commit, files} or None, number of non-empty patches)"""
+    failed, patches = None, 0
+    for sha in shas_newest_first:
+        diff = git('diff', '--binary', sha + '^', sha, '--', *paths, cwd=cwd).stdout
+        if not diff.strip():
+            continue
+        patches += 1
+        result = subprocess.run(['git', 'apply', '-R', '--index', '--whitespace=nowarn', '-'], cwd=cwd or ROOT, input=diff, capture_output=True, text=True)
+        if result.returncode != 0:
+            failed = dict(commit=sha[:7], files=sorted(set(re.findall(r'^diff --git a/(\S+) b/', diff, re.M))))
+            break
+    reset_clean(cwd)
+    return failed is None, failed, patches
+
+
+def probe(base, head, scratch, source=None, runtime_paths=RUNTIME_PATHS):
     """The whole rollback probe against a repository (default: this one), in a scratch clone. -> dict"""
     source = source or ROOT
     env = dict(os.environ, GIT_AUTHOR_NAME='rollback-probe', GIT_AUTHOR_EMAIL='probe@invalid', GIT_COMMITTER_NAME='rollback-probe', GIT_COMMITTER_EMAIL='probe@invalid')
@@ -234,7 +254,8 @@ def probe(base, head, scratch, source=None):
                 break
             chosen |= extra
         along = sorted({c['package'] for c in commits if c['sha'] in chosen - own and c['package']})
-        packages[package] = dict(alone=alone, applies=ok, own_commits=len(own), takes_along=along, takes_along_commits=len(chosen - own), conflicts=[] if ok else conflicts, commits=[c['short'] for c in ordered])
+        rt_ok, rt_failed, rt_patches = try_reverse_apply([c['sha'] for c in sorted(group, key=lambda c: -position[c['sha']])], clone, runtime_paths)
+        packages[package] = dict(runtime=dict(applies=rt_ok, patches=rt_patches, failed=rt_failed), alone=alone, applies=ok, own_commits=len(own), takes_along=along, takes_along_commits=len(chosen - own), conflicts=[] if ok else conflicts, commits=[c['short'] for c in ordered])
     result['package'] = packages
 
     # 5 suffix: a package TOGETHER WITH everything built after it (every commit from the head down to the package's first commit, docs included), newest first. The stack discipline makes this
