@@ -210,12 +210,28 @@ class Soak(Driver):
         return shot
 
     # -- the shell
+    def to_track_view(self, s):
+        """The track view of the track stage. The shell takes no key before its first view is up: a Return pressed at once was taken as `back` and the shell went to the main menu (found on 2026-11-22 by a
+        repeat run on the baseline, 43 s in; the Riff Rewind capture had met the same race). So: wait for the first view, let it settle, press, and press again when the view does not come."""
+        views = re.findall(r'SHELL_VIEW TRACK_SELECT (\w+)', self.text())
+        if views and views[-1] == 'track':
+            return
+        if not views:
+            self.wait(r'SHELL_VIEW TRACK_SELECT', 0, 90, 'the first view of the track stage')
+        time.sleep(2.0)
+        for _ in range(3):
+            self.tap('Return')
+            try:
+                self.wait(r'SHELL_VIEW TRACK_SELECT track', s, 8)
+                return
+            except TimeoutError:
+                if 'SHELL_STATE MAIN_MENU' in self.text(s):
+                    raise RuntimeError('the shell left the track stage for the main menu')
+        raise TimeoutError('the track view did not come up after three presses')
+
     def route(self, track, difficulty=None):
         s = self.mark()
-        views = re.findall(r'SHELL_VIEW TRACK_SELECT (\w+)', self.text())
-        if not views or views[-1] != 'track':
-            self.tap('Return')
-            self.wait(r'SHELL_VIEW TRACK_SELECT track', s, 20)
+        self.to_track_view(s)
         self.select_track(track)
         self.tap('Return')
         self.wait(r'SHELL_STATE DIFFICULTY', s, 20)

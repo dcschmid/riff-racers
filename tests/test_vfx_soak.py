@@ -473,6 +473,95 @@ class SoakPauseSamples(unittest.TestCase):
             self.assertIn('NOT MEASURED', out.getvalue())
 
 
+class SoakFirstView(unittest.TestCase):
+    """The soak driver gets to the track view of the track stage without losing its first key (a Return pressed before the first view was taken as `back`: the baseline repeat run of 2026-11-22 ended 43 s in)."""
+
+    class Fake:
+        def __init__(self, log, results):
+            self.log, self.results, self.taps, self.waits = log, list(results), [], []
+
+        def text(self, since=0):
+            return self.log
+
+        def tap(self, name, settle=.35):
+            self.taps.append(name)
+
+        def wait(self, pattern, since=0, limit=60, what=None):
+            self.waits.append(pattern)
+            if pattern.endswith('track') and self.results:
+                outcome = self.results.pop(0)
+                if outcome == 'timeout':
+                    raise TimeoutError('timeout waiting for ' + pattern)
+
+    def go(self, log, results=()):
+        import unittest.mock
+        fake = self.Fake(log, results)
+        with unittest.mock.patch.object(run.time, 'sleep') as slept:
+            try:
+                run.Soak.to_track_view(fake, 0)
+                error = None
+            except Exception as exc:  # noqa: BLE001
+                error = exc
+        return fake, slept, error
+
+    def test_a_track_view_that_is_already_up_needs_no_key(self):
+        fake, slept, error = self.go('SHELL_VIEW TRACK_SELECT world\nSHELL_VIEW TRACK_SELECT track\n')
+        self.assertIsNone(error)
+        self.assertEqual((fake.taps, fake.waits), ([], []))
+
+    def test_without_any_view_it_waits_for_the_first_view_and_lets_it_settle_before_the_first_key(self):
+        fake, slept, error = self.go('SHELL_STATE TRACK_SELECT\n')
+        self.assertIsNone(error)
+        self.assertEqual(fake.waits[0], r'SHELL_VIEW TRACK_SELECT')
+        self.assertEqual(fake.taps, ['Return'])
+        slept.assert_any_call(2.0)
+
+    def test_a_lost_first_key_is_pressed_again(self):
+        fake, slept, error = self.go('SHELL_VIEW TRACK_SELECT world\n', ['timeout', 'ok'])
+        self.assertIsNone(error)
+        self.assertEqual(fake.taps, ['Return', 'Return'])
+
+    def test_a_shell_that_went_to_the_main_menu_is_named_and_not_pressed_into_again(self):
+        fake, slept, error = self.go('SHELL_VIEW TRACK_SELECT world\nSHELL_STATE MAIN_MENU\n', ['timeout', 'ok'])
+        self.assertIsInstance(error, RuntimeError)
+        self.assertIn('main menu', str(error))
+        self.assertEqual(fake.taps, ['Return'])
+
+    def test_the_route_to_a_race_goes_through_the_track_view_first(self):
+        import unittest.mock
+        calls = []
+
+        class Route:
+            def mark(self):
+                return 7
+
+            def text(self, since=0):
+                return ''
+
+            def to_track_view(self, s):
+                calls.append(('to_track_view', s))
+
+            def select_track(self, track):
+                calls.append(('select_track', track))
+
+            def tap(self, name, settle=.35):
+                calls.append(('tap', name))
+
+            def wait(self, pattern, since=0, limit=60, what=None):
+                calls.append(('wait', pattern))
+
+        with unittest.mock.patch.object(run.time, 'sleep'):
+            self.assertEqual(run.Soak.route(Route(), 'iron_chorus'), 7)
+        self.assertEqual(calls[0], ('to_track_view', 7))
+        self.assertEqual(calls[1], ('select_track', 'iron_chorus'))
+        self.assertEqual(calls[-1], ('wait', r'RACE_INTRO phase=fly'))
+
+    def test_three_presses_without_a_view_end_in_a_timeout(self):
+        fake, slept, error = self.go('SHELL_VIEW TRACK_SELECT world\n', ['timeout', 'timeout', 'timeout', 'ok'])
+        self.assertIsInstance(error, TimeoutError)
+        self.assertEqual(fake.taps, ['Return'] * 3)
+
+
 class SoakProblems(unittest.TestCase):
     def test_kinds(self):
         for line, kind in (('WARNING:GRAPHICS: shader compile', 'shader'), ('ERROR:GAMESYS: Factory max_count reached', 'factory'), ('WARNING:PARTICLE: Out of particles', 'particle'),
