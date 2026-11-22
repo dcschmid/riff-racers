@@ -19,11 +19,15 @@ Rules (FAIL = a defect of the run, WARN = look at it, INFO = a number):
       The step from the first to the second visit is reported as INFO.
   R7  a restart gives the same start: the particle effects and game object instances 3 s after RETRY equal the first start of the track (+-25 % / +-6 absolute for the effects, which start by chance, +-2 % for the objects)
   R8  a pause adds nothing: the particle effects while paused are not more than 1.5 x those of the moment before (an emitter that is still being created during a pause would grow)
+  R8b (added 2026-11-22, AFTER the first read of the driver sessions, which is why R8 above stays as it was fixed) inside ONE pause the particle effects of two census samples (the race clock stands still, so the
+      same moment) never grow: R8 compares a sample from before the pause with one from inside it, and the race goes on for a moment in between (found by the driver session of Rhythm Kaur on Frostfire Run: 5 effects
+      before, 14 in the pause, and 14 again five seconds later). Read from the engine log of the run (FX_CENSUS line, then the rmtp_ParticleFx of its profiler dump); without a log: INFO, not measured.
   R10 over five or more visits of ONE track (plan `same`) the least-squares trend of the process PSS at the race start and of the Lua heap from the second visit on, over those visits, as a share of their mean: up to +5 % PASS, up to +10 % WARN, more FAIL (Lua heap: twice those limits)
   R9  inside one long race (four or more snapshots of it) the game object instances and models stay within +-2 %, and at no snapshot of the run are more particle effects alive than the project's 64 emitters
 """
 import argparse
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -33,6 +37,8 @@ LUA_FACTOR = 2.0
 OBJECT_BAND = 0.02
 EFFECT_BAND, EFFECT_ABS = 0.25, 6
 PAUSE_FACTOR = 1.5
+CENSUS_LINE = re.compile(r'FX_CENSUS (\d+) wall=\S+ phase=(\S+) elapsed=(\S+) paused=(\S+)')
+EFFECT_LINE = re.compile(r"rmtp_ParticleFx': (\d+)")
 EMITTER_BUDGET = 64          # game.project particle_fx.max_count (read only: the project file is not touched by this package)
 HARD_KINDS = ('shader', 'factory', 'particle', 'script', 'graphics')
 SCENE_KEYS = ('goc', 'modelc', 'factoryc', 'particlefxc', 'collisionobjectc')
@@ -235,6 +241,41 @@ def analyse(run):
     return dict(findings=findings, tables=tables)
 
 
+def pause_series(text):
+    """-> [[effects at each census of ONE pause]] from the engine log: the FX_CENSUS lines with paused=true and the SAME race second (a pause stands still), each with the rmtp_ParticleFx of the profiler dump that follows it."""
+    census = []
+    for line in text.splitlines():
+        m = CENSUS_LINE.search(line)
+        if m:
+            census.append(dict(paused=m.group(4) == 'true', elapsed=m.group(3), fx=None))
+            continue
+        m = EFFECT_LINE.search(line)
+        if m and census and census[-1]['fx'] is None:
+            census[-1]['fx'] = int(m.group(1))
+    pauses, current = [], None
+    for c in census:
+        if c['paused'] and c['fx'] is not None:
+            if current is not None and current['elapsed'] == c['elapsed']:
+                current['fx'].append(c['fx'])
+            else:
+                current = dict(elapsed=c['elapsed'], fx=[c['fx']])
+                pauses.append(current)
+        else:
+            current = None
+    return [p['fx'] for p in pauses]
+
+
+def pause_findings(text):
+    """R8b: inside one pause the effects of two census samples never grow."""
+    pauses = [p for p in pause_series(text) if len(p) >= 2]
+    if not pauses:
+        return [dict(rule='R8b', severity='INFO', text='no pause with two census samples in the engine log: NOT MEASURED')]
+    grown = [p for p in pauses if any(b > a for a, b in zip(p, p[1:]))]
+    if grown:
+        return [dict(rule='R8b', severity='FAIL', text='%d of %d pauses: the effects grow inside the pause %s' % (len(grown), len(pauses), grown[:3]))]
+    return [dict(rule='R8b', severity='PASS', text='%d pauses with two census samples: the effect count never grows inside a pause (samples %s)' % (len(pauses), pauses[:4]))]
+
+
 def verdict(findings):
     if any(f['severity'] == 'FAIL' for f in findings):
         return 'FAIL'
@@ -248,6 +289,8 @@ def report(args):
     for directory in args.runs:
         run = json.loads((Path(directory) / 'soak-run.json').read_text())
         result = analyse(run)
+        log = Path(directory) / 'engine.log'
+        result['findings'] += pause_findings(log.read_text(errors='replace')) if log.exists() else [dict(rule='R8b', severity='INFO', text='no engine log in the run directory: NOT MEASURED')]
         result.update(dir=str(directory), plan=run.get('plan'), driver=run.get('driver'), verdict=verdict(result['findings']))
         sections.append(result)
         print('== %s plan=%s driver=%s -> %s' % (directory, run.get('plan'), run.get('driver'), result['verdict']))

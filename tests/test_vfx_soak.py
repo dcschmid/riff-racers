@@ -1,7 +1,7 @@
 """Sprint 3 / AP-23: the long-run and freeze tooling, tested with runs whose answer is known.
   * tools/vfx_freeze.py: two hash logs agree only when every second of every key (except the two keys the sprint owns: `cheer`, `bus`) agrees, the static digest agrees and the race ended the same way; a protected path
     is recognised, the two named exceptions are the only ones allowed; the engine A/B compares kart rows and bus events by race second and ignores the wall clock;
-  * tools/vfx_soak_report.py: every rule (R1..R8) fails on a run built to break exactly that rule and passes on the good run;
+  * tools/vfx_soak_report.py: every rule (R1..R8, R8b) fails on a run built to break exactly that rule and passes on the good run;
   * tools/vfx_soak_run.py: problems of the engine log are classified (shader / factory / particle / script / graphics / other), harmless socket and gamepad lines are not problems;
   * source guards: the tools write below the directory they are given, never game.project; the soak line the engine prints (FX_BUS) is ADDED to the census, the census line itself is unchanged."""
 import json
@@ -405,6 +405,72 @@ class SoakRules(unittest.TestCase):
     def test_the_slope_of_a_line_is_exact(self):
         self.assertAlmostEqual(sr.slope([1, 2, 3, 4], [10, 12, 14, 16]), 2.0)
         self.assertIsNone(sr.slope([1, 2], [1, 2]))
+
+
+def census_text(rows):
+    """an engine log as the census writes it: rows of (elapsed, paused, effects) -> the FX_CENSUS line and, after it, the profiler line with the engine's effect count."""
+    lines = []
+    for i, (elapsed, paused, fx) in enumerate(rows, 1):
+        lines += ['DEBUG:SCRIPT: FX_CENSUS %d wall=1795325893.30 phase=racing elapsed=%.2f paused=%s' % (i, elapsed, 'true' if paused else 'false'), 'INFO:PROFILER:         \'rmtp_Camera\': 1',
+                  'INFO:PROFILER:         \'rmtp_ParticleFx\': %d' % fx]
+    return '\n'.join(lines)
+
+
+class SoakPauseSamples(unittest.TestCase):
+    """R8b: inside one pause (same race second) the effects of two census samples never grow. R8 compares a sample from BEFORE the pause with one from inside it and found a false failure in the driver session of
+    Rhythm Kaur (5 before, 14 in the pause, 14 five seconds later: the kart had driven on for 0.73 s into a section of fire jets); R8b looks only inside the pause."""
+
+    def test_the_session_that_failed_r8_passes_r8b(self):
+        text = census_text([(32.17, False, 2), (37.17, False, 5), (37.90, True, 14), (37.90, True, 14), (42.32, False, 14)])
+        found = sr.pause_findings(text)
+        self.assertEqual([(f['rule'], f['severity']) for f in found], [('R8b', 'PASS')])
+        self.assertEqual(sr.pause_series(text), [[14, 14]])
+
+    def test_effects_that_grow_inside_one_pause_fail(self):
+        found = sr.pause_findings(census_text([(37.17, False, 5), (37.90, True, 14), (37.90, True, 20), (42.32, False, 14)]))
+        self.assertEqual([(f['rule'], f['severity']) for f in found], [('R8b', 'FAIL')])
+
+    def test_effects_that_shrink_inside_a_pause_are_not_a_growth(self):
+        self.assertEqual(sr.pause_findings(census_text([(37.90, True, 14), (37.90, True, 9)]))[0]['severity'], 'PASS')
+
+    def test_two_pauses_are_two_series_and_one_sample_alone_proves_nothing(self):
+        text = census_text([(32.0, True, 2), (32.0, True, 2), (40.0, False, 6), (47.9, True, 12), (60.0, True, 30)])
+        self.assertEqual(sr.pause_series(text), [[2, 2], [12], [30]])
+        self.assertEqual(sr.pause_findings(census_text([(32.0, True, 2)]))[0]['severity'], 'INFO')
+        self.assertEqual(sr.pause_findings('')[0]['severity'], 'INFO')
+
+    def test_a_census_takes_the_first_effect_count_after_its_own_line_and_a_later_dump_does_not_overwrite_it(self):
+        text = census_text([(37.9, True, 14), (37.9, True, 14)]).replace("'rmtp_ParticleFx': 14\nDEBUG", "'rmtp_ParticleFx': 14\nINFO:PROFILER:         'rmtp_ParticleFx': 99\nDEBUG", 1)
+        self.assertIn('99', text)
+        self.assertEqual(sr.pause_series(text), [[14, 14]])
+
+    def test_a_sample_after_the_pause_or_in_another_pause_does_not_count_as_inside(self):
+        # same effect count 5 -> 20 between two DIFFERENT pauses (race seconds 32 and 47: the race went on) is not a growth inside a pause
+        text = census_text([(32.0, True, 5), (40.0, False, 8), (47.0, True, 20)])
+        self.assertEqual(sr.pause_findings(text)[0]['severity'], 'INFO')
+
+    def test_the_report_reads_the_engine_log_of_the_run_directory_and_fails_the_run_on_a_growth(self):
+        import argparse
+        import contextlib
+        import io
+        for rows, code in (([(37.9, True, 14), (37.9, True, 14)], 0), ([(37.9, True, 14), (37.9, True, 21)], 1)):
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / 'soak-run.json').write_text(json.dumps(good_run()))
+                (Path(tmp) / 'engine.log').write_text(census_text(rows))
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    status = sr.report(argparse.Namespace(runs=[tmp], md=None, json=None))
+                self.assertEqual(status, code, out.getvalue())
+                self.assertIn('R8b', out.getvalue())
+
+    def test_a_run_without_an_engine_log_says_not_measured_and_does_not_fail(self):
+        import argparse
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'soak-run.json').write_text(json.dumps(good_run()))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(sr.report(argparse.Namespace(runs=[tmp], md=None, json=None)), 0)
+            self.assertIn('NOT MEASURED', out.getvalue())
 
 
 class SoakProblems(unittest.TestCase):
