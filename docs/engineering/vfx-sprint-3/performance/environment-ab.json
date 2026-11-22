@@ -9,7 +9,7 @@
     "game_project_equals_commit": true,
     "game_project_sha256": "ce8129984f02d4da6fa7926b4be492596cfdf477d59c45fa14be8f373bcf56ce",
     "projectc_sha256": "0f00a041cc8efd1504e9862589be6a707728c9a072dbbeb02e687c155eee0879",
-    "root": "/home/danielschmid/dev/github/riff-racers",
+    "root": "<repo>",
     "subject": "Sprint 3 AP-21: documentation: 07-accessibility.md part 2 (the visibility matrix of the five tracks at 1280x720 and 1280x800, standard against reduced, dry, wet and snow, dense field, shortcut routes, pit lane; the flash scans; the findings S-01..S-09 with their owners; limits), 34 evidence sheets and the raw data in accessibility/ap21/, notes in the regression list",
     "tracked_changes": [
       "M game/main/render_benchmark.lua",
@@ -30,7 +30,7 @@
     "game_project_equals_commit": true,
     "game_project_sha256": "ce8129984f02d4da6fa7926b4be492596cfdf477d59c45fa14be8f373bcf56ce",
     "projectc_sha256": "7be5af1305d9f086748df3628407920b0f4724cb5b1ead6b6dc6c29a3aaf7ccc",
-    "root": "/home/danielschmid/dev/github/riff-racers/build/ap22/before",
+    "root": "<repo>/build/ap22/before",
     "subject": "UI sprint 2: audit, design system, controller, layout, menus, HUD, results, accessibility, final QA"
   },
   "before_overlay": {
