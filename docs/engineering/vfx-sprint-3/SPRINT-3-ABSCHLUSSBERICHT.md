@@ -1,153 +1,153 @@
-# Sprint 3 (Partikel-FX und lebende Strecken): Abschlussbericht (AP-24)
+# Sprint 3 (Particle FX and living tracks): final report (AP-24)
 
-Stand: 2026-11-22, Stand des Repositorys `b9e0073`, Basis `f4e953f`. Der Bericht fasst die Pakete AP-01 bis AP-24 zusammen. Jede Zahl stammt aus einem Paketdokument (genannt) oder aus den Belegen in [`integration/`](integration/); nichts hier ist neu geschätzt. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
+State: 2026-11-22, evidence taken at repository state `b9e0073` (125 commits since `f4e953f`; the commits after it only add documents or replace a path string); base `f4e953f`. The report summarises the packages AP-01 to AP-24. Every number comes from a package document (named) or from the evidence in [`integration/`](integration/); nothing here is newly estimated. Missing things are called `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` or `BLOCKED`. The package documents are written in German; the three closing documents (this one, `11-open-issues.md`, `12-rollback.md`) are in English.
 
-## 1. Urteil
+## 1. Verdict
 
-**Sprint 3 ist nicht `DONE`. Status: `PARTIAL`.** Die verbindlichen Gates, die sich prüfen ließen, sind erfüllt; zwei Hindernisse bleiben:
+**Sprint 3 is not `DONE`. Status: `PARTIAL`.** The binding gates that could be checked are met; two obstacles remain:
 
-1. **Die 18 Quell-Abnahmekriterien wurden nicht geprüft** (`BLOCKED`, B-01 in `11-open-issues.md`): ihr Wortlaut war in keinem Paketauftrag enthalten und liegt nicht im Repository. Ohne sie kann der Sprint nach der eigenen Vorgabe nicht als `DONE` gelten.
-2. **8 von 24 Paketen sind `PARTIAL`** (AP-03, AP-05, AP-09, AP-10, AP-17, AP-22, AP-23, AP-24), mit benannten Gründen (Abschnitt 3); dazu kommen die Einträge `NOT TESTED` (OpenGL mit Effekten im Bild, Koop, Spieler-Boxenstopp, Release-Engine, weitere Hardware) in `11-open-issues.md` §3.
+1. **The 18 source acceptance criteria were not checked** (`BLOCKED`, B-01 in `11-open-issues.md`): their wording was in no package brief and is not in the repository. Without them the sprint cannot count as `DONE` by its own rule.
+2. **8 of 24 packages are `PARTIAL`** (AP-03, AP-05, AP-09, AP-10, AP-17, AP-22, AP-23, AP-24), with named reasons (section 3); in addition there are the `NOT TESTED` entries (OpenGL with the effects in the picture, co-op, player pit stop, release engine, other hardware) in `11-open-issues.md` §3.
 
-**Verbindliche Regeln der Paketaufträge, am Endstand geprüft:**
+**Binding rules of the package briefs, checked at the final state:**
 
-| Regel | Ergebnis | Beleg |
+| Rule | Result | Evidence |
 |---|---|---|
-| `game.project` schreibgeschützt | **erfüllt**: unverändert, keine Anfrage | `git diff f4e953f b9e0073 -- game.project` leer; `integration/ownership.json` |
-| Gameplay-Freeze (Physik, Drift, Sprünge, Kollisionen, KI, Boxen, Verschleiß/Wetter, Resultate, Rewind, Audio/Musik) | **erfüllt**, auf drei Wegen belegt; drei benannte Ausnahmen in geschützten Verzeichnissen (additiv bzw. rein lesend); Audio: kein Sound-Aufruf hinzugefügt, **aber** RMS 0,12 dB tiefer (F-13, offen) | `10-regression-tests.md` A.4 (Statik: 0 ungeklärte Dateien; Hash des Rennzustands 32/32 und am Endstand 10/10; Engine alt/neu 5/5), A.5.4 |
-| Sprint 1 geschützt (Blender, Assets, Modelle) | **erfüllt mit einer freigegebenen Ausnahme**: drei Dateien des weicheren Dampfstrahl-Modells (Freigabe des Auftraggebers) | `11-open-issues.md` §2.3, §2.4 |
-| Sprint 2 geschützt (UI, HUD, Menüs, Controller) | **erfüllt**: keine Datei unter `game/ui`, `game/app`, `native`, `game/core/preferences` | `integration/ownership.json` (Zeilen 10, 11: 0 Dateien) |
-| Nur belegte Engine-APIs und echte Ereignisse | **erfüllt**; fehlende Ereignisse sind `BLOCKED`/`NOT IMPLEMENTED` (Überholen, Drift-Ende) | `06-vfx-architecture.md` §2, §9 |
-| Zwölf Fahrer, fünf Strecken der Metal-Welt | **erfüllt**: jedes Rennen mit zwölf Fahrern; alle zwölf Fahrer einmal als Mensch in der Engine gefahren (AP-23); keine Strecke umgedeutet | `10-regression-tests.md` RT-18; `git diff` leer für `game/worlds`-Modelle und Kollektionen |
-| Auflösungen 1280×800 und 1280×720 | **teilweise**: AP-21 (Sichtbarkeit) und AP-22 (Messung) in beiden; einzelne Pakete nur 1280×720 | `11-open-issues.md` T-04 |
-| Leistungsreferenz Radeon 890M, GPU-Nutzung verifiziert | **erfüllt**: in allen 239 angenommenen Läufen wählte die Engine „AMD Radeon 890M Graphics (RADV STRIX1)“ über Vulkan; die RTX 5070 war nicht beteiligt | `09-performance.md` §4 |
-| Wichtige Spielsignale nicht verdeckt | **erfüllt, mit Entscheidungen**: AP-21 prüfte alle fünf Strecken (S-01 bis S-09), kein Effekt als Fehler bestätigt | `07-accessibility.md` §14 bis §25 |
-| Steam-Deck-Preset nicht vorweggenommen | **erfüllt** | `09-performance.md` §12 |
-| Keine erfundenen Assets, Messungen, Events, Limitwerte | **erfüllt**; Lücken sind benannt | alle Dokumente |
-| `./tools/validate`, `./tools/defold build`, `./tools/defold smoke` | **PASS** (Zahlen in Abschnitt 6) | `10-regression-tests.md` RT-23 und dieser Bericht |
+| `game.project` read-only | **met**: unchanged, no request | `git diff f4e953f b9e0073 -- game.project` empty; `integration/ownership.json` |
+| Gameplay freeze (physics, drift, jumps, collisions, AI, pit, wear/weather, results, rewind, audio/music) | **met**, proven three ways; three named exceptions in protected directories (additive or read-only); audio: no sound call added, **but** RMS 0.12 dB lower (F-13, open) | `10-regression-tests.md` A.4 (static: 0 unexplained files; hash of the race state 32/32 and 10/10 at the final state; engine old/new 5/5), A.5.4 |
+| Sprint 1 protected (Blender, assets, models) | **met with one approved exception**: three files of the softer steam jet model (approval of the owner) | `11-open-issues.md` §2.3, §2.4 |
+| Sprint 2 protected (UI, HUD, menus, controller) | **met**: no file under `game/ui`, `game/app`, `native`, `game/core/preferences` | `integration/ownership.json` (rows 10, 11: 0 files) |
+| Only proven engine APIs and real events | **met**; missing events are `BLOCKED`/`NOT IMPLEMENTED` (overtake, end of drift) | `06-vfx-architecture.md` §2, §9 |
+| Twelve drivers, five tracks of Metal World 1 | **met**: every race with twelve drivers; all twelve drivers driven once as the human in the engine (AP-23); no track reinterpreted | `10-regression-tests.md` RT-18; `git diff` empty for the `game/worlds` models and collections |
+| Resolutions 1280×800 and 1280×720 | **partly**: AP-21 (visibility) and AP-22 (measurement) in both; some packages only 1280×720 | `11-open-issues.md` T-04 |
+| Performance reference Radeon 890M, GPU use verified | **met**: in all 239 accepted runs the engine chose "AMD Radeon 890M Graphics (RADV STRIX1)" over Vulkan; the RTX 5070 was not involved | `09-performance.md` §4 |
+| Important game signals not covered | **met, with decisions**: AP-21 checked all five tracks (S-01 to S-09), no effect confirmed as a defect | `07-accessibility.md` §14 to §25 |
+| Steam Deck preset not anticipated | **met** | `09-performance.md` §12 |
+| No invented assets, measurements, events, limit values | **met**; gaps are named | all documents |
+| `./tools/validate`, `./tools/defold build`, `./tools/defold smoke` | **PASS** (numbers in section 6) | `10-regression-tests.md` RT-23 and this report |
 
-## 2. Ergebnisübersicht nach Themen
+## 2. Results by topic
 
-| Thema | Pakete | Status | Ergebnis | Dokument |
+| Topic | Packages | Status | Result | Document |
 |---|---|---|---|---|
-| Materialoptimierung | AP-04, AP-05 | PASS / PARTIAL | kompaktes Vertex-Format in `fx.material` und `fx_smoke.material` (−30 % Partikel-Vertex-Puffer, gemessen), zwei Lebenszyklus-Fehler behoben; `tint`-Korrektur **nicht** angewendet | 02-defold-particle-optimizations.md |
-| Drift | AP-07 | PASS | Driftqualm folgt dem Querrutschen und der Boost-Stufe; größte Dichteänderung je Bild −83 % (Start) und −77 % (Ende), Spurlänge 0,1 s nach dem Start 29 m → 0,5 m; nie dichter als vorher | 03-driving-effects.md |
-| Bodenkontakt | AP-08 | PASS | Staub und Gischt nach Material unter dem Kart (Asphalt, Boxengasse, Abkürzung, Metall, Kerb, Schulterdeck, Boden); nur lesend (`game/core/track/material.lua`, benannte Ausnahme E-3) | 03-driving-effects.md |
-| Funken | AP-09 | PARTIAL | Kontaktfunken an Wand und Kart, Metallfunken; Wandort aus der Geometrie abgeleitet, weil Bullet nur einen Punkt in der Wanddicke meldet | 03-driving-effects.md |
-| Sprung und Landung | AP-10 | PARTIAL | ruhige Absprung- und Landepuffs; Flugbahn unverändert; `jump_landing` bewusst ohne eigene Wirkung | 03-driving-effects.md |
-| Crowd | AP-11, AP-17 | PASS / PARTIAL | Zwölf-Fahrer-Prioritäten (Emitter 26 von 26, Pool 18 von 18) und Gruppenreaktionen der Zuschauer; Wirkung nur in Kartnähe | 06-vfx-architecture.md, 05-crowd-and-event-reactions.md |
-| Bühne | AP-18 | PASS | Bühnenlicht und Banner folgen Start, letzter Runde, Ziel und Überholen; Wirkung klein (etwa +1 bis +3 % Helligkeit, Fahnen bis 11°) | 05-crowd-and-event-reactions.md |
-| Fünf Strecken | AP-12 bis AP-16 | PASS | je Strecke zwei bis drei Effekte an echten Quellen; Details in der Streckentabelle | 04-metal-world-effects.md |
-| Accessibility | AP-20, AP-21 | PASS | ein Adapter über die drei Sprint-2-Einstellungen (nur Dekoration, Signale nie gedämpft); Blitzspitze in der Engine 1,0 → 0,4 (gedämpft, nicht entfernt); alle fünf Strecken in 1280×720 und 1280×800 geprüft | 07-accessibility.md |
-| LOD | AP-19 | PASS | weiche LOD-Kante, nächste Menschen-Karts als Betrachter; Engine-Vergleich: mit der harten Kante hat jede Strecke in 49 bis 98 von 125 Rennsekunden einen Sprung, mit der weichen in keiner; keine Dekorationsgruppe belastet das Bild eindeutig | 08-lod-and-budgets.md |
-| 890M-Performance | AP-03, AP-22 | PARTIAL | 239 angenommene Läufe auf der Radeon 890M; **eine bestätigte Regression** (Iron Chorus, Median +7,4 %), Ursache verteilt | 09-performance.md, 09-performance-baseline.md |
-| Stabilität | AP-23 | PARTIAL | 35 Langzeitläufe, 326 Rennstarts, 0 Meldungen der Arten Shader, Factory, Partikel, Skript, Grafik; Gameplay-Freeze auf drei Wegen belegt; ein Fehler (F-01) gefunden und behoben | 10-regression-tests.md |
+| Material optimisation | AP-04, AP-05 | PASS / PARTIAL | compact vertex format in `fx.material` and `fx_smoke.material` (−30% particle vertex buffer, measured), two lifecycle bugs fixed; the `tint` correction is **not** applied | 02-defold-particle-optimizations.md |
+| Drift | AP-07 | PASS | drift smoke follows the lateral slide and the boost stage; largest per-frame density change −83% (start) and −77% (end), trail length 0.1 s after the start 29 m → 0.5 m; never denser than before | 03-driving-effects.md |
+| Ground contact | AP-08 | PASS | dust and spray by the material under the kart (asphalt, pit, shortcut, metal, kerb, shoulder deck, ground); read-only (`game/core/track/material.lua`, named exception E-3) | 03-driving-effects.md |
+| Sparks | AP-09 | PARTIAL | contact sparks at wall and kart, metal sparks; wall position derived from the geometry because Bullet only reports a point inside the wall thickness | 03-driving-effects.md |
+| Jump and landing | AP-10 | PARTIAL | calm take-off and touch-down puffs; flight path unchanged; `jump_landing` deliberately without an effect of its own | 03-driving-effects.md |
+| Crowd | AP-11, AP-17 | PASS / PARTIAL | twelve-driver priorities (emitters 26 of 26, pool 18 of 18) and group reactions of the spectators; effect only near the kart | 06-vfx-architecture.md, 05-crowd-and-event-reactions.md |
+| Stage | AP-18 | PASS | stage light and banners follow start, last lap, finish and overtakes; effect small (about +1 to +3% brightness, flags up to 11°) | 05-crowd-and-event-reactions.md |
+| Five tracks | AP-12 to AP-16 | PASS | two to three effects per track at real sources; details in the track table | 04-metal-world-effects.md |
+| Accessibility | AP-20, AP-21 | PASS | one adapter over the three Sprint 2 settings (decoration only, signals are never dimmed); lightning peak in the engine 1.0 → 0.4 (dimmed, not removed); all five tracks checked in 1280×720 and 1280×800 | 07-accessibility.md |
+| LOD | AP-19 | PASS | soft LOD edge, nearest human karts as viewers; engine comparison: with the hard edge every track has a pop in 49 to 98 of 125 race seconds, with the soft edge in none; no decoration group clearly burdens the picture | 08-lod-and-budgets.md |
+| 890M performance | AP-03, AP-22 | PARTIAL | 239 accepted runs on the Radeon 890M; **one confirmed regression** (Iron Chorus, median +7.4%), cause spread out | 09-performance.md, 09-performance-baseline.md |
+| Stability | AP-23 | PARTIAL | 35 long runs, 326 race starts, 0 messages of the kinds shader, factory, particle, script, graphics; gameplay freeze proven three ways; one bug (F-01) found and fixed | 10-regression-tests.md |
 
-## 3. Paketstatus
+## 3. Package status
 
-16 `PASS`, 8 `PARTIAL`, 0 `BLOCKED`, 0 `FAIL` (Status je Paket wie in der Abschlussantwort und im Dokument des Pakets; AP-24 ist `PARTIAL` wegen der nicht lieferbaren Abnahmekriterien).
+16 `PASS`, 8 `PARTIAL`, 0 `BLOCKED`, 0 `FAIL` (status per package as in the final answer and in the document of the package; AP-24 is `PARTIAL` because of the acceptance criteria that could not be supplied).
 
-| Paket | Titel | Status | Commits | Bemerkung | Dokument |
+| Package | Title | Status | Commits | Remark | Document |
 |---|---|---|---|---|---|
-| AP-01 | Repository-Check und Schutzgrenzen | **PASS** | 1 (0 Code, 1 Doku) | keine Laufzeitdatei, kein `game.project`; Konfliktmatrix und Freigabeliste | `01-repository-guardrails.md` |
-| AP-02 | VFX- und Render-Inventar | **PASS** | 1 (0 Code, 1 Doku) | reines Inventar; Laufzeitwerte `NOT MEASURED` (kein Engine-Lauf) | `01-vfx-audit.md` |
-| AP-03 | Bildreferenzen und Baseline | **PARTIAL** | 3 (2 Code, 1 Doku) | zwei Szenengruppen fehlen; die Vorlage VFX-01..11 liegt nicht im Repository (`BLOCKED`) | `09-performance-baseline.md` |
-| AP-04 | Partikelmaterialien (Defold 1.14.1) | **PASS** | 3 (2 Code, 1 Doku) | kompaktes Vertex-Format ergänzt (−30 % Partikel-Vertex-Puffer); `tint`-Korrektur vorbereitet, **nicht** angewendet | `02-defold-particle-optimizations.md` |
-| AP-05 | Partikel-Lifecycle und Cleanup | **PARTIAL** | 5 (4 Code, 1 Doku) | zwei Lebenszyklus-Fehler behoben; ein Teil der Rewind-Wiedergabe nur in Mock und Simulation | `02-defold-particle-optimizations.md (Teil B)` |
-| AP-06 | Event-Anbindung und Effektprofile | **PASS** | 5 (4 Code, 1 Doku) | Überholen als Bus-Ereignis `BLOCKED`, Drift-Ende `NOT IMPLEMENTED` | `06-vfx-architecture.md` |
-| AP-07 | Driftqualm und Übergänge | **PASS** | 4 (3 Code, 1 Doku) | weicher Start und Auslauf, nie dichter als vorher; OpenGL, Koop, Rewind `NOT TESTED` | `03-driving-effects.md` |
-| AP-08 | Oberflächenkontakte und Reifenpartikel | **PASS** | 9 (8 Code, 1 Doku) | Staub nach Material (mit Folgeauftrag); Gras, Kies, Sand, Beton gibt es in den Strecken nicht | `03-driving-effects.md` |
-| AP-09 | Kollisions- und Metallfunken | **PARTIAL** | 13 (10 Code, 3 Doku) | Funken im Bild belegt; echter Kontaktpunkt der Bande nicht verfügbar (`BLOCKED`), Wandort aus der Geometrie abgeleitet; zwei Folgeaufträge | `03-driving-effects.md` |
-| AP-10 | Sprung-, Flug- und Lande-VFX | **PARTIAL** | 4 (3 Code, 1 Doku) | Puff funktioniert, Flugbahn unverändert; Puff in der Rewind-Wiedergabe, GPU-Zeit, OpenGL, Koop, Schnee offen | `03-driving-effects.md` |
-| AP-11 | Zwölf-Fahrer-Prioritäten | **PASS** | 4 (3 Code, 1 Doku) | Rang nach Sichtbarkeit im Bild `NOT IMPLEMENTED` | `06-vfx-architecture.md (§15 bis 20)` |
-| AP-12 | Iron Chorus: Arena-Atmosphäre | **PASS** | 4 (3 Code, 1 Doku) | kein Taktsignal, das zur Musik passt (148 gegen 110 BPM): Hinweis an den Auftraggeber | `04-metal-world-effects.md (§1)` |
-| AP-13 | Razorline Riot: kontrollierte Intensität | **PASS** | 4 (3 Code, 1 Doku) | Einschränkung beim zweiten Effekt (Tribünenantwort klein) | `04-metal-world-effects.md (§2)` |
-| AP-14 | Into the Cathedral: monumentale Tiefe | **PASS** | 4 (3 Code, 1 Doku) | mit dokumentierten Grenzen | `04-metal-world-effects.md (§3)` |
-| AP-15 | Thunderforge: Schmiede, Funken, Dampf | **PASS** | 6 (4 Code, 2 Doku) | mit dokumentierten Grenzen; Folgeauftrag weicheres Dampfstrahl-Modell (vom Auftraggeber freigegeben) | `04-metal-world-effects.md (§4)` |
-| AP-16 | Frostfire Run: Frost ohne Limitüberschreitung | **PASS** | 11 (8 Code, 3 Doku) | zwei Folgeaufträge; Bildgewinn beim Fallblock-Staub klein und nur auf Frostfire belegt | `04-metal-world-effects.md (§5)` |
-| AP-17 | Crowd: Gruppenreaktionen | **PARTIAL** | 4 (3 Code, 1 Doku) | Tribünen 170 bis 234 m von der Linie auf drei Strecken: Wirkung nur in Kartnähe | `05-crowd-and-event-reactions.md` |
-| AP-18 | Bühnenlicht und Banner | **PASS** | 5 (4 Code, 1 Doku) | Wirkung klein (Helligkeit etwa +1 bis +3 %), Lücken benannt; Neustart-Knick gefunden und behoben | `05-crowd-and-event-reactions.md (§13)` |
-| AP-19 | Sichtbarkeits-LOD und Effektbudgets | **PASS** | 5 (4 Code, 1 Doku) | keine Dekorationsgruppe belastet das Bild eindeutig; GPU-Zeit `NOT MEASURED` | `08-lod-and-budgets.md` |
-| AP-20 | Barrierefreiheit der Effekte | **PASS** | 5 (4 Code, 1 Doku) | Helligkeitseinstellung erreicht die Partikel-Shader nicht (war vorher schon so, nicht angefasst); Koop `NOT TESTED` | `07-accessibility.md` |
-| AP-21 | Sichtbarkeit und Barrierefreiheit je Strecke | **PASS** | 3 (2 Code, 1 Doku) | alle fünf Strecken in 1280×720 und 1280×800; Befunde S-01 bis S-09, Lücken in §24 | `07-accessibility.md (Teil 2)` |
-| AP-22 | Radeon-890M-Benchmarks vorher/nachher | **PARTIAL** | 4 (3 Code, 1 Doku) | Regression Iron Chorus +7,4 % Median bestätigt; Ursache nicht auf Ebene einer Effektgruppe (`BLOCKED`) | `09-performance.md` |
-| AP-23 | Langzeittest und vollständige VFX-Regression | **PARTIAL** | 15 (6 Code, 9 Doku) | Fehler F-01 gefunden und behoben; Spieler-Boxenstopp, Koop, Release-Engine `NOT TESTED`; Audio-Pegel 0,12 dB tiefer (F-13) | `10-regression-tests.md (Teil A)` |
-| AP-24 | Abschluss, Rollback und kontrollierte Integration | **PARTIAL** | 3 (3 Code, 0 Doku) | Berichte, Rollback-Probe und Eigentümer-Prüfung geliefert; die 18 Quell-Abnahmekriterien nicht prüfbar (`BLOCKED`) | `11-open-issues.md, 12-rollback.md, SPRINT-3-ABSCHLUSSBERICHT.md` |
+| AP-01 | Repository check and protection boundaries | **PASS** | 1 (0 code, 1 docs) | no runtime file, no `game.project`; conflict matrix and approval list | `01-repository-guardrails.md` |
+| AP-02 | VFX and render inventory | **PASS** | 1 (0 code, 1 docs) | pure inventory; runtime values `NOT MEASURED` (no engine run) | `01-vfx-audit.md` |
+| AP-03 | Reference pictures and baseline | **PARTIAL** | 3 (2 code, 1 docs) | two scene groups missing; the source template VFX-01..11 is not in the repository (`BLOCKED`) | `09-performance-baseline.md` |
+| AP-04 | Particle materials (Defold 1.14.1) | **PASS** | 3 (2 code, 1 docs) | compact vertex format added (−30% particle vertex buffer); the `tint` correction was prepared but **not** applied | `02-defold-particle-optimizations.md` |
+| AP-05 | Particle lifecycle and cleanup | **PARTIAL** | 5 (4 code, 1 docs) | two lifecycle bugs fixed; part of the Riff Rewind playback checked only in a mock and in simulation | `02-defold-particle-optimizations.md (part B)` |
+| AP-06 | Event hook-up and effect profiles | **PASS** | 5 (4 code, 1 docs) | overtake as a bus event `BLOCKED`, end of drift `NOT IMPLEMENTED` | `06-vfx-architecture.md` |
+| AP-07 | Drift smoke and transitions | **PASS** | 4 (3 code, 1 docs) | soft start and fade-out, never denser than before; OpenGL, co-op, rewind `NOT TESTED` | `03-driving-effects.md` |
+| AP-08 | Surface contact and tyre particles | **PASS** | 9 (8 code, 1 docs) | dust by material (with a follow-up); grass, gravel, sand and concrete do not exist in these tracks | `03-driving-effects.md` |
+| AP-09 | Collision and metal sparks | **PARTIAL** | 13 (10 code, 3 docs) | sparks proven in the picture; the real contact point of the barrier is not available (`BLOCKED`), wall position derived from geometry; two follow-ups | `03-driving-effects.md` |
+| AP-10 | Jump, flight and landing VFX | **PARTIAL** | 4 (3 code, 1 docs) | puffs work, flight path unchanged; puff in the rewind playback, GPU time, OpenGL, co-op, snow still open | `03-driving-effects.md` |
+| AP-11 | Twelve-driver priorities | **PASS** | 4 (3 code, 1 docs) | ranking by visibility in the picture `NOT IMPLEMENTED` | `06-vfx-architecture.md (§15 to 20)` |
+| AP-12 | Iron Chorus: arena atmosphere | **PASS** | 4 (3 code, 1 docs) | no beat signal that matches the music (148 against 110 BPM): note to the owner | `04-metal-world-effects.md (§1)` |
+| AP-13 | Razorline Riot: controlled intensity | **PASS** | 4 (3 code, 1 docs) | restriction on the second effect (stand response is small) | `04-metal-world-effects.md (§2)` |
+| AP-14 | Into the Cathedral: monumental depth | **PASS** | 4 (3 code, 1 docs) | with documented limits | `04-metal-world-effects.md (§3)` |
+| AP-15 | Thunderforge: forge, sparks, steam | **PASS** | 6 (4 code, 2 docs) | with documented limits; follow-up softer steam jet model (approved by the owner) | `04-metal-world-effects.md (§4)` |
+| AP-16 | Frostfire Run: frost without exceeding limits | **PASS** | 11 (8 code, 3 docs) | two follow-ups; the picture gain of the fall-block dust is small and proven on Frostfire only | `04-metal-world-effects.md (§5)` |
+| AP-17 | Crowd: group reactions | **PARTIAL** | 4 (3 code, 1 docs) | stands 170 to 234 m from the line on three tracks: effect only near the kart | `05-crowd-and-event-reactions.md` |
+| AP-18 | Stage light and banners | **PASS** | 5 (4 code, 1 docs) | effect is small (brightness about +1 to +3%), gaps named; restart kink found and fixed | `05-crowd-and-event-reactions.md (§13)` |
+| AP-19 | Visibility LOD and effect budgets | **PASS** | 5 (4 code, 1 docs) | no decoration group clearly burdens the picture; GPU time `NOT MEASURED` | `08-lod-and-budgets.md` |
+| AP-20 | Accessibility of the effects | **PASS** | 5 (4 code, 1 docs) | the brightness setting does not reach the particle shaders (already so before, not touched); co-op `NOT TESTED` | `07-accessibility.md` |
+| AP-21 | Visibility and accessibility per track | **PASS** | 3 (2 code, 1 docs) | all five tracks in 1280×720 and 1280×800; findings S-01 to S-09, gaps in §24 | `07-accessibility.md (part 2)` |
+| AP-22 | Radeon 890M benchmarks before/after | **PARTIAL** | 4 (3 code, 1 docs) | Iron Chorus regression +7.4% median confirmed; the cause is not at the level of one effect group (`BLOCKED`) | `09-performance.md` |
+| AP-23 | Long run and complete VFX regression | **PARTIAL** | 15 (6 code, 9 docs) | bug F-01 found and fixed; player pit stop, co-op, release engine `NOT TESTED`; audio level 0.12 dB lower (F-13) | `10-regression-tests.md (part A)` |
+| AP-24 | Closing, rollback and controlled integration | **PARTIAL** | 3 (3 code, 0 docs) | reports, rollback probe and ownership check delivered; the 18 source acceptance criteria cannot be checked (`BLOCKED`) | `11-open-issues.md, 12-rollback.md, SPRINT-3-ABSCHLUSSBERICHT.md` |
 
-## 4. Trackstatus (Metal-Welt 1)
+## 4. Track status (Metal World 1)
 
-| Strecke | Pakete | gebaut | Belege (Last, Bild) | Status | offen / Grenzen |
+| Track | Packages | built | Evidence (load, picture) | Status | open / limits |
 |---|---|---|---|---|---|
-| Iron Chorus | AP-12 (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Arena-Antwort auf GO, letzte Runde und Zieleinlauf eines Menschen-Karts (Licht, Publikum, Flammen), Konfetti am Ziel aus dem vorhandenen Funkenpool | kein Emitter, kein Shader, kein neues Objekt; 0,5 µs je Bild; Pool 14 von 18 | PASS | Beat-Wirkung `NOT IMPLEMENTED` (148 BPM gegen 110 BPM, Hinweis); OpenGL, Koop, Regen, 1280×800 `NOT TESTED`; **Regression VFX-01 +7,4 % Median** (AP-22) |
-| Razorline Riot | AP-13 (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Funken, wo ein Pressstempel aufschlägt (sechs Pressen), Antwort der Tribünen auf GO, letzte Runde, Flagge, Landung auf der Abkürzung | Funkenstreifen 25 m vor dem Kart noch zu sehen; Bildhelligkeit +1 bis +3,6 %; kein roter Flächenanteil | PASS | zweiter Effekt klein; OpenGL, Koop, Regen und Schnee, 1280×800 `NOT TESTED` |
-| Into the Cathedral | AP-14 (+ AP-17, AP-18, AP-19, AP-20, AP-21) | warme Ember-Schwebeteilchen (14 Quellen) und Lichtinseln der Glasfenster, ohne Nebelwand, ohne Geometrie | Fahrbahn +8 bis +23 % nur dort, wo Licht fällt; Spielobjekte 2107 → 2121 von 4 096 | PASS | Lichtkegel, Nebelinseln, Aschepartikel `NOT IMPLEMENTED` (Regeln des Sprints); OpenGL, Koop, Regen `NOT TESTED` |
-| Thunderforge | AP-15 + Folgeauftrag (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Funken am Hammerkopf (zwei Hämmer), Dampfimpuls der Ventile, weicheres Dampfstrahl-Modell (vom Auftraggeber freigegeben) | Funken 0,22 bis 0,27 % der Bildfläche; Spielobjekte 1 821 → 1 823; Partikel-Komponenten 32 → 34 | PASS | Musik 120 BPM (Periodizität 0,854), Phase `NOT MEASURED`; S-01 und S-09 (Signale, nicht geändert); OpenGL, Koop, dynamisches Wetter `NOT TESTED` |
-| Frostfire Run | AP-16 + zwei Folgeaufträge (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Eissplitter beim fallenden Eisschelf, Aschepuff am Lavaschlot, Dampfpuff (nach Folgeauftrag zurück), gedrehter Fallblock-Staub | Spielobjekte 2 119 → 2 123, Partikel-Komponenten 95 → 99; kein Limit über 78 % | PASS | im Schneetreiben Splitter und Aschepuff auf Entfernung nicht zu sehen; OpenGL, Koop `NOT TESTED` |
+| Iron Chorus | AP-12 (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Arena response to GO, last lap and finish of a human kart (light, crowd, flames), confetti at the finish from the existing spark pool | no emitter, no shader, no new object; 0.5 µs per frame; pool 14 of 18 | PASS | beat effect `NOT IMPLEMENTED` (148 BPM against 110 BPM, note); OpenGL, co-op, rain, 1280×800 `NOT TESTED`; **regression VFX-01 +7.4% median** (AP-22) |
+| Razorline Riot | AP-13 (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Sparks where a press stamp strikes (six presses), response of the stands to GO, last lap, flag, landing on the shortcut | spark streaks still visible 25 m ahead of the kart; picture brightness +1 to +3.6%; no red area added | PASS | second effect small; OpenGL, co-op, rain and snow, 1280×800 `NOT TESTED` |
+| Into the Cathedral | AP-14 (+ AP-17, AP-18, AP-19, AP-20, AP-21) | warm ember motes (14 sources) and light pools of the glass windows, no fog wall, no geometry | road +8 to +23% only where light falls; game objects 2,107 → 2,121 of 4,096 | PASS | light cones, fog islands, ash particles `NOT IMPLEMENTED` (sprint rules); OpenGL, co-op, rain `NOT TESTED` |
+| Thunderforge | AP-15 + follow-up (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Sparks at the hammer heads (two hammers), steam pulse of the vents, softer steam jet model (approved by the owner) | sparks 0.22 to 0.27% of the picture area; game objects 1,821 → 1,823; particle components 32 → 34 | PASS | music 120 BPM (periodicity 0.854), phase `NOT MEASURED`; S-01 and S-09 (signals, unchanged); OpenGL, co-op, dynamic weather `NOT TESTED` |
+| Frostfire Run | AP-16 + two follow-ups (+ AP-17, AP-18, AP-19, AP-20, AP-21) | Ice splinters where the falling ice shelf lands, ash puff at the lava vent, steam puff (back after a follow-up), turned fall-block dust | game objects 2,119 → 2,123, particle components 95 → 99; no limit above 78% | PASS | in snowfall splinters and ash puff are not visible at a distance; OpenGL, co-op `NOT TESTED` |
 
-Alle fünf Strecken: Layout, Hindernisse, Fallen, Rampen, Abkürzungen, Boxengasse, Modelle und `game.project` unverändert; `git diff` ist für `game/worlds/**/*.model`, `*.collection` und die Rennkollektionen leer. Kein Effekt ist an die Musik gebunden (Takt: kein passendes Signal).
+All five tracks: layout, obstacles, traps, ramps, shortcuts, pit lane, models and `game.project` unchanged; `git diff` is empty for `game/worlds/**/*.model`, `*.collection` and the race collections. No effect is bound to the music (beat: no matching signal).
 
-## 5. Abnahmekriterien
+## 5. Acceptance criteria
 
-### 5.1 Die 18 Quell-Abnahmekriterien: **BLOCKED**
+### 5.1 The 18 source acceptance criteria: **BLOCKED**
 
-Der Wortlaut dieser 18 Kriterien ist in keinem der 24 Paketaufträge, in keiner Datei des Repositorys und in keinem Memory-Eintrag zu Sprint 3 enthalten (Datei-Memory und TinyContext durchsucht). Er wurde nicht rekonstruiert. Sobald er vorliegt, lässt sich jedes Kriterium einem Beleg dieses Berichts zuordnen (Abschnitte 2, 4, 6 und `11-open-issues.md`); bis dahin gilt das Gate „sämtliche verbindlichen Gates erfüllt“ als **nicht nachgewiesen**.
+The wording of these 18 criteria is in none of the 24 package briefs, in no file of the repository and in no memory entry about Sprint 3 (file memory and TinyContext searched). It was not reconstructed. As soon as it is available, every criterion can be mapped to an evidence item of this report (sections 2, 4, 6 and `11-open-issues.md`); until then the gate "all binding gates met" counts as **not proven**.
 
-### 5.2 Abnahme dieses Pakets (AP-24)
+### 5.2 Acceptance of this package (AP-24)
 
-| Abnahmepunkt | Ergebnis | Beleg |
+| Acceptance point | Result | Evidence |
 |---|---|---|
-| Jeder relevante Commit ist nachvollziehbar | **erfüllt**: alle 125 Commits tragen den Paketbezug im Betreff (`Sprint 3 AP-NN` oder `follow-up to AP-NN`) und sind nach Art getrennt (Code, Tests, Werkzeuge, Dokumentation); hinzu kommt der Dokumentations-Commit dieses Berichts | `integration/commits.json`: 0 Commits ohne Paket |
-| … und einzeln rückbaubar | **teilweise**: Gesamt-Rollback und Merge-Rollback exakt; jedes Paket samt Späterem exakt (Leiter, 26 von 26); ein einzelner Commit allein nur bei 25 von 125 ohne Konflikt; ein Paket allein (alle Dateien) nur bei AP-04, AP-15-FU, AP-24, die Laufzeitteile allein bei 5 von 21 Paketen mit Spielanteil (`12-rollback.md` §4) | `12-rollback.md` §1 bis §4 |
-| Keine fremden Sprints überschrieben; ausstehende Freigaben offen | **erfüllt**: 13 Dateien außerhalb der eigenen Bereiche, jede erklärt (3 freigegebene Assets, 3 benannte Ausnahmen, 7 erlaubte Haken); die Freigaben F-2, F-3, F-4 und D-01 bis D-08 stehen offen | `11-open-issues.md` §2 |
-| `DONE` nur bei nachgewiesen bestandenen Abnahmekriterien | **nicht `DONE`** (Abschnitt 1) | dieser Bericht |
+| Every relevant commit is traceable | **met**: all 125 commits carry the package reference in the subject (`Sprint 3 AP-NN` or `follow-up to AP-NN`) and are separated by kind (code, tests, tools, documentation); the documentation commit of this report comes on top | `integration/commits.json`: 0 commits without a package |
+| ... and individually revertible | **partly**: complete rollback and merge rollback exact; every package together with the later ones exact (ladder, 26 of 26); a single commit alone only for 25 of 125 without a conflict; a package alone (all files) only for AP-04, AP-15-FU, AP-24, the runtime parts alone for 5 of 21 packages with a game part (`12-rollback.md` §4) | `12-rollback.md` §1 to §4 |
+| No foreign sprints overwritten; outstanding approvals left open | **met**: 13 files outside the sprint's own areas, each explained (3 approved assets, 3 named exceptions, 7 allowed hooks); the approvals F-2, F-3, F-4 and D-01 to D-08 stay open | `11-open-issues.md` §2 |
+| `DONE` only with proven acceptance criteria | **not `DONE`** (section 1) | this report |
 
-## 6. Teststatus
+## 6. Test status
 
-| Prüfung | Stand / Umgebung | Ergebnis |
+| Check | State / environment | Result |
 |---|---|---|
-| `./tools/validate` (voll) | `899e0f6` (Stand nach den ersten Werkzeug- und Teständerungen von AP-24; danach kamen im Integrationswerkzeug die Dateiliste, Tests der Berichte und die Laufzeit-Probe dazu) | **PASS**: 548 s, 141 Lua-Module, 494 Lua-Dateien, 617 Python-Tests |
-| `./tools/validate --quick` | `b9e0073`, am Endstand der Werkzeuge (die 17 langsamen Simulationsmodule und zwei lange Testdateien sind dabei ausgelassen, ausgewiesen) | **PASS**: 236 s, 572 Python-Tests |
-| `./tools/defold build` | normale Umgebung nach dem Neustart, 09:38; seitdem hat sich keine Datei unter `game/`, `assets/` oder `game.project` geändert (letzte Spieländerung: Entwicklungszeile `FX_BUS`, `149353a`) | **PASS**: 0 Fehler, 208 s |
-| `./tools/defold smoke` | dasselbe | **PASS**: `RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps`, 438 s |
-| `./tools/defold audio-smoke --mode race` | HEAD, normale Umgebung | **PASS** (264,5 s, Spitze −12,07 dB, 0 übersteuerte Samples); Pegel gegen die Basis: **−0,12 dB RMS** (F-13) |
-| Gameplay-Freeze | Statik, Hash des Rennzustands (3 Arme, 49 Schlüssel), Engine alt/neu mit zwei A/A-Kontrollen; am Endstand wiederholt | **PASS** (32/32 und 10/10 Vergleiche; 0 ungeklärte Dateien in geschützten Verzeichnissen) |
-| Langzeit (AP-23) | 35 Engine-Läufe auf der Radeon 890M, 326 Rennstarts, 1 261 Schnappschüsse | **PASS**: 0 Meldungen Shader/Factory/Partikel/Skript/Grafik, Szenengraph und Hörer konstant; **PARTIAL** wegen der in `11-open-issues.md` genannten Punkte |
-| Riff-Rewind-Wiedergabe in der Engine | drei Strecken, Vulkan und OpenGL | **PASS** (0 Skriptfehler, vorher 152 auf Razorline) |
-| Rollback-Probe (AP-24) | Scratch-Klon, alle 125 Commits | **PASS** für Gesamt-, Merge-Rollback und Leiter; Einzelrückbau 25/125 (`12-rollback.md`) |
-| Eigentümer-Prüfung (AP-24) | alle 609 geänderten Dateien gegen die Matrix von AP-01 | **PASS**: 0 ungeklärte Dateien in fremden Bereichen (13 erklärt); dabei wurde die dritte benannte Ausnahme `game/core/track/material.lua` gefunden (Lücke der AP-23-Statikprüfung, behoben) |
-| Werkzeug-Tests | `tests/test_vfx_soak.py` (68), `tests/test_vfx_integration.py` (20) | **PASS**; absichtliche Fehler in den Werkzeugen alle gefangen: 54 (Freeze und Langzeit: 52 in AP-23, 2 für die erweiterte Schutzliste) und 20 (Integrationswerkzeug) |
+| `./tools/validate` (full) | `899e0f6` (state after the first tool and test changes of AP-24; the file list, the tests of the reports and the runtime probe of the integration tool came after it) | **PASS**: 548 s, 141 Lua modules, 494 Lua files, 617 Python tests |
+| `./tools/validate --quick` | `db882e6`, after the closing documents were committed (the 17 slow simulation modules and two long test files are left out, and said so) | **PASS**: 226 s, 572 Python tests |
+| `./tools/defold build` | normal environment after the reboot, 09:38; since then no file under `game/`, `assets/` or `game.project` has changed (last game change: development line `FX_BUS`, `149353a`) | **PASS**: 0 errors, 208 s |
+| `./tools/defold smoke` | same | **PASS**: `RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps`, 438 s |
+| `./tools/defold audio-smoke --mode race` | HEAD, normal environment | **PASS** (264.5 s, peak −12.07 dB, 0 clipped samples); level against the base: **−0.12 dB RMS** (F-13) |
+| Gameplay freeze | static check, hash of the race state (3 arms, 49 keys), engine old/new with two A/A controls; repeated at the final state | **PASS** (32/32 and 10/10 comparisons; 0 unexplained files in protected directories) |
+| Long run (AP-23) | 35 engine runs on the Radeon 890M, 326 race starts, 1,261 snapshots | **PASS**: 0 messages shader/factory/particle/script/graphics, scene graph and listeners constant; **PARTIAL** because of the points named in `11-open-issues.md` |
+| Riff Rewind playback in the engine | three tracks, Vulkan and OpenGL | **PASS** (0 script errors, before 152 on Razorline) |
+| Rollback probe (AP-24) | scratch clone, all 125 commits | **PASS** for complete rollback, merge rollback and ladder; single revert 25/125 (`12-rollback.md`) |
+| Ownership check (AP-24) | all 609 changed files against the matrix of AP-01 | **PASS**: 0 unexplained files in foreign areas (13 explained); the third named exception `game/core/track/material.lua` was found (a gap in the AP-23 static check, fixed) |
+| Tool tests | `tests/test_vfx_soak.py` (68), `tests/test_vfx_integration.py` (20) | **PASS**; deliberate faults in the tools all caught: 54 (freeze and long run: 52 in AP-23, 2 for the extended protection list) and 20 (integration tool) |
 
-Nicht ausgeführt: Release-Engine, Spieler-Boxenstopp, Koop, OpenGL mit den Effekten im Bild, Hardware außer der Radeon 890M, Verhalten nach einem Teil-Rollback (`11-open-issues.md` §3.3).
+Not run: release engine, player pit stop, co-op, OpenGL with the effects in the picture, hardware other than the Radeon 890M, behaviour after a partial rollback (`11-open-issues.md` §3.3).
 
-## 7. Performancevergleich (Radeon 890M, Vulkan, vorher `f4e953f` gegen nachher)
+## 7. Performance comparison (Radeon 890M, Vulkan, before `f4e953f` against after)
 
-Aus `09-performance.md` §5 (AP-22; Serien 1 und 2 der Tabelle; 239 angenommene Läufe in allen acht Serien; zwölf Fahrer, 30 s Aufwärmen und 60 s Messfenster, VSync aus, HIGH). V = Vorher, N = Nachher; „gepaart“ = Median über die Wiederholungen von (N − V)/V. **Warnschwelle:** Median > 5 %, P99 > 10 %; bestätigt nur bei gleicher Richtung in den Paaren.
+From `09-performance.md` §5 (AP-22; series 1 and 2 of the table; 239 accepted runs in all eight series; twelve drivers, 30 s warm-up and 60 s measuring window, VSync off, HIGH). V = before, N = after; "paired" = median over the repeats of (N − V)/V. **Warning threshold:** median > 5%, P99 > 10%; confirmed only with the same direction in the pairs.
 
-| ID | Szene | Läufe V/N | Median ms V → N | Δ | gepaart | P99 ms V → N | Δ | FPS V → N | Warnung |
+| ID | Scene | Runs V/N | Median ms V → N | Δ | paired | P99 ms V → N | Δ | FPS V → N | Warning |
 |---|---|---|---|---|---|---|---|---|---|
-| VFX-01 | Iron Chorus trocken, 1280×800 (Referenz) | 10/10 | 12,78 → 13,38 | +4,8 % | +7,0 % | 26,3 → 28,1 | +7,1 % | 78,7 → 74,2 | Median **bestätigt** |
-| VFX-02 | Razorline Riot trocken, 1280×800 | 3/3 | 12,68 → 13,17 | +3,9 % | +3,9 % | 26,0 → 27,3 | +4,9 % | 79,5 → 76,1 | – |
-| VFX-03 | Into the Cathedral trocken, 1280×800 | 8/8 | 9,04 → 9,42 | +4,2 % | +4,5 % | 19,7 → 20,4 | +3,3 % | 106,3 → 102,7 | – |
-| VFX-04 | Thunderforge trocken, 1280×800 | 3/3 | 10,14 → 10,30 | +1,5 % | +1,5 % | 21,6 → 20,9 | −3,2 % | 94,5 → 94,3 | – |
-| VFX-05 | Frostfire Run trocken, 1280×800, zwölf Fahrer | 3/3 | 10,69 → 10,82 | +1,2 % | −1,5 % | 20,3 → 22,0 | +8,1 % | 92,5 → 90,5 | – |
-| VFX-06 | Iron Chorus trocken, 1280×720 | 3/3 | 9,51 → 9,52 | +0,1 % | +10,9 % | 21,2 → 21,8 | +2,9 % | 103,5 → 102,8 | Median unbestätigt |
-| VFX-07 | Frostfire Run trocken, 1280×720 | 3/3 | 10,72 → 10,53 | −1,8 % | −1,8 % | 20,6 → 21,2 | +2,8 % | 91,9 → 94,0 | – |
-| VFX-08 | Frostfire Run `heavy_snow`, 1280×800 | 3/3 | 12,62 → 12,65 | +0,2 % | +4,8 % | 26,1 → 26,7 | +2,1 % | 78,2 → 79,9 | – |
-| VFX-09 | Thunderforge `heavy_rain`, 1280×800 | 3/3 | 12,51 → 11,96 | −4,4 % | +5,4 % | 24,3 → 23,5 | −2,9 % | 80,2 → 83,5 | Median unbestätigt |
-| VFX-10 | Iron Chorus `heavy_rain`, 1280×800 | 3/3 | 16,09 → 16,52 | +2,6 % | +5,6 % | 33,6 → 35,6 | +6,0 % | 60,4 → 57,7 | Median unbestätigt |
-| VFX-11 | Iron Chorus Startaufstellung, statisch, 1280×800 | 3/3 | 10,53 → 10,60 | +0,7 % | −0,3 % | 17,5 → 17,7 | +0,8 % | 94,0 → 93,4 | – |
+| VFX-01 | Iron Chorus dry, 1280×800 (reference) | 10/10 | 12.78 → 13.38 | +4.8% | +7.0% | 26.3 → 28.1 | +7.1% | 78.7 → 74.2 | median **confirmed** |
+| VFX-02 | Razorline Riot dry, 1280×800 | 3/3 | 12.68 → 13.17 | +3.9% | +3.9% | 26.0 → 27.3 | +4.9% | 79.5 → 76.1 | – |
+| VFX-03 | Into the Cathedral dry, 1280×800 | 8/8 | 9.04 → 9.42 | +4.2% | +4.5% | 19.7 → 20.4 | +3.3% | 106.3 → 102.7 | – |
+| VFX-04 | Thunderforge dry, 1280×800 | 3/3 | 10.14 → 10.30 | +1.5% | +1.5% | 21.6 → 20.9 | −3.2% | 94.5 → 94.3 | – |
+| VFX-05 | Frostfire Run dry, 1280×800, twelve drivers | 3/3 | 10.69 → 10.82 | +1.2% | −1.5% | 20.3 → 22.0 | +8.1% | 92.5 → 90.5 | – |
+| VFX-06 | Iron Chorus dry, 1280×720 | 3/3 | 9.51 → 9.52 | +0.1% | +10.9% | 21.2 → 21.8 | +2.9% | 103.5 → 102.8 | median unconfirmed |
+| VFX-07 | Frostfire Run dry, 1280×720 | 3/3 | 10.72 → 10.53 | −1.8% | −1.8% | 20.6 → 21.2 | +2.8% | 91.9 → 94.0 | – |
+| VFX-08 | Frostfire Run `heavy_snow`, 1280×800 | 3/3 | 12.62 → 12.65 | +0.2% | +4.8% | 26.1 → 26.7 | +2.1% | 78.2 → 79.9 | – |
+| VFX-09 | Thunderforge `heavy_rain`, 1280×800 | 3/3 | 12.51 → 11.96 | −4.4% | +5.4% | 24.3 → 23.5 | −2.9% | 80.2 → 83.5 | median unconfirmed |
+| VFX-10 | Iron Chorus `heavy_rain`, 1280×800 | 3/3 | 16.09 → 16.52 | +2.6% | +5.6% | 33.6 → 35.6 | +6.0% | 60.4 → 57.7 | median unconfirmed |
+| VFX-11 | Iron Chorus start grid, static, 1280×800 | 3/3 | 10.53 → 10.60 | +0.7% | −0.3% | 17.5 → 17.7 | +0.8% | 94.0 → 93.4 | – |
 
-* **Eine bestätigte Regression: Iron Chorus (VFX-01).** Gebündelt über 31 gepaarte Läufe: Median **+7,4 %** (95-%-Intervall +6,2 bis +11,6 %), P99 **+9,4 %**; Hauptthread-CPU 102 %, GPU-Zeit 35 → 32 %, Speicher +4 MiB: das Spiel bleibt hauptthread-gebunden. Die Ursache ist **verteilt** (Treppe über AP-06 bis AP-18, jede Stufe im Rauschen), die Lua-Mikro-Messungen aller neuen Pro-Bild-Kosten ergeben zusammen etwa 0,07 ms (Lua 5.4, Obergrenze). `BLOCKED` auf Gruppenebene (B-04), Entscheidung D-01.
-* **Alle anderen zehn Szenarien: keine bestätigte Regression**; drei Warnungen über 5 % (VFX-06, -09, -10) sind unbestätigt; VFX-03 (Cathedral) +4,5 % (+0,7 bis +15,4 %) liegt unter der Schwelle, aber nicht darunter gesichert.
-* **Messgenauigkeit:** dieselbe Konfiguration zweimal (A/A-Kontrolle) weicht im Median um 2,0 % ab, die Läufe eines Arms streuen um 18 bis 30 %; Einzelstufen unter etwa 3 % lassen sich mit der Bildzeit nicht zuordnen.
-* **Speicher (AP-23):** der Prozessspeicher steigt von Besuch zu Besuch stufenweise, **auf der Basis und auf HEAD gleich** (sechs Läufe mit zehn Besuchen: Mittel +0,81 gegen +0,82 MiB je Besuch); kein Wachstum nach dem zehnten Besuch gemessen; der GPU-Speicher ist von Besuch zu Besuch gleich (±0,5 %).
-* **Nicht gemessen:** GPU-Zeit je Effektgruppe (kein Zähler), Release-Engine, 1920×1080, Koop, andere Hardware, Steam Deck.
+* **One confirmed regression: Iron Chorus (VFX-01).** Pooled over 31 paired runs: median **+7.4%** (95% interval +6.2 to +11.6%), P99 **+9.4%**; main-thread CPU 102%, GPU time 35 → 32%, memory +4 MiB: the game stays main-thread bound. The cause is **spread out** (staircase over AP-06 to AP-18, every step inside the noise); the Lua micro measurements of all new per-frame costs add up to about 0.07 ms (Lua 5.4, upper bound). `BLOCKED` at group level (B-04), decision D-01.
+* **All other ten scenes: no confirmed regression**; three warnings above 5% (VFX-06, -09, -10) are unconfirmed; VFX-03 (Cathedral) +4.5% (+0.7 to +15.4%) lies below the threshold, but is not secured below it.
+* **Measurement accuracy:** the same configuration measured twice (A/A control) differs by 2.0% in the median, the runs of one arm spread by 18 to 30%; single steps below about 3% cannot be attributed with the frame time.
+* **Memory (AP-23):** process memory rises in steps from visit to visit, **equally on the base and on HEAD** (six runs of ten visits: mean +0.81 against +0.82 MiB per visit); no growth after the tenth visit measured; GPU memory is equal from visit to visit (±0.5%).
+* **Not measured:** GPU time per effect group (no counter), release engine, 1920×1080, co-op, other hardware, Steam Deck.
 
-## 8. Branch- und Commitübersicht
+## 8. Branch and commit overview
 
-Zweig `sprint3-particle-fx-living-tracks`, am 2026-11-18 von `demo` (`f4e953f`) abgezweigt, **125 Commits** (davon 0 Merge-Commits), lokal; auf `origin` liegt der Stand bis AP-05 (`2f8da7d`). `main`, `demo`, `origin/main` und `origin/demo` stehen unverändert auf `f4e953f`: **kein Konflikt mit Sprint 1 oder 2 möglich, ein Fast-Forward ist möglich** (`git merge-base --is-ancestor main HEAD`). Geänderte Dateien: 609 (Dokumentation und Belege 462, Spiel 36, Tests 44, Werkzeuge 64, Assets 3).
+Branch `sprint3-particle-fx-living-tracks`, branched from `demo` (`f4e953f`) on 2026-11-18, **125 commits** at the evidence state (0 merge commits), pushed to `origin` on the owner's order after the evidence was taken. `main`, `demo`, `origin/main` and `origin/demo` stand unchanged at `f4e953f`: **no conflict with Sprint 1 or 2 is possible, a fast-forward is possible** (`git merge-base --is-ancestor main HEAD`). Changed files: 609 (documentation and evidence 462, game 36, tests 44, tools 64, assets 3).
 
-| Paketgruppe | Commits | davon Code/Tests/Werkzeuge | davon Dokumentation | Dateien | Commit-Bereich (erster–letzter) |
+| Package group | Commits | of which code/tests/tools | of which documentation | Files | Commit range (first–last) |
 |---|---|---|---|---|---|
 | AP-01 | 1 | 0 | 1 | 1 | `9a365d7–9a365d7` |
 | AP-02 | 1 | 0 | 1 | 1 | `f251d59–f251d59` |
@@ -176,28 +176,28 @@ Zweig `sprint3-particle-fx-living-tracks`, am 2026-11-18 von `demo` (`f4e953f`) 
 | AP-23 | 15 | 6 | 9 | 112 | `fcd3315–314fa50` |
 | AP-24 | 3 | 3 | 0 | 4 | `899e0f6–b9e0073` |
 
-Dateien nach Eigentümer (Matrix von AP-01): GAMEPLAY-FREEZE (row 13): 3, S1 (row 8): 3, S3 (row 15): 460, S3 (row 16): 2, S3 (row 2): 2, S3 (row 3): 9, S3+S1 (row 5): 3, S3-OTHER: 123, SHARED (row 14): 2, SHARED (row 4): 1, SHARED (row 6): 1.
+Files by owner (matrix of AP-01): GAMEPLAY-FREEZE (row 13): 3, S1 (row 8): 3, S3 (row 15): 460, S3 (row 16): 2, S3 (row 2): 2, S3 (row 3): 9, S3+S1 (row 5): 3, S3-OTHER: 123, SHARED (row 14): 2, SHARED (row 4): 1, SHARED (row 6): 1.
 
-## 9. Freigabeliste (ausstehend)
+## 9. Approval list (outstanding)
 
-Die vollständige, nach Art getrennte Liste steht in `11-open-issues.md` §2. In Kürze:
+The complete list, separated by kind, is in `11-open-issues.md` §2. In short:
 
-| Art | ausstehend |
+| Kind | outstanding |
 |---|---|
-| `game.project`, Limits, Kapazität | **nichts** beantragt, nichts nötig |
-| Globale Shader und Materialien | F-2 (`tint` vormultiplizieren), F-3 (Helligkeit der Partikel-Shader), F-4 (echter Alpha-Blend für Rauch): **offen** |
-| Assets | keine ausstehend (das Dampfstrahl-Modell ist freigegeben und angewendet) |
-| Sprint-übergreifende Dateien | keine ausstehend; 13 erklärt (3 benannte Ausnahmen E-1 bis E-3 in geschützten Verzeichnissen zur Kenntnis) |
-| Entscheidungen | D-01 bis D-08 (Regression Iron Chorus, Takt, Überholen, Stärke der Wirkungen, Cathedral-LOD, Staub, Thunderforge-Signale, Audio-Pegel) |
-| Übergaben | Sprint 2: S-02, S-08, Texte der Einstellungen; Sprint 1: S-03, S-07, die drei Assets |
+| `game.project`, limits, capacity | **nothing** requested, nothing needed |
+| Global shaders and materials | F-2 (premultiply `tint`), F-3 (brightness of the particle shaders), F-4 (a true alpha blend for smoke): **open** |
+| Assets | none outstanding (the steam jet model is approved and applied) |
+| Cross-sprint files | none outstanding; 13 explained (3 named exceptions E-1 to E-3 in protected directories, for information) |
+| Decisions | D-01 to D-08 (Iron Chorus regression, beat, overtakes, strength of the effects, Cathedral LOD, dust, Thunderforge signals, audio level) |
+| Hand-overs | Sprint 2: S-02, S-08, texts of the settings; Sprint 1: S-03, S-07, the three assets |
 
 ## 10. Rollback
 
-Siehe `12-rollback.md`: Gesamt-Rollback `git revert --no-commit $(git rev-list f4e953f..HEAD)` (exakt der Baum von `f4e953f`), bei Merge-Commit `git revert -m 1`, je Paket die Leiter; ein Paket allein nur eingeschränkt (spätere Pakete bauen in denselben Spieldateien weiter).
+See `12-rollback.md`: complete rollback `git revert --no-commit $(git rev-list f4e953f..HEAD)` (exactly the tree of `f4e953f`), with a merge commit `git revert -m 1`, the ladder per package; a package alone only partly (later packages build on the same game files).
 
-## 11. Nächste Schritte (Vorschlag, nicht beauftragt)
+## 11. Next steps (a proposal, not commissioned)
 
-1. Wortlaut der 18 Quell-Abnahmekriterien liefern; danach ein Durchgang über die Belege (kurz).
-2. Entscheidungen D-01 bis D-08 und Freigaben F-2 bis F-4 treffen.
-3. Integrationsform wählen (Fast-Forward oder `--no-ff`-Merge) und erst dann nach `demo`/`main` integrieren; **bis dahin wird nichts gepusht oder gemerged**.
-4. Optional: ein Lauf des Audio-Smoke mit allen Effekten aus (etwa 8 Minuten) klärt F-13.
+1. Supply the wording of the 18 source acceptance criteria; then a short pass over the evidence.
+2. Take the decisions D-01 to D-08 and the approvals F-2 to F-4.
+3. Choose the form of integration (fast-forward or a `--no-ff` merge) and only then integrate into `demo`/`main`; **until then nothing is merged**.
+4. Optional: one run of the audio smoke with all effects off (about 8 minutes) clarifies F-13.
