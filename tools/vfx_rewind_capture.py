@@ -23,6 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from dev_lib.common import Blocked, Engine, ensure_private_netns, host_facts, write_json  # noqa: E402
+from vfx_baseline import machine_state  # noqa: E402
+from vfx_freeze import wait_unlocked  # noqa: E402
 from dev_lib.capture_studio import grab_command  # noqa: E402
 from dev_lib import media  # noqa: E402
 from vfx_drift_capture import cut_frame  # noqa: E402
@@ -52,11 +54,23 @@ def run(args):
     result = {'track': args.track, 'backend': args.backend, 'fixture': args.fixture, 'configs': configs, 'host': host_facts()}
     size = (1280, 720)
     video = out / ('rewind_%s_%s.mp4' % (args.track, args.label))
+    wait_unlocked(machine_state)              # a locked screen throttles the nested display: the keys are not processed (found by the AP-23 run, which failed three times in a row on it)
     with Engine(out, configs=configs, size=size, backend=args.backend) as engine:
         d = Driver(engine, out)
         d.wait(r'SHELL_STATE TRACK_SELECT', 0, 90, 'the track stage')
-        d.tap('Return')
-        d.wait(r'SHELL_VIEW TRACK_SELECT track', 0, 20)
+        time.sleep(2.0)                       # the shell takes no key before its first view is up (a Return pressed at once was lost in the AP-23 run: the view stayed `world`)
+        for attempt in range(4):
+            views = re.findall(r'SHELL_VIEW TRACK_SELECT (\w+)', d.text())
+            if views and views[-1] == 'track':
+                break
+            d.tap('Return')
+            try:
+                d.wait(r'SHELL_VIEW TRACK_SELECT track', 0, 8)
+                break
+            except TimeoutError:
+                continue
+        else:
+            raise TimeoutError('the track stage did not come up after four presses')
         d.select_track(args.track)
         d.tap('Return')
         d.wait(r'SHELL_STATE DIFFICULTY', 0, 20)

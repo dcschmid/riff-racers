@@ -62,6 +62,10 @@ local function census_step(state)
     local session=require("game.core.session").current
     local race=session and session.race
     print(string.format("FX_CENSUS %d wall=%.2f phase=%s elapsed=%.2f paused=%s",state.dumps,now,race and race.phase or "none",race and race.elapsed or 0,tostring(race and race.paused)))
+    -- (Sprint 3, AP-23) what a soak run reads besides the engine's counters: the Lua heap and how many listeners each event of the race bus has (a rebind that stacks listeners shows here) and how many pit stops this race has logged
+    local listeners,total={},0
+    if session and session.bus and session.bus.listeners then for name,list in pairs(session.bus.listeners) do listeners[name]=#list;total=total+#list end end
+    print(string.format("FX_BUS %d lua_kb=%.0f total=%d pits=%d %s",state.dumps,collectgarbage("count"),total,session and session.pit_log and #session.pit_log or 0,json.encode(listeners)))
     profiler.dump_frame()
 end
 function M.step(state)
