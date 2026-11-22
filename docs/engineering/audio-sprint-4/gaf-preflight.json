@@ -36,7 +36,7 @@
    "unresolved_libraries": []
   }
  },
- "checked_utc": "2026-11-22T18:37Z",
+ "checked_utc": "2026-11-22T19:39Z",
  "cli": {
   "ffmpeg": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers",
   "help": {
@@ -59,7 +59,7 @@
    "exit": 0,
    "head": [
     "=== GPU ===",
-    "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 3917 MiB, 620.70.06",
+    "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 347 MiB, 620.70.06",
     "",
     "=== Binaries ===",
     "  ace-lm             OK   <gaf>/tools/acestep.cpp/build/ace-lm",
@@ -134,22 +134,22 @@
    },
    {
     "process": "sd-server",
-    "vram_mib": 3854
+    "vram_mib": 284
    }
   ],
   "gpu": {
    "compute_capability": "12.0",
    "driver": "620.70.06",
    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
-   "temperature_c": 75.5,
-   "utilization_pct": 100,
-   "vram_free_mib": 3852,
+   "temperature_c": 41.16,
+   "utilization_pct": 0,
+   "vram_free_mib": 7422,
    "vram_total_mib": 8151,
-   "vram_used_mib": 3917
+   "vram_used_mib": 347
   },
   "kernel_module": "NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  620.70.06  Release Build  (dvs-builder@U22-I3-H15-02-4)  Sat Oct 31 19:11:53 UTC 2026",
   "nvrm_messages_since_boot": 1,
-  "vram_verdict_for_music": "TOO LITTLE (3852 MiB free, 4600 MiB needed)"
+  "vram_verdict_for_music": "ENOUGH"
  },
  "models": {
   "against_production_record": {

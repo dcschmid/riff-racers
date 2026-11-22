@@ -1,14 +1,14 @@
 # Sprint 4 (Audio) — S4-04: Game Audio Forge, Preflight
 
-Stand: 2026-11-22, Basis `HEAD` `8108711` (Riff Racers, Branch `feat/sprint4-audio-forge`). Paket S4-04 (Teilbereich A, Audit und Schutz). **Dieses Paket erzeugt keine Audiodatei, startet keinen Generator und keinen GPU-Auftrag und ändert weder das GAF-Repository noch eine Laufzeit-, Audio- oder Konfigurationsdatei.** Es fügt ein Prüfwerkzeug, einen Test und Dokumentation hinzu. Lizenzfragen: [`14-licenses.md`](14-licenses.md).
+Stand: 2026-11-22, Basis `HEAD` `f6d44c2` (Riff Racers, Branch `feat/sprint4-audio-forge`). Paket S4-04 (Teilbereich A, Audit und Schutz). **Dieses Paket erzeugt kein Projekt-Asset und ändert weder das GAF-Repository noch eine Laufzeit-, Audio- oder Konfigurationsdatei.** Genau ein GPU-Auftrag lief: der Rauchtest in §7a (eine 10-s-Testdatei in `game-audio-forge/output/`, git-ignoriert). Es fügt ein Prüfwerkzeug, einen Test und Dokumentation hinzu. Lizenzfragen: [`14-licenses.md`](14-licenses.md).
 
 Kennzeichnung wie in den gemeinsamen Regeln: `NOT MEASURED`, `NOT TESTED`, `BLOCKED`. Alle Zahlen stammen aus `gaf-preflight.json` (Werkzeug `tools/audio_pipeline/gaf_preflight.py`, Lauf 2026-11-22 18:37 UTC, 6 s) oder tragen eine Herkunft.
 
 ## 1. Kurzfassung
 
 * **Das lokale GAF ist vollständig und unverändert gegenüber der Produktion vom 2026-11-08.** Alle fünf Binaries sind gebaut (keine fehlende Bibliothek), alle neun Modelldateien, die die Produktion aufgezeichnet hat, sind **bit-identisch** (SHA-256 und Größe), `acestep.cpp` (`de858d8`) und `sa3.cpp` (`4259362`) stehen auf denselben Commits. Das GAF-Repository selbst ist seit dem Produktionsstand (`35b45f1`) um **einen** Commit weitergegangen (`88ce28a`: Verlagerung von `tools/` und `bin/` ins Repository, nur Pfade).
-* **ACE-Step 1.5 (`acestep.cpp`) und Stable Audio 3 Small SFX (`sa3.cpp`) sind tatsächlich vorhanden** (Binary, Modelle, Konfiguration), nicht nur dokumentiert. Eine **Erzeugung wurde in diesem Paket nicht gefahren** (`NOT TESTED`): die Arbeitsfähigkeit stützt sich auf identische Dateien und Commits wie beim erfolgreichen Produktionslauf, nicht auf einen neuen Lauf.
-* **Die GPU ist heute für GAF nicht frei.** Die RTX 5070 Laptop (8151 MiB, Treiber 620.70.06, Compute 12.0) war zum Prüfzeitpunkt zu **100 % ausgelastet** und hatte **3712 MiB frei** (Bedarf einer Musikerzeugung laut GAF-Dokument ≈ 4,5 GB): ein fremder Dienst, `sd-server` (Bildgenerierung), hielt 3994 MiB. **`gaf` prüft das nicht** — sein „GPU busy“ sieht nur eigene Prozesse (`pgrep` auf `ace-lm|ace-synth|sa3-generate|dasheng-audiogen`), nicht `nvidia-smi`. Eine Erzeugung gleichzeitig mit dem Bilddienst kann am Speicher scheitern oder beide ausbremsen.
+* **ACE-Step 1.5 (`acestep.cpp`) und Stable Audio 3 Small SFX (`sa3.cpp`) sind tatsächlich vorhanden** (Binary, Modelle, Konfiguration), nicht nur dokumentiert. **Belegt durch einen Rauchtest** (§7a): eine kurze ACE-Step-Erzeugung (10 s angefordert, 14,9 s Wandzeit, Exit 0, 48 kHz Stereo, nicht still) lief nach der Freigabe der GPU durch; CUDA und das Zusammenspiel Binary/Modelle funktionieren. Der Test erzeugt kein Projekt-Asset (die Datei bleibt in `game-audio-forge/output/`, git-ignoriert). Stable Audio 3 wurde **nicht** gestartet (Lizenzstufe REVIEW).
+* **Die GPU wird von einem fremden Dienst mitbenutzt.** Zum ersten Prüfzeitpunkt war die RTX 5070 Laptop (8151 MiB, Treiber 620.70.06, Compute 12.0) zu **100 % ausgelastet** und hatte nur **3712 MiB frei** (Bedarf einer Musikerzeugung laut GAF-Dokument ≈ 4,5 GB): `sd-server` (Bildgenerierung) hielt 3994 MiB. Nach Ihrer Meldung „GPU ist frei“ ergab die Messung **7422 MiB frei, 0 %, 40 °C** (`sd-server` im Leerlauf mit 284 MiB). **`gaf` prüft das nicht** — sein „GPU busy“ sieht nur eigene Prozesse (`pgrep` auf `ace-lm|ace-synth|sa3-generate|dasheng-audiogen`), nicht `nvidia-smi`. Eine Erzeugung gleichzeitig mit dem Bilddienst kann am Speicher scheitern oder beide ausbremsen; `gaf_smoke.py` und die künftige Jobqueue (S4-06) prüfen deshalb vorher den freien VRAM.
 * **Lizenzlage (Ergebnis in `14-licenses.md`):** 21 Quellen bewertet: **15 CLEAR, 5 REVIEW, 1 BLOCKED**. BLOCKED ist die Legacy-Runtime `audiogen.cpp` (Checkout ohne Lizenzdatei). Wichtigstes REVIEW: die **Stable-Audio-3-Gewichte** verlangen für jede kommerzielle Nutzung die **Registrierung** bei Stability AI — auch unter 1 Mio. USD Umsatz; die Registrierung ist nicht belegt, **fünf bereits eingehängte Ambience-Dateien stammen aus dieser Kette**, und die GAF-Dokumentation nennt die Pflicht nicht.
 * **Status PASS** für S4-04 (Abnahmekriterien in §9). Folge für die nächsten Pakete: S4-07 (SFX) darf Kandidaten erzeugen, aber nichts übernehmen, solange L13/L21 offen sind; S4-08 (Musik) ist lizenzrechtlich frei, braucht aber freie GPU-Kapazität.
 
@@ -75,10 +75,9 @@ timeout -s KILL 20 nvidia-smi --query-gpu=name,memory.total,memory.used,memory.f
 | Punkt | Befund (2026-11-22) |
 |---|---|
 | Karte | NVIDIA GeForce RTX 5070 Laptop, 8151 MiB VRAM, Compute Capability 12.0, Treiber **620.70.06** (offenes Kernelmodul), Kernel 7.3.4-200 |
-| Zustand | **100 % Auslastung, 3712 MiB frei** (4057 MiB belegt); Temperatur 75,9 °C |
-| Halter | `sd-server` (Bildgenerierung des Dienstes `local-image-ai`, 3994 MiB) und `kwin_wayland` (7 MiB) |
-| Bedarf (GAF-Dokument) | Musik ≈ 4,5 GB VRAM (30 s ≈ 9 s Rechenzeit), SFX ≈ 2 s je 5 s Klang — **nicht neu gemessen** (`NOT TESTED`) |
-| Urteil | `vram_verdict_for_music = TOO LITTLE (3712 MiB free, 4600 MiB needed)` |
+| Zustand, erster Lauf (18:37 UTC) | **100 % Auslastung, 3712 MiB frei** (4057 MiB belegt); 75,9 °C; Halter `sd-server` (Bildgenerierung des Dienstes `local-image-ai`, 3994 MiB) und `kwin_wayland` (7 MiB); Urteil `TOO LITTLE (3712 MiB free, 4600 MiB needed)` |
+| Zustand nach Freigabe (2026-11-22 19:39 UTC, `gaf-preflight.json`) | **7422 MiB frei, 0 % Auslastung, 40 °C**; Halter `kwin_wayland` und `sd-server` im Leerlauf (284 MiB); Urteil `ENOUGH` |
+| Bedarf (GAF-Dokument) | Musik ≈ 4,5 GB VRAM (30 s ≈ 9 s Rechenzeit), SFX ≈ 2 s je 5 s Klang. **Gemessen** für eine 10-s-Musikerzeugung: **+2703 MiB** (Spitze 3050 MiB), 14,9 s Wandzeit inklusive Modellladen (§7a). Längere Stücke (die Produktion erzeugte Rohtakes von 44 bis 225 s, `takes.json`): `NOT MEASURED`; die Schwelle 4600 MiB bleibt deshalb vorsichtig bestehen |
 | Treiber/Kernel | seit dem Neustart 2026-11-22 09:25 nur die Lade-Meldung von NVRM; ein amdgpu-Display-Warnhinweis um 18:50 (`dc_dmub_srv.c`, Radeon, nicht NVIDIA) |
 | Referenz Spielmessung | Radeon 890M, nie die RTX 5070 (Regeln des Sprints) |
 
@@ -94,16 +93,32 @@ timeout -s KILL 20 nvidia-smi --query-gpu=name,memory.total,memory.used,memory.f
 | G-06 | Zwei Modelldateien der Legacy-Kette (`dit.gguf`, `dit_Q4_0.gguf`) sind inhaltsgleich | gleicher SHA-256 `12263ee787cc…` | Legacy, ohne Folge |
 | G-07 | `sa3.cpp` baut gegen einen `ggml`-Entwicklungszweig | `submodule status` | kein Lizenz-, aber ein Stabilitätshinweis: kein Neubau ohne Grund |
 | G-08 | Das Preset `metal-racing-track.json` beschreibt „Turbo“, die Konfiguration erzeugt mit SFT | Preset-Notiz, `gaf.json` | Presets in S4-06 vereinheitlichen |
+| G-09 | Rohausgabe ist zu laut: −11,4 LUFS, True Peak +0,2 dBTP; gelieferte Länge 9,2 s statt 10 s | `gaf-smoke.json` | Nachbearbeitung Pflicht (S4-09); Länge immer nachmessen |
+
+## 7a. Rauchtest: eine kurze ACE-Step-Erzeugung (nach Freigabe der GPU)
+
+Werkzeug `tools/audio_pipeline/gaf_smoke.py` (**startet einen GPU-Auftrag**, nur auf Aufruf; verweigert den Start bei zu wenig freiem VRAM, bei laufendem GAF-Generator oder wenn `nvidia-smi` nicht antwortet). Es startet genau **einen** `gaf music`-Auftrag mit der ACE-Step-Kette (Lizenzstufe CLEAR) und misst; die erzeugte Datei bleibt in `game-audio-forge/output/music/` (git-ignoriert), ist **kein Projekt-Asset** und wird nicht ins Repository kopiert.
+
+| Messgröße | Ergebnis (`gaf-smoke.json`) |
+|---|---|
+| Aufruf | `gaf music "<Testprompt, ohne Gesang>" --duration 10 --seed 4`, Exit 0, **PASS** |
+| Wandzeit | **14,9 s** (inklusive Laden von LM 0,6B, DiT SFT, VAE und Textencoder) |
+| GPU | vorher 347 MiB belegt, 0 %, 40,0 °C → Spitze **3050 MiB** (**+2703 MiB**), Auslastung 98 %, 56,8 °C (29 Proben im Abstand von 0,5 s) |
+| Ausgabe | WAV 16 bit, **48 kHz Stereo, 9,2 s** (angefordert 10 s), SHA-256 `04a583898c5b…`, nicht still |
+| Pegel der Rohdatei | integrierte Lautheit **−11,4 LUFS**, True Peak **+0,2 dBTP** |
+| Sidecar | `.meta.json` mit Prompt, Seed 4, Modellen (`acestep-5Hz-lm-0.6B-Q8_0`, `acestep-v15-sft-Q8_0`), Gerät `CUDA0`, Solver `euler`, `lm_temperature` 0,85 |
+
+Folgerungen: (1) CUDA, Binaries und Modelle arbeiten zusammen; (2) die **Rohdatei ist heiß** (+0,2 dBTP) — jede GAF-Musik braucht die vorhandene Nachbearbeitung (Aufbereitung auf −18 LUFS, True-Peak-Decke −2 dBTP, `tools/audio_pipeline/music.py`), sie ist nicht direkt einsetzbar; (3) angeforderte und gelieferte Länge weichen ab (10 s → 9,2 s): bei Loop-Arbeit (S4-08/36) die tatsächliche Länge messen, nicht die angeforderte annehmen; (4) die Wandzeit ist ≈ 1,6-fach Echtzeit bei 10 s, die GAF-Angabe „30 s in ≈ 9 s“ ist damit nicht verglichen (anderes Stück, unklar ob mit Laden).
 
 ## 8. Was nicht geprüft wurde
 
-* **Keine Erzeugung** (Musik, SFX), kein CUDA-Testlauf, keine Laufzeit-/VRAM-Messung eines Auftrags (`NOT TESTED`): die GPU war belegt, und die SA3-Kette ist lizenzrechtlich noch `REVIEW`.
+* **Keine SFX-Erzeugung** (Stable Audio 3, Lizenzstufe REVIEW) und keine lange Musikerzeugung: Laufzeit und VRAM-Bedarf von Stücken mit 44–225 s Rohlänge (Produktionsmaß) sind `NOT MEASURED`. Die Musik-Erzeugung selbst ist durch den Rauchtest belegt.
 * Hugging-Face-Dateihashes gegen die lokalen Dateien (`NOT VERIFIED`); `thepatch/DISTRIBUTION.md` war nicht abrufbar (GitHub-Fehlerseite).
 * Rechtsberatung: die Bewertung in `14-licenses.md` ist eine Lesart der Texte, kein Rechtsrat.
 
 ## 9. Abnahmekriterien
 
-* [x] **Reproduzierbarer GAF-Status dokumentiert:** §2, `gaf-preflight.json`, Test `tests/test_gaf_preflight.py`.
+* [x] **Reproduzierbarer GAF-Status dokumentiert:** §2, `gaf-preflight.json`, Rauchtest `gaf-smoke.json`, Tests `tests/test_gaf_preflight.py` und `tests/test_gaf_smoke.py`.
 * [x] **Keine ungeklärte Assetquelle als kommerziell freigegeben bezeichnet:** `14-licenses.md` führt jede Quelle als CLEAR/REVIEW/BLOCKED mit Beleg; die fünf REVIEW- und die eine BLOCKED-Quelle sind namentlich mit den betroffenen Assets genannt.
 
 ## 10. Tests
@@ -111,12 +126,13 @@ timeout -s KILL 20 nvidia-smi --query-gpu=name,memory.total,memory.used,memory.f
 | # | Prüfung | Ergebnis |
 |---|---|---|
 | 1 | `python3 -W error -m unittest tests.test_gaf_preflight` | 7 Fälle **OK** (Modellvergleich, VRAM-Schwelle, keine Pfade in der Ausgabe, kleine Test-GAF mit/ohne Lizenzdatei, fehlende Teile = MISSING, fehlendes GAF = BLOCKED Exit 2, Quelltextwächter: kein Generator wird gestartet, `nvidia-smi` mit Zeitlimit) |
-| 2 | `python3 -I tools/audio_pipeline/gaf_preflight.py` auf dem echten GAF | Exit 0, 6 s, Bericht `gaf-preflight.json` |
-| 3 | `./tools/validate --quick` (alle Dateien des Pakets im Baum) | **PASS** (kein Release-Gate): 599 Python-Tests OK (592 + 7 neue), Lua-Teil Exit 0, 240 s; 17 langsame Module und 2 lange Testdateien laut Ausgabe übersprungen |
-| 4 | Freeze-Prüfung (drei Befehle aus `00-scope-and-safety.md` §5, gegen den gestageten Stand) | **0 / 0 / 0 Treffer**; `game.project` SHA-256 `ce8129984f02d4da…` unverändert; im GAF-Repository keine Änderung (`git status` unverändert: nur `riff-racers-music/` ungetrackt) |
+| 2 | `python3 -I tools/audio_pipeline/gaf_preflight.py` auf dem echten GAF (zweimal: GPU belegt, dann frei) | Exit 0, 6 s, Bericht `gaf-preflight.json` (zuletzt `vram: ENOUGH`) |
+| 2a | `python3 -I tools/audio_pipeline/gaf_smoke.py --duration 10 --seed 4` | **PASS**, 14,9 s, siehe §7a; Test `python3 -W error -m unittest tests.test_gaf_smoke` 5 Fälle OK |
+| 3 | `./tools/validate --quick` (alle Dateien des Pakets im Baum) | **PASS** (kein Release-Gate): 604 Python-Tests OK (592 + 12 neue), Lua-Teil Exit 0, 222 s; 17 langsame Module und 2 lange Testdateien laut Ausgabe übersprungen |
+| 4 | Freeze-Prüfung (drei Befehle aus `00-scope-and-safety.md` §5, gegen den gestageten Stand) | **0 / 0 / 0 Treffer**; `game.project` SHA-256 `ce8129984f02d4da…` unverändert; im GAF-Repository keine Änderung (`git status` unverändert: nur `riff-racers-music/` ungetrackt; die Rauchtest-Datei liegt in dem ignorierten `output/`) |
 
 ## 11. Risiken, Freigaben, Rollback
 
-* **Risiken:** (1) Die GPU-Konkurrenz (G-01) bremst oder verhindert Erzeugung, solange der Bilddienst läuft; (2) die SA3-Kette hängt an einer Registrierung des Inhabers (L13); (3) der Prüfstand ist ein Momentbild: VRAM und Auslastung ändern sich minütlich.
+* **Risiken:** (1) Die GPU-Konkurrenz (G-01) bremst oder verhindert Erzeugung, wenn der Bilddienst arbeitet (im Leerlauf belegt er nur 284 MiB); (2) die SA3-Kette hängt an einer Registrierung des Inhabers (L13); (3) der Prüfstand ist ein Momentbild: VRAM und Auslastung ändern sich minütlich.
 * **Freigaben:** keine für dieses Paket. Vorgemerkt (Freigabeprotokoll `00-scope-and-safety.md` §7): **A-09** GAF-Dokumentation korrigieren (`docs/LICENSES.md`, README: Registrierung, Qwen3, Gemma) — Änderung im Repository des Inhabers nur auf Ihre Anweisung; **A-10** Stability-Registrierung durch den Inhaber (kein Eingriff im Code); **A-11** Entscheidung „Powered by Stability AI“ im Abspann (Sprint-2-Fläche, Übergabespezifikation).
 * **Rollback:** `git revert` der S4-04-Commits; keine Laufzeitfolge, kein GAF-Eingriff.
