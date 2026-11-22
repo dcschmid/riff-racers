@@ -1,6 +1,6 @@
 """Sprint 3 / AP-23: the long-run and freeze tooling, tested with runs whose answer is known.
   * tools/vfx_freeze.py: two hash logs agree only when every second of every key (except the two keys the sprint owns: `cheer`, `bus`) agrees, the static digest agrees and the race ended the same way; a protected path
-    is recognised, the two named exceptions are the only ones allowed; the engine A/B compares kart rows and bus events by race second and ignores the wall clock;
+    is recognised, the three named exceptions are the only ones allowed; the engine A/B compares kart rows and bus events by race second and ignores the wall clock;
   * tools/vfx_soak_report.py: every rule (R1..R8, R8b) fails on a run built to break exactly that rule and passes on the good run;
   * tools/vfx_soak_run.py: problems of the engine log are classified (shader / factory / particle / script / graphics / other), harmless socket and gamepad lines are not problems;
   * source guards: the tools write below the directory they are given, never game.project; the soak line the engine prints (FX_BUS) is ADDED to the census, the census line itself is unchanged."""
@@ -75,13 +75,14 @@ class FreezeStatic(unittest.TestCase):
         for path, area in (('game/core/kart/controller.lua', 'physics'), ('game/core/race/manager.lua', 'race flow'), ('game/core/ai/driver.lua', 'AI / rivalry'), ('game/core/pit/manager.lua', 'weather / tyres'),
                            ('game/core/weather/weather.lua', 'weather / tyres'), ('game/core/rewind/playback.lua', 'Riff Rewind'), ('game/core/audio/events.lua', 'audio / music'),
                            ('game.project', 'project settings'), ('game/ui/hud/present.lua', 'UI / HUD (Sprint 2)'), ('game/core/results/rewards.lua', 'race flow'),
-                           ('game/content/foundation/difficulties.json', 'AI / rivalry'), ('game/content/foundation/pitstop.lua', 'weather / tyres')):
+                           ('game/content/foundation/difficulties.json', 'AI / rivalry'), ('game/content/foundation/pitstop.lua', 'weather / tyres'),
+                           ('game/core/track/material.lua', 'physics'), ('game/core/track/pitlane.lua', 'physics'), ('game/core/track/routes.lua', 'physics')):
             self.assertEqual(vf.classify(path), area, path)
         for path in ('game/core/environment/fx.lua', 'game/core/feedback/hits.lua', 'game/render/fx.material', 'game/content/foundation/vfx.json', 'tools/vfx_baseline.py', 'docs/engineering/vfx-sprint-3/10-regression-tests.md'):
             self.assertIsNone(vf.classify(path), path)
 
-    def test_only_two_named_exceptions_exist_and_each_one_gives_a_reason(self):
-        self.assertEqual(sorted(vf.EXCEPTIONS), ['game/core/audio/presentation.lua', 'game/core/kart/body.script'])
+    def test_only_three_named_exceptions_exist_and_each_one_gives_a_reason(self):
+        self.assertEqual(sorted(vf.EXCEPTIONS), ['game/core/audio/presentation.lua', 'game/core/kart/body.script', 'game/core/track/material.lua'])
         self.assertTrue(all(len(reason) > 80 for reason in vf.EXCEPTIONS.values()))
         for path in vf.EXCEPTIONS:
             self.assertIsNotNone(vf.classify(path), 'an exception must lie in a protected area, else it is not one: ' + path)

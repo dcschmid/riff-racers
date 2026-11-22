@@ -30,7 +30,7 @@ OWNED_KEYS = {'cheer', 'bus', 'all'}        # what the sprint adds to a race ses
 
 # areas the sprint must not change functionally (AGENTS.md / the package's gameplay freeze)
 PROTECTED = [
-    ('physics', ('game/core/kart/', 'game/main/runtime.lua', 'game/core/track/query.lua', 'game/core/track/geometry')),
+    ('physics', ('game/core/kart/', 'game/main/runtime.lua', 'game/core/track/')),
     ('race flow', ('game/core/race/', 'game/core/session.lua', 'game/core/scoring/', 'game/core/results/', 'game/core/progression/')),
     ('AI / rivalry', ('game/core/ai/', 'game/content/foundation/ai.', 'game/content/foundation/personalities.', 'game/content/foundation/difficulties.', 'game/content/foundation/rivalry.')),
     ('weather / tyres', ('game/core/weather/', 'game/content/foundation/weather.', 'game/core/pit/', 'game/content/foundation/pitstop.')),
@@ -46,6 +46,7 @@ PROTECTED = [
 # a protected file that is allowed to differ, with the reason (each one is re-checked by a test or by the hash runs below)
 EXCEPTIONS = {
     'game/core/kart/body.script': 'AP-09 follow-up: ADDITIVE payload fields (px,py,pz,nx,nz) on the two barrier events for the sparks; the response below reads none of them (response lines pinned by tests/test_vfx_sparks.py, Bullet collision probe PASS on 5 tracks)',
+    'game/core/track/material.lua': 'AP-08 follow-up (owner: "Mach das bitte auch"): a NEW read-only module that names the ground under a kart from rules the track builders already apply; `query.surface` (road / offroad, the one the handling reads) is untouched and no physics, AI, race-flow or pit module requires it (only effects, render, tests and tools do: `git grep core.track.material`); found by AP-24 because the protected list of AP-23 named two files of this directory, the conflict matrix names all of it',
     'game/core/audio/presentation.lua': 'named audio/ but computes the SHADER palette (emissive energy/pulse); read only by life.lua and render/lighting.lua, no audio or music module calls it (checked by `static`, tests/vfx_arena.lua)',
 }
 
