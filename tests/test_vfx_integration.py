@@ -183,6 +183,54 @@ class RollbackProbe(unittest.TestCase):
 
 
 class Reports(unittest.TestCase):
+    def report(self, repo, command, **extra):
+        import argparse
+        import json
+        from unittest import mock
+        out = Path(repo).parent / (command + '.json')
+        fn = {'commits': ir.report_commits, 'ownership': ir.report_ownership}[command]
+        with mock.patch.object(ir, 'ROOT', Path(repo)):
+            fn(argparse.Namespace(base='base', head='HEAD', out=str(out), **extra))
+        return json.loads(out.read_text())
+
+    def test_the_ownership_report_lists_every_changed_file_and_names_the_ones_the_sprint_does_not_own(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'source'
+            repo.mkdir()
+            init(repo)
+            commit(repo, 'the base', {'game.project': '[project]\n', 'game/ui/x.lua': 'ui\n'})
+            sh(repo, 'tag', 'base')
+            commit(repo, 'Sprint 3 AP-01 code', {'game.project': '[project]\ntitle\n', 'game/core/track/material.lua': 'm\n', 'tests/t.lua': 't\n', 'docs/engineering/vfx-sprint-3/x.md': 'd\n'})
+            result = self.report(repo, 'ownership')
+        self.assertEqual(result['files_changed'], 4)
+        self.assertFalse(result['game_project_unchanged'])
+        self.assertEqual({f['path']: f['owner'] for f in result['files']},
+                         {'docs/engineering/vfx-sprint-3/x.md': 'S3', 'game.project': 'OWNER-READONLY', 'game/core/track/material.lua': 'GAMEPLAY-FREEZE', 'tests/t.lua': 'S3-OTHER'})
+        self.assertEqual([f['path'] for f in result['not_owned']], ['game/core/track/material.lua', 'game.project'])      # sorted by owner first: GAMEPLAY-FREEZE, then OWNER-READONLY
+        self.assertTrue(all(f['commits'] == 1 for f in result['files']))
+        self.assertNotIn('game/ui/x.lua', [f['path'] for f in result['files']])           # unchanged: not listed
+
+    def test_the_ownership_report_says_game_project_is_unchanged_when_it_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'source'
+            repo.mkdir()
+            init(repo)
+            commit(repo, 'the base', {'game.project': '[project]\n'})
+            sh(repo, 'tag', 'base')
+            commit(repo, 'Sprint 3 AP-01 code', {'tests/t.lua': 't\n'})
+            result = self.report(repo, 'ownership')
+        self.assertTrue(result['game_project_unchanged'])
+        self.assertEqual(result['not_owned'], [])
+
+    def test_the_commit_report_counts_code_and_docs_commits_per_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = sample_repo(tmp)
+            result = self.report(repo, 'commits')
+        self.assertEqual(result['count'], 4)
+        self.assertEqual(result['without_package'], [])
+        self.assertEqual(result['packages']['AP-03'], dict(commits=2, code_commits=1, docs_commits=1, files=2))
+        self.assertEqual(result['packages']['AP-01'], dict(commits=1, code_commits=1, docs_commits=0, files=1))
+
     def test_the_commit_report_counts_packages_and_marks_docs_only_commits(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = sample_repo(tmp)

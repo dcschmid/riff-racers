@@ -6,8 +6,9 @@
   tools/vfx_integration_report.py rollback  --out FILE [--base main] [--head HEAD] [--scratch DIR]
 
 commits    every commit of `base..head` with its package (the subject prefix `Sprint 3 AP-NN`, a follow-up counts to the package it names), its files and whether it only touches docs.
-ownership  every file changed between base and head, sorted into the rows of the conflict matrix of AP-01 (docs/engineering/vfx-sprint-3/01-repository-guardrails.md, section 5): which files lie in
-           an area the sprint does not own (Sprint 1 assets, Sprint 2 UI, the owner's read-only files, the gameplay freeze) and which commits touched them.
+ownership  every file changed between base and head, sorted into the rows of the conflict matrix of AP-01 (docs/engineering/vfx-sprint-3/01-repository-guardrails.md, section 5): the list of ALL files
+           (`files`, with owner, matrix row and the number of commits that touched each) and, apart, the ones in an area the sprint does not own (Sprint 1 assets, Sprint 2 UI, the owner's
+           read-only files, the gameplay freeze, shared files) with the commits that touched them.
 rollback   whether the sprint can be taken back, TRIED in a scratch clone (a separate repository in a temporary directory: no branch and no worktree is added to this one):
              full      revert of every commit, newest first, must give exactly the tree of `base`;
              merge     `--no-ff` merge into `base` and `git revert -m 1` of that merge must give exactly the tree of `base`;
@@ -58,8 +59,8 @@ NOT_OURS = ('S1', 'S2', 'OWNER-READONLY', 'GAMEPLAY-FREEZE', 'SHARED', 'S1+S3', 
 COMPILED = [(row, owner, area, [re.compile(p) for p in patterns]) for row, owner, area, patterns in MATRIX]
 
 
-def git(*args, cwd=ROOT, check=True, env=None):
-    result = subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True, env=env)
+def git(*args, cwd=None, check=True, env=None):
+    result = subprocess.run(['git', *args], cwd=cwd or ROOT, capture_output=True, text=True, env=env)
     if check and result.returncode != 0:
         raise RuntimeError('git %s failed: %s' % (' '.join(args), (result.stderr or result.stdout).strip()[:400]))
     return result
@@ -88,7 +89,7 @@ def docs_only(files):
     return bool(files) and all(f.startswith('docs/') for f in files)
 
 
-def log_commits(base, head, cwd=ROOT):
+def log_commits(base, head, cwd=None):
     """-> oldest first: [{sha, subject, package, files, docs_only}]"""
     out = git('log', '--reverse', '--format=%H%x1f%s', '%s..%s' % (base, head), cwd=cwd).stdout.strip().splitlines()
     commits = []
@@ -124,17 +125,18 @@ def report_ownership(args):
     for c in commits:
         for f in c['files']:
             touched_by.setdefault(f, []).append(c['short'])
-    counts, not_ours = {}, []
+    counts, not_ours, files = {}, [], []
     for line in changed:
         status, path = line.split('\t', 1)
         row, owner, area = classify(path)
         key = '%s%s' % (owner, '' if row is None else ' (row %d)' % row)
         counts[key] = counts.get(key, 0) + 1
+        files.append(dict(path=path, status=status, owner=owner, row=row, commits=len(touched_by.get(path, []))))
         if owner in NOT_OURS:
             not_ours.append(dict(path=path, status=status, owner=owner, row=row, area=area, commits=touched_by.get(path, [])))
     game_project = git('diff', '--quiet', args.base, args.head, '--', 'game.project', check=False).returncode == 0
     result = dict(base=args.base, head=args.head, files_changed=len(changed), counts=dict(sorted(counts.items())), game_project_unchanged=game_project,
-                  not_owned=sorted(not_ours, key=lambda x: (x['owner'], x['path'])))
+                  not_owned=sorted(not_ours, key=lambda x: (x['owner'], x['path'])), files=sorted(files, key=lambda x: x['path']))
     write(args.out, result)
     print('%d files changed; game.project unchanged: %s; files in areas the sprint does not own: %d' % (len(changed), game_project, len(not_ours)))
     return 0
@@ -166,8 +168,9 @@ def try_revert(shas_newest_first, cwd):
     return ok, conflicts, tree
 
 
-def probe(base, head, scratch, source=ROOT):
+def probe(base, head, scratch, source=None):
     """The whole rollback probe against a repository (default: this one), in a scratch clone. -> dict"""
+    source = source or ROOT
     env = dict(os.environ, GIT_AUTHOR_NAME='rollback-probe', GIT_AUTHOR_EMAIL='probe@invalid', GIT_COMMITTER_NAME='rollback-probe', GIT_COMMITTER_EMAIL='probe@invalid')
     clone = Path(scratch) / 'clone'
     git('clone', '--quiet', '--local', '--no-hardlinks', '--no-checkout', str(source), str(clone))
