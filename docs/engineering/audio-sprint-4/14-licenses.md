@@ -72,8 +72,8 @@ Erklärung des Inhabers vom 2026-10-04 („ORIGINAL PROJECT MUSIC“, Erstellung
 |---|---|---|---|
 | **A-09** | GAF-Dokumentation korrigieren | **ERLEDIGT, lokal.** Im GAF-Repository Commit `96e6425` („docs: Stable Audio 3 weights need registration for any commercial use; add Gemma Terms and Qwen3-Embedding“): `README.md` (Tabelle und Abschnitt Licensing) und `docs/LICENSES.md` (Zeile SA3, neue Zeilen T5Gemma und Qwen3-Embedding, Abschnitt „Default SFX chain“). Nur diese beiden Dateien gestaged; `riff-racers-music/` blieb ungetrackt. **Nicht gepusht** (`main` ist 1 Commit vor `origin/main`) | Push nach Ihrer Entscheidung |
 | **A-10** | Stability-AI-Registrierung | **Nur Sie können sie ausführen** (§6): das Formular verlangt Ihre persönlichen Angaben, und „Submit“ nimmt die Lizenz für Sie verbindlich an und willigt in die Verarbeitung Ihrer Daten ein. Ich habe die Seite nur gelesen und die Felder samt Antwortvorschlag aufgelistet | Sie registrieren sich; Sie nennen mir **nur das Datum** der Bestätigung; ich trage L13/L21 auf CLEAR nach |
-| **A-11** | „Powered by Stability AI“ im Abspann | **Zum Teil schon vorhanden:** `game/content/credits.json` (Abschnitt „MUSIC & AUDIO“, Feld `note`) sagt „Atmosphere production powered by Stability AI.“ — der Satz steht, aber nicht in der Form der Lizenz (`“Powered by Stability AI”`) und nicht hervorgehoben. **Nicht geändert:** die Datei erzeugt `game/content/credits.lua` und `THIRD_PARTY_NOTICES.txt` und gehört zur geprüften Credits-Fläche (Sprint 2). Fertiger Vorschlag in §7 | Ihr Wort „anwenden“, dann ändere ich genau diese Zeile und lasse die Credits-Prüfungen laufen |
-| **A-12** | Motorschleife `loop_0.wav` (L30) | **Keine Änderung.** Ohne Ihre Wahl bleibt der Zustand (CC0 ausgewiesen, Restrisiko gering) | Ihre Wahl: annehmen oder in S4-12 neu erzeugen |
+| **A-11** | „Powered by Stability AI“ im Abspann | **ANGEWENDET (2026-11-22, auf Ihre Anweisung):** `game/content/credits.json`, Abschnitt „MUSIC & AUDIO“: dritter Chip **„Powered by Stability AI“** (hervorgehoben wie die beiden anderen) und die Notiz „Atmosphere beds generated with Stable Audio 3 (Stability AI). External sound effects credited under Third-party & Licenses.“ — damit nennt der Abspann auch Stable Audio 3 als Quelle der Ambience-Dateien. Erzeugt: `game/content/credits.lua` (Generator `tools/asset_import/generate.py`); `THIRD_PARTY_NOTICES.txt` unverändert | Sichtprüfung im Spiel (Credits, Abschnitt Music & Audio) bei Gelegenheit |
+| **A-12** | Motorschleife `loop_0.wav` (L30) | **Empfehlung: annehmen** (Begründung in §8). Keine Änderung am Spiel; ohne Ihr Einspruch bleibt der Zustand | Ihre Bestätigung oder Ihr Einspruch |
 
 ## 5. Was geprüft wurde und was nicht
 
@@ -96,11 +96,20 @@ Seite: `https://stability.ai/community-license` (gelesen am 2026-11-22; ich habe
 
 Danach: Bestätigung (Seite, E-Mail) **außerhalb des Repositorys** aufbewahren; in `docs/` gehört nur das **Datum**. Sagen Sie mir das Datum, dann setze ich in `license-matrix.csv` L13 und L21 auf `CLEAR (registriert am <Datum>)` und öffne die SA3-Kette für S4-07. Bis dahin gelten die Regeln aus §3 (Kandidaten ja, Übernahme nein). **Grenzen nach der Registrierung bleiben:** Umsatz über 1 Mio. USD beendet die Lizenz; Acceptable Use Policy und Verbot, Ausgaben zum Training eines Foundation-Modells zu verwenden, gelten weiter.
 
-## 7. A-11: Vorschlag für den Abspann (nicht angewendet)
+## 7. A-11: Änderung am Abspann (angewendet am 2026-11-22)
 
 Datei `game/content/credits.json`, Abschnitt `id: "music"`, Feld `note` (Zeile 50). Heute: `"Atmosphere production powered by Stability AI. External sound effects credited under Third-party & Licenses."`
 
-Vorschlag (die Lizenzformel steht am Anfang, Länge fast gleich): `"Powered by Stability AI (atmosphere sound). External sound effects credited under Third-party & Licenses."`
+Umgesetzt (anders als zunächst vorgeschlagen, weil die Chips die auffälligere Stelle sind): `items` bekommt als dritten Eintrag **`"Powered by Stability AI"`** (die Lizenzformel in ihrer Schreibweise), und `note` lautet jetzt `"Atmosphere beds generated with Stable Audio 3 (Stability AI). External sound effects credited under Third-party & Licenses."`.
 
-Anwenden hieße: Zeile ändern, `credits.lua` und `THIRD_PARTY_NOTICES.txt` über den vorhandenen Generator neu erzeugen (`tools/asset_import/shell_assets.py` / `./tools/assets data`), `tests/test_credits_parse.py` und die Credits-Probe laufen lassen (das Layout ist auf Textlänge geprüft). Zusätzlich fällt dort auf: **der Abspann nennt ACE-Step und das Game Audio Forge für die Musik, aber nicht Stable Audio 3 als Quelle der Ambience-Dateien** — das gehört mit zur selben Änderung (S4-35, Übergabe an Sprint 2).
+Vorgehen: `credits.json` ändern, `credits.lua` und `THIRD_PARTY_NOTICES.txt` über den vorhandenen Generator neu erzeugen (`tools/asset_import/shell_assets.py` / `./tools/assets data`), `tests/test_credits_parse.py` und die Credits-Probe laufen lassen (das Layout ist auf Textlänge geprüft). Zusätzlich fällt dort auf: **der Abspann nennt ACE-Step und das Game Audio Forge für die Musik, aber nicht Stable Audio 3 als Quelle der Ambience-Dateien** — das gehört mit zur selben Änderung (S4-35, Übergabe an Sprint 2).
+
+## 8. A-12: Motorschleife `loop_0.wav` — was ist besser?
+
+**Empfehlung: annehmen, nicht aus Lizenzgründen neu erzeugen.**
+
+1. **Die Lizenzlage ist belegt, nur ihre Vorgeschichte nicht.** Die Seite weist CC0 aus (Abruf 2026-11-22). Offen ist allein die Aussage des Urhebers, die Schleife sei aus einem Public-Domain-Stück von pdsounds.org geschnitten. Die Datei ist zudem stark bearbeitet (Rezept in `assets/audio/recipes.json`: Mono, Resampling, Ausschnitt, Bandpass, Sättigung, Tonhöhe/Schichtung, Überblendung zu einer eigenen Schleife), `engine_low` und `engine_high` mischen `loop_0.wav` mit einer CC0-Freesound-Aufnahme (Karting, qubodup), `engine_opponent` besteht nur aus `loop_0.wav`. Ein Anspruch gegen so ein Schnipsel ist unwahrscheinlich; das Restrisiko ist gering, aber nicht null.
+2. **Ein Ersatz ist weder frei von Aufwand noch von Risiko.** SA3 liefert erst nach Ihrer Registrierung (A-10) übernehmbare Klänge, ACE-Step erzeugt Musik, keine sauberen Motorschleifen. Die Motoren sind der Kern des Fahrklangs und hängen an `engine.lua` (Mischung `low`/`high`, Tonhöhe `0,92…1,58`, Gegnerlautstärke): ein neuer Klang braucht neue Abstimmung und einen Hörtest.
+3. **S4-12 ist der richtige Ort.** Dort wird das Motormodell (Interpolation, Lastwechsel, optional Kart-Timbre) ohnehin angefasst. Entsteht dort eine **klanglich** klar bessere Schleife, ersetzen wir sie dann; die Lizenz wäre ein Nebengewinn.
+4. **Wann ich zum Ersetzen raten würde:** wenn ein Veröffentlichungsweg (Plattform, Publisher) ein lückenloses Herkunftsprotokoll aller Klänge verlangt. Dann lieber früh neu erzeugen (nach A-10).
 

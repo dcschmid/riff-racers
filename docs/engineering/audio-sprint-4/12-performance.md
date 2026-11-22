@@ -39,7 +39,7 @@ Kennzeichnung wie in den gemeinsamen Regeln: `NOT MEASURED`, `NOT TESTED`, `BLOC
 | Aufnahmekonfiguration | Endmischung per OpenAL-`wave`-Treiber (`ALSOFT_DRIVERS=wave`, `ALSOFT_CONF`), 48 kHz; keine Aufnahme über PipeWire (B-03) |
 | Rennstrecke, Szenario | je Szenario in `baseline/protocol.md` §3 |
 
-Der Archiv-Hash vor dem Neubau war `aac99f04e2ea6836…` (Datei vom 2026-11-22 11:19); der Neubau am HEAD lieferte `bf145092f6b7f0aa…`. **Das vorhandene Archiv entsprach nicht dem Stand von HEAD** (B-04); jede Messung braucht den Archiv-Hash aus `facts`.
+Hinweis: nach der Credits-Änderung von S4-04 (A-11) ändert sich der Archiv-Hash (neuer Build); **S4-39 muss `facts` mit dem dann gültigen Hash neu erzeugen**, die Baseline-Zahlen oben gelten für `bf145092…`; die Änderung betrifft nur Anzeigedaten der Credits-Seite. Der Archiv-Hash vor dem Neubau war `aac99f04e2ea6836…` (Datei vom 2026-11-22 11:19); der Neubau am HEAD lieferte `bf145092f6b7f0aa…`. **Das vorhandene Archiv entsprach nicht dem Stand von HEAD** (B-04); jede Messung braucht den Archiv-Hash aus `facts`.
 
 ## 4. Messwege und Annahmeregeln (VERIFIED, `baseline/protocol.md` §1–§4)
 
