@@ -1,0 +1,33 @@
+{
+ "preset": "music-stinger",
+ "version": 1,
+ "kind": "music",
+ "generator": "gaf_acestep",
+ "pack": "music-stinger",
+ "gap_rows": [
+  "GM-MUS-02"
+ ],
+ "use_case": "Short instrumental stingers for the victory / new_record / reward_unlock hooks (music.sting finds no world.<name>_sting entry today).",
+ "playback": "one_shot",
+ "gaf": {
+  "duration": 10
+ },
+ "prompt": {
+  "template": "{subject}. Instrumental metal fanfare for a racing game, guitar-led, punchy drums, clean ending on a held chord, no vocals, no choir, no spoken words.",
+  "style": "Instrumental metal fanfare for a racing game, guitar-led, punchy drums, clean ending on a held chord, no vocals, no choir, no spoken words."
+ },
+ "delivery": {
+  "channels_runtime": 2,
+  "max_length_s": 4.0,
+  "note": "gaf accepts 10 to 600 s: a 10 s request returned 9.2 s in the S4-04 test, so a stinger is a trimmed excerpt (S4-09 trim and fade). Very short native output is NOT TESTED. S4-06 test (same seed, two runs): 9.6 s and 9.2 s for 10 s requested; raw level about -9 LUFS at +0.1 dBTP; the BPM measure gave 223 with confidence 1.5 to 1.6 (unusable)."
+ },
+ "vram": {
+  "min_free_mib": 4600,
+  "basis": "GAF figure for a music generation. Measured: +2705 MiB added (3052 MiB used at peak) for a 10 s job in S4-04 and again in S4-06; longer tracks NOT MEASURED (vae_chunk is the lever)."
+ },
+ "license": {
+  "stage": "CLEAR",
+  "ref": "L20"
+ },
+ "notes": "Tempo and key are not controllable: --bpm is not executed by the DiT (GAF docs/PROMPTING.md). Measure the real tempo with scripts/gaf-quality.py."
+}

@@ -1,0 +1,36 @@
+{
+ "preset": "sfx-crowd",
+ "version": 1,
+ "kind": "sfx",
+ "generator": "gaf_sa3",
+ "pack": "crowd",
+ "gap_rows": [
+  "GM-AMB-06"
+ ],
+ "use_case": "One-shot crowd swell on the Sprint-3 arena cheer state (start, last lap, finish). No intelligible speech.",
+ "playback": "one_shot",
+ "gaf": {
+  "backend": "sa3",
+  "duration": 4,
+  "steps": 8,
+  "cfg": 5.0
+ },
+ "prompt": {
+  "template": "{subject}, distant arena crowd, wide stereo, no words, no singing, no intelligible speech, no music, no instruments",
+  "style": "distant arena crowd, wide stereo, no words, no singing, no intelligible speech, no music, no instruments"
+ },
+ "delivery": {
+  "channels_runtime": 1,
+  "max_length_s": 4.0,
+  "note": "gaf delivers 48 kHz stereo 16 bit WAV (sa3 writes 44.1 kHz, gaf's ffmpeg step resamples; measured in the S4-06 test job), raw level about -13 LUFS at -0.0 dBTP (hot). Existing crowd beds are loops of 8 to 16 s; this is an event swell with a fade-out. Voice artefacts must be screened out by ear (S4-07 step 3)."
+ },
+ "vram": {
+  "min_free_mib": 2000,
+  "basis": "S4-06 test job (sfx-pit, 2 s): +727 MiB added, 1074 MiB used at peak, 2.6 to 3.5 s wall; 2000 MiB is a margin of about 2.7x. Longer durations NOT MEASURED (each job records its own gpu.vram_added_mib)."
+ },
+ "license": {
+  "stage": "REVIEW",
+  "ref": "L13"
+ },
+ "notes": "No driver voices and no spoken words: a swell with words is rejected at the listening gate."
+}
