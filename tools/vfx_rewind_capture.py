@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from dev_lib.common import Blocked, Engine, ensure_private_netns, host_facts, write_json  # noqa: E402
-from vfx_baseline import machine_state  # noqa: E402
+from vfx_baseline import RADEON_ICD, machine_state  # noqa: E402
 from vfx_freeze import wait_unlocked  # noqa: E402
 from dev_lib.capture_studio import grab_command  # noqa: E402
 from dev_lib import media  # noqa: E402
@@ -55,7 +55,10 @@ def run(args):
     size = (1280, 720)
     video = out / ('rewind_%s_%s.mp4' % (args.track, args.label))
     wait_unlocked(machine_state)              # a locked screen throttles the nested display: the keys are not processed (found by the AP-23 run, which failed three times in a row on it)
-    with Engine(out, configs=configs, size=size, backend=args.backend) as engine:
+    # the loader sees the Radeon's driver only (as in the soak and freeze tools): a wedged NVIDIA kernel driver left the engine of the AP-23 run in an uninterruptible sleep at its start (the process had one thread
+    # and no log line for 28 minutes; the kernel log shows the NVRM assertions from 05:51), because the default Vulkan loader opens every driver it finds
+    env = {'VK_DRIVER_FILES': RADEON_ICD, 'VK_ICD_FILENAMES': RADEON_ICD} if args.backend == 'vulkan' else {}
+    with Engine(out, configs=configs, size=size, backend=args.backend, env=env) as engine:
         d = Driver(engine, out)
         d.wait(r'SHELL_STATE TRACK_SELECT', 0, 90, 'the track stage')
         time.sleep(2.0)                       # the shell takes no key before its first view is up (a Return pressed at once was lost in the AP-23 run: the view stayed `world`)

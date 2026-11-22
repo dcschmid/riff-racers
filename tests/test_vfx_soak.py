@@ -579,6 +579,15 @@ class SourceGuards(unittest.TestCase):
         self.assertLess(census, bus)
         self.assertLess(bus, dump)
 
+    def test_every_engine_tool_of_the_package_restricts_the_vulkan_loader_to_the_radeon_driver(self):
+        # a wedged NVIDIA kernel driver (kernel log: NVRM assertions, 2026-11-22 05:51) leaves every process that opens it in an uninterruptible sleep; the engine of the Riff Rewind run sat there for 28 minutes
+        # at its very start because the default Vulkan loader opens every driver it finds. The three tools that start the engine for this package name the Radeon's driver and nothing else.
+        for name in ('tools/vfx_freeze.py', 'tools/vfx_soak_run.py', 'tools/vfx_rewind_capture.py'):
+            text = (ROOT / name).read_text()
+            self.assertIn("'VK_DRIVER_FILES': RADEON_ICD", text, name)
+            self.assertIn("'VK_ICD_FILENAMES': RADEON_ICD", text, name)
+            self.assertRegex(text, r"RADEON_ICD[^\n]*import|import[^\n]*RADEON_ICD|RADEON_ICD\s*=", name)
+
     def test_the_freeze_script_is_read_only_towards_the_race(self):
         text = (ROOT / 'tools/vfx_freeze_hash.lua').read_text()
         self.assertNotRegex(text, r'session\.(race|karts|ai|weather|pit)[\w\.\[\]]*\s*=[^=]')
