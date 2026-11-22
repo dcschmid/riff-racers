@@ -1,0 +1,16 @@
+{
+  "full_grid": false,
+  "mode": "race",
+  "difficulty": "headliner",
+  "test_music": "0",
+  "pace": "normal",
+  "laps": 3,
+  "fixture_only": false,
+  "archive_sha256": "5652556479b059b94a531a1a4051c9abf85ba82ca71e099b4b333aa51e72f877",
+  "timestamp_clock": "simulation",
+  "seconds": 264.5217233560091,
+  "peak_db": -12.169375634617277,
+  "rms_db": -30.002653699233342,
+  "clipped_samples": 0,
+  "max_rss_kib": 1026160
+}

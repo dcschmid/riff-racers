@@ -9,6 +9,7 @@ Beschreibung, Regeln, Zahlen und Befehle: [`../10-regression-tests.md`](../10-re
 | `freeze-engine.json` | Engine alt gegen neu je Strecke mit den zwei A/A-Kontrollen (RT-04) |
 | `soak/<Lauf>.json` | alle Schnappschüsse eines Langzeitlaufs (Engine-Zähler, Hörer, Szenengraph, PSS/GPU, neue Log-Meldungen), `soak/<Lauf>.report.md` der Bericht mit den Regeln R1 bis R10 (und R8b); `soak/driver-<Fahrer>.*` die zwölf Einzel-Sitzungen |
 | `freeze-static-final.json`, `freeze-headless-final.json` | die Wiederholung des Freeze am Endstand nach dem Fix F-01 (10 von 10 Vergleichen) |
+| `audio/audio-<Lauf>.json` | die fünf Audio-Pegel-Läufe (Basis ×2, HEAD ×2, HEAD mit abgeschalteter Arena), A.5.4 |
 | `rewind/<Strecke>.json` | die Riff-Rewind-Wiedergabe in der Engine nach dem Fix (Razorline Riot, Iron Chorus: Vulkan; Cathedral of Ash: OpenGL), `raw/rewind-<Strecke>-engine.log.gz` ihre Engine-Logs |
 | `raw/freeze-headless-logs.tar.gz` | die 48 Hash-Protokolle (eine Zeile je Rennsekunde) |
 | `raw/freeze-engine-cap.tar.gz` | die 10-Hz-Zeilen und Ereignisse der Engine-Läufe (je Strecke Basis, HEAD, zwei Kontrollen) |
