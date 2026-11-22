@@ -1,0 +1,17 @@
+# Belege zu AP-23 (Langzeittest und vollständige VFX-Regression)
+
+Beschreibung, Regeln, Zahlen und Befehle: [`../10-regression-tests.md`](../10-regression-tests.md), Teil A.
+
+| Datei | Inhalt |
+|---|---|
+| `freeze-static.json` | die 502 Dateien des Sprints gegen die geschützten Bereiche (RT-01) |
+| `freeze-headless.json`, `freeze-headless-pits.json` | die 32 Vergleiche des Hashes des Rennzustands: Basis `f4e953f` gegen HEAD und HEAD gegen HEAD mit der Effektschicht (RT-02, RT-03) |
+| `freeze-engine.json` | Engine alt gegen neu je Strecke mit den zwei A/A-Kontrollen (RT-04) |
+| `soak/<Lauf>.json` | alle Schnappschüsse eines Langzeitlaufs (Engine-Zähler, Hörer, Szenengraph, PSS/GPU, neue Log-Meldungen), `soak/<Lauf>.report.md` der Bericht mit den Regeln R1 bis R10 |
+| `raw/freeze-headless-logs.tar.gz` | die 48 Hash-Protokolle (eine Zeile je Rennsekunde) |
+| `raw/freeze-engine-cap.tar.gz` | die 10-Hz-Zeilen und Ereignisse der Engine-Läufe (je Strecke Basis, HEAD, zwei Kontrollen) |
+| `raw/soak-<Lauf>-engine.log.gz` | Engine-Logs der Läufe `standard`, `repeat`, `repeat-baseline`, `pits` |
+| `raw/F-01-rewind-error.txt` | die Meldung des Fundes F-01 aus dem Engine-Log |
+| `pictures/` | Montagen der Restart-Bilder (dritter Besuch aller Strecken; drei Besuche Iron Chorus samt dem Bild aus dem alten Anzeigepuffer) |
+
+Die Läufe `same-at-<Commit>` sind Zwischenstände der AP-22-Bisektion (`build/ap22/tree_<Commit>`), `*-baseline` der Stand `f4e953f`. Der Bericht eines Laufs entsteht mit `python3 tools/vfx_soak_report.py report <Verzeichnis>`.

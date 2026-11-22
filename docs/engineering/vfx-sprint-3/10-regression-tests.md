@@ -1,6 +1,238 @@
 # Sprint 3 — Regressionstests der VFX-Arbeit
 
-Stand: 2026-11-21 (bis AP-22). Diese Datei wächst mit den Paketen; AP-23 fasst sie zur vollständigen VFX-Regression zusammen. Hier steht, **was gegen welchen Fehler absichert**, wie es läuft und was es gemessen hat. Messwerte stehen in den Paketdokumenten.
+Stand: 2026-11-21 (AP-23). Diese Datei wuchs mit den Paketen; **Teil A (AP-23)** ist die vollständige VFX-Regression und der Langzeittest des Sprints, **Teil B** ist das Verzeichnis dessen, was in `./tools/validate` läuft, die Handwerkzeuge und die Ergebnisse je Paket (AP-04 bis AP-22). Hier steht, **was gegen welchen Fehler absichert**, wie es läuft und was es gemessen hat. Messwerte stehen in den Paketdokumenten.
+
+# Teil A — AP-23: Langzeittest und vollständige VFX-Regression
+
+Stand: 2026-11-22. Messbedingungen: Defold **1.14.1**, Debug-Engine (`build/engines/debug/combined`), Vulkan auf der **AMD Radeon 890M (RADV STRIX1)** unter Fedora 44 (aus dem Engine-Log jedes Laufs; der OpenGL-Lauf nennt kein GPU: `NOT MEASURED`), Fenster 1280×720, zwölf Fahrer (Quick-Race-Feld), Seed 731, ein Engine-Prozess zur Zeit, privates Xwayland. **Keine Leistungszahlen:** AP-22 hat gemessen, AP-23 prüft Stabilität und Unverändertheit. Rohdaten, Berichte und Bilder liegen in [`regression/`](regression/), die Befehle stehen in A.9.
+
+## A.1 Kurzfassung
+
+* **Status PARTIAL.** Der Langzeittest läuft stabil (kein Absturz, 0 Meldungen der Arten Shader, Factory, Partikel, Skript oder Grafik in **13 Engine-Läufen mit 163 Rennstarts**), der Gameplay-Freeze ist auf drei Wegen belegt, und es wurde **ein echter Sprint-3-Fehler gefunden und behoben** (F-01). Offen bleiben: die Engine-Bestätigung des Fixes (der Bildschirm war gesperrt, A.7), ein vollständiger Durchlauf des Standardplans, die zwölf Einzel-Sitzungen je Fahrer, der Audio-Smoke und ein stufenweiser Speicheranstieg, der **nicht** einem Sprint-3-Commit zugeordnet werden kann (F-02).
+* **F-01 (kritisch, behoben, Commit `fcd3315`):** In der **Riff-Rewind-Wiedergabe** brach `cheer.lua` jedes Bild mit `attempt to compare number with nil` ab (152 Meldungen in einem Lauf, `d.laps` fehlt in der Szene der Wiedergabe); alles nach `life.step` in diesem Bild (Präsentation, Effekte, Markierungen) wurde übersprungen. Seit AP-12/AP-18 vorhanden, von **keinem** Test gefangen, weil die Mock-Fahrer ein Feld `laps` hatten. Neuer Test `tests/vfx_playback.lua` baut die **echte** Wiedergabe-Szene aller fünf Strecken und scheitert auf dem alten Code mit genau der Meldung der Engine.
+* **Gameplay-Freeze belegt (A.4):** (1) statisch: von 502 geänderten Dateien berührt keine einen geschützten Bereich ohne benannte Ausnahme, `game.project` ist unverändert; (2) **Hash des gesamten Rennzustands** im selben Zwölf-Kart-Rennen in drei Armen (Basis `f4e953f`, HEAD, HEAD mit der ganzen Effektschicht): **32 von 32 Vergleichen identisch**, 5 566 Rennsekunden, 377 900 Hashes über 49 Schlüssel, 37 859 Bus-Ereignisse mit gleichen Summen, darunter ein Rennen über **11 Runden mit Wetter und 11 Boxenstopps**; (3) in der echten Engine alt gegen neu, **5 von 5 Strecken**, gemessen an zwei A/A-Kontrollen.
+* **Leak-/Cleanup-Nachweis (A.5):** der Szenengraph nach jedem Rennen ist **gleich dem ersten Menü nach einem Rennen** (Spielobjekte 14, Modelle 9, Partikel-Komponenten 0, Fabriken 0, Kollisionsobjekte 0), derselbe Start einer Strecke hat bei jedem Besuch **dieselben** Komponenten (15 Besuche, 10 Besuche derselben Strecke), die Hörer des Rennbusses sind bei jedem Rennen **103**, die Partikel-Effekte nie über 26 von 64 Emittern, Pause und Neustart fügen nichts hinzu, der GPU-Speicher ist von Besuch zu Besuch **gleich** (±0,5 %).
+* **Restrisiko Speicher (F-02):** der Prozessspeicher (PSS) steigt von Besuch zu Besuch **stufenweise** (5 bis 25 MiB, bis +23 % vom zweiten zum dritten Besuch einer Strecke), die Größe ist von Lauf zu Lauf verschieden, und er steigt **auch auf dem Stand vor Sprint 3** (`f4e953f`: +8 % im selben Plan). Die Zuordnung zu einem Commit gelingt nicht (der Stand von AP-06 wächst, der von AP-08 nicht, der von AP-12 wieder). Kein Absturz, keine Engine-Grenze erreicht; als Warnung und Restrisiko geführt, **nicht** als bewiesener Sprint-3-Fehler.
+
+## A.2 Methode und Regeln (vor den Zahlen festgelegt)
+
+**Gameplay-Freeze, drei Wege** (`tools/vfx_freeze.py`, `tools/vfx_freeze_hash.lua`):
+
+1. **Statik** (`static`): `git diff --name-status f4e953f HEAD` gegen die geschützten Bereiche (Fahrphysik, Rennablauf, KI/Rivalität, Wetter/Reifen/Boxen, Meisterschaft/Ergebnisse, Riff Rewind, Audio/Musik, Eingabe/Kamera/Koop, Reaktionen, `game.project`, UI/HUD von Sprint 2, Asset-Pipeline von Sprint 1). Eine Datei in einem geschützten Bereich ist ein **Befund**, außer sie steht mit Begründung in `EXCEPTIONS` (genau zwei, im Test festgenagelt).
+2. **Hash des Rennzustands** (`headless`): dasselbe Rennen (echte Rennlaufzeit `game.main.runtime`, analytischer Boden, Seed 731, zwölf Karts) in **drei Armen**: die Basis `f4e953f` (`git archive`), HEAD, HEAD mit der **ganzen Präsentationsschicht** darüber (`effects.bind/step`, `life.step` mit Cheer, Crowd, LOD, Fx, die Engine-API nachgebildet). Je Rennsekunde ein Hash **je Schlüssel** der Session (49 Schlüssel: `karts`, `race`, `ai`, `rivalry`, `incidents`, `weather`, `surface`, `puddle_state`, `pit`, `pit_log`, `pit_stats`, `tyre_*`, `strategy_time`, `scoring`, `rewind`, `routes`, `bus` …, die Konstanten `track`, `world`, `env` einmal). Basis gegen HEAD darf in **keinem** Schlüssel abweichen (auch nicht in der Zahl der Hörer des Busses); HEAD gegen HEAD mit Effekten nur in den zwei Schlüsseln, die der Sprint selbst anlegt (`cheer` = der Schwall der Arena, `bus` = seine Hörer). Dazu die Summen aller Bus-Ereignisse (was Audio, Rivalität, Schaden und Effekte erfahren).
+3. **Engine** (`engine`): dasselbe Rennen in der echten Engine (eine Binärdatei, Basis- und HEAD-Archiv, Seed 731, Autoplay, `racing.cap_log=1`), die 10-Hz-Zeilen aller zwölf Karts (Platz, Runde, Strecken-Meter, Querlage, Tempo, Flaggen, Position, Boxenzustand, Reifenzustand) und die Bus-Ereignisse. **Die Engine ist nicht deterministisch** (sie rechnet mit der echten Bildzeit): die A/A-Kontrolle (derselbe Stand zweimal) ist bis etwa 14 s bit-gleich und driftet danach unter 3 Metern. Deshalb wird Alt gegen Neu an **zwei** A/A-Kontrollen derselben Strecke gemessen: gleich im frühen Abschnitt (3 s), **dieselben Ereignisse** (jedes Ereignis jedes Fahrers gleich oft, Zeitversatz höchstens die doppelte Streuung der Kontrollen, mindestens 0,5 s), Drift des P95 der Strecken-Meter höchstens das **Doppelte** der schlechteren Kontrolle (mindestens 1,0).
+
+**Langzeit** (`tools/vfx_soak_run.py`, `tools/vfx_soak_report.py`): **ein** Engine-Prozess, die echte Shell-Route (Quick Race: Strecke wählen, Schwierigkeit, Ladebildschirm, Eröffnung, Esc überspringt sie, Rennen; Pause und Fortsetzen; RETRY; Pause → Strecken-Auswahl; Ergebnis-Seiten und deren Aktionen; Hauptmenü und zurück). Nach **jedem** Schritt ein Schnappschuss: Zähler der Engine (`profile_census`: Partikel-Effekte, Spielobjekt-Instanzen, Modelle, Fabriken, Zeichenaufrufe, Speicher), Lua-Halde, Zahl der Hörer **je Ereignis** des Rennbusses (`FX_BUS`, die einzige Änderung am Spiel: eine zusätzliche Entwicklungszeile in `render_benchmark.lua`), der Szenengraph (`/scene_graph`: Spielobjekte, Modelle, Fabriken, Partikel-Effekte, Kollisionsobjekte), PSS/RSS des Prozesses, GPU-Speicher (VRAM+GTT aus dem fdinfo des amdgpu-Treibers), neue ERROR-/WARNING-Zeilen nach Art, Restart-Bilder (gegen das erste Bild derselben Strecke geprüft und bei einem alten Anzeigepuffer wiederholt).
+
+| Regel | Bedeutung (FAIL = Fehler, WARN = ansehen) |
+|---|---|
+| R1 | der Prozess lebt bis zum Ende, jeder Schritt gelingt (Absturz, Skript-/Ressourcenfehler der Engine, ein Schritt, der nicht ausführbar war) |
+| R2 | keine ERROR-/WARNING-Zeile der Arten **Shader, Factory, Partikel, Skript, Grafik** (Art `other`: WARN) |
+| R3 | die Hörer des Rennbusses: bei jedem Rennen einer Strecke **dieselbe** Zahl je Ereignis (ein Neubinden, das stapelt, wächst) |
+| R4 | nichts lebt nach einem Rennen weiter: der Szenengraph eines **Menüs nach einem Rennen** hat in keinem Wert mehr als das erste Menü nach einem Rennen |
+| R5 | derselbe Start derselben Strecke hat bei jedem Besuch **dieselbe** Szene (Komponenten im Graphen gleich, Instanzen und Modelle ±2 %, Fabriken gleich) |
+| R6 | kein Wachstum des Speichers von Besuch zu Besuch: der **erste** Besuch bezahlt das Laden (INFO), erst ab dem **dritten** zählt ein Anstieg: bis +5 % PASS, bis +10 % WARN, mehr FAIL; die Lua-Halde ist müllgesammelt (schwankt von Besuch zu Besuch bis 46 %) und wird nur im Trend R10 beurteilt |
+| R7 | ein Neustart gibt denselben Start: Effekte ±25 % (mindestens ±6), Instanzen ±2 % gegen den ersten Start der Strecke |
+| R8 | eine Pause fügt nichts hinzu: Effekte im Pausenbild höchstens 1,5-mal die davor |
+| R9 | innerhalb eines langen Rennens bleiben Instanzen und Modelle ±2 %, nie mehr als **64** Effekte lebendig (Emitter-Grenze des Projekts, nur gelesen) |
+| R10 | über fünf und mehr Besuche **einer** Strecke (Plan `same`): der Trend der kleinsten Quadrate von PSS am Rennstart und Lua-Halde ab dem zweiten Besuch, als Anteil am Mittel: bis +5 % PASS, bis +10 % WARN, mehr FAIL (Lua-Halde doppelt) |
+
+**Was die Regeln seit dem ersten Lauf geändert hat** (offen gesagt, weil es nach dem Ansehen von Zahlen geschah): R6 verglich zuerst den ersten mit dem zweiten Besuch und meldete +55 % als FAIL; das ist das Laden der Strecke, das die Engine behält (der Stand vor Sprint 3 zeigt dasselbe), deshalb zählt erst der Wechsel ab dem dritten Besuch. Die Lua-Halde wurde von R6 nach R10 verlegt, weil derselbe Zustand um bis zu 46 % schwankt. Der Engine-Vergleich nahm zuerst Zeit und Reihenfolge der Ereignisse exakt (die A/A-Kontrolle zeigte Versatz von einem Bild) und eine Kontrolle (die Streuung zwischen zwei Kontrollen derselben Strecke lag zwischen 0,5 und 2,2); beides wurde auf die jetzige Form gebracht, **ohne neue Messung der Alt/Neu-Läufe**. Jede Regel hat einen Test, der auf einem dafür gebauten Lauf anschlägt (`tests/test_vfx_soak.py`, 52 Tests, **36 absichtliche Fehler in den Werkzeugen, alle gefangen**).
+
+## A.3 Szenario-Matrix
+
+Status nur für **tatsächlich ausgeführte** Läufe. `PASS` = die Regeln des Laufs bestanden, `PARTIAL` = ein Teil bestanden, ein Teil nicht ausgeführt oder mit Warnung, `FAIL` = ein Fehler gefunden, `NOT TESTED` = nicht ausgeführt, `BLOCKED` = nicht ausführbar. Pfade beziehen sich auf [`regression/`](regression/).
+
+| ID | Szenario | Ablauf (reproduzierbar, Befehle in A.9) | Status | Beleg |
+|---|---|---|---|---|
+| RT-01 | Statik: berührt der Sprint geschützte Bereiche? | `vfx_freeze.py static` | **PASS** | `freeze-static.json`: 502 Dateien, **0** geschützte ohne Ausnahme, 2 benannte Ausnahmen (A.4), `game.project` unverändert |
+| RT-02 | Rennzustand Basis `f4e953f` gegen HEAD, 5 Strecken, trocken 120 s, Wetter 120 s, bis zur Flagge (240–306 s), dazu 11 Runden mit Wetter (854 s) | `vfx_freeze.py headless` | **PASS** | `freeze-headless.json`, `freeze-headless-pits.json`: 16 Läufe, jeder Schlüssel jede Sekunde gleich |
+| RT-03 | HEAD gegen HEAD mit der ganzen Effektschicht, dieselben 16 Läufe | `vfx_freeze.py headless` (Arm `head_vfx`) | **PASS** | dieselben Dateien; nur `cheer` und `bus` weichen ab (A.4) |
+| RT-04 | Rennen in der echten Engine alt gegen neu, 5 Strecken | `vfx_freeze.py engine` | **PASS** | `freeze-engine.json`: Ereignisse gleich (177/189/162/152/180), Drift im Rahmen der A/A-Kontrollen |
+| RT-05 | **Audio/Musik** unverändert | RT-01 (kein Audio-Modul geändert, die eine Datei `audio/presentation.lua` ist Shader-Palette), RT-02/03 (Bus-Summen), RT-23 | **PARTIAL** | statisch und per Hash belegt; `./tools/defold audio-smoke` in der Warteschlange, **nicht ausgeführt** (Bildschirm gesperrt, A.7) |
+| RT-06 | **Fahrphysik, Kollision** unverändert | RT-01 (`body.script` nur zusätzliche Nutzlastfelder), RT-02 (`karts`, `routes`, `fall`, `offtrack`), RT-04, `./tools/defold smoke` | **PASS** | der Bullet-Kollisionstest aus AP-09 (5 Strecken) wurde **nicht** wiederholt: `body.script` ist seitdem unverändert (`git diff 84c5fce HEAD -- game/core/kart` leer) |
+| RT-07 | **KI, Rivalitäten** unverändert | RT-02: Schlüssel `ai`, `rivalry`, `incidents`, `claims`, Bus-Ereignisse `rivalry_change`, `race_incident` | **PASS** | gleiche Hashes und Summen in allen 16 Läufen |
+| RT-08 | **Wetter, Reifenverschleiß, Boxenstrategie** unverändert | RT-02, Wetterläufe und das 11-Runden-Rennen: `weather`, `surface`, `puddle_state`, `puddles`, `pit`, `pit_log`, `pit_stats`, `tyre_*`, `strategy_time` | **PASS** | 11 Boxenstopps (`pit_release` 11, `pit_stop_done` 11), 13 `tyre_damage`, 5 `weather_change` in einem Rennen, in allen drei Armen gleich |
+| RT-09 | **Resultate, Meisterschaft** unverändert | RT-02: `race.drivers` (Platz, Runden, Zielzeit), `scoring`; die Ergebnis-Seiten der Shell sind Sprint 2 | **PARTIAL** | das Rennergebnis ist per Hash belegt; die Seiten der Shell wurden im Langzeitlauf nur **befahren** (A.5), nicht auf ihren Inhalt geprüft |
+| RT-10 | **Riff Rewind** | Aufzeichnung: Schlüssel `rewind` in RT-02; Wiedergabe in der Engine: `vfx_rewind_capture.py` | **FAIL → behoben, Bestätigung offen** | F-01 (A.6); Test `tests/vfx_playback.lua` besteht; die Engine-Bestätigung **nicht ausgeführt** |
+| RT-11 | Langzeit „Standard“: 5 Strecken mit je 2 Pausen und 2 RETRY, Strecke wiederholt, Hauptmenü hin und zurück, **volles Rennen** zur Flagge, Ergebnisse, RETRY aus den Ergebnissen | `vfx_soak_run.py --plan standard` | **PARTIAL** | `soak/standard.*`: Zyklen 1 bis 7 vollständig, Zyklus 8 bis zum Podium; abgebrochen durch einen Fehler des Werkzeugs (Name der Ergebnis-Aktion, behoben); R2–R5, R7–R9 PASS |
+| RT-12 | Wiederholung: 5 Strecken **dreimal** hintereinander (15 Besuche) mit Pause und RETRY | `--plan repeat` | **PARTIAL** | `soak/repeat.*`: R1–R5, R7–R9 PASS, **R6 WARN/FAIL** (Speicher, F-02); dasselbe auf dem Stand vor Sprint 3: `soak/repeat-baseline.*` R6 WARN |
+| RT-13 | Dieselbe Strecke **zehnmal** (Cathedral) | `--plan same` | **PARTIAL** | `soak/same.*`: R1–R5, R9 PASS, R10 PSS PASS (+2,7 %), Lua-Halde WARN (Trend +18 %, im Rauschen der Müllsammlung) |
+| RT-14 | Regen (`heavy_rain`), 4 Zyklen, Streckenwechsel, Hauptmenü | `--plan rain` | **PASS** | `soak/rain.*` |
+| RT-15 | Schnee (`heavy_snow`), 4 Zyklen | `--plan snow` | **PARTIAL** | `soak/snow.*`: alle Regeln PASS außer R6 **WARN** (PSS +9,7 % beim dritten Besuch von Frostfire Run) |
+| RT-16 | **Boxenstopps:** ein Rennen über 9 Runden (Encore) mit Wetter bis zur Flagge, Podium, zurück | `--plan pits` | **PASS** | `soak/pits.*`: **13 Boxenstopps** der KI-Fahrer, 8 Schnappschüsse im Rennen, Instanzen 2025–2026, Effekte höchstens 18 |
+| RT-17 | OpenGL (Rückfall des Releases) | `--plan gl --backend opengl` | **PASS** | `soak/gl.*`: 2 Zyklen, 0 Meldungen; das GPU des OpenGL-Weges ist im Log nicht genannt (`NOT MEASURED`) |
+| RT-18 | **Fahrerwechsel** | im Quick Race gibt es **keinen** Fahrerwechsel (`roster.default_player()`); die Wahl gibt es nur in der Meisterschaft (Sprint 2) | **NOT TESTED** (im Prozess); die zwölf Einzel-Sitzungen (je ein Fahrer als Mensch) liefen **nicht** (Bildschirm gesperrt) | in **jedem** Rennen fahren alle zwölf Fahrer und Karts mit |
+| RT-19 | **Boxenstopp des Spielers** | der Spieler-Kart wird im Autoplay von der KI gefahren und fragt nie nach einem Stopp (`runtime.lua`: die Taste zählt nur ohne Autoplay) | **NOT TESTED** | die zwölf Karts stoppen sonst alle (RT-16) |
+| RT-20 | Koop (zwei Menschen) | — | **NOT TESTED** | |
+| RT-21 | Bilder: Sortierung, Renderfehler | die 15 Restart-Bilder des Wiederholungslaufs und die der Standard- und Zehnmal-Läufe: alle gegen das erste Bild ihrer Strecke gemessen, die Bilder des dritten Besuchs aller fünf Strecken und mehrere weitere angesehen (Montagen in `regression/pictures/`) | **PASS** (mit einer Einschränkung) | keine verdeckten Karts, Strecken, Banner oder HUD-Teile gesehen, Partikel liegen vor den Tribünen, hinter dem HUD; **ein** Bild zeigte die Vorstrecke (Frostfire Run, Uhr 0:04.35) statt der laufenden (Iron Chorus), obwohl Log und Szenengraph Iron Chorus meldeten: der **Anzeigepuffer** des verschachtelten Xwayland war alt. Das Werkzeug prüft jetzt jedes Bild gegen das erste der Strecke (RMSE ≤ 0,28) und nimmt es bis zu dreimal neu (A.6, F-03) |
+| RT-22 | Log-Scan: Shader-Warnungen, Factory-Fehler, Skriptfehler, Grafik | in jedem Lauf (R2) | **PASS** | **0** Zeilen der Arten Shader/Factory/Partikel/Skript/Grafik in allen Läufen außer der Wiedergabe (F-01) |
+| RT-23 | `./tools/validate`, `./tools/defold build`, `./tools/defold smoke` | Standard | **PASS** | Validate 532 s, 141 Lua-Module, 587 Python-Tests; Build 0 Fehler; `RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps` |
+| RT-24 | Release-Engine / das Linux-ZIP von heute | — | **NOT TESTED** | das ZIP (`22bdc7d`) wurde gebaut und per Prüfsumme geprüft, **nicht gestartet**; der Langzeittest lief auf der Debug-Engine |
+
+## A.4 Gameplay-Freeze: die Zahlen
+
+### A.4.1 Statik (`regression/freeze-static.json`)
+
+502 Dateien zwischen `f4e953f` und HEAD (361 davon unter `docs/engineering`, der Rest: Effekt- und Render-Code in 36 Spieldateien, Werkzeuge, Tests, drei Assets). **Geschützter Bereich ohne Ausnahme berührt: 0.** `game.project`: unverändert. Zwei benannte Ausnahmen:
+
+| Datei | Warum erlaubt |
+|---|---|
+| `game/core/kart/body.script` | AP-09: zusätzliche Nutzlastfelder `px,py,pz,nx,nz` an den zwei Wand-Ereignissen; die Reaktion darunter liest sie nicht (Zeilen im Test festgenagelt); der Bullet-Kollisionstest lief danach auf allen fünf Strecken (AP-09). `game/core/kart` und `game/main/runtime.lua` sind seitdem unverändert |
+| `game/core/audio/presentation.lua` | trotz des Ordnernamens die **Shader-Palette** (emissive Energie und Puls); gelesen nur von `life.lua` und `render/lighting.lua`, kein Audio- oder Musikmodul ruft `values` auf (`grep`: sechs Leser, keiner im Audio) |
+
+### A.4.2 Hash des Rennzustands (`regression/freeze-headless*.json`)
+
+Dieselbe Rennlaufzeit, Seed 731, zwölf Karts, drei Arme. **32 von 32 Vergleichen bestehen** (16 Läufe × „Basis gegen HEAD“ und „HEAD gegen HEAD mit Effekten“), **5 566 Rennsekunden**, 48 Hash-Protokolle, **377 900 Hashes** über **49 Schlüssel**.
+
+| Strecke | trocken | Wetter | bis zur Flagge (3 Runden Warm-Up) | 11 Runden mit Wetter |
+|---|---|---|---|---|
+| Iron Chorus | 120 s | 120 s | 239 s, alle 12 im Ziel | **854 s, 11 Boxenstopps**, alle 12 im Ziel |
+| Razorline Riot | 120 s | 120 s | 246 s | — |
+| Into the Cathedral | 120 s | 120 s | 305 s | — |
+| Thunderforge | 120 s | 120 s | 306 s | — |
+| Frostfire Run | 120 s | 120 s | 303 s | — |
+
+* **Basis gegen HEAD: kein Schlüssel weicht in irgendeiner Sekunde ab**, auch `bus` (die Zahl der Hörer je Ereignis) nicht, und die Summen aller Bus-Ereignisse sind gleich (**37 859** Emits in 16 Läufen, 40 Arten, darunter `pit_release`, `pit_stop_done`, `tyre_damage`, `weather_change`, `race_incident`, `rivalry_change`, `significant_collision`, `drift_start`, `jump`, `land`: alles, was Audio, Rivalität, Schaden und die Effekte erfahren).
+* **HEAD gegen HEAD mit der ganzen Präsentationsschicht** (Effekte, Cheer, Crowd, LOD, Fx darübergelegt): nur `cheer` (der Schwall, den **nur** die Effekte schreiben) und `bus` (ihre Hörer) weichen ab; **alle anderen 47 Schlüssel sind in jeder Sekunde gleich.** Die Effekte lesen das Rennen und schreiben es nicht.
+* **Die Werkzeuge sind geprüft** (`tests/test_vfx_soak.py`): das Hash-Skript läuft echt (zwei Läufe geben dieselben Hashes, ein anderer Seed andere, die ganze Effektschicht verändert das Rennen nicht), und die Vergleichsfunktion findet auf synthetischen Protokollen jede veränderte Schlüsselsekunde, jede fehlende Sekunde, einen anderen Ausgang und andere Bus-Summen.
+* **Grenzen:** das Rennen läuft auf dem analytischen Boden (ohne Bullet-Wände, die Wand-Ereignisse stammen aus dem Engine-Weg, A.4.3), die Shell (Ergebnis-Seiten, Belohnungen, Meisterschaft) ist nicht Teil des Hashes, Audio wird **nicht gehört**: belegt ist, dass **die Eingaben des Audio** (Bus, Rennzustand, Dateien) gleich sind.
+
+### A.4.3 Die echte Engine, alt gegen neu (`regression/freeze-engine.json`)
+
+Die 10-Hz-Zeilen aller zwölf Karts und die Bus-Ereignisse, bis zu 100 s Rennzeit je Lauf (ausgewertet 90 bis 99 s, soweit der Logger Zeilen schrieb), Autoplay, Seed 731. Je Strecke **vier Läufe**: Basis, HEAD und zwei weitere HEAD als Kontrollen.
+
+| Strecke | Ereignisse alt/neu | früher Abschnitt (≤ 3 s) gleich | Zeitversatz der Ereignisse A/B (A/A) | Drift P95 A/B | Drift P95 A/A | erlaubt | Urteil |
+|---|---|---|---|---|---|---|---|
+| Iron Chorus | 177 / 177 | ja | 0,00 s (0,00 / 0,00) | 1,1 | 2,1 und 1,7 | 4,2 | **PASS** |
+| Razorline Riot | 189 / 189 | ja | 0,01 s (0,01 / 0,00) | 1,2 | 1,5 und 1,8 | 3,6 | **PASS** |
+| Into the Cathedral | 162 / 162 | ja | 0,00 s | 1,7 | 1,7 und 1,7 | 3,4 | **PASS** |
+| Thunderforge | 152 / 152 | ja | 0,00 s | 1,7 | 1,3 und 0,5 | 2,6 | **PASS** |
+| Frostfire Run | 180 / 180 | ja | 0,00 s | 1,7 | 0,8 und 2,2 | 4,4 | **PASS** |
+
+Die Ereignisse sind **die, die beide Stände protokollieren** (der ältere Logger kennt `drift_start` nicht). Das Urteil kam nicht auf Anhieb: mit der ersten, strengeren Fassung (Ereignisse bit-gleich in Zeit und Reihenfolge, **eine** Kontrolle) schlugen Razorline Riot (ein Ereignis ein Bild später) und Frostfire Run (Drift 1,7 gegen 0,8 der **einen** Kontrolle) an; beide Streuungen kommen auch **zwischen zwei Läufen desselben Standes** vor (Kontrolle Frostfire Run: 0,8 und 2,2). Die Regel wurde daraufhin auf die jetzige Form gebracht (A.2); das ist **nach** dem Ansehen der Zahlen geschehen und steht deshalb hier.
+
+## A.5 Langzeit: Leaks, hängende Emitter, Hörer, Zähler
+
+### A.5.1 Die Läufe (`regression/soak/<Name>.json` und `<Name>.report.md`)
+
+| Lauf | Plan | Stand | Zyklen / Rennstarts | Wanduhr | Urteil | Anmerkung |
+|---|---|---|---|---|---|---|
+| `standard` | 5 Strecken je 2 Pausen + 2 RETRY, Frostfire zweimal + Hauptmenü, **volles Rennen** Iron Chorus (Ergebnisse, RETRY aus den Ergebnissen), volles Rennen Cathedral | HEAD | 8 von 10 | 28 min | R1 FAIL (Werkzeug), sonst PASS | Abbruch im Zyklus 8 nach dem Podium: die Ergebnis-Seite bietet `results_tracks`, nicht `track_select` (Werkzeugfehler, behoben) |
+| `repeat` | 5 Strecken **dreimal**, je Pause + RETRY | HEAD | 15 / 30 | 27 min | R6 FAIL/WARN | F-02 |
+| `repeat-baseline` | derselbe Plan | `f4e953f` | 15 / 30 | 27 min | R6 WARN | derselbe Anstieg auf dem Stand vor Sprint 3 (nur die Zeile `FX_BUS` fehlt dort) |
+| `same` | **eine** Strecke (Cathedral) zehnmal | HEAD | 10 / 10 | 8 min | WARN | R10: PSS +2,7 %, Lua-Halde +18 % (Müllsammlung) |
+| `same-baseline` | dasselbe | `f4e953f` | 10 / 10 | 8 min | **PASS** | PSS +0,3 % |
+| `same-off` | dasselbe, `racing.cap_fx_arena_off=1` | HEAD | 10 / 10 | 8 min | WARN | PSS +6,0 % mit **abgeschalteter** Atmosphäre |
+| `same-at-575dea3`, `-744438c`, `-b8f7dbf` | dasselbe auf drei Zwischenständen der AP-22-Bisektion (AP-08, AP-12, AP-06) | Zwischenstände | je 10 / 10 | je 8 min | siehe F-02 | |
+| `pits` | **ein** Rennen über 9 Runden mit Wetter bis zur Flagge, Podium, zurück | HEAD | 1 / 1 | 14 min | **PASS** | **13 Boxenstopps** der Fahrer, 777 s Rennzeit |
+| `rain` | `heavy_rain`: Iron Chorus (2 RETRY), Razorline, Thunderforge, Iron Chorus + Hauptmenü | HEAD | 4 / 7 | 11 min | **PASS** | |
+| `snow` | `heavy_snow`: Frostfire (2 RETRY), Frostfire, Cathedral, Frostfire + Hauptmenü | HEAD | 4 / 7 | 11 min | WARN | R6 PSS +9,7 % beim dritten Besuch Frostfire |
+| `gl` | OpenGL: Iron Chorus, Frostfire + Hauptmenü | HEAD, OpenGL | 2 / 4 | 4 min | **PASS** | GPU nicht genannt |
+
+In diesen Läufen: **630 Schnappschüsse**, **0** Zeilen der Arten Shader/Factory/Partikel/Skript/Grafik (R2), kein Absturz, der Prozess lebte in jedem Lauf bis zum Ende.
+
+### A.5.2 Nachweis der Aufräum-Stabilität
+
+| Prüfung | Ergebnis | Regel, Beleg |
+|---|---|---|
+| **Szenengraph nach dem Rennen** = Menü | nach **jedem** Rennen (Pause → Strecken-Auswahl, nach RETRY, nach dem Zieleinlauf, nach dem Hauptmenü) hat der Graph **14 Spielobjekte, 9 Modelle, 0 Fabriken, 0 Partikel-Komponenten, 0 Kollisionsobjekte** (vor dem ersten Rennen 13: die Shell lädt ihre Bühne auf dem Rückweg); GPU-Speicher des Menüs nach dem Rennen = vor dem Rennen (±0,5 %, nach einem **vollen** Rennen mit Podium 6 bis 20 MiB mehr; ob das einmalig ist, zeigt erst der Plan `standard` in voller Länge, A.7) | R4 PASS in allen 13 Läufen |
+| **Kein hängender Emitter** | Partikel-Effekte im Menü: **0** (der Graph enthält keine Partikel-Komponente); im Rennen nie mehr als **26** von 64 Emittern (Spitze im Plan `standard`), im 9-Runden-Rennen höchstens 18 | R4, R9 |
+| **Doppelte Hörer** | die Hörer des Rennbusses sind bei **jedem** Rennen und nach **jedem** Neustart genau **103** (je Ereignis gleich, z. B. `land` 9, `jump` 5, `significant_collision` 10) auf allen fünf Strecken; vier davon kommen erst mit dem Rennstart dazu (`rivalry_change`, `rivalry_resolved`, `recovery`, `tyre_damage`: Rivalität und Schaden, nicht Sprint 3) | R3 PASS in jedem Lauf |
+| **Wachsende Partikelzahl, Factory-Fehler** | derselbe Start derselben Strecke hat bei **jedem** Besuch dieselben Komponenten: Iron Chorus 2 025 Objekte / 270 Modelle / 127 Fabriken / 87 Partikel / 1 093 Kollisionsobjekte, Razorline 2 092 / 290 / 135 / 104 / 1 113, Cathedral 2 121 / 283 / 137 / 95 / 1 147, Thunderforge 1 823 / 278 / 140 / 34 / 925, Frostfire 2 123 / 292 / 137 / 99 / 1 160 (alle gleich den Werten aus AP-13 bis AP-16); innerhalb eines Rennens ±1 Objekt; 0 Factory-Meldungen | R5, R9 PASS |
+| **Neustart und Pause** | 3 s nach RETRY: Instanzen **gleich** dem ersten Start der Strecke, Effekte innerhalb ±1 gegen den ersten Start; im Pausenbild nie mehr Effekte als davor | R7, R8 PASS in jedem Lauf |
+| **Falsche Sortierung** | Bilder (RT-21): keine verdeckten Karts, Banner, HUD; der Tiefentest der Partikel ist durch AP-14 und `tests/test_vfx_depth.py` gesichert | RT-21 |
+
+### A.5.3 Speicher (R6, R10) und F-02
+
+**Was sicher ist:** (a) Das **Laden** einer Strecke kostet beim ersten Besuch 100 bis 250 MiB, die die Engine behält (RSS im Menü nach dem ersten Besuch 375 MiB gegen 110 MiB am Start, nach dem ersten Besuch jeder weiteren Strecke bis 551 MiB): auf Basis und HEAD gleich (375 MiB nach dem ersten Besuch in beiden Läufen). (b) **GPU-Speicher** (VRAM+GTT): bei jedem Besuch derselben Strecke gleich (±0,5 %), Basis und HEAD in jeder Strecke auf 2 MiB gleich: 414/415, 529/528, 296/296, 319/319, 315/317 MiB. (c) Szenengraph, Fabriken, Hörer: konstant (A.5.2).
+
+**Was schwankt:** der **Prozessspeicher** (PSS) beim Start derselben Strecke steigt von Besuch zu Besuch in **Stufen**, nicht linear:
+
+| Plan `repeat` (PSS beim Rennstart in MiB, Besuch 1 / 2 / 3) | Iron Chorus | Razorline | Cathedral | Thunderforge | Frostfire |
+|---|---|---|---|---|---|
+| HEAD | 367 / 510 / 558 | 547 / 591 / 613 | 498 / 472 / **581** | 450 / 484 / 492 | 469 / 484 / 491 |
+| `f4e953f` | 366 / 531 / 574 | 551 / 607 / 641 | 484 / 574 / 539 | 500 / 574 / 545 | 519 / 574 / 545 |
+
+| Plan `same` (Cathedral zehnmal, **anonymer** Speicher beim Rennstart in MiB) | Besuch 1 … 10 | Steigung ab Besuch 2 |
+|---|---|---|
+| `f4e953f` (Basis) | 214 237 236 236 236 237 237 237 237 237 | +0,10 MiB je Besuch |
+| HEAD | 214 236 237 238 239 239 239 239 245 245 | +1,03 |
+| HEAD, Atmosphäre aus (`cap_fx_arena_off=1`) | 215 229 230 230 239 240 240 241 245 248 | +2,40 |
+| Stand AP-08 (`575dea3`) | 215 237 237 238 238 238 238 238 238 239 | +0,18 |
+| Stand AP-12 (`744438c`) | 214 231 231 230 244 245 245 248 248 248 | +2,60 |
+| Stand AP-06 (`b8f7dbf`) | 213 226 243 243 243 243 243 250 250 252 | +2,32 |
+
+**Einordnung:** (1) Der **Basisstand zeigt denselben Anstieg** im Plan `repeat` (+8 % vom zweiten zum dritten Besuch von Iron Chorus; Warnungen auch bei Razorline). (2) Im Plan `same` wächst der Basisstand in **diesem** Lauf nicht, die anderen schon, aber die Reihenfolge der Zwischenstände ist **nicht** die der Commits: AP-06 wächst, das spätere AP-08 nicht, das spätere AP-12 wieder. Ein Commit als Ursache ist damit nicht belegt; die Stufen (5 bis 13 MiB auf einmal) sehen nach dem Speicherverwalter oder der Lua-Halde aus, nicht nach einem Objekt, das je Rennen übrig bleibt (Szenengraph, Hörer, Fabriken und GPU-Speicher sind konstant). (3) Mit der **abgeschalteten** Atmosphäre wächst HEAD genauso: die Atmosphäre (AP-12 bis AP-18) ist es nicht. (4) Die **Wiederholung** der Läufe `same` auf Basis und HEAD (Rauschen von Lauf zu Lauf) steht aus (A.7), ohne sie ist „Basis +0,1 gegen HEAD +1,0“ **ein** Lauf gegen **einen**.
+
+**Bewertung:** Restrisiko, keine bewiesene Regression. Folge für den Spieler: bei jedem Besuch derselben Strecke **bis zu 25 MiB** mehr Prozessspeicher (gemessen bis zehn Besuche +9 bis +30 MiB), kein Absturz in 107 und 42 Schnappschüssen, keine Engine-Grenze berührt (`rmtp_Memory` höchstens 663 MiB in allen Läufen). Zu klären (offen): **Wiederholungsläufe auf Basis und HEAD** (Rauschen), danach gegebenenfalls die Zwischenstände AP-09 und AP-10.
+
+## A.6 Funde
+
+| ID | Befund | Art | Status |
+|---|---|---|---|
+| **F-01** | **Riff-Rewind-Wiedergabe: `ERROR:SCRIPT: game/core/environment/cheer.lua:53: attempt to compare number with nil`** in **jedem** Bild der Wiedergabe (152 Meldungen in einem Lauf auf Razorline Riot), aufgerufen aus `life.step` (`game/main/rewind.lua:69`). Die Szene der Wiedergabe (`game/core/rewind/playback.lua`) gibt ihren Fahrern nur `{finished=false}`: keine Runden, keine Plätze; `cheer.step` las `d.laps` für den Schwall der letzten Runde. Alles, was in diesem Bild **nach** `life.step` kam (`presentation.step`, `effects.step`, Wetter-Markierungen), wurde übersprungen. Seit AP-12 (Iron Chorus) und AP-18 (alle fünf Strecken). `crowd.lua` bricht in einer Wiedergabe seit AP-17 früh ab, `cheer.lua` tat es nicht | **Sprint-3-Fehler, kritisch** (Skriptfehler im laufenden Spiel, Effekte der Wiedergabe tot, Log-Flut) | **behoben**, Commit `fcd3315`: `cheer.step` überspringt in einer Wiedergabe den Ereignis-Block und lässt den Schwall nur abklingen. Test `tests/vfx_playback.lua` (133. Modul, 280 Prüfungen): baut die **echte** Wiedergabe-Szene aller fünf Strecken mit dem Produktionscode und steppt `life.step`, Präsentation und Effekte sechs Sekunden, mit nicht beendetem und mit beendetem Menschen-Fahrer; **schlägt auf dem alten `cheer.lua` mit der Meldung der Engine an** und besteht jetzt. **Engine-Bestätigung: `NOT TESTED`** (A.7) |
+| **F-01b** | **Warum kein Test es fing:** die Tests von AP-12 und AP-18 simulieren die Wiedergabe mit `session.rewind_playback=true` auf einer **Mock-Session, deren Fahrer ein Feld `laps` haben**. Die Wiedergabe-Szene der Produktion hat es nicht | Lücke der Absicherung | durch `tests/vfx_playback.lua` geschlossen (echte Szene statt Mock); Lehre: Tests von „Wiedergabe“-Fällen müssen die echte Szene bauen |
+| **F-02** | Stufenweiser Anstieg des Prozessspeichers von Besuch zu Besuch (A.5.3) | Restrisiko, **nicht** einem Sprint-3-Commit zuzuordnen (Stand vor Sprint 3 zeigt es im Plan `repeat` auch) | **offen**, Wiederholungsläufe stehen aus |
+| F-03 | **Werkzeug:** der **Anzeigepuffer** des verschachtelten Xwayland lieferte für ein Restart-Bild das Bild der Vorstrecke (Log, Szenengraph und Uhr der Engine meldeten die richtige Strecke) | Messmethode, kein Spielfehler | Werkzeug prüft jedes Bild gegen das erste der Strecke (RMSE ≤ 0,28, gemessen: richtige Bilder 0,10 bis 0,20, falsche 0,34 bis 0,35) und wiederholt bis zu dreimal; Test mit gestellten Bildern |
+| F-04 | **Werkzeug:** Esc, **nachdem** die Eröffnung zu Ende war, öffnete die Pause des Rennens (der erste Standardlauf stand dann bei Sekunde 6 und wartete); ein Schnappschuss zwischen Eröffnung und Esc (Census-Wartezeit) ließ die Eröffnung auslaufen | Messmethode | der Treiber nimmt zwischen Eröffnung und Esc nichts auf, drückt Esc nur bei laufender Eröffnung und prüft danach, dass keine Pause offen ist; `pause_open` verweigert sich außerhalb von `RACE` |
+| F-05 | **Werkzeug:** (a) die Ergebnis-Seite bietet `results_tracks`, nicht `track_select`; (b) die Schwierigkeit wird nach der Karte der Engine (`committed=…`) gewählt, nicht geraten; (c) `vfx_rewind_capture.py` wartete weder auf das Entsperren noch auf die erste Ansicht (drei Läufe scheiterten daran) | Werkzeug | behoben |
+| F-06 | **Messmethode:** die Engine ist nicht deterministisch (zwei Läufe desselben Standes sind nur etwa 14 s bit-gleich); ein strenger Alt/Neu-Vergleich der Engine ist deshalb nur gegen A/A-Kontrollen sinnvoll (A.2) | Methode | festgehalten |
+
+## A.7 Restrisiko, nicht Getestetes, Blocker
+
+**Bildschirmsperre:** ab etwa 01:45 war der Bildschirm gesperrt (`kscreenlocker`, `screen_ok=False`); die Engine-Läufe mit Tastenfolge (Soak, Rewind, Freeze) warten dann auf das Entsperren (eine gesperrte Anzeige drosselt das verschachtelte Display auf 1 Bild/s und verwirft die Tasten). **Nicht ausgeführt, weil gesperrt:**
+
+* **die Engine-Bestätigung von F-01** (`vfx_rewind_capture.py`, Razorline Riot, Wiedergabe der fünf Höhepunkte, zusätzlich Iron Chorus und OpenGL auf Cathedral): **`NOT TESTED`**. Belegt ist der Fix durch den Test mit der **echten** Szene (schlägt vorher an, besteht jetzt), nicht durch eine Wiedergabe in der Engine;
+* der **vollständige Plan `standard`** (der erste Lauf endete im Zyklus 8 durch einen Werkzeugfehler): **PARTIAL**;
+* die **zwölf Einzel-Sitzungen** je Fahrer (`--all-drivers`): **`NOT TESTED`**;
+* `./tools/defold audio-smoke --mode race`: **`NOT TESTED`** (der Test spielt in eine isolierte PipeWire-Senke `riff_audio_test`, nicht über die Lautsprecher, und steht hinter den Engine-Läufen in der Warteschlange);
+* die **Wiederholungsläufe** zu F-02 (`same` auf Basis und HEAD, je zwei weitere);
+* die Zwischenstände AP-09 und AP-10 der Bisektion.
+
+**Dauerhaft nicht abgedeckt:** Boxenstopp des **Spielers** (im Autoplay gibt es keinen), Fahrerwechsel im laufenden Prozess (im Quick Race nicht vorgesehen), **Koop**, die **Release-Engine** und das Linux-ZIP, Steam-Deck (Vorgabe: nicht vorwegnehmen), 1280×800 (der Langzeittest lief in 1280×720), die Anzeige der Ergebnis-Seiten der Shell auf Inhalt (Sprint 2), **GPU-Zeiten** (kein Gegenstand dieses Pakets).
+
+**Restrisiko für die Sprint-Freigabe:** (1) F-01 ist behoben und per Test belegt, **aber nicht in der Engine bestätigt**; (2) F-02 ist ein Warnbefund ohne Ursache; (3) die Engine-Läufe sind **eine Maschine, eine GPU, Debug-Engine**; (4) die Tests des Sprints hatten eine Lücke (F-01b), die **ähnliche** Fälle bergen kann: jede Stelle des Sprints, die `session.race.drivers[i]` liest, ist in der Wiedergabe zu prüfen. `grep` findet sie in `cheer.lua` (jetzt geschützt), `crowd.lua` (früh abgebrochen) und `passes.lua` (nur nach beiden Wächtern erreichbar); `tests/vfx_playback.lua` steppt alle drei in der echten Szene.
+
+## A.8 Befehle (Reproduktion)
+
+Alle Engine-Befehle laufen mit **entsperrtem** Bildschirm, ein Engine-Lauf zur Zeit (`build/dev/.engine.lock`), in einem privaten Netzwerk-Namensraum; Rohdaten unter `build/ap23/` (git-ignoriert), die Auswahl in `regression/`.
+
+```
+# Freeze
+python3 tools/vfx_freeze.py static   --out build/ap23/freeze-static.json
+python3 tools/vfx_freeze.py headless --out build/ap23/freeze-headless --jobs 6                       # 45 Läufe, etwa 70 min, nur Lua
+python3 tools/vfx_freeze.py headless --out build/ap23/freeze-headless-pits --tracks iron_chorus --scenarios wfinish --level legendary_set --interval 5 --finish-limit 1800 --jobs 3
+python3 tools/vfx_freeze.py engine   --out build/ap23/freeze-engine --seconds 100                  # Basis aus build/ap22/before (git archive f4e953f + ./tools/defold build)
+
+# Langzeit (Standardplan 30 min; Pläne: standard, repeat, same, rain, snow, pits, gl, drivers)
+python3 tools/vfx_soak_run.py run --out build/ap23/soak-standard --plan standard
+python3 tools/vfx_soak_run.py run --out build/ap23/soak-same-baseline --plan same --project build/ap22/before/build/default/game.projectc
+python3 tools/vfx_soak_run.py run --out build/ap23/soak-same-off --plan same --extra racing.cap_fx_arena_off=1
+python3 tools/vfx_soak_run.py run --out build/ap23/soak-gl --plan gl --backend opengl
+python3 tools/vfx_soak_run.py run --out build/ap23/soak-drivers --plan drivers --all-drivers
+python3 tools/vfx_soak_report.py report build/ap23/soak-standard [--md FILE] [--json FILE]
+
+# Riff-Rewind-Wiedergabe in der Engine (der Fund F-01)
+python3 tools/vfx_rewind_capture.py run --track razorline_riot --out build/ap23/rewind --label ap23
+
+# Tests
+python3 tools/validation/run_lua.py tests/vfx_playback.lua        # die echte Wiedergabe-Szene (F-01)
+python3 -m unittest tests.test_vfx_soak                              # Werkzeuge und Regeln, 52 Tests
+./tools/validate && ./tools/defold build && ./tools/defold smoke
+```
+
+Das Linux-ZIP von heute (`dist/stable/0.1.0`) ist **kein** Teil dieses Pakets.
+
+## A.9 Dateien, Commits, Rollback
+
+**Commits** (lokal, nicht gepusht): `fcd3315` (Fix und Test, `game/core/environment/cheer.lua`, `tests/vfx_playback.lua`, `tools/validation/lua_modules.py`, `tests/test_validate_suite.py`), `f4b29e2` (Werkzeuge und ihre Tests: `tools/vfx_freeze.py`, `tools/vfx_freeze_hash.lua`, `tools/vfx_soak_run.py`, `tools/vfx_soak_report.py`, `tools/vfx_rewind_capture.py`, `tests/test_vfx_soak.py`, eine **zusätzliche** Entwicklungszeile `FX_BUS` in `game/main/render_benchmark.lua`), der Dokumentations-Commit dieser Datei und von `regression/`.
+
+**Rollback:** `git revert <Dokumentations-Commit>` entfernt dieses Kapitel und die Belege; `git revert f4b29e2` entfernt die Werkzeuge, die Tests und die Entwicklungszeile (nur im Debug-Build mit `racing.profile_census` sichtbar); `git revert fcd3315` nimmt den Fix zurück (dann **bricht die Riff-Rewind-Wiedergabe wieder ab**) und das 133. Lua-Modul heraus. `game.project`, Gameplay-Dateien und Assets wurden **nicht** geändert.
+
+---
+
+# Teil B — Verzeichnis der Absicherungen (AP-04 bis AP-23)
 
 ## Automatisch in `./tools/validate`
 
@@ -28,6 +260,7 @@ Stand: 2026-11-21 (bis AP-22). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | **Barrierefreiheit der Effekte (AP-20)** | `tests/vfx_comfort.lua`, `tests/test_vfx_comfort.py` | der Adapter `comfort.lua` (Standardwerte und Rückfälle, jede Einstellung einzeln, Hauptschalter nur mit Schema-Eintrag, Override); **nur Dekoration wird reduziert** (Blitzspitze ×0,4, Pulsieren der Flammen ×0,4, dekorative Quellen halb, Konfetti halb) und **nie** Warnlampen, Baken, Gate-Lampe (alle fünf Strecken); Umschalten im laufenden Rennen (genau ein Neustart, nichts erzeugt), Pause, Neustart, Streckenwechsel, Zurückschalten; Cue-Gate: Signale nie, Rückmeldung nie unter der schwächsten Klasse, nur Dekoration `off` (alle Profile der Daten); alles aus = Entwurf; Quelltext-Wächter (wer die Einstellungen liest, keine neue Einstellung, nichts Neues erzeugt) | Lua-Suite + Python |
 | **Sichtbarkeit je Strecke (AP-21)** | `tests/vfx_visibility.lua`, `tests/test_vfx_visibility.py` | aus den **echten** Streckendaten (Census): jede Strecke hat Boxenmund/-ausfahrt, Rampen, Landezonen, Abkürzungen samt Routen, Boost-Pads, Fallen; nichts Dekoratives über der Fahrbahn oder am Rand in Deckhöhe an einer dieser Stellen außer den benannten (Grenzwerte); was über der Fahrbahn steht, ist eine kurze Liste je Strecke; kein Blinken/Pulsieren schneller als 3 je Sekunde (Baken 0,9 Hz); die Blitze höchstens einmal je 8 s, höchstens 5 Anfänge je Sekunde in Reichweite eines Ortes; Orte der Matrix decken jede kritische Stelle ab; die Blitzauswertung zählt einen Strobe, aber kein stehendes Bild, keine Rampe, keinen einzelnen Block; Quelltext-Wächter (die Werkzeuge schreiben nur unter ein übergebenes Verzeichnis) | Lua-Suite + Python |
 | **Benchmark-Ergebnisfelder und Vergleich (AP-22)** | `tests/perf_benchmark.lua`, `tests/test_vfx_perf_compare.py` | das echte `render_benchmark.lua` mit einer geschriebenen Bildfolge: die Felder von AP-03 bleiben und kommen aus denselben sortierten Zahlen; Bilder über 20 / 25 / 33,4 ms, die acht langsamsten mit Rennsekunde, Median und Maximum je Rennsekunde, keine erfundene Rennsekunde im Menü-Fenster; der Vergleich Vorher/Nachher: Schwellen (Median 5 %, P99 10 %), Paare, bestätigt = 80 % der Paare, nicht angenommene Läufe, Speicher, Spitzen-Sekunden, Radeon-Beweis, die NVIDIA-Sonde, die gebündelten Paare mit Bootstrap-Intervall | Lua-Suite + Python |
+| **Freeze- und Langzeit-Werkzeuge (AP-23)** | `tests/test_vfx_soak.py` | die Freeze-Vergleiche (zwei Hash-Läufe stimmen nur überein, wenn jede Sekunde jeder Schlüssel übereinstimmt, außer den zwei Schlüsseln des Sprints; geschützte Pfade, genau zwei benannte Ausnahmen; Engine-A/B gegen die A/A-Kontrolle: früher Abschnitt gleich, Ereignisse gleich mit Zeitversatz, Drift höchstens zweimal die der Kontrolle) und **jede Regel R1 bis R9 des Langzeitberichts schlägt bei einem dafür gebauten Lauf an** (Absturz, Log-Meldung nach Art, gestapelte Hörer, Wachstum, Effekt im Menü, andere Szene beim selben Start, Neustart, Pause, Emitter-Budget); die Hash-Skripte laufen echt (zwei Läufe gleich, anderer Seed anders, die ganze Effektschicht verändert das Rennen nicht); die Quelltext-Wächter (kein Schreiben von `game.project`, die Zeile `FX_BUS` nur **zusätzlich** zur Zeile `FX_CENSUS`); Mutationsprüfung gegen 36 absichtliche Fehler | Python-Tests (`tools/validation/run_unittests.py`) |
 | GPU-Wetter und Gischt | `tests/weather_fx.lua`, `tests/weather_gpu.lua` | Wetter-Konstanten, Emitter-Annahmen des Wetters | Lua-Suite |
 | Welt-Leben | `tests/world_life.lua` | Bewegungsarten, Inhalt der Lebensdaten | Lua-Suite |
 | Capacity-Gate | `tests/test_riff_capacity.py`, `./tools/defold build` | neue `factory.create` ohne Modell, Überlauf von `game.project`-Grenzen | Python-Tests, Build |
@@ -59,6 +292,8 @@ Stand: 2026-11-21 (bis AP-22). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | `tools/vfx_comfort_probe.py` (AP-20) | Standard gegen reduziert in der Engine aus den Zeilen `CAPCOMFORT` (`racing.cap_comfort=1`, mit `racing.menu_probe=1 racing.menu_reduced=1\|2\|3`): Faktoren, hellste Blitzspitze (Tint der Engine), Schwingen der pulsierenden Flammen, Zahl der Quellen | Minuten (je Lauf 125 s) | ruhiger Rechner, entsperrtes Display, nur eine Engine |
 | `tools/vfx_visibility_census.lua`, `tools/vfx_visibility_matrix.py`, `tools/vfx_flash_scan.py`, `tools/vfx_hud_contrast.py` (AP-21) | Census der Streckendaten gegen die kritischen Stellen; Orte, Aufnahmen (Sätze `lap`, `field`, `weather`, `route`, `pit`; Wiederholung bei gesperrtem Bildschirm, Erkennung wiederholter Bilder); Blitzprüfung nach WCAG 2.3.1 als Anhaltspunkt (3×3 Bereiche, 45-s-Film als Graustufen); Leuchtdichte hinter dem HUD | Minuten je Lauf (ein Satz einer Strecke 3 bis 5 min) | ruhiger Rechner, entsperrter Bildschirm, nur eine Engine |
 | `tools/vfx_baseline.py ab / arms / compare / seconds / pool`, `tools/vfx_perf_isolate.py` (AP-22) | Vorher/Nachher auf zwei Spielbäumen mit derselben Engine, abwechselnd, mit Radeon-Nachweis (Radeon-only-Lader, sysfs-Sonde der NVIDIA-Karte); Effektvarianten, Commit-Bisektion (`at_<sha>`), Auswertung je Rennsekunde, gebündelte Paare, Profiler-Skope | 1,7 min je Lauf; eine Serie von 40 Läufen etwa 70 min | ruhiger Rechner (Fremdlast ≤ 20 %), entsperrter Bildschirm, keine NVIDIA-Werkzeuge daneben |
+| `tools/vfx_freeze.py static\|headless\|engine`, `tools/vfx_freeze_hash.lua` (AP-23) | Gameplay-Freeze: welche Dateien des Sprints geschützte Bereiche berühren; dasselbe Zwölf-Kart-Rennen in drei Armen (Basis `f4e953f`, HEAD ohne und HEAD mit der ganzen Effektschicht), je Rennsekunde ein Hash je Schlüssel des Rennzustands (48 Schlüssel); in der echten Engine dasselbe Rennen alt gegen neu mit der A/A-Kontrolle | `static` Sekunden; `headless` 45 Läufe in etwa 70 min (6 gleichzeitig); `engine` etwa 2,5 min je Lauf, drei Läufe je Strecke | `headless`: nur Lua; `engine`: entsperrter Bildschirm, ein Engine-Lauf zur Zeit |
+| `tools/vfx_soak_run.py`, `tools/vfx_soak_report.py` (AP-23) | Langzeit in **einem** Engine-Prozess über die echte Shell-Route: Quick Race auf allen Strecken, Pause und Fortsetzen, RETRY, Rennen bis zur Flagge mit Ergebnis und Rückweg, Streckenwechsel, Hauptmenü und zurück, Wetter (`--plan rain\|snow`), langes Rennen mit Boxenstopps (`--plan pits`), OpenGL (`--backend opengl`), alle zwölf Fahrer (`--all-drivers`); je Schritt ein Schnappschuss (Zähler der Engine, Lua-Halde, Hörer je Ereignis des Rennbusses, Szenengraph, PSS und GPU-Speicher des Prozesses, neue Log-Meldungen); der Bericht wendet die Regeln R1 bis R9 an | je Plan 4 bis 60 min | entsperrter Bildschirm, ein Engine-Lauf zur Zeit |
 | `tools/vfx_baseline.py` (AP-03) | Bilder, Profilzähler, Ladezeit, Frame-Zeiten | Stunden | Ruhe, entsperrtes Display |
 
 ## Ergebnisse
@@ -178,6 +413,10 @@ Stand: 2026-11-21 (bis AP-22). Diese Datei wächst mit den Paketen; AP-23 fasst 
 | AP-22 | `tests/perf_benchmark.lua` (26 Prüfungen), `tests/test_vfx_perf_compare.py` (22), angepasst `tests/test_validate_suite.py` (132 Module); Mutationsprüfung 11 + 26 absichtliche Fehler | **PASS**, alle gefangen |
 | AP-22 | Vorher (`f4e953f`) gegen Nachher, elf Szenarien, 239 angenommene Läufe in 8 Serien auf der Radeon 890M (Vulkan, Debug-Engine), A/A-Kontrolle, Bisektion, Effektvarianten, Kontrollexperiment | **gemessen** (`09-performance.md`): Iron Chorus **+7,4 %** Median (6,2 bis 11,6), P99 +9,4 %; die übrigen zehn Szenarien ohne bestätigte Regression; Ursache der Stufen `BLOCKED` (Frame-Zeit löst < 5 Punkte nicht auf) |
 | AP-22 | `./tools/validate`, `./tools/defold build`, `./tools/defold smoke` | **PASS** (Build 0 Fehler; `RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps`; Validate 554 s, 140 Lua-Module, 494 Lua-Dateien, 534 Python-Tests, `perf_benchmark PASS: 26 checks`) |
+| AP-23 | `tests/vfx_playback.lua` (280 Prüfungen, 133. Modul), `tests/test_vfx_soak.py` (52), angepasst `tests/test_validate_suite.py` (133 Module); Mutationsprüfung gegen 36 absichtliche Fehler der Werkzeuge | **PASS**, alle gefangen; `vfx_playback.lua` schlägt auf dem alten `cheer.lua` mit der Meldung der Engine an |
+| AP-23 | Gameplay-Freeze: Statik (502 Dateien), Hash des Rennzustands (3 Arme × 16 Läufe, 5 566 Rennsekunden, 49 Schlüssel, 11 Boxenstopps), Engine alt gegen neu (5 Strecken, zwei A/A-Kontrollen) | **PASS** (A.4) |
+| AP-23 | Langzeit in einem Engine-Prozess: 13 Läufe, 163 Rennstarts, 630 Schnappschüsse; Pause, Resume, RETRY, volle Rennen mit Ergebnissen, Streckenwechsel, Hauptmenü, Regen, Schnee, 13 Boxenstopps, OpenGL | **PARTIAL**: kein Absturz, 0 Meldungen der Arten Shader/Factory/Partikel/Skript/Grafik, Szenengraph, Hörer und Partikel konstant; Warnung F-02 (Speicherstufen, auch auf dem Stand vor Sprint 3); Fund **F-01** (Skriptfehler in der Rewind-Wiedergabe, behoben, Engine-Bestätigung `NOT TESTED`) |
+| AP-23 | `./tools/validate`, `./tools/defold build`, `./tools/defold smoke` | **PASS** (Validate 532 s, 141 Lua-Module, 494 Lua-Dateien, 587 Python-Tests; `RUNTIME PASS`: fünf Fahrer, Bullet-Rampen, drei gültige Runden) |
 
 ## Nicht abgedeckt (offen)
 
@@ -203,3 +442,4 @@ Stand: 2026-11-21 (bis AP-22). Diese Datei wächst mit den Paketen; AP-23 fasst 
 * Barrierefreiheit der Effekte (AP-20): Co-op in der Engine, **Helligkeit der Partikel** (die Shader `fx.fp`, `wx_*` lesen `comfort` nicht: nicht umgesetzt), Bildvergleich der Blitzstärke (die Blitze lagen nicht im Ausschnitt), GPU-Zeit reduziert gegen Standard, 1280×800, ein Wiederholungslauf je Zeile der Engine-Messung
 * Sichtbarkeit je Strecke (AP-21): Koop, Bildvergleich der Blitzstärke (die feste Kamera des Spiels zeigte die Blitze nicht), Ursache jedes hellen Streifens in Thunderforge, 800p für reduziert/nass/Schnee/Feld/Abkürzung/Boxengasse, GPU-Zeit, Spielerstopp in der Boxengasse
 * Benchmarks (AP-22): Release-Engine, 1920×1080, Koop, Rennende/Boxenstopp/Riff Rewind (nicht in den elf Szenen), GPU-Zeit je Pass, Taktzyklen je Bild (kein `perf`), Dauerzuwachs des Speichers (AP-23), die Ursache der Stufen bei AP-08 und AP-12 bis AP-18, die Vorlage VFX-01..11
+* Langzeit (AP-23): die Engine-Bestätigung der Riff-Rewind-Wiedergabe nach dem Fix F-01, der Plan `standard` in voller Länge, die zwölf Einzel-Sitzungen je Fahrer, `audio-smoke`, die Wiederholungen zu F-02, Boxenstopp des Spielers, Fahrerwechsel im Prozess, Koop, Release-Engine, 1280×800, Steam Deck: `NOT TESTED` (Einzelheiten A.7)
