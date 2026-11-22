@@ -1,0 +1,13 @@
+id      n b/a     med b     med a  d med % paired %     p99 b     p99 a  d p99 % paired % median        p99           flags  slower pairs (median, p99)
+(flags: W = warning over the limit, C = confirmed by >= 80 % of the pairs; M median, P p99, R memory)
+VFX-01  10/10     12.776    13.384    +4.76    +7.05    26.273    28.149    +7.14    +9.85 overlap       overlap       C--    8/10 10/10
+VFX-02  3/3      12.679    13.169    +3.86    +3.86    25.989    27.265    +4.91    +6.38 overlap       after slower  ---    2/3 3/3
+VFX-03  8/8       9.041     9.418    +4.17    +4.54    19.727    20.386    +3.34    +3.69 overlap       overlap       ---    7/8 6/8
+VFX-04  3/3      10.142    10.297    +1.53    +1.53    21.603    20.906    -3.23    -4.22 overlap       overlap       ---    2/3 1/3
+VFX-05  3/3      10.693    10.824    +1.23    -1.52    20.322    21.976    +8.14    +6.81 overlap       overlap       ---    1/3 2/3
+VFX-06  3/3       9.508     9.519    +0.12   +10.89    21.190    21.794    +2.85    +9.71 overlap       overlap       W--    2/3 2/3
+VFX-07  3/3      10.724    10.534    -1.77    -1.77    20.635    21.208    +2.78    +2.78 overlap       overlap       ---    1/3 2/3
+VFX-08  3/3      12.622    12.646    +0.19    +4.84    26.102    26.656    +2.12    +1.75 overlap       overlap       ---    3/3 2/3
+VFX-09  3/3      12.511    11.962    -4.39    +5.38    24.251    23.544    -2.92    -1.68 overlap       overlap       W--    2/3 1/3
+VFX-10  3/3      16.090    16.515    +2.64    +5.58    33.588    35.614    +6.03    +6.03 overlap       overlap       W--    2/3 2/3
+VFX-11  3/3      10.527    10.596    +0.66    -0.26    17.526    17.669    +0.82    +0.17 overlap       overlap       ---    1/3 2/3

@@ -1,0 +1,26 @@
+[
+ {
+  "path": "build/ap22/ff_std",
+  "seconds": 125,
+  "flash": 1,
+  "share": 1,
+  "bolt_peak": 0,
+  "bolt_seconds": 0,
+  "swing_max": 0.7,
+  "swing_median": 0.7,
+  "sources_median": 2,
+  "sources_max": 19
+ },
+ {
+  "path": "build/ap22/ff_flash",
+  "seconds": 125,
+  "flash": 0.4,
+  "share": 0.5,
+  "bolt_peak": 0,
+  "bolt_seconds": 0,
+  "swing_max": 0.33,
+  "swing_median": 0.28,
+  "sources_median": 2,
+  "sources_max": 11
+ }
+]

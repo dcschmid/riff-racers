@@ -1,0 +1,31 @@
+{
+ "file": "<repo>/assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg",
+ "seconds": 146.72,
+ "clock_bpm": 148.0,
+ "noise_floor_median": -0.073,
+ "best_bpm": 110.0,
+ "periodicity": {
+  "55.0": 0.929,
+  "110.0": 0.948,
+  "148.0": -0.075,
+  "220.0": 0.714,
+  "296.0": -0.086
+ },
+ "windows_20s_best_bpm": [
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0,
+  110.0
+ ],
+ "clock_to_music_ratio": 1.345,
+ "verdict": "NO periodicity at the clock tempo: the visual beat clock is not the music tempo"
+}

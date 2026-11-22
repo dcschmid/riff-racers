@@ -1,0 +1,1657 @@
+[
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/iron_chorus/iron_chorus_drift.jpg",
+    "jpg_bytes": 293553,
+    "jpg_sha256": "a94327cad1c354b5fa5eb7c660a74f81197a5c76b885af3b600d4a86c40e6a1c",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/dry/drift.png",
+    "png_sha256": "5fdba2ea1247db2234d5f92d6a21385bcf6a44430b5701f2eff0bbe60b0f603b",
+    "race_t": 28.22,
+    "reason": null,
+    "scene": "drift",
+    "session": "dry",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/iron_chorus/iron_chorus_drive.jpg",
+    "jpg_bytes": 340775,
+    "jpg_sha256": "f4778c8118a0864dbcac79a1fefbf72c0e0c6056acd23a94fd10e3c0a899d6ba",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/dry/drive.png",
+    "png_sha256": "9d390902a2fcd51aecf9acaf8c5ea1edbb77e9be401c10d63ac1367ee1757f30",
+    "race_t": 20.02,
+    "reason": null,
+    "scene": "drive",
+    "session": "dry",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/iron_chorus/iron_chorus_grid.jpg",
+    "jpg_bytes": 362638,
+    "jpg_sha256": "35195b64bb098ffc3b889e0a7b0fca30716b0d5be15aa36f65fcbb189480c833",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/dry/grid.png",
+    "png_sha256": "40b87007c2a4d094d9b919cdf722f8e262eefc7523e65feb61b2c826a3a614d3",
+    "race_t": 0.0,
+    "reason": null,
+    "scene": "grid",
+    "session": "dry",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/iron_chorus/iron_chorus_jump.jpg",
+    "jpg_bytes": 342699,
+    "jpg_sha256": "9adb2c4ef0e445253a8e04fa8f275bad78f7ff85448523f102117b858500ff9d",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/dry/jump.png",
+    "png_sha256": "01e81a4c836967f1836d10af3bb6882ff505096f8eb613176b0a88f1285b06ce",
+    "race_t": 66.27,
+    "reason": null,
+    "scene": "jump",
+    "session": "dry",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/iron_chorus/iron_chorus_landing.jpg",
+    "jpg_bytes": 335648,
+    "jpg_sha256": "339456031d1f8c5dad5c1f20267bc8381ae95d471ae9bd0acc86770f8d9d537c",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/dry/landing.png",
+    "png_sha256": "0ff9023457d951083084436adc52f7935197cb74726212589b8e0fb9e64d21f0",
+    "race_t": 67.17,
+    "reason": null,
+    "scene": "landing",
+    "session": "dry",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/iron_chorus/iron_chorus_launch.jpg",
+    "jpg_bytes": 410861,
+    "jpg_sha256": "bb1e7142ade5e64ae4d825d47a1e614ce12ac2244023e576260a96572e5691f6",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/dry/launch.png",
+    "png_sha256": "c13199207686594d48dfde1d55cb6fbb60b1182f2d4d25c8c37585136498f465",
+    "race_t": 1.4,
+    "reason": null,
+    "scene": "launch",
+    "session": "dry",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/iron_chorus/iron_chorus_weather_chase.jpg",
+    "jpg_bytes": 344720,
+    "jpg_sha256": "77523fe6d9f43ecbe4797919ef46df8f71716c1dd2401ec7f5225392f7804f57",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/weather/weather_chase.png",
+    "png_sha256": "20bf6663725b960d75e65b3cd624aefe993c1c9f7a9698bca1d8004327118987",
+    "race_t": 18.1,
+    "reason": null,
+    "scene": "weather_chase",
+    "session": "weather",
+    "track": "iron_chorus",
+    "weather": [
+      "heavy_rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/iron_chorus/iron_chorus_weather_low.jpg",
+    "jpg_bytes": 251101,
+    "jpg_sha256": "e7acc6e51ef495cf54ed6981b86ecd64dd3276f648c5d04bb7fb092ea0d8260f",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/weather/weather_low.png",
+    "png_sha256": "9fb249f48e9ec4f07bef8807a8c1a8a4a2d81d3b0cccae7bffa088b18995ada1",
+    "race_t": 32.08,
+    "reason": null,
+    "scene": "weather_low",
+    "session": "weather",
+    "track": "iron_chorus",
+    "weather": [
+      "heavy_rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=361",
+      "racing.review_speed=20"
+    ],
+    "image": "images/iron_chorus/iron_chorus_finish_line.jpg",
+    "jpg_bytes": 377555,
+    "jpg_sha256": "93e4824278e7b817a913e58d3ac87d7cbff5e941bb1ee29466292eabdb211ee9",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/finish/finish_line.png",
+    "png_sha256": "35429160169c2438a39714dea4d1ec42a14b9503e95b8e145a760e7e1b194ffe",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "finish_line",
+    "session": "finish",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=34",
+      "racing.review_speed=8",
+      "racing.cap_plan=0:high"
+    ],
+    "image": "images/iron_chorus/iron_chorus_crowd.jpg",
+    "jpg_bytes": 357963,
+    "jpg_sha256": "54646d72799bfd27814444d3a91ba56cdaebad744847cbf5e09da544a946f47e",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/crowd/crowd.png",
+    "png_sha256": "2f6331ce4a4288677b74285cc120beb5b7aa2598262fdba3168286cbcdbab0a1",
+    "race_t": 2.5,
+    "reason": null,
+    "scene": "crowd",
+    "session": "crowd",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/iron_chorus/iron_chorus_pit_lane.jpg",
+    "jpg_bytes": 268101,
+    "jpg_sha256": "72fbd0c8e9e199d1bd358fee7b963b791c3a04cf7ccdde79bddb9ebc667057bd",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/pit/pit_lane.png",
+    "png_sha256": "510ac25d4fbb5e5341481d0f3addd31b493f585e6d5feb66b65ce2664d952d3c",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "pit_lane",
+    "session": "pit",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=iron_chorus",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/iron_chorus/iron_chorus_pit_lane_high.jpg",
+    "jpg_bytes": 222645,
+    "jpg_sha256": "70fe4859a2eb1d2c0030950e1342388d11f7971ce63388d1a63f77fb86d36463",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/iron_chorus/pit/pit_lane_high.png",
+    "png_sha256": "b2fd554f92ae964c860c6e39a805449ef8e5d4a5cf19fb081a8d359d3a327c18",
+    "race_t": 4.5,
+    "reason": null,
+    "scene": "pit_lane_high",
+    "session": "pit",
+    "track": "iron_chorus",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/razorline_riot/razorline_riot_drift.jpg",
+    "jpg_bytes": 304372,
+    "jpg_sha256": "25140c4bade7a52bc92d3c8bbe7a2051c5836a6d7fc73dd9986c7267fd487a0e",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/dry/drift.png",
+    "png_sha256": "6821381ce12576733ef22dc923a5e7b92bc7f367126b780207c32035e00a5632",
+    "race_t": 40.1,
+    "reason": null,
+    "scene": "drift",
+    "session": "dry",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/razorline_riot/razorline_riot_drive.jpg",
+    "jpg_bytes": 305795,
+    "jpg_sha256": "d7b38e5d5a2da47ab8ee6abcd2c345bf802078db2ff8b9f52c3e2bd7c282b2f0",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/dry/drive.png",
+    "png_sha256": "3bc3c8e303d29c9b0139c613277b1ce05d6c78dfb0334d6f65f265d454084c5d",
+    "race_t": 20.0,
+    "reason": null,
+    "scene": "drive",
+    "session": "dry",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/razorline_riot/razorline_riot_grid.jpg",
+    "jpg_bytes": 337491,
+    "jpg_sha256": "91e2808647b8f73998e6c29d5a28d6444702013f4171fce40435a3321c92e507",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/dry/grid.png",
+    "png_sha256": "5ddc6789fdaf86d2aca1783c72000c364f83921a125a1aadc0b47cca279cbcb3",
+    "race_t": 0.0,
+    "reason": null,
+    "scene": "grid",
+    "session": "dry",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/razorline_riot/razorline_riot_jump.jpg",
+    "jpg_bytes": 400843,
+    "jpg_sha256": "13b6caa6987012a09fd7d1f35ed75711f991420338f6f2cc2926b290d36baeed",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/dry/jump.png",
+    "png_sha256": "c7ef002ce509a59116eb32c45e0854eb4d65c1ce72cd97de4ddc4c2fa1dd7481",
+    "race_t": 6.6,
+    "reason": null,
+    "scene": "jump",
+    "session": "dry",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/razorline_riot/razorline_riot_landing.jpg",
+    "jpg_bytes": 399063,
+    "jpg_sha256": "df65144a46d8e096d345371c5f5fcff6306fe403163fe5abeaa75480874f639a",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/dry/landing.png",
+    "png_sha256": "682c2e7fc94a9f6c972bafbd2750dfaaaf1dbaf781695b0b95b724720a25a968",
+    "race_t": 7.7,
+    "reason": null,
+    "scene": "landing",
+    "session": "dry",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/razorline_riot/razorline_riot_launch.jpg",
+    "jpg_bytes": 363418,
+    "jpg_sha256": "9ff2cd43802d7949cc80af1273a923d578cb8b2e109c9514d6d461f832eb2d00",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/dry/launch.png",
+    "png_sha256": "ba3cbc0bb2b85726f98eae5b00687c4e3ccf29e9b474e1e366c6d711db2dad96",
+    "race_t": 1.4,
+    "reason": null,
+    "scene": "launch",
+    "session": "dry",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/razorline_riot/razorline_riot_weather_chase.jpg",
+    "jpg_bytes": 284064,
+    "jpg_sha256": "43f7b8feadf6b57abe9026d484e08853bdfdd9873ef5bd938cf18f3e0895c1c6",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/weather/weather_chase.png",
+    "png_sha256": "f23a6c1dc42c5f233c601240ee7a6edf80eec7a180bd68b8165c90a6259fdb77",
+    "race_t": 18.0,
+    "reason": null,
+    "scene": "weather_chase",
+    "session": "weather",
+    "track": "razorline_riot",
+    "weather": [
+      "heavy_rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/razorline_riot/razorline_riot_weather_low.jpg",
+    "jpg_bytes": 253118,
+    "jpg_sha256": "95d6f864c89b2103b03e0d72d2bbc9a16a05585f50c416f8492350dd6f5e9890",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/weather/weather_low.png",
+    "png_sha256": "089650287c352945c0251d50ffd90fa9576a86fa9553ba6c3cc56565cd9d3dcc",
+    "race_t": 32.0,
+    "reason": null,
+    "scene": "weather_low",
+    "session": "weather",
+    "track": "razorline_riot",
+    "weather": [
+      "heavy_rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=365",
+      "racing.review_speed=20"
+    ],
+    "image": "images/razorline_riot/razorline_riot_finish_line.jpg",
+    "jpg_bytes": 324770,
+    "jpg_sha256": "db6e6882ffcf01c9ece5e997970569069abf4049946aaeaa01f25cc2f0cf6593",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/finish/finish_line.png",
+    "png_sha256": "84403a026f8c777dc118be8be8f4f43992d6ea97bd1027812bd308efe4382da1",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "finish_line",
+    "session": "finish",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=212",
+      "racing.review_speed=8",
+      "racing.cap_plan=0:high"
+    ],
+    "image": "images/razorline_riot/razorline_riot_crowd.jpg",
+    "jpg_bytes": 316555,
+    "jpg_sha256": "782744005301fffa3ec12948411a3154d94eee411e891a5474612696c629724c",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/crowd/crowd.png",
+    "png_sha256": "5c27bc349c2ddd8031a1e9370d4992baa4ae02bf97e7463526f14b2b838e247d",
+    "race_t": 2.5,
+    "reason": null,
+    "scene": "crowd",
+    "session": "crowd",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/razorline_riot/razorline_riot_pit_lane.jpg",
+    "jpg_bytes": 276179,
+    "jpg_sha256": "e566a7a96d07606fdab2d108d296f2ca081ab2baba9997715cd0665a8d0f10e9",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/pit/pit_lane.png",
+    "png_sha256": "2de04f243cde6595d44692ed0684118b620166e61d25cf70261a0a03d008fd67",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "pit_lane",
+    "session": "pit",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=razorline_riot",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/razorline_riot/razorline_riot_pit_lane_high.jpg",
+    "jpg_bytes": 216716,
+    "jpg_sha256": "6d7f0fda43c3045d48e432001c1a0b789e028f1104b036ff08ef5b919aa14c4e",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/razorline_riot/pit/pit_lane_high.png",
+    "png_sha256": "2d213a3aab38ea2b65c73a511c6d50bf0ed8328434ae26b47ef44af3f6dac46c",
+    "race_t": 4.5,
+    "reason": null,
+    "scene": "pit_lane_high",
+    "session": "pit",
+    "track": "razorline_riot",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_drift.jpg",
+    "jpg_bytes": 217666,
+    "jpg_sha256": "2da7ae81f08204afe146241e20d1b379f91532940cb2078a66ac1fd046c7c161",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/dry/drift.png",
+    "png_sha256": "9b121338f8ffab7ab121a4fec048823e5f9e1727eab1dccb9d0a9571f2805e63",
+    "race_t": 45.1,
+    "reason": null,
+    "scene": "drift",
+    "session": "dry",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_drive.jpg",
+    "jpg_bytes": 209918,
+    "jpg_sha256": "bf689df1ebb761edda8550084fe60b58efc2f3fccd11ab17c67b44db51811d0a",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/dry/drive.png",
+    "png_sha256": "48a2992be8983417fece10d63097caedf587092aa4bd4f874fb6ecb0ae5a25b0",
+    "race_t": 20.0,
+    "reason": null,
+    "scene": "drive",
+    "session": "dry",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_grid.jpg",
+    "jpg_bytes": 278502,
+    "jpg_sha256": "3a46c88e4cd8a7a4725da655213a14989c7d90a36e905f8032d01ab4b83975f1",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/dry/grid.png",
+    "png_sha256": "4d0e0bef38d7e5e76e4bd5de0175866e5c4607fe17432ed4da668b9f8b3e0559",
+    "race_t": 0.0,
+    "reason": null,
+    "scene": "grid",
+    "session": "dry",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_jump.jpg",
+    "jpg_bytes": 226843,
+    "jpg_sha256": "32d8f3e9ba275e15c607ca2960eb440e9dc7e029f932e191a2768601fcaa7508",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/dry/jump.png",
+    "png_sha256": "da8eba8fe2afa10bc7a13fb6869406f3df47c3222000bb7c71e9daf9c22ae03c",
+    "race_t": 55.6,
+    "reason": null,
+    "scene": "jump",
+    "session": "dry",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_landing.jpg",
+    "jpg_bytes": 228402,
+    "jpg_sha256": "7e2b8fe6eebcf8fcc874946535030242806e02568461705e2dd75ea222c2aa3b",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/dry/landing.png",
+    "png_sha256": "d60d59380733a3fdc719f6a796676356d52feb18ebb1b3160e0776ff42dea1db",
+    "race_t": 70.12,
+    "reason": null,
+    "scene": "landing",
+    "session": "dry",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_launch.jpg",
+    "jpg_bytes": 254824,
+    "jpg_sha256": "98f10a9765b17fd649ecdbeef6ff95e485e67a154804617c7750be4c275b5338",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/dry/launch.png",
+    "png_sha256": "28bc02484f3e8dbfe4c57de90664b88bd452352b53de18eb2bdb9d2997887137",
+    "race_t": 1.4,
+    "reason": null,
+    "scene": "launch",
+    "session": "dry",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_state=rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_weather_chase.jpg",
+    "jpg_bytes": 242859,
+    "jpg_sha256": "f573a48241054f9ac5016ab5b08e1763fc12a3f78469c5d7c5980affd0342356",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/weather/weather_chase.png",
+    "png_sha256": "73fed765f5db8ced65fcc272ccdceae7c8daea68979a36b63a36c0c939206997",
+    "race_t": 18.03,
+    "reason": null,
+    "scene": "weather_chase",
+    "session": "weather",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_state=rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_weather_low.jpg",
+    "jpg_bytes": 198497,
+    "jpg_sha256": "1330263196e48946e0e5bb279215838368f459b5d89a5761df025d23c9362057",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/weather/weather_low.png",
+    "png_sha256": "c94a914613848616edf1cd1f57ca60cded7a310c6c05c511cc5a16659b27a4b3",
+    "race_t": 32.07,
+    "reason": null,
+    "scene": "weather_low",
+    "session": "weather",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=387",
+      "racing.review_speed=20"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_finish_line.jpg",
+    "jpg_bytes": 232722,
+    "jpg_sha256": "0608fe6f9a79b4f2150f83c466c31f1e37ac4df2db9377a150b0a7adaff78ef2",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/finish/finish_line.png",
+    "png_sha256": "7f58c0daaef08e07b189e825dc3f798c01083955a1ca3779f2e6bc9f27daaf19",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "finish_line",
+    "session": "finish",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=279",
+      "racing.review_speed=8",
+      "racing.cap_plan=0:high"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_crowd.jpg",
+    "jpg_bytes": 238225,
+    "jpg_sha256": "af56011e1fc850034fafbf47cc6a014a2b0ee1753f573355e312228c725732c3",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/crowd/crowd.png",
+    "png_sha256": "6e47c31624a603d9774233075bbf0d0b2bde7fffe0c61c9ae0586280c6402dc5",
+    "race_t": 2.5,
+    "reason": null,
+    "scene": "crowd",
+    "session": "crowd",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_pit_lane.jpg",
+    "jpg_bytes": 200602,
+    "jpg_sha256": "3d0be3721312890f1659cab5848ca7adaf2c5b27495390157975bc21c778ad84",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/pit/pit_lane.png",
+    "png_sha256": "b3bcfc1b49d62a49f80079106fa8a44728f0ffe63244074d0825f0fd3c66e1ed",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "pit_lane",
+    "session": "pit",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=cathedral_of_ash",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/cathedral_of_ash/cathedral_of_ash_pit_lane_high.jpg",
+    "jpg_bytes": 183304,
+    "jpg_sha256": "0afc006780d3b44825bbaa9284ab1403af6da92b63000cf886b4e945c413a8eb",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/cathedral_of_ash/pit/pit_lane_high.png",
+    "png_sha256": "c0a3c776ff0af72464ae8b40b3c55c9688a99954e6057e52e2c36353119ed639",
+    "race_t": 4.5,
+    "reason": null,
+    "scene": "pit_lane_high",
+    "session": "pit",
+    "track": "cathedral_of_ash",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/machine_reign/machine_reign_drift.jpg",
+    "jpg_bytes": 231020,
+    "jpg_sha256": "a2a64780f86bbde5d573a6892d5cd03ab1db848de22ba6356a552f95b78f67af",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/dry/drift.png",
+    "png_sha256": "a4cdacf26e9cb0db28737290dfe23605b769e020dc40f09bd08d6f35b380b6b8",
+    "race_t": 48.1,
+    "reason": null,
+    "scene": "drift",
+    "session": "dry",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/machine_reign/machine_reign_drive.jpg",
+    "jpg_bytes": 241374,
+    "jpg_sha256": "df4742a5e9c2dbf9b0b5645d28edfa24f0539797ed561309c30c0fa81448d25b",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/dry/drive.png",
+    "png_sha256": "ebbb6a472a8f19ae0000421ce2ebdff5e3b17fd39579191ebc0bbfbe80e63850",
+    "race_t": 20.0,
+    "reason": null,
+    "scene": "drive",
+    "session": "dry",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/machine_reign/machine_reign_grid.jpg",
+    "jpg_bytes": 278444,
+    "jpg_sha256": "553e3b87611783962842fffe5c231cf65a8d8b3d359949a000dfbf7f2416ffe2",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/dry/grid.png",
+    "png_sha256": "f10e889f00fa2f063d736b41b19fed3ddc4692d4bab799882ab7c6d02f68139b",
+    "race_t": 0.0,
+    "reason": null,
+    "scene": "grid",
+    "session": "dry",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/machine_reign/machine_reign_jump.jpg",
+    "jpg_bytes": 217865,
+    "jpg_sha256": "dcea48b7cc2c1c3b2e3e2c3d95140165d93595359cb23561ba1b36fe31bf37b8",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/dry/jump.png",
+    "png_sha256": "9aac3de6e445d1be4f775be46140ac371c1297bb9132f89195d295eaf4208f81",
+    "race_t": 65.7,
+    "reason": null,
+    "scene": "jump",
+    "session": "dry",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/machine_reign/machine_reign_landing.jpg",
+    "jpg_bytes": 235114,
+    "jpg_sha256": "fa687c085a4aa821ec93920876a48cf7e7c2d63aa365e8428655eef3c5c8abe9",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/dry/landing.png",
+    "png_sha256": "9782f396a2e038b863ff984c7f3c1687b6e73d9c4e02ddded7a4284860bd8ce0",
+    "race_t": 67.2,
+    "reason": null,
+    "scene": "landing",
+    "session": "dry",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/machine_reign/machine_reign_launch.jpg",
+    "jpg_bytes": 252142,
+    "jpg_sha256": "e772c915a2e3b298c34b02a0aec732919a8ae00d0cf4f8c2ccac08cdc1876b9e",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/dry/launch.png",
+    "png_sha256": "267cf61351a51f1c3bdfc6584c7748c7003ca498d3038283d1d13dc01f80676e",
+    "race_t": 1.4,
+    "reason": null,
+    "scene": "launch",
+    "session": "dry",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/machine_reign/machine_reign_weather_chase.jpg",
+    "jpg_bytes": 221822,
+    "jpg_sha256": "9fcaaeab16dcb67fb987a6587013692f6d562bc8de51e665f7ae6f2cd59a1016",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/weather/weather_chase.png",
+    "png_sha256": "bb5ec5f8f9f0b9a12006749fce6fbdc8b06ce4efb7de995ee902ea0de3f440cb",
+    "race_t": 18.0,
+    "reason": null,
+    "scene": "weather_chase",
+    "session": "weather",
+    "track": "machine_reign",
+    "weather": [
+      "heavy_rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_rain",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/machine_reign/machine_reign_weather_low.jpg",
+    "jpg_bytes": 235371,
+    "jpg_sha256": "18a38142dbcacabf1b0a285f79da59ff953265ebcdc46878a98d2fa40eff6424",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/weather/weather_low.png",
+    "png_sha256": "2fa53e0a2aa6de7af7d8229cfa631ff8d48e9be6a9d3832999db7dd37ba009f3",
+    "race_t": 32.0,
+    "reason": null,
+    "scene": "weather_low",
+    "session": "weather",
+    "track": "machine_reign",
+    "weather": [
+      "heavy_rain"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=275",
+      "racing.review_speed=20"
+    ],
+    "image": "images/machine_reign/machine_reign_finish_line.jpg",
+    "jpg_bytes": 223041,
+    "jpg_sha256": "9b1ea776be3df1a6c6ba998c4deb65991328abd05f0a03b773e05022df273ec7",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/finish/finish_line.png",
+    "png_sha256": "747554aa0e3289f6ad48c4b6e0b4c6d18675b0752d7862a4bd39c2e25ca13af0",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "finish_line",
+    "session": "finish",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=258",
+      "racing.review_speed=8",
+      "racing.cap_plan=0:high"
+    ],
+    "image": "images/machine_reign/machine_reign_crowd.jpg",
+    "jpg_bytes": 258016,
+    "jpg_sha256": "73623a67bcb376ab481fe73b1fa7674fec56c2725b69860e46bd34550ed04226",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/crowd/crowd.png",
+    "png_sha256": "573e93a49e976c5b2d5b0ac18f8cb7ea0d4cb3466c8dec199cc2fe85f1390e5b",
+    "race_t": 2.5,
+    "reason": null,
+    "scene": "crowd",
+    "session": "crowd",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/machine_reign/machine_reign_pit_lane.jpg",
+    "jpg_bytes": 237031,
+    "jpg_sha256": "f6e3e607987338ce6aee37941d28767eeaa2c044679702c0ee4078e6aadab337",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/pit/pit_lane.png",
+    "png_sha256": "8d3f702d834390cb96dc5a9a4b7e789ba1ed4701a9e19502efb682c4ad3526e2",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "pit_lane",
+    "session": "pit",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=machine_reign",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/machine_reign/machine_reign_pit_lane_high.jpg",
+    "jpg_bytes": 214575,
+    "jpg_sha256": "665a3fbeaa14b5bc525fde790119afe8b9dbed83fb33fc3738f3f7f972d3a066",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/machine_reign/pit/pit_lane_high.png",
+    "png_sha256": "c81cef89a585ca87b0d4169ce4b118e1ef426902cfc66d57ff0aaf4f4903db35",
+    "race_t": 4.5,
+    "reason": null,
+    "scene": "pit_lane_high",
+    "session": "pit",
+    "track": "machine_reign",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/frostfire_run/frostfire_run_drift.jpg",
+    "jpg_bytes": 236488,
+    "jpg_sha256": "06f9580f8791ac4bb6f36efdf8357cd633aef873ec6375bb5c1d6dc97474daf2",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/dry/drift.png",
+    "png_sha256": "48b6221c92808d23f5129bbbdb7b2ad2a377f9c4f96769586b1b2df010429633",
+    "race_t": 30.7,
+    "reason": null,
+    "scene": "drift",
+    "session": "dry",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/frostfire_run/frostfire_run_drive.jpg",
+    "jpg_bytes": 211082,
+    "jpg_sha256": "ba6386f51dd15d82ad55c072ffe3f6f5f1e631d1202a1a9dbfa7df22006e79a4",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/dry/drive.png",
+    "png_sha256": "1a5970e35fd5e8d9970a4fda4bca4e3aa804c5b2696cfc3df58be7e87ec0579f",
+    "race_t": 20.0,
+    "reason": null,
+    "scene": "drive",
+    "session": "dry",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/frostfire_run/frostfire_run_grid.jpg",
+    "jpg_bytes": 262788,
+    "jpg_sha256": "56275a05be4ce1587e88c7bdbbfb7f95d66f16892bd03951aaa61fbda74257a2",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/dry/grid.png",
+    "png_sha256": "4f3e708ad58e8c146c26c7889ef4cebae93d9912b33bc879bdc7643c2f34c858",
+    "race_t": 0.0,
+    "reason": null,
+    "scene": "grid",
+    "session": "dry",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/frostfire_run/frostfire_run_jump.jpg",
+    "jpg_bytes": 251252,
+    "jpg_sha256": "046b2118810628b338003a29be31b352c582d1a20a73139fa449752006dac85c",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/dry/jump.png",
+    "png_sha256": "a073dd634a15aa75d69a47d63321ed1f2869ba55583046f2e0a9e8cc4dd88733",
+    "race_t": 50.97,
+    "reason": null,
+    "scene": "jump",
+    "session": "dry",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/frostfire_run/frostfire_run_landing.jpg",
+    "jpg_bytes": 232519,
+    "jpg_sha256": "b90bb31445d860ff11fd967faaa82674f3b2ba390e88b1e4e3a202a17b8ff453",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/dry/landing.png",
+    "png_sha256": "e22a5279ac80dba6153237f1b33e06aff09fc87dd4c6695eb8be3a96943e5c8c",
+    "race_t": 77.08,
+    "reason": null,
+    "scene": "landing",
+    "session": "dry",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner"
+    ],
+    "image": "images/frostfire_run/frostfire_run_launch.jpg",
+    "jpg_bytes": 242568,
+    "jpg_sha256": "62d21aa147454072e48ac57dd41d9a161625a92676c0fba4817c8ac753797240",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/dry/launch.png",
+    "png_sha256": "aa4745f70fe4318d5694fc25205cdecb82e70ccef9207aae4b7c0ec52d7ec10d",
+    "race_t": 1.4,
+    "reason": null,
+    "scene": "launch",
+    "session": "dry",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_snow",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/frostfire_run/frostfire_run_weather_chase.jpg",
+    "jpg_bytes": 253154,
+    "jpg_sha256": "49b019db29c4efced04912442bb883c943d06f612bbb45b96e3e25093807360a",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/weather/weather_chase.png",
+    "png_sha256": "ed70f1427226935a647a925805bf73e5de5f6e1070e170668b3fd3630aa17a12",
+    "race_t": 18.0,
+    "reason": null,
+    "scene": "weather_chase",
+    "session": "weather",
+    "track": "frostfire_run",
+    "weather": [
+      "heavy_snow"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather_preset=heavy_snow",
+      "racing.weather_log=1",
+      "racing.cap_plan=0:chase;24:low"
+    ],
+    "image": "images/frostfire_run/frostfire_run_weather_low.jpg",
+    "jpg_bytes": 199422,
+    "jpg_sha256": "64617b0612994117aa088cd2152aa4afe8b250b293130f83ed639060597799be",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/weather/weather_low.png",
+    "png_sha256": "9a9da00b7bbebca4a222d3c54bb5b32a7b29e9d66fbbbfd5a51afa34e24e3f3e",
+    "race_t": 32.0,
+    "reason": null,
+    "scene": "weather_low",
+    "session": "weather",
+    "track": "frostfire_run",
+    "weather": [
+      "heavy_snow"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=337",
+      "racing.review_speed=20"
+    ],
+    "image": "images/frostfire_run/frostfire_run_finish_line.jpg",
+    "jpg_bytes": 216038,
+    "jpg_sha256": "2eafe59a793de4d83ade403b33edc9b09793bebef8d7d7f0a6f0d7892cd8f41b",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/finish/finish_line.png",
+    "png_sha256": "278014e261b9361c76803e27c1b278f0e259954fe16bebb6d33d6d5d335099af",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "finish_line",
+    "session": "finish",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=1",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.review_node=123",
+      "racing.review_speed=8",
+      "racing.cap_plan=0:high"
+    ],
+    "image": "images/frostfire_run/frostfire_run_crowd.jpg",
+    "jpg_bytes": 175144,
+    "jpg_sha256": "ec6d065c3cd801a644cf892a4fa301ae3ce2619ddb8f923a6994add5a6468246",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/crowd/crowd.png",
+    "png_sha256": "b6b9047af2ee15b7477d5ea7b132515d14d46175dfbf4a69e2c93fc5beb666ad",
+    "race_t": 2.5,
+    "reason": null,
+    "scene": "crowd",
+    "session": "crowd",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/frostfire_run/frostfire_run_pit_lane.jpg",
+    "jpg_bytes": 217175,
+    "jpg_sha256": "1a7a0a04cdb4b77513870841bedffcb448123f8c3fddd403f48852cf00d28dd0",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/pit/pit_lane.png",
+    "png_sha256": "bf73efc460636893e0d3ca245032112ac2b55a161d624ee833a26d3734d623a3",
+    "race_t": 1.5,
+    "reason": null,
+    "scene": "pit_lane",
+    "session": "pit",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  },
+  {
+    "configs": [
+      "racing.boot_mode=race",
+      "racing.autoplay=0",
+      "racing.devtools=1",
+      "racing.preferences=dev-baseline",
+      "racing.track=frostfire_run",
+      "racing.cap_log=1",
+      "racing.race_seed=731",
+      "racing.difficulty=headliner",
+      "racing.weather=off",
+      "racing.review_pit=40",
+      "racing.review_speed=5",
+      "racing.cap_plan=0:pit;3:pit_high"
+    ],
+    "image": "images/frostfire_run/frostfire_run_pit_lane_high.jpg",
+    "jpg_bytes": 192310,
+    "jpg_sha256": "e134a9065b6bf10062ca335fe50e2ec5966b55a4c8694c44abcc9b5283f0cf16",
+    "ok": true,
+    "png_path": "build/vfx-baseline/ap03/stills/frostfire_run/pit/pit_lane_high.png",
+    "png_sha256": "038ee5ad572f3d063056da8c18192c132d1b077866fe9ac7b417d1792ba775a1",
+    "race_t": 4.5,
+    "reason": null,
+    "scene": "pit_lane_high",
+    "session": "pit",
+    "track": "frostfire_run",
+    "weather": [
+      "clear"
+    ]
+  }
+]

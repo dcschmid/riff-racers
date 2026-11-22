@@ -1,0 +1,6 @@
+track              entries  classed us per frame
+iron_chorus            113       77        209.8
+razorline_riot         134       84        177.8
+cathedral_of_ash       122       21        194.8
+machine_reign          118       73        117.6
+frostfire_run          131       36        140.3

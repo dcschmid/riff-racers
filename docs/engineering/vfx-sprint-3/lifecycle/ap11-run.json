@@ -1,0 +1,403 @@
+{
+ "tracks": [
+  "iron_chorus",
+  "razorline_riot",
+  "cathedral_of_ash",
+  "machine_reign",
+  "frostfire_run"
+ ],
+ "retries": 2,
+ "errors": [],
+ "log_problems": [],
+ "host": {
+  "engine_version": "1.14.1",
+  "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "graphics_backend": "vulkan"
+ },
+ "timeline": [
+  {
+   "label": "track select reached",
+   "t": 1795118331.1436815
+  },
+  {
+   "label": "start",
+   "t": 1795118332.143853,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "opening",
+   "t": 1795118336.8398554,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "racing",
+   "scene": {
+    "collisionobjectc": 1093,
+    "factoryc": 127,
+    "goc": 2025,
+    "modelc": 270,
+    "particlefxc": 87
+   },
+   "t": 1795118340.8053865,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "drift",
+   "t": 1795118369.706553,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "paused",
+   "t": 1795118370.6785738,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "resumed",
+   "t": 1795118375.1501129,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "restart 1 opening",
+   "t": 1795118378.679184,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "restart 1 racing",
+   "scene": {
+    "collisionobjectc": 1093,
+    "factoryc": 127,
+    "goc": 2025,
+    "modelc": 270,
+    "particlefxc": 87
+   },
+   "t": 1795118386.2819684,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "restart 2 opening",
+   "t": 1795118393.8085318,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "restart 2 racing",
+   "scene": {
+    "collisionobjectc": 1093,
+    "factoryc": 127,
+    "goc": 2025,
+    "modelc": 270,
+    "particlefxc": 87
+   },
+   "t": 1795118401.2470245,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "left for track select",
+   "t": 1795118409.1454012,
+   "track": "iron_chorus"
+  },
+  {
+   "label": "start",
+   "t": 1795118410.645551,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "opening",
+   "t": 1795118416.517931,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "racing",
+   "scene": {
+    "collisionobjectc": 1113,
+    "factoryc": 135,
+    "goc": 2092,
+    "modelc": 290,
+    "particlefxc": 104
+   },
+   "t": 1795118420.4627817,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "drift",
+   "t": 1795118461.3238275,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "paused",
+   "t": 1795118462.2961602,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "resumed",
+   "t": 1795118466.7685897,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "restart 1 opening",
+   "t": 1795118470.3005433,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "restart 1 racing",
+   "scene": {
+    "collisionobjectc": 1113,
+    "factoryc": 135,
+    "goc": 2092,
+    "modelc": 290,
+    "particlefxc": 104
+   },
+   "t": 1795118477.7028663,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "restart 2 opening",
+   "t": 1795118485.2376091,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "restart 2 racing",
+   "scene": {
+    "collisionobjectc": 1113,
+    "factoryc": 135,
+    "goc": 2092,
+    "modelc": 290,
+    "particlefxc": 104
+   },
+   "t": 1795118492.6906722,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "left for track select",
+   "t": 1795118500.5954404,
+   "track": "razorline_riot"
+  },
+  {
+   "label": "start",
+   "t": 1795118502.095589,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "opening",
+   "t": 1795118506.0573547,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "racing",
+   "scene": {
+    "collisionobjectc": 1147,
+    "factoryc": 137,
+    "goc": 2107,
+    "modelc": 283,
+    "particlefxc": 81
+   },
+   "t": 1795118510.0002813,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "drift",
+   "t": 1795118555.8939538,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "paused",
+   "t": 1795118556.8660197,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "resumed",
+   "t": 1795118561.338673,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "restart 1 opening",
+   "t": 1795118564.8728514,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "restart 1 racing",
+   "scene": {
+    "collisionobjectc": 1147,
+    "factoryc": 137,
+    "goc": 2107,
+    "modelc": 283,
+    "particlefxc": 81
+   },
+   "t": 1795118572.2908165,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "restart 2 opening",
+   "t": 1795118579.823283,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "restart 2 racing",
+   "scene": {
+    "collisionobjectc": 1147,
+    "factoryc": 137,
+    "goc": 2107,
+    "modelc": 283,
+    "particlefxc": 81
+   },
+   "t": 1795118587.222207,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "left for track select",
+   "t": 1795118595.1293712,
+   "track": "cathedral_of_ash"
+  },
+  {
+   "label": "start",
+   "t": 1795118596.6295123,
+   "track": "machine_reign"
+  },
+  {
+   "label": "opening",
+   "t": 1795118600.760651,
+   "track": "machine_reign"
+  },
+  {
+   "label": "racing",
+   "scene": {
+    "collisionobjectc": 925,
+    "factoryc": 140,
+    "goc": 1821,
+    "modelc": 278,
+    "particlefxc": 32
+   },
+   "t": 1795118604.7086384,
+   "track": "machine_reign"
+  },
+  {
+   "label": "no drift within 45 s",
+   "t": 1795118649.75016,
+   "track": "machine_reign"
+  },
+  {
+   "label": "paused",
+   "t": 1795118650.7288177,
+   "track": "machine_reign"
+  },
+  {
+   "label": "resumed",
+   "t": 1795118655.203775,
+   "track": "machine_reign"
+  },
+  {
+   "label": "restart 1 opening",
+   "t": 1795118658.7713943,
+   "track": "machine_reign"
+  },
+  {
+   "label": "restart 1 racing",
+   "scene": {
+    "collisionobjectc": 925,
+    "factoryc": 140,
+    "goc": 1821,
+    "modelc": 278,
+    "particlefxc": 32
+   },
+   "t": 1795118666.1725347,
+   "track": "machine_reign"
+  },
+  {
+   "label": "restart 2 opening",
+   "t": 1795118673.7346845,
+   "track": "machine_reign"
+  },
+  {
+   "label": "restart 2 racing",
+   "scene": {
+    "collisionobjectc": 925,
+    "factoryc": 140,
+    "goc": 1821,
+    "modelc": 278,
+    "particlefxc": 32
+   },
+   "t": 1795118681.1360538,
+   "track": "machine_reign"
+  },
+  {
+   "label": "left for track select",
+   "t": 1795118689.0817046,
+   "track": "machine_reign"
+  },
+  {
+   "label": "start",
+   "t": 1795118690.581891,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "opening",
+   "t": 1795118694.7009337,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "racing",
+   "scene": {
+    "collisionobjectc": 1160,
+    "factoryc": 137,
+    "goc": 2119,
+    "modelc": 292,
+    "particlefxc": 95
+   },
+   "t": 1795118698.6584098,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "drift",
+   "t": 1795118730.100604,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "paused",
+   "t": 1795118731.0815475,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "resumed",
+   "t": 1795118735.5596528,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "restart 1 opening",
+   "t": 1795118739.133668,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "restart 1 racing",
+   "scene": {
+    "collisionobjectc": 1160,
+    "factoryc": 137,
+    "goc": 2119,
+    "modelc": 292,
+    "particlefxc": 95
+   },
+   "t": 1795118746.5748956,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "restart 2 opening",
+   "t": 1795118754.1424427,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "restart 2 racing",
+   "scene": {
+    "collisionobjectc": 1160,
+    "factoryc": 137,
+    "goc": 2119,
+    "modelc": 292,
+    "particlefxc": 95
+   },
+   "t": 1795118761.5046377,
+   "track": "frostfire_run"
+  },
+  {
+   "label": "sequence done",
+   "t": 1795118765.50479
+  }
+ ],
+ "census_rows": 203
+}

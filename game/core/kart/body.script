@@ -11,14 +11,17 @@ function on_message(self,id,message,sender)
         local projection=vmath.dot(self.correction or vmath.vector3(),message.normal)
         local depth=math.max(0,message.distance-projection)
         local impact=math.max(0,-kart.vx*message.normal.x-kart.vz*message.normal.z)
+        -- The contact point and the normal (pointing from the wall to the kart) ride along on the events for the visual effects (sparks, game/core/feedback/hits.lua): added fields only, nothing in the
+        -- response below reads them.
+        local at,n=message.position or kart,message.normal       -- (kart: x, y, z too; a missing position can never break the response)
         require("game.core.audio.events").emit(session.bus,"wall_contact",{
             driver_id=self.driver_id,kind="barrier",contact_id=tostring(message.other_id),impact_speed=impact,
-            tangent_speed=math.abs(kart.vx*message.normal.z-kart.vz*message.normal.x)})
+            tangent_speed=math.abs(kart.vx*message.normal.z-kart.vz*message.normal.x),px=at.x,py=at.y,pz=at.z,nx=n.x,nz=n.z})
         local correction=message.normal*depth
           self.correction=(self.correction or vmath.vector3())+correction
           if depth>0 then
               require("game.core.audio.events").emit(session.bus,"significant_collision",{
-                    driver_id=self.driver_id,kind="barrier",impact_speed=impact,severity=impact})
+                    driver_id=self.driver_id,kind="barrier",impact_speed=impact,severity=impact,px=at.x,py=at.y,pz=at.z,nx=n.x,nz=n.z})
           end
         controller.contact(kart,message.normal.x,message.normal.z,depth,tuning)
         go.set_position(vmath.vector3(kart.x,kart.y,kart.z))

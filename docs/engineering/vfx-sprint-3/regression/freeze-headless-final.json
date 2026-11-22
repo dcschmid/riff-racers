@@ -1,0 +1,212 @@
+[
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,belt_enter=5,boost_lane=8,boost_pad=84,drift_boost=32,drift_charge=77,drift_start=41,groove_gain=179,jump=12,jump_landing=12,land=12,music_section=19,race_incident=4,remix_activated=15,remix_ended=8,remix_requested=15,section_enter=144,significant_collision=14,special_route_complete=20,special_route_enter=20,stage_approach=12,tyre_damage=2,weather_change=2",
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,belt_enter=5,boost_lane=8,boost_pad=84,drift_boost=32,drift_charge=77,drift_start=41,groove_gain=179,jump=12,jump_landing=12,land=12,music_section=19,race_incident=4,remix_activated=15,remix_ended=8,remix_requested=15,section_enter=144,significant_collision=14,special_route_complete=20,special_route_enter=20,stage_approach=12,tyre_damage=2,weather_change=2",
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,boost_pad=82,bridge_approach=24,drift_boost=42,drift_charge=84,drift_start=62,groove_gain=175,hazard_hit=2,jump=26,jump_landing=22,land=26,music_section=19,race_incident=4,remix_activated=14,remix_ended=14,remix_requested=14,rivalry_change=1,section_enter=150,significant_collision=46,special_route_complete=4,special_route_enter=4,tyre_damage=4,weather_change=2",
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,boost_pad=82,bridge_approach=24,drift_boost=42,drift_charge=84,drift_start=62,groove_gain=175,hazard_hit=2,jump=26,jump_landing=22,land=26,music_section=19,race_incident=4,remix_activated=14,remix_ended=14,remix_requested=14,rivalry_change=1,section_enter=150,significant_collision=46,special_route_complete=4,special_route_enter=4,tyre_damage=4,weather_change=2",
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,bell_tower_approach=11,boost_pad=82,drift_boost=48,drift_charge=91,drift_start=71,grand_apse_approach=16,groove_gain=206,hazard_hit=1,jump=27,jump_landing=24,land=27,music_section=19,race_incident=5,remix_activated=16,remix_ended=12,remix_requested=16,section_enter=149,significant_collision=30,special_route_complete=8,special_route_enter=8,tyre_damage=3,weather_change=1",
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,bell_tower_approach=11,boost_pad=82,drift_boost=48,drift_charge=91,drift_start=71,grand_apse_approach=16,groove_gain=206,hazard_hit=1,jump=27,jump_landing=24,land=27,music_section=19,race_incident=5,remix_activated=16,remix_ended=12,remix_requested=16,section_enter=149,significant_collision=30,special_route_complete=8,special_route_enter=8,tyre_damage=3,weather_change=1",
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,boost_pad=66,drift_boost=26,drift_charge=55,drift_start=44,forge_approach=12,groove_gain=108,jump=12,jump_landing=12,land=12,lightning_climb_start=22,music_section=19,race_incident=7,remix_activated=3,remix_ended=2,remix_requested=3,rivalry_change=3,section_enter=156,significant_collision=30,special_route_complete=5,special_route_enter=5,tyre_damage=3,weather_change=1",
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,boost_pad=66,drift_boost=26,drift_charge=55,drift_start=44,forge_approach=12,groove_gain=108,jump=12,jump_landing=12,land=12,lightning_climb_start=22,music_section=19,race_incident=7,remix_activated=3,remix_ended=2,remix_requested=3,rivalry_change=3,section_enter=156,significant_collision=30,special_route_complete=5,special_route_enter=5,tyre_damage=3,weather_change=1",
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,boost_pad=69,dragons_maw_approach=12,drift_boost=24,drift_charge=53,drift_start=36,frozen_fang_start=21,groove_gain=139,jump=17,jump_landing=10,land=28,music_section=19,race_incident=8,remix_activated=17,remix_ended=14,remix_requested=17,rivalry_change=3,rivalry_resolved=1,section_enter=132,significant_collision=16,special_route_complete=28,special_route_enter=28,valhalla_descent_start=3,weather_change=2,zone_enter=48",
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "bus_emits": "beat=297,boost_pad=69,dragons_maw_approach=12,drift_boost=24,drift_charge=53,drift_start=36,frozen_fang_start=21,groove_gain=139,jump=17,jump_landing=10,land=28,music_section=19,race_incident=8,remix_activated=17,remix_ended=14,remix_requested=17,rivalry_change=3,rivalry_resolved=1,section_enter=132,significant_collision=16,special_route_complete=28,special_route_enter=28,valhalla_descent_start=3,weather_change=2,zone_enter=48",
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ }
+]

@@ -1,0 +1,34 @@
+-- Material probe render script: the particle part replicates game/render/world_pass.lua (depth test on, depth writes off, culling off,
+-- the fx_add predicate with ONE,ONE and the fx_alpha predicate with ONE,ONE_MINUS_SRC_ALPHA, fx_gain constants as in racing.render_script).
+-- probe.swap=1 swaps the two blend functions: if the picture does not change, the emitter's own blend mode is what is drawn.
+local function cfg(key,default) return sys.get_config_string("probe."..key,default) end
+function init(self)
+    self.model=render.predicate({"model"})
+    self.fx_add=render.predicate({"fx_add"})
+    self.fx_alpha=render.predicate({"fx_alpha"})
+    self.pb=render.predicate({"pb"})
+    local r,g,b=string.match(cfg("bg","0,0,0"),"([%d%.]+),([%d%.]+),([%d%.]+)")
+    self.bg=vmath.vector4(tonumber(r),tonumber(g),tonumber(b),0)
+    self.swap=cfg("swap","0")=="1"
+    self.add_constants=render.constant_buffer();self.add_constants.fx_gain=vmath.vector4(1,.9,0,0)     -- game: emissive gain, bloom mask .9
+    self.alpha_constants=render.constant_buffer();self.alpha_constants.fx_gain=vmath.vector4(1,0,0,0)  -- game: fx_smoke_constants
+end
+function update(self)
+    local w,h=render.get_window_width(),render.get_window_height()
+    render.set_viewport(0,0,w,h)
+    render.set_depth_mask(true)
+    render.clear({[graphics.BUFFER_TYPE_COLOR0_BIT]=self.bg,[graphics.BUFFER_TYPE_DEPTH_BIT]=1,[graphics.BUFFER_TYPE_STENCIL_BIT]=0})
+    render.set_view(vmath.matrix4())
+    render.set_projection(vmath.matrix4_perspective(math.rad(60),w/h,.1,100))
+    render.enable_state(graphics.STATE_DEPTH_TEST);render.set_depth_func(graphics.COMPARE_FUNC_LEQUAL)
+    render.disable_state(graphics.STATE_BLEND);render.disable_state(graphics.STATE_CULL_FACE)
+    render.draw(self.model)
+    render.set_depth_mask(false);render.enable_state(graphics.STATE_BLEND)
+    render.set_blend_func(graphics.BLEND_FACTOR_ONE,self.swap and graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA or graphics.BLEND_FACTOR_ONE)
+    render.draw(self.fx_add,{constants=self.add_constants})
+    render.set_blend_func(graphics.BLEND_FACTOR_ONE,self.swap and graphics.BLEND_FACTOR_ONE or graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
+    render.draw(self.fx_alpha,{constants=self.alpha_constants})
+    render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
+    render.draw(self.pb)
+    render.set_depth_mask(true);render.disable_state(graphics.STATE_BLEND)
+end

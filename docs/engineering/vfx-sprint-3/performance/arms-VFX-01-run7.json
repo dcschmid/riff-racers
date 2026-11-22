@@ -1,0 +1,182 @@
+[
+  {
+    "arm": "before",
+    "cpu_mhz": 1363.4985000000001,
+    "delta_p99_vs_after_pct": -12.71,
+    "delta_vs_after_pct": -12.78,
+    "delta_vs_before_pct": 0.0,
+    "median_ms": 11.943,
+    "median_range": [
+      11.15,
+      12.46
+    ],
+    "n": 4,
+    "p99_ms": 24.729,
+    "paired_vs_after_pct": -12.77,
+    "paired_vs_before_pct": 0.0,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "after",
+    "cpu_mhz": 1387.27,
+    "delta_p99_vs_after_pct": 0.0,
+    "delta_vs_after_pct": 0.0,
+    "delta_vs_before_pct": 14.66,
+    "median_ms": 13.693,
+    "median_range": [
+      13.43,
+      14.0
+    ],
+    "n": 4,
+    "p99_ms": 28.33,
+    "paired_vs_after_pct": 0.0,
+    "paired_vs_before_pct": 14.69,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_09c8f1f",
+    "cpu_mhz": 1326.108,
+    "delta_p99_vs_after_pct": -17.13,
+    "delta_vs_after_pct": -12.85,
+    "delta_vs_before_pct": -0.08,
+    "median_ms": 11.933,
+    "median_range": [
+      11.39,
+      12.36
+    ],
+    "n": 4,
+    "p99_ms": 23.477,
+    "paired_vs_after_pct": -12.14,
+    "paired_vs_before_pct": 0.66,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_575dea3",
+    "cpu_mhz": 1323.9189999999999,
+    "delta_p99_vs_after_pct": -13.65,
+    "delta_vs_after_pct": -9.82,
+    "delta_vs_before_pct": 3.4,
+    "median_ms": 12.349,
+    "median_range": [
+      11.37,
+      13.92
+    ],
+    "n": 4,
+    "p99_ms": 24.464,
+    "paired_vs_after_pct": -8.81,
+    "paired_vs_before_pct": 7.14,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_6f3faf4",
+    "cpu_mhz": 1368.983,
+    "delta_p99_vs_after_pct": -2.58,
+    "delta_vs_after_pct": -3.77,
+    "delta_vs_before_pct": 10.33,
+    "median_ms": 13.176,
+    "median_range": [
+      12.25,
+      13.91
+    ],
+    "n": 4,
+    "p99_ms": 27.598,
+    "paired_vs_after_pct": -3.77,
+    "paired_vs_before_pct": 12.21,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_744438c",
+    "cpu_mhz": 1325.9279999999999,
+    "delta_p99_vs_after_pct": -8.94,
+    "delta_vs_after_pct": -4.88,
+    "delta_vs_before_pct": 9.06,
+    "median_ms": 13.024,
+    "median_range": [
+      11.66,
+      13.42
+    ],
+    "n": 4,
+    "p99_ms": 25.797,
+    "paired_vs_after_pct": -5.74,
+    "paired_vs_before_pct": 10.36,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_aff9723",
+    "cpu_mhz": 1405.8355000000001,
+    "delta_p99_vs_after_pct": -6.22,
+    "delta_vs_after_pct": -1.16,
+    "delta_vs_before_pct": 13.32,
+    "median_ms": 13.534,
+    "median_range": [
+      11.53,
+      14.08
+    ],
+    "n": 4,
+    "p99_ms": 26.567,
+    "paired_vs_after_pct": -1.01,
+    "paired_vs_before_pct": 15.17,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_b8f7dbf",
+    "cpu_mhz": 1317.1750000000002,
+    "delta_p99_vs_after_pct": -15.59,
+    "delta_vs_after_pct": -13.45,
+    "delta_vs_before_pct": -0.77,
+    "median_ms": 11.851,
+    "median_range": [
+      11.14,
+      12.5
+    ],
+    "n": 4,
+    "p99_ms": 23.913,
+    "paired_vs_after_pct": -13.6,
+    "paired_vs_before_pct": -0.35,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_d6607c4",
+    "cpu_mhz": 1381.0720000000001,
+    "delta_p99_vs_after_pct": -10.73,
+    "delta_vs_after_pct": -4.46,
+    "delta_vs_before_pct": 9.54,
+    "median_ms": 13.082,
+    "median_range": [
+      12.39,
+      14.6
+    ],
+    "n": 4,
+    "p99_ms": 25.289,
+    "paired_vs_after_pct": -3.39,
+    "paired_vs_before_pct": 13.84,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_fdb30f4",
+    "cpu_mhz": 1322.909,
+    "delta_p99_vs_after_pct": -12.49,
+    "delta_vs_after_pct": -10.77,
+    "delta_vs_before_pct": 2.31,
+    "median_ms": 12.219,
+    "median_range": [
+      11.51,
+      12.61
+    ],
+    "n": 4,
+    "p99_ms": 24.792,
+    "paired_vs_after_pct": -10.77,
+    "paired_vs_before_pct": 0.79,
+    "pairs_after": 4,
+    "pairs_before": 4
+  }
+]

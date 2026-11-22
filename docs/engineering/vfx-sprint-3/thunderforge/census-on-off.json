@@ -1,0 +1,115 @@
+{
+ "note": "tools/vfx_field_census.py, Thunderforge, 12 karts (AI field, seed 731), 100 s, profiler once per second (racing.profile_census); on = this package, off = racing.cap_fx_arena_off=1 (same build)",
+ "runs": {
+  "on": {
+   "rmtp_DrawCalls": {
+    "max": 337.0,
+    "mean": 203.75,
+    "median": 187.5,
+    "p95": 311.0
+   },
+   "rmtp_Factory": {
+    "max": 140.0,
+    "mean": 140.0,
+    "median": 140.0,
+    "p95": 140.0
+   },
+   "rmtp_GOInstances": {
+    "max": 1823.0,
+    "mean": 1823.0,
+    "median": 1823.0,
+    "p95": 1823.0
+   },
+   "rmtp_Model": {
+    "max": 278.0,
+    "mean": 278.0,
+    "median": 278.0,
+    "p95": 278.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 13.0,
+    "mean": 4.25,
+    "median": 3.0,
+    "p95": 11.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 6120.0,
+    "mean": 2728.44,
+    "median": 2940.0,
+    "p95": 4188.0
+   },
+   "pool": {
+    "max": 18,
+    "mean": 1.86,
+    "median": 0,
+    "p95": 11
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12,
+    "p95": 12
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   }
+  },
+  "off": {
+   "rmtp_DrawCalls": {
+    "max": 334.0,
+    "mean": 201.07,
+    "median": 184.5,
+    "p95": 310.0
+   },
+   "rmtp_Factory": {
+    "max": 140.0,
+    "mean": 140.0,
+    "median": 140.0,
+    "p95": 140.0
+   },
+   "rmtp_GOInstances": {
+    "max": 1821.0,
+    "mean": 1821.0,
+    "median": 1821.0,
+    "p95": 1821.0
+   },
+   "rmtp_Model": {
+    "max": 278.0,
+    "mean": 278.0,
+    "median": 278.0,
+    "p95": 278.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 8.0,
+    "mean": 3.85,
+    "median": 3.0,
+    "p95": 7.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 6072.0,
+    "mean": 2600.28,
+    "median": 2910.0,
+    "p95": 3972.0
+   },
+   "pool": {
+    "max": 18,
+    "mean": 1.65,
+    "median": 0,
+    "p95": 10
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12,
+    "p95": 12
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+[project]
+title = Riff Racers particle lifecycle probe
+
+[native_extension]
+app_manifest = /game/render/desktop.appmanifest
+
+[bootstrap]
+main_collection = /lc.collectionc
+render = /probe.renderc
+
+[display]
+width = 1280
+height = 720
+high_dpi = 0
+fullscreen = 0
+vsync = 0
+
+[particle_fx]
+max_count = 64
+max_particle_count = 4096
+
+[factory]
+max_count = 16
+
+[sound]
+max_component_count = 2
+
+[input]
+game_binding = /probe.input_bindingc

@@ -899,7 +899,7 @@
       "license": "CC0-1.0",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / frustum / beam builders with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{tf-hammer-frame,tf-hammer-head,tf-vent-stack,tf-vent-grate,tf-steam-jet,tf-arc-coil,tf-arc-bolt,tf-rock-ledge,tf-rock-fall,tf-fall-shadow,tf-rail-piece,tf-ingot-cart,tf-cargo-train}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
-      "modifications": "Original modules for the gameplay pass of Thunderforge (machine_reign): the hammer press, steam vents, lightning arc and rockfall hardware and the background life (rail line, ingot cart, cargo train); 13 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
+      "modifications": "Original modules for the gameplay pass of Thunderforge (machine_reign): the hammer press, steam vents, lightning arc and rockfall hardware and the background life (rail line, ingot cart, cargo train); 13 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged. tf-steam-jet.glb was remodelled on 2026-11-20 on the owner's approval (Sprint 3 follow-up to AP-15/AP-16: 19 faceted puffs, 380 triangles, same size and origin, soft blue-grey instead of white), modelled interactively through the Blender MCP in the live session like the rest of the kit."
     },
     {
       "id": "iron-chorus-gameplay-kit",

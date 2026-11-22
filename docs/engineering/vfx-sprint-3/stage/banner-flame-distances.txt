@@ -1,0 +1,16 @@
+track             kind        n   to line   to grid <=60m of road nodes (within 100 m of line)
+iron_chorus       flame      64       25m       21m                52%           17
+iron_chorus       crowd      11      234m      240m                12%            0
+razorline_riot    banner      5       73m       79m                 8%            1
+razorline_riot    flame      64       18m       21m                74%           13
+razorline_riot    crowd       4      173m      169m                16%            0
+cathedral_of_ash  banner     35       37m       43m                83%            3
+cathedral_of_ash  lantern     8      334m      336m                11%            0
+cathedral_of_ash  flame      34       68m       74m                86%            2
+cathedral_of_ash  crowd      19       27m       27m                49%            5
+machine_reign     banner     17       45m       34m                72%            2
+machine_reign     flame       7      371m      362m                12%            0
+machine_reign     crowd      10       61m       50m                20%            3
+frostfire_run     banner     28       50m       57m                94%            1
+frostfire_run     flame      22       24m       26m                31%            2
+frostfire_run     crowd      14      219m      211m                40%            0

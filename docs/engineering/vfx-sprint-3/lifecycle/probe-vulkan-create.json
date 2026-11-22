@@ -1,0 +1,78 @@
+{
+  "backend": "vulkan",
+  "callbacks": [],
+  "constants": [
+    "sleeping=0 prespawn=1 spawning=2 postspawn=3"
+  ],
+  "dumps": [
+    {
+      "expected": "empty scene",
+      "label": "F0_empty",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "X1 create + stop{clear=true} in one frame (start_fx.new): nothing runs?",
+      "label": "F1_after_create_stop_clear",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "X2 create + stop in one frame (fx.new): nothing runs?",
+      "label": "F2_after_create_stop",
+      "particlefx": 0.0,
+      "particles": 0.0,
+      "vertices": 0.0
+    },
+    {
+      "expected": "X3 create + play + stop{clear=true}: nothing runs?",
+      "label": "F3_after_create_play_stop_clear",
+      "particlefx": 1.0,
+      "particles": 20.0,
+      "vertices": 120.0
+    },
+    {
+      "expected": "X4 create + play + stop: nothing runs?",
+      "label": "F4_after_create_play_stop",
+      "particlefx": 2.0,
+      "particles": 40.0,
+      "vertices": 240.0
+    },
+    {
+      "expected": "everything still quiet 4 s later?",
+      "label": "F5_four_seconds_later",
+      "particlefx": 2.0,
+      "particles": 40.0,
+      "vertices": 240.0
+    },
+    {
+      "expected": "X5 play + stop in one frame on an existing object",
+      "label": "F6_existing_object_play_stop_same_frame",
+      "particlefx": 2.0,
+      "particles": 40.0,
+      "vertices": 240.0
+    },
+    {
+      "expected": "X6 the same with clear=true",
+      "label": "F7_existing_object_play_stop_clear_same_frame",
+      "particlefx": 2.0,
+      "particles": 40.0,
+      "vertices": 240.0
+    },
+    {
+      "expected": "X7 play, then stop in a later frame: stops?",
+      "label": "F8_play_then_stop_next_frames",
+      "particlefx": 2.0,
+      "particles": 40.0,
+      "vertices": 240.0
+    }
+  ],
+  "errors": [],
+  "host": {
+    "engine_version": "1.14.1",
+    "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "graphics_backend": "vulkan"
+  }
+}

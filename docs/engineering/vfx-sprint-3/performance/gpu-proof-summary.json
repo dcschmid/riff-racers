@@ -1,0 +1,148 @@
+{
+ "S1 run (11 scenarios, default loader, nvidia-smi)": {
+  "runs": 70,
+  "devices": {
+   "Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)": 70
+  },
+  "hardware": {
+   "hardware": 70
+  },
+  "backend": {
+   "vulkan": 70
+  },
+  "gpu_engine_gfx_busy_pct": [
+   25.8,
+   30.4,
+   66.2
+  ],
+  "all_proof_true": true,
+  "nvidia_probes": 140,
+  "nvidia_smi_util_counts": {
+   "0": 139,
+   "99": 1
+  },
+  "engine_in_nvidia_compute_list": 0,
+  "engine_in_nvidia_pmon": 0,
+  "engine_open_nvidia_files": {
+   "/dev/nvidia-modeset|/dev/nvidia0|/dev/nvidiactl": 140
+  },
+  "pci_runtime_status": {}
+ },
+ "S2 run2 (VFX-01/03, default loader)": {
+  "runs": 20,
+  "devices": {
+   "Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)": 20
+  },
+  "hardware": {
+   "hardware": 20
+  },
+  "backend": {
+   "vulkan": 20
+  },
+  "gpu_engine_gfx_busy_pct": [
+   27.6,
+   30.2,
+   35.8
+  ],
+  "all_proof_true": true,
+  "nvidia_probes": 40,
+  "nvidia_smi_util_counts": {
+   "0": 40
+  },
+  "engine_in_nvidia_compute_list": 0,
+  "engine_in_nvidia_pmon": 0,
+  "engine_open_nvidia_files": {
+   "/dev/nvidia-modeset|/dev/nvidia0|/dev/nvidiactl": 40
+  },
+  "pci_runtime_status": {}
+ },
+ "S3 run3 (variants, default loader)": {
+  "runs": 26,
+  "devices": {
+   "Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)": 26
+  },
+  "hardware": {
+   "hardware": 26
+  },
+  "backend": {
+   "vulkan": 26
+  },
+  "gpu_engine_gfx_busy_pct": [
+   26.8,
+   29.9,
+   35.7
+  ],
+  "all_proof_true": true,
+  "nvidia_probes": 52,
+  "nvidia_smi_util_counts": {
+   "0": 46,
+   "100": 2,
+   "20": 1,
+   "99": 1,
+   "94": 1,
+   "98": 1
+  },
+  "engine_in_nvidia_compute_list": 0,
+  "engine_in_nvidia_pmon": 0,
+  "engine_open_nvidia_files": {
+   "/dev/nvidia-modeset|/dev/nvidia0|/dev/nvidiactl": 52
+  },
+  "pci_runtime_status": {}
+ },
+ "S4 run4 (variants, radeon-only)": {
+  "runs": 35,
+  "devices": {
+   "Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)": 35
+  },
+  "hardware": {
+   "hardware": 35
+  },
+  "backend": {
+   "vulkan": 35
+  },
+  "gpu_engine_gfx_busy_pct": [
+   24.6,
+   30.2,
+   35.7
+  ],
+  "all_proof_true": true,
+  "nvidia_probes": 70,
+  "nvidia_smi_util_counts": {},
+  "engine_in_nvidia_compute_list": 0,
+  "engine_in_nvidia_pmon": 0,
+  "engine_open_nvidia_files": {
+   "none": 70
+  },
+  "pci_runtime_status": {
+   "active": 70
+  }
+ },
+ "S5 run5 (control, radeon-only)": {
+  "runs": 4,
+  "devices": {
+   "Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)": 4
+  },
+  "hardware": {
+   "hardware": 4
+  },
+  "backend": {
+   "vulkan": 4
+  },
+  "gpu_engine_gfx_busy_pct": [
+   30.4,
+   31.5,
+   34.3
+  ],
+  "all_proof_true": true,
+  "nvidia_probes": 8,
+  "nvidia_smi_util_counts": {},
+  "engine_in_nvidia_compute_list": 0,
+  "engine_in_nvidia_pmon": 0,
+  "engine_open_nvidia_files": {
+   "none": 8
+  },
+  "pci_runtime_status": {
+   "active": 8
+  }
+ }
+}

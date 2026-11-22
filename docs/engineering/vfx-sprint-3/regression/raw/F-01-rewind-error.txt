@@ -1,0 +1,13 @@
+ERROR:SCRIPT: game/core/environment/cheer.lua:53: attempt to compare number with nil
+stack traceback:
+  game/core/environment/cheer.lua:53: in function step
+  game/core/environment/life.lua:110: in function step
+  game/main/rewind.lua:69: in function step
+  game/main/bootstrap.script:189: in function <game/main/bootstrap.script:184>
+
+--
+ERROR:SCRIPT: game/core/environment/cheer.lua:53: attempt to compare number with nil
+stack traceback:
+  game/core/environment/cheer.lua:53: in function step
+  game/core/environment/life.lua:110: in function step
+(152 identical lines in the engine log of the run, build/ap23/rewind-bug/engine.log)

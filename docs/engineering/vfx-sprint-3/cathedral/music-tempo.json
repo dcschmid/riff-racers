@@ -1,0 +1,36 @@
+{
+ "file": "assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg",
+ "seconds": 199.58,
+ "clock_bpm": 74.0,
+ "noise_floor_median": -0.072,
+ "best_bpm": 95.5,
+ "periodicity": {
+  "47.75": 0.59,
+  "95.5": 0.781,
+  "74.0": -0.006,
+  "191.0": 0.771,
+  "148.0": -0.07
+ },
+ "windows_20s_best_bpm": [
+  191.5,
+  191.5,
+  191.5,
+  191.5,
+  191.5,
+  191.5,
+  191.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5,
+  95.5
+ ],
+ "clock_to_music_ratio": 0.775,
+ "verdict": "NO periodicity at the clock tempo: the visual beat clock is not the music tempo"
+}

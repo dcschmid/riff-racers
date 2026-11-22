@@ -1,0 +1,31 @@
+{
+ "file": "assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg",
+ "seconds": 145.82,
+ "clock_bpm": 140.0,
+ "noise_floor_median": -0.112,
+ "best_bpm": 156.5,
+ "periodicity": {
+  "78.25": 0.58,
+  "156.5": 0.803,
+  "140.0": -0.103,
+  "313.0": 0.515,
+  "280.0": -0.183
+ },
+ "windows_20s_best_bpm": [
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5,
+  156.5
+ ],
+ "clock_to_music_ratio": 0.895,
+ "verdict": "NO periodicity at the clock tempo: the visual beat clock is not the music tempo"
+}

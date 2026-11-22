@@ -1,0 +1,205 @@
+{
+ "note": "tools/vfx_field_census.py, Frostfire Run, 12 karts (AI field, seed 731, difficulty headliner), 100 s, profiler once per second (racing.profile_census); on = this package, off = racing.cap_fx_arena_off=1 (same build)",
+ "runs": {
+  "on": {
+   "rmtp_DrawCalls": {
+    "max": 344.0,
+    "mean": 167.58,
+    "median": 146.5,
+    "p95": 293.0
+   },
+   "rmtp_Factory": {
+    "max": 137.0,
+    "mean": 137.0,
+    "median": 137.0,
+    "p95": 137.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2121.0,
+    "mean": 2121.0,
+    "median": 2121.0,
+    "p95": 2121.0
+   },
+   "rmtp_Model": {
+    "max": 292.0,
+    "mean": 292.0,
+    "median": 292.0,
+    "p95": 292.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 27.0,
+    "mean": 9.31,
+    "median": 7.5,
+    "p95": 23.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 16152.0,
+    "mean": 7881.6,
+    "median": 7077.0,
+    "p95": 15984.0
+   },
+   "pool": {
+    "max": 16,
+    "mean": 2.05,
+    "median": 0,
+    "p95": 10
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12,
+    "p95": 12
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_kart": 3,
+     "landing": 6
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 3
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_kart": 1,
+     "landing": 3
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 3,
+     "far": 3,
+     "small": 18
+    },
+    "requests": 15
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 9,
+     "landing": 9
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 3,
+     "landing": 4
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 18,
+     "small": 3
+    },
+    "requests": 18
+   }
+  },
+  "off": {
+   "rmtp_DrawCalls": {
+    "max": 292.0,
+    "mean": 167.52,
+    "median": 168.0,
+    "p95": 261.0
+   },
+   "rmtp_Factory": {
+    "max": 137.0,
+    "mean": 137.0,
+    "median": 137.0,
+    "p95": 137.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2119.0,
+    "mean": 2119.0,
+    "median": 2119.0,
+    "p95": 2119.0
+   },
+   "rmtp_Model": {
+    "max": 292.0,
+    "mean": 292.0,
+    "median": 292.0,
+    "p95": 292.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 27.0,
+    "mean": 8.98,
+    "median": 7.0,
+    "p95": 22.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 16140.0,
+    "mean": 7522.62,
+    "median": 5286.0,
+    "p95": 15600.0
+   },
+   "pool": {
+    "max": 15,
+    "mean": 1.97,
+    "median": 0,
+    "p95": 10
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12,
+    "p95": 12
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_kart": 3,
+     "landing": 6
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 3
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_kart": 1,
+     "landing": 3
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 3,
+     "far": 3,
+     "small": 18
+    },
+    "requests": 15
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 9,
+     "landing": 9
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 3,
+     "landing": 4
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 18,
+     "small": 3
+    },
+    "requests": 18
+   }
+  }
+ }
+}

@@ -1,0 +1,177 @@
+== iron_chorus: 200 s of race time, 12 racers, 2237 bus emits, finished=false
+event                     count    /min  drivers same tick   <=0.1 s   <=0.5 s min gap s
+beat                        494   148.2        1        0%        0%      100%     0.400
+belt_enter                   13     3.9        7        0%        0%        0%    70.667
+boost_lane                   15     4.5        8        0%        0%        0%     0.717
+boost_pad                   136    40.8       12        0%        0%        0%     4.217
+drift_boost                  95    28.5       12        0%        0%        0%     0.883
+drift_charge                231    69.3       12        0%        0%        0%     0.867
+drift_start                 158    47.4       12        0%        0%        1%     0.200
+groove_gain                 461   138.3       12        7%       10%       15%     0.000
+jump                         24     7.2       12        0%        0%        0%    70.583
+jump_landing                 24     7.2       12        0%        0%        0%    70.433
+land                         24     7.2       12        0%        0%        0%    70.433
+music_section                31     9.3        1        0%        0%        0%     6.483
+race_incident                 7     2.1        1        0%        0%       43%     0.250
+remix_activated              42    12.6       12        0%        0%        0%     5.267
+remix_ended                  41    12.3       12        0%        0%        0%     5.267
+remix_requested              42    12.6       12        0%        0%        0%     5.267
+rivalry_change                2     0.6        1        0%        0%        0%    41.533
+rivalry_resolved              1     0.3        1        0%        0%        0%         -
+section_enter               254    76.2       12        0%        0%        0%     0.917
+significant_collision        44    13.2        5       64%       68%       75%     0.017
+special_route_complete       36    10.8       12        0%        0%        0%    33.450
+special_route_enter          36    10.8       12        0%        0%        0%    33.467
+stage_approach               21     6.3       12        0%        0%        0%    70.300
+tyre_damage                   5     1.5        5        0%        0%        0%         -
+kart contact episodes (0.12 s gap): 7 episodes from 44 emits (mean 6.3, max 16 emits per episode, longest 0.13 s)
+landings: 24 land events, 0 below the audio classifier (no sound), 24 also emitted jump_landing in the same tick
+state only (no bus event): completed laps 24, finished racers 0, race phase racing
+
+== razorline_riot: 200 s of race time, 12 racers, 1990 bus emits, finished=false
+event                     count    /min  drivers same tick   <=0.1 s   <=0.5 s min gap s
+beat                        494   148.2        1        0%        0%      100%     0.400
+boost_pad                   131    39.3       12        0%        0%        0%     5.800
+bridge_approach              36    10.8       12        0%        0%        0%    73.317
+drift_boost                  91    27.3       12        0%        0%        0%     1.133
+drift_charge                161    48.3       12        0%        0%        0%     0.800
+drift_start                 144    43.2       12        0%        0%        3%     0.117
+groove_gain                 352   105.6       12       12%       15%       25%     0.000
+hazard_hit                    4     1.2        3        0%        0%        0%   112.733
+jump                         49    14.7       12        0%        0%        0%    27.633
+jump_landing                 35    10.5       12        0%        0%        0%    73.267
+land                         49    14.7       12        0%        0%        0%    27.433
+music_section                31     9.3        1        0%        0%        0%     6.483
+race_incident                 8     2.4        1        0%        0%        0%     0.800
+remix_activated              33     9.9       12        0%        0%        0%    11.800
+remix_ended                  33     9.9       12        0%        0%        0%    11.800
+remix_requested              33     9.9       12        0%        0%        0%    11.800
+rivalry_change                3     0.9        1        0%        0%        0%    51.433
+rivalry_resolved              2     0.6        1        0%        0%        0%    11.200
+section_enter               253    75.9       12        0%        0%        0%     0.917
+significant_collision        16     4.8       10        0%        0%        0%     0.800
+special_route_complete       13     3.9       10        0%        0%        0%    73.617
+special_route_enter          13     3.9       10        0%        0%        0%    74.167
+tyre_damage                   6     1.8        4        0%        0%        0%   112.733
+kart contact episodes (0.12 s gap): 8 episodes from 16 emits (mean 2.0, max 2 emits per episode, longest 0.00 s)
+landings: 49 land events, 0 below the audio classifier (no sound), 35 also emitted jump_landing in the same tick
+state only (no bus event): completed laps 24, finished racers 0, race phase racing
+
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=238.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=238.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=0 damage=0.32
+RIFF_PIT state=PIT_RELEASE s=238.6 bay=1
+RIFF_PIT state=PIT_EXIT s=245.3 bay=1
+RIFF_PIT state=PIT_MERGE s=352.0 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=2
+== cathedral_of_ash: 200 s of race time, 12 racers, 2617 bus emits, finished=false
+event                     count    /min  drivers same tick   <=0.1 s   <=0.5 s min gap s
+beat                        494   148.2        1        0%        0%      100%     0.400
+bell_tower_approach          24     7.2       12        0%        0%        0%    91.433
+boost_pad                   130    39.0       12        0%        0%        0%     5.783
+drift_boost                 151    45.3       12        0%        0%        0%     0.933
+drift_charge                266    79.8       12        0%        0%        0%     0.867
+drift_start                 222    66.6       12        0%        0%        2%     0.200
+grand_apse_approach          22     6.6       12        0%        0%        0%    95.750
+groove_gain                 547   164.1       12       12%       14%       27%     0.000
+hazard_hit                    3     0.9        3        0%        0%        0%         -
+jump                         57    17.1       12        0%        0%        0%     8.150
+jump_landing                 42    12.6       12        0%        0%        0%     8.200
+land                         57    17.1       12        0%        0%        0%     8.200
+music_section                31     9.3        1        0%        0%        0%     6.483
+pit_release                   1     0.3        1        0%        0%        0%         -
+pit_stop_done                 1     0.3        1        0%        0%        0%         -
+race_incident                 9     2.7        1        0%        0%       33%     0.117
+remix_activated              54    16.2       12        0%        0%        0%    10.150
+remix_ended                  52    15.6       12        0%        0%        0%    10.150
+remix_requested              54    16.2       12        0%        0%        0%    10.150
+rivalry_change                2     0.6        1        0%        0%        0%    25.117
+section_enter               238    71.4       12        0%        0%        0%     0.917
+significant_collision        96    28.8       10       78%       82%       84%     0.000
+special_route_complete       27     8.1       11        0%        0%        0%    14.383
+special_route_enter          27     8.1       11        0%        0%        0%    12.500
+tyre_damage                   9     2.7        7        0%        0%        0%     8.517
+tyres_fitted                  1     0.3        1        0%        0%        0%         -
+kart contact episodes (0.12 s gap): 9 episodes from 96 emits (mean 10.7, max 68 emits per episode, longest 0.57 s)
+landings: 57 land events, 0 below the audio classifier (no sound), 42 also emitted jump_landing in the same tick
+state only (no bus event): completed laps 21, finished racers 0, race phase racing
+
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=37.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=37.5 bay=1
+== machine_reign: 200 s of race time, 12 racers, 2460 bus emits, finished=false
+event                     count    /min  drivers same tick   <=0.1 s   <=0.5 s min gap s
+beat                        494   148.2        1        0%        0%      100%     0.400
+boost_pad                   122    36.6       12        0%        0%        0%     4.750
+drift_boost                 155    46.5       12        0%        0%        0%     1.083
+drift_charge                316    94.8       12        0%        0%        0%     0.867
+drift_start                 187    56.1       12        0%        0%        1%     0.433
+forge_approach               23     6.9       12        0%        0%        0%    89.583
+groove_gain                 526   157.8       12        5%        7%       18%     0.000
+hazard_hit                    1     0.3        1        0%        0%        0%         -
+jump                         33     9.9       12        0%        0%        0%    35.150
+jump_landing                 23     6.9       12        0%        0%        0%    89.367
+land                         33     9.9       12        0%        0%        0%    35.583
+lightning_climb_start        29     8.7       12        0%        0%        0%    88.417
+music_section                31     9.3        1        0%        0%        0%     6.483
+race_incident                 6     1.8        1        0%       17%       67%     0.083
+recovery                      1     0.3        1        0%        0%        0%         -
+remix_activated              47    14.1       12        0%        0%        0%     5.717
+remix_ended                  47    14.1       12        0%        0%        0%     5.717
+remix_requested              47    14.1       12        0%        0%        0%     5.717
+rivalry_change                1     0.3        1        0%        0%        0%         -
+section_enter               270    81.0       12        0%        0%        0%     1.300
+significant_collision        16     4.8        7        0%       25%       44%     0.050
+special_route_complete       24     7.2       12        0%        0%        0%    13.767
+special_route_enter          24     7.2       12        0%        0%        0%    14.867
+tyre_damage                   4     1.2        4        0%        0%        0%         -
+kart contact episodes (0.12 s gap): 7 episodes from 16 emits (mean 2.3, max 4 emits per episode, longest 0.07 s)
+landings: 33 land events, 0 below the audio classifier (no sound), 23 also emitted jump_landing in the same tick
+state only (no bus event): completed laps 23, finished racers 0, race phase racing
+
+== frostfire_run: 200 s of race time, 12 racers, 1730 bus emits, finished=false
+event                     count    /min  drivers same tick   <=0.1 s   <=0.5 s min gap s
+beat                        494   148.2        1        0%        0%      100%     0.400
+boost_pad                   118    35.4       12        7%        7%        8%     0.000
+dragons_maw_approach         20     6.0       11        0%        0%        0%    96.800
+drift_boost                  48    14.4       12        0%        0%        0%     0.900
+drift_charge                 94    28.2       12        0%        0%        0%     0.867
+drift_start                  68    20.4       12        0%        0%        1%     0.300
+frozen_fang_start            18     5.4       12        0%        0%        0%    96.200
+groove_gain                 256    76.8       12        9%        9%       16%     0.000
+hazard_hit                    2     0.6        2        0%        0%        0%         -
+jump                         34    10.2       12        0%        0%        0%    23.450
+jump_landing                 20     6.0       12        0%        0%        0%    94.617
+land                         39    11.7       12        0%        0%        0%     0.733
+music_section                31     9.3        1        0%        0%        0%     6.483
+race_incident                 6     1.8        1        0%        0%        0%     9.783
+remix_activated              30     9.0       12        0%        0%        0%    13.783
+remix_ended                  30     9.0       12        0%        0%        0%    13.783
+remix_requested              30     9.0       12        0%        0%        0%    13.783
+rivalry_change                3     0.9        1        0%        0%        0%    23.650
+section_enter               209    62.7       12        0%        0%        0%     1.067
+significant_collision        18     5.4        9       22%       33%       33%     0.017
+special_route_complete       41    12.3       11        0%        0%        0%    13.583
+special_route_enter          41    12.3       11        0%        0%        0%    13.217
+tyre_damage                   4     1.2        4        0%        0%        0%         -
+valhalla_descent_start        4     1.2        4        0%        0%        0%         -
+zone_enter                   72    21.6       12        0%        0%        0%    19.967
+kart contact episodes (0.12 s gap): 6 episodes from 18 emits (mean 3.0, max 8 emits per episode, longest 0.08 s)
+landings: 39 land events, 5 below the audio classifier (no sound), 20 also emitted jump_landing in the same tick
+state only (no bus event): completed laps 17, finished racers 0, race phase racing
+

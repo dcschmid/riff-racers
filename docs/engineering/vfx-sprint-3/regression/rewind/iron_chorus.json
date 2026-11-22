@@ -1,0 +1,391 @@
+{
+  "anchors": [
+    {
+      "d": 8,
+      "kinds": [
+        "wall_scrape"
+      ],
+      "w": 1795321153.745,
+      "x": -9.8,
+      "z": 206.8
+    },
+    {
+      "d": 10,
+      "kinds": [
+        "wall_scrape"
+      ],
+      "w": 1795321155.051,
+      "x": -1.5,
+      "z": 199
+    },
+    {
+      "d": 1,
+      "kinds": [
+        "collision_kart",
+        "wall_scrape"
+      ],
+      "w": 1795321155.78,
+      "x": 1.8,
+      "z": 192
+    }
+  ],
+  "backend": "vulkan",
+  "clips": [
+    "clip=1 kind=pass score=60.0 samples=140 moment=8.000",
+    "clip=2 kind=multi_pass score=60.0 samples=140 moment=34.483",
+    "clip=3 kind=shortcut score=80.0 samples=140 moment=58.000",
+    "clip=4 kind=shortcut score=80.0 samples=140 moment=23.183",
+    "clip=5 kind=finish score=70.0 samples=114 moment=82.000"
+  ],
+  "configs": [
+    "racing.menu_probe=1",
+    "racing.preferences=dev-rewind-499273",
+    "racing.boot_mode=track_select",
+    "racing.rewind_probe=1",
+    "racing.lap_probe=expert",
+    "racing.lap_probe_laps=1",
+    "racing.difficulty=warm_up",
+    "racing.unlock_all=1",
+    "racing.race_seed=731",
+    "racing.track=iron_chorus",
+    "racing.weather=off",
+    "racing.cap_log=1",
+    "racing.rewind_fixture=8:pass:2;18:close:3;28:shortcut;38:pass:4;48:close:5;58:shortcut"
+  ],
+  "derived_sparks": [
+    {
+      "a": null,
+      "d": 8,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 5,
+      "w": 1795321153.745,
+      "x": -9.8,
+      "z": 206.8
+    },
+    {
+      "a": null,
+      "d": 10,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 5,
+      "w": 1795321155.051,
+      "x": -1.5,
+      "z": 199
+    },
+    {
+      "a": null,
+      "d": 1,
+      "debris": false,
+      "k": "collision_kart",
+      "m": null,
+      "metal": false,
+      "n": 10,
+      "w": 1795321155.78,
+      "x": 1.8,
+      "z": 192
+    },
+    {
+      "a": null,
+      "d": 2,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 5,
+      "w": 1795321156.008,
+      "x": 1.5,
+      "z": 195.1
+    },
+    {
+      "a": null,
+      "d": 4,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 5,
+      "w": 1795321156.21,
+      "x": -5.2,
+      "z": 202.9
+    }
+  ],
+  "errors": [],
+  "ffmpeg": {
+    "grab_started": 1795321123.059,
+    "playback_wall_s": 34.22,
+    "returncode": 0,
+    "stderr": ""
+  },
+  "fixture": "8:pass:2;18:close:3;28:shortcut;38:pass:4;48:close:5;58:shortcut",
+  "frames": [
+    {
+      "file": "rewind_iron_chorus_ap23_e1_-030.png",
+      "note": "wall_scrape of kart 8, -0.30 s",
+      "ok": true,
+      "video_s": 30.386
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e1_-010.png",
+      "note": "wall_scrape of kart 8, -0.10 s",
+      "ok": true,
+      "video_s": 30.586
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e1_+000.png",
+      "note": "wall_scrape of kart 8, +0.00 s",
+      "ok": true,
+      "video_s": 30.686
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e1_+010.png",
+      "note": "wall_scrape of kart 8, +0.10 s",
+      "ok": true,
+      "video_s": 30.786
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e1_+020.png",
+      "note": "wall_scrape of kart 8, +0.20 s",
+      "ok": true,
+      "video_s": 30.886
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e1_+035.png",
+      "note": "wall_scrape of kart 8, +0.35 s",
+      "ok": true,
+      "video_s": 31.036
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e1_+050.png",
+      "note": "wall_scrape of kart 8, +0.50 s",
+      "ok": true,
+      "video_s": 31.186
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_-030.png",
+      "note": "wall_scrape of kart 10, -0.30 s",
+      "ok": true,
+      "video_s": 31.692
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_-010.png",
+      "note": "wall_scrape of kart 10, -0.10 s",
+      "ok": true,
+      "video_s": 31.892
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_+000.png",
+      "note": "wall_scrape of kart 10, +0.00 s",
+      "ok": true,
+      "video_s": 31.992
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_+010.png",
+      "note": "wall_scrape of kart 10, +0.10 s",
+      "ok": true,
+      "video_s": 32.092
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_+020.png",
+      "note": "wall_scrape of kart 10, +0.20 s",
+      "ok": true,
+      "video_s": 32.192
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_+035.png",
+      "note": "wall_scrape of kart 10, +0.35 s",
+      "ok": true,
+      "video_s": 32.342
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e2_+050.png",
+      "note": "wall_scrape of kart 10, +0.50 s",
+      "ok": true,
+      "video_s": 32.492
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_-030.png",
+      "note": "collision_kart+wall_scrape of kart 1, -0.30 s",
+      "ok": true,
+      "video_s": 32.421
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_-010.png",
+      "note": "collision_kart+wall_scrape of kart 1, -0.10 s",
+      "ok": true,
+      "video_s": 32.621
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_+000.png",
+      "note": "collision_kart+wall_scrape of kart 1, +0.00 s",
+      "ok": true,
+      "video_s": 32.721
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_+010.png",
+      "note": "collision_kart+wall_scrape of kart 1, +0.10 s",
+      "ok": true,
+      "video_s": 32.821
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_+020.png",
+      "note": "collision_kart+wall_scrape of kart 1, +0.20 s",
+      "ok": true,
+      "video_s": 32.921
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_+035.png",
+      "note": "collision_kart+wall_scrape of kart 1, +0.35 s",
+      "ok": true,
+      "video_s": 33.071
+    },
+    {
+      "file": "rewind_iron_chorus_ap23_e3_+050.png",
+      "note": "collision_kart+wall_scrape of kart 1, +0.50 s",
+      "ok": true,
+      "video_s": 33.221
+    }
+  ],
+  "gpu_line": "INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)",
+  "host": {
+    "build": "unknown",
+    "engine_sha": "unknown",
+    "engine_version": "unknown",
+    "gpu": "NOT MEASURED (not in the engine log)",
+    "graphics_backend": "unknown",
+    "kernel": "7.3.4-200.fc44.x86_64",
+    "machine": "x86_64",
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)"
+  },
+  "live_sparks_all": 14,
+  "live_sparks_kart1": [
+    {
+      "a": null,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 53.75,
+      "x": 149,
+      "z": 119.9
+    },
+    {
+      "a": null,
+      "debris": false,
+      "k": "collision_wall",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 53.75,
+      "x": 149,
+      "z": 119.9
+    },
+    {
+      "a": null,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 55.22,
+      "x": 170.1,
+      "z": 101.3
+    },
+    {
+      "a": 0.587,
+      "debris": null,
+      "k": "takeoff",
+      "m": "asphalt",
+      "metal": null,
+      "n": null,
+      "t": 62.3,
+      "x": null,
+      "z": null
+    },
+    {
+      "a": 0.846,
+      "debris": null,
+      "k": "landing",
+      "m": "asphalt",
+      "metal": null,
+      "n": null,
+      "t": 63.47,
+      "x": null,
+      "z": null
+    },
+    {
+      "a": null,
+      "debris": false,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 78.05,
+      "x": 3.5,
+      "z": 192.4
+    },
+    {
+      "a": null,
+      "debris": false,
+      "k": "collision_wall",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 78.05,
+      "x": 3.5,
+      "z": 192.4
+    }
+  ],
+  "media": {
+    "checks": {
+      "codec_h264": "PASS",
+      "decodes_without_errors": "PASS",
+      "effective_fps": "PASS",
+      "has_frames": "PASS",
+      "picture_not_black": "PASS",
+      "resolution": "PASS",
+      "video_only": "PASS"
+    },
+    "decode_errors": [],
+    "file": "build/ap23/rewind-iron/rewind_iron_chorus_ap23.mp4",
+    "frames": {
+      "decoded_frames": 3120,
+      "duplicate_consecutive": 876,
+      "middle_mean_luma": 85.0,
+      "middle_non_black_fraction": 0.8274,
+      "unique_ratio": 0.7191
+    },
+    "probe": {
+      "avg_frame_rate": "60/1",
+      "codec": "h264",
+      "color_range": null,
+      "color_space": null,
+      "duration": 52.0,
+      "height": 720,
+      "nb_frames": 3120,
+      "pix_fmt": "yuv420p",
+      "profile": "Baseline",
+      "r_frame_rate": "60/1",
+      "size": 64904355,
+      "streams": [
+        "video"
+      ],
+      "width": 1280
+    },
+    "timing": {
+      "effective_fps": 60.0,
+      "gaps_over_1_5x_median": 0,
+      "max_gap_ms": 16.67,
+      "median_gap_ms": 16.67,
+      "packets": 3120,
+      "span_s": 51.983
+    },
+    "verdict": "PASS"
+  },
+  "track": "iron_chorus"
+}

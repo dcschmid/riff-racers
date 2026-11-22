@@ -28,4 +28,14 @@ native.step(panel,false,.3,120);local first=calls[#calls];assert(first[3]==go.PL
 first[8]();assert(calls[#calls][3]==go.PLAYBACK_LOOP_PINGPONG,'full pulse range restores after resume leg')
 native.step(panel,true,.3,120);local count=#calls
 first[8]();assert(#calls==count,'stale completion may not resume a paused object')
-print('NATIVE ANIMATION PASS: scheduling, music, pause/resume, full range, stale callback')
+-- (AP-18) an entry without a music gain does not follow the energy: its level changing restarts nothing (a banner would reverse on its way up); one with a music gain still does
+local flag={id='flag',model='flag#model',config={environment_animation={type='sweep',amplitude=.3,speed=.55,axis='y'}},native={running=false}}
+local c0,x0=#calls,#cancels
+native.step(flag,false,.3,120);assert(#calls==c0+1)
+native.step(flag,false,1.2,120);native.step(flag,false,.1,120);native.step(flag,false,.6,120)
+assert(#calls==c0+1 and #cancels==x0,'the energy changed three times and the flag was neither cancelled nor restarted')
+native.step(flag,false,.6,148);assert(#cancels==x0+1,'a changed tempo still restarts it (bpm_sync entries depend on it)')
+local gain={id='gain',model='gain#model',config={environment_animation={type='sweep',amplitude=.3,speed=.55,axis='y',music_gain=.5}},native={running=false}}
+native.step(gain,false,.3,120);local c1,x1=#calls,#cancels
+native.step(gain,false,1.2,120);assert(#cancels==x1+1 and #calls==c1+1,'with a music gain the energy still restarts it')
+print('NATIVE ANIMATION PASS: scheduling, music, pause/resume, full range, stale callback, no restart without a music gain')

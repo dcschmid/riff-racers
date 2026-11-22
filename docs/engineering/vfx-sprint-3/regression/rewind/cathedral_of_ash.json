@@ -1,0 +1,292 @@
+{
+  "anchors": [
+    {
+      "d": 3,
+      "kinds": [
+        "collision_kart"
+      ],
+      "w": 1795321378.001,
+      "x": 0,
+      "z": 136.9
+    },
+    {
+      "d": 1,
+      "kinds": [
+        "wall_scrape"
+      ],
+      "w": 1795321404.862,
+      "x": 0.3,
+      "z": 252.9
+    }
+  ],
+  "backend": "opengl",
+  "clips": [
+    "clip=1 kind=multi_pass score=60.0 samples=140 moment=6.250",
+    "clip=2 kind=close score=60.0 samples=140 moment=18.000",
+    "clip=3 kind=shortcut score=80.0 samples=140 moment=28.000",
+    "clip=4 kind=shortcut score=80.0 samples=139 moment=39.417",
+    "clip=5 kind=finish score=70.0 samples=90 moment=104.733"
+  ],
+  "configs": [
+    "racing.menu_probe=1",
+    "racing.preferences=dev-rewind-508277",
+    "racing.boot_mode=track_select",
+    "racing.rewind_probe=1",
+    "racing.lap_probe=expert",
+    "racing.lap_probe_laps=1",
+    "racing.difficulty=warm_up",
+    "racing.unlock_all=1",
+    "racing.race_seed=731",
+    "racing.track=cathedral_of_ash",
+    "racing.weather=off",
+    "racing.cap_log=1",
+    "racing.rewind_fixture=8:pass:2;18:close:3;28:shortcut;38:pass:4;48:close:5;58:shortcut"
+  ],
+  "derived_sparks": [
+    {
+      "a": null,
+      "d": 3,
+      "debris": false,
+      "k": "collision_kart",
+      "m": null,
+      "metal": false,
+      "n": 7,
+      "w": 1795321378.001,
+      "x": 0,
+      "z": 136.9
+    },
+    {
+      "a": null,
+      "d": 1,
+      "debris": true,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 5,
+      "w": 1795321404.862,
+      "x": 0.3,
+      "z": 252.9
+    }
+  ],
+  "errors": [],
+  "ffmpeg": {
+    "grab_started": 1795321373.023,
+    "playback_wall_s": 32.96,
+    "returncode": 0,
+    "stderr": ""
+  },
+  "fixture": "8:pass:2;18:close:3;28:shortcut;38:pass:4;48:close:5;58:shortcut",
+  "frames": [
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_-030.png",
+      "note": "collision_kart of kart 3, -0.30 s",
+      "ok": true,
+      "video_s": 4.678
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_-010.png",
+      "note": "collision_kart of kart 3, -0.10 s",
+      "ok": true,
+      "video_s": 4.878
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_+000.png",
+      "note": "collision_kart of kart 3, +0.00 s",
+      "ok": true,
+      "video_s": 4.978
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_+010.png",
+      "note": "collision_kart of kart 3, +0.10 s",
+      "ok": true,
+      "video_s": 5.078
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_+020.png",
+      "note": "collision_kart of kart 3, +0.20 s",
+      "ok": true,
+      "video_s": 5.178
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_+035.png",
+      "note": "collision_kart of kart 3, +0.35 s",
+      "ok": true,
+      "video_s": 5.328
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e1_+050.png",
+      "note": "collision_kart of kart 3, +0.50 s",
+      "ok": true,
+      "video_s": 5.478
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_-030.png",
+      "note": "wall_scrape of kart 1, -0.30 s",
+      "ok": true,
+      "video_s": 31.539
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_-010.png",
+      "note": "wall_scrape of kart 1, -0.10 s",
+      "ok": true,
+      "video_s": 31.739
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_+000.png",
+      "note": "wall_scrape of kart 1, +0.00 s",
+      "ok": true,
+      "video_s": 31.839
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_+010.png",
+      "note": "wall_scrape of kart 1, +0.10 s",
+      "ok": true,
+      "video_s": 31.939
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_+020.png",
+      "note": "wall_scrape of kart 1, +0.20 s",
+      "ok": true,
+      "video_s": 32.039
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_+035.png",
+      "note": "wall_scrape of kart 1, +0.35 s",
+      "ok": true,
+      "video_s": 32.189
+    },
+    {
+      "file": "rewind_cathedral_of_ash_ap23_e2_+050.png",
+      "note": "wall_scrape of kart 1, +0.50 s",
+      "ok": true,
+      "video_s": 32.339
+    }
+  ],
+  "gpu_line": "NOT FOUND",
+  "host": {
+    "build": "unknown",
+    "engine_sha": "unknown",
+    "engine_version": "unknown",
+    "gpu": "NOT MEASURED (not in the engine log)",
+    "graphics_backend": "unknown",
+    "kernel": "7.3.4-200.fc44.x86_64",
+    "machine": "x86_64",
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)"
+  },
+  "live_sparks_all": 10,
+  "live_sparks_kart1": [
+    {
+      "a": 0.59,
+      "debris": null,
+      "k": "takeoff",
+      "m": "route",
+      "metal": null,
+      "n": null,
+      "t": 51.53,
+      "x": null,
+      "z": null
+    },
+    {
+      "a": 0.841,
+      "debris": null,
+      "k": "landing",
+      "m": "route",
+      "metal": null,
+      "n": null,
+      "t": 52.77,
+      "x": null,
+      "z": null
+    },
+    {
+      "a": 0.6,
+      "debris": null,
+      "k": "takeoff",
+      "m": "asphalt",
+      "metal": null,
+      "n": null,
+      "t": 64.33,
+      "x": null,
+      "z": null
+    },
+    {
+      "a": 0.833,
+      "debris": null,
+      "k": "landing",
+      "m": "asphalt",
+      "metal": null,
+      "n": null,
+      "t": 65.47,
+      "x": null,
+      "z": null
+    },
+    {
+      "a": null,
+      "debris": true,
+      "k": "wall_scrape",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 105.12,
+      "x": 0.7,
+      "z": 252.8
+    },
+    {
+      "a": null,
+      "debris": true,
+      "k": "collision_wall",
+      "m": null,
+      "metal": false,
+      "n": 8,
+      "t": 105.12,
+      "x": 0.7,
+      "z": 252.8
+    }
+  ],
+  "media": {
+    "checks": {
+      "codec_h264": "PASS",
+      "decodes_without_errors": "PASS",
+      "effective_fps": "PASS",
+      "has_frames": "PASS",
+      "picture_not_black": "PASS",
+      "resolution": "PASS",
+      "video_only": "PASS"
+    },
+    "decode_errors": [],
+    "file": "build/ap23/rewind-cathedral/rewind_cathedral_of_ash_ap23.mp4",
+    "frames": {
+      "decoded_frames": 3120,
+      "duplicate_consecutive": 1355,
+      "middle_mean_luma": 61.9,
+      "middle_non_black_fraction": 0.859,
+      "unique_ratio": 0.5656
+    },
+    "probe": {
+      "avg_frame_rate": "60/1",
+      "codec": "h264",
+      "color_range": null,
+      "color_space": null,
+      "duration": 52.0,
+      "height": 720,
+      "nb_frames": 3120,
+      "pix_fmt": "yuv420p",
+      "profile": "Baseline",
+      "r_frame_rate": "60/1",
+      "size": 45500756,
+      "streams": [
+        "video"
+      ],
+      "width": 1280
+    },
+    "timing": {
+      "effective_fps": 60.0,
+      "gaps_over_1_5x_median": 0,
+      "max_gap_ms": 16.67,
+      "median_gap_ms": 16.67,
+      "packets": 3120,
+      "span_s": 51.983
+    },
+    "verdict": "PASS"
+  },
+  "track": "cathedral_of_ash"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "arm": "before",
+    "cpu_mhz": 1300.3125,
+    "delta_p99_vs_after_pct": -11.59,
+    "delta_vs_after_pct": -16.14,
+    "delta_vs_before_pct": 0.0,
+    "median_ms": 10.808,
+    "median_range": [
+      10.2,
+      12.13
+    ],
+    "n": 4,
+    "p99_ms": 22.746,
+    "paired_vs_after_pct": -13.91,
+    "paired_vs_before_pct": 0.0,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "after",
+    "cpu_mhz": 1363.6075,
+    "delta_p99_vs_after_pct": 0.0,
+    "delta_vs_after_pct": 0.0,
+    "delta_vs_before_pct": 19.25,
+    "median_ms": 12.889,
+    "median_range": [
+      11.61,
+      14.38
+    ],
+    "n": 4,
+    "p99_ms": 25.727,
+    "paired_vs_after_pct": 0.0,
+    "paired_vs_before_pct": 16.21,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_575dea3",
+    "cpu_mhz": 1314.076,
+    "delta_p99_vs_after_pct": -1.41,
+    "delta_vs_after_pct": -11.74,
+    "delta_vs_before_pct": 5.25,
+    "median_ms": 11.376,
+    "median_range": [
+      10.96,
+      13.34
+    ],
+    "n": 4,
+    "p99_ms": 25.364,
+    "paired_vs_after_pct": -6.42,
+    "paired_vs_before_pct": 8.73,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_65c423f",
+    "cpu_mhz": 1321.904,
+    "delta_p99_vs_after_pct": -7.38,
+    "delta_vs_after_pct": -7.85,
+    "delta_vs_before_pct": 9.89,
+    "median_ms": 11.878,
+    "median_range": [
+      11.48,
+      13.23
+    ],
+    "n": 4,
+    "p99_ms": 23.829,
+    "paired_vs_after_pct": -4.6,
+    "paired_vs_before_pct": 10.86,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_6f3faf4",
+    "cpu_mhz": 1315.624,
+    "delta_p99_vs_after_pct": -3.35,
+    "delta_vs_after_pct": -8.17,
+    "delta_vs_before_pct": 9.51,
+    "median_ms": 11.836,
+    "median_range": [
+      11.55,
+      13.05
+    ],
+    "n": 4,
+    "p99_ms": 24.865,
+    "paired_vs_after_pct": -4.65,
+    "paired_vs_before_pct": 9.3,
+    "pairs_after": 4,
+    "pairs_before": 4
+  },
+  {
+    "arm": "at_e7a1e0b",
+    "cpu_mhz": 1281.365,
+    "delta_p99_vs_after_pct": -8.36,
+    "delta_vs_after_pct": -13.68,
+    "delta_vs_before_pct": 2.93,
+    "median_ms": 11.125,
+    "median_range": [
+      10.58,
+      12.9
+    ],
+    "n": 4,
+    "p99_ms": 23.577,
+    "paired_vs_after_pct": -9.56,
+    "paired_vs_before_pct": 4.28,
+    "pairs_after": 4,
+    "pairs_before": 4
+  }
+]

@@ -1,0 +1,3163 @@
+[
+ {
+  "close": [
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "embers",
+    "lateral": 10.2,
+    "metre": 997.452,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_core_26",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": 10.2,
+    "metre": 997.452,
+    "source": "life:flame-core"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_26",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": 10.2,
+    "metre": 997.452,
+    "source": "life:flame-big"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "smoke",
+    "lateral": 10.2,
+    "metre": 997.452,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "smoke",
+    "lateral": -10.2,
+    "metre": 997.453,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "embers",
+    "lateral": -10.2,
+    "metre": 997.453,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_25",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": -10.2,
+    "metre": 997.453,
+    "source": "life:flame-big"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_core_25",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": -10.2,
+    "metre": 997.453,
+    "source": "life:flame-core"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "embers",
+    "lateral": -10.2,
+    "metre": 1015.452,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "smoke",
+    "lateral": -10.2,
+    "metre": 1015.452,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_27",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": -10.2,
+    "metre": 1015.452,
+    "source": "life:flame-big"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_core_27",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": -10.2,
+    "metre": 1015.452,
+    "source": "life:flame-core"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_core_28",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": 10.2,
+    "metre": 1015.452,
+    "source": "life:flame-core"
+   },
+   {
+    "clearance": 2.2,
+    "detail": "flame_28",
+    "height": 10.4,
+    "kind": "fire",
+    "lateral": 10.2,
+    "metre": 1015.452,
+    "source": "life:flame-big"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "smoke",
+    "lateral": 10.2,
+    "metre": 1015.452,
+    "source": "fx source"
+   },
+   {
+    "clearance": 2.2,
+    "height": 10.4,
+    "kind": "embers",
+    "lateral": 10.2,
+    "metre": 1015.452,
+    "source": "fx source"
+   }
+  ],
+  "features": [
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 1730.543,
+    "name": "speaker_normal",
+    "nearest": {
+     "clearance": 8.4,
+     "d": 35.835,
+     "height": 11.6,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 133.558,
+    "z": -24.073
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 1730.543,
+    "name": "speaker_risk",
+    "nearest": {
+     "clearance": 8.4,
+     "d": 35.835,
+     "height": 11.6,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 133.558,
+    "z": -24.073
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 1768.543,
+    "name": "speaker_risk_landing",
+    "nearest": {
+     "clearance": 8.4,
+     "d": 21.169,
+     "height": 11.6,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 8.0,
+    "x": 102.166,
+    "z": -45.487
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 1756.543,
+    "name": "speaker_normal_landing",
+    "nearest": {
+     "clearance": 8.4,
+     "d": 20.004,
+     "height": 11.6,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 8.0,
+    "x": 112.08,
+    "z": -38.725
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 472.338,
+    "name": "amp_cut",
+    "nearest": {
+     "clearance": 59.214,
+     "d": 69.932,
+     "height": 44.304,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -138.89,
+    "z": 238.283
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 1415.311,
+    "name": "backstage_cut",
+    "nearest": {
+     "clearance": 28.0,
+     "d": 69.094,
+     "height": 27.2,
+     "kind": "deco",
+     "source": "life:vent-rotor"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 116.465,
+    "z": 149.946
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 116.522,
+    "name": "amp_cut",
+    "nearest": {
+     "clearance": 54.717,
+     "d": 96.614,
+     "height": 44.304,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -120.059,
+    "z": 353.273
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "amp_cut",
+    "nearest": {
+     "clearance": 54.717,
+     "d": 69.932,
+     "height": 44.304,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -138.89,
+    "z": 238.283
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 100.206,
+    "name": "backstage_cut",
+    "nearest": {
+     "clearance": 27.413,
+     "d": 30.413,
+     "height": 12.48,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 191.36,
+    "z": 83.684
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "backstage_cut",
+    "nearest": {
+     "clearance": 66.094,
+     "d": 69.094,
+     "height": 27.2,
+     "kind": "deco",
+     "source": "life:vent-rotor"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 116.465,
+    "z": 149.946
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_entry",
+    "metre": 1833.907,
+    "name": "iron_pit",
+    "nearest": {
+     "clearance": 7.649,
+     "d": 20.499,
+     "height": 10.4,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": 47.551,
+    "z": -81.229
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_exit",
+    "metre": 104.0,
+    "name": "iron_pit",
+    "nearest": {
+     "clearance": 7.8,
+     "d": 17.472,
+     "height": 10.4,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 10.0,
+    "x": 0.0,
+    "z": 104.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1201.602,
+    "name": "forge_press_a1",
+    "nearest": {
+     "clearance": 32.133,
+     "d": 39.306,
+     "height": 15.6,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 174.389,
+    "z": 333.932
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1201.602,
+    "name": "forge_press_a2",
+    "nearest": {
+     "clearance": 32.133,
+     "d": 39.306,
+     "height": 15.6,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 174.389,
+    "z": 333.932
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1320.697,
+    "name": "forge_press_b1",
+    "nearest": {
+     "clearance": 28.0,
+     "d": 35.474,
+     "height": 27.2,
+     "kind": "deco",
+     "source": "life:vent-rotor"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 121.396,
+    "z": 231.698
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1343.808,
+    "name": "forge_press_b2",
+    "nearest": {
+     "clearance": 28.0,
+     "d": 39.057,
+     "height": 27.2,
+     "kind": "deco",
+     "source": "life:vent-rotor"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 110.76,
+    "z": 211.18
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1366.92,
+    "name": "forge_press_b3",
+    "nearest": {
+     "clearance": 28.0,
+     "d": 53.486,
+     "height": 27.2,
+     "kind": "deco",
+     "source": "life:vent-rotor"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 100.124,
+    "z": 190.661
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 212.354,
+    "name": "stage_jet_1",
+    "nearest": {
+     "clearance": 32.588,
+     "d": 44.673,
+     "height": 8.476,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -24.917,
+    "z": 202.369
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 255.872,
+    "name": "stage_jet_2",
+    "nearest": {
+     "clearance": 32.588,
+     "d": 57.914,
+     "height": 8.476,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -66.33,
+    "z": 198.235
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 425.538,
+    "name": "canyon_lift_1",
+    "nearest": {
+     "clearance": 59.214,
+     "d": 103.678,
+     "height": 44.304,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -146.453,
+    "z": 192.098
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 443.088,
+    "name": "canyon_lift_2",
+    "nearest": {
+     "clearance": 59.214,
+     "d": 89.659,
+     "height": 44.304,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -143.617,
+    "z": 209.417
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 80.0,
+    "name": "arena_boost",
+    "nearest": {
+     "clearance": 7.8,
+     "d": 17.684,
+     "height": 10.4,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 7.0,
+    "x": 0.0,
+    "z": 80.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 647.686,
+    "name": "canyon_boost",
+    "nearest": {
+     "clearance": 59.214,
+     "d": 116.714,
+     "height": 44.304,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -116.181,
+    "z": 376.958
+   },
+   {
+    "at_edge": 16.0,
+    "kind": "boost",
+    "metre": 991.452,
+    "name": "fret_pad_1",
+    "nearest": {
+     "clearance": 2.2,
+     "d": 11.834,
+     "height": 10.4,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 16.0,
+    "x": 42.662,
+    "z": 388.101
+   },
+   {
+    "at_edge": 16.0,
+    "kind": "boost",
+    "metre": 1009.452,
+    "name": "fret_pad_2",
+    "nearest": {
+     "clearance": 2.2,
+     "d": 11.834,
+     "height": 10.4,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 16.0,
+    "x": 60.661,
+    "z": 388.321
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1349.586,
+    "name": "forge_exit_boost",
+    "nearest": {
+     "clearance": 28.0,
+     "d": 41.942,
+     "height": 27.2,
+     "kind": "deco",
+     "source": "life:vent-rotor"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 108.101,
+    "z": 206.05
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1611.643,
+    "name": "backstage_boost",
+    "nearest": {
+     "clearance": 7.585,
+     "d": 16.559,
+     "height": 12.48,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 18.0,
+    "x": 215.714,
+    "z": 53.693
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1880.728,
+    "name": "finale_boost",
+    "nearest": {
+     "clearance": 7.8,
+     "d": 16.8,
+     "height": 10.4,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 21.0,
+    "x": 6.638,
+    "z": -66.704
+   }
+  ],
+  "id": "iron_chorus",
+  "kinds": {
+   "crowd": {
+    "edge": 0.0,
+    "max_height": 0.0,
+    "min_clearance": 20.021,
+    "n": 11.0,
+    "over": 0.0
+   },
+   "deco": {
+    "edge": 0.0,
+    "max_height": 27.2,
+    "min_clearance": 27.999,
+    "n": 2.0,
+    "over": 0.0
+   },
+   "embers": {
+    "edge": 4.0,
+    "max_height": 60.242,
+    "min_clearance": 2.2,
+    "n": 39.0,
+    "over": 0.0
+   },
+   "fire": {
+    "edge": 8.0,
+    "max_height": 60.242,
+    "min_clearance": 2.2,
+    "n": 64.0,
+    "over": 0.0
+   },
+   "smoke": {
+    "edge": 4.0,
+    "max_height": 60.242,
+    "min_clearance": 2.2,
+    "n": 41.0,
+    "over": 0.0
+   },
+   "sparks": {
+    "edge": 0.0,
+    "max_height": 0.8,
+    "min_clearance": 44.0,
+    "n": 4.0,
+    "over": 0.0
+   }
+  },
+  "length": 1948.605,
+  "near": 3.0,
+  "radius": 30.0,
+  "shoulder": 4.0,
+  "things": 161.0,
+  "width": 16.0
+ },
+ {
+  "close": [
+   {
+    "clearance": 1.9,
+    "detail": "flame_18",
+    "height": 6.44,
+    "kind": "fire",
+    "lateral": 7.9,
+    "metre": 674.189,
+    "source": "life:flame-riot"
+   },
+   {
+    "clearance": 1.9,
+    "height": 6.44,
+    "kind": "smoke",
+    "lateral": 7.9,
+    "metre": 674.189,
+    "source": "fx source"
+   },
+   {
+    "clearance": 1.9,
+    "detail": "flame_core_18",
+    "height": 6.44,
+    "kind": "fire",
+    "lateral": 7.9,
+    "metre": 674.189,
+    "source": "life:flame-riot-core"
+   },
+   {
+    "clearance": 1.9,
+    "height": 6.44,
+    "kind": "embers",
+    "lateral": 7.9,
+    "metre": 674.189,
+    "source": "fx source"
+   }
+  ],
+  "features": [
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 118.909,
+    "name": "kicker_normal",
+    "nearest": {
+     "clearance": 6.4,
+     "d": 15.945,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 21.0,
+    "x": 0.0,
+    "z": 118.909
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 118.909,
+    "name": "kicker_risk",
+    "nearest": {
+     "clearance": 6.4,
+     "d": 15.945,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 21.0,
+    "x": 0.0,
+    "z": 118.909
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 148.909,
+    "name": "kicker_risk_landing",
+    "nearest": {
+     "clearance": 6.4,
+     "d": 15.567,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 20.0,
+    "x": 0.0,
+    "z": 148.909
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 136.909,
+    "name": "kicker_normal_landing",
+    "nearest": {
+     "clearance": 6.4,
+     "d": 14.723,
+     "height": 11.96,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 20.0,
+    "x": 0.0,
+    "z": 136.909
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 1172.021,
+    "name": "catwalk_cut",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 44.141,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 448.874,
+    "z": 218.544
+   },
+   {
+    "at_edge": 10.0,
+    "kind": "route_ramp",
+    "metre": 44.383,
+    "name": "cut_kicker",
+    "nearest": {
+     "clearance": -1.701,
+     "d": 12.06,
+     "height": -4.091,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 22.0,
+    "sources_within": 32.0,
+    "x": 442.75,
+    "z": 174.972
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 123.64,
+    "name": "catwalk_cut",
+    "nearest": {
+     "clearance": 22.177,
+     "d": 26.119,
+     "height": 9.191,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 6.0,
+    "x": 431.72,
+    "z": 96.486
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "catwalk_cut",
+    "nearest": {
+     "clearance": 35.533,
+     "d": 44.141,
+     "height": 9.175,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 448.874,
+    "z": 218.544
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_entry",
+    "metre": 1701.669,
+    "name": "riot_pit",
+    "nearest": {
+     "clearance": 6.2,
+     "d": 19.054,
+     "height": 10.12,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 4.0,
+    "x": 136.332,
+    "z": -82.162
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_exit",
+    "metre": 95.273,
+    "name": "riot_pit",
+    "nearest": {
+     "clearance": 6.4,
+     "d": 15.035,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 7.0,
+    "x": 0.0,
+    "z": 95.273
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 997.996,
+    "name": "core_press_a1",
+    "nearest": {
+     "clearance": 101.497,
+     "d": 129.614,
+     "height": 44.099,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 454.908,
+    "z": 379.4
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 997.996,
+    "name": "core_press_a2",
+    "nearest": {
+     "clearance": 101.497,
+     "d": 129.614,
+     "height": 44.099,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 454.908,
+    "z": 379.4
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1096.314,
+    "name": "core_press_b1",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 102.81,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 461.798,
+    "z": 293.039
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1096.314,
+    "name": "core_press_b2",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 102.81,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 461.798,
+    "z": 293.039
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1138.645,
+    "name": "core_press_c1",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 65.119,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 455.773,
+    "z": 251.142
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1138.645,
+    "name": "core_press_c2",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 65.119,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 455.773,
+    "z": 251.142
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 246.133,
+    "name": "alley_jet_1",
+    "nearest": {
+     "clearance": 43.672,
+     "d": 63.88,
+     "height": 49.5,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -2.225,
+    "z": 241.543
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 321.614,
+    "name": "alley_jet_2",
+    "nearest": {
+     "clearance": 43.672,
+     "d": 70.19,
+     "height": 49.5,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -1.56,
+    "z": 309.355
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 71.636,
+    "name": "arena_boost",
+    "nearest": {
+     "clearance": 6.4,
+     "d": 16.369,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 10.0,
+    "x": 0.0,
+    "z": 71.636
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 358.115,
+    "name": "alley_exit_boost",
+    "nearest": {
+     "clearance": 5.88,
+     "d": 62.805,
+     "height": 28.4,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.26,
+    "z": 343.286
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 533.131,
+    "name": "bridge_boost",
+    "nearest": {
+     "clearance": 5.77,
+     "d": 93.916,
+     "height": 20.3,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 131.278,
+    "z": 428.973
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1161.912,
+    "name": "core_exit_boost",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 49.644,
+     "height": 9.2,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 450.281,
+    "z": 228.554
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1609.719,
+    "name": "ring_boost",
+    "nearest": {
+     "clearance": 7.582,
+     "d": 15.1,
+     "height": 10.58,
+     "kind": "fire",
+     "source": "life:flame-riot"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": 227.564,
+    "z": -82.772
+   }
+  ],
+  "id": "razorline_riot",
+  "kinds": {
+   "banner": {
+    "edge": 0.0,
+    "max_height": 0.0,
+    "min_clearance": 5.4,
+    "n": 5.0,
+    "over": 0.0
+   },
+   "crowd": {
+    "edge": 0.0,
+    "max_height": 0.0,
+    "min_clearance": 6.633,
+    "n": 4.0,
+    "over": 0.0
+   },
+   "deco": {
+    "edge": 0.0,
+    "max_height": 0.0,
+    "min_clearance": 26.05,
+    "n": 6.0,
+    "over": 0.0
+   },
+   "embers": {
+    "edge": 1.0,
+    "max_height": 50.0,
+    "min_clearance": 1.9,
+    "n": 54.0,
+    "over": 0.0
+   },
+   "fire": {
+    "edge": 2.0,
+    "max_height": 50.0,
+    "min_clearance": 1.9,
+    "n": 74.0,
+    "over": 0.0
+   },
+   "smoke": {
+    "edge": 1.0,
+    "max_height": 49.5,
+    "min_clearance": 1.9,
+    "n": 47.0,
+    "over": 0.0
+   }
+  },
+  "length": 1905.685,
+  "near": 3.0,
+  "radius": 30.0,
+  "shoulder": 3.0,
+  "things": 190.0,
+  "width": 14.0
+ },
+ {
+  "close": [
+   {
+    "clearance": -4.5,
+    "height": 4.0,
+    "kind": "motes",
+    "lateral": 6.5,
+    "metre": 11.667,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -4.5,
+    "height": 4.0,
+    "kind": "motes",
+    "lateral": 6.5,
+    "metre": 58.333,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -4.1,
+    "height": 6.0,
+    "kind": "motes",
+    "lateral": -6.5,
+    "metre": 130.0,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.9,
+    "height": 5.0,
+    "kind": "motes",
+    "lateral": 6.5,
+    "metre": 160.0,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.6,
+    "height": 4.0,
+    "kind": "motes",
+    "lateral": -6.5,
+    "metre": 205.0,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.051,
+    "height": 5.005,
+    "kind": "motes",
+    "lateral": -5.949,
+    "metre": 263.953,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -2.551,
+    "height": 4.007,
+    "kind": "motes",
+    "lateral": 5.949,
+    "metre": 373.614,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.0,
+    "height": 4.0,
+    "kind": "motes",
+    "lateral": -7.0,
+    "metre": 448.384,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.0,
+    "height": 5.0,
+    "kind": "motes",
+    "lateral": -7.0,
+    "metre": 615.859,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -2.093,
+    "height": 3.5,
+    "kind": "motes",
+    "lateral": 4.907,
+    "metre": 992.084,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -2.033,
+    "height": 3.979,
+    "kind": "motes",
+    "lateral": 5.967,
+    "metre": 2139.542,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.0,
+    "height": 5.0,
+    "kind": "motes",
+    "lateral": -6.0,
+    "metre": 2214.737,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -3.0,
+    "height": 4.0,
+    "kind": "motes",
+    "lateral": 6.0,
+    "metre": 2270.065,
+    "source": "depth.motes"
+   },
+   {
+    "clearance": -2.0,
+    "height": 5.0,
+    "kind": "motes",
+    "lateral": -6.0,
+    "metre": 2392.857,
+    "source": "depth.motes"
+   }
+  ],
+  "features": [
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 1768.061,
+    "name": "gap_normal",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 33.378,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 316.901,
+    "z": 317.03
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 1768.061,
+    "name": "gap_risk",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 33.378,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 316.901,
+    "z": 317.03
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 2013.424,
+    "name": "bell_normal",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 36.313,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 323.965,
+    "z": 73.423
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 2013.424,
+    "name": "bell_risk",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 36.313,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 323.965,
+    "z": 73.423
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 1804.061,
+    "name": "gap_risk_landing",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 13.59,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 315.645,
+    "z": 281.052
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 1790.061,
+    "name": "gap_normal_landing",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 15.431,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 316.133,
+    "z": 295.043
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 2051.424,
+    "name": "bell_risk_landing",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 13.203,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 322.639,
+    "z": 35.446
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 2037.424,
+    "name": "bell_normal_landing",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 16.122,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 323.128,
+    "z": 49.437
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 944.41,
+    "name": "cloister_cut",
+    "nearest": {
+     "clearance": -2.093,
+     "d": 44.595,
+     "height": 3.5,
+     "kind": "motes",
+     "source": "depth.motes"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 105.634,
+    "z": 169.803
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 1319.859,
+    "name": "broken_gallery",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 11.135,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 212.152,
+    "z": 182.792
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 91.984,
+    "name": "cloister_cut",
+    "nearest": {
+     "clearance": 17.03,
+     "d": 20.03,
+     "height": 5.5,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 102.448,
+    "z": 78.557
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "cloister_cut",
+    "nearest": {
+     "clearance": 22.163,
+     "d": 44.595,
+     "height": 3.5,
+     "kind": "motes",
+     "source": "depth.motes"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 105.634,
+    "z": 169.803
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_ramp",
+    "metre": 52.308,
+    "name": "gallery_kicker",
+    "nearest": {
+     "clearance": 8.235,
+     "d": 54.042,
+     "height": 5.206,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 213.967,
+    "z": 234.76
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 142.12,
+    "name": "broken_gallery",
+    "nearest": {
+     "clearance": 36.884,
+     "d": 39.784,
+     "height": 6.778,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 217.101,
+    "z": 324.518
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "broken_gallery",
+    "nearest": {
+     "clearance": 8.235,
+     "d": 11.135,
+     "height": 5.206,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 212.152,
+    "z": 182.792
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_entry",
+    "metre": 2304.122,
+    "name": "cathedral_pit",
+    "nearest": {
+     "clearance": -3.0,
+     "d": 35.214,
+     "height": 4.0,
+     "kind": "motes",
+     "source": "depth.motes"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 148.335,
+    "z": -64.13
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_exit",
+    "metre": 100.0,
+    "name": "cathedral_pit",
+    "nearest": {
+     "clearance": -4.1,
+     "d": 30.696,
+     "height": 6.0,
+     "kind": "motes",
+     "source": "depth.motes"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": 100.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 299.346,
+    "name": "ruin_fall_1",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 30.183,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -57.411,
+    "z": 260.445
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 342.157,
+    "name": "ruin_fall_2",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 17.701,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": -87.587,
+    "z": 289.705
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 865.449,
+    "name": "gargoyle_1",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 23.11,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 94.92,
+    "z": 246.89
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 872.116,
+    "name": "gargoyle_2",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 17.194,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 94.688,
+    "z": 240.228
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1902.584,
+    "name": "bell_pendulum",
+    "nearest": {
+     "clearance": 32.281,
+     "d": 40.0,
+     "height": -0.044,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 325.864,
+    "z": 184.136
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 85.0,
+    "name": "nave_boost",
+    "nearest": {
+     "clearance": 7.2,
+     "d": 26.31,
+     "height": 3.1,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 1.0,
+    "over_road": 1.0,
+    "sources_within": 3.0,
+    "x": 0.0,
+    "z": 85.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 404.036,
+    "name": "transept_boost",
+    "nearest": {
+     "clearance": -2.551,
+     "d": 27.592,
+     "height": 4.007,
+     "kind": "motes",
+     "source": "depth.motes"
+    },
+    "over_low": 1.0,
+    "over_road": 1.0,
+    "sources_within": 1.0,
+    "x": -134.079,
+    "z": 324.962
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 668.195,
+    "name": "apse_boost",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 42.67,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 35.227,
+    "z": 427.207
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1093.097,
+    "name": "cloister_boost",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 19.006,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 112.097,
+    "z": 52.748
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1822.061,
+    "name": "flank_boost",
+    "nearest": {
+     "clearance": 3.6,
+     "d": 26.305,
+     "height": 5.25,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 2.0,
+    "x": 315.016,
+    "z": 263.063
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 2418.063,
+    "name": "final_boost",
+    "nearest": {
+     "clearance": -2.0,
+     "d": 26.811,
+     "height": 5.0,
+     "kind": "motes",
+     "source": "depth.motes"
+    },
+    "over_low": 1.0,
+    "over_road": 1.0,
+    "sources_within": 1.0,
+    "x": 38.604,
+    "z": -81.976
+   }
+  ],
+  "id": "cathedral_of_ash",
+  "kinds": {
+   "banner": {
+    "edge": 0.0,
+    "max_height": 0.016,
+    "min_clearance": 4.791,
+    "n": 35.0,
+    "over": 0.0
+   },
+   "crowd": {
+    "edge": 0.0,
+    "max_height": 2.003,
+    "min_clearance": 8.136,
+    "n": 19.0,
+    "over": 0.0
+   },
+   "deco": {
+    "edge": 0.0,
+    "max_height": 44.229,
+    "min_clearance": 35.771,
+    "n": 2.0,
+    "over": 0.0
+   },
+   "embers": {
+    "edge": 0.0,
+    "max_height": 5.25,
+    "min_clearance": 3.491,
+    "n": 34.0,
+    "over": 0.0
+   },
+   "motes": {
+    "edge": 0.0,
+    "max_height": 6.0,
+    "min_clearance": -4.5,
+    "n": 14.0,
+    "over": 14.0
+   },
+   "smoke": {
+    "edge": 0.0,
+    "max_height": 5.25,
+    "min_clearance": 3.491,
+    "n": 40.0,
+    "over": 0.0
+   }
+  },
+  "length": 2521.463,
+  "near": 3.0,
+  "radius": 30.0,
+  "shoulder": 4.0,
+  "things": 144.0,
+  "width": 16.0
+ },
+ {
+  "close": [],
+  "features": [
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 1608.503,
+    "name": "hammer_normal",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 56.851,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -233.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 1608.503,
+    "name": "hammer_risk",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 56.851,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -233.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 1648.503,
+    "name": "hammer_risk_landing",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 43.053,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -273.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 1630.503,
+    "name": "hammer_normal_landing",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 45.584,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -255.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 497.492,
+    "name": "broken_bridge",
+    "nearest": {
+     "clearance": 70.771,
+     "d": 104.526,
+     "height": -22.059,
+     "kind": "deco",
+     "source": "life:tf-ingot-cart"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -242.457,
+    "z": 259.401
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 976.101,
+    "name": "furnace_cut",
+    "nearest": {
+     "clearance": 5.2,
+     "d": 14.499,
+     "height": 5.2,
+     "kind": "deco",
+     "source": "life:gear-wheel"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 1.0,
+    "x": -541.062,
+    "z": 30.593
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 1676.503,
+    "name": "maintenance_cut",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 52.845,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -301.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_ramp",
+    "metre": 52.308,
+    "name": "bridge_kicker",
+    "nearest": {
+     "clearance": 101.626,
+     "d": 122.145,
+     "height": -22.059,
+     "kind": "deco",
+     "source": "life:tf-ingot-cart"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -279.226,
+    "z": 222.631
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 142.12,
+    "name": "broken_bridge",
+    "nearest": {
+     "clearance": 117.653,
+     "d": 120.576,
+     "height": 13.601,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -342.733,
+    "z": 159.124
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "broken_bridge",
+    "nearest": {
+     "clearance": 101.626,
+     "d": 104.526,
+     "height": -22.059,
+     "kind": "deco",
+     "source": "life:tf-ingot-cart"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -242.457,
+    "z": 259.401
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 113.659,
+    "name": "furnace_cut",
+    "nearest": {
+     "clearance": 8.16,
+     "d": 39.261,
+     "height": 5.2,
+     "kind": "deco",
+     "source": "life:gear-wheel"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -541.062,
+    "z": -82.17
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "furnace_cut",
+    "nearest": {
+     "clearance": 9.27,
+     "d": 14.499,
+     "height": 5.2,
+     "kind": "deco",
+     "source": "life:gear-wheel"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 1.0,
+    "x": -541.062,
+    "z": 30.593
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 79.088,
+    "name": "maintenance_cut",
+    "nearest": {
+     "clearance": 50.045,
+     "d": 117.816,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -380.119
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "maintenance_cut",
+    "nearest": {
+     "clearance": 50.045,
+     "d": 52.845,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -296.513,
+    "z": -301.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_entry",
+    "metre": 2346.413,
+    "name": "forge_pit",
+    "nearest": {
+     "clearance": 41.5,
+     "d": 94.148,
+     "height": 0.0,
+     "kind": "deco",
+     "source": "life:tf-pit-crew-a"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": -121.052
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_exit",
+    "metre": 159.25,
+    "name": "forge_pit",
+    "nearest": {
+     "clearance": 71.888,
+     "d": 84.68,
+     "height": 44.0,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": 159.25
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 397.273,
+    "name": "arc_climb",
+    "nearest": {
+     "clearance": 71.888,
+     "d": 132.911,
+     "height": 44.0,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -155.561,
+    "z": 287.861
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 837.216,
+    "name": "rockfall_1",
+    "nearest": {
+     "clearance": 81.999,
+     "d": 92.402,
+     "height": 17.557,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -470.23,
+    "z": 134.902
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 867.437,
+    "name": "rockfall_2",
+    "nearest": {
+     "clearance": 81.999,
+     "d": 97.781,
+     "height": 17.557,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -498.303,
+    "z": 124.073
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1027.286,
+    "name": "steam_vent_1",
+    "nearest": {
+     "clearance": 5.95,
+     "d": 13.95,
+     "height": 6.6,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 9.0,
+    "x": -509.289,
+    "z": -5.715
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1071.159,
+    "name": "steam_vent_2",
+    "nearest": {
+     "clearance": 5.95,
+     "d": 13.95,
+     "height": 6.6,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 8.0,
+    "x": -509.289,
+    "z": -45.863
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1433.884,
+    "name": "hammer_1",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 121.395,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -364.513,
+    "z": -221.185
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1443.218,
+    "name": "hammer_2",
+    "nearest": {
+     "clearance": 32.964,
+     "d": 125.47,
+     "height": 24.001,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -364.513,
+    "z": -211.851
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 159.25,
+    "name": "climb_boost",
+    "nearest": {
+     "clearance": 71.888,
+     "d": 84.68,
+     "height": 44.0,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": 159.25
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 806.994,
+    "name": "cliff_boost",
+    "nearest": {
+     "clearance": 81.999,
+     "d": 105.856,
+     "height": 17.557,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -440.15,
+    "z": 135.64
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1131.344,
+    "name": "forge_boost",
+    "nearest": {
+     "clearance": 5.2,
+     "d": 48.024,
+     "height": 5.2,
+     "kind": "deco",
+     "source": "life:gear-wheel"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -541.062,
+    "z": -91.17
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 2108.409,
+    "name": "thunder_boost",
+    "nearest": {
+     "clearance": 131.505,
+     "d": 153.182,
+     "height": 0.0,
+     "kind": "storm",
+     "source": "life:tf-bolt-b"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -55.749,
+    "z": -330.654
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 2261.677,
+    "name": "final_boost",
+    "nearest": {
+     "clearance": 140.097,
+     "d": 158.99,
+     "height": -11.999,
+     "kind": "storm",
+     "source": "life:tf-bolt-c"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": -205.789
+   }
+  ],
+  "id": "machine_reign",
+  "kinds": {
+   "crowd": {
+    "edge": 0.0,
+    "max_height": 6.0,
+    "min_clearance": 8.4,
+    "n": 10.0,
+    "over": 0.0
+   },
+   "deco": {
+    "edge": 0.0,
+    "max_height": 16.709,
+    "min_clearance": 5.2,
+    "n": 32.0,
+    "over": 0.0
+   },
+   "embers": {
+    "edge": 0.0,
+    "max_height": 41.201,
+    "min_clearance": 13.272,
+    "n": 7.0,
+    "over": 0.0
+   },
+   "fire": {
+    "edge": 0.0,
+    "max_height": 41.201,
+    "min_clearance": 13.272,
+    "n": 7.0,
+    "over": 0.0
+   },
+   "smoke": {
+    "edge": 0.0,
+    "max_height": 44.0,
+    "min_clearance": 13.272,
+    "n": 13.0,
+    "over": 0.0
+   },
+   "sparks": {
+    "edge": 0.0,
+    "max_height": 7.501,
+    "min_clearance": 13.272,
+    "n": 1.0,
+    "over": 0.0
+   },
+   "steam": {
+    "edge": 0.0,
+    "max_height": 6.6,
+    "min_clearance": 5.95,
+    "n": 2.0,
+    "over": 0.0
+   },
+   "storm": {
+    "edge": 0.0,
+    "max_height": 0.0,
+    "min_clearance": 131.505,
+    "n": 24.0,
+    "over": 0.0
+   }
+  },
+  "length": 2467.466,
+  "near": 3.0,
+  "radius": 30.0,
+  "shoulder": 4.0,
+  "things": 96.0,
+  "width": 20.0
+ },
+ {
+  "close": [
+   {
+    "clearance": -5.502,
+    "detail": "deco_15",
+    "height": 23.5,
+    "kind": "fire",
+    "lateral": 5.498,
+    "metre": 992.454,
+    "source": "life:flame-big"
+   },
+   {
+    "clearance": -5.502,
+    "height": 23.5,
+    "kind": "smoke",
+    "lateral": 5.498,
+    "metre": 992.454,
+    "source": "fx source"
+   },
+   {
+    "clearance": -5.502,
+    "height": 23.5,
+    "kind": "embers",
+    "lateral": 5.498,
+    "metre": 992.454,
+    "source": "fx source"
+   },
+   {
+    "clearance": -5.499,
+    "height": 23.5,
+    "kind": "smoke",
+    "lateral": -5.501,
+    "metre": 992.455,
+    "source": "fx source"
+   },
+   {
+    "clearance": -5.499,
+    "height": 23.5,
+    "kind": "embers",
+    "lateral": -5.501,
+    "metre": 992.455,
+    "source": "fx source"
+   },
+   {
+    "clearance": -5.499,
+    "detail": "deco_16",
+    "height": 23.5,
+    "kind": "fire",
+    "lateral": -5.501,
+    "metre": 992.455,
+    "source": "life:flame-big"
+   },
+   {
+    "clearance": -5.501,
+    "height": 26.0,
+    "kind": "smoke",
+    "lateral": 5.499,
+    "metre": 993.454,
+    "source": "fx source"
+   },
+   {
+    "clearance": -5.498,
+    "height": 26.0,
+    "kind": "smoke",
+    "lateral": -5.502,
+    "metre": 993.454,
+    "source": "fx source"
+   },
+   {
+    "clearance": -4.636,
+    "height": -2.0,
+    "kind": "sparks",
+    "lateral": -7.456,
+    "metre": 1414.445,
+    "source": "fx source"
+   },
+   {
+    "clearance": -4.636,
+    "height": 3.0,
+    "kind": "smoke",
+    "lateral": -7.456,
+    "metre": 1414.445,
+    "source": "fx source"
+   },
+   {
+    "clearance": -11.0,
+    "height": 20.0,
+    "kind": "sparks",
+    "lateral": 0.0,
+    "metre": 2254.316,
+    "source": "fx source"
+   }
+  ],
+  "features": [
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 2026.457,
+    "name": "valhalla_normal",
+    "nearest": {
+     "clearance": 10.0,
+     "d": 30.835,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -9.689,
+    "z": -535.938
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "ramp",
+    "metre": 2026.457,
+    "name": "valhalla_risk",
+    "nearest": {
+     "clearance": 10.0,
+     "d": 30.835,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": -9.689,
+    "z": -535.938
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 2054.457,
+    "name": "valhalla_risk_landing",
+    "nearest": {
+     "clearance": 10.0,
+     "d": 23.488,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": -10.44,
+    "z": -507.973
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "landing",
+    "metre": 2044.457,
+    "name": "valhalla_normal_landing",
+    "nearest": {
+     "clearance": 10.0,
+     "d": 22.194,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": -10.666,
+    "z": -517.967
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 657.901,
+    "name": "high_road",
+    "nearest": {
+     "clearance": 48.0,
+     "d": 152.595,
+     "height": -3.05,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 330.712,
+    "z": 220.656
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 1194.955,
+    "name": "hellfire_leap",
+    "nearest": {
+     "clearance": 5.125,
+     "d": 34.396,
+     "height": 7.7,
+     "kind": "sparks",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 364.098,
+    "z": -256.781
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "shortcut",
+    "metre": 1680.342,
+    "name": "glacier_cut",
+    "nearest": {
+     "clearance": 6.15,
+     "d": 43.807,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 219.534,
+    "z": -545.587
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 188.394,
+    "name": "high_road",
+    "nearest": {
+     "clearance": 73.467,
+     "d": 77.467,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 335.469,
+    "z": 37.94
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "high_road",
+    "nearest": {
+     "clearance": 119.32,
+     "d": 158.935,
+     "height": -4.765,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 322.782,
+    "z": 219.598
+   },
+   {
+    "at_edge": 7.0,
+    "kind": "route_ramp",
+    "metre": 65.477,
+    "name": "leap_kicker",
+    "nearest": {
+     "clearance": 0.55,
+     "d": 6.216,
+     "height": 7.242,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 16.0,
+    "x": 376.682,
+    "z": -322.062
+   },
+   {
+    "at_edge": 1.0,
+    "kind": "route_exit",
+    "metre": 151.477,
+    "name": "hellfire_leap",
+    "nearest": {
+     "clearance": 1.5,
+     "d": 22.299,
+     "height": 3.0,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": 382.681,
+    "z": -407.853
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "hellfire_leap",
+    "nearest": {
+     "clearance": 4.5,
+     "d": 39.047,
+     "height": 15.5,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 372.098,
+    "z": -256.746
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_exit",
+    "metre": 117.087,
+    "name": "glacier_cut",
+    "nearest": {
+     "clearance": 77.943,
+     "d": 80.943,
+     "height": -4.0,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 120.477,
+    "z": -606.184
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "route_entry",
+    "metre": 0.0,
+    "name": "glacier_cut",
+    "nearest": {
+     "clearance": 43.849,
+     "d": 46.849,
+     "height": 5.956,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 222.409,
+    "z": -551.969
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_entry",
+    "metre": 2451.007,
+    "name": "frostfire_pit",
+    "nearest": {
+     "clearance": 11.763,
+     "d": 86.09,
+     "height": 17.544,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": -120.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "pit_exit",
+    "metre": 154.375,
+    "name": "frostfire_pit",
+    "nearest": {
+     "clearance": 26.0,
+     "d": 155.102,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": 154.375
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 495.71,
+    "name": "ice_fall_1",
+    "nearest": {
+     "clearance": 34.0,
+     "d": 125.828,
+     "height": -0.922,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 243.373,
+    "z": 322.812
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 522.956,
+    "name": "ice_fall_2",
+    "nearest": {
+     "clearance": 34.0,
+     "d": 152.782,
+     "height": -0.922,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 270.57,
+    "z": 324.275
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1106.955,
+    "name": "lava_vent_1",
+    "nearest": {
+     "clearance": 6.15,
+     "d": 15.15,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": 357.959,
+    "z": -168.996
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1117.955,
+    "name": "lava_vent_2",
+    "nearest": {
+     "clearance": 6.151,
+     "d": 15.151,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": 358.726,
+    "z": -179.969
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1592.025,
+    "name": "steam_vent_1",
+    "nearest": {
+     "clearance": 6.15,
+     "d": 15.15,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 1.0,
+    "x": 303.816,
+    "z": -523.636
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "hazard",
+    "metre": 1641.308,
+    "name": "steam_vent_2",
+    "nearest": {
+     "clearance": 6.15,
+     "d": 16.15,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 1.0,
+    "x": 254.983,
+    "z": -529.461
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 367.017,
+    "name": "fang_boost",
+    "nearest": {
+     "clearance": 34.0,
+     "d": 46.034,
+     "height": -0.922,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 120.0,
+    "z": 290.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1095.955,
+    "name": "maw_boost",
+    "nearest": {
+     "clearance": 6.15,
+     "d": 18.722,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 4.0,
+    "x": 357.192,
+    "z": -158.022
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1169.955,
+    "name": "leap_boost",
+    "nearest": {
+     "clearance": 4.9,
+     "d": 39.525,
+     "height": 7.7,
+     "kind": "sparks",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 362.354,
+    "z": -231.842
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1839.18,
+    "name": "glacier_boost",
+    "nearest": {
+     "clearance": 59.805,
+     "d": 73.674,
+     "height": -6.034,
+     "kind": "smoke",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 115.425,
+    "z": -600.943
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 2006.457,
+    "name": "summit_boost",
+    "nearest": {
+     "clearance": 10.0,
+     "d": 24.166,
+     "height": 9.8,
+     "kind": "fire",
+     "source": "life:flame-big"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 3.0,
+    "x": -8.294,
+    "z": -555.889
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 2491.007,
+    "name": "final_boost",
+    "nearest": {
+     "clearance": 3.905,
+     "d": 77.666,
+     "height": 31.0,
+     "kind": "sparks",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 0.0,
+    "z": -80.0
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1095.955,
+    "name": "ember_1",
+    "nearest": {
+     "clearance": 6.15,
+     "d": 18.722,
+     "height": 6.8,
+     "kind": "steam",
+     "source": "steam stack"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 4.0,
+    "x": 357.192,
+    "z": -158.022
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1144.955,
+    "name": "ember_2",
+    "nearest": {
+     "clearance": 4.9,
+     "d": 18.363,
+     "height": 7.7,
+     "kind": "sparks",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 1.0,
+    "x": 360.61,
+    "z": -206.903
+   },
+   {
+    "at_edge": 0.0,
+    "kind": "boost",
+    "metre": 1164.955,
+    "name": "ember_3",
+    "nearest": {
+     "clearance": 4.9,
+     "d": 34.888,
+     "height": 7.7,
+     "kind": "sparks",
+     "source": "fx source"
+    },
+    "over_low": 0.0,
+    "over_road": 0.0,
+    "sources_within": 0.0,
+    "x": 362.005,
+    "z": -226.854
+   }
+  ],
+  "id": "frostfire_run",
+  "kinds": {
+   "banner": {
+    "edge": 0.0,
+    "max_height": 0.0,
+    "min_clearance": 4.583,
+    "n": 28.0,
+    "over": 0.0
+   },
+   "crowd": {
+    "edge": 0.0,
+    "max_height": 1.478,
+    "min_clearance": 8.045,
+    "n": 14.0,
+    "over": 0.0
+   },
+   "embers": {
+    "edge": 0.0,
+    "max_height": 35.8,
+    "min_clearance": -5.502,
+    "n": 22.0,
+    "over": 2.0
+   },
+   "fire": {
+    "edge": 0.0,
+    "max_height": 35.8,
+    "min_clearance": -5.502,
+    "n": 22.0,
+    "over": 2.0
+   },
+   "smoke": {
+    "edge": 0.0,
+    "max_height": 166.652,
+    "min_clearance": -5.502,
+    "n": 42.0,
+    "over": 5.0
+   },
+   "sparks": {
+    "edge": 0.0,
+    "max_height": 90.0,
+    "min_clearance": -11.0,
+    "n": 20.0,
+    "over": 2.0
+   },
+   "steam": {
+    "edge": 0.0,
+    "max_height": 6.8,
+    "min_clearance": 6.15,
+    "n": 4.0,
+    "over": 0.0
+   }
+  },
+  "length": 2571.007,
+  "near": 3.0,
+  "radius": 30.0,
+  "shoulder": 4.0,
+  "things": 152.0,
+  "width": 22.0
+ }
+]

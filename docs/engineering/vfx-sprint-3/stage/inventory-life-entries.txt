@@ -1,0 +1,111 @@
+== iron_chorus
+    4  ambient-sparks | scroll unlit
+    1  blimp | rotate
+    5  crowd-block-a | oscillate
+    6  crowd-block-b | oscillate
+    1  ferris-wheel | rotate
+   39  flame-big | flicker unlit
+    2  flame-big | timed unlit
+   25  flame-core | rotate unlit
+    2  flame-core | timed unlit
+    1  forge-crane | oscillate
+    1  forge-gear | rotate
+    1  forge-ladle | oscillate
+    5  forge-press-head | timed
+    5  gate-lamp | timed
+    4  iron-beacon | timed
+    2  iron-lift-barrier | timed
+    3  pit-crew-a | sweep
+    1  pit-crew-b | sweep
+    1  sky-iron-chorus | static
+    2  smoke-plume | scroll
+    2  vent-rotor | rotate
+== razorline_riot
+    1  crowd-riot-a | oscillate
+    3  crowd-riot-b | oscillate
+   10  ember-riot | scroll unlit
+   44  flame-riot | flicker unlit
+    2  flame-riot | timed unlit
+   20  flame-riot-core | rotate unlit
+    2  flame-riot-core | timed unlit
+    6  gate-lamp | timed
+    1  night-sky-razorline | static
+   10  razor-beacon | blink
+    2  razor-beacon | timed
+    6  razor-press-head | timed
+    1  riot-core-ingot | sweep
+   12  riot-fan-rotor | rotate
+    3  riot-far-crane | sweep
+    2  riot-flag-a | sweep
+    3  riot-flag-b | sweep
+    3  riot-pit-crew-a | sweep
+    3  smoke-plume | scroll
+== cathedral_of_ash
+    2  cath-bat-flock | rotate
+    1  cath-bell-pendulum | timed
+   18  cath-flag-a | sweep
+   17  cath-flag-b | sweep
+    8  cath-lantern-hang | sweep
+    6  cath-pit-crew-a | sweep
+    2  cath-rubble-block | timed
+    2  cath-rubble-shadow | timed
+    3  cath-water-a | pulse
+    1  cath-water-b | pulse
+    4  crowd-cath-a | oscillate
+    1  crowd-cath-a | sweep
+    6  crowd-cath-b | oscillate
+    3  crowd-cath-b | sweep
+    3  crowd-cath-stand-a | oscillate
+    2  crowd-cath-stand-b | oscillate
+    2  flame-jet | timed
+   34  flame-nave | flicker unlit
+    1  night-sky-cathedral | static
+    6  smoke-plume | static
+== machine_reign
+    1  ambient-sparks | static
+    4  crowd-tf-a | oscillate
+    6  crowd-tf-b | oscillate
+    7  flame-big | flicker unlit
+    6  gear-wheel | rotate
+    1  night-sky-thunder | static
+    2  robot-arm | sweep
+    6  smoke-plume | scroll
+    1  tf-arc-bolt | timed
+    7  tf-beacon | timed
+    8  tf-bolt-a | blink
+    8  tf-bolt-b | blink
+    8  tf-bolt-c | blink
+    1  tf-cable-car | oscillate
+    1  tf-cargo-train | oscillate
+    2  tf-fall-shadow | timed
+    4  tf-far-crane | sweep
+    2  tf-hammer-head | timed
+    2  tf-ingot-cart | oscillate
+   12  tf-pit-crew-a | sweep
+    2  tf-rock-fall | timed
+    4  tf-steam-jet | timed
+    2  tf-vent-grate | timed
+   17  tf-windsock | sweep
+    4  vent-rotor | rotate
+== frostfire_run
+   20  ambient-sparks | static
+    7  crowd-ff-a | oscillate
+    7  crowd-ff-b | oscillate
+    2  ff-avalanche | scroll
+    6  ff-beacon-lamp | timed
+    3  ff-chain-bowl | sweep
+    2  ff-dragon-eye | pulse
+   14  ff-flag-a | sweep
+   14  ff-flag-b | sweep
+    2  ff-flame-jet | timed unlit
+    2  ff-flame-jet-core | timed unlit
+    2  ff-ice-fall | timed
+    2  ff-ice-shadow | timed
+    1  ff-snowdrift-fang | static
+    1  ff-snowdrift-split | static
+    1  ff-snowdrift-valhalla | static
+    2  ff-steam-jet | timed
+   10  flame-big | flicker unlit
+   12  flame-big | pulse unlit
+    1  night-sky-frostfire | static
+   20  smoke-plume | scroll

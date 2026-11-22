@@ -1,0 +1,29 @@
+ERROR:DLIB: /home/runner/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+INFO:DLIB: Log server started on port 33185
+INFO:ENGINE: Target listening with name: <host> - ::1 - Linux
+INFO:ENGINE: Engine service started on port 41261
+INFO:ENGINE: OpenAPI: http://localhost:41261/openapi.json
+dmengine: /home/runner/work/defold/defold/engine/profiler/src/basic/profiler_basic.cpp:718: ProfileResult ScopeEnd(void *, const char *, uint64_t): Assertion `td->m_CurrentSample != 0' failed.
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+ERROR:CRASH: CALL STACK:
+
+
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x61bf17) [0x55647d80ff17]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x61c0d3) [0x55647d8100d3]
+ERROR:CRASH: /lib64/libc.so.6(+0x19fb0) [0x7f64fd420fb0]
+ERROR:CRASH: /lib64/libc.so.6(+0x74d0c) [0x7f64fd47bd0c]
+ERROR:CRASH: /lib64/libc.so.6(gsignal+0x1e) [0x7f64fd420e8e]
+ERROR:CRASH: /lib64/libc.so.6(abort+0x26) [0x7f64fd4087b3]
+ERROR:CRASH: /lib64/libc.so.6(+0x2804) [0x7f64fd409804]
+ERROR:CRASH: /lib64/libc.so.6(__assert_fail+0xb5) [0x7f64fd418d45]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x1de742) [0x55647d3d2742]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x1d5a19) [0x55647d3c9a19]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x53c3eb) [0x55647d7303eb]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x55a4bd) [0x55647d74e4bd]
+ERROR:CRASH: <repo>/build/engines/debug/combined/x86_64-linux/dmengine(+0x5a8ed4) [0x55647d79ced4]
+ERROR:CRASH: /lib64/libc.so.6(+0x72c42) [0x7f64fd479c42]
+ERROR:CRASH: /lib64/libc.so.6(+0xf65ac) [0x7f64fd4fd5ac]
+ERROR:CRASH: 
+

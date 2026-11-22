@@ -1,0 +1,1043 @@
+{
+ "base": "main",
+ "head": "b9e0073",
+ "base_sha": "f4e953fc525daf2410093f08c57115753ccc1128",
+ "head_sha": "b9e007329b2fdb0c095c982122d42084da444e83",
+ "count": 125,
+ "without_package": [],
+ "packages": {
+  "AP-01": {
+   "commits": 1,
+   "code_commits": 0,
+   "docs_commits": 1,
+   "files": 1
+  },
+  "AP-02": {
+   "commits": 1,
+   "code_commits": 0,
+   "docs_commits": 1,
+   "files": 1
+  },
+  "AP-03": {
+   "commits": 3,
+   "code_commits": 2,
+   "docs_commits": 1,
+   "files": 106
+  },
+  "AP-04": {
+   "commits": 3,
+   "code_commits": 2,
+   "docs_commits": 1,
+   "files": 31
+  },
+  "AP-05": {
+   "commits": 5,
+   "code_commits": 4,
+   "docs_commits": 1,
+   "files": 28
+  },
+  "AP-06": {
+   "commits": 5,
+   "code_commits": 4,
+   "docs_commits": 1,
+   "files": 11
+  },
+  "AP-07": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 16
+  },
+  "AP-08": {
+   "commits": 9,
+   "code_commits": 8,
+   "docs_commits": 1,
+   "files": 38
+  },
+  "AP-09": {
+   "commits": 13,
+   "code_commits": 10,
+   "docs_commits": 3,
+   "files": 35
+  },
+  "AP-10": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 31
+  },
+  "AP-11": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 24
+  },
+  "AP-12": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 23
+  },
+  "AP-13": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 25
+  },
+  "AP-14": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 29
+  },
+  "AP-15": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 29
+  },
+  "AP-15-FU": {
+   "commits": 2,
+   "code_commits": 1,
+   "docs_commits": 1,
+   "files": 9
+  },
+  "AP-16": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 32
+  },
+  "AP-16-FU": {
+   "commits": 7,
+   "code_commits": 5,
+   "docs_commits": 2,
+   "files": 29
+  },
+  "AP-17": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 37
+  },
+  "AP-18": {
+   "commits": 5,
+   "code_commits": 4,
+   "docs_commits": 1,
+   "files": 60
+  },
+  "AP-19": {
+   "commits": 5,
+   "code_commits": 4,
+   "docs_commits": 1,
+   "files": 20
+  },
+  "AP-20": {
+   "commits": 5,
+   "code_commits": 4,
+   "docs_commits": 1,
+   "files": 31
+  },
+  "AP-21": {
+   "commits": 3,
+   "code_commits": 2,
+   "docs_commits": 1,
+   "files": 46
+  },
+  "AP-22": {
+   "commits": 4,
+   "code_commits": 3,
+   "docs_commits": 1,
+   "files": 44
+  },
+  "AP-23": {
+   "commits": 15,
+   "code_commits": 6,
+   "docs_commits": 9,
+   "files": 112
+  },
+  "AP-24": {
+   "commits": 3,
+   "code_commits": 3,
+   "docs_commits": 0,
+   "files": 4
+  }
+ },
+ "commits": [
+  {
+   "short": "9a365d7",
+   "subject": "Sprint 3 AP-01: repository check and guardrails (docs only)",
+   "package": "AP-01",
+   "docs_only": true,
+   "files": 1
+  },
+  {
+   "short": "f251d59",
+   "subject": "Sprint 3 AP-02: VFX and render inventory (docs only)",
+   "package": "AP-02",
+   "docs_only": true,
+   "files": 1
+  },
+  {
+   "short": "230e8d5",
+   "subject": "Sprint 3 AP-03: baseline runner for stills, profiler frames, load time and frame times",
+   "package": "AP-03",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "0f2c73e",
+   "subject": "Sprint 3 AP-03: baseline runner fixes found while measuring",
+   "package": "AP-03",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "ac8b7e5",
+   "subject": "Sprint 3 AP-03: performance baseline, image references and capacity overview",
+   "package": "AP-03",
+   "docs_only": true,
+   "files": 105
+  },
+  {
+   "short": "ccc18da",
+   "subject": "Sprint 3 AP-04: compact colour vertex attribute for the particle materials",
+   "package": "AP-04",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "8035585",
+   "subject": "Sprint 3 AP-04: particle material A/B probe",
+   "package": "AP-04",
+   "docs_only": false,
+   "files": 9
+  },
+  {
+   "short": "b7c4456",
+   "subject": "Sprint 3 AP-04: particle material matrix, findings and probe results",
+   "package": "AP-04",
+   "docs_only": true,
+   "files": 20
+  },
+  {
+   "short": "df5fb6d",
+   "subject": "Sprint 3 AP-05: world particle effects: no second instance over a dying one, clear on a focus cut",
+   "package": "AP-05",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "dbb8a76",
+   "subject": "Sprint 3 AP-05: opt-in FX census for the development profiler",
+   "package": "AP-05",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "ea3c5ad",
+   "subject": "Sprint 3 AP-05: regression tests for the particle lifecycle",
+   "package": "AP-05",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "c62a707",
+   "subject": "Sprint 3 AP-05: lifecycle probe, engine run driver, report and simulation tools",
+   "package": "AP-05",
+   "docs_only": false,
+   "files": 13
+  },
+  {
+   "short": "2f8da7d",
+   "subject": "Sprint 3 AP-05: lifecycle table, findings, measurements and regression test list",
+   "package": "AP-05",
+   "docs_only": true,
+   "files": 11
+  },
+  {
+   "short": "97cf8e9",
+   "subject": "Sprint 3 AP-06: effects feedback binds one listener set per bus",
+   "package": "AP-06",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "b8f7dbf",
+   "subject": "Sprint 3 AP-06: VFX event profiles and the cue gate over the existing race bus",
+   "package": "AP-06",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "2fd1c98",
+   "subject": "Sprint 3 AP-06: tests for event duplicates, missing data, listener sets and decoupling",
+   "package": "AP-06",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "537ddcc",
+   "subject": "Sprint 3 AP-06: race bus census tool and its 200 s results on five tracks",
+   "package": "AP-06",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "cd2cbc5",
+   "subject": "Sprint 3 AP-06: VFX event architecture document and regression test list",
+   "package": "AP-06",
+   "docs_only": true,
+   "files": 2
+  },
+  {
+   "short": "758cbae",
+   "subject": "Sprint 3 AP-07: drift smoke follows the slide and the boost tier, with a trail of its own smoke",
+   "package": "AP-07",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "09c8f1f",
+   "subject": "Sprint 3 AP-07: a smoke puff takes the smoke its wheel made when the puff was emitted",
+   "package": "AP-07",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "7656b21",
+   "subject": "Sprint 3 AP-07: drift census, shader simulation, CPU bench and engine drift capture tools",
+   "package": "AP-07",
+   "docs_only": false,
+   "files": 5
+  },
+  {
+   "short": "9093a1c",
+   "subject": "Sprint 3 AP-07: driving effects document (drift section), before/after images, regression list",
+   "package": "AP-07",
+   "docs_only": true,
+   "files": 6
+  },
+  {
+   "short": "913cfb2",
+   "subject": "Sprint 3 AP-08: shared trail module, generic dust beside the road, ground height trail",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "c7aa3f0",
+   "subject": "Sprint 3 AP-08: tan dust in the smoke field, spray and smoke born with the value and the ground of their emission",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 8
+  },
+  {
+   "short": "8753f41",
+   "subject": "Sprint 3 AP-08: surface census, local weather census, CPU bench and engine surface capture tools",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "4159aea",
+   "subject": "Sprint 3 AP-08: surfaces and tyre particles section, before/after images, regression list",
+   "package": "AP-08",
+   "docs_only": true,
+   "files": 10
+  },
+  {
+   "short": "91bd202",
+   "subject": "Sprint 3 AP-08: track material (asphalt, pit, route, metal, kerb, deck, ground), read-only",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "fd99b43",
+   "subject": "Sprint 3 AP-08: dust only on the ground material, in the colour of the track's floor",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 5
+  },
+  {
+   "short": "3cb2d45",
+   "subject": "Sprint 3 AP-08: material section, material probes before/after, doc corrections",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 8
+  },
+  {
+   "short": "575dea3",
+   "subject": "Sprint 3 AP-08: shoulder deck throws a light grit (45 %), dust design data in vfx.json",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 7
+  },
+  {
+   "short": "2ff765c",
+   "subject": "Sprint 3 AP-08: material decisions documented, Frostfire/deck/Cathedral probe images, capture tool labels",
+   "package": "AP-08",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "74e255d",
+   "subject": "Sprint 3 AP-09: contact sparks for hard hits, scrapes and hard landings from the existing spark pool",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "1a9c0f6",
+   "subject": "Sprint 3 AP-09: spark tests against the real contact resolver, tracks and pool, plus the race-unchanged proof",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 5
+  },
+  {
+   "short": "2450157",
+   "subject": "Sprint 3 AP-09: spark census, spark capture scenarios with two-point clock calibration, CPU bench cases",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "c949d8a",
+   "subject": "Sprint 3 AP-09: sparks section (triggers, fallbacks, measurements), contact images, regression list",
+   "package": "AP-09",
+   "docs_only": true,
+   "files": 7
+  },
+  {
+   "short": "84c5fce",
+   "subject": "Sprint 3 AP-09: wall events carry the contact point and the normal (additive payload fields only)",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "73398f6",
+   "subject": "Sprint 3 AP-09: real contact data, wall material (chips of stone and ice), metal-route colour at walls, sparks in the Riff Rewind playback",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "2f1736a",
+   "subject": "Sprint 3 AP-09: tests for the real contact, wall materials, chips and the playback derivation",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "0f933bb",
+   "subject": "Sprint 3 AP-09: capture scenarios for the ice and stone walls",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "1a66500",
+   "subject": "Sprint 3 AP-09: follow-up documented: contact data, wall materials, chips, playback, physics-unchanged evidence",
+   "package": "AP-09",
+   "docs_only": true,
+   "files": 6
+  },
+  {
+   "short": "e7a1e0b",
+   "subject": "Sprint 3 AP-09: contact sparks that glow, stretch and cool; tumbling chips; fix false wall contacts in the Riff Rewind playback",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "358958d",
+   "subject": "Sprint 3 AP-09: tests for the spark look, walls without a roadside barrier, a four-kart pile-up and the playback false positives",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "d5f5aa6",
+   "subject": "Sprint 3 AP-09: tools: wall captures on all five tracks, co-op and OpenGL, the Riff Rewind playback in the engine, GPU cost with a full pool",
+   "package": "AP-09",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "316b50a",
+   "subject": "Sprint 3 AP-09: documentation of the new look, the closed open points, the playback in the engine, GPU cost and the collision probes on all five tracks",
+   "package": "AP-09",
+   "docs_only": true,
+   "files": 12
+  },
+  {
+   "short": "fdb30f4",
+   "subject": "Sprint 3 AP-10: take-off kick and touch-down puff of the ramp jumps, in the tyre smoke field",
+   "package": "AP-10",
+   "docs_only": false,
+   "files": 8
+  },
+  {
+   "short": "3c774a3",
+   "subject": "Sprint 3 AP-10: tests for the jump puffs, the silent squeal, the clean flight and the unchanged flight path",
+   "package": "AP-10",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "0063318",
+   "subject": "Sprint 3 AP-10: tools: jump census, controlled jump captures on all five tracks, puff benchmark",
+   "package": "AP-10",
+   "docs_only": false,
+   "files": 5
+  },
+  {
+   "short": "18e92e3",
+   "subject": "Sprint 3 AP-10: documentation: jump events and sites per track, the puffs, before/after pictures, tests",
+   "package": "AP-10",
+   "docs_only": true,
+   "files": 12
+  },
+  {
+   "short": "75540cd",
+   "subject": "Sprint 3 AP-11: twelve-driver effect priorities: a rank per kart, room held back in the gate, a pool that respects the rank, capacity from the measured demand",
+   "package": "AP-11",
+   "docs_only": false,
+   "files": 8
+  },
+  {
+   "short": "aa3ad3e",
+   "subject": "Sprint 3 AP-11: tests for the rank, the reserved room, the rank-aware pool, the continuous twelve-kart smoke picture and a pack of twelve",
+   "package": "AP-11",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "2bebe85",
+   "subject": "Sprint 3 AP-11: tools: dense-field census in the real engine, CPU benchmark of the rank",
+   "package": "AP-11",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "264210e",
+   "subject": "Sprint 3 AP-11: documentation: priorities and capacity report, before/after, visibility and leak checks, raw census data",
+   "package": "AP-11",
+   "docs_only": true,
+   "files": 8
+  },
+  {
+   "short": "744438c",
+   "subject": "Sprint 3 AP-12: Iron Chorus arena atmosphere: a swell on GO, last lap and flag that crowd, flame towers and emissive accents read, confetti from the spark pool at the finish, no beat claim",
+   "package": "AP-12",
+   "docs_only": false,
+   "files": 7
+  },
+  {
+   "short": "2f511f8",
+   "subject": "Sprint 3 AP-12: tests for the arena swell, the confetti, the unchanged beat pulse and a real twelve-kart race with and without the atmosphere",
+   "package": "AP-12",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "2981f55",
+   "subject": "Sprint 3 AP-12: tools: same-build A/B films of start and finish, stills of all moments, music tempo against the visual beat, CPU bench of the swell",
+   "package": "AP-12",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "f6f19e6",
+   "subject": "Sprint 3 AP-12: documentation: Iron Chorus effect profile and report, tempo measurement, A/B pictures, tests, limits and the owner note on the 148 BPM pulse",
+   "package": "AP-12",
+   "docs_only": true,
+   "files": 8
+  },
+  {
+   "short": "6793342",
+   "subject": "Sprint 3 AP-13: Razorline Riot controlled intensity: sparks where a press ram lands (race-clock cycle, spark pool, cue gate), the riot's swell on a landing on the shortcut, no new emitters or objects",
+   "package": "AP-13",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "07301a4",
+   "subject": "Sprint 3 AP-13: tests for the press strikes, the route landing swell, the polled gate source and a real twelve-kart race with and without the effects",
+   "package": "AP-13",
+   "docs_only": false,
+   "files": 7
+  },
+  {
+   "short": "eb997a1",
+   "subject": "Sprint 3 AP-13: tools: same-build A/B films of press strikes and the swell, stills at the problem spots by lap metre, CPU bench",
+   "package": "AP-13",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "b97423f",
+   "subject": "Sprint 3 AP-13: documentation: Razorline Riot profile and report, problem spots, A/B pictures, measured first version of the sparks, tests, limits",
+   "package": "AP-13",
+   "docs_only": true,
+   "files": 9
+  },
+  {
+   "short": "65c423f",
+   "subject": "Sprint 3 AP-14: Into the Cathedral monumental depth: warm ember motes high over the road (existing ember effect, same range and emitter budget) and stained-glass light pools, both resolved from the track nodes; no fog, no geometry, no beat",
+   "package": "AP-14",
+   "docs_only": false,
+   "files": 10
+  },
+  {
+   "short": "4975cfc",
+   "subject": "Sprint 3 AP-14: tests for the Cathedral motes and light pools: data, clearance to hazards and ramps, resolving, extra ember sources in fx.lua, depth-tested particle pass, capacity model",
+   "package": "AP-14",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "925b21c",
+   "subject": "Sprint 3 AP-14: tools: same-build off/on stills by lap metre for any track and both target sizes, off/on montage with measurements, CPU bench for the extra sources",
+   "package": "AP-14",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "546965a",
+   "subject": "Sprint 3 AP-14: documentation: Into the Cathedral profile and report, off/on pictures in 1280x720 and 1280x800, depth probe, tempo measurement, tests, limits",
+   "package": "AP-14",
+   "docs_only": true,
+   "files": 10
+  },
+  {
+   "short": "d3ce638",
+   "subject": "Sprint 3 AP-15: Thunderforge forge, sparks, steam: sparks where a steel hammer lands (strikes with hazard ids) and one steam puff from the vent stack when a vent bursts (existing dust effect on the hazard's own cycle, shared emitter budget); no new asset, no free-floating emitter",
+   "package": "AP-15",
+   "docs_only": false,
+   "files": 9
+  },
+  {
+   "short": "e090a32",
+   "subject": "Sprint 3 AP-15: tests for the hammer sparks and the vent puffs: data, hazard cycle edge, resolving, clearance to readable features, puff in fx.lua (tint after play, tier, reduced motion, clock jumps, shared budget), hammers through the real spark pool",
+   "package": "AP-15",
+   "docs_only": false,
+   "files": 8
+  },
+  {
+   "short": "852ccda",
+   "subject": "Sprint 3 AP-15: tools: same-build films of the hammer and the vents in both target sizes, aligned by the HUD clock, pair measurement of the added light, CPU bench for the puffs and the hammer check",
+   "package": "AP-15",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "87414e8",
+   "subject": "Sprint 3 AP-15: documentation: Thunderforge profile and report, hammer and vent films in 1280x720 and 1280x800, census and lifecycle numbers, tempo measurement, tests, limits",
+   "package": "AP-15",
+   "docs_only": true,
+   "files": 9
+  },
+  {
+   "short": "414e98a",
+   "subject": "Sprint 3 AP-16: Frostfire Run, ice meets fire without a new limit: chips of ice where a falling shelf lands (strikes with debris) and a hot ash puff from the lava vent stacks (existing dust effect, stack on the hazard's side); no model, no factory, no game.project change",
+   "package": "AP-16",
+   "docs_only": false,
+   "files": 5
+  },
+  {
+   "short": "0a82422",
+   "subject": "Sprint 3 AP-16: tests for the ice chips and the ash puffs: data, hazard cycle, own stack on the hazard's side, clearance, puff in fx.lua, ice fall through the real spark pool, and a read-only guard on the game.project limits",
+   "package": "AP-16",
+   "docs_only": false,
+   "files": 8
+  },
+  {
+   "short": "11bc098",
+   "subject": "Sprint 3 AP-16: tools: same-build films of the ice fall and the lava vents in both target sizes and with the weather system's snow, CPU bench for the puffs and the ice check",
+   "package": "AP-16",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "b06d232",
+   "subject": "Sprint 3 AP-16: documentation: Frostfire Run profile and report, limit table before and after with Imani and twelve drivers, ice and ash films in 1280x720 and 1280x800, snow run, the steam puff that was built, measured and removed, tests, limits",
+   "package": "AP-16",
+   "docs_only": true,
+   "files": 17
+  },
+  {
+   "short": "75316ac",
+   "subject": "Sprint 3 follow-up to AP-15/AP-16 (owner approval): softer steam jet model tf-steam-jet shared by Thunderforge and Frostfire Run: 19 faceted puffs in a cool blue-grey instead of three white cones, same size and origin, no new component, factory or object",
+   "package": "AP-15-FU",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "9ec5c0b",
+   "subject": "Sprint 3 follow-up to AP-15/AP-16: documentation: section 4.12 on the softer steam jet model, before and after pictures in 1280x720 and 1280x800 on both tracks, four versions seen in the game, open decisions",
+   "package": "AP-15-FU",
+   "docs_only": true,
+   "files": 6
+  },
+  {
+   "short": "5370c1f",
+   "subject": "Sprint 3 follow-up to AP-16 (owner: \"ja mach das\"): the pale steam puff is back on Frostfire Run, and every puff object is turned to face the kart before its play (the dust effect has one emitter whose sprites face +Z: edge-on lines from the side, which was the real reason it looked invisible)",
+   "package": "AP-16-FU",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "3a20f63",
+   "subject": "Sprint 3 follow-up to AP-16: tests for the four Frostfire puffs and for the turn to face the kart before the play (Lua with the real fx code, source guards)",
+   "package": "AP-16-FU",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "8ac1d06",
+   "subject": "Sprint 3 follow-up to AP-16: documentation: the steam puff back with its real cause (sprite orientation) corrected in section 5, pictures in 1280x720 and 1280x800, capacity, lifecycle with a track change, census, CPU",
+   "package": "AP-16-FU",
+   "docs_only": true,
+   "files": 11
+  },
+  {
+   "short": "7b7abfc",
+   "subject": "Sprint 3 follow-up 2 to AP-16 (owner: \"ja mach das\"): the dust of the falling blocks (Cathedral, Thunderforge, Frostfire Run) is turned to face the followed kart before it plays, development switch racing.cap_dust_face=0 for same-build A/B; no new object, factory or spawn site",
+   "package": "AP-16-FU",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "51ba098",
+   "subject": "Sprint 3 follow-up 2 to AP-16: tests for the turned fall dust (real life.lua, three tracks, mutation-checked) and for the puffs being shed under AUTO's first pressure step (smoke share .39)",
+   "package": "AP-16-FU",
+   "docs_only": false,
+   "files": 6
+  },
+  {
+   "short": "abde257",
+   "subject": "Sprint 3 follow-up 2 to AP-16: tools: film scenes fall_ice, fall_rock and fall_ruin with a same-build off column (racing.cap_dust_face=0)",
+   "package": "AP-16-FU",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "4e6f89f",
+   "subject": "Sprint 3 follow-up 2 to AP-16: documentation: section 5.12 on the steam puff in snow (AUTO pressure sheds it, fixed MEDIUM shows it) and on the fall dust (edge-on calculation, one clear picture, limits)",
+   "package": "AP-16-FU",
+   "docs_only": true,
+   "files": 7
+  },
+  {
+   "short": "6f3faf4",
+   "subject": "Sprint 3 AP-17: group reactions of the crowd: the tribunes answer start, last lap, flag, pass and landing by group (areas, wave with delay and spread per block, priority, cooldown, at most four areas), the swell of AP-12/13 no longer lifts the crowd in unison",
+   "package": "AP-17",
+   "docs_only": false,
+   "files": 7
+  },
+  {
+   "short": "ca7acbb",
+   "subject": "Sprint 3 AP-17: tests for the group reactions of the crowd (2005 checks against the real life.step and the real blocks of the five tracks, 5 source guards, 16 mutations caught), older tests follow the removed cheer.crowd key",
+   "package": "AP-17",
+   "docs_only": false,
+   "files": 11
+  },
+  {
+   "short": "2a8527e",
+   "subject": "Sprint 3 AP-17: tools: crowd lift probe in pixels, CPU bench block, film scenes crowd_go, crowd_pass and crowd_finish with a same-build off column (racing.cap_fx_arena_off=crowd) and the CAPCROWD events in the result",
+   "package": "AP-17",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "68a0004",
+   "subject": "Sprint 3 AP-17: documentation: 05-crowd-and-event-reactions.md (group control, triggers, interval and load limits, evidence, the distance limit of the tribunes), notes in AP-12/13, the architecture table and the regression list",
+   "package": "AP-17",
+   "docs_only": true,
+   "files": 16
+  },
+  {
+   "short": "ad2e0c3",
+   "subject": "Sprint 3 AP-18: fix: a native animation without music_gain is no longer cancelled and restarted whenever the quantized energy level changes (a restart resumes towards the LOW end, so a flag on its way up reversed in the middle of its swing)",
+   "package": "AP-18",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "aff9723",
+   "subject": "Sprint 3 AP-18: stage light and banners answer the race: the swell on all five tracks, a small swell for a pass, the banners' extra sway on their pivot (the native sweep is left alone); the tribunes and the swell share one definition of a pass",
+   "package": "AP-18",
+   "docs_only": false,
+   "files": 7
+  },
+  {
+   "short": "9a041b8",
+   "subject": "Sprint 3 AP-18: tests for the stage light and banners (766 checks against the real cheer, passes, life and the real banners of the tracks, 6 source guards, 21 mutations caught); older tests follow the new swell profiles",
+   "package": "AP-18",
+   "docs_only": false,
+   "files": 14
+  },
+  {
+   "short": "c471c2d",
+   "subject": "Sprint 3 AP-18: tools: banner sway analysis from the engine's CAPSWAY lines (flags a jump), luminance with against without the swell (with a countdown control), film scenes stage_go_*, stage_pass_cath and stage_finish_* with a same-build off column, CPU bench block",
+   "package": "AP-18",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "cea8641",
+   "subject": "Sprint 3 AP-18: documentation: chapter 13 of 05-crowd-and-event-reactions.md (inventory of the stage light and banners, the controls, strobe/glare/clearance, no audio beat, measurements and pictures per track), notes in AP-12/13, the architecture table and the regression list",
+   "package": "AP-18",
+   "docs_only": true,
+   "files": 33
+  },
+  {
+   "short": "d6607c4",
+   "subject": "Sprint 3 AP-19: visibility LOD of the scenery: the props no longer pop out at the edge of their reach (a 30 m band with a smoothstep and a rate limit of 4 per second) and the distance rules measure the nearest human kart, so the second player's surroundings in co-op are alive too",
+   "package": "AP-19",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "e61d457",
+   "subject": "Sprint 3 AP-19: development-only switches: racing.profile_static (the frozen start grid), racing.profile_at (profile dumps at race seconds), racing.cap_lod (CAPLOD probe: how the classed props change size), racing.cap_lod_hard (the hard edge of before, same build)",
+   "package": "AP-19",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "b182392",
+   "subject": "Sprint 3 AP-19: tests for the visibility LOD (274 checks against the real life.step, the real entries of the five tracks and the real fx code, 6 source guards, 14 mutations caught)",
+   "package": "AP-19",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "364b7b1",
+   "subject": "Sprint 3 AP-19: tools: the cost of every effect group from the engine's own profiler (arms: one group off in the same build; scenes grid and crowd), the CAPLOD probe analysis (hard against soft edge), the life.step CPU bench",
+   "package": "AP-19",
+   "docs_only": false,
+   "files": 3
+  },
+  {
+   "short": "9c4c252",
+   "subject": "Sprint 3 AP-19: documentation: 08-lod-and-budgets.md (the measured cost of every effect group, the existing LOD, the A/B of the soft edge in the engine, budgets and priorities), raw data in lod/, notes in the architecture table and the regression list",
+   "package": "AP-19",
+   "docs_only": true,
+   "files": 8
+  },
+  {
+   "short": "426d91e",
+   "subject": "Sprint 3 AP-20: the effects follow the accessibility settings of Sprint 2 through one adapter (no new option, no menu, no HUD)",
+   "package": "AP-20",
+   "docs_only": false,
+   "files": 10
+  },
+  {
+   "short": "9d0c8c9",
+   "subject": "Sprint 3 AP-20: development-only probe CAPCOMFORT (racing.cap_comfort=1): what the settings really do to the bolts, the pulsing flames and the sources",
+   "package": "AP-20",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "b11e5ba",
+   "subject": "Sprint 3 AP-20: tests for the accessibility adapter (210 checks against the real adapter, preferences, gate profiles and track data, 6 source guards, 19 mutations caught)",
+   "package": "AP-20",
+   "docs_only": false,
+   "files": 9
+  },
+  {
+   "short": "fa1993f",
+   "subject": "Sprint 3 AP-20: tools: tools/vfx_comfort_probe.py reads the CAPCOMFORT lines of standard and reduced engine runs side by side",
+   "package": "AP-20",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "dda3dcc",
+   "subject": "Sprint 3 AP-20: documentation: 07-accessibility.md (settings inventory of Sprint 2, adapter API with defaults and fallback, effect by effect table, the never-reduced list, live switching, tests, engine comparison standard against reduced, hand-over to Sprint 2), raw data in accessibility/, notes in the architecture, audit (V-04) and regression lists",
+   "package": "AP-20",
+   "docs_only": true,
+   "files": 10
+  },
+  {
+   "short": "9d9eb50",
+   "subject": "Sprint 3 AP-21: tools: the census of the track data against the places a player has to read (pit mouth and exit, jumps, landing zones, shortcut mouths and routes, boost pads, hazards), the matrix runner with its screen guard, repeat and stale-picture detection, the flash scan (WCAG 2.3.1 as an indication) and the luminance behind the HUD",
+   "package": "AP-21",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "fb25982",
+   "subject": "Sprint 3 AP-21: tests for the visibility of the five tracks (227 checks against the real track and life data: nothing decorative over the road or at the edge of a place that must stay readable, the blink and bolt rates; 10 Python tests: the places of the matrix, the flash counter on films with a known answer, source guards; 9 mutations caught)",
+   "package": "AP-21",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "0f7c292",
+   "subject": "Sprint 3 AP-21: documentation: 07-accessibility.md part 2 (the visibility matrix of the five tracks at 1280x720 and 1280x800, standard against reduced, dry, wet and snow, dense field, shortcut routes, pit lane; the flash scans; the findings S-01..S-09 with their owners; limits), 34 evidence sheets and the raw data in accessibility/ap21/, notes in the regression list",
+   "package": "AP-21",
+   "docs_only": true,
+   "files": 38
+  },
+  {
+   "short": "7fd56fc",
+   "subject": "Sprint 3 AP-22: development module render_benchmark.lua: additive result fields (frames over 20/25/33.4 ms, p99.9, the eight slowest frames with their race second, median and maximum of every race second) for the before/after comparison; the fields of AP-03 and their computation are unchanged",
+   "package": "AP-22",
+   "docs_only": false,
+   "files": 1
+  },
+  {
+   "short": "7fa91b4",
+   "subject": "Sprint 3 AP-22: tools: before/after A/B on two game trees with the same engine (interleaved, paired, Radeon proof, Radeon-only Vulkan loader and a files-only probe of the RTX 5070 after the NVIDIA driver wedged), effect variants, commit bisection (at_<sha>), per-race-second report, pooled paired differences with a bootstrap interval, profiler scopes per arm",
+   "package": "AP-22",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "31579f3",
+   "subject": "Sprint 3 AP-22: tests: the benchmark result fields (26 checks against the real module, 11 mutations caught) and the before/after comparison (22 tests: thresholds, pairs, spikes, memory, Radeon proof, files-only NVIDIA probe, pooled interval; 26 mutations caught); perf_benchmark is the 132nd Lua module",
+   "package": "AP-22",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "22bdc7d",
+   "subject": "Sprint 3 AP-22: documentation: 09-performance.md (before f4e953f against after, eleven scenarios, 239 accepted runs on the Radeon 890M, the Radeon/RTX proof, noise and A/A control, the Iron Chorus regression: pooled 31 pairs +7.4 % median, bisection over ten commits, effect variants, control experiment, profiler, Lua micro benchmarks, memory, limits) with the raw runs, tables and analyses in performance/, notes in the regression list and the architecture table",
+   "package": "AP-22",
+   "docs_only": true,
+   "files": 37
+  },
+  {
+   "short": "fcd3315",
+   "subject": "Sprint 3 AP-23: fix: the arena swell (cheer.lua) no longer reads laps in a Riff Rewind playback",
+   "package": "AP-23",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "149353a",
+   "subject": "Sprint 3 AP-23: tools and tests: the gameplay freeze (hash of the whole race state, engine A/B against an A/A control) and the long run (one engine, the real shell route, snapshots and rules R1-R10)",
+   "package": "AP-23",
+   "docs_only": false,
+   "files": 7
+  },
+  {
+   "short": "08659f8",
+   "subject": "Sprint 3 AP-23: documentation: 10-regression-tests.md part A (the long run and the full VFX regression: method and rules R1-R10 fixed before the numbers, 24 scenarios with status, the gameplay freeze in three ways (static, hash of the whole race state in three arms, the real engine against two A/A controls), the leak and cleanup proof, findings F-01 to F-06, residual risk, commands, rollback) with the raw data, reports and pictures in regression/, notes in the architecture table",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 42
+  },
+  {
+   "short": "59c0b40",
+   "subject": "Sprint 3 AP-23: documentation: F-02 classified by the replicate runs (five `same` runs: baseline x3, HEAD x2; the spread of the baseline is larger than the difference of the means; same-3 BLOCKED), raw snapshots and reports in regression/soak/",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 9
+  },
+  {
+   "short": "e18db5b",
+   "subject": "Sprint 3 AP-23: documentation: the complete standard plan (10 of 10 cycles, two full races with podium, RETRY from the results, 87 snapshots, PASS) and the one-time GPU step after the first podium, raw data in regression/",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 8
+  },
+  {
+   "short": "43e7af2",
+   "subject": "Sprint 3 AP-23: tools and tests: rule R8b of the soak report (inside ONE pause the effects of two census samples never grow; R8 itself unchanged), 7 tests, 9 of 9 mutations caught",
+   "package": "AP-23",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "ae514f8",
+   "subject": "Sprint 3 AP-23: documentation: the twelve single-driver sessions (11 PASS, 1 R8 failure explained as a measurement artefact: F-07, R8b 78 of 78 pauses), reports regenerated with R8b, raw data of the driver runs and of the Riff Rewind playback (Iron Chorus Vulkan, Cathedral OpenGL)",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 43
+  },
+  {
+   "short": "8844e08",
+   "subject": "Sprint 3 AP-23: tools: the Riff Rewind capture restricts the Vulkan loader to the Radeon driver like the soak and freeze tools (a wedged NVIDIA kernel driver left its engine in an uninterruptible sleep for 28 minutes), guard test for all three engine tools",
+   "package": "AP-23",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "97e68ae",
+   "subject": "Sprint 3 AP-23: documentation: third HEAD replicate of the ten-visit run (same-3b PASS): baseline and HEAD now three runs each, the means of the memory trend differ by 0.01 MiB per visit; RT-13 PASS",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 3
+  },
+  {
+   "short": "e266062",
+   "subject": "Sprint 3 AP-23: documentation: the Riff Rewind playback confirmed in the engine after the fix F-01 (Razorline Riot 0 instead of 152 script errors, Iron Chorus, Cathedral on OpenGL), finding F-08 (the wedged NVIDIA kernel driver and what it did to the runs)",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 3
+  },
+  {
+   "short": "57c1d67",
+   "subject": "Sprint 3 AP-23: documentation: the gameplay freeze repeated at the final state after the fix F-01 (10 of 10 hash comparisons, static 0 protected files), RT-05 audio smoke PASS (322 s race, peak -12.5 dB, no clipped samples)",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 3
+  },
+  {
+   "short": "b5a88b3",
+   "subject": "Sprint 3 AP-23: documentation: final state of 10-regression-tests.md part A (31 engine runs, 255 race starts, 1008 snapshots; F-01 confirmed in the engine; F-02 classified; F-07, F-08; gates validate 540 s / build / smoke PASS at the final state; status PARTIAL with the open items named), architecture table, evidence index",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 3
+  },
+  {
+   "short": "c0fb25f",
+   "subject": "Sprint 3 AP-23: tools: the soak driver waits for the first view of the track stage and lets it settle before its first key (a Return pressed at once was taken as `back` and sent the shell to the main menu: the baseline repeat run of 2026-11-22 ended 43 s in), 6 tests, 6 of 6 mutations caught",
+   "package": "AP-23",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "3725629",
+   "subject": "Sprint 3 AP-23: tools: the soak driver takes the engine counters of the restart snapshot before the picture (a picture taken again can cost ten seconds of race time: the repeat run of 2026-11-22 compared race second 17 with 7 and failed R7 on a restart that had the same effects second by second), guard test, mutation caught",
+   "package": "AP-23",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "314fa50",
+   "subject": "Sprint 3 AP-23: documentation: the replicates after the reboot (snow baseline FAIL / HEAD WARN+PASS, repeat four runs: the step to the third visit is -6 to +23 % on both builds), the audio level A/B (RMS 0.12 dB lower on HEAD, cause open: F-13), findings F-09 to F-13, gates in the normal environment and at the final tooling state (validate 555 s, 603 Python tests), raw data",
+   "package": "AP-23",
+   "docs_only": true,
+   "files": 17
+  },
+  {
+   "short": "899e0f6",
+   "subject": "Sprint 3 AP-24: tools and tests: the integration report (commits per package, ownership of every changed file against the conflict matrix of AP-01, rollback probe in a scratch clone: full revert, merge revert, single commits, packages, stack ladder), 14 tests, 12 mutations caught; the freeze check now protects all of game/core/track/ (the narrower list of AP-23 had let a new read-only module through, now the third named exception)",
+   "package": "AP-24",
+   "docs_only": false,
+   "files": 4
+  },
+  {
+   "short": "193d86d",
+   "subject": "Sprint 3 AP-24: tools and tests: the ownership report lists every changed file with owner, matrix row and commit count (the file list of the sprint), tests for the commit and ownership reports on a known repository, 16 mutations caught in all",
+   "package": "AP-24",
+   "docs_only": false,
+   "files": 2
+  },
+  {
+   "short": "b9e0073",
+   "subject": "Sprint 3 AP-24: tools and tests: the rollback probe also tries the runtime part of each package on its own (the parts in game/, assets/ and game.project reverse-applied newest first, tests and tools left alone), 20 tests, 20 mutations caught in all",
+   "package": "AP-24",
+   "docs_only": false,
+   "files": 2
+  }
+ ]
+}

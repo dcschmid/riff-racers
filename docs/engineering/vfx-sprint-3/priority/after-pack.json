@@ -1,0 +1,313 @@
+{
+  "host": {
+    "build": "unknown",
+    "engine_sha": "unknown",
+    "engine_version": "unknown",
+    "gpu": "NOT MEASURED (not in the engine log)",
+    "graphics_backend": "unknown",
+    "kernel": "7.3.4-200.fc44.x86_64",
+    "machine": "x86_64",
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)"
+  },
+  "label": "pack",
+  "seconds": 30,
+  "tracks": {
+    "razor_pack": {
+      "densest": [
+        {
+          "denied": [
+            0,
+            0,
+            0
+          ],
+          "hits": {
+            "gate": {},
+            "lost": [
+              0,
+              0,
+              0
+            ],
+            "peak": {},
+            "ref": {},
+            "req": 0
+          },
+          "jumps": {
+            "gate": {},
+            "lost": [
+              0,
+              0,
+              0
+            ],
+            "peak": {},
+            "ref": {},
+            "req": 0
+          },
+          "n": 12,
+          "near25": 11,
+          "near60": 11,
+          "pool": 0,
+          "pool_contact": 0,
+          "q": {
+            "particles": 0.7,
+            "smoke": 0.65,
+            "sparks": 0.7
+          },
+          "smoking": 11,
+          "smoking_vis": 11,
+          "t": 0.5,
+          "vis": 12,
+          "w": 1795117768.862
+        },
+        {
+          "denied": [
+            0,
+            0,
+            0
+          ],
+          "hits": {
+            "gate": {},
+            "lost": [
+              0,
+              0,
+              0
+            ],
+            "peak": {},
+            "ref": {},
+            "req": 0
+          },
+          "jumps": {
+            "gate": {},
+            "lost": [
+              0,
+              0,
+              0
+            ],
+            "peak": {},
+            "ref": {},
+            "req": 0
+          },
+          "n": 12,
+          "near25": 11,
+          "near60": 11,
+          "pool": 0,
+          "pool_contact": 0,
+          "q": {
+            "particles": 0.7,
+            "smoke": 0.65,
+            "sparks": 0.7
+          },
+          "smoking": 11,
+          "smoking_vis": 11,
+          "t": 1,
+          "vis": 12,
+          "w": 1795117769.365
+        },
+        {
+          "denied": [
+            0,
+            0,
+            0
+          ],
+          "hits": {
+            "gate": {
+              "collision_kart": {
+                "accepted": 1,
+                "duplicate": 1
+              }
+            },
+            "lost": [
+              0,
+              0,
+              0
+            ],
+            "peak": {
+              "collision_kart": 1
+            },
+            "ref": {
+              "duplicate": 1
+            },
+            "req": 1
+          },
+          "jumps": {
+            "gate": {},
+            "lost": [
+              0,
+              0,
+              0
+            ],
+            "peak": {},
+            "ref": {},
+            "req": 0
+          },
+          "n": 12,
+          "near25": 11,
+          "near60": 11,
+          "pool": 3,
+          "pool_contact": 3,
+          "q": {
+            "particles": 0.7,
+            "smoke": 0.65,
+            "sparks": 0.7
+          },
+          "smoking": 11,
+          "smoking_vis": 8,
+          "t": 1.5,
+          "vis": 9,
+          "w": 1795117769.856
+        }
+      ],
+      "errors": [],
+      "frame_ms": {
+        "avg_fps": 73.5,
+        "max": 90.89,
+        "p50_median": 15.2,
+        "p99_median": 26.54
+      },
+      "hits_gate": {
+        "accepted_by_kind": {
+          "collision_kart": 2,
+          "wall_scrape": 1
+        },
+        "gate_refused_by_reason": {
+          "duplicate": 3
+        },
+        "lost_for_lack_of_room_by_rank_own_near_far": [
+          0,
+          0,
+          0
+        ],
+        "peak_alive_by_kind": {
+          "collision_kart": 2,
+          "wall_scrape": 1
+        },
+        "refused_by_reason_of_the_listener": {
+          "duplicate": 3,
+          "far": 9,
+          "small": 1456
+        },
+        "requests": 3
+      },
+      "jumps_gate": {
+        "accepted_by_kind": {
+          "jump_takeoff": 5,
+          "landing": 5
+        },
+        "gate_refused_by_reason": {},
+        "lost_for_lack_of_room_by_rank_own_near_far": [
+          0,
+          0,
+          0
+        ],
+        "peak_alive_by_kind": {
+          "jump_takeoff": 3,
+          "landing": 3
+        },
+        "refused_by_reason_of_the_listener": {
+          "far": 6,
+          "small": 1
+        },
+        "requests": 10
+      },
+      "n": {
+        "max": 12,
+        "mean": 12,
+        "median": 12.0,
+        "p95": 12
+      },
+      "near25": {
+        "max": 11,
+        "mean": 2.92,
+        "median": 2.0,
+        "p95": 11
+      },
+      "near60": {
+        "max": 11,
+        "mean": 5.93,
+        "median": 5.0,
+        "p95": 11
+      },
+      "perf_windows": 6,
+      "pool": {
+        "max": 8,
+        "mean": 0.68,
+        "median": 0.0,
+        "p95": 6
+      },
+      "pool_contact": {
+        "max": 3,
+        "mean": 0.08,
+        "median": 0.0,
+        "p95": 0
+      },
+      "quality": {
+        "particles": 0.7,
+        "smoke": 0.65,
+        "sparks": 0.7
+      },
+      "rmtp_DrawCalls": {
+        "max": 357.0,
+        "mean": 173.07,
+        "median": 159.0,
+        "p95": 272.0
+      },
+      "rmtp_Factory": {
+        "max": 135.0,
+        "mean": 135.0,
+        "median": 135.0,
+        "p95": 135.0
+      },
+      "rmtp_GOInstances": {
+        "max": 2092.0,
+        "mean": 2092.0,
+        "median": 2092.0,
+        "p95": 2092.0
+      },
+      "rmtp_Model": {
+        "max": 290.0,
+        "mean": 290.0,
+        "median": 290.0,
+        "p95": 290.0
+      },
+      "rmtp_ParticleFx": {
+        "max": 20.0,
+        "mean": 8.79,
+        "median": 6.0,
+        "p95": 20.0
+      },
+      "rmtp_ParticleVertexCount": {
+        "max": 1872.0,
+        "mean": 417.31,
+        "median": 0.0,
+        "p95": 1830.0
+      },
+      "samples_engine": 29,
+      "samples_game": 60,
+      "seconds": 30,
+      "smoking": {
+        "max": 11,
+        "mean": 5.28,
+        "median": 5.0,
+        "p95": 11
+      },
+      "smoking_vis": {
+        "max": 11,
+        "mean": 1.32,
+        "median": 0.5,
+        "p95": 8
+      },
+      "sparks_denied_by_rank_own_near_far": [
+        0,
+        0,
+        0
+      ],
+      "sparks_stolen_by_rank_own_near_far": null,
+      "track": "razor_pack",
+      "vis": {
+        "max": 12,
+        "mean": 2.48,
+        "median": 2.0,
+        "p95": 9
+      }
+    }
+  }
+}

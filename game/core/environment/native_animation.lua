@@ -37,6 +37,11 @@ local function start(item)
         local function color(n) return vmath.vector4(tint[1]*n,tint[2]*n,tint[3]*n,1) end
         local low=(c.min or .5)*(c.type=="pulse" and gain or 1)
         local high=(c.max or 1)*(c.type=="pulse" and gain or 1)
+        -- (Sprint 3, AP-20) REDUCED STAGE FLASHES: a decorative `blink` (the lightning bolts) keeps `dim` of its peak, a decorative `pulse` (the beat-pulsing flames) keeps `dim` of its swing, so it breathes
+        -- instead of throbbing; 1 = as designed (and for every entry that is not decoration: warning lamps and beacons are never handed a dim)
+        local dim=a.dim or 1
+        if c.type=="blink" then high=low+(high-low)*dim
+        elseif c.type=="pulse" then low=high-(high-low)*dim end
         if not a.resuming then go.set(a.target,a.property,color(low+(high-low)*phase)) end
         if c.type=="pulse" then
             pingpong(color(low),color(high),.5/speed)
@@ -50,17 +55,21 @@ local function start(item)
     end
     a.resuming=false; a.running=true
 end
-function M.step(item,paused,energy,bpm)
+function M.step(item,paused,energy,bpm,dim)
     local a=item.native
     if not a then return false end
     -- Quantize event strength; don't cancel/restart native animations on every beat.
     local level=math.floor(energy*4+.5)/4
-    local changed=a.energy~=level or a.bpm~=bpm
+    -- (Sprint 3, AP-18) An entry without `music_gain` ignores the energy (start() reads it only through the gain): a change of the energy level must not cancel and restart it. A restart resumes from the frozen pose
+    -- towards the LOW end, so a banner on its way up reversed at every step of the arena's swell (seen in the engine with the CAPSWAY probe: a 3 degree step, then a near stop).
+    local follows_energy=(item.config.environment_animation.music_gain or 0)~=0
+    dim=dim or 1
+    local changed=(follows_energy and a.energy~=level) or a.bpm~=bpm or (a.dim or 1)~=dim
     if paused then
         if a.running then go.cancel_animations(a.target,a.property);a.running=false;a.resuming=true end
     elseif not a.running or changed then
         if a.running then go.cancel_animations(a.target,a.property);a.resuming=true end
-        a.energy=level;a.bpm=bpm;start(item)
+        a.energy=level;a.bpm=bpm;a.dim=dim;start(item)
     end
     return true
 end
@@ -68,7 +77,7 @@ function M.reset(item)
     local a=item.native
     if a then
         if a.running then go.cancel_animations(a.target,a.property) end
-        a.running=false;a.resuming=false;a.energy=nil
+        a.running=false;a.resuming=false;a.energy=nil;a.dim=nil
         local c=item.config.environment_animation
         if c.type=="rotate" or c.type=="sweep" then go.set_rotation(vmath.quat(),item.id) end
     end

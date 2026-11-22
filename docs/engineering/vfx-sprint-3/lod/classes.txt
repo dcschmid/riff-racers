@@ -1,0 +1,6 @@
+track             entries  fire  deco storm  crowd  classed unclassed
+iron_chorus          113    64     2     0     11       77        36
+razorline_riot       134    74     6     0      4       84        50
+cathedral_of_ash     122     0     2     0     19       21       101
+machine_reign        118     7    32    24     10       73        45
+frostfire_run        131    22     0     0     14       36        95

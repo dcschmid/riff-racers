@@ -1,0 +1,5 @@
+iron_chorus	pools	20	with music entry	20	with flicker	0
+razorline_riot	pools	24	with music entry	24	with flicker	0
+cathedral_of_ash	pools	11	with music entry	11	with flicker	0
+machine_reign	pools	17	with music entry	17	with flicker	0
+frostfire_run	pools	17	with music entry	17	with flicker	0

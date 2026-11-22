@@ -1,0 +1,56 @@
+{
+ "on": "build/ap20/st_stage_go_cath/stage_go_cath_on.mp4",
+ "off": "build/ap20/st_stage_go_cath/stage_go_cath_off.mp4",
+ "crop": null,
+ "rows": [
+  {
+   "t": -0.5,
+   "on": 126.638,
+   "off": 126.64,
+   "ratio_pct": -0.0,
+   "mean_abs_diff": 0.794
+  },
+  {
+   "t": -0.2,
+   "on": 126.663,
+   "off": 126.663,
+   "ratio_pct": 0.0,
+   "mean_abs_diff": 0.796
+  },
+  {
+   "t": 0.3,
+   "on": 119.55,
+   "off": 117.251,
+   "ratio_pct": 1.96,
+   "mean_abs_diff": 5.665
+  },
+  {
+   "t": 0.6,
+   "on": 116.219,
+   "off": 114.092,
+   "ratio_pct": 1.86,
+   "mean_abs_diff": 7.329
+  },
+  {
+   "t": 1.0,
+   "on": 112.755,
+   "off": 111.472,
+   "ratio_pct": 1.15,
+   "mean_abs_diff": 6.823
+  },
+  {
+   "t": 2.0,
+   "on": 75.409,
+   "off": 75.274,
+   "ratio_pct": 0.18,
+   "mean_abs_diff": 7.155
+  },
+  {
+   "t": 4.0,
+   "on": 77.786,
+   "off": 77.728,
+   "ratio_pct": 0.08,
+   "mean_abs_diff": 6.058
+  }
+ ]
+}
