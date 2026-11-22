@@ -1,0 +1,283 @@
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+INFO:DLIB: Log server started on port 33999
+INFO:ENGINE: Target listening with name: fedora.fritz.box - ::1 - Linux
+INFO:ENGINE: Engine service started on port 34263
+INFO:ENGINE: OpenAPI: http://localhost:34263/openapi.json
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)
+INFO:ENGINE: Loading data from: archive:~/dev/github/riff-racers/build/default/game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Bullet v3.25
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+DEBUG:SCRIPT: Riff Racers Graphics
+DEBUG:SCRIPT: Platform: Linux | Defold: 1.14.1 | SHA: ee283d4dad9fa451dd6399d83602e1dc25133681
+DEBUG:SCRIPT: Backend: vulkan | API: 1.4
+DEBUG:SCRIPT: Registered Backends (compiled, not driver availability): vulkan, opengl
+DEBUG:SCRIPT: Max Texture Size 2D: 16384
+DEBUG:SCRIPT: INSTANCING: yes
+DEBUG:SCRIPT: COMPUTE_SHADER: yes
+DEBUG:SCRIPT: STORAGE_BUFFER: yes
+DEBUG:SCRIPT: TEXTURE_ARRAY: yes
+DEBUG:SCRIPT: MULTI_TARGET_RENDERING: yes
+DEBUG:SCRIPT: 3D_TEXTURES: yes
+DEBUG:SCRIPT: VSYNC: yes
+DEBUG:SCRIPT: Physical GPU: unverified by Lua; use native device logs and OS diagnostics
+DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-51c134f-63f56a741ca6 dirty=false
+DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+DEBUG:SCRIPT: RR_DEVTOOLS {"event":"ready","recorder":true,"debugger":true,"profile":"bug","perf":false}
+DEBUG:SCRIPT: MUSIC_PROBE_CLOCK wall
+DEBUG:SCRIPT: MUSIC_PROBE_CUE none at=0.00 banks=0
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=nil amplify=nil groove=false at=0.00
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"aborted":0,"completed":0,"ai":"RACE_LINE","x":47.551,"condition":0.2,"passed":16,"z":-81.229,"y":0.28,"time":0,"speed":12,"event":"fixture_initial_pose","laps":0}
+DEBUG:SCRIPT: RR_EV {"difficulty":"headliner","driver":"mika_blaze","elapsed":0,"event":"session","kart":"hard_rock_kart","lap":1,"laps_total":7,"phase":"racing","pit_state":"none","position":2,"racers":12,"seed":731,"speed":12,"t":0,"track":"iron_chorus","tyre_compound":"dry","tyre_condition":0.2,"tyre_damage":0,"tyre_set":1,"w":1795357627.504,"weather":"clear"}
+DEBUG:SCRIPT: RR_EV {"event":"phase","phase":"racing","t":0,"w":1795357627.504}
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=false groove=false at=2.32
+DEBUG:SCRIPT: QA_SCENARIO {"attempts":0,"aborted":0,"completed":0,"station":0,"ai":"RACE_LINE","bay":0,"x":47.361618721057,"condition":0.19999359999967,"pit":"RACING","passed":16,"z":-81.291993879271,"y":0.28,"time":0.016666667535901,"speed":11.974997976805,"event":"RACING","laps":0}
+DEBUG:SCRIPT: MUSIC_PROBE_CUE iron_chorus_continuous at=2.38 banks=1
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_start","speed":14.333,"t":0.283,"w":1795357627.745}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"boost_pad","pad_id":"finale_boost","t":2.283,"w":1795357629.739}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_end","speed":30.222,"t":3.367,"w":1795357630.83}
+DEBUG:SCRIPT: RR_EV {"driver_id":10,"event":"boost_pad","pad_id":"arena_boost","t":4.267,"w":1795357631.723}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"boost_pad","pad_id":"arena_boost","t":4.317,"w":1795357631.774}
+DEBUG:SCRIPT: RR_EV {"driver_id":2,"event":"boost_pad","pad_id":"arena_boost","t":4.45,"w":1795357631.9}
+DEBUG:SCRIPT: RR_EV {"driver_id":9,"event":"boost_pad","pad_id":"arena_boost","t":4.467,"w":1795357631.925}
+DEBUG:SCRIPT: RR_EV {"driver_id":6,"event":"boost_pad","pad_id":"arena_boost","t":4.683,"w":1795357632.142}
+DEBUG:SCRIPT: RR_EV {"best":4.693,"driver_id":1,"event":"lap","lap":1,"position":1,"t":4.7,"w":1795357632.161}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"boost_pad","pad_id":"arena_boost","t":4.733,"w":1795357632.191}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=1.20 low=0.00 high=0.50 pitch=1.58 surface=road zone=arena voices=10 loops=8 tyre_loops=1 peak=12 update_ms=1.554 mean_ms=0.348 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"clips":1,"event":"rewind_highlight","kind":"multi_pass","t":6.333,"w":1795357633.796}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":3.941,"kind":"kart","other_id":4,"severity":1.433,"t":7.25,"w":1795357634.718}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":3.941,"kind":"kart","other_id":3,"severity":2.508,"t":7.25,"w":1795357634.719}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":0.908,"kind":"kart","other_id":4,"severity":0,"t":7.267,"w":1795357634.738}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":0.908,"kind":"kart","other_id":3,"severity":0.921,"t":7.267,"w":1795357634.738}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":0.611,"kind":"kart","other_id":4,"severity":0,"t":7.283,"w":1795357634.743}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":0.611,"kind":"kart","other_id":3,"severity":1.369,"t":7.283,"w":1795357634.743}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"boost_pad","pad_id":"arena_boost","t":8.15,"w":1795357635.603}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.83 low=0.36 high=0.81 pitch=1.52 surface=road zone=arena voices=7 loops=7 tyre_loops=0 peak=12 update_ms=1.554 mean_ms=0.358 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"a":3,"ambiguous":true,"b":4,"class":"ordinary","confidence":0,"duration":0.033,"event":"race_incident","hazard":false,"lost":0,"off":false,"pass_attempt":false,"peak":3.941,"rank":2,"reason":"mutual","speed_loss":0.069,"swapped":false,"t":7.25,"te":10.25,"w":1795357637.71}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_start","speed":20.718,"t":12.267,"w":1795357639.727}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.83 low=0.37 high=0.80 pitch=1.52 surface=road zone=arena voices=10 loops=9 tyre_loops=1 peak=12 update_ms=1.554 mean_ms=0.351 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"clips":2,"event":"rewind_highlight","kind":"multi_pass","t":16.067,"w":1795357643.523}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_end","speed":21.173,"t":18.283,"w":1795357645.745}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":3,"event":"significant_collision","impact_speed":2.101,"kind":"kart","other_id":4,"severity":0,"t":19.017,"w":1795357646.472}
+DEBUG:SCRIPT: RR_EV {"contact_id":"kart:3:4","driver_id":4,"event":"significant_collision","impact_speed":2.101,"kind":"kart","other_id":3,"severity":11.625,"t":19.017,"w":1795357646.472}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_start","speed":28.83,"t":19.017,"w":1795357646.477}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.96 low=0.00 high=0.49 pitch=1.56 surface=road zone=canyon voices=13 loops=12 tyre_loops=2 peak=14 update_ms=1.554 mean_ms=0.359 p95_ms=1.00
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=false groove=true at=22.80
+DEBUG:SCRIPT: RR_EV {"amount":0.2,"cause":"track hazard","driver_id":12,"event":"tyre_damage","lap":0,"position":11,"serious":false,"t":20.717,"total":0.2,"w":1795357648.179}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"hazard_hit","hazard_id":"canyon_lift_2","t":20.717,"w":1795357648.179}
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"special_route_enter","route_id":"amp_cut","t":21.133,"w":1795357648.592}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"special_route_enter","route_id":"amp_cut","t":21.317,"w":1795357648.773}
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"special_route_enter","route_id":"amp_cut","t":21.983,"w":1795357649.445}
+DEBUG:SCRIPT: RR_EV {"a":3,"ambiguous":false,"b":4,"class":"brush","confidence":0.75,"duration":0,"event":"race_incident","hazard":false,"lost":0,"off":false,"offender":4,"pass_attempt":false,"peak":2.101,"rank":1,"reason":"rear quarter","speed_loss":0.245,"swapped":true,"t":19.017,"te":22.017,"victim":3,"w":1795357649.481}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":3,"event":"special_route_enter","route_id":"amp_cut","t":23.583,"w":1795357651.038}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"duration":4.5,"event":"remix_activated","t":23.767,"w":1795357651.216,"world_id":"metal"}
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=true groove=false at=26.04
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_end","speed":27.432,"t":23.967,"w":1795357651.426}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"special_route_enter","route_id":"amp_cut","t":24.133,"w":1795357651.586}
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":24.633,"w":1795357652.093}
+DEBUG:SCRIPT: RR_EV {"clips":3,"event":"rewind_highlight","kind":"shortcut","t":24.633,"w":1795357652.097}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":24.817,"w":1795357652.271}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=1.20 low=0.00 high=0.50 pitch=1.70 surface=road zone=canyon voices=10 loops=10 tyre_loops=1 peak=15 update_ms=5.461 mean_ms=0.363 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"boost_pad","pad_id":"canyon_boost","t":25.333,"w":1795357652.792}
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":25.483,"w":1795357652.94}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"boost_pad","pad_id":"canyon_boost","t":25.517,"w":1795357652.977}
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"boost_pad","pad_id":"canyon_boost","t":26.2,"w":1795357653.658}
+DEBUG:SCRIPT: RR_EV {"driver_id":10,"event":"boost_pad","pad_id":"canyon_boost","t":26.95,"w":1795357654.402}
+DEBUG:SCRIPT: RR_EV {"driver_id":3,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":27.083,"w":1795357654.538}
+DEBUG:SCRIPT: RR_EV {"driver_id":2,"event":"boost_pad","pad_id":"canyon_boost","t":27.1,"w":1795357654.552}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"special_route_enter","route_id":"amp_cut","t":27.2,"w":1795357654.651}
+DEBUG:SCRIPT: RR_EV {"driver_id":6,"event":"boost_pad","pad_id":"canyon_boost","t":27.483,"w":1795357654.948}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":27.717,"w":1795357655.181}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":3,"event":"boost_pad","pad_id":"canyon_boost","t":27.783,"w":1795357655.239}
+DEBUG:SCRIPT: RR_EV {"driver_id":9,"event":"boost_pad","pad_id":"canyon_boost","t":28.05,"w":1795357655.507}
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=false groove=false at=30.54
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"boost_pad","pad_id":"canyon_boost","t":28.433,"w":1795357655.893}
+DEBUG:SCRIPT: RR_EV {"driver_id":4,"event":"boost_pad","pad_id":"canyon_boost","t":28.767,"w":1795357656.223}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.81 low=0.39 high=0.79 pitch=1.51 surface=road zone=canyon voices=9 loops=9 tyre_loops=1 peak=15 update_ms=5.461 mean_ms=0.371 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"special_route_complete","reward":"amp","route_id":"amp_cut","t":31.083,"w":1795357658.542}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"boost_pad","pad_id":"canyon_boost","t":31.95,"w":1795357659.4}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_start","speed":22.77,"t":33.267,"w":1795357660.742}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.77 low=0.24 high=0.50 pitch=1.44 surface=road zone=guitar voices=11 loops=10 tyre_loops=1 peak=15 update_ms=5.461 mean_ms=0.383 p95_ms=1.00
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"boost_pad","kind":"fire","pad_id":"fret_pad_1","t":39.3,"w":1795357666.756}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"boost_pad","kind":"fire","pad_id":"fret_pad_2","t":39.567,"w":1795357667.031}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.79 low=0.30 high=0.61 pitch=1.47 surface=road zone=guitar voices=9 loops=9 tyre_loops=1 peak=15 update_ms=5.461 mean_ms=0.387 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_end","speed":20.912,"t":40.533,"w":1795357667.995}
+DEBUG:SCRIPT: RR_EV {"driver_id":2,"event":"boost_pad","kind":"fire","pad_id":"fret_pad_2","t":41.517,"w":1795357668.972}
+DEBUG:SCRIPT: RR_EV {"driver_id":6,"event":"boost_pad","kind":"fire","pad_id":"fret_pad_2","t":41.767,"w":1795357669.224}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"boost_pad","kind":"fire","pad_id":"fret_pad_1","t":42.05,"w":1795357669.504}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":4,"event":"boost_pad","kind":"fire","pad_id":"fret_pad_2","t":43.017,"w":1795357670.469}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.81 low=0.39 high=0.79 pitch=1.51 surface=road zone=guitar voices=7 loops=7 tyre_loops=0 peak=15 update_ms=5.461 mean_ms=0.385 p95_ms=1.00
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.81 low=0.39 high=0.79 pitch=1.51 surface=road zone=guitar voices=7 loops=7 tyre_loops=0 peak=15 update_ms=5.461 mean_ms=0.383 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"boost_pad","pad_id":"forge_exit_boost","t":52.467,"w":1795357679.919}
+DEBUG:SCRIPT: RR_EV {"driver_id":8,"event":"boost_pad","pad_id":"forge_exit_boost","t":52.767,"w":1795357680.22}
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":5,"event":"boost_pad","pad_id":"forge_exit_boost","t":53.183,"w":1795357680.637}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_start","speed":20.327,"t":54.333,"w":1795357681.794}
+DEBUG:SCRIPT: RR_EV {"driver_id":2,"event":"boost_pad","pad_id":"forge_exit_boost","t":54.55,"w":1795357682.002}
+DEBUG:SCRIPT: AUDIO_DEBUG speed=0.80 low=0.19 high=0.50 pitch=1.46 surface=road zone=guitar voices=10 loops=9 tyre_loops=1 peak=15 update_ms=5.461 mean_ms=0.378 p95_ms=1.00
+DEBUG:SCRIPT: RR_EV {"driver_id":10,"event":"boost_pad","pad_id":"forge_exit_boost","t":55.25,"w":1795357682.702}
+DEBUG:SCRIPT: RR_EV {"driver_id":11,"event":"boost_pad","pad_id":"forge_exit_boost","t":55.733,"w":1795357683.191}
+DEBUG:SCRIPT: RR_EV {"driver_id":3,"event":"boost_pad","pad_id":"forge_exit_boost","t":55.95,"w":1795357683.408}
+DEBUG:SCRIPT: RR_EV {"driver_id":4,"event":"boost_pad","pad_id":"forge_exit_boost","t":56.15,"w":1795357683.607}
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"special_route_enter","route_id":"backstage_cut","t":56.2,"w":1795357683.655}
+DEBUG:SCRIPT: RR_EV {"driver_id":9,"event":"boost_pad","pad_id":"forge_exit_boost","t":56.467,"w":1795357683.924}
+DEBUG:SCRIPT: RR_EV {"driver_id":12,"event":"boost_pad","pad_id":"forge_exit_boost","t":56.717,"w":1795357684.177}
+DEBUG:SCRIPT: RR_EV {"driver_id":6,"event":"boost_pad","pad_id":"forge_exit_boost","t":57.083,"w":1795357684.536}
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"event":"drift_end","speed":20.907,"t":57.717,"w":1795357685.181}
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=false groove=true at=60.00
+DEBUG:SCRIPT: RR_EV {"driver_id":1,"duration":4.5,"event":"remix_activated","t":57.733,"w":1795357685.188,"world_id":"metal"}
+DEBUG:SCRIPT: MUSIC_RESPONSE mode=race amplify=true groove=false at=60.02
+ERROR:DLIB: ~/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+DEBUG:SCRIPT: RR_EV {"driver_id":2,"event":"special_route_enter","route_id":"backstage_cut","t":58.3,"w":1795357685.75}
+DEBUG:SCRIPT: RR_EV {"driver_id":7,"event":"special_route_complete","reward":"backstage","route_id":"backstage_cut","t":59.65,"w":1795357687.104}
+DEBUG:SCRIPT: RR_EV {"clips":4,"event":"rewind_highlight","kind":"shortcut","t":59.65,"w":1795357687.11}
+DEBUG:SCRIPT: RR_EV {"driver_id":3,"event":"special_route_enter","route_id":"backstage_cut","t":59.767,"w":1795357687.224}
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+DEBUG:SCRIPT: AUDIO_DEBUG speed=1.04 low=0.00 high=0.50 pitch=1.70 surface=road zone=forge voices=12 loops=12 tyre_loops=2 peak=16 update_ms=5.461 mean_ms=0.379 p95_ms=1.00
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:10: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:10: Scenario deadline exceeded without a complete observed result
+
+... (115990 weitere Zeilen derselben Fehlermeldung ‚Scenario deadline exceeded‘ und ihres Stack-Traces gekürzt; vollständig: 116270 Zeilen) ...
+
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:7: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:7: native pit audio deadline exceeded
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:7: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
+ERROR:SCRIPT: game/app/pit_audio_probe.lua:7: native pit audio deadline exceeded
+stack traceback:
+  [C]:-1: in function assert
+  game/app/pit_audio_probe.lua:7: in function update
+  game/app/music_probe.lua:31: in function update
+  game/app/controller.script:122: in function <game/app/controller.script:95>
+
