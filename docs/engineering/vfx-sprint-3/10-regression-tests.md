@@ -84,6 +84,8 @@ Status nur für **tatsächlich ausgeführte** Läufe. `PASS` = die Regeln des La
 | `game/core/kart/body.script` | AP-09: zusätzliche Nutzlastfelder `px,py,pz,nx,nz` an den zwei Wand-Ereignissen; die Reaktion darunter liest sie nicht (Zeilen im Test festgenagelt); der Bullet-Kollisionstest lief danach auf allen fünf Strecken (AP-09). `game/core/kart` und `game/main/runtime.lua` sind seitdem unverändert |
 | `game/core/audio/presentation.lua` | trotz des Ordnernamens die **Shader-Palette** (emissive Energie und Puls); gelesen nur von `life.lua` und `render/lighting.lua`, kein Audio- oder Musikmodul ruft `values` auf (`grep`: sechs Leser, keiner im Audio) |
 
+**Nachtrag aus AP-24 (2026-11-22):** die Schutzliste der Statikprüfung nannte im Verzeichnis `game/core/track/` nur `query.lua` und `geometry*`, die Konfliktmatrix von AP-01 (Zeile 13) nennt das **ganze** Verzeichnis. Dadurch war die **neue** Datei `game/core/track/material.lua` (Folgeauftrag AP-08, rein lesend, nur Effekte, Reifen, Darstellung und Tests laden sie) nicht aufgefallen. Die Liste schützt jetzt das ganze Verzeichnis (Test `FreezeStatic`, zwei Mutationen gefangen), `material.lua` ist die **dritte benannte Ausnahme**; am Stand `b9e0073`: 609 Dateien, **0** ungeklärte in geschützten Bereichen, `game.project` unverändert (`integration/freeze-static.json`). Der Hash des Rennzustands (A.4.2) deckt sie ab: kein Schlüssel weicht ab.
+
 ### A.4.2 Hash des Rennzustands (`regression/freeze-headless*.json`)
 
 Dieselbe Rennlaufzeit, Seed 731, zwölf Karts, drei Arme. **32 von 32 Vergleichen bestehen** (16 Läufe × „Basis gegen HEAD“ und „HEAD gegen HEAD mit Effekten“), **5 566 Rennsekunden**, 48 Hash-Protokolle, **377 900 Hashes** über **49 Schlüssel**.

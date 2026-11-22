@@ -1,0 +1,2919 @@
+{
+ "base_sha": "f4e953fc525daf2410093f08c57115753ccc1128",
+ "head_sha": "b9e007329b2fdb0c095c982122d42084da444e83",
+ "commits": 125,
+ "scratch": "a separate clone in a temporary directory (no branch, no worktree in the repository)",
+ "full": {
+  "applies": true,
+  "equals_base_tree": true,
+  "conflicts": []
+ },
+ "merge": {
+  "merge_applies": true,
+  "revert_applies": true,
+  "equals_base_tree": true
+ },
+ "single": {
+  "applies": 25,
+  "conflicts": 100,
+  "code_applies": 22,
+  "code_conflicts": 67,
+  "docs_applies": 3,
+  "docs_conflicts": 33,
+  "commits": [
+   {
+    "short": "9a365d7",
+    "package": "AP-01",
+    "docs_only": true,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "f251d59",
+    "package": "AP-02",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/01-vfx-audit.md"
+    ]
+   },
+   {
+    "short": "230e8d5",
+    "package": "AP-03",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_baseline.py"
+    ]
+   },
+   {
+    "short": "0f2c73e",
+    "package": "AP-03",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_baseline.py"
+    ]
+   },
+   {
+    "short": "ac8b7e5",
+    "package": "AP-03",
+    "docs_only": true,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "ccc18da",
+    "package": "AP-04",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "8035585",
+    "package": "AP-04",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "b7c4456",
+    "package": "AP-04",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/02-defold-particle-optimizations.md"
+    ]
+   },
+   {
+    "short": "df5fb6d",
+    "package": "AP-05",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/environment/fx.lua"
+    ]
+   },
+   {
+    "short": "dbb8a76",
+    "package": "AP-05",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/main/render_benchmark.lua"
+    ]
+   },
+   {
+    "short": "ea3c5ad",
+    "package": "AP-05",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "c62a707",
+    "package": "AP-05",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "2f8da7d",
+    "package": "AP-05",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "97cf8e9",
+    "package": "AP-06",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/feedback/effects.lua"
+    ]
+   },
+   {
+    "short": "b8f7dbf",
+    "package": "AP-06",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/feedback/gate.lua"
+    ]
+   },
+   {
+    "short": "2fd1c98",
+    "package": "AP-06",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/vfx_events.lua"
+    ]
+   },
+   {
+    "short": "537ddcc",
+    "package": "AP-06",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "cd2cbc5",
+    "package": "AP-06",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "758cbae",
+    "package": "AP-07",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/racers/tyres.lua",
+     "tests/racers_tyres.lua"
+    ]
+   },
+   {
+    "short": "09c8f1f",
+    "package": "AP-07",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/render/tyre_smoke.lua",
+     "game/render/wx_smoke.material",
+     "game/render/wx_smoke.vp"
+    ]
+   },
+   {
+    "short": "7656b21",
+    "package": "AP-07",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_drift_capture.py"
+    ]
+   },
+   {
+    "short": "9093a1c",
+    "package": "AP-07",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/03-driving-effects.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "913cfb2",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/racers/tyres.lua",
+     "tests/racers_tyres.lua"
+    ]
+   },
+   {
+    "short": "c7aa3f0",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/render/tyre_smoke.lua"
+    ]
+   },
+   {
+    "short": "8753f41",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua",
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   {
+    "short": "4159aea",
+    "package": "AP-08",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/03-driving-effects.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/tyre-smoke-and-brakes.md"
+    ]
+   },
+   {
+    "short": "91bd202",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/track/material.lua",
+     "tests/test_validate_suite.py",
+     "tests/track_material.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "fd99b43",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/racers/tyres.lua",
+     "tests/racers_tyres.lua",
+     "tests/racers_view.lua"
+    ]
+   },
+   {
+    "short": "3cb2d45",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/03-driving-effects.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/surface/surface-material-deck.jpg",
+     "docs/engineering/vfx-sprint-3/surface/surface-material-frostfire.jpg",
+     "tools/vfx_surface_bench.lua",
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   {
+    "short": "575dea3",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.lua",
+     "game/core/racers/tyres.lua"
+    ]
+   },
+   {
+    "short": "2ff765c",
+    "package": "AP-08",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   {
+    "short": "74e255d",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/feedback/effects.lua",
+     "game/core/feedback/hits.lua",
+     "game/core/track/material.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "1a9c0f6",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_sparks.py",
+     "tests/vfx_events.lua",
+     "tests/vfx_sparks.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "2450157",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_drift_capture.py",
+     "tools/vfx_sparks_census.lua",
+     "tools/vfx_surface_bench.lua",
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   {
+    "short": "c949d8a",
+    "package": "AP-09",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/03-driving-effects.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/sparks/spark-wall-graze.jpg",
+     "docs/engineering/vfx-sprint-3/sparks/spark-wall-hit.jpg"
+    ]
+   },
+   {
+    "short": "84c5fce",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "73398f6",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/feedback/effects.lua",
+     "game/core/feedback/hits.lua"
+    ]
+   },
+   {
+    "short": "2f1736a",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_sparks.py",
+     "tests/vfx_sparks.lua"
+    ]
+   },
+   {
+    "short": "0f933bb",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "1a66500",
+    "package": "AP-09",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/03-driving-effects.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/sparks/spark-wall-hit.jpg",
+     "docs/engineering/vfx-sprint-3/sparks/spark-wall-ice-chips.jpg",
+     "docs/engineering/vfx-sprint-3/sparks/spark-wall-stone-chips.jpg"
+    ]
+   },
+   {
+    "short": "e7a1e0b",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.lua",
+     "game/core/feedback/hits.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "358958d",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "d5f5aa6",
+    "package": "AP-09",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_rewind_capture.py",
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   {
+    "short": "316b50a",
+    "package": "AP-09",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "fdb30f4",
+    "package": "AP-10",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.lua",
+     "game/core/feedback/effects.lua",
+     "game/core/feedback/hits.lua",
+     "game/core/feedback/jumps.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "3c774a3",
+    "package": "AP-10",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_jumps.py",
+     "tests/vfx_jumps.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "0063318",
+    "package": "AP-10",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "18e92e3",
+    "package": "AP-10",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "75540cd",
+    "package": "AP-11",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/feedback/effects.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "aa3ad3e",
+    "package": "AP-11",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "2bebe85",
+    "package": "AP-11",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "264210e",
+    "package": "AP-11",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "744438c",
+    "package": "AP-12",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/audio/presentation.lua",
+     "game/core/environment/cheer.lua",
+     "game/core/environment/life.lua",
+     "game/core/feedback/effects.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "2f511f8",
+    "package": "AP-12",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_arena.py",
+     "tests/vfx_arena.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "2981f55",
+    "package": "AP-12",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "f6f19e6",
+    "package": "AP-12",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "6793342",
+    "package": "AP-13",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/environment/cheer.lua",
+     "game/core/feedback/strikes.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "07301a4",
+    "package": "AP-13",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_arena.py",
+     "tests/test_vfx_razor.py",
+     "tests/vfx_arena.lua",
+     "tests/vfx_razor.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "eb997a1",
+    "package": "AP-13",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_razor_look.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "b97423f",
+    "package": "AP-13",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "65c423f",
+    "package": "AP-14",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/environment/fx.lua",
+     "game/core/environment/life.lua",
+     "game/main/bootstrap.script",
+     "game/main/devcap.lua",
+     "tools/riff_capacity/demand.py",
+     "tools/riff_capacity/spawn.py"
+    ]
+   },
+   {
+    "short": "4975cfc",
+    "package": "AP-14",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_arena.py",
+     "tests/test_vfx_depth.py",
+     "tests/vfx_arena.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "925b21c",
+    "package": "AP-14",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "546965a",
+    "package": "AP-14",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "d3ce638",
+    "package": "AP-15",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/environment/fx.lua",
+     "game/core/environment/steam.lua",
+     "game/core/feedback/strikes.lua",
+     "game/main/devcap.lua",
+     "tools/riff_capacity/spawn.py"
+    ]
+   },
+   {
+    "short": "e090a32",
+    "package": "AP-15",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_forge.py",
+     "tests/test_vfx_razor.py",
+     "tests/vfx_arena.lua",
+     "tests/vfx_forge.lua",
+     "tests/vfx_razor.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "852ccda",
+    "package": "AP-15",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "87414e8",
+    "package": "AP-15",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "414e98a",
+    "package": "AP-16",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua"
+    ]
+   },
+   {
+    "short": "0a82422",
+    "package": "AP-16",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_forge.py",
+     "tests/test_vfx_frost.py",
+     "tests/vfx_arena.lua",
+     "tests/vfx_frost.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "11bc098",
+    "package": "AP-16",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "b06d232",
+    "package": "AP-16",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "75316ac",
+    "package": "AP-15-FU",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "9ec5c0b",
+    "package": "AP-15-FU",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "5370c1f",
+    "package": "AP-16-FU",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.lua"
+    ]
+   },
+   {
+    "short": "3a20f63",
+    "package": "AP-16-FU",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_frost.py"
+    ]
+   },
+   {
+    "short": "8ac1d06",
+    "package": "AP-16-FU",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "7b7abfc",
+    "package": "AP-16-FU",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "51ba098",
+    "package": "AP-16-FU",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/vfx_fall_dust.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "abde257",
+    "package": "AP-16-FU",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py"
+    ]
+   },
+   {
+    "short": "4e6f89f",
+    "package": "AP-16-FU",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "6f3faf4",
+    "package": "AP-17",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.json",
+     "game/content/foundation/vfx.lua",
+     "game/core/environment/cheer.lua",
+     "game/core/environment/crowd.lua",
+     "game/core/environment/life.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "ca7acbb",
+    "package": "AP-17",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_arena.py",
+     "tests/test_vfx_depth.py",
+     "tests/test_vfx_forge.py",
+     "tests/test_vfx_frost.py",
+     "tests/test_vfx_razor.py",
+     "tests/vfx_crowd.lua",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "2a8527e",
+    "package": "AP-17",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   {
+    "short": "68a0004",
+    "package": "AP-17",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/04-metal-world-effects.md",
+     "docs/engineering/vfx-sprint-3/05-crowd-and-event-reactions.md",
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "ad2e0c3",
+    "package": "AP-18",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/environment/native_animation.lua"
+    ]
+   },
+   {
+    "short": "aff9723",
+    "package": "AP-18",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/content/foundation/vfx.lua",
+     "game/core/environment/cheer.lua",
+     "game/core/environment/crowd.lua",
+     "game/core/environment/life.lua",
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "9a041b8",
+    "package": "AP-18",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_stage.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "c471c2d",
+    "package": "AP-18",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "cea8641",
+    "package": "AP-18",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "d6607c4",
+    "package": "AP-19",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/core/environment/fx.lua",
+     "game/core/environment/life.lua"
+    ]
+   },
+   {
+    "short": "e61d457",
+    "package": "AP-19",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "game/main/devcap.lua"
+    ]
+   },
+   {
+    "short": "b182392",
+    "package": "AP-19",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "364b7b1",
+    "package": "AP-19",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "9c4c252",
+    "package": "AP-19",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "426d91e",
+    "package": "AP-20",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "9d0c8c9",
+    "package": "AP-20",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "b11e5ba",
+    "package": "AP-20",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "fa1993f",
+    "package": "AP-20",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "dda3dcc",
+    "package": "AP-20",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/07-accessibility.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "9d9eb50",
+    "package": "AP-21",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "fb25982",
+    "package": "AP-21",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "0f7c292",
+    "package": "AP-21",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "7fd56fc",
+    "package": "AP-22",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "7fa91b4",
+    "package": "AP-22",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "31579f3",
+    "package": "AP-22",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   {
+    "short": "22bdc7d",
+    "package": "AP-22",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "fcd3315",
+    "package": "AP-23",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "149353a",
+    "package": "AP-23",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_soak.py",
+     "tools/vfx_freeze.py",
+     "tools/vfx_rewind_capture.py",
+     "tools/vfx_soak_report.py",
+     "tools/vfx_soak_run.py"
+    ]
+   },
+   {
+    "short": "08659f8",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/regression/README.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/gl.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/pits.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/rain.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/repeat-baseline.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/repeat.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-at-575dea3.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-at-744438c.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-at-b8f7dbf.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-baseline.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-off.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/snow.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/standard.report.md"
+    ]
+   },
+   {
+    "short": "59c0b40",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-2.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-3.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-baseline-2.report.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/same-baseline-3.report.md"
+    ]
+   },
+   {
+    "short": "e18db5b",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/regression/soak/standard2.report.md"
+    ]
+   },
+   {
+    "short": "43e7af2",
+    "package": "AP-23",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_soak.py"
+    ]
+   },
+   {
+    "short": "ae514f8",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "8844e08",
+    "package": "AP-23",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_soak.py"
+    ]
+   },
+   {
+    "short": "97e68ae",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "e266062",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "57c1d67",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+    ]
+   },
+   {
+    "short": "b5a88b3",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": false,
+    "conflicts": [
+     "docs/engineering/vfx-sprint-3/06-vfx-architecture.md",
+     "docs/engineering/vfx-sprint-3/10-regression-tests.md",
+     "docs/engineering/vfx-sprint-3/regression/README.md"
+    ]
+   },
+   {
+    "short": "c0fb25f",
+    "package": "AP-23",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "3725629",
+    "package": "AP-23",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "314fa50",
+    "package": "AP-23",
+    "docs_only": true,
+    "applies": true,
+    "conflicts": []
+   },
+   {
+    "short": "899e0f6",
+    "package": "AP-24",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_integration.py",
+     "tools/vfx_integration_report.py"
+    ]
+   },
+   {
+    "short": "193d86d",
+    "package": "AP-24",
+    "docs_only": false,
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_integration_report.py"
+    ]
+   },
+   {
+    "short": "b9e0073",
+    "package": "AP-24",
+    "docs_only": false,
+    "applies": true,
+    "conflicts": []
+   }
+  ]
+ },
+ "package": {
+  "AP-03": {
+   "runtime": {
+    "applies": true,
+    "patches": 0,
+    "failed": null
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_baseline.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 2,
+   "takes_along": [
+    "AP-22"
+   ],
+   "takes_along_commits": 1,
+   "conflicts": [],
+   "commits": [
+    "7fa91b4",
+    "0f2c73e",
+    "230e8d5"
+   ]
+  },
+  "AP-04": {
+   "runtime": {
+    "applies": true,
+    "patches": 1,
+    "failed": null
+   },
+   "alone": {
+    "applies": true,
+    "conflicts": []
+   },
+   "applies": true,
+   "own_commits": 2,
+   "takes_along": [],
+   "takes_along_commits": 0,
+   "conflicts": [],
+   "commits": [
+    "8035585",
+    "ccc18da"
+   ]
+  },
+  "AP-05": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "dbb8a76",
+     "files": [
+      "game/main/render_benchmark.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "game/main/render_benchmark.lua"
+    ]
+   },
+   "applies": false,
+   "own_commits": 4,
+   "takes_along": [
+    "AP-06",
+    "AP-07",
+    "AP-08",
+    "AP-09",
+    "AP-10",
+    "AP-11",
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-22",
+    "AP-23",
+    "AP-24"
+   ],
+   "takes_along_commits": 47,
+   "conflicts": [
+    "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+   ],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6",
+    "3725629",
+    "c0fb25f",
+    "8844e08",
+    "43e7af2",
+    "149353a",
+    "fcd3315",
+    "7fd56fc",
+    "9d0c8c9",
+    "426d91e",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "aff9723",
+    "2a8527e",
+    "6f3faf4",
+    "abde257",
+    "7b7abfc",
+    "5370c1f",
+    "11bc098",
+    "414e98a",
+    "852ccda",
+    "d3ce638",
+    "925b21c",
+    "65c423f",
+    "eb997a1",
+    "6793342",
+    "2981f55",
+    "744438c",
+    "2bebe85",
+    "75540cd",
+    "0063318",
+    "fdb30f4",
+    "d5f5aa6",
+    "e7a1e0b",
+    "0f933bb",
+    "73398f6",
+    "2450157",
+    "74e255d",
+    "2ff765c",
+    "575dea3",
+    "3cb2d45",
+    "8753f41",
+    "7656b21",
+    "b8f7dbf",
+    "c62a707",
+    "ea3c5ad",
+    "dbb8a76",
+    "df5fb6d"
+   ]
+  },
+  "AP-06": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "b8f7dbf",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/feedback/gate.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/vfx_events.lua"
+    ]
+   },
+   "applies": false,
+   "own_commits": 4,
+   "takes_along": [
+    "AP-07",
+    "AP-08",
+    "AP-09",
+    "AP-10",
+    "AP-11",
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23",
+    "AP-24"
+   ],
+   "takes_along_commits": 64,
+   "conflicts": [
+    "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+   ],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6",
+    "3725629",
+    "c0fb25f",
+    "8844e08",
+    "43e7af2",
+    "149353a",
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f",
+    "eb997a1",
+    "07301a4",
+    "6793342",
+    "2981f55",
+    "2f511f8",
+    "744438c",
+    "2bebe85",
+    "aa3ad3e",
+    "75540cd",
+    "0063318",
+    "3c774a3",
+    "fdb30f4",
+    "d5f5aa6",
+    "358958d",
+    "e7a1e0b",
+    "0f933bb",
+    "2f1736a",
+    "73398f6",
+    "2450157",
+    "1a9c0f6",
+    "74e255d",
+    "2ff765c",
+    "575dea3",
+    "3cb2d45",
+    "91bd202",
+    "8753f41",
+    "7656b21",
+    "537ddcc",
+    "2fd1c98",
+    "b8f7dbf",
+    "97cf8e9"
+   ]
+  },
+  "AP-07": {
+   "runtime": {
+    "applies": false,
+    "patches": 2,
+    "failed": {
+     "commit": "09c8f1f",
+     "files": [
+      "game/render/tyre_smoke.lua",
+      "game/render/wx_smoke.material",
+      "game/render/wx_smoke.vp"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_drift_capture.py"
+    ]
+   },
+   "applies": false,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-08",
+    "AP-09",
+    "AP-10",
+    "AP-11",
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-23",
+    "AP-24"
+   ],
+   "takes_along_commits": 24,
+   "conflicts": [
+    "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+   ],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6",
+    "3725629",
+    "c0fb25f",
+    "8844e08",
+    "43e7af2",
+    "149353a",
+    "c471c2d",
+    "2a8527e",
+    "abde257",
+    "11bc098",
+    "852ccda",
+    "925b21c",
+    "eb997a1",
+    "2981f55",
+    "2bebe85",
+    "0063318",
+    "d5f5aa6",
+    "0f933bb",
+    "2450157",
+    "2ff765c",
+    "3cb2d45",
+    "8753f41",
+    "7656b21",
+    "09c8f1f",
+    "758cbae"
+   ]
+  },
+  "AP-08": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "575dea3",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/racers/tyres.lua",
+      "game/core/track/material.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   "applies": false,
+   "own_commits": 8,
+   "takes_along": [
+    "AP-09",
+    "AP-10",
+    "AP-11",
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-23",
+    "AP-24"
+   ],
+   "takes_along_commits": 40,
+   "conflicts": [
+    "docs/engineering/vfx-sprint-3/10-regression-tests.md"
+   ],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6",
+    "3725629",
+    "c0fb25f",
+    "8844e08",
+    "43e7af2",
+    "149353a",
+    "fcd3315",
+    "9d0c8c9",
+    "426d91e",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "aff9723",
+    "2a8527e",
+    "6f3faf4",
+    "abde257",
+    "7b7abfc",
+    "5370c1f",
+    "11bc098",
+    "414e98a",
+    "852ccda",
+    "d3ce638",
+    "925b21c",
+    "65c423f",
+    "eb997a1",
+    "6793342",
+    "2981f55",
+    "744438c",
+    "2bebe85",
+    "75540cd",
+    "0063318",
+    "fdb30f4",
+    "d5f5aa6",
+    "e7a1e0b",
+    "0f933bb",
+    "73398f6",
+    "2450157",
+    "74e255d",
+    "2ff765c",
+    "575dea3",
+    "3cb2d45",
+    "fd99b43",
+    "91bd202",
+    "8753f41",
+    "c7aa3f0",
+    "913cfb2"
+   ]
+  },
+  "AP-09": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "e7a1e0b",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/feedback/effects.lua",
+      "game/core/feedback/hits.lua",
+      "game/main/bootstrap.script",
+      "game/main/devcap.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_rewind_capture.py",
+     "tools/vfx_surface_capture.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 10,
+   "takes_along": [
+    "AP-10",
+    "AP-11",
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23",
+    "AP-24"
+   ],
+   "takes_along_commits": 49,
+   "conflicts": [],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6",
+    "3725629",
+    "c0fb25f",
+    "8844e08",
+    "43e7af2",
+    "149353a",
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f",
+    "eb997a1",
+    "07301a4",
+    "6793342",
+    "2981f55",
+    "2f511f8",
+    "744438c",
+    "2bebe85",
+    "aa3ad3e",
+    "75540cd",
+    "0063318",
+    "3c774a3",
+    "fdb30f4",
+    "d5f5aa6",
+    "358958d",
+    "e7a1e0b",
+    "0f933bb",
+    "2f1736a",
+    "73398f6",
+    "84c5fce",
+    "2450157",
+    "1a9c0f6",
+    "74e255d"
+   ]
+  },
+  "AP-10": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "fdb30f4",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/feedback/effects.lua",
+      "game/core/feedback/hits.lua",
+      "game/core/feedback/jumps.lua",
+      "game/core/racers/tyres.lua",
+      "game/main/devcap.lua",
+      "game/render/tyre_smoke.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-11",
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 38,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f",
+    "eb997a1",
+    "07301a4",
+    "6793342",
+    "2981f55",
+    "2f511f8",
+    "744438c",
+    "2bebe85",
+    "aa3ad3e",
+    "75540cd",
+    "0063318",
+    "3c774a3",
+    "fdb30f4"
+   ]
+  },
+  "AP-11": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "75540cd",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/feedback/effects.lua",
+      "game/core/feedback/gate.lua",
+      "game/core/feedback/hits.lua",
+      "game/core/feedback/jumps.lua",
+      "game/main/devcap.lua",
+      "game/render/tyre_smoke.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-12",
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 35,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f",
+    "eb997a1",
+    "07301a4",
+    "6793342",
+    "2981f55",
+    "2f511f8",
+    "744438c",
+    "2bebe85",
+    "aa3ad3e",
+    "75540cd"
+   ]
+  },
+  "AP-12": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "744438c",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/audio/presentation.lua",
+      "game/core/environment/cheer.lua",
+      "game/core/environment/life.lua",
+      "game/core/feedback/effects.lua",
+      "game/main/devcap.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-13",
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 32,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f",
+    "eb997a1",
+    "07301a4",
+    "6793342",
+    "2981f55",
+    "2f511f8",
+    "744438c"
+   ]
+  },
+  "AP-13": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "6793342",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/environment/cheer.lua",
+      "game/core/feedback/effects.lua",
+      "game/core/feedback/strikes.lua",
+      "game/main/devcap.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_razor_look.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-14",
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 29,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f",
+    "eb997a1",
+    "07301a4",
+    "6793342"
+   ]
+  },
+  "AP-14": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "65c423f",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/environment/depth.lua",
+      "game/core/environment/fx.lua",
+      "game/core/environment/life.lua",
+      "game/main/bootstrap.script",
+      "game/main/devcap.lua",
+      "game/render/lighting.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-15",
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 26,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638",
+    "925b21c",
+    "4975cfc",
+    "65c423f"
+   ]
+  },
+  "AP-15": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "d3ce638",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/environment/fx.lua",
+      "game/core/environment/steam.lua",
+      "game/core/feedback/strikes.lua",
+      "game/main/bootstrap.script",
+      "game/main/devcap.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-16",
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 22,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a",
+    "852ccda",
+    "e090a32",
+    "d3ce638"
+   ]
+  },
+  "AP-15-FU": {
+   "runtime": {
+    "applies": true,
+    "patches": 1,
+    "failed": null
+   },
+   "alone": {
+    "applies": true,
+    "conflicts": []
+   },
+   "applies": true,
+   "own_commits": 1,
+   "takes_along": [],
+   "takes_along_commits": 0,
+   "conflicts": [],
+   "commits": [
+    "75316ac"
+   ]
+  },
+  "AP-16": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "414e98a",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/environment/steam.lua",
+      "game/core/feedback/strikes.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-16-FU",
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 20,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f",
+    "11bc098",
+    "0a82422",
+    "414e98a"
+   ]
+  },
+  "AP-16-FU": {
+   "runtime": {
+    "applies": false,
+    "patches": 2,
+    "failed": {
+     "commit": "5370c1f",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/environment/fx.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 5,
+   "takes_along": [
+    "AP-17",
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 15,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4",
+    "abde257",
+    "51ba098",
+    "7b7abfc",
+    "3a20f63",
+    "5370c1f"
+   ]
+  },
+  "AP-17": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "6f3faf4",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/audio/presentation.lua",
+      "game/core/environment/cheer.lua",
+      "game/core/environment/crowd.lua",
+      "game/core/environment/life.lua",
+      "game/main/devcap.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tools/vfx_razor_ab.py",
+     "tools/vfx_surface_bench.lua"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-18",
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 12,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "2a8527e",
+    "ca7acbb",
+    "6f3faf4"
+   ]
+  },
+  "AP-18": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "aff9723",
+     "files": [
+      "game/content/foundation/vfx.json",
+      "game/content/foundation/vfx.lua",
+      "game/core/environment/cheer.lua",
+      "game/core/environment/crowd.lua",
+      "game/core/environment/life.lua",
+      "game/core/environment/passes.lua",
+      "game/main/devcap.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tests/test_vfx_stage.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 4,
+   "takes_along": [
+    "AP-19",
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 9,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "b182392",
+    "e61d457",
+    "d6607c4",
+    "c471c2d",
+    "9a041b8",
+    "aff9723",
+    "ad2e0c3"
+   ]
+  },
+  "AP-19": {
+   "runtime": {
+    "applies": false,
+    "patches": 1,
+    "failed": {
+     "commit": "e61d457",
+     "files": [
+      "game/main/devcap.lua",
+      "game/main/render_benchmark.lua"
+     ]
+    }
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 4,
+   "takes_along": [
+    "AP-20",
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 6,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e",
+    "364b7b1",
+    "b182392",
+    "e61d457",
+    "d6607c4"
+   ]
+  },
+  "AP-20": {
+   "runtime": {
+    "applies": true,
+    "patches": 2,
+    "failed": null
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 4,
+   "takes_along": [
+    "AP-21",
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 3,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "fa1993f",
+    "b11e5ba",
+    "9d0c8c9",
+    "426d91e"
+   ]
+  },
+  "AP-21": {
+   "runtime": {
+    "applies": true,
+    "patches": 0,
+    "failed": null
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 2,
+   "takes_along": [
+    "AP-22",
+    "AP-23"
+   ],
+   "takes_along_commits": 2,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "fb25982",
+    "9d9eb50"
+   ]
+  },
+  "AP-22": {
+   "runtime": {
+    "applies": true,
+    "patches": 1,
+    "failed": null
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/test_validate_suite.py",
+     "tools/validation/lua_modules.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [
+    "AP-23"
+   ],
+   "takes_along_commits": 1,
+   "conflicts": [],
+   "commits": [
+    "fcd3315",
+    "31579f3",
+    "7fa91b4",
+    "7fd56fc"
+   ]
+  },
+  "AP-23": {
+   "runtime": {
+    "applies": true,
+    "patches": 2,
+    "failed": null
+   },
+   "alone": {
+    "applies": false,
+    "conflicts": [
+     "tests/test_vfx_soak.py"
+    ]
+   },
+   "applies": true,
+   "own_commits": 6,
+   "takes_along": [
+    "AP-24"
+   ],
+   "takes_along_commits": 3,
+   "conflicts": [],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6",
+    "3725629",
+    "c0fb25f",
+    "8844e08",
+    "43e7af2",
+    "149353a",
+    "fcd3315"
+   ]
+  },
+  "AP-24": {
+   "runtime": {
+    "applies": true,
+    "patches": 0,
+    "failed": null
+   },
+   "alone": {
+    "applies": true,
+    "conflicts": []
+   },
+   "applies": true,
+   "own_commits": 3,
+   "takes_along": [],
+   "takes_along_commits": 0,
+   "conflicts": [],
+   "commits": [
+    "b9e0073",
+    "193d86d",
+    "899e0f6"
+   ]
+  }
+ },
+ "suffix": {
+  "AP-01": {
+   "first": "9a365d7",
+   "commits_reverted": 125,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "f4e953f",
+   "conflicts": []
+  },
+  "AP-02": {
+   "first": "f251d59",
+   "commits_reverted": 124,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "9a365d7",
+   "conflicts": []
+  },
+  "AP-03": {
+   "first": "230e8d5",
+   "commits_reverted": 123,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "f251d59",
+   "conflicts": []
+  },
+  "AP-04": {
+   "first": "ccc18da",
+   "commits_reverted": 120,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "ac8b7e5",
+   "conflicts": []
+  },
+  "AP-05": {
+   "first": "df5fb6d",
+   "commits_reverted": 117,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "b7c4456",
+   "conflicts": []
+  },
+  "AP-06": {
+   "first": "97cf8e9",
+   "commits_reverted": 112,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "2f8da7d",
+   "conflicts": []
+  },
+  "AP-07": {
+   "first": "758cbae",
+   "commits_reverted": 107,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "cd2cbc5",
+   "conflicts": []
+  },
+  "AP-08": {
+   "first": "913cfb2",
+   "commits_reverted": 103,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "9093a1c",
+   "conflicts": []
+  },
+  "AP-09": {
+   "first": "74e255d",
+   "commits_reverted": 94,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "2ff765c",
+   "conflicts": []
+  },
+  "AP-10": {
+   "first": "fdb30f4",
+   "commits_reverted": 81,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "316b50a",
+   "conflicts": []
+  },
+  "AP-11": {
+   "first": "75540cd",
+   "commits_reverted": 77,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "18e92e3",
+   "conflicts": []
+  },
+  "AP-12": {
+   "first": "744438c",
+   "commits_reverted": 73,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "264210e",
+   "conflicts": []
+  },
+  "AP-13": {
+   "first": "6793342",
+   "commits_reverted": 69,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "f6f19e6",
+   "conflicts": []
+  },
+  "AP-14": {
+   "first": "65c423f",
+   "commits_reverted": 65,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "b97423f",
+   "conflicts": []
+  },
+  "AP-15": {
+   "first": "d3ce638",
+   "commits_reverted": 61,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "546965a",
+   "conflicts": []
+  },
+  "AP-16": {
+   "first": "414e98a",
+   "commits_reverted": 57,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "87414e8",
+   "conflicts": []
+  },
+  "AP-15-FU": {
+   "first": "75316ac",
+   "commits_reverted": 53,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "b06d232",
+   "conflicts": []
+  },
+  "AP-16-FU": {
+   "first": "5370c1f",
+   "commits_reverted": 51,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "9ec5c0b",
+   "conflicts": []
+  },
+  "AP-17": {
+   "first": "6f3faf4",
+   "commits_reverted": 44,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "4e6f89f",
+   "conflicts": []
+  },
+  "AP-18": {
+   "first": "ad2e0c3",
+   "commits_reverted": 40,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "68a0004",
+   "conflicts": []
+  },
+  "AP-19": {
+   "first": "d6607c4",
+   "commits_reverted": 35,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "cea8641",
+   "conflicts": []
+  },
+  "AP-20": {
+   "first": "426d91e",
+   "commits_reverted": 30,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "9c4c252",
+   "conflicts": []
+  },
+  "AP-21": {
+   "first": "9d9eb50",
+   "commits_reverted": 25,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "dda3dcc",
+   "conflicts": []
+  },
+  "AP-22": {
+   "first": "7fd56fc",
+   "commits_reverted": 22,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "0f7c292",
+   "conflicts": []
+  },
+  "AP-23": {
+   "first": "fcd3315",
+   "commits_reverted": 18,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "22bdc7d",
+   "conflicts": []
+  },
+  "AP-24": {
+   "first": "899e0f6",
+   "commits_reverted": 3,
+   "applies": true,
+   "equals_state_before": true,
+   "state_before": "314fa50",
+   "conflicts": []
+  }
+ }
+}
