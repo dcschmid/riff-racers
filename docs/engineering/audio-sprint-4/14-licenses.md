@@ -1,0 +1,81 @@
+# Sprint 4 (Audio) — S4-04: Lizenzmatrix (initialer Check)
+
+Stand: 2026-11-22. Paket S4-04. **Das ist eine sorgfältige Lesart der Lizenztexte, kein Rechtsrat.** Maschinenlesbar: [`license-matrix.csv`](license-matrix.csv) (21 Zeilen, Spalten `id, kind, component, license, evidence, commercial_use, obligations, status, reason, affects, next_action`).
+
+**Bedeutung der Stufen:**
+
+| Stufe | Bedeutung | Folge für neue Assets |
+|---|---|---|
+| **CLEAR** | Lizenztext gelesen oder Kennzeichnung belegt; kommerzielle Nutzung erlaubt; keine offene Voraussetzung | darf erzeugt/übernommen werden (zusätzlich gilt das Qualitätsgate S4-09) |
+| **REVIEW** | erlaubt unter einer Voraussetzung, die **nicht belegt** ist, oder Herkunft nicht abschließend geklärt | Kandidaten dürfen **außerhalb des Repositorys** entstehen; **keine Übernahme ins Spiel**, bis der Punkt geschlossen und hier nachgetragen ist |
+| **BLOCKED** | keine Berechtigung nachweisbar | **keine neuen Assets**; kein Ersatz ohne ausdrückliche Freigabe |
+
+Belegarten: **lokal** = Datei im Repository oder im GAF-Checkout gelesen; **Web (2026-11-22)** = Seite an diesem Tag abgerufen; **Dokument** = nur ein Projektdokument.
+
+## 1. Ergebnis
+
+**21 Quellen: 15 CLEAR · 5 REVIEW · 1 BLOCKED.**
+
+| Stufe | IDs |
+|---|---|
+| **BLOCKED** | **L04** audiogen.cpp / `dasheng-audiogen` (Legacy-SFX-Runtime) |
+| **REVIEW** | **L13** Stable-Audio-3-Gewichte (Registrierung) · **L21** Ausgaben dieser Kette (5 Ambience-Dateien bereits im Spiel) · **L30** OpenGameArt-Motorschleife `loop_0.wav` (Herkunftskette) · **L22** ältere Projektmusik (nicht im Spiel) · **L05** Dasheng-Gewichte (nicht nutzbar) |
+| **CLEAR** | L01 acestep.cpp · L02 sa3.cpp · L03 ggml · L06 CUDA · L07 FFmpeg · L10–L12 ACE-Step-Gewichte, GGUFs, Qwen3-Embedding · L14 T5Gemma · L20 ACE-Step-Ausgaben · L31–L33 CC0-Samples · L34–L35 eigene Klänge |
+
+## 2. Die wichtigen Fälle im Einzelnen
+
+### L13 — Stable Audio 3 Small-SFX: **REVIEW**
+
+Gewichte `stabilityai/stable-audio-3-small-sfx` (hier als GGUF von `thepatch`), Lizenz **Stability AI Community License Agreement, Last Updated July 5, 2024**. Belegt: die Modellseite (Web 2026-11-22) kennzeichnet `stable-audio-community` und verlinkt denselben Lizenztext (`stable-audio-open-1.0/LICENSE.md`); `stability.ai/community-license-agreement` trägt dieselbe Fassung; die lokale Kopie (`docs/audio-production/licenses/stable-audio-community.txt`) stimmt inhaltlich überein.
+
+Was der Text verlangt (Zitate sinngemäß, Abschnitt in Klammern):
+
+* **Registrierung für jede kommerzielle Nutzung** (III): „If You are using or distributing the Stability AI Materials for a Commercial Purpose, You must register with Stability AI at stability.ai/community-license.“ „Commercial Purpose“ umfasst ausdrücklich „creating, modifying, or distributing Your product or service“. Die **Registrierung gilt auch unterhalb** der Umsatzgrenze. Das GAF-Dokument (README Z. 112–115, `docs/LICENSES.md` Z. 15 und 29) verlegt sie fälschlich auf „above that“ (G-05). **Belegt ist keine Registrierung** (`GENERATED_OUTPUTS.md`: „commercial workshop registration is not verified here“).
+* **Umsatzgrenze** (III): erzeugen Sie und Ihre Verbundenen zusammen **mehr als 1 000 000 USD Jahresumsatz** (aus welcher Quelle auch immer), **enden alle Rechte**; dann ist eine Enterprise-Lizenz nötig (nach Ermessen von Stability).
+* **Weitergabe und Namensnennung** (IV.a): wer „the Stability AI Materials or a Derivative Work“ **oder „a product or service that uses any portion of them“** weitergibt, muss die Lizenz mitgeben, den Hinweis „This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd.“ in einer Notice-Datei führen und **„Powered by Stability AI“** sichtbar anzeigen. **Ob ein Spiel, das nur erzeugte Klänge ausliefert, darunter fällt, ist nicht eindeutig**: Derivative Works schließen „the output of any Model“ ausdrücklich aus (V), das Spiel liefert die Gewichte nicht aus; „uses any portion of them“ lässt Spielraum. Kostengünstige Vorsorge: Hinweis im Abspann (Entscheidung des Inhabers, Übergabe an Sprint 2).
+* **Nutzungsregeln** (IV.b): die Acceptable Use Policy gilt auch für Ausgaben; Ausgaben dürfen **nicht zum Erstellen oder Verbessern eines Foundation-Modells** verwendet werden.
+* **Eigentum an Ausgaben** (IV.c.iii): „You own any outputs … to the extent permitted by applicable law.“ Diese Klausel steht **nicht** in der Liste der Klauseln, die eine Kündigung überdauern (IV.f nennt nur (d), (e), (g)). Ob die Rechte an bereits erzeugten Ausgaben nach einem Erlöschen der Lizenz bestehen bleiben, ist offen (Rechtsfrage).
+
+**Betroffen:** SFX-Erzeugung (S4-07) und die **fünf bereits im Spiel liegenden** Ambience-Dateien `assets/audio/processed/gaf/ambient_{arena,scrapyard,cathedral,forge,frostfire}.ogg` (L21). Der Text von **T5Gemma** (L14, Gemma Terms) ist unabhängig davon in Ordnung (Ausgaben sind keine Model Derivatives, „Google claims no rights in Outputs“); die Nutzungsbeschränkungen (Prohibited Use Policy) gelten für das Betreiben.
+
+**Vorgehen (Vorschlag):** (1) Der Inhaber registriert sich **kostenlos** unter `stability.ai/community-license` und legt die Bestätigung (ohne Zugangsdaten) ab → L13 auf CLEAR; (2) Entscheidung über „Powered by Stability AI“ im Abspann; (3) beim Überschreiten von 1 Mio. USD Jahresumsatz Enterprise-Lizenz oder Ersatz der SA3-Klänge. **Solange (1) fehlt:** keine weitere SA3-Ausgabe ins Spiel; Kandidaten dürfen zur Prüfung entstehen (Abschnitt II der Lizenz erlaubt „evaluation and testing“ als Non-Commercial Purpose), bleiben aber in `game-audio-forge/output/` und werden nicht committet.
+
+### L04 — audiogen.cpp / Dasheng: **BLOCKED**
+
+Der Checkout `tools/audiogen.cpp` (Commit `5409d7f`) enthält **keine Lizenzdatei** (S4-04-Lauf: `license_files = NONE`; die README enthält nur einen Abschnitt „License“ mit der Behauptung Apache-2.0). Ohne Lizenzdatei gilt „alle Rechte vorbehalten“; eine README-Angabe ist keine wirksame Erteilung (GAF `docs/LICENSES.md`, geprüft 2026-11-05: `LICENSE` auf `main` und `master` 404, GitHub-API `license: null`). **Aus dieser Kette liegt nichts im Spiel** (Produktion 2026-11-08: „No legacy Dasheng“; `gaf sfx` benutzt standardmäßig `sa3`). **Keine neuen Assets**, `--backend dasheng` bleibt gesperrt, bis der Urheber eine Lizenz erteilt.
+
+### L30 — OpenGameArt „racing car engine sound loops“: **REVIEW (geringes Risiko)**
+
+Die Seite weist **CC0** aus (Web 2026-11-22). Im Seitentext steht aber, die Schleifen seien aus einem **Public-Domain-Stück von pdsounds.org** geschnitten; ein Kommentar von 2011 hat die Lizenzverträglichkeit infrage gestellt, der Urheber wollte prüfen oder neu erzeugen — das Ergebnis ist auf der Seite nicht festgehalten. Das ist die **Herkunftsfrage einer CC0-Schleife**, kein Verbot. Betroffen: die Motorklänge `engine_low`, `engine_high`, `engine_opponent` (Kern des Fahrklangs). Entscheidung des Inhabers: Restrisiko annehmen oder die Motoren in S4-07/12 neu erzeugen (SA3 erst nach L13).
+
+### L20 — ACE-Step-Musik: **CLEAR (Lizenzlage)**
+
+Runtime MIT, Gewichte MIT (Web 2026-11-22: `ACE-Step/Ace-Step1.5`, `Serveurperso/ACE-Step-1.5-GGUF` „License: mit“; Modellkarte: „You can strictly use the generated music for commercial purposes“); Textencoder Qwen3-Embedding: Apache-2.0. **Trennen Sie das vom Qualitätsgate:** alle Takes sind vorläufig und ohne Hörfreigabe (`LISTENING.md`). Die urheberrechtliche Bewertung KI-erzeugter Musik ist nicht Teil dieser Prüfung.
+
+### L22 — ältere Projektmusik: **REVIEW, nicht im Spiel**
+
+Erklärung des Inhabers vom 2026-10-04 („ORIGINAL PROJECT MUSIC“, Erstellung mit AceMusic); die Nutzungsbedingungen des Dienstes liegen im Repository nicht vor, die Master fehlen auf dem Datenträger (S4-02 F-008…F-014), die Dateien nennen den Dienst teils „mureka“, teils „AceMusic“. Kein Cue verweist auf die sieben Altdateien. Nur klären, falls sie wieder benutzt werden sollen.
+
+## 3. Regeln für die nächsten Pakete
+
+| Paket | Folge aus der Matrix |
+|---|---|
+| S4-06 (GAF-Presets, Jobqueue) | Jobs tragen das Lizenzkennzeichen der Quelle (`CLEAR`/`REVIEW`); Jobs der Kette L13 (`sa3`) werden als `REVIEW` markiert; der Weg `dasheng` wird **gesperrt**; vor jedem GPU-Job freien VRAM prüfen (G-01) |
+| S4-07 (SFX) | Kandidaten ja, aber **nur außerhalb des Repositorys**; Übernahme erst nach Abschluss von L13 |
+| S4-08 (Musik) | lizenzrechtlich frei (L20); Hörfreigabe bleibt Pflicht |
+| S4-09 (Gate) | Ein Asset ist nur freigegeben, wenn Quelle **CLEAR**, Produktionsmetadaten vollständig (Quelle, Modellversion/-hash, Prompt, Seed, Rohhash, Verarbeitung) und Hörfreigabe vorhanden sind |
+| S4-40 (Abnahme) | prüft, dass kein REVIEW/BLOCKED-Asset im Spiel liegt oder jedes eine ausdrückliche Entscheidung des Inhabers trägt (heute: L21, L30) |
+
+## 4. Offene Entscheidungen des Inhabers
+
+| ID | Frage | Empfehlung |
+|---|---|---|
+| A-10 | Stability-Registrierung durchführen und Bestätigung ablegen? | ja, kostenlos; schließt L13 und L21 |
+| A-11 | „Powered by Stability AI“ im Abspann (Fläche Sprint 2)? | ja, wenn SA3-Klänge im Spiel bleiben |
+| A-09 | GAF-Dokumentation (README, `docs/LICENSES.md`) korrigieren (Registrierung, Qwen3, Gemma)? | ja; Änderung im GAF-Repository nur auf Ihre Anweisung |
+| A-12 | Motorschleife `loop_0.wav` (L30): Restrisiko annehmen oder neu erzeugen? | annehmen oder in S4-12 ersetzen; keine Eile |
+
+## 5. Was geprüft wurde und was nicht
+
+* **Geprüft (Web 2026-11-22):** Hugging-Face-Seiten von `stable-audio-3-small-sfx`, `Ace-Step1.5`, `ACE-Step-1.5-GGUF`, `t5gemma-b-b-ul2-GGUF`, `Qwen3-Embedding-0.6B`; Lizenztext von `stable-audio-open-1.0` und die Community-License-Seite; OpenGameArt (2 Seiten) und Freesound (3 Seiten); GitHub-Seite `acestep.cpp`. **Lokal:** LICENSE-Dateien von `acestep.cpp`, `sa3.cpp`, drei `ggml`-Kopien, Kenney-`License.txt` (beide ZIP, Hash = Register), Gemma-Bedingungen und Modellkarten in `docs/audio-production/licenses/`.
+* **Nicht geprüft:** Kenney-Website; die Datei `LICENSE_GEMMA.md` der SA3-Modellseite (nur mit Anmeldung lesbar); `sa3.cpp/docs/DISTRIBUTION.md` (nicht abrufbar); Nutzungsbedingungen von AceMusic; Dasheng-Gewichte auf Hugging Face; die Hashes der Hugging-Face-Dateien gegen die lokalen Dateien; Marken-/Titelrechte; rechtliche Wirkung der Lizenzen in Ihrem Land.

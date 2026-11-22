@@ -109,7 +109,7 @@ Jedes Sprint-4-Paket belegt in seinem Bericht, dass nur eigene Pfade verändert 
 
 ```bash
 # Dateien, die Sprint 4 gegen den Start verändert hat, außerhalb der S4-Pfade
-git diff --name-only 118b04c HEAD | grep -v -E '^(game/core/audio/|game/content/audio/|assets/audio/|tools/(audio_pipeline|soundtrack)/|tools/audio$|tools/defold_audio\.py|tests/(audio|audio_tyres|music|rewind_music|weather_audio)\.lua|tests/test_(audio_pipeline|audio_pit|audio_inventory|audio_baseline|defold_audio|music|soundtrack_catalog|tyre_sounds)\.py|docs/(audio|music|AUDIO_SOUNDTRACK_INTEGRATION)\.md|docs/audio-production/|docs/engineering/audio-sprint-4/)'
+git diff --name-only 118b04c HEAD | grep -v -E '^(game/core/audio/|game/content/audio/|assets/audio/|tools/(audio_pipeline|soundtrack)/|tools/audio$|tools/defold_audio\.py|tests/(audio|audio_tyres|music|rewind_music|weather_audio)\.lua|tests/test_(audio_pipeline|audio_pit|audio_inventory|audio_baseline|gaf_preflight|defold_audio|music|soundtrack_catalog|tyre_sounds)\.py|docs/(audio|music|AUDIO_SOUNDTRACK_INTEGRATION)\.md|docs/audio-production/|docs/engineering/audio-sprint-4/)'
 # Zusätzlich muss leer bleiben (Gameplay-Freeze, Inhaber, S3-Shader-Palette):
 git diff --name-only 118b04c HEAD -- game.project game/render native game/core/audio/presentation.lua tools/defold tools/defold-version.json tools/riff_capacity/limits.json
 git diff --name-only 118b04c HEAD -- game/core/ai game/core/kart game/core/pit game/core/weather game/core/championship game/core/rewind game/core/race game/core/scoring game/core/progression game/core/groove game/core/remix game/core/track game/core/camera game/core/input game/core/coop game/core/results game/core/reactions game/main/runtime.lua game/main/rewind.lua
@@ -145,6 +145,10 @@ Das vollständige Schutzverzeichnis entsteht in **S4-02** (Inventar, Schutzliste
 | A-06 | S3-Dateien (`environment/*`, `render/*`): Hooks für Publikumsklang | keine | keiner (S4-27 prüft) | Zustand lesen, Verträge dokumentieren | S4-27 | `OPEN` |
 | A-07 | `game/main/{bootstrap.script,shell.lua}`: neue Audio-Hooks | Bestand aus Sprint 2/3 | keiner | vorhandene Bindung in `game/core/audio/session.lua` nutzen | je Paket | `OPEN` |
 | A-08 | Eigenes GAF-Repo ändern | `88ce28a`, 1 ungetrackter Ordner | keiner (S4-04/06 prüfen) | vorhandene Presets/Queue nutzen | S4-04/06 | `OPEN` |
+| A-09 | GAF-Dokumentation (README, `docs/LICENSES.md`) korrigieren: Registrierung der SA3-Gewichte schon unter 1 Mio. USD, Qwen3-Embedding, Gemma-Bedingungen | Dokument nennt die Registrierung nur „above that“ | belegt (`02-game-audio-forge.md` G-05, `14-licenses.md` L13) | nicht ändern, nur melden | S4-04 | `REQUESTED` |
+| A-10 | Stability-AI-Registrierung (kostenlos, durch den Inhaber) und Ablage der Bestätigung ohne Zugangsdaten | nicht belegt | belegt (`14-licenses.md` L13): schließt L13 und L21 (5 Ambience-Dateien im Spiel) | — | S4-04 | `REQUESTED` |
+| A-11 | „Powered by Stability AI“ im Abspann (Fläche Sprint 2, nur Übergabespezifikation) | nicht vorhanden | Reichweite der Namensnennung bei reinen Ausgaben unklar (`14-licenses.md` L13) | Entscheidung des Inhabers | S4-04/35 | `REQUESTED` |
+| A-12 | Motorschleife `loop_0.wav` (OpenGameArt, L30): Restrisiko annehmen oder in S4-12 neu erzeugen | im Spiel (engine_low/high/opponent) | Herkunftskette nicht abschließend belegt (geringes Risiko) | annehmen | S4-04/12 | `REQUESTED` |
 
 **Benannte Freeze-Ausnahmen** (Sprint 3 hatte drei: E-1 `presentation.lua`, E-2 `kart/body.script`, E-3 `track/material.lua`): **Sprint 4 startet mit null.** Jede Ausnahme wird hier mit Datei, Commit, Begründung und Beleg „nichts liest/antwortet darauf“ nachgetragen.
 

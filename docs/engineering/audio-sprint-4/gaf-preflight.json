@@ -1,0 +1,320 @@
+{
+ "binaries": {
+  "ace-lm": {
+   "built": "2026-11-04 21:07",
+   "bytes": 740368,
+   "path": "tools/acestep.cpp/build/ace-lm",
+   "sha256": "6b5249c47916b9dac3fab177b830eb2c25f2cfe66553992b1c4d1e8e32080b2e",
+   "unresolved_libraries": []
+  },
+  "ace-server": {
+   "built": "2026-11-04 21:07",
+   "bytes": 2404968,
+   "path": "tools/acestep.cpp/build/ace-server",
+   "sha256": "f1d8a7da4677ba32e3611deeb953485cb6dba7ce098a4e697033032d0f149a49",
+   "unresolved_libraries": []
+  },
+  "ace-synth": {
+   "built": "2026-11-04 21:07",
+   "bytes": 926392,
+   "path": "tools/acestep.cpp/build/ace-synth",
+   "sha256": "98aa97b625a3222523ef6f86472d08266c8a437540b421fb85559d4d1202aa85",
+   "unresolved_libraries": []
+  },
+  "dasheng-audiogen": {
+   "built": "2026-11-04 21:11",
+   "bytes": 53736,
+   "path": "tools/audiogen.cpp/build-cuda/dasheng-audiogen",
+   "sha256": "669145bfd16c4ce7fa83e7b4515b6a10d9ebfde2284811506338a16729e0791d",
+   "unresolved_libraries": []
+  },
+  "sa3-generate": {
+   "built": "2026-11-05 15:04",
+   "bytes": 416016,
+   "path": "tools/sa3.cpp/build-cuda/bin/sa3-generate",
+   "sha256": "aa7bfcf5daf69d63a0a9d4b721a7d7ae9270ed363e32140e7b6ec88f3cdb8036",
+   "unresolved_libraries": []
+  }
+ },
+ "checked_utc": "2026-11-22T18:37Z",
+ "cli": {
+  "ffmpeg": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers",
+  "help": {
+   "exit": 0,
+   "head": [
+    "gaf — Game Audio Forge CLI",
+    "",
+    "Usage:",
+    "  gaf music \"prompt\" [options]    instrumental music (ACE-Step 1.5, SFT DiT, CUDA)",
+    "  gaf sfx \"prompt\" [opts]         sound effect (sa3.cpp: Stable Audio 3, CUDA)",
+    "  gaf ui                          start the acestep.cpp web interface (http://127.0.0.1:8085)"
+   ],
+   "lines": 47
+  },
+  "nvcc": [
+   "Cuda compilation tools, release 12.8, V12.8.93",
+   "Build cuda_12.8.r12.8/compiler.35583870_0"
+  ],
+  "status": {
+   "exit": 0,
+   "head": [
+    "=== GPU ===",
+    "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 3917 MiB, 620.70.06",
+    "",
+    "=== Binaries ===",
+    "  ace-lm             OK   <gaf>/tools/acestep.cpp/build/ace-lm",
+    "  ace-synth          OK   <gaf>/tools/acestep.cpp/build/ace-synth",
+    "  ace-server         OK   <gaf>/tools/acestep.cpp/build/ace-server",
+    "  sa3-generate       OK   <gaf>/tools/sa3.cpp/build-cuda/bin/sa3-generate",
+    "  dasheng-audiogen   OK   <gaf>/tools/audiogen.cpp/build-cuda/dasheng-audiogen",
+    "",
+    "=== Models ===",
+    "  ACE-Step (music)   OK   <gaf>/tools/acestep.cpp/models (7 files)",
+    "  SA3 (sfx)          OK   <gaf>/tools/sa3.cpp/models (7 files)",
+    "  Dasheng (sfx legacy) OK   <gaf>/tools/audiogen.cpp/models (6 files)",
+    "",
+    "=== FFmpeg ===",
+    "  ffmpeg: 8.1.3",
+    "",
+    "=== Configuration ===",
+    "  tools_root:  <gaf>/tools",
+    "  output_root: <gaf>/output"
+   ],
+   "lines": 21
+  }
+ },
+ "generators": {
+  "acestep.cpp": {
+   "commit": "de858d8e1a94f0e1939cf9bdd8ff7d9631953077",
+   "describe": "de858d8",
+   "license_files": {
+    "LICENSE": {
+     "first_line": "MIT License",
+     "sha256": "43e5610846745c687f675badd848d769c8af0a671604efe45cb1466517fd3ddb"
+    }
+   },
+   "remote": "https://github.com/ServeurpersoCom/acestep.cpp.git",
+   "submodules": [
+    "cc5df49a6b878db2b68b9a7b45976e279594627d ggml (heads/master)"
+   ],
+   "tracked_changes": 0
+  },
+  "audiogen.cpp": {
+   "commit": "5409d7fef4acd78ae46c7185e9d917ae7ad918d8",
+   "describe": "5409d7f",
+   "license_files": "NONE: no LICENSE/COPYING file in the checkout",
+   "remote": "https://github.com/audiohacking/audiogen.cpp.git",
+   "submodules": [
+    "707321c4cf6d21cb4bc831aa8b687dbf01a521ce third_party/ggml (v0.15.2)",
+    "5f27d5a8f51c5c25030cb22abf434decc9faf0ff third_party/pocketfft (release_for_eigen-60-g5f27d5a)"
+   ],
+   "tracked_changes": 0
+  },
+  "sa3.cpp": {
+   "commit": "425936252152058ab2dbaa69a797480d2a31b07c",
+   "describe": "4259362",
+   "license_files": {
+    "LICENSE": {
+     "first_line": "MIT License",
+     "sha256": "522b5a432d43a08a760e8da70e9c3759ee9c09aceb504881b2a79e0c74570498"
+    }
+   },
+   "remote": "https://github.com/betweentwomidnights/sa3.cpp.git",
+   "submodules": [
+    "b77ae790e628270af46a8af1eca38441c23f1252 ggml (heads/feature/shared-sa3-acestep-v0.17)"
+   ],
+   "tracked_changes": 0
+  }
+ },
+ "gpu": {
+  "compute_apps": [
+   {
+    "process": "kwin_wayland",
+    "vram_mib": 7
+   },
+   {
+    "process": "sd-server",
+    "vram_mib": 3854
+   }
+  ],
+  "gpu": {
+   "compute_capability": "12.0",
+   "driver": "620.70.06",
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "temperature_c": 75.5,
+   "utilization_pct": 100,
+   "vram_free_mib": 3852,
+   "vram_total_mib": 8151,
+   "vram_used_mib": 3917
+  },
+  "kernel_module": "NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  620.70.06  Release Build  (dvs-builder@U22-I3-H15-02-4)  Sat Oct 31 19:11:53 UTC 2026",
+  "nvrm_messages_since_boot": 1,
+  "vram_verdict_for_music": "TOO LITTLE (3852 MiB free, 4600 MiB needed)"
+ },
+ "models": {
+  "against_production_record": {
+   "Qwen3-Embedding-0.6B-Q8_0.gguf": "IDENTICAL",
+   "acestep-5Hz-lm-0.6B-Q8_0.gguf": "IDENTICAL",
+   "acestep-v15-sft-Q8_0.gguf": "IDENTICAL",
+   "acestep-v15-turbo-Q8_0.gguf": "NOT IN PRODUCTION RECORD",
+   "dit.gguf": "NOT IN PRODUCTION RECORD",
+   "dit_Q4_0.gguf": "NOT IN PRODUCTION RECORD",
+   "spiece.model": "NOT IN PRODUCTION RECORD",
+   "stable-audio-3-small-sfx-conditioner-v1.0-F32.gguf": "IDENTICAL",
+   "stable-audio-3-small-sfx-dit-0.5B-v1.0-Q8_0.gguf": "IDENTICAL",
+   "stable-audio-3-small-sfx-same-s-v1.0-F32.gguf": "IDENTICAL",
+   "t5_encoder.gguf": "NOT IN PRODUCTION RECORD",
+   "t5gemma-b-b-ul2-encoder-0.3B-v1.0-F16.gguf": "IDENTICAL",
+   "t5gemma-b-b-ul2-v1.0-vocab.gguf": "IDENTICAL",
+   "vae-BF16.gguf": "IDENTICAL",
+   "vocoder.gguf": "NOT IN PRODUCTION RECORD"
+  },
+  "files": {
+   "acestep.cpp": {
+    "Qwen3-Embedding-0.6B-Q8_0.gguf": {
+     "bytes": 784144960,
+     "sha256": "972f23255e46adfe744a0eb9a0039f3c63988f65753b0968d776e8b27168c321"
+    },
+    "acestep-5Hz-lm-0.6B-Q8_0.gguf": {
+     "bytes": 709846656,
+     "sha256": "bdaf9e292d4470f31c19cafeaca1b74936a114667e3a85e5d33b65247e9908ec"
+    },
+    "acestep-v15-sft-Q8_0.gguf": {
+     "bytes": 2549527936,
+     "sha256": "17f1984e48aaab27b3eb8ccbf0b754a6656e677884c60ea7003845cfc0059b70"
+    },
+    "acestep-v15-turbo-Q8_0.gguf": {
+     "bytes": 2549528000,
+     "sha256": "288f708a61cfc241013a98a62f98ba331f83fe34d0d3559acdd9b0f6a2f7cd6b"
+    },
+    "vae-BF16.gguf": {
+     "bytes": 337420928,
+     "sha256": "0599862ac5d15cd308e1d2e368373aea6c02e25ebd1737ad4a4562a0901b0ef8"
+    }
+   },
+   "audiogen.cpp": {
+    "dit.gguf": {
+     "bytes": 1299805568,
+     "sha256": "12263ee787ccd68fcd30642ff32223cc0663b71f54f733bf7baa76913cfbfafb"
+    },
+    "dit_Q4_0.gguf": {
+     "bytes": 1299805568,
+     "sha256": "12263ee787ccd68fcd30642ff32223cc0663b71f54f733bf7baa76913cfbfafb"
+    },
+    "spiece.model": {
+     "bytes": 791656,
+     "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86"
+    },
+    "t5_encoder.gguf": {
+     "bytes": 1364938624,
+     "sha256": "1774d883ffae167ba73cbf803b610bcd8202655eb239831e8c7c10e002922f51"
+    },
+    "vocoder.gguf": {
+     "bytes": 348159040,
+     "sha256": "9fe19f817a85b6a81a86f2a0394a794d434e50d91d6dbd1fe2db78fa0b21e7e8"
+    }
+   },
+   "sa3.cpp": {
+    "stable-audio-3-small-sfx-conditioner-v1.0-F32.gguf": {
+     "bytes": 793184,
+     "sha256": "c4f253c47d8feadb236619b2fe72a5df9c6a99751382738ed4b96be7ad1bc517"
+    },
+    "stable-audio-3-small-sfx-dit-0.5B-v1.0-Q8_0.gguf": {
+     "bytes": 494224064,
+     "sha256": "cceae541b7241d0fd67b1d0bae036e03d0cd8cbdd7a485db7d5505ddc118943a"
+    },
+    "stable-audio-3-small-sfx-same-s-v1.0-F32.gguf": {
+     "bytes": 432990496,
+     "sha256": "6868bc2b7c4e893490d505511b1a2473d13add58f7f186828b4c620d804920b7"
+    },
+    "t5gemma-b-b-ul2-encoder-0.3B-v1.0-F16.gguf": {
+     "bytes": 563243808,
+     "sha256": "26d7da5bdbe78b1bd11ac5e4b9b7a20ed43295bdd9eb3c1159b2cee004d9de43"
+    },
+    "t5gemma-b-b-ul2-v1.0-vocab.gguf": {
+     "bytes": 13838496,
+     "sha256": "d58ef75568789d5d394a67231c853803bd24778d136aa0d1990210bcdd485d32"
+    }
+   }
+  },
+  "production_record_models": 9
+ },
+ "production_drift": {
+  "acestep.cpp": {
+   "now": "de858d8e1a94f0e1939cf9bdd8ff7d9631953077",
+   "recorded": "de858d8e1a94f0e1939cf9bdd8ff7d9631953077",
+   "same": true
+  },
+  "gaf_commit_recorded": "35b45f1d531df6073ec064ebceb8038c63955c80",
+  "gaf_head_now": "88ce28a81eff66c45f7c0e49db1be1de3a0cc745",
+  "recorded_commit_is_ancestor_of_head": true,
+  "sa3.cpp": {
+   "now": "425936252152058ab2dbaa69a797480d2a31b07c",
+   "recorded": "425936252152058ab2dbaa69a797480d2a31b07c",
+   "same": true
+  }
+ },
+ "repository": {
+  "branch": "main",
+  "config": {
+   "ffmpeg": {
+    "enabled": true,
+    "target_format": "wav",
+    "target_rate": 48000
+   },
+   "music": {
+    "device": "CUDA0",
+    "duration": 32,
+    "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+    "output_format": "wav16",
+    "synth_model": "acestep-v15-sft-Q8_0.gguf"
+   },
+   "sfx": {
+    "backend": "sa3",
+    "device": "CUDA0",
+    "duration": 5,
+    "encoding": "q8_0",
+    "steps": 8
+   }
+  },
+  "file_sha256": {
+   "README.md": "a80bc4f5e80789fa94c7ff5adf92d482d4979fd22cf836f2a7b4a22e6ef45688",
+   "config/gaf.json": "81c72debcfa66b5baff3e74ef3111d9d686b5a9cc2d2f3c0a8bdc30e00154785",
+   "docs/LICENSES.md": "ec928d4983f39f83bbe0fe8b117ae7790bd41ba50b27853946f732dc71ee322d",
+   "docs/PROMPTING.md": "d92efe0579dd532313ea78f06a1de50990887caf75ba6e3091066667087a8309",
+   "docs/SETUP.md": "133c69352c8168b0546e4929a4a87c46497c21be841c05cc98861477c12796f5",
+   "presets/music/metal-racing-track.json": "779d3f2bcf9420a67148fa080d4878b4dd3427792262f59906bb533cc555fe1a",
+   "presets/sfx/kart-engine.json": "e298854a843c85c6d78ee550e8bad6e0a8da44d22c9c63c8adf326f70f749956",
+   "presets/sfx/rain.json": "12612e7fded67c49163a608162fd2d4533e4186611b570b1fff56a36a487c637",
+   "presets/sfx/tire-drift.json": "1645e54ee58a88b601559c0a8256e91bd0cb1890d95dfa73df71efb17e61cf1c",
+   "scripts/gaf": "6c5562833a60ec72b1f215a07f2f012de48c99b1b57263aee17a730e08520976",
+   "scripts/gaf-env": "2126061a5cb590e5d5c42d52f1195269224756bc29c6d072143d6838f0aabc63",
+   "scripts/setup.sh": "100cfccad5359906a0c804f08647fadb458d20ad751061a4a0659963034d183e"
+  },
+  "head": "88ce28a81eff66c45f7c0e49db1be1de3a0cc745",
+  "last_commit": "88ce28a 2026-11-13 Relocate tools/ and bin/ into the repo, gitignored",
+  "output_dir": {
+   "exists": true,
+   "top_level": [
+    "music",
+    "riff-racers-production.log",
+    "riff-racers-v2",
+    "sfx",
+    "tests"
+   ]
+  },
+  "path": "<gaf>",
+  "presets": [
+   "presets/music/metal-racing-track.json",
+   "presets/sfx/kart-engine.json",
+   "presets/sfx/rain.json",
+   "presets/sfx/tire-drift.json"
+  ],
+  "remote": "git@github.com:dcschmid/game-audio-forge.git",
+  "tracked_changes": [],
+  "untracked": [
+   "riff-racers-music/"
+  ]
+ },
+ "tool": "tools/audio_pipeline/gaf_preflight.py"
+}
