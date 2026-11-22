@@ -66,16 +66,41 @@ Erklärung des Inhabers vom 2026-10-04 („ORIGINAL PROJECT MUSIC“, Erstellung
 | S4-09 (Gate) | Ein Asset ist nur freigegeben, wenn Quelle **CLEAR**, Produktionsmetadaten vollständig (Quelle, Modellversion/-hash, Prompt, Seed, Rohhash, Verarbeitung) und Hörfreigabe vorhanden sind |
 | S4-40 (Abnahme) | prüft, dass kein REVIEW/BLOCKED-Asset im Spiel liegt oder jedes eine ausdrückliche Entscheidung des Inhabers trägt (heute: L21, L30) |
 
-## 4. Offene Entscheidungen des Inhabers
+## 4. Die vier Entscheidungen des Inhabers (Stand nach Ihrer Anweisung „mach das“, 2026-11-22)
 
-| ID | Frage | Empfehlung |
-|---|---|---|
-| A-10 | Stability-Registrierung durchführen und Bestätigung ablegen? | ja, kostenlos; schließt L13 und L21 |
-| A-11 | „Powered by Stability AI“ im Abspann (Fläche Sprint 2)? | ja, wenn SA3-Klänge im Spiel bleiben |
-| A-09 | GAF-Dokumentation (README, `docs/LICENSES.md`) korrigieren (Registrierung, Qwen3, Gemma)? | ja; Änderung im GAF-Repository nur auf Ihre Anweisung |
-| A-12 | Motorschleife `loop_0.wav` (L30): Restrisiko annehmen oder neu erzeugen? | annehmen oder in S4-12 ersetzen; keine Eile |
+| ID | Gegenstand | Stand | Was noch fehlt |
+|---|---|---|---|
+| **A-09** | GAF-Dokumentation korrigieren | **ERLEDIGT, lokal.** Im GAF-Repository Commit `96e6425` („docs: Stable Audio 3 weights need registration for any commercial use; add Gemma Terms and Qwen3-Embedding“): `README.md` (Tabelle und Abschnitt Licensing) und `docs/LICENSES.md` (Zeile SA3, neue Zeilen T5Gemma und Qwen3-Embedding, Abschnitt „Default SFX chain“). Nur diese beiden Dateien gestaged; `riff-racers-music/` blieb ungetrackt. **Nicht gepusht** (`main` ist 1 Commit vor `origin/main`) | Push nach Ihrer Entscheidung |
+| **A-10** | Stability-AI-Registrierung | **Nur Sie können sie ausführen** (§6): das Formular verlangt Ihre persönlichen Angaben, und „Submit“ nimmt die Lizenz für Sie verbindlich an und willigt in die Verarbeitung Ihrer Daten ein. Ich habe die Seite nur gelesen und die Felder samt Antwortvorschlag aufgelistet | Sie registrieren sich; Sie nennen mir **nur das Datum** der Bestätigung; ich trage L13/L21 auf CLEAR nach |
+| **A-11** | „Powered by Stability AI“ im Abspann | **Zum Teil schon vorhanden:** `game/content/credits.json` (Abschnitt „MUSIC & AUDIO“, Feld `note`) sagt „Atmosphere production powered by Stability AI.“ — der Satz steht, aber nicht in der Form der Lizenz (`“Powered by Stability AI”`) und nicht hervorgehoben. **Nicht geändert:** die Datei erzeugt `game/content/credits.lua` und `THIRD_PARTY_NOTICES.txt` und gehört zur geprüften Credits-Fläche (Sprint 2). Fertiger Vorschlag in §7 | Ihr Wort „anwenden“, dann ändere ich genau diese Zeile und lasse die Credits-Prüfungen laufen |
+| **A-12** | Motorschleife `loop_0.wav` (L30) | **Keine Änderung.** Ohne Ihre Wahl bleibt der Zustand (CC0 ausgewiesen, Restrisiko gering) | Ihre Wahl: annehmen oder in S4-12 neu erzeugen |
 
 ## 5. Was geprüft wurde und was nicht
 
 * **Geprüft (Web 2026-11-22):** Hugging-Face-Seiten von `stable-audio-3-small-sfx`, `Ace-Step1.5`, `ACE-Step-1.5-GGUF`, `t5gemma-b-b-ul2-GGUF`, `Qwen3-Embedding-0.6B`; Lizenztext von `stable-audio-open-1.0` und die Community-License-Seite; OpenGameArt (2 Seiten) und Freesound (3 Seiten); GitHub-Seite `acestep.cpp`. **Lokal:** LICENSE-Dateien von `acestep.cpp`, `sa3.cpp`, drei `ggml`-Kopien, Kenney-`License.txt` (beide ZIP, Hash = Register), Gemma-Bedingungen und Modellkarten in `docs/audio-production/licenses/`.
 * **Nicht geprüft:** Kenney-Website; die Datei `LICENSE_GEMMA.md` der SA3-Modellseite (nur mit Anmeldung lesbar); `sa3.cpp/docs/DISTRIBUTION.md` (nicht abrufbar); Nutzungsbedingungen von AceMusic; Dasheng-Gewichte auf Hugging Face; die Hashes der Hugging-Face-Dateien gegen die lokalen Dateien; Marken-/Titelrechte; rechtliche Wirkung der Lizenzen in Ihrem Land.
+
+## 6. A-10: Registrierung bei Stability AI (Anleitung für Sie)
+
+Seite: `https://stability.ai/community-license` (gelesen am 2026-11-22; ich habe **nichts abgeschickt**). Beobachtete Felder des Formulars (die Liste ist möglicherweise nicht vollständig, Namensfelder lagen im abgerufenen Ausschnitt nicht vor):
+
+| Feld | Hinweis / Vorschlag |
+|---|---|
+| Land (Auswahl) | Ihr Wohn- bzw. Firmenland |
+| Company legal name* | bei Einzelentwicklung Ihr Name oder die Bezeichnung Ihres Einzelunternehmens, **wie es rechtlich zutrifft** |
+| Number of employees* | 1–10 |
+| What type of usage are you expecting?* | Vorschlag: **Customer-facing** (ein Spiel, das an Spieler ausgeliefert wird) |
+| Are you a creator, developer or organisation with less than $1M in annual revenue?* | nach Ihren tatsächlichen Zahlen (Umsatz **einschließlich Verbundener** unter 1 Mio. USD pro Jahr) |
+| Checkbox „I agree to receive marketing communications“ | freiwillig, **nicht** anhaken |
+| **Submit** | „By clicking Submit, you accept the Community License Agreement and consent to Stability AI storing and processing your personal information“ — das ist die **verbindliche Annahme** der Lizenz (Fassung July 5, 2024) |
+
+Danach: Bestätigung (Seite, E-Mail) **außerhalb des Repositorys** aufbewahren; in `docs/` gehört nur das **Datum**. Sagen Sie mir das Datum, dann setze ich in `license-matrix.csv` L13 und L21 auf `CLEAR (registriert am <Datum>)` und öffne die SA3-Kette für S4-07. Bis dahin gelten die Regeln aus §3 (Kandidaten ja, Übernahme nein). **Grenzen nach der Registrierung bleiben:** Umsatz über 1 Mio. USD beendet die Lizenz; Acceptable Use Policy und Verbot, Ausgaben zum Training eines Foundation-Modells zu verwenden, gelten weiter.
+
+## 7. A-11: Vorschlag für den Abspann (nicht angewendet)
+
+Datei `game/content/credits.json`, Abschnitt `id: "music"`, Feld `note` (Zeile 50). Heute: `"Atmosphere production powered by Stability AI. External sound effects credited under Third-party & Licenses."`
+
+Vorschlag (die Lizenzformel steht am Anfang, Länge fast gleich): `"Powered by Stability AI (atmosphere sound). External sound effects credited under Third-party & Licenses."`
+
+Anwenden hieße: Zeile ändern, `credits.lua` und `THIRD_PARTY_NOTICES.txt` über den vorhandenen Generator neu erzeugen (`tools/asset_import/shell_assets.py` / `./tools/assets data`), `tests/test_credits_parse.py` und die Credits-Probe laufen lassen (das Layout ist auf Textlänge geprüft). Zusätzlich fällt dort auf: **der Abspann nennt ACE-Step und das Game Audio Forge für die Musik, aber nicht Stable Audio 3 als Quelle der Ambience-Dateien** — das gehört mit zur selben Änderung (S4-35, Übergabe an Sprint 2).
+
