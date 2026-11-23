@@ -142,10 +142,12 @@ def check(root=ROOT,sounds=None,recipes=None):
                 if info.samplerate!=44100 or info.channels not in (1,2) or info.duration<=0:errors.append('invalid runtime format: '+rel)
             except RuntimeError:errors.append('unreadable runtime audio: '+rel)
     profiles=json.loads((root/'game/content/audio/engines.json').read_text())
-    ranges={'base_pitch':(.5,2),'high_speed_pitch':(.5,2.2),'low_balance':(.5,1.5),'throttle_response':(.01,1),'boost_pitch':(0,2),'exhaust_gain':(0,.3)}
+    ranges={'base_pitch':(.5,2),'high_speed_pitch':(.5,2.2),'low_balance':(.5,1.5),'throttle_response':(.01,1),'throttle_release':(.01,2),'boost_pitch':(0,2),'overspeed_pitch':(0,.3),'exhaust_gain':(0,.3)}
     for id,p in profiles.items():
         for key,(low,high) in ranges.items():
             if not isinstance(p.get(key),(int,float)) or not low<=p[key]<=high:errors.append('invalid engine profile: '+id+' '+key)
+        # the engine lets go of the gas more slowly than it takes it (S4-12): a release faster than the response would make short lifts pump the level
+        if isinstance(p.get('throttle_release'),(int,float)) and isinstance(p.get('throttle_response'),(int,float)) and p['throttle_release']<p['throttle_response']:errors.append('invalid engine profile: '+id+' throttle_release')
     roster=json.loads((root/'game/content/racers.json').read_text())
     for k in roster['karts'].values():
         if k.get('audio_profile') not in profiles:errors.append('unknown kart audio profile')

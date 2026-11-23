@@ -1,4 +1,4 @@
-# Sprint 4 (Audio) — S4-10/S4-11: Motor-Audio, Fahrdaten-Adapter und Spieler-Motorschleifen (`04-engine-audio.md`)
+# Sprint 4 (Audio) — S4-10/S4-11/S4-12: Motor-Audio, Fahrdaten-Adapter, Spieler-Motorschleifen und Motor-Kurven (`04-engine-audio.md`)
 
 Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. Der Adapter ist neu; `game/core/audio/engine.lua` ist **nur in den Eingaben geschützt** (Nachtrag, siehe §8): der Klang selbst ist **unverändert** (bit-gleich). Der Vertrag steht in `audio-state-contract.md`; dieses Dokument beschreibt, wie der Motorklang heute entsteht, was er von den Fahrdaten liest und was der Adapter für die Pakete S4-11 und S4-12 bereitstellt.
 
@@ -188,3 +188,71 @@ Es spielt die beiden Schleifen mit **Pegel und Tonhöhe, die der echte `engine.l
 ```
 
 **Rollback:** `git revert` der S4-11-Commits stellt `engine.lua`, `voices.lua`, `service.lua`, `session.lua` (die `AUDIO_DEBUG`-Felder) wieder her und entfernt `tests/audio_engine_lifecycle.lua`, `tests/test_engine_reference.py` und `tools/audio_pipeline/engine_reference.py`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.
+
+## 10. S4-12: Motor-Kurven, Lastwechsel, Kart-Timbre
+
+Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen in **`engine-tuning-notes.md`**; hier die Kurzfassung. **Kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Das Hörurteil (Kurz- und Langfahrt) ist offen beim Inhaber: Status `PARTIAL` bis dahin.
+
+### 10.1 Befund (echte Engine-Runde, 262 s, AI-Fahrer)
+
+88 % der Rennzeit liegt der Kart über dem 0,8-fachen Höchsttempo, 41 % darüber; ab 1,0 änderte sich am Klang **nichts** mehr (`math.min(1, speed)`). 65 Gas-Aus-Phasen je Minute (Median 0,2 s) ließen den Pegel mit der symmetrischen 80-ms-Reaktion **8,2-mal je Minute um mehr als 3 dB einbrechen** (Flatter-Ereignis). Keine Beule im Pegel, kein Phasing der beiden Schichten (Korrelation 0,03), kein Aliasing (Energie über 12 kHz −55 dB und tiefer), kein Schwellenflattern bei ±6 % Tempo-Rauschen (0,89 → 0,95 dB Schwankung).
+
+### 10.2 Änderungen
+
+| Datei | Änderung |
+|---|---|
+| `game/content/audio/engines.json` → `engines.lua` | `throttle_release` 0,30 (neu), `overspeed_pitch` 0,08 (neu), `boost_pitch` 1,0 → 0,67 |
+| `game/core/audio/engine.lua` | Gas wird schnell genommen, langsam losgelassen; die Tonhöhe folgt dem Tempo über dem Höchsttempo bis `M.HEADROOM` (1,2); `M.HEADROOM` statt der Zahl 1,2 |
+| `tools/audio_pipeline/content.py` | prüft die neuen Profilfelder, `throttle_release` darf nicht unter `throttle_response` liegen |
+| `game/core/audio/session.lua` | `AUDIO_DEBUG` zusätzlich `engine_voices` (Motor-Stimmen: Spieler + Gegner) |
+| `tools/audio_pipeline/engine_tuning.py` | Messwerkzeug (Pegelraster, echte Runde, Schleifen-Assets) |
+| `tests/audio_engine_curves.lua`, `tests/test_engine_tuning.py`, `tests/test_audio_pipeline.py` | Prüfungen der Kurven und der Messzahlen |
+
+### 10.3 Vorher / Nachher (VERIFIED, Offline-Modell; kein Spiel-Mitschnitt)
+
+| Größe | S4-11 | S4-12 |
+|---|---:|---:|
+| Flatter-Ereignisse je Minute (262-s-Runde) | 8,23 | **2,74** |
+| Flatter-Ereignisse (90-s-Fixture) | 17 | **2** |
+| Pegelschritt je 50 ms, 95-%-Wert | 1,86 dB | **1,59 dB** |
+| Pegel bei Gas 1 über dem Höchsttempo (1,0 → 1,2) | −36,8 → −36,8 dBA (flach) | −36,7 → **−36,4** dBA |
+| Tonhöhe bei Gas 1 (1,0 → 1,2) | 1,64 → 1,64 | 1,64 → **1,72** |
+| höchste Tonhöhe der Runde | 1,701 | 1,759 |
+| mittlerer A-Pegel der Runde | −42,11 dBA | −41,51 dBA (+0,6 dB) |
+
+### 10.4 Peak- und Voice-Messung im Spiel (`./tools/defold audio-smoke`, 3 Runden, 264,5 s, echte Wiedergabe, Radeon 890M)
+
+| Größe | S4-11 | S4-12 |
+|---|---:|---:|
+| Ergebnis | `AUDIO PLAYBACK PASS`, 0 Fehlerzeilen | `AUDIO PLAYBACK PASS`, **0 Fehlerzeilen** |
+| Spitze der Aufnahme | −12,89 dBFS | **−12,57 dBFS** |
+| RMS der Aufnahme | −30,13 dB | −29,80 dB |
+| Samples am Anschlag | 0 | **0** |
+| `engine_starts` / `engine_lost` / `engine_failed` | 2 / 0 / 0 in allen 52 Zeilen | **2 / 0 / 0 in allen 52 Zeilen** |
+| Motor-Stimmen (`engine_voices`) | nicht erfasst | **2 bis 6** (Spieler 2 + bis zu 4 Gegner), nie mehr |
+| gleichzeitige Stimmen / Schleifen (Höchstwert der 52 Zeilen) | 15 / 14, kumulativer Höchstwert 19 | **15 / 14**, kumulativer Höchstwert **19** (gleich) |
+| Audio-Schritt, Mittel | 0,143 ms | **0,165 ms** (höchster Mittelwert 0,192 ms) |
+| Audio-Schritt, 95-%-Wert / höchste Einzelzeit | 0,50 ms / 5,6 ms | 0,50 ms / 7,6 ms |
+
+Die Streuung zwischen Läufen ist nicht gemessen (S4-10 bis S4-12: 0,152 / 0,159 / 0,170 / 0,143 / 0,165 ms im Mittel); die Änderung der Audio-Schritt-Zeit ist **nicht belegt**. Die Spitze der Aufnahme schwankt zwischen den Läufen ohnehin um etwa 0,7 dB, weil der AI-Fahrer nicht bitgleich fährt: **+0,3 dB gegen S4-11 ist kein Beleg für einen lauteren Motor.** Das Modell (+0,6 dBA im Mittel) und der Lauf zeigen dieselbe Richtung, beides ist klein.
+
+### 10.5 Kart-Timbre
+
+**Nicht umgesetzt**, weil kein Mehrwert belegt ist: alle zwölf Karts haben identische Fahrwerte, die Daten verlangen keinen Unterschied, und es gibt keine Pflicht zu zwölf Motor-Sets. Der Mechanismus (`kart.audio_profile` → `engines.json`) bleibt für einen Wunsch des Inhabers offen und braucht keine neuen Assets (`engine-tuning-notes.md` §6).
+
+### 10.6 Risiken und offene Punkte
+
+1. **Hörurteil offen** (Kurz- und Langfahrt); die Hörproben liegen in `build/audio-evidence-s412/` (`engine-tuning-notes.md` §8).
+2. **Menschenfahrt** (langsame Kurven, Stillstand, Randstein-Flattern) ist `NOT MEASURED`: die Daten sind vom AI-Bot.
+3. Das Offline-Modell lässt Defold-Mischer und Gruppenpegel weg; Spiel-Mitschnitt: `build/audio-evidence-s412-smoke/race-music0.wav`.
+4. **Koop, Rewind-Wiedergabe, Gegner-Motor**: unverändert, im Engine-Lauf wie bisher `NOT TESTED` (Rewind und Koop sind nur in den Lua-Tests abgedeckt).
+5. A-12 (Herkunft von `loop_0.wav`) bleibt beim Inhaber.
+
+### 10.7 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python -m unittest tests.test_audio_drive_state tests.test_engine_tuning tests.test_engine_reference tests.test_audio_pipeline
+./tools/defold audio-smoke
+```
+
+**Rollback:** `git revert` der S4-12-Commits (stellt die drei Profilwerte, die Zeilen in `engine.lua` und `session.lua` zurück und löscht Werkzeug, Tests und `engine-tuning-notes.md`). Der Handgriff ohne Revert: in `engines.json` `throttle_release` auf 0,08, `overspeed_pitch` auf 0 und `boost_pitch` auf 1, dann `./tools/audio generate`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.

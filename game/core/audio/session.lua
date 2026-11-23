@@ -71,8 +71,9 @@ function M.step(state,session,dt)
     state.time=state.time+dt
     if state.time>=5 and require("game.core.build_info").dev_config("racing.audio_debug","0")=="1" then
         state.time=0;local d=audio.debug();local a=session.audio_debug
-        print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d tyre_loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f engine_starts=%d engine_lost=%d engine_failed=%d loop_started=%d loop_ended=%d",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,tyre_audio.count(state.tyres),d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95,
-            state.engine.starts+(state.engine2 and state.engine2.starts or 0),state.engine.lost+(state.engine2 and state.engine2.lost or 0),state.engine.failed+(state.engine2 and state.engine2.failed or 0),d.loop_started,d.loop_ended))
+        local engine_voices=0;for _,h in pairs(audio.voices.active) do if h.id:sub(1,7)=="engine_" then engine_voices=engine_voices+1 end end      -- player layers + opponent engines
+        print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d tyre_loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f engine_starts=%d engine_lost=%d engine_failed=%d loop_started=%d loop_ended=%d engine_voices=%d",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,tyre_audio.count(state.tyres),d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95,
+            state.engine.starts+(state.engine2 and state.engine2.starts or 0),state.engine.lost+(state.engine2 and state.engine2.lost or 0),state.engine.failed+(state.engine2 and state.engine2.failed or 0),d.loop_started,d.loop_ended,engine_voices))
     end
 end
 function M.stop()

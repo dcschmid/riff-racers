@@ -67,6 +67,18 @@ class DriveStateAdapter(unittest.TestCase):
         self.assertEqual(0, code, output[-2000:])
         self.assertIn('AUDIO ENGINE LIFECYCLE PASS', output)
 
+    def test_engine_curves_against_the_recorded_driving_data(self):
+        """S4-12: asymmetric gas, over-speed pitch, ranges and clipping headroom, speed noise at the thresholds (pure engine.parameters)."""
+        code, output = run_lane('', module='tests.audio_engine_curves')
+        self.assertEqual(0, code, output[-2000:])
+        self.assertIn('AUDIO ENGINE CURVES PASS', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_engine_curves_under_the_engine_vm(self):
+        code, output = run_lane('', 'luajit -joff', 'tests.audio_engine_curves')
+        self.assertEqual(0, code, output[-2000:])
+        self.assertIn('AUDIO ENGINE CURVES PASS', output)
+
     def test_the_adapter_never_writes_to_gameplay(self):
         """Static guard next to the runtime proof in the Lua test (a kart whose every assignment raises): no assignment through `kart`, `session` or `race`, and no require."""
         import re

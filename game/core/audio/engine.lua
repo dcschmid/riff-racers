@@ -15,6 +15,7 @@ M.LAYERS={
     {id="low",sound="engine_low",handle="low_handle",pitch=1},
     {id="high",sound="engine_high",handle="high_handle",pitch=.96},
 }
+M.HEADROOM=1.2            -- the speed (as a multiple of the kart's top speed) the engine follows; the adapter's own limit is 1.25
 M.RETRY=.25                -- seconds between attempts to start a loop that could not be started (voice limits); never a start per frame
 
 function M.new(session,id)
@@ -41,15 +42,21 @@ function M.parameters(state,kart,maximum,dt,snap)
     end
     if not (finite(maximum) and maximum>0) then maximum=25 end
     if not finite(dt) or dt<0 then dt=0 end
-    state.speed=smooth(state.speed,math.min(1.2,speed/maximum),dt,.12)
-    state.throttle=smooth(state.throttle,throttle,dt,p.throttle_response)
+    state.speed=smooth(state.speed,math.min(M.HEADROOM,speed/maximum),dt,.12)
+    -- The gas is taken quickly (throttle_response) and let go slowly (throttle_release): on the recorded real lap the AI lifts 65 times a minute (median 0.2 s) and a symmetric 80 ms
+    -- response pumped the level 8.5 times a minute by more than 3 dB; with the slower release the same lap does it 3.2 times a minute. A lift of a second or more still drops fully.
+    local tau=throttle>=state.throttle and p.throttle_response or (p.throttle_release or p.throttle_response)
+    state.throttle=smooth(state.throttle,throttle,dt,tau)
     -- sudden things, softened: the first call snaps to the target (no ramp from an invented start), later calls move on a time constant
     local air_target=grounded and 1 or .8
     state.air=state.air==nil and air_target or smooth(state.air,air_target,dt,.06)
     local boost_target=boosting and .12*p.boost_pitch or 0
     state.boost=state.boost==nil and boost_target or smooth(state.boost,boost_target,dt,.05)
     local blend=math.max(0,math.min(1,(state.speed-.28)/.65))
-    state.pitch=p.base_pitch+(p.high_speed_pitch-p.base_pitch)*math.min(1,state.speed)+.06*state.throttle+state.boost
+    -- Above the kart's top speed (boost, its decay) the pitch keeps rising over the headroom the speed already had (state.speed is capped at M.HEADROOM): until S4-12 everything past
+    -- 1.0 sounded the same, which on the recorded lap was 41 % of the time. The boost kick is smaller by the same amount, so the highest pitch is about where it was.
+    local over=math.max(0,math.min(1,(state.speed-1)/(M.HEADROOM-1)))
+    state.pitch=p.base_pitch+(p.high_speed_pitch-p.base_pitch)*math.min(1,state.speed)+.06*state.throttle+state.boost+over*(p.overspeed_pitch or 0)
     state.low=(.24+.7*state.throttle+p.exhaust_gain)*math.sqrt(1-blend)*p.low_balance*state.air
     state.high=(.30+.20*math.min(1,state.speed)+.44*state.throttle)*math.sqrt(blend)*state.air
     return state

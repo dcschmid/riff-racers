@@ -41,3 +41,6 @@ class AudioValidation(unittest.TestCase):
             self.assertIn('audio SOURCE ASSET MODIFIED: '+p['source'],errors)
             self.assertIn('invalid engine profile: standard throttle_response',errors)
             self.assertIn('invalid ambience emitter',errors)
+            # S4-12: the gas may not be let go faster than it is taken (a release below the response would make short lifts pump the engine level)
+            data=json.loads(profiles.read_text());data['standard']['throttle_response']=.5;data['standard']['throttle_release']=.1;profiles.write_text(json.dumps(data))
+            self.assertIn('invalid engine profile: standard throttle_release',check(root,sounds={},recipes=[]))

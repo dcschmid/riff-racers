@@ -50,7 +50,7 @@ if not SKIP_REAL_LAP then
     check(differing==0,"the engine sound is bit-identical with and without the adapter snapshot on every frame of a real lap ("..differing.." differing frames)")
     check(guided.low_handle.gain==plain.low_handle.gain and guided.high_handle.pitch==plain.high_handle.pitch,"and so are the loop handles the service received")
     worst=guided
-    check(worst.pitch>=worst.profile.base_pitch-1e-9 and worst.pitch<=worst.profile.high_speed_pitch+.06+.12*worst.profile.boost_pitch+1e-9,"the pitch stays in the profile's range")
+    check(worst.pitch>=worst.profile.base_pitch-1e-9 and worst.pitch<=worst.profile.high_speed_pitch+.06+.12*worst.profile.boost_pitch+(worst.profile.overspeed_pitch or 0)+1e-9,"the pitch stays in the profile's range")
 end
 
 -- the same equality on the recordings of the real engine (Bullet): no Lua physics, no harness
