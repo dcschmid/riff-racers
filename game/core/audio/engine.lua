@@ -129,8 +129,13 @@ function M.step(state,session,dt,snap)
     end
     table.sort(candidates,nearer)
     state.frame=state.frame+1;local selected=state.selected
-    for n=1,math.min(4,#candidates) do
-        local c=candidates[n];local other=session.karts[c.id];selected[c.id]=state.frame
+    local heard=math.min(4,#candidates)
+    for n=1,heard do selected[candidates[n].id]=state.frame end
+    -- A rival that has dropped out of the nearest four lets go of its voice FIRST: the sound has four voices (max_voices), and starting the newcomer before stopping the leaver was refused
+    -- (a quarter of a second of waiting for the newcomer, counted by the real engine run).
+    for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end
+    for n=1,heard do
+        local c=candidates[n];local other=session.karts[c.id]
         local h=state.opponents[c.id]
         local fresh=false
         if not h or audio.voices.active[h.serial]~=h then
@@ -158,6 +163,5 @@ function M.step(state,session,dt,snap)
             audio.set_loop_pan(h,rival_pan)
         end
     end
-    for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end
 end
 return M

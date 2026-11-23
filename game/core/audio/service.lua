@@ -50,16 +50,23 @@ function M.attach(bank,prefix,urls)
     for category in pairs(categories) do sound.set_group_gain(hash(category),M.volumes[category]) end
 end
 M.detach=voices.release_bank
+local NO_OPTIONS={}
 local function play(id,owner,options,loop)
-    local def=registry[id];assert(def,"Unknown sound: "..tostring(id))
-    assert(def.loop==loop,"Incorrect loop API: "..id)
-    options=options or {};local bank=voices.banks[def.bank]
-    if not bank or bank.paused then return end
+    local def=registry[id]
+    if not def then error("Unknown sound: "..tostring(id),3) end            -- (not assert(): its message would be built in every call)
+    if def.loop~=loop then error("Incorrect loop API: "..id,3) end
+    options=options or NO_OPTIONS;local bank=voices.banks[def.bank]
+    if not bank then voices.denied.no_bank=voices.denied.no_bank+1;voices.denied_by["no_bank:"..id]=(voices.denied_by["no_bank:"..id] or 0)+1;return end
+    if bank.paused then voices.denied.paused=voices.denied.paused+1;return end
     local key=def.bank..':'..id..(options.owner and ':'..tostring(options.owner) or '')
     if not loop and (voices.cooldowns[key] or 0)>voices.time then return end
-    local description={};for k,v in pairs(def) do description[k]=v end
-    description.id=id;description.priority=options.priority or def.priority
-    local h,existing=voices.allocate(description,loop and owner or nil)
+    -- a loop that already runs for this owner is returned as it is: no key string, no table (six modules ask for their running loops every frame)
+    if loop and owner~=nil then
+        local by_owner=voices.running[id]
+        local running=by_owner and by_owner[owner]
+        if running and voices.active[running.serial]==running then return running end
+    end
+    local h,existing=voices.allocate(def,loop and owner or nil,options.priority,id)
     if not h or existing then return h end
     local r=voices.random()
     h.base_gain=def.gain*(def.gain_min+(def.gain_max-def.gain_min)*r)
@@ -124,6 +131,6 @@ end
 function M.debug()
     local loops=0;for _,h in pairs(voices.active) do if h.loop then loops=loops+1 end end
     return {voices=voices.count(),loops=loops,peak=voices.peak,evictions=voices.evictions,volumes=M.volumes,recent=voices.recent,loop_started=voices.loop_started,loop_ended=voices.loop_ended,
-        stale_callbacks=voices.stale_callbacks,stop_unconfirmed=voices.stop_unconfirmed,play_failures=voices.play_failures,stop_failures=voices.stop_failures}
+        stale_callbacks=voices.stale_callbacks,stop_unconfirmed=voices.stop_unconfirmed,play_failures=voices.play_failures,stop_failures=voices.stop_failures,denied=voices.denied,denied_by=voices.denied_by}
 end
 return M

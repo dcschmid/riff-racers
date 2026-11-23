@@ -52,6 +52,31 @@ class VoiceLifecycle(unittest.TestCase):
         self.assertIn('AUDIO VOICE LIFECYCLE PASS', output)
 
 
+class RestartFromThePauseMenu(unittest.TestCase):
+    """The scenario that found the leak: the race is paused and restarted from the pause menu three times in the REAL engine (solo, co-op), free sound instances counted after each restart."""
+
+    def setUp(self):
+        self.runs = json.loads((ROOT / 'tests/fixtures/voice_restart_engine_1_14_1.json').read_text())['runs']
+
+    def test_solo_and_coop_restarts_strand_nothing(self):
+        for key, mode in (('solo_fixed', 'solo'), ('coop_fixed', 'coop')):
+            checks = voice_protocol.judge_restart(self.runs[key], mode)
+            self.assertEqual([], [c for c in checks if not c['ok']], key)
+            self.assertEqual(5, len(checks))
+
+    def test_the_state_before_the_fix_is_caught(self):
+        """Without the resume-before-stop line every restart strands 8 to 10 instances: 26 of 48 after three restarts (free 38 -> 14), every stop unanswered."""
+        run = self.runs['solo_without_the_fix']
+        failed = [c['check'] for c in voice_protocol.judge_restart(run, 'solo') if not c['ok']]
+        self.assertEqual(2, len(failed), failed)
+        self.assertEqual(26, run['summary']['stranded'])
+        self.assertEqual([38, 30, 22, 14], [m['free'] for m in run['measures']])
+
+    def test_a_co_op_restart_is_a_co_op_race(self):
+        self.assertEqual({'coop'}, {m['mode'] for m in self.runs['coop_fixed']['measures']})
+        self.assertGreater(self.runs['coop_fixed']['measures'][0]['registry'], self.runs['solo_fixed']['measures'][0]['registry'], 'two human engines are more voices than one')
+
+
 class RealEngineProtocol(unittest.TestCase):
     def setUp(self):
         self.result = json.loads(FIXTURE.read_text())

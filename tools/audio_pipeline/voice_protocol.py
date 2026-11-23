@@ -152,6 +152,41 @@ def judge(result):
     return checks
 
 
+def parse_restart(log):
+    """The restart-from-pause scenario (voice_probe.lua, RIFF_VOICE_PROBE=restart | restart_coop): after every restart the free sound instances are counted against the registry."""
+    measures, summary = [], None
+    for line in api_lines(log):
+        m = re.match(r'RESTART_MEASURE k=(\d+) session_mode=(\w+) free_instances=(\d+) registry_voices=(\d+) unmanaged_instances=(-?\d+) stale_callbacks=(\d+) stop_unconfirmed=(\d+) play_failures=(\d+) stop_failures=(\d+) duplicates=(\d+)', line)
+        if m:
+            keys = ('k', 'mode', 'free', 'registry', 'unmanaged', 'stale', 'unconfirmed', 'play_failures', 'stop_failures', 'duplicates')
+            measures.append({key: (value if key == 'mode' else int(value)) for key, value in zip(keys, m.groups())})
+        m = re.match(r'RESTART_SUMMARY baseline_unmanaged=(-?\d+) after_1=(-?\d+) after_2=(-?\d+) after_3=(-?\d+) stranded=(\d+) session_mode_last=(\w+)', line)
+        if m:
+            summary = {'baseline': int(m.group(1)), 'after': [int(m.group(2)), int(m.group(3)), int(m.group(4))], 'stranded': int(m.group(5)), 'mode': m.group(6)}
+    return {'measures': measures, 'summary': summary}
+
+
+def api_lines(log):
+    lines = log if isinstance(log, list) else parse_api(log)
+    return lines
+
+
+def judge_restart(result, expect_mode):
+    checks = []
+
+    def check(name, ok, detail):
+        checks.append({'check': name, 'ok': bool(ok), 'detail': detail})
+    measures, summary = result['measures'], result['summary']
+    check('four measurements (the start and after each of three restarts from the pause menu)', len(measures) == 4 and summary is not None, f'{len(measures)} measurements')
+    if len(measures) == 4 and summary:
+        check(f'the restarted races are {expect_mode} races', all(m['mode'] == expect_mode for m in measures), ', '.join(m['mode'] for m in measures))
+        check('no sound instance is stranded by a restart from the pause menu (instances in use beyond the registry stay at the start value)', summary['stranded'] == 0 and all(m['unmanaged'] == summary['baseline'] for m in measures),
+              'unmanaged instances ' + ', '.join(str(m['unmanaged']) for m in measures))
+        check('every stop is answered, nothing arrives unannounced', all(m['unconfirmed'] == 0 and m['stale'] == 0 for m in measures), 'unconfirmed ' + ', '.join(str(m['unconfirmed']) for m in measures) + ' | stale ' + ', '.join(str(m['stale']) for m in measures))
+        check('no play or stop failed and no component is used twice', all(m['play_failures'] == 0 and m['stop_failures'] == 0 and m['duplicates'] == 0 for m in measures), 'ok')
+    return checks
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('log')

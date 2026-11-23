@@ -209,6 +209,33 @@ do
     audio.attach("race","main:/main#")
 end
 
+-- 6c. nothing is allocated for a loop that already runs (six modules ask for theirs in every frame); a refused emitter start waits ----------------------------------------------------------------------------------------
+do
+    audio.attach("race","main:/main#")
+    local ambience=require "game.core.audio.ambience"
+    local running=audio.start_loop("engine_low","grow")
+    collectgarbage();collectgarbage("stop")
+    local before=collectgarbage("count")
+    for _=1,3000 do audio.start_loop("engine_low","grow") end
+    local grown=collectgarbage("count")-before
+    check(audio.start_loop("engine_low","grow")==running and grown<16,string.format("3000 calls for a running loop allocate %.1f KB (a copy of the registry entry and a key string each, about 1 MB, before)",grown))
+    collectgarbage("restart")
+    -- the emitters: the second of a one-voice sound is asked for about four times a second, not in every frame
+    local single
+    for id,def in pairs(registry) do if def.loop and def.bank=="race" and def.max_voices==1 and (not single or id<single) then single=id end end
+    check(single~=nil,"the race bank has a looping sound with one voice ("..tostring(single)..")")
+    local first,second={handle=nil},{handle=nil}
+    local plays=calls.play
+    local started=audio.start_loop(single,first)
+    local refused=voices.denied.same_sound
+    for _=1,60 do ambience.start_loop(second,single,1/60) end
+    check(second.handle==nil and voices.denied.same_sound-refused<=6 and voices.denied.same_sound-refused>=1,"a refused emitter start is tried about four times a second, not 60 ("..(voices.denied.same_sound-refused).." refusals in one second)")
+    audio.stop_loop(started)
+    for _=1,30 do second.handle=ambience.start_loop(second,single,1/60) end
+    check(second.handle~=nil and voices.active[second.handle.serial]==second.handle,"and starts as soon as the voice is free again")
+    audio.attach("race","main:/main#")
+end
+
 -- 7. the instance budget: the managed voices stay below the engine's limit ----------------------------------------------------------------------------------------------------------------
 do
     local project=assert(io.open("game.project","r")):read("*a")
@@ -301,6 +328,22 @@ if not SKIP_REAL_LAP then
     plays=calls.play
     for _=1,120 do listener.sync(listener.main,k,false);engine.step(fresh,session,1/60) end
     check(rivals()==4 and layers()==2 and calls.play==plays+6,"a new engine state after a reload does the same")
+    -- the nearest four change: the rival that drops out lets go first, the newcomer starts in the SAME frame (the sound has only four voices)
+    audio.attach("race","main:/main#")
+    local sixth={};for key,v in pairs(session.karts[5]) do sixth[key]=v end
+    session.karts[6]=sixth;session.entries[6]=session.entries[5]                 -- a fifth rival (the harness grid has four)
+    for i=2,5 do local o=session.karts[i];o.x,o.z=-4+i,8+i*4 end                -- 12 to 28 m ahead
+    sixth.x,sixth.z,sixth.vx,sixth.vz,sixth.speed=0,32,0,0,0                    -- the farthest, still in earshot
+    local swap=engine.new(session,1)
+    for _=1,60 do listener.sync(listener.main,k,false);engine.step(swap,session,1/60) end
+    check(rivals()==4 and not swap.opponents[6],"five rivals in earshot, the four nearest play, the sixth kart does not")
+    local denied=voices.denied.same_sound
+    sixth.z=3                                                                   -- right next to the kart: now the nearest
+    listener.sync(listener.main,k,false);engine.step(swap,session,1/60)
+    check(voices.denied.same_sound==denied,"the swap is not refused for lack of a voice ("..(voices.denied.same_sound-denied).." refusals)")
+    check(swap.opponents[6] and voices.active[swap.opponents[6].serial]==swap.opponents[6] and rivals()==4,"the newcomer's loop runs in the same frame, still four rival voices")
+    check(swap.failed==0,"and the engine counted no failed start")
+    session.karts[6]=nil;session.entries[6]=nil
     -- a start that is refused is retried calmly
     audio.attach("race","main:/main#")
     behaviour.play_returns="error"

@@ -3,6 +3,17 @@ local gimmicks=require "game.core.track.gimmicks"
 local listener=require "game.core.audio.listener"
 local M={}
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
+M.RETRY=.25
+-- The loop of an emitter or a layer: its running voice, else a new one. A start the sound refuses (two emitters of a sound that has one voice, e.g. crowd_stage: the second was asked for in every
+-- frame, 300 refusals in 5 s on the recorded lap) is tried again in M.RETRY seconds, not every frame.
+function M.start_loop(owner,sound_id,dt)
+    local h=owner.handle
+    if h and audio.voices.active[h.serial]==h then return h end
+    if (owner.wait or 0)>0 then owner.wait=owner.wait-dt;return nil end
+    h=audio.start_loop(sound_id,owner)
+    if not h then owner.wait=M.RETRY end
+    return h
+end
 -- Gain (from the distance to the kart) and pan (from the camera's heading) of a world sound; see audio/listener.lua. Until S4-13 the pan used the kart's local +x axis, which is the screen's LEFT.
 function M.spatial(player,position,radius) return listener.ambient(player,position,radius) end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
@@ -69,7 +80,7 @@ function M.step(state,session,dt)
     for id,layer in pairs(state.layers) do
         layer.gain=smooth(layer.gain,target[id] or 0,dt,config.fade_seconds or .75)
         if layer.gain>.008 then
-            layer.handle=audio.start_loop(id,layer) or layer.handle
+            layer.handle=M.start_loop(layer,id,dt)
             audio.set_loop_gain(layer.handle,layer.gain)
         else audio.stop_loop(layer.handle);layer.handle=nil end
     end
@@ -84,7 +95,7 @@ function M.step(state,session,dt)
     for n,e in ipairs(nearest) do
         e.gain=smooth(e.gain,n<=2 and e.target or 0,dt,.3)
         if e.gain>.01 then
-            e.handle=audio.start_loop(e.rule.sound,e) or e.handle
+            e.handle=M.start_loop(e,e.rule.sound,dt)
             audio.set_loop_gain(e.handle,e.gain);audio.set_loop_pan(e.handle,e.pan)
         else audio.stop_loop(e.handle);e.handle=nil end
     end

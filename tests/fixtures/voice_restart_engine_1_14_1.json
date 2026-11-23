@@ -1,0 +1,191 @@
+{
+ "note": "Recorded 2026-11-23 in the real Defold 1.14.1 engine: ./tools/defold audio-smoke --mode fixture with RIFF_VOICE_PROBE=restart | restart_coop (game/main/voice_probe.lua): the race is paused and restarted from the pause menu three times (the shell retry command); after each restart the free sound instances are counted against the registry. solo_without_the_fix is the same scenario with the resume-before-stop line of voices.lua removed (the state of the game before S4-14).",
+ "runs": {
+  "solo_fixed": {
+   "measures": [
+    {
+     "k": 0,
+     "mode": "solo",
+     "free": 38,
+     "registry": 10,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 1,
+     "mode": "solo",
+     "free": 39,
+     "registry": 9,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 2,
+     "mode": "solo",
+     "free": 39,
+     "registry": 9,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 3,
+     "mode": "solo",
+     "free": 39,
+     "registry": 9,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    }
+   ],
+   "summary": {
+    "baseline": 0,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "stranded": 0,
+    "mode": "solo"
+   }
+  },
+  "coop_fixed": {
+   "measures": [
+    {
+     "k": 0,
+     "mode": "coop",
+     "free": 37,
+     "registry": 11,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 1,
+     "mode": "coop",
+     "free": 37,
+     "registry": 11,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 2,
+     "mode": "coop",
+     "free": 37,
+     "registry": 11,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 3,
+     "mode": "coop",
+     "free": 37,
+     "registry": 11,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    }
+   ],
+   "summary": {
+    "baseline": 0,
+    "after": [
+     0,
+     0,
+     0
+    ],
+    "stranded": 0,
+    "mode": "coop"
+   }
+  },
+  "solo_without_the_fix": {
+   "measures": [
+    {
+     "k": 0,
+     "mode": "solo",
+     "free": 38,
+     "registry": 10,
+     "unmanaged": 0,
+     "stale": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 1,
+     "mode": "solo",
+     "free": 30,
+     "registry": 8,
+     "unmanaged": 10,
+     "stale": 0,
+     "unconfirmed": 10,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 2,
+     "mode": "solo",
+     "free": 22,
+     "registry": 8,
+     "unmanaged": 18,
+     "stale": 0,
+     "unconfirmed": 18,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    },
+    {
+     "k": 3,
+     "mode": "solo",
+     "free": 14,
+     "registry": 8,
+     "unmanaged": 26,
+     "stale": 0,
+     "unconfirmed": 26,
+     "play_failures": 0,
+     "stop_failures": 0,
+     "duplicates": 0
+    }
+   ],
+   "summary": {
+    "baseline": 0,
+    "after": [
+     10,
+     18,
+     26
+    ],
+    "stranded": 26,
+    "mode": "solo"
+   }
+  }
+ }
+}

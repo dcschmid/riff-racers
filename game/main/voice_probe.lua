@@ -8,7 +8,9 @@ local M={}
 local function log(fmt,...) print("VOICE_API "..string.format(fmt,...)) end
 local function mark(self,name) print(string.format("VOICE_MARK name=%s t=%.3f",name,self.time)) end
 
-function M.new() return {time=0,step=0,ids={},calls={},done={},failures=0,flood={}} end
+-- mode "1": the API protocol below. mode "restart" / "restart_coop": the race is paused and restarted from the pause menu three times (the shell's own `retry` command, the path the
+-- pause menu takes), counting after each restart how many sound instances the engine still has FREE; "restart_coop" first switches the next race to co-op.
+function M.new(mode) return {time=0,step=0,ids={},calls={},done={},failures=0,flood={},mode=mode or "1",measured={}} end
 
 local function check(self,ok,what) if not ok then self.failures=self.failures+1;log("FAIL %s",what) end end
 local function try(self,label,fn,...)
@@ -35,8 +37,128 @@ local AT={start=1.0,a_pervoice_gain=3.0,b_pervoice_pan=5.0,a_component_propertie
     leak_a=47.0,check_a=48.0,check_a_stop=49.5,leak_b=50.0,check_b=51.0,check_b_stop=52.5,leak_c=53.0,check_c=54.0,check_c_stop=55.5,cost=57.0,finish=60.0}
 local LADDER={v1=.05,v2=.1,v3=.2,v4=.4,c1=.05,c2=.1,c3=.2,c4=.4}
 
+local RESTART_AT={start=1.0,pre_0=2.2,measure_0=3.0,measure_0_stop=4.5,measure_0_report=5.3,pause_1=6.0,retry_1=7.5,pre_1=13.3,measure_1=14.0,measure_1_stop=15.5,measure_1_report=16.3,
+    pause_2=17.0,retry_2=18.5,pre_2=24.3,measure_2=25.0,measure_2_stop=26.5,measure_2_report=27.3,pause_3=28.0,retry_3=29.5,pre_3=35.3,measure_3=36.0,measure_3_stop=37.5,measure_3_report=38.3,finish=40.0}
+local RESTART_ORDER={"start","pre_0","measure_0","measure_0_stop","measure_0_report","pause_1","retry_1","pre_1","measure_1","measure_1_stop","measure_1_report","pause_2","retry_2","pre_2","measure_2","measure_2_stop","measure_2_report",
+    "pause_3","retry_3","pre_3","measure_3","measure_3_stop","measure_3_report","finish"}
+
+local function restart_step(self,session,dt,state)
+    local action=RESTART_ORDER[self.step+1]
+    if not action or self.time<RESTART_AT[action] then return end
+    self.step=self.step+1
+    local bank=audio.voices.banks.race
+    local url_c=bank and bank.prefix..sounds.disc_sizzle.components[2]
+    if action=="start" then
+        mark(self,action)
+        -- the shell's retry command needs a track and the launch description a pause menu would have made
+        local app=require "game.app.state"
+        app.launch=app.launch or {track_id="iron_chorus",difficulty="headliner",assists={},mode="solo"}
+        if self.mode=="restart_coop" then app.launch.mode="coop";log("RESTART the next race is co-op") end
+        log("RESTART mode=%s launch mode=%s session mode=%s",self.mode,tostring(app.launch.mode),tostring(session.mode))
+        if self.mode=="restart_coop" then msg.post("#","shell_control",{command="retry"});self.time=self.time+0 end
+    elseif action:sub(1,4)=="pre_" then
+        -- the count of free instances saturates them for a moment: nothing new may start meanwhile (a managed voice refused at that moment would never answer), so the race is paused.
+        -- A stop that is still on its way when the component is paused waits for the resume (measured: once in four runs, one rival loop that had just made room for a newcomer on its component),
+        -- so the pause waits until no stop is in flight (at most 2 s).
+        if next(audio.voices.stopping) and self.time<RESTART_AT[action]+2 then self.step=self.step-1;return end
+        msg.post("#","shell_control",{command="pause"})
+    elseif action:sub(1,8)=="measure_" and action:sub(-5)~="_stop" and action:sub(-7)~="_report" then
+        local k=tonumber(action:sub(9))
+        mark(self,action)
+        local list={}
+        for i=1,60 do local ok,id=pcall(sound.play,url_c,{gain=0,pan=0,speed=1},callback(self,"M"..k.."_"..i));if ok and type(id)=="number" then list[#list+1]=id end end
+        self.measured[k]={ids=list,registry=audio.voices.count(),mode=session.mode,loops=audio.debug().loops}
+    elseif action:sub(-5)=="_stop" then
+        local k=tonumber(action:sub(9,9))
+        for _,id in ipairs(self.measured[k].ids) do pcall(sound.stop,url_c,{play_id=id}) end
+    elseif action:sub(-7)=="_report" then
+        local k=tonumber(action:sub(9,9))
+        local free=0
+        for _,c in ipairs(self.calls) do if c.message=="sound_stopped" and c.label:match("^M"..k.."_") then free=free+1 end end
+        local m=self.measured[k]
+        m.free=free;m.unmanaged=(48-free)-m.registry
+        for id,count in pairs(audio.voices.denied_by) do log("RESTART refused starts (max_voices reached): %s x%d",id,count) end
+        for key,count in pairs(audio.voices.unconfirmed_by) do log("RESTART stops never answered: %s x%d",key,count) end
+        for id,stop in pairs(audio.voices.stopping) do log("RESTART stop still waiting: play_id=%s %s",tostring(id),tostring(stop.sound)) end
+        local report=audio.voices.audit()
+        log("RESTART_MEASURE k=%d session_mode=%s free_instances=%d registry_voices=%d unmanaged_instances=%d stale_callbacks=%d stop_unconfirmed=%d play_failures=%d stop_failures=%d duplicates=%d",
+            k,tostring(m.mode),free,m.registry,m.unmanaged,report.stale_callbacks,report.unconfirmed_stops,report.play_failures,report.stop_failures,report.duplicate_components+report.duplicate_owners)
+    elseif action:sub(1,6)=="pause_" then
+        mark(self,action);msg.post("#","shell_control",{command="pause"})
+    elseif action:sub(1,6)=="retry_" then
+        mark(self,action);log("RESTART retry from the pause menu: bank paused=%s registry voices=%d",tostring(audio.voices.banks.race and audio.voices.banks.race.paused),audio.voices.count())
+        self.snapshot=self.snapshot or {}
+        for _,h in pairs(audio.voices.active) do
+            self.snapshot[h.play_id]=string.format("%s bank=%s paused=%s loop=%s category=%s",h.id,h.bank,tostring(h.paused),tostring(h.loop),h.category)
+            log("RESTART voice before the retry: play_id=%s %s",tostring(h.play_id),self.snapshot[h.play_id])
+        end
+        msg.post("#","shell_control",{command="retry"})
+    elseif action=="finish" then
+        mark(self,action)
+        local base=self.measured[0].unmanaged
+        local leaked=0
+        for k=1,3 do if self.measured[k].unmanaged>base then leaked=math.max(leaked,self.measured[k].unmanaged-base) end end
+        log("RESTART_SUMMARY baseline_unmanaged=%d after_1=%d after_2=%d after_3=%d stranded=%d session_mode_last=%s",base,self.measured[1].unmanaged,self.measured[2].unmanaged,self.measured[3].unmanaged,leaked,tostring(session.mode))
+        check(self,leaked==0,"restarting from the pause menu strands no sound instance")
+        check(self,self.mode~="restart_coop" or session.mode=="coop","the restarted race is co-op")
+        print(self.failures==0 and "VOICE_API_PASS" or "VOICE_API_FAIL")
+        print("AUDIO_FIXTURE_PASS voice_probe_restart")
+        sys.exit(self.failures==0 and 0 or 1)
+    end
+end
+
+-- mode "samecomponent": a voice is stopped and a new one started on the SAME component in the same frame (what a swap of the nearest rivals does), ten times, each voice living at least 0.4 s;
+-- the answers to the stops and the free instances afterwards are counted: does the engine answer every stop, and does any instance stay behind? The second part starts and stops a voice in
+-- the SAME frame (never done by the game: it only shows what the engine does with it).
+local SAME_AT={quiet=0.2,base=1.0,base_stop=2.5,start=3.0,final_stop=8.4,after=9.2,after_stop=10.7,instant=11.2,after2=12.2,after2_stop=13.7,finish=14.6}
+local SAME_ORDER={"quiet","base","base_stop","start","swap_1","swap_2","swap_3","swap_4","swap_5","swap_6","swap_7","swap_8","swap_9","swap_10","final_stop","after","after_stop","instant","after2","after2_stop","finish"}
+for i=1,10 do SAME_AT["swap_"..i]=3.0+0.5*i end
+local function same_component_step(self,session,dt,state)
+    local action=SAME_ORDER[self.step+1]
+    if not action or self.time<SAME_AT[action] then return end
+    self.step=self.step+1
+    local bank=audio.voices.banks.race
+    local url_b=bank and bank.prefix..sounds.engine_opponent.components[2]
+    local url_c=bank and bank.prefix..sounds.disc_sizzle.components[2]
+    local function flood(label)
+        local list={}
+        for i=1,60 do local ok,id=pcall(sound.play,url_c,{gain=0,pan=0,speed=1},callback(self,label..i));if ok and type(id)=="number" then list[#list+1]=id end end
+        return list
+    end
+    local function stop_all(list) for _,id in ipairs(list) do pcall(sound.stop,url_c,{play_id=id}) end end
+    local function answers(prefix) local n=0 for _,c in ipairs(self.calls) do if c.message=="sound_stopped" and c.label:match("^"..prefix.."%d") then n=n+1 end end return n end
+    if action=="quiet" then
+        audio.pause_bank("race",true);audio.pause_bank((session.world.audio or {}).bank or "iron_chorus",true);session.race.paused=true
+    elseif action=="base" then self.base_list=flood("SB")
+    elseif action=="base_stop" then stop_all(self.base_list)
+    elseif action=="start" then
+        self.previous=sound.play(url_b,{gain=0,pan=0,speed=1},callback(self,"SW0"));self.swaps=0
+    elseif action:sub(1,5)=="swap_" then
+        -- the same frame: stop the old voice, start the new one on the same component
+        sound.stop(url_b,{play_id=self.previous})
+        self.swaps=self.swaps+1
+        self.previous=sound.play(url_b,{gain=0,pan=0,speed=1},callback(self,"SW"..self.swaps))
+    elseif action=="final_stop" then sound.stop(url_b,{play_id=self.previous})
+    elseif action=="after" then self.after_list=flood("SA")
+    elseif action=="after_stop" then stop_all(self.after_list)
+    elseif action=="instant" then
+        -- a voice stopped in the very frame it was started
+        for i=1,10 do local id=sound.play(url_b,{gain=0,pan=0,speed=1},callback(self,"SI"..i));sound.stop(url_b,{play_id=id}) end
+    elseif action=="after2" then self.after2_list=flood("S2")
+    elseif action=="after2_stop" then stop_all(self.after2_list)
+    elseif action=="finish" then
+        log("SAMECOMPONENT swaps=10 answers_to_the_stops=%d (11 voices, each stopped once) free_before=%d free_after_swaps=%d instant_start_stop=10 answers=%d free_after_instant=%d",
+            answers("SW"),answers("SB"),answers("SA"),answers("SI"),answers("S2"))
+        print("VOICE_API_PASS")
+        print("AUDIO_FIXTURE_PASS voice_probe_samecomponent")
+        sys.exit(0)
+    end
+end
+
 function M.step(self,session,dt,state)
     self.time=self.time+dt
+    if self.mode=="samecomponent" then return same_component_step(self,session,dt,state) end
+    if self.mode~="1" then return restart_step(self,session,dt,state) end
     local bank=audio.voices.banks.race
     if not self.quiet then
         self.quiet=true
