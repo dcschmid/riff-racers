@@ -32,6 +32,17 @@ Dieselben drei Stücke (`wheel` = Rad abziehen, `ice` = Eiswand, `crowd` = Publi
 
 Bis zu Ihrem Hörergebnis ändere ich **keine** Produktionspresets und erzeuge keine neuen Kandidaten.
 
+### 0.3 Ergebnis des A/B-Tests (Inhaber, 2026-11-23, wörtlich)
+
+> „ice und wheel sind okay aber crowd geht gar nicht, hört sich gar nicht nach crowd an“
+
+| Gruppe | Befund | Was daraus folgt | Was offen bleibt |
+|---|---|---|---|
+| `wheel` (Rad abziehen), `ice` (Eiswand) | „okay“ | Unser Verdacht trägt nur zum Teil: der Robot-Klang ist bei **nichtstimmlichen Schlaggeräuschen** nicht mehr das Problem. | **Welche** Dateien gemeint sind, wurde nicht genannt (alle vier je Gruppe oder nur die ohne die alte Einstellung). Ohne diese Angabe ist **nicht entschieden**, ob cfg 1,0 und positive Formulierung nötig sind. **NOT DECIDED**, Rückfrage an den Inhaber. |
+| `crowd` (Publikum) | „geht gar nicht, klingt gar nicht nach Crowd“ | Kein Einstellungsfaktor hat gereicht (gilt, wenn keine der vier Varianten bestand). Publikum besteht aus vielen Stimmen; genau das ist für kleine Modelle mit wenigen Schritten das schwerste Material und passt zu dem früheren Robot-Eindruck (Stimmen als Vocoder-Klang). | Die drei Publikumsstücke (`crowd-start`, `crowd-last-lap`, `crowd-finish`, 5 Takes) bleiben `rejected`. **Eine Quelle für Publikum ist offen** (siehe Bericht, Entscheidung beim Inhaber). |
+
+Die Diagnose-Dateien sind **keine Kandidaten** (Werkzeugtest, Zweck `tooling_test`); das Register ändert sich durch dieses Ergebnis nicht. Keine Presets, keine neuen Kandidaten, keine Spieldateien geändert.
+
 | Lieferung | Inhalt |
 |---|---|
 | `sfx-candidates/manifest.csv` | das **Kandidatenregister**: eine Zeile je Take (10), 44 Spalten (Zweck, Auslöser, Prompt, Seed, Modell, GAF-Stand, Hash, Messwerte, Frühtest, Entscheidung, Prüfstand) |
