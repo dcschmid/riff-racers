@@ -7,6 +7,12 @@ local tyre_audio=require "game.core.audio.tyres"
 local drive_state=require "game.core.audio.drive_state"
 local M={bank=nil}
 local boundaries={.1,.25,.5,1,2,5,100}
+-- Dev-only recorder of the player's kart (racing.audio_state=1, never in a release): one AUDIO_STATE line per 50 ms with the raw controller fields, in the column order of
+-- tests/fixtures/audio_drive_state_*.csv. It only reads the kart. A missing throttle/brake (the 3 s countdown) is written as 0, like the fixtures.
+local function state_line(session,k,clock)
+    return string.format("AUDIO_STATE %.3f,%.4f,%.4f,%.4f,%.5f,%.4f,%.4f,%.4f,%.4f,%.3f,%.3f,%d,%.3f,%s,%d,%d,%.3f,%.3f,%.3f,%.3f,%s",clock,k.x or 0,k.y or 0,k.z or 0,k.yaw or 0,k.vx or 0,k.vy or 0,k.vz or 0,
+        k.speed or 0,k.throttle or 0,k.brake or 0,k.grounded and 1 or 0,k.airtime or 0,tostring(k.surface or "road"),k.drifting and 1 or 0,k.drift_tier or 0,k.charge or 0,k.boost_time or 0,k.boost_strength or 0,k.groove or 0,tostring(session.race.phase))
+end
 function M.new(session)
     M.bank=(session.world.audio or {}).bank
     audio.music_context={track_id=session.track.id,mureka=session.mureka}
@@ -18,6 +24,7 @@ function M.new(session)
     -- Read-only driving state of the human karts (S4-10): the adapter owns its snapshot, the kart is never written. Consumers (S4-11 and later) read state.drive[id].s.
     result.drive={[1]=drive_state.new()};result.drive_ctx={}
     if session.mode=="coop" then result.drive[2]=drive_state.new() end
+    result.record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1";result.record_clock=0;result.record_time=0
     result.debug={};return result
 end
 function M.step(state,session,dt)
@@ -37,8 +44,9 @@ function M.step(state,session,dt)
         intro.ducked=true;audio.music_hook("duck",{seconds=intro.rev_time+.1})
     end
     local started=socket.gettime()
-    engine.step(state.engine,session,dt);feedback.step(state.feedback,session,dt)
-    if state.engine2 then engine.step(state.engine2,session,dt);feedback.step(state.feedback2,session,dt) end
+    local drive1,drive2=state.drive[1],state.drive[2]
+    engine.step(state.engine,session,dt,drive1 and drive1.s);feedback.step(state.feedback,session,dt)
+    if state.engine2 then engine.step(state.engine2,session,dt,drive2 and drive2.s);feedback.step(state.feedback2,session,dt) end
     ambience.step(state.ambience,session,dt)
     weather_audio.step(state.weather,session,dt)
     tyre_audio.step(state.tyres,session,dt)
@@ -51,6 +59,15 @@ function M.step(state,session,dt)
     local debug=state.debug
     debug.speed,debug.low,debug.high,debug.pitch=state.engine.speed,state.engine.low,state.engine.high,state.engine.pitch
     debug.surface,debug.zone=state.feedback.surface,state.ambience.zone;session.audio_debug=debug
+    if state.record then
+        state.record_clock=state.record_clock+dt
+        if state.record_clock>=.05 then
+            state.record_clock=state.record_clock-.05
+            local k=session.karts[1]
+            state.record_time=state.record_time+.05
+            if type(k)=="table" then print(state_line(session,k,state.record_time)) end
+        end
+    end
     state.time=state.time+dt
     if state.time>=5 and require("game.core.build_info").dev_config("racing.audio_debug","0")=="1" then
         state.time=0;local d=audio.debug();local a=session.audio_debug

@@ -69,7 +69,7 @@ Zähler (`a.health`): `updates`, `missing[feld]`, `clamped[feld]`, `discontinuit
 |---|---|---|
 | `speed` | 80 m/s | Der schnellste Kart (`maximum_boost_speed` 38 × Faktoren, gemessen 35,8) liegt weit darunter; mehr ist ein schlechter Wert, kein schneller Kart |
 | `speed_norm` | 1,25 | `engine.lua` begrenzt auf 1,2, plus Rand |
-| `accel` / `yaw_rate` / `slip` | ±60 / ±12 / 40 | gemessen im echten Lauf: Beschleunigung −49 bis +39 m/s² (20-Hz-Aufnahme), Gierrate ±1,9 rad/s; **im 60-Hz-Lauf wurde keine Grenze berührt** |
+| `accel` / `yaw_rate` / `slip` | ±60 / ±12 / 40 | gemessen beim normalen Fahren, **Lua-Physik und echte Engine übereinstimmend**: Beschleunigung −49 bis +39 m/s², Gierrate ±1,9 rad/s, Querschlupf bis 9,5 m/s; **in 262 s Engine-Fahren (5250 Bilder) berührt nur ein Wandaufprall die Grenze** (siehe unten) |
 | `airtime`, `boost_time`, `boost_strength`, `charge` | 10, 10, 20, 10 | gemessen 1,1, 1,6, 10,5, 6,8 |
 | `groove` | 1000 | Welt-Daten (Metal: 100); der Adapter weist nur das Absurde ab |
 | Schrittweite `dt` | 0 bis 0,25 s | länger ist ein Stillstand (Fenster ziehen, Debugger): für dieses Bild wird nichts abgeleitet |
@@ -77,6 +77,8 @@ Zähler (`a.health`): `updates`, `missing[feld]`, `clamped[feld]`, `discontinuit
 | Sprung (Teleport) | größer als `max(4 m, 4 × erklärte Strecke + 2 m)` | Wiedereinsetzen, Boxen, Clipwechsel |
 
 Werte außerhalb werden **abgeschnitten und gezählt**, nicht verworfen.
+
+**Echte Engine (Bullet, `./tools/defold audio-smoke`, Iron Chorus, 3 Runden, 262 s, AI-Fahrer; Aufnahme mit `racing.audio_state=1`):** 5250 Bilder bei 20 Hz, **0** fehlende Werte, **0** Sprünge, Flanken Drift 29, Abheben 3, Boost 38; Spitze 35,9 m/s, Abhebezeit 1,15 s, Boost 1,63 s, Boost-Stärke 10,5, Ladung 6,85, Drift-Stufe 3, Groove 100. **Eine** echte Wandberührung (Tempo 14,7 → 7,5 m/s in einem 50-ms-Bild, roh −143 m/s²) sättigt die geglättete Beschleunigung für **2 Bilder** an der Grenze −60; sie wird als `clamped.accel` gezählt und bleibt im Schnappschuss ±60. Das ist gewollt: die Grenze ist hier eine **Sättigung** („hart gebremst“), kein Fehler; die Aufprallstärke selbst liefert das Kontaktereignis, nicht `accel`. `speed_norm` erreicht im Boost die Grenze 1,25 (35,9 / 25 = 1,44), das ist Absicht (wie das 1,2 in `engine.lua`) und wird nicht gezählt.
 
 ## 5. Fehlende Werte, Rennstart, Pause, Wiedergabe (die Regeln)
 
@@ -97,21 +99,27 @@ Werte außerhalb werden **abgeschnitten und gezählt**, nicht verworfen.
 
 ## 7. Anbindung und Kosten
 
-`audio/session.lua` erzeugt je Menschen-Kart einen Adapter (`state.drive[1]`, im Koop `[2]`) und aktualisiert ihn **auch unter Pause** (der Rennzustand kommt aus `session.race`). Keine bestehende Audio-Datei liest ihn bisher; **S4-11 und S4-12** hängen sich an `state.drive[id].s`. Der Adapter legt je Bild **keine neue Tabelle** an (Schnappschuss, Flanken und Verlauf werden wiederverwendet); gemessener Mehraufwand im Engine-Lauf **rund 0,02 ms je Audio-Schritt im Mittel** (`04-engine-audio.md` §5). Die Gegner (`session.karts[2…]`) sind **nicht** angebunden (Aufgabe von S4-15).
+`audio/session.lua` erzeugt je Menschen-Kart einen Adapter (`state.drive[1]`, im Koop `[2]`) und aktualisiert ihn **auch unter Pause** (der Rennzustand kommt aus `session.race`). **`engine.lua` liest ihn seit der Härtung** (`engine.step(state, session, dt, snapshot)`: Tempo, Gas, Boost, Boden kommen aus dem Schnappschuss, bei ungültigem oder fehlendem Schnappschuss liest es das Kart selbst mit Ersatzwerten; mit vollständigen Daten ist der Klang **bit-gleich** zu vorher, §8). Sonst liest ihn noch keine Audio-Datei; **S4-11 und S4-12** hängen sich an `state.drive[id].s`. Der Adapter legt je Bild **keine neue Tabelle** an (Schnappschuss, Flanken und Verlauf werden wiederverwendet); gemessener Mehraufwand im Engine-Lauf **rund 0,02 ms je Audio-Schritt im Mittel** (`04-engine-audio.md` §5). Die Gegner (`session.karts[2…]`) sind **nicht** angebunden (Aufgabe von S4-15).
 
 ## 8. Tests und Harness
 
 ```bash
-.cache/ui-qa/bin/python -m unittest tests.test_audio_drive_state      # 4 Fälle, ca. 23 s; Lua-Lauf 1: Referenz (Lua 5.4) mit echter Runde, Lauf 2: LuaJIT (die Maschine der Engine) ohne die langsame Runde
-# Neu aufzeichnen (nur wenn der Kart-Zustand sich absichtlich ändert):
+.cache/ui-qa/bin/python -m unittest tests.test_audio_drive_state      # 7 Fälle, ca. 35 s; Lua-Lauf 1: Referenz (Lua 5.4) mit echter Runde, Lauf 2: LuaJIT (die Maschine der Engine) ohne die langsame Runde
+# Die Motor-Eingaben (engine.lua) sind in tests/audio_engine_inputs.lua und laufen im selben Modul.
+# Echte Engine neu aufzeichnen (dauert ca. 6 Minuten, Radeon, Null-Senke):
+#   RIFF_AUDIO_STATE=1 RIFF_AUDIO_EVIDENCE=$PWD/build/audio-evidence-s410-state ./tools/defold audio-smoke
+#   die AUDIO_STATE-Zeilen des Logs ergeben die Fixtures (Spalten wie die der Lua-Fixture)
+# Lua-Physik neu aufzeichnen (nur wenn der Kart-Zustand sich absichtlich ändert):
 #   RECORD_AUDIO_STATES="tests/fixtures/audio_drive_state_iron_chorus.csv" gesetzt vor tests/audio_drive_state.lua (siehe Kopf der Datei)
 ```
 
-Der Harness hat drei Eingaben: **synthetische Folgen** (reine Verträge), **die echte Physik** (`tests/lap_harness.lua`: der echte Kart-Controller mit dem Bot, headless, 60 Hz) und **eine aufgezeichnete Folge** (`tests/fixtures/audio_drive_state_iron_chorus.csv`: 1597 Zeilen, 20 Hz, eine ganze Runde, **unverarbeitet**), dieselbe auch **beschädigt** (6 % Felder gelöscht, 2 % NaN/inf, deterministisch): der Adapter wirft nie, liefert keinen Wert außerhalb der Grenzen und meldet nur eine Handvoll Zeilen.
+Der Harness hat drei Eingaben: **synthetische Folgen** (reine Verträge), **die echte Physik** (`tests/lap_harness.lua`: der echte Kart-Controller mit dem Bot, headless, 60 Hz) und **eine aufgezeichnete Folge** (`tests/fixtures/audio_drive_state_iron_chorus.csv`: 1597 Zeilen, 20 Hz, eine ganze Runde, **unverarbeitet**), dieselbe auch **beschädigt** (6 % Felder gelöscht, 2 % NaN/inf, deterministisch): der Adapter wirft nie, liefert keinen Wert außerhalb der Grenzen und meldet nur eine Handvoll Zeilen. Dazu **zwei Aufnahmen der echten Engine** (`tests/fixtures/audio_drive_state_engine_iron_chorus.csv`: 1800 Zeilen, die ersten 90 s mit Startzählung; `…_engine_wallhit.csv`: 201 Zeilen um den echten Wandaufprall): Flanken gleich den Zeilen der Datei, keine Sprünge, nichts außerhalb der Grenzen, beim normalen Fahren nichts abgeschnitten und nichts fehlend, beim Aufprall genau die gezählte Sättigung (`tests/audio_drive_state.lua` §9).
+
+**Motor-Eingaben** (`tests/audio_engine_inputs.lua`): auf **jedem der 4792 Bilder** der echten Lua-Runde und auf **allen 1800 Zeilen** der Engine-Aufnahme sind Tonhöhe und beide Schichtpegel mit und ohne Schnappschuss **bit-gleich**; 637 beschädigte Eingaben (fehlend, NaN, inf, falscher Typ, kaputte Höchstgeschwindigkeit/Schrittweite) und acht beschädigte Sitzungsteile erzeugen keinen Fehler; das alte, ungeschützte `engine.lua` fällt an diesem Test durch (Gegenprobe).
 
 ## 9. Grenzen dieses Pakets (ehrlich)
 
 * **Nicht im Engine-Lauf der Wiedergabe** getestet (Riff Rewind spielt über `rewind/audio.lua` und baut seine eigene Szene; der Adapter ist dort nicht angebunden): nur durch `ctx.replay` im Test abgedeckt, **NOT TESTED** in der Engine.
 * **Koop** (zwei Adapter) ist im Code, aber **nicht** durch eine Koop-Runde getestet (`NOT TESTED`).
 * **Gegner** sind nicht angebunden (S4-15).
-* **Unwägbarkeit:** die Aufnahme stammt vom Bot im Lauf-Harness (reine Lua-Physik ohne Bullet); die Wandkontakte der Engine (Bullet) können andere Spitzen liefern; die Grenzen lassen darauf Luft (Beschleunigung ±60 gegen gemessen −49 bis +39).
+* **Echte Engine:** aufgezeichnet und geprüft (AI-Fahrer, ein Rennen, eine Wandberührung); **nicht** aufgezeichnet sind Fahrten mit mehreren Wandkontakten, Wasser/Gras-Flächen, Boxengasse mit Spielerhalt (`NOT MEASURED`: der Bot hält nicht an). Die Aufprall-Beschleunigung wird bewusst gesättigt, nicht gemessen.

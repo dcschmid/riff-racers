@@ -12,8 +12,8 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 import lua_suite  # noqa: E402
 
 
-def run_lane(prefix, interpreter=None):
-    source = lua_suite.PRELUDE + prefix + "package.path='./?.lua;'..package.path\nrequire 'tests.audio_drive_state'"
+def run_lane(prefix, interpreter=None, module='tests.audio_drive_state'):
+    source = lua_suite.PRELUDE + prefix + "package.path='./?.lua;'..package.path\nrequire '" + module + "'"
     saved = os.environ.get('RIFF_QA_LUA')
     if interpreter:
         os.environ['RIFF_QA_LUA'] = interpreter
@@ -41,6 +41,19 @@ class DriveStateAdapter(unittest.TestCase):
         self.assertEqual(0, code, output[-1500:])
         self.assertIn('AUDIO DRIVE STATE PASS', output)
 
+    def test_engine_reads_through_the_adapter_and_survives_damaged_karts(self):
+        """engine.lua: the sound is bit-identical with and without the snapshot on a real lap, and no damaged input raises."""
+        code, output = run_lane('', module='tests.audio_engine_inputs')
+        self.assertEqual(0, code, output[-1500:])
+        self.assertIn('AUDIO ENGINE INPUTS PASS', output)
+        self.assertIn('bit-identical sound on', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_engine_inputs_under_the_engine_vm(self):
+        code, output = run_lane('SKIP_REAL_LAP=true\n', 'luajit -joff', 'tests.audio_engine_inputs')
+        self.assertEqual(0, code, output[-1500:])
+        self.assertIn('AUDIO ENGINE INPUTS PASS', output)
+
     def test_the_adapter_never_writes_to_gameplay(self):
         """Static guard next to the runtime proof in the Lua test (a kart whose every assignment raises): no assignment through `kart`, `session` or `race`, and no require."""
         import re
@@ -55,6 +68,16 @@ class DriveStateAdapter(unittest.TestCase):
         self.assertTrue(lines[0].startswith('# S4-10 recorded fixture'))
         self.assertIn('finished=true', lines[1])
         self.assertGreater(len(lines), 1500)
+
+    def test_the_real_engine_fixtures_are_recordings_of_the_engine(self):
+        for name, minimum in (('audio_drive_state_engine_iron_chorus.csv', 1700), ('audio_drive_state_engine_wallhit.csv', 150)):
+            lines = (ROOT / 'tests/fixtures' / name).read_text().splitlines()
+            self.assertIn('real engine', lines[0], name)
+            self.assertIn('Bullet 3D', lines[0], name)
+            self.assertTrue(lines[1].startswith('# expect rows='), name)
+            self.assertEqual(f'# expect rows={len(lines) - 3}', lines[1].split(' drift_start')[0], name)
+            self.assertGreater(len(lines) - 3, minimum, name)
+            self.assertEqual(21, len(lines[3].split(',')), name)
 
 
 if __name__ == '__main__':

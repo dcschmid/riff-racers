@@ -1,13 +1,13 @@
 # Sprint 4 (Audio) — S4-10: Motor-Audio und Fahrdaten-Adapter (`04-engine-audio.md`)
 
-Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Nur der Adapter ist neu**; der Motorklang selbst (`game/core/audio/engine.lua`) ist **unverändert**. Der Vertrag steht in `audio-state-contract.md`; dieses Dokument beschreibt, wie der Motorklang heute entsteht, was er von den Fahrdaten liest und was der Adapter für die Pakete S4-11 und S4-12 bereitstellt.
+Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. Der Adapter ist neu; `game/core/audio/engine.lua` ist **nur in den Eingaben geschützt** (Nachtrag, siehe §8): der Klang selbst ist **unverändert** (bit-gleich). Der Vertrag steht in `audio-state-contract.md`; dieses Dokument beschreibt, wie der Motorklang heute entsteht, was er von den Fahrdaten liest und was der Adapter für die Pakete S4-11 und S4-12 bereitstellt.
 
 Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln.
 
 ## 1. Kurzbefund
 
 1. **Der Motorklang bildet seine Tonhöhe aus Tempo und Gas, nicht aus einer Drehzahl.** Das Spiel kennt weder RPM noch Getriebe (`audio-state-contract.md` §1). Der Adapter **erfindet keine RPM**; er liefert `speed_norm`, `throttle`, `accel`, `forward_speed`, `grounded` und `boost` als gelesene oder abgeleitete Größen.
-2. **Die vorhandenen Leser sind ungeschützt:** `engine.lua` rechnet mit `kart.speed`, `kart.boost_time`, `kart.throttle or 0`; ein fehlendes `speed` oder `boost_time` ist ein Lua-Fehler im Audio-Schritt. **Real** fehlen `throttle` und `brake` vor dem ersten Controller-Schritt, **181 Bilder lang** (die 3-s-Startzählung); `throttle` fängt `engine.lua` per `or 0` ab, `brake` liest dort niemand.
+2. **Die vorhandenen Leser waren ungeschützt** (jetzt geschützt, §8): `engine.lua` rechnete mit `kart.speed`, `kart.boost_time`, `kart.throttle or 0`; ein fehlendes `speed` oder `boost_time` war ein Lua-Fehler im Audio-Schritt. **Real** fehlen `throttle` und `brake` vor dem ersten Controller-Schritt, **181 Bilder lang** (die 3-s-Startzählung); `throttle` fängt `engine.lua` per `or 0` ab, `brake` liest dort niemand.
 3. **Der Adapter ist angebunden und unhörbar:** `audio/session.lua` hält je Menschen-Kart einen Adapter; kein Ton hängt davon ab. Die Anbindung kostet im Engine-Lauf **rund 0,02 ms je Audio-Schritt im Mittel** (§5).
 4. **Gameplay-Diff:** dieselbe echte Runde mit und ohne Adapter endet **identisch** (Rennuhr, Rundenzeit, Spitze, Groove, jedes Kart-Feld).
 
@@ -49,6 +49,7 @@ Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURE
 | Beschädigte Aufnahme | 6 % der Felder gelöscht, 2 % NaN/inf: **kein Fehler**, **kein** Wert außerhalb der Grenzen, höchstens 16 Meldungen |
 | Quick-Validierung | `./tools/validate --quick` besteht: 689 Python-Tests, Lua-Teil Exit 0 |
 | Engine-Lauf (`./tools/defold audio-smoke`, 3 Runden, echte Wiedergabe) | siehe §5 |
+| Echte Engine aufgezeichnet (Bullet, 262 s, 5250 Bilder, 20 Hz) | Replay durch den Adapter: 0 fehlend, 0 Sprünge, 0 außerhalb der Grenzen, normales Fahren −49 bis +39 m/s² wie in der Lua-Physik; ein Wandaufprall sättigt `accel` an ±60 (2 Bilder, gezählt); Details im Vertrag §4 |
 
 ## 5. Engine-Lauf: Wirkung der Anbindung (gemessen)
 
@@ -64,9 +65,9 @@ Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURE
 
 ## 6. Risiken und offene Punkte
 
-1. Die Aufnahme stammt aus der **Lua-Physik des Lauf-Harness** (ohne Bullet); die Engine kann bei Wandkontakten andere Spitzen liefern. Die Grenzen haben Luft (Beschleunigung ±60 gegen −49 bis +39 gemessen).
+1. Die Aufnahmen stammen jetzt **auch aus der echten Engine** (Bullet), mit einem AI-Fahrer und **einer** Wandberührung; mehr Wandkontakte, Wasser/Gras und Boxenhalt des Spielers sind `NOT MEASURED`. Die Sättigung bei Aufprall ist gewollt und gezählt.
 2. **Koop, Wiedergabe (Riff Rewind) und Gegner** sind nicht im Engine-Lauf getestet (`NOT TESTED`); der Wiedergabe-Pfad ist nur über `ctx.replay` im Test abgedeckt.
-3. `engine.lua` ist weiter **ungeschützt**; es wurde bewusst nicht umgebaut (S4-11 ersetzt die Schichten ohnehin und soll auf dem Adapter aufbauen).
+3. `engine.lua` ist **geschützt** (§8). Die Schichtgewichte sind unverändert; S4-11 baut auf dem Schnappschuss auf.
 4. Keine RPM: wer eine Drehzahl hören will, muss sie in S4-11/S4-12 ableiten und gegen das Ohr prüfen (die Messung kann „klingt wie ein Motor“ nicht beurteilen).
 
 ## 7. Befehle und Rollback
@@ -76,4 +77,20 @@ Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURE
 ./tools/defold audio-smoke        # Engine-Lauf
 ```
 
-**Rollback:** `game/core/audio/drive_state.lua`, `tests/audio_drive_state.lua`, `tests/test_audio_drive_state.py`, `tests/fixtures/audio_drive_state_iron_chorus.csv` und diese zwei Dokumente löschen und die drei Blöcke in `game/core/audio/session.lua` entfernen (`git revert` der S4-10-Commits). Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.
+**Rollback:** `game/core/audio/drive_state.lua`, `tests/audio_drive_state.lua`, `tests/test_audio_drive_state.py`, `tests/fixtures/audio_drive_state_iron_chorus.csv` und diese zwei Dokumente löschen und die Blöcke in `game/core/audio/session.lua` entfernen (`git revert` der S4-10-Commits). Für den Nachtrag allein: `game/core/audio/engine.lua`, `game/core/audio/session.lua` (Aufnahmeschalter, Schnappschuss an `engine.step`), `tools/validation/audio_probe.py`, `tests/audio_engine_inputs.lua`, `tests/test_audio_drive_state.py` und `tests/audio_drive_state.lua` per `git revert` des Nachtrag-Commits zurücknehmen und `tests/fixtures/audio_drive_state_engine_*.csv` löschen. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.
+
+## 8. Nachtrag: `engine.lua` geschützt, Aufnahme der echten Engine
+
+**`engine.lua`** (`M.parameters(state, kart, maximum, dt, snap)`, `M.step(state, session, dt, snap)`):
+
+| Fall | Verhalten |
+|---|---|
+| Schnappschuss gültig (`snap.valid`) | Tempo, Gas, Boost, Boden kommen aus `snap` (geschützt, nie fehlend, abgeschnitten) |
+| kein/ungültiger Schnappschuss (Wiedergabe-Szene, Tests) | das Kart wird einzeln gelesen: fehlende oder nicht endliche Zahl = 0, fehlender Boost = keiner, fehlendes `grounded` = am Boden |
+| `maximum` kaputt oder ≤ 0 | 25 (wie der Adapter), `dt` kaputt oder negativ = 0 |
+| kein Kart, keine Profile/Tuning in der Sitzung | `step` kehrt ohne Fehler zurück, die Schleifen behalten ihre letzten Werte |
+| Gegner ohne Lage oder mit NaN | wird übersprungen, die anderen behalten ihre Schleife; ein fehlendes `speed` zählt 0 |
+
+Mit vollständigen, gültigen Daten rechnet `engine.lua` **dieselben Formeln wie vorher** (Test: bit-gleich, `audio-state-contract.md` §8). `session.lua` reicht `state.drive[id].s` an `engine.step` (Koop: je Spieler). Keine Spielregel, kein Ton und kein Asset ändert sich.
+
+**Aufnahme der echten Engine:** `racing.audio_state=1` (nur Entwickler-Build, `build_info.dev_config`; `RIFF_AUDIO_STATE=1` für `audio_probe.py`) schreibt alle 50 ms eine Zeile `AUDIO_STATE …` mit den rohen Controller-Feldern des Spieler-Karts ins Log. Der Schalter liest nur; im Release ist er aus. Ergebnis des Laufs (`./tools/defold audio-smoke`, 262 s Aufnahme): `AUDIO PLAYBACK PASS`, **0 Fehlerzeilen**, Mittel des Audio-Schritts **0,167 ms** (95-%-Wert 0,50 ms, höchste Einzelzeit 6,6 ms), Aufnahme RMS −30,12 dB, Spitze −11,8 dBFS, 0 Samples am Anschlag. Das Mittel liegt im Bereich der drei früheren Läufe (0,152 / 0,159 / 0,170 ms, Schwankung zwischen Läufen nicht gemessen); die Aufnahme-Ausgabe (5250 `print`-Zeilen) ist darin enthalten.

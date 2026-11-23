@@ -38,6 +38,7 @@ try:
             if not preset.replace('_','').isalnum():raise ValueError('invalid weather preset')
             command+=['--config=racing.weather=on','--config=racing.weather_preset='+preset,'--config=racing.weather_log=1']
         if os.environ.get('RIFF_SOUNDTRACK_PROBE')=='1':command+=['--config=racing.soundtrack_probe=1']
+        if os.environ.get('RIFF_AUDIO_STATE')=='1':command+=['--config=racing.audio_state=1']      # S4-10: AUDIO_STATE lines of the player's kart in the log (dev recorder)
         if mode=='race':command+=['--config=racing.smoke=1']
         if mode=='music':command+=['--config=racing.music_probe=1','--config=racing.lap_probe='+pace,'--config=racing.lap_probe_laps='+str(laps)]
         if os.environ.get('RIFF_MUSIC_FULL_GRID')=='1':command+=['--config=racing.music_full_grid=1']

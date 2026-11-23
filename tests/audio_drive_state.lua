@@ -385,4 +385,60 @@ do
     check(a.health.updates==#rows,"every damaged frame was processed")
 end
 
-print("AUDIO DRIVE STATE PASS: "..checks.." checks: clamping, missing values, read-only proof, derived values, edges, pause/start/replay/teleport/bad steps, "..(SKIP_REAL_LAP and "no real lap (skipped), " or ("a real lap ("..stats.frames.." frames) with a gameplay diff, "))..  "a recorded fixture ("..#rows.." rows), a damaged recording")
+-- 9. recordings of the REAL ENGINE (Defold 1.14.1, Bullet 3D): the same checks on data that no Lua physics produced ---------------------------------------------------------
+-- tests/fixtures/audio_drive_state_engine_*.csv come from ./tools/defold audio-smoke with RIFF_AUDIO_STATE=1 (racing.audio_state=1, the dev recorder in audio/session.lua).
+local function load_fixture(path)
+    local handle=assert(io.open(path,"r"),"missing fixture "..path)
+    local expect,list,header={},{}
+    for line in handle:lines() do
+        if line:sub(1,1)=="#" then
+            local e=line:match("^# expect (.+)$")
+            if e then for key,v in e:gmatch("([%w_]+)=([^%s]+)") do expect[key]=v end end
+        elseif not header then header=line
+        else local f={};for v in line:gmatch("[^,]+") do f[#f+1]=v end;list[#list+1]=f end
+    end
+    handle:close()
+    return list,expect
+end
+local function replay(list,dt)
+    local a=drive.new()
+    local n={drift_start=0,liftoff=0,boost_start=0,discontinuity=0}
+    local worst={accel=0,yaw_rate=0,slip=0}
+    local out_of_range,countdown_driving=0,0
+    local frames={}
+    for _,f in ipairs(list) do
+        local s=drive.update(a,kart_of(f),{phase=f[21],maximum=25},dt)
+        for key in pairs(n) do if s.edge[key] then n[key]=n[key]+1 end end
+        worst.accel=math.max(worst.accel,math.abs(s.accel));worst.yaw_rate=math.max(worst.yaw_rate,math.abs(s.yaw_rate));worst.slip=math.max(worst.slip,s.slip)
+        if s.speed>L.speed or s.speed_norm>L.speed_norm or math.abs(s.accel)>L.accel or s.slip>L.slip or math.abs(s.yaw_rate)>L.yaw_rate or s.throttle<0 or s.throttle>1 or s.brake<0 or s.brake>1 or s.airtime>L.airtime then out_of_range=out_of_range+1 end
+        if f[21]=="countdown" and s.driving then countdown_driving=countdown_driving+1 end
+        frames[#frames+1]={accel=s.accel,speed=s.speed,reverse=s.reverse}
+    end
+    return a,n,worst,out_of_range,countdown_driving,frames
+end
+local engine_rows,engine_expect=load_fixture("tests/fixtures/audio_drive_state_engine_iron_chorus.csv")
+do
+    check(#engine_rows==tonumber(engine_expect.rows) and #engine_rows>1500,"the real-engine lap fixture is complete ("..#engine_rows.." rows)")
+    local a,n,worst,out_of_range,countdown_driving=replay(engine_rows,.05)
+    check(n.drift_start==tonumber(engine_expect.drift_start) and n.liftoff==tonumber(engine_expect.liftoff) and n.boost_start==tonumber(engine_expect.boost_start),
+        "real engine: the adapter's edges equal the transitions in the rows (drift "..n.drift_start..", liftoff "..n.liftoff..", boost "..n.boost_start..")")
+    check(n.discontinuity==0 and a.health.discontinuities==0,"real engine: no respawn or teleport is invented in a clean lap")
+    check(out_of_range==0,"real engine: no value outside its plausibility limit on any of the "..#engine_rows.." frames")
+    check(next(a.health.clamped)==nil and next(a.health.missing)==nil,"real engine: nothing was clamped and nothing was missing in normal driving")
+    check(worst.accel<=55 and worst.slip<20 and worst.yaw_rate<6,string.format("real engine: normal driving stays well inside the limits (|accel| %.1f of %d, slip %.1f of %d, yaw rate %.2f of %d)",worst.accel,L.accel,worst.slip,L.slip,worst.yaw_rate,L.yaw_rate))
+    check(countdown_driving==0,"the countdown is never 'driving'")
+    check(engine_rows[1][21]=="countdown" and engine_rows[#engine_rows][21]=="racing","the recording starts in the countdown and ends in the race")
+end
+-- a real wall impact: the speed falls from 14.7 to 7.5 m/s inside one 50 ms step (raw -143 m/s^2). The estimate is smoothed and saturates at the limit; that is counted, never hidden.
+do
+    local rows_hit,expect_hit=load_fixture("tests/fixtures/audio_drive_state_engine_wallhit.csv")
+    check(#rows_hit==tonumber(expect_hit.rows),"the wall-impact fixture is complete ("..#rows_hit.." rows)")
+    local a,n,worst,out_of_range,_,frames=replay(rows_hit,.05)
+    check(out_of_range==0 and worst.accel<=L.accel,"a real wall impact never pushes a value outside its limit")
+    check(a.health.clamped.accel and a.health.clamped.accel>=1 and a.health.clamped.accel<=4,"the impact saturates the acceleration estimate and the adapter counts it ("..tostring(a.health.clamped.accel).." frames)")
+    check(n.discontinuity==0,"an impact is a deceleration, not a teleport")
+    local last=frames[#frames]
+    check(last.speed<1 and not last.reverse,"the kart ends the slice standing, not reversing")
+end
+
+print("AUDIO DRIVE STATE PASS: "..checks.." checks: clamping, missing values, read-only proof, derived values, edges, pause/start/replay/teleport/bad steps, "..(SKIP_REAL_LAP and "no real lap (skipped), " or ("a real lap ("..stats.frames.." frames) with a gameplay diff, "))..  "a recorded fixture ("..#rows.." rows), a real-engine lap ("..#engine_rows.." rows) and a wall impact, a damaged recording")
