@@ -1,0 +1,66 @@
+{
+ "schema": "rr-cover-sources/1",
+ "note": "Excerpts of the project's own ACE-Step masters (licence L20), the sources of the GAF cover jobs. Kept in the candidate store, never in the game tree.",
+ "sources": {
+  "iron_chorus": {
+   "master": "assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav",
+   "master_sha256": "fcf2e1f289f9de7ddc8af8ef8a0ecfa66669250ab4febfd42b20941335d22c86",
+   "start_s": 47.96,
+   "length_s": 90.0,
+   "pulse_bpm": 110.0,
+   "window_mean_db": -20.7,
+   "whole_file_mean_db": -20.8,
+   "rule": "loudest window of the master by 4 s RMS blocks, intro and outro (8 s each) skipped, start snapped to the nearest beat of the measured pulse",
+   "file": "candidates/music-final-lap/_sources/iron_chorus.wav",
+   "sha256": "3c0190e396cda077704feb3110d957dcb99805192ce0480b66ef0de140029dc4"
+  },
+  "razorline_riot": {
+   "master": "assets/audio/source/gaf/w01_02_razorline_riot_phrase-v2.wav",
+   "master_sha256": "27756e0b54657d4aa31266b76025350b2ca77a63e57971065389e3f3b79ea747",
+   "start_s": 75.847,
+   "length_s": 90.0,
+   "pulse_bpm": 100.0,
+   "window_mean_db": -23.3,
+   "whole_file_mean_db": -23.9,
+   "rule": "loudest window of the master by 4 s RMS blocks, intro and outro (8 s each) skipped, start snapped to the nearest beat of the measured pulse",
+   "file": "candidates/music-final-lap/_sources/razorline_riot.wav",
+   "sha256": "52640c241b91cd77045b4bffcd82ebdc318d90ee4d0d55d4475c35cd26251b78"
+  },
+  "cathedral_of_ash": {
+   "master": "assets/audio/source/gaf/w01_03_into_the_cathedral_phrase-v2.wav",
+   "master_sha256": "3af0dc22e68d675f0066b718c7e831cb03be971354ea63a37ba8a92298e50b38",
+   "start_s": 88.083,
+   "length_s": 90.0,
+   "pulse_bpm": 95.0,
+   "window_mean_db": -19.8,
+   "whole_file_mean_db": -21.7,
+   "rule": "loudest window of the master by 4 s RMS blocks, intro and outro (8 s each) skipped, start snapped to the nearest beat of the measured pulse",
+   "file": "candidates/music-final-lap/_sources/cathedral_of_ash.wav",
+   "sha256": "1b2bde46aff362e73b7382ffaefad3fea1830313f76d8ca7d4c6509f35a25716"
+  },
+  "machine_reign": {
+   "master": "assets/audio/source/gaf/w01_04_thunderforge_phrase-v2.wav",
+   "master_sha256": "826006f643e14659371ff7e4e0dbf0c0ee574a42c4e152de26a6a7f4a86f5191",
+   "start_s": 79.964,
+   "length_s": 90.0,
+   "pulse_bpm": 60.0,
+   "window_mean_db": -20.6,
+   "whole_file_mean_db": -21.6,
+   "rule": "loudest window of the master by 4 s RMS blocks, intro and outro (8 s each) skipped, start snapped to the nearest beat of the measured pulse",
+   "file": "candidates/music-final-lap/_sources/machine_reign.wav",
+   "sha256": "50480967d95a1911eacf7681d5a1914b352390e819d32976be21154742afc566"
+  },
+  "frostfire_run": {
+   "master": "assets/audio/source/gaf/w01_05_frostfire_run_phrase-v2.wav",
+   "master_sha256": "7bc58d35f77f7a17d3132a9c8425fde59c8ffd1785942094a2fbf9ff43c544ca",
+   "start_s": 11.691,
+   "length_s": 90.0,
+   "pulse_bpm": 79.0,
+   "window_mean_db": -21.1,
+   "whole_file_mean_db": -21.2,
+   "rule": "loudest window of the master by 4 s RMS blocks, intro and outro (8 s each) skipped, start snapped to the nearest beat of the measured pulse",
+   "file": "candidates/music-final-lap/_sources/frostfire_run.wav",
+   "sha256": "f9685475382b2fe39cf90f52a1957dc71503df4b48c5ddc1c29d23aa8c08c124"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "rr-music-decisions/1",
+ "decided_by": "Claude (S4-08), from the measurements in manifest.csv; the owner has not heard anything yet",
+ "selection_rule": "A take is compatible when its tempo equals the base tempo within 3 % (half and double time count as the same pulse) and its key shares at least six of the seven scale notes with the base key (same, parallel, relative or close). For a sting only the key counts (it starts at an arbitrary phase of the results loop). Among compatible takes of a piece the longest is the candidate, ties go to the closer key; the others are reserves. A piece without a compatible take gets no candidate. Sound quality, vocals and fatigue are NOT measured and are decided by listening.",
+ "decisions": {
+  "mus-final-lap-iron-chorus-t1": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (F minor shares at most five of the seven scale notes with B minor). Measured: tempo 112.0 BPM vs base 110.0 (1.8 %, same pulse), key F minor vs base B minor (other), 59.6 s, text2music"
+  },
+  "mus-final-lap-razorline-riot-t1": {
+   "decision": "reserve",
+   "reason": "Compatible with its base cue but not chosen (a shorter or less closely related take of the same piece is the candidate). Measured: tempo 100.0 BPM vs base 100.0 (0.0 %, same pulse), key D major vs base B minor (relative), 60.0 s, text2music"
+  },
+  "mus-final-lap-cathedral-of-ash-t1": {
+   "decision": "reserve",
+   "reason": "Compatible with its base cue but not chosen (a shorter or less closely related take of the same piece is the candidate). Measured: tempo 190.0 BPM vs base 95.0 (0.0 %, double time), key C minor vs base F minor (close), 60.0 s, text2music"
+  },
+  "mus-final-lap-machine-reign-t1": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (D major shares at most five of the seven scale notes with A minor). Measured: tempo 60.0 BPM vs base 60.0 (0.0 %, same pulse), key D major vs base A minor (other), 59.6 s, text2music"
+  },
+  "mus-final-lap-frostfire-run-t1": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 160.0 BPM vs base 79.0 (1.3 %, double time), key C# major vs base C# minor (parallel), 59.6 s, text2music. Chosen because it is compatible and the longest of the compatible takes (the player returns to the race cue 2 s before a non-looping cue ends)."
+  },
+  "mus-sting-victory-t1": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (A# major shares at most five of the seven scale notes with D major). Measured: tempo 230.2 BPM vs base 100.0 (-7.9 %, same pulse (pulse 92.1)), key A# major vs base D major (other), 9.44 s, text2music"
+  },
+  "mus-sting-new-record-t1": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 143.6 BPM vs base 100.0 (7.7 %, double time (pulse 215.3)), key B minor vs base D major (relative), 9.44 s, text2music."
+  },
+  "mus-sting-reward-unlock-t1": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 223.1 BPM vs base 100.0 (11.5 %, double time), key G major vs base D major (close), 9.44 s, text2music."
+  },
+  "mus-final-lap-iron-chorus-t2": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (D# minor shares at most five of the seven scale notes with B minor). Measured: tempo 110.0 BPM vs base 110.0 (0.0 %, same pulse), key D# minor vs base B minor (other), 90.0 s, cover"
+  },
+  "mus-final-lap-razorline-riot-t2": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 100.0 BPM vs base 100.0 (0.0 %, same pulse), key F# minor vs base B minor (close), 90.0 s, cover. Chosen because it is compatible and the longest of the compatible takes (the player returns to the race cue 2 s before a non-looping cue ends)."
+  },
+  "mus-final-lap-cathedral-of-ash-t2": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 95.1 BPM vs base 95.0 (0.1 %, same pulse), key C# major vs base F minor (close), 90.0 s, cover. Chosen because it is compatible and the longest of the compatible takes (the player returns to the race cue 2 s before a non-looping cue ends)."
+  },
+  "mus-final-lap-machine-reign-t2": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (D major shares at most five of the seven scale notes with A minor). Measured: tempo 60.0 BPM vs base 60.0 (0.0 %, same pulse), key D major vs base A minor (other), 90.0 s, cover"
+  },
+  "mus-final-lap-frostfire-run-t2": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (B minor shares at most five of the seven scale notes with C# minor). Measured: tempo 79.0 BPM vs base 79.0 (0.0 %, same pulse), key B minor vs base C# minor (other), 90.0 s, cover"
+  },
+  "mus-sting-victory-t2": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 200.3 BPM vs base 100.0 (0.2 %, double time), key D major vs base D major (same), 9.84 s, text2music."
+  },
+  "mus-final-lap-iron-chorus-t3": {
+   "decision": "rejected",
+   "reason": "the key is unrelated to the base cue (G# major shares at most five of the seven scale notes with B minor). Measured: tempo 110.0 BPM vs base 110.0 (0.0 %, same pulse), key G# major vs base B minor (other), 90.0 s, cover"
+  },
+  "mus-final-lap-machine-reign-t3": {
+   "decision": "candidate",
+   "reason": "Compatible with its base cue. Measured: tempo 60.0 BPM vs base 60.0 (0.0 %, same pulse), key D minor vs base A minor (close), 90.0 s, cover. Chosen because it is compatible and the longest of the compatible takes (the player returns to the race cue 2 s before a non-looping cue ends)."
+  }
+ }
+}

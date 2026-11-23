@@ -1,0 +1,20 @@
+{
+  "prompt": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal or growls. Final-lap version of this same song: tremolo riffs and the bittersweet theme at full intensity from the first beat. Around 158 BPM in C# minor. Instrumental, no vocals, no choir, no spoken words.",
+  "seed": 860901042,
+  "generator": "acestep.cpp",
+  "task_type": "text2music",
+  "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+  "synth_model": "acestep-v15-sft-Q8_0.gguf",
+  "inference_steps": 0,
+  "shift": 0.0,
+  "duration_s": 60,
+  "bpm": 158,
+  "keyscale": "",
+  "timesignature": "",
+  "lm_temperature": 0.85,
+  "solver": "euler",
+  "output_format": "wav16",
+  "device": "CUDA0",
+  "file": "20261123-081652_instrumental-gothenburg-style-melodic-de.wav",
+  "created": "2026-11-23T08:17:05+01:00"
+}

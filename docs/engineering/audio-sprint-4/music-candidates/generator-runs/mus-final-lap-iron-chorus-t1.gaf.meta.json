@@ -1,0 +1,20 @@
+{
+  "prompt": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Final-lap version of this same song: the galloping riff returns at full intensity from the first beat, twin-lead hook, driving drums. Around 110 BPM in B minor. Instrumental, no vocals, no choir, no spoken words.",
+  "seed": 57476277,
+  "generator": "acestep.cpp",
+  "task_type": "text2music",
+  "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+  "synth_model": "acestep-v15-sft-Q8_0.gguf",
+  "inference_steps": 0,
+  "shift": 0.0,
+  "duration_s": 60,
+  "bpm": 110,
+  "keyscale": "",
+  "timesignature": "",
+  "lm_temperature": 0.85,
+  "solver": "euler",
+  "output_format": "wav16",
+  "device": "CUDA0",
+  "file": "20261123-081542_instrumental-1980s-nwobhm-and-traditiona.wav",
+  "created": "2026-11-23T08:15:57+01:00"
+}

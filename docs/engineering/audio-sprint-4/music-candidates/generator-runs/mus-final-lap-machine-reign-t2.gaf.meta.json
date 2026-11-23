@@ -1,0 +1,20 @@
+{
+  "prompt": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. Final-lap version of this same song: the galloping power-chord riffs and the harmonized twin-guitar hook at full intensity from the first beat, relentless double-kick. Instrumental, no vocals, no choir, no spoken words.",
+  "seed": 1151742698,
+  "generator": "acestep.cpp",
+  "task_type": "cover",
+  "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+  "synth_model": "acestep-v15-sft-Q8_0.gguf",
+  "inference_steps": 0,
+  "shift": 0.0,
+  "duration_s": 32,
+  "bpm": 0,
+  "keyscale": "",
+  "timesignature": "",
+  "lm_temperature": 0.85,
+  "solver": "euler",
+  "output_format": "wav16",
+  "device": "CUDA0",
+  "file": "20261123-082450_instrumental-european-melodic-power-meta.wav",
+  "created": "2026-11-23T08:25:07+01:00"
+}
