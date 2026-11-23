@@ -1,6 +1,6 @@
 {
  "preset": "music-final-lap",
- "version": 1,
+ "version": 2,
  "kind": "music",
  "generator": "gaf_acestep",
  "pack": "music-final-lap",
@@ -13,8 +13,8 @@
   "duration": 60
  },
  "prompt": {
-  "template": "{subject}. Instrumental, no vocals, no choir, no spoken words, seamless energetic final-lap intensity, driving double-kick drums, gritty guitars.",
-  "style": "Instrumental, no vocals, no choir, no spoken words, seamless energetic final-lap intensity, driving double-kick drums, gritty guitars."
+  "template": "{subject} Instrumental, no vocals, no choir, no spoken words.",
+  "style": "Instrumental, no vocals, no choir, no spoken words."
  },
  "delivery": {
   "channels_runtime": 2,
@@ -29,5 +29,5 @@
   "stage": "CLEAR",
   "ref": "L20"
  },
- "notes": "Do not replace the existing race cues. The caption subject must come from the track's existing music brief (docs/audio-production/catalog.json), not invent a new style."
+ "notes": "Do not replace the existing race cues. The caption subject must come from the track's existing music brief (docs/audio-production/catalog.json), not invent a new style. v2 (S4-08): the generic style words \"driving double-kick drums, gritty guitars\" are gone from the template because they contradict a doom or industrial track; the subject carries the full style of the track's own brief, the final-lap intensity and a tempo/key hint (a hint only: --bpm and key are not executed, the real values are measured). Tempo: --bpm is passed to ACE-Step and followed (S4-08 measurement: five hints, every one met within 2 % at some octave; the measured pulse may be half or double time). Key is NOT controllable per call (music.keyscale lives in the global gaf config, which this project does not change). Measure the real tempo and key with tools/audio_pipeline/music_measure.py (the GAF script gaf-quality.py is a coarse cross-check: integer BPM from 20 ms blocks)."
 }

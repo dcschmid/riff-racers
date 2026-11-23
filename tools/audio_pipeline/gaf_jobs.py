@@ -25,6 +25,7 @@ PRESET_DIR = SPRINT / 'gaf-presets'
 JOBS_DEFAULT = SPRINT / 'gaf-jobs.example.json'
 LICENSE_MATRIX = SPRINT / 'license-matrix.csv'
 GAF_DEFAULT = gaf_smoke.GAF_DEFAULT
+COVER_TOKEN = '@COVER@'                         # stands for the absolute path of the cover source in a planned command (plans hold no paths)
 KINDS = {'sfx': 'gaf_sa3', 'music': 'gaf_acestep'}
 # gaf takes exactly these on its command line (scripts/gaf, checked 2026-11-22); everything else lives in the global config and is only RECORDED here.
 CLI_PARAMS = {'sfx': {'backend', 'duration', 'steps', 'cfg'}, 'music': {'duration', 'bpm', 'steps'}}
@@ -147,6 +148,22 @@ def resolve(jobs_doc, presets, matrix_rows, stages):
                 gaf[key] = job[key]
         if preset['kind'] == 'music' and not MUSIC_SECONDS[0] <= gaf.get('duration', 0) <= MUSIC_SECONDS[1]:
             errors.append('%s: music duration must be %d..%d s (gaf help)' % (where, *MUSIC_SECONDS))
+        cover = job.get('cover')
+        if cover is not None:
+            if preset['kind'] != 'music':
+                errors.append('%s: cover is a music option' % where)
+            if variants != 1:
+                errors.append('%s: a cover job is one take (variants must be 1)' % where)
+            if not isinstance(cover, dict) or not str(cover.get('source', '')).strip() or str(cover['source']).startswith('/') or '..' in Path(str(cover['source'])).parts:
+                errors.append('%s: cover.source is a path relative to the candidate store' % where)
+            elif not re.fullmatch(r'[0-9a-f]{64}', str(cover.get('source_sha256', ''))):
+                errors.append('%s: cover.source_sha256 must record the source file (64 hex digits)' % where)
+            elif not isinstance(cover.get('length_s'), (int, float)) or cover['length_s'] <= 0:
+                errors.append('%s: cover.length_s must state how long the source is' % where)
+            else:
+                for key in ('strength', 'noise'):
+                    if key in cover and not (isinstance(cover[key], (int, float)) and 0 <= cover[key] <= 1):
+                        errors.append('%s: cover.%s must be a number from 0 to 1' % (where, key))
         base_seed = job.get('seed', derive_seed(jid))
         prompt = preset['prompt']['template'].replace('{subject}', subject)
         for i in range(variants):
@@ -158,6 +175,9 @@ def resolve(jobs_doc, presets, matrix_rows, stages):
             argv = [preset['kind'], prompt]
             if preset['kind'] == 'sfx':
                 argv += ['--backend', 'sa3', '--duration', num(gaf['duration']), '--steps', num(gaf['steps']), '--cfg', num(gaf['cfg'])]
+            elif isinstance(cover, dict) and 'source' in cover:      # cover: gaf keeps the length of the source, so no --duration
+                argv += (['--bpm', num(gaf['bpm'])] if 'bpm' in gaf else []) + ['--cover', COVER_TOKEN, '--cover-strength', num(cover.get('strength', 0.8))]
+                argv += (['--noise-strength', num(cover['noise'])] if 'noise' in cover else [])
             else:
                 argv += ['--duration', num(gaf['duration'])] + (['--steps', num(gaf['steps'])] if 'steps' in gaf else []) + (['--bpm', num(gaf['bpm'])] if 'bpm' in gaf else [])
             argv += ['--seed', str(seed)]
@@ -173,6 +193,9 @@ def resolve(jobs_doc, presets, matrix_rows, stages):
             for key in ('piece', 'take'):                       # S4-07 ledger grouping; absent keys keep every earlier plan hash unchanged
                 if key in job:
                     record[key] = job[key]
+            if isinstance(cover, dict) and 'source' in cover:
+                record['cover'] = {k: cover[k] for k in ('source', 'source_sha256', 'length_s', 'strength', 'noise') if k in cover}
+                record['duration_s'] = cover['length_s']
             plan.append(record)
     if jobs_doc.get('schema') != 'rr-gaf-jobs/1':
         errors.append('jobs file: schema must be rr-gaf-jobs/1')
@@ -265,6 +288,12 @@ def run_job(job, *, gaf, root, env, smi, quality, timeout=900):
     sidecar_path = out_dir / (job['id'] + '.job.json')
     if sidecar_path.is_file() and json.loads(sidecar_path.read_text(encoding='utf-8')).get('result', {}).get('status') == 'DONE':
         return {'job_id': job['id'], 'result': {'status': 'SKIPPED', 'reason': 'already done: %s' % job['out_rel']}}
+    argv = list(job['gaf_argv'])
+    if job.get('cover'):
+        source = Path(root) / job['cover']['source']
+        if not source.is_file() or gaf_preflight.sha256(source) != job['cover']['source_sha256']:
+            return {'job_id': job['id'], 'result': {'status': 'BLOCKED', 'reason': 'cover source %s is missing or differs from the recorded sha256' % job['cover']['source']}}
+        argv = [str(source) if a == COVER_TOKEN else a for a in argv]
     start = smi('memory.total,memory.used,memory.free,utilization.gpu,temperature.gpu')
     reason = gaf_smoke.precheck(start[2] if start else None, gaf_smoke.running_generators(), job['min_free_mib'])
     if reason:
@@ -275,7 +304,7 @@ def run_job(job, *, gaf, root, env, smi, quality, timeout=900):
     threading.Thread(target=gaf_smoke.sample_gpu, args=(stop, rows), daemon=True).start()
     t0 = time.time()
     try:
-        proc = subprocess.run([str(gaf / 'scripts/gaf'), *job['gaf_argv']], capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run([str(gaf / 'scripts/gaf'), *argv], capture_output=True, text=True, timeout=timeout)
     finally:
         stop.set()
     wall = time.time() - t0

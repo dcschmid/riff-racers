@@ -114,7 +114,7 @@ Umgebung: Fedora 44, RTX 5070 Laptop (8151 MiB, davon 347 MiB belegt: `kwin_wayl
 
 ### 5.1 Trockenlauf (kein GPU, nichts geschrieben)
 
-`python3 -I tools/audio_pipeline/gaf_jobs.py plan` → 2 Jobs, `plan_sha256 f9e4ba03…`, **identisch** in mehreren Läufen und in einem Unit-Test (gleiche Eingabe → gleicher Hash; geänderter Prompt oder Preset → anderer Hash).
+`python3 -I tools/audio_pipeline/gaf_jobs.py plan` → 2 Jobs, `plan_sha256 f9e4ba03…` (S4-06; seit S4-08 `e4d94180…`, weil die Anmerkung im Preset `music-stinger` zum BPM berichtigt wurde: das Preset ist Teil des Plans), **identisch** in mehreren Läufen und in einem Unit-Test (gleiche Eingabe → gleicher Hash; geänderter Prompt oder Preset → anderer Hash).
 
 Ein realistischer Kandidaten-Plan (nur geplant, **nicht** ausgeführt; das ist die Arbeit von S4-07): zwei Jobs `pit-wheel-off`, `pit-wheel-fit` mit je zwei Varianten ergeben vier Befehle mit den Seeds `1206361595/6` und `1443390581/2`. Ein Job für `GM-ENG-01` (Motor, abgedeckt) oder mit 3 statt der geplanten 2 Varianten wird **abgelehnt** (`row GM-ENG-01 plans no candidate`, `3 variants exceed the 2 planned in row GM-PIT-05`).
 

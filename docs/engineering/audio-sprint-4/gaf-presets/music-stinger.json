@@ -29,5 +29,5 @@
   "stage": "CLEAR",
   "ref": "L20"
  },
- "notes": "Tempo and key are not controllable: --bpm is not executed by the DiT (GAF docs/PROMPTING.md). Measure the real tempo with scripts/gaf-quality.py."
+ "notes": "Tempo: --bpm is passed to ACE-Step and followed (S4-08 measurement: five hints, every one met within 2 % at some octave; the measured pulse may be half or double time). Key is NOT controllable per call (music.keyscale lives in the global gaf config, which this project does not change). Measure the real tempo and key with tools/audio_pipeline/music_measure.py (the GAF script gaf-quality.py is a coarse cross-check: integer BPM from 20 ms blocks)."
 }

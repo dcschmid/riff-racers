@@ -20,6 +20,8 @@ home = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kind, prompt = sys.argv[1], sys.argv[2]
 seed = int(sys.argv[sys.argv.index('--seed') + 1])
 mode = os.environ.get('STUB_MODE', 'ok')
+if os.environ.get('STUB_ARGV'):
+    open(os.environ['STUB_ARGV'], 'w').write(json.dumps(sys.argv))
 if mode == 'fail':
     sys.exit(1)
 out = os.path.join(home, 'output', kind)
@@ -71,7 +73,7 @@ TEST = {'id': 'tooling-test-sfx-v1', 'preset': 'sfx-pit', 'purpose': 'tooling_te
 class Resolve(unittest.TestCase):
     def test_real_presets_and_example_jobs_are_valid(self):
         presets, rows, stages = real()
-        self.assertEqual(6, len(presets))
+        self.assertEqual(7, len(presets))
         doc = json.loads(gj.JOBS_DEFAULT.read_text(encoding='utf-8'))
         errors, plan = gj.resolve(doc, presets, rows, stages)
         self.assertEqual([], errors)
@@ -115,7 +117,7 @@ class Resolve(unittest.TestCase):
             extra['preset'] = 'diag-extra'
             (Path(tmp) / 'diag-extra.json').write_text(json.dumps(extra))
             merged = gj.load_presets([gj.PRESET_DIR, tmp])
-            self.assertEqual(7, len(merged))
+            self.assertEqual(8, len(merged))
             self.assertIn('diag-extra', merged)
             self.assertNotIn('diag-extra', gj.load_presets())
 
@@ -162,6 +164,25 @@ class Resolve(unittest.TestCase):
         self.assertTrue(any('music duration' in e for e in errors_of({'id': 'sting-win', 'preset': 'music-stinger', 'gap_id': 'GM-MUS-02', 'subject': 'x', 'duration': 4})))
         self.assertTrue(any('not a sfx command-line parameter' in e for e in errors_of(PIT, bpm=120)))
         self.assertTrue(any('duplicate job id' in e for e in gj.resolve(jobs_doc(PIT, PIT), presets, rows, stages)[0]))
+
+    def test_cover_jobs_plan_a_cover_command_without_paths_and_refuse_bad_input(self):
+        presets, rows, stages = real()
+        cover = {'source': 'candidates/music-final-lap/_sources/x.wav', 'source_sha256': 'a' * 64, 'length_s': 90, 'strength': 0.8, 'noise': 0.2}
+        job = {'id': 'mus-final-lap-x-t2', 'piece': 'mus-final-lap-x', 'take': 2, 'preset': 'music-final-lap-cover', 'gap_id': 'GM-MUS-03', 'bpm': 110, 'subject': 'a heavy metal anthem', 'cover': cover}
+        errors, plan = gj.resolve(jobs_doc(job), presets, rows, stages)
+        self.assertEqual([], errors)
+        argv = plan[0]['gaf_argv']
+        self.assertIn(gj.COVER_TOKEN, argv)                                                     # plans hold no absolute path: a token stands for the source
+        self.assertEqual(['--cover', gj.COVER_TOKEN, '--cover-strength', '0.8', '--noise-strength', '0.2'], argv[argv.index('--cover'):argv.index('--seed')])
+        self.assertNotIn('--duration', argv)                                                    # gaf keeps the length of the source
+        self.assertEqual(90, plan[0]['duration_s'])
+        self.assertEqual(cover, plan[0]['cover'])
+        self.assertEqual(plan, gj.resolve(jobs_doc(job), presets, rows, stages)[1])             # deterministic
+        for change, text in (({'source': '/abs/x.wav'}, 'relative'), ({'source': '../x.wav'}, 'relative'), ({'source_sha256': 'zz'}, 'sha256'), ({'length_s': 0}, 'length_s'), ({'strength': 2}, 'strength')):
+            bad = dict(job, cover=dict(cover, **change))
+            self.assertTrue(any(text in e for e in gj.resolve(jobs_doc(bad), presets, rows, stages)[0]), change)
+        self.assertTrue(any('cover is a music option' in e for e in gj.resolve(jobs_doc(dict(PIT, cover=cover)), presets, rows, stages)[0]))
+        self.assertTrue(any('one take' in e for e in gj.resolve(jobs_doc(dict(job, variants=2)), presets, rows, stages)[0]))
 
     def test_presets_cannot_reach_a_second_generator_or_the_blocked_chain(self):
         presets, rows, stages = real()
@@ -228,6 +249,35 @@ class Runner(unittest.TestCase):
         data = json.loads((self.root / 'candidates/pit/pit-wheel-off-v1/pit-wheel-off-v1.job.json').read_text())
         self.assertTrue(data['review']['adoptable'])
         self.assertFalse(data['review']['approved'])
+
+    def test_cover_source_is_checked_and_handed_to_gaf_as_an_absolute_path(self):
+        import os
+        presets, rows, stages = real()
+        src = self.root / 'candidates/music-final-lap/_sources/x.wav'
+        src.parent.mkdir(parents=True)
+        src.write_bytes(b'RIFFxxxxWAVE')
+        digest = gj.gaf_preflight.sha256(src)
+        cover = {'source': 'candidates/music-final-lap/_sources/x.wav', 'source_sha256': digest, 'length_s': 90}
+        job = {'id': 'mus-final-lap-x-t2', 'preset': 'music-final-lap-cover', 'gap_id': 'GM-MUS-03', 'subject': 'a heavy metal anthem', 'cover': cover}
+        plan = gj.resolve(jobs_doc(job), presets, rows, stages)[1]
+        argv_file = Path(self.tmp.name) / 'argv.json'
+        os.environ['STUB_ARGV'] = str(argv_file)
+        try:
+            code, records = self.run_plan(plan)
+        finally:
+            os.environ.pop('STUB_ARGV', None)
+        self.assertEqual(0, code)
+        called = json.loads(argv_file.read_text())
+        self.assertEqual(str(src), called[called.index('--cover') + 1])                       # the token became the absolute path
+        src.write_bytes(b'changed')                                                           # a source that differs from the recorded hash is refused before any gaf call
+        os.environ['STUB_ARGV'] = str(argv_file)
+        argv_file.unlink()
+        try:
+            code, records = self.run_plan([dict(plan[0], id='mus-final-lap-x-t3', out_rel='candidates/music-final-lap/mus-final-lap-x-t3')])
+        finally:
+            os.environ.pop('STUB_ARGV', None)
+        self.assertEqual('BLOCKED', records[0]['result']['status'])
+        self.assertFalse(argv_file.exists())
 
     def test_rerun_skips_finished_jobs(self):
         self.run_plan(self.plan[:1])
