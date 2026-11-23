@@ -4,6 +4,7 @@ local feedback=require "game.core.audio.feedback"
 local ambience=require "game.core.audio.ambience"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
+local drive_state=require "game.core.audio.drive_state"
 local M={bank=nil}
 local boundaries={.1,.25,.5,1,2,5,100}
 function M.new(session)
@@ -14,10 +15,18 @@ function M.new(session)
     local shared={discovered={},remix={},routes={}}
     local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),tyres=tyre_audio.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
     if session.mode=="coop" then result.engine2=engine.new(session,2);result.feedback2=feedback.bind(session,2,shared) end
+    -- Read-only driving state of the human karts (S4-10): the adapter owns its snapshot, the kart is never written. Consumers (S4-11 and later) read state.drive[id].s.
+    result.drive={[1]=drive_state.new()};result.drive_ctx={}
+    if session.mode=="coop" then result.drive[2]=drive_state.new() end
     result.debug={};return result
 end
 function M.step(state,session,dt)
     audio.pause_bank("race",session.race.paused);if M.bank then audio.pause_bank(M.bank,session.race.paused) end
+    for id,adapter in pairs(state.drive) do                 -- also under pause: the pause is part of the adapter's contract
+        local profile=session.profiles and session.profiles[id]
+        local maximum=type(profile)=="table" and type(profile.tuning)=="table" and type(profile.handling)=="table" and profile.tuning.maximum_speed and profile.handling.speed_multiplier and profile.tuning.maximum_speed*profile.handling.speed_multiplier or nil
+        drive_state.update(adapter,session.karts[id],drive_state.context(state.drive_ctx,session,maximum),dt)
+    end
     if session.race.paused then return end
     local intro=session.intro
     local teaser=intro and not intro.finished or false

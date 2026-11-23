@@ -1,0 +1,61 @@
+"""S4-10: the read-only driving-state adapter (game/core/audio/drive_state.lua), run through the project's Lua runner: pure contracts, a real lap with a gameplay diff, a recorded fixture.
+The second lane runs the same file under LuaJIT (the VM of the Defold engine) without the slow real-lap section."""
+import os
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools/validation'))
+import lua_suite  # noqa: E402
+
+
+def run_lane(prefix, interpreter=None):
+    source = lua_suite.PRELUDE + prefix + "package.path='./?.lua;'..package.path\nrequire 'tests.audio_drive_state'"
+    saved = os.environ.get('RIFF_QA_LUA')
+    if interpreter:
+        os.environ['RIFF_QA_LUA'] = interpreter
+    try:
+        code, output, _ = lua_suite.run_source(source)
+    finally:
+        if interpreter:
+            if saved is None:
+                os.environ.pop('RIFF_QA_LUA', None)
+            else:
+                os.environ['RIFF_QA_LUA'] = saved
+    return code, output
+
+
+class DriveStateAdapter(unittest.TestCase):
+    def test_reference_lane_with_the_real_lap_and_the_gameplay_diff(self):
+        code, output = run_lane('')
+        self.assertEqual(0, code, output[-1500:])
+        self.assertIn('AUDIO DRIVE STATE PASS', output)
+        self.assertIn('a real lap', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_engine_vm_lane_without_the_slow_section(self):
+        code, output = run_lane('SKIP_REAL_LAP=true\n', 'luajit -joff')
+        self.assertEqual(0, code, output[-1500:])
+        self.assertIn('AUDIO DRIVE STATE PASS', output)
+
+    def test_the_adapter_never_writes_to_gameplay(self):
+        """Static guard next to the runtime proof in the Lua test (a kart whose every assignment raises): no assignment through `kart`, `session` or `race`, and no require."""
+        import re
+        source = '\n'.join(line.split('--')[0] for line in (ROOT / 'game/core/audio/drive_state.lua').read_text().splitlines())
+        self.assertIsNone(re.search(r'\brequire\b', source), 'the adapter requires nothing')
+        self.assertEqual([], re.findall(r'\b(?:kart|session|race)(?:\.[A-Za-z_]+|\[[^\]]+\])+\s*=(?!=)', source), 'no assignment through a gameplay table')
+        self.assertEqual([], re.findall(r'\b(?:rawset|setmetatable|os\.|io\.|socket|sound\.|go\.|msg\.)', source), 'no engine, file or metatable access')
+
+    def test_the_fixture_is_the_recording_of_a_real_lap(self):
+        text = (ROOT / 'tests/fixtures/audio_drive_state_iron_chorus.csv').read_text()
+        lines = text.splitlines()
+        self.assertTrue(lines[0].startswith('# S4-10 recorded fixture'))
+        self.assertIn('finished=true', lines[1])
+        self.assertGreater(len(lines), 1500)
+
+
+if __name__ == '__main__':
+    unittest.main()
