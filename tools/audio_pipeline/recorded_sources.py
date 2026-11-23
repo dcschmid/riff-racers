@@ -15,6 +15,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +35,13 @@ CC0 = 'http://creativecommons.org/publicdomain/zero/1.0/'
 TARGET_LUFS = -16.0
 CEILING_DB = -1.0
 MAX_CUTS_PER_PIECE = 3
+PEAK_TARGET_DB = -3.0                                    # one-shots shorter than the 0.4 s loudness block are levelled by sample peak instead of LUFS
+# per piece: runtime budget (the sfx presets' delivery.max_length_s) and whether it is a swell (S4-07 screen)
+PIECES = {
+    'crowd-start': dict(max_length_s=4.0, swell=True), 'crowd-last-lap': dict(max_length_s=4.0, swell=True), 'crowd-finish': dict(max_length_s=4.0, swell=True),
+    'pit-wheel-off': dict(max_length_s=0.9, swell=False), 'pit-wheel-laydown': dict(max_length_s=0.9, swell=False), 'pit-wheel-fit': dict(max_length_s=0.9, swell=False),
+    'con-stone-impact': dict(max_length_s=0.5, swell=False), 'con-ice-impact': dict(max_length_s=0.5, swell=False),
+}
 # what the owner said after hearing the set (informal; `listening` stays 'pending' because only the quality gate S4-09 may pass a listening, and `approved` stays false)
 OWNER_HEARD = {'date': '2026-11-23', 'result': 'good', 'scope': 'all seven cuts, heard as listening/crowd-recorded-1', 'wording': 'ja die sind jetzt alle gut'}
 
@@ -53,6 +61,37 @@ CUTS = [
          note='cheers and claps together, a bigger room'),
     dict(id='crowd-finish-r3', piece='crowd-finish', source='829453', start=0.3, length=4.0, fade_in=0.02, fade_out=0.5, kind='natural',
          note='stadium crowd reaction with a long natural decay'),
+    # one-shots from the Kenney Impact Sounds pack the project already holds (CC0); members the game's collision sounds do not use
+    dict(id='pit-wheel-off-r1', piece='pit-wheel-off', source='kenney-impactPlate_heavy_001', start=0.0, length=0.34, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a heavy steel plate ringing out after the hit: the wheel leaving the hub with a clunk'),
+    dict(id='pit-wheel-off-r2', piece='pit-wheel-off', source='kenney-impactMetal_heavy_003', start=0.0, length=0.20, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a short hard metal clunk'),
+    dict(id='pit-wheel-off-r3', piece='pit-wheel-off', source='kenney-impactPlate_medium_003', start=0.0, length=0.65, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a longer plate clunk with more ring'),
+    dict(id='pit-wheel-laydown-r1', piece='pit-wheel-laydown', source='kenney-impactSoft_heavy_001', start=0.0, length=0.56, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a dull low thud (about 180 Hz): a rubber wheel set down'),
+    dict(id='pit-wheel-laydown-r2', piece='pit-wheel-laydown', source='kenney-impactPunch_heavy_002', start=0.0, length=0.45, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a dull heavy thump with some body (about 330 Hz)'),
+    dict(id='pit-wheel-laydown-r3', piece='pit-wheel-laydown', source='kenney-impactPlate_heavy_004', start=0.0, length=0.55, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a metallic drop with a softer onset: the rim touching the ground'),
+    dict(id='pit-wheel-fit-r1', piece='pit-wheel-fit', source='kenney-impactMetal_light_004', start=0.0, length=0.21, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a bright short metal click: the wheel seating on the hub'),
+    dict(id='pit-wheel-fit-r2', piece='pit-wheel-fit', source='kenney-impactTin_medium_000', start=0.0, length=0.15, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a tin-like tick'),
+    dict(id='pit-wheel-fit-r3', piece='pit-wheel-fit', source='kenney-impactMetal_medium_004', start=0.0, length=0.10, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a short mid metal knock'),
+    dict(id='con-stone-impact-r1', piece='con-stone-impact', source='kenney-impactMining_004', start=0.0, length=0.49, fade_in=0.001, fade_out=0.12, kind='kenney trimmed', level='peak',
+         note='the dullest of the rock hits (about 600 Hz), trimmed to 0.5 s'),
+    dict(id='con-stone-impact-r2', piece='con-stone-impact', source='kenney-impactMining_002', start=0.0, length=0.49, fade_in=0.001, fade_out=0.12, kind='kenney trimmed', level='peak',
+         note='a rock hit with a bit more body, trimmed to 0.5 s'),
+    dict(id='con-stone-impact-r3', piece='con-stone-impact', source='kenney-impactMining_001', start=0.0, length=0.49, fade_in=0.001, fade_out=0.12, kind='kenney trimmed', level='peak',
+         note='the brightest rock hit, trimmed to 0.5 s'),
+    dict(id='con-ice-impact-r1', piece='con-ice-impact', source='kenney-impactGlass_heavy_000', start=0.0, length=0.23, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a heavy glass crack, the closest thing to a block of ice in this pack'),
+    dict(id='con-ice-impact-r2', piece='con-ice-impact', source='kenney-impactGlass_medium_004', start=0.0, length=0.49, fade_in=0.001, fade_out=0.12, kind='kenney trimmed', level='peak',
+         note='a longer glass crack, trimmed to 0.5 s'),
+    dict(id='con-ice-impact-r3', piece='con-ice-impact', source='kenney-footstep_snow_001', start=0.0, length=0.37, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
+         note='a crunch of snow: the chips of an ice wall'),
 ]
 
 
@@ -95,18 +134,33 @@ def cut(x, cut_def):
     return seg
 
 
-def level_gain(seg, path_for_measure):
-    """Gain in dB to reach TARGET_LUFS, limited so the sample peak stays under CEILING_DB. Gain only, no dynamics processing."""
+def level_gain(seg, path_for_measure, mode='lufs'):
+    """Gain in dB. 'lufs': reach TARGET_LUFS, limited so the sample peak stays under CEILING_DB. 'peak': reach PEAK_TARGET_DB. Gain only, no dynamics processing."""
+    peak_db = 20 * np.log10(max(1e-9, float(np.max(np.abs(seg)))))
+    if mode == 'peak':
+        return round(PEAK_TARGET_DB - peak_db, 2)
     sf.write(path_for_measure, seg, RATE, subtype='PCM_16')
     lufs = gaf_jobs.gaf_smoke.measure_wav(Path(path_for_measure))['integrated_lufs']
-    peak_db = 20 * np.log10(max(1e-9, float(np.max(np.abs(seg)))))
     return round(min(TARGET_LUFS - lufs, CEILING_DB - peak_db), 2)
 
 
-def render(root, cut_def, work):
-    x = decode(source_file(root, cut_def['source']))
-    seg = cut(x, cut_def)
-    gain = level_gain(seg, str(Path(work) / 'measure.wav'))
+def materialize(root, sid, src, work):
+    """-> (path, sha256 of the source bytes). A Freesound preview is a file in the candidate store, a Kenney sound is a member of the project's own zip."""
+    if 'zip' in src:
+        data = zipfile.ZipFile(ROOT / src['zip']).read(src['member'])
+        path = Path(work) / (sid + Path(src['member']).suffix)
+        path.write_bytes(data)
+        return path, sha256_bytes(data)
+    path = source_file(root, sid)
+    return path, gaf_preflight.sha256(path)
+
+
+def render(root, cut_def, work, sources=None):
+    src = (sources or load_sources())[cut_def['source']]
+    path, _ = materialize(root, cut_def['source'], src, work)
+    seg = cut(decode(path), cut_def)
+    mode = cut_def.get('level', 'lufs')
+    gain = level_gain(seg, str(Path(work) / 'measure.wav'), mode)
     return np.clip(seg * 10 ** (gain / 20), -1.0, 1.0), gain
 
 
@@ -115,19 +169,25 @@ def build(root, work):
     entries = []
     for c in CUTS:
         src = sources[c['source']]
-        mp3 = source_file(root, c['source'])
-        if gaf_preflight.sha256(mp3) != src['file_sha256']:
+        _, digest = materialize(root, c['source'], src, work)
+        if digest != src['file_sha256']:
             raise SystemExit('source %s differs from sources.json (sha256); refuse to cut' % c['source'])
-        seg, gain = render(root, c, work)
+        seg, gain = render(root, c, work, sources)
         out = Path(root) / 'candidates/crowd-recorded/cuts' / (c['id'] + '.wav')
         out.parent.mkdir(parents=True, exist_ok=True)
         sf.write(out, seg, RATE, subtype='PCM_16')
         measured = gaf_jobs.gaf_smoke.measure_wav(out)
-        metrics, flags = sfx_candidates.screen(out, c['length'], 'one_shot', swell=True, max_length_s=4.0)
-        entries.append({**c, 'gain_db': gain, 'file': 'candidates/crowd-recorded/cuts/%s.wav' % c['id'], 'sha256': gaf_preflight.sha256(out), 'format': '48000 Hz %d ch PCM16' % seg.shape[1],
-                        'duration_s': measured['duration_s'], 'integrated_lufs': measured['integrated_lufs'], 'true_peak_dbtp': measured['true_peak_dbtp'],
-                        'screen': metrics, 'screen_flags': flags, 'source_author': src['author'], 'source_url': src['url'], 'license_url': src['license_url'],
-                        'owner_heard': OWNER_HEARD, 'listening': 'pending', 'approved': False})
+        budget = PIECES[c['piece']]
+        metrics, flags = sfx_candidates.screen(out, c['length'], 'one_shot', swell=budget['swell'], max_length_s=budget['max_length_s'])
+        entry = {**c, 'gain_db': gain, 'file': 'candidates/crowd-recorded/cuts/%s.wav' % c['id'], 'sha256': gaf_preflight.sha256(out), 'format': '48000 Hz %d ch PCM16' % seg.shape[1],
+                 'duration_s': measured['duration_s'], 'integrated_lufs': measured['integrated_lufs'] if measured['duration_s'] >= 0.4 else None, 'true_peak_dbtp': measured['true_peak_dbtp'], 'sample_peak_db': round(20 * np.log10(float(np.max(np.abs(seg * 10 ** (gain / 20))))), 1),
+                 'screen': metrics, 'screen_flags': flags, 'source_author': src['author'], 'source_url': src['url'], 'license_url': src['license_url'],
+                 'owner_heard': OWNER_HEARD if c['piece'].startswith('crowd') else None, 'listening': 'pending', 'approved': False}
+        if c['piece'].startswith('crowd'):
+            entry.pop('sample_peak_db')                          # keep the crowd entries exactly as recorded before the one-shot extension
+        else:
+            entry.pop('owner_heard')
+        entries.append(entry)
     return entries
 
 
@@ -143,6 +203,8 @@ def verify(entries, sources):
         if '/home/' in json.dumps(s):
             errors.append('source %s carries a home path' % sid)
     for e in entries:
+        if e['piece'] not in PIECES:
+            errors.append('%s: unknown piece %s' % (e['id'], e['piece']))
         per_piece[e['piece']] = per_piece.get(e['piece'], 0) + 1
         if e['source'] not in sources:
             errors.append('%s: unknown source %s' % (e['id'], e['source']))
@@ -168,7 +230,8 @@ def main(argv=None):
         ff = subprocess.run(['ffmpeg', '-version'], capture_output=True, text=True).stdout.splitlines()[0]
         MANIFEST.write_text(json.dumps({'schema': 'rr-recorded-cuts/1', 'ffmpeg': ff, 'target_lufs': TARGET_LUFS, 'ceiling_db': CEILING_DB, 'cuts': entries}, indent=1, sort_keys=True) + '\n')
         for e in entries:
-            print('%-20s %-9s %4.1fs %6.1f LUFS %5.1f dBTP gain %+5.1f dB  flags: %s' % (e['id'], e['kind'], e['duration_s'], e['integrated_lufs'], e['true_peak_dbtp'], e['gain_db'], '; '.join(e['screen_flags']) or '-'))
+            lufs = '%6.1f LUFS' % e['integrated_lufs'] if e['integrated_lufs'] is not None else '  n/a (<0.4 s)'
+            print('%-22s %-15s %4.2fs %s %5.1f dBTP gain %+5.1f dB  flags: %s' % (e['id'], e['kind'], e['duration_s'], lufs, e['true_peak_dbtp'], e['gain_db'], '; '.join(e['screen_flags']) or '-'))
     entries = json.loads(MANIFEST.read_text(encoding='utf-8'))['cuts']
     errors = verify(entries, sources)
     for e in errors:

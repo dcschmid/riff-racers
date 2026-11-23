@@ -60,6 +60,8 @@ Die prozeduralen Crowd-Takes (`../crowd-synth/`) sind ebenfalls durchgefallen (�
 
 **Fortschritt (2026-11-23, nach der Zustimmung des Inhabers):** 18 CC0-Aufnahmen von Freesound geprüft und als HQ-Vorschau geladen, 7 Schwall-Schnitte für `start`, `last_lap`, `finish` erstellt (`../recorded-sources/README.md`, Hörordner `listening/crowd-recorded-1/`); **Ergebnis: der Inhaber hat alle sieben gehört und für gut befunden (2026-11-23).** Das Publikum ist damit als Quelle geklärt (echte CC0-Aufnahmen); formal freigegeben ist nichts (Gate S4-09, Lizenzregister bei Übernahme). **Offen für S4-07 bleiben die Boxenstopp- und Wandkontakt-Stücke** (siehe §0.3: Variantenfrage zu `wheel`/`ice`; `pit-wheel-laydown`, `pit-wheel-fit`, `con-stone-impact` wurden nie mit der offiziellen Einstellung erzeugt), daher Status weiter **PARTIAL**.
 
+**Weiter (2026-11-23, Regel des Inhabers: erst freie Pakete, selbst erzeugen nur wenn nichts passt):** für die fünf Boxenstopp-/Kontaktstücke je 3 Schnitte aus dem schon im Projekt liegenden Kenney-Paket (CC0 laut `License.txt`), siehe `../recorded-sources/README.md` §6, Hörordner `listening/pit-contact-1/`; ungehört, nicht freigegeben.
+
 **Projektregel, die dazu passt:** `14-licenses.md` führt CC0-Samples (L31–L33) bereits als CLEAR; fremde Quellen kommen nach `assets/audio/source/{freesound,opengameart,kenney}/` mit Urheber, URL und SHA-256.
 
 

@@ -1,9 +1,11 @@
 """S4-07: crowd swells cut from CC0 recordings: sources are CC0 and hashed, cuts are plain trims with fades, nothing is approved, and the cuts reproduce."""
 import copy
+import hashlib
 import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +26,10 @@ class Cutting(unittest.TestCase):
         self.assertAlmostEqual(1.0, float(seg[rs.RATE * 2, 0]), places=6)                       # untouched in the middle: no other processing
         self.assertAlmostEqual(0.5, float(seg[int(0.25 * rs.RATE), 0]), delta=0.02)            # raised cosine: half way at half the fade
 
-    def test_every_piece_stays_within_the_event_length(self):
+    def test_every_cut_stays_within_the_piece_budget(self):
         for c in rs.CUTS:
-            self.assertLessEqual(c['length'], 4.0, c['id'])
+            self.assertIn(c['piece'], rs.PIECES, c['id'])
+            self.assertLessEqual(c['length'], rs.PIECES[c['piece']]['max_length_s'], c['id'])
             self.assertLess(c['fade_in'] + c['fade_out'], c['length'], c['id'])
 
 
@@ -42,7 +45,10 @@ class Register(unittest.TestCase):
             self.assertEqual(64, len(e['sha256']))
             self.assertNotIn('/home/', json.dumps(e))
             self.assertEqual(rs.CC0, e['license_url'])
-            self.assertEqual(rs.OWNER_HEARD, e['owner_heard'])                                  # informal owner result; the formal gate stays pending
+            if e['piece'].startswith('crowd'):
+                self.assertEqual(rs.OWNER_HEARD, e['owner_heard'])                              # informal owner result; the formal gate stays pending
+            else:
+                self.assertNotIn('owner_heard', e)                                              # not heard yet
 
     def test_refusals(self):
         bad = copy.deepcopy(self.sources)
@@ -57,9 +63,20 @@ class Register(unittest.TestCase):
         many = [dict(self.entries[0], id='x%d' % i) for i in range(4)]
         self.assertTrue(any('limit' in e for e in rs.verify(many, self.sources)))
 
+    def test_kenney_members_match_the_project_zip_and_its_licence_file(self):
+        zips = {s['zip'] for s in self.sources.values() if 'zip' in s}
+        self.assertTrue(zips)
+        for name in zips:
+            zf = zipfile.ZipFile(ROOT / name)
+            self.assertIn('License: (Creative Commons Zero, CC0)', zf.read('License.txt').decode())
+            self.assertEqual({s['zip_sha256'] for s in self.sources.values() if s.get('zip') == name}, {gaf_preflight.sha256(ROOT / name)})
+        for sid, s in self.sources.items():
+            if 'zip' in s:
+                self.assertEqual(s['file_sha256'], hashlib.sha256(zipfile.ZipFile(ROOT / s['zip']).read(s['member'])).hexdigest(), sid)
+
     def test_store_matches_the_register_when_present(self):
         root = rs.store_root()
-        files = [(sid, rs.source_file(root, sid)) for sid in self.sources]
+        files = [(sid, rs.source_file(root, sid)) for sid, s in self.sources.items() if 'zip' not in s]
         if not all(p.exists() for _, p in files):
             self.skipTest('candidate store not present on this machine')
         for sid, path in files:

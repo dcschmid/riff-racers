@@ -1,4 +1,4 @@
-# Sprint 4 (Audio) — S4-07: Publikum aus echten CC0-Aufnahmen (Kandidaten)
+# Sprint 4 (Audio) — S4-07: Publikum und Schläge aus freien CC0-Aufnahmen (Kandidaten)
 
 Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten; der Inhaber hat alle sieben gehört und für gut befunden (2026-11-23: „ja die sind jetzt alle gut“). Nichts davon ist formal freigegeben oder im Spiel; vom Autor gehört wurde nichts.** Es liegt keine Audiodatei im Spiel-Repository.
 
@@ -50,3 +50,34 @@ Gefragt: **klingt eine davon nach Publikum, so wie Sie es im Spiel wollen?** Wen
 * **Offen:** Auswahl je Stück; Entscheidung Vorschau oder Original; Lizenzregister (`14-licenses.md`) bei Übernahme; Matrixzeile `GM-AMB-06` nennt noch `gaf_sa3` als Erzeuger.
 * **Befehle:** `.cache/ui-qa/bin/python tools/audio_pipeline/recorded_sources.py build|verify`; Tests: `.cache/ui-qa/bin/python -m unittest tests.test_recorded_sources`.
 * **Rollback:** `docs/engineering/audio-sprint-4/recorded-sources/`, `tools/audio_pipeline/recorded_sources.py`, `tests/test_recorded_sources.py` löschen, die Zeile `recorded_sources` aus dem Freeze-Muster in `00-scope-and-safety.md` entfernen; außerhalb des Repositorys `candidates/crowd-recorded/` und `listening/crowd-recorded-1/`. Kein Spiel-, Asset- oder Konfigurationsstand ist berührt.
+
+## 6. Nachtrag: Boxenstopp- und Kontakt-Schläge aus Kenney „Impact Sounds“ (2026-11-23)
+
+Auf Ihre Regel „erst nach freien Paketen schauen, nur wenn nichts dabei ist, selbst erzeugen“ habe ich für die fünf übrigen Stücke von S4-07 (`pit-wheel-off`, `pit-wheel-laydown`, `pit-wheel-fit`, `con-stone-impact`, `con-ice-impact`) je **drei** Varianten aus dem Kenney-Paket geschnitten. Das Paket liegt schon im Projekt (`assets/audio/source/kenney/kenney_impact-sounds.zip`, SHA-256 `029d734a…`, seit Commit `d8eea34`, 2026-10-06), **es wurde nichts heruntergeladen.**
+
+* **Lizenz an der Quelle belegt:** die `License.txt` im Zip nennt „License: (Creative Commons Zero, CC0)“; die Paketseite kenney.nl/assets/impact-sounds nennt ebenfalls CC0 (gelesen 2026-11-23). Der Test liest die Datei im Zip bei jedem Lauf.
+* **Nur ungenutzte Mitglieder:** das Spiel nutzt aus dem Paket schon `impactMetal_{light,medium,heavy}_000–002` und `impactGeneric_light_001` (Kollision, Landung). Ich nehme andere, damit nichts doppelt klingt.
+* **Schnitt:** ab Dateianfang, Dauer = Dateilänge, bei den Steinen und einem Eis-Treffer auf **0,5 s gekürzt** (Budget des Kontakt-Presets) mit 120 ms Ausblendung, sonst 30 ms Ausblendung; **Gain auf −3 dBFS Spitze** (die Clips sind kürzer als 0,4 s oder knapp darüber, daher keine LUFS-Messung; `integrated_lufs` ist dort `null`). Keine Filter, kein Hall, keine Mischung mehrerer Dateien.
+* **Frühtest:** kein Befund (Frühtest ist an freigegebenen Einzelschlägen des Projekts geeicht, §4 von `sfx-candidates/README.md`).
+
+| Schnitt | Kenney-Datei | Dauer | Art | Was ich erwarte (nach Name und Messung, **nicht gehört**) |
+|---|---|---:|---|---|
+| `pit-wheel-off-r1` | `impactPlate_heavy_001` | 0.34 s | plain | a heavy steel plate ringing out after the hit: the wheel leaving the hub with a clunk |
+| `pit-wheel-off-r2` | `impactMetal_heavy_003` | 0.20 s | plain | a short hard metal clunk |
+| `pit-wheel-off-r3` | `impactPlate_medium_003` | 0.65 s | plain | a longer plate clunk with more ring |
+| `pit-wheel-laydown-r1` | `impactSoft_heavy_001` | 0.56 s | plain | a dull low thud (about 180 Hz): a rubber wheel set down |
+| `pit-wheel-laydown-r2` | `impactPunch_heavy_002` | 0.45 s | plain | a dull heavy thump with some body (about 330 Hz) |
+| `pit-wheel-laydown-r3` | `impactPlate_heavy_004` | 0.55 s | plain | a metallic drop with a softer onset: the rim touching the ground |
+| `pit-wheel-fit-r1` | `impactMetal_light_004` | 0.21 s | plain | a bright short metal click: the wheel seating on the hub |
+| `pit-wheel-fit-r2` | `impactTin_medium_000` | 0.15 s | plain | a tin-like tick |
+| `pit-wheel-fit-r3` | `impactMetal_medium_004` | 0.10 s | plain | a short mid metal knock |
+| `con-stone-impact-r1` | `impactMining_004` | 0.49 s | trimmed | the dullest of the rock hits (about 600 Hz), trimmed to 0.5 s |
+| `con-stone-impact-r2` | `impactMining_002` | 0.49 s | trimmed | a rock hit with a bit more body, trimmed to 0.5 s |
+| `con-stone-impact-r3` | `impactMining_001` | 0.49 s | trimmed | the brightest rock hit, trimmed to 0.5 s |
+| `con-ice-impact-r1` | `impactGlass_heavy_000` | 0.23 s | plain | a heavy glass crack, the closest thing to a block of ice in this pack |
+| `con-ice-impact-r2` | `impactGlass_medium_004` | 0.49 s | trimmed | a longer glass crack, trimmed to 0.5 s |
+| `con-ice-impact-r3` | `footstep_snow_001` | 0.37 s | plain | a crunch of snow: the chips of an ice wall |
+
+**Was ich nicht sagen kann:** welche davon wie ein Rad oder eine Wand klingt. Die Zuordnung (Platte = Rad-Klonk, Soft/Punch = Reifen-Aufsetzen, Mining = Stein, Glas/Schnee = Eis) ist **meine Vermutung aus den Dateinamen und den Messwerten**. Für Eis gibt es im Paket nichts Eindeutiges; Glas und Schnee sind Näherungen. Falls nichts passt, bleibt für diese Stücke die Rückfalllösung der Presets (`metal_clank` und die vorhandenen `collision_*`).
+
+**Zum Anhören:** `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/pit-contact-1/` mit `pit_wheel_off_1…3`, `pit_wheel_laydown_1…3`, `pit_wheel_fit_1…3`, `con_stone_impact_1…3`, `con_ice_impact_1…3` (Nummer = Zahl hinter `-r` im Schnitt). Gefragt: **je Stück: passt eine, und wenn ja welche?** Ihre frühere Rückfrage zu `wheel`/`ice` aus dem Modelltest ist damit hinfällig.
