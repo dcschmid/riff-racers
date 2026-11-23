@@ -45,6 +45,22 @@ Bis zu Ihrem Hörergebnis ändere ich **keine** Produktionspresets und erzeuge k
 
 Die Diagnose-Dateien sind **keine Kandidaten** (Werkzeugtest, Zweck `tooling_test`); das Register ändert sich durch dieses Ergebnis nicht. Keine Presets, keine neuen Kandidaten, keine Spieldateien geändert.
 
+### 0.4 Vertagt (Inhaber, 2026-11-23) und Quellen-Recherche für freie Aufnahmen
+
+Die prozeduralen Crowd-Takes (`../crowd-synth/`) sind ebenfalls durchgefallen („auch nicht so wirklich“). **Der Inhaber vertagt das Arbeitspaket S4-07**; er überlegt, was mit den Sounds geschehen soll. Stand: **PARTIAL, vertagt**. Es wird nichts weiter erzeugt, kein Preset geändert und nichts ins Spiel genommen. Auf Wunsch wurde geprüft, ob es gute lizenzfreie Pakete gibt (Web 2026-11-23, nur Seitentexte gelesen, **keine Datei heruntergeladen oder gehört**):
+
+| Quelle | Befund (belegt auf der Seite) | Grenzen |
+|---|---|---|
+| **Freesound**, Filter „Creative Commons 0“ | FAQ: bei CC0 „can do pretty much what you want“, bei BY Namensnennung, bei BY-NC **nicht** für Geld; Nutzer können unwissentlich Rechtsverletzendes hochladen. Die CC0-gefilterte Suche „crowd cheer stadium“ liefert **echte Stadionaufnahmen**, z. B. „Crowd and field noise before and during homerun hit at MLB baseball stadium“ (bmadore, 1:01, Karte „License: Creative Commons 0“) und „Millerntor Stadium Crowd Reaction Excited 01“ (itmightgetloud, Pack „Sound Of Sankt Pauli“, 1:03, im CC0-Filter gelistet). Ein dritter Treffer („concert crowd cheering“, fxcv, Sound 645337) wurde **nicht** auf seine Lizenz geprüft. | Qualität **nicht gehört**; Lizenz je Datei auf ihrer Seite zu bestätigen (Urheber, ID, URL, SHA-256). Das Projekt nutzt schon 3 Freesound-CC0-Dateien (`assets/audio/source/freesound/`). |
+| **Kenney** „Impact Sounds“ | 130 Dateien, **CC0** (Seite). Foley-Schläge, brauchbar als Rohmaterial für Boxenstopp und Kontakt. | Inhalt **nicht gehört**; Projekt nutzt schon 2 Kenney-ZIPs; die Kenney-Website selbst steht in `14-licenses.md` als „nicht geprüft“. |
+| **Sonniss GameAudioGDC** | Die Lizenzseite war **für mich nicht lesbar** (Cloudflare-Abfrage). Ein Dritt-Katalog (TMHSDigital, geprüft 2026-08-24) zitiert sie: kommerzielle Spiele erlaubt, keine Namensnennung, **kein Weiterverkauf einzelner Klänge**, **Nutzung zum Training von KI ausdrücklich verboten**. | **Nicht an der Quelle belegt.** Der Inhaber sollte `sonniss.com/gdc-bundle-license/` selbst lesen. Bundles sind mehrere GB; ob sie ein brauchbares Publikum enthalten, ist unbekannt. Nie als Referenz in einen Generator geben. |
+| **Pixabay**, **Mixkit** | Pixabay: Seite nicht lesbar (Cloudflare). Mixkit: Lizenztext hinter einem Knopf, nicht gelesen. | **Nicht belegt, nicht empfohlen**, bis der Lizenztext gelesen ist. |
+| **lotsofsounds.com** | Eine Spiegelung von Freesound (die Kennungen heißen `fs-<Freesound-ID>`), Download nur mit Anmeldung als MP3. | Kein Mehrwert gegenüber Freesound selbst; die Herkunft läuft über Freesound. |
+| **OpenGameArt** | Die Suchseite lieferte nur das Suchformular, keine Treffer. | **Nicht belegt.** |
+
+**Projektregel, die dazu passt:** `14-licenses.md` führt CC0-Samples (L31–L33) bereits als CLEAR; fremde Quellen kommen nach `assets/audio/source/{freesound,opengameart,kenney}/` mit Urheber, URL und SHA-256.
+
+
 | Lieferung | Inhalt |
 |---|---|
 | `sfx-candidates/manifest.csv` | das **Kandidatenregister**: eine Zeile je Take (10), 44 Spalten (Zweck, Auslöser, Prompt, Seed, Modell, GAF-Stand, Hash, Messwerte, Frühtest, Entscheidung, Prüfstand) |
@@ -62,7 +78,7 @@ Die Diagnose-Dateien sind **keine Kandidaten** (Werkzeugtest, Zweck `tooling_tes
 4. **Nicht erzeugt, mit Grund:** Motor, Drift, Sprung, UI (die Lückenmatrix plant dort **keinen** Kandidaten: abgedeckt oder zurückgestellt), und die zwei **bedingten** Stücke (`GM-DRF-08` Eis-Rollen, `GM-PIT-03` Halt im Boxenplatz): ihre Bedingung („der Bestand trägt nicht“) ist weder erfüllt noch geprüft. Das Prüfwerkzeug aus S4-06 lässt solche Jobs ohne `condition_met` nicht zu.
 5. **Keine Freigabe, kein Spielbezug:** jede Zeile trägt `approved=false`, `listening=failed` (Ihr Hörergebnis, §0), `license_stage=REVIEW` (Stable Audio 3, L13) und `adopt_blocked_by` (Hörfreigabe S4-09 und Ihre Registrierung A-10). Das Register wird vom Prüfwerkzeug **abgelehnt**, wenn eine Zeile eine Freigabe trägt.
 
-**Status: PARTIAL** (siehe §0): Metadaten, Register, Ablage und Spielbaum-Trennung sind erfüllt (§8), aber **alle Kandidaten sind beim Hören durchgefallen**.
+**Status: PARTIAL, vertagt** (siehe §0 und §0.4): Metadaten, Register, Ablage und Spielbaum-Trennung sind erfüllt (§8), aber **alle Kandidaten sind beim Hören durchgefallen**.
 
 ## 2. Was erzeugt wurde, nach Matrixzeile (S4-05 §10)
 
