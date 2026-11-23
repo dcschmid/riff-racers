@@ -18,6 +18,9 @@ def project_original(pack):
         '..' not in path.parts and path.suffix.lower() == '.wav')
 
 
+PROVENANCE = ('docs/audio-production/prepared.json', 'docs/engineering/audio-sprint-4/music-candidates/manifest.csv')
+
+
 def project_generated(pack):
     """Narrow project-output exception; never grants a license to external samples."""
     path = Path(pack.get('source', ''))
@@ -26,7 +29,7 @@ def project_generated(pack):
         pack.get('generator') in ('ACE-Step-1.5', 'sa3-small-sfx') and
         path.as_posix().startswith('assets/audio/source/gaf/') and
         '..' not in path.parts and path.suffix == '.wav' and
-        pack.get('provenance') == 'docs/audio-production/prepared.json' and
+        pack.get('provenance') in PROVENANCE and
         isinstance(pack.get('seed'), int) and bool(pack.get('prompt')))
 
 
