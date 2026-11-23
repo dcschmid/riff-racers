@@ -41,6 +41,8 @@ Bis zu Ihrem Hörergebnis ändere ich **keine** Produktionspresets und erzeuge k
 | `wheel` (Rad abziehen), `ice` (Eiswand) | „okay“ | Unser Verdacht trägt nur zum Teil: der Robot-Klang ist bei **nichtstimmlichen Schlaggeräuschen** nicht mehr das Problem. | **Welche** Dateien gemeint sind, wurde nicht genannt (alle vier je Gruppe oder nur die ohne die alte Einstellung). Ohne diese Angabe ist **nicht entschieden**, ob cfg 1,0 und positive Formulierung nötig sind. **NOT DECIDED**, Rückfrage an den Inhaber. |
 | `crowd` (Publikum) | „geht gar nicht, klingt gar nicht nach Crowd“ | Kein Einstellungsfaktor hat gereicht (gilt, wenn keine der vier Varianten bestand). Publikum besteht aus vielen Stimmen; genau das ist für kleine Modelle mit wenigen Schritten das schwerste Material und passt zu dem früheren Robot-Eindruck (Stimmen als Vocoder-Klang). | Die drei Publikumsstücke (`crowd-start`, `crowd-last-lap`, `crowd-finish`, 5 Takes) bleiben `rejected`. **Eine Quelle für Publikum ist offen** (siehe Bericht, Entscheidung beim Inhaber). |
 
+**Nachtrag 2026-11-23:** auf Ihre Frage, ob ich Klänge selbst erzeugen kann, habe ich für das Publikum sechs prozedurale Takes gebaut (`../crowd-synth/README.md`, Hörordner `listening/crowd-synth-1/`); sie sind ungehört und nicht freigegeben.
+
 Die Diagnose-Dateien sind **keine Kandidaten** (Werkzeugtest, Zweck `tooling_test`); das Register ändert sich durch dieses Ergebnis nicht. Keine Presets, keine neuen Kandidaten, keine Spieldateien geändert.
 
 | Lieferung | Inhalt |
