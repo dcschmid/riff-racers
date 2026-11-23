@@ -1,4 +1,4 @@
-# Sprint 4 (Audio) — S4-10: Motor-Audio und Fahrdaten-Adapter (`04-engine-audio.md`)
+# Sprint 4 (Audio) — S4-10/S4-11: Motor-Audio, Fahrdaten-Adapter und Spieler-Motorschleifen (`04-engine-audio.md`)
 
 Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. Der Adapter ist neu; `game/core/audio/engine.lua` ist **nur in den Eingaben geschützt** (Nachtrag, siehe §8): der Klang selbst ist **unverändert** (bit-gleich). Der Vertrag steht in `audio-state-contract.md`; dieses Dokument beschreibt, wie der Motorklang heute entsteht, was er von den Fahrdaten liest und was der Adapter für die Pakete S4-11 und S4-12 bereitstellt.
 
@@ -20,7 +20,7 @@ Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURE
 | Glättung | Tempo τ = 0,12 s; Gas τ = `throttle_response` 0,08 s (Profil `standard`) |
 | Mischung | `blend = clamp((speed − .28) / .65, 0, 1)`; tiefe Schicht `(.24 + .7·gas + exhaust_gain)·√(1 − blend)`, hohe Schicht `(.30 + .20·min(1, speed) + .44·gas)·√blend`; in der Luft beide × 0,8 |
 | Tonhöhe | `base_pitch 0,92 + (high_speed_pitch 1,58 − base_pitch)·min(1, speed) + 0,06·gas (+ 0,12·boost_pitch im Boost)`; die hohe Schicht läuft mit 0,96 × Tonhöhe |
-| Einführung | im Intro (`session.intro.rev`) überschreibt der Drehzahlschub Tonhöhe und Pegel |
+| Einführung | im Intro (`session.intro.rev`) hebt der Drehzahlschub Tonhöhe und Pegel an; seit S4-11 wird er beim Ende **weich gelöst** (§9) |
 | Gegner | bis zu 4 Gegner in 34 m (42 m zum Halten) mit `engine_opponent` (Gain 0,112); Pegel quadratisch nach Abstand, Tonhöhe `base_pitch + speed/45·0,5` |
 | Eine einzige Motorfarbe | ein Profil `standard` für alle Fahrer und Karts |
 
@@ -94,3 +94,97 @@ Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURE
 Mit vollständigen, gültigen Daten rechnet `engine.lua` **dieselben Formeln wie vorher** (Test: bit-gleich, `audio-state-contract.md` §8). `session.lua` reicht `state.drive[id].s` an `engine.step` (Koop: je Spieler). Keine Spielregel, kein Ton und kein Asset ändert sich.
 
 **Aufnahme der echten Engine:** `racing.audio_state=1` (nur Entwickler-Build, `build_info.dev_config`; `RIFF_AUDIO_STATE=1` für `audio_probe.py`) schreibt alle 50 ms eine Zeile `AUDIO_STATE …` mit den rohen Controller-Feldern des Spieler-Karts ins Log. Der Schalter liest nur; im Release ist er aus. Ergebnis des Laufs (`./tools/defold audio-smoke`, 262 s Aufnahme): `AUDIO PLAYBACK PASS`, **0 Fehlerzeilen**, Mittel des Audio-Schritts **0,167 ms** (95-%-Wert 0,50 ms, höchste Einzelzeit 6,6 ms), Aufnahme RMS −30,12 dB, Spitze −11,8 dBFS, 0 Samples am Anschlag. Das Mittel liegt im Bereich der drei früheren Läufe (0,152 / 0,159 / 0,170 ms, Schwankung zwischen Läufen nicht gemessen); die Aufnahme-Ausgabe (5250 `print`-Zeilen) ist darin enthalten.
+
+## 9. S4-11: Spieler-Motorschleifen und Schichtgerüst
+
+Stand 2026-11-23. Umfang: der vorhandene Spieler-Motor bleibt, bekommt ein **Schichtgerüst**, **Start-einmal-Schleifen**, **Lebenszyklus-Zähler** und weiche Übergänge an den drei Stellen, die vorher in einem Bild sprangen. **Kein neuer Klang, kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Der Klangcharakter ist `NOT TESTED` durch Gehör: das Urteil trifft der Inhaber (Hörproben in §9.6).
+
+### 9.1 Ausgangslage (VERIFIED, mit Messbedingungen)
+
+| Befund | Messung |
+|---|---|
+| Schleifen: `engine_low.ogg`, `engine_high.ogg` (je 1,72 s, mono, 44,1 kHz; das Spiel nutzt die `.ogg`) | die Naht (letzter gegen erster Abtastwert) der **dekodierten** Dateien: tief 0,0042, hoch 0,0005 gegen einen mittleren Abtastschritt von 0,0010 und 0,0020; die `.wav`-Quellen 0,0021/0,0022. **Keine hörbare Naht** zu erwarten (≈ −48 dBFS), Hörprobe steht aus |
+| `engine.lua` rief `start_loop` **in jedem Bild** für beide Schichten auf | harmlos für die Stimmen (der Besitzer-Schlüssel liefert die laufende Stimme zurück, kein Doppelloop), aber jeder Aufruf kopierte den Registereintrag: **1024 Byte Müll je Schritt** (LuaJIT, Stubs für die nativen Aufrufe) |
+| Drei sofortige Sprünge im Klang (ein Bild) | Luft-Faktor ×0,8: bis **0,19** Pegelsprung je Schicht; Boost: Tonhöhe **+0,12** (gemessen bis 0,128); Ende des Intro-Revs: Tonhöhe **1,34 → 0,92**, tiefe Schicht 0,56 → 0,28, hohe 0,25 → 0 (**0,42 / 0,28 / 0,25**) |
+| Priorität | beide Schichten haben Priorität **100**, so hoch wie der höchste andere Eintrag (Musik 100); ein Neuling verdrängt nur eine **strikt niedrigere**: **kein Klang kann den Motor verdrängen** (Test) |
+| Pegel- und Tonhöhenverlauf (Profil `standard`) | Tonhöhe 0,92 bis 1,58 (+0,06 Gas, +0,12 Boost, hohe Schicht ×0,96); Mischung `sqrt(1−blend)` / `sqrt(blend)` mit `blend = clamp((Tempo−0,28)/0,65)`: **gleichbleibende Leistung**, kein Loch |
+
+### 9.2 Schichtentwurf (aus den vorhandenen Assets)
+
+| Stufe | Quelle | Wirkung |
+|---|---|---|
+| **Leerlauf / tief** | `engine_low` | der ganze Klang im Stand (Pegel 0,28 ohne Gas, bis 0,98 mit Gas), blendet mit steigendem Tempo aus |
+| **Mitte** | **kein Asset**: die Überlappung beider Schichten (Tempo 0,28 bis 0,93 des Höchsttempos) | Gleichleistungs-Überblendung (Quadratwurzel) |
+| **hoch** | `engine_high` | trägt ab ca. 0,6 des Tempos und die Spitze; Tonhöhe mit der Drehzahl-ähnlichen Kurve des Profils |
+
+**Mehr als zwei Schichten sind mit den vorhandenen Assets nicht nötig.** Eine eigene Leerlauf-Schicht oder ein Gas-weg-Klang (`GM-ENG-04`) gehört nach S4-12 und nur, wenn das Hörurteil sie braucht. `M.LAYERS` in `engine.lua` ist die **Schichtliste** (Kennung, Klang, Handle-Name, Tonhöhenfaktor): eine weitere Schicht ist ein Eintrag plus ein Pegel in `M.parameters`.
+Pegelabdeckung: auf dem ganzen Raster Tempo (0 bis 1,2) × Gas (0 bis 1) fällt die **Summenleistung der beiden Schichten nirgends unter die des Leerlaufs** (0,0784, also 0 dB; Test).
+
+### 9.3 Lebenszyklus (geändert in `engine.lua`, Zähler in `voices.lua`/`service.lua`)
+
+| Ereignis | Verhalten |
+|---|---|
+| Start | je Schicht **einmal** `start_loop`, dann nur noch Pegel und Tonhöhe (`set_loop_gain`/`set_loop_pitch`) |
+| Stimme verschwindet (`stop_loop`, Bank freigegeben) | beim nächsten Bild **einmal** neu gestartet, gezählt als `lost` und `starts` |
+| Start verweigert (Grenzen) | Wiederholung **alle 0,25 s**, nicht je Bild; gezählt als `failed` (Test: 4 Versuche in einer Sekunde statt 60) |
+| Pause | `audio.pause_bank("race", true)` hält die Stimmen an, Fortsetzung mit denselben Stimmen; wird trotz Pause weitergerechnet, startet nichts |
+| Neustart | `audio.attach("race")` beendet alle Rennschleifen; der neue Motor startet **genau ein neues Paar**; jede gestartete Schleife endet genau einmal |
+| Koop | je Mensch ein Paar, vier Schleifen, auf verschiedenen Komponenten |
+| Riff-Rewind-Wiedergabe | `rewind/audio.lua` nutzt dieselbe `engine.step`-Schnittstelle (`low_handle`/`high_handle` unverändert); **nicht** im Engine-Lauf geprüft (`NOT TESTED`) |
+
+**Zähler:** `voices.loop_started`/`loop_ended` (alle Schleifen), `audio.debug()` liefert sie mit; der Motorzustand führt `starts`, `lost`, `failed`; `AUDIO_DEBUG` (`racing.audio_debug=1`) hängt `engine_starts engine_lost engine_failed loop_started loop_ended` an die Zeile (die Auswertung in `tools/audio_pipeline/baseline.py` liest weiter; Test unverändert).
+
+### 9.4 Weiche Übergänge (die einzige Klangänderung)
+
+Die **Endwerte sind unverändert**, nur die Zeit dorthin: Luft-Faktor mit der Zeitkonstante 0,06 s, Boost-Tonhöhe 0,05 s, Intro-Rev-Lösung 0,2 s (das Anheben folgt der eigenen Kurve des Intros). Das erste Bild springt auf den echten Zustand (kein erfundener Anlauf).
+
+| Größe (60-Hz-Schritt, echte Engine-Runde + 1,5 s Gitter-Rev) | vorher (`677b8df`) | nachher |
+|---|---:|---:|
+| größter Schritt tiefe Schicht | 0,280 | 0,108 |
+| größter Schritt hohe Schicht | 0,250 | 0,093 |
+| größter Tonhöhenschritt | **0,420** | **0,037** |
+| Bilder mit Tonhöhenschritt über 0,04 | 27 | **0** |
+| Bilder mit Pegelschritt über 0,06 | 102 | 99 |
+
+Die **99** verbleibenden Pegelschritte sind zu **92** Gaswechsel (die **80-ms-Gasreaktion** des Profils, gewollt) und zu 7 die Knickstellen der Überblendung. **Median 0,0006, 95-%-Wert 0,046, 99-%-Wert 0,065, Maximum 0,108.** Ich habe die Gasreaktion bewusst **nicht** begrenzt, weil das das Fahrgefühl ändert.
+**Klicks:** `NOT MEASURED` im Spiel. Belegt ist nur, dass `use_linear_gain = 1` gilt (Pegel linear) und dass der Defold-Mixer 1.14.1 die Instanz-Gains über Skalierungswerte mit `Set(wert, reset)` anwendet (`engine/sound/src/sound.cpp`, `reset` nur beim ersten Mischen; Aufrufmuster gelesen, die Klasse selbst **nicht**), was auf eine Rampe zwischen Puffern hindeutet. Ob ein Schritt von 0,1 hörbar ist, entscheidet das Ohr.
+
+### 9.5 Nachweise (VERIFIED)
+
+| Nachweis | Ergebnis |
+|---|---|
+| `tests/audio_engine_lifecycle.lua` (echter Audio-Dienst, zählende native Aufrufe; beide Läufe: Referenz Lua 5.4 und LuaJIT ohne Sitzung) | **36 Prüfungen**: Leerlauf, Beschleunigung, Bremsen, Boost, Luft, Pause, Fortsetzen, verschwundene Stimme, verweigerter Start, 40 Runden Flut von Fremdklängen, Neustart, Koop, Intro-Rev, keine Lücke; **2 native Starts** in 2100 Bildern, `start_loop` 2-mal |
+| Gegenprobe (Mutation) | „Start in jedem Bild“ fällt durch (`starts` ≠ 2), „Luft-Faktor springt“ fällt durch (Schritt 0,176 > 0,06) |
+| Kosten je `engine.step` (LuaJIT `-joff`, Stubs, kein Gegner, je zwei Läufe) | vorher **4,60 / 4,64 µs** und 1024 B; nachher **3,42 / 3,37 µs** und **0 B** (Lua 5.4: 8,5 → 6,1 µs); ohne die Kosten der nativen Aufrufe |
+| `tests/test_engine_reference.py` | deterministisch (zweimal derselbe Hash), Spitze unter −3 dBFS, Tonhöhe 0,92 bis 1,8, Rev-Lösung ohne Sprung; die Kontrollvariante mit hartem Abfall fällt durch (0,42) |
+| `./tools/defold audio-smoke` (3 Runden, 264,5 s, echte Wiedergabe, Radeon 890M) | `AUDIO PLAYBACK PASS`, **0 Fehlerzeilen**; in **allen 52** `AUDIO_DEBUG`-Zeilen `engine_starts=2`, `engine_lost=0`, `engine_failed=0` (ein Paar, nie neu gestartet); Audio-Schritt im Mittel **0,143 ms** (höchster Mittelwert 0,170 ms, 95-%-Wert 0,50 ms, höchste Einzelzeit 5,6 ms); Aufnahme RMS −30,13 dB, Spitze −12,9 dBFS, 0 Samples am Anschlag. Zum Vergleich S4-10: 0,152–0,170 ms; die Streuung zwischen Läufen ist nicht gemessen |
+| Gameplay-Diff | die Änderung liest nur und schreibt nur in den Audio-Zustand; der Adapter-Test (gleiche echte Runde mit/ohne Adapter, identisch) gilt unverändert |
+
+### 9.6 Hörproben für das Klangurteil (nicht eingecheckt, `build/` ist nicht im Repository)
+
+Der Engine-Lauf liegt in `build/audio-evidence-s411-smoke/race-music0.wav` (alle Klänge, Musik aus). Für den **Motor allein** (vorher/nachher an derselben echten Engine-Aufnahme) gibt es ein Offline-Modell:
+
+```bash
+git show 677b8df:game/core/audio/engine.lua > /tmp/engine_before.lua
+.cache/ui-qa/bin/python tools/audio_pipeline/engine_reference.py build/audio-evidence-s411 --engine /tmp/engine_before.lua --name before
+.cache/ui-qa/bin/python tools/audio_pipeline/engine_reference.py build/audio-evidence-s411 --name after
+```
+
+Es spielt die beiden Schleifen mit **Pegel und Tonhöhe, die der echte `engine.lua` für die aufgezeichnete Runde (91,5 s mit 1,5 s Gitter-Rev, Höchsttempo 25 m/s angenommen) befiehlt** (Spitze −17,3 dBFS, RMS −29,6 dB). **Es ist keine Aufnahme des Spiels:** Defold-Mischer, Gruppenpegel und andere Klänge fehlen, die Pegel sind zwischen den 60-Hz-Bildern linear angenommen.
+
+### 9.7 Risiken und offene Punkte
+
+1. **Klangurteil:** `NOT TESTED` durch Gehör (Inhaber). Die weichen Übergänge ändern den Klang an drei Stellen hörbar (Boost-Anstieg etwa 0,15 s statt in einem Bild, Intro-Ende fällt über rund eine Sekunde ab); wer den harten Kick will, stellt die Zeitkonstanten in `M.parameters` zurück.
+2. **Klicks im Spiel:** `NOT MEASURED` (§9.4). Die Gasreaktion von 80 ms erzeugt Pegelschritte bis 0,108 je Bild; falls sie hörbar sind, ist die Abhilfe eine Begrenzung der Steigung (ändert das Fahrgefühl, deshalb nicht ungefragt).
+3. **Koop, Wiedergabe (Riff Rewind) und Gegner** im Engine-Lauf: `NOT TESTED`; Koop und der Lebenszyklus sind im Lua-Test mit dem echten Dienst abgedeckt.
+4. **Eine Motorfarbe** für alle Fahrer und Karts (`GM-ENG-05`) und der Gas-weg-Klang (`GM-ENG-04`) bleiben S4-12.
+5. **A-12** (Herkunft von `loop_0.wav`, Restrisiko) bleibt offen und gehört dem Inhaber.
+
+### 9.8 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python -m unittest tests.test_audio_drive_state tests.test_engine_reference
+./tools/defold audio-smoke
+```
+
+**Rollback:** `git revert` der S4-11-Commits stellt `engine.lua`, `voices.lua`, `service.lua`, `session.lua` (die `AUDIO_DEBUG`-Felder) wieder her und entfernt `tests/audio_engine_lifecycle.lua`, `tests/test_engine_reference.py` und `tools/audio_pipeline/engine_reference.py`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.

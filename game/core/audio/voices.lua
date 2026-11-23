@@ -1,6 +1,6 @@
 -- Native controls are per component, so independently mixed voices never share one.
 local M={active={},owners={},banks={},cooldowns={},serial=0,time=0,seed=731,
-    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,evictions=0,recent={}}
+    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,evictions=0,recent={},loop_started=0,loop_ended=0}
 function M.random()
     M.seed=(M.seed*48271)%2147483647
     return M.seed/2147483647
@@ -13,6 +13,7 @@ end
 function M.forget(h)
     if not h or M.active[h.serial]~=h then return end
     M.active[h.serial]=nil
+    if h.loop then M.loop_ended=M.loop_ended+1 end                      -- lifecycle counters: every loop that starts must end exactly once
     if h.owner_key and M.owners[h.owner_key]==h then M.owners[h.owner_key]=nil end
 end
 function M.stop(h)
@@ -53,6 +54,7 @@ function M.allocate(def,owner)
     local h={serial=M.serial,id=def.id,bank=def.bank,url=url,owner_key=key,category=def.category,
         priority=def.priority,loop=def.loop,gain=1,pitch=1,paused=bank.paused}
     M.active[h.serial]=h;if key then M.owners[key]=h end
+    if h.loop then M.loop_started=M.loop_started+1 end
     M.peak=math.max(M.peak,M.count())
     return h,false
 end

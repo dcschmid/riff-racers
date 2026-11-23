@@ -106,6 +106,6 @@ function M.music_hook(name,data)
 end
 function M.debug()
     local loops=0;for _,h in pairs(voices.active) do if h.loop then loops=loops+1 end end
-    return {voices=voices.count(),loops=loops,peak=voices.peak,evictions=voices.evictions,volumes=M.volumes,recent=voices.recent}
+    return {voices=voices.count(),loops=loops,peak=voices.peak,evictions=voices.evictions,volumes=M.volumes,recent=voices.recent,loop_started=voices.loop_started,loop_ended=voices.loop_ended}
 end
 return M

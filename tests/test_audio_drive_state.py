@@ -54,6 +54,19 @@ class DriveStateAdapter(unittest.TestCase):
         self.assertEqual(0, code, output[-1500:])
         self.assertIn('AUDIO ENGINE INPUTS PASS', output)
 
+    def test_engine_loop_lifecycle(self):
+        """S4-11: loops start once, pause/resume/restart/co-op, counters, soft release of the sudden things, no gap between the layers (real audio service, counting natives)."""
+        code, output = run_lane('', module='tests.audio_engine_lifecycle')
+        self.assertEqual(0, code, output[-2000:])
+        self.assertIn('AUDIO ENGINE LIFECYCLE PASS', output)
+        self.assertIn('real-session lifecycle', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_engine_loop_lifecycle_under_the_engine_vm(self):
+        code, output = run_lane('SKIP_REAL_LAP=true\n', 'luajit -joff', 'tests.audio_engine_lifecycle')
+        self.assertEqual(0, code, output[-2000:])
+        self.assertIn('AUDIO ENGINE LIFECYCLE PASS', output)
+
     def test_the_adapter_never_writes_to_gameplay(self):
         """Static guard next to the runtime proof in the Lua test (a kart whose every assignment raises): no assignment through `kart`, `session` or `race`, and no require."""
         import re

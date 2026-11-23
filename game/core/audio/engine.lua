@@ -4,14 +4,29 @@ local definitions=require "game.core.racers.definitions"
 local M={}
 local function nearer(a,b) return a.d<b.d end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
+local function finite(v) return type(v)=="number" and v==v and v~=math.huge and v~=-math.huge end
+
+-- The player's engine is a stack of looping layers, one asset each (S4-11). Today two exist, which is the minimum the assets allow:
+--   low   engine_low.ogg   the idle and low-speed bed; its gain follows `state.low`  (idle: the whole sound; fades out as the speed rises)
+--   high  engine_high.ogg  the high-speed layer;      its gain follows `state.high` (fades in over the middle of the speed range and carries the top)
+-- "Medium" is not an asset but the overlap of the two (square-root cross-fade, constant power). A further layer (S4-12: lift-off, load change) is one more entry here plus one gain in
+-- M.parameters. Each layer's loop is STARTED ONCE and then only its gain and pitch move; a layer whose voice has vanished (evicted, bank released) is restarted once, not every frame.
+M.LAYERS={
+    {id="low",sound="engine_low",handle="low_handle",pitch=1},
+    {id="high",sound="engine_high",handle="high_handle",pitch=.96},
+}
+M.RETRY=.25                -- seconds between attempts to start a loop that could not be started (voice limits); never a start per frame
+
 function M.new(session,id)
     local _,kart=definitions.resolve(session.entries[id or 1])
-    return {id=id or 1,profile=assert(profiles[kart.audio_profile]),speed=0,throttle=0,low=0,high=0,pitch=1,opponents={},candidates={},candidate_cache={},selected={},frame=0}
+    return {id=id or 1,profile=assert(profiles[kart.audio_profile]),speed=0,throttle=0,low=0,high=0,pitch=1,opponents={},candidates={},candidate_cache={},selected={},frame=0,
+        starts=0,lost=0,failed=0,wait=0}
 end
-local function finite(v) return type(v)=="number" and v==v and v~=math.huge and v~=-math.huge end
+
 -- Inputs come from the driving-state adapter's snapshot (audio/drive_state.lua) when the caller has one: it is clamped and never missing. Without a snapshot (the replay scene, tests) the
 -- kart is read defensively with the adapter's fallbacks: a missing number is 0, a missing boost is none, a missing `grounded` counts as on the ground. With complete, valid data both paths
--- compute exactly what this function always computed.
+-- compute the same formulas as always; what changed in S4-11 is only HOW FAST three sudden things happen (the air factor, the boost pitch and the intro rev release): they move on short time
+-- constants instead of in one frame. Their steady values are the old ones.
 function M.parameters(state,kart,maximum,dt,snap)
     local p=state.profile
     local speed,throttle,boosting,grounded
@@ -28,14 +43,30 @@ function M.parameters(state,kart,maximum,dt,snap)
     if not finite(dt) or dt<0 then dt=0 end
     state.speed=smooth(state.speed,math.min(1.2,speed/maximum),dt,.12)
     state.throttle=smooth(state.throttle,throttle,dt,p.throttle_response)
+    -- sudden things, softened: the first call snaps to the target (no ramp from an invented start), later calls move on a time constant
+    local air_target=grounded and 1 or .8
+    state.air=state.air==nil and air_target or smooth(state.air,air_target,dt,.06)
+    local boost_target=boosting and .12*p.boost_pitch or 0
+    state.boost=state.boost==nil and boost_target or smooth(state.boost,boost_target,dt,.05)
     local blend=math.max(0,math.min(1,(state.speed-.28)/.65))
-    local boost=boosting and .12*p.boost_pitch or 0
-    state.pitch=p.base_pitch+(p.high_speed_pitch-p.base_pitch)*math.min(1,state.speed)+.06*state.throttle+boost
-    state.low=(.24+.7*state.throttle+p.exhaust_gain)*math.sqrt(1-blend)*p.low_balance
-    state.high=(.30+.20*math.min(1,state.speed)+.44*state.throttle)*math.sqrt(blend)
-    if not grounded then state.low=state.low*.8;state.high=state.high*.8 end
+    state.pitch=p.base_pitch+(p.high_speed_pitch-p.base_pitch)*math.min(1,state.speed)+.06*state.throttle+state.boost
+    state.low=(.24+.7*state.throttle+p.exhaust_gain)*math.sqrt(1-blend)*p.low_balance*state.air
+    state.high=(.30+.20*math.min(1,state.speed)+.44*state.throttle)*math.sqrt(blend)*state.air
     return state
 end
+
+-- The loop of one layer: the live voice if there is one, else a new one (counted), else nil. Retrying a failed start waits M.RETRY seconds.
+local function ensure(state,layer,dt)
+    local h=state[layer.handle]
+    if h and audio.voices.active[h.serial]==h then return h end
+    if h then state.lost=(state.lost or 0)+1;state[layer.handle]=nil end      -- the voice ended without us (evicted by a higher priority, bank released)
+    if (state.wait or 0)>0 then state.wait=state.wait-dt;return nil end
+    h=audio.start_loop(layer.sound,state)
+    if h then state.starts=(state.starts or 0)+1;state[layer.handle]=h
+    else state.failed=(state.failed or 0)+1;state.wait=M.RETRY end
+    return h
+end
+
 function M.step(state,session,dt,snap)
     local k=session.karts and session.karts[state.id];local tuning=session.profiles and session.profiles[state.id]
     -- Without a kart or its tuning there is nothing to follow this frame: the loops keep their last values instead of raising an error every frame.
@@ -44,15 +75,22 @@ function M.step(state,session,dt,snap)
     M.parameters(state,k,finite(top) and finite(multiplier) and top*multiplier or nil,dt,snap)
     local intro=session.intro
     local rev=intro and not intro.finished and intro.rev or 0
-    if rev>0 then
-        state.pitch=state.profile.base_pitch+rev*.42
-        state.low=state.low+rev*.28;state.high=rev*.25
+    -- The intro rev rises with the intro's own curve and is released over ~0.5 s when the intro ends or is skipped (it used to drop in one frame: pitch 1.34 -> 0.92). The karts idle during the
+    -- intro, so the additive form equals the old override there (pitch base + rev x .42, low + rev x .28, high = rev x .25).
+    local step=finite(dt) and dt>0 and dt or 0
+    local held=state.rev or 0
+    state.rev=rev>=held and rev or smooth(held,rev,step,.2)
+    if state.rev<.003 and rev==0 then state.rev=0 end
+    local r=state.rev
+    if r>0 then
+        state.pitch=state.pitch+r*.42
+        state.low=state.low+r*.28;state.high=state.high+r*.25
     end
-    state.low_handle=audio.start_loop("engine_low",state) or state.low_handle
-    state.high_handle=audio.start_loop("engine_high",state) or state.high_handle
     local mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1
-    audio.set_loop_gain(state.low_handle,state.low*mix);audio.set_loop_gain(state.high_handle,state.high*mix)
-    audio.set_loop_pitch(state.low_handle,state.pitch);audio.set_loop_pitch(state.high_handle,state.pitch*.96)
+    for _,layer in ipairs(M.LAYERS) do
+        local h=ensure(state,layer,step)
+        if h then audio.set_loop_gain(h,state[layer.id]*mix);audio.set_loop_pitch(h,state.pitch*layer.pitch) end
+    end
     if state.id~=1 then return end
     if not (finite(k.x) and finite(k.z) and finite(k.yaw)) then return end              -- no position: no opponents this frame (their loops keep their last values)
     local candidates=state.candidates
@@ -79,7 +117,7 @@ function M.step(state,session,dt,snap)
         local _,kart=definitions.resolve(session.entries[c.id]);local p=profiles[kart.audio_profile]
         local dx,dz=other.x-k.x,other.z-k.z
         audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2)
-        audio.set_loop_pitch(h,p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+rev*(.3+.025*(c.id%4)))
+        audio.set_loop_pitch(h,p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(c.id%4)))
         audio.set_loop_pan(h,(dx*math.cos(k.yaw)-dz*math.sin(k.yaw))/math.max(8,c.d))
     end
     for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end
