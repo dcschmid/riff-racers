@@ -44,6 +44,7 @@ PIECES = {
 }
 # what the owner said after hearing the set (informal; `listening` stays 'pending' because only the quality gate S4-09 may pass a listening, and `approved` stays false)
 OWNER_HEARD = {'date': '2026-11-23', 'result': 'good', 'scope': 'all seven cuts, heard as listening/crowd-recorded-1', 'wording': 'ja die sind jetzt alle gut'}
+OWNER_HEARD_ONESHOTS = {'date': '2026-11-23', 'result': 'all fit', 'scope': 'all fifteen cuts, heard as listening/pit-contact-1', 'wording': 'ja passt alles'}
 
 # piece -> what the game moment needs (same pieces and lengths as the model and synth candidates)
 CUTS = [
@@ -182,11 +183,9 @@ def build(root, work):
         entry = {**c, 'gain_db': gain, 'file': 'candidates/crowd-recorded/cuts/%s.wav' % c['id'], 'sha256': gaf_preflight.sha256(out), 'format': '48000 Hz %d ch PCM16' % seg.shape[1],
                  'duration_s': measured['duration_s'], 'integrated_lufs': measured['integrated_lufs'] if measured['duration_s'] >= 0.4 else None, 'true_peak_dbtp': measured['true_peak_dbtp'], 'sample_peak_db': round(20 * np.log10(float(np.max(np.abs(seg * 10 ** (gain / 20))))), 1),
                  'screen': metrics, 'screen_flags': flags, 'source_author': src['author'], 'source_url': src['url'], 'license_url': src['license_url'],
-                 'owner_heard': OWNER_HEARD if c['piece'].startswith('crowd') else None, 'listening': 'pending', 'approved': False}
+                 'owner_heard': OWNER_HEARD if c['piece'].startswith('crowd') else OWNER_HEARD_ONESHOTS, 'listening': 'pending', 'approved': False}
         if c['piece'].startswith('crowd'):
             entry.pop('sample_peak_db')                          # keep the crowd entries exactly as recorded before the one-shot extension
-        else:
-            entry.pop('owner_heard')
         entries.append(entry)
     return entries
 

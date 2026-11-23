@@ -328,6 +328,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a heavy steel plate ringing out after the hit: the wheel leaving the hub with a clunk",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-off",
    "sample_peak_db": -5.1,
    "screen": {
@@ -368,6 +374,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a short hard metal clunk",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-off",
    "sample_peak_db": -5.0,
    "screen": {
@@ -408,6 +420,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a longer plate clunk with more ring",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-off",
    "sample_peak_db": -4.8,
    "screen": {
@@ -448,6 +466,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a dull low thud (about 180 Hz): a rubber wheel set down",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-laydown",
    "sample_peak_db": -5.0,
    "screen": {
@@ -488,6 +512,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a dull heavy thump with some body (about 330 Hz)",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-laydown",
    "sample_peak_db": -5.0,
    "screen": {
@@ -528,6 +558,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a metallic drop with a softer onset: the rim touching the ground",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-laydown",
    "sample_peak_db": -5.1,
    "screen": {
@@ -568,6 +604,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a bright short metal click: the wheel seating on the hub",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-fit",
    "sample_peak_db": -4.3,
    "screen": {
@@ -608,6 +650,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a tin-like tick",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-fit",
    "sample_peak_db": -5.0,
    "screen": {
@@ -648,6 +696,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a short mid metal knock",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "pit-wheel-fit",
    "sample_peak_db": -2.2,
    "screen": {
@@ -688,6 +742,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "the dullest of the rock hits (about 600 Hz), trimmed to 0.5 s",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "con-stone-impact",
    "sample_peak_db": -5.1,
    "screen": {
@@ -728,6 +788,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a rock hit with a bit more body, trimmed to 0.5 s",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "con-stone-impact",
    "sample_peak_db": -4.8,
    "screen": {
@@ -768,6 +834,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "the brightest rock hit, trimmed to 0.5 s",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "con-stone-impact",
    "sample_peak_db": -4.9,
    "screen": {
@@ -808,6 +880,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a heavy glass crack, the closest thing to a block of ice in this pack",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "con-ice-impact",
    "sample_peak_db": -4.9,
    "screen": {
@@ -848,6 +926,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a longer glass crack, trimmed to 0.5 s",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "con-ice-impact",
    "sample_peak_db": -4.2,
    "screen": {
@@ -888,6 +972,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "a crunch of snow: the chips of an ice wall",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "all fit",
+    "scope": "all fifteen cuts, heard as listening/pit-contact-1",
+    "wording": "ja passt alles"
+   },
    "piece": "con-ice-impact",
    "sample_peak_db": -5.0,
    "screen": {

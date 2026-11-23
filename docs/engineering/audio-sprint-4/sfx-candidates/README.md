@@ -74,6 +74,10 @@ Die prozeduralen Crowd-Takes (`../crowd-synth/`) sind ebenfalls durchgefallen (�
 | `generator-runs/` | je Job das **vollständige GAF-Log**, der GAF-Sidecar, unser Sidecar (bereinigt: keine Home-Pfade), dazu `plan.json`, `plan.round1.json`, `queue.log.jsonl` |
 | `tools/audio_pipeline/sfx_candidates.py`, `tests/test_sfx_candidates.py` | Frühtest, Register-Bau und Prüfung (11 Testfälle); `gaf_jobs.py` bekam das volle GAF-Log je Job |
 
+### 0.5 Abschluss (2026-11-23): PASS
+
+Alle drei Matrixstücke mit Kandidatenbedarf (Boxenstopp `GM-PIT-05`/`-06`, Wandmaterial `GM-CON-04`, Publikum `GM-AMB-06`) haben jetzt Kandidaten, die der Inhaber **gehört und für gut befunden** hat: 7 Publikumsschnitte („ja die sind jetzt alle gut“) und 15 Schläge („ja passt alles“), alle aus freien CC0-Quellen (`../recorded-sources/`). Die Abnahmekriterien sind erfüllt (verifizierbare Metadaten mit Zweck und Herkunft; keine unfreigegebene Datei im Spielbaum, vom Test geprüft). **Abweichung vom Auftrag, auf Wunsch des Inhabers:** statt eines Generators wurden freie Aufnahmen verwendet („erst freie Pakete, selbst erzeugen nur wenn nichts passt“); die 10 Modell-Takes in `manifest.csv` bleiben `rejected`, die Synthese (`../crowd-synth/`) wurde verworfen. **Nicht Teil dieses Pakets und offen:** Freigabe und Auswahl je Stück (S4-09), Lizenzregistereinträge bei Übernahme (`14-licenses.md`), die Spalte „Erzeuger“ der Matrixzeilen (nennt noch `gaf_sa3`, wird bei der nächsten Matrixfassung nachgezogen), A-10 und A-12.
+
 ## 1. Kurzbefund
 
 1. **8 Stücke in 10 Takes erzeugt**, alle mit Stable Audio 3 (small-sfx): Boxenstopp 3, Wandmaterial 2, Publikum 5 (drei Stücke, davon eines mit drei Takes). **Alle 10 Jobs `DONE`**, 2,6 bis 2,8 s Wandzeit je Job, **+727 MiB** VRAM je Job, GAF `96e6425`, `sa3.cpp` `42593625`, gleiche Konfiguration (`81c72deb…`) in allen Jobs.
@@ -82,7 +86,7 @@ Die prozeduralen Crowd-Takes (`../crowd-synth/`) sind ebenfalls durchgefallen (�
 4. **Nicht erzeugt, mit Grund:** Motor, Drift, Sprung, UI (die Lückenmatrix plant dort **keinen** Kandidaten: abgedeckt oder zurückgestellt), und die zwei **bedingten** Stücke (`GM-DRF-08` Eis-Rollen, `GM-PIT-03` Halt im Boxenplatz): ihre Bedingung („der Bestand trägt nicht“) ist weder erfüllt noch geprüft. Das Prüfwerkzeug aus S4-06 lässt solche Jobs ohne `condition_met` nicht zu.
 5. **Keine Freigabe, kein Spielbezug:** jede Zeile trägt `approved=false`, `listening=failed` (Ihr Hörergebnis, §0), `license_stage=REVIEW` (Stable Audio 3, L13) und `adopt_blocked_by` (Hörfreigabe S4-09 und Ihre Registrierung A-10). Das Register wird vom Prüfwerkzeug **abgelehnt**, wenn eine Zeile eine Freigabe trägt.
 
-**Status: PARTIAL, vertagt** (siehe §0 und §0.4): Metadaten, Register, Ablage und Spielbaum-Trennung sind erfüllt (§8), aber **alle Kandidaten sind beim Hören durchgefallen**.
+**Status: PASS** (siehe §0.5; bis zum 2026-11-23 abends PARTIAL, siehe §0 bis §0.4): Metadaten, Register, Ablage und Spielbaum-Trennung sind erfüllt (§8), aber **alle Kandidaten sind beim Hören durchgefallen**.
 
 ## 2. Was erzeugt wurde, nach Matrixzeile (S4-05 §10)
 

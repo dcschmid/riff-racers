@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — S4-07: Publikum und Schläge aus freien CC0-Aufnahmen (Kandidaten)
 
-Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten; der Inhaber hat alle sieben gehört und für gut befunden (2026-11-23: „ja die sind jetzt alle gut“). Nichts davon ist formal freigegeben oder im Spiel; vom Autor gehört wurde nichts.** Es liegt keine Audiodatei im Spiel-Repository.
+Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten; der Inhaber hat alle 22 Schnitte gehört und für gut befunden (2026-11-23: Publikum „ja die sind jetzt alle gut“, Schläge „ja passt alles“). Nichts davon ist formal freigegeben oder im Spiel; vom Autor gehört wurde nichts.** Es liegt keine Audiodatei im Spiel-Repository.
 
 ## 1. Warum und was
 
@@ -81,3 +81,5 @@ Auf Ihre Regel „erst nach freien Paketen schauen, nur wenn nichts dabei ist, s
 **Was ich nicht sagen kann:** welche davon wie ein Rad oder eine Wand klingt. Die Zuordnung (Platte = Rad-Klonk, Soft/Punch = Reifen-Aufsetzen, Mining = Stein, Glas/Schnee = Eis) ist **meine Vermutung aus den Dateinamen und den Messwerten**. Für Eis gibt es im Paket nichts Eindeutiges; Glas und Schnee sind Näherungen. Falls nichts passt, bleibt für diese Stücke die Rückfalllösung der Presets (`metal_clank` und die vorhandenen `collision_*`).
 
 **Zum Anhören:** `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/pit-contact-1/` mit `pit_wheel_off_1…3`, `pit_wheel_laydown_1…3`, `pit_wheel_fit_1…3`, `con_stone_impact_1…3`, `con_ice_impact_1…3` (Nummer = Zahl hinter `-r` im Schnitt). Gefragt: **je Stück: passt eine, und wenn ja welche?** Ihre frühere Rückfrage zu `wheel`/`ice` aus dem Modelltest ist damit hinfällig.
+
+**Hörergebnis des Inhabers (2026-11-23):** „ja passt alles“ für alle 15 Schläge (`owner_heard` im Manifest). `listening` bleibt `pending`, `approved` bleibt `false` (Gate S4-09). Welche Variante je Stück genommen wird, ist **nicht entschieden**; da alle passen, kann S4-09 nach Qualität und Pegel im Spiel wählen.
