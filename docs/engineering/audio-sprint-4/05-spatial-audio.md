@@ -144,3 +144,17 @@ git show a94122b:game/core/audio/engine.lua > /tmp/engine_before.lua
 ```
 
 **Rollback:** `git revert` des S4-13-Commits stellt die alte Formel an den vier Stellen wieder her (mit ihrer gespiegelten Seite) und löscht Modul, Tests, Fixture und Werkzeug. Die Konstanten allein: `BEHIND = 0`, `DOPPLER = 0` in `listener.lua`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt; `game.project` unverändert.
+
+## 13. S4-14: Voice-Kontrolle und Lebenszyklus der Gegner-Loops
+
+Stand 2026-11-23. Vollständiges Messprotokoll der echten Engine: **`voice-lifecycle-test-results.md`**. Hier das, was die Gegner-Loops (und alle anderen Voices) davon haben.
+
+* **Jede laufende Voice wird gezielt angesprochen:** Gain und Pan gehen mit der `play_id` **an die Voice** (`sound.set_gain`/`sound.set_pan`, in Defold 1.14.1 gemessen: absolut, linear, derselbe Pegel wie die Komponenten-Eigenschaft, die andere Voice bleibt unberührt); gestoppt wird **nur mit der `play_id`**, nie blind. Die Zuordnung ist Gegner-ID (Besitzer) → Komponente → `play_id` → Zustand in `voices.lua`; die Geschwindigkeit bleibt eine Komponenten-Eigenschaft (kein Pro-Voice-Aufruf), sicher, weil eine lebende Voice ihre Komponente für sich hat.
+* **Nie eine blinde Annahme:** `sound.play` liefert auch dann eine Nummer, wenn die Engine den Klang nicht abspielen kann; deshalb wird nur eine Voice mit gültiger numerischer ID registriert, das Budget (verwaltet höchstens 33 von 48 Instanzen) ist im Test belegt, und die Antwort der Engine (`sound_stopped` / `sound_done` mit der eigenen ID) wird zugeordnet: erwartet, natürlich oder veraltet (gezählt, harmlos, IDs werden nie wiederverwendet).
+* **Recycling:** eine Komponente kann sofort nach dem Stopp einer Voice eine neue tragen; die späte Antwort des alten Stopps trifft die neue Voice nicht (Test).
+* **Reload und Wechsel:** `audio.attach("race")` (ein neu gestartetes Rennen) stoppt jede Voice der Bank **mit ihrer eigenen ID**; in der Engine gemessen: nichts hängt, nichts doppelt sich (vier Gegner-Loops: −30,9/−30,1 dBFS davor, −29,8/−30,9 danach, dazwischen Stille). **Gefunden und behoben:** eine pausierte Voice wurde beim Freigeben der Bank nicht wirklich beendet (der Stopp wartet bis zum Fortsetzen), sieben von 48 Instanzen blieben belegt; jetzt wird sie zuerst fortgesetzt (freie Instanzen 38 → 45, unbeantwortete Stopps 7 → 0).
+* **Die Gegner-Schleifen der Engine** (`engine.lua`): ein Start je Rivale, ein abgelehnter Start wird alle 0,25 s wiederholt (nicht jedes Bild), ein Reload bei laufendem Motorzustand bringt genau vier Rivalen und zwei Schichten zurück, ein neuer Motorzustand ebenfalls (Test mit der echten Sitzung).
+* **Sichtbar im Lauf:** `AUDIO_DEBUG` trägt `stale_callbacks`, `stop_unconfirmed`, `voice_failures` und `voice_audit` (alles 0 und `ok` im Rennlauf: 52 von 52 Zeilen).
+
+**Risiken (Auszug):** die Entladung der Rennszene (zurück ins Menü) ist im Engine-Lauf `NOT TESTED`; Koop und die Rewind-Wiedergabe laufen durch dieselbe Schnittstelle, im Engine-Lauf `NOT TESTED`; Aufrufe von `sound.play` außerhalb des Dienstes (UI-Pulse, Musikkomponente) liegen unter den Zählern des Registers. **Rollback:** `git revert` des S4-14-Commits (das Instanz-Leck beim Freigeben einer pausierten Bank kommt damit zurück).
+

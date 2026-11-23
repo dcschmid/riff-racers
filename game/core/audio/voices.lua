@@ -1,6 +1,14 @@
--- Native controls are per component, so independently mixed voices never share one.
+-- One record per native voice. Defold 1.14.1 facts this registry is built on (measured in the real engine, docs/engineering/audio-sprint-4/voice-lifecycle-test-results.md):
+--   * sound.play returns a numeric play_id EVEN WHEN the engine cannot play the sound (all `sound.max_sound_instances` used: it logs ERROR:GAMESYS and returns a number), so an id is a claim,
+--     not proof: the managed voices stay below the instance limit (limits below, 33 of 48) and the count is checked in tests;
+--   * a play_id addresses exactly one voice: sound.stop/set_gain/set_pan with {play_id} touch that voice only, stale or unknown ids are silent no-ops, and a stop is answered by one
+--     `sound_stopped` callback with the same id some 80 to 100 ms later; a bare sound.stop(url) (no id) would stop EVERY voice of the component, so it is never sent;
+--   * go.set on a component property reaches every voice playing on it (also a quiet second one), and a component keeps its last values for the next voice;
+--   * a stop sent while the component is PAUSED waits until it resumes (the voice keeps its instance, no answer), hence M.stop resumes a paused voice's component first.
+-- Each voice has a component of its own while it lives (allocate), which is what makes the component-level speed property safe.
 local M={active={},owners={},banks={},cooldowns={},serial=0,time=0,seed=731,
-    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,evictions=0,recent={},loop_started=0,loop_ended=0}
+    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,evictions=0,recent={},loop_started=0,loop_ended=0,
+    stopping={},stop_unconfirmed=0,stale_callbacks=0,play_failures=0,stop_failures=0}
 function M.random()
     M.seed=(M.seed*48271)%2147483647
     return M.seed/2147483647
@@ -16,9 +24,41 @@ function M.forget(h)
     if h.loop then M.loop_ended=M.loop_ended+1 end                      -- lifecycle counters: every loop that starts must end exactly once
     if h.owner_key and M.owners[h.owner_key]==h then M.owners[h.owner_key]=nil end
 end
+-- The registry is cleaned first, whatever the engine does. Only a voice with a numeric play_id is stopped, and only by that id.
 function M.stop(h)
     if not h or M.active[h.serial]~=h then return end
-    sound.stop(h.url,{play_id=h.play_id});M.forget(h)
+    local id=h.play_id
+    local paused=h.paused
+    M.forget(h)
+    -- A stop sent to a PAUSED component is not carried out until the component resumes: the voice keeps its sound instance and answers nothing (measured, 6 of 6 voices). Releasing a paused
+    -- bank (a race restarted or left from the pause menu) would strand them, so the component is resumed first; stop and resume are messages to the same component and keep their order.
+    if paused and type(id)=="number" then pcall(sound.pause,h.url,false) end
+    if type(id)=="number" and pcall(sound.stop,h.url,{play_id=id}) then M.stopping[id]=M.time
+    else M.stop_failures=M.stop_failures+1 end
+end
+-- The answer to a stop we sent (`sound_stopped`): true once, then the id is forgotten.
+function M.confirm(id)
+    if M.stopping[id] then M.stopping[id]=nil;return true end
+    return false
+end
+-- What the registry holds, for tests and the debug line: every number should be 0 except `active` and `loops`.
+function M.audit()
+    local report={active=0,loops=0,without_play_id=0,duplicate_components=0,duplicate_owners=0,stopping=0,unconfirmed_stops=M.stop_unconfirmed,
+        stale_callbacks=M.stale_callbacks,play_failures=M.play_failures,stop_failures=M.stop_failures}
+    local components,keys={},{}
+    for _,h in pairs(M.active) do
+        report.active=report.active+1
+        if h.loop then report.loops=report.loops+1 end
+        if type(h.play_id)~="number" then report.without_play_id=report.without_play_id+1 end
+        if components[h.url] then report.duplicate_components=report.duplicate_components+1 end
+        components[h.url]=true
+        if h.owner_key then
+            if keys[h.owner_key] then report.duplicate_owners=report.duplicate_owners+1 end
+            keys[h.owner_key]=true
+        end
+    end
+    for _ in pairs(M.stopping) do report.stopping=report.stopping+1 end
+    return report
 end
 function M.release_bank(bank)
     local list={};for _,h in pairs(M.active) do if h.bank==bank then list[#list+1]=h end end
@@ -66,5 +106,8 @@ function M.update(dt)
         if h.expires and h.expires<M.time then expired[#expired+1]=h end
     end
     for _,h in ipairs(expired) do M.stop(h) end
+    for id,since in pairs(M.stopping) do                  -- a stop whose answer never came (3 s): counted, the voice is long out of the registry
+        if M.time-since>3 then M.stopping[id]=nil;M.stop_unconfirmed=M.stop_unconfirmed+1 end
+    end
 end
 return M

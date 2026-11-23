@@ -38,6 +38,7 @@ try:
             if not preset.replace('_','').isalnum():raise ValueError('invalid weather preset')
             command+=['--config=racing.weather=on','--config=racing.weather_preset='+preset,'--config=racing.weather_log=1']
         if os.environ.get('RIFF_SOUNDTRACK_PROBE')=='1':command+=['--config=racing.soundtrack_probe=1']
+        if os.environ.get('RIFF_VOICE_PROBE')=='1':command+=['--config=racing.voice_probe=1']      # S4-14: the native voice API protocol instead of the fixture show (mode fixture)
         if os.environ.get('RIFF_AUDIO_STATE')=='1':command+=['--config=racing.audio_state=1']      # S4-10: AUDIO_STATE lines of the player's kart in the log (dev recorder)
         if mode=='race':command+=['--config=racing.smoke=1']
         if mode=='music':command+=['--config=racing.music_probe=1','--config=racing.lap_probe='+pace,'--config=racing.lap_probe_laps='+str(laps)]
@@ -59,6 +60,8 @@ try:
                     if moved:
                         volume=subprocess.run(['pactl','set-sink-input-volume',str(item['index']),'100%'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                         if volume.returncode==0:routed.add(item['index'])
+            if os.environ.get('RIFF_VOICE_PROBE')=='1':       # S4-14: the voice protocol provokes exactly two engine errors on purpose (a flood of plays, a component that does not exist)
+                content='\n'.join(l for l in content.splitlines() if 'all sounds instances are used' not in l and 'no_such_component' not in l)
             if any(e in content for e in ['ERROR:SCRIPT:','ERROR:RESOURCE:','ERROR:GAMESYS:','ERROR:SOUND:','ERROR:ENGINE:']):raise RuntimeError('native audio/runtime error; inspect '+str(log))
             if time.monotonic()-started>float(os.environ.get('DEFOLD_PROBE_TIMEOUT','360')):raise RuntimeError('audio probe timeout')
             try:

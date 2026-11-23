@@ -133,19 +133,30 @@ function M.step(state,session,dt,snap)
         local c=candidates[n];local other=session.karts[c.id];selected[c.id]=state.frame
         local h=state.opponents[c.id]
         local fresh=false
-        if not h or audio.voices.active[h.serial]~=h then h=audio.start_loop("engine_opponent",c.id);state.opponents[c.id]=h;fresh=true end
-        local _,kart=definitions.resolve(session.entries[c.id]);local p=profiles[kart.audio_profile]
-        local _,lateral=listener.locate(l,other.x,other.z)
-        local pan=math.max(-1,math.min(1,lateral/math.max(listener.PAN_RADIUS,c.d)))
-        local doppler=listener.doppler(l,other.x,other.z,other.vx,other.vz)
-        -- a new voice starts where it belongs; a running one follows with a short smoothing (a camera cut or a drift must not make the rival jump across the stereo field)
-        local rival_pan,rival_doppler=state.rival_pan[c.id],state.rival_doppler[c.id]
-        if fresh or rival_pan==nil then rival_pan,rival_doppler=pan,doppler
-        else rival_pan,rival_doppler=smooth(rival_pan,pan,step,M.PAN_SMOOTH),smooth(rival_doppler,doppler,step,M.DOPPLER_SMOOTH) end
-        state.rival_pan[c.id],state.rival_doppler[c.id]=rival_pan,rival_doppler
-        audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2*listener.behind_factor(l,other.x,other.z,listener.BEHIND))
-        audio.set_loop_pitch(h,(p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(c.id%4)))*rival_doppler)
-        audio.set_loop_pan(h,rival_pan)
+        if not h or audio.voices.active[h.serial]~=h then
+            -- a rival's loop is started once per rival; a start that was refused is tried again in M.RETRY seconds, not in every frame
+            state.rival_wait=state.rival_wait or {}
+            local wait=state.rival_wait[c.id] or 0
+            if wait>0 then state.rival_wait[c.id]=wait-step;h=nil;state.opponents[c.id]=nil
+            else
+                h=audio.start_loop("engine_opponent",c.id);state.opponents[c.id]=h
+                if h then fresh=true else state.rival_wait[c.id]=M.RETRY;state.failed=(state.failed or 0)+1 end
+            end
+        end
+        if h then
+            local _,kart=definitions.resolve(session.entries[c.id]);local p=profiles[kart.audio_profile]
+            local _,lateral=listener.locate(l,other.x,other.z)
+            local pan=math.max(-1,math.min(1,lateral/math.max(listener.PAN_RADIUS,c.d)))
+            local doppler=listener.doppler(l,other.x,other.z,other.vx,other.vz)
+            -- a new voice starts where it belongs; a running one follows with a short smoothing (a camera cut or a drift must not make the rival jump across the stereo field)
+            local rival_pan,rival_doppler=state.rival_pan[c.id],state.rival_doppler[c.id]
+            if fresh or rival_pan==nil then rival_pan,rival_doppler=pan,doppler
+            else rival_pan,rival_doppler=smooth(rival_pan,pan,step,M.PAN_SMOOTH),smooth(rival_doppler,doppler,step,M.DOPPLER_SMOOTH) end
+            state.rival_pan[c.id],state.rival_doppler[c.id]=rival_pan,rival_doppler
+            audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2*listener.behind_factor(l,other.x,other.z,listener.BEHIND))
+            audio.set_loop_pitch(h,(p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(c.id%4)))*rival_doppler)
+            audio.set_loop_pan(h,rival_pan)
+        end
     end
     for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end
 end

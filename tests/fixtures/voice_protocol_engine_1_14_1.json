@@ -1,0 +1,310 @@
+{
+ "offset_seconds": 3.7,
+ "marks": {
+  "quiet": 0.017,
+  "start": 1.0,
+  "a_pervoice_gain": 3.0,
+  "b_pervoice_pan": 5.0,
+  "a_component_properties": 7.0,
+  "stop_a_by_id": 9.5,
+  "stop_b_by_id": 11.5,
+  "stale_after_stop": 12.5,
+  "ladder_start": 14.0,
+  "ladder_v1": 15.5,
+  "ladder_v2": 16.75,
+  "ladder_v3": 18.0,
+  "ladder_v4": 19.25,
+  "ladder_c1": 20.5,
+  "ladder_c2": 21.75,
+  "ladder_c3": 23.0,
+  "ladder_c4": 24.25,
+  "ladder_stop": 25.5,
+  "immediate": 26.5,
+  "immediate_stop": 28.5,
+  "oneshot": 29.0,
+  "flood": 31.0,
+  "flood_stop": 32.5,
+  "service_a": 34.0,
+  "service_reload": 37.0,
+  "service_b": 39.0,
+  "service_end": 42.0,
+  "flood2": 44.0,
+  "flood2_stop": 45.5,
+  "leak_a": 47.0,
+  "check_a": 48.0,
+  "check_a_stop": 49.5,
+  "leak_b": 50.0,
+  "check_b": 51.0,
+  "check_b_stop": 52.5,
+  "leak_c": 53.0,
+  "check_c": 54.0,
+  "check_c_stop": 55.5,
+  "cost": 57.0,
+  "finish": 60.0
+ },
+ "phases": {
+  "p1_both_at_half": [
+   -26.36,
+   -26.37
+  ],
+  "p2_a_pervoice_gain": [
+   -40.46,
+   -26.36
+  ],
+  "p3_b_pervoice_pan_left": [
+   -26.4,
+   -120.0
+  ],
+  "p4_a_component_properties": [
+   -26.47,
+   -20.46
+  ],
+  "p5_a_stopped_by_id": [
+   -26.57,
+   -26.52
+  ],
+  "p6_all_stopped": [
+   -120.0,
+   -120.0
+  ],
+  "immediate_set_same_frame": [
+   -120.0,
+   -34.32
+  ],
+  "service_a_four_rivals": [
+   -30.92,
+   -30.11
+  ],
+  "service_reloaded_silence": [
+   -120.0,
+   -120.0
+  ],
+  "service_b_four_rivals_again": [
+   -29.87,
+   -30.84
+  ],
+  "service_end_silence": [
+   -120.0,
+   -120.0
+  ]
+ },
+ "ladder": {
+  "reference_voice1_component1": [
+   -20.42,
+   -120.0
+  ],
+  "pervoice_.05": [
+   -46.38,
+   -120.0
+  ],
+  "pervoice_.1": [
+   -40.48,
+   -120.0
+  ],
+  "pervoice_.2": [
+   -34.37,
+   -120.0
+  ],
+  "pervoice_.4": [
+   -28.31,
+   -120.0
+  ],
+  "component_.05": [
+   -46.52,
+   -120.0
+  ],
+  "component_.1": [
+   -40.39,
+   -120.0
+  ],
+  "component_.2": [
+   -34.37,
+   -120.0
+  ],
+  "component_.4": [
+   -28.49,
+   -120.0
+  ]
+ },
+ "silence_after_immediate": [
+  -120.0,
+  -120.0
+ ],
+ "api": [
+  "CAPABILITIES play=function stop=function pause=function set_gain=function set_pan=function set_group_gain=function get_group_gain=function get_group_rms=nil get_rms=function is_music_playing=function",
+  "ENGINE version=1.14.1",
+  "COMPONENT_LEFTOVERS a gain=1 pan=0 | b gain=1 pan=0 (what earlier voices left on the components)",
+  "PLAY a=12(number) b=13(number) a2=14(number)",
+  "COMPONENT_AFTER_PLAY a gain=1 pan=0 (play options must not have changed the component)",
+  "set_gain(A, .1, {play_id=A}) ok=true result=nil",
+  "COMPONENT_AFTER_PERVOICE_GAIN a gain_before=1 gain_after=1 (a per-voice call must leave the component alone)",
+  "set_pan(B, -1, {play_id=B}) ok=true result=nil",
+  "COMPONENT_AFTER_PERVOICE_PAN b pan_before=0 pan_after=0",
+  "go.set(A,gain,.5) ok=true result=nil",
+  "go.set(A,pan,1) ok=true result=nil",
+  "COMPONENT_AFTER_PROPERTIES a gain=0.5 pan=1",
+  "stop(A,{play_id=A}) ok=true result=nil",
+  "CALLBACK label=A message=sound_stopped play_id=12 t=9.567 sender=url: [main:/main#a_engine_opponent_0_0]",
+  "stop(B,{play_id=B}) ok=true result=nil",
+  "stop(A,{play_id=A2}) ok=true result=nil",
+  "CALLBACK label=B message=sound_stopped play_id=13 t=11.583 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=A2 message=sound_stopped play_id=14 t=11.583 sender=url: [main:/main#a_engine_opponent_0_0]",
+  "stale stop(A,{play_id=A}) ok=true result=nil",
+  "stale set_gain(A,.3,{play_id=A}) ok=true result=nil",
+  "stale set_pan(A,.3,{play_id=A}) ok=true result=nil",
+  "unknown stop(A,{play_id=123456789}) ok=true result=nil",
+  "unknown set_gain(A,.3,{play_id=123456789}) ok=true result=nil",
+  "bad type stop(A,{play_id='x'}) ok=false result=bad argument #4 to '?' (number expected, got string)",
+  "bad type set_gain(A,'loud',{play_id=A}) ok=false result=bad argument #2 to '?' (number expected, got string)",
+  "missing component stop('main:/main#no_such_component') ok=true result=nil",
+  "missing component set_gain('main:/main#no_such_component') ok=true result=nil",
+  "missing component go.set('main:/main#no_such_component') ok=false result=could not find component 'no_such_component' when resolving 'main:/main#no_such_component'",
+  "PLAY ladder id=15 component gain=1 pan=0",
+  "per-voice set_gain(ladder,0.05) ok=true result=nil",
+  "per-voice set_gain(ladder,0.1) ok=true result=nil",
+  "per-voice set_gain(ladder,0.2) ok=true result=nil",
+  "per-voice set_gain(ladder,0.4) ok=true result=nil",
+  "component go.set(gain,0.05) ok=true result=nil",
+  "component go.set(gain,0.1) ok=true result=nil",
+  "component go.set(gain,0.2) ok=true result=nil",
+  "component go.set(gain,0.4) ok=true result=nil",
+  "stop(ladder) ok=true result=nil",
+  "CALLBACK label=LADDER message=sound_stopped play_id=15 t=25.567 sender=url: [main:/main#a_engine_opponent_0_0]",
+  "immediate set_gain(.2) ok=true result=nil",
+  "immediate set_pan(1) ok=true result=nil",
+  "stop(immediate) ok=true result=nil",
+  "CALLBACK label=IMMEDIATE message=sound_stopped play_id=16 t=28.600 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "PLAY oneshot id=17 (number)",
+  "CALLBACK label=ONESHOT message=sound_done play_id=17 t=29.433 sender=url: [main:/main#a_go_0_0]",
+  "FLOOD numeric=60 none=0 (first none after 60)",
+  "SERVICE attach releases 7 race-bank voices that were PAUSED (the game's own loops, paused at the start of the protocol)",
+  "SERVICE service_a rival loops=4 (expect 4)",
+  "SERVICE reload: race voices before=4 after=0 (all voices before=3)",
+  "SERVICE service_b rival loops=4 (expect 4)",
+  "SERVICE end: race voices=0 all voices=3 stale_callbacks=0 stop_unconfirmed=0 play_failures=0 stop_failures=0 loops started=17 ended=14 duplicates(components=0 owners=0)",
+  "FLOOD2_ numeric=60 none=0 (first none after 60)",
+  "LEAK_A six voices stopped while paused",
+  "LEAK_B the component is resumed (does that free the stopped voices?)",
+  "CALLBACK label=LEAKA6 message=sound_stopped play_id=151 t=50.150 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKA5 message=sound_stopped play_id=150 t=50.150 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKA4 message=sound_stopped play_id=149 t=50.150 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKA3 message=sound_stopped play_id=148 t=50.150 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKA2 message=sound_stopped play_id=147 t=50.150 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKA1 message=sound_stopped play_id=146 t=50.150 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "LEAK_C six voices resumed before the stop",
+  "CALLBACK label=LEAKC6 message=sound_stopped play_id=277 t=53.183 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKC5 message=sound_stopped play_id=276 t=53.183 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKC4 message=sound_stopped play_id=275 t=53.183 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKC3 message=sound_stopped play_id=274 t=53.183 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKC2 message=sound_stopped play_id=273 t=53.183 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "CALLBACK label=LEAKC1 message=sound_stopped play_id=272 t=53.183 sender=url: [main:/main#a_engine_opponent_0_1]",
+  "COST per_voice_set_gain_us=2.72 component_go_set_us=1.86 calls=24000",
+  "COST per_voice_set_pan_us=2.13",
+  "FLOOD_RESULT free_instances_before=38 free_instances_after=45 race_voices_released_while_paused=7",
+  "LEAK_RESULT free_after_stop_while_paused=39 free_after_resume=45 free_after_resume_then_stop=45 answers_to_the_paused_stops=6 answers_to_the_resumed_stops=6",
+  "SUMMARY failures=0 callbacks=230 flood_numeric=60 flood_none=0"
+ ],
+ "checks": [
+  {
+   "check": "A (left) and B (right) start at about the same level",
+   "ok": true,
+   "detail": "L -26.4 dBFS, R -26.4 dBFS"
+  },
+  {
+   "check": "a per-voice set_gain on A changes A",
+   "ok": true,
+   "detail": "L -26.4 -> -40.5 dB"
+  },
+  {
+   "check": "and leaves B alone",
+   "ok": true,
+   "detail": "R -26.4 -> -26.4 dB"
+  },
+  {
+   "check": "a per-voice set_pan(-1) on B moves B to the left speaker: the right channel is silent",
+   "ok": true,
+   "detail": "R -120.0 dBFS"
+  },
+  {
+   "check": "and the left channel now carries both voices",
+   "ok": true,
+   "detail": "L -40.5 -> -26.4 dB"
+  },
+  {
+   "check": "writing the component properties (go.set gain/pan) moves the RUNNING voice A to the right speaker (it was silent there)",
+   "ok": true,
+   "detail": "R -120.0 -> -20.5 dBFS"
+  },
+  {
+   "check": "stop by play_id stops that voice only: the second voice on the same component keeps playing",
+   "ok": true,
+   "detail": "R -20.5 -> -26.5 dBFS"
+  },
+  {
+   "check": "after stopping the others by id there is silence",
+   "ok": true,
+   "detail": "L -120.0, R -120.0 dBFS"
+  },
+  {
+   "check": "a per-voice gain is linear: every doubling is +6 dB",
+   "ok": true,
+   "detail": "steps +5.90, +6.11, +6.06 dB"
+  },
+  {
+   "check": "a per-voice gain is absolute and equals the same value written to the component",
+   "ok": true,
+   "detail": "per-voice -46.4, -40.5, -34.4, -28.3 | component -46.5, -40.4, -34.4, -28.5"
+  },
+  {
+   "check": "gain 1 is 8 dB above gain .4 (linear gain)",
+   "ok": true,
+   "detail": "reference -20.4, .4 -> -28.3 dBFS"
+  },
+  {
+   "check": "a gain and a pan set in the frame a voice starts apply from the start (right speaker, level of gain .2)",
+   "ok": true,
+   "detail": "R -34.3 (ladder .2: -34.4), L -120.0 dBFS"
+  },
+  {
+   "check": "four rival loops through the service are audible (two left, two right)",
+   "ok": true,
+   "detail": "L -30.9, R -30.1 dBFS"
+  },
+  {
+   "check": "after a reload nothing hangs on: silence",
+   "ok": true,
+   "detail": "L -120.0, R -120.0 dBFS"
+  },
+  {
+   "check": "after the reload the same four loops are as loud as before: nothing is doubled",
+   "ok": true,
+   "detail": "L -30.9 -> -29.9, R -30.1 -> -30.8 dBFS"
+  },
+  {
+   "check": "and the final reload leaves silence",
+   "ok": true,
+   "detail": "L -120.0, R -120.0 dBFS"
+  },
+  {
+   "check": "releasing a paused bank gives every sound instance back (free instances before -> after the release of the paused voices)",
+   "ok": true,
+   "detail": "38 -> 45, 7 paused voices released"
+  },
+  {
+   "check": "a stop sent to a PAUSED component does not free the voice (the instances stay taken)",
+   "ok": true,
+   "detail": "45 -> 39 free"
+  },
+  {
+   "check": "resuming the component carries the stops out",
+   "ok": true,
+   "detail": "39 -> 45 free"
+  },
+  {
+   "check": "a voice resumed before its stop gives its instance back and answers",
+   "ok": true,
+   "detail": "45 free, 6 answers"
+  }
+ ],
+ "note": "Recorded 2026-11-23 in the real Defold 1.14.1 engine (Linux, Radeon 890M, PipeWire null sink): ./tools/defold audio-smoke --mode fixture with RIFF_VOICE_PROBE=1, analysed by tools/audio_pipeline/voice_protocol.py. Levels are dBFS of the left/right channel."
+}

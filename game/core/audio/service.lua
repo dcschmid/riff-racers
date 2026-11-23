@@ -7,6 +7,24 @@ function M.focus_gain(on)
 end
 local function clamp(v,a,b) return math.max(a,math.min(b,v)) end
 local function valid(h) return h and voices.active[h.serial]==h end
+-- Voice parameters go to THE VOICE (Defold 1.14.1 sound.set_gain / sound.set_pan with its play_id: absolute, linear, the same level as writing the value to the component, measured), not
+-- to the component, whose properties reach every voice on it. Speed has no per-voice call and stays a component property (safe: a live voice has its component to itself). Without those
+-- two functions (an older engine, a test double) the component properties are used, as before.
+local function per_voice() return type(sound.set_gain)=="function" and type(sound.set_pan)=="function" end
+local function voice_gain(h)
+    if per_voice() and type(h.play_id)=="number" then sound.set_gain(h.url,h.base_gain*h.gain,{play_id=h.play_id})
+    else go.set(h.url,"gain",h.base_gain*h.gain) end
+end
+local function voice_pan(h,pan)
+    if per_voice() and type(h.play_id)=="number" then sound.set_pan(h.url,pan,{play_id=h.play_id})
+    else go.set(h.url,"pan",pan) end
+end
+-- The native end of a voice: the answer to a stop we sent, the natural end, or a callback for a voice we have long forgotten (counted, harmless: ids are never reused).
+local function finished(h,message)
+    local id=type(message)=="table" and message.play_id or nil
+    if voices.confirm(id) then return end
+    if valid(h) and id==h.play_id then voices.forget(h) else voices.stale_callbacks=voices.stale_callbacks+1 end
+end
 function M.set_category_volume(category,value)
     assert(M.volumes[category]~=nil,"Unknown audio category")
     M.volumes[category]=clamp(value,0,1)
@@ -48,14 +66,13 @@ local function play(id,owner,options,loop)
     h.gain=clamp(options.gain or 1,0,2)
     h.pitch=clamp(options.pitch or def.pitch_min+(def.pitch_max-def.pitch_min)*r,.5,2.5)
     local controlled=loop or def.category=="music"
-    h.play_id=sound.play(h.url,{gain=controlled and 1 or h.base_gain*h.gain,pan=controlled and 0 or options.pan or 0,speed=controlled and 1 or h.pitch},function(_,_,data)
-        if valid(h) and data.play_id==h.play_id then voices.forget(h) end
-    end)
-    -- Defold 1.13.2 property updates replace voice parameters. Retain our base gain.
-    if controlled then
-        -- Set component gain/speed explicitly: reusable slots may carry previous controls.
-        go.set(h.url,"gain",h.base_gain*h.gain);go.set(h.url,"speed",h.pitch);go.set(h.url,"pan",options.pan or 0)
+    local started,play_id=pcall(sound.play,h.url,{gain=controlled and 1 or h.base_gain*h.gain,pan=controlled and 0 or options.pan or 0,speed=controlled and 1 or h.pitch},function(_,_,message) finished(h,message) end)
+    if not started or type(play_id)~="number" then            -- no id, no voice to address: nothing is registered
+        voices.play_failures=voices.play_failures+1;voices.forget(h);return nil
     end
+    h.play_id=play_id
+    -- A component keeps its last gain, pan and speed for the next voice (and a play option gain is multiplied with them), so a controlled voice is told all three explicitly.
+    if controlled then voice_gain(h);voice_pan(h,options.pan or 0);go.set(h.url,"speed",h.pitch) end
     if not loop then
         -- Music lifetime follows native completion and its real-time cue clock.
         if def.category~="music" then h.expires=voices.time+def.duration/h.pitch+.15 end
@@ -74,13 +91,13 @@ end
 function M.start_loop(id,owner,options) assert(owner~=nil,"Loop needs an owner");return play(id,owner,options,true) end
 M.stop_loop=voices.stop
 function M.set_loop_gain(h,value)
-    if valid(h) then
+    if valid(h) and value==value then
         h.gain=clamp(value,0,2)
-        go.set(h.url,"gain",h.base_gain*h.gain)
+        voice_gain(h)
     end
 end
 function M.set_loop_pitch(h,value) if valid(h) then h.pitch=clamp(value,.5,2.5);go.set(h.url,"speed",h.pitch) end end
-function M.set_loop_pan(h,value) if valid(h) then go.set(h.url,"pan",clamp(value,-1,1)) end end
+function M.set_loop_pan(h,value) if valid(h) and value==value then voice_pan(h,clamp(value,-1,1)) end end
 function M.pause_voice(h,paused) if valid(h) then sound.pause(h.url,paused);h.paused=paused end end
 function M.pause_bank(bank,paused)
     local b=voices.banks[bank];if not b or b.paused==paused then return end
@@ -106,6 +123,7 @@ function M.music_hook(name,data)
 end
 function M.debug()
     local loops=0;for _,h in pairs(voices.active) do if h.loop then loops=loops+1 end end
-    return {voices=voices.count(),loops=loops,peak=voices.peak,evictions=voices.evictions,volumes=M.volumes,recent=voices.recent,loop_started=voices.loop_started,loop_ended=voices.loop_ended}
+    return {voices=voices.count(),loops=loops,peak=voices.peak,evictions=voices.evictions,volumes=M.volumes,recent=voices.recent,loop_started=voices.loop_started,loop_ended=voices.loop_ended,
+        stale_callbacks=voices.stale_callbacks,stop_unconfirmed=voices.stop_unconfirmed,play_failures=voices.play_failures,stop_failures=voices.stop_failures}
 end
 return M

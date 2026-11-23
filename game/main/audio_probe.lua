@@ -12,8 +12,13 @@ local cues={
     {15,'significant_collision',{kind='kart',contact_id='fixture3',impact_speed=11}},
     {18,'remix_activated'}, {20,'remix_ended'}, {22,'special_route_enter',{route_id='backstage_cut'}},
     {24,'special_route_complete',{route_id='backstage_cut'}}}
-function M.new() return {time=0,next=1} end
+function M.new()
+    -- racing.voice_probe=1 (development): the native voice API protocol of S4-14 runs instead of the fixture show (game/main/voice_probe.lua)
+    local voice=require("game.core.build_info").dev_config("racing.voice_probe","0")=="1" and require("game.main.voice_probe").new() or nil
+    return {time=0,next=1,voice=voice}
+end
 function M.step(self,session,dt,state)
+    if self.voice then return require("game.main.voice_probe").step(self.voice,session,dt,state) end
     self.time=self.time+dt
     local k=session.karts[1];local t=self.time
     if not self.grid then
