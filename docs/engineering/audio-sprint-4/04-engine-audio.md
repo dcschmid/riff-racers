@@ -97,7 +97,7 @@ Mit vollständigen, gültigen Daten rechnet `engine.lua` **dieselben Formeln wie
 
 ## 9. S4-11: Spieler-Motorschleifen und Schichtgerüst
 
-Stand 2026-11-23. Umfang: der vorhandene Spieler-Motor bleibt, bekommt ein **Schichtgerüst**, **Start-einmal-Schleifen**, **Lebenszyklus-Zähler** und weiche Übergänge an den drei Stellen, die vorher in einem Bild sprangen. **Kein neuer Klang, kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Der Klangcharakter ist `NOT TESTED` durch Gehör: das Urteil trifft der Inhaber (Hörproben in §9.6).
+Stand 2026-11-23. Umfang: der vorhandene Spieler-Motor bleibt, bekommt ein **Schichtgerüst**, **Start-einmal-Schleifen**, **Lebenszyklus-Zähler** und weiche Übergänge an den drei Stellen, die vorher in einem Bild sprangen. **Kein neuer Klang, kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** **Hörurteil des Inhabers (2026-11-23): angehört, „passt“** (Hörproben in §9.6). Status damit `PASS`; offen bleibt nur, was §9.7 benennt.
 
 ### 9.1 Ausgangslage (VERIFIED, mit Messbedingungen)
 
@@ -174,7 +174,7 @@ Es spielt die beiden Schleifen mit **Pegel und Tonhöhe, die der echte `engine.l
 
 ### 9.7 Risiken und offene Punkte
 
-1. **Klangurteil:** `NOT TESTED` durch Gehör (Inhaber). Die weichen Übergänge ändern den Klang an drei Stellen hörbar (Boost-Anstieg etwa 0,15 s statt in einem Bild, Intro-Ende fällt über rund eine Sekunde ab); wer den harten Kick will, stellt die Zeitkonstanten in `M.parameters` zurück.
+1. **Klangurteil:** vom Inhaber gehört und für gut befunden (2026-11-23; welche Dateien genau, ist hier nicht festgehalten). Die weichen Übergänge ändern den Klang an drei Stellen hörbar (Boost-Anstieg etwa 0,15 s statt in einem Bild, Intro-Ende fällt über rund eine Sekunde ab); wer den harten Kick will, stellt die Zeitkonstanten in `M.parameters` zurück.
 2. **Klicks im Spiel:** `NOT MEASURED` (§9.4). Die Gasreaktion von 80 ms erzeugt Pegelschritte bis 0,108 je Bild; falls sie hörbar sind, ist die Abhilfe eine Begrenzung der Steigung (ändert das Fahrgefühl, deshalb nicht ungefragt).
 3. **Koop, Wiedergabe (Riff Rewind) und Gegner** im Engine-Lauf: `NOT TESTED`; Koop und der Lebenszyklus sind im Lua-Test mit dem echten Dienst abgedeckt.
 4. **Eine Motorfarbe** für alle Fahrer und Karts (`GM-ENG-05`) und der Gas-weg-Klang (`GM-ENG-04`) bleiben S4-12.
