@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — S4-07: Publikum aus echten CC0-Aufnahmen (Kandidaten)
 
-Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten für das Hören; nichts davon ist freigegeben, vom Autor gehört oder im Spiel.** Es liegt keine Audiodatei im Spiel-Repository.
+Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten; der Inhaber hat alle sieben gehört und für gut befunden (2026-11-23: „ja die sind jetzt alle gut“). Nichts davon ist formal freigegeben oder im Spiel; vom Autor gehört wurde nichts.** Es liegt keine Audiodatei im Spiel-Repository.
 
 ## 1. Warum und was
 
@@ -46,7 +46,7 @@ Gefragt: **klingt eine davon nach Publikum, so wie Sie es im Spiel wollen?** Wen
 
 ## 5. Stand, offene Punkte, Rollback
 
-* `approved: false`, `listening: pending` für alle Schnitte; ein bestandenes Hören setzt nur das Gate S4-09.
-* **Offen:** Hörergebnis; Entscheidung Vorschau oder Original; Lizenzregister (`14-licenses.md`) bei Übernahme; Matrixzeile `GM-AMB-06` nennt noch `gaf_sa3` als Erzeuger.
+* **Hörergebnis des Inhabers:** alle sieben gut (`owner_heard` im Manifest). Das Feld `listening` bleibt trotzdem `pending` und `approved` bleibt `false`: ein bestandenes Hören und die Freigabe setzt nur das Gate S4-09, nicht dieses Paket. Welcher der Schnitte je Stück genommen wird (es gibt 2 bis 3), ist noch **nicht entschieden**.
+* **Offen:** Auswahl je Stück; Entscheidung Vorschau oder Original; Lizenzregister (`14-licenses.md`) bei Übernahme; Matrixzeile `GM-AMB-06` nennt noch `gaf_sa3` als Erzeuger.
 * **Befehle:** `.cache/ui-qa/bin/python tools/audio_pipeline/recorded_sources.py build|verify`; Tests: `.cache/ui-qa/bin/python -m unittest tests.test_recorded_sources`.
 * **Rollback:** `docs/engineering/audio-sprint-4/recorded-sources/`, `tools/audio_pipeline/recorded_sources.py`, `tests/test_recorded_sources.py` löschen, die Zeile `recorded_sources` aus dem Freeze-Muster in `00-scope-and-safety.md` entfernen; außerhalb des Repositorys `candidates/crowd-recorded/` und `listening/crowd-recorded-1/`. Kein Spiel-, Asset- oder Konfigurationsstand ist berührt.

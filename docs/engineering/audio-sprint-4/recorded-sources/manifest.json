@@ -16,6 +16,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "steady cheering with whistles, no clapping; it starts from silence in about half a second, the fade-out is mine",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-start",
    "screen": {
     "active_s": 2.83,
@@ -54,6 +60,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "stadium crowd reaction: sudden onset, then it dies down on its own",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-start",
    "screen": {
     "active_s": 3.27,
@@ -92,6 +104,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "arena atmosphere: the roar builds for two seconds and falls again",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-last-lap",
    "screen": {
     "active_s": 3.6,
@@ -130,6 +148,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "steady cheer under my swell envelope (slow rise, short fall)",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-last-lap",
    "screen": {
     "active_s": 3.1,
@@ -171,6 +195,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "concert crowd: a cheer bursts out of the background and fades",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-finish",
    "screen": {
     "active_s": 3.82,
@@ -209,6 +239,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "cheers and claps together, a bigger room",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-finish",
    "screen": {
     "active_s": 3.8,
@@ -247,6 +283,12 @@
    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
    "listening": "pending",
    "note": "stadium crowd reaction with a long natural decay",
+   "owner_heard": {
+    "date": "2026-11-23",
+    "result": "good",
+    "scope": "all seven cuts, heard as listening/crowd-recorded-1",
+    "wording": "ja die sind jetzt alle gut"
+   },
    "piece": "crowd-finish",
    "screen": {
     "active_s": 3.7,

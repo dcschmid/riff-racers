@@ -34,6 +34,8 @@ CC0 = 'http://creativecommons.org/publicdomain/zero/1.0/'
 TARGET_LUFS = -16.0
 CEILING_DB = -1.0
 MAX_CUTS_PER_PIECE = 3
+# what the owner said after hearing the set (informal; `listening` stays 'pending' because only the quality gate S4-09 may pass a listening, and `approved` stays false)
+OWNER_HEARD = {'date': '2026-11-23', 'result': 'good', 'scope': 'all seven cuts, heard as listening/crowd-recorded-1', 'wording': 'ja die sind jetzt alle gut'}
 
 # piece -> what the game moment needs (same pieces and lengths as the model and synth candidates)
 CUTS = [
@@ -125,7 +127,7 @@ def build(root, work):
         entries.append({**c, 'gain_db': gain, 'file': 'candidates/crowd-recorded/cuts/%s.wav' % c['id'], 'sha256': gaf_preflight.sha256(out), 'format': '48000 Hz %d ch PCM16' % seg.shape[1],
                         'duration_s': measured['duration_s'], 'integrated_lufs': measured['integrated_lufs'], 'true_peak_dbtp': measured['true_peak_dbtp'],
                         'screen': metrics, 'screen_flags': flags, 'source_author': src['author'], 'source_url': src['url'], 'license_url': src['license_url'],
-                        'listening': 'pending', 'approved': False})
+                        'owner_heard': OWNER_HEARD, 'listening': 'pending', 'approved': False})
     return entries
 
 

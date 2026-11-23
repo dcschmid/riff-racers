@@ -58,7 +58,7 @@ Die prozeduralen Crowd-Takes (`../crowd-synth/`) sind ebenfalls durchgefallen (�
 | **lotsofsounds.com** | Eine Spiegelung von Freesound (die Kennungen heißen `fs-<Freesound-ID>`), Download nur mit Anmeldung als MP3. | Kein Mehrwert gegenüber Freesound selbst; die Herkunft läuft über Freesound. |
 | **OpenGameArt** | Die Suchseite lieferte nur das Suchformular, keine Treffer. | **Nicht belegt.** |
 
-**Fortschritt (2026-11-23, nach der Zustimmung des Inhabers):** 18 CC0-Aufnahmen von Freesound geprüft und als HQ-Vorschau geladen, 7 Schwall-Schnitte für `start`, `last_lap`, `finish` erstellt (`../recorded-sources/README.md`, Hörordner `listening/crowd-recorded-1/`); ungehört, nicht freigegeben.
+**Fortschritt (2026-11-23, nach der Zustimmung des Inhabers):** 18 CC0-Aufnahmen von Freesound geprüft und als HQ-Vorschau geladen, 7 Schwall-Schnitte für `start`, `last_lap`, `finish` erstellt (`../recorded-sources/README.md`, Hörordner `listening/crowd-recorded-1/`); **Ergebnis: der Inhaber hat alle sieben gehört und für gut befunden (2026-11-23).** Das Publikum ist damit als Quelle geklärt (echte CC0-Aufnahmen); formal freigegeben ist nichts (Gate S4-09, Lizenzregister bei Übernahme). **Offen für S4-07 bleiben die Boxenstopp- und Wandkontakt-Stücke** (siehe §0.3: Variantenfrage zu `wheel`/`ice`; `pit-wheel-laydown`, `pit-wheel-fit`, `con-stone-impact` wurden nie mit der offiziellen Einstellung erzeugt), daher Status weiter **PARTIAL**.
 
 **Projektregel, die dazu passt:** `14-licenses.md` führt CC0-Samples (L31–L33) bereits als CLEAR; fremde Quellen kommen nach `assets/audio/source/{freesound,opengameart,kenney}/` mit Urheber, URL und SHA-256.
 

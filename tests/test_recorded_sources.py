@@ -42,6 +42,7 @@ class Register(unittest.TestCase):
             self.assertEqual(64, len(e['sha256']))
             self.assertNotIn('/home/', json.dumps(e))
             self.assertEqual(rs.CC0, e['license_url'])
+            self.assertEqual(rs.OWNER_HEARD, e['owner_heard'])                                  # informal owner result; the formal gate stays pending
 
     def test_refusals(self):
         bad = copy.deepcopy(self.sources)
