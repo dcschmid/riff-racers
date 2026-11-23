@@ -7,7 +7,7 @@ Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. Kennzeichnung: **VERIFIED*
 1. **Befund:** Alle Positionsklänge (Gegner-Motoren, Ambience-Quellen, Wetter-Splash, Reifen der Gegner) berechneten ihr Pan aus dem Kurs des **Karts**, nicht der Kamera, und mit der **falschen Seite**: `dx·cos(yaw) − dz·sin(yaw)` ist die lokale +x-Achse des Karts, und die ist bei Blick nach +z **links** auf dem Bildschirm. Auf der echten Engine-Aufnahme (60 s, 235 Proben mit klarer Seite) war das Pan **auf allen 235 Proben gespiegelt**: was links im Bild fuhr, kam aus dem rechten Lautsprecher.
 2. **Neu:** ein kleines Hörer-Modell (`game/core/audio/listener.lua`): **Position = das Kart** (in der Intro-Kamerafahrt die Kamera), **Ausrichtung = die echte Kamera** (ihre Quaternion), ein Pan aus dem seitlichen Versatz, die bisherige Entfernungskurve, ein kleiner „hinten“-Hinweis und ein begrenzter Doppler-Hauch für die Gegner.
 3. **Das ist kein HRTF und keine 3D-Audio-Engine.** Stereo kann vorn und hinten nicht unterscheiden; das Modell behauptet es nicht (§6).
-4. **Status `PARTIAL`:** Mathematik, Replay auf echten Daten, Skript-Szenen und Engine-Lauf bestehen; ob die wandernden Gegner **gut hörbar** sind und die Seite stimmt, beurteilt das Ohr des Inhabers (Hörproben §9).
+4. **Status `PASS`:** Mathematik, Replay auf echten Daten, Skript-Szenen und Engine-Lauf bestehen, und der Inhaber hat die Hörproben (§9) am 2026-11-23 **freigegeben** („ist freigegeben die hörprobe“; welche Dateien genau, ist hier nicht festgehalten).
 
 ## 2. Ausgangslage (VERIFIED)
 
@@ -129,7 +129,7 @@ git show a94122b:game/core/audio/engine.lua > /tmp/engine_before.lua
 
 ## 11. Risiken und offene Punkte
 
-1. **Hörurteil offen:** wie deutlich die Gegner wandern, und ob der „hinten“-Hinweis (−1,9 dB) und der Doppler-Hauch (bis ±2,5 %) gefallen. Beide sind kleine Konstanten in `listener.lua` (`BEHIND`, `DOPPLER`, `DOPPLER_MAX`) und lassen sich auf 0 setzen.
+1. **Hörurteil:** vom Inhaber freigegeben (2026-11-23). Der „hinten“-Hinweis (−1,9 dB) und der Doppler-Hauch (bis ±2,5 %) bleiben kleine Konstanten. Beide stehen in `listener.lua` (`BEHIND`, `DOPPLER`, `DOPPLER_MAX`) und lassen sich auf 0 setzen.
 2. **Die Seite hat sich für alle Positionsklänge umgedreht** (Gegner-Motoren, Ambience-Quellen, Wetter-Splash, Reifen der Gegner): richtig laut Kamera und Bild, aber hörbar anders als bisher.
 3. **Koop:** der Hörer ist die Kamera von Spieler 1 (`/camera`); die zweite Kamera wird dynamisch erzeugt und ist dem Audio nicht bekannt. Für Spieler 2 gilt der Kurs seines Karts (korrekte Seite, nicht die Kamera). Die Gegner-Motoren folgen wie bisher Spieler 1, die Entfernung ist der kleinere der beiden Abstände. **Im Engine-Lauf `NOT TESTED`** (nur die Lua-Tests).
 4. **Riff-Rewind-Wiedergabe:** nutzt dieselbe `engine.step`-Schnittstelle; die Kamera des Replays wird über `/camera` gelesen. **Im Engine-Lauf `NOT TESTED`**; `game/core/rewind` ist eingefroren und wurde nicht angefasst.
