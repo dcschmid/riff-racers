@@ -324,6 +324,104 @@
       "processing": {
         "gain_db": -4.14
       }
+    },
+    "w01_05_frostfire_run_final_lap_v1": {
+      "title": "Frostfire Run final lap (S4-08 mus-final-lap-frostfire-run-t1)",
+      "world": "metal",
+      "track": "frostfire_run",
+      "subgenre": "Metal; instrumental (ACE-Step text2music)",
+      "source": "assets/audio/source/gaf/w01_05_frostfire_run_final_lap_v1.wav",
+      "sha256": "59caf8c2b9959df19d827fea150efb90c3d7916b3c733b8eed9bb3b0dfe625e7",
+      "duration": 59.6,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -3.0
+      }
+    },
+    "w01_sting_new_record_v1": {
+      "title": "New Record sting (S4-08 mus-sting-new-record-t1)",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Metal; instrumental (ACE-Step text2music)",
+      "source": "assets/audio/source/gaf/w01_sting_new_record_v1.wav",
+      "sha256": "84c48fd650d21d146ce97b29f4d9d07900d0ce13b92961c3f9a72838ac99486f",
+      "duration": 3.34,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -2.69
+      }
+    },
+    "w01_sting_reward_unlock_v1": {
+      "title": "Reward Unlock sting (S4-08 mus-sting-reward-unlock-t1)",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Metal; instrumental (ACE-Step text2music)",
+      "source": "assets/audio/source/gaf/w01_sting_reward_unlock_v1.wav",
+      "sha256": "6063faa121c244494c03321964b32083147af930efb52579e8e9981ce3474812",
+      "duration": 3.23,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -4.0
+      }
+    },
+    "w01_02_razorline_riot_final_lap_v1": {
+      "title": "Razorline Riot final lap (S4-08 mus-final-lap-razorline-riot-t2)",
+      "world": "metal",
+      "track": "razorline_riot",
+      "subgenre": "Metal; instrumental (ACE-Step cover)",
+      "source": "assets/audio/source/gaf/w01_02_razorline_riot_final_lap_v1.wav",
+      "sha256": "dddeb31fe01e88915a6cfb8516036efa3af46f0dc6d62529da3d7f5218275452",
+      "duration": 90.0,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -2.99
+      }
+    },
+    "w01_03_cathedral_of_ash_final_lap_v1": {
+      "title": "Cathedral Of Ash final lap (S4-08 mus-final-lap-cathedral-of-ash-t2)",
+      "world": "metal",
+      "track": "cathedral_of_ash",
+      "subgenre": "Metal; instrumental (ACE-Step cover)",
+      "source": "assets/audio/source/gaf/w01_03_cathedral_of_ash_final_lap_v1.wav",
+      "sha256": "aa8ed33178cb8e18b5c1dba9cae7095369e789ae7b2a3be6dd0d45005a03cdee",
+      "duration": 90.0,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -3.2
+      }
+    },
+    "w01_sting_victory_v1": {
+      "title": "Victory sting (S4-08 mus-sting-victory-t2)",
+      "world": "metal",
+      "track": null,
+      "subgenre": "Metal; instrumental (ACE-Step text2music)",
+      "source": "assets/audio/source/gaf/w01_sting_victory_v1.wav",
+      "sha256": "3d500d1ace825587ff93434cb0eb8978c083ec65459d3cf63ae0bc7bb97073b3",
+      "duration": 3.59,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -4.8
+      }
+    },
+    "w01_04_machine_reign_final_lap_v1": {
+      "title": "Machine Reign final lap (S4-08 mus-final-lap-machine-reign-t3)",
+      "world": "metal",
+      "track": "machine_reign",
+      "subgenre": "Metal; instrumental (ACE-Step cover)",
+      "source": "assets/audio/source/gaf/w01_04_machine_reign_final_lap_v1.wav",
+      "sha256": "7c6332d0517e1793bec1dfcbdea1c1e80c6dc56a565171c080195c6dad2664f2",
+      "duration": 90.0,
+      "review_status": "reviewed",
+      "review_note": "owner listening 2026-11-23 (S4-08): \"ich finde die alle gut geworden\"",
+      "processing": {
+        "gain_db": -2.83
+      }
     }
   },
   "worlds": {
@@ -334,7 +432,10 @@
       "championship_music": "global_championship",
       "podium_music": "global_podium",
       "champion_music": "global_champion",
-      "rewind_music": "global_riff_rewind"
+      "rewind_music": "global_riff_rewind",
+      "victory_sting": "victory_sting",
+      "new_record_sting": "new_record_sting",
+      "reward_unlock_sting": "reward_unlock_sting"
     }
   },
   "tracks": {
@@ -342,21 +443,21 @@
       "music_id": "w01_03_into_the_cathedral",
       "continuous": "cathedral_of_ash_continuous",
       "main": "cathedral_of_ash_main",
-      "final_lap": null,
+      "final_lap": "cathedral_of_ash_final_lap",
       "preview": "cathedral_of_ash_preview",
       "preview_seconds": 20,
       "transition_markers": [],
-      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+      "notes": "Final lap: the cue cathedral_of_ash_final_lap (S4-08 candidate, approved by the owner after listening) starts 2 s after the final-lap hook (or on a transition marker); it does not loop, so the player returns to the main cue 2 s before its end."
     },
     "frostfire_run": {
       "music_id": "w01_05_frostfire_run",
       "continuous": "frostfire_run_continuous",
       "main": "frostfire_run_main",
-      "final_lap": null,
+      "final_lap": "frostfire_run_final_lap",
       "preview": "frostfire_run_preview",
       "preview_seconds": 20,
       "transition_markers": [],
-      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+      "notes": "Final lap: the cue frostfire_run_final_lap (S4-08 candidate, approved by the owner after listening) starts 2 s after the final-lap hook (or on a transition marker); it does not loop, so the player returns to the main cue 2 s before its end."
     },
     "iron_chorus": {
       "music_id": "w01_01_iron_chorus",
@@ -372,21 +473,21 @@
       "music_id": "w01_04_thunderforge",
       "continuous": "machine_reign_continuous",
       "main": "machine_reign_main",
-      "final_lap": null,
+      "final_lap": "machine_reign_final_lap",
       "preview": "machine_reign_preview",
       "preview_seconds": 20,
       "transition_markers": [],
-      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+      "notes": "Final lap: the cue machine_reign_final_lap (S4-08 candidate, approved by the owner after listening) starts 2 s after the final-lap hook (or on a transition marker); it does not loop, so the player returns to the main cue 2 s before its end."
     },
     "razorline_riot": {
       "music_id": "w01_02_razorline_riot",
       "continuous": "razorline_riot_continuous",
       "main": "razorline_riot_main",
-      "final_lap": null,
+      "final_lap": "razorline_riot_final_lap",
       "preview": "razorline_riot_preview",
       "preview_seconds": 20,
       "transition_markers": [],
-      "notes": "Final lap keeps continuity and adds a smooth energy response until a reviewed excerpt is supplied."
+      "notes": "Final lap: the cue razorline_riot_final_lap (S4-08 candidate, approved by the owner after listening) starts 2 s after the final-lap hook (or on a transition marker); it does not loop, so the player returns to the main cue 2 s before its end."
     }
   },
   "cues": {
@@ -713,6 +814,97 @@
       "fade": 0,
       "overlap": 0,
       "notes": "Provisional local ACE-Step; human review pending"
+    },
+    "frostfire_run_final_lap": {
+      "master": "w01_05_frostfire_run_final_lap_v1",
+      "bank": "music_frostfire_run_final_lap",
+      "asset": "/assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.ogg",
+      "region": [
+        0,
+        59.6
+      ],
+      "loop": false,
+      "fade": 0.01,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-final-lap-frostfire-run-t1, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
+    },
+    "new_record_sting": {
+      "master": "w01_sting_new_record_v1",
+      "bank": "music_new_record_sting",
+      "asset": "/assets/audio/processed/music/gaf/w01_sting_new_record_v1.ogg",
+      "region": [
+        0,
+        3.34
+      ],
+      "loop": false,
+      "fade": 0.005,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-sting-new-record-t1, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
+    },
+    "reward_unlock_sting": {
+      "master": "w01_sting_reward_unlock_v1",
+      "bank": "music_reward_unlock_sting",
+      "asset": "/assets/audio/processed/music/gaf/w01_sting_reward_unlock_v1.ogg",
+      "region": [
+        0,
+        3.23
+      ],
+      "loop": false,
+      "fade": 0.005,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-sting-reward-unlock-t1, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
+    },
+    "razorline_riot_final_lap": {
+      "master": "w01_02_razorline_riot_final_lap_v1",
+      "bank": "music_razorline_riot_final_lap",
+      "asset": "/assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap_v1.ogg",
+      "region": [
+        0,
+        90.0
+      ],
+      "loop": false,
+      "fade": 0.01,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-final-lap-razorline-riot-t2, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
+    },
+    "cathedral_of_ash_final_lap": {
+      "master": "w01_03_cathedral_of_ash_final_lap_v1",
+      "bank": "music_cathedral_of_ash_final_lap",
+      "asset": "/assets/audio/processed/music/gaf/w01_03_cathedral_of_ash_final_lap_v1.ogg",
+      "region": [
+        0,
+        90.0
+      ],
+      "loop": false,
+      "fade": 0.01,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-final-lap-cathedral-of-ash-t2, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
+    },
+    "victory_sting": {
+      "master": "w01_sting_victory_v1",
+      "bank": "music_victory_sting",
+      "asset": "/assets/audio/processed/music/gaf/w01_sting_victory_v1.ogg",
+      "region": [
+        0,
+        3.59
+      ],
+      "loop": false,
+      "fade": 0.005,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-sting-victory-t2, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
+    },
+    "machine_reign_final_lap": {
+      "master": "w01_04_machine_reign_final_lap_v1",
+      "bank": "music_machine_reign_final_lap",
+      "asset": "/assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v1.ogg",
+      "region": [
+        0,
+        90.0
+      ],
+      "loop": false,
+      "fade": 0.01,
+      "overlap": 0,
+      "notes": "S4-08 candidate mus-final-lap-machine-reign-t3, approved by the owner after listening; not looping: the player returns to the main cue 2 s before the end"
     }
   }
 }

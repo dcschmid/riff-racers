@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg"
+looping: 0
+group: "sfx"
+gain: 1
+speed: 1

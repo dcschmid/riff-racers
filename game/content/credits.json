@@ -134,7 +134,7 @@
       "id": "impact",
       "name": "Impact Sounds",
       "type": "SOUND EFFECTS",
-      "usage": "Kart and impact effects",
+      "usage": "Kart, pit and wall impact effects",
       "packs": [
         "audio-impact-sounds"
       ],
@@ -165,11 +165,16 @@
     },
     {
       "id": "crowd",
-      "name": "AF Crowd Cheer Clapping LOOP.wav",
+      "name": "Crowd recordings",
       "type": "SOUND EFFECTS",
-      "usage": "Crowd ambience",
+      "usage": "Crowd ambience and cheer swells",
       "packs": [
-        "audio-crowd"
+        "audio-crowd",
+        "audio-fs-764164",
+        "audio-fs-829453",
+        "audio-fs-398258",
+        "audio-fs-397434",
+        "audio-fs-645337"
       ]
     },
     {

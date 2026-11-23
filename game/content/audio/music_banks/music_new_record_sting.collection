@@ -1,0 +1,2 @@
+name: "music_new_record_sting"
+embedded_instances { id: "music" data: "components { id: \"m_new_record_sting\" component: \"/game/content/audio/banks/m_new_record_sting.sound\" }\n" }

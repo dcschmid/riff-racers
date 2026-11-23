@@ -1328,5 +1328,162 @@
     "positional": false,
     "max_voices": 1,
     "priority": 12
+  },
+  "pit_wheel_off": {
+    "asset": "/assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 70,
+    "positional": true,
+    "variants": [
+      "/assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_off_r2.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_off_r3.wav"
+    ]
+  },
+  "pit_wheel_laydown": {
+    "asset": "/assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 70,
+    "positional": true,
+    "variants": [
+      "/assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav"
+    ]
+  },
+  "pit_wheel_fit": {
+    "asset": "/assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 70,
+    "positional": true,
+    "variants": [
+      "/assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_fit_r2.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_fit_r3.wav"
+    ]
+  },
+  "wall_stone_hit": {
+    "asset": "/assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.574,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.25,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 60,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+      "/assets/audio/processed/kart/collision/wall_stone_hit_r2.wav",
+      "/assets/audio/processed/kart/collision/wall_stone_hit_r3.wav"
+    ]
+  },
+  "wall_ice_hit": {
+    "asset": "/assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.574,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.25,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 60,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+      "/assets/audio/processed/kart/collision/wall_ice_hit_r2.wav",
+      "/assets/audio/processed/kart/collision/wall_ice_hit_r3.wav"
+    ]
+  },
+  "crowd_start_swell": {
+    "asset": "/assets/audio/processed/race/crowd_start_swell_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.6,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 20,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_start_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_start_swell_r2.wav"
+    ]
+  },
+  "crowd_last_lap_swell": {
+    "asset": "/assets/audio/processed/race/crowd_last_lap_swell_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.6,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 20,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_last_lap_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_last_lap_swell_r2.wav"
+    ]
+  },
+  "crowd_finish_swell": {
+    "asset": "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.6,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 20,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_finish_swell_r3.wav"
+    ]
   }
 }

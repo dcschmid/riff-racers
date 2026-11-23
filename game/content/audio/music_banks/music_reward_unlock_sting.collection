@@ -1,0 +1,2 @@
+name: "music_reward_unlock_sting"
+embedded_instances { id: "music" data: "components { id: \"m_reward_unlock_sting\" component: \"/game/content/audio/banks/m_reward_unlock_sting.sound\" }\n" }

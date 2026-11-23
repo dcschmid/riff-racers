@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/gameplay/pit_wheel_off_r2.ogg"
+looping: 0
+group: "sfx"
+gain: 1
+speed: 1

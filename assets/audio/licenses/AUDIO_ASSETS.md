@@ -115,7 +115,7 @@ Original name: kenney_impact-sounds.zip
 Obtained file: assets/audio/source/kenney/kenney_impact-sounds.zip
 SHA256: `029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
-ZIP members used: Audio/impactGeneric_light_001.ogg, Audio/impactMetal_heavy_000.ogg, Audio/impactMetal_heavy_001.ogg, Audio/impactMetal_heavy_002.ogg, Audio/impactMetal_light_000.ogg, Audio/impactMetal_light_001.ogg, Audio/impactMetal_light_002.ogg, Audio/impactMetal_medium_000.ogg, Audio/impactMetal_medium_001.ogg, Audio/impactMetal_medium_002.ogg
+ZIP members used: Audio/footstep_snow_001.ogg, Audio/impactGeneric_light_001.ogg, Audio/impactGlass_heavy_000.ogg, Audio/impactGlass_medium_004.ogg, Audio/impactMetal_heavy_000.ogg, Audio/impactMetal_heavy_001.ogg, Audio/impactMetal_heavy_002.ogg, Audio/impactMetal_heavy_003.ogg, Audio/impactMetal_light_000.ogg, Audio/impactMetal_light_001.ogg, Audio/impactMetal_light_002.ogg, Audio/impactMetal_light_004.ogg, Audio/impactMetal_medium_000.ogg, Audio/impactMetal_medium_001.ogg, Audio/impactMetal_medium_002.ogg, Audio/impactMetal_medium_004.ogg, Audio/impactMining_001.ogg, Audio/impactMining_002.ogg, Audio/impactMining_004.ogg, Audio/impactPlate_heavy_001.ogg, Audio/impactPlate_heavy_004.ogg, Audio/impactPlate_medium_003.ogg, Audio/impactPunch_heavy_002.ogg, Audio/impactSoft_heavy_001.ogg, Audio/impactTin_medium_000.ogg
 Runtime outputs:
 - assets/audio/processed/kart/landing/landing_light.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_light.wav)
 - assets/audio/processed/kart/collision/collision_light_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_1.wav)
@@ -129,6 +129,21 @@ Runtime outputs:
 - assets/audio/processed/kart/collision/collision_heavy_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_1.wav)
 - assets/audio/processed/kart/collision/collision_heavy_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_2.wav)
 - assets/audio/processed/kart/collision/collision_heavy_3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_3.wav)
+- assets/audio/processed/gameplay/pit_wheel_off_r1.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r1.wav)
+- assets/audio/processed/gameplay/pit_wheel_off_r2.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r2.wav)
+- assets/audio/processed/gameplay/pit_wheel_off_r3.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r3.wav)
+- assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav)
+- assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav)
+- assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav)
+- assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_fit_r1.wav)
+- assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_fit_r2.wav)
+- assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_fit_r3.wav)
+- assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/wall_stone_hit_r1.wav)
+- assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/wall_stone_hit_r2.wav)
+- assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/wall_stone_hit_r3.wav)
+- assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/wall_ice_hit_r1.wav)
+- assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/wall_ice_hit_r2.wav)
+- assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/wall_ice_hit_r3.wav)
 
 ## ui-audio
 
@@ -207,6 +222,77 @@ Runtime outputs:
 - assets/audio/processed/worlds/metal_world_1/wind_gust.ogg
 - assets/audio/processed/worlds/metal_world_1/factory_hum.ogg
 - assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg
+
+## CRWDCheer_Cheering, Whistling, No Clapping_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav
+
+Creator: ShangusBurger — Freesound
+Source: https://freesound.org/people/ShangusBurger/sounds/764164/
+Acquired: https://cdn.freesound.org/previews/764/764164_11744683-hq.mp3
+License: CC0-1.0
+Original name: CRWDCheer_Cheering, Whistling, No Clapping_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav
+Obtained file: assets/audio/source/freesound/764164_11744683-hq.mp3
+SHA256: `b300987a146a20d08212aa0509b29db89184b6a1c3978fc8d97bd2f6a965b60b`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/race/crowd_start_swell_r1.ogg (processed WAV preserved: assets/audio/processed/race/crowd_start_swell_r1.wav)
+
+## CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Excited 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli
+
+Creator: itmightgetloud — Freesound
+Source: https://freesound.org/people/itmightgetloud/sounds/829453/
+Acquired: https://cdn.freesound.org/previews/829/829453_3625328-hq.mp3
+License: CC0-1.0
+Original name: CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Excited 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli
+Obtained file: assets/audio/source/freesound/829453_3625328-hq.mp3
+SHA256: `71acd26f6bccdacb1c30d4cb299ff400917dec2856adc3c9414a8609d04acfdc`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/race/crowd_start_swell_r2.ogg (processed WAV preserved: assets/audio/processed/race/crowd_start_swell_r2.wav)
+- assets/audio/processed/race/crowd_finish_swell_r3.ogg (processed WAV preserved: assets/audio/processed/race/crowd_finish_swell_r3.wav)
+
+## Madison Square Garden New York Rangers Atmosphere 2010
+
+Creator: nyseagull — Freesound
+Source: https://freesound.org/people/nyseagull/sounds/398258/
+Acquired: https://cdn.freesound.org/previews/398/398258_366380-hq.mp3
+License: CC0-1.0
+Original name: Madison Square Garden New York Rangers Atmosphere 2010
+Obtained file: assets/audio/source/freesound/398258_366380-hq.mp3
+SHA256: `757eca3d03a59a43b7203a936de45939f02767a5a8cf272efe395b5c07ffad57`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/race/crowd_last_lap_swell_r1.ogg (processed WAV preserved: assets/audio/processed/race/crowd_last_lap_swell_r1.wav)
+
+## Crowd Cheer
+
+Creator: FoolBoyMedia — Freesound
+Source: https://freesound.org/people/FoolBoyMedia/sounds/397434/
+Acquired: https://cdn.freesound.org/previews/397/397434_4019029-hq.mp3
+License: CC0-1.0
+Original name: Crowd Cheer
+Obtained file: assets/audio/source/freesound/397434_4019029-hq.mp3
+SHA256: `b621e391cb850ff79d8c215faf295119e747340803429ffbb383b5eaf4a132d2`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/race/crowd_last_lap_swell_r2.ogg (processed WAV preserved: assets/audio/processed/race/crowd_last_lap_swell_r2.wav)
+
+## concert crowd cheering
+
+Creator: fxcv — Freesound
+Source: https://freesound.org/people/fxcv/sounds/645337/
+Acquired: https://cdn.freesound.org/previews/645/645337_10678144-hq.mp3
+License: CC0-1.0
+Original name: concert crowd cheering
+Obtained file: assets/audio/source/freesound/645337_10678144-hq.mp3
+SHA256: `3235e5f92d37f8c0db47b87709f40096f21716399255bfccb0a4888e9aa2f6d3`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/race/crowd_finish_swell_r1.ogg (processed WAV preserved: assets/audio/processed/race/crowd_finish_swell_r1.wav)
 
 The engine source currently carries CC0; the creator explicitly replaced an earlier incompatible sample with public-domain material. Only current loop_0.wav is used.
 
@@ -340,3 +426,45 @@ Source: assets/audio/source/gaf/ambient_frostfire_phrase-v2.wav
 SHA256: `b39655573a1288aa5317d68b9840290d9990e6c65cdefabe0cb167b715912380`
 Seed: 5104
 Provenance: docs/audio-production/prepared.json
+
+Frostfire Run final lap (S4-08 mus-final-lap-frostfire-run-t1) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_05_frostfire_run_final_lap_v1.wav
+SHA256: `59caf8c2b9959df19d827fea150efb90c3d7916b3c733b8eed9bb3b0dfe625e7`
+Seed: 860901042
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+New Record sting (S4-08 mus-sting-new-record-t1) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_sting_new_record_v1.wav
+SHA256: `84c48fd650d21d146ce97b29f4d9d07900d0ce13b92961c3f9a72838ac99486f`
+Seed: 820279092
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+Reward Unlock sting (S4-08 mus-sting-reward-unlock-t1) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_sting_reward_unlock_v1.wav
+SHA256: `6063faa121c244494c03321964b32083147af930efb52579e8e9981ce3474812`
+Seed: 393372257
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+Razorline Riot final lap (S4-08 mus-final-lap-razorline-riot-t2) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_02_razorline_riot_final_lap_v1.wav
+SHA256: `dddeb31fe01e88915a6cfb8516036efa3af46f0dc6d62529da3d7f5218275452`
+Seed: 32023804
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+Cathedral Of Ash final lap (S4-08 mus-final-lap-cathedral-of-ash-t2) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_03_cathedral_of_ash_final_lap_v1.wav
+SHA256: `aa8ed33178cb8e18b5c1dba9cae7095369e789ae7b2a3be6dd0d45005a03cdee`
+Seed: 676900709
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+Victory sting (S4-08 mus-sting-victory-t2) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_sting_victory_v1.wav
+SHA256: `3d500d1ace825587ff93434cb0eb8978c083ec65459d3cf63ae0bc7bb97073b3`
+Seed: 13286775
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+Machine Reign final lap (S4-08 mus-final-lap-machine-reign-t3) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_04_machine_reign_final_lap_v1.wav
+SHA256: `7c6332d0517e1793bec1dfcbdea1c1e80c6dc56a565171c080195c6dad2664f2`
+Seed: 198888050
+Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
