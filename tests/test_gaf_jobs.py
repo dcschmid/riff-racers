@@ -83,7 +83,7 @@ class Resolve(unittest.TestCase):
         for name, p in presets.items():
             for gid in p['gap_rows']:
                 self.assertIn(by_id[gid]['candidate'], ('yes', 'conditional'), (name, gid))
-                self.assertEqual(by_id[gid]['source'], p['generator'], (name, gid))
+                self.assertIn(p['generator'], [x.strip() for x in by_id[gid]['source'].split(';')], (name, gid))                  # the planned route may be a recorded source with the generator as fallback
 
     def test_plan_is_deterministic_and_changes_with_its_inputs(self):
         presets, rows, stages = real()

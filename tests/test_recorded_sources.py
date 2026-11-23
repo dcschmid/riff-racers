@@ -48,6 +48,16 @@ class Register(unittest.TestCase):
             expected = rs.OWNER_HEARD if e['piece'].startswith('crowd') else rs.OWNER_HEARD_ONESHOTS
             self.assertEqual(expected, e['owner_heard'], e['id'])                                # informal owner result; the formal gate stays pending
 
+    def test_withdrawn_sources_are_documented_and_never_used(self):
+        doc = json.loads(rs.SOURCES.read_text(encoding='utf-8'))
+        self.assertIn('480772', doc['withdrawn'])                                                 # digitised Hollywood archive material, not the uploader's own recording
+        self.assertTrue(doc['withdrawn']['480772']['reason'])
+        self.assertFalse(set(doc['withdrawn']) & set(doc['sources']))
+        self.assertFalse({c['source'] for c in rs.CUTS} & set(doc['withdrawn']))
+        for sid, s in self.sources.items():
+            if 'zip' not in s:
+                self.assertIn(s['provenance_risk'], ('low', 'low-medium', 'medium'), sid)       # every kept Freesound source says what its page states
+
     def test_refusals(self):
         bad = copy.deepcopy(self.sources)
         next(iter(bad.values()))['license_url'] = 'http://creativecommons.org/licenses/by-nc/4.0/'

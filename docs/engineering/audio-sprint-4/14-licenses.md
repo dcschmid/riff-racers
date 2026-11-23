@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — S4-04: Lizenzmatrix (initialer Check)
 
-Stand: 2026-11-22. Paket S4-04. **Das ist eine sorgfältige Lesart der Lizenztexte, kein Rechtsrat.** Maschinenlesbar: [`license-matrix.csv`](license-matrix.csv) (21 Zeilen, Spalten `id, kind, component, license, evidence, commercial_use, obligations, status, reason, affects, next_action`).
+Stand: 2026-11-22. Paket S4-04. **Das ist eine sorgfältige Lesart der Lizenztexte, kein Rechtsrat.** Maschinenlesbar: [`license-matrix.csv`](license-matrix.csv) (22 Zeilen, Spalten `id, kind, component, license, evidence, commercial_use, obligations, status, reason, affects, next_action`).
 
 **Bedeutung der Stufen:**
 
@@ -14,12 +14,12 @@ Belegarten: **lokal** = Datei im Repository oder im GAF-Checkout gelesen; **Web 
 
 ## 1. Ergebnis
 
-**21 Quellen: 15 CLEAR · 5 REVIEW · 1 BLOCKED.**
+**22 Quellen: 15 CLEAR · 6 REVIEW · 1 BLOCKED** (Stand 2026-11-23: **L36** neu, Freesound-CC0-Aufnahmen für Publikumsschwälle).
 
 | Stufe | IDs |
 |---|---|
 | **BLOCKED** | **L04** audiogen.cpp / `dasheng-audiogen` (Legacy-SFX-Runtime) |
-| **REVIEW** | **L13** Stable-Audio-3-Gewichte (Registrierung) · **L21** Ausgaben dieser Kette (5 Ambience-Dateien bereits im Spiel) · **L30** OpenGameArt-Motorschleife `loop_0.wav` (Herkunftskette) · **L22** ältere Projektmusik (nicht im Spiel) · **L05** Dasheng-Gewichte (nicht nutzbar) |
+| **REVIEW** | **L13** Stable-Audio-3-Gewichte (Registrierung) · **L21** Ausgaben dieser Kette (5 Ambience-Dateien bereits im Spiel) · **L30** OpenGameArt-Motorschleife `loop_0.wav` (Herkunftskette) · **L36** Freesound-CC0-Publikumsaufnahmen (Herkunftskette, S4-07) · **L22** ältere Projektmusik (nicht im Spiel) · **L05** Dasheng-Gewichte (nicht nutzbar) |
 | **CLEAR** | L01 acestep.cpp · L02 sa3.cpp · L03 ggml · L06 CUDA · L07 FFmpeg · L10–L12 ACE-Step-Gewichte, GGUFs, Qwen3-Embedding · L14 T5Gemma · L20 ACE-Step-Ausgaben · L31–L33 CC0-Samples · L34–L35 eigene Klänge |
 
 ## 2. Die wichtigen Fälle im Einzelnen
@@ -43,6 +43,10 @@ Was der Text verlangt (Zitate sinngemäß, Abschnitt in Klammern):
 ### L04 — audiogen.cpp / Dasheng: **BLOCKED**
 
 Der Checkout `tools/audiogen.cpp` (Commit `5409d7f`) enthält **keine Lizenzdatei** (S4-04-Lauf: `license_files = NONE`; die README enthält nur einen Abschnitt „License“ mit der Behauptung Apache-2.0). Ohne Lizenzdatei gilt „alle Rechte vorbehalten“; eine README-Angabe ist keine wirksame Erteilung (GAF `docs/LICENSES.md`, geprüft 2026-11-05: `LICENSE` auf `main` und `master` 404, GitHub-API `license: null`). **Aus dieser Kette liegt nichts im Spiel** (Produktion 2026-11-08: „No legacy Dasheng“; `gaf sfx` benutzt standardmäßig `sa3`). **Keine neuen Assets**, `--backend dasheng` bleibt gesperrt, bis der Urheber eine Lizenz erteilt.
+
+### L36 — Freesound-CC0-Aufnahmen für Publikumsschwälle (S4-07): **REVIEW (geringes bis mittleres Risiko)**
+
+Fünf Freesound-Seiten zeigen CC0 (Web 2026-11-23). Die **Beschreibungen** habe ich gelesen und die Herkunftsangaben je Quelle in `recorded-sources/sources.json` festgehalten: `397434` (FoolBoyMedia: „Recorded using Tascam DR-05 … my hooded jumper sleeve“) und `829453` (itmightgetloud: „Authentic live recording from FC St. Pauli’s Millerntor Stadium“, Paket „Sound Of Sankt Pauli“) sind gering riskant; `764164` (ShangusBurger; genannt werden ein Sprecher/Mitwirkende mit „SAG AFTRA VOICE OVER TALENT“, eine Freigabe der Sprecher steht nicht da), `398258` (nyseagull: Hallenatmosphäre mit Orgel) und `645337` (fxcv: Konzertmitschnitt) gering bis mittel. **Eine sechste Quelle wurde zurückgezogen:** `480772` (craigsmith) ist laut Seite digitalisiertes Hollywood-Archivmaterial der 1930er bis 1960er, vom Hochladenden nicht aufgenommen; seine CC0-Kennzeichnung ist deshalb nicht verlässlich (Schnitt `crowd-finish-r2` entfernt, Dateien gelöscht). Eine Urheberkette habe ich bei **keiner** Quelle geprüft. Die Dateien sind noch nicht im Spiel; **bei der Übernahme** je Stück die Variante mit der klarsten Herkunft bevorzugen (`crowd-start-r2`, `crowd-last-lap-r2`, `crowd-finish-r3`) oder das Risiko bewusst annehmen (Entscheidung des Inhabers). **L33** (drei Freesound-Dateien, bereits im Spiel): Beschreibungen am selben Tag gelesen; `189628` „Recorded with iPodTouch 4G“ (eigene Aufnahme), `678542` „originally recorded for a basketball game“, `453462` ohne Herkunftsangabe; nichts Auffälliges, Stufe CLEAR bleibt. **Kenney** (L32) ist unverändert CLEAR (License.txt im Archiv).
 
 ### L30 — OpenGameArt „racing car engine sound loops“: **REVIEW (geringes Risiko)**
 

@@ -54,6 +54,23 @@ class GapMatrix(unittest.TestCase):
         by_id(data, 'GM-ENG-04')['source'] = 'gaf_sa3'
         self.assertTrue(any('source gaf_sa3 without a candidate' in e for e in gm.check(data, ROOT)[0]))
 
+    def test_recorded_source_route_with_generator_fallback(self):
+        data = rows()
+        self.assertEqual('recorded_cc0;gaf_sa3', by_id(data, 'GM-PIT-05')['source'])                       # S4-07: cut from CC0 recordings, the model stays the fallback
+        self.assertEqual([], gm.check(data, ROOT)[0])
+        by_id(data, 'GM-PIT-05')['dependency'] = 'S4-20'                                                       # a fallback to Stable Audio 3 still names the licence gate
+        self.assertTrue(any('licence gate L13' in e for e in gm.check(data, ROOT)[0]))
+        data = rows()
+        by_id(data, 'GM-PIT-05')['source'] = 'recorded_cc0'
+        by_id(data, 'GM-PIT-05')['dependency'] = 'S4-20; S4-09'                                                # recorded only: no generator licence involved
+        self.assertEqual([], gm.check(data, ROOT)[0])
+        data = rows()
+        by_id(data, 'GM-ENG-04')['source'] = 'recorded_cc0'
+        self.assertTrue(any('source recorded_cc0 without a candidate' in e for e in gm.check(data, ROOT)[0]))
+        data = rows()
+        by_id(data, 'GM-PIT-05')['source'] = 'recorded_cc0;dasheng'
+        self.assertTrue(any('source "dasheng"' in e for e in gm.check(data, ROOT)[0]))
+
     def test_unknown_sound_trigger_and_asset_are_found(self):
         data = rows()
         by_id(data, 'GM-DRF-01')['existing_assets'] = 'drift_start;no_such_sound'

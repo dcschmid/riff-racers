@@ -28,9 +28,15 @@ PRIORITIES = {'P0', 'P1', 'P2', '-'}
 COVERAGE = {'COVERED', 'PARTIAL', 'GAP', 'BLOCKED', 'DEFERRED', 'UNUSED'}
 KINDS = {'bus_event', 'state_edge', 'state_continuous', 'clock_timeline', 'data_zone', 'none'}
 INTEGRATION = {'READY', 'NEEDS_ADAPTER', 'BLOCKED', 'n/a'}
-SOURCES = {'existing_reuse', 'gaf_acestep', 'gaf_sa3', 'code_only', 'none'}
+SOURCES = {'existing_reuse', 'gaf_acestep', 'gaf_sa3', 'recorded_cc0', 'code_only', 'none'}
 CANDIDATES = {'no', 'conditional', 'yes'}
 GENERATED = {'gaf_acestep', 'gaf_sa3'}
+CANDIDATE_SOURCES = GENERATED | {'recorded_cc0'}         # recorded_cc0 = cut from a CC0 recording (S4-07: tools/audio_pipeline/recorded_sources.py)
+
+
+def source_parts(row):
+    """`source` is one value or several joined by ';': the planned route first, then a fallback (e.g. recorded_cc0;gaf_sa3)."""
+    return [p.strip() for p in row['source'].split(';')]
 # Events the race bus carries that no sound needs, each with the reason (everything else must be consumed by audio or named by a row).
 IGNORED_EVENTS = {
     'beat': 'clock tick for the shader pulse, consumed by presentation (no sound)',
@@ -133,8 +139,9 @@ def check(rows, root=ROOT):
         if not re.fullmatch(r'GM-[A-Z]{2,3}-\d{2}', gid):
             errors.append('%s: gap_id format' % where)
         for column, allowed in (('priority', PRIORITIES), ('coverage', COVERAGE), ('trigger_kind', KINDS), ('integration', INTEGRATION), ('source', SOURCES), ('candidate', CANDIDATES)):
-            if row[column] not in allowed:
-                errors.append('%s: %s "%s" not in %s' % (where, column, row[column], sorted(allowed)))
+            for value in (source_parts(row) if column == 'source' else [row[column]]):
+                if value not in allowed:
+                    errors.append('%s: %s "%s" not in %s' % (where, column, value, sorted(allowed)))
         for column in ('area', 'event', 'tracks', 'trigger', 'playback', 'relevance', 'basis', 'target_pkg', 'trigger_check'):
             if not row[column].strip():
                 errors.append('%s: %s is empty' % (where, column))
@@ -174,15 +181,15 @@ def check(rows, root=ROOT):
                 errors.append('%s: a candidate needs coverage GAP or PARTIAL (a use case without a sound)' % where)
             if row['trigger_check'].strip() == 'none' or not verified:
                 errors.append('%s: a candidate needs a verified trigger (no candidate without a concrete use case)' % where)
-            if row['source'] not in GENERATED:
-                errors.append('%s: a candidate needs a generator source (%s)' % (where, sorted(GENERATED)))
+            if not set(source_parts(row)) & CANDIDATE_SOURCES:
+                errors.append('%s: a candidate needs a candidate source (%s)' % (where, sorted(CANDIDATE_SOURCES)))
             if row['candidate'] == 'yes' and (not row['planned_variants'].isdigit() or int(row['planned_variants'] or 0) < 1):
                 errors.append('%s: a candidate needs planned_variants >= 1' % where)
-            if row['source'] == 'gaf_sa3' and 'L13' not in row['dependency']:
+            if 'gaf_sa3' in source_parts(row) and 'L13' not in row['dependency']:
                 errors.append('%s: a Stable Audio 3 candidate names the licence gate L13 as dependency' % where)
             if row['integration'] == 'BLOCKED':
                 errors.append('%s: a candidate for a blocked integration is premature' % where)
-        elif row['source'] in GENERATED:
+        elif set(source_parts(row)) & CANDIDATE_SOURCES:
             errors.append('%s: source %s without a candidate' % (where, row['source']))
         if row['priority'] == 'P0':
             if not row['dependency'].strip() or row['integration'] == 'n/a':

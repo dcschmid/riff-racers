@@ -129,7 +129,7 @@ def resolve(jobs_doc, presets, matrix_rows, stages):
             else:
                 if row['candidate'] not in ('yes', 'conditional'):
                     errors.append('%s: row %s plans no candidate' % (where, row['gap_id']))
-                if row['source'] != preset['generator']:
+                if preset['generator'] not in [x.strip() for x in row['source'].split(';')]:
                     errors.append('%s: row %s plans source %s, preset %s is %s' % (where, row['gap_id'], row['source'], job['preset'], preset['generator']))
                 if row['gap_id'] not in preset['gap_rows']:
                     errors.append('%s: preset %s is not meant for row %s' % (where, job['preset'], row['gap_id']))

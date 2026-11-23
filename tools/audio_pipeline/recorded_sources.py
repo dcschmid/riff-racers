@@ -58,8 +58,6 @@ CUTS = [
          note='steady cheer under my swell envelope (slow rise, short fall)'),
     dict(id='crowd-finish-r1', piece='crowd-finish', source='645337', start=13.8, length=4.0, fade_in=0.1, fade_out=0.6, kind='natural',
          note='concert crowd: a cheer bursts out of the background and fades'),
-    dict(id='crowd-finish-r2', piece='crowd-finish', source='480772', start=8.4, length=4.0, fade_in=0.1, fade_out=0.6, kind='natural',
-         note='cheers and claps together, a bigger room'),
     dict(id='crowd-finish-r3', piece='crowd-finish', source='829453', start=0.3, length=4.0, fade_in=0.02, fade_out=0.5, kind='natural',
          note='stadium crowd reaction with a long natural decay'),
     # one-shots from the Kenney Impact Sounds pack the project already holds (CC0); members the game's collision sounds do not use
@@ -196,7 +194,7 @@ def verify(entries, sources):
     for sid, s in sources.items():
         if s['license_url'] != CC0:
             errors.append('source %s is not CC0 (%s)' % (sid, s['license_url']))
-        for key in ('author', 'url', 'title', 'file_sha256', 'retrieved'):
+        for key in ('author', 'url', 'title', 'file_sha256', 'retrieved') + (() if 'zip' in s else ('provenance_note', 'provenance_risk')):
             if not s.get(key):
                 errors.append('source %s lacks %s' % (sid, key))
         if '/home/' in json.dumps(s):
