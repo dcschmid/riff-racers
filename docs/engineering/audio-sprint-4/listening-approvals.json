@@ -1,0 +1,13 @@
+{
+ "schema": "rr-listening-approvals/1",
+ "note": "The manual half of the gate (S4-09): what the owner heard and said, kept apart from the technical QA of tools/audio_pipeline/asset_gate.py. The owner's words are quoted as written, spelling included. The owner gave a general verdict per listening set; no answer per criterion (genre fit, naturalness, fatigue, loop, speech artefacts) was given, so none is claimed here. A meter cannot hear speech artefacts: for the model-made music they rest on this general verdict.",
+ "approvals": [
+  {"date": "2026-11-23", "scope": "7 crowd cuts, recorded CC0 (listening set crowd-recorded-1)", "wording": "ja die sind jetzt alle gut :-) Danke",
+   "candidates": ["crowd-start-r1", "crowd-start-r2", "crowd-last-lap-r1", "crowd-last-lap-r2", "crowd-finish-r1", "crowd-finish-r2", "crowd-finish-r3"],
+   "note": "crowd-finish-r2 was withdrawn afterwards (the source is digitised Hollywood archive material, S4-07): it is not in the approved set."},
+  {"date": "2026-11-23", "scope": "15 pit and wall impacts from the Kenney pack (listening set pit-contact-1)", "wording": "ja passt alles", "candidates": [], "prefixes": ["pit-wheel-", "con-stone-", "con-ice-"]},
+  {"date": "2026-11-23", "scope": "7 music candidates of S4-08: 4 final-lap cues and 3 stingers (listening set music-1, including the transition and over-results demos)", "wording": "ich finde die alle gut geworden. nehmen wir alle rein kannst es ja abwexhselnd dann abspielen",
+   "candidates": ["mus-final-lap-razorline-riot-t2", "mus-final-lap-cathedral-of-ash-t2", "mus-final-lap-machine-reign-t3", "mus-final-lap-frostfire-run-t1", "mus-sting-victory-t2", "mus-sting-new-record-t1", "mus-sting-reward-unlock-t1"],
+   "note": "The owner asked for all of them to go into the game and to be played alternately. Alternation is native for sound effects (variants of one sound id). A music cue has one id per moment: the two reserve final-lap takes (razorline_riot t1, cathedral_of_ash t1) were not in the listening set and are not approved."}
+ ]
+}

@@ -2,6 +2,8 @@
 
 Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten; der Inhaber hat alle damaligen 22 Schnitte gehört und für gut befunden (2026-11-23: Publikum „ja die sind jetzt alle gut“, Schläge „ja passt alles“); **seitdem ist ein Publikumsschnitt wegen Herkunft zurückgezogen (siehe §2a), es bleiben 21.** Nichts davon ist formal freigegeben oder im Spiel; vom Autor gehört wurde nichts.** Es liegt keine Audiodatei im Spiel-Repository.
 
+> **Nachtrag S4-09 (2026-11-23):** diese Schnitte sind freigegeben und im Spiel **registriert** (21 Effekte in 8 Klängen mit Varianten; `approved-assets.csv`, `03-audio-assets.md` §16); ausgelöst werden sie erst in S4-19, S4-20 und S4-27. Die Felder `listening`/`approved` bleiben in diesem Kandidatenregister `pending`/`false`; die Freigabe führt `approved-assets.csv`.
+
 ## 1. Warum und was
 
 Modell und Synthesizer sind beim Publikum durchgefallen (`sfx-candidates/README.md` §0.3, §0.4; `crowd-synth/README.md`). Der Inhaber hat zugestimmt, **freie Aufnahmen** zu nehmen. Vorgehen: Quellen auf Freesound suchen (Filter „Creative Commons 0“), die Lizenz **auf der Seite jeder Datei** lesen, die HQ-Vorschau laden, Schwälle schneiden, Sie hören.

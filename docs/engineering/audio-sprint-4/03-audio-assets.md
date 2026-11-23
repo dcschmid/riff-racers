@@ -195,3 +195,72 @@ Freigaben: **keine nötig** (kein `game.project`, kein Manifest, kein Laufzeit-,
 ## 15. Rollback
 
 Das Paket fügt nur Dateien hinzu (CSV, JSON, Werkzeug, Test, zwei Dokumente) und ändert eine Zeile im Freigabeprotokoll (`00-scope-and-safety.md`, Testname in der Freeze-Prüfung). Zurück mit `git revert <Commit>`; es gibt keine Laufzeitfolge. Die Prüfausgabe lässt sich jederzeit mit `python3 -I tools/audio_pipeline/gap_matrix.py check` neu erzeugen (überschreibt nur `gap-matrix-check.json`).
+
+
+## 16. S4-09: Freigabe-Gate, Exporte, Laufzeit (Stand 2026-11-23)
+
+**Ergebnis:** **28 Laufzeit-Dateien** sind freigegeben und im Spiel: **21 Effekte** in 8 Klängen (Varianten, die abwechselnd laufen) und **7 Musik-Cues**. Jede hat **beide** Freigaben: die **technische** Prüfung an der Vorbis-Datei, die das Spiel lädt (`asset_gate.py qa`: 28 von 28 **PASS**), und die **Hörfreigabe** des Inhabers, mit Datum und Wortlaut (`listening-approvals.json`). Das Manifest `approved-assets.csv` (38 Spalten) führt je Datei Quelle, Version, Verarbeitung, Hashes (Quelle, Rezept, WAV, Vorbis), QA-Werte, Lizenzstufe, Zielreferenz, Variantengruppe und den Stand der Anbindung. Ein Test (`tests/test_asset_gate.py`) stellt sicher, dass **kein** freigegebenes Rezept oder Musik-Cue ohne Zeile im Manifest und keine Zeile ohne Hörfreigabe existiert.
+
+### 16.1 Die zwei Hälften des Gates, getrennt
+
+* **Technisch** (Werkzeug, echte Decoder: ffprobe/ffmpeg/libvorbis, 4-fach überabgetastete Spitze, EBU-R128-Lautheit): Format (Vorbis, 44,1 kHz, 1 Kanal für Effekte, 2 für Musik), **nicht stumm** (Spitze über −50 dBFS), **kein Vollausschlag** (0 Samples ≥ 0,999), **wahre Spitze** höchstens −1 dBTP (Effekte) / −2 dBTP (Musik, Grenze aus `music.json`), **Dauer** im Rezept ± 50 ms, **harte Kanten** (erstes/letztes Sample ≤ 0,02), **Gleichanteil** ≤ 0,01, Hashkette Quelle → Rezept → WAV → Vorbis. Das Prüfwerkzeug ist an erzeugten Defekten (stumm, übersteuert, falsche Kanalzahl, falsche Dauer, harte Kante, Gleichanteil) getestet; **Loop-Artefakte:** keine der 28 Dateien läuft als Schleife (die Final-Lap-Stücke und Stinger spielen einmal; der Spieler kehrt 2 s vor dem Ende eines Stücks zum Rennstück zurück); die Naht ist trotzdem gemessen (`qa_loop_or_ending`).
+* **Manuell** (Inhaber, `listening-approvals.json`): drei Hörsätze am 2026-11-23: Publikum „ja die sind jetzt alle gut :-) Danke“, Schläge „ja passt alles“, Musik „ich finde die alle gut geworden. nehmen wir alle rein kannst es ja abwexhselnd dann abspielen“. **Der Inhaber hat ein Gesamturteil je Hörsatz gegeben, keines je Kriterium** (Genre-Treffer, Natürlichkeit, Ermüdung, Loop, Sprachartefakte): ich behaupte keine Einzelantwort. Sprachartefakte der Modellmusik sind **NOT MEASURED** (ein Messgerät hört sie nicht); sie stützen sich auf dieses Gesamturteil.
+
+### 16.2 Reproduzierbare Exporte (konkrete Befehle)
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/asset_gate.py apply-sfx     # Quellen (Hash geprüft), Registry-Packs, 21 Rezepte `synth: approved`, 8 Einträge in sounds.json
+./tools/audio process --only gameplay/pit_wheel_,collision/wall_,race/crowd_    # WAV (tools/audio_pipeline/approved.py) und Vorbis q6 (vorbis.py)
+.cache/ui-qa/bin/python tools/audio_pipeline/asset_gate.py apply-music   # Master 44,1 kHz Stereo (ffmpeg, bitexact), Registry, music.json, Gain
+./tools/audio music-process                                               # Vorbis q6 nach den Regeln von music_dsp.py (Spitze höchstens −2 dBTP)
+./tools/audio generate && ( cd tools/asset_import && python3 -c "from presentation_assets import build as p; from shell_assets import build as s; p(); s()" )   # Bänke, Szenen, Credits (S4-E2)
+.cache/ui-qa/bin/python tools/audio_pipeline/asset_gate.py manifest      # QA und approved-assets.csv
+```
+
+Der **Effekt-Export** ist **nur Zuschnitt, Blende und ein statischer Gain** (`approved.py`, neue Rezeptart `approved`): derselbe Schnitt, den der Inhaber gehört hat; die Standard-Rezeptkette des Projekts (Bandpass 80–6000 Hz, RMS-Ziel, tanh-Sättigung) wird hier **bewusst nicht** benutzt. Mono 44,1 kHz PCM16, Spitze −12 dBFS (Projektstandard), danach Vorbis q6. Der **Musik-Export** nimmt den Kandidaten als Master (die Stinger als den gehörten Ausschnitt mit 5 ms Einblendung und 0,25 s Ausblendung), Gain auf rund −16 LUFS bei höchstens −2 dBTP (0,6 dB Reserve für das Vorbis-Überschwingen; der erste Versuch ohne Reserve wurde vom Codierer abgelehnt).
+
+### 16.3 Die Effekte (21 Dateien in 8 Klängen)
+
+| Klang (`sounds.json`) | Varianten | Quelle | Lizenz | Zielreferenz |
+|---|---:|---|---|---|
+| `crowd_start_swell` | 2 | Freesound 764164, Freesound 829453 | L36 REVIEW | S4-27: cheer swell at the start (race.go_serial edge) |
+| `crowd_last_lap_swell` | 2 | Freesound 397434, Freesound 398258 | L36 REVIEW | S4-27: cheer swell on the final-lap edge |
+| `crowd_finish_swell` | 2 | Freesound 645337, Freesound 829453 | L36 REVIEW | S4-27: cheer swell when a driver finishes |
+| `pit_wheel_off` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-20: pit.lua, wheels coming off the hubs (service 0.28 to 0.50) |
+| `pit_wheel_laydown` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-20: pit.lua, wheels laid down (service 0.28 to 0.50) |
+| `pit_wheel_fit` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-20: pit.lua, wheels fitted (service from 0.56) |
+| `wall_stone_hit` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-19: collision on a stone wall material |
+| `wall_ice_hit` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-19: collision on an ice wall material |
+
+**Abwechselnd:** der Stimmen-Verteiler (`voices.lua`: `def.components[(start+i-1)%#def.components+1]`) läuft reihum durch die Komponenten eines Klangs, **die Varianten spielen also abwechselnd**, ohne eine Zeile Lua. **Angebunden an Ereignisse ist keiner dieser Effekte:** die Auslöser sind Aufgabe von **S4-20** (Boxenstopp, Zeitleiste), **S4-19** (Wandmaterial) und **S4-27** (Publikum); ein Klang, der registriert, aber nicht ausgelöst wird, spielt nie. Das ist die Grenze meines Pakets (Lua-Code in `pit.lua`, `contact.lua`, `cheer`-Anbindung, `game.project`).
+
+### 16.4 Die Musik (7 Cues)
+
+| Cue (`music.json`) | Erzeuger | Dauer | Pegel (Vorbis) | Seed | Anbindung |
+|---|---|---:|---|---:|---|
+| `frostfire_run_final_lap` | ACE-Step 1.5 via GAF (text2music) | 59.6 s | -16.0 LUFS / -2.7 dBTP | 860901042 | tracks.frostfire_run.final_lap in music.json |
+| `new_record_sting` | ACE-Step 1.5 via GAF (text2music) | 3.34 s | -16.1 LUFS / -2.6 dBTP | 820279092 | worlds.metal.new_record_sting in music.json (results mode, overlay at gain 0.65) |
+| `reward_unlock_sting` | ACE-Step 1.5 via GAF (text2music) | 3.23 s | -16.1 LUFS / -3.9 dBTP | 393372257 | worlds.metal.reward_unlock_sting in music.json (results mode, overlay at gain 0.65) |
+| `razorline_riot_final_lap` | ACE-Step 1.5 via GAF (cover, cover strength 0.8) | 90.0 s | -16.6 LUFS / -2.2 dBTP | 32023804 | tracks.razorline_riot.final_lap in music.json |
+| `cathedral_of_ash_final_lap` | ACE-Step 1.5 via GAF (cover, cover strength 0.8) | 90.0 s | -16.0 LUFS / -2.8 dBTP | 676900709 | tracks.cathedral_of_ash.final_lap in music.json |
+| `victory_sting` | ACE-Step 1.5 via GAF (text2music) | 3.59 s | -16.0 LUFS / -5.0 dBTP | 13286775 | worlds.metal.victory_sting in music.json (results mode, overlay at gain 0.65) |
+| `machine_reign_final_lap` | ACE-Step 1.5 via GAF (cover, cover strength 1.0) | 90.0 s | -19.8 LUFS / -2.5 dBTP | 198888050 | tracks.machine_reign.final_lap in music.json |
+
+**Die Musik ist angebunden, rein über Datenfelder, die die Engine schon auswertet:** `tracks.<strecke>.final_lap` (vier Strecken) und `worlds.metal.<name>_sting` (drei Stinger). `music.lua` startet das Final-Lap-Stück 2 s nach dem Hook (`play(cue, 0,8, 0,8 s)`) und kehrt 2 s vor seinem Ende zum Rennstück zurück; Stinger legt `music.sting` nur im Ergebnismodus als Overlay (Gain 0,65) über die Ergebnismusik. **`iron_chorus` hat keinen Eintrag** (kein verträglicher Take in S4-08). **Abwechseln** gibt es bei Musik nicht: ein Moment hat eine Cue-ID (die zwei Reserve-Takes von `razorline_riot` und `cathedral_of_ash` wurden nicht gehört und sind nicht freigegeben). `machine_reign_final_lap` liegt mit −19,8 LUFS um 3,8 LU unter den anderen: die Spitze der Datei begrenzt den Gain; ein Pegelabgleich gehört zu S4-29/S4-34.
+
+### 16.5 Kapazität und Freeze
+
+* **Kapazität** (`./tools/riff-capacity`, `game.project` **unverändert**): `sound.max_component_count` **149 von 192** (77,6 %, **OK**; mit einer Stimme je Variante, zwei Stimmen hätten 164 = 85 % **WARN** ergeben); `sound.max_sound_data` **112 von 128** (87,5 %, **WARN** ohne empfohlene Änderung: der empfohlene Wert 128 ist der heutige); `collectionfactory.max_count` 24 von 128. Gesamturteil des Werkzeugs **WARN**, nicht FAIL. Wenn das Urteil OK werden soll: `sound.max_sound_data` auf 160 anheben (Änderung in `game.project`, **nicht angewendet**, braucht Ihre Freigabe) oder Varianten streichen.
+* **Freeze:** **S4-E2** in `00-scope-and-safety.md` §5: erzeugte Szenen- und Registerdateien außerhalb der S4-Pfade (`race_*.collection`, `main.collection`, `app.collection`, `registry.json`, `THIRD_PARTY_NOTICES.txt`, Credits); kein Lua, kein `game.project`, kein Manifest.
+
+### 16.6 Tests und Nachweise (VERIFIED)
+
+`tests/test_asset_gate.py` (8 Fälle: Manifest = freigegebene Menge, Hashes aktuell, alle Laufzeitprüfungen `content.check()` und `music.check()`, native Abwechslung, nur Musik angebunden, Defekterkennung, Export deterministisch); `./tools/audio check`; `./tools/defold build`; **`./tools/defold audio-smoke` (Rennen, 3 Runden, echte Wiedergabe in eine Null-Senke): PASS, 264,5 s, Spitze −11,7 dBFS, 0 Samples am Anschlag**; Musikmodus auf `razorline_riot` (`RIFF_TRACK=razorline_riot ./tools/defold audio-smoke --mode music --test-music 2`): **die Engine startet `razorline_riot_final_lap` 2,1 s nach dem Final-Lap-Hook** (`MUSIC_RESPONSE mode=final` bei 152,3 s, `MUSIC_PROBE_CUE razorline_riot_final_lap` bei 154,6 s, `banks=3`), danach `results_main`; **0 Fehlerzeilen** im Log; die Aufnahme der Engine ist über den Wechsel **lückenlos** (5-s-Pegel −25 dB davor, −24 dB danach, keine Stille). **Ehrlich dazu:** der Schalter beendet sich mit `MUSIC_PROBE_PASS` nur im Ergebniszustand `results_final`; diesen Zustand hat der Lauf **nicht** erreicht, die Probe lief in ihr Zeitlimit (360 s und im Wiederholungslauf 900 s), die Ergebnismusik schleifte weiter. Der Mangel liegt in der Abbruchbedingung der Probe (die Basislinie AB-09 in `baseline/protocol.md` beendet dieses Szenario deshalb über Logzeilen und 10 s nach dem Ergebnisstart), **ich habe das nicht gegen den Stand vor meinen Änderungen verglichen: NOT TESTED**. Das Kriterium der Basislinie AB-09 (`MUSIC_RESPONSE mode=final` und `mode=results` im Log) ist erfüllt. Die Stinger sind **nicht** in der Engine gehört worden (kein Lauf löst `victory`/`new_record`/`reward_unlock` im Ergebnismodus aus): **NOT TESTED** in der Engine; sie sind technisch geprüft, in `music.json` angebunden und vom Build geladen.
+
+### 16.7 Risiken
+
+(1) **Herkunft der Publikumsaufnahmen** (L36, REVIEW, mit Ihrer Zustimmung im Spiel): keine Urheberkette geprüft; (2) **KI-Musik**: die Rechtslage der urheberrechtlichen Bewertung ist nicht geklärt (L20); (3) **Pegel nicht abgeglichen** (Effekte −12 dBFS, Musik rund −16 LUFS): die Mischung gehört zu S4-33/S4-34; (4) **WARN** bei `sound.max_sound_data`; (5) die Rohmaster der Modellmusik liegen **nur lokal** (`assets/audio/source/gaf/w01_*.wav`, von Git ignoriert wie alle Master dieses Projekts): im Spiel steckt das Vorbis, die Registry trägt die Prüfsumme.
+
+### 16.8 Rückbau
+
+Je Gruppe: Einträge in `recipes.json`/`sounds.json` (Effekte) bzw. `music.json` (Cues, `final_lap`, `*_sting`) entfernen, `./tools/audio process|music-process|generate` und die Szenen-/Credits-Erzeugung neu laufen lassen, die Registry-Packs `audio-fs-*` und `generated-w01_*_final_lap_v1`/`generated-w01_sting_*` löschen; oder `git revert` der S4-09-Commits. Die Kandidaten bleiben im Kandidatenspeicher.

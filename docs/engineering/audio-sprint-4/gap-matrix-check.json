@@ -320,7 +320,7 @@
    "boost_pads": 6,
    "conveyors": 0,
    "emitters": 10,
-   "final_lap_music": null,
+   "final_lap_music": "cathedral_of_ash_final_lap",
    "global_layers": [
     "ambient_cathedral",
     "mw_machinery"
@@ -340,7 +340,7 @@
    "boost_pads": 9,
    "conveyors": 0,
    "emitters": 13,
-   "final_lap_music": null,
+   "final_lap_music": "frostfire_run_final_lap",
    "global_layers": [
     "ambient_frostfire",
     "mw_wind_high"
@@ -384,7 +384,7 @@
    "boost_pads": 5,
    "conveyors": 0,
    "emitters": 7,
-   "final_lap_music": null,
+   "final_lap_music": "machine_reign_final_lap",
    "global_layers": [
     "ambient_forge",
     "mw_wind_gust"
@@ -404,7 +404,7 @@
    "boost_pads": 5,
    "conveyors": 0,
    "emitters": 1,
-   "final_lap_music": null,
+   "final_lap_music": "razorline_riot_final_lap",
    "global_layers": [
     "ambient_scrapyard",
     "mw_crowd_stage"
@@ -1073,7 +1073,7 @@
    "GM-PIT-06"
   ],
   "planned_candidate_pieces": 17,
-  "registry_ids": 87,
+  "registry_ids": 95,
   "registry_ids_unmapped": [],
   "rows": 60
  },
