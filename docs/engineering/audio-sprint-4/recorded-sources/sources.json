@@ -1,0 +1,78 @@
+{
+ "policy": "CC0 only (project precedent L31-L33 in 14-licenses.md); CC-BY would need credits, CC-BY-NC is not allowed in a commercial game",
+ "schema": "rr-recorded-sources/1",
+ "sources": {
+  "397434": {
+   "author": "FoolBoyMedia",
+   "file": "candidates/crowd-recorded/freesound-397434/freesound-397434-hq.mp3",
+   "file_sha256": "b621e391cb850ff79d8c215faf295119e747340803429ffbb383b5eaf4a132d2",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-23",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author.",
+   "preview_url": "https://cdn.freesound.org/previews/397/397434_4019029-hq.mp3",
+   "retrieved": "2026-11-23",
+   "title": "Crowd Cheer",
+   "url": "https://freesound.org/people/FoolBoyMedia/sounds/397434/"
+  },
+  "398258": {
+   "author": "nyseagull",
+   "file": "candidates/crowd-recorded/freesound-398258/freesound-398258-hq.mp3",
+   "file_sha256": "757eca3d03a59a43b7203a936de45939f02767a5a8cf272efe395b5c07ffad57",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-23",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author.",
+   "preview_url": "https://cdn.freesound.org/previews/398/398258_366380-hq.mp3",
+   "retrieved": "2026-11-23",
+   "title": "Madison Square Garden New York Rangers Atmosphere 2010",
+   "url": "https://freesound.org/people/nyseagull/sounds/398258/"
+  },
+  "480772": {
+   "author": "craigsmith",
+   "file": "candidates/crowd-recorded/freesound-480772/freesound-480772-hq.mp3",
+   "file_sha256": "02e1724403fa7a6c014256c50fbc71b4767773970b2255b7c5bdd41fde8585b7",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-23",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author.",
+   "preview_url": "https://cdn.freesound.org/previews/480/480772_2524442-hq.mp3",
+   "retrieved": "2026-11-23",
+   "title": "R19-31-Crowd Cheers and Claps.wav",
+   "url": "https://freesound.org/people/craigsmith/sounds/480772/"
+  },
+  "645337": {
+   "author": "fxcv",
+   "file": "candidates/crowd-recorded/freesound-645337/freesound-645337-hq.mp3",
+   "file_sha256": "3235e5f92d37f8c0db47b87709f40096f21716399255bfccb0a4888e9aa2f6d3",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-23",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author.",
+   "preview_url": "https://cdn.freesound.org/previews/645/645337_10678144-hq.mp3",
+   "retrieved": "2026-11-23",
+   "title": "concert crowd cheering",
+   "url": "https://freesound.org/people/fxcv/sounds/645337/"
+  },
+  "764164": {
+   "author": "ShangusBurger",
+   "file": "candidates/crowd-recorded/freesound-764164/freesound-764164-hq.mp3",
+   "file_sha256": "b300987a146a20d08212aa0509b29db89184b6a1c3978fc8d97bd2f6a965b60b",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-23",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author.",
+   "preview_url": "https://cdn.freesound.org/previews/764/764164_11744683-hq.mp3",
+   "retrieved": "2026-11-23",
+   "title": "CRWDCheer_Cheering, Whistling, No Clapping_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav",
+   "url": "https://freesound.org/people/ShangusBurger/sounds/764164/"
+  },
+  "829453": {
+   "author": "itmightgetloud",
+   "file": "candidates/crowd-recorded/freesound-829453/freesound-829453-hq.mp3",
+   "file_sha256": "71acd26f6bccdacb1c30d4cb299ff400917dec2856adc3c9414a8609d04acfdc",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-23",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author.",
+   "preview_url": "https://cdn.freesound.org/previews/829/829453_3625328-hq.mp3",
+   "retrieved": "2026-11-23",
+   "title": "CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Excited 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli",
+   "url": "https://freesound.org/people/itmightgetloud/sounds/829453/"
+  }
+ }
+}

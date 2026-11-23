@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — S4-07, Nachtrag: Publikum selbst erzeugt (prozedural)
 
-Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten für das Hören, nichts davon ist freigegeben, gehört oder im Spiel.** Es liegt keine Audiodatei im Spiel-Repository.
+Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. **Kandidaten für das Hören, nichts davon ist freigegeben oder im Spiel; der Inhaber hat sie gehört und für nicht gut befunden (2026-11-23: „auch nicht so wirklich“).** Es liegt keine Audiodatei im Spiel-Repository.
 
 ## 1. Warum
 
@@ -36,7 +36,7 @@ Messwerte (VERIFIED, aus `manifest.json`; Pegel gemessen mit ffmpeg `ebur128`): 
 
 ## 4. Was ich damit sagen kann und was nicht
 
-* **Die Stimmkennzahl `tonal_ridge`** (0 = Rauschen, 1 = eine einzelne gleichmäßige Stimme; Test: eine Stimme liegt über einem Chor von 40, Rauschen darunter) ist bei den abgelehnten Modell-Takes **0,36 bis 0,45**, bei den im Spiel vorhandenen Crowd-Betten **0,50 und 0,59**, bei den neuen Takes **0,21 bis 0,34**. Das **passt zu Ihrem Eindruck**: das Modell hält wenige Stimmen gleichmäßig fest (im Spektrogramm sichtbare Tonbögen), eine echte Menge ist unregelmäßiger. **Das ist kein Beweis:** ich habe **keine echte Publikumsaufnahme zur Eichung** (NOT MEASURED), und eine Kennzahl hört nichts.
+* **Korrektur (2026-11-23): die Stimmkennzahl `tonal_ridge` taugt nicht, um echt von künstlich zu trennen.** Ich hatte geschrieben, die Werte (Modell-Takes 0,36–0,45, vorhandene Betten 0,50/0,59, neue Takes 0,21–0,34) „passen zu Ihrem Eindruck“. Danach habe ich 18 echte CC0-Publikumsaufnahmen gemessen (jeweils der lauteste 6-Sekunden-Abschnitt): sie liegen bei **0,17 bis 0,66**, überdecken also alle drei Gruppen. Die Aussage ist **zurückgenommen**; die Kennzahl bleibt im Manifest als Messwert, aber sie sagt über „klingt nach Crowd“ nichts. Der Test in `test_crowd_synth.py` zeigt nur, dass sie eine einzelne Stimme von einem Chor trennt.
 * **Ich habe die Takes nicht gehört und kann es nicht.** Im Spektrogramm sehen die neuen Takes wie ein gleichmäßiger Rauschteppich ohne sichtbare Tonbögen aus. Ob das „nach Crowd“ klingt oder nach Wind/Meeresrauschen, entscheidet nur Ihr Ohr. Das ist der wahrscheinlichste Fehlerfall, besonders bei `wash`.
 * Der Pegel ist bewusst niedrig gelassen (Dateien im Repo-freien Speicher: −6 dBFS Spitze); die Hördateien sind um 5 dB angehoben.
 

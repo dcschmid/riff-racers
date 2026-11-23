@@ -58,6 +58,8 @@ Die prozeduralen Crowd-Takes (`../crowd-synth/`) sind ebenfalls durchgefallen (�
 | **lotsofsounds.com** | Eine Spiegelung von Freesound (die Kennungen heißen `fs-<Freesound-ID>`), Download nur mit Anmeldung als MP3. | Kein Mehrwert gegenüber Freesound selbst; die Herkunft läuft über Freesound. |
 | **OpenGameArt** | Die Suchseite lieferte nur das Suchformular, keine Treffer. | **Nicht belegt.** |
 
+**Fortschritt (2026-11-23, nach der Zustimmung des Inhabers):** 18 CC0-Aufnahmen von Freesound geprüft und als HQ-Vorschau geladen, 7 Schwall-Schnitte für `start`, `last_lap`, `finish` erstellt (`../recorded-sources/README.md`, Hörordner `listening/crowd-recorded-1/`); ungehört, nicht freigegeben.
+
 **Projektregel, die dazu passt:** `14-licenses.md` führt CC0-Samples (L31–L33) bereits als CLEAR; fremde Quellen kommen nach `assets/audio/source/{freesound,opengameart,kenney}/` mit Urheber, URL und SHA-256.
 
 
