@@ -7,7 +7,7 @@ Stand: 2026-11-23, Branch `feat/sprint4-audio-forge`. Gehört zu `04-engine-audi
 1. **Gemessen wurde an echten Engine-Fahrdaten** (Defold 1.14.1, Bullet, Iron Chorus, AI-Fahrer, 262 s, 5250 Bilder bei 20 Hz; Aufnahme aus S4-10). Der Klang wird durch ein **Offline-Modell** beurteilt: der echte `engine.lua` befiehlt Pegel und Tonhöhe je 60-Hz-Bild, die beiden Schleifen-Assets werden damit gerendert. Das ist **keine Aufnahme des Spiels** (Defold-Mixer, Gruppenpegel, andere Klänge fehlen) und sagt nichts darüber, ob es **gut klingt**: das Urteil trifft der Inhaber.
 2. **Geändert (drei Zahlen in `engines.json`, eine Zeile Logik je Punkt):** die Gas wird schnell genommen und **langsam losgelassen** (Pumpen), und die **Tonhöhe steigt über dem Höchsttempo weiter** (vorher klang alles ab 1,0 gleich).
 3. **Nicht geändert, mit Messung begründet:** Überblendung (kein Phasing, keine Beule, kein Flattern an den Schwellen), Pegel-Raster, Clipping-Reserve, Aliasing.
-4. **Kart-Timbre: nicht umgesetzt.** Es gibt keinen belegten Mehrwert (§6); eine Pflicht zu zwölf Motor-Sets besteht nicht.
+4. **Kart-Timbre: umgesetzt, klein und ohne neue Assets** (§10), nachdem der Inhaber die Entscheidung an Claude übergeben hat: drei Profile (`light`, `standard`, `heavy`) mit leicht verschobener Tonhöhe, nach der Größe des Hinterrads zugewiesen; derselbe Pegel (≤ 0,41 dB Unterschied). Es gibt keine zwölf Motor-Sets.
 
 ## 2. Befund an den realen Fahrdaten (VERIFIED)
 
@@ -94,7 +94,7 @@ Kontrollreihe der Gas-Freigabe (echte 262-s-Runde, Modell; Flatter-Ereignisse un
 | **Clipping** | keine Änderung | Pegelsumme: keine Schicht über 1,0 auf dem ganzen Raster Tempo × Gas × Boost × Luft (größte 0,98), Tonhöhe höchstens 1,80 (gerechnet 1,8004, Test-Grenze 1,82); Aufnahme im Engine-Lauf: siehe §7 |
 | **Aliasing / Tonhöhen-Artefakte** | keine Maßnahme | Energie oberhalb 12 kHz: **−55,4 dB** (tief) und **−62,9 dB** (hoch) gegen die Gesamtenergie; bei ×1,8 faltet nur das zurück (unter −55 dB). Die Sprünge der Tonhöhe sind aus S4-11 begrenzt (größter Schritt 0,032 je Bild) |
 | **Lastwechsel über `accel`** | **nicht umgesetzt** | `accel` aus dem Adapter wäre eine zweite Last-Größe; die Daten zeigen keinen Fall, den Gas und Tempo nicht schon tragen (die großen Verzögerungen sind Bremsungen mit Gas 0 und Boost-Auslauf, beides schon abgedeckt). Mehr Größen ohne belegten Nutzen = mehr Streuung |
-| **Kart-Timbre** | **nicht umgesetzt** | alle zwölf Karts haben **identische Fahrwerte** (`handling`: alle Faktoren 1); sie unterscheiden sich nur im Aussehen. Ein anderer Motorklang je Kart wäre reine Gestaltung, kein Hörnutzen aus den Daten, und jede Abweichung müsste der Inhaber hörend freigeben. Der Mechanismus **existiert bereits** (`kart.audio_profile` → `engines.json`) und braucht **keine neuen Assets**: wer es will, ergänzt ein Profil mit anderem `base_pitch`/`high_speed_pitch`/`low_balance` (je ±0,03 sind die kleinsten, noch wahrnehmbaren Abweichungen, **unverifiziert**) und trägt es beim Kart ein |
+| **Kart-Timbre** | zuerst nicht, nach der Übergabe der Entscheidung **umgesetzt** (§10) | alle zwölf Karts haben **identische Fahrwerte** (`handling`: alle Faktoren 1), die Daten verlangen also keinen Unterschied. Der Nutzen ist ein anderer: die Gegner-Motoren (`engine_opponent`) lesen die Tonhöhe schon aus dem Profil des jeweiligen Karts, mit nur einem Profil klingen **alle Rivalen bei gleichem Tempo gleich**. Die kleinste Maßnahme dafür ist ein Profilwert, kein neues Asset |
 
 ## 7. Peak- und Voice-Messung im Spiel
 
@@ -126,4 +126,31 @@ Worauf zu hören ist: (1) **Pumpen** bei kurzen Gas-aus-Phasen (die Hauptänderu
 * **Hörurteil** (Kurz- und Langfahrt): offen beim Inhaber.
 * **Menschenfahrt** (langsame Kurven, Stillstand, Kantenflattern): `NOT MEASURED`.
 * **Mittlerer Pegel +0,6 dBA** der Runde gegenüber S4-11: das ist die langsamere Gas-Freigabe (das Gas bleibt länger oben) und die höhere Tonhöhe (A-Bewertung); falls der Motor jetzt zu laut wirkt, ist die Abhilfe ein Registerpegel in `sounds.json` (`engine_low`/`engine_high`, je 0,6/0,55), nicht die Kurve.
-* **Kart-Timbre:** nur auf Wunsch des Inhabers (§6).
+* **Kart-Timbre:** Hörurteil offen (§10); Rücknahme in einem Handgriff.
+
+## 10. Kart-Timbre (nach Übergabe der Entscheidung durch den Inhaber)
+
+Der Inhaber hat die Entscheidung an Claude übergeben („wenn du da was selbständig entscheiden kannst dann mach das“). Die Entscheidung, mit Gründen:
+
+* **Ja, aber klein.** Mit einem Profil für alle zwölf Karts klingen die vier Gegner-Motoren (`engine_opponent`, Tonhöhe `base_pitch + Tempo/45·0,5`) bei gleichem Tempo **identisch**; mit drei Profilen sind sie nach Größe zu unterscheiden. Der eigene Motor bekommt dieselbe Färbung. Das kostet **keinen Speicher, keine Stimme und kein Asset**.
+* **Drei Profile, nicht zwölf:** `light` (`base_pitch` ×1,035 = 0,952, `high_speed_pitch` ×1,035 = 1,635), `standard` (unverändert 0,92 / 1,58), `heavy` (×0,965 = 0,888 / 1,525). **Alles andere ist gleich** (Gas-Zeiten, Boost, Über-Tempo-Anstieg, `low_balance`, `exhaust_gain`); das Verhältnis Spitze/Basis ist erhalten (Test).
+* **Abstand:** 3,5 % zum Standard (rund 60 Cent), 7,2 % zwischen `light` und `heavy` (rund 120 Cent, also etwas mehr als ein Halbton). Das ist daneben deutlich zu hören und bleibt eine Motorstimme (kein anderer Charakter). Ob es **gefällt**, entscheidet das Ohr.
+* **Zuordnung nach einer Regel aus den Daten:** der Radius des **Hinterrads** des Karts (`racers.json` → `wheel_radius`) ist der einzige Größenunterschied der Modelle. Bis 0,255 = `light`, ab 0,27 = `heavy`, dazwischen `standard`. Größere Räder, tieferer Motor.
+
+| Profil | Karts (Hinterrad-Radius) |
+|---|---|
+| `light` (3) | Indie Pop Kart (0,25), Pulse Kart (0,25), Drum & Bass Kart (0,255) |
+| `standard` (5) | Backroad Kart (0,26), Latin Pop Kart (0,26), Italo Disco Kart (0,26), Punk Rock Kart (0,26), Percussion Kart (0,262) |
+| `heavy` (4) | Dance Fusion Kart (0,27), Hard Rock Kart (0,272), Neo Soul Kart (0,2775), Lo-fi Kart (0,292) |
+
+**Gleicher Mix (gemessen, Modell):** A-bewerteter Pegel des Motors allein auf einem Raster aus Tempo (0 bis 1,2) × Gas (0 / 0,5 / 1), Profil gegen `standard`: `light` **+0,19 bis +0,36 dB** (Mittel +0,24), `heavy` **−0,16 bis −0,32 dB** (Mittel −0,24); größter Betrag **0,41 dB**. Unbewerteter RMS der 28-s-Hörproben: −29,61 dBFS bei allen drei Profilen, Spitze −17,23 / −17,27 / −17,07 dBFS. Die kleine A-Bewertungs-Abweichung (höhere Tonhöhe etwas lauter) habe ich nicht ausgeglichen: sie liegt unter dem, was als Lautstärkeunterschied wahrgenommen wird (etwa 1 dB), und das Ausgleichen würde einen eigenen Pegelregler je Profil erfordern.
+**Grenzen für jedes Profil (Test):** Tonhöhe höchstens 1,9, keine Schicht über 1,0 in der Verstärkung auf dem ganzen Raster Tempo × Gas × Boost × Luft (`light` bis 1,81 gemessen).
+
+**Hörproben (Modell, dieselbe echte Runde, 28 s):** `build/audio-evidence-s412/engine-reference-timbre-{light,standard,heavy}.wav`, erzeugt mit
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/engine_reference.py build/audio-evidence-s412 --name timbre-light --profile light --fixture <aufnahme.csv> --seconds 28
+```
+
+**Offen:** das Hörurteil des Inhabers; **Rücknahme** (ein Handgriff): in `racers.json` alle `audio_profile` auf `standard` setzen und `presentation_assets.build()` laufen lassen (oder `git revert` des S4-12-Timbre-Commits). Die Profile `light`/`heavy` können dann stehen bleiben oder aus `engines.json` entfernt werden (`./tools/audio generate`).
+

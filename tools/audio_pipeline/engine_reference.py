@@ -37,7 +37,7 @@ package.loaded["game.core.audio.service"]={voices={active=active},
     start_loop=function() serial=serial+1;local h={serial=serial};active[serial]=h;return h end,stop_loop=function(h) if h then active[h.serial]=nil end end,
     set_loop_gain=function() end,set_loop_pitch=function() end,set_loop_pan=function() end}
 local engine=assert(loadfile(ENGINE_FILE))()
-local profile=require("game.content.audio.engines").standard
+local profile=assert(require("game.content.audio.engines")[PROFILE],"unknown engine profile "..PROFILE)
 local kart={speed=0,throttle=0,boost_time=0,grounded=true,x=0,z=0,yaw=0}
 local session={karts={kart},profiles={{tuning={maximum_speed=25},handling={speed_multiplier=1}}},entries={},mode="race"}
 local state={id=1,profile=profile,speed=0,throttle=0,low=0,high=0,pitch=1,opponents={},candidates={},candidate_cache={},selected={},frame=0,starts=0,lost=0,failed=0,wait=0}
@@ -68,8 +68,8 @@ end
 '''
 
 
-def control_curves(engine_file, fixture, intro):
-    source = (lua_suite.PRELUDE + f"ENGINE_FILE={json.dumps(str(engine_file))}\nFIXTURE={json.dumps(str(fixture))}\nINTRO={intro}\n" + LUA)
+def control_curves(engine_file, fixture, intro, profile='standard'):
+    source = (lua_suite.PRELUDE + f"ENGINE_FILE={json.dumps(str(engine_file))}\nFIXTURE={json.dumps(str(fixture))}\nINTRO={intro}\nPROFILE={json.dumps(profile)}\n" + LUA)
     code, output, _ = lua_suite.run_source(source)
     if code != 0:
         raise RuntimeError('control curves failed: ' + output[-1500:])
@@ -77,12 +77,13 @@ def control_curves(engine_file, fixture, intro):
     return np.array(rows, dtype=float)
 
 
-def render(curves):
+def render(curves, chunk=1 << 19):
+    """Render in blocks (the play position of each loop is carried over): a 262 s lap would otherwise need several GB of temporaries."""
     t, low, high, pitch = curves[:, 0], curves[:, 1], curves[:, 2], curves[:, 3]
     frames = len(t)
     n = int(frames / STEP * SAMPLE_RATE)
-    clock = np.arange(n) / SAMPLE_RATE * STEP
     out = np.zeros(n)
+    index = np.arange(frames)
     for name, gains in (('low', low), ('high', high)):
         path, base = LOOPS[name]
         loop, rate = sf.read(ROOT / path)
@@ -90,13 +91,18 @@ def render(curves):
             loop = loop.mean(axis=1)
         if rate != SAMPLE_RATE:
             raise RuntimeError(f'{path}: unexpected sample rate {rate}')
-        speed = np.interp(clock, np.arange(frames), pitch) * PITCH_SCALE[name]
-        gain = np.interp(clock, np.arange(frames), gains) * base * MEAN_VARIATION
-        position = np.cumsum(speed) % len(loop)
-        i0 = position.astype(int)
-        frac = position - i0
-        sample = loop[i0] * (1 - frac) + loop[(i0 + 1) % len(loop)] * frac
-        out += sample * gain
+        position = 0.0
+        for start in range(0, n, chunk):
+            stop = min(n, start + chunk)
+            clock = np.arange(start, stop) / SAMPLE_RATE * STEP
+            speed = np.interp(clock, index, pitch) * PITCH_SCALE[name]
+            gain = np.interp(clock, index, gains) * base * MEAN_VARIATION
+            phase = position + np.cumsum(speed)
+            position = float(phase[-1] % len(loop))
+            phase %= len(loop)
+            i0 = phase.astype(np.int64)
+            frac = phase - i0
+            out[start:stop] += (loop[i0] * (1 - frac) + loop[(i0 + 1) % len(loop)] * frac) * gain
     return out
 
 
@@ -122,9 +128,10 @@ def main(argv=None):
     parser.add_argument('--fixture', default=str(ROOT / 'tests/fixtures/audio_drive_state_engine_iron_chorus.csv'))
     parser.add_argument('--intro', type=float, default=1.5, help='seconds of the synthetic grid rev before the countdown (0 = none)')
     parser.add_argument('--name', default='after')
+    parser.add_argument('--profile', default='standard', help='engine profile of game/content/audio/engines.json')
     parser.add_argument('--seconds', type=float, default=0, help='render only the first N seconds of the controls (0 = all)')
     args = parser.parse_args(argv)
-    curves = control_curves(Path(args.engine), Path(args.fixture), args.intro)
+    curves = control_curves(Path(args.engine), Path(args.fixture), args.intro, args.profile)
     if args.seconds > 0:
         curves = curves[:int(args.seconds * STEP)]
     audio = render(curves)
@@ -133,7 +140,7 @@ def main(argv=None):
     wav = out / f'engine-reference-{args.name}.wav'
     sf.write(wav, audio, SAMPLE_RATE, subtype='PCM_16')
     info = stats(curves, audio)
-    info.update({'name': args.name, 'engine': str(Path(args.engine).relative_to(ROOT)) if Path(args.engine).is_relative_to(ROOT) else args.engine, 'fixture': Path(args.fixture).name,
+    info.update({'name': args.name, 'engine': str(Path(args.engine).relative_to(ROOT)) if Path(args.engine).is_relative_to(ROOT) else args.engine, 'fixture': Path(args.fixture).name, 'profile': args.profile,
                  'intro_seconds': args.intro, 'wav_sha256': hashlib.sha256(wav.read_bytes()).hexdigest()})
     (out / f'engine-reference-{args.name}.json').write_text(json.dumps(info, indent=2) + '\n')
     np.savetxt(out / f'engine-reference-{args.name}-controls.csv', curves, delimiter=',', header='t,low,high,pitch,rev', comments='', fmt='%.6f')

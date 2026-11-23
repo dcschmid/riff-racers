@@ -191,7 +191,7 @@ Es spielt die beiden Schleifen mit **Pegel und Tonhöhe, die der echte `engine.l
 
 ## 10. S4-12: Motor-Kurven, Lastwechsel, Kart-Timbre
 
-Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen in **`engine-tuning-notes.md`**; hier die Kurzfassung. **Kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Das Hörurteil (Kurz- und Langfahrt) ist offen beim Inhaber: Status `PARTIAL` bis dahin.
+Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen in **`engine-tuning-notes.md`**; hier die Kurzfassung. **Kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Das Hörurteil (Kurz-, Langfahrt und Kart-Timbre) ist offen beim Inhaber: Status `PARTIAL` bis dahin.
 
 ### 10.1 Befund (echte Engine-Runde, 262 s, AI-Fahrer)
 
@@ -201,11 +201,12 @@ Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen 
 
 | Datei | Änderung |
 |---|---|
-| `game/content/audio/engines.json` → `engines.lua` | `throttle_release` 0,30 (neu), `overspeed_pitch` 0,08 (neu), `boost_pitch` 1,0 → 0,67 |
+| `game/content/audio/engines.json` → `engines.lua` | `throttle_release` 0,30 (neu), `overspeed_pitch` 0,08 (neu), `boost_pitch` 1,0 → 0,67; Profile `light` und `heavy` (§10.5) |
+| `game/content/racers.json` → `racers.lua` | `audio_profile` der zwölf Karts nach dem Hinterrad-Radius (S4-E3) |
 | `game/core/audio/engine.lua` | Gas wird schnell genommen, langsam losgelassen; die Tonhöhe folgt dem Tempo über dem Höchsttempo bis `M.HEADROOM` (1,2); `M.HEADROOM` statt der Zahl 1,2 |
 | `tools/audio_pipeline/content.py` | prüft die neuen Profilfelder, `throttle_release` darf nicht unter `throttle_response` liegen |
 | `game/core/audio/session.lua` | `AUDIO_DEBUG` zusätzlich `engine_voices` (Motor-Stimmen: Spieler + Gegner) |
-| `tools/audio_pipeline/engine_tuning.py` | Messwerkzeug (Pegelraster, echte Runde, Schleifen-Assets) |
+| `tools/audio_pipeline/engine_tuning.py`, `engine_reference.py` | Messwerkzeug (Pegelraster, echte Runde, Schleifen-Assets, `--profile`); das Rendern läuft in Blöcken (vorher mehrere GB Zwischenspeicher, 77 s statt 1,3 s für das Raster) |
 | `tests/audio_engine_curves.lua`, `tests/test_engine_tuning.py`, `tests/test_audio_pipeline.py` | Prüfungen der Kurven und der Messzahlen |
 
 ### 10.3 Vorher / Nachher (VERIFIED, Offline-Modell; kein Spiel-Mitschnitt)
@@ -220,25 +221,27 @@ Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen 
 | höchste Tonhöhe der Runde | 1,701 | 1,759 |
 | mittlerer A-Pegel der Runde | −42,11 dBA | −41,51 dBA (+0,6 dB) |
 
-### 10.4 Peak- und Voice-Messung im Spiel (`./tools/defold audio-smoke`, 3 Runden, 264,5 s, echte Wiedergabe, Radeon 890M)
+### 10.4 Peak- und Voice-Messung im Spiel (`./tools/defold audio-smoke`, 3 Runden, ca. 265 s, echte Wiedergabe, Radeon 890M)
 
-| Größe | S4-11 | S4-12 |
-|---|---:|---:|
-| Ergebnis | `AUDIO PLAYBACK PASS`, 0 Fehlerzeilen | `AUDIO PLAYBACK PASS`, **0 Fehlerzeilen** |
-| Spitze der Aufnahme | −12,89 dBFS | **−12,57 dBFS** |
-| RMS der Aufnahme | −30,13 dB | −29,80 dB |
-| Samples am Anschlag | 0 | **0** |
-| `engine_starts` / `engine_lost` / `engine_failed` | 2 / 0 / 0 in allen 52 Zeilen | **2 / 0 / 0 in allen 52 Zeilen** |
-| Motor-Stimmen (`engine_voices`) | nicht erfasst | **2 bis 6** (Spieler 2 + bis zu 4 Gegner), nie mehr |
-| gleichzeitige Stimmen / Schleifen (Höchstwert der 52 Zeilen) | 15 / 14, kumulativer Höchstwert 19 | **15 / 14**, kumulativer Höchstwert **19** (gleich) |
-| Audio-Schritt, Mittel | 0,143 ms | **0,165 ms** (höchster Mittelwert 0,192 ms) |
-| Audio-Schritt, 95-%-Wert / höchste Einzelzeit | 0,50 ms / 5,6 ms | 0,50 ms / 7,6 ms |
+Zwei Läufe: **Lauf A** mit den Kurven (vor den Kart-Profilen), **Lauf B** mit den Kart-Profilen (Endstand).
 
-Die Streuung zwischen Läufen ist nicht gemessen (S4-10 bis S4-12: 0,152 / 0,159 / 0,170 / 0,143 / 0,165 ms im Mittel); die Änderung der Audio-Schritt-Zeit ist **nicht belegt**. Die Spitze der Aufnahme schwankt zwischen den Läufen ohnehin um etwa 0,7 dB, weil der AI-Fahrer nicht bitgleich fährt: **+0,3 dB gegen S4-11 ist kein Beleg für einen lauteren Motor.** Das Modell (+0,6 dBA im Mittel) und der Lauf zeigen dieselbe Richtung, beides ist klein.
+| Größe | S4-11 | S4-12 Lauf A | S4-12 Lauf B (Endstand) |
+|---|---:|---:|---:|
+| Ergebnis | `AUDIO PLAYBACK PASS` | `PASS` | **`PASS`**, **0 Fehlerzeilen** |
+| Spitze der Aufnahme | −12,89 dBFS | −12,57 dBFS | **−12,82 dBFS** |
+| RMS der Aufnahme | −30,13 dB | −29,80 dB | −29,85 dB |
+| Samples am Anschlag | 0 | 0 | **0** |
+| `engine_starts` / `engine_lost` / `engine_failed` | 2 / 0 / 0 (52 Zeilen) | 2 / 0 / 0 (52 Zeilen) | **2 / 0 / 0 (52 Zeilen)** |
+| Motor-Stimmen (`engine_voices`) | nicht erfasst | 2 bis 6 | **2 bis 6** (Spieler 2 + bis zu 4 Gegner, nie mehr) |
+| Stimmen / Schleifen gleichzeitig (Höchstwert) | 15 / 14 | 15 / 14 | **15 / 14**, kumulativer Höchstwert 19 (gleich) |
+| Audio-Schritt, Mittel | 0,143 ms | 0,165 ms | 0,213 ms (**unter Fremdlast, siehe unten**) |
+| Audio-Schritt, 95-%-Wert / höchste Einzelzeit | 0,50 / 5,6 ms | 0,50 / 7,6 ms | 1,00 / 18,4 ms (unter Fremdlast) |
+
+**Lauf B lief unter Fremdlast:** während des Laufs belegte ein fremder `llama-server` rund vier Kerne (Load Average 16, vorher 6 bis 7), und der Audio-Schritt der Spielschleife steigt mit der Maschinenlast. Die Kart-Profile ändern **keinen Rechenweg** (nur Zahlen in `engines.json`), also ist die Zeit von Lauf B **nicht** mit den ruhigen Läufen vergleichbar; eine ruhige Wiederholung ist `NOT MEASURED`. Streuung zwischen ruhigen Läufen (S4-10 bis Lauf A): 0,143 bis 0,170 ms im Mittel. Spitze und RMS der Aufnahme schwanken zwischen Läufen um etwa 0,7 dB (der AI-Fahrer fährt nicht bitgleich): **kein Beleg für einen lauteren oder leiseren Motor**. Stimmen und Zähler sind lastunabhängig und gleich.
 
 ### 10.5 Kart-Timbre
 
-**Nicht umgesetzt**, weil kein Mehrwert belegt ist: alle zwölf Karts haben identische Fahrwerte, die Daten verlangen keinen Unterschied, und es gibt keine Pflicht zu zwölf Motor-Sets. Der Mechanismus (`kart.audio_profile` → `engines.json`) bleibt für einen Wunsch des Inhabers offen und braucht keine neuen Assets (`engine-tuning-notes.md` §6).
+**Umgesetzt, klein und ohne neue Assets**, nachdem der Inhaber die Entscheidung an Claude übergeben hat („wenn du da was selbständig entscheiden kannst dann mach das“, 2026-11-23). Die Daten verlangen keinen Unterschied (alle zwölf Karts haben identische Fahrwerte), der Nutzen ist ein anderer: die Gegner-Motoren lesen die Tonhöhe aus dem Profil des Karts, mit einem Profil klangen alle Rivalen bei gleichem Tempo gleich. Drei Profile (`light` ×1,035, `standard`, `heavy` ×0,965 auf `base_pitch` und `high_speed_pitch`), zugewiesen nach dem Hinterrad-Radius des Karts (3 / 5 / 4 Karts); **keine zwölf Motor-Sets**, kein Asset, keine zusätzliche Stimme. **Gleicher Mix:** A-bewerteter Pegel gegen `standard` höchstens 0,41 dB Unterschied, unbewerteter RMS der Hörproben gleich (−29,61 dBFS). Begründung, Tabelle der Karts, Messung und Rücknahme: `engine-tuning-notes.md` §10. Die Änderung berührt außerhalb der Audio-Pfade `racers.json` (nur `audio_profile`) und das erzeugte `racers.lua`: benannte Freeze-Ausnahme **S4-E3** (`00-scope-and-safety.md`).
 
 ### 10.6 Risiken und offene Punkte
 
@@ -255,4 +258,4 @@ Die Streuung zwischen Läufen ist nicht gemessen (S4-10 bis S4-12: 0,152 / 0,159
 ./tools/defold audio-smoke
 ```
 
-**Rollback:** `git revert` der S4-12-Commits (stellt die drei Profilwerte, die Zeilen in `engine.lua` und `session.lua` zurück und löscht Werkzeug, Tests und `engine-tuning-notes.md`). Der Handgriff ohne Revert: in `engines.json` `throttle_release` auf 0,08, `overspeed_pitch` auf 0 und `boost_pitch` auf 1, dann `./tools/audio generate`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.
+**Rollback:** `git revert` der S4-12-Commits (stellt die drei Profilwerte, die Zeilen in `engine.lua` und `session.lua` und die `audio_profile`-Felder der Karts zurück und löscht Werkzeug, Tests und `engine-tuning-notes.md`). Das Kart-Timbre allein: in `racers.json` alle `audio_profile` auf `standard`, `presentation_assets.build()`. Der Handgriff ohne Revert: in `engines.json` `throttle_release` auf 0,08, `overspeed_pitch` auf 0 und `boost_pitch` auf 1, dann `./tools/audio generate`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.

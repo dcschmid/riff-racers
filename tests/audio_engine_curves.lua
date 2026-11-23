@@ -61,22 +61,28 @@ do
     check(near(beyond.pitch,at_cap,1e-6),"beyond the headroom the pitch does not keep rising (a wild speed value changes nothing)")
 end
 
--- 4. everything stays inside its range: the grid of speed x gas x boost x air ---------------------------------------------------------------------------------------------------------
+-- 4. everything stays inside its range, for EVERY engine profile (standard, light, heavy): the grid of speed x gas x boost x air ---------------------------------------------------
 do
-    local max_pitch,max_gain,min_pitch=0,0,math.huge
-    for step=0,24 do
-        for gas=0,4 do
-            for flags=0,3 do
-                local s=state()
-                local kart={speed=step*.05*25,throttle=gas/4,boost_time=flags%2,grounded=flags<2}
-                run(s,kart,600)
-                max_pitch=math.max(max_pitch,s.pitch,s.pitch*.96);min_pitch=math.min(min_pitch,s.pitch)
-                max_gain=math.max(max_gain,s.low,s.high)
+    local profiles=require("game.content.audio.engines")
+    local count=0
+    for name,p in pairs(profiles) do
+        count=count+1
+        local max_pitch,max_gain,min_pitch=0,0,math.huge
+        for step=0,24 do
+            for gas=0,4 do
+                for flags=0,3 do
+                    local s=state();s.profile=p
+                    local kart={speed=step*.05*25,throttle=gas/4,boost_time=flags%2,grounded=flags<2}
+                    run(s,kart,600)
+                    max_pitch=math.max(max_pitch,s.pitch,s.pitch*.96);min_pitch=math.min(min_pitch,s.pitch)
+                    max_gain=math.max(max_gain,s.low,s.high)
+                end
             end
         end
+        check(min_pitch>=p.base_pitch-1e-9 and max_pitch<=1.9,string.format("%s: the pitch stays between %.2f and %.2f (the playback speed the sound system accepts is 0.5 to 2.5)",name,min_pitch,max_pitch))
+        check(max_gain<=1,string.format("%s: no layer gain exceeds 1.0 (largest %.3f): the two layers keep their clipping headroom",name,max_gain))
     end
-    check(min_pitch>=profile.base_pitch-1e-9 and max_pitch<=1.82,string.format("the pitch stays between %.2f and %.2f (the playback speed the sound system accepts is 0.5 to 2.5)",min_pitch,max_pitch))
-    check(max_gain<=1,string.format("no layer gain exceeds 1.0 (largest %.3f): the two layers keep their clipping headroom",max_gain))
+    check(count>=3,"standard, light and heavy exist ("..count.." profiles)")
 end
 
 -- 5. speed noise around the thresholds does not become level flutter ---------------------------------------------------------------------------------------------------------

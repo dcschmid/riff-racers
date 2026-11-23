@@ -189,11 +189,11 @@ if session then
     -- the intro rev: released softly, equal to the old override while it lasts ----------------------------------------------------------------------------------------------------
     audio.attach("race","main:/main#")
     local intro_session=session
-    local pe=engine.new(intro_session,1)
+    local pe=engine.new(intro_session,1)       -- the player's own profile (since S4-12 the kart names standard, light or heavy)
     intro_session.intro={rev=1,finished=false}
     k.speed,k.throttle,k.boost_time,k.grounded=0,0,0,true
     for _=1,30 do engine.step(pe,intro_session,DT) end
-    check(near(pe.pitch,profile.base_pitch+.42,1e-9) and near(pe.low,.28+.28,1e-9) and near(pe.high,.25,1e-9),"while the intro revs the values are the old override (pitch "..string.format("%.3f",pe.pitch)..", low "..string.format("%.3f",pe.low)..", high "..string.format("%.3f",pe.high)..")")
+    check(near(pe.pitch,pe.profile.base_pitch+.42,1e-9) and near(pe.low,.28+.28,1e-9) and near(pe.high,.25,1e-9),"while the intro revs the values are the old override (pitch "..string.format("%.3f",pe.pitch)..", low "..string.format("%.3f",pe.low)..", high "..string.format("%.3f",pe.high)..")")
     intro_session.intro={rev=0,finished=true}
     local worst_p,worst_l,worst_h=0,0,0
     local prev={pitch=pe.pitch,low=pe.low,high=pe.high}
@@ -205,7 +205,7 @@ if session then
     end
     check(pe.rev==0 and frames>30 and frames<120,"the rev is fully released after "..frames.." frames (about "..string.format("%.2f",frames/60).." s)")
     check(worst_p<=.04 and worst_l<=.03 and worst_h<=.03,string.format("the release moves pitch by at most %.3f, low by %.3f, high by %.3f per frame (it was one jump of 0.42 / 0.28 / 0.25)",worst_p,worst_l,worst_h))
-    check(near(pe.pitch,profile.base_pitch,1e-9) and near(pe.low,.28,1e-9) and pe.high==0,"and it ends on the idle values")
+    check(near(pe.pitch,pe.profile.base_pitch,1e-9) and near(pe.low,.28,1e-9) and pe.high==0,"and it ends on the idle values")
     intro_session.intro=nil
     audio.detach("race")
 end

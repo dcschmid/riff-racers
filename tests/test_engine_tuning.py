@@ -49,5 +49,42 @@ class EngineTuning(unittest.TestCase):
         self.assertLess(info['layer_correlation_best_lag'], .1, 'the two layers must not be correlated (a correlated pair at a 4 % detune would beat)')
 
 
+class KartTimbre(unittest.TestCase):
+    """S4-12 (owner delegated the decision): three engine profiles, assigned by the kart's rear wheel radius; the same assets, the same mix."""
+
+    def setUp(self):
+        import json
+        self.profiles = json.loads((ROOT / 'game/content/audio/engines.json').read_text())
+        self.karts = json.loads((ROOT / 'game/content/racers.json').read_text())['karts']
+
+    def test_the_profiles_differ_only_in_pitch_and_by_a_small_amount(self):
+        std, light, heavy = (self.profiles[n] for n in ('standard', 'light', 'heavy'))
+        for name, profile in (('light', light), ('heavy', heavy)):
+            for key in std:
+                if key not in ('base_pitch', 'high_speed_pitch'):
+                    self.assertEqual(std[key], profile[key], f'{name}: only the pitch curve may differ ({key})')
+            self.assertAlmostEqual(profile['high_speed_pitch'] / profile['base_pitch'], std['high_speed_pitch'] / std['base_pitch'], delta=.002, msg=f'{name} keeps the pitch span ratio')
+        self.assertGreater(light['base_pitch'], std['base_pitch'])
+        self.assertLess(heavy['base_pitch'], std['base_pitch'])
+        spread = light['base_pitch'] / heavy['base_pitch'] - 1
+        self.assertTrue(.05 <= spread <= .10, f'light vs heavy {spread:.3f}: far enough to tell rivals apart, small enough to stay one engine voice')
+
+    def test_every_kart_follows_the_rule(self):
+        for kid, kart in self.karts.items():
+            radius = kart['wheel_radius']
+            expect = 'light' if radius <= .255 else 'heavy' if radius >= .27 else 'standard'
+            self.assertEqual(expect, kart['audio_profile'], f'{kid} (rear wheel radius {radius})')
+        used = {kart['audio_profile'] for kart in self.karts.values()}
+        self.assertEqual({'light', 'standard', 'heavy'}, used, 'all three profiles are in use')
+
+    def test_the_mix_stays_identical(self):
+        """Same assets, same registry gains: the A-weighted engine level of light and heavy stays within 0.6 dB of the standard profile on a grid of speeds and gas."""
+        speeds, throttles = [0, .6, 1.2], [0.0, 1.0]
+        base = {(r['speed'], r['throttle']): r['level_dba'] for r in engine_tuning.steady(ENGINE, 'standard', speeds, throttles)}
+        for name in ('light', 'heavy'):
+            for r in engine_tuning.steady(ENGINE, name, speeds, throttles):
+                self.assertLessEqual(abs(r['level_dba'] - base[(r['speed'], r['throttle'])]), .6, f'{name} at speed {r["speed"]}, gas {r["throttle"]}')
+
+
 if __name__ == '__main__':
     unittest.main()

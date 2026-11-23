@@ -71,14 +71,14 @@ def write_steady_csv(path, states):
                 t += .05
 
 
-def steady(engine_file):
-    speeds = [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.0, 1.1, 1.2]
-    throttles = [0.0, .5, 1.0]
+def steady(engine_file, profile='standard', speeds=None, throttles=None):
+    speeds = speeds or [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.0, 1.1, 1.2]
+    throttles = throttles or [0.0, .5, 1.0]
     states = [(s, t) for t in throttles for s in speeds]
     with tempfile.TemporaryDirectory() as tmp:
         csv = Path(tmp) / 'steady.csv'
         write_steady_csv(csv, states)
-        curves = ref.control_curves(Path(engine_file), csv, 0)
+        curves = ref.control_curves(Path(engine_file), csv, 0, profile)
     audio = ref.render(curves)
     per = int((SETTLE + WINDOW) * ref.STEP)
     rows = []
@@ -93,8 +93,8 @@ def steady(engine_file):
     return rows
 
 
-def lap(engine_file, csv):
-    curves = ref.control_curves(Path(engine_file), Path(csv), 0)
+def lap(engine_file, csv, profile='standard'):
+    curves = ref.control_curves(Path(engine_file), Path(csv), 0, profile)
     audio = ref.render(curves)
     levels = short_levels(audio, .05)
     steps = np.abs(np.diff(levels))
@@ -133,8 +133,10 @@ def source():
         loops[name] = loop
     low, high = loops['low'], loops['high']
     out['layer_correlation_zero_lag'] = round(float(np.corrcoef(low, high)[0, 1]), 3)
-    best = max(abs(float(np.corrcoef(low, np.roll(high, shift))[0, 1])) for shift in range(0, len(low), 7))
-    out['layer_correlation_best_lag'] = round(best, 3)
+    # circular cross-correlation over every lag at once (the loops are the same length): the strongest the two layers ever line up
+    a, b = low - low.mean(), high - high.mean()
+    cross = np.fft.irfft(np.fft.rfft(a) * np.conj(np.fft.rfft(b)), len(a))
+    out['layer_correlation_best_lag'] = round(float(np.abs(cross).max() / (np.linalg.norm(a) * np.linalg.norm(b))), 3)
     return out
 
 
@@ -142,9 +144,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('what', choices=['steady', 'lap', 'source'])
     parser.add_argument('--engine', default=str(ROOT / 'game/core/audio/engine.lua'))
+    parser.add_argument('--profile', default='standard')
     parser.add_argument('--csv', default=str(ROOT / 'tests/fixtures/audio_drive_state_engine_iron_chorus.csv'))
     args = parser.parse_args(argv)
-    result = steady(args.engine) if args.what == 'steady' else lap(args.engine, args.csv) if args.what == 'lap' else source()
+    result = steady(args.engine, args.profile) if args.what == 'steady' else lap(args.engine, args.csv, args.profile) if args.what == 'lap' else source()
     print(json.dumps(result))
     return result
 
