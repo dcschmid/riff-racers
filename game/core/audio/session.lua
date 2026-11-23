@@ -5,6 +5,7 @@ local ambience=require "game.core.audio.ambience"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
 local drive_state=require "game.core.audio.drive_state"
+local listener=require "game.core.audio.listener"
 local M={bank=nil}
 local boundaries={.1,.25,.5,1,2,5,100}
 -- Dev-only recorder of the player's kart (racing.audio_state=1, never in a release): one AUDIO_STATE line per 50 ms with the raw controller fields, in the column order of
@@ -44,6 +45,9 @@ function M.step(state,session,dt)
         intro.ducked=true;audio.music_hook("duck",{seconds=intro.rev_time+.1})
     end
     local started=socket.gettime()
+    -- the listener of the human kart for every positional sound of this frame: the camera's heading, at the kart (at the camera while the intro presenter owns the picture)
+    local presenter=session.intro        -- the same condition as game/main/cameras.lua uses to let the intro presenter own the picture
+    state.listener_source=listener.sync(listener.main,session.karts[1],presenter~=nil and not presenter.released and session.shell_reveal and true or false)
     local drive1,drive2=state.drive[1],state.drive[2]
     engine.step(state.engine,session,dt,drive1 and drive1.s);feedback.step(state.feedback,session,dt)
     if state.engine2 then engine.step(state.engine2,session,dt,drive2 and drive2.s);feedback.step(state.feedback2,session,dt) end
@@ -65,15 +69,29 @@ function M.step(state,session,dt)
             state.record_clock=state.record_clock-.05
             local k=session.karts[1]
             state.record_time=state.record_time+.05
-            if type(k)=="table" then print(state_line(session,k,state.record_time)) end
+            if type(k)=="table" then
+                print(state_line(session,k,state.record_time))
+                -- S4-13: what the listener model has to work with: the real camera (position and the raw quaternion, read from the game object) and the rivals within earshot
+                local got_position,position=pcall(go.get_world_position,"/camera")
+                local got_rotation,rotation=pcall(go.get_world_rotation,"/camera")
+                if got_position and got_rotation then
+                    print(string.format("AUDIO_LISTENER %.3f,%.4f,%.4f,%.5f,%.4f,%.4f,%.4f,%.6f,%.6f,%.6f,%.6f",state.record_time,k.x or 0,k.z or 0,k.yaw or 0,position.x,position.y,position.z,rotation.x,rotation.y,rotation.z,rotation.w))
+                end
+                for i=2,#session.karts do
+                    local o=session.karts[i]
+                    if type(o)=="table" and o.x and o.z and (o.x-k.x)^2+(o.z-k.z)^2<42*42 then
+                        print(string.format("AUDIO_OPP %.3f,%d,%.4f,%.4f,%.4f,%.4f",state.record_time,i,o.x,o.z,o.vx or 0,o.vz or 0))
+                    end
+                end
+            end
         end
     end
     state.time=state.time+dt
     if state.time>=5 and require("game.core.build_info").dev_config("racing.audio_debug","0")=="1" then
         state.time=0;local d=audio.debug();local a=session.audio_debug
         local engine_voices=0;for _,h in pairs(audio.voices.active) do if h.id:sub(1,7)=="engine_" then engine_voices=engine_voices+1 end end      -- player layers + opponent engines
-        print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d tyre_loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f engine_starts=%d engine_lost=%d engine_failed=%d loop_started=%d loop_ended=%d engine_voices=%d",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,tyre_audio.count(state.tyres),d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95,
-            state.engine.starts+(state.engine2 and state.engine2.starts or 0),state.engine.lost+(state.engine2 and state.engine2.lost or 0),state.engine.failed+(state.engine2 and state.engine2.failed or 0),d.loop_started,d.loop_ended,engine_voices))
+        print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d tyre_loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f engine_starts=%d engine_lost=%d engine_failed=%d loop_started=%d loop_ended=%d engine_voices=%d listener=%s",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,tyre_audio.count(state.tyres),d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95,
+            state.engine.starts+(state.engine2 and state.engine2.starts or 0),state.engine.lost+(state.engine2 and state.engine2.lost or 0),state.engine.failed+(state.engine2 and state.engine2.failed or 0),d.loop_started,d.loop_ended,engine_voices,state.listener_source or "none"))
     end
 end
 function M.stop()

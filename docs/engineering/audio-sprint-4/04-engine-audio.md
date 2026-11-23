@@ -259,3 +259,8 @@ Zwei Läufe: **Lauf A** mit den Kurven (vor den Kart-Profilen), **Lauf B** mit d
 ```
 
 **Rollback:** `git revert` der S4-12-Commits (stellt die drei Profilwerte, die Zeilen in `engine.lua` und `session.lua` und die `audio_profile`-Felder der Karts zurück und löscht Werkzeug, Tests und `engine-tuning-notes.md`). Das Kart-Timbre allein: in `racers.json` alle `audio_profile` auf `standard`, `presentation_assets.build()`. Der Handgriff ohne Revert: in `engines.json` `throttle_release` auf 0,08, `overspeed_pitch` auf 0 und `boost_pitch` auf 1, dann `./tools/audio generate`. Kein Spielstand, keine Asset- und keine Konfigurationsdatei ist berührt.
+
+## 11. S4-13: Gegner-Motoren im Raum
+
+Die Gegner-Motoren (`engine_opponent`) werden seit S4-13 über das Hörer-Modell platziert (`game/core/audio/listener.lua`: Position = Kart, Ausrichtung = echte Kamera): richtige Seite (die alte Formel war gespiegelt), ein kleiner „hinten“-Hinweis (−1,9 dB) und ein begrenzter Doppler-Hauch (±2,5 %); das Pan folgt mit 0,05 s Glättung. Der **Motor des Spielers** ist unverändert nicht positional. Alles Weitere in **`05-spatial-audio.md`**.
+

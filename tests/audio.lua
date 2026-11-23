@@ -64,7 +64,7 @@ assert(p.high>p.low and p.pitch>1.5)
 for i=1,120 do engine.parameters(p,{speed=45,throttle=0,boost_time=0,grounded=true},45,1/60) end
 assert(p.high>.49,'high-speed coasting engine became silent')
 local g,pan=ambience.spatial({x=0,z=0,yaw=0},{x=5,z=0},20)
-assert(g>0 and g<1 and pan>0)
+assert(g>0 and g<1 and pan<0,'a source at +x seen by a kart heading +z is on the screen\'s left')
 assert(ambience.spatial({x=0,z=0,yaw=0},{x=30,z=0},20)==0)
 audio.detach('race');audio.detach('ui');assert(voices.count()==0)
 -- A critical cue displaces an opponent under pressure; the player's engine stays.

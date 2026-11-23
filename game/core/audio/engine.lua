@@ -1,6 +1,7 @@
 local audio=require "game.core.audio.service"
 local profiles=require "game.content.audio.engines"
 local definitions=require "game.core.racers.definitions"
+local listener=require "game.core.audio.listener"
 local M={}
 local function nearer(a,b) return a.d<b.d end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
@@ -16,12 +17,14 @@ M.LAYERS={
     {id="high",sound="engine_high",handle="high_handle",pitch=.96},
 }
 M.HEADROOM=1.2            -- the speed (as a multiple of the kart's top speed) the engine follows; the adapter's own limit is 1.25
+M.PAN_SMOOTH=.05          -- seconds: how fast a rival's pan follows its direction (a camera cut or a drift must not make it jump across the stereo field)
+M.DOPPLER_SMOOTH=.12
 M.RETRY=.25                -- seconds between attempts to start a loop that could not be started (voice limits); never a start per frame
 
 function M.new(session,id)
     local _,kart=definitions.resolve(session.entries[id or 1])
     return {id=id or 1,profile=assert(profiles[kart.audio_profile]),speed=0,throttle=0,low=0,high=0,pitch=1,opponents={},candidates={},candidate_cache={},selected={},frame=0,
-        starts=0,lost=0,failed=0,wait=0}
+        starts=0,lost=0,failed=0,wait=0,listener=listener.new(),rival_pan={},rival_doppler={}}
 end
 
 -- Inputs come from the driving-state adapter's snapshot (audio/drive_state.lua) when the caller has one: it is clamped and never missing. Without a snapshot (the replay scene, tests) the
@@ -100,12 +103,21 @@ function M.step(state,session,dt,snap)
     end
     if state.id~=1 then return end
     if not (finite(k.x) and finite(k.z) and finite(k.yaw)) then return end              -- no position: no opponents this frame (their loops keep their last values)
+    -- The rivals are placed for the listener (audio/listener.lua): the camera's heading at the kart's position. The audio session keeps the shared listener of the human kart up to date; a
+    -- scene that steps this engine on its own (the Riff Rewind replay) gets one of its own, read from the camera object in the same way.
+    local l=listener.main
+    if not (l.valid and l.kart==k) then
+        state.listener=state.listener or listener.new()
+        l=state.listener
+        if not listener.sync(l,k,false) then return end
+    end
+    state.rival_pan,state.rival_doppler=state.rival_pan or {},state.rival_doppler or {}
     local candidates=state.candidates
     for i=#candidates,1,-1 do candidates[i]=nil end
     for i=(session.mode=="coop" and 3 or 2),#session.karts do
         local other=session.karts[i]
         if type(other)=="table" and finite(other.x) and finite(other.z) then
-            local d=math.sqrt((other.x-k.x)^2+(other.z-k.z)^2)
+            local d=listener.locate(l,other.x,other.z)
             if session.mode=="coop" then
                 local p=session.karts[2]
                 if type(p)=="table" and finite(p.x) and finite(p.z) then d=math.min(d,math.sqrt((other.x-p.x)^2+(other.z-p.z)^2)) end
@@ -120,12 +132,20 @@ function M.step(state,session,dt,snap)
     for n=1,math.min(4,#candidates) do
         local c=candidates[n];local other=session.karts[c.id];selected[c.id]=state.frame
         local h=state.opponents[c.id]
-        if not h or audio.voices.active[h.serial]~=h then h=audio.start_loop("engine_opponent",c.id);state.opponents[c.id]=h end
+        local fresh=false
+        if not h or audio.voices.active[h.serial]~=h then h=audio.start_loop("engine_opponent",c.id);state.opponents[c.id]=h;fresh=true end
         local _,kart=definitions.resolve(session.entries[c.id]);local p=profiles[kart.audio_profile]
-        local dx,dz=other.x-k.x,other.z-k.z
-        audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2)
-        audio.set_loop_pitch(h,p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(c.id%4)))
-        audio.set_loop_pan(h,(dx*math.cos(k.yaw)-dz*math.sin(k.yaw))/math.max(8,c.d))
+        local _,lateral=listener.locate(l,other.x,other.z)
+        local pan=math.max(-1,math.min(1,lateral/math.max(listener.PAN_RADIUS,c.d)))
+        local doppler=listener.doppler(l,other.x,other.z,other.vx,other.vz)
+        -- a new voice starts where it belongs; a running one follows with a short smoothing (a camera cut or a drift must not make the rival jump across the stereo field)
+        local rival_pan,rival_doppler=state.rival_pan[c.id],state.rival_doppler[c.id]
+        if fresh or rival_pan==nil then rival_pan,rival_doppler=pan,doppler
+        else rival_pan,rival_doppler=smooth(rival_pan,pan,step,M.PAN_SMOOTH),smooth(rival_doppler,doppler,step,M.DOPPLER_SMOOTH) end
+        state.rival_pan[c.id],state.rival_doppler[c.id]=rival_pan,rival_doppler
+        audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2*listener.behind_factor(l,other.x,other.z,listener.BEHIND))
+        audio.set_loop_pitch(h,(p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(c.id%4)))*rival_doppler)
+        audio.set_loop_pan(h,rival_pan)
     end
     for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end
 end

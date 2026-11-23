@@ -5,16 +5,13 @@
 -- Presentation only: it reads the weather and the karts and changes nothing in the simulation.
 local audio=require "game.core.audio.service"
 local events=require "game.core.audio.events"
+local listener=require "game.core.audio.listener"
 local M={}
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
 local function step(x,low,high) local t=clamp((x-low)/(high-low),0,1) return t*t*(3-2*t) end
 -- Distance gain and pan of a sound at `position` for a listener (the same law as the ambience mixer's; not required from there, the mixer requires this module).
-function M.spatial(player,position,radius)
-    local dx,dz=position.x-player.x,position.z-player.z
-    local d=math.sqrt(dx*dx+dz*dz)
-    return (1-math.min(1,d/radius))^2,(dx*math.cos(player.yaw)-dz*math.sin(player.yaw))/math.max(8,d)
-end
+function M.spatial(player,position,radius) return listener.ambient(player,position,radius) end
 local LOOPS={"rain_light","rain_heavy","tire","snow"}
 local SOUND={rain_light="wx_rain_light",rain_heavy="wx_rain_heavy",tire="wx_tire_wet",snow="wx_snow_swish"}
 local FADE={rain_light=1.6,rain_heavy=1.6,tire=.5,snow=.5}

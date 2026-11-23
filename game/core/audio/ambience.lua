@@ -1,13 +1,10 @@
 local audio=require "game.core.audio.service"
 local gimmicks=require "game.core.track.gimmicks"
+local listener=require "game.core.audio.listener"
 local M={}
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
-function M.spatial(player,position,radius)
-    local dx,dz=position.x-player.x,position.z-player.z
-    local d=math.sqrt(dx*dx+dz*dz)
-    local gain=(1-math.min(1,d/radius))^2
-    return gain,(dx*math.cos(player.yaw)-dz*math.sin(player.yaw))/math.max(8,d)
-end
+-- Gain (from the distance to the kart) and pan (from the camera's heading) of a world sound; see audio/listener.lua. Until S4-13 the pan used the kart's local +x axis, which is the screen's LEFT.
+function M.spatial(player,position,radius) return listener.ambient(player,position,radius) end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
 -- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
 local HAZARD_RANGE=120

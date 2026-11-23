@@ -5,7 +5,10 @@
 -- Every loop fades in and out (a smoothed gain) and stops when it is silent, so nothing switches on or off with a click.
 local audio=require "game.core.audio.service"
 local tyres=require "game.core.racers.tyres"
+local listener_model=require "game.core.audio.listener"
 local M={}
+-- Pan of a kart at (x, z) for the human kart `listener`: the camera's heading (audio/listener.lua); until S4-13 the kart's local +x axis, which is the screen's left.
+local function pan_of(listener,k) local l=listener_model.of(listener);return l and listener_model.pan(l,k.x,k.z) or 0 end
 M.RANGE=34                         -- metres: the field's tyres are heard within this distance of the first human kart
 M.OPPONENTS=2                      -- at most this many opponents squeal at a time (the allocator has four skid voices)
 M.SQUEAL_GAIN,M.SIZZLE_GAIN,M.CHIRP_GAIN=1,.9,.8
@@ -77,7 +80,7 @@ function M.step(state,session,dt)
             end
             local gain=(1-math.min(1,d/M.RANGE))^2
             if t.hard and not s.was_hard and k.speed>7 and gain>.03 then
-                audio.play_world("tyre_lockup",{owner=i,gain=clamp(.45+k.speed/40,0,1)*M.CHIRP_GAIN*gain*.8,pan=(dx*math.cos(listener.yaw)-dz*math.sin(listener.yaw))/math.max(8,d)})
+                audio.play_world("tyre_lockup",{owner=i,gain=clamp(.45+k.speed/40,0,1)*M.CHIRP_GAIN*gain*.8,pan=pan_of(listener,k)})
             end
             s.was_hard=t.hard
         else
@@ -97,7 +100,7 @@ function M.step(state,session,dt)
                 local dx,dz=k.x-listener.x,k.z-listener.z
                 local d=nearest[i]
                 local gain=(1-math.min(1,d/M.RANGE))^2
-                loop(s,"skid","handle","tyre_skid",i,M.squeal(t)*M.SQUEAL_GAIN*gain*.8,dt,.82+.4*clamp(k.speed/28,0,1),(dx*math.cos(listener.yaw)-dz*math.sin(listener.yaw))/math.max(8,d),1)
+                loop(s,"skid","handle","tyre_skid",i,M.squeal(t)*M.SQUEAL_GAIN*gain*.8,dt,.82+.4*clamp(k.speed/28,0,1),pan_of(listener,k),1)
             elseif s.handle then loop(s,"skid","handle","tyre_skid",i,0,dt,nil,nil,1) end
         end
     end
