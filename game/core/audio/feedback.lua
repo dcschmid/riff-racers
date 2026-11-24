@@ -2,13 +2,16 @@ local audio=require "game.core.audio.service"
 local events=require "game.core.audio.events"
 local contact=require "game.core.audio.contact"
 local surfaces=require "game.content.audio.surfaces"
+local ground=require "game.core.audio.ground"
+local track_material=require "game.core.track.material"
 local profile=require "game.core.progression.profile"
 local M={}
 local participants=require "game.core.race.participants"
 function M.bind(session,id,shared)
     id=id or 1;shared=shared or {discovered={},remix={},routes={}}
     local mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1
-    local state={id=id,mix=mix,shared=shared,contacts=contact.new(id,mix),loops={},drifting=false,boosting=false,phase="ready",laps=0,groove=0,discovered={}}
+    local state={id=id,mix=mix,shared=shared,contacts=contact.new(id,mix),loops={},drifting=false,boosting=false,phase="ready",laps=0,groove=0,discovered={},
+        ground=ground.new(),metal=track_material.metal_set(session.world),rolling={},starts={},changes=0,raw=0}
     local function on(event,callback)
         events.on(session.bus,event,function(data) if data.driver_id==id then callback(data) end end)
     end
@@ -65,18 +68,24 @@ function M.step(state,session,dt)
     state.drifting=k.drifting
     local boosting=driving and k.boost_time>0
     if boosting~=state.boosting then state.play(boosting and "boost_start" or "boost_end");state.boosting=boosting end
-    state.surface=k.surface
-    for _,route in ipairs(session.track.shortcuts or {}) do
-        if (session.routes[state.id].active or {}).id==route.id then
-            for _,id in ipairs((session.world.audio or {}).metal_routes or {}) do if id==route.id then state.surface="metal" end end
-        end
-    end
-    state.rolling=state.rolling or {}
+    -- What the kart drives on is Sprint 3's own classification (track/material.lua: asphalt, pit, route, metal, kerb, deck, ground); ground.lua maps it onto the three rolling sounds and keeps the
+    -- sound steady at the borders (a graze of the kerb is not a change of ground, a weave over an edge does not restart a voice). One emitter: the weather's wet and snow layers (weather.lua)
+    -- only ask which ground this is. A session without a track or a material falls back to the handling's own word (ground.class_of).
+    local routes=session.routes and session.routes[state.id]
+    local track=session.track
+    state.material=track and track.points and track_material.of(track,k,routes and routes.active and routes.active.id,state.metal) or nil
+    local step=dt or 1/60
+    local before,raw_before=state.surface,state.last_material
+    state.last_material=state.material
+    if raw_before~=nil and raw_before~=state.material then state.raw=state.raw+1 end             -- every change of material the kart goes through, whether the sound follows or not
+    state.surface=ground.commit(state.ground,ground.class_of(state.material,k.surface),step)
+    if before and before~=state.surface then state.changes=state.changes+1 end      -- counters for the debug line only (AUDIO_GROUND)
     for id,config in pairs(surfaces) do
-        local old=state.rolling[id] or 0
         local target=driving and k.grounded and state.surface==id and math.min(1,k.speed/35)*config.gain or 0
-        local gain=old+(target-old)*(1-math.exp(-(dt or 1/60)/.15));state.rolling[id]=gain
-        loop(state,config.sound,gain>.01,gain,config.pitch+math.min(.25,k.speed/160))
+        local gain=ground.follow(state.ground,id,target,step);state.rolling[id]=gain
+        local running=state.loops[config.sound]~=nil
+        loop(state,config.sound,ground.keep(state.ground,id,running),gain,config.pitch+math.min(.25,k.speed/160))
+        if not running and state.loops[config.sound] then state.starts[id]=(state.starts[id] or 0)+1 end
     end
     local surface_gain=state.surface=="offroad" and .25 or state.surface=="metal" and .65 or .4
     loop(state,"drift_loop",driving and k.drifting,surface_gain+.1*k.drift_tier,1+.06*k.drift_tier)

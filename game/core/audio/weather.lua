@@ -6,6 +6,7 @@
 local audio=require "game.core.audio.service"
 local events=require "game.core.audio.events"
 local listener=require "game.core.audio.listener"
+local lines=require "game.core.weather.lines"
 local M={}
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
@@ -16,7 +17,7 @@ local LOOPS={"rain_light","rain_heavy","tire","snow"}
 local SOUND={rain_light="wx_rain_light",rain_heavy="wx_rain_heavy",tire="wx_tire_wet",snow="wx_snow_swish"}
 local FADE={rain_light=1.6,rain_heavy=1.6,tire=.5,snow=.5}
 function M.new(session)
-    local state={loops={},splash_gain=.9}
+    local state={loops={},splash_gain=.9,local_road={}}
     for _,id in ipairs(LOOPS) do state.loops[id]={gain=0,pitch=1} end
     state.bound=function(data)
         local w=session.weather
@@ -34,7 +35,21 @@ function M.new(session)
     events.on(session.bus,"hydroplane",function(data) state.bound({driver_id=data.driver_id,x=data.x,y=data.y,z=data.z,speed=30,depth=1}) end)      -- aquaplaning is a full-strength splash
     return state
 end
-local function target_of(session)
+-- How wet and how snowy the road is under the player's kart. The local numbers of its section and band (weather/lines.lua: the very numbers the grip, the puddles and the HUD words DRY/DAMP/WET/SNOW/PACKED/ICE
+-- are computed from: a roofed section stays drier, the racing line dries before its side, a spot of ice counts as snow like it does for the grip); the global weather when there is no local surface
+-- (switched off, a locked developer weather, a kart that is not on the track data yet).
+local function road_under(session,w,k,scratch)
+    local z=session.surface
+    scratch.used=false
+    if z and not w.lock and k.track_node then
+        scratch.used=true
+        local s=lines.state(z,session.track,k.track_node,k.track_distance or 0,k.track_lateral or 0,scratch)
+        return s.wet,math.min(1,s.snow+s.ice*.9)
+    end
+    return w.road_wetness or 0,w.snow_amount or 0
+end
+-- `ground` is the class the one ground emitter has committed for the kart (feedback.lua: road, metal or offroad); the wet and snow layers play on a road, never beside it.
+local function target_of(session,state,ground)
     local w=session.weather
     local out={rain_light=0,rain_heavy=0,tire=0,snow=0,tire_pitch=1}
     if not (w and w.enabled) then return out end
@@ -44,15 +59,17 @@ local function target_of(session)
     out.rain_light=step(rain,.02,.30)*(1-step(rain,.45,.85))*.9*roof
     out.rain_heavy=step(rain,.30,.85)*roof
     local speed=clamp((k.speed-3)/24,0,1)
-    local on_road=(k.grounded and k.surface~="offroad") and 1 or 0
-    local snowy=w.snow_amount>.1
-    out.tire=snowy and 0 or step(w.road_wetness,.12,.7)*speed*on_road*(1+.35*(k.drifting and 1 or 0))
+    local on_road=(k.grounded and (ground or k.surface)~="offroad") and 1 or 0
+    local wet,snow=road_under(session,w,k,state.local_road)
+    state.wet,state.snow=wet,snow                                       -- what the layers follow now (the debug line AUDIO_GROUND prints them next to the global weather)
+    local snowy=snow>.1
+    out.tire=snowy and 0 or step(wet,.12,.7)*speed*on_road*(1+.35*(k.drifting and 1 or 0))
     out.tire_pitch=.85+.45*speed
-    out.snow=snowy and step(w.snow_amount,.1,.6)*speed*on_road*(1+.4*(k.drifting and 1 or 0)) or 0
+    out.snow=snowy and step(snow,.1,.6)*speed*on_road*(1+.4*(k.drifting and 1 or 0)) or 0
     return out
 end
-function M.step(state,session,dt)
-    local target=target_of(session)
+function M.step(state,session,dt,ground)
+    local target=target_of(session,state,ground)
     for _,id in ipairs(LOOPS) do
         local loop=state.loops[id]
         loop.gain=smooth(loop.gain,clamp(target[id],0,1.2),dt,FADE[id])
