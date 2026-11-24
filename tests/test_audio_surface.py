@@ -123,8 +123,8 @@ class Matrix(unittest.TestCase):
         weather = (ROOT / 'game/core/audio/weather.lua').read_text()
         self.assertIn('step(wet,.12,.7)', weather)
         self.assertIn('step(snow,.1,.6)', weather)
-        self.assertIn('(1+.35*(k.drifting and 1 or 0))', weather)
-        self.assertIn('(1+.4*(k.drifting and 1 or 0))', weather)
+        self.assertIn('(1+.35*drift)', weather)
+        self.assertIn('(1+.4*drift)', weather)
         self.assertIn('.85+.45*speed', weather)
         self.assertIn('1-.65*(w.shelter or 0)', weather)
         rows = table()
@@ -145,7 +145,7 @@ class Matrix(unittest.TestCase):
         # the weather loops: the drift level by ground in feedback.lua is the one the CSV says
         feedback = (ROOT / 'game/core/audio/feedback.lua').read_text()
         self.assertIn('ground.is_offroad(state.surface) and .25 or state.surface=="metal" and .65 or .4', feedback)
-        self.assertIn('0,4 (road), 0,65 (metal), 0,25 (offroad und kerb)', rows['G-10']['level'])
+        self.assertIn('0,4 road, 0,65 metal, 0,25 offroad und kerb', rows['G-10']['level'])
 
     def test_every_sound_type_in_use_has_a_real_state_and_nothing_is_mapped_to_a_state_that_does_not_exist(self):
         rows = table()

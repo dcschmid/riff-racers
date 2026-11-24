@@ -256,7 +256,9 @@ for _,id in ipairs(IDS) do
     end
     local on_kerb,kerb_run=drift_level(edge+.2)
     local on_floor,floor_run=drift_level(kerb_end+1)
-    check(kerb_run.classes.kerb and floor_run.classes.offroad and on_kerb and on_floor and near(on_kerb,.25,1e-9) and near(on_floor,.25,1e-9),id..": the drift loop is as loud on the kerb as on the floor ("..tostring(on_kerb).."/"..tostring(on_floor)..")")
+    -- the drift loop of S4-17: the ground sets how loud a hard slide is (.25 off the road), the slide model (slide.lua) scales it; this kart drifts at tier 0 without any slide: the veil of the floor
+    local veil=.25*require("game.core.audio.slide").intensity(0,0,30)
+    check(kerb_run.classes.kerb and floor_run.classes.offroad and on_kerb and on_floor and near(on_kerb,on_floor,1e-9) and near(on_kerb,veil,.002),id..": the drift loop is as loud on the kerb as on the floor ("..tostring(on_kerb).."/"..tostring(on_floor).." of "..veil..")")
     -- the air: a grounded flicker and a jump of 0.5 s every 3 s start the rolling sound once
     local flicker=play(t,20,function() return 0 end,function(_,k,time) k.grounded=math.sin(TWO_PI*4*time)>0 end,flat)
     check(starts_of(flicker,"road")==1 and flicker.stops==0,id..": a 4 Hz flicker of the ground contact starts one voice")

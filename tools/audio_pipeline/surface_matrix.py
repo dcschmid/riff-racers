@@ -31,7 +31,7 @@ IDS = ['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'fr
 COLUMNS = ['row_id', 'family', 'real_state', 'source', 'tracks', 'sound_ids', 'emitter', 'level', 'transition', 'fallback', 'status', 'owner_pkg', 'evidence']
 STATUS = {'COVERED', 'RESERVED', 'NO_STATE', 'NO_SOUND'}
 OWNERS = {'S4-16', 'S4-17', 'S4-18', 'S4-19', 'S4-26'}
-# the sounds this package is about: the rolling beds, the weather layers on the road, the splash, the rain. `drift_loop` is here only for its level by ground (S4-17 owns the drift itself).
+# the sounds this package is about: the rolling beds, the weather layers on the road, the splash, the rain. `drift_loop` is here for its level by ground and by wet (S4-17 gave it the slide model: slide.lua).
 DOMAIN_SOUNDS = ['surface_road', 'surface_metal', 'surface_kerb', 'surface_offroad', 'wx_tire_wet', 'wx_snow_swish', 'wx_splash', 'wx_rain_light', 'wx_rain_heavy', 'drift_loop']
 # source files whose string literals that are registry ids must all have a row (feedback.lua carries many unrelated cues: it is read only for `drift_loop`)
 SCANNED = ['game/core/audio/weather.lua', 'game/content/audio/surfaces.lua']
@@ -192,9 +192,9 @@ def rows(facts):
         dict(row_id='G-09', family='ground', real_state='Kart nicht am Boden (Sprung, Flug)', source='src:game/core/audio/feedback.lua::k.grounded',
              tracks=where(tracks, lambda t: True), sound_ids='', emitter=emitter, level='Zielpegel 0, die Schleifen blenden mit FADE aus', transition='LINGER hält die Schleife, ein Sprung unter 1,15 s startet keine neue Stimme',
              fallback='-', status='NO_SOUND', owner_pkg='S4-18', evidence='test:tests/audio_surface_matrix.lua::a jump of 0.5 s every 3 s starts one voice'),
-        dict(row_id='G-10', family='ground_modifier', real_state='Driften auf road, metal oder offroad', source='src:game/core/audio/feedback.lua::surface_gain', tracks=where(tracks, lambda t: True),
-             sound_ids='drift_loop', emitter='game/core/audio/feedback.lua::step', level='Pegel 0,4 (road), 0,65 (metal), 0,25 (offroad und kerb) + 0,1 je Drift-Stufe', transition='die Klasse kommt aus ground.lua (mit DWELL)',
-             fallback='road', status='RESERVED', owner_pkg='S4-17', evidence='src:game/core/audio/feedback.lua::drift_loop'),
+        dict(row_id='G-10', family='ground_modifier', real_state='Driften (Handbremse) auf road oder metal; die Fahrphysik driftet nur auf `road`, Kerb und Boden sind off-road', source='src:game/core/audio/feedback.lua::surface_gain', tracks=where(tracks, lambda t: True),
+             sound_ids='drift_loop', emitter='game/core/audio/feedback.lua::step', level='(0,4 road, 0,65 metal, 0,25 offroad und kerb + 0,1 je Drift-Stufe) x Driftstärke aus slide.lua (Schlupf, Stufe, Tempo; 0 geradeaus) x Nässe/Schnee (bis -45 % / -35 %, nie unter 35 %)', transition='die Klasse kommt aus ground.lua (mit DWELL); die Stärke schwillt mit 0,12 s auf und klingt mit 0,16 s ab, eine Lücke unter 0,35 s ist derselbe Drift',
+             fallback='road', status='COVERED', owner_pkg='S4-17', evidence='test:tests/audio_slide.lua::proportional: the harder the slide the louder'),
         dict(row_id='C-01', family='road_coverage', real_state='DRY: trocken (Wörter der HUD-Anzeige, weather/lines.lua)', source='src:game/core/weather/lines.lua::return "DRY"', tracks=where(tracks, lambda t: True),
              sound_ids='', emitter='game/core/audio/weather.lua::target_of', level='keine Wetterschicht, nur das Rollgeräusch der Klasse', transition='-', fallback='-', status='NO_SOUND', owner_pkg='S4-16',
              evidence='test:tests/audio_surface_matrix.lua::the global weather is wet, the road under the kart is dry'),

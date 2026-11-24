@@ -3,6 +3,7 @@ local events=require "game.core.audio.events"
 local contact=require "game.core.audio.contact"
 local surfaces=require "game.content.audio.surfaces"
 local ground=require "game.core.audio.ground"
+local slide=require "game.core.audio.slide"
 local track_material=require "game.core.track.material"
 local profile=require "game.core.progression.profile"
 local M={}
@@ -11,7 +12,7 @@ function M.bind(session,id,shared)
     id=id or 1;shared=shared or {discovered={},remix={},routes={}}
     local mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1
     local state={id=id,mix=mix,shared=shared,contacts=contact.new(id,mix),loops={},drifting=false,boosting=false,phase="ready",laps=0,groove=0,discovered={},
-        ground=ground.new(),metal=track_material.metal_set(session.world),rolling={},starts={},changes=0,raw=0}
+        ground=ground.new(),slide=slide.new(),drift_starts=0,metal=track_material.metal_set(session.world),rolling={},starts={},changes=0,raw=0}
     local function on(event,callback)
         events.on(session.bus,event,function(data) if data.driver_id==id then callback(data) end end)
     end
@@ -21,7 +22,8 @@ function M.bind(session,id,shared)
     end
     state.play=play
     local function cue(event,id) on(event,function() play(id) end) end
-    cue("drift_start","drift_start")
+    -- the accent of a drift that begins; a drift that comes back inside the hold of the slide model (the button flickered) is the same drift: no second accent
+    on("drift_start",function() if not state.slide.active then play("drift_start") end end)
     on("drift_charge",function(d) play("drift_charge_"..d.tier) end)
     cue("drift_boost","drift_boost")
     cue("jump","jump")
@@ -43,13 +45,14 @@ function M.bind(session,id,shared)
     end)
     return state
 end
+local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function loop(state,id,enabled,gain,pitch)
     if enabled then
         local h=audio.start_loop(id,state) or state.loops[id];state.loops[id]=h
         audio.set_loop_gain(h,(gain or 1)*state.mix);if pitch then audio.set_loop_pitch(h,pitch) end
     else audio.stop_loop(state.loops[id]);state.loops[id]=nil end
 end
-function M.step(state,session,dt)
+function M.step(state,session,dt,wx)
     local race,k= session.race,session.karts[state.id];local d=race.drivers[state.id]
     local count=race.phase=="countdown" and math.ceil(race.countdown) or nil
     if state.id==1 and count and count~=state.countdown then audio.play_sfx("countdown");audio.music_hook("duck",{seconds=.3});state.countdown=count end
@@ -87,8 +90,15 @@ function M.step(state,session,dt)
         loop(state,config.sound,ground.keep(state.ground,id,running),gain,config.pitch+math.min(.25,k.speed/160))
         if not running and state.loops[config.sound] then state.starts[id]=(state.starts[id] or 0)+1 end
     end
+    -- The drift loop follows the slide (slide.lua): one continuous level from the slide, the boost tier and the speed, a memory for a flickering button, a swell in and a decay out, never a switch.
+    -- The ground sets how loud a hard slide is (the S4-16 class), a wet or snowy road under the kart takes the scrub out of it (the wet hiss and the snow swish of weather.lua take over).
     local surface_gain=ground.is_offroad(state.surface) and .25 or state.surface=="metal" and .65 or .4
-    loop(state,"drift_loop",driving and k.drifting,surface_gain+.1*k.drift_tier,1+.06*k.drift_tier)
+    local level=slide.step(state.slide,step,k,driving)
+    local wet=wx and clamp(1-.45*(wx.wet or 0)-.35*(wx.snow or 0),.35,1) or 1
+    state.drift_wet=wet
+    local running=state.loops.drift_loop~=nil
+    loop(state,"drift_loop",slide.keep(state.slide,running),(surface_gain+.1*state.slide.tier_level)*level*wet,.98+.2*level)
+    if not running and state.loops.drift_loop then state.drift_starts=state.drift_starts+1 end
     loop(state,"boost_loop",boosting,.8)
     loop(state,"airtime",driving and not k.grounded and k.airtime>.4,math.min(.7,k.airtime*.3))
     local ready=session.world.remix.cost;local full=session.world.groove.maximum

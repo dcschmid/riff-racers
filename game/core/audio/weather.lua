@@ -50,7 +50,7 @@ local function road_under(session,w,k,scratch)
     return w.road_wetness or 0,w.snow_amount or 0
 end
 -- `ground` is the class the one ground emitter has committed for the kart (feedback.lua: road, metal or offroad); the wet and snow layers play on a road, never beside it.
-local function target_of(session,state,ground)
+local function target_of(session,state,ground,slide)
     local w=session.weather
     local out={rain_light=0,rain_heavy=0,tire=0,snow=0,tire_pitch=1}
     if not (w and w.enabled) then return out end
@@ -63,14 +63,16 @@ local function target_of(session,state,ground)
     local on_road=(k.grounded and not classes.is_offroad(ground or k.surface)) and 1 or 0     -- the kerb is off the road like the floor: it has its own rolling sound, not its own weather
     local wet,snow=road_under(session,w,k,state.local_road)
     state.wet,state.snow=wet,snow                                       -- what the layers follow now (the debug line AUDIO_GROUND prints them next to the global weather)
+    -- a drift adds to the hiss and the swish by how hard the tyres slide (the level of slide.lua), not by the button; without the model (an old call, a probe) the button decides
+    local drift=slide and slide.level or (k.drifting and 1 or 0)
     local snowy=snow>.1
-    out.tire=snowy and 0 or step(wet,.12,.7)*speed*on_road*(1+.35*(k.drifting and 1 or 0))
+    out.tire=snowy and 0 or step(wet,.12,.7)*speed*on_road*(1+.35*drift)
     out.tire_pitch=.85+.45*speed
-    out.snow=snowy and step(snow,.1,.6)*speed*on_road*(1+.4*(k.drifting and 1 or 0)) or 0
+    out.snow=snowy and step(snow,.1,.6)*speed*on_road*(1+.4*drift) or 0
     return out
 end
-function M.step(state,session,dt,ground)
-    local target=target_of(session,state,ground)
+function M.step(state,session,dt,ground,slide)
+    local target=target_of(session,state,ground,slide)
     for _,id in ipairs(LOOPS) do
         local loop=state.loops[id]
         loop.gain=smooth(loop.gain,clamp(target[id],0,1.2),dt,FADE[id])

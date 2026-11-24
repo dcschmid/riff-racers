@@ -49,10 +49,10 @@ function M.step(state,session,dt)
     local presenter=session.intro        -- the same condition as game/main/cameras.lua uses to let the intro presenter own the picture
     state.listener_source=listener.sync(listener.main,session.karts[1],presenter~=nil and not presenter.released and session.shell_reveal and true or false)
     local drive1,drive2=state.drive[1],state.drive[2]
-    engine.step(state.engine,session,dt,drive1 and drive1.s);feedback.step(state.feedback,session,dt)
-    if state.engine2 then engine.step(state.engine2,session,dt,drive2 and drive2.s);feedback.step(state.feedback2,session,dt) end
+    engine.step(state.engine,session,dt,drive1 and drive1.s);feedback.step(state.feedback,session,dt,state.weather)
+    if state.engine2 then engine.step(state.engine2,session,dt,drive2 and drive2.s);feedback.step(state.feedback2,session,dt,state.weather) end
     ambience.step(state.ambience,session,dt)
-    weather_audio.step(state.weather,session,dt,state.feedback.surface)
+    weather_audio.step(state.weather,session,dt,state.feedback.surface,state.feedback.slide)
     tyre_audio.step(state.tyres,session,dt)
     require("game.core.audio.pit").step(state,session)
     local elapsed=(socket.gettime()-started)*1000
@@ -107,6 +107,9 @@ function M.step(state,session,dt)
         print(string.format("AUDIO_GROUND class=%s material=%s raw=%d absorbed=%d changes=%d starts=%d/%d/%d/%d wet=%.2f/%.2f snow=%.2f/%.2f local_road=%s hiss=%.2f swish=%.2f",
             tostring(fb.surface),tostring(fb.material),fb.raw,fb.ground.absorbed,fb.changes,fb.starts.road or 0,fb.starts.metal or 0,fb.starts.offroad or 0,fb.starts.kerb or 0,
             wx.wet or 0,w and w.road_wetness or 0,wx.snow or 0,w and w.snow_amount or 0,tostring(wx.local_road.used==true),wx.loops.tire.gain,wx.loops.snow.gain))
+        -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
+        local sd=fb.slide
+        print(string.format("AUDIO_DRIFT drifts=%d resumes=%d starts=%d level=%.2f tier=%.2f wet=%.2f active=%s loop=%s",sd.drifts,sd.resumes,fb.drift_starts,sd.level,sd.tier_level,fb.drift_wet or 1,tostring(sd.active),tostring(fb.loops.drift_loop~=nil)))
     end
 end
 function M.stop()

@@ -64,7 +64,7 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 | G-07 | ground (Arenaboden) | `surface_offroad` | alle fünf | COVERED |
 | G-08 | Schotter, Sand, Gras | — | **keine** | NO_STATE |
 | G-09 | Kart in der Luft | — (blendet aus) | alle fünf | NO_SOUND (S4-18) |
-| G-10 | Driften auf road/metal/offroad/kerb | `drift_loop` (Pegel je Boden) | alle fünf | RESERVED (S4-17) |
+| G-10 | Driften auf road/metal | `drift_loop` (Pegel je Boden, seit S4-17 nach Rutschstärke) | alle fünf | COVERED (S4-17) |
 | C-01 | DRY | — | alle fünf | NO_SOUND |
 | C-02 | DAMP/WET | `wx_tire_wet` | die vier Regenstrecken; frostfire_run nur Tauwasser | COVERED |
 | C-03 | SNOW/PACKED | `wx_snow_swish` | **nur** frostfire_run | COVERED |
@@ -297,3 +297,98 @@ RIFF_AUDIO_EVIDENCE=build/audio-evidence-s416-race ./tools/defold audio-smoke   
 ```
 
 **Rollback:** `git revert` der S4-16-Commits stellt den alten Emitter (jede Grenze sofort, Wetter aus dem globalen Zustand) her; Spielstände, Assets und Konfiguration sind nicht betroffen.
+
+
+---
+
+## S4-17 — Reifenrollen, Drift & Bremsen
+
+Stand: 2026-11-24, Basis `509d288`. Lieferung: `game/core/audio/slide.lua` (neu), Änderungen in `feedback.lua`, `weather.lua` (Audio), `session.lua` (nur die Debug-Zeile und die Weitergabe), Tests `tests/audio_slide.lua` und `tests/test_audio_slide.py`, Werkzeuge `tools/audio_pipeline/slide_race.py` und `drift_reference.py`. **Kein neues Asset, keine Änderung an `game.project`, an der Fahrphysik, am Grip, an den Reifen oder am Wetter.**
+
+### 11. Kurzfassung
+
+1. **Befund (an echten KI-Runden gemessen, §12):** Der Drift-Klang war ein **Schalter auf dem Knopf** (`k.drifting`): er startete in einem Bild bei Pegel 0,40, stand je Boost-Stufe auf einem festen Pegel (0,4 + 0,1 je Stufe) **unabhängig davon, ob das Kart überhaupt rutscht**, und wurde beim Loslassen von 0,5 bis 0,7 auf null **abgeschnitten**. Ein flackernder Knopf (Lücken unter 0,35 s: 1 bis 2 je Runde) stoppte und startete die Stimme neu und löste den Startklang ein zweites Mal aus; ein Stufenwechsel sprang um 0,1 in einem Bild; Nässe und Schnee kannte er nicht. Der Pegel hing mit der echten Rutschstärke kaum zusammen (Korrelation mit der Stärke des Rutschens 0,67 / 0,07 / 0,52 auf drei Strecken).
+2. **Gemessen und in Ordnung (nicht geändert):** Geradeausfahrt ist still; das Rutschen ohne Drift ist winzig (Mittel 0,005 bis 0,015, Höchstwert 0,072: ein eigener „Scrub“-Klang außerhalb des Drifts hätte nichts zu tun); das Quietschen der Reifen (`tyres.lua`, Sprint-3-Reifenzustand) folgt dem Rauch, also der Rutschstärke, und startet auch bei Bremspulsen nicht doppelt; Kollisionen und Rollklänge sind S4-16/S4-19.
+3. **Änderung:** ein reines Modell `slide.lua` macht aus Rutschstärke (dieselbe Zahl und dieselben Schwellen wie der Reifenrauch), Boost-Stufe und Tempo **einen stetigen Pegel 0 bis 1 mit Gedächtnis**: er schwillt in 0,12 s auf, klingt in 0,16 s ab, überbrückt eine Lücke bis 0,35 s und hält die Stimme danach noch 0,4 s still am Laufen. `feedback.lua` setzt Pegel und Tonhöhe daraus, die Wetterschichten (`weather.lua`) wachsen mit demselben Pegel statt mit dem Knopf, eine nasse oder verschneite Fahrbahn nimmt dem Drift das Rubbeln.
+4. **Gemessen:** 712 Prüfungen (beide Lua-Spuren), **13 von 13 Gegenproben fallen**, echte Runden auf allen fünf Strecken, Isolation der Simulation; in der echten Engine ein volles Rennen (29 Drifts, 22 Stimmen, 0 Fehler) und Fahrten bei Regen, Klar und Schnee (§13).
+5. **Offen / nicht belegt:** **nicht gehört** (die Hörproben §14 liegen bereit); die Werte (Aufschwellzeit, Halte-Zeit, Nässeanteile) sind gewählt, nicht an Menschen gemessen; die KI driftet auf Machine Reign und Frostfire Run in der Messrunde gar nicht, Drifts dort sind in Szenarien, nicht in einer echten Runde belegt; Rewind-Wiedergabe nicht in der Engine geprüft.
+6. **Freigaben:** keine nötig.
+7. **Rollback:** §16.
+
+### 12. Ausgangslage und Vorher/Nachher (echte KI-Runden, Lua-Physik, je eine Runde, echter Emitter auf dem echten Stimmendienst)
+
+Der alte Emitter ist in `tests/audio_slide.lua` mit seiner eigenen Formel nachgebildet (`Pegel = Boden + 0,1 × Stufe, solange der Knopf unten ist`), dieselbe Runde, dieselben Bilder:
+
+| Strecke | Drifts (Knopf gedrückt; in Klammern: davon dieselbe Drift, die innerhalb 0,35 s zurückkehrt) | Stimmen alt → neu | Pegel gegen die Stärke des echten Rutschens (Korrelation) alt → neu | größter Schritt des Pegels in einem Bild alt → neu | Pegel beim Start / beim Stopp |
+|---|---:|---|---|---|---|
+| Iron Chorus | 10 (0) | 10 → **7** | 0,67 → **0,87** | 0,70 → **0,039** | alt 0,40 / abgeschnitten aus 0,5 bis 0,7; **neu ≤ 0,1 / 0,000** |
+| Razorline Riot | 5 (1) | 5 → **2** | 0,07 → **0,89** | 0,70 → **0,033** | wie oben |
+| Cathedral of Ash | 9 (2) | 9 → **6** | 0,52 → **0,89** | 0,70 → **0,045** | wie oben |
+| Machine Reign, Frostfire Run | 0 | 0 → 0 | – | – | die KI driftet dort in dieser Runde nicht |
+
+Lesart: „Stimmen neu < Drifts“, weil eine Stimme, die noch ausklingt oder still weiterläuft (bis 1,5 s nach dem Ende), für den nächsten Drift benutzt wird (kein Neustart); die Korrelation misst den Pegel gegen **die Stärke, die das Modell für den echten Zustand des Karts verlangt** (Rutschstärke, Stufe, Tempo), der neue Pegel folgt ihr mit seinem Aufschwellen. Von den Drift-Bildern hatten **3 % / 17 % / 8 %** eine Rutschstärke unter 0,03 (das Kart rutscht kaum): der alte Klang stand dort auf vollem Pegel, der neue auf dem Schleier (Boden 0,45 × Stufenfaktor).
+
+### 13. Das Modell (`slide.lua`) und die Verdrahtung
+
+| Größe | Wert | Herkunft |
+|---|---|---|
+| Rutschstärke | `|Quergeschwindigkeit| / Tempo` (0 unter 3,5 m/s) | dieselbe Formel wie `tyres.lua` (Reifenrauch) |
+| ab / voll / Schleier | 0,01 / 0,08 / 0,45 | `tyres.DRIFT_SLIP_FROM/FULL/FLOOR`, **gelesen, nicht kopiert** (ein Test pinnt die Gleichheit) |
+| Stufenfaktor | 0,70 / 0,85 / 1,00 / 1,00 (Stufe 0 bis 3) | `tyres.DRIFT_TIER` |
+| Tempo | nichts unter 3 m/s, voll ab 15 m/s | gewählt (die Rauchrampe 3 bis 15 m/s) |
+| `HOLD` | 0,35 s | gewählt: die Lücken der KI-Runden liegen unter 0,35 s; das Ziel läuft in dieser Zeit linear auf null, kehrt der Drift zurück, ist es **derselbe** Drift |
+| `UP` / `DOWN` | 0,12 s / 0,16 s | gewählt: ein Sprung des Ziels bewegt den Pegel höchstens um 13 % je Bild |
+| Stufenpegel | Zeitkonstante 0,12 s | gewählt (vorher ein Sprung um 0,1 in einem Bild) |
+| `LINGER` | 0,4 s | gewählt (wie bei S4-16): eine stille Schleife läuft so lange weiter, bevor sie gestoppt wird |
+
+* **Pegel der Schleife** = `(Boden 0,4 / Metall 0,65 / Offroad und Kerb 0,25 + 0,1 × geglättete Stufe) × Modellpegel × Nässefaktor`; Tonhöhe `0,98 + 0,2 × Modellpegel` (vorher `1 + 0,06 × Stufe`, also bis 1,18: dieselbe Spitze, aber stetig). **Am oberen Ende ist nichts lauter geworden:** ein harter Drift auf Stufe 3 erreicht weiter 0,7 (Spitze der Drift-Schleife im Mitschnitt-Modell −8,0 dBFS im alten wie im neuen).
+* **Nässefaktor** `1 − 0,45 × Nässe − 0,35 × Schnee`, nie unter 0,35 (die **lokale** Fahrbahn aus S4-16, §4): auf nasser Fahrbahn nimmt der Drift das Rubbeln, das nasse Zischen (`wx_tire_wet`) und das Schneegeräusch übernehmen und wachsen jetzt mit dem Modellpegel (`1 + 0,35 × Pegel` und `1 + 0,40 × Pegel`, vorher 1 oder 0 nach dem Knopf). Das Quietschen (`tyre_skid`) gibt es auf nasser Fahrbahn nicht (der Reifenzustand erzeugt dort keinen Rauch): unverändert.
+* **Der Startklang** (`drift_start`) wird nicht doppelt gespielt, wenn ein Drift innerhalb von `HOLD` zurückkehrt; `drift_release` bleibt beim Loslassen sofort (er fällt mit dem Boost zusammen).
+* **Zähler:** neue Zeile `AUDIO_DRIFT drifts= resumes= starts= level= tier= wet= active= loop=` (nur mit `racing.audio_debug=1`).
+* **Kosten:** `feedback.step` bei einem driftenden Kart (LuaJIT `-joff`, 7 × 200 000 Schritte, abwechselnd alt/neu): **4,24 → 5,00 bis 5,18 µs**, also +0,8 bis 0,9 µs je Physikschritt (0,005 % von 16,67 ms).
+
+### 14. Nachweise
+
+| Nachweis | Ergebnis |
+|---|---|
+| `tests/audio_slide.lua`, beide Spuren (Referenz-Lua mit den echten Runden: **712 Prüfungen**; LuaJIT `-joff` ohne Runden) | **Regeln:** die Zahlen sind die des Rauchs, nichts geradeaus, der Pegel wächst mit Rutschstärke, Stufe und Tempo, nichts unter 3 m/s, ein Flackern ist derselbe Drift, nach der Lücke ein neuer. **Echter Emitter auf dem echten Stimmendienst:** Geradeausfahrt 20 s (keine Stimme); Drift an/aus (eine Stimme, Start bei ≤ 0,12, Stopp erst wenn still, kein Bild über 0,1); **proportional** (Schleier < harter Drift, vier Rutschstärken geordnet); die vier Boost-Stufen geordnet; Drift im Kriechgang leise; ein Drift von 30 s (eine Stimme, Pegel auf ±0,005 stetig, Stufenschritte < 0,05); Lücke 0,1 s (eine Stimme, Einbruch unter 30 %); ein Drift nach 1,15 s benutzt die noch laufende Stimme, nach 1,9 s startet eine neue; der Startklang nicht doppelt; ein Sprung mitten im Drift (kein Schritt über 0,1, Stopp erst wenn still); Nässe 0,9 → ×0,595, Schnee 0,9 → ×0,685; Co-op. **Reifen-Audio:** sechs Bremspulse der KI-Art (höchstens zwei Quietsch-Stimmen, höchstens ein Zirpen je Puls) und ein Handbremsen-Drift von 5 s (eine Stimme). **Wetter:** der Zischpegel wächst mit dem Modellpegel (×1,35 bei vollem), der Knopf allein nichts. **Echte Runden aller fünf Strecken:** höchstens eine Stimme je Drift (Flackern zählt nicht), kein Bild über 0,1, still außerhalb eines Drifts, jeder Stopp einer stillen Schleife, der Pegel folgt der echten Rutschstärke (Korrelation ≥ 0,87), besser als die alte Formel; die Simulation (zwölf Karts, 14 s) ist mit und ohne Audio **identisch** |
+| **13 Gegenproben** (jede fällt, mit der Meldung des Tests) | `HOLD` 0, Schleier 1 (keine Abhängigkeit vom Rutschen), `UP` und `DOWN` sofort, kein Tempo-Anstieg, keine Stufe, Stufenpegel als Sprung, `LINGER` 0, der Emitter wieder als Schalter auf dem Knopf, kein Nässefaktor, Startklang doppelt, Wetter nach dem Knopf, kein Zurückkehren (alle 13 gefangen; zwei Lücken im ersten Anlauf — Stufenpegel und `LINGER` — habe ich mit je einem Szenario geschlossen) |
+| `tests/test_audio_slide.py` | beide Lua-Spuren, die Verdrahtung (Debug-Zeile, Aufrufe), der Hörproben-Renderer, die aufgezeichnete Engine-Fahrt |
+| `./tools/validate --quick` | **grün:** 768 Python-Tests (vorher 762), alle Lua-Module; Freeze-Prüfung: nur die bekannten Ausnahmen, `game.project` nur mit der einen Zeile aus A-13, keine Gameplay-Datei |
+| `tests/audio_surface_matrix.lua` (S4-16), `weather_audio.lua`, `audio.lua`, `audio_tyres.lua` | grün (der Driftpegel auf dem Kerb ist wie auf dem Boden: Schleier des Bodens); S4-16-Zeile G-10: `RESERVED` → `COVERED` |
+
+**Echte Engine (Defold 1.14.1 Debug, Radeon 890M, Wave-Gerät; `racing.autoplay`, KI-Fahrer):**
+
+| Lauf | Drifts | davon Rückkehr | Stimmen der Schleife | kleinster Nässefaktor | Fehlerzeilen | `voice_audit` |
+|---|---:|---:|---:|---:|---:|---|
+| **Volles Rennen** Iron Chorus, klar, 3 Runden, 265 s (`audio-smoke`, Mitschnitt) | **29** | 0 | **22** | 1,00 | **0** | ok |
+| Iron Chorus, `heavy_rain`, 100 s | 4 | 0 | 3 | **0,55** (= 1 − 0,45 × Nässe 1,0) | 0 | ok |
+| Cathedral of Ash, `heavy_rain`, 100 s | 4 | 0 | 4 | 1,00 (die lokale Fahrbahn blieb in den Zeilen trocken, Nässe 0,00) | 0 | ok |
+| Iron Chorus, klar, 100 s | 8 | 0 | 7 | 1,00 | 0 | ok |
+| Frostfire Run, `heavy_snow`, 100 s | 3 | 1 | 1 | **0,65** (= 1 − 0,35 × Schnee 1,0) | 0 | ok |
+
+Das Rennen: `AUDIO PLAYBACK PASS`, 264,5 s, Spitze **−11,7 dBFS**, **0 übersteuerte Samples**, `stale_callbacks=0`, `stop_unconfirmed=0`, `voice_failures=0`, `denied=0/0/141/0/0` (die bekannten gedrosselten `crowd_stage`-Anfragen), Audio-Schritt im Mittel 0,214 ms (p95-Bucket 1,0 ms; frühere Einzelläufe 0,180 bis 0,212 ms und Spitzen −10,9 bis −12,4 dBFS: nicht zu trennen, die Runde der KI schwankt). Aufgezeichnet in `tests/fixtures/slide_engine_1_14_1.json`. Die Fahrten bei Regen und Schnee sind **Zählerstände**: sie zeigen, dass das Modell dort läuft und der Nässefaktor wirkt (0,55 und 0,65 gleich der Rechnung); wie es klingt, zeigen sie nicht. Eine Aufnahme **nur** des Driftklangs gibt es nicht (im Engine-Mix liegt er unter dem Motor, `NOT MEASURED`).
+
+### 15. Hörproben (nicht gehört, ein Modell)
+
+`build/audio-evidence-s417/drift-old.wav` und `drift-new.wav`: 45 s (5 bis 50 s) der echten Iron-Chorus-Runde, 25 s davon im Drift, durch die **echten** Pegel- und Tonhöhen-Reihen beider Emitter gespielt (`drift_loop` und das unveränderte Quietschen `tyre_skid`), beide um **denselben** Betrag über dem Spielpegel (15 dB, die lautere Datei bei −3 dBFS): der Unterschied ist der echte. **Ein Modell, kein Spielmitschnitt**: Defold-Mischer, Motor, andere Klänge und Gruppenpegel fehlen, ein Pegel gilt je Bild mit linearer Rampe dazwischen. Die Reihen stehen in `iron_chorus_lap.csv` (`SLIDE_DUMP=build/audio-evidence-s417/iron_chorus_lap.csv`, `tests/audio_slide.lua`), der Renderer ist `tools/audio_pipeline/drift_reference.py`. Spitzen: alt −3,5 dBFS, neu −3,0 dBFS (gleich skaliert); die Spitze der Drift-Schleife allein −8,0 dBFS in beiden. Größter Schritt des Pegels zwischen zwei Bildern: **0,70 → 0,039**.
+
+### 16. Risiken, offene Punkte, Befehle und Rollback
+
+* **Nicht gehört.** Ob das Aufschwellen (0,12 s), das Ausklingen (0,16 s plus 0,35 s Halten) und der Schleier bei kleinem Rutschen gut klingen, entscheidet nur das Ohr (`NOT TESTED`). Ein Drift ohne Rutschen ist jetzt leiser (Schleier, Stufe 0: 0,32 des alten Pegels).
+* **Gewählt, nicht gemessen:** `HOLD`, `UP`/`DOWN`, `LINGER`, der Tempo-Anstieg und die Nässeanteile; wie Menschen driften (Dauer, Lücken des Knopfs, Rutschstärke), ist `NOT MEASURED` (die Daten sind von der KI; 0 Drifts der KI auf Machine Reign und Frostfire Run).
+* **Der Abklang hängt am Knopf-Ende:** nach dem Loslassen läuft der Klang noch rund 0,5 s aus; der Boost-Klang (`drift_boost`) und das Loslassen (`drift_release`) kommen sofort, das ist so gewollt, aber ungehört.
+* **Das Quietschen** (`tyre_skid`, Sprint-3-Reifenzustand) habe ich nicht verändert: es folgt dem Rauch, ist auf nasser Fahrbahn aus und startet bei Bremspulsen nicht doppelt (neu geprüft). Dass es im Drift fast Vollpegel (0,98 × 0,32) erreicht, ist Sprint-3-Auslegung des Rauchs und nicht Teil dieses Pakets (Pegelabgleich: S4-33).
+* **Bremsen:** außer dem Zirpen beim Blockieren (`tyre_lockup`) und dem Glühen der Scheiben (`disc_sizzle`) gibt es keinen Bremsklang; die KI blockiert in den Messrunden nie (0 Zirpen in fünf Runden), geprüft ist das Zirpen daher mit Bremspulsen im Test, nicht in einer echten Runde.
+* **Rewind-Wiedergabe, Co-op:** Co-op ist im Lua-Test (zwei Modelle), nicht in der Engine geprüft; die Wiedergabe nutzt diese Audio-Sitzung nicht (`NOT TESTED`).
+* **Kerb:** driften geht nur auf `road` (die Fahrphysik); der Kerb hat die Boden-Pegelfamilie, ein Drift dort kommt praktisch nicht vor.
+
+```bash
+.cache/ui-qa/bin/python -m unittest tests.test_audio_slide                       # beide Lua-Spuren, Hörproben-Renderer, Engine-Fahrt
+printf 'SLIDE_TRACE=true\n' > /tmp/t.lua; cat tests/audio_slide.lua >> /tmp/t.lua; .cache/ui-qa/bin/python tools/validation/run_lua.py /tmp/t.lua   # die Tabelle alt/neu je Strecke
+SLIDE_DUMP=... (siehe §15)                                                         # die Reihen für die Hörproben
+RIFF_AUDIO_EVIDENCE=build/audio-evidence-s417-race ./tools/defold audio-smoke      # das volle Rennen mit AUDIO_DRIFT
+.cache/ui-qa/bin/python tools/audio_pipeline/slide_race.py record --log build/audio-evidence-s417-race/race-music0.log --run build/audio-evidence-s417-race/race-music0.json --out tests/fixtures/slide_engine_1_14_1.json
+```
+
+**Rollback:** `git revert` der S4-17-Commits stellt den Schalter auf dem Knopf (Pegel 0,4 + 0,1 je Stufe, Abschneiden beim Loslassen) und die Wetterschichten nach dem Knopf her; Spielstände, Assets und Konfiguration sind nicht betroffen. Nur das Wetter zurück: in `weather.lua` `local drift=slide and slide.level or ...` durch `(k.drifting and 1 or 0)` ersetzen.

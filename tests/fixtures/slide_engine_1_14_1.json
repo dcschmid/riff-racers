@@ -1,0 +1,29 @@
+{
+ "engine": "Defold 1.14.1 debug, Bullet scene, Iron Chorus, 3 laps, AI drivers, wave device (audio-smoke)",
+ "race": {
+  "denied": "0/0/141/0/0",
+  "drifts": 29,
+  "errors": [],
+  "lines": 52,
+  "loud_lines": 26,
+  "playback": {
+   "clipped_samples": 0,
+   "difficulty": "headliner",
+   "laps": 3,
+   "mode": "race",
+   "peak_db": -11.68085842806289,
+   "rms_db": -29.882975224445076,
+   "seconds": 264.5217233560091
+  },
+  "resumes": 0,
+  "stale_callbacks": 0,
+  "starts": 22,
+  "stop_unconfirmed": 0,
+  "update_mean_ms": 0.214,
+  "update_p95_ms": 1.0,
+  "voice_audit": "ok",
+  "voice_failures": 0,
+  "wet_factor_min": 1.0
+ },
+ "tool": "tools/audio_pipeline/slide_race.py record"
+}
