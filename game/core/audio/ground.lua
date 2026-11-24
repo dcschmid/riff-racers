@@ -1,11 +1,14 @@
 -- What lies under a kart, as the SOUND follows it (Sprint 4, S4-16). Pure: no engine call, nothing read back by the simulation.
 --
 -- The classification itself is not new. game/core/track/material.lua (Sprint 3, AP-08) already names what a kart drives on - asphalt, pit, route, metal, kerb, deck, ground - from the
--- track data the game has and says that sounds may ask it. This module only maps those seven words onto the three rolling sounds the registry has and keeps the sound steady at the borders:
+-- track data the game has and says that sounds may ask it. This module only maps those seven words onto the four rolling sounds the registry has and keeps the sound steady at the borders:
 --
 --   asphalt, pit, route   surface_road      the racing road, the pit lane and the apron, a shortcut route that is not metal
 --   metal                 surface_metal     a shortcut route the audio world lists in `metal_routes` (catwalk_cut, furnace_cut, maintenance_cut, hellfire_leap)
---   kerb, deck, ground    surface_offroad   everything the handling itself calls off-road (query.surface): the kerb ribbon, the shoulder deck of an elevated run, the arena floor
+--   kerb                  surface_kerb      the kerb ribbon (a rumble strip's pulse train, since the owner asked for it after S4-16; before that the kerb rolled like the floor)
+--   deck, ground          surface_offroad   the rest of what the handling itself calls off-road (query.surface): the shoulder deck of an elevated run, the arena floor
+--
+-- The kerb is a class of its own for the SOUND only. For everything else that listens (the drift level, the wet and snow layers) it is still off-road: `M.is_offroad`.
 --
 -- Gravel, sand and grass do not exist in these tracks (material.lua says so, the tests pin it): nothing here claims them. An unknown or missing material falls back to the handling's own
 -- word (`surface`: off-road or road), and without that to the road: the sound that is never wrong for a car on a track.
@@ -16,10 +19,13 @@
 --   * LINGER  a loop that has faded out is kept running (at no level) this long before it is stopped, so a kart that weaves over an edge twice a second does not start and stop a voice twice a second.
 --   * FADE    the level follows its target with this time constant (it was 0.15 s before this package, unchanged).
 local M={}
-M.CLASS={asphalt="road",pit="road",route="road",metal="metal",kerb="offroad",deck="offroad",ground="offroad"}
+M.CLASS={asphalt="road",pit="road",route="road",metal="metal",kerb="kerb",deck="offroad",ground="offroad"}
+M.OFFROAD={offroad=true,kerb=true}          -- the classes the handling calls off-road: what is not the road for everything but the rolling sound itself
 M.FALLBACK="road"
 M.DWELL,M.LINGER,M.FADE,M.SILENT=.10,.50,.15,.01
 function M.new() return {class=M.FALLBACK,seen=false,pending=nil,held=0,gain={},idle={},absorbed=0} end
+-- Is this class off the road (the kerb included)? Anything but a known off-road class counts as road, like the fallback does.
+function M.is_offroad(class) return M.OFFROAD[class]==true end
 -- The class a ground stands for: the material's own, else the handling's word, else the road.
 function M.class_of(material,surface)
     local class=material~=nil and M.CLASS[material]

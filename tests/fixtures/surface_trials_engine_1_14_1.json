@@ -1,14 +1,16 @@
 {
  "cross": {
   "cathedral_of_ash": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 12,
+    "changes": 16,
     "class": "road",
     "material": "asphalt",
     "raw": 22,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 4,
      "road": 6
@@ -85,14 +87,16 @@
    }
   },
   "frostfire_run": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 12,
+    "changes": 16,
     "class": "road",
     "material": "asphalt",
     "raw": 22,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 4,
      "road": 6
@@ -169,14 +173,16 @@
    }
   },
   "iron_chorus": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 12,
+    "changes": 16,
     "class": "road",
     "material": "asphalt",
     "raw": 22,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 4,
      "road": 6
@@ -253,14 +259,16 @@
    }
   },
   "machine_reign": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 12,
+    "changes": 16,
     "class": "road",
     "material": "asphalt",
     "raw": 22,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 4,
      "road": 6
@@ -337,14 +345,16 @@
    }
   },
   "razorline_riot": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 12,
+    "changes": 16,
     "class": "road",
     "material": "asphalt",
     "raw": 22,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 4,
      "road": 6
@@ -424,16 +434,18 @@
  "engine": "Defold 1.14.1 debug, Bullet kart on the real track scene (collision probe), Radeon 890M",
  "follow": {
   "iron_chorus": {
+   "done": true,
    "errors": [],
    "ground": {
-    "absorbed": 0,
+    "absorbed": 1,
     "changes": 11,
     "class": "offroad",
     "material": "ground",
     "raw": 14,
     "starts": {
+     "kerb": 5,
      "metal": 0,
-     "offroad": 6,
+     "offroad": 1,
      "road": 6
     }
    },
@@ -505,6 +517,7 @@
    }
   },
   "razorline_riot": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
@@ -513,8 +526,9 @@
     "material": "ground",
     "raw": 12,
     "starts": {
+     "kerb": 4,
      "metal": 0,
-     "offroad": 5,
+     "offroad": 1,
      "road": 6
     }
    },
@@ -588,14 +602,16 @@
  },
  "graze": {
   "iron_chorus": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 12,
+    "changes": 16,
     "class": "road",
     "material": "asphalt",
     "raw": 22,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 4,
      "road": 5
@@ -684,14 +700,16 @@
    }
   },
   "razorline_riot": {
+   "done": true,
    "errors": [],
    "ground": {
     "absorbed": 0,
-    "changes": 8,
+    "changes": 12,
     "class": "road",
     "material": "ground",
     "raw": 16,
     "starts": {
+     "kerb": 4,
      "metal": 0,
      "offroad": 2,
      "road": 5
@@ -774,6 +792,6 @@
    }
   }
  },
- "note": "cross: 6 trials per track over the road edge onto the ground + a flush trial; graze: 8 shallow-angle/counter-steer trials + flush; follow: the game pilot on 6 lanes along the road edge + flush. absorbed = changes the sound did not follow because they were gone before DWELL. trial_offroad_stays_s = how long each stay off the road lasted (8 Hz samples).",
+ "note": "cross: 6 trials per track over the road edge onto the ground + a flush trial; graze: 8 shallow-angle/counter-steer trials + flush; follow: the game pilot on 6 lanes along the road edge + flush. absorbed = changes the sound did not follow because they were gone before DWELL. trial_offroad_stays_s = how long each stay off the road lasted (8 Hz samples). Re-recorded after the kerb became its own sound class (starts also count surface_kerb).",
  "tool": "tools/audio_pipeline/surface_trials.py run --kind cross|graze|follow"
 }

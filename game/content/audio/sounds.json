@@ -1530,5 +1530,20 @@
     "loop": false,
     "priority": 65,
     "positional": true
+  },
+  "surface_kerb": {
+    "asset": "/assets/audio/processed/kart/drift/surface_kerb.wav",
+    "category": "sfx",
+    "bank": "race",
+    "gain": 0.32,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 0.1,
+    "max_voices": 2,
+    "loop": true,
+    "priority": 70,
+    "positional": false
   }
 }

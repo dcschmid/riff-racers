@@ -96,7 +96,7 @@ def parse(log):
             values = dict(PAIR.findall(body))
             starts = [int(x) for x in values['starts'].split('/')]
             ground = {'class': values['class'], 'material': values['material'], 'raw': int(values['raw']), 'absorbed': int(values['absorbed']), 'changes': int(values['changes']),
-                      'starts': dict(zip(('road', 'metal', 'offroad'), starts))}
+                      'starts': dict(zip(('road', 'metal', 'offroad', 'kerb'), starts))}
     surfaces, results = {}, {}
     for line in log.splitlines():
         if 'COLLISION_DEBUG ' in line:
@@ -125,7 +125,7 @@ def parse(log):
             'done': 'COLLISION_PROBE_DONE' in log}
 
 
-def run_track(track_id, out, kind):
+def run_track(track_id, out, kind, wave=False):
     items, where = trials(track_id, kind)
     folder = Path(out) / track_id
     folder.mkdir(parents=True, exist_ok=True)
@@ -134,6 +134,11 @@ def run_track(track_id, out, kind):
     configs = ['racing.boot_mode=race', 'racing.collision_probe=%s' % path, 'physics.max_fixed_timesteps=8', 'engine.max_time_step=0.2', 'racing.audio_debug=1', 'racing.preferences=audio_probe',
                'racing.track=' + track_id, 'racing.race_seed=731', 'racing.difficulty=headliner', 'display.width=640', 'display.height=360', 'engine.run_while_iconified=1', 'profiler.port=0']
     env = {'VK_DRIVER_FILES': RADEON_ICD, 'VK_ICD_FILENAMES': RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2'}
+    if wave:
+        # the mix the engine's own OpenAL Soft produces, written to a WAV file (the kerb loop is decoded and mixed by the real sound thread)
+        conf = folder / 'alsoft.conf'
+        conf.write_text('[general]\ndrivers=wave\n[wave]\nfile=%s\n' % (folder / 'mix.wav'))
+        env.update({'ALSOFT_DRIVERS': 'wave', 'ALSOFT_CONF': str(conf)})
     with Engine(folder, configs=configs, size=(640, 360), env=env, engine_bin=ENGINE_BIN) as engine:
         deadline = time.monotonic() + 240
         while engine.proc.poll() is None and time.monotonic() < deadline:
@@ -197,7 +202,7 @@ def cmd_run(args):
     out.mkdir(parents=True, exist_ok=True)
     document = {'tracks': {}}
     for track_id in args.tracks.split(','):
-        result = run_track(track_id, out, args.kind)
+        result = run_track(track_id, out, args.kind, args.wave)
         document['tracks'][track_id] = result
         g = result['ground'] or {}
         print('%-17s trials %d/%d raw material changes %s, absorbed %s, class changes %s, starts %s, errors %d' % (track_id, result['trials_finished'], len(result['trials']), g.get('raw'),
@@ -218,6 +223,7 @@ def main(argv=None):
     run.add_argument('--out', required=True)
     run.add_argument('--tracks', default=','.join(surface_matrix.IDS))
     run.add_argument('--kind', choices=['cross', 'graze', 'follow'], default='cross', help='cross: over the edge onto the ground; graze: a shallow touch of the kerb with a counter-steer; follow: the game pilot on lanes along the road edge')
+    run.add_argument('--wave', action='store_true', help='also write the mix of the engine\'s own sound thread to <out>/<track>/mix.wav (OpenAL Soft wave driver)')
     weather = sub.add_parser('weather')
     weather.add_argument('--out', required=True)
     weather.add_argument('--track', required=True)

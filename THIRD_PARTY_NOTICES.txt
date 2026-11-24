@@ -67,6 +67,13 @@ Source: https://freesound.org/people/FoolBoyMedia/sounds/397434/
 Source: https://freesound.org/people/fxcv/sounds/645337/
 License file: licenses/audio/CC0-1.0.txt
 
+rumble strip exit 41.wav
+Creator: bsumusictech
+License: CC0-1.0
+Use: Kerb rolling sound
+Source: https://freesound.org/people/bsumusictech/sounds/62652/
+License file: licenses/audio/CC0-1.0.txt
+
 industrial steam pipes hiss hum.flac
 Creator: kyles
 License: CC0-1.0

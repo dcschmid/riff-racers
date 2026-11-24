@@ -1104,6 +1104,34 @@
     "peak_db": -18
   },
   {
+    "output": "assets/audio/processed/kart/drift/surface_kerb.wav",
+    "duration": 1.12,
+    "layers": [
+      {
+        "source": "assets/audio/source/freesound/62652_791247-hq.mp3",
+        "start": 9.0,
+        "duration": 1.68,
+        "pitch": 1.5,
+        "low": 90,
+        "high": 1800,
+        "gain": 1.6
+      },
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactWood_light_000.ogg",
+        "start": 0,
+        "duration": 0.023111,
+        "low": 80,
+        "high": 3000,
+        "gain": 1.0,
+        "repeat": true
+      }
+    ],
+    "loop": true,
+    "crossfade": 0.08,
+    "peak_db": -18
+  },
+  {
     "output": "assets/audio/processed/worlds/metal_world_1/wind_gust.ogg",
     "notes": [],
     "noise": 0.13,

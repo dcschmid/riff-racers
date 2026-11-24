@@ -483,6 +483,17 @@
     "true_peak_db": -15.04936812678185,
     "quality": 6
   },
+  "assets/audio/processed/kart/drift/surface_kerb.wav": {
+    "output": "assets/audio/processed/kart/drift/surface_kerb.ogg",
+    "source_sha256": "4214a00df898dee287cc7ae39545bb8d1fb8e4d099b2371bb8857becd75eb384",
+    "sha256": "c4ca4fa504c613e89055a30f90be85da0cc540248a7b96e1d2e0d99b508bfe73",
+    "duration": 1.04,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 22082,
+    "true_peak_db": -18.00389163021322,
+    "quality": 6
+  },
   "assets/audio/processed/kart/drift/surface_metal.wav": {
     "output": "assets/audio/processed/kart/drift/surface_metal.ogg",
     "source_sha256": "22d1b91ad3ff294acdd35dfe18654b70337a247377f783cadc124cd978bf7d6f",

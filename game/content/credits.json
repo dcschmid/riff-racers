@@ -178,6 +178,15 @@
       ]
     },
     {
+      "id": "kerb",
+      "name": "rumble strip exit 41.wav",
+      "type": "SOUND EFFECTS",
+      "usage": "Kerb rolling sound",
+      "packs": [
+        "audio-kerb-62652"
+      ]
+    },
+    {
       "id": "steam",
       "name": "industrial steam pipes hiss hum.flac",
       "type": "SOUND EFFECTS",

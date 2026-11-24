@@ -87,7 +87,7 @@ function M.step(state,session,dt)
         loop(state,config.sound,ground.keep(state.ground,id,running),gain,config.pitch+math.min(.25,k.speed/160))
         if not running and state.loops[config.sound] then state.starts[id]=(state.starts[id] or 0)+1 end
     end
-    local surface_gain=state.surface=="offroad" and .25 or state.surface=="metal" and .65 or .4
+    local surface_gain=ground.is_offroad(state.surface) and .25 or state.surface=="metal" and .65 or .4
     loop(state,"drift_loop",driving and k.drifting,surface_gain+.1*k.drift_tier,1+.06*k.drift_tier)
     loop(state,"boost_loop",boosting,.8)
     loop(state,"airtime",driving and not k.grounded and k.airtime>.4,math.min(.7,k.airtime*.3))

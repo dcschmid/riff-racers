@@ -16,8 +16,8 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 2. **Änderung:** ein einziger Bodenkontakt-Emitter bleibt (`feedback.lua`), liest jetzt die Sprint-3-Klasse und bekommt **Mindestdauer** (0,10 s), **Nachlauf** (0,5 s) und **Rückfälle** (`ground.lua`); die Wetterschichten (`weather.lua`) lesen die **lokale Fahrbahn** (dieselben Zahlen wie Grip und HUD) und fragen die Klasse des einen Emitters. Kein neuer Klang, kein neuer Emitter, kein Eingriff in Fahrphysik, Wetter oder Rennen.
 3. **Gemessen:** 261 Prüfungen im Referenz-Lua (245 in der LuaJIT-Spur der Engine), darunter alle Grenzszenarien auf der **echten** Geometrie der fünf Strecken, echte Runden auf allen fünf (der Rollpegel ist bitgleich zum alten Verhalten) und die Isolation der Simulation; **15 Gegenproben**, die alle fallen; im alten Emitter dieselben Szenarien: §6.2.
 4. **In der echten Engine:** Grenzversuche mit dem echten Bullet-Kart auf allen fünf Strecken (6 Überfahrten des Fahrbahnrands je Strecke, 12 Klassenwechsel für 12 echte Wechsel, keine zusätzlichen), Wetterfahrten unter Starkregen und Schnee (lokale Fahrbahn gelesen, Rückfall bei gesperrtem Wetter), ein volles Rennen mit Mitschnitt: ohne Engine-Fehler, ohne Stimmen-Leck, §6.4.
-5. **Offen / nicht belegt:** **kein Hörurteil**; Absorption eines Kerb-Streifens ist in der Engine nicht aufgetreten (Szenarien auf der echten Geometrie belegen sie); wie Menschen den Kerb befahren, ist nicht gemessen; kein eigener Eisklang (S4-26); Rewind-Wiedergabe nicht in der Engine geprüft (§8).
-6. **Freigaben:** keine. `game.project` unberührt, kein neues Asset, kein globales Limit.
+5. **Offen / nicht belegt:** **kein Hörurteil**; Absorption eines Kerb-Streifens ist in der Engine bei `a9a34ad` nicht aufgetreten (Szenarien auf der echten Geometrie belegen sie; die Neuaufnahme nach dem Kerb-Klang zählt einmal einen absorbierten Wechsel: §10.4); wie Menschen den Kerb befahren, ist nicht gemessen; kein eigener Eisklang (S4-26); Rewind-Wiedergabe nicht in der Engine geprüft (§8).
+6. **Freigaben:** keine. `game.project` unberührt, kein neues Asset, kein globales Limit. (Stand des Pakets bei `a9a34ad`. **Danach** hat der Auftraggeber den Kerb-Klang verlangt: das ist ein neues Asset und steht in §10.)
 7. **Rollback:** `git revert` der S4-16-Commits (§9).
 
 ### 2. Ausgangslage (VERIFIED)
@@ -43,7 +43,7 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 | Pfützen (Anzahl) | 13 | 18 | 20 | 14 | 0 |
 | Dach (Schutzbox) | 1 | 0 | 1 | 0 | 0 |
 
-**Was es nicht gibt:** Schotter, Sand, Gras (`material.lua`: „nothing in the track data tells them from the floor“). Die drei Rollklänge sind CC0-Quellen ohne Schotter-Anspruch: `surface_road` = ein Kart-Rollgeräusch (`Karting.flac`, freesound), `surface_metal` = `rattle1.wav`, `surface_offroad` = `mechanical1.wav` (OpenGameArt, „Mechanical Sounds“). **`surface_offroad` ist also kein Schotter, sondern die Textur des Kerbs, des Schulterdecks und des Arenabodens.**
+**Was es nicht gibt:** Schotter, Sand, Gras (`material.lua`: „nothing in the track data tells them from the floor“). Die drei Rollklänge sind CC0-Quellen ohne Schotter-Anspruch: `surface_road` = ein Kart-Rollgeräusch (`Karting.flac`, freesound), `surface_metal` = `rattle1.wav`, `surface_offroad` = `mechanical1.wav` (OpenGameArt, „Mechanical Sounds“). **`surface_offroad` ist also kein Schotter, sondern die Textur des Kerbs, des Schulterdecks und des Arenabodens** (seit dem Kerb-Klang, §10, nur noch die des Decks und des Bodens; der Kerb hat `surface_kerb`).
 
 **Was die KI tut (gemessen):** Auf je einer echten Lua-Physik-Runde aller fünf Strecken (76,8 / 80,0 / 98,5 / 101,6 / 104,6 s) bleibt das Kart **100 % der Zeit auf Asphalt**: 0 Materialwechsel, 0 Wechsel der Oberfläche. Die aufgezeichnete echte Engine-Fahrt von S4-10 (Iron Chorus, 90 s, 1800 Zeilen) hat 0 Wechsel, die Wandkontakt-Aufnahme genau einen echten (Fahrbahn → Gelände). Grenzflächen kommen im Rennen mit KI also selten vor und müssen mit geskripteten Fahrten getestet werden.
 
@@ -59,12 +59,12 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 | G-02 | pit (Boxengasse, Vorfeld) | `surface_road` | alle fünf | COVERED |
 | G-03 | Route, nicht Metall | `surface_road` | iron_chorus, cathedral_of_ash, machine_reign, frostfire_run | COVERED |
 | G-04 | **metal** (Metallroute) | `surface_metal` | razorline_riot, machine_reign, frostfire_run | COVERED |
-| G-05 | kerb | `surface_offroad` | alle fünf | COVERED |
+| G-05 | kerb | `surface_kerb` (seit §10; vorher `surface_offroad`) | alle fünf | COVERED |
 | G-06 | deck (Schulterdeck, erhöhter Abschnitt) | `surface_offroad` | alle fünf | COVERED |
 | G-07 | ground (Arenaboden) | `surface_offroad` | alle fünf | COVERED |
 | G-08 | Schotter, Sand, Gras | — | **keine** | NO_STATE |
 | G-09 | Kart in der Luft | — (blendet aus) | alle fünf | NO_SOUND (S4-18) |
-| G-10 | Driften auf road/metal/offroad | `drift_loop` (Pegel je Boden) | alle fünf | RESERVED (S4-17) |
+| G-10 | Driften auf road/metal/offroad/kerb | `drift_loop` (Pegel je Boden) | alle fünf | RESERVED (S4-17) |
 | C-01 | DRY | — | alle fünf | NO_SOUND |
 | C-02 | DAMP/WET | `wx_tire_wet` | die vier Regenstrecken; frostfire_run nur Tauwasser | COVERED |
 | C-03 | SNOW/PACKED | `wx_snow_swish` | **nur** frostfire_run | COVERED |
@@ -80,7 +80,7 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 
 ### 4. Das Modell (`game/core/audio/ground.lua`)
 
-* **Klasse:** `ground.CLASS` bildet die sieben Materialien auf die drei Klangklassen ab: asphalt/pit/route → `road`, metal → `metal`, kerb/deck/ground → `offroad`. Die Familie ist die der Fahrphysik (`query.surface`: Kerb, Deck und Boden nennt sie off-road); `tests/track_material.lua` pinnt dieselbe Aufteilung.
+* **Klasse:** `ground.CLASS` bildet die sieben Materialien auf Klangklassen ab: asphalt/pit/route → `road`, metal → `metal`, deck/ground → `offroad`, **kerb → `kerb`** (seit §10; bei `a9a34ad` war es noch kerb/deck/ground → `offroad`). Die Familie ist die der Fahrphysik (`query.surface`: Kerb, Deck und Boden nennt sie off-road); `tests/track_material.lua` pinnt dieselbe Aufteilung, und `ground.is_offroad` gibt sie für alles weiter, was nicht der Rollklang ist (Driftpegel, Wetterschichten).
 * **Rückfälle (`ground.class_of`):** unbekanntes oder fehlendes Material → das Wort der Fahrphysik (`surface`: off-road oder road) → die Straße. Das ist der Klang, der für ein Auto auf einer Rennstrecke nie falsch ist.
 * **Mindestdauer `DWELL` 0,10 s:** ein neuer Boden muss so lange tragen, bevor der Klang die Klasse wechselt (der erste Wert eines Rennens gilt sofort). Ein Streifen des Kerbs (der Kerb ist 0,45 m breit: bei 4,5 m/s Quergeschwindigkeit ist man in 0,1 s drüber) und jedes Zittern auf der Kante kommen nicht durch.
 * **Nachlauf `LINGER` 0,5 s:** eine Schleife, die ausgeblendet ist, läuft noch so lange stumm weiter, bevor sie gestoppt wird. Das Ausblenden dauert bei Pegel 0,86 rund 0,65 s bis zur Hörschwelle 0,01 (Zeitkonstante `FADE` 0,15 s, unverändert); wer innerhalb von rund 1,15 s auf einen Boden zurückkommt, bekommt keine neue Stimme.
@@ -154,7 +154,7 @@ Mikro-Benchmark (LuaJIT `-joff`, neunmal 200 000 Schritte, abwechselnd alt/neu, 
 
 #### 6.4 In der echten Engine (Defold 1.14.1 Debug, Radeon 890M, 640 × 360 im eingebetteten Xwayland, `sound.device` null bzw. Wave-Gerät im Rennen)
 
-**Grenzversuche** (`tools/audio_pipeline/surface_trials.py run`, Fixture `tests/fixtures/surface_trials_engine_1_14_1.json`): die Kollisionssonde des Spiels setzt das echte Bullet-Kart 1,2 m innerhalb der Fahrbahnkante auf eine flache gerade Strecke, gezielt auf die Kante bei 8°, 16° und 30° und zwei Tempi (7 und 10 m/s): das Kart fährt über Kante und Kerb auf den Boden, stößt an die Bande, die Sonde setzt es zurück. Je Strecke 7 Versuche (6 Überfahrten und ein Auslaufversuch), **alle fünf Strecken: 7/7 beendet, 0 Engine-Fehler**, 22 rohe Materialwechsel, **12 Klassenwechsel** (6 Überfahrten und 6 Rückkehrer, also einer je echtem Wechsel, **keine zusätzlichen**), `starts` road 6, offroad 4, metal 0. Die Zahlen sind auf allen fünf Strecken gleich, weil die Versuche relativ zur Straßenbreite gleich gesetzt sind (fünf getrennte Läufe, getrennte Logs). **Streifversuche** (Iron Chorus, Razorline Riot; 8 flache Winkel/Gegenlenken plus Auslauf): 9/9 beendet, 0 Fehler, aber `absorbed` 0: das echte Kart streifte den Kerb nie kürzer als 0,1 s (es fährt ganz drüber oder gar nicht). **Pilotversuche** (`--kind follow`, Iron Chorus und Razorline Riot): der Fahrer-Pilot des Spiels (lenkt auf einen Punkt 9 m voraus auf einer Spur und hält das Tempo) wurde auf sechs Spuren entlang der Kante gesetzt (−0,5 m bis +0,25 m um die halbe Breite): 7/7 beendet, 0 Fehler; wo er den Kerb berührte, blieb er **1,5 s bis 3,0 s** drüber, nie kürzer. In den 67 aufgezeichneten Versuchen (35 Überfahrten, 18 Streifversuche, 14 Pilotspuren) war der kürzeste Aufenthalt neben der Straße **0,5 s**. **Das Abfangen eines Streifens unter der Mindestdauer ist daher in der Engine `NOT TESTED`**: das echte Kart und der Pilot fahren ganz über die Kante oder gar nicht; es ist durch die Szenarien auf der echten Geometrie belegt (§6.1).
+**Grenzversuche** (`tools/audio_pipeline/surface_trials.py run`, Fixture `tests/fixtures/surface_trials_engine_1_14_1.json`): die Kollisionssonde des Spiels setzt das echte Bullet-Kart 1,2 m innerhalb der Fahrbahnkante auf eine flache gerade Strecke, gezielt auf die Kante bei 8°, 16° und 30° und zwei Tempi (7 und 10 m/s): das Kart fährt über Kante und Kerb auf den Boden, stößt an die Bande, die Sonde setzt es zurück. Je Strecke 7 Versuche (6 Überfahrten und ein Auslaufversuch), **alle fünf Strecken: 7/7 beendet, 0 Engine-Fehler**, 22 rohe Materialwechsel, **12 Klassenwechsel** (6 Überfahrten und 6 Rückkehrer, also einer je echtem Wechsel, **keine zusätzlichen**), `starts` road 6, offroad 4, metal 0. Die Zahlen sind auf allen fünf Strecken gleich, weil die Versuche relativ zur Straßenbreite gleich gesetzt sind (fünf getrennte Läufe, getrennte Logs). **Streifversuche** (Iron Chorus, Razorline Riot; 8 flache Winkel/Gegenlenken plus Auslauf): 9/9 beendet, 0 Fehler, aber `absorbed` 0: das echte Kart streifte den Kerb nie kürzer als 0,1 s (es fährt ganz drüber oder gar nicht). **Pilotversuche** (`--kind follow`, Iron Chorus und Razorline Riot): der Fahrer-Pilot des Spiels (lenkt auf einen Punkt 9 m voraus auf einer Spur und hält das Tempo) wurde auf sechs Spuren entlang der Kante gesetzt (−0,5 m bis +0,25 m um die halbe Breite): 7/7 beendet, 0 Fehler; wo er den Kerb berührte, blieb er **1,5 s bis 3,0 s** drüber, nie kürzer. In den 67 aufgezeichneten Versuchen (35 Überfahrten, 18 Streifversuche, 14 Pilotspuren) war der kürzeste Aufenthalt neben der Straße **0,5 s**. **Das Abfangen eines Streifens unter der Mindestdauer ist daher in dieser Aufnahme (Stand `a9a34ad`) in der Engine `NOT TESTED`** (die Neuaufnahme nach dem Kerb-Klang zählt einmal einen absorbierten Wechsel: §10.4): das echte Kart und der Pilot fahren ganz über die Kante oder gar nicht; es ist durch die Szenarien auf der echten Geometrie belegt (§6.1).
 
 **Rewind** (`./tools/defold rewind-access-smoke --cases followup` mit `RIFF_EXTRA_CONFIG=racing.audio_debug=1`): Rennen, Angebot der Höhepunkte, Wiedergabe, Rückkehr in die Bibliothek und ein zweites Rennen: 13 Prüfungen, 0 fehlgeschlagen, **kein Skript- oder Ressourcenfehler im Engine-Log**, 34 `AUDIO_GROUND`-Zeilen. Dass die Wetterschichten in der Wiedergabe auf das globale Wetter zurückfallen, ist dort nicht eigens beobachtet (`NOT TESTED`), der Rückfall selbst ist getestet.
 
@@ -164,21 +164,124 @@ Mikro-Benchmark (LuaJIT `-joff`, neunmal 200 000 Schritte, abwechselnd alt/neu, 
 
 ### 7. Neue Zähler und Werkzeuge
 
-* `AUDIO_DEBUG` bleibt, neu die Zeile `AUDIO_GROUND class= material= raw= absorbed= changes= starts=road/metal/offroad wet=lokal/global snow=lokal/global local_road= hiss= swish=` (nur lesend, nur mit `racing.audio_debug=1`).
+* `AUDIO_DEBUG` bleibt, neu die Zeile `AUDIO_GROUND class= material= raw= absorbed= changes= starts=road/metal/offroad/kerb wet=lokal/global snow=lokal/global local_road= hiss= swish=` (nur lesend, nur mit `racing.audio_debug=1`).
 * `tools/audio_pipeline/surface_matrix.py` (`write`, `check`, `facts`), `tools/audio_pipeline/surface_trials.py` (`run --kind cross|graze`, `weather`, `judge`).
 
 ### 8. Risiken und offene Punkte
 
 * **Nicht gehört.** Der Pegel des Rollklangs ist bitgleich zum alten Verhalten, solange das Kart auf einem Boden bleibt; hörbar ändert sich nur das Verhalten an Grenzen (Streifen unhörbar, keine Neustarts) und die Wetterschichten dort, wo die lokale Fahrbahn vom globalen Wert abweicht (Dach, Rennlinie, Eisfleck). Ob das gut klingt, entscheidet nur das Ohr: `NOT TESTED`.
 * **`DWELL` und `LINGER` sind gewählt, nicht an Menschen gemessen.** Wie Menschen den Kerb befahren, ist `NOT MEASURED`.
-* **Der Kerb klingt wie der Boden** (`surface_offroad`): es gibt keinen Kerb-Klang und kein Asset dafür; der Kerb ist 0,45 m breit, ein längeres Fahren auf ihm ist das Rumpeln der Offroad-Textur. Ein eigener Kerb-Klang wäre ein neues Asset und nicht Teil dieses Pakets.
+* **Der Kerb klang wie der Boden** (`surface_offroad`), solange es kein Asset dafür gab: das ist durch §10 erledigt (eigene Klasse, eigene Schleife, der Auftraggeber hat es verlangt).
 * **Eis:** `ICE` und die drei Frostzonen von Frostfire Run haben **keinen eigenen Klang** (der Schneeklang trägt, ein Eisfleck zählt wie Schnee); `zone_enter` hat keinen Verbraucher. Das gehört nach S4-26 (GM-DRF-08).
 * **Rewind-Wiedergabe:** `playback.lua` setzt `scene.surface=nil`; fehlt die lokale Oberfläche, lesen die Wetterschichten das globale Wetter (der Rückfall ist getestet). Ob und wie die Audio-Sitzung in der Wiedergabe läuft, habe ich in der Engine nicht geprüft (`NOT TESTED`).
 * **Co-op:** das Wetter-Audio folgt weiter dem ersten Kart (unverändert); jede menschliche Kart-Seite hat ihren eigenen Boden-Zustand (`state.feedback`, `state.feedback2`).
 * **Gegner** haben keinen Bodenklang (unverändert); ihre Reifen sind S4-17.
 * **Abschnittsgrenzen des Wetters:** `lines.state` blendet zwischen Rennlinie und Rand, nicht zwischen Abschnitten; die Stufe an einer Grenze fängt die Glättung von 0,5 s ab (getestet).
 * **Kosten:** +1,1 µs je Schritt (Mikro-Benchmark); die Rennmessung ist ein Einzellauf (siehe §6.4). **Die abwechselnde A/B-Serie des Rennens ist vorbereitet, aber nicht gelaufen** (`NOT MEASURED`): das Messwerkzeug startet nur bei entsperrtem Bildschirm und ruhigem Rechner (ein gesperrter Bildschirm drosselt das eingebettete Fenster auf 1 fps und macht jede Zeit ungültig), und der Bildschirm war über 40 Minuten gesperrt. Beide Stände sind gebaut (`build/s416-cost/old` = `a70c4eb`, `build/s416-cost/new` = `a9a34ad`, je rund 190 MB, nicht im Repository). Wiederholung, wenn der Bildschirm entsperrt ist und niemand am Rechner arbeitet (rund 25 Minuten): `.cache/ui-qa/bin/python tools/audio_pipeline/race_cost.py run --old build/s416-cost/old/game.projectc --new build/s416-cost/new/game.projectc --out build/s416-cost/series --reps 4`.
-* **Keine Freigabe nötig:** `game.project` unberührt, kein neues Asset (`max_sound_data` unverändert), kein globales Limit, keine Gameplay-Datei.
+* **Keine Freigabe nötig:** `game.project` unberührt, kein globales Limit, keine Gameplay-Datei. (Das neue Asset des Kerb-Klangs: §10.)
+
+### 10. Nachtrag: der Kerb-Klang (Auftrag des Inhabers, 2026-11-24)
+
+**Auftrag.** Zu den Restpunkten von S4-16 („Der Kerb klingt wie der Boden … ein eigener Kerb-Klang wäre ein neues Asset“) hat der Inhaber geschrieben: „Ein Kerb-Klang: Er bräuchte ein neues Asset, und S4-16 soll nur freigegebene Klänge zuordnen. mach das bitte“. Das ist die Freigabe für das neue Asset. Es gilt weiter: freie Pakete zuerst, nur CC0, nichts Erfundenes als Messung, kein Eingriff in die Fahrphysik, `game.project` unberührt.
+
+#### 10.1 Quellen: was frei zu haben ist (gemessen, nicht gehört)
+
+Freesound-Suche mit dem CC0-Filter („rumble strip“, „curb rumble“, „kerb“, „go kart“, „bumpy road“, „washboard“), dann die Seiten gelesen (Beschreibung, Lizenz) und die Vorschau-MP3 vermessen (`tools/audio_pipeline/kerb_sound.py`, Ergebnis im Ledger `kerb-candidates.json`):
+
+| Quelle | Was es ist | Messung | Urteil |
+|---|---|---|---|
+| **62652** `rumble strip exit 41.wav` (bsumusictech, 16,6 s, CC0) | Autofahrt über die Rüttelschwelle einer Autobahnausfahrt, im Wagen aufgenommen („Getting off of I69. Zoom recorder for group JAA.“) | von 8,8 s bis 11,4 s stetig (±0,4 dB); ein Impulszug bei **97 Hz** mit Obertönen bis etwa 500 Hz; im Band 80 bis 125 Hz liegt praktisch die ganze Energie (alle anderen Bänder ≥ 16 dB darunter) | **verwendet als Körper**: echt, stetig, schleifenfähig; allein ein Brummen im Wageninnenraum, das kleine Lautsprecher kaum wiedergeben |
+| 176215 (sengjinn, 13,3 s, CC0) | ein Auto, das über Rüttelschwellen vorbeifährt | breitbandiges Straßenrauschen (Schwerpunkt ≈ 570 Hz), **keine Pulsstruktur**, der Pegel bewegt sich in einer Sekunde um 10 dB | nicht verwendet (nicht stetig, kein Rüttel-Rhythmus) |
+| 104634 (cognito perceptu, 31,4 s, CC0) | Limousine über Rüttelschwellen, danach Zikaden | 20 bis 80 Hz tragen praktisch die ganze Energie; ein Kommentar des Hochladenden-Umfelds sagt, die Schwellen verzerren | nicht verwendet |
+| „go kart“, „bumpy road“, „washboard“ | Kart-Fahrten (schon im Spiel: `Karting.flac`), Taxifahrten über holprige Straße (2 bis 4 Minuten, kein Kerb), Waschbrett als Schlaginstrument | – | nicht passend |
+
+Es gibt also **keine fertige CC0-Aufnahme eines Kart-Kerbs**. Das Beste ist die echte Rüttelschwelle 62652, und sie braucht einen Zusatz, damit sie auf kleinen Lautsprechern trägt.
+
+#### 10.2 Der Klang (`surface_kerb`, Kandidat `kerb_rumble`)
+
+Zwei Schichten, gerendert vom Rezept-Renderer des Projekts (`tools/audio_pipeline/dsp.py`, **unverändert**; `./tools/audio process` erzeugt die Datei bitgleich):
+
+1. **Körper:** 62652 von 9,0 bis 10,68 s, **eineinhalbmal schneller** abgespielt (97 → 146 Hz: hörbar auch ohne Tiefbass), Bandpass 90 bis 1800 Hz, Pegel 1,6.
+2. **Schläge:** ein Korn der Kenney Impact Sounds (`impactWood_light_000`, CC0, L32), auf **eine Periode** (23,1 ms) geschnitten und wiederholt: **43,3 Hz**, genau 45 Schläge in der 1,04 s langen Schleife, damit die Naht der Schleife nahtlos ist. **Diese Abfolge ist meine Konstruktion, keine Aufnahme**: das Spiel hat kein Kerb-Profil (der Kerb ist ein flaches Band), also ist der Rhythmus eine Stilentscheidung, kein gemessener Rüttelabstand.
+
+Danach die Kette des Projekts: Sättigung (`tanh`), Schleifennaht (Raised-Cosine-Überlappung 0,08 s), Spitze −18 dB wie die anderen Rollklänge, Vorbis-Ableitung (22 KB). Tonhöhe im Spiel `0,9 + min(0,25, v/160)` (wie `surface_offroad`): bei Höchsttempo steigen Schlagrate und Körper um 28 % gegenüber Stillstand.
+
+Vermessen (A-gewichtet, Schwerpunkt, Bänder) neben den drei vorhandenen Schleifen:
+
+| Schleife | A-gewichteter Pegel | Schwerpunkt | Puls | Pegeldrift in der Schleife | Naht |
+|---|---:|---:|---:|---:|---:|
+| `surface_road` | −34,3 dB | 2133 Hz | 85,7 Hz | 1,13 dB | 0,46 σ |
+| `surface_metal` | −36,9 dB | 1998 Hz | – | 8,45 dB | 0,26 σ |
+| `surface_offroad` | −37,9 dB | 3524 Hz | – | 3,11 dB | 0,58 σ |
+| **`surface_kerb` (`kerb_rumble`)** | **−36,3 dB** | **206 Hz** | **43,3 Hz** | **0,79 dB** | **0,04 σ** |
+| `kerb_ticks` (Schläge allein) | −32,5 dB | 337 Hz | 43,3 Hz | 0,27 dB | 0,15 σ |
+| `kerb_deep` (Körper bei 97 Hz, schwerer) | −37,6 dB | 149 Hz | 43,3 Hz | 0,79 dB | 0,04 σ |
+
+Lesart: im Spektrum **bewusst anders**: die drei anderen Schleifen tragen ihre Energie über 320 Hz, der Kerb zwischen 80 und 640 Hz (Band 80 bis 160 Hz: −1,7 dB gegenüber −39 dB beim Boden). Er soll als dumpfes Rattern unter dem Motor hörbar sein und nicht als zweites Boden-Rasseln.
+
+**Der Pegel im Spiel (gewählt, nicht gehört).** Genau dort, wo der Kerb liegt, liegt auch der Motor. Gerechnet mit den echten Schleifen und den Spielpegeln (Klang-`gain` × `surfaces.json`-`gain` × Tempo 30 m/s = 0,86; Motor: `engine_low` 0,6 × 0,23 und `engine_high` 0,6 × 0,69, die Werte der `AUDIO_DEBUG`-Zeile), Leistung je Band **relativ zur Summe der beiden Motorschichten** in dB:
+
+| Band (Hz) | 63–125 | 125–250 | 250–500 | 500–1000 | 1000–2000 | 2000–4000 | 4000–8000 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Kerb bei `gain` 0,2 (wie der Boden) | −27,3 | −6,6 | −6,3 | −9,5 | −15,9 | −18,3 | −26,0 |
+| **Kerb bei `gain` 0,32 (gewählt, +4,1 dB)** | −23,2 | **−2,5** | **−2,2** | **−5,4** | −11,8 | −14,2 | −21,9 |
+| Boden-Rasseln (`surface_offroad`) | −62,3 | −43,7 | −24,3 | −15,3 | −8,6 | −1,4 | +6,1 |
+| Straße (`surface_road`) | −46,2 | −29,3 | −15,4 | −10,7 | −7,0 | −2,2 | +5,4 |
+
+Das Boden-Rasseln und die Straße liegen über 1 kHz fast auf dem Motor oder darüber (frei hörbar); der Kerb läge mit 0,2 in seinen drei Bändern 6 bis 10 dB **unter** dem Motor, das ist ungefähr die Kante, ab der ein Motor dieser Stärke ein Rauschen nicht mehr durchlässt. Mit **0,32** liegt er 2 bis 5 dB darunter: als Rumpeln unter dem Motor zu hören, ein Bett und kein Solist. Das ist eine Rechnung über Leistung je Band, **keine Wahrnehmungsmessung**; dass der Kerb im Rennen wirklich zu hören ist, entscheidet nur das Ohr (`NOT TESTED`). Der A-gewichtete Pegel der Kerbschleife allein steigt dadurch auf −32,2 dB (Straße −36,8 dB, Boden −37,9 dB, jeweils mit ihrem Spielpegel), er ist also die lauteste der Rollschleifen, aber im Spiel immer noch unter dem Motor.
+
+Eine Aufnahme des Engine-Mixes (OpenAL-Wave-Gerät, Pilotversuch auf Iron Chorus, 39 s) zeigt den 43-Hz-Puls des Kerbs **nicht** (Prominenz des Pulses in 0,5-s-Fenstern höchstens 5,3; die Schleife allein zeigt 6 bis 10; das Rennen ohne Kerb höchstens 6,8): bei Pegel 0,2 ist er im Mix nicht herauszulesen. Das ist der Grund für den höheren Pegel; dass der Puls bei 0,32 im Mix zu messen wäre, habe ich **nicht** geprüft.
+
+#### 10.3 Der Spielcode (nur Ton)
+
+* `ground.CLASS.kerb = "kerb"` (vorher `"offroad"`); Deck und Boden bleiben `offroad`. `ground.is_offroad(klasse)` sagt für `offroad` **und** `kerb` „neben der Straße“.
+* `feedback.lua`: der Driftpegel (`surface_gain`) und die Zählung laufen über `ground.is_offroad` (auf dem Kerb driftet es wie auf dem Boden: 0,25); die Schleifen der vier Klassen laufen über dieselbe Tabelle `surfaces` wie bisher.
+* `weather.lua`: die Nass- und Schneeschichten sind neben der Straße aus (`on_road`), und der Kerb ist neben der Straße (`ground.is_offroad`), wie vorher.
+* `session.lua`: `AUDIO_GROUND ... starts=road/metal/offroad/kerb`.
+* `surfaces.json`: `kerb` (`surface_kerb`, Pegel 1,0 wie der Boden, Tonhöhe 0,9). `sounds.json`: `surface_kerb` wie `surface_offroad` (gleiche Stimmen, Priorität, Bank), aber **`gain` 0,32 statt 0,2** (§10.2). Kein Eingriff in Fahrphysik, Wetter, Rennen oder Kart.
+
+**Folgen für die Übergänge (gemessen im Test auf der echten Geometrie):** die Straße ist vom Boden jetzt durch den 0,45 m breiten Kerb getrennt, und die Klasse wechselt erst nach `DWELL` 0,10 s. Wer den Kerb schneller als in 0,10 s quert (Quergeschwindigkeit über 4,5 m/s), hört **nur** Straße → Boden, der Kerb kommt nicht durch (Szenario „leave at 6 m/s“: kein Kerb-Start); wer ihn langsamer quert (1,5 m/s: 0,3 s) oder entlang fährt, hört den Kerb einmal, ohne Neustart und ohne Stufen größer als 0,1 je Tick.
+
+#### 10.4 Nachweise
+
+| Nachweis | Ergebnis |
+|---|---|
+| `tests/audio_surface_matrix.lua` (beide Spuren) | **317 Prüfungen** Referenz-Lua (vorher 261): dazu der Kerb als eigene Klasse, `is_offroad`, ein eigener registrierter Schleifenklang, **drei Sekunden auf dem Kerb** = eine Kerb-Stimme mit vollem Pegel und keine Boden-Stimme, **Verlassen über den Kerb mit 1,5 / 3 / 6 m/s**, der Driftpegel auf dem Kerb gleich dem auf dem Boden, keine Nass-/Schneeschicht auf dem Kerb; alle früheren Szenarien unverändert grün (Pendeln beginnt jetzt auf der Straße, nicht auf der Grenze); echte Runden auf allen fünf Strecken: Rollpegel gleich der alten Formel (< 1e-9), kein Wechsel |
+| `tests/test_audio_kerb.py` (10) | die Quelle ist registriert, CC0, hash-fest; die verdrahtete Schleife ist das Rezept des Ledgers (Bytes); Formate, Naht, Puls = Schlagrate, Pegeldrift, Pegel nahe dem Boden, **nicht** eine Kopie des Boden-Rasselns (Schwerpunkt unter einem Viertel, 80 bis 160 Hz), Neurendern gleich dem Ledger |
+| `tests/test_audio_surface.py` | die Matrix gegen die Daten (Zeile G-05 `surface_kerb`), die Pegel der Matrix gegen den erzeugten Inhalt |
+| `tests/test_audio_gap_matrix.py` | `registry_ids` 98 → 99, kein Klang ohne Zeile |
+
+**Echte Engine** (`surface_trials.py run`, dieselben Versuche wie §6.4, neu gebaut mit dem Kerb; Fixture `tests/fixtures/surface_trials_engine_1_14_1.json` neu aufgenommen): **alle neun Läufe beendet, 0 Engine-Fehler** (5 Überfahrten-Läufe zu 7 Versuchen, 2 Streif-Läufe zu 9, 2 Pilot-Läufe zu 7).
+
+| Lauf | rohe Materialwechsel | Klassenwechsel | `starts` Straße / Kerb / Boden | absorbiert |
+|---|---:|---:|---|---:|
+| Überfahrten, alle fünf Strecken (je gleich) | 22 | **16** (= 12 + 4) | 6 / **4** / 4 | 0 |
+| Streifen, Iron Chorus | 22 | 16 | 5 / **4** / 4 | 0 |
+| Streifen, Razorline Riot | 16 | 12 | 5 / **4** / 2 | 0 |
+| Pilot auf den Spuren an der Kante, Iron Chorus | 14 | 11 | 6 / **5** / 1 | **1** |
+| Pilot auf den Spuren an der Kante, Razorline Riot | 12 | 11 | 6 / **4** / 1 | 0 |
+
+Lesart: das echte Kart wird auf dem Kerb **gehört** (in jedem der neun Läufe 4 bis 5 Kerb-Starts); von den 6 Überfahrten je Strecke bleibt es in 4 so lange auf dem Kerb, dass die Klasse wechselt (**12 Wechsel der alten Zählung plus ein Wechsel je Kerb-Start = 16**, die Zahl ist auf allen fünf Strecken gleich, weil die Versuche relativ zur Straßenbreite gleich gesetzt sind); in den beiden anderen wechselt die Klasse nicht über den Kerb (nach der Rechnung, weil das Kart ihn schneller als `DWELL` quert; je Überfahrt aufgeschlüsselt habe ich es nicht). Die Pilotversuche (Kart wie in einem Rennen, Lenkung wiegt) fahren 3 s auf dem Kerb: 4 bis 5 Kerb-Starts, 1 Boden-Start. **Zum ersten Mal zählt der Zähler in der Engine einen absorbierten Wechsel** (1, Iron Chorus, Pilot; in den 67 früheren Versuchen waren es 0): eine Berührung, die vor Ablauf von 0,10 s wieder weg war. Welche Berührung es war, ist nicht aufgeschlüsselt, und die 8-Hz-Sonde kann sie nicht sehen (sie ist kürzer als 0,125 s: die aufgezeichneten Aufenthalte neben der Straße sind weiter alle ≥ 0,5 s). Das Abfangen eines Streifens in der Engine ist damit **einmal gezählt, nicht je Berührung nachgewiesen** (`PARTIAL`).
+
+**Volles Rennen** (`./tools/defold audio-smoke`, Iron Chorus, Headliner, 3 Runden, KI, 264,5 s, Wave-Gerät; zweimal: mit dem Kerb bei Pegel 0,2 und im Endstand mit 0,32): beide `AUDIO PLAYBACK PASS`; Spitze −12,4 dBFS und −10,9 dBFS (das Rennen der KI schwankt, der Kerb war nicht beteiligt), **0 übersteuerte Samples**; `AUDIO_GROUND` am Ende `starts=4/0/0/0`: **die KI berührt den Kerb im Rennen nie** (0 Kerb-Starts, der Kerb-Klang ist ein Klang für Menschen und für Ausrutscher; die Engine-Läufe oben sind der Beleg, dass er läuft); `voice_audit=ok`, `stale_callbacks=0`, `stop_unconfirmed=0`, `voice_failures=0`, `denied=0/0/141/0/0` (die bekannten gedrosselten `crowd_stage`-Anfragen), **0 Fehlerzeilen** im Engine-Log; Audio-Schritt im Mittel 0,212 ms und 0,201 ms (p95-Bucket je 1,0 ms; früher 0,202 ms; Einzelläufe, nicht zu trennen). Das Build-Protokoll zeigt wie vorher die Hinweise „Invalid non-ASCII character“ aus bestehenden Dateien mit Umlauten.
+
+#### 10.5 Hörprobe und wie man tauscht
+
+**Nicht gehört.** Der Kerb-Klang ist ein Kandidat: Ledger `kerb-candidates.json` (`listening: pending`, `approved: false`). Drei Fassungen, untereinander pegelgleich (A-gewichtet auf `kerb_rumble` abgeglichen, auf dem Spielpegel 0,32 und +20 dB über Spiel wie die früheren Hörproben), in `build/audio-evidence-s416-kerb/`:
+
+* `kerb_rumble-speed.wav` (die verdrahtete Fassung über den Tempo-Bereich, Tonhöhe 0,90 bis 1,15), `kerb_rumble-in-context.wav` (Straße → Kerb → Boden → Kerb → Straße mit den echten 0,15-s-Überblendungen, Boden und Straße mit ihrem Spielpegel) und **`kerb_rumble-with-engine.wav`** (dasselbe unter den beiden Motorschichten bei 30 m/s, mit den Spielpegeln: das beantwortet, ob der Kerb im Rennen zu hören ist; **ein Modell**, kein Spielmitschnitt, gesamt 8 dB leiser als die anderen Dateien, damit nichts übersteuert);
+* dieselben drei für `kerb_ticks` (nur die Schläge, heller, ohne Aufnahme) und `kerb_deep` (die Aufnahme bei 97 Hz, schwerer, am tiefsten).
+
+**Tauschen** (wenn eine andere Fassung besser klingt): in `tools/audio_pipeline/kerb_sound.py` `WIRED = 'kerb_ticks'` (oder `kerb_deep`), dann `python tools/audio_pipeline/kerb_sound.py apply && ./tools/audio process --only surface_kerb && ./tools/audio generate` (den Spielpegel `SOUND_GAIN` in `kerb_sound.py` ggf. um die `listening_level_match_db` des Ledgers anpassen) und das Ledger mit `build` neu schreiben. Ausschalten (zurück zum Boden-Rasseln): `ground.CLASS.kerb = "offroad"`; die Matrix- und Test-Zeilen zeigen dann, was zu ändern ist.
+
+#### 10.6 Risiken und offene Punkte (Kerb-Klang)
+
+* **Nicht gehört**, und die Wahl der Fassung ist meine, nicht die des Ohrs. Die Schlagrate (43,3 Hz) und die Tonhöhe des Körpers (146 Hz) sind Stilentscheidungen, kein gemessener Rüttelabstand des Spiels.
+* **Die Schläge sind meine Abfolge**, nur das Korn und der Körper sind Aufnahmen (CC0). Die Schlagrate folgt dem Tempo nur über die Tonhöhe der Schleife (0,9 bis 1,15), nicht über einen Rüttelabstand.
+* **Herkunft:** CC0-Etikett, die Urheberkette der Aufnahme 62652 ist nicht geprüft (**L37**, REVIEW, geringes Risiko). Credits: `game/content/credits.json` nennt den Urheber (der Credits-Bildschirm hat dadurch einen Eintrag mehr).
+* **Speicher:** eine Schleife von 22 KB (Vorbis) und 92 KB (WAV im Repository); `./tools/riff-capacity report` (nach dem Kerb): `sound.max_component_count` **153 von 192** (79,7 %, **OK**; der Kerb trägt `a_surface_kerb_0_0` und `_0_1` bei; die 149 aus S4-09 sind ein älterer Stand, die Differenz habe ich nicht aufgeschlüsselt) und `sound.max_sound_data` **113 von 128** (88,3 %, **WARN** wie vorher bei 112 von 128: eine Datei mehr, der empfohlene Wert 128 ist der heutige). `game.project` bleibt unverändert; die Freigabe für 160, die S4-09 vorgeschlagen hat, ist weiter offen.
+* **Menschliches Fahren am Kerb ist `NOT MEASURED`**; wie oft und wie lange Menschen den Kerb befahren, bestimmt, wie oft der Klang zu hören ist.
+* **Co-op, Rewind-Wiedergabe:** nicht eigens in der Engine geprüft (wie bei §8).
 
 ### 9. Befehle und Rollback
 

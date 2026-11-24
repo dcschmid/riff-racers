@@ -133,18 +133,19 @@ class Matrix(unittest.TestCase):
         self.assertIn('65 %', rows['C-08']['level'])
         surfaces = (ROOT / 'game/content/audio/surfaces.lua').read_text()
         facts = surface_matrix.lua_facts()
-        for class_name, expect in (('road', 'surface_road'), ('metal', 'surface_metal'), ('offroad', 'surface_offroad')):
+        for class_name, expect in (('road', 'surface_road'), ('metal', 'surface_metal'), ('kerb', 'surface_kerb'), ('offroad', 'surface_offroad')):
             self.assertEqual(expect, facts['sound'][class_name]['sound'])
             self.assertIn('["sound"]="%s"' % expect, surfaces)
         # the levels of the rolling beds in the CSV are the generated content's
         self.assertIn('Pegel %s x' % facts['sound']['road']['gain'], rows['G-01']['level'])
         self.assertIn('Pegel %s x' % facts['sound']['metal']['gain'], rows['G-04']['level'])
-        self.assertIn('Pegel %s x' % facts['sound']['offroad']['gain'], rows['G-05']['level'])
+        self.assertIn('Pegel %s x' % facts['sound']['kerb']['gain'], rows['G-05']['level'])
+        self.assertIn('Pegel %s x' % facts['sound']['offroad']['gain'], rows['G-07']['level'])
         self.assertIn('DWELL %s s' % facts['timing']['dwell'], rows['G-01']['transition'])
         # the weather loops: the drift level by ground in feedback.lua is the one the CSV says
         feedback = (ROOT / 'game/core/audio/feedback.lua').read_text()
-        self.assertIn('state.surface=="offroad" and .25 or state.surface=="metal" and .65 or .4', feedback)
-        self.assertIn('0,4 (road), 0,65 (metal), 0,25 (offroad)', rows['G-10']['level'])
+        self.assertIn('ground.is_offroad(state.surface) and .25 or state.surface=="metal" and .65 or .4', feedback)
+        self.assertIn('0,4 (road), 0,65 (metal), 0,25 (offroad und kerb)', rows['G-10']['level'])
 
     def test_every_sound_type_in_use_has_a_real_state_and_nothing_is_mapped_to_a_state_that_does_not_exist(self):
         rows = table()
@@ -236,23 +237,29 @@ class EngineTrials(unittest.TestCase):
             self.assertEqual(6, crossings)
             self.assertGreaterEqual(ground['changes'], crossings, track_id + ': at least one class change per crossing')
             self.assertLessEqual(ground['changes'], ground['raw'], track_id + ': the sound never changes more often than the material did')
-            # the real kart went road -> off-road once per trial and was put back (the stuck rule or the next trial): 2 flips for 5 trials, 1 for the others (8 degrees: it stays on the ground)
-            self.assertEqual(12, ground['changes'], track_id + ': 6 crossings and 6 returns, and no change in between')
+            # the real kart went road -> off-road once per trial and was put back (the stuck rule or the next trial): 2 flips for 5 trials, 1 for the others (8 degrees: it stays on the ground).
+            # Since the kerb is a class of its own, a crossing that stays on the kerb for the dwell is road -> kerb -> floor (two changes), a faster one road -> floor (one): 6 crossings and
+            # 6 returns, plus one change for every kerb the sound followed, and none in between
+            self.assertGreaterEqual(ground['starts']['kerb'], 1, track_id + ': the real kart was heard on the kerb')
+            self.assertLessEqual(ground['starts']['kerb'], crossings, track_id + ': at most one kerb start per crossing')
+            self.assertEqual(12 + ground['starts']['kerb'], ground['changes'], track_id + ': 6 crossings and 6 returns, plus one change per kerb start, and no change in between')
             self.assertEqual(0, ground['starts']['metal'], track_id + ': no metal route in these trials: the metal sound never starts')
             self.assertLessEqual(ground['starts']['offroad'], 6, track_id + ': at most one off-road start per crossing')
             self.assertEqual('road', ground['class'], track_id + ': the flush trial ends on the road')
 
-    def test_what_the_engine_did_not_show(self):
-        # no kart of the real scene touched the kerb for less than the dwell in these trials (the stays off the road, sampled at 8 Hz, were all at least half a second): the absorbing of a
-        # graze is shown by the scenarios on the real geometry, not by the engine. A recording that DOES show a short graze would fail here, which is the good news this test waits for.
-        shortest = None
+    def test_what_the_engine_showed_about_short_touches(self):
+        # The recording after the kerb became its own sound class shows ONE absorbed change in the real engine (Iron Chorus, the game pilot on the lanes along the edge): a change that was gone
+        # before the dwell. Before that recording the counter was 0 in all 67 trials. The 8 Hz probe cannot see a touch shorter than 0.125 s, so the stays it did record are all long ones
+        # (half a second at the least): that is how an absorbed touch (< 0.1 s) can be in the counter and not in the stays. Which touch it was is not recorded (NOT TESTED per touch).
+        absorbed, shortest = 0, None
         for kind in ('cross', 'graze', 'follow'):
             for run in self.data[kind].values():
-                self.assertEqual(0, run['ground']['absorbed'])
+                absorbed += run['ground']['absorbed']
                 for stays in run['trial_offroad_stays_s'].values():
                     for stay in stays:
                         shortest = stay if shortest is None else min(shortest, stay)
-        self.assertGreaterEqual(shortest, 0.5, 'the shortest stay off the road in the recorded engine trials')
+        self.assertGreaterEqual(absorbed, 1, 'the real engine absorbed a short change at least once in the recorded trials')
+        self.assertGreaterEqual(shortest, 0.5, 'the shortest stay off the road that the 8 Hz probe recorded')
 
     def test_a_pilot_on_the_edge_stays_over_it_for_seconds_not_for_a_graze(self):
         # the game pilot on lanes along the road edge (its steering sways): where it touched the kerb at all it stayed 1.5 s or longer, never a graze under the dwell

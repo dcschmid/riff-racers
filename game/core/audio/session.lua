@@ -104,8 +104,8 @@ function M.step(state,session,dt)
             f.in_range,f.in_range_peak,f.voices_peak,f.starts,f.swaps,f.leaves,f.near_covered,f.near_frames,f.crowded_frames,f.level_total>0 and f.level_voiced/f.level_total or 1,pc.sfx,pc.ambience,pc.ui,pc.music))
         -- the ground and the road under the kart (S4-16): the class the sound follows, how often it changed, how many voices each rolling sound started, the local wet/snow numbers against the global weather
         local fb,wx,w=state.feedback,state.weather,session.weather
-        print(string.format("AUDIO_GROUND class=%s material=%s raw=%d absorbed=%d changes=%d starts=%d/%d/%d wet=%.2f/%.2f snow=%.2f/%.2f local_road=%s hiss=%.2f swish=%.2f",
-            tostring(fb.surface),tostring(fb.material),fb.raw,fb.ground.absorbed,fb.changes,fb.starts.road or 0,fb.starts.metal or 0,fb.starts.offroad or 0,
+        print(string.format("AUDIO_GROUND class=%s material=%s raw=%d absorbed=%d changes=%d starts=%d/%d/%d/%d wet=%.2f/%.2f snow=%.2f/%.2f local_road=%s hiss=%.2f swish=%.2f",
+            tostring(fb.surface),tostring(fb.material),fb.raw,fb.ground.absorbed,fb.changes,fb.starts.road or 0,fb.starts.metal or 0,fb.starts.offroad or 0,fb.starts.kerb or 0,
             wx.wet or 0,w and w.road_wetness or 0,wx.snow or 0,w and w.snow_amount or 0,tostring(wx.local_road.used==true),wx.loops.tire.gain,wx.loops.snow.gain))
     end
 end

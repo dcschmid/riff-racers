@@ -115,7 +115,7 @@ Original name: kenney_impact-sounds.zip
 Obtained file: assets/audio/source/kenney/kenney_impact-sounds.zip
 SHA256: `029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
-ZIP members used: Audio/footstep_snow_001.ogg, Audio/impactGeneric_light_001.ogg, Audio/impactGlass_heavy_000.ogg, Audio/impactGlass_medium_004.ogg, Audio/impactMetal_heavy_000.ogg, Audio/impactMetal_heavy_001.ogg, Audio/impactMetal_heavy_002.ogg, Audio/impactMetal_heavy_003.ogg, Audio/impactMetal_light_000.ogg, Audio/impactMetal_light_001.ogg, Audio/impactMetal_light_002.ogg, Audio/impactMetal_light_004.ogg, Audio/impactMetal_medium_000.ogg, Audio/impactMetal_medium_001.ogg, Audio/impactMetal_medium_002.ogg, Audio/impactMetal_medium_004.ogg, Audio/impactMining_001.ogg, Audio/impactMining_002.ogg, Audio/impactMining_004.ogg, Audio/impactPlate_heavy_001.ogg, Audio/impactPlate_heavy_004.ogg, Audio/impactPlate_medium_003.ogg, Audio/impactPunch_heavy_002.ogg, Audio/impactSoft_heavy_001.ogg, Audio/impactTin_medium_000.ogg
+ZIP members used: Audio/footstep_snow_001.ogg, Audio/impactGeneric_light_001.ogg, Audio/impactGlass_heavy_000.ogg, Audio/impactGlass_medium_004.ogg, Audio/impactMetal_heavy_000.ogg, Audio/impactMetal_heavy_001.ogg, Audio/impactMetal_heavy_002.ogg, Audio/impactMetal_heavy_003.ogg, Audio/impactMetal_light_000.ogg, Audio/impactMetal_light_001.ogg, Audio/impactMetal_light_002.ogg, Audio/impactMetal_light_004.ogg, Audio/impactMetal_medium_000.ogg, Audio/impactMetal_medium_001.ogg, Audio/impactMetal_medium_002.ogg, Audio/impactMetal_medium_004.ogg, Audio/impactMining_001.ogg, Audio/impactMining_002.ogg, Audio/impactMining_004.ogg, Audio/impactPlate_heavy_001.ogg, Audio/impactPlate_heavy_004.ogg, Audio/impactPlate_medium_003.ogg, Audio/impactPunch_heavy_002.ogg, Audio/impactSoft_heavy_001.ogg, Audio/impactTin_medium_000.ogg, Audio/impactWood_light_000.ogg
 Runtime outputs:
 - assets/audio/processed/kart/landing/landing_light.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_light.wav)
 - assets/audio/processed/kart/collision/collision_light_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_1.wav)
@@ -129,6 +129,7 @@ Runtime outputs:
 - assets/audio/processed/kart/collision/collision_heavy_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_1.wav)
 - assets/audio/processed/kart/collision/collision_heavy_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_2.wav)
 - assets/audio/processed/kart/collision/collision_heavy_3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_3.wav)
+- assets/audio/processed/kart/drift/surface_kerb.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_kerb.wav)
 - assets/audio/processed/gameplay/pit_wheel_off_r1.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r1.wav)
 - assets/audio/processed/gameplay/pit_wheel_off_r2.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r2.wav)
 - assets/audio/processed/gameplay/pit_wheel_off_r3.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r3.wav)
@@ -293,6 +294,20 @@ Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, 
 No archive members.
 Runtime outputs:
 - assets/audio/processed/race/crowd_finish_swell_r1.ogg (processed WAV preserved: assets/audio/processed/race/crowd_finish_swell_r1.wav)
+
+## rumble strip exit 41.wav
+
+Creator: bsumusictech — Freesound
+Source: https://freesound.org/people/bsumusictech/sounds/62652/
+Acquired: https://cdn.freesound.org/previews/62/62652_791247-hq.mp3
+License: CC0-1.0
+Original name: rumble strip exit 41.wav
+Obtained file: assets/audio/source/freesound/62652_791247-hq.mp3
+SHA256: `d491a2a28349e68c90cd9d79696465482e8c4c5423f413c94dd55ed387db2459`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/kart/drift/surface_kerb.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_kerb.wav)
 
 The engine source currently carries CC0; the creator explicitly replaced an earlier incompatible sample with public-domain material. Only current loop_0.wav is used.
 

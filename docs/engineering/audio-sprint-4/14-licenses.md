@@ -14,12 +14,12 @@ Belegarten: **lokal** = Datei im Repository oder im GAF-Checkout gelesen; **Web 
 
 ## 1. Ergebnis
 
-**22 Quellen: 15 CLEAR · 6 REVIEW · 1 BLOCKED** (Stand 2026-11-23: **L36** neu, Freesound-CC0-Aufnahmen für Publikumsschwälle).
+**23 Quellen: 15 CLEAR · 7 REVIEW · 1 BLOCKED** (Stand 2026-11-24: **L37** neu, eine Freesound-CC0-Aufnahme für den Kerb-Klang; davor 2026-11-23 **L36**, Freesound-CC0-Aufnahmen für Publikumsschwälle).
 
 | Stufe | IDs |
 |---|---|
 | **BLOCKED** | **L04** audiogen.cpp / `dasheng-audiogen` (Legacy-SFX-Runtime) |
-| **REVIEW** | **L13** Stable-Audio-3-Gewichte (Registrierung) · **L21** Ausgaben dieser Kette (5 Ambience-Dateien bereits im Spiel) · **L30** OpenGameArt-Motorschleife `loop_0.wav` (Herkunftskette) · **L36** Freesound-CC0-Publikumsaufnahmen (Herkunftskette, S4-07) · **L22** ältere Projektmusik (nicht im Spiel) · **L05** Dasheng-Gewichte (nicht nutzbar) |
+| **REVIEW** | **L13** Stable-Audio-3-Gewichte (Registrierung) · **L21** Ausgaben dieser Kette (5 Ambience-Dateien bereits im Spiel) · **L30** OpenGameArt-Motorschleife `loop_0.wav` (Herkunftskette) · **L36** Freesound-CC0-Publikumsaufnahmen (Herkunftskette, S4-07) · **L37** Freesound-CC0-Rüttelschwelle für den Kerb-Klang (Herkunftskette, Nachtrag zu S4-16) · **L22** ältere Projektmusik (nicht im Spiel) · **L05** Dasheng-Gewichte (nicht nutzbar) |
 | **CLEAR** | L01 acestep.cpp · L02 sa3.cpp · L03 ggml · L06 CUDA · L07 FFmpeg · L10–L12 ACE-Step-Gewichte, GGUFs, Qwen3-Embedding · L14 T5Gemma · L20 ACE-Step-Ausgaben · L31–L33 CC0-Samples · L34–L35 eigene Klänge |
 
 ## 2. Die wichtigen Fälle im Einzelnen
@@ -47,6 +47,10 @@ Der Checkout `tools/audiogen.cpp` (Commit `5409d7f`) enthält **keine Lizenzdate
 ### L36 — Freesound-CC0-Aufnahmen für Publikumsschwälle (S4-07): **REVIEW (geringes bis mittleres Risiko)**
 
 Fünf Freesound-Seiten zeigen CC0 (Web 2026-11-23). Die **Beschreibungen** habe ich gelesen und die Herkunftsangaben je Quelle in `recorded-sources/sources.json` festgehalten: `397434` (FoolBoyMedia: „Recorded using Tascam DR-05 … my hooded jumper sleeve“) und `829453` (itmightgetloud: „Authentic live recording from FC St. Pauli’s Millerntor Stadium“, Paket „Sound Of Sankt Pauli“) sind gering riskant; `764164` (ShangusBurger; genannt werden ein Sprecher/Mitwirkende mit „SAG AFTRA VOICE OVER TALENT“, eine Freigabe der Sprecher steht nicht da), `398258` (nyseagull: Hallenatmosphäre mit Orgel) und `645337` (fxcv: Konzertmitschnitt) gering bis mittel. **Eine sechste Quelle wurde zurückgezogen:** `480772` (craigsmith) ist laut Seite digitalisiertes Hollywood-Archivmaterial der 1930er bis 1960er, vom Hochladenden nicht aufgenommen; seine CC0-Kennzeichnung ist deshalb nicht verlässlich (Schnitt `crowd-finish-r2` entfernt, Dateien gelöscht). Eine Urheberkette habe ich bei **keiner** Quelle geprüft. **Stand S4-09 (2026-11-23):** die sechs verbliebenen Schnitte sind **im Spiel registriert** (`crowd_*_swell`, noch nicht ausgelöst), mit Zustimmung des Inhabers: er hat die Herkunftsangaben und das Risiko in S4-07 gesehen, die Richtung („freie Pakete zuerst“) freigegeben und „alle rein“ verlangt. Die Stufe bleibt **REVIEW** (keine Urheberkette geprüft), genau wie bei **L30**. **Rückbau je Quelle:** Schnitt aus `assets/audio/recipes.json` und `sounds.json` nehmen, `./tools/audio process`/`generate`, Szenen und Credits neu erzeugen; die sicherste Auswahl je Stück ist `crowd-start-r2`, `crowd-last-lap-r2`, `crowd-finish-r3`. **L33** (drei Freesound-Dateien, bereits im Spiel): Beschreibungen am selben Tag gelesen; `189628` „Recorded with iPodTouch 4G“ (eigene Aufnahme), `678542` „originally recorded for a basketball game“, `453462` ohne Herkunftsangabe; nichts Auffälliges, Stufe CLEAR bleibt. **Kenney** (L32) ist unverändert CLEAR (License.txt im Archiv).
+
+### L37 — Freesound-CC0-Aufnahme für den Kerb-Klang (Nachtrag zu S4-16): **REVIEW (geringes Risiko)**
+
+Die Seite `freesound.org/people/bsumusictech/sounds/62652/` zeigt **Creative Commons 0** (Web 2026-11-24; „You can copy, modify, distribute and perform the sound, even for commercial purposes, all without the need of asking permission to the author“). Beschreibung: „Getting off of I69. Zoom recorder for group JAA.“ (16,6 s, hochgeladen 2008-11-07, 360 Downloads): eine Autofahrt über eine Rüttelschwelle der Autobahnausfahrt, aufgenommen im Fahrzeug. Verwendet wird die HQ-Vorschau-MP3 (SHA-256 `d491a2a2…` im Register `audio-kerb-62652`); das verlustfreie Original braucht ein Freesound-Konto. **Wie bei L36 ist das CC0-Etikett keine Urheberkette**: wer die Aufnahme gemacht hat („group JAA“), steht nicht da; der Hochladende nennt sie als seine. Deshalb **REVIEW**, geringes Risiko (kein fremdes Werk erkennbar, ein Geräusch, kein Sprecher, keine Musik). Dazu kommt ein Korn aus Kenney „Impact Sounds“ (L32, CLEAR). Zwei weitere CC0-Treffer der Suche (`176215`, `104634`) sind **nicht verwendet** (klangliche Gründe: `kerb-candidates.json`). Credits: `game/content/credits.json` nennt den Urheber (die Credits-Prüfung verlangt jeden registrierten Urheber).
 
 ### L30 — OpenGameArt „racing car engine sound loops“: **REVIEW (geringes Risiko)**
 

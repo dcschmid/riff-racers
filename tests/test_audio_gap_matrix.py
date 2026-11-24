@@ -22,7 +22,7 @@ class GapMatrix(unittest.TestCase):
         errors, report = gm.check(rows(), ROOT)
         self.assertEqual([], errors)
         summary = report['summary']
-        self.assertEqual(98, summary["registry_ids"])                       # 87 + the 8 sound ids registered by S4-09 + the 3 hazard sounds of the Iron Chorus bank (S4-14 follow-up)
+        self.assertEqual(99, summary["registry_ids"])                       # 87 + the 8 sound ids registered by S4-09 + the 3 hazard sounds of the Iron Chorus bank (S4-14 follow-up) + surface_kerb (S4-16 follow-up)
         self.assertEqual([], summary['registry_ids_unmapped'])
         self.assertEqual([], summary['bus_events_missing'])
         self.assertTrue(all(r['trigger_verified'] for r in report['rows']))

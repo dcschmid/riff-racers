@@ -32,7 +32,7 @@ COLUMNS = ['row_id', 'family', 'real_state', 'source', 'tracks', 'sound_ids', 'e
 STATUS = {'COVERED', 'RESERVED', 'NO_STATE', 'NO_SOUND'}
 OWNERS = {'S4-16', 'S4-17', 'S4-18', 'S4-19', 'S4-26'}
 # the sounds this package is about: the rolling beds, the weather layers on the road, the splash, the rain. `drift_loop` is here only for its level by ground (S4-17 owns the drift itself).
-DOMAIN_SOUNDS = ['surface_road', 'surface_metal', 'surface_offroad', 'wx_tire_wet', 'wx_snow_swish', 'wx_splash', 'wx_rain_light', 'wx_rain_heavy', 'drift_loop']
+DOMAIN_SOUNDS = ['surface_road', 'surface_metal', 'surface_kerb', 'surface_offroad', 'wx_tire_wet', 'wx_snow_swish', 'wx_splash', 'wx_rain_light', 'wx_rain_heavy', 'drift_loop']
 # source files whose string literals that are registry ids must all have a row (feedback.lua carries many unrelated cues: it is read only for `drift_loop`)
 SCANNED = ['game/core/audio/weather.lua', 'game/content/audio/surfaces.lua']
 
@@ -176,9 +176,10 @@ def rows(facts):
         dict(row_id='G-04', family='ground', real_state='metal: Abkürzung, die die Audiowelt in metal_routes führt', source='json:game/content/audio/worlds/*.json::metal_routes',
              tracks=where(tracks, lambda t: bool(t['material']['metal']), lambda t: ','.join(t['material']['metal'])), sound_ids='surface_metal', emitter=emitter, level=bed('metal'), transition=steady,
              fallback='road (die Strecke hat keine Metallroute: der Klang kann nie anspringen)', status='COVERED', owner_pkg='S4-16', evidence='test:tests/audio_surface_matrix.lua::a track without a metal route never plays the metal sound'),
-        dict(row_id='G-05', family='ground', real_state='kerb: Kerb-Band, 0,45 m breit hinter dem Fahrbahnrand (die Fahrphysik nennt es off-road)', source='src:game/core/track/material.lua::KERB',
-             tracks=where(tracks, n('kerb')), sound_ids='surface_offroad', emitter=emitter, level=bed('offroad'), transition=steady + '; ein Streifen unter DWELL wird nicht gehört', fallback='offroad (query.surface)',
-             status='COVERED', owner_pkg='S4-16', evidence='test:tests/audio_surface_matrix.lua::a cut of 0.3 s is heard once'),
+        dict(row_id='G-05', family='ground', real_state='kerb: Kerb-Band, 0,45 m breit hinter dem Fahrbahnrand (die Fahrphysik nennt es off-road; eigener Rollklang seit dem Kerb-Klang)', source='src:game/core/track/material.lua::KERB',
+             tracks=where(tracks, n('kerb')), sound_ids='surface_kerb', emitter=emitter, level=bed('kerb'), transition=steady + '; ein Streifen unter DWELL wird nicht gehört; Straße -> Kerb -> Boden: erst nach DWELL je Klasse',
+             fallback='offroad (query.surface), wenn das Material fehlt; für Drift- und Wetterpegel gilt der Kerb als off-road (ground.is_offroad)', status='COVERED', owner_pkg='S4-16',
+             evidence='test:tests/audio_surface_matrix.lua::three seconds on the kerb are one kerb voice at full level'),
         dict(row_id='G-06', family='ground', real_state='deck: Schulterdeck neben dem Kerb auf einem erhöhten Abschnitt', source='src:game/core/track/material.lua::DECK',
              tracks=where(tracks, n('deck')), sound_ids='surface_offroad', emitter=emitter, level=bed('offroad'), transition=steady, fallback='offroad (query.surface)', status='COVERED', owner_pkg='S4-16',
              evidence='test:tests/audio_surface_matrix.lua::beside the kerb on an elevated run is deck'),
@@ -186,13 +187,13 @@ def rows(facts):
              tracks=where(tracks, n('ground')), sound_ids='surface_offroad', emitter=emitter, level=bed('offroad'), transition=steady, fallback='offroad (query.surface)', status='COVERED', owner_pkg='S4-16',
              evidence='test:tests/audio_surface_matrix.lua::beside the kerb on a flat run is ground'),
         dict(row_id='G-08', family='ground', real_state='Schotter, Sand, Gras: kommt in den Streckendaten nicht vor (material.lua: nichts unterscheidet sie vom Boden)', source='src:game/core/track/material.lua::Gras, gravel and sand do not exist',
-             tracks='', sound_ids='', emitter='', level='', transition='', fallback='kein Klang; der Boden rollt als surface_offroad (G-05 bis G-07)', status='NO_STATE', owner_pkg='S4-16',
+             tracks='', sound_ids='', emitter='', level='', transition='', fallback='kein Klang; der Boden rollt als surface_offroad (G-06, G-07), der Kerb als surface_kerb (G-05)', status='NO_STATE', owner_pkg='S4-16',
              evidence='test:tests/audio_surface_matrix.lua::is not a ground of these tracks'),
         dict(row_id='G-09', family='ground', real_state='Kart nicht am Boden (Sprung, Flug)', source='src:game/core/audio/feedback.lua::k.grounded',
              tracks=where(tracks, lambda t: True), sound_ids='', emitter=emitter, level='Zielpegel 0, die Schleifen blenden mit FADE aus', transition='LINGER hält die Schleife, ein Sprung unter 1,15 s startet keine neue Stimme',
              fallback='-', status='NO_SOUND', owner_pkg='S4-18', evidence='test:tests/audio_surface_matrix.lua::a jump of 0.5 s every 3 s starts one voice'),
         dict(row_id='G-10', family='ground_modifier', real_state='Driften auf road, metal oder offroad', source='src:game/core/audio/feedback.lua::surface_gain', tracks=where(tracks, lambda t: True),
-             sound_ids='drift_loop', emitter='game/core/audio/feedback.lua::step', level='Pegel 0,4 (road), 0,65 (metal), 0,25 (offroad) + 0,1 je Drift-Stufe', transition='die Klasse kommt aus ground.lua (mit DWELL)',
+             sound_ids='drift_loop', emitter='game/core/audio/feedback.lua::step', level='Pegel 0,4 (road), 0,65 (metal), 0,25 (offroad und kerb) + 0,1 je Drift-Stufe', transition='die Klasse kommt aus ground.lua (mit DWELL)',
              fallback='road', status='RESERVED', owner_pkg='S4-17', evidence='src:game/core/audio/feedback.lua::drift_loop'),
         dict(row_id='C-01', family='road_coverage', real_state='DRY: trocken (Wörter der HUD-Anzeige, weather/lines.lua)', source='src:game/core/weather/lines.lua::return "DRY"', tracks=where(tracks, lambda t: True),
              sound_ids='', emitter='game/core/audio/weather.lua::target_of', level='keine Wetterschicht, nur das Rollgeräusch der Klasse', transition='-', fallback='-', status='NO_SOUND', owner_pkg='S4-16',
@@ -219,7 +220,7 @@ def rows(facts):
         dict(row_id='C-08', family='sky', real_state='Dach: Schutzboxen (shelter) der Strecke', source='json:game/content/foundation/weather.json::shelter', tracks=where(tracks, lambda t: t['shelter'] > 0, lambda t: str(t['shelter'])),
              sound_ids='wx_rain_light;wx_rain_heavy', emitter='game/core/audio/weather.lua::target_of', level='Regen unter dem Dach 65 % leiser', transition='mit dem Dachfaktor w.shelter (weich)', fallback='-', status='COVERED',
              owner_pkg='S4-16', evidence='src:tests/weather_audio.lua::under a roof the rain is quieter'),
-        dict(row_id='C-09', family='road_coverage', real_state='neben der Straße (Klasse offroad) oder in der Luft', source='src:game/core/audio/weather.lua::on_road', tracks=where(tracks, lambda t: True), sound_ids='',
+        dict(row_id='C-09', family='road_coverage', real_state='neben der Straße (Klasse offroad oder kerb) oder in der Luft', source='src:game/core/audio/weather.lua::on_road', tracks=where(tracks, lambda t: True), sound_ids='',
              emitter='game/core/audio/weather.lua::target_of', level='Nass- und Schneeschicht Zielpegel 0', transition='Zeitkonstante 0,5 s; die Klasse kommt aus dem einen Emitter (feedback.lua)', fallback='k.surface, wenn keine Klasse übergeben wird',
              status='NO_SOUND', owner_pkg='S4-16', evidence='test:tests/audio_surface_matrix.lua::the committed ground says off-road: no swish'),
         dict(row_id='E-01', family='event', real_state='zone_enter kind=frost (Frostzone betreten)', source='src:game/core/track/zones.lua::frost', tracks=where(tracks, lambda t: bool(t['frost_zones']), lambda t: ','.join(t['frost_zones'])),

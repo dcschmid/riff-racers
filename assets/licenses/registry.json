@@ -181,6 +181,7 @@
         "assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
         "assets/audio/processed/kart/collision/wall_stone_hit_r2.wav",
         "assets/audio/processed/kart/collision/wall_stone_hit_r3.wav",
+        "assets/audio/processed/kart/drift/surface_kerb.wav",
         "assets/audio/processed/kart/landing/landing_heavy.wav",
         "assets/audio/processed/kart/landing/landing_light.wav",
         "assets/audio/processed/kart/landing/landing_medium.wav"
@@ -1012,6 +1013,27 @@
       "license_review": "L36 in docs/engineering/audio-sprint-4/14-licenses.md",
       "runtime_outputs": [
         "assets/audio/processed/race/crowd_finish_swell_r1.wav"
+      ]
+    },
+    {
+      "id": "audio-kerb-62652",
+      "name": "rumble strip exit 41.wav",
+      "creator": "bsumusictech",
+      "website": "Freesound",
+      "url": "https://freesound.org/people/bsumusictech/sounds/62652/",
+      "download": "https://cdn.freesound.org/previews/62/62652_791247-hq.mp3",
+      "license": "CC0-1.0",
+      "license_file": "assets/audio/licenses/CC0-1.0.txt",
+      "source": "assets/audio/source/freesound/62652_791247-hq.mp3",
+      "sha256": "d491a2a28349e68c90cd9d79696465482e8c4c5423f413c94dd55ed387db2459",
+      "original_filename": "rumble strip exit 41.wav",
+      "obtained_filename": "62652_791247-hq.mp3",
+      "modifications": "mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, pitch, gain staging, soft saturation and a raised-cosine loop overlap; exact parameters in recipes.json (surface_kerb.wav)",
+      "provenance_note": "Page text: \"Getting off of I69. Zoom recorder for group JAA.\" (uploaded 2008-11-07, 360 downloads) - a recording made by the uploader's group.",
+      "provenance_risk": "low",
+      "license_review": "L37 in docs/engineering/audio-sprint-4/14-licenses.md",
+      "runtime_outputs": [
+        "assets/audio/processed/kart/drift/surface_kerb.wav"
       ]
     }
   ],

@@ -862,5 +862,13 @@
     "recipe_sha256": "a05e5fdbd664145498acd751947dc860ca8ec7b69e1360253286bad5122d2642",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "2df36a4be996c61b470536b98792e853518ee5cd142889f1e69d866f4a49d89e"
+  },
+  "assets/audio/processed/kart/drift/surface_kerb.wav": {
+    "duration": 1.04,
+    "peak_db": -18.0,
+    "rms_db": -26.52023086394591,
+    "recipe_sha256": "b3fc183608ab0faabe3bfe66c78ac7766c650c0713b5552477d4a69d13482ab8",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "4214a00df898dee287cc7ae39545bb8d1fb8e4d099b2371bb8857becd75eb384"
   }
 }

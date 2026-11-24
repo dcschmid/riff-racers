@@ -1,4 +1,4 @@
--- S4-16: the ground and the weather under a kart, as the sound follows them. What is tested:
+-- S4-16 (and its follow-up, the kerb sound): the ground and the weather under a kart, as the sound follows them. What is tested:
 --   1. the pure rules of game/core/audio/ground.lua: every material of Sprint 3 (track/material.lua) has a sound class, every class a rolling sound; the fallbacks; the dwell, the linger and the fade;
 --   2. the borders, on the REAL geometry of all five tracks, with the REAL emitter (feedback.lua) and the REAL voice service: a graze of the kerb, a weave across the road edge at the frequencies a kart can
 --      physically drive, jitter on an edge, a leave-and-return, a jump, the pit lane, a shortcut route (metal and not metal): how many voices start, how often the sound changes class, how big a step the level takes;
@@ -47,16 +47,24 @@ for class,config in pairs(surfaces) do
     check(def and def.loop and def.category=="sfx","class "..class..": "..config.sound.." is a registered sfx loop")
 end
 for class in pairs(used) do check(surfaces[class]~=nil,"every class a material maps to has a rolling sound: "..class) end
--- the family of the handling: the kerb, the deck and the ground are what query.surface calls off-road, the rest is road (the classes of tests/track_material.lua)
+-- the family of the handling: the kerb, the deck and the ground are what query.surface calls off-road, the rest is road (the classes of tests/track_material.lua); the kerb has a sound of its own
 check(ground.CLASS.asphalt=="road" and ground.CLASS.pit=="road" and ground.CLASS.route=="road" and ground.CLASS.metal=="metal","road materials roll like the road, a metal route like metal")
-check(ground.CLASS.kerb=="offroad" and ground.CLASS.deck=="offroad" and ground.CLASS.ground=="offroad","what the handling calls off-road rolls like off-road")
+check(ground.CLASS.kerb=="kerb" and ground.CLASS.deck=="offroad" and ground.CLASS.ground=="offroad","the kerb rolls like a kerb, the deck and the ground like off-road")
+check(ground.is_offroad("kerb") and ground.is_offroad("offroad") and not ground.is_offroad("road") and not ground.is_offroad("metal") and not ground.is_offroad(nil) and not ground.is_offroad("gravel"),
+    "for everything but the rolling sound the kerb is off the road like the floor; anything unknown is road")
+for material_name,class in pairs(ground.CLASS) do
+    check((material_name=="kerb" or material_name=="deck" or material_name=="ground")==ground.is_offroad(class),"the family of "..material_name.." follows the handling's off-road words")
+end
+check(surfaces.kerb and surfaces.kerb.sound=="surface_kerb" and registry.surface_kerb.loop and registry.surface_kerb.asset:find("surface_kerb",1,true),"the kerb has its own registered loop")
+check(surfaces.kerb.gain>=surfaces.offroad.gain*.9 and surfaces.kerb.gain<=surfaces.offroad.gain*1.5,"and it is not quieter than the floor, not much louder")
 -- gravel, sand and grass are not grounds of these tracks: no class, no sound
 for _,word in ipairs({"gravel","sand","grass","dirt","snow","ice"}) do check(ground.CLASS[word]==nil,word.." is not a ground of these tracks (material.lua)") end
 -- fallbacks
 check(ground.class_of(nil,nil)=="road" and ground.class_of(nil,"road")=="road" and ground.class_of(nil,"offroad")=="offroad","no material: the handling's word, else the road")
 check(ground.class_of("lava","offroad")=="offroad" and ground.class_of("lava","road")=="road" and ground.class_of("lava",nil)=="road","an unknown material falls back the same way")
 check(ground.class_of(42,nil)=="road" and ground.class_of({},"offroad")=="offroad" and ground.class_of("metal","offroad")=="metal","a material of the wrong type is unknown; a known one wins over the word")
-check(ground.class_of("kerb",nil)=="offroad" and ground.class_of("pit",nil)=="road","the materials map as documented")
+check(ground.class_of("kerb",nil)=="kerb" and ground.class_of("deck",nil)=="offroad" and ground.class_of("pit",nil)=="road","the materials map as documented")
+check(ground.class_of("kerb","road")=="kerb" and ground.class_of("kerb","offroad")=="kerb","a known material wins over the handling's word: the kerb is the kerb")
 -- dwell
 local g=ground.new()
 check(ground.commit(g,"offroad",DT)=="offroad","the first sample of a race is taken at once")
@@ -176,36 +184,51 @@ for _,id in ipairs(IDS) do
     check(edge>half-.1 and edge<half+.2 and near(kerb_end-edge,.45,.12),id..": the real borders: road edge at half width "..string.format("%+.3f",edge-half)..", the kerb is "..string.format("%.3f",kerb_end-edge).." m wide")
     check(flat and elevated,id..": the track has a flat place and an elevated one with the borders asphalt / kerb / ground and asphalt / kerb / deck")
     local function report(name,out)
-        if TRACE then print(string.format("%-17s %-34s road %d off %d metal %d starts, class changes %d, stops %d, steps %.3f/%.3f",id,name,starts_of(out,"road"),starts_of(out,"offroad"),starts_of(out,"metal"),out.changes,out.stops,out.step.road or 0,out.step.offroad or 0)) end
+        if TRACE then print(string.format("%-17s %-34s road %d kerb %d off %d metal %d starts, class changes %d, stops %d, steps %.3f/%.3f/%.3f",id,name,starts_of(out,"road"),starts_of(out,"kerb"),starts_of(out,"offroad"),starts_of(out,"metal"),out.changes,out.stops,out.step.road or 0,out.step.kerb or 0,out.step.offroad or 0)) end
     end
     -- a graze of the kerb for 0.08 s (shorter than the dwell): nothing is heard, no voice starts
     local graze=play(t,6,function(time) return (time>2 and time<2.08) and edge+.2 or 0 end,nil,flat)
     report("graze 0.08 s",graze)
-    check(graze.changes==0 and starts_of(graze,"offroad")==0 and (graze.peak.offroad or 0)<ground.SILENT,id..": a graze of the kerb is not heard (peak "..tostring(graze.peak.offroad)..")")
+    check(graze.changes==0 and starts_of(graze,"kerb")==0 and starts_of(graze,"offroad")==0 and (graze.peak.kerb or 0)<ground.SILENT and (graze.peak.offroad or 0)<ground.SILENT,id..": a graze of the kerb is not heard (peak "..tostring(graze.peak.kerb)..")")
     -- a kerb cut of 0.3 s is a change: one start, no step bigger than the fade allows
     local cut=play(t,8,function(time) return (time>2 and time<2.3) and edge+.2 or 0 end,nil,flat)
     report("kerb cut 0.3 s",cut)
-    check(cut.changes==2 and starts_of(cut,"offroad")==1 and (cut.peak.offroad or 0)>.2,id..": a cut of 0.3 s is heard once ("..cut.changes.." changes, peak "..tostring(cut.peak.offroad)..")")
-    check((cut.step.offroad or 0)<=.1 and (cut.step.road or 0)<=.1,id..": every level moves in steps of at most 0.1 per tick")
+    check(cut.changes==2 and starts_of(cut,"kerb")==1 and starts_of(cut,"offroad")==0 and (cut.peak.kerb or 0)>.2 and (cut.peak.offroad or 0)<ground.SILENT,id..": a cut of 0.3 s is the kerb, heard once ("..cut.changes.." changes, peak "..tostring(cut.peak.kerb)..")")
+    check((cut.step.kerb or 0)<=.1 and (cut.step.road or 0)<=.1,id..": every level moves in steps of at most 0.1 per tick")
+    -- riding the kerb for 3 s (the racing line over it): the kerb sound, once, and only the kerb: not the floor's rattle, no second voice for the same ground
+    local ride=play(t,10,function(time) return (time>2 and time<5) and edge+.2 or 0 end,nil,flat)
+    report("ride the kerb 3 s",ride)
+    check(ride.changes==2 and ride.classes.kerb and not ride.classes.offroad and starts_of(ride,"kerb")==1 and starts_of(ride,"offroad")==0 and (ride.peak.kerb or 0)>.8,id..": three seconds on the kerb are one kerb voice at full level ("..tostring(ride.peak.kerb)..")")
+    check((ride.peak.offroad or 0)<ground.SILENT and (ride.step.kerb or 0)<=.1,id..": and the floor's rattle is not heard on the kerb")
+    -- leaving over the kerb at the speed a kart crosses it (lateral speed 1.5 / 3 / 6 m/s: the kerb is under the kart for 0.30 / 0.15 / 0.075 s): the ground the kart reaches is what is heard at the end;
+    -- the kerb is heard on the way out only if the kart stays on it for the dwell, and nothing restarts
+    for _,speed in ipairs({1.5,3,6}) do
+        local out=play(t,10,function(time) return time<2 and 0 or math.min(edge+3,(time-2)*speed+edge-1.0) end,nil,flat)
+        report(string.format("leave at %.1f m/s",speed),out)
+        check(out.classes.offroad and starts_of(out,"offroad")==1 and starts_of(out,"kerb")<=1 and starts_of(out,"road")<=1 and out.stops<=starts_of(out,"road")+starts_of(out,"kerb")+starts_of(out,"offroad")-1,id..string.format(": leaving at %.1f m/s lands on the floor, one voice per ground, the grounds left are stopped once they have lingered (%d/%d/%d starts, %d stops)",speed,starts_of(out,"road"),starts_of(out,"kerb"),starts_of(out,"offroad"),out.stops))
+        check((out.step.road or 0)<=.1 and (out.step.kerb or 0)<=.1 and (out.step.offroad or 0)<=.1,id..string.format(": leaving at %.1f m/s: every level moves in steps of at most 0.1 per tick",speed))
+        if speed==1.5 then check((out.peak.kerb or 0)>.3,id..": a slow crossing is heard as the kerb ("..tostring(out.peak.kerb)..")") end
+        if speed==6 then check((out.peak.kerb or 0)<.3,id..": a fast crossing hardly shows the kerb ("..tostring(out.peak.kerb)..")") end
+    end
     -- weaving over the edge at the frequencies the kart can drive: road <-> kerb (0.6 m) and road <-> ground (3 m); the sound changes class with the kart, but no voice is restarted
     for _,weave in ipairs({{"road<->kerb 1.0 Hz",.3,1.0,"steady"},{"road<->kerb 1.7 Hz",.3,1.7,"steady"},{"road<->ground 0.77 Hz",1.5,.77,"steady"},{"road<->ground 0.4 Hz",1.5,.4,"visits"}}) do
-        local out=play(t,20,function(time) return edge+weave[2]*math.sin(TWO_PI*weave[3]*time) end,nil,flat)
+        local out=play(t,20,function(time) return edge+weave[2]*math.sin(TWO_PI*weave[3]*time-math.pi/2) end,nil,flat)      -- starts on the road (a weave that starts exactly on the border would start on the kerb)
         report(weave[1],out)
         check(weave[3]<=max_weave(weave[2])+.01,id..": "..weave[1].." is a weave a kart can drive")
         if weave[4]=="steady" then
             -- the ground that was left is back before its voice has faded out and lingered (about 1.15 s): nothing restarts
-            check(starts_of(out,"road")<=1 and starts_of(out,"offroad")<=1 and out.stops==0,id..": "..weave[1]..": no voice starts twice and none stops ("..starts_of(out,"road").."/"..starts_of(out,"offroad").." starts, "..out.stops.." stops)")
+            check(starts_of(out,"road")<=1 and starts_of(out,"kerb")<=1 and starts_of(out,"offroad")<=1 and out.stops==0,id..": "..weave[1]..": no voice starts twice and none stops ("..starts_of(out,"road").."/"..starts_of(out,"kerb").."/"..starts_of(out,"offroad").." starts, "..out.stops.." stops)")
         else
             -- a ground that was left for longer than the fade and the linger (1.25 s here) is stopped, and starts again when the kart comes back: one start per visit, never more
             local visits=math.floor(weave[3]*20)+1
-            check(starts_of(out,"road")<=visits and starts_of(out,"offroad")<=visits and out.stops<=starts_of(out,"road")+starts_of(out,"offroad"),id..": "..weave[1]..": one start per visit at most ("..starts_of(out,"road").."/"..starts_of(out,"offroad").." starts for "..visits.." visits)")
+            check(starts_of(out,"road")<=visits and starts_of(out,"kerb")<=visits and starts_of(out,"offroad")<=visits and out.stops<=starts_of(out,"road")+starts_of(out,"kerb")+starts_of(out,"offroad"),id..": "..weave[1]..": one start per visit at most ("..starts_of(out,"road").."/"..starts_of(out,"kerb").."/"..starts_of(out,"offroad").." starts for "..visits.." visits)")
         end
-        check((out.step.road or 0)<=.1 and (out.step.offroad or 0)<=.1,id..": "..weave[1]..": every level moves in steps of at most 0.1 per tick")
+        check((out.step.road or 0)<=.1 and (out.step.kerb or 0)<=.1 and (out.step.offroad or 0)<=.1,id..": "..weave[1]..": every level moves in steps of at most 0.1 per tick")
     end
     -- a weave no kart can drive (24 g): the voices still do not restart
-    local wild=play(t,20,function(time) return edge+1.5*math.sin(TWO_PI*2*time) end,nil,flat)
+    local wild=play(t,20,function(time) return edge+1.5*math.sin(TWO_PI*2*time-math.pi/2) end,nil,flat)
     report("2 Hz x 3 m (impossible)",wild)
-    check(starts_of(wild,"road")<=1 and starts_of(wild,"offroad")<=1 and wild.stops==0,id..": even a weave of 24 g restarts no voice")
+    check(starts_of(wild,"road")<=1 and starts_of(wild,"kerb")<=1 and starts_of(wild,"offroad")<=1 and wild.stops==0,id..": even a weave of 24 g restarts no voice")
     -- jitter of 3 cm on the road edge and on the kerb/ground border: the sound never changes class
     for _,edge in ipairs({{"jitter on the road edge",edge},{"jitter on kerb/ground",kerb_end}}) do
         local out=play(t,20,function(time) return edge[2]+.03*math.sin(TWO_PI*17*time+math.sin(time*7)) end,nil,flat)
@@ -219,9 +242,21 @@ for _,id in ipairs(IDS) do
     -- the elevated run: the deck beside the kerb is the same sound as the ground
     local deck=play(t,6,function(time) return time>2 and half_e+1.5 or 0 end,nil,elevated)
     report("deck",deck)
-    check(deck.material.deck and deck.classes.offroad and not deck.material.ground,id..": beside the kerb on an elevated run is deck, and it rolls like off-road")
+    check(deck.material.deck and deck.classes.offroad and not deck.classes.kerb and not deck.material.ground,id..": beside the kerb on an elevated run is deck, and it rolls like off-road, not like the kerb")
     local floor=play(t,6,function(time) return time>2 and kerb_end+1 or 0 end,nil,flat)
-    check(floor.material.ground and floor.classes.offroad,id..": beside the kerb on a flat run is ground, and it rolls like off-road")
+    check(floor.material.ground and floor.classes.offroad and not floor.classes.kerb,id..": beside the kerb on a flat run is ground, and it rolls like off-road, not like the kerb")
+    -- the drift loop is as loud on the kerb as on the floor (for everything but the rolling sound the kerb is off the road)
+    local function drift_level(lateral)
+        local levels,real_set,real_start,handles={}, audio.set_loop_gain, audio.start_loop,{}
+        audio.start_loop=function(sound,owner) local h=real_start(sound,owner);if h then handles[h]=sound end;return h end
+        audio.set_loop_gain=function(h,gain,...) if handles[h]=="drift_loop" then levels[#levels+1]=gain end;return real_set(h,gain,...) end
+        local out=play(t,6,function() return lateral end,function(_,k) k.drifting=true;k.drift_tier=0 end,flat)
+        audio.set_loop_gain,audio.start_loop=real_set,real_start
+        return levels[#levels],out
+    end
+    local on_kerb,kerb_run=drift_level(edge+.2)
+    local on_floor,floor_run=drift_level(kerb_end+1)
+    check(kerb_run.classes.kerb and floor_run.classes.offroad and on_kerb and on_floor and near(on_kerb,.25,1e-9) and near(on_floor,.25,1e-9),id..": the drift loop is as loud on the kerb as on the floor ("..tostring(on_kerb).."/"..tostring(on_floor)..")")
     -- the air: a grounded flicker and a jump of 0.5 s every 3 s start the rolling sound once
     local flicker=play(t,20,function() return 0 end,function(_,k,time) k.grounded=math.sin(TWO_PI*4*time)>0 end,flat)
     check(starts_of(flicker,"road")==1 and flicker.stops==0,id..": a 4 Hz flicker of the ground contact starts one voice")
@@ -391,6 +426,12 @@ do
     -- beside the road, in the air: nothing
     run(state,s,4,"offroad")
     check(state.loops.snow.gain<.02,"the committed ground says off-road: no swish")
+    run(state,s,4,"road");run(state,s,4,"kerb")
+    check(state.loops.snow.gain<.02,"the committed ground says kerb: it is off the road like the floor, no swish")
+    for _,sec in ipairs(z.sec) do sec.ice=0;sec.snow={0,0};sec.packed={0,0};sec.wet={.9,.9} end
+    run(state,s,4,"road");check(state.loops.tire.gain>.4,"the wet hiss is back on the road ("..state.loops.tire.gain..")")
+    run(state,s,4,"kerb");check(state.loops.tire.gain<.02,"and gone on the kerb ("..state.loops.tire.gain..")")
+    for _,sec in ipairs(z.sec) do sec.ice=0;sec.snow={.8,.8};sec.packed={.8,.8};sec.wet={.9,.9} end
     run(state,s,4,"road");s.karts[1].grounded=false;run(state,s,4,"road")
     check(state.loops.snow.gain<.02,"in the air: no swish")
     -- without the committed class the kart's own surface word decides (the old call)
@@ -428,7 +469,7 @@ if not SKIP_REAL_LAP then
         audio.attach("race","main:/main#")
         local state,reference={}, {}
         local ticks,worst,changes=0,0,0
-        local ref={road=0,metal=0,offroad=0}
+        local ref={road=0,metal=0,offroad=0,kerb=0}
         local result=harness.run{world=t.world,track=t.track,laps=1,max_time=330,on_tick=function(session,k,tick)
             if not state.s then state.s=feedback.bind(session,1,{discovered={},remix={},routes={}}) end
             feedback.step(state.s,session,DT)

@@ -7,6 +7,7 @@ local audio=require "game.core.audio.service"
 local events=require "game.core.audio.events"
 local listener=require "game.core.audio.listener"
 local lines=require "game.core.weather.lines"
+local classes=require "game.core.audio.ground"
 local M={}
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
@@ -59,7 +60,7 @@ local function target_of(session,state,ground)
     out.rain_light=step(rain,.02,.30)*(1-step(rain,.45,.85))*.9*roof
     out.rain_heavy=step(rain,.30,.85)*roof
     local speed=clamp((k.speed-3)/24,0,1)
-    local on_road=(k.grounded and (ground or k.surface)~="offroad") and 1 or 0
+    local on_road=(k.grounded and not classes.is_offroad(ground or k.surface)) and 1 or 0     -- the kerb is off the road like the floor: it has its own rolling sound, not its own weather
     local wet,snow=road_under(session,w,k,state.local_road)
     state.wet,state.snow=wet,snow                                       -- what the layers follow now (the debug line AUDIO_GROUND prints them next to the global weather)
     local snowy=snow>.1
