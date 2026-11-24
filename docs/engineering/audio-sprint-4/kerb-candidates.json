@@ -62,9 +62,9 @@
       "sha256": "694502cd9728d7d3a950cfd58b31b52525c2980f308cc20295e06368d5fb4116"
     },
     "kerb_rumble": {
-      "approved": false,
+      "approved": true,
       "file": "root/assets/audio/processed/kerb-candidates/kerb_rumble.wav",
-      "listening": "pending",
+      "listening": "owner_approved_provisional",
       "listening_level_match_db": 0.0,
       "measure": {
         "a_weighted_rms_db": -36.32,
@@ -302,6 +302,13 @@
     "104634": "cognito perceptu, a sedan over rumble strips: 20-80 Hz carries all the energy and the uploader's own comment says the rumbles distort",
     "176215": "sengjinn, a pass-by over rumble strips: broadband road noise without pulse structure, the level moves 10 dB within a second (not loopable)"
   },
+  "owner_approval": {
+    "date": "2026-11-24",
+    "provisional": true,
+    "scope": "the listening files laid out at that time (build/audio-evidence-s416-kerb, s412, s415-listen)",
+    "variant_named": null,
+    "wording": "h\u00f6r proben sind erstmal freigegeben"
+  },
   "schema": 1,
   "source": {
     "author": "bsumusictech",
@@ -316,7 +323,7 @@
     "title": "rumble strip exit 41.wav",
     "url": "https://freesound.org/people/bsumusictech/sounds/62652/"
   },
-  "status": "candidates; not heard by the author, the owner has not heard them; nothing here is a verdict",
+  "status": "candidates; the author has not heard them. The owner approved the listening samples on 2026-11-24 (\"h\u00f6r proben sind erstmal freigegeben\", provisional, no variant named): the wired kerb_rumble is marked, the others stay pending",
   "ticks": {
     "member": "Audio/impactWood_light_000.ogg",
     "pack": "audio-impact-sounds (Kenney Impact Sounds, CC0, L32)",

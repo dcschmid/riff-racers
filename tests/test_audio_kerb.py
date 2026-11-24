@@ -112,12 +112,18 @@ class Reproducible(unittest.TestCase):
         ticks = (kerb_sound.LOOP_S - kerb_sound.CROSSFADE_S) / kerb_sound.PERIOD_S
         self.assertAlmostEqual(kerb_sound.TICKS_PER_LOOP, ticks, places=6)
 
-    def test_the_ledger_does_not_claim_a_hearing(self):
+    def test_the_ledger_says_what_the_owner_approved_and_nothing_more(self):
         ledger = read('docs/engineering/audio-sprint-4/kerb-candidates.json')
-        self.assertIn('not heard', ledger['status'])
+        self.assertIn('author has not heard', ledger['status'], 'I have not heard them; the approval is the owner\'s')
+        approval = ledger['owner_approval']
+        self.assertEqual('2026-11-24', approval['date'])
+        self.assertEqual('hör proben sind erstmal freigegeben', approval['wording'])
+        self.assertIsNone(approval['variant_named'], 'the owner named no variant: only the wired one is marked')
+        self.assertTrue(approval['provisional'])
         for cid, candidate in ledger['candidates'].items():
-            self.assertEqual('pending', candidate['listening'], cid)
-            self.assertIs(False, candidate['approved'], cid)
+            wired = cid == kerb_sound.WIRED
+            self.assertEqual('owner_approved_provisional' if wired else 'pending', candidate['listening'], cid)
+            self.assertIs(wired, candidate['approved'], cid)
 
 
 if __name__ == '__main__':

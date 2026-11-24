@@ -220,6 +220,15 @@ def cmd_build(args):
                         'rate_hz': round(1 / PERIOD_S, 2)},
               'candidates': render_all(store), 'existing': existing_loops()}
     ledger['listening_set'] = listening_set(store, ledger)
+    # what the owner said about the listening samples is kept across a rebuild (it is not something this tool can know)
+    if LEDGER.exists():
+        before = json.loads(LEDGER.read_text())
+        for key in ('owner_approval', 'status'):
+            if key in before:
+                ledger[key] = before[key]
+        for cid, c in ledger['candidates'].items():
+            old = before.get('candidates', {}).get(cid, {})
+            c['listening'], c['approved'] = old.get('listening', c['listening']), old.get('approved', c['approved'])
     LEDGER.write_text(json.dumps(ledger, indent=2, sort_keys=True) + '\n')
     for cid, c in ledger['candidates'].items():
         m = c['measure']

@@ -191,7 +191,7 @@ Es spielt die beiden Schleifen mit **Pegel und Tonhöhe, die der echte `engine.l
 
 ## 10. S4-12: Motor-Kurven, Lastwechsel, Kart-Timbre
 
-Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen in **`engine-tuning-notes.md`**; hier die Kurzfassung. **Kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Das Hörurteil (Kurz-, Langfahrt und Kart-Timbre) ist offen beim Inhaber: Status `PARTIAL` bis dahin.
+Stand 2026-11-23. Die Messungen, Entscheidungen und verworfenen Optionen stehen in **`engine-tuning-notes.md`**; hier die Kurzfassung. **Kein neues Asset, keine Änderung an `game.project`, Gameplay, Fahrphysik, Pit oder Rewind.** Das Hörurteil (Kurz-, Langfahrt und Kart-Timbre): **Hörproben vom Inhaber am 2026-11-24 freigegeben („hör proben sind erstmal freigegeben“, vorläufig: „erstmal“; keine Fassung bevorzugt genannt)** → Status `PASS` (vorläufig; war `PARTIAL` bis 2026-11-24).
 
 ### 10.1 Befund (echte Engine-Runde, 262 s, AI-Fahrer)
 
@@ -245,7 +245,7 @@ Zwei Läufe: **Lauf A** mit den Kurven (vor den Kart-Profilen), **Lauf B** mit d
 
 ### 10.6 Risiken und offene Punkte
 
-1. **Hörurteil offen** (Kurz- und Langfahrt); die Hörproben liegen in `build/audio-evidence-s412/` (`engine-tuning-notes.md` §8).
+1. **Hörurteil:** Hörproben vom Inhaber am 2026-11-24 freigegeben („hör proben sind erstmal freigegeben“, vorläufig: „erstmal“; keine Fassung bevorzugt genannt) (Kurz- und Langfahrt, Kart-Timbre; Dateien in `build/audio-evidence-s412/`, `engine-tuning-notes.md` §8). Gehört habe ich sie nicht; die Freigabe ist die des Inhabers.
 2. **Menschenfahrt** (langsame Kurven, Stillstand, Randstein-Flattern) ist `NOT MEASURED`: die Daten sind vom AI-Bot.
 3. Das Offline-Modell lässt Defold-Mischer und Gruppenpegel weg; Spiel-Mitschnitt: `build/audio-evidence-s412-smoke/race-music0.wav`.
 4. **Koop, Rewind-Wiedergabe, Gegner-Motor**: unverändert, im Engine-Lauf wie bisher `NOT TESTED` (Rewind und Koop sind nur in den Lua-Tests abgedeckt).

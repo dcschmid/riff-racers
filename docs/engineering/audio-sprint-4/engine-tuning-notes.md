@@ -123,10 +123,10 @@ Worauf zu hören ist: (1) **Pumpen** bei kurzen Gas-aus-Phasen (die Hauptänderu
 
 ## 9. Offen
 
-* **Hörurteil** (Kurz- und Langfahrt): offen beim Inhaber.
+* **Hörurteil** (Kurz- und Langfahrt): Hörproben vom Inhaber am 2026-11-24 freigegeben („hör proben sind erstmal freigegeben“, vorläufig: „erstmal“; keine Fassung bevorzugt genannt).
 * **Menschenfahrt** (langsame Kurven, Stillstand, Kantenflattern): `NOT MEASURED`.
 * **Mittlerer Pegel +0,6 dBA** der Runde gegenüber S4-11: das ist die langsamere Gas-Freigabe (das Gas bleibt länger oben) und die höhere Tonhöhe (A-Bewertung); falls der Motor jetzt zu laut wirkt, ist die Abhilfe ein Registerpegel in `sounds.json` (`engine_low`/`engine_high`, je 0,6/0,55), nicht die Kurve.
-* **Kart-Timbre:** Hörurteil offen (§10); Rücknahme in einem Handgriff.
+* **Kart-Timbre:** Hörproben vom Inhaber freigegeben (2026-11-24, vorläufig, siehe oben); Rücknahme weiter in einem Handgriff (§10).
 
 ## 10. Kart-Timbre (nach Übergabe der Entscheidung durch den Inhaber)
 
@@ -152,5 +152,5 @@ Der Inhaber hat die Entscheidung an Claude übergeben („wenn du da was selbst�
 .cache/ui-qa/bin/python tools/audio_pipeline/engine_reference.py build/audio-evidence-s412 --name timbre-light --profile light --fixture <aufnahme.csv> --seconds 28
 ```
 
-**Offen:** das Hörurteil des Inhabers; **Rücknahme** (ein Handgriff): in `racers.json` alle `audio_profile` auf `standard` setzen und `presentation_assets.build()` laufen lassen (oder `git revert` des S4-12-Timbre-Commits). Die Profile `light`/`heavy` können dann stehen bleiben oder aus `engines.json` entfernt werden (`./tools/audio generate`).
+**Offen:** nichts mehr vom Hörurteil (Hörproben am 2026-11-24 vorläufig freigegeben); **Rücknahme** (ein Handgriff): in `racers.json` alle `audio_profile` auf `standard` setzen und `presentation_assets.build()` laufen lassen (oder `git revert` des S4-12-Timbre-Commits). Die Profile `light`/`heavy` können dann stehen bleiben oder aus `engines.json` entfernt werden (`./tools/audio generate`).
 

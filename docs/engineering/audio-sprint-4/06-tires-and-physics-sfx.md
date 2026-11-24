@@ -2,7 +2,7 @@
 
 Dieses Dokument wächst mit den Paketen des Teilbereichs D (S4-16 bis S4-19). Der erste Abschnitt ist **S4-16: Oberflächen- und Wetteraudio-Matrix**; die Abschnitte für Reifenrollen/Drift/Bremsen (S4-17), Sprung/Flug/Landung (S4-18) und Kollisionen (S4-19) stehen dort, wo diese Pakete sie anlegen.
 
-Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln. Gehört ist nichts: jedes „klingt“ unten ist eine Rechnung oder eine Zahl, kein Hörurteil.
+Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln. Gehört habe ich nichts: jedes „klingt“ unten ist eine Rechnung oder eine Zahl. Die Hörproben (Kerb-Dateien, S4-12 und S4-15) hat der Inhaber am 2026-11-24 vorläufig freigegeben („hör proben sind erstmal freigegeben“).
 
 ---
 
@@ -16,7 +16,7 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 2. **Änderung:** ein einziger Bodenkontakt-Emitter bleibt (`feedback.lua`), liest jetzt die Sprint-3-Klasse und bekommt **Mindestdauer** (0,10 s), **Nachlauf** (0,5 s) und **Rückfälle** (`ground.lua`); die Wetterschichten (`weather.lua`) lesen die **lokale Fahrbahn** (dieselben Zahlen wie Grip und HUD) und fragen die Klasse des einen Emitters. Kein neuer Klang, kein neuer Emitter, kein Eingriff in Fahrphysik, Wetter oder Rennen.
 3. **Gemessen:** 261 Prüfungen im Referenz-Lua (245 in der LuaJIT-Spur der Engine), darunter alle Grenzszenarien auf der **echten** Geometrie der fünf Strecken, echte Runden auf allen fünf (der Rollpegel ist bitgleich zum alten Verhalten) und die Isolation der Simulation; **15 Gegenproben**, die alle fallen; im alten Emitter dieselben Szenarien: §6.2.
 4. **In der echten Engine:** Grenzversuche mit dem echten Bullet-Kart auf allen fünf Strecken (6 Überfahrten des Fahrbahnrands je Strecke, 12 Klassenwechsel für 12 echte Wechsel, keine zusätzlichen), Wetterfahrten unter Starkregen und Schnee (lokale Fahrbahn gelesen, Rückfall bei gesperrtem Wetter), ein volles Rennen mit Mitschnitt: ohne Engine-Fehler, ohne Stimmen-Leck, §6.4.
-5. **Offen / nicht belegt:** **kein Hörurteil**; Absorption eines Kerb-Streifens ist in der Engine bei `a9a34ad` nicht aufgetreten (Szenarien auf der echten Geometrie belegen sie; die Neuaufnahme nach dem Kerb-Klang zählt einmal einen absorbierten Wechsel: §10.4); wie Menschen den Kerb befahren, ist nicht gemessen; kein eigener Eisklang (S4-26); Rewind-Wiedergabe nicht in der Engine geprüft (§8).
+5. **Offen / nicht belegt:** **kein eigenes Hörurteil von mir** (die Hörproben des Kerbs hat der Inhaber am 2026-11-24 vorläufig freigegeben, §10.5; das Verhalten an den Grenzen und die Wetterschichten hat keine Hörprobe); Absorption eines Kerb-Streifens ist in der Engine bei `a9a34ad` nicht aufgetreten (Szenarien auf der echten Geometrie belegen sie; die Neuaufnahme nach dem Kerb-Klang zählt einmal einen absorbierten Wechsel: §10.4); wie Menschen den Kerb befahren, ist nicht gemessen; kein eigener Eisklang (S4-26); Rewind-Wiedergabe nicht in der Engine geprüft (§8).
 6. **Freigaben:** keine. `game.project` unberührt, kein neues Asset, kein globales Limit. (Stand des Pakets bei `a9a34ad`. **Danach** hat der Auftraggeber den Kerb-Klang verlangt: das ist ein neues Asset und steht in §10.)
 7. **Rollback:** `git revert` der S4-16-Commits (§9).
 
@@ -169,7 +169,7 @@ Mikro-Benchmark (LuaJIT `-joff`, neunmal 200 000 Schritte, abwechselnd alt/neu, 
 
 ### 8. Risiken und offene Punkte
 
-* **Nicht gehört.** Der Pegel des Rollklangs ist bitgleich zum alten Verhalten, solange das Kart auf einem Boden bleibt; hörbar ändert sich nur das Verhalten an Grenzen (Streifen unhörbar, keine Neustarts) und die Wetterschichten dort, wo die lokale Fahrbahn vom globalen Wert abweicht (Dach, Rennlinie, Eisfleck). Ob das gut klingt, entscheidet nur das Ohr: `NOT TESTED`.
+* **Von mir nicht gehört** (die Hörproben des Kerbs sind vorläufig freigegeben, das Verhalten an den Grenzen und die Wetterschichten hatten keine Hörprobe). Der Pegel des Rollklangs ist bitgleich zum alten Verhalten, solange das Kart auf einem Boden bleibt; hörbar ändert sich nur das Verhalten an Grenzen (Streifen unhörbar, keine Neustarts) und die Wetterschichten dort, wo die lokale Fahrbahn vom globalen Wert abweicht (Dach, Rennlinie, Eisfleck). Ob das gut klingt, entscheidet nur das Ohr: `NOT TESTED`.
 * **`DWELL` und `LINGER` sind gewählt, nicht an Menschen gemessen.** Wie Menschen den Kerb befahren, ist `NOT MEASURED`.
 * **Der Kerb klang wie der Boden** (`surface_offroad`), solange es kein Asset dafür gab: das ist durch §10 erledigt (eigene Klasse, eigene Schleife, der Auftraggeber hat es verlangt).
 * **Eis:** `ICE` und die drei Frostzonen von Frostfire Run haben **keinen eigenen Klang** (der Schneeklang trägt, ein Eisfleck zählt wie Schnee); `zone_enter` hat keinen Verbraucher. Das gehört nach S4-26 (GM-DRF-08).
@@ -267,7 +267,7 @@ Lesart: das echte Kart wird auf dem Kerb **gehört** (in jedem der neun Läufe 4
 
 #### 10.5 Hörprobe und wie man tauscht
 
-**Nicht gehört.** Der Kerb-Klang ist ein Kandidat: Ledger `kerb-candidates.json` (`listening: pending`, `approved: false`). Drei Fassungen, untereinander pegelgleich (A-gewichtet auf `kerb_rumble` abgeglichen, auf dem Spielpegel 0,32 und +20 dB über Spiel wie die früheren Hörproben), in `build/audio-evidence-s416-kerb/`:
+**Freigabe:** der Inhaber hat die Hörproben am 2026-11-24 freigegeben („hör proben sind erstmal freigegeben“; welche Fassung er bevorzugt, hat er nicht gesagt, deshalb bleibt die verdrahtete `kerb_rumble`; von mir nicht gehört). Ledger `kerb-candidates.json`: `kerb_rumble` `owner_approved_provisional`, die beiden anderen `pending`. Drei Fassungen, untereinander pegelgleich (A-gewichtet auf `kerb_rumble` abgeglichen, auf dem Spielpegel 0,32 und +20 dB über Spiel wie die früheren Hörproben), in `build/audio-evidence-s416-kerb/`:
 
 * `kerb_rumble-speed.wav` (die verdrahtete Fassung über den Tempo-Bereich, Tonhöhe 0,90 bis 1,15), `kerb_rumble-in-context.wav` (Straße → Kerb → Boden → Kerb → Straße mit den echten 0,15-s-Überblendungen, Boden und Straße mit ihrem Spielpegel) und **`kerb_rumble-with-engine.wav`** (dasselbe unter den beiden Motorschichten bei 30 m/s, mit den Spielpegeln: das beantwortet, ob der Kerb im Rennen zu hören ist; **ein Modell**, kein Spielmitschnitt, gesamt 8 dB leiser als die anderen Dateien, damit nichts übersteuert);
 * dieselben drei für `kerb_ticks` (nur die Schläge, heller, ohne Aufnahme) und `kerb_deep` (die Aufnahme bei 97 Hz, schwerer, am tiefsten).
@@ -276,7 +276,7 @@ Lesart: das echte Kart wird auf dem Kerb **gehört** (in jedem der neun Läufe 4
 
 #### 10.6 Risiken und offene Punkte (Kerb-Klang)
 
-* **Nicht gehört**, und die Wahl der Fassung ist meine, nicht die des Ohrs. Die Schlagrate (43,3 Hz) und die Tonhöhe des Körpers (146 Hz) sind Stilentscheidungen, kein gemessener Rüttelabstand des Spiels.
+* **Von mir nicht gehört**, und die Wahl der Fassung ist meine; die Hörproben hat der Inhaber vorläufig freigegeben, ohne eine Fassung zu nennen. Die Schlagrate (43,3 Hz) und die Tonhöhe des Körpers (146 Hz) sind Stilentscheidungen, kein gemessener Rüttelabstand des Spiels.
 * **Die Schläge sind meine Abfolge**, nur das Korn und der Körper sind Aufnahmen (CC0). Die Schlagrate folgt dem Tempo nur über die Tonhöhe der Schleife (0,9 bis 1,15), nicht über einen Rüttelabstand.
 * **Herkunft:** CC0-Etikett, die Urheberkette der Aufnahme 62652 ist nicht geprüft (**L37**, REVIEW, geringes Risiko). Credits: `game/content/credits.json` nennt den Urheber (der Credits-Bildschirm hat dadurch einen Eintrag mehr).
 * **Speicher:** eine Schleife von 22 KB (Vorbis) und 92 KB (WAV im Repository); `./tools/riff-capacity report` (nach dem Kerb): `sound.max_component_count` **153 von 192** (79,7 %, **OK**; der Kerb trägt `a_surface_kerb_0_0` und `_0_1` bei; die 149 aus S4-09 sind ein älterer Stand, die Differenz habe ich nicht aufgeschlüsselt) und `sound.max_sound_data` **113 von 128** (88,3 %, WARN wie vorher bei 112 von 128: eine Datei mehr). **Danach hat der Inhaber die Anhebung auf 160 freigegeben** („freigegeben“, 2026-11-24, `00-scope-and-safety.md` A-13): eine Zeile `max_sound_data = 160` in `[sound]` von `game.project` (mit `riff-capacity apply`, Rücknahme `riff-capacity rollback`); neu gebaut 113 von 160 (70,6 %), **OK**; danach `./tools/validate --quick` grün (762 Python-Tests, alle Lua-Module) und ein volles Rennen `AUDIO PLAYBACK PASS` (Spitze −11,0 dBFS, 0 übersteuerte Samples, 0 Fehlerzeilen, `voice_audit=ok`, Audio-Schritt im Mittel 0,180 ms, p95-Bucket 0,5 ms; ein Einzellauf).
