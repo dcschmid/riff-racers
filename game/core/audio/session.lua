@@ -1,6 +1,7 @@
 local audio=require "game.core.audio.service"
 local engine=require "game.core.audio.engine"
 local feedback=require "game.core.audio.feedback"
+local air=require "game.core.audio.air"
 local ambience=require "game.core.audio.ambience"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
@@ -20,7 +21,7 @@ function M.new(session)
     audio.music_hook("race_start")
     audio.attach("race","main:/main#");if M.bank then audio.attach(M.bank,"main:/main#") end
     local shared={discovered={},remix={},routes={}}
-    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),tyres=tyre_audio.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
+    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),tyres=tyre_audio.new(session),air=air.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
     if session.mode=="coop" then result.engine2=engine.new(session,2);result.feedback2=feedback.bind(session,2,shared) end
     -- Read-only driving state of the human karts (S4-10): the adapter owns its snapshot, the kart is never written. Consumers (S4-11 and later) read state.drive[id].s.
     result.drive={[1]=drive_state.new()};result.drive_ctx={}
@@ -107,6 +108,9 @@ function M.step(state,session,dt)
         print(string.format("AUDIO_GROUND class=%s material=%s raw=%d absorbed=%d changes=%d starts=%d/%d/%d/%d wet=%.2f/%.2f snow=%.2f/%.2f local_road=%s hiss=%.2f swish=%.2f",
             tostring(fb.surface),tostring(fb.material),fb.raw,fb.ground.absorbed,fb.changes,fb.starts.road or 0,fb.starts.metal or 0,fb.starts.offroad or 0,fb.starts.kerb or 0,
             wx.wet or 0,w and w.road_wetness or 0,wx.snow or 0,w and w.snow_amount or 0,tostring(wx.local_road.used==true),wx.loops.tire.gain,wx.loops.snow.gain))
+        -- jumps, flight and landings (S4-18): what the player's cues did (take-offs and landings played, edge hops dropped, touch-downs held back inside the quiet gap, flight loops started) and the rivals'
+        local g,rv=fb.air,state.air
+        print(string.format("AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d",g.takeoffs,g.landings,g.dropped,g.debounced,fb.flight.started,fb.flight.level,rv.heard,rv.held,rv.far))
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide
         print(string.format("AUDIO_DRIFT drifts=%d resumes=%d starts=%d level=%.2f tier=%.2f wet=%.2f active=%s loop=%s",sd.drifts,sd.resumes,fb.drift_starts,sd.level,sd.tier_level,fb.drift_wet or 1,tostring(sd.active),tostring(fb.loops.drift_loop~=nil)))

@@ -440,3 +440,88 @@ Damit ist das Risiko „Drifts nur in Szenarien“ geschlossen: in der Engine la
 
 **17.6 Was ich offen lasse.** Das Quietschen im Drift bleibt auf seinem Sprint-3-Pegel (fast voll): ohne Gehör ändere ich einen Pegel nicht, den S4-33 mit dem Mix abgleicht; die Hörprobe mit Motor (§15) zeigt den Zusammenhang. Menschliches Driften und Bremsen bleiben `NOT MEASURED`; Co-op und die Rewind-Wiedergabe in der Engine `NOT TESTED`.
 
+---
+
+## S4-18 — Sprung-, Flug- & Landegeräusche
+
+Stand: 2026-11-24, Basis `b9b3dad`. Lieferung: `game/core/audio/air.lua` (neu), Änderungen in `feedback.lua`, `contact.lua` (eine Regel statt zwei), `session.lua` (Debug-Zeile und die Gegner); Tests `tests/audio_air.lua`, `tests/test_audio_air.py`; Werkzeuge `tools/audio_pipeline/air_reference.py` und `slide_race.py record-air`. **Kein neues Asset, keine Änderung an `game.project`, an Fahrphysik, Kart, Rampen, Partikeln, Wertung oder Rennen.**
+
+### 18. Kurzfassung
+
+1. **Befund:** Auf den echten KI-Runden klang jede Rampe richtig: ein Absprungklang, eine Landung, eine Flugschleife (Lone-KI-Runden: 1 Sprung und 1 Landung auf vier von fünf Strecken, Aufprall 10,5 bis 11 m/s, alles `landing_heavy`; 0 Landungen ohne Sprung, 0 Landungen unter 0,3 s nach der vorigen). Vier Dinge stimmten trotzdem nicht: (a) die **Flugschleife** setzte bei 0,4 s Flug mit einem Schritt auf 0,12 ein und wurde beim Aufsetzen **aus bis zu 0,5 abgeschnitten** (größter Schritt 0,34 bis 0,50 in einem Bild); (b) der Pegel einer Landung kannte **drei Stufen** (0,5 / 0,75 / 1,0 bei 4 und 7 m/s) und **jede Rampenlandung (9 bis 16 m/s laut Zählung von Sprint 3) war gleich laut 1,0**; (c) es gab **keine Entprellung**: auf echter Kartphysik über eine schnelle Rüttelstrecke (Boden fällt alle 0,1 s um 0,8 m) macht das Kart **36 Aufsetzer in 8 s, 34 davon spielten eine Landung** (alle 0,2 s); (d) Sprünge und Landungen der **Gegner waren stumm**.
+2. **Änderung:** das neue Modul `air.lua` liest für Boden, Ruhezeit und Intensität die **Zahlen des Sprint-3-Cues** (`vfx.json`, gelesen, nicht kopiert; ein Test pinnt die Gleichheit), macht den Pegel der Landung **stetig** aus dem Aufprall, hält Kontaktflattern in einer **Ruhezeit von 0,3 s und einer Episode von 0,6 s** zurück (eine schwere Landung wird nie verschluckt), lässt die Flugschleife **aufschwellen und ausklingen**, und lässt die **nächsten zwei Gegner** innerhalb von 34 m positional hören (höchstens zwei Cues je Sekunde). Die Sprint-3-Partikel und ihre Ereignisse bleiben unberührt: der Ton hört auf **dieselben** Ereignisse (`jump`, `land`).
+3. **Gemessen:** 2132 Prüfungen im Referenz-Lua (2095 in der LuaJIT-Spur), darunter die **echte Kartphysik** auf einer Rüttelstrecke und an einer Rampe, echte Runden aller fünf Strecken, das KI-Feld auf zwei Strecken und die Isolation der Simulation; **15 von 15 Gegenproben fallen**; in der echten Engine ein volles Rennen (3 Absprünge, 3 Landungen, 3 Flugschleifen, 0 entprellt, 0 Fehler).
+4. **Offen / nicht belegt:** **nicht gehört** (Hörproben §22); der Landepegel (die typische Rampenlandung ist jetzt 0,83 statt 1,0) und die Episode von 0,6 s sind gewählt, nicht an Menschen gemessen; die Gegner-Cues sind ungehört; kein Zusatzakzent für Landezonen (GM-JMP-04, Entscheidung unten); Rewind-Wiedergabe und Co-op nicht in der Engine geprüft.
+5. **Freigaben:** keine nötig. **Rollback:** §23.
+
+### 19. Die Ereignisse, lokalisiert und priorisiert (VERIFIED, aus dem Code)
+
+| Priorität | Ereignis / Zustand | Quelle | Verbraucher | Verwendung im Ton |
+|---|---|---|---|---|
+| **P1** | `jump {driver_id, ramp_id}` | `game/main/runtime.lua:262`: ein Kart erreicht das Rampenende schneller als 5 m/s (die zweite Sendestelle `controller.lua:113` feuert nie: der Sprung-Eingang ist im Spiel immer falsch) | Sprint-3-Puffs (`feedback/jumps.lua`), Telemetrie, Wertung (Rampenpunkte) | Absprungklang `jump`, Pegel nach Tempo; Gegner positional |
+| **P1** | `land {driver_id, airtime, impact_speed, ramp_id}` | `game/core/kart/controller.lua:125`: **jedes** Wiederaufsetzen (Rampe, Kuppe, Kante) | Sprint-3-Puffs und -Funken, Rampenpunkte, Rewind-Erkennung | Landeklang (`landing_light/medium/heavy`), Klasse und Pegel nach `impact_speed`; Boden, Ruhezeit, Episode; Gegner positional |
+| P2 | `k.grounded`, `k.airtime` | Zustand des Karts (nur lesen) | `feedback.lua` | Flugschleife `airtime` |
+| P3 | `jump_landing {zone_id, quality}` | `game/core/track/landings.lua:19`: die Landung trifft eine Landezone (Iron Chorus hat keine; die anderen je eine „perfect“-Zone mit Boost 8 bis 9 und eine „clean“-Zone ohne) | Wertung, Groove, Telemetrie, Rewind | **kein Klang**: die perfect-Landung löst den Boost aus (`boost_start`, `boost_loop`), die clean-Landung gibt nur Punkte; **Entscheidung:** kein Zusatzakzent ohne Hörentscheidung (GM-JMP-04 `DEFERRED`) |
+| nicht benutzt | `edge.liftoff/touchdown`, `touchdown_speed` des Audio-Adapters (S4-10) | `drive_state.lua` | – | die Bus-Ereignisse tragen dieselben Daten (`impact_speed`, `airtime`) und gelten für jedes Kart |
+| nicht benutzt | `hits.derive` (Absprung/Landung aus aufgezeichneten Kartzuständen) | `feedback/hits.lua` | nur Rewind-Wiedergabe, Sprint-3-Sicht | die Wiedergabe hat keine Audio-Sitzung |
+
+**Wo der Ton und die Partikel dieselben Zahlen haben** (`vfx.json`, von `air.lua` gelesen): Boden einer Landung (`airtime` 0,08 s **oder** `impact_speed` 2 m/s), Ruhezeit 0,3 s (Landung) und 0,5 s (Absprung), Intensität (`impact_from` 3, `impact_full` 15, `floor` 0,55; `speed_from` 8, `speed_full` 26, `floor` 0,7). Hier sind die Partikel von **S4-18 nicht verändert**.
+
+### 20. Das Modell (`air.lua`)
+
+* **Landung.** Boden wie die Partikel (ein Randhüpfer unter beiden Schwellen zählt nicht, `dropped`). **Sample** weiter nach der Klasse (leicht unter 4, mittel 4 bis 7, schwer ab 7 m/s: dieselbe Regel wie immer, `contact.landing_class` fragt jetzt `air.class_of`). **Pegel stetig:** unter 3 m/s ein Bruchteil des Bodens (0,55), von 3 bis 15 m/s linear von 0,55 auf 1,0, darüber 1,0 (die Zahlen des Puffs). **Ruhezeit** 0,3 s je Kart: ein zweites Aufsetzen so kurz nach dem ersten ist Kontaktflattern. **Episode** 0,6 s: Aufsetzer, die weniger als 0,6 s nach dem vorigen kommen (gehört oder nicht), sind **derselbe Rüttelabschnitt**: der erste wird gehört, der Rest nicht; **eine schwere Landung (≥ 7 m/s) wird nie von einer Episode verschluckt** (nur die Ruhezeit gilt noch).
+* **Absprung.** Pegel `0,7 + 0,3 × (Tempo − 8) / 18` (die Rampen werden mit 24 bis 35 m/s genommen: 0,97 bis 1,0), Ruhezeit 0,5 s.
+* **Flugschleife** (`airtime`): beginnt nach 0,4 s Flug (wie vorher), Ziel `min(0,7, Flugzeit × 0,3)` (wie vorher), der Pegel folgt mit 0,15 s (auf) und 0,06 s (ab): sie schwillt auf und klingt beim Aufsetzen in rund 13 Bildern aus, das Landegeräusch deckt sie; gestoppt wird erst, wenn sie still ist (≤ 0,01).
+* **Gegner.** Die nächsten **zwei** Gegner (wie ihr Quietschen) innerhalb von 34 m des ersten Menschen, mit Entfernungspegel `(1 − d/34)²`, Pan nach dem Hörermodell (S4-13), **0,7 × (Landung) / 0,6 × (Absprung)**, höchstens zwei Cues je Sekunde. Der Mensch und im Co-op der zweite Mensch gehören nicht dazu.
+* **Zähler:** `AUDIO_AIR takeoffs= landings= dropped= debounced= flights= level= rivals heard= held= far=` (nur mit `racing.audio_debug=1`).
+* **Kosten:** `feedback.step` bei Geradeausfahrt (LuaJIT `-joff`, 7 × 200 000 Schritte, abwechselnd alt/neu): **3,81 → 4,09 µs**, +0,28 µs je Physikschritt.
+
+### 21. Nachweise
+
+**Vorher / nachher** (gleiche Szenarien; „vorher“ ist der Stand `b9b3dad`, aus seiner Formel nachgebildet oder gemessen):
+
+| Fall | vorher | nachher |
+|---|---|---|
+| Flugschleife, echte Rampe (Cathedral of Ash, Flug 1,1 s) | Einsatz bei 0,12 in einem Bild, Schnitt aus 0,34; größter Schritt **0,335** | erster Pegel 0,013, größter Schritt **0,071**, gestoppt bei ≤ 0,011 |
+| Pegel einer Landung bei 3 / 5,5 / 7 / 10,5 / 13 / 15 m/s | 0,5 / 0,75 / 1,0 / 1,0 / 1,0 / 1,0 | **0,55 / 0,64 / 0,70 / 0,83 / 0,93 / 1,00** |
+| Echte Rampenlandung (10,5 m/s) | 1,0 | 0,83 |
+| Rüttelstrecke (Boden fällt alle 0,1 s um 0,8 m), echte Kartphysik, 8 s | 36 Aufsetzer, **34 Landungsklänge** (alle 0,2 s) | **2** (der Anfang der Strecke und die echte Rampe, die das Kart nach etwa 6 s nimmt) |
+| Holpriger Boden (alle 0,5 s ein Aufsetzer), 8 s | 14 Klänge | 2 (derselbe Abschnitt, dieselbe Rampe) |
+| Zweiter Absprung 0,3 s nach dem ersten | zwei Klänge | einer |
+| Gegner springt 6 m neben dem Spieler | nichts | positional, 0,7 × Landung × Entfernungspegel |
+
+**Tests.**
+
+| Test | Inhalt |
+|---|---|
+| `tests/audio_air.lua` (Referenz-Lua mit echten Runden und KI-Feld: **2132 Prüfungen**; LuaJIT `-joff` ohne diese Teile: 2095) | **Regeln:** die Zahlen sind die des Sprint-3-Cues, Boden, Klasse, der Pegel nie fallend und ohne Stufe an 3, 4 und 7 m/s, Ruhezeit und Episode, schwere Landung nie verschluckt, das Modell der Flugschleife. **Echter Emitter auf dem echten Stimmendienst:** Fahren am Boden (kein Klang), eine kleine, eine mittlere und eine große Landung (drei Samples, drei Pegel), 14 Landungen von 2 bis 15 m/s (jede gehört, keine leiser als die vorige), ein Randhüpfer (nichts), schnelle Berührungen (acht in 0,7 s: **eine** Landung, danach nach einer Sekunde Ruhe wieder eine), holpriger Boden, eine schwere Landung 0,4 s nach einem Hüpfer (gehört), **drei Sprünge hintereinander** (drei Absprünge, drei Landungen in der Reihenfolge, die härtere lauter), zwei Absprünge in 0,3 s (einer), Ereignisse eines anderen Fahrers (nichts für den Spieler), die Flugschleife (Einsatz nach 0,4 s, Schritt ≤ 0,1, Stopp erst wenn still, ein Hüpfer von 0,35 s ohne Schleife). **Gegner:** vier landen zugleich (die nächsten zwei, auch wenn sie am Ende der Liste stehen), eine ferne und der Spieler nicht, das Budget, Co-op. **Echte Kartphysik:** zwei Rüttelstrecken (≥ 30 Aufsetzer, höchstens 2 Klänge) und eine echte Rampe (jedes Ereignis ein Cue, die Landung schwer bei 0,83). **Echte Runden aller fünf Strecken:** für jeden Absprung und jede Landung genau ein Cue und sonst keiner, eine Flugschleife je Flug, kein Schritt über 0,1, ohne Rampe kein Klang; **das KI-Feld** (60 s, Razorline Riot und Cathedral of Ash): die Cues des Spielers sind seine Ereignisse, die Gegner innerhalb des Budgets; die Simulation ist mit und ohne Audio **identisch** |
+| **15 Gegenproben** (jede fällt) | keine Ruhezeit, keine Episode, die schwere Landung von der Episode verschluckt, kein Boden, Pegel nach Klasse (Stufen), Flugschleife sofort an, Flugschleife abgeschnitten, Flugschleife ab dem ersten Bild, jeder Gegner (99), kein Budget, Gegner aus jeder Entfernung, keine Ruhezeit beim Absprung, Landepegel immer 1, Absprungpegel immer 1, der Spieler spielt auch die Gegner-Ereignisse |
+| `tests/test_audio_air.py` | beide Lua-Spuren, die Verdrahtung, die Sprint-3-Zahlen, der Hörproben-Renderer, die aufgezeichnete Engine-Fahrt |
+| `./tools/validate --quick` | **grün:** 775 Python-Tests (vorher 768), alle Lua-Module; ein Sprint-3-Test (`test_vfx_jumps`: kein Wort „puff“ in den Audiodateien) schlug im ersten Lauf an einem Kommentar von mir an und ist behoben; Freeze-Prüfung: nur die bekannten Ausnahmen, keine Gameplay-Datei, `game.project` nur mit der Zeile aus A-13 |
+
+**Echte Engine** (Defold 1.14.1 Debug, Radeon 890M, Wave-Gerät; `./tools/defold audio-smoke`, Iron Chorus, Headliner, 3 Runden, KI, 265 s): `AUDIO PLAYBACK PASS`; **3 Absprünge, 3 Landungen, 3 Flugschleifen, 0 entprellt, 0 Randhüpfer**, Gegner: 0 gehört (6 Ereignisse weiter als 34 m weg); `voice_audit=ok`, `voice_failures=0`, **0 Fehlerzeilen**; Spitze −11,7 dBFS, 0 übersteuerte Samples; Audio-Schritt im Mittel 0,248 ms (p95-Bucket 1,0 ms; Einzellauf, der Rechner hatte andere Last: Load-Average 3,8; frühere Läufe 0,18 bis 0,23 ms: nicht zu trennen). Aufgezeichnet in `tests/fixtures/air_engine_1_14_1.json`. Iron Chorus hat keine Landezonen.
+
+### 22. Hörproben (nicht gehört, ein Modell)
+
+`build/audio-evidence-s418/ramp-old.wav` / `ramp-new.wav` (ein Rampensprung der echten Runde auf Cathedral of Ash: Absprung, Flug, Landung) und `washboard-old.wav` / `washboard-new.wav` (8 s über die Rüttelstrecke), je Paar um denselben Betrag über dem Spielpegel (14 dB; die lautere Datei bei −3 dBFS), erzeugt mit `tools/audio_pipeline/air_reference.py` aus den echten Reihen (`AIR_DUMP=build/audio-evidence-s418` im Test). Ein Modell: Motor, Reifen und Mischer fehlen. Zahlen: Rampe, größter Schritt der Flugschleife 0,335 → 0,071; Rüttelstrecke 34 → 2 Klänge.
+
+### 23. Risiken, offene Punkte, Befehle und Rollback
+
+* **Nicht gehört.** Ob das Aufschwellen der Flugschleife und ein Landegeräusch, das für die typische Rampenlandung um 1,6 dB leiser ist als vorher, besser oder schlechter klingen, entscheidet nur das Ohr (`NOT TESTED`). Der Landepegel ist an die Zahlen des Puffs gebunden, nicht an eine Hörschwelle.
+* **Gewählt, nicht gemessen:** die Episode von 0,6 s (das Doppelte der Ruhezeit; menschliches Fahren über holprigen Boden ist `NOT MEASURED`), die Zeiten der Flugschleife, die Gegner-Faktoren 0,7 und 0,6. Auf einem Rüttelabschnitt hört man nur noch den ersten Aufsetzer: ein anhaltendes Poltern wäre ein eigener Klang (kein Asset dafür).
+* **Gegner-Cues ungehört** und im KI-Feld selten (60 s: 3 gehört, 7 durch Rang oder Budget gehalten, 22 zu weit); ob sie auffallen oder fehlen, ist offen.
+* **Keine Zusatzklänge für Landezonen** (GM-JMP-04): die perfect-Landung hört man über den Boost, die clean-Landung nicht; ein Akzent bräuchte eine Hörentscheidung und einen Klang aus dem Bestand.
+* **Oberfläche und Wetter** ändern die Landung nicht (ein Landen auf Metall, Staub oder Nässe klingt gleich); die drei Samples sind sich im Pegel gleich (−12 dBFS Spitze, A-bewertet −33,9 / −33,5 / −33,3 dB).
+* **Rewind-Wiedergabe, Co-op:** Co-op ist im Lua-Test (der zweite Mensch ist kein Gegner), nicht in der Engine geprüft; die Wiedergabe hat keine Audio-Sitzung (`NOT TESTED`).
+
+```bash
+.cache/ui-qa/bin/python -m unittest tests.test_audio_air                          # beide Lua-Spuren, Hörproben-Renderer, Engine-Fahrt
+printf 'AIR_TRACE=true\n' > /tmp/t.lua; cat tests/audio_air.lua >> /tmp/t.lua; .cache/ui-qa/bin/python tools/validation/run_lua.py /tmp/t.lua   # die Tabellen
+mkdir -p build/audio-evidence-s418; (printf 'AIR_DUMP="build/audio-evidence-s418"\nSKIP_REAL_LAP=true\n'; cat tests/audio_air.lua) > /tmp/t.lua; .cache/ui-qa/bin/python tools/validation/run_lua.py /tmp/t.lua
+.cache/ui-qa/bin/python tools/audio_pipeline/air_reference.py build/audio-evidence-s418 --from 68.8 --to 72.5
+RIFF_AUDIO_EVIDENCE=build/audio-evidence-s418-race ./tools/defold audio-smoke
+.cache/ui-qa/bin/python tools/audio_pipeline/slide_race.py record-air --log build/audio-evidence-s418-race/race-music0.log --run build/audio-evidence-s418-race/race-music0.json --out tests/fixtures/air_engine_1_14_1.json
+```
+
+**Rollback:** `git revert` der S4-18-Commits stellt die Landung nach drei festen Stufen ohne Entprellung, die Flugschleife ohne Ein- und Ausblenden und die stummen Gegner her; Spielstände, Assets und Konfiguration sind nicht betroffen. Nur die Entprellung zurück: `M.EPISODE=0` und `M.LAND_GAP=0` in `air.lua`; nur die Gegner stumm: in `session.lua` `air=air.new(session)` entfernen.
+

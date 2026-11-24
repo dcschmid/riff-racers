@@ -23,9 +23,6 @@ function M.step(state,now)
     else audio.stop_loop(state.scrape);state.scrape=nil end
     for id,c in pairs(state.contacts) do if now-c.last>1 then state.contacts[id]=nil end end
 end
-function M.landing_class(data)
-    local speed=data.impact_speed or 0
-    if (data.airtime or 0)<.08 and speed<2 then return end
-    return speed>=7 and "heavy" or speed>=4 and "medium" or "light"
-end
+-- The class of a touch-down (nil for an edge hop): the one rule of air.lua, which also holds the quiet gap and the gain (S4-18).
+function M.landing_class(data) return require("game.core.audio.air").class_of(data.airtime,data.impact_speed) end
 return M

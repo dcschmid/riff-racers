@@ -593,7 +593,7 @@
   },
   {
    "candidate": "no",
-   "coverage": "GAP",
+   "coverage": "DEFERRED",
    "gap_id": "GM-JMP-04",
    "priority": "P2",
    "trigger_detail": [
@@ -1045,8 +1045,8 @@
   "by_coverage": {
    "BLOCKED": 2,
    "COVERED": 29,
-   "DEFERRED": 9,
-   "GAP": 10,
+   "DEFERRED": 10,
+   "GAP": 9,
    "PARTIAL": 9,
    "UNUSED": 1
   },

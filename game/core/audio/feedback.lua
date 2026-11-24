@@ -4,6 +4,7 @@ local contact=require "game.core.audio.contact"
 local surfaces=require "game.content.audio.surfaces"
 local ground=require "game.core.audio.ground"
 local slide=require "game.core.audio.slide"
+local air=require "game.core.audio.air"
 local track_material=require "game.core.track.material"
 local profile=require "game.core.progression.profile"
 local M={}
@@ -12,7 +13,7 @@ function M.bind(session,id,shared)
     id=id or 1;shared=shared or {discovered={},remix={},routes={}}
     local mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1
     local state={id=id,mix=mix,shared=shared,contacts=contact.new(id,mix),loops={},drifting=false,boosting=false,phase="ready",laps=0,groove=0,discovered={},
-        ground=ground.new(),slide=slide.new(),drift_starts=0,metal=track_material.metal_set(session.world),rolling={},starts={},changes=0,raw=0}
+        ground=ground.new(),slide=slide.new(),air=air.gate_new(),flight=air.flight_new(),drift_starts=0,metal=track_material.metal_set(session.world),rolling={},starts={},changes=0,raw=0}
     local function on(event,callback)
         events.on(session.bus,event,function(data) if data.driver_id==id then callback(data) end end)
     end
@@ -26,10 +27,15 @@ function M.bind(session,id,shared)
     on("drift_start",function() if not state.slide.active then play("drift_start") end end)
     on("drift_charge",function(d) play("drift_charge_"..d.tier) end)
     cue("drift_boost","drift_boost")
-    cue("jump","jump")
+    -- a take-off from a ramp: one cue, as loud as the speed it was taken at (air.lua: the numbers of the Sprint-3 burst), none inside the quiet gap of a take-off
+    on("jump",function() local k=session.karts[id];local gain=air.takeoff(state.air,id,k and k.speed or 0,session.race.elapsed);if gain then play("jump",{gain=gain}) end end)
     -- the bay lets go: one chime for the driver's own release (the machine, not a timer, crosses the line)
     on("pit_release",function() play("groove_ready",{gain=.6}) end)
-    on("land",function(d) local weight=contact.landing_class(d);if weight then play("landing_"..weight,{gain=weight=="heavy" and 1 or weight=="medium" and .75 or .5}) end end)
+    -- a touch-down: the sample by the class of the impact, the gain by the impact itself; an edge hop and contact flutter inside the quiet gap play nothing (air.lua)
+    on("land",function(d)
+        local class,gain=air.landing(state.air,id,d.airtime,d.impact_speed,session.race.elapsed)
+        if class then play("landing_"..class,{gain=gain}) end
+    end)
     on("wall_contact",function(d) contact.hit(state.contacts,d,session.race.elapsed) end)
     on("significant_collision",function(d) if d.kind~="barrier" then contact.hit(state.contacts,d,session.race.elapsed) end end)
     on("remix_activated",function() play("amplify_start");shared.remix[id]=true;audio.music_hook("amplify",{active=true}) end)
@@ -100,7 +106,11 @@ function M.step(state,session,dt,wx)
     loop(state,"drift_loop",slide.keep(state.slide,running),(surface_gain+.1*state.slide.tier_level)*level*wet,.98+.2*level)
     if not running and state.loops.drift_loop then state.drift_starts=state.drift_starts+1 end
     loop(state,"boost_loop",boosting,.8)
-    loop(state,"airtime",driving and not k.grounded and k.airtime>.4,math.min(.7,k.airtime*.3))
+    -- the flight: the loop begins after .4 s in the air, swells with the flight and dies away at the touch-down (it was switched on at 0.12 and cut from up to 0.5)
+    local flight=air.flight_step(state.flight,step,k,driving)
+    local flying=state.loops.airtime~=nil
+    loop(state,"airtime",air.flight_keep(state.flight),flight)
+    if not flying and state.loops.airtime then state.flight.started=state.flight.started+1 end
     local ready=session.world.remix.cost;local full=session.world.groove.maximum
     if k.groove>=ready and state.groove<ready then state.play("groove_ready") end
     if k.groove>=full and state.groove<full then state.play("groove_full") end
