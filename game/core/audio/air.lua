@@ -33,7 +33,8 @@ M.LIGHT,M.HEAVY=4,7                                    -- m/s: the class of an i
 M.START,M.RISE,M.LOUD=.4,.3,.7                         -- the flight loop: it begins after this many seconds of flight, at RISE per second of flight, to LOUD
 M.FADE_UP,M.FADE_DOWN=.15,.06                          -- s: time constants of the flight loop (it swells; it dies away fast, the landing covers it)
 M.SILENT=.01
-M.RANGE,M.RIVALS,M.BUDGET,M.WINDOW=34,2,2,1.0          -- the rivals: heard within this many metres (like their tyres), the nearest RIVALS, at most BUDGET cues in WINDOW seconds
+M.RANGE,M.RIVALS,M.BUDGET,M.WINDOW=50,2,2,1.0          -- the rivals: heard within this many metres, the nearest RIVALS, at most BUDGET cues in WINDOW seconds. 50 m, not the 34 m of their tyres: a landing is louder than a
+                                                       -- squeal, and the AI field's jumps within 34 m of the player are rare (0 to 8 in 100 s with the nearest two, 0 to 8 within 50 m: S4-18 follow-up)
 M.RIVAL_LAND,M.RIVAL_JUMP=.7,.6                        -- how much quieter than the player's own they are before the distance
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 -- Is this touch-down a landing? An edge hop (a short flight AND a small impact) is not.
@@ -56,7 +57,7 @@ function M.takeoff_gain(speed)
     return M.TAKEOFF_FLOOR+(1-M.TAKEOFF_FLOOR)*clamp(((speed or 0)-M.SPEED_FROM)/(M.SPEED_FULL-M.SPEED_FROM),0,1)
 end
 -- ---- the player's own cues: the quiet gap of a kart, remembered per kart ----------------------------------------------------------------------------------------------------------------------
-function M.gate_new() return {last_land={},last_event={},last_jump={},debounced=0,dropped=0,landings=0,takeoffs=0} end
+function M.gate_new() return {last_land={},last_event={},last_jump={},debounced=0,dropped=0,landings=0,takeoffs=0,accents=0,splashes=0} end
 -- A landing of kart `id` at time `now`: returns the sample class and the gain, or nil (an edge hop, contact flutter inside the quiet gap, or the tail of a rough patch).
 function M.landing(gate,id,airtime,impact,now)
     local class=M.class_of(airtime,impact)
@@ -74,6 +75,34 @@ function M.takeoff(gate,id,speed,now)
     if last and now-last<M.TAKEOFF_GAP then gate.debounced=gate.debounced+1;return nil end
     gate.last_jump[id]=now;gate.takeoffs=gate.takeoffs+1
     return M.takeoff_gain(speed)
+end
+-- ---- the road under the landing ------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- Snow takes the edge off a landing (up to a quarter of its level); a wet road adds the splash the puddles already have (`wx_splash`, the sound of weather.lua) from a wetness of M.SPLASH_FROM, at a share
+-- of the landing's own level. The wetness is what weather.lua reads for the road under the player (S4-16: the local road).
+M.SNOW_DAMP,M.SPLASH_FROM,M.SPLASH_SHARE=.25,.5,.6
+function M.snow_factor(snow) return 1-M.SNOW_DAMP*clamp(snow or 0,0,1) end
+function M.splash_gain(wet,gain,impact)
+    if (wet or 0)<M.SPLASH_FROM or (impact or 0)<M.IMPACT_FROM then return nil end
+    return clamp(M.SPLASH_SHARE*wet*gain,0,1)
+end
+-- ---- the accent of a landing zone ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- `jump_landing {zone_id, quality}` (core/track/landings.lua) follows a landing that hits an authored zone: a "perfect" zone of a risk lane (it boosts: the boost already sounds) and a "clean" one of
+-- the normal lane (only points). The reward chime of a risk lane's success is the one the game has for a shortcut's success (`solo_success`): a perfect landing gets it, a little after the thud; a clean one
+-- gets nothing (the points are on the HUD). An empty table switches the accent off.
+M.ZONE_ACCENT={perfect={sound="solo_success",gain=.4,delay=.2}}
+M.ACCENT_GAP=1.0
+function M.zone(gate,quality,now)
+    local spec=M.ZONE_ACCENT[quality]
+    if not spec then return nil end
+    if gate.last_accent and now-gate.last_accent<M.ACCENT_GAP then return nil end
+    gate.last_accent=now
+    gate.accent={at=now+spec.delay,sound=spec.sound,gain=spec.gain}
+    return gate.accent
+end
+-- Called every frame: the accent that is due, or nil.
+function M.accent_due(gate,now)
+    local a=gate.accent
+    if a and now>=a.at then gate.accent=nil;gate.accents=(gate.accents or 0)+1;return a end
 end
 -- ---- the flight loop ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function M.flight_new() return {level=0,target=0,idle=0,started=0} end

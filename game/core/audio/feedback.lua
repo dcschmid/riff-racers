@@ -34,8 +34,14 @@ function M.bind(session,id,shared)
     -- a touch-down: the sample by the class of the impact, the gain by the impact itself; an edge hop and contact flutter inside the quiet gap play nothing (air.lua)
     on("land",function(d)
         local class,gain=air.landing(state.air,id,d.airtime,d.impact_speed,session.race.elapsed)
-        if class then play("landing_"..class,{gain=gain}) end
+        if not class then return end
+        -- the road under the kart (the local numbers of weather.lua, last frame's): snow takes the edge off, a wet road adds the splash of a puddle
+        play("landing_"..class,{gain=gain*air.snow_factor(state.snow_now)})
+        local splash=air.splash_gain(state.wet_now,gain,d.impact_speed)
+        if splash then play("wx_splash",{gain=splash,pitch=.9});state.air.splashes=state.air.splashes+1 end
     end)
+    -- a landing that hits an authored zone: the accent of a perfect one, a little after the thud
+    on("jump_landing",function(d) air.zone(state.air,d.quality,session.race.elapsed) end)
     on("wall_contact",function(d) contact.hit(state.contacts,d,session.race.elapsed) end)
     on("significant_collision",function(d) if d.kind~="barrier" then contact.hit(state.contacts,d,session.race.elapsed) end end)
     on("remix_activated",function() play("amplify_start");shared.remix[id]=true;audio.music_hook("amplify",{active=true}) end)
@@ -107,6 +113,9 @@ function M.step(state,session,dt,wx)
     if not running and state.loops.drift_loop then state.drift_starts=state.drift_starts+1 end
     loop(state,"boost_loop",boosting,.8)
     -- the flight: the loop begins after .4 s in the air, swells with the flight and dies away at the touch-down (it was switched on at 0.12 and cut from up to 0.5)
+    state.wet_now,state.snow_now=wx and wx.wet or 0,wx and wx.snow or 0
+    local due=air.accent_due(state.air,session.race.elapsed)
+    if due then state.play(due.sound,{gain=due.gain}) end
     local flight=air.flight_step(state.flight,step,k,driving)
     local flying=state.loops.airtime~=nil
     loop(state,"airtime",air.flight_keep(state.flight),flight)

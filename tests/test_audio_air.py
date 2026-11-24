@@ -60,7 +60,7 @@ class Wiring(unittest.TestCase):
         self.assertTrue(sounds['airtime']['loop'])
         session = (ROOT / 'game/core/audio/session.lua').read_text()
         self.assertIn('air=air.new(session)', session)
-        self.assertIn('AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d', session)
+        self.assertIn('AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d accents=%d splashes=%d', session)
         feedback = (ROOT / 'game/core/audio/feedback.lua').read_text()
         self.assertIn('air.landing(state.air,id,d.airtime,d.impact_speed,session.race.elapsed)', feedback)
         self.assertIn('air.flight_step(state.flight,step,k,driving)', feedback)
@@ -124,9 +124,9 @@ class EngineRace(unittest.TestCase):
     def test_parse_reads_a_log(self):
         import slide_race
         log = ('DEBUG:SCRIPT: AUDIO_AIR takeoffs=1 landings=1 dropped=0 debounced=0 flights=1 level=0.00 rivals heard=2 held=1 far=5\n'
-               'DEBUG:SCRIPT: AUDIO_AIR takeoffs=4 landings=3 dropped=1 debounced=2 flights=4 level=0.00 rivals heard=9 held=3 far=40\n')
+               'DEBUG:SCRIPT: AUDIO_AIR takeoffs=4 landings=3 dropped=1 debounced=2 flights=4 level=0.00 rivals heard=9 held=3 far=40 accents=2 splashes=1\n')
         got = slide_race.parse_air(log)
-        self.assertEqual((4, 3, 1, 2, 4, 9, 3, 40, 2), (got['takeoffs'], got['landings'], got['dropped'], got['debounced'], got['flights'], got['rivals_heard'], got['rivals_held'], got['rivals_far'], got['lines']))
+        self.assertEqual((4, 3, 1, 2, 4, 9, 3, 40, 2, 2, 1), (got['takeoffs'], got['landings'], got['dropped'], got['debounced'], got['flights'], got['rivals_heard'], got['rivals_held'], got['rivals_far'], got['lines'], got['accents'], got['splashes']))
 
     @unittest.skipUnless(FIXTURE.exists(), 'the engine race is not recorded yet')
     def test_the_recorded_race_has_one_landing_per_jump_and_no_errors(self):

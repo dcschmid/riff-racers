@@ -101,13 +101,13 @@
    "status": "audio"
   },
   {
-   "audio_consumer": false,
+   "audio_consumer": true,
    "emit_sites": 1,
    "event": "jump_landing",
    "first_site": "game/core/track/landings.lua:19",
    "reason": "",
    "row": true,
-   "status": "row"
+   "status": "audio"
   },
   {
    "audio_consumer": true,
@@ -593,9 +593,9 @@
   },
   {
    "candidate": "no",
-   "coverage": "DEFERRED",
+   "coverage": "COVERED",
    "gap_id": "GM-JMP-04",
-   "priority": "P2",
+   "priority": "-",
    "trigger_detail": [
     "bus:jump_landing -> 1 emit site(s), first game/core/track/landings.lua:19"
    ],
@@ -1044,17 +1044,17 @@
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 29,
-   "DEFERRED": 10,
+   "COVERED": 30,
+   "DEFERRED": 9,
    "GAP": 9,
    "PARTIAL": 9,
    "UNUSED": 1
   },
   "by_priority": {
-   "-": 30,
+   "-": 31,
    "P0": 2,
    "P1": 11,
-   "P2": 17
+   "P2": 16
   },
   "candidates_conditional": [
    "GM-DRF-08",

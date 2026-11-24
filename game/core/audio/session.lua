@@ -110,7 +110,7 @@ function M.step(state,session,dt)
             wx.wet or 0,w and w.road_wetness or 0,wx.snow or 0,w and w.snow_amount or 0,tostring(wx.local_road.used==true),wx.loops.tire.gain,wx.loops.snow.gain))
         -- jumps, flight and landings (S4-18): what the player's cues did (take-offs and landings played, edge hops dropped, touch-downs held back inside the quiet gap, flight loops started) and the rivals'
         local g,rv=fb.air,state.air
-        print(string.format("AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d",g.takeoffs,g.landings,g.dropped,g.debounced,fb.flight.started,fb.flight.level,rv.heard,rv.held,rv.far))
+        print(string.format("AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d accents=%d splashes=%d",g.takeoffs,g.landings,g.dropped,g.debounced,fb.flight.started,fb.flight.level,rv.heard,rv.held,rv.far,g.accents,g.splashes))
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide
         print(string.format("AUDIO_DRIFT drifts=%d resumes=%d starts=%d level=%.2f tier=%.2f wet=%.2f active=%s loop=%s",sd.drifts,sd.resumes,fb.drift_starts,sd.level,sd.tier_level,fb.drift_wet or 1,tostring(sd.active),tostring(fb.loops.drift_loop~=nil)))

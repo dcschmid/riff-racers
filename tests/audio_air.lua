@@ -97,7 +97,7 @@ for _,id in ipairs(IDS) do
 end
 local T=TRACKS.razorline_riot
 -- A scenario: the real feedback emitter, the real voice service. `script` is called every frame with the time and the kart and may emit events. Returns the cues played and what the flight loop did.
-local function play(seconds,script,t)
+local function play(seconds,script,t,wx)
     t=t or T
     audio.attach("race","main:/main#")
     local session=runtime.new(t.world,t.track,harness.environment(t.track))
@@ -108,7 +108,7 @@ local function play(seconds,script,t)
     local out={cues={},gains={},flight={starts=0,gain={},stop_level=nil,stops=0,biggest=0},session=session,state=state}
     local real_sfx,real_start,real_gain,real_stop=audio.play_sfx,audio.start_loop,audio.set_loop_gain,audio.stop_loop
     local handles={}
-    audio.play_sfx=function(id,o) if id=="jump" or id:find("^landing_") then out.cues[#out.cues+1]={id=id,gain=o and o.gain,t=session.race.elapsed-10} end;return real_sfx(id,o) end
+    audio.play_sfx=function(id,o) if id=="jump" or id:find("^landing_") or id=="wx_splash" or id=="solo_success" then out.cues[#out.cues+1]={id=id,gain=o and o.gain,pitch=o and o.pitch,t=session.race.elapsed-10} end;return real_sfx(id,o) end
     audio.start_loop=function(id,owner) local before=voices.loop_started;local h=real_start(id,owner);if h then handles[h]=id end;if id=="airtime" and voices.loop_started>before then out.flight.starts=out.flight.starts+1 end;return h end
     local last_gain,live
     audio.set_loop_gain=function(h,g,...) if handles[h]=="airtime" then live=g;last_gain=g end;return real_gain(h,g,...) end
@@ -119,7 +119,7 @@ local function play(seconds,script,t)
         session.race.elapsed=10+time
         script(time,k,session)
         live=nil
-        feedback.step(state,session,DT)
+        feedback.step(state,session,DT,wx)
         local g=live or 0
         out.flight.gain[tick]=g
         local d=math.abs(g-prev);if d>out.flight.biggest then out.flight.biggest=d end;prev=g
@@ -131,6 +131,7 @@ end
 local function emit(session,name,data) data.driver_id=data.driver_id or 1;events.emit(session.bus,name,data) end
 local function count(out,id) local n=0;for _,c in ipairs(out.cues) do if c.id==id then n=n+1 end end return n end
 local function jumps_and_lands(out) return count(out,"jump"),count(out,"landing_light")+count(out,"landing_medium")+count(out,"landing_heavy") end
+local function landing_cues(out) local list={};for _,c in ipairs(out.cues) do if c.id:find("^landing_") then list[#list+1]=c end end return list end
 -- no event, no sound: twenty seconds of driving, and an airborne flag that nothing caused for less than a flight
 local out=play(20,function() end)
 check(#out.cues==0 and out.flight.starts==0,"driving on the ground: no jump, no landing, no flight loop")
@@ -179,6 +180,33 @@ check(count(out,"jump")==2 and out.cues[1].gain>out.cues[2].gain and near(out.cu
 -- another driver's events are not the player's cues
 out=play(4,function(time,k,s) if near(time,1,DT/2) then emit(s,"jump",{driver_id=2,ramp_id="x"});emit(s,"land",{driver_id=2,airtime=1.2,impact_speed=12}) end end)
 check(#out.cues==0,"the events of another driver play nothing for the player")
+-- the road under the landing: a wet road adds the splash of a puddle, snow takes the edge off, a dry road changes nothing
+local dry=play(4,function(time,k,s) if near(time,1,DT/2) then emit(s,"land",{airtime=1.2,impact_speed=10}) end end,nil,{wet=.2,snow=0})
+local wetr=play(4,function(time,k,s) if near(time,1,DT/2) then emit(s,"land",{airtime=1.2,impact_speed=10}) end end,nil,{wet=.9,snow=0})
+local snowy=play(4,function(time,k,s) if near(time,1,DT/2) then emit(s,"land",{airtime=1.2,impact_speed=10}) end end,nil,{wet=0,snow=.9})
+check(#dry.cues==1 and count(dry,"wx_splash")==0 and near(dry.cues[1].gain,air.landing_gain(10)),"a dry road: the landing and nothing else")
+check(#wetr.cues==2 and count(wetr,"wx_splash")==1 and near(wetr.cues[1].gain,air.landing_gain(10)),"a wet road: the same landing and a splash")
+local splash;for _,c in ipairs(wetr.cues) do if c.id=="wx_splash" then splash=c end end
+check(near(splash.gain,air.splash_gain(.9,air.landing_gain(10),10)) and splash.gain>0 and splash.gain<air.landing_gain(10),"the splash is a share of the landing ("..splash.gain..")")
+check(#snowy.cues==1 and near(snowy.cues[1].gain,air.landing_gain(10)*air.snow_factor(.9)) and snowy.cues[1].gain<dry.cues[1].gain,"snow: the landing is quieter ("..snowy.cues[1].gain.." against "..dry.cues[1].gain..")")
+local soft=play(4,function(time,k,s) if near(time,1,DT/2) then emit(s,"land",{airtime=.3,impact_speed=2.5}) end end,nil,{wet=1,snow=0})
+check(count(soft,"wx_splash")==0 and #soft.cues==1,"a small landing on a wet road makes no splash")
+local flutter=play(4,function(time,k,s) for n=0,5 do if near(time,1+n*.1,DT/2) then emit(s,"land",{airtime=.2,impact_speed=6}) end end end,nil,{wet=1,snow=0})
+check(count(flutter,"wx_splash")==1 and #landing_cues(flutter)==1,"contact flutter on a wet road: one landing and one splash, not six")
+check(air.snow_factor(0)==1 and air.snow_factor(1)==1-air.SNOW_DAMP and air.splash_gain(.49,1,10)==nil and air.splash_gain(1,1,2)==nil and air.splash_gain(1,1,10)<=1,"the rules of the road effects")
+-- the accent of a landing zone: a perfect landing gets the reward chime a little after the thud, a clean one nothing
+local zone=play(6,function(time,k,s)
+    if near(time,1,DT/2) then emit(s,"land",{airtime=1.2,impact_speed=11});emit(s,"jump_landing",{zone_id="z1",quality="perfect"}) end
+    if near(time,3,DT/2) then emit(s,"land",{airtime=1.2,impact_speed=11});emit(s,"jump_landing",{zone_id="z2",quality="clean"}) end
+    if near(time,4.5,DT/2) then emit(s,"jump_landing",{driver_id=2,zone_id="z3",quality="perfect"}) end
+end)
+local chime=count(zone,"solo_success")
+check(chime==1 and zone.state.air.accents==1,"one perfect landing: one chime; a clean one and another driver's: none ("..chime..")")
+local at;for _,c in ipairs(zone.cues) do if c.id=="solo_success" then at=c end end
+check(at.t>1.15 and at.t<1.35 and near(at.gain,air.ZONE_ACCENT.perfect.gain),"a little after the thud ("..string.format("%.2f s",at.t)..")")
+local twice=play(5,function(time,k,s) if near(time,1,DT/2) then emit(s,"jump_landing",{zone_id="a",quality="perfect"}) end;if near(time,1.5,DT/2) then emit(s,"jump_landing",{zone_id="b",quality="perfect"}) end;if near(time,3,DT/2) then emit(s,"jump_landing",{zone_id="c",quality="perfect"}) end end)
+check(count(twice,"solo_success")==2,"two zone hits inside a second are one chime, the one after a second is another ("..count(twice,"solo_success")..")")
+check(air.zone(air.gate_new(),"unknown",1)==nil,"an unknown quality gets no accent")
 -- the flight loop through the emitter: a flight of 1.4 s
 out=play(8,function(time,k,s)
     if time>2 and time<3.4 then k.grounded=false;k.airtime=time-2
@@ -208,12 +236,12 @@ do
         audio.play_world=real
         return cues
     end
-    local s=field({{0,0},{20,0},{12,0},{6,0},{40,0}})
+    local s=field({{0,0},{20,0},{12,0},{6,0},{60,0}})
     local state=air.new(s)
     local cues=run(s,function() for i=2,5 do events.emit(s.bus,"land",{driver_id=i,airtime=1.2,impact_speed=11}) end end)
     local who={};for _,c in ipairs(cues) do who[c.owner]=true end
     check(#cues==air.BUDGET and who[4] and who[3],"four rivals land at once: the nearest two are heard (karts 4 and 3), the budget is two ("..#cues..")")
-    check(state.far==1 and state.held==1,"one is out of earshot (40 m), one is held back by the rank/budget")
+    check(state.far==1 and state.held==1,"one is out of earshot (60 m), one is held back by the rank/budget")
     check(cues[1].gain>0 and cues[1].gain<=air.RIVAL_LAND*air.landing_gain(11) and math.abs(cues[1].pan or 0)<=1.0001,"quieter than the player's own and panned")
     local by={};for _,c in ipairs(cues) do by[c.owner]=c.gain end
     check(by[4]>by[3],"the nearer (6 m) is louder than the farther (12 m) ("..by[4].." / "..by[3]..")")
@@ -332,10 +360,11 @@ if not SKIP_REAL_LAP then
         local t=TRACKS[id]
         audio.attach("race","main:/main#")
         local state,ev,flights={}, {jump=0,land=0},0
+        local zones={perfect=0,clean=0}
         local cues={}
         local real_sfx,real_start,real_gain,real_stop=audio.play_sfx,audio.start_loop,audio.set_loop_gain,audio.stop_loop
         local handles,live,prev,biggest,stop_level,last_gain,starts={}, nil,0,0,0,nil,0
-        audio.play_sfx=function(sid,o) if sid=="jump" or sid:find("^landing_") then cues[#cues+1]={id=sid,gain=o and o.gain} end;return real_sfx(sid,o) end
+        audio.play_sfx=function(sid,o) if sid=="jump" or sid:find("^landing_") or sid=="solo_success" then cues[#cues+1]={id=sid,gain=o and o.gain} end;return real_sfx(sid,o) end
         audio.start_loop=function(sid,owner) local before=voices.loop_started;local h=real_start(sid,owner);if h then handles[h]=sid end;if sid=="airtime" and voices.loop_started>before then starts=starts+1 end;return h end
         audio.set_loop_gain=function(h,g,...) if handles[h]=="airtime" then live=g;last_gain=g end;return real_gain(h,g,...) end
         audio.stop_loop=function(h,...) if handles[h]=="airtime" then stop_level=math.max(stop_level,last_gain or 0) end;return real_stop(h,...) end
@@ -345,6 +374,7 @@ if not SKIP_REAL_LAP then
             if not state.s then
                 state.s=feedback.bind(session,1,{discovered={},remix={},routes={}})
                 for name in pairs(ev) do events.on(session.bus,name,function(d) if d.driver_id==1 then ev[name]=ev[name]+1 end end) end
+                events.on(session.bus,"jump_landing",function(d) if d.driver_id==1 and zones[d.quality]~=nil then zones[d.quality]=zones[d.quality]+1 end end)
             end
             live=nil
             feedback.step(state.s,session,DT)
@@ -353,8 +383,9 @@ if not SKIP_REAL_LAP then
             if not k.grounded then air_ticks=air_ticks+1 end
         end}
         audio.play_sfx,audio.start_loop,audio.set_loop_gain,audio.stop_loop=real_sfx,real_start,real_gain,real_stop
-        local j,l,heavy=0,0,0;for _,c in ipairs(cues) do if c.id=="jump" then j=j+1 else l=l+1;if c.id=="landing_heavy" then heavy=heavy+1 end end end
-        if TRACE then print(string.format("%-17s lap: %d jump events, %d landing events -> %d jump cues, %d landing cues (%d heavy), %d flight loops, biggest step %.3f, loop stopped at <= %.3f",id,ev.jump,ev.land,j,l,heavy,starts,biggest,stop_level)) end
+        local j,l,heavy,chimes=0,0,0,0;for _,c in ipairs(cues) do if c.id=="jump" then j=j+1 elseif c.id=="solo_success" then chimes=chimes+1 else l=l+1;if c.id=="landing_heavy" then heavy=heavy+1 end end end
+        if TRACE then print(string.format("%-17s lap: %d jump events, %d landing events (%d perfect / %d clean zone hits) -> %d jump cues, %d landing cues (%d heavy), %d zone chimes, %d flight loops, biggest step %.3f, loop stopped at <= %.3f",id,ev.jump,ev.land,zones.perfect,zones.clean,j,l,heavy,chimes,starts,biggest,stop_level)) end
+        check(chimes==zones.perfect,id..": a chime for every perfect landing zone hit and no other ("..chimes.." for "..zones.perfect..")")
         check(result.finished,id..": the lap finished")
         check(j==ev.jump and l==ev.land,id..": a cue for every jump and every landing the lap had, and no other ("..j.."/"..l.." for "..ev.jump.."/"..ev.land..")")
         check(starts==ev.jump,id..": one flight loop per flight ("..starts.." for "..ev.jump..")")

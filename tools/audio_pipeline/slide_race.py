@@ -46,7 +46,7 @@ def parse_air(log):
     errors = [l.strip()[:200] for l in log.splitlines() if 'ERROR:SCRIPT' in l or 'ERROR:GAMESYS' in l or 'ERROR:RESOURCE' in l]
     num = lambda key: int(last.get(key, 0))
     return {'lines': len(air_lines), 'takeoffs': num('takeoffs'), 'landings': num('landings'), 'dropped': num('dropped'), 'debounced': num('debounced'), 'flights': num('flights'),
-            'rivals_heard': num('rivals_heard'), 'rivals_held': num('held'), 'rivals_far': num('far'), 'voice_audit': (debug or {}).get('voice_audit'),
+            'rivals_heard': num('rivals_heard'), 'rivals_held': num('held'), 'rivals_far': num('far'), 'accents': num('accents'), 'splashes': num('splashes'), 'voice_audit': (debug or {}).get('voice_audit'),
             'voice_failures': int((debug or {}).get('voice_failures', -1)), 'errors': errors}
 
 
