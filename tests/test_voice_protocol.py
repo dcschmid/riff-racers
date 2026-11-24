@@ -52,6 +52,22 @@ class VoiceLifecycle(unittest.TestCase):
         self.assertIn('AUDIO VOICE LIFECYCLE PASS', output)
 
 
+class HazardCues(unittest.TestCase):
+    """S4-14 follow-up: the cues of the timed hazards come from a bank that is attached in the world that has the hazard (the presses of Iron Chorus were requested from the bank of another world and stayed silent)."""
+
+    def test_every_track_resolves_its_cues_and_a_real_lap_is_audible(self):
+        code, output = run_lane('', 'tests.audio_hazard_cues')
+        self.assertEqual(0, code, output[-1500:])
+        self.assertIn('AUDIO HAZARD CUES PASS', output)
+        self.assertIn('incl. a real lap on Iron Chorus', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_under_the_engine_vm(self):
+        code, output = run_lane('SKIP_REAL_LAP=true\n', 'tests.audio_hazard_cues', 'luajit -joff')
+        self.assertEqual(0, code, output[-1500:])
+        self.assertIn('AUDIO HAZARD CUES PASS', output)
+
+
 class RestartFromThePauseMenu(unittest.TestCase):
     """The scenario that found the leak: the race is paused and restarted from the pause menu three times in the REAL engine (solo, co-op), free sound instances counted after each restart."""
 

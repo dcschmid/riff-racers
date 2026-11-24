@@ -106,9 +106,15 @@ Der Fix steht in `voices.lua` (`M.stop`: eine pausierte Voice wird zuerst fortge
 
 Der Zähler `denied` (neu, mit den zwei häufigsten Gründen im Debug-Satz `denied_top`) zeigte im vollen Rennen **2243 abgelehnte Starts von `crowd_stage`**, 300 je 5 s, also **eine in jedem Bild**: zwei Ambience-Quellen desselben Klangs mit einer einzigen Stimme (`max_voices=1`), die zweite fragte immer wieder neu und baute dabei jedes Mal eine Kopie des Register-Eintrags. Behoben an zwei Stellen: (1) `service.play` gibt eine laufende Loop ihres Besitzers **ohne jede Zuweisung** zurück (vorher je Aufruf eine Kopie der Beschreibung, ein Schlüssel-String, eine Optionstabelle und eine Assert-Meldung; sechs Module fragen ihre Loops in jedem Bild: 3000 Aufrufe kosten jetzt weniger als 16 KB statt etwa 1 MB), der Allokator kopiert den Eintrag nicht mehr; (2) abgelehnte Quellen-Starts der Ambience (`ambience.start_loop`) werden alle 0,25 s wiederholt. Ergebnis im vollen Rennen: **2243 → 141 Ablehnungen**, `crowd_stage` 8,5 → 0,5 je Sekunde.
 
-### Gefunden, nicht behoben (gehört in ein Paket für die Gefahren-Klänge)
+### Gefunden und behoben (Nachtrag): die Pressen von Iron Chorus waren stumm
 
-`ambience.lua` fordert für die zeitgesteuerten Gefahren (Pressen, Kolben, Dampf) die Klänge `mw_press_thud`, `mw_structure_creak` usw. an. Diese liegen in der Bank **`metal_world_1`**, die für **Iron Chorus nicht angehängt** ist (Iron Chorus trägt die Bank `iron_chorus`). Im vollen Rennen: **77 + 73 abgelehnte Anfragen** in 265 s (`no_bank`); die Pressen von Iron Chorus bleiben also **stumm**. Eine Lösung ist Inhalt (dieselben Klänge in der Bank `iron_chorus` unter eigener ID, oder die Bank zusätzlich anhängen: 28 Komponenten gegen das Kapazitäts-Warnbild `sound.max_sound_data`), keine Änderung der Voice-Verwaltung; sie braucht eine Freigabe.
+`ambience.lua` forderte für die zeitgesteuerten Gefahren (Pressen, Kolben, Dampf) die Klänge `mw_press_thud`, `mw_structure_creak` usw. an. Diese liegen in der Bank **`metal_world_1`**, die für **Iron Chorus nicht angehängt** ist (Iron Chorus trägt die Bank `iron_chorus`). Im vollen Rennen vor der Korrektur: **77 + 73 abgelehnte Anfragen** in 265 s (`no_bank`, insgesamt 206 mit den Dampf- und Funkenklängen); die Pressen von Iron Chorus blieben stumm.
+
+**Lösung (Inhalt, nicht Voice-Verwaltung):** dieselben Dateien unter eigener ID in der Bank `iron_chorus` (`press_thud`, `structure_creak`, `spark_zap`; `steam_vent` gab es dort schon; `bell_toll` braucht nur die Pendel-Gefahr, und die hat keine Strecke außerhalb der `metal_world_1`-Welten, der Test belegt das für alle Strecken), wie es die Bank für `crowd_*` schon tut; keine zusätzliche angehängte Bank. `ambience.cue_sound(bank, name)` nimmt den Namen der Bank der Strecke zuerst und fällt auf `mw_<name>` zurück, ein Klang, den die Bank der Strecke nicht hat, wird still übersprungen statt Tag für Tag abgelehnt.
+
+* **Kapazität:** keine neue Klangdatei (die drei IDs zeigen auf vorhandene Dateien), `sound.max_sound_data` unverändert 112 von 128 (88 %, bereits vorher Warnung), Klangkomponenten Iron Chorus 136 von 192; `game.project` unverändert.
+* **Test:** `tests/audio_hazard_cues.lua` (141 Prüfungen, beide Spuren, über `tests/test_voice_protocol.py`): jeder Cue-Name jeder Gefahr jeder Strecke löst in der Bank der Strecke auf; eine echte Runde auf Iron Chorus spielt Pressen und Dampf über den echten Dienst ohne Ablehnung wegen fehlender Bank; Gegenprobe: mit dem alten Verhalten („immer `mw_`“) fällt der Test.
+* **Engine:** voller Rennlauf auf Iron Chorus (265 s): `denied=0/0/141/0/0` (die 141 sind die bekannten, gedrosselten `same_sound:crowd_stage`), `voice_failures=0`, `voice_audit=ok`, 0 Fehlerzeilen. Wie die Pressen im Mix **klingen**, ist nicht gehört (`NOT MEASURED`).
 
 ## 8. Risiken und offene Punkte
 
@@ -117,7 +123,7 @@ Der Zähler `denied` (neu, mit den zwei häufigsten Gründen im Debug-Satz `deni
 3. **Ein abgelehntes `play` ist nicht erkennbar** (die ID kommt trotzdem). Das Register verlässt sich auf das Budget; ein „Phantom“ (eine registrierte Voice ohne Instanz) würde als gewöhnliche Voice zählen, bis sie gestoppt oder neu geladen wird, ihr `stop` ohne Antwort würde nach 3 s als `stop_unconfirmed` sichtbar.
 4. **Pausierte Voices, die über einen anderen Weg gestoppt werden** (nicht über `M.stop`), gibt es im Spiel nicht (alle Stopps laufen über `voices.stop`); `sound.pause` des Musikbusses in `bootstrap.script` ist davon getrennt.
 5. **Rewind-Wiedergabe:** keine Fehlermeldung der Engine, der Audio-Zustand der Wiedergabe selbst ist nicht instrumentiert (`NOT MEASURED`). **Koop** ist in der Engine geprüft (§7b).
-6. Die Gefahren-Klänge von Iron Chorus (§7b) und A-12 (Herkunft von `loop_0.wav`) bleiben beim Inhaber.
+6. A-12 (Herkunft von `loop_0.wav`) bleibt beim Inhaber; die Gefahren-Klänge von Iron Chorus sind behoben (§7b Nachtrag), die Hörprobe der Pressen steht aus.
 
 ## 9. Rollback
 

@@ -1,6 +1,7 @@
 local audio=require "game.core.audio.service"
 local gimmicks=require "game.core.track.gimmicks"
 local listener=require "game.core.audio.listener"
+local registry=require "game.content.audio.sounds"
 local M={}
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
 M.RETRY=.25
@@ -19,8 +20,18 @@ function M.spatial(player,position,radius) return listener.ambient(player,positi
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
 -- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
 local HAZARD_RANGE=120
-local CUES={press={telegraph={"mw_structure_creak",.9},extended={"mw_press_thud",1.2}},piston={strike={"mw_steam_vent",1.1}},
-    steam={telegraph={"mw_steam_vent",.45},strike={"mw_steam_vent",1.2}},flame={telegraph={"mw_spark_zap",.4},strike={"mw_steam_vent",1.05}},arc={telegraph={"mw_spark_zap",.5},strike={"mw_spark_zap",1.3}}}      -- a burst hazard: a short hiss (a crackle of sparks for the flame jets: the ignition) as it telegraphs, the full cue (a gas whoosh for the flames) as it goes live. One-shots only: the loops of the bank cannot be played as cues
+-- The cues are named without a prefix; every world plays the entry of ITS OWN bank (cue_sound): `mw_<name>` in the metal_world_1 worlds, `<name>` in Iron Chorus. (Until the fix of S4-14 the
+-- names carried the prefix, which only the metal_world_1 bank has: the presses and jets of Iron Chorus were requested from a bank that is not attached there and stayed silent, about 150 refused
+-- requests a race.)
+local CUES={press={telegraph={"structure_creak",.9},extended={"press_thud",1.2}},piston={strike={"steam_vent",1.1}},
+    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
+-- The registered id of a cue name for a bank, or nil when the bank has none (such a cue is then skipped without a request).
+function M.cue_sound(bank,name)
+    for _,id in ipairs({name,"mw_"..name}) do
+        local def=registry[id]
+        if def and def.bank==bank then return id end
+    end
+end
 local function cue_set(h)
     if h.kind=="burst" then return CUES[h.cue or "steam"] end
     return CUES[h.kind=="press" and "press" or "piston"]
@@ -35,13 +46,15 @@ local function hazard_cues(state,session)
         local gain,pan=M.spatial(p,node,HAZARD_RANGE)
         if h.kind=="swing" then
             local angle=gimmicks.swing_angle(h,t)
-            if memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world("mw_bell_toll",{gain=gain,pan=pan}) end
+            local bell=M.cue_sound(state.bank,"bell_toll")
+            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world(bell,{gain=gain,pan=pan}) end
             memory.angle=angle
         else
             local stage=gimmicks.stage(h,t)
             local cue=cue_set(h)[stage]
             if memory.stage~=stage and memory.stage~=nil and cue and gain>.02 then
-                audio.play_world(cue[1],{gain=math.min(1.5,cue[2]*gain),pan=pan})
+                local sound_id=M.cue_sound(state.bank,cue[1])
+                if sound_id then audio.play_world(sound_id,{gain=math.min(1.5,cue[2]*gain),pan=pan}) end
                 if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6}) end
             end
             memory.stage=stage
@@ -50,7 +63,7 @@ local function hazard_cues(state,session)
 end
 function M.new(session)
     local config=session.world.audio or {}
-    local state={config=config,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={},hazards={}}
+    local state={config=config,bank=config.bank,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={},hazards={}}
     for _,rule in ipairs(config.emitters or {}) do
         for _,landmark in ipairs(session.track.landmarks or {}) do
             if landmark.id:sub(1,#rule.prefix)==rule.prefix then

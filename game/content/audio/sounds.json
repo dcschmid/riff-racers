@@ -1485,5 +1485,50 @@
       "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
       "/assets/audio/processed/race/crowd_finish_swell_r3.wav"
     ]
+  },
+  "press_thud": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/press_thud.wav",
+    "category": "ambience",
+    "bank": "iron_chorus",
+    "gain": 0.34,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 1,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
+  },
+  "structure_creak": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/structure_creak.wav",
+    "category": "ambience",
+    "bank": "iron_chorus",
+    "gain": 0.3,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 6,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
+  },
+  "spark_zap": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/spark_zap.wav",
+    "category": "ambience",
+    "bank": "iron_chorus",
+    "gain": 0.3,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 6,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
   }
 }
