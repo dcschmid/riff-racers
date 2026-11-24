@@ -13,11 +13,15 @@ M.RANGE=34                         -- metres: the field's tyres are heard within
 M.OPPONENTS=2                      -- at most this many opponents squeal at a time (the allocator has four skid voices)
 M.SQUEAL_GAIN,M.SIZZLE_GAIN,M.CHIRP_GAIN=1,.9,.8
 M.FADE_UP,M.FADE_DOWN=.06,.22      -- seconds: how fast a loop swells and dies away
+-- The chirp of an opponent's locking wheel (S4-17). A field braking for a corner locks many wheels at once (measured on twelve AI drivers over 100 s: 105 to 134 locks, up to nine different karts inside one
+-- second, 28 to 51 chirps of opponents within earshot): the nearest M.OPPONENTS are heard, like their squeal, and at most M.CHIRP_BUDGET of them in any M.CHIRP_WINDOW seconds. The human kart's own chirp is
+-- never held back.
+M.CHIRP_BUDGET,M.CHIRP_WINDOW=2,1.0
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
 function M.new(session)
     local humans=session.mode=="coop" and 2 or 1
-    local state={humans=humans,karts={},nearest={},order={},heard={},mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1}
+    local state={humans=humans,karts={},nearest={},order={},heard={},chirps={},chirp_times={},clock=0,chirps_heard=0,chirps_held=0,mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1}
     state.nearer=function(a,b) return state.nearest[a]<state.nearest[b] end        -- one comparison for the state's lifetime: nothing is allocated per frame
     return state
 end
@@ -52,6 +56,9 @@ function M.step(state,session,dt)
     local racing=session.race.phase=="racing"
     local listener=session.karts[1]
     local nearest,order=state.nearest,state.order
+    state.clock=state.clock+dt
+    local chirps=state.chirps
+    for i=#chirps,1,-1 do chirps[i]=nil end                  -- the opponents that lock a wheel in this frame: their chirp is decided once the nearest are known
     for i=#order,1,-1 do order[i]=nil end
     for i,k in ipairs(session.karts) do
         local t=all[i]
@@ -78,10 +85,7 @@ function M.step(state,session,dt)
             if d<(s.handle and M.RANGE*1.2 or M.RANGE) then
                 nearest[i]=d;order[#order+1]=i
             end
-            local gain=(1-math.min(1,d/M.RANGE))^2
-            if t.hard and not s.was_hard and k.speed>7 and gain>.03 then
-                audio.play_world("tyre_lockup",{owner=i,gain=clamp(.45+k.speed/40,0,1)*M.CHIRP_GAIN*gain*.8,pan=pan_of(listener,k)})
-            end
+            if t.hard and not s.was_hard and k.speed>7 and (1-math.min(1,d/M.RANGE))^2>.03 then chirps[#chirps+1]=i end
             s.was_hard=t.hard
         else
             s.was_hard=false
@@ -92,6 +96,17 @@ function M.step(state,session,dt)
     local heard=state.heard
     for i in pairs(heard) do heard[i]=nil end
     for n=1,math.min(M.OPPONENTS,#order) do heard[order[n]]=true end
+    -- the chirps of the opponents that locked in this frame: only the heard ones, and no more than the budget of the last second
+    local times=state.chirp_times
+    for n=#times,1,-1 do if state.clock-times[n]>=M.CHIRP_WINDOW then table.remove(times,n) end end
+    for _,i in ipairs(chirps) do
+        if heard[i] and #times<M.CHIRP_BUDGET then
+            local k=session.karts[i]
+            local gain=(1-math.min(1,nearest[i]/M.RANGE))^2
+            audio.play_world("tyre_lockup",{owner=i,gain=clamp(.45+k.speed/40,0,1)*M.CHIRP_GAIN*gain*.8,pan=pan_of(listener,k)})
+            times[#times+1]=state.clock;state.chirps_heard=state.chirps_heard+1
+        else state.chirps_held=state.chirps_held+1 end
+    end
     for i,k in ipairs(session.karts) do
         if i>state.humans then
             local s=kart_state(state,i)

@@ -20,6 +20,7 @@ local audio=require "game.core.audio.service"
 local voices=audio.voices
 local slide=require "game.core.audio.slide"
 local feedback=require "game.core.audio.feedback"
+local engine_audio=require "game.core.audio.engine"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
 local racer_tyres=require "game.core.racers.tyres"
@@ -183,6 +184,10 @@ run=play(14,function(k,time)
 check(starts_of(run)==1 and run.stops==1,"a gap of 0.1 s in a drift: one start and one stop in all ("..starts_of(run).."/"..run.stops..")")
 local dip=1;for i=math.floor(5.8*60),math.floor(6.6*60) do dip=math.min(dip,run.gains[i]/run.gains[math.floor(5.5*60)]) end
 check(dip>.7,"and the level dips by less than 30 % ("..dip..")")
+-- a tap of the button (one in ten presses of the AI field is 0.1 s long, and nothing says humans do not tap): a soft blip that dies away, never a full drift loop and never a step
+run=play(8,function(k,time) local on=time>2 and time<2.1;k.drifting=on;k.drift_tier=0;if on then sliding(k,.05) else straight(k) end end)
+local tap_peak=0;for _,g in ipairs(run.gains) do tap_peak=math.max(tap_peak,g) end
+check(tap_peak>0 and tap_peak<.2 and run.biggest<=.1 and starts_of(run)==1 and (run.log.stop_level or 1)<=.01,"a tap of 0.1 s: a quiet blip (peak "..string.format("%.3f",tap_peak).."), one voice, stopped only when silent")
 -- a drift again soon after one has died away: the voice that is still lingering is used; after the linger it has been stopped and a new one starts
 local function twice(gap) return play(14,function(k,time) local on=(time>2 and time<5) or (time>5+gap and time<8+gap);k.drifting=on;k.drift_tier=on and 2 or 0;if on then sliding(k,.1) else straight(k) end end) end
 run=twice(1.15)
@@ -269,6 +274,60 @@ do
     audio.detach("race")
 end
 
+-- 3b. the REAL kart physics under a human-like hard brake (the lone AI laps never hold one): full throttle, then the brake. (A long drift needs a corner: the real AI laps below hold one of 19.8 s.) --
+do
+    local manager=require "game.core.race.manager"
+    local function real_kart(track_id,controls_of,seconds)
+        local tr=TRACKS[track_id]
+        audio.attach("race","main:/main#")
+        local session=runtime.new(tr.world,tr.track,harness.environment(tr.track),{difficulty="headliner",seed=731})
+        for i=2,#session.race.drivers do session.race.drivers[i].finished=true;session.karts[i].x,session.karts[i].z=2000+i*20,2000 end
+        manager.start(session.race)
+        local tyres_of={racer_tyres.new()};session.tyres=tyres_of
+        local tstate=tyre_audio.new(session)
+        local fb=feedback.bind(session,1,{discovered={},remix={},routes={}})
+        local k=session.karts[1]
+        local starts,handles,real_start,real_gain,real_stop={}, {},audio.start_loop,audio.set_loop_gain,audio.stop_loop
+        local chirps,real_sfx=0,audio.play_sfx
+        local live,last_gain=0,nil
+        audio.start_loop=function(sid,owner) local before=voices.loop_started;local h=real_start(sid,owner);if h then handles[h]=sid end;if voices.loop_started>before then starts[sid]=(starts[sid] or 0)+1 end;return h end
+        audio.set_loop_gain=function(h,g,...) if handles[h]=="drift_loop" then live=g end;return real_gain(h,g,...) end
+        audio.play_sfx=function(sid,o) if sid=="tyre_lockup" then chirps=chirps+1 end;return real_sfx(sid,o) end
+        local n=0
+        while session.race.phase~="racing" and n<1500 do runtime.step(session,{throttle=0,brake=0,steer=0,drift=false,jump=false},DT,false);n=n+1 end
+        local t0=session.race.elapsed
+        local out={biggest=0,squeal_peak=0,drift_peak=0,drifting_ticks=0,slide_max=0,level_peak=0,at={}}
+        local prev=0
+        for _=1,math.floor(seconds*60) do
+            local el=session.race.elapsed-t0
+            runtime.step(session,controls_of(el),DT,false)
+            harness.clamp_walls(session.track,k,session);harness.clamp_corridor(session,k)
+            racer_tyres.step(tyres_of[1],k,DT,1)
+            live=0
+            feedback.step(fb,session,DT)
+            tyre_audio.step(tstate,session,DT)
+            local d=math.abs(live-prev);if d>out.biggest then out.biggest=d end;prev=live
+            if live>out.drift_peak then out.drift_peak=live end
+            local sq=tstate.karts[1] and tstate.karts[1].skid or 0
+            if sq>out.squeal_peak then out.squeal_peak=sq end
+            if fb.slide.level>out.level_peak then out.level_peak=fb.slide.level end
+            if k.drifting then out.drifting_ticks=out.drifting_ticks+1;out.slide_max=math.max(out.slide_max,slide.slide_of(k)) end
+            out.at[math.floor(el)]={live=live,squeal=sq,loops=tyre_audio.count(tstate)}
+        end
+        out.starts=starts;out.chirps=chirps;out.fb=fb;out.tstate=tstate;out.tyre=tyres_of[1]
+        audio.start_loop,audio.set_loop_gain,audio.stop_loop,audio.play_sfx=real_start,real_gain,real_stop,real_sfx
+        audio.detach("race")
+        return out
+    end
+    -- a hard brake from top speed: one chirp, a squeal that swells and dies with the speed, nothing left afterwards, no drift sound
+    local brake=real_kart("razorline_riot",function(el) return {throttle=el<8 and 1 or 0,brake=(el>=8 and el<11) and 1 or 0,steer=0,drift=false,jump=false} end,16)
+    check(brake.chirps==1,"a hard brake from top speed on the real physics: one chirp ("..brake.chirps..")")
+    check(brake.squeal_peak>.7,"and the squeal swells ("..brake.squeal_peak..")")
+    check((brake.starts.drift_loop or 0)==0 and brake.drift_peak==0,"braking is no drift: the drift loop never starts")
+    check(brake.at[15].loops==0 and brake.at[15].squeal<.001,"a few seconds later nothing tyre-like is left ("..brake.at[15].loops.." loops, squeal "..brake.at[15].squeal..")")
+    check(brake.at[3].loops==0 and brake.at[3].live==0,"and flat out nothing is heard from the tyres")
+end
+
 -- 4. the weather follows the slide ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 do
     local track={length=1000,width=12,points={},ai_path={}}
@@ -299,21 +358,24 @@ if not SKIP_REAL_LAP then
         local live,biggest,prev,idle_loud,stop_level=nil,0,0,0,0
         audio.start_loop=function(sid,owner) local before=voices.loop_started;local h=real_start(sid,owner);if h then handles[h]=sid end;if sid=="drift_loop" and voices.loop_started>before then starts=starts+1 end;return h end
         audio.set_loop_gain=function(h,g,...) if handles[h]=="drift_loop" then live=g end;return real_gain(h,g,...) end
+        local live_pitch=1
         local real_pitch=audio.set_loop_pitch
         audio.set_loop_pitch=function(h,p,...) if handles[h]=="drift_loop" then live_pitch=p end;return real_pitch(h,p,...) end
         audio.stop_loop=function(h,...) if handles[h]=="drift_loop" then stop_level=math.max(stop_level,live or 0) end;return real_stop(h,...) end
-        local fb,ts,tt
+        local fb,ts,tt,en
         local dump=SLIDE_DUMP and id=="iron_chorus" and io.open(SLIDE_DUMP,"w")
-        if dump then dump:write("t,drifting,speed,slide,tier,old_gain,old_pitch,new_gain,new_pitch,skid_gain,skid_pitch\n") end
-        local live_pitch=1
+        if dump then dump:write("t,drifting,speed,slide,tier,old_gain,old_pitch,new_gain,new_pitch,skid_gain,skid_pitch,eng_low,eng_high,eng_pitch\n") end
         local n,sx,sy,sxx,syy,sxy=0,0,0,0,0,0
         local drift_ticks,loud_outside=0,0
         local last_drift_t=-10
+        local longest={len=0,starts_in=0}
+        local cur_start,cur_starts
         -- the old behaviour of the same laps, from its own formula (feedback.lua before S4-17): the loop was on while the button was down, at (ground + 0.1 x tier), cut when it went up
         local old={prev=0,biggest=0,starts=0,stops=0,start_max=0,stop_max=0,on=false,sx=0,sy=0,sxx=0,syy=0,sxy=0,n=0}
         local result=harness.run{world=t.world,track=t.track,laps=1,max_time=330,on_tick=function(session,k,tick)
             if session.race.phase~="racing" then return end
-            if not fb then fb=feedback.bind(session,1,{discovered={},remix={},routes={}});tt=tyre_audio.new(session);session.tyres={racer_tyres.new()} end
+            if not fb then fb=feedback.bind(session,1,{discovered={},remix={},routes={}});tt=tyre_audio.new(session);session.tyres={racer_tyres.new()};if dump then en=engine_audio.new(session) end end
+            if en then engine_audio.step(en,session,DT) end
             racer_tyres.step(session.tyres[1],k,DT,1,material.of(t.track,k,nil,fb.metal))
             live=nil
             feedback.step(fb,session,DT)
@@ -326,17 +388,19 @@ if not SKIP_REAL_LAP then
             old.on=og>0;local od=math.abs(og-old.prev);if od>old.biggest then old.biggest=od end;old.prev=og
             if dump and session.race.elapsed<75 then
                 local ks=tt.karts[1]
-                dump:write(string.format("%.4f,%d,%.3f,%.4f,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f\n",session.race.elapsed,k.drifting and 1 or 0,k.speed,slide.slide_of(k),k.drift_tier or 0,og,1+.06*(k.drift_tier or 0),g,live_pitch,ks and ks.skid or 0,.82+.4*math.min(1,math.max(0,k.speed/28))))
+                dump:write(string.format("%.4f,%d,%.3f,%.4f,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f\n",session.race.elapsed,k.drifting and 1 or 0,k.speed,slide.slide_of(k),k.drift_tier or 0,og,1+.06*(k.drift_tier or 0),g,live_pitch,ks and ks.skid or 0,.82+.4*math.min(1,math.max(0,k.speed/28)),en and en.low or 0,en and en.high or 0,en and en.pitch or 1))
             end
             if k.drifting then local want=slide.intensity(slide.slide_of(k),k.drift_tier or 0,k.speed);old.n=old.n+1;old.sx=old.sx+want;old.sy=old.sy+og;old.sxx=old.sxx+want*want;old.syy=old.syy+og*og;old.sxy=old.sxy+want*og end
             local time=session.race.elapsed
             if k.drifting then
+                if not cur_start then cur_start=time;cur_starts=starts end
+                if time-cur_start>longest.len then longest.len=time-cur_start;longest.starts_in=starts-cur_starts end
                 drift_ticks=drift_ticks+1;last_drift_t=time
                 -- the level the model asks for at this very moment (the slide, the tier and the speed of the real kart) against the level the voice has: the voice follows it with its swell
                 local want=slide.intensity(slide.slide_of(k),k.drift_tier or 0,k.speed)
                 local lvl=fb.slide.level
                 n=n+1;sx=sx+want;sy=sy+lvl;sxx=sxx+want*want;syy=syy+lvl*lvl;sxy=sxy+want*lvl
-            elseif time-last_drift_t>slide.HOLD+1.5 and g>.01 then loud_outside=loud_outside+1 end      -- long after a drift: the loop must be silent
+            else cur_start=nil;if time-last_drift_t>slide.HOLD+1.5 and g>.01 then loud_outside=loud_outside+1 end end      -- long after a drift: the loop must be silent
         end}
         audio.start_loop,audio.set_loop_gain,audio.stop_loop,audio.set_loop_pitch=real_start,real_gain,real_stop,real_pitch
         if dump then dump:close() end
@@ -350,6 +414,8 @@ if not SKIP_REAL_LAP then
             print(string.format("%-17s OLD (formula of the switch) voices started %2d, level against the same intensity %.2f, biggest step %.3f, level at a start up to %.2f, cut from up to %.2f",id,old.starts,ocorr,old.biggest,old.start_max,old.stop_max))
         end
         check(result.finished,id..": the lap finished")
+        if id=="razorline_riot" then check(longest.len>10 and longest.starts_in<=1,id..string.format(": a real drift of %.1f s is one voice (%d started inside it)",longest.len,longest.starts_in)) end
+        if TRACE then print(string.format("%-17s longest drift %.1f s, voices started inside it %d",id,longest.len,longest.starts_in)) end
         -- a voice per drift at the most: a drift that begins while the voice of the one before is still dying away or lingering (about 1.5 s) uses it, a flicker is no start at all
         check(starts<=sl.drifts-sl.resumes and (sl.drifts==0 or starts>=1),id..": at most one voice per drift, a flicker is no start ("..starts.." starts for "..sl.drifts.." drifts and "..sl.resumes.." resumes)")
         check(biggest<=.1,id..": no frame moves the drift level by more than 0.1 ("..biggest..")")
@@ -361,6 +427,54 @@ if not SKIP_REAL_LAP then
         audio.detach("race")
     end
     check(total.drifts>=20,"the five laps hold real drifts ("..total.drifts..")")
+    -- the whole AI field (twelve drivers) on every track, 45 s of racing: the solo laps above never saw a wheel lock, and on two of the tracks the lone AI does not drift at all; the field does both,
+    -- on all five tracks (measured over 100 s: 25 to 59 drift presses, 105 to 134 wheel locks; in the first 45 s 2 to 14 presses and 28 to 55 locks per track). The models of all twelve karts and the tyre audio of the first one run on it.
+    local manager=require "game.core.race.manager"
+    local field_total={presses=0,locks=0}
+    for _,id in ipairs(IDS) do
+        local tr=TRACKS[id]
+        audio.attach("race","main:/main#")
+        local session=runtime.new(tr.world,tr.track,harness.environment(tr.track),{difficulty="headliner",seed=731})
+        manager.start(session.race)
+        local models,tyres_of,prev_level,biggest,presses,locks,was_hard={}, {}, {},0,0,0,{}
+        for i=1,#session.karts do models[i]=slide.new();tyres_of[i]=racer_tyres.new();prev_level[i]=0 end
+        session.tyres=tyres_of
+        local tstate=tyre_audio.new(session)
+        local chirp_times={}
+        local real_sfx,real_world=audio.play_sfx,audio.play_world
+        audio.play_sfx=function(sid,o) if sid=="tyre_lockup" then chirp_times[#chirp_times+1]=session.race.elapsed end;return real_sfx(sid,o) end
+        audio.play_world=function(sid,o) if sid=="tyre_lockup" then chirp_times[#chirp_times+1]=session.race.elapsed end;return real_world(sid,o) end
+        local raced=0
+        for _=1,75*60 do
+            runtime.step(session,nil,DT,true)
+            for i,k in ipairs(session.karts) do harness.clamp_walls(session.track,k,session,i);harness.clamp_corridor(session,k,i) end
+            if session.race.phase=="racing" then
+                raced=raced+1
+                for i,k in ipairs(session.karts) do
+                    local was=models[i].pressed
+                    slide.step(models[i],DT,k,not session.race.drivers[i].finished)
+                    if models[i].pressed and not was then presses=presses+1 end
+                    local d=math.abs(models[i].level-prev_level[i]);if d>biggest then biggest=d end;prev_level[i]=models[i].level
+                    racer_tyres.step(tyres_of[i],k,DT,1)
+                    if tyres_of[i].hard and not was_hard[i] and k.speed>7 then locks=locks+1 end
+                    was_hard[i]=tyres_of[i].hard
+                end
+                tyre_audio.step(tstate,session,DT)
+                if raced>=45*60 then break end
+            end
+        end
+        audio.play_sfx,audio.play_world=real_sfx,real_world
+        local burst=0
+        for i=1,#chirp_times do local n=0 for j=i,#chirp_times do if chirp_times[j]-chirp_times[i]<=1 then n=n+1 end end if n>burst then burst=n end end
+        if TRACE then print(string.format("%-17s FIELD 45 s: %d drift presses, %d wheel locks, chirps heard %d (held back %d), most chirps in one second %d, biggest level step %.3f",id,presses,locks,tstate.chirps_heard,tstate.chirps_held,burst,biggest)) end
+        check(presses>=1,id..": the AI field drifts on this track ("..presses.." presses in 45 s)")
+        check(burst<=1+tyre_audio.CHIRP_BUDGET,id..": no more than the own chirp and the budget of the opponents in any second ("..burst..")")
+        check(biggest<=.14,id..": the field's models never step by more than a swell allows ("..biggest..")")
+        check(tyre_audio.count(tstate)<=2+tyre_audio.OPPONENTS,id..": at most the own two tyre loops and the nearest opponents' squeal at the end ("..tyre_audio.count(tstate)..")")
+        field_total.presses=field_total.presses+presses;field_total.locks=field_total.locks+locks
+        audio.detach("race")
+    end
+    check(field_total.presses>=20 and field_total.locks>=150,"the field of all five tracks brings real drifts and real locks ("..field_total.presses.." / "..field_total.locks..")")
     -- the simulation is not touched
     local item=catalog.track("razorline_riot")
     local world=catalog.world(item.world_id).config
