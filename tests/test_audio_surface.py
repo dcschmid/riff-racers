@@ -224,7 +224,7 @@ class EngineTrials(unittest.TestCase):
 
     def test_every_trial_ran_on_every_track_without_an_engine_error(self):
         self.assertEqual(IDS, list(sorted(self.data['cross'], key=IDS.index)), 'the crossing trials ran on all five tracks')
-        for kind in ('cross', 'graze'):
+        for kind in ('cross', 'graze', 'follow'):
             for track_id, run in self.data[kind].items():
                 self.assertEqual(len(run['trials']), run['trials_finished'], '%s %s: every trial finished' % (kind, track_id))
                 self.assertEqual([], run['errors'], '%s %s: no engine error' % (kind, track_id))
@@ -243,10 +243,24 @@ class EngineTrials(unittest.TestCase):
             self.assertEqual('road', ground['class'], track_id + ': the flush trial ends on the road')
 
     def test_what_the_engine_did_not_show(self):
-        # no kart of the real scene touched the kerb for less than the dwell in these trials: the absorbing of a graze is shown by the scenarios on the real geometry, not by the engine
-        for kind in ('cross', 'graze'):
+        # no kart of the real scene touched the kerb for less than the dwell in these trials (the stays off the road, sampled at 8 Hz, were all at least half a second): the absorbing of a
+        # graze is shown by the scenarios on the real geometry, not by the engine. A recording that DOES show a short graze would fail here, which is the good news this test waits for.
+        shortest = None
+        for kind in ('cross', 'graze', 'follow'):
             for run in self.data[kind].values():
                 self.assertEqual(0, run['ground']['absorbed'])
+                for stays in run['trial_offroad_stays_s'].values():
+                    for stay in stays:
+                        shortest = stay if shortest is None else min(shortest, stay)
+        self.assertGreaterEqual(shortest, 0.5, 'the shortest stay off the road in the recorded engine trials')
+
+    def test_a_pilot_on_the_edge_stays_over_it_for_seconds_not_for_a_graze(self):
+        # the game pilot on lanes along the road edge (its steering sways): where it touched the kerb at all it stayed 1.5 s or longer, never a graze under the dwell
+        for track_id, run in self.data['follow'].items():
+            touched = {key: stays for key, stays in run['trial_offroad_stays_s'].items() if stays and key.startswith('follow_')}
+            self.assertTrue(touched, track_id + ': the pilot did touch the kerb on some lane')
+            for key, stays in touched.items():
+                self.assertTrue(all(stay >= 1.5 for stay in stays), '%s %s: %s' % (track_id, key, stays))
 
 
 if __name__ == '__main__':

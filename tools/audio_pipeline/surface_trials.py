@@ -64,7 +64,12 @@ def trials(track_id, kind='cross'):
     yaw = heading(points, start)
     half = (p.get('width') or track['width']) / 2
     out = []
-    if kind == 'graze':
+    if kind == 'follow':
+        # the game's own jump pilot (collision_probe.lua: it steers at a point 9 m ahead on a lane of the road and holds the speed) is put on lanes along the road edge: its steering sways, so the
+        # kart touches the kerb for moments and comes back. `lane` is the lateral offset of the lane, measured the way the track builders measure it (half the width + d).
+        for d in (-.5, -.25, -.1, 0.0, .1, .25):
+            out.append(dict(id='follow_%+.2f' % d, kind='jump', node=start + 5, lane=half + d, speed=10, back=20, time=5.0, debug=True))
+    elif kind == 'graze':
         # a shallow approach and a steady counter-steer, both signs (the sign of `steer` is not assumed): the kart may touch the kerb for a moment and come back
         for steer in (.2, -.2, .4, -.4):
             for angle in (4, 8):
@@ -102,8 +107,21 @@ def parse(log):
             values = dict(PAIR.findall(line.split('COLLISION_TRIAL ', 1)[1]))
             results[values['id']] = values
     flips = {key: sum(1 for a, b in zip(seq, seq[1:]) if a != b) for key, seq in surfaces.items()}
+    # how long each stay off the road lasted (the probe samples the kart at 8 Hz: a stay is a count of samples x 0.125 s)
+    stays = {}
+    for key, seq in surfaces.items():
+        runs, count = [], 0
+        for word in seq:
+            if word == 'offroad':
+                count += 1
+            elif count:
+                runs.append(count * .125)
+                count = 0
+        if count:
+            runs.append(count * .125)
+        stays[key] = runs
     errors = [l.strip()[:200] for l in log.splitlines() if 'ERROR:SCRIPT' in l or 'ERROR:GAMESYS' in l or 'ERROR:RESOURCE' in l]
-    return {'ground': ground, 'trial_surface_flips': flips, 'trial_surface_values': {k: sorted(set(v)) for k, v in surfaces.items()}, 'trials_finished': len(results), 'errors': errors,
+    return {'ground': ground, 'trial_offroad_stays_s': stays, 'trial_surface_flips': flips, 'trial_surface_values': {k: sorted(set(v)) for k, v in surfaces.items()}, 'trials_finished': len(results), 'errors': errors,
             'done': 'COLLISION_PROBE_DONE' in log}
 
 
@@ -199,7 +217,7 @@ def main(argv=None):
     run = sub.add_parser('run')
     run.add_argument('--out', required=True)
     run.add_argument('--tracks', default=','.join(surface_matrix.IDS))
-    run.add_argument('--kind', choices=['cross', 'graze'], default='cross', help='cross: over the edge onto the ground; graze: a shallow touch of the kerb with a counter-steer')
+    run.add_argument('--kind', choices=['cross', 'graze', 'follow'], default='cross', help='cross: over the edge onto the ground; graze: a shallow touch of the kerb with a counter-steer; follow: the game pilot on lanes along the road edge')
     weather = sub.add_parser('weather')
     weather.add_argument('--out', required=True)
     weather.add_argument('--track', required=True)
