@@ -341,7 +341,10 @@ if not SKIP_REAL_LAP then
     sixth.z=3                                                                   -- right next to the kart: now the nearest
     listener.sync(listener.main,k,false);engine.step(swap,session,1/60)
     check(voices.denied.same_sound==denied,"the swap is not refused for lack of a voice ("..(voices.denied.same_sound-denied).." refusals)")
-    check(swap.opponents[6] and voices.active[swap.opponents[6].serial]==swap.opponents[6] and rivals()==4,"the newcomer's loop runs in the same frame, still four rival voices")
+    -- (S4-15) the rival that dropped out is not cut: it fades out on one of the two spare voices of the sound (six in all), so for a moment five rival voices are alive; the newcomer starts at once
+    check(swap.opponents[6] and voices.active[swap.opponents[6].serial]==swap.opponents[6] and rivals()==5,"the newcomer's loop runs in the same frame, the one that dropped out fades on a spare voice ("..rivals().." rival voices)")
+    for _=1,40 do listener.sync(listener.main,k,false);engine.step(swap,session,1/60) end
+    check(rivals()==4 and swap.opponents[6]~=nil,"after the fade-out four rival voices are left, the newcomer among them")
     check(swap.failed==0,"and the engine counted no failed start")
     session.karts[6]=nil;session.entries[6]=nil
     -- a start that is refused is retried calmly

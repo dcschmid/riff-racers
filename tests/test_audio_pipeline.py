@@ -22,6 +22,15 @@ class AudioValidation(unittest.TestCase):
         self.sounds['engine_low'].update(category='unknown',max_voices=12,asset='/missing.wav')
         errors=check(sounds=self.sounds)
         for text in ('invalid audio category: engine_low','invalid voice limit: engine_low','missing processed audio: engine_low'):self.assertIn(text,errors)
+    def test_the_voice_limit_is_four_except_for_the_rival_engines(self):
+        """S4-15: the rival engines have four voices at full level and two spare for the ones fading out; no other sound may have more than four."""
+        self.sounds['engine_opponent'].update(max_voices=6)
+        self.assertNotIn('invalid voice limit: engine_opponent',check(sounds=self.sounds))
+        self.sounds['engine_opponent'].update(max_voices=7)
+        self.assertIn('invalid voice limit: engine_opponent',check(sounds=self.sounds))
+        self.sounds['engine_opponent'].update(max_voices=6)
+        self.sounds['engine_low'].update(max_voices=5)
+        self.assertIn('invalid voice limit: engine_low',check(sounds=self.sounds))
     def test_source_checksum_and_non_cc0(self):
         # Negative fixture copies metadata and one tiny source; production originals remain untouched.
         with tempfile.TemporaryDirectory() as folder:

@@ -39,7 +39,7 @@
     "gain_min": 0.96,
     "gain_max": 1,
     "cooldown": 0.08,
-    "max_voices": 4,
+    "max_voices": 6,
     "loop": true,
     "priority": 30,
     "positional": false

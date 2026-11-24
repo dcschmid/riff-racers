@@ -55,7 +55,7 @@ Eine **Bank** ist eine Menge von Komponenten in einer Collection; `service.attac
 | Regel | Wert / Verhalten |
 |---|---|
 | Stimmen je Kategorie (`voices.limits`) | `sfx 20`, `ambience 8`, `ui 2`, `music 3`; **fest 33 in Summe** (`allocate`: `M.count()>=33`) |
-| Stimmen je ID (`max_voices`) | 49 IDs mit 1, 34 mit 2, 2 mit 3 (`wx_splash`, `tyre_lockup`), 2 mit 4 (`engine_opponent`, `tyre_skid`) |
+| Stimmen je ID (`max_voices`) | 49 IDs mit 1, 34 mit 2, 2 mit 3 (`wx_splash`, `tyre_lockup`), 1 mit 4 (`tyre_skid`), 1 mit 6 (`engine_opponent`: vier Rivalen auf voller Stärke und zwei Reservestimmen für die, die gerade ausblenden, S4-15) |
 | Verdrängung | ist die Kategorie oder die Summe voll, wird die Stimme mit **niedrigster Priorität** unter der neuen gestoppt (bei voller Kategorie nur in ihr); gibt es keine, wird der **neue** Aufruf verworfen (`evictions` gezählt) |
 | Prioritäten (`priority`) | 100 Motor (`engine_low/high`); 95 Countdown/Go/Runde/Ziel; 90 alle UI; 80 Boost; 70 Oberfläche, Glocke, Boxen; 65 Drift/Sprung/Landung; 64 `tyre_skid`; 62 nasse Reifen/Schnee; 60 Kollision, Spritzer; 58 Lockup; 48 Bremsscheibe; 45 Schleifen der Bande (`scrape`); 30 Gegnermotor; 15/12/10 Ambience |
 | Cooldown | je Schlüssel `bank:id[:owner]`, nur Einmalklänge (`cooldown` 0…6 s) |
@@ -70,7 +70,7 @@ Eine **Bank** ist eine Menge von Komponenten in einer Collection; `service.attac
 
 | Modul | Auslöser (gelesen aus) | Klang-IDs | Art |
 |---|---|---|---|
-| `engine.lua` | `session.karts[i].speed/throttle/boost_time/grounded`, Intro-`rev` | `engine_low`, `engine_high` (zwei Schleifen je Spielerkart, Gain aus Gas/Tempo, Pitch `0,92…1,58`); `engine_opponent` für die **nächsten ≤ 4 Gegner** (< 34 m, Hysterese 42 m; Gain `(1−d/42)²`, Pan aus Gierwinkel) | Schleifen |
+| `engine.lua` | `session.karts[i].speed/throttle/boost_time/grounded`, Intro-`rev` | `engine_low`, `engine_high` (zwei Schleifen je Spielerkart, Gain aus Gas/Tempo, Pitch `0,92…1,58`); `engine_opponent` für die **lautesten ≤ 4 Gegner** (< 34 m, Hysterese 42 m; Rang nach dem Pegel `(1−d/42)²` mal Hinten-Faktor plus Halte-Bonus 0,2, Ein- und Ausblenden 0,15 s/0,25 s, `game/core/audio/field.lua`; Pan aus der Kamera, S4-13) | Schleifen |
 | `feedback.lua` Ereignisbus | `drift_start`, `drift_charge{tier}`, `drift_boost`, `jump`, `land`, `wall_contact`, `significant_collision`, `remix_activated/ended`, `special_route_enter/failed/complete`, `pit_release` (nur `data.driver_id==Spielerkart`) | `drift_start`, `drift_charge_1..3`, `drift_boost`, `jump`, `landing_light/medium/heavy`, `amplify_start/end`, `solo_entry/success`, `shortcut_discovery`, `groove_ready` | Einmalklänge |
 | `feedback.lua` Zustände | `race.countdown/phase`, `d.laps/finished`, `k.drifting/boost_time/surface/grounded/airtime/groove` | `countdown`, `go`, `new_lap`, `final_lap`, `finish`, `drift_release`, `boost_start/end`, `groove_ready/full`; Schleifen `surface_road/metal/offroad` (Gain aus Tempo/35, 0,15 s geglättet), `drift_loop`, `boost_loop`, `airtime` | Einmal + Schleifen |
 | `contact.lua` | `impact_speed`, `tangent_speed` | `collision_light/medium/heavy` (Schwelle 2/5/10), Schleife `scrape` (0,12 s Nachlauf) — „reaktiv, ändert nie die Kollision“ | Einmal + Schleife |

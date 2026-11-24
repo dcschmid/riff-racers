@@ -99,6 +99,8 @@ def check_profile(root,path,sounds):
         if id not in routes:errors.append('ambience metal route is not a track route: '+id)
     return errors
 
+# at most four voices of one sound, except the rival engines (S4-15): four at full level and two spare for the ones fading out (game/core/audio/field.lua)
+VOICE_LIMIT={'engine_opponent':6}
 def check(root=ROOT,sounds=None,recipes=None):
     errors=[]
     sounds=sounds if sounds is not None else json.loads((root/'game/content/audio/sounds.json').read_text())
@@ -126,7 +128,7 @@ def check(root=ROOT,sounds=None,recipes=None):
                     if l['member'] not in z.namelist():errors.append('missing archive member')
     for id,s in sounds.items():
         if s.get('category') not in ('sfx','ui','ambience','music'):errors.append('invalid audio category: '+id)
-        if not 1<=s.get('max_voices',0)<=4:errors.append('invalid voice limit: '+id)
+        if not 1<=s.get('max_voices',0)<=VOICE_LIMIT.get(id,4):errors.append('invalid voice limit: '+id)
         for a in s.get('variants',[s.get('asset','')]):
             if a.lstrip('/') not in outputs or not (root/a.lstrip('/')).is_file():errors.append('missing processed audio: '+id)
         if s.get('bank') not in ('ui','race') and s.get('category')!='ambience':errors.append('invalid bank category: '+id)

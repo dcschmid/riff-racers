@@ -98,6 +98,10 @@ function M.step(state,session,dt)
         local engine_voices=0;for _,h in pairs(audio.voices.active) do if h.id:sub(1,7)=="engine_" then engine_voices=engine_voices+1 end end      -- player layers + opponent engines
         print(string.format("AUDIO_DEBUG speed=%.2f low=%.2f high=%.2f pitch=%.2f surface=%s zone=%s voices=%d loops=%d tyre_loops=%d peak=%d update_ms=%.3f mean_ms=%.3f p95_ms=%.2f engine_starts=%d engine_lost=%d engine_failed=%d loop_started=%d loop_ended=%d engine_voices=%d listener=%s stale_callbacks=%d stop_unconfirmed=%d voice_failures=%d voice_audit=%s denied=%d/%d/%d/%d/%d denied_top=%s",a.speed,a.low,a.high,a.pitch,a.surface,a.zone,d.voices,d.loops,tyre_audio.count(state.tyres),d.peak,state.update_peak,state.update_sum/state.updates,state.update_p95,
             state.engine.starts+(state.engine2 and state.engine2.starts or 0),state.engine.lost+(state.engine2 and state.engine2.lost or 0),state.engine.failed+(state.engine2 and state.engine2.failed or 0),d.loop_started,d.loop_ended,engine_voices,state.listener_source or "none",d.stale_callbacks,d.stop_unconfirmed,d.play_failures+d.stop_failures,voice_audit,d.denied.no_bank,d.denied.paused,d.denied.same_sound,d.denied.category_full,d.denied.no_component,denied_top))
+        -- the field of rivals (S4-15): how many are in earshot, how many have a voice, how often the voices changed hands, how much of the audible level the voices carry
+        local f=state.engine.field;local pc=d.peak_by_category
+        print(string.format("AUDIO_FIELD in_range=%d/%d rival_voices_peak=%d starts=%d swaps=%d leaves=%d near=%d/%d crowded=%d level_carried=%.3f peak_sfx=%d peak_ambience=%d peak_ui=%d peak_music=%d",
+            f.in_range,f.in_range_peak,f.voices_peak,f.starts,f.swaps,f.leaves,f.near_covered,f.near_frames,f.crowded_frames,f.level_total>0 and f.level_voiced/f.level_total or 1,pc.sfx,pc.ambience,pc.ui,pc.music))
     end
 end
 function M.stop()

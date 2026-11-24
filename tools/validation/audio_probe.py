@@ -38,6 +38,7 @@ try:
             if not preset.replace('_','').isalnum():raise ValueError('invalid weather preset')
             command+=['--config=racing.weather=on','--config=racing.weather_preset='+preset,'--config=racing.weather_log=1']
         if os.environ.get('RIFF_SOUNDTRACK_PROBE')=='1':command+=['--config=racing.soundtrack_probe=1']
+        if os.environ.get('RIFF_FIELD_PROBE')=='1':command+=['--config=racing.field_probe=stress']      # S4-15: twelve drivers scripted around the player (game/main/field_probe.lua)
         if os.environ.get('RIFF_VOICE_PROBE') in ('1','restart','restart_coop','samecomponent'):command+=['--config=racing.voice_probe='+os.environ['RIFF_VOICE_PROBE']]      # S4-14: the native voice API protocol instead of the fixture show (mode fixture)
         if os.environ.get('RIFF_AUDIO_STATE')=='1':command+=['--config=racing.audio_state=1']      # S4-10: AUDIO_STATE lines of the player's kart in the log (dev recorder)
         if mode=='race':command+=['--config=racing.smoke=1']
@@ -73,7 +74,7 @@ try:
             if not results_shot and 'MUSIC_RESPONSE mode=results' in content:
                 subprocess.run(['import','-window','root',str(OUTPUT/(name+'-results.png'))],check=True,timeout=10);results_shot=True
             time.sleep(.2)
-        marker='MUSIC_MENU_PASS' if mode=='music-menu' else 'MUSIC_PROBE_PASS' if mode=='music' else 'RUNTIME_SMOKE_PASS' if mode=='race' else 'AUDIO_FIXTURE_PASS'
+        marker='MUSIC_MENU_PASS' if mode=='music-menu' else 'MUSIC_PROBE_PASS' if mode=='music' else 'RUNTIME_SMOKE_PASS' if mode=='race' else 'FIELD_PROBE_PASS' if os.environ.get('RIFF_FIELD_PROBE')=='1' else 'AUDIO_FIXTURE_PASS'
         if process.returncode!=0 or marker not in log.read_text():raise RuntimeError('audio probe incomplete: '+str(log))
 finally:
     if process and process.poll() is None:process.terminate();process.wait(timeout=10)

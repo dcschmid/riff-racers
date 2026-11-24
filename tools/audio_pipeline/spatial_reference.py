@@ -9,6 +9,7 @@ rivals move: before S4-13 (--engine of the older commit: the pan used the kart's
 scenes
   overtake  a rival 6 m to the screen's right closes in from 30 m behind (8 m/s faster), passes, and cuts across to the screen's left 20 m ahead (the camera looks along the kart)
   spin      the camera turns all the way round in 6 s while a rival drives 15 m ahead and 6 m to the screen's right
+  field     the twelve-driver stress test of S4-15 (game/main/field_probe.lua) with the kart standing: grid block, streams of passing rivals, a weaving pair, a burst, nobody
   real      the recorded real lap (tests/fixtures/audio_listener_engine_iron_chorus.csv): the real chase camera and the real rivals in earshot, 60 s
 
 usage: spatial_reference.py OUTPUT_DIR --scene overtake|spin|real [--engine PATH] [--name before|after] [--gain-db N]
@@ -69,9 +70,9 @@ local function frame(t)
     L.sync(L.main,k,false)
     engine.step(state,session,DT)
     local line={}
-    for id=2,#session.karts do
-        local h=state.opponents[id]
-        if h and stub.voices.active[h.serial]==h then line[#line+1]=string.format("%d:%.6f:%.6f:%.6f",id,h.gain,h.pitch,h.pan) end
+    -- every live rival voice, also one that is fading out (S4-15: the engine keeps it while it goes; it is not in state.opponents any more)
+    for _,h in pairs(stub.voices.active) do
+        if h.id=="engine_opponent" then line[#line+1]=string.format("%d:%.6f:%.6f:%.6f",h.owner,h.gain,h.pitch,h.pan) end
     end
     print(string.format("F %.5f %s",t,table.concat(line," ")))
 end
@@ -91,6 +92,45 @@ if SCENE=="overtake" then
         rival.vx,rival.vz,rival.speed=0,kart_speed+8,kart_speed+8
         camera.z=k.z-12
         frame(t)
+    end
+elseif SCENE=="field" then
+    -- the stress test of the real engine (game/main/field_probe.lua) with the kart standing still and the camera behind it: a block of eleven rivals, streams of rivals passing at -3, +4 and
+    -- +8 m/s, a pair weaving 21 m ahead, a burst of all eleven within 6 to 12 m, nobody
+    k.x,k.z,k.yaw,k.vx,k.vz,k.speed=0,0,0,0,0,0
+    camera.x,camera.z,camera.q=0,-10,orientation(0)
+    local have=#session.karts                                  -- the harness grid has five karts: the rest of the twelve are copies of them (only the engine profile matters here)
+    for i=have+1,12 do
+        local source=session.karts[(i-1)%have+1];local copy={};for key,v in pairs(source) do copy[key]=v end
+        session.karts[i]=copy;session.entries[i]=session.entries[(i-1)%have+1];session.profiles[i]=session.profiles[(i-1)%have+1]
+    end
+    local function place(i,along,side,relative)
+        local o=session.karts[i];o.x,o.z=side,along;o.vx,o.vz=0,relative or 0;o.speed=math.abs(relative or 0)
+    end
+    local function away(i) place(i,300+i*10,200,0) end
+    local PHASES={{"grid",8},{"streams",15},{"weave",8},{"burst",8},{"empty",5}}
+    local clock=0
+    for _,phase in ipairs(PHASES) do
+        for i=0,math.floor(phase[2]*60)-1 do
+            local t=i/60
+            if phase[1]=="grid" then
+                for r=2,12 do local n=r-2;place(r,-20+8*math.floor(n/2),(n%2==0) and 2.5 or -2.5,0) end
+            elseif phase[1]=="streams" then
+                local speeds={-3,4,8}
+                for r=2,12 do local lane=(r-2)%3;local n=math.floor((r-2)/3);place(r,((-45+n*24+speeds[lane+1]*t+45)%90)-45,(lane-1)*4.5,speeds[lane+1]) end
+            elseif phase[1]=="weave" then
+                for r=2,12 do away(r) end
+                local w=1.5*math.sin(2*math.pi*.7*t)
+                place(2,21+w,2,0);place(3,21-w,-2,0)
+                for n=0,2 do place(4+n,6+n*3,-2.5+n*2.5,0) end
+            elseif phase[1]=="burst" then
+                if t>=2 and t<5 then for r=2,12 do local n=r-2;local a=n/11*2*math.pi;place(r,math.cos(a)*(6+n%3*3),math.sin(a)*(6+n%3*3),0) end
+                else for r=2,12 do away(r) end end
+            else
+                for r=2,12 do away(r) end
+            end
+            frame(clock+t)
+        end
+        clock=clock+phase[2]
     end
 elseif SCENE=="spin" then
     k.x,k.z,k.yaw,k.vx,k.vz,k.speed=0,0,0,0,0,0
@@ -188,7 +228,7 @@ def stats(frames, audio):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('output')
-    parser.add_argument('--scene', default='overtake', choices=['overtake', 'spin', 'real'])
+    parser.add_argument('--scene', default='overtake', choices=['overtake', 'spin', 'real', 'field'])
     parser.add_argument('--engine', default=str(ROOT / 'game/core/audio/engine.lua'))
     parser.add_argument('--fixture', default=str(ROOT / 'tests/fixtures/audio_listener_engine_iron_chorus.csv'))
     parser.add_argument('--name', default='after')

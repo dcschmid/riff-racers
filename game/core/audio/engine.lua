@@ -2,8 +2,8 @@ local audio=require "game.core.audio.service"
 local profiles=require "game.content.audio.engines"
 local definitions=require "game.core.racers.definitions"
 local listener=require "game.core.audio.listener"
+local field_model=require "game.core.audio.field"
 local M={}
-local function nearer(a,b) return a.d<b.d end
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
 local function finite(v) return type(v)=="number" and v==v and v~=math.huge and v~=-math.huge end
 
@@ -19,12 +19,19 @@ M.LAYERS={
 M.HEADROOM=1.2            -- the speed (as a multiple of the kart's top speed) the engine follows; the adapter's own limit is 1.25
 M.PAN_SMOOTH=.05          -- seconds: how fast a rival's pan follows its direction (a camera cut or a drift must not make it jump across the stereo field)
 M.DOPPLER_SMOOTH=.12
+M.NEAR=field_model.NEAR_IN  -- metres: a rival this close is an immediate opponent (field.lua ranks it first; the field counters measure it)
 M.RETRY=.25                -- seconds between attempts to start a loop that could not be started (voice limits); never a start per frame
+
+-- what the field of rivals measures (read-only, shown in AUDIO_FIELD and by the stress test)
+local function new_field()
+    return {frames=0,in_range=0,in_range_peak=0,voices_peak=0,starts=0,swaps=0,leaves=0,near_frames=0,near_covered=0,crowded_frames=0,level_voiced=0,level_total=0}
+end
 
 function M.new(session,id)
     local _,kart=definitions.resolve(session.entries[id or 1])
-    return {id=id or 1,profile=assert(profiles[kart.audio_profile]),speed=0,throttle=0,low=0,high=0,pitch=1,opponents={},candidates={},candidate_cache={},selected={},frame=0,
-        starts=0,lost=0,failed=0,wait=0,listener=listener.new(),rival_pan={},rival_doppler={}}
+    return {id=id or 1,profile=assert(profiles[kart.audio_profile]),speed=0,throttle=0,low=0,high=0,pitch=1,opponents={},candidates={},candidate_cache={},selected={},rivals={},frame=0,
+        starts=0,lost=0,failed=0,wait=0,listener=listener.new(),rival_pan={},rival_doppler={},
+        field=new_field()}
 end
 
 -- Inputs come from the driving-state adapter's snapshot (audio/drive_state.lua) when the caller has one: it is clamped and never missing. Without a snapshot (the replay scene, tests) the
@@ -112,56 +119,128 @@ function M.step(state,session,dt,snap)
         if not listener.sync(l,k,false) then return end
     end
     state.rival_pan,state.rival_doppler=state.rival_pan or {},state.rival_doppler or {}
+    state.rivals=state.rivals or {};state.field=state.field or new_field()          -- (a state built by hand, as some tools do, gets them here)
+    -- The field (S4-15, audio/field.lua): every rival in earshot is a candidate and is ranked by the level it would play (distance curve times the behind-the-listener factor), the loudest
+    -- four get a voice. A rival that has a voice counts field.HOLD more than its level, so two of about the same loudness do not trade voices back and forth; a voice fades in when it starts and
+    -- fades out when it loses its place (it keeps one of the two spare voices meanwhile), so a change of hands is no click.
+    local rivals=state.rivals;local field=state.field
     local candidates=state.candidates
     for i=#candidates,1,-1 do candidates[i]=nil end
+    state.frame=state.frame+1
     for i=(session.mode=="coop" and 3 or 2),#session.karts do
         local other=session.karts[i]
         if type(other)=="table" and finite(other.x) and finite(other.z) then
-            local d=listener.locate(l,other.x,other.z)
+            local d,lateral=listener.locate(l,other.x,other.z)
             if session.mode=="coop" then
                 local p=session.karts[2]
                 if type(p)=="table" and finite(p.x) and finite(p.z) then d=math.min(d,math.sqrt((other.x-p.x)^2+(other.z-p.z)^2)) end
             end
-            if d<(state.opponents[i] and 42 or 34) then
-                local c=state.candidate_cache[i] or {id=i};state.candidate_cache[i]=c;c.d=d;candidates[#candidates+1]=c
+            local rec=rivals[i]
+            if d<(rec and rec.h and field_model.RANGE or field_model.ENTER) then
+                local c=state.candidate_cache[i] or {id=i};state.candidate_cache[i]=c
+                c.d=d;c.lateral=lateral;c.seen=state.frame
+                c.level=field_model.level(d,listener.behind_factor(l,other.x,other.z,listener.BEHIND))
+                c.score=field_model.score(c.level,rec~=nil and rec.h~=nil and not rec.leaving,d)
+                candidates[#candidates+1]=c
             end
         end
     end
-    table.sort(candidates,nearer)
-    state.frame=state.frame+1;local selected=state.selected
-    local heard=math.min(4,#candidates)
+    table.sort(candidates,field_model.better)
+    local selected=state.selected
+    local heard=math.min(field_model.VOICES,#candidates)
     for n=1,heard do selected[candidates[n].id]=state.frame end
-    -- A rival that has dropped out of the nearest four lets go of its voice FIRST: the sound has four voices (max_voices), and starting the newcomer before stopping the leaver was refused
-    -- (a quarter of a second of waiting for the newcomer, counted by the real engine run).
-    for id,h in pairs(state.opponents) do if selected[id]~=state.frame then audio.stop_loop(h);state.opponents[id]=nil end end
+    field.frames=field.frames+1;field.in_range=#candidates;if #candidates>field.in_range_peak then field.in_range_peak=#candidates end
+    local voiced_level,total_level=0,0
+    for n=1,#candidates do total_level=total_level+candidates[n].level;if n<=heard then voiced_level=voiced_level+candidates[n].level end end
+    field.level_total=field.level_total+total_level;field.level_voiced=field.level_voiced+voiced_level
+    -- a rival that is not among the four loudest goes out: displaced by a louder one (swap) or out of earshot (leave); its voice is faded out, not cut
+    for id,rec in pairs(rivals) do
+        if selected[id]==state.frame then rec.leaving=false
+        elseif not rec.h then rivals[id]=nil                       -- never had a voice (the start was refused or is waiting): nothing to fade out
+        elseif not rec.leaving then
+            rec.leaving=true;state.opponents[id]=nil
+            local c=state.candidate_cache[id]
+            if c and c.seen==state.frame then field.swaps=field.swaps+1 else field.leaves=field.leaves+1 end
+        end
+    end
+    -- the voices: those that are alive follow their rival; a newcomer starts silent
+    local live=0
+    for _,rec in pairs(rivals) do if rec.h then live=live+1 end end
     for n=1,heard do
-        local c=candidates[n];local other=session.karts[c.id]
-        local h=state.opponents[c.id]
-        local fresh=false
+        local c=candidates[n];local id=c.id
+        local rec=rivals[id]
+        if not rec then rec={fade=0};rivals[id]=rec end
+        local h=rec.h
         if not h or audio.voices.active[h.serial]~=h then
+            if h then rec.h=nil;live=live-1 end
             -- a rival's loop is started once per rival; a start that was refused is tried again in M.RETRY seconds, not in every frame
             state.rival_wait=state.rival_wait or {}
-            local wait=state.rival_wait[c.id] or 0
-            if wait>0 then state.rival_wait[c.id]=wait-step;h=nil;state.opponents[c.id]=nil
+            local wait=state.rival_wait[id] or 0
+            if wait>0 then state.rival_wait[id]=wait-step
             else
-                h=audio.start_loop("engine_opponent",c.id);state.opponents[c.id]=h
-                if h then fresh=true else state.rival_wait[c.id]=M.RETRY;state.failed=(state.failed or 0)+1 end
+                if live>=field_model.MAX_VOICES then                  -- all voices are taken: the one that is nearly out gives way, a voice is never refused for it
+                    local victim,low
+                    for other_id,other in pairs(rivals) do if other.leaving and other.h and (not low or other.fade<low) then victim,low=other_id,other.fade end end
+                    if victim then audio.stop_loop(rivals[victim].h);rivals[victim]=nil;state.rival_pan[victim],state.rival_doppler[victim]=nil,nil;live=live-1 end
+                end
+                h=audio.start_loop("engine_opponent",id)
+                if h then rec.h=h;rec.fade=0;rec.fresh=true;live=live+1;field.starts=field.starts+1
+                else state.rival_wait[id]=M.RETRY;state.failed=(state.failed or 0)+1 end
             end
         end
-        if h then
-            local _,kart=definitions.resolve(session.entries[c.id]);local p=profiles[kart.audio_profile]
-            local _,lateral=listener.locate(l,other.x,other.z)
-            local pan=math.max(-1,math.min(1,lateral/math.max(listener.PAN_RADIUS,c.d)))
-            local doppler=listener.doppler(l,other.x,other.z,other.vx,other.vz)
-            -- a new voice starts where it belongs; a running one follows with a short smoothing (a camera cut or a drift must not make the rival jump across the stereo field)
-            local rival_pan,rival_doppler=state.rival_pan[c.id],state.rival_doppler[c.id]
-            if fresh or rival_pan==nil then rival_pan,rival_doppler=pan,doppler
-            else rival_pan,rival_doppler=smooth(rival_pan,pan,step,M.PAN_SMOOTH),smooth(rival_doppler,doppler,step,M.DOPPLER_SMOOTH) end
-            state.rival_pan[c.id],state.rival_doppler[c.id]=rival_pan,rival_doppler
-            audio.set_loop_gain(h,(1-math.min(1,c.d/42))^2*listener.behind_factor(l,other.x,other.z,listener.BEHIND))
-            audio.set_loop_pitch(h,(p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(c.id%4)))*rival_doppler)
-            audio.set_loop_pan(h,rival_pan)
+        if rec.h then state.opponents[id]=rec.h end
+    end
+    -- every voice of the field is steered here: gain (level x fade), pitch and pan, the same for a rival that is leaving
+    local voices_now=0
+    for id,rec in pairs(rivals) do
+        local h=rec.h
+        local other=session.karts[id]
+        if h and audio.voices.active[h.serial]~=h then          -- the voice was taken away from us (evicted by a sound of a higher priority): forget it, a wanted rival asks again
+            rec.h=nil;state.opponents[id]=nil
+            if rec.leaving then rivals[id]=nil end
+        elseif h and not (type(other)=="table" and finite(other.x) and finite(other.z)) then       -- a kart without a position has nothing to follow
+            audio.stop_loop(h);rivals[id]=nil;state.opponents[id]=nil;state.rival_pan[id],state.rival_doppler[id]=nil,nil
+        elseif h then
+            rec.fade=field_model.fade(rec.fade,not rec.leaving,step)
+            -- what this rival is now: a candidate has its distance, direction and level from this frame's ranking (also in co-op, where the distance is the nearer human's); one that is no
+            -- candidate is out of earshot, its level is 0
+            local c=state.candidate_cache[id]
+            local d,lateral,level=0,0,0
+            if c and c.seen==state.frame then d,lateral,level=c.d,c.lateral,c.level end
+            if rec.leaving and (rec.fade<=0 or level<field_model.SILENT) then
+                audio.stop_loop(h);rivals[id]=nil;state.opponents[id]=nil;state.rival_pan[id],state.rival_doppler[id]=nil,nil
+            else
+                voices_now=voices_now+1
+                local _,kart=definitions.resolve(session.entries[id]);local p=profiles[kart.audio_profile]
+                local pan=math.max(-1,math.min(1,lateral/math.max(listener.PAN_RADIUS,d)))
+                local doppler=listener.doppler(l,other.x,other.z,other.vx,other.vz)
+                -- a new voice starts where it belongs; a running one follows with a short smoothing (a camera cut or a drift must not make the rival jump across the stereo field)
+                local rival_pan,rival_doppler=state.rival_pan[id],state.rival_doppler[id]
+                if rec.fresh or rival_pan==nil then rival_pan,rival_doppler=pan,doppler;rec.fresh=false
+                else rival_pan,rival_doppler=smooth(rival_pan,pan,step,M.PAN_SMOOTH),smooth(rival_doppler,doppler,step,M.DOPPLER_SMOOTH) end
+                state.rival_pan[id],state.rival_doppler[id]=rival_pan,rival_doppler
+                audio.set_loop_gain(h,level*rec.fade)
+                audio.set_loop_pitch(h,(p.base_pitch+(finite(other.speed) and other.speed or 0)/45*.5+r*(.3+.025*(id%4)))*rival_doppler)
+                audio.set_loop_pan(h,rival_pan)
+            end
         end
+    end
+    if voices_now>field.voices_peak then field.voices_peak=voices_now end
+    -- the immediate opponents (rivals within M.NEAR metres), measured and never acted on: when they fit into the voices (at most four) every one of them should have a voice; when there are
+    -- more of them than voices (a start grid, a pack) the voices go to the loudest and the frame is counted as crowded
+    local near_count,near_voiced=0,0
+    for n=1,#candidates do
+        local c=candidates[n]
+        if c.d<M.NEAR then
+            near_count=near_count+1
+            local rec=rivals[c.id]
+            if rec and rec.h and not rec.leaving then near_voiced=near_voiced+1 end
+        end
+    end
+    if near_count>field_model.VOICES then field.crowded_frames=field.crowded_frames+1
+    elseif near_count>0 then
+        field.near_frames=field.near_frames+1
+        if near_voiced==near_count then field.near_covered=field.near_covered+1 end
     end
 end
 return M

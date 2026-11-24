@@ -7,7 +7,7 @@
 --   * a stop sent while the component is PAUSED waits until it resumes (the voice keeps its instance, no answer), hence M.stop resumes a paused voice's component first.
 -- Each voice has a component of its own while it lives (allocate), which is what makes the component-level speed property safe.
 local M={active={},owners={},running={},banks={},cooldowns={},serial=0,time=0,seed=731,
-    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,evictions=0,recent={},loop_started=0,loop_ended=0,
+    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,peak_by_category={sfx=0,ambience=0,ui=0,music=0},evictions=0,recent={},loop_started=0,loop_ended=0,
     stopping={},stop_unconfirmed=0,unconfirmed_by={},stale_callbacks=0,play_failures=0,stop_failures=0,
     denied={no_bank=0,paused=0,same_sound=0,category_full=0,no_component=0},denied_by={}}      -- why a start was refused (the caller gets nil): counted, shown in the debug line
 function M.random()
@@ -101,6 +101,7 @@ function M.allocate(def,owner,priority,id)
     M.active[h.serial]=h;if key then M.owners[key]=h;M.running[id]=M.running[id] or {};M.running[id][owner]=h end
     if h.loop then M.loop_started=M.loop_started+1 end
     M.peak=math.max(M.peak,M.count())
+    M.peak_by_category[def.category]=math.max(M.peak_by_category[def.category] or 0,M.count(def.category))
     return h,false
 end
 function M.update(dt)

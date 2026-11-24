@@ -41,8 +41,8 @@ assert(audio.play_sfx('collision_light'));assert(not audio.play_sfx('collision_l
 audio.update(.3);assert(audio.play_sfx('collision_light'))
 assert(not audio.play_sfx('collision_light'))
 audio.update(1);assert(voices.count()==1)
-for i=1,5 do audio.start_loop('engine_opponent','opponent'..i) end
-assert(voices.count('sfx')==5,'opponent voice limit')
+for i=1,8 do audio.start_loop('engine_opponent','opponent'..i) end
+assert(voices.count('sfx')==7,'opponent voice limit')       -- (S4-15) six rival voices (four at full level, two spare for those fading out) and the one voice that was already there
 audio.pause_bank('race',true);assert(not audio.play_sfx('boost_start'))
 audio.pause_bank('race',false)
 assert(contact.impact_class(1)==nil and contact.impact_class(2)=='light' and contact.impact_class(5)=='medium' and contact.impact_class(10)=='heavy')
