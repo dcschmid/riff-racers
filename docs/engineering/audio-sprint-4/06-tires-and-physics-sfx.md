@@ -177,7 +177,7 @@ Mikro-Benchmark (LuaJIT `-joff`, neunmal 200 000 Schritte, abwechselnd alt/neu, 
 * **Co-op:** das Wetter-Audio folgt weiter dem ersten Kart (unverändert); jede menschliche Kart-Seite hat ihren eigenen Boden-Zustand (`state.feedback`, `state.feedback2`).
 * **Gegner** haben keinen Bodenklang (unverändert); ihre Reifen sind S4-17.
 * **Abschnittsgrenzen des Wetters:** `lines.state` blendet zwischen Rennlinie und Rand, nicht zwischen Abschnitten; die Stufe an einer Grenze fängt die Glättung von 0,5 s ab (getestet).
-* **Kosten:** +1,1 µs je Schritt (Mikro-Benchmark); die Rennmessung ist ein Einzellauf (siehe §6.4).
+* **Kosten:** +1,1 µs je Schritt (Mikro-Benchmark); die Rennmessung ist ein Einzellauf (siehe §6.4). **Die abwechselnde A/B-Serie des Rennens ist vorbereitet, aber nicht gelaufen** (`NOT MEASURED`): das Messwerkzeug startet nur bei entsperrtem Bildschirm und ruhigem Rechner (ein gesperrter Bildschirm drosselt das eingebettete Fenster auf 1 fps und macht jede Zeit ungültig), und der Bildschirm war über 40 Minuten gesperrt. Beide Stände sind gebaut (`build/s416-cost/old` = `a70c4eb`, `build/s416-cost/new` = `a9a34ad`, je rund 190 MB, nicht im Repository). Wiederholung, wenn der Bildschirm entsperrt ist und niemand am Rechner arbeitet (rund 25 Minuten): `.cache/ui-qa/bin/python tools/audio_pipeline/race_cost.py run --old build/s416-cost/old/game.projectc --new build/s416-cost/new/game.projectc --out build/s416-cost/series --reps 4`.
 * **Keine Freigabe nötig:** `game.project` unberührt, kein neues Asset (`max_sound_data` unverändert), kein globales Limit, keine Gameplay-Datei.
 
 ### 9. Befehle und Rollback
