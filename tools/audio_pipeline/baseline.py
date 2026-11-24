@@ -59,6 +59,10 @@ SCENARIOS = [
          title='Menu soundtrack: track select, preview, race transition, music restart, pause/resume (game/app/music_menu_probe.lua)',
          config={**PROBE, 'racing.boot_mode': 'track_select', 'racing.audio_probe': 'music-menu', 'racing.test_music': '2', 'racing.music_probe': '1', 'racing.music_menu_probe': '1'},
          marker='MUSIC_MENU_PASS', timeout=300),
+    # S4-15: twelve drivers scripted around the player (game/main/field_probe.lua), 44 s of dense fields. Tier 3: never part of the standard sets; tools/audio_pipeline/field_cost.py runs it.
+    dict(id='AB-11', kind='fixture', tier=3, track='iron_chorus', cases='zwölf Fahrer, dichtes Feld (Stresstest)',
+         title='Twelve-driver stress test: grid, streams, weave, burst, empty road, rivals scripted around the player (game/main/field_probe.lua)',
+         config={**PROBE, 'racing.autoplay': '1', 'racing.audio_probe': 'fixture', 'racing.field_probe': 'stress', 'racing.test_music': '2'}, marker='FIELD_PROBE_PASS', timeout=240),
     dict(id='AB-09', kind='music', tier=1, track='iron_chorus', cases='Final Lap',
          title='Final lap: 2 laps driven by the lap fixture (field parked), final-lap hook, finish, results music',
          config={**PROBE, 'racing.audio_probe': 'music', 'racing.test_music': '2', 'racing.music_probe': '1', 'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'},
@@ -202,7 +206,7 @@ def window_stats(rows, t0, t1):
     engine_share_pct = total / NCPU * 100
     busy = (b['busy'] - a['busy']) / max(1, b['total'] - a['total']) * 100
     out = {'window_s': round(span, 1), 'cpu_cores_total': round(total, 3), 'cpu_cores_audio_threads': round(sum(v for k, v in by_name.items() if AUDIO_THREAD.search(k)), 3),
-           'cpu_top_threads': {k: round(v, 3) for k, v in sorted(by_name.items(), key=lambda kv: -kv[1])[:6]}, 'thread_churn': churn,
+           'cpu_top_threads': {k: round(v, 3) for k, v in sorted(by_name.items(), key=lambda kv: -kv[1])[:6]}, 'cpu_by_thread': {k: round(v, 4) for k, v in by_name.items()}, 'thread_churn': churn,
            'rss_mib_start': round(a['rss_kib'] / 1024, 1), 'rss_mib_end': round(b['rss_kib'] / 1024, 1), 'rss_mib_max': round(max(r['rss_kib'] for r in sel) / 1024, 1),
            'hwm_mib_end': round(b['hwm_kib'] / 1024, 1), 'threads_max': max(r['threads'] for r in sel),
            'system_busy_pct': round(busy, 1), 'other_cpu_pct': round(max(0.0, busy - engine_share_pct), 1)}
@@ -354,7 +358,7 @@ def run_once(scenario, label, out_dir, sink, max_wait_s, capture='wave'):
     exit_code, timed_out, ended_by_marker = None, False, False
     sampler = None
     try:
-        with Engine(folder, configs=configs_of(scenario), size=SIZE, env=env, engine_bin=ENGINE_BIN) as engine:
+        with Engine(folder, configs=configs_of(scenario), size=SIZE, env=env, engine_bin=ENGINE_BIN, project=scenario.get('project')) as engine:       # 'project': another build (S4-15 before/after)
             pid = engine.proc.pid
             sampler = Sampler(pid)
             sampler.start()

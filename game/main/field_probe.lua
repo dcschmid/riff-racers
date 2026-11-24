@@ -3,7 +3,7 @@
 -- player (who drives by the AI as in any autoplay race). Only the PLACES of the rivals are scripted, so the sound sees what a dense field really gives it: a grid block, streams of rivals that
 -- pass the player at different speeds, a pair that weaves, a burst of all eleven arriving in one frame, and an empty road. The audio code is untouched, it reads the karts as always.
 --
--- It writes one `FIELD_PROBE phase=... ` line per phase (what the audio did in it: rivals in earshot, rival voices, starts, swaps, the cost of the audio update and the frame times) and
+-- It writes one `FIELD_PROBE phase=... ` line per phase (what the audio did in it: rivals in earshot, rival voices, starts, swaps, the cost of the audio update per physics step; no frame times: it runs in fixed_update, see tools/audio_pipeline/field_cost.py for those) and
 -- FIELD_PROBE_PASS when the budgets held: managed voices <= 33, sfx <= 20, rival voices <= the model's maximum, the registry consistent, no refused start, nothing left after the unload.
 local audio=require "game.core.audio.service"
 local sounds=require "game.content.audio.sounds"
@@ -21,7 +21,7 @@ local PHASES={
 local TOTAL=0;for _,p in ipairs(PHASES) do TOTAL=TOTAL+p.length end
 
 function M.new()
-    return {time=0,phase=0,racing_at=nil,frames={},start={},results={},done=false,bad=0}
+    return {time=0,phase=0,racing_at=nil,steps=0,start={},results={},done=false,bad=0}
 end
 
 -- a place `along` metres ahead of the player and `side` metres to its left, with a velocity relative to the player's
@@ -44,10 +44,6 @@ local function snapshot(state,session)
     for key,count in pairs(d.denied_by) do if key:find(":engine_",1,true) then engine_denied=engine_denied+count end end
     return {starts=f.starts,swaps=f.swaps,leaves=f.leaves,near_frames=f.near_frames,near_covered=f.near_covered,crowded=f.crowded_frames,level_voiced=f.level_voiced,level_total=f.level_total,
         update_sum=state.update_sum,updates=state.updates,failed=state.engine.failed,loop_started=d.loop_started,loop_ended=d.loop_ended,denied=engine_denied}
-end
-local function percentile(list,p)
-    if #list==0 then return 0 end
-    table.sort(list);return list[math.max(1,math.min(#list,math.ceil(#list*p)))]
 end
 
 -- who is near the player (within 20 m) and whether the audio has given it a voice (V), is fading it out (L) or has none (-): the picture behind the counters
@@ -75,9 +71,9 @@ function M.step(self,session,dt,state)
         assert(#session.karts==12,"the field probe needs the twelve-driver field ("..#session.karts..")")
         self.racing_at=true
         for i=2,#session.karts do session.race.drivers[i].finished=true end        -- parked: they no longer drive, the script places them
-        log("START racers=%d",#session.karts)
+        log("START racers=%d w=%.3f",#session.karts,socket.gettime())
         self.start=snapshot(state,session);self.phase=1;self.phase_time=0;self.phase_start=self.start
-        self.frames={};self.max_rivals=0;self.max_in_range=0;self.rival_peak=0
+        self.steps=0;self.max_rivals=0;self.max_in_range=0;self.rival_peak=0
     end
     self.time=self.time+dt;self.phase_time=self.phase_time+dt
     local phase=PHASES[self.phase]
@@ -104,26 +100,24 @@ function M.step(self,session,dt,state)
     else
         for i=2,12 do far(player,karts[i],i) end
     end
-    -- what the sound makes of it: per frame the number of rival voices and the frame time
+    -- what the sound makes of it: the number of rival voices in every step. (This runs in fixed_update: dt is the constant physics step, so there is no frame time here; the real frame times of a run come from RR_PERF.)
     local rivals=count_rival_voices()
     if rivals>self.rival_peak then self.rival_peak=rivals end
     local maximum=sounds.engine_opponent.max_voices
     if rivals>maximum then self.bad=self.bad+1;log("FAIL %d rival voices alive (maximum %d)",rivals,maximum) end
-    local frames=self.frames;frames[#frames+1]=dt
+    self.steps=self.steps+1
     if not self.last_who or self.time-self.last_who>=2 then self.last_who=self.time;who(self,session,state,phase.name) end
     if state.engine.field.in_range>self.max_in_range then self.max_in_range=state.engine.field.in_range end
     if t>=phase.length then
         local now=snapshot(state,session);local a=self.phase_start
-        local sorted={};for i=1,#frames do sorted[i]=frames[i] end
-        local mean=0;for i=1,#frames do mean=mean+frames[i] end;mean=#frames>0 and mean/#frames or 0
         local audio_ms=(now.updates>a.updates) and (now.update_sum-a.update_sum)/(now.updates-a.updates) or 0
         local carried=(now.level_total>a.level_total) and (now.level_voiced-a.level_voiced)/(now.level_total-a.level_total) or 1
-        log("phase=%s seconds=%.1f frames=%d frame_ms_mean=%.2f frame_ms_p95=%.2f frame_ms_max=%.2f audio_ms_mean=%.3f in_range_peak=%d rival_voices_peak=%d starts=%d swaps=%d leaves=%d near=%d/%d crowded=%d level_carried=%.3f refused=%d",
-            phase.name,t,#frames,mean*1000,percentile(sorted,.95)*1000,percentile(sorted,1)*1000,audio_ms,self.max_in_range,self.rival_peak,now.starts-a.starts,now.swaps-a.swaps,now.leaves-a.leaves,
-            now.near_covered-a.near_covered,now.near_frames-a.near_frames,now.crowded-a.crowded,carried,now.failed-a.failed+now.denied-a.denied)
+        log("phase=%s seconds=%.1f steps=%d audio_ms_mean=%.3f in_range_peak=%d rival_voices_peak=%d starts=%d swaps=%d leaves=%d near=%d/%d crowded=%d level_carried=%.3f refused=%d w=%.3f",
+            phase.name,t,self.steps,audio_ms,self.max_in_range,self.rival_peak,now.starts-a.starts,now.swaps-a.swaps,now.leaves-a.leaves,
+            now.near_covered-a.near_covered,now.near_frames-a.near_frames,now.crowded-a.crowded,carried,now.failed-a.failed+now.denied-a.denied,socket.gettime())
         self.results[#self.results+1]={name=phase.name,starts=now.starts-a.starts,swaps=now.swaps-a.swaps,leaves=now.leaves-a.leaves,rival_peak=self.rival_peak,in_range=self.max_in_range,
             near_covered=now.near_covered-a.near_covered,near_frames=now.near_frames-a.near_frames,crowded=now.crowded-a.crowded,failed=now.failed-a.failed,denied=now.denied-a.denied}
-        self.phase_start=now;self.phase=self.phase+1;self.phase_time=0;self.frames={};self.rival_peak=0;self.max_in_range=0
+        self.phase_start=now;self.phase=self.phase+1;self.phase_time=0;self.steps=0;self.rival_peak=0;self.max_in_range=0
         if self.phase>#PHASES then
             self.done=true
             local summary=audio.debug();local report=audio.voices.audit()
@@ -133,8 +127,13 @@ function M.step(self,session,dt,state)
                 self.time,summary.peak,summary.peak_by_category.sfx,summary.peak_by_category.ambience,now.starts-self.start.starts,now.swaps-self.start.swaps,now.leaves-self.start.leaves,
                 now.failed-self.start.failed+now.denied-self.start.denied,state.engine.failed,summary.stale_callbacks,summary.stop_unconfirmed,consistent and "ok" or "BAD")
             require("game.core.audio.session").stop()
-            local left=audio.voices.count()
-            log("UNLOAD voices_left=%d",left)
+            -- what survives the unload: the soundtrack is the music module's (it ends with the race scene, not with session.stop), so it is counted apart; every other voice is a leak
+            local left,music,rest=0,0,{}
+            for _,h in pairs(audio.voices.active) do
+                if h.category=="music" then music=music+1 else left=left+1;rest[#rest+1]=h.id..":"..tostring(h.bank)..":"..tostring(h.category) end
+            end
+            table.sort(rest)
+            log("UNLOAD voices_left=%d music_voices=%d left_ids=%s",left,music,#rest>0 and table.concat(rest,",") or "-")
             if ok and consistent and left==0 then print("FIELD_PROBE_PASS");sys.exit(0) else log("FAIL budgets: ok=%s consistent=%s left=%d",tostring(ok),tostring(consistent),left);sys.exit(1) end
         end
     end
