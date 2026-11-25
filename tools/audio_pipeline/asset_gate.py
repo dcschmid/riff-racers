@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gaf_jobs  # noqa: E402
 import gaf_preflight  # noqa: E402
+import level_match  # noqa: E402
 import recorded_sources as rs  # noqa: E402
 
 SPRINT = ROOT / 'docs/engineering/audio-sprint-4'
@@ -92,7 +93,7 @@ def recipe_for(cut, sources):
     if member:
         layer['member'] = member
     return {'output': output_path(cut), 'synth': 'approved', 'duration': cut['length'], 'layers': [layer], 'fade_in_ms': round(cut['fade_in'] * 1000, 1), 'fade_out_ms': round(cut['fade_out'] * 1000, 1),
-            'peak_db': PEAK_DB, 'loop': False, 'notes': [], 'noise': 0, 'approved_from': {'ledger': 'docs/engineering/audio-sprint-4/recorded-sources/manifest.json', 'candidate_id': cut['id'], 'candidate_sha256': cut['sha256']}}
+            'peak_db': level_match.peak_for(Path(output_path(cut)).stem, PEAK_DB), 'loop': False, 'notes': [], 'noise': 0, 'approved_from': {'ledger': 'docs/engineering/audio-sprint-4/recorded-sources/manifest.json', 'candidate_id': cut['id'], 'candidate_sha256': cut['sha256']}}
 
 
 def sound_entry(piece, variants):
@@ -318,14 +319,14 @@ def build_manifest(root=ROOT):
                      'wav_sha256': processed[out]['sha256'], 'format': '%s %d Hz %dch' % (metrics['codec'], metrics['sample_rate'], metrics['channels']), 'duration_s': metrics['duration_s'],
                      'source_ref': pack['id'] + (' member ' + member if member else ''), 'source_sha256': src['file_sha256'], 'source_author': src['author'], 'source_url': src['url'],
                      'generator_or_recording': 'recorded, CC0 (Kenney Impact Sounds)' if member else 'recorded, CC0 (Freesound HQ preview)', 'seed': '', 'candidate_id': cut['id'], 'candidate_sha256': cut['sha256'],
-                     'candidate_ledger': 'docs/engineering/audio-sprint-4/recorded-sources/manifest.json', 'processing': 'recipes.json synth approved: trim %.2f s from %.2f s, fades %s/%s ms, mono 44.1 kHz, static gain to %.0f dBFS peak; Vorbis q6 by vorbis.py' % (cut['length'], cut['start'], recipe['fade_in_ms'], recipe['fade_out_ms'], recipe['peak_db']),
+                     'candidate_ledger': 'docs/engineering/audio-sprint-4/recorded-sources/manifest.json', 'processing': 'recipes.json synth approved: trim %.2f s from %.2f s, fades %s/%s ms, mono 44.1 kHz, static gain to %.1f dBFS peak%s; Vorbis q6 by vorbis.py' % (cut['length'], cut['start'], recipe['fade_in_ms'], recipe['fade_out_ms'], recipe['peak_db'], level_match.note_for(Path(out).stem)),
                      'processing_sha256': processed[out]['recipe_sha256'], 'export_command': './tools/audio process --only gameplay/pit_wheel_,collision/wall_,race/crowd_ (WAV); ogg-process (Vorbis)',
                      'qa_result': 'PASS' if not fails else 'FAIL', 'qa_sample_peak_db': metrics['sample_peak_db'], 'qa_true_peak_dbtp': metrics['true_peak_dbtp'], 'qa_lufs': metrics['lufs'] if metrics['lufs'] is not None else 'n/a (<0.4 s)',
                      'qa_edge_first': metrics['edge_first'], 'qa_edge_last': metrics['edge_last'], 'qa_dc_offset': metrics['dc_offset'], 'qa_clip_samples': metrics['clip_samples'], 'qa_loop_or_ending': 'one-shot, 30 ms or longer fade-out',
                      'listening_approval': approval_for(cut['id'], approvals), 'license_ref': 'L32' if member else 'L36', 'license_stage': 'CLEAR' if member else 'REVIEW',
                      'license_note': ('CC0 in the zip License.txt' if member else 'CC0 on the sound page; provenance risk %s (%s); accepted by the owner when approving the cut' % (src.get('provenance_risk'), 'L36')),
                      'target_reference': '%s (variant %d of %d)' % (m['target'], variants.index('/' + out) + 1, len(variants)), 'variant_group': m['sound'], 'rotation': 'round robin over the variants (voices.lua rotates through the sound components)',
-                     'wired': 'registered in sounds.json, not triggered yet (%s)' % m['target'].split(':')[0]})
+                     'wired': ('wired by contact.lua STYLES (S4-19)' if m['sound'] in ('wall_stone_hit', 'wall_ice_hit') else 'registered in sounds.json, not triggered yet (%s)' % m['target'].split(':')[0])})
     config = read_json(MUSIC)
     mmanifest = read_json(MUSIC_MANIFEST)
     from music_measure import measure as measure_music

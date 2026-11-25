@@ -42,6 +42,12 @@ function M.new(session)
         end end
         events.on(session.bus,"wall_contact",line("wall_contact"))
         events.on(session.bus,"significant_collision",line("significant_collision"))
+        -- the timed hazards (S4-19, the decision about GM-CON-06): the hit of a hazard on a kart (kind "hazard", the contact id column is the hazard's id) and every cue of the ambience for a hazard
+        events.on(session.bus,"hazard_hit",function(d)
+            local k=session.karts and session.karts[d.driver_id] or {}
+            print(string.format("AUDIO_CONTACT %.3f,hazard_hit,%s,hazard,%s,0.000,0.000,-,%.2f,%s,0.000,0.000",session.race.elapsed or 0,tostring(d.driver_id),tostring(d.hazard_id),k.speed or 0,tostring(k.track_node or "-")))
+        end)
+        result.ambience.on_cue=function(hazard,stage,sound_id,gain) print(string.format("AUDIO_CUE %.3f,%s,%s,%s,%.3f",session.race.elapsed or 0,tostring(hazard),tostring(stage),tostring(sound_id),gain or 0)) end
     end
     result.debug={};return result
 end
@@ -133,6 +139,7 @@ function M.step(state,session,dt)
         local rk={events=0,hits=0,deduped=0,held=0};for _,s in pairs(state.crash.karts) do for key in pairs(rk) do rk[key]=rk[key]+s.counts[key] end end
         print(string.format("AUDIO_HITS events=%d episodes=%d hits=%d walls=%d karts=%d props=%d stone=%d ice=%d deduped=%d held=%d escalated=%d scrapes=%d rivals events=%d hits=%d deduped=%d held=%d heard=%d budget_held=%d far=%d",
             h.events,h.episodes,h.hits,h.walls,h.karts,h.props,h.stone,h.ice,h.deduped,h.held,h.escalated,h.scrape_starts,rk.events,rk.hits,rk.deduped,rk.held,r.heard,r.held,r.far))
+        if state.feedback2 then local h2=state.feedback2.contacts.counts;print(string.format("AUDIO_HITS2 events=%d episodes=%d hits=%d walls=%d karts=%d deduped=%d held=%d",h2.events,h2.episodes,h2.hits,h2.walls,h2.karts,h2.deduped,h2.held)) end
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide
         print(string.format("AUDIO_DRIFT drifts=%d resumes=%d starts=%d level=%.2f tier=%.2f wet=%.2f active=%s loop=%s",sd.drifts,sd.resumes,fb.drift_starts,sd.level,sd.tier_level,fb.drift_wet or 1,tostring(sd.active),tostring(fb.loops.drift_loop~=nil)))

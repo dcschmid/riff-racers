@@ -19,6 +19,7 @@ end
 function M.spatial(player,position,radius) return listener.ambient(player,position,radius) end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
 -- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
+-- (`state.on_cue(hazard id, stage, sound id, gain)` is the development recorder's hook, racing.audio_state=1: session.lua prints one AUDIO_CUE line for every cue; nil in normal play.)
 local HAZARD_RANGE=120
 -- The cues are named without a prefix; every world plays the entry of ITS OWN bank (cue_sound): `mw_<name>` in the metal_world_1 worlds, `<name>` in Iron Chorus. (Until the fix of S4-14 the
 -- names carried the prefix, which only the metal_world_1 bank has: the presses and jets of Iron Chorus were requested from a bank that is not attached there and stayed silent, about 150 refused
@@ -47,14 +48,14 @@ local function hazard_cues(state,session)
         if h.kind=="swing" then
             local angle=gimmicks.swing_angle(h,t)
             local bell=M.cue_sound(state.bank,"bell_toll")
-            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world(bell,{gain=gain,pan=pan}) end
+            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world(bell,{gain=gain,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain) end end
             memory.angle=angle
         else
             local stage=gimmicks.stage(h,t)
             local cue=cue_set(h)[stage]
             if memory.stage~=stage and memory.stage~=nil and cue and gain>.02 then
                 local sound_id=M.cue_sound(state.bank,cue[1])
-                if sound_id then audio.play_world(sound_id,{gain=math.min(1.5,cue[2]*gain),pan=pan}) end
+                if sound_id then audio.play_world(sound_id,{gain=math.min(1.5,cue[2]*gain),pan=pan});if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,cue[2]*gain)) end end
                 if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6}) end
             end
             memory.stage=stage

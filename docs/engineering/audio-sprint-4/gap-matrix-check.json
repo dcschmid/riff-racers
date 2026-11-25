@@ -632,10 +632,10 @@
    "trigger_verified": true
   },
   {
-   "candidate": "yes",
-   "coverage": "PARTIAL",
+   "candidate": "no",
+   "coverage": "COVERED",
    "gap_id": "GM-CON-04",
-   "priority": "P1",
+   "priority": "-",
    "trigger_detail": [
     "bus:wall_contact -> 1 emit site(s), first game/core/kart/body.script:17",
     "src:game/core/track/material.lua::wall_style -> found in game/core/track/material.lua",
@@ -1044,16 +1044,16 @@
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 31,
+   "COVERED": 32,
    "DEFERRED": 10,
    "GAP": 8,
-   "PARTIAL": 8,
+   "PARTIAL": 7,
    "UNUSED": 1
   },
   "by_priority": {
-   "-": 32,
+   "-": 33,
    "P0": 2,
-   "P1": 10,
+   "P1": 9,
    "P2": 16
   },
   "candidates_conditional": [
@@ -1061,7 +1061,6 @@
    "GM-PIT-03"
   ],
   "candidates_yes": [
-   "GM-CON-04",
    "GM-PIT-05",
    "GM-PIT-06",
    "GM-AMB-06",
@@ -1072,7 +1071,7 @@
    "GM-PIT-05",
    "GM-PIT-06"
   ],
-  "planned_candidate_pieces": 17,
+  "planned_candidate_pieces": 15,
   "registry_ids": 99,
   "registry_ids_unmapped": [],
   "rows": 60

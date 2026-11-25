@@ -14,7 +14,8 @@
 --   * ONE episode per kart and kind: events no further apart than GAP (0.12 s, the quiet gap of the Sprint-3 sparks, read from vfx.json) are one press, whatever the contact id; the simultaneous events of one
 --     frame are one candidate, the hardest (two bodies at one corner, a sandwich of two karts) - `step` decides, so the order of the events does not matter;
 --   * a hit is a knock: a new episode, or an impact that has died away below REARM and comes back above the light class (a rebound). A press that merely goes on is no new hit;
---   * ONE clank per COOLDOWN (0.25 s, the sparks' cooldown) per kart, whatever the kind; inside it only a clearly harder knock (ESCALATE times the last one) is heard;
+--   * ONE clank per COOLDOWN (0.25 s, the sparks' cooldown) per kart, whatever the kind; inside it, and inside a running press, only a clearly harder knock (ESCALATE times the last one AND a higher class: a real
+--     crash with a second kart 0.1 s after a ram, measured in the engine) is heard;
 --   * the strength is CONTINUOUS (gain and pitch follow the impact; the sample is picked by the class), the material picks the sample (metal and rail: the class set; stone: wall_stone_hit; ice: wall_ice_hit;
 --     props by their name), kart against kart is higher and a little lighter;
 --   * the scrape swells with the speed along the wall and dies away (it was a switch at a flat 0.6), darker on stone;
@@ -34,7 +35,8 @@ M.SCRAPE_GAP=scrape_profile.gap
 M.FLOOR,M.FULL=.5,12                       -- gain at LIGHT, and the impact from which a clank is at its whole (the old steps were .5 / .78 / 1.0 at 2 / 5 / 10 m/s)
 M.PITCH_LIGHT,M.PITCH_HEAVY=1.06,.88       -- pitch at LIGHT and at FULL: a harder knock is deeper (the three class samples are all 2.3 kHz: before, a heavy clank differed from a light one by its level alone)
 M.REARM=1.0                                -- m/s: an impact that falls below this is over; the next one above LIGHT is a new knock
-M.ESCALATE=1.6                             -- a knock inside the cooldown is heard only if it is this much louder than the last clank
+M.ESCALATE=1.6                             -- a knock that follows another inside its press or inside the cooldown is heard only if it is this many times harder AND of a higher class (a 20 m/s crash
+                                           -- with a second kart 0.1 s after a ram of 6 m/s: measured in the engine; a tap after a crash, or a similar knock, is not)
 M.SLACK=.01                                -- s: the race clock and the voice service's clock agree to a rounding; a clank this close to the end of the cooldown would be refused by the service (its own
                                            -- cooldown per sample), so ours ends half a frame later
 M.KART_GAIN,M.KART_PITCH=.9,1.14           -- kart against kart: lighter shells, higher
@@ -49,6 +51,8 @@ M.STYLES={                                 -- what the wall is made of (track/ma
     ice={sound="wall_ice_hit",scrape_gain=.8,scrape_pitch=.96},
 }
 M.PROPS={{"crystal","ice"},{"debris","stone"}}      -- the bodies of the landmarks (`landmark_<kind>_<n>_body`): by name, anything else is metal
+-- 0 below the light class, 1 light, 2 medium, 3 heavy
+local function rank(v) return v>=M.HEAVY and 3 or v>=M.MEDIUM and 2 or v>=M.LIGHT and 1 or 0 end
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 local function smooth01(x) x=x<0 and 0 or x>1 and 1 or x return x*x*(3-2*x) end
 -- the class (the sample) of an impact: nil below the light class
@@ -85,15 +89,16 @@ function M.style_resolver(session,id)
         return material.wall_style(session.track,k and k.track_node)
     end
 end
--- one source of knocks per kart: the walls, the karts. `seen` is the time of its last event, `armed` whether the next impact above the light class is a new knock, p_* the hardest candidate of this frame
-local function source() return {seen=-1e9,armed=true,p_impact=nil,p_id=nil,p_other=nil} end
+-- one source of knocks per kart: the walls, the karts. `seen` is the time of its last event, `armed` whether the next impact above the light class is a new knock, `knock` the impact of the knock decided
+-- in this press (a clearly harder one is a new knock all the same), p_* the hardest candidate of this frame
+local function source() return {seen=-1e9,armed=true,knock=nil,p_impact=nil,p_id=nil,p_other=nil} end
 -- the counters of AUDIO_HITS (a prop is counted as a wall AND as a prop): events seen, presses (episodes), knocks heard, held back by the cooldown or the service, caught inside a press that goes on
 local function counts() return {events=0,episodes=0,hits=0,walls=0,karts=0,props=0,stone=0,ice=0,deduped=0,held=0,escalated=0,scrape_starts=0} end
 -- `owner` is the kart (the voice key), `mix` its level (co-op), env: {style=function(contact_id) -> wall style, emit=function(sound, gain, pitch, other) -> played (default: the player's own, player_emit),
 -- scrape=false for a kart that has no scrape loop (the rivals)}.
 function M.new(owner,mix,env)
     env=env or {}
-    return {owner=owner,mix=mix or 1,style=env.style,emit=env.emit or M.player_emit(owner,mix),scrape_on=env.scrape~=false,wall=source(),kart=source(),last_at=-1e9,last_gain=0,counts=counts(),
+    return {owner=owner,mix=mix or 1,style=env.style,emit=env.emit or M.player_emit(owner,mix),scrape_on=env.scrape~=false,wall=source(),kart=source(),last_at=-1e9,last_impact=nil,counts=counts(),
         scrape_until=-1e9,scrape_tangent=0,scrape_id=nil,scrape_level=0,scrape=nil,scrape_style=nil}
 end
 -- One contact event. It only records: the press it belongs to and the hardest knock of this frame; `step` decides what is heard.
@@ -104,10 +109,11 @@ function M.hit(state,data,now)
     local impact=data.impact_speed or data.severity or 0
     local quiet=now-src.seen
     src.seen=now
-    if quiet<0 or quiet>=M.GAP then src.armed=true;c.episodes=c.episodes+1      -- a new press (and a clock that went back: a restart)
-    elseif impact<M.REARM then src.armed=true end                                -- the knock has died away: the next one is new
+    if quiet<0 or quiet>=M.GAP then src.armed=true;src.knock=nil;c.episodes=c.episodes+1      -- a new press (and a clock that went back: a restart)
+    elseif impact<M.REARM then src.armed=true;src.knock=nil end                                  -- the knock has died away: the next one is new
     if impact>=M.LIGHT then
-        if not src.armed then c.deduped=c.deduped+1
+        local harder=src.knock~=nil and impact>=src.knock*M.ESCALATE and rank(impact)>rank(src.knock)        -- another collision inside the press (another kart): heard when it is clearly harder
+        if not src.armed and not harder then c.deduped=c.deduped+1
         elseif not src.p_impact or impact>src.p_impact then src.p_impact,src.p_id,src.p_other=impact,data.contact_id,data.other_id end
     end
     if state.scrape_on and not is_kart and (data.tangent_speed or 0)>=M.SCRAPE_FROM then
@@ -133,12 +139,13 @@ local function decide(state,kind,src,now)
     local gain=M.hit_gain(impact)*gain_scale
     local since=now-state.last_at
     if since>=0 and since<M.COOLDOWN+M.SLACK then
-        if gain<state.last_gain*M.ESCALATE then c.held=c.held+1;return end
+        if not (state.last_impact and impact>=state.last_impact*M.ESCALATE and rank(impact)>rank(state.last_impact)) then c.held=c.held+1;return end
         c.escalated=c.escalated+1
     end
     local played=state.emit and state.emit(sound,gain,M.hit_pitch(impact)*pitch_scale,other)
     if played==false then c.held=c.held+1;state.last_at=now;return end        -- the service refused it (the sample's two voices are still sounding): the attempt starts the cooldown, no retry every frame
-    state.last_at,state.last_gain=now,gain
+    state.last_at,state.last_impact=now,impact
+    src.knock=impact
     c.hits=c.hits+1
     if what=="kart" then c.karts=c.karts+1 elseif what=="prop" then c.props=c.props+1;c.walls=c.walls+1 else c.walls=c.walls+1 end
     if style=="stone" then c.stone=c.stone+1 elseif style=="ice" then c.ice=c.ice+1 end

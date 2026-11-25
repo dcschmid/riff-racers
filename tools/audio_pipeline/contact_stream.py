@@ -10,7 +10,7 @@ With `racing.audio_state=1` (the dev switch of the recorder, never in a release)
 
     t,event,driver,kind,contact,impact,tangent,other,speed,node
 
-`event` is `w` (wall_contact) or `s` (significant_collision), `kind` is `b` (barrier) or `k` (kart); the contact id is shortened to what a sound needs: `wall123`, `landmark_cut_crate_1_body`,
+`event` is `w` (wall_contact), `s` (significant_collision) or `h` (hazard_hit), `kind` is `b` (barrier), `k` (kart) or `h` (hazard; the contact column is the hazard's id); the contact id is shortened to what a sound needs: `wall123`, `landmark_cut_crate_1_body`,
 `kart:1:3`. The normal is not kept (no sound reads it). `stats` prints what a stream holds (the numbers of the doc: events, episodes, ids).
 
     contact_stream.py cut <engine.log> <out.csv> [--from SECONDS --to SECONDS]
@@ -33,15 +33,19 @@ def short(contact):
 
 
 def parse_log(path):
+    return parse_log_text(Path(path).read_text(errors='replace'))
+
+
+def parse_log_text(log):
     rows = []
-    for text in Path(path).read_text(errors='replace').splitlines():
+    for text in log.splitlines():
         match = LINE.search(text)
         if not match:
             continue
         p = match.group(1).strip().split(',')
         if len(p) != 12:
             continue
-        rows.append({'t': float(p[0]), 'event': 'w' if p[1] == 'wall_contact' else 's', 'driver': int(p[2]), 'kind': 'k' if p[3] == 'kart' else 'b', 'contact': short(p[4]),
+        rows.append({'t': float(p[0]), 'event': {'wall_contact': 'w', 'hazard_hit': 'h'}.get(p[1], 's'), 'driver': int(p[2]), 'kind': {'kart': 'k', 'hazard': 'h'}.get(p[3], 'b'), 'contact': short(p[4]),
                      'impact': float(p[5]), 'tangent': float(p[6]), 'other': p[7], 'speed': float(p[8]), 'node': p[9]})
     return rows
 

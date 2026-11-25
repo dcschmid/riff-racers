@@ -18,11 +18,15 @@ function M.new()
     local voice=mode~="0" and mode~="" and require("game.main.voice_probe").new(mode) or nil
     -- racing.field_probe=stress (development, S4-15): a full field of twelve drivers scripted around the player, the budgets measured in the real engine (game/main/field_probe.lua)
     local field=require("game.core.build_info").dev_config("racing.field_probe","0")=="stress" and require("game.main.field_probe").new() or nil
-    return {time=0,next=1,voice=voice,field=field}
+    -- racing.contact_probe=karts|coop|hazard (development, S4-19): rams, a co-op ram and a hazard hit scripted in the real engine (game/main/contact_probe.lua)
+    local contact_mode=require("game.core.build_info").dev_config("racing.contact_probe","0")
+    local contacts=contact_mode~="0" and contact_mode~="" and require("game.main.contact_probe").new(contact_mode) or nil
+    return {time=0,next=1,voice=voice,field=field,contacts=contacts}
 end
 function M.step(self,session,dt,state)
     if self.voice then return require("game.main.voice_probe").step(self.voice,session,dt,state) end
     if self.field then return require("game.main.field_probe").step(self.field,session,dt,state) end
+    if self.contacts then return require("game.main.contact_probe").step(self.contacts,session,dt,state) end
     self.time=self.time+dt
     local k=session.karts[1];local t=self.time
     if not self.grid then

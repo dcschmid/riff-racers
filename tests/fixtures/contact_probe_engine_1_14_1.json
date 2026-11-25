@@ -1,0 +1,175 @@
+{
+ "note": "S4-19: the contact probe in the real engine (game/main/contact_probe.lua, tools/audio_pipeline/contact_probe_run.py): the counters the audio session printed at the end of each scripted run, the hazard hits and the press cues of the hazard run",
+ "engine": "Defold 1.14.1 debug, razorline_riot, headliner, seed 731",
+ "runs": {
+  "karts": {
+   "counters": {
+    "mode": "karts",
+    "session": "solo",
+    "player_events": "233",
+    "player_hits": "6",
+    "player_karts": "4",
+    "player_walls": "2",
+    "player_held": "0",
+    "player_deduped": "0",
+    "player_escalated": "1",
+    "player_episodes": "6",
+    "player2_events": "-1",
+    "player2_hits": "-1",
+    "player2_karts": "-1",
+    "rival_events": "96",
+    "rival_hits": "3",
+    "rival_heard": "3",
+    "rival_far": "0",
+    "rival_budget_held": "4"
+   },
+   "kart_impacts": [
+    3.4,
+    5.8,
+    11.4,
+    20.4
+   ]
+  },
+  "coop": {
+   "counters": {
+    "mode": "coop",
+    "session": "coop",
+    "player_events": "1",
+    "player_hits": "1",
+    "player_karts": "1",
+    "player_walls": "0",
+    "player_held": "0",
+    "player_deduped": "0",
+    "player_escalated": "0",
+    "player_episodes": "1",
+    "player2_events": "1",
+    "player2_hits": "1",
+    "player2_karts": "1",
+    "rival_events": "27",
+    "rival_hits": "0",
+    "rival_heard": "0",
+    "rival_far": "0",
+    "rival_budget_held": "1"
+   },
+   "kart_impacts": [
+    5.7
+   ]
+  },
+  "hazard": {
+   "counters": {
+    "mode": "hazard",
+    "session": "solo",
+    "player_events": "0",
+    "player_hits": "0",
+    "player_karts": "0",
+    "player_walls": "0",
+    "player_held": "0",
+    "player_deduped": "0",
+    "player_escalated": "0",
+    "player_episodes": "0",
+    "player2_events": "-1",
+    "player2_hits": "-1",
+    "player2_karts": "-1",
+    "rival_events": "0",
+    "rival_hits": "0",
+    "rival_heard": "0",
+    "rival_far": "0",
+    "rival_budget_held": "0"
+   },
+   "kart_impacts": [],
+   "hazard_hits": [
+    {
+     "t": 2.85,
+     "hazard": "core_press_a1"
+    },
+    {
+     "t": 6.95,
+     "hazard": "core_press_a1"
+    },
+    {
+     "t": 11.033,
+     "hazard": "core_press_a1"
+    }
+   ],
+   "cues": [
+    {
+     "t": 1.7,
+     "hazard": "core_press_a1",
+     "stage": "telegraph",
+     "sound": "mw_structure_creak",
+     "gain": 0.802
+    },
+    {
+     "t": 2.9,
+     "hazard": "core_press_a1",
+     "stage": "extended",
+     "sound": "mw_press_thud",
+     "gain": 1.069
+    },
+    {
+     "t": 3.75,
+     "hazard": "core_press_a2",
+     "stage": "telegraph",
+     "sound": "mw_structure_creak",
+     "gain": 0.802
+    },
+    {
+     "t": 4.95,
+     "hazard": "core_press_a2",
+     "stage": "extended",
+     "sound": "mw_press_thud",
+     "gain": 1.069
+    },
+    {
+     "t": 5.783,
+     "hazard": "core_press_a1",
+     "stage": "telegraph",
+     "sound": "mw_structure_creak",
+     "gain": 0.802
+    },
+    {
+     "t": 6.983,
+     "hazard": "core_press_a1",
+     "stage": "extended",
+     "sound": "mw_press_thud",
+     "gain": 1.069
+    },
+    {
+     "t": 7.833,
+     "hazard": "core_press_a2",
+     "stage": "telegraph",
+     "sound": "mw_structure_creak",
+     "gain": 0.802
+    },
+    {
+     "t": 9.033,
+     "hazard": "core_press_a2",
+     "stage": "extended",
+     "sound": "mw_press_thud",
+     "gain": 1.069
+    },
+    {
+     "t": 9.883,
+     "hazard": "core_press_a1",
+     "stage": "telegraph",
+     "sound": "mw_structure_creak",
+     "gain": 0.802
+    },
+    {
+     "t": 11.083,
+     "hazard": "core_press_a1",
+     "stage": "extended",
+     "sound": "mw_press_thud",
+     "gain": 1.069
+    },
+    {
+     "t": 11.917,
+     "hazard": "core_press_a2",
+     "stage": "telegraph",
+     "sound": "mw_structure_creak",
+     "gain": 0.802
+    }
+   ]
+  }
+ }
+}

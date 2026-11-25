@@ -155,6 +155,28 @@ do
     r.run(2,function(t,i) if i==10 then r.hit(wallhit(14)) end;if i==13 then r.hit(wallhit(.2)) end;if i==20 then r.hit(wallhit(2.5)) end end)
     check(#r.clanks==1 and r.state.counts.held==1,"and a tap after a crash is not")
 end
+-- a press that goes on with a second, MUCH harder collision (another kart, measured in the engine: a ram of 5.8 m/s and 0.1 s later a crash of 20.4 m/s with a second kart, the events of both never stopped):
+-- both are heard; a similar one (the same class) or a weaker one is not
+do
+    local function press(first,second,delay)
+        local r=rig()
+        r.run(2,function(t,i)
+            if i>=10 and i<40 then r.hit({kind="kart",driver_id=1,other_id=2,contact_id="kart:1:2",impact_speed=first*math.exp(-(i-10)*DT*9)}) end
+            if i>=10+delay and i<40+delay then r.hit({kind="kart",driver_id=1,other_id=9,contact_id="kart:1:9",impact_speed=second*math.exp(-(i-10-delay)*DT*9)}) end
+        end)
+        return r
+    end
+    local r=press(5.8,20.4,6)
+    check(#r.clanks==2 and r.clanks[1].sound=="collision_medium" and r.clanks[2].sound=="collision_heavy" and r.state.counts.escalated==1 and near(r.clanks[2].t-r.clanks[1].t,.1,.001),"a ram of 5.8 and 0.1 s later a crash of 20.4 m/s with another kart: both are heard ("..#r.clanks..", escalated "..r.state.counts.escalated..")")
+    r=press(5.8,8,6)
+    check(#r.clanks==1 and r.state.counts.escalated==0,"a similar second collision (8 after 5.8, the same class) is part of the press")
+    r=press(20.4,5.8,6)
+    check(#r.clanks==1,"and a weaker one after a crash is too")
+    r=press(5.8,20.4,40)
+    check(#r.clanks==2 and r.state.counts.escalated==0,"a crash 0.67 s after the ram is a knock of its own, not an escalation")
+    r=press(2.5,4.1,6)
+    check(#r.clanks==1,"4.1 after 2.5 is not 1.6 times harder in a higher class: one clank")
+end
 -- a kart against a wall in the same frame as a kart against a kart: the harder one only
 do
     local r=rig()
@@ -497,26 +519,78 @@ end
 -- The engine against the model: the AUDIO_HITS line the engine printed last in the run that produced each stream (racing.audio_debug=1, every 5 s) carries the counters of the player's contact state. The first
 -- `events` events of the player's stream, replayed through the module of THIS test, give the same counters: what the engine did with the events is what the model does with them.
 local ENGINE={
-    frostfire_cross={events=556,episodes=6,hits=6,walls=6,karts=0,props=0,stone=0,ice=6,deduped=0,held=2,escalated=0,scrape_starts=6},
-    iron_graze={events=340,episodes=6,hits=6,walls=6,karts=0,props=0,stone=0,ice=0,deduped=1,held=0,escalated=0,scrape_starts=6},
-    cathedral_stone={events=465,episodes=6,hits=4,walls=4,karts=0,props=0,stone=2,ice=0,deduped=3,held=2,escalated=0,scrape_starts=6},
-    iron_race={events=150,episodes=4,hits=1,walls=1,karts=0,props=0,stone=0,ice=0,deduped=0,held=0,escalated=0,scrape_starts=1},
+    {file="frostfire_cross",track="frostfire_run",events=556,episodes=6,hits=6,walls=6,karts=0,props=0,stone=0,ice=6,deduped=0,held=2,escalated=0,scrape_starts=6},
+    {file="iron_graze",track="iron_chorus",events=340,episodes=6,hits=6,walls=6,karts=0,props=0,stone=0,ice=0,deduped=1,held=0,escalated=0,scrape_starts=6},
+    {file="cathedral_stone",track="cathedral_of_ash",events=465,episodes=6,hits=4,walls=4,karts=0,props=0,stone=2,ice=0,deduped=3,held=2,escalated=0,scrape_starts=6},
+    {file="iron_race",track="iron_chorus",events=150,episodes=4,hits=1,walls=1,karts=0,props=0,stone=0,ice=0,deduped=0,held=0,escalated=0,scrape_starts=1},
+    -- the contact probe (game/main/contact_probe.lua): a rival rams the player at 6, 11 and 3 m/s in the real race, a crash of 20 m/s from behind follows the first ram by 0.1 s; the counters are the probe's own
+    -- CONTACT_PROBE_DONE line (the end of the run)
+    {file="karts",track="razorline_riot",events=233,episodes=6,hits=6,walls=2,karts=4,deduped=0,held=0,escalated=1},
+    -- a real co-op race (two humans): the first human rams a rival at 6 m/s, the second at 11 m/s (CONTACT_PROBE_DONE: player_ and player2_ counters)
+    {file="coop",track="razorline_riot",events=1,episodes=1,hits=1,karts=1,deduped=0,held=0,escalated=0},
+    {file="coop",track="razorline_riot",driver=2,events=1,episodes=1,hits=1,karts=1,deduped=0,held=0,escalated=0},
 }
-for name,e in pairs(ENGINE) do
+for _,e in ipairs(ENGINE) do
+    local name,driver=e.file,e.driver or 1
     local rows=read_csv("tests/fixtures/audio_contact_engine_"..name..".csv")
     local own,subset={}, {}
     for _,r in ipairs(rows) do
-        if r.driver==1 and (r.event=="w" or r.kind=="k") then
+        if r.driver==driver and (r.event=="w" or r.kind=="k") then
             if #own>=e.events then break end
             own[#own+1]=r;subset[#subset+1]=r
         end
     end
-    check(#own==e.events,name..": the stream holds the "..e.events.." events the engine counted")
-    local out=replay(subset,TRACKS[name:find("frostfire") and "frostfire_run" or name:find("cathedral") and "cathedral_of_ash" or "iron_chorus"].track,1)
+    local label=name..(driver==2 and " (the second human)" or "")
+    check(#own==e.events,label..": the stream holds the "..e.events.." events the engine counted")
+    local out=replay(subset,TRACKS[e.track].track,driver)
     for key,value in pairs(e) do
-        if key~="events" then check(out.state.counts[key]==value,name..": the engine counted "..key.."="..value.." and the replay of its events counts "..tostring(out.state.counts[key])) end
+        if key~="events" and key~="file" and key~="track" and key~="driver" then check(out.state.counts[key]==value,label..": the engine counted "..key.."="..value.." and the replay of its events counts "..tostring(out.state.counts[key])) end
     end
-    check(out.state.counts.events==e.events,name..": every event of the stream reached the state")
+    check(out.state.counts.events==e.events,label..": every event of the stream reached the state")
+end
+-- the real rams of the engine: a rival runs into the player at 5.8, 11.4 and 3.4 m/s; between the first and the second ram a rear-end crash of 20.4 m/s of another rival (kart 9) follows the first ram by 0.1 s
+-- while the events of the first never stopped. The first model of this package swallowed that crash as a part of the press; the engine showed it. Now it is heard, and the old rule heard it as well.
+do
+    local rows=read_csv("tests/fixtures/audio_contact_engine_karts.csv")
+    local karts={};for _,r in ipairs(rows) do if r.kind=="k" then karts[#karts+1]=r end end
+    local out=replay(karts,TRACKS.razorline_riot.track,1)
+    local old=old_replay(karts,1)
+    local sounds={};for _,k in ipairs(out.clanks) do sounds[#sounds+1]=k.sound end
+    check(table.concat(sounds,",")=="collision_medium,collision_heavy,collision_heavy,collision_light","the rams of the engine: medium (5.8), heavy (the crash of 20.4 m/s), heavy (11.4), light (3.4): "..table.concat(sounds,","))
+    check(#old.heard==#out.clanks,"the old rule heard four as well ("..#old.heard.."): a second kart is a second collision")
+    check(near(out.clanks[2].t-out.clanks[1].t,.1,.01) and out.state.counts.escalated==1,"the crash follows the first ram by 0.1 s and is an escalation")
+    local rub=0;for _,r in ipairs(karts) do if r.driver==1 and r.impact>=1 and r.impact<contact.LIGHT then rub=rub+1 end end
+    check(rub>=2 and out.state.counts.hits==4,"the two rubs of the player's kart with a rival at 1.1 to 1.7 m/s ("..rub.." events) are silent")
+    for _,k in ipairs(out.clanks) do check(near(k.pitch,contact.hit_pitch(({collision_medium=5.78,collision_heavy=11.4,collision_light=3.43})[k.sound] or 20.44)*contact.KART_PITCH,.08),"a kart clank is at the kart pitch ("..k.sound..")") end
+end
+-- the co-op engine run: the first human rams at 5.7 m/s (one medium clank), the second at 11.1 (one heavy), each through its own emitter; a collision with a human kart is never the rival emitter's
+do
+    local rows=read_csv("tests/fixtures/audio_contact_engine_coop.csv")
+    local first,second=replay(rows,TRACKS.razorline_riot.track,1),replay(rows,TRACKS.razorline_riot.track,2)
+    local function names(out) local list={};for _,k in ipairs(out.clanks) do list[#list+1]=k.sound end return table.concat(list,",") end
+    check(names(first)=="collision_medium","co-op: the first human hears one medium clank ("..names(first)..")")
+    check(names(second)=="collision_heavy","co-op: the second human hears one heavy clank ("..names(second)..")")
+    -- the rival emitter of a two-human race: kart 3 and 4 each had a collision with a human; neither is a rival's cue
+    local s={mode="coop",karts={{x=0,y=.28,z=0,yaw=0,vx=0,vz=25,speed=25,grounded=true},{x=3,y=.28,z=0,yaw=0,vx=0,vz=25,speed=25,grounded=true},{x=6,y=.28,z=0,yaw=0,vx=0,vz=25,speed=25,grounded=true,track_node=7},
+        {x=9,y=.28,z=0,yaw=0,vx=0,vz=25,speed=25,grounded=true,track_node=18}},bus=events.new(),race={elapsed=0,phase="racing"},track=TRACKS.razorline_riot.track}
+    audio.attach("race","main:/main#")
+    local crash=contact.bind_rivals(s)
+    local heard=0
+    local real=audio.play_world
+    audio.play_world=function() heard=heard+1;return nil end
+    for _,r in ipairs(rows) do if r.kind=="k" then s.race.elapsed=r.t;events.emit(s.bus,"significant_collision",data_of(r)) end end
+    crash.step(10)
+    audio.play_world=real
+    audio.detach("race")
+    check(heard==0,"co-op: no rival cue for a collision that has a human kart in it ("..heard..")")
+end
+-- a hazard hit sends no contact event: the engine's hazard run holds three hits of the press (the ambience's own thud sounds with each, see the Python test) and not one wall or kart event
+do
+    local rows=read_csv("tests/fixtures/audio_contact_engine_hazard.csv")
+    local kinds={};for _,r in ipairs(rows) do kinds[r.event..r.kind]=(kinds[r.event..r.kind] or 0)+1 end
+    check(#rows==3 and kinds.hh==3,"the hazard stream holds exactly three hazard hits and nothing else")
+    local fed=0;for _,r in ipairs(rows) do if r.driver==1 and (r.event=="w" or r.kind=="k") then fed=fed+1 end end
+    check(fed==0,"so the contact state sees no event of them")
 end
 -- the stream of the race holds the rivals' presses too: the player's own state only plays its own (driver 1), a rival's state ignores the player's (checked in part 6)
 do

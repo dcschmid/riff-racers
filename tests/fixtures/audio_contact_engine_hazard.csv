@@ -1,0 +1,4 @@
+t,event,driver,kind,contact,impact,tangent,other,speed,node
+2.850,h,1,h,core_press_a1,0.000,0.00,-,0.4,186
+6.950,h,1,h,core_press_a1,0.000,0.00,-,0.2,187
+11.033,h,1,h,core_press_a1,0.000,0.00,-,0.2,187

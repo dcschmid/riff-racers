@@ -65,6 +65,9 @@ class Wiring(unittest.TestCase):
         self.assertIn('state.crash.step(session.race.elapsed)', session)
         self.assertIn('AUDIO_HITS events=%d episodes=%d hits=%d walls=%d karts=%d props=%d stone=%d ice=%d deduped=%d held=%d escalated=%d scrapes=%d rivals events=%d hits=%d deduped=%d held=%d heard=%d budget_held=%d far=%d', session)
         self.assertIn('AUDIO_CONTACT %.3f,%s,%s,%s,%s,%.3f,%.3f,%s,%.2f,%s,%.3f,%.3f', session)
+        self.assertIn('AUDIO_HITS2 events=%d episodes=%d hits=%d walls=%d karts=%d deduped=%d held=%d', session)
+        self.assertIn('hazard_hit', session)
+        self.assertIn('on_cue', session)
         feedback = (ROOT / 'game/core/audio/feedback.lua').read_text()
         self.assertIn('contact.new(id,mix,{style=contact.style_resolver(session,id)})', feedback)
         self.assertIn('contact.step(state.contacts,race.elapsed,step)', feedback)
@@ -159,6 +162,40 @@ class Reference(unittest.TestCase):
         self.assertGreater(report['press']['old']['biggest_scrape_step_between_frames'], report['press']['new']['biggest_scrape_step_between_frames'] * 3)
         self.assertAlmostEqual(-3.0, max(report['press']['old']['peak_dbfs'], report['press']['new']['peak_dbfs']), delta=.2)
         self.assertEqual(3, report['demo']['clanks'])
+
+
+class EngineProbe(unittest.TestCase):
+    """The contact probe in the real engine (tests/fixtures/contact_probe_engine_1_14_1.json, recorded by tools/audio_pipeline/contact_probe_run.py from game/main/contact_probe.lua)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.runs = json.loads((ROOT / 'tests/fixtures/contact_probe_engine_1_14_1.json').read_text())['runs']
+
+    def test_real_rams_a_crash_from_behind_and_two_silent_rubs(self):
+        c = self.runs['karts']['counters']
+        self.assertEqual('solo', c['session'])
+        self.assertEqual(['233', '6', '4', '2'], [c['player_events'], c['player_hits'], c['player_karts'], c['player_walls']])
+        self.assertEqual(['0', '0', '1', '6'], [c['player_held'], c['player_deduped'], c['player_escalated'], c['player_episodes']])
+        self.assertEqual([3.4, 5.8, 11.4, 20.4], self.runs['karts']['kart_impacts'])
+
+    def test_a_real_coop_race_every_human_has_its_own_emitter(self):
+        c = self.runs['coop']['counters']
+        self.assertEqual('coop', c['session'])
+        self.assertEqual(['1', '1', '1'], [c['player_events'], c['player_hits'], c['player_karts']])
+        self.assertEqual(['1', '1', '1'], [c['player2_events'], c['player2_hits'], c['player2_karts']])
+        self.assertEqual('0', c['rival_hits'], 'a collision with a human kart is not a rival cue')
+
+    def test_a_hazard_hit_sounds_through_the_ambience_and_adds_no_impact(self):
+        run = self.runs['hazard']
+        hits, cues = run['hazard_hits'], [c for c in run['cues'] if c['stage'] == 'extended' and c['hazard'] == 'core_press_a1']
+        self.assertEqual(3, len(hits))
+        for hit in hits:
+            thud = [c for c in cues if 0 <= c['t'] - hit['t'] <= 0.15]
+            self.assertEqual(1, len(thud), hit)
+            self.assertEqual('mw_press_thud', thud[0]['sound'])
+            self.assertGreater(thud[0]['gain'], 0.5)
+        c = run['counters']
+        self.assertEqual(['0', '0', '0'], [c['player_events'], c['player_hits'], c['rival_events']], 'a hazard hit sends no contact event: contact.lua plays nothing of its own')
 
 
 if __name__ == '__main__':

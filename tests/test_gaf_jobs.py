@@ -1,6 +1,7 @@
 """S4-06: presets and job list resolve deterministically, the gap matrix and licence rules are enforced, and the serial runner behaves
 (no GPU: a stub `gaf` script stands in for the real CLI)."""
 import copy
+import csv
 import fcntl
 import json
 import subprocess
@@ -13,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
 import gap_matrix as gm  # noqa: E402
 import gaf_jobs as gj  # noqa: E402
+
+
+def candidate_or_approved(row):
+    """A ledger or a preset may point at a matrix row that is a candidate row (yes / conditional) or at a row whose use case the owner-approved recorded assets have since covered (S4-19: GM-CON-04, the
+    wall sounds): the row is COVERED, needs no candidate, and at least one sound it names is a row of approved-assets.csv (the rest are registered sounds of the same use case)."""
+    if row['candidate'] in ('yes', 'conditional'):
+        return True
+    approved = {r['asset_id'].rsplit('_r', 1)[0] for r in csv.DictReader(open(ROOT / 'docs/engineering/audio-sprint-4/approved-assets.csv', newline=''))}
+    names = [x for x in row['existing_assets'].split(';') if x and not x.startswith('music:')]
+    return row['coverage'] == 'COVERED' and row['candidate'] == 'no' and any(n in approved for n in names)
 
 STUB = r'''#!/usr/bin/env python3
 import json, os, sys, wave, struct, math, time
@@ -84,8 +95,9 @@ class Resolve(unittest.TestCase):
         by_id = {r['gap_id']: r for r in rows}
         for name, p in presets.items():
             for gid in p['gap_rows']:
-                self.assertIn(by_id[gid]['candidate'], ('yes', 'conditional'), (name, gid))
-                self.assertIn(p['generator'], [x.strip() for x in by_id[gid]['source'].split(';')], (name, gid))                  # the planned route may be a recorded source with the generator as fallback
+                self.assertTrue(candidate_or_approved(by_id[gid]), (name, gid))
+                if by_id[gid]['candidate'] in ('yes', 'conditional'):
+                    self.assertIn(p['generator'], [x.strip() for x in by_id[gid]['source'].split(';')], (name, gid))                  # the planned route may be a recorded source with the generator as fallback
 
     def test_plan_is_deterministic_and_changes_with_its_inputs(self):
         presets, rows, stages = real()

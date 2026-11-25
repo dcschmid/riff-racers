@@ -13,6 +13,16 @@ sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
 import gap_matrix as gm  # noqa: E402
 import sfx_candidates as sc  # noqa: E402
 
+
+def candidate_or_approved(row):
+    """A ledger or a preset may point at a matrix row that is a candidate row (yes / conditional) or at a row whose use case the owner-approved recorded assets have since covered (S4-19: GM-CON-04, the
+    wall sounds): the row is COVERED, needs no candidate, and at least one sound it names is a row of approved-assets.csv (the rest are registered sounds of the same use case)."""
+    if row['candidate'] in ('yes', 'conditional'):
+        return True
+    approved = {r['asset_id'].rsplit('_r', 1)[0] for r in csv.DictReader(open(ROOT / 'docs/engineering/audio-sprint-4/approved-assets.csv', newline=''))}
+    names = [x for x in row['existing_assets'].split(';') if x and not x.startswith('music:')]
+    return row['coverage'] == 'COVERED' and row['candidate'] == 'no' and any(n in approved for n in names)
+
 RATE = 48000
 
 
@@ -181,7 +191,7 @@ class CommittedLedger(unittest.TestCase):
                 self.assertEqual('rejected', r['decision'], r['candidate_id'])
                 self.assertTrue(r['listening_note'].startswith('owner'), r['candidate_id'])
             self.assertIn(r['decision'], ('candidate', 'rejected'))
-            self.assertIn(matrix[r['gap_id']]['candidate'], ('yes', 'conditional'))
+            self.assertTrue(candidate_or_approved(matrix[r['gap_id']]), r['candidate_id'])
             self.assertEqual(64, len(r['sha256']))
             self.assertTrue(r['prompt'].strip() and r['seed'].isdigit() and r['visual_check'] != 'not done', r['candidate_id'])
             self.assertIn('REVIEW', r['license_stage'])                                         # Stable Audio 3 until the registration is recorded (A-10)
