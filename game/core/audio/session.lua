@@ -152,8 +152,13 @@ function M.step(state,session,dt)
     end
 end
 function M.stop()
+    -- (dev recorder, racing.audio_state=1: what is left of a pit stop when the race is torn down, S4-21)
+    local record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1"
+    local function pit_voices() local n=0;for _,h in pairs(audio.voices.active) do if h.id:find("^pit_") then n=n+1 end end return n end
+    local before=record and pit_voices() or 0
     audio.music_context={}
     audio.detach("race");if M.bank then audio.detach(M.bank);M.bank=nil end
+    if record then print(string.format("AUDIO_STOP pit_voices before=%d after=%d voices_after=%d",before,pit_voices(),audio.voices.count())) end
 end
 function M.pause(paused)
     require("game.core.audio.music").pause(paused)

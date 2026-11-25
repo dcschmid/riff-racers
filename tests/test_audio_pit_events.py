@@ -257,10 +257,39 @@ class EngineStop(unittest.TestCase):
 
     def test_the_natural_races_made_no_stop_so_the_natural_case_is_not_measured(self):
         runs = self.stop['natural']['runs']
-        self.assertEqual(3, len(runs))
-        self.assertEqual([0, 0, 0], [r['services'] for r in runs])
-        self.assertEqual([0, 0, 0], [r['riff_pit_lines'] for r in runs])
+        self.assertEqual(4, len(runs))
+        self.assertEqual([0] * 4, [r['services'] for r in runs])
+        self.assertEqual([0] * 4, [r['riff_pit_lines'] for r in runs])
         self.assertTrue(all(r['race_seconds'] > 500 for r in runs))
+        self.assertEqual(0, self.stop['natural']['fixture_ai_pitstop']['riff_pit_lines'])
+
+    def test_the_second_human_drives_itself_through_the_lane_and_hears_its_stop(self):
+        run = self.stop['coop_drive']
+        self.assertEqual(['PIT_REQUESTED', 'PIT_ENTRY', 'PIT_SPEED_LIMITED', 'PIT_APPROACH', 'PIT_STOPPED', 'PIT_SERVICING', 'PIT_RELEASE', 'PIT_EXIT', 'PIT_MERGE', 'RACING'], run['states'])
+        self.assertEqual([m for m, _ in SOUNDS], [c['marker'] for c in run['cues']])
+        self.assertEqual({2}, {c['kart'] for c in run['cues']}, 'the sounds are the second human\'s')
+        self.assertEqual({.75}, {c['gain'] for c in run['cues']})
+        self.assertEqual(['confirm'], [r['sound'] for r in run['requests']])
+        self.assertEqual({'services': 1, 'cues': 6, 'heard': 6, 'refused': 0, 'masked': 0, 'taken': 0, 'late': 0, 'unseen': 0, 'far': 0}, {k: run['counts'][k] for k in ('services', 'cues', 'heard', 'refused', 'masked', 'taken', 'late', 'unseen', 'far')})
+        self.assertEqual(0, run['errors'])
+        service = run['sync'][0]
+        self.assertLess(service['max_deviation_m'], .0005)
+        for x in service['sounds']:
+            self.assertGreaterEqual(x['lag_frames'], -.5, x)
+            self.assertLessEqual(x['lag_frames'], self.stop['sync']['tolerance_frames'], x)
+
+    def test_the_main_menu_in_the_middle_of_a_service_leaves_no_pit_voice_and_no_duck(self):
+        lines = self.stop['menu']['lines']
+        begin = next(l for l in lines if 'MENU in the middle' in l)
+        self.assertIn('ducks=[pit_service]', begin)
+        self.assertIn('duck=0.708', begin)
+        self.assertIn('pit voices 1', begin, 'a wheel sound was sounding when the command came')
+        after = lines[lines.index(begin) + 1:]
+        stop = next(l for l in after if l.startswith('AUDIO_STOP'))
+        reset = next(l for l in after if l.startswith('MUSIC_RESET'))
+        self.assertIn('pit_voices before=1 after=0', stop)
+        self.assertIn('ducks_before=[pit_service] duck_before=0.708', reset, 'the duck of the torn-down race was still there when the menu took over')
+        self.assertIn('ducks_after=[] duck_after=1.000', reset)
 
     def test_the_sound_and_the_picture_are_in_step_frame_by_frame(self):
         sync = self.stop['sync']
@@ -330,6 +359,9 @@ class Wiring(unittest.TestCase):
     def test_the_session_carries_the_recorder_and_the_counters(self):
         session = (ROOT / 'game/core/audio/session.lua').read_text()
         self.assertIn('result.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration,granted,taken)', session)
+        self.assertIn('AUDIO_STOP pit_voices before=%d after=%d voices_after=%d', session)
+        music = (ROOT / 'game/core/audio/music.lua').read_text()
+        self.assertIn('MUSIC_RESET preserve=%s ducks_before=[%s] duck_before=%.3f ducks_after=[%s] duck_after=%.3f', music)
         self.assertIn('AUDIO_PIT %.3f,%d,%s,%s,%.3f,%.2f,%.4f,%s,%.2f,%s,%s', session)
         self.assertIn('AUDIO_PIT_COUNTS services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d', session)
         self.assertIn('require("game.core.audio.pit").step(state,session)', session)

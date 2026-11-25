@@ -10,12 +10,19 @@ local function play(id,gain,fade,callback,restart)
     return M.state and player.play(M.state,id,gain,fade,callback,restart)
 end
 local function reset_context(preserve)
+    local record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1"      -- dev recorder (S4-21): the ducks that a torn-down race leaves behind, and that this reset clears
+    local before_ducks,before_duck
+    if record then local list={};for reason in pairs(M.ducks or {}) do list[#list+1]=reason end;before_ducks=table.concat(list,",");before_duck=M.state and M.state.duck or -1 end
     if M.state then
         if preserve then player.leave_context(M.state) else player.stop(M.state) end
     end
     M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={};M.sting_seen={}
     M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
+    if record then
+        local list={};for reason in pairs(M.ducks or {}) do list[#list+1]=reason end
+        print(string.format("MUSIC_RESET preserve=%s ducks_before=[%s] duck_before=%.3f ducks_after=[%s] duck_after=%.3f",tostring(preserve==true),before_ducks,before_duck,table.concat(list,","),M.state and M.state.duck or -1))
+    end
 end
 function M.stop_music() reset_context(false) end
 function M.play_menu_music(world_id,scene,step)

@@ -546,8 +546,25 @@
     "race_seconds": 504.2,
     "riff_pit_lines": 0,
     "services": 0
+   },
+   {
+    "track": "razorline_riot",
+    "weather": "off",
+    "foundation_laps": 12,
+    "race_seconds": 550.35,
+    "riff_pit_lines": 0,
+    "services": 0,
+    "note": "stopped by the runner at 550 s of a 12-lap race (about 930 s): the engine ran at 0.42x real time"
    }
-  ]
+  ],
+  "fixture_ai_pitstop": {
+   "note": "the QA fixture ai_pitstop (kart 2 placed 3 nodes before the lane at completed lap 5, the seed-731 strategy \"due a stop\") in the same probe setup, autoplay on and off: no stop in 75 s and in 200 s (0 RIFF_PIT lines); a natural AI stop is NOT MEASURED",
+   "seconds": [
+    75,
+    200
+   ],
+   "riff_pit_lines": 0
+  }
  },
  "sync": {
   "note": "S4-21: the sound against the picture, frame by frame, from three engine runs (tools/audio_pipeline/pit_sync.py: AUDIO_PIT = the fixed step that played a sound, PIT_SYNC = every rendered frame of the service with the positions of the crew objects and the clip cursor). lag_frames = how many frames of 1/60 s after the sound the picture reaches the same fraction of the service",
@@ -937,5 +954,199 @@
    "restored_gain": 0.8
   },
   "duck_floor_linear": 0.7079
+ },
+ "coop_drive": {
+  "note": "S4-21 follow-up: a REAL co-op race in which the second human drives itself (contact_probe.lua mode coop_drive: the QA fixture pilot fed to the slot of the second human through the runtime step; the request is the manager's own M.request, the stop the real machine's): the states of the stop, the sounds, the sync, the counters; the first human stands 10 m beside bay 1",
+  "states": [
+   "PIT_REQUESTED",
+   "PIT_ENTRY",
+   "PIT_SPEED_LIMITED",
+   "PIT_APPROACH",
+   "PIT_STOPPED",
+   "PIT_SERVICING",
+   "PIT_RELEASE",
+   "PIT_EXIT",
+   "PIT_MERGE",
+   "RACING"
+  ],
+  "cues": [
+   {
+    "t": 11.4,
+    "kart": 2,
+    "marker": "tool_on_1",
+    "sound": "pit_wrench",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.1452,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 11.8,
+    "kart": 2,
+    "marker": "wheels_off",
+    "sound": "pit_wheel_off",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.2845,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 12.433,
+    "kart": 2,
+    "marker": "old_down",
+    "sound": "pit_wheel_laydown",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.5051,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 12.6,
+    "kart": 2,
+    "marker": "new_at_hub",
+    "sound": "pit_wheel_fit",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.5632,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 13.117,
+    "kart": 2,
+    "marker": "new_seated",
+    "sound": "pit_mount",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.7432,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 13.167,
+    "kart": 2,
+    "marker": "tool_on_2",
+    "sound": "pit_wrench",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.7606,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   }
+  ],
+  "requests": [
+   {
+    "t": 0.317,
+    "kart": 2,
+    "marker": "request",
+    "sound": "confirm",
+    "gain": 0.6
+   }
+  ],
+  "counts": {
+   "services": 1,
+   "cues": 6,
+   "heard": 6,
+   "refused": 0,
+   "masked": 0,
+   "taken": 0,
+   "late": 0,
+   "unseen": 0,
+   "far": 0,
+   "requests": 1,
+   "cancels": 0,
+   "picks": 0
+  },
+  "sync": [
+   {
+    "service": 1,
+    "rows": 243,
+    "frames_per_row": 0.83,
+    "max_deviation_m": 0.0,
+    "sounds": [
+     {
+      "marker": "tool_on_1",
+      "sound": "pit_wrench",
+      "sound_t": 11.4,
+      "picture_t": 11.4,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.1452,
+      "service_at_picture": 0.1452,
+      "granted": true
+     },
+     {
+      "marker": "wheels_off",
+      "sound": "pit_wheel_off",
+      "sound_t": 11.8,
+      "picture_t": 11.8,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.2845,
+      "service_at_picture": 0.2845,
+      "granted": true
+     },
+     {
+      "marker": "old_down",
+      "sound": "pit_wheel_laydown",
+      "sound_t": 12.433,
+      "picture_t": 12.4333,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.5051,
+      "service_at_picture": 0.5051,
+      "granted": true
+     },
+     {
+      "marker": "new_at_hub",
+      "sound": "pit_wheel_fit",
+      "sound_t": 12.6,
+      "picture_t": 12.6,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.5632,
+      "service_at_picture": 0.5632,
+      "granted": true
+     },
+     {
+      "marker": "new_seated",
+      "sound": "pit_mount",
+      "sound_t": 13.117,
+      "picture_t": 13.1167,
+      "lag_frames": -0.0,
+      "service_at_sound": 0.7432,
+      "service_at_picture": 0.7432,
+      "granted": true
+     },
+     {
+      "marker": "tool_on_2",
+      "sound": "pit_wrench",
+      "sound_t": 13.167,
+      "picture_t": 13.1667,
+      "lag_frames": -0.0,
+      "service_at_sound": 0.7606,
+      "service_at_picture": 0.7606,
+      "granted": true
+     }
+    ]
+   }
+  ],
+  "errors": 0
+ },
+ "menu": {
+  "note": "S4-21 follow-up: the PLAYER's kart is serviced (4.0 s) and in the middle of the service (0.500) the shell is sent the command of the pause menu's \"main menu\" (ui_command main_menu): the race is unloaded; AUDIO_STOP is the audio session's teardown, MUSIC_RESET the music context's reset when the menu music takes over. The first AUDIO_STOP / MUSIC_RESET pair belongs to the start of the run",
+  "lines": [
+   "AUDIO_STOP pit_voices before=0 after=0 voices_after=0",
+   "MUSIC_RESET preserve=true ducks_before=[] duck_before=1.000 ducks_after=[] duck_after=1.000",
+   "CONTACT_PROBE t=0.30 MENU the player's kart is serviced in the last bay (4.0 s); at service 0.50 the pause menu's main menu command follows",
+   "CONTACT_PROBE t=2.30 MENU in the middle of the service (0.500): services=1 cues=3 heard=3 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=0.708 ducks=[pit_service]; pit voices 1; the command follows",
+   "AUDIO_STOP pit_voices before=1 after=0 voices_after=2",
+   "MUSIC_RESET preserve=true ducks_before=[pit_service] duck_before=0.708 ducks_after=[] duck_after=1.000"
+  ]
  }
 }

@@ -13,6 +13,9 @@
 --            voices after the restart are printed (ABORT_CHECK)
 --   PIT_SYNC (S4-21, every mode with a service of the watched kart) one line per rendered frame of a service: the race clock, the service fraction, and the positions the OBJECTS of the crew really have
 --            (old wheel, spare wheel, the clip cursor of a technician); the analysis (tools/audio_pipeline/pit_sync.py) sets them beside the AUDIO_PIT lines of the same run
+--   race_full / menu / coop_drive (S4-21 follow-up) race_full: nothing scripted, the whole race (racing.foundation_laps=N makes it longer), the AI stops where it wants to; menu: the player's kart is serviced and
+--            in the middle of the service the shell is sent the command of the pause menu's "main menu" (the race is unloaded: AUDIO_STOP and MUSIC_RESET lines of the audio code say what was left); coop_drive: a real
+--            co-op race in which the SECOND human drives into the pit lane itself (the QA fixture's pilot, fed to its slot), requests the stop and is serviced while the first human stands near the bay
 --   watch    (S4-20) nothing is scripted; 75 s of the race, then the counters (with racing.qa_scenario=ai_pitstop: an AI kart stops in a bay while the player drives by)
 --   pit      (S4-20, with racing.qa_scenario=pitstop: the player on worn tyres at the pit entry, the pit probe's pilot drives the lane) the player's request for a stop, the very call the T binding makes
 --            (pit/manager.lua M.request); the real stop follows (state machine, service motion, crew); the probe ends when the stop is merged back into the race
@@ -31,6 +34,9 @@ local PLANS={
     coop_near={{.3,"stage_coop",12},{9,"done"}},     -- (S4-20, a co-op race) the SECOND human is serviced in the last bay, the first human stands 12 m away: the crew is in the picture
     coop_far={{.3,"stage_coop",150},{9,"done"}},     -- the same, the first human 150 m away: no crew in the picture (pit_service.lua creates crews near the first kart only)
     race={{500,"done"}},                -- (S4-20) nothing is scripted: a natural headliner race (7 laps, the player is driven by the AI, about 540 s), the AI stops where it wants to; the counters after 500 s
+    race_full={},
+    menu={{.3,"stage_menu"},{80,"done"}},
+    coop_drive={{.3,"stage_coop_drive"},{120,"done"}},
     stops={{.3,"stage_stops"},{60,"done"}},
     abort={{.3,"stage_abort"},{80,"done"}},
     watch={{75,"done"}},                -- (S4-20) nothing is scripted: the race runs for 75 s (an AI stop of the QA scenario near the player) and the counters are printed
@@ -38,7 +44,7 @@ local PLANS={
 -- The objects of the crew as the picture sets them, read after every pit_service.step of a rendered frame (pit_service.step is called from update(), after the fixed steps of the audio):
 -- the old wheel (local to the kart), the spare wheel (world, turned into the kart's frame) and the clip cursor of the first technician. `dev` is how far they are from what service_motion.sample says
 -- for the same fraction: 0 means that the objects do what the function the markers are read off says.
-local WATCH={pit=1,crew=3,stops=3,abort=1,crews=3,coop_near=2}
+local WATCH={pit=1,crew=3,stops=3,abort=1,menu=1,crews=3,coop_near=2,coop_drive=2}
 local function sample(self,view,session)
     local id=self.sync_kart
     local k=session.karts[id]
@@ -72,7 +78,7 @@ local function install_sync(self)
     end
 end
 function M.new(mode)
-    if not PLANS[mode] then error("racing.contact_probe: karts, coop, hazard, pit, crew, crews, coop_near, coop_far, race, stops, abort or watch (got "..tostring(mode)..")") end
+    if not PLANS[mode] then error("racing.contact_probe: karts, coop, hazard, pit, crew, crews, coop_near, coop_far, race, race_full, stops, abort, menu, coop_drive or watch (got "..tostring(mode)..")") end
     local self={mode=mode,plan=PLANS[mode],index=1,racing_at=nil,coop_asked=false,rub_until=-1,done=false,wall=0,sync_kart=WATCH[mode]}
     if self.sync_kart then install_sync(self) end
     return self
@@ -179,6 +185,58 @@ local function abort_logic(self,session,state,t,wall)
         if not self.finishing then self.finishing=true;table.insert(self.plan,self.index,{t,"done"}) end
     end
 end
+-- the counters of the audio session at the end of a run (CONTACT_PROBE_PIT, CONTACT_PROBE_DONE)
+local function finish(self,session,state)
+    self.done=true
+    local h=state.feedback.contacts.counts
+    local c=state.crash
+    local rk={events=0,hits=0}
+    for _,s in pairs(c.karts) do rk.events=rk.events+s.counts.events;rk.hits=rk.hits+s.counts.hits end
+    local pc=state.pit_audio and state.pit_audio.counts
+    if pc then print(string.format("CONTACT_PROBE_PIT services=%d cues=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d",pc.services,pc.cues,pc.late,pc.unseen,pc.far,pc.requests,pc.cancels,pc.picks)) end
+    local h2=state.feedback2 and state.feedback2.contacts.counts
+    print(string.format("CONTACT_PROBE_DONE mode=%s session=%s player_events=%d player_hits=%d player_karts=%d player_walls=%d player_held=%d player_deduped=%d player_escalated=%d player_episodes=%d player2_events=%d player2_hits=%d player2_karts=%d rival_events=%d rival_hits=%d rival_heard=%d rival_far=%d rival_budget_held=%d",
+        self.mode,tostring(session.mode),h.events,h.hits,h.karts,h.walls,h.held,h.deduped,h.escalated,h.episodes,h2 and h2.events or -1,h2 and h2.hits or -1,h2 and h2.karts or -1,rk.events,rk.hits,c.heard.heard,c.heard.far,c.heard.held))
+end
+-- The second human drives itself: runtime.step is wrapped so that, in a co-op race with this probe, the two humans get their OWN inputs (the first idle, the second the pit pilot of the QA fixture, fed through
+-- the same `player_inputs` table the devices fill) and are no longer driven by the autoplay AI.
+local function install_runtime_hook(self)
+    local runtime=require "game.main.runtime"
+    if runtime.__s421_drive then runtime.__s421_drive.self=self;return end
+    local real=runtime.step
+    local hook={self=self}
+    runtime.__s421_drive=hook
+    runtime.step=function(session,input,dt,autoplay,player_inputs)
+        local probe=hook.self
+        if probe and probe.drive and session.mode=="coop" then
+            local k=session.karts[probe.drive.kart]
+            local p=k.pit
+            local pilot=probe.drive.pilot
+            pilot.time=pilot.time+dt
+            if p and p.bay>0 then pilot.line=require("game.core.pit.bay_path").route(session.track,p.bay).points end
+            local result=require("game.main.pit_probe").controls(pilot,{karts={k}},dt)
+            if p and p.state=="PIT_APPROACH" and p.stop-p.s<7 then
+                local bay=session.pit.anchors.bays[p.bay]
+                result.steer=math.max(-1,math.min(1,require("game.core.math").angle(math.atan2(bay.x-k.x,bay.z-k.z)-k.yaw)*2))
+            end
+            result.pit=nil
+            local idle={throttle=0,brake=0,steer=0,drift=false,jump=false}
+            return real(session,input,dt,false,{[1]=idle,[probe.drive.kart]=result})
+        end
+        return real(session,input,dt,autoplay,player_inputs)
+    end
+end
+local function menu_logic(self,session,state,t)
+    local m=self.menu
+    if not m then return end
+    local k=session.karts[1]
+    local p=k.pit
+    if m.phase=="serving" and p and p.state=="PIT_SERVICING" and (p.service or 0)>=.5 then
+        m.phase="sent"
+        log("t=%.2f MENU in the middle of the service (%.3f): %s; %s; pit voices %d; the command follows",t,p.service,counts_text(state),music_text(),pit_voices())
+        msg.post("app:/app#controller","ui_command",{command="main_menu"})
+    end
+end
 function M.step(self,session,dt,state)
     self.wall=(self.wall or 0)+dt
     if self.done then return end
@@ -186,9 +244,12 @@ function M.step(self,session,dt,state)
     if session.race.phase=="ready" and session.mode=="coop" and not self.released then
         self.released=true;log("RELEASE the grid of the co-op race");msg.post("#","shell_control",{command="release_grid"})
     end
-    if session.race.phase~="racing" then return end
+    if session.race.phase~="racing" then
+        if self.mode=="race_full" and self.racing_at and not self.done then finish(self,session,state) end       -- a natural race: ends with the race
+        return
+    end
     local app=require "game.app.state"
-    local coop=self.mode=="coop" or self.mode=="coop_near" or self.mode=="coop_far"
+    local coop=self.mode=="coop" or self.mode=="coop_near" or self.mode=="coop_far" or self.mode=="coop_drive"
     if coop and session.mode~="coop" then
         -- the shell's own retry, the path the pause menu takes (voice_probe.lua does the same): the next race is co-op
         if not self.coop_asked then
@@ -229,6 +290,8 @@ function M.step(self,session,dt,state)
     stops_logic(self,session,state,t,self.wall)
     if self.stops_done_at and self.wall-self.stops_done_at>=2 and not self.done and not self.finishing then self.finishing=true;table.insert(self.plan,self.index,{t,"done"}) end
     abort_logic(self,session,state,t,self.wall)
+    menu_logic(self,session,state,t)
+    if self.mode=="coop_drive" and self.stop_done_at and now>=self.stop_done_at+2 and not self.done and not self.finishing then self.finishing=true;table.insert(self.plan,self.index,{t,"done"}) end
     while self.plan[self.index] and t>=self.plan[self.index][1] do
         local step=self.plan[self.index]
         self.index=self.index+1
@@ -290,6 +353,37 @@ function M.step(self,session,dt,state)
             local k=stage(session,1,#session.pit.anchors.bays,4.0)
             self.ab={phase="serving"}
             log("t=%.2f ABORT the player's kart is serviced in the last bay (duration 4.0 s); pause at 0.30, abort at 0.55",t)
+        elseif what=="stage_menu" then
+            stage(session,1,#session.pit.anchors.bays,4.0)
+            self.menu={phase="serving"}
+            log("t=%.2f MENU the player's kart is serviced in the last bay (4.0 s); at service 0.50 the pause menu's main menu command follows",t)
+        elseif what=="stage_coop_drive" then
+            install_runtime_hook(self)
+            local controller=require "game.core.kart.controller"
+            local query=require "game.core.track.query"
+            local track=session.track
+            local node=track.pitlane.entry_node
+            controller.reset(karts[2],query.spawn(track,node,0))
+            local k=karts[2]
+            local point=track.points[node]
+            k.vx,k.vz,k.speed=math.sin(point.yaw)*12,math.cos(point.yaw)*12,12
+            local gate=1
+            for i,g in ipairs(track.checkpoints) do if g.node<=node then gate=i end end
+            local d=session.race.drivers[2]
+            d.last_gate,d.next_gate,d.passed=gate,gate%#track.checkpoints+1,gate-1
+            local p=track.pitlane.points[1]
+            k.x,k.z,k.yaw=p.x,p.z,track.pitlane.segments[1].yaw
+            k.y=.28;k.vx,k.vz=math.sin(k.yaw)*12,math.cos(k.yaw)*12
+            k.tyres=require("game.core.pit.tyres").new("dry");k.tyres.condition=.2
+            local line={};for i,q in ipairs(track.pitlane.points) do line[i]=q end
+            for i=1,8 do line[#line+1]=track.points[(track.pitlane.exit_node+i-1)%#track.points+1] end
+            self.drive={pilot={line=line,o={},mode="lane",speed=19,pace=1,time=0},kart=2}
+            -- the first human stands 10 m beside the first bay: its crew is in the picture (pit_service.lua makes crews near the FIRST kart)
+            local bay=session.pit.anchors.bays[1]
+            self.stand={x=bay.x+math.cos(bay.yaw)*10,z=bay.z-math.sin(bay.yaw)*10,y=.28,yaw=bay.yaw}
+            require("game.core.pit.manager").request(session,2,k)
+            events.on(session.bus,"pit_stop_done",function(d) if d.driver_id==2 then self.stop_done_at=session.race.elapsed;log("pit_stop_done of the second human at race time %.2f",session.race.elapsed) end end)
+            log("t=%.2f COOPDRIVE the second human is at the pit entry on worn tyres and has asked for a stop; the first human stands 10 m beside bay 1",t)
         elseif what=="stage_coop" then
             local bays=session.pit.anchors.bays
             local k=stage(session,2,#bays,4.0)
@@ -307,16 +401,7 @@ function M.step(self,session,dt,state)
             events.on(session.bus,"pit_stop_done",function() self.stop_done_at=session.race.elapsed;log("pit_stop_done at race time %.2f",session.race.elapsed) end)
             log("t=%.2f REQUEST the player asks for a stop (pit state %s)",t,tostring(karts[1].pit and karts[1].pit.state))
         elseif what=="done" then
-            self.done=true
-            local h=state.feedback.contacts.counts
-            local c=state.crash
-            local rk={events=0,hits=0}
-            for _,s in pairs(c.karts) do rk.events=rk.events+s.counts.events;rk.hits=rk.hits+s.counts.hits end
-            local pc=state.pit_audio and state.pit_audio.counts
-            if pc then print(string.format("CONTACT_PROBE_PIT services=%d cues=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d",pc.services,pc.cues,pc.late,pc.unseen,pc.far,pc.requests,pc.cancels,pc.picks)) end
-            local h2=state.feedback2 and state.feedback2.contacts.counts
-            print(string.format("CONTACT_PROBE_DONE mode=%s session=%s player_events=%d player_hits=%d player_karts=%d player_walls=%d player_held=%d player_deduped=%d player_escalated=%d player_episodes=%d player2_events=%d player2_hits=%d player2_karts=%d rival_events=%d rival_hits=%d rival_heard=%d rival_far=%d rival_budget_held=%d",
-                self.mode,tostring(session.mode),h.events,h.hits,h.karts,h.walls,h.held,h.deduped,h.escalated,h.episodes,h2 and h2.events or -1,h2 and h2.hits or -1,h2 and h2.karts or -1,rk.events,rk.hits,c.heard.heard,c.heard.far,c.heard.held))
+            finish(self,session,state)
         end
     end
 end
