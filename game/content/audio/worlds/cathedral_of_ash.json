@@ -2,8 +2,7 @@
   "fade_seconds": 1.1,
   "bank": "metal_world_1",
   "global_layers": {
-    "mw_machinery": 0.15,
-    "ambient_cathedral": 0.4
+    "ambient_cathedral": 0.6
   },
   "zones": {
     "pit": {
@@ -20,9 +19,7 @@
     },
     "grand_apse": {
       "mw_wind_gust": 0.4,
-      "mw_cavern_drone": 0.3,
-      "mw_fire_crackle": 0.3,
-      "mw_wind_high": 0.2
+      "mw_cavern_drone": 0.3
     },
     "south_transept": {
       "mw_tunnel_rumble": 0.35,
@@ -113,9 +110,6 @@
     "nave": [
       "mw_structure_creak"
     ],
-    "north_transept": [
-      "mw_structure_creak"
-    ],
     "south_transept": [
       "mw_structure_creak"
     ],
@@ -125,7 +119,6 @@
     ],
     "bell_tower": [
       "mw_structure_creak",
-      "mw_bell_toll",
       "mw_metal_clank"
     ],
     "grand_apse": [
@@ -133,5 +126,16 @@
       "mw_bell_toll"
     ]
   },
-  "metal_routes": []
+  "metal_routes": [],
+  "accent_levels": {
+    "mw_bell_toll": 0.3
+  },
+  "cue_overrides": {
+    "swing": {
+      "swing": [
+        "bell_toll",
+        0.35
+      ]
+    }
+  }
 }

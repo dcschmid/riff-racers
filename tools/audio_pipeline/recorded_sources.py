@@ -45,8 +45,10 @@ PIECES = {
     'pit-limiter-on': dict(max_length_s=1.5, swell=False), 'pit-limiter-off': dict(max_length_s=1.3, swell=False),
     # S4-23 follow-up (2026-11-25): the strike of the riot pyro (a column of fire for about a second: the strike stage 0.25 s and the extended stage 0.85 s of the hazard)
     'pyro-strike': dict(max_length_s=1.3, swell=False),
+    # S4-24 (2026-11-25): a stone dropped into a well, as the one real recording among the cathedral accent candidates (the rendered hall clanks are in hall_render.py)
+    'cathedral-accent': dict(max_length_s=2.6, swell=False),
 }
-HEARD_NOTHING = ('pit-limiter', 'pyro-strike')                         # pieces the owner has not heard yet: no `owner_heard` in the ledger (the gate only takes heard cuts)
+HEARD_NOTHING = ('pit-limiter', 'pyro-strike', 'cathedral-accent')                         # pieces the owner has not heard yet: no `owner_heard` in the ledger (the gate only takes heard cuts)
 # what the owner said after hearing the set (informal; `listening` stays 'pending' because only the quality gate S4-09 may pass a listening, and `approved` stays false)
 OWNER_HEARD = {'date': '2026-11-23', 'result': 'good', 'scope': 'all seven cuts, heard as listening/crowd-recorded-1', 'wording': 'ja die sind jetzt alle gut'}
 OWNER_HEARD_ONESHOTS = {'date': '2026-11-23', 'result': 'all fit', 'scope': 'all fifteen cuts, heard as listening/pit-contact-1', 'wording': 'ja passt alles'}
@@ -112,6 +114,9 @@ CUTS = [
          note='a propane flamethrower shot: it starts at its peak and the roar (mostly 250 Hz to 2 kHz) falls 13 dB in 1.1 s: a column that stands; the fade-out is mine'),
     dict(id='pyro-strike-r3', piece='pyro-strike', source='412558', start=0.30, length=1.2, fade_in=0.02, fade_out=0.40, kind='natural',
          note='fire taking a cardboard box: 0.1 s of quiet sizzle (-20 dB), the whoosh peaks 0.25 s into the clip and falls to -17 dB by 0.5 s, then burns on; mostly below 250 Hz (90 %)'),
+    # S4-24: window chosen from the 50 ms envelope, NOT by ear
+    dict(id='cathedral-accent-r1', piece='cathedral-accent', source='528525', start=0.0, length=2.4, fade_in=0.002, fade_out=0.8, kind='natural attack',
+         note='a stone hitting into a well: the hit is the loudest 50 ms, the echo falls 30 dB in 0.65 s and 60 dB in about 2.4 s (69 % of the energy under 250 Hz); the fade-out is mine'),
 ]
 
 

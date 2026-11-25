@@ -18,6 +18,7 @@ RAZOR = wm.read_json(wm.WORLDS / 'razorline_riot.json')
 IRON = wm.read_json(wm.WORLDS / 'iron_chorus.json')
 TRACK = wm.track_of('razorline_riot')
 FIXTURE = ROOT / 'tests/fixtures/world_mix_engine_1_14_1.json'
+FIXTURE_CATHEDRAL = ROOT / 'tests/fixtures/cathedral_engine_1_14_1.json'
 
 
 def problems(world, track=TRACK):
@@ -124,6 +125,46 @@ class Rules(unittest.TestCase):
             w['zones']['core'][sid] = .3
         self.assertTrue(any(p.startswith('R4') for p in problems(w)))
 
+    def test_r6_finds_an_accent_that_is_nearly_as_loud_as_the_engine(self):
+        cathedral = wm.read_json(wm.WORLDS / 'cathedral_of_ash.json')
+        track = wm.track_of('cathedral_of_ash')
+        self.assertEqual([], wm.check('cathedral_of_ash'))
+        w = copy.deepcopy(cathedral)
+        del w['accent_levels']                                        # the bell at the default .65: -27.4 LUFS against the engine loop at -29.1
+        found = wm.check('cathedral_of_ash', world=w, track=track, sounds=SOUNDS, assets=ASSETS)
+        self.assertTrue(any(p.startswith('R6 accent mw_bell_toll') for p in found), found)
+        w = copy.deepcopy(cathedral)
+        w['accent_levels']['mw_bell_toll'] = .2
+        self.assertEqual([], wm.check('cathedral_of_ash', world=w, track=track, sounds=SOUNDS, assets=ASSETS))
+
+    def test_the_planned_cathedral_profile_keeps_the_rules_with_the_two_hall_sounds_assumed(self):
+        """The profile of the hall accents (docs/engineering/audio-sprint-4/world-mix/cathedral_of_ash.planned.json) is what the game would get after the owner's listening. The two sounds do not exist in the game: they
+        are assumed here with the loudness the candidates have (hall_render.py manifest, recorded_sources manifest) and the gain of the metal clank."""
+        planned = json.loads((ROOT / 'docs/engineering/audio-sprint-4/world-mix/cathedral_of_ash.planned.json').read_text())
+        import recorded_sources as rs
+        hall = {c['id']: c for c in json.loads((ROOT / 'docs/engineering/audio-sprint-4/cathedral-hall/manifest.json').read_text())['candidates']}
+        self.assertTrue(any(c['id'] == 'cathedral-accent-r1' for c in json.loads(rs.MANIFEST.read_text())['cuts']))
+        sounds, assets = dict(SOUNDS), dict(ASSETS)
+        # the project's effects are exported at -12 dBFS peak and come out at -28 to -29 LUFS (the flame bursts of the dry run: -27.9 to -29.0); the hall clank is rendered at the same peak
+        for sid, lufs in (('mw_hall_clank', hall['hall-clank-r2']['integrated_lufs']), ('mw_hall_stone', -28.5)):
+            sounds[sid] = dict(SOUNDS['mw_metal_clank'])
+            assets[sid] = dict(ASSETS['mw_metal_clank'], lufs=lufs, file='assets/audio/processed/worlds/metal_world_1/%s.wav' % sid)
+        found = wm.check('cathedral_of_ash', world=planned, track=wm.track_of('cathedral_of_ash'), sounds=sounds, assets=assets)
+        self.assertEqual([], found)
+        game = wm.read_json(wm.WORLDS / 'cathedral_of_ash.json')
+        self.assertEqual({k: v for k, v in game.items() if k != 'accents'}, {k: v for k, v in planned.items() if k not in ('accents', '_note')}, 'the plan differs from the game profile in the accents only')
+        self.assertNotIn('north_transept', planned['accents'], 'no accent where a block falls')
+        self.assertNotIn('mw_bell_toll', planned['accents']['bell_tower'], 'no accent where the bell swings')
+
+    def test_r3_and_r4_find_what_the_cathedral_had(self):
+        before = json.loads(FIXTURE_CATHEDRAL.read_text())['before_profile']
+        track = wm.track_of('cathedral_of_ash')
+        found = wm.check('cathedral_of_ash', world=before, track=track, sounds=SOUNDS, assets=ASSETS)
+        self.assertTrue(any(p.startswith('R3 accent mw_structure_creak in zone north_transept') for p in found), found)     # the telegraph of the falling block
+        self.assertTrue(any(p.startswith('R3 accent mw_bell_toll in zone bell_tower') for p in found), found)               # the bell of the pendulum
+        self.assertTrue(any(p.startswith('R4') for p in found), found)                                                       # eight ambience voices at once
+        self.assertTrue(any(p.startswith('R6 accent mw_bell_toll') for p in found), found)
+
     def test_r5_finds_a_zone_whose_colour_is_not_there(self):
         w = copy.deepcopy(RAZOR)
         w['global_layers'] = {'mw_crowd_stage': .42}                  # no scrapyard bed, as loud as the old crowd
@@ -177,6 +218,32 @@ class Razorline(unittest.TestCase):
         for e in RAZOR['emitters']:
             self.assertIn('["prefix"]="%s"' % e['prefix'], lua)
         self.assertNotIn('["alley"]={"mw_spark_zap"}', lua)
+
+
+class Analysis(unittest.TestCase):
+    def test_the_octave_band_level_is_the_rms_of_the_band(self):
+        import numpy as np
+        rate = 48000
+        t = np.arange(rate * 3) / rate
+        x = .5 * np.sin(2 * np.pi * 1000 * t)                         # a sine of amplitude .5 has the mean square .125: -9.0 dBFS
+        stats = wm.window_stats(np.stack([x, x], axis=1), rate, 0.5, 2.0)
+        self.assertAlmostEqual(-9.0, stats['bands_db'][wm.BANDS_HZ.index(1000)], delta=.2)
+        self.assertLess(max(v for i, v in enumerate(stats['bands_db']) if wm.BANDS_HZ[i] != 1000), -60)
+        self.assertAlmostEqual(0.0, stats['mono_fold_db'], delta=.01)                 # identical channels: no loss in the mono fold-down
+        self.assertAlmostEqual(1.0, stats['correlation'], delta=.001)
+
+    def test_a_mono_fold_that_cancels_is_seen(self):
+        import numpy as np
+        rate = 48000
+        t = np.arange(rate * 3) / rate
+        x = .5 * np.sin(2 * np.pi * 440 * t)
+        stats = wm.window_stats(np.stack([x, -x], axis=1), rate, 0.5, 2.0)             # out of phase: the mono sum is silent
+        self.assertLess(stats['mono_fold_db'], -60)
+        self.assertAlmostEqual(-1.0, stats['correlation'], delta=.001)
+        wide = np.stack([x, .5 * np.sin(2 * np.pi * 440 * t + 1.3)], axis=1)
+        self.assertGreater(wm.window_stats(wide, rate, 0.5, 2.0)['mono_fold_db'], -3.0)
+        left_only = wm.window_stats(np.stack([x, 0 * x], axis=1), rate, 0.5, 2.0)
+        self.assertGreater(left_only['balance_db'], 60)
 
 
 class Recorder(unittest.TestCase):
@@ -295,6 +362,85 @@ class Engine(unittest.TestCase):
             self.assertEqual(1, sum(1 for z in field['by_zone'] if z == 'arena'))
             self.assertGreater(field['by_zone']['arena']['events'], .9 * field['events'], 'the start grid makes nearly all of them')
         self.assertLess(abs(self.runs['before_field']['field']['events'] - self.runs['after_field']['field']['events']), 50, 'the profile change does not touch the contacts')
+
+
+@unittest.skipUnless(FIXTURE_CATHEDRAL.exists(), 'recorded by tools/audio_pipeline/world_mix.py capture + analyze + fixture on cathedral_of_ash (S4-24)')
+class CathedralEngine(unittest.TestCase):
+    """S4-24 in the real engine (tests/fixtures/cathedral_engine_1_14_1.json): the engine has no reverb, the bed is where the profile says, the engine's bands are not covered, the mix is mono compatible."""
+
+    def setUp(self):
+        doc = json.loads(FIXTURE_CATHEDRAL.read_text())
+        self.runs, self.before = doc['runs'], doc['before_profile']
+        self.cathedral = wm.read_json(wm.WORLDS / 'cathedral_of_ash.json')
+
+    def test_the_engine_has_no_reverb_or_filter_function(self):
+        api = self.runs['after_bed']['sound_api']
+        self.assertEqual(['get_group_gain', 'get_group_name', 'get_groups', 'get_peak', 'get_rms', 'is_music_playing', 'is_phone_call_active', 'pause', 'play', 'set_gain', 'set_group_gain', 'set_pan', 'stop'], api)
+        for word in ('reverb', 'filter', 'effect', 'dsp', 'eq', 'echo', 'delay', 'lowpass', 'convol'):
+            self.assertFalse([n for n in api if word in n.lower()], word)
+
+    def test_the_fixture_was_recorded_from_the_profiles_in_the_repository(self):
+        self.assertIn('mw_machinery', self.before['global_layers'])
+        self.assertIn('north_transept', self.before['accents'])
+        self.assertNotIn('mw_machinery', self.cathedral['global_layers'])
+        self.assertEqual(.6, self.cathedral['global_layers']['ambient_cathedral'])
+        self.assertEqual({'swing': {'swing': ['bell_toll', .35]}}, self.cathedral['cue_overrides'])
+        self.assertEqual({'mw_bell_toll': .3}, self.cathedral['accent_levels'])
+
+    def test_the_bed_of_the_loud_zones_came_down_and_none_is_louder_than_iron_chorus(self):
+        before, after = self.runs['before_bed']['zones'], self.runs['after_bed']['zones']
+        cap = -35.5                                                    # the loudest bed of Iron Chorus in the engine (tests/fixtures/world_mix_engine_1_14_1.json)
+        for zone in ('grand_apse', 'ruined_gallery', 'bell_tower'):
+            self.assertGreater(before[zone]['lufs_median'], after[zone]['lufs_median'] + 3.0, zone)
+        for zone, z in after.items():
+            if zone != 'pit':
+                self.assertLessEqual(z['lufs_median'], cap - .5, zone)
+
+    def test_the_bed_stays_under_the_engines_bands(self):
+        """The bed alone against the whole mix of the same lap, octave bands 125 to 1000 Hz (the engine's): at least 9 dB under it, so the bed adds at most 0.5 dB to the mix there. The start zone `pit` lasts two seconds
+        while the loops start and is not measured."""
+        def worst(bed, lap):
+            rows = []
+            for zone, e in bed['zones'].items():
+                l = lap['zones'].get(zone)
+                if zone != 'pit' and l and 'bands_db' in e and 'bands_db' in l:
+                    rows.append((max(e['bands_db'][i] - l['bands_db'][i] for i in range(2, 6)), zone))
+            return max(rows)
+        before = worst(self.runs['before_bed'], self.runs['before_lap'])
+        after = worst(self.runs['after_bed'], self.runs['after_lap'])
+        self.assertGreater(before[0], -6.0, 'before: the bed was within 6 dB of the mix in the engine bands (%s)' % (before,))
+        self.assertLessEqual(after[0], -9.0, 'after: %s' % (after,))
+
+    def test_the_random_bell_no_longer_covers_the_engine(self):
+        before = self.runs['before_lap']['accents']['sounds']['mw_bell_toll']
+        after = self.runs['after_lap']['accents']['sounds']['mw_bell_toll']
+        self.assertGreater(before['median_rise_db'][3], 4.0, 'before: +4.6 dB at 250 Hz')
+        for i in range(2, 7):                                                # 125 Hz to 2 kHz
+            self.assertLessEqual(after['median_rise_db'][i], 3.0, 'band %s' % wm.BANDS_HZ[i])
+        for sound, a in self.runs['after_lap']['accents']['sounds'].items():
+            self.assertLessEqual(max(a['median_rise_db'][2:7]), 3.0, sound)
+
+    def test_the_mix_is_mono_compatible_and_the_bed_is_centred(self):
+        for zone, e in self.runs['after_lap']['zones'].items():
+            self.assertGreater(e['mono_fold_db'], -1.0, zone)               # folding to mono loses less than 1 dB
+            self.assertGreater(e['correlation'], .5, zone)
+        for zone, e in self.runs['after_bed']['zones'].items():
+            self.assertGreater(e['mono_fold_db'], -.2, zone)
+            self.assertGreater(e['correlation'], .98, zone)
+            self.assertLess(abs(e['balance_db']), 2.0, zone)
+
+    def test_fewer_starts_are_refused_and_nothing_clips(self):
+        def counts(run):
+            same, full = (int(v) for v in run['denied']['by_reason'].split('/')[2:4])
+            return same, full
+        self.assertEqual((64, 79), counts(self.runs['baseline_bed']), 'the profile of HEAD on the build without the arbitration fix')
+        self.assertLess(counts(self.runs['before_bed'])[0], 20, 'the arbitration fix: the crowd of the nave is no longer starved by an emitter')
+        self.assertLess(counts(self.runs['after_bed'])[1], counts(self.runs['before_bed'])[1] / 2, 'the profile: fewer loops than the category can hold')
+        for name, run in self.runs.items():
+            self.assertEqual(0, run['samples_at_full_scale'], name)
+            self.assertEqual(0, run['script_errors'], name)
+        for name in ('before_field', 'after_field'):
+            self.assertEqual(0, self.runs[name]['field']['impossible'], name)
 
 
 PYRO_FIXTURE = ROOT / 'tests/fixtures/pyro_strike_dry_run_engine_1_14_1.json'

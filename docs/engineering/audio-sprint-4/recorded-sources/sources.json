@@ -1,6 +1,6 @@
 {
  "policy": "CC0 only (project precedent L31-L33 in 14-licenses.md); CC-BY would need credits, CC-BY-NC is not allowed in a commercial game",
- "provenance_checked": "2026-11-23: the description of every Freesound source page was read; 2026-11-25: the description of 369797 and 651534 was read (A-19); 2026-11-25: the description of 637533, 459884 and 412558 was read (pyro strike); 831929 (1bob) is \"processed audio of blowing onto the mic\" and 525273 is a kitchen stove: looked at and NOT used",
+ "provenance_checked": "2026-11-23: the description of every Freesound source page was read; 2026-11-25: the description of 369797 and 651534 was read (A-19); 2026-11-25: the description of 637533, 459884 and 412558 was read (pyro strike); 831929 (1bob) is \"processed audio of blowing onto the mic\" and 525273 is a kitchen stove: looked at and NOT used; 2026-11-25 (S4-24): 528525 read; looked at and NOT used: 507934 (a hand clap), 264058 and 392233 (church doors), 166326 (a drip every half second, a bed rather than an accent; its uploader account is deleted), 703248 (recorded outdoors)",
  "schema": "rr-recorded-sources/1",
  "sources": {
   "369797": {
@@ -72,6 +72,20 @@
    "retrieved": "2026-11-25",
    "title": "Flamethrower",
    "url": "https://freesound.org/people/LilMati/sounds/459884/"
+  },
+  "528525": {
+   "author": "SinewaveLab",
+   "file": "candidates/crowd-recorded/freesound-528525/freesound-528525-hq.mp3",
+   "file_sha256": "a53e654fbb38ef24af4e7b8a03c3060d93be9bba785e33c6fbfb10824d712fe8",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-25",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author (S4-24: a candidate for a cathedral accent, nothing is wired).",
+   "preview_url": "https://cdn.freesound.org/previews/528/528525_7552915-hq.mp3",
+   "provenance_note": "Page text: no description; tags drop, hit, impact, reverb, rock, stone, well (uploaded 2020-07-20, 3.4 s, mono 48 kHz 24 bit, 243 downloads). The page does not say who recorded it or how.",
+   "provenance_risk": "low-medium",
+   "retrieved": "2026-11-25",
+   "title": "Stone on Dry Well",
+   "url": "https://freesound.org/people/SinewaveLab/sounds/528525/"
   },
   "637533": {
    "author": "kyles",

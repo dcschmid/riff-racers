@@ -52,8 +52,10 @@ local function hazard_cues(state,session)
         local gain,pan=M.spatial(p,node,HAZARD_RANGE)
         if h.kind=="swing" then
             local angle=gimmicks.swing_angle(h,t)
-            local bell=M.cue_sound(state.bank,"bell_toll")
-            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world(bell,{gain=gain,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain) end end
+            local over=overrides and overrides.swing and overrides.swing.swing          -- the profile's own sound and level for the toll (S4-24: the Cathedral's bell rings 4.6 s on a period of 3.2 s and rose the engine's bands by 3.6 dB)
+            local bell=M.cue_sound(state.bank,over and over[1] or "bell_toll") or M.cue_sound(state.bank,"bell_toll")
+            local level=over and over[2] or 1
+            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world(bell,{gain=gain*level,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain*level) end end
             memory.angle=angle
         else
             local stage=gimmicks.stage(h,t)
@@ -143,7 +145,9 @@ function M.step(state,session,dt)
         local sound=e.rule.sound
         local def=registry[sound]
         local layer=state.layers[sound]
-        local room=(def and def.max_voices or 1)-((layer and layer.handle) and 1 or 0)
+        -- a layer that is running OR that the zone asks for now holds a voice of its sound: an emitter that took the voice first would keep a layer waiting for it (S4-24: the crowd of the Cathedral's nave,
+        -- 54 refused starts in a lap)
+        local room=(def and def.max_voices or 1)-(((layer and layer.handle) or (state.target[sound] or 0)>.008) and 1 or 0)
         if free>0 and e.target>.01 and (used[sound] or 0)<room then
             free=free-1;used[sound]=(used[sound] or 0)+1
             local list=slots[sound] or {};slots[sound]=list
@@ -165,7 +169,13 @@ function M.step(state,session,dt)
     if state.time>=state.next_accent then
         state.seed=(state.seed*48271)%2147483647
         local cues=(config.accents or {})[state.zone]
-        if cues then audio.play_world(cues[state.seed%#cues+1],{gain=.65,pan=(state.seed%100/100-.5)*.8}) end
+        if cues then
+            local id,pan=cues[state.seed%#cues+1],(state.seed%100/100-.5)*.8
+            -- the level of an accent is .65 unless the profile names its own for the sound (`accent_levels`, S4-24: a random bell toll in the Cathedral rose the engine's bands by 2.6 to 4.6 dB)
+            local level=config.accent_levels and config.accent_levels[id] or .65
+            audio.play_world(id,{gain=level,pan=pan})
+            if state.on_accent then state.on_accent(state.zone,id,level,pan) end          -- dev recorder (racing.audio_state=1): one AUDIO_ACCENT line per accent
+        end
         state.next_accent=state.time+6+state.seed%600/100
     end
 end

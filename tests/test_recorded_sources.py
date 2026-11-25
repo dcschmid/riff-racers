@@ -79,6 +79,24 @@ class Register(unittest.TestCase):
         self.assertNotIn('831929', doc['sources'], 'the flamethrower of 1bob is blown onto a microphone, the page says so: not used')
         self.assertEqual('low-medium', self.sources['459884']['provenance_risk'])
 
+    def test_the_cathedral_accent_candidate_is_unheard_and_cannot_reach_the_game(self):
+        cut = [e for e in self.entries if e['piece'] == 'cathedral-accent']
+        self.assertEqual(['cathedral-accent-r1'], [e['id'] for e in cut])
+        e = cut[0]
+        self.assertIsNone(e['owner_heard'])
+        self.assertEqual('pending', e['listening'])
+        self.assertFalse(e['approved'])
+        self.assertEqual('528525', e['source'])
+        self.assertLessEqual(e['duration_s'], rs.PIECES['cathedral-accent']['max_length_s'])
+        self.assertEqual('low-medium', self.sources['528525']['provenance_risk'])
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from audio_pipeline import asset_gate
+        self.assertFalse([c['id'] for c in asset_gate.approved_cuts() if c['piece'] == 'cathedral-accent'])
+        self.assertNotIn('hall_stone', (ROOT / 'game/content/audio/sounds.json').read_text(encoding='utf-8'))
+        doc = json.loads(rs.SOURCES.read_text(encoding='utf-8'))
+        for sid in ('507934', '264058', '392233', '166326', '703248'):
+            self.assertNotIn(sid, doc['sources'], 'looked at and not used (08-metal-world-soundscapes.md section 13)')
+
     def test_withdrawn_sources_are_documented_and_never_used(self):
         doc = json.loads(rs.SOURCES.read_text(encoding='utf-8'))
         self.assertIn('480772', doc['withdrawn'])                                                 # digitised Hollywood archive material, not the uploader's own recording

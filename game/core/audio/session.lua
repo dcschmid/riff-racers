@@ -31,6 +31,11 @@ function M.new(session)
     result.drive={[1]=drive_state.new()};result.drive_ctx={}
     if session.mode=="coop" then result.drive[2]=drive_state.new() end
     result.record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1";result.record_clock=0;result.record_time=0
+    -- dev (S4-24, only with the recorder switch): what the engine's `sound` module offers at all (a reverb, a filter or an effect would be a function here): one line per race start
+    if result.record then
+        local names={};for key,value in pairs(sound) do names[#names+1]=key..(type(value)=="function" and "" or ":"..type(value)) end
+        table.sort(names);print("AUDIO_API sound="..table.concat(names,","))
+    end
     -- dev (S4-23, only with the recorder switch): racing.audio_bed_only=1 silences everything but the world's ambience, so the bed of a zone can be measured in the recorded mix (tools/audio_pipeline/world_mix.py)
     if result.record and require("game.core.build_info").dev_config("racing.audio_bed_only","0")=="1" then for _,category in ipairs({"sfx","ui","music"}) do audio.set_category_volume(category,0) end end
     -- S4-19, the same dev switch: every contact of every kart as the bus carries it, one AUDIO_CONTACT line each (never in a release): time (race clock), event, driver, kind, contact id, impact speed,
@@ -57,6 +62,8 @@ function M.new(session)
         result.on_pit_limiter=function(kart,event,sound_id,pit_state,registered,granted)
             print(string.format("AUDIO_LIMITER %.3f,%d,%s,%s,%s,%s,%s",session.race.elapsed or 0,kart,event,sound_id,pit_state,tostring(registered),tostring(granted)))
         end
+        -- S4-24: every random accent of the world profile (zone, sound, level, pan), to be set against the engine in the recorded mix
+        result.ambience.on_accent=function(zone,sound_id,gain,pan) print(string.format("AUDIO_ACCENT %.3f,%.3f,%s,%s,%.3f,%.3f",socket.gettime(),session.race.elapsed or 0,tostring(zone),tostring(sound_id),gain,pan)) end
         result.ambience.on_cue=function(hazard,stage,sound_id,gain) print(string.format("AUDIO_CUE %.3f,%s,%s,%s,%.3f",session.race.elapsed or 0,tostring(hazard),tostring(stage),tostring(sound_id),gain or 0)) end
     end
     result.debug={};return result

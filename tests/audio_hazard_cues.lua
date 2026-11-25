@@ -121,4 +121,49 @@ do
     registry.mw_flame_burst=nil
 end
 
+-- 4. the level of the pendulum bell and of the random accents is the profile's (S4-24) ---------------------------------------------------------------------------------------------------------------------
+-- `cue_overrides.swing.swing = {name, level}` scales the toll of a swinging hazard; `accent_levels` scales a random accent of a sound (the default is .65). The Cathedral's bell was 5.5 dB over the engine
+-- loop at the pendulum and its random toll rose the engine's bands by 2.6 to 4.6 dB in the recorded mix.
+do
+    local cathedral=require "game.content.audio.worlds.cathedral_of_ash"
+    check(cathedral.cue_overrides and cathedral.cue_overrides.swing.swing[1]=="bell_toll" and cathedral.cue_overrides.swing.swing[2]<1,"the Cathedral profile names a level for the toll of its pendulum")
+    check(cathedral.accent_levels and cathedral.accent_levels.mw_bell_toll and cathedral.accent_levels.mw_bell_toll<.65,"and a level for the bell as a random accent")
+    local function world(config)
+        return {mode="solo",clock={time=0},zone={1},karts={{x=0,y=.28,z=0,yaw=0,vx=0,vz=0}},world={audio=config},
+            track={art_zones={{id="bell_tower"}},points={{x=0,z=0}},timed_hazards={{id="bell",kind="swing",node=1,offset=0,period=3.243,amplitude=.96}}}}
+    end
+    local function played(config,seconds)
+        local session=world(config)
+        local state=ambience.new(session);state.bank=config.bank
+        local list={}
+        local real=audio.play_world
+        audio.play_world=function(id,options) list[#list+1]={id=id,gain=options.gain};return {} end
+        for _=1,math.floor(seconds*60) do session.clock.time=session.clock.time+DT;ambience.step(state,session,DT) end
+        audio.play_world=real
+        return list
+    end
+    local plain={bank="metal_world_1",fade_seconds=.5,global_layers={},zones={},emitters={},accents={}}
+    local default=played(plain,8)
+    local tolls=0;for _,c in ipairs(default) do if c.id=="mw_bell_toll" then tolls=tolls+1;check(math.abs(c.gain-1)<1e-6,"without an override the toll is at the spatial gain (1 at the pendulum): "..c.gain) end end
+    check(tolls>=2,"the pendulum tolls at least twice in 8 s ("..tolls..")")
+    local scaled=played({bank="metal_world_1",fade_seconds=.5,global_layers={},zones={},emitters={},accents={},cue_overrides={swing={swing={"bell_toll",.35}}}},8)
+    local n=0;for _,c in ipairs(scaled) do if c.id=="mw_bell_toll" then n=n+1;check(math.abs(c.gain-.35)<1e-6,"with the override the toll is at the profile's level: "..c.gain) end end
+    check(n==tolls,"the same number of tolls ("..n..")")
+    -- the accents: a zone that has two sounds, one with its own level
+    local accents={bank="metal_world_1",fade_seconds=.5,global_layers={},zones={},emitters={},accents={bell_tower={"mw_bell_toll","mw_structure_creak"}},accent_levels={mw_bell_toll=.3}}
+    local session=world(accents);session.track.timed_hazards={}
+    local state=ambience.new(session);state.bank="metal_world_1"
+    local heard={}
+    local real=audio.play_world
+    audio.play_world=function(id,options) heard[#heard+1]={id=id,gain=options.gain};return {} end
+    for _=1,60*90 do session.clock.time=session.clock.time+DT;ambience.step(state,session,DT) end
+    audio.play_world=real
+    local bell,creak=0,0
+    for _,c in ipairs(heard) do
+        if c.id=="mw_bell_toll" then bell=bell+1;check(math.abs(c.gain-.3)<1e-6,"the bell accent is at its own level "..c.gain) end
+        if c.id=="mw_structure_creak" then creak=creak+1;check(math.abs(c.gain-.65)<1e-6,"the creak accent at the default .65 "..c.gain) end
+    end
+    check(bell>=1 and creak>=1,"both accents came in 90 s ("..bell.." bells, "..creak.." creaks)")
+end
+
 print("AUDIO HAZARD CUES PASS: "..checks.." checks"..(SKIP_REAL_LAP and " (no real lap)" or " incl. a real lap on Iron Chorus"))

@@ -22,6 +22,8 @@ The rules of `check` (all numbers are mine, the first is the project's own refer
   R3  no accent of a zone is a sound that a hazard cue of the same zone uses (an accent that sounds like the telegraph of a hazard is a false warning) and none is a contact sound
   R4  the loops that can sound at the same time (two neighbouring zones while the fade overlaps, plus the two emitter voices) leave room for one one-shot in the category's 8 voices
   R5  every zone has a layer, or an emitter standing in it, whose file Iron Chorus does not use, within 12 dB of the zone's loudest layer (otherwise its colour is not there to be heard)
+  R6  an accent (file loudness + the sound's gain x the accent's level) stays at least 4.5 dB under the engine loop at full gain (the number is mine, taken from the recorded mix of the Cathedral, see the document)
+  R7  a hazard cue at the hazard (spatial gain 1, the profile's cue level) stays at least 3 dB under the engine loop at full gain
   (The player's engine is the same asset in every world, so R1 also keeps the bed-to-engine distance of Iron Chorus: the table prints it.)
 """
 import argparse
@@ -44,6 +46,9 @@ EMITTER_VOICES = 2                     # ambience.lua: `n<=2`
 CAP_WORLD = 'iron_chorus'
 MODEL_MARGIN_DB = 1.0                  # the model reads the engine to within 1.0 dB on the high side (S4-23: -1.8 to +1.0 dB in the zones a lap stays in for more than three seconds); a world that is not the reference keeps this distance from the cap
 OWN_WITHIN_DB = 12.0
+ACCENT_LEVEL = 0.65                    # ambience.lua: the level of a random accent unless the profile names one (`accent_levels`)
+CUE_UNDER_ENGINE_DB = 3.0              # S4-24: the Cathedral's pendulum bell was 5.5 dB OVER the engine loop at the pendulum (the loudest cue of the game by 20 dB) and sat 3.6 dB under the whole mix in the engine's bands
+ACCENT_UNDER_ENGINE_DB = 4.5           # S4-24, measured in the recorded mix: the Cathedral's bell accent at -27.4 LUFS (1.7 dB OVER the engine loop) rose the engine's bands by 4.6 dB, at -34.1 by 1.5 dB, the creak at -49.7 by 0.1 dB; my limit sits between the first two (a median rise of 3 dB)
 SETTLE_S = 2.5                        # seconds after a zone change before a window is measured: a layer has covered 98 % of its way at a fade of 0.6 s
 FADE_OVERLAP_S = 3.0                   # a layer that fades out stays above the 0.008 stop level for tau x ln(g/0.008) seconds: about 3 s from gain 1 at the tau of 0.6 s
 CONTACT_SOUNDS = ('collision_', 'wall_')
@@ -179,6 +184,30 @@ def hazard_cues(track, world=None):
     return out
 
 
+HAZARD_CUE_LEVELS = {'press': {'telegraph': ('structure_creak', .9), 'extended': ('press_thud', 1.2)}, 'piston': {'strike': ('steam_vent', 1.1)}, 'steam': {'telegraph': ('steam_vent', .45), 'strike': ('steam_vent', 1.2)},
+                     'flame': {'telegraph': ('spark_zap', .4), 'strike': ('steam_vent', 1.05)}, 'arc': {'telegraph': ('spark_zap', .5), 'strike': ('spark_zap', 1.3)}}    # ambience.lua CUES
+
+
+def cue_levels(world, track):
+    """zone -> [(registered sound id, stage, level)] of every cue a hazard of the zone can play, with the profile's own sound and level where it names one (`cue_overrides`)."""
+    out = {}
+    bank_prefix = 'mw_' if world.get('bank') == 'metal_world_1' else ''
+    for h in track.get('timed_hazards', []):
+        zone = zone_of_node(track, h['node'])
+        if h['kind'] == 'swing':
+            stages = {'swing': ('bell_toll', 1.0)}
+            kind = 'swing'
+        else:
+            kind = 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if h['kind'] == 'press' else 'piston'
+            stages = HAZARD_CUE_LEVELS[kind]
+        for stage, (name, level) in stages.items():
+            over = ((world.get('cue_overrides') or {}).get(kind) or {}).get(stage)
+            if over:
+                name, level = over[0], over[1]
+            out.setdefault(zone, []).append((bank_prefix + name, stage, level))
+    return out
+
+
 def emitter_zones(world, track):
     """zone -> [(sound, gain)] of the emitters whose landmarks stand in the zone (a landmark belongs to the zone of the nearest road node)."""
     pts = track['points']
@@ -299,6 +328,24 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
                 own.append(effective_db(sid, gain, sounds, assets))
         if not own or top - max(own) > OWN_WITHIN_DB:
             problems.append('R5 zone %s: no layer of its own within %.0f dB of the loudest (%.1f vs %s)' % (z, OWN_WITHIN_DB, top, '%.1f' % max(own) if own else 'none'))
+    # R6
+    engine = assets['engine_low']['lufs'] + 20 * math.log10(sounds['engine_low']['gain'])
+    for z, ids in world.get('accents', {}).items():
+        for sid in ids:
+            if sid not in assets or sid not in sounds:
+                continue
+            level = (world.get('accent_levels') or {}).get(sid, ACCENT_LEVEL)
+            eff = assets[sid]['lufs'] + 20 * math.log10(sounds[sid]['gain'] * level)
+            if eff > engine - ACCENT_UNDER_ENGINE_DB:
+                problems.append('R6 accent %s in zone %s is %.1f LUFS: less than %.0f dB under the engine loop (%.1f)' % (sid, z, eff, ACCENT_UNDER_ENGINE_DB, engine))
+    # R7: the loudest a hazard cue gets (at the hazard: the spatial gain is 1) against the engine loop
+    for z, rows in cue_levels(world, track).items():
+        for sid, stage, level in rows:
+            if sid not in assets or sid not in sounds:
+                continue
+            eff = assets[sid]['lufs'] + 20 * math.log10(sounds[sid]['gain'] * level)
+            if eff > engine - CUE_UNDER_ENGINE_DB:
+                problems.append('R7 the %s cue %s in zone %s is %.1f LUFS at the hazard: less than %.0f dB under the engine loop (%.1f)' % (stage, sid, z, eff, CUE_UNDER_ENGINE_DB, engine))
     return problems
 
 
@@ -422,6 +469,34 @@ def parse_beds(log):
     return rows
 
 
+BANDS_HZ = (31.5, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000)       # octave band centres
+
+
+def window_stats(x, rate, start, length):
+    """Octave-band levels (dBFS of the band RMS), the mono fold-down and the channel correlation of one window of a recording (a numpy array, frames x channels)."""
+    import numpy as np
+    a, b = int(max(0, start) * rate), int((start + length) * rate)
+    seg = x[a:b]
+    if seg.ndim == 1:
+        seg = np.stack([seg, seg], axis=1)
+    if len(seg) < rate // 2:
+        return None
+    mid = seg.mean(axis=1)
+    freq = np.fft.rfftfreq(len(mid), 1 / rate)
+    window = np.hanning(len(mid))
+    power = 2 * np.abs(np.fft.rfft(mid * window)) ** 2 / (len(mid) * np.sum(window ** 2))        # mean square per bin (one-sided): the sum over the bins of a band is its mean square
+    bands = []
+    for c in BANDS_HZ:
+        lo, hi = c / math.sqrt(2), c * math.sqrt(2)
+        e = float(power[(freq >= lo) & (freq < hi)].sum())
+        bands.append(round(10 * math.log10(e + 1e-20), 1))
+    left, right = seg[:, 0], seg[:, 1]
+    pl, pr = float(np.mean(left ** 2)) + 1e-20, float(np.mean(right ** 2)) + 1e-20
+    pm = float(np.mean(((left + right) / 2) ** 2)) + 1e-20
+    corr = float(np.mean(left * right) / math.sqrt(pl * pr))
+    return {'bands_db': bands, 'mono_fold_db': round(10 * math.log10(pm / ((pl + pr) / 2)), 2), 'correlation': round(corr, 3), 'balance_db': round(10 * math.log10(pl / pr), 2)}
+
+
 def window_loudness(path, start, length):
     err = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-nostats', '-ss', '%.3f' % max(0, start), '-t', '%.3f' % length, '-i', str(path), '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
@@ -474,6 +549,34 @@ def field_report(log, track):
             'last_event_t': round(seconds, 1), 'recorder_last': last, 'race_seconds_hint': race[0]}
 
 
+ACCENT_LENGTH_S = {'mw_bell_toll': 4.6, 'mw_structure_creak': 1.6, 'mw_metal_clank': 0.5, 'mw_spark_zap': 0.4, 'mw_steam_vent': 0.8, 'mw_press_thud': 0.7}
+
+
+def accent_effects(log, x, rate, t_rec0, sounds):
+    """What every random accent does to the recorded mix: the octave bands of the accent's own stretch against the stretch just before it (a positive number is the accent standing above what was there:
+    the engine, the drift and the effects of the mix, or, in a bed-only recording, the bed). One row per sound: how often it came, the median and the largest rise per band."""
+    import numpy as np
+    events = []
+    for line in log.splitlines():
+        m = re.search(r'AUDIO_ACCENT (\d+\.\d+),(\d+\.\d+),(\S+),(\S+),(\S+),(\S+)$', line)
+        if m:
+            events.append({'epoch': float(m[1]), 'zone': m[3], 'sound': m[4], 'gain': float(m[5]), 'pan': float(m[6])})
+    by = {}
+    for e in events:
+        length = ACCENT_LENGTH_S.get(e['sound']) or (sounds.get(e['sound']) or {}).get('duration') or 1.5
+        start = e['epoch'] - t_rec0
+        after = window_stats(x, rate, start, min(length, 3.0))
+        before = window_stats(x, rate, start - 2.0, 1.8)
+        if not after or not before:
+            continue
+        by.setdefault(e['sound'], []).append({'zone': e['zone'], 'delta': [round(a - b, 1) for a, b in zip(after['bands_db'], before['bands_db'])]})
+    out = {}
+    for sound, rows in by.items():
+        d = np.array([r['delta'] for r in rows])
+        out[sound] = {'events': len(rows), 'zones': sorted({r['zone'] for r in rows}), 'median_rise_db': [round(float(v), 1) for v in np.median(d, axis=0)], 'max_rise_db': [round(float(v), 1) for v in d.max(axis=0)]}
+    return {'bands_hz': list(BANDS_HZ), 'sounds': out, 'events_total': len(events)}
+
+
 def analyze(folder, world_name=None):
     import numpy as np
     import soundfile as sf
@@ -517,7 +620,10 @@ def analyze(folder, world_name=None):
                 missing.append(sid)
         start, length = rows[0]['epoch'] + SETTLE_S - t_rec0, max(1.0, rows[-1]['epoch'] - rows[0]['epoch'] - SETTLE_S)
         lufs, tp = window_loudness(wav, start, length) if length >= 1 else (None, None)
-        entry = report['zones'].setdefault(z, {'visits': 0, 'seconds': 0.0, 'lufs': [], 'true_peak': [], 'gain_error': 0.0, 'layers_not_running': set(), 'emitters': set()})
+        entry = report['zones'].setdefault(z, {'visits': 0, 'seconds': 0.0, 'lufs': [], 'true_peak': [], 'gain_error': 0.0, 'layers_not_running': set(), 'emitters': set(), 'stats': []})
+        stats = window_stats(x, rate, start, length) if length >= 1 else None
+        if stats:
+            entry['stats'].append(stats)
         entry['visits'] += 1
         entry['seconds'] += length
         if lufs is not None:
@@ -531,11 +637,19 @@ def analyze(folder, world_name=None):
                     entry['emitters'].add(sid)
     for z, e in report['zones'].items():
         e['seconds'] = round(e['seconds'], 1)
+        if e['stats']:
+            e['bands_db'] = [round(float(np.median([s['bands_db'][i] for s in e['stats']])), 1) for i in range(len(BANDS_HZ))]
+            for key in ('mono_fold_db', 'correlation', 'balance_db'):
+                e[key] = round(float(np.median([s[key] for s in e['stats']])), 3)
+        del e['stats']
         e['lufs_median'] = round(float(np.median(e['lufs'])), 1) if e['lufs'] else None
         e['true_peak_max'] = max(e['true_peak']) if e['true_peak'] else None
         e['layers_not_running'] = sorted(e['layers_not_running'])
         e['emitters'] = sorted(e['emitters'])
         del e['lufs'], e['true_peak']
+    api = [l.split('AUDIO_API sound=', 1)[1].strip() for l in log.splitlines() if 'AUDIO_API sound=' in l]
+    if api:
+        report['sound_api'] = api[0].split(',')
     debug = [l for l in log.splitlines() if 'AUDIO_FIELD' in l]
     peaks = [int(re.search(r'peak_ambience=(\d+)', l)[1]) for l in debug if re.search(r'peak_ambience=(\d+)', l)]
     report['ambience_voices_peak'] = max(peaks) if peaks else None
@@ -545,6 +659,8 @@ def analyze(folder, world_name=None):
     m = re.search(r'denied=(\S+) denied_top=(.*)$', last_debug[-1]) if last_debug else None
     report['denied'] = {'by_reason': m[1] if m else None, 'top': m[2] if m else None}        # no_bank/paused/same_sound/category_full/no_component, and the three most refused sounds
     report['script_errors'] = sum(1 for l in log.splitlines() if 'ERROR:SCRIPT' in l)
+    if 'AUDIO_ACCENT' in log:
+        report['accents'] = accent_effects(log, x, rate, t_rec0, sounds)
     if meta['mode'] == 'field':
         report['field'] = field_report(log, track)
     (folder / 'analysis.json').write_text(json.dumps(report, indent=1, sort_keys=True))

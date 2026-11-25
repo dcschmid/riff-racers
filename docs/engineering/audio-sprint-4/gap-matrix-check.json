@@ -310,7 +310,7 @@
  ],
  "per_track": {
   "cathedral_of_ash": {
-   "accents": 10,
+   "accents": 8,
    "bank": "metal_world_1",
    "barrier_styles": [
     "heavy",
@@ -322,8 +322,7 @@
    "emitters": 10,
    "final_lap_music": "cathedral_of_ash_final_lap",
    "global_layers": [
-    "ambient_cathedral",
-    "mw_machinery"
+    "ambient_cathedral"
    ],
    "grip_zones": [],
    "landing_zones": 4,

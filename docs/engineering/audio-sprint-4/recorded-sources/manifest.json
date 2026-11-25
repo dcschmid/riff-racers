@@ -1237,6 +1237,48 @@
    "source_url": "https://freesound.org/people/GrimGrum/sounds/412558/",
    "start": 0.3,
    "true_peak_dbtp": -3.1
+  },
+  {
+   "approved": false,
+   "duration_s": 2.4,
+   "fade_in": 0.002,
+   "fade_out": 0.8,
+   "file": "candidates/crowd-recorded/cuts/cathedral-accent-r1.wav",
+   "format": "48000 Hz 1 ch PCM16",
+   "gain_db": -0.99,
+   "id": "cathedral-accent-r1",
+   "integrated_lufs": -27.0,
+   "kind": "natural attack",
+   "length": 2.4,
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "listening": "pending",
+   "note": "a stone hitting into a well: the hit is the loudest 50 ms, the echo falls 30 dB in 0.65 s and 60 dB in about 2.4 s (69 % of the energy under 250 Hz); the fade-out is mine",
+   "owner_heard": null,
+   "piece": "cathedral-accent",
+   "sample_peak_db": -2.0,
+   "screen": {
+    "active_s": 0.48,
+    "attack_ms": 0,
+    "clip_fraction": 0.0,
+    "dc_offset": 0.0,
+    "duration_s": 2.4,
+    "lead_silence_ms": 5,
+    "mono_fold_db": 0.0,
+    "onset_rise": 1.0,
+    "peak_s": 0.01,
+    "quiet_fraction": 0.7,
+    "spike_db": 14.3,
+    "tail_db": -81.8
+   },
+   "screen_flags": [
+    "mostly silence (70 % of the frames below -50 dBFS)"
+   ],
+   "sha256": "1a3beae8cfd54df7ea3ab1e94ed36ce133fe85b9e0030a21fdaabb3a163e9c76",
+   "source": "528525",
+   "source_author": "SinewaveLab",
+   "source_url": "https://freesound.org/people/SinewaveLab/sounds/528525/",
+   "start": 0.0,
+   "true_peak_dbtp": -0.6
   }
  ],
  "ffmpeg": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers",

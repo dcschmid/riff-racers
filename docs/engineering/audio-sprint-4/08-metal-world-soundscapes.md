@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — Metal World 1: Soundlandschaften (`08-metal-world-soundscapes.md`)
 
-Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot)**. **S4-22 (Iron Chorus: Arena und Konzertpublikum) ist nicht begonnen**;
+Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)** und **S4-24 (Into the Cathedral, §13)**. **S4-22 (Iron Chorus: Arena und Konzertpublikum) ist nicht begonnen**;
 sein Abschnitt kommt hierher, wenn du es freigibst. Berührt werden das Welt-Profil `game/content/audio/worlds/razorline_riot.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
 `game/core/audio/session.lua` (nur Entwicklerzeilen und ein Entwicklerschalter), ein neues Werkzeug, Tests und Doku. **Keine** Gameplay-Datei, **kein** `game.project`, keine Strecken-, Kollisions-, Drift- oder Pit-Logik, kein neues Asset.
 
@@ -259,3 +259,162 @@ Gefragt: **(1)** klingt Razorline im Bett jetzt anders als Iron Chorus, und zu �
 
 **12.8 Risiken.** Nicht gehört. Die Fenster sind aus Zahlen. Herkunft: eine Quelle mit `low-medium`, die Seite sagt nicht, wie sie entstand; keine Urheberkette geprüft (wie L36). Das tiefe Wummern (r1, r3: 57 bis 90 % unter 250 Hz) wird von kleinen Lautsprechern kaum wiedergegeben; r2 trägt auch dort. Die Strike-Stufe spielt einen Schlag je Strike (0,25 s), die Säule steht danach noch 0,85 s ohne Klang (Stufe `extended` hat im Satz keinen Cue): ein längerer Klang als etwa 1,2 s würde sie decken, ein Rauschen darüber hinaus wäre eine Schleife und eine neue Änderung am Cue-System. Iron Chorus und Frostfire: unverändert.
 **Kapazität:** jede registrierte Variante kostet eine der 192 Sound-Komponenten (jetzt 153, mit drei Varianten 156 = 81 %: die Warnung des Kapazitätsprüfers erscheint ab 80 %, schon eine einzige Variante bringt sie auf 154 = 80,2 %). Das ist ein Hinweis, kein Fehler; ein Anheben von `sound.max_component_count` (Vorschlag des Prüfers 208) ist eine Änderung an `game.project` und bräuchte deine ausdrückliche Freigabe, die ich nicht verlange: 156 von 192 reichen.
+
+
+## 13. S4-24 — Into the Cathedral (Cathedral Circuit, `cathedral_of_ash`): gotische Räumlichkeit
+
+Berührt werden das Profil `game/content/audio/worlds/cathedral_of_ash.{json,lua}`, `game/core/audio/ambience.lua` (gemeinsames Modul: drei kleine Profilschlüssel und die Stimmenzuteilung der Emitter), `session.lua` (nur Entwicklerzeilen), neue Werkzeuge (`hall_render.py`), Tests und Doku. **Keine** Gameplay-Datei, **kein** `game.project`, **kein** neues Asset im Spiel, **keine** Sprach- oder Fahrermimik.
+
+### 13.1 Kurzfassung
+
+1. **Es gibt keinen Laufzeit-Hall, und die Engine zeigt es selbst:** die Zeile `AUDIO_API` (echte Engine 1.14.1, beim Rennstart) listet die Funktionen des `sound`-Moduls: `get_group_gain`, `get_group_name`, `get_groups`, `get_peak`, `get_rms`, `is_music_playing`, `is_phone_call_active`, `pause`, `play`, `set_gain`, `set_group_gain`, `set_pan`, `stop`. Keine für Hall, Filter oder Effekt; die Komponente `.sound` kennt Pegel, Pan und Tempo (was `service.lua` benutzt); im Engine-Binär stehen die Wörter reverb, lowpass, biquad, convolution nicht. **Das Paket benutzt keine solche API.** Räumlichkeit kann nur in Dateien (vorgerendert) und in Pegeln liegen.
+2. **Befund:** die Kathedrale hatte **Hall, wo er den Motor verschleierte, und kaum Raum, wo er hätte sein sollen.** Die Betten sind die leisesten der fünf Strecken (−43 bis −46 LUFS gegen −35,5 bei Iron Chorus), aber **im Glockenturm, in der Ruine und in der Apsis ist das Bett in der echten Engine 8 bis 16 dB lauter als das Modell** (Glockenturm −27,3 gegen −43,1 LUFS): die **Glocke** (Pendel-Cue und Zufallsakzent, 4,6 s Nachklang) liegt dort nur 3,6 dB unter der ganzen Mischung in den Bändern des Motors (125 bis 500 Hz). Dazu zwei falsche Warnungen (Akzent = Cue der Gefahr) und eine Kategorie `ambience`, die bei 8 von 8 Stimmen steht.
+3. **Änderung:** Glocke leiser (Akzent 0,65 → 0,3, Pendel-Cue 1 → 0,35), zwei Akzente weg, die Warnungen waren, drei Schichten weg, die nur Stimmen hielten, das eigene Bett `ambient_cathedral` um +3,5 dB; die Emitter weichen einer Schicht, die die Zone braucht. Das Bett der drei lauten Zonen sinkt in der Engine um **3,8 bis 8,9 dB**, **keine Zone liegt mehr über dem lautesten Bett von Iron Chorus**, und das Bett liegt in allen Zonen **mindestens 9 dB unter der Mischung** in den Motorbändern (Glockenturm vorher 3,6 dB).
+4. **Räumlichkeit:** drei vorgerenderte Hall-Akzente (der vorhandene Metall-Klonk mit einem Hall, den ich offline gerechnet habe) und eine echte Aufnahme (ein Stein in einem Brunnen) liegen als Kandidaten bereit; **nichts davon ist im Spiel**, weil es nicht gehört ist. Das Profil dafür steht geplant und gegen die Regeln geprüft.
+5. **Mono/Kopfhörer:** Mono-Abmischung der Runde verliert höchstens **0,42 dB**, Korrelation der Kanäle ≥ 0,83; das Bett allein ist zentriert (Korrelation ≥ 0,994, Verlust ≤ 0,04 dB). **Kopfhörer: `NOT TESTED`** (kein Gehör); der Ersatz sind diese Zahlen und die Pan-Tests von S4-13.
+6. **Nicht gehört; Status PARTIAL.**
+
+### 13.2 Ausgangslage: Zonen (VERIFIED)
+
+Quelle: `docs/worlds/cathedral-of-ash.md` (Doom Metal 74 BPM, 394 Knoten, 2521 m, drei Runden), `track.json`; Profil von `HEAD` `bb06551`.
+
+| Zone | Knoten | Raum der Designbibel | Gefahr mit Klang | Schichten vorher (Soll global + Zone) | Akzente vorher |
+|---|---|---|---|---|---|
+| `nave` | 1–23 | Schiff zwischen Arkaden, Rippenbögen, Rosenfenster | — | Dom, Höhle 0,4, ferne Menge 0,3 | Knarren |
+| `north_transept` | 24–63 | gebrochene Seitenhallen, **Steinwand** | **2 fallende Blöcke** (`ruin_fall`: Knarren, dann Schlag) | Dom, Höhle, Windböe | **Knarren** |
+| `grand_apse` | 64–97 | Halbkreis auf dem Viadukt, 15 Glasfenster | — | Dom, Böe, Höhle, Feuer, Wind hoch | Knarren, Glocke |
+| `south_transept` | 98–122 | Gegenkurven, Ruinenwände | **2 Wasserspeier** (Dampf) | Dom, Tunnel, Höhle | Knarren |
+| `cloister` | 123–147 | Kreuzgang, Brunnen | — | Dom, Böe, Feuer | — |
+| `ruined_gallery` | 148–285 | Galerie, Plateau 15 m | — | Dom, Böe 0,5, Höhle, Wind hoch | Knarren, Glocke |
+| `bell_tower` | 286–321 | Abstieg, Glockenturm | **das Glockenpendel** (Läuten im tiefsten Punkt) | Dom, Kette 0,6, Böe | **Knarren, Glocke**, Klonk |
+| `final_nave` | 322–388 | Lauf nach Westen, Schikane | — | Dom, ferne Menge, Höhle, Feuer | — |
+| `pit` | 389–394 | Boxengasse | — | Dom, ferne Menge, Feuer | — |
+
+Dazu 10 Emitter-Regeln (69 Fackeln, 6 Apsis-Becken, 2 Wasserspeier, Glockenturm und -portal, 2 Windtore, Tribünen, Balkone) und die Wandstile `stone`/`rail`/`heavy` (Aufprallklänge: S4-19). Das globale `mw_machinery` (0,15) lag bei −63,8 LUFS.
+
+### 13.3 Die Reverb-Frage (VERIFIED, echte Engine)
+
+| Beleg | Ergebnis |
+|---|---|
+| Entwicklerzeile `AUDIO_API sound=…` (`session.lua`, nur mit `racing.audio_state=1`), echte Engine 1.14.1, in jedem der Läufe | die 13 Funktionen oben, **gleich in allen Läufen** |
+| Zeichenketten des Debug-Engine-Binärs (`strings`): reverb, lowpass, low_pass, highpass, biquad, convolution, equalizer, DSPEffect | **kein Treffer** |
+| Komponente `.sound` (von `service.lua` benutzt) | Pegel (`gain`), Pan (`pan`), Tempo (`speed`) |
+| Test | `tests/test_world_mix.py::CathedralEngine::test_the_engine_has_no_reverb_or_filter_function` |
+
+Folge: **keine Hall-API**, keine Bank-Effekte, kein Tiefpass nach Entfernung. Was bleibt: der Pegel (je Zone), die Auswahl der Klänge, vorgerenderte Dateien, und der Abstand/Pan, den `listener.lua` schon rechnet (S4-13). Das ist die Lösung der Abnahme „keine erfundene Reverb-API-Abhängigkeit“.
+
+### 13.4 Befunde (VERIFIED, `world_mix.py`, Engine-Aufnahmen)
+
+| # | Befund | Beleg |
+|---|---|---|
+| C-1 | **Das Bett der Glocken-Zonen ist real viel lauter als das Profil:** Glockenturm −27,3, Ruine −31,9, Apsis −35,0 LUFS (Modell −43,1, −41,7, −42,3); die übrigen sechs Zonen stimmen auf ±0,7 dB. Die Differenz ist die Glocke. | Bett-Aufnahme `before_bed` |
+| C-2 | **Die Glocke verschleiert den Motor:** Bett gegen Mischung im Glockenturm −3,9 / −3,6 / −4,9 dB bei 125 / 250 / 500 Hz (andere Zonen −11 bis −20 dB); der **Zufallsakzent** hebt die Mischung in diesen Bändern im Median um **2,6 / 4,6 / 3,4 dB** (bis 5,5), der **Pendel-Cue** um 2,0 bis 2,4 dB. `mw_bell_toll` ist 4,6 s lang bei einer Pendelperiode von 3,24 s: in Reichweite läutet es fast ununterbrochen, **auch der Cue als Zeitsignal verschwimmt**. Der Cue ist mit −23,6 LUFS am Pendel **5,5 dB über der Motorschleife** und der lauteste Cue des Spiels um etwa 16 dB. | `AUDIO_ACCENT`, Oktavbänder |
+| C-3 | **Zwei Zufallsakzente sind die Warnung einer Gefahr in ihrer Zone:** Knarren in `north_transept` = Ankündigung der fallenden Blöcke; Glocke in `bell_tower` = der Cue des Pendels. Dasselbe Muster wie F-5 (Razorline). | R3 |
+| C-4 | **Die Kategorie `ambience` steht bei 8 von 8:** je Runde 79 abgewiesene Starts (35 Feuer, 31 Ketten); dazu 54 `same_sound`-Abweisungen für die ferne Menge der Nave, weil ein Emitter (`stand`, `balcony`) die eine Stimme hielt, die die Schicht der Zone brauchte. | `denied`-Zähler |
+| C-5 | **Schichten, die nur eine Stimme halten:** `mw_machinery` global bei −63,8 LUFS (17 dB unter der obersten Schicht der Zone, in jeder Zone), in der Apsis Feuer und Wind hoch (7,7 und 8,4 dB unter der obersten; die 69 Fackeln und 6 Becken sind Emitter). | Modell |
+| C-6 | **Die Betten der Kathedrale sind die leisesten der fünf Strecken** (−41,7 bis −45,8 LUFS, 12 bis 17 dB unter der Motorschleife): Platz, den Raumcharakter zu tragen, ohne den Motor zu berühren. | Modell |
+| C-7 | **Mono ist unkritisch:** Bett und Mischung falten ohne Verlust (§13.8). | Engine |
+| C-8 | **Nicht in diesem Paket, aber gefunden:** Machine Reign (`forge`: Dampf-Akzent = Kolben-Cue; bis 9 Stimmen) und Frostfire Run (`collapse`: dasselbe; bis 8 Stimmen) fallen durch R3/R4. Unangetastet (S4-25, S4-26). | `world_mix.py check` |
+
+### 13.5 Änderungen
+
+`cathedral_of_ash.json` (das `.lua` ist erzeugt):
+
+| Teil | Vorher | Nachher | Warum |
+|---|---|---|---|
+| globale Schichten | `mw_machinery` 0,15, `ambient_cathedral` 0,4 | **nur** `ambient_cathedral` **0,6** | C-5 (Stimme frei), C-6 (+3,5 dB für das eigene Bett: es ist 91 % unter 250 Hz, in den Motorbändern bleibt es ≥ 9 dB unter der Mischung) |
+| `grand_apse` | + Feuer 0,3, Wind hoch 0,2 | ohne beide | C-5 (die Becken sind Emitter) |
+| Akzente | `north_transept`: Knarren; `bell_tower`: Knarren, Glocke, Klonk | `north_transept`: **keiner**; `bell_tower`: Knarren, Klonk | C-3 |
+| `accent_levels` (neu) | (alle Akzente 0,65) | `mw_bell_toll`: **0,3** | C-2: −27,4 → −34,1 LUFS wirksam |
+| `cue_overrides.swing.swing` (neu) | (Cue 1,0) | `["bell_toll", 0.35]` | C-2: −23,6 → −32,7 LUFS am Pendel; das Läuten bleibt hörbar (≈ 10 dB über dem Bett) |
+
+`ambience.lua`: (a) `accent_levels` (Pegel eines Zufallsakzents je Klang, sonst 0,65); (b) `cue_overrides.swing.swing` (Pegel des Pendel-Läutens); (c) **Stimmenzuteilung:** ein Emitter weicht einer Schicht, die laufen **will** (vorher nur einer, die schon lief): die Menge der Nave wurde von einem Emitter verdrängt (54 Abweisungen); (d) Entwicklerzeile `AUDIO_ACCENT`. Test `tests/audio_hazard_cues.lua` Abschnitt 4 (19 Prüfungen, beide Spuren), **5 von 5** gezielten Fehlern erkannt (Akzentpegel ignoriert, Cue-Pegel ignoriert, Cue-Klang ignoriert, ein Pegel für alle Akzente, Cue-Pegel immer 1); `tests/audio_emitters.lua` bleibt 13/13.
+
+**Nicht geändert:** der Pendel-Cue selbst (er bleibt ein Gameplay-Signal, nur leiser), alle anderen Cues (Knarren, Schlag, Dampf: ≤ 0,5 dB Anhebung der Mischung gemessen), die Musik, die Aufprallklänge, die Emitter.
+
+### 13.6 Räumlichkeit: die Kandidaten (ungehört, nichts im Spiel)
+
+Freie Pakete zuerst (Freesound, CC0, elf Suchen, 144 Treffer: Kathedrale, Kirche, Echo, Stein, Halle, Tropfen, Orgel, Glocke). Gesichtet und gelesen:
+
+| Quelle | Beschreibung der Seite | Entscheidung |
+|---|---|---|
+| `528525` SinewaveLab „Stone on Dry Well“ (3,4 s) | keine Beschreibung; Tags impact, reverb, stone, well | **Kandidat** `cathedral-accent-r1` (Risiko low-medium): Einschlag mit sauberem Hall (−30 dB nach 0,65 s, −60 dB nach etwa 2,4 s) |
+| `507934` wlabarron „reverberating clap“ | „A single clap in a large hall … Recorded on iPhone X“ | nicht genommen: ein Händeklatschen (menschlich, erkennbar) |
+| `264058`, `392233` Kirchentüren | Türen in Kirchen | nicht genommen: aufprallähnlich (falsches Kollisionsereignis, wie bei S4-23) |
+| `166326` Tropfen mit Echo (37,9 s) | „A pipe dripping into a barrel with a lovely natural echo“, Konto gelöscht | nicht genommen: ein Tropfen alle halbe Sekunde (ein Bett, kein Akzent), keine Kathedrale |
+| `703248` Schutt | „Recorded outdoor“ | nicht genommen: draußen aufgenommen |
+| Orgel, Chor, Stimmen | — | **nicht gesucht und nicht genommen**: Orgel hat eine Tonhöhe gegen die Musik, Stimmen sind ausgeschlossen |
+
+**Vorgerenderter Hall** (`tools/audio_pipeline/hall_render.py`, Werkzeug und Test): der **vorhandene** Metall-Klonk (`mw_metal_clank`, 0,5 s, CC0) bekommt einen Hall aus einer **eigenen, synthetischen Impulsantwort** (Vorverzögerung 25 ms, acht frühe Reflexionen, ein später Schwanz aus festem Rauschen in vier Bändern mit eigener Nachhallzeit: tiefe Bänder 1,35fach, hohe 0,35fach; die hohen sterben zuerst, wie in einer Steinhalle). Der Originalklang bleibt voll erhalten; der Hall liegt darunter. Keine Aufnahme eines Raums, keine Faltung mit fremdem Material.
+
+| Datei | Nachhallzeit (500 Hz) | Hall unter dem Klonk | Länge | Schwanz bis −30 dB | LUFS | Spitze |
+|---|---|---|---|---|---|---|
+| `hall-clank-r1` | 1,6 s | −12 dB | 1,6 s | 0,60 s (der Klonk allein 0,22 s) | −28,6 | −12,0 dBFS |
+| `hall-clank-r2` | 3,0 s | −12 dB | 2,4 s | 0,96 s | −29,4 | −12,0 dBFS |
+| `hall-clank-r3` | 3,0 s | −18 dB | 2,4 s | 0,66 s | −28,9 | −12,0 dBFS |
+| `cathedral-accent-r1` (Brunnen) | (echt) | — | 2,4 s | 0,65 s | −27,0 | −0,6 dBTP |
+
+**Das geplante Profil** (`docs/engineering/audio-sprint-4/world-mix/cathedral_of_ash.planned.json`, **nicht** das des Spiels; unterscheidet sich vom Spiel **nur** in `accents`): `mw_hall_clank` in `nave`, `cloister`, `final_nave`, `ruined_gallery`, `bell_tower` (dort statt des trockenen Klonks), `mw_hall_stone` in `grand_apse` und `ruined_gallery`; **kein** Akzent in `north_transept`, **keine** Glocke in `bell_tower`. Der Test prüft es gegen R1–R7 mit den zwei Klängen angenommen: bestanden (die Akzente liegen bei etwa −45 LUFS wirksam, 16 dB unter der Motorschleife).
+
+**Was fehlt bis zum Spiel** (nach deinem Hörurteil): für den Stein ist der Weg bereit wie beim Pyro-Schlag (`asset_gate.py` `MOMENTS['cathedral-accent']`, Klang `mw_hall_stone`); für den gerenderten Klonk **nicht**: das Tor nimmt nur Ausschnitte aus Quellen. Der kleinste Weg wäre, die gerenderte Datei als Quelle **eigener Arbeit** in die Registry zu legen (Pack `audio-hall-clank`, Stufe wie L34/L35) und ein `approved`-Rezept daraus zu schneiden; das habe ich **nicht** gebaut, weil es die Auswahl voraussetzt. Dazu kommen die Schritte des Pyro-Nachtrags §12.6 (Credits, Matrix-ID, Zählungen, Lizenzzeile, Kapazität: **je Variante eine Sound-Komponente**, 153 von 192).
+
+### 13.7 Messungen (VERIFIED, echte Engine)
+
+Bedingungen wie §6 (Debug-Engine 1.14.1, Radeon 890M, Seed 731, Headliner, `racing.audio_state=1`, OpenAL Soft `wave`, Musik aus; Bett = `racing.audio_bed_only=1`, Runde = Lap-Fixture mit zwei Runden, Feld = zwölf KI-Karts 130 s). Das erste Lap-Lauf blieb beim Start der Sitzung stehen (600 s ohne Zeile, nicht audio-bedingt) und wurde einmal wiederholt.
+
+**Das Bett allein** (LUFS, Fenster ab 2,5 s nach dem Zonenwechsel):
+
+| Zone | Modell nachher | Engine vorher | **Engine nachher** | Bett gegen Mischung bei 125 / 250 / 500 / 1000 Hz nachher (vorher bei 125–500) |
+|---|---|---|---|---|
+| nave | −42,0 | −43,3 | **−41,8** | −14,2 / −14,8 / −13,8 / −12,1 (−16,9 / −15,9 / −14,5) |
+| north_transept | −41,9 | −42,9 | **−41,7** | −13,3 / −13,4 / −16,0 / −14,7 |
+| grand_apse | −41,6 | **−35,0** | **−38,8** | −12,9 / **−9,4** / −13,0 / −16,0 (−11,4 / −7,4 / −10,7) |
+| south_transept | −42,0 | −43,5 | **−42,2** | −14,3 / −14,8 / −13,8 / −15,0 |
+| cloister | −43,5 | −46,2 | **−44,0** | −17,3 / −17,1 / −19,7 / −22,1 |
+| ruined_gallery | −40,7 | **−31,9** | **−37,5** | −14,2 / −12,0 / −13,4 / −15,0 (−11,7 / −9,3 / −10,0) |
+| bell_tower | −41,7 | **−27,3** | **−36,2** | −10,0 / **−9,2** / −10,5 / −14,9 (**−3,9 / −3,6 / −4,9**) |
+| final_nave | −42,0 | −43,8 | **−42,2** | −17,1 / −14,0 / −15,1 / −12,2 |
+
+Iron Chorus (Engine): lautestes Bett −35,5. **Keine Zone der Kathedrale liegt jetzt darüber** (lautestes −36,2); das Bett liegt in jeder Zone (der Start `pit` dauert zwei Sekunden und wird nicht gemessen) **mindestens 9,2 dB unter der Mischung** in den Motorbändern, es fügt ihr höchstens 0,6 dB hinzu. Die Zonen ohne Glocke sind +1,2 bis +2,2 dB lauter (das +3,5 dB des Dom-Betts, gedämpft durch die zwei anderen Schichten).
+
+**Akzente gegen die Mischung** (Anhebung der Oktavbänder des eigenen Abschnitts gegen die 1,8 s davor, Median über die Ereignisse; Bänder 125 / 250 / 500 Hz):
+
+| Akzent | vorher | nachher |
+|---|---|---|
+| Glocke (5 Ereignisse) | +2,6 / **+4,6** / +3,4 (max +5,5) | +0,9 / +1,9 / +1,8 (max +2,8) |
+| Knarren (13 → 9) | +0,2 / +0,1 / +0,4 | −0,3 / −0,3 / +0,5 |
+| Klonk (2, nur nachher) | — | −0,9 / −0,1 / +0,8 |
+
+**Mono und Kanäle** (Runde = ganze Mischung, Bett allein): Verlust der Mono-Abmischung der Mischung −0,05 bis **−0,42 dB**, Korrelation 0,83 bis 0,98; Bett allein ≥ −0,04 dB und Korrelation ≥ 0,994, Links/Rechts-Unterschied ≤ 1,5 dB (der Glockenturm +1,5 dB: das Pendel steht seitlich). **Grenzen (meine):** Verlust ≤ 1 dB, Korrelation ≥ 0,5.
+
+**Stimmen und Abweisungen** (Bett-Lauf, `denied` = kein Bank/Pause/`same_sound`/`category_full`/keine Komponente): Basis vor dem Paket 0/0/**64**/**79**/0 (`same_sound:mw_crowd_distant` 54, `category_full` Feuer 35, Kette 31); mit der Zuteilungsänderung 12/78; **mit dem Profil 9/21** (`category_full` 13 Feuer, 3 Wind hoch). `ambience`-Stimmenspitze bleibt 8 von 8 (die Einzelklänge von Akzenten und Gefahren teilen sich die 8). Kein Übersteuern (0 Abtastwerte bei Vollaussteuerung) in allen acht Aufnahmen; Spitze der ganzen Mischung −6,0 dBFS (Runde), −8,0 (Feld).
+
+**Dichtes Feld** (Cathedral, 130 s): 72 Kontakt-Ereignisse (303 in einem anderen Lauf mit demselben Profil, 404 vorher: das KI-Feld ist nicht deterministisch), **0 unmögliche**. Der Spieler berührt nichts.
+
+### 13.8 Hören (nicht gehört, nicht freigegeben)
+
+`~/dev/github/game-audio-forge/output/riff-racers-s4/listening/cathedral-1/` (README dort): `accents/` die Kandidaten einzeln und die Akzente von heute; `as_played/` alle acht so, wie das Spiel sie als Akzent spielen würde (Lautheit des Klonks angeglichen, ein gemeinsamer Pegel; dort steht auch die Glocke mit dem alten und dem neuen Pegel); `bed-engine/` und `lap-engine/` die echte Engine vorher und nachher. Gefragt: **(1)** Klingt die Kathedrale jetzt nach Raum, ohne dass der Motor weg ist? **(2)** Ist die Glocke im Glockenturm noch ein Zeitsignal (0,35) oder zu leise? **(3)** Hall-Klonk: r1 (kleine Halle), r2 (Kathedrale) oder r3 (Hall leiser); oder der echte Stein; oder keiner? **(4)** Tönt das Bett in der Nave (jetzt +1,5 dB) besser, zu laut oder wie vorher?
+
+### 13.9 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Nicht gehört.** Räumlichkeit ist ein Klangeindruck; die Zahlen belegen nur, dass nichts den Motor verdeckt und nichts übersteuert.
+* **Kopfhörer: `NOT TESTED`.** Der Ersatz (Kanalkorrelation, Mono-Abmischung, Links/Rechts) zeigt keine Auslöschung, aber nichts über den Raumeindruck im Kopf.
+* **Die Hall-Impulsantwort ist meine Wahl** (Nachhallzeiten, Bänder, Wet-Pegel), nicht nach einem echten Raum; ein echtes Steinhallen-Material gab es unter den freien Aufnahmen nicht in brauchbarer Form.
+* **Die Glocke ist leiser:** das Pendel läutet am Pendel noch bei −32,7 LUFS wirksam (≈ 10 dB über dem Bett); ob das als Warnung genügt, ist ein Hörurteil. Der Zufallsakzent der Glocke (0,3) ist ein ferner Klang.
+* **Stimmenbudget:** weiter 8 von 8 bei Spitzen; 21 abgewiesene Starts je 208-s-Lauf (vorher 79), vor allem Feuer-Emitter bei vollen Kategorien.
+* **Der geänderte Emitter-Code gilt für alle Welten** (wie in §4.3). Iron Chorus und Razorline: neue Zuteilung nur dann anders, wenn eine Schicht des Klangs anliegt; ihre Läufe wurden in diesem Paket nicht wiederholt (`NOT MEASURED`).
+* **Machine Reign und Frostfire Run** fallen durch R3/R4 (C-8): für S4-25 und S4-26.
+* **Freigaben:** keine nötig (kein `game.project`, kein Freeze-Pfad). Offen aus früheren Paketen: A-10, A-12, A-14, A-15, A-16, A-19, und die Wahl des Pyro-Schlags.
+
+### 13.10 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py check cathedral_of_ash
+.cache/ui-qa/bin/python tools/audio_pipeline/hall_render.py build        # die drei Hall-Kandidaten (Kandidatenspeicher), manifest.json
+./tools/defold build
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track cathedral_of_ash --mode bed|lap|field --out build/s424/<mode>
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py analyze build/s424/<mode>
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_hazard_cues.lua
+```
+
+**Rollback:** den Commit zurücknehmen; das Profil allein (Daten) mit `git checkout <Basis> -- game/content/audio/worlds/cathedral_of_ash.json game/content/audio/worlds/cathedral_of_ash.lua`; die drei Profilschlüssel und die Zuteilung stehen in `ambience.lua`. Außerhalb des Repositorys: `listening/cathedral-1/` und `candidates/cathedral-hall/` im Kandidatenspeicher löschen; das Spiel ändert sich dadurch nicht.
