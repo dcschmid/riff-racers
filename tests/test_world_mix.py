@@ -297,5 +297,40 @@ class Engine(unittest.TestCase):
         self.assertLess(abs(self.runs['before_field']['field']['events'] - self.runs['after_field']['field']['events']), 50, 'the profile change does not touch the contacts')
 
 
+PYRO_FIXTURE = ROOT / 'tests/fixtures/pyro_strike_dry_run_engine_1_14_1.json'
+
+
+@unittest.skipUnless(PYRO_FIXTURE.exists(), 'recorded by the dry run of the pyro strike registration (08-metal-world-soundscapes.md section 12)')
+class PyroStrikeDryRun(unittest.TestCase):
+    """What the real engine did when the three pyro cuts were registered by hand (a dry run in the working tree, rolled back; the owner has not heard them): the strike of both riot pyros is the new sound,
+    the telegraph the old one, nothing refused, no script error, and the gate's technical QA passed. The game itself still has no such sound (tests/test_recorded_sources.py)."""
+
+    def setUp(self):
+        self.doc = json.loads(PYRO_FIXTURE.read_text())
+
+    def test_the_strike_is_the_flame_burst_and_the_telegraph_is_the_zap(self):
+        for name, run in self.doc['runs'].items():
+            strikes = [c for c in run['cues'] if c['stage'] == 'strike']
+            telegraphs = [c for c in run['cues'] if c['stage'] == 'telegraph']
+            self.assertEqual({'mw_flame_burst'}, {c['sound'] for c in strikes}, name)
+            self.assertEqual({'mw_spark_zap'}, {c['sound'] for c in telegraphs}, name)
+            self.assertEqual({'alley_jet_1', 'alley_jet_2'}, {c['hazard'] for c in strikes}, name)
+            self.assertEqual(9, len(strikes), 'two laps pass both jets, 9 strikes are in the 120 m the cue is heard from')
+            self.assertLessEqual(max(c['gain'] for c in strikes), 1.05, name)
+            self.assertEqual('0/0/0/0/0', run['denied']['by_reason'], name)
+            self.assertEqual(0, run['script_errors'], name)
+
+    def test_the_gate_checked_the_three_files(self):
+        self.assertEqual(['mw_flame_burst_r1', 'mw_flame_burst_r2', 'mw_flame_burst_r3'], [r['asset_id'] for r in self.doc['gate_qa']])
+        for row in self.doc['gate_qa']:
+            self.assertEqual('PASS', row['qa_result'], row)
+            self.assertLessEqual(float(row['qa_true_peak_dbtp']), -11.0, row)
+            self.assertLessEqual(float(row['duration_s']), 1.3)
+
+    def test_the_game_is_still_without_the_sound(self):
+        self.assertNotIn('mw_flame_burst', (ROOT / 'game/content/audio/sounds.json').read_text())
+        self.assertNotIn('mw_flame_burst', (ROOT / 'game/content/audio/banks.lua').read_text())
+
+
 if __name__ == '__main__':
     unittest.main()
