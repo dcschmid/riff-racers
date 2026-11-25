@@ -145,7 +145,7 @@
   "picks": 0
  },
  "ai_crew": {
-  "note": "S4-20: the crew of ANOTHER racer in the real engine (racing.qa_scenario=pit_queue: kart 3 is serviced in the last bay; the player is put 7 m beside the bay by game/main/contact_probe.lua mode crew): every sound of that service, heard from 7 m",
+  "note": "S4-20: the crew of ANOTHER racer in the real engine (racing.qa_scenario=pit_queue: kart 3 is serviced in the last bay; the player is put 7 m beside the bay by game/main/contact_probe.lua mode crew): every sound of that service, heard from 7 m; the level is the loudness these crews always had (linear to zero at 32 m, times 0.45), only the pan is new",
   "duration_s": 4.0,
   "distance_m": 7.0,
   "cues": [
@@ -154,7 +154,7 @@
     "kart": 3,
     "marker": "tool_on_1",
     "sound": "pit_wrench",
-    "gain": 0.366,
+    "gain": 0.352,
     "pan": 0.88,
     "service": 0.1417,
     "state": "PIT_SERVICING",
@@ -165,7 +165,7 @@
     "kart": 3,
     "marker": "wheels_off",
     "sound": "pit_wheel_off",
-    "gain": 0.366,
+    "gain": 0.352,
     "pan": 0.88,
     "service": 0.2833,
     "state": "PIT_SERVICING",
@@ -176,7 +176,7 @@
     "kart": 3,
     "marker": "old_down",
     "sound": "pit_wheel_laydown",
-    "gain": 0.366,
+    "gain": 0.352,
     "pan": 0.88,
     "service": 0.5,
     "state": "PIT_SERVICING",
@@ -187,7 +187,7 @@
     "kart": 3,
     "marker": "new_at_hub",
     "sound": "pit_wheel_fit",
-    "gain": 0.366,
+    "gain": 0.352,
     "pan": 0.88,
     "service": 0.5625,
     "state": "PIT_SERVICING",
@@ -198,7 +198,7 @@
     "kart": 3,
     "marker": "new_seated",
     "sound": "pit_mount",
-    "gain": 0.366,
+    "gain": 0.352,
     "pan": 0.88,
     "service": 0.7417,
     "state": "PIT_SERVICING",
@@ -209,7 +209,7 @@
     "kart": 3,
     "marker": "tool_on_2",
     "sound": "pit_wrench",
-    "gain": 0.366,
+    "gain": 0.352,
     "pan": 0.88,
     "service": 0.7625,
     "state": "PIT_SERVICING",
@@ -226,5 +226,307 @@
    "cancels": 0,
    "picks": 0
   }
+ },
+ "staged": {
+  "note": "S4-20: services STAGED in the real engine the way the QA fixture pit_queue stages one (a kart in PIT_SERVICING in a bay; the real manager, the real crew and the audio run it): crews = four racers in four bays at once, the player 8 m beside the first (the picture shows the nearest two); coop_near / coop_far = a real co-op race, the SECOND human serviced in the last bay, the first human 12 m / 179 m away",
+  "crews": {
+   "distances_to_the_player_m": {
+    "3": 8.0,
+    "4": 12.8,
+    "5": 21.5,
+    "6": 31.0
+   },
+   "cues": [
+    {
+     "t": 0.867,
+     "kart": 3,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 0.867,
+     "kart": 4,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 3,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 4,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 3,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 4,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 3,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 4,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 3,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 4,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 3,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 4,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    }
+   ],
+   "requests": [],
+   "counts": {
+    "services": 4,
+    "cues": 12,
+    "late": 0,
+    "unseen": 12,
+    "far": 0,
+    "requests": 0,
+    "cancels": 0,
+    "picks": 0
+   },
+   "errors": 0
+  },
+  "coop_near": {
+   "distances_to_the_player_m": {
+    "2": 12.0
+   },
+   "cues": [
+    {
+     "t": 0.867,
+     "kart": 2,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 2,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 2,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 2,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 2,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 2,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    }
+   ],
+   "requests": [
+    {
+     "t": 0.317,
+     "kart": 2,
+     "marker": "request",
+     "sound": "confirm",
+     "gain": 0.6
+    }
+   ],
+   "counts": {
+    "services": 1,
+    "cues": 6,
+    "late": 0,
+    "unseen": 0,
+    "far": 0,
+    "requests": 1,
+    "cancels": 0,
+    "picks": 0
+   },
+   "errors": 0
+  },
+  "coop_far": {
+   "distances_to_the_player_m": {
+    "2": 179.0
+   },
+   "cues": [],
+   "requests": [
+    {
+     "t": 0.317,
+     "kart": 2,
+     "marker": "request",
+     "sound": "confirm",
+     "gain": 0.6
+    }
+   ],
+   "counts": {
+    "services": 1,
+    "cues": 0,
+    "late": 0,
+    "unseen": 6,
+    "far": 0,
+    "requests": 1,
+    "cancels": 0,
+    "picks": 0
+   },
+   "errors": 0
+  }
+ },
+ "natural": {
+  "note": "S4-20: three natural races of the real engine (game/main/contact_probe.lua mode race: nothing scripted, the player driven by the AI, headliner, seed 731): the audio counters and the number of RIFF_PIT state lines. No AI driver made a stop in any of them: a natural AI stop is RARE in these races and is NOT MEASURED (the stops of the fixtures are staged)",
+  "runs": [
+   {
+    "track": "iron_chorus",
+    "weather": "off",
+    "race_seconds": 541.5,
+    "riff_pit_lines": 0,
+    "services": 0
+   },
+   {
+    "track": "razorline_riot",
+    "weather": "off",
+    "race_seconds": 504.5,
+    "riff_pit_lines": 0,
+    "services": 0
+   },
+   {
+    "track": "razorline_riot",
+    "weather": "rain_front (road wetness 0.85)",
+    "race_seconds": 504.2,
+    "riff_pit_lines": 0,
+    "services": 0
+   }
+  ]
  }
 }

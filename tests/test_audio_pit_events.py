@@ -217,9 +217,38 @@ class EngineStop(unittest.TestCase):
         for cue in cues:
             at = MARKS[cue['marker']]
             self.assertLessEqual((cue['service'] - at) * duration, 1 / 60 + 1e-3, cue)
-            self.assertAlmostEqual(.6 * (1 - distance / 32) ** 2, cue['gain'], delta=.01, msg='the square law to 32 m, times 0.6')
+            self.assertAlmostEqual(.45 * (1 - distance / 32), cue['gain'], delta=.01, msg='linear to zero at 32 m, times 0.45: the loudness these crews always had')
             self.assertGreater(abs(cue['pan']), .5, 'a crew 7 m to the side is panned to that side')
         self.assertEqual({'services': 1, 'cues': 6, 'late': 0, 'unseen': 0, 'far': 0}, {k: crew['counts'][k] for k in ('services', 'cues', 'late', 'unseen', 'far')})
+
+    def test_four_services_at_once_the_picture_shows_the_nearest_two_and_so_does_the_sound(self):
+        crews = self.stop['staged']['crews']
+        cues = crews['cues']
+        self.assertEqual({3, 4}, {c['kart'] for c in cues}, 'the racers at 8 and 12.8 m are heard, the ones at 21.5 m (in hearing range) and 31 m are not')
+        self.assertEqual(12, len(cues))
+        for cue in cues:
+            distance = crews['distances_to_the_player_m'][str(cue['kart'])]
+            self.assertAlmostEqual(.45 * (1 - distance / 32), cue['gain'], delta=.01, msg=cue)
+        self.assertEqual({'services': 4, 'cues': 12, 'unseen': 12, 'far': 0, 'late': 0}, {k: crews['counts'][k] for k in ('services', 'cues', 'unseen', 'far', 'late')}, 'twelve sounds of the two crews that are not in the picture stayed silent')
+        self.assertEqual(0, crews['errors'])
+
+    def test_the_second_human_hears_its_service_where_its_crew_is_in_the_picture_and_only_there(self):
+        near, far = self.stop['staged']['coop_near'], self.stop['staged']['coop_far']
+        self.assertEqual([m for m, _ in SOUNDS], [c['marker'] for c in near['cues']])
+        self.assertEqual({2}, {c['kart'] for c in near['cues']})
+        self.assertEqual({.75}, {c['gain'] for c in near['cues']})
+        self.assertEqual(0, len(far['cues']), 'the crew of the second human is not created 179 m from the first kart: no sound for it')
+        self.assertEqual(6, far['counts']['unseen'])
+        for run in (near, far):
+            self.assertEqual(['confirm'], [r['sound'] for r in run['requests']], 'the request of the second human is heard as such in both')
+            self.assertEqual(0, run['errors'])
+
+    def test_the_natural_races_made_no_stop_so_the_natural_case_is_not_measured(self):
+        runs = self.stop['natural']['runs']
+        self.assertEqual(3, len(runs))
+        self.assertEqual([0, 0, 0], [r['services'] for r in runs])
+        self.assertEqual([0, 0, 0], [r['riff_pit_lines'] for r in runs])
+        self.assertTrue(all(r['race_seconds'] > 500 for r in runs))
 
     def test_the_request_and_the_counters(self):
         self.assertEqual(['request'], [r['marker'] for r in self.stop['requests']])

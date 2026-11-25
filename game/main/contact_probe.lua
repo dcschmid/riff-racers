@@ -5,6 +5,9 @@
 --   coop     the next race is a co-op race (the shell's own retry); then the SECOND human rams a rival at 11 m/s and a first-human ram of 6 m/s follows
 --   hazard   the player stands in the footprint of the first press of the track for ten seconds: the hazard strikes it again and again (hazard_hit), the ambience plays its own cues
 --   crew     (S4-20, pit_queue fixture) the player stands 7 m beside the bay in which kart 3 is serviced: the crew of ANOTHER racer, heard from a few metres
+--   crews / coop_near / coop_far (S4-20) the services of other racers or of the second human are STAGED the way the QA fixture pit_queue stages one (a kart in PIT_SERVICING in a bay, the real manager and the
+--            real crew run it); the player is put beside or far from them. The audio counters (heard, unseen, far) and AUDIO_PIT lines say what the sound did
+--   race     (S4-20) nothing scripted for 500 s: a natural race with its own AI stops
 --   watch    (S4-20) nothing is scripted; 75 s of the race, then the counters (with racing.qa_scenario=ai_pitstop: an AI kart stops in a bay while the player drives by)
 --   pit      (S4-20, with racing.qa_scenario=pitstop: the player on worn tyres at the pit entry, the pit probe's pilot drives the lane) the player's request for a stop, the very call the T binding makes
 --            (pit/manager.lua M.request); the real stop follows (state machine, service motion, crew); the probe ends when the stop is merged back into the race
@@ -18,10 +21,14 @@ local PLANS={
     hazard={{1,"hazard"},{13,"done"}},
     pit={{.5,"pit_request"}},
     crew={{.2,"crew"},{9,"done"}},       -- (S4-20, with racing.qa_scenario=pit_queue: kart 3 stands in the last bay, serviced by a real crew) the player is put 7 m beside that bay and stays there
+    crews={{.3,"stage_crews"},{11,"done"}},         -- (S4-20) four other racers are serviced in four bays at once, the player stands 8 m beside the first: the picture shows the nearest two
+    coop_near={{.3,"stage_coop",12},{9,"done"}},     -- (S4-20, a co-op race) the SECOND human is serviced in the last bay, the first human stands 12 m away: the crew is in the picture
+    coop_far={{.3,"stage_coop",150},{9,"done"}},     -- the same, the first human 150 m away: no crew in the picture (pit_service.lua creates crews near the first kart only)
+    race={{500,"done"}},                -- (S4-20) nothing is scripted: a natural headliner race (7 laps, the player is driven by the AI, about 540 s), the AI stops where it wants to; the counters after 500 s
     watch={{75,"done"}},                -- (S4-20) nothing is scripted: the race runs for 75 s (an AI stop of the QA scenario near the player) and the counters are printed
 }
 function M.new(mode)
-    if not PLANS[mode] then error("racing.contact_probe: karts, coop, hazard, pit, crew or watch (got "..tostring(mode)..")") end
+    if not PLANS[mode] then error("racing.contact_probe: karts, coop, hazard, pit, crew, crews, coop_near, coop_far, race or watch (got "..tostring(mode)..")") end
     return {mode=mode,plan=PLANS[mode],index=1,racing_at=nil,coop_asked=false,rub_until=-1,done=false}
 end
 local function ahead(a,gap)
@@ -36,6 +43,33 @@ local function ram(a,b,gap,closing)
     b.speed=math.sqrt(b.vx*b.vx+b.vz*b.vz)
     b.grounded,b.airtime=true,0
 end
+-- A kart in PIT_SERVICING in bay `bay` (the QA fixture pit_queue's own staging: the manager, the crew and the audio take it from there)
+local function stage(session,id,bay,duration)
+    local manager=require "game.core.pit.manager"
+    local station=session.pit.anchors.bays[bay].s
+    local k=session.karts[id]
+    for _,seg in ipairs(session.track.pitlane.segments) do
+        if station>=seg.s and station<=seg.s+seg.length then
+            k.x,k.y,k.z,k.yaw=seg.x+seg.dx*(station-seg.s),.28,seg.z+seg.dz*(station-seg.s),seg.yaw
+            break
+        end
+    end
+    k.vx,k.vz,k.vy,k.speed=0,0,0,0
+    k.pit=manager.new()
+    k.pit.state,k.pit.bay,k.pit.s,k.pit.stop="PIT_SERVICING",bay,station,station
+    k.pit.duration,k.pit.due,k.pit.service=duration,session.clock.time+duration,0
+    session.pit.busy[bay]=id
+    return k
+end
+-- the road point farthest from `at` that is still nearer than `reach` metres to it
+local function far_point(session,at,reach)
+    local best
+    for _,p in ipairs(session.track.points) do
+        local d=math.sqrt((p.x-at.x)^2+(p.z-at.z)^2)
+        if d<=reach and (not best or d>best.d) then best={x=p.x,z=p.z,y=(p.y or 0)+.28,yaw=p.yaw,d=d} end
+    end
+    return best
+end
 function M.step(self,session,dt,state)
     if self.done then return end
     -- a co-op race waits on its grid for a START RACE press (the grid panel of the shell): the probe presses it, once, as a player would
@@ -44,7 +78,8 @@ function M.step(self,session,dt,state)
     end
     if session.race.phase~="racing" then return end
     local app=require "game.app.state"
-    if self.mode=="coop" and session.mode~="coop" then
+    local coop=self.mode=="coop" or self.mode=="coop_near" or self.mode=="coop_far"
+    if coop and session.mode~="coop" then
         -- the shell's own retry, the path the pause menu takes (voice_probe.lua does the same): the next race is co-op
         if not self.coop_asked then
             self.coop_asked=true
@@ -117,6 +152,32 @@ function M.step(self,session,dt,state)
             local fx,fz=math.cos(target.yaw),-math.sin(target.yaw)
             self.stand={x=target.x+fx*7,z=target.z+fz*7,y=target.y,yaw=target.yaw}
             log("t=%.2f CREW kart 3 is serviced in bay %s at (%.1f, %.1f); the player stands 7 m beside it",t,tostring(target.pit and target.pit.bay),target.x,target.z)
+        elseif what=="stage_crews" then
+            local bays=session.pit.anchors.bays
+            local last=#bays
+            local duration=4.0
+            local first
+            for n=0,3 do
+                local k=stage(session,3+n,last-n,duration)
+                first=first or k
+            end
+            local fx,fz=math.cos(first.yaw),-math.sin(first.yaw)
+            self.stand={x=first.x+fx*8,z=first.z+fz*8,y=first.y,yaw=first.yaw}
+            local spread={}
+            for n=0,3 do local k=karts[3+n];spread[#spread+1]=string.format("kart %d bay %d %.1f m",3+n,last-n,math.sqrt((k.x-self.stand.x)^2+(k.z-self.stand.z)^2)) end
+            log("t=%.2f CREWS four services at once, the player 8 m beside the first: %s",t,table.concat(spread,", "))
+        elseif what=="stage_coop" then
+            local bays=session.pit.anchors.bays
+            local k=stage(session,2,#bays,4.0)
+            local distance=step[3]
+            if distance<=40 then
+                local fx,fz=math.cos(k.yaw),-math.sin(k.yaw)
+                self.stand={x=k.x+fx*distance,z=k.z+fz*distance,y=k.y,yaw=k.yaw}
+            else
+                local p=far_point(session,k,distance+30)
+                self.stand={x=p.x,z=p.z,y=p.y,yaw=p.yaw}
+            end
+            log("t=%.2f COOP the second human is serviced in bay %d, the first human stands %.0f m away (session %s)",t,#bays,math.sqrt((k.x-self.stand.x)^2+(k.z-self.stand.z)^2),tostring(session.mode))
         elseif what=="pit_request" then
             require("game.core.pit.manager").request(session,1,karts[1])                        -- the request of the player's button
             events.on(session.bus,"pit_stop_done",function() self.stop_done_at=session.race.elapsed;log("pit_stop_done at race time %.2f",session.race.elapsed) end)

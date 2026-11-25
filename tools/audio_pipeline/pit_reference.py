@@ -6,6 +6,7 @@ fraction, duration of the stop). This tool plays those sounds through the regist
 
   stop-new.wav   the six sounds of the stop at the second they happened (the first request cue too), the wheel sounds with their variants taking turns like the voice service's
   stop-old.wav   what pit.lua played before S4-20 for the same service: the wrench at 0.14, the mount at 0.74 and the wrench at 0.76 (the numbers of the old code), the wheels silent
+  stop-new-unmatched.wav   the six sounds of the new stop with the wheel variants at the levels they had BEFORE the level match (all at -12 dBFS peak, the export's old rule): the A/B for the level match
   A MODEL, not a game recording: the engine, the mixer and the group levels are missing; both files are brought up by the SAME amount (the louder at -3 dBFS), which keeps the difference.
   The wheel sounds are the level-matched files of S4-20 (tools/audio_pipeline/level_match.py).
 
@@ -20,18 +21,38 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
 import contact_reference as cr  # noqa: E402
+import level_match  # noqa: E402
+from audio_pipeline import approved  # noqa: E402
 
 OLD_MOMENTS = [('tool_on_1', .14, 'pit_wrench'), ('new_seated', .74, 'pit_mount'), ('tool_on_2', .76, 'pit_wrench')]
 
 
-def render(cues, sounds, length):
+def unmatched(sounds, name):
+    """The variants of a wheel sound as the export made them before the level match: every cut at -12 dBFS peak (rendered by the export itself into a temporary file)."""
+    waves = []
+    recipes = {Path(r['output']).stem: r for r in level_match.wall_recipes()}
+    for path in sounds[name]['variants']:
+        recipe = recipes[Path(path).stem]
+        waves.append(np.asarray(level_match.read_mono(_render_at_base(recipe))[0], dtype=float))
+    return waves
+
+
+def _render_at_base(recipe):
+    import tempfile
+    folder = Path(tempfile.mkdtemp())
+    approved.render(dict(recipe, output=str(folder / 'x.wav'), peak_db=level_match.BASE_PEAK_DB), ROOT)
+    return folder / 'x.wav'
+
+
+def render(cues, sounds, length, original=None):
     out = np.zeros(int((length + 1.5) * cr.RATE))
     cache, turn = {}, {}
     for c in cues:
         name = c['sound']
-        cache.setdefault(name, cr.load(sounds, name))
+        cache.setdefault(name, original[name] if original and name in original else cr.load(sounds, name))
         n = turn.get(name, 0)
         turn[name] = n + 1
         wave = cr.resample(cache[name][n % len(cache[name])], c.get('pitch', 1.0))
@@ -56,13 +77,17 @@ def main(argv=None):
     old = [{'t': start + at * duration - t0, 'sound': sound, 'gain': .75, 'pitch': wrench_pitch if sound == 'pit_wrench' else 1.0} for _, at, sound in OLD_MOMENTS]
     length = release - t0
     a, b = render(old, sounds, length), render(new, sounds, length)
-    gain = 10 ** (-3 / 20) / max(float(np.abs(a).max()), float(np.abs(b).max()), 1e-9)
+    before = {name: unmatched(sounds, name) for name in ('pit_wheel_off', 'pit_wheel_laydown', 'pit_wheel_fit')}
+    c = render(new, sounds, length, before)
+    gain = 10 ** (-3 / 20) / max(float(np.abs(a).max()), float(np.abs(b).max()), float(np.abs(c).max()), 1e-9)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     sf.write(out / 'stop-old.wav', a * gain, cr.RATE)
     sf.write(out / 'stop-new.wav', b * gain, cr.RATE)
+    sf.write(out / 'stop-new-unmatched.wav', c * gain, cr.RATE)
     report = {'duration_s': duration, 'old': {'cues': len(old), 'moments': [o[0] for o in OLD_MOMENTS], 'peak_dbfs': round(cr.peak_db(a * gain), 2)},
               'new': {'cues': len(new), 'markers': [c['marker'] for c in stop['cues']], 'peak_dbfs': round(cr.peak_db(b * gain), 2), 'first_to_last_s': round(new[-1]['t'] - new[0]['t'], 3)},
+              'new_unmatched': {'peak_dbfs': round(cr.peak_db(c * gain), 2)},
               'request_cue_not_rendered': len(request)}
     (out / 'pit-reference.json').write_text(json.dumps(report, indent=1))
     print(json.dumps(report))

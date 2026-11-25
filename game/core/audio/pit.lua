@@ -51,9 +51,10 @@ M.ACTIONS={
 for _,a in ipairs(M.ACTIONS) do a.at=M.MARKS[a.marker];assert(a.at,"pit.lua: the visible service has no marker "..a.marker) end
 -- ---- the rules of hearing ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 M.HUMAN_GAIN=.75                       -- the player's own crew (as before)
-M.AI_GAIN=.6                           -- another racer's crew at the listener's feet; falls with the square of the distance to M.RANGE (listener.ambient: the same curve as every other world sound)
+M.AI_GAIN=.45                          -- another racer's crew at the listener's feet, as before S4-20; it falls LINEARLY to zero at M.RANGE (the loudness these crews always had: a square law like the other world sounds
+                                       -- would have made them quieter from 10 m on); only the pan is new (the listener model)
 M.RANGE=32                             -- m
-M.AUDIBLE=.02                          -- a crew whose level is below this is not played (a voice for a sound nobody hears; at 31 m the square law leaves 0.0006)
+M.AUDIBLE=.02                          -- a crew whose level is below this is not played (a voice for a sound nobody hears; the linear curve reaches it at 30.6 m)
 M.LATE=.25                             -- s: a moment is played at most this late; a service that is first seen at 0.8 plays nothing of 0.14 to 0.76 (a restart, a hitch), never all at once
 M.VISIBLE_RANGE,M.VISIBLE_SERVICES,M.VISIBLE_LANE=90,2,36          -- the rule of racers/pit_service.lua M.step: a crew is shown for the nearest two services within 90 m of the followed kart that are less than 36 m from their bay
 local ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}
@@ -74,13 +75,15 @@ function M.visible(session)
     for n=1,math.min(M.VISIBLE_SERVICES,#list) do keep[list[n].i]=math.sqrt(list[n].d) end
     return keep
 end
--- gain and pan of a crew for the listener (the followed kart): the player's own at its level, the others by the distance
+-- gain and pan of a crew for the listener (the followed kart). A crew is heard only where the picture shows it, the player's own included: in a co-op race the crew of the second human is created only near
+-- the first kart (pit_service.lua), so the second human hears nothing of a service that has no crew on the screen (a sound for a crew that is not there would suggest one).
 local function placed(session,i,human,visible)
-    if human then return M.HUMAN_GAIN,0 end
     if not visible[i] then return 0,0 end
+    if human then return M.HUMAN_GAIN,0 end
     local focus=session.karts[session.devcap_target or 1]
-    local gain,pan=listener_model.ambient(focus,session.karts[i],M.RANGE)
-    return gain*M.AI_GAIN,pan
+    local l=listener_model.of(focus)
+    local k=session.karts[i]
+    return math.max(0,1-visible[i]/M.RANGE)*M.AI_GAIN,l and listener_model.pan(l,k.x,k.z) or 0
 end
 local function counts() return {services=0,cues=0,late=0,unseen=0,far=0,requests=0,cancels=0,picks=0} end
 -- the state of one kart: when its service was last seen (service fraction, -1 outside a service), the markers it has played, the request state it was in
@@ -117,7 +120,7 @@ function M.step(state,session)
                 if not rec.fired[a.marker] and t>=a.at then
                     rec.fired[a.marker]=true
                     if (t-a.at)*duration>M.LATE then c.late=c.late+1                    -- the moment is past
-                    elseif gain<M.AUDIBLE then if human or visible[i] then c.far=c.far+1 else c.unseen=c.unseen+1 end
+                    elseif gain<M.AUDIBLE then if visible[i] then c.far=c.far+1 else c.unseen=c.unseen+1 end
                     else
                         local options={owner=i,gain=gain,pan=pan}
                         if a.wrench then options.pitch=.45/math.max(.15,duration*.13) end          -- the sound is as long as the window of the tool (the length of pit_wrench is 0.45 s)

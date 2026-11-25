@@ -52,8 +52,8 @@ def cmd_run(args):
     ensure_private_netns([sys.executable, *sys.argv])
     folder = Path(args.out)
     folder.mkdir(parents=True, exist_ok=True)
-    configs = ['racing.boot_mode=race', 'racing.autoplay=%d' % (0 if args.scenario == 'pitstop' else 1), 'racing.track=iron_chorus', 'racing.qa_scenario=' + args.scenario, 'racing.audio_probe=fixture', 'racing.contact_probe=' + {'pitstop': 'pit', 'pit_queue': 'crew'}.get(args.scenario, 'watch'), 'racing.race_seed=%d' % args.seed, 'racing.difficulty=headliner',
-               'racing.audio_state=1', 'racing.audio_debug=1', 'racing.preferences=audio_probe', 'racing.weather=off', 'physics.max_fixed_timesteps=8', 'engine.max_time_step=0.2',
+    configs = ['racing.boot_mode=race', 'racing.autoplay=%d' % (0 if args.scenario == 'pitstop' else 1), 'racing.track=' + args.track, *(['racing.qa_scenario=' + args.scenario] if args.scenario != 'none' else []), 'racing.audio_probe=fixture', 'racing.contact_probe=' + (args.probe or {'pitstop': 'pit', 'pit_queue': 'crew'}.get(args.scenario, 'watch')), 'racing.race_seed=%d' % args.seed, 'racing.difficulty=headliner',
+               'racing.audio_state=1', 'racing.audio_debug=1', 'racing.preferences=audio_probe', *(['racing.weather=on', 'racing.weather_scenario=' + args.weather] if args.weather else ['racing.weather=off']), 'physics.max_fixed_timesteps=8', 'engine.max_time_step=0.2',
                'display.width=640', 'display.height=360', 'engine.run_while_iconified=1', 'profiler.port=0']
     env = {'VK_DRIVER_FILES': RADEON_ICD, 'VK_ICD_FILENAMES': RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2'}
     with Engine(folder, configs=configs, size=(640, 360), env=env, engine_bin=ENGINE_BIN) as engine:
@@ -82,7 +82,10 @@ def main(argv=None):
     run.add_argument('--out', required=True)
     run.add_argument('--seed', type=int, default=731)
     run.add_argument('--timeout', type=float, default=240)
-    run.add_argument('--scenario', choices=['pitstop', 'ai_pitstop', 'pit_queue'], default='pitstop', help='pitstop: the player stops (the request is the probe\'s); ai_pitstop / pit_queue: the fixtures of an AI kart that stops, the player drives by')
+    run.add_argument('--weather', default=None, help='a weather scenario of foundation/weather.json (rain_front: the AI changes to wet tyres by itself, a natural stop)')
+    run.add_argument('--track', default='iron_chorus', help='the QA fixtures need iron_chorus; a natural race (--scenario none --probe race) may use any track')
+    run.add_argument('--probe', default=None, help='the mode of game/main/contact_probe.lua (default: by the scenario); crews, coop_near, coop_far stage services themselves (--scenario none)')
+    run.add_argument('--scenario', choices=['pitstop', 'ai_pitstop', 'pit_queue', 'none'], default='pitstop', help='pitstop: the player stops (the request is the probe\'s); ai_pitstop / pit_queue: the fixtures of an AI kart that stops, the player drives by')
     show = sub.add_parser('judge')
     show.add_argument('log')
     args = parser.parse_args(argv)

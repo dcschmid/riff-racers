@@ -5,9 +5,9 @@ Stand: 2026-11-25, Basis `bf3f368`, Branch `feat/sprint4-audio-forge`. Der Vertr
 ## 1. Kurzfassung
 
 1. **Befund:** Der Boxenstopp zeigt acht Handlungen auf einer Uhr (dem Bruchteil `p.service`, 2 bis 4 s): Werkzeuge an die Muttern (0,14), die alten Räder gehen ab (0,28) und werden weggetragen (0,44) und abgelegt (0,50), die neuen kommen an die Naben (0,56) und sitzen (0,74), die Werkzeuge ziehen an (0,76), die Mannschaft tritt zurück (0,88); dann das Schild (Freigabe). Sie werden alle durch **eine Funktion** bewegt, `service_motion.sample(t)`, und die Clips der Techniker werden auf denselben Bruchteil gestellt. Der Ton kannte **drei** dieser Augenblicke (zwei Schlüssel und die Montage) mit eigenen Zahlen; die Räder (ab, ablegen, ansetzen: die Klänge waren seit S4-09 freigegeben und registriert) blieben **stumm**; ein Service, der erst spät gesehen wurde, spielte alles in einem Bild; eine fremde Mannschaft war ohne Schwenk und auch dann zu hören, wenn das Bild sie nicht zeigt; ein Boxenwunsch machte keinen Ton.
-2. **Änderung:** `pit.lua` liest die Marken **aus `service_motion.sample` selbst** (jede Kante eines Kanals; keine Zahl und kein Zeitgeber im Ton), spielt **sechs Klänge** an den Handlungen, die das Bild zeigt (Wrench, Räder ab, Räder abgelegt, Räder an den Naben, Räder sitzen, Wrench), und **keinen** für das, was das Bild nicht zeigt; Nachholen nur bis 0,25 s zurück; fremde Mannschaften nach Sicht (die nächsten zwei, 90 m / 36 m wie `pit_service.lua`), nach Entfernung (`listener.ambient`, Pegel unter 0,02 nicht gespielt) und **mit Schwenk**; der Wunsch des Spielers ist ein `confirm`, die Rücknahme ein `back`, die Satzwahl ein `navigate`. Die neun Varianten der drei Radklänge sind **auf eine Lautheit** gebracht (`−31,3 LU`, die des Wrenchs; vorher 4,3 / 6,2 / 6,4 LU Spreizung).
-3. **Gemessen:** ein **vollständiger Spielerstopp in der echten Engine** (Zustandskette, Rennzeit, sechs Klänge je einmal, jeder höchstens ein Bild nach seiner Marke, der Reifenwechsel des Spiels im selben Augenblick wie der Sitz-Klang) und die **Mannschaft eines anderen Fahrers** aus 7 m (sechs Klänge, Pegel `0,6 × (1 − 7/32)²`, Schwenk 0,88); **113 Prüfungen** in beiden Lua-Spuren, **14 von 14 Gegenproben**, die **Clips der Techniker** gegen die Marken (Werkzeug sichtbar 0,149 bis 0,289 und 0,769 bis 0,893, Hände am schnellsten bei 0,281 und 0,760).
-4. **Offen / nicht belegt:** **nicht gehört**; Co-op-Stopp und mehrere gleichzeitige Gegner-Services in der Engine `NOT TESTED`; im Rennen von Iron Chorus hat keine KI gestoppt; `groove_ready` bei der Freigabe (unverändert) ist eine Hörfrage (A-17).
+2. **Änderung:** `pit.lua` liest die Marken **aus `service_motion.sample` selbst** (jede Kante eines Kanals; keine Zahl und kein Zeitgeber im Ton), spielt **sechs Klänge** an den Handlungen, die das Bild zeigt (Wrench, Räder ab, Räder abgelegt, Räder an den Naben, Räder sitzen, Wrench), und **keinen** für das, was das Bild nicht zeigt; Nachholen nur bis 0,25 s zurück; jede Mannschaft **nach Sicht** (die nächsten zwei, 90 m / 36 m wie `pit_service.lua`; auch die des zweiten Menschen im Co-op), die fremden nach Entfernung (**die Lautheit von früher**: linear bis 32 m, mal 0,45; Pegel unter 0,02 nicht gespielt) und **mit Schwenk**; der Wunsch des Spielers ist ein `confirm`, die Rücknahme ein `back`, die Satzwahl ein `navigate`. Die neun Varianten der drei Radklänge sind **auf eine Lautheit** gebracht (`−31,3 LU`, die des Wrenchs; vorher 4,3 / 6,2 / 6,4 LU Spreizung).
+3. **Gemessen:** ein **vollständiger Spielerstopp in der echten Engine** (Zustandskette, Rennzeit, sechs Klänge je einmal, jeder höchstens ein Bild nach seiner Marke, der Reifenwechsel des Spiels im selben Augenblick wie der Sitz-Klang) und die **Mannschaft eines anderen Fahrers** aus 7 m (sechs Klänge, Pegel `0,6 × (1 − 7/32)²`, Schwenk 0,88); **4367 Prüfungen** in beiden Lua-Spuren (darunter ein **Differenztest gegen die echte `pit_service.lua`**: 600 zufällige Szenen, 7200 Karts, gleiche Entscheidungen), **19 von 19 Gegenproben**, die **Clips der Techniker** gegen die Marken (Werkzeug sichtbar 0,149 bis 0,289 und 0,769 bis 0,893, Hände am schnellsten bei 0,281 und 0,760).
+4. **Offen / nicht belegt:** **nicht gehört**; Co-op-Stopp und mehrere gleichzeitige Gegner-Services in der Engine nur **gestellt** gemessen (§5.5); in drei natürlichen Rennen hat keine KI gestoppt (§5.6); `groove_ready` bei der Freigabe (unverändert) ist eine Hörfrage (A-17).
 5. **Freigaben:** keine nötig (kein Gameplay-Pfad, kein `game.project`). **Rollback:** §8.
 
 ## 2. Ausgangslage (VERIFIED, aus dem Code und aus dem unveränderten `HEAD`)
@@ -17,7 +17,8 @@ Stand: 2026-11-25, Basis `bf3f368`, Branch `feat/sprint4-audio-forge`. Der Vertr
 | Klänge eines vollständigen Stopps (3,4 s) | **3**: `pit_wrench` 0,14, `pit_mount` 0,74, `pit_wrench` 0,76 (Zahlen im Ton) | **6** + der Wunsch: Wrench 0,14, Räder ab 0,28, Räder abgelegt 0,50, Räder an den Naben 0,56, Sitz 0,74, Wrench 0,76 (die Zahlen kommen aus dem Bild) |
 | Räder (GM-PIT-05 / 06, seit S4-09 registriert) | stumm | `pit_wheel_off`, `pit_wheel_laydown`, `pit_wheel_fit` an ihren Marken |
 | Ein Service, der erst bei 0,8 gesehen wird | **3 Klänge in einem Bild** (beide Schlüssel und die Montage) | 2 (nur was höchstens 0,25 s zurückliegt), 4 als `late` gezählt |
-| Fremde Mannschaft bei 20 m | Pegel 0,17 (linear), **kein Schwenk**, auch wenn das Bild sie nicht zeigt | 0,084 (quadratisch, die Kurve aller Weltklänge), mit Schwenk, **nur wenn sie im Bild steht**, unter 0,02 stumm |
+| Fremde Mannschaft bei 20 m | Pegel 0,17 (linear), **kein Schwenk**, auch wenn das Bild sie nicht zeigt | **0,17 (unverändert, linear)**, mit Schwenk, **nur wenn sie im Bild steht**, unter 0,02 stumm |
+| Der zweite Mensch im Co-op | immer zu hören | nur, wo seine Mannschaft im Bild steht (in der Engine: 12 m vom ersten Kart 6 Klänge, 179 m keiner) |
 | Boxenwunsch des Spielers | kein Ton | `confirm`; Rücknahme `back`; Satzwahl `navigate` |
 | Freigabe der Musik beim ersten Bild | ein überflüssiger `duck`-Aufruf (`nil ~= false`) | keiner |
 | Lautheit der Radklänge (Spreizung der Varianten) | 4,3 / 6,2 / 6,4 LU | unter 0,6 LU, alle bei −31,3 LU |
@@ -71,25 +72,40 @@ Jeder Klang kommt **im ersten Bild nach seiner Marke** (höchstens 1/60 s nach d
 
 ### 5.3 Die Mannschaft eines anderen Fahrers (echte Engine)
 
-`racing.qa_scenario=pit_queue` (Kart 3 wird in der letzten Box von einer echten Mannschaft bedient, Dauer 4,0 s), der Spieler 7 m neben dem Platz (`contact_probe.lua`, Modus `crew`): sechs Klänge, je an ihrer Marke (Service 0,142 / 0,283 / 0,500 / 0,562 / 0,742 / 0,762), Pegel **0,37** (`0,6 × (1 − 7/32)² = 0,366`), Schwenk **+0,88**; `unseen=0 far=0`. Im ersten Versuch (Kart 3 bei 31,5 m) spielte der alte Maßstab zwei Klänge mit Pegel 0,0006: seither unter 0,02 nicht gespielt (`far`).
+`racing.qa_scenario=pit_queue` (Kart 3 wird in der letzten Box von einer echten Mannschaft bedient, Dauer 4,0 s), der Spieler 7 m neben dem Platz (`contact_probe.lua`, Modus `crew`): sechs Klänge, je an ihrer Marke (Service 0,142 / 0,283 / 0,500 / 0,562 / 0,742 / 0,762), Pegel **0,35** (`0,45 × (1 − 7/32) = 0,352`, die Lautheit von früher), Schwenk **+0,88**; `unseen=0 far=0`. Im ersten Versuch (Kart 3 bei 31,5 m) spielte der Maßstab zwei Klänge mit Pegel 0,0006: seither unter 0,02 nicht gespielt (`far`).
 
 ### 5.4 Tests
 
 | | |
 |---|---|
-| `tests/audio_pit.lua` | **113 Prüfungen**; beide Lua-Spuren (`test_audio_pit_events.py`); Marken = Kanten der sichtbaren Funktion, die sechs Klänge in der Reihenfolge des Bildes bei 2 / 2,7 / 3,4 / 4 s, Spätstart, Ruckler, Wiederholung, gehaltene Freigabe, zweiter Service, ohne `pit`, AI-Crews nach Sicht und Entfernung und Schwenk, die Hörschwelle, Wunsch/Rücknahme/Satzwahl, Musik |
-| Gegenproben | **14 von 14 fallen** (Spätstart-Schutz weg, Marken ohne „einmal“, Sichtbarkeit weg, zehn statt zwei Services, falscher Klang, Pegel des Spielers, kein Schwenk, Wunsch nur aus `PIT_REQUESTED`, Wunsch der KI, Wrench nicht gedehnt, Musik für die KI, Reste eines alten Services, keine Hörschwelle, Marke verschoben) |
-| `tests/test_audio_pit_events.py` | 17 Prüfungen: Clips der Techniker, Regeln von Bild und Ton, Register, der Engine-Stopp, die fremde Mannschaft, Wiring |
+| `tests/audio_pit.lua` | **4367 Prüfungen** (davon 4300 im Differenztest); beide Lua-Spuren (`test_audio_pit_events.py`); Marken = Kanten der sichtbaren Funktion, die sechs Klänge in der Reihenfolge des Bildes bei 2 / 2,7 / 3,4 / 4 s, Spätstart, Ruckler, Wiederholung, gehaltene Freigabe, zweiter Service, ohne `pit`, AI-Crews nach Sicht und Entfernung und Schwenk, die Hörschwelle, Wunsch/Rücknahme/Satzwahl, Musik |
+| Gegenproben | **19 von 19 fallen** (Regel des Bildes: 80 m, 30 m, kein Platz; Pegelkurve quadratisch; der zweite Mensch immer zu hören; Spätstart-Schutz weg, Marken ohne „einmal“, Sichtbarkeit weg, zehn statt zwei Services, falscher Klang, Pegel des Spielers, kein Schwenk, Wunsch nur aus `PIT_REQUESTED`, Wunsch der KI, Wrench nicht gedehnt, Musik für die KI, Reste eines alten Services, keine Hörschwelle, Marke verschoben) |
+| `tests/test_audio_pit_events.py` | 19 Prüfungen: Clips der Techniker, Regeln von Bild und Ton, Register, der Engine-Stopp, die fremde Mannschaft, **vier Services gleichzeitig**, **der zweite Mensch nah und fern**, Wiring |
 | `tests/test_audio_pit.py` | unverändert grün (die Musik-Haken) |
-| `./tools/validate --quick` | PASS, 812 Tests |
+| `./tools/validate --quick` | PASS, 815 Tests |
 
-### 5.5 Das Rennen ohne Stopp
+### 5.5 Gestellte Services in der Engine: vier Mannschaften gleichzeitig, der zweite Mensch nah und fern
+
+Die Services werden **so gestellt, wie das QA-Fixture `pit_queue` einen stellt** (ein Kart in `PIT_SERVICING` in einem Platz; der echte Manager, die echte Mannschaft und der Ton führen ihn aus), mit `game/main/contact_probe.lua` (Modi `crews`, `coop_near`, `coop_far`); gemessen in der echten Engine, 0 Skriptfehler (Fixture `tests/fixtures/pit_stop_engine_1_14_1.json`, Teil `staged`):
+
+| Lauf | Aufbau | Ergebnis |
+|---|---|---|
+| `crews` | vier Fahrer in vier Plätzen (Dauer 4,0 s), der Spieler 8 m neben dem ersten: Abstände 8,0 / 12,8 / 21,5 / 31,0 m | **die zwei nächsten** (8 und 12,8 m) spielen je 6 Klänge (Pegel 0,34 und 0,27, Schwenk +1,00 und +0,62); **die zwei anderen stumm**, obwohl der dritte (21,5 m, Pegel hätte 0,15 betragen) in Hörweite steht: 12 Marken als `unseen` gezählt (das Bild zeigt nur zwei Mannschaften) |
+| `coop_near` | echte Co-op-Sitzung (zwei Menschen, „START RACE“ gedrückt), der **zweite Mensch** im letzten Platz, der erste 12 m entfernt | 6 Klänge zu 0,75, ein `confirm` für den Wunsch des zweiten Menschen |
+| `coop_far` | dasselbe, der erste Mensch 179 m entfernt | **kein** Klang (6 Marken `unseen`: die Mannschaft ist dort nicht im Bild), der Wunsch (`confirm`) kommt |
+
+### 5.6 Das Rennen ohne Stopp und das natürliche Rennen
 
 Ein volles Rennen (Iron Chorus, 3 Runden, Headliner, Seed 731, mit Aufnahme): `AUDIO PLAYBACK PASS`, `AUDIO_PIT_COUNTS services=0 …` (keine KI hat gestoppt), kein Skriptfehler.
 
+**Drei natürliche Rennen in der Engine** (nichts gestellt, der Spieler von der KI gefahren, Headliner, Seed 731, `contact_probe.lua` Modus `race`, `RIFF_PIT`-Zeilen gezählt): Iron Chorus trocken (541 s), Razorline Riot trocken (504 s), Razorline Riot unter einer Regenfront (`rain_front`, Fahrbahnnässe 0,85; 504 s): in **keinem** hat ein KI-Fahrer gestoppt (0 `RIFF_PIT`-Zeilen, `services=0`, 0 Skriptfehler). Ein natürlicher KI-Stopp ist in diesen Rennen **selten** (die Stopps des Lua-Feldes aus S4-18/19 entstanden durch Reifenschaden bei Wandkontakten, die die Engine-KI nicht macht); **ein natürlicher Gegner-Stopp ist `NOT MEASURED`**, die gestellten Services (§5.3, §5.5) stehen dafür. Der Fixture hält die drei Läufe (`natural`).
+
+### 5.7 Der A/B der Lautheit
+`build/audio-evidence-s420/stop-new-unmatched.wav` spielt die sechs Klänge des echten Stopps mit den Radklängen **auf den alten Pegeln** (alle −12 dBFS Spitze), `stop-new.wav` mit den angeglichenen: derselbe Stopp, der einzige Unterschied ist der Pegel der drei Radklänge (die Spitze des Mixes −5,5 gegen −3,0 dBFS vor der gemeinsamen Anhebung); `stop-old.wav` ist der alte Stopp.
+
 ## 6. Vorher/Nachher und Prüfungen
 
-Siehe §2; Hörproben `build/audio-evidence-s420/stop-old.wav` / `stop-new.wav` (der echte Stopp, drei gegen sechs Klänge; ein Modell, Motor und Mischer fehlen; beide Dateien um denselben Betrag angehoben). Prüfungen am Ende des Pakets: `./tools/validate --quick` **PASS (812 Tests, 236 s)**; der Spielerstopp mit dem endgültigen Code noch einmal in der Engine: **dieselben Zeiten, dieselben sechs Klänge** (deterministisch); ein volles Rennen mit dem endgültigen Code `AUDIO PLAYBACK PASS`.
+Siehe §2; Hörproben `build/audio-evidence-s420/stop-old.wav` / `stop-new.wav` (der echte Stopp, drei gegen sechs Klänge; ein Modell, Motor und Mischer fehlen; beide Dateien um denselben Betrag angehoben). Prüfungen am Ende des Pakets: `./tools/validate --quick` **PASS (815 Tests, 278 s)**; der Spielerstopp mit dem endgültigen Code noch einmal in der Engine: **dieselben Zeiten, dieselben sechs Klänge** (deterministisch); ein volles Rennen mit dem endgültigen Code `AUDIO PLAYBACK PASS`.
 
 ## 7. Risiken und offene Punkte
 

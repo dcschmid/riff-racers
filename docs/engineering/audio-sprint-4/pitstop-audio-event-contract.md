@@ -75,9 +75,9 @@ Gemeinsam für alle: Quelle `kart.pit` (read-only), Bank `race`, `audio.play_wor
 
 | | Der Spieler (der eigene Service) | Ein anderer Fahrer |
 |---|---|---|
-| Pegel | **0,75**, nicht geschwenkt (die Mannschaft steht neben dem eigenen Kart) | `0,6 × (1 − d/32)²` (die Kurve aller Weltklänge, `listener.ambient`) vom verfolgten Kart; **unter 0,02 nicht gespielt** (ab etwa 26 m: eine Stimme für einen Klang, den niemand hört) |
+| Pegel | **0,75**, nicht geschwenkt (die Mannschaft steht neben dem eigenen Kart) | **`0,45 × (1 − d/32)`** vom verfolgten Kart, **linear** bis 0 bei 32 m: die Lautheit, die diese Mannschaften immer hatten (0,35 bei 7 m, 0,31 bei 10 m, 0,17 bei 20 m); **unter 0,02 nicht gespielt** (ab 30,6 m: eine Stimme für einen Klang, den niemand hört) |
 | Schwenk | 0 | aus dem Hörer (`listener.pan`), −1 links … +1 rechts |
-| Zu hören nur, wenn | der Service läuft | **die Mannschaft im Bild steht** (`M.visible`: die nächsten zwei Services innerhalb 90 m des verfolgten Karts und weniger als 36 m vor ihrem Platz, wie `pit_service.lua`); sonst vortäuschte der Ton eine Mannschaft, die nicht da ist |
+| Zu hören nur, wenn | der Service läuft **und die Mannschaft im Bild steht** (`M.visible`: die nächsten zwei Services innerhalb 90 m des verfolgten Karts und weniger als 36 m vor ihrem Platz, wie `pit_service.lua`): beim ersten Menschen immer, beim **zweiten Menschen im Co-op nur**, wenn sein Kart nahe dem ersten steht | dieselbe Regel; sonst vortäuschte der Ton eine Mannschaft, die nicht da ist |
 | Musik | tritt zurück (`duck`, Grund `pit_service`), unverändert | nie |
 
 Die vier Räder, die vier Techniker: **ein** Klang je Marke (die Bewegungen sind gleichzeitig, s. §1.3). Die Varianten spielen reihum (der Stimmen-Verteiler); die drei Klänge der Räder liegen seit S4-20 auf **einer Lautheit** mit `pit_wrench` (vorher 4,3 / 6,2 / 6,4 LU Spreizung innerhalb eines Klangs, `level_match.py`).
@@ -114,7 +114,7 @@ Die vier Räder, die vier Techniker: **ein** Klang je Marke (die Bewegungen sind
 | Ruckler: der Service springt von 0,1 auf 0,6 in einem Bild | nur der Augenblick innerhalb 0,25 s (die Räder an den Naben), drei ältere übersprungen |
 | Gehaltene Freigabe (`p.service` bleibt 1,0, `held`) | nichts wiederholt sich (jede Marke einmal je Service) |
 | Der Service endet ohne Stopp, ein neuer beginnt | der Zustand wird beim Verlassen von `PIT_SERVICING` gelöscht: ein neuer Service beginnt sauber |
-| Zwei Menschen (Co-op) | beide Services zu 0,75, die Musik tritt zurück, solange einer von ihnen im Service ist; der zweite Mensch hört nur, wenn seine Mannschaft im Bild steht (`pit_service.lua` legt sie nur nahe dem verfolgten Kart an: **Risiko**, §8) |
+| Zwei Menschen (Co-op) | jeder Mensch zu 0,75, **aber nur wo seine Mannschaft im Bild steht** (`pit_service.lua` legt sie nur nahe dem verfolgten Kart an): in der Engine gemessen, der zweite Mensch 12 m vom ersten: 6 Klänge; 179 m entfernt: keiner (6 Marken als `unseen` gezählt); der Wunsch (`confirm`) und die Musik (`duck`) folgen dem Menschen in beiden Fällen; **Anforderung** an Sprint 1/Racers: die Mannschaft des zweiten Menschen im Bild zeigen (A-18, §7) |
 | Ein Kart ohne `pit` (kein Boxenstopp im Rennen) | still, kein Fehler |
 | Pause | der Ton wird in der Pause nicht gerufen (die Sitzung kehrt vorher zurück); die Service-Uhr steht |
 | Eine Bank fehlt | der Dienst verweigert (`no_bank`), gezählt, keine Meldung |
@@ -127,15 +127,16 @@ Alle Marken, die der Ton braucht, **gibt es** (als Kanten von `service_motion.sa
 |---|---|---|
 | Ein **Bus-Ereignis je Zustandswechsel** (`pit_state{driver_id,from,to,bay,duration}`); bisher nur `print RIFF_PIT` | der Ton liest den Zustand jedes Bild: verlustfrei, aber Wunsch und Rücknahme müssen aus dem Zustand erraten werden | **Pit-Besitzer (Sprint 2 / Rennen):** ein Ereignis in `transit` (rein additiv); **nicht nötig** für S4-20 |
 | **Benannte Marken** als Daten in `service_motion.lua` (`M.MARKS`) | der Ton findet sie durch Abtasten der Kanäle (2000 Schritte beim Laden, einmal) | **Sprint 1 / Racers:** optional; die Namen und Werte stehen in §2, der Test hält sie an die Kanten |
-| Ein **Auswahl-Hilfsaufruf** der sichtbaren Services (`pit_service.selection(session)`) | der Ton wiederholt die Regel (90 m, 36 m, nächste zwei); zwei Dateien müssen gleich bleiben | **Sprint 1 / Racers:** optional; der Test `PictureRules` hält die Zahlen beider Dateien gleich |
+| Ein **Auswahl-Hilfsaufruf** der sichtbaren Services (`pit_service.selection(session)`) | der Ton wiederholt die Regel (90 m, 36 m, nächste zwei); zwei Dateien müssen gleich bleiben | **Sprint 1 / Racers:** optional; der Differenztest (`tests/audio_pit.lua` 4b) führt `pit_service.step` aus und hält beide Regeln gleich, `PictureRules` die Zahlen |
 | Eine **Zeitversetzung je Techniker** | gibt es nicht (alle vier Räder ein Takt) | nicht angefordert: ein versetzter Ton wäre eine nicht gezeigte Bewegung |
+| Die Mannschaft des **zweiten Menschen** im Co-op (nur nahe dem ersten Kart angelegt) | der zweite Mensch sieht und hört seinen Service nur, wenn er nahe dem ersten Kart steht | **Sprint 1 / Racers (A-18):** die Services aller Menschen zuerst zeigen, die nächsten Gegner danach, insgesamt weiter zwei (das Budget bleibt); der Ton folgt dann von selbst (`M.visible` spiegelt die Regel) |
 | **Kontakt-Marken im Clip** (der Frame, in dem ein Werkzeug die Mutter berührt) | der Clip hat dichte Schlüssel, keine benannten Ereignisse; die Fenster des Werkzeugs und die Geschwindigkeitsspitzen der Hände tragen die Marken | nicht angefordert |
 
 ## 8. Offene Punkte
 
 * **Nicht gehört.** Ob die sechs Klänge, ihre Lage (der Sitz-Klang und das Anziehen 0,04 bis 0,08 s auseinander) und die Pegel zusammen klingen, entscheidet nur das Ohr; Hörproben `build/audio-evidence-s420/stop-old.wav` / `stop-new.wav` (ein Modell).
-* **Co-op:** die Mannschaft des zweiten Menschen wird nur innerhalb von 90 m des **ersten** Karts angelegt (`pit_service.lua`, außerhalb dieses Pakets); dort ist auch der Ton stumm. `NOT TESTED` in der Engine (ein Co-op-Stopp).
-* **Gegner-Services in der Engine:** gemessen mit dem Fixture `pit_queue` und dem Spieler 7 m neben dem Platz (§ `07-pitstop-audio.md` 5.3), nicht in einem natürlichen Rennen: im Rennen von Iron Chorus (3 Runden, Headliner, Seed 731) hat keine KI einen Stopp gemacht (`AUDIO_PIT_COUNTS services=0`). Die Regel „nur die sichtbare Mannschaft“ ist an der Sitzung getestet, **nicht** mit zu vielen gleichzeitigen Services in der Engine (`NOT TESTED`).
+* **Co-op und mehrere Services in der Engine (gestellt):** ein echter Co-op-Lauf mit zwei Menschen, der zweite im Platz 10 (Boxenstand wie `pit_queue` ihn stellt): 12 m vom ersten Kart 6 Klänge, 179 m entfernt keiner; vier Gegner gleichzeitig in vier Plätzen, der Spieler 8 m daneben: die zwei nächsten (8 und 12,8 m) mit je 6 Klängen, die zwei anderen (21,5 m, in Hörweite, und 31 m) stumm (12 Marken `unseen`). **Nicht** gemessen: ein natürlicher Co-op-Stopp mit eigener Fahrt (der zweite Mensch hat in der Probe keine Eingabe) und ein natürlicher KI-Stopp: in drei natürlichen Rennen der Engine (Iron Chorus trocken, Razorline Riot trocken und unter Regenfront, je über 500 s) hat **kein** KI-Fahrer gestoppt (`07-pitstop-audio.md` §5.6).
+* **Die Regel des Bildes steht in zwei Dateien** (`pit_service.lua`, `pit.lua`): der Differenztest in `tests/audio_pit.lua` führt **die echte `pit_service.lua`** auf 600 zufälligen Szenen (7200 Karts) neben `pit.visible` aus und verlangt gleiche Entscheidungen; dazu die Zahlen als Prüfung (`PictureRules`). Eine gemeinsame Funktion wäre sauberer (Anforderung §7).
 * **`groove_ready` bei der Freigabe** (GM-PIT-09): ein Belohnungston aus dem Groove-System als Signal „los“; ob er passt oder ein eigener Klang gewünscht wird, ist eine Entscheidung des Inhabers (A-17).
 * **Rewind-Wiedergabe:** die Mannschaft der Wiedergabe (Sprint 3) hat keinen Ton; außerhalb der Ausnahme S4-E4.
 
@@ -143,8 +144,9 @@ Alle Marken, die der Ton braucht, **gibt es** (als Kanten von `service_motion.sa
 
 | Was | Wo |
 |---|---|
-| Marken = Kanten der sichtbaren Funktion; sechs Klänge in der Reihenfolge des Bildes bei 2 / 2,7 / 3,4 / 4 s; Spätstart, Ruckler, Wiederholung, gehaltene Freigabe, Pause, zweiter Service; AI-Crews nach Sicht und Entfernung; Wunsch, Rücknahme, Satzwahl; Musik | `tests/audio_pit.lua` (113 Prüfungen, beide Lua-Spuren in `tests/test_audio_pit_events.py`), 14 von 14 Gegenproben |
+| Marken = Kanten der sichtbaren Funktion; sechs Klänge in der Reihenfolge des Bildes bei 2 / 2,7 / 3,4 / 4 s; Spätstart, Ruckler, Wiederholung, gehaltene Freigabe, Pause, zweiter Service; AI-Crews nach Sicht und Entfernung; Wunsch, Rücknahme, Satzwahl; Musik | `tests/audio_pit.lua` (4367 Prüfungen, beide Lua-Spuren in `tests/test_audio_pit_events.py`; darin 4b: 600 Szenen gegen die echte `pit_service.lua`), 19 von 19 Gegenproben |
 | Der Clip der Techniker: Werkzeug und Hände an den Marken | `tests/test_audio_pit_events.py` `TechnicianClip` (aus der GLB) |
 | Regel des Bildes = Regel des Tons (90 m, 36 m, nächste zwei, `devcap_target`), Funktion der Bilder = Funktion der Marken | `PictureRules` |
 | Ein vollständiger Spielerstopp in der Engine (Zustände, Rennzeit, sechs Klänge, Wunsch, Reifenwechsel des Spiels zum selben Zeitpunkt wie der Sitz-Klang) | `tests/fixtures/pit_stop_engine_1_14_1.json`, Test `EngineStop` |
-| Die Mannschaft eines anderen Fahrers in der Engine (7 m, Pegel `0,6 × (1 − 7/32)²`, Schwenk) | derselbe Fixture, `ai_crew` |
+| Die Mannschaft eines anderen Fahrers in der Engine (7 m, Pegel `0,45 × (1 − 7/32)` = 0,35, Schwenk) | derselbe Fixture, `ai_crew` |
+| Vier gleichzeitige Services, ein Co-op-Stopp des zweiten Menschen nah und fern (gestellt, in der Engine) | derselbe Fixture, `staged` |

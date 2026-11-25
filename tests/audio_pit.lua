@@ -170,17 +170,32 @@ do
     check(owners[2]==2 and owners[3]==2 and owners[4]==nil and owners[5]==nil,"the AI crews at 10 and 15 m are heard (the loosening and the wheels off: 2 each), the third (20 m, in range) and the fourth are not ("..tostring(owners[4])..","..tostring(owners[5])..")")
     check(r.state.pit_audio.counts.unseen==2*0+2 or r.state.pit_audio.counts.unseen>=2,"the unseen crew is counted ("..r.state.pit_audio.counts.unseen..")")
     local g10,g20=r.cues[1],nil;for _,c in ipairs(r.cues) do if c.owner==3 then g20=c;break end end
-    check(near(g10.gain,pit.AI_GAIN*(1-10/pit.RANGE)^2,1e-9) and near(g20.gain,pit.AI_GAIN*(1-15/pit.RANGE)^2,1e-9) and g10.gain>g20.gain,"by the distance: the square of the way to 32 m, times "..pit.AI_GAIN)
+    check(near(g10.gain,.45*(1-10/32),1e-9) and near(g20.gain,.45*(1-15/32),1e-9) and g10.gain>g20.gain and pit.AI_GAIN==.45,"by the distance: linear to zero at 32 m, times 0.45: the loudness these crews had before (0.31 at 10 m, 0.24 at 15 m)")
     check(g10.pan<0 and g20.pan<0 and g10.pan>=-1,"and panned to the side the crew is on (a kart at yaw 0 looks along +z and +x is its LEFT, the listener model's own axis: "..string.format("%.2f",g10.pan)..")")
     r.done()
 end
--- a crew at 31 m is inside the range and would keep a level of 0.0006: nobody hears it, so no voice is spent on it
+-- a crew at 31 m is inside the range and keeps a level of 0.014: nobody hears it, so no voice is spent on it
 do
     local r=rig()
     local s=world({kart(0,0),kart(31,0,"PIT_SERVICING",0,3)},{true})
     for f=0,60 do s.karts[2].pit.service=.3*f/60;pit.step(r.state,s) end
-    check(#r.cues==0 and r.state.pit_audio.counts.far>=2,"a crew at 31 m (level "..string.format("%.4f",pit.AI_GAIN*(1-31/32)^2)..") makes no sound and is counted as far ("..r.state.pit_audio.counts.far..")")
-    check(pit.AUDIBLE==.02 and pit.AI_GAIN*(1-26/32)^2>=pit.AUDIBLE and pit.AI_GAIN*(1-27/32)^2<pit.AUDIBLE,"the floor (0.02) cuts between 26 and 27 m")
+    check(#r.cues==0 and r.state.pit_audio.counts.far>=2,"a crew at 31 m (level "..string.format("%.4f",pit.AI_GAIN*(1-31/32))..") makes no sound and is counted as far ("..r.state.pit_audio.counts.far..")")
+    check(pit.AUDIBLE==.02 and pit.AI_GAIN*(1-30/32)>=pit.AUDIBLE and pit.AI_GAIN*(1-31/32)<pit.AUDIBLE,"the floor (0.02) cuts between 30 and 31 m")
+    r.done()
+end
+-- the player's crew follows the picture too: in a co-op race the second human's crew is created only near the first kart (pit_service.lua), so a second human far away hears nothing of a crew that is not there
+do
+    local r=rig()
+    local s=world({kart(0,0),kart(500,0,"PIT_SERVICING",0,3)},{true,true})
+    for f=0,90 do s.karts[2].pit.service=.3*f/90;pit.step(r.state,s) end
+    check(#r.cues==0 and r.state.pit_audio.counts.unseen>=2,"the second human's service 500 m from the first kart: no crew in the picture, no sound ("..#r.cues.." sounds, "..r.state.pit_audio.counts.unseen.." unseen)")
+    check(#r.hooks==1 and r.hooks[1].active==true,"(the music still gives way: a human's service is a human's service)")
+    r.done()
+    r=rig()
+    s=world({kart(0,0),kart(40,0,"PIT_SERVICING",0,3)},{true,true})
+    for f=0,90 do s.karts[2].pit.service=.3*f/90;pit.step(r.state,s) end
+    local owners={};for _,c in ipairs(r.cues) do owners[c.owner]=true end
+    check(#r.cues==2 and owners[2] and near(r.cues[1].gain,.75) and near(r.cues[1].pan,0),"the second human 40 m from the first kart, crew in the picture: its service at the player's level ("..#r.cues..")")
     r.done()
 end
 -- an AI crew on the other side pans the other way
@@ -209,6 +224,43 @@ do
     check(#r.ui==4 and r.ui[4].id=="navigate" and r.state.pit_audio.counts.picks==1,"choosing the next set in the lane is one navigate (the first pick is no change)")
     check(r.state.pit_audio.counts.cues==0 and #r.cues==0,"none of it is a crew sound")
     r.done()
+end
+
+-- 4b. the rule of the picture, RUN: pit_service.lua M.step on random scenes creates a crew for exactly the services that pit.visible names (the rule stands in both files; this is the proof that it is one)
+do
+    local created=0
+    factory={create=function() created=created+1;return created end}
+    model={play_anim=function() end}
+    msg={url=function(_,id,component) return tostring(id).."#"..tostring(component) end}
+    vmath={vector3=function(x,y,z) return {x=x,y=y,z=z} end,vector4=function(x,y,z,w) return {x=x,y=y,z=z,w=w} end,quat=function() return {} end,quat_rotation_y=function() return {} end}
+    local real_go=go
+    go={set=function() end,set_position=function() end,set_rotation=function() end,set_scale=function() end,delete=function() end,PLAYBACK_LOOP_FORWARD=1,PLAYBACK_ONCE_FORWARD=2}
+    package.loaded["game.core.racers.pit_service"]=nil
+    local service=require "game.core.racers.pit_service"
+    local seed=20241125
+    local function rnd() seed=(seed*1103515245+12345)%2147483648;return seed/2147483648 end
+    local states={"RACING","PIT_REQUESTED","PIT_ENTRY","PIT_APPROACH","PIT_WAITING","PIT_STOPPED","PIT_SERVICING","PIT_RELEASE","PIT_EXIT","PIT_MERGE"}
+    local compared,shown,hidden=0,0,0
+    for scene=1,600 do
+        local karts,entries={}, {}
+        local count=2+math.floor(rnd()*11)
+        for i=1,count do
+            local state=states[1+math.floor(rnd()*#states)]
+            local stop=rnd()*200
+            karts[i]={x=(rnd()-.5)*220,z=(rnd()-.5)*220,y=.28,yaw=rnd()*6,vx=0,vz=0,pit={state=state,bay=math.floor(rnd()*4),stop=stop,s=stop-rnd()*60,service=rnd(),duration=3}}
+            entries[i]={wheels={1,2,3,4},wheel_factories={"a","b","c","d"},anchors={{-.9,.3,1.2},{.9,.3,1.2},{-.9,.3,-1.2},{.9,.3,-1.2}},kart_scale=1,compound="dry"}
+        end
+        local session={karts=karts,pit={anchors={bays={{x=0,z=0,yaw=0},{x=5,z=0,yaw=0},{x=10,z=0,yaw=0},{x=15,z=0,yaw=0}}}},track={pitlane={segments={}}},world={environment={sky={.1,.2,.3}}},devcap_target=rnd()<.3 and math.floor(1+rnd()*count) or nil}
+        service.step({entries=entries},session)
+        local expect=pit.visible(session)
+        for i=1,count do
+            local got=entries[i].service~=nil
+            check(got==(expect[i]~=nil),"scene "..scene..", kart "..i..": the picture shows a crew "..tostring(got).." and the sound says "..tostring(expect[i]~=nil))
+            compared=compared+1;if got then shown=shown+1 else hidden=hidden+1 end
+        end
+    end
+    check(shown>=200 and hidden>=3000,"the random scenes hold both: "..shown.." services in the picture, "..hidden.." karts without a crew ("..compared.." compared)")
+    go=real_go;package.loaded["game.core.racers.pit_service"]=nil
 end
 
 -- 5. the music and the counters ------------------------------------------------------------------------------------------------------------------------------------------------------------------
