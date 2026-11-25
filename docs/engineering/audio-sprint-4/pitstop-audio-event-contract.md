@@ -12,12 +12,12 @@ Kennzeichnung: **VERIFIED** = an Dateien/Code, an den Clips der Modelle oder an 
 |---|---|---|---|---|
 | `RACING` | normales Fahren | — | — | — |
 | `PIT_REQUESTED` | der Wunsch ist gestellt (Taste des Spielers, Entscheidung der KI), bis zur Gasse | HUD (Sprint 2) | — (nur `print RIFF_PIT`) | **confirm** beim Spieler (§3.1) |
-| `PIT_ENTRY`, `PIT_SPEED_LIMITED` | Einfahrt, Tempolimit | Abbremsen; **keine** Mannschaft | — | keiner (§4) |
+| `PIT_ENTRY`, `PIT_SPEED_LIMITED` | Einfahrt, Tempolimit | Abbremsen; **keine** Mannschaft | — | keiner (§4); **A-19:** Kante „Limiter rastet ein“ (erster begrenzter Zustand, stumm bis ein Klang registriert ist, 07-pitstop-audio.md §17) |
 | `PIT_APPROACH`, `PIT_WAITING` | Weg zum Platz, Warten auf einen freien Platz | die Mannschaft erscheint (`pit_service.lua` legt sie ab `PIT_APPROACH` an, `bay>0`) | — | keiner |
 | `PIT_STOPPED` | das Kart steht (Tempo < 0,8 m/s, Radius 2,5 m) | die Mannschaft steht schon | — | keiner (§4) |
 | **`PIT_SERVICING`** | der Service, `p.service` 0 bis 1 | **alle Handlungen von §2** | `tyres_fitted` bei 0,74 (der Reifenwechsel des Spiels) | **sechs Klänge** (§3.2) |
 | `PIT_RELEASE` | das Schild geht hoch (`chief_release`), 1,5 s | der Chef gibt frei | **`pit_release`** | **groove_ready** nur beim Spieler (§3.3) |
-| `PIT_EXIT`, `PIT_MERGE` | Ausfahrt, Einfädeln | die Mannschaft ist weg | **`pit_stop_done`** am Ende | keiner (§4) |
+| `PIT_EXIT`, `PIT_MERGE` | Ausfahrt, Einfädeln | die Mannschaft ist weg | **`pit_stop_done`** am Ende | keiner (§4); **A-19:** Kante „Limiter löst sich“ beim ersten Schritt von `PIT_MERGE` (stumm, §17) |
 
 Die Zustandswechsel sendet das Spiel **nicht** auf den Bus (nur `print RIFF_PIT state=...`, `pit/manager.lua:transit`): der Ton liest `kart.pit.state` in jedem Bild. Das ist verlustfrei, solange ein Zustand mindestens ein Bild dauert; der einzige Zustand, der in einem Bild verschwinden kann, ist `PIT_REQUESTED` bei einem Kart, das schon am Mund der Gasse steht (gemessen in der Engine: der QA-Stopp ist beim ersten Blick des Tons schon in `PIT_ENTRY`): der Wunsch wird deshalb am **Verlassen von `RACING`** erkannt (§3.1).
 

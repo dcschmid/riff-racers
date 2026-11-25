@@ -51,6 +51,10 @@ function M.new(session)
         result.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration,granted,taken)
             print(string.format("AUDIO_PIT %.3f,%d,%s,%s,%.3f,%.2f,%.4f,%s,%.2f,%s,%s",session.race.elapsed or 0,kart,marker,sound_id,gain,pan,service,pit_state,duration,tostring(granted),tostring(taken or false)))
         end
+        -- A-19, the pit limiter: the edges the player's kart makes (engaged, released), the state the audio saw them in, whether the game has a sound registered for them and whether the voice service gave one
+        result.on_pit_limiter=function(kart,event,sound_id,pit_state,registered,granted)
+            print(string.format("AUDIO_LIMITER %.3f,%d,%s,%s,%s,%s,%s",session.race.elapsed or 0,kart,event,sound_id,pit_state,tostring(registered),tostring(granted)))
+        end
         result.ambience.on_cue=function(hazard,stage,sound_id,gain) print(string.format("AUDIO_CUE %.3f,%s,%s,%s,%.3f",session.race.elapsed or 0,tostring(hazard),tostring(stage),tostring(sound_id),gain or 0)) end
     end
     result.debug={};return result
@@ -145,6 +149,8 @@ function M.step(state,session,dt)
             h.events,h.episodes,h.hits,h.walls,h.karts,h.props,h.stone,h.ice,h.deduped,h.held,h.escalated,h.scrape_starts,rk.events,rk.hits,rk.deduped,rk.held,r.heard,r.held,r.far))
         local pc=state.pit_audio and state.pit_audio.counts
         if pc then print(string.format("AUDIO_PIT_COUNTS services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d",pc.services,pc.cues,pc.heard,pc.refused,pc.masked,pc.taken,pc.late,pc.unseen,pc.far,pc.requests,pc.cancels,pc.picks)) end
+        local lc=state.pit_audio and state.pit_audio.limiter
+        if lc then print(string.format("AUDIO_LIMITER_COUNTS on=%d off=%d silent=%d refused=%d",lc.on,lc.off,lc.silent,lc.refused)) end
         if state.feedback2 then local h2=state.feedback2.contacts.counts;print(string.format("AUDIO_HITS2 events=%d episodes=%d hits=%d walls=%d karts=%d deduped=%d held=%d",h2.events,h2.episodes,h2.hits,h2.walls,h2.karts,h2.deduped,h2.held)) end
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide

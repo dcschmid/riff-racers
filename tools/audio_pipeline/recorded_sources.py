@@ -41,7 +41,10 @@ PIECES = {
     'crowd-start': dict(max_length_s=4.0, swell=True), 'crowd-last-lap': dict(max_length_s=4.0, swell=True), 'crowd-finish': dict(max_length_s=4.0, swell=True),
     'pit-wheel-off': dict(max_length_s=0.9, swell=False), 'pit-wheel-laydown': dict(max_length_s=0.9, swell=False), 'pit-wheel-fit': dict(max_length_s=0.9, swell=False),
     'con-stone-impact': dict(max_length_s=0.5, swell=False), 'con-ice-impact': dict(max_length_s=0.5, swell=False),
+    # A-19 (2026-11-25): the pit limiter. Budgets are mine: an engine that runs into its limit and one that is let go again, each about a second.
+    'pit-limiter-on': dict(max_length_s=1.5, swell=False), 'pit-limiter-off': dict(max_length_s=1.3, swell=False),
 }
+HEARD_NOTHING = ('pit-limiter',)                         # pieces the owner has not heard yet: no `owner_heard` in the ledger (the gate only takes heard cuts)
 # what the owner said after hearing the set (informal; `listening` stays 'pending' because only the quality gate S4-09 may pass a listening, and `approved` stays false)
 OWNER_HEARD = {'date': '2026-11-23', 'result': 'good', 'scope': 'all seven cuts, heard as listening/crowd-recorded-1', 'wording': 'ja die sind jetzt alle gut'}
 OWNER_HEARD_ONESHOTS = {'date': '2026-11-23', 'result': 'all fit', 'scope': 'all fifteen cuts, heard as listening/pit-contact-1', 'wording': 'ja passt alles'}
@@ -91,6 +94,15 @@ CUTS = [
          note='a longer glass crack, trimmed to 0.5 s'),
     dict(id='con-ice-impact-r3', piece='con-ice-impact', source='kenney-footstep_snow_001', start=0.0, length=0.37, fade_in=0.001, fade_out=0.03, kind='kenney', level='peak',
          note='a crunch of snow: the chips of an ice wall'),
+    # A-19: one-shots for the pit limiter, cut from two CC0 engine recordings. The windows were chosen from numbers (level, pitch track, ignition-cut dips), NOT by ear: the author has not heard them.
+    dict(id='pit-limiter-on-r1', piece='pit-limiter-on', source='369797', start=20.30, length=1.30, fade_in=0.02, fade_out=0.20, kind='natural attack',
+         note='a 2003 Impreza (uploader: "launch rev limiter") revving up from a quiet point (-31 dB) to the limit at about 4200 to 4500 rpm (the firing rate reads 140-150 Hz; two firings per revolution of a four-cylinder is my assumption); the fade-out is mine'),
+    dict(id='pit-limiter-on-r2', piece='pit-limiter-on', source='369797', start=21.85, length=1.20, fade_in=0.05, fade_out=0.30, kind='natural',
+         note='the same recording: the engine at the limit, three ignition cuts (dips of 6 dB or more at 21.95, 22.27, 22.66 s); it starts in the middle of the revs, so it has no attack'),
+    dict(id='pit-limiter-off-r1', piece='pit-limiter-off', source='369797', start=24.40, length=1.00, fade_in=0.05, fade_out=0.25, kind='natural',
+         note='the same recording: the last ignition cuts (24.48 to 24.81 s), then the revs fall back to idle at about 25.0 s'),
+    dict(id='pit-limiter-off-r2', piece='pit-limiter-off', source='651534', start=3.00, length=1.20, fade_in=0.08, fade_out=0.25, kind='natural trimmed',
+         note='a different engine (a V8, binaural, high-passed by the uploader): a throttle blip peaking at 3.4-3.6 s and falling away; the pair with the Impreza cuts is not one engine'),
 ]
 
 
@@ -182,6 +194,8 @@ def build(root, work):
                  'duration_s': measured['duration_s'], 'integrated_lufs': measured['integrated_lufs'] if measured['duration_s'] >= 0.4 else None, 'true_peak_dbtp': measured['true_peak_dbtp'], 'sample_peak_db': round(20 * np.log10(float(np.max(np.abs(seg * 10 ** (gain / 20))))), 1),
                  'screen': metrics, 'screen_flags': flags, 'source_author': src['author'], 'source_url': src['url'], 'license_url': src['license_url'],
                  'owner_heard': OWNER_HEARD if c['piece'].startswith('crowd') else OWNER_HEARD_ONESHOTS, 'listening': 'pending', 'approved': False}
+        if c['piece'].startswith(HEARD_NOTHING):
+            entry['owner_heard'] = None
         if c['piece'].startswith('crowd'):
             entry.pop('sample_peak_db')                          # keep the crowd entries exactly as recorded before the one-shot extension
         entries.append(entry)

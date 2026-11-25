@@ -119,9 +119,37 @@ function M.play(state,c,cue)
     if handle then c.heard=c.heard+1 else c.refused=c.refused+1 end
     if state.on_pit_cue then state.on_pit_cue(cue.kart,a.marker,a.sound,cue.gain,cue.pan,cue.service,"PIT_SERVICING",cue.duration,handle~=nil,taken) end
 end
+-- ---- the pit limiter (A-19) --------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- The speed cap of the lane (pit/manager.lua M.cap) binds a kart from the speed limit marker (state PIT_SPEED_LIMITED) to the end of the lane (PIT_MERGE, the last 2 m, then RACING). The player's own kart
+-- ENGAGES the limiter on the first step in a limited state and RELEASES it on the first step of PIT_MERGE. PIT_SPEED_LIMITED itself lasts ONE step in the real engine (PIT_APPROACH follows 0.01 s later), so the
+-- edge is "the first limited state seen", whichever it is. A kart seen first in PIT_MERGE (a session that began there) engaged nothing and releases nothing; a stop that leaves the limited states by another
+-- way than PIT_MERGE (the lane left for RACING) releases once. It is SILENT until the game has a registered sound `pit_limiter_on` / `pit_limiter_off` (S4-09 registers one after the owner's listening, A-19);
+-- every edge is counted either way (`silent`), so an engine run shows the edges without the sounds. Presentation only: it reads the state of the pit, it changes nothing.
+M.LIMITER={on="pit_limiter_on",off="pit_limiter_off"}
+M.LIMITER_GAIN=M.HUMAN_GAIN
+M.LIMITED={PIT_SPEED_LIMITED=true,PIT_APPROACH=true,PIT_WAITING=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true,PIT_EXIT=true,PIT_MERGE=true}
+local function limiter_counts() return {on=0,off=0,silent=0,refused=0} end
+local function limiter_step(state,mine,i,rec,now)
+    local phase,which=rec.limiter,nil
+    if phase==nil then
+        if M.LIMITED[now] and now~="PIT_MERGE" then rec.limiter="on";which="on" end
+    elseif phase=="on" then
+        if now=="PIT_MERGE" or not M.LIMITED[now] then rec.limiter="done";which="off" end
+    elseif not M.LIMITED[now] then rec.limiter=nil end            -- released: back on the track, the next stop engages again
+    if not which then return end
+    local sound,lc=M.LIMITER[which],mine.limiter
+    local registered=registry[sound]~=nil
+    local handle
+    if not registered then lc.silent=lc.silent+1
+    else
+        handle=audio.play_world(sound,{owner=i,gain=M.LIMITER_GAIN,pan=0})
+        if handle then lc[which]=lc[which]+1 else lc.refused=lc.refused+1 end
+    end
+    if state.on_pit_limiter then state.on_pit_limiter(i,which,sound,now,registered,handle~=nil) end
+end
 function M.step(state,session)
     local mine=state.pit_audio
-    if not mine then mine={karts={},counts=counts()};state.pit_audio=mine end
+    if not mine then mine={karts={},counts=counts(),limiter=limiter_counts()};state.pit_audio=mine end
     local c=mine.counts
     local visible=M.visible(session)
     local duck=false
@@ -142,6 +170,7 @@ function M.step(state,session)
             rec.pick=pick
         end
         rec.state=now
+        if human then limiter_step(state,mine,i,rec,now) end
         if p and now=="PIT_SERVICING" then
             local t=p.service or 0
             local duration=p.duration or 3

@@ -237,3 +237,44 @@ Die Klänge liegen also **nie nach dem Bild** (Grenze −0,5 Bilder), höchstens
 .cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s421d/menu --scenario none --probe menu --timeout 120
 .cache/ui-qa/bin/python tools/audio_pipeline/pit_sync.py check build/s421c/coopdrive/engine.log --kart 2
 ```
+
+### 17. A-19: der Boxenlimiter (Auftrag des Inhabers: „ja mach das bitte“, 2026-11-25)
+
+Gemeint war: zuerst freie CC0-Pakete suchen, dann das, was ohne dein Gehör möglich ist, vorbereiten. **Nichts davon ist im Spiel hörbar.** Es gibt jetzt vier ungehörte Kandidaten und einen Auslöser, der stumm bleibt, bis ein Klang registriert ist.
+
+**17.1 Der Auslöser (`game/core/audio/pit.lua`, `limiter_step`; VERIFIED in der Engine).** Der Limiter ist die Geschwindigkeitsgrenze der Gasse (`pit/manager.lua M.cap`). Das **eigene** Kart eines Menschen (Co-op: beide) rastet ein beim **ersten Schritt in einem begrenzten Zustand** (`PIT_SPEED_LIMITED` oder, wenn dieser Schritt nicht gesehen wurde, der nächste: `PIT_APPROACH`, `PIT_WAITING`, …) und löst sich beim **ersten Schritt von `PIT_MERGE`** (oder, wenn die Gasse anders verlassen wird, beim Verlassen der begrenzten Zustände). Ein Kart, das zuerst in `PIT_MERGE` gesehen wird, rastet nichts ein und löst nichts; eine zurückgenommene Anfrage vor der Gasse macht keine Kante; der zweite Stopp rastet wieder ein. Gegner machen nichts. **`PIT_SPEED_LIMITED` ist in der Engine nur einen Schritt lang** (2,47 s, `PIT_APPROACH` 0,01 s später); deshalb ist die Kante „der erste begrenzte Zustand“ und nicht der Zustand selbst.
+
+| Engine-Spielerstopp (`pit_stop_run.py run --scenario pitstop`, Defold 1.14.1, Seed 731) | Zeit | Zustand, den das Audio sah |
+|---|---|---|
+| Einrasten (`on`) | 2,467 s | `PIT_SPEED_LIMITED` (Zeitleiste des Spiels: 2,47 s) |
+| Lösen (`off`) | 24,750 s | `PIT_MERGE` (Zeitleiste: 24,75 s; `RACING` folgt bei 24,87 s, also 0,12 s später) |
+
+Beide Kanten sind in der Engine **stumm** (`registered=false`): das Spiel kennt keinen Klang `pit_limiter_on` / `pit_limiter_off`. Zähler (`AUDIO_LIMITER_COUNTS`): `on=0 off=0 silent=2 refused=0`. Sobald S4-09 einen Klang unter diesen Namen registriert, spielt der Auslöser ihn beim Spielerkart mit dem Pegel der eigenen Mannschaft (0,75), ohne Pan, mit dem Kart als Besitzer; ein abgewiesener Aufruf wird als `refused` gezählt. Entwicklerzeilen (nur mit `racing.audio_state=1`): `AUDIO_LIMITER t,kart,event,sound,zustand,registered,granted` und `AUDIO_LIMITER_COUNTS`. Die Mannschaftszähler (`AUDIO_PIT_COUNTS`) und die sechs Klänge des Service bleiben unverändert (Test: ein Stopp mit Limiter spielt `on`, die sechs Klänge in der Reihenfolge des Bildes, `off`).
+
+**17.2 Die Kandidaten (CC0, ungehört).** Quellen in `recorded-sources/sources.json` (Lizenz auf der Seite gelesen 2026-11-25, Herkunft mit `provenance_risk` je Quelle), Schnitte nur mit Ausschnitt, Blenden und Pegel (der vorhandene S4-07-Weg), im Kandidatenspeicher außerhalb des Repositorys: `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/pit-limiter-1/`.
+
+| Datei | Quelle | Fenster | Länge | LUFS | Spitze | was die Zahlen sagen |
+|---|---|---|---|---|---|---|
+| `pit_limiter_on_1.wav` | 369797 t33kno „subaru impreza … launch limiter“ (risk low-medium) | 20,30 s | 1,30 s | −16,0 | −6,5 dBTP | Hochdrehen aus einem leisen Punkt (−31 dB) bis an die Grenze; Anstieg in 70 ms |
+| `pit_limiter_on_2.wav` | dieselbe | 21,85 s | 1,20 s | −16,0 | −1,5 dBTP | am Limit, drei Zündungsunterbrechungen (Einbrüche ≥ 6 dB bei 21,95 / 22,27 / 22,66 s), kein Anstieg |
+| `pit_limiter_off_1.wav` | dieselbe | 24,40 s | 1,00 s | −16,5 | −1,0 dBTP | die letzten Unterbrechungen (24,48 bis 24,81 s), dann fällt die Drehzahl auf Leerlauf (um 25,0 s) |
+| `pit_limiter_off_2.wav` | 651534 overmedium „v8 engine rev“ (risk low) | 3,00 s | 1,20 s | −16,0 | −7,6 dBTP | ein Gasstoß mit Spitze bei 3,4 bis 3,6 s, fällt ab; **ein anderer Motor** (V8, binaural, vom Hochladenden hochpassgefiltert) |
+
+**Was ich nicht sagen kann:** wie sie klingen. Ich habe sie nicht gehört. Die Fenster sind aus Zahlen gewählt (Pegel, Tonhöhenverlauf, Einbrüche der Hüllkurve), nicht nach Gehör; „Limiter“ steht in der Beschreibung der Quelle (369797), nicht in meiner Messung. Die Umrechnung der Zündfrequenz (140 bis 150 Hz) in 4200 bis 4500 U/min nimmt einen Vierzylinder-Viertakter an. Ob ein Auto-Limiter in ein Kart-Spiel passt, ob `on_1` oder `on_2` und ob `off_1` (gleicher Motor) oder `off_2` (anderer Motor) besser zu den Motorschleifen des Spiels passt, entscheidest du. Die Pegelanpassung an die Gruppen (`level_match.py`) steht aus, bis ein Schnitt gewählt ist.
+
+**17.3 Was nach deinem Wort passiert (und nur dann).** (1) dein Hörergebnis je Datei in `recorded_sources.py` festhalten (heute `owner_heard: null`); (2) in `asset_gate.py` je Stück einen Eintrag `MOMENTS` (Klang `pit_limiter_on` / `pit_limiter_off`, Ordner `gameplay`, nicht positional, 1 Stimme, Priorität 70; Zahlen sind mein Vorschlag) und `apply-sfx` (der Schritt überspringt Stücke ohne gehörten Schnitt noch nicht und muss dafür angepasst werden); (3) `./tools/audio process`, Pegelgruppe, Lizenzzeile (L-Nummer; heute stehen die zwei Quellen nur im Register der Kandidaten, nicht in der Lizenzliste, weil nichts davon ausgeliefert wird); (4) Engine-Lauf mit `AUDIO_LIMITER … registered=true granted=true`.
+
+**17.4 Nachweise und Befehle.**
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/recorded_sources.py build      # 25 Schnitte, verify PASS (die 21 alten unverändert)
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_pit.lua     # 4413 Prüfungen (4392 vorher), Abschnitt 6 der Limiter
+./tools/defold build
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/a19/stop --scenario pitstop
+```
+
+Der Test `tests/audio_pit.lua` Abschnitt 6 prüft: kein Klang registriert und trotzdem zwei gezählte Kanten; Einrasten auf dem einen Schritt von `PIT_SPEED_LIMITED` und nicht früher (`PIT_ENTRY`); Lösen beim ersten Schritt von `PIT_MERGE`, nicht bei `PIT_EXIT`, nicht noch einmal bei `RACING`; ein zweiter Stopp; eine Abweisung wird gezählt; ein verpasstes `PIT_SPEED_LIMITED`; Verlassen ohne `PIT_MERGE`; zuerst in `PIT_MERGE` gesehen; zurückgenommene Anfrage; Gegner stumm, zweiter Mensch eigen; der Service daneben unverändert. **Gegenprobe:** zehn gezielte Fehler im Auslöser (zu früh einrasten, bei `PIT_EXIT` lösen, kein „fertig“-Zustand, Spielen ohne Registrierung, Gegner, kein Zurücksetzen, falscher Pegel, kein Besitzer, Abweisung nicht gezählt, nie lösen ohne `PIT_MERGE`) werden **10 von 10** erkannt. `test_audio_pit_events.py` bindet die Engine-Kanten an die Zeitleiste (±1 Bild) und prüft die Zeilen im Rekorder; `test_recorded_sources.py` prüft, dass die vier Kandidaten ungehört, nicht freigegeben und nicht im Spiel (`sounds.json` ohne `pit_limiter`) sind und dass das Tor sie nicht nimmt.
+
+**Nicht gemessen / nicht getestet:** der Limiter des **zweiten Menschen** im Co-op in der Engine (der Auslöser gilt für beide, im Lua-Test belegt, in der Engine nur für das erste Kart); wie ein Limiter-Klang neben der Motorschleife des Spiels wirkt (es gibt keinen Klang); die Tonhöhe der Motorschleife beim Einrasten.
+
+**Rollback:** den Commit zurücknehmen (Auslöser, Zähler, Kandidatenregister, Tests, Dokumente). Außerhalb des Repositorys: `listening/pit-limiter-1/` und die Quellordner `freesound-369797`, `freesound-651534` im Kandidatenspeicher löschen; das Spiel ändert sich dadurch nicht.

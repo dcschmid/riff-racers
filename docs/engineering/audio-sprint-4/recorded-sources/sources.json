@@ -1,8 +1,22 @@
 {
  "policy": "CC0 only (project precedent L31-L33 in 14-licenses.md); CC-BY would need credits, CC-BY-NC is not allowed in a commercial game",
- "provenance_checked": "2026-11-23: the description of every Freesound source page was read",
+ "provenance_checked": "2026-11-23: the description of every Freesound source page was read; 2026-11-25: the description of 369797 and 651534 was read (A-19)",
  "schema": "rr-recorded-sources/1",
  "sources": {
+  "369797": {
+   "author": "t33kno",
+   "file": "candidates/crowd-recorded/freesound-369797/freesound-369797-hq.mp3",
+   "file_sha256": "961283b9b434620b9497cd1c35a62064cf72c8ab5702448aba154681de401b9b",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-25",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author (A-19: a candidate for a pit limiter sound, nothing is wired).",
+   "preview_url": "https://cdn.freesound.org/previews/369/369797_6850406-hq.mp3",
+   "provenance_note": "Page text: \"2003 Impreza sounds, including start up - idle - launch rev limiter\" (uploaded 2016-12-03, 29.1 s, 481 downloads); a commenter thanks the uploader for \"a nice recording\". The page does not say who recorded it or how.",
+   "provenance_risk": "low-medium",
+   "retrieved": "2026-11-25",
+   "title": "subaru impreza start up-idle-launch limiter.wav",
+   "url": "https://freesound.org/people/t33kno/sounds/369797/"
+  },
   "397434": {
    "author": "FoolBoyMedia",
    "file": "candidates/crowd-recorded/freesound-397434/freesound-397434-hq.mp3",
@@ -44,6 +58,20 @@
    "retrieved": "2026-11-23",
    "title": "concert crowd cheering",
    "url": "https://freesound.org/people/fxcv/sounds/645337/"
+  },
+  "651534": {
+   "author": "overmedium",
+   "file": "candidates/crowd-recorded/freesound-651534/freesound-651534-hq.mp3",
+   "file_sha256": "65d7f1d60ecc276a48ea974a265bbee0715d6b2e0bd0081a45c57362a61a470c",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-25",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author (A-19: a candidate for a pit limiter sound, nothing is wired).",
+   "preview_url": "https://cdn.freesound.org/previews/651/651534_2396512-hq.mp3",
+   "provenance_note": "Page text: \"Throaty V8 engine blipping its throttle ... This recording was done with binaural mics, and will sound best on headphones ... File was edited for fade in/out, hi pass filter\" (uploaded 2022-09-25, 8.5 s, 925 downloads) - a recording made by the uploader. The car is not named.",
+   "provenance_risk": "low",
+   "retrieved": "2026-11-25",
+   "title": "v8 engine rev.wav",
+   "url": "https://freesound.org/people/overmedium/sounds/651534/"
   },
   "764164": {
    "author": "ShangusBurger",

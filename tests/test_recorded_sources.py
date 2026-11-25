@@ -45,8 +45,22 @@ class Register(unittest.TestCase):
             self.assertEqual(64, len(e['sha256']))
             self.assertNotIn('/home/', json.dumps(e))
             self.assertEqual(rs.CC0, e['license_url'])
-            expected = rs.OWNER_HEARD if e['piece'].startswith('crowd') else rs.OWNER_HEARD_ONESHOTS
+            expected = rs.OWNER_HEARD if e['piece'].startswith('crowd') else None if e['piece'].startswith(rs.HEARD_NOTHING) else rs.OWNER_HEARD_ONESHOTS
             self.assertEqual(expected, e['owner_heard'], e['id'])                                # informal owner result; the formal gate stays pending
+
+    def test_the_pit_limiter_candidates_are_unheard_and_cannot_reach_the_game(self):
+        limiter = [e for e in self.entries if e['piece'].startswith('pit-limiter')]
+        self.assertEqual({'pit-limiter-on': 2, 'pit-limiter-off': 2}, {p: sum(1 for e in limiter if e['piece'] == p) for p in ('pit-limiter-on', 'pit-limiter-off')})
+        for e in limiter:
+            self.assertIsNone(e['owner_heard'], e['id'])                                         # nobody has listened: no result is invented
+            self.assertEqual('pending', e['listening'])
+            self.assertFalse(e['approved'])
+            self.assertIn(e['source'], ('369797', '651534'))
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from audio_pipeline import asset_gate
+        self.assertFalse([c['id'] for c in asset_gate.approved_cuts() if c['piece'].startswith('pit-limiter')], 'the gate takes only cuts the owner has heard')
+        game = (ROOT / 'game/content/audio/sounds.json').read_text(encoding='utf-8')
+        self.assertNotIn('pit_limiter', game, 'nothing is registered in the game before the owner has listened (A-19)')
 
     def test_withdrawn_sources_are_documented_and_never_used(self):
         doc = json.loads(rs.SOURCES.read_text(encoding='utf-8'))

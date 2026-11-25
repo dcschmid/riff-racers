@@ -349,6 +349,19 @@ class EngineStop(unittest.TestCase):
         t = {e['event']: e['time'] for e in self.stop['timeline'] if e['event'] in ('PIT_SERVICING', 'PIT_RELEASE')}
         self.assertAlmostEqual(self.stop['duration_s'] + .5, t['PIT_RELEASE'] - t['PIT_SERVICING'], delta=.03, msg='the service duration plus the chief\'s check of 0.5 s (pitstop.json release_check)')
 
+    def test_the_limiter_edges_fall_on_the_states_of_the_real_stop(self):
+        lim = self.stop['limiter']
+        times = {e['event']: e['time'] for e in self.stop['timeline']}
+        self.assertEqual(['on', 'off'], [e['event'] for e in lim['edges']])
+        self.assertEqual(['PIT_SPEED_LIMITED', 'PIT_MERGE'], [e['state'] for e in lim['edges']], 'engaged on the one step of PIT_SPEED_LIMITED, released on the first step of PIT_MERGE')
+        self.assertAlmostEqual(times['PIT_SPEED_LIMITED'], lim['edges'][0]['t'], delta=1 / 60 + .006)
+        self.assertAlmostEqual(times['PIT_MERGE'], lim['edges'][1]['t'], delta=1 / 60 + .006)
+        self.assertGreater(times['RACING'] - lim['edges'][1]['t'], 0, 'released before the kart is back on the track')
+        self.assertLess(times['RACING'] - lim['edges'][1]['t'], .25, 'and not earlier than the last two metres of the lane')
+        self.assertTrue(all(e['kart'] == 1 and not e['registered'] and not e['granted'] for e in lim['edges']), 'the player kart only; no sound is registered, so nothing was asked of the voice service')
+        self.assertEqual({'on': 0, 'off': 0, 'silent': 2, 'refused': 0}, lim['counts'])
+        self.assertEqual(6, self.stop['counts']['cues'], 'the limiter is no crew sound: the six sounds of the service are the same')
+
     def test_the_request_and_the_counters(self):
         self.assertEqual(['request'], [r['marker'] for r in self.stop['requests']])
         self.assertEqual('confirm', self.stop['requests'][0]['sound'])
@@ -365,6 +378,9 @@ class Wiring(unittest.TestCase):
         self.assertIn('AUDIO_PIT %.3f,%d,%s,%s,%.3f,%.2f,%.4f,%s,%.2f,%s,%s', session)
         self.assertIn('AUDIO_PIT_COUNTS services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d', session)
         self.assertIn('require("game.core.audio.pit").step(state,session)', session)
+        self.assertIn('result.on_pit_limiter=function(kart,event,sound_id,pit_state,registered,granted)', session)
+        self.assertIn('AUDIO_LIMITER %.3f,%d,%s,%s,%s,%s,%s', session)
+        self.assertIn('AUDIO_LIMITER_COUNTS on=%d off=%d silent=%d refused=%d', session)
 
     def test_no_word_the_sprint3_guards_forbid(self):
         text = (ROOT / 'game/core/audio/pit.lua').read_text()

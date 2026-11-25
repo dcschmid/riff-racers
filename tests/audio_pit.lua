@@ -458,4 +458,126 @@ do
     r.done()
 end
 
+-- 6. the pit limiter (A-19): engaged on the first limited state, released on PIT_MERGE, silent until the game registers a sound ----------------------------------------------------------------
+do
+    local registry=require "game.content.audio.sounds"
+    check(registry.pit_limiter_on==nil and registry.pit_limiter_off==nil,"the game has no limiter sound registered: nothing may be heard of the limiter until the owner has listened (A-19)")
+    -- the states of one real stop, in the order of the engine run (tests/fixtures/pit_stop_engine_1_14_1.json): PIT_SPEED_LIMITED lasts ONE step, PIT_MERGE a few
+    local LANE={"RACING","PIT_REQUESTED","PIT_ENTRY","PIT_ENTRY","PIT_SPEED_LIMITED","PIT_APPROACH","PIT_APPROACH","PIT_STOPPED","PIT_SERVICING","PIT_SERVICING","PIT_RELEASE","PIT_EXIT","PIT_EXIT","PIT_MERGE","PIT_MERGE","PIT_MERGE","RACING","RACING"}
+    local function drive(r,s,i,lane)
+        local at=function(name) return name end
+        local seen={}
+        for n,name in ipairs(lane) do
+            r.now=r.now+DT
+            s.karts[i].pit.state=at(name);s.karts[i].pit.service=name=="PIT_SERVICING" and 0 or 0
+            pit.step(r.state,s)
+            seen[n]=#r.edges
+        end
+        return seen
+    end
+    local function limiter_rig()
+        local r=rig()
+        r.edges={}
+        r.state.on_pit_limiter=function(kart,event,sound,pit_state,registered,granted) r.edges[#r.edges+1]={kart=kart,event=event,sound=sound,state=pit_state,registered=registered,granted=granted,t=r.now} end
+        return r
+    end
+    -- no sound registered (the game today): the edges are seen and counted, nothing is asked of the voice service
+    do
+        local r=limiter_rig()
+        local s=world({kart(0,0)},{true})
+        local seen=drive(r,s,1,LANE)
+        check(#r.edges==2 and r.edges[1].event=="on" and r.edges[2].event=="off","one engage and one release per stop ("..#r.edges.." edges)")
+        check(r.edges[1].state=="PIT_SPEED_LIMITED" and seen[4]==0 and seen[5]==1,"engaged on the one step of PIT_SPEED_LIMITED, not before (PIT_ENTRY is not limited yet)")
+        check(r.edges[2].state=="PIT_MERGE" and seen[13]==1 and seen[14]==2,"released on the first step of PIT_MERGE, not at PIT_EXIT and not again at RACING")
+        check(#r.cues==0,"with no registered sound nothing is asked of the voice service")
+        local lc=r.state.pit_audio.limiter
+        check(lc.silent==2 and lc.on==0 and lc.off==0 and lc.refused==0,"the two edges are counted as silent ("..lc.silent..")")
+        check(not r.edges[1].registered and not r.edges[2].registered and not r.edges[1].granted,"and the hook says there was no sound")
+        check(#(r.log or {})==0 and r.state.pit_audio.counts.cues==0,"the limiter is not a crew sound: the service counters stay at zero when the kart is not served")
+        -- a second stop engages again
+        drive(r,s,1,LANE)
+        check(#r.edges==4 and r.edges[3].event=="on" and r.edges[4].event=="off","a second stop engages and releases again")
+        r.done()
+    end
+    -- sounds registered (a stub, as S4-09 would register approved files): played once each, at the player's level, owned by the kart, not panned
+    do
+        local r=limiter_rig()
+        registry.pit_limiter_on={category="sfx",bank="race",max_voices=1};registry.pit_limiter_off={category="sfx",bank="race",max_voices=1}
+        local s=world({kart(0,0)},{true})
+        drive(r,s,1,LANE)
+        registry.pit_limiter_on=nil;registry.pit_limiter_off=nil
+        check(#r.cues==2 and r.cues[1].id=="pit_limiter_on" and r.cues[2].id=="pit_limiter_off","engaged and released are two sounds in that order ("..#r.cues..")")
+        check(near(r.cues[1].gain,pit.HUMAN_GAIN) and r.cues[1].pan==0 and r.cues[1].owner==1 and r.cues[2].owner==1,"at the player's level, not panned, owned by the player's kart")
+        check(r.edges[1].registered and r.edges[1].granted and r.edges[2].registered and r.edges[2].granted,"the hook says both were asked and heard")
+        local lc=r.state.pit_audio.limiter
+        check(lc.on==1 and lc.off==1 and lc.silent==0 and lc.refused==0,"counted: one on, one off")
+        r.done()
+    end
+    -- a refusal of the voice service is counted, not hidden
+    do
+        local r=limiter_rig();r.refuse=true
+        registry.pit_limiter_on={category="sfx",bank="race",max_voices=1};registry.pit_limiter_off={category="sfx",bank="race",max_voices=1}
+        local s=world({kart(0,0)},{true})
+        drive(r,s,1,LANE)
+        registry.pit_limiter_on=nil;registry.pit_limiter_off=nil
+        local lc=r.state.pit_audio.limiter
+        check(lc.refused==2 and lc.on==0 and lc.off==0 and not r.edges[1].granted,"two refused voices are counted as refused ("..lc.refused..")")
+        r.done()
+    end
+    -- the first limited state the audio sees is PIT_APPROACH (a step of PIT_SPEED_LIMITED was not seen): engaged there, once
+    do
+        local r=limiter_rig()
+        local s=world({kart(0,0)},{true})
+        drive(r,s,1,{"RACING","PIT_ENTRY","PIT_APPROACH","PIT_APPROACH","PIT_SERVICING","PIT_RELEASE","PIT_EXIT","PIT_MERGE","RACING"})
+        check(#r.edges==2 and r.edges[1].state=="PIT_APPROACH" and r.edges[2].state=="PIT_MERGE","a missed PIT_SPEED_LIMITED engages on the first limited state seen ("..tostring(r.edges[1] and r.edges[1].state)..")")
+        r.done()
+    end
+    -- a queue that gives up waiting in the lane still goes out through PIT_EXIT and PIT_MERGE; a kart that leaves the limited states by RACING directly releases once
+    do
+        local r=limiter_rig()
+        local s=world({kart(0,0)},{true})
+        drive(r,s,1,{"RACING","PIT_ENTRY","PIT_SPEED_LIMITED","PIT_WAITING","PIT_WAITING","RACING","RACING"})
+        check(#r.edges==2 and r.edges[2].event=="off" and r.edges[2].state=="RACING","a kart that leaves the limited states without PIT_MERGE releases once, at RACING")
+        -- a kart seen first in PIT_MERGE engaged nothing and releases nothing
+        local r2=limiter_rig()
+        local s2=world({kart(0,0)},{true})
+        drive(r2,s2,1,{"PIT_MERGE","PIT_MERGE","RACING","RACING"})
+        check(#r2.edges==0,"a kart first seen in PIT_MERGE makes no edge")
+        -- a request taken back before the lane never engages
+        local r3=limiter_rig()
+        local s3=world({kart(0,0)},{true})
+        drive(r3,s3,1,{"RACING","PIT_REQUESTED","RACING","RACING"})
+        check(#r3.edges==0,"a request taken back before the lane makes no edge")
+        r.done();r2.done();r3.done()
+    end
+    -- another racer's lane makes no sound of the player's limiter; the second human has its own
+    do
+        local r=limiter_rig()
+        local s=world({kart(0,0),kart(10,0),kart(20,0)},{true,false,true})
+        for n,name in ipairs(LANE) do
+            r.now=r.now+DT
+            for i=1,3 do s.karts[i].pit.state=name end
+            pit.step(r.state,s)
+        end
+        local per={}
+        for _,e in ipairs(r.edges) do per[e.kart]=(per[e.kart] or 0)+1 end
+        check(per[1]==2 and per[2]==nil and per[3]==2,"both humans engage and release, the AI does not")
+        r.done()
+    end
+    -- the limiter beside a complete service changes nothing of the six sounds of the crew
+    do
+        local r=limiter_rig()
+        registry.pit_limiter_on={category="sfx",bank="race",max_voices=1};registry.pit_limiter_off={category="sfx",bank="race",max_voices=1}
+        local s=world({kart(0,0)},{true})
+        for _,name in ipairs({"PIT_ENTRY","PIT_SPEED_LIMITED","PIT_APPROACH","PIT_STOPPED"}) do s.karts[1].pit.state=name;pit.step(r.state,s) end
+        serve(r,s,1,3,30)
+        for _,name in ipairs({"PIT_RELEASE","PIT_EXIT","PIT_MERGE","RACING"}) do s.karts[1].pit.state=name;pit.step(r.state,s) end
+        registry.pit_limiter_on=nil;registry.pit_limiter_off=nil
+        local ids={};for _,c in ipairs(r.cues) do ids[#ids+1]=c.id end
+        check(table.concat(ids,",")=="pit_limiter_on,pit_wrench,pit_wheel_off,pit_wheel_laydown,pit_wheel_fit,pit_mount,pit_wrench,pit_limiter_off","engaged, the six sounds of the service in the order of the picture, released ("..table.concat(ids,",")..")")
+        check(r.state.pit_audio.counts.cues==6 and r.state.pit_audio.counts.services==1,"the service counters count the crew only")
+        r.done()
+    end
+end
+
 print("AUDIO PIT PASS: "..checks.." checks")

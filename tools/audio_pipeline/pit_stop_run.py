@@ -45,10 +45,20 @@ def parse(log):
     for line in log.splitlines():
         if 'AUDIO_PIT_COUNTS' in line:
             counts = {k: int(v) for k, v in re.findall(r'(\w+)=(\d+)', line.split('AUDIO_PIT_COUNTS', 1)[1])}
+    limiter = []                                   # A-19: the edges of the pit limiter (game/core/audio/pit.lua): t,kart,event,sound,state the audio saw,registered,granted
+    for line in log.splitlines():
+        m = re.search(r'AUDIO_LIMITER (\d[^ ]*)$', line)
+        if m:
+            f = m.group(1).split(',')
+            limiter.append({'t': float(f[0]), 'kart': int(f[1]), 'event': f[2], 'sound': f[3], 'state': f[4], 'registered': f[5] == 'true', 'granted': f[6] == 'true'})
+    limiter_counts = None
+    for line in log.splitlines():
+        if 'AUDIO_LIMITER_COUNTS' in line:
+            limiter_counts = {k: int(v) for k, v in re.findall(r'(\w+)=(\d+)', line.split('AUDIO_LIMITER_COUNTS', 1)[1])}
     qa = [l.split('QA_SCENARIO ', 1)[1] for l in log.splitlines() if 'QA_SCENARIO ' in l]
     probe = [l.split('DEBUG:SCRIPT: ', 1)[1].strip() for l in log.splitlines() if 'CONTACT_PROBE ' in l or 'ABORT_CHECK' in l or 'CONTACT_PROBE_DONE' in l or 'AUDIO_STOP' in l or 'MUSIC_RESET' in l or 'MENU ' in l]
     errors = [l.strip()[:200] for l in log.splitlines() if 'ERROR:SCRIPT' in l or 'ERROR:GAMESYS' in l or 'ERROR:RESOURCE' in l]
-    return {'cues': cues, 'states': states, 'counts': counts, 'qa': qa, 'probe': probe, 'errors': errors}
+    return {'cues': cues, 'states': states, 'counts': counts, 'limiter': limiter, 'limiter_counts': limiter_counts, 'qa': qa, 'probe': probe, 'errors': errors}
 
 
 def cmd_run(args):
@@ -76,6 +86,10 @@ def cmd_run(args):
     print('cues: %d, counts %s, errors %d' % (len(result['cues']), result['counts'], len(result['errors'])))
     for c in result['cues']:
         print('  t=%7.3f kart %d %-10s %-18s gain %.2f pan %+.2f service %.3f (%s, %.2f s)%s' % (c['t'], c['kart'], c['marker'], c['sound'], c['gain'], c['pan'], c['service'], c['state'], c['duration'], '' if c.get('granted') in (None, True) else '  REFUSED'))
+    for e in result['limiter']:
+        print('  limiter t=%7.3f kart %d %-4s in %-17s registered=%s granted=%s' % (e['t'], e['kart'], e['event'], e['state'], e['registered'], e['granted']))
+    if result['limiter_counts'] is not None:
+        print('  limiter counts %s' % result['limiter_counts'])
     for line in result['probe']:
         print('  ' + line[:230])
     return 0 if result['cues'] and not result['errors'] else 1

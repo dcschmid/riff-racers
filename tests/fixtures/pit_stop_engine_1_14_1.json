@@ -1148,5 +1148,35 @@
    "AUDIO_STOP pit_voices before=1 after=0 voices_after=2",
    "MUSIC_RESET preserve=true ducks_before=[pit_service] duck_before=0.708 ducks_after=[] duck_after=1.000"
   ]
+ },
+ "limiter": {
+  "note": "A-19: the edges of the pit limiter in the real engine on the same stop (same seed, same scenario; game/core/audio/pit.lua limiter_step). No sound is registered in the game, so both edges are silent (registered=false); the point is WHEN they fall: the first step of PIT_SPEED_LIMITED (one step long in the engine) and the first step of PIT_MERGE.",
+  "edges": [
+   {
+    "t": 2.467,
+    "kart": 1,
+    "event": "on",
+    "sound": "pit_limiter_on",
+    "state": "PIT_SPEED_LIMITED",
+    "registered": false,
+    "granted": false
+   },
+   {
+    "t": 24.75,
+    "kart": 1,
+    "event": "off",
+    "sound": "pit_limiter_off",
+    "state": "PIT_MERGE",
+    "registered": false,
+    "granted": false
+   }
+  ],
+  "counts": {
+   "on": 0,
+   "off": 0,
+   "silent": 2,
+   "refused": 0
+  },
+  "recorded": "pit_stop_run.py run --scenario pitstop, 2026-11-25, on the archive built from the A-19 working tree"
  }
 }
