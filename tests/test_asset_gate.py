@@ -100,8 +100,11 @@ class Gate(unittest.TestCase):
         self.assertIsNone(music_json['tracks']['iron_chorus']['final_lap'])                         # no compatible take for this track
         for t in ('razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'):
             self.assertEqual('%s_final_lap' % t, music_json['tracks'][t]['final_lap'])
-        lua = ''.join(p.read_text() for p in (ROOT / 'game/core').rglob('*.lua') if 'pit_wheel_off' in p.read_text() or 'wall_stone_hit' in p.read_text() or 'crowd_start_swell' in p.read_text())
-        self.assertEqual('', lua)                                                                     # the triggers belong to S4-19, S4-20, S4-27
+        lua = ''.join(p.read_text() for p in (ROOT / 'game/core').rglob('*.lua') if 'pit_wheel_off' in p.read_text() or 'crowd_start_swell' in p.read_text())
+        self.assertEqual('', lua)                                                                     # the triggers belong to S4-20, S4-27 (the wall sounds wall_stone_hit / wall_ice_hit were wired by S4-19: contact.lua STYLES)
+        contact = (ROOT / 'game/core/audio/contact.lua').read_text()
+        self.assertIn('sound="wall_stone_hit"', contact)
+        self.assertIn('sound="wall_ice_hit"', contact)
 
 
 class Qa(unittest.TestCase):

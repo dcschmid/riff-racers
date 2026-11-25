@@ -59,7 +59,7 @@ class Wiring(unittest.TestCase):
             self.assertFalse(sounds[name]['loop'], name)
         self.assertTrue(sounds['airtime']['loop'])
         session = (ROOT / 'game/core/audio/session.lua').read_text()
-        self.assertIn('air=air.new(session)', session)
+        self.assertIn('air=air.new(session,near)', session)
         self.assertIn('AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d accents=%d splashes=%d', session)
         feedback = (ROOT / 'game/core/audio/feedback.lua').read_text()
         self.assertIn('air.landing(state.air,id,d.airtime,d.impact_speed,session.race.elapsed)', feedback)

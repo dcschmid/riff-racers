@@ -2,6 +2,8 @@ local audio=require "game.core.audio.service"
 local engine=require "game.core.audio.engine"
 local feedback=require "game.core.audio.feedback"
 local air=require "game.core.audio.air"
+local contact=require "game.core.audio.contact"
+local rivals=require "game.core.audio.rivals"
 local ambience=require "game.core.audio.ambience"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
@@ -21,12 +23,26 @@ function M.new(session)
     audio.music_hook("race_start")
     audio.attach("race","main:/main#");if M.bank then audio.attach(M.bank,"main:/main#") end
     local shared={discovered={},remix={},routes={}}
-    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),tyres=tyre_audio.new(session),air=air.new(session),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
+    -- the other karts' jumps, landings and crashes share one budget of cues near the player (rivals.lua)
+    local near=rivals.new(session)
+    local result={engine=engine.new(session),feedback=feedback.bind(session,1,shared),ambience=ambience.new(session),weather=weather_audio.new(session),tyres=tyre_audio.new(session),air=air.new(session,near),crash=contact.bind_rivals(session,near),time=0,update_peak=0,update_sum=0,updates=0,buckets={0,0,0,0,0,0,0}}
     if session.mode=="coop" then result.engine2=engine.new(session,2);result.feedback2=feedback.bind(session,2,shared) end
     -- Read-only driving state of the human karts (S4-10): the adapter owns its snapshot, the kart is never written. Consumers (S4-11 and later) read state.drive[id].s.
     result.drive={[1]=drive_state.new()};result.drive_ctx={}
     if session.mode=="coop" then result.drive[2]=drive_state.new() end
     result.record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1";result.record_clock=0;result.record_time=0
+    -- S4-19, the same dev switch: every contact of every kart as the bus carries it, one AUDIO_CONTACT line each (never in a release): time (race clock), event, driver, kind, contact id, impact speed,
+    -- tangent speed, the other kart, the driver's speed and road node (the wall's material follows from the node), the contact normal. The fixtures tests/fixtures/audio_contact_engine_*.csv are cut from it.
+    if result.record then
+        local events=require "game.core.audio.events"
+        local function line(event) return function(d)
+            local k=session.karts and session.karts[d.driver_id] or {}
+            print(string.format("AUDIO_CONTACT %.3f,%s,%s,%s,%s,%.3f,%.3f,%s,%.2f,%s,%.3f,%.3f",session.race.elapsed or 0,event,tostring(d.driver_id),tostring(d.kind),tostring(d.contact_id or "-"),d.impact_speed or 0,d.tangent_speed or 0,
+                tostring(d.other_id or "-"),k.speed or 0,tostring(k.track_node or "-"),d.nx or 0,d.nz or 0))
+        end end
+        events.on(session.bus,"wall_contact",line("wall_contact"))
+        events.on(session.bus,"significant_collision",line("significant_collision"))
+    end
     result.debug={};return result
 end
 function M.step(state,session,dt)
@@ -52,6 +68,7 @@ function M.step(state,session,dt)
     local drive1,drive2=state.drive[1],state.drive[2]
     engine.step(state.engine,session,dt,drive1 and drive1.s);feedback.step(state.feedback,session,dt,state.weather)
     if state.engine2 then engine.step(state.engine2,session,dt,drive2 and drive2.s);feedback.step(state.feedback2,session,dt,state.weather) end
+    state.crash.step(session.race.elapsed)
     ambience.step(state.ambience,session,dt)
     weather_audio.step(state.weather,session,dt,state.feedback.surface,state.feedback.slide)
     tyre_audio.step(state.tyres,session,dt)
@@ -111,6 +128,11 @@ function M.step(state,session,dt)
         -- jumps, flight and landings (S4-18): what the player's cues did (take-offs and landings played, edge hops dropped, touch-downs held back inside the quiet gap, flight loops started) and the rivals'
         local g,rv=fb.air,state.air
         print(string.format("AUDIO_AIR takeoffs=%d landings=%d dropped=%d debounced=%d flights=%d level=%.2f rivals heard=%d held=%d far=%d accents=%d splashes=%d",g.takeoffs,g.landings,g.dropped,g.debounced,fb.flight.started,fb.flight.level,rv.heard,rv.held,rv.far,g.accents,g.splashes))
+        -- contacts (S4-19): the events the physics sent, the knocks they came to, what was held back (the same press again, a clank inside the cooldown, below the light class) and what the rivals' crashes did
+        local h,r=fb.contacts.counts,state.crash.heard
+        local rk={events=0,hits=0,deduped=0,held=0};for _,s in pairs(state.crash.karts) do for key in pairs(rk) do rk[key]=rk[key]+s.counts[key] end end
+        print(string.format("AUDIO_HITS events=%d episodes=%d hits=%d walls=%d karts=%d props=%d stone=%d ice=%d deduped=%d held=%d escalated=%d scrapes=%d rivals events=%d hits=%d deduped=%d held=%d heard=%d budget_held=%d far=%d",
+            h.events,h.episodes,h.hits,h.walls,h.karts,h.props,h.stone,h.ice,h.deduped,h.held,h.escalated,h.scrape_starts,rk.events,rk.hits,rk.deduped,rk.held,r.heard,r.held,r.far))
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide
         print(string.format("AUDIO_DRIFT drifts=%d resumes=%d starts=%d level=%.2f tier=%.2f wet=%.2f active=%s loop=%s",sd.drifts,sd.resumes,fb.drift_starts,sd.level,sd.tier_level,fb.drift_wet or 1,tostring(sd.active),tostring(fb.loops.drift_loop~=nil)))

@@ -56,9 +56,9 @@ def flat_straight(track, need=6):
     raise SystemExit('no flat straight run of %d nodes' % need)
 
 
-def trials(track_id, kind='cross'):
+def trials(track_id, kind='cross', node=None):
     track = json.loads((ROOT / surface_matrix.track_file(track_id)).read_text())
-    start, length = flat_straight(track)
+    start, length = flat_straight(track) if node is None else (node, 6)      # `node`: drive at a given road node (S4-19: the Cathedral's stone stretches)
     points = track['points']
     p = points[start]
     yaw = heading(points, start)
@@ -125,8 +125,8 @@ def parse(log):
             'done': 'COLLISION_PROBE_DONE' in log}
 
 
-def run_track(track_id, out, kind, wave=False):
-    items, where = trials(track_id, kind)
+def run_track(track_id, out, kind, wave=False, contacts=False, node=None):
+    items, where = trials(track_id, kind, node)
     folder = Path(out) / track_id
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / 'trials.json'
@@ -134,6 +134,8 @@ def run_track(track_id, out, kind, wave=False):
     configs = ['racing.boot_mode=race', 'racing.collision_probe=%s' % path, 'physics.max_fixed_timesteps=8', 'engine.max_time_step=0.2', 'racing.audio_debug=1', 'racing.preferences=audio_probe',
                'racing.track=' + track_id, 'racing.race_seed=731', 'racing.difficulty=headliner', 'display.width=640', 'display.height=360', 'engine.run_while_iconified=1', 'profiler.port=0']
     env = {'VK_DRIVER_FILES': RADEON_ICD, 'VK_ICD_FILENAMES': RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2'}
+    if contacts:
+        configs.append('racing.audio_state=1')          # the dev recorder: AUDIO_STATE rows and, since S4-19, one AUDIO_CONTACT line per contact event
     if wave:
         # the mix the engine's own OpenAL Soft produces, written to a WAV file (the kerb loop is decoded and mixed by the real sound thread)
         conf = folder / 'alsoft.conf'
@@ -202,7 +204,7 @@ def cmd_run(args):
     out.mkdir(parents=True, exist_ok=True)
     document = {'tracks': {}}
     for track_id in args.tracks.split(','):
-        result = run_track(track_id, out, args.kind, args.wave)
+        result = run_track(track_id, out, args.kind, args.wave, args.contacts, args.node)
         document['tracks'][track_id] = result
         g = result['ground'] or {}
         print('%-17s trials %d/%d raw material changes %s, absorbed %s, class changes %s, starts %s, errors %d' % (track_id, result['trials_finished'], len(result['trials']), g.get('raw'),
@@ -223,6 +225,8 @@ def main(argv=None):
     run.add_argument('--out', required=True)
     run.add_argument('--tracks', default=','.join(surface_matrix.IDS))
     run.add_argument('--kind', choices=['cross', 'graze', 'follow'], default='cross', help='cross: over the edge onto the ground; graze: a shallow touch of the kerb with a counter-steer; follow: the game pilot on lanes along the road edge')
+    run.add_argument('--node', type=int, default=None, help='drive at this road node instead of the longest flat straight (the wall material follows the node: Cathedral nodes 24-63 are stone)')
+    run.add_argument('--contacts', action='store_true', help='also record every contact event of the run (racing.audio_state=1: AUDIO_CONTACT lines in the engine log)')
     run.add_argument('--wave', action='store_true', help='also write the mix of the engine\'s own sound thread to <out>/<track>/mix.wav (OpenAL Soft wave driver)')
     weather = sub.add_parser('weather')
     weather.add_argument('--out', required=True)

@@ -656,9 +656,9 @@
   },
   {
    "candidate": "no",
-   "coverage": "PARTIAL",
+   "coverage": "COVERED",
    "gap_id": "GM-CON-06",
-   "priority": "P1",
+   "priority": "-",
    "trigger_detail": [
     "bus:hazard_hit -> 1 emit site(s), first game/core/track/gimmicks.lua:76"
    ],
@@ -666,7 +666,7 @@
   },
   {
    "candidate": "no",
-   "coverage": "GAP",
+   "coverage": "DEFERRED",
    "gap_id": "GM-CON-07",
    "priority": "P2",
    "trigger_detail": [
@@ -1044,16 +1044,16 @@
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 30,
-   "DEFERRED": 9,
-   "GAP": 9,
-   "PARTIAL": 9,
+   "COVERED": 31,
+   "DEFERRED": 10,
+   "GAP": 8,
+   "PARTIAL": 8,
    "UNUSED": 1
   },
   "by_priority": {
-   "-": 31,
+   "-": 32,
    "P0": 2,
-   "P1": 11,
+   "P1": 10,
    "P2": 16
   },
   "candidates_conditional": [

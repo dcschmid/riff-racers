@@ -50,8 +50,9 @@ assert(contact.landing_class({airtime=.03,impact_speed=.7})==nil)
 assert(contact.landing_class({airtime=.4,impact_speed=4})=='medium')
 assert(contact.landing_class({airtime=1,impact_speed=7})=='heavy')
 local state=contact.new();local count=played
-contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},0)
-for i=1,60 do contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},i/60) end
+-- (S4-19) a hit is recorded by `hit` and decided by `step` (one knock per press, whatever the physics sends: tests/audio_contact.lua holds the rest)
+contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},0);contact.step(state,0)
+for i=1,60 do contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},i/60);contact.step(state,i/60) end
 assert(played==count+1,'sustained contact repeats impact')
 local p={profile=require('game.content.audio.engines').standard,speed=0,throttle=0}
 local k={speed=45,throttle=1,boost_time=0,grounded=true}

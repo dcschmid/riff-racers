@@ -12,7 +12,7 @@ local participants=require "game.core.race.participants"
 function M.bind(session,id,shared)
     id=id or 1;shared=shared or {discovered={},remix={},routes={}}
     local mix=session.mode=="coop" and require("game.content.foundation.coop").vehicle_mix_gain or 1
-    local state={id=id,mix=mix,shared=shared,contacts=contact.new(id,mix),loops={},drifting=false,boosting=false,phase="ready",laps=0,groove=0,discovered={},
+    local state={id=id,mix=mix,shared=shared,contacts=contact.new(id,mix,{style=contact.style_resolver(session,id)}),loops={},drifting=false,boosting=false,phase="ready",laps=0,groove=0,discovered={},
         ground=ground.new(),slide=slide.new(),air=air.gate_new(),flight=air.flight_new(),drift_starts=0,metal=track_material.metal_set(session.world),rolling={},starts={},changes=0,raw=0}
     local function on(event,callback)
         events.on(session.bus,event,function(data) if data.driver_id==id then callback(data) end end)
@@ -42,6 +42,7 @@ function M.bind(session,id,shared)
     end)
     -- a landing that hits an authored zone: the accent of a perfect one, a little after the thud
     on("jump_landing",function(d) air.zone(state.air,d.quality,session.race.elapsed) end)
+    -- a press against a wall or a collision with a kart: contact.lua records it (one press is one knock, whatever the contact id, however many events the physics sends); `contact.step` plays it
     on("wall_contact",function(d) contact.hit(state.contacts,d,session.race.elapsed) end)
     on("significant_collision",function(d) if d.kind~="barrier" then contact.hit(state.contacts,d,session.race.elapsed) end end)
     on("remix_activated",function() play("amplify_start");shared.remix[id]=true;audio.music_hook("amplify",{active=true}) end)
@@ -126,6 +127,6 @@ function M.step(state,session,dt,wx)
     local high=k.groove>=ready and driving
     if high~=state.groove_high then audio.music_hook("groove_high",{driver_id=state.id,active=high});state.groove_high=high end
     state.groove=k.groove
-    contact.step(state.contacts,race.elapsed)
+    contact.step(state.contacts,race.elapsed,step)
 end
 return M

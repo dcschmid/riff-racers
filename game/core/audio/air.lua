@@ -17,7 +17,7 @@
 --   * the nearest two rivals are heard too, positional and quieter, with a budget of two cues a second like the chirps of their tyres (tyres.lua).
 local audio=require "game.core.audio.service"
 local events=require "game.core.audio.events"
-local listener_model=require "game.core.audio.listener"
+local rivals=require "game.core.audio.rivals"
 local vfx=require "game.content.foundation.vfx"
 local M={}
 local land_profile,takeoff_profile=vfx.profiles.landing,vfx.profiles.jump_takeoff
@@ -33,8 +33,9 @@ M.LIGHT,M.HEAVY=4,7                                    -- m/s: the class of an i
 M.START,M.RISE,M.LOUD=.4,.3,.7                         -- the flight loop: it begins after this many seconds of flight, at RISE per second of flight, to LOUD
 M.FADE_UP,M.FADE_DOWN=.15,.06                          -- s: time constants of the flight loop (it swells; it dies away fast, the landing covers it)
 M.SILENT=.01
-M.RANGE,M.RIVALS,M.BUDGET,M.WINDOW=50,2,2,1.0          -- the rivals: heard within this many metres, the nearest RIVALS, at most BUDGET cues in WINDOW seconds. 50 m, not the 34 m of their tyres: a landing is louder than a
-                                                       -- squeal, and the AI field's jumps within 34 m of the player are rare (0 to 8 in 100 s with the nearest two, 0 to 8 within 50 m: S4-18 follow-up)
+M.RANGE,M.RIVALS,M.BUDGET,M.WINDOW=rivals.RANGE,rivals.RIVALS,rivals.BUDGET,rivals.WINDOW    -- the rivals (rivals.lua, since S4-19 shared with the collisions): heard within this many metres, the nearest
+                                                       -- RIVALS, at most BUDGET cues in WINDOW seconds. 50 m, not the 34 m of their tyres: a landing is louder than a squeal, and the AI field's jumps within
+                                                       -- 34 m of the player are rare (0 to 8 in 100 s with the nearest two, 0 to 8 within 50 m: S4-18 follow-up)
 M.RIVAL_LAND,M.RIVAL_JUMP=.7,.6                        -- how much quieter than the player's own they are before the distance
 local function clamp(v,low,high) return v<low and low or v>high and high or v end
 -- Is this touch-down a landing? An edge hop (a short flight AND a small impact) is not.
@@ -118,37 +119,14 @@ end
 -- Should the loop run: while it is audible. (A loop that has died away is stopped: the next flight begins after START seconds anyway.)
 function M.flight_keep(f) return f.level>M.SILENT end
 -- ---- the rivals --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
--- Binds the cues of the other karts to the race's bus: the nearest M.RIVALS within M.RANGE of the first human kart are heard, with a distance gain and a pan, M.BUDGET cues in M.WINDOW seconds.
-function M.new(session)
-    local humans=session.mode=="coop" and 2 or 1
-    local state={humans=humans,gate=M.gate_new(),times={},heard=0,held=0,far=0,clock=0}
-    local function pan_of(listener,k) local l=listener_model.of(listener);return l and listener_model.pan(l,k.x,k.z) or 0 end
-    -- distance of the kart `id` to the first human kart, and its rank among the rivals (1 = the nearest)
-    local function placed(id)
-        local me,k=session.karts[1],session.karts[id]
-        if not (me and k) then return nil end
-        local d=math.sqrt((k.x-me.x)^2+(k.z-me.z)^2)
-        if d>=M.RANGE then return nil end
-        local rank=1
-        for j,o in ipairs(session.karts) do
-            if j>humans and j~=id and (o.x-me.x)^2+(o.z-me.z)^2<d*d then rank=rank+1 end
-        end
-        return d,rank
-    end
-    local function allowed(now)
-        local times=state.times
-        for n=#times,1,-1 do if now-times[n]>=M.WINDOW then table.remove(times,n) end end
-        if #times>=M.BUDGET then return false end
-        times[#times+1]=now;return true
-    end
-    local function cue(id,sound,scale,gain,class)
-        local d,rank=placed(id)
-        if not d then state.far=state.far+1;return end
-        if rank>M.RIVALS or not allowed(session.race.elapsed) then state.held=state.held+1;return end
-        local k=session.karts[id]
-        audio.play_world(sound,{owner=id,gain=clamp(gain*scale*(1-d/M.RANGE)^2,0,1),pan=pan_of(session.karts[1],k)})
-        state.heard=state.heard+1
-    end
+-- Binds the cues of the other karts to the race's bus: the nearest M.RIVALS within M.RANGE of the first human kart are heard, with a distance gain and a pan, M.BUDGET cues in M.WINDOW seconds
+-- (rivals.lua; `shared` is the budget the collisions of the other karts use as well, a session makes one).
+function M.new(session,shared)
+    shared=shared or rivals.new(session)
+    local humans=shared.humans
+    local state=rivals.counters()
+    state.humans,state.gate,state.shared=humans,M.gate_new(),shared
+    local function cue(id,sound,scale,gain) rivals.cue(shared,state,id,sound,gain,scale) end
     events.on(session.bus,"jump",function(d)
         local id=d.driver_id
         if type(id)~="number" or id<=humans then return end
