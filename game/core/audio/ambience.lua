@@ -62,6 +62,21 @@ local function hazard_cues(state,session)
         end
     end
 end
+-- Dev recorder (racing.audio_state=1, S4-23): one line with the zone, every layer (the target the zone rules ask for, the gain the fade has reached, whether its voice is running) and the emitters that
+-- sound (sound, gain, voice): what the world profile really does in the engine, to be set against the static model of tools/audio_pipeline/world_mix.py. Reads only.
+function M.bed_line(state,session)
+    local rows={}
+    for id,layer in pairs(state.layers) do
+        if layer.gain>.008 or (state.target[id] or 0)>0 then rows[#rows+1]=string.format("%s:%.3f:%.3f:%d",id,state.target[id] or 0,layer.gain,layer.handle and 1 or 0) end
+    end
+    table.sort(rows)
+    local emitters={}
+    for sound,list in pairs(state.emitter_slots or {}) do
+        for _,slot in ipairs(list) do if slot.gain>.01 then emitters[#emitters+1]=string.format("%s:%.3f:%d",sound,slot.gain,slot.handle and 1 or 0) end end
+    end
+    table.sort(emitters)
+    return string.format("AUDIO_BED %.3f,%.3f,%s,%s,%s",socket.gettime(),session.race.elapsed or 0,state.zone,#rows>0 and table.concat(rows,";") or "-",#emitters>0 and table.concat(emitters,";") or "-")
+end
 function M.new(session)
     local config=session.world.audio or {}
     local state={config=config,bank=config.bank,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={},hazards={}}
@@ -106,12 +121,37 @@ function M.step(state,session,dt)
         nearest[_]=e
     end
     table.sort(nearest,function(a,b) return a.target>b.target end)
-    for n,e in ipairs(nearest) do
-        e.gain=smooth(e.gain,n<=2 and e.target or 0,dt,.3)
-        if e.gain>.01 then
-            e.handle=M.start_loop(e,e.rule.sound,dt)
-            audio.set_loop_gain(e.handle,e.gain);audio.set_loop_pan(e.handle,e.pan)
-        else audio.stop_loop(e.handle);e.handle=nil end
+    -- The two emitter voices go to the two best emitters that CAN sound, and a voice belongs to a SLOT of its sound, not to a landmark (S4-23). Until then every emitter owned a voice: the two best by level got
+    -- the two voices, and the second of two emitters of a sound with ONE voice (two flame pylons; a press frame beside a layer of the same sound) was asked for four times a second and refused every time
+    -- (67 refusals of mw_machinery_hard in 130 s of a dense field on Razorline Riot), an emitter of another sound in earshot got no voice, and a kart passing a row of pylons asked for the voice of the next
+    -- while the last still faded out (639 refusals in a minute along ten pylons). A sound has `max_voices` voices, a running layer of it holds one; each voice follows the emitter that is best for it now:
+    -- the gain glides from where it was to the level of the new emitter, the pan is the new emitter's.
+    local free,used=2,state.emitter_used or {}
+    state.emitter_used=used;for id in pairs(used) do used[id]=nil end
+    local slots=state.emitter_slots or {}
+    state.emitter_slots=slots
+    for _,list in pairs(slots) do for _,slot in ipairs(list) do slot.target=0 end end
+    for _,e in ipairs(nearest) do
+        local sound=e.rule.sound
+        local def=registry[sound]
+        local layer=state.layers[sound]
+        local room=(def and def.max_voices or 1)-((layer and layer.handle) and 1 or 0)
+        if free>0 and e.target>.01 and (used[sound] or 0)<room then
+            free=free-1;used[sound]=(used[sound] or 0)+1
+            local list=slots[sound] or {};slots[sound]=list
+            local slot=list[used[sound]]
+            if not slot then slot={gain=0,target=0,pan=0};list[used[sound]]=slot end
+            slot.target,slot.pan=e.target,e.pan
+        end
+    end
+    for sound,list in pairs(slots) do
+        for _,slot in ipairs(list) do
+            slot.gain=smooth(slot.gain,slot.target,dt,.3)
+            if slot.gain>.01 then
+                slot.handle=M.start_loop(slot,sound,dt)
+                audio.set_loop_gain(slot.handle,slot.gain);audio.set_loop_pan(slot.handle,slot.pan)
+            else audio.stop_loop(slot.handle);slot.handle=nil end
+        end
     end
     hazard_cues(state,session)
     if state.time>=state.next_accent then

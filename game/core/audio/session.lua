@@ -31,6 +31,8 @@ function M.new(session)
     result.drive={[1]=drive_state.new()};result.drive_ctx={}
     if session.mode=="coop" then result.drive[2]=drive_state.new() end
     result.record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1";result.record_clock=0;result.record_time=0
+    -- dev (S4-23, only with the recorder switch): racing.audio_bed_only=1 silences everything but the world's ambience, so the bed of a zone can be measured in the recorded mix (tools/audio_pipeline/world_mix.py)
+    if result.record and require("game.core.build_info").dev_config("racing.audio_bed_only","0")=="1" then for _,category in ipairs({"sfx","ui","music"}) do audio.set_category_volume(category,0) end end
     -- S4-19, the same dev switch: every contact of every kart as the bus carries it, one AUDIO_CONTACT line each (never in a release): time (race clock), event, driver, kind, contact id, impact speed,
     -- tangent speed, the other kart, the driver's speed and road node (the wall's material follows from the node), the contact normal. The fixtures tests/fixtures/audio_contact_engine_*.csv are cut from it.
     if result.record then
@@ -96,6 +98,8 @@ function M.step(state,session,dt)
     debug.speed,debug.low,debug.high,debug.pitch=state.engine.speed,state.engine.low,state.engine.high,state.engine.pitch
     debug.surface,debug.zone=state.feedback.surface,state.ambience.zone;session.audio_debug=debug
     if state.record then
+        state.bed_clock=(state.bed_clock or 0)+dt
+        if state.bed_clock>=1 then state.bed_clock=state.bed_clock-1;print(ambience.bed_line(state.ambience,session)) end
         state.record_clock=state.record_clock+dt
         if state.record_clock>=.05 then
             state.record_clock=state.record_clock-.05

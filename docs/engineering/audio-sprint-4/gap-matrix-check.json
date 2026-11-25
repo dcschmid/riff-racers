@@ -398,16 +398,15 @@
    "zones": 10
   },
   "razorline_riot": {
-   "accents": 7,
+   "accents": 6,
    "bank": "metal_world_1",
    "barrier_styles": [],
    "boost_pads": 5,
    "conveyors": 0,
-   "emitters": 1,
+   "emitters": 8,
    "final_lap_music": "razorline_riot_final_lap",
    "global_layers": [
-    "ambient_scrapyard",
-    "mw_crowd_stage"
+    "ambient_scrapyard"
    ],
    "grip_zones": [],
    "landing_zones": 2,
