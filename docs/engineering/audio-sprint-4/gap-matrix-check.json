@@ -74,13 +74,13 @@
    "status": "ignored"
   },
   {
-   "audio_consumer": false,
+   "audio_consumer": true,
    "emit_sites": 1,
    "event": "hazard_hit",
    "first_site": "game/core/track/gimmicks.lua:76",
    "reason": "",
    "row": true,
-   "status": "row"
+   "status": "audio"
   },
   {
    "audio_consumer": true,
@@ -687,9 +687,9 @@
   },
   {
    "candidate": "no",
-   "coverage": "GAP",
+   "coverage": "COVERED",
    "gap_id": "GM-PIT-01",
-   "priority": "P1",
+   "priority": "-",
    "trigger_detail": [
     "src:game/core/pit/manager.lua::PIT_REQUESTED -> found in game/core/pit/manager.lua"
    ],
@@ -706,10 +706,10 @@
    "trigger_verified": true
   },
   {
-   "candidate": "conditional",
-   "coverage": "GAP",
+   "candidate": "no",
+   "coverage": "DEFERRED",
    "gap_id": "GM-PIT-03",
-   "priority": "P1",
+   "priority": "P2",
    "trigger_detail": [
     "src:game/core/pit/manager.lua::PIT_STOPPED -> found in game/core/pit/manager.lua"
    ],
@@ -728,7 +728,7 @@
   },
   {
    "candidate": "yes",
-   "coverage": "GAP",
+   "coverage": "PARTIAL",
    "gap_id": "GM-PIT-05",
    "priority": "P0",
    "trigger_detail": [
@@ -771,9 +771,9 @@
   },
   {
    "candidate": "no",
-   "coverage": "PARTIAL",
+   "coverage": "COVERED",
    "gap_id": "GM-PIT-09",
-   "priority": "P1",
+   "priority": "-",
    "trigger_detail": [
     "bus:pit_release -> 1 emit site(s), first game/core/pit/manager.lua:294"
    ],
@@ -1044,21 +1044,20 @@
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 32,
-   "DEFERRED": 10,
-   "GAP": 8,
+   "COVERED": 34,
+   "DEFERRED": 11,
+   "GAP": 5,
    "PARTIAL": 7,
    "UNUSED": 1
   },
   "by_priority": {
-   "-": 33,
+   "-": 35,
    "P0": 2,
-   "P1": 9,
-   "P2": 16
+   "P1": 6,
+   "P2": 17
   },
   "candidates_conditional": [
-   "GM-DRF-08",
-   "GM-PIT-03"
+   "GM-DRF-08"
   ],
   "candidates_yes": [
    "GM-PIT-05",

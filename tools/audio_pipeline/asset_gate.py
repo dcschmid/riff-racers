@@ -326,7 +326,7 @@ def build_manifest(root=ROOT):
                      'listening_approval': approval_for(cut['id'], approvals), 'license_ref': 'L32' if member else 'L36', 'license_stage': 'CLEAR' if member else 'REVIEW',
                      'license_note': ('CC0 in the zip License.txt' if member else 'CC0 on the sound page; provenance risk %s (%s); accepted by the owner when approving the cut' % (src.get('provenance_risk'), 'L36')),
                      'target_reference': '%s (variant %d of %d)' % (m['target'], variants.index('/' + out) + 1, len(variants)), 'variant_group': m['sound'], 'rotation': 'round robin over the variants (voices.lua rotates through the sound components)',
-                     'wired': ('wired by contact.lua STYLES (S4-19)' if m['sound'] in ('wall_stone_hit', 'wall_ice_hit') else 'registered in sounds.json, not triggered yet (%s)' % m['target'].split(':')[0])})
+                     'wired': ('wired by contact.lua STYLES (S4-19)' if m['sound'] in ('wall_stone_hit', 'wall_ice_hit') else 'wired by pit.lua, markers of the visible service (S4-20)' if m['sound'].startswith('pit_wheel_') else 'registered in sounds.json, not triggered yet (%s)' % m['target'].split(':')[0])})
     config = read_json(MUSIC)
     mmanifest = read_json(MUSIC_MANIFEST)
     from music_measure import measure as measure_music

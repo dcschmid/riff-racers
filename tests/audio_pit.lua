@@ -1,0 +1,229 @@
+-- S4-20: the sounds of a pit stop (game/core/audio/pit.lua). What is tested:
+--   1. the markers: read off service_motion.sample (the function the wheels, hands and tools of pit_service.lua move by), every one of them a visible edge of a channel of that function; the sounded actions
+--      are exactly the visible ones, in order;
+--   2. a complete service at every duration the game uses (2 to 4 s): six cues, once each, in order, at the first frame at or after the marker, the player's at its level, the wrench as long as its window;
+--   3. the cases the picture does not allow a sound for: a service first seen late, a hitch, a held release, a restart, a second service after the first, a crew that is not shown, a crew too far away;
+--   4. the AI services: the nearest two within 90 m are shown (and heard), by distance and with a pan; the player's request, its withdrawal and the choice of the next set;
+--   5. the ducking of the music (unchanged) and the counters.
+-- The engine run of a complete player stop is replayed by tests/test_audio_pit_events.py (tests/fixtures/pit_stop_engine_1_14_1.json).
+math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
+hash=function(s) return s end
+local started=0
+sound={set_group_gain=function() end,pause=function() end,play=function() started=started+1;return started end,stop=function() end,set_gain=function() end,set_pan=function() end}
+go={set=function() end}
+local checks=0
+local function check(ok,why) checks=checks+1;assert(ok,why) end
+local function near(a,b,eps) return math.abs(a-b)<=(eps or 1e-9) end
+local DT=1/60
+
+local audio=require "game.core.audio.service"
+local pit=require "game.core.audio.pit"
+local motion=require "game.core.racers.service_motion"
+
+-- 1. the markers --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+local EXPECT={tool_on_1=.14,wheels_off=.28,tool_off_1=.28,old_back=.44,old_down=.5,new_at_hub=.56,new_seated=.74,tool_on_2=.76,crew_back=.88,tool_off_2=.89}
+for name,at in pairs(EXPECT) do check(pit.MARKS[name]==at,"the visible service has the marker "..name.." at "..at.." (found "..tostring(pit.MARKS[name])..")") end
+local count=0;for _ in pairs(pit.MARKS) do count=count+1 end
+check(count==10,"and no other marker ("..count..")")
+-- every marker is an edge of a channel the picture moves by: just before it the channel is at rest, just after it has moved
+local E=.003
+local function edge(channel,at,rising) local a,b=channel(motion.sample(at-E)),channel(motion.sample(at+E));return rising and a<b or not rising and a>b end
+check(not motion.sample(.14-E).tool and motion.sample(.14+E).tool,"tool_on_1: the tools appear at 0.14")
+check(motion.sample(.28-E).tool and not motion.sample(.28+E).tool,"tool_off_1: they are gone at 0.28")
+check(motion.sample(.28-E).old_out==0 and motion.sample(.28+E).old_out>0,"wheels_off: the old wheels start to leave the hubs at 0.28")
+check(motion.sample(.44-E).old_back==0 and motion.sample(.44+E).old_back<0,"old_back: they are carried away from 0.44")
+check(motion.sample(.5-E).old_back>-.65 and motion.sample(.5+E).old_back==-.65,"old_down: they are down at 0.50")
+check(motion.sample(.56-E).new_ahead>0 and motion.sample(.56+E).new_ahead==0,"new_at_hub: the new wheels have arrived at the hubs at 0.56")
+check(motion.sample(.74-E).new_out>0 and not motion.sample(.74-E).fitted and motion.sample(.74+E).fitted,"new_seated: they sit at 0.74 (the flag of the tyre change)")
+check(not motion.sample(.76-E).tool and motion.sample(.76+E).tool,"tool_on_2: the tools are on the nuts again at 0.76")
+check(motion.sample(.88-E).working==1 and motion.sample(.88+E).working<1,"crew_back: the crew steps back from 0.88")
+check(motion.sample(.89-E).tool and not motion.sample(.89+E).tool,"tool_off_2: the tools are gone at 0.89")
+-- the sounded actions: six, in the order of the picture, each at a marker, each a registered sound
+local order={"tool_on_1","wheels_off","old_down","new_at_hub","new_seated","tool_on_2"}
+check(#pit.ACTIONS==6,"six actions make a sound")
+for i,a in ipairs(pit.ACTIONS) do
+    check(a.marker==order[i] and a.at==pit.MARKS[a.marker],"action "..i..": "..a.marker.." at the marker")
+    check(i==1 or a.at>=pit.ACTIONS[i-1].at,"in the order of the picture")
+    check(require("game.content.audio.sounds")[a.sound]~=nil,a.sound.." is registered")
+end
+local silent={tool_off_1=true,old_back=true,crew_back=true,tool_off_2=true}
+for _,a in ipairs(pit.ACTIONS) do check(not silent[a.marker],a.marker.." has no sound: it is a movement of no sound of its own") end
+
+-- 2. a complete service ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+local function rig()
+    local out={cues={},ui={},hooks={},now=0}
+    local real_world,real_ui,real_hook=audio.play_world,audio.play_ui,audio.music_hook
+    audio.play_world=function(id,o) out.cues[#out.cues+1]={id=id,owner=o.owner,gain=o.gain,pan=o.pan,pitch=o.pitch,t=out.now};return {} end
+    audio.play_ui=function(id,o) out.ui[#out.ui+1]={id=id,gain=o and o.gain,t=out.now};return {} end
+    audio.music_hook=function(name,data) out.hooks[#out.hooks+1]={name=name,active=data.active} end
+    function out.done() audio.play_world,audio.play_ui,audio.music_hook=real_world,real_ui,real_hook end
+    out.state={}
+    out.state.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration)
+        if marker=="request" or marker=="cancel" or marker=="pick" then out.requests=(out.requests or 0)+1;return end        -- the cues of the player's buttons are tested apart
+        out.log=out.log or {};out.log[#out.log+1]={kart=kart,marker=marker,sound=sound_id,service=service}
+    end
+    return out
+end
+local function kart(x,z,state,service,duration,extra)
+    local k={x=x,z=z,y=.28,yaw=0,vx=0,vz=0,pit={state=state or "RACING",service=service or 0,duration=duration or 3,bay=1,stop=100,s=100}}
+    if extra then for key,v in pairs(extra) do k.pit[key]=v end end
+    return k
+end
+local function world(karts,humans)
+    local participants={};for i=1,#karts do participants[i]={type=humans and humans[i] and "human" or "ai"} end
+    return {karts=karts,participants=participants}
+end
+-- one service of kart `i` stepped at 60 Hz from service 0 to 1 (and held at 1 for a second, as a held release does)
+local function serve(r,s,i,duration,hold)
+    local k=s.karts[i]
+    k.pit.state="PIT_SERVICING";k.pit.duration=duration
+    local frames=math.floor(duration*60)
+    for f=0,frames+(hold or 0) do
+        r.now=r.now+DT
+        k.pit.service=math.min(1,f/frames)
+        pit.step(r.state,s)
+    end
+end
+for _,duration in ipairs({2,2.7,3.4,4}) do
+    local r=rig()
+    local s=world({kart(0,0)},{true})
+    serve(r,s,1,duration,60)
+    local ids={};for _,c in ipairs(r.cues) do ids[#ids+1]=c.id end
+    check(table.concat(ids,",")=="pit_wrench,pit_wheel_off,pit_wheel_laydown,pit_wheel_fit,pit_mount,pit_wrench","a service of "..duration.." s: the six sounds in the order of the picture, once each ("..table.concat(ids,",")..")")
+    for n,a in ipairs(pit.ACTIONS) do
+        local c=r.log[n]
+        check(c.marker==a.marker and c.service>=a.at and (c.service-a.at)*duration<=1/60+1e-6,"service of "..duration.." s: "..a.marker.." at "..string.format("%.3f",c.service).." (marker "..a.at..", at most one frame late)")
+    end
+    check(near(r.cues[1].gain,.75) and pit.HUMAN_GAIN==.75 and r.cues[1].pan==0 and r.cues[1].owner==1,"the player's crew is at the player's level (0.75, as before) and not panned")
+    check(near(r.cues[1].pitch,.45/math.max(.15,duration*.13)) and near(r.cues[6].pitch,r.cues[1].pitch) and r.cues[2].pitch==nil,"the wrench is as long as its window, the impacts are not stretched")
+    check(s.karts[1].pit.service==1 and #r.cues==6,"a service held at 1.0 for a second adds nothing")
+    check(r.state.pit_audio.counts.services==1 and r.state.pit_audio.counts.cues==6 and r.state.pit_audio.counts.late==0,"counted")
+    r.done()
+end
+-- a second service of the same kart (the stop after the next) plays again: the first one is over
+do
+    local r=rig()
+    local s=world({kart(0,0)},{true})
+    serve(r,s,1,3,10)
+    s.karts[1].pit.state="PIT_RELEASE";pit.step(r.state,s)
+    s.karts[1].pit.state="RACING";pit.step(r.state,s)
+    serve(r,s,1,3,10)
+    check(#r.cues==12 and r.state.pit_audio.counts.services==2,"a second stop of the same kart plays its six sounds again ("..#r.cues..")")
+    r.done()
+end
+
+-- 3. what the picture does not allow ----------------------------------------------------------------------------------------------------------------------------------------------------------
+-- first seen at 0.8 (a restart, a hot reload): the moments before are past, nothing is played at once; the two within a quarter of a second still are
+do
+    local r=rig()
+    local s=world({kart(0,0)},{true})
+    s.karts[1].pit.state="PIT_SERVICING";s.karts[1].pit.service=.8;s.karts[1].pit.duration=3
+    pit.step(r.state,s)
+    check(#r.cues==2 and r.cues[1].id=="pit_mount" and r.cues[2].id=="pit_wrench" and r.state.pit_audio.counts.late==4,"a service first seen at 0.8 (3 s): the wheels sitting (0.18 s ago) and the tightening (0.12 s ago) play, four older moments are skipped ("..#r.cues.."/"..r.state.pit_audio.counts.late..")")
+    r.done()
+end
+-- a hitch: the service jumps from 0.1 to 0.6 in one frame (1.5 s of a 3 s service): the moments within a quarter of a second of now play, in order; the older ones are past
+do
+    local r=rig()
+    local s=world({kart(0,0)},{true})
+    s.karts[1].pit.state="PIT_SERVICING";s.karts[1].pit.duration=3
+    s.karts[1].pit.service=.1;pit.step(r.state,s)
+    s.karts[1].pit.service=.6;pit.step(r.state,s)
+    local ids={};for _,c in ipairs(r.cues) do ids[#ids+1]=c.id end
+    check(table.concat(ids,",")=="pit_wheel_fit" and r.state.pit_audio.counts.late==3,"a hitch of 0.5 of the service: the wheels arriving at the hubs (0.12 s ago) play, the three older moments are skipped ("..table.concat(ids,",")..")")
+    r.done()
+end
+-- a service that is no stop: the state machine puts a kart into PIT_SERVICING and takes it out again (the queue gave up, a restart): nothing is left over
+do
+    local r=rig()
+    local s=world({kart(0,0)},{true})
+    s.karts[1].pit.state="PIT_SERVICING";s.karts[1].pit.service=.2;s.karts[1].pit.duration=3
+    pit.step(r.state,s)
+    s.karts[1].pit.state="RACING";pit.step(r.state,s)
+    s.karts[1].pit.state="PIT_SERVICING";s.karts[1].pit.service=.0;pit.step(r.state,s)
+    s.karts[1].pit.service=.15;pit.step(r.state,s)
+    check(r.state.pit_audio.karts[1].fired.tool_on_1,"a new service starts with a clean slate")
+    local wrenches=0;for _,c in ipairs(r.cues) do if c.id=="pit_wrench" then wrenches=wrenches+1 end end
+    check(wrenches==1+1 or wrenches==2,"the loosening of the first and of the second service ("..wrenches..")")
+    r.done()
+end
+-- no pit state at all (a kart without a pit, a race without a pit lane): nothing, and no error
+do
+    local r=rig()
+    local s={karts={{x=0,z=0,yaw=0}},participants={{type="human"}}}
+    pit.step(r.state,s);pit.step(r.state,s)
+    check(#r.cues==0 and #r.ui==0,"a kart without a pit state is silent")
+    r.done()
+end
+
+-- 4. the other crews ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- four AI services at 10, 15, 20 and 50 m: the picture shows the nearest two; the third is well inside the hearing range (0.084 at 20 m) and still not heard: its crew is not on the screen
+do
+    local r=rig()
+    local karts={kart(0,0)}
+    for _,d in ipairs({10,15,20,50}) do karts[#karts+1]=kart(d,0,"PIT_SERVICING",0,3) end
+    local s=world(karts,{true})
+    local shown=pit.visible(s)
+    check(shown[2] and near(shown[2],10) and shown[3] and near(shown[3],15) and not shown[4] and not shown[5] and shown[1]==nil,"the picture shows the services of the karts at 10 and 15 m (the player is not in PIT_SERVICING)")
+    for f=0,90 do for i=2,5 do karts[i].pit.service=.3*f/90 end;pit.step(r.state,s) end
+    local owners={};for _,c in ipairs(r.cues) do owners[c.owner]=(owners[c.owner] or 0)+1 end
+    check(owners[2]==2 and owners[3]==2 and owners[4]==nil and owners[5]==nil,"the AI crews at 10 and 15 m are heard (the loosening and the wheels off: 2 each), the third (20 m, in range) and the fourth are not ("..tostring(owners[4])..","..tostring(owners[5])..")")
+    check(r.state.pit_audio.counts.unseen==2*0+2 or r.state.pit_audio.counts.unseen>=2,"the unseen crew is counted ("..r.state.pit_audio.counts.unseen..")")
+    local g10,g20=r.cues[1],nil;for _,c in ipairs(r.cues) do if c.owner==3 then g20=c;break end end
+    check(near(g10.gain,pit.AI_GAIN*(1-10/pit.RANGE)^2,1e-9) and near(g20.gain,pit.AI_GAIN*(1-15/pit.RANGE)^2,1e-9) and g10.gain>g20.gain,"by the distance: the square of the way to 32 m, times "..pit.AI_GAIN)
+    check(g10.pan<0 and g20.pan<0 and g10.pan>=-1,"and panned to the side the crew is on (a kart at yaw 0 looks along +z and +x is its LEFT, the listener model's own axis: "..string.format("%.2f",g10.pan)..")")
+    r.done()
+end
+-- a crew at 31 m is inside the range and would keep a level of 0.0006: nobody hears it, so no voice is spent on it
+do
+    local r=rig()
+    local s=world({kart(0,0),kart(31,0,"PIT_SERVICING",0,3)},{true})
+    for f=0,60 do s.karts[2].pit.service=.3*f/60;pit.step(r.state,s) end
+    check(#r.cues==0 and r.state.pit_audio.counts.far>=2,"a crew at 31 m (level "..string.format("%.4f",pit.AI_GAIN*(1-31/32)^2)..") makes no sound and is counted as far ("..r.state.pit_audio.counts.far..")")
+    check(pit.AUDIBLE==.02 and pit.AI_GAIN*(1-26/32)^2>=pit.AUDIBLE and pit.AI_GAIN*(1-27/32)^2<pit.AUDIBLE,"the floor (0.02) cuts between 26 and 27 m")
+    r.done()
+end
+-- an AI crew on the other side pans the other way
+do
+    local r=rig()
+    local s=world({kart(0,0),kart(-12,0,"PIT_SERVICING",.3,3)},{true})
+    s.karts[2].pit.service=.28;pit.step(r.state,s)
+    check(r.cues[1].pan>0,"an AI crew on the player's right pans right ("..string.format("%.2f",r.cues[1].pan)..")")
+    r.done()
+end
+-- the player's own request, its withdrawal and the next set (pit/manager.lua: PIT_REQUESTED, back to RACING; a pick changes while the lane has the racer); an AI request makes no sound
+do
+    local r=rig()
+    local s=world({kart(0,0),kart(30,0)},{true})
+    pit.step(r.state,s)
+    s.karts[1].pit.state="PIT_REQUESTED";s.karts[2].pit.state="PIT_REQUESTED";pit.step(r.state,s)
+    check(#r.ui==1 and r.ui[1].id=="confirm" and r.state.pit_audio.counts.requests==1,"a request of the player is one confirm; the AI's is silent")
+    pit.step(r.state,s);pit.step(r.state,s)
+    check(#r.ui==1,"and it is not repeated while it stands")
+    s.karts[1].pit.state="RACING";pit.step(r.state,s)
+    check(#r.ui==2 and r.ui[2].id=="back" and r.state.pit_audio.counts.cancels==1,"a request taken back is one back")
+    s.karts[1].pit.state="PIT_ENTRY";pit.step(r.state,s)
+    check(#r.ui==3 and r.ui[3].id=="confirm","a kart at the mouth of the lane is already in PIT_ENTRY when the audio first sees it: that is a request as well")
+    s.karts[1].pit.pick="dry";pit.step(r.state,s)
+    s.karts[1].pit.pick="wet";pit.step(r.state,s)
+    check(#r.ui==4 and r.ui[4].id=="navigate" and r.state.pit_audio.counts.picks==1,"choosing the next set in the lane is one navigate (the first pick is no change)")
+    check(r.state.pit_audio.counts.cues==0 and #r.cues==0,"none of it is a crew sound")
+    r.done()
+end
+
+-- 5. the music and the counters ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+do
+    local r=rig()
+    local s=world({kart(0,0),kart(10,0)},{true})
+    s.karts[2].pit.state="PIT_SERVICING";s.karts[2].pit.service=.5
+    pit.step(r.state,s)
+    check(#r.hooks==0,"an AI service does not duck the music")
+    s.karts[1].pit.state="PIT_SERVICING";s.karts[1].pit.service=.5
+    pit.step(r.state,s);pit.step(r.state,s)
+    check(#r.hooks==1 and r.hooks[1].active==true,"the player's service ducks it once")
+    s.karts[1].pit.state="RACING";pit.step(r.state,s)
+    check(#r.hooks==2 and r.hooks[2].active==false,"and releases it")
+    r.done()
+end
+
+print("AUDIO PIT PASS: "..checks.." checks")

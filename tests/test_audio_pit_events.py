@@ -1,0 +1,245 @@
+"""S4-20: the sounds of a pit stop are bound to what the service really does (game/core/audio/pit.lua; tests/audio_pit.lua).
+
+Three things are checked from outside the Lua test:
+  * the technicians' own clip (assets/processed/pit/pit-technician.glb): the tool is visible, and the hands move fastest, where the markers of the service say the nuts are worked and the wheels leave;
+  * the picture's own rule for which crews are shown (game/core/racers/pit_service.lua) is the rule the audio uses (the numbers of both files);
+  * one complete stop of the player in the real engine (tests/fixtures/pit_stop_engine_1_14_1.json, recorded by tools/audio_pipeline/pit_stop_run.py): the order of the states, one sound per marker at the
+    first frame at or after it, the tyre change of the game at the very moment of the seat, the request cue.
+"""
+import json
+import os
+import re
+import shutil
+import struct
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools/validation'))
+import lua_suite  # noqa: E402
+
+try:
+    import numpy as np
+except ImportError:                                           # pragma: no cover
+    np = None
+
+MARKS = {'tool_on_1': .14, 'wheels_off': .28, 'tool_off_1': .28, 'old_back': .44, 'old_down': .50, 'new_at_hub': .56, 'new_seated': .74, 'tool_on_2': .76, 'crew_back': .88, 'tool_off_2': .89}
+SOUNDS = [('tool_on_1', 'pit_wrench'), ('wheels_off', 'pit_wheel_off'), ('old_down', 'pit_wheel_laydown'), ('new_at_hub', 'pit_wheel_fit'), ('new_seated', 'pit_mount'), ('tool_on_2', 'pit_wrench')]
+
+
+def run_lane(prefix, interpreter=None):
+    source = lua_suite.PRELUDE + prefix + "package.path='./?.lua;'..package.path\nrequire 'tests.audio_pit'"
+    saved = os.environ.get('RIFF_QA_LUA')
+    if interpreter:
+        os.environ['RIFF_QA_LUA'] = interpreter
+    try:
+        code, output, _ = lua_suite.run_source(source)
+    finally:
+        if interpreter:
+            if saved is None:
+                os.environ.pop('RIFF_QA_LUA', None)
+            else:
+                os.environ['RIFF_QA_LUA'] = saved
+    return code, output
+
+
+class PitAudioModel(unittest.TestCase):
+    def test_markers_cues_hearing_and_requests(self):
+        code, output = run_lane('')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('AUDIO PIT PASS', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_under_the_engine_vm(self):
+        code, output = run_lane('', 'luajit -joff')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('AUDIO PIT PASS', output)
+
+
+def load_glb(path):
+    data = path.read_bytes()
+    length = struct.unpack('<I', data[8:12])[0]
+    offset, document, binary = 12, None, None
+    while offset < length:
+        size, kind = struct.unpack('<II', data[offset:offset + 8])
+        chunk = data[offset + 8:offset + 8 + size]
+        if kind == 0x4E4F534A:
+            document = json.loads(chunk)
+        elif kind == 0x004E4942:
+            binary = chunk
+        offset += 8 + size
+    return document, binary
+
+
+def accessor(document, binary, index):
+    a = document['accessors'][index]
+    view = document['bufferViews'][a['bufferView']]
+    width = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4}[a['type']]
+    return np.frombuffer(binary, dtype='<f4', count=a['count'] * width, offset=view.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(a['count'], width)
+
+
+@unittest.skipUnless(np is not None, 'numpy is needed')
+class TechnicianClip(unittest.TestCase):
+    """The clip the four technicians are scrubbed through (cursor = the service fraction): its own keys carry the windows of the markers."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.document, cls.binary = load_glb(ROOT / 'assets/processed/pit/pit-technician.glb')
+        cls.names = [n.get('name') for n in cls.document['nodes']]
+
+    def channels(self, clip):
+        animation = next(a for a in self.document['animations'] if a['name'] == clip)
+        out = {}
+        for ch in animation['channels']:
+            sampler = animation['samplers'][ch['sampler']]
+            out[(self.names[ch['target']['node']], ch['target']['path'])] = (accessor(self.document, self.binary, sampler['input']).ravel(), accessor(self.document, self.binary, sampler['output']))
+        return out
+
+    def test_the_three_clips_are_one_service_of_the_same_length(self):
+        self.assertEqual(['pit_service_low', 'pit_service_mid', 'pit_service'], [a['name'] for a in self.document['animations']])
+        ends = {max(t.max() for t, _ in self.channels(a['name']).values()) for a in self.document['animations']}
+        self.assertEqual(1, len(ends))
+        self.assertAlmostEqual(4.033, ends.pop(), delta=.01)
+
+    def test_the_tool_is_visible_where_the_markers_say_the_nuts_are_worked(self):
+        for clip in ('pit_service_low', 'pit_service_mid', 'pit_service'):
+            data = self.channels(clip)
+            end = max(t.max() for t, _ in data.values())
+            times, scale = data[('tool', 'scale')]
+            on = scale.max(axis=1) > .5 * scale.max()
+            windows, start = [], None
+            for i, flag in enumerate(on):
+                if flag and start is None:
+                    start = times[i] / end
+                if (not flag or i == len(on) - 1) and start is not None:
+                    windows.append((start, times[i] / end))
+                    start = None
+            self.assertEqual(2, len(windows), clip)
+            step = 1 / (len(times) - 1) + .006                                       # one key of the clip, and the rounding of the marker
+            for (a, b), (on_marker, off_marker) in zip(windows, (('tool_on_1', 'tool_off_1'), ('tool_on_2', 'tool_off_2'))):
+                self.assertAlmostEqual(MARKS[on_marker], a, delta=step, msg=clip)
+                self.assertAlmostEqual(MARKS[off_marker], b, delta=step, msg=clip)
+
+    def test_the_hands_move_fastest_when_the_wheels_leave_and_when_the_tools_go_back_on(self):
+        data = self.channels('pit_service')
+        end = max(t.max() for t, _ in data.values())
+        for hand in ('handL', 'handR'):
+            times, value = data[(hand, 'translation')]
+            speed = np.linalg.norm(np.diff(value, axis=0), axis=1) / np.diff(times)
+            peaks = [times[i] / end for i in range(1, len(speed) - 1) if speed[i] > speed[i - 1] and speed[i] >= speed[i + 1] and speed[i] > .5 * speed.max()]
+            self.assertGreaterEqual(len(peaks), 2, hand)
+            self.assertTrue(any(abs(p - MARKS['wheels_off']) < .02 for p in peaks), (hand, peaks))
+            self.assertTrue(any(abs(p - MARKS['tool_on_2']) < .02 for p in peaks), (hand, peaks))
+
+
+class PictureRules(unittest.TestCase):
+    def test_the_crews_the_picture_shows_are_the_crews_the_audio_may_play_for(self):
+        picture = (ROOT / 'game/core/racers/pit_service.lua').read_text()
+        audio = (ROOT / 'game/core/audio/pit.lua').read_text()
+        self.assertIn('p.stop-p.s<36', picture)
+        self.assertIn('d<90^2', picture)
+        self.assertIn('math.min(2,#selected)', picture)
+        self.assertIn('ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}', picture)
+        self.assertIn('M.VISIBLE_RANGE,M.VISIBLE_SERVICES,M.VISIBLE_LANE=90,2,36', audio)
+        self.assertIn('ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}', audio)
+        self.assertIn('session.devcap_target or 1', picture)
+        self.assertIn('session.devcap_target or 1', audio)
+
+    def test_the_wheels_hands_and_tools_of_the_picture_move_by_the_function_the_markers_are_read_from(self):
+        picture = (ROOT / 'game/core/racers/pit_service.lua').read_text()
+        self.assertIn('local m=motion.sample(t)', picture)
+        self.assertIn('local t=serving and (p.service or 0) or p.state=="PIT_RELEASE" and 1 or 0', picture)
+        self.assertIn('go.set(model_url(c),"cursor",math.min(.9999,t))', picture)          # the technicians' clip is scrubbed by the same fraction
+        audio = (ROOT / 'game/core/audio/pit.lua').read_text()
+        self.assertIn('motion.sample(t)', audio)
+
+    def test_every_sound_is_registered_positional_and_in_the_race_bank(self):
+        sounds = json.loads((ROOT / 'game/content/audio/sounds.json').read_text())
+        for _, name in SOUNDS:
+            self.assertIn(name, sounds)
+            self.assertEqual('race', sounds[name]['bank'], name)
+            self.assertFalse(sounds[name]['loop'], name)
+            self.assertTrue(sounds[name]['positional'], name)
+        for name in ('pit_wheel_off', 'pit_wheel_laydown', 'pit_wheel_fit'):
+            self.assertEqual(3, len(sounds[name]['variants']), name)
+
+
+class EngineStop(unittest.TestCase):
+    """One complete stop of the player in the real engine."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.stop = json.loads((ROOT / 'tests/fixtures/pit_stop_engine_1_14_1.json').read_text())
+
+    def test_the_states_of_a_complete_stop(self):
+        self.assertEqual(['PIT_REQUESTED', 'PIT_ENTRY', 'PIT_SPEED_LIMITED', 'PIT_APPROACH', 'PIT_STOPPED', 'PIT_SERVICING', 'PIT_RELEASE', 'PIT_EXIT', 'PIT_MERGE', 'RACING'], self.stop['states'])
+        events = [t['event'] for t in self.stop['timeline']]
+        self.assertEqual(['fixture_initial_pose', 'RACING', 'PIT_ENTRY', 'PIT_SPEED_LIMITED', 'PIT_APPROACH', 'PIT_STOPPED', 'PIT_SERVICING', 'tyres_fitted', 'PIT_RELEASE', 'PIT_EXIT', 'PIT_MERGE', 'RACING'], events)
+
+    def test_six_sounds_one_per_marker_at_the_first_frame_at_or_after_it(self):
+        cues, duration = self.stop['cues'], self.stop['duration_s']
+        self.assertEqual([m for m, _ in SOUNDS], [c['marker'] for c in cues])
+        self.assertEqual([s for _, s in SOUNDS], [c['sound'] for c in cues])
+        for cue in cues:
+            at = MARKS[cue['marker']]
+            self.assertGreaterEqual(cue['service'], at, cue)
+            self.assertLessEqual((cue['service'] - at) * duration, 1 / 60 + 1e-3, cue)           # at most one frame late
+            self.assertEqual('PIT_SERVICING', cue['state'])
+            self.assertEqual(.75, cue['gain'])
+            self.assertEqual(0, cue['pan'])
+            self.assertEqual(duration, cue['duration'])
+        self.assertEqual(sorted(c['t'] for c in cues), [c['t'] for c in cues])
+
+    def test_the_times_on_the_race_clock_follow_the_service_clock(self):
+        cues, duration = self.stop['cues'], self.stop['duration_s']
+        servicing = next(t['time'] for t in self.stop['timeline'] if t['event'] == 'PIT_SERVICING')
+        for cue in cues:
+            self.assertAlmostEqual(servicing + cue['service'] * duration, cue['t'], delta=.05, msg=cue)
+
+    def test_the_tyre_change_of_the_game_is_the_moment_of_the_seat(self):
+        fitted = next(t['time'] for t in self.stop['timeline'] if t['event'] == 'tyres_fitted')
+        seat = next(c['t'] for c in self.stop['cues'] if c['marker'] == 'new_seated')
+        self.assertAlmostEqual(fitted, seat, delta=.05, msg='the fresh rubber and the sound of the wheels sitting are one moment')
+
+    def test_the_release_comes_after_the_last_sound_and_the_crew_step_back_is_silent(self):
+        release = next(t['time'] for t in self.stop['timeline'] if t['event'] == 'PIT_RELEASE')
+        servicing = next(t['time'] for t in self.stop['timeline'] if t['event'] == 'PIT_SERVICING')
+        self.assertGreater(release, max(c['t'] for c in self.stop['cues']))
+        self.assertGreaterEqual(release - servicing, self.stop['duration_s'], 'the service runs its whole duration before the release')
+        self.assertEqual({'tool_on_1', 'wheels_off', 'old_down', 'new_at_hub', 'new_seated', 'tool_on_2'}, {c['marker'] for c in self.stop['cues']}, 'no sound for the crew stepping back or the tools going away')
+
+    def test_the_crew_of_another_racer_is_heard_from_its_distance_with_a_pan(self):
+        crew = self.stop['ai_crew']
+        cues, duration, distance = crew['cues'], crew['duration_s'], crew['distance_m']
+        self.assertEqual([m for m, _ in SOUNDS], [c['marker'] for c in cues])
+        self.assertEqual({3}, {c['kart'] for c in cues}, 'the sounds are the third kart\'s, not the player\'s')
+        for cue in cues:
+            at = MARKS[cue['marker']]
+            self.assertLessEqual((cue['service'] - at) * duration, 1 / 60 + 1e-3, cue)
+            self.assertAlmostEqual(.6 * (1 - distance / 32) ** 2, cue['gain'], delta=.01, msg='the square law to 32 m, times 0.6')
+            self.assertGreater(abs(cue['pan']), .5, 'a crew 7 m to the side is panned to that side')
+        self.assertEqual({'services': 1, 'cues': 6, 'late': 0, 'unseen': 0, 'far': 0}, {k: crew['counts'][k] for k in ('services', 'cues', 'late', 'unseen', 'far')})
+
+    def test_the_request_and_the_counters(self):
+        self.assertEqual(['request'], [r['marker'] for r in self.stop['requests']])
+        self.assertEqual('confirm', self.stop['requests'][0]['sound'])
+        self.assertEqual({'services': 1, 'cues': 6, 'late': 0, 'unseen': 0, 'far': 0, 'requests': 1, 'cancels': 0, 'picks': 0}, self.stop['counts'])
+
+
+class Wiring(unittest.TestCase):
+    def test_the_session_carries_the_recorder_and_the_counters(self):
+        session = (ROOT / 'game/core/audio/session.lua').read_text()
+        self.assertIn('result.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration)', session)
+        self.assertIn('AUDIO_PIT %.3f,%d,%s,%s,%.3f,%.2f,%.4f,%s,%.2f', session)
+        self.assertIn('AUDIO_PIT_COUNTS services=%d cues=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d', session)
+        self.assertIn('require("game.core.audio.pit").step(state,session)', session)
+
+    def test_no_word_the_sprint3_guards_forbid(self):
+        text = (ROOT / 'game/core/audio/pit.lua').read_text()
+        self.assertNotIn('puff', text)
+        self.assertNotIn('relevance', text)
+
+
+if __name__ == '__main__':
+    unittest.main()

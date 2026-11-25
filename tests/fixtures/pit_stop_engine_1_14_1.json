@@ -1,0 +1,230 @@
+{
+ "note": "S4-20: one complete stop of the PLAYER in the real engine (tools/audio_pipeline/pit_stop_run.py, racing.qa_scenario=pitstop with the request of game/main/contact_probe.lua mode pit): the states of the stop with their race clock (the QA trace), every sound the audio made (AUDIO_PIT: marker, sound, level, pan, service fraction, duration) and the counters",
+ "engine": "Defold 1.14.1 debug, iron_chorus, headliner, seed 731, no weather",
+ "duration_s": 3.4,
+ "timeline": [
+  {
+   "time": 0,
+   "event": "fixture_initial_pose"
+  },
+  {
+   "time": 0.02,
+   "event": "RACING"
+  },
+  {
+   "time": 0.53,
+   "event": "PIT_ENTRY"
+  },
+  {
+   "time": 2.47,
+   "event": "PIT_SPEED_LIMITED"
+  },
+  {
+   "time": 2.48,
+   "event": "PIT_APPROACH"
+  },
+  {
+   "time": 10.68,
+   "event": "PIT_STOPPED"
+  },
+  {
+   "time": 10.7,
+   "event": "PIT_SERVICING"
+  },
+  {
+   "time": 13.22,
+   "event": "tyres_fitted"
+  },
+  {
+   "time": 14.6,
+   "event": "PIT_RELEASE"
+  },
+  {
+   "time": 16.1,
+   "event": "PIT_EXIT"
+  },
+  {
+   "time": 24.75,
+   "event": "PIT_MERGE"
+  },
+  {
+   "time": 24.87,
+   "event": "RACING"
+  }
+ ],
+ "cues": [
+  {
+   "t": 11.183,
+   "marker": "tool_on_1",
+   "sound": "pit_wrench",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.1422,
+   "state": "PIT_SERVICING",
+   "duration": 3.4
+  },
+  {
+   "t": 11.667,
+   "marker": "wheels_off",
+   "sound": "pit_wheel_off",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.2844,
+   "state": "PIT_SERVICING",
+   "duration": 3.4
+  },
+  {
+   "t": 12.4,
+   "marker": "old_down",
+   "sound": "pit_wheel_laydown",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.5002,
+   "state": "PIT_SERVICING",
+   "duration": 3.4
+  },
+  {
+   "t": 12.617,
+   "marker": "new_at_hub",
+   "sound": "pit_wheel_fit",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.564,
+   "state": "PIT_SERVICING",
+   "duration": 3.4
+  },
+  {
+   "t": 13.217,
+   "marker": "new_seated",
+   "sound": "pit_mount",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.7405,
+   "state": "PIT_SERVICING",
+   "duration": 3.4
+  },
+  {
+   "t": 13.283,
+   "marker": "tool_on_2",
+   "sound": "pit_wrench",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.7601,
+   "state": "PIT_SERVICING",
+   "duration": 3.4
+  }
+ ],
+ "requests": [
+  {
+   "t": 0.533,
+   "marker": "request",
+   "sound": "confirm",
+   "gain": 0.6
+  }
+ ],
+ "states": [
+  "PIT_REQUESTED",
+  "PIT_ENTRY",
+  "PIT_SPEED_LIMITED",
+  "PIT_APPROACH",
+  "PIT_STOPPED",
+  "PIT_SERVICING",
+  "PIT_RELEASE",
+  "PIT_EXIT",
+  "PIT_MERGE",
+  "RACING"
+ ],
+ "counts": {
+  "services": 1,
+  "cues": 6,
+  "late": 0,
+  "unseen": 0,
+  "far": 0,
+  "requests": 1,
+  "cancels": 0,
+  "picks": 0
+ },
+ "ai_crew": {
+  "note": "S4-20: the crew of ANOTHER racer in the real engine (racing.qa_scenario=pit_queue: kart 3 is serviced in the last bay; the player is put 7 m beside the bay by game/main/contact_probe.lua mode crew): every sound of that service, heard from 7 m",
+  "duration_s": 4.0,
+  "distance_m": 7.0,
+  "cues": [
+   {
+    "t": 0.567,
+    "kart": 3,
+    "marker": "tool_on_1",
+    "sound": "pit_wrench",
+    "gain": 0.366,
+    "pan": 0.88,
+    "service": 0.1417,
+    "state": "PIT_SERVICING",
+    "duration": 4.0
+   },
+   {
+    "t": 1.133,
+    "kart": 3,
+    "marker": "wheels_off",
+    "sound": "pit_wheel_off",
+    "gain": 0.366,
+    "pan": 0.88,
+    "service": 0.2833,
+    "state": "PIT_SERVICING",
+    "duration": 4.0
+   },
+   {
+    "t": 2.0,
+    "kart": 3,
+    "marker": "old_down",
+    "sound": "pit_wheel_laydown",
+    "gain": 0.366,
+    "pan": 0.88,
+    "service": 0.5,
+    "state": "PIT_SERVICING",
+    "duration": 4.0
+   },
+   {
+    "t": 2.25,
+    "kart": 3,
+    "marker": "new_at_hub",
+    "sound": "pit_wheel_fit",
+    "gain": 0.366,
+    "pan": 0.88,
+    "service": 0.5625,
+    "state": "PIT_SERVICING",
+    "duration": 4.0
+   },
+   {
+    "t": 2.967,
+    "kart": 3,
+    "marker": "new_seated",
+    "sound": "pit_mount",
+    "gain": 0.366,
+    "pan": 0.88,
+    "service": 0.7417,
+    "state": "PIT_SERVICING",
+    "duration": 4.0
+   },
+   {
+    "t": 3.05,
+    "kart": 3,
+    "marker": "tool_on_2",
+    "sound": "pit_wrench",
+    "gain": 0.366,
+    "pan": 0.88,
+    "service": 0.7625,
+    "state": "PIT_SERVICING",
+    "duration": 4.0
+   }
+  ],
+  "counts": {
+   "services": 1,
+   "cues": 6,
+   "late": 0,
+   "unseen": 0,
+   "far": 0,
+   "requests": 0,
+   "cancels": 0,
+   "picks": 0
+  }
+ }
+}

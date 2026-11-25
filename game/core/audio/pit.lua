@@ -1,29 +1,136 @@
--- Audible tool passes share the visible service clock; no independent service timer.
+-- The sounds of a pit stop, as the VISIBLE service plays them (Sprint 4, S4-20). Presentation only: it reads the pit state of the karts and plays sounds; strategy, duration and every rule stay in game/core/pit.
+--
+-- What the player sees (game/core/racers/pit_service.lua): four technicians and four spare wheels move by ONE normalized clock, the service fraction `p.service` (0..1 over the stop's own duration,
+-- 2 to 4 s, pitstop.json), through ONE function, `service_motion.sample(t)`: the wheels (old_out, old_back, new_out, new_ahead), the tools (`tool`), the crew (`working`) and the seat of the new tyres
+-- (`fitted`); the technicians' clips are scrubbed by the same fraction (a clip of 4.03 s whose `tool` is visible from 0.149 to 0.289 and from 0.769 to 0.893 and whose hands move fastest at 0.281 and 0.760:
+-- the same windows, measured in the GLB, docs/engineering/audio-sprint-4/pitstop-audio-event-contract.md). So the MARKERS of a stop are read off `service_motion.sample` itself: the sound has no
+-- timer and no number of its own, and cannot drift from the picture if the picture is retimed. The four wheels move together (one curve for all four), so every marker is ONE sound, not four.
+--
+-- Before this package pit.lua knew three moments (the wrench at 0.14 and 0.76, the mount at 0.74) as numbers of its own; the wheels coming off, being laid down and arriving at the hub (the actions of
+-- GM-PIT-05 and GM-PIT-06, the sounds were registered since S4-09) stayed silent, a service that began late (a restart, a hitch) played its past all at once, an AI service was heard linearly out to 32 m
+-- without a pan and even when its crew was not shown (the picture shows the nearest two services only), and a request for a stop made no sound at all.
 local audio=require "game.core.audio.service"
+local motion=require "game.core.racers.service_motion"
+local listener_model=require "game.core.audio.listener"
 local M={}
+-- ---- the markers of the service, read off the visible motion -----------------------------------------------------------------------------------------------------------------------------------------
+M.STEP=1/2000
+local function round3(v) return math.floor(v*1000+.5)/1000 end
+-- name -> the fraction of the service at which it happens. Scanned once, from the channels the picture moves by: `tool` (the nuts), `old_out` (the old wheels leave the hubs), `old_back` (they are carried
+-- away), `new_ahead` (the new wheels are brought to the hub), `fitted` (they sit), `working` (the crew steps back).
+function M.scan()
+    local marks,tools={}, 0
+    local p=motion.sample(0)
+    local maximum=p.old_back
+    for i=1,2000 do
+        local t=i*M.STEP
+        local s=motion.sample(t)
+        if s.tool and not p.tool then tools=tools+1;marks["tool_on_"..tools]=round3(t) end
+        if p.tool and not s.tool then marks["tool_off_"..tools]=round3(t) end
+        if p.old_out==0 and s.old_out>0 and not marks.wheels_off then marks.wheels_off=round3(t-M.STEP) end
+        if p.old_back==0 and s.old_back<0 and not marks.old_back then marks.old_back=round3(t-M.STEP) end
+        if s.old_back==-.65 and p.old_back~=-.65 and not marks.old_down then marks.old_down=round3(t) end                 -- the old wheels have arrived where they are put down
+        if p.new_ahead>0 and s.new_ahead==0 and not marks.new_at_hub then marks.new_at_hub=round3(t) end                  -- the new wheels have arrived at the hubs
+        if s.fitted and not p.fitted and not marks.new_seated then marks.new_seated=round3(t) end                         -- they are on (the tyres are fresh from here, pit/manager.lua)
+        if t>.5 and s.working<p.working and not marks.crew_back then marks.crew_back=round3(t-M.STEP) end                  -- the crew steps back from the car
+        p=s
+    end
+    return marks
+end
+M.MARKS=M.scan()
+-- The actions that make a sound: a marker, the sound, what it is. EVERY entry is a visible movement; there is no entry for a movement the picture does not show (the crew's step back, the entry and
+-- exit of the lane, the halt: they make no sound of their own, see the contract).
+M.ACTIONS={
+    {marker="tool_on_1",sound="pit_wrench",what="the tools go on the nuts: loosening",wrench=true},
+    {marker="wheels_off",sound="pit_wheel_off",what="the four old wheels leave the hubs"},
+    {marker="old_down",sound="pit_wheel_laydown",what="the old wheels are put down"},
+    {marker="new_at_hub",sound="pit_wheel_fit",what="the four new wheels arrive at the hubs"},
+    {marker="new_seated",sound="pit_mount",what="the new wheels sit"},
+    {marker="tool_on_2",sound="pit_wrench",what="the tools go on the nuts: tightening",wrench=true},
+}
+for _,a in ipairs(M.ACTIONS) do a.at=M.MARKS[a.marker];assert(a.at,"pit.lua: the visible service has no marker "..a.marker) end
+-- ---- the rules of hearing ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+M.HUMAN_GAIN=.75                       -- the player's own crew (as before)
+M.AI_GAIN=.6                           -- another racer's crew at the listener's feet; falls with the square of the distance to M.RANGE (listener.ambient: the same curve as every other world sound)
+M.RANGE=32                             -- m
+M.AUDIBLE=.02                          -- a crew whose level is below this is not played (a voice for a sound nobody hears; at 31 m the square law leaves 0.0006)
+M.LATE=.25                             -- s: a moment is played at most this late; a service that is first seen at 0.8 plays nothing of 0.14 to 0.76 (a restart, a hitch), never all at once
+M.VISIBLE_RANGE,M.VISIBLE_SERVICES,M.VISIBLE_LANE=90,2,36          -- the rule of racers/pit_service.lua M.step: a crew is shown for the nearest two services within 90 m of the followed kart that are less than 36 m from their bay
+local ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}
+-- The services whose crew is on the screen: kart index -> distance (m) to the followed kart. An AI service whose crew is not shown is not heard (a sound would suggest a crew that is not there).
+function M.visible(session)
+    local list={}
+    local focus=session.karts[session.devcap_target or 1]
+    if not focus then return {} end
+    for i,k in ipairs(session.karts) do
+        local p=k.pit
+        if p and ACTIVE[p.state] and (p.bay or 0)>0 and (p.stop or 0)-(p.s or 0)<M.VISIBLE_LANE then
+            local d=(k.x-focus.x)^2+(k.z-focus.z)^2
+            if d<M.VISIBLE_RANGE^2 then list[#list+1]={i=i,d=d} end
+        end
+    end
+    table.sort(list,function(a,b) return a.d<b.d end)
+    local keep={}
+    for n=1,math.min(M.VISIBLE_SERVICES,#list) do keep[list[n].i]=math.sqrt(list[n].d) end
+    return keep
+end
+-- gain and pan of a crew for the listener (the followed kart): the player's own at its level, the others by the distance
+local function placed(session,i,human,visible)
+    if human then return M.HUMAN_GAIN,0 end
+    if not visible[i] then return 0,0 end
+    local focus=session.karts[session.devcap_target or 1]
+    local gain,pan=listener_model.ambient(focus,session.karts[i],M.RANGE)
+    return gain*M.AI_GAIN,pan
+end
+local function counts() return {services=0,cues=0,late=0,unseen=0,far=0,requests=0,cancels=0,picks=0} end
+-- the state of one kart: when its service was last seen (service fraction, -1 outside a service), the markers it has played, the request state it was in
+local function record() return {t=-1,fired={},state="RACING",pick=nil} end
 function M.step(state,session)
-    state.pit_audio=state.pit_audio or {}
+    local mine=state.pit_audio
+    if not mine then mine={karts={},counts=counts()};state.pit_audio=mine end
+    local c=mine.counts
+    local visible=M.visible(session)
     local duck=false
     for i,k in ipairs(session.karts) do
         local p=k.pit
-        local old=state.pit_audio[i] or -1
-        if p and p.state=="PIT_SERVICING" then
+        local rec=mine.karts[i]
+        if not rec then rec=record();mine.karts[i]=rec end
+        local human=session.participants and session.participants[i] and session.participants[i].type=="human"
+        local now=p and p.state or "RACING"
+        -- the player's request: made (the way out of RACING is the request: a kart at the mouth of the lane is already in PIT_ENTRY when the audio sees it), taken back before the lane, and the next set chosen
+        -- in the lane (pit/manager.lua M.request / cycle_pick)
+        if human then
+            if rec.state=="RACING" and now~="RACING" then c.requests=c.requests+1;if audio.play_ui then audio.play_ui("confirm",{gain=.6}) end;if state.on_pit_cue then state.on_pit_cue(i,"request","confirm",.6,0,0,now,0) end
+            elseif rec.state=="PIT_REQUESTED" and now=="RACING" then c.cancels=c.cancels+1;if audio.play_ui then audio.play_ui("back",{gain=.6}) end;if state.on_pit_cue then state.on_pit_cue(i,"cancel","back",.6,0,0,now,0) end end
+            local pick=p and p.pick
+            if pick and rec.pick and pick~=rec.pick and now~="RACING" and now~="PIT_REQUESTED" then c.picks=c.picks+1;if audio.play_ui then audio.play_ui("navigate",{gain=.5}) end;if state.on_pit_cue then state.on_pit_cue(i,"pick","navigate",.5,0,0,now,0) end end
+            rec.pick=pick
+        end
+        rec.state=now
+        if p and now=="PIT_SERVICING" then
             local t=p.service or 0
-            local human=session.participants[i].type=="human"
+            local duration=p.duration or 3
             duck=duck or human
-            local focus=session.karts[1]
-            local distance=math.sqrt((k.x-focus.x)^2+(k.z-focus.z)^2)
-            local gain=human and .75 or math.max(0,1-distance/32)*.45
-            for _,at in ipairs({.14,.76}) do
-                if old<at and t>=at and gain>0 then
-                    audio.play_world("pit_wrench",{owner=i,gain=gain,pitch=.45/math.max(.15,(p.duration or 3)*.13)})
+            if rec.t<0 then c.services=c.services+1 end
+            local gain,pan=placed(session,i,human,visible)
+            for _,a in ipairs(M.ACTIONS) do
+                if not rec.fired[a.marker] and t>=a.at then
+                    rec.fired[a.marker]=true
+                    if (t-a.at)*duration>M.LATE then c.late=c.late+1                    -- the moment is past
+                    elseif gain<M.AUDIBLE then if human or visible[i] then c.far=c.far+1 else c.unseen=c.unseen+1 end
+                    else
+                        local options={owner=i,gain=gain,pan=pan}
+                        if a.wrench then options.pitch=.45/math.max(.15,duration*.13) end          -- the sound is as long as the window of the tool (the length of pit_wrench is 0.45 s)
+                        audio.play_world(a.sound,options)
+                        c.cues=c.cues+1
+                        if state.on_pit_cue then state.on_pit_cue(i,a.marker,a.sound,gain,pan,t,now,duration) end
+                    end
                 end
             end
-            if old<.74 and t>=.74 and gain>0 then audio.play_world("pit_mount",{owner=i,gain=gain}) end
-            state.pit_audio[i]=t
-        else state.pit_audio[i]=-1 end
+            rec.t=t
+        else rec.t=-1;rec.fired={} end
     end
-    if state.pit_music_duck~=duck then
+    if (state.pit_music_duck or false)~=duck then          -- (nil is "not ducked": the first frame of a race no longer sends a release for a duck that never began)
         state.pit_music_duck=duck;audio.music_hook("duck",{reason="pit_service",active=duck})
     end
 end

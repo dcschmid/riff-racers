@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""S4-19 follow-up: the variants of the wall sounds (wall_stone_hit_r1..r3, wall_ice_hit_r1..r3) at one loudness.
+"""S4-19 follow-up and S4-20: the variants of the wall sounds (wall_stone_hit_r1..r3, wall_ice_hit_r1..r3) and of the pit wheel sounds (pit_wheel_off / laydown / fit, r1..r3) at one loudness.
 
 The S4-09 export gave every cut the same SAMPLE PEAK (-12 dBFS: gain only, the cut the owner heard). Equal peaks are not equal loudness: a short noisy crunch and a long dull thud differ by several dB
 at the same peak, and the voice service plays the variants of a sound in turn, so the level of a wall hit varied with the variant, not with the impact. Measured on the unchanged exports (K-weighted
 energy of the first 0.4 s, BS.1770 filters, zero padded, in LU): stone -31.3 / -34.0 / -30.7 (spread 3.3 dB), ice -38.3 / -34.3 / -31.3 (spread 7.0 dB), against -30.9 for the class sets of the metal
 walls (collision_light / medium / heavy, the mean of their three means).
+
+The pit wheel sounds (S4-20) are measured the same way: their variants differed by 4.3 / 6.2 / 6.4 LU and are matched to the loudness of the pit's own tool sound `pit_wrench` (-31.3 LU, the sound the owner
+already hears in every service).
 
 What this tool does is what the export already allows: a STATIC GAIN per cut (`peak_db` in assets/audio/recipes.json). The cut, the fades and the owner's listening approval are untouched; only the
 level changes, to the common loudness of the class sets, so that one impact is about as loud on every wall and only the colour of the sound tells the walls apart. A variant never goes above the
@@ -30,12 +33,15 @@ from audio_pipeline import approved  # noqa: E402
 
 LEVELS = ROOT / 'docs/engineering/audio-sprint-4/recorded-sources/levels.json'
 RECIPES = ROOT / 'assets/audio/recipes.json'
-COLLISION = ROOT / 'assets/audio/processed/kart/collision'
+PROCESSED = ROOT / 'assets/audio/processed'
+COLLISION = PROCESSED / 'kart/collision'
 WINDOW = 0.4                       # s: the loudness is the energy of the first 0.4 s (an impact is judged by its first moments), zero padded: a short sound has less of it
 BASE_PEAK_DB = -12.0
 CEILING_PEAK_DB = -3.0             # a variant is never louder than this sample peak
 TOLERANCE_LU = 0.3                 # what `check` accepts between the target and an exported file (rounding of the gain to 0.1 dB, Vorbis is not looked at)
-GROUPS = ('wall_stone_hit', 'wall_ice_hit')
+# sound -> (folder of its exported WAV files below assets/audio/processed, the reference its loudness is matched to)
+GROUPS = {'wall_stone_hit': ('kart/collision', 'class_sets'), 'wall_ice_hit': ('kart/collision', 'class_sets'),
+          'pit_wheel_off': ('gameplay', 'pit_wrench'), 'pit_wheel_laydown': ('gameplay', 'pit_wrench'), 'pit_wheel_fit': ('gameplay', 'pit_wrench')}
 REFERENCE = ('collision_light', 'collision_medium', 'collision_heavy')
 
 
@@ -67,8 +73,10 @@ def read_mono(path):
     return (x.mean(axis=1) if x.ndim > 1 else x), rate
 
 
-def reference_level():
-    """The common loudness of the class sets of the metal walls: the mean of the three class means (each class is the mean of its three variants)."""
+def reference_level(name='class_sets'):
+    """The loudness a group is matched to: `class_sets` = the mean of the three class means of the metal walls (each class is the mean of its three variants), `pit_wrench` = the pit's tool sound."""
+    if name == 'pit_wrench':
+        return level(*read_mono(PROCESSED / 'gameplay/pit_wrench.wav'))
     means = []
     for name in REFERENCE:
         values = [level(*read_mono(COLLISION / ('%s_%d.wav' % (name, i)))) for i in (1, 2, 3)]
@@ -76,8 +84,16 @@ def reference_level():
     return float(np.mean(means))
 
 
+def group_of(name):
+    """The group a cut belongs to (`wall_stone_hit_r1` -> `wall_stone_hit`), or None."""
+    for group in GROUPS:
+        if name.startswith(group + '_r'):
+            return group
+    return None
+
+
 def wall_recipes():
-    return [r for r in json.loads(RECIPES.read_text()) if r.get('synth') == 'approved' and any(Path(r['output']).name.startswith(g + '_') for g in GROUPS)]
+    return [r for r in json.loads(RECIPES.read_text()) if r.get('synth') == 'approved' and group_of(Path(r['output']).stem)]
 
 
 def baseline_level(recipe):
@@ -89,15 +105,17 @@ def baseline_level(recipe):
 
 
 def measure():
-    target = reference_level()
+    targets = {name: reference_level(name) for name in sorted({g[1] for g in GROUPS.values()})}
     variants = {}
     for recipe in wall_recipes():
         name = Path(recipe['output']).stem
+        reference = GROUPS[group_of(name)][1]
         base = baseline_level(recipe)
-        peak = min(CEILING_PEAK_DB, round(BASE_PEAK_DB + (target - base), 1))
-        variants[name] = {'peak_db': peak, 'unmatched_lu': round(base, 1)}
-    return {'note': 'S4-19 follow-up (owner: "kannst du das selbstständig machen"): a static gain per wall cut so that every variant has the loudness of the metal class sets; see tools/audio_pipeline/level_match.py',
-            'measure': 'BS.1770 K-weighted energy of the first 0.4 s, zero padded, LU', 'target_lu': round(target, 1), 'base_peak_db': BASE_PEAK_DB, 'ceiling_peak_db': CEILING_PEAK_DB, 'variants': dict(sorted(variants.items()))}
+        peak = min(CEILING_PEAK_DB, round(BASE_PEAK_DB + (targets[reference] - base), 1))
+        variants[name] = {'peak_db': peak, 'unmatched_lu': round(base, 1), 'reference': reference}
+    return {'note': 'S4-19 follow-up (owner: "kannst du das selbstständig machen") and S4-20: a static gain per cut so that every variant of a sound has the loudness of its reference (the wall sounds: the metal class sets; the pit wheel sounds: pit_wrench); see tools/audio_pipeline/level_match.py',
+            'measure': 'BS.1770 K-weighted energy of the first 0.4 s, zero padded, LU', 'targets_lu': {k: round(v, 1) for k, v in targets.items()}, 'base_peak_db': BASE_PEAK_DB, 'ceiling_peak_db': CEILING_PEAK_DB,
+            'variants': dict(sorted(variants.items()))}
 
 
 def load_levels():
@@ -117,7 +135,7 @@ def note_for(name):
     if not row:
         return ''
     data = load_levels()
-    return ' (level-matched: %.1f LU unmatched at -12 dBFS, %.1f LU target, S4-19 follow-up on the owner\'s instruction, levels.json)' % (row['unmatched_lu'], data['target_lu'])
+    return ' (level-matched: %.1f LU unmatched at -12 dBFS, %.1f LU target = %s, on the owner\'s instruction, levels.json)' % (row['unmatched_lu'], data['targets_lu'][row['reference']], row['reference'])
 
 
 def apply():
@@ -140,16 +158,18 @@ def check():
     recipes = {Path(r['output']).stem: r for r in wall_recipes()}
     if set(recipes) != set(data['variants']):
         problems.append('levels.json names %s, the recipes %s' % (sorted(data['variants']), sorted(recipes)))
-    if abs(data['target_lu'] - reference_level()) > 0.05:
-        problems.append('the target %.1f LU is not the class sets\' %.1f LU' % (data['target_lu'], reference_level()))
+    for reference, target in data['targets_lu'].items():
+        if abs(target - reference_level(reference)) > 0.05:
+            problems.append('the target %.1f LU is not that of %s (%.1f LU)' % (target, reference, reference_level(reference)))
     for name, row in sorted(data['variants'].items()):
         if name in recipes and recipes[name].get('peak_db') != row['peak_db']:
             problems.append('%s: recipes.json has peak_db %s, levels.json %s' % (name, recipes[name].get('peak_db'), row['peak_db']))
-        wav = ROOT / ('assets/audio/processed/kart/collision/%s.wav' % name)
+        wav = PROCESSED / GROUPS[group_of(name)][0] / ('%s.wav' % name)
         if wav.exists():
             got = level(*read_mono(wav))
-            if abs(got - data['target_lu']) > TOLERANCE_LU:
-                problems.append('%s: the exported file is %.1f LU, the target %.1f LU' % (name, got, data['target_lu']))
+            target = data['targets_lu'][row['reference']]
+            if abs(got - target) > TOLERANCE_LU:
+                problems.append('%s: the exported file is %.1f LU, the target %.1f LU' % (name, got, target))
             peak = float(np.abs(read_mono(wav)[0]).max())
             if 20 * np.log10(peak) > data['ceiling_peak_db'] + 0.05:
                 problems.append('%s: sample peak %.1f dBFS above the %.1f ceiling' % (name, 20 * np.log10(peak), data['ceiling_peak_db']))
@@ -165,7 +185,7 @@ def main(argv=None):
     if args.command == 'measure':
         data = measure()
         LEVELS.write_text(json.dumps(data, indent=1) + '\n')
-        print('target %.1f LU' % data['target_lu'])
+        print('targets', data['targets_lu'])
         for name, row in data['variants'].items():
             print('%-20s unmatched %6.1f LU -> peak_db %5.1f (gain %+.1f dB)' % (name, row['unmatched_lu'], row['peak_db'], row['peak_db'] - BASE_PEAK_DB))
         return 0

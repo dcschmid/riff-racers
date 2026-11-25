@@ -1,4 +1,4 @@
-"""S4-19 follow-up: the variants of the wall sounds have one loudness (tools/audio_pipeline/level_match.py, recorded-sources/levels.json, recipes.json peak_db, the exported WAV files)."""
+"""S4-19 follow-up and S4-20: the variants of the wall sounds and of the pit wheel sounds have one loudness (tools/audio_pipeline/level_match.py, recorded-sources/levels.json, recipes.json peak_db, the exported WAV files)."""
 import json
 import sys
 import unittest
@@ -35,18 +35,21 @@ class Committed(unittest.TestCase):
         self.assertEqual([], level_match.check())
 
     def test_the_variants_of_a_group_are_within_a_third_of_a_loudness_unit_of_each_other(self):
-        for group in level_match.GROUPS:
-            levels = [level_match.level(*level_match.read_mono(ROOT / ('assets/audio/processed/kart/collision/%s_r%d.wav' % (group, i)))) for i in (1, 2, 3)]
-            self.assertLess(max(levels) - min(levels), 0.6, (group, levels))          # before: 3.4 dB (stone) and 7.0 dB (ice) at one sample peak
+        for group, (folder, _) in level_match.GROUPS.items():
+            levels = [level_match.level(*level_match.read_mono(ROOT / 'assets/audio/processed' / folder / ('%s_r%d.wav' % (group, i)))) for i in (1, 2, 3)]
+            self.assertLess(max(levels) - min(levels), 0.6, (group, levels))          # before: 3.3 (stone), 7.0 (ice), 4.3 / 6.2 / 6.4 (pit wheel off / laydown / fit) at one sample peak
 
-    def test_the_target_is_the_class_sets_own_and_no_variant_is_above_the_ceiling(self):
+    def test_the_targets_are_the_references_own_and_no_variant_is_above_the_ceiling(self):
         data = level_match.load_levels()
-        self.assertAlmostEqual(level_match.reference_level(), data['target_lu'], delta=0.05)
-        self.assertEqual(6, len(data['variants']))
+        self.assertEqual({'class_sets', 'pit_wrench'}, set(data['targets_lu']))
+        for reference, target in data['targets_lu'].items():
+            self.assertAlmostEqual(level_match.reference_level(reference), target, delta=0.05)
+        self.assertEqual(15, len(data['variants']))
+        self.assertEqual({'class_sets': 6, 'pit_wrench': 9}, {r: sum(1 for v in data['variants'].values() if v['reference'] == r) for r in ('class_sets', 'pit_wrench')})
         for name, row in data['variants'].items():
             self.assertLessEqual(row['peak_db'], data['ceiling_peak_db'], name)
             self.assertEqual(level_match.peak_for(name), row['peak_db'])
-        self.assertEqual(level_match.BASE_PEAK_DB, level_match.peak_for('pit_wheel_off_r1'), 'other sounds keep the export default of -12 dBFS')
+        self.assertEqual(level_match.BASE_PEAK_DB, level_match.peak_for('crowd_start_swell_r1'), 'other sounds keep the export default of -12 dBFS')
 
     def test_the_export_recipe_of_the_asset_gate_is_the_recipe_in_the_bank(self):
         import asset_gate
