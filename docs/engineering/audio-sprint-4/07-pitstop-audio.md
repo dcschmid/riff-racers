@@ -127,3 +127,91 @@ Siehe §2; Hörproben `build/audio-evidence-s420/stop-old.wav` / `stop-new.wav` 
 ```
 
 **Rollback:** `git revert` der S4-20-Commits stellt den alten `pit.lua` (drei Klänge, Zahlen im Ton, lineare Pegel ohne Schwenk) und die alten Pegel der Radklänge her; Spielstände, Strategie und Konfiguration sind nicht betroffen. Nur die Radklänge stumm: `ACTIONS` in `pit.lua` um die drei Einträge kürzen. Nur die Pegel zurück: `peak_db` der neun `pit_wheel_*`-Rezepte auf −12 und `./tools/audio process --only gameplay/pit_wheel_` (mit dem Python des Projekts, `.cache/ui-qa/bin/python tools/audio ...`).
+
+## S4-21 — Boxenstopp: Synchronität, Raum & Mix
+
+Stand: 2026-11-25, Basis `55e1ed1`. Änderungen: `game/core/audio/pit.lua` (Stimmen-Vorrang, Reihenfolge, ehrliche Zähler), `game/core/audio/session.lua` (`AUDIO_PIT` trägt jetzt, ob der Stimmendienst den Klang angenommen hat); Werkzeuge `tools/audio_pipeline/pit_sync.py` (neu), `pit_stop_run.py`, Entwicklungsprobe `game/main/contact_probe.lua` (Modi `stops`, `abort`, der Abtaster `PIT_SYNC`); Tests `tests/audio_pit.lua` (4392 Prüfungen), `tests/test_audio_pit_events.py` (26). **Kein neues Asset, keine Änderung an `game.project`, an der Boxenlogik, der Strategie oder der Dauer.**
+
+### 9. Kurzfassung
+
+1. **Befund:** Die Synchronität selbst war schon richtig (die Marken werden aus der Funktion gelesen, die das Bild bewegt). Was nicht stimmte, war die **Mischung**: der Stimmendienst erlaubt den drei Radklängen **eine** Stimme (`max_voices` 1). Der Engine-Lauf mit vier gleichzeitigen Mannschaften (S4-20, Nachtrag) hatte **12 Klänge gezählt, aber 3 waren vom Dienst abgelehnt** (`same_sound:pit_wheel_off/laydown/fit=1` in `AUDIO_DEBUG`): meine Zähler zählten, was ich **gefragt** hatte, nicht was zu **hören** war. Schlimmer: war eine fremde Mannschaft knapp vorher dran, wurde der Klang **des Spielers** abgelehnt.
+2. **Änderung:** der Spieler hat Vorrang (er geht in jedem Bild zuerst und **nimmt** einer fremden Mannschaft die Stimme, wenn sie sie noch hat); fremde Mannschaften gehen nach Entfernung, fragen nicht, wenn die Stimme belegt ist (`masked`, nichts wird gefragt, was abgelehnt würde), und fragen mit niedrigerer Priorität (50 gegen 70); die Zähler trennen **gefragt / gehört / abgelehnt / verdrängt / genommen**.
+3. **Gemessen (echte Engine):** **30 Klänge von fünf Services** (ein ganzer Spielerstopp, die Mannschaft eines anderen Fahrers, drei Stopps in Folge): das **Bild erreicht den Bruchteil des Services im selben Bild wie der Klang** (28 von 30) **oder im folgenden** (2 von 30), nie später als einen Bild; die Objekte der Mannschaft weichen von der Funktion der Marken **um weniger als 0,1 mm** ab. **Musik:** −3 dB (nie ausgeblendet), in der Pause gehalten, nach dem Abbruch **1,000**. **Pause** von 2 s mitten im Service: der Service steht bei 0,300 und der Ton wiederholt nichts. **Abbruch** mitten im Service (der `retry` der Schale): kein Boxenzustand, kein Zähler, keine Absenkung, keine Stimme im nächsten Rennen. **Drei Stopps in Folge:** 18 von 18 Klängen gehört, 0 abgelehnt, nach jedem **nichts** übrig. **Dauer:** unverändert, durch einen Differenztest über 1680 Zeilen **mit und ohne Ton gleich**, im Spielerstopp der Engine genau `Dauer + 0,5 s` Prüfung des Chefs.
+4. **Offen / nicht belegt:** der **Weg zum Ohr** (die Latenz des Ausgabegeräts und des Mischers) ist `NOT MEASURED`: es gibt keine gemeinsame Uhr zwischen Bild, Protokoll und Aufnahme; **keine Videoaufnahme** (der Recorder des Projekts schafft 5 bis 15 Bilder je Sekunde, zu grob für 1/60 s: die Messung steht stattdessen an den Objekten der Szene); **nicht gehört**; kein natürlicher KI-Stopp (S4-20 §5.6); für **Boxeneinfahrt, Motor in der Gasse und Ausfahrt** gibt es **keine freigegebenen Klänge**; die Motorschleifen tragen sie.
+5. **Freigaben:** keine nötig. Offen A-17, A-18 (S4-20). **Rollback:** §15.
+
+### 10. Die drei Befunde im Einzelnen (VERIFIED)
+
+| Befund | Beleg | Folge |
+|---|---|---|
+| Die Zähler logen: `cues` zählte gefragte, nicht gehörte Klänge | S4-20-Nachtrag, vier Mannschaften: 12 gefragt, `AUDIO_DEBUG denied_top=same_sound:pit_wheel_laydown=1,same_sound:pit_wheel_off=1,same_sound:pit_wheel_fit=1`: 3 vom Dienst abgelehnt, 9 gehört | `AUDIO_PIT` und `AUDIO_PIT_COUNTS` tragen jetzt `granted`, `heard`, `refused`, `masked`, `taken` |
+| Die drei Radklänge haben **eine** Stimme (`sounds.json` `max_voices` 1; die Stimmen sind **Komponenten** im Spielobjekt, jede weitere brächte neue `.sound`-Komponenten in `game/main/*.collection`: eine Kapazitätsänderung, die ich nicht angefasst habe); die zweite Anfrage wird abgelehnt, **ohne auf die Priorität zu sehen** (`voices.allocate`: `same>=max_voices` kommt vor der Verdrängung) | Quelltext, `voices.lua`; Engine | die Reihenfolge der Anfragen **ist** die Entscheidung |
+| Der Spieler konnte abgelehnt werden: eine Mannschaft 0,1 s vorher, ihr Klang (0,10 bis 0,67 s) lief noch | Test mit dem **echten** Stimmendienst: AI-Mannschaft 0,1 s voraus, der Spieler nimmt ihr an drei Radmarken die Stimme | der Spieler **nimmt** die Stimme (`voices.stop` der fremden), nichts von ihm wird abgelehnt |
+
+### 11. Die Regeln der Mischung (`pit.lua`)
+
+* **Reihenfolge in einem Bild:** zuerst die Mannschaft des Spielers, dann die anderen **nach Entfernung** (nicht nach der Nummer des Karts: Test mit dem näheren Kart bei der größeren Nummer).
+* **Stimmenzahl je Klang** aus dem Register: `pit_wrench` und `pit_mount` zwei (der Spieler und eine fremde Mannschaft zugleich), die Radklänge eine. Ist die Stimme belegt: der **Spieler nimmt sie** (fremde Mannschaft), eine **fremde Mannschaft wartet** (`masked`, nicht gefragt, nicht abgelehnt).
+* **Priorität:** fremde Mannschaft 50 (`M.AI_PRIORITY`), der Spieler der des Klangs (70): ist die Kategorie voll, weichen die fremden zuerst. Das Register hat 70 für beide; ein Test hält die Ungleichheit.
+* **Pegel und Schwenk** unverändert (S4-20 §3.2): Spieler 0,75, fremde `0,45 × (1 − d/32)`, Schwenk aus dem Hörer, nur sichtbare Mannschaften.
+* **Musik:** `duck` `pit_service` **−3 dB** (`10^(−3/20) = 0,708`, Zeitkonstante 0,12 s) nur für den **Menschen** im Service; **nie ausgeblendet**; ein zweiter Mensch im Co-op wirkt gleich, mit beiden gleichzeitig bleibt es −3 dB (ein Wert, keine Summe).
+
+### 12. Nachweise
+
+**12.1 Synchronität (echte Engine, Bild für Bild).** Der Abtaster `PIT_SYNC` (`contact_probe.lua`, hängt sich hinter `pit_service.step` und liest nach **jedem gezeichneten Bild** eines Services die Objekte der Mannschaft: das alte Rad, das Ersatzrad, den Cursor des Technikers) und `AUDIO_PIT` (das **feste** Schritt, in dem der Klang gespielt wurde) werden in `tools/audio_pipeline/pit_sync.py` Zeile für Zeile verglichen: ein Klang ist **im Takt**, wenn das erste Bild, das den Marker erreicht (`cursor ≥ Marke`), im selben oder im folgenden Bild liegt (Grenze 3 Bilder = 50 ms: **meine** Festlegung, nicht eine Norm).
+
+| Lauf | Services | gezeichnete Bilder (je Service) | Abweichung der Objekte | Klänge | Bilder hinter dem Klang |
+|---|---:|---|---:|---:|---|
+| ganzer Spielerstopp (3,4 s) | 1 | 331 | < 0,1 mm | 6 | 0, 0, **1**, 0, 0, 0 |
+| Mannschaft eines anderen Fahrers (4,0 s, 7 m) | 1 | 436 | < 0,1 mm | 6 | alle 0 |
+| drei Stopps in Folge (2,2 / 3,0 / 2,6 s) | 3 | 191 / 250 / 269 | < 0,1 mm | 18 | 0 außer **1** bei `old_down` des ersten Stopps |
+| **zusammen** | **5** | **1477** | **< 0,1 mm** | **30** | **28 × 0, 2 × 1, nie später als ein Bild** |
+
+Die Klänge liegen also **nie nach dem Bild** (Grenze −0,5 Bilder), höchstens ein Bild davor; die Objekte der Mannschaft (altes Rad, Ersatzrad) **sind** da, wo `service_motion.sample` sie hinstellt, die Funktion, aus der der Ton seine Marken liest. Die 28 von 30 gleichen Bilder haben einen Grund: der feste Schritt des Tons (`fixed_update`) und die Szene (`update`) laufen im selben Durchgang der Schleife, das Bild wird nach dem Ton gezeichnet, aber mit demselben Bruchteil. Die Aufnahme lief mit 0,69 bis 0,85 festen Schritten je gezeichnetem Bild (die Szene zeichnet etwas öfter, als sie tickt). **Nicht gemessen** (§9.4): was zwischen dem Abspielen im Spiel und dem Ohr liegt.
+
+**Die Marke am Clip selbst:** die Skalierung des Werkzeug-Knochens (`pit-technician.glb`, 4,033 s) steigt von 0,001 auf 1 **zwischen zwei Schlüsseln**; der erste Schlüssel der Rampe liegt bei **0,1405** und **0,7603** des Clips, die Marken `tool_on_1` 0,14 und `tool_on_2` 0,76: der Klang beginnt **mit dem Erscheinen** des Werkzeugs (Abweichung unter 0,002 des Services, 7 ms bei 3,4 s). Test `TechnicianClip.test_the_tool_starts_to_appear_exactly_at_the_markers`.
+
+**12.2 Mehrere Stopps.** Kart 3 wird dreimal hintereinander im selben Platz bedient (2,2 / 3,0 / 2,6 s), der Spieler 8 m daneben; nach jedem Stopp (Engine, `contact_probe.lua` Modus `stops`): `services=1/2/3 cues=6/12/18 heard=6/12/18 refused=0 masked=0 taken=0 late=0`, `pit voices 0`, `ducks=[]`, `duck=1.000`. Im Lua-Test (drei Stopps von zwei Karts, mit Freigabe zwischen den Stopps): 36 von 36 Klängen, 6 Services, die Musik gibt für jeden der drei Spielerstopps nach und kommt wieder (6 Aufrufe), und nach jedem Stopp ist **nichts** von ihm im Zustand (`fired` leer, `t` −1).
+
+**12.3 Pause.** Engine, Modus `abort`: das Kart des Spielers wird in einem Platz bedient (4,0 s); bei Service **0,300** hält die Schale das Rennen an (`shell_control pause` und `audio.session.pause(true)`, so wie der App-Ablauf es tut), 2 s später geht es weiter: der Service **steht bei 0,300**, `cues=2` vorher und nachher (nichts wiederholt), die Musik bleibt **0,708** (nicht ausgeblendet), eine Boxenstimme im Flug wurde mit angehalten (`pit voices 1`) und läuft weiter. Lua: zehn Sekunden eines eingefrorenen Services bei 0,5 fügen **keinen** Klang hinzu, danach laufen die sechs Klänge vollständig zu Ende.
+
+**12.4 Abbruch mitten im Service.** Dasselbe Rennen, bei Service **0,550** der `retry` der Schale (so startet das Pausenmenü neu): 1,5 s im nächsten Rennen: **neue Sitzung**, Kart 1 im Zustand `RACING`, `services=0 cues=0 heard=0` (ein frischer Zustand), `ducks=[]`, `duck=1.000`, `pit voices 0`. Lua: der Abbruch (`audio.detach("race")`, was `session.lua M.stop` tut) lässt **keine** Boxenstimme zurück; der Zustand des nächsten Rennens kennt den Service nicht.
+
+**12.5 Keine Wirkung auf die Dauer.** Differenztest in `tests/audio_pit.lua` (die **echte** Laufzeit, `runtime.new` auf Razorline Riot, zwei Services in Plätzen gestellt, der Spieler und ein Fahrer, 14 s Rennzeit je Lauf): einmal mit dem Ton, der neben der Laufzeit steppt, einmal ohne; **1680 Zeilen** (Bild, Kart, Zustand, Servicebruchteil, Fälligkeit, Position, `fitted`) sind **gleich**, ebenso das Bild der Freigabe (Spieler 222, Fahrer 270 in beiden Läufen). In der Engine: `PIT_SERVICING` 10,70 s → `PIT_RELEASE` 14,60 s = **3,90 s = 3,40 s Dauer + 0,5 s Prüfung des Chefs** (`pitstop.json release_check`); das Ergebnis des Tons: nichts davon verschoben.
+
+**12.6 Motor, Einfahrt, Gasse (Schritt 1 des Auftrags: „freigegebene … Motor-/Boxeneinfahrt-Sounds“).** Freigegeben und angebunden sind die sechs Mannschaftsklänge (S4-09) und die UI-Klänge des Wunsches. Für **Einfahrt, Tempolimit, Halt, Ausfahrt, Motor in der Gasse** gibt es **keinen** freigegebenen Klang und das Bild zeigt dort keine Handlung (Vertrag §4). **Der Motor trägt den Stopp** (Engine, Spielerstopp): `engine_starts=2 engine_lost=0 engine_failed=0` vom Start bis zum Einfädeln, die Schichten folgen dem Tempo (`speed` 0,57 → 0,12 → 0,20 → 0,50), `voice_audit=ok`, `stale_callbacks=0`, `stop_unconfirmed=0`, `denied=0/0/0/0/0`. Wer einen Boxenlimiter-Klang oder einen Druckluftton will, braucht ein **neues Asset** (offen: A-19, optional).
+
+**12.7 Tests.**
+
+| | |
+|---|---|
+| `tests/audio_pit.lua` | **4392 Prüfungen**, beide Lua-Spuren; neu: Stimmen-Vorrang (zwei fremde Mannschaften am selben Marker: die nähere hat die Stimme, die andere ist `masked`, nichts `refused`; Wrench hat zwei Stimmen: beide gehört; die Priorität der fremden ist 50), der Spieler nimmt die Stimme (3 von 3 Radmarken), der Spieler zuerst im selben Bild, der Dienst, der ablehnt (`refused`), drei Stopps in Folge, eingefrorener Service, Abbruch, Differenztest ohne/mit Ton |
+| Gegenproben | **24 von 24 fallen** (die 19 von S4-20 und fünf neue: keine Vorrangregel, der Spieler nimmt nie eine Stimme, keine Reihenfolge nach Entfernung, jede Frage als gehört gezählt, fremde Mannschaft ohne eigene Priorität) |
+| `tests/test_audio_pit_events.py` | **26 Prüfungen**: neu die Synchronität an fünf Services (30 Klänge), drei Stopps, Pause/Abbruch, Musik, Dauer, der Beginn des Werkzeugs im Clip |
+| `./tools/validate --quick` | PASS, 821 Tests |
+
+### 13. Prüfungen am Ende des Pakets
+
+`./tools/validate --quick` **PASS (821 Tests, 238 s)**; ein volles Rennen mit dem endgültigen Code (Iron Chorus, 3 Runden, Headliner, Seed 731): `AUDIO PLAYBACK PASS`, 0 Skriptfehler (`AUDIO_PIT_COUNTS services=0`: im Rennen hat keine KI gestoppt); die Engine-Läufe des Kapitels 12 wurden mit demselben Quelltext gebaut wie dieser Stand (nach ihnen ist nur noch Dokumentation und Test geändert); Freeze-Nachweise: nur die bekannten Ausnahmen (`game.project` A-13, `game/core/rewind/audio.lua` S4-E4, die erzeugten Dateien von S4-E2).
+
+### 14. Risiken und offene Punkte
+
+* **Der Weg zum Ohr ist nicht gemessen** (`NOT MEASURED`): Bild und Ton sind im Spiel im selben Bild; was der Ausgabepfad (Mischer, Treiber, Gerät) hinzufügt, kann ich ohne gemeinsame Uhr (Aufnahme am Ausgang plus Zeitmarke im Bild) nicht angeben. Ein Video mit Ton wäre die Prüfung; der vorhandene Recorder (`./tools/dev record`) schafft 5 bis 15 Bilder je Sekunde und hat keinen Ton.
+* **Nicht gehört** (A-17 bleibt: `groove_ready` bei der Freigabe).
+* **Die Radklänge haben eine Stimme.** Der Vorrang löst das Treffen zweier Mannschaften, aber ein **anderer** Klang aus einer fremden Mannschaft **verliert** gegen den Spieler (er wird 0,1 bis 0,67 s abgeschnitten: in der Engine als `taken` gezählt, in den Läufen bisher 0, im Test 3 von 3 bei 0,1 s Vorsprung). Eine zweite Stimme je Radklang wäre sauberer, kostet aber neue Klang-Komponenten in den Sammlungen (Kapazität: nur mit deiner Freigabe und mit `./tools/riff-capacity`).
+* **Natürliche KI-Stopps, Co-op-Stopp mit eigener Fahrt:** weiter nicht in der Engine gemessen (S4-20 §5.6).
+* **Der `retry` ist die Prüfung des Abbruchs;** der Weg „zurück ins Menü“ mitten im Service ist durch `M.stop` (Lua) und denselben Neustart des Musikkontexts (`reset_context`) abgedeckt, aber **nicht** als eigener Engine-Lauf (`NOT TESTED`).
+
+### 15. Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python -m unittest tests.test_audio_pit tests.test_audio_pit_events                                       # beide Lua-Spuren, Clips, Fixtures
+./tools/defold build
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s421/pit                                        # ein ganzer Spielerstopp
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_sync.py check build/s421/pit/engine.log --kart 1                            # Bild für Bild: Klang gegen Bild
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s421/stops --scenario none --probe stops       # drei Stopps in Folge
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s421/abort --scenario none --probe abort       # Pause, Fortsetzen, Abbruch
+.cache/ui-qa/bin/python tools/audio_pipeline/baseline.py run --out build/s421/ab10 --only AB-10 --reps 1                     # die Musik im echten Menschen-Stopp (AUDIO_PIT_NATIVE_PASS)
+```
+
+**Rollback:** `git revert` der S4-21-Commits stellt die Reihenfolge nach Kartnummer, die gefragten statt gehörten Zähler und den Wegfall des Vorrangs her; Spielstände, Assets, Boxenlogik und Konfiguration sind nicht betroffen. Nur der Vorrang aus: in `pit.lua` `M.play` auf `audio.play_world` mit den Optionen ohne `priority` und ohne Prüfung der Stimmen kürzen.

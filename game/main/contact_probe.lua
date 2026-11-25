@@ -8,11 +8,17 @@
 --   crews / coop_near / coop_far (S4-20) the services of other racers or of the second human are STAGED the way the QA fixture pit_queue stages one (a kart in PIT_SERVICING in a bay, the real manager and the
 --            real crew run it); the player is put beside or far from them. The audio counters (heard, unseen, far) and AUDIO_PIT lines say what the sound did
 --   race     (S4-20) nothing scripted for 500 s: a natural race with its own AI stops
+--   stops / abort (S4-21) stops: kart 3 is serviced three times in a row in one bay (stage() again after each release); abort: the PLAYER's kart is serviced, the race is paused in the
+--            middle (the audio side of the pause as the app flow does it), resumed, and then restarted in the middle of the service (the shell's own retry): the audio state, the music duck and the
+--            voices after the restart are printed (ABORT_CHECK)
+--   PIT_SYNC (S4-21, every mode with a service of the watched kart) one line per rendered frame of a service: the race clock, the service fraction, and the positions the OBJECTS of the crew really have
+--            (old wheel, spare wheel, the clip cursor of a technician); the analysis (tools/audio_pipeline/pit_sync.py) sets them beside the AUDIO_PIT lines of the same run
 --   watch    (S4-20) nothing is scripted; 75 s of the race, then the counters (with racing.qa_scenario=ai_pitstop: an AI kart stops in a bay while the player drives by)
 --   pit      (S4-20, with racing.qa_scenario=pitstop: the player on worn tyres at the pit entry, the pit probe's pilot drives the lane) the player's request for a stop, the very call the T binding makes
 --            (pit/manager.lua M.request); the real stop follows (state machine, service motion, crew); the probe ends when the stop is merged back into the race
 -- Writes `CONTACT_PROBE ...` lines and `CONTACT_PROBE_DONE mode=... hits=... karts=... ...` with the counters of the audio session at the end (the debug line AUDIO_HITS only prints every 5 s).
 local events=require "game.core.audio.events"
+local motion=require "game.core.racers.service_motion"
 local M={}
 local function log(fmt,...) print("CONTACT_PROBE "..string.format(fmt,...)) end
 local PLANS={
@@ -25,11 +31,51 @@ local PLANS={
     coop_near={{.3,"stage_coop",12},{9,"done"}},     -- (S4-20, a co-op race) the SECOND human is serviced in the last bay, the first human stands 12 m away: the crew is in the picture
     coop_far={{.3,"stage_coop",150},{9,"done"}},     -- the same, the first human 150 m away: no crew in the picture (pit_service.lua creates crews near the first kart only)
     race={{500,"done"}},                -- (S4-20) nothing is scripted: a natural headliner race (7 laps, the player is driven by the AI, about 540 s), the AI stops where it wants to; the counters after 500 s
+    stops={{.3,"stage_stops"},{60,"done"}},
+    abort={{.3,"stage_abort"},{80,"done"}},
     watch={{75,"done"}},                -- (S4-20) nothing is scripted: the race runs for 75 s (an AI stop of the QA scenario near the player) and the counters are printed
 }
+-- The objects of the crew as the picture sets them, read after every pit_service.step of a rendered frame (pit_service.step is called from update(), after the fixed steps of the audio):
+-- the old wheel (local to the kart), the spare wheel (world, turned into the kart's frame) and the clip cursor of the first technician. `dev` is how far they are from what service_motion.sample says
+-- for the same fraction: 0 means that the objects do what the function the markers are read off says.
+local WATCH={pit=1,crew=3,stops=3,abort=1,crews=3,coop_near=2}
+local function sample(self,view,session)
+    local id=self.sync_kart
+    local k=session.karts[id]
+    local v=view.entries[id]
+    local p=k and k.pit
+    if not (p and v and v.service and p.state=="PIT_SERVICING") then return end
+    local anchor=v.anchors[1]
+    local side=anchor[1]<0 and -1 or 1
+    local wheel=go.get_position(v.wheels[1])
+    local old_out,old_back=side*(wheel.x-anchor[1]),wheel.z-anchor[3]
+    local spare=go.get_position(v.service.spares[1])                  -- a spare wheel is a top-level object: its local position is its world position, and unlike get_world_position it is not one transform update behind
+    local c,sn=math.cos(k.yaw),math.sin(k.yaw)
+    local dx,dz=spare.x-k.x,spare.z-k.z
+    local x,z=dx*c-dz*sn,dx*sn+dz*c
+    local new_out,new_ahead=side*(x-anchor[1]),z-anchor[3]
+    local cursor=go.get(msg.url(nil,v.service.crew[1],"model"),"cursor")
+    local m=motion.sample(cursor)
+    local dev=math.max(math.abs(old_out-m.old_out),math.abs(old_back-m.old_back),math.abs(new_out-m.new_out),math.abs(new_ahead-m.new_ahead))
+    print(string.format("PIT_SYNC %.4f,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f",session.race.elapsed,id,p.service,cursor,old_out,old_back,new_out,new_ahead,dev))
+end
+local function install_sync(self)
+    local service=require "game.core.racers.pit_service"
+    if service.__s421_probe then service.__s421_probe.self=self;return end
+    local real=service.step
+    local hook={self=self}
+    service.__s421_probe=hook
+    service.step=function(view,session)
+        real(view,session)
+        local probe=hook.self
+        if probe and probe.sync_kart then local ok,err=pcall(sample,probe,view,session);if not ok and not probe.sync_error then probe.sync_error=true;print("CONTACT_PROBE sync sampler: "..tostring(err)) end end
+    end
+end
 function M.new(mode)
-    if not PLANS[mode] then error("racing.contact_probe: karts, coop, hazard, pit, crew, crews, coop_near, coop_far, race or watch (got "..tostring(mode)..")") end
-    return {mode=mode,plan=PLANS[mode],index=1,racing_at=nil,coop_asked=false,rub_until=-1,done=false}
+    if not PLANS[mode] then error("racing.contact_probe: karts, coop, hazard, pit, crew, crews, coop_near, coop_far, race, stops, abort or watch (got "..tostring(mode)..")") end
+    local self={mode=mode,plan=PLANS[mode],index=1,racing_at=nil,coop_asked=false,rub_until=-1,done=false,wall=0,sync_kart=WATCH[mode]}
+    if self.sync_kart then install_sync(self) end
+    return self
 end
 local function ahead(a,gap)
     local fx,fz=math.sin(a.yaw),math.cos(a.yaw)
@@ -70,7 +116,71 @@ local function far_point(session,at,reach)
     end
     return best
 end
+-- the pit sounds that sound right now (the voice service's own list)
+local function pit_voices()
+    local n=0
+    for _,h in pairs(require("game.core.audio.service").voices.active) do if h.id:find("^pit_") then n=n+1 end end
+    return n
+end
+local function counts_text(state)
+    local c=state.pit_audio and state.pit_audio.counts
+    if not c then return "no pit audio state" end
+    return string.format("services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d",c.services,c.cues,c.heard,c.refused,c.masked,c.taken,c.late,c.unseen,c.far)
+end
+local function music_text()
+    local music=require "game.core.audio.music"
+    local ducks={};for reason in pairs(music.ducks or {}) do ducks[#ducks+1]=reason end
+    return string.format("music=%s duck=%.3f ducks=[%s]",tostring(music.state~=nil),music.state and music.state.duck or -1,table.concat(ducks,","))
+end
+-- several stops in a row: kart 3 is staged in the same bay three times, each time after the last one has merged back
+local function stops_logic(self,session,state,t,wall)
+    local st=self.stops
+    if not st then return end
+    local k=session.karts[3]
+    local idle=not k.pit or k.pit.state=="RACING"
+    if st.active and idle then
+        st.active=false
+        log("t=%.2f STOP %d of 3 is over: %s; %s; pit voices %d",t,st.n,counts_text(state),music_text(),pit_voices())
+        if st.n==3 then self.stops_done_at=wall end
+    end
+    if not st.active and st.n<3 and not st.finished then
+        st.n=st.n+1;st.active=true
+        stage(session,3,#session.pit.anchors.bays,st.duration[st.n])
+        log("t=%.2f STOP %d of 3 begins (duration %.1f s)",t,st.n,st.duration[st.n])
+    end
+    if st.n==3 and not st.active then st.finished=true end
+end
+-- pause in the middle of the player's service, resume, and an abort (the shell's retry) in the middle of it
+local function abort_logic(self,session,state,t,wall)
+    local ab=self.ab
+    if not ab then return end
+    local k=session.karts[1]
+    local p=k.pit
+    if ab.phase=="serving" and p and p.state=="PIT_SERVICING" and (p.service or 0)>=.30 then
+        ab.phase="paused";ab.at=wall;ab.service=p.service;ab.cues=state.pit_audio.counts.cues
+        log("t=%.2f PAUSE at service %.3f; %s; %s; pit voices %d",t,p.service,counts_text(state),music_text(),pit_voices())
+        msg.post("#","shell_control",{command="pause"})
+        require("game.core.audio.session").pause(true)                       -- what the app flow does next to the shell's pause
+    elseif ab.phase=="paused" and wall-ab.at>=2 then
+        ab.phase="resumed";ab.resumed=wall
+        log("t=%.2f RESUME after 2 s: service %.3f (was %.3f), %s, %s, pit voices %d",t,p.service or -1,ab.service,counts_text(state),music_text(),pit_voices())
+        msg.post("#","shell_control",{command="resume"})
+        require("game.core.audio.session").pause(false)
+    elseif ab.phase=="resumed" and p and p.state=="PIT_SERVICING" and (p.service or 0)>=.55 then
+        ab.phase="aborted";ab.at=wall;ab.session=session
+        log("t=%.2f ABORT in the middle of the service (%.3f): %s; %s; pit voices %d; the shell's retry follows",t,p.service,counts_text(state),music_text(),pit_voices())
+        msg.post("#","shell_control",{command="retry"})
+    elseif ab.phase=="aborted" and session~=ab.session and session.race.phase=="racing" then
+        ab.phase="checked";ab.at=wall
+    elseif ab.phase=="checked" and wall-ab.at>=1.5 then
+        ab.phase="done"
+        local pit_state=session.karts[1].pit and session.karts[1].pit.state or "no pit table"
+        log("ABORT_CHECK 1.5 s into the next race: new session=%s; kart 1 pit state %s; %s; %s; pit voices %d",tostring(session~=ab.session),pit_state,counts_text(state),music_text(),pit_voices())
+        if not self.finishing then self.finishing=true;table.insert(self.plan,self.index,{t,"done"}) end
+    end
+end
 function M.step(self,session,dt,state)
+    self.wall=(self.wall or 0)+dt
     if self.done then return end
     -- a co-op race waits on its grid for a START RACE press (the grid panel of the shell): the probe presses it, once, as a player would
     if session.race.phase=="ready" and session.mode=="coop" and not self.released then
@@ -115,7 +225,10 @@ function M.step(self,session,dt,state)
         k.x,k.z,k.y,k.yaw,k.vx,k.vz,k.vy,k.speed=self.hazard.x,self.hazard.z,self.hazard.y,self.hazard.yaw,0,0,0,0
         k.grounded,k.airtime=true,0
     end
-    if self.mode=="pit" and self.stop_done_at and now>=self.stop_done_at+2 and not self.done then self.plan[#self.plan+1]={t,"done"} end
+    if self.mode=="pit" and self.stop_done_at and now>=self.stop_done_at+2 and not self.done and not self.finishing then self.finishing=true;table.insert(self.plan,self.index,{t,"done"}) end
+    stops_logic(self,session,state,t,self.wall)
+    if self.stops_done_at and self.wall-self.stops_done_at>=2 and not self.done and not self.finishing then self.finishing=true;table.insert(self.plan,self.index,{t,"done"}) end
+    abort_logic(self,session,state,t,self.wall)
     while self.plan[self.index] and t>=self.plan[self.index][1] do
         local step=self.plan[self.index]
         self.index=self.index+1
@@ -166,6 +279,17 @@ function M.step(self,session,dt,state)
             local spread={}
             for n=0,3 do local k=karts[3+n];spread[#spread+1]=string.format("kart %d bay %d %.1f m",3+n,last-n,math.sqrt((k.x-self.stand.x)^2+(k.z-self.stand.z)^2)) end
             log("t=%.2f CREWS four services at once, the player 8 m beside the first: %s",t,table.concat(spread,", "))
+        elseif what=="stage_stops" then
+            local bays=session.pit.anchors.bays
+            local first=stage(session,3,#bays,2.2)
+            local fx,fz=math.cos(first.yaw),-math.sin(first.yaw)
+            self.stand={x=first.x+fx*8,z=first.z+fz*8,y=first.y,yaw=first.yaw}
+            self.stops={n=1,active=true,duration={2.2,3.0,2.6}}
+            log("t=%.2f STOP 1 of 3 begins (duration 2.2 s); the player stands 8 m beside the bay",t)
+        elseif what=="stage_abort" then
+            local k=stage(session,1,#session.pit.anchors.bays,4.0)
+            self.ab={phase="serving"}
+            log("t=%.2f ABORT the player's kart is serviced in the last bay (duration 4.0 s); pause at 0.30, abort at 0.55",t)
         elseif what=="stage_coop" then
             local bays=session.pit.anchors.bays
             local k=stage(session,2,#bays,4.0)

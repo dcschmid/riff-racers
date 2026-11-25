@@ -53,7 +53,7 @@ for _,a in ipairs(pit.ACTIONS) do check(not silent[a.marker],a.marker.." has no 
 local function rig()
     local out={cues={},ui={},hooks={},now=0}
     local real_world,real_ui,real_hook=audio.play_world,audio.play_ui,audio.music_hook
-    audio.play_world=function(id,o) out.cues[#out.cues+1]={id=id,owner=o.owner,gain=o.gain,pan=o.pan,pitch=o.pitch,t=out.now};return {} end
+    audio.play_world=function(id,o) out.cues[#out.cues+1]={id=id,owner=o.owner,gain=o.gain,pan=o.pan,pitch=o.pitch,priority=o.priority,t=out.now};if out.refuse then return nil end;return {} end
     audio.play_ui=function(id,o) out.ui[#out.ui+1]={id=id,gain=o and o.gain,t=out.now};return {} end
     audio.music_hook=function(name,data) out.hooks[#out.hooks+1]={name=name,active=data.active} end
     function out.done() audio.play_world,audio.play_ui,audio.music_hook=real_world,real_ui,real_hook end
@@ -261,6 +261,186 @@ do
     end
     check(shown>=200 and hidden>=3000,"the random scenes hold both: "..shown.." services in the picture, "..hidden.." karts without a crew ("..compared.." compared)")
     go=real_go;package.loaded["game.core.racers.pit_service"]=nil
+end
+
+-- 4c. the voices: the wheel sounds have ONE voice, the wrench and the mount two (sounds.json max_voices); the voice service gives it to whoever asks first, and never asks again for what it refused ----------
+local registry=require "game.content.audio.sounds"
+check(registry.pit_wheel_off.max_voices==1 and registry.pit_wheel_laydown.max_voices==1 and registry.pit_wheel_fit.max_voices==1 and registry.pit_wrench.max_voices==2 and registry.pit_mount.max_voices==2,"the limits of voices this section is about")
+-- the REAL voice service on a stubbed sound: a play that the service takes starts a voice, one it refuses does not
+local function real_rig()
+    audio.attach("race","main:/main#")
+    local out={starts={},now=0,state={}}
+    local real_world=audio.play_world
+    audio.play_world=function(id,o) local h=real_world(id,o);if h then out.starts[#out.starts+1]={id=id,owner=o.owner,priority=o.priority,t=out.now} end;return h end
+    out.state.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration,granted,taken) out.log=out.log or {};out.log[#out.log+1]={kart=kart,marker=marker,sound=sound_id,granted=granted,taken=taken} end
+    function out.frame(s) out.now=out.now+DT;audio.update(DT);pit.step(out.state,s) end
+    function out.done() audio.play_world=real_world;audio.detach("race") end
+    return out
+end
+-- two other crews meet at one marker: the nearer plays, the other waits for it (and is not asked: one voice, nothing refused)
+do
+    local r=real_rig()
+    local s=world({kart(0,0),kart(10,0,"PIT_SERVICING",0,3),kart(15,0,"PIT_SERVICING",0,3)},{true})
+    for f=0,90 do s.karts[2].pit.service=.3*f/90;s.karts[3].pit.service=.3*f/90;r.frame(s) end
+    local counts=r.state.pit_audio.counts
+    local off={};for _,v in ipairs(r.starts) do if v.id=="pit_wheel_off" then off[#off+1]=v.owner end end
+    check(#off==1 and off[1]==2,"two crews at the wheels-off marker: the nearer one (kart 2) has the voice ("..table.concat(off,",")..")")
+    check(counts.masked==1 and counts.refused==0 and counts.cues==counts.heard,"the other is masked, not refused: "..counts.masked.." masked, "..counts.refused.." refused, "..counts.cues.." asked, "..counts.heard.." heard")
+    local wrenches=0;for _,v in ipairs(r.starts) do if v.id=="pit_wrench" then wrenches=wrenches+1 end end
+    check(wrenches==2,"the wrench has two voices: both crews are heard ("..wrenches..")")
+    check(r.starts[1].priority==pit.AI_PRIORITY and pit.AI_PRIORITY<registry.pit_wrench.priority,"another racer's crew asks at a lower priority ("..tostring(r.starts[1].priority)..") than the sound's own ("..registry.pit_wrench.priority..")")
+    r.done()
+end
+-- the order is by distance, not by the number of the kart: the NEARER crew has the voice even when the farther one has the lower index
+do
+    local r=real_rig()
+    local s=world({kart(0,0),kart(15,0,"PIT_SERVICING",0,3),kart(10,0,"PIT_SERVICING",0,3)},{true})
+    for f=0,90 do s.karts[2].pit.service=.3*f/90;s.karts[3].pit.service=.3*f/90;r.frame(s) end
+    local off={};for _,v in ipairs(r.starts) do if v.id=="pit_wheel_off" then off[#off+1]=v.owner end end
+    check(#off==1 and off[1]==3,"kart 2 stands 15 m away, kart 3 stands 10 m away: the nearer one (kart 3) has the voice ("..table.concat(off,",")..")")
+    r.done()
+end
+-- the player's crew meets another crew that already has the voice: it takes it (a clank of another racer's crew is cut short, the player's own is never refused for it)
+do
+    local r=real_rig()
+    local s=world({kart(0,0,"PIT_SERVICING",0,3),kart(12,0,"PIT_SERVICING",0,3)},{true})
+    -- the AI crew is 0.1 s ahead of the player's: its wheels-off sound is still sounding when the player's marker comes
+    for f=0,200 do
+        local t=f/60
+        s.karts[2].pit.service=math.min(1,(t+.1)/3);s.karts[1].pit.service=math.min(1,t/3)
+        r.frame(s)
+    end
+    local counts=r.state.pit_audio.counts
+    local mine={};for _,v in ipairs(r.starts) do if v.id=="pit_wheel_off" then mine[#mine+1]=v.owner end end
+    check(#mine==2 and mine[1]==2 and mine[2]==1,"the AI crew's wheels-off sound began first, the player's followed ("..table.concat(mine,",")..")")
+    check(counts.taken>=1 and counts.taken<=3 and counts.refused==0,"the player's cue took the voice of the other crew at each of the three wheel markers where it was still sounding, nothing was refused ("..counts.taken.." taken of 3, "..counts.refused.." refused)")
+    local granted=true;for _,c in ipairs(r.log) do if c.kart==1 and c.marker~="request" and not c.granted then granted=false end end
+    check(granted,"every sound of the player's own crew was granted")
+    r.done()
+end
+-- at one frame the player's crew goes first, whatever the index of the karts
+do
+    local r=real_rig()
+    local s=world({kart(40,0),kart(10,0,"PIT_SERVICING",0,3),kart(0,0,"PIT_SERVICING",0,3)},{true})
+    s.karts[1],s.karts[3]=s.karts[3],s.karts[1]            -- the player is kart 1 at the origin; the AI crew (kart 2) stands 10 m away
+    s.participants={{type="human"},{type="ai"},{type="ai"}}
+    s.karts[3]=kart(60,0)
+    for f=0,90 do for i=1,2 do s.karts[i].pit.service=.3*f/90 end;r.frame(s) end
+    local off={};for _,v in ipairs(r.starts) do if v.id=="pit_wheel_off" then off[#off+1]=v.owner end end
+    check(#off==1 and off[1]==1,"player and another crew at the same marker: the player's has the voice ("..table.concat(off,",")..")")
+    r.done()
+end
+-- a service that refuses (a full category, a missing bank) is counted as refused, not as heard, and is not asked again for the same moment
+do
+    local r=rig();r.refuse=true
+    local s=world({kart(0,0)},{true})
+    serve(r,s,1,3,10)
+    local c=r.state.pit_audio.counts
+    check(c.cues==6 and c.heard==0 and c.refused==6,"a service that refuses everything: six asked, none heard, six refused ("..c.cues.."/"..c.heard.."/"..c.refused..")")
+    r.done()
+end
+
+-- 4d. several stops, pauses, an abort, and a stop that is not touched by the sound -----------------------------------------------------------------------------------------------------------------------
+-- three stops in a row of two karts, with their release between: every stop has its six sounds and leaves nothing
+do
+    local r=rig()
+    local s=world({kart(0,0),kart(14,0)},{true})
+    for n=1,3 do
+        serve(r,s,1,2+n*.5,6);serve(r,s,2,2.5,6)
+        for i=1,2 do s.karts[i].pit.state="PIT_RELEASE";pit.step(r.state,s);s.karts[i].pit.state="RACING";pit.step(r.state,s) end
+        check(next(r.state.pit_audio.karts[1].fired)==nil and next(r.state.pit_audio.karts[2].fired)==nil and r.state.pit_audio.karts[1].t==-1,"after stop "..n..": nothing of it is left")
+    end
+    local c=r.state.pit_audio.counts
+    check(c.services==6 and c.cues==36 and c.late==0 and c.heard==36,"three stops of two karts: six services, 36 sounds ("..c.services.."/"..c.cues..")")
+    check(#r.hooks==6 and r.hooks[#r.hooks].active==false,"the music gave way and came back for each of the player's three stops ("..#r.hooks.." calls)")
+    r.done()
+end
+-- a pause: the service clock stands still, the sound is stepped on (the rewind playback, a frozen frame): nothing repeats, nothing is lost
+do
+    local r=rig()
+    local s=world({kart(0,0)},{true})
+    s.karts[1].pit.state="PIT_SERVICING";s.karts[1].pit.duration=3
+    for f=0,100 do s.karts[1].pit.service=.5*f/100;pit.step(r.state,s) end
+    local before=#r.cues
+    for f=1,600 do pit.step(r.state,s) end              -- ten seconds of a frozen service
+    check(#r.cues==before and before==3,"ten seconds of a frozen service at 0.5 add no sound ("..before.." before, "..#r.cues.." after)")
+    for f=0,100 do s.karts[1].pit.service=.5+.5*f/100;pit.step(r.state,s) end
+    check(#r.cues==6,"and the service goes on from where it stood: the six sounds are all there ("..#r.cues..")")
+    r.done()
+end
+-- an abort in the middle of a service (a restart, the menu): the audio session of the race is torn down, nothing of it sounds, and the next race starts with a clean state
+do
+    local r=real_rig()
+    local s=world({kart(0,0,"PIT_SERVICING",0,3)},{true})
+    for f=0,80 do s.karts[1].pit.service=.5*f/80;r.frame(s) end
+    local before=0;for _,h in pairs(audio.voices.active) do if h.id:find("^pit_") then before=before+1 end end
+    check(before>=1 and r.state.pit_music_duck==true,"before the abort a pit sound sounds and the music gives way ("..before..")")
+    audio.detach("race")                       -- what audio/session.lua M.stop does
+    local after=0;for _,h in pairs(audio.voices.active) do if h.id:find("^pit_") then after=after+1 end end
+    check(after==0,"after the abort no pit voice is left ("..after..")")
+    local fresh={}
+    audio.attach("race","main:/main#")
+    s.karts[1].pit.service=.0;pit.step(fresh,s)
+    check(next(fresh.pit_audio.karts[1].fired)==nil and fresh.pit_audio.counts.cues==0,"the next race's audio state knows nothing of the service")
+    r.done()
+end
+-- the sound does not touch the stop: the REAL runtime with a service staged in a bay (the player's kart and another racer's), once with the sound stepping beside it and once without; the pit tables, the
+-- clock of the service, the moments of every state and the karts must be equal frame by frame
+do
+    local catalog=require "game.content.catalog"
+    local overlay=require "game.core.overlay"
+    local runtime=require "game.main.runtime"
+    local manager=require "game.core.race.manager"
+    local harness=require "tests.lap_harness"
+    local pit_manager=require "game.core.pit.manager"
+    local item=catalog.track("razorline_riot")
+    local w=overlay.apply(catalog.world(item.world_id).config,item.overlay)
+    local track=require(item.runtime_module)
+    local function trace(with_audio)
+        local session=runtime.new(w,track,harness.environment(track),{difficulty="headliner",seed=731})
+        manager.start(session.race)
+        for _=1,60*12 do runtime.step(session,nil,DT,true) end
+        local bays=session.pit.anchors.bays
+        for n,id in ipairs({1,3}) do
+            local bay=#bays-n+1
+            local station=bays[bay].s
+            local k=session.karts[id]
+            for _,seg in ipairs(session.track.pitlane.segments) do
+                if station>=seg.s and station<=seg.s+seg.length then k.x,k.y,k.z,k.yaw=seg.x+seg.dx*(station-seg.s),.28,seg.z+seg.dz*(station-seg.s),seg.yaw;break end
+            end
+            k.vx,k.vz,k.vy,k.speed=0,0,0,0
+            k.pit=pit_manager.new()
+            k.pit.state,k.pit.bay,k.pit.s,k.pit.stop="PIT_SERVICING",bay,station,station
+            k.pit.duration=2.4+n*.8;k.pit.due=session.clock.time+k.pit.duration;k.pit.service=0
+            session.pit.busy[bay]=id
+        end
+        local audio_state={}
+        local real_world=audio.play_world;audio.play_world=function() return {} end
+        local frames,rows={}, {}
+        local released={}
+        for f=1,60*14 do
+            runtime.step(session,nil,DT,true)
+            if with_audio then pit.step(audio_state,session) end
+            for _,id in ipairs({1,3}) do
+                local k,p=session.karts[id],session.karts[id].pit
+                rows[#rows+1]=string.format("%d %d %s %.6f %.6f %.4f %.4f %s",f,id,p.state,p.service or -1,p.due or -1,k.x,k.z,tostring(p.fitted))
+                if p.state=="PIT_RELEASE" and not released[id] then released[id]=f end
+            end
+        end
+        audio.play_world=real_world
+        return rows,released,audio_state
+    end
+    local with,released_with,st=trace(true)
+    local without,released_without=trace(false)
+    local same=#with==#without
+    local first_difference
+    for i=1,math.min(#with,#without) do if with[i]~=without[i] then same=false;first_difference=first_difference or i end end
+    check(same,"the stop with the sound stepping beside it and without: "..#with.." rows of both karts are equal"..(first_difference and (" (first difference at row "..first_difference..": "..with[first_difference].." / "..without[first_difference]..")") or ""))
+    check(released_with[1] and released_with[1]==released_without[1] and released_with[3]==released_without[3],"the frame of the release is the same with and without the sound (kart 1: "..tostring(released_with[1]).."/"..tostring(released_without[1])..", kart 3: "..tostring(released_with[3]).."/"..tostring(released_without[3])..")")
+    check(st.pit_audio.counts.services==2 and st.pit_audio.counts.cues==12,"and the sound did hear both stops ("..st.pit_audio.counts.services.." services, "..st.pit_audio.counts.cues.." sounds)")
+    -- the stop lasts what the game says it lasts: from PIT_SERVICING to PIT_RELEASE = duration + the chief's check of 0.5 s (a held release adds up to 3 s more, never the sound)
+    local lasted=(released_with[1]-1)/60
+    check(lasted>=3.2 and lasted<=3.2+.5+3+.1,"the player's stop lasted "..string.format("%.2f",lasted).." s for a duration of 3.2 s plus the chief's 0.5 s")
 end
 
 -- 5. the music and the counters ------------------------------------------------------------------------------------------------------------------------------------------------------------------

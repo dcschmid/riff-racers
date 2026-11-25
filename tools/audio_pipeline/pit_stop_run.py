@@ -34,8 +34,10 @@ def parse(log):
     for line in log.splitlines():
         m = re.search(r'AUDIO_PIT (\d[^ ]*)$', line)
         if m:
-            t, kart, marker, sound, gain, pan, service, state, duration = m.group(1).split(',')
-            cues.append({'t': float(t), 'kart': int(kart), 'marker': marker, 'sound': sound, 'gain': float(gain), 'pan': float(pan), 'service': float(service), 'state': state, 'duration': float(duration)})
+            f = m.group(1).split(',')
+            t, kart, marker, sound, gain, pan, service, state, duration = f[:9]
+            cues.append({'t': float(t), 'kart': int(kart), 'marker': marker, 'sound': sound, 'gain': float(gain), 'pan': float(pan), 'service': float(service), 'state': state, 'duration': float(duration),
+                         'granted': (f[9] == 'true') if len(f) > 9 and f[9] in ('true', 'false') else None, 'taken': (f[10] == 'true') if len(f) > 10 else None})
         m = STATE.search(line)
         if m and 'RIFF_PIT state' in line:
             states.append({'state': m.group(1), 's': float(m.group(2)) if m.group(2) else None, 'bay': int(m.group(3)) if m.group(3) else None, 'line': line.split('RIFF_PIT ', 1)[1].strip()})
@@ -44,8 +46,9 @@ def parse(log):
         if 'AUDIO_PIT_COUNTS' in line:
             counts = {k: int(v) for k, v in re.findall(r'(\w+)=(\d+)', line.split('AUDIO_PIT_COUNTS', 1)[1])}
     qa = [l.split('QA_SCENARIO ', 1)[1] for l in log.splitlines() if 'QA_SCENARIO ' in l]
+    probe = [l.split('DEBUG:SCRIPT: ', 1)[1].strip() for l in log.splitlines() if 'CONTACT_PROBE ' in l or 'ABORT_CHECK' in l or 'CONTACT_PROBE_DONE' in l]
     errors = [l.strip()[:200] for l in log.splitlines() if 'ERROR:SCRIPT' in l or 'ERROR:GAMESYS' in l or 'ERROR:RESOURCE' in l]
-    return {'cues': cues, 'states': states, 'counts': counts, 'qa': qa, 'errors': errors}
+    return {'cues': cues, 'states': states, 'counts': counts, 'qa': qa, 'probe': probe, 'errors': errors}
 
 
 def cmd_run(args):
@@ -71,7 +74,9 @@ def cmd_run(args):
     print('states: %s' % ' > '.join(s['state'] for s in result['states'] if s['state'] != 'RACING' or True))
     print('cues: %d, counts %s, errors %d' % (len(result['cues']), result['counts'], len(result['errors'])))
     for c in result['cues']:
-        print('  t=%7.3f kart %d %-10s %-18s gain %.2f pan %+.2f service %.3f (%s, %.2f s)' % (c['t'], c['kart'], c['marker'], c['sound'], c['gain'], c['pan'], c['service'], c['state'], c['duration']))
+        print('  t=%7.3f kart %d %-10s %-18s gain %.2f pan %+.2f service %.3f (%s, %.2f s)%s' % (c['t'], c['kart'], c['marker'], c['sound'], c['gain'], c['pan'], c['service'], c['state'], c['duration'], '' if c.get('granted') in (None, True) else '  REFUSED'))
+    for line in result['probe']:
+        print('  ' + line[:230])
     return 0 if result['cues'] and not result['errors'] else 1
 
 

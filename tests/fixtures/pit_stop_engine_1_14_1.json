@@ -61,7 +61,8 @@
    "pan": 0.0,
    "service": 0.1422,
    "state": "PIT_SERVICING",
-   "duration": 3.4
+   "duration": 3.4,
+   "granted": true
   },
   {
    "t": 11.667,
@@ -71,7 +72,8 @@
    "pan": 0.0,
    "service": 0.2844,
    "state": "PIT_SERVICING",
-   "duration": 3.4
+   "duration": 3.4,
+   "granted": true
   },
   {
    "t": 12.4,
@@ -81,7 +83,8 @@
    "pan": 0.0,
    "service": 0.5002,
    "state": "PIT_SERVICING",
-   "duration": 3.4
+   "duration": 3.4,
+   "granted": true
   },
   {
    "t": 12.617,
@@ -91,7 +94,8 @@
    "pan": 0.0,
    "service": 0.564,
    "state": "PIT_SERVICING",
-   "duration": 3.4
+   "duration": 3.4,
+   "granted": true
   },
   {
    "t": 13.217,
@@ -101,7 +105,8 @@
    "pan": 0.0,
    "service": 0.7405,
    "state": "PIT_SERVICING",
-   "duration": 3.4
+   "duration": 3.4,
+   "granted": true
   },
   {
    "t": 13.283,
@@ -111,7 +116,8 @@
    "pan": 0.0,
    "service": 0.7601,
    "state": "PIT_SERVICING",
-   "duration": 3.4
+   "duration": 3.4,
+   "granted": true
   }
  ],
  "requests": [
@@ -137,6 +143,10 @@
  "counts": {
   "services": 1,
   "cues": 6,
+  "heard": 6,
+  "refused": 0,
+  "masked": 0,
+  "taken": 0,
   "late": 0,
   "unseen": 0,
   "far": 0,
@@ -158,7 +168,8 @@
     "pan": 0.88,
     "service": 0.1417,
     "state": "PIT_SERVICING",
-    "duration": 4.0
+    "duration": 4.0,
+    "granted": true
    },
    {
     "t": 1.133,
@@ -169,7 +180,8 @@
     "pan": 0.88,
     "service": 0.2833,
     "state": "PIT_SERVICING",
-    "duration": 4.0
+    "duration": 4.0,
+    "granted": true
    },
    {
     "t": 2.0,
@@ -180,7 +192,8 @@
     "pan": 0.88,
     "service": 0.5,
     "state": "PIT_SERVICING",
-    "duration": 4.0
+    "duration": 4.0,
+    "granted": true
    },
    {
     "t": 2.25,
@@ -191,7 +204,8 @@
     "pan": 0.88,
     "service": 0.5625,
     "state": "PIT_SERVICING",
-    "duration": 4.0
+    "duration": 4.0,
+    "granted": true
    },
    {
     "t": 2.967,
@@ -202,7 +216,8 @@
     "pan": 0.88,
     "service": 0.7417,
     "state": "PIT_SERVICING",
-    "duration": 4.0
+    "duration": 4.0,
+    "granted": true
    },
    {
     "t": 3.05,
@@ -213,12 +228,17 @@
     "pan": 0.88,
     "service": 0.7625,
     "state": "PIT_SERVICING",
-    "duration": 4.0
+    "duration": 4.0,
+    "granted": true
    }
   ],
   "counts": {
    "services": 1,
    "cues": 6,
+   "heard": 6,
+   "refused": 0,
+   "masked": 0,
+   "taken": 0,
    "late": 0,
    "unseen": 0,
    "far": 0,
@@ -528,5 +548,394 @@
     "services": 0
    }
   ]
+ },
+ "sync": {
+  "note": "S4-21: the sound against the picture, frame by frame, from three engine runs (tools/audio_pipeline/pit_sync.py: AUDIO_PIT = the fixed step that played a sound, PIT_SYNC = every rendered frame of the service with the positions of the crew objects and the clip cursor). lag_frames = how many frames of 1/60 s after the sound the picture reaches the same fraction of the service",
+  "tolerance_frames": 3,
+  "pit": {
+   "kart": 1,
+   "services": [
+    {
+     "service": 1,
+     "rows": 331,
+     "frames_per_row": 0.71,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 11.183,
+       "picture_t": 11.1833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.1422,
+       "service_at_picture": 0.1422,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 11.667,
+       "picture_t": 11.6667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.2844,
+       "service_at_picture": 0.2844,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 12.4,
+       "picture_t": 12.4167,
+       "lag_frames": 1.0,
+       "service_at_sound": 0.5002,
+       "service_at_picture": 0.5051,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 12.617,
+       "picture_t": 12.6167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.564,
+       "service_at_picture": 0.564,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 13.217,
+       "picture_t": 13.2167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7405,
+       "service_at_picture": 0.7405,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 13.283,
+       "picture_t": 13.2833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7601,
+       "service_at_picture": 0.7601,
+       "granted": true
+      }
+     ]
+    }
+   ]
+  },
+  "crew": {
+   "kart": 3,
+   "services": [
+    {
+     "service": 1,
+     "rows": 436,
+     "frames_per_row": 0.85,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 0.567,
+       "picture_t": 0.5667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.1417,
+       "service_at_picture": 0.1417,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 1.133,
+       "picture_t": 1.1333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.2833,
+       "service_at_picture": 0.2833,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 2.0,
+       "picture_t": 2.0,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 2.25,
+       "picture_t": 2.25,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5625,
+       "service_at_picture": 0.5625,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 2.967,
+       "picture_t": 2.9667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7417,
+       "service_at_picture": 0.7417,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 3.05,
+       "picture_t": 3.05,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7625,
+       "service_at_picture": 0.7625,
+       "granted": true
+      }
+     ]
+    }
+   ]
+  },
+  "stops": {
+   "kart": 3,
+   "services": [
+    {
+     "service": 1,
+     "rows": 191,
+     "frames_per_row": 0.85,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 0.617,
+       "picture_t": 0.6167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.1439,
+       "service_at_picture": 0.1439,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 0.917,
+       "picture_t": 0.9167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.2803,
+       "service_at_picture": 0.2803,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 1.4,
+       "picture_t": 1.4167,
+       "lag_frames": 1.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5076,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 1.533,
+       "picture_t": 1.5333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5606,
+       "service_at_picture": 0.5606,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 1.933,
+       "picture_t": 1.9333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7424,
+       "service_at_picture": 0.7424,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 1.983,
+       "picture_t": 1.9833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7652,
+       "service_at_picture": 0.7652,
+       "granted": true
+      }
+     ]
+    },
+    {
+     "service": 2,
+     "rows": 250,
+     "frames_per_row": 0.84,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 5.733,
+       "picture_t": 5.7333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.1444,
+       "service_at_picture": 0.1444,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 6.15,
+       "picture_t": 6.15,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.2833,
+       "service_at_picture": 0.2833,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 6.8,
+       "picture_t": 6.8,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 6.983,
+       "picture_t": 6.9833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5611,
+       "service_at_picture": 0.5611,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 7.533,
+       "picture_t": 7.5333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7444,
+       "service_at_picture": 0.7444,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 7.583,
+       "picture_t": 7.5833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7611,
+       "service_at_picture": 0.7611,
+       "granted": true
+      }
+     ]
+    },
+    {
+     "service": 3,
+     "rows": 269,
+     "frames_per_row": 0.69,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 11.45,
+       "picture_t": 11.45,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.141,
+       "service_at_picture": 0.141,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 11.817,
+       "picture_t": 11.8167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.2821,
+       "service_at_picture": 0.2821,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 12.383,
+       "picture_t": 12.3833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 12.55,
+       "picture_t": 12.55,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5641,
+       "service_at_picture": 0.5641,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 13.017,
+       "picture_t": 13.0167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7436,
+       "service_at_picture": 0.7436,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 13.067,
+       "picture_t": 13.0667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7628,
+       "service_at_picture": 0.7628,
+       "granted": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "stops": {
+  "note": "S4-21: kart 3 is serviced three times in a row in the same bay (2.2 s, 3.0 s, 2.6 s), the player 8 m beside it; the counters after each stop",
+  "lines": [
+   "CONTACT_PROBE t=0.30 STOP 1 of 3 begins (duration 2.2 s); the player stands 8 m beside the bay",
+   "CONTACT_PROBE t=5.30 STOP 1 of 3 is over: services=1 cues=6 heard=6 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0",
+   "CONTACT_PROBE t=5.30 STOP 2 of 3 begins (duration 3.0 s)",
+   "CONTACT_PROBE t=11.08 STOP 2 of 3 is over: services=2 cues=12 heard=12 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0",
+   "CONTACT_PROBE t=11.08 STOP 3 of 3 begins (duration 2.6 s)",
+   "CONTACT_PROBE t=16.47 STOP 3 of 3 is over: services=3 cues=18 heard=18 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0"
+  ]
+ },
+ "abort": {
+  "note": "S4-21: the PLAYER's kart is serviced (4.0 s); the race is paused at service 0.30 (shell pause + the audio session's pause), resumed after 2 s, and restarted by the shell's own retry at service 0.55; ABORT_CHECK is 1.5 s into the next race",
+  "lines": [
+   "CONTACT_PROBE t=0.30 ABORT the player's kart is serviced in the last bay (duration 4.0 s); pause at 0.30, abort at 0.55",
+   "CONTACT_PROBE t=1.50 PAUSE at service 0.300; services=1 cues=2 heard=2 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=0.708 ducks=[pit_service]; pit voices 1",
+   "CONTACT_PROBE t=1.50 RESUME after 2 s: service 0.300 (was 0.300), services=1 cues=2 heard=2 refused=0 masked=0 taken=0 late=0 unseen=0 far=0, music=true duck=0.708 ducks=[pit_service], pit voices 1",
+   "CONTACT_PROBE t=2.50 ABORT in the middle of the service (0.550): services=1 cues=3 heard=3 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=0.708 ducks=[pit_service]; pit voices 1; the shell's retry follows",
+   "CONTACT_PROBE ABORT_CHECK 1.5 s into the next race: new session=true; kart 1 pit state RACING; services=0 cues=0 heard=0 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0"
+  ]
+ },
+ "music": {
+  "note": "S4-21: the existing native probe of S4-01 (tools/audio_pipeline/baseline.py AB-10, game/app/pit_audio_probe.lua): a real human stop with the race music running; the music voice's gain while the crew works and after the merge",
+  "ab10": {
+   "services": 1,
+   "duck_gain": 0.5664,
+   "restored_gain": 0.8
+  },
+  "duck_floor_linear": 0.7079
  }
 }

@@ -121,6 +121,18 @@ class TechnicianClip(unittest.TestCase):
                 self.assertAlmostEqual(MARKS[on_marker], a, delta=step, msg=clip)
                 self.assertAlmostEqual(MARKS[off_marker], b, delta=step, msg=clip)
 
+    def test_the_tool_starts_to_appear_exactly_at_the_markers(self):
+        """The scale of the tool node ramps from 0.001 to 1 between two keys: the ramp STARTS at the last key at 0.001 before it. That is the first moment the tool can be seen."""
+        for clip in ('pit_service_low', 'pit_service_mid', 'pit_service'):
+            data = self.channels(clip)
+            end = max(t.max() for t, _ in data.values())
+            times, scale = data[('tool', 'scale')]
+            full = scale.max(axis=1) > .5 * scale.max()
+            onsets = [times[i - 1] / end for i in range(1, len(full)) if full[i] and not full[i - 1]]
+            self.assertEqual(2, len(onsets), clip)
+            self.assertAlmostEqual(MARKS['tool_on_1'], onsets[0], delta=.002, msg=clip)
+            self.assertAlmostEqual(MARKS['tool_on_2'], onsets[1], delta=.002, msg=clip)
+
     def test_the_hands_move_fastest_when_the_wheels_leave_and_when_the_tools_go_back_on(self):
         data = self.channels('pit_service')
         end = max(t.max() for t, _ in data.values())
@@ -250,18 +262,76 @@ class EngineStop(unittest.TestCase):
         self.assertEqual([0, 0, 0], [r['riff_pit_lines'] for r in runs])
         self.assertTrue(all(r['race_seconds'] > 500 for r in runs))
 
+    def test_the_sound_and_the_picture_are_in_step_frame_by_frame(self):
+        sync = self.stop['sync']
+        self.assertEqual(3, len(sync['stops']['services']))
+        services = [(name, entry) for name in ('pit', 'crew', 'stops') for entry in sync[name]['services']]
+        self.assertEqual(5, len(services))
+        lags = []
+        for name, entry in services:
+            self.assertLess(entry['max_deviation_m'], .0005, 'the objects of the crew are where service_motion.sample puts them (the function the markers are read from)')
+            self.assertGreater(entry['rows'], 150, 'one line per rendered frame of the service')
+            self.assertEqual([m for m, _ in SOUNDS], [x['marker'] for x in entry['sounds']])
+            for x in entry['sounds']:
+                lags.append(x['lag_frames'])
+                self.assertGreaterEqual(x['lag_frames'], -.5, (name, x))                     # the sound is never later than the picture
+                self.assertLessEqual(x['lag_frames'], sync['tolerance_frames'], (name, x))
+                self.assertTrue(x['granted'] is None or x['granted'], (name, x))
+        self.assertEqual(30, len(lags))
+        self.assertLessEqual(sum(1 for lag in lags if lag > .5), 4, 'at most one sound in six comes one frame before the picture; all others share its frame')
+        self.assertLessEqual(max(lags), 1.1)
+
+    def test_three_stops_in_a_row_each_with_its_six_sounds_and_nothing_left(self):
+        lines = self.stop['stops']['lines']
+        over = [l for l in lines if 'is over' in l]
+        self.assertEqual(3, len(over))
+        for n, line in enumerate(over, 1):
+            self.assertIn('services=%d cues=%d heard=%d refused=0 masked=0 taken=0 late=0 unseen=0 far=0' % (n, 6 * n, 6 * n), line)
+            self.assertIn('pit voices 0', line)
+            self.assertIn('ducks=[]', line)
+            self.assertIn('duck=1.000', line)
+
+    def test_a_pause_does_not_move_the_service_and_an_abort_leaves_nothing(self):
+        lines = {k: next(l for l in self.stop['abort']['lines'] if k in l) for k in ('PAUSE', 'RESUME', 'ABORT in', 'ABORT_CHECK')}
+        self.assertIn('service 0.300 (was 0.300)', lines['RESUME'], 'two seconds of pause: the service stands where it stood')
+        self.assertIn('cues=2', lines['PAUSE'])
+        self.assertIn('cues=2', lines['RESUME'])
+        self.assertIn('ducks=[pit_service]', lines['PAUSE'])
+        floor = self.stop['music']['duck_floor_linear']
+        for key in ('PAUSE', 'RESUME', 'ABORT in'):
+            duck = float(re.search(r'duck=([\d.]+)', lines[key]).group(1))
+            self.assertGreater(duck, .7, 'the music gives way by 3 dB and is never faded out')
+            self.assertAlmostEqual(floor, duck, delta=.002)
+        check = lines['ABORT_CHECK']
+        self.assertIn('new session=true', check)
+        self.assertIn('kart 1 pit state RACING', check)
+        self.assertIn('services=0 cues=0', check)
+        self.assertIn('ducks=[]', check)
+        self.assertIn('duck=1.000', check)
+        self.assertIn('pit voices 0', check)
+
+    def test_the_music_gives_way_by_three_decibels_and_comes_back(self):
+        ab = self.stop['music']['ab10']
+        self.assertEqual(1, ab['services'])
+        self.assertAlmostEqual(.8 * self.stop['music']['duck_floor_linear'], ab['duck_gain'], delta=.002)
+        self.assertEqual(.8, ab['restored_gain'])
+
+    def test_the_stop_lasts_what_the_game_says(self):
+        t = {e['event']: e['time'] for e in self.stop['timeline'] if e['event'] in ('PIT_SERVICING', 'PIT_RELEASE')}
+        self.assertAlmostEqual(self.stop['duration_s'] + .5, t['PIT_RELEASE'] - t['PIT_SERVICING'], delta=.03, msg='the service duration plus the chief\'s check of 0.5 s (pitstop.json release_check)')
+
     def test_the_request_and_the_counters(self):
         self.assertEqual(['request'], [r['marker'] for r in self.stop['requests']])
         self.assertEqual('confirm', self.stop['requests'][0]['sound'])
-        self.assertEqual({'services': 1, 'cues': 6, 'late': 0, 'unseen': 0, 'far': 0, 'requests': 1, 'cancels': 0, 'picks': 0}, self.stop['counts'])
+        self.assertEqual({'services': 1, 'cues': 6, 'heard': 6, 'refused': 0, 'masked': 0, 'taken': 0, 'late': 0, 'unseen': 0, 'far': 0, 'requests': 1, 'cancels': 0, 'picks': 0}, self.stop['counts'])
 
 
 class Wiring(unittest.TestCase):
     def test_the_session_carries_the_recorder_and_the_counters(self):
         session = (ROOT / 'game/core/audio/session.lua').read_text()
-        self.assertIn('result.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration)', session)
-        self.assertIn('AUDIO_PIT %.3f,%d,%s,%s,%.3f,%.2f,%.4f,%s,%.2f', session)
-        self.assertIn('AUDIO_PIT_COUNTS services=%d cues=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d', session)
+        self.assertIn('result.on_pit_cue=function(kart,marker,sound_id,gain,pan,service,pit_state,duration,granted,taken)', session)
+        self.assertIn('AUDIO_PIT %.3f,%d,%s,%s,%.3f,%.2f,%.4f,%s,%.2f,%s,%s', session)
+        self.assertIn('AUDIO_PIT_COUNTS services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d', session)
         self.assertIn('require("game.core.audio.pit").step(state,session)', session)
 
     def test_no_word_the_sprint3_guards_forbid(self):

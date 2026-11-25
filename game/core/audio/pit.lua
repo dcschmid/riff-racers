@@ -55,6 +55,7 @@ M.AI_GAIN=.45                          -- another racer's crew at the listener's
                                        -- would have made them quieter from 10 m on); only the pan is new (the listener model)
 M.RANGE=32                             -- m
 M.AUDIBLE=.02                          -- a crew whose level is below this is not played (a voice for a sound nobody hears; the linear curve reaches it at 30.6 m)
+M.AI_PRIORITY=50                       -- the voice priority of another racer's crew (the sounds' own is 70: the player's crew, collisions and the like are kept when the category is full)
 M.LATE=.25                             -- s: a moment is played at most this late; a service that is first seen at 0.8 plays nothing of 0.14 to 0.76 (a restart, a hitch), never all at once
 M.VISIBLE_RANGE,M.VISIBLE_SERVICES,M.VISIBLE_LANE=90,2,36          -- the rule of racers/pit_service.lua M.step: a crew is shown for the nearest two services within 90 m of the followed kart that are less than 36 m from their bay
 local ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}
@@ -85,15 +86,46 @@ local function placed(session,i,human,visible)
     local k=session.karts[i]
     return math.max(0,1-visible[i]/M.RANGE)*M.AI_GAIN,l and listener_model.pan(l,k.x,k.z) or 0
 end
-local function counts() return {services=0,cues=0,late=0,unseen=0,far=0,requests=0,cancels=0,picks=0} end
+-- cues = asked of the voice service, heard = the service started a voice, refused = it did not (its limit of one voice for a sound, a full category), masked = not asked at all because a nearer or more
+-- important crew holds the one voice the sound has, taken = the player's cue took the voice from another racer's crew
+local function counts() return {services=0,cues=0,heard=0,refused=0,masked=0,taken=0,late=0,unseen=0,far=0,requests=0,cancels=0,picks=0} end
 -- the state of one kart: when its service was last seen (service fraction, -1 outside a service), the markers it has played, the request state it was in
 local function record() return {t=-1,fired={},state="RACING",pick=nil} end
+-- How many voices of `sound` are sounding, and the voice of another racer's crew among them (the one a player's cue may take)
+local function sounding(sound,owner)
+    local n,other=0,nil
+    for _,h in pairs(audio.voices and audio.voices.active or {}) do
+        if h.id==sound then n=n+1;if h.owner~=owner and not other then other=h end end
+    end
+    return n,other
+end
+local registry=require "game.content.audio.sounds"
+-- Play one moment: ask the voice service only when it can say yes (a sound has a limit of voices, the wheel sounds one: S4-20's own engine run asked for twelve sounds of four crews and the service refused
+-- three, which the first counters did not show), the player's crew takes the voice of another racer's crew when they meet, another racer's crew waits for the one that holds it.
+function M.play(state,c,cue)
+    local a=cue.action
+    local options={owner=cue.kart,gain=cue.gain,pan=cue.pan}
+    if a.wrench then options.pitch=.45/math.max(.15,cue.duration*.13) end          -- the sound is as long as the window of the tool (the length of pit_wrench is 0.45 s)
+    if not cue.human then options.priority=M.AI_PRIORITY end
+    local limit=registry[a.sound] and registry[a.sound].max_voices or 1
+    local n,other=sounding(a.sound,cue.kart)
+    local taken=false
+    if n>=limit then
+        if cue.human and other and audio.voices then audio.voices.stop(other);taken=true;c.taken=c.taken+1
+        else c.masked=c.masked+1;return end
+    end
+    local handle=audio.play_world(a.sound,options)
+    c.cues=c.cues+1
+    if handle then c.heard=c.heard+1 else c.refused=c.refused+1 end
+    if state.on_pit_cue then state.on_pit_cue(cue.kart,a.marker,a.sound,cue.gain,cue.pan,cue.service,"PIT_SERVICING",cue.duration,handle~=nil,taken) end
+end
 function M.step(state,session)
     local mine=state.pit_audio
     if not mine then mine={karts={},counts=counts()};state.pit_audio=mine end
     local c=mine.counts
     local visible=M.visible(session)
     local duck=false
+    local pending={}
     for i,k in ipairs(session.karts) do
         local p=k.pit
         local rec=mine.karts[i]
@@ -121,18 +153,15 @@ function M.step(state,session)
                     rec.fired[a.marker]=true
                     if (t-a.at)*duration>M.LATE then c.late=c.late+1                    -- the moment is past
                     elseif gain<M.AUDIBLE then if visible[i] then c.far=c.far+1 else c.unseen=c.unseen+1 end
-                    else
-                        local options={owner=i,gain=gain,pan=pan}
-                        if a.wrench then options.pitch=.45/math.max(.15,duration*.13) end          -- the sound is as long as the window of the tool (the length of pit_wrench is 0.45 s)
-                        audio.play_world(a.sound,options)
-                        c.cues=c.cues+1
-                        if state.on_pit_cue then state.on_pit_cue(i,a.marker,a.sound,gain,pan,t,now,duration) end
-                    end
+                    else pending[#pending+1]={kart=i,action=a,gain=gain,pan=pan,human=human,service=t,duration=duration,distance=visible[i] or 0} end
                 end
             end
             rec.t=t
         else rec.t=-1;rec.fired={} end
     end
+    -- the moments of this frame, the player's crew first, then the others by distance: the voice service gives a sound with one voice to whoever asks first, so the order is the decision
+    table.sort(pending,function(a,b) if a.human~=b.human then return a.human end if a.distance~=b.distance then return a.distance<b.distance end return a.kart<b.kart end)
+    for _,cue in ipairs(pending) do M.play(state,c,cue) end
     if (state.pit_music_duck or false)~=duck then          -- (nil is "not ducked": the first frame of a race no longer sends a release for a duck that never began)
         state.pit_music_duck=duck;audio.music_hook("duck",{reason="pit_service",active=duck})
     end

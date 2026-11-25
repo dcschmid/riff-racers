@@ -80,6 +80,10 @@ Gemeinsam für alle: Quelle `kart.pit` (read-only), Bank `race`, `audio.play_wor
 | Zu hören nur, wenn | der Service läuft **und die Mannschaft im Bild steht** (`M.visible`: die nächsten zwei Services innerhalb 90 m des verfolgten Karts und weniger als 36 m vor ihrem Platz, wie `pit_service.lua`): beim ersten Menschen immer, beim **zweiten Menschen im Co-op nur**, wenn sein Kart nahe dem ersten steht | dieselbe Regel; sonst vortäuschte der Ton eine Mannschaft, die nicht da ist |
 | Musik | tritt zurück (`duck`, Grund `pit_service`), unverändert | nie |
 
+**Stimmen (S4-21):** die Radklänge haben **eine** Stimme, `pit_wrench` und `pit_mount` zwei (`sounds.json`). In einem Bild geht zuerst die Mannschaft des Spielers, dann die anderen **nach Entfernung**; ist die Stimme eines Klangs belegt, **nimmt der Spieler sie** einer fremden Mannschaft ab (die fremde wird abgeschnitten, gezählt als `taken`), eine **fremde Mannschaft wartet** auf die belegte Stimme (`masked`: sie wird nicht gefragt, also auch nicht abgelehnt); fremde Mannschaften fragen mit Priorität 50 (die des Klangs ist 70). Die Zähler `cues` (gefragt), `heard` (der Dienst hat eine Stimme gestartet), `refused`, `masked`, `taken` stehen in `AUDIO_PIT_COUNTS`, jeder Klang trägt `granted` in `AUDIO_PIT`.
+
+**Musik (S4-21):** nur der **Service eines Menschen** senkt die Musik (`duck`, Grund `pit_service`) um **−3 dB** (Faktor 0,708, Zeitkonstante 0,12 s): sie wird **nie ausgeblendet**; in der Pause bleibt die Absenkung, beim Abbruch (Neustart, `reset_context` der Musik) und beim Verlassen von `PIT_SERVICING` ist sie **weg** (gemessen: nach dem Abbruch 1,000, `ducks=[]`).
+
 Die vier Räder, die vier Techniker: **ein** Klang je Marke (die Bewegungen sind gleichzeitig, s. §1.3). Die Varianten spielen reihum (der Stimmen-Verteiler); die drei Klänge der Räder liegen seit S4-20 auf **einer Lautheit** mit `pit_wrench` (vorher 4,3 / 6,2 / 6,4 LU Spreizung innerhalb eines Klangs, `level_match.py`).
 
 ### 3.3 Die Freigabe (GM-PIT-09)
@@ -116,7 +120,9 @@ Die vier Räder, die vier Techniker: **ein** Klang je Marke (die Bewegungen sind
 | Der Service endet ohne Stopp, ein neuer beginnt | der Zustand wird beim Verlassen von `PIT_SERVICING` gelöscht: ein neuer Service beginnt sauber |
 | Zwei Menschen (Co-op) | jeder Mensch zu 0,75, **aber nur wo seine Mannschaft im Bild steht** (`pit_service.lua` legt sie nur nahe dem verfolgten Kart an): in der Engine gemessen, der zweite Mensch 12 m vom ersten: 6 Klänge; 179 m entfernt: keiner (6 Marken als `unseen` gezählt); der Wunsch (`confirm`) und die Musik (`duck`) folgen dem Menschen in beiden Fällen; **Anforderung** an Sprint 1/Racers: die Mannschaft des zweiten Menschen im Bild zeigen (A-18, §7) |
 | Ein Kart ohne `pit` (kein Boxenstopp im Rennen) | still, kein Fehler |
-| Pause | der Ton wird in der Pause nicht gerufen (die Sitzung kehrt vorher zurück); die Service-Uhr steht |
+| Pause | der Ton wird in der Pause nicht gerufen (die Sitzung kehrt vorher zurück); die Service-Uhr steht; **gemessen in der Engine:** 2 s Pause bei Service 0,300, danach 0,300, keine Wiederholung, Musik 0,708, eine Boxenstimme im Flug wird mit angehalten und läuft weiter |
+| Abbruch mitten im Service (der `retry`), das Menü | die Audio-Sitzung wird abgebaut (`M.stop`: Bank gelöst, keine Boxenstimme übrig), die nächste beginnt mit leerem Zustand; die Musikabsenkung wird vom Neustart des Musikkontexts gelöscht; **gemessen:** nach dem `retry` bei Service 0,550 im nächsten Rennen `services=0`, `ducks=[]`, `duck=1.000`, 0 Boxenstimmen |
+| Mehrere Stopps in Folge | je Stopp ein sauberer Zustand (`fired` und der Bruchteil werden beim Verlassen von `PIT_SERVICING` gelöscht); **gemessen:** drei Stopps in einem Platz, 18 von 18 Klängen gehört, nach jedem 0 Stimmen und 0 Reste |
 | Eine Bank fehlt | der Dienst verweigert (`no_bank`), gezählt, keine Meldung |
 
 ## 7. Marken, die fehlen, und was ich dafür anfordere (keine Blockade)
