@@ -86,6 +86,12 @@ def check_profile(root,path,sounds):
         if z not in zone_ids:errors.append('unknown ambience zone')
         for id,gain in layers.items():
             if not layer_valid(id) or not isinstance(gain,(int,float)) or not 0<=gain<=1:errors.append('invalid ambience layer')
+    # S4-22: the crowd that answers the arena's swell (ambience.lua `crowd_reaction`): a loop of the bank that some zone asks for, a gain and an optional ceiling in (0, 2]
+    reaction=world.get('crowd_reaction')
+    if reaction is not None:
+        number=lambda v:isinstance(v,(int,float)) and not isinstance(v,bool) and 0<v<=2
+        if not isinstance(reaction,dict) or not layer_valid(reaction.get('sound')) or not number(reaction.get('gain')) or ('max' in reaction and not number(reaction['max'])):errors.append('invalid ambience crowd reaction')
+        elif not any(reaction['sound'] in layers for layers in world['zones'].values()):errors.append('ambience crowd reaction names a layer no zone has')
     landmark_ids=[l['id'] for l in track.get('landmarks',[])]
     for emitter in world['emitters']:
         if not layer_valid(emitter['sound']) or not 1<=emitter['radius']<=100 or not 0<=emitter['gain']<=1:errors.append('invalid ambience emitter')

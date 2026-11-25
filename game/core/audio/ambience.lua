@@ -115,6 +115,14 @@ function M.step(state,session,dt)
         for id,g in pairs(target) do if id:find("wind",1,true) then target[id]=g*(1+wind) end end
         if config.bank=="metal_world_1" then target.mw_wind_high=math.max(target.mw_wind_high or 0,.2*wind) end
     end
+    -- S4-22: the crowd answers the arena's swell (the Sprint-3 state `session.cheer`, 0 to the track's cap: it rises with the start, a pass, the last lap and the flag and dies away in about ten seconds, game/core/environment/cheer.lua).
+    -- Only a layer the zone already asks for is lifted (never a new voice), by `gain` x swell, so an arena without the swell sounds exactly as before and a zone without that crowd has none to lift. Read only; a world whose
+    -- profile has no `crowd_reaction` (or a session without a swell: a Riff Rewind playback, a track without the profile) is not touched.
+    local reaction=config.crowd_reaction
+    local cheer=session.cheer
+    if reaction and type(cheer)=="number" and cheer>0 and target[reaction.sound] then
+        target[reaction.sound]=math.min(reaction.max or 2,target[reaction.sound]*(1+reaction.gain*cheer))
+    end
     for id in pairs(target) do state.layers[id]=state.layers[id] or {gain=0} end
     for id,layer in pairs(state.layers) do
         layer.gain=smooth(layer.gain,target[id] or 0,dt,config.fade_seconds or .75)

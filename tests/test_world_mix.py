@@ -19,6 +19,7 @@ IRON = wm.read_json(wm.WORLDS / 'iron_chorus.json')
 TRACK = wm.track_of('razorline_riot')
 FIXTURE = ROOT / 'tests/fixtures/world_mix_engine_1_14_1.json'
 FIXTURE_CATHEDRAL = ROOT / 'tests/fixtures/cathedral_engine_1_14_1.json'
+FIXTURE_ARENA = ROOT / 'tests/fixtures/arena_engine_1_14_1.json'
 
 
 def problems(world, track=TRACK):
@@ -28,8 +29,8 @@ def problems(world, track=TRACK):
 ASSETS = wm.levels()
 
 
-def run_lane(interpreter=None):
-    source = lua_suite.PRELUDE + "package.path='./?.lua;'..package.path\nrequire 'tests.audio_emitters'"
+def run_lane(interpreter=None, suite='tests.audio_emitters'):
+    source = lua_suite.PRELUDE + "package.path='./?.lua;'..package.path\nrequire '%s'" % suite
     saved = os.environ.get('RIFF_QA_LUA')
     if interpreter:
         os.environ['RIFF_QA_LUA'] = interpreter
@@ -202,7 +203,8 @@ class Razorline(unittest.TestCase):
                 self.assertNotIn(sid[3:], sounds, (zone, sid))
 
     def test_no_zone_bed_is_louder_than_the_arena_of_iron_chorus(self):
-        cap = max(wm.bed(IRON, z, SOUNDS, ASSETS)[0] for z in IRON['zones'])
+        """The reference is the loudest bed Iron Chorus HAD when S4-23 measured it (wm.CAP_REFERENCE_LUFS, -35.5 LUFS): Iron's own arena is 1.7 dB lower since S4-22 (the swell has room above it)."""
+        cap = wm.CAP_REFERENCE_LUFS
         for z in RAZOR['zones']:
             self.assertLessEqual(wm.bed(RAZOR, z, SOUNDS, ASSETS)[0], cap + .05, z)
 
@@ -447,6 +449,227 @@ PYRO_FIXTURE = ROOT / 'tests/fixtures/pyro_strike_dry_run_engine_1_14_1.json'
 
 
 @unittest.skipUnless(PYRO_FIXTURE.exists(), 'recorded by the dry run of the pyro strike registration (08-metal-world-soundscapes.md section 12)')
+class IronArena(unittest.TestCase):
+    """S4-22: Iron Chorus has ONE crowd loop in every zone and a crowd that answers the arena's swell (game/content/audio/worlds/iron_chorus.json `crowd_reaction`, game/core/audio/ambience.lua)."""
+
+    def test_the_arena_suite_runs_on_both_interpreters(self):
+        code, output = run_lane(suite='tests.audio_arena')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('AUDIO ARENA PASS', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_the_arena_suite_under_the_engine_vm(self):
+        code, output = run_lane('luajit -joff', suite='tests.audio_arena')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('AUDIO ARENA PASS', output)
+
+    def test_every_zone_has_at_most_one_crowd_loop(self):
+        track = wm.track_of('iron_chorus')
+        for zone in IRON['zones']:
+            self.assertLessEqual(len(wm.crowd_loops(IRON, track, zone, SOUNDS)), 1, zone)
+
+    def test_r8_finds_the_second_crowd_the_profile_had(self):
+        """The profile of HEAD 0ca6675 had `crowd_distant` as a GLOBAL layer under the zones' `crowd_stage`: two crowd recordings at once in six of the eight zones."""
+        old = copy.deepcopy(IRON)
+        old['global_layers']['crowd_distant'] = .55
+        found = [p for p in wm.check('iron_chorus', world=old) if p.startswith('R8')]
+        self.assertTrue(any('zone arena' in p for p in found), found)
+        self.assertGreaterEqual(len(found), 6)
+
+    def test_r9_finds_a_swell_that_would_cover_the_engine(self):
+        loud = copy.deepcopy(IRON)
+        loud['crowd_reaction'] = {'sound': 'crowd_stage', 'gain': 1.5, 'max': 2.0}
+        self.assertTrue(any(p.startswith('R9') for p in wm.check('iron_chorus', world=loud)))
+        self.assertEqual([], [p for p in wm.check('iron_chorus') if p.startswith('R9')])
+
+    def test_the_ceiling_of_the_reaction_is_the_one_r9_keeps(self):
+        peak = wm.reaction_peak('iron_chorus', IRON)
+        self.assertEqual(1.1, peak, 'the biggest event of the arena is the flag')
+        reaction = IRON['crowd_reaction']
+        for zone, layers in IRON['zones'].items():
+            if reaction['sound'] in layers:
+                lifted = min(reaction['max'], layers[reaction['sound']] * (1 + reaction['gain'] * peak))
+                self.assertLessEqual(lifted, reaction['max'] + 1e-9, zone)
+
+    def test_the_content_check_knows_the_reaction(self):
+        """tools/audio_pipeline/content.py check_profile: a profile with a reaction that the game would trip over is refused before it ships."""
+        import tempfile
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from audio_pipeline import content
+        sounds = SOUNDS
+
+        def errors_of(mutate):
+            world = copy.deepcopy(IRON)
+            mutate(world)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'iron_chorus.json'
+                path.write_text(json.dumps(world))
+                return content.check_profile(ROOT, path, sounds)
+        self.assertEqual([], errors_of(lambda w: None))
+        self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w['crowd_reaction'].pop('gain')))
+        self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w['crowd_reaction'].update({'gain': 3})))
+        self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w['crowd_reaction'].update({'max': 'loud'})))
+        self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w['crowd_reaction'].update({'sound': 'steam_vent'})))
+        self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w.update({'crowd_reaction': 'yes'})))
+        self.assertIn('ambience crowd reaction names a layer no zone has', errors_of(lambda w: w['crowd_reaction'].update({'sound': 'industrial_hum'})))
+
+    def test_the_reaction_touches_no_other_world(self):
+        for name in ('razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'):
+            self.assertNotIn('crowd_reaction', wm.read_json(wm.WORLDS / (name + '.json')), name)
+
+    def test_the_generated_lua_follows_the_json(self):
+        lua = (wm.WORLDS / 'iron_chorus.lua').read_text()
+        self.assertIn('["crowd_reaction"]={["sound"]="crowd_stage",["gain"]=0.5', lua)
+        self.assertNotIn('["global_layers"]={["crowd_distant"]', lua)
+
+
+class SwellEvents(unittest.TestCase):
+    """The events of the arena's swell, named by the race's own events (RR_EV lines), not by the height of a peak."""
+
+    @staticmethod
+    def trace(t0, shape):
+        return [{'epoch': t0 + i * .05, 'race': i * .05, 'value': v, 'phase': 'racing'} for i, v in enumerate(shape)]
+
+    def test_a_rise_that_begins_at_the_start_is_the_start_and_one_that_begins_nowhere_is_a_pass(self):
+        up = [.2, .45, .62, .64, .6, .55, .5, .45, .4, .35, .3, .25, .2, .15, .1, .05, .0]
+        rows = self.trace(100.0, up) + self.trace(150.0, [.1, .17, .2, .19, .17, .15, .12, .1, .08, .05, .02])
+        events = wm.swell_events(rows, {'go': 100.0})
+        self.assertEqual(['go', 'pass'], [e['kind'] for e in events])
+        self.assertAlmostEqual(100.0, events[0]['start_epoch'], 1, 'the start of a rise is its first row, not the last row of what came before')
+
+    def test_race_edges_read_the_laps_of_the_race(self):
+        log = '\n'.join(['DEBUG:SCRIPT: RR_EV {"event":"session","laps_total":2,"phase":"countdown"}',
+                         'DEBUG:SCRIPT: RR_EV {"event":"phase","phase":"racing","t":0,"w":1000.5}',
+                         'DEBUG:SCRIPT: RR_EV {"event":"lap","driver_id":1,"lap":1,"t":70,"w":1070.0}',
+                         'DEBUG:SCRIPT: RR_EV {"event":"lap","driver_id":2,"lap":2,"t":72,"w":1072.0}'])
+        self.assertEqual({'go': 1000.5, 'final_lap': 1070.0}, wm.race_edges(log), 'a two-lap race: the last lap begins after lap 1, a rival\'s lap is not the player\'s')
+        three = log.replace('"laps_total":2', '"laps_total":3')
+        self.assertEqual({'go': 1000.5}, wm.race_edges(three))
+
+    def test_the_duty_of_a_swell_that_never_ends_is_seen(self):
+        rows = [{'epoch': float(i), 'race': float(i), 'value': .6, 'phase': 'racing'} for i in range(120)]
+        duty = wm.swell_duty(rows)
+        self.assertEqual(1.0, duty['share_over_0.50'])
+        self.assertGreaterEqual(duty['longest_over_0.15_s'], 100)
+
+    def test_the_masking_is_read_from_both_runs_by_kind(self):
+        bands = len(wm.BANDS_HZ)
+        bed = {'events': [{'kind': 'go', 'bands_after_db': [-60.0] * bands}]}
+        mix = {'events': [{'kind': 'go', 'bands_after_db': [-45.0] * bands}, {'kind': 'pass', 'bands_after_db': [-40.0] * bands}]}
+        out = wm.masking(bed, mix)
+        self.assertEqual(['go'], list(out))
+        self.assertEqual(-15.0, out['go']['worst_125_1000_db'])
+
+
+class IronArenaEngine(unittest.TestCase):
+    """S4-22, recorded in the real engine 1.14.1 (tests/fixtures/arena_engine_1_14_1.json): before = the profile of HEAD 0ca6675, after = the profile of this package."""
+
+    def setUp(self):
+        doc = json.loads(FIXTURE_ARENA.read_text())
+        self.runs, self.before = doc['runs'], doc['before_profile']
+
+    def test_the_fixture_was_recorded_from_the_profiles_in_the_repository(self):
+        self.assertEqual({'ambient_arena': .4, 'crowd_distant': .55}, self.before['global_layers'], 'the before-runs are the profile of HEAD 0ca6675')
+        self.assertNotIn('crowd_reaction', self.before)
+        self.assertEqual({'ambient_arena': .4}, IRON['global_layers'])
+        self.assertEqual(.85, IRON['zones']['arena']['crowd_stage'], 'the arena crowd the after-runs were recorded with')
+        self.assertEqual({'sound': 'crowd_stage', 'gain': .5, 'max': 1.32}, IRON['crowd_reaction'])
+        for name in ('before_bed', 'before_lap', 'before_race', 'after_bed', 'after_lap', 'after_race', 'after_racebed', 'after_racemusic'):
+            self.assertEqual('iron_chorus', self.runs[name]['track'], name)
+
+    def test_there_was_a_second_crowd_loop_in_four_zones_and_now_there_is_one_in_all(self):
+        for name in ('before_bed', 'before_race'):
+            loops = self.runs[name]['crowd_loops']
+            for zone in ('arena', 'guitar', 'backstage', 'jump'):
+                self.assertEqual({'2'}, set(loops[zone]), (name, zone, 'two crowd recordings under each other in every second of the stay'))
+            for zone in ('canyon', 'forge'):
+                self.assertEqual({'1'}, set(loops[zone]), (name, zone))
+        for name in ('after_bed', 'after_race', 'after_racebed', 'after_racemusic'):
+            for zone, counts in self.runs[name]['crowd_loops'].items():
+                self.assertEqual({'1'}, set(counts), (name, zone, 'exactly one crowd loop in every second of every stay'))
+
+    def test_every_restart_starts_one_crowd_loop_and_strands_nothing(self):
+        before, after = self.runs['before_restart']['restart'], self.runs['after_restart']['restart']
+        for retry in before['retries']:
+            self.assertEqual({'crowd_distant': 1, 'crowd_stage': 1}, retry['crowd'])
+        self.assertEqual(3, len(after['retries']))
+        for retry in after['retries']:
+            self.assertEqual({'crowd_stage': 1}, retry['crowd'], 'after every restart of the race: one crowd voice in the registry')
+        self.assertEqual([10] * 3, [r['voices'] for r in before['retries']])
+        self.assertEqual([9] * 3, [r['voices'] for r in after['retries']])
+        for doc in (before, after):
+            self.assertTrue(doc['pass'])
+            self.assertEqual(0, doc['stranded'])
+            self.assertEqual(4, len(doc['measures']))
+            for m in doc['measures']:
+                self.assertEqual((0, 0, 0, 0, 0, 0), (m['unmanaged'], m['stale'], m['unconfirmed'], m['play_failures'], m['stop_failures'], m['duplicates']), m)
+        self.assertEqual([39] * 4, [m['free'] for m in after['measures']], 'one voice fewer than before (38 free)')
+
+    def test_the_crowd_answers_the_four_events_and_did_not_before(self):
+        def by(name):
+            out = {}
+            for e in self.runs[name]['lifts']:
+                out.setdefault(e['kind'], []).append(e)
+            return out
+        before, after = by('before_race'), by('after_race')
+        self.assertEqual(['final_lap', 'finish', 'go', 'pass'], sorted(before), 'the events are named by the race')
+        for kind, events in before.items():
+            for e in events:
+                self.assertEqual(e['target'][0], e['target'][1], (kind, 'the old crowd never moved: its target was the zone level all through the event'))
+        rest = {'go': .85, 'final_lap': .85, 'finish': .85, 'pass': .4}
+        for kind, events in after.items():
+            for e in events:
+                self.assertEqual(rest[kind], e['target'][0], (kind, 'rests at the zone level before the swell'))
+                self.assertGreater(e['target'][1], rest[kind] * 1.05, (kind, 'and rises with the swell'))
+                self.assertLessEqual(e['target'][1], IRON['crowd_reaction']['max'] + 1e-9, (kind, 'never past the ceiling'))
+        flag = after['finish'][0]
+        self.assertGreater(flag['target'][1], after['go'][0]['target'][1], 'the flag is the biggest lift')
+        self.assertGreater(after['go'][0]['target'][1], after['final_lap'][0]['target'][1])
+        self.assertLess(max(e['target'][1] / .4 for e in after['pass']), 1.1, 'a pass is a small lift')
+
+    def test_the_swell_is_never_a_permanent_cheer(self):
+        for name in ('after_race', 'after_racebed', 'after_racemusic'):
+            duty = self.runs[name]['reactions']['duty']
+            self.assertLess(duty['share_over_0.15'], .08, name)
+            self.assertLess(duty['share_over_0.50'], .02, name)
+            self.assertLess(duty['longest_over_0.15_s'], 6.0, name)
+
+    def test_the_bed_is_not_louder_than_before_in_any_zone(self):
+        before, after = self.runs['before_bed']['zones'], self.runs['after_bed']['zones']
+        for zone in before:
+            self.assertLessEqual(after[zone]['lufs_median'], before[zone]['lufs_median'] + .3, zone)
+        self.assertLess(after['arena']['lufs_median'], before['arena']['lufs_median'] - 1.0, 'the arena at rest is more than 1 dB lower: the swell has room above it')
+        for zone, e in self.runs['after_bed']['zones'].items():
+            self.assertLess(e['gain_error'], .05, (zone, 'the engine used the gains the model names'))
+            self.assertEqual([], e['layers_not_running'], zone)
+
+    def test_the_crowd_stays_out_of_the_engines_band_better_than_before(self):
+        """Bed alone against the whole mix (the same lap, one run with only the ambience audible): in the octave that holds the crowd's centre (1 kHz) every zone is at least as far under the mix as before."""
+        i = wm.BANDS_HZ.index(1000)
+        for zone, b in self.runs['before_bed']['zones'].items():
+            a = self.runs['after_bed']['zones'][zone]
+            mix_b, mix_a = self.runs['before_lap']['zones'][zone]['bands_db'][i], self.runs['after_lap']['zones'][zone]['bands_db'][i]
+            self.assertLessEqual(a['bands_db'][i] - mix_a, b['bands_db'][i] - mix_b + .05, zone)
+        arena_b = self.runs['before_bed']['zones']['arena']['bands_db'][i] - self.runs['before_lap']['zones']['arena']['bands_db'][i]
+        arena_a = self.runs['after_bed']['zones']['arena']['bands_db'][i] - self.runs['after_lap']['zones']['arena']['bands_db'][i]
+        self.assertGreater(arena_b - arena_a, 1.0, 'the arena crowd sits more than 1 dB further under the mix at 1 kHz')
+
+    def test_the_crowd_against_the_music(self):
+        mix, bed = self.runs['after_racemusic'], self.runs['after_racebed']
+        for zone, e in bed['zones'].items():
+            if zone in mix['zones']:
+                self.assertGreater(mix['zones'][zone]['lufs_median'] - e['lufs_median'], 12.0, '%s: the crowd alone is more than 12 LU under the mix with music' % zone)
+
+    def test_no_run_clips_and_none_has_a_script_error(self):
+        for name, run in self.runs.items():
+            if 'samples_at_full_scale' in run:
+                self.assertEqual(0, run['samples_at_full_scale'], name)
+                self.assertEqual(0, run['script_errors'], name)
+                self.assertEqual('0/0/0/0/0', run['denied']['by_reason'], name + ': no start of a sound was refused')
+        for name in ('after_race', 'after_racemusic'):
+            self.assertLess(self.runs[name]['sample_peak_dbfs'], -6.0, name + ': the probe\'s own headroom limit')
+
+
 class PyroStrikeDryRun(unittest.TestCase):
     """What the real engine did when the three pyro cuts were registered by hand (a dry run in the working tree, rolled back; the owner has not heard them): the strike of both riot pyros is the new sound,
     the telegraph the old one, nothing refused, no script error, and the gate's technical QA passed. The game itself still has no such sound (tests/test_recorded_sources.py)."""

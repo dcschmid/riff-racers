@@ -365,8 +365,7 @@
    "emitters": 2,
    "final_lap_music": null,
    "global_layers": [
-    "ambient_arena",
-    "crowd_distant"
+    "ambient_arena"
    ],
    "grip_zones": [],
    "landing_zones": 2,

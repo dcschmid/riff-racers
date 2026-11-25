@@ -8,7 +8,7 @@ the engine. This tool makes it visible and checks it:
   measure                   the level and the spectrum of every ambience asset (ffmpeg ebur128, numpy): docs/engineering/audio-sprint-4/world-mix/asset-levels.json
   table  [WORLD ...]        the static bed of every zone: layers, effective level of each (file loudness + 20 log10(sound gain x layer gain)), their energy sum, loops, own and shared files
   check  WORLD              the rules of S4-23 (below); exit 1 on a violation
-  capture --track T --mode lap|bed|field --out DIR
+  capture --track T --mode lap|bed|field|race|racebed|racemusic|restart --out DIR
                             one real engine run (the dev switch racing.audio_state=1 prints AUDIO_BED, AUDIO_CONTACT, ...), the mix recorded by OpenAL Soft's own `wave` backend (no PipeWire,
                             nothing reaches the speakers); music is off in these runs (racing.test_music unset), so the recording is engine + effects + ambience; mode `bed` also silences the effects and the engine
                             (racing.audio_bed_only=1), so the recording is the world's ambience alone
@@ -17,13 +17,15 @@ the engine. This tool makes it visible and checks it:
   analyze DIR               the recording cut at the zone changes (loudness, true peak of every zone), the layer gains the engine really used against the model, the counters of the run
 
 The rules of `check` (all numbers are mine, the first is the project's own reference):
-  R1  no zone bed (the layers plus the emitters of the zone at their foot) is louder than the loudest bed Iron Chorus already has (its arena): a world may have its own colour, not more level
+  R1  no zone bed (the layers plus the emitters of the zone at their foot) is louder than the loudest bed Iron Chorus had in S4-23 (its arena, -35.5 LUFS): a world may have its own colour, not more level
   R2  every layer, emitter and accent is a registered sound of the world's bank, an emitter matches a landmark of the track (no invented object), a layer is a loop, an accent is not
   R3  no accent of a zone is a sound that a hazard cue of the same zone uses (an accent that sounds like the telegraph of a hazard is a false warning) and none is a contact sound
   R4  the loops that can sound at the same time (two neighbouring zones while the fade overlaps, plus the two emitter voices) leave room for one one-shot in the category's 8 voices
   R5  every zone has a layer, or an emitter standing in it, whose file Iron Chorus does not use, within 12 dB of the zone's loudest layer (otherwise its colour is not there to be heard)
   R6  an accent (file loudness + the sound's gain x the accent's level) stays at least 4.5 dB under the engine loop at full gain (the number is mine, taken from the recorded mix of the Cathedral, see the document)
   R7  a hazard cue at the hazard (spatial gain 1, the profile's cue level) stays at least 3 dB under the engine loop at full gain
+  R8  (S4-22) one crowd loop per zone: the crowd sounds of a zone's layers and of the emitters in reach of it are one sound, not two recordings of the same crowd
+  R9  (S4-22) the crowd layer at the top of its swell (profile key `crowd_reaction` x the biggest event of the track's `atmosphere.cheer`) stays at least 4.5 dB under the engine loop, like an accent (R6)
   (The player's engine is the same asset in every world, so R1 also keeps the bed-to-engine distance of Iron Chorus: the table prints it.)
 """
 import argparse
@@ -44,6 +46,8 @@ AMBIENCE_VOICES = 8                    # voices.lua limits.ambience
 ONE_SHOT_ROOM = 1
 EMITTER_VOICES = 2                     # ambience.lua: `n<=2`
 CAP_WORLD = 'iron_chorus'
+CAP_REFERENCE_LUFS = -35.5            # S4-22: the loudest bed Iron Chorus HAD when R1 was made (arena and pit, model -35.50, engine -35.5 in S4-23). Iron's own rest bed is lower since S4-22 (the swell has room above it);
+                                      # the other worlds keep the distance they were measured against, so the reference does not move down with it
 MODEL_MARGIN_DB = 1.0                  # the model reads the engine to within 1.0 dB on the high side (S4-23: -1.8 to +1.0 dB in the zones a lap stays in for more than three seconds); a world that is not the reference keeps this distance from the cap
 OWN_WITHIN_DB = 12.0
 ACCENT_LEVEL = 0.65                    # ambience.lua: the level of a random accent unless the profile names one (`accent_levels`)
@@ -124,6 +128,20 @@ def targets(world, zone):
     for sid, g in (world.get('zones', {}).get(zone) or {}).items():
         t[sid] = t.get(sid, 0) + g
     return {sid: min(2.0, g) for sid, g in t.items() if g > 0.008}
+
+
+def crowd_loops(world, track, zone, sounds):
+    """S4-22: the crowd loops that can sound in one zone for as long as the player stays in it: the zone's layers (global plus zone) and the emitters whose landmarks lie within reach of the zone, by sound id
+    (a layer and an emitter of ONE sound share its single voice, so they are one loop). A crowd sound is a sound whose id (without the bank prefix `mw_`) starts with `crowd`."""
+    ids = set(targets(world, zone)) | set(emitters_in_reach(world, track, [zone]))
+    return sorted(i for i in ids if (i[3:] if i.startswith('mw_') else i).startswith('crowd'))
+
+
+def reaction_peak(world_name, world):
+    """S4-22: the biggest swell the arena's profile (game/content/foundation/vfx.json tracks.<id>.atmosphere.cheer) ever kicks to: the largest of its event levels, the pass included. None without a profile."""
+    cheer = (((read_json(ROOT / 'game/content/foundation/vfx.json').get('tracks') or {}).get(world_name) or {}).get('atmosphere') or {}).get('cheer') or {}
+    levels_ = [cheer[k] for k in ('go', 'final_lap', 'finish', 'pass', 'route_landing') if isinstance(cheer.get(k), (int, float))]
+    return min(max(levels_), cheer.get('cap', 99)) if levels_ else None
 
 
 def effective_db(sid, gain, sounds, assets):
@@ -295,7 +313,7 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
     # R1
     cap_world = cap_world or read_json(WORLDS / (CAP_WORLD + '.json'))
     cap_track = track_of(CAP_WORLD)
-    cap = max(bed_peak(cap_world, z, sounds, assets, cap_track) or -99.0 for z in cap_world['zones'])
+    cap = max(max(bed_peak(cap_world, z, sounds, assets, cap_track) or -99.0 for z in cap_world['zones']), CAP_REFERENCE_LUFS)
     for z in world['zones']:
         total = bed_peak(world, z, sounds, assets, track)
         if total is not None and total > cap + 0.05 - (MODEL_MARGIN_DB if world_name != CAP_WORLD else 0):
@@ -346,6 +364,23 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
             eff = assets[sid]['lufs'] + 20 * math.log10(sounds[sid]['gain'] * level)
             if eff > engine - CUE_UNDER_ENGINE_DB:
                 problems.append('R7 the %s cue %s in zone %s is %.1f LUFS at the hazard: less than %.0f dB under the engine loop (%.1f)' % (stage, sid, z, eff, CUE_UNDER_ENGINE_DB, engine))
+    # R8 (S4-22): one crowd loop per zone. Two crowd recordings under each other all lap long are the "double permanent crowd loop": the second only makes the first louder and the arena a roar
+    for z in world['zones']:
+        loops = crowd_loops(world, track, z, sounds)
+        if len(loops) > 1:
+            problems.append('R8 zone %s has %d crowd loops at once (%s): one is the crowd, the others are the same crowd twice' % (z, len(loops), ', '.join(loops)))
+    # R9 (S4-22): the crowd at the top of its swell (the profile's `crowd_reaction`: gain x the biggest event of the arena) stays under the engine loop by the same distance as an accent (R6)
+    reaction = world.get('crowd_reaction')
+    if reaction:
+        peak = reaction_peak(world_name, world)
+        for z in world['zones']:
+            t = targets(world, z).get(reaction['sound'])
+            if t is None or peak is None or reaction['sound'] not in assets:
+                continue
+            lifted = min(reaction.get('max', 2.0), t * (1 + reaction['gain'] * peak))
+            eff = effective_db(reaction['sound'], lifted, sounds, assets)
+            if eff > engine - ACCENT_UNDER_ENGINE_DB:
+                problems.append('R9 zone %s: the crowd at the top of the swell is %.1f LUFS (gain %.2f): less than %.1f dB under the engine loop (%.1f)' % (z, eff, lifted, ACCENT_UNDER_ENGINE_DB, engine))
     return problems
 
 
@@ -411,6 +446,14 @@ def configs(mode, track):
         merged.update({'racing.autoplay': '0', 'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'})
         if mode == 'bed':   # only the world's ambience is audible (session.lua, racing.audio_bed_only): the recording IS the bed
             merged['racing.audio_bed_only'] = '1'
+    elif mode in ('race', 'racebed', 'racemusic'):    # S4-22: the project's own full race (the one `./tools/defold audio-smoke` plays): twelve karts, the AI drives the player, three laps from the start to the flag
+        merged.update({'racing.autoplay': '1', 'racing.smoke': '1', 'racing.audio_probe': 'race', 'racing.preferences': 'audio_probe', 'physics.max_fixed_timesteps': '8', 'engine.max_time_step': '0.2'})
+        if mode == 'racebed':       # only the ambience is audible: the crowd alone over a whole race (the pass and the flag included)
+            merged['racing.audio_bed_only'] = '1'
+        if mode == 'racemusic':     # the race with its soundtrack (racing.test_music=1: the music starts with the race, volume 0.8 as the game's own probe plays it): the crowd against the music
+            merged['racing.test_music'] = '1'
+    elif mode == 'restart':  # S4-22: the race is paused and restarted from the pause menu three times (the shell's `retry`, the path the menu takes), game/main/voice_probe.lua mode `restart`
+        merged.update({'racing.autoplay': '1', 'racing.audio_probe': 'fixture', 'racing.voice_probe': 'restart', 'racing.preferences': 'audio_probe', 'physics.max_fixed_timesteps': '8', 'engine.max_time_step': '0.2'})
     else:                   # twelve AI karts racing from the standing start: the dense field
         merged.update(baseline.BENCH)
         merged.update({'racing.benchmark_warmup': '5', 'racing.benchmark_seconds': '130'})
@@ -434,7 +477,7 @@ def capture(track, mode, out):
     conf.write_text('[general]\ndrivers=wave\n[wave]\nfile=%s\n' % recording)
     env = {'VK_DRIVER_FILES': baseline.RADEON_ICD, 'VK_ICD_FILENAMES': baseline.RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2', 'ALSOFT_DRIVERS': 'wave', 'ALSOFT_CONF': str(conf)}
     t0 = time.time()
-    done = 'LAP_PROBE_PASS' if mode in ('lap', 'bed') else 'RENDER_BENCHMARK'
+    done = {'lap': 'LAP_PROBE_PASS', 'bed': 'LAP_PROBE_PASS', 'race': 'RUNTIME_SMOKE_PASS', 'racebed': 'RUNTIME_SMOKE_PASS', 'racemusic': 'RUNTIME_SMOKE_PASS', 'restart': 'AUDIO_FIXTURE_PASS voice_probe_restart'}.get(mode, 'RENDER_BENCHMARK')
     with Engine(folder, configs=cfg, size=baseline.SIZE, env=env, engine_bin=baseline.ENGINE_BIN) as engine:
         deadline = time.monotonic() + 600
         while engine.proc.poll() is None and time.monotonic() < deadline:
@@ -577,6 +620,133 @@ def accent_effects(log, x, rate, t_rec0, sounds):
     return {'bands_hz': list(BANDS_HZ), 'sounds': out, 'events_total': len(events)}
 
 
+def parse_cheer(log):
+    """S4-22: the AUDIO_CHEER lines (wall clock, race time, swell, phase) of the dev recorder: one row every time the swell moved by 0.01."""
+    rows = []
+    for line in log.splitlines():
+        m = re.search(r'AUDIO_CHEER (\d+\.\d+),(\d+\.\d+),(\d+\.\d+),(\S+)$', line)
+        if m:
+            rows.append({'epoch': float(m[1]), 'race': float(m[2]), 'value': float(m[3]), 'phase': m[4]})
+    return rows
+
+
+def race_edges(log, laps_total=None):
+    """S4-22: the wall-clock times of the race's own events, from the RR_EV lines of the dev log: the start (phase racing), the first human kart's last-lap start (its lap `laps_total - 1` is done) and the flag (its lap
+    `laps_total` is done). The swell's events are named by these, not guessed from the height of a peak."""
+    edges = {}
+    events = []
+    for m in re.finditer(r'RR_EV (\{.*\})\s*$', log, re.M):
+        try:
+            events.append(json.loads(m[1]))
+        except ValueError:
+            continue
+    if laps_total is None:                        # the race says how many laps it has (a lap probe runs two)
+        laps_total = next((ev['laps_total'] for ev in events if isinstance(ev.get('laps_total'), int)), 3)
+    for ev in events:
+        if ev.get('event') == 'phase' and ev.get('phase') == 'racing':
+            edges.setdefault('go', ev['w'])
+        elif ev.get('event') == 'lap' and ev.get('driver_id') == 1:
+            if ev.get('lap') == laps_total - 1:
+                edges.setdefault('final_lap', ev['w'])
+            elif ev.get('lap') == laps_total:
+                edges.setdefault('finish', ev['w'])
+    return edges
+
+
+def swell_events(rows, edges=None, min_peak=.12, prominence=.1, merge_s=2.0, tolerance_s=1.5):
+    """The events of the arena's swell, found as peaks of its trace (a swell is smooth: it rises at 6 per second and falls with a time constant of two seconds). The kind is the race event (`edges`, wall-clock times from
+    race_edges) the rise began at (within `tolerance_s`); a peak that began at no edge is a pass."""
+    edges = edges or {}
+    peaks = []
+    for i, r in enumerate(rows):
+        left = rows[i - 1]['value'] if i else 0.0
+        right = rows[i + 1]['value'] if i + 1 < len(rows) else 0.0
+        if r['value'] >= min_peak and r['value'] >= left and r['value'] > right:
+            before = [q['value'] for q in rows[max(0, i - 80):i]] or [0.0]
+            if r['value'] - min(before) >= prominence:
+                peaks.append(i)
+    merged = []
+    for i in peaks:
+        if merged and rows[i]['epoch'] - rows[merged[-1]]['epoch'] < merge_s:
+            if rows[i]['value'] > rows[merged[-1]]['value']:
+                merged[-1] = i
+        else:
+            merged.append(i)
+    events = []
+    for i in merged:
+        r = rows[i]
+        j = i                                    # back along the rise: the recorder writes a row every 0.05 s while the swell moves, so a gap of more than 0.2 s is where the rise began
+        while j > 0 and rows[j - 1]['value'] < rows[j]['value'] and rows[j]['epoch'] - rows[j - 1]['epoch'] < .2:
+            j -= 1
+        start = rows[j]['epoch']
+        near = [(abs(start - t), kind) for kind, t in edges.items() if abs(start - t) <= tolerance_s]
+        events.append({'kind': min(near)[1] if near else 'pass', 'epoch': r['epoch'], 'start_epoch': start, 'peak': r['value'], 'race': r['race']})
+    return events
+
+
+def swell_duty(rows):
+    """How long the arena's swell is up: the share of the race (by the trace's own clock) over 0.05, 0.15 and 0.5, and the longest stretch over 0.15 (a roar that never ends would be most of the race)."""
+    if len(rows) < 2:
+        return {}
+    total = rows[-1]['epoch'] - rows[0]['epoch']
+    out = {'seconds': round(total, 1)}
+    for level in (.05, .15, .5):
+        up = sum(b['epoch'] - a['epoch'] for a, b in zip(rows, rows[1:]) if a['value'] > level)
+        out['share_over_%.2f' % level] = round(up / total, 3)
+    longest = run = 0.0
+    for a, b in zip(rows, rows[1:]):
+        run = run + (b['epoch'] - a['epoch']) if a['value'] > .15 else 0.0
+        longest = max(longest, run)
+    out['longest_over_0.15_s'] = round(longest, 1)
+    return out
+
+
+def reaction_report(log, wav, x, rate, t_rec0):
+    """S4-22: what the recorded mix does at every event of the swell: loudness (EBU R128, 3 s windows) before and after, the rise per octave band, the crowd layer's own gain, the zone."""
+    import numpy as np
+    rows = parse_cheer(log)
+    beds = parse_beds(log)
+    events = swell_events(rows, race_edges(log))
+    report = {'rows': len(rows), 'duty': swell_duty(rows), 'events': []}
+    for e in events:
+        t0 = e['start_epoch'] - t_rec0
+        before_win, after_win = (t0 - 3.0, 2.5), (t0 + 0.2, 3.0)
+        before = window_stats(x, rate, *before_win)
+        after = window_stats(x, rate, *after_win)
+        lb, _ = window_loudness(wav, *before_win)
+        la, tp = window_loudness(wav, *after_win)
+        near = min(beds, key=lambda b: abs(b['epoch'] - e['epoch'])) if beds else None
+        gains = [(b['epoch'], b['layers'].get('crowd_stage', b['layers'].get('mw_crowd_stage', (0, 0, False)))[1]) for b in beds if abs(b['epoch'] - e['epoch']) <= 6]
+        entry = {'kind': e['kind'], 'race_s': round(e['race'], 1), 'peak': round(e['peak'], 3), 'zone': near['zone'] if near else None,
+                 'lufs_before': lb, 'lufs_after': la, 'lufs_rise': round(la - lb, 1) if la is not None and lb is not None else None,
+                 'crowd_gain_max': round(max([g for _, g in gains] or [0]), 3), 'crowd_gain_min': round(min([g for _, g in gains] or [0]), 3)}
+        if before and after:
+            entry['band_rise_db'] = [round(a - b, 1) for a, b in zip(after['bands_db'], before['bands_db'])]
+            entry['bands_after_db'] = after['bands_db']
+        report['events'].append(entry)
+    by = {}
+    for e in report['events']:
+        by.setdefault(e['kind'], []).append(e)
+    report['by_kind'] = {k: {'events': len(v), 'median_peak': round(float(np.median([e['peak'] for e in v])), 3),
+                             'median_lufs_rise': round(float(np.median([e['lufs_rise'] for e in v if e['lufs_rise'] is not None] or [0])), 1),
+                             'median_band_rise_db': [round(float(np.median([e['band_rise_db'][i] for e in v if 'band_rise_db' in e] or [0])), 1) for i in range(len(BANDS_HZ))]} for k, v in by.items()}
+    return report
+
+
+def masking(bed, mix):
+    """S4-22: for every event kind the swell raised in both runs, how far under the whole mix the crowd (the bed-only run) is in each octave band over the three seconds after the event, and the biggest value over
+    the bands the engine and the effects live in (125 to 1000 Hz). Both runs are the same lap (seed 731); the events are matched by kind and by their order."""
+    out = {}
+    for kind in sorted({e['kind'] for e in bed['events']} & {e['kind'] for e in mix['events']}):
+        a = [e for e in bed['events'] if e['kind'] == kind and 'bands_after_db' in e]
+        b = [e for e in mix['events'] if e['kind'] == kind and 'bands_after_db' in e]
+        rows = [[round(x - y, 1) for x, y in zip(p['bands_after_db'], q['bands_after_db'])] for p, q in zip(a, b)]
+        if rows:
+            i0, i1 = BANDS_HZ.index(125), BANDS_HZ.index(1000)
+            out[kind] = {'events': len(rows), 'bed_minus_mix_db': [round(sum(r[i] for r in rows) / len(rows), 1) for i in range(len(BANDS_HZ))], 'worst_125_1000_db': max(max(r[i0:i1 + 1]) for r in rows)}
+    return out
+
+
 def analyze(folder, world_name=None):
     import numpy as np
     import soundfile as sf
@@ -643,7 +813,7 @@ def analyze(folder, world_name=None):
                 e[key] = round(float(np.median([s[key] for s in e['stats']])), 3)
         del e['stats']
         e['lufs_median'] = round(float(np.median(e['lufs'])), 1) if e['lufs'] else None
-        e['true_peak_max'] = max(e['true_peak']) if e['true_peak'] else None
+        e['true_peak_max'] = max([t for t in e['true_peak'] if t is not None] or [None])
         e['layers_not_running'] = sorted(e['layers_not_running'])
         e['emitters'] = sorted(e['emitters'])
         del e['lufs'], e['true_peak']
@@ -663,6 +833,8 @@ def analyze(folder, world_name=None):
         report['accents'] = accent_effects(log, x, rate, t_rec0, sounds)
     if meta['mode'] == 'field':
         report['field'] = field_report(log, track)
+    if 'AUDIO_CHEER' in log:
+        report['reactions'] = reaction_report(log, wav, x, rate, t_rec0)
     (folder / 'analysis.json').write_text(json.dumps(report, indent=1, sort_keys=True))
     return report
 
@@ -696,7 +868,7 @@ def main(argv=None):
     c.add_argument('world')
     cap = sub.add_parser('capture')
     cap.add_argument('--track', required=True)
-    cap.add_argument('--mode', choices=['lap', 'bed', 'field'], required=True)
+    cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart'], required=True)
     cap.add_argument('--out', required=True)
     r = sub.add_parser('render')
     r.add_argument('--before', required=True, help='the world profile before (a json file, e.g. `git show HEAD:game/content/audio/worlds/razorline_riot.json > before.json`)')

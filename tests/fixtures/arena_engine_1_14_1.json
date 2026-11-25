@@ -1,0 +1,4627 @@
+{
+ "before_profile": {
+  "accents": {
+   "backstage": [
+    "metal_clank"
+   ],
+   "canyon": [
+    "metal_clank"
+   ],
+   "forge": [
+    "steam_vent",
+    "metal_clank"
+   ]
+  },
+  "bank": "iron_chorus",
+  "emitters": [
+   {
+    "gain": 0.65,
+    "prefix": "forge_furnace",
+    "radius": 35,
+    "sound": "machinery"
+   },
+   {
+    "gain": 0.7,
+    "prefix": "main_stage",
+    "radius": 100,
+    "sound": "crowd_stage"
+   }
+  ],
+  "fade_seconds": 0.75,
+  "global_layers": {
+   "ambient_arena": 0.4,
+   "crowd_distant": 0.55
+  },
+  "metal_routes": [],
+  "zones": {
+   "arena": {
+    "crowd_stage": 1
+   },
+   "backstage": {
+    "crowd_stage": 0.3,
+    "machinery": 0.35
+   },
+   "canyon": {
+    "machinery": 0.15,
+    "tunnel_rumble": 0.8
+   },
+   "finale": {
+    "crowd_stage": 0.9
+   },
+   "forge": {
+    "furnace_steam": 0.8,
+    "machinery": 0.75
+   },
+   "guitar": {
+    "crowd_stage": 0.4
+   },
+   "jump": {
+    "crowd_stage": 0.7
+   },
+   "pit": {
+    "crowd_stage": 1
+   }
+  }
+ },
+ "note": "S4-22: runs of tools/audio_pipeline/world_mix.py capture + analyze (and arena_evidence.py) on Defold 1.14.1, Iron Chorus (debug engine, Radeon 890M, seed 731, racing.audio_state=1, OpenAL Soft wave backend). before_* = the profile of HEAD 0ca6675 (global crowd_distant under the zones crowd_stage, no reaction), after_* = the profile of S4-22. *_bed = racing.audio_bed_only=1 (only the ambience is audible, one flying lap); *_lap = one kart, two laps; *_race = the project's full race (twelve karts, three laps, the AI drives the player, music off); *_racebed = the same race with only the ambience audible; *_racemusic = the same race with its soundtrack (racing.test_music=1); *_restart = three restarts from the pause menu (voice_probe.lua).",
+ "runs": {
+  "after_bed": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 8,
+    "sounds": {
+     "metal_clank": {
+      "events": 8,
+      "max_rise_db": [
+       19.1,
+       15.6,
+       8.2,
+       6.5,
+       4.5,
+       3.3,
+       2.2,
+       8.6,
+       8.6,
+       2.6
+      ],
+      "median_rise_db": [
+       0.0,
+       -0.5,
+       -0.2,
+       -0.1,
+       0.2,
+       -0.7,
+       0.1,
+       1.2,
+       3.7,
+       1.4
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "1": 18
+    },
+    "backstage": {
+     "1": 12
+    },
+    "canyon": {
+     "1": 24
+    },
+    "forge": {
+     "1": 10
+    },
+    "guitar": {
+     "1": 36
+    },
+    "jump": {
+     "1": 12
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.834,
+      1.022
+     ],
+     "kind": "go",
+     "peak": 0.637,
+     "race_s": 0.5,
+     "target": [
+      0.85,
+      1.074
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.85,
+      0.95
+     ],
+     "kind": "final_lap",
+     "peak": 0.351,
+     "race_s": 79.5,
+     "target": [
+      0.85,
+      0.988
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "bed",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       -8.3,
+       -10.1,
+       -1.6,
+       1.6,
+       -3.3,
+       -5.9,
+       -2.4,
+       1.1,
+       2.9,
+       -2.9
+      ],
+      "median_lufs_rise": -2.0,
+      "median_peak": 0.351
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -11.7,
+       -15.2,
+       0.4,
+       14.7,
+       10.1,
+       14.0,
+       11.1,
+       10.3,
+       8.2,
+       3.0
+      ],
+      "median_lufs_rise": 8.9,
+      "median_peak": 0.637
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 3.6,
+     "seconds": 91.0,
+     "share_over_0.05": 0.114,
+     "share_over_0.15": 0.065,
+     "share_over_0.50": 0.01
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -11.7,
+       -15.2,
+       0.4,
+       14.7,
+       10.1,
+       14.0,
+       11.1,
+       10.3,
+       8.2,
+       3.0
+      ],
+      "bands_after_db": [
+       -73.9,
+       -66.9,
+       -59.7,
+       -55.7,
+       -52.0,
+       -38.6,
+       -45.5,
+       -51.1,
+       -72.8,
+       -99.7
+      ],
+      "crowd_gain_max": 1.022,
+      "crowd_gain_min": 0.626,
+      "kind": "go",
+      "lufs_after": -34.8,
+      "lufs_before": -43.7,
+      "lufs_rise": 8.9,
+      "peak": 0.637,
+      "race_s": 0.5,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       -8.3,
+       -10.1,
+       -1.6,
+       1.6,
+       -3.3,
+       -5.9,
+       -2.4,
+       1.1,
+       2.9,
+       -2.9
+      ],
+      "bands_after_db": [
+       -69.9,
+       -63.3,
+       -61.7,
+       -60.7,
+       -56.5,
+       -48.1,
+       -52.3,
+       -55.2,
+       -72.5,
+       -100.6
+      ],
+      "crowd_gain_max": 0.95,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -39.7,
+      "lufs_before": -37.7,
+      "lufs_rise": -2.0,
+      "peak": 0.351,
+      "race_s": 79.5,
+      "zone": "arena"
+     }
+    ],
+    "rows": 93
+   },
+   "recorded_s": 164.5,
+   "sample_peak_dbfs": -25.4,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": -0.06,
+     "bands_db": [
+      -95.5,
+      -82.8,
+      -66.5,
+      -55.0,
+      -49.2,
+      -41.8,
+      -49.3,
+      -54.7,
+      -73.4,
+      -97.1
+     ],
+     "correlation": 0.998,
+     "emitters": [],
+     "gain_error": 0.022,
+     "layers_not_running": [],
+     "lufs_median": -36.8,
+     "mono_fold_db": -0.005,
+     "seconds": 17.0,
+     "true_peak_max": -26.1,
+     "visits": 2
+    },
+    "backstage": {
+     "balance_db": -0.015,
+     "bands_db": [
+      -62.1,
+      -52.5,
+      -60.0,
+      -63.4,
+      -57.5,
+      -50.2,
+      -56.2,
+      -61.7,
+      -79.5,
+      -101.7
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -43.9,
+     "mono_fold_db": 0.0,
+     "seconds": 11.2,
+     "true_peak_max": -31.6,
+     "visits": 2
+    },
+    "canyon": {
+     "balance_db": 0.1,
+     "bands_db": [
+      -70.3,
+      -53.4,
+      -52.2,
+      -45.7,
+      -48.8,
+      -46.7,
+      -56.1,
+      -64.5,
+      -80.1,
+      -101.8
+     ],
+     "correlation": 0.996,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -38.9,
+     "mono_fold_db": -0.005,
+     "seconds": 23.1,
+     "true_peak_max": -25.4,
+     "visits": 2
+    },
+    "finale": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -65.2,
+      -54.0,
+      -59.7,
+      -63.7,
+      -53.4,
+      -42.4,
+      -49.9,
+      -57.3,
+      -77.3,
+      -99.5
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -37.3,
+     "mono_fold_db": 0.0,
+     "seconds": 2.0,
+     "true_peak_max": -28.6,
+     "visits": 2
+    },
+    "forge": {
+     "balance_db": -0.005,
+     "bands_db": [
+      -89.0,
+      -71.9,
+      -61.0,
+      -49.6,
+      -51.0,
+      -43.8,
+      -50.5,
+      -58.4,
+      -77.4,
+      -100.9
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.002,
+     "layers_not_running": [],
+     "lufs_median": -37.8,
+     "mono_fold_db": 0.0,
+     "seconds": 9.0,
+     "true_peak_max": -26.2,
+     "visits": 2
+    },
+    "guitar": {
+     "balance_db": 0.025,
+     "bands_db": [
+      -83.2,
+      -74.2,
+      -65.3,
+      -55.8,
+      -51.7,
+      -49.3,
+      -56.4,
+      -60.1,
+      -77.0,
+      -101.7
+     ],
+     "correlation": 0.998,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -42.5,
+     "mono_fold_db": -0.005,
+     "seconds": 35.0,
+     "true_peak_max": -30.9,
+     "visits": 2
+    },
+    "jump": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -95.8,
+      -83.0,
+      -66.8,
+      -54.7,
+      -51.3,
+      -44.5,
+      -50.0,
+      -57.0,
+      -76.7,
+      -100.6
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -38.8,
+     "mono_fold_db": 0.0,
+     "seconds": 11.0,
+     "true_peak_max": -26.6,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -71.8,
+      -65.3,
+      -62.4,
+      -60.2,
+      -55.2,
+      -46.2,
+      -49.5,
+      -55.3,
+      -72.7,
+      -100.4
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.016,
+     "layers_not_running": [],
+     "lufs_median": -39.3,
+     "mono_fold_db": 0.0,
+     "seconds": 2.0,
+     "true_peak_max": -26.4,
+     "visits": 2
+    }
+   }
+  },
+  "after_lap": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 8,
+    "sounds": {
+     "metal_clank": {
+      "events": 8,
+      "max_rise_db": [
+       5.6,
+       1.0,
+       1.1,
+       -0.1,
+       3.0,
+       4.7,
+       7.0,
+       3.5,
+       2.5,
+       1.3
+      ],
+      "median_rise_db": [
+       -0.2,
+       0.0,
+       -0.8,
+       -1.1,
+       0.5,
+       -0.9,
+       -0.1,
+       0.7,
+       0.9,
+       0.2
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "1": 18
+    },
+    "backstage": {
+     "1": 12
+    },
+    "canyon": {
+     "1": 24
+    },
+    "forge": {
+     "1": 10
+    },
+    "guitar": {
+     "1": 36
+    },
+    "jump": {
+     "1": 12
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.834,
+      1.022
+     ],
+     "kind": "go",
+     "peak": 0.632,
+     "race_s": 0.4,
+     "target": [
+      0.85,
+      1.073
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.85,
+      0.949
+     ],
+     "kind": "final_lap",
+     "peak": 0.357,
+     "race_s": 79.6,
+     "target": [
+      0.85,
+      0.987
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "lap",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       -0.1,
+       1.3,
+       -1.9,
+       -0.7,
+       -1.4,
+       -0.4,
+       -3.8,
+       -3.3,
+       -5.2,
+       -1.8
+      ],
+      "median_lufs_rise": -0.3,
+      "median_peak": 0.357
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -10.5,
+       4.7,
+       5.1,
+       4.6,
+       -1.1,
+       3.7,
+       5.9,
+       3.9,
+       3.1,
+       5.2
+      ],
+      "median_lufs_rise": 3.4,
+      "median_peak": 0.632
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 3.6,
+     "seconds": 91.4,
+     "share_over_0.05": 0.113,
+     "share_over_0.15": 0.065,
+     "share_over_0.50": 0.01
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -10.5,
+       4.7,
+       5.1,
+       4.6,
+       -1.1,
+       3.7,
+       5.9,
+       3.9,
+       3.1,
+       5.2
+      ],
+      "bands_after_db": [
+       -50.4,
+       -28.4,
+       -32.0,
+       -33.8,
+       -36.2,
+       -36.9,
+       -36.6,
+       -41.4,
+       -49.5,
+       -61.8
+      ],
+      "crowd_gain_max": 1.022,
+      "crowd_gain_min": 0.626,
+      "kind": "go",
+      "lufs_after": -22.8,
+      "lufs_before": -26.2,
+      "lufs_rise": 3.4,
+      "peak": 0.632,
+      "race_s": 0.4,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       -0.1,
+       1.3,
+       -1.9,
+       -0.7,
+       -1.4,
+       -0.4,
+       -3.8,
+       -3.3,
+       -5.2,
+       -1.8
+      ],
+      "bands_after_db": [
+       -43.2,
+       -27.1,
+       -30.0,
+       -33.5,
+       -37.5,
+       -37.9,
+       -40.5,
+       -41.0,
+       -47.4,
+       -57.1
+      ],
+      "crowd_gain_max": 0.949,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -21.7,
+      "lufs_before": -21.4,
+      "lufs_rise": -0.3,
+      "peak": 0.357,
+      "race_s": 79.6,
+      "zone": "arena"
+     }
+    ],
+    "rows": 95
+   },
+   "recorded_s": 163.9,
+   "sample_peak_dbfs": -7.24,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": 2.535,
+     "bands_db": [
+      -48.1,
+      -28.4,
+      -31.0,
+      -33.8,
+      -37.9,
+      -37.6,
+      -39.3,
+      -41.2,
+      -47.5,
+      -58.5
+     ],
+     "correlation": 0.726,
+     "emitters": [],
+     "gain_error": 0.022,
+     "layers_not_running": [],
+     "lufs_median": -22.2,
+     "mono_fold_db": -0.72,
+     "seconds": 17.0,
+     "true_peak_max": -7.6,
+     "visits": 2
+    },
+    "backstage": {
+     "balance_db": 1.86,
+     "bands_db": [
+      -45.8,
+      -27.4,
+      -31.6,
+      -33.2,
+      -33.7,
+      -37.7,
+      -37.6,
+      -39.5,
+      -42.6,
+      -52.8
+     ],
+     "correlation": 0.77,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.4,
+     "mono_fold_db": -0.58,
+     "seconds": 11.0,
+     "true_peak_max": -7.8,
+     "visits": 2
+    },
+    "canyon": {
+     "balance_db": 1.96,
+     "bands_db": [
+      -46.3,
+      -28.7,
+      -32.0,
+      -32.2,
+      -35.5,
+      -37.5,
+      -37.8,
+      -39.5,
+      -42.1,
+      -52.7
+     ],
+     "correlation": 0.714,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.715,
+     "seconds": 23.0,
+     "true_peak_max": -7.7,
+     "visits": 2
+    },
+    "finale": {
+     "balance_db": 2.045,
+     "bands_db": [
+      -48.6,
+      -30.3,
+      -30.0,
+      -32.4,
+      -36.2,
+      -34.6,
+      -33.8,
+      -36.9,
+      -42.0,
+      -54.3
+     ],
+     "correlation": 0.776,
+     "emitters": [],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -20.7,
+     "mono_fold_db": -0.565,
+     "seconds": 2.0,
+     "true_peak_max": -8.3,
+     "visits": 2
+    },
+    "forge": {
+     "balance_db": 1.9,
+     "bands_db": [
+      -46.7,
+      -28.6,
+      -33.1,
+      -33.3,
+      -33.1,
+      -36.5,
+      -37.5,
+      -39.2,
+      -41.0,
+      -51.2
+     ],
+     "correlation": 0.769,
+     "emitters": [],
+     "gain_error": 0.002,
+     "layers_not_running": [],
+     "lufs_median": -22.1,
+     "mono_fold_db": -0.58,
+     "seconds": 9.0,
+     "true_peak_max": -8.1,
+     "visits": 2
+    },
+    "guitar": {
+     "balance_db": 2.085,
+     "bands_db": [
+      -44.7,
+      -27.6,
+      -31.0,
+      -32.2,
+      -36.5,
+      -37.3,
+      -38.6,
+      -38.7,
+      -44.1,
+      -55.6
+     ],
+     "correlation": 0.78,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.5,
+     "mono_fold_db": -0.565,
+     "seconds": 35.0,
+     "true_peak_max": -7.2,
+     "visits": 2
+    },
+    "jump": {
+     "balance_db": 1.98,
+     "bands_db": [
+      -48.7,
+      -27.7,
+      -30.4,
+      -33.6,
+      -34.4,
+      -38.8,
+      -38.1,
+      -40.8,
+      -48.4,
+      -59.1
+     ],
+     "correlation": 0.742,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.645,
+     "seconds": 11.0,
+     "true_peak_max": -8.1,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 1.595,
+     "bands_db": [
+      -45.0,
+      -27.5,
+      -31.6,
+      -36.0,
+      -38.8,
+      -39.3,
+      -41.4,
+      -43.3,
+      -50.4,
+      -61.7
+     ],
+     "correlation": 0.689,
+     "emitters": [],
+     "gain_error": 0.016,
+     "layers_not_running": [],
+     "lufs_median": -22.9,
+     "mono_fold_db": -0.77,
+     "seconds": 2.0,
+     "true_peak_max": -7.6,
+     "visits": 2
+    }
+   }
+  },
+  "after_race": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 10,
+    "sounds": {
+     "metal_clank": {
+      "events": 10,
+      "max_rise_db": [
+       1.9,
+       3.7,
+       5.8,
+       5.0,
+       5.9,
+       5.7,
+       3.6,
+       3.4,
+       3.7,
+       4.5
+      ],
+      "median_rise_db": [
+       0.1,
+       0.0,
+       -0.2,
+       -0.2,
+       -1.6,
+       -1.4,
+       -0.1,
+       0.5,
+       0.0,
+       -1.4
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "1": 58
+    },
+    "backstage": {
+     "1": 16
+    },
+    "canyon": {
+     "1": 34
+    },
+    "forge": {
+     "1": 12
+    },
+    "guitar": {
+     "1": 51
+    },
+    "jump": {
+     "1": 19
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.834,
+      1.022
+     ],
+     "kind": "go",
+     "peak": 0.636,
+     "race_s": 0.5,
+     "target": [
+      0.85,
+      1.072
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.399,
+      0.425
+     ],
+     "kind": "pass",
+     "peak": 0.199,
+     "race_s": 32.5,
+     "target": [
+      0.4,
+      0.434
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.849,
+      0.953
+     ],
+     "kind": "final_lap",
+     "peak": 0.357,
+     "race_s": 150.8,
+     "target": [
+      0.85,
+      0.998
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.382,
+      0.426
+     ],
+     "kind": "pass",
+     "peak": 0.196,
+     "race_s": 180.2,
+     "target": [
+      0.4,
+      0.434
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.849,
+      1.104
+     ],
+     "kind": "finish",
+     "peak": 0.872,
+     "race_s": 226.9,
+     "target": [
+      0.85,
+      1.22
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "race",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       3.4,
+       6.1,
+       -0.2,
+       -0.2,
+       -4.4,
+       -5.4,
+       -9.8,
+       -12.5,
+       -15.2,
+       -15.8
+      ],
+      "median_lufs_rise": -2.6,
+      "median_peak": 0.357
+     },
+     "finish": {
+      "events": 1,
+      "median_band_rise_db": [
+       -4.1,
+       -1.0,
+       -6.3,
+       -6.4,
+       -8.4,
+       -8.6,
+       -13.5,
+       -17.2,
+       -29.6,
+       -32.0
+      ],
+      "median_lufs_rise": -6.7,
+      "median_peak": 0.872
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -19.3,
+       10.7,
+       11.7,
+       16.8,
+       -4.4,
+       11.4,
+       11.8,
+       10.7,
+       16.6,
+       20.5
+      ],
+      "median_lufs_rise": 5.9,
+      "median_peak": 0.636
+     },
+     "pass": {
+      "events": 2,
+      "median_band_rise_db": [
+       -1.1,
+       1.1,
+       0.9,
+       1.1,
+       -2.9,
+       2.2,
+       2.8,
+       2.6,
+       2.9,
+       3.9
+      ],
+      "median_lufs_rise": 1.0,
+      "median_peak": 0.198
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 4.2,
+     "seconds": 240.1,
+     "share_over_0.05": 0.1,
+     "share_over_0.15": 0.05,
+     "share_over_0.50": 0.011
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -19.3,
+       10.7,
+       11.7,
+       16.8,
+       -4.4,
+       11.4,
+       11.8,
+       10.7,
+       16.6,
+       20.5
+      ],
+      "bands_after_db": [
+       -55.1,
+       -31.1,
+       -35.9,
+       -38.2,
+       -43.2,
+       -38.0,
+       -44.7,
+       -50.5,
+       -63.1,
+       -77.2
+      ],
+      "crowd_gain_max": 1.022,
+      "crowd_gain_min": 0.626,
+      "kind": "go",
+      "lufs_after": -27.2,
+      "lufs_before": -33.1,
+      "lufs_rise": 5.9,
+      "peak": 0.636,
+      "race_s": 0.5,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       -4.5,
+       -0.6,
+       2.1,
+       2.5,
+       0.2,
+       1.2,
+       1.6,
+       2.1,
+       1.8,
+       1.5
+      ],
+      "bands_after_db": [
+       -61.9,
+       -34.4,
+       -35.5,
+       -36.1,
+       -37.0,
+       -35.8,
+       -36.8,
+       -38.4,
+       -41.3,
+       -54.8
+      ],
+      "crowd_gain_max": 0.425,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -25.1,
+      "lufs_before": -25.2,
+      "lufs_rise": 0.1,
+      "peak": 0.199,
+      "race_s": 32.5,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       3.4,
+       6.1,
+       -0.2,
+       -0.2,
+       -4.4,
+       -5.4,
+       -9.8,
+       -12.5,
+       -15.2,
+       -15.8
+      ],
+      "bands_after_db": [
+       -61.5,
+       -33.0,
+       -36.6,
+       -37.3,
+       -42.0,
+       -39.9,
+       -46.3,
+       -50.1,
+       -55.7,
+       -70.0
+      ],
+      "crowd_gain_max": 0.953,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -27.1,
+      "lufs_before": -24.5,
+      "lufs_rise": -2.6,
+      "peak": 0.357,
+      "race_s": 150.8,
+      "zone": "arena"
+     },
+     {
+      "band_rise_db": [
+       2.4,
+       2.7,
+       -0.3,
+       -0.4,
+       -6.1,
+       3.2,
+       4.1,
+       3.1,
+       4.1,
+       6.2
+      ],
+      "bands_after_db": [
+       -60.9,
+       -34.0,
+       -37.9,
+       -38.7,
+       -43.9,
+       -36.8,
+       -37.8,
+       -39.6,
+       -41.9,
+       -54.6
+      ],
+      "crowd_gain_max": 0.426,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -25.3,
+      "lufs_before": -27.2,
+      "lufs_rise": 1.9,
+      "peak": 0.196,
+      "race_s": 180.2,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       -4.1,
+       -1.0,
+       -6.3,
+       -6.4,
+       -8.4,
+       -8.6,
+       -13.5,
+       -17.2,
+       -29.6,
+       -32.0
+      ],
+      "bands_after_db": [
+       -66.5,
+       -38.2,
+       -41.9,
+       -42.8,
+       -46.1,
+       -43.3,
+       -50.0,
+       -54.6,
+       -69.8,
+       -86.0
+      ],
+      "crowd_gain_max": 1.104,
+      "crowd_gain_min": 0.7,
+      "kind": "finish",
+      "lufs_after": -30.8,
+      "lufs_before": -24.1,
+      "lufs_rise": -6.7,
+      "peak": 0.872,
+      "race_s": 226.9,
+      "zone": "arena"
+     }
+    ],
+    "rows": 213
+   },
+   "recorded_s": 265.1,
+   "sample_peak_dbfs": -11.47,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": 0.115,
+     "bands_db": [
+      -60.3,
+      -35.4,
+      -39.2,
+      -40.1,
+      -38.8,
+      -37.6,
+      -42.2,
+      -44.3,
+      -47.0,
+      -60.5
+     ],
+     "correlation": 0.995,
+     "emitters": [],
+     "gain_error": 0.019,
+     "layers_not_running": [],
+     "lufs_median": -27.0,
+     "mono_fold_db": -0.01,
+     "seconds": 56.0,
+     "true_peak_max": -15.2,
+     "visits": 4
+    },
+    "backstage": {
+     "balance_db": 0.01,
+     "bands_db": [
+      -61.8,
+      -34.3,
+      -38.0,
+      -38.9,
+      -42.7,
+      -36.6,
+      -39.1,
+      -40.4,
+      -42.4,
+      -55.4
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -26.2,
+     "mono_fold_db": 0.0,
+     "seconds": 14.5,
+     "true_peak_max": -13.3,
+     "visits": 3
+    },
+    "canyon": {
+     "balance_db": 0.23,
+     "bands_db": [
+      -61.4,
+      -35.7,
+      -38.7,
+      -38.9,
+      -38.7,
+      -36.9,
+      -40.5,
+      -41.8,
+      -44.1,
+      -57.6
+     ],
+     "correlation": 0.992,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -26.2,
+     "mono_fold_db": -0.02,
+     "seconds": 32.5,
+     "true_peak_max": -13.1,
+     "visits": 3
+    },
+    "finale": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -66.9,
+      -45.5,
+      -37.9,
+      -37.6,
+      -37.2,
+      -35.1,
+      -37.4,
+      -38.2,
+      -41.7,
+      -56.8
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -24.8,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -11.4,
+     "visits": 3
+    },
+    "forge": {
+     "balance_db": 0.06,
+     "bands_db": [
+      -61.2,
+      -34.4,
+      -36.7,
+      -37.4,
+      -37.3,
+      -35.1,
+      -38.4,
+      -40.1,
+      -42.9,
+      -56.4
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -25.9,
+     "mono_fold_db": 0.0,
+     "seconds": 10.5,
+     "true_peak_max": -13.3,
+     "visits": 3
+    },
+    "guitar": {
+     "balance_db": 0.03,
+     "bands_db": [
+      -60.8,
+      -33.0,
+      -36.4,
+      -37.2,
+      -42.3,
+      -43.4,
+      -47.0,
+      -49.0,
+      -52.3,
+      -66.9
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -27.1,
+     "mono_fold_db": 0.0,
+     "seconds": 49.5,
+     "true_peak_max": -12.5,
+     "visits": 3
+    },
+    "jump": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -60.1,
+      -33.5,
+      -37.2,
+      -37.9,
+      -43.1,
+      -43.0,
+      -48.7,
+      -54.6,
+      -62.1,
+      -75.6
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -28.3,
+     "mono_fold_db": 0.0,
+     "seconds": 17.5,
+     "true_peak_max": -15.8,
+     "visits": 3
+    },
+    "pit": {
+     "balance_db": 0.42,
+     "bands_db": [
+      -48.8,
+      -29.4,
+      -35.4,
+      -41.9,
+      -46.3,
+      -42.4,
+      -46.6,
+      -55.1,
+      -68.4,
+      -83.1
+     ],
+     "correlation": 0.983,
+     "emitters": [],
+     "gain_error": 0.016,
+     "layers_not_running": [],
+     "lufs_median": -27.7,
+     "mono_fold_db": -0.04,
+     "seconds": 1.0,
+     "true_peak_max": -17.6,
+     "visits": 1
+    }
+   }
+  },
+  "after_racebed": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 10,
+    "sounds": {
+     "metal_clank": {
+      "events": 10,
+      "max_rise_db": [
+       10.6,
+       12.6,
+       4.7,
+       9.9,
+       2.7,
+       3.9,
+       5.4,
+       10.3,
+       10.4,
+       4.5
+      ],
+      "median_rise_db": [
+       -0.5,
+       -2.0,
+       -0.2,
+       0.2,
+       -0.1,
+       1.1,
+       2.5,
+       4.5,
+       8.7,
+       3.0
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "1": 58
+    },
+    "backstage": {
+     "1": 16
+    },
+    "canyon": {
+     "1": 34
+    },
+    "forge": {
+     "1": 12
+    },
+    "guitar": {
+     "1": 51
+    },
+    "jump": {
+     "1": 19
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.834,
+      1.021
+     ],
+     "kind": "go",
+     "peak": 0.636,
+     "race_s": 0.5,
+     "target": [
+      0.85,
+      1.074
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.399,
+      0.425
+     ],
+     "kind": "pass",
+     "peak": 0.197,
+     "race_s": 32.5,
+     "target": [
+      0.4,
+      0.434
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.849,
+      0.952
+     ],
+     "kind": "final_lap",
+     "peak": 0.354,
+     "race_s": 150.8,
+     "target": [
+      0.85,
+      0.996
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.382,
+      0.426
+     ],
+     "kind": "pass",
+     "peak": 0.196,
+     "race_s": 180.2,
+     "target": [
+      0.4,
+      0.434
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.849,
+      1.104
+     ],
+     "kind": "finish",
+     "peak": 0.87,
+     "race_s": 226.9,
+     "target": [
+      0.85,
+      1.221
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "racebed",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       -2.2,
+       -1.5,
+       -0.4,
+       4.2,
+       4.2,
+       1.1,
+       0.8,
+       1.8,
+       2.9,
+       1.4
+      ],
+      "median_lufs_rise": 0.7,
+      "median_peak": 0.354
+     },
+     "finish": {
+      "events": 1,
+      "median_band_rise_db": [
+       -27.4,
+       -23.1,
+       -2.4,
+       3.2,
+       1.2,
+       -1.6,
+       -0.3,
+       -0.2,
+       -6.4,
+       -1.7
+      ],
+      "median_lufs_rise": -1.3,
+      "median_peak": 0.87
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -11.6,
+       -15.0,
+       0.1,
+       14.2,
+       9.9,
+       14.0,
+       11.0,
+       10.0,
+       8.6,
+       3.2
+      ],
+      "median_lufs_rise": 9.2,
+      "median_peak": 0.636
+     },
+     "pass": {
+      "events": 2,
+      "median_band_rise_db": [
+       -16.2,
+       -17.9,
+       -4.7,
+       1.8,
+       0.9,
+       6.4,
+       5.7,
+       3.6,
+       0.9,
+       0.7
+      ],
+      "median_lufs_rise": 2.5,
+      "median_peak": 0.197
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 4.1,
+     "seconds": 239.1,
+     "share_over_0.05": 0.099,
+     "share_over_0.15": 0.05,
+     "share_over_0.50": 0.011
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -11.6,
+       -15.0,
+       0.1,
+       14.2,
+       9.9,
+       14.0,
+       11.0,
+       10.0,
+       8.6,
+       3.2
+      ],
+      "bands_after_db": [
+       -73.6,
+       -66.6,
+       -59.8,
+       -56.2,
+       -52.1,
+       -38.8,
+       -45.6,
+       -51.4,
+       -72.8,
+       -99.8
+      ],
+      "crowd_gain_max": 1.021,
+      "crowd_gain_min": 0.626,
+      "kind": "go",
+      "lufs_after": -34.8,
+      "lufs_before": -44.0,
+      "lufs_rise": 9.2,
+      "peak": 0.636,
+      "race_s": 0.5,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       -14.4,
+       -17.6,
+       -2.5,
+       10.0,
+       3.6,
+       2.5,
+       2.9,
+       6.0,
+       8.8,
+       1.2
+      ],
+      "bands_after_db": [
+       -73.7,
+       -66.7,
+       -59.8,
+       -56.0,
+       -55.5,
+       -48.5,
+       -54.3,
+       -58.0,
+       -74.4,
+       -101.5
+      ],
+      "crowd_gain_max": 0.425,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -41.9,
+      "lufs_before": -44.4,
+      "lufs_rise": 2.5,
+      "peak": 0.197,
+      "race_s": 32.5,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       -2.2,
+       -1.5,
+       -0.4,
+       4.2,
+       4.2,
+       1.1,
+       0.8,
+       1.8,
+       2.9,
+       1.4
+      ],
+      "bands_after_db": [
+       -96.9,
+       -83.1,
+       -67.5,
+       -55.6,
+       -48.4,
+       -41.1,
+       -48.6,
+       -54.1,
+       -72.4,
+       -97.2
+      ],
+      "crowd_gain_max": 0.952,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -36.4,
+      "lufs_before": -37.1,
+      "lufs_rise": 0.7,
+      "peak": 0.354,
+      "race_s": 150.8,
+      "zone": "arena"
+     },
+     {
+      "band_rise_db": [
+       -18.0,
+       -18.2,
+       -6.9,
+       -6.4,
+       -1.8,
+       10.3,
+       8.4,
+       1.2,
+       -7.1,
+       0.1
+      ],
+      "bands_after_db": [
+       -92.9,
+       -81.7,
+       -64.9,
+       -58.9,
+       -55.6,
+       -45.7,
+       -52.7,
+       -58.8,
+       -82.3,
+       -102.0
+      ],
+      "crowd_gain_max": 0.426,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -41.6,
+      "lufs_before": -44.1,
+      "lufs_rise": 2.5,
+      "peak": 0.196,
+      "race_s": 180.2,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       -27.4,
+       -23.1,
+       -2.4,
+       3.2,
+       1.2,
+       -1.6,
+       -0.3,
+       -0.2,
+       -6.4,
+       -1.7
+      ],
+      "bands_after_db": [
+       -94.4,
+       -81.2,
+       -66.0,
+       -58.5,
+       -51.8,
+       -45.0,
+       -50.9,
+       -55.1,
+       -77.5,
+       -100.5
+      ],
+      "crowd_gain_max": 1.104,
+      "crowd_gain_min": 0.7,
+      "kind": "finish",
+      "lufs_after": -38.3,
+      "lufs_before": -37.0,
+      "lufs_rise": -1.3,
+      "peak": 0.87,
+      "race_s": 226.9,
+      "zone": "arena"
+     }
+    ],
+    "rows": 213
+   },
+   "recorded_s": 265.6,
+   "sample_peak_dbfs": -25.01,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": -0.02,
+     "bands_db": [
+      -75.3,
+      -66.8,
+      -63.2,
+      -56.3,
+      -51.6,
+      -42.1,
+      -48.5,
+      -55.0,
+      -73.9,
+      -96.3
+     ],
+     "correlation": 0.998,
+     "emitters": [],
+     "gain_error": 0.02,
+     "layers_not_running": [],
+     "lufs_median": -37.3,
+     "mono_fold_db": 0.0,
+     "seconds": 56.0,
+     "true_peak_max": -26.0,
+     "visits": 4
+    },
+    "backstage": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -74.0,
+      -65.3,
+      -64.9,
+      -56.2,
+      -55.3,
+      -49.9,
+      -56.1,
+      -62.7,
+      -82.8,
+      -102.1
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -43.8,
+     "mono_fold_db": 0.0,
+     "seconds": 14.5,
+     "true_peak_max": -31.9,
+     "visits": 3
+    },
+    "canyon": {
+     "balance_db": 0.14,
+     "bands_db": [
+      -69.0,
+      -53.3,
+      -52.5,
+      -45.6,
+      -48.8,
+      -47.2,
+      -56.9,
+      -61.7,
+      -76.5,
+      -102.5
+     ],
+     "correlation": 0.995,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -39.0,
+     "mono_fold_db": -0.01,
+     "seconds": 32.5,
+     "true_peak_max": -25.0,
+     "visits": 3
+    },
+    "finale": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -83.5,
+      -75.8,
+      -64.9,
+      -58.0,
+      -52.2,
+      -42.5,
+      -50.1,
+      -56.0,
+      -73.3,
+      -99.1
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -37.4,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -26.9,
+     "visits": 3
+    },
+    "forge": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -87.3,
+      -69.7,
+      -61.1,
+      -50.1,
+      -50.7,
+      -43.8,
+      -50.5,
+      -55.8,
+      -71.9,
+      -100.5
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -37.9,
+     "mono_fold_db": 0.0,
+     "seconds": 10.5,
+     "true_peak_max": -27.0,
+     "visits": 3
+    },
+    "guitar": {
+     "balance_db": 0.04,
+     "bands_db": [
+      -68.6,
+      -59.3,
+      -63.0,
+      -56.8,
+      -52.6,
+      -49.1,
+      -56.5,
+      -60.2,
+      -77.0,
+      -101.7
+     ],
+     "correlation": 0.996,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -42.5,
+     "mono_fold_db": -0.01,
+     "seconds": 49.5,
+     "true_peak_max": -30.5,
+     "visits": 3
+    },
+    "jump": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -84.8,
+      -74.9,
+      -64.6,
+      -59.6,
+      -53.5,
+      -45.7,
+      -51.6,
+      -57.7,
+      -77.1,
+      -101.0
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -39.8,
+     "mono_fold_db": 0.0,
+     "seconds": 17.5,
+     "true_peak_max": -28.6,
+     "visits": 3
+    },
+    "pit": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -69.0,
+      -63.8,
+      -64.3,
+      -58.1,
+      -54.4,
+      -43.2,
+      -47.1,
+      -55.5,
+      -71.6,
+      -99.8
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.016,
+     "layers_not_running": [],
+     "lufs_median": -36.9,
+     "mono_fold_db": 0.0,
+     "seconds": 1.0,
+     "true_peak_max": -26.7,
+     "visits": 1
+    }
+   }
+  },
+  "after_racemusic": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 10,
+    "sounds": {
+     "metal_clank": {
+      "events": 10,
+      "max_rise_db": [
+       6.3,
+       2.6,
+       5.2,
+       4.1,
+       4.0,
+       5.8,
+       3.2,
+       3.5,
+       3.2,
+       4.8
+      ],
+      "median_rise_db": [
+       0.2,
+       0.8,
+       0.4,
+       0.0,
+       -1.6,
+       -1.2,
+       -0.1,
+       0.1,
+       0.1,
+       -0.7
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "1": 58
+    },
+    "backstage": {
+     "1": 16
+    },
+    "canyon": {
+     "1": 34
+    },
+    "forge": {
+     "1": 12
+    },
+    "guitar": {
+     "1": 51
+    },
+    "jump": {
+     "1": 19
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.834,
+      1.022
+     ],
+     "kind": "go",
+     "peak": 0.637,
+     "race_s": 0.5,
+     "target": [
+      0.85,
+      1.073
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.399,
+      0.425
+     ],
+     "kind": "pass",
+     "peak": 0.197,
+     "race_s": 32.5,
+     "target": [
+      0.4,
+      0.434
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.849,
+      0.953
+     ],
+     "kind": "final_lap",
+     "peak": 0.357,
+     "race_s": 150.8,
+     "target": [
+      0.85,
+      0.998
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.382,
+      0.426
+     ],
+     "kind": "pass",
+     "peak": 0.199,
+     "race_s": 180.2,
+     "target": [
+      0.4,
+      0.433
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.849,
+      1.104
+     ],
+     "kind": "finish",
+     "peak": 0.87,
+     "race_s": 226.9,
+     "target": [
+      0.85,
+      1.221
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "racemusic",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       -0.5,
+       1.1,
+       1.1,
+       0.2,
+       -3.9,
+       -4.4,
+       -8.2,
+       -7.3,
+       -3.7,
+       -9.9
+      ],
+      "median_lufs_rise": -1.5,
+      "median_peak": 0.357
+     },
+     "finish": {
+      "events": 1,
+      "median_band_rise_db": [
+       5.7,
+       4.5,
+       -6.5,
+       -3.9,
+       -6.5,
+       -5.4,
+       -7.4,
+       -6.6,
+       -9.4,
+       -19.4
+      ],
+      "median_lufs_rise": -3.2,
+      "median_peak": 0.87
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -8.3,
+       14.3,
+       14.3,
+       17.6,
+       -3.2,
+       11.5,
+       13.6,
+       17.6,
+       33.8,
+       24.6
+      ],
+      "median_lufs_rise": 8.8,
+      "median_peak": 0.637
+     },
+     "pass": {
+      "events": 2,
+      "median_band_rise_db": [
+       3.2,
+       2.6,
+       -2.4,
+       0.6,
+       -2.7,
+       3.1,
+       2.8,
+       2.0,
+       0.4,
+       3.4
+      ],
+      "median_lufs_rise": 0.7,
+      "median_peak": 0.198
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 4.2,
+     "seconds": 240.6,
+     "share_over_0.05": 0.099,
+     "share_over_0.15": 0.05,
+     "share_over_0.50": 0.011
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -8.3,
+       14.3,
+       14.3,
+       17.6,
+       -3.2,
+       11.5,
+       13.6,
+       17.6,
+       33.8,
+       24.6
+      ],
+      "bands_after_db": [
+       -44.1,
+       -27.6,
+       -33.4,
+       -36.6,
+       -42.0,
+       -38.0,
+       -43.1,
+       -43.6,
+       -45.3,
+       -72.9
+      ],
+      "crowd_gain_max": 1.022,
+      "crowd_gain_min": 0.626,
+      "kind": "go",
+      "lufs_after": -24.4,
+      "lufs_before": -33.2,
+      "lufs_rise": 8.8,
+      "peak": 0.637,
+      "race_s": 0.5,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       4.3,
+       4.6,
+       -3.8,
+       2.0,
+       -0.4,
+       1.9,
+       1.8,
+       1.9,
+       0.2,
+       1.7
+      ],
+      "bands_after_db": [
+       -44.9,
+       -28.6,
+       -33.3,
+       -35.2,
+       -37.0,
+       -35.4,
+       -36.2,
+       -37.5,
+       -40.1,
+       -54.6
+      ],
+      "crowd_gain_max": 0.425,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -23.0,
+      "lufs_before": -23.3,
+      "lufs_rise": 0.3,
+      "peak": 0.197,
+      "race_s": 32.5,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       -0.5,
+       1.1,
+       1.1,
+       0.2,
+       -3.9,
+       -4.4,
+       -8.2,
+       -7.3,
+       -3.7,
+       -9.9
+      ],
+      "bands_after_db": [
+       -43.8,
+       -28.9,
+       -33.5,
+       -36.0,
+       -41.5,
+       -39.3,
+       -44.6,
+       -44.5,
+       -43.0,
+       -64.2
+      ],
+      "crowd_gain_max": 0.953,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -24.5,
+      "lufs_before": -23.0,
+      "lufs_rise": -1.5,
+      "peak": 0.357,
+      "race_s": 150.8,
+      "zone": "arena"
+     },
+     {
+      "band_rise_db": [
+       2.1,
+       0.6,
+       -0.9,
+       -0.9,
+       -4.9,
+       4.3,
+       3.7,
+       2.1,
+       0.7,
+       5.0
+      ],
+      "bands_after_db": [
+       -41.7,
+       -29.2,
+       -35.1,
+       -37.3,
+       -42.5,
+       -36.2,
+       -37.6,
+       -39.0,
+       -40.6,
+       -54.5
+      ],
+      "crowd_gain_max": 0.426,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -23.4,
+      "lufs_before": -24.4,
+      "lufs_rise": 1.0,
+      "peak": 0.199,
+      "race_s": 180.2,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       5.7,
+       4.5,
+       -6.5,
+       -3.9,
+       -6.5,
+       -5.4,
+       -7.4,
+       -6.6,
+       -9.4,
+       -19.4
+      ],
+      "bands_after_db": [
+       -44.4,
+       -30.2,
+       -35.9,
+       -39.2,
+       -43.1,
+       -39.4,
+       -43.8,
+       -43.6,
+       -48.1,
+       -73.3
+      ],
+      "crowd_gain_max": 1.104,
+      "crowd_gain_min": 0.7,
+      "kind": "finish",
+      "lufs_after": -25.9,
+      "lufs_before": -22.7,
+      "lufs_rise": -3.2,
+      "peak": 0.87,
+      "race_s": 226.9,
+      "zone": "arena"
+     }
+    ],
+    "rows": 214
+   },
+   "recorded_s": 265.0,
+   "sample_peak_dbfs": -8.67,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": 0.045,
+     "bands_db": [
+      -44.0,
+      -30.3,
+      -34.1,
+      -38.0,
+      -38.3,
+      -37.5,
+      -41.2,
+      -42.2,
+      -43.1,
+      -60.2
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.02,
+     "layers_not_running": [],
+     "lufs_median": -24.4,
+     "mono_fold_db": -0.005,
+     "seconds": 56.0,
+     "true_peak_max": -8.7,
+     "visits": 4
+    },
+    "backstage": {
+     "balance_db": 0.01,
+     "bands_db": [
+      -44.4,
+      -29.6,
+      -34.1,
+      -37.4,
+      -41.4,
+      -36.4,
+      -38.5,
+      -39.2,
+      -40.7,
+      -55.1
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -24.0,
+     "mono_fold_db": 0.0,
+     "seconds": 14.5,
+     "true_peak_max": -9.5,
+     "visits": 3
+    },
+    "canyon": {
+     "balance_db": 0.11,
+     "bands_db": [
+      -44.2,
+      -30.1,
+      -33.6,
+      -37.2,
+      -38.1,
+      -36.9,
+      -39.9,
+      -40.5,
+      -41.6,
+      -57.6
+     ],
+     "correlation": 0.996,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -24.0,
+     "mono_fold_db": -0.01,
+     "seconds": 32.5,
+     "true_peak_max": -8.7,
+     "visits": 3
+    },
+    "finale": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -47.0,
+      -31.2,
+      -32.6,
+      -35.3,
+      -36.0,
+      -34.0,
+      -35.8,
+      -36.8,
+      -39.5,
+      -55.5
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -22.9,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -9.7,
+     "visits": 3
+    },
+    "forge": {
+     "balance_db": 0.03,
+     "bands_db": [
+      -41.7,
+      -29.2,
+      -34.6,
+      -36.2,
+      -37.0,
+      -34.9,
+      -38.2,
+      -39.6,
+      -42.3,
+      -56.5
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -23.7,
+     "mono_fold_db": 0.0,
+     "seconds": 10.5,
+     "true_peak_max": -9.0,
+     "visits": 3
+    },
+    "guitar": {
+     "balance_db": 0.02,
+     "bands_db": [
+      -44.2,
+      -29.8,
+      -32.3,
+      -36.0,
+      -41.1,
+      -42.7,
+      -44.6,
+      -44.2,
+      -44.1,
+      -64.5
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -24.4,
+     "mono_fold_db": 0.0,
+     "seconds": 49.5,
+     "true_peak_max": -8.7,
+     "visits": 3
+    },
+    "jump": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -45.1,
+      -30.6,
+      -31.7,
+      -36.6,
+      -41.8,
+      -42.3,
+      -45.7,
+      -45.8,
+      -44.4,
+      -68.3
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -25.2,
+     "mono_fold_db": 0.0,
+     "seconds": 17.5,
+     "true_peak_max": -9.5,
+     "visits": 3
+    },
+    "pit": {
+     "balance_db": 0.33,
+     "bands_db": [
+      -41.1,
+      -27.2,
+      -32.7,
+      -39.6,
+      -43.8,
+      -41.3,
+      -41.2,
+      -41.2,
+      -46.8,
+      -70.0
+     ],
+     "correlation": 0.989,
+     "emitters": [],
+     "gain_error": 0.016,
+     "layers_not_running": [],
+     "lufs_median": -24.5,
+     "mono_fold_db": -0.02,
+     "seconds": 1.0,
+     "true_peak_max": -9.5,
+     "visits": 1
+    }
+   }
+  },
+  "after_restart": {
+   "crowd_loops": {
+    "pit": {
+     "1": 6
+    }
+   },
+   "lifts": [],
+   "restart": {
+    "measures": [
+     {
+      "duplicates": 0,
+      "free": 39,
+      "k": 0,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 9,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     },
+     {
+      "duplicates": 0,
+      "free": 39,
+      "k": 1,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 9,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     },
+     {
+      "duplicates": 0,
+      "free": 39,
+      "k": 2,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 9,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     },
+     {
+      "duplicates": 0,
+      "free": 39,
+      "k": 3,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 9,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     }
+    ],
+    "pass": true,
+    "retries": [
+     {
+      "ambience_voices": 2,
+      "crowd": {
+       "crowd_stage": 1
+      },
+      "voices": 9
+     },
+     {
+      "ambience_voices": 2,
+      "crowd": {
+       "crowd_stage": 1
+      },
+      "voices": 9
+     },
+     {
+      "ambience_voices": 2,
+      "crowd": {
+       "crowd_stage": 1
+      },
+      "voices": 9
+     }
+    ],
+    "stranded": 0
+   }
+  },
+  "before_bed": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 8,
+    "sounds": {
+     "metal_clank": {
+      "events": 8,
+      "max_rise_db": [
+       13.0,
+       13.5,
+       9.1,
+       7.4,
+       3.2,
+       0.7,
+       3.5,
+       9.1,
+       10.7,
+       4.3
+      ],
+      "median_rise_db": [
+       0.6,
+       -0.3,
+       -0.4,
+       -0.5,
+       0.5,
+       -2.0,
+       -0.2,
+       1.5,
+       4.6,
+       1.9
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "2": 18
+    },
+    "backstage": {
+     "2": 12
+    },
+    "canyon": {
+     "1": 24
+    },
+    "forge": {
+     "1": 10
+    },
+    "guitar": {
+     "2": 36
+    },
+    "jump": {
+     "2": 12
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.982,
+      1.0
+     ],
+     "kind": "go",
+     "peak": 0.632,
+     "race_s": 0.4,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.98,
+      1.0
+     ],
+     "kind": "final_lap",
+     "peak": 0.357,
+     "race_s": 79.6,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "bed",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       -3.9,
+       -3.4,
+       0.0,
+       -0.1,
+       -3.0,
+       -2.5,
+       -1.6,
+       2.6,
+       3.2,
+       -1.7
+      ],
+      "median_lufs_rise": -1.6,
+      "median_peak": 0.357
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -11.6,
+       -15.0,
+       0.3,
+       14.6,
+       8.7,
+       10.2,
+       9.4,
+       8.8,
+       7.0,
+       2.9
+      ],
+      "median_lufs_rise": 7.0,
+      "median_peak": 0.632
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 3.5,
+     "seconds": 91.0,
+     "share_over_0.05": 0.114,
+     "share_over_0.15": 0.063,
+     "share_over_0.50": 0.01
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -11.6,
+       -15.0,
+       0.3,
+       14.6,
+       8.7,
+       10.2,
+       9.4,
+       8.8,
+       7.0,
+       2.9
+      ],
+      "bands_after_db": [
+       -73.9,
+       -66.8,
+       -59.8,
+       -55.9,
+       -52.2,
+       -38.8,
+       -45.6,
+       -51.2,
+       -72.8,
+       -99.5
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.736,
+      "kind": "go",
+      "lufs_after": -34.7,
+      "lufs_before": -41.7,
+      "lufs_rise": 7.0,
+      "peak": 0.632,
+      "race_s": 0.4,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       -3.9,
+       -3.4,
+       0.0,
+       -0.1,
+       -3.0,
+       -2.5,
+       -1.6,
+       2.6,
+       3.2,
+       -1.7
+      ],
+      "bands_after_db": [
+       -68.4,
+       -60.4,
+       -62.6,
+       -61.3,
+       -54.3,
+       -44.5,
+       -51.1,
+       -54.2,
+       -72.2,
+       -100.6
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -37.6,
+      "lufs_before": -36.0,
+      "lufs_rise": -1.6,
+      "peak": 0.357,
+      "race_s": 79.6,
+      "zone": "arena"
+     }
+    ],
+    "rows": 92
+   },
+   "recorded_s": 165.7,
+   "sample_peak_dbfs": -24.5,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": -0.045,
+     "bands_db": [
+      -95.5,
+      -82.8,
+      -66.5,
+      -55.1,
+      -48.9,
+      -40.0,
+      -47.5,
+      -53.6,
+      -73.0,
+      -97.1
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.15,
+     "layers_not_running": [],
+     "lufs_median": -35.5,
+     "mono_fold_db": -0.005,
+     "seconds": 17.0,
+     "true_peak_max": -24.5,
+     "visits": 2
+    },
+    "backstage": {
+     "balance_db": -0.01,
+     "bands_db": [
+      -63.0,
+      -53.5,
+      -60.6,
+      -62.9,
+      -56.5,
+      -47.8,
+      -55.4,
+      -61.6,
+      -79.7,
+      -101.3
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -42.5,
+     "mono_fold_db": 0.0,
+     "seconds": 11.0,
+     "true_peak_max": -31.8,
+     "visits": 2
+    },
+    "canyon": {
+     "balance_db": 0.1,
+     "bands_db": [
+      -70.2,
+      -53.3,
+      -52.3,
+      -45.6,
+      -48.8,
+      -46.7,
+      -56.5,
+      -64.5,
+      -80.0,
+      -102.0
+     ],
+     "correlation": 0.996,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -38.9,
+     "mono_fold_db": -0.005,
+     "seconds": 23.0,
+     "true_peak_max": -25.0,
+     "visits": 2
+    },
+    "finale": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -66.2,
+      -57.5,
+      -62.2,
+      -64.5,
+      -54.8,
+      -40.5,
+      -49.5,
+      -54.7,
+      -74.8,
+      -97.5
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.045,
+     "layers_not_running": [],
+     "lufs_median": -36.2,
+     "mono_fold_db": 0.0,
+     "seconds": 2.0,
+     "true_peak_max": -27.6,
+     "visits": 2
+    },
+    "forge": {
+     "balance_db": -0.01,
+     "bands_db": [
+      -88.4,
+      -71.7,
+      -61.0,
+      -49.7,
+      -50.9,
+      -43.5,
+      -50.4,
+      -58.3,
+      -77.3,
+      -100.7
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.002,
+     "layers_not_running": [],
+     "lufs_median": -37.6,
+     "mono_fold_db": 0.0,
+     "seconds": 9.0,
+     "true_peak_max": -25.5,
+     "visits": 2
+    },
+    "guitar": {
+     "balance_db": 0.015,
+     "bands_db": [
+      -82.4,
+      -73.3,
+      -65.3,
+      -55.8,
+      -51.5,
+      -47.2,
+      -55.2,
+      -60.1,
+      -77.2,
+      -101.8
+     ],
+     "correlation": 0.998,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -41.1,
+     "mono_fold_db": -0.005,
+     "seconds": 35.0,
+     "true_peak_max": -29.2,
+     "visits": 2
+    },
+    "jump": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -95.2,
+      -83.0,
+      -66.5,
+      -54.9,
+      -51.4,
+      -44.0,
+      -50.3,
+      -58.2,
+      -77.6,
+      -101.0
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -38.4,
+     "mono_fold_db": 0.0,
+     "seconds": 11.0,
+     "true_peak_max": -26.9,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -69.3,
+      -63.9,
+      -64.0,
+      -58.2,
+      -54.4,
+      -44.3,
+      -49.0,
+      -54.9,
+      -72.0,
+      -100.3
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.132,
+     "layers_not_running": [],
+     "lufs_median": -38.1,
+     "mono_fold_db": 0.0,
+     "seconds": 2.0,
+     "true_peak_max": -26.9,
+     "visits": 2
+    }
+   }
+  },
+  "before_lap": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 8,
+    "sounds": {
+     "metal_clank": {
+      "events": 8,
+      "max_rise_db": [
+       5.0,
+       0.9,
+       2.3,
+       0.1,
+       2.1,
+       4.5,
+       7.2,
+       3.5,
+       2.1,
+       1.4
+      ],
+      "median_rise_db": [
+       -0.2,
+       -0.0,
+       -1.1,
+       -0.6,
+       0.7,
+       -1.3,
+       0.1,
+       0.4,
+       0.8,
+       0.2
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "2": 18
+    },
+    "backstage": {
+     "2": 12
+    },
+    "canyon": {
+     "1": 24
+    },
+    "forge": {
+     "1": 10
+    },
+    "guitar": {
+     "2": 36
+    },
+    "jump": {
+     "2": 12
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.982,
+      1.0
+     ],
+     "kind": "go",
+     "peak": 0.637,
+     "race_s": 0.5,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.98,
+      1.0
+     ],
+     "kind": "final_lap",
+     "peak": 0.351,
+     "race_s": 79.5,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "lap",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       0.1,
+       1.6,
+       -1.6,
+       -1.1,
+       -0.9,
+       -0.6,
+       -4.0,
+       -3.1,
+       -5.1,
+       -1.7
+      ],
+      "median_lufs_rise": -0.2,
+      "median_peak": 0.351
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -11.1,
+       4.6,
+       4.8,
+       4.2,
+       -1.1,
+       3.4,
+       5.7,
+       3.7,
+       3.0,
+       5.1
+      ],
+      "median_lufs_rise": 3.4,
+      "median_peak": 0.637
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 3.6,
+     "seconds": 91.4,
+     "share_over_0.05": 0.116,
+     "share_over_0.15": 0.065,
+     "share_over_0.50": 0.01
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -11.1,
+       4.6,
+       4.8,
+       4.2,
+       -1.1,
+       3.4,
+       5.7,
+       3.7,
+       3.0,
+       5.1
+      ],
+      "bands_after_db": [
+       -51.0,
+       -28.3,
+       -32.1,
+       -33.9,
+       -36.2,
+       -36.8,
+       -36.7,
+       -41.4,
+       -49.4,
+       -61.7
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.736,
+      "kind": "go",
+      "lufs_after": -22.9,
+      "lufs_before": -26.3,
+      "lufs_rise": 3.4,
+      "peak": 0.637,
+      "race_s": 0.5,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       0.1,
+       1.6,
+       -1.6,
+       -1.1,
+       -0.9,
+       -0.6,
+       -4.0,
+       -3.1,
+       -5.1,
+       -1.7
+      ],
+      "bands_after_db": [
+       -43.1,
+       -26.9,
+       -29.9,
+       -33.7,
+       -37.4,
+       -37.7,
+       -40.4,
+       -40.9,
+       -47.3,
+       -57.1
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -21.6,
+      "lufs_before": -21.4,
+      "lufs_rise": -0.2,
+      "peak": 0.351,
+      "race_s": 79.5,
+      "zone": "arena"
+     }
+    ],
+    "rows": 93
+   },
+   "recorded_s": 163.5,
+   "sample_peak_dbfs": -7.34,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": 2.51,
+     "bands_db": [
+      -48.1,
+      -28.4,
+      -31.1,
+      -34.0,
+      -37.8,
+      -36.9,
+      -39.1,
+      -41.2,
+      -47.5,
+      -58.4
+     ],
+     "correlation": 0.728,
+     "emitters": [],
+     "gain_error": 0.15,
+     "layers_not_running": [],
+     "lufs_median": -22.2,
+     "mono_fold_db": -0.715,
+     "seconds": 17.0,
+     "true_peak_max": -7.9,
+     "visits": 2
+    },
+    "backstage": {
+     "balance_db": 1.84,
+     "bands_db": [
+      -45.9,
+      -27.4,
+      -31.5,
+      -33.1,
+      -33.7,
+      -37.7,
+      -37.6,
+      -39.5,
+      -42.6,
+      -52.9
+     ],
+     "correlation": 0.772,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.4,
+     "mono_fold_db": -0.57,
+     "seconds": 11.0,
+     "true_peak_max": -8.2,
+     "visits": 2
+    },
+    "canyon": {
+     "balance_db": 1.94,
+     "bands_db": [
+      -46.3,
+      -28.6,
+      -32.0,
+      -32.4,
+      -35.5,
+      -37.5,
+      -37.8,
+      -39.5,
+      -42.1,
+      -52.7
+     ],
+     "correlation": 0.714,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.72,
+     "seconds": 23.0,
+     "true_peak_max": -7.7,
+     "visits": 2
+    },
+    "finale": {
+     "balance_db": 1.995,
+     "bands_db": [
+      -48.8,
+      -30.2,
+      -29.7,
+      -32.3,
+      -36.0,
+      -34.9,
+      -33.8,
+      -37.1,
+      -42.3,
+      -54.6
+     ],
+     "correlation": 0.776,
+     "emitters": [],
+     "gain_error": 0.045,
+     "layers_not_running": [],
+     "lufs_median": -20.6,
+     "mono_fold_db": -0.565,
+     "seconds": 2.0,
+     "true_peak_max": -8.6,
+     "visits": 2
+    },
+    "forge": {
+     "balance_db": 1.845,
+     "bands_db": [
+      -46.6,
+      -28.5,
+      -33.2,
+      -33.4,
+      -33.1,
+      -36.7,
+      -37.5,
+      -39.2,
+      -41.1,
+      -51.2
+     ],
+     "correlation": 0.77,
+     "emitters": [],
+     "gain_error": 0.002,
+     "layers_not_running": [],
+     "lufs_median": -22.1,
+     "mono_fold_db": -0.575,
+     "seconds": 9.0,
+     "true_peak_max": -8.5,
+     "visits": 2
+    },
+    "guitar": {
+     "balance_db": 2.07,
+     "bands_db": [
+      -44.7,
+      -27.6,
+      -31.0,
+      -32.2,
+      -36.6,
+      -37.0,
+      -38.6,
+      -38.7,
+      -44.1,
+      -55.5
+     ],
+     "correlation": 0.78,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.5,
+     "mono_fold_db": -0.56,
+     "seconds": 35.0,
+     "true_peak_max": -7.3,
+     "visits": 2
+    },
+    "jump": {
+     "balance_db": 2.015,
+     "bands_db": [
+      -48.7,
+      -27.8,
+      -30.3,
+      -33.7,
+      -34.4,
+      -38.5,
+      -38.1,
+      -40.8,
+      -48.4,
+      -59.1
+     ],
+     "correlation": 0.744,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.645,
+     "seconds": 11.0,
+     "true_peak_max": -8.1,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 2.07,
+     "bands_db": [
+      -46.6,
+      -27.7,
+      -31.6,
+      -36.0,
+      -38.0,
+      -39.2,
+      -40.5,
+      -43.1,
+      -49.8,
+      -60.8
+     ],
+     "correlation": 0.676,
+     "emitters": [],
+     "gain_error": 0.132,
+     "layers_not_running": [],
+     "lufs_median": -22.8,
+     "mono_fold_db": -0.83,
+     "seconds": 2.0,
+     "true_peak_max": -8.5,
+     "visits": 2
+    }
+   }
+  },
+  "before_race": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 10,
+    "sounds": {
+     "metal_clank": {
+      "events": 10,
+      "max_rise_db": [
+       3.6,
+       4.0,
+       5.9,
+       5.4,
+       5.5,
+       5.9,
+       3.2,
+       3.5,
+       3.9,
+       4.9
+      ],
+      "median_rise_db": [
+       -0.2,
+       0.2,
+       -0.2,
+       -0.4,
+       -2.3,
+       -1.6,
+       0.0,
+       0.6,
+       0.1,
+       -0.9
+      ],
+      "zones": [
+       "backstage",
+       "canyon",
+       "forge"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "arena": {
+     "2": 58
+    },
+    "backstage": {
+     "2": 16
+    },
+    "canyon": {
+     "1": 34
+    },
+    "forge": {
+     "1": 12
+    },
+    "guitar": {
+     "2": 51
+    },
+    "jump": {
+     "2": 19
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [
+    {
+     "gain": [
+      0.982,
+      1.0
+     ],
+     "kind": "go",
+     "peak": 0.636,
+     "race_s": 0.5,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.399,
+      0.4
+     ],
+     "kind": "pass",
+     "peak": 0.197,
+     "race_s": 32.5,
+     "target": [
+      0.4,
+      0.4
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.96,
+      1.0
+     ],
+     "kind": "final_lap",
+     "peak": 0.357,
+     "race_s": 150.8,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    },
+    {
+     "gain": [
+      0.382,
+      0.4
+     ],
+     "kind": "pass",
+     "peak": 0.19,
+     "race_s": 180.1,
+     "target": [
+      0.4,
+      0.4
+     ],
+     "zones": [
+      "guitar"
+     ]
+    },
+    {
+     "gain": [
+      0.954,
+      1.0
+     ],
+     "kind": "finish",
+     "peak": 0.87,
+     "race_s": 226.9,
+     "target": [
+      1.0,
+      1.0
+     ],
+     "zones": [
+      "arena",
+      "pit"
+     ]
+    }
+   ],
+   "mode": "race",
+   "reactions": {
+    "by_kind": {
+     "final_lap": {
+      "events": 1,
+      "median_band_rise_db": [
+       2.9,
+       5.5,
+       -0.1,
+       -0.1,
+       -4.0,
+       -4.3,
+       -9.4,
+       -12.0,
+       -14.9,
+       -15.7
+      ],
+      "median_lufs_rise": -2.4,
+      "median_peak": 0.357
+     },
+     "finish": {
+      "events": 1,
+      "median_band_rise_db": [
+       -4.4,
+       -1.4,
+       -6.3,
+       -6.4,
+       -8.3,
+       -8.0,
+       -13.8,
+       -17.3,
+       -29.3,
+       -31.9
+      ],
+      "median_lufs_rise": -6.6,
+      "median_peak": 0.87
+     },
+     "go": {
+      "events": 1,
+      "median_band_rise_db": [
+       -18.4,
+       10.8,
+       11.7,
+       16.1,
+       -4.3,
+       8.9,
+       10.0,
+       9.0,
+       15.6,
+       20.4
+      ],
+      "median_lufs_rise": 5.8,
+      "median_peak": 0.636
+     },
+     "pass": {
+      "events": 2,
+      "median_band_rise_db": [
+       -1.7,
+       1.1,
+       0.9,
+       1.0,
+       -3.0,
+       2.3,
+       2.7,
+       2.7,
+       3.0,
+       3.8
+      ],
+      "median_lufs_rise": 1.1,
+      "median_peak": 0.194
+     }
+    },
+    "duty": {
+     "longest_over_0.15_s": 4.1,
+     "seconds": 239.1,
+     "share_over_0.05": 0.099,
+     "share_over_0.15": 0.05,
+     "share_over_0.50": 0.01
+    },
+    "events": [
+     {
+      "band_rise_db": [
+       -18.4,
+       10.8,
+       11.7,
+       16.1,
+       -4.3,
+       8.9,
+       10.0,
+       9.0,
+       15.6,
+       20.4
+      ],
+      "bands_after_db": [
+       -54.2,
+       -31.1,
+       -35.9,
+       -38.3,
+       -43.1,
+       -38.4,
+       -45.0,
+       -51.0,
+       -63.2,
+       -77.3
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.736,
+      "kind": "go",
+      "lufs_after": -27.1,
+      "lufs_before": -32.9,
+      "lufs_rise": 5.8,
+      "peak": 0.636,
+      "race_s": 0.5,
+      "zone": "pit"
+     },
+     {
+      "band_rise_db": [
+       -4.7,
+       -0.3,
+       2.0,
+       2.4,
+       0.0,
+       1.0,
+       1.5,
+       2.1,
+       2.0,
+       1.8
+      ],
+      "bands_after_db": [
+       -62.1,
+       -34.2,
+       -35.6,
+       -36.3,
+       -37.2,
+       -35.8,
+       -37.1,
+       -38.3,
+       -41.2,
+       -54.7
+      ],
+      "crowd_gain_max": 0.4,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -25.1,
+      "lufs_before": -25.3,
+      "lufs_rise": 0.2,
+      "peak": 0.197,
+      "race_s": 32.5,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       2.9,
+       5.5,
+       -0.1,
+       -0.1,
+       -4.0,
+       -4.3,
+       -9.4,
+       -12.0,
+       -14.9,
+       -15.7
+      ],
+      "bands_after_db": [
+       -61.6,
+       -33.1,
+       -36.6,
+       -37.3,
+       -41.9,
+       -38.9,
+       -45.7,
+       -49.7,
+       -55.4,
+       -69.9
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.7,
+      "kind": "final_lap",
+      "lufs_after": -27.0,
+      "lufs_before": -24.6,
+      "lufs_rise": -2.4,
+      "peak": 0.357,
+      "race_s": 150.8,
+      "zone": "arena"
+     },
+     {
+      "band_rise_db": [
+       1.3,
+       2.5,
+       -0.2,
+       -0.4,
+       -6.1,
+       3.6,
+       3.9,
+       3.3,
+       4.0,
+       5.8
+      ],
+      "bands_after_db": [
+       -61.4,
+       -34.0,
+       -37.8,
+       -38.8,
+       -43.8,
+       -36.4,
+       -37.7,
+       -39.5,
+       -41.7,
+       -54.6
+      ],
+      "crowd_gain_max": 0.4,
+      "crowd_gain_min": 0,
+      "kind": "pass",
+      "lufs_after": -25.2,
+      "lufs_before": -27.1,
+      "lufs_rise": 1.9,
+      "peak": 0.19,
+      "race_s": 180.1,
+      "zone": "guitar"
+     },
+     {
+      "band_rise_db": [
+       -4.4,
+       -1.4,
+       -6.3,
+       -6.4,
+       -8.3,
+       -8.0,
+       -13.8,
+       -17.3,
+       -29.3,
+       -31.9
+      ],
+      "bands_after_db": [
+       -66.0,
+       -38.2,
+       -41.8,
+       -42.7,
+       -45.7,
+       -42.1,
+       -49.9,
+       -54.7,
+       -69.7,
+       -85.9
+      ],
+      "crowd_gain_max": 1.0,
+      "crowd_gain_min": 0.7,
+      "kind": "finish",
+      "lufs_after": -30.7,
+      "lufs_before": -24.1,
+      "lufs_rise": -6.6,
+      "peak": 0.87,
+      "race_s": 226.9,
+      "zone": "arena"
+     }
+    ],
+    "rows": 213
+   },
+   "recorded_s": 265.4,
+   "sample_peak_dbfs": -12.36,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "arena": {
+     "balance_db": 0.115,
+     "bands_db": [
+      -60.2,
+      -35.4,
+      -39.1,
+      -40.1,
+      -38.8,
+      -36.8,
+      -41.6,
+      -44.2,
+      -47.0,
+      -60.6
+     ],
+     "correlation": 0.995,
+     "emitters": [],
+     "gain_error": 0.15,
+     "layers_not_running": [],
+     "lufs_median": -26.9,
+     "mono_fold_db": -0.01,
+     "seconds": 56.0,
+     "true_peak_max": -15.2,
+     "visits": 4
+    },
+    "backstage": {
+     "balance_db": 0.01,
+     "bands_db": [
+      -61.8,
+      -34.3,
+      -38.0,
+      -38.9,
+      -42.7,
+      -36.6,
+      -39.0,
+      -40.5,
+      -42.5,
+      -55.3
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -26.2,
+     "mono_fold_db": 0.0,
+     "seconds": 14.5,
+     "true_peak_max": -12.8,
+     "visits": 3
+    },
+    "canyon": {
+     "balance_db": 0.23,
+     "bands_db": [
+      -61.6,
+      -35.7,
+      -38.7,
+      -38.9,
+      -38.6,
+      -37.2,
+      -40.5,
+      -41.9,
+      -44.2,
+      -57.9
+     ],
+     "correlation": 0.992,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -26.2,
+     "mono_fold_db": -0.02,
+     "seconds": 32.5,
+     "true_peak_max": -13.8,
+     "visits": 3
+    },
+    "finale": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -68.0,
+      -45.2,
+      -36.9,
+      -36.8,
+      -36.1,
+      -34.4,
+      -36.8,
+      -37.6,
+      -40.9,
+      -55.9
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.046,
+     "layers_not_running": [],
+     "lufs_median": -24.6,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -13.8,
+     "visits": 3
+    },
+    "forge": {
+     "balance_db": 0.06,
+     "bands_db": [
+      -61.5,
+      -34.4,
+      -36.8,
+      -37.5,
+      -37.2,
+      -34.9,
+      -38.4,
+      -40.1,
+      -43.0,
+      -56.6
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -25.7,
+     "mono_fold_db": 0.0,
+     "seconds": 10.5,
+     "true_peak_max": -12.7,
+     "visits": 3
+    },
+    "guitar": {
+     "balance_db": 0.04,
+     "bands_db": [
+      -60.7,
+      -33.0,
+      -36.4,
+      -37.2,
+      -42.2,
+      -42.7,
+      -47.0,
+      -48.8,
+      -52.2,
+      -66.7
+     ],
+     "correlation": 0.999,
+     "emitters": [],
+     "gain_error": 0.0,
+     "layers_not_running": [],
+     "lufs_median": -27.0,
+     "mono_fold_db": 0.0,
+     "seconds": 49.5,
+     "true_peak_max": -12.7,
+     "visits": 3
+    },
+    "jump": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -60.2,
+      -33.5,
+      -37.2,
+      -37.7,
+      -43.1,
+      -42.0,
+      -47.9,
+      -54.9,
+      -62.0,
+      -75.4
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -28.2,
+     "mono_fold_db": 0.0,
+     "seconds": 17.5,
+     "true_peak_max": -14.8,
+     "visits": 3
+    },
+    "pit": {
+     "balance_db": 0.4,
+     "bands_db": [
+      -47.4,
+      -29.3,
+      -35.7,
+      -42.0,
+      -45.8,
+      -42.1,
+      -46.8,
+      -55.1,
+      -68.4,
+      -83.3
+     ],
+     "correlation": 0.983,
+     "emitters": [],
+     "gain_error": 0.132,
+     "layers_not_running": [],
+     "lufs_median": -27.7,
+     "mono_fold_db": -0.04,
+     "seconds": 1.0,
+     "true_peak_max": -16.1,
+     "visits": 1
+    }
+   }
+  },
+  "before_restart": {
+   "ambience_voices_peak": 3,
+   "category_full_lines": 0,
+   "crowd_loops": {
+    "pit": {
+     "2": 6
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "lifts": [],
+   "mode": "restart",
+   "reactions": {
+    "by_kind": {},
+    "duty": {
+     "longest_over_0.15_s": 0.0,
+     "seconds": 29.4,
+     "share_over_0.05": 0.0,
+     "share_over_0.15": 0.0,
+     "share_over_0.50": 0.0
+    },
+    "events": [],
+    "rows": 4
+   },
+   "recorded_s": 42.7,
+   "restart": {
+    "measures": [
+     {
+      "duplicates": 0,
+      "free": 38,
+      "k": 0,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 10,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     },
+     {
+      "duplicates": 0,
+      "free": 38,
+      "k": 1,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 10,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     },
+     {
+      "duplicates": 0,
+      "free": 38,
+      "k": 2,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 10,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     },
+     {
+      "duplicates": 0,
+      "free": 38,
+      "k": 3,
+      "mode": "solo",
+      "play_failures": 0,
+      "registry": 10,
+      "stale": 0,
+      "stop_failures": 0,
+      "unconfirmed": 0,
+      "unmanaged": 0
+     }
+    ],
+    "pass": true,
+    "retries": [
+     {
+      "ambience_voices": 3,
+      "crowd": {
+       "crowd_distant": 1,
+       "crowd_stage": 1
+      },
+      "voices": 10
+     },
+     {
+      "ambience_voices": 3,
+      "crowd": {
+       "crowd_distant": 1,
+       "crowd_stage": 1
+      },
+      "voices": 10
+     },
+     {
+      "ambience_voices": 3,
+      "crowd": {
+       "crowd_distant": 1,
+       "crowd_stage": 1
+      },
+      "voices": 10
+     }
+    ],
+    "stranded": 0
+   },
+   "sample_peak_dbfs": -17.83,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "iron_chorus",
+   "zones": {
+    "pit": {
+     "balance_db": 0.035,
+     "bands_db": [
+      -34.9,
+      -44.0,
+      -47.5,
+      -54.6,
+      -52.5,
+      -42.2,
+      -46.8,
+      -55.2,
+      -71.8,
+      -96.6
+     ],
+     "correlation": 0.958,
+     "emitters": [],
+     "gain_error": 0.147,
+     "layers_not_running": [],
+     "lufs_median": -33.5,
+     "mono_fold_db": -0.08,
+     "seconds": 5.5,
+     "true_peak_max": -20.4,
+     "visits": 4
+    }
+   }
+  }
+ }
+}

@@ -1,23 +1,24 @@
 {
   "fade_seconds": 0.75,
   "global_layers": {
-    "crowd_distant": 0.55,
     "ambient_arena": 0.4
   },
   "zones": {
     "arena": {
-      "crowd_stage": 1
+      "crowd_stage": 0.85
     },
     "canyon": {
       "tunnel_rumble": 0.8,
-      "machinery": 0.15
+      "machinery": 0.15,
+      "crowd_distant": 0.55
     },
     "guitar": {
       "crowd_stage": 0.4
     },
     "forge": {
       "furnace_steam": 0.8,
-      "machinery": 0.75
+      "machinery": 0.75,
+      "crowd_distant": 0.55
     },
     "backstage": {
       "machinery": 0.35,
@@ -27,11 +28,16 @@
       "crowd_stage": 0.7
     },
     "finale": {
-      "crowd_stage": 0.9
+      "crowd_stage": 0.85
     },
     "pit": {
-      "crowd_stage": 1
+      "crowd_stage": 0.85
     }
+  },
+  "crowd_reaction": {
+    "sound": "crowd_stage",
+    "gain": 0.5,
+    "max": 1.32
   },
   "emitters": [
     {

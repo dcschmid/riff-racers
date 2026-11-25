@@ -110,6 +110,13 @@ function M.step(state,session,dt)
         state.record_clock=state.record_clock+dt
         if state.record_clock>=.05 then
             state.record_clock=state.record_clock-.05
+            -- S4-22: the arena's swell (Sprint-3 state `session.cheer`, read only) every time it moves by 0.01 or more, with the wall clock of the recording: the start, a pass, the last lap and the flag
+            -- are the places where it rises; tools/audio_pipeline/world_mix.py cuts the recorded mix there
+            local cheer=session.cheer
+            if cheer~=nil and math.abs(cheer-(state.cheer_last or -1))>=.01 then
+                state.cheer_last=cheer
+                print(string.format("AUDIO_CHEER %.3f,%.3f,%.3f,%s",socket.gettime(),session.race.elapsed or 0,cheer,tostring(session.race.phase)))
+            end
             local k=session.karts[1]
             state.record_time=state.record_time+.05
             if type(k)=="table" then

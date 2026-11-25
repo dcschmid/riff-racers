@@ -1,7 +1,6 @@
 # Sprint 4 (Audio) — Metal World 1: Soundlandschaften (`08-metal-world-soundscapes.md`)
 
-Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)** und **S4-24 (Into the Cathedral, §13)**. **S4-22 (Iron Chorus: Arena und Konzertpublikum) ist nicht begonnen**;
-sein Abschnitt kommt hierher, wenn du es freigibst. Berührt werden das Welt-Profil `game/content/audio/worlds/razorline_riot.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
+Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)**, **S4-24 (Into the Cathedral, §13)** und **S4-22 (Iron Chorus: Arena und Konzertpublikum, §14, nachträglich geliefert)**. Berührt werden die Welt-Profile `game/content/audio/worlds/{razorline_riot,cathedral_of_ash,iron_chorus}.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
 `game/core/audio/session.lua` (nur Entwicklerzeilen und ein Entwicklerschalter), ein neues Werkzeug, Tests und Doku. **Keine** Gameplay-Datei, **kein** `game.project`, keine Strecken-, Kollisions-, Drift- oder Pit-Logik, kein neues Asset.
 
 Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln. **Gehört ist nichts** (auch nicht von mir): jedes „klingt“ unten ist eine Rechnung oder eine Zahl, kein Hörurteil.
@@ -418,3 +417,177 @@ Iron Chorus (Engine): lautestes Bett −35,5. **Keine Zone der Kathedrale liegt 
 ```
 
 **Rollback:** den Commit zurücknehmen; das Profil allein (Daten) mit `git checkout <Basis> -- game/content/audio/worlds/cathedral_of_ash.json game/content/audio/worlds/cathedral_of_ash.lua`; die drei Profilschlüssel und die Zuteilung stehen in `ambience.lua`. Außerhalb des Repositorys: `listening/cathedral-1/` und `candidates/cathedral-hall/` im Kandidatenspeicher löschen; das Spiel ändert sich dadurch nicht.
+
+## 14. S4-22 — Iron Chorus: Arena und Konzertpublikum
+
+Stand 2026-11-25. Berührt: das Profil `game/content/audio/worlds/iron_chorus.{json,lua}`, `game/core/audio/ambience.lua` (ein Profilschlüssel, der **nur** Iron Chorus hat), `game/core/audio/session.lua` (eine Entwicklerzeile), Werkzeuge, Tests, Doku. **Kein** neuer Klang, **keine** Gameplay-Datei, **kein** `game.project`; der Sprint-3-Schwall (`game/core/environment/cheer.lua`) wird nur gelesen.
+
+### 14.1 Kurzfassung
+
+1. **Befund:** Iron Chorus hatte **zwei Mengen-Aufnahmen gleichzeitig** in vier seiner acht Zonen (Arena, Gitarrenabschnitt, Rückseite, Sprung): `crowd_distant` lag als **globale** Schicht unter dem `crowd_stage` der Zone, jede Sekunde der Fahrt (Engine: 18 von 18, 36 von 36, 12 von 12, 12 von 12 Zeilen; Neustart-Läufe: beide im Register). Dazu **reagierte die Menge auf nichts**: ihr Ziel stand in der Arena konstant bei 1,0, obwohl das Spiel einen Schwall für Start, Überholen, letzte Runde und Ziel berechnet (Sprint 3), den nur Licht und Musikenergie lasen.
+2. **Änderung** (Daten und ein Profilschlüssel): `crowd_distant` ist keine globale Schicht mehr, sondern nur noch in Canyon und Schmiede (die kein `crowd_stage` haben); die Menge der Tribünenzonen liegt in Ruhe 15 % tiefer (Arena, Finale, Start: 1,0/0,9/1,0 → 0,85); der neue Schlüssel `crowd_reaction` {`sound`, `gain` 0,5, `max` 1,32} hebt **die schon laufende** Schicht `crowd_stage` mit dem Schwall an (nie eine neue Stimme, nie über `max`).
+3. **Gemessen** (echte Engine 1.14.1, vorher/nachher, dieselben vier Läufe): **genau eine Mengen-Schleife in jeder Zone in jeder Sekunde** (vorher zwei in vier Zonen); nach jedem von drei Neustarts **eine** Mengen-Stimme im Register (vorher zwei; 9 statt 10 Stimmen, 0 gestrandet); das Bett der Arena **−35,5 → −36,8 LUFS** (kein Bett lauter als vorher); die Menge hebt sich **am Start +2,0 dB, in der letzten Runde +1,4 dB, im Ziel +3,1 dB, beim Überholen +0,7 dB** über ihren Ruhepegel und ist nach etwa zehn Sekunden wieder unten (der Schwall ist in 5,0 % der Rennzeit über 0,15, am längsten 4,2 s am Stück); im 1-kHz-Band, in dem die Menge sitzt, liegt sie in Ruhe in der Arena **1,1 dB**, im Finale **2,2 dB**, in Gitarre und Rückseite **1,8 und 2,4 dB weiter unter dem Gesamtmix als vorher**, in keiner Zone näher; 0 Übersteuerungen, 0 Skriptfehler, 0 abgewiesene Starts in allen neun Läufen.
+4. **Offen:** **nicht gehört** (Hörsatz liegt bereit, §14.6); der Neustart **mitten im Schwall** ist in der Engine `NOT MEASURED` (nur in der Lua-Suite mit den echten Modulen); Co-op und Riff-Rewind-Wiedergabe in der Engine `NOT TESTED`; die Kopplung an die Zugänglichkeits-Optionen (§14.8) braucht deine Entscheidung.
+5. **Status: PARTIAL** (alles Messbare belegt; die Klangfarbe braucht dein Gehör).
+
+### 14.2 Ausgangslage (VERIFIED, Dateien und Code)
+
+| | Befund |
+|---|---|
+| Profil (HEAD `0ca6675`, unverändert seit S4-02) | global `crowd_distant` 0,55 und `ambient_arena` 0,4; Zonen: Arena `crowd_stage` 1, Gitarre 0,4, Rückseite 0,3, Sprung 0,7, Finale 0,9, Start (Pit) 1; Canyon Tunnel + Maschine; Schmiede Dampf + Maschine; Emitter `main_stage` (`crowd_stage`, 100 m) und `forge_furnace` (Maschine); Akzente nur in Schmiede, Canyon, Rückseite (Klonk, Dampf) |
+| Mengen-Schleifen je Zone (Modell) | Arena, Gitarre, Rückseite, Sprung, Finale, Start: **zwei** (`crowd_distant` + `crowd_stage`); Canyon, Schmiede: eine (`crowd_distant`) |
+| Der Emitter `main_stage` | kann nie klingen: sein Klang `crowd_stage` hat **eine** Stimme, die die Schicht der Zone hält (S4-23, F-8); nur wo die Zone keine Menge hat, könnte er klingen, und dort ist er außer Reichweite (Bühne bei z = 252: der Weg bleibt 56 bis 337 m von ihr; die 100-m-Reichweite deckt nur 25 der 53 Knoten der Arena, und dort hält die Schicht die Stimme) |
+| Schwall (Sprint 3) | `session.cheer` 0 bis `cap` 1,6; Ereignisse Start 0,8, letzte Runde 0,45, Ziel 1,1, Überholen 0,25 (alle 6 s höchstens); wird von `presentation.lua` (Musikenergie), Licht, Flammen und Bannern gelesen, **nicht** von der Menge im Ton |
+| Musik/Motor | Motor `engine_low` −29,1 LUFS bei voller Last; Rennstücke als Dateien −18,0 bis −19,1 LUFS (09-adaptive-music.md); im Lauf `racemusic` hebt die Musik den ganzen Mix um 2,6 LU; Menge `crowd_stage` −31,7 LUFS die Datei, Schwerpunkt 1184 Hz |
+
+Zwei Dinge sind **nicht** Teil der Ausgangslage, obwohl der Auftrag sie nennt: eine „Bühnenatmo“ als eigener Klang gibt es nicht (das Bett `ambient_arena` ist die Arenaatmosphäre und läuft seit S4-02 unverändert, 0,4); ein Konzert-Einzelklang (Jubel, Pfiff, Gitarren-Nachhall) ist **kein** Teil von S4-22: die Jubel-Einzelklänge `crowd_start_swell`, `crowd_last_lap_swell`, `crowd_finish_swell` sind registriert, aber noch nicht verdrahtet; ihre Verdrahtung ist S4-27 (Zielpaket der Matrixzeile GM-AMB-06).
+
+### 14.3 Befunde
+
+| Nr. | Befund | Beleg |
+|---|---|---|
+| A-1 | **Doppelte permanente Mengen-Schleife** in vier Zonen (zwei Aufnahmen derselben Menge, die eine nur die leisere Kopie der anderen) | Engine: `crowd_loops` je Zone, Fixture `before_bed` / `before_race` |
+| A-2 | Dieselbe Doppelung im Register vor jedem Neustart (`crowd_distant` + `crowd_stage` neben `ambient_arena`) | Engine, `before_restart`: 10 Stimmen |
+| A-3 | **Die Menge reagiert auf nichts**: Ziel konstant 1,0 (Arena, Start, Finale) und 0,4 (Gitarre) über Start, letzte Runde, Ziel und Überholen | Engine: `lifts` der Läufe vorher |
+| A-4 | Das Bett der Arena und des Starts war das lauteste Bett aller Welten (−35,5 LUFS) und hatte **keinen Platz über sich**: bei Ruhepegel 1,0 hätte eine Anhebung mit dem Schwall (größtes Ereignis 1,1 × 0,5, Faktor 1,55) die Menge auf **−32,3 LUFS** gebracht, 1,3 dB über die Grenze von R9 (4,5 dB unter der Motorschleife: −33,6) | Modell (`world_mix.py`), Rechnung §14.4 |
+| A-5 | Die Menge liegt im 1-kHz-Band (Oktave 707 bis 1414 Hz), in dem auch Motorharmonische und Effekte leben, nur 3,1 dB (Arena) bis 10,2 dB (Gitarre) unter dem Gesamtmix | Engine, Bett allein gegen Mix, derselbe Flug |
+| A-6 | Der Emitter `main_stage` ist wirkungslos (§14.2); nicht behoben, weil nichts darunter leidet und das Profil dort S4-23/S4-24 folgt | Code, Test `audio_emitters.lua` |
+| A-7 | Keine Prüfregel kannte „eine Menge je Zone“ oder „die angehobene Menge bleibt unter dem Motor“ | `world_mix.py check` vorher |
+
+### 14.4 Änderungen
+
+**Profil `iron_chorus.json`** (das `.lua` wird erzeugt: `presentation_assets.build()`):
+
+| | vorher | nachher | Grund |
+|---|---|---|---|
+| `global_layers` | `crowd_distant` 0,55, `ambient_arena` 0,4 | nur `ambient_arena` 0,4 | A-1 |
+| Zone `canyon`, `forge` | ohne Menge (die globale Schicht trug sie) | `crowd_distant` 0,55 je Zone | die Ferne der Menge bleibt dort, wo es keine Tribüne gibt |
+| Zone `arena`, `finale`, `pit` | `crowd_stage` 1 / 0,9 / 1 | 0,85 | A-4: Platz über dem Ruhepegel; die Anhebung bringt sie zurück auf etwa den alten Pegel |
+| Zone `guitar`, `backstage`, `jump` | `crowd_stage` 0,4 / 0,3 / 0,7 | unverändert | die Zonen ohne Tribüne vor der Nase bleiben leise; sie verlieren nur die Kopie darunter (Engine: −1,4, −1,4, −0,4 dB) |
+| `crowd_reaction` | – | {`sound` `crowd_stage`, `gain` 0,5, `max` 1,32} | A-3 |
+
+**`ambience.lua`:** vor der Fade-Berechnung: gibt das Profil `crowd_reaction` und hat die Sitzung einen Schwall (`session.cheer` eine Zahl > 0), wird **das schon vorhandene Ziel** von `crowd_reaction.sound` um `1 + gain × Schwall` angehoben, höchstens auf `max`. Eine Zone ohne diese Schicht, eine Sitzung ohne Schwall (Strecke ohne Profil, Wiedergabe von Riff Rewind: dort stirbt der Schwall nur ab), eine Welt ohne den Schlüssel: **nichts ändert sich**; es entsteht nie eine neue Stimme. (Der Sprint-3-Schwall ist `session.cheer`; `calm()` in `cheer.lua` hat ihn bei den Zugänglichkeits-Optionen schon auf 40 % gesetzt, siehe §14.8.)
+
+**`session.lua`** (nur mit `racing.audio_state=1`): die Zeile `AUDIO_CHEER <Wanduhr>,<Rennzeit>,<Schwall>,<Phase>` jedes Mal, wenn sich der Schwall um 0,01 bewegt.
+
+**Werkzeuge:** `world_mix.py`: Regel **R8** (höchstens **eine** Mengen-Schleife je Zone: die Schichten und die Emitter in Reichweite), Regel **R9** (die Menge auf dem Gipfel des Schwalls bleibt mindestens 4,5 dB unter der Motorschleife, wie ein Akzent in R6; der Gipfel ist `crowd_reaction.gain` × das größte Ereignis aus `vfx.json`), die Referenz von R1 ist jetzt fest `CAP_REFERENCE_LUFS` (−35,5, das lauteste Bett von Iron Chorus zur Zeit von S4-23; Iron Chorus selbst ist seit S4-22 tiefer, die anderen Welten behalten ihren Abstand), die Ereigniserkennung (`race_edges` aus den `RR_EV`-Zeilen, `swell_events`, `swell_duty`, `reaction_report`, `masking`) und die Aufnahmemodi `race` (das ganze Rennen: zwölf Karts, drei Runden, die KI fährt den Spieler), `racebed` (dasselbe, nur die Ambience hörbar), `racemusic` (dasselbe mit Soundtrack, `racing.test_music=1`) und `restart` (dreimal Neustart aus dem Pausenmenü, `voice_probe.lua`). Neu: `arena_evidence.py` (Schleifen je Zone, Anhebung je Ereignis, Neustart-Bericht, Fixture) und `arena_listen.py` (Hörsatz).
+
+### 14.5 Messungen (VERIFIED, echte Engine, `tests/fixtures/arena_engine_1_14_1.json`)
+
+Bedingungen: Defold 1.14.1, Debug-Engine, Radeon 890M, Seed 731, `racing.audio_state=1`, OpenAL-Soft-`wave`-Aufnahme (nichts erreicht die Lautsprecher), Bildschirm entsperrt, Musik aus außer im Lauf `racemusic`; vorher = Profil von HEAD `0ca6675` (Build 20:46), nachher = Profil von S4-22 (Build 21:05); beide Male dieselben Läufe: `bed` (ein Flug, nur Ambience), `lap` (ein Flug, zwei Runden), `race` (das ganze Rennen, 265 s, Headliner), `restart` (drei Neustarts). Zusätzlich nachher: `racebed`, `racemusic`.
+
+**Mengen-Schleifen (Sekunden pro Anzahl gleichzeitig laufender Mengen-Schleifen, nach dem Einschwingen von 2,5 s):**
+
+| Zone | vorher (Flug / Rennen) | nachher (Flug / Rennen) |
+|---|---|---|
+| Arena | 2 in 18 von 18 s / 2 in 58 von 58 s | **1 in 18 von 18 s / 1 in 58 von 58 s** |
+| Gitarre | 2 in 36 von 36 s / 2 in 51 von 51 s | **1** in allen / **1** in allen |
+| Rückseite, Sprung | 2 in allen | **1** in allen |
+| Canyon, Schmiede | 1 | 1 |
+
+(Start- und Finalzone dauern unter 2,5 s: dort zählt die Engine nichts; das Modell zeigt eine.)
+
+**Neustarts** (dreimal aus dem Pausenmenü, der echte `retry`-Weg; das Rennen steht dabei im Countdown):
+
+| | vorher | nachher |
+|---|---|---|
+| Mengen-Stimmen im Register vor jedem Neustart | `crowd_distant` 1 + `crowd_stage` 1 | `crowd_stage` 1 |
+| Stimmen im Register / freie Instanzen | 10 / 38 | **9 / 39** |
+| gestrandete Instanzen, veraltete Rückrufe, unbeantwortete Stopps, Doppelte | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+
+**Das Bett allein (Engine, LUFS der Zone, dann Abstand zum Modell):**
+
+| Zone | vorher | nachher | Änderung |
+|---|---|---|---|
+| arena | −35,5 | −36,8 | −1,3 |
+| pit | −38,1 | −39,3 | −1,2 |
+| finale | −36,2 | −37,3 | −1,1 |
+| guitar | −41,1 | −42,5 | −1,4 |
+| backstage | −42,5 | −43,9 | −1,4 |
+| jump | −38,4 | −38,8 | −0,4 |
+| forge | −37,6 | −37,8 | −0,2 |
+| canyon | −38,9 | −38,9 | 0,0 |
+
+Die Engine nimmt in jeder Zone die Pegel, die das Modell nennt (Fehler der Schichtpegel höchstens 0,022; vorher 0,15 in der Arena); keine Schicht lief nicht.
+
+**Die Menge antwortet dem Schwall** (Ziel und erreichter Pegel der Schicht `crowd_stage`, Lauf `race`, von einer Sekunde vor dem Anstieg bis sechs Sekunden danach):
+
+| Ereignis (Rennzeit) | Zone | Schwall (Gipfel) | vorher Ziel | nachher Ziel (Ruhe → Gipfel) | nachher erreichter Pegel | über dem Ruhepegel | über dem alten festen Pegel |
+|---|---|---|---|---|---|---|---|
+| Start (0,5 s) | Start/Arena | 0,64 | 1,0 | 0,85 → **1,073** | 1,022 | +2,0 dB | +0,6 dB (Ziel) / +0,2 dB (erreicht) |
+| Überholen (32,5 s) | Gitarre | 0,20 | 0,4 | 0,40 → **0,434** | 0,425 | +0,7 dB | +0,7 dB / +0,5 dB |
+| Überholen (180,2 s) | Gitarre | 0,20 | 0,4 | 0,40 → 0,433 | 0,426 | +0,7 dB | +0,7 dB / +0,5 dB |
+| letzte Runde (150,8 s) | Arena | 0,36 | 1,0 | 0,85 → **0,998** | 0,953 | +1,4 dB | 0,0 dB / −0,4 dB |
+| Ziel (226,9 s) | Arena | 0,87 | 1,0 | 0,85 → **1,221** | 1,104 | +3,1 dB | +1,7 dB / +0,9 dB |
+
+Der Schwall ist nie ein Dauerjubel: im Rennen (239 s Schwall-Spur) ist er **10,0 %** der Zeit über 0,05, **5,0 %** über 0,15, **1,1 %** über 0,5, die längste Strecke über 0,15 sind **4,2 s**; die Menge ist also mehr als 95 % der Zeit auf ihrem Ruhepegel.
+
+**Verständlichkeit** (Bett allein gegen den Gesamtmix, **dieselbe** Runde, Oktavband 1 kHz, in dem die Menge sitzt; negativ = die Menge liegt unter dem Mix, größer im Betrag = besser):
+
+| Zone | vorher | nachher |
+|---|---|---|
+| arena | −3,1 | **−4,2** |
+| pit | −5,1 | **−6,9** |
+| finale | −5,6 | **−7,8** |
+| jump | −5,5 | −5,7 |
+| forge | −6,8 | −7,3 |
+| canyon | −9,2 | −9,2 |
+| guitar | −10,2 | **−12,0** |
+| backstage | −10,1 | **−12,5** |
+| Ereignis Start (Anhebung) | −2,0 | −1,7 |
+| Ereignis letzte Runde | −6,8 | **−10,2** |
+
+In **keiner** Zone liegt die Menge nachher weiter vorn als vorher; nur im Moment des Starts ist sie 0,3 dB näher am Mix (der Gipfel des Schwalls stellt den alten Pegel kurz wieder her), im Ziel liegt ihr erreichter Pegel 0,9 dB über dem alten festen. **Ehrliche Grenze:** im 1-kHz-Band ist die Menge an Start, letzter Runde und Ziel nur 0,8 bis 5,6 dB unter dem Gesamtmix (Lauf `race`: Menge allein gegen Mix ohne Musik 0,8 / 1,2 / 1,7 dB, gegen Mix mit Musik 0,8 / 1,8 / 5,6 dB; Überholen 8,9 / 9,5 dB): das sind je rund drei Sekunden, in denen die Menge im Band hörbar neben dem Motor steht (das soll sie bei einem Jubel; ob es zu viel ist, sagt das Hören). Ein Vorher-Lauf des ganzen Rennens nur mit der Ambience (`racebed` vorher) existiert nicht (er brauchte den alten Build): der Vergleich mit vorher gilt für die Läufe `bed`/`lap`; für `race` gilt „nachher“, und die Menge ist dort höchstens so laut wie vorher (Erreichter Pegel 0,95 gegen 1,0 in der letzten Runde, 1,02 gegen 1,0 am Start).
+
+**Gegen die Musik** (Lauf `racemusic`, Musik mit `racing.test_music=1` bei Lautstärke 0,8; alle anderen Läufe haben die Musik aus): ganze Aufnahme −27,1 LUFS ohne, **−24,5 LUFS mit Musik** (die Musik fügt 2,6 LU hinzu), Spitze −11,4 / −8,5 dBTP; die Menge allein liegt in jeder Zone **mindestens 12,4 LU unter dem Mix mit Musik** (Arena −37,3 gegen −24,4, Start −36,9 gegen −24,5, Finale −37,4 gegen −22,9, Jump −39,8 gegen −25,2; Gitarre, Rückseite, Canyon, Schmiede 14,2 bis 19,8 LU).
+
+**Spitzen und Fehler:** Spitze −7,2 dBFS (Flug), −11,5 dBFS (Rennen), −8,7 dBFS (Rennen mit Musik) gegen die Grenze von −6 dBFS der Probe; vorher −7,3 / −12,4. **Der Spitzenwert des Rennens ist gestiegen (−12,4 → −11,5)**, aber nicht durch die Menge: er liegt vorher bei Rennzeit 39,5 s, nachher bei 226,6 s, 0,23 s nach dem `drift_end` des Spielers und 0,8 s **vor** der Ziellinie, also vor dem Anstieg der Menge; die Menge allein hat höchstens −25,4 dBFS Spitze (Lauf `bed`) und liegt in diesem Moment auf ihrem tieferen Ruhepegel. In den 1-s-Fenstern um die Linie ist der Effektivwert gleich (−28,5 gegen −28,6 dBFS). 0 Übersteuerungen, 0 Skriptfehler, 0 abgewiesene Starts (`denied` 0/0/0/0/0), Ambience-Stimmen in der Spitze 8 von 8 vorher und nachher (die Kategorie war schon voll; abgewiesen wird nichts). Stereo: Mono-Faltung höchstens 0,04 dB, Korrelation 0,983 bis 1,0, Balance höchstens 0,42 dB (Rennen), das Bett allein ≥ 0,996.
+
+### 14.6 Hören (nicht gehört, nicht freigegeben)
+
+`~/dev/github/game-audio-forge/output/riff-racers-s4/listening/arena-1/` (außerhalb des Repositorys; `README.txt` dort): je Ereignis ein Paar vorher/nachher aus dem ganzen Rennen (`*_mix_*`: Start, Überholen, letzte Runde, Ziel; ein Pegel für alle acht Dateien, +8,5 dB, größte Spitze −3 dBFS) und aus dem Flug nur mit der Ambience (`*_crowd_only_*`: Start, letzte Runde; +21,5 dB). Jedes Stück läuft von 2,5 s vor dem Anstieg bis 8 s danach, vorher und nachher zur selben Rennzeit. **Niemand hat sie gehört, auch ich nicht.** Worauf zu achten ist: (1) nachher **eine** Menge statt zwei übereinander; (2) sie hebt sich an den vier Stellen und ist nach etwa zehn Sekunden wieder unten; (3) Motor, Reifen und Effekte bleiben verständlich, wenn sie sich hebt. Die Anhebung beim Überholen (+0,7 dB) ist **bewusst klein**: ob sie zu klein ist, entscheidest du.
+
+Stellschrauben, falls das Hören etwas anderes sagt: `zones.arena.crowd_stage` (der Ruhepegel; jeder dB hier ist ein dB für alle Ereignisse), `crowd_reaction.gain` (wie stark der Schwall hebt: 0,5; Faktor 1,0 verdoppelte jede Anhebung), `crowd_reaction.max` (die Obergrenze, die R9 gegen den Motor prüft).
+
+### 14.7 Tests (VERIFIED)
+
+| Test | Ergebnis |
+|---|---|
+| `tests/audio_arena.lua` (die echten Module: Stimmendienst, Ambience, Sprint-3-Schwall, das echte Profil; beide Interpreter über `tests/test_world_mix.py`) | **760 Prüfungen**: eine Mengen-Schleife in jeder der acht Zonen; ein Gang durch alle Zonen (höchstens zwei, nur solange der Fade überlappt, nach fünf Sekunden eine); der Emitter neben der Bühne macht keine zweite Stimme; Start, Flagge, ein Überholen alle 6 s zwei Minuten lang, die Obergrenze bei dem Schwall 1,6 der Strecke; die Schwall-Anhebung startet **nie** eine Stimme; Canyon, Sitzung ohne Schwall und Razorline Riot bleiben wie vorher; reduzierte Blitze = 40 % der Anhebung; sechs Neustarts, auch mitten im Schwall, jeweils eine Mengen-Schleife |
+| Mutationen an `ambience.lua` und am Profil (sieben) | alle gefangen: keine Anhebung, doppelt starke Anhebung, Schicht in einer Zone ohne sie angelegt, keine Obergrenze, Obergrenze fest 2, globale `crowd_distant` zurück, kein Schutz gegen fehlenden Schwall |
+| `tests/test_world_mix.py` | **67** Tests (vorher 45): dazu die Prüfung des Schlüssels in `content.py check_profile` (sechs Fehlerfälle: ohne `gain`, `gain` zu groß, `max` kein Zahlenwert, kein Klang der Bank, kein Objekt, Schicht ohne Zone), R8 (findet die zweite Menge des alten Profils in sechs Zonen) und R9 (findet einen Schwall, der den Motor überdeckt), die Ereigniserkennung gegen die `RR_EV`-Zeilen (zwei Runden bei einem Flug), die Fixture der Engine-Läufe (Schleifen, Neustarts, Anhebung, Dauerjubel, Bett, 1 kHz, Musik, Übersteuerung) |
+| Mutationen an der Fixture (zehn) | alle von dem passenden Test gefangen (zweite Schleife, gestrandete Stimme, beide Mengen nach dem Neustart, keine Anhebung im Ziel, Anhebung über die Obergrenze, Dauerjubel, lautere Arena, 1 kHz wie vorher, Übersteuerung, abgewiesener Start) |
+| `world_mix.py check` | iron_chorus, razorline_riot, cathedral_of_ash **PASS**; machine_reign (R3, R4) und frostfire_run (R3, R4, **R8**: `valhalla` hat zwei Mengen) **FAIL** wie vor dem Paket: S4-25/S4-26, nicht angefasst |
+| bestehende Suiten | `audio_emitters`, `audio_hazard_cues`, `audio_voice_lifecycle`, `audio_engine_lifecycle`, `vfx_arena`, `vfx_crowd`: PASS |
+| `./tools/validate --quick`, `./tools/defold build`, Freeze-Beweise | siehe §14.9 |
+
+### 14.8 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Nicht gehört.** Alle Aussagen über Klang sind Zahlen. Die Hörstücke liegen bereit (§14.6).
+* **Die Anhebung folgt dem Schwall, und der folgt den Zugänglichkeits-Optionen.** Bei REDUCED STAGE FLASHES oder REDUCED MOTION ist der Schwall nach `cheer.lua` schon auf 40 % gesetzt (`calm`); die Menge hebt sich dann nur noch 40 % so weit (Lua-Test, nicht in der Engine). Das ist dieselbe Kopplung, die die Musikenergie schon hat. Ob ein Ton-Reiz an eine **visuelle** Option gebunden sein soll, ist deine Entscheidung (Übergabe an S4-35: eigene Audio-Option statt der Kopplung); ich habe nichts daran geändert.
+* **Neustart mitten im Schwall: `NOT MEASURED` in der Engine.** Der Neustart-Lauf stand im Countdown (Schwall 0). Strukturell kann nichts überleben: der Schwall gehört zur Sitzung, die Ambience-Zustände und Stimmen werden beim Neustart neu gebaut; die Lua-Suite lässt das echte Modul mitten im Schwall neu starten (sechs Mal).
+* **Co-op und Riff-Rewind-Wiedergabe: `NOT TESTED` in der Engine.** Im Code gilt die Anhebung für das summierte Ziel beider Spieler (`g/count` je Spieler, die Anhebung danach einmal); in der Wiedergabe ist `session.cheer` nach `cheer.lua` nur noch ein Abklingen.
+* **Das 1-kHz-Band der Menge** liegt an Start, letzter Runde und Ziel nur 0,8 bis 5,6 dB unter dem Gesamtmix (§14.5); das war im alten Profil dauerhaft so und ist nachher auf diese Momente begrenzt. Wer mehr Abstand will, senkt `crowd_reaction.gain`.
+* **Die Spitze des Rennens** (−11,5 gegen −12,4 dBFS) stammt nicht von der Menge (§14.5); sie liegt 5,5 dB unter der Grenze der Probe von −6 dBFS. Ein Vorher/Nachher-Lauf des ganzen Rennens ist **kein** deterministischer Vergleich auf das Sample: die KI-Läufe stimmen in den Ereigniszeiten auf 0,1 s überein, nicht in jedem Fahrtgeräusch.
+* **Der Emitter `main_stage`** ist wirkungslos geblieben (A-6, §14.2).
+* **Nicht Teil des Pakets (Auftrag und Matrix):** Jubel-Einzelklänge (S4-27), Flammentürme mit Klang (GM-AMB-08 bleibt DEFERRED), eine eigene „Bühnenatmo“-Datei, ein Konzert-Nachhall (die Engine hat keinen Laufzeit-Hall, §13.3).
+* **Andere Welten:** der neue Schlüssel steht nur in `iron_chorus.json`; in Razorline, Cathedral, Thunderforge und Frostfire bleibt `config.crowd_reaction` nil. Die Lua-Suiten laufen; in der Engine neu gemessen habe ich dort nichts außer den Läufen des Pakets selbst.
+* **Freigaben:** keine nötig (`game.project`, Sprint-1/2/3-Dateien unberührt; es entsteht weder Klang noch Komponente).
+
+### 14.9 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py check iron_chorus
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py table iron_chorus
+./tools/defold build
+for m in bed lap race racebed racemusic restart; do
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track iron_chorus --mode $m --out build/s422/$m
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py analyze build/s422/$m
+done
+.cache/ui-qa/bin/python tools/audio_pipeline/arena_evidence.py fixture --before-profile <altes Profil.json> --run after_race=build/s422/race ... --out tests/fixtures/arena_engine_1_14_1.json
+.cache/ui-qa/bin/python tools/audio_pipeline/arena_listen.py --before <Lauf vorher> --after <Lauf nachher> --out <Ordner> --label mix
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_arena.lua
+.cache/ui-qa/bin/python -m unittest tests.test_world_mix
+```
+
+Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`world_mix.py capture` verweigert sonst mit `BLOCKED`: ein gesperrter Bildschirm drosselt das verschachtelte Fenster auf 1 fps). **Rollback:** den Commit zurücknehmen; das Profil allein (Daten) mit `git checkout <Basis> -- game/content/audio/worlds/iron_chorus.json game/content/audio/worlds/iron_chorus.lua` (dann ist `crowd_reaction` ohne Wirkung: der Code in `ambience.lua` greift nur mit dem Schlüssel); den Code mit `git checkout <Basis> -- game/core/audio/ambience.lua game/core/audio/session.lua`; der Hörsatz in `listening/arena-1/` liegt außerhalb des Repositorys und kann gelöscht werden.
