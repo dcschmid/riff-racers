@@ -62,6 +62,23 @@ class Register(unittest.TestCase):
         game = (ROOT / 'game/content/audio/sounds.json').read_text(encoding='utf-8')
         self.assertNotIn('pit_limiter', game, 'nothing is registered in the game before the owner has listened (A-19)')
 
+    def test_the_pyro_strike_candidates_are_unheard_and_cannot_reach_the_game(self):
+        pyro = [e for e in self.entries if e['piece'] == 'pyro-strike']
+        self.assertEqual(3, len(pyro))
+        for e in pyro:
+            self.assertIsNone(e['owner_heard'], e['id'])
+            self.assertEqual('pending', e['listening'])
+            self.assertFalse(e['approved'])
+            self.assertIn(e['source'], ('637533', '459884', '412558'))
+            self.assertLessEqual(e['duration_s'], rs.PIECES['pyro-strike']['max_length_s'])
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from audio_pipeline import asset_gate
+        self.assertFalse([c['id'] for c in asset_gate.approved_cuts() if c['piece'] == 'pyro-strike'])
+        self.assertNotIn('flame_burst', (ROOT / 'game/content/audio/sounds.json').read_text(encoding='utf-8'))
+        doc = json.loads(rs.SOURCES.read_text(encoding='utf-8'))
+        self.assertNotIn('831929', doc['sources'], 'the flamethrower of 1bob is blown onto a microphone, the page says so: not used')
+        self.assertEqual('low-medium', self.sources['459884']['provenance_risk'])
+
     def test_withdrawn_sources_are_documented_and_never_used(self):
         doc = json.loads(rs.SOURCES.read_text(encoding='utf-8'))
         self.assertIn('480772', doc['withdrawn'])                                                 # digitised Hollywood archive material, not the uploader's own recording

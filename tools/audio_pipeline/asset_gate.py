@@ -49,6 +49,9 @@ MOMENTS = {
     # A-19 (2026-11-25): the pit limiter. READY BUT EMPTY: both pieces have candidates and no heard cut, so `apply_sfx` writes nothing for them (see `heard` in `apply_sfx`) until the owner's listening result is in the ledger
     'pit-limiter-on': dict(sound='pit_limiter_on', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart engages the lane limit (first limited state, PIT_SPEED_LIMITED)', gap='GM-PIT-02'),
     'pit-limiter-off': dict(sound='pit_limiter_off', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart is released from the lane limit (PIT_MERGE)', gap='GM-PIT-10'),
+    # S4-23 follow-up (2026-11-25): the strike of the riot pyro of Razorline Riot, READY BUT EMPTY like the limiter. An ambience one-shot of the bank metal_world_1 (like mw_spark_zap and mw_press_thud),
+    # played by ambience.lua through the profile key `cue_overrides` (razorline_riot.json): the moment a heard cut is registered here the strike changes from the steam hiss to this sound.
+    'pyro-strike': dict(sound='mw_flame_burst', stem='flame_burst', folder='worlds/metal_world_1', bank='metal_world_1', category='ambience', pitch=(0.98, 1.02), gain_jitter=(0.96, 1.0), gain=0.3, positional=True, max_voices=1, priority=65, cooldown=1.0, pack='pyro', target='S4-23: ambience.lua cue_overrides flame/strike of razorline_riot (the strike of the riot pyro)', gap='GM-CON-05'),
     'crowd-start': dict(sound='crowd_start_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell at the start (race.go_serial edge)', gap='GM-AMB-06'),
     'crowd-last-lap': dict(sound='crowd_last_lap_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell on the final-lap edge', gap='GM-AMB-06'),
     'crowd-finish': dict(sound='crowd_finish_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell when a driver finishes', gap='GM-AMB-06'),
@@ -87,7 +90,7 @@ def runtime_source(sid, src):
 
 def output_path(cut):
     m = MOMENTS[cut['piece']]
-    return 'assets/audio/processed/%s/%s_%s.wav' % (m['folder'], m['sound'], variant_name(cut))
+    return 'assets/audio/processed/%s/%s_%s.wav' % (m['folder'], m.get('stem', m['sound']), variant_name(cut))
 
 
 def recipe_for(cut, sources):
@@ -101,7 +104,8 @@ def recipe_for(cut, sources):
 
 def sound_entry(piece, variants):
     m = MOMENTS[piece]
-    return {'asset': variants[0], 'category': 'sfx', 'bank': 'race', 'gain': m['gain'], 'pitch_min': 1, 'pitch_max': 1, 'gain_min': 1, 'gain_max': 1, 'cooldown': m['cooldown'],
+    pitch, jitter = m.get('pitch', (1, 1)), m.get('gain_jitter', (1, 1))
+    return {'asset': variants[0], 'category': m.get('category', 'sfx'), 'bank': m.get('bank', 'race'), 'gain': m['gain'], 'pitch_min': pitch[0], 'pitch_max': pitch[1], 'gain_min': jitter[0], 'gain_max': jitter[1], 'cooldown': m['cooldown'],
             'max_voices': m['max_voices'], 'loop': False, 'priority': m['priority'], 'positional': m['positional'], **({'variants': variants} if len(variants) > 1 else {})}
 
 
@@ -329,13 +333,13 @@ def build_manifest(root=ROOT):
                      'source_ref': pack['id'] + (' member ' + member if member else ''), 'source_sha256': src['file_sha256'], 'source_author': src['author'], 'source_url': src['url'],
                      'generator_or_recording': 'recorded, CC0 (Kenney Impact Sounds)' if member else 'recorded, CC0 (Freesound HQ preview)', 'seed': '', 'candidate_id': cut['id'], 'candidate_sha256': cut['sha256'],
                      'candidate_ledger': 'docs/engineering/audio-sprint-4/recorded-sources/manifest.json', 'processing': 'recipes.json synth approved: trim %.2f s from %.2f s, fades %s/%s ms, mono 44.1 kHz, static gain to %.1f dBFS peak%s; Vorbis q6 by vorbis.py' % (cut['length'], cut['start'], recipe['fade_in_ms'], recipe['fade_out_ms'], recipe['peak_db'], level_match.note_for(Path(out).stem)),
-                     'processing_sha256': processed[out]['recipe_sha256'], 'export_command': './tools/audio process --only gameplay/pit_wheel_,collision/wall_,race/crowd_ (WAV); ogg-process (Vorbis)',
+                     'processing_sha256': processed[out]['recipe_sha256'], 'export_command': './tools/audio process --only gameplay/pit_wheel_,collision/wall_,race/crowd_,worlds/metal_world_1/flame_burst_ (WAV); ogg-process (Vorbis)',
                      'qa_result': 'PASS' if not fails else 'FAIL', 'qa_sample_peak_db': metrics['sample_peak_db'], 'qa_true_peak_dbtp': metrics['true_peak_dbtp'], 'qa_lufs': metrics['lufs'] if metrics['lufs'] is not None else 'n/a (<0.4 s)',
                      'qa_edge_first': metrics['edge_first'], 'qa_edge_last': metrics['edge_last'], 'qa_dc_offset': metrics['dc_offset'], 'qa_clip_samples': metrics['clip_samples'], 'qa_loop_or_ending': 'one-shot, 30 ms or longer fade-out',
                      'listening_approval': approval_for(cut['id'], approvals), 'license_ref': 'L32' if member else 'L36', 'license_stage': 'CLEAR' if member else 'REVIEW',
                      'license_note': ('CC0 in the zip License.txt' if member else 'CC0 on the sound page; provenance risk %s (%s); accepted by the owner when approving the cut' % (src.get('provenance_risk'), 'L36')),
                      'target_reference': '%s (variant %d of %d)' % (m['target'], variants.index('/' + out) + 1, len(variants)), 'variant_group': m['sound'], 'rotation': 'round robin over the variants (voices.lua rotates through the sound components)',
-                     'wired': ('wired by contact.lua STYLES (S4-19)' if m['sound'] in ('wall_stone_hit', 'wall_ice_hit') else 'wired by pit.lua, markers of the visible service (S4-20)' if m['sound'].startswith('pit_wheel_') else 'registered in sounds.json, not triggered yet (%s)' % m['target'].split(':')[0])})
+                     'wired': ('wired by contact.lua STYLES (S4-19)' if m['sound'] in ('wall_stone_hit', 'wall_ice_hit') else 'wired by pit.lua, markers of the visible service (S4-20)' if m['sound'].startswith('pit_wheel_') else 'wired by ambience.lua cue_overrides: the strike of the riot pyro of razorline_riot (S4-23 follow-up)' if m['sound'] == 'mw_flame_burst' else 'registered in sounds.json, not triggered yet (%s)' % m['target'].split(':')[0])})
     config = read_json(MUSIC)
     mmanifest = read_json(MUSIC_MANIFEST)
     from music_measure import measure as measure_music

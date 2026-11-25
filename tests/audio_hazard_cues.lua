@@ -83,4 +83,42 @@ if not SKIP_REAL_LAP then
     check(flames==0 or (played.spark_zap or 0)+(played.steam_vent or 0)>=1,"the flame jets give their spark and steam cues ("..tostring(played.spark_zap).." sparks, "..tostring(played.steam_vent).." steam)")
 end
 
+-- 3. a world profile may name its own sound for a stage of a cue set (S4-23 follow-up: the strike of the riot pyro of Razorline Riot) ------------------------------------------------------------------
+-- The profile key is `cue_overrides`. The sound is taken when the bank HAS it; until then (nothing is registered before the owner has heard it) the stage plays the cue the set always had, and a world
+-- without the key is not touched by a sound that another world's profile names.
+do
+    local razorline=require "game.content.audio.worlds.razorline_riot"
+    local frostfire=require "game.content.audio.worlds.frostfire_run"
+    check(razorline.cue_overrides and razorline.cue_overrides.flame and razorline.cue_overrides.flame.strike[1]=="flame_burst","the Razorline profile names the strike of the flame cue")
+    check(frostfire.cue_overrides==nil,"the Frostfire profile (a flame jet too) names nothing")
+    local function jet_world(config)
+        return {mode="solo",clock={time=0},zone={1},karts={{x=0,y=.28,z=0,yaw=0,vx=0,vz=0}},world={audio=config},
+            track={art_zones={{id="pit"}},points={{x=0,z=0}},timed_hazards={{id="jet",kind="burst",cue="flame",node=1,offset=0,period=4.091,telegraph=1.023,strike=.25,extended=.85,retract=.45}}}}
+    end
+    local function one_period(config)
+        local session=jet_world(config)
+        local state=ambience.new(session);state.bank=config.bank
+        local played={}
+        local real=audio.play_world
+        audio.play_world=function(id,options) played[#played+1]={id=id,gain=options.gain};return {} end
+        for _=1,math.floor(9*60) do
+            session.clock.time=session.clock.time+DT
+            ambience.step(state,session,DT)
+        end
+        audio.play_world=real
+        return played
+    end
+    local function ids(list) local out={};for _,c in ipairs(list) do out[#out+1]=c.id end return table.concat(out,",") end
+    local before=one_period(razorline)
+    check(ids(before):find("mw_spark_zap")==1 and ids(before):find("mw_steam_vent")~=nil and ids(before):find("mw_flame_burst")==nil,"nothing registered: the jet announces with the spark and strikes with the steam it always had ("..ids(before)..")")
+    registry.mw_flame_burst={asset="/assets/audio/processed/worlds/metal_world_1/flame_burst_r1.wav",category="ambience",bank="metal_world_1",gain=.3,pitch_min=1,pitch_max=1,gain_min=1,gain_max=1,cooldown=.05,max_voices=1,loop=false,priority=65,positional=false,duration=1}
+    local after=one_period(razorline)
+    check(ids(after):find("mw_spark_zap")==1 and ids(after):find("mw_flame_burst")~=nil and ids(after):find("mw_steam_vent")==nil,"registered: the strike is the flame burst, the telegraph is the same ("..ids(after)..")")
+    for _,c in ipairs(after) do if c.id=="mw_flame_burst" then check(math.abs(c.gain-1.05)<1e-6,"at the level of the profile (1.05 at the nozzle, "..c.gain..")") end end
+    check(#after==#before,"one cue per stage, as before ("..#after.." against "..#before..")")
+    local other=one_period(frostfire)
+    check(ids(other):find("mw_flame_burst")==nil and ids(other):find("mw_steam_vent")~=nil,"a world without the key keeps the steam ("..ids(other)..")")
+    registry.mw_flame_burst=nil
+end
+
 print("AUDIO HAZARD CUES PASS: "..checks.." checks"..(SKIP_REAL_LAP and " (no real lap)" or " incl. a real lap on Iron Chorus"))

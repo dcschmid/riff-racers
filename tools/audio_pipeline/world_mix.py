@@ -158,7 +158,7 @@ def zone_of_node(track, node):
             return z['id']
 
 
-def hazard_cues(track):
+def hazard_cues(track, world=None):
     """The cue sounds the hazards of each zone use (ambience.lua CUES and cue_set): zone -> {cue sound name}."""
     sets = {'press': ('structure_creak', 'press_thud'), 'piston': ('steam_vent',), 'steam': ('steam_vent',), 'flame': ('spark_zap', 'steam_vent'), 'arc': ('spark_zap',)}
     out = {}
@@ -171,6 +171,10 @@ def hazard_cues(track):
             names = sets['press']
         else:
             names = sets['piston']
+        names = set(names)
+        kind = 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if h['kind'] == 'press' else 'piston'
+        for stage in ((world or {}).get('cue_overrides', {}).get(kind) or {}).values():       # a profile may name its own sound for a stage of the cue set (ambience.lua)
+            names.add(stage[0])
         out.setdefault(zone_of_node(track, h['node']), set()).update(names)
     return out
 
@@ -270,7 +274,7 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
     # R2
     problems += ['R2 ' + e for e in wiring_errors(world, track, sounds)]
     # R3
-    cues = hazard_cues(track)
+    cues = hazard_cues(track, world)
     for z, ids in world.get('accents', {}).items():
         names = {n for n in cues.get(z, ())}
         for sid in ids:

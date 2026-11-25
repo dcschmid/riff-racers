@@ -1,6 +1,6 @@
 {
  "policy": "CC0 only (project precedent L31-L33 in 14-licenses.md); CC-BY would need credits, CC-BY-NC is not allowed in a commercial game",
- "provenance_checked": "2026-11-23: the description of every Freesound source page was read; 2026-11-25: the description of 369797 and 651534 was read (A-19)",
+ "provenance_checked": "2026-11-23: the description of every Freesound source page was read; 2026-11-25: the description of 369797 and 651534 was read (A-19); 2026-11-25: the description of 637533, 459884 and 412558 was read (pyro strike); 831929 (1bob) is \"processed audio of blowing onto the mic\" and 525273 is a kitchen stove: looked at and NOT used",
  "schema": "rr-recorded-sources/1",
  "sources": {
   "369797": {
@@ -44,6 +44,48 @@
    "retrieved": "2026-11-23",
    "title": "Madison Square Garden New York Rangers Atmosphere 2010",
    "url": "https://freesound.org/people/nyseagull/sounds/398258/"
+  },
+  "412558": {
+   "author": "GrimGrum",
+   "file": "candidates/crowd-recorded/freesound-412558/freesound-412558-hq.mp3",
+   "file_sha256": "c092aa293f531a11273418c1b6caa0b6ef7877749f782078f5918362de83c88a",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-25",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author (the Razorline pyro strike candidates, S4-23 follow-up: nothing is wired).",
+   "preview_url": "https://cdn.freesound.org/previews/412/412558_6031117-hq.mp3",
+   "provenance_note": "Page text: \"Fire consuming a cardboard Box\", tags Fire, Flame, Whoosh (uploaded 2017-12-04, 3.0 s, stereo 44.1 kHz, 1.4K downloads); a commenter wants to throw a match on a dress soaked in gasoline. A recording by the uploader as far as the page says.",
+   "provenance_risk": "low",
+   "retrieved": "2026-11-25",
+   "title": "Combust.wav",
+   "url": "https://freesound.org/people/GrimGrum/sounds/412558/"
+  },
+  "459884": {
+   "author": "LilMati",
+   "file": "candidates/crowd-recorded/freesound-459884/freesound-459884-hq.mp3",
+   "file_sha256": "a6e61967afbd77730751387e53e91a5fce3fb0af8a67f321a32ab081f97e26d7",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-25",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author (the Razorline pyro strike candidates, S4-23 follow-up: nothing is wired).",
+   "preview_url": "https://cdn.freesound.org/previews/459/459884_6142149-hq.mp3",
+   "provenance_note": "Page text: \"Flamethrower\", tags burn, fire, flamethrower, game, heat, incendiary, propane, shot (uploaded 2019-02-17, 2.3 s, mono 44.1 kHz, 764 downloads; the description asks for a comment and links the uploader's channel). The page does not say how it was made.",
+   "provenance_risk": "low-medium",
+   "retrieved": "2026-11-25",
+   "title": "Flamethrower",
+   "url": "https://freesound.org/people/LilMati/sounds/459884/"
+  },
+  "637533": {
+   "author": "kyles",
+   "file": "candidates/crowd-recorded/freesound-637533/freesound-637533-hq.mp3",
+   "file_sha256": "7d0ac55c43955b3533e4e894f446842ce08725722cd3e4428cf1d048def61b02",
+   "license_evidence": "the licence link on the sound page is the only Creative Commons link; read 2026-11-25",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "HQ preview MP3 (lossy); the original needs a Freesound login. Not heard by the author (the Razorline pyro strike candidates, S4-23 follow-up: nothing is wired).",
+   "preview_url": "https://cdn.freesound.org/previews/637/637533_612689-hq.mp3",
+   "provenance_note": "Page text: \"flame burst ignite bbq barbecue; recorded with Sony PCM-D50, Tascam DAP1 DAT with AT835 stereo mic, or Zoom H2\" (1.0 s, mono 48 kHz, 1.2K downloads, pack \"almost deleted\") - a recording the uploader says he made; which of the three devices is not said.",
+   "provenance_risk": "low",
+   "retrieved": "2026-11-25",
+   "title": "flame burst ignite bbq barbecue.flac",
+   "url": "https://freesound.org/people/kyles/sounds/637533/"
   },
   "645337": {
    "author": "fxcv",

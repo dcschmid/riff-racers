@@ -43,8 +43,10 @@ PIECES = {
     'con-stone-impact': dict(max_length_s=0.5, swell=False), 'con-ice-impact': dict(max_length_s=0.5, swell=False),
     # A-19 (2026-11-25): the pit limiter. Budgets are mine: an engine that runs into its limit and one that is let go again, each about a second.
     'pit-limiter-on': dict(max_length_s=1.5, swell=False), 'pit-limiter-off': dict(max_length_s=1.3, swell=False),
+    # S4-23 follow-up (2026-11-25): the strike of the riot pyro (a column of fire for about a second: the strike stage 0.25 s and the extended stage 0.85 s of the hazard)
+    'pyro-strike': dict(max_length_s=1.3, swell=False),
 }
-HEARD_NOTHING = ('pit-limiter',)                         # pieces the owner has not heard yet: no `owner_heard` in the ledger (the gate only takes heard cuts)
+HEARD_NOTHING = ('pit-limiter', 'pyro-strike')                         # pieces the owner has not heard yet: no `owner_heard` in the ledger (the gate only takes heard cuts)
 # what the owner said after hearing the set (informal; `listening` stays 'pending' because only the quality gate S4-09 may pass a listening, and `approved` stays false)
 OWNER_HEARD = {'date': '2026-11-23', 'result': 'good', 'scope': 'all seven cuts, heard as listening/crowd-recorded-1', 'wording': 'ja die sind jetzt alle gut'}
 OWNER_HEARD_ONESHOTS = {'date': '2026-11-23', 'result': 'all fit', 'scope': 'all fifteen cuts, heard as listening/pit-contact-1', 'wording': 'ja passt alles'}
@@ -103,6 +105,13 @@ CUTS = [
          note='the same recording: the last ignition cuts (24.48 to 24.81 s), then the revs fall back to idle at about 25.0 s'),
     dict(id='pit-limiter-off-r2', piece='pit-limiter-off', source='651534', start=3.00, length=1.20, fade_in=0.08, fade_out=0.25, kind='natural trimmed',
          note='a different engine (a V8, binaural, high-passed by the uploader): a throttle blip peaking at 3.4-3.6 s and falling away; the pair with the Impreza cuts is not one engine'),
+    # S4-23 follow-up: the strike of the riot pyro. Windows chosen from the 50 ms envelope and the spectrum, NOT by ear.
+    dict(id='pyro-strike-r1', piece='pyro-strike', source='637533', start=0.0, length=0.9, fade_in=0.005, fade_out=0.25, kind='natural attack',
+         note='a barbecue gas flame bursting: the loudest 0.5 s are a low whump (57 % of the energy below 250 Hz) with crackle, it falls 45 dB by 0.9 s; the fade-out is mine'),
+    dict(id='pyro-strike-r2', piece='pyro-strike', source='459884', start=0.0, length=1.1, fade_in=0.005, fade_out=0.35, kind='natural attack',
+         note='a propane flamethrower shot: it starts at its peak and the roar (mostly 250 Hz to 2 kHz) falls 13 dB in 1.1 s: a column that stands; the fade-out is mine'),
+    dict(id='pyro-strike-r3', piece='pyro-strike', source='412558', start=0.30, length=1.2, fade_in=0.02, fade_out=0.40, kind='natural',
+         note='fire taking a cardboard box: 0.1 s of quiet sizzle (-20 dB), the whoosh peaks 0.25 s into the clip and falls to -17 dB by 0.5 s, then burns on; mostly below 250 Hz (90 %)'),
 ]
 
 

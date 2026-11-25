@@ -108,6 +108,12 @@ class Rules(unittest.TestCase):
         w['accents']['core'] = ['mw_press_thud']                      # the strike of the presses
         self.assertTrue(any('mw_press_thud in zone core' in p for p in problems(w)))
         w = copy.deepcopy(RAZOR)
+        w['accents']['alley'] = ['mw_metal_clank']                    # not a cue of the alley: fine
+        self.assertEqual([], problems(w))
+        w['cue_overrides']['flame']['strike'] = ['spark_zap', 1.0]    # an override names the cue, so an accent of that sound is a false cue again
+        w['accents']['alley'] = ['mw_spark_zap']
+        self.assertTrue(any('mw_spark_zap in zone alley' in p for p in problems(w)))
+        w = copy.deepcopy(RAZOR)
         w['accents']['ring'] = ['mw_spark_zap']                       # no hazard in the ring: fine
         self.assertEqual([], problems(w))
 
@@ -158,6 +164,12 @@ class Razorline(unittest.TestCase):
         cap = max(wm.bed(IRON, z, SOUNDS, ASSETS)[0] for z in IRON['zones'])
         for z in RAZOR['zones']:
             self.assertLessEqual(wm.bed(RAZOR, z, SOUNDS, ASSETS)[0], cap + .05, z)
+
+    def test_the_pyro_strike_is_named_by_the_profile_and_waits_for_a_registered_sound(self):
+        self.assertEqual(['flame_burst', 1.05], RAZOR['cue_overrides']['flame']['strike'])
+        self.assertNotIn('cue_overrides', wm.read_json(wm.WORLDS / 'frostfire_run.json'), 'a world that does not ask is not touched')
+        self.assertNotIn('mw_flame_burst', SOUNDS, 'nothing is registered before the owner has heard a cut: the strike is still the steam hiss')
+        self.assertIn('flame_burst', wm.hazard_cues(TRACK, RAZOR)['alley'])
 
     def test_the_generated_lua_follows_the_json(self):
         lua = (wm.WORLDS / 'razorline_riot.lua').read_text()

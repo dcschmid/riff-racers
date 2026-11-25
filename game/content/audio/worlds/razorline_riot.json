@@ -103,5 +103,13 @@
   },
   "metal_routes": [
     "catwalk_cut"
-  ]
+  ],
+  "cue_overrides": {
+    "flame": {
+      "strike": [
+        "flame_burst",
+        1.05
+      ]
+    }
+  }
 }

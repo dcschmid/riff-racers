@@ -33,14 +33,19 @@ function M.cue_sound(bank,name)
         if def and def.bank==bank then return id end
     end
 end
-local function cue_set(h)
-    if h.kind=="burst" then return CUES[h.cue or "steam"] end
-    return CUES[h.kind=="press" and "press" or "piston"]
+-- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, everything else that is not a swing is a piston.
+local function set_name(h)
+    if h.kind=="burst" then return h.cue or "steam" end
+    return h.kind=="press" and "press" or "piston"
 end
+local function cue_set(h) return CUES[set_name(h)] end
 local function hazard_cues(state,session)
     local track=session.track
     if not track.timed_hazards or #track.timed_hazards==0 or not session.clock then return end
     local t,p=session.clock.time,session.karts[1]
+    -- A world profile may name its own sound for a stage of a cue set (`cue_overrides`: set -> stage -> {cue name, level}), e.g. the strike of the riot pyro of Razorline Riot. The sound is taken when the
+    -- bank has it; until the bank has it (nothing is registered before the owner has heard it) the stage plays the cue the set always had.
+    local overrides=state.config and state.config.cue_overrides
     for _,h in ipairs(track.timed_hazards) do
         local node=track.points[h.node]
         local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
@@ -53,9 +58,12 @@ local function hazard_cues(state,session)
         else
             local stage=gimmicks.stage(h,t)
             local cue=cue_set(h)[stage]
-            if memory.stage~=stage and memory.stage~=nil and cue and gain>.02 then
-                local sound_id=M.cue_sound(state.bank,cue[1])
-                if sound_id then audio.play_world(sound_id,{gain=math.min(1.5,cue[2]*gain),pan=pan});if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,cue[2]*gain)) end end
+            local over=overrides and overrides[set_name(h)]
+            over=over and over[stage]
+            if memory.stage~=stage and memory.stage~=nil and (cue or over) and gain>.02 then
+                local sound_id,level=over and M.cue_sound(state.bank,over[1]),over and over[2]
+                if not sound_id and cue then sound_id,level=M.cue_sound(state.bank,cue[1]),cue[2] end
+                if sound_id then audio.play_world(sound_id,{gain=math.min(1.5,level*gain),pan=pan});if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,level*gain)) end end
                 if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6}) end
             end
             memory.stage=stage

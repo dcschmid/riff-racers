@@ -110,6 +110,41 @@ class Gate(unittest.TestCase):
             self.assertEqual(len({c['piece'] for c in ag.approved_cuts()}), result['sounds'])
             self.assertNotIn('pit_limiter', copies[2].read_text(encoding='utf-8'))
 
+    def test_a_heard_pyro_strike_would_become_a_registered_ambience_sound_of_the_right_bank(self):
+        """S4-23 follow-up: the pyro strike is ready but empty. The day the owner has heard a cut, the gate writes the sound the cue override of razorline_riot.json looks for: the bank of the world's own ambience
+        (metal_world_1), the category ambience, one entry with the heard cuts as variants. Run in a temporary tree with the heard result put into the ledger rows by hand (nothing of the repository changes)."""
+        import shutil
+        import recorded_sources
+        if not recorded_sources.source_file(recorded_sources.store_root(), '637533').exists():
+            self.skipTest('candidate store not present on this machine')
+        cuts = [dict(c, owner_heard={'result': 'good', 'date': 'test'}) for c in json.loads(recorded_sources.MANIFEST.read_text())['cuts'] if c['piece'] == 'pyro-strike']
+        self.assertEqual(3, len(cuts))
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = (ag.RECIPES, ag.REGISTRY, ag.SOUNDS, ag.approved_cuts)
+            copies = []
+            for src in saved[:3]:
+                dst = Path(tmp) / src.name
+                shutil.copy2(src, dst)
+                copies.append(dst)
+            ag.RECIPES, ag.REGISTRY, ag.SOUNDS = copies
+            ag.approved_cuts = lambda: cuts
+            try:
+                result = ag.apply_sfx(root=Path(tmp))
+            finally:
+                ag.RECIPES, ag.REGISTRY, ag.SOUNDS, ag.approved_cuts = saved
+            sounds = json.loads(copies[2].read_text())
+            entry = sounds['mw_flame_burst']
+            self.assertEqual(('metal_world_1', 'ambience', 1, 65), (entry['bank'], entry['category'], entry['max_voices'], entry['priority']))
+            self.assertEqual(['/assets/audio/processed/worlds/metal_world_1/flame_burst_r%d.wav' % n for n in (1, 2, 3)], entry['variants'])
+            self.assertEqual((0.98, 1.02), (entry['pitch_min'], entry['pitch_max']))
+            self.assertEqual({'pyro-strike': 3}, {m: sum(1 for c in cuts if c['piece'] == m) for m in ('pyro-strike',)})
+            self.assertEqual(1, result['sounds'])
+            recipes = json.loads(copies[0].read_text())
+            self.assertEqual(3, sum(1 for r in recipes if r['output'].endswith(tuple('flame_burst_r%d.wav' % n for n in (1, 2, 3)))))
+            packs = {p['id'] for p in json.loads(copies[1].read_text())['packs']}
+            self.assertTrue({'audio-fs-637533', 'audio-fs-459884', 'audio-fs-412558'} <= packs)
+        self.assertNotIn('mw_flame_burst', ag.SOUNDS.read_text(), 'the game itself knows no such sound')
+
     def test_alternation_is_native_for_the_effects(self):
         sounds = json.loads(ag.SOUNDS.read_text())
         counts = {'pit_wheel_off': 3, 'pit_wheel_laydown': 3, 'pit_wheel_fit': 3, 'wall_stone_hit': 3, 'wall_ice_hit': 3, 'crowd_start_swell': 2, 'crowd_last_lap_swell': 2, 'crowd_finish_swell': 2}
