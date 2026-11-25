@@ -11,6 +11,7 @@
 -- without a pan and even when its crew was not shown (the picture shows the nearest two services only), and a request for a stop made no sound at all.
 local audio=require "game.core.audio.service"
 local motion=require "game.core.racers.service_motion"
+local viewers=require "game.core.environment.viewers"
 local listener_model=require "game.core.audio.listener"
 local M={}
 -- ---- the markers of the service, read off the visible motion -----------------------------------------------------------------------------------------------------------------------------------------
@@ -57,27 +58,31 @@ M.RANGE=32                             -- m
 M.AUDIBLE=.02                          -- a crew whose level is below this is not played (a voice for a sound nobody hears; the linear curve reaches it at 30.6 m)
 M.AI_PRIORITY=50                       -- the voice priority of another racer's crew (the sounds' own is 70: the player's crew, collisions and the like are kept when the category is full)
 M.LATE=.25                             -- s: a moment is played at most this late; a service that is first seen at 0.8 plays nothing of 0.14 to 0.76 (a restart, a hitch), never all at once
-M.VISIBLE_RANGE,M.VISIBLE_SERVICES,M.VISIBLE_LANE=90,2,36          -- the rule of racers/pit_service.lua M.step: a crew is shown for the nearest two services within 90 m of the followed kart that are less than 36 m from their bay
+M.VISIBLE_RANGE,M.VISIBLE_SERVICES,M.VISIBLE_LANE=90,2,36          -- the rule of racers/pit_service.lua M.step: a crew is shown for the nearest two services within 90 m of a viewer (a camera's kart, viewers.lua) that are less than 36 m from their bay
 local ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}
--- The services whose crew is on the screen: kart index -> distance (m) to the followed kart. An AI service whose crew is not shown is not heard (a sound would suggest a crew that is not there).
+-- The services whose crew is on the screen: kart index -> distance (m) to the followed kart (the listener). An AI service whose crew is not shown is not heard (a sound would suggest a crew that is not there).
+-- "Shown" follows pit_service.lua (S4-E5, A-18): the two nearest services within 90 m of the karts a camera looks at (viewers.lua: the capture target, else every human kart, else kart 1), by the distance to
+-- the NEAREST of them; the distance that is returned (for the gain of another racer's crew) is the one to the listener.
+local scratch={}
 function M.visible(session)
     local list={}
     local focus=session.karts[session.devcap_target or 1]
     if not focus then return {} end
+    local seen,n=viewers.list(session,scratch)
     for i,k in ipairs(session.karts) do
         local p=k.pit
         if p and ACTIVE[p.state] and (p.bay or 0)>0 and (p.stop or 0)-(p.s or 0)<M.VISIBLE_LANE then
-            local d=(k.x-focus.x)^2+(k.z-focus.z)^2
-            if d<M.VISIBLE_RANGE^2 then list[#list+1]={i=i,d=d} end
+            local d=viewers.d2(seen,n,k.x,k.z)
+            if d<M.VISIBLE_RANGE^2 then list[#list+1]={i=i,d=d,listener=(k.x-focus.x)^2+(k.z-focus.z)^2} end
         end
     end
     table.sort(list,function(a,b) return a.d<b.d end)
     local keep={}
-    for n=1,math.min(M.VISIBLE_SERVICES,#list) do keep[list[n].i]=math.sqrt(list[n].d) end
+    for r=1,math.min(M.VISIBLE_SERVICES,#list) do keep[list[r].i]=math.sqrt(list[r].listener) end
     return keep
 end
--- gain and pan of a crew for the listener (the followed kart). A crew is heard only where the picture shows it, the player's own included: in a co-op race the crew of the second human is created only near
--- the first kart (pit_service.lua), so the second human hears nothing of a service that has no crew on the screen (a sound for a crew that is not there would suggest one).
+-- gain and pan of a crew for the listener (the followed kart). A crew is heard only where the picture shows it, the player's own included (a sound for a crew that is not there would suggest one). Since S4-E5
+-- the picture shows the second human's crew on ITS screen wherever that kart is, so it is heard too: the player's own crew is at the player's level and not panned, whoever's it is.
 local function placed(session,i,human,visible)
     if not visible[i] then return 0,0 end
     if human then return M.HUMAN_GAIN,0 end
@@ -128,11 +133,14 @@ end
 M.LIMITER={on="pit_limiter_on",off="pit_limiter_off"}
 M.LIMITER_GAIN=M.HUMAN_GAIN
 M.LIMITED={PIT_SPEED_LIMITED=true,PIT_APPROACH=true,PIT_WAITING=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true,PIT_EXIT=true,PIT_MERGE=true}
-local function limiter_counts() return {on=0,off=0,silent=0,refused=0} end
+-- the states a kart ENTERS the limit in; a kart first seen deeper in the lane (a staged probe, a restored state) is bound by the limit without having engaged it just now: it makes no engage sound but is released at the end
+M.ENGAGING={PIT_SPEED_LIMITED=true,PIT_APPROACH=true,PIT_WAITING=true}
+local function limiter_counts() return {on=0,off=0,silent=0,refused=0,joined=0} end
 local function limiter_step(state,mine,i,rec,now)
     local phase,which=rec.limiter,nil
     if phase==nil then
-        if M.LIMITED[now] and now~="PIT_MERGE" then rec.limiter="on";which="on" end
+        if M.ENGAGING[now] then rec.limiter="on";which="on"
+        elseif M.LIMITED[now] and now~="PIT_MERGE" then rec.limiter="on";mine.limiter.joined=mine.limiter.joined+1 end
     elseif phase=="on" then
         if now=="PIT_MERGE" or not M.LIMITED[now] then rec.limiter="done";which="off" end
     elseif not M.LIMITED[now] then rec.limiter=nil end            -- released: back on the track, the next stop engages again

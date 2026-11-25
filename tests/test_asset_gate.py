@@ -87,6 +87,29 @@ class Gate(unittest.TestCase):
                 self.assertTrue(music.project_generated(registry[r['source_ref']]), r['asset_id'])
                 self.assertEqual(r['seed'], str(registry[r['source_ref']]['seed']))
 
+    def test_the_gate_is_idempotent_and_skips_a_moment_nobody_has_heard(self):
+        """A-19: the limiter moments are in MOMENTS but have no heard cut; running the gate must neither fail on them nor register their sounds nor reorder the files."""
+        import shutil
+        self.assertIn('pit-limiter-on', ag.MOMENTS)
+        self.assertIn('pit-limiter-off', ag.MOMENTS)
+        self.assertFalse([c for c in ag.approved_cuts() if c['piece'].startswith('pit-limiter')])
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = (ag.RECIPES, ag.REGISTRY, ag.SOUNDS)
+            copies = []
+            for src in saved:
+                dst = Path(tmp) / src.name
+                shutil.copy2(src, dst)
+                copies.append(dst)
+            ag.RECIPES, ag.REGISTRY, ag.SOUNDS = copies
+            try:
+                result = ag.apply_sfx()
+            finally:
+                ag.RECIPES, ag.REGISTRY, ag.SOUNDS = saved
+            for src, dst in zip(saved, copies):
+                self.assertEqual(src.read_bytes(), dst.read_bytes(), '%s changes when the gate runs again' % src.name)
+            self.assertEqual(len({c['piece'] for c in ag.approved_cuts()}), result['sounds'])
+            self.assertNotIn('pit_limiter', copies[2].read_text(encoding='utf-8'))
+
     def test_alternation_is_native_for_the_effects(self):
         sounds = json.loads(ag.SOUNDS.read_text())
         counts = {'pit_wheel_off': 3, 'pit_wheel_laydown': 3, 'pit_wheel_fit': 3, 'wall_stone_hit': 3, 'wall_ice_hit': 3, 'crowd_start_swell': 2, 'crowd_last_lap_swell': 2, 'crowd_finish_swell': 2}

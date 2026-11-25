@@ -1,6 +1,7 @@
 -- Two nearby services at most (8 skinned mechanics + 8 spare wheels).
 -- Distant services retain gameplay; this is bounded presentation, like crowd culling.
 local motion=require "game.core.racers.service_motion"
+local viewers=require "game.core.environment.viewers"
 local M={}
 local ACTIVE={PIT_APPROACH=true,PIT_STOPPED=true,PIT_SERVICING=true,PIT_RELEASE=true}
 local function model_url(id) return msg.url(nil,id,"model") end
@@ -62,12 +63,15 @@ local function bay_pose(session,k)
 end
 function M.step(state,session)
     if not session.pit then return end
-    local focus=session.karts[session.devcap_target or 1]
+    -- S4-E5 (A-18): "nearby" is measured from the karts a camera looks at (game/core/environment/viewers.lua, the rule of Sprint 3's AP-19): the capture target, else every human kart (in co-op
+    -- split screen both, so the second human's own service has a crew on ITS screen wherever that kart is), else kart 1. Alone, or with a capture target, that is exactly the one kart it always was.
+    local list,n=viewers.list(session,state.viewers)
+    state.viewers=list
     local selected={}
     for i,k in ipairs(session.karts) do
         local p=k.pit
         if p and ACTIVE[p.state] and p.bay>0 and p.stop-p.s<36 then
-            local d=(k.x-focus.x)^2+(k.z-focus.z)^2
+            local d=viewers.d2(list,n,k.x,k.z)
             if d<90^2 then selected[#selected+1]={i=i,d=d} end
         end
     end

@@ -46,6 +46,9 @@ MOMENTS = {
     'pit-wheel-fit': dict(sound='pit_wheel_fit', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels fitted (service from 0.56)', gap='GM-PIT-06'),
     'con-stone-impact': dict(sound='wall_stone_hit', folder='kart/collision', gain=0.574, positional=False, max_voices=1, priority=60, cooldown=0.25, pack='contact', target='S4-19: collision on a stone wall material', gap='GM-CON-04'),
     'con-ice-impact': dict(sound='wall_ice_hit', folder='kart/collision', gain=0.574, positional=False, max_voices=1, priority=60, cooldown=0.25, pack='contact', target='S4-19: collision on an ice wall material', gap='GM-CON-04'),
+    # A-19 (2026-11-25): the pit limiter. READY BUT EMPTY: both pieces have candidates and no heard cut, so `apply_sfx` writes nothing for them (see `heard` in `apply_sfx`) until the owner's listening result is in the ledger
+    'pit-limiter-on': dict(sound='pit_limiter_on', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart engages the lane limit (first limited state, PIT_SPEED_LIMITED)', gap='GM-PIT-02'),
+    'pit-limiter-off': dict(sound='pit_limiter_off', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart is released from the lane limit (PIT_MERGE)', gap='GM-PIT-10'),
     'crowd-start': dict(sound='crowd_start_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell at the start (race.go_serial edge)', gap='GM-AMB-06'),
     'crowd-last-lap': dict(sound='crowd_last_lap_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell on the final-lap edge', gap='GM-AMB-06'),
     'crowd-finish': dict(sound='crowd_finish_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell when a driver finishes', gap='GM-AMB-06'),
@@ -137,19 +140,25 @@ def apply_sfx(root=ROOT, store=None):
             shutil.copy2(rs.source_file(store, sid), target)
         if sha256_file(target) != src['file_sha256']:
             raise SystemExit('%s: source differs from the register (sha256)' % sid)
-    packs = [p for p in registry['packs'] if not p['id'].startswith('audio-fs-')]
-    registry['packs'] = packs + [registry_pack(sid, sources[sid], outs) for sid, outs in by_source.items() if 'zip' not in sources[sid]]
+    # the audio-fs-* packs are rewritten IN PLACE (a pack that is already there keeps its position, a new one is appended, one without an approved cut any more is dropped): running the gate twice changes nothing
+    fresh = {'audio-fs-%s' % sid: registry_pack(sid, sources[sid], outs) for sid, outs in by_source.items() if 'zip' not in sources[sid]}
+    packs = [fresh.pop(p['id']) if p['id'] in fresh else p for p in registry['packs'] if not p['id'].startswith('audio-fs-') or p['id'] in fresh]
+    registry['packs'] = packs + list(fresh.values())
     for p in registry['packs']:
         if p['id'] == 'audio-impact-sounds':                              # the Kenney zip: list what the approved exports take from it
             p['runtime_outputs'] = sorted(set(p.get('runtime_outputs', [])) | {o for sid, outs in by_source.items() if 'zip' in sources[sid] for o in outs})
     # sounds.json: one entry per moment, the approved cuts as variants (rotation is the allocator's job)
+    heard = {c['piece'] for c in cuts}
     for piece, m in MOMENTS.items():
+        if piece not in heard:                                           # a moment nobody has listened to yet gets NO entry: the game does not know the sound and its trigger stays silent
+            sounds.pop(m['sound'], None)
+            continue
         variants = ['/' + output_path(c) for c in sorted((c for c in cuts if c['piece'] == piece), key=variant_name)]
         sounds[m['sound']] = sound_entry(piece, variants)
     write_json(RECIPES, keep + new_recipes, True)
     write_json(REGISTRY, registry, False)
     write_json(SOUNDS, sounds, True)
-    return {'recipes': len(new_recipes), 'sources': len(by_source), 'sounds': len(MOMENTS)}
+    return {'recipes': len(new_recipes), 'sources': len(by_source), 'sounds': len(heard)}
 
 
 MUSIC = ROOT / 'game/content/audio/music.json'

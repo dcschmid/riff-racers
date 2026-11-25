@@ -248,7 +248,7 @@
   }
  },
  "staged": {
-  "note": "S4-20: services STAGED in the real engine the way the QA fixture pit_queue stages one (a kart in PIT_SERVICING in a bay; the real manager, the real crew and the audio run it): crews = four racers in four bays at once, the player 8 m beside the first (the picture shows the nearest two); coop_near / coop_far = a real co-op race, the SECOND human serviced in the last bay, the first human 12 m / 179 m away",
+  "note": "S4-20: services STAGED in the real engine the way the QA fixture pit_queue stages one (a kart in PIT_SERVICING in a bay; the real manager, the real crew and the audio run it): crews = four racers in four bays at once, the player 8 m beside the first (the picture shows the nearest two); coop_near / coop_far = a real co-op race, the SECOND human serviced in the last bay, the first human 12 m / 179 m away | 2026-11-25 (S4-E5, A-18): coop_near and coop_far re-recorded on the archive with pit_service.lua measuring the distance from the kart of EVERY camera: the second human is heard at 179 m too (before: 0 sounds, 6 marks unseen).",
   "crews": {
    "distances_to_the_player_m": {
     "3": 8.0,
@@ -494,13 +494,90 @@
     "cancels": 0,
     "picks": 0
    },
-   "errors": 0
+   "errors": 0,
+   "limiter": {
+    "edges": [],
+    "counts": {
+     "on": 0,
+     "off": 0,
+     "silent": 0,
+     "refused": 0,
+     "joined": 1
+    }
+   }
   },
   "coop_far": {
    "distances_to_the_player_m": {
     "2": 179.0
    },
-   "cues": [],
+   "cues": [
+    {
+     "t": 0.867,
+     "kart": 2,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 2,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 2,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 2,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 2,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 2,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    }
+   ],
    "requests": [
     {
      "t": 0.317,
@@ -512,15 +589,25 @@
    ],
    "counts": {
     "services": 1,
-    "cues": 0,
+    "cues": 6,
     "late": 0,
-    "unseen": 6,
+    "unseen": 0,
     "far": 0,
     "requests": 1,
     "cancels": 0,
     "picks": 0
    },
-   "errors": 0
+   "errors": 0,
+   "limiter": {
+    "edges": [],
+    "counts": {
+     "on": 0,
+     "off": 0,
+     "silent": 0,
+     "refused": 0,
+     "joined": 1
+    }
+   }
   }
  },
  "natural": {
@@ -1136,7 +1223,27 @@
     ]
    }
   ],
-  "errors": 0
+  "errors": 0,
+  "limiter": {
+   "edges": [
+    {
+     "t": 2.767,
+     "kart": 2,
+     "event": "on",
+     "state": "PIT_SPEED_LIMITED",
+     "registered": false,
+     "granted": false
+    },
+    {
+     "t": 24.517,
+     "kart": 2,
+     "event": "off",
+     "state": "PIT_MERGE",
+     "registered": false,
+     "granted": false
+    }
+   ]
+  }
  },
  "menu": {
   "note": "S4-21 follow-up: the PLAYER's kart is serviced (4.0 s) and in the middle of the service (0.500) the shell is sent the command of the pause menu's \"main menu\" (ui_command main_menu): the race is unloaded; AUDIO_STOP is the audio session's teardown, MUSIC_RESET the music context's reset when the menu music takes over. The first AUDIO_STOP / MUSIC_RESET pair belongs to the start of the run",
@@ -1175,8 +1282,9 @@
    "on": 0,
    "off": 0,
    "silent": 2,
-   "refused": 0
+   "refused": 0,
+   "joined": 0
   },
-  "recorded": "pit_stop_run.py run --scenario pitstop, 2026-11-25, on the archive built from the A-19 working tree"
+  "recorded": "pit_stop_run.py run --scenario pitstop, 2026-11-25, on the archive built from the A-18/A-19 working tree"
  }
 }

@@ -70,8 +70,12 @@ local function kart(x,z,state,service,duration,extra)
     return k
 end
 local function world(karts,humans)
-    local participants={};for i=1,#karts do participants[i]={type=humans and humans[i] and "human" or "ai"} end
-    return {karts=karts,participants=participants}
+    local participants,viewers={}, {}
+    for i=1,#karts do
+        participants[i]={type=humans and humans[i] and "human" or "ai"}
+        if humans and humans[i] then viewers[#viewers+1]={entrant_id=i} end        -- session.humans of the real session: one entry per human, the kart it drives
+    end
+    return {karts=karts,participants=participants,humans=viewers}
 end
 -- one service of kart `i` stepped at 60 Hz from service 0 to 1 (and held at 1 for a second, as a held release does)
 local function serve(r,s,i,duration,hold)
@@ -183,49 +187,41 @@ do
     check(pit.AUDIBLE==.02 and pit.AI_GAIN*(1-30/32)>=pit.AUDIBLE and pit.AI_GAIN*(1-31/32)<pit.AUDIBLE,"the floor (0.02) cuts between 30 and 31 m")
     r.done()
 end
--- the player's crew follows the picture too: in a co-op race the second human's crew is created only near the first kart (pit_service.lua), so a second human far away hears nothing of a crew that is not there
+-- the player's crew follows the picture, and since S4-E5 (A-18) the picture follows EVERY human's camera: the second human's crew is created wherever that kart is
 do
     local r=rig()
     local s=world({kart(0,0),kart(500,0,"PIT_SERVICING",0,3)},{true,true})
     for f=0,90 do s.karts[2].pit.service=.3*f/90;pit.step(r.state,s) end
-    check(#r.cues==0 and r.state.pit_audio.counts.unseen>=2,"the second human's service 500 m from the first kart: no crew in the picture, no sound ("..#r.cues.." sounds, "..r.state.pit_audio.counts.unseen.." unseen)")
-    check(#r.hooks==1 and r.hooks[1].active==true,"(the music still gives way: a human's service is a human's service)")
+    local owners={};for _,c in ipairs(r.cues) do owners[c.owner]=true end
+    check(#r.cues==2 and owners[2] and near(r.cues[1].gain,.75) and r.cues[1].pan==0 and r.state.pit_audio.counts.unseen==0,"the second human's service 500 m from the first kart has its crew on its own screen and is heard at the player's level ("..#r.cues.." sounds, "..r.state.pit_audio.counts.unseen.." unseen)")
+    check(#r.hooks==1 and r.hooks[1].active==true,"(and the music gives way, as for every human's service)")
+    r.done()
+    -- the same scene with the second kart an AI: nobody looks there, no crew, no sound (what the picture shows is what the sound says)
+    r=rig()
+    s=world({kart(0,0),kart(500,0,"PIT_SERVICING",0,3)},{true,false})
+    for f=0,90 do s.karts[2].pit.service=.3*f/90;pit.step(r.state,s) end
+    check(#r.cues==0 and r.state.pit_audio.counts.unseen>=2,"an AI service 500 m from the only viewer: no crew in the picture, no sound ("..#r.cues.." sounds, "..r.state.pit_audio.counts.unseen.." unseen)")
     r.done()
     r=rig()
     s=world({kart(0,0),kart(40,0,"PIT_SERVICING",0,3)},{true,true})
     for f=0,90 do s.karts[2].pit.service=.3*f/90;pit.step(r.state,s) end
-    local owners={};for _,c in ipairs(r.cues) do owners[c.owner]=true end
+    owners={};for _,c in ipairs(r.cues) do owners[c.owner]=true end
     check(#r.cues==2 and owners[2] and near(r.cues[1].gain,.75) and near(r.cues[1].pan,0),"the second human 40 m from the first kart, crew in the picture: its service at the player's level ("..#r.cues..")")
     r.done()
-end
--- an AI crew on the other side pans the other way
-do
-    local r=rig()
-    local s=world({kart(0,0),kart(-12,0,"PIT_SERVICING",.3,3)},{true})
-    s.karts[2].pit.service=.28;pit.step(r.state,s)
-    check(r.cues[1].pan>0,"an AI crew on the player's right pans right ("..string.format("%.2f",r.cues[1].pan)..")")
+    -- a capture target looks at that kart only (as before): the second human's far service is not in ITS picture
+    r=rig()
+    s=world({kart(0,0),kart(500,0,"PIT_SERVICING",0,3)},{true,true})
+    s.devcap_target=1
+    for f=0,90 do s.karts[2].pit.service=.3*f/90;pit.step(r.state,s) end
+    check(#r.cues==0,"with a capture target on kart 1 the far service is not shown, so not heard")
+    r.done()
+    -- a service near the SECOND human's kart (an AI at its bay) is in the picture of the second human: shown, and heard by distance to the listener (the first kart, far: nothing)
+    r=rig()
+    s=world({kart(0,0),kart(400,0),kart(405,0,"PIT_SERVICING",0,3)},{true,true,false})
+    for f=0,90 do s.karts[3].pit.service=.3*f/90;pit.step(r.state,s) end
+    check(#r.cues==0 and r.state.pit_audio.counts.far==2 and r.state.pit_audio.counts.unseen==0,"an AI crew in the second human's picture but 405 m from the listener is shown and too far to be heard (far "..r.state.pit_audio.counts.far..", unseen "..r.state.pit_audio.counts.unseen..")")
     r.done()
 end
--- the player's own request, its withdrawal and the next set (pit/manager.lua: PIT_REQUESTED, back to RACING; a pick changes while the lane has the racer); an AI request makes no sound
-do
-    local r=rig()
-    local s=world({kart(0,0),kart(30,0)},{true})
-    pit.step(r.state,s)
-    s.karts[1].pit.state="PIT_REQUESTED";s.karts[2].pit.state="PIT_REQUESTED";pit.step(r.state,s)
-    check(#r.ui==1 and r.ui[1].id=="confirm" and r.state.pit_audio.counts.requests==1,"a request of the player is one confirm; the AI's is silent")
-    pit.step(r.state,s);pit.step(r.state,s)
-    check(#r.ui==1,"and it is not repeated while it stands")
-    s.karts[1].pit.state="RACING";pit.step(r.state,s)
-    check(#r.ui==2 and r.ui[2].id=="back" and r.state.pit_audio.counts.cancels==1,"a request taken back is one back")
-    s.karts[1].pit.state="PIT_ENTRY";pit.step(r.state,s)
-    check(#r.ui==3 and r.ui[3].id=="confirm","a kart at the mouth of the lane is already in PIT_ENTRY when the audio first sees it: that is a request as well")
-    s.karts[1].pit.pick="dry";pit.step(r.state,s)
-    s.karts[1].pit.pick="wet";pit.step(r.state,s)
-    check(#r.ui==4 and r.ui[4].id=="navigate" and r.state.pit_audio.counts.picks==1,"choosing the next set in the lane is one navigate (the first pick is no change)")
-    check(r.state.pit_audio.counts.cues==0 and #r.cues==0,"none of it is a crew sound")
-    r.done()
-end
-
 -- 4b. the rule of the picture, RUN: pit_service.lua M.step on random scenes creates a crew for exactly the services that pit.visible names (the rule stands in both files; this is the proof that it is one)
 do
     local created=0
@@ -240,7 +236,7 @@ do
     local seed=20241125
     local function rnd() seed=(seed*1103515245+12345)%2147483648;return seed/2147483648 end
     local states={"RACING","PIT_REQUESTED","PIT_ENTRY","PIT_APPROACH","PIT_WAITING","PIT_STOPPED","PIT_SERVICING","PIT_RELEASE","PIT_EXIT","PIT_MERGE"}
-    local compared,shown,hidden=0,0,0
+    local compared,shown,hidden,coop=0,0,0,0
     for scene=1,600 do
         local karts,entries={}, {}
         local count=2+math.floor(rnd()*11)
@@ -251,6 +247,11 @@ do
             entries[i]={wheels={1,2,3,4},wheel_factories={"a","b","c","d"},anchors={{-.9,.3,1.2},{.9,.3,1.2},{-.9,.3,-1.2},{.9,.3,-1.2}},kart_scale=1,compound="dry"}
         end
         local session={karts=karts,pit={anchors={bays={{x=0,z=0,yaw=0},{x=5,z=0,yaw=0},{x=10,z=0,yaw=0},{x=15,z=0,yaw=0}}}},track={pitlane={segments={}}},world={environment={sky={.1,.2,.3}}},devcap_target=rnd()<.3 and math.floor(1+rnd()*count) or nil}
+        if rnd()<.5 then                                        -- a co-op scene: two humans (entrant ids as in the real session), the cameras look at both
+            local a,b=1,2+math.floor(rnd()*(count-1))
+            session.humans={{entrant_id=a},{entrant_id=b}}
+            coop=coop+1
+        end
         service.step({entries=entries},session)
         local expect=pit.visible(session)
         for i=1,count do
@@ -260,6 +261,7 @@ do
         end
     end
     check(shown>=200 and hidden>=3000,"the random scenes hold both: "..shown.." services in the picture, "..hidden.." karts without a crew ("..compared.." compared)")
+    check(coop>=200,"and a good share of them are co-op scenes ("..coop..")")
     go=real_go;package.loaded["game.core.racers.pit_service"]=nil
 end
 
@@ -543,6 +545,12 @@ do
         local s2=world({kart(0,0)},{true})
         drive(r2,s2,1,{"PIT_MERGE","PIT_MERGE","RACING","RACING"})
         check(#r2.edges==0,"a kart first seen in PIT_MERGE makes no edge")
+        -- a kart first seen in the middle of a service (a staged probe, a restored state) is bound by the limit but engages nothing; it is released at PIT_MERGE
+        local r4=limiter_rig()
+        local s4=world({kart(0,0)},{true})
+        drive(r4,s4,1,{"PIT_SERVICING","PIT_SERVICING","PIT_RELEASE","PIT_EXIT","PIT_MERGE","RACING"})
+        check(#r4.edges==1 and r4.edges[1].event=="off" and r4.edges[1].state=="PIT_MERGE" and r4.state.pit_audio.limiter.joined==1,"a kart first seen in PIT_SERVICING engages nothing (counted as joined) and is released at PIT_MERGE ("..#r4.edges.." edges)")
+        r4.done()
         -- a request taken back before the lane never engages
         local r3=limiter_rig()
         local s3=world({kart(0,0)},{true})

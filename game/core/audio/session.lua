@@ -150,7 +150,7 @@ function M.step(state,session,dt)
         local pc=state.pit_audio and state.pit_audio.counts
         if pc then print(string.format("AUDIO_PIT_COUNTS services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d",pc.services,pc.cues,pc.heard,pc.refused,pc.masked,pc.taken,pc.late,pc.unseen,pc.far,pc.requests,pc.cancels,pc.picks)) end
         local lc=state.pit_audio and state.pit_audio.limiter
-        if lc then print(string.format("AUDIO_LIMITER_COUNTS on=%d off=%d silent=%d refused=%d",lc.on,lc.off,lc.silent,lc.refused)) end
+        if lc then print(string.format("AUDIO_LIMITER_COUNTS on=%d off=%d silent=%d refused=%d joined=%d",lc.on,lc.off,lc.silent,lc.refused,lc.joined)) end
         if state.feedback2 then local h2=state.feedback2.contacts.counts;print(string.format("AUDIO_HITS2 events=%d episodes=%d hits=%d walls=%d karts=%d deduped=%d held=%d",h2.events,h2.episodes,h2.hits,h2.walls,h2.karts,h2.deduped,h2.held)) end
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide

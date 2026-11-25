@@ -18,7 +18,7 @@ Stand: 2026-11-25, Basis `bf3f368`, Branch `feat/sprint4-audio-forge`. Der Vertr
 | Räder (GM-PIT-05 / 06, seit S4-09 registriert) | stumm | `pit_wheel_off`, `pit_wheel_laydown`, `pit_wheel_fit` an ihren Marken |
 | Ein Service, der erst bei 0,8 gesehen wird | **3 Klänge in einem Bild** (beide Schlüssel und die Montage) | 2 (nur was höchstens 0,25 s zurückliegt), 4 als `late` gezählt |
 | Fremde Mannschaft bei 20 m | Pegel 0,17 (linear), **kein Schwenk**, auch wenn das Bild sie nicht zeigt | **0,17 (unverändert, linear)**, mit Schwenk, **nur wenn sie im Bild steht**, unter 0,02 stumm |
-| Der zweite Mensch im Co-op | immer zu hören | nur, wo seine Mannschaft im Bild steht (in der Engine: 12 m vom ersten Kart 6 Klänge, 179 m keiner) |
+| Der zweite Mensch im Co-op | immer zu hören | nur, wo seine Mannschaft im Bild steht (in der Engine: 12 m vom ersten Kart 6 Klänge, 179 m keiner). **Überholt durch S4-E5 (§18): seine Mannschaft steht auf seinem Bild, wo auch sein Kart ist; in der Engine 6 Klänge auch 150 m vom ersten Kart** |
 | Boxenwunsch des Spielers | kein Ton | `confirm`; Rücknahme `back`; Satzwahl `navigate` |
 | Freigabe der Musik beim ersten Bild | ein überflüssiger `duck`-Aufruf (`nil ~= false`) | keiner |
 | Lautheit der Radklänge (Spreizung der Varianten) | 4,3 / 6,2 / 6,4 LU | unter 0,6 LU, alle bei −31,3 LU |
@@ -110,10 +110,10 @@ Siehe §2; Hörproben `build/audio-evidence-s420/stop-old.wav` / `stop-new.wav` 
 ## 7. Risiken und offene Punkte
 
 * **Nicht gehört.** Lage und Pegel der sechs Klänge zusammen (der Sitz-Klang und das Anziehen liegen 0,04 bis 0,08 s auseinander; das Bild zeigt die Werkzeuge erst zwei Hundertstel nach dem Sitz), die neuen Pegel der Radklänge (+0,1 bis +6,5 dB, −1,6 und −2,2 dB bei zwei Ablege-Varianten), die tiefere Kurve fremder Mannschaften (ab 10 m leiser als vorher) sind `NOT TESTED` am Ohr.
-* **Co-op:** die Mannschaft des zweiten Menschen entsteht nur nahe dem ersten Kart (`pit_service.lua`); dann ist auch der Ton stumm; ein Co-op-Stopp in der Engine `NOT TESTED`.
+* **Co-op:** die Mannschaft des zweiten Menschen entstand nur nahe dem ersten Kart (`pit_service.lua`); dann war auch der Ton stumm. **Überholt: A-18 ist mit S4-E5 entschieden (§18).**
 * **Mehrere gleichzeitige Gegner-Services:** die Regel „nur die sichtbare Mannschaft“ ist an der Sitzung getestet (vier Services), in der Engine nur mit **einer** fremden Mannschaft gemessen.
 * **Die Regel des Bildes steht zweimal** (`pit_service.lua` und `pit.lua`); der Test `PictureRules` hält die Zahlen beider Dateien gleich, eine gemeinsame Funktion wäre sauberer (Anforderung in Vertrag §7).
-* **`groove_ready` bei der Freigabe** bleibt (Bestand): ein Belohnungston als Signal „los“. Wenn er stört, ist eine Entscheidung (A-17) nötig.
+* **`groove_ready` bei der Freigabe** bleibt (Bestand): ein Belohnungston als Signal „los“. **A-17 ist entschieden: er bleibt (§18.2).**
 * **Kein Nachweis über viele natürliche Stopps:** das Rennen der Probe enthielt keinen KI-Stopp; die KI-Stopps der Fixtures sind gestellt.
 
 ## 8. Befehle und Rollback
@@ -242,14 +242,14 @@ Die Klänge liegen also **nie nach dem Bild** (Grenze −0,5 Bilder), höchstens
 
 Gemeint war: zuerst freie CC0-Pakete suchen, dann das, was ohne dein Gehör möglich ist, vorbereiten. **Nichts davon ist im Spiel hörbar.** Es gibt jetzt vier ungehörte Kandidaten und einen Auslöser, der stumm bleibt, bis ein Klang registriert ist.
 
-**17.1 Der Auslöser (`game/core/audio/pit.lua`, `limiter_step`; VERIFIED in der Engine).** Der Limiter ist die Geschwindigkeitsgrenze der Gasse (`pit/manager.lua M.cap`). Das **eigene** Kart eines Menschen (Co-op: beide) rastet ein beim **ersten Schritt in einem begrenzten Zustand** (`PIT_SPEED_LIMITED` oder, wenn dieser Schritt nicht gesehen wurde, der nächste: `PIT_APPROACH`, `PIT_WAITING`, …) und löst sich beim **ersten Schritt von `PIT_MERGE`** (oder, wenn die Gasse anders verlassen wird, beim Verlassen der begrenzten Zustände). Ein Kart, das zuerst in `PIT_MERGE` gesehen wird, rastet nichts ein und löst nichts; eine zurückgenommene Anfrage vor der Gasse macht keine Kante; der zweite Stopp rastet wieder ein. Gegner machen nichts. **`PIT_SPEED_LIMITED` ist in der Engine nur einen Schritt lang** (2,47 s, `PIT_APPROACH` 0,01 s später); deshalb ist die Kante „der erste begrenzte Zustand“ und nicht der Zustand selbst.
+**17.1 Der Auslöser (`game/core/audio/pit.lua`, `limiter_step`; VERIFIED in der Engine).** Der Limiter ist die Geschwindigkeitsgrenze der Gasse (`pit/manager.lua M.cap`). Das **eigene** Kart eines Menschen (Co-op: beide) rastet ein beim **ersten Schritt in einem Einfahrtszustand** (`PIT_SPEED_LIMITED` oder, wenn dieser Schritt nicht gesehen wurde, der nächste: `PIT_APPROACH`, `PIT_WAITING`) und löst sich beim **ersten Schritt von `PIT_MERGE`** (oder, wenn die Gasse anders verlassen wird, beim Verlassen der begrenzten Zustände). Ein Kart, das zuerst **tief in der Gasse** gesehen wird (`PIT_STOPPED`, `PIT_SERVICING`, `PIT_RELEASE`, `PIT_EXIT`: eine gestellte Probe, ein wiederhergestellter Zustand), ist an die Grenze gebunden, **ohne** sie gerade eingerastet zu haben: kein Einrast-Klang (Zähler `joined`), aber das Lösen am Ende; ein Kart, das zuerst in `PIT_MERGE` gesehen wird, rastet nichts ein und löst nichts; eine zurückgenommene Anfrage vor der Gasse macht keine Kante; der zweite Stopp rastet wieder ein. Gegner machen nichts. **`PIT_SPEED_LIMITED` ist in der Engine nur einen Schritt lang** (2,47 s, `PIT_APPROACH` 0,01 s später); deshalb ist die Kante „der erste begrenzte Zustand“ und nicht der Zustand selbst.
 
 | Engine-Spielerstopp (`pit_stop_run.py run --scenario pitstop`, Defold 1.14.1, Seed 731) | Zeit | Zustand, den das Audio sah |
 |---|---|---|
 | Einrasten (`on`) | 2,467 s | `PIT_SPEED_LIMITED` (Zeitleiste des Spiels: 2,47 s) |
 | Lösen (`off`) | 24,750 s | `PIT_MERGE` (Zeitleiste: 24,75 s; `RACING` folgt bei 24,87 s, also 0,12 s später) |
 
-Beide Kanten sind in der Engine **stumm** (`registered=false`): das Spiel kennt keinen Klang `pit_limiter_on` / `pit_limiter_off`. Zähler (`AUDIO_LIMITER_COUNTS`): `on=0 off=0 silent=2 refused=0`. Sobald S4-09 einen Klang unter diesen Namen registriert, spielt der Auslöser ihn beim Spielerkart mit dem Pegel der eigenen Mannschaft (0,75), ohne Pan, mit dem Kart als Besitzer; ein abgewiesener Aufruf wird als `refused` gezählt. Entwicklerzeilen (nur mit `racing.audio_state=1`): `AUDIO_LIMITER t,kart,event,sound,zustand,registered,granted` und `AUDIO_LIMITER_COUNTS`. Die Mannschaftszähler (`AUDIO_PIT_COUNTS`) und die sechs Klänge des Service bleiben unverändert (Test: ein Stopp mit Limiter spielt `on`, die sechs Klänge in der Reihenfolge des Bildes, `off`).
+Beide Kanten sind in der Engine **stumm** (`registered=false`): das Spiel kennt keinen Klang `pit_limiter_on` / `pit_limiter_off`. Zähler (`AUDIO_LIMITER_COUNTS`): `on=0 off=0 silent=2 refused=0 joined=0`. **Der zweite Mensch im Co-op** (Lauf `coop_drive`, er fährt selbst): `on` bei 2,767 s in `PIT_SPEED_LIMITED`, `off` bei 24,517 s in `PIT_MERGE`, ebenfalls stumm (Fixture `coop_drive.limiter`). Sobald S4-09 einen Klang unter diesen Namen registriert, spielt der Auslöser ihn beim Spielerkart mit dem Pegel der eigenen Mannschaft (0,75), ohne Pan, mit dem Kart als Besitzer; ein abgewiesener Aufruf wird als `refused` gezählt. Entwicklerzeilen (nur mit `racing.audio_state=1`): `AUDIO_LIMITER t,kart,event,sound,zustand,registered,granted` und `AUDIO_LIMITER_COUNTS` (`on off silent refused joined`). Die Mannschaftszähler (`AUDIO_PIT_COUNTS`) und die sechs Klänge des Service bleiben unverändert (Test: ein Stopp mit Limiter spielt `on`, die sechs Klänge in der Reihenfolge des Bildes, `off`).
 
 **17.2 Die Kandidaten (CC0, ungehört).** Quellen in `recorded-sources/sources.json` (Lizenz auf der Seite gelesen 2026-11-25, Herkunft mit `provenance_risk` je Quelle), Schnitte nur mit Ausschnitt, Blenden und Pegel (der vorhandene S4-07-Weg), im Kandidatenspeicher außerhalb des Repositorys: `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/pit-limiter-1/`.
 
@@ -262,19 +262,64 @@ Beide Kanten sind in der Engine **stumm** (`registered=false`): das Spiel kennt 
 
 **Was ich nicht sagen kann:** wie sie klingen. Ich habe sie nicht gehört. Die Fenster sind aus Zahlen gewählt (Pegel, Tonhöhenverlauf, Einbrüche der Hüllkurve), nicht nach Gehör; „Limiter“ steht in der Beschreibung der Quelle (369797), nicht in meiner Messung. Die Umrechnung der Zündfrequenz (140 bis 150 Hz) in 4200 bis 4500 U/min nimmt einen Vierzylinder-Viertakter an. Ob ein Auto-Limiter in ein Kart-Spiel passt, ob `on_1` oder `on_2` und ob `off_1` (gleicher Motor) oder `off_2` (anderer Motor) besser zu den Motorschleifen des Spiels passt, entscheidest du. Die Pegelanpassung an die Gruppen (`level_match.py`) steht aus, bis ein Schnitt gewählt ist.
 
-**17.3 Was nach deinem Wort passiert (und nur dann).** (1) dein Hörergebnis je Datei in `recorded_sources.py` festhalten (heute `owner_heard: null`); (2) in `asset_gate.py` je Stück einen Eintrag `MOMENTS` (Klang `pit_limiter_on` / `pit_limiter_off`, Ordner `gameplay`, nicht positional, 1 Stimme, Priorität 70; Zahlen sind mein Vorschlag) und `apply-sfx` (der Schritt überspringt Stücke ohne gehörten Schnitt noch nicht und muss dafür angepasst werden); (3) `./tools/audio process`, Pegelgruppe, Lizenzzeile (L-Nummer; heute stehen die zwei Quellen nur im Register der Kandidaten, nicht in der Lizenzliste, weil nichts davon ausgeliefert wird); (4) Engine-Lauf mit `AUDIO_LIMITER … registered=true granted=true`.
+**17.3 Was nach deinem Wort passiert (und nur dann).** (1) dein Hörergebnis je Datei in `recorded_sources.py` festhalten (heute `owner_heard: null`); (2) in `asset_gate.py` je Stück einen Eintrag `MOMENTS` (Klang `pit_limiter_on` / `pit_limiter_off`, Ordner `gameplay`, nicht positional, 1 Stimme, Priorität 70; Zahlen sind mein Vorschlag) und `apply-sfx` (der Schritt überspringt Stücke ohne gehörten Schnitt noch nicht und muss dafür angepasst werden); (3) `./tools/audio process`, Pegelgruppe, Lizenzzeile (L-Nummer; heute stehen die zwei Quellen nur im Register der Kandidaten, nicht in der Lizenzliste, weil nichts davon ausgeliefert wird); (4) Engine-Lauf mit `AUDIO_LIMITER … registered=true granted=true`. **Stand 2026-11-25 (§18.3):** Schritt (2) ist vorbereitet: `MOMENTS` kennt `pit-limiter-on/off` schon, und `apply_sfx` überspringt ein Stück ohne gehörten Schnitt, statt abzustürzen (und schreibt `registry.json` jetzt an Ort und Stelle um, statt die Packs ans Ende zu hängen). Es fehlen nur dein Hörergebnis, die Pegelgruppe und die Lizenzzeile.
 
 **17.4 Nachweise und Befehle.**
 
 ```bash
 .cache/ui-qa/bin/python tools/audio_pipeline/recorded_sources.py build      # 25 Schnitte, verify PASS (die 21 alten unverändert)
-.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_pit.lua     # 4413 Prüfungen (4392 vorher), Abschnitt 6 der Limiter
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_pit.lua     # 4254 Prüfungen, Abschnitt 6 der Limiter (der Differenztest hat durch S4-E5 andere Szenen: die Zahl ist nicht mit 4392 vergleichbar)
 ./tools/defold build
 .cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/a19/stop --scenario pitstop
 ```
 
-Der Test `tests/audio_pit.lua` Abschnitt 6 prüft: kein Klang registriert und trotzdem zwei gezählte Kanten; Einrasten auf dem einen Schritt von `PIT_SPEED_LIMITED` und nicht früher (`PIT_ENTRY`); Lösen beim ersten Schritt von `PIT_MERGE`, nicht bei `PIT_EXIT`, nicht noch einmal bei `RACING`; ein zweiter Stopp; eine Abweisung wird gezählt; ein verpasstes `PIT_SPEED_LIMITED`; Verlassen ohne `PIT_MERGE`; zuerst in `PIT_MERGE` gesehen; zurückgenommene Anfrage; Gegner stumm, zweiter Mensch eigen; der Service daneben unverändert. **Gegenprobe:** zehn gezielte Fehler im Auslöser (zu früh einrasten, bei `PIT_EXIT` lösen, kein „fertig“-Zustand, Spielen ohne Registrierung, Gegner, kein Zurücksetzen, falscher Pegel, kein Besitzer, Abweisung nicht gezählt, nie lösen ohne `PIT_MERGE`) werden **10 von 10** erkannt. `test_audio_pit_events.py` bindet die Engine-Kanten an die Zeitleiste (±1 Bild) und prüft die Zeilen im Rekorder; `test_recorded_sources.py` prüft, dass die vier Kandidaten ungehört, nicht freigegeben und nicht im Spiel (`sounds.json` ohne `pit_limiter`) sind und dass das Tor sie nicht nimmt.
+Der Test `tests/audio_pit.lua` Abschnitt 6 prüft: kein Klang registriert und trotzdem zwei gezählte Kanten; Einrasten auf dem einen Schritt von `PIT_SPEED_LIMITED` und nicht früher (`PIT_ENTRY`); Lösen beim ersten Schritt von `PIT_MERGE`, nicht bei `PIT_EXIT`, nicht noch einmal bei `RACING`; ein zweiter Stopp; eine Abweisung wird gezählt; ein verpasstes `PIT_SPEED_LIMITED`; Verlassen ohne `PIT_MERGE`; zuerst in `PIT_MERGE` gesehen; zurückgenommene Anfrage; Gegner stumm, zweiter Mensch eigen; der Service daneben unverändert. **Gegenprobe:** zwölf gezielte Fehler im Auslöser (zu früh einrasten, bei `PIT_EXIT` lösen, Beitreten mit Klang, Einrasten aus `PIT_MERGE`, Beitreten ohne Bindung, Spielen ohne Registrierung, Gegner, kein Zurücksetzen, falscher Pegel, kein Besitzer, Abweisung nicht gezählt, Lösen nur bei `PIT_MERGE`) werden **12 von 12** erkannt. `test_audio_pit_events.py` bindet die Engine-Kanten an die Zeitleiste (±1 Bild) und prüft die Zeilen im Rekorder; `test_recorded_sources.py` prüft, dass die vier Kandidaten ungehört, nicht freigegeben und nicht im Spiel (`sounds.json` ohne `pit_limiter`) sind und dass das Tor sie nicht nimmt.
 
-**Nicht gemessen / nicht getestet:** der Limiter des **zweiten Menschen** im Co-op in der Engine (der Auslöser gilt für beide, im Lua-Test belegt, in der Engine nur für das erste Kart); wie ein Limiter-Klang neben der Motorschleife des Spiels wirkt (es gibt keinen Klang); die Tonhöhe der Motorschleife beim Einrasten.
+**Nicht gemessen / nicht getestet:** wie ein Limiter-Klang neben der Motorschleife des Spiels wirkt (es gibt keinen Klang); die Tonhöhe der Motorschleife beim Einrasten.
 
 **Rollback:** den Commit zurücknehmen (Auslöser, Zähler, Kandidatenregister, Tests, Dokumente). Außerhalb des Repositorys: `listening/pit-limiter-1/` und die Quellordner `freesound-369797`, `freesound-651534` im Kandidatenspeicher löschen; das Spiel ändert sich dadurch nicht.
+
+### 18. A-18, A-17 und die Vorbereitung nach deinem Ja (Auftrag des Inhabers: „überlasse ich dir die entscheidung“, 2026-11-25)
+
+Du hast die drei offenen Punkte (der Schutz im Qualitätstor samt Folgeschritten, A-17, A-18) an mich übergeben. Hier steht, was ich entschieden habe und warum; jede Entscheidung lässt sich mit einem Wort von dir umkehren.
+
+**18.1 A-18: entschieden und umgesetzt. Die Mannschaft des zweiten Menschen steht auf seinem Bild (benannte Ausnahme S4-E5).**
+
+*Der Befund.* `pit_service.lua` zeigte eine Mannschaft nur für die zwei nächsten Services innerhalb 90 m vom **ersten** Kart (`session.karts[session.devcap_target or 1]`). Im Co-op sieht jeder Mensch ein eigenes Bild (`game/main/cameras.lua`: eine Kamera je `session.humans`), also hatte der zweite Mensch bei einem Stopp mehr als 90 m vom ersten Kart weg **keine Mannschaft auf seinem Bild**: Techniker und Chef fehlten, der Ton blieb (richtig) stumm. Das war ein Fehler der Anzeige, nicht der Regeln: Sprint 3 hat dieselbe Lücke für die Umgebung in AP-19 behoben und dafür `game/core/environment/viewers.lua` geschrieben („in co-op split screen the second player's surroundings were judged by the FIRST player's position“).
+
+*Die Änderung (8 Zeilen in `pit_service.lua`; in `pit.lua` die Funktion `M.visible`).* Beide Dateien messen die Nähe jetzt von den Karts, die eine Kamera ansieht (`viewers.list`: Aufnahmeziel, sonst jeder Mensch, sonst Kart 1), nach dem **nächsten** davon (`viewers.d2`). Allein oder mit Aufnahmeziel ist das Verhalten **dasselbe** wie vorher (ein Kart). Das Budget bleibt: höchstens **zwei** Services mit Mannschaft (acht Techniker, acht Ersatzräder). Die Entfernung für den **Pegel** einer fremden Mannschaft und das Panning bleiben die zum Hörer (`session.devcap_target or 1`, das erste Kart); eine Mannschaft auf dem Bild des zweiten Menschen, aber weit vom ersten Kart, ist also „im Bild, zu weit zum Hören“ (`far`), nicht „nicht im Bild“ (`unseen`). Das **eigene** Kart eines Menschen klingt immer mit 0,75 und ohne Pan, wessen Mannschaft es ist. Gameplay, Strategie, Dauer, Boxenregeln, `game/core/pit`: **nicht berührt**.
+
+*Belege.*
+
+| | Vorher (S4-20/21) | Nachher (Engine 1.14.1, echte Co-op-Sitzung, „START RACE“) |
+|---|---|---|
+| zweiter Mensch im letzten Platz, der erste 12 m entfernt (`coop_near`) | 6 Klänge zu 0,75 | 6 Klänge zu 0,75 (unverändert) |
+| zweiter Mensch, der erste **179 m** entfernt (`coop_far`) | **0 Klänge**, 6 Marken `unseen` | **6 Klänge zu 0,75**, `unseen 0`, `far 0` |
+| zweiter Mensch fährt selbst (`coop_drive`) | 6 Klänge, Synchronität im Rahmen | 6 Klänge, dazu seine Limiter-Kanten (§17.1) |
+
+* `tests/audio_pit.lua` 4b: `pit_service.lua M.step` **ausgeführt** auf 600 Zufallsszenen, davon die Hälfte Co-op mit zwei Menschen (entrant-Ids wie in der echten Sitzung): die Mannschaft steht genau bei den Services, die `pit.visible` nennt (gleiche Regel in beiden Dateien, ein Beweis, nicht zwei). Dazu fünf Einzelfälle: der zweite Mensch 500 m entfernt hört seinen Service; ein **KI**-Service 500 m vom einzigen Zuschauer nicht (kein Mensch sieht dorthin); mit Aufnahmeziel auf Kart 1 nicht; eine KI-Mannschaft auf dem Bild des zweiten Menschen, aber 405 m vom Hörer: im Bild, nicht zu hören.
+* **Gegenprobe:** sechs gezielte Fehler (alte Regel in der Bilddatei, alte Regel in der Tondatei, der **fernste** statt des nächsten Zuschauers, drei statt zwei Services, Reichweite 120 m, Entfernung zum Zuschauer statt zum Hörer) werden **6 von 6** erkannt.
+* `test_audio_pit_events.py`: der Quelltext beider Dateien benutzt denselben Helfer; der Test `test_the_second_human_hears_its_service_wherever_its_own_kart_is` prüft beide Läufe (12 m und 179 m) gegen das Fixture.
+
+*Was ich nicht gemessen habe.* Das Bild selbst: ich habe **keine Aufnahme** vom zweiten Bildschirm angesehen, nur gemessen, dass die Mannschaft angelegt wird (`unseen 0` ist die Zählung des Tons nach der Regel des Bildes; der Differenztest bindet beide Regeln aneinander, aber er sieht keine Pixel). Die Leistung (Bildzeit mit zwei Services bei einem zweiten Menschen weit vom ersten): `NOT MEASURED`; das Budget ist dasselbe wie vorher, die Regel pro Frame ist ein Durchlauf über die Menschen statt über ein Kart.
+
+**18.2 A-17: entschieden. `groove_ready` bleibt bei der Freigabe.** Der Ton (0,6) kommt im selben Zustandswechsel wie der Clip `chief_release` (das Schild geht hoch): `pit_release` wird gesendet, wenn `PIT_SERVICING` zu `PIT_RELEASE` wird (`pit/manager.lua:294`), im selben Schritt beginnt der Clip. Ein eigener Klang bräuchte ein neues Asset und dein Gehör; ich habe keine freie Aufnahme, die ich besser begründen könnte als den vorhandenen Ton, und die Regel „nichts erfinden, was das Bild nicht zeigt“ spricht nicht gegen einen Signalton an der Stelle, an der das Signal im Bild steht. Wenn er dich stört, sag es: dann suche ich frei, wie beim Limiter.
+
+**18.3 Das Tor und die Folgeschritte für A-19 (vorbereitet, nichts freigegeben).**
+
+* `asset_gate.py`: `MOMENTS` kennt `pit-limiter-on` und `pit-limiter-off` (Klang `pit_limiter_on/off`, Ordner `gameplay`, nicht positional, 1 Stimme, Priorität 70, Abklingzeit 0,5 s; **die Zahlen sind mein Vorschlag**). `apply_sfx` nimmt nur Stücke mit gehörtem Schnitt (`heard`): ein Stück ohne Hörergebnis bekommt **keinen** Eintrag in `sounds.json` (vorher wäre `sound_entry` bei `variants[0]` abgestürzt), und `registry.json` wird an Ort und Stelle umgeschrieben (**ein gefundener Fehler**: das Tor hängte die `audio-fs-*`-Packs ans Ende und verschob dadurch `audio-kerb-62652` bei jedem Lauf, ohne dass sich etwas geändert hätte; ein zweiter Lauf ändert jetzt keine Datei). Test `test_the_gate_is_idempotent_and_skips_a_moment_nobody_has_heard`.
+* Der Auslöser bekam die Regel „tief in der Gasse beigetreten“ (§17.1), weil die gestellten Co-op-Läufe zeigten, dass ein Kart, das in `PIT_SERVICING` auftaucht, sonst einen Einrast-Klang hätte, ohne gerade eingefahren zu sein.
+* **Bewusst nicht getan:** die Pegelgruppe (`level_match.py`), die Lizenzzeile (L-Nummer) und der Engine-Lauf mit registriertem Klang. Sie setzen einen **gewählten** Schnitt voraus, und gewählt wird nach dem Anhören.
+
+**18.4 Nachweise und Befehle.**
+
+```bash
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_pit.lua
+./tools/defold build
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s422/pit --scenario pitstop
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s422/far  --scenario none --probe coop_far  --timeout 300
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s422/near --scenario none --probe coop_near --timeout 300
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s422/drive --scenario none --probe coop_drive --timeout 300
+```
+
+**Rollback:** den Commit zurücknehmen (`pit_service.lua` und `pit.lua M.visible` gehen gemeinsam zurück; der Differenztest hält sie ohnehin gleich). Das Tor: `asset_gate.py` zurücksetzen.
