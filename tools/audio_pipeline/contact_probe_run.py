@@ -34,8 +34,8 @@ def judge(log):
     for l in log.splitlines():
         m = re.search(r'AUDIO_CUE (.+)$', l)
         if m:
-            t, hazard, stage, sound, gain = m.group(1).strip().split(',')
-            cues.append({'t': float(t), 'hazard': hazard, 'stage': stage, 'sound': sound, 'gain': float(gain)})
+            t, hazard, stage, sound, gain, *started = m.group(1).strip().split(',')           # S4-25: a sixth field says whether a voice came of the request
+            cues.append({'t': float(t), 'hazard': hazard, 'stage': stage, 'sound': sound, 'gain': float(gain), **({'started': started[0] == '1'} if started else {})})
     errors = [l.strip()[:200] for l in log.splitlines() if 'ERROR:SCRIPT' in l or 'ERROR:GAMESYS' in l or 'ERROR:RESOURCE' in l]
     kart = [r for r in rows if r['kind'] == 'k']
     hazard = [r for r in rows if r['kind'] == 'h']

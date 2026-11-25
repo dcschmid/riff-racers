@@ -16,10 +16,13 @@ import world_mix as wm  # noqa: E402
 SOUNDS = wm.read_json(wm.SOUNDS)
 RAZOR = wm.read_json(wm.WORLDS / 'razorline_riot.json')
 IRON = wm.read_json(wm.WORLDS / 'iron_chorus.json')
+FORGE = wm.read_json(wm.WORLDS / 'machine_reign.json')
+FORGE_TRACK = wm.track_of('machine_reign')
 TRACK = wm.track_of('razorline_riot')
 FIXTURE = ROOT / 'tests/fixtures/world_mix_engine_1_14_1.json'
 FIXTURE_CATHEDRAL = ROOT / 'tests/fixtures/cathedral_engine_1_14_1.json'
 FIXTURE_ARENA = ROOT / 'tests/fixtures/arena_engine_1_14_1.json'
+FIXTURE_FORGE = ROOT / 'tests/fixtures/forge_engine_1_14_1.json'
 
 
 def problems(world, track=TRACK):
@@ -668,6 +671,204 @@ class IronArenaEngine(unittest.TestCase):
                 self.assertEqual('0/0/0/0/0', run['denied']['by_reason'], name + ': no start of a sound was refused')
         for name in ('after_race', 'after_racemusic'):
             self.assertLess(self.runs[name]['sample_peak_dbfs'], -6.0, name + ': the probe\'s own headroom limit')
+
+
+class ForgeProfile(unittest.TestCase):
+    """S4-25: Thunderforge (machine_reign): the rules hold, and each rule finds what the profile of HEAD b5b25e8 had."""
+
+    def test_the_profile_keeps_every_rule(self):
+        self.assertEqual([], wm.check('machine_reign'))
+
+    def test_r3_finds_the_two_accents_that_were_the_cue_of_a_hazard_of_their_zone(self):
+        old = copy.deepcopy(FORGE)
+        old['accents']['climb'] = ['mw_spark_zap']
+        old['accents']['forge'] = ['mw_press_thud', 'mw_steam_vent']
+        found = [p for p in wm.check('machine_reign', world=old) if p.startswith('R3')]
+        self.assertEqual(2, len(found), found)
+        self.assertTrue(any('mw_spark_zap in zone climb' in p for p in found))
+        self.assertTrue(any('mw_steam_vent in zone forge' in p for p in found))
+
+    def test_r4_finds_the_nine_voices_of_the_cliff_into_the_forge(self):
+        self.assertEqual(9, wm.loop_sets(self.old_profile(), FORGE_TRACK, SOUNDS)[1], 'the profile of HEAD b5b25e8')
+        self.assertLessEqual(wm.loop_sets(FORGE, FORGE_TRACK, SOUNDS)[1], 7)
+        self.assertTrue(any(p.startswith('R4') for p in wm.check('machine_reign', world=self.old_profile())))
+
+    # the wind_gust of the zones in the profile of HEAD b5b25e8 and today (the global layer of 0.2 stays: in the track's own rain the wind in the forge and the tunnel is not masked)
+    WIND = {'start': .25, 'climb': .35, 'bridge': .3, 'cliff': .4, 'drop': .45, 'hammer': .35, 'thunder': .45}
+
+    @classmethod
+    def old_profile(cls):
+        old = copy.deepcopy(FORGE)
+        old['zones']['cliff']['mw_factory_hum'] = .25
+        old['zones']['forge']['mw_machinery_hard'] = .6
+        old['zones']['tunnel']['mw_industrial_hum'] = .3
+        return old
+
+    def test_the_beds_changed_by_less_than_half_a_decibel_and_the_wind_did_not_move(self):
+        old = self.old_profile()
+        for zone in FORGE['zones']:
+            before, after = wm.bed_peak(old, zone, SOUNDS, ASSETS, FORGE_TRACK), wm.bed_peak(FORGE, zone, SOUNDS, ASSETS, FORGE_TRACK)
+            self.assertLess(abs(after - before), .6, '%s: %.2f -> %.2f' % (zone, before, after))
+        self.assertEqual({'mw_wind_gust': .2, 'ambient_forge': .4}, FORGE['global_layers'])
+        for zone, layers in FORGE['zones'].items():
+            self.assertEqual(self.WIND.get(zone), layers.get('mw_wind_gust'), zone)
+
+    def test_r10_finds_a_layer_that_is_masked_in_every_band(self):
+        wind = wm.SPECTRAL_CLEAN['machine_reign']
+        self.assertEqual(.55, wind, 'rain 1.0 of the track x 0.55 (game/core/audio/weather.lua)')
+        self.assertEqual([], wm.masked_layers(FORGE, SOUNDS, ASSETS, wind))
+        old = self.old_profile()
+        names = {(z, sid) for z, sid, _ in wm.masked_layers(old, SOUNDS, ASSETS, wind)}
+        self.assertEqual({('cliff', 'mw_factory_hum'), ('tunnel', 'mw_industrial_hum')}, names)
+        self.assertTrue(any(p.startswith('R10') for p in wm.check('machine_reign', world=old)))
+
+    def test_the_wind_of_the_forge_and_the_tunnel_is_masked_in_the_dry_and_not_in_the_rain_of_the_track(self):
+        """Why the global wind stays: dry it would be a layer for nothing in two zones; in the rain Thunderforge gets (a ladder of rain: 70 % of the races) it is only 5 to 7 dB under the rest."""
+        self.assertEqual({('forge', 'mw_wind_gust'), ('tunnel', 'mw_wind_gust')}, {(z, sid) for z, sid, _ in wm.masked_layers(FORGE, SOUNDS, ASSETS, 0.0)})
+        self.assertEqual([], wm.masked_layers(FORGE, SOUNDS, ASSETS, .55))
+
+    def test_the_lufs_gap_alone_would_have_deleted_audible_layers(self):
+        """A crackle that is 15 dB under the rest in loudness is over it above 4 kHz: the five layers 12 dB under their zone's loudest are NOT all masked."""
+        gap = []
+        for zone in FORGE['zones']:
+            total, layers = wm.bed(self.old_profile(), zone, SOUNDS, ASSETS)
+            gap += [(zone, sid) for db, sid, _ in layers if layers[0][0] - db > 12]
+        masked = {(z, sid) for z, sid, _ in wm.masked_layers(self.old_profile(), SOUNDS, ASSETS, .55)}
+        audible = [pair for pair in gap if pair not in masked]
+        self.assertIn(('drop', 'mw_fire_crackle'), audible)
+        self.assertIn(('thunder', 'mw_machinery'), audible)
+        self.assertIn(('hammer', 'mw_chain_rattle'), audible)
+        self.assertTrue(set(FORGE['zones']['drop']) >= {'mw_fire_crackle', 'mw_machinery'}, 'they stay in the profile')
+
+    def test_the_masked_layers_of_the_other_worlds_are_named_and_not_touched(self):
+        """Findings for their own packages (08-metal-world-soundscapes.md section 15); R10 holds only the worlds in SPECTRAL_CLEAN."""
+        self.assertEqual(['machine_reign'], list(wm.SPECTRAL_CLEAN))
+        known = {'iron_chorus': {('canyon', 'machinery'), ('backstage', 'machinery')}, 'razorline_riot': {('alley', 'mw_machinery'), ('finale', 'mw_machinery_hard')},
+                 'frostfire_run': {('pit', 'mw_machinery'), ('maw', 'mw_wind_gust')}, 'cathedral_of_ash': set()}
+        for name, expect in known.items():
+            self.assertEqual(expect, {(z, sid) for z, sid, _ in wm.masked_layers(wm.read_json(wm.WORLDS / (name + '.json')), SOUNDS, ASSETS)}, name)
+
+    def test_the_cue_free_cues_do_not_meet_in_thunderforge(self):
+        self.assertEqual(['steam_vent', 'spark_zap', 'structure_creak'], FORGE['cue_free'])
+        self.assertEqual([], wm.cue_clashes(FORGE, FORGE_TRACK, ASSETS))
+        events = wm.cue_events(FORGE, FORGE_TRACK, 'steam_vent')
+        self.assertEqual({'steam_vent_1', 'steam_vent_2'}, {h for _, h, _ in events})
+        self.assertGreater(min(b[0] - a[0] for a, b in zip(events, events[1:])), .8 / .98 + .15, 'the jets alternate: the hiss is over before the next one asks')
+
+    def test_r11_finds_two_hammers_that_strike_together(self):
+        sync = copy.deepcopy(FORGE_TRACK)
+        for h in sync['timed_hazards']:
+            if h['id'] == 'hammer_2':
+                h['offset'] = 0.3
+        self.assertTrue([c for c in wm.cue_clashes(FORGE, sync, ASSETS) if c[0] == 'structure_creak'], 'creaks 0.3 s apart on a 1.6 s sound')
+
+    def test_why_only_thunderforge_has_the_key(self):
+        """In a field of presses the sound's cooldown is what keeps the creak from being a drone: Iron Chorus with the key would meet itself."""
+        iron = copy.deepcopy(IRON)
+        iron['cue_free'] = ['structure_creak']
+        self.assertTrue(wm.cue_clashes(iron, wm.track_of('iron_chorus'), ASSETS))
+        for name in ('iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'frostfire_run'):
+            self.assertNotIn('cue_free', wm.read_json(wm.WORLDS / (name + '.json')), name)
+
+    def test_the_generated_lua_follows_the_json(self):
+        lua = (wm.WORLDS / 'machine_reign.lua').read_text()
+        self.assertIn('["cue_free"]={"steam_vent","spark_zap","structure_creak"}', lua)
+        self.assertNotIn('mw_factory_hum', lua)
+        self.assertNotIn('mw_industrial_hum', lua)
+
+    def test_the_content_check_knows_cue_free(self):
+        import tempfile
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from audio_pipeline import content
+
+        def errors_of(mutate):
+            world = copy.deepcopy(FORGE)
+            mutate(world)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'machine_reign.json'
+                path.write_text(json.dumps(world))
+                return content.check_profile(ROOT, path, SOUNDS)
+        self.assertEqual([], errors_of(lambda w: None))
+        self.assertIn('invalid ambience cue_free', errors_of(lambda w: w.update({'cue_free': 'steam_vent'})))
+        self.assertIn('invalid ambience cue_free', errors_of(lambda w: w.update({'cue_free': [1]})))
+        self.assertIn('ambience cue_free names a sound the bank has no one-shot of: nothing_here', errors_of(lambda w: w['cue_free'].append('nothing_here')))
+        self.assertIn('ambience cue_free names a sound the bank has no one-shot of: machinery', errors_of(lambda w: w['cue_free'].append('machinery')))
+        self.assertIn('ambience cue_free names a cue no hazard of the track asks for: metal_clank', errors_of(lambda w: w['cue_free'].append('metal_clank')))
+
+    def test_the_forge_suite_runs_on_both_interpreters(self):
+        code, output = run_lane(suite='tests.audio_forge')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('AUDIO FORGE PASS', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_the_forge_suite_under_the_engine_vm(self):
+        code, output = run_lane('luajit -joff', suite='tests.audio_forge')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('AUDIO FORGE PASS', output)
+
+
+class ForgeBaselineEngine(unittest.TestCase):
+    """S4-25, recorded in the real engine 1.14.1 (tests/fixtures/forge_engine_1_14_1.json): before = the profile and the code of HEAD b5b25e8. The runs after the change are in ForgeEngine (second commit of the package)."""
+
+    def setUp(self):
+        doc = json.loads(FIXTURE_FORGE.read_text())
+        self.runs, self.before = doc['runs'], doc['before_profile']
+
+    def test_the_fixture_was_recorded_from_the_profile_of_head(self):
+        self.assertEqual(.25, self.before['zones']['cliff']['mw_factory_hum'])
+        self.assertEqual(.6, self.before['zones']['forge']['mw_machinery_hard'])
+        self.assertEqual(.3, self.before['zones']['tunnel']['mw_industrial_hum'])
+        self.assertEqual(['mw_spark_zap'], self.before['accents']['climb'])
+        self.assertIn('mw_steam_vent', self.before['accents']['forge'])
+        self.assertNotIn('cue_free', self.before)
+        for name in ('before_bed', 'before_lap', 'before_race', 'before_restart'):
+            self.assertEqual('machine_reign', self.runs[name].get('track', 'machine_reign'), name)
+
+    def test_the_forge_ran_out_of_voices_and_nothing_else_did(self):
+        """24, 21 and 33 loop starts refused for lack of a voice per lap, all in the forge (and two in the tunnel in the race): the fire and the drone of the forge waited for a voice."""
+        for name, expect in (('before_bed', 24), ('before_lap', 21), ('before_race', 33)):
+            r = self.runs[name]['refusals']
+            self.assertEqual(expect, r['final']['category_full'], name)
+            self.assertEqual(0, r['final']['same_sound'] + r['final']['no_bank'] + r['final']['no_component'] + r['final']['paused'], name)
+            zones = r['category_full_by_zone']
+            self.assertGreaterEqual(zones['forge'], expect - 2, name)
+            self.assertLessEqual(set(zones), {'forge', 'tunnel'}, name)
+            self.assertEqual(8, self.runs[name]['ambience_voices_peak'], name + ': the category was full')
+        self.assertIn('mw_fire_crackle', self.runs['before_bed']['refusals']['top'])
+        self.assertEqual(0, self.runs['before_restart']['refusals']['final']['category_full'])
+
+    def test_nothing_leaked_before_either(self):
+        """A layer whose target is 0 never ran on 6 s after a zone change (250 rows over three runs), and started minus ended loops was the registry's count in every sample: the problem was the budget, not a leak."""
+        rows = 0
+        for name in ('before_bed', 'before_lap', 'before_race'):
+            run = self.runs[name]
+            self.assertEqual(0, run['leaks']['rows_with_a_leak'], name)
+            self.assertEqual(0, run['loop_balance']['unbalanced'], name)
+            rows += run['leaks']['rows_checked']
+        self.assertGreaterEqual(rows, 240)
+
+    def test_the_hazards_asked_for_cues_and_two_accents_were_the_hint_of_a_hazard(self):
+        race = self.runs['before_race']
+        self.assertEqual(107, race['cues']['requested_total'])
+        for key in ('steam_vent_1:strike', 'steam_vent_1:telegraph', 'arc_climb:strike', 'hammer_1:telegraph', 'rockfall_1:extended'):
+            self.assertIn(key, race['cues']['requested'], key)
+        self.assertIsNone(race['cues']['started'], 'the build of that time could not say whether a voice came of a request')
+        accents = race['accent_requests']
+        self.assertGreaterEqual(accents.get('forge:mw_steam_vent', 0), 1, 'a steam accent in the zone of the steam jets')
+        self.assertGreaterEqual(accents.get('climb:mw_spark_zap', 0), 1, 'a zap accent in the zone of the arc')
+
+    def test_the_restart_run_before(self):
+        restart = self.runs['before_restart']['restart']
+        self.assertEqual(3, len(restart['retries']))
+        for retry in restart['retries']:
+            self.assertEqual((11, 4), (retry['voices'], retry['ambience_voices']))
+        self.assertEqual(0, restart['stranded'])
+        self.assertTrue(restart['pass'])
+
+    def test_no_run_clips_and_none_has_a_script_error(self):
+        for name, run in self.runs.items():
+            self.assertEqual(0, run['samples_at_full_scale'], name)
+            self.assertEqual(0, run['script_errors'], name)
 
 
 class PyroStrikeDryRun(unittest.TestCase):

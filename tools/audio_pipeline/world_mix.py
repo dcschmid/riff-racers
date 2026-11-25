@@ -25,6 +25,9 @@ The rules of `check` (all numbers are mine, the first is the project's own refer
   R6  an accent (file loudness + the sound's gain x the accent's level) stays at least 4.5 dB under the engine loop at full gain (the number is mine, taken from the recorded mix of the Cathedral, see the document)
   R7  a hazard cue at the hazard (spatial gain 1, the profile's cue level) stays at least 3 dB under the engine loop at full gain
   R8  (S4-22) one crowd loop per zone: the crowd sounds of a zone's layers and of the emitters in reach of it are one sound, not two recordings of the same crowd
+  R10 (S4-25) no layer is masked in every band that carries it: under the sum of the other layers of its zone by 8 dB or more in every octave band where it has energy, with the wind of the track's own weather
+      (it holds a voice and adds nothing; the LUFS gap alone is not enough: a crackle 18 dB under the rest in loudness is 18 dB OVER it above 4 kHz). Held only for the worlds in SPECTRAL_CLEAN
+  R11 (S4-25) the cues a profile plays without the sound's cooldown (`cue_free`) do not meet: no two of them of the same sound, from hazards that can be heard from one place, are closer in time than the sound is long
   R9  (S4-22) the crowd layer at the top of its swell (profile key `crowd_reaction` x the biggest event of the track's `atmosphere.cheer`) stays at least 4.5 dB under the engine loop, like an accent (R6)
   (The player's engine is the same asset in every world, so R1 also keeps the bed-to-engine distance of Iron Chorus: the table prints it.)
 """
@@ -50,6 +53,11 @@ CAP_REFERENCE_LUFS = -35.5            # S4-22: the loudest bed Iron Chorus HAD w
                                       # the other worlds keep the distance they were measured against, so the reference does not move down with it
 MODEL_MARGIN_DB = 1.0                  # the model reads the engine to within 1.0 dB on the high side (S4-23: -1.8 to +1.0 dB in the zones a lap stays in for more than three seconds); a world that is not the reference keeps this distance from the cap
 OWN_WITHIN_DB = 12.0
+MASKED_BY_DB = 8.0                      # S4-25: a layer this far under the sum of the others in every band that carries it contributes less than 0.65 dB there and cannot be told apart
+SPECTRAL_CLEAN = {'machine_reign': 0.55}   # the worlds R10 holds, with the wind the track's own weather brings (Thunderforge: rain 1.0 x 0.55, weather.lua wind); the others have masked layers that are named in
+                                           # 08-metal-world-soundscapes.md section 15 and belong to their own packages
+HAZARD_RANGE_M = 120.0                  # ambience.lua HAZARD_RANGE
+CUE_EXPIRY_S = 0.15                     # service.lua: a one-shot's voice is held for its duration / pitch + 0.15 s
 ACCENT_LEVEL = 0.65                    # ambience.lua: the level of a random accent unless the profile names one (`accent_levels`)
 CUE_UNDER_ENGINE_DB = 3.0              # S4-24: the Cathedral's pendulum bell was 5.5 dB OVER the engine loop at the pendulum (the loudest cue of the game by 20 dB) and sat 3.6 dB under the whole mix in the engine's bands
 ACCENT_UNDER_ENGINE_DB = 4.5           # S4-24, measured in the recorded mix: the Cathedral's bell accent at -27.4 LUFS (1.7 dB OVER the engine loop) rose the engine's bands by 4.6 dB, at -34.1 by 1.5 dB, the creak at -49.7 by 0.1 dB; my limit sits between the first two (a median rise of 3 dB)
@@ -142,6 +150,96 @@ def reaction_peak(world_name, world):
     cheer = (((read_json(ROOT / 'game/content/foundation/vfx.json').get('tracks') or {}).get(world_name) or {}).get('atmosphere') or {}).get('cheer') or {}
     levels_ = [cheer[k] for k in ('go', 'final_lap', 'finish', 'pass', 'route_landing') if isinstance(cheer.get(k), (int, float))]
     return min(max(levels_), cheer.get('cap', 99)) if levels_ else None
+
+
+_SPECTRA = {}
+
+
+def band_levels(sid, assets):
+    """Octave-band levels (dB) of an asset, shifted so that their energy sum is the asset's measured loudness: the shape of the sound in the bands, at the level the model uses."""
+    import numpy as np
+    import soundfile as sf
+    if sid not in _SPECTRA:
+        x, rate = sf.read(str(ROOT / assets[sid]['file']))
+        x = x if x.ndim == 1 else x.mean(axis=1)
+        freq = np.fft.rfftfreq(len(x), 1 / rate)
+        window = np.hanning(len(x))
+        power = 2 * np.abs(np.fft.rfft(x * window)) ** 2 / (len(x) * np.sum(window ** 2))
+        bands = np.array([10 * math.log10(float(power[(freq >= c / math.sqrt(2)) & (freq < c * math.sqrt(2))].sum()) + 1e-20) for c in BANDS_HZ])
+        _SPECTRA[sid] = bands + (assets[sid]['lufs'] - 10 * math.log10(float(np.sum(10 ** (bands / 10)))))
+    return _SPECTRA[sid]
+
+
+def layer_margins(world, zone, sounds, assets, wind=0.0):
+    """layer -> the smallest margin (dB) by which it lies under the sum of the other layers of the zone, over the bands where it has energy (within 25 dB of its own loudest band). 99 for a lone layer.
+    `wind` is the weather's wind (ambience.lua: every layer with `wind` in its id is lifted by 1 + wind, and a metal_world_1 world adds mw_wind_high at 0.2 x wind): in rain a wind layer that was masked in the dry is not."""
+    import numpy as np
+    base = targets(world, zone)
+    if wind > 0:
+        base = {sid: g * (1 + wind) if 'wind' in sid else g for sid, g in base.items()}
+        if world.get('bank') == 'metal_world_1':
+            base['mw_wind_high'] = max(base.get('mw_wind_high', 0), .2 * wind)
+    layers = {sid: g for sid, g in base.items() if sid in assets}
+    own = {sid: band_levels(sid, assets) + 20 * math.log10(sounds[sid]['gain'] * g) for sid, g in layers.items()}
+    out = {}
+    for sid, mine in own.items():
+        others = [v for o, v in own.items() if o != sid]
+        if not others:
+            out[sid] = 99.0
+            continue
+        rest = 10 * np.log10(np.sum([10 ** (v / 10) for v in others], axis=0))
+        live = mine > mine.max() - 25
+        out[sid] = float((rest - mine)[live].min())
+    return out
+
+
+def masked_layers(world, sounds=None, assets=None, wind=0.0):
+    """[(zone, layer, margin)] of the layers that are masked in every band that carries them (R10), at the given wind."""
+    sounds = sounds or read_json(SOUNDS)
+    assets = assets or levels()
+    return [(z, sid, round(m, 1)) for z in world['zones'] for sid, m in layer_margins(world, z, sounds, assets, wind).items() if m >= MASKED_BY_DB and sid in targets(world, z)]       # the profile's own layers: what the weather adds is not the profile's
+
+
+def cue_events(world, track, name, horizon=120.0):
+    """[(time, hazard id, node)] of the cues of this name the hazards of the track ask for in `horizon` seconds (ambience.lua CUES and gimmicks.stage)."""
+    out = []
+    for h in track.get('timed_hazards', []):
+        kind = 'swing' if h['kind'] == 'swing' else 'press' if h['kind'] == 'press' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'piston'
+        if kind == 'swing':
+            continue
+        idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
+        starts = {'telegraph': idle, 'strike': idle + h['telegraph'], 'extended': idle + h['telegraph'] + h['strike']}
+        for stage, (cue, _) in HAZARD_CUE_LEVELS.get(kind, {}).items():
+            if cue != name or stage not in starts:
+                continue
+            k = 0
+            while True:
+                t = (h.get('offset') or 0) + starts[stage] + k * h['period']
+                if t >= horizon:
+                    break
+                out.append((round(t % horizon if t >= 0 else t, 3), h['id'], h['node']))
+                k += 1
+    return sorted(out)
+
+
+def cue_clashes(world, track, assets):
+    """[(name, first hazard, second hazard, gap in s, the sound's length in s)] of the `cue_free` cues of the same sound that two hazards in earshot of one place ask for closer than the sound is long (R11)."""
+    pts = track['points']
+    clashes = []
+    for name in world.get('cue_free', []):
+        sid = next((i for i in ('mw_' + name, name) if i in assets), None)
+        if sid is None:
+            continue
+        length = assets[sid]['duration_s'] / 0.98 + CUE_EXPIRY_S
+        events = cue_events(world, track, name)
+        for i, (t1, h1, n1) in enumerate(events):
+            for t2, h2, n2 in events[i + 1:]:
+                if t2 - t1 >= length:
+                    break
+                p1, p2 = pts[n1 - 1], pts[n2 - 1]
+                if h1 == h2 or math.hypot(p1['x'] - p2['x'], p1['z'] - p2['z']) <= 2 * HAZARD_RANGE_M:
+                    clashes.append((name, h1, h2, round(t2 - t1, 2), round(length, 2)))
+    return clashes
 
 
 def effective_db(sid, gain, sounds, assets):
@@ -369,6 +467,13 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
         loops = crowd_loops(world, track, z, sounds)
         if len(loops) > 1:
             problems.append('R8 zone %s has %d crowd loops at once (%s): one is the crowd, the others are the same crowd twice' % (z, len(loops), ', '.join(loops)))
+    # R10 (S4-25)
+    if world_name in SPECTRAL_CLEAN:
+        for z, sid, margin in masked_layers(world, sounds, assets, SPECTRAL_CLEAN[world_name]):
+            problems.append('R10 zone %s: layer %s is masked in every band that carries it, also in the track\'s own rain (%.1f dB under the rest of the zone): it holds a voice and adds nothing' % (z, sid, margin))
+    # R11 (S4-25)
+    for name, a, b, gap, length in cue_clashes(world, track, assets):
+        problems.append('R11 cue %s: hazards %s and %s ask for it %.2f s apart, the sound is %.2f s long: the second would be refused' % (name, a, b, gap, length))
     # R9 (S4-22): the crowd at the top of its swell (the profile's `crowd_reaction`: gain x the biggest event of the arena) stays under the engine loop by the same distance as an accent (R6)
     reaction = world.get('crowd_reaction')
     if reaction:
@@ -437,11 +542,13 @@ def render_set(before_world, after_world, out, seconds=10.0):
 
 
 # ---- the real engine ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-def configs(mode, track):
+def configs(mode, track, weather=None):
     sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
     import baseline
     merged = dict(baseline.COMMON)
     merged.update({'racing.audio_state': '1', 'racing.audio_debug': '1', 'racing.track': track, 'racing.devtools_perf': '0'})
+    if weather:       # S4-25: the real weather of the track (the probes are dry unless they ask): a preset of race_options.lua (light_rain, heavy_rain, snow, ...)
+        merged.update({'racing.weather': 'on', 'racing.weather_preset': weather, 'racing.weather_log': '1'})
     if mode in ('lap', 'bed'):       # one moving kart (the field is parked by the lap fixture), one flying lap, the process ends itself at LAP_PROBE_PASS
         merged.update({'racing.autoplay': '0', 'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'})
         if mode == 'bed':   # only the world's ambience is audible (session.lua, racing.audio_bed_only): the recording IS the bed
@@ -460,12 +567,12 @@ def configs(mode, track):
     return [k + '=' + v for k, v in merged.items()], baseline
 
 
-def capture(track, mode, out):
+def capture(track, mode, out, weather=None):
     import time
     sys.path.insert(0, str(ROOT / 'tools'))
     from dev_lib.common import Engine, ensure_private_netns
     ensure_private_netns([sys.executable, *sys.argv])
-    cfg, baseline = configs(mode, track)
+    cfg, baseline = configs(mode, track, weather)
     state = baseline.machine_state()
     if not state['ok']:
         print('BLOCKED: the screen is locked or off (%s): a nested game window runs at 1 fps' % state)
@@ -486,7 +593,7 @@ def capture(track, mode, out):
         code = engine.proc.poll()
         log = engine.log()
     (folder / 'engine.log').write_text(log)
-    (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg}, indent=1))
+    (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'weather': weather, 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg}, indent=1))
     print('capture %s %s: exit %s, %.0f s, %s' % (track, mode, code, t_end - t0, 'complete' if done in log else 'NOT COMPLETE (%s missing)' % done))
     return 0 if code == 0 and done in log else 1
 
@@ -870,6 +977,7 @@ def main(argv=None):
     cap.add_argument('--track', required=True)
     cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart'], required=True)
     cap.add_argument('--out', required=True)
+    cap.add_argument('--weather', default=None, help='a weather preset of race_options.lua (light_rain, heavy_rain, snow, ...): the run is no longer dry')
     r = sub.add_parser('render')
     r.add_argument('--before', required=True, help='the world profile before (a json file, e.g. `git show HEAD:game/content/audio/worlds/razorline_riot.json > before.json`)')
     r.add_argument('--world', default='razorline_riot')
@@ -901,7 +1009,7 @@ def main(argv=None):
         fixture(args.run, args.out)
         return 0
     if args.cmd == 'capture':
-        return capture(args.track, args.mode, args.out)
+        return capture(args.track, args.mode, args.out, args.weather)
     print(json.dumps(analyze(args.folder, args.world), indent=1, sort_keys=True))
     return 0
 

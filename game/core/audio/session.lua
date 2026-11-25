@@ -64,7 +64,7 @@ function M.new(session)
         end
         -- S4-24: every random accent of the world profile (zone, sound, level, pan), to be set against the engine in the recorded mix
         result.ambience.on_accent=function(zone,sound_id,gain,pan) print(string.format("AUDIO_ACCENT %.3f,%.3f,%s,%s,%.3f,%.3f",socket.gettime(),session.race.elapsed or 0,tostring(zone),tostring(sound_id),gain,pan)) end
-        result.ambience.on_cue=function(hazard,stage,sound_id,gain) print(string.format("AUDIO_CUE %.3f,%s,%s,%s,%.3f",session.race.elapsed or 0,tostring(hazard),tostring(stage),tostring(sound_id),gain or 0)) end
+        result.ambience.on_cue=function(hazard,stage,sound_id,gain,started) print(string.format("AUDIO_CUE %.3f,%s,%s,%s,%.3f,%d",session.race.elapsed or 0,tostring(hazard),tostring(stage),tostring(sound_id),gain or 0,started and 1 or 0)) end
     end
     result.debug={};return result
 end

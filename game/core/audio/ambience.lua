@@ -19,7 +19,7 @@ end
 function M.spatial(player,position,radius) return listener.ambient(player,position,radius) end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
 -- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
--- (`state.on_cue(hazard id, stage, sound id, gain)` is the development recorder's hook, racing.audio_state=1: session.lua prints one AUDIO_CUE line for every cue; nil in normal play.)
+-- (`state.on_cue(hazard id, stage, sound id, gain, started)` is the development recorder's hook, racing.audio_state=1: session.lua prints one AUDIO_CUE line for every cue; nil in normal play.)
 local HAZARD_RANGE=120
 -- The cues are named without a prefix; every world plays the entry of ITS OWN bank (cue_sound): `mw_<name>` in the metal_world_1 worlds, `<name>` in Iron Chorus. (Until the fix of S4-14 the
 -- names carried the prefix, which only the metal_world_1 bank has: the presses and jets of Iron Chorus were requested from a bank that is not attached there and stayed silent, about 150 refused
@@ -46,6 +46,10 @@ local function hazard_cues(state,session)
     -- A world profile may name its own sound for a stage of a cue set (`cue_overrides`: set -> stage -> {cue name, level}), e.g. the strike of the riot pyro of Razorline Riot. The sound is taken when the
     -- bank has it; until the bank has it (nothing is registered before the owner has heard it) the stage plays the cue the set always had.
     local overrides=state.config and state.config.cue_overrides
+    -- `cue_free` (S4-25, a list of cue names): the cues of this world that play without the sound's own cooldown. A sound's cooldown (6 s for the creak, the hiss and the zap) was made for the random accents; a hazard that
+    -- cycles every 4 to 6 s asked for its warning and its strike with the same sound at 1 to 1.5 s, and the cooldown swallowed the strike every time and every other warning. Only a world whose hazards are few and
+    -- alternate (Thunderforge) names them: in a field of five presses the cooldown is what keeps the creak from being a drone.
+    local free=state.cue_free
     for _,h in ipairs(track.timed_hazards) do
         local node=track.points[h.node]
         local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
@@ -55,7 +59,7 @@ local function hazard_cues(state,session)
             local over=overrides and overrides.swing and overrides.swing.swing          -- the profile's own sound and level for the toll (S4-24: the Cathedral's bell rings 4.6 s on a period of 3.2 s and rose the engine's bands by 3.6 dB)
             local bell=M.cue_sound(state.bank,over and over[1] or "bell_toll") or M.cue_sound(state.bank,"bell_toll")
             local level=over and over[2] or 1
-            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then audio.play_world(bell,{gain=gain*level,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain*level) end end
+            if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then local played=audio.play_world(bell,{gain=gain*level,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain*level,played~=nil) end end
             memory.angle=angle
         else
             local stage=gimmicks.stage(h,t)
@@ -63,9 +67,12 @@ local function hazard_cues(state,session)
             local over=overrides and overrides[set_name(h)]
             over=over and over[stage]
             if memory.stage~=stage and memory.stage~=nil and (cue or over) and gain>.02 then
-                local sound_id,level=over and M.cue_sound(state.bank,over[1]),over and over[2]
-                if not sound_id and cue then sound_id,level=M.cue_sound(state.bank,cue[1]),cue[2] end
-                if sound_id then audio.play_world(sound_id,{gain=math.min(1.5,level*gain),pan=pan});if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,level*gain)) end end
+                local sound_id,level,name=over and M.cue_sound(state.bank,over[1]),over and over[2],over and over[1]
+                if not sound_id and cue then sound_id,level,name=M.cue_sound(state.bank,cue[1]),cue[2],cue[1] end
+                if sound_id then
+                    local played=audio.play_world(sound_id,{gain=math.min(1.5,level*gain),pan=pan,no_cooldown=free and free[name] or nil})
+                    if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,level*gain),played~=nil) end
+                end
                 if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6}) end
             end
             memory.stage=stage
@@ -90,6 +97,7 @@ end
 function M.new(session)
     local config=session.world.audio or {}
     local state={config=config,bank=config.bank,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={},hazards={}}
+    if config.cue_free then state.cue_free={};for _,name in ipairs(config.cue_free) do state.cue_free[name]=true end end
     for _,rule in ipairs(config.emitters or {}) do
         for _,landmark in ipairs(session.track.landmarks or {}) do
             if landmark.id:sub(1,#rule.prefix)==rule.prefix then

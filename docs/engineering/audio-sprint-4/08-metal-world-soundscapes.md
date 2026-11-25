@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — Metal World 1: Soundlandschaften (`08-metal-world-soundscapes.md`)
 
-Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)**, **S4-24 (Into the Cathedral, §13)** und **S4-22 (Iron Chorus: Arena und Konzertpublikum, §14, nachträglich geliefert)**. Berührt werden die Welt-Profile `game/content/audio/worlds/{razorline_riot,cathedral_of_ash,iron_chorus}.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
+Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)**, **S4-24 (Into the Cathedral, §13)**, **S4-22 (Iron Chorus: Arena und Konzertpublikum, §14, nachträglich geliefert)** und **S4-25 (Thunderforge: Schmiede und Maschinen, §15)**. Berührt werden die Welt-Profile `game/content/audio/worlds/{razorline_riot,cathedral_of_ash,iron_chorus,machine_reign}.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
 `game/core/audio/session.lua` (nur Entwicklerzeilen und ein Entwicklerschalter), ein neues Werkzeug, Tests und Doku. **Keine** Gameplay-Datei, **kein** `game.project`, keine Strecken-, Kollisions-, Drift- oder Pit-Logik, kein neues Asset.
 
 Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln. **Gehört ist nichts** (auch nicht von mir): jedes „klingt“ unten ist eine Rechnung oder eine Zahl, kein Hörurteil.
@@ -591,3 +591,166 @@ done
 ```
 
 Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`world_mix.py capture` verweigert sonst mit `BLOCKED`: ein gesperrter Bildschirm drosselt das verschachtelte Fenster auf 1 fps). **Rollback:** den Commit zurücknehmen; das Profil allein (Daten) mit `git checkout <Basis> -- game/content/audio/worlds/iron_chorus.json game/content/audio/worlds/iron_chorus.lua` (dann ist `crowd_reaction` ohne Wirkung: der Code in `ambience.lua` greift nur mit dem Schlüssel); den Code mit `git checkout <Basis> -- game/core/audio/ambience.lua game/core/audio/session.lua`; der Hörsatz in `listening/arena-1/` liegt außerhalb des Repositorys und kann gelöscht werden.
+
+## 15. S4-25 — Thunderforge: Schmiede und Maschinen
+
+Stand 2026-11-25. Berührt: das Profil `game/content/audio/worlds/machine_reign.{json,lua}` (Strecke `machine_reign`, Anzeigename Thunderforge), `game/core/audio/service.lua` (eine Abspieloption), `game/core/audio/ambience.lua` (ein Profilschlüssel, nur Thunderforge hat ihn), `game/core/audio/session.lua` (ein Feld einer Entwicklerzeile), Werkzeuge, Tests, Doku. **Kein** neuer Klang, **keine** Gameplay-Datei, **kein** `game.project`; die Zeitgefahren der Strecke (Sprint 1) werden nur gelesen.
+
+### 15.1 Kurzfassung
+
+1. **Befund:** die Schmiede hatte **zu wenig Stimmen**: am Übergang Klippe→Schmiede brauchte das Profil 9 gleichzeitige Ambience-Stimmen bei einer Grenze von 8, und das Feuerknistern und die Höhlendrohne, die Identität der Schmiede, standen je Flug **21 bis 24 Mal** (Wiederholungen alle 0,25 s) ohne Stimme da (`category_full`; alle in der Schmiede). Dazu **verschluckte der Cooldown des Klangs die Gefahren-Hinweise**: von 184 angeforderten Cues in 60 s je Gefahr starteten **104**; der **Schlag** von Dampfdüse und Lichtbogen nie, die **Warnung** (das Knarren) von Hammer und Felssturz nur jedes zweite Mal. Zwei Zufallsakzente waren zugleich der Hinweis einer Gefahr ihrer Zone (falsche Warnung), und zwei Schichten hielten eine Stimme, ohne in irgendeinem Band hörbar zu sein.
+2. **Änderung** (Daten, ein Profilschlüssel, eine Option): zwei verdeckte Schichten entfernt (`factory_hum` in der Klippe, `industrial_hum` im Tunnel), die zonenweite Maschinenschicht der Schmiede den zwei Emittern an `forge_portal` und `blast_furnace` überlassen (dort steht das Objekt), zwei Akzente umbesetzt, und das neue Profilfeld `cue_free` ({`steam_vent`, `spark_zap`, `structure_creak`}) lässt die Hinweise der Gefahren **ohne** den Cooldown des Klangs spielen. Nur Thunderforge hat das Feld: in Iron Chorus und Razorline Riot (fünf bis sechs Pressen, 3,2 bis 4,1 s) ist derselbe Cooldown ein Mengenbegrenzer gegen ein Dauerknarren.
+3. **Gemessen** (echte Engine 1.14.1 und die echten Module in Lua): (a) die Hinweise der Gefahren: **184 von 184** statt 104 von 184 starten (Lua, 60 s je Gefahr); (b) der Zonenflug (drei Runden, 40 m/s): abgewiesene Schleifenstarts **45 → 8**, längste Wartezeit einer Schicht auf eine Stimme **2,55 s → 0,83 s**; (c) Regen (rund 70 % der Rennen): Abweisungen um 26 bis 45 % niedriger, **aber nicht null** (131 bei Regen 1,0, vorher 237): eine Frage der Kategoriegrenze, nicht des Profils, siehe §15.5 C; (d) keine zusätzliche Last: das Modell ändert die Betten um höchstens −0,3 dB; (e) in der Engine ist **vorher** gemessen (24, 21 und 33 abgewiesene Starts je Lauf, alle in der Schmiede, kein Leck), die **Nachher-Läufe der Engine stehen aus** (Bildschirm gesperrt), §15.5 E.
+4. **Offen / nicht belegt:** **nicht gehört** (Hörsatz bereit, §15.6); der „industrielle Charakter“ selbst ist eine Hörfrage (`NOT MEASURED`); Co-op und Riff Rewind in der Engine `NOT TESTED`; die Wirkung des Cooldowns in den anderen vier Welten ist **nicht** behoben, nur benannt (§15.8).
+5. **Status: PARTIAL** (alles Messbare belegt, die Klangfarbe braucht dein Gehör).
+
+### 15.2 Ausgangslage: was es gibt (VERIFIED, Dateien und Code)
+
+Quelle: `docs/worlds/machine-reign.md`, `game/worlds/metal/machine_reign/track.json`, `game/content/audio/worlds/machine_reign.json`. Thunderforge: 3 Runden, 282 Knoten, zehn Zonen; **keine** Levelobjekte wurden hinzugefügt.
+
+| Zone | Knoten | Länge | Maschinen-Landmarken der Zone (Zuordnung zum nächsten Streckenknoten) | Zeitgefahr |
+|---|---|---|---|---|
+| `start` START / FINISH | 1–17 | 196 m | `start_gate` 1 | — |
+| `climb` LIGHTNING CLIMB | 18–54 | 264 m | `arc_coil` 1, `gorge_lava` 1 | **`arc_climb`** (Lichtbogen, Periode 5 s, Warnung 1,5 s) |
+| `bridge` BROKEN BRIDGE | 55–83 | 236 m | `bridge_pier` 4, `bridge_truss` 2, `gorge_fall` 1, `gorge_lava` 1 | — |
+| `cliff` CLIFF RUN | 84–109 | 232 m | `forge_portal` 1 (am Ende der Zone), `rock_ledge` 2 | **`rockfall_1`, `rockfall_2`** (Pressen, 6 s, Warnung 1,5 s) |
+| `forge` THE FORGE | 110–133 | 173 m | `blast_furnace` 1, `crucible` 1, `lava_lake` 2, `stack` 3, `vent_stack` 2, `cut_machine` 3, `forge_rib` 5, `forge_wall` 9, `foundry_deck` 2, `hall` 3, `silos` 2, `pipe_bridge` 1, `crane` 1, `slag` 1 | **`steam_vent_1`, `steam_vent_2`** (Dampfdüsen, 4 s, um 2 s versetzt) |
+| `drop` FORGE DROP | 134–157 | 214 m | keine der Maschinen-Landmarken (Wind, Fels, Ausläufer des Feuers der Schmiede) | — |
+| `hammer` THE HAMMER | 158–193 | 292 m | `hammer_frame` 2, `hammer_gantry` 1, `hammer_beacon` 2, `loading_dock` 2, `dock_trestle` 4, `trestle` 7 | **`hammer_1`, `hammer_2`** (Pressen, 4 s, um 2 s versetzt) |
+| `tunnel` MAINTENANCE TUNNEL | 194–228 | 222 m | `tunnel_segment` 3, `tunnel_portal` 1 | — |
+| `thunder` THUNDER RUN | 229–261 | 300 m | keine der Maschinen-Landmarken | — |
+| `pit` START GRID | 262–282 | 242 m | Boxengasse (`pit_*`) | — |
+
+Das Profil vor S4-25 (HEAD `b5b25e8`, unverändert seit S4-02): 10 Zonen mit zwei bis vier Schichten, ein **globales** `mw_wind_gust` 0,2 und `ambient_forge` 0,4; 7 Emitter (Feuer an `crucible` und `lava_lake`, Maschine an `forge_portal` und `blast_furnace`, Dampf an `stack`, Tunnelrumpeln an `tunnel_segment`, Wind an `gorge_fall`); Akzente in acht Zonen (`spark_zap` in fünf, `steam_vent`, `press_thud`, `structure_creak`, `metal_clank`); Überblendung `fade_seconds` 1,1. Die Hinweise der Zeitgefahren kommen aus `ambience.lua` (`CUES`): Presse = Knarren (Warnung) und Schlag (`press_thud`), Dampf = Zischen als Warnung (0,45) und Schlag (1,2), Lichtbogen = Zap als Warnung (0,5) und Schlag (1,3).
+
+### 15.3 Befunde
+
+| Nr. | Befund | Beleg |
+|---|---|---|
+| T-1 | **Zu wenig Stimmen in der Schmiede:** Klippe→Schmiede braucht 9 Ambience-Stimmen (8 Schichten + die zweite Maschinenstimme des Emitters), die Kategorie hat 8; Folge: das Feuerknistern und die Drohne der Schmiede warten (Wiederholung alle 0,25 s) | Modell (R4: 9 von 8); Engine: 24 `category_full` im Flug nur mit Ambience, 21 im Flug, 33 im Rennen, **alle in der Schmiede** (im Rennen 31 und 2 im Tunnel) |
+| T-2 | **Der Cooldown des Klangs verschluckt die Hinweise der Gefahren:** `mw_steam_vent`, `mw_spark_zap`, `mw_structure_creak` haben 6 s Cooldown, die Gefahren zyklieren alle 4 bis 5 s und fragen Warnung und Schlag mit demselben Klang im Abstand von 1,0 bis 1,5 s an: der Schlag fällt immer weg, bei kürzerer Periode als der Cooldown auch jede zweite Warnung. `play()` verwirft still, ohne Zähler | echte Module, 60 s je Gefahr allein: Dampfdüse 8 von 30, Lichtbogen 8 von 24, Hammer 23 von 30, Felssturz 15 und 19 von 20 (insgesamt **104 von 184**); der Zähler `denied` sieht das nicht |
+| T-3 | Zwei Akzente waren der Hinweis einer Gefahr ihrer eigenen Zone: `mw_spark_zap` in `climb` (Warnung des Lichtbogens) und `mw_steam_vent` in `forge` (Hinweis der Düsen); beides eine falsche Warnung, und ein Akzent vor dem Hinweis nahm ihm obendrein den Cooldown | `world_mix.py` R3; Engine: 2 Akzente `steam_vent` in der Schmiede, 3 `spark_zap` in `climb` im Rennen |
+| T-4 | **Zwei verdeckte Schichten** halten je eine Stimme, ohne in irgendeinem Oktavband hörbar zu sein, auch nicht im Regen der Strecke: `factory_hum` (Klippe, 8,8 dB unter dem Rest der Zone im schwächsten Band) und `industrial_hum` (Tunnel, 10,7 dB). Der Wind `wind_gust` ist in Schmiede und Tunnel **trocken** verdeckt (9,1 und 10,5 dB), im Regen der Strecke aber nur noch 5 bis 7 dB unter dem Rest: er bleibt | Spektrum der Dateien, mit dem Windaufschlag des Wetters (R10, neu) |
+| T-5 | **Nicht** verdeckt, obwohl 12 bis 17 dB unter der lautesten Schicht: `fire_crackle` (Drop: −18 dB im Band über 4 kHz, es steht dort **18 dB über** dem Rest), `machinery` (Drop 2,4 dB, Donnerlauf −1,7 dB), `chain_rattle` (Hammer 5,6 dB). Das Lautheitsmaß allein hätte hörbare Schichten gestrichen | R10-Rechnung, `tests/test_world_mix.py::ForgeProfile` |
+| T-6 | Überblendung 1,1 s heißt: eine Schicht braucht 5,3 s bis unter die Hörschwelle; bei 40 m/s überlappen rechnerisch in den kurzen Zonen (Start 5 s) bis zu **drei** Zonen, mehr als das Paarmodell von R4 rechnet | Lua-Flug mit den echten Modulen: Spitze 8 von 8 in 1042 von 15 228 Bildern |
+| T-7 | Maschinenzone: die Maschinenschicht der Schmiede (`machinery_hard` 0,6) war die leiseste ihrer Zone (−50,8 LUFS, 12 dB unter dem Dampf, 6,2 dB spektral unter dem Rest) und trug zugleich die zweite Stimme von `machinery_hard`; die Objekte, die sie meint (`forge_portal`, `blast_furnace`), haben eigene Emitter | Modell, `loop_sets` |
+| T-8 | Kein Leck, kein Ungleichgewicht der Schleifen: **0 von 70 / 113 Zeilen** mit einer Schicht, die 6 s nach dem Zonenwechsel noch läuft, obwohl ihr Ziel 0 ist; gestartete minus beendete Schleifen = die Schleifen des Registers in jeder Probe (Flug und Rennen) | Engine, `forge_evidence.py` |
+| T-9 | **Im Regen der Strecke bleibt die Kategorie überbucht:** Thunderforge zieht sein Wetter aus einer Regenleiter (30 % trocken, 28 % leicht, 27 % Front, 15 % stark); die Regenschleifen des Wettermoduls (`wx_rain_light`/`wx_rain_heavy`, 1 bis 2 Stimmen) und das vom Wetter angefügte `mw_wind_high` (−52 bis −74 LUFS, im Tunnel nicht verdeckt) kommen zu den Schichten dazu: bei Regen 1,0 braucht `forge`→`drop` 9 bis 10 Schleifen | Modell (Schichten + Emitter + Regenschleifen), Lua-Flug §15.5 C; das Profil kann es nicht lösen, die Grenze der Kategorie oder die Prioritäten können es |
+
+### 15.4 Änderungen
+
+**Profil `machine_reign.json`** (das `.lua` ist erzeugt):
+
+| | vorher | nachher | Grund |
+|---|---|---|---|
+| Zone `cliff` | + `mw_factory_hum` 0,25 | ohne | T-4 |
+| Zone `forge` | `mw_machinery_hard` 0,6 | ohne (die Emitter `forge_portal`, `blast_furnace` bleiben) | T-1, T-7 |
+| Zone `tunnel` | + `mw_industrial_hum` 0,3 | ohne | T-4 |
+| Akzente `climb` | `spark_zap` | keiner (der Zap kommt vom Lichtbogen, am richtigen Ort) | T-3 |
+| Akzente `forge` | `press_thud`, `steam_vent` | `press_thud`, `metal_clank` | T-3 |
+| neu: `cue_free` | – | `steam_vent`, `spark_zap`, `structure_creak` | T-2 |
+
+Die Betten ändern sich dadurch im Modell um höchstens −0,5 dB (Klippe −0,12, Schmiede −0,26, Tunnel −0,25; alle anderen 0,0). Der globale Wind bleibt, wie er war.
+
+**`service.lua`:** `options.no_cooldown`: der Aufrufer plant den Klang selbst (die Gefahren folgen der Rennuhr); der Cooldown des Klangs hält ihn dann weder zurück noch wird er für den nächsten Akzent gesetzt. Ohne die Option ändert sich nichts.
+
+**`ambience.lua`:** das Profilfeld `cue_free` (Liste von Hinweisnamen) wird beim Anlegen des Zustands zur Menge; ein Hinweis, dessen Name darin steht, spielt mit `no_cooldown`. Der Entwicklerhaken `on_cue` meldet zusätzlich, ob aus der Anforderung eine Stimme wurde. **`session.lua`:** die Zeile `AUDIO_CUE` trägt es als sechstes Feld (`contact_probe_run.py` liest es optional; die Zeilen mit fünf Feldern bleiben lesbar). **`content.py`:** prüft `cue_free` (Liste von Namen, je ein Einmalklang der Bank, von einer Gefahr der Strecke gefragt).
+
+**Werkzeuge** (`world_mix.py`): Regel **R10** (keine Schicht ist in jedem Band, das sie trägt, mindestens 8 dB unter der Summe der übrigen Schichten ihrer Zone; gehalten für die Welten in `SPECTRAL_CLEAN`, das ist Thunderforge), Regel **R11** (die `cue_free`-Hinweise zweier Gefahren, die man von einem Ort hört, kommen nicht dichter als der Klang lang ist). Neu: `forge_evidence.py` (Stimmen je Zone, Lecks, Abweisungen je Zone, Hinweise angefordert/gestartet, Neustarts, Fixture) und `forge_listen.py` (Hörsatz).
+
+
+### 15.5 Messungen
+
+Bedingungen der Lua-Messungen (VERIFIED): die echten Module (Stimmendienst, Ambience, Wetter), das echte Profil und die echte Strecke auf Ersatz für die Defold-Natives; vorher = die Dateien von HEAD `b5b25e8` (`git show`), nachher = der Stand dieses Pakets; die Uhr ist die des Stimmendienstes, so wie im Spiel. Bedingungen der Engine-Messungen (VERIFIED, nur **vorher**): Defold 1.14.1, Debug-Engine, Radeon 890M, Seed 731, `racing.audio_state=1`, OpenAL-Soft-`wave`-Aufnahme, Musik aus, trocken (die Proben sind trocken, solange sie kein Wetter verlangen); Läufe `bed` (ein Flug, nur Ambience hörbar), `lap` (ein Flug, zwei Runden), `race` (das ganze Rennen, 324 s), `restart` (drei Neustarts aus dem Pausenmenü). Ein Flug-Lauf blieb einmal beim Start hängen (`SOCKET: Unknown result code 19` im privaten Netzwerk-Namespace, vor der ersten Skriptzeile) und wurde einmal wiederholt.
+
+**A. Die Hinweise der Gefahren** (Lua, 60 s je Gefahr allein, das Kart am Knoten der Gefahr; angefordert → gestartet):
+
+| Gefahr | Art, Periode | vorher | nachher |
+|---|---|---|---|
+| `arc_climb` | Lichtbogen, 5 s | 24 → **8** | 24 → **24** |
+| `rockfall_1` / `rockfall_2` | Presse, 6 s | 20 → 15 / 20 → 19 | 20 → 20 / 20 → 20 |
+| `steam_vent_1` / `steam_vent_2` | Dampfdüse, 4 s | 30 → **8** / 30 → **8** | 30 → 30 / 30 → 30 |
+| `hammer_1` / `hammer_2` | Presse, 4 s | 30 → 23 / 30 → 23 | 30 → 30 / 30 → 30 |
+| zusammen | | **184 → 104** (57 %) | **184 → 184** |
+
+Vorher fiel von jeder Dampfdüse (15 in 60 s) und vom Lichtbogen (12) jeder **Schlag** weg, dazu jede zweite Warnung; vom Hammer jedes zweite **Knarren** (die Warnung) und vom Felssturz einzelne. Nachher startet jede Anforderung. Der Klang selbst, sein Pegel und seine Stimmenzahl (eine) sind unverändert: ein Schlag, der noch läuft, wenn der nächste kommt, würde abgewiesen (`same_sound`); die Gefahren sind so um eine halbe Periode versetzt, dass das nie geschieht (R11; das Zischen ist 0,8 s lang, der Abstand 1,0 s).
+
+**B. Der Zonenflug** (Lua, drei Runden mit 40 m/s, 15 228 Bilder, Hinweise, Akzente, Emitter und die Überblendung jeder Grenze, trocken):
+
+| | vorher | nachher |
+|---|---|---|
+| Spitze der Ambience-Kategorie | 8 von 8 | 8 von 8 |
+| Bilder bei 8 von 8 | 1042 (6,8 %) | **706 (4,6 %)** |
+| abgewiesene Starts (`category_full`) | 45 | **8** |
+| längste Wartezeit einer gewollten Schicht auf eine Stimme | 2,55 s (`cavern_drone`) | **0,83 s** (`fire_crackle`) |
+| Ende der Sitzung | 0 Stimmen | 0 Stimmen |
+
+**C. Der Regen der Strecke** (Lua, dieselben drei Runden mit dem Wettermodul: Regenschleifen, Windaufschlag, `mw_wind_high` vom Wetter angefügt; Thunderforges Regenleiter gibt in rund 70 % der Rennen Regen):
+
+| Regen | vorher: Bilder bei 8 / Wartezeit / Abweisungen | nachher: Bilder bei 8 / Wartezeit / Abweisungen |
+|---|---|---|
+| 0 (Wetter an, trocken) | 1042 / 2,55 s / 45 | 678 / 1,98 s / 10 |
+| 0,3 | 4294 / 5,40 s / 236 | 3788 / 2,55 s / 131 |
+| 0,6 | 6476 / 7,95 s / 513 | 5690 / 5,40 s / 380 |
+| 1,0 | 4301 / 5,40 s / 237 | 3766 / 2,55 s / 131 |
+
+Das Profil hilft auch im Regen (die Abweisungen sinken um 26 bis 45 %, die Wartezeit um ein Drittel bis auf die Hälfte), **löst es aber nicht**: im Regen stehen zugleich bis zu fünf bis sechs Schichten der Schmiede, ein bis zwei Emitter, die zwei Regenschleifen des Wettermoduls (`wx_rain_light`/`wx_rain_heavy`, dieselbe Kategorie, Priorität 12) und das vom Wetter hinzugefügte `mw_wind_high` (−52 bis −74 LUFS) da. Zwei Dinge sind **kein** Hebel: die Überblendzeit (bei Regen 1,0: 131 → 115 → 103 Abweisungen bei 1,1 → 0,8 → 0,6 s) und die Schichten des Profils (die übrigen sind hörbar, §15.3 T-5). Der Hebel ist die Grenze der Kategorie: mit **9** statt 8 Stimmen sinken die Abweisungen bei Regen 1,0 von 131 auf 29, mit **10** auf **2** (die Wartezeit auf 0,30 s; trocken genügen 9: 0 Abweisungen). Die Grenze steht in `voices.lua` (`limits.ambience`, S4-14/S4-15); ob sie steigt oder ob die Priorität der Schichten gegen den Regen neu geordnet wird, gehört in S4-33/S4-34 und ist **nicht** angewendet.
+
+**D. Engine, vorher (HEAD `b5b25e8`):**
+
+| Lauf | Aufnahme | Spitze | abgewiesen (`category_full`) | wo | Ambience-Stimmen Spitze | Lecks | Cues angefordert |
+|---|---|---|---|---|---|---|---|
+| `bed` | 204 s | −25,5 dBFS | **24** (`fire_crackle` 18, `cavern_drone` 6) | Schmiede 24 | 8 | 0 von 70 Zeilen | 71 |
+| `lap` | 204 s | −4,9 dBFS | **21** (`cavern_drone` 18, `fire_crackle` 3) | Schmiede 21 | 8 | 0 von 67 | 71 |
+| `race` | 324 s | −15,1 dBFS | **33** (`fire_crackle` 27, `cavern_drone` 4, `wind_gust` 2) | Schmiede 31, Tunnel 2 | 8 | 0 von 113 | 107 |
+| `restart` | 42 s | −17,7 dBFS | 0 | – | 4 | – | 0 |
+
+Die Betten (nur Ambience, LUFS der Zone, Engine): Brücke −41,4, Klippe −40,1, Klettern −41,0, Drop −41,2, Schmiede −39,0, Hammer −42,0, Aufstellung −45,9, Start −44,2, Donnerlauf −41,4, Tunnel −39,7; keine Zone kommt in die Nähe des lautesten Betts von Iron Chorus (−35,5). Neustart: vor jedem der drei Neustarts stehen 11 Stimmen im Register (4 der Ambience), 37 Instanzen frei, 0 gestrandet, 0 veraltete Rückrufe, 0 unbeantwortete Stopps. Kein Lauf übersteuert (0 Samples am Anschlag), keiner hat einen Skriptfehler, in keinem wurde ein Start aus einem anderen Grund als `category_full` abgewiesen.
+
+**E. Engine, nachher: AUSSTEHEND.** Der Build mit dem Stand dieses Pakets ist fertig (`./tools/defold build`, 22:58), die Aufnahmen (`bed`, `lap`, `race`, `restart` trocken, `bed` und `lap` bei `heavy_rain`) brauchen einen **entsperrten** Bildschirm (das Werkzeug verweigert sonst mit `BLOCKED`); sie waren bei der Abgabe dieses Standes noch nicht gelaufen: `NOT MEASURED`. Alles, was oben „nachher“ heißt, ist **Lua mit den echten Modulen**, keine Engine-Aufnahme.
+
+### 15.6 Hören (nicht gehört, nicht freigegeben)
+
+Der Hörsatz (`listening/forge-1/`: Warnung des Lichtbogens, Warnung und Schlag der ersten Dampfdüse, Warnung des ersten Hammers, Einfahrt in die Schmiede, jeweils vorher/nachher aus dem Flug, ein Pegel für alle Dateien) braucht die Nachher-Aufnahme (§15.5 E) und ist **noch nicht erzeugt**; das Werkzeug `forge_listen.py` ist fertig. Niemand hat etwas davon gehört. Worauf zu achten ist, sobald es ihn gibt: (1) Dampf und Lichtbogen haben **einen Schlag** nach der Warnung, der Hammer knarrt **jedes** Mal; (2) in der Schmiede steht das Feuerknistern von Anfang an da; (3) ob die Maschine nur an Portal und Hochofen genügt.
+
+### 15.7 Tests (VERIFIED)
+
+| Test | Ergebnis |
+|---|---|
+| `tests/audio_forge.lua` (die echten Module, das echte Profil und die echte Strecke; beide Interpreter über `tests/test_world_mix.py`) | **80 Prüfungen**: jeder Cue jeder der sieben Gefahren startet (184 von 184 in 60 s je Gefahr); Schlag und Warnung von Dampf und Lichtbogen; ein Akzent vor dem Hinweis frisst ihn nicht und ein Hinweis frisst dem Akzent danach nichts; **Iron Chorus behält den Cooldown** (37 Knarren angefordert, 10 gestartet); in jeder der zehn Zonen laufen genau die Schichten des Profils; sechs Sekunden nach jedem Zonenwechsel läuft nichts von der Zone davor; gestartete minus beendete Schleifen = Register; ein Neustart mitten in der Schmiede beendet jede Schleife und startet ihren Satz einmal; drei Runden mit 40 m/s: keine Schicht wartet länger als 1 s; der Regenflug ist nicht schlechter als HEAD (nicht null); der Haken `on_cue` meldet „gestartet“ so, wie der Dienst entschieden hat |
+| Mutationen an `service.lua` und `ambience.lua` (sechs) | alle gefangen: `no_cooldown` beim Prüfen ignoriert, der Hinweis setzt den Cooldown doch, `cue_free` ignoriert, falscher Schlüssel, Cooldown überall aus (der Iron-Chorus-Abschnitt), der Haken meldet immer „gestartet“ |
+| `tests/test_world_mix.py` | R10 und R11 (je ein Fall, der sie auslöst: das alte Profil, zwei Hämmer im Gleichschritt, Iron Chorus mit dem Schlüssel), das Profil gegen das von HEAD (Betten ≤ 0,6 dB, Wind unverändert, zwei Akzentkonflikte, 9 → 7 Stimmen), die Prüfung des Schlüssels in `content.py` (fünf Fehlerfälle), die Fixture der Engine-Läufe **vorher** (Abweisungen nur in der Schmiede, kein Leck, Neustart, Cues, Akzente) |
+| `world_mix.py check` | machine_reign, iron_chorus, razorline_riot, cathedral_of_ash **PASS** (machine_reign mit R10 und R11); frostfire_run **FAIL** wie zuvor (R3, R4, R8): S4-26 |
+| `./tools/validate --quick`, `./tools/defold build`, Freeze-Beweise | siehe §15.9 |
+
+### 15.8 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Nicht gehört.** Alle Aussagen über Klang sind Zahlen. Der „industrielle Charakter“ der Schmiede, ob die Maschine nur an den zwei Emittern statt zonenweit genügt, ob der jetzt hörbare Schlag der Dampfdüse und des Lichtbogens zu laut oder zu leise ist (er steht 10 bis 11 dB unter der Motorschleife, R7), ob die Warnung jetzt in jedem Zyklus nervt: das sagt nur das Hören (§15.6).
+* **Mehr Hinweise als vorher.** Wo der Cooldown früher 80 von 184 Hinweisen schluckte, sind es jetzt alle: Thunderforge hat in der Nähe einer Gefahr hörbar mehr Ereignisse. Die Pegel sind unverändert (der Schlag der Düse 1,2 × 0,26, der des Lichtbogens 1,3 × 0,30, der Presse 1,2 × 0,34, alle ≥ 10 dB unter der Motorschleife). Wer weniger will, nimmt einen Namen aus `cue_free`.
+* **Die Maschine der Schmiede ist jetzt örtlich.** Die zonenweite Schicht `machinery_hard` (−50,8 LUFS, die leiseste der Zone) ist weg; die Maschine klingt an `forge_portal` (Reichweite 60 m) und `blast_furnace` (90 m). Zwischen den beiden Objekten und in den hinteren Metern der Schmiede steht sie nicht mehr. Wer sie zonenweit zurück will, setzt sie wieder ein; dann ist R4 mit 8 gegen 7 verletzt.
+* **Im Regen bleibt die Ambience-Kategorie überbucht (T-9).** Mit dem Profil dieses Pakets sind es bei Regen 1,0 noch 131 abgewiesene Starts je drei Runden (vorher 237) und eine Wartezeit von 2,55 s (vorher 5,40 s); mit der Grenze 10 statt 8 wären es 2 und 0,30 s (Lua, nicht angewendet). Rund 70 % der Thunderforge-Rennen haben Regen. Die Frage ist die der Stimmenarbitrierung (S4-33/S4-34), nicht des Profils; ein Eingriff in `voices.lua` (S4-14/S4-15) hätte die Wirkung auf alle fünf Welten und braucht deine Entscheidung.
+* **Die Überblendung ist unverändert (1,1 s).** Mit ihr überlappen bei hoher Fahrt (40 m/s, kurze Zonen) bis zu drei Zonen; die Kategorie ist im Lua-Flug in rund 4,6 % der Zeit voll (706 von 15 228 Bildern, vorher 1042); eine kürzere Überblendung würde das weiter senken, ändert aber den Charakter aller Übergänge: nicht Teil des Pakets.
+* **Der Cooldown der anderen Welten bleibt, wie er ist.** In Iron Chorus (Periode der Pressen 3,24 s, fünf Pressen und zwei Lifte), Razorline Riot (4,09 s, sechs Pressen), Cathedral und Frostfire gilt für Knarren, Zischen und Zap derselbe Cooldown von 6 s: dort verschluckt er ebenfalls jede zweite Warnung und den Schlag der Dampf- und Lichtbogengefahren, schützt aber zugleich vor einem Dauerknarren (R11 findet das für Iron Chorus). Ob das so gewollt ist, ist offen; `cue_free` ist der Schalter, ein Paket pro Welt.
+* **Verdeckte Schichten der anderen Welten** (R10, nicht angefasst): Iron Chorus `machinery` in Canyon (14,0 dB) und Rückseite (8,4 dB), Razorline Riot `mw_machinery` in der Gasse (13,2 dB) und `mw_machinery_hard` im Finale (12,1 dB), Frostfire Run `mw_machinery` am Start (14,6 dB) und `mw_wind_gust` im Schlund (11,2 dB); Cathedral hat keine.
+* **`mw_factory_hum` hat keinen Aufrufer mehr** (er hatte nur die Klippe): die Schicht ist registriert und geladen, wird nie gespielt (eine Komponente je Rennszene); Entfernen ist nicht Teil dieses Pakets (Matrixzeile GM-AMB-11, S4-36).
+* **Nicht gemessen / nicht getestet:** Co-op und Riff-Rewind-Wiedergabe in der Engine `NOT TESTED` (im Code liest `hazard_cues` nur `session.karts[1]`, das ist unverändert); ein Neustart mitten in der Schmiede in der Engine `NOT MEASURED` (der Neustart-Lauf steht im Countdown; die Lua-Suite lässt das echte Modul in der Schmiede neu laden); eine Partie mit zwölf Karts **an** der Düse oder dem Hammer: die Gefahren hören nur auf Karts[1].
+* **Andere Welten:** `no_cooldown` und `cue_free` ändern dort nichts (die Abspieloption fehlt, das Feld fehlt); in der Engine neu gemessen habe ich dort nichts, die Lua-Suiten laufen.
+* **Freigaben:** keine nötig (`game.project`, Sprint-1/2/3-Dateien unberührt; die Gefahren des Spiels werden gelesen, nicht geändert; es entsteht weder ein Klang noch eine Komponente).
+
+### 15.9 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py check machine_reign
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py table machine_reign
+./tools/defold build
+for m in bed lap race restart; do
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track machine_reign --mode $m --out build/s425/$m
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py analyze build/s425/$m
+done
+.cache/ui-qa/bin/python tools/audio_pipeline/forge_evidence.py fixture --before-profile <altes Profil.json> --run after_race=build/s425/race ... --out tests/fixtures/forge_engine_1_14_1.json
+.cache/ui-qa/bin/python tools/audio_pipeline/forge_listen.py --before <Lauf vorher> --after <Lauf nachher> --out <Ordner>
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_forge.lua
+.cache/ui-qa/bin/python -m unittest tests.test_world_mix
+```
+
+Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`world_mix.py capture` verweigert sonst mit `BLOCKED`); ein Lauf blieb einmal beim Start hängen (`SOCKET: Unknown result code 19` im privaten Netzwerk-Namespace, vor der ersten Skriptzeile) und wurde einmal wiederholt. **Rollback:** den Commit zurücknehmen; das Profil allein (Daten) mit `git checkout <Basis> -- game/content/audio/worlds/machine_reign.json game/content/audio/worlds/machine_reign.lua` (dann hat `cue_free` keine Wirkung mehr; die Hinweise laufen wieder durch den Cooldown); den Code mit `git checkout <Basis> -- game/core/audio/service.lua game/core/audio/ambience.lua game/core/audio/session.lua`; der Hörsatz in `listening/forge-1/` liegt außerhalb des Repositorys und kann gelöscht werden.

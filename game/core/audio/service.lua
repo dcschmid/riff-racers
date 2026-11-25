@@ -59,7 +59,9 @@ local function play(id,owner,options,loop)
     if not bank then voices.denied.no_bank=voices.denied.no_bank+1;voices.denied_by["no_bank:"..id]=(voices.denied_by["no_bank:"..id] or 0)+1;return end
     if bank.paused then voices.denied.paused=voices.denied.paused+1;return end
     local key=def.bank..':'..id..(options.owner and ':'..tostring(options.owner) or '')
-    if not loop and (voices.cooldowns[key] or 0)>voices.time then return end
+    -- `options.no_cooldown` (S4-25): the caller schedules this sound itself (the cues of the timed hazards come from the race clock), so the sound's cooldown, which exists to stop a sound that is asked for in a burst,
+    -- neither holds it back nor starts for the next accent of the same sound
+    if not loop and not options.no_cooldown and (voices.cooldowns[key] or 0)>voices.time then return end
     -- a loop that already runs for this owner is returned as it is: no key string, no table (six modules ask for their running loops every frame)
     if loop and owner~=nil then
         local by_owner=voices.running[id]
@@ -83,7 +85,7 @@ local function play(id,owner,options,loop)
     if not loop then
         -- Music lifetime follows native completion and its real-time cue clock.
         if def.category~="music" then h.expires=voices.time+def.duration/h.pitch+.15 end
-        voices.cooldowns[key]=voices.time+def.cooldown
+        if not options.no_cooldown then voices.cooldowns[key]=voices.time+def.cooldown end
     end
     voices.recent[#voices.recent+1]=id;if #voices.recent>6 then table.remove(voices.recent,1) end
     return h

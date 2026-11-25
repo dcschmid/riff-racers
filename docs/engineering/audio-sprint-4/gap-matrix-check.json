@@ -376,7 +376,7 @@
    "zones": 8
   },
   "machine_reign": {
-   "accents": 11,
+   "accents": 10,
    "bank": "metal_world_1",
    "barrier_styles": [],
    "boost_pads": 5,
@@ -991,6 +991,16 @@
   },
   {
    "candidate": "no",
+   "coverage": "UNUSED",
+   "gap_id": "GM-AMB-11",
+   "priority": "-",
+   "trigger_detail": [
+    "none -> none"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
    "coverage": "COVERED",
    "gap_id": "GM-MUS-01",
    "priority": "-",
@@ -1045,10 +1055,10 @@
    "DEFERRED": 11,
    "GAP": 5,
    "PARTIAL": 7,
-   "UNUSED": 1
+   "UNUSED": 2
   },
   "by_priority": {
-   "-": 35,
+   "-": 36,
    "P0": 2,
    "P1": 6,
    "P2": 17
@@ -1070,7 +1080,7 @@
   "planned_candidate_pieces": 15,
   "registry_ids": 99,
   "registry_ids_unmapped": [],
-  "rows": 60
+  "rows": 61
  },
  "tool": "tools/audio_pipeline/gap_matrix.py"
 }

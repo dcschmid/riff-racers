@@ -92,6 +92,19 @@ def check_profile(root,path,sounds):
         number=lambda v:isinstance(v,(int,float)) and not isinstance(v,bool) and 0<v<=2
         if not isinstance(reaction,dict) or not layer_valid(reaction.get('sound')) or not number(reaction.get('gain')) or ('max' in reaction and not number(reaction['max'])):errors.append('invalid ambience crowd reaction')
         elif not any(reaction['sound'] in layers for layers in world['zones'].values()):errors.append('ambience crowd reaction names a layer no zone has')
+    # S4-25: the cues that play on the hazard's own clock, without the sound's cooldown (ambience.lua `cue_free`): a list of cue names the bank has as one-shots, and some hazard of the track asks for each of them
+    free=world.get('cue_free')
+    if free is not None:
+        names={'press':('structure_creak','press_thud'),'piston':('steam_vent',),'steam':('steam_vent',),'flame':('spark_zap','steam_vent'),'arc':('spark_zap',),'swing':('bell_toll',)}
+        used=set()
+        for h in track.get('timed_hazards',[]):
+            used|=set(names['swing' if h['kind']=='swing' else 'press' if h['kind']=='press' else (h.get('cue') or 'steam') if h['kind']=='burst' else 'piston'])
+        if not isinstance(free,list) or not all(isinstance(n,str) for n in free):errors.append('invalid ambience cue_free')
+        else:
+            for n in free:
+                ids=[i for i in (n,'mw_'+n) if i in sounds and sounds[i]['bank']==world.get('bank') and not sounds[i]['loop']]
+                if not ids:errors.append('ambience cue_free names a sound the bank has no one-shot of: '+n)
+                elif n not in used:errors.append('ambience cue_free names a cue no hazard of the track asks for: '+n)
     landmark_ids=[l['id'] for l in track.get('landmarks',[])]
     for emitter in world['emitters']:
         if not layer_valid(emitter['sound']) or not 1<=emitter['radius']<=100 or not 0<=emitter['gain']<=1:errors.append('invalid ambience emitter')
