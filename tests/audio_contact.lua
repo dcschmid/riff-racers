@@ -825,14 +825,17 @@ if not SKIP_REAL_LAP then
         end
         events.on(session.bus,"significant_collision",function(d) if d.kind=="kart" then out.events[#out.events+1]={t=session.race.elapsed,driver=d.driver_id,other=d.other_id,impact=d.impact_speed} end end)
         local raced,steps=0,(CONTACT_LAPS and 1e9 or seconds*60)
-        for _=1,CONTACT_LAPS and 1e9 or 100*60+steps do
+        for _=1,CONTACT_LAPS and 60*60*40 or 100*60+steps do
             runtime.step(session,nil,DT,true)
             for i,k in ipairs(session.karts) do harness.clamp_walls(session.track,k,session,i);harness.clamp_corridor(session,k,i) end
             if session.race.phase=="racing" then
                 raced=raced+1
                 if with_audio then feedback.step(state,session,DT);crash.step(session.race.elapsed);audio.update(DT) end
-                if raced>=steps or (CONTACT_LAPS and (session.race.drivers[1].finished or raced>=60*60*30)) then break end
+                if TRACE and CONTACT_LAPS and raced%3600==0 then io.stdout:write(string.format("field %s %s: %d s, lap %d, cpu %.0f s\n",id,with_audio and "with audio" or "without",raced/60,session.race.drivers[1].laps,os.clock()));io.stdout:flush() end
+                if raced>=steps then break end
             end
+            -- (outside the phase test: the race leaves "racing" in the very step the player finishes, and the loop must end there)
+            if CONTACT_LAPS and (session.race.drivers[1].finished or raced>=60*60*30) then break end
         end
         audio.play_sfx,audio.play_world,audio.start_loop=real_sfx,real_world,real_start
         audio.detach("race")
