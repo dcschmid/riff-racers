@@ -23,6 +23,7 @@ FIXTURE = ROOT / 'tests/fixtures/world_mix_engine_1_14_1.json'
 FIXTURE_CATHEDRAL = ROOT / 'tests/fixtures/cathedral_engine_1_14_1.json'
 FIXTURE_ARENA = ROOT / 'tests/fixtures/arena_engine_1_14_1.json'
 FIXTURE_FORGE = ROOT / 'tests/fixtures/forge_engine_1_14_1.json'
+FIXTURE_WORLDS = ROOT / 'tests/fixtures/worlds_followup_engine_1_14_1.json'
 
 
 def problems(world, track=TRACK):
@@ -949,6 +950,112 @@ class ForgeBaselineEngine(unittest.TestCase):
 
     def test_no_run_clips_and_none_has_a_script_error(self):
         for name, run in self.runs.items():
+            self.assertEqual(0, run['samples_at_full_scale'], name)
+            self.assertEqual(0, run['script_errors'], name)
+
+
+class ForgeEngine(unittest.TestCase):
+    """S4-25 and its follow-up in the real engine 1.14.1 (tests/fixtures/forge_engine_1_14_1.json): before_* = HEAD b5b25e8, after_bed = e52a201 (limit 8), after_lap/race/restart = HEAD 82c40c7 (limit 11). Dry:
+    the lap and race probes cannot start with weather (pit/forecast.lua:40, session.seed is nil on the probe path), the rain stays a Lua measurement."""
+
+    def setUp(self):
+        doc = json.loads(FIXTURE_FORGE.read_text())
+        self.runs = doc['runs']
+
+    def refused(self, name):
+        return self.runs[name]['refusals']['final']['category_full']
+
+    def test_the_forge_does_not_run_out_of_voices_any_more(self):
+        self.assertEqual([24, 21, 33], [self.refused(n) for n in ('before_bed', 'before_lap', 'before_race')])
+        self.assertEqual(8, self.refused('after_bed'), 'S4-25 alone (the profile, the limit still 8): the Lua flight said 8 as well')
+        self.assertEqual({'forge': 7, 'hammer': 1}, self.runs['after_bed']['refusals']['category_full_by_zone'])
+        for name in ('after_lap', 'after_race', 'after_restart'):
+            self.assertEqual(0, self.refused(name), name)
+            self.assertEqual('none', self.runs[name]['refusals']['top'], name)
+
+    def test_the_limit_of_eleven_is_used_and_not_exceeded(self):
+        for name in ('after_lap', 'after_race'):
+            self.assertEqual(9, self.runs[name]['ambience_voices_peak'], name)       # the profile's 7, a one-shot, the cue
+        for name, run in self.runs.items():
+            self.assertLessEqual(run.get('ambience_voices_peak', 0), 11, name)
+            self.assertLessEqual(run['refusals']['voices_peak_sampled'], 33, name)
+
+    def test_every_cue_of_the_hazards_starts(self):
+        for name, total in (('after_bed', 71), ('after_lap', 71), ('after_race', 107)):
+            cues = self.runs[name]['cues']
+            self.assertEqual((total, total), (cues['requested_total'], cues['started_total']), name)
+        for sound, (asked, started) in self.runs['after_race']['cues']['by_sound'].items():
+            self.assertEqual(asked, started, sound)
+        self.assertIsNone(self.runs['before_lap']['cues']['started_total'], 'the sixth field of AUDIO_CUE did not exist at b5b25e8: the Lua probe measured 104 of 184')
+
+    def test_the_beds_moved_by_half_a_decibel_at_most_and_the_forge_is_the_louder(self):
+        before, after = self.runs['before_bed']['zones'], self.runs['after_bed']['zones']
+        deltas = {z: round(after[z]['lufs_median'] - before[z]['lufs_median'], 1) for z in before}
+        self.assertLessEqual(max(abs(d) for d in deltas.values()), .5, deltas)
+        self.assertEqual(.5, deltas['forge'], 'the fire and the drone that waited for a voice now run (the model said -0.26: it did not know about the refusals)')
+        self.assertLess(after['forge']['lufs_median'], -35.5, 'still under the cap of the loudest bed (R1)')
+
+    def test_nothing_leaks_nothing_clips_and_the_loops_balance(self):
+        for name, run in self.runs.items():
+            self.assertEqual(0, run['leaks']['rows_with_a_leak'], name)
+            self.assertEqual(0, run['loop_balance']['unbalanced'], name)
+            self.assertEqual(0, run['samples_at_full_scale'], name)
+            self.assertEqual(0, run['script_errors'], name)
+
+    def test_the_restart_is_what_it_was(self):
+        for name in ('before_restart', 'after_restart'):
+            restart = self.runs[name]['restart']
+            self.assertEqual([(11, 4)] * 3, [(r['voices'], r['ambience_voices']) for r in restart['retries']], name)
+            self.assertEqual(0, restart['stranded'], name)
+            self.assertTrue(restart['pass'], name)
+
+
+class WorldsFollowUpEngine(unittest.TestCase):
+    """The follow-up of S4-25 on the four other metal worlds in the real engine (tests/fixtures/worlds_followup_engine_1_14_1.json, one dry flying lap each): before = e52a201, after = HEAD 82c40c7.
+    cues.by_sound = [requested, started] per sound from the sixth field of AUDIO_CUE."""
+    FREED = {'iron': ('spark_zap', 'steam_vent'), 'razorline': ('spark_zap', 'steam_vent'), 'cathedral': ('press_thud', 'steam_vent', 'structure_creak'), 'frostfire': ('spark_zap', 'structure_creak', 'press_thud')}
+
+    def setUp(self):
+        self.runs = json.loads(FIXTURE_WORLDS.read_text())['runs']
+
+    def sounds(self, which, world):
+        return self.runs['%s_%s_lap' % (which, world)]['cues']['by_sound']
+
+    def test_the_freed_cues_start_every_time_and_did_not_before(self):
+        swallowed = {}
+        for world, names in self.FREED.items():
+            for name in names:
+                asked, started = self.sounds('after', world)[name]
+                self.assertEqual(asked, started, '%s %s' % (world, name))
+                before_asked, before_started = self.sounds('before', world)[name]
+                self.assertEqual(asked, before_asked, 'the same lap asks for the same cues')
+                swallowed[(world, name)] = before_asked - before_started
+        self.assertEqual({('iron', 'spark_zap'): 7, ('iron', 'steam_vent'): 7, ('razorline', 'spark_zap'): 4, ('razorline', 'steam_vent'): 5, ('cathedral', 'press_thud'): 0,
+                          ('cathedral', 'steam_vent'): 7, ('cathedral', 'structure_creak'): 3, ('frostfire', 'spark_zap'): 3, ('frostfire', 'structure_creak'): 6, ('frostfire', 'press_thud'): 0}, swallowed)
+
+    def test_what_overlaps_itself_is_still_held_back(self):
+        for world, name, asked, started in (('iron', 'structure_creak', 47, 10), ('iron', 'press_thud', 49, 37), ('razorline', 'structure_creak', 29, 6), ('razorline', 'press_thud', 28, 21), ('frostfire', 'steam_vent', 22, 6)):
+            self.assertEqual([asked, started], self.sounds('after', world)[name], '%s %s' % (world, name))
+            self.assertEqual(self.sounds('before', world)[name], self.sounds('after', world)[name], 'unchanged by the follow-up')
+
+    def test_the_cathedral_and_frostfire_stopped_running_out_of_voices_in_the_dry_too(self):
+        refused = lambda which, world: self.runs['%s_%s_lap' % (which, world)]['refusals']['final']['category_full']
+        self.assertEqual((21, 0), (refused('before', 'cathedral'), refused('after', 'cathedral')))
+        self.assertEqual((3, 0), (refused('before', 'frostfire'), refused('after', 'frostfire')))
+        for world in ('iron', 'razorline'):
+            self.assertEqual((0, 0), (refused('before', world), refused('after', world)))
+        self.assertIn('category_full:mw_fire_crackle=13', self.runs['before_cathedral_lap']['refusals']['top'])
+
+    def test_what_is_not_the_category_is_not_touched(self):
+        """same_sound: a sound with one voice that an emitter still holds (the Cathedral's crowd_distant, Frostfire's crowd and furnace): the follow-up did not change it."""
+        same = lambda which, world: self.runs['%s_%s_lap' % (which, world)]['refusals']['final']['same_sound']
+        self.assertEqual((9, 9), (same('before', 'cathedral'), same('after', 'cathedral')))
+        self.assertLessEqual(abs(same('before', 'frostfire') - same('after', 'frostfire')), 2)
+
+    def test_nothing_leaks_nothing_clips_no_script_error(self):
+        for name, run in self.runs.items():
+            self.assertEqual(0, run['leaks']['rows_with_a_leak'], name)
+            self.assertEqual(0, run['loop_balance']['unbalanced'], name)
             self.assertEqual(0, run['samples_at_full_scale'], name)
             self.assertEqual(0, run['script_errors'], name)
 

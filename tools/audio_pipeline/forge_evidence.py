@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S4-25: the evidence of Thunderforge (machine_reign) from the real engine's logs and recordings (tools/audio_pipeline/world_mix.py capture), one json for the tests.
+"""S4-25: the evidence of Thunderforge (machine_reign), and since its follow-up of the other metal worlds, from the real engine's logs and recordings (tools/audio_pipeline/world_mix.py capture), one json for the tests.
 
   forge_evidence.py fixture --run NAME=DIR ... [--before-profile FILE] --out FILE
 
@@ -100,7 +100,14 @@ def cues(log):
         if len(f) > 5 and f[5] == '1':
             started[key] += 1
     measured = any(len(m[1].split(',')) > 5 for m in re.finditer(r'AUDIO_CUE (\S+)$', log, re.M))
-    return {'requested': dict(sorted(by.items())), 'requested_total': sum(by.values()), 'started': dict(sorted(started.items())) if measured else None, 'started_total': sum(started.values()) if measured else None}
+    by_sound = collections.defaultdict(lambda: [0, 0])      # sound (without the bank prefix) -> [requested, started]: the cooldown of a sound swallows by sound, not by hazard
+    for m in re.finditer(r'AUDIO_CUE (\S+)$', log, re.M):
+        f = m[1].split(',')
+        if len(f) > 5:
+            by_sound[f[3].replace('mw_', '')][0] += 1
+            by_sound[f[3].replace('mw_', '')][1] += f[5] == '1'
+    return {'requested': dict(sorted(by.items())), 'requested_total': sum(by.values()), 'started': dict(sorted(started.items())) if measured else None, 'started_total': sum(started.values()) if measured else None,
+            'by_sound': {k: v for k, v in sorted(by_sound.items())} if measured else None}
 
 
 def accents(log):
@@ -110,8 +117,8 @@ def accents(log):
     return dict(sorted(by.items()))
 
 
-def build_fixture(runs, out, before_profile=None):
-    doc = {'note': 'S4-25: runs of tools/audio_pipeline/world_mix.py capture + analyze (and forge_evidence.py) on Defold 1.14.1, Thunderforge (machine_reign; debug engine, Radeon 890M, seed 731, racing.audio_state=1, OpenAL Soft wave backend, music off). '
+def build_fixture(runs, out, before_profile=None, note=None):
+    doc = {'note': note or 'S4-25: runs of tools/audio_pipeline/world_mix.py capture + analyze (and forge_evidence.py) on Defold 1.14.1, Thunderforge (machine_reign; debug engine, Radeon 890M, seed 731, racing.audio_state=1, OpenAL Soft wave backend, music off). '
                    'before_* = the profile and the code of HEAD b5b25e8, after_* = this package. *_bed = racing.audio_bed_only=1 (only the ambience audible, one flying lap); *_lap = one kart, two laps; *_race = the full race '
                    '(twelve karts, three laps, the AI drives the player); *_restart = three restarts from the pause menu (voice_probe.lua).', 'runs': {}}
     for spec in runs:
@@ -141,8 +148,9 @@ def main(argv=None):
     f.add_argument('--run', action='append', required=True)
     f.add_argument('--before-profile', default=None)
     f.add_argument('--out', required=True)
+    f.add_argument('--note', default=None, help='the note of the fixture (default: the note of S4-25 on Thunderforge)')
     args = ap.parse_args(argv)
-    doc = build_fixture(args.run, args.out, args.before_profile)
+    doc = build_fixture(args.run, args.out, args.before_profile, args.note)
     print('%d runs -> %s' % (len(doc['runs']), args.out))
     return 0
 
