@@ -991,16 +991,6 @@
   },
   {
    "candidate": "no",
-   "coverage": "UNUSED",
-   "gap_id": "GM-AMB-11",
-   "priority": "-",
-   "trigger_detail": [
-    "none -> none"
-   ],
-   "trigger_verified": true
-  },
-  {
-   "candidate": "no",
    "coverage": "COVERED",
    "gap_id": "GM-MUS-01",
    "priority": "-",
@@ -1055,10 +1045,10 @@
    "DEFERRED": 11,
    "GAP": 5,
    "PARTIAL": 7,
-   "UNUSED": 2
+   "UNUSED": 1
   },
   "by_priority": {
-   "-": 36,
+   "-": 35,
    "P0": 2,
    "P1": 6,
    "P2": 17
@@ -1078,9 +1068,9 @@
    "GM-PIT-06"
   ],
   "planned_candidate_pieces": 15,
-  "registry_ids": 99,
+  "registry_ids": 98,
   "registry_ids_unmapped": [],
-  "rows": 61
+  "rows": 60
  },
  "tool": "tools/audio_pipeline/gap_matrix.py"
 }

@@ -137,5 +137,10 @@
         0.35
       ]
     }
-  }
+  },
+  "cue_free": [
+    "press_thud",
+    "steam_vent",
+    "structure_creak"
+  ]
 }

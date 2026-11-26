@@ -49,7 +49,6 @@ mw_cavern_drone,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/m
 mw_chain_rattle,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/metal_world_1/chain_rattle.ogg,0,yes,yes,1,4,0,0,referenced
 mw_crowd_distant,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg,0,yes,yes,1,8,0,0,referenced
 mw_crowd_stage,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg,0,yes,yes,1,4,0,0,referenced
-mw_factory_hum,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/metal_world_1/factory_hum.ogg,0,yes,yes,1,2,0,0,referenced
 mw_fire_crackle,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg,0,yes,yes,1,6,0,0,referenced
 mw_furnace_steam,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg,0,yes,yes,1,4,0,0,referenced
 mw_industrial_hum,ambience,metal_world_1,yes,10,1,/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg,0,yes,yes,1,4,0,0,referenced

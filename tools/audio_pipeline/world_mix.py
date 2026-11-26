@@ -20,7 +20,7 @@ The rules of `check` (all numbers are mine, the first is the project's own refer
   R1  no zone bed (the layers plus the emitters of the zone at their foot) is louder than the loudest bed Iron Chorus had in S4-23 (its arena, -35.5 LUFS): a world may have its own colour, not more level
   R2  every layer, emitter and accent is a registered sound of the world's bank, an emitter matches a landmark of the track (no invented object), a layer is a loop, an accent is not
   R3  no accent of a zone is a sound that a hazard cue of the same zone uses (an accent that sounds like the telegraph of a hazard is a false warning) and none is a contact sound
-  R4  the loops that can sound at the same time (two neighbouring zones while the fade overlaps, plus the two emitter voices) leave room for one one-shot in the category's 8 voices
+  R4  the loops that can sound at the same time (two neighbouring zones while the fade overlaps, plus the two emitter voices) leave room for one one-shot and for the weather's voices (up to two rain loops and the wind it adds, WEATHER_VOICES) in the category's voices (11 since the follow-up of S4-25, 8 before)
   R5  every zone has a layer, or an emitter standing in it, whose file Iron Chorus does not use, within 12 dB of the zone's loudest layer (otherwise its colour is not there to be heard)
   R6  an accent (file loudness + the sound's gain x the accent's level) stays at least 4.5 dB under the engine loop at full gain (the number is mine, taken from the recorded mix of the Cathedral, see the document)
   R7  a hazard cue at the hazard (spatial gain 1, the profile's cue level) stays at least 3 dB under the engine loop at full gain
@@ -45,7 +45,8 @@ SOUNDS = ROOT / 'game/content/audio/sounds.json'
 WORLDS = ROOT / 'game/content/audio/worlds'
 OUT_DIR = ROOT / 'docs/engineering/audio-sprint-4/world-mix'
 LEVELS = OUT_DIR / 'asset-levels.json'
-AMBIENCE_VOICES = 8                    # voices.lua limits.ambience
+AMBIENCE_VOICES = 11                   # voices.lua limits.ambience (S4-25 follow-up: 8 before, with the weather's loops on top of the profile's 7 the category ran out in the rain)
+WEATHER_VOICES = 3                     # weather.lua and ambience.lua: the rain's light and heavy loop (both play while they crossfade, rain 0.3 to 0.85) and the high wind the ambience mixer adds
 ONE_SHOT_ROOM = 1
 EMITTER_VOICES = 2                     # ambience.lua: `n<=2`
 CAP_WORLD = 'iron_chorus'
@@ -54,8 +55,9 @@ CAP_REFERENCE_LUFS = -35.5            # S4-22: the loudest bed Iron Chorus HAD w
 MODEL_MARGIN_DB = 1.0                  # the model reads the engine to within 1.0 dB on the high side (S4-23: -1.8 to +1.0 dB in the zones a lap stays in for more than three seconds); a world that is not the reference keeps this distance from the cap
 OWN_WITHIN_DB = 12.0
 MASKED_BY_DB = 8.0                      # S4-25: a layer this far under the sum of the others in every band that carries it contributes less than 0.65 dB there and cannot be told apart
-SPECTRAL_CLEAN = {'machine_reign': 0.55}   # the worlds R10 holds, with the wind the track's own weather brings (Thunderforge: rain 1.0 x 0.55, weather.lua wind); the others have masked layers that are named in
-                                           # 08-metal-world-soundscapes.md section 15 and belong to their own packages
+SPECTRAL_CLEAN = {'machine_reign': 0.55, 'iron_chorus': 0.55, 'razorline_riot': 0.55, 'cathedral_of_ash': 0.36, 'frostfire_run': 1.2}
+                                           # the wind of the heaviest weather of each track's ladder (weather.lua wind: rain x 0.55, snow x 1.2): heavy rain 1.0 on Thunderforge, Iron Chorus and Razorline Riot, rain 0.65 in the Cathedral,
+                                           # heavy snow 1.0 on Frostfire Run. R10 held only Thunderforge in S4-25; the masked layers of the others were named in 08-metal-world-soundscapes.md section 15.8 and are cleared in its follow-up
 HAZARD_RANGE_M = 120.0                  # ambience.lua HAZARD_RANGE
 CUE_EXPIRY_S = 0.15                     # service.lua: a one-shot's voice is held for its duration / pitch + 0.15 s
 ACCENT_LEVEL = 0.65                    # ambience.lua: the level of a random accent unless the profile names one (`accent_levels`)
@@ -194,10 +196,19 @@ def layer_margins(world, zone, sounds, assets, wind=0.0):
 
 
 def masked_layers(world, sounds=None, assets=None, wind=0.0):
-    """[(zone, layer, margin)] of the layers that are masked in every band that carries them (R10), at the given wind."""
+    """[(zone, layer, margin)] of the layers that are masked in every band that carries them (R10): in the dry AND at the given wind (a wind layer masked in the dry is lifted by the weather, a layer another layer
+    of the zone masks only in the storm is heard in the dry: only what is masked in both can go without anyone hearing it)."""
     sounds = sounds or read_json(SOUNDS)
     assets = assets or levels()
-    return [(z, sid, round(m, 1)) for z in world['zones'] for sid, m in layer_margins(world, z, sounds, assets, wind).items() if m >= MASKED_BY_DB and sid in targets(world, z)]       # the profile's own layers: what the weather adds is not the profile's
+    out = []
+    for z in world['zones']:
+        dry = layer_margins(world, z, sounds, assets, 0.0)
+        wet = layer_margins(world, z, sounds, assets, wind) if wind > 0 else dry
+        for sid in dry:
+            m = min(dry[sid], wet.get(sid, dry[sid]))
+            if m >= MASKED_BY_DB and sid in targets(world, z):       # the profile's own layers: what the weather adds is not the profile's
+                out.append((z, sid, round(m, 1)))
+    return out
 
 
 def cue_events(world, track, name, horizon=120.0):
@@ -430,8 +441,9 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
                 problems.append('R3 accent %s is a contact sound' % sid)
     # R4
     _, worst = loop_sets(world, track, sounds)
-    if worst > AMBIENCE_VOICES - ONE_SHOT_ROOM:
-        problems.append('R4 up to %d ambience voices at once leave no room for a one-shot (limit %d of %d)' % (worst, AMBIENCE_VOICES - ONE_SHOT_ROOM, AMBIENCE_VOICES))
+    room = AMBIENCE_VOICES - WEATHER_VOICES - ONE_SHOT_ROOM
+    if worst > room:
+        problems.append('R4 up to %d ambience voices at once leave no room for a one-shot and the weather (limit %d of %d: %d for the weather, %d for a one-shot)' % (worst, room, AMBIENCE_VOICES, WEATHER_VOICES, ONE_SHOT_ROOM))
     # R5
     for z in world['zones']:
         total, layers = bed(world, z, sounds, assets)
@@ -470,7 +482,7 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
     # R10 (S4-25)
     if world_name in SPECTRAL_CLEAN:
         for z, sid, margin in masked_layers(world, sounds, assets, SPECTRAL_CLEAN[world_name]):
-            problems.append('R10 zone %s: layer %s is masked in every band that carries it, also in the track\'s own rain (%.1f dB under the rest of the zone): it holds a voice and adds nothing' % (z, sid, margin))
+            problems.append('R10 zone %s: layer %s is masked in every band that carries it, in the dry and in the track\'s own weather (%.1f dB under the rest of the zone): it holds a voice and adds nothing' % (z, sid, margin))
     # R11 (S4-25)
     for name, a, b, gap, length in cue_clashes(world, track, assets):
         problems.append('R11 cue %s: hazards %s and %s ask for it %.2f s apart, the sound is %.2f s long: the second would be refused' % (name, a, b, gap, length))

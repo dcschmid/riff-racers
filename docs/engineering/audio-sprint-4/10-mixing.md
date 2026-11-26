@@ -32,7 +32,7 @@ Alle zwölf Fahrer gehen so ins Modell: der Spieler mit zwei Schichten auf Prior
 |---|---|---|
 | Sound-Instanzen der Engine | 48 (`sound.max_sound_instances`; ein 49. `play` liefert trotzdem eine ID, die Stimme klingt nicht) | in der echten Engine gemessen, `voice-lifecycle-test-results.md` §1 und §3 |
 | Verwaltete Stimmen insgesamt | höchstens **33**; dazu höchstens 4 direkte Aufrufer (UI-Pulse, Musik): 37 von 48 | `voices.lua`, `tests/test_voice_call_sites.py` |
-| Kategorie `sfx` / `ambience` / `ui` / `music` | 20 / 8 / 2 / 3 | `voices.lua` |
+| Kategorie `sfx` / `ambience` / `ui` / `music` | 20 / 11 / 2 / 3 (Ambience 8 bis zum Nachtrag zu S4-25, `08-metal-world-soundscapes.md` §16.4; Summe fest 33) | `voices.lua` |
 | Spitze im echten 12-Fahrer-Rennen (265 s) | verwaltet **20**, `sfx` **14**, `ambience` 8, `ui` 1, `music` 0 | `AUDIO_DEBUG` und `AUDIO_FIELD` des Engine-Laufs |
 | Spitze im Stresstest (44 s, elf Rivalen scripted), vorher / nachher | verwaltet **16** / **16**, `sfx` **13** / **12**, `ambience` 7 / 8 | `FIELD_PROBE TOTAL` |
 

@@ -1,13 +1,16 @@
 -- One record per native voice. Defold 1.14.1 facts this registry is built on (measured in the real engine, docs/engineering/audio-sprint-4/voice-lifecycle-test-results.md):
 --   * sound.play returns a numeric play_id EVEN WHEN the engine cannot play the sound (all `sound.max_sound_instances` used: it logs ERROR:GAMESYS and returns a number), so an id is a claim,
---     not proof: the managed voices stay below the instance limit (limits below, 33 of 48) and the count is checked in tests;
+--     not proof: the managed voices stay below the instance limit (the total cap in `allocate` is 33 of 48, whatever the category limits add up to) and the count is checked in tests;
 --   * a play_id addresses exactly one voice: sound.stop/set_gain/set_pan with {play_id} touch that voice only, stale or unknown ids are silent no-ops, and a stop is answered by one
 --     `sound_stopped` callback with the same id some 80 to 100 ms later; a bare sound.stop(url) (no id) would stop EVERY voice of the component, so it is never sent;
 --   * go.set on a component property reaches every voice playing on it (also a quiet second one), and a component keeps its last values for the next voice;
 --   * a stop sent while the component is PAUSED waits until it resumes (the voice keeps its instance, no answer), hence M.stop resumes a paused voice's component first.
 -- Each voice has a component of its own while it lives (allocate), which is what makes the component-level speed property safe.
+-- `ambience` is 11 since the follow-up of S4-25 (8 before): the profile of a metal world has up to 7 loops, a one-shot needs one, and the weather brings up to 3 (the rain's light and heavy loop while they crossfade,
+-- the high wind): with 8, 380 starts were refused in a lap of Thunderforge in rain 0.6 (4.6 s wait for a layer), 391 in the Cathedral. The category limits add up to 36, the hard total of 33 voices does not change:
+-- an effect or a UI sound that finds the total full takes the voice of the lowest ambience loop (priority 10 to 15 against 60 and up).
 local M={active={},owners={},running={},banks={},cooldowns={},serial=0,time=0,seed=731,
-    limits={sfx=20,ambience=8,ui=2,music=3},peak=0,peak_by_category={sfx=0,ambience=0,ui=0,music=0},evictions=0,recent={},loop_started=0,loop_ended=0,
+    limits={sfx=20,ambience=11,ui=2,music=3},peak=0,peak_by_category={sfx=0,ambience=0,ui=0,music=0},evictions=0,recent={},loop_started=0,loop_ended=0,
     stopping={},stop_unconfirmed=0,unconfirmed_by={},stale_callbacks=0,play_failures=0,stop_failures=0,
     denied={no_bank=0,paused=0,same_sound=0,category_full=0,no_component=0},denied_by={}}      -- why a start was refused (the caller gets nil): counted, shown in the debug line
 function M.random()

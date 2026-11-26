@@ -6,8 +6,9 @@
 -- 3. in every zone exactly the layers the profile names run, and none of the zone before;
 -- 4. leaving a zone leaves nothing running, a reload (the race bank attached again) ends every loop and starts the zone's set once;
 -- 5. three laps at full speed (cues, accents, emitters, the fades of every border): no layer a zone wants waits more than a second for a voice, and everything ends when the session does;
--- 6. the same laps in the rain the track's weather ladder draws (70 % of the races): the weather's own loops (rain, the wind it adds) take voices of the same category. NOT solved by the profile: the numbers are pinned so that
---    they cannot get worse unnoticed (HEAD b5b25e8: 237 refusals and a wait of 5.4 s at rain 1.0), the remedy is the arbitration of the category (S4-33, S4-34), see 08-metal-world-soundscapes.md section 15.
+-- 6. the same laps in the rain the track's weather ladder draws (70 % of the races): the weather's own loops (rain, the wind it adds) take voices of the same category. S4-25 itself left this open (the profile cannot solve it:
+--    HEAD b5b25e8 had 237 refusals and a wait of 5.4 s at rain 1.0, S4-25 131 and 2.55 s); the follow-up raised the category's limit from 8 to 11 (voices.lua): now 0 refusals at rain 1.0, 2 at rain 0.6, see
+--    08-metal-world-soundscapes.md section 15 and tests/audio_world_budget.lua for the other worlds.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 hash=function(s) return s end
 local next_id=100
@@ -132,13 +133,15 @@ do
     release(state2)
 end
 
--- 2b. a world without `cue_free` keeps the cooldown: in the field of presses of Iron Chorus (five presses on 3.24 s, the creak 1.6 s long) it is what keeps the creak from being a drone ----------------------------
+-- 2b. a sound that overlaps itself keeps the cooldown: in the field of presses of Iron Chorus (five presses on 3.24 s, the creak 1.6 s long) it is what keeps the creak from being a drone. Iron Chorus frees
+--     the steam and the spark since the follow-up of S4-25 (R11 cleared exactly those two, tests/audio_world_budget.lua), never the creak and the thud ----------------------------------------------------------
 do
     clear_clock()
     audio.attach("iron_chorus","main:/main#")
     local iron_track=track_of("iron_chorus").runtime
     local iron_profile=require "game.content.audio.worlds.iron_chorus"
-    check(iron_profile.cue_free==nil,"Iron Chorus has no cue_free")
+    local freed={};for _,n in ipairs(iron_profile.cue_free or {}) do freed[n]=true end
+    check(freed.steam_vent and freed.spark_zap and not freed.structure_creak and not freed.press_thud,"Iron Chorus frees the steam and the spark, not the creak and the thud")
     local presses={}
     for _,h in ipairs(iron_track.timed_hazards) do if h.id:find("^forge_press") then presses[#presses+1]=h end end
     check(#presses==5,"five presses in the forge of Iron Chorus")
@@ -209,7 +212,7 @@ do
         check(names(running_layers(state))==names(want),zone.id..": six seconds after the border only this zone's layers run ("..names(running_layers(state))..")")
         check(voices.loop_started-voices.loop_ended==voices.count(),zone.id..": every loop that started and did not end is a voice of the registry ("..(voices.loop_started-voices.loop_ended).." / "..voices.count()..")")
     end
-    check(worst<=8,"the walk through all ten zones never needs more than the category's 8 voices ("..worst..")")
+    check(worst<=8,"the walk through all ten zones (the profile alone, no cues, no weather) never needs more than 8 voices ("..worst..")")
     -- a reload in the forge: the race bank is attached again, every loop ends, the new state starts the zone's set once
     local forge_index
     for i,zone in ipairs(order) do if zone.id=="forge" then forge_index=i end end
@@ -266,8 +269,8 @@ do
     check(cue_requests>=60,"the hazards asked for cues over three laps ("..cue_requests..")")
     local refusals=voices.denied.category_full-refused
     check(longest_wait<=1.0,string.format("no layer a zone wants waits longer than 1 s for a voice: the longest wait in three laps is %.2f s (%s); %d retries were refused (a retry is one start asked for again after 0.25 s)",longest_wait,tostring(starved_layer),refusals))
-    check(refusals<=12,"retries refused for lack of a voice in three laps at 40 m/s: "..refusals.." (the profile of HEAD b5b25e8: 45)")
-    check(worst<=8,"the ambience category never holds more than its 8 voices: peak "..worst)
+    check(refusals==0,"retries refused for lack of a voice in three laps at 40 m/s: "..refusals.." (the profile of HEAD b5b25e8: 45, S4-25 with the category's limit of 8: 8)")
+    check(worst<=voices.limits.ambience-2,"the ambience category keeps two voices free in the dry (the weather's rain and wind come on top): peak "..worst.." of "..voices.limits.ambience)
     release(state)
     check(voices.count()==0 and voices.loop_started-voices.loop_ended==started_before-ended_before,"the end of the session ends every voice")
 end
@@ -309,8 +312,10 @@ do
         return refusals,longest
     end
     local refusals,longest=flight(1.0)
-    check(refusals<237 and longest<5.4,string.format("heavy rain, three laps at 40 m/s: %d refusals and a longest wait of %.2f s, both under the profile of HEAD b5b25e8 (237 / 5.40 s); NOT zero",refusals,longest))
-    check(refusals<=150 and longest<=3.0,string.format("... and pinned: at most 150 refusals and 3 s (now %d, %.2f s)",refusals,longest))
+    check(refusals<237 and longest<5.4,string.format("heavy rain, three laps at 40 m/s: %d refusals and a longest wait of %.2f s, both under the profile of HEAD b5b25e8 (237 / 5.40 s)",refusals,longest))
+    check(refusals<=5 and longest<=1.0,string.format("... and pinned: at most 5 refusals and 1 s (now %d, %.2f s); with the category's limit of 8 they were 131 and 2.55 s",refusals,longest))
+    local mid_refusals,mid_longest=flight(.6)
+    check(mid_refusals<=5 and mid_longest<=1.0,string.format("rain 0.6 (both rain loops play while they crossfade): %d refusals, longest wait %.2f s (with the limit of 8: 380 and 4.60 s)",mid_refusals,mid_longest))
     local dry_refusals,dry_longest=flight(0)
     check(dry_refusals<=12 and dry_longest<=2.1,string.format("the same flight with the weather system on but dry: %d refusals, longest wait %.2f s",dry_refusals,dry_longest))
     check(voices.count()>=0,"")

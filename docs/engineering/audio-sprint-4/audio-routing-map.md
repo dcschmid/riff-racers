@@ -54,7 +54,7 @@ Eine **Bank** ist eine Menge von Komponenten in einer Collection; `service.attac
 
 | Regel | Wert / Verhalten |
 |---|---|
-| Stimmen je Kategorie (`voices.limits`) | `sfx 20`, `ambience 8`, `ui 2`, `music 3`; **fest 33 in Summe** (`allocate`: `M.count()>=33`) |
+| Stimmen je Kategorie (`voices.limits`) | `sfx 20`, `ambience 11` (8 bis zum Nachtrag zu S4-25: Platz für das Wetter, `08-metal-world-soundscapes.md` §16.4), `ui 2`, `music 3`; **fest 33 in Summe** (`allocate`: `M.count()>=33`; die Grenzen ergeben 36, der Deckel bleibt) |
 | Stimmen je ID (`max_voices`) | 49 IDs mit 1, 34 mit 2, 2 mit 3 (`wx_splash`, `tyre_lockup`), 1 mit 4 (`tyre_skid`), 1 mit 6 (`engine_opponent`: vier Rivalen auf voller Stärke und zwei Reservestimmen für die, die gerade ausblenden, S4-15) |
 | Verdrängung | ist die Kategorie oder die Summe voll, wird die Stimme mit **niedrigster Priorität** unter der neuen gestoppt (bei voller Kategorie nur in ihr); gibt es keine, wird der **neue** Aufruf verworfen (`evictions` gezählt) |
 | Prioritäten (`priority`) | 100 Motor (`engine_low/high`); 95 Countdown/Go/Runde/Ziel; 90 alle UI; 80 Boost; 70 Oberfläche, Glocke, Boxen; 65 Drift/Sprung/Landung; 64 `tyre_skid`; 62 nasse Reifen/Schnee; 60 Kollision, Spritzer; 58 Lockup; 48 Bremsscheibe; 45 Schleifen der Bande (`scrape`); 30 Gegnermotor; 15/12/10 Ambience |

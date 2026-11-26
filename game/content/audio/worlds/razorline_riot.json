@@ -12,8 +12,7 @@
       "mw_crowd_stage": 0.8
     },
     "alley": {
-      "mw_crowd_stage": 0.65,
-      "mw_machinery": 0.3
+      "mw_crowd_stage": 0.65
     },
     "bridge": {
       "mw_crowd_distant": 0.5,
@@ -31,8 +30,7 @@
       "mw_crowd_stage": 0.75
     },
     "finale": {
-      "mw_crowd_stage": 0.8,
-      "mw_machinery_hard": 0.25
+      "mw_crowd_stage": 0.8
     }
   },
   "emitters": [
@@ -111,5 +109,9 @@
         1.05
       ]
     }
-  }
+  },
+  "cue_free": [
+    "spark_zap",
+    "steam_vent"
+  ]
 }

@@ -1014,21 +1014,6 @@
     "priority": 15,
     "positional": true
   },
-  "mw_factory_hum": {
-    "asset": "/assets/audio/processed/worlds/metal_world_1/factory_hum.ogg",
-    "category": "ambience",
-    "bank": "metal_world_1",
-    "gain": 0.34,
-    "pitch_min": 0.98,
-    "pitch_max": 1.02,
-    "gain_min": 0.96,
-    "gain_max": 1,
-    "cooldown": 0.08,
-    "max_voices": 1,
-    "loop": true,
-    "priority": 10,
-    "positional": true
-  },
   "mw_cavern_drone": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg",
     "category": "ambience",

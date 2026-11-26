@@ -8,8 +8,7 @@
   "zones": {
     "pit": {
       "mw_crowd_stage": 0.4,
-      "mw_wind_high": 0.3,
-      "mw_machinery": 0.12
+      "mw_wind_high": 0.3
     },
     "start": {
       "mw_crowd_stage": 0.45,
@@ -154,5 +153,10 @@
   },
   "metal_routes": [
     "hellfire_leap"
+  ],
+  "cue_free": [
+    "spark_zap",
+    "structure_creak",
+    "press_thud"
   ]
 }

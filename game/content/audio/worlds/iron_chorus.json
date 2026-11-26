@@ -9,7 +9,6 @@
     },
     "canyon": {
       "tunnel_rumble": 0.8,
-      "machinery": 0.15,
       "crowd_distant": 0.55
     },
     "guitar": {
@@ -21,7 +20,6 @@
       "crowd_distant": 0.55
     },
     "backstage": {
-      "machinery": 0.35,
       "crowd_stage": 0.3
     },
     "jump": {
@@ -66,5 +64,9 @@
     ]
   },
   "metal_routes": [],
-  "bank": "iron_chorus"
+  "bank": "iron_chorus",
+  "cue_free": [
+    "spark_zap",
+    "steam_vent"
+  ]
 }

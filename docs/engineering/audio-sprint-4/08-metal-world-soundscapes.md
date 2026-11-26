@@ -728,11 +728,11 @@ Der Hörsatz (`listening/forge-1/`: Warnung des Lichtbogens, Warnung und Schlag 
 * **Nicht gehört.** Alle Aussagen über Klang sind Zahlen. Der „industrielle Charakter“ der Schmiede, ob die Maschine nur an den zwei Emittern statt zonenweit genügt, ob der jetzt hörbare Schlag der Dampfdüse und des Lichtbogens zu laut oder zu leise ist (er steht 10 bis 11 dB unter der Motorschleife, R7), ob die Warnung jetzt in jedem Zyklus nervt: das sagt nur das Hören (§15.6).
 * **Mehr Hinweise als vorher.** Wo der Cooldown früher 80 von 184 Hinweisen schluckte, sind es jetzt alle: Thunderforge hat in der Nähe einer Gefahr hörbar mehr Ereignisse. Die Pegel sind unverändert (der Schlag der Düse 1,2 × 0,26, der des Lichtbogens 1,3 × 0,30, der Presse 1,2 × 0,34, alle ≥ 10 dB unter der Motorschleife). Wer weniger will, nimmt einen Namen aus `cue_free`.
 * **Die Maschine der Schmiede ist jetzt örtlich.** Die zonenweite Schicht `machinery_hard` (−50,8 LUFS, die leiseste der Zone) ist weg; die Maschine klingt an `forge_portal` (Reichweite 60 m) und `blast_furnace` (90 m). Zwischen den beiden Objekten und in den hinteren Metern der Schmiede steht sie nicht mehr. Wer sie zonenweit zurück will, setzt sie wieder ein; dann ist R4 mit 8 gegen 7 verletzt.
-* **Im Regen bleibt die Ambience-Kategorie überbucht (T-9).** Mit dem Profil dieses Pakets sind es bei Regen 1,0 noch 131 abgewiesene Starts je drei Runden (vorher 237) und eine Wartezeit von 2,55 s (vorher 5,40 s); mit der Grenze 10 statt 8 wären es 2 und 0,30 s (Lua, nicht angewendet). Rund 70 % der Thunderforge-Rennen haben Regen. Die Frage ist die der Stimmenarbitrierung (S4-33/S4-34), nicht des Profils; ein Eingriff in `voices.lua` (S4-14/S4-15) hätte die Wirkung auf alle fünf Welten und braucht deine Entscheidung.
+* **Im Regen bleibt die Ambience-Kategorie überbucht (T-9).** Mit dem Profil dieses Pakets sind es bei Regen 1,0 noch 131 abgewiesene Starts je drei Runden (vorher 237) und eine Wartezeit von 2,55 s (vorher 5,40 s); mit der Grenze 10 statt 8 wären es 2 und 0,30 s (Lua). Rund 70 % der Thunderforge-Rennen haben Regen. **Nachtrag 2026-11-26: entschieden und angewendet, die Grenze steht jetzt auf 11 (§16.4).**
 * **Die Überblendung ist unverändert (1,1 s).** Mit ihr überlappen bei hoher Fahrt (40 m/s, kurze Zonen) bis zu drei Zonen; die Kategorie ist im Lua-Flug in rund 4,6 % der Zeit voll (706 von 15 228 Bildern, vorher 1042); eine kürzere Überblendung würde das weiter senken, ändert aber den Charakter aller Übergänge: nicht Teil des Pakets.
-* **Der Cooldown der anderen Welten bleibt, wie er ist.** In Iron Chorus (Periode der Pressen 3,24 s, fünf Pressen und zwei Lifte), Razorline Riot (4,09 s, sechs Pressen), Cathedral und Frostfire gilt für Knarren, Zischen und Zap derselbe Cooldown von 6 s: dort verschluckt er ebenfalls jede zweite Warnung und den Schlag der Dampf- und Lichtbogengefahren, schützt aber zugleich vor einem Dauerknarren (R11 findet das für Iron Chorus). Ob das so gewollt ist, ist offen; `cue_free` ist der Schalter, ein Paket pro Welt.
-* **Verdeckte Schichten der anderen Welten** (R10, nicht angefasst): Iron Chorus `machinery` in Canyon (14,0 dB) und Rückseite (8,4 dB), Razorline Riot `mw_machinery` in der Gasse (13,2 dB) und `mw_machinery_hard` im Finale (12,1 dB), Frostfire Run `mw_machinery` am Start (14,6 dB) und `mw_wind_gust` im Schlund (11,2 dB); Cathedral hat keine.
-* **`mw_factory_hum` hat keinen Aufrufer mehr** (er hatte nur die Klippe): die Schicht ist registriert und geladen, wird nie gespielt (eine Komponente je Rennszene); Entfernen ist nicht Teil dieses Pakets (Matrixzeile GM-AMB-11, S4-36).
+* **Der Cooldown der anderen Welten (Stand der Abgabe von S4-25; Nachtrag 2026-11-26: `cue_free` ist für vier Welten gesetzt, soweit R11 es freigibt, §16.2).** In Iron Chorus (Periode der Pressen 3,24 s, fünf Pressen und zwei Lifte), Razorline Riot (4,09 s, sechs Pressen), Cathedral und Frostfire gilt für Knarren, Zischen und Zap derselbe Cooldown von 6 s: dort verschluckt er ebenfalls jede zweite Warnung und den Schlag der Dampf- und Lichtbogengefahren, schützt aber zugleich vor einem Dauerknarren (R11 findet das für Iron Chorus). Ob das so gewollt ist, ist offen; `cue_free` ist der Schalter, ein Paket pro Welt.
+* **Verdeckte Schichten der anderen Welten** (R10, bei der Abgabe von S4-25 nicht angefasst; Nachtrag 2026-11-26: entfernt, §16.3): Iron Chorus `machinery` in Canyon (14,0 dB) und Rückseite (8,4 dB), Razorline Riot `mw_machinery` in der Gasse (13,2 dB) und `mw_machinery_hard` im Finale (12,1 dB), Frostfire Run `mw_machinery` am Start (14,6 dB) und `mw_wind_gust` im Schlund (11,2 dB); Cathedral hat keine.
+* **`mw_factory_hum` hat keinen Aufrufer mehr** (er hatte nur die Klippe): die Schicht ist registriert und geladen, wird nie gespielt (eine Komponente je Rennszene); Entfernen war nicht Teil dieses Pakets; Nachtrag 2026-11-26: aus der Registry genommen, §16.5.
 * **Nicht gemessen / nicht getestet:** Co-op und Riff-Rewind-Wiedergabe in der Engine `NOT TESTED` (im Code liest `hazard_cues` nur `session.karts[1]`, das ist unverändert); ein Neustart mitten in der Schmiede in der Engine `NOT MEASURED` (der Neustart-Lauf steht im Countdown; die Lua-Suite lässt das echte Modul in der Schmiede neu laden); eine Partie mit zwölf Karts **an** der Düse oder dem Hammer: die Gefahren hören nur auf Karts[1].
 * **Andere Welten:** `no_cooldown` und `cue_free` ändern dort nichts (die Abspieloption fehlt, das Feld fehlt); in der Engine neu gemessen habe ich dort nichts, die Lua-Suiten laufen.
 * **Freigaben:** keine nötig (`game.project`, Sprint-1/2/3-Dateien unberührt; die Gefahren des Spiels werden gelesen, nicht geändert; es entsteht weder ein Klang noch eine Komponente).
@@ -754,3 +754,102 @@ done
 ```
 
 Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`world_mix.py capture` verweigert sonst mit `BLOCKED`); ein Lauf blieb einmal beim Start hängen (`SOCKET: Unknown result code 19` im privaten Netzwerk-Namespace, vor der ersten Skriptzeile) und wurde einmal wiederholt. **Rollback:** den Commit zurücknehmen; das Profil allein (Daten) mit `git checkout <Basis> -- game/content/audio/worlds/machine_reign.json game/content/audio/worlds/machine_reign.lua` (dann hat `cue_free` keine Wirkung mehr; die Hinweise laufen wieder durch den Cooldown); den Code mit `git checkout <Basis> -- game/core/audio/service.lua game/core/audio/ambience.lua game/core/audio/session.lua`; der Hörsatz in `listening/forge-1/` liegt außerhalb des Repositorys und kann gelöscht werden.
+
+## 16. Folgearbeit zu S4-25 (2026-11-26, Auftrag des Inhabers: „ja machen bitte, das Wie überlasse ich dir“, „ja aufräumen bitte“)
+
+Stand: Basis `e52a201`, Branch `feat/sprint4-audio-forge`. Der Inhaber hat die drei offenen Punkte aus §15.8 entschieden: die Ambience-Grenze und die Prioritäten im Regen (T-9), `cue_free` für die anderen Welten, das Aufräumen (`mw_factory_hum`, die verdeckten Schichten der anderen Welten). Dieser Abschnitt gehört zu S4-25; er ändert **keine** Gameplay-Datei und kein `game.project`.
+
+### 16.1 Kurzfassung
+
+1. **Hinweise der Gefahren in den anderen vier Welten** (Lua, echte Module, je Gefahr allein 60 s): Cathedral 73 von 73 Hinweisen der freigegebenen Klänge starten (ohne `cue_free` werden 18 verschluckt), Razorline Riot 59 von 59 (28), Iron Chorus 59 von 59 (28), Frostfire Run 69 von 69 (22). Freigegeben ist, was R11 freigibt, nicht mehr (§16.2).
+2. **Fünf verdeckte Schichten entfernt** (Iron Chorus 2, Razorline Riot 2, Frostfire Run 1; in jedem Band verdeckt, in der Trockenheit **und** im schwersten Wetter der Strecke). Die Betten ändern sich um höchstens −0,25 dB; R10 hält jetzt alle fünf Welten (§16.3).
+3. **Regen: die Ambience-Kategorie hat jetzt 11 statt 8 Stimmen** (`voices.lua`). Bei Regen 0,6 (beide Regenschleifen spielen) sanken die abgewiesenen Starts je drei Runden mit 40 m/s in Thunderforge von 380 auf 2 (Wartezeit 4,6 → 0,30 s), in der Cathedral von 391 auf 0 (4,8 s → 1,13 s, siehe §16.4), in Iron Chorus von 37 auf 0, in Razorline Riot von 126 auf 0. Die harte Summe von 33 Stimmen bleibt (§16.4).
+4. **`mw_factory_hum` aus der Registry genommen** (kein Aufrufer): eine Sound-Komponente weniger je Rennszene (`sound.max_component_count`; der Wert steht in §16.6); die Audiodatei und ihr Lizenzeintrag bleiben (§16.5).
+5. **Engine, nachher: AUSSTEHEND** (Bildschirm gesperrt, §16.7): alle Zahlen dieses Abschnitts sind Lua mit den echten Modulen und das Modell von `world_mix.py`, keine Engine-Aufnahme. Nicht gehört.
+
+### 16.2 `cue_free` in den anderen Welten
+
+Die Regel ist die von S4-25: ein Hinweis darf ohne den Cooldown seines Klangs spielen, wenn R11 zeigt, dass sich zwei Hinweise desselben Klangs von Gefahren in Hörweite nirgends näher als die Länge des Klangs kommen. Gemessen mit `world_mix.cue_clashes` auf den echten Strecken:
+
+| Welt | freigegeben | bleibt unter dem Cooldown (R11: sie überlagern sich) |
+|---|---|---|
+| Iron Chorus | `spark_zap`, `steam_vent` | `structure_creak` (547 Überlagerungen), `press_thud` (255): fünf Pressen auf 3,24 s, zwei Lifte |
+| Razorline Riot | `spark_zap`, `steam_vent` | `structure_creak` (345), `press_thud` (114): sechs Pressen auf 4,09 s |
+| Cathedral | `press_thud`, `steam_vent`, `structure_creak` | – (keine Überlagerung) |
+| Frostfire Run | `spark_zap`, `structure_creak`, `press_thud` | `steam_vent` (55: die zwei Düsen fragen 0,86 s auseinander an, der Klang ist 0,97 s lang) |
+| Thunderforge (S4-25) | `steam_vent`, `spark_zap`, `structure_creak` | – |
+
+Lua (`tests/audio_world_budget.lua`, jede Gefahr allein, 60 s, summiert über die Gefahren der Strecke): Iron Chorus 59 Hinweise der freigegebenen Klänge gefragt, 59 starten (ohne `cue_free` 28 verschluckt); Razorline Riot 59/59 (28); Cathedral 73/73 (18); Frostfire Run 69/69 (22). In den Pressenfeldern von Iron Chorus und Razorline Riot bleibt der Cooldown: 30 und mehr Knarren in einer Minute angefragt, höchstens 11 starten. **Frostfire Run:** die zwei Düsen bleiben überlagert (der zweite Hinweis wird auch ohne Cooldown vom einen Stimmplatz des Klangs abgewiesen); das gehört in S4-26 (Frostfire Run, eigene Gefahren), nicht hierher. `planned.json` der Cathedral trägt das Feld ebenfalls (der Test vergleicht es mit dem Profil).
+
+### 16.3 Verdeckte Schichten (R10 hält jetzt alle fünf Welten)
+
+R10 verlangt jetzt, dass eine Schicht **in der Trockenheit und im schwersten Wetter** der Strecke verdeckt ist (bisher nur im Wetter; eine Schicht, die nur der Sturm verdeckt, ist im Trockenen zu hören und bleibt). Der Wind ist der des schwersten Zustands der Regenleiter der Strecke (`weather.lua`: Regen × 0,55, Schnee × 1,2): 0,55 für Iron Chorus, Razorline Riot und Thunderforge, 0,36 für die Cathedral, 1,2 für Frostfire Run.
+
+| Welt, Zone | Schicht (Gewicht) | unter dem Rest der Zone, im schwächsten Band | Pegel des Betts (Modell) |
+|---|---|---|---|
+| Iron Chorus, Canyon | `machinery` (0,15) | 14,0 dB | −39,02 → −39,04 |
+| Iron Chorus, Rückseite | `machinery` (0,35) | 8,4 dB | −43,94 → −44,20 (−0,25) |
+| Razorline Riot, Gasse | `mw_machinery` (0,30) | 13,2 dB | −38,40 → −38,46 |
+| Razorline Riot, Finale | `mw_machinery_hard` (0,25) | 12,1 dB | −36,49 → −36,51 |
+| Frostfire Run, Boxen | `mw_machinery` (0,12) | 14,6 dB (18,1 im schweren Schnee) | −41,29 → −41,30 |
+
+`mw_wind_gust` im Schlund von Frostfire (11,2 dB im Trockenen) bleibt: im Schneetreiben wird er um das 2,2-fache angehoben und ist nicht mehr verdeckt. Dass im schweren Schnee viele andere Schichten vom Wind verdeckt werden (Publikum in `split` und `rift`), ist kein Befund: sie sind im Trockenen zu hören. Die gleichzeitigen Schleifen (R4) ändern sich nirgends (Iron 6, Razorline 7, Cathedral 7, Frostfire 8). **Frostfire fällt weiter an R3, R4 und R8** (S4-26).
+
+### 16.4 Regen: 11 Stimmen für die Ambience-Kategorie
+
+**Messung** (Lua, die echten Module, Wettermodul und Profil, drei Runden mit 40 m/s, Profile **vor** der Bereinigung; abgewiesene Starts / längste Wartezeit einer Schicht bei Grenze 8 → 9 → 10 → 11):
+
+| Welt, Wetter | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|
+| Iron Chorus, Regen 0,6 | 37 / 1,15 s | 6 / 0,58 s | 0 / 0 | 0 / 0 |
+| Razorline Riot, Regen 0,6 | 126 / 0,87 s | 23 / 0,58 s | 2 / 0 | 0 / 0 |
+| Cathedral, Regen 0,6 | 391 / 4,83 s | 100 / 3,42 s | 21 / 1,72 s | 0 / 1,13 s |
+| Thunderforge, Regen 0,6 | 380 / 4,60 s | 131 / 2,57 s | 29 / 0,87 s | 2 / 0,30 s |
+| Thunderforge, Regen 1,0 | 131 / 2,55 s | 29 / 0,87 s | 2 / 0,30 s | 0 / 0 |
+| Frostfire Run, Schnee 1,0 | 5 / 0,57 s | 0 / 0,57 s | 0 / 0,57 s | 0 / 0,57 s |
+
+Regen 0,6 ist der schlechteste Punkt, nicht 1,0: zwischen 0,30 und 0,85 spielen die leichte und die schwere Regenschleife gleichzeitig (die Überblendung), dazu der Wind, den die Ambience-Schicht im Wetter anhebt (`mw_wind_high`), und die sieben Schleifen des Profils. Die 1,13 s der Cathedral stehen bei jeder Grenze, auch im Trockenen und mit 0 Abweisungen der Kategorie: dort wartet `mw_crowd_distant` auf die **einzige Stimme seines Klangs** (`max_voices` 1), die ein Emitter derselben Aufnahme noch hält (`same_sound`, 12 Abweisungen im Flug, außerdem 3 von `mw_fire_crackle` und 1 der Glocke); das ist nicht das Wetter und nicht die Kategorie, und es ist nicht angefasst.
+
+**Entscheidung: die Grenze, nicht die Priorität.** Ich habe beides gemessen. Die Priorität des Klangs `mw_wind_high` auf 8 zu senken (er ist der leiseste der Zone, der Wetter-Zusatz) ließ die längste Wartezeit eines Profil-Layers in Thunderforge bei Regen 1,0 von 2,55 auf 1,97 s sinken und bei 0,6 von 4,55 auf 2,55 s, nicht darunter; die Abweisungen bleiben (Wetter-Wind wartet), und der Klang ist in vier Profilen eine echte Schicht (Thunderforge, Frostfire, Razorline, Cathedral): eine Priorität je Klang würde sie mitsenken. Eine Priorität je Stimme wäre neuer Code für einen Effekt, den die Grenze bereits liefert. Die Grenze kostet keine Engine-Stimme: die **harte Summe von 33 bleibt** (`allocate`: `M.count()>=33`; die Kategoriegrenzen ergeben jetzt 36, das Projekt erlaubt 48 Instanzen, `tests/test_voice_call_sites.py` und `tests/audio_voice_lifecycle.lua` prüfen beides). Findet eine Kategorie mit Platz die Summe voll, nimmt die höhere Priorität die Stimme der niedrigsten (Ambience 10 bis 15 gegen 60 und mehr bei Effekten, 90 bei UI): `tests/audio_world_budget.lua` Abschnitt 4 beweist es mit gefüllten Kategorien und fängt die Mutation „Summe 40“ und „Verdrängung aus“. Gemessene Spitzen im echten 12-Fahrer-Rennen (Engine, `10-mixing.md`): sfx 14, Ambience 8, UI 1 (Summe 20): bei Ambience 11 sind es im ungünstigen Fall 14 + 11 + 1 + 3 (Musik) = 29.
+
+Danach (Profile **nach** der Bereinigung, Grenze 11, `tests/audio_world_budget.lua`): Iron Chorus Regen 0,6: 0 abgewiesen, Spitze 10 Ambience-Stimmen, alle Stimmen 11; Razorline Riot 0 / Spitze 11 / 12; Cathedral 0 / 1,13 s / 11 / 12; Thunderforge Regen 0,6: 2 / 0,30 s / 11 / 12; Regen 1,0: 0 / 0 / 11 / 12; Frostfire Schnee 1,0: 0 / 0,57 s / 9 / 10. Mit der alten Grenze 8 sind es in Thunderforge bei Regen 0,6 380 Abweisungen (Wartezeit 4,0 bis 5,4 s: bei gleicher Priorität hängt die Wahl des Opfers von der Hash-Reihenfolge ab) und in der Cathedral 435 (4,8 bis 6,0 s); der Test hält „mindestens 100 und mindestens 2 s“ fest.
+
+R4 (`world_mix.py`) zählt jetzt: `AMBIENCE_VOICES 11 − WEATHER_VOICES 3 − ONE_SHOT_ROOM 1 = 7` Schleifen des Profils, wie bisher; ein Test hält die Konstante an `voices.lua`.
+
+### 16.5 `mw_factory_hum` entfernt
+
+Der Klang war der einzige Aufrufer der Thunderforge-Klippe (S4-25 hat ihn dort entfernt). Entfernt: der Eintrag in `sounds.json`, die erzeugten `sounds.lua`/`banks.lua`, die Sound-Komponente `a_mw_factory_hum_0_0.sound` und ihre Zeile in den vier Rennkollektionen der Metal-Welten (erzeugt von `tools/audio generate`), die Zeile in `audio-registry-usage.csv`, die Matrixzeile GM-AMB-11. **Bleibt:** die Audiodatei `factory_hum.ogg` mit ihrem Rezept und Lizenzeintrag (Sprint-1-Herkunft; ob die Datei aus dem Repository geht, gehört in die Lizenz- und Bestandsarbeit S4-36), `docs/audio-production/baseline-hashes.json` (historischer Snapshot). Rückgängig: der Eintrag steht in `git show e52a201:game/content/audio/sounds.json`; `tools/audio generate` und `presentation_assets.build()` erzeugen den Rest. Der Test `tests/test_world_mix.py` trägt den Registry-Eintrag als Geschichtsdatum, weil er das Profil von HEAD b5b25e8 nachbaut. **Ebenfalls ohne Aufrufer, nicht angefasst:** `industrial_hum` (Bank `iron_chorus`, seit Sprint 1; Thunderforge nutzte nur `mw_industrial_hum`, der in Razorline Riot weiter läuft).
+
+### 16.6 Tests (VERIFIED)
+
+| Test | Ergebnis |
+|---|---|
+| `tests/audio_world_budget.lua` (neu; beide Interpreter über `tests/test_world_mix.py`) | **115 Prüfungen**: `cue_free` jeder Welt = was R11 freigab; jeder Hinweis der freigegebenen Klänge startet; ohne das Feld werden sie verschluckt; Pressenfelder behalten den Cooldown; Regen/Schnee je Welt (Wartezeit, Abweisungen, Spitze, Summe unter 33); die alte Grenze 8 war schlecht; die harte Summe 33 und die Verdrängung |
+| Mutationen (scratch `mut.py`) | 6 von 6 gefangen: Summe 33 → 40, Grenze zurück auf 8, `cue_free` ohne Wirkung, Iron gibt das Knarren frei, Cathedral verliert ein Feld, Verdrängung aus |
+| `tests/audio_forge.lua` | 81 Prüfungen (Iron gibt Dampf und Funken frei, nicht Knarren und Schlag; Regen 1,0 und 0,6 festgehalten: höchstens 5 Abweisungen und 1 s; trockener Flug: 0 Abweisungen) |
+| `tests/test_world_mix.py` | Klasse `OtherWorlds` (R10 an allen fünf Welten mit dem Wind aus `weather.json`; die entfernten Schichten waren verdeckt und die Betten bewegten sich unter 0,7 dB; `cue_free` = R11-Ergebnis; was nicht freigegeben ist, würde sich überlagern; erzeugte `.lua` folgt der JSON; die Konstante der Grenze = `voices.lua`) |
+| `tests/test_audio_gap_matrix.py`, `test_riff_capacity.py`, `test_voice_call_sites.py`, `test_audio_inventory.py`, `test_asset_gate.py` | angepasst bzw. grün (98 Registry-IDs statt 99) |
+| `./tools/defold build` (Kapazitätsprüfer), `./tools/riff-capacity scan` | Build grün; Sound-Komponenten **152** in allen vier Metal-Welten (vorher 153) von 192, kein neuer Befund; `./tools/validate --quick`: **931 Tests OK** (vorher 924) |
+
+### 16.7 Engine, nachher: AUSSTEHEND (`NOT MEASURED`)
+
+Der Bildschirm war gesperrt (`dpms On`, Sperrbildschirm aktiv); `world_mix.py capture` verweigert dann mit `BLOCKED`, weil ein verschachteltes Spielfenster mit 1 Bild/s läuft. Ein Bett-Lauf von Thunderforge (Stand `e52a201`, Grenze 8, trocken) lief durch, die übrigen Läufe kamen nicht zustande. Offen, mit dem Befehl aus §15.9: Thunderforge `lap`, `race`, `restart` trocken und `lap` bei `--weather heavy_rain`; je ein trockener `lap` der vier anderen Welten vorher (`e52a201`) und nachher, dazu `--weather rain` in der Cathedral (der schlechteste Fall der Lua-Messung). Dann Fixture, Hörsatz und `ForgeEngine`.
+
+### 16.8 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Nicht gehört.** Ob die jetzt hörbaren Dampfstöße und Funken in Iron Chorus, Razorline Riot, Cathedral und Frostfire lästig sind, ob die Cathedral mit drei freigegebenen Klängen zu viele Ereignisse hat (73 in einer Minute je Gefahr, der Pegel ist unverändert), ob die fünf entfernten Schichten fehlen: sagt nur das Hören. Die Entfernung ist eine Aussage des Modells (Bänder der Dateien), keine des Ohrs; die Rückseite von Iron Chorus (8,4 dB, knapp über der Schwelle 8) ist die unsicherste.
+* **Mehr Stimmen im Regen.** Bis zu drei Schleifen mehr, nur wenn es regnet oder schneit; die Summe bleibt bei 33, im echten Rennen lag die Spitze bei 20. Der Mischer-Aufwand je Stimme ist klein; **gemessen** (Engine, `AUDIO_DEBUG update_ms`) ist er im Regen nicht (§16.7).
+* **Frostfire Run** fällt weiter an R3, R4 und R8; die Düsen überlagern sich. S4-26.
+* **Dein Wort fehlt noch für** (offen aus dem Paket, hier nicht neu): Hören der Hörsätze der Pakete S4-22 bis S4-25.
+* **Freigaben:** keine nötig. `game.project` und Sprint-1/2/3-Dateien sind unberührt (die Registry und die Rennkollektionen der Metal-Welten gehören zu Sprint 4; `factory_hum.ogg` bleibt). Die Kapazität sinkt (153 → 152 von 192 Komponenten).
+
+### 16.9 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py check <welt>      # iron_chorus razorline_riot cathedral_of_ash machine_reign (frostfire_run: R3/R4/R8 bis S4-26)
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_world_budget.lua
+.cache/ui-qa/bin/python -m unittest tests.test_world_mix tests.test_audio_gap_matrix tests.test_riff_capacity tests.test_voice_call_sites
+./tools/defold build
+```
+
+**Rollback:** den Folge-Commit zurücknehmen (`git revert`). Nur die Grenze: `limits={sfx=20,ambience=8,...}` in `voices.lua` (und `AMBIENCE_VOICES 8`, `WEATHER_VOICES 0` in `world_mix.py`). Nur die Hinweise: `cue_free` aus den vier Profil-JSON nehmen, `.lua` mit `presentation_assets.build()` neu erzeugen. Nur `mw_factory_hum`: Eintrag aus `git show e52a201:game/content/audio/sounds.json` zurück, `tools/audio generate`, `presentation_assets.build()`.

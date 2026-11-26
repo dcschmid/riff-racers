@@ -148,5 +148,10 @@
       ]
     }
   },
+  "cue_free": [
+    "press_thud",
+    "steam_vent",
+    "structure_creak"
+  ],
   "_note": "S4-24: the profile as it would be once the owner has heard and chosen the hall accents (mw_hall_clank = tools/audio_pipeline/hall_render.py hall-clank-r2, mw_hall_stone = recorded cut cathedral-accent-r1). Everything but `accents` is the profile of the game today (tests/test_world_mix.py compares). NOT the game profile: the two sounds do not exist in the game."
 }
