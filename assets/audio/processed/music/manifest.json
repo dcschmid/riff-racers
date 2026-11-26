@@ -454,5 +454,53 @@
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
     "recipe_sha256": "acb6e897e1cacf8821c96d953b2e5080b0f1a1992ad2512f3f906b8707430e8b"
+  },
+  "assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap_v1.ogg": {
+    "sha256": "31d8577d08dcff5561d7f30eca6f6634f4134932d4617d4347a204127d9e6e2c",
+    "duration": 89.84,
+    "bytes": 1790635,
+    "source": "assets/audio/source/gaf/w01_01_iron_chorus_final_lap_v1.wav",
+    "source_sha256": "65bd222f1f756219fa42ddc721fc49170134219c329b35c71895e55183a8b3a1",
+    "region": [
+      0,
+      89.84
+    ],
+    "overlap": 0,
+    "gain_db": -3.6,
+    "true_peak_db": -3.169809906525271,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "39394fa422a869bcab876ecf249d3fe30f2da58aef5e9e162d889b0dce48cfc5"
+  },
+  "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.ogg": {
+    "sha256": "f311980f6d9a0a704db4e98ad45635206d36dd4aa7e41fc3203199617418b40b",
+    "duration": 89.6,
+    "bytes": 2005922,
+    "source": "assets/audio/source/gaf/w01_04_machine_reign_final_lap_v2.wav",
+    "source_sha256": "261ec62801ab0362db4719a58e753158e338595a39f9c52b41e42b0a7447b684",
+    "region": [
+      0,
+      89.6
+    ],
+    "overlap": 0,
+    "gain_db": -4.7,
+    "true_peak_db": -4.106138640404438,
+    "stereo": true,
+    "encoding": {
+      "codec": "libvorbis",
+      "quality": 6,
+      "sample_rate": 44100,
+      "channels": 2,
+      "true_peak_ceiling_db": -2
+    },
+    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
+    "recipe_sha256": "bc42d73f51383e8b3535d2f929b8f69dbd00002aab0daa2d3a156ab52a48cb2c"
   }
 }

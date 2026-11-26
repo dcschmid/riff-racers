@@ -483,3 +483,15 @@ Source: assets/audio/source/gaf/w01_04_machine_reign_final_lap_v1.wav
 SHA256: `7c6332d0517e1793bec1dfcbdea1c1e80c6dc56a565171c080195c6dad2664f2`
 Seed: 198888050
 Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+
+Iron Chorus final lap (S4-29 mus-final-lap-iron-chorus-t9, provisional) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_01_iron_chorus_final_lap_v1.wav
+SHA256: `65bd222f1f756219fa42ddc721fc49170134219c329b35c71895e55183a8b3a1`
+Seed: 752085153
+Provenance: docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json
+
+Machine Reign final lap (S4-29 mus-final-lap-machine-reign-t18, provisional) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_04_machine_reign_final_lap_v2.wav
+SHA256: `261ec62801ab0362db4719a58e753158e338595a39f9c52b41e42b0a7447b684`
+Seed: 352261751
+Provenance: docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json

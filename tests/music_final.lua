@@ -18,7 +18,7 @@ local audio=require 'game.core.audio.service'
 local music=require 'game.core.audio.music'
 local player=require 'game.core.audio.music_player'
 local registry=require 'game.content.audio.music'
-local TRACKS={"razorline_riot","cathedral_of_ash","machine_reign","frostfire_run"}
+local TRACKS={"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","frostfire_run"}      -- all five have a final-lap cue (Iron Chorus: provisional, S4-29 round 4)
 local DT=.01
 -- one step of the coordinator; every bank the loader asks for is answered at once (a fast disk), unless `hold` is set (a slow one)
 local hold=false
@@ -153,13 +153,15 @@ do
     music.stop_music();run(.5)
 end
 
--- 4. no cue (Iron Chorus): the song goes on, no bank is asked for ------------------------------------------------------------------------------------------------------------------------------------------------
+-- 4. a track WITHOUT a cue (the generated registry gives it its own `main` as `final_lap`; Iron Chorus was one until S4-29 round 4, here it is emptied): the song goes on, no bank is asked for ------------------------------------------------------------------------------------------------------------------------------------------------
 do
+    local t=registry.tracks.iron_chorus;local saved=t.final_lap;t.final_lap=t.main
     start("iron_chorus");local song=music.state.current
     local n=#callbacks
     music.enter_final_lap();run(8)
     check(music.state.current==song and music.final_pending==nil and music.route_gap=="final_lap" and #callbacks==n,"Iron Chorus: the same phrase, nothing pending, the gap named")
     check(audio.voices.count("music")==1,"one music voice")
+    t.final_lap=saved
     music.stop_music();run(.5)
 end
 
@@ -254,9 +256,9 @@ do
         if t.final_lap_leave<cue.duration-2.05 then early=early+1 end
         music.stop_music();run(.5)
     end
-    check(early>=3,"three of the four cues are left earlier than 2 s before their end (Frostfire, Thunderforge, Razorline): "..early)
+    check(early==5,"all five cues are left earlier than 2 s before their end: "..early)
     -- the legacy rule ignores it
-    local id="machine_reign";local t=registry.tracks[id]
+    local id="iron_chorus";local t=registry.tracks[id]
     music.legacy=true;player.RETIRE=0
     start(id);advance_to(40);music.enter_final_lap();step(DT);until_switch(id,5);run(1)
     local cue=music.state.current;local n=0

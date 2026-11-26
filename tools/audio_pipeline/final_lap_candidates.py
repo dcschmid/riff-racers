@@ -6,7 +6,7 @@
   final_lap_candidates.py select    the ranking again from the stored measurements (seconds)
   final_lap_candidates.py listen    for the best take per track a listening file: the race song, then the cue as the game would play it (marker, entry, trim, equal-power cross-fade), 14 s before and 16 s after
 
-Candidates only: nothing here touches the game (no music.json, no assets/); the take is a candidate until the owner has heard it (S4-09 gate: asset_gate.py apply-music).
+Candidates only: nothing here touches the game (no music.json, no assets/). Building a take in is a separate step (asset_gate.py apply-music-provisional on the owner's instruction, or apply-music after his listening).
 """
 import argparse
 import hashlib

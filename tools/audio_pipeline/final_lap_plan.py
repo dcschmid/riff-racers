@@ -13,6 +13,7 @@ of the song: where they do not agree the song's bar line is NOT claimed and the 
 integrated LUFS and true peak are ffmpeg's. What a human hears (a riff that does not fit, a key clash) is `NOT MEASURED`.
 """
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -46,6 +47,7 @@ ENTRY_TRIM_SLACK_DB = 1.5  # ... and the trim that makes the LOCAL step (the med
 PHASE_MARGIN, PHASE_CONSISTENCY = 0.4, 0.5      # the bar line of the race song is claimed if the three features' summed phase score leads by 0.4 SD and 4 of 8 parts of the song agree on it
 MARKER_DIP_MAX_DB = 2.0    # a fitting marker is kept if the simulated switch there dips at most this much (400 ms windows, K-weighted) ...
 MARKER_JUMP_MIN_DB = -1.0  # ... and does not drop more than this (the final lap is not quieter than the lap before)
+MARKER_JUMP_MAX_DB = 4.5   # ... nor jumps up more than this (the final lap is stronger, not a step: Cathedral had markers at +7 dB where its race song is quiet)
 MARKER_KEEP_MIN = 8        # (if fewer pass, the 8 with the smallest dips are kept)
 LEAVE_JUMP_MAX_DB = 3.0    # the cue is left (back to the race song at its return marker) at the LATEST second at which the race song there is at most this much louder than the last 2 s of the cue (after the trim): files that
                            # fade out in their last seconds (F-19) are not played into the fade
@@ -249,7 +251,7 @@ def leave_of(power, rate, entry, target_db, trim=0.0):
 
 
 def filter_markers(fit, main_x, fin_x, rate, entry, trim):
-    """The fitting markers whose simulated switch (the coordinator's: equal-power fade, the entry, the trim) dips at most MARKER_DIP_MAX_DB and does not drop under MARKER_JUMP_MIN_DB; at least MARKER_KEEP_MIN
+    """The fitting markers whose simulated switch (the coordinator's: equal-power fade, the entry, the trim) dips at most MARKER_DIP_MAX_DB and jumps between MARKER_JUMP_MIN_DB and MARKER_JUMP_MAX_DB; at least MARKER_KEEP_MIN
     of them (the smallest dips) are kept."""
     duration = len(main_x) / rate
     scored = []
@@ -259,7 +261,7 @@ def filter_markers(fit, main_x, fin_x, rate, entry, trim):
         mix, start, n = render_switch(main_x, fin_x, rate, p, entry, trim, 'power')
         m = switch_metrics(mix, rate, start, n)
         scored.append((p, m['dip_db'], m['jump_db']))
-    good = [x for x in scored if x[1] <= MARKER_DIP_MAX_DB and x[2] >= MARKER_JUMP_MIN_DB]
+    good = [x for x in scored if x[1] <= MARKER_DIP_MAX_DB and MARKER_JUMP_MIN_DB <= x[2] <= MARKER_JUMP_MAX_DB]
     if len(good) < MARKER_KEEP_MIN:
         good = sorted(scored, key=lambda x: x[1])[:MARKER_KEEP_MIN]
     return sorted(round(x[0], 3) for x in good)
@@ -336,7 +338,7 @@ def parse_key(measured):
 
 def plan():
     music = read_music()
-    out = {'schema': 'rr-final-lap-plan/1', 'constants': {k: globals()[k] for k in ('STEP_DB', 'PEAK_CEILING_DB', 'ENERGY_LIFT_DB', 'BASE_GAIN', 'ENTRY_SUSTAIN_S', 'ENTRY_DROP_DB', 'FIT_BELOW_DB', 'FIT_ABOVE_DB', 'ENTRY_SEARCH_S', 'ENTRY_DIP_MAX_DB', 'ENTRY_TRIM_SLACK_DB', 'PHASE_MARGIN', 'PHASE_CONSISTENCY', 'MARKER_DIP_MAX_DB', 'MARKER_JUMP_MIN_DB', 'MARKER_KEEP_MIN', 'LEAVE_JUMP_MAX_DB', 'LEAVE_MIN_AFTER_ENTRY_S', 'MIN_WAIT_S', 'MAX_WAIT_S', 'FADE_S')}, 'tracks': {}}
+    out = {'schema': 'rr-final-lap-plan/1', 'constants': {k: globals()[k] for k in ('STEP_DB', 'PEAK_CEILING_DB', 'ENERGY_LIFT_DB', 'BASE_GAIN', 'ENTRY_SUSTAIN_S', 'ENTRY_DROP_DB', 'FIT_BELOW_DB', 'FIT_ABOVE_DB', 'ENTRY_SEARCH_S', 'ENTRY_DIP_MAX_DB', 'ENTRY_TRIM_SLACK_DB', 'PHASE_MARGIN', 'PHASE_CONSISTENCY', 'MARKER_DIP_MAX_DB', 'MARKER_JUMP_MIN_DB', 'MARKER_JUMP_MAX_DB', 'MARKER_KEEP_MIN', 'LEAVE_JUMP_MAX_DB', 'LEAVE_MIN_AFTER_ENTRY_S', 'MIN_WAIT_S', 'MAX_WAIT_S', 'FADE_S')}, 'tracks': {}}
     for name, track in music['tracks'].items():
         if track.get('final_lap') and track['final_lap'] != track['main']:
             out['tracks'][name] = plan_track(music, name, track)
@@ -380,11 +382,11 @@ def stored_plan():
 def simulate(count=40, seed=731):
     music = read_music()
     plan_data = stored_plan()
-    rng = np.random.default_rng(seed)
     out = {'schema': 'rr-final-lap-simulation/1', 'count': count, 'seed': seed, 'tracks': {}}
     for name, t in plan_data['tracks'].items():
         if not t.get('final_lap'):
             continue
+        rng = np.random.default_rng([seed, int(hashlib.sha256(name.encode()).hexdigest()[:8], 16)])        # one stream per track: a track added to the registry does not move the places of the others
         main_x, rate = load_native(cue_path(music, t['continuous']))
         fin_x, _ = load_native(cue_path(music, t['final_lap']))
         dur = len(main_x) / rate

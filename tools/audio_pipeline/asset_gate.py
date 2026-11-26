@@ -7,6 +7,8 @@ candidate ledgers of S4-07 / S4-08). Nothing else is written into the game tree 
               new source, one `approved` recipe per cut (tools/audio_pipeline/approved.py), one sounds.json entry per moment with the approved cuts as `variants` (the voice
               allocator already rotates through variants, so the cuts play alternately).
   qa          technical QA of what the game will load (the Vorbis files) with real decoders: format, silence, clipping, peak, loudness, duration, hash chain.
+  apply-music-provisional   (S4-29 round 4) NOT the gate: the owner-instructed take of a track built in as a PROVISIONAL final-lap cue before it has been heard (`review_status: provisional`, no
+              listening approval claimed, no row in approved-assets.csv); the heard cue stays as the fallback.
   manifest    approved-assets.csv: one row per runtime asset with source, version, processing, hashes, QA, licence, listening approval and target reference.
 
 Nothing here wires a sound to a game event: the triggers belong to the packages S4-19 (walls), S4-20 (pit), S4-27 (crowd), S4-29 (final lap) and S4-31 (finish).
@@ -253,6 +255,68 @@ def apply_music(root=ROOT, store=None):
     return out
 
 
+ROUND4 = SPRINT / 'music-candidates/s4-29-round4.json'
+ROUND4_PROVENANCE = 'docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json'
+PROVISIONAL_NOTE = ('owner instruction 2026-11-26 ("ja mach das bitte"): the top-ranked take of the S4-29 round-4 ledger is built in BEFORE the owner has listened to it; listening result pending '
+                    '(not an approval: the take is not in approved-assets.csv and the gate above does not apply to it)')
+
+
+def apply_music_provisional(root=ROOT, store=None, takes=None):
+    """S4-29 round 4: build the owner-instructed take of a track in as a PROVISIONAL final-lap cue (review_status `provisional`, like the race pieces that await listening). NOT the gate above: there is no
+    listening approval, so nothing here is written to approved-assets.csv and no review note claims one. The master is the whole take (44.1 kHz stereo PCM16 by ffmpeg), the gain the same rule as apply_music
+    (-16 LUFS, at most -2 dBTP with 0.6 dB for the Vorbis overshoot), the registry pack carries the full provenance. A track that already has a final-lap cue keeps it: the new cue is added as `<track>_final_lap_vN`
+    and `tracks.<track>.final_lap` points at it, so the heard cue stays in the build as the fallback (one line to go back). `takes`: {track: candidate id}, default the first of `best` in the round-4 ledger."""
+    import soundfile as sf
+    store = Path(store) if store else rs.store_root()
+    ledger = read_json(ROUND4)
+    byid = {t['id']: t for t in ledger['takes']}
+    takes = takes or {track: ids[0] for track, ids in ledger['best'].items()}
+    config, registry = read_json(MUSIC), read_json(REGISTRY)
+    out = []
+    for track, cid in sorted(takes.items()):
+        row = byid[cid]
+        if not row.get('compatible'):
+            raise ValueError('%s is not tempo- and key-compatible with its race song: it is not built in' % cid)
+        # a master and a cue key that are NEW: never an existing one (the heard cue of the track keeps its master, its file and its approval); the same take again reuses its own names
+        mine = next((p['id'][len('generated-'):] for p in registry['packs'] if p.get('candidate_id') == cid and p['id'].startswith('generated-w01_')), None)
+        n = 1
+        while mine is None and 'w01_%s_%s_final_lap_v%d' % (TRACK_NUMBER[track], track, n) in config['masters']:
+            n += 1
+        mid = mine or 'w01_%s_%s_final_lap_v%d' % (TRACK_NUMBER[track], track, n)
+        base = '%s_final_lap' % track
+        cue_key = next((k for k, c in config['cues'].items() if c['master'] == mid), None) or (base if base not in config['cues'] else '%s_v%d' % (base, n))
+        target = root / 'assets/audio/source/gaf' / (mid + '.wav')
+        prepare_master(store, {'file': row['file'], 'gap_id': 'GM-MUS-03'}, target)
+        info = sf.info(target)
+        duration = math.floor(info.frames / info.samplerate * 100) / 100
+        lufs = gaf_jobs.gaf_smoke.measure_wav(target)['integrated_lufs']
+        gain = round(min(TARGET_LUFS - lufs, TRUE_PEAK_CEILING_DB - oversampled_peak_db(target) - 0.6), 2)
+        side = read_json(Path(row['file']).with_name(cid + '.job.json'))
+        title = '%s final lap (S4-29 %s, provisional)' % (track.replace('_', ' ').title(), cid)
+        config['masters'][mid] = {'title': title, 'world': 'metal', 'track': track, 'subgenre': 'Metal; instrumental (ACE-Step %s)' % row['method'], 'source': 'assets/audio/source/gaf/%s.wav' % mid,
+                                  'sha256': sha256_file(target), 'duration': duration, 'review_status': 'provisional', 'review_note': PROVISIONAL_NOTE, 'processing': {'gain_db': gain}}
+        config['cues'][cue_key] = {'master': mid, 'bank': 'music_%s' % cue_key, 'asset': '/assets/audio/processed/music/gaf/%s.ogg' % mid, 'region': [0, duration], 'loop': False, 'fade': 0.01, 'overlap': 0,
+                                   'notes': 'S4-29 round-4 candidate %s, PROVISIONAL (built in on the owner\'s instruction before listening); not looping: the player leaves it at final_lap_leave and returns to the main cue' % cid}
+        previous = next((k for k, c in config['cues'].items() if k.startswith(track + '_final_lap') and k != cue_key and config['masters'][c['master']].get('review_status') == 'reviewed'), None)       # the cue the owner heard, if any
+        config['tracks'][track]['final_lap'] = cue_key
+        config['tracks'][track]['notes'] = ('Final lap: the cue %s (S4-29 round-4 candidate %s, provisional: built in before the owner listened) starts on a transition marker (or after at most 6 s), is entered at final_lap_entry, '
+                                            'left at final_lap_leave and does not loop%s.' % (cue_key, cid, '; the cue the owner heard, %s, stays in the build as the fallback (set tracks.%s.final_lap back to it)' % (previous, track) if previous and previous != cue_key else ''))
+        pack = {'id': 'generated-%s' % mid, 'name': title, 'creator': 'BrimFrame', 'website': 'https://github.com/dcschmid/game-audio-forge', 'url': 'https://huggingface.co/ACE-Step/Ace-Step1.5',
+                'download': 'Local GAF production, 2026-11-26 (job %s)' % cid, 'license': 'LicenseRef-Project-Generated', 'license_file': 'docs/audio-production/licenses/GENERATED_OUTPUTS.md',
+                'backend_license_file': 'docs/audio-production/licenses/ace-step-MIT.txt', 'source': 'assets/audio/source/gaf/%s.wav' % mid, 'sha256': sha256_file(target),
+                'original_filename': side['result']['gaf_original'], 'modifications': '44.1 kHz stereo PCM16 master by ffmpeg; whole candidate; static gain applied at export (music.json processing.gain_db)',
+                'origin': 'project_generated', 'generator': 'ACE-Step-1.5', 'provenance': ROUND4_PROVENANCE, 'seed': int(side['job']['seed']), 'prompt': side['job']['prompt'], 'candidate_id': cid,
+                'candidate_sha256': row['sha256'], 'generation_method': row['method'], 'gaf_commit': side['environment']['gaf_commit']}
+        if row['method'] == 'cover':
+            pack['cover_source'] = side['job'].get('cover', {}).get('source', '')
+            pack['cover_strength'] = float(side['job'].get('cover', {}).get('strength', 1.0))
+        registry['packs'] = [p for p in registry['packs'] if p['id'] != pack['id']] + [pack]
+        out.append((mid, cue_key, gain, duration))
+    write_json(MUSIC, config, False)
+    write_json(REGISTRY, registry, False)
+    return out
+
+
 LISTENING_APPROVALS = SPRINT / 'listening-approvals.json'
 VORBIS_MANIFEST = ROOT / 'assets/audio/processed/vorbis-manifest.json'
 PROCESSED_MANIFEST = ROOT / 'assets/audio/processed/manifest.json'
@@ -381,7 +445,7 @@ def write_approved(rows):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or '').split('\n')[0])
-    ap.add_argument('command', choices=['apply-sfx', 'apply-music', 'manifest'])
+    ap.add_argument('command', choices=['apply-sfx', 'apply-music', 'apply-music-provisional', 'manifest'])
     ap.add_argument('--store', default=None)
     args = ap.parse_args(argv)
     if args.command == 'apply-sfx':
@@ -398,6 +462,9 @@ def main(argv=None):
     if args.command == 'apply-music':
         for line in apply_music(store=args.store):
             print('%-42s cue %-26s gain %6.2f dB  %6.2f s' % line)
+    if args.command == 'apply-music-provisional':
+        for line in apply_music_provisional(store=args.store):
+            print('%-42s cue %-30s gain %6.2f dB  %6.2f s  PROVISIONAL (no listening)' % line)
     return 0
 
 

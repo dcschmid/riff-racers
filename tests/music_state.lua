@@ -262,7 +262,14 @@ do
         local res=states.route("RESULTS",ctx);check(res.cue==world.results_music and not res.overlay,"RESULTS plays the results music")
         local vic=states.route("VICTORY",ctx);check(vic.cue==world.results_music and vic.overlay==world.victory_sting,"VICTORY is the results music with the victory stinger over it")
     end
-    check(with_final==4 and registry.tracks.iron_chorus.final_lap==registry.tracks.iron_chorus.main,"four tracks have a final-lap cue, Iron Chorus has none (the gap S4-09 left open)")
+    check(with_final==5,"all five tracks have a final-lap cue (Iron Chorus since S4-29 round 4: provisional, built in on the owner's instruction before listening)")
+    -- a track WITHOUT a final-lap cue (the generated registry gives it its own `main` as `final_lap`: music.py; Iron Chorus was one until S4-29 round 4): keep the phrase and name the gap
+    do
+        local t=registry.tracks.iron_chorus;local saved=t.final_lap;t.final_lap=t.main
+        local final=states.route("FINAL_LAP",{track=t,world=world,cues=registry.cues})
+        check(final.cue==nil and final.source=="keep" and final.missing=="final_lap","no final-lap cue: keep the phrase and name the gap")
+        t.final_lap=saved
+    end
     -- the scenes
     for _,c in ipairs({{"CHAMPIONSHIP_SETUP","driver","global_garage"},{"CHAMPIONSHIP_SETUP","setup","global_championship"},{"CHAMPIONSHIP_STANDINGS",nil,"global_championship"},{"podium",nil,"global_podium"},{"champion",nil,"global_champion"}}) do
         local r=states.route("CHAMPIONSHIP",{world=world,cues=registry.cues,scene=c[1],step=c[2]})
@@ -314,9 +321,12 @@ do
     local mode_of={PRE_RACE={race=true},RACE={race=true},CHASE={race=true},FINAL_LAP={final=true},FINISH={final=true,results=true},RESULTS={results=true},VICTORY={results=true}}
     music.init('app:/app#','metal')
     check(music.situation()=="OUT" and music.plan.name=="OUT","the app starts outside a race: OUT")
-    local TRACKS={"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","frostfire_run"}
-    for _,id in ipairs(TRACKS) do
+    local PASSES={{"iron_chorus"},{"razorline_riot"},{"cathedral_of_ash"},{"machine_reign"},{"frostfire_run"},{"iron_chorus","nocue"}}      -- the sixth pass: Iron Chorus as if it had no final-lap cue (the fallback stays tested)
+    for _,pass in ipairs(PASSES) do
+        local id=pass[1]
         local t=registry.tracks[id]
+        local saved_final=t.final_lap
+        if pass[2] then t.final_lap=t.main end
         -- the scene: the race music starts with the scene (race_start), the start (race hook) does not restart it
         music.start_race_music(id,true);settle()
         local s=music.plan
@@ -371,6 +381,7 @@ do
         music.play_menu_music('metal','MAIN_MENU');settle()
         check(music.situation()=="OUT",id..": the main menu is OUT")
         music.stop_music();step(.1);step(.1);step(.1)
+        t.final_lap=saved_final
     end
     -- the shell pauses the race the moment the flag falls (time step 0): the results hold still ends on the coordinator's clock
     music.start_race_music('frostfire_run',true);settle()

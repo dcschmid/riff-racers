@@ -1,0 +1,2 @@
+name: "music_machine_reign_final_lap_v2"
+embedded_instances { id: "music" data: "components { id: \"m_machine_reign_final_lap_v2\" component: \"/game/content/audio/banks/m_machine_reign_final_lap_v2.sound\" }\n" }

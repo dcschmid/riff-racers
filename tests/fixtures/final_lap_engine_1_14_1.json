@@ -1020,6 +1020,216 @@
     "seconds_before_the_flag": 23.0,
     "wall": 1795721552.005
    }
+  },
+  "v4_new_iron_chorus": {
+   "events": {
+    "final": "1795726585.718,iron_chorus,iron_chorus_final_lap,marker=75.233,age=3.12,time=75.235,resident=true,entry=0.0,trim=0.8",
+    "script": [],
+    "started": "1795726585.718,iron_chorus_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 155.9,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 3.12,
+    "cue": "iron_chorus_final_lap",
+    "entry_s": 0.0,
+    "marker": 75.233,
+    "past_marker_ms": 2.0,
+    "resident": true,
+    "song_clock_s": 75.235,
+    "trim_db": 0.8,
+    "wall": 1795726585.718
+   },
+   "track": "iron_chorus",
+   "transition": {
+    "after_db": -21.4,
+    "bass_jump_db": -5.4,
+    "before_db": -22.0,
+    "biggest_step_share": 1.26,
+    "dip_db": -0.7,
+    "jump_db": 0.7,
+    "plays_from": {
+     "best_corr": 0.61,
+     "best_s": -0.1,
+     "expected_corr": 0.61,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.61,
+    "plays_from_s": -0.1
+   }
+  },
+  "v4_new_machine_reign": {
+   "events": {
+    "final": "1795726761.763,machine_reign,machine_reign_final_lap_v2,marker=96.967,age=1.30,time=96.973,resident=true,entry=8.0,trim=0.3",
+    "script": [],
+    "started": "1795726761.763,machine_reign_final_lap_v2,entry=8.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 200.3,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.3,
+    "cue": "machine_reign_final_lap_v2",
+    "entry_s": 8.0,
+    "marker": 96.967,
+    "past_marker_ms": 6.0,
+    "resident": true,
+    "song_clock_s": 96.973,
+    "trim_db": 0.3,
+    "wall": 1795726761.763
+   },
+   "track": "machine_reign",
+   "transition": {
+    "after_db": -20.7,
+    "bass_jump_db": 0.8,
+    "before_db": -22.3,
+    "biggest_step_share": 1.3,
+    "dip_db": -0.4,
+    "jump_db": 1.6,
+    "plays_from": {
+     "best_corr": 0.94,
+     "best_s": 7.9,
+     "expected_corr": 0.94,
+     "expected_found_s": 7.9,
+     "expected_s": 8.0
+    },
+    "plays_from_correlation": 0.94,
+    "plays_from_s": 7.9
+   },
+   "way_back": {
+    "after_db": -22.8,
+    "before_db": -24.7,
+    "cue_clock_s": 82.61,
+    "entry_s": 67.965,
+    "jump_db": 1.9,
+    "plays_from": {
+     "best_corr": 0.59,
+     "best_s": 44.7,
+     "expected_corr": 0.5,
+     "expected_found_s": 67.7,
+     "expected_s": 67.965
+    },
+    "plays_from_correlation": 0.59,
+    "plays_from_s": 44.7,
+    "seconds_before_the_flag": 16.4,
+    "wall": 1795726836.368
+   }
+  },
+  "v4_old_iron_chorus": {
+   "events": {
+    "final": "1795726940.903,iron_chorus,iron_chorus_final_lap,marker=nil,age=2.00,time=74.137,resident=false,entry=0.0,trim=0.0",
+    "script": [],
+    "started": "1795726940.903,iron_chorus_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 154.4,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.0,
+    "cue": "iron_chorus_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 74.137,
+    "trim_db": 0.0,
+    "wall": 1795726940.903
+   },
+   "track": "iron_chorus",
+   "transition": {
+    "after_db": -21.2,
+    "bass_jump_db": -3.2,
+    "before_db": -22.7,
+    "biggest_step_share": 1.57,
+    "dip_db": 1.8,
+    "jump_db": 1.4,
+    "plays_from": {
+     "best_corr": 0.75,
+     "best_s": -0.1,
+     "expected_corr": 0.75,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.75,
+    "plays_from_s": -0.1
+   }
+  },
+  "v4_old_machine_reign": {
+   "events": {
+    "final": "1795727118.558,machine_reign,machine_reign_final_lap_v2,marker=nil,age=2.01,time=97.668,resident=false,entry=0.0,trim=0.0",
+    "script": [],
+    "started": "1795727118.558,machine_reign_final_lap_v2,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 200.3,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.01,
+    "cue": "machine_reign_final_lap_v2",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 97.668,
+    "trim_db": 0.0,
+    "wall": 1795727118.558
+   },
+   "track": "machine_reign",
+   "transition": {
+    "after_db": -26.2,
+    "bass_jump_db": -9.6,
+    "before_db": -22.3,
+    "biggest_step_share": 0.74,
+    "dip_db": 1.0,
+    "jump_db": -4.0,
+    "plays_from": {
+     "best_corr": 0.97,
+     "best_s": 0.0,
+     "expected_corr": 0.97,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.97,
+    "plays_from_s": 0.0
+   },
+   "way_back": {
+    "after_db": -24.6,
+    "before_db": -30.7,
+    "cue_clock_s": 87.61,
+    "entry_s": 0.0,
+    "jump_db": 6.0,
+    "plays_from": null,
+    "plays_from_correlation": null,
+    "plays_from_s": null,
+    "seconds_before_the_flag": 2.7,
+    "wall": 1795727206.165
+   }
   }
  },
  "schema": "rr-final-lap-engine/1"
