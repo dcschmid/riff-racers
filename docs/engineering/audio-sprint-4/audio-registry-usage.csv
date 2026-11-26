@@ -37,7 +37,6 @@ furnace_steam,ambience,iron_chorus,yes,10,1,/assets/audio/processed/worlds/iron_
 go,sfx,race,no,95,1,/assets/audio/processed/race/go.wav,0,yes,yes,1,5,0,12,referenced
 groove_full,sfx,race,no,65,2,/assets/audio/processed/gameplay/groove_full.wav,0,yes,yes,2,1,0,0,referenced
 groove_ready,sfx,race,no,65,2,/assets/audio/processed/gameplay/groove_ready.wav,0,yes,yes,2,1,0,0,referenced
-industrial_hum,ambience,iron_chorus,yes,10,1,/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg,0,yes,yes,1,0,0,0,no_static_reference
 jump,sfx,race,no,65,1,/assets/audio/processed/kart/landing/jump.wav,0,yes,yes,1,24,0,26,referenced
 landing_heavy,sfx,race,no,65,2,/assets/audio/processed/kart/landing/landing_heavy.wav,0,yes,yes,2,0,1,0,referenced_by_dynamic_prefix
 landing_light,sfx,race,no,65,2,/assets/audio/processed/kart/landing/landing_light.wav,0,yes,yes,2,0,1,0,referenced_by_dynamic_prefix

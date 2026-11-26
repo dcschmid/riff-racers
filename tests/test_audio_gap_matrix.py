@@ -22,7 +22,7 @@ class GapMatrix(unittest.TestCase):
         errors, report = gm.check(rows(), ROOT)
         self.assertEqual([], errors)
         summary = report['summary']
-        self.assertEqual(98, summary["registry_ids"])                       # 87 + the 8 sound ids registered by S4-09 + the 3 hazard sounds of the Iron Chorus bank (S4-14 follow-up) + surface_kerb (S4-16 follow-up) - mw_factory_hum (no caller since S4-25, unregistered in its follow-up)
+        self.assertEqual(97, summary["registry_ids"])                       # 87 + the 8 sound ids registered by S4-09 + the 3 hazard sounds of the Iron Chorus bank (S4-14 follow-up) + surface_kerb (S4-16 follow-up) - mw_factory_hum and industrial_hum (no caller, unregistered in the follow-up of S4-25)
         self.assertEqual([], summary['registry_ids_unmapped'])
         self.assertEqual([], summary['bus_events_missing'])
         self.assertTrue(all(r['trigger_verified'] for r in report['rows']))
@@ -83,9 +83,9 @@ class GapMatrix(unittest.TestCase):
         self.assertTrue(any('trigger not verified' in e for e in gm.check(data, ROOT)[0]))
 
     def test_inventory_gap_is_found_both_ways(self):
-        data = [r for r in rows() if r['gap_id'] != 'GM-AMB-10']
+        data = [r for r in rows() if r['gap_id'] != 'GM-JMP-02']
         errors = gm.check(data, ROOT)[0]
-        self.assertTrue(any('"industrial_hum"' in e and 'no matrix row' in e for e in errors))
+        self.assertTrue(any('"airtime"' in e and 'no matrix row' in e for e in errors))
         original = gm.emit_sites
 
         def with_new_event(root):

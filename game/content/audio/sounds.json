@@ -674,21 +674,6 @@
     "priority": 10,
     "positional": true
   },
-  "industrial_hum": {
-    "asset": "/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg",
-    "category": "ambience",
-    "bank": "iron_chorus",
-    "gain": 0.32,
-    "pitch_min": 0.98,
-    "pitch_max": 1.02,
-    "gain_min": 0.96,
-    "gain_max": 1,
-    "cooldown": 0.08,
-    "max_voices": 1,
-    "loop": true,
-    "priority": 10,
-    "positional": true
-  },
   "furnace_steam": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg",
     "category": "ambience",
