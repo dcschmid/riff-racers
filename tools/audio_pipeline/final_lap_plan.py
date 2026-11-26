@@ -269,7 +269,9 @@ def plan_track(music, name, track):
     cont, fin = cue_path(music, track['continuous']), cue_path(music, track['final_lap'])
     mmain, mfin = mm.measure(cont, loop=True), mm.measure(fin, loop=False)
     main_x, rate = load_native(cont)
-    fin_x, _ = load_native(fin)
+    fin_x, fin_rate = load_native(fin)
+    if fin_rate != rate:
+        raise ValueError('the race song (%d Hz) and the final-lap cue (%d Hz) must be at the same sample rate: the plan counts seconds in samples' % (rate, fin_rate))
     main_m, fin_m = main_x.mean(axis=1), fin_x.mean(axis=1)
     main_p, fin_p = kweight.power(main_x, rate), kweight.power(fin_x, rate)
     _, lm = level_curve(main_p, rate)

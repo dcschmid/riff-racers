@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import lua_suite  # noqa: E402
 import final_lap_plan as fp  # noqa: E402
+import final_lap_candidates as flc  # noqa: E402
 import kweight  # noqa: E402
 import music_measure as mm  # noqa: E402
 
@@ -416,6 +417,59 @@ class Engine(unittest.TestCase):
         self.assertGreater(back['seconds_before_the_flag'], 30)
         self.assertAlmostEqual(back['entry_s'], back['plays_from']['expected_found_s'], delta=.5)
         self.assertGreater(back['plays_from']['expected_corr'], .7)
+
+
+ROUND4 = json.loads((ROOT / 'docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json').read_text())
+ROUND4_JOBS = json.loads((ROOT / 'docs/engineering/audio-sprint-4/music-candidates/gaf-jobs.s4-29.json').read_text())['jobs']
+
+
+class Round4(unittest.TestCase):
+    """The GAF takes for the two gaps S4-29 left (iron_chorus: no cue; machine_reign: a cue that is hardly louder than its song): candidates, measured, ranked, not in the game."""
+
+    def test_every_job_has_a_take_with_a_hash_and_the_two_tracks_have_candidates(self):
+        self.assertEqual([j['id'] for j in ROUND4_JOBS], [t['id'] for t in ROUND4['takes']])
+        for t in ROUND4['takes']:
+            self.assertRegex(t['sha256'], r'^[0-9a-f]{64}$', t['id'])
+            self.assertGreater(t['duration_s'], 85, t['id'])
+        for name, minimum in (('iron-chorus', 4), ('machine-reign', 3)):
+            self.assertGreaterEqual(sum(1 for t in ROUND4['takes'] if t['id'].startswith('mus-final-lap-' + name) and t['compatible']), minimum, name)
+
+    def test_compatible_means_tempo_within_three_percent_and_at_least_six_shared_scale_notes(self):
+        for t in ROUND4['takes']:
+            self.assertEqual(t['compatible'], t['tempo_compatible'] and t['key_relation'] in ('same', 'parallel', 'relative', 'close'), t['id'])
+            if t['tempo_compatible']:
+                self.assertLessEqual(abs(t['tempo_deviation_pct']), 3.0, t['id'])
+            self.assertEqual(t['compatible'], 'plan' in t, t['id'] + ': only compatible takes are planned')
+
+    def test_the_ranking_puts_the_same_key_first_and_then_the_louder_cue(self):
+        takes = {t['id']: t for t in ROUND4['takes']}
+        for name, ids in ROUND4['best'].items():
+            self.assertTrue(ids, name)
+            rank = [(takes[i]['key_relation'] != 'same', -takes[i]['plan']['step_lufs_after']) for i in ids]
+            self.assertEqual(sorted(rank), rank, name)
+            for i in ids:
+                self.assertTrue(takes[i]['compatible'], i)
+                self.assertLessEqual(takes[i]['simulated_switch']['dip_db']['worst'], 2.0, i)
+                self.assertLessEqual(abs(takes[i]['simulated_switch']['jump_db']['worst']), 6.0, i)
+        again = json.loads(json.dumps(ROUND4))
+        flc.select_best(again)
+        self.assertEqual(ROUND4['best'], again['best'])
+
+    def test_the_best_thunderforge_take_is_a_louder_cue_than_the_one_in_the_game(self):
+        """The cue in the game is +0.4 LU over its song (PLAN); the best candidate is clearly more (the integrated step after the trim)."""
+        best = next(t for t in ROUND4['takes'] if t['id'] == ROUND4['best']['machine_reign'][0])
+        self.assertGreater(best['plan']['step_lufs_after'], PLAN['tracks']['machine_reign']['step_lufs_after'] + 1.0)
+        self.assertEqual('A minor', best['key'])
+
+    def test_no_candidate_is_in_the_game_tree(self):
+        registry = (ROOT / 'game/content/audio/music.json').read_text()
+        for t in ROUND4['takes']:
+            self.assertNotIn(t['id'], registry, t['id'])
+            self.assertNotIn(t['sha256'], registry, t['id'])
+        for folder in ('game', 'assets'):
+            for path in (ROOT / folder).rglob('*'):
+                if path.is_file() and path.suffix in ('.wav', '.ogg') and 'mus-final-lap' in path.name and any(t['id'] in path.name for t in ROUND4['takes']):
+                    self.fail('a round-4 candidate is in the game tree: %s' % path)
 
 
 if __name__ == '__main__':
