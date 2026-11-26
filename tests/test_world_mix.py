@@ -517,7 +517,7 @@ class IronArena(unittest.TestCase):
         self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w['crowd_reaction'].update({'max': 'loud'})))
         self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w['crowd_reaction'].update({'sound': 'steam_vent'})))
         self.assertIn('invalid ambience crowd reaction', errors_of(lambda w: w.update({'crowd_reaction': 'yes'})))
-        self.assertIn('ambience crowd reaction names a layer no zone has', errors_of(lambda w: w['crowd_reaction'].update({'sound': 'industrial_hum'})))
+        self.assertIn('ambience crowd reaction names a layer no zone has', errors_of(lambda w: w['crowd_reaction'].update({'sound': 'ambient_arena'})))
 
     def test_the_reaction_touches_no_other_world(self):
         for name in ('razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'):
