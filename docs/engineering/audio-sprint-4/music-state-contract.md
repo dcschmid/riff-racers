@@ -103,6 +103,8 @@ Eine Route sagt, **welchen Cue ein Zustand spielt und woher er kommt**; ein Cue 
 | `VICTORY` | dasselbe, dazu `victory_sting` als **Überlagerung** | die Überlagerung entfällt (`missing="victory_sting"`), die Ergebnismusik bleibt |
 | `CHAMPIONSHIP` | `music_scene.cue(world, scene, step)` | `world.menu_music` (der Pfad, den `play_menu_music` immer genommen hat) |
 
+**S4-29 (die Daten der Route `FINAL_LAP`):** je Strecke mit Stück in `music.json`: `transition_markers` (die Zählzeiten des Rennstücks, an denen der Wechsel stattfinden darf), `final_lap_entry` (die Sekunde der Datei des Stücks, bei der es betreten wird), `final_lap_trim_db` (Pegel des Stücks gegenüber dem Rennstück), `final_lap_return` (die Sekunde des Rennstücks, zu der es zurückgeht, wenn das Stück endet). Der Wechsel wartet mindestens 1,0 s, nimmt die erste Marke mit bereiter Bank und spätestens nach 6,0 s; Herleitung, Zahlen und Belege: `09-adaptive-music.md` §11.
+
 Ein **registrierter** Final-Lap-Cue, dessen Bank sich nicht laden lässt, ist derselbe Rückfall: der Koordinator behält die laufende Phrase (`player.play` verwirft die Anfrage), eine Stimme, kein Neustart (Test §9). Die Routen sind **die Entscheidungen des alten Codes**: `tests/music_state.lua` §8 vergleicht sie auf 600 zufälligen Registern mit entfernten Cues mit den alten Ausdrücken (`continuous or main`, `final_lap ~= main and cue(final_lap)`, `world.<name>_sting`, `results_music`); `music.lua` nimmt `RACE` und `FINAL_LAP` heute über die Route, das Ergebnis ist bei den gelieferten Daten dasselbe.
 
 | Strecke | `RACE` | `FINAL_LAP` | `source` |
@@ -133,7 +135,7 @@ Entwickleraufnahme (`racing.audio_state=1`, nur Debug-Builds): jede Zeile `MUSIC
 
 ## 9. Was dieses Paket **nicht** ändert
 
-Alle Cues, alle Überblendungen (Kosinus, 0,8 / 1 / 1,5 s, Pegel 0,8 / 0,65), die Reihenfolge der Hooks, `transition_markers`, die Ducks, die Energie (`dynamic_music`), die Stinger, die Menü- und Szenenrouten, die Pause (`music.pause` pausiert weiter nur `race` und `final`), den Neustart (ein harter Schnitt der alten Stimme, siehe `09-adaptive-music.md` §10.3 F-7). `tests/music.lua` (der Vertrag des Koordinators) läuft **unverändert** grün.
+Alle Cues, alle Überblendungen (Kosinus, 0,8 / 1 / 1,5 s, Pegel 0,8 / 0,65), die Reihenfolge der Hooks, `transition_markers`, die Ducks, die Energie (`dynamic_music`), die Stinger, die Menü- und Szenenrouten, die Pause (`music.pause` pausiert weiter nur `race` und `final`), den Neustart (seit S4-29 eine Ausblendung der alten Stimme über 0,2 s statt eines harten Schnitts, siehe `09-adaptive-music.md` §11), die Überblendung des Wechsels zur letzten Runde und des Rückwegs (seit S4-29 gleiche Leistung; die anderen Überblendungen sind unverändert). `tests/music.lua` (der Vertrag des Koordinators) läuft **unverändert** grün.
 
 ## 10. Tests und Rollback
 
