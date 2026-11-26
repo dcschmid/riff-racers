@@ -8,7 +8,7 @@ the engine. This tool makes it visible and checks it:
   measure                   the level and the spectrum of every ambience asset (ffmpeg ebur128, numpy): docs/engineering/audio-sprint-4/world-mix/asset-levels.json
   table  [WORLD ...]        the static bed of every zone: layers, effective level of each (file loudness + 20 log10(sound gain x layer gain)), their energy sum, loops, own and shared files
   check  WORLD              the rules of S4-23 (below); exit 1 on a violation
-  capture --track T --mode lap|bed|field|race|racebed|racemusic|restart --out DIR
+  capture --track T --mode lap|bed|field|race|racebed|racemusic|restart|music|musicfield --out DIR
                             one real engine run (the dev switch racing.audio_state=1 prints AUDIO_BED, AUDIO_CONTACT, ...), the mix recorded by OpenAL Soft's own `wave` backend (no PipeWire,
                             nothing reaches the speakers); music is off in these runs (racing.test_music unset), so the recording is engine + effects + ambience; mode `bed` also silences the effects and the engine
                             (racing.audio_bed_only=1), so the recording is the world's ambience alone
@@ -766,6 +766,12 @@ def configs(mode, track, weather=None, extra=None):
             merged['racing.audio_bed_only'] = '1'
         if mode == 'racemusic':     # the race with its soundtrack (racing.test_music=1: the music starts with the race, volume 0.8 as the game's own probe plays it): the crowd against the music
             merged['racing.test_music'] = '1'
+    elif mode in ('music', 'musicfield'):    # S4-28: the app's own soundtrack coordinator through a whole race (game/app/music_probe.lua prints MUSIC_PROBE_CUE / MUSIC_RESPONSE; session.lua prints MUSIC_STATE with racing.audio_state=1)
+        merged.update({'racing.autoplay': '0', 'racing.preferences': 'audio_probe', 'physics.max_fixed_timesteps': '8', 'engine.max_time_step': '0.2', 'racing.audio_probe': 'music', 'racing.test_music': '2', 'racing.music_probe': '1'})
+        if mode == 'music':          # the baseline's AB-09: ONE moving kart (the field is parked by the lap fixture), two laps
+            merged.update({'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'})
+        else:                        # the twelve-kart field, the AI drives the player, `racing.foundation_laps` laps: duels, passes, the last lap, the flag
+            merged.update({'racing.autoplay': '1', 'racing.foundation_laps': '2'})
     elif mode == 'restart':  # S4-22: the race is paused and restarted from the pause menu three times (the shell's `retry`, the path the menu takes), game/main/voice_probe.lua mode `restart`
         merged.update({'racing.autoplay': '1', 'racing.audio_probe': 'fixture', 'racing.voice_probe': 'restart', 'racing.preferences': 'audio_probe', 'physics.max_fixed_timesteps': '8', 'engine.max_time_step': '0.2'})
     else:                   # twelve AI karts racing from the standing start: the dense field
@@ -791,10 +797,15 @@ def capture(track, mode, out, weather=None, extra=None):
     conf.write_text('[general]\ndrivers=wave\n[wave]\nfile=%s\n' % recording)
     env = {'VK_DRIVER_FILES': baseline.RADEON_ICD, 'VK_ICD_FILENAMES': baseline.RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2', 'ALSOFT_DRIVERS': 'wave', 'ALSOFT_CONF': str(conf)}
     t0 = time.time()
-    done = {'lap': 'LAP_PROBE_PASS', 'bed': 'LAP_PROBE_PASS', 'race': 'RUNTIME_SMOKE_PASS', 'racebed': 'RUNTIME_SMOKE_PASS', 'racemusic': 'RUNTIME_SMOKE_PASS', 'restart': 'AUDIO_FIXTURE_PASS voice_probe_restart'}.get(mode, 'RENDER_BENCHMARK')
+    done = {'music': 'MUSIC_RESPONSE mode=results', 'musicfield': 'MUSIC_RESPONSE mode=results', 'lap': 'LAP_PROBE_PASS', 'bed': 'LAP_PROBE_PASS', 'race': 'RUNTIME_SMOKE_PASS', 'racebed': 'RUNTIME_SMOKE_PASS', 'racemusic': 'RUNTIME_SMOKE_PASS', 'restart': 'AUDIO_FIXTURE_PASS voice_probe_restart'}.get(mode, 'RENDER_BENCHMARK')
     with Engine(folder, configs=cfg, size=baseline.SIZE, env=env, engine_bin=baseline.ENGINE_BIN) as engine:
         deadline = time.monotonic() + 600
+        seen_at = None
         while engine.proc.poll() is None and time.monotonic() < deadline:
+            if mode in ('music', 'musicfield') and 'MUSIC_RESPONSE mode=results' in engine.log():      # the probe's own end marker needs the RESULTS screen, which the build does not reach (12-performance.md F-02): stop 10 s after the results music
+                seen_at = seen_at or time.monotonic()
+                if time.monotonic() - seen_at >= 10:
+                    break
             time.sleep(.5)
         t_end = time.time()
         code = engine.proc.poll()
@@ -802,7 +813,7 @@ def capture(track, mode, out, weather=None, extra=None):
     (folder / 'engine.log').write_text(log)
     (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'weather': weather, 'extra': extra or [], 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg}, indent=1))
     print('capture %s %s: exit %s, %.0f s, %s' % (track, mode, code, t_end - t0, 'complete' if done in log else 'NOT COMPLETE (%s missing)' % done))
-    return 0 if code == 0 and done in log else 1
+    return 0 if (code == 0 or mode in ('music', 'musicfield')) and done in log else 1
 
 
 def parse_beds(log):
@@ -1184,7 +1195,7 @@ def main(argv=None):
     w.add_argument('worlds', nargs='*', default=['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'])
     cap = sub.add_parser('capture')
     cap.add_argument('--track', required=True)
-    cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart'], required=True)
+    cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart', 'music', 'musicfield'], required=True)
     cap.add_argument('--out', required=True)
     cap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='another engine config of the run (repeatable), e.g. racing.audio_crowd=0')
     cap.add_argument('--weather', default=None, help='a weather preset of race_options.lua (light_rain, heavy_rain, snow, ...): the run is no longer dry')

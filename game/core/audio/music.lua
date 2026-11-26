@@ -3,8 +3,23 @@ local audio=require "game.core.audio.service"
 local registry=require "game.content.audio.music"
 local player=require "game.core.audio.music_player"
 local scene_audio=require "game.core.audio.music_scene"
+local states=require "game.core.audio.music_state"
 local M={}
 local function cue(id) return registry.cues[id] end
+-- S4-28: the music state plan (music_state.lua) lives HERE: this module runs on the wall clock, in the shell, for the whole life of the app, so the plan keeps going when the shell has paused the race (the results are
+-- final: time step 0) and is still there for the finish, the podium and the championship. The race session only publishes what the race says (the hook `plan`, audio/session.lua). READ ONLY: nothing below plays anything.
+local NO_RACE={race=false}
+local function new_plan(name)
+    local plan=states.new(name)
+    if require("game.core.build_info").dev_config("racing.audio_state","0")=="1" then
+        -- dev recorder: every change of the plan with the wall clock, the race clock, the reason, the duel overlay and what the coordinator is doing at that moment (mode and cue)
+        plan.on_change=function(from,to,why,m)
+            local d=M.state and M.debug() or {cue="none"}
+            print(string.format("MUSIC_STATE %.3f,%.3f,%s,%s,%s,%s,%s,%s",socket and socket.gettime() or 0,M.plan_in and M.plan_in.elapsed or 0,from,to,why,tostring(m.chase),tostring(M.mode),tostring(d.cue)))
+        end
+    end
+    return plan
+end
 local function world(id) return registry.worlds[id or M.world_id] end
 local function play(id,gain,fade,callback,restart)
     return M.state and player.play(M.state,id,gain,fade,callback,restart)
@@ -16,6 +31,7 @@ local function reset_context(preserve)
     if M.state then
         if preserve then player.leave_context(M.state) else player.stop(M.state) end
     end
+    M.plan_in=nil                                      -- (S4-28) no race any more: the plan goes to OUT
     M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={};M.sting_seen={}
     M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
@@ -56,18 +72,22 @@ function M.start_race_music(track_id,force)
     local track=registry.tracks[track_id];if not track or not M.state then return end
     if not force and M.race_id==track_id and (M.mode=="race" or M.mode=="final") then return end
     reset_context(true);M.race_id=track_id;M.mode="race";M.final=false
+    if force then M.plan=new_plan();M.race_paused=false end                  -- (S4-28) a new race: a new plan
     M.amplify=false;M.groove={};M.final_energy=0;M.state.energy=1;M.state.duck=1
     M.world_id=registry.masters[track.music_id].world
-    play(track.continuous or track.main,.8,.8,nil,force)
+    -- (S4-28: the cue of the race comes from the state plan's route: the same `continuous`, else `main`, as always; a cue music.json does not register is no cue)
+    local route=states.route("RACE",{track=track,cues=registry.cues});M.route_gap=route.missing
+    play(route.cue,.8,.8,nil,force)
 end
 function M.enter_final_lap()
     if M.mode~="race" or M.final then return end
     M.final=true;M.mode="final";M.final_energy=1
     local w=world();if w then player.reserve(M.state,w.results_music) end
     local track=registry.tracks[M.race_id]
-    -- Missing optional content keeps the current phrase; do not restart the main song.
-    if track.final_lap~=track.main and cue(track.final_lap) then
-        M.final_pending={cue=track.final_lap,wait=2}
+    -- Missing optional content keeps the current phrase; do not restart the main song. (S4-28: the decision is the state plan's route FINAL_LAP, `keep` where the track has no registered final-lap cue of its own)
+    local route=states.route("FINAL_LAP",{track=track,cues=registry.cues});M.route_gap=route.missing
+    if route.cue then
+        M.final_pending={cue=route.cue,wait=2}
     end
 end
 function M.play_results_music(world_id)
@@ -90,7 +110,13 @@ function M.restart_music()
     end
 end
 function M.pause(paused)
+    M.race_paused=paused and true or false                                    -- (S4-28) the plan's race timers follow the pause of the race, whatever the music mode
     if M.state and (M.mode=="race" or M.mode=="final") then player.pause(M.state,paused) end
+end
+-- S4-28: where the music stands in the plan: the race's state while a race is published, else the menu's scene (CHAMPIONSHIP) or OUT. Read only.
+function M.situation()
+    if M.plan_in and M.plan_in.race and not M.plan_in.playback then return M.plan.name end
+    return states.context(M.mode,M.menu_scene)
 end
 function M.sting(name)
     local w=world();local id=w and w[name.."_sting"]
@@ -173,11 +199,13 @@ function M.init(prefix,world_id,clock)
         local key=name;audio.hooks[name]=function() M.sting(key) end
     end
     audio.hooks.duck=function(d) M.duck(d.seconds,d.reason,d.active) end
+    audio.hooks.plan=function(d) M.plan_in=d.input end          -- (S4-28) what the race session publishes each audio step; a plain table, read only
+    M.plan=new_plan("OUT");M.plan_in=nil;M.race_paused=false             -- (the app starts outside a race)
 end
 function M.finalize()
     M.executing=true;M.stop_music();M.executing=false
     require("game.core.audio.music_banks").close(M.state.banks)
-    for _,name in ipairs({"menu","world_preview","stop_preview","race_start","race","final_lap","results","amplify","groove_high","solo","victory","new_record","reward_unlock","duck"}) do audio.hooks[name]=nil end
+    for _,name in ipairs({"menu","world_preview","stop_preview","race_start","race","final_lap","results","amplify","groove_high","solo","victory","new_record","reward_unlock","duck","plan"}) do audio.hooks[name]=nil end
     M.state=nil
 end
 function M.debug() return M.state and player.debug(M.state) or {cue="none",time=0,resident_banks=0} end
@@ -201,5 +229,10 @@ function M.update(dt)
     local commands=M.commands;M.commands={}
     for _,command in ipairs(commands) do command.operation((unpack or table.unpack)(command.args)) end
     update(dt);M.executing=false
+    -- S4-28: the plan, on this clock (a hitch of the app is not a minute of duel)
+    -- (while the soundtrack is in a race and the race session has not published yet, the plan waits where it is: PRE_RACE of a new race, not a flicker through OUT)
+    local input=M.plan_in
+    if not input and M.mode~="race" and M.mode~="final" then input=NO_RACE end
+    if M.plan and input then states.step(M.plan,input,math.min(dt,.25),M.race_paused) end
 end
 return M

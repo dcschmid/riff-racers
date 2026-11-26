@@ -6,6 +6,7 @@ local contact=require "game.core.audio.contact"
 local rivals=require "game.core.audio.rivals"
 local ambience=require "game.core.audio.ambience"
 local crowd=require "game.core.audio.crowd"
+local music_state=require "game.core.audio.music_state"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
 local drive_state=require "game.core.audio.drive_state"
@@ -77,6 +78,9 @@ function M.new(session)
                 zone and session.track.art_zones[zone] and session.track.art_zones[zone].id or "pit",crowd.voice_count()))
         end
     end
+    -- S4-28: the music state plan of the race (game/core/audio/music_state.lua): READ ONLY, nothing is played by it
+    -- The plan lives in the soundtrack coordinator (music.lua: it runs on the wall clock and survives the shell's pause of the race); this session only PUBLISHES what the race says (the hook `plan`).
+    result.plan_input={};result.plan_hook={input=result.plan_input}
     result.debug={};return result
 end
 function M.step(state,session,dt)
@@ -86,6 +90,8 @@ function M.step(state,session,dt)
         local maximum=type(profile)=="table" and type(profile.tuning)=="table" and type(profile.handling)=="table" and profile.tuning.maximum_speed and profile.handling.speed_multiplier and profile.tuning.maximum_speed*profile.handling.speed_multiplier or nil
         drive_state.update(adapter,session.karts[id],drive_state.context(state.drive_ctx,session,maximum),dt)
     end
+    -- S4-28: what the race says, for the music state plan: also under pause (the plan freezes its race timers itself)
+    music_state.read(session,state.plan_input);audio.music_hook("plan",state.plan_hook)
     if session.race.paused then return end
     local intro=session.intro
     local teaser=intro and not intro.finished or false
