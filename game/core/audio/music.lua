@@ -201,7 +201,13 @@ function M.update(dt)
             end,false,{entry=entry,law=not legacy() and "power" or nil})
         end
     end
-    if current and not current.loop and current.time>=current.duration-(M.mode=="menu" and .8 or 2) and not M.state.destination then
+    local leave=current and current.duration-(M.mode=="menu" and .8 or 2)
+    if leave and (M.mode=="race" or M.mode=="final") and not legacy() then
+        -- (S4-29) a final-lap cue is LEFT where its own loudness falls away (`final_lap_leave`, seconds of the file: files that fade out in their last seconds, F-19), not two seconds before its end
+        local t=registry.tracks[M.race_id]
+        if t and t.final_lap_leave and current.id==t.final_lap then leave=math.min(leave,t.final_lap_leave) end
+    end
+    if current and not current.loop and current.time>=leave and not M.state.destination then
         if M.mode=="race" or M.mode=="final" then
             -- (S4-29) the final-lap cue ends before the lap does (Frostfire: 60 s against a lap of 104 s): back to the race song AT a downbeat where it is loud (`final_lap_return`), in an equal-power fade, not at the song's start
             local track=registry.tracks[M.race_id]

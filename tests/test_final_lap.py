@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import lua_suite  # noqa: E402
 import final_lap_plan as fp  # noqa: E402
+import kweight  # noqa: E402
 import music_measure as mm  # noqa: E402
 
 MUSIC = json.loads((ROOT / 'game/content/audio/music.json').read_text())
@@ -72,20 +73,47 @@ class Data(unittest.TestCase):
             self.assertTrue(0 <= t['final_lap_entry'] <= MUSIC['cues'][t['final_lap']]['region'][1] - 10, name)
             self.assertTrue(-6 <= t['final_lap_trim_db'] <= 6, name)
             self.assertTrue(15 <= t['final_lap_return'] < length - 10, name)
+            fin_length = MUSIC['cues'][t['final_lap']]['region'][1]
+            self.assertTrue(t['final_lap_entry'] + 20 <= t['final_lap_leave'] <= fin_length - 2, name + ': the cue is left at least 20 s after its entry and at the latest 2 s before its end')
+
+    def test_the_cues_are_left_before_their_files_fade_out(self):
+        """F-19: the files of Thunderforge, Razorline, Frostfire and (gradually) Cathedral fall away at their end; the cue is left at the latest second at which the race song at the return marker is at most 3 dB louder than the
+        cue's last 2 s, not 2 s before the end of the file."""
+        for name in WITH_CUE:
+            t = MUSIC['tracks'][name]
+            self.assertLess(t['final_lap_leave'], MUSIC['cues'][t['final_lap']]['region'][1] - 2.05, name)
+        self.assertLess(MUSIC['tracks']['machine_reign']['final_lap_leave'], MUSIC['cues']['machine_reign_final_lap']['region'][1] - 10, 'Thunderforge fades for the last 14 s')
+
+    def test_the_bar_line_is_claimed_only_where_the_features_agree(self):
+        info = {n: PLAN['tracks'][n]['beat']['bar_phase'] for n in WITH_CUE}
+        self.assertEqual('bar', info['frostfire_run']['grid'])
+        self.assertEqual(3, info['frostfire_run']['agree'], 'all three features point at the same phase')
+        self.assertEqual('beat', info['machine_reign']['grid'], 'the features disagree: beats, not bars')
+        for n, i in info.items():
+            self.assertEqual('bar' if (i['margin'] >= fp.PHASE_MARGIN and i['consistency'] >= fp.PHASE_CONSISTENCY) else 'beat', i['grid'], n)
+            self.assertEqual(PLAN['tracks'][n]['downbeats_total'] if i['grid'] == 'bar' else PLAN['tracks'][n]['grid_total'], PLAN['tracks'][n]['grid_total'], n)
+
+    def test_the_markers_are_the_fitting_places_whose_simulated_switch_does_not_dip(self):
+        for name in WITH_CUE:
+            p = PLAN['tracks'][name]
+            self.assertLessEqual(len(p['markers']), p['markers_fit'], name)
+            self.assertGreaterEqual(len(p['markers']), fp.MARKER_KEEP_MIN, name)
 
     def test_iron_chorus_has_none_of_it_and_the_plan_names_the_gap(self):
         self.assertIsNone(MUSIC['tracks']['iron_chorus'].get('final_lap'))
         self.assertNotIn('final_lap_entry', MUSIC['tracks']['iron_chorus'])
         self.assertIn('gap', PLAN['tracks']['iron_chorus'])
 
-    def test_the_trim_brings_the_step_to_the_target_and_never_past_the_peak_ceiling(self):
+    def test_the_trim_makes_the_step_at_the_switch_the_target_and_never_goes_past_the_peak_ceiling(self):
         for name in WITH_CUE:
             p = PLAN['tracks'][name]
             ceiling = fp.PEAK_CEILING_DB - (p['final']['true_peak'] + 20 * math.log10(fp.BASE_GAIN) + fp.ENERGY_LIFT_DB)
             self.assertLessEqual(p['trim_db'], ceiling + .05, name)
             self.assertAlmostEqual(p['step_lufs_after'], p['step_lufs_now'] + p['trim_db'], delta=.1, msg=name)
-            if p['trim_db'] < ceiling - .05:
-                self.assertAlmostEqual(fp.STEP_DB, p['step_lufs_after'], delta=.15, msg=name + ': the step is the target where the peak allows it')
+            self.assertAlmostEqual(fp.STEP_DB, p['entry_jump_db'], delta=.15, msg=name + ': the median jump at the entry, where the peak allows it')
+            self.assertLessEqual(p['entry_dip_db'], fp.ENTRY_DIP_MAX_DB, name)
+            integrated_trim = min(fp.STEP_DB - p['step_lufs_now'], ceiling)
+            self.assertLessEqual(abs(p['trim_db'] - integrated_trim), fp.ENTRY_TRIM_SLACK_DB + .1, name + ': the entry does not ask a trim the rest of the cue cannot take')
 
     def test_the_cue_of_machine_reign_is_sparser_than_its_song_and_the_plan_says_so(self):
         """The one pair where 'stronger' does not hold by loudness: the final cue is 1.8 LU QUIETER than the song and the trim can bring it only to +0.6 (the peak ceiling): the evidence for PARTIAL."""
@@ -104,31 +132,36 @@ class Data(unittest.TestCase):
 class Simulation(unittest.TestCase):
     """The old rule against the new on the shipped files (final_lap_plan.py simulate: 40 places per track, the audio rendered as the coordinator plays it)."""
 
-    def test_the_switch_never_jumps_worse_than_before(self):
+    def test_the_final_lap_is_stronger_at_the_switch_and_no_jump_is_worse_than_before(self):
         for name in WITH_CUE:
             old, new = SIM['tracks'][name]['old'], SIM['tracks'][name]['new']
-            self.assertLessEqual(abs(new['jump_db']['worst']), abs(old['jump_db']['worst']) + .05, name)
-            if name != 'machine_reign':
-                self.assertLessEqual(abs(new['bass_jump_db']['worst']), abs(old['bass_jump_db']['worst']) + .05, name)
-        # the cue of Thunderforge was 1.8 LU quieter than its song, so the old switch DROPPED the bass (median -1.8 dB); the trim of +2.4 dB lifts it and the bass now rises (median +2.0, worst +6.3): not worse in size, the other way round
-        new = SIM['tracks']['machine_reign']['new']
-        self.assertLessEqual(abs(new['bass_jump_db']['worst']), 7.0)
+            self.assertGreater(new['jump_db']['median'], .5, name + ': stronger at the switch')
+            self.assertGreaterEqual(new['jump_db']['median'], old['jump_db']['median'], name)
+            self.assertLessEqual(new['jump_db']['worst'], 6.0, name)
+            self.assertLessEqual(abs(new['bass_jump_db']['worst']), max(abs(old['bass_jump_db']['worst']), 7.0) + .05, name)
 
     def test_the_hole_at_the_start_of_the_frostfire_cue_is_gone(self):
         old, new = SIM['tracks']['frostfire_run']['old'], SIM['tracks']['frostfire_run']['new']
-        self.assertLess(old['jump_db']['median'], -8, 'the cue began with a crash and 4 s of near silence: 10 dB under the song')
-        self.assertGreater(new['jump_db']['median'], -1)
+        self.assertLess(old['jump_db']['median'], -8, 'the cue began with a crash and thin music: 10 dB under the song')
+        self.assertGreater(new['jump_db']['median'], 0)
         self.assertLess(abs(new['bass_jump_db']['median']), 4.5)
 
     def test_the_worst_jump_of_the_cathedral_and_razorline_comes_down_to_the_step(self):
-        self.assertGreater(SIM['tracks']['cathedral_of_ash']['old']['jump_db']['worst'], 15, 'the song was in its quiet intro')
+        self.assertGreater(SIM['tracks']['cathedral_of_ash']['old']['jump_db']['worst'], 10, 'the song was in its quiet intro')
         self.assertLess(SIM['tracks']['cathedral_of_ash']['new']['jump_db']['worst'], 6)
         self.assertGreater(SIM['tracks']['razorline_riot']['old']['jump_db']['worst'], 6)
-        self.assertLess(abs(SIM['tracks']['razorline_riot']['new']['jump_db']['worst']), 2)
+        self.assertLess(abs(SIM['tracks']['razorline_riot']['new']['jump_db']['worst']), 3)
 
     def test_the_fade_law_alone_removes_the_dip_two_different_recordings_make(self):
         for name in ('cathedral_of_ash', 'machine_reign'):
-            self.assertLess(SIM['tracks'][name]['power']['dip_db']['median'], SIM['tracks'][name]['old']['dip_db']['median'] - .5, name)
+            self.assertLess(SIM['tracks'][name]['power']['dip_db']['median'], SIM['tracks'][name]['old']['dip_db']['median'] - .4, name)
+
+    def test_the_entry_and_the_markers_take_the_dip_away_that_the_fade_law_does_not(self):
+        """Razorline and Thunderforge dipped 2.3 / 4.4 dB (Frostfire: a hole) because the cue opened softly; at the chosen entry the median dip is at most the target."""
+        for name in WITH_CUE:
+            self.assertLessEqual(SIM['tracks'][name]['new']['dip_db']['median'], fp.ENTRY_DIP_MAX_DB + .5, name)
+        self.assertGreater(SIM['tracks']['machine_reign']['old']['dip_db']['median'], 3)
+        self.assertGreater(SIM['tracks']['razorline_riot']['old']['dip_db']['median'], 2)
 
 
 class Tool(unittest.TestCase):
@@ -156,19 +189,107 @@ class Tool(unittest.TestCase):
         beats = np.arange(.5, 58, .6)
         for k, b in enumerate(beats):
             env[int(round(b * fps))] = 1.0 if k % 4 == 2 else .35
-        idx, confidence = fp.downbeats(beats * fps, env)
+        idx, info = fp.downbeats(beats * fps, env)
         self.assertEqual(2, int(idx[0]))
-        self.assertGreater(confidence, 1.5)
+        self.assertEqual('bar', info['grid'])
+        self.assertGreater(info['margin'], 1.0)
+        self.assertEqual(1.0, info['consistency'])
 
-    def test_the_entry_skips_a_quiet_start_and_leaves_a_dense_one(self):
+    def test_three_features_that_agree_claim_the_bar_line_and_three_that_do_not_do_not(self):
+        fps = mm.FPS
+        rng = np.random.default_rng(11)
+        beats = np.arange(.5, 58, .6) * fps
+        n = len(beats)
+        env = np.zeros(int(60 * fps))
+        low = np.zeros(int(60 * fps))
+        for k, b in enumerate(beats):
+            env[int(round(b))] = 1.0 if k % 4 == 1 else .4
+            low[int(round(b))] = 1.0 if k % 4 == 1 else .3
+        novelty = np.where(np.arange(n) % 4 == 1, 1.0, .1) + rng.normal(0, .05, n)
+        idx, info = fp.downbeats(beats, env, low, novelty)
+        self.assertEqual(1, int(idx[0]))
+        self.assertEqual(3, info['agree'])
+        self.assertEqual('bar', info['grid'])
+        # the same three features, each pointing at another phase, and noise: the bar line is not claimed
+        env2, low2 = np.zeros_like(env), np.zeros_like(low)
+        for k, b in enumerate(beats):
+            env2[int(round(b))] = 1.0 if k % 4 == 0 else .4
+            low2[int(round(b))] = 1.0 if k % 4 == 2 else .4
+        novelty2 = np.where(np.arange(n) % 4 == 3, 1.0, .1) + rng.normal(0, .05, n)
+        idx, info = fp.downbeats(beats, env2, low2, novelty2)
+        self.assertEqual('beat', info['grid'])
+        self.assertLess(info['agree'], 3)
+
+    def test_the_harmony_change_finds_the_beat_the_chords_change_on(self):
+        rate = 22050
+        beat_s = .6
+        seconds = 40
+        t = np.arange(rate * seconds) / rate
+        chords = [(220.0, 277.18, 329.63), (196.0, 246.94, 293.66), (174.61, 220.0, 261.63), (164.81, 207.65, 246.94)]
+        sig = np.zeros_like(t)
+        for k in range(int(seconds / beat_s)):
+            f = chords[(k // 4) % 4]
+            a, z = int(k * beat_s * rate), int((k + 1) * beat_s * rate)
+            for fr in f:
+                sig[a:z] += np.sin(2 * np.pi * fr * t[a:z])
+        beats = (np.arange(int(seconds / beat_s)) * beat_s)
+        nov = fp.chroma_novelty(sig, rate, beats)
+        scores = fp.phase_scores(nov)
+        self.assertEqual(0, int(np.argmax(scores)), 'the chords change on every fourth beat from the first')
+        shifted = fp.chroma_novelty(sig, rate, beats + 2 * beat_s)
+        self.assertEqual(2, int(np.argmax(fp.phase_scores(shifted))), 'with the beats shifted by two the change is on the third phase')
+
+    def test_the_entry_candidates_skip_a_quiet_start_and_keep_a_dense_one(self):
         rate = 22050
         rng = np.random.default_rng(5)
         quiet = rng.normal(0, .002, 6 * rate)
         loud = rng.normal(0, .1, 25 * rate)
-        entry, _ = fp.entry_of(np.concatenate([quiet, loud]), rate, 1.5)
-        self.assertAlmostEqual(6.0, entry, delta=1.5)
-        entry, _ = fp.entry_of(rng.normal(0, .1, 25 * rate), rate, 1.5)
-        self.assertEqual(0.0, entry)
+        candidates, _ = fp.entry_candidates(kweight.power(np.concatenate([quiet, loud]), rate), rate, 1.5)
+        self.assertGreaterEqual(candidates[0], 4.5)
+        self.assertLessEqual(candidates[0], 6.0)
+        candidates, _ = fp.entry_candidates(kweight.power(rng.normal(0, .1, 25 * rate), rate), rate, 1.5)
+        self.assertEqual(0.0, candidates[0])
+
+    def test_the_entry_is_the_bar_line_at_which_the_cue_opens_at_its_strength(self):
+        """A cue that opens 12 dB softer than it plays dips in the cross-fade and would need a trim of +13 dB to be 'stronger': the entry is the bar line after the soft opening, with a small trim."""
+        rate = 22050
+        rng = np.random.default_rng(9)
+        main = rng.normal(0, .1, (30 * rate, 2))
+        cue = np.concatenate([rng.normal(0, .025, (3 * rate, 2)), rng.normal(0, .12, (25 * rate, 2))])
+        entry, trim, dip, jump = fp.choose_entry([0.0, 3.0], main, cue, rate, 0.0, 6.0, [8.0, 12.0, 16.0])
+        self.assertEqual(3.0, entry)
+        self.assertLess(abs(trim), 1.5)
+        self.assertAlmostEqual(fp.STEP_DB, jump, delta=.4)
+        self.assertLessEqual(dip, fp.ENTRY_DIP_MAX_DB)
+
+    def test_the_cue_is_left_where_its_loudness_falls_away(self):
+        rate = 22050
+        rng = np.random.default_rng(13)
+        steady = rng.normal(0, .1, 40 * rate)
+        fade = rng.normal(0, .1, 10 * rate) * np.linspace(1, 0, 10 * rate)
+        cue = kweight.power(np.concatenate([steady, fade]), rate)
+        level = kweight.lufs(kweight.power(steady, rate))                # the race song at its return point is as loud as the cue's steady part
+        leave = fp.leave_of(cue, rate, 0.0, level)
+        self.assertGreater(leave, 41.0)
+        self.assertLess(leave, 46.0, 'before the fade has taken 3 dB and more away')
+        self.assertLess(leave, 48.0 - .05, 'earlier than 2 s before the end of the file')
+        flat = fp.leave_of(kweight.power(rng.normal(0, .1, 50 * rate), rate), rate, 0.0, level)
+        self.assertAlmostEqual(48.0, flat, delta=.05)
+        # a louder race song asks for a trim: the cue is left later with the trim that brings it up
+        self.assertGreater(fp.leave_of(cue, rate, 0.0, level, 3.0), leave)
+        # never earlier than 20 s after the entry
+        short = fp.leave_of(kweight.power(np.concatenate([rng.normal(0, .1, 8 * rate), rng.normal(0, .1, 22 * rate) * np.linspace(1, 0, 22 * rate)]), rate), rate, 5.0, level)
+        self.assertGreaterEqual(short, 25.0)
+
+    def test_the_k_weighting_is_the_loudness_the_standard_gives(self):
+        """BS.1770: a 997 Hz sine of amplitude 0.1 in both channels reads -20.0 LUFS (mean square 2 x 0.005, the K-filters are +0.7 dB there, -0.691); low rumble under 38 Hz counts for much less than the plain RMS says."""
+        rate = 48000
+        t = np.arange(rate * 4) / rate
+        sine = np.stack([.1 * np.sin(2 * np.pi * 997 * t)] * 2, axis=1)
+        self.assertAlmostEqual(-20.0, kweight.lufs(kweight.power(sine, rate)), delta=.1)
+        rumble = np.stack([.1 * np.sin(2 * np.pi * 15 * t)] * 2, axis=1)
+        plain = 10 * math.log10(float(np.mean(rumble ** 2)) * 2)
+        self.assertLess(kweight.lufs(kweight.power(rumble[rate:], rate)), plain - 8, 'the high pass takes the rumble away')
 
     def test_the_power_fade_keeps_the_level_of_two_different_signals_and_the_amplitude_fade_does_not(self):
         rate = 22050
@@ -185,8 +306,9 @@ class Tool(unittest.TestCase):
 
     def test_a_trim_and_an_entry_move_the_level_and_the_start_of_the_cue(self):
         rate = 22050
-        a = np.ones((rate * 12, 2)) * .1
-        b = np.concatenate([np.zeros((rate * 3, 2)), np.ones((rate * 12, 2)) * .1])
+        t = np.arange(rate * 15) / rate
+        a = np.stack([.1 * np.sin(2 * np.pi * 220 * t)] * 2, axis=1)[:rate * 12]
+        b = np.concatenate([np.zeros((rate * 3, 2)), np.stack([.1 * np.sin(2 * np.pi * 330 * t)] * 2, axis=1)[:rate * 12]])
         mix, start, n = fp.render_switch(a, b, rate, 5.0, 3.0, 6.0, 'power')
         metrics = fp.switch_metrics(mix, rate, start, n)
         self.assertAlmostEqual(6.0, metrics['jump_db'], delta=.5)
@@ -197,57 +319,64 @@ FIXTURE = ROOT / 'tests/fixtures/final_lap_engine_1_14_1.json'
 
 class Engine(unittest.TestCase):
     """Recorded in the real engine 1.14.1 (tests/fixtures/final_lap_engine_1_14_1.json, tools/audio_pipeline/final_lap_evidence.py): the app's own soundtrack coordinator through a whole race with only the music audible,
-    the new rule against the old one (racing.music_final=old) in the same build."""
+    the new rule against the old one (racing.music_final=old) in the same build. Levels are K-weighted (BS.1770)."""
 
     @classmethod
     def setUpClass(cls):
         cls.runs = json.loads(FIXTURE.read_text())['runs']
 
     def new(self, name):
-        return self.runs.get('final_new_' + name) or self.runs['new_' + name]
+        return self.runs.get('v3_new_' + name) or self.runs['v2_new_' + name]
 
     def test_every_run_has_no_script_error_and_at_most_two_music_voices(self):
-        self.assertGreaterEqual(len(self.runs), 15)
+        self.assertGreaterEqual(len(self.runs), 14)
         for name, run in self.runs.items():
             self.assertEqual(0, run['script_errors'], name)
             self.assertLessEqual(run['music_voices_peak'], 2, name)
             self.assertTrue(run['finished'], name)
 
-    def test_the_new_switch_is_on_a_marker_with_the_bank_ready_in_the_wait_the_rule_allows(self):
+    def test_the_new_switch_is_on_a_marker_with_the_bank_ready_at_the_entry_and_trim_of_the_data(self):
         for name in WITH_CUE:
             sw = self.new(name)['switch']
+            t = MUSIC['tracks'][name]
             self.assertIsNotNone(sw['marker'], name)
             self.assertTrue(sw['resident'], name)
             self.assertLess(abs(sw['past_marker_ms']), 60, name)
             self.assertGreaterEqual(sw['age_s'], 1.0, name)
             self.assertLessEqual(sw['age_s'], 6.0, name)
+            self.assertAlmostEqual(t['final_lap_entry'], sw['entry_s'], delta=.06, msg=name)
+            self.assertAlmostEqual(t['final_lap_trim_db'], sw['trim_db'], delta=.06, msg=name)
+            self.assertIn(sw['marker'], t['transition_markers'], name)
             old = self.runs['old_' + name]['switch']
             self.assertIsNone(old['marker'], name)
             self.assertAlmostEqual(2.0, old['age_s'], delta=.05, msg=name)
 
-    def test_the_engine_honours_start_time(self):
-        w = self.new('frostfire_run')['transition']['plays_from']
-        self.assertAlmostEqual(6.0, w['expected_found_s'], delta=.3)
-        self.assertGreater(w['expected_corr'], .9)
+    def test_the_engine_honours_start_time_at_the_entry_of_every_cue(self):
+        for name in WITH_CUE:
+            w = self.new(name)['transition']['plays_from']
+            self.assertAlmostEqual(MUSIC['tracks'][name]['final_lap_entry'], w['expected_found_s'], delta=.3, msg=name)
+            self.assertGreater(w['expected_corr'], .7, name)
         self.assertLess(self.runs['old_frostfire_run']['transition']['plays_from']['best_s'], .5)
 
     def test_the_hole_of_frostfire_is_gone_in_the_engine(self):
         old, new = self.runs['old_frostfire_run']['transition'], self.new('frostfire_run')['transition']
         self.assertLess(old['jump_db'], -6)
-        self.assertGreater(new['jump_db'], 1.5)
+        self.assertGreater(new['jump_db'], 1.0)
         self.assertLess(old['bass_jump_db'], -6)
         self.assertGreater(new['bass_jump_db'], 0)
 
-    def test_the_jump_is_nowhere_worse_than_the_old_one_except_the_one_the_trim_turned_round(self):
+    def test_the_final_lap_is_stronger_at_the_switch_on_every_track_and_dips_less(self):
         for name in WITH_CUE:
             old, new = self.runs['old_' + name]['transition'], self.new(name)['transition']
-            if name == 'cathedral_of_ash':
-                self.assertAlmostEqual(old['jump_db'], new['jump_db'], delta=1.0, msg=name)
-            else:
-                self.assertLessEqual(abs(new['jump_db']), abs(old['jump_db']) + .1, name)
+            self.assertGreater(new['jump_db'], 1.0, name)
+            self.assertGreater(new['jump_db'], old['jump_db'], name)
+            self.assertLessEqual(new['dip_db'], 1.5, name)
+        for name in ('razorline_riot', 'machine_reign'):
+            self.assertLess(self.new(name)['transition']['dip_db'], self.runs['old_' + name]['transition']['dip_db'] - 1.0, name)
 
-    def test_thunderforge_is_not_stronger_in_the_engine_either(self):
-        self.assertLess(self.new('machine_reign')['transition']['jump_db'], 1.0)
+    def test_thunderforge_is_stronger_at_the_switch_but_the_cue_as_a_whole_is_not_much_louder_than_its_song(self):
+        self.assertGreater(self.new('machine_reign')['transition']['jump_db'], 1.0)
+        self.assertLess(PLAN['tracks']['machine_reign']['step_lufs_after'], fp.STEP_DB - .5)
 
     def test_iron_chorus_has_one_voice_and_no_switch(self):
         run = self.runs['new_iron_chorus']
@@ -260,7 +389,7 @@ class Engine(unittest.TestCase):
         self.assertGreater(new['level_vs_before_db']['0.1'], old['level_vs_before_db']['0.1'] + 20, 'the old voice is still there at 0.1 s')
 
     def test_a_pause_in_the_wait_and_in_the_fade_stops_the_music_and_resumes_in_place(self):
-        for name in ('new_pause_in_wait', 'new_pause_in_fade'):
+        for name in ('v2_pause_in_wait', 'v2_pause_in_fade'):
             pause, resume = self.runs[name]['scripted']
             self.assertLessEqual(pause['silent_after_ms'], 200, name)
             self.assertLess(pause['level_in_pause_db'], -60, name)
@@ -269,22 +398,24 @@ class Engine(unittest.TestCase):
             self.assertGreaterEqual(self.runs[name]['switch']['age_s'], 1.0, name)
 
     def test_a_restart_in_the_fade_fades_the_voices_out(self):
-        new = self.runs['new_restart_in_fade']['scripted'][0]['level_vs_before_db']
+        new = self.runs['v2_restart_in_fade']['scripted'][0]['level_vs_before_db']
         self.assertGreater(new['0.06'], -6, 'still audible 60 ms after the restart: no cut')
         self.assertLess(new['0.3'], -30, 'and gone at 0.3 s, the new voice not yet in')
 
-    def test_the_way_back_lands_on_the_return_point_where_the_race_goes_on_long_enough_to_measure(self):
+    def test_the_way_back_leaves_the_cue_where_the_plan_says_and_lands_on_the_return_point_without_a_jump(self):
+        """F-19: the way back came from the faded-out end of the file (Thunderforge -49 dB -> +23.9 dB); the cue is left at final_lap_leave now."""
+        for name in ('frostfire_run', 'cathedral_of_ash', 'machine_reign'):
+            back = self.new(name)['way_back']
+            t = MUSIC['tracks'][name]
+            self.assertAlmostEqual(t['final_lap_return'], back['entry_s'], delta=.01, msg=name)
+            self.assertAlmostEqual(t['final_lap_leave'], back['cue_clock_s'], delta=.5, msg=name + ': the cue was left at its leave point')
+            self.assertGreater(back['before_db'], -35, name + ': not from the faded-out end of the file')
+            if back['jump_db'] is not None:
+                self.assertLess(abs(back['jump_db']), 5.0, name)
         back = self.new('frostfire_run')['way_back']
-        self.assertAlmostEqual(back['entry_s'], MUSIC['tracks']['frostfire_run']['final_lap_return'], delta=.01)
         self.assertGreater(back['seconds_before_the_flag'], 30)
         self.assertAlmostEqual(back['entry_s'], back['plays_from']['expected_found_s'], delta=.5)
-        self.assertGreater(back['plays_from']['expected_corr'], .8)
-        self.assertLess(abs(back['jump_db']), 6)
-
-    def test_the_fixture_records_the_finding_about_the_tail_of_the_thunderforge_cue(self):
-        back = self.new('machine_reign')['way_back']
-        self.assertLess(back['before_db'], -40, 'the cue has faded out before its end')
-        self.assertGreater(back['jump_db'], 15, 'F-19: the way back comes from near silence')
+        self.assertGreater(back['plays_from']['expected_corr'], .7)
 
 
 if __name__ == '__main__':

@@ -119,6 +119,7 @@ def check(root, runtime=True):
         num=lambda v:type(v) in (int,float) and math.isfinite(v)
         if 'final_lap_entry' in track and (not num(track['final_lap_entry']) or not 0<=track['final_lap_entry']<=max(0,fin_length-10)): errors.append('invalid final lap entry: '+key)
         if 'final_lap_trim_db' in track and (not num(track['final_lap_trim_db']) or not -6<=track['final_lap_trim_db']<=6): errors.append('invalid final lap trim: '+key)
+        if 'final_lap_leave' in track and (not num(track['final_lap_leave']) or not track.get('final_lap_entry',0)+10<=track['final_lap_leave']<=fin_length): errors.append('invalid final lap leave: '+key)
         if track.get('final_lap_return') is not None and 'final_lap_return' in track:
             continuous=config['cues'].get(track.get('continuous'),{})
             length=(continuous.get('region',[0,0])[1]-continuous.get('region',[0,0])[0])

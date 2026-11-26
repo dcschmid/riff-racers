@@ -239,6 +239,33 @@ for _,id in ipairs(TRACKS) do
     music.stop_music();run(.5)
 end
 
+-- 7b. the cue is LEFT where its own loudness falls away (`final_lap_leave`), not two seconds before its end: files that fade out in their last seconds (F-19) are not played into the fade --------------------------------
+do
+    local early=0
+    for _,id in ipairs(TRACKS) do
+        local t=registry.tracks[id]
+        start(id);advance_to(t.transition_markers[8]-1.5);music.enter_final_lap()
+        until_switch(id,music.FINAL_MAX_WAIT+3);run(1)
+        local cue=music.state.current
+        local leave=math.min(cue.duration-2,t.final_lap_leave)
+        local n=0
+        while music.state.current==cue and not music.state.destination and cue.time<cue.duration and n<6000 do step(.05);n=n+1 end
+        check(cue.time>=leave-.001 and cue.time<leave+.2,id..": the cue is left at final_lap_leave "..leave.." (cue clock "..cue.time..")")
+        if t.final_lap_leave<cue.duration-2.05 then early=early+1 end
+        music.stop_music();run(.5)
+    end
+    check(early>=3,"three of the four cues are left earlier than 2 s before their end (Frostfire, Thunderforge, Razorline): "..early)
+    -- the legacy rule ignores it
+    local id="machine_reign";local t=registry.tracks[id]
+    music.legacy=true;player.RETIRE=0
+    start(id);advance_to(40);music.enter_final_lap();step(DT);until_switch(id,5);run(1)
+    local cue=music.state.current;local n=0
+    while music.state.current==cue and not music.state.destination and cue.time<cue.duration and n<6000 do step(.05);n=n+1 end
+    check(cue.time>=cue.duration-2-.001 and t.final_lap_leave<cue.duration-2-5,"old rule: the cue is left 2 s before its end, final_lap_leave unused ("..cue.time.." / "..t.final_lap_leave..")")
+    music.legacy=false;player.RETIRE=.2
+    music.stop_music();run(.5)
+end
+
 -- 8. the old behaviour on a switch (racing.music_final=old): a fixed 2 s, the cue from its start at its own gain, a cosine fade, a restart that cuts at once -----------------------------------------------------------
 do
     local id="frostfire_run";local t=registry.tracks[id]

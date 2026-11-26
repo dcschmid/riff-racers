@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_mix as wm  # noqa: E402
+import kweight  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -98,6 +99,10 @@ def report(folder):
     log = (folder / 'engine.log').read_text(errors='replace')
     x, rate = sf.read(str(folder / 'output.wav'))
     mono = x.mean(axis=1) if x.ndim > 1 else x
+    kp = kweight.power(x, rate)                                    # K-weighted (BS.1770) power: every level in this report is a loudness (LUFS, ungated), only the 10 ms steps (clicks) are on the plain samples
+
+    def L(a, b):
+        return kweight.lufs(kp[int(a * rate):int(b * rate)])
     t0 = meta['ended'] - len(mono) / rate
     out = {'track': meta['track'], 'mode': meta['mode'], 'extra': meta.get('extra', []), 'finished': meta['finished'], 'script_errors': sum(1 for l in log.splitlines() if 'ERROR:SCRIPT' in l), 'recorded_s': round(len(mono) / rate, 1)}
     final = next((l for l in lines(log, 'MUSIC_FINAL')), None)
@@ -115,8 +120,8 @@ def report(folder):
         pre = mono[int((ts - 2.0) * rate):int(ts * rate)]
         post = mono[int((ts + 1.0) * rate):int((ts + 3.0) * rate)]
         hop = int(0.1 * rate)
-        win = [rms_db(mono[a:a + 4 * hop]) for a in range(int((ts - 0.2) * rate), int((ts + fade + 0.2) * rate), hop)]
-        before, after = rms_db(pre), rms_db(post)
+        win = [kweight.lufs(kp[a:a + 4 * hop]) for a in range(int((ts - 0.2) * rate), int((ts + fade + 0.2) * rate), hop)]
+        before, after = L(ts - 2.0, ts), L(ts + 1.0, ts + 3.0)
         out['transition'] = {'before_db': round(before, 1), 'after_db': round(after, 1), 'jump_db': round(after - before, 1), 'dip_db': round(min(before, after) - min(win), 1),
                              'bass_jump_db': round(band_db(post, rate, 20, 200) - band_db(pre, rate, 20, 200), 1), 'biggest_step_share': round(max_step_share(mono, rate, ts - 0.1, fade + 0.3, math.sqrt(float(np.mean(pre ** 2)))), 2)}
         music = json.loads((ROOT / 'game/content/audio/music.json').read_text())
@@ -137,12 +142,11 @@ def report(folder):
         data, frate = sf.read(str(ROOT / track['main_asset']))
         # the race song plays only until the flag (then the results music): the windows end there
         flag = next((float(l.split(',')[0]) - t0 for l in lines(log, 'MUSIC_STATE') if ',FINISH,' in l), None)
-        pre = mono[int((tb - 2.0) * rate):int(tb * rate)]
         room = 2.0 if flag is None else min(2.0, flag - tb - 1.0)
-        post = mono[int((tb + 1.0) * rate):int((tb + 1.0 + room) * rate)] if room >= 1.0 else None
+        pre_l, post_l = L(tb - 2.0, tb), (L(tb + 1.0, tb + 1.0 + room) if room >= 1.0 else None)
         until = None if flag is None else flag - (tb + 1.4)
         w = where_in_file(mono, rate, tb, envelope(data.mean(axis=1) if data.ndim > 1 else data, frate), float(m[3]), seconds=min(8.0, until) if until is not None else 8.0, wait=1.4) if (until is None or until >= 3.0) else None
-        out['way_back'] = {'wall': float(m[1]), 'entry_s': float(m[3]), 'cue_clock_s': float(m[4]), 'before_db': round(rms_db(pre), 1), 'after_db': None if post is None else round(rms_db(post), 1), 'jump_db': None if post is None else round(rms_db(post) - rms_db(pre), 1),
+        out['way_back'] = {'wall': float(m[1]), 'entry_s': float(m[3]), 'cue_clock_s': float(m[4]), 'before_db': round(pre_l, 1), 'after_db': None if post_l is None else round(post_l, 1), 'jump_db': None if post_l is None else round(post_l - pre_l, 1),
                            'plays_from': w, 'plays_from_s': w and w['best_s'], 'plays_from_correlation': w and w['best_corr'], 'seconds_before_the_flag': None if flag is None else round(flag - tb, 1)}
     # a scripted restart / pause: the biggest 10 ms level step around it
     scripts = []
@@ -153,22 +157,22 @@ def report(folder):
         if m[2] == 'restart':
             ref = math.sqrt(float(np.mean(mono[int((ts - .5) * rate):int(ts * rate)] ** 2)))
             entry['biggest_step_share'] = round(max_step_share(mono, rate, ts - 0.05, 0.6, ref), 2)
-            entry['level_before_db'] = round(rms_db(mono[int((ts - .5) * rate):int(ts * rate)]), 1)
+            entry['level_before_db'] = round(L(ts - .5, ts), 1)
             # the level 20 ms windows after the restart against the level before it: a voice that is cut at once leaves silence within 20 ms (the new one fades in from nothing), one that fades out over 0.2 s is still there
-            entry['level_vs_before_db'] = {str(d): round(rms_db(mono[int((ts + d) * rate):int((ts + d + .02) * rate)]) - entry['level_before_db'], 1) for d in (0.0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0)}
+            entry['level_vs_before_db'] = {str(d): round(L(ts + d, ts + d + .02) - entry['level_before_db'], 1) for d in (0.0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0)}
         if m[2] == 'pause':
             entry['silent_after_ms'] = None
             seg = mono[int(ts * rate):int((ts + 1.0) * rate)]
             lv = [rms_db(seg[i:i + int(.01 * rate)]) for i in range(0, len(seg) - int(.01 * rate), int(.01 * rate))]
             below = [i for i, v in enumerate(lv) if v < -70]
             entry['silent_after_ms'] = (below[0] * 10) if below else None
-            entry['level_in_pause_db'] = round(rms_db(mono[int((ts + .5) * rate):int((ts + 1.0) * rate)]), 1)
-            entry['level_before_db'] = round(rms_db(mono[int((ts - .5) * rate):int(ts * rate)]), 1)
+            entry['level_in_pause_db'] = round(L(ts + .5, ts + 1.0), 1)
+            entry['level_before_db'] = round(L(ts - .5, ts), 1)
         if m[2] == 'resume':
             # the music comes back where it stopped: the level in the second after the resume against the second before the pause, and the biggest 10 ms step in the first 400 ms (a click would be a step of the whole level)
             before = next((e for e in reversed(scripts) if e['action'] == 'pause'), None)
             seg = mono[int(ts * rate):int((ts + 1.0) * rate)]
-            entry['level_after_db'] = round(rms_db(seg), 1)
+            entry['level_after_db'] = round(L(ts, ts + 1.0), 1)
             if before is not None:
                 entry['level_vs_before_pause_db'] = round(entry['level_after_db'] - before['level_before_db'], 1)
             ref = math.sqrt(float(np.mean(seg ** 2))) or 1.0
