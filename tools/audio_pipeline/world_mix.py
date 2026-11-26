@@ -28,6 +28,9 @@ The rules of `check` (all numbers are mine, the first is the project's own refer
   R10 (S4-25) no layer is masked in every band that carries it: under the sum of the other layers of its zone by 8 dB or more in every octave band where it has energy, with the wind of the track's own weather
       (it holds a voice and adds nothing; the LUFS gap alone is not enough: a crackle 18 dB under the rest in loudness is 18 dB OVER it above 4 kHz). Held only for the worlds in SPECTRAL_CLEAN
   R11 (S4-25) the cues a profile plays without the sound's cooldown (`cue_free`) do not meet: no two of them of the same sound, from hazards that can be heard from one place, are closer in time than the sound is long
+  R12 (S4-26) no wind carpet: in the worlds in GUST_CLEAN every layer with `wind` in its id in a zone is a gust (profile key `gusts`: it rises from a floor to its gain and falls back) unless it is 6 dB or more under the rest of the zone;
+      a gust has a floor of at most 0.5 of its gain, a mean energy at least 3 dB under its peak and is over before the next one starts
+  R13 (S4-26) the bed in the heaviest weather of the track, at the peak of a gust, with the profile's `wind_lift` (the share of the weather's wind the layers take), stays under the cap of R1 less the model's margin
   R9  (S4-22) the crowd layer at the top of its swell (profile key `crowd_reaction` x the biggest event of the track's `atmosphere.cheer`) stays at least 4.5 dB under the engine loop, like an accent (R6)
   (The player's engine is the same asset in every world, so R1 also keeps the bed-to-engine distance of Iron Chorus: the table prints it.)
 """
@@ -58,6 +61,7 @@ MASKED_BY_DB = 8.0                      # S4-25: a layer this far under the sum 
 SPECTRAL_CLEAN = {'machine_reign': 0.55, 'iron_chorus': 0.55, 'razorline_riot': 0.55, 'cathedral_of_ash': 0.36, 'frostfire_run': 1.2}
                                            # the wind of the heaviest weather of each track's ladder (weather.lua wind: rain x 0.55, snow x 1.2): heavy rain 1.0 on Thunderforge, Iron Chorus and Razorline Riot, rain 0.65 in the Cathedral,
                                            # heavy snow 1.0 on Frostfire Run. R10 held only Thunderforge in S4-25; the masked layers of the others were named in 08-metal-world-soundscapes.md section 15.8 and are cleared in its follow-up
+GUST_CLEAN = ('frostfire_run',)         # S4-26: the worlds R12 and R13 hold (the others keep their constant wind; Thunderforge's is masked or lifted only by rain)
 HAZARD_RANGE_M = 120.0                  # ambience.lua HAZARD_RANGE
 CUE_EXPIRY_S = 0.15                     # service.lua: a one-shot's voice is held for its duration / pitch + 0.15 s
 ACCENT_LEVEL = 0.65                    # ambience.lua: the level of a random accent unless the profile names one (`accent_levels`)
@@ -172,15 +176,39 @@ def band_levels(sid, assets):
     return _SPECTRA[sid]
 
 
-def layer_margins(world, zone, sounds, assets, wind=0.0):
-    """layer -> the smallest margin (dB) by which it lies under the sum of the other layers of the zone, over the bands where it has energy (within 25 dB of its own loudest band). 99 for a lone layer.
-    `wind` is the weather's wind (ambience.lua: every layer with `wind` in its id is lifted by 1 + wind, and a metal_world_1 world adds mw_wind_high at 0.2 x wind): in rain a wind layer that was masked in the dry is not."""
-    import numpy as np
+def lifted(world, zone, wind=0.0):
+    """The gains of a zone's layers at the peak of a gust in a weather with the given wind (ambience.lua M.step): every layer with `wind` in its id is lifted by 1 + wind x wind_lift, and a metal_world_1 world adds
+    mw_wind_high at 0.2 x wind x wind_lift. Without wind: the targets."""
     base = targets(world, zone)
+    wind = wind * world.get('wind_lift', 1)
     if wind > 0:
         base = {sid: g * (1 + wind) if 'wind' in sid else g for sid, g in base.items()}
         if world.get('bank') == 'metal_world_1':
             base['mw_wind_high'] = max(base.get('mw_wind_high', 0), .2 * wind)
+    return {sid: min(2.0, g) for sid, g in base.items()}
+
+
+def gust_levels(g, n=20000):
+    """The envelope of ambience.lua M.gust_level over one cycle of the mean interval: an array of levels in [floor, 1]."""
+    import numpy as np
+    cycle = (g['every'][0] + g['every'][1]) / 2
+    t = np.linspace(0, cycle, n, endpoint=False)
+    rise, hold, fall, floor = g['rise'], g['hold'], g['fall'], g['floor']
+    return np.where(t < rise, floor + (1 - floor) * (.5 - .5 * np.cos(np.pi * t / rise)),
+                    np.where(t < rise + hold, 1, np.where(t < rise + hold + fall, 1 - (1 - floor) * (.5 - .5 * np.cos(np.pi * (t - rise - hold) / fall)), floor)))
+
+
+def gust_stats(g):
+    """(mean energy in dB under the peak, share of the time within 3 dB of the peak) of a gust spec."""
+    lv = gust_levels(g)
+    return 10 * math.log10(float((lv ** 2).mean())), float((lv >= 10 ** (-3 / 20)).mean())
+
+
+def layer_margins(world, zone, sounds, assets, wind=0.0):
+    """layer -> the smallest margin (dB) by which it lies under the sum of the other layers of the zone, over the bands where it has energy (within 25 dB of its own loudest band). 99 for a lone layer.
+    `wind` is the weather's wind (ambience.lua: every layer with `wind` in its id is lifted by 1 + wind, and a metal_world_1 world adds mw_wind_high at 0.2 x wind): in rain a wind layer that was masked in the dry is not."""
+    import numpy as np
+    base = lifted(world, zone, wind)
     layers = {sid: g for sid, g in base.items() if sid in assets}
     own = {sid: band_levels(sid, assets) + 20 * math.log10(sounds[sid]['gain'] * g) for sid, g in layers.items()}
     out = {}
@@ -272,6 +300,16 @@ def bed_peak(world, zone, sounds, assets, track):
     in_layers = {sid for _, sid, _ in layers}
     for sid, gain in emitter_zones(world, track).get(zone, []):
         if sounds[sid]['max_voices'] - (1 if sid in in_layers else 0) > 0 and sid in assets:
+            energy += 10 ** (effective_db(sid, gain, sounds, assets) / 10)
+    return 10 * math.log10(energy) if energy else None
+
+
+def bed_peak_at(world, zone, sounds, assets, track, wind):
+    """bed_peak (the layers and the emitters of the zone at their foot) with the layers lifted by the weather's wind (`lifted`), at the peak of a gust."""
+    layers = {sid: g for sid, g in lifted(world, zone, wind).items() if sid in assets}
+    energy = sum(10 ** (effective_db(sid, g, sounds, assets) / 10) for sid, g in layers.items())
+    for sid, gain in emitter_zones(world, track).get(zone, []):
+        if sid in assets and sounds[sid]['max_voices'] - (1 if sid in layers else 0) > 0:
             energy += 10 ** (effective_db(sid, gain, sounds, assets) / 10)
     return 10 * math.log10(energy) if energy else None
 
@@ -483,6 +521,30 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
     if world_name in SPECTRAL_CLEAN:
         for z, sid, margin in masked_layers(world, sounds, assets, SPECTRAL_CLEAN[world_name]):
             problems.append('R10 zone %s: layer %s is masked in every band that carries it, in the dry and in the track\'s own weather (%.1f dB under the rest of the zone): it holds a voice and adds nothing' % (z, sid, margin))
+    # R12 and R13 (S4-26)
+    if world_name in GUST_CLEAN:
+        gusts = world.get('gusts') or {}
+        listed = set(gusts.get('sounds', []))
+        if gusts:
+            under, duty = gust_stats(gusts)
+            if gusts['floor'] > .5:
+                problems.append('R12 gusts: the floor %.2f is more than half of the peak: the wind is a carpet with ripples' % gusts['floor'])
+            if under > -3:
+                problems.append('R12 gusts: the mean energy is only %.1f dB under the peak (at least 3 dB)' % under)
+            if gusts['rise'] + gusts['hold'] + gusts['fall'] >= gusts['every'][0]:
+                problems.append('R12 gusts: a gust (%.1f s) is not over when the next may start (%.1f s)' % (gusts['rise'] + gusts['hold'] + gusts['fall'], gusts['every'][0]))
+        for z in world['zones']:
+            for sid, g in targets(world, z).items():
+                if 'wind' in sid and sid not in listed and sid in assets:
+                    others = [effective_db(o, og, sounds, assets) for o, og in targets(world, z).items() if o != sid and o in assets]
+                    rest = 10 * math.log10(sum(10 ** (db / 10) for db in others)) if others else -99.0
+                    if effective_db(sid, g, sounds, assets) > rest - 6:
+                        problems.append('R12 zone %s: the wind layer %s runs at one level (%.1f LUFS, %.1f under the rest of the zone) and is not a gust: a wind carpet' % (z, sid, effective_db(sid, g, sounds, assets), rest - effective_db(sid, g, sounds, assets)))
+        storm = SPECTRAL_CLEAN.get(world_name, 0.0)
+        for z in world['zones']:
+            peak = bed_peak_at(world, z, sounds, assets, track, storm)
+            if peak is not None and peak > cap + 0.05 - MODEL_MARGIN_DB:
+                problems.append('R13 zone %s: the bed at the peak of a gust in the heaviest weather of the track (wind %.2f x lift %.2f) is %.1f LUFS, louder than the cap %.1f less the margin of the model (%.1f dB)' % (z, storm, world.get('wind_lift', 1), peak, cap, MODEL_MARGIN_DB))
     # R11 (S4-25)
     for name, a, b, gap, length in cue_clashes(world, track, assets):
         problems.append('R11 cue %s: hazards %s and %s ask for it %.2f s apart, the sound is %.2f s long: the second would be refused' % (name, a, b, gap, length))

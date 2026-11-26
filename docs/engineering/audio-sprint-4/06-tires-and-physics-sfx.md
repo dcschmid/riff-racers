@@ -68,13 +68,13 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 | C-01 | DRY | — | alle fünf | NO_SOUND |
 | C-02 | DAMP/WET | `wx_tire_wet` | die vier Regenstrecken; frostfire_run nur Tauwasser | COVERED |
 | C-03 | SNOW/PACKED | `wx_snow_swish` | **nur** frostfire_run | COVERED |
-| C-04 | ICE (Eisfleck, Frostzonen) | `wx_snow_swish` als Rückfall | **nur** frostfire_run | RESERVED (S4-26) |
+| C-04 | ICE (Eisfleck, Frostzonen) | `wx_snow_swish` mit 0,7 des Pegels und +30 % Tonhöhe (S4-26, ungehört) | **nur** frostfire_run | COVERED (S4-26) |
 | C-05 | Pfütze | `wx_splash` (Ereignis `puddle_splash`) | iron_chorus 13, razorline_riot 18, cathedral_of_ash 20, machine_reign 14 | COVERED |
 | C-06 | Aquaplaning | `wx_splash` (Ereignis `hydroplane`) | die vier mit Pfützen | COVERED |
 | C-07 | Regen | `wx_rain_light`, `wx_rain_heavy` | die vier Regenstrecken | RESERVED (S4-26) |
 | C-08 | Dach | Regen unter dem Dach 65 % leiser | iron_chorus, cathedral_of_ash | COVERED |
 | C-09 | neben der Straße / Luft | Wetterschichten aus | alle fünf | NO_SOUND |
-| E-01 | `zone_enter` kind=frost | kein Verbraucher | **nur** frostfire_run | RESERVED (S4-26) |
+| E-01 | `zone_enter` kind=frost | gelesen wird der Zustand `zone_state` (`weather.lua frost_of`); das Ereignis hat weiter keinen Verbraucher | **nur** frostfire_run | COVERED (S4-26) |
 
 `RESERVED` heißt: der Zustand existiert, der heutige Klang trägt als Rückfall, und das genannte spätere Paket entscheidet über mehr (Eisklang, Regen-Gestaltung, Drift/Reifen). Ich habe dort nichts vorweggenommen.
 
@@ -172,7 +172,7 @@ Mikro-Benchmark (LuaJIT `-joff`, neunmal 200 000 Schritte, abwechselnd alt/neu, 
 * **Von mir nicht gehört** (die Hörproben des Kerbs sind vorläufig freigegeben, das Verhalten an den Grenzen und die Wetterschichten hatten keine Hörprobe). Der Pegel des Rollklangs ist bitgleich zum alten Verhalten, solange das Kart auf einem Boden bleibt; hörbar ändert sich nur das Verhalten an Grenzen (Streifen unhörbar, keine Neustarts) und die Wetterschichten dort, wo die lokale Fahrbahn vom globalen Wert abweicht (Dach, Rennlinie, Eisfleck). Ob das gut klingt, entscheidet nur das Ohr: `NOT TESTED`.
 * **`DWELL` und `LINGER` sind gewählt, nicht an Menschen gemessen.** Wie Menschen den Kerb befahren, ist `NOT MEASURED`.
 * **Der Kerb klang wie der Boden** (`surface_offroad`), solange es kein Asset dafür gab: das ist durch §10 erledigt (eigene Klasse, eigene Schleife, der Auftraggeber hat es verlangt).
-* **Eis:** `ICE` und die drei Frostzonen von Frostfire Run haben **keinen eigenen Klang** (der Schneeklang trägt, ein Eisfleck zählt wie Schnee); `zone_enter` hat keinen Verbraucher. Das gehört nach S4-26 (GM-DRF-08).
+* **Eis:** bis S4-26 hatten `ICE` und die drei Frostzonen von Frostfire Run **keinen eigenen Klang**; seit S4-26 rollt dort das Schneerauschen leiser und höher (`08-metal-world-soundscapes.md` §17, ungehört, im Mix nicht messbar). Ein aufgenommenes Eis-Rollgeräusch (GM-DRF-08) ist nicht erzeugt.
 * **Rewind-Wiedergabe:** `playback.lua` setzt `scene.surface=nil`; fehlt die lokale Oberfläche, lesen die Wetterschichten das globale Wetter (der Rückfall ist getestet). Ob und wie die Audio-Sitzung in der Wiedergabe läuft, habe ich in der Engine nicht geprüft (`NOT TESTED`).
 * **Co-op:** das Wetter-Audio folgt weiter dem ersten Kart (unverändert); jede menschliche Kart-Seite hat ihren eigenen Boden-Zustand (`state.feedback`, `state.feedback2`).
 * **Gegner** haben keinen Bodenklang (unverändert); ihre Reifen sind S4-17.

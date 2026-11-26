@@ -2,32 +2,29 @@
   "fade_seconds": 1.4,
   "bank": "metal_world_1",
   "global_layers": {
-    "mw_wind_high": 0.3,
     "ambient_frostfire": 0.4
   },
   "zones": {
     "pit": {
       "mw_crowd_stage": 0.4,
-      "mw_wind_high": 0.3
+      "mw_wind_high": 0.45
     },
     "start": {
       "mw_crowd_stage": 0.45,
-      "mw_wind_high": 0.35
+      "mw_wind_high": 0.6
     },
     "fang": {
-      "mw_wind_high": 0.75,
+      "mw_wind_high": 1.0,
       "mw_wind_gust": 0.4
     },
     "split": {
-      "mw_wind_gust": 0.5,
-      "mw_wind_high": 0.45,
-      "mw_crowd_distant": 0.25
+      "mw_wind_gust": 0.45,
+      "mw_wind_high": 0.7
     },
     "maw": {
       "mw_cavern_drone": 0.7,
       "mw_tunnel_rumble": 0.35,
-      "mw_fire_crackle": 0.3,
-      "mw_wind_gust": 0.2
+      "mw_fire_crackle": 0.3
     },
     "rift": {
       "mw_fire_crackle": 0.65,
@@ -38,10 +35,10 @@
     "collapse": {
       "mw_furnace_steam": 0.55,
       "mw_fire_crackle": 0.35,
-      "mw_wind_high": 0.3
+      "mw_wind_high": 0.6
     },
     "valhalla": {
-      "mw_wind_high": 0.5,
+      "mw_wind_high": 0.8,
       "mw_wind_gust": 0.45,
       "mw_crowd_distant": 0.55,
       "mw_fire_crackle": 0.2
@@ -93,8 +90,8 @@
     {
       "prefix": "start_stand",
       "sound": "mw_crowd_stage",
-      "radius": 55,
-      "gain": 0.5
+      "radius": 34,
+      "gain": 0.65
     },
     {
       "prefix": "gate_brazier",
@@ -129,7 +126,6 @@
   ],
   "accents": {
     "fang": [
-      "mw_structure_creak",
       "mw_spark_zap"
     ],
     "split": [
@@ -139,12 +135,10 @@
       "mw_steam_vent"
     ],
     "rift": [
-      "mw_steam_vent",
-      "mw_spark_zap"
+      "mw_structure_creak"
     ],
     "collapse": [
       "mw_structure_creak",
-      "mw_steam_vent",
       "mw_spark_zap"
     ],
     "valhalla": [
@@ -158,5 +152,20 @@
     "spark_zap",
     "structure_creak",
     "press_thud"
-  ]
+  ],
+  "gusts": {
+    "sounds": [
+      "mw_wind_high",
+      "mw_wind_gust"
+    ],
+    "floor": 0.4,
+    "every": [
+      8,
+      15
+    ],
+    "rise": 1.2,
+    "hold": 0.8,
+    "fall": 2.8
+  },
+  "wind_lift": 0.35
 }

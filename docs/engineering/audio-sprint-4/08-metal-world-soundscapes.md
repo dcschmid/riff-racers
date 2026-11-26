@@ -884,3 +884,119 @@ Im Ganzen starten von den Hinweisen: Iron Chorus 59 → 73 von 122, Razorline Ri
 ```
 
 **Rollback:** den Folge-Commit zurücknehmen (`git revert`). Nur die Grenze: `limits={sfx=20,ambience=8,...}` in `voices.lua` (und `AMBIENCE_VOICES 8`, `WEATHER_VOICES 0` in `world_mix.py`). Nur die Hinweise: `cue_free` aus den vier Profil-JSON nehmen, `.lua` mit `presentation_assets.build()` neu erzeugen. Nur `mw_factory_hum` und `industrial_hum`: Einträge aus `git show e52a201:game/content/audio/sounds.json` zurück, `tools/audio generate`, `presentation_assets.build()`.
+
+## 17. S4-26 — Frostfire Run: Wind, Schnee und Eis
+
+Stand 2026-11-26, Basis `HEAD eda4a6f`. Berührt: das Profil `game/content/audio/worlds/frostfire_run.{json,lua}`, `game/core/audio/ambience.lua` (zwei Profilschlüssel, die **nur** Frostfire hat), `game/core/audio/weather.lua` (das Eis), Werkzeuge (`world_mix.py` R12/R13, `content.py`, `surface_matrix.py`, neu `frost_evidence.py`, `frost_listen.py`), Tests, Doku. **Kein** Gameplay-Code, **kein** `game.project`, keine Sprint-1/2/3-Datei, **kein neuer Klang und keine neue Sound-Komponente** (alles mit vorhandenen Assets).
+
+### 17.1 Kurzfassung
+
+1. **Windteppich zu Böen.** Der Wind lief in fünf der acht Zonen in 94 bis 100 % der Zeit auf seiner Spitze; in Fang, Split und Valhalla **war** er das Bett (0,2 bis 1,4 dB unter dem Gesamtpegel), und die Kurzzeit-Lautheit bewegte sich in einer Zone nur um 1,0 bis 1,9 LU. Jetzt hebt **eine Uhr** die Windschichten alle 8 bis 15 s aus einem Boden (40 %) zu einer Bö (1,2 s hoch, 0,8 s oben, 2,8 s zurück): in der Engine liegt der Wind nur noch in 17 bis 29 % der Zeit nahe der Spitze, die Kurzzeit-Spanne einer Eiszone steigt auf 4,9 bis 7,6 LU (§17.5).
+2. **Kein Wind im heißen Teil.** Der globale hohe Wind, der in jeder Zone lief (auch im Lava-Riss), ist weg; Drachenschlund und Riss haben keinen eigenen Wind: der Wechsel von Frost zu Glut ist jetzt hörbar (Wind in Zonen mit Eis, keiner in der Lava).
+3. **Der Schneesturm begräbt die Reifen nicht mehr.** Der schwerste Schnee hob den Wind auf das 2,2-Fache (Bett am Böen-Gipfel −33,4 bis −33,7 LUFS in Fang, Split und Valhalla, 4,4 dB unter der Motorschleife); jetzt nimmt der Wind 35 % der Anhebung (Faktor 1,42): −36,6 bis −37,1 LUFS, unter der Grenze von −36,5 (R13, Modell).
+4. **Eis hat einen Klang.** In den drei festen Frostzonen (gefrorener See, Eisplatte, Eisglasur; Eis bei jedem Wetter) und auf Wetter-Eis rollt das **vorhandene** Schneerauschen mit 0,7 des Pegels und +30 % Tonhöhe (GM-DRF-08 „Bestand zuerst“, C-04 und E-01 der Oberflächenmatrix jetzt `COVERED`). In der Engine: 5 s im Lap, 8 s im Rennen, nur in den drei Zonen. **Im Gesamtmix nicht messbar** (≈ −44 LUFS, 15 dB unter der Motorschleife): ob man es hört, entscheidet das Ohr.
+5. **Die Regeln R3, R4, R8 sind behoben** (vier falsche Warnungen, acht Schleifen statt sieben, der zweite Chor in Valhalla); neu R12 (kein Windteppich) und R13 (Sturm-Bett). `world_mix.py check frostfire_run`: **PASS** (vorher FAIL).
+6. **Nicht gemessen:** Schnee in der Engine (die Proben starten mit Wetter nicht, §17.8), nicht gehört.
+
+### 17.2 Ausgangslage: was es wirklich gibt (VERIFIED, Dateien und Daten)
+
+| | Befund |
+|---|---|
+| Strecke | 344 Knoten, drei Runden, acht Zonen: `start` 1–17 (Tor), `fang` 18–62 (Eispass, gefrorene Wasserfälle, gefrorener See), `split` 63–114 (Hoher oder Niedriger Weg um den Wasserfall), `maw` 115–129 (Drachenschlund: Frost wird dunkler Fels und erste Glut), `rift` 130–205 (Lavaflüsse, Höllenfeuer-Sprung), `collapse` 206–280 (Eiswände neben Lava, Dampf, Gletscherschnitt), `valhalla` 281–329 (Gipfel, Abstieg), `pit` 330–344 |
+| Frostzonen (Griffzonen `kind="frost"`, Eis bei **jedem** Wetter) | `ice_lake` Knoten 27–46 (Grip 0,74), `ice_shelf` 211–219 (0,70), `ice_glaze` 298–300 (0,72) |
+| Wetter | **nur** die Schneeleiter (`clear_cold`, `cloudy`, `flurries`, `light_snow`, `snow`, `heavy_snow`); **kein Regen** (nur Schmelzwasser im Tauwetter), keine Pfützen, kein Dach. Wetter-Eis: drei Flecken bei 0,17, 0,52 und 0,81 der Runde, nur bei Schnee ohne Tauwetter |
+| Gefahren | `ice_fall_1/2` (Presse, Fang), `lava_vent_1/2` (Flamme, Riss), `steam_vent_1/2` (Dampf, Collapse) |
+| Klänge | `mw_wind_high` (−29,8 LUFS, 9,9 s), `mw_wind_gust` (−30,5 LUFS, 11,9 s), das Bett `ambient_frostfire`; Reifen: `wx_snow_swish` (nur bei Schnee, −40,9 LUFS bei Pegel 1), `surface_road` u. a.; **kein Eisklang** |
+| Was es **nicht** gibt | Regen (außer Schmelzwasser), Schotter, Sand, Gras (`material.lua`), ein Dach, Pfützen: nichts davon wird akustisch behauptet |
+
+### 17.3 Befunde
+
+| Nr. | Befund | Beleg |
+|---|---|---|
+| F-1 | **Windteppich:** die Windschichten standen in Start, Fang, Split, Collapse und Valhalla in 94 bis 100 % der Sekunden in 3 dB Abstand zu ihrer eigenen Spitze (Fang 0,97, Split 1,00); die Kurzzeit-Lautheit schwankte in einer Zone um 1,0 (Fang), 1,1 (Split), 1,9 LU (Valhalla) | Engine, Bett-Lauf (EBU R128, Fenster 3 s), `frost_engine_1_14_1.json` |
+| F-2 | **Der Wind ist das Bett** in Fang, Split und Valhalla (der Wind allein 0,2, 0,5 und 1,4 dB unter dem Gesamtpegel), weil das Profil dort nichts anderes hatte als den Wind und das Platzbett | Modell |
+| F-3 | **Der globale hohe Wind (0,3) lief in jeder Zone**, auch im Lava-Riss und im Schlund | Profil |
+| F-4 | **Im schwersten Schnee** hebt `ambience.lua` jede Windschicht um `1 + Wind` (Wind 1,2: das 2,2-Fache) und fügt `mw_wind_high` hinzu: das Bett am Böen-Gipfel stieg auf −33,4 bis −33,7 LUFS (Start −35,4), **4,4 dB unter der Motorschleife** und 7 dB über dem Schneerauschen (−40,9) | Modell, R13 |
+| F-5 | **Eis ohne Klang:** in den drei Frostzonen lief nur `surface_road`, das Ereignis `zone_enter` hat keinen Verbraucher und kein Austrittsereignis (GM-DRF-08, Matrix C-04/E-01) | Engine: `swish=0` in jedem Lauf vorher |
+| F-6 | Vier Akzente waren der Hinweis einer Gefahr der eigenen Zone (R3: Knarren in Fang, Dampf und Funken im Riss, Dampf im Collapse); acht gleichzeitige Schleifen im Paar Split → Drachenschlund (R4); in Valhalla zwei Publikumsaufnahmen, weil die Startbühne 35 m vom Ende des Abstiegs steht (R8) | `world_mix.py check` |
+
+### 17.4 Änderungen
+
+* **Profil** (`frostfire_run.json`): kein globaler Wind; Wind nur in den Zonen mit Eis (`pit` 0,45 hoch, `start` 0,6, `fang` 1,0 hoch und 0,4 Bö, `split` 0,7 und 0,45, `collapse` 0,6, `valhalla` 0,8 und 0,45); kein Wind im Schlund und im Riss; das ferne Publikum aus dem Split (3,8 dB verdeckt) und die Windschicht aus dem Schlund (verdeckt) raus (eine Stimme weniger im Paar); die Akzente von Fang (nur Funke), Riss (Knarren) und Collapse (Knarren, Funke) sind nicht mehr der Hinweis der Gefahr; `start_stand` Reichweite 55 → 34 m und Pegel 0,5 → 0,65 (die Bühne steht 26 m vom Start und 35 m vom Ende des Abstiegs); `gusts` und `wind_lift` 0,35.
+* **`ambience.lua`:** der Profilschlüssel `gusts` (`sounds`, `floor`, `every`, `rise`, `hold`, `fall`): **eine** Uhr, die Bö liegt auf der **Ausgangsstufe** der Schicht (`M.output_gain`), **nach** der Überblendung der Zone: auf dem Ziel hätte die Glättung (`fade_seconds` 1,4 s) die Bö auf 87 % ihrer Spitze abgerundet und den Anstieg verdoppelt (der Test fand das). `wind_lift` (Standard 1) skaliert, wie viel vom Wind des Wetters die Schichten nehmen. `AUDIO_BED` zeigt Ziel und Pegel beide unter der Bö.
+* **`weather.lua`:** `frost_of` liest den Zustand `session.zone_state[1]` der Griffzonen (nur lesen) und `ICE_LEVEL` 0,7, `ICE_PITCH` 0,3: das Schneerauschen läuft in einer Frostzone auch ohne Wettersystem (eine Entwicklerprobe) und wird auf Wetter-Eis höher; nur auf der Straße, nur mit Tempo; die Tonhöhe gleitet in 0,4 s.
+* **Regeln** (`world_mix.py`): **R12** (jede Windschicht einer Zone ist eine Bö oder mindestens 6 dB unter dem Rest; Boden höchstens 0,5, mittlere Energie mindestens 3 dB unter der Spitze, die Bö ist vorbei, bevor die nächste beginnen darf), **R13** (das Bett am Gipfel einer Bö im schwersten Wetter der Strecke unter der Obergrenze von R1 abzüglich der Modellgrenze), `GUST_CLEAN = (frostfire_run,)`; `content.py` prüft `gusts` und `wind_lift`.
+* **Matrix:** `surface-audio-matrix.csv` C-04 und E-01 `COVERED` (vorher `RESERVED (S4-26)`), `audio-gap-matrix.csv` GM-DRF-08 und GM-AMB-04 fortgeschrieben.
+* **Die erste Auslegung war zu leise** und ist nicht übernommen: Spitzen 2 bis 5 dB unter dem alten Teppich und Windanhebung 0,5 ließen den Median der Zone um 6,7 dB (Fang), 6,1 (Split) und 4,0 dB (Valhalla) fallen, die Spitzen um 2,4 bis 4,9 dB. „Kälte hörbar machen“ heißt nicht „die Eiszonen leiser machen“: die Spitzen der Böen liegen jetzt auf dem Niveau des alten Teppichs (−1,0 bis −2,5 dB), dazwischen ist es ruhiger.
+
+### 17.5 Messungen
+
+**Engine** (trocken, Bett-Lauf, EBU R128 Kurzzeit in 3-s-Fenstern einmal je Sekunde; `tests/fixtures/frost_engine_1_14_1.json`, Tests `FrostEngine`; vorher = `eda4a6f`):
+
+| Zone | Wind nahe der Spitze (Anteil) | Kurzzeit-Lautheit Median (Spanne p10–p95) vorher → nachher | Spitze (max) vorher → nachher |
+|---|---|---|---|
+| pit | 0,25 → 0,17 | −42,6 (2,8 LU) → −45,0 (4,6 LU) | −40,6 → −42,4 |
+| start | 1,00 → 0,29 | −40,7 (1,4) → −42,1 (3,1) | −39,8 → −41,0 |
+| **fang** | 0,97 → **0,27** | −39,5 (1,0) → −44,8 (**7,6**) | −38,7 → −39,7 (−1,0 dB) |
+| **split** | 1,00 → **0,22** | −40,6 (1,1) → −46,0 (**6,1**) | −39,5 → −42,0 (−2,5 dB) |
+| maw | 0,33 → 0,17 | −40,6 (1,6) → −41,5 (3,0) | −39,6 → −40,2 |
+| rift | 0,21 → **kein Wind** | −42,0 (1,2) → −42,7 (1,2) | −41,1 → −41,7 |
+| collapse | 0,94 → 0,18 | −40,1 (1,3) → −41,3 (1,3) | −39,4 → −39,7 |
+| **valhalla** | 0,97 → **0,26** | −40,2 (1,9) → −42,7 (**4,9**) | −38,5 → −40,8 (−2,3 dB) |
+
+Ganze Runde: Spanne p10–p95 **3,2 → 6,6 LU**. Der hohe Wind ändert sich in den heißen Zonen (Schlund, Riss, Collapse) um weniger als 1,3 dB im Median; die Eiszonen sind im Median 2,5 bis 5,4 dB ruhiger und haben Böen bis fast zum alten Pegel.
+
+| Weitere Engine-Messungen | vorher → nachher |
+|---|---|
+| abgewiesene Kategorie-Starts (Bett, Lap, Rennen) | 0 → 0 |
+| abgewiesene Starts `same_sound` (die einzige Stimme eines Klangs, Lap / Rennen) | 13 / 19 → **6 / 8** (der zweite Chor in Valhalla fragt nicht mehr) |
+| Spitze der Ambience-Stimmen | 9 → **8** |
+| Eisrollen (`swish` > 0,05), Sekunden im Lap / im Rennen | 0 / 0 → **5 / 8**, nur in `fang` (3 / 5), `collapse` (1 / 2), `valhalla` (1 / 1); Pegel 0,69 / 0,66 (Soll 0,7) |
+| Lecks, Schleifenbilanz, Clipping, Skriptfehler | 0, stimmt, 0, 0 (alle Läufe) |
+
+**Modell** (`world_mix.py`; Spitze des Betts trocken / im schwersten Schnee, vorher → nachher, LUFS): start −38,1 / −35,4 → −38,2 / **−37,4**; fang −39,2 / −33,5 → −39,6 / **−36,6**; split −38,4 / −33,4 → −38,9 / **−37,0**; maw −38,2 / −36,9 → −38,6 / −38,5; rift −41,8 / −40,2 → −42,3 / −42,3; collapse −39,8 / −36,6 → −39,8 / −38,7; valhalla −39,5 / −33,7 → −39,5 / **−37,1**; pit −41,3 / −37,3 → −42,1 / −41,1. Die Grenze von R13 ist −36,5. Mittlere Energie der Bö: **−4,6 dB** unter der Spitze, 24 % der Zeit nahe der Spitze (Engine: 22 bis 29 %). Gleichzeitige Schleifen im ungünstigsten Paar: 8 → **7**.
+
+**Lua** (echte Module, `tests/audio_frost.lua`, 95 Prüfungen): die Einhüllende (Boden, Anstieg, Halten, Abfall, Abstand der Böen 8 bis 15 s in zehn Minuten, mittlere Energie −4,6 dB, in den ersten Sekunden keine Bö); in jeder der acht Zonen laufen genau die Schichten des Profils, die Windschichten (und nur sie) folgen der Uhr; der schwerste Schnee hebt auf 1,42 (ohne `wind_lift` 2,2); das Eis rollt in einer Frostzone mit 0,7 und Tonhöhe 1,3, nicht stehend, nicht neben der Straße, nicht in Zonen anderer Art (Öl), nicht in Iron Chorus, endet nach der Zone ohne Leck; eine echte Runde mit 40 m/s: das Rauschen startet dreimal, nur in den drei Zonen, der Schlund hat am Ende kein Wind. Acht Mutationen der echten Module werden gefangen.
+
+### 17.6 Hören (nicht gehört, nicht freigegeben)
+
+Der Hörsatz liegt in `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/frostfire-1/` (README dort): **wind** (nur die Ambience, vorher / nachher zur selben Rennzeit, ein Pegel für die Gruppe): `1_fang` (25 s), `2_split` (25 s), `3_valhalla` (20 s); **ice** (das ganze Bild eines Laps): `4_ice_lake` (3 s vor bis 9 s nach dem Einsatz des Rauschens). Gefragt: (1) klingt der Wind jetzt wie Böen und nicht wie ein Teppich, und sind sie als Kälte da, nicht zu leise? (2) ist es richtig, dass der heiße Teil (Schlund, Riss) keinen Wind hat? (3) hört man das Eisrollen im gefrorenen See, und trägt das umgepitchte Schneerauschen als Eis? (4) deckt der Wind im Sturm die Reifen nicht mehr zu? (Der Sturm ist nur im Modell und in Lua belegt.)
+
+### 17.7 Tests (VERIFIED)
+
+| Test | Ergebnis |
+|---|---|
+| `tests/audio_frost.lua` (neu; beide Interpreter über `tests/test_world_mix.py`) | **95 Prüfungen** (siehe §17.5) |
+| `tests/audio_surface_matrix.lua` | 335 Prüfungen (zwei neu: Eis-Tonhöhe, Schnee ohne Eis hat die alte) |
+| `tests/test_world_mix.py`: `FrostProfile` (10), `FrostEngine` (5) | R12/R13 finden das alte Profil (R3 ×4, R4, R8, R12 ×8, R13) und lassen das neue durch; Profilprüfung von `gusts`/`wind_lift`; der Wind ist eine Bö und kein Teppich; die Böen so präsent wie der Teppich (innerhalb 1 bis 2,6 dB), die Ruhe dazwischen ist der Preis; die Engine-Zahlen von §17.5 |
+| `world_mix.py check frostfire_run` | **PASS** (vorher R3, R4, R8) |
+| Mutationen | 8 von 8 gefangen (die Bö nicht auf der Ausgangsstufe, Tonhöhe 0, keine Frostzone gelesen, `wind_lift` ignoriert, stehendes Kart rollt, Eis neben der Straße, jede Griffzone ist Eis, der Abfall der Bö sofort); eine überlebte zuerst (jede Griffzone ist Eis: alle Zonen von Frostfire sind Frost) und fing einen neuen Test mit einer Zone der Art `oil` |
+
+### 17.8 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Nicht gehört.** Jede Aussage über Klang ist Zahl. Besonders offen: ob die Eiszonen im Median 2,5 bis 5,4 dB ruhiger zu leise sind (die Böen erreichen fast den alten Pegel, das Dazwischen ist leiser), ob ein Eis-Rollgeräusch aus einem umgepitchten Schneerauschen trägt, und ob der heiße Teil ohne Wind „trocken“ klingt.
+* **Das Eisrollen ist sehr leise.** `wx_snow_swish` ist −40,9 LUFS bei Pegel 1, mit 0,7: −44 LUFS, **15 dB unter der Motorschleife** (−29,1) und in keinem Band des Gesamtmixes messbar (Differenz vorher/nachher ≤ 0,3 dB). Das ist die Größenordnung, in der auch das Schneerauschen und das Straßenrollen (−46) seit S4-16 liegen. Ist es zu leise, ist `ICE_LEVEL` eine einzige Konstante (1,0 wären +3 dB); der Hörsatz fragt danach. Ein aufgenommenes Eis-Rollgeräusch (GM-DRF-08: ein Kandidat, `gaf_sa3`) ist **nicht** erzeugt: erst das Hören des Bestands, wie die Matrix es verlangt; freie CC0-Quellen für Eis nicht gesucht.
+* **Schnee in der Engine `NOT MEASURED`.** `racing.weather=on` bricht mit der Lap- und der Renn-Probe beim Start ab (`game/core/pit/forecast.lua:40`, `session.seed` fehlt auf dem Probenpfad, §16.7): der schwerste Schnee, der Wechsel trocken → Schneefall und das Wetter-Eis sind nur im Modell (R13), in Lua (`audio_frost.lua`, `audio_surface_matrix.lua`) und über die Zahlen der Wetterschichten belegt, **nicht** in der Engine. Der Seed-Fehler ist unverändert (Entscheidung offen).
+* **„Wechsel zwischen trockenen und frostigen Bereichen“** gibt es im Level räumlich (Eis in Fang, Split, Collapse und Valhalla, Glut in Schlund und Riss) und als Frostzonen (Eis bei jedem Wetter); beides ist belegt (Engine, trocken). Ein Wetterwechsel während des Rennens ist nur in Lua getestet.
+* **Das Wetter-Eis** (drei Flecken, nur bei Schnee) ist im Test der Matrix mit dem echten `lines`-Modul belegt (Pegel und Tonhöhe), in der Engine nicht.
+* **Co-op und Riff-Rewind-Wiedergabe:** `NOT TESTED` (das Eis liest `zone_state[1]`, also nur das erste Kart; die Bö ist an der Sitzung, nicht am Kart).
+* **Die Bö-Uhr ist deterministisch** (`seed` des Mischers): zwei Läufe derselben Runde haben dieselben Böen; im Spiel hängt der Zeitpunkt vom Start des Rennens ab, nicht vom Ort. Ob das auffällt, ist eine Hörfrage.
+* **Last.** Die Vorher-Läufe liefen unter fremder Last (ein `llama-server`), die Nachher-Läufe ebenfalls; Dauer gleich (213 s Bett und Lap, 331 s Rennen).
+* **Freigaben:** keine nötig. `game.project`, Sprint-1/2/3-Dateien und Gameplay-Code sind unberührt; es entsteht kein Klang und keine Komponente.
+
+### 17.9 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py check frostfire_run
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_frost.lua
+.cache/ui-qa/bin/python -m unittest tests.test_world_mix.FrostProfile tests.test_world_mix.FrostEngine
+./tools/defold build
+for m in bed lap race; do
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track frostfire_run --mode $m --out build/s426/$m
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py analyze build/s426/$m
+done
+.cache/ui-qa/bin/python tools/audio_pipeline/frost_evidence.py fixture --run before_bed=... --run after_bed=build/s426/bed --loudness before_bed --loudness after_bed --out tests/fixtures/frost_engine_1_14_1.json
+.cache/ui-qa/bin/python tools/audio_pipeline/frost_listen.py --before-bed ... --after-bed build/s426/bed --before-lap ... --after-lap build/s426/lap --out <Ordner>
+```
+
+Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`capture` verweigert sonst mit `BLOCKED`); der Bildschirmschoner sperrt nach wenigen Minuten, eine Aufnahmeserie läuft deshalb unter einer Inhibit-Sperre (`org.freedesktop.ScreenSaver`). **Rollback:** den Commit zurücknehmen; nur das Profil (Daten): `git checkout <Basis> -- game/content/audio/worlds/frostfire_run.json game/content/audio/worlds/frostfire_run.lua` (dann hat `gusts` keine Wirkung mehr, der Wind ist wieder ein Teppich); nur das Eis: die Konstante `ICE_LEVEL` auf 0 setzen oder `game/core/audio/weather.lua` zurücknehmen; nur die Bö: `gusts` aus dem Profil nehmen.

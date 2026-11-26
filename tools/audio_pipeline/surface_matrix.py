@@ -207,8 +207,9 @@ def rows(facts):
              transition='Zeitkonstante 0,5 s', fallback='globaler Schnee (snow_amount)', status='COVERED', owner_pkg='S4-16', evidence='test:tests/audio_surface_matrix.lua::packed snow swishes'),
         dict(row_id='C-04', family='road_coverage', real_state='ICE: Eisfleck (lines.lua ice) und Frostzonen der Strecke', source='json:game/worlds/metal/frostfire_run/track.json::grip_zones',
              tracks=where(tracks, lambda t: bool(t['frost_zones']), lambda t: ','.join(t['frost_zones'])), sound_ids='wx_snow_swish', emitter='game/core/audio/weather.lua::road_under',
-             level='ein Eisfleck zählt wie Schnee (wie beim Grip: snow + 0,9 x ice)', transition='wie C-03', fallback='kein eigener Eisklang: der Schneeklang trägt', status='RESERVED', owner_pkg='S4-26',
-             evidence='test:tests/audio_surface_matrix.lua::an ice spot swishes like snow'),
+             level='Eisfleck (Wetter) und Frostzone: 0,7 x das Schneerauschen x Tempo x Straße, Tonhöhe 1 + 0,3 x Eis (S4-26, das vorhandene Asset umgepitcht; unter Schnee mindestens der Schneepegel); ein Eisfleck zählt beim Pegel weiter wie Schnee (wie beim Grip: snow + 0,9 x ice)',
+             transition='Pegel Zeitkonstante 0,5 s, Tonhöhe 0,4 s', fallback='kein Eis: der Schneeklang wie in C-03', status='COVERED', owner_pkg='S4-26',
+             evidence='test:tests/audio_frost.lua::inside a frost zone the swish runs, also without a weather system'),
         dict(row_id='C-05', family='road_coverage', real_state='Pfütze: stehendes Wasser (Pfützenliste der Strecke)', source='json:game/content/foundation/weather.json::puddles', tracks=where(tracks, lambda t: t['puddles'] > 0, lambda t: str(t['puddles'])),
              sound_ids='wx_splash', emitter='game/core/audio/weather.lua::new (Ereignis puddle_splash)', level='Spieler voll, andere nach Abstand und Seite (nicht über 42 m)', transition='Einmalklang, keine Schleife',
              fallback='-', status='COVERED', owner_pkg='S4-16', evidence='src:tests/weather_audio.lua::the player\'s own splash is full'),
@@ -224,7 +225,8 @@ def rows(facts):
              emitter='game/core/audio/weather.lua::target_of', level='Nass- und Schneeschicht Zielpegel 0', transition='Zeitkonstante 0,5 s; die Klasse kommt aus dem einen Emitter (feedback.lua)', fallback='k.surface, wenn keine Klasse übergeben wird',
              status='NO_SOUND', owner_pkg='S4-16', evidence='test:tests/audio_surface_matrix.lua::the committed ground says off-road: no swish'),
         dict(row_id='E-01', family='event', real_state='zone_enter kind=frost (Frostzone betreten)', source='src:game/core/track/zones.lua::frost', tracks=where(tracks, lambda t: bool(t['frost_zones']), lambda t: ','.join(t['frost_zones'])),
-             sound_ids='', emitter='kein Verbraucher', level='-', transition='kein Austrittsereignis (k.grip_scale lesen)', fallback='siehe C-04', status='RESERVED', owner_pkg='S4-26', evidence='json:game/worlds/metal/frostfire_run/track.json::grip_zones'),
+             sound_ids='wx_snow_swish', emitter='game/core/audio/weather.lua::frost_of (liest den Zustand zone_state der Zonen; das Ereignis zone_enter hat weiter keinen Verbraucher, es gibt kein Austrittsereignis)', level='siehe C-04', transition='Eintritt und Austritt folgen dem Zustand, die Tonhöhe gleitet in 0,4 s', fallback='siehe C-04', status='COVERED', owner_pkg='S4-26',
+             evidence='test:tests/audio_frost.lua::the swish starts once in each of the three frost zones in a lap'),
     ]
     return out
 

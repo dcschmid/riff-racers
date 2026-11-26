@@ -422,6 +422,11 @@ do
     s.karts[1]=kart(10)
     state=weather_audio.new(s);run(state,s,4,"road")
     check(state.loops.snow.gain>.4 and state.loops.tire.gain<.02,"an ice spot swishes like snow, the wet hiss gives way ("..state.loops.snow.gain..")")
+    -- S4-26: and it is ice, not snow: the same loop at a higher pitch (weather.lua ICE_PITCH, 1 + 0.3 x ice); a snow road without ice keeps the old pitch
+    check(state.snow_pitch>1.2 and state.snow_pitch<=1.3+1e-6,"an ice spot lifts the swish's pitch ("..state.snow_pitch..")")
+    for _,sec in ipairs(z.sec) do sec.snow={.8,.8};sec.ice=0 end
+    run(state,s,6,"road")
+    check(state.snow_pitch<1.02,"snow without ice: the pitch is back at 1 ("..state.snow_pitch..")")
     for _,sec in ipairs(z.sec) do sec.ice=0;sec.snow={.8,.8};sec.packed={.8,.8} end
     run(state,s,4,"road")
     check(state.loops.snow.gain>.4 and state.loops.tire.gain<.02,"packed snow swishes")

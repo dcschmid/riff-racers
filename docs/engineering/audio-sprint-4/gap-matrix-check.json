@@ -333,7 +333,7 @@
    "zones": 9
   },
   "frostfire_run": {
-   "accents": 10,
+   "accents": 7,
    "bank": "metal_world_1",
    "barrier_styles": [],
    "boost_pads": 9,
@@ -341,8 +341,7 @@
    "emitters": 13,
    "final_lap_music": "frostfire_run_final_lap",
    "global_layers": [
-    "ambient_frostfire",
-    "mw_wind_high"
+    "ambient_frostfire"
    ],
    "grip_zones": [
     "frost",

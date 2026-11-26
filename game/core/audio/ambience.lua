@@ -84,7 +84,7 @@ end
 function M.bed_line(state,session)
     local rows={}
     for id,layer in pairs(state.layers) do
-        if layer.gain>.008 or (state.target[id] or 0)>0 then rows[#rows+1]=string.format("%s:%.3f:%.3f:%d",id,state.target[id] or 0,layer.gain,layer.handle and 1 or 0) end
+        if layer.gain>.008 or (state.target[id] or 0)>0 then rows[#rows+1]=string.format("%s:%.3f:%.3f:%d",id,M.output_gain(state,id,state.target[id] or 0),M.output_gain(state,id,layer.gain),layer.handle and 1 or 0) end    -- a gust layer: target and gain both under the gust, so that they stay comparable
     end
     table.sort(rows)
     local emitters={}
@@ -94,10 +94,49 @@ function M.bed_line(state,session)
     table.sort(emitters)
     return string.format("AUDIO_BED %.3f,%.3f,%s,%s,%s",socket.gettime(),session.race.elapsed or 0,state.zone,#rows>0 and table.concat(rows,";") or "-",#emitters>0 and table.concat(emitters,";") or "-")
 end
+-- S4-26: GUSTS. A wind recording that runs at one level in a zone is a carpet: it hides the contact sounds and says nothing. A profile that names `gusts` = {sounds={...}, floor, every={min,max}, rise, hold, fall}
+-- lets ONE clock lift the named layers from `floor` (a fraction of their gain, between gusts) to 1 and back: a gust starts `every` seconds after the start of the last one, rises over `rise` s, holds `hold` s and falls
+-- over `fall` s (raised cosine). The gains of the profile are the gust's PEAK; the weather's lift of the wind (`wind_lift`) multiplies them before the envelope does. The envelope is applied to the OUTPUT of a layer
+-- (M.output_gain), after the zone's own fade: a layer's gain smooths with `fade_seconds` (1.4 s on Frostfire Run), which would have rounded a gust off to 87 % of its peak and doubled its rise.
+function M.gust_level(g,t)
+    local floor=g.floor
+    if t<g.rise then return floor+(1-floor)*(.5-.5*math.cos(math.pi*t/g.rise)) end
+    if t<g.rise+g.hold then return 1 end
+    local u=t-g.rise-g.hold
+    if u<g.fall then return 1-(1-floor)*(.5-.5*math.cos(math.pi*u/g.fall)) end
+    return floor
+end
+local function gust_new(spec,seed)
+    local g={floor=spec.floor,rise=spec.rise,hold=spec.hold,fall=spec.fall,every=spec.every,sounds=spec.sounds,seed=seed,t=0}
+    g.length=g.rise+g.hold+g.fall
+    g.set={};for _,id in ipairs(g.sounds) do g.set[id]=true end
+    g.t=g.length+1                                                  -- between gusts at the start: the first one comes after a random wait
+    g.interval=g.every[1]+(g.every[2]-g.every[1])*(g.seed%1000/1000)
+    g.wait=g.interval*.5
+    g.level=g.floor
+    return g
+end
+function M.gust_step(g,dt)
+    g.t=g.t+dt
+    if g.wait then g.wait=g.wait-dt;if g.wait<=0 then g.wait=nil;g.t=0 end end
+    if not g.wait and g.t>=g.interval then
+        g.seed=(g.seed*48271)%2147483647
+        g.t=0;g.interval=g.every[1]+(g.every[2]-g.every[1])*(g.seed%1000/1000)
+    end
+    g.level=g.wait and g.floor or M.gust_level(g,g.t)
+    return g.level
+end
+-- the gain a layer's voice is set to: the faded gain of the zone, times the gust if the layer is one of the gust's
+function M.output_gain(state,id,gain)
+    local g=state.gust
+    if g and g.set[id] then return gain*g.level end
+    return gain
+end
 function M.new(session)
     local config=session.world.audio or {}
     local state={config=config,bank=config.bank,layers={},emitters={},time=0,next_accent=8,seed=71,zone="pit",target={},nearest={},hazards={}}
     if config.cue_free then state.cue_free={};for _,name in ipairs(config.cue_free) do state.cue_free[name]=true end end
+    if config.gusts then state.gust=gust_new(config.gusts,state.seed*31+7) end
     for _,rule in ipairs(config.emitters or {}) do
         for _,landmark in ipairs(session.track.landmarks or {}) do
             if landmark.id:sub(1,#rule.prefix)==rule.prefix then
@@ -118,11 +157,13 @@ function M.step(state,session,dt)
         for id,g in pairs((config.zones or {})[name] or {}) do target[id]=(target[id] or 0)+g/count end
     end
     -- the wind rises with the weather: a snowfall or a storm makes the wind layers of this track louder (and brings in the high wind where the track's bank has it)
-    local wind=require("game.core.audio.weather").wind(session)
+    -- `wind_lift` (S4-26, default 1) scales how much of the weather's wind the layers take: Frostfire Run's heavy snow lifted them 2.2 times, 4.4 dB under the engine loop, over the tyres and the contact sounds
+    local wind=require("game.core.audio.weather").wind(session)*(config.wind_lift or 1)
     if wind>0 then
         for id,g in pairs(target) do if id:find("wind",1,true) then target[id]=g*(1+wind) end end
         if config.bank=="metal_world_1" then target.mw_wind_high=math.max(target.mw_wind_high or 0,.2*wind) end
     end
+    if state.gust then M.gust_step(state.gust,dt) end
     -- S4-22: the crowd answers the arena's swell (the Sprint-3 state `session.cheer`, 0 to the track's cap: it rises with the start, a pass, the last lap and the flag and dies away in about ten seconds, game/core/environment/cheer.lua).
     -- Only a layer the zone already asks for is lifted (never a new voice), by `gain` x swell, so an arena without the swell sounds exactly as before and a zone without that crowd has none to lift. Read only; a world whose
     -- profile has no `crowd_reaction` (or a session without a swell: a Riff Rewind playback, a track without the profile) is not touched.
@@ -136,7 +177,7 @@ function M.step(state,session,dt)
         layer.gain=smooth(layer.gain,target[id] or 0,dt,config.fade_seconds or .75)
         if layer.gain>.008 then
             layer.handle=M.start_loop(layer,id,dt)
-            audio.set_loop_gain(layer.handle,layer.gain)
+            audio.set_loop_gain(layer.handle,M.output_gain(state,id,layer.gain))
         else audio.stop_loop(layer.handle);layer.handle=nil end
     end
     local p=session.karts[1];local nearest=state.nearest

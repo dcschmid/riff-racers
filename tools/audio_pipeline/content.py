@@ -105,6 +105,16 @@ def check_profile(root,path,sounds):
                 ids=[i for i in (n,'mw_'+n) if i in sounds and sounds[i]['bank']==world.get('bank') and not sounds[i]['loop']]
                 if not ids:errors.append('ambience cue_free names a sound the bank has no one-shot of: '+n)
                 elif n not in used:errors.append('ambience cue_free names a cue no hazard of the track asks for: '+n)
+    # S4-26: the gusts of the wind layers (ambience.lua `gusts`: one clock lifts the named layers from a floor to their gain and back) and the share of the weather's wind they take (`wind_lift`)
+    gusts=world.get('gusts')
+    if gusts is not None:
+        num=lambda v,lo,hi:isinstance(v,(int,float)) and not isinstance(v,bool) and lo<v<=hi
+        if (not isinstance(gusts,dict) or not isinstance(gusts.get('sounds'),list) or not gusts['sounds'] or not all(layer_valid(i) for i in gusts['sounds'])
+                or not num(gusts.get('floor'),0,1) or not all(num(gusts.get(k),0,60) for k in ('rise','hold','fall'))
+                or not isinstance(gusts.get('every'),list) or len(gusts['every'])!=2 or not all(num(v,0,600) for v in gusts['every']) or gusts['every'][0]>gusts['every'][1]
+                or gusts['rise']+gusts['hold']+gusts['fall']>=gusts['every'][0]):errors.append('invalid ambience gusts')
+        elif not any(i in layers for i in gusts['sounds'] for layers in list(world['zones'].values())+[world['global_layers']]):errors.append('ambience gusts name no layer of the profile')
+    if 'wind_lift' in world and not (isinstance(world['wind_lift'],(int,float)) and not isinstance(world['wind_lift'],bool) and 0<=world['wind_lift']<=2):errors.append('invalid ambience wind_lift')
     landmark_ids=[l['id'] for l in track.get('landmarks',[])]
     for emitter in world['emitters']:
         if not layer_valid(emitter['sound']) or not 1<=emitter['radius']<=100 or not 0<=emitter['gain']<=1:errors.append('invalid ambience emitter')

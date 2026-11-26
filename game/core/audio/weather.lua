@@ -45,34 +45,57 @@ local function road_under(session,w,k,scratch)
     if z and not w.lock and k.track_node then
         scratch.used=true
         local s=lines.state(z,session.track,k.track_node,k.track_distance or 0,k.track_lateral or 0,scratch)
-        return s.wet,math.min(1,s.snow+s.ice*.9)
+        return s.wet,math.min(1,s.snow+s.ice*.9),s.ice
     end
-    return w.road_wetness or 0,w.snow_amount or 0
+    return w.road_wetness or 0,w.snow_amount or 0,0
+end
+-- S4-26 (GM-DRF-08): the frozen surface. Frostfire Run has three frost zones (grip zones of kind "frost": a frozen lake, a shelf, a glaze) that are ice in any weather, and weather ice (shaded spots on a cold track). The
+-- asset that exists is the swish of the snow; on ice it is lower in level and higher in pitch (a hard surface has less to crush). ICE_LEVEL is the share of the full snow swish, ICE_PITCH the rise of its pitch at full ice.
+-- Nothing here is heard yet (the pair of numbers is mine): a recorded ice roll is a candidate for a listening round.
+local ICE_LEVEL,ICE_PITCH=.7,.3
+-- 1 while the player's kart is inside a frost zone of the track: game/core/track/zones.lua keeps `zone_state[id][zone.id]` for every grip zone (there is an enter event, no leave event: the state is the source). Read only.
+local function frost_of(session)
+    local zones=session.track and session.track.grip_zones
+    local inside=session.zone_state and session.zone_state[1]
+    if not zones or not inside then return 0 end
+    for _,zone in ipairs(zones) do if zone.kind=="frost" and inside[zone.id] then return 1 end end
+    return 0
 end
 -- `ground` is the class the one ground emitter has committed for the kart (feedback.lua: road, metal or offroad); the wet and snow layers play on a road, never beside it.
 local function target_of(session,state,ground,slide)
     local w=session.weather
-    local out={rain_light=0,rain_heavy=0,tire=0,snow=0,tire_pitch=1}
-    if not (w and w.enabled) then return out end
+    local out={rain_light=0,rain_heavy=0,tire=0,snow=0,tire_pitch=1,snow_pitch=1}
+    local frost=frost_of(session)
+    local enabled=w and w.enabled
+    if not enabled and frost==0 then return out end             -- no weather and no ice: nothing of this module
     local k=session.karts[1]
-    local roof=1-.65*(w.shelter or 0)                                  -- under a roof the rain is on the roof: quieter
-    local rain=w.rain_intensity or 0
-    out.rain_light=step(rain,.02,.30)*(1-step(rain,.45,.85))*.9*roof
-    out.rain_heavy=step(rain,.30,.85)*roof
     local speed=clamp((k.speed-3)/24,0,1)
     local on_road=(k.grounded and not classes.is_offroad(ground or k.surface)) and 1 or 0     -- the kerb is off the road like the floor: it has its own rolling sound, not its own weather
-    local wet,snow=road_under(session,w,k,state.local_road)
-    state.wet,state.snow=wet,snow                                       -- what the layers follow now (the debug line AUDIO_GROUND prints them next to the global weather)
     -- a drift adds to the hiss and the swish by how hard the tyres slide (the level of slide.lua), not by the button; without the model (an old call, a probe) the button decides
     local drift=slide and slide.level or (k.drifting and 1 or 0)
+    local wet,snow,ice=0,0,0
+    if enabled then
+        local roof=1-.65*(w.shelter or 0)                                  -- under a roof the rain is on the roof: quieter
+        local rain=w.rain_intensity or 0
+        out.rain_light=step(rain,.02,.30)*(1-step(rain,.45,.85))*.9*roof
+        out.rain_heavy=step(rain,.30,.85)*roof
+        wet,snow,ice=road_under(session,w,k,state.local_road)
+    end
+    state.wet,state.snow=wet,snow                                       -- what the layers follow now (the debug line AUDIO_GROUND prints them next to the global weather)
     local snowy=snow>.1
     out.tire=snowy and 0 or step(wet,.12,.7)*speed*on_road*(1+.35*drift)
     out.tire_pitch=.85+.45*speed
     out.snow=snowy and step(snow,.1,.6)*speed*on_road*(1+.4*drift) or 0
+    -- the ice of a frost zone (or of a weather ice spot) is the same loop at a lower level and a higher pitch: the snow swish is never claimed where there is neither snow nor ice
+    local frozen=math.max(frost,ice)
+    state.frozen=frozen
+    out.snow=math.max(out.snow,ICE_LEVEL*speed*on_road*frozen*(1+.4*drift))
+    out.snow_pitch=1+ICE_PITCH*frozen
     return out
 end
 function M.step(state,session,dt,ground,slide)
     local target=target_of(session,state,ground,slide)
+    state.snow_pitch=smooth(state.snow_pitch or 1,target.snow_pitch,dt,.4)       -- the pitch glides into and out of the ice: a step would click
     for _,id in ipairs(LOOPS) do
         local loop=state.loops[id]
         loop.gain=smooth(loop.gain,clamp(target[id],0,1.2),dt,FADE[id])
@@ -80,6 +103,7 @@ function M.step(state,session,dt,ground,slide)
             loop.handle=audio.start_loop(SOUND[id],loop) or loop.handle
             audio.set_loop_gain(loop.handle,loop.gain)
             if id=="tire" then audio.set_loop_pitch(loop.handle,target.tire_pitch) end
+            if id=="snow" then audio.set_loop_pitch(loop.handle,state.snow_pitch) end
         elseif loop.handle then
             audio.stop_loop(loop.handle);loop.handle=nil
         end
