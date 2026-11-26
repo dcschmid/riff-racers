@@ -68,7 +68,7 @@ Stand: 2026-11-24, Basis `a70c4eb`. Lieferung: `surface-audio-matrix.csv` (die M
 | C-01 | DRY | — | alle fünf | NO_SOUND |
 | C-02 | DAMP/WET | `wx_tire_wet` | die vier Regenstrecken; frostfire_run nur Tauwasser | COVERED |
 | C-03 | SNOW/PACKED | `wx_snow_swish` | **nur** frostfire_run | COVERED |
-| C-04 | ICE (Eisfleck, Frostzonen) | `wx_snow_swish` mit 0,7 des Pegels und +30 % Tonhöhe (S4-26, ungehört) | **nur** frostfire_run | COVERED (S4-26) |
+| C-04 | ICE (Eisfleck, Frostzonen) | `wx_snow_swish` mit dem Pegel des vollen Schneerauschens und +30 % Tonhöhe (S4-26, ungehört) | **nur** frostfire_run | COVERED (S4-26) |
 | C-05 | Pfütze | `wx_splash` (Ereignis `puddle_splash`) | iron_chorus 13, razorline_riot 18, cathedral_of_ash 20, machine_reign 14 | COVERED |
 | C-06 | Aquaplaning | `wx_splash` (Ereignis `hydroplane`) | die vier mit Pfützen | COVERED |
 | C-07 | Regen | `wx_rain_light`, `wx_rain_heavy` | die vier Regenstrecken | RESERVED (S4-26) |

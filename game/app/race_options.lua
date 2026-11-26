@@ -78,7 +78,13 @@ function M.remember_tyres(session)
     launch.tyre_picks={seed=launch.seed,picks=picks}
 end
 function M.runtime(probe)
-    if probe then local weather=weather_options(true);return weather and {weather=weather} or {} end
+    -- A probe is a dry race unless it asks for weather. One that does needs a RACE SEED like a real race has one: the tyre choice of the grid reads `session.seed` for the pit forecast, and without it
+    -- game/core/pit/forecast.lua:40 ("table index is nil") stopped every lap, race and pit probe with weather at its start (found in S4-25, named exception S4-E6, 2026-11-26). The seed is racing.race_seed if
+    -- the probe gives one, else 1. A probe without weather keeps `{}`: its recorded baselines do not move, and a real race (probe false) never comes here.
+    if probe then
+        local weather=weather_options(true)
+        return weather and {weather=weather,seed=tonumber(require("game.core.build_info").dev_config("racing.race_seed",""))or 1} or {}
+    end
     local launch=state.launch or {};local override=require("game.core.build_info").dev_config("racing.difficulty","")
     return {intro=M.intro_mode(),
           difficulty=launch.locked and launch.difficulty or (override~="" and difficulty.get(override).id or launch.difficulty or "headliner"),

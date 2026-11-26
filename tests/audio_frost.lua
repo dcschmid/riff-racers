@@ -4,7 +4,7 @@
 -- 1. the gust envelope (ambience.lua M.gust_level / M.gust_step): rises from the floor to 1, holds, falls, is over before the next one, the mean energy is 4.6 dB under the peak;
 -- 2. the profile: in every zone exactly its layers run; the wind layers (and only they) follow the gust clock, the others stay where they are; the first gust comes after a wait, not at the start;
 -- 3. the weather's wind: `wind_lift` 0.35 takes 1.42 times the gain in the heaviest snow (2.2 times without it), the high wind the weather adds is lifted with it; no other world has the keys;
--- 4. the ice (weather.lua): inside a frost zone the swish of the snow runs at 0.7 of its level and 1.3 of its pitch, in any weather, never on a standing kart, never off the road, never in a world without frost zones;
+-- 4. the ice (weather.lua): inside a frost zone the swish of the snow runs at its full level and 1.3 of its pitch, in any weather, never on a standing kart, never off the road, never in a world without frost zones;
 --    it stops after the zone and leaves no loop behind;
 -- 5. one real lap at 40 m/s through the three frost zones and the transition from the icy to the hot part (the dragon's maw): the swish starts three times, in the zones and only there; the layers of each zone arrive.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -191,7 +191,7 @@ do
     run(s,wx,3)
     local h=snow_snapshot(wx)
     check(h,"inside a frost zone the swish runs, also without a weather system")
-    near(wx.loops.snow.gain,.7*1,.02,"at 0.7 of the snow's level at full speed (speed 30 m/s)")
+    near(wx.loops.snow.gain,1.0*1,.02,"at the full level of the snow swish at full speed (speed 30 m/s)")
     near(wx.snow_pitch,1.3,.02,"the pitch glides to 1.3")
     check(pitches[h.url]~=nil and math.abs(pitches[h.url]-1.3)<.03,"and the voice's own speed property follows ("..tostring(pitches[h.url])..")")
     s.karts[1].speed=0

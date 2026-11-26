@@ -207,7 +207,7 @@ def rows(facts):
              transition='Zeitkonstante 0,5 s', fallback='globaler Schnee (snow_amount)', status='COVERED', owner_pkg='S4-16', evidence='test:tests/audio_surface_matrix.lua::packed snow swishes'),
         dict(row_id='C-04', family='road_coverage', real_state='ICE: Eisfleck (lines.lua ice) und Frostzonen der Strecke', source='json:game/worlds/metal/frostfire_run/track.json::grip_zones',
              tracks=where(tracks, lambda t: bool(t['frost_zones']), lambda t: ','.join(t['frost_zones'])), sound_ids='wx_snow_swish', emitter='game/core/audio/weather.lua::road_under',
-             level='Eisfleck (Wetter) und Frostzone: 0,7 x das Schneerauschen x Tempo x Straße, Tonhöhe 1 + 0,3 x Eis (S4-26, das vorhandene Asset umgepitcht; unter Schnee mindestens der Schneepegel); ein Eisfleck zählt beim Pegel weiter wie Schnee (wie beim Grip: snow + 0,9 x ice)',
+             level='Eisfleck (Wetter) und Frostzone: 1,0 x das Schneerauschen x Tempo x Straße, Tonhöhe 1 + 0,3 x Eis (S4-26, das vorhandene Asset umgepitcht; unter Schnee mindestens der Schneepegel); ein Eisfleck zählt beim Pegel weiter wie Schnee (wie beim Grip: snow + 0,9 x ice)',
              transition='Pegel Zeitkonstante 0,5 s, Tonhöhe 0,4 s', fallback='kein Eis: der Schneeklang wie in C-03', status='COVERED', owner_pkg='S4-26',
              evidence='test:tests/audio_frost.lua::inside a frost zone the swish runs, also without a weather system'),
         dict(row_id='C-05', family='road_coverage', real_state='Pfütze: stehendes Wasser (Pfützenliste der Strecke)', source='json:game/content/foundation/weather.json::puddles', tracks=where(tracks, lambda t: t['puddles'] > 0, lambda t: str(t['puddles'])),

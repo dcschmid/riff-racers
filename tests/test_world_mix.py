@@ -893,6 +893,27 @@ class OtherWorlds(unittest.TestCase):
         self.assertIn('AUDIO WORLD BUDGET PASS', output)
 
 
+class ProbeSeed(unittest.TestCase):
+    """S4-E6 (2026-11-26): a probe that asks for weather gets a race seed (game/app/race_options.lua runtime(true)); until then every lap, race and pit probe with weather stopped at game/core/pit/forecast.lua:40.
+    tests/race_options_probe.lua reproduces the stop with the real runtime on Frostfire Run and shows the start with the fix."""
+
+    def test_the_probe_suite_runs_on_both_interpreters(self):
+        code, output = run_lane(suite='tests.race_options_probe')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('RACE OPTIONS PROBE PASS', output)
+
+    @unittest.skipUnless(shutil.which('luajit'), 'luajit is not installed')
+    def test_the_probe_suite_under_the_engine_vm(self):
+        code, output = run_lane('luajit -joff', suite='tests.race_options_probe')
+        self.assertEqual(0, code, output[-2500:])
+        self.assertIn('RACE OPTIONS PROBE PASS', output)
+
+    def test_the_fix_is_on_the_probe_path_and_the_real_race_keeps_its_launch_seed(self):
+        source = (ROOT / 'game/app/race_options.lua').read_text()
+        self.assertEqual(1, source.count('seed=tonumber(require("game.core.build_info").dev_config("racing.race_seed",""))or 1} or {}'), 'one place, the probe path')
+        self.assertIn('assists=launch.assists,seed=launch.seed,mode=launch.mode', source, 'the real race reads the seed of its launch')
+
+
 class FrostProfile(unittest.TestCase):
     """S4-26, Frostfire Run: gusts instead of a wind carpet (R12), the bed in the heaviest snow (R13), the ice under the tyres (tests/audio_frost.lua). The profile before the package is FROST_OLD."""
     TRACK = wm.track_of('frostfire_run')
