@@ -6,6 +6,8 @@ Kennzeichnung: **VERIFIED** = in diesem Paket gemessen oder an Dateien/Code bele
 
 > **Nachtrag S4-09 (2026-11-23):** der Inhaber hat die sieben Kandidaten gehört („ich finde die alle gut geworden. nehmen wir alle rein …“). Sie sind **im Spiel**: Master, Vorbis und `music.json`-Cues (`approved-assets.csv`, `03-audio-assets.md` §16); angebunden über `tracks.<strecke>.final_lap` (vier Strecken) und `worlds.metal.*_sting`; die Engine startet das Final-Lap-Stück (Smoke-Log). **`iron_chorus` bleibt ohne Final-Lap-Stück** (kein verträglicher Take, weiter offen). Die Spalten `listening`/`approved` im Register `manifest.csv` bleiben `pending`/`false`: **die Freigabe führt `approved-assets.csv`**, nicht dieses Kandidatenregister.
 
+> **Nachtrag S4-28 (2026-11-26):** der Audit des vorhandenen Routings, der Zustandsplan (`music_state.lua`) und seine Routen mit Rückfall auf die alten Pfade stehen in **§10** und im Vertrag `music-state-contract.md`; dieses Dokument bleibt sonst, wie es zu S4-08 war.
+
 ## 1. Kurzbefund
 
 1. **Es gibt genau zwei echte Lücken** (S4-05, hier bestätigt): `tracks.*.final_lap` ist bei **allen fünf** Strecken `null` (die letzte Runde ändert nur den Pegel um +1 dB), und die Welt `metal` hat **keinen** `*_sting`-Eintrag, sodass die Hooks `victory`, `new_record`, `reward_unlock` ins Leere laufen. Alles andere (Menü, Garage, Meisterschaft, Ergebnis, Podium, Rewind, fünf Rennstücke) ist belegt und bleibt unangetastet. Intensitäts-Stems oder weitere Varianten sind **kein** nachgewiesener Bedarf.
@@ -117,3 +119,160 @@ Gefragt: **Klingt es nach dem Stück, zu dem es gehört? Stört der Wechsel (Ton
 ```
 
 **Rollback:** `docs/engineering/audio-sprint-4/music-candidates/`, `tools/audio_pipeline/{music_measure,music_candidates}.py`, `tests/test_music_{measure,candidates}.py`, das Preset `music-final-lap-cover.json` löschen, `music-final-lap.json` auf v1 und die BPM-Notizen der Presets zurücksetzen, die Cover-Unterstützung in `gaf_jobs.py` (`git revert`), die Zeilen G-13 bis G-15 und das Muster `music_(measure|candidates)` aus `00-scope-and-safety.md` entfernen; im Kandidatenspeicher `candidates/music-*` und `listening/music-1/`. **Kein Spiel-, Asset- oder Konfigurationsstand ist berührt.**
+
+## 10. S4-28 — Musikzustände und vorhandenes Routing: Audit und Zustandsplan
+
+Stand 2026-11-26. Berührt: das neue Modul `game/core/audio/music_state.lua` (der Zustandsplan), `game/core/audio/music.lua` (der Plan lebt im Koordinator; `RACE` und `FINAL_LAP` nehmen ihre Route über den Plan), `game/core/audio/session.lua` (die Rennsitzung **veröffentlicht** ihre Eingaben), `tools/audio_pipeline/world_mix.py` (Aufnahmemodi `music`, `musicfield`), das neue Werkzeug `music_evidence.py`, Tests, Doku. **Kein** Cue, **keine** Überblendung, **kein** Pegel, **keine** Hook-Reihenfolge, **kein** `game.project`, keine Sprint-1/2/3-Datei und keine Gameplay-Datei geändert. Der Vertrag steht in `music-state-contract.md`.
+
+### 10.1 Kurzfassung
+
+1. **Befund:** das Routing des Soundtracks ist **vollständig und funktioniert** (Menü, Vorschau, Rennen, letzte Runde, Ergebnis, Stinger, Ducks, Pause, Neustart: §10.2), aber es gibt **keinen Zustand im Code**, nur Modi des Koordinators und Hooks: Start, Duell und Sieg sind nirgends benannt. Der Audit fand **zehn Tatsachen**, die die Folgepakete kennen müssen (§10.3), darunter drei, die man dem Code nicht ansieht: nach der Flagge schreitet die Rennsitzung nicht mehr (die Shell pausiert das Rennen), ein Neustart ist ein harter Schnitt, und ein Duell flattert im echten Rennen ohne zusätzliche Entprellung.
+2. **Änderung** (kein Klang, kein Pegel, keine Überblendung berührt): `game/core/audio/music_state.lua`, ein **lesender, deterministischer Zustandsplan** mit sieben Zuständen nach Priorität (`PRE_RACE` < `RACE` < `CHASE` < `FINAL_LAP` < `FINISH` < `RESULTS` < `VICTORY`) und zwei Zuständen außerhalb des Rennens (`OUT`, `CHAMPIONSHIP`); alle außer `CHASE` folgen aus eingerasteten Tatsachen; `CHASE` (ein Duell: Groll ab Stufe `rival` **und** unter 120 m entlang der Strecke, beides Maße, die das Spiel schon hat) ist entprellt (2 s halten, 4 s weg, mindestens 6 s, 6 s Pause bis zum nächsten); die Pause friert die Rennzähler ein, **nicht** die Haltezeit der Ergebnisse (1,5 s). Der Plan lebt im Koordinator (`music.plan`), die Rennsitzung veröffentlicht nur. **Routen mit Rückfall auf die alten Pfade** (`music_state.route`): ein nicht registrierter oder nicht ladbarer neuer Cue lässt die laufende Phrase weiterlaufen, nichts startet neu, nichts wird still; `music.lua` nimmt `RACE` und `FINAL_LAP` über die Route (dieselben Entscheidungen wie vorher, auf 600 zufälligen Registern gegen den alten Code verglichen).
+3. **State-Machine-Tests** (`tests/music_state.lua`, beide Interpreter, **3718 Prüfungen**): jeder Übergang mit Zeiten, die Rangfolge gleichzeitiger Tatsachen, die Pause (zehn Minuten Pause zählen nicht), das Flattern (ein Duell, das **jedes Bild** an- und ausgeht: in zehn Minuten **kein** CHASE; 20 Zufallsrennen à 15 Minuten: jede Phase ≥ 6 s, jeder Abstand ≥ 14 s; letzte Runde und Flagge, die an- und abgelesen werden: je **ein** Wechsel), Determinismus (zwei Läufe, Zeile für Zeile gleich), Co-op, Wiedergabe, Neustart, das Lesen einer Rennsitzung mit den Schwellen des HUD und von `rivalry`, die Routen mit allen Rückfällen und der Plan **gegen den echten Koordinator auf allen fünf Strecken**; **37 von 37 Mutationen** fallen auf. `tests/music.lua` (der Vertrag des Koordinators) läuft **unverändert** grün.
+4. **Ein Rennen mit allen Hauptzuständen** (echte Engine 1.14.1, die Soundtrack-Probe der App, §10.5): **zwölf Karts, sieben Runden, fünf gesetzte Grollpaare**: `PRE_RACE → RACE → CHASE (vier Phasen) → FINAL_LAP → FINISH → RESULTS`, dazu in den Rundenfixtures `VICTORY`; der Plan und der Koordinator stimmen bei jedem Wechsel überein, das Final-Lap-Stück beginnt **2,03 bis 2,04 s** nach dem Moduswechsel, die Ergebnismusik **im Bild** der Flagge, die Haltezeit ist **1,50 s** Wanduhr; Iron Chorus ohne Final-Lap-Stück: dieselbe Phrase läuft weiter, `FINAL_LAP` ist nur ein Zustand. **0 Skriptfehler**, höchstens zwei Musikstimmen (eine nur während der Kreuzblende). Die bestehende Menü-/Neustart-/Pausen-Probe der Baseline (AB-08) besteht dreimal.
+5. **Offen:** der Plan **steuert noch nichts** (so gewollt: S4-29 bis S4-31 hängen daran); **nicht gehört**, weil nichts anders klingt; `CHAMPIONSHIP` in der Engine `NOT TESTED` (nur Lua mit dem echten Koordinator); der harte Schnitt beim Neustart ist als Befund F-7 festgehalten, nicht geändert.
+6. **Status: PASS** (Abnahmekriterien erfüllt: bestehende Musik und Überblendungen unverändert, die Übergänge deterministisch dokumentiert und getestet; die Lücken stehen in §10.7).
+
+### 10.2 Audit: das vorhandene Routing (VERIFIED, `music.lua`, `music_player.lua`, `music_scene.lua`, `music.json`, die Sender in `game/`)
+
+Der Koordinator (`music.lua`) bekommt alles über **Hooks** (`audio.music_hook`); die Musik läuft auf der **Wanduhr** der Shell (`M.clock`), nicht auf der Rennzeit. Eine Operation, die native Objekte berührt, geht in eine Warteschlange und läuft im nächsten Update der Shell.
+
+| Hook | Sender | Reaktion des Koordinators | Cue, Pegel, Blende |
+|---|---|---|---|
+| `menu` {Welt, Szene, Schritt} | `app/flow.lua` (jede Szene), Meisterschaft (`ui/championship/*`), Riff Rewind (`main/rewind.lua`) | `play_menu_music`: die Szene wählt den Cue (`music_scene.cue`), **Einstellungs-Szenen erben** den laufenden | `menu_main`, `global_garage`, `global_championship`, `global_podium`, `global_champion`, `global_riff_rewind`; 0,65 / 1 s; fehlt der Szenen-Cue, `menu_music` |
+| `world_preview`, `stop_preview` | `ui/common/audio.lua` | Vorschau 20 s nach 0,5 s Verweilen; danach zurück zur Menüstimme | `<strecke>_preview`; 0,65 / 0,8 s |
+| `race_start` | `audio/session.lua` (beim Anlegen der Rennsitzung) | `start_race_music(Strecke, **Zwang**)`: **die Rennmusik beginnt mit dem Rennbild**, nicht mit dem Start | `tracks.<id>.continuous` (Schleife, ganze Datei); 0,8 / 0,8 s; mit Zwang wird eine laufende Stimme **sofort gestoppt** (F-7) |
+| `race` | `audio/feedback.lua` (Start) | `start_race_music(Strecke)` ohne Zwang: **ändert nichts**, solange dieselbe Rennmusik läuft | – |
+| `final_lap` | `audio/feedback.lua` (einmal je Rennen, `shared.final_lap`) | `enter_final_lap`: Modus `final`, Energie +1 dB (nur mit `audio.dynamic_music`), das Final-Lap-Stück **nach 2 s** oder an einer Marke | `tracks.<id>.final_lap`, wenn es registriert und nicht `main` ist; 0,8 / 0,8 s; sonst bleibt die Phrase |
+| `results` | `audio/feedback.lua` (**alle** Menschen im Ziel) | `finish_race` → `play_results_music`: Modus `results`, die Stinger-Warteschlange wird frei | `worlds.metal.results_music`; 0,65 / 1,5 s |
+| `victory`, `new_record`, `reward_unlock` | `app/results_flow.lua` (Platz 1), `ui/results/cues.lua` | `sting(name)`: **nur im Modus `results`**, einmal je Name, als Überlagerung | `worlds.metal.<name>_sting`; 0,65, die Ergebnismusik −3 dB darunter, der Schwanz bleibt ganz |
+| `amplify`, `groove_high`, `solo` | `audio/feedback.lua` | Energie +1 dB (Remix), +0,5 dB (Groove hoch); `solo` nichts | nur mit `audio.dynamic_music`; Glättung 0,4 s |
+| `duck` | Intro, Zählung (0,3 s), Start (0,6 s), letzte Runde (0,6 s), Ergebnis (0,8 s), Boxenservice (benannter Grund), Gefahrenwarnung (0,6 s) | −3 dB, Glättung 0,12 s; benannte Gründe überlappen sich | – |
+| **Pause** | `app/flow.lua` (Pausenmenü), `app/results_flow.lua` (die Shell pausiert das Rennen, wenn die Ergebnisse feststehen), `main/rewind.lua` | `music.pause(p)`: pausiert **nur** die Modi `race` und `final` (die Ergebnismusik und die Menümusik laufen weiter); die Uhren der Schleifen stehen | – |
+| **Neustart** (Pausenmenü: Neustart) | `app/flow.lua` → neue Rennsitzung | `race_start` mit Zwang (siehe oben) | – |
+
+Fünf Strecken, vier mit Final-Lap-Stück (S4-09), Iron Chorus ohne; **`transition_markers` sind überall leer**, die Wartezeit ist also immer die 2 s. Die Cue-Uhren laufen je Cue für sich, **keine Taktsynchronisation** (S4-08 §2).
+
+### 10.3 Befunde (alle VERIFIED: Test oder Engine-Lauf genannt)
+
+| Nr. | Befund | Beleg |
+|---|---|---|
+| F-1 | **Es gibt keinen Zustand im Code**, nur Modi des Koordinators (`menu`, `preview`, `race`, `final`, `results`) und Hooks. Start, Duell und Sieg sind **nirgends benannt**; wer sie braucht, müsste das Rennen selbst lesen | Code |
+| F-2 | **Die Rennmusik beginnt mit dem Rennbild** (`race_start` in `session.new`), nicht mit dem Start; das Intro und die Zählung ducken sie. `GO` ist ohne Wirkung (idempotent) | `tests/music.lua` („GO restarted intro“), Engine: `MUSIC_STATE` PRE_RACE→RACE zeigt beim Start schon `<strecke>_continuous` |
+| F-3 | **Die letzte Runde wartet immer 2 s** (keine Marken), dann eine 0,8-s-Kreuzblende **ohne Taktgitter**; bei Iron Chorus gibt es kein Final-Lap-Stück: die Phrase läuft weiter, `FINAL_LAP` ist nur eine Zustandsänderung (und +1 dB) | Engine (§10.5): Lauf Stück 2,0 s nach dem Moduswechsel; Iron Chorus: keine neue Cue-Zeile |
+| F-4 | **Die Ergebnismusik beginnt mit der Flagge des letzten Menschen** (Solo: im selben Bild); der Stinger `victory` kommt später aus der Shell (`results_flow.lua`), nicht aus dem Rennen | Engine: Ergebniscue 0,0 s nach dem Moduswechsel |
+| F-5 | **Nach der Flagge schreitet die Rennsitzung nicht mehr**: die Shell pausiert das Rennen (Zeitschritt 0), sobald die Ergebnisse feststehen. **Alles, was auf der Zeit der Rennsitzung läuft, bleibt dort stehen.** Das habe ich selbst erlebt: die erste Fassung dieses Plans lebte in der Sitzung und blieb in `FINISH` hängen (Engine-Lauf, `superseded_*`); er lebt jetzt im Koordinator | Engine (zwei Fassungen) |
+| F-6 | Das **Pausenmenü** setzt den Zeitschritt der Rennwelt auf 0 **und** ruft `session.pause(true)`: die Sitzung schreitet auch dann nicht; was in der Pause weiterlaufen muss, braucht die Uhr der Shell. Der Koordinator bekommt die Pause über `music.pause` | `app/flow.lua` |
+| F-7 | **Ein Neustart ist ein harter Schnitt:** `start_race_music(…, Zwang)` stoppt die laufende Stimme **sofort** und blendet die neue in 0,8 s aus der Stille ein (keine Kreuzblende). Das ist heute so gewollt (ein neues Rennen beginnt bei 0); ob es klickt, entscheidet das Ohr; die Pause/Neustart-Prüfung im Übergang gehört zu S4-29 | `tests/music_state.lua` §9 (festgehalten, wie es ist) |
+| F-8 | **Co-op:** die letzte Runde wird mit der **ersten** letzten Runde eines Menschen gemeldet (`shared.final_lap`), die Ergebnisse erst, wenn **alle** Menschen im Ziel sind (`participants.finished`); dazwischen läuft die Rennmusik weiter | Code; Plan: `FINISH` hält, bis der letzte Mensch fertig ist |
+| F-9 | **Es gibt kein Duell-Signal für die Musik.** Das Spiel hat aber alles, was nötig ist: den Groll (`ai/rivalry.lua`, Stufe 3 = „Rivale“, HUD-Ruf), und den Abstand entlang der Strecke (`near_gap` 120 m): CHASE ist daraus gelesen, ohne neuen Detektor | §10.4 |
+| F-10 | **Das Entprellen des Duells ist nötig, nicht Theorie:** im Engine-Rennen (zwölf Karts, sieben Runden, fünf gesetzte Grollpaare) gab es **sechs** Duellphasen und in einer **2,9 s** zwischen Ende und neuem Beginn; mit nur Verzögerung und Haltezeit hätte der Zustand (und mit ihm der Mix von S4-30) so geflattert. Dazu kam der Abstand `CHASE_REARM` von 6 s | Engine (`superseded_*` und §10.5) |
+
+### 10.4 Änderungen
+
+**`game/core/audio/music_state.lua` (neu).** Der Zustandsplan, **lesend**: er spielt, stoppt, blendet und duckt nichts. Sieben Zustände nach Priorität (`PRE_RACE` < `RACE` < `CHASE` < `FINAL_LAP` < `FINISH` < `RESULTS` < `VICTORY`) und zwei Zustände außerhalb des Rennens (`OUT`, `CHAMPIONSHIP`); alle außer `CHASE` folgen aus **eingerasteten** Tatsachen (Start, letzte Runde, Flagge) und flattern deshalb nicht; `CHASE` hat Entprellung (2 s halten, 4 s weg, mindestens 6 s, 6 s Pause bis zum nächsten); die Pause friert die Rennzähler ein, **nicht** die Haltezeit der Ergebnisse (1,5 s, die Länge der Ergebnisblende). Dazu `read` (liest aus der Sitzung: letzte Runde, Flaggen, Sieger, Duell; schreibt nichts), `context` (Szene → `CHAMPIONSHIP`/`OUT`) und `route` (der Cue eines Zustands und seine **Rückfälle auf die alten Pfade**). Alle Zahlen, Übergänge und die Schnittstelle: `music-state-contract.md`.
+
+**`game/core/audio/music.lua`.** Der Plan **lebt hier** (`M.plan`, `M.situation()`): der Koordinator läuft auf der Wanduhr in der Shell und überlebt die Pause des Rennens; die Rennsitzung veröffentlicht ihre Eingaben je Audioschritt über den Hook `plan`. `start_race_music` und `enter_final_lap` nehmen ihren Cue **über die Route** (dieselben Entscheidungen wie vorher: `continuous` sonst `main`; das Final-Lap-Stück nur, wenn es registriert und nicht `main` ist) und merken eine fehlende Stelle (`M.route_gap`). `M.pause` merkt die Pause für den Plan (der Koordinator pausiert weiter nur `race` und `final`). Ein neues Rennen (`race_start` mit Zwang) ist ein neuer Plan; solange die Rennsitzung noch nichts veröffentlicht hat, wartet der Plan in `PRE_RACE` (kein Flackern über `OUT`).
+
+**`game/core/audio/session.lua`.** Ein Aufruf je Audioschritt, auch in der Pause: `music_state.read(session, eingaben)` und der Hook `plan` (eine wiederverwendete Tabelle, keine neue je Bild).
+
+**Entwicklerzeile** (`racing.audio_state=1`): `MUSIC_STATE <Wanduhr>,<Rennuhr>,<von>,<nach>,<Grund>,<chase>,<Modus>,<Cue>` bei jedem Wechsel. **`world_mix.py capture`** bekommt die Modi `music` (das Rundenfixture der Baseline AB-09: ein Kart, zwei Runden) und `musicfield` (zwölf Karts, die KI fährt den Spieler, sieben Runden, Groll gesetzt mit `--set racing.rivalry_preset=…`); sie beenden den Lauf 10 s nach der Ergebnismusik, weil der eigene End-Marker der Probe (`MUSIC_PROBE_PASS`) den Ergebnisbildschirm braucht, den dieser Build nicht erreicht (`12-performance.md` F-02).
+
+### 10.5 Messungen (VERIFIED, echte Engine 1.14.1)
+
+Drei Läufe der App-eigenen Soundtrack-Probe (`game/app/music_probe.lua`, Aufnahme `world_mix.py capture --mode music|musicfield`, Entwicklerzeile `MUSIC_STATE`; Fixture `tests/fixtures/music_state_engine_1_14_1.json`, erzeugt von `tools/audio_pipeline/music_evidence.py`): die **Rundenfixtures** auf Iron Chorus (kein Final-Lap-Stück: der Rückfall) und Razorline Riot (mit Stück), und das **ganze Feld** auf Razorline Riot (zwölf Karts, die KI fährt den Spieler, sieben Runden, fünf Grollpaare gesetzt mit `racing.rivalry_preset`, damit es Duelle gibt: die KI allein bildet in einem Rennen keinen Groll der Stufe `rival`). Die Läufe liefen neben einer Fremdlast (`llama-server`, in einem Teil die Validierung).
+
+| Lauf | Zustände gesehen | Duellphasen (Länge in s) | Abstände zwischen zwei Duellphasen (s) | Duell bis in die letzte Runde | Haltezeit FINISH → Ergebnis (s, Wanduhr) | Endzustand | Final-Lap-Stück nach dem Moduswechsel (s) | Ergebnismusik nach dem Moduswechsel (s) | Musikstimmen (Spitze) | Skriptfehler |
+|---|---|---|---|---|---:|---|---:|---:|---:|---:|
+| Razorline Riot, zwölf Karts, 7 Runden, Groll gesetzt | PRE_RACE, RACE, CHASE, FINAL_LAP, FINISH, RESULTS | 4 (63.7, 11.3, 29.9, 280.8) | 23.9, 8.0, 16.9 | nein | 1.505 | RESULTS | 2.04 | 0.00 | 2 | 0 |
+| Razorline Riot, Rundenfixture (ein Kart, 2 Runden) | PRE_RACE, RACE, FINAL_LAP, FINISH, VICTORY | 0 (–) | – | nein | 1.503 | VICTORY | 2.03 | 0.00 | 2 | 0 |
+| Iron Chorus, Rundenfixture (ein Kart, 2 Runden) | PRE_RACE, RACE, FINAL_LAP, FINISH, VICTORY | 0 (–) | – | nein | 1.671 | VICTORY | kein Cue (Iron Chorus) | 0.00 | 1 | 0 |
+
+**Razorline Riot, zwölf Karts, 7 Runden, Groll gesetzt** (`musicfield_duel_razorline_riot`)
+
+| Rennuhr | Wechsel | Grund | Duell | Modus des Koordinators | Cue in diesem Augenblick |
+|---:|---|---|---|---|---|
+| 0.0 s | PRE_RACE → RACE | start | nein | race | `razorline_riot_continuous` |
+| 2.0 s | RACE → CHASE | duel held | ja | race | `razorline_riot_continuous` |
+| 65.7 s | CHASE → RACE | duel gone | nein | race | `razorline_riot_continuous` |
+| 89.6 s | RACE → CHASE | duel held | ja | race | `razorline_riot_continuous` |
+| 100.9 s | CHASE → RACE | duel gone | nein | race | `razorline_riot_continuous` |
+| 108.9 s | RACE → CHASE | duel held | ja | race | `razorline_riot_continuous` |
+| 138.8 s | CHASE → RACE | duel gone | nein | race | `razorline_riot_continuous` |
+| 155.7 s | RACE → CHASE | duel held | ja | race | `razorline_riot_continuous` |
+| 436.5 s | CHASE → RACE | duel gone | nein | race | `razorline_riot_continuous` |
+| 450.0 s | RACE → FINAL_LAP | last lap | nein | final | `razorline_riot_continuous` |
+| 528.7 s | FINAL_LAP → FINISH | flag | nein | results | `results_main` |
+| 530.2 s | FINISH → RESULTS | results | nein | results | `results_main` |
+
+**Razorline Riot, Rundenfixture (ein Kart, 2 Runden)** (`music_razorline_riot`)
+
+| Rennuhr | Wechsel | Grund | Duell | Modus des Koordinators | Cue in diesem Augenblick |
+|---:|---|---|---|---|---|
+| 0.0 s | PRE_RACE → RACE | start | nein | race | `razorline_riot_continuous` |
+| 74.0 s | RACE → FINAL_LAP | last lap | nein | final | `razorline_riot_continuous` |
+| 145.9 s | FINAL_LAP → FINISH | flag | nein | results | `results_main` |
+| 145.9 s | FINISH → VICTORY | winner | nein | results | `results_main` |
+
+**Iron Chorus, Rundenfixture (ein Kart, 2 Runden)** (`music_iron_chorus`)
+
+| Rennuhr | Wechsel | Grund | Duell | Modus des Koordinators | Cue in diesem Augenblick |
+|---:|---|---|---|---|---|
+| 0.0 s | PRE_RACE → RACE | start | nein | race | `iron_chorus_continuous` |
+| 69.2 s | RACE → FINAL_LAP | last lap | nein | final | `iron_chorus_continuous` |
+| 138.1 s | FINAL_LAP → FINISH | flag | nein | results | `results_main` |
+| 138.1 s | FINISH → VICTORY | winner | nein | results | `results_main` |
+
+**Was die Läufe belegen**
+
+* **Alle Hauptzustände in einem Rennen.** Das Feldrennen durchläuft `PRE_RACE → RACE → CHASE → FINAL_LAP → FINISH → RESULTS` (der Mensch wurde nicht Erster); die Rundenfixtures enden in `VICTORY` (Erster). `OUT` und `CHAMPIONSHIP` sind Zustände außerhalb des Rennens (Lua mit dem echten Koordinator, §10.6); **ein Flackern über `OUT` am Rennstart** (eine frühe Fassung hatte es: der Plan sah ein Bild lang kein Rennen) gibt es nicht mehr, in keinem Lauf.
+* **Das Duell ist entprellt, und die Entprellung war nötig.** Im Feldrennen vier Duellphasen von 63,7, 11,3, 29,9 und 280,8 s Länge, der Abstand zwischen zwei Phasen mindestens **8,0 s** (`CHASE_REARM` 6 s + `CHASE_IN` 2 s). **Die erste Fassung ohne `CHASE_REARM` hatte in demselben Rennen sechs Phasen und eine Lücke von 2,9 s** (Lauf `superseded_*`, nicht im Repository): ein Zustand, der so flattert, würde den Mix von S4-30 pumpen lassen. Die erste Duellphase beginnt **2,0 s** nach dem Start (`CHASE_IN`).
+* **Das Duell in der letzten Runde** (die Überlagerung bei `FINAL_LAP`) kam im endgültigen Lauf nicht vor (die letzte Phase endete 13,5 s vor der letzten Runde); im ersten Lauf (`superseded_*`) begann die letzte Runde **während** eines Duells (`CHASE → FINAL_LAP`, Duell weiter wahr): der Zustand ist `FINAL_LAP`, das Duell bleibt bekannt (Lua-Test §1).
+* **Plan und Koordinator stimmen bei jedem Wechsel überein** (die Spalte „Modus des Koordinators“; der Plan wechselt im selben Bild wie der Hook, die Schritte laufen in einem Update): `PRE_RACE`, `RACE`, `CHASE` im Modus `race`; `FINAL_LAP` im Modus `final`; `FINISH` bis `VICTORY` im Modus `results`.
+* **Die Musik hat sich nicht geändert:** die Cue-Folge ist `none → <strecke>_continuous → <strecke>_final_lap → results_main` (Iron Chorus ohne die dritte), der Beginn des Stücks der letzten Runde **2,03 bis 2,04 s** nach dem Moduswechsel (die Wartezeit von 2 s; keine Marken), die Ergebnismusik im Bild der Flagge. Eine Stimme, während der Kreuzblende zwei (`peak_music` 2).
+* **Das Ende der Ergebnisse: die Haltezeit läuft auf der Uhr des Koordinators.** Von der Flagge bis `RESULTS` / `VICTORY` **1,503 bis 1,671 s** Wanduhr (Soll 1,5 s; die Streuung ist ein Update der Shell unter Last), **obwohl die Shell das Rennen in der Zwischenzeit pausiert**: in den ersten Läufen, in denen die Rennsitzung den Plan führte, blieb er in `FINISH` stehen (Befund F-5).
+* **Bestehende Menü-, Neustart- und Pausenwege** (Baseline AB-08, die App-Probe `music_menu_probe`: Streckenwahl, Vorschau, Übergang ins Rennen, Neustart der Musik, Pause und Fortsetzen): **dreimal `MUSIC_MENU_PASS`**, 0 Skriptfehler, alle Prüfungen des Laufs wahr; der Lauf wird von der Baseline-Regel **abgelehnt**, weil die Maschine nicht ruhig war (`quiet_start`, `other_cpu_low`: ein fremder `llama-server`), und der Koordinator-Schritt (`update_mean_ms` der Probe) liegt mit 0,033 bis 0,037 ms über dem der ruhigen Baseline (0,011 bis 0,015 ms): **nicht auf den Plan zurückzuführen** gemessen (Mikromessung unten), aber **nicht A/B belegt**: `NOT MEASURED`.
+* **Kosten (Mikromessung, LuaJIT):** `music_state.step` **0,026 µs** je Aufruf, `music_state.read` (zwölf Karts, zwei Grollzeilen, die Rennsitzung) **0,271 µs** je Audioschritt. Bildzeit und GPU: `NOT MEASURED`.
+* **Nicht in der Engine:** `CHAMPIONSHIP` (die Szenen der Meisterschaft: Lua mit dem echten Koordinator, §10.6), Co-op, die Riff-Rewind-Wiedergabe, Pause und Neustart **mitten im Übergang zur letzten Runde** (das ist S4-29).
+
+### 10.6 Tests (VERIFIED)
+
+| Prüfung | Befehl | Ergebnis |
+|---|---|---|
+| Zustandsplan, Routen, Koordinator auf fünf Strecken (`tests/music_state.lua`) | `python3 tools/validation/run_lua.py tests/music_state.lua` (LuaJIT und Lua 5.4: `tests/test_music_state.py`) | **PASS, 3718 Prüfungen** |
+| Mutationen von `music_state.lua` und `music.lua` | 37 Änderungen (Verzögerungen, Haltezeit, Pause, Einrasten, Rangfolge, Schwellen und Richtungen des Duells, Routen, Wanduhr, Hänger-Grenze, Pausenmerker, kein Flackern über `OUT` …) mit je einem Lauf der Suite (Arbeitsskript, nicht im Repository) | **37 von 37 fallen auf** (vier überlebten zuerst: das Zurücksetzen der Abwesenheit des Duells, die Hänger-Grenze und die beiden Pausenmerker des Koordinators; jetzt direkt getestet) |
+| Vertrag des Koordinators (`tests/music.lua`, `tests/rewind_music.lua`) | `python -m unittest tests.test_music` | **PASS, unverändert** (11 Tests) |
+| Engine-Fixture und Registerprüfung | `python -m unittest tests.test_music_state` | **PASS, 13 Tests** |
+| Matrixprüfung | `gap_matrix.py check` | **PASS** (GM-MUS-01, -03, -04 um den Zustandsplan ergänzt) |
+| Build | `./tools/defold build` | **PASS** (5 min 14 s, mit dem endgültigen Code) |
+| Engine, ein Rennen mit allen Hauptzuständen, drei Läufe | `world_mix.py capture --mode music|musicfield` (§10.8) | **PASS** (§10.5) |
+| Engine, Menü/Neustart/Pause (AB-08) | `baseline.py run --only AB-08 --ungated` | `MUSIC_MENU_PASS` **3 von 3**, von der Baseline-Regel wegen Fremdlast abgelehnt (§10.5) |
+| Vollvalidierung | `./tools/validate` | **PASS** (2026-11-26, mit dem endgültigen Code: Validierung der Strecken, Lizenzen, Quell-Hashes, 506 Lua-Dateien, Weltkonfiguration und Spielablauf; Lua-Suite 141 Module; 1047 Python-Tests in 100 Dateien OK; 739 s Wanduhr, nebenher lief eine Engine-Aufnahme) |
+| Freeze-Beweis | die drei Befehle aus `00-scope-and-safety.md` §5 (Ausdruck um die neuen Dateien erweitert) | nur die bekannten Ausnahmen (S4-E1 bis S4-E6, A-13); Gameplay-Zeile: `game.project` und `game/core/rewind/audio.lua` (S4-E4), nichts Neues |
+
+### 10.7 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Der Plan steuert nichts.** Das ist die Grenze dieses Pakets: die Musik klingt in jedem Zustand wie vor S4-28; ob die letzte Runde stärker (S4-29), das Duell dramatischer (S4-30) und das Ende hochwertiger (S4-31) klingt, hängt an den Folgepaketen, die jetzt `music.plan` lesen.
+* **Die Duell-Schwellen sind Daten des Spiels, die Entprellung sind meine Zahlen** (2 s, 4 s, 6 s, 6 s): die Wirkung im echten Rennen ist gemessen (vier Phasen, Abstand ≥ 8 s), **ob das hörbar ruhig genug ist**, entscheidet erst S4-30 mit dem Mix. Ein Rennen ohne gesetzten Groll bildet in dieser Probe **kein** Duell (KI allein, 529 s: keine Phase): in der Praxis entsteht CHASE also erst mit Rempeleien, die einen Groll der Stufe `rival` aufbauen; das ist das Duell-Signal, das das Spiel hat (`HUD`: derselbe Schwellwert), kein neues.
+* **Die Zeit des Plans ist die Wanduhr des Koordinators** (ein Update zählt höchstens 0,25 s): im Zeitlupe-/Rewind-Betrieb zählt die Entprellung Wandsekunden; die Pause friert nur die Rennzähler ein. Bei Last streuen die 1,5 s der Haltezeit um ein Update (1,503 bis 1,671 s gemessen).
+* **Die Eingaben stammen aus der Rennsitzung** und kommen nur, solange sie schreitet (nicht in der Pause des Spielermenüs mit Zeitschritt 0, nicht nach der Flagge): was der Plan dort braucht, lässt sich daraus nicht neu ableiten; deshalb hält er die letzten Tatsachen eingerastet und zählt nur die Haltezeit weiter. **Ein neuer Zustand, der in einer Pause entstehen soll, braucht eine andere Quelle** (Vertrag §6).
+* **Der harte Schnitt beim Neustart (F-7)** ist festgehalten, nicht geändert; ob er klickt, ist `NOT MEASURED` (S4-29: „keine Clicks, keine harten Neustarts“).
+* **`CHAMPIONSHIP`, Co-op, Riff-Rewind-Wiedergabe** in der Engine `NOT TESTED` (Lua mit dem echten Koordinator belegt Zustand und Route; die Szenen der Meisterschaft stehen unverändert in `music_scene.lua`).
+* **Die Mikromessung der Kosten** (0,026 µs / 0,271 µs) ist eine Obergrenze der Rechnung, nicht die Bildzeit; der A/B der Probe unter ruhiger Last fehlt (die Maschine war nie ruhig, `NOT MEASURED`).
+* **Freigaben:** keine nötig. `game.project`, App-Manifeste, Sprint-1/2/3-Dateien und Gameplay-Code sind unberührt; kein neuer Klang, keine neue Komponente. Die Anbindung in `music.lua` und `session.lua` liegt in S4-Pfaden (`game/core/audio/**`).
+
+### 10.8 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/music_state.lua          # der Plan, die Routen, der Koordinator, fünf Strecken
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/music.lua                # der Vertrag des Koordinators (unverändert)
+.cache/ui-qa/bin/python -m unittest tests.test_music_state tests.test_music
+./tools/defold build
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track iron_chorus --mode music --out build/s428/music_iron_chorus
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track razorline_riot --mode music --out build/s428/music_razorline_riot
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track razorline_riot --mode musicfield --out build/s428/musicfield_duel_razorline_riot \
+    --set racing.rivalry_preset=mika_blaze:jax_monroe:60,mika_blaze:tex_rivers:60,mika_blaze:kira_pulse:60,mika_blaze:zoe_volt:60,mika_blaze:nia_solara:60
+.cache/ui-qa/bin/python tools/audio_pipeline/music_evidence.py fixture --run music_iron_chorus=build/s428/music_iron_chorus ... --out tests/fixtures/music_state_engine_1_14_1.json
+```
+
+Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`capture` verweigert sonst mit `BLOCKED`). **Rollback:** den Commit zurücknehmen; nur der Code: `git checkout <Basis> -- game/core/audio/music.lua game/core/audio/session.lua` und `game/core/audio/music_state.lua` löschen (der Koordinator trifft seine Entscheidungen dann wieder selbst, wie vor S4-28; `tests/music_state.lua` und `tests/test_music_state.py` entfallen mit).
