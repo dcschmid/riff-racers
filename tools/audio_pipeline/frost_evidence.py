@@ -80,10 +80,22 @@ def ice(log):
     return {'swish_seconds_by_zone': dict(sorted(seconds.items())), 'swish_seconds': sum(seconds.values()), 'swish_max_gain': round(biggest, 2)}
 
 
+def weather(log):
+    """What weather the run really had: the scenario line of the game (`[WEATHER] scenario=...`) and the largest wet and snow value the ground line printed (global weather, the second number of `wet=` and `snow=`)."""
+    line = next((l.split('] ', 1)[1] for l in log.splitlines() if '[WEATHER] scenario=' in l and 'seed=' in l), None)
+    wet = snow = hiss = 0.0
+    for l in log.splitlines():
+        m = re.search(r'AUDIO_GROUND .*? wet=([\d.]+)/([\d.]+) snow=([\d.]+)/([\d.]+) .*?hiss=([\d.]+) swish=([\d.]+)', l)
+        if m:
+            wet, snow, hiss = max(wet, float(m[2])), max(snow, float(m[4])), max(hiss, float(m[5]))
+    return {'scenario': line, 'global_wet_max': wet, 'global_snow_max': snow, 'hiss_max': hiss}
+
+
 def report(folder, with_loudness=False):
     folder = Path(folder)
     log = (folder / 'engine.log').read_text(errors='replace')
     out = json.loads((folder / 'analysis.json').read_text()) if (folder / 'analysis.json').exists() else {}
+    out['weather'] = weather(log)
     out['wind'] = wind(log)
     out['ice'] = ice(log)
     out['loops_per_zone'] = fe.loops_per_zone(log)

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """S4-26: the listening set of Frostfire Run, before and after, cut from the recordings of tools/audio_pipeline/world_mix.py.
 
-  frost_listen.py --before-bed DIR --after-bed DIR --before-lap DIR --after-lap DIR --out DIR
+  frost_listen.py --before-bed DIR --after-bed DIR --before-lap DIR --after-lap DIR [--before-snow-bed DIR --after-snow-bed DIR] --out DIR
 
 Two groups, each with ONE gain for all its files (the loudest peak of the group lands on -3 dBFS), so the pairs keep their levels:
   wind_*   the ambience alone (mode `bed`, the bed is the only thing audible): the wind of three icy zones, 25 s in the fang, 25 s in the split, 20 s in the descent of Valhalla, cut at the same RACE time from both
            runs (the lap probe is the same lap every time, to about a tenth of a second). Before the wind was one level (a carpet), after it rises and falls (gusts)
+  snow_*   the ambience alone in HEAVY SNOW (the weather forced from the start; the wind the weather lifts): 25 s of the fang and 25 s of the split, before (the carpet lifted 2.2 times) and after (gusts, lifted 1.42 times)
   ice_*    the whole mix of one flying lap (mode `lap`): from 3 s before the swish of the frozen lake starts to 9 s after it (before there was no ice sound: the road rolled on)
 16-bit WAV. Nothing here touches the game.
 """
@@ -67,15 +68,22 @@ def build(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     runs = {k: load(getattr(args, k)) for k in ('before_bed', 'after_bed', 'before_lap', 'after_lap')}
-    groups = {'wind': [], 'ice': []}
+    if args.before_snow_bed and args.after_snow_bed:
+        runs['before_snow'], runs['after_snow'] = load(args.before_snow_bed), load(args.after_snow_bed)
+    groups = {'wind': [], 'snow': [], 'ice': []}
     for stem, zone, skip, length in WIND:
         race = zone_entry(runs['after_bed'], zone)
         if race is None:
             continue
         groups['wind'].append((stem, race + skip, cut(runs['before_bed'], race + skip, 0, length), cut(runs['after_bed'], race + skip, 0, length), runs['after_bed']['rate'], zone))
+    if 'after_snow' in runs:
+        for stem, zone, skip, length in (('4_fang_blizzard', 'fang', 3.0, 25.0), ('5_split_blizzard', 'split', 3.0, 25.0)):
+            race = zone_entry(runs['after_snow'], zone)
+            if race is not None:
+                groups['snow'].append((stem, race + skip, cut(runs['before_snow'], race + skip, 0, length), cut(runs['after_snow'], race + skip, 0, length), runs['after_snow']['rate'], zone))
     race = first_swish(runs['after_lap'])
     if race is not None:
-        groups['ice'].append(('4_ice_lake', race, cut(runs['before_lap'], race, 3.0, 9.0), cut(runs['after_lap'], race, 3.0, 9.0), runs['after_lap']['rate'], 'fang (the frozen lake)'))
+        groups['ice'].append(('6_ice_lake', race, cut(runs['before_lap'], race, 3.0, 9.0), cut(runs['after_lap'], race, 3.0, 9.0), runs['after_lap']['rate'], 'fang (the frozen lake)'))
     report = {'groups': {}}
     for name, items in groups.items():
         if not items:
@@ -96,6 +104,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or '').split('\n')[0])
     for k in ('before-bed', 'after-bed', 'before-lap', 'after-lap', 'out'):
         ap.add_argument('--' + k, required=True)
+    ap.add_argument('--before-snow-bed')
+    ap.add_argument('--after-snow-bed')
     report = build(ap.parse_args(argv))
     for name, g in report['groups'].items():
         print('%s: %d pieces, common gain %+.1f dB: %s' % (name, len(g['pieces']), g['common_gain_db'], ', '.join('%s at %.1f s' % (p['name'], p['race_s']) for p in g['pieces'])))

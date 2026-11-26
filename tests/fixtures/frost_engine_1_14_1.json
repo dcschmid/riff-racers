@@ -1,5 +1,5 @@
 {
- "note": "S4-26, Frostfire Run (frostfire_run) in the real engine 1.14.1 (debug engine, Radeon 890M, seed 731, racing.audio_state=1, OpenAL Soft wave backend, music off, DRY: the lap and race probes cannot start with weather, game/core/pit/forecast.lua:40). before_* = HEAD eda4a6f (before the package; before_lap is the lap recorded for S4-25's follow-up on the same game files), after_* = the package (the profile with gusts, wind_lift 0.35 and the ice roll). *_bed = racing.audio_bed_only=1 (only the ambience audible, one flying lap, loudness = EBU R128 short-term in 3 s windows once a second); *_lap = one kart, two laps; *_race = the full race (twelve karts, three laps, the AI drives the player). A first design of the package (peaks of the wind 2 to 5 dB under the old carpet, wind_lift 0.5) was recorded too and judged too quiet: the median of the fang fell 6.7 dB (see 08-metal-world-soundscapes.md section 17); it is not in this file. The machine carried an unrelated llama-server during the runs.",
+ "note": "S4-26, Frostfire Run (frostfire_run) in the real engine 1.14.1 (debug engine, Radeon 890M, seed 731, racing.audio_state=1, OpenAL Soft wave backend, music off, DRY: the lap and race probes cannot start with weather, game/core/pit/forecast.lua:40). before_* = HEAD eda4a6f (before the package; before_lap is the lap recorded for S4-25's follow-up on the same game files), after_bed = the package (the profile with gusts, wind_lift 0.35), after_lap and after_race = HEAD 88e9310 (the same plus the ice roll at its final level ICE_LEVEL 1.0, recorded after the probe seed fix); the ice does not change the bed. *_bed = racing.audio_bed_only=1 (only the ambience audible, one flying lap, loudness = EBU R128 short-term in 3 s windows once a second); *_lap = one kart, two laps; *_race = the full race (twelve karts, three laps, the AI drives the player). A first design of the package (peaks of the wind 2 to 5 dB under the old carpet, wind_lift 0.5) was recorded too and judged too quiet: the median of the fang fell 6.7 dB (see 08-metal-world-soundscapes.md section 17); it is not in this file. The machine carried an unrelated llama-server during the runs.",
  "runs": {
   "after_bed": {
    "accents": {
@@ -382,6 +382,12 @@
     "stop"
    ],
    "track": "frostfire_run",
+   "weather": {
+    "global_snow_max": 0.0,
+    "global_wet_max": 0.0,
+    "hiss_max": 0.0,
+    "scenario": null
+   },
    "wind": {
     "collapse": {
      "max": 0.589,
@@ -670,28 +676,28 @@
      "mw_structure_creak": {
       "events": 9,
       "max_rise_db": [
-       3.1,
-       2.8,
-       2.1,
-       1.6,
-       3.1,
-       1.6,
-       0.9,
-       0.8,
-       1.0,
-       1.2
+       2.6,
+       0.4,
+       1.8,
+       2.0,
+       2.6,
+       1.2,
+       1.1,
+       0.5,
+       1.4,
+       1.7
       ],
       "median_rise_db": [
-       0.4,
-       0.2,
-       0.2,
-       0.0,
-       0.3,
-       -0.9,
-       0.1,
-       -0.4,
+       -0.2,
        -0.1,
-       0.4
+       0.0,
+       0.9,
+       0.5,
+       -0.7,
+       0.1,
+       0.1,
+       0.2,
+       0.3
       ],
       "zones": [
        "rift",
@@ -754,17 +760,17 @@
     "top": "same_sound:mw_furnace_steam=6"
    },
    "ice": {
-    "swish_max_gain": 0.69,
-    "swish_seconds": 5,
+    "swish_max_gain": 0.99,
+    "swish_seconds": 6,
     "swish_seconds_by_zone": {
      "collapse": 1,
-     "fang": 3,
+     "fang": 4,
      "valhalla": 1
     }
    },
    "leaks": {
     "examples": [],
-    "rows_checked": 109,
+    "rows_checked": 106,
     "rows_with_a_leak": 0
    },
    "loop_balance": {
@@ -824,42 +830,42 @@
      "final_lap": {
       "events": 1,
       "median_band_rise_db": [
-       0.9,
+       0.5,
        1.2,
-       -0.9,
-       -0.5,
-       0.4,
-       -1.3,
+       -1.4,
+       -0.4,
        -0.8,
-       -0.2,
-       -0.6,
-       0.2
+       -1.2,
+       -1.3,
+       -0.5,
+       -1.3,
+       -0.5
       ],
-      "median_lufs_rise": -0.3,
-      "median_peak": 0.267
+      "median_lufs_rise": 0.0,
+      "median_peak": 0.263
      },
      "go": {
       "events": 1,
       "median_band_rise_db": [
        -1.8,
-       2.2,
-       6.4,
-       6.7,
-       -2.6,
-       0.6,
-       2.9,
-       1.8,
-       1.5,
-       1.6
+       2.7,
+       7.2,
+       6.9,
+       -2.2,
+       1.1,
+       3.5,
+       2.4,
+       2.0,
+       2.4
       ],
-      "median_lufs_rise": 2.7,
-      "median_peak": 0.383
+      "median_lufs_rise": 2.9,
+      "median_peak": 0.381
      }
     },
     "duty": {
      "longest_over_0.15_s": 2.1,
-     "seconds": 112.5,
-     "share_over_0.05": 0.063,
+     "seconds": 112.3,
+     "share_over_0.05": 0.067,
      "share_over_0.15": 0.032,
      "share_over_0.50": 0.0
     },
@@ -867,77 +873,77 @@
      {
       "band_rise_db": [
        -1.8,
-       2.2,
-       6.4,
-       6.7,
-       -2.6,
-       0.6,
-       2.9,
-       1.8,
-       1.5,
-       1.6
+       2.7,
+       7.2,
+       6.9,
+       -2.2,
+       1.1,
+       3.5,
+       2.4,
+       2.0,
+       2.4
       ],
       "bands_after_db": [
-       -38.0,
-       -26.7,
-       -34.4,
-       -36.7,
-       -40.7,
-       -38.0,
+       -38.1,
+       -27.0,
+       -34.1,
+       -37.3,
        -40.5,
        -38.1,
-       -42.0,
-       -53.5
+       -40.8,
+       -38.4,
+       -42.4,
+       -53.7
       ],
       "crowd_gain_max": 0.448,
       "crowd_gain_min": 0.204,
       "kind": "go",
-      "lufs_after": -23.1,
-      "lufs_before": -25.8,
-      "lufs_rise": 2.7,
-      "peak": 0.383,
+      "lufs_after": -23.2,
+      "lufs_before": -26.1,
+      "lufs_rise": 2.9,
+      "peak": 0.381,
       "race_s": 0.4,
       "zone": "pit"
      },
      {
       "band_rise_db": [
-       0.9,
+       0.5,
        1.2,
-       -0.9,
-       -0.5,
-       0.4,
-       -1.3,
+       -1.4,
+       -0.4,
        -0.8,
-       -0.2,
-       -0.6,
-       0.2
+       -1.2,
+       -1.3,
+       -0.5,
+       -1.3,
+       -0.5
       ],
       "bands_after_db": [
-       -36.0,
-       -26.2,
-       -34.9,
+       -36.1,
+       -26.4,
+       -35.0,
        -35.1,
-       -39.1,
-       -38.5,
-       -39.6,
-       -37.1,
-       -40.7,
-       -52.6
+       -39.4,
+       -38.0,
+       -39.9,
+       -37.2,
+       -41.0,
+       -52.9
       ],
       "crowd_gain_max": 0.449,
       "crowd_gain_min": 0,
       "kind": "final_lap",
-      "lufs_after": -22.7,
-      "lufs_before": -22.4,
-      "lufs_rise": -0.3,
-      "peak": 0.267,
-      "race_s": 103.8,
+      "lufs_after": -22.5,
+      "lufs_before": -22.5,
+      "lufs_rise": 0.0,
+      "peak": 0.263,
+      "race_s": 103.7,
       "zone": "start"
      }
     ],
-    "rows": 66
+    "rows": 67
    },
-   "recorded_s": 211.0,
+   "recorded_s": 211.4,
    "refusals": {
     "category_full_by_zone": {},
     "final": {
@@ -951,7 +957,7 @@
     "top": "same_sound:mw_furnace_steam=6",
     "voices_peak_sampled": 11
    },
-   "sample_peak_dbfs": -5.86,
+   "sample_peak_dbfs": -5.69,
    "samples_at_full_scale": 0,
    "script_errors": 0,
    "sound_api": [
@@ -970,6 +976,12 @@
     "stop"
    ],
    "track": "frostfire_run",
+   "weather": {
+    "global_snow_max": 0.0,
+    "global_wet_max": 0.0,
+    "hiss_max": 0.0,
+    "scenario": null
+   },
    "wind": {
     "collapse": {
      "max": 0.589,
@@ -1038,118 +1050,118 @@
    },
    "zones": {
     "collapse": {
-     "balance_db": 0.375,
+     "balance_db": 0.39,
      "bands_db": [
       -37.5,
       -26.6,
-      -35.2,
-      -36.1,
-      -40.4,
-      -38.0,
+      -35.3,
+      -36.2,
+      -40.3,
+      -37.9,
       -39.4,
       -36.9,
-      -40.6,
+      -40.7,
       -52.8
      ],
-     "correlation": 0.873,
+     "correlation": 0.874,
      "emitters": [],
      "gain_error": 0.294,
      "layers_not_running": [],
      "lufs_median": -22.6,
      "mono_fold_db": -0.285,
      "seconds": 27.0,
-     "true_peak_max": -8.4,
+     "true_peak_max": -8.6,
      "visits": 2
     },
     "fang": {
-     "balance_db": 0.25,
+     "balance_db": 0.245,
      "bands_db": [
       -33.9,
       -25.6,
-      -32.4,
+      -32.3,
       -33.5,
-      -37.3,
-      -38.7,
-      -38.2,
-      -38.4,
+      -37.2,
+      -38.5,
+      -38.0,
+      -38.3,
       -43.0,
-      -55.0
+      -54.9
      ],
      "correlation": 0.889,
      "emitters": [],
      "gain_error": 0.48,
      "layers_not_running": [],
-     "lufs_median": -22.0,
-     "mono_fold_db": -0.25,
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.245,
      "seconds": 26.0,
-     "true_peak_max": -6.5,
+     "true_peak_max": -6.6,
      "visits": 2
     },
     "maw": {
-     "balance_db": 0.17,
+     "balance_db": 0.155,
      "bands_db": [
-      -32.6,
-      -24.4,
-      -32.1,
-      -33.3,
-      -37.9,
-      -39.0,
-      -39.5,
-      -39.1,
+      -30.9,
+      -24.1,
+      -31.7,
+      -33.8,
+      -37.8,
+      -38.4,
+      -39.6,
+      -38.8,
       -44.2,
       -55.5
      ],
-     "correlation": 0.857,
+     "correlation": 0.849,
      "emitters": [
       "mw_furnace_steam"
      ],
      "gain_error": 0.031,
      "layers_not_running": [],
-     "lufs_median": -20.9,
-     "mono_fold_db": -0.325,
+     "lufs_median": -20.8,
+     "mono_fold_db": -0.34,
      "seconds": 5.0,
-     "true_peak_max": -6.2,
+     "true_peak_max": -6.0,
      "visits": 2
     },
     "pit": {
-     "balance_db": 0.3,
+     "balance_db": 0.26,
      "bands_db": [
-      -37.3,
-      -26.3,
-      -35.3,
-      -34.6,
-      -39.3,
-      -39.0,
-      -40.9,
-      -37.9,
-      -41.9,
-      -53.9
+      -38.2,
+      -27.1,
+      -34.1,
+      -34.9,
+      -39.4,
+      -37.5,
+      -40.0,
+      -37.4,
+      -41.3,
+      -53.6
      ],
-     "correlation": 0.88,
+     "correlation": 0.874,
      "emitters": [
       "mw_furnace_steam"
      ],
      "gain_error": 0.291,
      "layers_not_running": [],
      "lufs_median": -22.7,
-     "mono_fold_db": -0.27,
+     "mono_fold_db": -0.29,
      "seconds": 3.5,
-     "true_peak_max": -10.3,
+     "true_peak_max": -8.8,
      "visits": 3
     },
     "rift": {
-     "balance_db": 0.17,
+     "balance_db": 0.16,
      "bands_db": [
-      -32.8,
-      -24.1,
-      -31.9,
-      -33.7,
-      -38.3,
-      -38.0,
-      -39.2,
-      -39.0,
-      -43.7,
-      -54.5
+      -32.7,
+      -23.9,
+      -31.8,
+      -33.5,
+      -38.1,
+      -37.9,
+      -39.1,
+      -38.9,
+      -43.6,
+      -54.3
      ],
      "correlation": 0.851,
      "emitters": [
@@ -1157,84 +1169,84 @@
      ],
      "gain_error": 0.004,
      "layers_not_running": [],
-     "lufs_median": -21.1,
-     "mono_fold_db": -0.335,
-     "seconds": 31.2,
-     "true_peak_max": -5.9,
+     "lufs_median": -21.0,
+     "mono_fold_db": -0.34,
+     "seconds": 31.0,
+     "true_peak_max": -5.7,
      "visits": 2
     },
     "split": {
      "balance_db": 0.27,
      "bands_db": [
-      -32.9,
-      -25.5,
-      -32.9,
-      -34.7,
-      -38.9,
-      -39.5,
-      -40.5,
-      -40.6,
-      -45.0,
-      -56.2
+      -33.4,
+      -26.0,
+      -33.4,
+      -34.8,
+      -39.1,
+      -39.9,
+      -40.8,
+      -41.0,
+      -45.5,
+      -56.6
      ],
      "correlation": 0.844,
      "emitters": [],
      "gain_error": 0.386,
      "layers_not_running": [],
-     "lufs_median": -22.0,
+     "lufs_median": -22.1,
      "mono_fold_db": -0.355,
-     "seconds": 20.3,
-     "true_peak_max": -5.9,
+     "seconds": 20.0,
+     "true_peak_max": -6.4,
      "visits": 2
     },
     "start": {
-     "balance_db": 0.325,
+     "balance_db": 0.175,
      "bands_db": [
-      -47.9,
+      -46.0,
       -29.4,
-      -35.3,
-      -36.1,
-      -41.0,
+      -35.2,
+      -36.2,
+      -41.1,
       -40.0,
-      -44.9,
-      -46.4,
-      -51.5,
+      -44.8,
+      -46.1,
+      -51.4,
       -63.8
      ],
-     "correlation": 0.887,
+     "correlation": 0.879,
      "emitters": [
       "mw_furnace_steam"
      ],
      "gain_error": 0.267,
      "layers_not_running": [],
-     "lufs_median": -24.9,
-     "mono_fold_db": -0.25,
+     "lufs_median": -24.8,
+     "mono_fold_db": -0.27,
      "seconds": 10.0,
-     "true_peak_max": -8.8,
+     "true_peak_max": -9.8,
      "visits": 2
     },
     "valhalla": {
-     "balance_db": 0.4,
+     "balance_db": 0.38,
      "bands_db": [
-      -37.8,
+      -37.7,
       -26.4,
       -34.5,
-      -35.5,
-      -39.7,
-      -37.2,
+      -35.4,
+      -39.5,
+      -37.3,
       -39.8,
       -37.2,
       -40.9,
       -53.0
      ],
-     "correlation": 0.873,
+     "correlation": 0.874,
      "emitters": [],
      "gain_error": 0.385,
      "layers_not_running": [],
-     "lufs_median": -22.4,
+     "lufs_median": -22.3,
      "mono_fold_db": -0.285,
      "seconds": 28.0,
-     "true_peak_max": -7.9,
+     "true_peak_max": -8.3,
      "visits": 2
     }
    }
@@ -1258,27 +1270,27 @@
      "mw_steam_vent": {
       "events": 1,
       "max_rise_db": [
+       0.2,
+       0.2,
        -0.7,
-       -0.3,
-       0.8,
-       -0.2,
-       -0.6,
+       0.3,
+       0.1,
+       0.2,
        -0.1,
-       -0.8,
-       -1.1,
-       -0.2,
+       -1.8,
+       -0.3,
        -0.2
       ],
       "median_rise_db": [
+       0.2,
+       0.2,
        -0.7,
-       -0.3,
-       0.8,
-       -0.2,
-       -0.6,
+       0.3,
+       0.1,
+       0.2,
        -0.1,
-       -0.8,
-       -1.1,
-       -0.2,
+       -1.8,
+       -0.3,
        -0.2
       ],
       "zones": [
@@ -1288,27 +1300,27 @@
      "mw_structure_creak": {
       "events": 15,
       "max_rise_db": [
-       1.9,
        3.6,
-       3.5,
-       3.5,
-       2.4,
-       4.1,
-       7.7,
-       11.2,
-       14.8,
-       15.6
+       1.6,
+       3.3,
+       3.9,
+       4.0,
+       5.7,
+       9.0,
+       14.6,
+       17.8,
+       18.0
       ],
       "median_rise_db": [
-       -1.5,
+       -0.9,
        0.0,
+       0.1,
+       0.0,
+       0.1,
+       0.4,
+       0.2,
+       -0.2,
        -0.1,
-       -0.1,
-       0.0,
-       0.5,
-       0.0,
-       -0.1,
-       0.0,
        -0.1
       ],
       "zones": [
@@ -1375,7 +1387,7 @@
     "top": "same_sound:mw_furnace_steam=8"
    },
    "ice": {
-    "swish_max_gain": 0.66,
+    "swish_max_gain": 0.94,
     "swish_seconds": 8,
     "swish_seconds_by_zone": {
      "collapse": 2,
@@ -1385,7 +1397,7 @@
    },
    "leaks": {
     "examples": [],
-    "rows_checked": 172,
+    "rows_checked": 165,
     "rows_with_a_leak": 0
    },
    "loop_balance": {
@@ -1445,209 +1457,209 @@
      "final_lap": {
       "events": 1,
       "median_band_rise_db": [
-       2.8,
-       6.3,
-       -0.4,
-       -0.3,
-       -0.2,
-       -1.5,
-       -6.3,
-       -13.3,
-       -16.5,
-       -13.2
+       2.2,
+       8.1,
+       -1.1,
+       -0.9,
+       -0.9,
+       0.4,
+       -6.0,
+       -14.0,
+       -17.4,
+       -13.8
       ],
       "median_lufs_rise": 0.1,
-      "median_peak": 0.263
+      "median_peak": 0.267
      },
      "finish": {
       "events": 1,
       "median_band_rise_db": [
-       1.2,
-       1.5,
-       -5.6,
+       0.7,
+       3.0,
        -5.9,
-       -2.9,
-       -1.3,
-       -7.8,
-       -15.6,
-       -23.5,
-       -24.8
+       -5.8,
+       -0.9,
+       0.1,
+       -7.6,
+       -15.8,
+       -23.3,
+       -24.2
       ],
-      "median_lufs_rise": -3.1,
-      "median_peak": 0.609
+      "median_lufs_rise": -2.5,
+      "median_peak": 0.61
      },
      "go": {
       "events": 1,
       "median_band_rise_db": [
-       -13.3,
-       12.4,
-       12.4,
-       14.9,
-       -5.3,
-       7.2,
+       -6.2,
+       13.3,
+       12.9,
+       11.9,
+       -4.6,
+       8.1,
        14.0,
-       10.3,
-       14.4,
-       18.1
+       6.1,
+       8.0,
+       14.1
       ],
-      "median_lufs_rise": 6.0,
-      "median_peak": 0.382
+      "median_lufs_rise": 5.8,
+      "median_peak": 0.378
      },
      "pass": {
       "events": 2,
       "median_band_rise_db": [
-       1.6,
+       0.8,
        1.4,
-       1.1,
-       0.6,
+       1.5,
        0.9,
-       2.1,
-       0.1,
+       1.1,
+       1.8,
+       -0.9,
+       -2.1,
        -0.5,
-       0.7,
-       0.1
+       -0.6
       ],
-      "median_lufs_rise": 0.4,
-      "median_peak": 0.147
+      "median_lufs_rise": 0.8,
+      "median_peak": 0.15
      }
     },
     "duty": {
      "longest_over_0.15_s": 2.8,
      "seconds": 324.2,
-     "share_over_0.05": 0.051,
-     "share_over_0.15": 0.019,
+     "share_over_0.05": 0.053,
+     "share_over_0.15": 0.021,
      "share_over_0.50": 0.002
     },
     "events": [
      {
       "band_rise_db": [
-       -13.3,
-       12.4,
-       12.4,
-       14.9,
-       -5.3,
-       7.2,
+       -6.2,
+       13.3,
+       12.9,
+       11.9,
+       -4.6,
+       8.1,
        14.0,
-       10.3,
-       14.4,
-       18.1
+       6.1,
+       8.0,
+       14.1
       ],
       "bands_after_db": [
-       -49.7,
-       -30.8,
-       -36.0,
-       -38.8,
-       -44.0,
-       -44.3,
-       -50.4,
-       -57.0,
-       -64.3,
-       -78.2
+       -43.2,
+       -30.3,
+       -35.8,
+       -39.8,
+       -43.4,
+       -43.6,
+       -51.1,
+       -58.5,
+       -65.9,
+       -79.9
       ],
       "crowd_gain_max": 0.448,
       "crowd_gain_min": 0.204,
       "kind": "go",
-      "lufs_after": -27.8,
+      "lufs_after": -28.0,
       "lufs_before": -33.8,
-      "lufs_rise": 6.0,
-      "peak": 0.382,
-      "race_s": 0.4,
+      "lufs_rise": 5.8,
+      "peak": 0.378,
+      "race_s": 0.3,
       "zone": "pit"
      },
      {
       "band_rise_db": [
-       3.4,
-       0.7,
-       -0.6,
-       -2.1,
-       -2.0,
-       1.2,
-       -1.2,
-       -1.8,
-       -0.7,
-       -3.1
+       3.1,
+       0.1,
+       -0.5,
+       -1.9,
+       -1.9,
+       0.5,
+       -2.8,
+       -4.3,
+       -2.9,
+       -4.8
       ],
       "bands_after_db": [
-       -55.1,
-       -31.4,
-       -36.7,
-       -39.2,
+       -56.8,
+       -31.7,
+       -36.6,
+       -39.0,
+       -44.6,
        -44.7,
-       -44.5,
-       -49.8,
-       -55.1,
-       -60.8,
-       -76.5
+       -50.2,
+       -55.6,
+       -61.8,
+       -77.2
       ],
       "crowd_gain_max": 0,
       "crowd_gain_min": 0,
       "kind": "pass",
-      "lufs_after": -29.1,
-      "lufs_before": -27.8,
-      "lufs_rise": -1.3,
-      "peak": 0.148,
+      "lufs_after": -28.8,
+      "lufs_before": -27.7,
+      "lufs_rise": -1.1,
+      "peak": 0.15,
       "race_s": 21.1,
       "zone": "fang"
      },
      {
       "band_rise_db": [
-       -0.2,
-       2.0,
-       2.8,
-       3.2,
+       -1.6,
+       2.7,
+       3.5,
        3.7,
-       3.0,
-       1.3,
-       0.9,
-       2.0,
-       3.3
+       4.1,
+       3.1,
+       1.0,
+       0.0,
+       1.9,
+       3.5
       ],
       "bands_after_db": [
-       -58.8,
-       -32.4,
-       -35.9,
-       -37.1,
-       -42.7,
-       -46.1,
+       -60.1,
+       -32.3,
+       -36.1,
+       -37.2,
+       -42.8,
+       -46.2,
        -50.9,
        -56.8,
-       -61.8,
+       -61.7,
        -74.5
       ],
       "crowd_gain_max": 0,
       "crowd_gain_min": 0,
       "kind": "pass",
       "lufs_after": -28.0,
-      "lufs_before": -30.1,
-      "lufs_rise": 2.1,
-      "peak": 0.147,
-      "race_s": 28.4,
+      "lufs_before": -30.6,
+      "lufs_rise": 2.6,
+      "peak": 0.151,
+      "race_s": 28.5,
       "zone": "split"
      },
      {
       "band_rise_db": [
-       2.8,
-       6.3,
-       -0.4,
-       -0.3,
-       -0.2,
-       -1.5,
-       -6.3,
-       -13.3,
-       -16.5,
-       -13.2
+       2.2,
+       8.1,
+       -1.1,
+       -0.9,
+       -0.9,
+       0.4,
+       -6.0,
+       -14.0,
+       -17.4,
+       -13.8
       ],
       "bands_after_db": [
-       -60.7,
+       -61.1,
        -32.6,
-       -36.3,
-       -37.1,
-       -42.6,
-       -42.9,
-       -49.2,
-       -55.5,
+       -36.2,
+       -37.2,
+       -41.5,
+       -40.2,
+       -48.2,
+       -55.4,
        -61.7,
-       -74.6
+       -74.5
       ],
       "crowd_gain_max": 0.449,
       "crowd_gain_min": 0,
@@ -1655,49 +1667,49 @@
       "lufs_after": -27.3,
       "lufs_before": -27.4,
       "lufs_rise": 0.1,
-      "peak": 0.263,
-      "race_s": 209.5,
+      "peak": 0.267,
+      "race_s": 209.6,
       "zone": "start"
      },
      {
       "band_rise_db": [
-       1.2,
-       1.5,
-       -5.6,
+       0.7,
+       3.0,
        -5.9,
-       -2.9,
-       -1.3,
-       -7.8,
-       -15.6,
-       -23.5,
-       -24.8
+       -5.8,
+       -0.9,
+       0.1,
+       -7.6,
+       -15.8,
+       -23.3,
+       -24.2
       ],
       "bands_after_db": [
-       -63.9,
-       -37.9,
+       -64.3,
+       -37.5,
+       -41.3,
        -41.8,
-       -42.6,
-       -45.2,
-       -42.9,
-       -50.7,
-       -57.6,
-       -68.2,
-       -85.3
+       -41.4,
+       -40.6,
+       -49.8,
+       -57.1,
+       -67.2,
+       -84.0
       ],
       "crowd_gain_max": 0.449,
       "crowd_gain_min": 0,
       "kind": "finish",
-      "lufs_after": -30.5,
+      "lufs_after": -29.9,
       "lufs_before": -27.4,
-      "lufs_rise": -3.1,
-      "peak": 0.609,
+      "lufs_rise": -2.5,
+      "peak": 0.61,
       "race_s": 313.2,
       "zone": "start"
      }
     ],
-    "rows": 154
+    "rows": 160
    },
-   "recorded_s": 330.5,
+   "recorded_s": 330.2,
    "refusals": {
     "category_full_by_zone": {},
     "final": {
@@ -1711,7 +1723,7 @@
     "top": "same_sound:mw_furnace_steam=8",
     "voices_peak_sampled": 15
    },
-   "sample_peak_dbfs": -14.87,
+   "sample_peak_dbfs": -15.64,
    "samples_at_full_scale": 0,
    "script_errors": 0,
    "sound_api": [
@@ -1730,6 +1742,12 @@
     "stop"
    ],
    "track": "frostfire_run",
+   "weather": {
+    "global_snow_max": 0.0,
+    "global_wet_max": 0.0,
+    "hiss_max": 0.0,
+    "scenario": null
+   },
    "wind": {
     "collapse": {
      "max": 0.6,
@@ -1800,25 +1818,25 @@
     "collapse": {
      "balance_db": 0.0,
      "bands_db": [
-      -62.8,
-      -35.5,
-      -37.9,
-      -38.7,
-      -43.8,
-      -43.9,
-      -46.9,
-      -47.4,
-      -50.8,
-      -67.0
+      -62.6,
+      -35.6,
+      -38.0,
+      -38.9,
+      -44.0,
+      -44.1,
+      -47.1,
+      -47.7,
+      -51.2,
+      -67.2
      ],
      "correlation": 1.0,
      "emitters": [],
      "gain_error": 0.289,
      "layers_not_running": [],
-     "lufs_median": -29.4,
+     "lufs_median": -29.3,
      "mono_fold_db": 0.0,
      "seconds": 40.5,
-     "true_peak_max": -15.4,
+     "true_peak_max": -16.7,
      "visits": 3
     },
     "fang": {
@@ -1826,36 +1844,36 @@
      "bands_db": [
       -60.9,
       -33.5,
-      -36.5,
-      -37.2,
-      -42.8,
-      -44.8,
-      -46.8,
-      -48.3,
-      -52.3,
-      -67.7
+      -36.4,
+      -37.1,
+      -42.7,
+      -44.3,
+      -45.7,
+      -47.2,
+      -51.5,
+      -66.8
      ],
      "correlation": 1.0,
      "emitters": [],
      "gain_error": 0.439,
      "layers_not_running": [],
-     "lufs_median": -28.9,
+     "lufs_median": -28.7,
      "mono_fold_db": 0.0,
      "seconds": 40.5,
-     "true_peak_max": -15.1,
+     "true_peak_max": -16.3,
      "visits": 3
     },
     "maw": {
      "balance_db": 0.0,
      "bands_db": [
-      -57.6,
+      -57.1,
       -32.4,
       -36.1,
-      -36.7,
-      -42.2,
-      -45.8,
-      -51.5,
-      -56.2,
+      -36.6,
+      -42.4,
+      -46.0,
+      -51.4,
+      -55.5,
       -60.7,
       -74.4
      ],
@@ -1868,22 +1886,22 @@
      "lufs_median": -28.0,
      "mono_fold_db": 0.0,
      "seconds": 7.5,
-     "true_peak_max": -20.0,
+     "true_peak_max": -20.3,
      "visits": 3
     },
     "pit": {
      "balance_db": 0.01,
      "bands_db": [
-      -61.1,
-      -32.6,
-      -36.0,
-      -37.4,
-      -43.2,
-      -44.9,
-      -50.0,
-      -56.7,
-      -61.8,
-      -74.4
+      -60.3,
+      -32.5,
+      -36.5,
+      -37.1,
+      -42.6,
+      -44.6,
+      -48.0,
+      -53.8,
+      -59.5,
+      -73.2
      ],
      "correlation": 1.0,
      "emitters": [
@@ -1894,21 +1912,21 @@
      "lufs_median": -28.1,
      "mono_fold_db": 0.0,
      "seconds": 4.5,
-     "true_peak_max": -16.1,
+     "true_peak_max": -16.4,
      "visits": 4
     },
     "rift": {
      "balance_db": 0.01,
      "bands_db": [
-      -60.0,
+      -60.3,
       -35.3,
-      -38.9,
-      -39.7,
-      -45.2,
-      -47.1,
-      -52.4,
-      -53.6,
-      -58.2,
+      -39.1,
+      -39.8,
+      -45.3,
+      -47.2,
+      -52.5,
+      -53.7,
+      -58.1,
       -76.4
      ],
      "correlation": 1.0,
@@ -1917,22 +1935,22 @@
      ],
      "gain_error": 0.004,
      "layers_not_running": [],
-     "lufs_median": -30.6,
+     "lufs_median": -30.4,
      "mono_fold_db": 0.0,
      "seconds": 49.5,
-     "true_peak_max": -17.0,
+     "true_peak_max": -15.9,
      "visits": 3
     },
     "split": {
      "balance_db": 0.01,
      "bands_db": [
-      -60.0,
+      -60.2,
       -32.5,
       -36.3,
       -37.0,
       -42.8,
-      -45.9,
-      -49.9,
+      -46.0,
+      -49.7,
       -55.3,
       -61.4,
       -74.4
@@ -1944,21 +1962,21 @@
      "lufs_median": -28.1,
      "mono_fold_db": 0.0,
      "seconds": 29.5,
-     "true_peak_max": -20.1,
+     "true_peak_max": -20.0,
      "visits": 3
     },
     "start": {
-     "balance_db": 0.025,
+     "balance_db": 0.035,
      "bands_db": [
-      -60.8,
+      -60.9,
       -32.5,
-      -36.2,
+      -36.3,
       -37.2,
       -42.8,
       -44.0,
       -49.7,
       -55.5,
-      -61.6,
+      -61.7,
       -74.5
      ],
      "correlation": 1.0,
@@ -1970,22 +1988,22 @@
      "lufs_median": -28.1,
      "mono_fold_db": 0.0,
      "seconds": 24.0,
-     "true_peak_max": -19.6,
+     "true_peak_max": -19.5,
      "visits": 4
     },
     "valhalla": {
      "balance_db": 0.01,
      "bands_db": [
-      -60.3,
+      -60.4,
       -32.6,
       -36.3,
-      -37.0,
-      -42.7,
-      -44.2,
+      -37.1,
+      -42.8,
+      -44.1,
       -49.1,
-      -54.0,
-      -60.1,
-      -74.1
+      -53.8,
+      -60.0,
+      -74.0
      ],
      "correlation": 1.0,
      "emitters": [],
@@ -1994,7 +2012,7 @@
      "lufs_median": -28.1,
      "mono_fold_db": 0.0,
      "seconds": 43.5,
-     "true_peak_max": -19.4,
+     "true_peak_max": -17.4,
      "visits": 3
     }
    }
@@ -2410,6 +2428,12 @@
     "stop"
    ],
    "track": "frostfire_run",
+   "weather": {
+    "global_snow_max": 0.0,
+    "global_wet_max": 0.0,
+    "hiss_max": 0.0,
+    "scenario": null
+   },
    "wind": {
     "collapse": {
      "max": 0.6,
@@ -3031,6 +3055,12 @@
     "stop"
    ],
    "track": "frostfire_run",
+   "weather": {
+    "global_snow_max": 0.0,
+    "global_wet_max": 0.0,
+    "hiss_max": 0.0,
+    "scenario": null
+   },
    "wind": {
     "collapse": {
      "max": 0.6,
@@ -3794,6 +3824,12 @@
     "stop"
    ],
    "track": "frostfire_run",
+   "weather": {
+    "global_snow_max": 0.0,
+    "global_wet_max": 0.0,
+    "hiss_max": 0.0,
+    "scenario": null
+   },
    "wind": {
     "collapse": {
      "max": 0.6,

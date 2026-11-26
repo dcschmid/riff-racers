@@ -25,6 +25,7 @@ FIXTURE_ARENA = ROOT / 'tests/fixtures/arena_engine_1_14_1.json'
 FIXTURE_FORGE = ROOT / 'tests/fixtures/forge_engine_1_14_1.json'
 FIXTURE_WORLDS = ROOT / 'tests/fixtures/worlds_followup_engine_1_14_1.json'
 FIXTURE_FROST = ROOT / 'tests/fixtures/frost_engine_1_14_1.json'
+FIXTURE_WEATHER = ROOT / 'tests/fixtures/weather_engine_1_14_1.json'
 # The profile of Frostfire Run until S4-26 (HEAD eda4a6f): a wind that ran at one level in every zone, a global high wind, a crowd of the start stand reaching the end of the descent, accents that were the hints of hazards.
 FROST_OLD = json.loads('{"fade_seconds":1.4,"bank":"metal_world_1","global_layers":{"mw_wind_high":0.3,"ambient_frostfire":0.4},"zones":{"pit":{"mw_crowd_stage":0.4,"mw_wind_high":0.3},"start":{"mw_crowd_stage":0.45,"mw_wind_high":0.35},"fang":{"mw_wind_high":0.75,"mw_wind_gust":0.4},"split":{"mw_wind_gust":0.5,"mw_wind_high":0.45,"mw_crowd_distant":0.25},"maw":{"mw_cavern_drone":0.7,"mw_tunnel_rumble":0.35,"mw_fire_crackle":0.3,"mw_wind_gust":0.2},"rift":{"mw_fire_crackle":0.65,"mw_furnace_steam":0.3,"mw_cavern_drone":0.3,"mw_crowd_distant":0.2},"collapse":{"mw_furnace_steam":0.55,"mw_fire_crackle":0.35,"mw_wind_high":0.3},"valhalla":{"mw_wind_high":0.5,"mw_wind_gust":0.45,"mw_crowd_distant":0.55,"mw_fire_crackle":0.2}},"emitters":[{"prefix":"dragon_maw","sound":"mw_cavern_drone","radius":95,"gain":0.6},{"prefix":"rift_lava","sound":"mw_fire_crackle","radius":60,"gain":0.5},{"prefix":"collapse_lava","sound":"mw_fire_crackle","radius":55,"gain":0.45},{"prefix":"collapse_vent","sound":"mw_furnace_steam","radius":45,"gain":0.5},{"prefix":"maw_vent","sound":"mw_furnace_steam","radius":40,"gain":0.45},{"prefix":"icefall_grand","sound":"mw_wind_gust","radius":100,"gain":0.4},{"prefix":"valhalla_hall","sound":"mw_crowd_distant","radius":100,"gain":0.55},{"prefix":"start_stand","sound":"mw_crowd_stage","radius":55,"gain":0.5},{"prefix":"gate_brazier","sound":"mw_fire_crackle","radius":30,"gain":0.55},{"prefix":"maw_brazier","sound":"mw_fire_crackle","radius":28,"gain":0.55},{"prefix":"summit_brazier","sound":"mw_fire_crackle","radius":28,"gain":0.5},{"prefix":"descent_crowd","sound":"mw_crowd_distant","radius":55,"gain":0.5},{"prefix":"leap_crowd","sound":"mw_crowd_distant","radius":55,"gain":0.5}],"accents":{"fang":["mw_structure_creak","mw_spark_zap"],"split":["mw_structure_creak"],"maw":["mw_steam_vent"],"rift":["mw_steam_vent","mw_spark_zap"],"collapse":["mw_structure_creak","mw_steam_vent","mw_spark_zap"],"valhalla":["mw_spark_zap"]},"metal_routes":["hellfire_leap"],"cue_free":["spark_zap","structure_creak","press_thud"]}')
 
@@ -1066,11 +1067,11 @@ class FrostEngine(unittest.TestCase):
     def test_the_ice_rolls_in_the_three_frost_zones_and_nowhere_else(self):
         for name in ('before_bed', 'before_lap', 'before_race'):
             self.assertEqual(0, self.runs[name]['ice']['swish_seconds'], name)
-        for name, seconds in (('after_bed', {'collapse': 1, 'fang': 3, 'valhalla': 1}), ('after_lap', {'collapse': 1, 'fang': 3, 'valhalla': 1}), ('after_race', {'collapse': 2, 'fang': 5, 'valhalla': 1})):
+        for name, seconds in (('after_lap', {'collapse': 1, 'fang': 4, 'valhalla': 1}), ('after_race', {'collapse': 2, 'fang': 5, 'valhalla': 1})):
             ice = self.runs[name]['ice']
             self.assertEqual(seconds, ice['swish_seconds_by_zone'], name)
-            self.assertLessEqual(ice['swish_max_gain'], .72, name)
-            self.assertGreaterEqual(ice['swish_max_gain'], .6, name)
+            self.assertLessEqual(ice['swish_max_gain'], 1.0, name)
+            self.assertGreaterEqual(ice['swish_max_gain'], .9, '%s: the final level of the ice roll (ICE_LEVEL 1.0)' % name)
 
     def test_the_voices_and_the_refusals(self):
         for name, run in self.runs.items():
@@ -1085,6 +1086,98 @@ class FrostEngine(unittest.TestCase):
             self.assertLessEqual(self.runs[name]['ambience_voices_peak'], 8, name)
         for name in ('before_bed', 'before_race'):
             self.assertEqual(9, self.runs[name]['ambience_voices_peak'], name)
+
+
+class WeatherEngine(unittest.TestCase):
+    """The first engine runs WITH weather (tests/fixtures/weather_engine_1_14_1.json), possible since the probe seed fix (S4-E6): the rain of S4-25 (the ambience limit of 8 against 11) and the snow of S4-26 (the files of eda4a6f
+    against HEAD), one kart, two laps, the weather forced from the start."""
+
+    def setUp(self):
+        self.runs = json.loads(FIXTURE_WEATHER.read_text())['runs']
+
+    def refused(self, name):
+        return self.runs[name]['refusals']['final']['category_full']
+
+    def test_the_rain_no_longer_runs_the_category_dry(self):
+        """Thunderforge in heavy rain (1.0) and the Cathedral in rain (0.65): the lap of the Lua flight, now in the engine."""
+        self.assertEqual((79, 0), (self.refused('before_forge_rain'), self.refused('after_forge_rain')))
+        self.assertEqual({'forge': 21, 'drop': 16, 'hammer': 34, 'tunnel': 8}, self.runs['before_forge_rain']['refusals']['category_full_by_zone'])
+        self.assertEqual((273, 0), (self.refused('before_cathedral_rain'), self.refused('after_cathedral_rain')))
+        self.assertEqual(112, self.runs['before_cathedral_rain']['refusals']['category_full_by_zone']['bell_tower'])
+        self.assertIn('mw_fire_crackle=136', self.runs['before_cathedral_rain']['refusals']['top'], 'the fire of the Cathedral waited for a voice')
+
+    def test_the_limit_is_used_in_the_rain_and_the_total_stays_far_under_the_cap(self):
+        for name, peak in (('before_forge_rain', 8), ('after_forge_rain', 10), ('before_cathedral_rain', 8), ('after_cathedral_rain', 11)):
+            self.assertEqual(peak, self.runs[name]['ambience_voices_peak'], name)
+        for name, run in self.runs.items():
+            self.assertLessEqual(run['refusals']['voices_peak_sampled'], 16, '%s: all voices of the managed registry, the hard total is 33' % name)
+
+    def test_the_weather_was_the_weather_that_the_run_names(self):
+        """The first Cathedral run with the preset heavy_rain was a cloudy day (its ladder has no heavy rain): not kept. These are wet, snowy or dry as named."""
+        for name in ('before_forge_rain', 'after_forge_rain'):
+            self.assertIn('[0.00 heavy_rain]', self.runs[name]['weather']['scenario'], name)
+            self.assertEqual((1.0, 0.0), (self.runs[name]['weather']['global_wet_max'], self.runs[name]['weather']['global_snow_max']), name)
+        for name in ('before_cathedral_rain', 'after_cathedral_rain'):
+            self.assertIn('[0.00 rain]', self.runs[name]['weather']['scenario'], name)
+            self.assertEqual(.85, self.runs[name]['weather']['global_wet_max'], 'rain 0.65 of its ladder: the wetness caps at 0.85')
+        for name in ('before_frost_snow_lap', 'after_frost_snow_lap', 'before_frost_snow_bed', 'after_frost_snow_bed'):
+            self.assertIn('[0.00 heavy_snow]', self.runs[name]['weather']['scenario'], name)
+            self.assertEqual((1.0, 0.0), (self.runs[name]['weather']['global_snow_max'], self.runs[name]['weather']['global_wet_max']), name)
+        for name in ('after_frost_dry_lap', 'after_frost_dry_race'):
+            self.assertIsNone(self.runs[name]['weather']['scenario'], name)
+        for name in ('before_forge_rain', 'after_forge_rain', 'before_cathedral_rain', 'after_cathedral_rain'):
+            self.assertGreaterEqual(self.runs[name]['weather']['hiss_max'], .9, '%s: the wet hiss of the tyres runs' % name)
+
+    def test_the_blizzard_no_longer_buries_the_tyres(self):
+        before, after = self.runs['before_frost_snow_bed']['loudness'], self.runs['after_frost_snow_bed']['loudness']
+        for zone in ('fang', 'split', 'valhalla'):
+            self.assertGreaterEqual(before[zone]['max'], -34.0, '%s: the old carpet in heavy snow: 4.4 dB under the engine loop' % zone)
+            self.assertLessEqual(after[zone]['max'], -36.5 - .5, zone)
+            self.assertLessEqual(before[zone]['range_p10_p95'], 1.2, zone)
+            self.assertGreaterEqual(after[zone]['range_p10_p95'], 6.0, zone)
+        for zone in ('start', 'collapse'):
+            self.assertLessEqual(after[zone]['max'], -38.5, zone)
+        wind_before, wind_after = self.runs['before_frost_snow_bed']['wind'], self.runs['after_frost_snow_bed']['wind']
+        self.assertEqual({'fang': 3.19, 'split': 3.06, 'valhalla': 2.75}, {z: round(wind_before[z]['max'], 2) for z in ('fang', 'split', 'valhalla')}, 'the weather lifted the wind layers to a gain of 3 and more')
+        for zone in ('fang', 'split', 'valhalla'):
+            self.assertLess(wind_after[zone]['max'], 2.0, zone)
+            self.assertLessEqual(wind_after[zone]['near_peak_share'], .35, zone)
+            self.assertGreaterEqual(wind_before[zone]['near_peak_share'], .94, zone)
+        self.assertLess(self.runs['after_frost_snow_bed']['sample_peak_dbfs'], self.runs['before_frost_snow_bed']['sample_peak_dbfs'] - 3)
+
+    def test_the_model_reads_the_blizzard_to_within_a_decibel(self):
+        """world_mix.py R13 (the bed at the peak of a gust in the heaviest weather) against the loudest 3 s of the engine: the old carpet and the new gusts."""
+        wind = wm.SPECTRAL_CLEAN['frostfire_run']
+        track = wm.track_of('frostfire_run')
+        new = wm.read_json(wm.WORLDS / 'frostfire_run.json')
+        old = copy.deepcopy(FROST_OLD)
+        before, after = self.runs['before_frost_snow_bed']['loudness'], self.runs['after_frost_snow_bed']['loudness']
+        for zone in ('start', 'fang', 'split', 'collapse', 'valhalla'):
+            modelled_old = wm.bed_peak_at(old, zone, SOUNDS, ASSETS, track, wind)
+            self.assertAlmostEqual(modelled_old, before[zone]['max'], delta=1.0, msg='%s: old' % zone)
+            modelled_new = wm.bed_peak_at(new, zone, SOUNDS, ASSETS, track, wind)
+            self.assertLessEqual(after[zone]['max'], modelled_new + .3, '%s: the engine is not louder than the model' % zone)
+
+    def test_the_ice_rolls_in_the_final_level_and_in_the_snow_the_snow_rolls(self):
+        for name, seconds in (('after_frost_dry_lap', {'collapse': 1, 'fang': 4, 'valhalla': 1}), ('after_frost_dry_race', {'collapse': 2, 'fang': 5, 'valhalla': 1})):
+            ice = self.runs[name]['ice']
+            self.assertEqual(seconds, ice['swish_seconds_by_zone'], name)
+            self.assertGreaterEqual(ice['swish_max_gain'], .9, name)
+            self.assertLessEqual(ice['swish_max_gain'], 1.0, name)
+        for name in ('before_frost_snow_lap', 'after_frost_snow_lap'):
+            self.assertEqual((44, .97), (self.runs[name]['ice']['swish_seconds'], self.runs[name]['ice']['swish_max_gain']), '%s: in a snowfall the swish is the snow\'s, before and after' % name)
+
+    def test_the_snow_asks_for_fewer_single_voices(self):
+        self.assertEqual((12, 5), (self.runs['before_frost_snow_lap']['refusals']['final']['same_sound'], self.runs['after_frost_snow_lap']['refusals']['final']['same_sound']))
+        for name in ('before_frost_snow_lap', 'after_frost_snow_lap'):
+            self.assertEqual(0, self.refused(name), name)
+
+    def test_nothing_leaks_nothing_clips(self):
+        for name, run in self.runs.items():
+            self.assertEqual(0, run['leaks']['rows_with_a_leak'], name)
+            self.assertEqual(0, run['loop_balance']['unbalanced'], name)
+            self.assertEqual(0, run['samples_at_full_scale'], name)
+            self.assertEqual(0, run['script_errors'], name)
 
 
 class ForgeBaselineEngine(unittest.TestCase):
