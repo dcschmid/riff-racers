@@ -362,7 +362,7 @@
    "boost_pads": 7,
    "conveyors": 1,
    "emitters": 2,
-   "final_lap_music": null,
+   "final_lap_music": "iron_chorus_final_lap",
    "global_layers": [
     "ambient_arena"
    ],
@@ -381,7 +381,7 @@
    "boost_pads": 5,
    "conveyors": 0,
    "emitters": 7,
-   "final_lap_music": "machine_reign_final_lap",
+   "final_lap_music": "machine_reign_final_lap_v2",
    "global_layers": [
     "ambient_forge",
     "mw_wind_gust"
