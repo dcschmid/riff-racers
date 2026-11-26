@@ -232,7 +232,7 @@ Der **Effekt-Export** ist **nur Zuschnitt, Blende und ein statischer Gain** (`ap
 | `wall_stone_hit` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-19: collision on a stone wall material |
 | `wall_ice_hit` | 3 | Kenney Impact Sounds (Zip) | L32 CLEAR | S4-19: collision on an ice wall material |
 
-**Abwechselnd:** der Stimmen-Verteiler (`voices.lua`: `def.components[(start+i-1)%#def.components+1]`) läuft reihum durch die Komponenten eines Klangs, **die Varianten spielen also abwechselnd**, ohne eine Zeile Lua. **Angebunden an Ereignisse ist keiner dieser Effekte:** die Auslöser sind Aufgabe von **S4-20** (Boxenstopp, Zeitleiste), **S4-19** (Wandmaterial) und **S4-27** (Publikum); ein Klang, der registriert, aber nicht ausgelöst wird, spielt nie. Das ist die Grenze meines Pakets (Lua-Code in `pit.lua`, `contact.lua`, `cheer`-Anbindung, `game.project`).
+**Abwechselnd:** der Stimmen-Verteiler (`voices.lua`: `def.components[(start+i-1)%#def.components+1]`) läuft reihum durch die Komponenten eines Klangs, **die Varianten spielen also abwechselnd**, ohne eine Zeile Lua. **Angebunden an Ereignisse war keiner dieser Effekte** (Stand S4-09; seither angebunden: Boxenstopp S4-20, Wandmaterial S4-19, **Publikum S4-27**: `game/core/audio/crowd.lua`, drei Kanten des Rennzustands, siehe `sprint3-audio-handoff.md`): die Auslöser sind Aufgabe von **S4-20** (Boxenstopp, Zeitleiste), **S4-19** (Wandmaterial) und **S4-27** (Publikum); ein Klang, der registriert, aber nicht ausgelöst wird, spielt nie. Das ist die Grenze meines Pakets (Lua-Code in `pit.lua`, `contact.lua`, `cheer`-Anbindung, `game.project`).
 
 ### 16.4 Die Musik (7 Cues)
 

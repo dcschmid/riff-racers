@@ -175,5 +175,75 @@ class ContentCheck(unittest.TestCase):
         self.assertIn('invalid ambience crowd event: finish', self.errors_of(lambda w: w['crowd_events'].update({'finish': .5})))
 
 
+FIXTURE = ROOT / 'tests/fixtures/crowd_engine_1_14_1.json'
+
+
+class CrowdEngine(unittest.TestCase):
+    """S4-27, recorded in the real engine 1.14.1 (tests/fixtures/crowd_engine_1_14_1.json; tools/audio_pipeline/crowd_evidence.py): one race of twelve karts and three laps on each of the five tracks, the AI
+    drives the player, seed 731; for the tracks with a `before` run the same build with the crowd's answer left out (`racing.audio_crowd=0`)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = json.loads(FIXTURE.read_text())
+        cls.tracks = cls.doc['tracks']
+
+    def test_all_five_tracks_are_in_the_fixture_and_were_recorded_from_the_profiles_in_the_repository(self):
+        self.assertEqual(set(WORLDS), set(self.tracks))
+        for name in WORLDS:
+            events = world(name)['crowd_events']
+            for kind in ('go', 'final_lap', 'finish'):
+                self.assertEqual(events[kind]['gain'], self.tracks[name]['match'][kind]['gain'], '%s %s: the level the engine played at is the profile\'s' % (name, kind))
+            self.assertTrue(self.tracks[name]['finished'], name)
+
+    def test_every_edge_of_the_race_is_answered_once_and_in_the_same_frame(self):
+        for name in WORLDS:
+            first = wm.zone_order(wm.track_of(name))[0]
+            for kind, row in self.tracks[name]['match'].items():
+                self.assertTrue(row['edge'], (name, kind))
+                self.assertEqual(1, row['events'], (name, kind, 'exactly one answer to one edge'))
+                self.assertEqual(['played'], row['outcomes'], (name, kind))
+                self.assertLess(abs(row['lag_s']), .05, (name, kind, 'the answer comes in the frame of the edge'))
+                self.assertEqual('pit' if kind == 'go' else first, row['zone'], (name, kind, 'the zone the rule R15 reads the bed of'))
+
+    def test_no_duplicate_no_refusal_no_error_and_one_swell_at_a_time(self):
+        for name in WORLDS:
+            t = self.tracks[name]
+            c = t['counts']
+            self.assertEqual((1, 1, 1, 3), (c['go'], c['final_lap'], c['finish'], c['played']), name)
+            self.assertEqual(0, c['held'] + c['merged'] + c['far'] + c['refused'] + c['silent'], name)
+            self.assertEqual(1, c['swells_peak'], name)
+            self.assertLessEqual(c['crowd_voices_peak'], 3, name + ': a loop, a second loop while a zone fades, and the swell')
+            self.assertEqual(0, t['script_errors'], name)
+            self.assertNotIn('swell', t['denied']['top'] or '', name + ': no swell was ever refused')
+            self.assertLessEqual(t['voices_all_peak'], 33, name)
+
+    def test_the_worlds_with_a_lift_have_one_crowd_loop_in_every_second_of_every_zone(self):
+        for name in ('iron_chorus', 'razorline_riot'):
+            for zone, counts in self.tracks[name]['crowd_loops'].items():
+                self.assertLessEqual(set(counts), {'0', '1'}, (name, zone))
+        for name in WORLDS:
+            for zone, counts in self.tracks[name]['crowd_loops'].items():
+                self.assertLessEqual(max(int(k) for k in counts), 2, (name, zone))
+
+    def test_the_audio_step_costs_nothing_that_the_run_to_run_noise_does_not_hide(self):
+        for name in WORLDS:
+            self.assertLess(self.tracks[name]['audio_ms']['mean'], .8, name)
+            before = self.tracks[name].get('before')
+            if before:
+                self.assertLess(abs(self.tracks[name]['audio_ms']['mean'] - before['audio_ms']['mean']), .15, name)
+
+    def test_the_run_without_the_answer_is_the_same_race(self):
+        for name, t in self.tracks.items():
+            before = t.get('before')
+            if not before:
+                continue
+            self.assertEqual(0, before['crowd_events'], name + ': nothing is played without the answer')
+            self.assertEqual(['racing.audio_crowd=0'], before['extra'], name)
+            self.assertTrue(before['finished'], name)
+            self.assertEqual(0, before['script_errors'], name)
+            for kind, shift in t['edge_time_shift_s'].items():
+                self.assertLess(shift, .25, (name, kind, 'the two runs agree on the edges of the race (the AI is deterministic)'))
+
+
 if __name__ == '__main__':
     unittest.main()

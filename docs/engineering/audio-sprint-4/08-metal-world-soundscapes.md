@@ -1,6 +1,6 @@
 # Sprint 4 (Audio) — Metal World 1: Soundlandschaften (`08-metal-world-soundscapes.md`)
 
-Stand: 2026-11-25, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `202727e` (S4-21 samt Nachträgen, A-17/A-18). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)**, **S4-24 (Into the Cathedral, §13)**, **S4-22 (Iron Chorus: Arena und Konzertpublikum, §14, nachträglich geliefert)** und **S4-25 (Thunderforge: Schmiede und Maschinen, §15)**. Berührt werden die Welt-Profile `game/content/audio/worlds/{razorline_riot,cathedral_of_ash,iron_chorus,machine_reign}.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
+Stand: 2026-11-26, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `e6d87d10` (S4-26 samt Nachträgen). Dieses Dokument trägt **S4-23 (Razorline Riot, §1 bis §12)**, **S4-24 (Into the Cathedral, §13)**, **S4-22 (Iron Chorus: Arena und Konzertpublikum, §14, nachträglich geliefert)**, **S4-25 (Thunderforge: Schmiede und Maschinen, §15)**, **S4-26 (Frostfire Run, §17)** und **S4-27 (Publikumsreaktionen und Übergabe an Sprint 3, §18; der Vertrag selbst steht in `sprint3-audio-handoff.md`)**. Berührt werden die Welt-Profile `game/content/audio/worlds/{razorline_riot,cathedral_of_ash,iron_chorus,machine_reign}.{json,lua}`, `game/core/audio/ambience.lua` (ein **gemeinsames** Modul: die Stimmen der Emitter, siehe §4.3),
 `game/core/audio/session.lua` (nur Entwicklerzeilen und ein Entwicklerschalter), ein neues Werkzeug, Tests und Doku. **Keine** Gameplay-Datei, **kein** `game.project`, keine Strecken-, Kollisions-, Drift- oder Pit-Logik, kein neues Asset.
 
 Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt; `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln. **Gehört ist nichts** (auch nicht von mir): jedes „klingt“ unten ist eine Rechnung oder eine Zahl, kein Hörurteil.
@@ -1029,3 +1029,203 @@ done
 ```
 
 Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`capture` verweigert sonst mit `BLOCKED`); der Bildschirmschoner sperrt nach wenigen Minuten, eine Aufnahmeserie läuft deshalb unter einer Inhibit-Sperre (`org.freedesktop.ScreenSaver`). **Rollback:** den Commit zurücknehmen; nur das Profil (Daten): `git checkout <Basis> -- game/content/audio/worlds/frostfire_run.json game/content/audio/worlds/frostfire_run.lua` (dann hat `gusts` keine Wirkung mehr, der Wind ist wieder ein Teppich); nur das Eis: die Konstante `ICE_LEVEL` auf 0 setzen oder `game/core/audio/weather.lua` zurücknehmen; nur die Bö: `gusts` aus dem Profil nehmen.
+
+## 18. S4-27 — Publikumsreaktionen und Übergabe an Sprint 3
+
+Stand 2026-11-26. Berührt: das neue Modul `game/core/audio/crowd.lua`, zwei Profilschlüssel (`crowd_events` in allen fünf Weltprofilen, `crowd_reaction` neu in Razorline Riot und Frostfire Run), `game/core/audio/session.lua` (ein Einhängepunkt und Entwicklerzeilen), `game/core/audio/ambience.lua` (der Entwicklerschalter der Anhebung), die Werkzeuge `world_mix.py` (Regeln R14 bis R16) und `content.py`, zwei neue Werkzeuge, Tests, Doku. **Kein** neuer Klang (die drei Jubel-Einzelklänge sind seit S4-09 registriert), **keine** Gameplay-, Sprint-1-, -2- oder -3-Datei, **kein** `game.project`. Der Vertrag mit Sprint 3 steht in `sprint3-audio-handoff.md`.
+
+### 18.1 Kurzfassung
+
+1. **Befund:** Sprint 3 gibt dem Ton **kein einziges Ereignis** (nur Zustand: die Zahl `session.cheer`, drei Rennfelder, einen Entwicklungshaken; Quellen und Nutzlasten in `sprint3-audio-handoff.md` §2). Die drei Jubel-Einzelklänge aus S4-09 waren registriert, aber **nichts löste sie aus**; die Menge reagierte nur in Iron Chorus (S4-22), in vier von fünf Welten sprangen die Tribünen **stumm**.
+2. **Änderung** (ein kleines Modul, Daten und Regeln, **kein** neuer Klang): `game/core/audio/crowd.lua` liest dieselben drei Rennzustände mit denselben Bedingungen wie `cheer.lua` (Start, letzte Runde, Ziel eines Menschen) und spielt je Kante **einen** Jubel; Pegel je Strecke im Profil (`crowd_events`, **fünf verschiedene Sätze**), gerechnet von `world_mix.py crowd` und gehalten von den neuen Regeln R14 (Decke: 4,5 dB unter dem Motor), R15 (Boden: nicht unter dem Bett der Zone) und R16 (Reihenfolge von Sprint 3). Dazu hebt der Schwall die Mengenschleife jetzt auch in Razorline Riot und Frostfire Run (Iron Chorus hatte es seit S4-22); in der Kathedrale und in Thunderforge nicht (die Menge liegt 6 bis 9 dB unter der Zone: unhörbar). **Überholen hat keinen Einzelklang** (kein Ereignis, kein zweiter Detektor im Ton): der Rückfall ist die Anhebung der Schleife über den Schwall.
+3. **Ereignissimulation** (die echten Module `cheer.lua`, `passes.lua`, `ambience.lua`, `crowd.lua`, 600 s, zwölf Karts, ein Überholen alle 3 s): **196 Überholungen** → der Schwall von Sprint 3 nimmt **69** an (sein eigenes Maß: einmal je 6 s), **0 Einzelklänge durch Überholen** (nur die drei Kanten: 3 gespielt), und die Stimmen sind **dieselben wie bei 20 Überholungen** (Mengenstimmen höchstens 2, alle Stimmen 3, in Frostfire 4); Co-op mit zwei Menschen und 392 Überholungen: 1 Start, 2 letzte Runden, 2 Ziele = 3 gespielt, 2 zusammengelegt, keine verloren. Differenztest gegen die echten Sprint-3-Module auf zwölf zufälligen Rennen (172 800 Bilder): dieselben Kanten im selben Bild. **22 von 22 Mutationen** des Moduls fallen auf.
+4. **5-Strecken-Smoke-Test** (echte Engine 1.14.1, ein Rennen mit zwölf Karts und drei Runden je Strecke, mit und ohne die Antwort im selben Build, zehn Läufe): **15 von 15 Kanten bekommen genau eine Antwort** im Bild der Kante (−9 bis −4 ms), **0** gehalten, zusammengelegt, zu weit, abgelehnt oder stumm, **0 Skriptfehler**, höchstens **1 Jubel zugleich**, Mengenstimmen höchstens 2 (Frostfire 3 für eine Sekunde: zwei Schleifen in der Blende, nicht vom Jubel), alle Stimmen höchstens 23 von 33. Der aufgenommene Mix hebt sich durch die Antwort **0,3 bis 0,9 dB** nach dem Start, **0,2 bis 0,8 dB** nach der letzten Runde und **0,9 bis 2,1 dB** nach dem Ziel (in den Bändern von 1 bis 4 kHz bis +8,6 dB): zu hören, aber nie vorn (die Decke R14). Der Audioschritt kostet nichts Messbares (0,46 bis 0,54 ms im Mittel, ohne Antwort 0,50 bis 0,65).
+5. **Offen:** **nicht gehört** (Hörsatz mit 30 Dateien liegt bereit, §18.6); Co-op und Riff-Rewind-Wiedergabe in der Engine `NOT TESTED` (Lua-Suite mit den echten Modulen: grün); ob der Jubel an die Zugänglichkeits-Optionen gebunden sein soll (S4-35); drei Anfragen an den Besitzer von Sprint 3 (H-1 bis H-3, `sprint3-audio-handoff.md` §6), keine nötig.
+6. **Status: PARTIAL** (alles Messbare belegt; Klangfarbe und Pegel brauchen dein Gehör).
+
+### 18.2 Ausgangslage (VERIFIED, Dateien und Code)
+
+| | Befund |
+|---|---|
+| Was Sprint 3 dem Ton gibt | **kein Ereignis**, nur Zustand: die Zahl `session.cheer`, drei Rennfelder (`race.go_serial`, `drivers[i].laps`, `drivers[i].finished`) und einen Entwicklungshaken der Tribünen (`crowd.lua` `M.log`). Alle Nutzlasten und Quellen: `sprint3-audio-handoff.md` §2 |
+| Die Jubel-Einzelklänge | `crowd_start_swell`, `crowd_last_lap_swell`, `crowd_finish_swell` (S4-09: je zwei Varianten, die abwechselnd spielen, 3,2 bis 4,0 s, −25,1 bis −29,2 LUFS, Spitze −12 dBFS, Registerpegel 0,6, eine Stimme, Kategorie `sfx`, Bank `race`; CC0-Aufnahmen L36, von dir als Schnitte gehört). **Bis S4-27 löste sie nichts aus** (`tests/test_asset_gate.py` hielt das fest) |
+| Die Menge bis S4-27 | nur Iron Chorus hob seine Schleife mit dem Schwall (S4-22); in Razorline Riot, Cathedral, Thunderforge und Frostfire sprangen die Tribünen (Sprint 3) **ohne** Ton |
+| Die Mengen-Schichten am Start und an der Linie (Modell, `world_mix.py table`) | Iron Chorus `crowd_stage` −37,5 LUFS (Bett −37,2); Razorline `crowd_stage` −38,1 bis −38,6 (Bett −37,1 bis −37,5); Cathedral `crowd_distant` −49,3 bis −51,8 (Bett −42,0 bis −44,4: **6 bis 9 dB unter dem Rest der Zone**); Thunderforge `crowd_distant` −53,3 (Bett −46,6: **6,7 dB unter dem Rest**); Frostfire `crowd_stage` −43,1 bis −44,1 (Bett −40,7 bis −42,1; sie ist dort die oberste Schicht) |
+| Die Strecken unterscheiden sich im Sprint-3-Profil | Stärke des Ziels 1,1 (Iron) gegen 0,8 (Razorline, Thunderforge, Frostfire) und 0,7 (Cathedral); Tribüne zur Linie 234 / 173 / 27 / 50 bis 61 / 211 m; Razorline hat zusätzlich den Schwall der Abkürzungslandung (0,9) |
+| Der Motor | `engine_low` −29,1 LUFS bei voller Last: die Decke für alles, was reagiert (R9, R14) |
+
+### 18.3 Befunde
+
+| Nr. | Befund | Beleg |
+|---|---|---|
+| F-1 | Drei registrierte Jubel-Klänge, die **nichts auslöst**; ein Rennen hat Start, letzte Runde und Ziel, und kein Ton antwortet | Test `test_asset_gate` bis S4-27; `grep` über `game/core` |
+| F-2 | In vier von fünf Welten **reagiert die Menge auf nichts** (auch nicht die Schleife) | Profile; S4-22 hatte nur Iron Chorus |
+| F-3 | **Sprint 3 hat kein Ereignis**, das der Ton abonnieren könnte: Start, Runde und Ziel sind Rennfelder, der Schwall eine Zahl ohne Art, die Gruppenreaktionen ein Entwicklungshaken, das Überholen eine Funktion mit eigenem Zustand (`passes.lua`) | `sprint3-audio-handoff.md` §2 |
+| F-4 | Eine Anhebung der Schleife ist in **Cathedral und Thunderforge unhörbar**: die Mengenschicht sitzt 6 bis 9 dB unter dem Rest der Zone, ein Schwall von 0,7 bis 0,8 hebt sie höchstens um 2,6 dB | `world_mix.py` (Tabelle in §18.2), Test `Profiles.test_the_lift_is_given_where_the_crowd_loop_can_be_heard` |
+| F-5 | Ein Überholen ist **nur als Schwall** zu erfahren (`session.cheer`, Sprint 3 begrenzt auf einmal je 6 s); ein zweiter Detektor im Ton ist ausgeschlossen (Matrix GM-AMB-07) | `passes.lua` Kopf; Matrix |
+| F-6 | Ein Jubel-Pegel braucht eine **Regel**: ohne sie wäre er eine Zahl nach Gefühl; die Decke ist der Motor (R14), der Boden das Bett der Zone, in der der Jubel zu hören ist (R15) | §18.4 |
+
+### 18.4 Änderungen
+
+**`game/core/audio/crowd.lua` (neu, 126 Zeilen).** Liest je Audioschritt dieselben drei Rennzustände mit denselben Bedingungen wie `cheer.lua` (`go_serial`, `laps`, `finished` eines Menschen) und spielt je Kante **einen** Jubel (`crowd_events` des Profils: ein Pegel je Ereignis). Regeln (Zahlen aus Sprint 3, wo es welche gibt): eine Kante einmal; je Art höchstens einmal in 20 s (`merged`); Abstand zum Hörer (voll bis 60 m, linear auf 0,25 bei 280 m, darüber stumm: `far`); Priorität Ziel 4 > Start 2 > letzte Runde 1 (`held`); höchstens 2 Jubel zugleich; nichts in der Pause und in der Riff-Rewind-Wiedergabe; der Zustand beim Anlegen zählt als gesehen. Entwicklerschalter `racing.audio_crowd=0|loop|oneshot` (nur Debug-Builds). Nichts wird zurückgeschrieben.
+
+**Profile** (`game/content/audio/worlds/*.json`, die `.lua` sind erzeugt: `presentation_assets.build()`):
+
+| Welt | `crowd_events` (Start / letzte Runde / Ziel) | `crowd_reaction` (Anhebung der Schleife) | warum so |
+|---|---|---|---|
+| Iron Chorus | 0,56 / 0,68 / 0,63 | **unverändert** (S4-22: `crowd_stage`, 0,5, höchstens 1,32) | die stärkste Arena (Sprint 3: Ziel 1,1) erreicht die Decke |
+| Razorline Riot | 0,49 / 0,61 / 0,60 | **neu**: `mw_crowd_stage`, 0,5, höchstens 1,3 | eine Menge von −38 LUFS, die Anhebung liegt höchstens +3,2 dB darüber (R9: ≥ 4,5 dB unter dem Motor) |
+| Cathedral Circuit | 0,37 / 0,48 / 0,47 | – (F-4) | die ruhigste Tribüne (Sprint 3: Ziel 0,7), ein leiser Jubel in einem leisen Bett |
+| Thunderforge | 0,38 / 0,50 / 0,50 | – (F-4) | wenig Menge am Start (`crowd_distant` 0,25 in `pit`), ein kleiner Jubel |
+| Frostfire Run | 0,43 / 0,54 / 0,54 | **neu**: `mw_crowd_stage`, 0,4, höchstens 1,5 | die Menge am Start ist dort die oberste Schicht, die Anhebung (+2,4 dB) ist zu hören |
+
+Die Pegel sind **nicht** frei gewählt: `world_mix.py crowd` rechnet sie aus, und `world_mix.py check` (R14 bis R16) hält sie:
+
+* **R14 (Decke):** die lauteste Variante des Jubels liegt mindestens **4,5 dB unter der Motorschleife** (−33,6 LUFS; dieselbe Zahl wie ein Akzent, R6, und die Anhebung, R9).
+* **R15 (Boden):** die Varianten liegen im Mittel nicht unter dem Bett der Zone, in der der Jubel zu hören ist: der Start in `pit`, die letzte Runde und das Ziel in der **ersten Kunstzone** der Strecke (`arena` / `arena` / `nave` / `start` / `start`; die Engine bestätigt es für alle fünf, §18.5).
+* **R16:** Ziel ≥ Start ≥ letzte Runde (Sprint 3 hat dieselbe Reihenfolge), jedes Ereignis ein Einzelklang der Bank `race` mit einer Stimme, nur die drei Ereignisse (kein `pass`).
+* **Die Rechnung:** der Gipfel des Ziels liegt zwischen dem Bett seiner Zone und der Decke, im Verhältnis der Sprint-3-Stärke der Strecke (Iron 1,0, Razorline/Thunderforge/Frostfire 0,73, Cathedral 0,64); Start und letzte Runde 1 dB je Rang darunter. Der Pegel ist der, bei dem die beiden Varianten (sie spielen abwechselnd: so hast du es in S4-09 entschieden) **im Mittel** auf dem Ziel liegen, begrenzt so, dass die lauteste die Decke hält.
+* **Die eine Stellgröße, die ein Ohr braucht:** `SWELL_STEP_DB` (1 dB je Rang). Alles andere ist aus Daten gerechnet.
+
+| Welt | Ereignis | Zone | Bett (Boden) | Ziel (LUFS, Mittel) | Pegel Profil | lauteste / mittlere / leiseste Variante (LUFS) |
+|---|---|---|---:|---:|---:|---|
+| Iron Chorus | Start | `pit` | -37.2 | -34.6 | 0.56 | -34.6 / -34.6 / -34.6 |
+| Iron Chorus | letzte Runde | `arena` | -37.2 | -35.6 | 0.68 | -34.2 / -35.6 / -37.0 |
+| Iron Chorus | Ziel | `arena` | -37.2 | -33.6 | 0.63 | -33.7 / -34.2 / -34.8 |
+| Razorline Riot | Start | `pit` | -37.5 | -35.7 | 0.49 | -35.7 / -35.7 / -35.7 |
+| Razorline Riot | letzte Runde | `arena` | -37.1 | -36.6 | 0.61 | -35.1 / -36.5 / -37.9 |
+| Razorline Riot | Ziel | `arena` | -37.1 | -34.6 | 0.60 | -34.1 / -34.6 / -35.2 |
+| Cathedral Circuit | Start | `pit` | -43.4 | -38.2 | 0.37 | -38.2 / -38.2 / -38.2 |
+| Cathedral Circuit | letzte Runde | `nave` | -42.0 | -38.7 | 0.48 | -37.2 / -38.6 / -40.0 |
+| Cathedral Circuit | Ziel | `nave` | -42.0 | -36.7 | 0.47 | -36.2 / -36.7 / -37.3 |
+| Thunderforge | Start | `pit` | -45.8 | -38.0 | 0.38 | -37.9 / -37.9 / -37.9 |
+| Thunderforge | letzte Runde | `start` | -43.4 | -38.3 | 0.50 | -36.9 / -38.3 / -39.7 |
+| Thunderforge | Ziel | `start` | -43.4 | -36.3 | 0.50 | -35.7 / -36.2 / -36.8 |
+| Frostfire Run | Start | `pit` | -42.1 | -37.0 | 0.43 | -36.9 / -36.9 / -36.9 |
+| Frostfire Run | letzte Runde | `start` | -40.7 | -37.6 | 0.54 | -36.2 / -37.6 / -39.0 |
+| Frostfire Run | Ziel | `start` | -40.7 | -35.6 | 0.54 | -35.0 / -35.5 / -36.1 |
+
+**`session.lua`:** `result.crowd=crowd.new(session)` (nil ohne Profilschlüssel), `crowd.step` nach `ambience.step`; Entwicklerzeilen (nur `racing.audio_state=1`): `AUDIO_CROWD` je Ereignis (Wanduhr, Rennuhr, Art, Fahrer, Klang, Pegel, Abstand, Ergebnis, Zone, Mengenstimmen) und `AUDIO_CROWD_COUNTS`. **`ambience.lua`:** die Anhebung der Schleife fragt `crowd.part("loop")` (Entwicklerschalter). **Werkzeuge:** `world_mix.py` (R14 bis R16, `crowd`, `capture --set KEY=VALUE`), `content.py` (`crowd_events`), `crowd_evidence.py`, `crowd_listen.py`.
+
+### 18.5 Messungen (VERIFIED)
+
+**Simulation** (`tests/audio_crowd.lua` §5, die echten Module, LuaJIT und Lua 5.4, 600 s Rennzeit zu 60 Bildern; ein Überholen alle 3 s gegen alle 30 s; die Abschnitte §1 bis §4 prüfen Kanten, Regeln und die Pegel gegen die Registry):
+
+| Strecke (Lua) | Überholungen (viel / wenig) | vom Schwall angenommen | Einzelklänge | Jubel zugleich | Mengenstimmen (viel / wenig) | alle Stimmen (viel / wenig) |
+|---|---|---|---:|---:|---|---|
+| Iron Chorus | 196 / 20 | 69 / 18 | 3 | 1 | 2 / 2 | 3 / 3 |
+| Razorline Riot | 196 / 20 | 69 / 18 | 3 | 1 | 2 / 2 | 3 / 3 |
+| Frostfire Run | 196 / 20 | 69 / 18 | 3 | 1 | 2 / 2 | 4 / 4 |
+| Iron Chorus, Zonenwechsel alle 20 s | 196 | 69 | 3 | 1 | 2 | 6 |
+| Iron Chorus, Co-op (zwei Menschen) | 392 | 69 | 3 gespielt, 2 zusammengelegt | 1 | 2 | 3 |
+
+Die Anhebung der Schleife bleibt in jedem Bild unter der Deckelung des Profils (`max`); sie steigt höchstens auf das **1,44fache** (Iron Chorus), **1,31fache** (Razorline), **1,25fache** (Frostfire) ihres Ruhepegels. Das Überholen wirkt **nur** über den Schwall und höchstens einmal je sechs Sekunden: zehnmal so viele Überholungen geben genau dieselben Stimmen.
+
+**Engine** (`tests/fixtures/crowd_engine_1_14_1.json`, erzeugt von `tools/audio_pipeline/crowd_evidence.py`): zehn Läufe, `world_mix.py capture --mode race` (zwölf Karts, drei Runden, die KI fährt den Spieler, Seed 731, Vulkan auf der Radeon 890M, OpenAL-Soft-`wave`-Aufnahme, kein Soundtrack), je Strecke **mit** der Antwort (Standard) und **ohne** sie (`--set racing.audio_crowd=0`, derselbe Build). Die Läufe eines Paares stimmen auf **0,000 s der Rennuhr** in Start, letzter Runde und Ziel überein (die KI ist deterministisch), also ist der Unterschied der Aufnahmen der Jubel und die Anhebung. Dieselbe Maschine lief nebenher mit einem fremden `llama-server`; die Läufe dauerten 267 bis 337 s Wanduhr.
+
+### A. Die Kanten und die Antworten (Engine, ein Rennen je Strecke)
+| Strecke | Ereignis | Kante (Rennuhr) | Zone | Stimme | Pegel (Profil) | Ergebnis | Versatz zur Kante |
+|---|---|---:|---|---|---:|---|---:|
+| Iron Chorus | Start | 0.0 s | pit | crowd_start_swell | 0.56 | played | -0.006 s |
+| Iron Chorus | letzte Runde | 150.4 s | arena | crowd_last_lap_swell | 0.68 | played | -0.007 s |
+| Iron Chorus | Ziel | 226.5 s | arena | crowd_finish_swell | 0.63 | played | -0.009 s |
+| Razorline Riot | Start | 0.0 s | pit | crowd_start_swell | 0.49 | played | -0.005 s |
+| Razorline Riot | letzte Runde | 158.8 s | arena | crowd_last_lap_swell | 0.61 | played | -0.007 s |
+| Razorline Riot | Ziel | 237.9 s | arena | crowd_finish_swell | 0.60 | played | -0.006 s |
+| Cathedral Circuit | Start | 0.0 s | pit | crowd_start_swell | 0.37 | played | -0.006 s |
+| Cathedral Circuit | letzte Runde | 196.7 s | nave | crowd_last_lap_swell | 0.48 | played | -0.005 s |
+| Cathedral Circuit | Ziel | 296.2 s | nave | crowd_finish_swell | 0.47 | played | -0.006 s |
+| Thunderforge | Start | 0.0 s | pit | crowd_start_swell | 0.38 | played | -0.005 s |
+| Thunderforge | letzte Runde | 201.6 s | start | crowd_last_lap_swell | 0.50 | played | -0.005 s |
+| Thunderforge | Ziel | 302.1 s | start | crowd_finish_swell | 0.50 | played | -0.004 s |
+| Frostfire Run | Start | 0.0 s | pit | crowd_start_swell | 0.43 | played | -0.006 s |
+| Frostfire Run | letzte Runde | 209.2 s | start | crowd_last_lap_swell | 0.54 | played | -0.004 s |
+| Frostfire Run | Ziel | 312.8 s | start | crowd_finish_swell | 0.54 | played | -0.006 s |
+
+### B. Stimmen, Ablehnungen, Fehler
+| Strecke | Jubel gespielt | Jubel zugleich (Spitze) | Mengenstimmen (Spitze) | alle Stimmen (Spitze) | abgelehnt (Gründe) | Skriptfehler | Audio-Schritt Mittel / p95 / Spitze (ms) |
+|---|---:|---:|---:|---:|---|---:|---|
+| Iron Chorus | 3 | 1 | 2 | 21 | 0/0/0/0/0 | 0 | 0.53 / 2.0 / 10.4 |
+| Razorline Riot | 3 | 1 | 2 | 16 | 0/0/0/0/0 | 0 | 0.52 / 2.0 / 10.6 |
+| Cathedral Circuit | 3 | 1 | 2 | 23 | 0/0/14/0/0 | 0 | 0.54 / 2.0 / 9.6 |
+| Thunderforge | 3 | 1 | 2 | 15 | 0/0/0/0/0 | 0 | 0.46 / 2.0 / 10.9 |
+| Frostfire Run | 3 | 1 | 3 | 18 | 0/0/8/0/0 | 0 | 0.50 / 2.0 / 12.2 |
+
+### C. Was der Jubel dem aufgenommenen Mix gibt (derselbe Build, dieselbe Saat; ohne gegen mit)
+| Strecke | Ereignis | Anstieg ohne (dB) | Anstieg mit (dB) | **Zugabe (dB)** | 3 s nach der Kante: mit / ohne (LUFS) | Bänder 500 Hz / 1 kHz / 2 kHz / 4 kHz (dB) |
+|---|---|---:|---:|---:|---|---|
+| Iron Chorus | Start | +5.8 | +6.7 | **+0.9** | -26.7 / -27.3 | +4.1 / +4.6 / +2.9 / +0.8 |
+| Iron Chorus | letzte Runde | -2.6 | -1.8 | **+0.8** | -26.8 / -27.2 | +1.1 / +2.4 / +1.9 / +2.6 |
+| Iron Chorus | Ziel | -5.9 | -3.8 | **+2.1** | -28.3 / -30.2 | +4.9 / +6.2 / +8.6 / +5.1 |
+| Razorline Riot | Start | +5.9 | +6.3 | **+0.4** | -26.7 / -27.5 | +2.5 / +4.1 / +2.8 / +2.1 |
+| Razorline Riot | letzte Runde | +2.5 | +2.7 | **+0.2** | -26.8 / -27.1 | +0.0 / +0.9 / +1.0 / +0.7 |
+| Razorline Riot | Ziel | -0.2 | +0.9 | **+1.1** | -28.6 / -29.8 | +1.2 / +3.6 / +7.1 / +3.6 |
+| Cathedral Circuit | Start | +5.5 | +5.8 | **+0.3** | -27.6 / -27.8 | +1.8 / +6.3 / +4.3 / +1.6 |
+| Cathedral Circuit | letzte Runde | +2.0 | +2.3 | **+0.3** | -27.0 / -27.3 | +0.4 / +1.2 / +1.0 / +0.3 |
+| Cathedral Circuit | Ziel | -2.2 | -1.3 | **+0.9** | -29.6 / -30.6 | +1.8 / +2.8 / +6.4 / +7.1 |
+| Thunderforge | Start | +5.9 | +6.4 | **+0.5** | -27.7 / -28.0 | +2.2 / +6.2 / +4.3 / +1.9 |
+| Thunderforge | letzte Runde | +0.8 | +1.3 | **+0.5** | -26.9 / -27.3 | +1.4 / +3.4 / +5.1 / +3.4 |
+| Thunderforge | Ziel | -2.1 | -1.1 | **+1.0** | -29.3 / -30.3 | +2.1 / +2.8 / +6.1 / +7.2 |
+| Frostfire Run | Start | +5.8 | +6.1 | **+0.3** | -27.3 / -27.8 | +2.1 / +5.4 / +3.5 / +1.3 |
+| Frostfire Run | letzte Runde | +0.2 | +0.7 | **+0.5** | -26.8 / -27.3 | +1.7 / +4.1 / +5.0 / +3.3 |
+| Frostfire Run | Ziel | -3.0 | -1.6 | **+1.4** | -29.1 / -30.5 | +2.3 / +3.6 / +4.8 / +5.1 |
+
+**Was die Läufe belegen**
+
+* **Eine Kante, eine Antwort.** Alle 15 Kanten (5 Strecken × Start, letzte Runde, Ziel) haben genau eine Zeile `AUDIO_CROWD`, alle `played`, im selben Bild wie die Zeile `RR_EV` des Spiels (−9 bis −4 ms); kein Duplikat, keine verlorene Kante (§A). Das Spiel setzt die Kante, der Ton liest sie.
+* **Die Zonen der Regel R15 stimmen**: der Start im `pit`, die letzte Runde und das Ziel in der **ersten Kunstzone** der Strecke (`arena`, `arena`, `nave`, `start`, `start`).
+* **Stimmen.** Nie mehr als **ein Jubel zugleich**; höchstens zwei Mengenstimmen (eine Schleife und ein Jubel); in Frostfire einmal drei, **eine Sekunde lang**: die Zone `pit` hat dort für eine Sekunde zwei Mengenschleifen (die Schicht und der Emitter `valhalla_hall`, `crowd_loops`), das ist die Blende des Zonenwechsels und nicht der Jubel. Alle Stimmen höchstens 23 von 33 (Spitze `voices.peak` des Laufs: Motoren, Reifen, Wetter, Menge). **Kein Jubel wurde je abgelehnt** (`denied_top` nennt keinen Jubel). Die Ablehnungen, die es gibt, sind alt und nicht vom Jubel: Cathedral `same_sound:mw_crowd_distant` 14 (die bekannte Wartezeit des Emitters auf die eine Stimme, S4-24/S4-25), Frostfire `same_sound:mw_furnace_steam` 8.
+* **Ein Mengen-Klang je Zone, wo die Zone eine hat** (R8 in der Engine): Iron Chorus und Razorline Riot haben in **jeder** Sekunde jeder Zone höchstens eine Mengenschleife.
+* **Der Jubel ist zu hören und nicht vorn.** Gegen den Lauf ohne die Antwort liegt der Mix drei Sekunden nach der Kante um **0,3 bis 0,9 dB** (Start), **0,2 bis 0,8 dB** (letzte Runde) und **0,9 bis 2,1 dB** (Ziel) höher, am meisten in Iron Chorus (Ziel +2,1) und in Frostfire (+1,4); in den Bändern von 1 bis 4 kHz, in denen die Stimmen der Menge sitzen, bis **+8,6 dB** (Iron Chorus, Ziel, 2 kHz). Das ist die Rechnung der Decke (R14: 4,5 dB unter dem Motor): der Jubel ergänzt, er überdeckt nichts. Der Start ist am wenigsten zu spüren: die Motoren heben den Mix dort schon ohne Jubel um 5,5 bis 5,9 dB; ob das genug ist, entscheidet das Ohr.
+* **Kosten.** Der ganze Audioschritt (`update_ms`, session.lua) liegt im Mittel bei **0,46 bis 0,54 ms mit** und 0,50 bis 0,65 ms ohne die Antwort (p95 2,0 ms in beiden): kein messbarer Aufwand, der Unterschied ist das Rauschen der fremden Last. `crowd.step` allein: 0,046 µs je Aufruf (LuaJIT, 2 Mio. Aufrufe, Mikromessung). Bildzeit und GPU: `NOT MEASURED`.
+* **Neustart mitten im Jubel** und **Co-op / Riff-Rewind-Wiedergabe in der Engine**: `NOT TESTED` (die Lua-Suite lässt das echte Modul neu starten und simuliert Co-op mit zwei Menschen und die Wiedergabe mit `rewind_playback`).
+* **Das Ziel eines Rennens und die Ergebnisseite.** Der Jubel des Ziels dauert bis 4 s; das Spiel pausiert die Bank `race`, sobald das Feld klassifiziert ist (`results_flow.lua`, `results_final`). In den fünf Läufen lagen zwischen dem Ziel des Menschen und dem Ende des Rennens (`phase finished`) **12 bis 35 s** (Frostfire 12,2 s, Thunderforge 16,8, Razorline 21,2, Iron Chorus 33,0, Cathedral 34,9): der Jubel wird dort nie abgeschnitten. Wie lange das Feld nach einem Menschen im Rennen bleibt, hängt von der Platzierung ab: fährt der Mensch als Letzter über die Linie, kann die Klassifizierung weniger als 4 s später folgen und der Jubel endet mit der Pause der Bank: `NOT MEASURED`.
+
+
+### 18.6 Hören (nicht gehört, nicht freigegeben)
+
+Der Hörsatz liegt außerhalb des Repositorys: `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/crowd-1/` (`crowd_listen.py`: je Strecke Start, letzte Runde, Ziel, **ohne** und **mit** der Antwort, aus 2,5 s vor bis 8 s nach der Kante, ein gemeinsamer Pegel für alle Dateien). Was zu hören ist, nicht zu messen: ob der Jubel zur Strecke passt (die Kathedrale klein, die Arena groß), ob Start, letzte Runde und Ziel unterscheidbar bleiben (die zwei Varianten wechseln ab, der Schnitt der letzten Runde ist der leiseste: Spreizung 2,8 dB), ob die Anhebung der Schleife in Razorline und Frostfire zu viel ist, und ob der Jubel auf dem Ziel einer Siegerrunde mit der Ergebnisseite (die Pause der Rennbank) nicht abbricht. **Ein Drehknopf:** `SWELL_STEP_DB` in `world_mix.py` (die Pegel folgen aus `world_mix.py crowd`; die Profile danach neu schreiben und `presentation_assets.build()`); ein Pegel je Welt ist eine Zahl im Profil.
+
+### 18.7 Tests (VERIFIED)
+
+| Prüfung | Befehl | Ergebnis |
+|---|---|---|
+| Lua-Suite `tests/audio_crowd.lua` (LuaJIT und Lua 5.4) | `python3 tools/validation/run_lua.py tests/audio_crowd.lua` | **PASS**: Kanten, Regeln, Pegel gegen die Registry, Differenz gegen `cheer.lua`/`crowd.lua` auf 12 Rennen, Ereignissimulation, Neustart, Schalter; die Ausgabe nennt die Simulationszahlen von §18.5 |
+| Mutationen des Moduls | 22 Änderungen von `crowd.lua`/`ambience.lua` (Kante je Bild, Off-by-one, ohne Abklingzeit, ohne Obergrenze, ohne Priorität, ohne Abstand, falscher Klang …), Lauf der Suite je Änderung (Arbeitsskript, nicht im Repository) | **22 von 22 fallen auf** (am Anfang waren 3 Überlebende: Obergrenze und gleiche Priorität waren im Ablauf nicht erreichbar, jetzt direkt getestet) |
+| `tests/test_audio_crowd.py` (22 Tests: Lua auf beiden Interpretern, die fünf Profile gleich der Rechnung, R14 bis R16 mit Gegenbeispielen, Profilprüfung, die Engine-Fixture) | `python -m unittest tests.test_audio_crowd` | **PASS** |
+| `tests/test_world_mix.py`, `tests/test_asset_gate.py`, `tests/test_audio_gap_matrix.py` | dieselbe Art | **PASS** (der Test der Registry, der die Jubel-Klänge „unverdrahtet“ festhielt, wurde auf „nur `crowd.lua` spielt sie“ umgestellt; der Arena-Test prüft jetzt die Kathedrale als Welt ohne Anhebung) |
+| Regeln R1 bis R16 für alle fünf Welten | `world_mix.py check <welt>` | **PASS** ×5 |
+| Matrixprüfung | `gap_matrix.py check` | **PASS** (GM-AMB-06 COVERED, GM-AMB-05/07 BLOCKED mit Rückfall, GM-AMB-08 DEFERRED) |
+| Build | `./tools/defold build` | **PASS** (5 min 19 s, mit den endgültigen Pegeln) |
+| Engine, 5 Strecken, zehn Läufe | `world_mix.py capture --mode race` (§18.9) | **PASS** (§18.5) |
+| Vollvalidierung | `./tools/validate` | **PASS** (2026-11-26, nach den endgültigen Änderungen: Validierung der Strecken, Lizenzen, Quell-Hashes, 505 Lua-Dateien, Weltkonfiguration und Spielablauf; Lua-Suite 141 Module; 1041 Python-Tests in 99 Dateien OK; 625 s Wanduhr. Der erste Lauf desselben Tages fand genau einen Fehler, den Registry-Test, der die Jubel-Klänge als unverdrahtet festhielt, siehe oben) |
+| Freeze-Beweis | die drei Befehle aus `00-scope-and-safety.md` §5 (Ausdruck um die neuen Dateien erweitert) | nur die bekannten Ausnahmen außerhalb der S4-Pfade (S4-E1 bis S4-E6, A-13); Gameplay-Zeile: `game.project` und `game/core/rewind/audio.lua` (S4-E4), nichts Neues |
+
+### 18.8 Risiken, Nicht-Gemessenes, Freigaben
+
+* **Nicht gehört.** Jede Aussage über Klang ist Zahl. Der Pegel folgt einer Rechnung (Decke, Boden, Stärke aus Sprint 3), deren einzige Stellgröße ein Ohr braucht (`SWELL_STEP_DB`, 1 dB je Rang); ob die Strecken richtig weit auseinanderliegen (das Ziel im Mittel der Varianten: Iron Chorus −34,2, Razorline −34,6, Frostfire −35,5, Thunderforge −36,2, Kathedrale −36,7 LUFS), ob der Jubel am Start genug Wirkung hat (+0,3 bis +0,9 dB) und ob die Anhebung der Schleife in Razorline und Frostfire (+3,2 und +2,4 dB) zu viel ist, entscheidet das Hören des Hörsatzes (§18.6).
+* **Die drei Kantenbedingungen sind kopiert, nicht geteilt.** Der Ton liest `go_serial`, `laps` und `finished` mit den Bedingungen von `cheer.lua`; ändert Sprint 3 eine davon, fällt `tests/audio_crowd.lua` §3 (Bild-für-Bild-Vergleich mit den echten Modulen) auf. Ein lesender Haken in `cheer.lua` (H-1) würde die Kopie ersparen; er liegt in Sprint-3-Besitz und ist nicht nötig, darum nicht angefragt als Bedingung.
+* **Die Kopplung an die Zugänglichkeits-Optionen** ist ungleich: die Anhebung der Schleife folgt dem Schwall und damit REDUCED STAGE FLASHES und REDUCED MOTION (auf 40 %), der Jubel-Einzelklang nicht. Ob ein Ton-Reiz an eine **visuelle** Option gebunden sein soll, ist deine Entscheidung (S4-35: eigene Audio-Option); nichts daran geändert (`sprint3-audio-handoff.md` §6 H-3).
+* **Der Jubel gehört nicht ins Rennen, solange die Bank pausiert** (Ergebnisseite): siehe §18.5 letzter Punkt.
+* **Die Herkunftskette der drei Aufnahmen** (L36, REVIEW) ist unverändert: sie sind seit S4-09 mit deiner Zustimmung im Spiel; dieses Paket macht sie hörbar, es fügt keine Quelle hinzu.
+* **Überholen, Donner, Flammentürme, Meisterschaft:** nicht abgebildet (§18.3 F-5, `sprint3-audio-handoff.md` §5 und §6): ein Einzelklang für das Überholen oder den Donner braucht ein Ereignis oder eine Zeitmarke aus Sprint 3 (H-1, H-2), der Pyro-Schlag wartet auf dein Hören (§12).
+* **Co-op:** der Abstand zum Hörer (Kart 1) und die Zusammenlegung der Jubel (20 s) sind nur in der Lua-Suite belegt; die zweite Kamera hört denselben Mix.
+* **Freigaben:** keine nötig. `game.project`, App-Manifeste, Sprint-1/2/3-Dateien und Gameplay-Code sind unberührt (Freeze-Beweis: nur die bekannten Ausnahmen S4-E1 bis S4-E6 und A-13 außerhalb der Audio-Pfade; kein neuer Eintrag). Es entsteht kein Klang und keine Komponente.
+
+### 18.9 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py crowd            # die Rechnung der Pegel
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py check <welt>     # R1 bis R16
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/audio_crowd.lua
+.cache/ui-qa/bin/python -m unittest tests.test_audio_crowd tests.test_world_mix
+./tools/defold build
+for t in iron_chorus razorline_riot cathedral_of_ash machine_reign frostfire_run; do
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track $t --mode race --out build/s427/after_${t}_race
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track $t --mode race --set racing.audio_crowd=0 --out build/s427/before_${t}_race
+done
+.cache/ui-qa/bin/python tools/audio_pipeline/crowd_evidence.py fixture --track iron_chorus=build/s427/after_iron_chorus_race:build/s427/before_iron_chorus_race ... --out tests/fixtures/crowd_engine_1_14_1.json
+.cache/ui-qa/bin/python tools/audio_pipeline/crowd_listen.py --track iron_chorus=<nachher>:<vorher> ... --out ~/dev/github/game-audio-forge/output/riff-racers-s4/listening/crowd-1
+```
+
+Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`capture` verweigert sonst mit `BLOCKED`; der Bildschirm sperrte sich in dieser Sitzung etwa alle zehn bis zwölf Minuten, die Läufe warteten jeweils auf die Entsperrung). **Rollback:** den Commit zurücknehmen. Nur die Daten: `git checkout <Basis> -- game/content/audio/worlds/ docs/engineering/audio-sprint-4/world-mix/cathedral_of_ash.planned.json` (ohne `crowd_events` baut `crowd.new` kein Modul, ohne `crowd_reaction` hebt `ambience.lua` nichts: der Code greift nur mit den Schlüsseln); den Code: `git checkout <Basis> -- game/core/audio/session.lua game/core/audio/ambience.lua` und `game/core/audio/crowd.lua` löschen (dann muss `tests/test_asset_gate.py` auf den Stand vor S4-27 zurück). Der Hörsatz in `listening/crowd-1/` liegt außerhalb des Repositorys und kann gelöscht werden.

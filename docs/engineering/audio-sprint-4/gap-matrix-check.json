@@ -938,10 +938,10 @@
    "trigger_verified": true
   },
   {
-   "candidate": "yes",
-   "coverage": "PARTIAL",
+   "candidate": "no",
+   "coverage": "COVERED",
    "gap_id": "GM-AMB-06",
-   "priority": "P1",
+   "priority": "-",
    "trigger_detail": [
     "src:game/core/environment/cheer.lua::go_serial -> found in game/core/environment/cheer.lua",
     "json:game/content/foundation/vfx.json::tracks -> 1 of 1 file(s) carry a non-empty \"tracks\""
@@ -1030,15 +1030,15 @@
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 34,
+   "COVERED": 35,
    "DEFERRED": 11,
    "GAP": 5,
-   "PARTIAL": 7
+   "PARTIAL": 6
   },
   "by_priority": {
-   "-": 34,
+   "-": 35,
    "P0": 2,
-   "P1": 6,
+   "P1": 5,
    "P2": 17
   },
   "candidates_conditional": [
@@ -1047,7 +1047,6 @@
   "candidates_yes": [
    "GM-PIT-05",
    "GM-PIT-06",
-   "GM-AMB-06",
    "GM-MUS-02",
    "GM-MUS-03"
   ],
@@ -1055,7 +1054,7 @@
    "GM-PIT-05",
    "GM-PIT-06"
   ],
-  "planned_candidate_pieces": 15,
+  "planned_candidate_pieces": 12,
   "registry_ids": 97,
   "registry_ids_unmapped": [],
   "rows": 59
