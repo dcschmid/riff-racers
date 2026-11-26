@@ -2,7 +2,7 @@
 local audio=require "game.core.audio.service"
 local bank_loader=require "game.core.audio.music_banks"
 local registry=require "game.content.audio.music"
-local M={}
+local M={RETIRE=.2}        -- S4-29: a restart of the playing cue lets the old voice fade out over this many seconds (it was stopped at once: a hard cut); 0 = the old behaviour
 local function valid(voice) return voice and audio.voices.active[voice.handle.serial]==voice.handle end
 local function stop(voice) if voice then audio.stop_loop(voice.handle) end end
 local function retire_outgoing(state)
@@ -12,7 +12,7 @@ local function retire_outgoing(state)
 end
 function M.new(prefix) return {banks=bank_loader.new(prefix),request=0,mix=1,energy=1,duck=1} end
 function M.cancel(state)
-    state.request=state.request+1;state.destination=nil;bank_loader.cancel(state.banks)
+    state.request=state.request+1;state.destination=nil;state.restart=nil;bank_loader.cancel(state.banks)
 end
 function M.clean(state)
     local keep={}
@@ -24,14 +24,26 @@ function M.clean(state)
     bank_loader.retain(state.banks,keep)
 end
 function M.reserve(state,id) state.preload=registry.cues[id] and registry.cues[id].bank end
-function M.play(state,id,gain,seconds,callback,restart)
+-- `options` (S4-29, optional): `entry` = seconds into the file the cue is entered at (the engine's start_time: the cue's local clock starts there), `law` = "power" for a cross-fade of equal POWER
+-- (sqrt weights: two different recordings keep their loudness through the fade; the default is the complementary cosine of amplitudes, which dips by up to 3 dB for two that are not the same signal).
+function M.play(state,id,gain,seconds,callback,restart,options)
     local cue=registry.cues[id];if not cue then return false end
-    if state.current and state.current.id==id and valid(state.current) then
-        if not restart then
-            state.current.gain=gain;if callback then callback(state.current) end;return true
-        end
-        stop(state.current);state.current=nil
+    local playing=state.current and valid(state.current) and state.current or nil
+    if playing and playing.id==id and not restart then
+        playing.gain=gain;if callback then callback(playing) end;return true
     end
+    -- a restart of a sound that is playing (the current cue, or the one a fade is still taking out: a sound has ONE voice, the new one could not start beside it)
+    if restart and M.RETIRE>0 and ((playing and playing.id==id) or (state.outgoing and state.outgoing.id==id and valid(state.outgoing))) then
+        -- (S4-29) the old voice(s) fade out first (RETIRE seconds), THEN the new one starts and fades in; no hard cut of a loud voice
+        M.retire(state)
+        state.request=state.request+1
+        state.restart={id=id,gain=gain,seconds=seconds,callback=callback,options=options}
+        state.destination={id=id,bank=cue.bank}
+        return true
+    end
+    if playing and playing.id==id then stop(playing);state.current=nil end
+    state.restart=nil
+    options=options or {}
     state.request=state.request+1;local request=state.request
     state.destination={id=id,bank=cue.bank}
     bank_loader.ensure(state.banks,cue.bank,function(ready)
@@ -42,15 +54,24 @@ function M.play(state,id,gain,seconds,callback,restart)
         state.destination=nil
         -- A rapid request can retire an older fade before starting a new one.
         retire_outgoing(state)
-        local handle=audio.play_music(id,state,{gain=0})
+        local handle=audio.play_music(id,state,{gain=0,start_time=options.entry})
         if not handle then M.clean(state);return end
         state.outgoing=state.current
-        state.current={id=id,bank=cue.bank,handle=handle,gain=gain,time=0,duration=cue.duration,loop=cue.loop,weight=0}
-        state.fade={time=0,duration=seconds or .8,start_weight=state.outgoing and state.outgoing.weight or 1}
+        state.current={id=id,bank=cue.bank,handle=handle,gain=gain,time=options.entry or 0,duration=cue.duration,loop=cue.loop,weight=0}
+        state.fade={time=0,duration=seconds or .8,start_weight=state.outgoing and state.outgoing.weight or 1,law=options.law}
         if callback then callback(state.current) end
         M.clean(state)
     end)
     return true
+end
+-- The playing voices fade out and stop (a restart): `state.retiring` holds them until their fade is over, then `update` starts what was asked for.
+function M.retire(state)
+    state.retiring=state.retiring or {}
+    for _,voice in ipairs({state.current or false,state.outgoing or false}) do
+        if voice then state.retiring[#state.retiring+1]={voice=voice,time=0,start=voice.weight or 1} end
+    end
+    if state.current and state.menu==state.current then state.menu=nil end
+    state.current,state.outgoing,state.fade=nil,nil,nil
 end
 function M.overlay(state,id,gain)
     local cue=registry.cues[id]
@@ -84,6 +105,7 @@ end
 function M.pause(state,paused)
     state.paused=paused
     for _,v in ipairs({state.current or false,state.outgoing or false,state.sting or false}) do if v then audio.pause_voice(v.handle,paused) end end
+    for _,r in ipairs(state.retiring or {}) do audio.pause_voice(r.voice.handle,paused) end
 end
 function M.leave_context(state)
     M.cancel(state)
@@ -94,6 +116,8 @@ end
 function M.stop(state)
     M.cancel(state)
     stop(state.current);stop(state.outgoing);stop(state.menu);stop(state.sting)
+    for _,r in ipairs(state.retiring or {}) do stop(r.voice) end
+    state.retiring,state.restart=nil,nil
     state.current,state.outgoing,state.menu,state.fade=nil,nil,nil,nil
     state.sting=nil;state.paused=false;state.preload=nil;M.clean(state)
 end
@@ -113,12 +137,29 @@ function M.update(state,dt)
     end
     local duck=state.sting and 10^(-3/20) or 1
     state.sting_duck=(state.sting_duck or 1)+(duck-(state.sting_duck or 1))*(1-math.exp(-dt/.12))
+    -- (S4-29) the voices of a restart fade out; when the last one is gone the new cue starts (one voice per sound: it could not start before)
+    local retiring=state.retiring
+    if retiring and #retiring>0 then
+        for i=#retiring,1,-1 do
+            local r=retiring[i];r.time=r.time+dt
+            local k=math.min(1,r.time/M.RETIRE)
+            r.voice.weight=r.start*(.5+.5*math.cos(math.pi*k))
+            audio.set_loop_gain(r.voice.handle,r.voice.gain*r.voice.weight*state.mix*state.energy*state.duck*(state.sting_duck or 1))
+            if k>=1 then stop(r.voice);table.remove(retiring,i) end
+        end
+        if #retiring==0 then
+            local again=state.restart;state.restart=nil;state.destination=nil
+            if again then M.play(state,again.id,again.gain,again.seconds,again.callback,false,again.options) end
+        end
+    end
     local fade=state.fade
     if fade then
         fade.time=math.min(fade.duration,fade.time+dt)
         local k=.5-.5*math.cos(math.pi*fade.time/fade.duration)
-        if state.current then state.current.weight=k end
-        if state.outgoing then state.outgoing.weight=(1-k)*fade.start_weight end
+        local into,out=k,1-k
+        if fade.law=="power" then into,out=math.sqrt(k),math.sqrt(1-k) end        -- (S4-29) equal power: the sum of the two squared weights is 1 all the way
+        if state.current then state.current.weight=into end
+        if state.outgoing then state.outgoing.weight=out*fade.start_weight end
         if fade.time>=fade.duration then
             if state.outgoing and state.outgoing==state.menu then audio.pause_voice(state.menu.handle,true)
             else stop(state.outgoing) end

@@ -111,6 +111,18 @@ def check(root, runtime=True):
             duration=(continuous.get('region',[0,0])[1]-continuous.get('region',[0,0])[0])
             if type(marker) not in (int,float) or not math.isfinite(marker) or not 0 <= marker < duration:
                 errors.append('invalid cue-local transition marker: '+key)
+        markers=track.get('transition_markers',[])
+        if any(b<=a for a,b in zip(markers,markers[1:]) if type(a) in (int,float) and type(b) in (int,float)): errors.append('transition markers must ascend: '+key)
+        # S4-29: where the final-lap cue is entered, how much louder it plays than the race song (dB) and where the race song is re-entered when the cue ends before the lap does
+        fin=config['cues'].get(track.get('final_lap'),{})
+        fin_length=(fin.get('region',[0,0])[1]-fin.get('region',[0,0])[0]) if fin else 0
+        num=lambda v:type(v) in (int,float) and math.isfinite(v)
+        if 'final_lap_entry' in track and (not num(track['final_lap_entry']) or not 0<=track['final_lap_entry']<=max(0,fin_length-10)): errors.append('invalid final lap entry: '+key)
+        if 'final_lap_trim_db' in track and (not num(track['final_lap_trim_db']) or not -6<=track['final_lap_trim_db']<=6): errors.append('invalid final lap trim: '+key)
+        if track.get('final_lap_return') is not None and 'final_lap_return' in track:
+            continuous=config['cues'].get(track.get('continuous'),{})
+            length=(continuous.get('region',[0,0])[1]-continuous.get('region',[0,0])[0])
+            if not num(track['final_lap_return']) or not 0<=track['final_lap_return']<length-10: errors.append('invalid final lap return: '+key)
     for key, world in config['worlds'].items():
         for required in ('menu_music','results_music'):
             if world.get(required) not in config['cues']: errors.append('missing world music: '+key+' '+required)

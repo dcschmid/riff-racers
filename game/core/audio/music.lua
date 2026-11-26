@@ -20,9 +20,25 @@ local function new_plan(name)
     end
     return plan
 end
+-- S4-29: the switch to the final-lap cue and the way back. The numbers are tools/audio_pipeline/final_lap_plan.py's (the data per track is in music.json): the earliest and the latest switch after the hook, the
+-- fade (equal power), the gain. `racing.music_final=old` (development only, inert in a release) restores the S4-09 behaviour in the SAME build, for before/after recordings: a fixed 2 s wait, the cosine
+-- cross-fade of amplitudes, the cue from its start at its own gain, a return to the song's start, a restart that cuts the old voice at once.
+M.FINAL_MIN_WAIT,M.FINAL_MAX_WAIT,M.FINAL_FADE,M.FINAL_GAIN=1.0,6.0,.8,.8
+local function legacy() if M.legacy==nil then M.legacy=require("game.core.build_info").dev_config("racing.music_final","new")=="old";player.RETIRE=M.legacy and 0 or player.RETIRE end return M.legacy end
+-- A marker (seconds on the cue's own looping clock) crossed in the last update, from `previous` to `now`, the clock wrapping at `length`.
+local function crossed(markers,previous,now,length)
+    local hit
+    for _,t in ipairs(markers) do
+        local passed
+        if now>=previous then passed=t>previous and t<=now else passed=t>previous or t<=now end
+        if passed then hit=t end
+    end
+    return hit
+end
+local function record() return require("game.core.build_info").dev_config("racing.audio_state","0")=="1" end
 local function world(id) return registry.worlds[id or M.world_id] end
-local function play(id,gain,fade,callback,restart)
-    return M.state and player.play(M.state,id,gain,fade,callback,restart)
+local function play(id,gain,fade,callback,restart,options)
+    return M.state and player.play(M.state,id,gain,fade,callback,restart,options)
 end
 local function reset_context(preserve)
     local record=require("game.core.build_info").dev_config("racing.audio_state","0")=="1"      -- dev recorder (S4-21): the ducks that a torn-down race leaves behind, and that this reset clears
@@ -32,6 +48,7 @@ local function reset_context(preserve)
         if preserve then player.leave_context(M.state) else player.stop(M.state) end
     end
     M.plan_in=nil                                      -- (S4-28) no race any more: the plan goes to OUT
+    M.switch_t=nil
     M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={};M.sting_seen={}
     M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
@@ -82,13 +99,15 @@ end
 function M.enter_final_lap()
     if M.mode~="race" or M.final then return end
     M.final=true;M.mode="final";M.final_energy=1
-    local w=world();if w then player.reserve(M.state,w.results_music) end
+    local w=world()
     local track=registry.tracks[M.race_id]
     -- Missing optional content keeps the current phrase; do not restart the main song. (S4-28: the decision is the state plan's route FINAL_LAP, `keep` where the track has no registered final-lap cue of its own)
     local route=states.route("FINAL_LAP",{track=track,cues=registry.cues});M.route_gap=route.missing
     if route.cue then
-        M.final_pending={cue=route.cue,wait=2}
-    end
+        M.final_pending={cue=route.cue,age=0,wait=2}
+        -- (S4-29) the cue's bank is loaded FIRST (the switch only starts on a marker once the bank is resident: the cue then starts in the same update, not a load later); the results bank after the switch
+        player.reserve(M.state,route.cue)
+    elseif w then player.reserve(M.state,w.results_music) end
 end
 function M.play_results_music(world_id)
     local w=world(world_id);if not w or not M.state then return end
@@ -153,16 +172,42 @@ function M.update(dt)
         end
     end
     if M.final_pending and current then
-        local request=M.final_pending;request.wait=request.wait-dt
-        local boundary=false
-        local markers=cue(current.id).transition_markers or registry.tracks[M.race_id].transition_markers or {}
-        for _,t in ipairs(markers) do
-            if current.time>=t and current.time-dt<t or current.loop and current.time<dt and t==0 then boundary=true end
+        local request=M.final_pending;request.age=request.age+dt
+        local track=registry.tracks[M.race_id]
+        local go,marker
+        if legacy() then
+            -- the S4-09 rule: a fixed 2 s wait (the markers were empty), the cue from its start
+            request.wait=request.wait-dt
+            go=request.wait<=0
+        else
+            -- the new rule: the first MARKER (a downbeat of the race song where its level fits the cue's entry: music.json) after FINAL_MIN_WAIT, once the cue's bank is resident; else FINAL_MAX_WAIT
+            local resident=M.state.banks.loaded[cue(request.cue).bank]
+            if request.age>=M.FINAL_MIN_WAIT and current.loop and current.duration>0 then
+                local markers=cue(current.id).transition_markers or track.transition_markers or {}
+                marker=crossed(markers,(current.time-dt)%current.duration,current.time,current.duration)
+            end
+            go=(marker and resident) and true or (request.age>=M.FINAL_MAX_WAIT and (resident or request.age>=M.FINAL_MAX_WAIT+2))
+            request.resident=resident
         end
-        if boundary or request.wait<=0 then M.final_pending=nil;play(request.cue,.8,.8) end
+        if go then
+            M.final_pending=nil
+            local entry=not legacy() and track.final_lap_entry or 0
+            local trim=not legacy() and track.final_lap_trim_db or 0
+            if record() then print(string.format("MUSIC_FINAL %.3f,%s,%s,marker=%s,age=%.2f,time=%.3f,resident=%s,entry=%.1f,trim=%.1f",socket and socket.gettime() or 0,tostring(M.race_id),request.cue,tostring(marker),request.age,current.time,tostring(request.resident~=nil and request.resident~=false),entry,trim)) end
+            play(request.cue,M.FINAL_GAIN*10^(trim/20),M.FINAL_FADE,function()
+                local w=world();if w and M.state then player.reserve(M.state,w.results_music) end          -- the results bank loads after the switch
+                M.switch_t=0
+                if record() then print(string.format("MUSIC_FINAL_STARTED %.3f,%s,entry=%.1f",socket and socket.gettime() or 0,request.cue,entry)) end
+            end,false,{entry=entry,law=not legacy() and "power" or nil})
+        end
     end
     if current and not current.loop and current.time>=current.duration-(M.mode=="menu" and .8 or 2) and not M.state.destination then
-        if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,.8,1)
+        if M.mode=="race" or M.mode=="final" then
+            -- (S4-29) the final-lap cue ends before the lap does (Frostfire: 60 s against a lap of 104 s): back to the race song AT a downbeat where it is loud (`final_lap_return`), in an equal-power fade, not at the song's start
+            local track=registry.tracks[M.race_id]
+            local back=not legacy() and track.final_lap_return or nil
+            if record() then print(string.format("MUSIC_FINAL_BACK %.3f,%s,entry=%.3f,cue_time=%.2f",socket and socket.gettime() or 0,tostring(M.race_id),back or 0,current.time)) end
+            play(track.main,.8,1,nil,false,back and {entry=back,law="power"} or nil)
         elseif M.mode=="preview" then M.stop_preview()
         elseif M.mode=="results" then play(world().results_music,.65,.8)
         elseif M.mode=="menu" then M.menu_cue=world().results_music;play(M.menu_cue,.65,.8) end
@@ -176,6 +221,29 @@ function M.update(dt)
     if M.mode=="results" and current and not M.state.sting
         and not M.state.fade and not M.state.destination and #M.stingers>0 then
         local id=table.remove(M.stingers,1);player.overlay(M.state,id,.65)
+    end
+end
+-- S4-29, development only (racing.music_script="p30:restart,2:restart,s0.3:pause,s2.3:resume"; seconds on the coordinator's clock after the plan entered RACE (`p`), after it entered FINAL_LAP (no letter),
+-- after the final-lap cue STARTED (`s`)): scripted restarts, pauses and resumes at a chosen moment of the race and in the middle of the final-lap transition, for recordings in the real engine. The steps run in
+-- the order of the list. Inert in a release (dev_config returns the empty default there).
+local function parse_script(text)
+    local list={}
+    for since,t,action in tostring(text or ""):gmatch("([ps]?)([%d%.]+):(%a+)") do list[#list+1]={t=tonumber(t),action=action,since=since} end
+    return #list>0 and list or nil
+end
+local function run_script(dt)
+    local name=M.plan and M.plan.name
+    if name=="RACE" or name=="CHASE" then M.script_p=(M.script_p or 0)+dt end
+    if name=="FINAL_LAP" then M.script_t=M.script_t+dt end
+    if M.switch_t then M.switch_t=M.switch_t+dt end
+    local step=M.script[M.script_i]
+    while step do
+        local clock=step.since=="p" and M.script_p or step.since=="s" and M.switch_t or step.since=="" and M.script_t
+        if not clock or clock<step.t then break end
+        M.script_i=M.script_i+1
+        if record() then print(string.format("MUSIC_SCRIPT %.3f,%s,%.2f",socket and socket.gettime() or 0,step.action,clock)) end
+        if step.action=="restart" then M.restart_music() elseif step.action=="pause" then M.pause(true) elseif step.action=="resume" then M.pause(false) end
+        step=M.script[M.script_i]
     end
 end
 function M.init(prefix,world_id,clock)
@@ -201,6 +269,8 @@ function M.init(prefix,world_id,clock)
     audio.hooks.duck=function(d) M.duck(d.seconds,d.reason,d.active) end
     audio.hooks.plan=function(d) M.plan_in=d.input end          -- (S4-28) what the race session publishes each audio step; a plain table, read only
     M.plan=new_plan("OUT");M.plan_in=nil;M.race_paused=false             -- (the app starts outside a race)
+    M.legacy=nil;legacy()                                                  -- (S4-29) the development switch of the final-lap transition is read once
+    M.script=parse_script(require("game.core.build_info").dev_config("racing.music_script",""));M.script_t,M.script_i=0,1
 end
 function M.finalize()
     M.executing=true;M.stop_music();M.executing=false
@@ -234,5 +304,6 @@ function M.update(dt)
     local input=M.plan_in
     if not input and M.mode~="race" and M.mode~="final" then input=NO_RACE end
     if M.plan and input then states.step(M.plan,input,math.min(dt,.25),M.race_paused) end
+    if M.script and M.script_i<=#M.script then run_script(dt) end
 end
 return M

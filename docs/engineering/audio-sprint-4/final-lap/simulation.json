@@ -1,0 +1,255 @@
+{
+ "count": 40,
+ "schema": "rr-final-lap-simulation/1",
+ "seed": 731,
+ "tracks": {
+  "cathedral_of_ash": {
+   "new": {
+    "bass_jump_db": {
+     "median": 3.7,
+     "worst": 7.4
+    },
+    "dip_db": {
+     "median": -0.0,
+     "worst": 0.9
+    },
+    "jump_db": {
+     "median": 3.1,
+     "worst": 5.2
+    },
+    "places": 39
+   },
+   "old": {
+    "bass_jump_db": {
+     "median": 5.2,
+     "worst": 27.2
+    },
+    "dip_db": {
+     "median": 1.2,
+     "worst": 2.3
+    },
+    "jump_db": {
+     "median": 4.2,
+     "worst": 21.8
+    },
+    "places": 40
+   },
+   "power": {
+    "bass_jump_db": {
+     "median": 5.2,
+     "worst": 27.2
+    },
+    "dip_db": {
+     "median": -0.2,
+     "worst": 1.4
+    },
+    "jump_db": {
+     "median": 4.2,
+     "worst": 21.8
+    },
+    "places": 40
+   },
+   "power+entry+trim": {
+    "bass_jump_db": {
+     "median": 4.6,
+     "worst": 26.6
+    },
+    "dip_db": {
+     "median": -0.1,
+     "worst": 1.5
+    },
+    "jump_db": {
+     "median": 3.6,
+     "worst": 21.2
+    },
+    "places": 40
+   }
+  },
+  "frostfire_run": {
+   "new": {
+    "bass_jump_db": {
+     "median": 3.4,
+     "worst": 4.5
+    },
+    "dip_db": {
+     "median": 4.3,
+     "worst": 4.9
+    },
+    "jump_db": {
+     "median": 2.1,
+     "worst": 2.8
+    },
+    "places": 38
+   },
+   "old": {
+    "bass_jump_db": {
+     "median": -10.0,
+     "worst": -10.7
+    },
+    "dip_db": {
+     "median": -7.6,
+     "worst": -7.3
+    },
+    "jump_db": {
+     "median": -10.2,
+     "worst": -10.8
+    },
+    "places": 40
+   },
+   "power": {
+    "bass_jump_db": {
+     "median": -10.0,
+     "worst": -10.7
+    },
+    "dip_db": {
+     "median": -7.6,
+     "worst": -7.6
+    },
+    "jump_db": {
+     "median": -10.2,
+     "worst": -10.8
+    },
+    "places": 40
+   },
+   "power+entry+trim": {
+    "bass_jump_db": {
+     "median": 3.2,
+     "worst": 3.9
+    },
+    "dip_db": {
+     "median": 4.3,
+     "worst": 5.2
+    },
+    "jump_db": {
+     "median": 2.2,
+     "worst": 2.6
+    },
+    "places": 40
+   }
+  },
+  "machine_reign": {
+   "new": {
+    "bass_jump_db": {
+     "median": 2.0,
+     "worst": 6.3
+    },
+    "dip_db": {
+     "median": 5.1,
+     "worst": 5.7
+    },
+    "jump_db": {
+     "median": -1.7,
+     "worst": -3.8
+    },
+    "places": 40
+   },
+   "old": {
+    "bass_jump_db": {
+     "median": -1.8,
+     "worst": 4.1
+    },
+    "dip_db": {
+     "median": 6.1,
+     "worst": 6.2
+    },
+    "jump_db": {
+     "median": -5.3,
+     "worst": -6.4
+    },
+    "places": 40
+   },
+   "power": {
+    "bass_jump_db": {
+     "median": -1.8,
+     "worst": 4.1
+    },
+    "dip_db": {
+     "median": 4.9,
+     "worst": 5.6
+    },
+    "jump_db": {
+     "median": -5.3,
+     "worst": -6.4
+    },
+    "places": 40
+   },
+   "power+entry+trim": {
+    "bass_jump_db": {
+     "median": 0.6,
+     "worst": 6.5
+    },
+    "dip_db": {
+     "median": 5.4,
+     "worst": 5.8
+    },
+    "jump_db": {
+     "median": -2.9,
+     "worst": -4.0
+    },
+    "places": 40
+   }
+  },
+  "razorline_riot": {
+   "new": {
+    "bass_jump_db": {
+     "median": 1.3,
+     "worst": 1.9
+    },
+    "dip_db": {
+     "median": 3.6,
+     "worst": 3.6
+    },
+    "jump_db": {
+     "median": -0.2,
+     "worst": -1.0
+    },
+    "places": 37
+   },
+   "old": {
+    "bass_jump_db": {
+     "median": 2.2,
+     "worst": 6.7
+    },
+    "dip_db": {
+     "median": 2.7,
+     "worst": 3.6
+    },
+    "jump_db": {
+     "median": 0.8,
+     "worst": 9.0
+    },
+    "places": 40
+   },
+   "power": {
+    "bass_jump_db": {
+     "median": 2.2,
+     "worst": 6.7
+    },
+    "dip_db": {
+     "median": 2.7,
+     "worst": 3.6
+    },
+    "jump_db": {
+     "median": 0.8,
+     "worst": 8.9
+    },
+    "places": 40
+   },
+   "power+entry+trim": {
+    "bass_jump_db": {
+     "median": 1.3,
+     "worst": 5.8
+    },
+    "dip_db": {
+     "median": 3.6,
+     "worst": 3.6
+    },
+    "jump_db": {
+     "median": -0.1,
+     "worst": 8.0
+    },
+    "places": 40
+   }
+  }
+ }
+}

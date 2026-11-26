@@ -64,9 +64,13 @@ class Registry(unittest.TestCase):
         for key in ('results_music', 'victory_sting', 'garage_music', 'championship_music', 'podium_music', 'champion_music', 'menu_music', 'rewind_music'):
             self.assertIn(world[key], self.music['cues'], key)
 
-    def test_the_transition_markers_are_empty_so_the_wait_is_always_two_seconds(self):
+    def test_the_transition_markers_exist_exactly_where_a_final_lap_cue_does(self):
+        """S4-28 pinned the markers EMPTY (the wait was always two seconds); S4-29 fills them (tests/test_final_lap.py checks what is in them): a track with a cue has markers, a track without has none."""
         for name, track in self.music['tracks'].items():
-            self.assertEqual([], track['transition_markers'], name)
+            if track.get('final_lap') and track['final_lap'] != track['main']:
+                self.assertTrue(track['transition_markers'], name)
+            else:
+                self.assertEqual([], track['transition_markers'], name)
 
 
 FIXTURE = ROOT / 'tests/fixtures/music_state_engine_1_14_1.json'

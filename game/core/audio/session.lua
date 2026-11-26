@@ -40,6 +40,8 @@ function M.new(session)
     end
     -- dev (S4-23, only with the recorder switch): racing.audio_bed_only=1 silences everything but the world's ambience, so the bed of a zone can be measured in the recorded mix (tools/audio_pipeline/world_mix.py)
     if result.record and require("game.core.build_info").dev_config("racing.audio_bed_only","0")=="1" then for _,category in ipairs({"sfx","ui","music"}) do audio.set_category_volume(category,0) end end
+    -- dev (S4-29, the same recorder switch): racing.audio_music_only=1 silences everything but the soundtrack, so the recording IS the music (the final-lap transition is measured in it)
+    if result.record and require("game.core.build_info").dev_config("racing.audio_music_only","0")=="1" then for _,category in ipairs({"sfx","ui","ambience"}) do audio.set_category_volume(category,0) end end
     -- S4-19, the same dev switch: every contact of every kart as the bus carries it, one AUDIO_CONTACT line each (never in a release): time (race clock), event, driver, kind, contact id, impact speed,
     -- tangent speed, the other kart, the driver's speed and road node (the wall's material follows from the node), the contact normal. The fixtures tests/fixtures/audio_contact_engine_*.csv are cut from it.
     if result.record then

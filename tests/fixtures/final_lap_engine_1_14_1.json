@@ -1,0 +1,1005 @@
+{
+ "engine": "Defold 1.14.1 (debug), Vulkan Radeon 890M, OpenAL Soft wave backend, music only",
+ "runs": {
+  "final_new_cathedral_of_ash": {
+   "events": {
+    "final": "1795716077.909,cathedral_of_ash,cathedral_of_ash_final_lap,marker=97.559,age=1.62,time=97.570,resident=true,entry=0.0,trim=-0.6",
+    "script": [],
+    "started": "1795716077.909,cathedral_of_ash_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 198.6,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.62,
+    "cue": "cathedral_of_ash_final_lap",
+    "entry_s": 0.0,
+    "marker": 97.559,
+    "past_marker_ms": 11.0,
+    "resident": true,
+    "song_clock_s": 97.57,
+    "trim_db": -0.6,
+    "wall": 1795716077.909
+   },
+   "track": "cathedral_of_ash",
+   "transition": {
+    "after_db": -21.0,
+    "bass_jump_db": 4.9,
+    "before_db": -24.4,
+    "biggest_step_share": 1.33,
+    "dip_db": -1.3,
+    "jump_db": 3.4,
+    "plays_from": {
+     "best_corr": 0.99,
+     "best_s": -0.1,
+     "expected_corr": 0.99,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.99,
+    "plays_from_s": -0.1
+   },
+   "way_back": {
+    "after_db": null,
+    "before_db": -25.2,
+    "cue_clock_s": 88.0,
+    "entry_s": 79.877,
+    "jump_db": null,
+    "plays_from": null,
+    "plays_from_correlation": null,
+    "plays_from_s": null,
+    "seconds_before_the_flag": 0.8,
+    "wall": 1795716165.912
+   }
+  },
+  "final_new_frostfire_run": {
+   "events": {
+    "final": "1795715875.966,frostfire_run,frostfire_run_final_lap,marker=99.788,age=1.41,time=99.792,resident=true,entry=6.0,trim=-1.6",
+    "script": [],
+    "started": "1795715875.966,frostfire_run_final_lap,entry=6.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 203.1,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.41,
+    "cue": "frostfire_run_final_lap",
+    "entry_s": 6.0,
+    "marker": 99.788,
+    "past_marker_ms": 4.0,
+    "resident": true,
+    "song_clock_s": 99.792,
+    "trim_db": -1.6,
+    "wall": 1795715875.966
+   },
+   "track": "frostfire_run",
+   "transition": {
+    "after_db": -23.1,
+    "bass_jump_db": 5.6,
+    "before_db": -26.5,
+    "biggest_step_share": 0.78,
+    "dip_db": 2.9,
+    "jump_db": 3.4,
+    "plays_from": {
+     "best_corr": 0.96,
+     "best_s": 5.9,
+     "expected_corr": 0.96,
+     "expected_found_s": 5.9,
+     "expected_s": 6.0
+    },
+    "plays_from_correlation": 0.96,
+    "plays_from_s": 5.9
+   },
+   "way_back": {
+    "after_db": -25.2,
+    "before_db": -28.8,
+    "cue_clock_s": 57.62,
+    "entry_s": 29.919,
+    "jump_db": 3.6,
+    "plays_from": {
+     "best_corr": 0.86,
+     "best_s": 29.7,
+     "expected_corr": 0.86,
+     "expected_found_s": 29.7,
+     "expected_s": 29.919
+    },
+    "plays_from_correlation": 0.86,
+    "plays_from_s": 29.7,
+    "seconds_before_the_flag": 39.4,
+    "wall": 1795715927.583
+   }
+  },
+  "final_new_machine_reign": {
+   "events": {
+    "final": "1795716278.829,machine_reign,machine_reign_final_lap,marker=96.967,age=1.31,time=96.968,resident=true,entry=0.0,trim=2.4",
+    "script": [],
+    "started": "1795716278.829,machine_reign_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 201.1,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.31,
+    "cue": "machine_reign_final_lap",
+    "entry_s": 0.0,
+    "marker": 96.967,
+    "past_marker_ms": 1.0,
+    "resident": true,
+    "song_clock_s": 96.968,
+    "trim_db": 2.4,
+    "wall": 1795716278.829
+   },
+   "track": "machine_reign",
+   "transition": {
+    "after_db": -26.2,
+    "bass_jump_db": 2.6,
+    "before_db": -25.8,
+    "biggest_step_share": 1.03,
+    "dip_db": 4.8,
+    "jump_db": -0.4,
+    "plays_from": {
+     "best_corr": 0.83,
+     "best_s": 0.0,
+     "expected_corr": 0.83,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.83,
+    "plays_from_s": 0.0
+   },
+   "way_back": {
+    "after_db": -25.5,
+    "before_db": -49.4,
+    "cue_clock_s": 88.01,
+    "entry_s": 72.969,
+    "jump_db": 23.9,
+    "plays_from": null,
+    "plays_from_correlation": null,
+    "plays_from_s": null,
+    "seconds_before_the_flag": 3.0,
+    "wall": 1795716366.836
+   }
+  },
+  "final_new_razorline_riot": {
+   "events": {
+    "final": "1795716465.184,razorline_riot,razorline_riot_final_lap,marker=79.447,age=2.55,time=79.459,resident=true,entry=0.0,trim=-0.9",
+    "script": [],
+    "started": "1795716465.184,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.3,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.55,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": 79.447,
+    "past_marker_ms": 12.0,
+    "resident": true,
+    "song_clock_s": 79.459,
+    "trim_db": -0.9,
+    "wall": 1795716465.184
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -27.6,
+    "bass_jump_db": 1.8,
+    "before_db": -27.6,
+    "biggest_step_share": 1.06,
+    "dip_db": 3.1,
+    "jump_db": -0.1,
+    "plays_from": {
+     "best_corr": 0.79,
+     "best_s": 48.0,
+     "expected_corr": 0.78,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.79,
+    "plays_from_s": 48.0
+   }
+  },
+  "final_restart_steady_new": {
+   "events": {
+    "final": "1795715528.090,razorline_riot,razorline_riot_final_lap,marker=45.848,age=2.05,time=45.858,resident=true,entry=0.0,trim=-0.9",
+    "script": [
+     "1795715482.034,restart,30.00"
+    ],
+    "started": "1795715528.090,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=p30:restart"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.3,
+   "script_errors": 0,
+   "scripted": [
+    {
+     "action": "restart",
+     "at_s": 37.15,
+     "biggest_step_share": 0.28,
+     "level_before_db": -28.2,
+     "level_vs_before_db": {
+      "0.0": -1.3,
+      "0.03": -1.4,
+      "0.06": -4.5,
+      "0.1": -3.3,
+      "0.15": -8.9,
+      "0.2": -11.9,
+      "0.3": -52.9,
+      "0.5": -17.7,
+      "1.0": -6.2
+     }
+    }
+   ],
+   "switch": {
+    "age_s": 2.05,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": 45.848,
+    "past_marker_ms": 10.0,
+    "resident": true,
+    "song_clock_s": 45.858,
+    "trim_db": -0.9,
+    "wall": 1795715528.09
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -27.8,
+    "bass_jump_db": 2.1,
+    "before_db": -28.1,
+    "biggest_step_share": 1.05,
+    "dip_db": 3.2,
+    "jump_db": 0.3,
+    "plays_from": {
+     "best_corr": 0.76,
+     "best_s": -0.1,
+     "expected_corr": 0.76,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.76,
+    "plays_from_s": -0.1
+   }
+  },
+  "final_restart_steady_old": {
+   "events": {
+    "final": "1795715692.288,razorline_riot,razorline_riot_final_lap,marker=nil,age=2.01,time=46.000,resident=false,entry=0.0,trim=0.0",
+    "script": [
+     "1795715646.288,restart,30.01"
+    ],
+    "started": "1795715692.288,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old",
+    "racing.music_script=p30:restart"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.0,
+   "script_errors": 0,
+   "scripted": [
+    {
+     "action": "restart",
+     "at_s": 36.74,
+     "biggest_step_share": 0.51,
+     "level_before_db": -28.1,
+     "level_vs_before_db": {
+      "0.0": -3.7,
+      "0.03": -1.5,
+      "0.06": -8.9,
+      "0.1": -44.2,
+      "0.15": -36.1,
+      "0.2": -22.0,
+      "0.3": -15.8,
+      "0.5": -4.7,
+      "1.0": -4.5
+     }
+    }
+   ],
+   "switch": {
+    "age_s": 2.01,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 46.0,
+    "trim_db": 0.0,
+    "wall": 1795715692.288
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -26.7,
+    "bass_jump_db": 2.8,
+    "before_db": -28.0,
+    "biggest_step_share": 0.95,
+    "dip_db": 1.9,
+    "jump_db": 1.3,
+    "plays_from": {
+     "best_corr": 0.79,
+     "best_s": 48.0,
+     "expected_corr": 0.78,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.79,
+    "plays_from_s": 48.0
+   }
+  },
+  "new_cathedral_of_ash": {
+   "events": {
+    "final": "1795712030.157,cathedral_of_ash,cathedral_of_ash_final_lap,marker=97.559,age=1.63,time=97.573,resident=table: 0x7f14d66820a0,entry=0.0,trim=-0.6",
+    "script": [],
+    "started": "1795712030.157,cathedral_of_ash_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 198.6,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.63,
+    "cue": "cathedral_of_ash_final_lap",
+    "entry_s": 0.0,
+    "marker": 97.559,
+    "past_marker_ms": 14.0,
+    "resident": true,
+    "song_clock_s": 97.573,
+    "trim_db": -0.6,
+    "wall": 1795712030.157
+   },
+   "track": "cathedral_of_ash",
+   "transition": {
+    "after_db": -20.9,
+    "bass_jump_db": 4.8,
+    "before_db": -24.3,
+    "biggest_step_share": 1.38,
+    "dip_db": -1.4,
+    "jump_db": 3.4,
+    "plays_from": {
+     "best_corr": 0.98,
+     "best_s": -0.1,
+     "expected_corr": 0.98,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.98,
+    "plays_from_s": -0.1
+   }
+  },
+  "new_frostfire_run": {
+   "events": {
+    "final": "1795711622.597,frostfire_run,frostfire_run_final_lap,marker=99.788,age=1.39,time=99.796,resident=table: 0x7fee1ab0f640,entry=6.0,trim=-1.6",
+    "script": [],
+    "started": "1795711622.597,frostfire_run_final_lap,entry=6.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 203.3,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.39,
+    "cue": "frostfire_run_final_lap",
+    "entry_s": 6.0,
+    "marker": 99.788,
+    "past_marker_ms": 8.0,
+    "resident": true,
+    "song_clock_s": 99.796,
+    "trim_db": -1.6,
+    "wall": 1795711622.597
+   },
+   "track": "frostfire_run",
+   "transition": {
+    "after_db": -23.1,
+    "bass_jump_db": 5.6,
+    "before_db": -26.4,
+    "biggest_step_share": 0.94,
+    "dip_db": 3.1,
+    "jump_db": 3.3,
+    "plays_from": {
+     "best_corr": 0.64,
+     "best_s": 5.9,
+     "expected_corr": 0.64,
+     "expected_found_s": 5.9,
+     "expected_s": 6.0
+    },
+    "plays_from_correlation": 0.64,
+    "plays_from_s": 5.9
+   }
+  },
+  "new_iron_chorus": {
+   "events": {
+    "final": null,
+    "script": [],
+    "started": null
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 1,
+   "recorded_s": 154.4,
+   "script_errors": 0,
+   "scripted": [],
+   "track": "iron_chorus"
+  },
+  "new_machine_reign": {
+   "events": {
+    "final": "1795712430.750,machine_reign,machine_reign_final_lap,marker=96.967,age=1.38,time=96.980,resident=table: 0x7f9bbc742090,entry=0.0,trim=2.4",
+    "script": [],
+    "started": "1795712430.750,machine_reign_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 201.1,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 1.38,
+    "cue": "machine_reign_final_lap",
+    "entry_s": 0.0,
+    "marker": 96.967,
+    "past_marker_ms": 13.0,
+    "resident": true,
+    "song_clock_s": 96.98,
+    "trim_db": 2.4,
+    "wall": 1795712430.75
+   },
+   "track": "machine_reign",
+   "transition": {
+    "after_db": -26.2,
+    "bass_jump_db": 2.6,
+    "before_db": -25.8,
+    "biggest_step_share": 1.29,
+    "dip_db": 4.6,
+    "jump_db": -0.4,
+    "plays_from": {
+     "best_corr": 0.88,
+     "best_s": 0.0,
+     "expected_corr": 0.88,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.88,
+    "plays_from_s": 0.0
+   }
+  },
+  "new_pause_in_fade": {
+   "events": {
+    "final": "1795711274.999,razorline_riot,razorline_riot_final_lap,marker=79.447,age=2.55,time=79.452,resident=table: 0x7ff08f9f3010,entry=0.0,trim=-0.9",
+    "script": [
+     "1795711275.291,pause,0.30",
+     "1795711277.298,resume,2.31"
+    ],
+    "started": "1795711274.999,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=s0.3:pause,s2.3:resume"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 162.8,
+   "script_errors": 0,
+   "scripted": [
+    {
+     "action": "pause",
+     "at_s": 83.62,
+     "level_before_db": -27.1,
+     "level_in_pause_db": -120.0,
+     "silent_after_ms": 70
+    },
+    {
+     "action": "resume",
+     "at_s": 85.63,
+     "biggest_step_share": 1.03,
+     "control_step_share": {
+      "max": 1.5,
+      "median": 0.64
+     },
+     "level_after_db": -28.0,
+     "level_vs_before_pause_db": -0.9
+    }
+   ],
+   "switch": {
+    "age_s": 2.55,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": 79.447,
+    "past_marker_ms": 5.0,
+    "resident": true,
+    "song_clock_s": 79.452,
+    "trim_db": -0.9,
+    "wall": 1795711274.999
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -31.7,
+    "bass_jump_db": -5.6,
+    "before_db": -27.6,
+    "biggest_step_share": 0.98,
+    "dip_db": 88.3,
+    "jump_db": -4.1,
+    "plays_from": {
+     "best_corr": 0.43,
+     "best_s": 21.0,
+     "expected_corr": 0.25,
+     "expected_found_s": -0.2,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.43,
+    "plays_from_s": 21.0
+   }
+  },
+  "new_pause_in_wait": {
+   "events": {
+    "final": "1795711441.311,razorline_riot,razorline_riot_final_lap,marker=79.447,age=2.56,time=79.451,resident=table: 0x7f03001d2010,entry=0.0,trim=-0.9",
+    "script": [
+     "1795711437.040,pause,0.30",
+     "1795711439.052,resume,2.31"
+    ],
+    "started": "1795711441.311,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=0.3:pause,2.3:resume"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.5,
+   "script_errors": 0,
+   "scripted": [
+    {
+     "action": "pause",
+     "at_s": 81.26,
+     "level_before_db": -28.0,
+     "level_in_pause_db": -120.0,
+     "silent_after_ms": 80
+    },
+    {
+     "action": "resume",
+     "at_s": 83.27,
+     "biggest_step_share": 0.73,
+     "control_step_share": {
+      "max": 1.95,
+      "median": 0.79
+     },
+     "level_after_db": -29.2,
+     "level_vs_before_pause_db": -1.2
+    }
+   ],
+   "switch": {
+    "age_s": 2.56,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": 79.447,
+    "past_marker_ms": 4.0,
+    "resident": true,
+    "song_clock_s": 79.451,
+    "trim_db": -0.9,
+    "wall": 1795711441.311
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -27.9,
+    "bass_jump_db": 1.7,
+    "before_db": -27.6,
+    "biggest_step_share": 1.23,
+    "dip_db": 3.5,
+    "jump_db": -0.3,
+    "plays_from": {
+     "best_corr": 0.83,
+     "best_s": -0.1,
+     "expected_corr": 0.83,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.83,
+    "plays_from_s": -0.1
+   }
+  },
+  "new_razorline_riot": {
+   "events": {
+    "final": "1795710617.033,razorline_riot,razorline_riot_final_lap,marker=79.447,age=2.55,time=79.459,resident=table: 0x7f8d3308a930,entry=0.0,trim=-0.9",
+    "script": [],
+    "started": "1795710617.033,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.4,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.55,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": 79.447,
+    "past_marker_ms": 12.0,
+    "resident": true,
+    "song_clock_s": 79.459,
+    "trim_db": -0.9,
+    "wall": 1795710617.033
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -27.9,
+    "bass_jump_db": 1.7,
+    "before_db": -27.6,
+    "biggest_step_share": 1.31,
+    "dip_db": 3.6,
+    "jump_db": -0.3,
+    "plays_from": {
+     "best_corr": 0.86,
+     "best_s": -0.1,
+     "expected_corr": 0.86,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.86,
+    "plays_from_s": -0.1
+   }
+  },
+  "new_restart_in_fade": {
+   "events": {
+    "final": "1795710946.069,razorline_riot,razorline_riot_final_lap,marker=79.447,age=2.55,time=79.451,resident=table: 0x7f2200492200,entry=0.0,trim=-0.9",
+    "script": [
+     "1795710946.374,restart,0.31"
+    ],
+    "started": "1795710946.069,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=s0.3:restart"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 162.7,
+   "script_errors": 0,
+   "scripted": [
+    {
+     "action": "restart",
+     "at_s": 83.44,
+     "biggest_step_share": 0.38,
+     "level_before_db": -27.1,
+     "level_vs_before_db": {
+      "0.0": 0.4,
+      "0.03": 1.3,
+      "0.06": 1.8,
+      "0.1": 2.1,
+      "0.15": -1.1,
+      "0.2": -14.7,
+      "0.3": -57.4,
+      "0.5": -21.0,
+      "1.0": -7.6
+     }
+    }
+   ],
+   "switch": {
+    "age_s": 2.55,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": 79.447,
+    "past_marker_ms": 4.0,
+    "resident": true,
+    "song_clock_s": 79.451,
+    "trim_db": -0.9,
+    "wall": 1795710946.069
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -32.9,
+    "bass_jump_db": -3.5,
+    "before_db": -27.6,
+    "biggest_step_share": 1.07,
+    "dip_db": 13.1,
+    "jump_db": -5.3,
+    "plays_from": {
+     "best_corr": 0.47,
+     "best_s": 66.7,
+     "expected_corr": 0.16,
+     "expected_found_s": -0.2,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.47,
+    "plays_from_s": 66.7
+   }
+  },
+  "old_cathedral_of_ash": {
+   "events": {
+    "final": "1795712230.460,cathedral_of_ash,cathedral_of_ash_final_lap,marker=nil,age=2.00,time=97.941,resident=nil,entry=0.0,trim=0.0",
+    "script": [],
+    "started": "1795712230.460,cathedral_of_ash_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 198.5,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.0,
+    "cue": "cathedral_of_ash_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 97.941,
+    "trim_db": 0.0,
+    "wall": 1795712230.46
+   },
+   "track": "cathedral_of_ash",
+   "transition": {
+    "after_db": -20.3,
+    "bass_jump_db": 4.0,
+    "before_db": -24.1,
+    "biggest_step_share": 0.83,
+    "dip_db": 0.9,
+    "jump_db": 3.8,
+    "plays_from": {
+     "best_corr": 0.99,
+     "best_s": 0.0,
+     "expected_corr": 0.99,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.99,
+    "plays_from_s": 0.0
+   }
+  },
+  "old_frostfire_run": {
+   "events": {
+    "final": "1795711827.847,frostfire_run,frostfire_run_final_lap,marker=nil,age=2.00,time=100.407,resident=nil,entry=0.0,trim=0.0",
+    "script": [],
+    "started": "1795711827.847,frostfire_run_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 203.0,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.0,
+    "cue": "frostfire_run_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 100.407,
+    "trim_db": 0.0,
+    "wall": 1795711827.847
+   },
+   "track": "frostfire_run",
+   "transition": {
+    "after_db": -33.6,
+    "bass_jump_db": -8.7,
+    "before_db": -26.1,
+    "biggest_step_share": 1.0,
+    "dip_db": -5.4,
+    "jump_db": -7.6,
+    "plays_from": {
+     "best_corr": 0.98,
+     "best_s": -0.1,
+     "expected_corr": 0.98,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.98,
+    "plays_from_s": -0.1
+   }
+  },
+  "old_machine_reign": {
+   "events": {
+    "final": "1795713296.918,machine_reign,machine_reign_final_lap,marker=nil,age=2.01,time=97.672,resident=nil,entry=0.0,trim=0.0",
+    "script": [],
+    "started": "1795713296.918,machine_reign_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 201.3,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.01,
+    "cue": "machine_reign_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 97.672,
+    "trim_db": 0.0,
+    "wall": 1795713296.918
+   },
+   "track": "machine_reign",
+   "transition": {
+    "after_db": -28.6,
+    "bass_jump_db": -1.9,
+    "before_db": -25.6,
+    "biggest_step_share": 0.65,
+    "dip_db": 7.6,
+    "jump_db": -3.1,
+    "plays_from": {
+     "best_corr": 0.99,
+     "best_s": 0.0,
+     "expected_corr": 0.99,
+     "expected_found_s": 0.0,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.99,
+    "plays_from_s": 0.0
+   }
+  },
+  "old_razorline_riot": {
+   "events": {
+    "final": "1795710781.388,razorline_riot,razorline_riot_final_lap,marker=nil,age=2.00,time=78.898,resident=nil,entry=0.0,trim=0.0",
+    "script": [],
+    "started": "1795710781.388,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.3,
+   "script_errors": 0,
+   "scripted": [],
+   "switch": {
+    "age_s": 2.0,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 78.898,
+    "trim_db": 0.0,
+    "wall": 1795710781.388
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -27.0,
+    "bass_jump_db": 1.9,
+    "before_db": -28.6,
+    "biggest_step_share": 0.91,
+    "dip_db": 2.0,
+    "jump_db": 1.6,
+    "plays_from": {
+     "best_corr": 0.86,
+     "best_s": -0.1,
+     "expected_corr": 0.86,
+     "expected_found_s": -0.1,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.86,
+    "plays_from_s": -0.1
+   }
+  },
+  "old_restart_in_fade": {
+   "events": {
+    "final": "1795711109.984,razorline_riot,razorline_riot_final_lap,marker=nil,age=2.01,time=79.264,resident=nil,entry=0.0,trim=0.0",
+    "script": [
+     "1795711110.284,restart,0.31"
+    ],
+    "started": "1795711109.984,razorline_riot_final_lap,entry=0.0"
+   },
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_final=old",
+    "racing.music_script=s0.3:restart"
+   ],
+   "finished": true,
+   "mode": "music",
+   "music_voices_peak": 2,
+   "recorded_s": 163.4,
+   "script_errors": 0,
+   "scripted": [
+    {
+     "action": "restart",
+     "at_s": 83.32,
+     "biggest_step_share": 0.61,
+     "level_before_db": -26.7,
+     "level_vs_before_db": {
+      "0.0": -2.0,
+      "0.03": 3.0,
+      "0.06": 1.3,
+      "0.1": -0.8,
+      "0.15": -6.8,
+      "0.2": -11.8,
+      "0.3": -10.7,
+      "0.5": -15.5,
+      "1.0": -3.8
+     }
+    }
+   ],
+   "switch": {
+    "age_s": 2.01,
+    "cue": "razorline_riot_final_lap",
+    "entry_s": 0.0,
+    "marker": null,
+    "resident": false,
+    "song_clock_s": 79.264,
+    "trim_db": 0.0,
+    "wall": 1795711109.984
+   },
+   "track": "razorline_riot",
+   "transition": {
+    "after_db": -32.6,
+    "bass_jump_db": -3.0,
+    "before_db": -28.1,
+    "biggest_step_share": 0.93,
+    "dip_db": 3.6,
+    "jump_db": -4.5,
+    "plays_from": {
+     "best_corr": 0.4,
+     "best_s": 65.7,
+     "expected_corr": 0.16,
+     "expected_found_s": -0.3,
+     "expected_s": 0.0
+    },
+    "plays_from_correlation": 0.4,
+    "plays_from_s": 65.7
+   }
+  }
+ },
+ "schema": "rr-final-lap-engine/1"
+}

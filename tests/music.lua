@@ -64,7 +64,10 @@ step(1);assert(not audio.voices.active[menu.handle.serial] and not music.state.m
 local current=music.state.current;local race_serial=current.handle.serial
 music.start_race_music('iron_chorus');assert(current.handle.serial==race_serial,'GO restarted intro')
 music.restart_music();step(.01)
-assert(music.state.current.handle.serial~=race_serial and music.state.current.time<.02,'retry/debug restart reused the current cue')
+-- (S4-29) a restart no longer cuts the old voice at once: it fades out over player.RETIRE (0.2 s), then the new cue starts from its beginning
+assert(audio.voices.active[current.handle.serial],'restart cut the old voice at once')
+for _=1,25 do step(.01) end
+assert(music.state.current.handle.serial~=race_serial and music.state.current.time<.1,'retry/debug restart reused the current cue')
 current=music.state.current;step(1)
 music.pause(true);local before=current.time;step(10);assert(current.time==before and paused[current.handle.url])
 music.pause(false);step(.1);assert(current.time>before)

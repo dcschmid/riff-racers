@@ -309,6 +309,7 @@ do
     local function complete(request,ok) scope='shell';request[2](nil,request[1],ok~=false);scope='race' end
     -- the loader asks for one bank at a time (the reserved results bank first, then the cue's own): answer them all
     local function settle() for _=1,6 do step(.01);local request=table.remove(callbacks,1);if request then complete(request,true) end;step(.5) end end
+    local function settle_one() step(.1);local request=table.remove(callbacks,1);if request then complete(request,true) end end
     local function publish(input) audio.music_hook("plan",{input=input}) end
     local mode_of={PRE_RACE={race=true},RACE={race=true},CHASE={race=true},FINAL_LAP={final=true},FINISH={final=true,results=true},RESULTS={results=true},VICTORY={results=true}}
     music.init('app:/app#','metal')
@@ -333,10 +334,11 @@ do
         input.final=true;step(DT);music.enter_final_lap();step(.01)
         check(s.name=="FINAL_LAP" and music.mode=="final",id..": the last lap: the plan and the coordinator agree");coherent("last lap")
         local final=states.route("FINAL_LAP",{track=t,world=registry.worlds.metal,cues=registry.cues})
-        step(1.9)
-        check(music.state.current==continuous,id..": the cue waits for its 2 s (no marker) and does not cut in early")
+        step(.9)
+        check(music.state.current==continuous,id..": the switch does not come before the earliest moment (1 s: S4-29)")
         if final.cue then
-            step(.3);settle();step(1)
+            for _=1,90 do settle_one();if music.state.current.id==final.cue then break end end                -- a marker, or the latest moment: at most 6 s (+ the bank)
+            settle();step(1)
             check(music.state.current.id==final.cue,id..": the final-lap cue is playing after the wait: "..tostring(music.state.current.id))
             check(audio.voices.count("music")==1,id..": one music voice after the crossfade")
         else
@@ -399,13 +401,13 @@ do
     check(music.state.current==current and music.route_gap=="final_lap" and not asked_final,"a final-lap cue that is not registered: the song goes on and its bank is not asked for")
     settle()
     registry.cues.frostfire_run_final_lap=saved
-    -- the audit's finding about the restart (09-adaptive-music.md section 10.4), written down as it is today: `race_start` with force stops the playing song AT ONCE and fades the new one in over 0.8 s from silence.
-    -- No crossfade, a hard cut of the old voice: S4-29 owns the pause/resume/restart in the transition; if it changes this, this line changes with it.
+    -- the audit's finding about the restart (09-adaptive-music.md section 10.3 F-7) was a hard cut; S4-29 made it a fade: the old voice fades out over player.RETIRE (0.2 s), then the new one starts
     music.start_race_music('razorline_riot',true);settle();local old=music.state.current;step(2)
     music.start_race_music('razorline_riot',true);step(.01)
-    check(not audio.voices.active[old.handle.serial],"the restart stops the old voice at once (a hard cut, today)")
+    check(audio.voices.active[old.handle.serial],"the restart does not stop the old voice at once (S4-29)")
+    for _=1,25 do step(.01) end
     local fresh=music.state.current
-    check(fresh and fresh~=old and fresh.id=='razorline_riot_continuous' and fresh.weight<.2,"... and the new one fades in from silence")
+    check(fresh and fresh~=old and fresh.id=='razorline_riot_continuous' and fresh.weight<.3 and not audio.voices.active[old.handle.serial],"... it is gone after the fade and the new one fades in from silence")
     settle();check(music.state.current==fresh and fresh.weight==1,"... to full level")
     music.stop_music();step(.1)
     -- a restart in the last lap: the plan starts again, the coordinator starts the race over and forgets the last lap

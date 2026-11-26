@@ -75,7 +75,10 @@ local function play(id,owner,options,loop)
     h.gain=clamp(options.gain or 1,0,2)
     h.pitch=clamp(options.pitch or def.pitch_min+(def.pitch_max-def.pitch_min)*r,.5,2.5)
     local controlled=loop or def.category=="music"
-    local started,play_id=pcall(sound.play,h.url,{gain=controlled and 1 or h.base_gain*h.gain,pan=controlled and 0 or options.pan or 0,speed=controlled and 1 or h.pitch},function(_,_,message) finished(h,message) end)
+    -- `options.start_time` (S4-29, seconds into the file; the engine's own `start_time` of sound.play): a cue that is entered after its own intro (music.json `final_lap_entry`)
+    local props={gain=controlled and 1 or h.base_gain*h.gain,pan=controlled and 0 or options.pan or 0,speed=controlled and 1 or h.pitch}
+    if options.start_time and options.start_time>0 then props.start_time=options.start_time end
+    local started,play_id=pcall(sound.play,h.url,props,function(_,_,message) finished(h,message) end)
     if not started or type(play_id)~="number" then            -- no id, no voice to address: nothing is registered
         voices.play_failures=voices.play_failures+1;voices.forget(h);return nil
     end
