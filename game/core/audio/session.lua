@@ -5,6 +5,7 @@ local air=require "game.core.audio.air"
 local contact=require "game.core.audio.contact"
 local rivals=require "game.core.audio.rivals"
 local ambience=require "game.core.audio.ambience"
+local crowd=require "game.core.audio.crowd"
 local weather_audio=require "game.core.audio.weather"
 local tyre_audio=require "game.core.audio.tyres"
 local drive_state=require "game.core.audio.drive_state"
@@ -66,6 +67,16 @@ function M.new(session)
         result.ambience.on_accent=function(zone,sound_id,gain,pan) print(string.format("AUDIO_ACCENT %.3f,%.3f,%s,%s,%.3f,%.3f",socket.gettime(),session.race.elapsed or 0,tostring(zone),tostring(sound_id),gain,pan)) end
         result.ambience.on_cue=function(hazard,stage,sound_id,gain,started) print(string.format("AUDIO_CUE %.3f,%s,%s,%s,%.3f,%d",session.race.elapsed or 0,tostring(hazard),tostring(stage),tostring(sound_id),gain or 0,started and 1 or 0)) end
     end
+    -- S4-27: the crowd's swells at the edges of the race (game/core/audio/crowd.lua; nil for a world whose profile has no `crowd_events`)
+    result.crowd=crowd.new(session)
+    -- dev recorder: every event the crowd module sees (race clock, kind, driver, sound, level, distance to the listener, outcome, zone, crowd voices now: the loops of the world's crowd and the swells)
+    if result.record and result.crowd then
+        result.crowd.on_event=function(kind,id,sound_id,gain,distance,outcome)
+            local zone=session.zone and session.zone[1]
+            print(string.format("AUDIO_CROWD %.3f,%.3f,%s,%s,%s,%.3f,%.1f,%s,%s,%d",socket.gettime(),session.race.elapsed or 0,kind,tostring(id),sound_id,gain,distance,outcome,
+                zone and session.track.art_zones[zone] and session.track.art_zones[zone].id or "pit",crowd.voice_count()))
+        end
+    end
     result.debug={};return result
 end
 function M.step(state,session,dt)
@@ -93,6 +104,7 @@ function M.step(state,session,dt)
     if state.engine2 then engine.step(state.engine2,session,dt,drive2 and drive2.s);feedback.step(state.feedback2,session,dt,state.weather) end
     state.crash.step(session.race.elapsed)
     ambience.step(state.ambience,session,dt)
+    crowd.step(state.crowd,session,dt)
     weather_audio.step(state.weather,session,dt,state.feedback.surface,state.feedback.slide)
     tyre_audio.step(state.tyres,session,dt)
     require("game.core.audio.pit").step(state,session)
@@ -117,6 +129,8 @@ function M.step(state,session,dt)
                 state.cheer_last=cheer
                 print(string.format("AUDIO_CHEER %.3f,%.3f,%.3f,%s",socket.gettime(),session.race.elapsed or 0,cheer,tostring(session.race.phase)))
             end
+            local crowd_now=crowd.voice_count()
+            if crowd_now>(state.crowd_voice_peak or 0) then state.crowd_voice_peak=crowd_now end
             local k=session.karts[1]
             state.record_time=state.record_time+.05
             if type(k)=="table" then
@@ -169,6 +183,8 @@ function M.step(state,session,dt)
         if pc then print(string.format("AUDIO_PIT_COUNTS services=%d cues=%d heard=%d refused=%d masked=%d taken=%d late=%d unseen=%d far=%d requests=%d cancels=%d picks=%d",pc.services,pc.cues,pc.heard,pc.refused,pc.masked,pc.taken,pc.late,pc.unseen,pc.far,pc.requests,pc.cancels,pc.picks)) end
         local lc=state.pit_audio and state.pit_audio.limiter
         if lc then print(string.format("AUDIO_LIMITER_COUNTS on=%d off=%d silent=%d refused=%d joined=%d",lc.on,lc.off,lc.silent,lc.refused,lc.joined)) end
+        local cc=state.crowd and state.crowd.counts
+        if cc then print(string.format("AUDIO_CROWD_COUNTS go=%d final_lap=%d finish=%d played=%d held=%d merged=%d far=%d refused=%d silent=%d swells_peak=%d crowd_voices_peak=%d",cc.go,cc.final_lap,cc.finish,cc.played,cc.held,cc.merged,cc.far,cc.refused,cc.silent,cc.peak,state.crowd_voice_peak or 0)) end
         if state.feedback2 then local h2=state.feedback2.contacts.counts;print(string.format("AUDIO_HITS2 events=%d episodes=%d hits=%d walls=%d karts=%d deduped=%d held=%d",h2.events,h2.episodes,h2.hits,h2.walls,h2.karts,h2.deduped,h2.held)) end
         -- the drift loop (S4-17): how many drifts the model saw, how many of them were the same drift coming back inside the hold, how many voices the loop started, and the level now
         local sd=fb.slide

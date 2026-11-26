@@ -525,8 +525,13 @@ class IronArena(unittest.TestCase):
         self.assertIn('ambience crowd reaction names a layer no zone has', errors_of(lambda w: w['crowd_reaction'].update({'sound': 'ambient_arena'})))
 
     def test_the_reaction_touches_no_other_world(self):
-        for name in ('razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'):
+        """S4-22 gave the lift to Iron Chorus alone; S4-27 gives it to the two worlds whose crowd loop is not under the rest of the zone (Razorline Riot, Frostfire Run) with a number of their own, and not to the
+        Cathedral and Thunderforge, whose crowd layers sit 6 to 8 dB under their zones (a lift of at most +2.6 dB would not be heard)."""
+        for name in ('cathedral_of_ash', 'machine_reign'):
             self.assertNotIn('crowd_reaction', wm.read_json(wm.WORLDS / (name + '.json')), name)
+        mine = {name: wm.read_json(wm.WORLDS / (name + '.json')).get('crowd_reaction') for name in ('iron_chorus', 'razorline_riot', 'frostfire_run')}
+        self.assertTrue(all(mine.values()))
+        self.assertEqual(3, len({json.dumps(v, sort_keys=True) for v in mine.values()}), 'three worlds, three different answers')
 
     def test_the_generated_lua_follows_the_json(self):
         lua = (wm.WORLDS / 'iron_chorus.lua').read_text()

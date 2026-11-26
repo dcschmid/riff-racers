@@ -92,6 +92,17 @@ def check_profile(root,path,sounds):
         number=lambda v:isinstance(v,(int,float)) and not isinstance(v,bool) and 0<v<=2
         if not isinstance(reaction,dict) or not layer_valid(reaction.get('sound')) or not number(reaction.get('gain')) or ('max' in reaction and not number(reaction['max'])):errors.append('invalid ambience crowd reaction')
         elif not any(reaction['sound'] in layers for layers in world['zones'].values()):errors.append('ambience crowd reaction names a layer no zone has')
+    # S4-27: the crowd's swells at the edges of the race (game/core/audio/crowd.lua `crowd_events`): a gain in (0, 1] for any of the three events, each a registered one-shot of the race bank with one voice
+    events=world.get('crowd_events')
+    if events is not None:
+        kinds={'go':'crowd_start_swell','final_lap':'crowd_last_lap_swell','finish':'crowd_finish_swell'}
+        if not isinstance(events,dict) or not events or set(events)-set(kinds):errors.append('invalid ambience crowd events')
+        else:
+            for kind,spec in events.items():
+                gain=spec.get('gain') if isinstance(spec,dict) else None
+                if not isinstance(gain,(int,float)) or isinstance(gain,bool) or not 0<gain<=1 or set(spec)-{'gain'}:errors.append('invalid ambience crowd event: '+kind)
+                s=sounds.get(kinds[kind])
+                if not s or s.get('loop') or s.get('bank')!='race' or s.get('category')!='sfx' or s.get('max_voices')!=1:errors.append('ambience crowd event names no one-shot of the race bank with one voice: '+kind)
     # S4-25: the cues that play on the hazard's own clock, without the sound's cooldown (ambience.lua `cue_free`): a list of cue names the bank has as one-shots, and some hazard of the track asks for each of them
     free=world.get('cue_free')
     if free is not None:

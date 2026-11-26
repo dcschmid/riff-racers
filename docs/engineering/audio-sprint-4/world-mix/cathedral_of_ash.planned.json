@@ -44,6 +44,17 @@
       "mw_fire_crackle": 0.3
     }
   },
+  "crowd_events": {
+    "go": {
+      "gain": 0.37
+    },
+    "final_lap": {
+      "gain": 0.48
+    },
+    "finish": {
+      "gain": 0.47
+    }
+  },
   "emitters": [
     {
       "prefix": "torch",

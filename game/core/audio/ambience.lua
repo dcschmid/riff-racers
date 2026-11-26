@@ -2,6 +2,7 @@ local audio=require "game.core.audio.service"
 local gimmicks=require "game.core.track.gimmicks"
 local listener=require "game.core.audio.listener"
 local registry=require "game.content.audio.sounds"
+local crowd=require "game.core.audio.crowd"
 local M={}
 local function smooth(a,b,dt,tau) return a+(b-a)*(1-math.exp(-dt/tau)) end
 M.RETRY=.25
@@ -167,9 +168,10 @@ function M.step(state,session,dt)
     -- S4-22: the crowd answers the arena's swell (the Sprint-3 state `session.cheer`, 0 to the track's cap: it rises with the start, a pass, the last lap and the flag and dies away in about ten seconds, game/core/environment/cheer.lua).
     -- Only a layer the zone already asks for is lifted (never a new voice), by `gain` x swell, so an arena without the swell sounds exactly as before and a zone without that crowd has none to lift. Read only; a world whose
     -- profile has no `crowd_reaction` (or a session without a swell: a Riff Rewind playback, a track without the profile) is not touched.
+    -- (S4-27: the lift is one of the two parts of the crowd's answer, crowd.part("loop"); the other is the swell one-shots, game/core/audio/crowd.lua. A development switch leaves either out, inert in a release.)
     local reaction=config.crowd_reaction
     local cheer=session.cheer
-    if reaction and type(cheer)=="number" and cheer>0 and target[reaction.sound] then
+    if reaction and type(cheer)=="number" and cheer>0 and target[reaction.sound] and crowd.part("loop") then
         target[reaction.sound]=math.min(reaction.max or 2,target[reaction.sound]*(1+reaction.gain*cheer))
     end
     for id in pairs(target) do state.layers[id]=state.layers[id] or {gain=0} end

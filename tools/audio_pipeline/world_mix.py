@@ -32,7 +32,14 @@ The rules of `check` (all numbers are mine, the first is the project's own refer
       a gust has a floor of at most 0.5 of its gain, a mean energy at least 3 dB under its peak and is over before the next one starts
   R13 (S4-26) the bed in the heaviest weather of the track, at the peak of a gust, with the profile's `wind_lift` (the share of the weather's wind the layers take), stays under the cap of R1 less the model's margin
   R9  (S4-22) the crowd layer at the top of its swell (profile key `crowd_reaction` x the biggest event of the track's `atmosphere.cheer`) stays at least 4.5 dB under the engine loop, like an accent (R6)
+  R14 (S4-27) a crowd swell one-shot (profile key `crowd_events`: a gain per race event; the loudest of the sound's variants at the registry gain times the profile gain) stays at least 4.5 dB under the engine loop
+  R15 (S4-27) ... and, on average over its variants (they alternate), is not under the bed of the zone it is heard in (the start in `pit`, the last lap and the flag in the first art zone of the track: the
+      engine's AUDIO_CROWD lines say where), so that the swell is not buried under the sound it is the answer of
+  (the `mean` and `quiet` columns of `crowd` print what the alternation does: the variants of the last-lap swell are 2.8 dB apart)
+  R16 (S4-27) the three swells keep the order of Sprint 3 (finish at least start at least last lap, by the loudest variant), name a registered one-shot of the race bank with one voice, and a world that gives one has
+      the three event names only
   (The player's engine is the same asset in every world, so R1 also keeps the bed-to-engine distance of Iron Chorus: the table prints it.)
+  crowd  [WORLD ...]        (S4-27) the swell design of each world: the bed of the line, the ceiling (R14), the floor (R15), the gain each event may have and the gain the profile has
 """
 import argparse
 import hashlib
@@ -70,6 +77,11 @@ ACCENT_UNDER_ENGINE_DB = 4.5           # S4-24, measured in the recorded mix: th
 SETTLE_S = 2.5                        # seconds after a zone change before a window is measured: a layer has covered 98 % of its way at a fade of 0.6 s
 FADE_OVERLAP_S = 3.0                   # a layer that fades out stays above the 0.008 stop level for tau x ln(g/0.008) seconds: about 3 s from gain 1 at the tau of 0.6 s
 CONTACT_SOUNDS = ('collision_', 'wall_')
+# S4-27: the crowd's swell one-shots (game/core/audio/crowd.lua; profile key `crowd_events`)
+SWELL_SOUNDS = {'go': 'crowd_start_swell', 'final_lap': 'crowd_last_lap_swell', 'finish': 'crowd_finish_swell'}
+SWELL_ORDER = ('finish', 'go', 'final_lap')        # the loudness order of Sprint 3's cheer profile (finish 1.1 > go 0.8 > last lap 0.45 on Iron Chorus, the same order on every track) and of its priorities (4 > 2 > 1)
+SWELL_STEP_DB = 1.0                    # one rank down from the finish per step: finish, start, last lap (design number, an EAR question: the recordings differ by themselves, the step only keeps Sprint 3's order)
+SWELL_FLOOR_DB = 0.0                   # the variants of an event are, on average, not under the bed of the line (R15)
 
 
 # ---- the numbers of the assets -----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -560,7 +572,121 @@ def check(world_name, world=None, track=None, sounds=None, assets=None, cap_worl
             eff = effective_db(reaction['sound'], lifted, sounds, assets)
             if eff > engine - ACCENT_UNDER_ENGINE_DB:
                 problems.append('R9 zone %s: the crowd at the top of the swell is %.1f LUFS (gain %.2f): less than %.1f dB under the engine loop (%.1f)' % (z, eff, lifted, ACCENT_UNDER_ENGINE_DB, engine))
+    # R14 to R16 (S4-27): the swell one-shots
+    problems += swell_problems(world_name, world, track, sounds, assets)
     return problems
+
+
+_VARIANT_LUFS = {}
+
+
+def swell_variants(sid, sounds):
+    """The integrated loudness of every variant file of a one-shot sound (ffmpeg ebur128): the registry's variants alternate, so a profile gain has to hold for the loudest and the quietest of them."""
+    if sid not in _VARIANT_LUFS:
+        files = sounds[sid].get('variants') or [sounds[sid]['asset']]
+        _VARIANT_LUFS[sid] = [loudness(ROOT / f.lstrip('/'))[0] for f in files]
+    return _VARIANT_LUFS[sid]
+
+
+def event_zone(kind, track):
+    """The art zone a swell is heard in, as the engine's AUDIO_CROWD lines say: the start in `pit` (the zone a kart is in before the first art zone: ambience.lua), the last lap and the flag in the FIRST art zone
+    of the track (the start/finish line is where it begins: Iron Chorus and Razorline Riot `arena`, measured)."""
+    return 'pit' if kind == 'go' else zone_order(track)[0]
+
+
+def line_bed(world, track, sounds, assets, kind='finish'):
+    """The bed (LUFS) of the zone the event is heard in, and the zone."""
+    zone = event_zone(kind, track)
+    total = bed(world, zone, sounds, assets)[0] if zone in world.get('zones', {}) else None
+    return total, zone
+
+
+def swell_level(sid, gain, sounds, lufs):
+    return lufs + 20 * math.log10(sounds[sid]['gain'] * gain)
+
+
+def swell_strength(world_name):
+    """Sprint 3's finish swell of the track (vfx.json tracks.<id>.atmosphere.cheer.finish) against the strongest of the five: 1.0 for Iron Chorus, 0.73 for three, 0.64 for the Cathedral. 1.0 without a profile."""
+    tracks = read_json(ROOT / 'game/content/foundation/vfx.json').get('tracks') or {}
+    finish = lambda t: (((tracks.get(t) or {}).get('atmosphere') or {}).get('cheer') or {}).get('finish')
+    values = [finish(t) for t in tracks if isinstance(finish(t), (int, float))]
+    mine = finish(world_name)
+    return mine / max(values) if isinstance(mine, (int, float)) and values else 1.0
+
+
+def swell_design(world_name, world, track, sounds, assets):
+    """The design of a world's swells as numbers: the engine loop (the ceiling, R14) and, for every event, the bed of the zone it is heard in (the floor, R15), the target level and the gain it may have. The top of a
+    swell lies between its zone's bed (the cheer has to rise out of it) and the ceiling (it must not bury the engine), in the proportion of Sprint 3's own strength of the finish on this track (vfx.json
+    `cheer.finish`: 1.1 on Iron Chorus, the strongest, 0.8 on three tracks, 0.7 in the Cathedral): the strongest arena reaches the ceiling, a smaller one stops short of it, a quieter zone starts lower. The start and the
+    last lap stand SWELL_STEP_DB under the top of the finish per rank. The gain is the one at which the variants (they alternate) are on average at the target, capped so that the loudest stays under the ceiling.
+    The profile's own gain, if it has one, is read against the same numbers."""
+    engine = assets['engine_low']['lufs'] + 20 * math.log10(sounds['engine_low']['gain'])
+    ceiling = engine - ACCENT_UNDER_ENGINE_DB
+    strength = swell_strength(world_name)
+    events = {}
+    for rank, kind in enumerate(SWELL_ORDER):
+        sid = SWELL_SOUNDS[kind]
+        lufs = swell_variants(sid, sounds)
+        bed_db, zone = line_bed(world, track, sounds, assets, kind)
+        top = ceiling if bed_db is None else bed_db + max(0.0, ceiling - bed_db) * strength
+        target = top - SWELL_STEP_DB * rank
+        mean = sum(lufs) / len(lufs)
+        by_mean = 10 ** ((target - mean) / 20) / sounds[sid]['gain']            # the gain at which the variants, on average, are at the target (they alternate: the owner chose to keep all of them)
+        by_ceiling = 10 ** ((ceiling - max(lufs)) / 20) / sounds[sid]['gain']   # the most the loudest variant may have (R14)
+        row = {'sound': sid, 'zone': zone, 'bed_db': None if bed_db is None else round(bed_db, 1), 'floor_db': None if bed_db is None else round(bed_db + SWELL_FLOOR_DB, 1), 'target_db': round(target, 1),
+               'gain_for_target': round(min(by_mean, by_ceiling), 3), 'variants_lufs': [round(v, 1) for v in lufs]}
+        gain = ((world.get('crowd_events') or {}).get(kind) or {}).get('gain')
+        if isinstance(gain, (int, float)):
+            row['gain'] = gain
+            row['loud_db'] = round(swell_level(sid, gain, sounds, max(lufs)), 1)
+            row['mean_db'] = round(swell_level(sid, gain, sounds, mean), 1)
+            row['quiet_db'] = round(swell_level(sid, gain, sounds, min(lufs)), 1)
+        events[kind] = row
+    return {'engine_db': round(engine, 1), 'ceiling_db': round(ceiling, 1), 'strength': round(strength, 2), 'events': events}
+
+
+def swell_problems(world_name, world, track, sounds, assets):
+    """R14, R15 and R16 for a world's `crowd_events` (none without the key)."""
+    events = world.get('crowd_events')
+    if events is None:
+        return []
+    problems = []
+    if not isinstance(events, dict) or not events or set(events) - set(SWELL_SOUNDS):
+        return ['R16 crowd_events names events other than %s' % ', '.join(sorted(SWELL_SOUNDS))]
+    design = swell_design(world_name, world, track, sounds, assets)
+    for kind, row in design['events'].items():
+        if kind not in events:
+            continue
+        sid = row['sound']
+        d = sounds.get(sid)
+        if not d or d.get('loop') or d.get('bank') != 'race' or d.get('category') != 'sfx' or d.get('max_voices') != 1:
+            problems.append('R16 event %s: %s is not a one-shot of the race bank with one voice' % (kind, sid))
+            continue
+        if 'gain' not in row:
+            problems.append('R16 event %s has no gain' % kind)
+            continue
+        if row['loud_db'] > design['ceiling_db'] + 0.05:
+            problems.append('R14 event %s: the loudest variant is %.1f LUFS (gain %.2f): less than %.1f dB under the engine loop (%.1f)' % (kind, row['loud_db'], row['gain'], ACCENT_UNDER_ENGINE_DB, design['engine_db']))
+        if row['floor_db'] is not None and row['mean_db'] < row['floor_db'] - 0.05:
+            problems.append('R15 event %s: the variants are %.1f LUFS on average (gain %.2f): under the bed of the zone it is heard in, %s %.1f' % (kind, row['mean_db'], row['gain'], row['zone'], row['bed_db']))
+    given = [k for k in SWELL_ORDER if k in events and 'mean_db' in design['events'][k]]
+    for a, b in zip(given, given[1:]):
+        if design['events'][a]['mean_db'] + 0.05 < design['events'][b]['mean_db']:
+            problems.append('R16 the %s swell (%.1f LUFS) is quieter than the %s swell (%.1f): Sprint 3 has finish at least start at least last lap' % (a, design['events'][a]['mean_db'], b, design['events'][b]['mean_db']))
+    return problems
+
+
+def print_crowd(names):
+    sounds = read_json(SOUNDS)
+    assets = levels()
+    for name in names:
+        world = read_json(WORLDS / (name + '.json'))
+        d = swell_design(name, world, track_of(name), sounds, assets)
+        print('== %s   engine loop %.1f, ceiling %.1f (R14), Sprint 3 strength of the finish %.2f' % (name, d['engine_db'], d['ceiling_db'], d['strength']))
+        for kind in SWELL_ORDER:
+            row = d['events'][kind]
+            have = ('profile gain %.2f -> %.1f LUFS loudest, %.1f mean, %.1f quietest' % (row['gain'], row['loud_db'], row['mean_db'], row['quiet_db'])) if 'gain' in row else 'no gain in the profile'
+            print('   %-9s %-22s in %-9s bed %.1f (floor, R15) target %.1f LUFS -> gain %.3f for the variants on average (%s LUFS)   %s' % (kind, row['sound'], row['zone'], row['bed_db'], row['target_db'], row['gain_for_target'], ', '.join('%.1f' % v for v in row['variants_lufs']), have))
 
 
 def print_table(names):
@@ -616,7 +742,7 @@ def render_set(before_world, after_world, out, seconds=10.0):
 
 
 # ---- the real engine ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-def configs(mode, track, weather=None):
+def configs(mode, track, weather=None, extra=None):
     sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
     import baseline
     merged = dict(baseline.COMMON)
@@ -627,6 +753,9 @@ def configs(mode, track, weather=None):
             merged['racing.weather_state'] = weather[len('state='):]
         else:
             merged['racing.weather_preset'] = weather
+    for item in extra or []:         # S4-27: any other engine config of the run, KEY=VALUE (e.g. racing.audio_crowd=0: the same build with the crowd's answer left out, the `before` of a before/after pair)
+        key, _, value = item.partition('=')
+        merged[key] = value
     if mode in ('lap', 'bed'):       # one moving kart (the field is parked by the lap fixture), one flying lap, the process ends itself at LAP_PROBE_PASS
         merged.update({'racing.autoplay': '0', 'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'})
         if mode == 'bed':   # only the world's ambience is audible (session.lua, racing.audio_bed_only): the recording IS the bed
@@ -645,12 +774,12 @@ def configs(mode, track, weather=None):
     return [k + '=' + v for k, v in merged.items()], baseline
 
 
-def capture(track, mode, out, weather=None):
+def capture(track, mode, out, weather=None, extra=None):
     import time
     sys.path.insert(0, str(ROOT / 'tools'))
     from dev_lib.common import Engine, ensure_private_netns
     ensure_private_netns([sys.executable, *sys.argv])
-    cfg, baseline = configs(mode, track, weather)
+    cfg, baseline = configs(mode, track, weather, extra)
     state = baseline.machine_state()
     if not state['ok']:
         print('BLOCKED: the screen is locked or off (%s): a nested game window runs at 1 fps' % state)
@@ -671,7 +800,7 @@ def capture(track, mode, out, weather=None):
         code = engine.proc.poll()
         log = engine.log()
     (folder / 'engine.log').write_text(log)
-    (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'weather': weather, 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg}, indent=1))
+    (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'weather': weather, 'extra': extra or [], 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg}, indent=1))
     print('capture %s %s: exit %s, %.0f s, %s' % (track, mode, code, t_end - t0, 'complete' if done in log else 'NOT COMPLETE (%s missing)' % done))
     return 0 if code == 0 and done in log else 1
 
@@ -1051,10 +1180,13 @@ def main(argv=None):
     t.add_argument('worlds', nargs='*', default=['iron_chorus', 'razorline_riot'])
     c = sub.add_parser('check')
     c.add_argument('world')
+    w = sub.add_parser('crowd')
+    w.add_argument('worlds', nargs='*', default=['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'])
     cap = sub.add_parser('capture')
     cap.add_argument('--track', required=True)
     cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart'], required=True)
     cap.add_argument('--out', required=True)
+    cap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='another engine config of the run (repeatable), e.g. racing.audio_crowd=0')
     cap.add_argument('--weather', default=None, help='a weather preset of race_options.lua (light_rain, heavy_rain, snow, ...): the run is no longer dry')
     r = sub.add_parser('render')
     r.add_argument('--before', required=True, help='the world profile before (a json file, e.g. `git show HEAD:game/content/audio/worlds/razorline_riot.json > before.json`)')
@@ -1074,6 +1206,9 @@ def main(argv=None):
     if args.cmd == 'table':
         print_table(args.worlds)
         return 0
+    if args.cmd == 'crowd':
+        print_crowd(args.worlds)
+        return 0
     if args.cmd == 'check':
         problems = check(args.world)
         for p in problems:
@@ -1087,7 +1222,7 @@ def main(argv=None):
         fixture(args.run, args.out)
         return 0
     if args.cmd == 'capture':
-        return capture(args.track, args.mode, args.out, args.weather)
+        return capture(args.track, args.mode, args.out, args.weather, args.set)
     print(json.dumps(analyze(args.folder, args.world), indent=1, sort_keys=True))
     return 0
 

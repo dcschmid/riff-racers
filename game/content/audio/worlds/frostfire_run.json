@@ -44,6 +44,22 @@
       "mw_fire_crackle": 0.2
     }
   },
+  "crowd_reaction": {
+    "sound": "mw_crowd_stage",
+    "gain": 0.4,
+    "max": 1.5
+  },
+  "crowd_events": {
+    "go": {
+      "gain": 0.43
+    },
+    "final_lap": {
+      "gain": 0.54
+    },
+    "finish": {
+      "gain": 0.54
+    }
+  },
   "emitters": [
     {
       "prefix": "dragon_maw",

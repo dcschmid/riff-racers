@@ -174,9 +174,12 @@ do
     local st=ambience.new(a);advance(st,a,2)
     close(st.target.crowd_stage,rest,1e-9,"a session without a swell (a Riff Rewind playback, a track without the profile): the rest level")
     release(st)
-    local r=session_in("arena",{world={audio=razorline}});r.cheer=1.1
+    -- (S4-27: Razorline Riot and Frostfire Run have their own `crowd_reaction` now; the Cathedral's crowd sits under its zone and has none)
+    local cathedral=require "game.content.audio.worlds.cathedral_of_ash"
+    local r=session_in("pit",{world={audio=cathedral}});r.cheer=1.1
+    audio.attach(cathedral.bank,"main:/main#")
     local rs=ambience.new(r);advance(rs,r,2)
-    close(rs.target.mw_crowd_stage or 0,razorline.zones.arena.mw_crowd_stage or 0,1e-9,"a world without `crowd_reaction` is not lifted (Razorline Riot)")
+    close(rs.target.mw_crowd_distant or 0,cathedral.zones.pit.mw_crowd_distant or 0,1e-9,"a world without `crowd_reaction` is not lifted (the Cathedral)")
     release(rs)
     audio.attach(iron.bank,"main:/main#")
 end

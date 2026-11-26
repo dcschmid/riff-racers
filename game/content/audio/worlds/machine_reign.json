@@ -50,6 +50,17 @@
       "mw_machinery": 0.25
     }
   },
+  "crowd_events": {
+    "go": {
+      "gain": 0.38
+    },
+    "final_lap": {
+      "gain": 0.5
+    },
+    "finish": {
+      "gain": 0.5
+    }
+  },
   "emitters": [
     {
       "prefix": "crucible",

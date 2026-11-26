@@ -37,6 +37,17 @@
     "gain": 0.5,
     "max": 1.32
   },
+  "crowd_events": {
+    "go": {
+      "gain": 0.56
+    },
+    "final_lap": {
+      "gain": 0.68
+    },
+    "finish": {
+      "gain": 0.63
+    }
+  },
   "emitters": [
     {
       "prefix": "forge_furnace",
