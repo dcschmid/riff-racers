@@ -283,7 +283,7 @@ Stand 2026-11-26, nachgebessert am selben Tag (§11.9). Berührt: `game/core/aud
 
 ### 11.1 Kurzfassung
 
-**Status: PARTIAL.** Der Wechsel zur letzten Runde ist auf **allen vier** Strecken mit Stück messbar besser, ohne harten Bruch und ohne harten Neustart, und die letzte Runde ist am Wechsel auf allen vier Strecken **stärker** (Engine, K-gewichtet: Razorline +2,9 dB, Cathedral +1,6 dB, Thunderforge +2,5 dB, Frostfire +3,1 dB; alt: +1,9, −2,0, −1,8, −8,9). Offen bleibt: **Thunderforge** hat ein Stück, das als Ganzes nur +0,4 LU lauter ist als sein Rennstück (dünner, die Spitze lässt nicht mehr zu), **Iron Chorus** hat kein Stück (Lücke, ein neues Stück ist nicht Teil dieses Pakets), und **nichts ist gehört**.
+**Status: PARTIAL.** Der Wechsel zur letzten Runde ist auf **allen vier** Strecken mit Stück messbar besser, ohne harten Bruch und ohne harten Neustart, und die letzte Runde ist am Wechsel auf allen vier Strecken **stärker** (Engine, K-gewichtet: Razorline +2,9 dB, Cathedral +1,6 dB, Thunderforge +2,5 dB, Frostfire +3,1 dB; alt: +1,9, −2,0, −1,8, −8,9). Offen bleibt: **Thunderforge** hat ein Stück, das als Ganzes nur +0,4 LU lauter ist als sein Rennstück (dünner, die Spitze lässt nicht mehr zu), **Iron Chorus** hat kein Stück (Lücke), und **nichts ist gehört**. Für beide hat GAF **Kandidaten** erzeugt (§11.10: sechs verträgliche Takes für Iron Chorus, fünf für Thunderforge, der beste als Ganzes +2,2 LU über dem Rennstück statt +0,4); sie warten auf Ihr Hören und sind nicht im Spiel.
 
 * Der Wechsel geschieht auf einer **Marke** des Takt- oder Schlagrasters des Rennstücks, nach 1,3 bis 3,3 s (alle Läufe), mit **bereiter Bank**, in **gleicher Leistung**; das Stück beginnt an dem **Takt, an dem es mit voller Stärke einsetzt** (Cathedral 12,6 s, Frostfire 7,5 s, Thunderforge 4,0 s, Razorline 14,4 s; gewählt nach dem **simulierten** Tief und dem lokalen Schritt), mit einem **Trim**, der den Schritt am Wechsel auf 1,5 dB bringt, und wird **verlassen**, wo seine Datei auszuklingen beginnt (`final_lap_leave`), zurück zu einem lauten Takt des Rennstücks, nicht zu dessen Anfang.
 * Alle Pegel sind jetzt **K-gewichtet** (BS.1770) statt ungewichtetem RMS: das ändert die Zahlen der ersten Fassung (Cathedral alt: +3,8 → −2,0 dB).
@@ -409,17 +409,17 @@ Lesart: **Tempo** und **Tonart** sind verträglich (S4-08), wie gemessen; was **
 | Test | Was | Ergebnis |
 |---|---|---|
 | `tests/music_final.lua` (neu, beide Interpreter) | der echte Koordinator auf vier Strecken mit Stück: Marke, frühester Moment, Umbruch der Schleife (auch in **einem** Update), Einstieg, Trim, gleiche Leistung, Bank nicht bereit, spätester Moment, Iron ohne Stück, Hook zweimal, Pause und Neustart in der Wartezeit und in der Blende, Weg zurück, **Verlassen bei `final_lap_leave`** (alt: ignoriert), alte Regel (`music_final=old`) | **95 Prüfungen PASS** |
-| `tests/test_final_lap.py` (neu) | die Lua-Suite beider Interpreter; die Daten in `music.json` sind die des Plans aus den ausgelieferten Dateien; Marken, Einstieg, Trim, Verlassen, Weg zurück je Strecke; die Zählzeit nur, wo die Merkmale sich einig sind; Iron ohne; Trim und Spitzengrenze; die Simulation; das Werkzeug an Signalen mit bekannter Wahrheit (Beat-Tracker mit Tempodrift, Zählzeit aus einem und aus drei Merkmalen, Harmoniewechsel auf Akkorden, Einstieg und Trim, Verlassen, Leistung gegen Amplitude, **K-Gewichtung gegen den Wert der Norm**); **die Engine-Aufnahmen** (`final_lap_engine_1_14_1.json`: Marke und Bank bei jedem Wechsel, `start_time`, das Loch von Frostfire, stärker am Wechsel, Neustart, Pause/Fortsetzen, der Weg zurück) | **38 PASS** |
+| `tests/test_final_lap.py` (neu) | die Lua-Suite beider Interpreter; die Daten in `music.json` sind die des Plans aus den ausgelieferten Dateien; Marken, Einstieg, Trim, Verlassen, Weg zurück je Strecke; die Zählzeit nur, wo die Merkmale sich einig sind; Iron ohne; Trim und Spitzengrenze; die Simulation; das Werkzeug an Signalen mit bekannter Wahrheit (Beat-Tracker mit Tempodrift, Zählzeit aus einem und aus drei Merkmalen, Harmoniewechsel auf Akkorden, Einstieg und Trim, Verlassen, Leistung gegen Amplitude, **K-Gewichtung gegen den Wert der Norm**); **die Engine-Aufnahmen** (`final_lap_engine_1_14_1.json`: Marke und Bank bei jedem Wechsel, `start_time`, das Loch von Frostfire, stärker am Wechsel, Neustart, Pause/Fortsetzen, der Weg zurück) | **43 PASS** |
 | `tests/music.lua`, `tests/music_state.lua`, `tests/test_music_state.py` | die Verträge aus S4-09/S4-28 laufen weiter; zwei Prüfungen mussten sich ändern (Neustart ist eine Ausblendung, keine harte Abschaltung; die Marken sind nicht mehr leer, wo ein Stück ist) | PASS (3718 Prüfungen in `music_state`) |
 | Mutationen (Wegwerfskript, nicht im Repo) | 22 Mutanten der Wechsellogik (frühester Moment, Bank, spätester Moment, Einstieg, Trim, Gesetz, Weg zurück, Umbruch, `start_time` an zwei Stellen, `RETIRE`, Pause der Ausblendung, **Verlassen**: ignoriert / auch in der alten Regel u. a.) | **21 gefangen**; 1 ist äquivalent (das Rennstück läuft in einer Schleife, die Bedingung `not current.loop` schließt es schon aus) |
-| `./tools/validate`, `./tools/defold build` | das ganze Projekt | **PASS** (2026-11-26, 586 s: Inhalt/Lua 141 Module PASS, Python-Tests 0 Fehler, erster Lauf); `./tools/defold build` mit dem endgültigen Spielcode (20:23) |
+| `./tools/validate`, `./tools/defold build` | das ganze Projekt | **PASS** (2026-11-26, 551 s: Inhalt/Lua 141 Module PASS, Python-Tests 0 Fehler, erster Lauf); `./tools/defold build` mit dem endgültigen Spielcode (20:23; seither keine Spieldatei geändert) |
 
 ### 11.7 Risiken, Nicht-Gemessenes, Freigaben
 
 1. **Nichts gehört.** Alle Aussagen sind Messungen; ob die letzte Runde sich besser *anfühlt*, ist offen. Ohren-Fragen: der Schritt von +1,5 dB am Wechsel (`STEP_DB`); **die Einstiege überspringen den Anfang der Stücke** (Cathedral 12,6 s, Razorline 14,4 s, Frostfire 7,5 s, Thunderforge 4,0 s: wollen Sie deren Aufbau/Becken?); Wartezeit bis zu 6 s (gemessen 1,3 bis 3,3 s in den Läufen mit dem neuen Wechsel).
 2. **Das Taktraster** ist nur dort beansprucht, wo es die Merkmale tragen: Frostfire sicher (3 von 3), **Cathedral und Razorline an der Schwelle** (Vorsprung 0,45 / 0,52, Konsistenz 0,50 / 0,50; nur ein Merkmal einig: bei Razorline ist die halbe Takt-Phase mehrdeutig), **Thunderforge nicht** (Marken sind Schläge, der Einstieg am Takt des Stücks kann auf einer anderen Zählzeit des Rennstücks liegen). Es gibt keine Wahrheit zum Vergleich: die Merkmale sind unabhängig, nicht geprüft gegen eine Notation.
 3. **Die Pegel sind K-gewichtet (BS.1770), aber nicht gegatet und nicht psychoakustisch weiter** (keine Verdeckung, keine Tonhöhe, 400-ms-Fenster); die Tiefs und Sprünge der Engine sind **ein Lauf je Strecke** (Razorline zwei Läufe der ersten Fassung: ±0,3 dB), nicht die Streuung über viele Läufe.
-4. **Thunderforge: PARTIAL** (als Ganzes nur 0,4 LU lauter), **Iron Chorus: ohne Stück**. Für beide wäre ein neues Stück nötig (ACE-Step, gleiche Tonart und Tempo, Freigabe nach Hören; vorher nach freien CC0-Stücken suchen, Richtlinie des Inhabers): **nicht Teil dieses Pakets**.
+4. **Thunderforge: PARTIAL** (als Ganzes nur 0,4 LU lauter), **Iron Chorus: ohne Stück**. Für beide hat GAF (ACE-Step, Vorgabe des Inhabers für reine Musik) in §11.10 **Kandidaten** erzeugt (sechs verträgliche Takes für Iron Chorus, fünf für Thunderforge, Hörordner `listening/music-2`); sie sind **ungehört und nicht im Spiel**: erst die Freigabe nach Hören (S4-09-Gate), dann der Einbau.
 5. **Der Neustart** (`RETIRE` 0,2 s) gilt für **alle** Neustarts der Musik, nicht nur den der letzten Runde; die einzige Folge ist, dass die neue Stimme 0,2 s später beginnt; geprüft in `tests/music.lua`, `music_state.lua` und in der Engine. **CHAMPIONSHIP, Koop und die Rewind-Wiedergabe** sind nicht in der Engine geprüft.
 6. **Der Weg zurück** ist in der Engine bei Cathedral (Korrelation 1,00), Frostfire (0,81) und Thunderforge (die Stelle ist mehrdeutig, r 0,57 gegen 0,66 anderswo) gemessen; **Razorline** erreicht in der Aufnahme das Ende seines Stücks nicht vor der Flagge (nur im Test belegt).
 7. **Freigaben/Ausnahmen:** `game.project` unverändert; die Freeze-Regel in `00-scope-and-safety.md` §5 kennt `music_final`, `test_final_lap` und `final_lap_engine*.json`; die vier Dateien in `game/core/audio/` und `music.json` wurden **mit Absicht** geändert (Auftrag), keine Gameplay-Datei, keine Audiodatei.
@@ -444,7 +444,7 @@ Die Aufnahmen brauchen einen **entsperrten** Bildschirm. **Rollback:** den Commi
 
 ### 11.9 Verlauf: erste Fassung (`f5794b79`, `4fabd1c9`) und Nachbesserung
 
-Auf die Risikoliste der ersten Fassung (Tief bei Razorline, F-19, Taktraster, ungewichtete Pegel) hin nachgebessert; **nicht** nachgebessert (neue Stücke nötig): Thunderforge als Ganzes, Iron Chorus.
+Auf die Risikoliste der ersten Fassung (Tief bei Razorline, F-19, Taktraster, ungewichtete Pegel) hin nachgebessert; **nicht** nachgebessert (neue Stücke nötig): Thunderforge als Ganzes, Iron Chorus; dafür hat GAF Kandidaten erzeugt (§11.10).
 
 | Punkt | erste Fassung | jetzt |
 |---|---|---|
@@ -463,3 +463,51 @@ Auf die Risikoliste der ersten Fassung (Tief bei Razorline, F-19, Taktraster, un
 | Frostfire Run | 6,0 → **7,5** s | −1,6 → **−0,7** dB | 46 → **44** | 57,6 → **57,1** s |
 
 Engine, erste Fassung (ungewichtet, 2-s-Fenster) → jetzt (K-gewichtet, 2-s-Fenster; einzelne Läufe, Razorline zwei Läufe der ersten Fassung: −0,3 / −0,1 dB): Sprung Razorline −0,3 → +2,9, Cathedral +3,4 → +1,6, Thunderforge −0,4 → +2,5, Frostfire +3,4 → +3,1; Tief Razorline 3,6 → −1,0, Cathedral −1,4 → −0,6, Thunderforge 4,6 → 0,7, Frostfire 3,1 → −1,9 dB. Die Maße sind nicht dieselben (RMS gegen LUFS): der Vergleich mit `old_*` im selben Maß steht in §11.5.
+
+### 11.10 Runde 4 und 5: neue Final-Lap-Stücke für Iron Chorus und Thunderforge (GAF, **nur Kandidaten**)
+
+**Auftrag (Korrektur des Inhabers, 2026-11-26):** reine Musik entsteht mit `game-audio-forge`, nicht aus freien Paketen; meine Aussage „neues Stück, nach Ihrer Richtlinie zuerst CC0“ war für Musik falsch (die Richtlinie „freie Pakete zuerst“ gilt für Klänge). Die beiden Lücken, die §11.1 offen ließ, sind deshalb mit GAF angegangen: **Iron Chorus** (kein Stück, `tracks.iron_chorus.final_lap` ist leer) und **Thunderforge** (das Stück im Spiel ist als Ganzes nur 0,4 LU lauter als sein Rennstück).
+
+**Was getan wurde** (VERIFIED: Job-Liste, Warteschlangen-Protokoll, Messungen):
+
+* **30 Takes** in zwei Runden über die serielle Warteschlange (`gaf_jobs.py run --jobs docs/engineering/audio-sprint-4/music-candidates/gaf-jobs.s4-29.json`; je 16,6 bis 20,4 s Wandzeit, +4317 bis +4319 MiB VRAM, die RTX 5070 war frei; Seeds aus den Job-IDs, 90 s Länge, Preset `music-final-lap` v2 und `music-final-lap-cover`). Runde 4: je 8 Text-Takes für Iron Chorus (`t4`–`t11`) und Thunderforge (`t4`–`t11`; mit der Klausel „dicht, laut, alle Instrumente ab dem ersten Schlag“); Runde 5: 8 Text-Takes (`t12`–`t19`) und 6 Cover des eigenen Stücks (`t20`–`t25`, Stärke 1,0) für Thunderforge, weil alle acht der Runde 4 in unverwandten Tonarten standen. **Nichts davon liegt in `game/` oder `assets/`**; die Takes liegen im Kandidatenspeicher von GAF (`~/dev/github/game-audio-forge/output/riff-racers-s4/candidates/music-final-lap/`, Hashes im Ledger).
+* **Messung** (`tools/audio_pipeline/final_lap_candidates.py measure`, Ledger `music-candidates/s4-29-round4.json`): Tempo und Tonart gegen das Rennstück nach der Regel von S4-08 (Tempo auf 3 %, halbe/doppelte Zeit zählt; Tonart: mindestens sechs von sieben Tonleitertönen gemeinsam); jedes **verträgliche** Take wird dann durch den Plan von S4-29 geschickt, als wäre es das Stück (auf 44,1 kHz und −16 LUFS gebracht wie der Export von S4-09: Einstieg, Trim, Marken, Verlassen, simulierter Wechsel).
+
+| Strecke | Takes | verträglich | davon gleiche Tonart | was die Tonart traf |
+|---|---:|---:|---:|---|
+| Iron Chorus | 8 | **6** | 4 | h-Moll ×4 (gleich), D-Dur ×2 (relativ); früher in S4-08: 0 von 3 |
+| Thunderforge | 22 | **5** | 5 | a-Moll ×5 (gleich): Text 2 von 16, Cover 3 von 6; die acht dichten Takes der Runde 4: 0 von 8 |
+
+**Was sich zeigte:** die Tonart im Prompt hält, wenn sie **als Akkordnamen** steht (Iron Chorus: „riffs built on the power chords Bm, G, A and F#“: 6 von 8); bei Thunderforge hielt sie erst mit dem Satz „the tonic is A throughout … Am, F, G and E“ und nur zum Teil (2 von 8 Text-Takes dieser Runde), die Cover des eigenen Stücks hielten sie in 3 von 6 Fällen. Die Trefferquote je Take ist also **gering und zufällig** (der LM-Lauf von ACE-Step ist nicht wiederholbar: die Dateien sind das Ergebnis, nicht das Rezept); das Ledger hält deshalb Datei und SHA-256 fest. Das Tempo traf bei **allen** Takes (halbe/doppelte Zeit), wie in S4-08.
+
+**Die drei besten je Strecke** (Rangfolge: gleiche Tonart zuerst, dann das Stück als Ganzes lauter; nur Takes, deren simulierter Wechsel höchstens 2 dB einbricht und nirgends mehr als 6 dB springt). „Schritt“ = integrierte Lautheit des Stücks über dem Rennstück nach dem Trim (das Stück im Spiel: Thunderforge +0,4 LU); Simulation: Sprung / Tief / Bass-Sprung im Median über 30 Marken:
+
+| Take | Art | Tonart | Tempo (Abweichung) | Schritt | Einstieg / Trim / Verlassen | Raster | Sprung / Tief / Bass (Simulation) |
+|---|---|---|---|---:|---|---|---|
+| iron-chorus-t9 | Text | B minor (same) | 113,0 BPM (+2,7 %) | +2,8 LU | 0,0 / +0,8 dB / 81,8 s | Takt | +1,6 / -0,5 / −1,1 |
+| iron-chorus-t7 | Text | B minor (same) | 111,0 BPM (+0,9 %) | +1,2 LU | 0,0 / −0,8 dB / 80,7 s | Takt | +1,6 / -0,4 / +0,5 |
+| iron-chorus-t8 | Text | B minor (same) | 110,5 BPM (+0,5 %) | +1,1 LU | 0,0 / −0,9 dB / 87,3 s | Takt | +1,6 / -0,4 / −4,8 |
+| machine-reign-t18 | Text | A minor (same) | 60,0 BPM (+0,0 %) | +2,2 LU | 8,0 / +0,2 dB / 82,6 s | Schlag | +1,5 / -0,1 / −1,0 |
+| machine-reign-t13 | Text | A minor (same) | 60,0 BPM (+0,0 %) | +1,8 LU | 12,0 / −0,3 dB / 86,6 s | Schlag | +1,1 / 0,1 / +3,6 |
+| machine-reign-t25 | Cover | A minor (same) | 60,0 BPM (+0,0 %) | +1,3 LU | 8,0 / −0,7 dB / 78,5 s | Schlag | +1,1 / 0,6 / −3,2 |
+
+* **Thunderforge `t18`** (a-Moll, genau 60 BPM): als Ganzes **+2,2 LU** über dem Rennstück gegen +0,4 LU des Stückes im Spiel, Einstieg bei 8,0 s; die Höhen liegen 3,3 dB unter denen des Rennstücks (ob das dumpf klingt, hören Sie). **`t25`** ist ein Cover des eigenen Stücks (wiedererkennbar, aber nur +1,3 LU).
+* **Iron Chorus `t9`** ist das lauteste (+2,8 LU, h-Moll), aber mit **113,0 BPM** +2,7 % über dem Rennstück (die Grenze sind 3 %): nach dem Wechsel läuft nur noch das Stück, der Unterschied ist erst im Wechsel selbst hörbar. `t7` (111,0 BPM, endet mit Ausklang) und `t8` (110,5 BPM) sind genauer, aber leiser.
+* **Aufbau des Wechsels** wie in §11.4: Marke auf dem Raster des Rennstücks (bei Iron Chorus **Takte**, bei Thunderforge Schläge), Einstieg und Trim aus dem simulierten Wechsel, gleiche Leistung; alle Takes enden ausklingend (ausgeblendet oder mit Ausklang), das Verlassen (`final_lap_leave`) liegt davor.
+
+**Zum Anhören (Sie müssen hören):** `~/dev/github/game-audio-forge/output/riff-racers-s4/listening/music-2/` (außerhalb des Repositorys; `README.txt` dort): je Take `final_lap_<strecke>_<take>_transition.wav` (das Rennstück 14 s, dann das Stück **so, wie das Spiel es nach dem Wechsel spielt**: Marke, Einstieg, Trim, Kreuzblende gleicher Leistung, 16 s des Stückes) und `…_cue.wav` (das Stück ab dem Einstieg im Spielpegel). Gefragt: klingt es nach dem Lied der Strecke und wuchtiger? Stört der Wechsel? Stimmen/Artefakte? Ermüdet es? Bei Thunderforge: ist `t18` dumpf? **Gemessen sind Tempo, Tonart und Pegel, nicht der Klang.**
+
+**Nicht getan, weil es Ihr Hören braucht (Gate von S4-09):** die Aufnahme der gewählten Takes in `music.json` (`tracks.iron_chorus.final_lap`, `tracks.machine_reign.final_lap`), der Master, das Vorbis, `approved-assets.csv`, `listening-approvals.json`. Nach Ihrer Wahl: Ledger-Zeilen (`music_candidates.py` hat eine Grenze von 3 Takes je Stück aus S4-08: die neue Runde hat ein **eigenes** Ledger, das alte Werkzeug und `manifest.csv` sind unverändert), `asset_gate.py apply-music`, `./tools/audio music-process`, dann `final_lap_plan.py plan --write` (Marken, Einstieg, Trim, Verlassen, Rückweg für das neue Stück), `generate.py`, Build und ein Engine-Lauf wie §11.5. Bis dahin **bleibt Thunderforge PARTIAL und Iron Chorus ohne Stück**.
+
+**Risiken:** ungehört; Tempo und Tonart sind geschätzt (Krumhansl, Power-Akkorde mehrdeutig; das Ledger zeigt jede Schätzung); Gesang/Artefakte NOT MEASURED; die Takes sind nicht bitgenau wiederholbar; Iron Chorus hätte ein einziges Final-Lap-Stück (keine Abwechslung); `t9` ist 2,7 % schneller; der Hörordner zeigt den Wechsel **an einer** Marke, nicht an allen.
+
+**Befehle:**
+
+```bash
+python3 -I tools/audio_pipeline/gaf_jobs.py plan|run --jobs docs/engineering/audio-sprint-4/music-candidates/gaf-jobs.s4-29.json [--only ID,ID]
+.cache/ui-qa/bin/python tools/audio_pipeline/final_lap_candidates.py measure    # 12 Minuten (jedes verträgliche Take läuft durch den Plan)
+.cache/ui-qa/bin/python tools/audio_pipeline/final_lap_candidates.py select     # die Rangfolge aus den gespeicherten Messungen
+.cache/ui-qa/bin/python tools/audio_pipeline/final_lap_candidates.py listen     # die Hördateien
+```
+
+**Rollback:** `gaf-jobs.s4-29.json`, `s4-29-round4.json`, `final_lap_candidates.py`, die Klasse `Round4` in `tests/test_final_lap.py` löschen; der Hörordner und der Kandidatenspeicher liegen außerhalb des Repositorys.
