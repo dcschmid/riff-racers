@@ -51,8 +51,9 @@ local function road_under(session,w,k,scratch)
 end
 -- S4-26 (GM-DRF-08): the frozen surface. Frostfire Run has three frost zones (grip zones of kind "frost": a frozen lake, a shelf, a glaze) that are ice in any weather, and weather ice (shaded spots on a cold track). The
 -- asset that exists is the swish of the snow; on ice it is as loud as the full snow swish and higher in pitch (a hard surface has less to crush). ICE_LEVEL is the share of the full snow swish, ICE_PITCH the rise of its pitch at full ice.
--- Nothing here is heard yet (the pair of numbers is mine): a recorded ice roll is a candidate for a listening round. .7 was first and added at most 0.5 dB to the octave band of the swish (1 to 2 kHz) in the mix of the
--- frozen lake (estimated from the file and the recorded mix, 2026-11-26): under the 0.4 dB by which two laps of the same race differ. 1.0 adds about 1.0 dB there, 1.2 (the most a loop may be asked for) about 1.4 dB.
+-- Nothing here is heard yet (the pair of numbers is mine). MEASURED in the engine (2026-11-26, the frozen lake, the same lap with and without the roll): at .7 and at 1.0 the roll changes no octave band of the mix by more than the
+-- 0.5 dB by which two laps of the same race differ: it is a quiet detail (-44 LUFS at .7, -41 at 1.0, against an engine loop of -29), not a cue. 1.0 is the level of the full snow swish; louder means the registry gain of wx_snow_swish
+-- (0.3, S4-16), which the snow uses as well, or a loop of its own: a question for a listening round.
 local ICE_LEVEL,ICE_PITCH=1.0,.3
 -- 1 while the player's kart is inside a frost zone of the track: game/core/track/zones.lua keeps `zone_state[id][zone.id]` for every grip zone (there is an enter event, no leave event: the state is the source). Read only.
 local function frost_of(session)

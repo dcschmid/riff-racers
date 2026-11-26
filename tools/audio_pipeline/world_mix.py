@@ -622,7 +622,11 @@ def configs(mode, track, weather=None):
     merged = dict(baseline.COMMON)
     merged.update({'racing.audio_state': '1', 'racing.audio_debug': '1', 'racing.track': track, 'racing.devtools_perf': '0'})
     if weather:       # S4-25: the real weather of the track (the probes are dry unless they ask): a preset of race_options.lua (light_rain, heavy_rain, snow, ...)
-        merged.update({'racing.weather': 'on', 'racing.weather_preset': weather, 'racing.weather_log': '1'})
+        merged.update({'racing.weather': 'on', 'racing.weather_log': '1'})
+        if weather.startswith('state='):       # S4-26: a weather STATE of the track's ladder (race_options.lua racing.weather_state): the Cathedral's ladder stops at `rain`, its presets do not reach it (`heavy_rain` fell back to a cloudy day)
+            merged['racing.weather_state'] = weather[len('state='):]
+        else:
+            merged['racing.weather_preset'] = weather
     if mode in ('lap', 'bed'):       # one moving kart (the field is parked by the lap fixture), one flying lap, the process ends itself at LAP_PROBE_PASS
         merged.update({'racing.autoplay': '0', 'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'})
         if mode == 'bed':   # only the world's ambience is audible (session.lua, racing.audio_bed_only): the recording IS the bed
