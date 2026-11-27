@@ -264,3 +264,154 @@ Der **Effekt-Export** ist **nur Zuschnitt, Blende und ein statischer Gain** (`ap
 ### 16.8 Rückbau
 
 Je Gruppe: Einträge in `recipes.json`/`sounds.json` (Effekte) bzw. `music.json` (Cues, `final_lap`, `*_sting`) entfernen, `./tools/audio process|music-process|generate` und die Szenen-/Credits-Erzeugung neu laufen lassen, die Registry-Packs `audio-fs-*` und `generated-w01_*_final_lap_v1`/`generated-w01_sting_*` löschen; oder `git revert` der S4-09-Commits. Die Kandidaten bleiben im Kandidatenspeicher.
+
+
+## 17. S4-36: Game-Ready-Formate, Loops und Bundlegröße (Stand 2026-11-27)
+
+Basis `HEAD` `e4959449` (S4-35). **Dieses Paket ändert keine Datei des Spiels** (kein Lua, kein `game.project`, keine Audiodatei, kein Rezept): es misst, was das Bundle wirklich enthält, und beantwortet die Fragen mit Zahlen. Neu: das Werkzeug `tools/audio_pipeline/runtime_manifest.py`, der Messstand `tools/audio_pipeline/format_bench.py`, das Manifest `audio-runtime-manifest.csv` und der Bericht `audio-runtime-report.json` (diese Datei steht neben dem Manifest), ein Test (`tests/test_runtime_manifest.py`) und der Fixture `tests/fixtures/audio_formats_engine_1_14_1.json`. Kennzeichnung wie in den anderen Abschnitten: **VERIFIED** = gemessen oder an Dateien belegt; `NOT TESTED` / `NOT MEASURED` nach den gemeinsamen Regeln. **Gehört ist nichts.**
+
+### 17.1 Kurzfassung
+
+1. **Das Bundle** (`build/default`, `./tools/defold build`): Archiv **192,61 MB**; davon **132 Klangdateien, 42,86 MB = 22,3 %** (der Rest: Meshes 116,6 MB = 60,5 %, Texturen 21,0 MB). Alle 132 sind Ogg Vorbis, 44,1 kHz, Effekte mono, Musik stereo; keine WAV-, keine Opus-Datei.
+2. **Format** (echte Engine, §17.3): WAV PCM16, WAV IMA ADPCM und Ogg Vorbis (q4, q6, q8) werden gespielt und geben den Pegel der Referenz; **Opus nicht**: das Werkzeug des Builds (`OpusBuilder`) übersetzt die Datei, die Engine kann die Komponente nicht anlegen. Opus ist damit **kein Laufzeitformat**.
+3. **Decoder an den Samples** (§17.3): alle 132 Dateien klingen in der Engine wie ihre Referenzdecodierung (Ogg gegen WAV der Referenz durch denselben Mischer): **Signal-Fehler-Abstand 43,3 dB im Minimum, 64,2 dB im Median** (kein Fall unter 40 dB).
+4. **Loops** (§17.5): **45 Dateien** laufen als Schleife (35 Effekt- und Ambienceschleifen, 10 Musikstücke). Kein Loop beginnt oder endet mit Stille (größte Lücke **0,0 ms**); der Master jeder Schleife mit Master schließt (Faktor höchstens 0,86 gegen die Grenze 1,0); der Schritt am Wrap der Vorbis-Datei liegt bei **allen** unter dem Fehler, den der Codec selbst in der Datei macht (höchstens das 0,54-Fache). Offen für das Ohr: **ein** Musikstück (`w01_03_into_the_cathedral`) springt am Wrap um 15,9 dB (§17.5).
+5. **RAM und Ladezeit** (§17.4): `sound.stream_enabled = 0`: alle Klangdaten bleiben **komprimiert** im Speicher (+44,0 MB nach dem Spielen aller Dateien, das 1,03-Fache der Dateigröße; **+87,7 MB** auf der Spitze des Ladens, vermutlich weil der Lader den Lesepuffer neben die angelegte Ressource hält: eine Deutung, nicht gemessen). Die Ladezeit des ganzen Satzes: **24,7 ms** (warmer Dateicache).
+6. **Streaming** mit den Werten des Projekts (Cache 4 MiB, Preload 256 KiB je Klang) **funktioniert für diesen Satz nicht** (360 Meldungen „Cannot fit sound data chunk“, 80 von 132 Dateien gespielt, der Lauf endet nicht): der Beschluss des Inhabers „aus“ wird von der Messung gestützt.
+7. **Nur validierte Dateien im Bundle** (§17.6): jede der 132 gehört zu einer Registry-ID oder einem Musik-Cue (129) oder ist eine der drei alten Menüdateien; alle sind getrackt und im Archiv Sample für Sample gleich der Datei des Repositorys (decodiertes Audio); alle 28 Freigaben aus S4-09 sind im Bundle; **kein** Kandidat, keine Quelle, nichts aus `docs/` ist drin. **Ein Befund:** `w01_04_machine_reign_final_lap_v1.ogg` (2,50 MB) ist im Bundle, wird aber von keiner Strecke gespielt (nur vom Entwicklerschalter `racing.music_final=old`).
+8. **Status PASS** für die zwei Abnahmekriterien; was fehlt: das Ohr, die Ladezeit bei kaltem Cache, ein zweiter Streaming-Versuch (§17.8).
+
+### 17.2 Das Bundle in Zahlen (VERIFIED, `audio-runtime-report.json`, `audio-runtime-manifest.csv`)
+
+Quelle: der Ressourcengraph des Builds (`game.graph.json`) und der Archivindex (`game.arci`, Version 6): jede erreichbare Klangressource, ihre Größe im Archiv, die Szenen, die sie halten. Gemessen am Archiv von `./tools/defold build` (Defold 1.14.1, Debug, 2026-11-27).
+
+| Klasse | Dateien | Archiv (MB) | Abspielzeit (s) | als WAV PCM16 (MB) | Vorbis gegen WAV |
+|---|---:|---:|---:|---:|---:|
+| Musik, Schleife (10 Stücke der Strecken und Menüs) | 10 | 23,63 | 1063,6 | 187,62 | 7,9 : 1 |
+| Musik, einmalig (Final Lap, Stinger, Podium, Champion) | 11 | 16,34 | 713,8 | 125,92 | 7,7 : 1 |
+| Schleifen (Motor, Untergrund, Wetter, Ambience, Welten) | 35 | 2,05 | 234,8 | 20,71 | 10,1 : 1 |
+| Effekte, kurz (< 3 s) | 69 | 0,56 | 29,3 | 2,58 | 4,6 : 1 |
+| Lange Effekte (≥ 3 s, Publikum) | 7 | 0,28 | 26,8 | 2,36 | 8,3 : 1 |
+| **Summe** | **132** | **42,86** | 2068,3 | 339,2 | 7,9 : 1 |
+
+* **Komprimierung im Archiv:** Defold legt die Einträge LZ4-komprimiert ab, wenn es lohnt; bei Vorbis lohnt es nicht (gespeichert 42 819 693 B gegen 42 862 730 B: **0,1 %**). Die Dateigröße **ist** die Bundlegröße.
+* **Die zehn größten Dateien** sind alle Musik (zusammen 30,3 MB, 71 % des Audios): `w01_02_razorline_riot` 4,33 MB, `w01_03_into_the_cathedral` 4,23 MB, `w01_04_thunderforge` 3,91 MB, `w01_05_frostfire_run` 3,60 MB, `w01_01_iron_chorus` 3,08 MB, `global_champion` 2,59 MB, die `machine_reign`-, `razorline_riot`- und `iron_chorus`-Final-Laps 2,50, 2,23 und 1,79 MB, `machine_reign_final_lap_v2` 2,01 MB. Bitrate der Musik 192 kb/s (q6 stereo); insgesamt 86 bis 192 kb/s.
+* **Pegel** (vom Werkzeug an den Dateien des Bundles gemessen, ffmpeg ebur128/astats): wahre Spitze höchstens **−2,3 dBTP** (Musik) und **−3,8 dBTP** (Effekte), Musik −19,8 bis −16,0 LUFS: unverändert, in diesem Paket nicht angefasst.
+
+### 17.3 Formate: was diese Engine wirklich decodiert (VERIFIED, `format_bench.py`, `tests/fixtures/audio_formats_engine_1_14_1.json`)
+
+**Der Befund an der Engine** (Debug-Engine von `./tools/defold build`, 1.14.1): der Vorbis-Decoder ist `stb_vorbis` (`engine/sound/src/decoders/decoder_stb_vorbis.cpp` in den Zeichenketten der Engine); der WAV-Leser sagt selbst, was er kann: „Only wav-files with 8 or 16 bit PCM or IMA ADPCM format (format=0x01 or 0x11) supported“; für Opus hat der Build einen `OpusBuilder` (`com/dynamo/bob/pipeline/OpusBuilder.class` in `bob.jar`) und die Engine die Zeichenketten `FORMAT_OPUS`, `opus`, `opusc`, aber **keine** Zeichenkette eines Decoders (die Suche nach `opus` findet nur diese drei). Eine Behauptung aus Zeichenketten ist keine Messung: darum der Test.
+
+**Der Test:** ein Mess-Projekt unter `build/` (kein Spielcode, kein `game.project` des Spiels), von `bob` zum Archiv gebaut, mit der Debug-Engine des Spiels gestartet. Ein Mono-Effekt (`collision_heavy_1`) und ein Stereo-Stück (die ersten 8 s von `razorline_riot`) liegen in jedem Format vor, **jedes in einer eigenen Collection** (damit ein Format, das die Engine nicht anlegen kann, die anderen nicht mitnimmt); jedes wird abgespielt, der Mischer meldet seinen Pegel (`sound.get_peak`, Gruppe `master`, Fenster 0,6 s), verglichen mit der Referenz-WAV.
+
+| Format | Größe Effekt | Größe Musik (8 s) | Pegel gegen die Referenz | Engine |
+|---|---:|---:|---:|---|
+| WAV PCM16 (Referenz) | 40 650 B | 1 411 278 B | 0 dB | spielt |
+| WAV IMA ADPCM | 10 334 B | 355 422 B | +0,01 / +0,06 dB | spielt (4 : 1) |
+| Ogg Vorbis q4 | 7 279 B | 112 926 B | +0,09 / +0,67 dB | spielt |
+| Ogg Vorbis q6 (das Format des Spiels) | 8 718 B | 171 415 B | +0,19 / +0,10 dB | spielt |
+| Ogg Vorbis q8 | 10 876 B | 245 816 B | +0,07 / −0,11 dB | spielt |
+| Ogg Opus 64 kb/s | 4 181 B | 69 272 B | – | **`Could not instantiate game object … lad_l_sfx_opus_64k.goc`**, die Collection lässt sich nicht laden |
+| Ogg Opus 96 kb/s | 6 536 B | 104 931 B | – | dasselbe |
+
+**Gelesen:** (a) Vorbis ist für das Spiel das richtige Format: ADPCM ist bei der Musik doppelt so groß wie Vorbis q6 (und ein festes 4-Bit-Verfahren), bei kurzen Effekten etwas größer; PCM16 ist bei der Musik 8-mal so groß. (b) **Opus** wäre bei gleicher Güte kleiner (die Musik bei 96 kb/s rund 40 % unter q6), **ist aber in dieser Engine nicht spielbar**: kein Laufzeitformat, und kein Codec-Wechsel ohne einen neuen Decoder (eine native Erweiterung: `A-03` in `00-scope-and-safety.md`, **nicht** beantragt). (c) Die Messung ist an den Aufnahmen der Defold-Debug-Engine auf diesem Rechner gemacht; **eine Release-Engine, Windows und das Web sind `NOT TESTED`**.
+
+**Der Decoder an den Samples** (alle 132 Dateien des Bundles): der Mess-Stand spielt jede Datei als Ogg und gleich danach eine WAV derselben Referenzdecodierung (libsndfile, PCM16) durch denselben Mischer, denselben Resampler (44,1 → 48 kHz) und denselben Schwenk; die Ausgabe der Engine wird mit OpenAL Softs `wave`-Treiber aufgenommen und in die 264 Klänge zerlegt (die Engine schreibt Nullen, wenn nichts klingt). Die beiden Klänge einer Datei unterscheiden sich nur durch den Decoder der Engine:
+
+| Messung | Ergebnis |
+|---|---|
+| Klänge in der Aufnahme / gespielte Einträge | **264 / 264** |
+| Signal-Fehler-Abstand Ogg gegen Referenz-WAV (bestes von ±2 ms Verschiebung, erste 0,4 s) | **Minimum 43,3 dB** (`ambient_frostfire`: sehr leiser Anfang, −33 dBFS), **Median 64,2 dB**, Maximum 78,3 dB |
+| Dateien unter 40 dB | **0** |
+
+**Was nicht taugt, und warum es hier steht:** der Pegel des Mischers (`sound.get_peak`) ist **kein** Decodertest für Ogg: für 17 der 132 Dateien weicht er um mehr als 2 dB von dem der Referenz-WAV ab (bis +15,6 dB, `global_podium`), obwohl die Samples der Aufnahme übereinstimmen. Ich habe die Ursache **nicht gefunden** (nicht im Wettlauf der Klänge: die Abweichung bleibt identisch, wenn jede Datei in einer eigenen Collection läuft); die Messung ist deshalb auf die Samples umgestellt, und die Pegel der Datei-Läufe stehen **nicht** im Fixture. Die Leiter (§17.3, Tabelle oben) zeigt dagegen saubere Pegel, weil ihre Klänge gleich kurz und gleich laut beginnen.
+
+### 17.4 Audio-RAM, Ladezeit und Streaming (VERIFIED, dieselbe Engine; `NOT MEASURED` wo gesagt)
+
+Mess-Projekt wie oben, mit den `[sound]`-Werten des Spiels (`max_sound_instances 48`, Grenzen weiter gesetzt), alle 132 Dateien **in einer Collection**, durch einen Collection-Proxy geladen:
+
+| Messung (Prozess-RSS der Engine) | `stream_enabled = 0` (Projekt) |
+|---|---:|
+| vor dem Laden | 164,9 MB |
+| `proxy_loaded` (alle 132 Klangressourcen da) | 252,6 MB (**+87,7 MB** = 2,05 × 42,86 MB) |
+| nach dem Abspielen aller 132 Dateien (Decoder angelegt und freigegeben) | 208,9 MB (**+44,0 MB** = 1,03 ×) |
+| nach dem Entladen der Collection | 201,6 MB (die Differenz zum Anfang: vermutlich gibt die Speicherverwaltung der C-Bibliothek nicht alles zurück; nicht gemessen) |
+| höchster Stand (`VmHWM`) | 252,6 MB |
+| **Ladezeit** von `load` bis `proxy_loaded` | **24,7 ms** (die 42,86 MB liegen im Dateicache) |
+
+* **Gelesen:** die Klangdaten bleiben **komprimiert** im Speicher (der Decoder arbeitet beim Abspielen): ein Satz kostet auf Dauer **≈ die Dateigröße** (44 MB), nicht die PCM-Größe (339 MB). Die **Spitze beim Laden** ist doppelt so hoch (vermutlich der Lesepuffer neben der angelegten Ressource: eine Deutung) und fällt wieder ab. Der Satz, der **zugleich** gehalten wird, ist **fast das ganze Audio**: die Hülle des Spielfensters (App-Collection ohne Proxys) hält **33 Dateien, 40,13 MB** (alle Musik-Bänke hängen an ihr), jede Rennstrecke dazu 2,6 MB (**131 Dateien, 42,73 MB**; Iron Chorus 120 Dateien, 41,83 MB). Das sind **82 %** der 160 Klangressourcen, die `sound.max_sound_data` erlaubt (`riff-capacity`).
+* **Ladezeit im Spiel:** der Rennstart braucht nach der Baseline von S4-03 (Szenarien AB-01 und AB-02) **2,7 bis 3,7 s** bis zum Countdown und **5,7 bis 6,7 s** bis zum Rennen; der **Audio-Anteil der Ladezeit ist 24,7 ms** (warmer Cache), also **weit unter 1 %**. Bei **kaltem** Dateicache hängt er an der Lesegeschwindigkeit des Datenträgers (42,9 MB: 20 bis 40 ms auf NVMe, rund 0,4 s auf einer Festplatte): **`NOT MEASURED`** (kein Weg, den Cache ohne Administratorrechte zu leeren).
+* **CPU:** der Mischthread des Spiels braucht nach der Baseline von S4-03 im Rennen mit 12 gleichzeitigen Stimmen **0,042 Kerne** (Serie 2): das Decodieren von Vorbis ist kein Engpass.
+
+**Streaming** (`sound.stream_enabled = 1`, jeder Archivstand für sich gebaut, weil Defold die Audioeinträge für das Streamen unkomprimiert ablegt; `tools/defold_audio.py`): mit den Werten des Projekts (`stream_cache_size` 4 MiB, `stream_preload_size` 256 KiB, `stream_chunk_size` 256 KiB) **läuft der Satz nicht**: 360-mal `Cannot fit sound data chunk of size 262144. Update the sound.stream_cache_size to larger size`, **80 von 132** Dateien gespielt, kein Abschluss nach 240 s. **Die Deutung dazu** (nach dem Wortlaut der Meldung, nicht weiter geprüft): jede der 131 gehaltenen Klangressourcen belegt ihren Preload im Cache; 131 × 256 KiB = 32,8 MiB passen nicht in 4 MiB. Streaming könnte höchstens den Speicher der 13 Stücke über 1 MiB sparen (**35,26 MB**), bräuchte aber einen **kleineren Preload und eine Prüfung des Mischers**; ein Versuch mit 16 KiB Preload / 64 KiB Chunk stürzte beim Start der Engine mit einem Vulkan-Fehler unter Xvfb ab (die Umgebung, nicht der Ton) und wurde **nicht wiederholt: `NOT TESTED`**. **Der Beschluss des Inhabers „Streaming aus“ (`00-scope-and-safety.md` §2) bleibt; die Messung stützt ihn.** Eine Änderung an `game.project` wäre `A-02` und braucht Ihre Freigabe: **nicht beantragt**.
+
+### 17.5 Loops, Schnittstellen und Leerstellen (VERIFIED, `audio-runtime-manifest.csv`)
+
+**Wie das Spiel Schleifen spielt:** die Komponente mit `looping: 1` fängt am Ende der Datei von vorn an; im Spiel gibt es **keine** Blende und keinen Überlappungspunkt für den Wrap (die Felder `fade` und `overlap` der Musik-Cues in `music.json` stehen bei allen Cues mit `loop: true` auf 0, `music_player.lua` führt die Zeit der Schleife nur mit). Der Wrap ist also das, was in der Datei steht; **dass die Engine ihn sample-genau ausführt, habe ich nicht aufgenommen: `NOT TESTED`**. Gemessen wird an der Datei, die das Spiel lädt (der Bau entfernt nur die Kommentarzeile des Vorbis-Kopfes, 32 Byte; das decodierte Audio ist bit-gleich, im Manifest `build_matches_source`).
+
+**Die Grenzen** (meine, mit Grund in `THRESHOLDS` des Werkzeugs; eine Zahl außerhalb ist ein Befund, nie eine Vermutung):
+
+| Prüfung | Grenze | Grund |
+|---|---|---|
+| Stille am Anfang/Ende einer Schleife | höchstens 5 ms unter −60 dBFS | jede Lücke wird bei jedem Wrap gehört |
+| Master der Schleife (die WAV neben der Vorbis-Datei) | Wrap-Fehler höchstens das 1-Fache der eigenen Rauigkeit der Datei | der Crossfade der Pipeline (`dsp.seam`, 80 ms) muss die Schleife schließen |
+| Wrap der Vorbis-Datei | Schritt höchstens so groß wie der größte Fehler zwischen Datei und Master | ein verlustbehafteter Codec macht an jeder Stelle einen kleinen Fehler; ein größerer Schritt am Wrap wäre ein Fehler der Schleife, kein Rauschen |
+| Pegelsprung am Wrap (250 ms, Musik 1 s) | unter 3 dB (Musik 6 dB) **oder** nicht größer als jeder Schritt in der Datei plus 1 dB | ein Sprung, der größer ist als alles in der Datei, ist die einzige Stelle mit Sprung |
+
+**Ergebnis (45 Schleifen: 35 Effekte/Ambience, 10 Musik; 7 davon werden auch einmalig gespielt, z. B. als Vorschau):**
+
+* **Lücken:** **0,0 ms** am Anfang und am Ende bei allen 45.
+* **Master** (17 Schleifen mit getrackter WAV): Wrap-Faktor **höchstens 0,86** (Grenze 1,0): der Crossfade schließt.
+* **Vorbis-Wrap gegen Codecfehler** (dieselben 17): **höchstens das 0,54-Fache**; am größten bei `engine_opponent` (0,54), `surface_road` (0,33), `disc_sizzle` (0,32). **Ohne** Master (28 Schleifen): die Rauigkeitsprüfung (Grenze 6,0) gibt **höchstens 1,9**.
+* **Pegelsprung:** keine Effekt- oder Ambienceschleife hat am Wrap einen Pegelsprung, der größer ist als jeder Schritt in ihr (`fire_crackle`: 14,09 dB am Wrap gegen 14,08 dB als größten inneren Schritt; Knistern springt in jedem Fenster).
+* **Ein Befund für das Ohr (kein Dateifehler):** `w01_03_into_the_cathedral` (199,6 s, Strecke Cathedral of Ash) beginnt mit einer **15,9 dB leiseren** Sekunde (−33 dBFS) als sie endet (−18 dBFS, das Stück endet laut): am Wrap, einmal nach 3,3 Minuten, springt der Pegel hart. Die neun anderen Musikschleifen liegen innerhalb ihrer eigenen Schwankung (Wrap −2,6 bis +4,8 dB). Ein Überlappungs-Wrap (zwei Stimmen, Equal-Power-Blende) bräuchte `music_player.lua`/`music.lua` (Gameplay-freie Audio-Pfade, aber Verhalten): **nicht in diesem Paket**, Vorschlag für den Inhaber.
+
+**Eine Beobachtung, die in die Pipeline gehört:** die Master sind lückenlos (Wrap-Faktor 0,01 bis 0,07 beim Motor), erst die Vorbis-Kodierung (`vorbis.py`, q6, ohne Kenntnis der Schleife) setzt an den beiden Rändern **zwei unabhängige Codecfehler**: der Schritt am Wrap ist **zufällig je Kodierung** (`engine_opponent`, derselbe Master: q4 0,0007; q6 0,0051; q8 0,0021; q10 0,0008 Fehler des ersten Samples). Beim Motor des Gegners (tonal, bei 2,6 kHz abgeschnitten) macht das 10,5-mal die Rauigkeit der Datei (Rauigkeitsprüfung, §THRESHOLDS), aber **kleiner als der Codecfehler** (0,54-fach): ein Rauschen auf Höhe des Codecrauschens, **−46 dBFS** bei −20,5 dBFS Pegel des Motors, und nur bei den Gegnern. Eine Abhilfe wäre eine Schleifen-bewusste Kodierung (ein Werkzeug, das libvorbis über ffmpeg nicht bietet): **nicht** gebaut, **nicht** als Defekt gezählt; gehört ist nichts.
+
+**Leerstellen bei Einmal-Klängen** (Notizen, keine Defekte; die Grenzen 25 ms vorn und 250 ms hinten): **vier** Dateien beginnen mit mehr als 25 ms unter −60 dBFS: `pit_wrench` (31,1 ms; Ende 150,1 ms), `crowd_last_lap_swell_r1` (25,1 ms), `crowd_last_lap_swell_r2` (81,9 ms) und `crowd_start_swell_r1` (65,1 ms); bei den drei Publikumsklängen ist es das langsame Einblenden des Schwalls (so freigegeben, S4-09), bei `pit_wrench` die 31 ms Latenz des Werkzeugs: die Zeitleiste des Boxenstopps (S4-20) ist auf den Klang **wie freigegeben** abgestimmt, ein Zuschnitt würde sie verschieben: **nicht angefasst**. Hinten über 250 ms: **keine**.
+
+### 17.6 Nur validierte Runtime-Dateien im Bundle (VERIFIED)
+
+Defold packt, was die Collections erreichen; was im Repository liegt, aber nicht erreichbar ist, kommt nicht ins Archiv. Das Manifest prüft das an der Rückseite:
+
+| Prüfung | Ergebnis |
+|---|---|
+| jede Klangressource im Archiv hat eine Zeile (der Test vergleicht mit dem Graphen des Builds) | 132 / 132 |
+| jede ist getrackt (`git ls-files`) und ihr Stand im Archiv decodiert (libsndfile) zum **selben Audio** wie die Datei im Repository | 132 / 132 |
+| jede hat einen Grund: Registry-ID oder Musik-Cue (129) oder eine der drei alten Menüdateien mit Komponenten (`iron-chorus.ogg`, `menu-cue.ogg`, `menu-pulse.ogg`) | 132 / 132 |
+| jeder der 98 Registry-Klänge ist erreichbar (das Inventar von S4-02 heute neu gelaufen: 91 mit Zeile im Code, 7 über das Präfix `drift_charge_`) | 98 / 98 |
+| jede der 28 Freigaben aus S4-09 (`approved-assets.csv`) liegt im Bundle | 28 / 28 |
+| etwas unter `assets/audio/source/`, in einem Kandidatenordner oder in `docs/` | **0** |
+
+**Im Repository, nicht im Bundle** (122 getrackte Audiodateien, 78,76 MB; die Größe des Repositorys, nicht die des Spiels): 18 Quelldateien (39,61 MB, CC0-Pakete und Roh-Aufnahmen), **7 alte Dauerstücke** `assets/audio/processed/music/metal/*/continuous.ogg` (31,42 MB; kein Spielcode und keine Szene verweist auf sie, nur `inventory.py` und `bus_map.py`), 94 WAV-Master neben den Vorbis-Dateien (7,43 MB), 3 Evidenz-Dateien. **Ein Hinweis:** die 31,42 MB der alten Dauerstücke sind Repository-Gewicht ohne Zweck; sie zu löschen ist **nicht Teil dieses Paketes**.
+
+**Im Bundle, aber von keiner Strecke gespielt:** `w01_04_machine_reign_final_lap_v1.ogg` (**2,50 MB**, Cue `machine_reign_final_lap`): `tracks.machine_reign.final_lap` zeigt seit S4-29 auf `_v2`; v1 hängt nur noch am Entwicklerschalter `racing.music_final=old` (A/B). Entfernen = den Cue aus `music.json` nehmen und `./tools/audio generate` laufen lassen (ändert Laufzeitdaten und die Zahl der Freigaben in `test_asset_gate.py`): **nicht getan**, Entscheidung des Inhabers, sobald der A/B-Schalter nicht mehr gebraucht wird.
+
+### 17.7 Hebel für die Bundlegröße (nur Größen, nichts angewandt)
+
+| Hebel | Wirkung | Bedingung |
+|---|---|---|
+| die 21 Musikdateien von q6 auf **q5** | −10,75 MB (Musik 39,97 → 29,21 MB, **−26,9 %**; Archiv −5,6 %) | **Ohr**: die Musik wurde bei q6 gehört und freigegeben („nehmen wir alle rein“); die Masters der Stücke liegen nur lokal (von Git ignoriert); ohne sie wäre es eine Neukodierung der Vorbis-Datei (Generationsverlust) |
+| dieselben auf **q4** | −15,81 MB (**−39,6 %**; Archiv −8,2 %) | wie oben, größeres Risiko |
+| die 35 Schleifen auf q5 / q4 | −0,03 MB (−1,5 %) / −0,16 MB (−7,7 %) | Wrap-Schritte werden mit jeder Kodierung neu gewürfelt (§17.5); nicht lohnend |
+| `machine_reign_final_lap_v1` aus dem Bundle | −2,50 MB | A/B-Schalter aufgeben |
+| Opus | – | **nicht spielbar** (§17.3) |
+| Streaming | spart den Speicher von 35,26 MB, nicht die Größe im Archiv | `sound.stream_cache_size`/`stream_preload_size` neu und gemessen (§17.4), Freigabe `A-02` |
+
+Die Größen sind **gemessen** (ffmpeg libvorbis aus den ausgelieferten Dateien neu kodiert, nur Dateigrößen, `build/s436/levers.json`); **gehört ist nichts**. Meshes (116,6 MB, 60,5 % des Archivs) und Texturen sind ein größerer Hebel für die Bundlegröße, aber nicht Gegenstand dieses Pakets.
+
+### 17.8 Tests, Befehle, Risiken, Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/runtime_manifest.py build                  # Manifest und Bericht neu (80 s; braucht den Build, ffmpeg, soundfile)
+.cache/ui-qa/bin/python tools/audio_pipeline/runtime_manifest.py check                  # das eingecheckte Manifest gegen einen frischen Lauf
+.cache/ui-qa/bin/python tools/audio_pipeline/format_bench.py run --out build/s436/bench                     # die Leiter, der Satz, das Streaming (baut jeden Modus als eigenes Archiv, startet die Engine unter Xvfb)
+.cache/ui-qa/bin/python tools/audio_pipeline/format_bench.py record --out build/s436/rec3                   # der Decodertest an den Samples (Aufnahme des wave-Treibers, 264 Klänge)
+.cache/ui-qa/bin/python tools/audio_pipeline/format_bench.py fixture --out build/s436/bench --to tests/fixtures/audio_formats_engine_1_14_1.json --recording build/s436/rec3
+.cache/ui-qa/bin/python -m unittest tests.test_runtime_manifest
+```
+
+* **Tests:** `tests/test_runtime_manifest.py` (das Manifest: Format, Befunde, Spiegel zum Graphen des Builds, nur Freigegebenes, alle Registry-Klänge und Cues, Schleifen, Zahlen; das Werkzeug an erzeugten Defekten: Stille, Wrap-Klick, Pegelsprung, Klassen, Archivindex; der Engine-Fixture: Leiter, Satz, Streaming, Decoder an den Samples; Dokument; Pfade des Pakets).
+* **Risiken:** (1) **nichts gehört**; (2) die Messungen sind an der **Debug-Engine unter Linux** gemacht (keine Release-Engine, kein Windows, kein Web); (3) die Ladezeit ist **bei warmem Cache** gemessen, kalt `NOT MEASURED`; (4) der RAM-Wert ist der Prozess-RSS (die Speicherverwaltung der C-Bibliothek gibt nicht alles zurück); (5) der Mischer-Pegel für Ogg-Dateien weicht von den Samples ab (Ursache offen, §17.3), die Aussagen über den Decoder stützen sich auf die Aufnahme; (6) der Cathedral-Wrap (15,9 dB) und die vier Leerstellen aus §17.5 sind Entscheidungen für Ihr Ohr.
+* **Freigaben:** **keine nötig** für das, was getan ist. Für einen der Hebel (§17.7) oder für Streaming (`A-02`) brauche ich Ihr Wort.
+* **Rollback:** `git revert` der S4-36-Commits; das Spiel ist unberührt.
