@@ -64,7 +64,7 @@ function M.enter(self)
     self.replay=model.replay(self.carry.result_id,state.finish_seen,r.race_id);self.carry.result_id=r.race_id;state.finish_seen=r.race_id
     state.ceremony_skip=self.replay or false
     -- (S4-31) the victory stinger belongs to the moment the winner steps up on the podium (the same clock as the plates, the confetti and the stage flash); a skipped or a repeated show consumes it silently
-    self.carry.moments=self.carry.moments or moments.new(m.you and m.you.tone=="win" and {{name="victory",at=ENTER[1]}} or {})       -- (in the carry: a screen that is built again does not fire its moments again)
+    self.carry.moments=self.carry.moments or moments.new(m.you and m.you.tone=="win" and {{name="victory",at=ENTER[1],skip=true}} or {})       -- (in the carry: a screen that is built again does not fire its moments again; `skip`: a player who jumps to the final picture still hears that they won)
     state.podium_hush=false         -- Esc / B on the calm page ends the podium's gestures (below); a new finish starts with them on
     self.accent=P.cyan
     require("game.ui.common.setup.surface").ensure();require("game.ui.common.glow").ensure()
@@ -151,9 +151,12 @@ function M.update(self,dt)
     P.update(self,dt)
     local reduced=require("game.ui.common.calm")()
     local t=stage_time(self)
-    if moments.step(self.carry.moments,t,state.ceremony_skip) then
-        require("game.core.audio.service").music_hook("victory",{result=self.carry.result_id})
-        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_MOMENT victory scene=%.2f",t)) end
+    -- live: at the moment; skipped by the player: once, when the final picture appears; the show shown again (SAVED HIGHLIGHTS and back, PERFORMANCE and back): not at all (moments.lua)
+    if moments.step(self.carry.moments,t,self.replay and "replay" or state.ceremony_skip and "skip" or nil) then
+        local service=require "game.core.audio.service"
+        service.music_hook("victory",{result=self.carry.result_id})
+        service.play_ui("crowd_podium_cheer")
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_MOMENT victory scene=%.2f skipped=%s",t,tostring(state.ceremony_skip==true))) end
     end
     beams.update(self.beams,self.time or 0,reduced);crowd.update(self.crowd,self.time or 0,reduced)
     if self.confetti.o.enabled then confetti.update(self.confetti,t) end

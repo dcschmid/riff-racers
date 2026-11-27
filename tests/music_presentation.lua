@@ -225,26 +225,51 @@ do
     music.stop_music();run(.3)
 end
 
--- 8. the moments: once, on the clock, never when skipped, never when stale ---------------------------------------------------------------------------------------------------------------------------------
+-- 8. the moments: once, on the clock, heard when live, announced once when the player skips, never when the show is repeated, never when stale ----------------------------------------------------------------------
 do
     local s=moments.new({{name="a",at=2.2},{name="b",at=4.4}})
-    check(moments.step(s,2.1,false)==nil,"before its time nothing is due")
-    local due=moments.step(s,2.21,false);check(due and #due==1 and due[1]=="a","at its time it is due")
-    check(moments.step(s,2.3,false)==nil and moments.step(s,3,false)==nil,"and only once")
+    check(moments.step(s,2.1)==nil,"before its time nothing is due")
+    local due=moments.step(s,2.21);check(due and #due==1 and due[1]=="a","at its time it is due")
+    check(moments.step(s,2.3)==nil and moments.step(s,3)==nil,"and only once")
     check(not moments.finished(s),"b is still to come")
-    due=moments.step(s,4.5,false);check(due and due[1]=="b" and moments.finished(s),"b at its time")
-    -- a skip jumps the clock to 99 and flags the show: everything up to there is consumed silently
-    s=moments.new({{name="a",at=2.2},{name="b",at=4.4}})
-    check(moments.step(s,99,true)==nil and moments.finished(s),"a skipped show consumes its moments without a sound")
-    check(moments.step(s,100,false)==nil,"and they do not come back when the flag is gone")
-    s=moments.new({{name="a",at=2.2}});check(moments.step(s,2.3,true)==nil and moments.finished(s),"a show skipped in the instant a moment is due consumes it as well")
-    check(moments.step(s,2.4,false)==nil,"(and it is not announced by the next step)")
-    -- a screen built after the moment (a reopened show, a hitch longer than LATE): nothing is announced
-    s=moments.new({{name="a",at=2.2}});check(moments.step(s,2.2+moments.LATE+.01,false)==nil,"a moment that is already over is not announced")
-    s=moments.new({{name="a",at=2.2}});check(moments.step(s,2.2+moments.LATE-.01,false)~=nil,"one inside LATE is")
+    due=moments.step(s,4.5);check(due and due[1]=="b" and moments.finished(s),"b at its time")
+    -- a REPEATED show (the screen built again, the finale watched before): nothing is heard, ever
+    s=moments.new({{name="a",at=2.2,skip=true},{name="b",at=4.4}})
+    check(moments.step(s,99,"replay")==nil and moments.finished(s),"a repeated show consumes its moments without a sound, the ones marked `skip` too")
+    check(moments.step(s,100)==nil,"and they do not come back when the show is live again")
+    s=moments.new({{name="a",at=2.2}});check(moments.step(s,2.3,true)==nil and moments.finished(s),"`true` is a repeat as well (the old call)")
+    -- SKIPPED by the player: the final picture shows the result; ONE of the moments marked `skip` is heard, at once
+    s=moments.new({{name="win",at=2.2,skip=true},{name="cup",at=7.4,skip=true},{name="spark",at=3,skip=false}})
+    due=moments.step(s,99,"skip")
+    check(due and #due==1 and due[1]=="win" and moments.finished(s),"a skipped show announces the first moment that carries `skip`, and only that one")
+    check(moments.step(s,100,"skip")==nil,"once")
+    s=moments.new({{name="win",at=2.2,skip=true}});check(moments.step(s,1.0,"skip")==nil,"(a skip before the moment's time waits for the clock the skip then sets)")
+    due=moments.step(s,99,"skip");check(due and due[1]=="win","... and announces it when the clock is there")
+    s=moments.new({{name="win",at=2.2,skip=true}});due=moments.step(s,2.3,"skip");check(due and due[1]=="win","a skip in the instant the moment is due: announced once")
+    check(moments.step(s,2.4,"skip")==nil,"... and not again")
+    s=moments.new({{name="a",at=2.2},{name="b",at=4.4}});check(moments.step(s,99,"skip")==nil and moments.finished(s),"a moment that is not marked `skip` is silent when skipped")
+    -- the moment that already sounded live is not announced again by a later skip
+    s=moments.new({{name="win",at=2.2,skip=true}});moments.step(s,2.25);check(moments.step(s,99,"skip")==nil,"a skip after the moment sounded announces nothing")
+    -- a screen built after the moment (a hitch longer than LATE): nothing is announced
+    s=moments.new({{name="a",at=2.2}});check(moments.step(s,2.2+moments.LATE+.01)==nil,"a moment that is already over is not announced")
+    s=moments.new({{name="a",at=2.2}});check(moments.step(s,2.2+moments.LATE-.01)~=nil,"one inside LATE is")
     -- the real numbers of the screens
     close(podium.RACE_ENTER[1],2.2,1e-9,"(the winner steps up at 2.2 s of the finish)")
     check(podium.RACE_ENTER[1]>podium.RACE_ENTER[2] or podium.RACE_ENTER[1]>=2.2,"(the last occupant is the winner)")
+end
+
+-- 8b. the crowd of the podium: the swell of the finish line (approved cuts of S4-27) in the bank the shell keeps, so that it can sound where the race bank is gone ------------------------------------------------
+do
+    local sounds=require 'game.content.audio.sounds'
+    local cheer,swell=sounds.crowd_podium_cheer,sounds.crowd_finish_swell
+    check(cheer and swell,"both sounds are registered")
+    check(cheer.bank=="ui" and swell.bank=="race","the cheer lives in the shell's bank `ui`, the finish line's swell in the race bank")
+    check(cheer.asset==swell.asset and #cheer.variants==#swell.variants and cheer.variants[1]==swell.variants[1] and cheer.variants[2]==swell.variants[2],"it plays the SAME approved cuts: no new file")
+    check(cheer.category=="sfx" and cheer.loop==false and cheer.max_voices==1 and not cheer.positional,"an effect of the effects slider, one voice, no position")
+    check(cheer.gain>.5 and cheer.gain<=1,"a level that is heard over the music of the podium")
+    local banks=require 'game.content.audio.banks'
+    check(banks.ui.a_crowd_podium_cheer_0_0 and banks.ui.a_crowd_podium_cheer_1_0,"both variants are components of the shell's bank")
+    audio.play_ui("crowd_podium_cheer");check(true,"(it can be asked for)")
 end
 
 -- 9. the result cues: which step asks for which stinger, with the result's id, and a skipped or repeated reveal asks for none ----------------------------------------------------------------------------------

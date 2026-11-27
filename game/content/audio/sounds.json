@@ -1515,5 +1515,24 @@
     "loop": true,
     "priority": 70,
     "positional": false
+  },
+  "crowd_podium_cheer": {
+    "asset": "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+    "category": "sfx",
+    "bank": "ui",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 60,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_finish_swell_r3.wav"
+    ]
   }
 }

@@ -98,7 +98,8 @@ function M.enter(self)
     -- even ready, and again on every visit. A skipped or repeated show (the finale watched before, or the press that skips it) consumes them silently: moments.lua.
     local bucket=(state.settings.career.worlds[run.world_id] or {})[run.difficulty]
     self.trophy_new=bucket and bucket.trophy and bucket.trophy.instance_id==run.instance_id and not run.ceremony_seen
-    self.carry.moments=self.carry.moments or moments.new({{name="champion",at=podium.FINAL.enter[1]},{name="trophy",at=podium.GLINT.at}})       -- (in the carry: a screen that is built again does not fire its moments again)
+    self.carry.moments=self.carry.moments or moments.new({{name="champion",at=podium.FINAL.enter[1],skip=true},{name="trophy",at=podium.GLINT.at}})       -- (in the carry: a screen that is built again does not fire its moments again)
+    if self.carry.replay==nil then self.carry.replay=state.ceremony_skip==true end        -- the finale watched before (championship_flow.lua sets the skip from `ceremony_seen`): it is a repeat
     if not self.carry.cue then
         self.carry.cue=true
         require("game.core.audio.service").music_hook("menu",{world_id=run.world_id,scene=m.player_is_champion and "champion" or "podium"})
@@ -134,13 +135,13 @@ function M.update(self,dt)
     P.update(self,dt)
     local reduced=require("game.ui.common.calm")()
     local t=stage_time(self);local F=podium.FINAL
-    for _,name in ipairs(moments.step(self.carry.moments,t,state.ceremony_skip) or {}) do
-        if probe() then print(string.format("SHOW_MOMENT %s scene=%.2f champion=%s trophy_new=%s",name,t,tostring(self.m.player_is_champion),tostring(self.trophy_new==true))) end
+    for _,name in ipairs(moments.step(self.carry.moments,t,self.carry.replay and "replay" or state.ceremony_skip and "skip" or nil) or {}) do
+        if probe() then print(string.format("SHOW_MOMENT %s scene=%.2f champion=%s trophy_new=%s skipped=%s",name,t,tostring(self.m.player_is_champion),tostring(self.trophy_new==true),tostring(state.ceremony_skip==true))) end
         local audio=require "game.ui.championship.audio"
         local service=require "game.core.audio.service"
         if name=="champion" then
             audio.play("championship_victory")
-            if self.m.player_is_champion then service.music_hook("victory",{result=self.run.instance_id}) end
+            if self.m.player_is_champion then service.music_hook("victory",{result=self.run.instance_id});service.play_ui("crowd_podium_cheer") end
         elseif self.trophy_new and self.m.player_is_champion then
             audio.play("trophy_unlocked");service.music_hook("reward_unlock",{result=self.run.instance_id})
         end

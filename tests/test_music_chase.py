@@ -132,7 +132,11 @@ class Wiring(unittest.TestCase):
         base = subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-29 round 4/5: section 11', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         if not base:
             self.skipTest('the S4-29 base commit is not in this history')
-        changed = subprocess.run(['git', 'diff', '--name-only', base, 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        # up to the LAST commit of the package (its docs commit), not to HEAD: the packages after it have their own scope tests
+        head = subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-30 CHASE: docs', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if not head:
+            self.skipTest('the S4-30 commits are not in this history')
+        changed = subprocess.run(['git', 'diff', '--name-only', base, head], cwd=ROOT, capture_output=True, text=True).stdout.split()
         self.assertEqual([], [f for f in changed if not allowed.match(f)])
 
 

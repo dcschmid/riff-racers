@@ -284,7 +284,7 @@ end
 -- after the final-lap cue STARTED (`s`)): scripted restarts, pauses and resumes at a chosen moment of the race and in the middle of the final-lap transition, for recordings in the real engine. The steps run in
 -- the order of the list. Inert in a release (dev_config returns the empty default there).
 -- S4-31: the clock `t` counts wall seconds from the moment the plan first reaches FINISH and runs on through the menu scenes that follow (the plan itself is OUT by then), and the steps `results`, `victory`,
--- `record`, `unlock`, `podium`, `champion`, `menu`, `rewind`, `newrace` send what the shell sends at the screens of the finish, the finale and the way on: "t4:podium,t6:victory,t6.2:record,t14:newrace" is a finish
+-- `record`, `unlock`, `cheer` (the crowd of the podium), `podium`, `champion`, `menu`, `rewind`, `newrace` send what the shell sends at the screens of the finish, the finale and the way on: "t4:podium,t6:victory,t6.2:record,t14:newrace" is a finish
 -- that opens on the podium scene, a win, a record 0.2 s later (the second stinger must not follow the first), and the next race.
 -- S4-30: `duel` / `noduel` force the raw duel condition the plan reads (`free` hands it back to the race): "p8:duel,p20:noduel,p30:duel,p30.5:noduel" is a duel that holds, one that is gone and a flicker, on a
 -- race that has no grudge (the music-only recordings of the S4-30 evidence).
@@ -310,6 +310,7 @@ local function run_script(dt)
         if step.action=="restart" then M.restart_music() elseif step.action=="pause" then M.pause(true) elseif step.action=="resume" then M.pause(false)
         elseif step.action=="duel" then M.forced_duel=true elseif step.action=="noduel" then M.forced_duel=false elseif step.action=="free" then M.forced_duel=nil
         elseif step.action=="results" then M.finish_race()
+        elseif step.action=="cheer" then audio.play_ui("crowd_podium_cheer")
         elseif step.action=="victory" then M.sting("victory",{result="script"})
         elseif step.action=="record" then M.sting("new_record",{result="script"})
         elseif step.action=="unlock" then M.sting("reward_unlock",{result="script"})

@@ -1,32 +1,220 @@
 {
+ "cheer": {
+  "aligned_on": "the script step podium of each run",
+  "bed_before_lufs": -40.8,
+  "cheer_adds_db": {
+   "max": 3.5,
+   "median": 1.3,
+   "min": 0.3
+  },
+  "cheer_at_rec_s": 156.52,
+  "curve_db": [
+   [
+    -1.0,
+    0.1
+   ],
+   [
+    -0.8,
+    -0.1
+   ],
+   [
+    -0.6,
+    -0.3
+   ],
+   [
+    -0.4,
+    0.0
+   ],
+   [
+    -0.2,
+    2.1
+   ],
+   [
+    -0.0,
+    0.6
+   ],
+   [
+    0.2,
+    0.3
+   ],
+   [
+    0.4,
+    0.3
+   ],
+   [
+    0.6,
+    0.4
+   ],
+   [
+    0.8,
+    0.6
+   ],
+   [
+    1.0,
+    0.7
+   ],
+   [
+    1.2,
+    0.7
+   ],
+   [
+    1.4,
+    0.9
+   ],
+   [
+    1.6,
+    1.5
+   ],
+   [
+    1.8,
+    2.1
+   ],
+   [
+    2.0,
+    2.4
+   ],
+   [
+    2.2,
+    3.0
+   ],
+   [
+    2.4,
+    3.5
+   ],
+   [
+    2.6,
+    2.8
+   ],
+   [
+    2.8,
+    1.7
+   ],
+   [
+    3.0,
+    1.1
+   ],
+   [
+    3.2,
+    1.1
+   ],
+   [
+    3.4,
+    1.5
+   ],
+   [
+    3.6,
+    3.8
+   ],
+   [
+    3.8,
+    0.6
+   ],
+   [
+    4.0,
+    0.7
+   ],
+   [
+    4.2,
+    -0.1
+   ],
+   [
+    4.4,
+    0.2
+   ],
+   [
+    4.6,
+    0.0
+   ],
+   [
+    4.8,
+    -0.8
+   ],
+   [
+    5.0,
+    -0.1
+   ],
+   [
+    5.2,
+    0.3
+   ],
+   [
+    5.4,
+    -0.0
+   ],
+   [
+    5.6,
+    -0.3
+   ],
+   [
+    5.8,
+    1.4
+   ]
+  ],
+  "noise_before_db": 0.3,
+  "with_cheer_lufs": -21.4,
+  "without_cheer_lufs": -23.0
+ },
+ "coop_rewind": {
+  "cues": [
+   "results_main(results/nil)",
+   "global_riff_rewind(menu/rewind)",
+   "results_main(results/rewind)"
+  ],
+  "result": "PASS",
+  "states": [
+   "RACE_FINISH",
+   "REWIND_OFFER",
+   "REWIND_PLAY",
+   "REWIND_SAVE",
+   "RESULTS"
+  ]
+ },
  "engine": "Defold 1.14.1 (debug)",
  "flows": {
-  "new": {
-   "demo-finale-new-recap-1280x720": {
+  "final": {
+   "demo-finale-final-recap-1280x720": {
     "cues": [
      "global_champion",
      "global_championship"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.32,
     "hooks": [
      "CHAMPIONSHIP_CEREMONY",
      "CHAMPIONSHIP_SETUP"
     ],
-    "moments": [],
+    "moments": [
+     {
+      "name": "champion",
+      "rest": "champion=true trophy_new=true skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "CHAMPIONSHIP_CEREMONY",
      "CHAMPIONSHIP_SETUP"
     ],
     "stingers": {
      "dropped": [],
-     "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "ended": 1,
+     "modes": [
+      [
+       "menu",
+       "champion"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 1.297,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
-   "demo-finale-new-series-1280x720": {
+   "demo-finale-final-series-1280x720": {
     "cues": [
      "menu_main",
      "menu_main",
@@ -39,7 +227,7 @@
      "global_championship",
      "menu_main"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -1.39,
     "hooks": [
      "TITLE",
      "MAIN_MENU",
@@ -52,7 +240,13 @@
      "CHAMPIONSHIP_SETUP",
      "MAIN_MENU"
     ],
-    "moments": [],
+    "moments": [
+     {
+      "name": "champion",
+      "rest": "champion=true trophy_new=true skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "INTRO",
      "TITLE",
@@ -68,14 +262,26 @@
     ],
     "stingers": {
      "dropped": [],
-     "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "ended": 1,
+     "modes": [
+      [
+       "menu",
+       "champion"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 0.095,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
-   "demo-finale-new-series-1280x720-reload": {
+   "demo-finale-final-series-1280x720-reload": {
     "cues": [
      "menu_main",
      "global_championship",
@@ -110,17 +316,23 @@
      "started": 0
     }
    },
-   "demo-finale-new-skip-1280x720": {
+   "demo-finale-final-skip-1280x720": {
     "cues": [
      "global_champion",
      "global_championship"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.31,
     "hooks": [
      "CHAMPIONSHIP_CEREMONY",
      "CHAMPIONSHIP_SETUP"
     ],
-    "moments": [],
+    "moments": [
+     {
+      "name": "champion",
+      "rest": "champion=true trophy_new=true skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "CHAMPIONSHIP_CEREMONY",
      "CHAMPIONSHIP_SETUP"
@@ -128,8 +340,15 @@
     "stingers": {
      "dropped": [],
      "ended": 0,
-     "modes": [],
-     "queued": [],
+     "modes": [
+      [
+       "menu",
+       "champion"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
      "queued_to_start_s": [],
      "started": 0
     }
@@ -139,23 +358,41 @@
      "global_champion",
      "global_championship"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.34,
     "hooks": [
      "CHAMPIONSHIP_CEREMONY",
      "CHAMPIONSHIP_SETUP"
     ],
-    "moments": [],
+    "moments": [
+     {
+      "name": "champion",
+      "rest": "champion=true trophy_new=true skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "CHAMPIONSHIP_CEREMONY",
      "CHAMPIONSHIP_SETUP"
     ],
     "stingers": {
      "dropped": [],
-     "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "ended": 1,
+     "modes": [
+      [
+       "menu",
+       "champion"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 1.32,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
    "finish-call-finale-glint-1280x720": {
@@ -169,13 +406,13 @@
     "moments": [
      {
       "name": "champion",
-      "rest": "champion=true trophy_new=true",
-      "scene_s": 4.42
+      "rest": "champion=true trophy_new=true skipped=false",
+      "scene_s": 4.41
      },
      {
       "name": "trophy",
-      "rest": "champion=true trophy_new=true",
-      "scene_s": 7.42
+      "rest": "champion=true trophy_new=true skipped=false",
+      "scene_s": 7.43
      }
     ],
     "states": [
@@ -200,7 +437,7 @@
        "name": "victory"
       },
       {
-       "lag_s": 0.631,
+       "lag_s": 0.628,
        "name": "reward_unlock"
       }
      ],
@@ -211,74 +448,128 @@
     "cues": [
      "global_champion"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.33,
     "hooks": [
      "CHAMPIONSHIP_CEREMONY"
     ],
-    "moments": [],
+    "moments": [
+     {
+      "name": "champion",
+      "rest": "champion=true trophy_new=true skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "CHAMPIONSHIP_CEREMONY"
     ],
     "stingers": {
      "dropped": [],
-     "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "ended": 1,
+     "modes": [
+      [
+       "menu",
+       "champion"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 1.318,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
    "finish-call-finale-mash-1280x720": {
     "cues": [
      "global_champion"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.3,
     "hooks": [
      "CHAMPIONSHIP_CEREMONY"
     ],
-    "moments": [],
+    "moments": [
+     {
+      "name": "champion",
+      "rest": "champion=true trophy_new=true skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "CHAMPIONSHIP_CEREMONY"
     ],
     "stingers": {
      "dropped": [],
      "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "modes": [
+      [
+       "menu",
+       "champion"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 1.289,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
    "finish-call-pad-1280x720": {
     "cues": [
      "global_podium"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.33,
     "hooks": [],
-    "moments": [],
+    "moments": [
+     {
+      "name": "victory",
+      "rest": "skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "RESULTS"
     ],
     "stingers": {
      "dropped": [],
-     "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "ended": 1,
+     "modes": [
+      [
+       "menu",
+       "podium"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 1.311,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
    "finish-call-plain-1280x720": {
     "cues": [
      "global_podium"
     ],
-    "first_cue_to_first_queued_s": 2.2,
+    "first_cue_to_first_queued_s": 2.21,
     "hooks": [],
     "moments": [
      {
       "name": "victory",
-      "rest": "",
-      "scene_s": 2.2
+      "rest": "skipped=false",
+      "scene_s": 2.21
      }
     ],
     "states": [
@@ -314,7 +605,7 @@
     "moments": [
      {
       "name": "victory",
-      "rest": "",
+      "rest": "skipped=false",
       "scene_s": 2.22
      }
     ],
@@ -354,13 +645,13 @@
     "cues": [
      "global_podium"
     ],
-    "first_cue_to_first_queued_s": 2.21,
+    "first_cue_to_first_queued_s": 2.22,
     "hooks": [],
     "moments": [
      {
       "name": "victory",
-      "rest": "",
-      "scene_s": 2.2
+      "rest": "skipped=false",
+      "scene_s": 2.22
      }
     ],
     "states": [
@@ -397,32 +688,50 @@
     "cues": [
      "global_podium"
     ],
-    "first_cue_to_first_queued_s": null,
+    "first_cue_to_first_queued_s": -0.31,
     "hooks": [],
-    "moments": [],
+    "moments": [
+     {
+      "name": "victory",
+      "rest": "skipped=true",
+      "scene_s": 99.0
+     }
+    ],
     "states": [
      "RESULTS"
     ],
     "stingers": {
      "dropped": [],
-     "ended": 0,
-     "modes": [],
-     "queued": [],
-     "queued_to_start_s": [],
-     "started": 0
+     "ended": 1,
+     "modes": [
+      [
+       "menu",
+       "podium"
+      ]
+     ],
+     "queued": [
+      "victory"
+     ],
+     "queued_to_start_s": [
+      {
+       "lag_s": 1.291,
+       "name": "victory"
+      }
+     ],
+     "started": 1
     }
    },
    "results-standings-finish-win-1280x720": {
     "cues": [
      "global_podium"
     ],
-    "first_cue_to_first_queued_s": 2.21,
+    "first_cue_to_first_queued_s": 2.22,
     "hooks": [],
     "moments": [
      {
       "name": "victory",
-      "rest": "",
-      "scene_s": 2.21
+      "rest": "skipped=false",
+      "scene_s": 2.23
      }
     ],
     "states": [
@@ -442,7 +751,7 @@
      ],
      "queued_to_start_s": [
       {
-       "lag_s": 0.0,
+       "lag_s": 0.001,
        "name": "victory"
       }
      ],
@@ -453,13 +762,13 @@
     "cues": [
      "global_podium"
     ],
-    "first_cue_to_first_queued_s": 2.22,
+    "first_cue_to_first_queued_s": 2.21,
     "hooks": [],
     "moments": [
      {
       "name": "victory",
-      "rest": "",
-      "scene_s": 2.22
+      "rest": "skipped=false",
+      "scene_s": 2.21
      }
     ],
     "states": [
@@ -490,110 +799,228 @@
  },
  "schema": "rr-presentation-audio-engine/1",
  "script": {
-  "razorline_riot": {
+  "finale": {
    "cues": [
     {
      "cue": "razorline_riot_continuous",
      "mode": "race",
-     "rec_s": 3.64,
+     "rec_s": 3.9,
      "scene": "nil"
     },
     {
      "cue": "razorline_riot_final_lap",
      "mode": "final",
-     "rec_s": 81.92,
+     "rec_s": 82.18,
      "scene": "nil"
     },
     {
      "cue": "razorline_riot_main",
      "mode": "final",
-     "rec_s": 151.06,
+     "rec_s": 151.33,
      "scene": "nil"
     },
     {
      "cue": "results_main",
      "mode": "results",
-     "rec_s": 152.45,
+     "rec_s": 152.73,
+     "scene": "nil"
+    },
+    {
+     "cue": "global_champion",
+     "mode": "menu",
+     "rec_s": 154.75,
+     "scene": "champion"
+    }
+   ],
+   "finished": true,
+   "music_voices_peak": 2,
+   "recorded_s": 171.1,
+   "releases": [
+    {
+     "ended_at_s": 162.74,
+     "name": "victory",
+     "of_its_length": 3.61,
+     "step_share": 0.74
+    },
+    {
+     "ended_at_s": 165.98,
+     "name": "reward_unlock",
+     "of_its_length": 3.25,
+     "step_share": 0.72
+    }
+   ],
+   "script": [
+    {
+     "action": "champion",
+     "rec_s": 154.72
+    },
+    {
+     "action": "victory",
+     "rec_s": 159.12
+    },
+    {
+     "action": "cheer",
+     "rec_s": 159.12
+    },
+    {
+     "action": "unlock",
+     "rec_s": 162.12
+    }
+   ],
+   "script_errors": 0,
+   "stingers": {
+    "dropped": [],
+    "ended": 2,
+    "modes": [
+     [
+      "menu",
+      "champion"
+     ]
+    ],
+    "queued": [
+     "victory",
+     "reward_unlock"
+    ],
+    "queued_to_start_s": [
+     {
+      "lag_s": 0.0,
+      "name": "victory"
+     },
+     {
+      "lag_s": 0.603,
+      "name": "reward_unlock"
+     }
+    ],
+    "started": 2
+   },
+   "track": "razorline_riot",
+   "voices": [
+    {
+     "before_lufs": -29.1,
+     "during_lufs": -22.3,
+     "length_s": 3.61,
+     "name": "victory",
+     "peak_dbfs": -14.0,
+     "start_s": 159.13
+    },
+    {
+     "before_lufs": -22.5,
+     "during_lufs": -22.3,
+     "length_s": 3.25,
+     "name": "reward_unlock",
+     "peak_dbfs": -11.6,
+     "start_s": 162.73
+    }
+   ]
+  },
+  "finish": {
+   "cues": [
+    {
+     "cue": "razorline_riot_continuous",
+     "mode": "race",
+     "rec_s": 3.74,
+     "scene": "nil"
+    },
+    {
+     "cue": "razorline_riot_final_lap",
+     "mode": "final",
+     "rec_s": 82.01,
+     "scene": "nil"
+    },
+    {
+     "cue": "razorline_riot_main",
+     "mode": "final",
+     "rec_s": 151.16,
+     "scene": "nil"
+    },
+    {
+     "cue": "results_main",
+     "mode": "results",
+     "rec_s": 152.88,
      "scene": "nil"
     },
     {
      "cue": "global_podium",
      "mode": "menu",
-     "rec_s": 154.47,
+     "rec_s": 154.9,
      "scene": "podium"
     },
     {
      "cue": "global_champion",
      "mode": "menu",
-     "rec_s": 168.46,
+     "rec_s": 168.91,
      "scene": "champion"
     },
     {
      "cue": "razorline_riot_continuous",
      "mode": "race",
-     "rec_s": 174.97,
+     "rec_s": 175.4,
      "scene": "nil"
     }
    ],
    "finished": true,
    "music_voices_peak": 2,
-   "recorded_s": 184.8,
+   "recorded_s": 185.3,
    "releases": [
     {
-     "ended_at_s": 160.25,
+     "ended_at_s": 160.69,
      "name": "victory",
-     "of_its_length": 3.6,
-     "step_share": 0.68
+     "of_its_length": 3.61,
+     "step_share": 0.53
     },
     {
-     "ended_at_s": 165.8,
+     "ended_at_s": 166.24,
      "name": "new_record",
-     "of_its_length": 3.35,
-     "step_share": 0.45
+     "of_its_length": 3.36,
+     "step_share": 0.51
     },
     {
-     "ended_at_s": 174.95,
+     "ended_at_s": 175.38,
      "name": "reward_unlock",
      "of_its_length": 2.1,
-     "step_share": 0.51
+     "step_share": 0.52
     }
    ],
    "script": [
     {
      "action": "podium",
-     "rec_s": 154.44
+     "rec_s": 154.87
     },
     {
      "action": "victory",
-     "rec_s": 156.64
+     "rec_s": 157.07
+    },
+    {
+     "action": "cheer",
+     "rec_s": 157.07
     },
     {
      "action": "record",
-     "rec_s": 156.74
+     "rec_s": 157.16
     },
     {
      "action": "unlock",
-     "rec_s": 156.84
+     "rec_s": 157.26
     },
     {
      "action": "victory",
-     "rec_s": 161.44
+     "rec_s": 161.87
     },
     {
      "action": "record",
-     "rec_s": 162.44
+     "rec_s": 162.87
     },
     {
      "action": "champion",
-     "rec_s": 168.44
+     "rec_s": 168.87
     },
     {
      "action": "unlock",
-     "rec_s": 172.84
+     "rec_s": 173.27
     },
     {
      "action": "newrace",
-     "rec_s": 174.94
+     "rec_s": 175.37
     }
    ],
    "script_errors": 0,
@@ -651,26 +1078,26 @@
     {
      "before_lufs": -29.6,
      "during_lufs": -23.1,
-     "length_s": 3.6,
+     "length_s": 3.61,
      "name": "victory",
      "peak_dbfs": -14.6,
-     "start_s": 156.65
+     "start_s": 157.08
     },
     {
      "before_lufs": -29.5,
      "during_lufs": -21.9,
-     "length_s": 3.35,
+     "length_s": 3.36,
      "name": "new_record",
      "peak_dbfs": -9.0,
-     "start_s": 162.45
+     "start_s": 162.88
     },
     {
      "before_lufs": -29.1,
      "during_lufs": -21.5,
      "length_s": 2.1,
      "name": "reward_unlock",
-     "peak_dbfs": -11.0,
-     "start_s": 172.85
+     "peak_dbfs": -10.8,
+     "start_s": 173.28
     }
    ]
   }

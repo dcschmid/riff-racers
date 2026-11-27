@@ -103,7 +103,7 @@ def script(folder):
     voices = []
     for s in p['stings']:
         if s['event'] == 'start' and s['detail'] == 'true':
-            end = next((e for e in p['stings'] if e['event'] == 'end' and e['wall'] >= s['wall']), None)
+            end = next((e for e in p['stings'] if e['event'] == 'end' and e['name'] == s['name'] + '_sting' and e['wall'] >= s['wall']), None)       # the end event names the cue (victory_sting), the start the hook (victory)
             a = s['wall'] - t0
             b = (end['wall'] - t0) if end else a + 4
             pre = kweight.lufs(kp[int(max(0, a - 3) * rate):int(a * rate)])
@@ -126,6 +126,54 @@ def script(folder):
     return out
 
 
+def cheer(a_dir, b_dir):
+    """The crowd of the podium in the real mix (effects ON): the same presentation script recorded without (A) and with (B) the step `cheer`; both have the victory stinger at the same moment, so the difference of
+    the K-weighted level of B and A in the seconds after the cheer is what the crowd adds to the mix. The two recordings are lined up on the first 25 s (the same race music from the same start)."""
+    import soundfile as sf
+    import chase_evidence as ce
+    a_dir, b_dir = Path(a_dir), Path(b_dir)
+    xa, ra = sf.read(str(a_dir / 'output.wav'))
+    xb, rb = sf.read(str(b_dir / 'output.wav'))
+    ba, _ = ce.blocks(xa, ra)
+    bb, _ = ce.blocks(xb, rb)
+    meta_b = json.loads((b_dir / 'capture.json').read_text())
+    meta_a = json.loads((a_dir / 'capture.json').read_text())
+    log_a = (a_dir / 'engine.log').read_text(errors='replace')
+    log_b = (b_dir / 'engine.log').read_text(errors='replace')
+    t_rec0 = meta_b['ended'] - len(xb) / rb
+    t_rec0_a = meta_a['ended'] - len(xa) / ra
+
+    def step_wall(log, action):
+        return next(float(l.split(',')[0]) for l in lines(log, 'MUSIC_SCRIPT') if l.split(',')[1] == action)
+    # the two runs are lined up on their own `podium` step: from there the same podium music plays from its own start in both (the race before it is not frame-exact between two runs)
+    lag = int(round(((step_wall(log_a, 'podium') - t_rec0_a) - (step_wall(log_b, 'podium') - t_rec0)) / 0.01))      # A's block i + lag is B's block i
+    corr = None
+    when = step_wall(log_b, 'cheer') - t_rec0
+    k = int(round(ce.WIN / 0.01))
+    def level(b10, start):
+        return -0.691 + 10 * math.log10(float(np.mean(b10[start:start + k])) + 1e-12) if 0 <= start and start + k <= len(b10) else float('nan')
+    rows = []
+    for dt in np.arange(-1.0, 6.0, 0.2):
+        i = int((when + dt) / 0.01)
+        rows.append((round(float(dt), 1), level(bb, i), level(ba, i + lag)))
+    diffs = [(dt, lb - la) for dt, lb, la in rows]
+    during = [d for dt, d in diffs if 0.4 <= dt <= 3.0]
+    before = [d for dt, d in diffs if -1.0 <= dt <= -0.4]          # (a window is 400 ms long: from -0.4 s on it already holds the first samples of the cheer)
+    return {'aligned_on': 'the script step podium of each run', 'cheer_at_rec_s': round(when, 2), 'bed_before_lufs': round(float(np.nanmean([lb for dt, lb, la in rows if -1.0 <= dt <= -0.4])), 1),
+            'with_cheer_lufs': round(float(np.nanmean([lb for dt, lb, la in rows if 0.4 <= dt <= 3.0])), 1), 'without_cheer_lufs': round(float(np.nanmean([la for dt, lb, la in rows if 0.4 <= dt <= 3.0])), 1),
+            'cheer_adds_db': {'median': round(float(np.median(during)), 1), 'min': round(float(np.min(during)), 1), 'max': round(float(np.max(during)), 1)},
+            'noise_before_db': round(float(np.max(np.abs(before))), 1), 'curve_db': [[dt, round(d, 1)] for dt, d in diffs]}
+
+
+def coop(path):
+    """The verdict lines of tools/audio_pipeline/coop_rewind_probe.py."""
+    text = Path(path).read_text()
+    states = re.search(r'COOP_REWIND_AUDIO states=(\S+)', text)
+    cues = re.search(r'COOP_REWIND_AUDIO cues=(\S+)', text)
+    result = re.search(r'COOP_REWIND_AUDIO result=(\w+)', text)
+    return {'states': states[1].split(',') if states else [], 'cues': cues[1].split(',') if cues else [], 'result': result[1] if result else None}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -136,6 +184,8 @@ def main(argv=None):
     fx = sub.add_parser('fixture')
     fx.add_argument('--flows', action='append', default=[])
     fx.add_argument('--script', action='append', default=[])
+    fx.add_argument('--cheer', default=None, help='A_DIR:B_DIR of the podium cheer pair')
+    fx.add_argument('--coop', default=None, help='the output of coop_rewind_probe.py')
     fx.add_argument('--out', required=True)
     args = ap.parse_args(argv)
     if args.cmd == 'flows':
@@ -150,6 +200,10 @@ def main(argv=None):
         for spec in args.script:
             name, _, folder = spec.partition('=')
             doc['script'][name] = script(folder)
+        if args.coop:
+            doc['coop_rewind'] = coop(args.coop)
+        if args.cheer:
+            doc['cheer'] = cheer(*args.cheer.split(':'))
         Path(args.out).write_text(json.dumps(doc, indent=1, sort_keys=True) + '\n')
         print('wrote', args.out)
     return 0
