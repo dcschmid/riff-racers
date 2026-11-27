@@ -72,7 +72,7 @@ add("audio","engine_level","selector","ENGINE LEVEL","Kart engines only","Lowers
 | **Live:** `schema.set` im Profil, das `preferences.runtime.use` hält ⇒ `access.read()` im nächsten Bild; ohne Neustart, ohne `apply` | `audio_access_persistence.lua` §5; Engine: §7 |
 | **Ohne die Zeilen** (das Schema von heute) | `access.lua` fragt den Schlüssel nur, wenn `schema.by_id` ihn kennt: Standard, kein Fehler | `tests/audio_access.lua` §2 |
 | **Die Maske** zeigt, schaltet durch und beschriftet die drei Zeilen; die Texte passen in ihre Felder | `settings_model.lua`, `ui_text_fit.lua` mit dem Schema samt den drei Zeilen |
-| **Der Einstellungsschirm in der echten Engine** (ändern, speichern, **Neustart der Engine**, Wert da) | **`NOT TESTED` für die drei neuen Optionen** (es gibt ihre Zeilen im Spiel nicht, bis Sprint 2 sie übernimmt). Für die bestehenden Einstellungen ist `./tools/defold settings-save-smoke` der Weg; er **scheiterte in diesem Paket zweimal** im Lesen seiner eigenen Protokollzeile (`SHELL_PREFERENCES` nach 83 Zeichen abgeschnitten, `JSONDecodeError`), bevor ein Ton- oder Einstellungscode gefragt war; die Basis wurde nicht erneut gemessen (`11-accessibility.md` §7) |
+| **Der Einstellungsschirm in der echten Engine** (ändern, speichern, **Neustart der Engine**, Wert da) | für die drei neuen Optionen **`NOT TESTED`** (ihre Zeilen gibt es im Spiel nicht, bis Sprint 2 sie übernimmt). Für die bestehenden Einstellungen: `./tools/defold settings-save-smoke` ist rot wegen eines Wettlaufs im Werkzeug (§9); mit dem dort vorgeschlagenen Wort auf die vollständige Zeile lief es gegen den Stand dieses Pakets **grün** (hostile, old, partial) |
 
 ## 6. Machbarkeit (was der Ton kann und was nicht)
 
@@ -102,7 +102,25 @@ Die Zahlen der Engine stehen in `11-accessibility.md` §5 (Messbedingungen dort)
 
 1. **Die drei Zeilen übernehmen?** Wenn ja, ist nichts weiter zu tun; die Sprint-2-Tests laufen unverändert (gezeigt).
 2. **Namen und Texte** sind Vorschläge (Englisch wie die Maske): REDUCED DYNAMICS / STEREO WIDTH / ENGINE LEVEL.
-3. **ENGINE LEVEL als Selektor oder Regler?** Selektor: eine Zeile, keine weitere Datei. Regler: zwei Dateien.
+3. **ENGINE LEVEL als Selektor oder Regler?** **Entschieden (2026-11-27, der Inhaber überließ die Wahl mir): Selektor.** Eine Zeile statt dreier Änderungen in zwei weiteren Sprint-2-Dateien, die fünf Stufen (100 bis 20 %) reichen für eine Zugänglichkeitsoption, und die Probe deckt genau diese Fassung ab. Ein Regler bleibt später möglich (der Schlüssel und der Ton-Teil ändern sich dafür nicht).
 4. **Reihenfolge** in der Seite: heute hinter MUTE WHEN UNFOCUSED (die Reihenfolge der Definitionen im Schema ist die der Zeilen).
 5. **Eine Taste „Klicks“ für die Menüs** (S4-32 §4) ist **nicht** Teil dieser Übergabe: ihre Nahtstelle (`ui_cue.lua`) ist unverändert.
 6. **Hören:** die Wirkung auf den Klang ist gemessen, **nicht gehört**.
+
+## 9. Ein Fund für Sprint 2: Wettlauf in `settings_save_probe.py` (nicht geändert)
+
+`./tools/defold settings-save-smoke` bricht ab mit `json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 84`. Ursache (**VERIFIED**): `first_prefs` in `tools/validation/settings_save_probe.py` wartet mit `run.wait('SHELL_PREFERENCES ', 40)` nur auf den **Anfang** der Zeile und liest die Datei sofort danach neu; die Engine schreibt ihre (lange) Zeile gepuffert, die Probe sieht einen Teil davon. Mit einer Kopie im Scratch-Verzeichnis, die so lange wartet, bis die Zeile als JSON liest, bestanden alle drei Fälle in der echten Engine (`SETTINGS SAVE ALL PASS 1280x720 hostile,old,partial`). Vorschlag (Sprint-2-Werkzeug, nicht angewendet):
+
+```python
+def first_prefs(run):
+    run.wait('SHELL_PREFERENCES ',40)
+    deadline=time.monotonic()+10
+    while True:
+        for line in re.findall(r'SHELL_PREFERENCES (.+)',run.log.read_text()):
+            try: return json.loads(line)
+            except ValueError: pass
+        assert time.monotonic()<deadline,'SHELL_PREFERENCES line never completed'
+        time.sleep(.05)
+```
+
+Dieselbe Lesart (`run.wait` auf den Anfang, danach `re.findall(...)[-1]`) steht in der Probe noch einmal (nach der Änderung der HUD-Größe); sie ist hier nicht fehlgeschlagen, hat aber dasselbe Risiko.
