@@ -74,7 +74,7 @@ local function hazard_cues(state,session)
                     local played=audio.play_world(sound_id,{gain=math.min(1.5,level*gain),pan=pan,no_cooldown=free and free[name] or nil})
                     if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,level*gain),played~=nil) end
                 end
-                if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6}) end
+                if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6,cause="telegraph"}) end
             end
             memory.stage=stage
         end

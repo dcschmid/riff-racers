@@ -5,6 +5,7 @@ local player=require "game.core.audio.music_player"
 local scene_audio=require "game.core.audio.music_scene"
 local states=require "game.core.audio.music_state"
 local chase_mix=require "game.core.audio.chase_mix"
+local mix_plan=require "game.core.audio.mix_plan"
 local M={}
 local function cue(id) return registry.cues[id] end
 -- S4-28: the music state plan (music_state.lua) lives HERE: this module runs on the wall clock, in the shell, for the whole life of the app, so the plan keeps going when the shell has paused the race (the results are
@@ -51,7 +52,7 @@ local function reset_context(preserve)
     M.plan_in=nil                                      -- (S4-28) no race any more: the plan goes to OUT
     M.switch_t=nil
     M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={}
-    M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
+    M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.telegraph_time=0;M.mix_state=nil;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
     -- (S4-30) the duel mix goes with the voices: all stopped = no duel mix left for the next cue to start under; a context that KEEPS its voices (a restart, the way to the menu) lets it release on its own (a step on a voice that is
     -- fading out would be audible)
@@ -95,7 +96,7 @@ function M.start_race_music(track_id,force)
     if not force and M.race_id==track_id and (M.mode=="race" or M.mode=="final") then return end
     reset_context(true);M.race_id=track_id;M.mode="race";M.final=false
     if force then M.plan=new_plan();M.race_paused=false;M.sting_ledger={} end                  -- (S4-28) a new race: a new plan; (S4-31) a new race has results of its own: the stingers of the old ones are forgotten
-    M.amplify=false;M.groove={};M.final_energy=0;M.state.energy=1;M.state.duck=1
+    M.amplify=false;M.groove={};M.final_energy=0;M.state.energy=1;M.state.duck=1;M.telegraph_time=0;M.mix_state=nil
     M.world_id=registry.masters[track.music_id].world
     -- (S4-28: the cue of the race comes from the state plan's route: the same `continuous`, else `main`, as always; a cue music.json does not register is no cue)
     local route=states.route("RACE",{track=track,cues=registry.cues});M.route_gap=route.missing
@@ -117,7 +118,7 @@ end
 function M.play_results_music(world_id)
     local w=world(world_id);if not w or not M.state then return end
     if M.mode=="results" and M.world_id==world_id then return end
-    M.preview=nil;M.final_pending=nil;M.ducks={};M.duck_time=0;M.mode="results";M.world_id=world_id
+    M.preview=nil;M.final_pending=nil;M.ducks={};M.duck_time=0;M.telegraph_time=0;M.mix_state=nil;M.mode="results";M.world_id=world_id
     M.amplify=false;M.groove={};M.final_energy=0;player.pause(M.state,false)
     play(w.results_music,.65,1.5)
 end
@@ -178,9 +179,14 @@ function M.sting(name,data)
         end
     end
 end
-function M.duck(seconds,reason,active)
+-- S4-34: the mix plan (mix_plan.lua). `racing.mix_priority=off` (development only, inert in a release) is the build before it: every duck -3 dB with 0.12 s, a hazard's warning an ordinary event, the pit stop -3 dB: for A/B.
+local function mix_off() if M.mix_priority_off==nil then M.mix_priority_off=require("game.core.build_info").dev_config("racing.mix_priority","on")=="off" end return M.mix_priority_off end
+function M.duck(seconds,reason,active,cause)
     if not M.state then return end
+    -- dev recorder (S4-34, racing.audio_state=1): every request of a duck, with the race clock (what asks for it, how long, on or off)
+    if M.recording then print(string.format("MUSIC_DUCK %.3f,%.3f,%s,%s,%s",socket and socket.gettime() or 0,M.plan_in and M.plan_in.elapsed or 0,tostring(reason or cause or "event"),tostring(seconds),tostring(active))) end
     if reason then M.ducks=M.ducks or {};M.ducks[reason]=active and true or nil
+    elseif cause=="telegraph" and not mix_off() then M.telegraph_time=math.max(M.telegraph_time or 0,mix_plan.lifetime("telegraph",seconds))
     else M.duck_time=seconds and seconds<0 and 0 or math.max(M.duck_time or 0,seconds or .6) end
 end
 function M.update(dt)
@@ -188,8 +194,25 @@ function M.update(dt)
     player.update(M.state,dt)
     if M.state.paused then return end
     M.duck_time=math.max(0,(M.duck_time or 0)-dt)
-    local target=(M.duck_time>0 or next(M.ducks or {})) and 10^(-3/20) or 1
-    M.state.duck=M.state.duck+(target-M.state.duck)*(1-math.exp(-dt/.12))
+    M.telegraph_time=math.max(0,(M.telegraph_time or 0)-dt)
+    if mix_off() then
+        local target=(M.duck_time>0 or next(M.ducks or {})) and 10^(-3/20) or 1
+        M.state.duck=M.state.duck+(target-M.state.duck)*(1-math.exp(-dt/.12))
+    else
+        M.mix_state=M.mix_state or mix_plan.new()
+        M.mix_active=mix_plan.causes(M.duck_time,M.telegraph_time,M.ducks,M.mix_active)
+        M.state.duck=mix_plan.gain(mix_plan.step(M.mix_state,M.mix_active,dt))
+    end
+    -- dev recorder (S4-34): the gain factors of the soundtrack (dB: event/pit duck, duel mix, energy, sting duck, and what they make together), twice a second, in the same clock as the other lines
+    if M.recording then
+        M.mix_log=(M.mix_log or 0)+dt
+        if M.mix_log>=.5 then
+            M.mix_log=0
+            local st=M.state
+            local function d(x) return 20*math.log(math.max(x or 1,1e-4),10) end
+            print(string.format("MUSIC_MIX %.3f,%.3f,%.2f,%.2f,%.2f,%.2f,%.2f",socket and socket.gettime() or 0,M.plan_in and M.plan_in.elapsed or 0,d(st.duck),d(st.chase),d(st.energy),d(st.sting_duck),d(st.mix*st.energy*math.min(st.duck,st.chase or 1)*(st.sting_duck or 1))))
+        end
+    end
     local prefs=require "game.core.preferences.runtime"
     local db=prefs.get("audio.dynamic_music") and math.max(M.final_energy or 0,M.amplify and 1 or next(M.groove or {}) and .5 or 0) or 0
     M.state.energy=M.state.energy+(10^(db/20)-M.state.energy)*(1-math.exp(-dt/.4))
@@ -340,11 +363,11 @@ function M.init(prefix,world_id,clock)
     for _,name in ipairs({"victory","new_record","reward_unlock"}) do
         local key=name;audio.hooks[name]=function(d) M.sting(key,d) end
     end
-    audio.hooks.duck=function(d) M.duck(d.seconds,d.reason,d.active) end
+    audio.hooks.duck=function(d) M.duck(d.seconds,d.reason,d.active,d.cause) end
     audio.hooks.plan=function(d) M.plan_in=d.input end          -- (S4-28) what the race session publishes each audio step; a plain table, read only
     M.plan=new_plan("OUT");M.plan_in=nil;M.race_paused=false             -- (the app starts outside a race)
     M.legacy=nil;legacy()                                                  -- (S4-29) the development switch of the final-lap transition is read once
-    M.chase_off=nil;M.recording=record();M.forced_duel=nil;M.chase_target=nil;M.duel_seen=nil;M.chase_log=0                  -- (S4-30) the development switch of the duel mix is read on first use; no script has forced a duel
+    M.chase_off=nil;M.mix_priority_off=nil;M.recording=record();M.forced_duel=nil;M.chase_target=nil;M.duel_seen=nil;M.chase_log=0                  -- (S4-30) the development switch of the duel mix is read on first use; no script has forced a duel
     M.script=parse_script(require("game.core.build_info").dev_config("racing.music_script",""));M.script_t,M.script_i,M.script_f=0,1,nil
 end
 function M.finalize()
@@ -361,7 +384,7 @@ for _,name in ipairs({"stop_music","play_menu_music","play_track_preview","stop_
     local operation=M[name]
     M[name]=function(...)
         if M.executing then return operation(...) end
-        if M.state then M.commands[#M.commands+1]={operation=operation,args={...}} end
+        if M.state then M.commands[#M.commands+1]={operation=operation,args={...},n=select("#",...)} end          -- (S4-34) the argument COUNT travels with them: LuaJIT's `#` of {0.6,nil,nil,"telegraph"} is 1, and the cause of a duck was lost on the way to the coordinator
     end
 end
 -- S4-30: the duel mix. The plan says CHASE (or FINAL_LAP with the duel as its overlay), chase_mix.lua turns that into a gain with an attack and a release, music_player.lua applies it on top of everything else (the
@@ -400,7 +423,7 @@ function M.update(dt)
     M.elapsed_dt=dt
     M.executing=true
     local commands=M.commands;M.commands={}
-    for _,command in ipairs(commands) do command.operation((unpack or table.unpack)(command.args)) end
+    for _,command in ipairs(commands) do command.operation((unpack or table.unpack)(command.args,1,command.n or #command.args)) end
     update(dt);M.executing=false
     -- S4-28: the plan, on this clock (a hitch of the app is not a minute of duel)
     -- (while the soundtrack is in a race and the race session has not published yet, the plan waits where it is: PRE_RACE of a new race, not a flicker through OUT)

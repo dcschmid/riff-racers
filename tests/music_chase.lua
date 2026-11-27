@@ -171,14 +171,14 @@ do
     music.stop_music();run(.3)
 end
 
--- 6. the other ducks: the pit stop and the intro are 3 dB and win, they never add --------------------------------------------------------------------------------------------------------------------------------
+-- 6. the other ducks: the pit stop (6 dB since S4-34, the mix plan: it was 3) and the intro (3 dB) win, they never add --------------------------------------------------------------------------------------------------------------------------------
 do
     local input=start("razorline_riot");input.duel=true;run(8)
     check(music.plan.name=="CHASE","(a duel)")
     local base=voice_level(music.state.current)
     music.duck(nil,"pit_service",true);run(2)
-    close(db(music.state.duck),-3,.05,"the pit stop's duck is -3 dB")
-    close(db(player.level(music.state)),-3,.1,"the music is at -3 dB in a pit stop during a duel, not -5.5 ("..db(player.level(music.state))..")")
+    close(db(music.state.duck),require("game.core.audio.mix_plan").CAUSES.pit.depth,.05,"the pit stop's duck is the mix plan's pit depth (-6 dB since S4-34, -3 dB before)")
+    close(db(player.level(music.state)),-6,.1,"the music is at -6 dB in a pit stop during a duel, not -8.5 ("..db(player.level(music.state))..")")
     music.duck(nil,"pit_service",false);run(1)
     close(db(player.level(music.state)),mix.DEPTH_DB,.1,"the pit stop is over: the duel mix is what is left")
     -- a timed duck (the count, the last lap's flash) inside the duel: same rule
